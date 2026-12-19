@@ -691,6 +691,20 @@ test("locked test 10, 2026-12-19: the finding opens its own page", () => {
   is("childhood-pneumonia", "1 yr cough fast breathing 56, no indrawing, 9 kg. which syrup"); not("childhood-pneumonia", "3 yr cough, fast breathing, wheeze, known asthma", "45 yrs cough, fast breathing");
   is("deep-vein-thrombosis", "calf swelling after long flight, doppler dvt. tablet and how long"); 
 });
+test("simple vivax leads with chloroquine, severe vivax with IV artesunate, on both page routes", async () => {
+  const first = async (q) => { const p = { question: q, asked: q, history: [] }; return (await Promise.all([L.decisiveTop(p, { pack: "compact" }), L.protocolSays(p)])).filter(Boolean).map((t) => t.split("\n").find((x) => x.startsWith("- "))); };
+  for (const q of ["p vivax, 20f, breastfeeding. which tablets", "25m fever 4 days, chills on alternate days, smear shows p vivax. treatment?"]) { const r = await first(q); assert.ok(r.length); r.forEach((x) => assert.match(x, /^- Chloroquine 25 mg/, q)); }
+  (await first("p vivax, drowsy, vomiting everything, 50 kg. which drug")).forEach((x) => assert.match(x, /^- IV artesunate/));
+});
+test("fresh questions 2026-12-19: emergencies and stable COPD open their page, near misses do not", () => {
+  const is = (id, ...qs) => qs.forEach((q) => assert.equal(chat(q)[0], id, q)), not = (id, ...qs) => qs.forEach((q) => assert.notEqual(chat(q)[0], id, q));
+  is("copd-stable-management", "68m copd stable, breathless on walking. which inhaler"); is("copd-exacerbation", "copd patient more breathless, sputum, spo2 82", "known copd was stable, now worse, spo2 80");
+  is("acute-bacterial-meningitis", "fever with rash not fading on glass, 6 yr, drowsy. give what"); not("acute-bacterial-meningitis", "fever, petechiae, platelets 20000, dengue positive", "rash fades on pressure, fever");
+  is("acute-ischaemic-stroke", "60m left face droop, arm weak 1 hr, sugar 110. next step"); not("acute-ischaemic-stroke", "face droop and arm weak 20 min, now fully normal", "face droop, cannot close eye, arm normal", "face droop arm weak 1 hr, ct shows bleed", "left arm weak, slurred 1 hr, sugar 38");
+  is("acute-urinary-retention", "75m not passing urine since night, lower belly swelling. what to do"); is("cauda-equina-syndrome", "back pain, legs weak, not passed urine, bladder full");
+  is("spontaneous-pneumothorax", "24m tall thin, sudden right chest pain, pneumothorax 3 cm on xray, breathless");
+  is("paracetamol-overdose", "20f took 20 g paracetamol 5 hrs back. what to give"); not("paracetamol-overdose", "took paracetamol 1 g for fever, still 102", "took 2 tabs crocin");
+});
 test("a non-selective beta-blocker in a patient with asthma is stopped first", async () => {
   const safe = (q, history) => L.drugSafety({ question: q, history: history || [] }, {});
   for (const r of [await safe("propranolol for prevention?", [{ q: "24f asthma and migraine, 5 attacks a month", a: "" }]), await safe("asthmatic 30m with essential tremor, can i start propranolol")]) { assert.match(r.text, /Propranolol in asthma:\*\* avoid/); assert.ok(r.bad.length); }

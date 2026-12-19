@@ -944,7 +944,7 @@
    * child was still fitting (Mac replay of the iPhone set, 2026-12-19): the doctor needs the next step. */
   var PATIENT_Q = /\b\d{1,3} ?(?:y|yrs?|years?|m|f|male|female|months?|kg)\b|\b(?:pt|patient|he|she|his|him|her|bp|hr|rr|spo2|rbs|grbs|gcs|abg|ph|upt|usg|ecg)\b/i;
   // These words only come from a patient in front of the doctor, even with no age, sex or reading typed.
-  var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis|acute-variceal-bleeding|hepatic-encephalopathy|bells-palsy|adrenal-crisis|cauda-equina-syndrome|nste-acs|spontaneous-pneumothorax|malaria|deep-vein-thrombosis)$/;
+  var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis|acute-variceal-bleeding|hepatic-encephalopathy|bells-palsy|adrenal-crisis|cauda-equina-syndrome|nste-acs|spontaneous-pneumothorax|malaria|deep-vein-thrombosis|acute-bacterial-meningitis|acute-ischaemic-stroke|acute-urinary-retention|paracetamol-overdose)$/;
   function newIll(q) { return NEW_ILL.test(q) || (PRESENTS.test(labProtocolId(q)) && !DOSE_ASK_Q.test(q)); }
   function bedside(pkg, g) {
     var h = (pkg && pkg.history) || [], q = String(pkg && pkg.question || "");
@@ -1879,7 +1879,7 @@
     ["hyperthyroidism-graves", /^(?=[\s\S]*\b(?:carbimazole|methimazole|thiamazole|propylthiouracil|ptu|neomercazole)\b)(?=[\s\S]*\b(?:fever|sore throat|throat pain|mouth ulcers?|jaundice)\b)/i, /\b(?:no|without) (?:fever|sore throat)/i],
     ["tetanus", /\b(?:lock ?jaw|trismus|risus)\b|^(?=[\s\S]*\bjaws?\b[^.?]{0,12}\b(?:tight|stiff|lock\w*|clench\w*)|[\s\S]*\b(?:tight|stiff|locked) jaws?\b)(?=[\s\S]*\b(?:spasms?|stiff\w*|rigid\w*|arching)\b)/i, /\b(?:tooth|dental|molar|quinsy|tonsil\w*|haloperidol|metoclopramide)\b/i],
     ["syncope-evaluation", /^(?=[\s\S]*\b(?:lying|supine)\b[^.?]{0,12}\d{2,3} ?\/ ?\d)(?=[\s\S]*\b(?:standing|upright)\b[^.?]{0,12}\d{2,3} ?\/ ?\d)/i],
-    ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
+    ["paracetamol-overdose", /\b(?:took|swallowed|ingested|consumed)\b[^.?,;]{0,16}\b(?:(?:[89]|[1-9]\d) ?(?:g|gm|grams?)|(?:1[5-9]|[2-9]\d) ?(?:tab\w*|pills))\b[^.?,;]{0,16}\b(?:paracetamol|acetaminophen|pcm|crocin|dolo|calpol)\b|\b(?:paracetamol|acetaminophen|pcm|crocin|dolo|calpol) (?:overdos\w*|poison\w*)/i, /\b(?:per day|a day|daily)\b/i],
     ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:heparin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
     ["subarachnoid-haemorrhage", /\bthunder\s?clap\b|\bworst (?:ever )?headache\b|\bheadache\b[^.?]{0,40}\bworst (?:ever|(?:of|in) (?:his |her |my |the )?life)\b/i, /\b(?:no|not|without|never) (?:a |the )?(?:thunder|worst)/i],
@@ -1908,7 +1908,8 @@
     ["pre-eclampsia-eclampsia-india", /^(?=[\s\S]*\b(?:2\d|3\d|4[0-2]) ?(?:wks?|weeks)\b)(?=[\s\S]*\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b)(?=[\s\S]*\b(?:protein\w*|albumin)\b)|\b(?:gestation|pregnan\w*|g\d+p\d+)\b[\s\S]*\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b|\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b[\s\S]*\b(?:gestation|pregnan\w*)\b/i],
     ["pulmonary-tuberculosis", /\bmtb\s+(?:is\s+|was\s+)?(?:detected|positive)/i],
     ["sepsis-septic-shock", /\b(?:uro)?sepsis\b|\bseptic\b/i, /\bneonat\w*|\bnewborn/i],
-    ["copd-exacerbation", /\b(?:copd|aecopd)\b[\s\S]*\b(?:exacerbat\w*|sob|breathless\w*|dyspn\w*|sputum|drows\w*|spo2|pa?co2|abg|wheez\w*)/i],
+    ["copd-exacerbation", /\b(?:copd|aecopd)\b[\s\S]*\b(?:exacerbat\w*|sob|breathless\w*|dyspn\w*|sputum|drows\w*|spo2|pa?co2|abg|wheez\w*)/i, /\bstable copd\b|\bcopd[^.?]{0,14}\bstable\b(?![\s\S]*\b(?:spo2|drows\w*|exacerbat\w*|worse))/i],
+    ["copd-stable-management", /\bstable copd\b|\bcopd[^.?]{0,14}\bstable\b/i, /\b(?:spo2|drows\w*|exacerbat\w*|worse\w*|unstable|not stable)\b/i],
     ["community-acquired-pneumonia", /\bconsolidation\b[\s\S]*\b(?:curb|fever|cough)|\b(?:fever|cough)\b[\s\S]*\bconsolidation\b/i, /\b(?:ventilat\w*|intubated|post-?op\w*|\d+ ?(?:yr|year|month|mo)s?[- ]old (?:child|baby|boy|girl)|tb|hiv)\b/i],
     ["dengue", /\bns1\b/i, /\bns1[^.]{0,25}\bneg/i],
     ["myasthenic-crisis", /\bmyasthen\w*[\s\S]*\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b[\s\S]*\bmyasthen\w*/i, /\b(?:no|not|without|never|denies) (?:any )?(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|congenital|lambert/i],
@@ -1923,9 +1924,14 @@
     // ST depression opened the mood depression page, vivax got no chloroquine, fast breathing got cough syrup (locked test 2026-12-19).
     ["nste-acs", /\bst[\s-]*(?:segment\s*)?depress\w*|^(?=[\s\S]*\bchest pain\b)(?=[\s\S]*\btrop\w*(?: ?[it])?\s*(?:is |was )?(?:pos\w*|raised|high|elevated|\+))/i, /\b(?:no|without) st\b|\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)|\b(?:lbbb|palpitation\w*|svt|digoxin|embol\w*|myocarditis|pericarditis|dissection|leaning forward)\b/i],
     ["malaria", /\bvivax\b/i, /\b(?:vivax (?:neg\w*|not)|prophyla\w*|prevent\w*|travel\w*)\b|\bno (?:p\.? ?)?vivax\b/i],
+    ["spontaneous-pneumothorax", /^(?=[\s\S]*\bpneumothorax\b)(?=[\s\S]*\b(?:x-?\s?ray|cxr|breathless\w*|sob|chest pain|\d ?cm|tall)\b)/i, /\b(?:injur\w*|trauma\w*|accident|rta|stab\w*|fell|fall|ventilat\w*|intubated|central line|newborn|neonat\w*|no pneumothorax|child|baby)\b/i],
     ["spontaneous-pneumothorax", /^(?=[\s\S]*\b(?:no|absent|reduced|decreased|diminished|less) (?:breath sounds?|air entry)\b)(?=[\s\S]*\b(?:left|right|one side)\b)(?=[\s\S]*\b(?:tall|hyper-?\s?resonan\w*|trachea\w*|sudden\w*)\b)/i, /\b(?:fever|dull\w*|effusion|injur\w*|accident|rta|stab\w*|fell|ventilat\w*|intubated|chok\w*|foreign body|child|baby)\b/i],
     ["childhood-pneumonia", /^(?=[\s\S]*\b(?:(?:[2-9]|1\d|2\d) ?(?:months?|mths?|mo)|[1-5] ?(?:yrs?|years?|y\/?o)|child|toddler)\b)(?=[\s\S]*\bcough\w*)(?=[\s\S]*\b(?:fast breathing|breathing fast|chest indrawing|(?:rr|resp\w* rate) ?(?:is |of )?[4-9]\d)\b)/i, /\b(?:wheez\w*|asthma\w*|stridor|bark\w*|chok\w*|runny nose|days? old|weeks? old)\b/i],
     ["deep-vein-thrombosis", /^(?=[\s\S]*\b(?:dvt|deep vein thrombosis)\b)(?=[\s\S]*\b(?:doppler|confirmed|found|shows?|proximal|femoral|popliteal|swell\w*|swollen)\b)/i, /\b(?:prophyla\w*|prevent\w*|pregnan\w*|post-?\s?partum|no dvt|dvt (?:neg\w*|ruled out)|(?:history|h\/o|old|previous|past) (?:of )?dvt|platelets?|hit|arm|filter|embol\w*)\b/i],
+    ["acute-bacterial-meningitis", /^(?=[\s\S]*\b(?:rash|spots?|purpur\w*|petechia\w*)\b)(?=[\s\S]*(?:\bglass\b|\bnon[- ]?blanch\w*|\b(?:not|does ?n.?t) (?:fad\w*|blanch\w*)))(?=[\s\S]*\b(?:fever|drows\w*|neck|unwell)\b)/i, /\b(?:platelets?|dengue|itp|joint|playing)\b/i],
+    ["acute-ischaemic-stroke", /^(?=[\s\S]*\b(?:fac(?:e|ial)|mouth|speech|slur\w*|aphasi\w*)\b)(?=[\s\S]*\b(?:arm|leg|hand|limb|side)\b[^.?]{0,20}\b(?:weak\w*|paraly\w*|not moving|droop\w*)|[\s\S]*\bweak\w*\b[^.?]{0,20}\b(?:arm|leg|hand|limb|side)\b)(?=[\s\S]*\b\d{1,3} ?(?:min\w*|hrs?|hours?)\b)/i, /\b(?:now|fully|completely)\b[^.?]{0,14}\b(?:normal|recovered|resolved|fine|ok|gone)\b|\b(?:ct (?:shows?|bleed|haemorrhage|hemorrhage)|ha?emorrhag\w*|bleed|seiz\w*|fits?|fell|injur\w*|sugar (?:is |of )?[1-5]\d|months?|years? ago|child)\b/i],
+    ["acute-urinary-retention", /^(?=[\s\S]*\b(?:not pass(?:ing|ed)|no|unable to pass|can ?no?'?t pass|cant pass) (?:any )?urine\b)(?=[\s\S]*\b(?:lower (?:belly|abdom\w*)|suprapubic|bladder)\b[^.?]{0,20}\b(?:swell\w*|swollen|pain\w*|full|palpable|distend\w*)\b)/i, /\b(?:back ?(?:pain|ache)|legs?|weak\w*|numb\w*|saddle|deliver\w*|pregnan\w*|catheter|dialysis|trauma|accident)\b/i],
+    ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|acetaminophen|pcm|crocin|dolo|calpol)\b)(?=[\s\S]*\b(?:took|taken|swallowed|ingested|consumed|overdos\w*)\b)(?=[\s\S]*(?:\b(?:[89]|[1-9]\d) ?(?:g|gm|grams?)\b|\b(?:1[5-9]|[2-9]\d) ?(?:tab\w*|pills)\b|\boverdos\w*))/i, /\b(?:per day|a day|daily)\b/i],
     // The findings name the illness but the message does not: these opened the TB tablets page, the acne page or no page (locked test 2026-12-19).
     ["massive-haemoptysis", /^(?=[\s\S]*\b(?:cough\w*|ha?emopt\w*)\b)(?=[\s\S]*(?:\bblood\b|\bha?emopt\w*))(?=[\s\S]*(?:\b[1-9]\d{2,3} ?(?:ml|cc)\b|\bmassive\b|\bcup ?ful|\bfresh blood\b[^.?]{0,20}\b(?:lots?|large|clots?)\b))/i, /\b(?:no|without) (?:blood|ha?emopt\w*)|\bvomit\w*[^.?,]{0,15}\bblood|\bha?ematemesis/i],
     ["sjs-ten", /^(?=[\s\S]*\bskin\b[^.?]{0,20}\b(?:peel\w*|blister\w*|slough\w*|sheets)|[\s\S]*\b(?:peeling|blister\w*|sloughing)\b)(?=[\s\S]*\b(?:mouth|oral|lips?|eyes?|genital)\b[^.?]{0,20}\b(?:sores?|ulcers?|erosions?|blisters?|crust\w*|raw))/i, /\b(?:no|without) (?:mouth|oral|peel\w*|blister\w*|eye)|\b(?:gland|strawberry|newborn|baby|chicken ?pox|varicella|hand foot|pemphi\w*)\b/i],
@@ -2840,7 +2846,7 @@
         });
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return "";
-        d = forPregnancy(d, pkg);
+        d = forPatient(d, pkg);
         var first = decisive(d, q), top = first.length ? first : bedside(pkg, { passages: [{ protocol: p.id }] }) ? (newIll(q) && !h.length || /\bsilent chest\b/i.test(q) ? nowLines(d, pkg) : ruleFor(d, q)) : [];
         if (!top.length && !first.length && PLACE_Q.test(q) && bedside(pkg, { passages: [{ protocol: p.id }] })) top = nowLines(d, pkg);
         // Facial palsy, "treatment": the plan said prednisolone and no line gave its dose (common questions, 2026-12-19).
@@ -2901,6 +2907,13 @@
   }
   /* "20 wk pregnant, burning urine": co-trimoxazole was listed under a line that names four other drugs (Mac replay 2026-12-19). A drug the page's own
    * pregnancy line says to avoid goes; when that line names two or more of the page's drugs, only those stay. */
+  // "P vivax, which tablets" led with the IV drug for severe malaria: that section needs a severe patient (2026-12-19). Both page routes come through here.
+  function forPatient(d, pkg) {
+    d = forPregnancy(d, pkg); var said = caseText(pkg) + " " + String(pkg && (pkg.asked || pkg.question) || "");
+    if (!(d.sections || []).some(function (s) { return /^severe malaria/i.test(s.title || ""); }) || SEVERE_Q.test(said)) return d;
+    var viv = /\bvivax\b/i.test(said) && !/\b(?:falciparum|pf|mixed)\b/i.test(said);   // vivax alone: its own lines act first, chloroquine before primaquine
+    return Object.assign({}, d, { sections: d.sections.filter(function (s) { return !/^severe malaria/i.test(s.title || ""); }).map(function (s) { return viv && /^uncomplicated p\. vivax/i.test(s.title || "") ? Object.assign({}, s, { kind: "immediate" }) : s; }), drugs: (d.drugs || []).filter(function (x) { return !/inject/i.test(x.name); }) });
+  }
   function forPregnancy(d, pkg) {
     var q = String(pkg && pkg.question || "") + " " + ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" ");
     if (!d || !d.drugs || /\b(?:not|non)[- ]?pregnan/i.test(q) || !(/\bpregnan|\bgestation|\btrimester|\bantenatal/i.test(q) && PREG_Q.test(q))) return d;
@@ -2951,7 +2964,7 @@
       if (!p || typeof fetch !== "function" || !(whole || bedside(pkg, { passages: [{ protocol: p.id }] }))) return "";
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return "";
-        d = forPregnancy(d, pkg);
+        d = forPatient(d, pkg);
         var L1 = whole ? planLines(d, pkg) : nowLines(d, pkg, sure);
         // "Which tablet" for a cauda equina picture left nothing but the summary: the page's act-now steps stand in.
         if (whole && !L1.length) L1 = ((d.sections || []).filter(function (s) { return s.kind === "immediate" || s.kind === "treatment"; })[0] || { items: [] }).items.slice(0, 3);   // first on the page: in malaria the act-now section is severe malaria only
@@ -2966,6 +2979,7 @@
     }).catch(function () { return ""; });
   }
   var TOP_HEAD = "From the StewardMD protocol";
+  var SEVERE_Q = /\b(?:severe|cerebral|iv|inj\w*|artesunate|drows\w*|confus\w*|unconscious|coma\w*|fits?|seiz\w*|convuls\w*|shock|jaundice|vomit\w*|cannot (?:eat|drink|swallow)|anuri\w*|no urine|breathless\w*|spo2|bleed\w*|gcs|hypogly\w*|creat\w*|icu|bp ?[4-8]\d)\b/i;
   /* A named trial, a price or a market approval that no page found mentions: say so. The model wrote a median survival and a confidence interval
    * for a trial that does not exist (Mac replay 2026-12-19). "" when there is nothing to refuse. */
   function unknownFact(pkg, grounding) {
