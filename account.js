@@ -42,13 +42,16 @@
       email: (u && u.email) || (a && a.email) || "",
       picture: (u && u.photoURL) || (a && a.picture) || "",
       type: a && a.type, isGuest: !!(a && a.type === "guest"),
-      signedIn: !!fbUser() || !!(a && (a.email || a.type === "google" || a.type === "apple" || a.type === "email" || a.providerType === "email"))
+      // One sign-in (smd-sso.js): every screen gets the same answer as the gate and the server.
+      signedIn: (window.SMD_SSO && SMD_SSO.signedIn) ? SMD_SSO.signedIn() : (!!fbUser() || !!(a && (a.email || a.type === "google" || a.type === "apple" || a.type === "email" || a.providerType === "email")))
     };
   }
   var subs = [];
   function emit() { var p = profile(); subs.forEach(function (f) { try { f(p); } catch (e) {} }); }
   function onChange(fn) { if (typeof fn === "function") { subs.push(fn); try { fn(profile()); } catch (e) {} } }
   window.SMD_ACCOUNT = { uid: uid, provider: provider, profile: profile, onChange: onChange, _emit: emit };
+  // Sign-in, sign-out and account switch reach every SMD_ACCOUNT listener (id-token.js, remote-media.js, ...).
+  try { if (window.SMD_SSO && SMD_SSO.onChange) SMD_SSO.onChange(function () { emit(); }); } catch (e) {}
   window.SMD_OWNER_KEY = function () { return uid(); };
 
   /* -------- Pro entitlement (single source of truth) --------

@@ -1433,6 +1433,24 @@
     customizetools: function () { openToolsCustomize(); },
     alltools: function () { openAllTools(); }
   };
+  /* One sign-in, one door (smd-sso.js, owner 2026-12-19: "based on subscription available to user or not it should
+   * allow to open that module"). Every module tile, search hit, widget and deep link that opens through ACT asks
+   * SMD_SSO.open(moduleId) first: signed in (the one Firebase session), then entitled. Subscriptions are not live, so
+   * today every signed-in doctor opens every module and the call is a straight pass-through. */
+  (function gateModules() {
+    var S = window.SMD_SSO;
+    if (!S || typeof S.open !== "function" || typeof S.modules !== "function") return;
+    var mods = S.modules();
+    Object.keys(ACT).forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(mods, k) || typeof ACT[k] !== "function") return;
+      var fn = ACT[k];
+      ACT[k] = function () {
+        var self = this, args = arguments, out;
+        S.open(k, function () { out = fn.apply(self, args); });
+        return out;
+      };
+    });
+  })();
   // Globals so other modules (e.g. Ward Sync / ghis-ward.js) can open the Connect surfaces directly.
   try { window.SMD_openConnectEmr = function (proto) { try { ACT.connect(proto); } catch (e) {} }; } catch (e) {}
   try { window.SMD_openAgentConnect = function (tab) { try { ACT.agentconnect(tab); } catch (e) {} }; } catch (e) {}

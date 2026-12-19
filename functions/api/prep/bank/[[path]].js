@@ -20,6 +20,8 @@
 
 import { identify, sha256hex } from "../../../_usage.js";
 import { cfgFlag, warmBillingCfg } from "../../../_billingcfg.js";
+import { moduleForBankPath, moduleAccess, subscriptionsLive } from "../../../_module_access.js";
+import { needsProBody } from "../../../_entitlement.js";
 import {
   isAllowedOrigin,
   corsHeaders,
@@ -466,6 +468,21 @@ async function handleGet(ctx) {
       return notAllowed(401, proof.code || "app-proof-required", proof.message || "Valid app proof signature required");
     } else {
       console.warn("[bank-gate-shadow] would-deny: missing or invalid app proof", { path: p, code: proof.code });
+    }
+  }
+
+  // 5b. Module entitlement (functions/_module_access.js, owner 2026-12-19). A module's own files (app/<module>/...)
+  // are served only to an account that holds the module. Off until MODULE_SUBSCRIPTIONS_LIVE=1: no change today.
+  if (user && !user.guest && subscriptionsLive(env)) {
+    const mod = moduleForBankPath(p);
+    if (mod) {
+      const acc = await moduleAccess(env, reqObj, mod);
+      if (!acc.ok) {
+        return new Response(JSON.stringify(needsProBody(acc.gate, { module: mod })), {
+          status: 402,
+          headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+        });
+      }
     }
   }
 
