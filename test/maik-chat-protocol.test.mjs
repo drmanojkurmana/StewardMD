@@ -667,3 +667,20 @@ test("six common clinic problems open their own pages, and look-alikes do not", 
   for (const q of ["low back pain, cannot pass urine, legs weak", "backache 2 days, no urine since morning", "sciatica, now numb around both legs"]) assert.equal(chat(q)[0], "cauda-equina-syndrome", q);
   assert.equal(chat("low back pain since lifting, which tablet", "now he cannot pass urine")[1], "cauda-equina-syndrome");
 });
+
+test("locked test 2026-12-19: the emergency page opens, and its near miss does not", () => {
+  const is = (id, ...qs) => qs.forEach((q) => assert.equal(chat(q)[0], id, q)), not = (id, ...qs) => qs.forEach((q) => assert.notEqual(chat(q)[0], id, q));
+  is("cauda-equina-syndrome", "back pain 4 days, legs weak since morning, no urine. which tablet", "sciatica both legs, cannot pass urine since 10 hrs", "low back pain, numb around anus");
+  not("cauda-equina-syndrome", "back pain since 3 days, no leg weakness, passing urine ok", "low back pain, no weakness, no incontinence", "sciatica, power normal, pregabalin?");
+  is("stemi", "chest pain 1 hr, st up in ii iii avf, bp 90/60. give gtn?", "st raised v1 to v4"); not("stemi", "chest pain, no st elevation, trop negative");
+  is("diabetic-ketoacidosis", "sugar 480, ketones 3 plus, ph 7.1. insulin rate and potassium");
+  is("acute-kidney-injury", "creatinine 1.1 to 3.2 in 2 days after diarrhoea. what now"); not("acute-kidney-injury", "loose stools 8 times, creatinine 1.0 to 1.1");
+  is("febrile-seizure-india", "9 month baby fever 39.5, first fit 2 minutes, now playing. tests needed?"); not("febrile-seizure-india", "2 yr fever, first fit, neck stiff and drowsy", "fever and first fit 40m");
+  is("paediatric-dehydration-diarrhoea-india", "baby 8 months, sunken eyes, not drinking, skin pinch slow. fluid how much");
+  is("urinary-tract-infection", "fever, flank pain, vomiting, 40f. admit and which iv"); not("urinary-tract-infection", "fever, loin pain, stone with hydronephrosis");
+});
+test("a non-selective beta-blocker in a patient with asthma is stopped first", async () => {
+  const safe = (q, history) => L.drugSafety({ question: q, history: history || [] }, {});
+  for (const r of [await safe("propranolol for prevention?", [{ q: "24f asthma and migraine, 5 attacks a month", a: "" }]), await safe("asthmatic 30m with essential tremor, can i start propranolol")]) { assert.match(r.text, /Propranolol in asthma:\*\* avoid/); assert.ok(r.bad.length); }
+  assert.equal(await safe("no asthma, migraine 6 per month. propranolol dose"), null);
+});

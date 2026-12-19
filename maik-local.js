@@ -1854,6 +1854,9 @@
     if (/\b(?:nt[- ]?pro[- ]?)?bnp\b/i.test(q) && /\b(?:pedal|leg|ankle|peripheral)\s+(?:o?edema|oedema)\b|\borthopn\w*|\bpulmonary (?:o?edema|oedema)\b|\bcrepitations?\b|\bjvp\b/i.test(q)) return "acute-heart-failure";
     var fe = /\bferritin\s*(?:of|is|was|=|:)?\s*(\d{1,4}(?:\.\d+)?)/i.exec(q);
     if (fe && +fe[1] < 30 && !PREG_Q.test(q)) return "iron-deficiency-anaemia";
+    // Creatinine 1.1 to 3.2 in two days after diarrhoea: the kidneys are the question, and the stool page said nothing on them (locked test 2026-12-19).
+    var cr = /\bcr(?:eat\w*)?\b\D{0,12}(\d{1,2}(?:\.\d+)?) ?(?:to|->|→|then|now) ?(?:now )?(\d{1,2}(?:\.\d+)?)/i.exec(q);
+    if (cr && +cr[2] >= 1.5 * +cr[1] && !isChildQ(q) && !/\b(?:months|years)\b/i.test(q)) return "acute-kidney-injury";
     // The everyday words of an Indian clinic. Weeks or months of it is another illness.
     if (/\b(?:loose|watery) (?:stools?|motions?)\b|\bloosies\b|\bdiarrh?o?ea\b/i.test(q) && !/\b(?:no|without|nil) diarrh|\b(?:difficile|c\.? ?diff|on antibiotics?|after (?:antibiotics?|\w*cillin|cef\w+|clindamycin)|hiv|immunocomp\w*|ibs|colitis|crohn\w*)\b/i.test(q) && !/\b(?:no|without|nil) (?:loose|watery)|\b(?:chronic|weeks?|wks?|months?(?![- ]?(?:old|baby|child|infant|boy|girl|male|female))|constipat\w*|antibiotic[- ]associated|blood thinner|step\s?ladder|coated tongue|fever (?:for |since |x ?)?(?:[5-9]|1\d|2\d) ?d\w*)\b/i.test(q)) return isChildQ(q) ? "paediatric-dehydration-diarrhoea-india" : "acute-infectious-diarrhoea-adult";
     if (/\b(?:dysuria|burning (?:micturition|urination|urine|while passing urine)|burning micturation)\b/i.test(q) && !/\b(?:no|without|nil) (?:dysuria|burning)|\bdischarge\b|\bulcer/i.test(q) && !isChildQ(q)) return "urinary-tract-infection";
@@ -1868,7 +1871,7 @@
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
     // Sugar 480 with ketones 3+ and pH 7.1, and sugar 620 with osmolality 345: both got the ward sugar page (2026-12-19).
-    ["diabetic-ketoacidosis", /^(?=[\s\S]*\bketo\w*\b[^.,;]{0,14}(?:\+|\bpositive\b|\blarge\b|\bstrong\w*))(?=[\s\S]*\b(?:ph\W{0,3}[67]\.[0-2]|(?:bicarb\w*|hco3)\D{0,6}(?:\d|1[0-7])\b|(?:sugar|glucose|rbs|grbs|cbg)\D{0,12}(?:2[5-9]\d|[3-9]\d\d)))/i, /\bosm\w*\D{0,6}3[2-9]\d|\bno keto/i],
+    ["diabetic-ketoacidosis", /^(?=[\s\S]*\bketo\w*\b[^.,;]{0,14}(?:\+|\bplus\b|\bpositive\b|\blarge\b|\bstrong\w*))(?=[\s\S]*\b(?:ph\W{0,3}[67]\.[0-2]|(?:bicarb\w*|hco3)\D{0,6}(?:\d|1[0-7])\b|(?:sugar|glucose|rbs|grbs|cbg)\D{0,12}(?:2[5-9]\d|[3-9]\d\d)))/i, /\bosm\w*\D{0,6}3[2-9]\d|\bno keto/i],
     ["hyperosmolar-hyperglycaemic-state", /^(?=[\s\S]*(?:\bno keto|\bketo\w*[^.,;]{0,10}(?:\bneg\w*|\bnil\b|\babsent\b|\btrace\b)|\bosm\w*\D{0,6}3[2-9]\d))(?=[\s\S]*\b(?:sugar|glucose|rbs|grbs|cbg)\D{0,12}(?:[6-9]\d\d|1\d{3})\b)/i],
     ["hiv-post-exposure-prophylaxis", /^(?=[\s\S]*\b(?:needle ?stick|needle ?prick|prick\w*|sharps? injur\w*|splash\w*|condom (?:broke|tore|torn|burst)\w*)\b)(?=[\s\S]*\b(?:hiv|retro-?positive|reactive|plhiv)\b)/i],
     // A trigger, an allergic sign and a falling circulation or breath: "collapsed after ceftriaxone injection, wheeze" got asthma drugs (Mac replay 2026-12-19).
@@ -1898,7 +1901,7 @@
     ["bronchiolitis-india", /^(?=[\s\S]*(?:\b(?:[1-9]|1\d|2[0-3]) ?(?:months?|mths?|mo)\b|\binfant\b))(?=[\s\S]*\b(?:wheez\w*|fast breathing|chest indrawing))(?=[\s\S]*\b(?:runny nose|coryza|cold|cough)\b)/i, /\b(?:no|without) wheez|\b(?:yrs?|years?)\b|\bpneumonia\b/i],
     ["enteric-fever", /\bfever\b[\s\S]*\b(?:step\s?ladder|coated tongue|rose spots?)\b|\b(?:step\s?ladder|coated tongue)\b[\s\S]*\bfever\b/i, /\b(?:no|without) (?:fever|coated)/i],
     ["scabies", /\b(?:itch\w*|prurit\w*)\b[\s\S]*\bburrows?\b|\bburrows?\b[\s\S]*\b(?:itch\w*|prurit\w*)/i, /\b(?:no|without) burrow/i],
-    ["stemi", /\bst[\s-]*(?:segment\s*)?elev\w*/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis/i],
+    ["stemi", /\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis/i],
     ["scrub-typhus", /\beschar\b|\bblack crust\w*/i, /\b(?:no|without) eschar/i],
     ["organophosphate-poisoning", /\borgano\s?phos\w*|\bop (?:compound|poison\w*)|\b(?:chlorpyri\w*|monocrotophos|parathion|dimethoate|quinalphos|dichlorvos)\b|\b(?:pesticide|insecticide)\b[\s\S]*\b(?:pin\s?point|miosis|secretions|saliv\w*|froth\w*)/i],
     ["ectopic-pregnancy", /\b(?:upt|pregnancy test)\b[\s\S]*\b(?:free fluid|empty uterus)|\blmp\b[\s\S]*\b(?:faint\w*|syncope|collaps\w*|pallor)|\b(?:faint\w*|syncope|collaps\w*)[\s\S]*\blmp\b/i],
@@ -1911,6 +1914,12 @@
     ["myasthenic-crisis", /\bmyasthen\w*[\s\S]*\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b[\s\S]*\bmyasthen\w*/i, /\b(?:no|not|without|never|denies) (?:any )?(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|congenital|lambert/i],
     ["high-inr-without-bleeding", /^(?=[\s\S]*\binr\b[^\d.?]{0,14}(?:[5-9]|1\d)(?:\.\d+)?\b)(?=[\s\S]*\b(?:no|not|without) (?:any |active )?bleed)/i, /\bjaundice|\bliver\b|\bhead injur|\bfell\b|\bsurgery\b/i],
     ["cauda-equina-syndrome", /\bsaddle (?:numb\w*|ana?esthesia)\b/i, /\b(?:no|without) saddle\b/i],
+    // "Back pain 4 days, legs weak, no urine. Which tablet" got the weak opioid line of the back pain page (locked test 2026-12-19).
+    ["cauda-equina-syndrome", /^(?=[\s\S]*\b(?:back ?(?:pain|ache)|sciatica|slipped disc|disc prolapse)\b)(?=[\s\S]*(?:\b(?:legs?|feet|lower limbs?)\b[^.?,;]{0,14}\b(?:weak\w*|power (?:[0-3]|reduced|less)|not moving|giving way)|\bweak\w*\b[^.?,;]{0,12}\b(?:legs?|feet|lower limbs?)\b|\bfoot drop\b|\b(?:no|not pass\w*|can ?no?'?t pass|cant pass|unable to pass) (?:any )?urine\b|\burine\b[^.?,;]{0,10}\b(?:stopped|retention|not (?:passed|coming|passing)|leak\w*)|\burinary retention\b|\bincontinen\w*|\bnumb\w*\b[^.?,;]{0,20}\b(?:perine\w*|anus|anal|genital\w*|buttocks?)))/i, /\b(?:no|not|nil|without|denies) (?:any |new |h\/o )?(?:legs? |lower limb |urinary |foot |bladder |bowel )*(?:weak\w*|drop|retention|incontinen\w*|numb\w*)|\b(?:face|arm|slur\w*|aneurysm|pregnan\w*)\b/i],
+    // A first fit with fever, the dehydrated baby and fever with loin pain opened no page (locked test 2026-12-19).
+    ["febrile-seizure-india", /^(?=[\s\S]*\b(?:(?:[6-9]|[1-5]\d) ?(?:months?|mths?|mo)|[1-5] ?(?:yrs?|years?|y\/?o)|baby|infant|toddler|child)\b)(?=[\s\S]*\bfever\b)(?=[\s\S]*\b(?:fits?|seizures?|convulsions?)\b)(?=[\s\S]*\b(?:now (?:playing|fine|ok|okay|normal|well|alert|active)|stopped|first|simple|brief|[1-9] ?min\w*)\b)/i, /\b(?:no|without) (?:fever|fits?|seiz\w*)|\b(?:neck|bulging|drows\w*|not (?:stop\w*|waking|feeding)|unconscious|days? old|newborn|purpur\w*|rash|still (?:fitting|seizing)|weak\w*|epilep\w*)\b/i],
+    ["paediatric-dehydration-diarrhoea-india", /^(?=[\s\S]*\b(?:months?|mths?|yrs?|years?|baby|infant|child)\b)(?=[\s\S]*\bsunken (?:eyes?|fontanel\w*)\b)(?=[\s\S]*\b(?:skin pinch|not drinking|unable to drink|drinking poorly|letharg\w*|thirsty|drinks eagerly)\b)/i, /\b(?:no|without) sunken|\b(?:ketones?|sugar|glucose)\b|\b(?:[2-9]\d) ?(?:yrs?|years?|m|f)\b/i],
+    ["urinary-tract-infection", /^(?=[\s\S]*\b(?:fever|chills|rigors?)\b)(?=[\s\S]*\b(?:flank|loin|renal angle|cva) (?:pain|tender\w*))/i, /\b(?:no|without) (?:fever|flank|loin)|\b(?:stones?|calcul\w*|hydroneph\w*|anuri\w*|aneurysm|transplant|rash)\b/i],
     // The findings name the illness but the message does not: these opened the TB tablets page, the acne page or no page (locked test 2026-12-19).
     ["massive-haemoptysis", /^(?=[\s\S]*\b(?:cough\w*|ha?emopt\w*)\b)(?=[\s\S]*(?:\bblood\b|\bha?emopt\w*))(?=[\s\S]*(?:\b[1-9]\d{2,3} ?(?:ml|cc)\b|\bmassive\b|\bcup ?ful|\bfresh blood\b[^.?]{0,20}\b(?:lots?|large|clots?)\b))/i, /\b(?:no|without) (?:blood|ha?emopt\w*)|\bvomit\w*[^.?,]{0,15}\bblood|\bha?ematemesis/i],
     ["sjs-ten", /^(?=[\s\S]*\bskin\b[^.?]{0,20}\b(?:peel\w*|blister\w*|slough\w*|sheets)|[\s\S]*\b(?:peeling|blister\w*|sloughing)\b)(?=[\s\S]*\b(?:mouth|oral|lips?|eyes?|genital)\b[^.?]{0,20}\b(?:sores?|ulcers?|erosions?|blisters?|crust\w*|raw))/i, /\b(?:no|without) (?:mouth|oral|peel\w*|blister\w*|eye)|\b(?:gland|strawberry|newborn|baby|chicken ?pox|varicella|hand foot|pemphi\w*)\b/i],
@@ -2280,11 +2289,14 @@
       // On apixaban, then "egfr 24. continue?": the drug is the one just discussed. It was answered about ACE inhibitors (2026-12-19).
       if (!now.length && kidneyBad(q) && /\b(?:continue|same|dos(?:e|es|age)|ok|okay|safe|stop|change|reduce|adjust|hold)\b/i.test(q)) { now = drugNames(before); only = now.map(function (n) { return n.g; }); }
       var all = now.concat(drugNames(before).filter(function (d) { return !now.some(function (n) { return n.g === d.g; }); })).slice(0, 10);
-      if (!now.length || (all.length < 2 && !kid)) return Promise.resolve(null);
+      // "Propranolol for prevention?" in a woman with asthma and migraine got asthma steps and no warning (locked test 2026-12-19).
+      var lung = (q + " . " + before).replace(RULED_OUT, " "), tight = /\b(?:asthma\w*|bronchospasm)\b/i.test(lung) ? now.filter(function (n) { return /^(?:propranolol|nadolol|timolol|sotalol|carvedilol|labetalol)\b/i.test(n.g); }) : [];
+      if (!now.length || (all.length < 2 && !kid && !tight.length)) return Promise.resolve(null);
       return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null]).then(function (x) {
         // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
         var may = PROPOSE_Q.test(q) || /\b(?:ok|okay|fine|safe|together|along with|combine|wrote|written|prescribed|advised|added|started|giving)\b/i.test(q);
         var lines = [], bad = [], dosed = [], seen = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
+        tight.forEach(function (n) { bad.push(n.g); lines.push("- **" + n.n + " in asthma:** avoid. It blocks the airway beta receptors and can cause severe bronchospasm."); });
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
           if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
@@ -2836,6 +2848,7 @@
   var PLACE_Q = /\b(?:where (?:to|do i|should i|shd i) (?:admit|treat)|(?:needs?|does (?:he|she|it) need|shift to|admit (?:to|in)) (?:the )?(?:icu|hdu|ward)|icu or|ward or|send (?:him|her|them|pt|patient)?\s?home|discharge (?:him|her|the patient|pt)|(?:can|should|shd) (?:i|we|he|she) (?:be )?(?:admit|discharge|refer))/i;
   /* The protocol's own one-paragraph plan leads the first answer. Single lines alone were side details: "new TB, regimen?" got the isoniazid-resistant
    * regimen, iron deficiency "recurrent IDA: long-term iron" (common questions, 2026-12-19). */
+  function emergencyLine(d) { var x = []; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (/^Emergency:/.test(t)) x.push(t); }); }); return x.slice(0, 1); }
   function shortPlan(d) { return d && d.summary ? "**In short:** " + String(d.summary).trim() + "\n\n" : ""; }
   function nowLines(d, pkg, sure) {
     var now = String(pkg && pkg.question || ""), past = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" "), kid = isChildQ(now) || isChildQ(past);
@@ -2853,6 +2866,7 @@
     // "pco2 78 ph 7.24" got oxygen, nebulisers and no NIV (2026-12-19).
     if (first.length && /\bpa?co2\b/i.test(now) && /\bph\D{0,4}7\.(?:[0-2]\d?|3[0-5]?)(?!\d)/i.test(now)) first = all.filter(function (a) { return /^niv if\b/i.test(a.t); }).slice(0, 1).concat(first);
     // "Which IV drug to drop the BP?": the line on that drug leads, not the transfer times.
+    if (/\b(?:gtn|ntg|nitro\w*|nitrates?|sorbitrate|isosorbide)\b/i.test(now) && /\bbp\D{0,5}(?:[4-8]\d|9[0-4]) ?\/|\bhypotens\w*|\brv (?:infarct\w*|mi)\b/i.test(now)) first = all.filter(function (a) { return /\bavoid nitrates\b/i.test(a.t) || /^nitrates?\b[^.]*\bunless hypotension/i.test(a.t); }).sort(function (a, b) { return /avoid nitrates/i.test(b.t) - /avoid nitrates/i.test(a.t); }).concat(first).slice(0, 4);
     if (/\bnitrates\b/.test(wardWords(now))) all.sort(function (a, b) { return /^nitrates?\b/i.test(b.t) - /^nitrates?\b/i.test(a.t); });
     // "Magnesium loading dose at once (below)" came with nothing below it (a fitting mother, Mac replay 2026-12-19).
     first.slice().forEach(function (a) { if (/\(below\)/.test(a.t)) all.filter(function (b) { return b.k === "drug" && foldSp(a.t).indexOf(foldSp(b.t).split(/[^a-z]+/)[0]) >= 0; }).sort(function (x, y) { return x.i - y.i; }).slice(0, 2).forEach(function (b) { first.push(b); }); });
@@ -2865,7 +2879,7 @@
   var RX_Q = /\b(?:empiric\w*|treatment|treat|antibiotics?|abx|which drug|what drug|rx)\b/i;
   var LATER_Q = /\b(?:lifelong|life long|long[- ]term|for how long|rest of (?:his|her) life|counsel\w*|parents? (?:are |r )?(?:panick\w*|asking|worried)|attenders? (?:are |is )?asking)\b/i;
   var NOT_PLAN = /\b(?:compare|vs|versus|why|explain|mechanism|trial|study|note|summary|summari[sz]e|mcqs?|side effects?|interact\w*|safe(?! (?:antibiotics?|abx|drugs?|medicines?|tablets?|pain ?killers?))|criteria|differential|dd|ddx|diagnosis)\b/i;
-  var NUMBER_Q = /\b(?:dos(?:e|es|age)|(?:fluid|infusion|drip) rate|rate of (?:fluid|infusion)|how much)\b/i;
+  var NUMBER_Q = /\b(?:dos(?:e|es|age)|(?:fluid|infusion|drip) rate|rate of (?:fluid|infusion|insulin)|insulin rate|how much)\b/i;
   var DRUG_ASK = /\b(?:which|what|first) (?:(?:four|4|two|long[- ]term|oral|iv|acute) ){0,2}(?:drugs?|injections?|inhalers?|tablets?|medicines?|antibiotics?|pills?|creams?|ointments?|controllers?|preventers?)\b|\binjection ?\?/i;
   // Sugar 28, unconscious: glucose tablets and juice led the answer (2026-12-19). Nothing goes by mouth.
   var CANT_SWALLOW = /\bunconscious|\bunresponsive|\bcomatose|\bcan ?no?'?t swallow|\bnil by mouth\b|\bfitting\b|\bconvulsing\b/i, BY_MOUTH = /\boral(?:ly)?\b|\bby mouth\b|\bjuice\b|\bswallow/i, NOT_MOUTH = /\b(?:iv|im|sc|intraven\w*|intramusc\w*|intranasal|buccal|nasogastric|tube)\b/i;
@@ -2928,6 +2942,9 @@
         if (!d) return "";
         d = forPregnancy(d, pkg);
         var L1 = whole ? planLines(d, pkg) : nowLines(d, pkg, sure);
+        // "Which tablet" for a cauda equina picture left nothing but the summary: the page's act-now steps stand in.
+        if (whole && !L1.length) L1 = ((d.sections || []).filter(function (s) { return s.kind === "immediate"; })[0] || { items: [] }).items.slice(0, 3);
+        if (!sure && L1.length) L1 = emergencyLine(d).concat(L1).filter(function (t, i, a) { return a.indexOf(t) === i; });
         // "Give empirical treatment" for an eschar got two lines about doxycycline and no dose (Mac replay 2026-12-19).
         if (!whole && !sure && RX_Q.test(String(pkg && pkg.question || "")) && !L1.some(function (t) { return DOSE_IN_TEXT.test(t); })) L1 = L1.slice(0, 2).concat((d.drugs || []).slice(0, 2).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
         var plan = !((pkg && pkg.history) || []).length ? shortPlan(d) : "";
