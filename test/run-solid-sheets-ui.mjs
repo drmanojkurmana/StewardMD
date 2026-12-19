@@ -129,6 +129,7 @@ try {
   const note = await ev(`(function(){ var n = document.querySelector('#homeV2 .hrf-greet-note'); if (!n) return null; return getComputedStyle(n).letterSpacing; })()`);
   ok(note === null || note === 'normal' || note === '0px', `greeting note keeps normal letter spacing (got ${note})`);
 
+  console.log('covers: ' + JSON.stringify(await ev(`[].slice.call(document.querySelectorAll('body *')).filter(function (e) { var c = getComputedStyle(e); if (c.position !== 'fixed' || c.display === 'none' || c.visibility === 'hidden') return false; var r = e.getBoundingClientRect(); return r.width >= innerWidth * 0.9 && r.height >= innerHeight * 0.9; }).map(function (e) { var c = getComputedStyle(e); return e.tagName + '#' + e.id + '.' + String(e.className).split(' ').slice(0, 2).join('.') + ' z' + c.zIndex + ' op' + c.opacity + ' pe' + c.pointerEvents + ' bg' + c.backgroundColor + ' img' + (c.backgroundImage !== 'none'); })`)));
   await shot('home');
   /* 1. Home scrolled so the Clinical Tools heading sits in the lower part of the screen, as in his picture. */
   await ev(`(function(){ var h = document.getElementById('rnavToolsH'); if (!h) return 0; var sc = null; for (var e = h.parentElement; e; e = e.parentElement) { var cs = getComputedStyle(e); if (/(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 20) { sc = e; break; } } var r = h.getBoundingClientRect(); var want = innerHeight * 0.72; if (sc) sc.scrollTop += r.top - want; else window.scrollBy(0, r.top - want); return 1; })()`);
