@@ -1,0 +1,94 @@
+{
+ "id": "leprosy-india",
+ "title": "Leprosy (Hansen's disease) (India, NLEP and WHO)",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "india",
+ "setting": "Primary care, dermatology clinic",
+ "aliases": [
+  "leprosy",
+  "hansen's disease",
+  "hansen disease",
+  "paucibacillary leprosy",
+  "multibacillary leprosy",
+  "MDT leprosy",
+  "lepra reaction",
+  "type 1 reaction",
+  "erythema nodosum leprosum",
+  "ENL"
+ ],
+ "summary": "Diagnose on any one of: definite loss of sensation in a pale or reddish patch, a thickened nerve with sensory loss or weakness, or acid-fast bacilli on slit-skin smear. Since 1 April 2025 India gives three drugs (rifampicin, dapsone and clofazimine) to every patient: 6 months for paucibacillary and 12 months for multibacillary leprosy.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Diagnose",
+   "items": [
+    "One cardinal sign is enough: definite loss of sensation in a pale or reddish skin patch; a thickened or enlarged peripheral nerve with loss of sensation or weakness; or acid-fast bacilli in a slit-skin smear.",
+    "Test sensation in every pale patch. Feel the ulnar, common peroneal, posterior tibial and great auricular nerves.",
+    "Check hands, feet and eyes for weakness, numbness, ulcers and poor eye closure."
+   ]
+  },
+  {
+   "kind": "recognise",
+   "title": "Classify",
+   "items": [
+    "Paucibacillary (PB): 1 to 5 skin lesions and no bacilli on smear.",
+    "Multibacillary (MB): more than 5 skin lesions, or nerve involvement, or bacilli on smear."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "PB: rifampicin, dapsone and clofazimine for 6 months.",
+    "MB: the same three drugs for 12 months.",
+    "Use the free age-matched MDT blister pack from the national programme (NLEP). Rifampicin is given once a month under supervision; dapsone and clofazimine are taken daily.",
+    "PB patients already on the older two-drug regimen on 31 March 2025 finish that regimen.",
+    "Rifampicin resistance: refer. It needs second-line drugs for 24 months.",
+    "Clofazimine darkens the skin. This fades within months of stopping.",
+    "Notify the case and examine household contacts."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "Reactions: act the same day",
+   "items": [
+    "Type 1 (reversal): patches become red and swollen, with tender nerves or new weakness. Type 2 (ENL): crops of painful red nodules with fever.",
+    "Reactions can occur before, during or after treatment and can damage nerves permanently. Do not stop MDT.",
+    "New weakness, nerve pain or a painful red eye: refer urgently for steroid treatment."
+   ]
+  },
+  {
+   "kind": "prevention",
+   "title": "Contacts",
+   "items": [
+    "Single-dose rifampicin may be given to contacts aged 2 years and above after excluding leprosy and tuberculosis, if there is no other contraindication."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Rifampicin, dapsone and clofazimine (MDT)",
+   "dose": "Use the age-matched blister pack: PB 6 months, MB 12 months",
+   "notes": "Check the pack for the doses for age. Before dapsone, ask about G6PD deficiency."
+  }
+ ],
+ "sources": [
+  {
+   "org": "DGHS, Ministry of Health and Family Welfare, India",
+   "title": "Revised treatment regimen for PB and MB leprosy cases in India",
+   "year": 2025,
+   "url": "https://nhm.goa.gov.in/wp-content/uploads/2025/04/D.O-Letter-Revised-Treatment.pdf"
+  },
+  {
+   "org": "WHO",
+   "title": "Guidelines for the diagnosis, treatment and prevention of leprosy",
+   "year": 2018,
+   "url": "https://www.who.int/publications/i/item/9789290226383"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

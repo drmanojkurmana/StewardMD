@@ -71,6 +71,13 @@ test("a runaway dose list is stopped and never shown (atropine, 2026-12-17)", ()
   }
 });
 
+test("a list that repeats with only the numbers changing is stopped (iron, every-4-weeks, 2026-12-19)", () => {
+  let iron = "Give intravenous iron 10 mg/kg over 1 hour daily for 3 days"; for (let i = 0, d = 5; i < 14; i++, d /= 2) iron += ", then " + d + " mg/kg daily for 3 days";
+  let wk = "- Check liver enzymes at weeks 4"; for (let i = 8; i < 160; i += 4) wk += ", " + i;
+  for (const l of [iron, wk]) { assert.equal(M.isLooping(l), true, l.slice(0, 40)); assert.ok(M.cutRunaway(l).length < 80, M.cutRunaway(l)); }
+  for (const ok of ["- Tenecteplase: under 60 kg 30 mg, 60 to under 70 kg 35 mg, 70 to under 80 kg 40 mg, 80 to under 90 kg 45 mg, 90 kg or more 50 mg.", "- Vaccines at 6, 10 and 14 weeks, 9 months, 16 months, 5, 10 and 16 years.", "- Rabies: days 0, 3, 7, 14 and 28."]) assert.equal(M.isLooping(ok), false, ok);
+});
+
 test("treatment pages reach the model as plain text and never end inside a dose", () => {
   const row = (l, w) => `{"line":"${l}","what":"${w}","source":"CMDT 2025 (64th ed.)","gold":true}`;
   const t = M.cleanPassage([row("supportive", "Wash the skin (e.g., soap and water)."), row("first-line", "Atropine 2 mg IV; if no response, repeat with escalating doses (e.g., doubling the dose each time)."), row("second-line", "Pralidoxime 1\u20132 g IV over 30 min")].join(" "));
