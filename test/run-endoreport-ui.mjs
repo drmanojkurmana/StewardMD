@@ -1,7 +1,7 @@
 /* Endoscopy Clinical Reporting: headless-browser replay test of the real app (CDP, like run-abx-ui.mjs).
  *
  * A synthetic "endoscopy tower" is drawn on a canvas in the page: a dark room, a tilted monitor, and on it a round
- * endoscopic view whose picture changes between scenes, with mains-like flicker and noise. Its stream stands in for
+ * endoscopic view whose picture changes between scenes, with sensor noise (flicker bands on request). Its stream stands in for
  * the phone camera (getUserMedia is pointed at the canvas in this harness only). Speech is replayed as utterances with
  * measured timing, because this app build's Whisper gives no timing (the native change is in the draft PR).
  * Nothing here is patient data: the names and numbers are made up for the test.
@@ -75,9 +75,11 @@ const TOWER = `
     drawScreen();
     g.setTransform(A.a, A.b, A.c, A.d, A.e, A.f); g.drawImage(scr, 0, 0);
     g.setTransform(1, 0, 0, 1, 0, 0);
-    // mains-like flicker bands and sensor noise
+    // sensor noise, and mains-like flicker bands only when a check asks for them (window.__tower.flicker = true):
+    // since EndoScribe ERP8 a frame with flicker bands (banding > 0.35) is never proposed automatically, it goes to
+    // the clinician to choose, so the default scene is a clean view like a good capture.
     flick = (flick + 1) % 3;
-    g.fillStyle = "rgba(0,0,0,0.05)"; for (var y = (frame * 7) % 40; y < H; y += 40) g.fillRect(0, y, W, 14);
+    if (window.__tower && window.__tower.flicker) { g.fillStyle = "rgba(0,0,0,0.05)"; for (var y = (frame * 7) % 40; y < H; y += 40) g.fillRect(0, y, W, 14); }
     var id = g.getImageData(0, 0, W, H), d = id.data;
     for (var k = 0; k < d.length; k += 4 * 37) { var n = ((k * 13 + frame * 7) % 9) - 4; d[k] += n; d[k + 1] += n; d[k + 2] += n; }
     g.putImageData(id, 0, 0);
@@ -348,7 +350,10 @@ try {
   await waitFor(`document.querySelector('[data-act="new"][data-id="colon"]')`);
   await click('[data-act="new"][data-id="colon"]');
   ok(await waitFor(`document.querySelector('input[name=source][value=capture]')`), "the capture-device choice shows when the component is present");
-  await ev(`var f=document.getElementById("erpNewForm"); f.name.value="Harness Delta"; f.mrn.value="TEST-0004"; f.id2.value="IP-TEST-4"; f.querySelector('input[name=source][value=capture]').checked=true; f.querySelector('button[type=submit]').click(); return 1;`);
+  await ev(`var f=document.getElementById("erpNewForm"); f.name.value="Harness Delta"; f.mrn.value="TEST-0004"; f.id2.value="IP-TEST-4"; var r=f.querySelector('input[name=source][value=capture]'); r.checked=true; r.dispatchEvent(new Event("change", { bubbles: true })); return 1;`);
+  // since EndoScribe ERP9 a capture case needs the video input chosen; with one connected device it is preselected
+  ok(await waitFor(`document.getElementById("erpTower") && !document.getElementById("erpTowerBox").hidden && document.getElementById("erpTower").value==="h1"`, 6000), "the one connected capture device is listed and chosen");
+  await ev(`document.getElementById("erpNewForm").querySelector('button[type=submit]').click(); return 1;`);
   ok(await waitFor(`ENDOREPORT._state().pipe && ENDOREPORT._state().pipe.status.state==="live"`), "the capture device starts");
   ok(await ev(`return ENDOREPORT._state().pipe.status.origin;`) === "digital", "frames from a capture device are labelled digital, not monitor photographs");
   ok(await waitFor(`ENDOREPORT._state().pipe.ring.items.length >= 8`, 15000), "capture-device frames enter the 30-second buffer");
