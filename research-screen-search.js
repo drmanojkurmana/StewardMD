@@ -371,7 +371,7 @@
     h.push('<h3 class="rmd-card-heading">Quick Search (All Online Sources)</h3>');
     h.push('<p class="rmd-muted" style="margin-top:0;">Type any topic in plain words. Searches PubMed, Europe PMC, and Crossref together (0 MaiK tokens) so you can add papers directly.</p>');
     h.push('<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;">');
-    h.push('<input type="search" id="rmd_topic_q" value="' + esc(st.topicQuery) + '" maxlength="500" placeholder="e.g. BCG vaccine tuberculosis randomised trial" aria-label="Search topic across PubMed, Europe PMC, and Crossref" style="flex:1 1 220px;min-width:0;">');
+    h.push('<input type="search" id="rmd_topic_q" value="' + esc(st.topicQuery) + '" maxlength="500" placeholder="e.g. BCG vaccine tuberculosis randomised trial" aria-label="Search topic across PubMed, Europe PMC, and Crossref" style="flex:1 1 220px;min-width:0;min-height:44px;padding:10px 14px;border-radius:12px;font-size:15px;box-sizing:border-box;">');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="topic-search"' + (st.topicBusy ? " disabled" : "") + '>' + (st.topicBusy ? "Searching…" : "Search All Sources") + '</button>');
     h.push('</div>');
     h.push('<p class="rmd-field-hint" style="margin:6px 0 0;">Search words go to PubMed, Europe PMC, Crossref, ClinicalTrials.gov and OpenAlex (mostly US-hosted). Do not type patient information.</p>');
@@ -799,6 +799,9 @@
         if (mySeq !== seq) return;
         try { saveLocalStub(); } catch (e) {}
         st.topicStudyAdded[tk] = true;
+        if (SMD.screens && SMD.screens.screening && typeof SMD.screens.screening.invalidate === "function") {
+          SMD.screens.screening.invalidate(project && project.id);
+        }
         render(container);
       }).catch(function (err) {
         delete st.topicStudyAdding[tk];
@@ -862,6 +865,9 @@
       }
       var run = data.searchRun;
       st.runs.unshift(run);
+      if (SMD.screens && SMD.screens.screening && typeof SMD.screens.screening.invalidate === "function") {
+        SMD.screens.screening.invalidate(project && project.id);
+      }
       st.announce = (data && data.notice)
         ? String(data.notice)
         : (dbLabel(run.database) + " search complete: " + run.resultCount + " records. The full ID list is archived for replay.");
@@ -896,6 +902,9 @@
       if (mySeq !== seq) return;
       st.importBusy = false;
       st.importResult = (data && data.import) || data || {};
+      if (SMD.screens && SMD.screens.screening && typeof SMD.screens.screening.invalidate === "function") {
+        SMD.screens.screening.invalidate(project && project.id);
+      }
       st.importPreview = null;
       st.importFileName = "";
       importFile = null;

@@ -4385,7 +4385,8 @@
         var targetScreen = lockState.targetTab || (lockState.iecMissing ? "iec" : (screenName === "manuscript" ? "masterchart" : "iec"));
         var ctaLabel = lockState.ctaLabel || (lockState.iecMissing ? "Fix: Ethics approval" : "Fix: Upload Master chart");
         nextBtn.textContent = ctaLabel;
-        nextBtn.removeAttribute("data-help-sel");
+        if (lockState.fixSel) nextBtn.setAttribute("data-help-sel", lockState.fixSel);
+        else nextBtn.removeAttribute("data-help-sel");
         nextBtn.setAttribute("data-help-fallback", targetScreen);
       }
       banner.setAttribute("data-rmd-step-locked", "1");

@@ -739,3 +739,11 @@ test("the 177 disease pages: each opens by its name, and a sign named on the way
     for (const q of ["25m neck stiffness, fever, petechial rash", "mole on the back growing", "legs hanging from bed"]) assert.equal(C.protocolOf(q), "", q);
   } finally { globalThis.fetch = was; }
 });
+
+test("a named NSAID on a page that forbids it gets that line; a page that treats with one does not", () => {
+  const doc = (id) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8"));
+  assert.match(L.decisive(doc("hip-fracture"), "hip fracture can i give diclofenac for pain")[0], /^Do not use NSAIDs/);
+  assert.match(L.decisive(doc("dengue"), "dengue day 4, can i give brufen for fever")[0], /NSAIDs/);
+  assert.deepEqual(L.decisive(doc("hip-fracture"), "hip fracture can i give paracetamol"), []);
+  for (const id of ["renal-colic-and-kidney-stones", "acute-gout", "osteoarthritis", "acute-pericarditis"]) assert.deepEqual(L.decisive(doc(id), "can i give diclofenac"), [], id);
+});

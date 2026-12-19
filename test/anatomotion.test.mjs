@@ -60,6 +60,56 @@ for (const [P, nBones] of [[UP, 80], [LO, 38], [TR, 63], [HN, 53]]) test('geomet
   check(MAN.arteries, 'arteries');
 });
 
+// Digastric: the intermediate tendon rides the hyoid (fibrous sling), so swallowing lifts both bellies with it.
+test('digastric tendon rides the hyoid', () => {
+  const M = HN.man, hy = M.segs.indexOf('hyoid'), d = M.muscles.find((m) => m.id === 'digastric');
+  assert.ok(hy >= 0 && d && d.mesh);
+  assert.ok(d.chain.includes(hy), 'hyoid is on the digastric chain');
+  assert.equal(d.vseg, hy, 'length runs through the tendon on the hyoid');
+  const sk = new Uint8Array(HN.buf, d.skin, d.n * 8);
+  let on = 0; for (let i = 0; i < d.n; i++) for (let k = 0; k < 4; k++) if (sk[i * 8 + k] === hy && sk[i * 8 + 4 + k] > 128) { on++; break; }
+  assert.ok(on / d.n > 0.03 && on / d.n < 0.6, 'the tendon part, not the whole muscle, follows the hyoid (' + (on / d.n).toFixed(3) + ')');
+});
+
+// Drawn nerves: every pack carries its Z-Anatomy nerves, each skinned on the pack's own segments, and the chosen muscle
+// lights its nerve with the trunk it branches from (owner: "a", Dec 19). Nerves with no model keep name + roots.
+test('nerves: drawn in every pack, the right one lights for a muscle, the path runs back to its trunk', () => {
+  const lit = (P, id) => {
+    const f = FACTS.muscles.find((m) => m.id === id); assert.ok(f, id);
+    const E = { nerves: P.man.nerves.map((e) => ({ userData: { key: e.key, re: new RegExp(e.match, 'i'), parent: e.parent || null } })) };
+    return [...T.litNerves(E, f)].sort().join(',');
+  };
+  for (const [P, n] of [[UP, 19], [LO, 12], [TR, 4], [HN, 5]]) {
+    const MAN = P.man; assert.equal(MAN.nerves.length, n, MAN.region + ' nerve count');
+    const keys = new Set(MAN.nerves.map((e) => e.key));
+    for (const e of MAN.nerves) {
+      assert.ok(e.pos >= 0 && e.pos + e.n * 6 <= MAN.bytes && e.skin + e.n * 8 <= MAN.bytes, e.key + ' inside the buffer');
+      if (e.parent) assert.ok(keys.has(e.parent), e.key + ' parent exists');
+      const sk = new Uint8Array(P.buf, e.skin, e.n * 8);
+      for (let i = 0; i < e.n; i += 53) {
+        assert.ok(Math.abs(sk[i * 8 + 4] + sk[i * 8 + 5] + sk[i * 8 + 6] + sk[i * 8 + 7] - 255) <= 2, e.key + ' weights sum to 1');
+        for (let k = 0; k < 4; k++) assert.ok(sk[i * 8 + k] < MAN.segs.length, e.key + ' segment in range');
+      }
+      // every nerve except a plexus that only lights as a parent is named by at least one muscle of its pack
+      const own = FACTS.muscles.filter((m) => m.limb === MAN.region);
+      if (e.key !== 'plexus') assert.ok(own.some((m) => new RegExp(e.match, 'i').test(m.nerve.split(';').filter((c) => !/sensory|sensation/i.test(c)).join(';'))), e.key + ' supplies a muscle of ' + MAN.region);
+    }
+  }
+  assert.equal(lit(UP, 'biceps_brachii'), 'musculocutaneous,plexus');
+  assert.equal(lit(UP, 'supinator'), 'plexus,radial,radial_deep');
+  assert.equal(lit(UP, 'flexor_digitorum_profundus'), 'ain,median,plexus,ulnar');
+  assert.equal(lit(UP, 'serratus_anterior'), 'long_thoracic');
+  assert.equal(lit(UP, 'trapezius'), 'accessory');
+  assert.equal(lit(LO, 'tibialis_anterior'), 'common_fibular,deep_fibular,sciatic');
+  assert.equal(lit(LO, 'gluteus_medius'), 'sup_gluteal');
+  assert.equal(lit(LO, 'gluteus_maximus'), '');                                     // inferior gluteal nerve: no model
+  assert.equal(lit(TR, 'external_oblique'), 'intercostal');
+  assert.equal(lit(TR, 'diaphragm'), '');                                           // phrenic nerve: no model
+  assert.equal(lit(HN, 'masseter'), 'v3');
+  assert.equal(lit(HN, 'digastric'), 'facial,mylohyoid,v3');
+  assert.equal(lit(HN, 'sternocleidomastoid'), 'accessory');
+});
+
 test('facts: 50 upper limb, 50 lower limb, 24 trunk and 45 head and neck muscles, 167 with a 3D model, signed-off v3 review', () => {
   assert.equal(FACTS.muscles.length, 169);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'head_neck').length, 45);
@@ -215,7 +265,7 @@ for (const [P, limb] of [[UP, 'upper_limb'], [LO, 'lower_limb'], [TR, 'trunk'], 
   const MAN = P.man, E = T.rig();
   let good = 0, total = 0; const off = [];
   for (const f of FACTS.muscles.filter((m) => m.limb === limb)) {
-    const e = MAN.muscles.find((x) => x.id === f.id); if (!e.mesh) continue;
+    const e = MAN.muscles.find((x) => x.id === f.id); if (!e || !e.mesh) continue;   // no-model muscles are not in the pack
     for (const [mv, r] of Object.entries(f.roles)) {
       if (r < 1 || ISO.has(mv)) continue;
       T.applyPose(E, T.poseAt(mv, 0)); const a = T.muscleLen(E, e);

@@ -160,6 +160,21 @@ ap, at = merge([prep(*dag(fj), 3000) for fj, _ in ART])
 limb_keys = ['hip', 'femur', 'tibia', 'fibula', 'patella', 'talus', 'calcaneus', 'navicular', 'cuboid', 'cun_med', 'cun_int', 'cun_lat',
              'mt1', 'mt2', 'mt3', 'mt4', 'mt5', 'hx_p', 't2_p', 't3_p', 't4_p', 't5_p']
 art_chain = [SEG['pelvis'], SEG['femur'], SEG['leg'], SEG['foot'], SEG['hx_p'], SEG['toes']]
+
+# ---------------------------------------------------------------- nerves (Z-Anatomy, right side)
+NERVES = [(k, l, [p + '_r' for p in ps], m, par) for k, l, ps, m, par in [
+    ('femoral', 'Femoral nerve', ['Femoral_nerve'], 'femoral nerve', None),
+    ('obturator', 'Obturator nerve', ['Obturator_nerve', 'Anterior_branch_of_obturator_nerve', 'Posterior_branch_of_obturator_nerve'], 'obturator nerve', None),
+    ('sup_gluteal', 'Superior gluteal nerve', ['Superior_gluteal_nerve'], 'superior gluteal', None),
+    ('piriformis', 'Nerve to piriformis', ['Nerve_to_piriformis_muscle'], 'nerve to piriformis', None),
+    ('quadratus_femoris', 'Nerve to quadratus femoris', ['Nerve_to_quadratus_femoris_muscle'], 'quadratus femoris', None),
+    ('sciatic', 'Sciatic nerve', ['Sciatic_nerve'], 'sciatic', None),
+    ('tibial', 'Tibial nerve', ['Tibial_nerve'], 'tibial nerve', 'sciatic'),
+    ('med_plantar', 'Medial plantar nerve', ['Medial_plantar_nerve'], 'medial plantar', 'tibial'),
+    ('lat_plantar', 'Lateral plantar nerve', ['Lateral_plantar_nerve'], 'lateral plantar', 'tibial'),
+    ('common_fibular', 'Common fibular nerve', ['Common_fibular_nerve'], 'common fibular', 'sciatic'),
+    ('deep_fibular', 'Deep fibular nerve', ['Deep_fibular_nerve', 'Muscular_branches_of_deep_fibular_nerve'], 'deep fibular', 'common_fibular'),
+    ('sup_fibular', 'Superficial fibular nerve', ['Superficial_fibular_nerve'], 'superficial fibular', 'common_fibular')]]
 ART_LABEL = 'Arteries of the lower limb'
 CREDIT = ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. '
           'Smoothed, recoloured, rigged and animated by StewardMD.',

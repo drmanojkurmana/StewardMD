@@ -36,13 +36,12 @@ test("native streams over the PRISTINE fetch, not the buffering bridge", () => {
 });
 
 test("if the pristine fetch is missing we keep the old behaviour rather than buffering", () => {
-  assert.match(block, /if \(isNative && \(!nativeStreamOn \|\| !pristine\)\) return fallback\(\);/,
+  assert.match(block, /if \(isNative && !pristine\) return fallback\(\);/,
     "streaming through a buffering transport would be worse than not streaming");
 });
 
-test("it is reversible from the device", () => {
-  assert.match(block, /smd_maik_native_stream/);
-  assert.match(block, /!== "0"/, "default ON, '0' reverts");
+test("streaming has no off switch (owner, 2026-12-20)", () => {
+  assert.doesNotMatch(SRC, /smd_maik_native_stream/);
 });
 
 test("SAFETY: a deadline settles even when abort is ignored (the #562 hang)", () => {

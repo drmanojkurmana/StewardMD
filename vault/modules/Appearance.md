@@ -22,3 +22,15 @@ The user updated the selection to Black: a pure black canvas with near-black rai
 - KardiQ X `.kx-dc-card` (ECG of the Day) text uses `--kx-text` in glass themes (it was white on near-white).
 - KardiQ analysis and ThoreX processing screens are dark-designed (white h1): their root and top bar stay `#0d1922`.
 - Audit method: scan appearance.css glass selectors against base rules that set white text or dark backgrounds.
+- Sheets and pop-up dialogs are solid where the phone cannot blur (owner 2026-12-19, Android, section 5; his pick
+  "B": glass where the phone can blur, solid where it can't): `.hv-sheet`, `.rds-sheet`, `.rds-dialog`, Settings
+  `.sw-sheet` and confirm box, `.ml-sheet`, `#smdAfSheet` dialog, the KardiQ X and ThoreX permission sheets and the
+  KardiQ PDF card. Scoped to `html.smd-noblur` (set by `fastup-blur.js` on Android, low-memory phones and Reduce
+  Transparency) plus an `@supports not (backdrop-filter)` copy, in every appearance including Standard. Where the
+  blur works (iPhone, iPad) sheets keep their glass, including home.js "Sheets v4" liquid glass (sheetui3). The glass
+  relied on the blur; fastup-blur turns it off on Android but only makes a plain rgba `background-color` solid, so a
+  gradient or color-mix background stayed see-through and Home's Clinical Tools text showed under the Drugs &
+  Interactions rows. Check: `test/run-solid-sheets-ui.mjs` (workflow `solid-sheets-ui.yml`, phone as Android +
+  iPad as iOS, light + dark; checks solid with smd-noblur and glass without) and `test/solid-sheets.test.mjs`.
+- `.hrf-greet-note` (the small line under "Dr <name>") sets `letter-spacing:0`: it inherited -0.48px from
+  `.rnav-hi` (24px at -.02em), which squeezed the 12.5px note.

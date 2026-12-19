@@ -13413,3 +13413,22 @@ answer". Neither MaiK Cloud, the on-device model nor EmbeddingGemma calls tools,
 - "mcqs" with no topic asks which subject or topic. Insulin opens its own calculator with the words read in; MaiK never
   writes an insulin dose. A child's dose opens the dose calculator only when age AND weight are given.
 - Not filled: scores made of tick boxes or choices (Child-Pugh, CHA2DS2-VASc, Wells). They open for the doctor to tick.
+
+## 2026-12-20 MaiK asks before writing over a Knowledge Base page, and always streams
+Owner: "why not ask still want agent write answer ? or stream answer rather than suddenly display agents answer. make a
+hardrule streaming is always on."
+- An exact Knowledge Base match ends the turn. "Write answer" under it starts MaiK; no model runs before that tap.
+  Regenerate, Try again, Let MaiK answer and an attached photo go straight to MaiK.
+- Every answer in the chat turn is typed out where it is painted (`onDelta`, `_typeOut`), whatever the engine sent: live
+  stream, replay, offline card, lookup. About 3 s when it all lands at once. Overrides the 2026-08-24 choice to show a
+  slow answer almost at once.
+- `smd_maik_stream` and `smd_maik_native_stream` are gone. Do not add an off switch.
+- Kept: for 30 s (was 3 min) after a dead native stream, the next question uses the whole-answer call, so one question
+  is not paid for twice. It is still typed out.
+- Not covered: "Research on the web" results still appear in one piece.
+
+## 2026-12-19 AnatoMotion stage 5: drawn 3D nerves from Z-Anatomy
+Owner said yes ("a") to drawn nerve paths. BodyParts3D has no limb nerves; Z-Anatomy (already in the app's atlas) does.
+Each pack now carries its nerves, skinned over the bones like the arteries so they bend with the joints. A muscle lights
+its nerve and the trunk it branches from (pattern match on the motor nerve text, so the facts stay the one source).
+Nerves with no 3D model are not invented: those muscles keep the nerve name and root strip, with a one-line note.

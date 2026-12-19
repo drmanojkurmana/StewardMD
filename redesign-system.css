@@ -1186,7 +1186,7 @@ html #homeV2#homeV2.rnav .hrf-tabbar{padding:13px 6px max(2px,calc(env(safe-area
 #homeV2.rnav .hrf-greet{display:flex;flex-direction:column;gap:1px;margin-top:5px;max-width:64%}
 #homeV2.rnav .hrf-greet-line{font:500 24px/1.18 var(--rds-font);letter-spacing:-.01em;color:#fff;overflow-wrap:anywhere}
 #homeV2.rnav .hrf-greet-name{font:700 27px/1.18 var(--rds-font);letter-spacing:-.01em;color:var(--hrf-mint);overflow-wrap:anywhere}
-#homeV2.rnav .hrf-greet-note{font:500 12.5px var(--rds-font);color:#A9D6CF;margin-top:4px}
+#homeV2.rnav .hrf-greet-note{font:500 12.5px var(--rds-font);letter-spacing:0;color:#A9D6CF;margin-top:4px}
 #homeV2.rnav .hrf-qrow{gap:8px}
 #homeV2.rnav .hrf-qa-btn,#homeV2.rnav .hrf-qc{height:84px;min-height:84px;box-sizing:border-box;padding:11px 3px 9px;border:1px solid var(--hrf-line);border-radius:17px;background:var(--hrf-tile);color:var(--hrf-ink);box-shadow:var(--hrf-shadow);font:600 12.5px var(--rds-font);gap:6px;justify-content:center}
 #homeV2.rnav .hrf-qc{height:78px;min-height:78px}

@@ -712,16 +712,30 @@
         return;
       }
       if (!pending) return;
+      startCard(pending);
+    });
+    /* A DOWNLOAD THAT IS ALREADY RUNNING (owner's Android, 2026-12-19: "Once I switch app or go back to app home page it
+     * stops downloading"). The download runs on in the updater whatever page is open, but this page used to forget it:
+     * coming back showed "Check for updates" and a new card from 0%, so it looked stopped. Now the page reattaches its
+     * card to the running download (native-ota.js keeps the meter on the download itself), at the point it has reached. */
+    var running = null; try { running = SMD_OTA.downloading ? SMD_OTA.downloading() : null; } catch (e) {}
+    if (running && running.pending && !ready) { pending = running.pending; startCard(running.pending); }
+    function startCard(pend) {
       installBtn.disabled = true;
       // The download card (native-ota.js progressUI): bar, MB, live speed and a speed graph, so people can see it working.
-      var pu = SMD_OTA.progressUI ? SMD_OTA.progressUI(root.querySelector("#otaProg")) : null;
+      var progEl = root.querySelector("#otaProg");
+      var pu = SMD_OTA.progressUI ? SMD_OTA.progressUI(progEl) : null;
       // While it downloads the status card is the whole section: no buttons, no duplicate status line.
       if (checkBtn) checkBtn.style.display = "none"; installBtn.style.display = "none"; if (pu && statusEl) statusEl.hidden = true;
-      SMD_OTA.install(pending, function (pct, label, info) {
+      // Restart straight into the new version only if this card is still on screen when the download lands; otherwise
+      // keep it and ask first (the doctor tapped Download, then went back to work).
+      var stillHere = function () { try { return !!(progEl && progEl.isConnected && progEl.offsetParent !== null && document.visibilityState !== "hidden"); } catch (e) { return false; } };
+      SMD_OTA.install(pend, function (pct, label, info) {
         if (pu && info) { if (statusEl) statusEl.textContent = "Downloading update"; pu.update(pct, label, info); }
         else if (statusEl) statusEl.textContent = label || ("Downloading… " + pct + "%");
-      }).then(function (res) {
-        if (res && res.ok) { if (pu) pu.done(); if (statusEl) statusEl.textContent = "Update ready, reopening…"; }
+      }, stillHere).then(function (res) {
+        if (res && res.ok && res.ready) { if (pu) pu.done(); if (statusEl) { statusEl.hidden = false; statusEl.textContent = "The update is downloaded. Restart the app to use it."; } }
+        else if (res && res.ok) { if (pu) pu.done(); if (statusEl) statusEl.textContent = "Update ready, reopening…"; }
         else {
           // Phrase it from the failure CODE, same vocabulary as the update banner. The raw code was
           // reaching the screen verbatim ("Install failed — download-failed"), which tells a doctor
@@ -740,7 +754,7 @@
           if (!pu || code === "missing") { if (pu) pu.fail(); installBtn.style.display = code === "missing" ? "none" : ""; if (checkBtn) checkBtn.style.display = ""; if (statusEl) statusEl.hidden = false; }
         }
       });
-    });
+    }
   }
 
   // Clinical workspace / specialty ("branch") selector — restored here because this file now OWNS

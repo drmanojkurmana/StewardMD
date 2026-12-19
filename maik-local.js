@@ -2611,6 +2611,7 @@
     for (var i = 0; i < HARMS.length; i++) if (HARMS[i][0].test(has)) return HARMS[i][1];
     return null;
   }
+  var NSAID_NAME = /\b(?:nsaids?|ibuprofen|brufen|combiflam|diclofenac|voveran|dynapar|aceclofenac|zerodol|naproxen|etoricoxib|ketorolac|ketanov|indomethacin|piroxicam|mefenamic|meftal|nimesulide|nise|lornoxicam)\b/i;
   function decisive(d, q) {
     var items = [], out = [], sg = LOW_SUGAR.exec(q || "");
     ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (x) { items.push(String(x)); }); });
@@ -2625,6 +2626,10 @@
       var NOT = /^p/i.test(yn[1]) ? /\bno prophylactic platelet|\btransfuse platelets for active bleeding/i : /^s/i.test(yn[1]) ? /^(?:no|avoid|do not (?:give|use)|never give) (?:routine )?(?:cortico)?steroids?\b/i : /^(?:(?:no|avoid|do not (?:give|use)) (?:role for |routine |prophylactic )*antibiotics?\b|antibiotics are not)/i;
       items.filter(function (x) { return NOT.test(x); }).slice(0, /^p/i.test(yn[1]) ? 2 : 1).forEach(function (x) { out.push(x); });
     }
+    // "Can I give diclofenac" in a hip fracture: the page says "Do not use NSAIDs" and no line reached the answer (Mac replay 2026-12-19).
+    // Only a warning that opens a sentence, on a page that does not treat with an NSAID: renal colic avoids them in CKD and gives them to everyone else.
+    if (PROPOSE_Q.test(q || "") && NSAID_NAME.test(q || "") && !((d && d.drugs) || []).some(function (x) { return NSAID_NAME.test(x.name + " " + x.dose); }))
+      items.filter(function (x) { return /(?:^|\. )(?:do not (?:use|give)|avoid|stop|no) [^.():]{0,40}\bNSAIDs?\b/i.test(x); }).slice(0, 1).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
     if (LYSE_Q.test(q || "")) {
       // "no h/o stroke or bleeding" rules it out, and "stroke 3 yrs back" is outside every limit on the list
       var words = foldSp(String(q).toLowerCase().replace(/\b(?:no|not|nil|denies|without|never)\b[^.,;?]*/g, " ").replace(/[^.,;?]*\b(?:\d+|many|few|several)\s*(?:yrs?|years?)\s+(?:back|ago)\b/g, " ")).split(/[^a-z]+/).filter(function (w) { return w.length > 4 && !LYSE_Q.test(w); }).map(function (w) { return w.slice(0, 6); });
@@ -3090,6 +3095,8 @@
       // "Which statin dose" got "Initiate a statin", "fluid rate" got the warning signs (common questions, 2026-12-19): a number was asked for and none came.
       var whole = act && r.text && planQ(pkg) && (own || r.text.indexOf(GENERAL_HEAD) >= 0 || doseOpen(r.text) || NUMBER_Q.test(String(pkg && pkg.question || "")) || DRUG_ASK.test(String(pkg && pkg.question || "")) || /^\W*(?:(?:overview|answer)\W+)?yes\b/i.test(r.text) || DOSE_IN_TEXT.test(r.text));   // a cited dose can still be the wrong plan's: 75 mL/kg of Ringer lactate for severe dehydration (locked test 2026-12-19)
       return (act ? protocolSays(pkg, act2 || whole ? 0 : 2.5, whole) : Promise.resolve("")).then(function (say) {
+        return say || !none || !act ? say : protocolSays(pkg, 0, true);   // "mastitis penicillin allergy": the checks emptied the answer and the doctor got an error (Mac replay 2026-12-19)
+      }).then(function (say) {
         if (say && whole) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
         if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
