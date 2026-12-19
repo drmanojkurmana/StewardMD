@@ -76,6 +76,8 @@ async function shot(name) {
   if (!SHOTS) return;
   try {
     await mkdir(SHOTS, { recursive: true });
+    await ev(`(document.getElementById('smdFlowCover')?.remove(), 1)`);   // onboarding's page cover, which a returning doctor never sees
+    await sleep(150);
     const r = await call('Page.captureScreenshot', { format: 'jpeg', quality: 72 });
     if (r.result?.data) await writeFile(join(SHOTS, `sht-${TAG}-${name}.jpg`), Buffer.from(r.result.data, 'base64'));
   } catch {}
@@ -118,7 +120,7 @@ try {
   await call('Page.navigate', { url: `http://localhost:${PORT}/` });
   ok(await until('!!(window.SMD_openRoute && window.SB)', 40000), 'app loaded');
   await sleep(1500);
-  await ev(`(['introPoster','splash','accountGate','introOverlay','smdBootSplash','frsSheet'].forEach(k => document.getElementById(k)?.remove()), 1)`);
+  await ev(`(['introPoster','splash','accountGate','introOverlay','smdBootSplash','frsSheet','smdFlowCover'].forEach(k => document.getElementById(k)?.remove()), 1)`);
   await ev(`(document.body.classList.toggle('dark', ${DARK}), document.documentElement.classList.toggle('dark', ${DARK}), 1)`);
   await ev(ALPHA);
 
