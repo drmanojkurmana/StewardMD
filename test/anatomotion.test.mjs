@@ -60,7 +60,7 @@ for (const [P, nBones] of [[UP, 80], [LO, 38]]) test('geometry pack ' + P.man.re
   check(MAN.arteries, 'arteries');
 });
 
-test('facts: 50 upper and 50 lower limb muscles, every one with a model or a plain reason, owner supinator roots', () => {
+test('facts: 50 upper and 50 lower limb muscles, every one with a model or a plain reason, owner checked supinator', () => {
   assert.equal(FACTS.muscles.length, 100);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'upper_limb').length, 50);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'lower_limb').length, 50);
@@ -77,9 +77,14 @@ test('facts: 50 upper and 50 lower limb muscles, every one with a model or a pla
   }
   for (const mv of moves) assert.ok(T.MOVES[mv], 'movement ' + mv + ' is animated');
   const sup = FACTS.muscles.find((m) => m.id === 'supinator');
-  assert.equal(sup.roots, 'C6 mainly, with C5 and sometimes C7');
-  assert.equal(sup.rootsLit.C6, 1);
-  assert.ok(sup.rootsLit.C5 < 1 && sup.rootsLit.C7 < sup.rootsLit.C5);
+  // owner check 2026-12-19: his text, deep branch of radial nerve (C7, C8)
+  assert.equal(sup.nerve, 'Deep branch of radial nerve');
+  assert.equal(sup.roots, 'C7, C8');
+  assert.deepEqual(sup.rootsLit, { C7: 1, C8: 1 });
+  assert.deepEqual(sup.origin, ['Lateral epicondyle, radial collateral and annular ligaments, and supinator crest of ulna']);
+  assert.deepEqual(sup.insertion, ['Proximal third of the radius']);
+  assert.ok(FACTS.muscles.find((m) => m.id === 'latissimus_dorsi').origin.some((o) => /inferior angle of the scapula/.test(o)), 'latissimus: the scapular slip');
+  assert.ok(FACTS.muscles.find((m) => m.id === 'flexor_digitorum_profundus').origin.some((o) => /interosseous membrane/.test(o)), 'FDP: the interosseous membrane');
   assert.deepEqual(FACTS.muscles.find((m) => m.id === 'trapezius').rootsLit, {}, 'trapezius: motor is cranial nerve XI, its C3 C4 are sensory');
   assert.deepEqual(FACTS.muscles.find((m) => m.id === 'biceps_femoris').rootsLit, { L5: 1, S1: 1, S2: 1 }, 'lower limb roots light on the L and S strip');
   assert.equal(FACTS.status, 'draft');

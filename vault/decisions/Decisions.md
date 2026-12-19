@@ -13365,3 +13365,9 @@ Owner (5ABC): complete the whole body, same quality, save tokens. The lower limb
 its own manifest rather than one whole-body pack, so the arm still opens fast and each limb downloads only when first
 opened. One engine rebuilds its scene on a limb switch. The pipeline was split into a shared core plus one file per limb.
 Back and trunk, then head and neck, follow the same pattern.
+
+## 2026-12-19 AnatoMotion: owner checked a sample of 10 muscles
+Nine were right. Supinator now uses his text: deep branch of radial nerve (C7, C8); lateral epicondyle, radial
+collateral and annular ligaments, and supinator crest of ulna to the proximal third of the radius. This replaces the
+2026-12-18 "C6 mainly" line (that came from myotome charts; the app keeps to Moore and Gray's tables). He also asked for
+latissimus dorsi's slip from the inferior angle of the scapula (FDP already listed the interosseous membrane).

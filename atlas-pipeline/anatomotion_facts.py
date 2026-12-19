@@ -4,7 +4,8 @@ Facts come from the AnatoMotion upper limb dataset (written from Gray's, Moore, 
 a sample pending), passed in as SRC. This script adds what the app needs on top:
   roles   which movements each muscle powers (1 = main mover, 0.5 = helper), from the dataset's own `actions` lines
   colour  one rich colour per muscle for the 3D view
-  owner decisions (2026-12-18): supinator roots shown as mainly C6, with C5 and sometimes C7.
+  owner decisions: 2026-12-19 he checked a sample of 10 (9 right); supinator is now his text, deep branch of radial nerve
+  (C7, C8), in the dataset itself (it replaces his 2026-12-18 "mainly C6"); latissimus dorsi gains the inferior angle slip.
 Usage: SRC=/mnt/project-files/kinetiq/upper-limb.json SRC_LOWER=/mnt/project-files/kinetiq/lower-limb.json \
        python3 atlas-pipeline/anatomotion_facts.py
 (the lower limb dataset is written by atlas-pipeline/anatomotion_lower_data.py)
@@ -135,8 +136,6 @@ ROLES = {
 PALETTE = ['#d8283b', '#b31b56', '#e0702a', '#c23a2c', '#9e2a6b', '#e2463f', '#cc5a1f', '#a8213f', '#d34a6a', '#b8462a']
 
 OWNER = {
-    'supinator': {'nerve_roots': 'C6 mainly, with C5 and sometimes C7', 'roots_lit': {'C6': 1, 'C5': 0.6, 'C7': 0.3},
-                  'drop_flag': True},
 }
 
 def roots_lit(s, order):
