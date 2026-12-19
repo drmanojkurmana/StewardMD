@@ -60,6 +60,10 @@ function load(fetchImpl) {
       removeItem: (k) => { delete store[k]; },
     },
     document: {
+      visibilityState: "visible",
+      _vl: [],
+      addEventListener: (t, f) => { if (t === "visibilitychange") g.document._vl.push(f); },
+      removeEventListener: (t, f) => { const i = g.document._vl.indexOf(f); if (i >= 0) g.document._vl.splice(i, 1); },
       getElementById: () => ({}),
       createElement: () => fakeNode(),
       head: fakeNode(),
@@ -359,4 +363,89 @@ test("Restart now: restartNow() applies the waiting update with set()", async ()
   assert.equal(res.ok, true);
   assert.deepEqual(u.sets.map((x) => x.id), ["abc"]);
   assert.equal(u.nexts.length, 0);
+});
+
+/* Owner's Android, 2026-12-19: "Once I switch app or go back to app home page it stops downloading". The download runs on
+ * in the updater; the page must find it again at the point it reached, not start a new card at 0%. */
+const setVis = (g, v) => { g.document.visibilityState = v; g.document._vl.slice().forEach((f) => f()); };
+test("leaving the page: a card opened later joins the running download where it is, not at 0%", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = fakeUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  const first = [];
+  const run = g.SMD_OTA.install(PENDING(), (pct, label, info) => { if (info) first.push(info); }, () => true);
+  await sleep(20);
+  assert.equal(g.SMD_OTA.downloading().version, "1009", "the running download can be found");
+  u.listeners.forEach((f) => f({ percent: 30 }));   // Android: 30% of the zip has landed
+  await sleep(5);
+  const later = [];
+  const again = g.SMD_OTA.install(PENDING(), (pct, label, info) => { if (info) later.push(info); }, () => true);
+  await sleep(20);
+  assert.equal(u.downloads.length, 1, "no second download");
+  assert.ok(later.length > 0 && later[0].pct >= 40, "the reopened card starts at the same point (got " + (later[0] && later[0].pct) + "%)");
+  assert.equal(later[0].est, false, "and it is the real figure, not a fresh estimate");
+  u.resolvers[0].res({ id: "abc" });
+  await Promise.all([run, again]);
+  assert.equal(g.SMD_OTA.downloading(), null, "nothing is downloading once it lands");
+});
+
+test("leaving the page: a tapped download that lands after the page closed is kept and asked about, not applied", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = readyUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  let onScreen = true;
+  const run = g.SMD_OTA.install(PENDING(), () => {}, () => onScreen);
+  await sleep(20);
+  onScreen = false;   // the doctor went back to Home
+  u.resolvers[0].res({ id: "abc", version: "1009" });
+  const res = await run;
+  assert.equal(res.ok, true); assert.equal(res.ready, true);
+  assert.equal(u.sets.length, 0, "no restart in the middle of work");
+  assert.equal(g.SMD_OTA.ready().id, "abc", "the update waits for the restart question");
+  g.localStorage.removeItem("smd_ota_ready"); await sleep(1600);   // lets the question's wait loop end
+});
+
+test("leaving the page: the card still on screen restarts into the update as before", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = readyUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin } };
+  const run = g.SMD_OTA.install(PENDING(), () => {}, () => true);
+  await sleep(20);
+  u.resolvers[0].res({ id: "abc", version: "1009" });
+  const res = await run;
+  assert.equal(res.ok, true);
+  assert.deepEqual(u.sets.map((x) => x.id), ["abc"]);
+});
+
+test("switching apps (iPhone): a download cut off in the background waits and starts again on return, with no error", async () => {
+  const g = load(() => new Promise(() => {}));
+  const u = fakeUpdater();
+  g.Capacitor = { Plugins: { CapacitorUpdater: u.plugin }, getPlatform: () => "ios" };
+  const seen = [];
+  const run = g.SMD_OTA.install(PENDING(), (pct, label, info) => { if (info) seen.push(info); }, () => true);
+  await sleep(20);
+  setVis(g, "hidden");                                           // switched to another app
+  u.resolvers[0].rej(new Error("The network connection was lost."));
+  await sleep(30);
+  assert.equal(u.downloads.length, 1, "nothing is retried while the app is away");
+  setVis(g, "visible");                                          // back in StewardMD
+  await sleep(800);
+  assert.equal(u.downloads.length, 2, "the download starts again on return");
+  u.resolvers[1].rej(new Error("The network connection was lost."));   // a real failure on screen still gets its one retry
+  await sleep(30);
+  assert.equal(u.downloads.length, 3, "the normal retry is still there");
+  u.resolvers[2].res({ id: "abc" });
+  const res = await run;
+  assert.equal(res.ok, true, "no error was shown for leaving the app");
+});
+
+test("switching apps: the card tells iPhone and Android apart honestly", () => {
+  const g = load(() => new Promise(() => {}));
+  g.Capacitor = { Plugins: {}, getPlatform: () => "android" };
+  const h = fakeHost(); g.SMD_OTA.progressUI(h);
+  assert.match(h.innerHTML, /switch to another app\. It keeps downloading/);
+  g.Capacitor.getPlatform = () => "ios";
+  const h2 = fakeHost(); g.SMD_OTA.progressUI(h2);
+  assert.match(h2.innerHTML, /Switching to another app stops it, and it starts again by itself when you come back/);
+  assert.doesNotMatch(h.innerHTML + h2.innerHTML, /Keep the app open/);
 });
