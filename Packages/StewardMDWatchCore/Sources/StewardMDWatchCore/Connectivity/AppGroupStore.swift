@@ -141,5 +141,7 @@ public struct AppGroupStore: Sendable {
         defaults?.removeObject(forKey: calcsKey)
         defaults?.removeObject(forKey: notifPrefsKey)
         defaults?.removeObject(forKey: pendingRouteKey)
+        defaults?.removeObject(forKey: pendingDrugKey)
+        UserDefaultsAckStore(suite: suite).clearAll()
     }
 }

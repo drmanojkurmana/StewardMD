@@ -95,10 +95,12 @@ struct CodeBlueView: View {
                 Text(model.elapsedLabel)
                     .font(.system(size: 40, weight: .bold, design: .rounded))
                     .monospacedDigit().foregroundStyle(SMDPalette.text1.color)
+                    .accessibilityLabel("Elapsed time \(model.elapsedLabel)")
 
                 if running {
-                    Text("cycle \(model.cycle) · rhythm in \(model.rhythmCountdownLabel)")
+                    Text("Cycle \(model.cycle), rhythm in \(model.rhythmCountdownLabel)")
                         .font(.caption2).foregroundStyle(SMDPalette.text2.color)
+                        .accessibilityLabel("Cycle \(model.cycle), rhythm check in \(model.rhythmCountdownLabel)")
                     epiChip
                     guideStrip
                     cprDashboard
@@ -191,6 +193,7 @@ struct CodeBlueView: View {
                         .buttonStyle(.bordered)
                         .tint(selectedMode == mode ? SMDPalette.accent.color : SMDPalette.text2.color)
                         .font(.caption)
+                        .accessibilityAddTraits(selectedMode == mode ? .isSelected : [])
                 }
             }
             .accessibilityElement(children: .contain)
@@ -322,11 +325,13 @@ struct CodeBlueView: View {
                 Text("\(model.instantaneousRateCPM) /min est.")
                     .font(.system(size: 22, weight: .semibold, design: .rounded))
                     .foregroundStyle(coachColor)
+                    .accessibilityLabel("Estimated rate \(model.instantaneousRateCPM) compressions per minute")
                 Text(RateCoach.guidance(model.coachZone)).font(.caption).foregroundStyle(coachColor)
             }
             Text("\(model.compressionCount) compressions")
                 .font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(SMDPalette.text1.color)
+                .accessibilityLabel("\(model.compressionCount) compressions estimated")
         }
         .frame(maxWidth: .infinity).padding(SMDSpacing.cardPadding)
         .background(SMDPalette.surface.color, in: RoundedRectangle(cornerRadius: SMDSpacing.radiusCard))
@@ -345,11 +350,13 @@ struct CodeBlueView: View {
 
     private var nextDrugCard: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("NEXT").font(.caption2).foregroundStyle(SMDPalette.text2.color)
+            Text("Next").font(.caption2).foregroundStyle(SMDPalette.text2.color)
             Text(model.nextDrug).font(.headline).foregroundStyle(SMDPalette.accent.color)
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(SMDSpacing.cardPadding)
         .background(SMDPalette.surface.color, in: RoundedRectangle(cornerRadius: SMDSpacing.radiusCard))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Next prompt: \(model.nextDrug)")
     }
 
     private var drugButtons: some View {
@@ -357,23 +364,27 @@ struct CodeBlueView: View {
             HStack {
                 Button("Epi") { model.recordDrug("Epinephrine"); HapticManager.play(.success) }
                     .tint(SMDPalette.accent.color)
+                    .accessibilityLabel("Log epinephrine")
                 Button("Amio") { model.recordDrug("Amiodarone"); HapticManager.play(.success) }
                     .tint(SMDPalette.accent.color)
+                    .accessibilityLabel("Log amiodarone")
                 Button("Shock") { model.recordShock(); HapticManager.play(.warning) }
                     .tint(SMDPalette.critical.color)
+                    .accessibilityLabel("Log shock")
             }.font(.caption)
             HStack {
                 Button("Rhythm") { showRhythmPicker = true }.tint(SMDPalette.info.color)
+                    .accessibilityLabel("Log rhythm")
                 Button("ROSC") { model.markROSC(); HapticManager.play(.success) }
                     .tint(SMDPalette.success.color)
+                    .accessibilityLabel("Log return of spontaneous circulation")
             }.font(.caption)
         }
     }
 
     private func logRhythm(_ r: String) { model.recordRhythm(r); HapticManager.play(.warning) }
 
-    /// Haptic metronome toggle — ticks the wrist at the mid-target rate to pace
-    /// CPR. Driven by the cue engine now, so pausing silences it with the rest.
+    /// Haptic metronome toggle driven by the cue engine so pausing silences it.
     private var metronomeButton: some View {
         Button(metronomeOn ? "Pacing 110/min" : "Metronome 110/min") {
             metronomeOn.toggle()
@@ -381,6 +392,8 @@ struct CodeBlueView: View {
         }
         .buttonStyle(.bordered).font(.caption)
         .tint(metronomeOn ? SMDPalette.info.color : SMDPalette.text2.color)
+        .accessibilityLabel("Metronome 110 per minute")
+        .accessibilityValue(metronomeOn ? "On" : "Off")
     }
 
     private var startEndButton: some View {
@@ -422,7 +435,7 @@ struct CodeBlueView: View {
         WatchConnectivityManager.shared.streamCodeBlueSnapshot(model.snapshot(batteryLevel: WKDeviceId.battery))
         ResusAlerts.requestAuth()
         ResusAlerts.schedule(id: "codeblue-cycle", after: 120,
-                             title: "Code Blue", body: "Rhythm check — switch compressor.", repeats: true)
+                             title: "Code Blue", body: "Rhythm check. Switch compressor.", repeats: true)
     }
 
     /// Join the code the iPhone started (confirmed by the user; never automatic).
@@ -453,7 +466,7 @@ struct CodeBlueView: View {
             WatchConnectivityManager.shared.streamCodeBlueSnapshot(model.snapshot(batteryLevel: WKDeviceId.battery))
             ResusAlerts.requestAuth()
             ResusAlerts.schedule(id: "codeblue-cycle", after: 120,
-                                 title: "Code Blue", body: "Rhythm check — switch compressor.", repeats: true)
+                                 title: "Code Blue", body: "Rhythm check. Switch compressor.", repeats: true)
             HapticManager.play(.success)
         }
     }
@@ -461,6 +474,7 @@ struct CodeBlueView: View {
     private func summaryLine(_ s: CodeSummary) -> some View {
         Text("Duration \(s.durationLabel) · \(s.totalCompressions) comp · ~\(s.averageRateCPM)/min · CCF ~\(s.compressionFractionPct)% · tgt ~\(s.targetRatePct)% · \(s.shockCount) shock\(s.rosc ? " · ROSC" : "")")
             .font(.caption2).foregroundStyle(SMDPalette.text2.color)
+            .accessibilityLabel("Summary: duration \(s.durationLabel), \(s.totalCompressions) compressions estimated, average rate about \(s.averageRateCPM) per minute, chest compression fraction about \(s.compressionFractionPct) percent, on-target rate about \(s.targetRatePct) percent, \(s.shockCount) shocks\(s.rosc ? ", ROSC logged" : "")")
     }
 
     /// Always-visible Reset: aborts a running code (stops sensors), clears the watch
@@ -568,7 +582,8 @@ private struct ChecklistSheet: View {
                     }
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("\(item.text), \(model.checklistTicks.contains(item.id) ? "ticked" : "not ticked")")
+                .accessibilityLabel(item.text)
+                .accessibilityValue(model.checklistTicks.contains(item.id) ? "Ticked" : "Not ticked")
             }
         }
         .navigationTitle("Checklist")
@@ -631,6 +646,7 @@ private struct LogSheet: View {
                                         .accessibilityLabel("Edited")
                                 }
                             }
+                            .accessibilityElement(children: .combine)
                         }
                     }
                 }

@@ -9388,7 +9388,7 @@
       case "conflict": { var parts = arg.split("|"); ICU.resolveConflict(parts[0], parts[1]); paint(); break; }
       case "dismissupdate": ICU.clearNewUpdate(); paint(); break;
       case "wardsync": try { if (window.openGHIS) openGHIS(); } catch (x) {} break;
-      case "codeblue": try { var cbp = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WatchBridge; if (cbp && cbp.openCodeBlue) cbp.openCodeBlue(); } catch (x) {} break;
+      case "codeblue": try { var cbp = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WatchBridge; if (cbp && cbp.openCodeBlue) cbp.openCodeBlue(window.SMD_WATCH_CHART ? window.SMD_WATCH_CHART() : {}); } catch (x) {} break;
       case "cblive": try { if (window.CodeBlueLive) CodeBlueLive.open(); } catch (x) {} break;
       case "cbtrain": try { if (window.CodeBlueTrainer) CodeBlueTrainer.open(); } catch (x) {} break;
       case "cbecg": try { if (window.CodeBlueECG) CodeBlueECG.open(); } catch (x) {} break;

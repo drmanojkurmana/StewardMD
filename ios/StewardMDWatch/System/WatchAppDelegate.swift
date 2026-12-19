@@ -71,6 +71,6 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate, UNUserNotificatio
 
     // Labs is main-actor-isolated; route access through these helpers so the
     // nonisolated delegate callbacks hop correctly (Swift 6 concurrency).
-    @MainActor private func ingest(_ alert: LabAlert) { WatchServices.labs.ingest(alert) }
-    @MainActor private func acknowledge(_ alert: LabAlert) async { await WatchServices.labs.acknowledge(alert) }
+    @MainActor private func ingest(_ alert: LabAlert) { if WatchServices.store.loadSession()?.uid != nil && !UserDefaults.standard.bool(forKey: "smd.privateMode") { WatchServices.labs.ingest(alert) } }
+    @MainActor private func acknowledge(_ alert: LabAlert) async { if WatchServices.store.loadSession()?.uid != nil && !UserDefaults.standard.bool(forKey: "smd.privateMode") { await WatchServices.labs.acknowledge(alert) } }
 }
