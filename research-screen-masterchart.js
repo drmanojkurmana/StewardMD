@@ -3179,13 +3179,26 @@
     var s = document.createElement("style");
     s.id = "rmdMasterchartCss";
     s.textContent = [
-      "#researchMD .rmd-mc-screen { padding: 16px; max-width: 1100px; margin: 0 auto; width: 100%; box-sizing: border-box; }",
+      "#researchMD .rmd-mc-screen { padding: 16px 16px 24px; max-width: 1100px; margin: 0 auto; width: 100%; box-sizing: border-box; }",
       "#researchMD .rmd-mc-head h2 { margin: 0 0 4px; font: 700 20px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-mc-privacy { font: 500 13px var(--rmd-f); color: var(--rmd-mut); margin: 8px 0; }",
+      "#researchMD .rmd-mc-privacy { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1.4 var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 10px; }",
+      "#researchMD .rmd-mc-privacy svg { flex: 0 0 auto; color: var(--rmd-acc); }",
       "#researchMD .rmd-mc-samplebadge { display: inline-block; margin: 0 0 8px; }",
-      "#researchMD .rmd-mc-upload { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 16px; }",
+      "#researchMD .rmd-mc-upload { display: flex; flex-direction: column; gap: 12px; align-items: stretch; padding: 16px; }",
       "#researchMD .rmd-mc-fileinput { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }",
-      "#researchMD .rmd-mc-filelabel { cursor: pointer; display: inline-flex; align-items: center; }",
+      "#researchMD .rmd-mc-filelabel { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-sizing: border-box; text-align: center; white-space: nowrap; }",
+      "#researchMD .rmd-mc-upload .rmd-btn { width: 100%; box-sizing: border-box; justify-content: center; text-align: center; line-height: 1.3; padding: 10px 14px; }",
+      "#researchMD .rmd-mc-zone { display: flex; flex-direction: column; gap: 6px; }",
+      "#researchMD .rmd-mc-zone-locked { background: var(--rmd-fill); border: 1px dashed var(--rmd-line); border-radius: 10px; padding: 12px; }",
+      "#researchMD .rmd-mc-zone-kicker { margin: 0; font: 600 12px/1.3 var(--rmd-f); color: var(--rmd-mut); text-transform: uppercase; letter-spacing: 0.04em; }",
+      "#researchMD .rmd-mc-zone-hint { margin: 0; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-mc-divider { display: flex; align-items: center; gap: 10px; font: 500 12px var(--rmd-f); color: var(--rmd-mut); margin: 2px 0; }",
+      "#researchMD .rmd-mc-divider::before, #researchMD .rmd-mc-divider::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--rmd-line); }",
+      "#researchMD .rmd-mc-steps-card { margin-top: 14px; padding: 14px 16px; }",
+      "#researchMD .rmd-mc-steps-card h3 { margin: 0 0 8px; font: 600 14px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-mc-steps-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }",
+      "#researchMD .rmd-mc-steps-list li { display: flex; align-items: flex-start; gap: 10px; font: 400 13px/1.45 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-mc-step-num { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; background: var(--rmd-acc-soft); color: var(--rmd-acc); font: 700 12px/22px var(--rmd-f); text-align: center; }",
       "#researchMD .rmd-mc-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 12px 0; }",
       "#researchMD .rmd-mc-colcard { background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 12px; }",
       "#researchMD .rmd-mc-colname { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }",
@@ -3296,7 +3309,13 @@
       h += '<div class="rmd-banner rmd-banner-warn" role="alert">Register on CTRI before you enrol the first patient.</div>';
     }
     if (isPatientUploadLocked()) {
-      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-iec-gate="1"><strong>Prepare-only mode:</strong> Patient data upload is locked until ethics committee approval or a waiver is recorded. You can still plan your study or try the sample sheet for practice.';
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-iec-gate="1"><strong>Patient data upload locked:</strong> Record ethics committee approval or a waiver before uploading real patient rows. Next step: tap <strong>Record ethics approval</strong> below, or practice with the sample sheet.';
+      if (SMD.navigate) {
+        h += '<div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
+      }
+      h += '</div>';
+    } else if (mc.isTutorial && mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver") {
+      h += '<div class="rmd-banner rmd-banner-info" role="status" data-rmd-mc-practice-notice="1"><span><strong>Practice mode (de-identified sheets only):</strong> This tutorial has no ethics approval recorded. Do not upload real patient data here. Start with the sample sheet below, or use a de-identified test file.</span>';
       if (SMD.navigate) {
         h += '<div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-mc="open-iec">Record ethics approval</button></div>';
       }
@@ -3317,7 +3336,7 @@
     if (sub) h += '<p class="rmd-screen-subtitle">' + esc(sub) + '</p>';
     h += '</div>';
     h += bannerHtml();
-    h += '<p class="rmd-mc-privacy">Your master chart stays on this phone. Nothing is uploaded.</p>';
+    h += '<p class="rmd-mc-privacy" data-rmd-mc-privacy="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your master chart stays on this phone. Nothing is uploaded.</span></p>';
     if (mc.sample) h += '<span class="rmd-badge rmd-badge-pill rmd-mc-samplebadge">Sample data (not real patients)</span>';
     if (mc.notice) h += '<div class="rmd-banner rmd-banner-info" role="status">' + esc(mc.notice) + '</div>';
     if (mc.error) h += '<div class="rmd-banner rmd-banner-warn" role="alert">' + esc(mc.error) + '</div>';
@@ -3348,23 +3367,64 @@
   }
 
   function drawUpload() {
-    var h = headHtml("Analyse my master chart", "Upload the Excel sheet with one row per patient. We pick the right tests and write Table 1 and the results.");
-    h += '<div class="rmd-card rmd-mc-upload">';
     var sfOn = statFileEnabled();
-    if (isPatientUploadLocked()) {
-      h += '  <button type="button" class="rmd-btn rmd-btn-subtle" disabled aria-disabled="true" data-rmd-mc="upload-locked">Patient data upload locked until ethics approval</button>';
-    } else {
-      h += '  <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile">' + (sfOn ? 'Upload master chart (.csv, .xlsx, .sav or .dta)' : 'Upload master chart (.csv or .xlsx)') + '</label>';
-      h += '  <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept=".csv,.xlsx,' + (sfOn ? '.sav,.zsav,.dta,' : '') + 'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' + (sfOn ? ',application/x-spss-sav,application/x-stata-dta,application/octet-stream' : '') + '">';
-    }
+    var locked = isPatientUploadLocked();
+    var tutorialNoIec = !locked && mc.isTutorial && mc.isStudy && mc.iecStatus != null && mc.iecStatus !== "approved" && mc.iecStatus !== "waiver";
+    var fmtNote = sfOn
+      ? "Supports CSV, Excel (.xlsx), SPSS (.sav), or Stata (.dta)."
+      : "Supports CSV and Excel (.xlsx).";
+    var uploadIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+    var fileAccept = '.csv,.xlsx,' + (sfOn ? '.sav,.zsav,.dta,' : '') + 'text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' + (sfOn ? ',application/x-spss-sav,application/x-stata-dta,application/octet-stream' : '');
     var sampleLabel = mc.isCaseControl ? "Try a sample case-control sheet" : (mc.isCohort ? "Try a sample cohort sheet" : "Try with a sample thesis");
-    h += '  <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="sample">' + sampleLabel + '</button>';
+    var subText = tutorialNoIec
+      ? "Practice with the sample sheet, or check a de-identified test file. We pick the right tests and write Table 1 and the results."
+      : "Use one row per patient. We pick the right tests and write Table 1 and the results.";
+    var h = headHtml("Analyse my master chart", subText);
+    h += '<div class="rmd-card rmd-mc-upload">';
+    if (locked) {
+      h += '  <div class="rmd-mc-zone rmd-mc-zone-locked">';
+      h += '    <p class="rmd-mc-zone-kicker">Real patient data (locked)</p>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" disabled aria-disabled="true" data-rmd-mc="upload-locked">Patient data upload locked until ethics approval</button>';
+      h += '    <p class="rmd-mc-zone-hint">Next step: tap Record ethics approval above before uploading patient rows.</p>';
+      h += '  </div>';
+      h += '  <div class="rmd-mc-divider"><span>or practice without real patients</span></div>';
+      h += '  <div class="rmd-mc-zone">';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="sample">' + sampleLabel + '</button>';
+      h += '  </div>';
+    } else if (tutorialNoIec) {
+      h += '  <div class="rmd-mc-zone">';
+      h += '    <p class="rmd-mc-zone-kicker">Practice data (recommended)</p>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd-mc="sample">' + sampleLabel + '</button>';
+      h += '    <p class="rmd-mc-zone-hint">Uses built-in fake patients. No ethics approval needed.</p>';
+      h += '  </div>';
+      h += '  <div class="rmd-mc-divider"><span>or test a de-identified file</span></div>';
+      h += '  <div class="rmd-mc-zone">';
+      h += '    <label class="rmd-btn rmd-btn-subtle rmd-mc-filelabel" for="rmdMcFile">' + uploadIcon + '<span>Upload de-identified file</span></label>';
+      h += '    <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept="' + fileAccept + '">';
+      h += '    <p class="rmd-mc-zone-hint">De-identified practice files only. ' + fmtNote + '</p>';
+      h += '  </div>';
+    } else {
+      h += '  <div class="rmd-mc-zone">';
+      h += '    <label class="rmd-btn rmd-btn-primary rmd-mc-filelabel" for="rmdMcFile">' + uploadIcon + '<span>Upload master chart</span></label>';
+      h += '    <input type="file" id="rmdMcFile" class="rmd-mc-fileinput" accept="' + fileAccept + '">';
+      h += '    <p class="rmd-mc-zone-hint">' + fmtNote + '</p>';
+      h += '  </div>';
+      h += '  <div class="rmd-mc-divider"><span>or try with fake data first</span></div>';
+      h += '  <div class="rmd-mc-zone">';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-mc="sample">' + sampleLabel + '</button>';
+      h += '  </div>';
+    }
     if (loadLocal(mc.pid)) {
       h += '  <button type="button" class="rmd-btn rmd-btn-quiet" data-rmd-mc="use-saved">Use the chart saved on this phone</button>';
     }
-    h += sfOn
-      ? '  <p class="rmd-muted">CSV works everywhere. Excel (.xlsx), SPSS (.sav) and Stata (.dta) files are read on this phone. Nothing is uploaded.</p>'
-      : '  <p class="rmd-muted">CSV works everywhere. Excel (.xlsx) is read on this phone when supported.</p>';
+    h += '</div>';
+    h += '<div class="rmd-card rmd-mc-steps-card" data-rmd-mc-whatnext="1">';
+    h += '  <h3>What happens next</h3>';
+    h += '  <ol class="rmd-mc-steps-list">';
+    h += '    <li><span class="rmd-mc-step-num" aria-hidden="true">1</span><span>Pick your sheet or tap the sample button above.</span></li>';
+    h += '    <li><span class="rmd-mc-step-num" aria-hidden="true">2</span><span>We check for patient names, phones, duplicates, mixed units, and summary rows.</span></li>';
+    h += '    <li><span class="rmd-mc-step-num" aria-hidden="true">3</span><span>Review Table 1, tests, and plain-English results right on this phone.</span></li>';
+    h += '  </ol>';
     h += '</div>';
     return h;
   }
