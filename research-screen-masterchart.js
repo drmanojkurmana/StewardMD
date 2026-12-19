@@ -978,6 +978,7 @@
     mc.rawRows = cloneJsonSafe(table.rows) || table.rows.slice();
     mc.parseMeta = table.parseMeta || {};
     mc.dupPolicy = "keep_first";
+    mc.groupBlankPolicy = "keep_missing";
     var cleanup = cleanMessyMasterRows(mc.columns, table.rows, mc.parseMeta);
     mc.rows = cleanup.cleanedRows;
     mc.cleanupSummary = cleanup;
@@ -3476,10 +3477,20 @@
     var dobIdx = -1, admitIdx = -1, dischIdx = -1, baseIdx = -1, fupIdx = -1;
     var dateColIdxs = [];
     var catCheckIdxs = [];
+    var groupColIdxs = [];
+    var primaryGroupIdx = -1;
+    var normHeaderTokens = [];
+    for (var hc = 0; hc < columns.length; hc++) {
+      normHeaderTokens.push(String(columns[hc] == null ? "" : columns[hc]).trim().toLowerCase().replace(/[\s_-]+/g, ""));
+    }
     for (var c = 0; c < columns.length; c++) {
       var rawCol = String(columns[c] || "").trim();
       var lc = rawCol.toLowerCase();
       if (idIdx === -1 && isIdColumnName(rawCol)) idIdx = c;
+      if (/(?:^|[\s_-])(?:group|arm|treatment[\s_-]*arm|study[\s_-]*arm|diagnosis|cohort|intervention|exposure|allocation)(?:[\s_(]|$)/i.test(lc)) {
+        groupColIdxs.push(c);
+        if (primaryGroupIdx === -1) primaryGroupIdx = c;
+      }
       if (ageIdx === -1 && (/^(?:age|aeg|ag)(?:[\s_(]|$)/.test(lc) || /^(?:आयु|उम्र)/.test(rawCol))) ageIdx = c;
       if (doseIdx === -1 && (/^(?:dose|doss|dos)(?:[\s_(]|$)/.test(lc) || /^(?:खुराक|मात्रा)/.test(rawCol))) doseIdx = c;
       if (glucoseIdx === -1 && /(?:glucose|blood[\s_-]*sugar|fbs|rbs|ppbs|fbg|rbg|glycemia)/i.test(lc) && !/hba1c|a1c/i.test(lc)) glucoseIdx = c;
@@ -3566,6 +3577,7 @@
     }
 
     var dupPolicy = (parseMeta && parseMeta.dupPolicy === "keep_latest") ? "keep_latest" : "keep_first";
+    var groupBlankPolicy = (parseMeta && parseMeta.groupBlankPolicy === "fill_down") ? "fill_down" : "keep_missing";
     var seenIds = {};
     var seenRowKeys = {};
     var cleanedRows = [];
@@ -3575,6 +3587,9 @@
     var blankIdRows = [];
     var variantDuplicates = [];
     var excelMangledIds = [];
+    var repeatedHeaderRows = [];
+    var mergedBlankGroupCells = [];
+    var lastGroupByCol = {};
     var sciIdRe = /^[+-]?\d+(?:\.\d+)?[eE][+-]?\d+$/;
     var dateIsoOrNumRe = /^(?:\d{4}[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4})$/;
     var dateShortSlashRe = /^(?:0?[1-9]|[12]\d|3[01])\/(?:0?[1-9]|1[0-2])$/;
@@ -3612,6 +3627,21 @@
           cleanedUnicodeCells++;
         }
       }
+      var hdrMatchCount = 0;
+      var nonEmptyCols = 0;
+      for (var hi = 0; hi < columns.length; hi++) {
+        var hTok = normHeaderTokens[hi];
+        var cTok = String(row[hi] == null ? "" : row[hi]).trim().toLowerCase().replace(/[\s_-]+/g, "");
+        if (cTok) {
+          nonEmptyCols++;
+          if (hTok && cTok === hTok) hdrMatchCount++;
+        }
+      }
+      if (nonEmptyCols >= 2 && hdrMatchCount >= 2 && (hdrMatchCount / nonEmptyCols) >= 0.6) {
+        repeatedHeaderRows.push({ row: r + 1, matchedCols: hdrMatchCount, totalNonEmpty: nonEmptyCols, preview: row.slice(0, 4).join(", ") });
+        rejected.push({ row: r + 1, id: "Row " + (r + 1) + " (header)", kind: "repeated_header", reason: "Repeated header row detected mid-sheet (" + hdrMatchCount + " of " + nonEmptyCols + " cells match column titles) - skipped, not counted as a patient" });
+        continue;
+      }
       var rawPidOrig = idIdx >= 0 ? String(row[idIdx] == null ? "" : row[idIdx]) : "";
       var pid = idIdx >= 0 ? rawPidOrig.trim() : ("Row " + (r + 1));
       var isBlankId = (idIdx >= 0 && pid === "");
@@ -3621,6 +3651,24 @@
       if (summaryLabelRe.test(idCell) || summaryLabelRe.test(firstCell)) {
         rejected.push({ row: r + 1, id: idCell || firstCell || ("Row " + (r + 1)), reason: "Summary/footer row (" + (idCell || firstCell) + ") skipped so it does not skew patient averages" });
         continue;
+      }
+      for (var gci = 0; gci < groupColIdxs.length; gci++) {
+        var gIdx = groupColIdxs[gci];
+        var gVal = String(row[gIdx] == null ? "" : row[gIdx]).trim();
+        if (gVal) {
+          lastGroupByCol[gIdx] = gVal;
+        } else if (lastGroupByCol[gIdx]) {
+          mergedBlankGroupCells.push({
+            row: r + 1,
+            id: pidDisplay,
+            col: columns[gIdx],
+            aboveGroup: lastGroupByCol[gIdx],
+            action: groupBlankPolicy === "fill_down" ? "filled_down" : "kept_missing"
+          });
+          if (groupBlankPolicy === "fill_down") {
+            row[gIdx] = lastGroupByCol[gIdx];
+          }
+        }
       }
       var basePidKey = idIdx >= 0 ? pid.toLowerCase().replace(/\s+/g, "") : "";
       var pidKey = (idIdx >= 0 && basePidKey && /^\d+$/.test(basePidKey))
@@ -4148,7 +4196,39 @@
       if (hba1cIdx >= 0) { var a1cv = Number(finalRows[k][hba1cIdx]); if (isFinite(a1cv) && a1cv >= 3 && a1cv <= 25) { a1cSum += a1cv; a1cN++; } }
       if (hbIdx >= 0) { var hbv = Number(finalRows[k][hbIdx]); if (isFinite(hbv) && hbv > 0 && hbv <= 25) { hbSum += hbv; hbN++; } }
     }
+    var groupSummary = [];
+    if (primaryGroupIdx >= 0) {
+      var gBuckets = {};
+      var gOrder = [];
+      for (var gk = 0; gk < finalRows.length; gk++) {
+        var gNameRaw = String(finalRows[gk][primaryGroupIdx] == null ? "" : finalRows[gk][primaryGroupIdx]).trim();
+        var gName = gNameRaw || "(missing)";
+        if (!gBuckets[gName]) {
+          gBuckets[gName] = { group: gName, n: 0, ageSum: 0, ageN: 0, doseSum: 0, doseN: 0 };
+          gOrder.push(gName);
+        }
+        gBuckets[gName].n++;
+        if (ageIdx >= 0) { var gav = Number(finalRows[gk][ageIdx]); if (isFinite(gav)) { gBuckets[gName].ageSum += gav; gBuckets[gName].ageN++; } }
+        if (doseIdx >= 0) { var gdv = Number(finalRows[gk][doseIdx]); if (isFinite(gdv)) { gBuckets[gName].doseSum += gdv; gBuckets[gName].doseN++; } }
+      }
+      for (var go = 0; go < gOrder.length; go++) {
+        var gb = gBuckets[gOrder[go]];
+        groupSummary.push({
+          group: gb.group,
+          n: gb.n,
+          meanAge: gb.ageN ? Math.round((gb.ageSum / gb.ageN) * 100) / 100 : null,
+          meanDose: gb.doseN ? Math.round((gb.doseSum / gb.doseN) * 100) / 100 : null
+        });
+      }
+    }
+    var groupAssumptionNote = primaryGroupIdx >= 0 && mergedBlankGroupCells.length
+      ? (groupBlankPolicy === "fill_down"
+          ? "Blank group cells filled down from group above (merged-cell assumption)"
+          : "Blank group cells kept as (missing) - NOT auto-filled and NOT dropped")
+      : "";
     var keptExplParts = [];
+    if (repeatedHeaderRows.length) keptExplParts.push(repeatedHeaderRows.length + " repeated header row(s) skipped");
+    if (mergedBlankGroupCells.length) keptExplParts.push(mergedBlankGroupCells.length + " blank group cell(s) " + (groupBlankPolicy === "fill_down" ? "filled down from above" : "kept as missing"));
     if (exactDuplicates.length) keptExplParts.push(exactDuplicates.length + " exact duplicate(s) skipped");
     if (conflictingDuplicates.length) keptExplParts.push(conflictingDuplicates.length + " conflicting ID(s) resolved via '" + (dupPolicy === "keep_latest" ? "Keep latest" : "Keep first") + "'");
     if (blankIdRows.length) keptExplParts.push(blankIdRows.length + " blank-ID row(s) kept individually (not merged)");
@@ -4164,6 +4244,12 @@
       variantDuplicates: variantDuplicates,
       blankIdRows: blankIdRows,
       excelMangledIds: excelMangledIds,
+      repeatedHeaderRows: repeatedHeaderRows,
+      mergedBlankGroupCells: mergedBlankGroupCells,
+      groupBlankPolicy: groupBlankPolicy,
+      groupColName: primaryGroupIdx >= 0 ? columns[primaryGroupIdx] : "",
+      groupSummary: groupSummary,
+      groupAssumptionNote: groupAssumptionNote,
       duplicatePolicy: dupPolicy,
       keptRowExplanation: keptRowExplanation,
       normalizedUnits: normalizedUnits,
@@ -4250,7 +4336,51 @@
       h += '  <span style="font-size:12.5px;">Nothing was rewritten automatically. In Excel, format the ID column as Text (Format Cells -> Text) before entering IDs, restore the original IDs, and re-upload.</span>';
       h += '</div>';
     }
-    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || (cs.blankIdRows && cs.blankIdRows.length) || (cs.excelMangledIds && cs.excelMangledIds.length) || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
+    if (cs && cs.repeatedHeaderRows && cs.repeatedHeaderRows.length) {
+      var rhNums = [];
+      for (var rhi = 0; rhi < cs.repeatedHeaderRows.length; rhi++) rhNums.push("row " + cs.repeatedHeaderRows[rhi].row);
+      h += '<div class="rmd-banner rmd-banner-info" role="status" data-rmd-mc-repeated-headers="1">';
+      h += '  <strong>Repeated header row(s) skipped (' + cs.repeatedHeaderRows.length + '): ' + esc(rhNums.join(", ")) + '</strong>';
+      h += '  <span>Mid-sheet column title rows (often from page breaks) were skipped and NOT counted as patients.</span>';
+      h += '</div>';
+    }
+    if (cs && cs.mergedBlankGroupCells && cs.mergedBlankGroupCells.length) {
+      var curGPol = cs.groupBlankPolicy === "fill_down" ? "fill_down" : "keep_missing";
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-merged-groups="1">';
+      h += '  <strong>Blank group label(s) below a header (' + cs.mergedBlankGroupCells.length + ') - merged cell or missing?</strong>';
+      h += '  <ul style="margin:6px 0 8px;padding-left:18px;font-size:13px;">';
+      var showG = Math.min(cs.mergedBlankGroupCells.length, 6);
+      for (var mgi = 0; mgi < showG; mgi++) {
+        var mg = cs.mergedBlankGroupCells[mgi];
+        h += '<li><strong>Row ' + mg.row + ' (' + esc(mg.id) + ')</strong>: ' + esc(mg.col) + ' is blank below <strong>' + esc(mg.aboveGroup) + '</strong> (' + (curGPol === "fill_down" ? 'filled down' : 'kept as missing') + ').</li>';
+      }
+      if (cs.mergedBlankGroupCells.length > showG) h += '<li>...and ' + (cs.mergedBlankGroupCells.length - showG) + ' more blank group cell(s).</li>';
+      h += '  </ul>';
+      h += '  <div style="display:flex;flex-wrap:wrap;gap:8px;">';
+      h += '    <button type="button" class="rmd-btn ' + (curGPol === "keep_missing" ? "rmd-btn-primary" : "rmd-btn-subtle") + ' rmd-btn-sm" data-rmd-mc="group-keep-missing" aria-pressed="' + (curGPol === "keep_missing" ? "true" : "false") + '">Keep as missing</button>';
+      h += '    <button type="button" class="rmd-btn ' + (curGPol === "fill_down" ? "rmd-btn-primary" : "rmd-btn-subtle") + ' rmd-btn-sm" data-rmd-mc="group-fill-down" aria-pressed="' + (curGPol === "fill_down" ? "true" : "false") + '">Fill down from above</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-mc="back-upload">Edit in Excel &amp; re-upload</button>';
+      h += '  </div>';
+      h += '</div>';
+    }
+    if (cs && cs.groupSummary && cs.groupSummary.length && cs.mergedBlankGroupCells && cs.mergedBlankGroupCells.length) {
+      h += '<div class="rmd-card" data-rmd-mc-group-summary="1">';
+      h += '  <h4 style="margin:0 0 6px;">Per-group counts &amp; means (' + esc(cs.groupColName || "group") + ')</h4>';
+      if (cs.groupAssumptionNote) {
+        h += '  <p class="rmd-muted" style="margin:0 0 6px;font-size:12.5px;">Assumption: ' + esc(cs.groupAssumptionNote) + '.</p>';
+      }
+      h += '  <ul style="margin:0;padding-left:18px;font-size:13px;">';
+      for (var gsi = 0; gsi < cs.groupSummary.length; gsi++) {
+        var gs = cs.groupSummary[gsi];
+        var gParts = ["n=" + gs.n];
+        if (gs.meanAge != null) gParts.push("Mean age: " + gs.meanAge + " yrs");
+        if (gs.meanDose != null) gParts.push("Mean dose: " + gs.meanDose + " mg");
+        h += '<li><strong>' + esc(gs.group) + '</strong>: ' + esc(gParts.join(" | ")) + '</li>';
+      }
+      h += '  </ul>';
+      h += '</div>';
+    }
+    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || (cs.blankIdRows && cs.blankIdRows.length) || (cs.excelMangledIds && cs.excelMangledIds.length) || (cs.repeatedHeaderRows && cs.repeatedHeaderRows.length) || (cs.mergedBlankGroupCells && cs.mergedBlankGroupCells.length) || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
       h += '<div class="rmd-card" data-rmd-mc-cleanup="1">';
       h += '  <h4 style="margin:0 0 6px;">Data cleanup &amp; quality check</h4>';
       h += '  <p class="rmd-muted" style="margin:0 0 6px;">Skipped ' + cs.skippedBannerRows + ' banner row(s) and ' + cs.skippedBlankRows + ' blank row(s). Kept ' + mc.rows.length + ' clean rows of ' + cs.rawCount + ' data rows.</p>';
@@ -5932,16 +6062,20 @@
     } else if (act === "toggle-source-edit") {
       mc.editingSource = !mc.editingSource;
       draw();
-    } else if (act === "dup-keep-first" || act === "dup-keep-latest") {
-      var newPol = act === "dup-keep-latest" ? "keep_latest" : "keep_first";
-      mc.dupPolicy = newPol;
+    } else if (act === "dup-keep-first" || act === "dup-keep-latest" || act === "group-keep-missing" || act === "group-fill-down") {
+      if (act === "dup-keep-first" || act === "dup-keep-latest") {
+        mc.dupPolicy = act === "dup-keep-latest" ? "keep_latest" : "keep_first";
+      } else {
+        mc.groupBlankPolicy = act === "group-fill-down" ? "fill_down" : "keep_missing";
+      }
       var pm = {};
       if (mc.parseMeta) { for (var pk in mc.parseMeta) { if (Object.prototype.hasOwnProperty.call(mc.parseMeta, pk)) pm[pk] = mc.parseMeta[pk]; } }
-      pm.dupPolicy = newPol;
+      pm.dupPolicy = mc.dupPolicy || "keep_first";
+      pm.groupBlankPolicy = mc.groupBlankPolicy || "keep_missing";
       var reclean = cleanMessyMasterRows(mc.rawColumns, mc.rawRows, pm);
       mc.rows = reclean.cleanedRows;
       mc.cleanupSummary = reclean;
-      mc.auditLog = (mc.auditLog || []).concat([{ ts: Date.now(), action: "dup_policy", detail: "Applied duplicate policy '" + newPol + "' (" + mc.rows.length + " clean rows kept)." }]);
+      mc.auditLog = (mc.auditLog || []).concat([{ ts: Date.now(), action: act, detail: "Applied policy '" + act + "' (dup=" + pm.dupPolicy + ", group=" + pm.groupBlankPolicy + ", " + mc.rows.length + " clean rows kept)." }]);
       inferAll();
       draw();
     } else if (act === "continue-identifiers") {
