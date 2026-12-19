@@ -18,6 +18,24 @@
       .replace(/'/g, "&#39;");
   };
 
+  function validateProjectTitle(title, opts) {
+    var t = String(title || "").trim();
+    if (!t || t.length > 180) {
+      return {
+        code: "blank",
+        message: (opts && opts.blankMessage) || 'Please enter a project title (for example, "SGLT2 Inhibitors in Heart Failure"). You can rename it anytime.'
+      };
+    }
+    var isJunk = t.length < 4 || /(.)\1{4,}/.test(t) || /^(.)\1{2,}$/i.test(t) || /^(test|demo|sample|example|placeholder|asdf|qwerty|abc|abcde|xyz|title|project|study|\d+)$/i.test(t);
+    if (isJunk) {
+      return {
+        code: "junk",
+        message: "This title looks like a placeholder or typo. Use your real study topic (at least a few clear words) so your checklist and manuscript match."
+      };
+    }
+    return null;
+  }
+
   var showCreateModal = false;
   var createBusy = false;
   var startChoice = null;
@@ -469,7 +487,7 @@
       h.push('        <h3 id="rmdNewProjTitle">Create New Research Project</h3>');
       h.push('        <button type="button" class="rmd-btn-close" data-rmd="create-project-cancel" aria-label="Close dialog">&times;</button>');
       h.push('      </div>');
-      h.push('      <form id="rmdNewProjForm" class="rmd-form">');
+      h.push('      <form id="rmdNewProjForm" class="rmd-form" novalidate>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_title">Project Title <span class="rmd-req">*</span></label>');
       h.push('          <input type="text" id="rmd_proj_title" name="title" maxlength="180" placeholder="e.g. SGLT2 Inhibitors in Heart Failure" required autofocus autocomplete="off">');
@@ -496,25 +514,25 @@
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_type">Study Design</label>');
       h.push('          <select id="rmd_proj_type" name="studyType">');
-      h.push('            <option value="Systematic Review & Meta-Analysis"' + ((!phase1SelectedStudyType || phase1SelectedStudyType === "Systematic Review & Meta-Analysis") ? ' selected' : '') + '>Systematic Review &amp; Meta-Analysis (PRISMA)</option>');
+      h.push('            <option value="Systematic Review & Meta-Analysis"' + ((!phase1SelectedStudyType || phase1SelectedStudyType === "Systematic Review & Meta-Analysis") ? ' selected' : '') + '>Systematic Review (PRISMA)</option>');
       h.push('            <option value="Case Report"' + (phase1SelectedStudyType === "Case Report" ? ' selected' : '') + '>Case Report (CARE)</option>');
       h.push('            <option value="Case Series"' + (phase1SelectedStudyType === "Case Series" ? ' selected' : '') + '>Case Series (CARE)</option>');
       h.push('            <option value="Cohort study"' + (phase1SelectedStudyType === "Cohort study" ? ' selected' : '') + '>Cohort Study (STROBE)</option>');
       h.push('            <option value="Case-Control study"' + (phase1SelectedStudyType === "Case-Control study" ? ' selected' : '') + '>Case-Control Study (STROBE)</option>');
-      h.push('            <option value="Randomized Controlled Trial">Randomized Controlled Trial (CONSORT)</option>');
+      h.push('            <option value="Randomized Controlled Trial">RCT (CONSORT)</option>');
       h.push('            <option value="Cross-Sectional Survey">Cross-Sectional Survey (STROBE)</option>');
-      h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Accuracy Study (STARD)</option>');
-      h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study / Master Chart (STROBE)</option>');
-      h.push('            <option value="Postgraduate Dissertation (Thesis)"' + (phase1SelectedStudyType === "Postgraduate Dissertation (Thesis)" ? ' selected' : '') + '>Postgraduate Dissertation (Thesis)</option>');
+      h.push('            <option value="Diagnostic Accuracy Study">Diagnostic Study (STARD)</option>');
+      h.push('            <option value="Cross-Sectional / Master Chart Study">Original Study (STROBE)</option>');
+      h.push('            <option value="Postgraduate Dissertation (Thesis)"' + (phase1SelectedStudyType === "Postgraduate Dissertation (Thesis)" ? ' selected' : '') + '>PG Dissertation (Thesis)</option>');
       h.push('            <option value="Thesis to Journal Article">Thesis to Journal Article</option>');
-      h.push('            <option value="Randomized Controlled Trials">Randomized Controlled Trials Review</option>');
-      h.push('            <option value="Observational Cohort Synthesis">Observational Cohort Synthesis</option>');
-      h.push('            <option value="Diagnostic Accuracy Review">Diagnostic Accuracy Review (STARD)</option>');
+      h.push('            <option value="Randomized Controlled Trials">RCT Review</option>');
+      h.push('            <option value="Observational Cohort Synthesis">Cohort Synthesis</option>');
+      h.push('            <option value="Diagnostic Accuracy Review">Diagnostic Review (STARD)</option>');
       h.push('          </select>');
       h.push('        </div>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_q">Research Question (PICO)</label>');
-      h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="3" maxlength="2000" placeholder="P: Patients with heart failure; I: SGLT2i; C: Placebo or standard care; O: Cardiovascular mortality or hospitalization"></textarea>');
+      h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="4" maxlength="2000" placeholder="P: Heart failure; I: SGLT2i; C: Placebo; O: Death or hospitalization"></textarea>');
       h.push('        </div>');
       h.push('        <div id="rmdProjCreateErr"></div>');
       h.push('        <div class="rmd-modal-footer">');
@@ -535,7 +553,7 @@
       h.push('        <h3 id="rmdRenameTitle">Rename Project</h3>');
       h.push('        <button type="button" class="rmd-btn-close" data-rmd="rename-cancel" aria-label="Close dialog">&times;</button>');
       h.push('      </div>');
-      h.push('      <form id="rmdRenameForm" class="rmd-form">');
+      h.push('      <form id="rmdRenameForm" class="rmd-form" novalidate>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_rename_title">Project Title</label>');
       h.push('          <input type="text" id="rmd_rename_title" maxlength="180" required autofocus autocomplete="off" value="' + esc(renameProj ? renameProj.title : "") + '">');
@@ -614,8 +632,14 @@
         var qInput = form.querySelector("#rmd_proj_q");
 
         var title = (titleInput ? titleInput.value : "").trim();
-        if (!title) {
-          if (titleInput) titleInput.focus();
+        var errBox = form.querySelector("#rmdProjCreateErr");
+        if (errBox) errBox.innerHTML = "";
+        var titleErr = validateProjectTitle(title);
+        if (titleErr) {
+          if (errBox) {
+            errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + titleErr.code + '">' + esc(titleErr.message) + '</div>';
+          }
+          if (titleInput && titleInput.focus) titleInput.focus();
           return false;
         }
 
@@ -826,8 +850,9 @@
         var errBox = renameForm.querySelector("#rmdRenameErr");
         var submitBtn = renameForm.querySelector('[data-rmd="rename-submit"]');
         var title = (titleInput ? titleInput.value : "").trim();
-        if (!title || title.length > 180) {
-          if (errBox) errBox.innerHTML = bannerHtml({ message: "The project title must be between 1 and 180 characters." });
+        var renameErr = validateProjectTitle(title, { blankMessage: "The project title must be between 1 and 180 characters." });
+        if (renameErr) {
+          if (errBox) errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + renameErr.code + '">' + esc(renameErr.message) + '</div>';
           if (titleInput && titleInput.focus) titleInput.focus();
           return false;
         }
@@ -924,7 +949,7 @@
           h.push('</div>');
         }
       }
-      h.push('<form id="rmdStartForm" class="rmd-form">');
+      h.push('<form id="rmdStartForm" class="rmd-form" novalidate>');
       h.push('  <div class="rmd-field">');
       h.push('    <label for="rmd_start_title">Or skip tutorial and name your own project</label>');
       h.push('    <input type="text" id="rmd_start_title" maxlength="180" required autocomplete="off" value="' + esc(startChoice.defaultTitle) + '">');
@@ -985,14 +1010,17 @@
         if (e && e.preventDefault) e.preventDefault();
         if (startBusy || !startChoice) return false;
         var input = form.querySelector("#rmd_start_title");
+        var errBox = form.querySelector("#rmdStartErr");
+        if (errBox) errBox.innerHTML = "";
         var title = (input ? input.value : "").trim();
-        if (!title) {
-          if (input) input.focus();
+        var startTitleErr = validateProjectTitle(title);
+        if (startTitleErr) {
+          if (errBox) errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + startTitleErr.code + '">' + esc(startTitleErr.message) + '</div>';
+          if (input && input.focus) input.focus();
           return false;
         }
         startBusy = true;
         var submitBtn = form.querySelector('[data-rmd="start-create"]');
-        var errBox = form.querySelector("#rmdStartErr");
         if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Creating"; }
         if (errBox) errBox.innerHTML = "";
         var choice = startChoice;

@@ -5,6 +5,18 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-19 · One sign-in for every module (SMD_SSO)
+- **Decision.** The live Firebase session is the only meaning of "signed in". `smd-sso.js` waits for Firebase to restore
+  it after launch, hands every module its token (`SMD_SSO.token()`), and brings back the ONE sign-in sheet when it is
+  really gone. Modules open through one door (`SMD_SSO.open(id)`): signed in, then entitled. Server side, one rule
+  (`functions/_module_access.js`) serves `/api/access` and guards each module's bank files.
+- **Why.** Owner: AnatoMotion, CliniX and others asked for sign-in after he had signed in. The gate read the saved account
+  record while ~100 files read Firebase on their own, before it had restored or after it was lost.
+- **Trade-off.** A phone whose Firebase session is really gone now shows the sign-in sheet once instead of looking signed
+  in with every module broken. Subscriptions stay off (`MODULE_SUBSCRIPTIONS_LIVE`) until payments and public rollout.
+  Older direct token reads remain (baseline list in the test); new code may not add any.
+- **Status.** PR open; not tried on a phone yet. See [[One Sign-In]].
+
 ## 2026-12-17 · Redrawn pictures: exact copies, small first look, 1,235 new photos
 - **Decision.** Every redrawn picture has two files on R2: the exact copy `figs-redraw/<book>-x/<name>.webp|jpg` (drawings
   as lossless WebP, photos as their own JPG data; only the 48 px maker's logo corner is changed) and the old 1600 px
@@ -13389,6 +13401,18 @@ The fourth pack completes the whole body (167 muscles). Facial muscles insert in
 so each one pulls a hidden marker segment (the mouth corner, lips, chin, eyebrow, root of the nose) that slides the way
 the muscle acts; the muscle mesh stretches and shortens with it. Sphincters (orbicularis oculi and oris) and nasalis
 are shown working in place.
+
+## 2026-12-19 MaiK opens the app's tools from the doctor's words, by rules and not by a model
+Owner: "his age is 53 and creat is 1.0 weight is 63kgs tell crcl should take me to the calculator, fill it and give the
+answer". Neither MaiK Cloud, the on-device model nor EmbeddingGemma calls tools, and the tool-picking models stay removed
+(2026-11-22). `edge-router.js` decides before either engine runs, so it works the same offline, online and free.
+- All values read (`er.go`): the calculator opens by itself, filled, and its card stays in the chat with the result.
+- Sex not stated: never one number (calculators default to male). The card shows both and asks Male or Female.
+- CrCl asked without a weight: CKD-EPI 2021, and the app says that it is eGFR and not CrCl. Under 18: Schwartz.
+- A result the doctor GIVES ("crcl 25 enoxaparin dose") is a clinical question and goes to MaiK.
+- "mcqs" with no topic asks which subject or topic. Insulin opens its own calculator with the words read in; MaiK never
+  writes an insulin dose. A child's dose opens the dose calculator only when age AND weight are given.
+- Not filled: scores made of tick boxes or choices (Child-Pugh, CHA2DS2-VASc, Wells). They open for the doctor to tick.
 
 ## 2026-12-19 AnatoMotion stage 5: drawn 3D nerves from Z-Anatomy
 Owner said yes ("a") to drawn nerve paths. BodyParts3D has no limb nerves; Z-Anatomy (already in the app's atlas) does.

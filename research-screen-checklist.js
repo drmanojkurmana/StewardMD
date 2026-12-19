@@ -641,10 +641,18 @@
         return G.RMDStore.get(apiPid, kind, key);
       }).catch(function () { return null; });
     };
+    var isLocalTut = !!(proj && (proj.tutorial || proj.practice || !proj.serverId));
+    var safeProjGet = function (url, fallbackVal) {
+      return api("GET", url).catch(function (err) {
+        var sc = (err && (err.status || err.statusCode)) || 0;
+        if (isLocalTut && (sc === 403 || sc === 404)) return fallbackVal;
+        throw err;
+      });
+    };
     return Promise.all([
       api("GET", "/v1/checklists/" + encodeURIComponent(gid)),
-      api("GET", base + "/checklist-snapshot"),
-      api("GET", base + "/checklist-manual/" + encodeURIComponent(gid)),
+      safeProjGet(base + "/checklist-snapshot", null),
+      safeProjGet(base + "/checklist-manual/" + encodeURIComponent(gid), { entries: {} }),
       mcPromise,
       storeGet("ctri", "registration"),
       storeGet("randomfingerprint", "main"),
@@ -1040,7 +1048,7 @@
 
   function approveReasonText() {
     var rem = remainingRequiredCount();
-    if (rem < 0) return "Checklist items are still loading.";
+    if (rem < 0) return st.error ? "" : "Checklist items are still loading.";
     if (rem === 0) return "";
     return "Fill the remaining " + rem + " checklist " + (rem === 1 ? "item" : "items") + " to approve.";
   }

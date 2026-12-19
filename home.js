@@ -1119,10 +1119,10 @@
     // Adult normal values (adult-ref.js): sourced adult lab reference ranges, review pending.
     adultref: function () { if (window.SMD_ADULT_REF && SMD_ADULT_REF.open) SMD_ADULT_REF.open(); else toast("Adult normal values loading…"); },
     drugmenu: function () {
-      openSheet('<div class="hv-sh-t">Drugs &amp; Interactions</div>' +
+      openSheet('<div class="hv-sh-t">Drugs &amp; Interactions</div><div class="hv-group">' +
         mi("pills", "Drug Database", "Brands · doses · spectrum · cautions", "db") +
         mi("interact", "Interaction Checker", "Check drug–drug interactions", "ix") +
-        (doseCalcOn() ? mi("pills", "Dose calculator", "Dose for a patient's weight, kidney and liver", "dose") : ""));
+        (doseCalcOn() ? mi("pills", "Dose calculator", "Dose for a patient's weight, kidney and liver", "dose") : "") + '</div>');
       sheetEl().querySelectorAll("[data-mi]").forEach(function (b) {
         b.addEventListener("click", function () {
           var a = b.getAttribute("data-mi"); closeSheet();
@@ -1137,9 +1137,9 @@
       var insOn = false;
       try { var q = (location.search.match(/[?&]insulin=([^&]+)/) || [])[1];
         insOn = q != null ? (q === "1" || q === "on" || q === "true") : (localStorage.getItem("smd_insulin") !== "0"); } catch (e) {}
-      openSheet('<div class="hv-sh-t">Bedside dosing</div>' +
+      openSheet('<div class="hv-sh-t">Bedside dosing</div><div class="hv-group">' +
         (insOn ? mi("syringe", "Insulin dose", "Bolus · correction · basal · library · convert", "ins") : "") +
-        mi("flask", "Electrolyte correction", "ICU electrolyte replacement", "ely"));
+        mi("flask", "Electrolyte correction", "ICU electrolyte replacement", "ely") + '</div>');
       sheetEl().querySelectorAll("[data-mi]").forEach(function (b) {
         b.addEventListener("click", function () {
           var a = b.getAttribute("data-mi"); closeSheet();
@@ -1240,8 +1240,7 @@
       openSheet('<div class="rds-hospital">' +
         '<header class="rds-hospital-head"><div><div class="rds-hospital-brand">Steward<b class="smd-md">MD</b></div>' +
         '<h2 class="hv-sh-t" id="rdsHospitalTitle">Hospital</h2>' +
-        '<p class="rds-hospital-sub">Your clinical workspace</p></div>' +
-        '<button type="button" class="rds-hospital-close" aria-label="Close Hospital">' + svg("close") + '</button></header>' +
+        '<p class="rds-hospital-sub">Your clinical workspace</p></div></header>' +
         '<section aria-labelledby="rdsHospitalCare"><h3 id="rdsHospitalCare" class="rds-hospital-label">Patient care</h3><div class="hv-tiles">' +
         tile("icu", "ICU &amp; Ward", "Critical care &amp; inpatients", "icu", true) +
         (queueOn ? tile("list", "OPD Queue", "Outpatient visits", "opd") : "") +
@@ -1273,7 +1272,6 @@
         '</div></div>');
       sheetEl().classList.add("rds-hospital-sheet");
       sheetEl().setAttribute("aria-labelledby", "rdsHospitalTitle");
-      sheetEl().querySelector(".rds-hospital-close").addEventListener("click", closeSheet);
       sheetEl().querySelectorAll("[data-mi]").forEach(function (b) {
         b.addEventListener("click", function () {
           var a = b.getAttribute("data-mi"); closeSheet();
@@ -1433,6 +1431,24 @@
     customizetools: function () { openToolsCustomize(); },
     alltools: function () { openAllTools(); }
   };
+  /* One sign-in, one door (smd-sso.js, owner 2026-12-19: "based on subscription available to user or not it should
+   * allow to open that module"). Every module tile, search hit, widget and deep link that opens through ACT asks
+   * SMD_SSO.open(moduleId) first: signed in (the one Firebase session), then entitled. Subscriptions are not live, so
+   * today every signed-in doctor opens every module and the call is a straight pass-through. */
+  (function gateModules() {
+    var S = window.SMD_SSO;
+    if (!S || typeof S.open !== "function" || typeof S.modules !== "function") return;
+    var mods = S.modules();
+    Object.keys(ACT).forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(mods, k) || typeof ACT[k] !== "function") return;
+      var fn = ACT[k];
+      ACT[k] = function () {
+        var self = this, args = arguments, out;
+        S.open(k, function () { out = fn.apply(self, args); });
+        return out;
+      };
+    });
+  })();
   // Globals so other modules (e.g. Ward Sync / ghis-ward.js) can open the Connect surfaces directly.
   try { window.SMD_openConnectEmr = function (proto) { try { ACT.connect(proto); } catch (e) {} }; } catch (e) {}
   try { window.SMD_openAgentConnect = function (tab) { try { ACT.agentconnect(tab); } catch (e) {} }; } catch (e) {}
@@ -1601,8 +1617,8 @@
       ".hv-info{font:500 12px/1.6 var(--hfont);color:var(--hmut);text-align:center;padding:4px 8px}.hv-info b{color:var(--hink)}",
       ".hv-tab{position:absolute;left:0;right:0;bottom:0;background:var(--hpanel);border-top:1px solid var(--hbd);display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));flex:0 0 auto}.hv-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border:none;background:transparent;color:var(--hmut);cursor:pointer;border-radius:12px}.hv-t svg{width:22px;height:22px}.hv-t span{font:600 10.5px var(--hfont)}.hv-t.active{color:var(--hp)}.hv-t:active{transform:scale(.93)}",
       // sheet (More / Display)
-      ".hv-scrim{position:fixed;inset:0;background:rgba(8,18,26,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:130}.hv-scrim.on{opacity:1;pointer-events:auto}",
-      ".hv-sheet{--hpanel:var(--v3-panel,#fff);--hink:var(--v3-ink,#0F172A);--hmut:var(--v3-muted,#64748B);--hbd:var(--v3-border,#E2E8F0);--hbg:var(--v3-bg,#F8FAFC);--hp:var(--v3-primary,#0F766E);--hps:var(--v3-primary-soft,#CCFBF1);--hfont:'Inter',-apple-system,'Segoe UI',Roboto,system-ui,sans-serif;position:fixed;left:0;right:0;bottom:0;z-index:131;background:var(--hpanel,#fff);color:var(--hink,#0F172A);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.22);transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.7,.2,1);max-height:86vh;overflow-y:auto;font-family:var(--hfont)}.hv-sheet.on{transform:none}.hv-sheet-wrap{max-width:480px;margin:0 auto;padding:8px 18px calc(22px + env(safe-area-inset-bottom))}",
+      ".hv-scrim{position:fixed;inset:0;background:rgba(4,12,16,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:130}.hv-scrim.on{opacity:1;pointer-events:auto}",
+      ".hv-sheet{--hpanel:var(--v3-panel,#fff);--hink:#10181d;--hmut:#5f6b73;--hbd:rgba(16,24,29,.09);--hbg:rgba(16,24,29,.045);--hp:#0b6b5c;--hps:rgba(11,107,92,.10);--hfont:-apple-system,'SF Pro Display','SF Pro Text',system-ui,sans-serif;position:fixed;left:0;right:0;bottom:0;z-index:131;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.78));-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);color:var(--hink);border-top:1px solid rgba(255,255,255,.75);border-radius:38px 38px 0 0;corner-shape:squircle;box-shadow:0 -18px 50px rgba(4,20,24,.28),inset 0 1px 0 rgba(255,255,255,.9);transform:translateY(105%);transition:transform .34s cubic-bezier(.32,.72,.24,1);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;font-family:var(--hfont);-webkit-font-smoothing:antialiased}.hv-sheet.on{transform:none}.hv-sheet-wrap{max-width:480px;margin:0 auto;padding:10px 20px calc(20px + env(safe-area-inset-bottom))}",
       // iPad (2026-11-03): sheets span the screen so their scrollbar sits at the edge; the wrap is a centred
       // 960 px column made by gutters, and the home dashboard uses a wider 1160 px gutter column.
       "@media(min-width:700px){.hv-sheet{left:0;right:0}.hv-sheet-wrap{max-width:none;margin:0;padding-left:max(28px,env(safe-area-inset-left,0px),calc((100vw - 960px)/2));padding-right:max(28px,env(safe-area-inset-right,0px),calc((100vw - 960px)/2))}.hv-main{padding-left:max(16px,calc((100vw - 1160px)/2));padding-right:max(16px,calc((100vw - 1160px)/2))}.hv-stack{max-width:none;margin:0}body.ui-v2 .mode-select-inner{max-width:760px}}",
@@ -1611,18 +1627,18 @@
       // overrides scoped to "body.dark #homeV2" never reached it, and the sheet stayed light-
       // themed (light panel, dark ink) even with the rest of the app in dark mode. Same tokens,
       // same values, just scoped to reach this element too.
-      "body.dark .hv-sheet{--hbg:#0B1220;--hpanel:#111B2E;--hbd:#1E2B43;--hink:#E7EDF5;--hmut:#8597AD;--hps:#0c2e2a}",
+      "body.dark .hv-sheet,body.v3-dark .hv-sheet{--hbg:rgba(255,255,255,.06);--hpanel:#232329;--hbd:rgba(255,255,255,.10);--hink:#f5f7f8;--hmut:#a7b0b6;--hp:#5fd3bd;--hps:rgba(95,211,189,.14);background:linear-gradient(180deg,rgba(58,58,66,.78),rgba(34,34,40,.82));border-top-color:rgba(255,255,255,.16);box-shadow:0 -18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}",
       // touch-action:none: #hv-sheet itself is the scroll container (overflow-y:auto). Without this,
       // a touch that starts on the grab handle is still native-scroll territory (iOS rubber-bands the
       // whole sheet) and fights our manual drag transform below — same drag JS, but only MaiK's
       // version (no scrollable ancestor) actually worked on-device. This cedes the handle's touch to JS.
-      ".hv-grab{width:38px;height:4px;border-radius:2px;background:var(--hbd);margin:8px auto 12px;touch-action:none}",
-      ".hv-sh-t{font:800 17px var(--hfont);margin:2px 0 12px}",
-      ".hv-mi{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:transparent;border:none;border-radius:12px;padding:13px 8px;cursor:pointer;color:var(--hink)}.hv-mi:hover{background:var(--hbg)}.hv-mi:active{transform:scale(.99)}.hv-mi svg{width:21px;height:21px;color:var(--hp)}.hv-mi .ml{flex:1;font:600 14.5px var(--hfont)}.hv-mi .mc{font:500 12px var(--hfont);color:var(--hmut);margin-top:1px}.hv-mi .marr svg{stroke:var(--hmut);width:18px;height:18px}",
-      ".hv-mi+.hv-mi{border-top:1px solid var(--hbd)}",
+      ".hv-grab{position:relative;width:40px;height:5px;border-radius:99px;background:rgba(127,140,148,.45);margin:2px auto 16px;touch-action:none}.hv-grab::after{content:\"\";position:absolute;inset:-16px -60px}",
+      ".hv-sh-t{font:700 22px/1.2 var(--hfont);letter-spacing:-.021em;margin:0 0 14px;text-align:left}.hv-sh-sub{font:400 15px/1.5 var(--hfont);color:var(--hmut);margin:-8px 0 18px;text-align:left}",
+      ".hv-group{background:var(--hbg);border:1px solid var(--hbd);border-radius:28px;corner-shape:squircle;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}.hv-mi{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;box-sizing:border-box;text-align:left;background:transparent;border:none;padding:12px 16px;cursor:pointer;color:var(--hink);font-family:var(--hfont);transition:background .15s}.hv-mi:hover{background:rgba(127,140,148,.08)}.hv-mi:active{background:rgba(127,140,148,.14)}.hv-mi:focus-visible{outline:2px solid var(--hp);outline-offset:-2px}.hv-mi-ic{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(127,140,148,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}.hv-mi-ic svg{width:21px;height:21px;color:var(--hink);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hv-mi .ml{flex:1;min-width:0;font:600 16px/1.3 var(--hfont);letter-spacing:-.01em}.hv-mi .mc{font:400 13px/1.4 var(--hfont);color:var(--hmut);margin-top:2px}.hv-mi .marr{display:flex;color:var(--hmut);opacity:.65}.hv-mi .marr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}",
+      ".hv-group .hv-mi+.hv-mi{border-top:1px solid var(--hbd)}.hv-mi+.hv-mi{border-top:1px solid var(--hbd)}",
       // Hospital hub — 2x2 tile grid (signature tile = teal). svg fill-fix so stroke icons don't render solid black.
       ".hv-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin:2px 0 6px}",
-      ".hv-tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--hbg);border:1.5px solid var(--hbd);border-radius:16px;padding:13px 13px;min-height:98px;cursor:pointer;color:var(--hink);transition:transform .12s,border-color .12s,box-shadow .12s}",
+      ".hv-tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--hbg);border:1.5px solid var(--hbd);border-radius:22px;corner-shape:squircle;padding:13px 13px;min-height:98px;cursor:pointer;color:var(--hink);transition:transform .12s,border-color .12s,box-shadow .12s}",
       ".hv-tile:hover{border-color:var(--hp)}.hv-tile:active{transform:scale(.975)}",
       ".hv-tile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--hp)}",
       ".hv-tile .tl{font:800 15px var(--hfont);margin-top:9px}.hv-tile .tc{font:500 12px var(--hfont);color:var(--hmut);margin-top:3px;line-height:1.3}",
@@ -1640,8 +1656,8 @@
       "@keyframes hvTileIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}",
       // Hospital Soft Glass: one 12px grid, equal tile rows, full-width action bands.
       // Scoped overrides preserve every other sheet and inherit the Graphite palette.
-      ".rds-hospital-sheet{background:var(--hpanel);background:linear-gradient(145deg,color-mix(in srgb,var(--hps) 46%,var(--hpanel)),var(--hpanel) 55%,color-mix(in srgb,var(--hbg) 85%,var(--hps)));border:1px solid var(--hbd);border-bottom:0;border-radius:28px 28px 0 0;overscroll-behavior:contain;scrollbar-width:thin}.rds-hospital-sheet .hv-sheet-wrap{max-width:520px;padding:8px 20px calc(24px + env(safe-area-inset-bottom))}",
-      ".rds-hospital-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 4px}.rds-hospital-brand{font:600 11px var(--hfont);letter-spacing:.12em;text-transform:uppercase;color:var(--hmut)}.rds-hospital .hv-sh-t{font:700 30px/1.15 var(--hfont);letter-spacing:-.035em;margin:6px 0}.rds-hospital-sub{font:400 13px/1.5 var(--hfont);color:var(--hmut);margin:0}.rds-hospital-close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid var(--hbd);border-radius:50%;background:var(--hpanel);color:var(--hmut);cursor:pointer}.rds-hospital-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}",
+      ".rds-hospital-sheet{background:var(--hpanel);background:linear-gradient(145deg,color-mix(in srgb,var(--hps) 46%,var(--hpanel)),var(--hpanel) 55%,color-mix(in srgb,var(--hbg) 85%,var(--hps)));border:1px solid var(--hbd);border-bottom:0;border-radius:36px 36px 0 0;corner-shape:squircle;overscroll-behavior:contain;scrollbar-width:thin}.rds-hospital-sheet .hv-sheet-wrap{max-width:520px;padding:8px 20px calc(24px + env(safe-area-inset-bottom))}",
+      ".rds-hospital-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 4px}.rds-hospital-brand{font:600 11px var(--hfont);letter-spacing:.12em;text-transform:uppercase;color:var(--hmut)}.rds-hospital .hv-sh-t{font:700 30px/1.15 var(--hfont);letter-spacing:-.035em;margin:6px 0}.rds-hospital-sub{font:400 13px/1.5 var(--hfont);color:var(--hmut);margin:0}",
       ".rds-hospital-label{font:600 11px/1.4 var(--hfont);letter-spacing:.1em;text-transform:uppercase;color:var(--hmut);margin:24px 0 12px}.rds-hospital .hv-tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin:0}.rds-hospital .hv-tiles>.hv-tile:last-child:nth-child(odd){grid-column:1/-1}",
       ".rds-hospital .hv-tile{box-sizing:border-box;min-width:0;min-height:136px;padding:16px;border:1px solid var(--hbd);border-radius:20px;background:var(--hpanel);background:color-mix(in srgb,var(--hpanel) 88%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--hink) 4%,transparent),0 4px 14px rgba(0,0,0,.025);color:var(--hink);animation:none;transition:transform .16s,box-shadow .16s,border-color .16s}.rds-hospital .hv-tile>svg{box-sizing:content-box;width:22px;height:22px;padding:9px;border-radius:12px;background:var(--hps);color:var(--hp);stroke-width:1.7;flex-shrink:0}.rds-hospital .hv-tile .tl{font:600 14px/1.35 var(--hfont);letter-spacing:-.01em;margin-top:12px}.rds-hospital .hv-tile .tc{font:400 12px/1.4 var(--hfont);color:var(--hmut);margin-top:4px}.rds-hospital .hv-tile.pri{background:var(--hps);background:color-mix(in srgb,var(--hps) 50%,var(--hpanel));border-color:var(--hbd)}.rds-hospital .hv-tile.pri>svg{background:var(--hpanel);color:var(--hp)}",
       ".rds-hospital .hv-tile2{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;min-height:0;margin-bottom:12px}.rds-hospital .hv-tile2>svg{grid-column:1;grid-row:1/3}.rds-hospital .hv-tile2 .tl{grid-column:2;margin-top:0;align-self:end}.rds-hospital .hv-tile2 .tc{grid-column:2}.rds-hospital .hv-t2{grid-column:1/-1;gap:12px;margin-top:16px;padding:0}.rds-hospital .hv-t2b{min-height:44px;border-width:1px;border-radius:12px;font-weight:600}.rds-hospital .hv-t2b.pri{background:var(--hp);color:#fff}",
@@ -1686,10 +1702,12 @@
       "#homeV2 input[type=range],.hv-sheet input[type=range]{width:100%;accent-color:var(--hp);height:30px}",
       ".hv-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.hv-seg button,.hv-pre button{background:var(--hbg);border:1.5px solid var(--hbd);border-radius:10px;padding:9px 6px;font:700 12px var(--hfont);color:var(--hmut);cursor:pointer}.hv-seg button.on{background:var(--hp);border-color:var(--hp);color:#fff}",
       ".hv-pre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hv-pre button{padding:12px 8px}",
-      ".hv-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--hbg);border:1px solid var(--hbd);border-radius:12px;padding:11px 13px;margin-top:6px}.hv-sw .lab{font:700 13px var(--hfont)}.hv-sw .sub{font:500 11px var(--hfont);color:var(--hmut);margin-top:2px}.hv-tg{position:relative;width:48px;height:28px;flex:0 0 auto;border-radius:999px;background:var(--hbd);border:none;cursor:pointer;transition:.18s}.hv-tg.on{background:var(--hp)}.hv-tg:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.18s}.hv-tg.on:after{left:23px}",
-      ".hv-reset{width:100%;background:#fbe7e9;color:#ab1c2c;border:1px solid #efa9b1;border-radius:11px;padding:12px;font:700 13px var(--hfont);cursor:pointer;margin-top:6px}",
-      ".hv-back{display:block;width:100%;text-align:center;color:var(--hmut);background:transparent;border:none;font:600 12px var(--hfont);padding:10px;cursor:pointer;margin-top:4px}",
-      ".hv-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0F172A;color:#fff;font:600 13px var(--hfont);padding:10px 16px;border-radius:11px;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none}.hv-toast.on{opacity:.96}",
+      ".hv-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--hbg);border:1px solid var(--hbd);border-radius:20px;corner-shape:squircle;padding:11px 13px;margin-top:6px}.hv-sw .lab{font:700 13px var(--hfont)}.hv-sw .sub{font:500 11px var(--hfont);color:var(--hmut);margin-top:2px}.hv-tg{position:relative;width:48px;height:28px;flex:0 0 auto;border-radius:999px;background:var(--hbd);border:none;cursor:pointer;transition:.18s}.hv-tg.on{background:var(--hp)}.hv-tg:after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.18s}.hv-tg.on:after{left:23px}",
+      ".hv-reset{width:100%;min-height:48px;background:#fbe7e9;color:#ab1c2c;border:1px solid #efa9b1;border-radius:999px;padding:12px;font:700 13px var(--hfont);cursor:pointer;margin-top:6px}",
+      ".hv-back{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center;color:var(--hink);background:var(--hbg);border:1px solid var(--hbd);border-radius:999px;font:600 15px var(--hfont);padding:12px;cursor:pointer;margin-top:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}.hv-back:active{transform:scale(.985)}.hv-back:focus-visible{outline:2px solid var(--hp);outline-offset:2px}",
+      ".hv-opts{display:grid;gap:12px}.hv-opt{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;box-sizing:border-box;text-align:left;border-radius:28px;corner-shape:squircle;padding:16px;cursor:pointer;font-family:var(--hfont);transition:transform .15s,box-shadow .15s}.hv-opt:active{transform:scale(.985)}.hv-opt:focus-visible{outline:2px solid var(--hp);outline-offset:2px}.hv-opt-ic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}.hv-opt-ic svg{width:22px;height:22px}.hv-opt-bd{flex:1;min-width:0}.hv-opt-tt{display:block;font:700 17px/1.25 var(--hfont);letter-spacing:-.015em}.hv-opt-sub{display:block;font:400 13.5px/1.45 var(--hfont);margin-top:3px}.hv-opt-arr{display:flex;opacity:.6}.hv-opt-arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hv-opt.pri{background:linear-gradient(165deg,#0e7a67,#0a5c4f);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:0 14px 30px -12px rgba(6,70,58,.55),inset 0 1px 0 rgba(255,255,255,.35)}.hv-opt.pri .hv-opt-ic{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}.hv-opt.pri .hv-opt-sub{color:rgba(255,255,255,.86)}.hv-opt.sec{background:var(--hbg);border:1px solid var(--hbd);color:var(--hink);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}.hv-opt.sec .hv-opt-ic{background:rgba(127,140,148,.13);color:var(--hink)}.hv-opt.sec .hv-opt-sub{color:var(--hmut)}",
+      "@media(prefers-reduced-motion:reduce){.hv-sheet,.hv-scrim,.hv-opt,.hv-back,.hv-mi{transition:none}.hv-opt:active,.hv-back:active{transform:none}}",
+      ".hv-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0F172A;color:#fff;font:600 13px var(--hfont);padding:10px 16px;border-radius:999px;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none}.hv-toast.on{opacity:.96}",
       ".hv-fab{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:9999;width:54px;height:54px;border-radius:50%;border:none;background:var(--teal,#0F766E);color:#fff;box-shadow:0 8px 24px rgba(15,118,110,.42);align-items:center;justify-content:center;cursor:pointer;display:flex}.hv-fab svg{width:34px;height:34px}.hv-fab svg image{opacity:.96}.hv-fab:active{transform:scale(.92)}",
       // While any bottom sheet (More / Acknowledgements / etc.) is open, hide the floating Home FAB
       // and the rotating quote popup so they never cover the sheet's content (e.g. the contributor card).
@@ -3269,6 +3287,7 @@
       s = document.createElement("div"); s.className = "hv-sheet"; s.id = "hvSheet";
       s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true"); s.setAttribute("aria-label", "StewardMD");
       document.body.appendChild(s);
+      document.addEventListener("keydown", function (e) { if ((e.key === "Escape" || e.key === "Esc") && s.classList.contains("on")) { e.preventDefault(); closeSheet(); } });
       // BUG-19: drag the sheet down (from the "—" grab handle / top) to dismiss it — iOS + Android.
       // Content-area touches only engage when scrolled to the top, so they never fight inner scrolling.
       // BUG (2026-08-22, WhatsApp report): the grab handle is a DEDICATED non-scrolling drag target
@@ -3411,7 +3430,7 @@
   // One flag check for every Govt Schemes entry point (HOME_TOOLS tile, Hospital hub, More sheet).
   function oncqisOn() { try { if (window.SMD_QUEUE_FLAGS && SMD_QUEUE_FLAGS.bool) return SMD_QUEUE_FLAGS.bool("smd_onco_home"); return localStorage.getItem("smd_onco_home") !== "0"; } catch (e) { return true; } }
   function govschemesOn() { return !!(window.SMD_GOVSCHEMES_FLAGS && SMD_GOVSCHEMES_FLAGS.bool("smd_govt_schemes")); }
-  function mi(icon, label, cap, act) { return '<button class="hv-mi" data-mi="' + act + '">' + svg(icon) + '<div class="ml">' + label + (cap ? '<div class="mc">' + cap + '</div>' : '') + '</div><span class="marr">' + svg("chev") + '</span></button>'; }
+  function mi(icon, label, cap, act) { return '<button class="hv-mi" data-mi="' + act + '"><span class="hv-mi-ic" aria-hidden="true">' + svg(icon) + '</span><div class="ml">' + label + (cap ? '<div class="mc">' + cap + '</div>' : '') + '</div><span class="marr">' + svg("chev") + '</span></button>'; }
   // A small section label inside the More sheet (same look as the old "Legal & safety" heading).
   function sec(t) { return '<div style="font:700 11px var(--hfont,sans-serif);text-transform:uppercase;letter-spacing:.06em;color:var(--hmut,#889);margin:16px 6px 6px">' + t + '</div>'; }
   /* One dispatcher for every More-sheet destination. The account, help and legal rows now live in the sidebar
@@ -5340,11 +5359,7 @@
   function openAck() {
     // Same roster the About tab renders — one builder, so the two surfaces cannot drift apart.
     var inner = ackHTML();
-    openSheet('<div class="hv-sh-t">Acknowledgements</div>' + inner +
-      '<button class="hv-reset" style="margin-top:14px" data-close="1">Close</button>');
-    var s = sheetEl();
-    var cl = s.querySelector("[data-close]");
-    if (cl) cl.addEventListener("click", closeSheet);
+    openSheet('<div class="hv-sh-t">Acknowledgements</div>' + inner);
   }
   function openSubscription() {
     // Prefer the full Pro paywall (plans + PhonePe checkout); fall back to the simple notice below.
@@ -5367,17 +5382,16 @@
     // case in THAT engine instead of the Internal Medicine chooser. IM → falls through below.
     try { if (window.SMD_WS && SMD_WS.startActiveCase && SMD_WS.startActiveCase()) return; } catch (e) {}
     openSheet('<div class="hv-sh-t">Dx My Patient</div>' +
-      '<p style="font:500 13px/1.5 var(--hfont);color:var(--hmut);text-align:center;margin:0 0 16px">Reason through a patient: live differential, confidence &amp; next steps.</p>' +
-      '<button id="dxAddNew" style="width:100%;background:var(--hp);color:#fff;border:none;border-radius:12px;padding:14px;font:800 15px var(--hfont);cursor:pointer;margin-bottom:10px;text-align:center">' + window.icon("plus") + ' Add New Patient<div style="font:500 11.5px var(--hfont);opacity:.9;margin-top:2px">Enter symptoms &amp; findings manually</div></button>' +
-      '<button id="dxImportPt" style="width:100%;background:var(--hpanel);color:var(--hink);border:1px solid var(--hbd);border-radius:12px;padding:14px;font:800 15px var(--hfont);cursor:pointer;margin-bottom:10px;text-align:center">' + window.icon("hospital") + ' Import Patient<div style="font:500 11.5px var(--hfont);color:var(--hmut);margin-top:2px">Pull labs · imaging · culture from Ward Sync, then add symptoms</div></button>' +
-      '<button class="hv-back" data-close="1">Close</button>');
+      '<p class="hv-sh-sub">Reason through a patient: live differential, confidence &amp; next steps.</p>' +
+      '<div class="hv-opts">' +
+      '<button id="dxAddNew" class="hv-opt pri"><span class="hv-opt-ic" aria-hidden="true">' + window.icon("plus") + '</span><span class="hv-opt-bd"><span class="hv-opt-tt">Add New Patient</span><span class="hv-opt-sub">Enter symptoms &amp; findings manually</span></span><span class="hv-opt-arr" aria-hidden="true">' + svg("chev") + '</span></button>' +
+      '<button id="dxImportPt" class="hv-opt sec"><span class="hv-opt-ic" aria-hidden="true">' + window.icon("hospital") + '</span><span class="hv-opt-bd"><span class="hv-opt-tt">Import Patient</span><span class="hv-opt-sub">Pull labs · imaging · culture from Ward Sync, then add symptoms</span></span><span class="hv-opt-arr" aria-hidden="true">' + svg("chev") + '</span></button>' +
+      '</div>');
     var s = sheetEl();
     var addN = s.querySelector("#dxAddNew");
     if (addN) addN.addEventListener("click", function () { closeSheet(); hideV2(); try { if (window.DX && DX.openWorkspace) DX.openWorkspace(); else toast("Clinical reasoning is loading…"); } catch (e) {} });
     var imp = s.querySelector("#dxImportPt");
     if (imp) imp.addEventListener("click", function () { closeSheet(); hideV2(); try { if (window.GHIS && GHIS.startImport) GHIS.startImport(); else toast("Ward Sync is loading: try again in a moment."); } catch (e) {} });
-    var c = s.querySelector("[data-close]");
-    if (c) c.addEventListener("click", closeSheet);
   }
 
   // Ask MaiK — a dedicated chat. RAG-FIRST: each question retrieves only the top-K
@@ -8350,7 +8364,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }).join("");
       var res = null; try { res = MEDCALC.run(c.id, pf.prefill); } catch (e) { res = null; }
       var partial = pf.notStated.length > 0;
-      var resLine = (res && res.value != null && res.value !== "—") ? '<div class="maik-calc-res">' + (partial ? "With the stated values: " : "Result: ") + '<b>' + maikEscH(String(res.value) + (res.unit ? " " + res.unit : "")) + '</b>' + (partial ? " (items not stated are not counted)" : "") + '</div>' : "";
+      // With no sex given every calculator computes as male: show both sexes, never one number that hides the guess.
+      var sexOut = function (s) { var r = null; try { r = MEDCALC.run(c.id, Object.assign({}, pf.prefill, { sex: s })); } catch (e) {} return r && r.value != null && !/^(—|NaN)$/.test(String(r.value)) ? String(r.value) + (r.unit ? " " + r.unit : "") : ""; };
+      var noSex = pf.notStated.indexOf("Sex") > -1, mOut = noSex ? sexOut("m") : "", fOut = noSex ? sexOut("f") : "";
+      var resTxt = !res || res.value == null || /^(—|NaN)$/.test(String(res.value)) ? "" : String(res.value) + (res.unit ? " " + res.unit : "");
+      var others = pf.notStated.length > (noSex ? 1 : 0);
+      var resLine = resTxt ? '<div class="maik-calc-res">' + (partial ? "With the stated values: " : "Result: ") + '<b>' + maikEscH(mOut && fOut && mOut !== fOut ? mOut + " if male, " + fOut + " if female" : resTxt) + '</b>' + (others ? " (items not stated are not counted)" : "") + '</div>' : "";
       var miss = partial ? '<div class="maik-calc-in">Not stated: ' + maikEscH(pf.notStated.slice(0, 6).join(" · ")) + (pf.notStated.length > 6 ? " · …" : "") + '</div>' : "";
       return '<div class="maik-calc-pf"><div class="maik-calc-in">From your words (check before use):</div><ul>' + rows + '</ul>' + resLine + miss + '</div>';
     }
@@ -8381,6 +8400,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       id = String(id || "");
       // Adult normal values opens on the analyte the question named ("normal adult potassium range?").
       if (id === "adultref") return (window.SMD_ADULT_REF && SMD_ADULT_REF.open) ? function () { SMD_ADULT_REF.open({ q: q || "" }); } : null;
+      // The doctor's own words go with it: the insulin screen reads them into its Ask box, the dose calculator gets drug and weight.
+      if (id === "insulin" && q && window.INSULIN && INSULIN.open) return function () { INSULIN.open({ ask: q }); };
+      if (id === "dosecalc" && q && window.SMD_DOSECALC && SMD_DOSECALC.open) return function () {
+        var o = {};
+        try {
+          var d = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }), u = SMD_CPARAMS.parse(q).usable;
+          if (d.length === 1) o.drug = d[0].generic;
+          if (u.weight_kg) { o.patient = { weight: u.weight_kg.value }; if (u.age_years) o.patient.age = u.age_years.value; o.source = "your question"; }
+        } catch (e) { o = {}; }
+        SMD_DOSECALC.open(o);
+      };
       if (ACT[id]) return ACT[id];
       var N = window.SMD_NEO_HUB, m = /^neo:(.+)$/.exec(id);
       if (m && N && N.open && N.on && N.on() && N.tools && N.tools().some(function (t) { return t.id === m[1]; })) return function () { N.open(m[1]); };
@@ -8393,21 +8423,34 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * with that button as the way back. Several matches or no open verb: the card stays as it was. */
     function maikEdgeAutoOpen(holder, er, question, sel) {
       try {
-        if (!holder || er.source !== "rules" || !(window.SMD_EDGE && SMD_EDGE.openVerb && SMD_EDGE.openVerb(question))) return;
+        // er.go (owner, 2026-12-19: "it should take me to the calculator"): a tool asked for by what it does, or a calculator
+        // with every value read. The calculator's card keeps its result in the chat.
+        if (!holder || er.source !== "rules" || !(er.go || (window.SMD_EDGE && SMD_EDGE.openVerb && SMD_EDGE.openVerb(question)))) return;
         var btn = holder.querySelector(sel); if (!btn) return;
-        var w = holder.querySelector(".maik-welcome"); if (w) w.innerHTML = 'Opened <b>' + maikEscH(er.title) + '</b>. Tap below to open it again.';
+        var w = er.kind === "calculator" && er.go ? null : holder.querySelector(".maik-welcome"); if (w) w.innerHTML = 'Opened <b>' + maikEscH(er.title) + '</b>. Tap below to open it again.';
         try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
         btn.click();
+        if (er.note) setTimeout(function () { try { toast(er.note); } catch (e) {} }, 500);   // why this calculator and not the one named: the chat is closed by now
       } catch (e) {}
     }
     // "Showing results for dental abscess": a misspelt disease word was searched corrected.
     function maikFixedLine(term) { return '<div class="maik-tools-lbl maik-edge-fix">Showing results for <b>' + maikEscH(term) + '</b></div>'; }
+    var _maikMcqAsk = null, MAIK_MCQ_SUBJECTS = ["Medicine", "Surgery", "Obstetrics and Gynaecology","Paediatrics", "Pharmacology", "Pathology", "Anatomy", "Physiology"];
+    // "Which subject or topic?" was just asked: a short reply that is not a question or a request of its own is the topic.
+    function maikMcqReply(q) {
+      var a = _maikMcqAsk; _maikMcqAsk = null;
+      if (!a || Date.now() - a.ts > 5 * 60 * 1000) return q;
+      var t = String(q || "").trim();
+      if (!t || /[?\d]/.test(t) || t.split(/\s+/).length > 5 || /^(how|what|why|when|which|who|is|are|can|should|open|show|treat|no|cancel|stop|thanks?|ok)\b/i.test(t)) return q;
+      try { if (SMD_EDGE.mcqParse(t)) return q; } catch (e) { return q; }
+      return a.pre + t;
+    }
     function maikEdgeRender(er, question) {
       if (!er) return false;
       if (er.kind === "calculator") {
         var def = (window.MEDCALC && MEDCALC.get) ? MEDCALC.get(er.id) : null;
         if (!def) return false;
-        var _ch = bubble("ai", maikCalcHTML(def, question)); try { scroll(); } catch (e) {}
+        var _ch = bubble("ai", maikCalcHTML(def, question, er.note)); try { scroll(); } catch (e) {}
         maikEdgeAutoOpen(_ch, er, question, ".maik-tool[data-maik-calc]"); return true;
       }
       if (er.kind === "tool") {
@@ -8455,7 +8498,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!(window.SMD_EDGE && SMD_EDGE.startMcq && window.PREP && typeof PREP.open === "function")) return false;
         // "Create 10 MCQs" with no topic named is about what this chat is about.
         var _mt = er.topic || er.mode === "mistakes" ? null : _maikTopic;
-        if (_mt && _mt.topic && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000)) { er.topic = _mt.topic; er.title = er.title + " on " + _mt.topic; }
+        if (_mt && _mt.topic && /\b(create|make|generate|prepare|these|this)\b/i.test(question || "") && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000)) { er.topic = _mt.topic; er.title = er.title + " on " + _mt.topic; }
+        // No topic named and none live: ask which (owner, 2026-12-19). A chip or the next short message is the answer.
+        if (!er.topic && er.mode !== "mistakes") {
+          var _now = _mt && _mt.topic && _mt.topic.length <= 40 && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000) ? [_mt.topic] : [];   // what this chat is about goes first
+          var _ma = (er.n ? er.n + " " : "") + (er.mode === "exam" ? "timed test questions on " : "mcqs on ");
+          _maikMcqAsk = { pre: _ma, ts: Date.now() };
+          bubble("ai", '<div class="maik-welcome maik-edge">Which subject or topic? Type any topic, or pick a subject.</div><div class="maik-tools">' +
+            _now.concat(MAIK_MCQ_SUBJECTS).map(function (s) { return '<button class="maik-fu" data-maik-send="' + maikEscH(_ma + s) + '">' + maikEscH(s) + '</button>'; }).join("") + '</div>');
+          try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); scroll(); } catch (e) {}
+          return true;
+        }
         bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>');
         try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
         // MaiK sits above PrepNucleus: it opened behind the chat (owner 2026-12-19). Close first, like every other "Open in app".
@@ -8506,11 +8559,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         maikEdgeAskChip(question) + '</div>');
       try { scroll(); } catch (e) {} return true;
     }
-    function maikCalcHTML(c, question) {
+    function maikCalcHTML(c, question, note) {
       var inputs = (c.inputs || []).map(function (x) { return x && x.label ? String(x.label).replace(/\s*\(.*$/, "") : ""; }).filter(Boolean);
       var pf = maikCalcPrefill(c, question);
       if (pf) {
-        return '<div class="maik-welcome maik-calc"><b>' + maikEscH(c.title) + '</b> is in your calculators.' + (c.desc ? " " + maikEscH(c.desc) : "") + maikCalcPrefillHTML(c, pf) + '</div>' +
+        // Sex is the only thing missing: two chips ask the same question again with it.
+        var sexAsk = pf.notStated.length === 1 && pf.notStated[0] === "Sex" ? ["male", "female"].map(function (s) {
+          return '<button class="maik-fu" data-maik-send="' + maikEscH(String(question || "").replace(/[\s?.,]+$/, "") + ", " + s) + '">' + (s === "male" ? "Male" : "Female") + '</button>';
+        }).join("") : "";
+        return '<div class="maik-welcome maik-calc"><b>' + maikEscH(c.title) + '</b> is in your calculators.' + (c.desc ? " " + maikEscH(c.desc) : "") + (note ? '<div class="maik-calc-in">' + maikEscH(note) + '</div>' : "") + maikCalcPrefillHTML(c, pf) + '</div>' +
+          (sexAsk ? '<div class="maik-tools"><span class="maik-tools-lbl">Is the patient male or female?</span>' + sexAsk + '</div>' : "") +
           '<div class="maik-tools"><span class="maik-tools-lbl">Open in app</span>' +
           '<button class="maik-fu maik-tool" data-maik-calc="' + maikEscH(c.id) + '" data-maik-calcq="' + maikEscH(String(question || "")) + '">' + maikEscH("Open " + c.title + " with these values") + '</button>' +
           '<button class="maik-fu" data-maik-calc="' + maikEscH(c.id) + '">Open empty</button>' +
@@ -9919,7 +9977,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // A dose question too: it is answered from the Drugs Database at once ("dose of pcm"), so asking
       // first only cost a tap in an emergency ("anaphylaxis adult adrenaline dose and route").
       var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle|dose|dosing|doses|route|how much)\b/i.test(q);
-      if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
+      if (!_researchMode && !_sentThumb) q = maikMcqReply(q);
+      // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph.
+      var _toolQ = false; try { _toolQ = !!(SMD_EDGE.enabled() && (SMD_EDGE.toolAsk(q) || SMD_EDGE.mcqAsk(q))); } catch (e) {}
+      if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_toolQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }
         if (_drugs.length) { maikDrugAskCard(_drugs, q); return; }
@@ -11051,7 +11112,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // [data-maik-tool] MUST be in this selector: the "Open Drug Index" chip carries only that
       // attribute, so without it the tool branch below was unreachable and the chip did nothing
       // (found live on the owner's phone, 2026-09-03).
-      var el = ev.target && ev.target.closest ? ev.target.closest("[data-maik-q],[data-maik-web],[data-maik-tool],[data-maik-refine],[data-maik-calc],[data-maik-calcask],[data-maik-kit],[data-maik-edgeask],[data-maik-icd]") : null;
+      var el = ev.target && ev.target.closest ? ev.target.closest("[data-maik-q],[data-maik-web],[data-maik-tool],[data-maik-refine],[data-maik-calc],[data-maik-calcask],[data-maik-kit],[data-maik-edgeask],[data-maik-icd],[data-maik-send]") : null;
       if (!el) return;
       ev.preventDefault();
       // "Open <kit tool>": close MaiK first (its sheet sits above the kit sheet), then open the kit at the tool.
@@ -11083,6 +11144,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // route) and the calculator route bypassed for exactly one send (maikSendRest clears the flag).
       var anyAsk = el.getAttribute("data-maik-edgeask") || el.getAttribute("data-maik-calcask");
       if (anyAsk) { if (_maikBusy) return; _maikSkipEdge = true; try { qEl.value = anyAsk; } catch (e) {} send(); return; }
+      // Send this text as if typed, so the tool rules see it first (data-maik-q goes straight to the model).
+      var plain = el.getAttribute("data-maik-send");
+      if (plain) { if (_maikBusy) return; try { qEl.value = plain; } catch (e) {} send(); return; }
       var icdId = el.getAttribute("data-maik-icd");
       if (icdId) { close(); setTimeout(function () { try { if (window.SMD_ICD && SMD_ICD.openCode) SMD_ICD.openCode(icdId); } catch (e) {} }, 180); return; }
       // Intent-aware refinement chips: route factors that a dedicated tool answers better than the LLM.

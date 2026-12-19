@@ -29,7 +29,15 @@
 
   function readAccount() { try { return JSON.parse(G.localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function firebaseUser() { try { return (G.SMD_AUTH && G.SMD_AUTH.currentUser) || null; } catch (e) { return null; } }
-  function signedIn() { return isSignedInAccount(readAccount()) || !!firebaseUser(); }
+  /* One sign-in (smd-sso.js, owner 2026-12-19): once Firebase has answered, "signed in" means a live Firebase session,
+   * the only identity the server accepts. A saved account whose session is gone used to keep this gate closed while
+   * every module asked for sign-in on its own; now the gate comes back once, for the whole app. */
+  function sso() { var S = G.SMD_SSO; return S && typeof S.signedIn === "function" ? S : null; }
+  function signedIn() {
+    var S = sso();
+    if (S) return S.signedIn();
+    return isSignedInAccount(readAccount()) || !!firebaseUser();
+  }
 
   function shown(id) {
     var el = G.document && G.document.getElementById(id);
@@ -55,6 +63,8 @@
       var a = readAccount();
       if (isGuestAccount(a)) { try { G.localStorage.removeItem(KEY); } catch (e) {} }
       for (var i = 0; i < BEFORE_GATE.length; i++) if (shown(BEFORE_GATE[i])) return;   // first-run flow is still leading to the gate
+      var S = sso();
+      if (S && S.sessionLost && S.sessionLost() && S.showGate) { S.showGate("expired"); return; }
       showGate();
     } catch (e) {}
   }
@@ -69,6 +79,7 @@
     G.document.addEventListener("visibilitychange", function () { if (!G.document.hidden) check(); });
     G.addEventListener("pageshow", check);
     G.addEventListener("storage", function (e) { if (!e || e.key === KEY || e.key === null) check(); });
+    G.addEventListener("smd:auth", function () { setTimeout(check, 0); });
     try {
       var g = G.document.getElementById("accountGate");
       if (g && G.MutationObserver) new G.MutationObserver(function () { setTimeout(check, 0); }).observe(g, { attributes: true, attributeFilter: ["class", "style"] });

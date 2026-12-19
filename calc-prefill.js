@@ -76,6 +76,32 @@
     return Math.round(v * 100) / 100;
   }
 
+  // Many calculators keep the unit in the label: "Serum sodium (mEq/L)", "pH", "PaCO2 (mmHg)".
+  function unitOf(inp) {
+    if (inp.unit) return inp.unit;
+    var m = /\(([^)]*)\)\s*$/.exec(String(inp.label || ""));
+    return m ? m[1].split(";")[0].trim() : "";
+  }
+  var ALSO = { paco2: ["pco2"], pao2: ["po2"] };
+  /* A number input the shared parser has no field for ("qt 400", "ph 7.2"): taken only when the input's own name
+   * stands right before the number, the value is current and present, and any unit typed is the input's unit. */
+  function byName(inp, text) {
+    var P = root && root.SMD_CPARAMS; if (!text || !P || !P.contextAt) return null;
+    var names = [String(inp.id), String(inp.label || "").replace(/\s*\(.*$/, "")].concat(ALSO[String(inp.id).toLowerCase()] || [])
+      .map(function (n) { return n.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim(); }).filter(function (n) { return n.length >= 2; });
+    for (var i = 0; i < names.length; i++) {
+      var re = new RegExp("(^|[^a-z0-9])(" + names[i] + "\\s*(?:is|of|=|:)?\\s*(\\d+(?:\\.\\d+)?)(?![\\d/.-]*\\d)\\s*([a-zµμ%][a-z0-9µμ/%]*)?)", "gi"), m = re.exec(text);
+      if (!m) continue;
+      if (re.exec(text)) return null;   // given twice: ambiguous, leave it to the doctor
+      var w = normUnit(m[4]), isUnit = /^(?:[a-zµ]*mol|m?eq|[mkµnpu]?c?g|ng|[kmcd]?l|[cm]m|mmhg|kpa|ms|msec|sec|s|%)(?:\/.*)?$/.test(w);
+      if (isUnit && w !== normUnit(unitOf(inp)).replace("msec", "ms")) return null;
+      var c = P.contextAt(text, m.index + m[1].length);
+      if (c.assertion !== "present" || c.time_context !== "current") return null;
+      return { value: parseFloat(m[3]), source_text: isUnit ? m[2].trim() : m[2].slice(0, m[2].length - (m[4] || "").length).trim() };
+    }
+    return null;
+  }
+
   function build(calc, parsed) {
     var out = { prefill: {}, used: [], notStated: [], skipped: [] };
     if (!calc || !calc.inputs || !parsed || !parsed.usable) return out;
@@ -110,14 +136,20 @@
       }
       if (inp.type !== "number") { out.notStated.push(label); return; }
       var field = (inp.lab && BY_LAB[inp.lab]) || (inp.demo === "age" ? "age_years" : null) || BY_ID[String(inp.id).toLowerCase()];
-      if (!field) { out.notStated.push(label); return; }
-      if (!u[field]) { out.notStated.push(label); return; }
-      var conv = null, iu = normUnit(inp.unit);
+      var optional = /optional/i.test(inp.label || "");
+      if (!field) {
+        var own = byName(inp, parsed.text);
+        if (own) { out.prefill[inp.id] = own.value; out.used.push({ inputId: inp.id, label: label, field: "label", value: own.value, unit: unitOf(inp), source_text: own.source_text }); }
+        else if (!optional) out.notStated.push(label);
+        return;
+      }
+      if (!u[field]) { if (!optional) out.notStated.push(label); return; }
+      var conv = null, iu = normUnit(unitOf(inp));
       (UNIT_MAP[field] || []).forEach(function (c) { if (c.u === iu) conv = c; });
       if (!conv) { out.skipped.push({ inputId: inp.id, reason: "unit '" + (inp.unit || "") + "' not mapped for " + field }); return; }
       var val = round(u[field].value * conv.f);
       out.prefill[inp.id] = val;
-      out.used.push({ inputId: inp.id, label: label, field: field, value: val, unit: inp.unit || "",
+      out.used.push({ inputId: inp.id, label: label, field: field, value: val, unit: unitOf(inp),
         source_text: u[field].source_text, converted: conv.f !== 1 });
     });
     return out;
