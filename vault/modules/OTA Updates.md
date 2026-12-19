@@ -319,7 +319,11 @@ Play build, never by OTA. If `@capgo/capacitor-updater` is upgraded, the patch m
   time, each written into `Application Support/smd-ota/<version>.bin` with a `.parts` sidecar. It keeps going while
   the app is in the background or closed by the system, and a later try asks only for missing parts. A user
   force-quit still cancels it (iOS rule); parts already written are kept. Progress now reaches the app (0-70%).
-  `AppDelegate.handleEventsForBackgroundURLSession` wakes it by ObjC name `SmdOtaDownloader`.
+  `AppDelegate.handleEventsForBackgroundURLSession` wakes it by ObjC name `SmdOtaDownloader`. Parts are kept per
+  URL without its query, because the server re-signs the file link (expiry in the query) on every check.
+- **Server:** `functions/api/ota/[[path]].js` answers ranged requests from the edge copy when it is there (Cache API
+  gives 206 from a cached full response), and a ranged request at offset 0 (the size probe) puts one full copy at the
+  edge, so the iPhone's ranged parts keep edge speed. Live on push, unlike the native part.
 - **Android:** `DownloadService` (WorkManager) promotes itself to foreground work of type dataSync with a quiet
   "Downloading StewardMD update" progress notification, so battery saver and app standby do not pause it. Manifest:
   `FOREGROUND_SERVICE_DATA_SYNC` and `SystemForegroundService` with `foregroundServiceType="dataSync"`. Play Console

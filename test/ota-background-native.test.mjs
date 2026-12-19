@@ -25,6 +25,9 @@ test('iOS: a background URLSession downloader in ranged parts, used for a fresh 
   assert.match(patch, /^\+.*smdBackgroundDownload\(url: url, version: version, id: id\)/m);
   assert.match(patch, /^\+.*@objc public static func wakeForBackgroundEvents\(\)/m);
   assert.match(patch, /^\+.*SMDBackgroundURLSessionDone/m);
+  // a renewed signature on the same zip must not throw away parts already downloaded
+  assert.match(patch, /^\+.*c\.query = nil/m);
+  assert.match(patch, /^\+.*m\.url != Self\.stable\(url\)/m);
 });
 
 test('iOS: AppDelegate hands background events for the update session to SmdOtaDownloader', () => {

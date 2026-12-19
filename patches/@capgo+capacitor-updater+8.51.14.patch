@@ -152,10 +152,10 @@ index 852bb27..2b08a0d 100644
              persistPartialDownload(downloadResult, id: id, tempPath: tempPath, existingBytes: totalReceivedBytes)
 diff --git a/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/SmdOtaDownloader.swift b/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/SmdOtaDownloader.swift
 new file mode 100644
-index 0000000..79afcb7
+index 0000000..04d726b
 --- /dev/null
 +++ b/node_modules/@capgo/capacitor-updater/ios/Sources/CapacitorUpdaterPlugin/SmdOtaDownloader.swift
-@@ -0,0 +1,410 @@
+@@ -0,0 +1,420 @@
 +import Foundation
 +
 +/*
@@ -178,7 +178,7 @@ index 0000000..79afcb7
 + * A user who force-quits the app cancels background transfers (iOS rule); the parts already written are kept.
 + *
 + * Files: Library/Application Support/smd-ota/<key>.bin (the zip, preallocated), <key>.parts ("0"/"1" per part),
-+ * <key>.meta ("url\ntotal\nparts"). key is the bundle version. Excluded from iCloud backup.
++ * <key>.meta ("url without query\ntotal\nparts"). key is the bundle version. Excluded from iCloud backup.
 + */
 +@objc(SmdOtaDownloader)
 +public final class SmdOtaDownloader: NSObject, URLSessionDownloadDelegate {
@@ -259,6 +259,16 @@ index 0000000..79afcb7
 +        return s.isEmpty ? "bundle" : String(s.prefix(80))
 +    }
 +
++    /// The download's lasting identity: the URL without its query. The OTA server signs file links with an expiry in
++    /// the query, so each update check hands out a new URL for the same content-addressed zip; comparing the whole URL
++    /// would throw away parts already downloaded (and a zip that finished while the app was closed).
++    static func stable(_ url: URL) -> String {
++        guard var c = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return url.absoluteString }
++        c.query = nil
++        c.fragment = nil
++        return c.string ?? url.absoluteString
++    }
++
 +    static func bin(_ key: String) -> URL { dir().appendingPathComponent(key + ".bin") }
 +    static func partsFile(_ key: String) -> URL { dir().appendingPathComponent(key + ".parts") }
 +    static func metaFile(_ key: String) -> URL { dir().appendingPathComponent(key + ".meta") }
@@ -317,14 +327,14 @@ index 0000000..79afcb7
 +        let probe = probeSize(url: url, userAgent: userAgent)
 +
 +        var meta = Self.readMeta(key)
-+        if let m = meta, m.url != url.absoluteString || (probe.total > 0 && m.total != probe.total) {
++        if let m = meta, m.url != Self.stable(url) || (probe.total > 0 && m.total != probe.total) {
 +            Self.discard(version)
 +            meta = nil
 +        }
 +        if meta == nil {
 +            let total = probe.total
 +            let parts = total > 0 && probe.ranges ? max(1, Int((total + Self.chunkBytes - 1) / Self.chunkBytes)) : 1
-+            meta = Meta(url: url.absoluteString, total: probe.ranges ? total : 0, parts: parts)
++            meta = Meta(url: Self.stable(url), total: probe.ranges ? total : 0, parts: parts)
 +            Self.writeMeta(key, meta!)
 +            Self.writeParts(key, Array(repeating: false, count: parts))
 +            try? fm.removeItem(at: Self.bin(key))

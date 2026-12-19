@@ -185,12 +185,30 @@ export async function onRequest(context) {
       const hit = await edge.match(cacheKey).catch(() => null);
       if (hit) return hit;
     }
+    /* RANGED PARTS FROM THE EDGE TOO. The iOS updater downloads the zip in a background session as 32 MB ranged parts
+     * (patches/@capgo+capacitor-updater+*.patch, owner 2026-12-19: "Background download that never stops"), so after
+     * that build every iPhone download is ranged. The Cache API answers a Range request with 206 from a cached full
+     * copy, so a cached release keeps edge speed. */
+    if (edge && wantsRange) {
+      const hit = await edge.match(new Request(cacheKey.url, { method: "GET", headers: { Range: request.headers.get("Range") } })).catch(() => null);
+      if (hit && hit.status === 206) return hit;
+    }
     const head = await OTA.getFile(r2, hash);
     if (!head) return json({ error: "not-found" }, 404);
     const wanted = OTA.parseRange(request.headers.get("Range"), head.size);
     if (wanted) {
       const part = await OTA.getFile(r2, hash, { range: wanted });
       if (part) {
+        // Not at the edge yet: the request for the start of the file (the updater's size probe asks for bytes 0-0
+        // first) puts one full copy there, so the parts that follow, and the next phone, come from the edge.
+        if (edge && wanted.offset === 0) {
+          try {
+            context.waitUntil(OTA.getFile(r2, hash).then((o) => o && edge.put(cacheKey, new Response(o.body, {
+              status: 200,
+              headers: { ...OPAQUE, "Content-Length": String(o.size), "Cache-Control": "public, max-age=31536000, immutable, no-transform", "Accept-Ranges": "bytes", "ETag": '"' + hash + '"' },
+            }))).catch(() => {}));
+          } catch (e) { /* best effort */ }
+        }
         const end = wanted.offset + wanted.length - 1;
         return new Response(part.body, {
           status: 206,
