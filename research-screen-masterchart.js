@@ -3574,6 +3574,12 @@
     var conflictingDuplicates = [];
     var blankIdRows = [];
     var variantDuplicates = [];
+    var excelMangledIds = [];
+    var sciIdRe = /^[+-]?\d+(?:\.\d+)?[eE][+-]?\d+$/;
+    var dateIsoOrNumRe = /^(?:\d{4}[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4})$/;
+    var dateShortSlashRe = /^(?:0?[1-9]|[12]\d|3[01])\/(?:0?[1-9]|1[0-2])$/;
+    var dateMonthDayRe = /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*[-\/\s]?\d{1,2}(?:[-\/\s]\d{2,4})?$/i;
+    var dateDayMonthRe = /^\d{1,2}[-\/\s](?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*(?:[-\/\s]\d{2,4})?$/i;
     var normalizedUnits = 0;
     var convertedDoseUnits = 0;
     var convertedAgeUnits = 0;
@@ -3616,7 +3622,17 @@
         rejected.push({ row: r + 1, id: idCell || firstCell || ("Row " + (r + 1)), reason: "Summary/footer row (" + (idCell || firstCell) + ") skipped so it does not skew patient averages" });
         continue;
       }
-      var pidKey = idIdx >= 0 ? pid.toLowerCase().replace(/\s+/g, "") : "";
+      var basePidKey = idIdx >= 0 ? pid.toLowerCase().replace(/\s+/g, "") : "";
+      var pidKey = (idIdx >= 0 && basePidKey && /^\d+$/.test(basePidKey))
+        ? ("num:" + (basePidKey.replace(/^0+/, "") || "0"))
+        : basePidKey;
+      if (idIdx >= 0 && pid && !isBlankId) {
+        if (sciIdRe.test(pid)) {
+          excelMangledIds.push({ row: r + 1, id: pid, kind: "scientific_notation", reason: "Excel may have changed this long ID into scientific notation (digits may be lost) - check original" });
+        } else if (dateIsoOrNumRe.test(pid) || dateShortSlashRe.test(pid) || dateMonthDayRe.test(pid) || dateDayMonthRe.test(pid)) {
+          excelMangledIds.push({ row: r + 1, id: pid, kind: "date_like", reason: "Excel may have changed this ID into a date - check original" });
+        }
+      }
       var rowKeyParts = [];
       var nonEmptyCount = 0;
       for (var rk = 0; rk < row.length; rk++) {
@@ -3638,6 +3654,7 @@
           if (rawPidOrig !== curTrim || prevPidOrig !== prevTrim) idVariantParts.push("extra spaces");
           if (prevTrim !== curTrim && prevTrim.toLowerCase() === curTrim.toLowerCase()) idVariantParts.push("different letter case");
           if (prevTrim.toLowerCase() !== curTrim.toLowerCase() && prevTrim.toLowerCase().replace(/\s+/g, "") === curTrim.toLowerCase().replace(/\s+/g, "")) idVariantParts.push("inner spacing");
+          if (/^\d+$/.test(prevTrim) && /^\d+$/.test(curTrim) && prevTrim !== curTrim && (prevTrim.replace(/^0+/, "") || "0") === (curTrim.replace(/^0+/, "") || "0")) idVariantParts.push("leading zeros stripped/different");
           if (!idVariantParts.length) idVariantParts.push("spelling/space variant");
         }
         var idVariantNote = idVariantParts.length
@@ -4135,6 +4152,7 @@
     if (exactDuplicates.length) keptExplParts.push(exactDuplicates.length + " exact duplicate(s) skipped");
     if (conflictingDuplicates.length) keptExplParts.push(conflictingDuplicates.length + " conflicting ID(s) resolved via '" + (dupPolicy === "keep_latest" ? "Keep latest" : "Keep first") + "'");
     if (blankIdRows.length) keptExplParts.push(blankIdRows.length + " blank-ID row(s) kept individually (not merged)");
+    if (excelMangledIds.length) keptExplParts.push(excelMangledIds.length + " Excel-mangled ID(s) flagged for review (not rewritten)");
     var keptRowExplanation = keptExplParts.length ? keptExplParts.join(", ") : "";
     return {
       cleanedRows: finalRows,
@@ -4145,6 +4163,7 @@
       conflictingDuplicates: conflictingDuplicates,
       variantDuplicates: variantDuplicates,
       blankIdRows: blankIdRows,
+      excelMangledIds: excelMangledIds,
       duplicatePolicy: dupPolicy,
       keptRowExplanation: keptRowExplanation,
       normalizedUnits: normalizedUnits,
@@ -4219,7 +4238,19 @@
       h += '  <span>Each blank-ID row is kept individually as its own patient (NOT merged into one patient and NOT dropped). Add unique study IDs in Excel and re-upload so duplicate checks can cover these rows.</span>';
       h += '</div>';
     }
-    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || (cs.blankIdRows && cs.blankIdRows.length) || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
+    if (cs && cs.excelMangledIds && cs.excelMangledIds.length) {
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-excel-mangled-ids="1">';
+      h += '  <strong>Possible Excel-mangled study ID(s) (' + cs.excelMangledIds.length + ') - check original sheet:</strong>';
+      h += '  <ul style="margin:6px 0 6px;padding-left:18px;font-size:13px;">';
+      for (var emi = 0; emi < cs.excelMangledIds.length; emi++) {
+        var em = cs.excelMangledIds[emi];
+        h += '<li><strong>Row ' + em.row + ' (' + esc(em.id) + ')</strong>: ' + esc(em.reason) + '.</li>';
+      }
+      h += '  </ul>';
+      h += '  <span style="font-size:12.5px;">Nothing was rewritten automatically. In Excel, format the ID column as Text (Format Cells -> Text) before entering IDs, restore the original IDs, and re-upload.</span>';
+      h += '</div>';
+    }
+    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || (cs.blankIdRows && cs.blankIdRows.length) || (cs.excelMangledIds && cs.excelMangledIds.length) || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
       h += '<div class="rmd-card" data-rmd-mc-cleanup="1">';
       h += '  <h4 style="margin:0 0 6px;">Data cleanup &amp; quality check</h4>';
       h += '  <p class="rmd-muted" style="margin:0 0 6px;">Skipped ' + cs.skippedBannerRows + ' banner row(s) and ' + cs.skippedBlankRows + ' blank row(s). Kept ' + mc.rows.length + ' clean rows of ' + cs.rawCount + ' data rows.</p>';
