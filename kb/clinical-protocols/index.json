@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "484b285ca6d5",
- "count": 257,
+ "version": "70b955878f08",
+ "count": 270,
  "subjects": [
   {
    "key": "emergency",
@@ -16,12 +16,12 @@
   {
    "key": "cardiology",
    "label": "Cardiology",
-   "count": 20
+   "count": 21
   },
   {
    "key": "respiratory",
    "label": "Respiratory Medicine",
-   "count": 13
+   "count": 14
   },
   {
    "key": "infectious-disease",
@@ -46,17 +46,17 @@
   {
    "key": "neurology",
    "label": "Neurology",
-   "count": 14
+   "count": 17
   },
   {
    "key": "toxicology",
    "label": "Toxicology and Envenomation",
-   "count": 11
+   "count": 12
   },
   {
    "key": "haematology-oncology",
    "label": "Haematology and Oncology",
-   "count": 12
+   "count": 13
   },
   {
    "key": "rheumatology-dermatology",
@@ -71,22 +71,22 @@
   {
    "key": "obstetrics-gynaecology",
    "label": "Obstetrics and Gynaecology",
-   "count": 15
+   "count": 16
   },
   {
    "key": "paediatrics",
    "label": "Paediatrics and Neonatology",
-   "count": 26
+   "count": 29
   },
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 11
+   "count": 12
   },
   {
    "key": "urology",
    "label": "Urology",
-   "count": 4
+   "count": 5
   },
   {
    "key": "anaesthesia",
@@ -103,12 +103,12 @@
   {
    "key": "international",
    "label": "International",
-   "count": 224
+   "count": 236
   },
   {
    "key": "india",
    "label": "India",
-   "count": 33
+   "count": 34
   }
  ],
  "protocols": [
@@ -1012,6 +1012,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "acute-rheumatic-fever",
+   "title": "Acute rheumatic fever",
+   "subject": "cardiology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "acute rheumatic fever",
+    "rheumatic fever",
+    "sydenham chorea",
+    "rheumatic carditis",
+    "migratory joint pain after sore throat"
+   ],
+   "summary": "Clear the streptococcus with one IM dose of benzathine benzylpenicillin (600,000 units below 20 kg, 1,200,000 units from 20 kg), do an ECG and echocardiogram, and treat joint pain with naproxen once the diagnosis is confirmed. Then give benzathine benzylpenicillin every 28 days to prevent recurrence (Australian guideline, October 2026).",
+   "sources": [
+    "RHDAustralia, Menzies School of Health Research 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "acute-rhinosinusitis",
    "title": "Acute rhinosinusitis (adult)",
    "subject": "ophthalmology-ent",
@@ -1682,9 +1702,6 @@
     "finasteride",
     "dutasteride",
     "5-ARI",
-    "acute urinary retention",
-    "AUR",
-    "TWOC",
     "TURP",
     "HoLEP"
    ],
@@ -2283,6 +2300,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "cluster-headache",
+   "title": "Cluster headache",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cluster headache",
+    "cluster headaches",
+    "episodic cluster headache",
+    "chronic cluster headache"
+   ],
+   "summary": "Severe one-sided pain around the eye lasting 15 to 180 minutes, with a watering or red eye or blocked nose on the same side, or restlessness. Treat an attack with 100% oxygen at 12 L/min or more for 15 minutes, or sumatriptan 6 mg subcutaneously. Prevent further attacks with verapamil, with an ECG before starting (EAN 2023).",
+   "sources": [
+    "European Academy of Neurology 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "community-acquired-pneumonia",
    "title": "Community-acquired pneumonia (adult)",
    "subject": "respiratory",
@@ -2453,6 +2489,31 @@
    "status": "ai_drafted"
   },
   {
+   "id": "corrosive-ingestion",
+   "title": "Corrosive (caustic) ingestion",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "corrosive ingestion",
+    "caustic ingestion",
+    "corrosive poisoning",
+    "acid ingestion",
+    "swallowed acid",
+    "toilet cleaner ingestion",
+    "alkali ingestion",
+    "bleach ingestion",
+    "drain cleaner ingestion"
+   ],
+   "summary": "Secure the airway first. Do not neutralise, induce vomiting, wash out the stomach, give milk or water, or pass a blind nasogastric tube. In adults, contrast CT of the neck, chest and abdomen at 3 to 6 hours decides between emergency surgery and observation. In children, endoscopy is the first test. Assess mental health before discharge (WSES 2015, 2019).",
+   "sources": [
+    "World Society of Emergency Surgery 2015",
+    "World Society of Emergency Surgery 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "covid-19",
    "title": "COVID-19 (adult): severity-based treatment",
    "subject": "infectious-disease",
@@ -2476,6 +2537,28 @@
     "WHO 2025",
     "IDSA 2026",
     "WHO 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "croup",
+   "title": "Croup (laryngotracheobronchitis)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "croup",
+    "acute laryngotracheobronchitis",
+    "viral croup",
+    "barking cough",
+    "barking cough with stridor",
+    "barking cough in a child",
+    "stridor in a child with cough"
+   ],
+   "summary": "Viral upper airway swelling, usually between 6 months and 6 years, with barking cough, hoarseness and stridor. Keep the child calm. If stridor is present give one oral steroid: dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg. Severe croup needs nebulised adrenaline plus dexamethasone 0.6 mg/kg (maximum 12 mg) and senior airway help (RCH Melbourne 2024).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2024"
    ],
    "status": "ai_drafted"
   },
@@ -3620,6 +3703,32 @@
    "status": "ai_drafted"
   },
   {
+   "id": "high-inr-without-bleeding",
+   "title": "High INR on warfarin without bleeding",
+   "subject": "haematology-oncology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "high INR",
+    "raised INR",
+    "supratherapeutic INR",
+    "INR high no bleeding",
+    "INR above 8",
+    "INR 9 not bleeding",
+    "warfarin overdose INR",
+    "over-anticoagulation with warfarin",
+    "asymptomatic high INR"
+   ],
+   "summary": "For adults on warfarin with a high INR and no bleeding. INR above 5: withhold 1 to 2 doses, lower the maintenance dose and find the cause. INR above 8: also give oral vitamin K 1 to 5 mg. With a mechanical heart valve, discuss vitamin K with cardiology or haematology first. Any bleeding needs the bleeding protocol instead (BCSH 2011, ACC/AHA 2020).",
+   "sources": [
+    "British Committee for Standards in Haematology 2011",
+    "ACC/AHA 2020",
+    "NHS Borders 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "hiv-post-exposure-prophylaxis",
    "title": "HIV post-exposure prophylaxis and hepatitis B exposure (adult)",
    "subject": "infectious-disease",
@@ -4268,6 +4377,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "iron-deficiency-anaemia-child",
+   "title": "Iron deficiency anaemia (child)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "iron deficiency anaemia in children",
+    "iron deficiency in a child",
+    "paediatric iron deficiency anaemia",
+    "nutritional anaemia in children",
+    "anaemia in a toddler",
+    "iron drops dose"
+   ],
+   "summary": "Low haemoglobin with small pale red cells in a child, usually from diet. Give oral ferrous iron 2 to 3 mg/kg/day of elemental iron once daily, recheck haemoglobin at 14 days (day 7 if severe), and continue for 2 to 3 months after haemoglobin is normal. Transfusion is rarely needed (IAP 2022).",
+   "sources": [
+    "Indian Academy of Pediatrics 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "irritable-bowel-syndrome",
    "title": "Irritable bowel syndrome (adult)",
    "subject": "gastroenterology",
@@ -4443,6 +4573,28 @@
     "Int J Pediatr (Zubi ZBH et al.) 2023",
     "J Educ Teach Emerg Med (Lei C et al.) 2025",
     "Eur J Pediatr (Kuitunen I, Renko M) 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "lung-abscess",
+   "title": "Lung abscess",
+   "subject": "respiratory",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "lung abscess",
+    "pulmonary abscess",
+    "cavitating pneumonia",
+    "lung cavity with air fluid level",
+    "foul smelling sputum"
+   ],
+   "summary": "A pus-filled cavity in the lung, usually after aspiration. Treat with IV antibiotics that cover anaerobes, then change to oral once improving. Expect weeks of treatment, not days. Look for tuberculosis, a blocked bronchus and cancer, and get a drainage or surgical opinion if it is large or not settling.",
+   "sources": [
+    "Ministry of Health Malaysia 2024",
+    "Journal of Thoracic Disease 2024",
+    "Case series and review 2025"
    ],
    "status": "ai_drafted"
   },
@@ -4775,6 +4927,30 @@
    "status": "ai_drafted"
   },
   {
+   "id": "myasthenia-gravis",
+   "title": "Myasthenia gravis (stable or newly diagnosed)",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "myasthenia gravis",
+    "MG",
+    "ocular myasthenia",
+    "generalised myasthenia",
+    "pyridostigmine",
+    "MuSK myasthenia"
+   ],
+   "summary": "Weakness that gets worse with use and better with rest, often drooping eyelids, double vision, or trouble chewing and swallowing. Check breathing and swallowing first. Start pyridostigmine low, scan the chest for thymoma in every patient, and plan steroids and other immune treatment with neurology.",
+   "sources": [
+    "NHS Greater Glasgow and Clyde 2026",
+    "German Neurological Society expert panel 2023",
+    "Journal of Neurology 2022",
+    "Neurologic Clinics 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "myasthenic-crisis",
    "title": "Myasthenic crisis",
    "subject": "neurology",
@@ -4783,11 +4959,9 @@
    "counterpart": null,
    "aliases": [
     "MG crisis",
-    "myasthenia gravis",
     "myasthenia gravis exacerbation",
     "impending myasthenic crisis",
     "cholinergic crisis",
-    "pyridostigmine",
     "PLEX",
     "IVIg",
     "MGFA class V",
@@ -5831,6 +6005,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "infantile-pyloric-stenosis",
+   "title": "Pyloric stenosis (infant)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "pyloric stenosis",
+    "infantile hypertrophic pyloric stenosis",
+    "hypertrophic pyloric stenosis",
+    "projectile vomiting in a baby",
+    "projectile non bilious vomiting in an infant"
+   ],
+   "summary": "Progressive, forceful, non-bilious vomiting, usually between 2 and 6 weeks of age, in a baby who may be hungry afterwards. Stop feeds, get IV access, and correct dehydration, electrolytes and acid-base before surgery. Wait for a normal bicarbonate because alkalosis raises the risk of apnoea after the operation (RCH Melbourne 2024).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "rabies-post-exposure-prophylaxis-international",
    "title": "Rabies post-exposure prophylaxis (WHO)",
    "subject": "infectious-disease",
@@ -6377,6 +6571,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "hyperemesis-gravidarum",
+   "title": "Severe vomiting in pregnancy (hyperemesis gravidarum)",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "hyperemesis gravidarum",
+    "severe vomiting in pregnancy",
+    "nausea and vomiting of pregnancy",
+    "morning sickness"
+   ],
+   "summary": "Give an antiemetic, replace fluid with 0.9% sodium chloride plus potassium guided by daily electrolytes, and give thiamine before any dextrose. Start with an antihistamine, a phenothiazine or doxylamine with pyridoxine; ondansetron and metoclopramide are second line. Ketones in the urine do not measure dehydration or severity (RCOG 2024).",
+   "sources": [
+    "Royal College of Obstetricians and Gynaecologists 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "sexually-transmitted-infections",
    "title": "Sexually transmitted infections: treatment and partner management (adult)",
    "subject": "infectious-disease",
@@ -6636,6 +6849,29 @@
    "status": "ai_drafted"
   },
   {
+   "id": "cauda-equina-syndrome",
+   "title": "Suspected cauda equina syndrome",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cauda equina",
+    "cauda equina syndrome",
+    "cauda equina compression",
+    "saddle anaesthesia",
+    "saddle numbness",
+    "back pain with urinary retention",
+    "sciatica with bladder symptoms"
+   ],
+   "summary": "Back or leg pain with new bladder, bowel, saddle or sexual symptoms, or weakness of both legs, is cauda equina syndrome until MRI shows otherwise. Get an emergency MRI as soon as possible and within 4 hours of the request. If compression is confirmed, refer immediately to spinal surgery and keep nil by mouth. A normal bladder scan does not exclude it (GIRFT, NHS England 2026).",
+   "sources": [
+    "Getting It Right First Time, NHS England 2026",
+    "British Association of Urological Surgeons 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "syncope-evaluation",
    "title": "Syncope: initial evaluation and risk stratification",
    "subject": "cardiology",
@@ -6785,6 +7021,28 @@
     "WHO 2024",
     "WHO 2024",
     "NTCA / CDC 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "testicular-torsion",
+   "title": "Testicular torsion",
+   "subject": "surgery-trauma",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "testicular torsion",
+    "torsion of the testis",
+    "torsion testis",
+    "twisted testicle",
+    "sudden testicular pain in a boy",
+    "acute scrotum",
+    "acute scrotal pain"
+   ],
+   "summary": "Sudden severe testicular pain, usually at puberty and rarely in newborns. Call surgery at once if torsion is suspected or cannot be confidently excluded, and do not wait for an ultrasound. Testicular viability is 80 to 100% when torsion lasts under 4 to 6 hours (RCH Melbourne 2026).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2026"
    ],
    "status": "ai_drafted"
   },
@@ -7138,6 +7396,32 @@
    "summary": "Classify incontinence as stress, urgency (overactive bladder) or mixed and treat the predominant type: supervised pelvic floor training for at least 3 months for stress or mixed, bladder training for at least 6 weeks for urgency, then an OAB medicine (weighing anticholinergic burden in older women) or a beta-3 agonist, and refer when conservative care fails or red flags are present.",
    "sources": [
     "NICE 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acute-urinary-retention",
+   "title": "Urinary retention (acute and chronic)",
+   "subject": "urology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "acute urinary retention",
+    "urinary retention",
+    "AUR",
+    "retention of urine",
+    "unable to pass urine",
+    "cannot pass urine",
+    "TWOC",
+    "trial without catheter",
+    "chronic urinary retention",
+    "postpartum urinary retention"
+   ],
+   "summary": "Sudden painful inability to pass urine: confirm a full bladder and catheterise at once. Check for cauda equina syndrome, review the medicines, and check kidney function. In men, give an alpha-blocker before the catheter comes out.",
+   "sources": [
+    "NICE 2015",
+    "American Academy of Family Physicians 2018"
    ],
    "status": "ai_drafted"
   },

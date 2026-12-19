@@ -1901,7 +1901,9 @@
     ["sepsis-septic-shock", /\b(?:uro)?sepsis\b|\bseptic\b/i, /\bneonat\w*|\bnewborn/i],
     ["copd-exacerbation", /\b(?:copd|aecopd)\b[\s\S]*\b(?:exacerbat\w*|sob|breathless\w*|dyspn\w*|sputum|drows\w*|spo2|pa?co2|abg|wheez\w*)/i],
     ["community-acquired-pneumonia", /\bconsolidation\b[\s\S]*\b(?:curb|fever|cough)|\b(?:fever|cough)\b[\s\S]*\bconsolidation\b/i, /\b(?:ventilat\w*|intubated|post-?op\w*|\d+ ?(?:yr|year|month|mo)s?[- ]old (?:child|baby|boy|girl)|tb|hiv)\b/i],
-    ["dengue", /\bns1\b/i, /\bns1[^.]{0,25}\bneg/i]
+    ["dengue", /\bns1\b/i, /\bns1[^.]{0,25}\bneg/i],
+    ["myasthenic-crisis", /\bmyasthen\w*[\s\S]*\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b[\s\S]*\bmyasthen\w*/i, /\b(?:no|not|without|never|denies) (?:any )?(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|congenital|lambert/i],
+    ["cauda-equina-syndrome", /\bsaddle (?:numb\w*|ana?esthesia)\b/i, /\b(?:no|without) saddle\b/i]
   ];
   var LOW_SUGAR_SIGNS = /\b(?:shak(?:ing|y)|trembl\w*|tremors?|sweat\w*|sweting|drows\w*|confus\w*|unconscious|unresponsive|fitting|seiz\w*)\b/i, SUGAR_DRUG = /\b(?:insulin|glargine|glimepiride|gliclazide|glibenclamide|glipizide|sulfonylurea)\b/i;
   var KNOWN = /\b(?:k\/?c\/?o|known case of|h\/o|history of)\b[^.,;]{0,40}/ig;   // background illness, not what is being asked
@@ -1924,7 +1926,7 @@
   function near(q) {
     var BV = window.SMD_MAIK_BOOK_VEC; q = String(q || "");
     if (!q || q in _near || !BV || !BV.queryVec || typeof fetch !== "function") return Promise.resolve();
-    return Promise.all([BV.queryVec(q.replace(RULED_OUT, " ").slice(0, 1500)), _nearV || fetch("/kb/ai/maik-proto-vec.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    return Promise.all([BV.queryVec(q.replace(/\b(?:no|not passed|not passing) urine\b/ig, "cannot pass urine").replace(RULED_OUT, " ").slice(0, 1500)), _nearV || fetch("/kb/ai/maik-proto-vec.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j) return null; var b = atob(j.v), v = new Int8Array(b.length), i; for (i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
       return (_nearV = { ids: j.ids, d: j.dims, v: v, pages: j.pages });
     })]).then(function (x) {
@@ -2765,10 +2767,13 @@
         if (!top.length && !first.length && PLACE_Q.test(q) && bedside(pkg, { passages: [{ protocol: p.id }] })) top = nowLines(d, pkg);
         // Facial palsy, "treatment": the plan said prednisolone and no line gave its dose (common questions, 2026-12-19).
         if (!first.length && !h.length && newIll(q) && RX_WORD.test(q) && !top.some(function (t) { return DOSE_IN_TEXT.test(t); })) top = top.slice(0, 3).concat((d.drugs || []).slice(0, 3).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
+        // The illness was worked out from findings: the plan goes first, so the doctor sees what was assumed. "First drug?" for drooping eyelids got one line on timing (Mac replay 2026-12-19).
+        var guess = byMeaning(pkg, p);
+        if (guess && top.length && RX_WORD.test(q) && !top.some(function (t) { return DOSE_IN_TEXT.test(t); })) top = top.slice(0, 3).concat((d.drugs || []).slice(0, 2).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
         if (!top.length) return "";
         // What else the protocol says about the words in THIS question, never about the ones before it.
         if (first.length && !onDrugHarm(q)) nowLines(d, pkg).forEach(function (t) { if (top.indexOf(t) < 0 && top.length < 4 && !(LYSE_Q.test(q) && /^absolute contra/i.test(t))) top.push(t); });
-        return "**" + TOP_HEAD + ": " + p.title + "**\n" + (newIll(q) && !h.length && !first.length ? shortPlan(d) : "") + top.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
+        return "**" + TOP_HEAD + ": " + p.title + "**\n" + (guess || (newIll(q) && !h.length && !first.length) ? shortPlan(d) : "") + top.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
       });
     }); }).catch(function () { return ""; });
   }
@@ -2889,9 +2894,17 @@
       return Promise.all([pkg && (pkg.asked || pkg.question)].concat(((pkg && pkg.history) || []).slice(-3).map(function (t) { return t && t.q; })).map(near));
     }).catch(function () {});
   }
+  /** True for a first question whose page was found from its findings, not from a name in it. */
+  function byMeaning(pkg, p) { return !!p && !((pkg && pkg.history) || []).length && String(_near[String(pkg && (pkg.asked || pkg.question) || "")] || "") === p.id; }
   function answerPlain(pkg, opts, onDelta) {
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
-      if (!top) return answerBody(pkg, opts, onDelta);
+      if (!top) return answerBody(pkg, opts, onDelta).then(function (r) {
+        if (!r || !r.text || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
+        return loadProtocols().then(function (L0) {
+          var p = chatProtocol(pkg, L0); if (byMeaning(pkg, p)) r.text = "**Closest StewardMD page: " + p.title + "**\n" + shortPlan(p) + r.text;
+          return r;
+        });
+      });
       if (onDelta) try { onDelta(top); } catch (e) {}
       return { text: top, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
     });
