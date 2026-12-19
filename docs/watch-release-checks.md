@@ -2,6 +2,25 @@
 
 Use synthetic charts in a separate test unit. Record the commit, phone and watch builds, OS versions, screen sizes, account roles, network conditions, expected outcome and observed outcome for each run. Keep patient information and credentials out of screenshots and logs.
 
+## Paired simulator build
+
+Use a clean iPhone and Apple Watch simulator pair. Install CMake and Xcode with both runtimes. From the repository root, run the following commands with the iPhone simulator UDID in `PHONE`. Review any Xcode package trust prompts before building.
+
+```sh
+npm ci
+node tools/fetch-anatomotion-pack.mjs
+npm run build:www
+npx cap sync ios
+PLATFORM=ios bash scripts/preflight.sh
+git submodule update --init -- local-plugins/capacitor-llama/android/src/main/cpp/llama-cpp
+bash scripts/build-llama-simulator.sh
+SMD_LLAMA_SIMULATOR=1 xcodebuild -project ios/App/App.xcodeproj -scheme App \
+  -configuration Debug -destination "platform=iOS Simulator,id=$PHONE" \
+  -derivedDataPath "$TMPDIR/StewardMD-pair" build
+```
+
+The simulator script compiles the pinned llama.cpp revision into the plugin’s ignored build directory. Leave `SMD_LLAMA_SIMULATOR` unset for device builds and archives. Install the iPhone app with its embedded Watch app, then launch the companion on the paired watch. Confirm that both devices report the latest sync before testing offline changes.
+
 ## Release order
 
 1. Verify the API against an isolated Firestore and KV environment. Deploy the backwards-compatible API first. Keep older clients in the compatibility test matrix.
@@ -10,14 +29,14 @@ Use synthetic charts in a separate test unit. Record the commit, phone and watch
 
 ## Automated checks
 
-Run from the StewardMD root.
+Run from the StewardMD root with Playwright and Chrome available. The anatomy pack fetch uses the local StewardMD tool token.
 
 ```sh
 node --test --experimental-test-module-mocks test/watch-*.test.mjs test/codeblue-*.test.mjs test/icu-*.test.mjs
 node test/run-watch-center-ui.mjs
 node test/run-codeblue-native-ui.mjs
 swift test --package-path Packages/StewardMDWatchCore
-npm test
+node tools/fetch-anatomotion-pack.mjs
 PLATFORM=ios bash scripts/preflight.sh
 ```
 
