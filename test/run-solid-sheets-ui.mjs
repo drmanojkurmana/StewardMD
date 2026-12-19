@@ -107,6 +107,10 @@ try {
   await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: DARK ? 'dark' : 'light' }] });
   await call('Page.enable');
   await call('Runtime.enable');
+  /* The app as it runs on his phone: a native Capacitor shell (Android), so the bundle draws as it does in the app. */
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `
+    window.Capacitor = { isNativePlatform: function () { return true; }, getPlatform: function () { return ${JSON.stringify(SIZE_NAME === 'ipad' ? 'ios' : 'android')}; }, platform: ${JSON.stringify(SIZE_NAME === 'ipad' ? 'ios' : 'android')},
+      Plugins: { App: { getInfo: function () { return Promise.resolve({ build: '7', version: '2.1' }); }, addListener: function () { return Promise.resolve({ remove: function () {} }); } } } };` });
   await call('Page.addScriptToEvaluateOnNewDocument', { source: `try {
     localStorage.setItem('smd_onboarded', '1'); localStorage.setItem('smd_onboard_v2_done', '1'); localStorage.setItem('smd_intro_seen', '1');
     localStorage.removeItem('smd_resume_route'); localStorage.setItem('smd_theme', ${JSON.stringify(DARK ? 'dark' : 'light')});
@@ -135,7 +139,8 @@ try {
 
   /* Before picture: the old 60% glass with the blur gone, the way his Android phone drew it. */
   await ev(`(function(){ var s = document.getElementById('hvSheet'); s.dataset.keep = s.getAttribute('style') || ''; s.style.setProperty('background', 'color-mix(in srgb, var(--panel, #ffffff) 60%, transparent)', 'important'); s.style.setProperty('backdrop-filter', 'none', 'important'); s.style.setProperty('-webkit-backdrop-filter', 'none', 'important'); return 1; })()`);
-  await sleep(250);
+  await sleep(400);
+  console.log('paint probe: ' + JSON.stringify(await ev(`(function(){ var b = getComputedStyle(document.body), h = document.getElementById('homeV2'); var s = document.getElementById('hvSheet'); return { bodyOp: b.opacity, bodyVis: b.visibility, home: h ? getComputedStyle(h).opacity + '/' + getComputedStyle(h).display : null, sheetOp: s && getComputedStyle(s).opacity, sheetTf: s && getComputedStyle(s).transform, mid: (document.elementFromPoint(innerWidth/2, innerHeight/3) || {}).className }; })()`)));
   await shot('before');
   await ev(`(function(){ var s = document.getElementById('hvSheet'); s.setAttribute('style', s.dataset.keep); return 1; })()`);
   await sleep(250);
