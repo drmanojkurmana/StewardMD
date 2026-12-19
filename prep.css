@@ -1576,7 +1576,7 @@ body.dark .pn-root .pt-who { color: var(--pn-c-amber); }
 .pn-root.pn-tided { background: transparent; }
 .pn-tidehost .pn-tide { position: absolute; left: 0; right: 0; top: 0; height: 100%; overflow: hidden; will-change: transform;
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 150px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 150px), transparent 100%); }
-.pn-tidehost[data-m="read"] .pn-tide { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%); }
+.pn-tidehost[data-m="read"] .pn-tide { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 150px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 150px), transparent 100%); }
 .pn-tidehost .pn-tide-cv { display: block; width: 100%; height: 420px; }
 .pn-tidehost .pn-tide-gr { position: absolute; inset: 0; background-size: 96px 96px; opacity: .035; mix-blend-mode: multiply; }
 body.dark .pn-tidehost .pn-tide-gr { opacity: .06; mix-blend-mode: screen; }
