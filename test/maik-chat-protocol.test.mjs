@@ -565,3 +565,15 @@ test("myasthenia gravis, lung abscess and urinary retention have their own page 
   for (const q of ["empyema treatment", "pulmonary tuberculosis treatment", "aspiration pneumonia treatment", "liver abscess treatment", "skin abscess treatment", "brain abscess treatment", "lambert eaton syndrome treatment", "congenital myasthenia treatment", "urinary incontinence treatment", "co2 retention in copd", "saddle numbness and urinary retention"])
     assert.ok(!mine.includes(chat(q)[0]), q + " -> " + chat(q)[0]);
 });
+test("warfarin with a bleed, sudden liver failure, unending fits and a high INR open the right page (2026-12-19)", () => {
+  for (const q of ["on warfarin inr 8 and black stools", "taking rivaroxaban, vomiting blood since morning"]) assert.equal(chat(q)[0], "anticoagulant-associated-bleeding", q);
+  assert.equal(chat("inr 9.5 on warfarin, no bleeding. what to do")[0], "high-inr-without-bleeding");
+  assert.equal(chat("jaundice 5 days, confused, inr 6.2, no bleeding")[0], "acute-liver-failure");
+  assert.equal(chat("cirrhosis jaundice and confused")[0], "hepatic-encephalopathy");
+  assert.equal(chat("seizure not stopping, which drug first")[0], "status-epilepticus");
+  for (const q of ["on warfarin for af, had gi bleed last month, restart?", "on warfarin, no black stools, dose?", "inr 2.4 on warfarin, no bleeding"]) assert.ok(!["anticoagulant-associated-bleeding", "high-inr-without-bleeding"].includes(chat(q)[0]), q);
+});
+test("a fitting mother gets the eclampsia page (2026-12-19)", () => {
+  for (const q of ["36 wk primi, having fits, bp 180/120", "delivered 2 days back, had a fit, bp 160/110"]) assert.equal(chat(q)[0], "pre-eclampsia-eclampsia-india", q);
+  assert.notEqual(chat("30f epileptic had a fit, bp 120/80")[0], "pre-eclampsia-eclampsia-india");
+});
