@@ -171,6 +171,7 @@ def unit(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
 LIMB = os.environ.get('LIMB', 'upper')
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anatomotion_limb_%s.py' % LIMB)).read())
 VIA = globals().get('VIA', {})   # optional in the limb file: muscle id -> (point, segment) its tendon wraps
+GEN = globals().get('GEN', {})         # optional: muscle mesh builders for muscles no 3D source has
 ATTACH = globals().get('ATTACH', {})   # optional: muscle id -> f(mesh points) -> (O, origin bones, I, insertion bones)
 
 def path_segs(a, b):
@@ -187,6 +188,8 @@ def muscle_mesh(fjs):
     global ZA_MAN
     parts = []
     for fj in fjs:
+        if fj.startswith('GEN:'):                                                  # a muscle with no scanned mesh, modelled in
+            parts.append(GEN[fj[4:]]()); continue                                 # the limb file from its real neighbours
         if fj.startswith('ZA:'):
             p, t, man = za_part(fj[3:]); ZA_MAN = man
             # Z-Anatomy sits ~1 cm off BodyParts3D: shift by the measured offset of one long bone (ZA_REF, limb file)

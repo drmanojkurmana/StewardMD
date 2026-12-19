@@ -60,7 +60,7 @@ for (const [P, nBones] of [[UP, 80], [LO, 38], [TR, 63], [HN, 53]]) test('geomet
   check(MAN.arteries, 'arteries');
 });
 
-test('facts: 50 upper limb, 50 lower limb, 24 trunk and 43 head and neck muscles, every one with a model or a plain reason, owner checked supinator', () => {
+test('facts: 50 upper limb, 50 lower limb, 24 trunk and 43 head and neck muscles, every one with a 3D model, owner checked supinator', () => {
   assert.equal(FACTS.muscles.length, 167);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'head_neck').length, 43);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'upper_limb').length, 50);
@@ -68,10 +68,10 @@ test('facts: 50 upper limb, 50 lower limb, 24 trunk and 43 head and neck muscles
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'trunk').length, 24);
   assert.deepEqual(FACTS.limbs.map((l) => l.pack), ['upper-limb.json', 'lower-limb.json', 'trunk.json', 'head-neck.json']);
   const withMesh = MAN.muscles.concat(LO.man.muscles, TR.man.muscles, HN.man.muscles).filter((m) => m.mesh).map((m) => m.id);
-  assert.equal(withMesh.length, 166);
+  assert.equal(withMesh.length, 167);
   const packOf = { upper_limb: MAN, lower_limb: LO.man, trunk: TR.man, head_neck: HN.man };
   for (const m of FACTS.muscles) assert.ok(packOf[m.limb].muscles.some((e) => e.id === m.id), m.id + ' is in its own limb pack');
-  assert.deepEqual(FACTS.muscles.map((m) => m.id).filter((id) => !withMesh.includes(id)), ['palmaris_brevis']);
+  assert.deepEqual(FACTS.muscles.map((m) => m.id).filter((id) => !withMesh.includes(id)), [], 'every muscle has a 3D model (palmaris brevis is modelled)');
   const moves = new Set(FACTS.moves.map((m) => m.id));
   for (const m of FACTS.muscles) {
     for (const k of ['name', 'region', 'nerve', 'blood', 'how', 'clinical', 'daily', 'colour']) assert.ok(m[k], m.id + ' ' + k);
@@ -232,7 +232,6 @@ test('effort and Test me', () => {
     for (const q of qs.filter((x) => x.type === 'mcq')) {
       assert.ok(q.ans >= 0 && q.opts.length >= 3 && new Set(q.opts).size === q.opts.length, id + ' ' + q.q);
     }
-    if (id === 'palmaris_brevis') assert.ok(!qs.some((q) => q.type === 'tap'), 'no tap question without a 3D model');
     const limb = FACTS.muscles.find((m) => m.id === id).limb, roots = qs.find((q) => /nerve roots/.test(q.q));
     if (roots && id !== 'trapezius') assert.ok(roots.opts.every((o) => (limb === 'lower_limb' ? /[LS]\d/ : /[CT]\d|CN XI/).test(o)), id + ' root choices come from its own limb');
   }

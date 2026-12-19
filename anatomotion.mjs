@@ -1041,7 +1041,7 @@ function openSheet(on) {
 function infoText() {
   const credit = (M && M.credit) || ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
   return '<b>About AnatoMotion</b><p>Real 3D anatomy of the whole body in four parts: upper limb, lower limb, back and trunk, head and neck (right-side muscles, the diaphragm whole). Facial muscles move the soft tissue they pull on (the mouth corner, lips, chin and eyebrow), which is not drawn. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
-    '<p>The 3D source has no limb, trunk or neck nerves, so each nerve is shown by its name and root levels instead of a drawn path. Palmaris brevis is too thin to have a 3D model.</p>' +
+    '<p>The 3D source has no limb, trunk or neck nerves, so each nerve is shown by its name and root levels instead of a drawn path. Palmaris brevis has no scanned model in either 3D source, so it is modelled from its textbook position: a thin sheet from the palmar aponeurosis over the hypothenar muscles to the skin of the ulnar border.</p>' +
     (F ? '<p>' + esc(F.statusNote) + ' Sources: ' + esc(F.sources.join('; ')) + '.</p>' : '') +
     '<p class="am-credit">' + credit.map(esc).join('<br>') + '</p>';
 }

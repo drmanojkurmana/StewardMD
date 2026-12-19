@@ -86,3 +86,10 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
   `slide(c, d)` in the limb file makes a joint that moves a point along a direction (1 degree is about 1 cm).
 - Cranial nerve muscles keep an empty root string; the strip then shows the cranial nerve note.
 - Closing the eyes, pursing the lips and flaring the nostrils move no bone: glow and bulge only (not in the shortening test).
+
+## Palmaris brevis (2026-12-19)
+- Owner asked to fix the one muscle without a model. Neither BodyParts3D nor Z-Anatomy has it, so `GEN['palmaris_brevis']`
+  in `anatomotion_limb_upper.py` models a thin sheet (about 1 mm, 1.5 mm above the hypothenar muscles) from the ulnar edge
+  of the Z-Anatomy palmar aponeurosis across the proximal 45% of the hypothenar eminence to the ulnar border, in the hand's
+  own frame (proximal, palmar, ulnar from the metacarpals). Core: `GEN:<name>` in a muscle's mesh list. The info sheet says
+  it is modelled. Upper limb pack is now `upper-limb.c8707bba.bin.gz`.

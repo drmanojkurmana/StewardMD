@@ -288,7 +288,7 @@ try {
       await click('.am-root.on .am-seg [data-tab="learn"]'); await sleep(300);
 
       /* Other regions */
-      for (const id of size.full ? ['deltoid', 'supraspinatus', 'triceps_brachii', 'flexor_digitorum_profundus', 'supinator', 'opponens_pollicis', 'latissimus_dorsi'] : ['deltoid', 'flexor_digitorum_profundus']) {
+      for (const id of size.full ? ['deltoid', 'supraspinatus', 'triceps_brachii', 'flexor_digitorum_profundus', 'supinator', 'opponens_pollicis', 'palmaris_brevis', 'latissimus_dorsi'] : ['deltoid', 'flexor_digitorum_profundus']) {
         await pickMuscle(id, 2200);
         // Software WebGL draws about one frame a second and the camera eases per frame, so the fly-in to a far muscle
         // can take longer than the pause above: wait until the chosen muscle is on screen (up to 15 s) before judging.

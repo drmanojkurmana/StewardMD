@@ -130,7 +130,7 @@ ROLES = {
     'flexor_pollicis_brevis': {'th_flex': P, 'oppose': A},
     'opponens_pollicis': {'oppose': P},
     'adductor_pollicis': {'th_add': P},
-    'palmaris_brevis': {},
+    'palmaris_brevis': {'fist': A},
     'abductor_digiti_minimi': {'spread': P},
     'flexor_digiti_minimi_brevis': {'fist': A},
     'opponens_digiti_minimi': {'oppose': A},
