@@ -38,6 +38,41 @@
     "S2",
     "S3"
    ]
+  },
+  {
+   "id": "trunk",
+   "name": "Back and trunk",
+   "pack": "trunk.json",
+   "roots": [
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ]
   }
  ],
  "regions": [
@@ -90,6 +125,26 @@
    "id": "foot",
    "name": "Foot",
    "limb": "lower_limb"
+  },
+  {
+   "id": "abdomen",
+   "name": "Abdominal wall",
+   "limb": "trunk"
+  },
+  {
+   "id": "thorax",
+   "name": "Chest wall and breathing",
+   "limb": "trunk"
+  },
+  {
+   "id": "back",
+   "name": "Deep back",
+   "limb": "trunk"
+  },
+  {
+   "id": "pelvic_floor",
+   "name": "Pelvic floor",
+   "limb": "trunk"
   }
  ],
  "moves": [
@@ -322,6 +377,51 @@
    "id": "hx_ext",
    "label": "Lift the big toe",
    "region": "foot"
+  },
+  {
+   "id": "trunk_flex",
+   "label": "Curl the trunk forward (sit-up)",
+   "region": "abdomen"
+  },
+  {
+   "id": "trunk_ext",
+   "label": "Straighten up and arch back",
+   "region": "back"
+  },
+  {
+   "id": "side_bend",
+   "label": "Bend to the right side",
+   "region": "back"
+  },
+  {
+   "id": "rot_r",
+   "label": "Turn the trunk to the right",
+   "region": "abdomen"
+  },
+  {
+   "id": "rot_l",
+   "label": "Turn the trunk to the left",
+   "region": "abdomen"
+  },
+  {
+   "id": "inhale",
+   "label": "Breathe in",
+   "region": "thorax"
+  },
+  {
+   "id": "exhale",
+   "label": "Breathe out hard",
+   "region": "thorax"
+  },
+  {
+   "id": "brace",
+   "label": "Brace the belly (cough, lift)",
+   "region": "abdomen"
+  },
+  {
+   "id": "pf_lift",
+   "label": "Lift the pelvic floor",
+   "region": "pelvic_floor"
   }
  ],
  "muscles": [
@@ -4268,6 +4368,1076 @@
    "move": "toe_flex",
    "colour": "#b8462a",
    "notes": []
+  },
+  {
+   "id": "rectus_abdominis",
+   "name": "Rectus abdominis",
+   "limb": "trunk",
+   "region": "abdomen",
+   "group": "anterior abdominal wall",
+   "origin": [
+    "Pubic crest and pubic symphysis"
+   ],
+   "insertion": [
+    "Xiphoid process and the 5th to 7th costal cartilages"
+   ],
+   "nerve": "Lower six thoracic nerves (thoracoabdominal and subcostal nerves)",
+   "roots": "T7 to T12",
+   "rootsLit": {
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1
+   },
+   "blood": "Superior and inferior epigastric arteries",
+   "actions": [
+    "Flexes the trunk (the lumbar spine)",
+    "Pulls the front of the pelvis up (posterior pelvic tilt)",
+    "Compresses the abdomen with the other wall muscles"
+   ],
+   "how": "A long strap on each side of the midline, held in a sheath and crossed by three tendinous intersections, which give the \"six pack\".",
+   "clinical": "Separation of the two recti along the linea alba (divarication of recti) is common after pregnancy; the inferior epigastric artery behind it is a landmark for hernias.",
+   "daily": "Sitting up from lying down.",
+   "gym": "Crunches, hanging leg raises.",
+   "joints": [
+    "lumbar spine"
+   ],
+   "roles": {
+    "trunk_flex": 1,
+    "exhale": 0.5,
+    "brace": 0.5
+   },
+   "move": "trunk_flex",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "external_oblique",
+   "name": "External oblique",
+   "limb": "trunk",
+   "region": "abdomen",
+   "group": "anterolateral abdominal wall",
+   "origin": [
+    "Outer surfaces of the lower eight ribs (5th to 12th)"
+   ],
+   "insertion": [
+    "Linea alba, pubic tubercle and the front half of the iliac crest (its lower edge forms the inguinal ligament)"
+   ],
+   "nerve": "Thoracoabdominal nerves (T7 to T11) and subcostal nerve (T12)",
+   "roots": "T7 to T12",
+   "rootsLit": {
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1
+   },
+   "blood": "Lower posterior intercostal and subcostal arteries, superior and inferior epigastric arteries, deep circumflex iliac artery",
+   "actions": [
+    "Flexes the trunk and bends it to the same side",
+    "Turns the trunk to the opposite side",
+    "Compresses the abdomen (coughing, forced breathing out, straining)"
+   ],
+   "how": "The largest and most superficial flat muscle of the belly. Its fibres run down and forward, like hands in front pockets.",
+   "clinical": "Its aponeurosis forms the inguinal ligament and the superficial inguinal ring, so it is central to inguinal hernia.",
+   "daily": "Turning to look behind you, coughing.",
+   "gym": "Russian twists, cable wood chops.",
+   "joints": [
+    "lumbar spine",
+    "thoracic spine"
+   ],
+   "roles": {
+    "rot_l": 1,
+    "side_bend": 1,
+    "exhale": 1,
+    "trunk_flex": 0.5,
+    "brace": 0.5
+   },
+   "move": "rot_l",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "internal_oblique",
+   "name": "Internal oblique",
+   "limb": "trunk",
+   "region": "abdomen",
+   "group": "anterolateral abdominal wall",
+   "origin": [
+    "Thoracolumbar fascia, front two thirds of the iliac crest and the lateral half of the inguinal ligament"
+   ],
+   "insertion": [
+    "Lower borders of the 10th to 12th ribs, linea alba, and pubic crest with pectineal line (conjoint tendon)"
+   ],
+   "nerve": "Thoracoabdominal nerves (T7 to T11), subcostal nerve (T12), iliohypogastric and ilioinguinal nerves (L1)",
+   "roots": "T7 to T12, L1",
+   "rootsLit": {
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1,
+    "L1": 1
+   },
+   "blood": "Lower posterior intercostal and subcostal arteries, superior and inferior epigastric arteries, deep circumflex iliac artery",
+   "actions": [
+    "Flexes the trunk and bends it to the same side",
+    "Turns the trunk to the same side (with the opposite external oblique)",
+    "Compresses the abdomen"
+   ],
+   "how": "Lies under the external oblique with fibres at right angles to it, running up and forward.",
+   "clinical": "Its lowest fibres with transversus form the conjoint tendon, which backs the superficial inguinal ring; L1 injury in hernia repair weakens it.",
+   "daily": "Twisting to reach a seat belt.",
+   "gym": "Bicycle crunches, side planks.",
+   "joints": [
+    "lumbar spine",
+    "thoracic spine"
+   ],
+   "roles": {
+    "rot_r": 1,
+    "side_bend": 1,
+    "exhale": 0.5,
+    "trunk_flex": 0.5,
+    "brace": 0.5
+   },
+   "move": "rot_r",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "transversus_abdominis",
+   "name": "Transversus abdominis",
+   "limb": "trunk",
+   "region": "abdomen",
+   "group": "anterolateral abdominal wall",
+   "origin": [
+    "Inner surfaces of the 7th to 12th costal cartilages, thoracolumbar fascia, iliac crest and lateral third of the inguinal ligament"
+   ],
+   "insertion": [
+    "Linea alba, pubic crest and pectineal line (conjoint tendon)"
+   ],
+   "nerve": "Thoracoabdominal nerves (T7 to T11), subcostal nerve (T12), iliohypogastric and ilioinguinal nerves (L1)",
+   "roots": "T7 to T12, L1",
+   "rootsLit": {
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1,
+    "L1": 1
+   },
+   "blood": "Lower posterior intercostal and subcostal arteries, deep circumflex iliac artery, superior and inferior epigastric arteries",
+   "actions": [
+    "Compresses and supports the abdominal contents",
+    "Braces the trunk before lifting"
+   ],
+   "how": "The deepest flat muscle, with fibres running across like a belt. It moves no joint: it tightens the belly like a corset.",
+   "clinical": "The nerves of the anterior abdominal wall run between it and the internal oblique (the plane for a TAP block).",
+   "daily": "Coughing, straining, lifting a heavy bag.",
+   "gym": "Planks, dead bugs, belly drawing-in.",
+   "joints": [],
+   "roles": {
+    "brace": 1,
+    "exhale": 1
+   },
+   "move": "brace",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "pyramidalis",
+   "name": "Pyramidalis",
+   "limb": "trunk",
+   "region": "abdomen",
+   "group": "anterior abdominal wall",
+   "origin": [
+    "Front of the pubic body and pubic crest"
+   ],
+   "insertion": [
+    "Linea alba, below the umbilicus"
+   ],
+   "nerve": "Subcostal nerve",
+   "roots": "T12",
+   "rootsLit": {
+    "T12": 1
+   },
+   "blood": "Inferior epigastric artery",
+   "actions": [
+    "Tenses the linea alba"
+   ],
+   "how": "A small triangle in front of the lower rectus abdominis. It is missing on one or both sides in some people.",
+   "clinical": "A useful landmark at the midline in a lower midline incision.",
+   "daily": "Works with the abdominal wall when you strain.",
+   "gym": "No direct exercise; works with the abdominal wall.",
+   "joints": [],
+   "roles": {
+    "brace": 0.5
+   },
+   "move": "brace",
+   "colour": "#9e2a6b",
+   "notes": [
+    "Absent in about 1 in 5 people (texts give 10 to 25%)."
+   ]
+  },
+  {
+   "id": "quadratus_lumborum",
+   "name": "Quadratus lumborum",
+   "limb": "trunk",
+   "region": "abdomen",
+   "group": "posterior abdominal wall",
+   "origin": [
+    "Iliolumbar ligament and the back of the iliac crest"
+   ],
+   "insertion": [
+    "Lower border of the 12th rib and the tips of the transverse processes of L1 to L4"
+   ],
+   "nerve": "Anterior rami of T12 and L1 to L4",
+   "roots": "T12, L1 to L4",
+   "rootsLit": {
+    "L1": 1,
+    "L2": 1,
+    "L3": 1,
+    "L4": 1,
+    "T12": 1
+   },
+   "blood": "Lumbar arteries and the subcostal artery",
+   "actions": [
+    "Bends the trunk to the same side",
+    "Hitches the hip up on the same side when the trunk is fixed",
+    "Holds the 12th rib down so the diaphragm can pull against it in breathing in"
+   ],
+   "how": "A square sheet between the 12th rib and the iliac crest, in the back wall of the abdomen.",
+   "clinical": "A common source of one-sided low back pain; the quadratus lumborum block is used for pain relief after abdominal surgery.",
+   "daily": "Hitching one hip to step over something, bending sideways.",
+   "gym": "Side planks, suitcase carries.",
+   "joints": [
+    "lumbar spine"
+   ],
+   "roles": {
+    "side_bend": 1,
+    "inhale": 0.5
+   },
+   "move": "side_bend",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "diaphragm",
+   "name": "Diaphragm",
+   "limb": "trunk",
+   "region": "thorax",
+   "group": "muscles of breathing",
+   "origin": [
+    "Sternal part: back of the xiphoid process",
+    "Costal part: inner surfaces of the lower six costal cartilages and ribs",
+    "Lumbar part: crura from L1 to L3 (right crus) and L1 to L2 (left crus), and the arcuate ligaments"
+   ],
+   "insertion": [
+    "Central tendon"
+   ],
+   "nerve": "Phrenic nerve (motor); sensory also from the lower intercostal nerves at the edge",
+   "roots": "C3, C4, C5",
+   "rootsLit": {
+    "C3": 1,
+    "C4": 1,
+    "C5": 1
+   },
+   "blood": "Superior and inferior phrenic arteries, pericardiacophrenic and musculophrenic arteries",
+   "actions": [
+    "Main muscle of breathing in: the domes move down and the chest gets taller",
+    "Raises the pressure in the abdomen (straining, childbirth)"
+   ],
+   "how": "A dome-shaped sheet between chest and abdomen. When it contracts the central tendon moves down and air is drawn in.",
+   "clinical": "\"C3, 4, 5 keeps the diaphragm alive\": high neck injury above C3 stops breathing; irritation under the diaphragm refers pain to the shoulder tip (C4).",
+   "daily": "Every quiet breath, sniffing.",
+   "gym": "Belly breathing, breathing drills.",
+   "joints": [],
+   "roles": {
+    "inhale": 1,
+    "brace": 0.5
+   },
+   "move": "inhale",
+   "colour": "#cc5a1f",
+   "notes": [
+    "Right crus L1 to L3, left crus L1 to L2 (most texts)."
+   ]
+  },
+  {
+   "id": "external_intercostals",
+   "name": "External intercostals",
+   "limb": "trunk",
+   "region": "thorax",
+   "group": "intercostal muscles",
+   "origin": [
+    "Lower border of each rib"
+   ],
+   "insertion": [
+    "Upper border of the rib below"
+   ],
+   "nerve": "Intercostal nerves",
+   "roots": "T1 to T11",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1
+   },
+   "blood": "Posterior and anterior intercostal arteries",
+   "actions": [
+    "Lift the ribs in breathing in",
+    "Keep the intercostal spaces from bulging or sinking"
+   ],
+   "how": "Eleven thin sheets between the ribs, fibres running down and forward like the external oblique.",
+   "clinical": "The intercostal nerve and vessels run in the groove under each rib, so a chest drain or needle goes just above a rib.",
+   "daily": "Deep breathing in.",
+   "gym": "Rowing and deep breathing work.",
+   "joints": [
+    "costovertebral joints"
+   ],
+   "roles": {
+    "inhale": 1
+   },
+   "move": "inhale",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "internal_intercostals",
+   "name": "Internal intercostals",
+   "limb": "trunk",
+   "region": "thorax",
+   "group": "intercostal muscles",
+   "origin": [
+    "Upper border of each rib and its costal cartilage"
+   ],
+   "insertion": [
+    "Lower border of the rib above"
+   ],
+   "nerve": "Intercostal nerves",
+   "roots": "T1 to T11",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1
+   },
+   "blood": "Posterior and anterior intercostal arteries",
+   "actions": [
+    "Pull the ribs down in forced breathing out (side parts)",
+    "The parts between the cartilages may help lift the ribs"
+   ],
+   "how": "Lie under the external intercostals, fibres at right angles to them, running up and forward.",
+   "clinical": "The intercostal neurovascular bundle lies between this layer and the innermost intercostals.",
+   "daily": "Forced breathing out, blowing up a balloon.",
+   "gym": "Breathing out against resistance.",
+   "joints": [
+    "costovertebral joints"
+   ],
+   "roles": {
+    "exhale": 1
+   },
+   "move": "exhale",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "innermost_intercostals",
+   "name": "Innermost intercostals",
+   "limb": "trunk",
+   "region": "thorax",
+   "group": "intercostal muscles",
+   "origin": [
+    "Inner surface of each rib near the costal groove"
+   ],
+   "insertion": [
+    "Inner surface of the rib below"
+   ],
+   "nerve": "Intercostal nerves",
+   "roots": "T1 to T11",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1
+   },
+   "blood": "Posterior and anterior intercostal arteries",
+   "actions": [
+    "Act with the internal intercostals in forced breathing out"
+   ],
+   "how": "The deepest layer, best seen in the sides of the chest. Some texts treat it as part of the internal intercostals.",
+   "clinical": "The intercostal nerve and vessels lie just outside it, in the costal groove.",
+   "daily": "Forced breathing out.",
+   "gym": "Breathing out against resistance.",
+   "joints": [
+    "costovertebral joints"
+   ],
+   "roles": {
+    "exhale": 0.5
+   },
+   "move": "exhale",
+   "colour": "#b8462a",
+   "notes": [
+    "Some texts count it with the internal intercostals."
+   ]
+  },
+  {
+   "id": "transversus_thoracis",
+   "name": "Transversus thoracis",
+   "limb": "trunk",
+   "region": "thorax",
+   "group": "muscles of breathing",
+   "origin": [
+    "Back of the lower sternum and xiphoid process"
+   ],
+   "insertion": [
+    "Inner surfaces of the 2nd to 6th costal cartilages"
+   ],
+   "nerve": "Intercostal nerves",
+   "roots": "T2 to T6",
+   "rootsLit": {
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1
+   },
+   "blood": "Internal thoracic artery",
+   "actions": [
+    "Pulls the costal cartilages down a little in breathing out"
+   ],
+   "how": "Thin slips inside the front of the chest wall, fanning up and out from the sternum.",
+   "clinical": "The internal thoracic vessels run in front of it, behind the costal cartilages.",
+   "daily": "Forced breathing out.",
+   "gym": "Breathing out against resistance.",
+   "joints": [
+    "costochondral joints"
+   ],
+   "roles": {
+    "exhale": 0.5
+   },
+   "move": "exhale",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "levatores_costarum",
+   "name": "Levatores costarum",
+   "limb": "trunk",
+   "region": "thorax",
+   "group": "muscles of breathing",
+   "origin": [
+    "Tips of the transverse processes of C7 to T11"
+   ],
+   "insertion": [
+    "Outer surface of the rib below, between its tubercle and angle"
+   ],
+   "nerve": "Dorsal rami of C8 to T11",
+   "roots": "C8, T1 to T11",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "C8": 1
+   },
+   "blood": "Posterior intercostal arteries",
+   "actions": [
+    "Lift the ribs",
+    "Help bend the spine to the same side"
+   ],
+   "how": "Twelve small fans on each side of the back of the spine, each lifting the rib below it.",
+   "clinical": "Supplied by dorsal rami, unlike the intercostals, which helps explain back strain pain over the ribs.",
+   "daily": "Deep breathing in.",
+   "gym": "Deep breathing work.",
+   "joints": [
+    "costovertebral joints"
+   ],
+   "roles": {
+    "inhale": 0.5
+   },
+   "move": "inhale",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "serratus_posterior_superior",
+   "name": "Serratus posterior superior",
+   "limb": "trunk",
+   "region": "thorax",
+   "group": "muscles of breathing",
+   "origin": [
+    "Ligamentum nuchae and spinous processes of C7 to T3"
+   ],
+   "insertion": [
+    "Upper borders of the 2nd to 5th ribs, outside their angles"
+   ],
+   "nerve": "Intercostal nerves",
+   "roots": "T2 to T5",
+   "rootsLit": {
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1
+   },
+   "blood": "Posterior intercostal arteries",
+   "actions": [
+    "Lifts the upper ribs (thought to help breathing in)"
+   ],
+   "how": "A thin sheet under the rhomboids, running down and out from the spine to the upper ribs.",
+   "clinical": "Its role in breathing is doubtful; some see it as a sense organ for position.",
+   "daily": "Deep breathing in.",
+   "gym": "Deep breathing work.",
+   "joints": [
+    "costovertebral joints"
+   ],
+   "roles": {
+    "inhale": 0.5
+   },
+   "move": "inhale",
+   "colour": "#e0702a",
+   "notes": [
+    "Its role in breathing is debated."
+   ]
+  },
+  {
+   "id": "serratus_posterior_inferior",
+   "name": "Serratus posterior inferior",
+   "limb": "trunk",
+   "region": "thorax",
+   "group": "muscles of breathing",
+   "origin": [
+    "Spinous processes of T11 to L2 and thoracolumbar fascia"
+   ],
+   "insertion": [
+    "Lower borders of the 9th to 12th ribs, near their angles"
+   ],
+   "nerve": "Anterior rami of T9 to T12",
+   "roots": "T9 to T12",
+   "rootsLit": {
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1
+   },
+   "blood": "Posterior intercostal, subcostal and lumbar arteries",
+   "actions": [
+    "Pulls the lower ribs down and back (thought to help breathing out)"
+   ],
+   "how": "A thin sheet under latissimus dorsi, running up and out from the spine to the lower ribs.",
+   "clinical": "Its role in breathing is doubtful.",
+   "daily": "Forced breathing out.",
+   "gym": "Breathing out against resistance.",
+   "joints": [
+    "costovertebral joints"
+   ],
+   "roles": {
+    "exhale": 0.5
+   },
+   "move": "exhale",
+   "colour": "#c23a2c",
+   "notes": [
+    "Its role in breathing is debated."
+   ]
+  },
+  {
+   "id": "iliocostalis",
+   "name": "Iliocostalis lumborum and thoracis",
+   "limb": "trunk",
+   "region": "back",
+   "group": "erector spinae",
+   "origin": [
+    "Lumborum: common tendon from the back of the iliac crest, sacrum and lumbar spinous processes",
+    "Thoracis: angles of the lower six ribs"
+   ],
+   "insertion": [
+    "Lumborum: angles of the lower six to nine ribs",
+    "Thoracis: angles of the upper six ribs and the transverse process of C7"
+   ],
+   "nerve": "Dorsal rami of spinal nerves",
+   "roots": "T1 to L5 (segmental)",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1,
+    "L1": 1,
+    "L2": 1,
+    "L3": 1,
+    "L4": 1,
+    "L5": 1
+   },
+   "blood": "Posterior intercostal, subcostal and lumbar arteries",
+   "actions": [
+    "Extends the spine (both sides together)",
+    "Bends the spine to the same side (one side)"
+   ],
+   "how": "The outer column of erector spinae, climbing from the pelvis to the ribs in overlapping slips (its neck part is shown with the neck).",
+   "clinical": "Spasm of erector spinae gives the stiff, flat back of acute low back pain.",
+   "daily": "Standing up straight, lifting from a bend.",
+   "gym": "Back extensions, deadlifts.",
+   "joints": [
+    "thoracic spine",
+    "lumbar spine"
+   ],
+   "roles": {
+    "trunk_ext": 1,
+    "side_bend": 0.5
+   },
+   "move": "trunk_ext",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "longissimus",
+   "name": "Longissimus thoracis",
+   "limb": "trunk",
+   "region": "back",
+   "group": "erector spinae",
+   "origin": [
+    "Common tendon of erector spinae",
+    "Transverse processes of the lumbar vertebrae"
+   ],
+   "insertion": [
+    "Transverse processes of all thoracic vertebrae",
+    "The 2nd to 12th ribs, between their tubercles and angles"
+   ],
+   "nerve": "Dorsal rami of spinal nerves",
+   "roots": "T1 to L5 (segmental)",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1,
+    "L1": 1,
+    "L2": 1,
+    "L3": 1,
+    "L4": 1,
+    "L5": 1
+   },
+   "blood": "Posterior intercostal, subcostal and lumbar arteries",
+   "actions": [
+    "Extends the spine (both sides together)",
+    "Bends the spine to the same side (one side)"
+   ],
+   "how": "The middle and longest column of erector spinae. Its neck and head parts continue up to the skull and are shown with the neck.",
+   "clinical": "Strained in lifting with a rounded back; it works hardest when you stand back up.",
+   "daily": "Standing up straight.",
+   "gym": "Back extensions, Romanian deadlifts.",
+   "joints": [
+    "thoracic spine",
+    "lumbar spine"
+   ],
+   "roles": {
+    "trunk_ext": 1,
+    "side_bend": 0.5
+   },
+   "move": "trunk_ext",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "spinalis",
+   "name": "Spinalis",
+   "limb": "trunk",
+   "region": "back",
+   "group": "erector spinae",
+   "origin": [
+    "Spinous processes of T11 to L2"
+   ],
+   "insertion": [
+    "Spinous processes of T2 to T8"
+   ],
+   "nerve": "Dorsal rami of spinal nerves",
+   "roots": "T1 to L2 (segmental)",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1,
+    "L1": 1,
+    "L2": 1
+   },
+   "blood": "Posterior intercostal arteries",
+   "actions": [
+    "Extends the thoracic spine"
+   ],
+   "how": "The thin inner column of erector spinae, running from spine to spine beside the midline.",
+   "clinical": "Often blended with semispinalis and hard to separate in dissection.",
+   "daily": "Holding the upper back straight.",
+   "gym": "Back extensions.",
+   "joints": [
+    "thoracic spine"
+   ],
+   "roles": {
+    "trunk_ext": 1
+   },
+   "move": "trunk_ext",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "semispinalis_thoracis",
+   "name": "Semispinalis thoracis",
+   "limb": "trunk",
+   "region": "back",
+   "group": "transversospinalis",
+   "origin": [
+    "Transverse processes of T6 to T10"
+   ],
+   "insertion": [
+    "Spinous processes of C6 to T4"
+   ],
+   "nerve": "Dorsal rami of spinal nerves",
+   "roots": "T1 to T6 (segmental)",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1
+   },
+   "blood": "Posterior intercostal arteries",
+   "actions": [
+    "Extends the thoracic spine",
+    "Turns the trunk to the opposite side"
+   ],
+   "how": "The top layer of the transversospinalis group, each slip crossing four to six vertebrae.",
+   "clinical": "Part of the deep back muscles that hold posture of the upper back.",
+   "daily": "Sitting up tall.",
+   "gym": "Prone Y raises.",
+   "joints": [
+    "thoracic spine"
+   ],
+   "roles": {
+    "trunk_ext": 0.5,
+    "rot_l": 0.5
+   },
+   "move": "trunk_ext",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "multifidus",
+   "name": "Multifidus",
+   "limb": "trunk",
+   "region": "back",
+   "group": "transversospinalis",
+   "origin": [
+    "Back of the sacrum, posterior superior iliac spine, mammillary processes of lumbar vertebrae and transverse processes of thoracic vertebrae"
+   ],
+   "insertion": [
+    "Spinous processes two to four vertebrae higher"
+   ],
+   "nerve": "Dorsal rami of spinal nerves",
+   "roots": "T1 to S3 (segmental)",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1,
+    "L1": 1,
+    "L2": 1,
+    "L3": 1,
+    "L4": 1,
+    "L5": 1,
+    "S1": 1,
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Lumbar and posterior intercostal arteries",
+   "actions": [
+    "Steadies each spinal segment as the spine moves",
+    "Extends the spine",
+    "Turns the trunk to the opposite side"
+   ],
+   "how": "Thickest in the lumbar region, filling the groove beside the spinous processes. It works like a set of guy ropes for each vertebra.",
+   "clinical": "It wastes and is replaced by fat on the side of chronic low back pain; it is the target of core stability training.",
+   "daily": "Every step and bend: it keeps each vertebra steady.",
+   "gym": "Bird dogs, back extensions.",
+   "joints": [
+    "thoracic spine",
+    "lumbar spine"
+   ],
+   "roles": {
+    "trunk_ext": 1,
+    "rot_l": 0.5
+   },
+   "move": "trunk_ext",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "rotatores",
+   "name": "Rotatores",
+   "limb": "trunk",
+   "region": "back",
+   "group": "transversospinalis",
+   "origin": [
+    "Transverse processes of the vertebrae"
+   ],
+   "insertion": [
+    "Root of the spinous process one or two vertebrae higher"
+   ],
+   "nerve": "Dorsal rami of spinal nerves",
+   "roots": "T1 to T12 (segmental)",
+   "rootsLit": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1,
+    "T4": 1,
+    "T5": 1,
+    "T6": 1,
+    "T7": 1,
+    "T8": 1,
+    "T9": 1,
+    "T10": 1,
+    "T11": 1,
+    "T12": 1
+   },
+   "blood": "Posterior intercostal and lumbar arteries",
+   "actions": [
+    "Steady the vertebrae",
+    "Help turn the trunk to the opposite side",
+    "May sense position more than move"
+   ],
+   "how": "The deepest and shortest transversospinalis muscles, best developed in the thoracic region.",
+   "clinical": "Rich in muscle spindles, so thought to tell the brain how the spine is placed.",
+   "daily": "Twisting the upper body.",
+   "gym": "Gentle trunk rotations.",
+   "joints": [
+    "thoracic spine"
+   ],
+   "roles": {
+    "rot_l": 0.5,
+    "trunk_ext": 0.5
+   },
+   "move": "rot_l",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "interspinales",
+   "name": "Interspinales",
+   "limb": "trunk",
+   "region": "back",
+   "group": "short segmental muscles",
+   "origin": [
+    "Upper surface of a spinous process"
+   ],
+   "insertion": [
+    "Lower surface of the spinous process above"
+   ],
+   "nerve": "Dorsal rami of spinal nerves",
+   "roots": "L1 to L5 (segmental)",
+   "rootsLit": {
+    "L1": 1,
+    "L2": 1,
+    "L3": 1,
+    "L4": 1,
+    "L5": 1
+   },
+   "blood": "Lumbar and posterior intercostal arteries",
+   "actions": [
+    "Help extend the spine",
+    "Steady the spine"
+   ],
+   "how": "Short pairs between neighbouring spinous processes, best seen in the neck and lower back.",
+   "clinical": "Absent in much of the thoracic spine in most people.",
+   "daily": "Standing up straight.",
+   "gym": "Back extensions.",
+   "joints": [
+    "lumbar spine"
+   ],
+   "roles": {
+    "trunk_ext": 0.5
+   },
+   "move": "trunk_ext",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "intertransversarii",
+   "name": "Intertransversarii",
+   "limb": "trunk",
+   "region": "back",
+   "group": "short segmental muscles",
+   "origin": [
+    "Transverse process of a vertebra"
+   ],
+   "insertion": [
+    "Transverse process of the vertebra above"
+   ],
+   "nerve": "Dorsal and anterior rami of spinal nerves",
+   "roots": "L1 to L5 (segmental)",
+   "rootsLit": {
+    "L1": 1,
+    "L2": 1,
+    "L3": 1,
+    "L4": 1,
+    "L5": 1
+   },
+   "blood": "Lumbar arteries",
+   "actions": [
+    "Help bend the spine to the same side",
+    "Steady the spine"
+   ],
+   "how": "Small slips between neighbouring transverse processes, best seen in the neck and lower back.",
+   "clinical": "Like the rotatores, they are thought to act mainly as position sensors.",
+   "daily": "Bending sideways.",
+   "gym": "Side bends.",
+   "joints": [
+    "lumbar spine"
+   ],
+   "roles": {
+    "side_bend": 0.5
+   },
+   "move": "side_bend",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "levator_ani",
+   "name": "Levator ani",
+   "limb": "trunk",
+   "region": "pelvic_floor",
+   "group": "pelvic floor",
+   "origin": [
+    "Back of the pubic body, tendinous arch of the obturator fascia and the ischial spine"
+   ],
+   "insertion": [
+    "Perineal body, anococcygeal body, coccyx and the walls of the prostate or vagina, rectum and anal canal"
+   ],
+   "nerve": "Nerve to levator ani (S4) and branches of the pudendal nerve",
+   "roots": "S3, S4",
+   "rootsLit": {
+    "S3": 1,
+    "S4": 1
+   },
+   "blood": "Inferior gluteal, internal pudendal and inferior vesical arteries",
+   "actions": [
+    "Supports the pelvic organs",
+    "Lifts the pelvic floor and helps keep urine and stool in (puborectalis sling)",
+    "Resists the rise in abdominal pressure in coughing and straining"
+   ],
+   "how": "A thin bowl-shaped sheet (pubococcygeus and iliococcygeus, with the puborectalis sling) that forms most of the pelvic floor.",
+   "clinical": "Stretched or torn in childbirth, a cause of prolapse and stress incontinence; pelvic floor (Kegel) exercises strengthen it.",
+   "daily": "Holding in urine when you cough or sneeze.",
+   "gym": "Pelvic floor (Kegel) exercises.",
+   "joints": [],
+   "roles": {
+    "pf_lift": 1,
+    "brace": 0.5
+   },
+   "move": "pf_lift",
+   "colour": "#e0702a",
+   "notes": [
+    "Some texts give S2 to S4."
+   ]
+  },
+  {
+   "id": "coccygeus",
+   "name": "Coccygeus",
+   "limb": "trunk",
+   "region": "pelvic_floor",
+   "group": "pelvic floor",
+   "origin": [
+    "Ischial spine and sacrospinous ligament"
+   ],
+   "insertion": [
+    "Lower sacrum and the side of the coccyx"
+   ],
+   "nerve": "Anterior rami of S4 and S5",
+   "roots": "S4, S5",
+   "rootsLit": {
+    "S4": 1,
+    "S5": 1
+   },
+   "blood": "Inferior gluteal and internal pudendal arteries",
+   "actions": [
+    "Supports the pelvic organs",
+    "Pulls the coccyx forward after defecation or childbirth"
+   ],
+   "how": "A small triangle behind levator ani, lying on the sacrospinous ligament.",
+   "clinical": "Completes the back of the pelvic floor; tension here can cause coccyx pain.",
+   "daily": "Supports the pelvic organs when you stand.",
+   "gym": "Pelvic floor exercises.",
+   "joints": [
+    "sacrococcygeal joint"
+   ],
+   "roles": {
+    "pf_lift": 0.5
+   },
+   "move": "pf_lift",
+   "colour": "#c23a2c",
+   "notes": [
+    "Some texts give S3, S4."
+   ]
   }
  ]
 }

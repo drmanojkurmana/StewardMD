@@ -17,7 +17,7 @@ function pack(name) {
   const gz = fs.readFileSync(new URL('anatomotion/' + man.bin, R)), raw = zlib.gunzipSync(gz);
   return { man, gz, raw, buf: raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) };
 }
-const UP = pack('upper-limb.json'), LO = pack('lower-limb.json');
+const UP = pack('upper-limb.json'), LO = pack('lower-limb.json'), TR = pack('trunk.json');
 const MAN = UP.man, GZ = UP.gz, RAW = UP.raw, BUF = UP.buf;
 
 // The module expects a window; nothing at import time touches the DOM.
@@ -27,7 +27,7 @@ await import(new URL('anatomotion.mjs', R).href);
 const T = globalThis.ANATOMOTION._test;
 T.attach(MAN, BUF, FACTS);
 
-for (const [P, nBones] of [[UP, 80], [LO, 38]]) test('geometry pack ' + P.man.region + ': size, checksum and every slice inside the buffer', () => {
+for (const [P, nBones] of [[UP, 80], [LO, 38], [TR, 63]]) test('geometry pack ' + P.man.region + ': size, checksum and every slice inside the buffer', () => {
   const MAN = P.man, GZ = P.gz, RAW = P.raw, BUF = P.buf;
   assert.equal(RAW.length, MAN.bytes);
   assert.equal(crypto.createHash('sha256').update(GZ).digest('hex'), MAN.sha256);
@@ -60,14 +60,16 @@ for (const [P, nBones] of [[UP, 80], [LO, 38]]) test('geometry pack ' + P.man.re
   check(MAN.arteries, 'arteries');
 });
 
-test('facts: 50 upper and 50 lower limb muscles, every one with a model or a plain reason, owner supinator roots', () => {
-  assert.equal(FACTS.muscles.length, 100);
+test('facts: 50 upper limb, 50 lower limb and 24 trunk muscles, every one with a model or a plain reason, owner supinator roots', () => {
+  assert.equal(FACTS.muscles.length, 124);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'upper_limb').length, 50);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'lower_limb').length, 50);
-  assert.deepEqual(FACTS.limbs.map((l) => l.pack), ['upper-limb.json', 'lower-limb.json']);
-  const withMesh = MAN.muscles.concat(LO.man.muscles).filter((m) => m.mesh).map((m) => m.id);
-  assert.equal(withMesh.length, 99);
-  for (const m of FACTS.muscles) assert.ok((m.limb === 'lower_limb' ? LO.man : MAN).muscles.some((e) => e.id === m.id), m.id + ' is in its own limb pack');
+  assert.equal(FACTS.muscles.filter((m) => m.limb === 'trunk').length, 24);
+  assert.deepEqual(FACTS.limbs.map((l) => l.pack), ['upper-limb.json', 'lower-limb.json', 'trunk.json']);
+  const withMesh = MAN.muscles.concat(LO.man.muscles, TR.man.muscles).filter((m) => m.mesh).map((m) => m.id);
+  assert.equal(withMesh.length, 123);
+  const packOf = { upper_limb: MAN, lower_limb: LO.man, trunk: TR.man };
+  for (const m of FACTS.muscles) assert.ok(packOf[m.limb].muscles.some((e) => e.id === m.id), m.id + ' is in its own limb pack');
   assert.deepEqual(FACTS.muscles.map((m) => m.id).filter((id) => !withMesh.includes(id)), ['palmaris_brevis']);
   const moves = new Set(FACTS.moves.map((m) => m.id));
   for (const m of FACTS.muscles) {
@@ -82,6 +84,8 @@ test('facts: 50 upper and 50 lower limb muscles, every one with a model or a pla
   assert.ok(sup.rootsLit.C5 < 1 && sup.rootsLit.C7 < sup.rootsLit.C5);
   assert.deepEqual(FACTS.muscles.find((m) => m.id === 'trapezius').rootsLit, {}, 'trapezius: motor is cranial nerve XI, its C3 C4 are sensory');
   assert.deepEqual(FACTS.muscles.find((m) => m.id === 'biceps_femoris').rootsLit, { L5: 1, S1: 1, S2: 1 }, 'lower limb roots light on the L and S strip');
+  assert.deepEqual(FACTS.muscles.find((m) => m.id === 'diaphragm').rootsLit, { C3: 1, C4: 1, C5: 1 }, 'diaphragm: phrenic C3, C4, C5');
+  assert.equal(Object.keys(FACTS.muscles.find((m) => m.id === 'rectus_abdominis').rootsLit).join(), 'T7,T8,T9,T10,T11,T12');
   assert.equal(FACTS.status, 'draft');
   const text = JSON.stringify(FACTS) + read('anatomotion.mjs') + read('anatomotion.css');
   assert.ok(!/\u2014/.test(text), 'no em-dash');
@@ -137,14 +141,44 @@ test('rig: the leg moves the right way and stays rigid', () => {
   } finally { T.attach(MAN, BUF, FACTS); }
 });
 
-for (const [P, limb] of [[UP, 'upper_limb'], [LO, 'lower_limb']]) test('muscles of the ' + limb.replace('_', ' ') + ': prime movers shorten when they do their job (the animation follows the anatomy)', () => {
+test('rig: the trunk bends, turns and breathes the right way and the bones stay rigid', () => {
+  T.attach(TR.man, TR.buf, FACTS);
+  try {
+    const M2 = TR.man, E = T.rig(), seg = (k) => M2.segs.indexOf(k);
+    const at = (P, s, p) => new T.THREE.Vector3(...p).applyMatrix4((T.applyPose(E, P), E.segW[s]));
+    const t1 = M2.joints.v_t1.pivot, t1s = seg('t1');
+    const a0 = at({}, t1s, t1);
+    assert.ok(at(T.poseAt('trunk_flex', 1), t1s, t1).z > a0.z + 0.12, 'sit-up: the upper back comes forward');
+    assert.ok(at(T.poseAt('side_bend', 1), t1s, t1).x < a0.x - 0.1, 'side bend: the upper trunk goes to the right (x < 0)');
+    const front = [0, M2.joints.v_t6.pivot[1], M2.joints.v_t6.pivot[2] + 0.12];
+    assert.ok(at(T.poseAt('rot_r', 1), seg('t6'), front).x < -0.02, 'turn right: the front of the chest turns to the right');
+    // breathing: the front ends of the ribs and the sternum rise, the central tendon goes down
+    const xi = M2.bones.find((b) => b.key === 'xiphoid'), rib = M2.joints.rr6.pivot, dome = M2.marks.dome;
+    const ribEnd = (P) => at(P, seg('rr6'), [rib[0] - 0.08, rib[1] - 0.05, rib[2] + 0.2]);
+    assert.ok(ribEnd(T.poseAt('inhale', 1)).y > ribEnd({}).y + 0.01, 'breathing in: the 6th rib rises');
+    assert.ok(at(T.poseAt('inhale', 1), seg('dome'), dome).y < at({}, seg('dome'), dome).y - 0.012, 'breathing in: the diaphragm goes down');
+    assert.ok(xi && xi.seg === seg('sternum'));
+    // vertebrae keep their spacing (each turns on its own disc)
+    const p5 = M2.joints.v_l3.pivot, p4 = M2.joints.v_l1.pivot;
+    const d0 = at({}, seg('l3'), p4).distanceTo(at({}, seg('l4'), p5));
+    for (const mv of ['trunk_flex', 'side_bend', 'rot_l']) {
+      const P = T.poseAt(mv, 1);
+      assert.ok(Math.abs(at(P, seg('l3'), p4).distanceTo(at(P, seg('l3'), p5)) - at({}, seg('l3'), p4).distanceTo(at({}, seg('l3'), p5))) < 1e-6, mv + ' keeps L3 rigid');
+    }
+    assert.ok(d0 > 0);
+  } finally { T.attach(MAN, BUF, FACTS); }
+});
+
+// Bracing the belly and lifting the pelvic floor move no joint: those muscles are shown working (glow, bulge) in place.
+const ISO = new Set(['brace', 'pf_lift']);
+for (const [P, limb] of [[UP, 'upper_limb'], [LO, 'lower_limb'], [TR, 'trunk']]) test('muscles of the ' + limb.replace('_', ' ') + ': prime movers shorten when they do their job (the animation follows the anatomy)', () => {
   T.attach(P.man, P.buf, FACTS);
   const MAN = P.man, E = T.rig();
   let good = 0, total = 0; const off = [];
   for (const f of FACTS.muscles.filter((m) => m.limb === limb)) {
     const e = MAN.muscles.find((x) => x.id === f.id); if (!e.mesh) continue;
     for (const [mv, r] of Object.entries(f.roles)) {
-      if (r < 1) continue;
+      if (r < 1 || ISO.has(mv)) continue;
       T.applyPose(E, T.poseAt(mv, 0)); const a = T.muscleLen(E, e);
       T.applyPose(E, T.poseAt(mv, 1)); const b = T.muscleLen(E, e);
       total++; if (b < a * 0.995) good++; else off.push(f.id + ' ' + mv);

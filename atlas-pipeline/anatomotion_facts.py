@@ -16,12 +16,17 @@ SRC = os.environ.get('SRC', '/mnt/project-files/kinetiq/upper-limb.json')
 SRC_LOWER = os.environ.get('SRC_LOWER', '/mnt/project-files/kinetiq/lower-limb.json')
 d = json.load(open(SRC))
 dl = json.load(open(SRC_LOWER))
+SRC_TRUNK = os.environ.get('SRC_TRUNK', '/mnt/project-files/kinetiq/trunk.json')   # anatomotion_trunk_data.py
+dt = json.load(open(SRC_TRUNK))
 
 REGION_NAME = {'shoulder_girdle': 'Shoulder girdle', 'shoulder': 'Shoulder', 'arm': 'Arm', 'forearm': 'Forearm', 'hand': 'Hand',
-               'gluteal': 'Buttock', 'hip_front': 'Front of the hip', 'thigh': 'Thigh', 'leg': 'Leg', 'foot': 'Foot'}
+               'gluteal': 'Buttock', 'hip_front': 'Front of the hip', 'thigh': 'Thigh', 'leg': 'Leg', 'foot': 'Foot',
+               'abdomen': 'Abdominal wall', 'thorax': 'Chest wall and breathing', 'back': 'Deep back', 'pelvic_floor': 'Pelvic floor'}
+TRUNK_ROOTS = ['C3', 'C4', 'C5', 'C6', 'C7', 'C8'] + ['T%d' % i for i in range(1, 13)] + ['L%d' % i for i in range(1, 6)] + ['S%d' % i for i in range(1, 6)]
 LIMBS = [  # id, name, manifest in anatomotion/, nerve roots shown on the strip, its regions
     ('upper_limb', 'Upper limb', 'upper-limb.json', ['C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'T1'], d['regions']),
     ('lower_limb', 'Lower limb', 'lower-limb.json', ['L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2', 'S3'], dl['regions']),
+    ('trunk', 'Back and trunk', 'trunk.json', TRUNK_ROOTS, dt['regions']),
 ]
 LIMB_OF = {r: l[0] for l in LIMBS for r in l[4]}
 
@@ -52,6 +57,12 @@ MOVES = [
     ('invert', 'Turn the sole in', 'leg'), ('evert', 'Turn the sole out', 'leg'),
     ('toe_flex', 'Curl the toes', 'foot'), ('toe_ext', 'Lift the toes', 'foot'),
     ('hx_flex', 'Bend the big toe', 'foot'), ('hx_ext', 'Lift the big toe', 'foot'),
+    # back and trunk (abdomen frames the belly, thorax the rib cage, back the whole spine from behind)
+    ('trunk_flex', 'Curl the trunk forward (sit-up)', 'abdomen'), ('trunk_ext', 'Straighten up and arch back', 'back'),
+    ('side_bend', 'Bend to the right side', 'back'), ('rot_r', 'Turn the trunk to the right', 'abdomen'),
+    ('rot_l', 'Turn the trunk to the left', 'abdomen'), ('inhale', 'Breathe in', 'thorax'),
+    ('exhale', 'Breathe out hard', 'thorax'), ('brace', 'Brace the belly (cough, lift)', 'abdomen'),
+    ('pf_lift', 'Lift the pelvic floor', 'pelvic_floor'),
 ]
 MOVE_IDS = {m[0] for m in MOVES}
 
@@ -129,6 +140,21 @@ ROLES = {
     'flexor_digitorum_brevis': {'toe_flex': P}, 'abductor_digiti_minimi_foot': {'toe_flex': A}, 'quadratus_plantae': {'toe_flex': A},
     'lumbricals_foot': {'toe_flex': A}, 'flexor_hallucis_brevis': {'hx_flex': P}, 'adductor_hallucis': {'hx_flex': A},
     'flexor_digiti_minimi_brevis_foot': {'toe_flex': A}, 'plantar_interossei': {'toe_flex': A}, 'dorsal_interossei_foot': {'toe_flex': A},
+    # back and trunk (right-side muscles: side bend is to the right; the right external oblique, multifidus, rotatores and
+    # semispinalis turn the trunk to the left, the right internal oblique to the right)
+    'rectus_abdominis': {'trunk_flex': P, 'exhale': A, 'brace': A},
+    'external_oblique': {'rot_l': P, 'side_bend': P, 'exhale': P, 'trunk_flex': A, 'brace': A},
+    'internal_oblique': {'rot_r': P, 'side_bend': P, 'exhale': A, 'trunk_flex': A, 'brace': A},
+    'transversus_abdominis': {'brace': P, 'exhale': P}, 'pyramidalis': {'brace': A},
+    'quadratus_lumborum': {'side_bend': P, 'inhale': A},
+    'diaphragm': {'inhale': P, 'brace': A}, 'external_intercostals': {'inhale': P},
+    'internal_intercostals': {'exhale': P}, 'innermost_intercostals': {'exhale': A}, 'transversus_thoracis': {'exhale': A},
+    'levatores_costarum': {'inhale': A}, 'serratus_posterior_superior': {'inhale': A}, 'serratus_posterior_inferior': {'exhale': A},
+    'iliocostalis': {'trunk_ext': P, 'side_bend': A}, 'longissimus': {'trunk_ext': P, 'side_bend': A},
+    'spinalis': {'trunk_ext': P}, 'semispinalis_thoracis': {'trunk_ext': A, 'rot_l': A},
+    'multifidus': {'trunk_ext': P, 'rot_l': A}, 'rotatores': {'rot_l': A, 'trunk_ext': A},
+    'interspinales': {'trunk_ext': A}, 'intertransversarii': {'side_bend': A},
+    'levator_ani': {'pf_lift': P, 'brace': A}, 'coccygeus': {'pf_lift': A},
 }
 
 # Rich, distinct muscle colours (dark studio stage). Neighbours get different hues.
@@ -155,7 +181,7 @@ def roots_lit(s, order):
 
 muscles = []
 ROOTS_OF = {l[0]: l[3] for l in LIMBS}
-for i, m in enumerate(d['muscles'] + dl['muscles']):
+for i, m in enumerate(d['muscles'] + dl['muscles'] + dt['muscles']):
     mid = m['id']
     assert mid in ROLES, mid
     for k in ROLES[mid]: assert k in MOVE_IDS, (mid, k)
@@ -180,7 +206,7 @@ for i, m in enumerate(d['muscles'] + dl['muscles']):
 
 out = dict(version=2, status='draft',
            statusNote='Written from standard anatomy texts. A sample is waiting for review by Dr. Manoj Kumar.',
-           sources=d.get('sources', []) + [x for x in dl.get('sources', []) if x not in d.get('sources', [])],
+           sources=list(dict.fromkeys(d.get('sources', []) + dl.get('sources', []) + dt.get('sources', []))),
            limbs=[dict(id=a, name=b, pack=c, roots=r) for a, b, c, r, _ in LIMBS],
            regions=[dict(id=r, name=REGION_NAME[r], limb=LIMB_OF[r]) for l in LIMBS for r in l[4]],
            moves=[dict(id=a, label=b, region=c) for a, b, c in MOVES], muscles=muscles)

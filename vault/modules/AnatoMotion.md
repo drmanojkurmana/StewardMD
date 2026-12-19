@@ -53,3 +53,20 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
   the calcaneal tendon (FJ1405). Without them a straight O-I line lengthens when it should shorten.
 - App: one engine; opening a muscle of the other limb tears the scene down (`teardown`) and builds that limb's pack.
   `PACKS[limb]`, `useLimb()`, `limbOf(id)`. Home shows two hero cards; last muscle remembered per limb.
+
+## Back and trunk (2026-12-19, stage 3)
+- 24 muscles in 4 regions: abdominal wall (rectus, obliques, transversus, pyramidalis, quadratus lumborum), chest wall and
+  breathing (diaphragm, three intercostal layers, transversus thoracis, levatores costarum, serratus posterior sup/inf),
+  deep back (iliocostalis lumborum+thoracis, longissimus thoracis, spinalis, semispinalis thoracis, multifidus, rotatores,
+  interspinales, intertransversarii), pelvic floor (levator ani, coccygeus). Neck parts of erector spinae go with stage 4.
+- Pack `trunk.<sha8>.bin.gz` (~5 MB, server only), manifest `trunk.json`, `LIMB=trunk` with `anatomotion_limb_trunk.py`.
+  Facts: `anatomotion_trunk_data.py` -> /mnt/project-files/kinetiq/trunk.json, merged by `anatomotion_facts.py`.
+- Rig (44 segments): pelvis; one segment per vertebra L5 to T1 (flex, lat, rot on the disc below); each rib on its own
+  vertebra (`rr<n>`, `lr<n>` elev; axis blends pump handle to bucket handle down the cage); sternum on T4 (elev); `dome`
+  = central tendon on T10, turned about an axis 1.15 m behind it so 1 degree moves it about 2 cm down.
+- Core additions in `anatomotion_build.py` (upper and lower packs unchanged, same hashes): `W:` keep a whole unpaired
+  mesh, `D:` use the lighter DAG mesh (external oblique), bones with `hide` (central tendon marker: not drawn, not
+  tappable), `ATTACH` per limb for a truer line of pull (obliques, one intercostal fibre in the 6th space), and O-I from
+  the mesh's own long axis when both ends sit on the same bones (pyramidalis, short spinal muscles).
+- Roots strip: limb `window: true` shows only the stretch around the muscle's roots; more than 8 levels reads "T1 to L5".
+- Bracing and the pelvic floor move no joint, so those muscles only glow and bulge (excluded from the shortening test).
