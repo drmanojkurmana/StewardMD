@@ -621,6 +621,27 @@ test("findings that name no illness open the right page (locked test 2026-12-19)
 });
 test("a kidney follow-up keeps only the dose of the drug asked about (2026-12-19)", () => {
   const t = "- Dabigatran 150 mg twice daily\n- Apixaban 5 mg twice daily\n- Repeat creatinine";
-  assert.equal(L.dropFlagged(t, [], [], ["Apixaban"]).trim(), "- Apixaban 5 mg twice daily\n- Repeat creatinine");
+  assert.equal(L.dropFlagged(t, [], [], ["apixaban"]).trim(), "- Apixaban 5 mg twice daily\n- Repeat creatinine");
   assert.equal(L.dropFlagged(t, [], []).trim(), t);
+});
+test("common clinic findings open the right page (second locked test 2026-12-19)", () => {
+  const want = {
+    "acute-gout": ["great toe swollen and hot since morning, dm no", "uric acid 9.4, knee red and swollen"],
+    "hyperthyroidism-graves": ["tsh <0.01, free t4 raised, weight loss. drug", "tsh 0.05 ft3 high"],
+    "chronic-heart-failure-hfref-india": ["ef 25, bp 110/70, long term drugs?", "hfref four pillars dose"],
+    "asthma-long-term-management": ["asthma, uses reliever most days. add which controller", "asthmatic 19f, night cough 3 times a week, step up?"],
+    "acute-migraine": ["one sided throbbing headache with vomiting, light hurts. which injection"],
+    "copd-stable-management": ["fev1/fvc 0.55, smoker, start which inhaler"]
+  };
+  for (const id of Object.keys(want)) for (const q of want[id]) assert.equal(chat(q)[0], id, q);
+  const not = {
+    "acute-gout": ["diabetic, big toe black and pus", "uric acid 8 routine, no pain"],
+    "hyperthyroidism-graves": ["tsh 0.2 ft4 high on thyroxine 150", "tsh 12, ft4 low", "tsh low and ft4 low"],
+    "chronic-heart-failure-hfref-india": ["ef 25, bp 70/40, shock, which drugs long term"],
+    "asthma-long-term-management": ["asthma attack now, spo2 88, uses inhaler daily"],
+    "acute-migraine": ["one sided headache with vomiting 4 times a month, prevent", "worst sudden unilateral headache, vomiting"],
+    "chronic-kidney-disease": ["knee swollen hot, ckd no", "cough 3 days, ckd nil, dm nil"]
+  };
+  for (const id of Object.keys(not)) for (const q of not[id]) assert.notEqual(chat(q)[0], id, q);
+  assert.equal(chat("ckd stage 3, no oedema. which bp drug")[0], "chronic-kidney-disease");
 });
