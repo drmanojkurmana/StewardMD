@@ -1840,7 +1840,9 @@
   }
 
   /* ---------- open / close ---------- */
-  function open() {
+  // opts.ask: the doctor's own words from MaiK ("how much insulin to start, 80 kg type 2"). They fill the Ask box; when they
+  // name everything a calculator needs it is opened filled in. The dose is still the engine's, behind the same confirm step.
+  function open(opts) {
     if (!on()) return;
     if (!window.INSULIN_ENGINE || !window.INSULIN_SAFETY) return;
     SET = loadSettings();
@@ -1852,10 +1854,13 @@
     el.classList.add("ins-open");
     document.documentElement.classList.add("ins-lock");
     document.body.classList.add("ins-lock");
+    var ask = opts && typeof opts.ask === "string" && askAvailable() ? opts.ask.slice(0, 300) : "", read = ask ? window.INSULIN_ASK.parse(ask) : null;
+    if (read) { st.askText = ask; if (read.dxType && !st.dxType && dxTypes()[read.dxType]) st.dxType = read.dxType; }
     // Ask the type first, unless it is already known (from a patient profile) or was skipped.
     st.screen = (st.dxType || st.dxSkipped) ? "dashboard" : "dxgate";
     paint();
     springIn(el.querySelector(".ins-wrap"));
+    if (read && read.mode && !read.unresolved.length && st.screen === "dashboard") askRun();   // nothing missing: no AI call
   }
   function close() {
     var el = document.getElementById(ROOT_ID);

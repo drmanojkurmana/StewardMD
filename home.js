@@ -8350,7 +8350,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }).join("");
       var res = null; try { res = MEDCALC.run(c.id, pf.prefill); } catch (e) { res = null; }
       var partial = pf.notStated.length > 0;
-      var resLine = (res && res.value != null && res.value !== "—") ? '<div class="maik-calc-res">' + (partial ? "With the stated values: " : "Result: ") + '<b>' + maikEscH(String(res.value) + (res.unit ? " " + res.unit : "")) + '</b>' + (partial ? " (items not stated are not counted)" : "") + '</div>' : "";
+      // With no sex given every calculator computes as male: show both sexes, never one number that hides the guess.
+      var sexOut = function (s) { var r = null; try { r = MEDCALC.run(c.id, Object.assign({}, pf.prefill, { sex: s })); } catch (e) {} return r && r.value != null && !/^(—|NaN)$/.test(String(r.value)) ? String(r.value) + (r.unit ? " " + r.unit : "") : ""; };
+      var noSex = pf.notStated.indexOf("Sex") > -1, mOut = noSex ? sexOut("m") : "", fOut = noSex ? sexOut("f") : "";
+      var resTxt = !res || res.value == null || /^(—|NaN)$/.test(String(res.value)) ? "" : String(res.value) + (res.unit ? " " + res.unit : "");
+      var others = pf.notStated.length > (noSex ? 1 : 0);
+      var resLine = resTxt ? '<div class="maik-calc-res">' + (partial ? "With the stated values: " : "Result: ") + '<b>' + maikEscH(mOut && fOut && mOut !== fOut ? mOut + " if male, " + fOut + " if female" : resTxt) + '</b>' + (others ? " (items not stated are not counted)" : "") + '</div>' : "";
       var miss = partial ? '<div class="maik-calc-in">Not stated: ' + maikEscH(pf.notStated.slice(0, 6).join(" · ")) + (pf.notStated.length > 6 ? " · …" : "") + '</div>' : "";
       return '<div class="maik-calc-pf"><div class="maik-calc-in">From your words (check before use):</div><ul>' + rows + '</ul>' + resLine + miss + '</div>';
     }
@@ -8381,6 +8386,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       id = String(id || "");
       // Adult normal values opens on the analyte the question named ("normal adult potassium range?").
       if (id === "adultref") return (window.SMD_ADULT_REF && SMD_ADULT_REF.open) ? function () { SMD_ADULT_REF.open({ q: q || "" }); } : null;
+      // The doctor's own words go with it: the insulin screen reads them into its Ask box, the dose calculator gets drug and weight.
+      if (id === "insulin" && q && window.INSULIN && INSULIN.open) return function () { INSULIN.open({ ask: q }); };
+      if (id === "dosecalc" && q && window.SMD_DOSECALC && SMD_DOSECALC.open) return function () {
+        var o = {};
+        try {
+          var d = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }), u = SMD_CPARAMS.parse(q).usable;
+          if (d.length === 1) o.drug = d[0].generic;
+          if (u.weight_kg) { o.patient = { weight: u.weight_kg.value }; if (u.age_years) o.patient.age = u.age_years.value; o.source = "your question"; }
+        } catch (e) { o = {}; }
+        SMD_DOSECALC.open(o);
+      };
       if (ACT[id]) return ACT[id];
       var N = window.SMD_NEO_HUB, m = /^neo:(.+)$/.exec(id);
       if (m && N && N.open && N.on && N.on() && N.tools && N.tools().some(function (t) { return t.id === m[1]; })) return function () { N.open(m[1]); };
@@ -8393,21 +8409,34 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * with that button as the way back. Several matches or no open verb: the card stays as it was. */
     function maikEdgeAutoOpen(holder, er, question, sel) {
       try {
-        if (!holder || er.source !== "rules" || !(window.SMD_EDGE && SMD_EDGE.openVerb && SMD_EDGE.openVerb(question))) return;
+        // er.go (owner, 2026-12-19: "it should take me to the calculator"): a tool asked for by what it does, or a calculator
+        // with every value read. The calculator's card keeps its result in the chat.
+        if (!holder || er.source !== "rules" || !(er.go || (window.SMD_EDGE && SMD_EDGE.openVerb && SMD_EDGE.openVerb(question)))) return;
         var btn = holder.querySelector(sel); if (!btn) return;
-        var w = holder.querySelector(".maik-welcome"); if (w) w.innerHTML = 'Opened <b>' + maikEscH(er.title) + '</b>. Tap below to open it again.';
+        var w = er.kind === "calculator" && er.go ? null : holder.querySelector(".maik-welcome"); if (w) w.innerHTML = 'Opened <b>' + maikEscH(er.title) + '</b>. Tap below to open it again.';
         try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
         btn.click();
+        if (er.note) setTimeout(function () { try { toast(er.note); } catch (e) {} }, 500);   // why this calculator and not the one named: the chat is closed by now
       } catch (e) {}
     }
     // "Showing results for dental abscess": a misspelt disease word was searched corrected.
     function maikFixedLine(term) { return '<div class="maik-tools-lbl maik-edge-fix">Showing results for <b>' + maikEscH(term) + '</b></div>'; }
+    var _maikMcqAsk = null, MAIK_MCQ_SUBJECTS = ["Medicine", "Surgery", "Obstetrics and Gynaecology","Paediatrics", "Pharmacology", "Pathology", "Anatomy", "Physiology"];
+    // "Which subject or topic?" was just asked: a short reply that is not a question or a request of its own is the topic.
+    function maikMcqReply(q) {
+      var a = _maikMcqAsk; _maikMcqAsk = null;
+      if (!a || Date.now() - a.ts > 5 * 60 * 1000) return q;
+      var t = String(q || "").trim();
+      if (!t || /[?\d]/.test(t) || t.split(/\s+/).length > 5 || /^(how|what|why|when|which|who|is|are|can|should|open|show|treat|no|cancel|stop|thanks?|ok)\b/i.test(t)) return q;
+      try { if (SMD_EDGE.mcqParse(t)) return q; } catch (e) { return q; }
+      return a.pre + t;
+    }
     function maikEdgeRender(er, question) {
       if (!er) return false;
       if (er.kind === "calculator") {
         var def = (window.MEDCALC && MEDCALC.get) ? MEDCALC.get(er.id) : null;
         if (!def) return false;
-        var _ch = bubble("ai", maikCalcHTML(def, question)); try { scroll(); } catch (e) {}
+        var _ch = bubble("ai", maikCalcHTML(def, question, er.note)); try { scroll(); } catch (e) {}
         maikEdgeAutoOpen(_ch, er, question, ".maik-tool[data-maik-calc]"); return true;
       }
       if (er.kind === "tool") {
@@ -8455,7 +8484,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!(window.SMD_EDGE && SMD_EDGE.startMcq && window.PREP && typeof PREP.open === "function")) return false;
         // "Create 10 MCQs" with no topic named is about what this chat is about.
         var _mt = er.topic || er.mode === "mistakes" ? null : _maikTopic;
-        if (_mt && _mt.topic && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000)) { er.topic = _mt.topic; er.title = er.title + " on " + _mt.topic; }
+        if (_mt && _mt.topic && /\b(create|make|generate|prepare|these|this)\b/i.test(question || "") && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000)) { er.topic = _mt.topic; er.title = er.title + " on " + _mt.topic; }
+        // No topic named and none live: ask which (owner, 2026-12-19). A chip or the next short message is the answer.
+        if (!er.topic && er.mode !== "mistakes") {
+          var _now = _mt && _mt.topic && _mt.topic.length <= 40 && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000) ? [_mt.topic] : [];   // what this chat is about goes first
+          var _ma = (er.n ? er.n + " " : "") + (er.mode === "exam" ? "timed test questions on " : "mcqs on ");
+          _maikMcqAsk = { pre: _ma, ts: Date.now() };
+          bubble("ai", '<div class="maik-welcome maik-edge">Which subject or topic? Type any topic, or pick a subject.</div><div class="maik-tools">' +
+            _now.concat(MAIK_MCQ_SUBJECTS).map(function (s) { return '<button class="maik-fu" data-maik-send="' + maikEscH(_ma + s) + '">' + maikEscH(s) + '</button>'; }).join("") + '</div>');
+          try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); scroll(); } catch (e) {}
+          return true;
+        }
         bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>');
         try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
         // MaiK sits above PrepNucleus: it opened behind the chat (owner 2026-12-19). Close first, like every other "Open in app".
@@ -8506,11 +8545,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         maikEdgeAskChip(question) + '</div>');
       try { scroll(); } catch (e) {} return true;
     }
-    function maikCalcHTML(c, question) {
+    function maikCalcHTML(c, question, note) {
       var inputs = (c.inputs || []).map(function (x) { return x && x.label ? String(x.label).replace(/\s*\(.*$/, "") : ""; }).filter(Boolean);
       var pf = maikCalcPrefill(c, question);
       if (pf) {
-        return '<div class="maik-welcome maik-calc"><b>' + maikEscH(c.title) + '</b> is in your calculators.' + (c.desc ? " " + maikEscH(c.desc) : "") + maikCalcPrefillHTML(c, pf) + '</div>' +
+        // Sex is the only thing missing: two chips ask the same question again with it.
+        var sexAsk = pf.notStated.length === 1 && pf.notStated[0] === "Sex" ? ["male", "female"].map(function (s) {
+          return '<button class="maik-fu" data-maik-send="' + maikEscH(String(question || "").replace(/[\s?.,]+$/, "") + ", " + s) + '">' + (s === "male" ? "Male" : "Female") + '</button>';
+        }).join("") : "";
+        return '<div class="maik-welcome maik-calc"><b>' + maikEscH(c.title) + '</b> is in your calculators.' + (c.desc ? " " + maikEscH(c.desc) : "") + (note ? '<div class="maik-calc-in">' + maikEscH(note) + '</div>' : "") + maikCalcPrefillHTML(c, pf) + '</div>' +
+          (sexAsk ? '<div class="maik-tools"><span class="maik-tools-lbl">Is the patient male or female?</span>' + sexAsk + '</div>' : "") +
           '<div class="maik-tools"><span class="maik-tools-lbl">Open in app</span>' +
           '<button class="maik-fu maik-tool" data-maik-calc="' + maikEscH(c.id) + '" data-maik-calcq="' + maikEscH(String(question || "")) + '">' + maikEscH("Open " + c.title + " with these values") + '</button>' +
           '<button class="maik-fu" data-maik-calc="' + maikEscH(c.id) + '">Open empty</button>' +
@@ -9919,7 +9963,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // A dose question too: it is answered from the Drugs Database at once ("dose of pcm"), so asking
       // first only cost a tap in an emergency ("anaphylaxis adult adrenaline dose and route").
       var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle|dose|dosing|doses|route|how much)\b/i.test(q);
-      if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
+      if (!_researchMode && !_sentThumb) q = maikMcqReply(q);
+      // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph.
+      var _toolQ = false; try { _toolQ = !!(SMD_EDGE.enabled() && (SMD_EDGE.toolAsk(q) || SMD_EDGE.mcqAsk(q))); } catch (e) {}
+      if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_toolQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }
         if (_drugs.length) { maikDrugAskCard(_drugs, q); return; }
@@ -11051,7 +11098,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // [data-maik-tool] MUST be in this selector: the "Open Drug Index" chip carries only that
       // attribute, so without it the tool branch below was unreachable and the chip did nothing
       // (found live on the owner's phone, 2026-09-03).
-      var el = ev.target && ev.target.closest ? ev.target.closest("[data-maik-q],[data-maik-web],[data-maik-tool],[data-maik-refine],[data-maik-calc],[data-maik-calcask],[data-maik-kit],[data-maik-edgeask],[data-maik-icd]") : null;
+      var el = ev.target && ev.target.closest ? ev.target.closest("[data-maik-q],[data-maik-web],[data-maik-tool],[data-maik-refine],[data-maik-calc],[data-maik-calcask],[data-maik-kit],[data-maik-edgeask],[data-maik-icd],[data-maik-send]") : null;
       if (!el) return;
       ev.preventDefault();
       // "Open <kit tool>": close MaiK first (its sheet sits above the kit sheet), then open the kit at the tool.
@@ -11083,6 +11130,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // route) and the calculator route bypassed for exactly one send (maikSendRest clears the flag).
       var anyAsk = el.getAttribute("data-maik-edgeask") || el.getAttribute("data-maik-calcask");
       if (anyAsk) { if (_maikBusy) return; _maikSkipEdge = true; try { qEl.value = anyAsk; } catch (e) {} send(); return; }
+      // Send this text as if typed, so the tool rules see it first (data-maik-q goes straight to the model).
+      var plain = el.getAttribute("data-maik-send");
+      if (plain) { if (_maikBusy) return; try { qEl.value = plain; } catch (e) {} send(); return; }
       var icdId = el.getAttribute("data-maik-icd");
       if (icdId) { close(); setTimeout(function () { try { if (window.SMD_ICD && SMD_ICD.openCode) SMD_ICD.openCode(icdId); } catch (e) {} }, 180); return; }
       // Intent-aware refinement chips: route factors that a dedicated tool answers better than the LLM.
