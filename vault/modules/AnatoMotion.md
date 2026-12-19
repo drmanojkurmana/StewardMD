@@ -21,6 +21,9 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
 - **Status:** facts reviewed and signed off by Dr Manoj Kumar Kurmana 2026-12-19 (v3, 169 entries, 145 corrections; root values follow Chaurasia, alternates in Notes; buccinator and longissimus cervicis facts only, no 3D model yet; About shows numbered References).
 
 ## Gotchas
+- **Sign-in is the app's one sign-in (2026-12-19, [[One Sign-In]]).** The 3D load waits for the restored session,
+  renews a refused one once, and a real sign-out raises the app sheet (then reloads the 3D). Pack bytes come through
+  `CapacitorWebFetch`, never the CapacitorHttp bridge (it returns text and corrupts binary).
 - **The 3D pack is server only (owner 2026-12-18, 2B: "loads from server only on app so no one can steal it").** Not in
   git (`.gitignore` `anatomotion/*.bin.gz`), not in the OTA bundle (`build-www.sh` copies a local pack only when
   `SMD_REMOTE_MEDIA` is not 1). It lives on R2 at `prep-bank/app/anatomotion/` and the app reads it signed in through
@@ -34,7 +37,14 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
   padded, or every vertex after the first reads the wrong bytes (bug found 2026-12-18 in 15 girdle and hand muscles;
   the test now checks every muscle).
 - **Frame:** metres, +x = patient LEFT (the right arm is at negative x), +y up, +z anterior.
-- **No 3D nerves.** BodyParts3D has no arm nerve meshes; nerves show as the named nerve plus the root strip.
+- **Drawn nerves (stage 5).** BodyParts3D has no limb nerves, so each pack carries Z-Anatomy nerves (the app's own
+  atlas/3d za-* chunks, shifted onto BodyParts3D like the Z-Anatomy muscles, `ZA_OFFSET` or `ZA_REF`) as `nerves`:
+  `{key, label, match, parent}` + mesh + skin (skinned by distance over `NERVE_CHAIN`, like the arteries). Limb files
+  define `NERVES`. The app lights every nerve whose `match` (case-insensitive) hits the muscle's motor nerve text
+  (clauses saying sensory/sensation are dropped) plus its `parent` chain back to the plexus; the rest show faint.
+  19 upper, 12 lower, 4 trunk, 5 head nerves; 132 of 167 muscles light a nerve. No model: phrenic, ansa cervicalis,
+  dorsal rami, inferior gluteal, nerve to obturator internus, direct spinal branches: those keep name + roots and
+  the panel says no 3D model yet (`.am-nodraw`).
 - **Palmaris brevis** has no mesh in either source: card only, no tap questions.
 - **Shortening is checked origin-to-insertion in a straight line**, so wrap-around muscles (serratus round the chest)
   and group muscles (interossei) can read as not shortening; the test allows a few.

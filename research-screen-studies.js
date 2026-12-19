@@ -493,7 +493,7 @@
     h.push('    <button type="button" class="rmd-btn-close" data-rmd="cancel-study" aria-label="Cancel">&times;</button>');
     h.push('  </div>');
 
-    h.push('  <form id="rmdStudyForm" class="rmd-form">');
+    h.push('  <form id="rmdStudyForm" class="rmd-form" novalidate>');
     if (formError) {
       h.push((SMD.p2 && SMD.p2.errHtml) ? SMD.p2.errHtml(formError) : '<div class="rmd-banner rmd-banner-error" role="alert"><strong>' + esc(formError.message || "Something went wrong.") + '</strong></div>');
     }

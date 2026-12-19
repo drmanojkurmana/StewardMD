@@ -317,6 +317,49 @@ try {
   const rn = await J(`return JSON.stringify(window.__calls.map(function (c) { return [c[0], c[1] && c[1].id]; }));`);
   ok(rn.length === 1 && rn[0][0] === "set" && rn[0][1] === "bundle-9", "Restart now restarts into the stored update, with no second download: " + JSON.stringify(rn));
   ok(await ev(`return SMD_OTA.ready() === null;`), "the waiting record is cleared once applied");
+
+  /* ---- owner's Android, 2026-12-19: "Once I switch app or go back to app home page it stops downloading" ----
+   * The download runs on in the updater; the Software update page used to forget it (coming back showed "Check for
+   * updates" and a new card from 0%). Now: tap Download, leave the page, come back: the same download, same point. */
+  await ev(`(function(){ var a = document.getElementById("smdOtaAsk"); if (a) a.remove(); })(); localStorage.removeItem("smd_ota_ready"); window.__calls = []; return 1;`);
+  await ev(`var d = document.createElement("div"); d.id = "otpLeave"; document.body.appendChild(d); window.__puL = SMD_OTA.progressUI(d);
+    window.__instL = SMD_OTA.install({ version: 101, zipUrl: "https://stewardmd.in/api/ota/file/ghi", zipHash: "ghi", zipSize: 100 * 1048576 }, function (p, l, info) { if (info) window.__puL.update(p, l, info); }, function () { var e = document.getElementById("otpLeave"); return !!(e && e.isConnected); });
+    return 1;`);
+  await sleep(1500);
+  await ev(`document.getElementById("otpLeave").remove(); return 1;`);   // he goes back to Home
+  await ev(`window.__dlCbs.forEach(function (cb) { cb({ percent: 35 }); }); return 1;`);   // the download carries on meanwhile
+  ok(await J(`return JSON.stringify(SMD_OTA.downloading() && SMD_OTA.downloading().version);`) === "101", "after leaving the page the download is still running");
+  await ev(`SMD_openSettings(); return 1;`); await sleep(900);
+  await ev(`var r = document.querySelector('#sbrSettings [data-sv2-go="update"]'); if (r) r.click(); return 1;`); await sleep(1600);
+  const back = await J(`var pg = document.querySelector('[data-sv2-page="update"]'); var q = function (s) { var e = pg && pg.querySelector(s); return e ? e.textContent : ""; };
+    var chk = pg && pg.querySelector("#otaCheck"), prog = pg && pg.querySelector("#otaProg");
+    return JSON.stringify({ page: !!pg, card: !!(prog && !prog.hidden && prog.querySelector(".otp-bar")), mb: q(".otp-mb"), checkShown: !!(chk && chk.style.display !== "none"), downloads: window.__calls.filter(function (c) { return c[0] === "download"; }).length, note: q(".otp-note") });`);
+  ok(back.page && back.card, "coming back to Software update shows the download card straight away: " + JSON.stringify(back));
+  ok(/^50\.0 of 100\.0 MB$/.test(back.mb), "it is the same download at the same point, not a new card at 0%: " + back.mb);
+  ok(back.checkShown === false, "no 'Check for updates' while it downloads");
+  ok(back.downloads === 1, "still one download: " + back.downloads);
+  ok(/use the rest of the app/.test(back.note) && !/Keep the app open/.test(back.note), "the card says he can use the rest of the app: " + back.note);
+  if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 80 }); (await import("node:fs")).writeFileSync(shot + "/otp-rejoin-phone-light.jpg", Buffer.from(r.result.data, "base64")); }
+  await ev(`try { for (var k = 0; k < 4 && document.getElementById("sbrSettings") && window.SMD_SWIPE_BACK && SMD_SWIPE_BACK.goBack(); k++) {} } catch (e) {} var s = document.getElementById("sbrSettings"); if (s) s.remove(); return 1;`); await sleep(600);
+  // It lands while he is on Home: nothing restarts; the update waits for the restart question.
+  await ev(`window.__finishDownload(); return 1;`); await sleep(800);
+  const landed = await J(`return JSON.stringify({ sets: window.__calls.filter(function (c) { return c[0] === "set"; }).length, ready: SMD_OTA.ready() && SMD_OTA.ready().version });`);
+  ok(landed.sets === 0, "the download landed while he was elsewhere: no restart in the middle of work");
+  ok(landed.ready === 101, "the update waits for the restart question instead: " + JSON.stringify(landed));
+  // iPhone: leaving the app cuts the updater's request off; it starts again by itself on return, with no error card.
+  await ev(`localStorage.removeItem("smd_ota_ready"); window.__calls = []; window.__resL = null;
+    SMD_OTA.install({ version: 102, zipUrl: "https://stewardmd.in/api/ota/file/jkl", zipHash: "jkl", zipSize: 100 * 1048576 }, null, "ready").then(function (r) { window.__resL = r; });
+    return 1;`);
+  await sleep(400);
+  await call("Emulation.setFocusEmulationEnabled", { enabled: false });
+  await ev(`Object.defineProperty(document, "visibilityState", { configurable: true, get: function () { return window.__vis || "visible"; } }); window.__vis = "hidden"; document.dispatchEvent(new Event("visibilitychange")); window.__failDownload(); return 1;`);
+  await sleep(1200);
+  ok(await ev(`return window.__calls.filter(function (c) { return c[0] === "download"; }).length === 1 && window.__resL === null;`) === true, "while the app is in the background nothing retries and no error is shown");
+  await ev(`window.__vis = "visible"; document.dispatchEvent(new Event("visibilitychange")); return 1;`);
+  await sleep(1500);
+  ok(await ev(`return window.__calls.filter(function (c) { return c[0] === "download"; }).length === 2;`) === true, "back in the app, the download starts again by itself");
+  await ev(`window.__finishDownload(); return 1;`); await sleep(600);
+  ok(await ev(`return !!(window.__resL && window.__resL.ok);`) === true, "and finishes with no error");
 } catch (e) { console.log("❌ harness: " + (e && e.stack || e)); fails++; }
 finally { try { chrome.kill(); } catch {} try { serveProc && serveProc.kill(); } catch {} }
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASS");
