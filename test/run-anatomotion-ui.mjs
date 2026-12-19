@@ -95,11 +95,13 @@ async function shot(name) {
   }
 }
 
-const SIZES = [
+const ALL_SIZES = [
   { name: 'phone-393x852', width: 393, height: 852, mobile: true, full: true },
   { name: 'ipad-820x1180', width: 820, height: 1180, mobile: true },
   { name: 'ipad-1180x820', width: 1180, height: 820, mobile: true }
 ];
+// SIZE=phone-393x852 (comma list) runs only those sizes: CI runs one job per size side by side (four 3D packs per pass).
+const SIZES = process.env.SIZE ? ALL_SIZES.filter((z) => process.env.SIZE.split(',').includes(z.name)) : ALL_SIZES;
 
 async function boot(size) {
   await call('Emulation.setDeviceMetricsOverride', { width: size.width, height: size.height, deviceScaleFactor: 2, mobile: size.mobile, screenWidth: size.width, screenHeight: size.height });
