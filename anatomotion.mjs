@@ -185,8 +185,12 @@ let root = null, eng = null;                          // DOM root, 3D engine (ma
 let dataP = null;
 
 /* ---------------------------------------------------------------- data */
+/* Signed server files go through the WebView's own fetch on the phone, never the CapacitorHttp bridge: the bridge hands
+ * every body back as text, which corrupts binary data (remote-media.js does the same). The bank answers the app's
+ * origin with CORS headers (functions/_prep_bank_gate.js). Local bundle files keep the default fetch. */
+function webFetch() { return typeof G.CapacitorWebFetch === 'function' ? G.CapacitorWebFetch.bind(G) : G.fetch.bind(G); }
 function fetchBytes(url, onp, headers) {
-  return G.fetch(url, headers ? { method: 'GET', headers, cache: 'no-store' } : undefined).then(r => {
+  return (headers ? webFetch() : G.fetch.bind(G))(url, headers ? { method: 'GET', headers, cache: 'no-store', credentials: 'omit' } : undefined).then(r => {
     if (!r || !r.ok) { const e = new Error('http ' + (r && r.status)); e.status = r && r.status; throw e; }
     const total = +r.headers.get('content-length') || 0;
     if (!r.body || !r.body.getReader) return r.arrayBuffer();
@@ -230,7 +234,7 @@ function bankClient() {   // prep-bank-client.js loads with PrepNucleus; AnatoMo
   if (!d || !d.head) return Promise.resolve(null);
   clientP = new Promise(res => {
     const s = d.createElement('script');
-    s.src = '/prep-bank-client.js?v=img3'; s.async = true;
+    s.src = '/prep-bank-client.js?v=img3-sso1'; s.async = true;
     s.onload = () => res(G.PREP_BANK_CLIENT || null);
     s.onerror = () => { clientP = null; res(null); };
     d.head.appendChild(s);
@@ -248,11 +252,19 @@ function bankPackWith(C, name, onp) {
     if (!C || !C.signRequestHeaders) { const e = new Error('no bank client'); e.status = 401; throw e; }
     const hosts = (C.mediaHosts && C.mediaHosts()) || [];
     if (!hosts.length) hosts.push(String(G.SMD_API_BASE || '').replace(/\/$/, ''));
-    let i = 0;
+    let i = 0, renewed = false;
     const next = () => {
       const host = hosts[i++];
       return C.signRequestHeaders(p).then(h => fetchBytes(host + '/api/prep/bank/' + p, onp, h)).catch(e => {
-        if (C.mediaHostFailed) C.mediaHostFailed(host);
+        /* A refused session or token (expired while the phone slept, or minted before an account switch) is renewed
+         * once from the one sign-in (smd-sso.js) before the screen may say "sign in". */
+        if (e && e.status === 401 && !renewed && G.SMD_SSO && G.SMD_SSO.signedIn && G.SMD_SSO.signedIn()) {
+          renewed = true; i--;
+          if (C.clearSession) C.clearSession();
+          if (G.SMD_IDTOKEN_CLEAR) G.SMD_IDTOKEN_CLEAR();
+          return next();
+        }
+        if (C.mediaHostFailed && !(e && (e.status === 401 || e.status === 403 || e.status === 429))) C.mediaHostFailed(host);
         if (i >= hosts.length || e.status === 401 || e.status === 403 || e.status === 429) throw e;
         return next();
       });
@@ -1108,7 +1120,23 @@ function openViewer(id) {
       applyLook(eng); resize(eng); fitView(eng, true);
       setLoading(null, null, true); start();
     })
-    .catch(err => { if (eng.buildP === p) eng.buildP = null; if (eng.buildLimb === limb) { eng.buildLimb = eng.limb; setLoading(err && (err.status === 401 || err.status === 403) ? 'Sign in to load the 3D muscles. The facts are below.' : err && err.status === 429 ? 'Too many downloads just now. Please try again in a few minutes.' : 'Could not load the 3D ' + noun + '. Check your connection, then close and open again.'); } try { console.warn('[anatomotion]', err); } catch (e) {} throw err; });
+    .catch(err => {
+      if (eng.buildP === p) eng.buildP = null;
+      if (eng.buildLimb === limb) {
+        eng.buildLimb = eng.limb;
+        const refused = err && (err.status === 401 || err.status === 403), SSO = G.SMD_SSO;
+        /* One sign-in (owner 2026-12-19): this screen never asks for its own sign-in. Really signed out: the app's one
+         * sign-in sheet comes up, and the 3D loads by itself once the doctor is back. Still signed in: say so plainly. */
+        if (refused && SSO && SSO.signedIn && (!SSO.signedIn() || (SSO.state && SSO.state() !== 'restoring' && !SSO.uid()))) {
+          setLoading('Sign in to load the 3D muscles. The facts are below.');
+          SSO.signIn('module').then(() => { if (S.view === 'viewer' && S.sel === id) openViewer(id); });
+        } else {
+          setLoading(refused ? (SSO ? 'Could not confirm your sign-in with the server just now. Close and open again.' : 'Sign in to load the 3D muscles. The facts are below.') : err && err.status === 429 ? 'Too many downloads just now. Please try again in a few minutes.' : 'Could not load the 3D ' + noun + '. Check your connection, then close and open again.');
+        }
+      }
+      try { console.warn('[anatomotion]', err); } catch (e) {}
+      throw err;
+    });
   eng.buildP = p;
   p.catch(() => {});
 }

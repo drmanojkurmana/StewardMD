@@ -237,7 +237,7 @@
     if (clientP) return clientP;
     clientP = new Promise(function (res) {
       var s = D.createElement("script");
-      s.src = "/prep-bank-client.js?v=img3"; s.async = true;
+      s.src = "/prep-bank-client.js?v=img3-sso1"; s.async = true;
       s.onload = function () { res(G.PREP_BANK_CLIENT || null); };
       s.onerror = function () { clientP = null; res(null); };
       D.head.appendChild(s);
