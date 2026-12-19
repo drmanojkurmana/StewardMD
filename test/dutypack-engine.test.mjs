@@ -122,7 +122,7 @@ function makeHappyFixtures() {
   const gzSup = zlib.gzipSync(Buffer.from(JSON.stringify({ struct: {} })));
 
   const routes = new Map([
-    ["/dose-rules.json.gz?v=dr3", { body: gzDose, ct: "application/gzip" }],
+    ["/dose-rules.json.gz?v=dr4", { body: gzDose, ct: "application/gzip" }],
     ["/clinical-index.js?v=idx18", { body: "window.CLIN_IDX={};", ct: "application/javascript" }],
     ["/offline-clinical.json.gz?v=gold241", { body: gzClin, ct: "application/gzip" }],
     ["/clinical-supplement.json.gz?v=sup5", { body: gzSup, ct: "application/gzip" }],
@@ -284,7 +284,7 @@ test("strict readback: catches 0-byte put corruption, HTML script fallback, and 
     // Server returns HTML SPA fallback for calculators-how.js
     "/calculators-how.js": new Response("<!DOCTYPE html><html><body>404</body></html>", { status: 200, headers: { "Content-Type": "text/html" } }),
     // Corrupt gzip bytes for dose-rules
-    "/dose-rules.json.gz?v=dr3": new Response(new Uint8Array([0x1f, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), { status: 200 })
+    "/dose-rules.json.gz?v=dr4": new Response(new Uint8Array([0x1f, 0x8b, 0x08, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), { status: 200 })
   });
   const caches = makeMockCaches({
     // Simulate silent 0-byte truncation on CacheStorage put for antibiogram
@@ -300,7 +300,7 @@ test("strict readback: catches 0-byte put corruption, HTML script fallback, and 
 
   const failedUrls = snap.failureReport.items.map((x) => x.url);
   assert.ok(failedUrls.includes("/calculators-how.js"), "HTML fallback script flagged");
-  assert.ok(failedUrls.includes("/dose-rules.json.gz?v=dr3"), "corrupt gzip flagged");
+  assert.ok(failedUrls.includes("/dose-rules.json.gz?v=dr4"), "corrupt gzip flagged");
   assert.ok(failedUrls.includes("/kb/antibiogram/antibiogram-detail.json?v=cf3668260f3d"), "0-byte cache readback flagged");
 });
 

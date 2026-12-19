@@ -248,7 +248,7 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = ENGINE; return; }
 
   /* ================================ DATA ================================ */
-  var VER = "dr3", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
+  var VER = "dr4", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
   function gunzipText(gz) {
     // A server that sends the .gz with Content-Encoding: gzip has already inflated it.
     if (!(gz[0] === 0x1f && gz[1] === 0x8b)) return Promise.resolve(new TextDecoder().decode(gz));
@@ -531,6 +531,20 @@
       '<div class="dc-der">Neonatal band table from the baby record: ' + esc(N.summary() || "no baby entered") + '. <button class="dc-chg" data-neo-babyrec="' + esc(band.id) + '">Baby record</button></div></div>' };
   }
   function withNeo(p) { var o = {}; Object.keys(p).forEach(function (k) { o[k] = p[k]; }); o.neoStrict = true; return o; }
+  /* The drug list's own line for this drug (drugs.js), read live so the list and the calculator cannot disagree. Adults only. */
+  function wardEntry(x) {
+    var L = (G.MEDDRUGS && G.MEDDRUGS._list) || [];
+    for (var i = 0; i < L.length; i++) if (findDrug(L[i].generic) === x) return L[i];
+    return null;
+  }
+  function wardLine(x, res) {
+    var w = wardEntry(x), age = res.derived && res.derived.ageY; if (!w || (age != null && age < 18)) return "";
+    return '<div class="dc-row"><div class="dc-ctx">Usual adult dose</div><div class="dc-fixed">' + esc(w.dose) + '</div><div class="dc-src">' +
+      (w.label ? "From the US FDA drug label." : w.checked ? "Ward dose, checked against the US FDA label and guidelines." : "Usual practice dose, not from a US drug label.") + "</div>" +
+      (w.more ? '<div class="dc-src">' + esc(w.more) + "</div>" : "") +
+      (w.guide ? '<div class="dc-src"><b>Guideline use, not on the label:</b> ' + esc(w.guide) + "</div>" : "") + "</div>";
+  }
+  function footText(x) { return "Calculated from the StewardMD monograph" + (x.lb ? ", which cites the US FDA drug label" : "") + ". Decision support: verify before prescribing."; }
   function resultHtml() {
     var x = S.drug, strict = neoOn(), res = compute(x, strict ? withNeo(S.p) : S.p), h = '<section class="dc-card" aria-live="polite"><div class="dc-drug"><b>' + esc(x.n) + '</b><button class="dc-chg" data-dc="change">Change drug</button></div><div class="dc-cls">' + esc(x.c) + "</div>";
     if (res.errors) return h + res.errors.map(function (e) { return '<div class="dc-err">' + esc(e) + "</div>"; }).join("") + "</section>";
@@ -585,7 +599,7 @@
       if (H.text) h += "<details" + (H.noRule ? " open" : "") + "><summary>Monograph liver note</summary><div class=\"dc-src\">" + esc(H.text) + "</div></details>";
       h += "</div>";
     }
-    return h + other + '<div class="dc-foot">Calculated from the StewardMD monograph shown above. Decision support: verify before prescribing.</div></section>';
+    return h + wardLine(x, res) + other + '<div class="dc-foot">' + footText(x) + "</div></section>";
   }
 
   /* ---------------- Result-first layout (flag smd_dose_v3) ----------------
@@ -654,7 +668,7 @@
     h += '<h3 class="dc-sec">Check before prescribing</h3><div class="dc-alerts">' + alerts3(x, res, row).map(alertHtml).join("") + "</div>";
     if (res.other.length) h += "<details><summary>Other doses for this drug (" + res.other.length + ")</summary>" + res.other.map(function (o) { return '<div class="dc-row"><div class="dc-ctx">' + esc(o.ctx || "Dose") + (o.rt ? " · " + esc(o.rt) : "") + '</div><div class="dc-fixed">' + esc(o.d) + "</div>" + (o.t || o.note ? '<div class="dc-src">' + esc([o.t, o.note].filter(Boolean).join(" · ")) + "</div>" : "") + "</div>"; }).join("") + "</details>";
     S._copy = x.n + ": " + (A ? A.value : l0.value) + (row.row.rt ? ", " + row.row.rt : "") + (row.row.ctx ? " (" + row.row.ctx + ")" : "") + (A ? ". " + A.pct + "% of " + l0.value + " for " + A.why + " function" : "") + ". " + l0.working + ". StewardMD dose calculator: verify before prescribing.";
-    return h + '<div class="dc-foot">Calculated from the StewardMD monograph. Decision support: verify before prescribing.</div></section>';
+    return h + wardLine(x, res) + '<div class="dc-foot">' + footText(x) + "</div></section>";
   }
   // Keep the chosen indication chip in view (the strip scrolls sideways; long names run off screen).
   function showChip() { var c = root && root.querySelector(".dc-ind [aria-pressed=true]"); if (c) { var st = c.parentNode; st.scrollLeft = Math.max(0, c.offsetLeft - 16); } }

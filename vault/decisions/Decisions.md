@@ -13349,6 +13349,13 @@ points and enoxaparin bands), WHO MEC 6th edition 2025. One system per view: ACO
 NICE and ACOG CTG views kept apart; sFlt-1/PlGF read only for the assay its cut-offs belong to. Content stays
 `ai_drafted` until a named obstetrician signs off. Kill switch `smd_tokos_clinic_y`; recovery branch `recovery/pre-tokos-y`.
 
+## 2026-12-19 Drug list: the ward dose comes first, label detail under it
+
+The 81 doses came back checked (C1 to C81). A full label dose as the headline was rejected: labels are narrow, some are old
+(fixed-dose heparin) and some are unsafe as a first dose (morphine 0.1 to 0.2 mg/kg). Cancer drugs mostly keep the label dose.
+The drug list and calculator show the same lines, with the source in small print.
+Uses that are not on the label (adrenaline in arrest, levetiracetam in status) stay, marked "Guideline use, not on the label".
+
 ## 2026-12-18 AnatoMotion: real 3D muscle motion, upper limb first, data bundled in the app
 
 Owner approved the real 3D biceps preview ("This is what I need. Excellent") and asked for it in the app as both a

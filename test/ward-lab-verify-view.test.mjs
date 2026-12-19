@@ -26,7 +26,7 @@ test("verification queue: reasons shown, own entries cannot be verified, unread 
   const html = W._render({ ...W._st, view: "labboard", labBoard: { ...empty, toVerify: [
     { reportId: "dr1", patientId: "p1", panel: "Renal profile", releasedBy: "lab1", observations: [{ display: "Potassium", value: 7.4, unit: "mmol/L", autoVerified: false, deltaBreach: { state: "breach" }, critical: false, referenceRange: { text: "3.5-5.1" } }] },
     { reportId: "dr2", patientId: "p1", panel: "Sodium", releasedBy: "me", mine: true, observations: [{ display: "Sodium", value: 138, autoVerified: false }] },
-    { reportId: "dr2", patientId: "p1", panel: "LFT", releasedBy: "lab1", unreadObservations: 1, observations: [] },
+    { reportId: "dr3", patientId: "p1", panel: "LFT", releasedBy: "lab1", unreadObservations: 1, observations: [] },
   ] } });
   assert.match(html, /Awaiting verification/);
   assert.match(html, /changed more than expected since the last result/);
