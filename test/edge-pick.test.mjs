@@ -39,6 +39,11 @@ test("a question is MaiK's to answer, and a disease name is not a calculator", a
   assert.equal(await E.pick("45f t2dm on glimepiride and metformin", [C("drug", "metformin", "metformin")]), null);
   assert.ok(await E.pick("could you open ehra symptom score", [C("calculator", "ehra", "EHRA Symptom Score")]), "\"could you open\" is a request, not a question");
 });
+test("swapped letters still count as the name (\"scoer\", \"clasisfication\")", async () => {
+  on();
+  const r = await E.pick("oakland scoer", [C("calculator", "oakland", "Oakland Score"), C("tool", "icu", "ICU & Ward")]);
+  assert.equal(r && r.id, "oakland");
+});
 test("near ties come along as alternatives so the card can ask", async () => {
   on();
   const r = await E.pick("wells score dvt", [C("calculator", "wells_dvt", "Wells Score DVT"), C("calculator", "wells_pe", "Wells Score PE")]);

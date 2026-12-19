@@ -557,9 +557,22 @@
   }
   // With no navigation word, every word typed must be a (misspelt) word of the option's own name: "glasgow coma scle"
   // is the GCS, "mitral stenosis" is a disease for MaiK, not the valve-area calculator.
+  // Edit distance where a swapped pair ("scoer") costs 1, not 2: typing slips are mostly swaps.
+  function osa(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+      var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
   function named(req, title) {
     var tw = norm(String(title).replace(/\(.*$/, "")).split(" ").filter(function (x) { return x && !STOP[x] && !/^\d/.test(x); }), rw = content(req).filter(function (w) { return !/^\d/.test(w); });
-    function near(w, x) { w = w.replace(/[.-]/g, ""); var d = w.length >= 8 ? 2 : 1; return x === w || (w.length >= 4 && x.length >= 4 && (x.indexOf(w) === 0 || editDist(w, x, d) <= d)); }
+    function near(w, x) { w = w.replace(/[.-]/g, ""); var d = w.length >= 8 ? 2 : 1; return x === w || (w.length >= 4 && x.length >= 4 && (x.indexOf(w) === 0 || osa(w, x, d) <= d)); }
     var got = tw.filter(function (x) { return rw.some(function (w) { return near(w, x); }); }).length;
     // ...and most of the name is there: "bipolar disorder" is not "DSM-5 Criteria for Bipolar Disorder".
     return rw.length > 0 && got * 2 > tw.length && rw.every(function (w) { return GENERIC[w] || tw.some(function (x) { return near(w, x); }); });
@@ -582,7 +595,7 @@
       var s = cands.map(function (c, i) { return { c: c, s: v[i + 1] && v[i + 1].length === q.length ? dot(q, v[i + 1]) : -1 }; }).sort(function (a, b) { return b.s - a.s; });
       var top = s[0], m = top.s - (s[1] ? s[1].s : 0);
       // A question about a topic is MaiK's to answer; a request with no navigation word needs a close match.
-      if (questionFor(t, top.c.title) || top.s < (cue ? 0.65 : 0.7) || m < 0.02 || (!cue && !named(bare, top.c.title))) { stats.passed++; return null; }
+      if (questionFor(t, top.c.title) || top.s < (cue ? 0.65 : 0.7) || (m < 0.02 && !named(bare, top.c.title)) || (!cue && !named(bare, top.c.title))) { stats.passed++; return null; }
       stats.chosen++;
       var r = resultFor(top.c, t, "pick", Math.round(top.s * 1000) / 1000);
       // Near ties ride along, so the card can offer "or did you mean" instead of guessing.
