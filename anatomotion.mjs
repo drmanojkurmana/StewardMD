@@ -984,7 +984,10 @@ function renderPanel() {
   const rs = $('amRoots');
   if (rs) {
     rs.hidden = !S.nerve || !!S.test;
-    const drawn = !M || !(M.nerves || []).length || (M.nerves || []).some(e => new RegExp(e.match, 'i').test(motorText(f)));
+    // judge from the selected muscle's own pack (the panel can render before a switched limb's pack is in use);
+    // a pack not loaded yet says nothing either way, and the panel is drawn again once it is built
+    const PM = (PACKS[limbOf(f.id)] || {}).M, nv = PM ? PM.nerves || [] : [];
+    const drawn = !PM || !nv.length || nv.some(e => new RegExp(e.match, 'i').test(motorText(f)));
     if (S.nerve) rs.innerHTML = '<span class="am-rootn">' + esc(f.nerve.split(/[;(]/)[0].trim()) + '</span>' + rootsHtml(f) +
       (drawn ? '' : '<div class="am-rootnote am-nodraw">No 3D model of this nerve yet, so its roots are shown.</div>');
   }
@@ -1149,6 +1152,7 @@ function openViewer(id) {
       build(eng); eng.built = true; eng.limb = limb;
       applyPose(eng, poseAt(S.move, 0));
       applyLook(eng); resize(eng); fitView(eng, true);
+      if (S.nerve) renderPanel();                            // the nerve note now knows this pack's nerves
       setLoading(null, null, true); start();
     })
     .catch(err => { if (eng.buildP === p) eng.buildP = null; if (eng.buildLimb === limb) { eng.buildLimb = eng.limb; setLoading(err && (err.status === 401 || err.status === 403) ? 'Sign in to load the 3D muscles. The facts are below.' : err && err.status === 429 ? 'Too many downloads just now. Please try again in a few minutes.' : 'Could not load the 3D ' + noun + '. Check your connection, then close and open again.'); } try { console.warn('[anatomotion]', err); } catch (e) {} throw err; });
