@@ -15,6 +15,10 @@
  *   - scrolling back re-forms the disc from the drops and the bar opens again. A release mid-way springs to an end.
  * Owner, later the same day: "More things can move ... more liquidy, more transparent liquid". At rest the screen is
  * still exactly as it was; only the motion is richer.
+ * Owner, 2026-12-20, corrected the same night: KEEP the liquid melting, make it work better, only till the
+ * countdown (this top section), not into further scroll. So the ring disc melts as above and the melt ends when
+ * the countdown is covered; no content card below ever melts or is masked (the old cards melt washed the question
+ * text out and ghosted on further scroll), and every section below scrolls solid.
  *
  * prep.js renderHome() calls mounted(root) after every paint (idempotent). Off when liquid-header.js is missing or its
  * kill switch is set (localStorage smd_liquid_header = "0"): home then behaves exactly as before. */
@@ -55,29 +59,11 @@
     return g;
   }
 
-  // The content that melts as it reaches the bar (owner 2026-12-16: "every above should turn liquid as we swipe up"):
-  // Question of the day, then each block of Today's plan (its heading lines, the plan card, its foot line), then
-  // anything else on home. A block with its own background melts into liquid; a text line fades.
-  function meltItems(sc, hero) {
-    var out = [];
-    Array.prototype.forEach.call(sc.children, function (c) {
-      if (c === hero || c.__pnKeep || c.hidden) return;
-      if (c.id === "pnPlanList") Array.prototype.forEach.call(c.children, function (k) {
-        if (k.classList.contains("pl-plan")) Array.prototype.forEach.call(k.children, function (x) { out.push(x); });
-        else out.push(k);
-      });
-      else out.push(c);
-    });
-    return out;
-  }
-  var sheetHost = null;
-  function sheetGoo() {
-    if (!sheetHost) { sheetHost = G.document.createElement("span"); sheetHost.className = "lqh-sheet-goo"; sheetHost.setAttribute("aria-hidden", "true"); sheetHost.__pnKeep = true; }
-    return sheetHost;
-  }
   var smo = null, smoTarget = null, smoT = 0;
 
   function mounted(root) {
+    // Melting is scoped to the countdown hero only (owner 2026-12-20): attach with hero/disc and NO cards option,
+    // so nothing below the countdown melts, masks or ghosts on further scroll.
     if (!root || !on()) return;
     var sc = root.querySelector(":scope > .pn-body.pn-home"), barEl = root.querySelector(":scope > .pn-bar");
     var hero = sc && sc.querySelector(":scope > #pnPlanTop"), ring = hero && hero.querySelector(".pl-orb .pl-ring");
@@ -104,8 +90,7 @@
         morphs.push({ el: ic, origin: "50% 50%", at: MOVES.icon(turn) });
       });
       ctl = G.SMD_LIQUID.attach({ scroller: sc, bar: barEl, hero: hero, sheet: sheet, goo: goo, disc: { r: DISC, el: ring }, glass: true, film: true,
-        sheetMin: false, heroIn: fades, morphs: morphs,
-        cards: { host: sheetGoo(), items: function () { return meltItems(sc, hero); } } });
+        sheetMin: false, heroIn: fades, morphs: morphs });   // countdown only: disc melts, film beads on the rising edge; no cards option, so further scroll is solid
       if (!ctl) return;
       ctl.sc = sc; ctl.bar = barEl; ctl.hero = hero; ctl.ring = ring; ctl.sheet = sheet;
       // A screen still sliding in, fonts landing late, or Question of the day arriving move things: measure again.
@@ -116,7 +101,7 @@
       if (G.ResizeObserver) { ro = new ResizeObserver(function () { if (ctl && ctl.sc === sc && sc.isConnected) ctl.measure(); else if (ro) { ro.disconnect(); ro = null; } }); ro.observe(hero); ro.observe(sheet); var pl = sc.querySelector(":scope > #pnPlanList"); if (pl) ro.observe(pl); }
     }
     // Today's plan and Question of the day are redrawn after the first paint (lessons read, the question picked):
-    // measure the melting blocks again when the content changes.
+    // measure the countdown melt again when the content changes.
     if (sc !== smoTarget && G.MutationObserver) {
       if (smo) smo.disconnect();
       smoTarget = sc;

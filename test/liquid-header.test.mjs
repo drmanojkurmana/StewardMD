@@ -254,7 +254,7 @@ test("wiring: files load from index.html; home keeps its own markup and only get
   const cp = [...ac.matchAll(/\.style\.(\w+)\s*=/g)].map((x) => x[1]);
   assert.ok(cp.length > 0);
   for (const p of cp) assert.ok(p === "maskImage" || p === "webkitMaskImage", "per-frame style write on content: " + p);
-  assert.match(lq, /cards: \{ host: sheetGoo\(\), items:/, "home's content melts as it reaches the bar");
+  assert.ok(!/cards\s*:/.test(lq), "melting only till the countdown: no cards melt on further scroll (owner 2026-12-20)");
   assert.ok(!/—/.test(lq.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")), "no em-dash in prep-lqh.js strings");
   const css = read("liquid-header.css");
   assert.match(css, /\.lqh-rm \.lqh-goo \{ display: none; \}/);
@@ -267,4 +267,49 @@ test("wiring: files load from index.html; home keeps its own markup and only get
   assert.match(read("prep.css"), /\.pl-orb \.pl-ring \.rt \{ fill: color-mix\(in srgb, var\(--pn-card\) 55%, transparent\)/);
   assert.ok(!/#[0-9a-f]{3,8}\b|rgba?\(/i.test(css), "no colour of its own in liquid-header.css");
   assert.ok(!/font-|background:|border-radius|padding|margin/.test(css), "no restyling of the screen");
+  assert.ok(!css.includes("lqh-pinned::after"), "no liquid overlay on PrepNucleus");
+});
+
+test("PrepNucleus melting kept, scoped to the countdown only (owner 2026-12-20 correction)", () => {
+  const src = read("prep-lqh.js"), css = read("liquid-header.css"), prep = read("prep.css");
+  // Melting stays: mounted attaches the hero/disc melt, it is not switched off.
+  assert.match(src, /SMD_LIQUID\.attach\(\{ scroller: sc, bar: barEl, hero: hero, sheet: sheet, goo: goo, disc:/, "countdown hero melt attached");
+  assert.ok(!src.includes("OFF entirely"), "melting must not be removed");
+  assert.ok(!/function mounted\(root\) \{[^}]*return;\s*if \(!root/.test(src), "mounted is not a no-op");
+  // Scoped: no cards melt, so nothing below the countdown melts/masks/ghosts on further scroll.
+  assert.ok(!/cards\s*:/.test(src), "prep-lqh must not pass cards melt");
+  assert.ok(!src.includes("meltItems") && !src.includes("sheetGoo"), "card melt code deleted");
+  assert.ok(!css.includes(".pn-root > .lqh-sheet-goo"), "no liquid layer over PrepNucleus cards");
+  // Clean boundary: hero stays sticky under solid sections, hidden once covered (engine lqh-gone at u>=1).
+  assert.match(prep, /\.pn-home > #pnPlanTop\.lqh-hero \{ position: sticky; z-index: -1; \}/, "countdown hero sticky under content");
+  assert.match(prep, /grid-template-rows: repeat\(2, 96px\)/, "Practise exactly two rows");
+  // Colour theme stays the old one (owner 2026-12-20: "Why did you change color theme keep it old"): the home
+  // body paints no background, so the tide field behind the transparent root shows exactly as before, and the
+  // question card keeps its old colours (no white check/cross discs).
+  assert.ok(!/\.pn-body\.pn-home \{ background:/.test(prep), "home body must not paint over the tide field");
+  assert.match(prep, /\.pn-root\.pn-tided \{ background: transparent; \}/, "old transparent root over the tide field");
+  assert.match(prep, /\.pn-qd-b\.right \.pn-l \{ background: var\(--pn-ok\); color: var\(--pn-card\); \}/, "old right-disc colour");
+  assert.match(prep, /\.pn-qd-b\.wrong \.pn-l \{ background: var\(--pn-bad\); color: var\(--pn-card\); \}/, "old wrong-disc colour");
+});
+
+test("colour diff zero: black theme untouched, dont touch colors (owner 2026-12-20)", () => {
+  const prep = read("prep.css"), coach = read("prep-coach.css"), css = read("liquid-header.css");
+  // The black dark theme lives in prep-coach.css (owner 2026-10-14: black shades, not navy).
+  // Every value must stay exactly as it was: pure black page, dark grey tiles, gold accents.
+  assert.match(coach, /body\.dark \.pn-root \{\s*\n\s*--pn-c-midnight: #050505; --pn-c-navy: #121212; --pn-c-navy-2: #1a1a1a; --pn-c-navy-3: #242424; --pn-c-navy-4: #2e2e2e;/, "old black tokens");
+  assert.match(coach, /--pn-line: #242424; --pn-edge: #262626;/, "old black edges");
+  assert.match(coach, /--pn-text: #f2f2f2; --pn-mut: #a8a8a8; --pn-mut2: #8c8c8c;/, "old black text");
+  // Changed home rules carry only the old colour tokens, no new hex/rgba/gradient anywhere in them.
+  for (const sel of [".pn-home > .pn-group.pn-grid4", ".pn-home > .pn-grid4 > .pn-row", ".pn-qotd", ".pn-qd-b"]) {
+    const i = prep.indexOf(sel + " {");
+    assert.ok(i >= 0, sel + " rule present");
+    const rule = prep.slice(i, prep.indexOf("}", i));
+    assert.ok(!/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|gradient/i.test(rule), sel + " introduces no colour: " + rule);
+  }
+  assert.match(prep, /\.pn-home > \.pn-grid4 > \.pn-row \{[^}]*border: 1px solid var\(--pn-edge\);[^}]*background: var\(--pn-card\);/, "tiles old dark token");
+  assert.match(prep, /\.pn-qotd \{[^}]*background: var\(--pn-card\);/, "question card old token");
+  assert.match(prep, /\.pn-qd-b \{[^}]*background: var\(--pn-s1\);/, "options old token");
+  // No background painted over the black tide field; liquid layer has no colour of its own.
+  assert.ok(!/\.pn-body\.pn-home \{ background:/.test(prep), "no sheet over black field");
+  assert.ok(!/#[0-9a-f]{3,8}\b|rgba?\(/i.test(css), "liquid-header.css no colour of its own");
 });

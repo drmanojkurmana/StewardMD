@@ -166,12 +166,23 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
 /* Compact home (owner 2026-11-17: "overwhelming, more options, more scrolling"). The same rows and actions, laid out
    tighter: Practise as icon tiles, Play as a sideways strip whose next card peeks in, Subjects cut to 6 with Show all,
    and PrepReels as one card beside Solve next. */
-.pn-root .pn-home > .pn-group.pn-grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); gap: 8px; border: 0; border-radius: 0; background: none; overflow: visible; box-shadow: none; }
-.pn-root .pn-home > .pn-grid4 > .pn-row { flex-direction: column; justify-content: flex-start; gap: 7px; min-height: 88px; padding: 12px 4px 10px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); text-align: center; }
+/* Below the countdown everything scrolls solid (owner 2026-12-20: melting only till the countdown, not further
+   scroll; colour theme stays the old one, 2026-12-20: no background is painted here, so the tide field behind
+   the transparent root shows exactly as before): sections under the hero sit above it, and the engine hides the
+   hero once covered (lqh-gone), so it can never ghost through on further scroll. The hero stays sticky and melts. */
+.pn-root .pn-home > * { position: relative; z-index: 1; }
+.pn-root .pn-home > #pnPlanTop.lqh-hero { position: sticky; z-index: -1; }
+/* Exactly two rows (owner 2026-12-20: "I need only two rows, I don't want this type of UI mistakes"): the Practise
+   tiles flow down two equal rows and sideways with snap, four full tiles across, the rest one swipe away. Every tile
+   is the same size; labels wrap to two lines and never clip. */
+.pn-root .pn-home > .pn-group.pn-grid4 { display: grid; grid-template-rows: repeat(2, 96px); grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 4); gap: 8px; border: 0; border-radius: 0; background: none; overflow-x: auto; overflow-y: hidden; box-shadow: none; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 2px; margin: -2px; }
+.pn-root .pn-home > .pn-group.pn-grid4::-webkit-scrollbar { display: none; }
+.pn-root .pn-home > .pn-grid4 > .pn-row { flex-direction: column; justify-content: flex-start; align-items: center; gap: 7px; height: 96px; min-height: 96px; padding: 12px 4px 8px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); text-align: center; scroll-snap-align: start; overflow: hidden; }
 .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row::before, .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row > svg:last-child, .pn-root .pn-home > .pn-grid4 .pn-rb small { display: none; }
 .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row { border-color: var(--pn-card-edge); box-shadow: var(--pn-elev); }
 .pn-root .pn-home > .pn-grid4 .pn-rb { flex: 0 0 auto; align-items: center; }
-.pn-root .pn-home > .pn-grid4 .pn-rb b { font-size: 12.5px; font-weight: 600; letter-spacing: 0; line-height: 1.25; }
+.pn-root .pn-home > .pn-grid4 .pn-rb { min-width: 0; width: 100%; }
+.pn-root .pn-home > .pn-grid4 .pn-rb b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: anywhere; font-size: 12px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
 .pn-root .pn-home > .pn-group.pn-strip { flex-direction: row; gap: 8px; overflow-x: auto; overflow-y: hidden; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 2px 0 8px; margin-bottom: -8px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .pn-root .pn-home > .pn-strip::-webkit-scrollbar { display: none; }
 .pn-root .pn-home > .pn-strip > .pn-row { flex: 0 0 148px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; min-height: 124px; padding: 12px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); scroll-snap-align: start; }
@@ -1616,7 +1627,7 @@ body.dark .pn-root .pl-orb .pl-hl small, body.dark .pn-root .pl-orb .pl-hl svg {
 @media (min-width: 700px) { .pn-root .pl-orb .pl-ring { width: 150px; height: 150px; } .pn-root .pl-orb .pl-num { font-size: 50px; } }
 
 /* ---- Question of the day ---- */
-.pn-root .pn-qotd { padding: 16px 16px 14px; border-radius: var(--pn-r-lg); background: var(--pn-card); box-shadow: var(--pn-elev), inset 0 0 0 1px var(--pn-card-edge); }
+.pn-root .pn-qotd { padding: 18px 18px 16px; border-radius: var(--pn-r-lg); background: var(--pn-card); box-shadow: var(--pn-elev), inset 0 0 0 1px var(--pn-card-edge); }
 .pn-root .pn-qotd[hidden] { display: none; }
 .pn-root .pn-qotd.pn-qotd-wait { min-height: 300px; }
 /* ---- Never an empty box while loading (owner 2026-12-13): "take time to load but don't show empty screens; keep showing
@@ -1637,9 +1648,9 @@ body.dark .pn-root .pn-qotd.pn-qotd-wait::before, body.dark .pn-root .pn-load::b
 body.dark .pn-root .pn-qd-h { color: var(--pn-c-amber); }
 .pn-root .pn-qd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pn-c-amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pn-c-amber) 28%, transparent); }
 .pn-root .pn-qd-s { margin-left: auto; font-weight: 500; color: var(--pn-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
-.pn-root .pn-qd-q { margin: 10px 0 12px; font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -.016em; text-wrap: pretty; }
+.pn-root .pn-qd-q { margin: 12px 0 14px; font-size: 17.5px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; text-wrap: pretty; }
 .pn-root .pn-qd-o { display: grid; gap: 8px; }
-.pn-root .pn-qd-b { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--pn-s1); text-align: left; font-size: 15.5px; line-height: 1.35;
+.pn-root .pn-qd-b { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; border-radius: 14px; background: var(--pn-s1); text-align: left; font-size: 15.5px; line-height: 1.35;
   transition: transform var(--pn-d-snap) var(--pn-spring-snap), background-color var(--pn-d-press) ease, box-shadow var(--pn-d-quick) ease; }
 .pn-root .pn-qd-b .pn-l { width: 28px; height: 28px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--pn-card); color: var(--pn-mut); font-size: 13.5px; font-weight: 650; }
 .pn-root .pn-qd-b:active { transform: scale(.98); transition-duration: 90ms; transition-timing-function: ease-out; }
