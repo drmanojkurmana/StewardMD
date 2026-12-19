@@ -7,7 +7,7 @@
  * Checks, phone and iPad, light and dark:
  *   - the Home tile and the RadioAnatome card both open AnatoMotion; back steps out the way it came;
  *   - the module home lists all 50 upper limb muscles, every text readable (4.5:1, 3:1 large), nothing wider than the screen;
- *   - the 3D arm loads (80 bones, 49 muscles), really draws on the canvas, and the movement plays;
+ *   - the 3D arm loads (80 bones, 50 muscles), really draws on the canvas, and the movement plays;
  *   - Learn, Card and Test me render readable text; a Test me answer is marked;
  *   - supinator shows C6 as the main root with C5 and sometimes C7 (owner's answer);
  *   - no credit line printed unless the i button is tapped; no "Gemini"; no em-dash in the module's own text.
@@ -253,7 +253,7 @@ try {
       ok(built, `${tag}: the 3D arm loads`);
       if (!built) { console.log('loading text:', await ev(`document.getElementById('amLt') && document.getElementById('amLt').textContent`)); continue; }
       const parts = await ev(`({ b: ${T}.engine.bones.length, m: Object.keys(${T}.engine.muscles).length })`);
-      ok(parts.b === 80 && parts.m === 49, `${tag}: 80 bones and 49 muscles built (${JSON.stringify(parts)})`);
+      ok(parts.b === 80 && parts.m === 50, `${tag}: 80 bones and 50 muscles built (${JSON.stringify(parts)})`);
       await sleep(1300);
       const drawn = await ev(DRAWN);
       ok(drawn && drawn.lit > 0.02 && drawn.red > 0.002, `${tag}: the 3D view really draws bone and muscle (${JSON.stringify(drawn)})`);
