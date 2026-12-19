@@ -287,3 +287,24 @@ Owner on the first look (blue download tile, Apple alert): "This looks vibe code
 All still take their turn through `SMD_PROMPT`. `localStorage smd_ota_ask_style` forces one look (tests and pictures only).
 `readyClear()` also clears the Later time and count. Pictures: `test/run-ota-progress-ui.mjs` writes
 `otp-sit-<home-first|home-after-later|in-screen>-<size>-<mode>.jpg`.
+
+## Leaving the page or the app while it downloads (2026-12-19)
+Owner's Android: "Once I switch app or go back to app home page it stops downloading". The download never depended on
+the page (it runs in @capgo/capacitor-updater), but each Software update card kept its own meter: leaving the page threw
+it away and coming back showed "Check for updates", then a new card from 0%, which looks like a stopped download.
+- The meter, phase and the plugin's `download` events now live on the job (`ensureMeter`, `jobEvent`, `job.views` in
+  native-ota.js). `SMD_OTA.downloading()` returns the running download; the Software update page reattaches its card to
+  it on open. The speed probe runs only while a card is on screen.
+- A tapped download that lands after the card left the screen is kept (`smd_ota_ready`) and asked about (askRestart),
+  not applied with set(): `install(pending, cb, fn)` takes a function as `immediate`, read when the download lands.
+- iPhone: the plugin's request is a plain one (ephemeral URLSession data task, no background session), so iOS kills it a
+  few seconds after the app leaves the screen. tryDownload now treats a failure that happened while the app was away as
+  "wait until back on screen, then download again" (up to 20 times), not as a network error. It restarts from zero:
+  the plugin names each try's partial file with a new random bundle id, so a later download() cannot resume it.
+- Android: the plugin downloads in a WorkManager job (DownloadService), which keeps running in the background and
+  resumes its own partial file with a Range request if the system stops it. Progress events come every 10%.
+- Needs a native (store) build, not an OTA: true background download on iPhone (a background URLSession, or resuming
+  across tries) and an Android foreground download with a notification (survives battery saver). Both mean patching the
+  plugin's native code.
+- Checks: test/native-ota-progress.test.mjs ("leaving the page", "switching apps") and test/run-ota-progress-ui.mjs
+  (reopened page shows the same download at the same point; landing while elsewhere asks; iPhone background retry).

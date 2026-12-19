@@ -116,3 +116,16 @@ Owner removed "Tap to explore". The whole banner is the tap target (aria-label s
   the default face now uses the Pro banner's own gradient (`--hrf-b1..b3`, so it follows the theme), no mint ring, no
   drifting light pools, and the WebGL aurora runs only for an Indian headline (`today-history.js setShowing`). The
   eyebrow (date and label) is champagne `#f3d9a8`. India faces are unchanged. Test: `run-today-history-ui.mjs`.
+
+## Always ends flat, no shine (owner's iPhone, 2026-12-19)
+"Remove shine to this medical history banner and also this gets stucked like this sometimes": the Pro banner sat
+squashed and tilted half way through a turn. A turn could be left half done when the app went to the background
+mid-turn (iOS pauses timers and animation frames, so the step that clears the tilt never ran), when Home redrew the
+banner during a swipe (the old drag kept `busy` set), or when the touch was taken away with no pointerup.
+- `settle(b)` strips `th-flipout`/`th-flipin`/`th-fade` and the inline tilt; every flip and drag ends in it.
+- `abandonTurn()` on `visibilitychange` hidden and `pagehide`; `settle` again on return; `lostpointercapture` ends a
+  swipe as a cancel; `dragEnd` has a timer fallback for when animation frames stop.
+- `guard()` in the one-second interval: flattens a banner left tilted or with a fold class while idle, and drops a
+  turn that stayed busy over 2.5 s (3 s after release) or whose banner Home replaced.
+- The light sweep (`.th-face::after`, `thSheen`) is removed. The drifting glow and the WebGL aurora stay.
+- Check: section 6 of `test/run-solid-sheets-ui.mjs` (workflow `solid-sheets-ui.yml`).

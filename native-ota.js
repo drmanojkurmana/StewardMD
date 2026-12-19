@@ -310,10 +310,61 @@
    * and each could run into the updater's own per-try time limit (responseTimeout 900 s in capacitor.config.json) and
    * start again from zero. Now a second request for the version already downloading joins the running download: it
    * gets its own card and meter, and applies the bundle when that one download lands. */
+  // When the app was last sent to the background, and a promise for its return to the screen (tryDownload uses both).
+  var _hiddenAt = 0;
+  function appHidden() { try { return document.visibilityState === "hidden"; } catch (e) { return false; } }
+  function wentAwaySince(t) { return appHidden() || (_hiddenAt && _hiddenAt >= t); }
+  function whenOnScreen() {
+    return new Promise(function (resolve) {
+      if (!appHidden()) { setTimeout(resolve, 600); return; }
+      var done = false, fin = function () { if (done || appHidden()) return; done = true; try { document.removeEventListener("visibilitychange", fin); } catch (e) {} setTimeout(resolve, 600); };
+      try { document.addEventListener("visibilitychange", fin); } catch (e) {}
+      try { var A = appPlugin(); if (A && A.addListener) A.addListener("appStateChange", function (st) { if (st && st.isActive) fin(); }); } catch (e) {}
+    });
+  }
+  try { document.addEventListener("visibilitychange", function () { if (appHidden()) _hiddenAt = Date.now(); }); } catch (e) {}
   var _job = null;
+  // The job's own meter (see "THE METER BELONGS TO THE DOWNLOAD" in install): one per mode and try, kept while cards come and go.
+  function ensureMeter(job) {
+    var x = job.ui;
+    if (x && x.mode === job.mode && x.attempt === job.attempt) return x;
+    if (x && x.stopProbe) { try { x.stopProbe(); } catch (e) {} }
+    x = job.ui = { mode: job.mode, attempt: job.attempt, phase: "download", t0: Date.now(), meter: null, stopProbe: null };
+    if (job.mode === "delta" && job.plan) { x.meter = makeMeter(job.plan.bytes, true); x.meter.real(0.0001); }   // exact from the first frame
+    else x.meter = makeMeter(job.pending.zipSize || 0, false);
+    return x;
+  }
+  function probeOn(job) {
+    var x = job.ui;
+    if (x && !x.stopProbe && x.mode !== "delta" && x.phase === "download" && job.pending.zipSize && job.views.length) x.stopProbe = startProbe(job.pending.zipUrl, job.pending.zipSize, x.meter);
+  }
+  function probeOffIfAlone(job) {
+    var x = job.ui;
+    if (x && x.stopProbe && (!job.views.length || x.phase !== "download")) { try { x.stopProbe(); } catch (e) {} x.stopProbe = null; }
+  }
+  // The plugin's progress events, read once for the job (not once per card).
+  function jobEvent(job, ev) {
+    var x = job.ui; if (!x || !x.meter) return;
+    var pct = Math.round((ev && ev.percent) || 0), ios = isIOS();
+    if (x.mode === "delta") {
+      // iOS: 10..70 over ALL manifest files (reused ones count). Android: percent of files, 10..70 clamp, so 70 can
+      // arrive early and means nothing; there only the download() promise ends the phase.
+      var done = ios ? (pct - 10) / 60 : pct / 100;
+      if (pct > 0) x.meter.files(Math.max(0, Math.min(1, done)));
+      if (job.plan && pct > 0 && pct < 70 && job.plan.missingN > 0) x.meter.real(Math.max(0, done * job.plan.files - job.plan.reused) / job.plan.missingN);
+      if (ios && pct >= 70 && x.phase === "download") x.phase = "install";
+    } else {
+      if (pct > 0 && pct < 70) x.meter.real(pct / 70);   // Android zip: real percentages; iOS zip: none until 70
+      if (pct >= 70 && x.phase === "download") { x.phase = "install"; probeOffIfAlone(job); }   // the file is down; unzip + verify
+    }
+    job.views.slice().forEach(function (v) { try { v(pct); } catch (e) {} });
+  }
   function startJob(p, pending) {
-    var job = { version: String(pending.version), pending: pending, mode: "zip", plan: null, attempt: 1, watchers: [] };
-    function tell() { job.watchers.slice().forEach(function (w) { try { w(); } catch (e) {} }); }
+    var job = { version: String(pending.version), pending: pending, mode: "zip", plan: null, attempt: 1, views: [], ui: null, awayRetries: 0 };
+    // A new mode or a new try: a fresh meter (a second try starts over from zero), shown on every open card.
+    function tell() { if (job.ui) { ensureMeter(job); probeOn(job); } job.views.slice().forEach(function (v) { try { v(0); } catch (e) {} }); }
+    var offDl = null;
+    try { if (p.addListener) Promise.resolve(p.addListener("download", function (ev) { jobEvent(job, ev); })).then(function (h) { if (_job === job) offDl = h; else { try { h.remove(); } catch (e) {} } }); } catch (e) {}
     // One automatic retry on a transport-class download failure. The plugin verifies the
     // sha256 NATIVELY after fetching, so a connection that drops mid-file surfaces as
     // "Checksum failed", not as a network error — retrying network-only would miss the most
@@ -324,8 +375,17 @@
     function tryDownload(retriesLeft) {
       var args = { url: pending.zipUrl, version: String(pending.version) };
       if (job.mode === "delta") args.manifest = job.plan.manifest; else args.checksum = pending.zipHash || undefined;
+      var startedAt = Date.now();
       return p.download(args).then(null, function (e) {
         var code = otaCode(e, "download-failed");
+        /* LEFT THE APP (owner, 2026-12-19). On iPhone the updater's request is an ordinary one: iOS pauses the app a few
+         * seconds after it goes to the background and the request dies with a network error. That is not a bad
+         * connection, so it must not use up the retry or show an error: wait until the app is back on screen, then
+         * download again. (On Android the download keeps running in the background; it only fails here for real.) */
+        if (code !== "storage" && code !== "missing" && job.awayRetries < 20 && wentAwaySince(startedAt)) {
+          job.awayRetries++;
+          return whenOnScreen().then(function () { job.attempt++; tell(); return tryDownload(retriesLeft); });
+        }
         if (retriesLeft > 0 && (code === "network" || code === "checksum")) {
           // The fast host (stewardmd.pages.dev) may be blocked on some hospital networks: retry on the app's own API host.
           if (API_BASE) pending.zipUrl = String(pending.zipUrl).replace(/^https:\/\/[^/]+\.pages\.dev(?=\/api\/ota\/)/, API_BASE);
@@ -357,7 +417,11 @@
         return tryDownload(1);
       });
     });
-    var clear = function () { if (_job === job) _job = null; };
+    var clear = function () {
+      if (_job === job) _job = null;
+      try { if (job.ui && job.ui.stopProbe) job.ui.stopProbe(); } catch (e) {}
+      try { if (offDl && offDl.remove) offDl.remove(); } catch (e) {} offDl = null;
+    };
     job.promise.then(clear, clear);
     return job;
   }
@@ -374,79 +438,58 @@
     if (rd && String(rd.version) === String(pending.version)) {
       return storedBundle(rd.id).then(function (b) {
         if (!b) { readyClear(); return install(pending, onProgress, immediate); }
-        if (immediate === "ready") return { ok: true, ready: true, bundle: b };
+        var imm0 = immediate; if (typeof imm0 === "function") { try { imm0 = imm0() === true ? true : "ready"; } catch (e) { imm0 = "ready"; } }
+        if (imm0 === "ready") return { ok: true, ready: true, bundle: b };
         if (onProgress) { try { onProgress(100, "Restarting to finish\u2026", null); } catch (e) {} }
         return applyNow(rd);
       });
     }
     var job = _job && _job.version === String(pending.version) ? _job : (_job = startJob(p, pending));
-    var offDl = null, tick = null;
+    var tick = null;
     /* WHAT THE BAR CAN KNOW (owner, 2026-09-27: "progress didn't show 0 to 100 but restarted and
      * updated"). Read from @capgo/capacitor-updater 8.5x: for a single-zip bundle iOS emits 0% when the
      * request opens, then NOTHING while the bytes transfer, then 70% once the whole file has landed.
-     * (Android does report real zip percentages.) The delta path (planDelta) emits one event per finished
-     * file, mapped to 10..70 on iOS, so it gets a real bar. The zip path keeps the speed-probe estimate. */
-    var phase = "download", t0 = Date.now(), meter = null, stopProbe = null, mode = null, attempt = job.attempt;
+     * (Android does report real zip percentages, in steps of 10.) The delta path (planDelta) emits one event per
+     * finished file, mapped to 10..70 on iOS, so it gets a real bar. The zip path keeps the speed-probe estimate.
+     *
+     * THE METER BELONGS TO THE DOWNLOAD, NOT TO THE PAGE (owner's Android, 2026-12-19: "Once I switch app or go back to
+     * app home page it stops downloading"). The download itself runs natively and never depended on the Software update
+     * page, but each page kept its own meter: leaving the page threw it away, and coming back showed "Check for
+     * updates" and then a fresh card at 0%, which looks exactly like a download that stopped and started over. The
+     * meter, its phase and the plugin's progress events now live on the job, so a card opened later picks up the same
+     * download at the same point. The speed probe only runs while some card is on screen (it is extra traffic). */
     var ios = isIOS();
+    function u() { return job.ui; }
     function mbOf(n) { return n ? (Math.round(n / 104857.6) / 10) + " MB" : ""; }
     function say(pct) {
-      if (!onProgress) return;
-      var secs = Math.round((Date.now() - t0) / 1000), mb = mbOf(mode === "delta" ? job.plan.bytes : job.pending.zipSize);
-      var label = phase === "download" ? "Downloading update" + (mb ? " (" + mb + ")" : "") + "\u2026 " + secs + "s"
-        : phase === "install" ? "Installing\u2026"
+      var x = u();
+      if (!onProgress || !x) return;
+      var secs = Math.round((Date.now() - x.t0) / 1000), mb = mbOf(x.mode === "delta" ? job.plan.bytes : job.pending.zipSize);
+      var label = x.phase === "download" ? "Downloading update" + (mb ? " (" + mb + ")" : "") + "\u2026 " + secs + "s"
+        : x.phase === "install" ? "Installing\u2026"
         : "Restarting to finish\u2026";
       var info = null;
-      if (meter) {
-        info = meter.read(Date.now(), phase); info.attempt = job.attempt;
-        if (mode === "delta") { info.full = job.pending.zipSize || 0; info.files = job.plan.missingN; info.reused = job.plan.reused; info.allFiles = job.plan.files; }
+      if (x.meter) {
+        info = x.meter.read(Date.now(), x.phase); info.attempt = job.attempt;
+        if (x.mode === "delta") { info.full = job.pending.zipSize || 0; info.files = job.plan.missingN; info.reused = job.plan.reused; info.allFiles = job.plan.files; }
       }
       try { onProgress(pct, label, info); } catch (e) {}
     }
-    // (Re)build this caller's meter for the job's current mode: at the start, after the delta-to-zip fallback, and when
-    // a second try starts over from zero.
-    function setMeter() {
-      try { if (stopProbe) stopProbe(); } catch (e) {} stopProbe = null;
-      mode = job.mode; attempt = job.attempt; phase = "download"; t0 = Date.now();
-      if (!onProgress) { meter = null; return; }
-      if (mode === "delta") {
-        meter = makeMeter(job.plan.bytes, true);
-        meter.real(0.0001);   // exact mode from the first frame: a real 0%, not the estimate's "measuring"
-      } else {
-        meter = makeMeter(job.pending.zipSize || 0, false);
-        if (job.pending.zipSize) stopProbe = startProbe(job.pending.zipUrl, job.pending.zipSize, meter);
-      }
-    }
-    function watch() { if (job.mode !== mode || job.attempt !== attempt) { setMeter(); say(0); } }
+    function view(pct) { say(pct || 0); }
+    if (onProgress) job.views.push(view);
+    if (onProgress && job.ui) { probeOn(job); say(0); }   // joining a running download: the card shows where it already is
+    else if (onProgress) say(0);                         // a card straight away; it stays "measuring" until the plan is known
     function cleanup() {
-      try { if (stopProbe) stopProbe(); } catch (e) {} stopProbe = null; try { if (tick) clearInterval(tick); } catch (e) {} try { if (offDl && offDl.remove) offDl.remove(); } catch (e) {}
-      var i = job.watchers.indexOf(watch); if (i >= 0) job.watchers.splice(i, 1);
+      try { if (tick) clearInterval(tick); } catch (e) {} tick = null;
+      var i = job.views.indexOf(view); if (i >= 0) job.views.splice(i, 1);
+      probeOffIfAlone(job);
     }
-    function onEvent(ev) {
-      if (!mode) return;
-      var pct = Math.round((ev && ev.percent) || 0);
-      if (mode === "delta") {
-        // iOS: 10..70 over ALL manifest files (reused ones count). Android: percent of files, 10..70 clamp, so 70 can
-        // arrive early and means nothing; there only the download() promise ends the phase.
-        var done = ios ? (pct - 10) / 60 : pct / 100;
-        if (meter && pct > 0) meter.files(Math.max(0, Math.min(1, done)));
-        if (meter && job.plan && pct > 0 && pct < 70 && job.plan.missingN > 0) meter.real(Math.max(0, done * job.plan.files - job.plan.reused) / job.plan.missingN);
-        if (ios && pct >= 70 && phase === "download") phase = "install";
-      } else {
-        if (meter && pct > 0 && pct < 70) meter.real(pct / 70);   // Android zip: real percentages; iOS zip: none until 70
-        if (pct >= 70 && phase === "download") { phase = "install"; try { if (stopProbe) { stopProbe(); stopProbe = null; } } catch (e) {} }   // the file is down; unzip + verify
-      }
-      say(pct);
-    }
-    try {
-      if (onProgress && p.addListener) p.addListener("download", onEvent).then(function (h) { offDl = h; });
-    } catch (e) {}
-    if (onProgress) { job.watchers.push(watch); say(0); }   // a card straight away; it stays "measuring" until the plan is known
     return job.ready.then(function () {
-      setMeter();
-      if (onProgress) { say(0); tick = setInterval(function () { if (phase === "download") say(0); }, 1000); }
+      ensureMeter(job);
+      if (onProgress) { probeOn(job); say(0); tick = setInterval(function () { if (job.ui && job.ui.phase === "download") say(0); }, 1000); }
       return job.promise;
     }).then(function (bundle) {
-        phase = "restart"; say(100);
+        if (job.ui) job.ui.phase = "restart"; say(100);
         cleanup();
         // Content-key rotation (Security 4): while still online, fetch + persist any key id the
         // new bundle needs BEFORE set()/next() reloads into ciphertext the device cannot open.
@@ -457,11 +500,18 @@
           }
         } catch (e) { keyReady = Promise.resolve(false); }
         return keyReady.then(function () {
+          /* immediate may be a function, asked only now that the download has landed: the Software update page passes one
+           * that is true while its card is still on screen. A doctor who tapped "Download and install" and then went back
+           * to work is not restarted mid-task: the bundle is kept and the usual question asks before restarting. */
+          var imm = immediate;
+          if (typeof imm === "function") { try { imm = imm(); } catch (e) { imm = "ready"; } if (imm !== true) imm = "ask"; }
           // Download only: keep the bundle and ask before restarting into it (maybeAutoApply -> askRestart).
-          if (immediate === "ready") {
+          if (imm === "ready" || imm === "ask") {
             readySet({ id: bundle.id, version: Number(pending.version), at: Date.now() });
+            if (imm === "ask") { try { askRestart(); } catch (e) {} }
             return { ok: true, ready: true, bundle: bundle };
           }
+          immediate = imm;
           if (immediate !== false) { markApplying(); readyClear(); }
           var applied = (immediate === false) ? p.next({ id: bundle.id }) : p.set({ id: bundle.id });
           return applied.then(function () {
@@ -511,6 +561,13 @@
     var pts = hist.map(function (v, i) { return (i * (W - 4) / (n - 1) + 2).toFixed(1) + "," + (H - 6 - (v / mx) * (H - 14)).toFixed(1); });
     return '<svg class="otp-spark" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M2,' + H + " L" + pts.join(" L") + " L" + (W - 2) + "," + H + 'Z"/><polyline points="' + pts.join(" ") + '"/></svg>';
   }
+  // What the doctor can do while it downloads. Android: the updater downloads in the background (a system download job).
+  // iPhone: the updater's request lives only while the app is on screen; switching apps stops it and it starts again on return.
+  function leaveNote() {
+    return isIOS()
+      ? "You can use the rest of the app while it downloads. Switching to another app stops it, and it starts again by itself when you come back."
+      : "You can use the rest of the app or switch to another app. It keeps downloading.";
+  }
   function progressUI(el, opts) {
     opts = opts || {};
     if (!el) return { update: function () {}, done: function () {}, fail: function () {} };
@@ -520,7 +577,7 @@
     el.innerHTML = '<div class="otp' + (compact ? " compact" : "") + '" aria-live="off"><div class="otp-top"' + (compact ? ' style="display:none"' : "") + '><b class="otp-ph">Downloading update</b><span class="otp-pc"></span></div>' +
       '<div class="otp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Update download"><i></i></div>' +
       '<div class="otp-row"><span class="otp-mb">Starting…</span><span class="otp-sp"></span></div><div class="otp-gr"></div>' +
-      (compact ? "" : '<p class="otp-note">Keep the app open. A large update can take several minutes on a slow connection. MB and speed are estimates from your connection.</p>') + "</div>";
+      (compact ? "" : '<p class="otp-note">' + leaveNote() + ' MB and speed are estimates from your connection.</p>') + "</div>";
     var q = function (c) { return el.querySelector(c); };
     var lastAnn = 0;
     return {
@@ -559,7 +616,7 @@
           }
           // Delta install: say plainly that this is only what changed, and how it compares with the whole app.
           var nt = q(".otp-note");
-          if (nt && info.delta && !nt.getAttribute("data-d")) { nt.setAttribute("data-d", "1"); nt.setAttribute("data-o", nt.textContent); nt.textContent = "Only what changed since your version is downloaded: " + info.files + " file" + (info.files === 1 ? "" : "s") + ", " + fmtMB(info.total) + " MB instead of the full " + fmtMB(info.full) + " MB. Keep the app open."; }
+          if (nt && info.delta && !nt.getAttribute("data-d")) { nt.setAttribute("data-d", "1"); nt.setAttribute("data-o", nt.textContent); nt.textContent = "Only what changed since your version is downloaded: " + info.files + " file" + (info.files === 1 ? "" : "s") + ", " + fmtMB(info.total) + " MB instead of the full " + fmtMB(info.full) + " MB. " + leaveNote(); }
           // Fell back to the whole zip: the "only what changed" note is no longer true, so put the original note back.
           else if (nt && !info.delta && nt.getAttribute("data-d")) { nt.textContent = nt.getAttribute("data-o") || ""; nt.removeAttribute("data-d"); nt.removeAttribute("data-o"); }
         }
@@ -661,7 +718,9 @@
     versionLabel: function (v) { return versionLabel(arguments.length ? v : myVersion()); },
     purgeOld: purgeOld,
     reconcile: function () { _truth = reconcileVersion(); return _truth; },
-    check: check, install: install, progressUI: progressUI, _meter: makeMeter, _startProbe: startProbe,
+    check: check, install: install, progressUI: progressUI,
+    // The update downloading right now ({version, pending}) or null: the Software update page reattaches its card to it.
+    downloading: function () { return _job ? { version: _job.version, pending: _job.pending } : null; }, _meter: makeMeter, _startProbe: startProbe,
     // The downloaded update waiting for a restart ({id, version}) or null; restartNow() applies it; askRestart(true) shows the question.
     ready: function () { return readyGet(); }, restartNow: function () { return applyNow(); }, askRestart: askRestart,
     _askSituation: function (force) { return askSituation(force); }, _askReset: function () { _askBannerShown = false; },
@@ -984,7 +1043,7 @@
     if (isNative()) {
       setTimeout(function () { backgroundCheck(true); }, 4000);   // every open: clear of the boot burst, then check and download
       var A = appPlugin();
-      if (A && A.addListener) A.addListener("appStateChange", function (st) { if (st && st.isActive) backgroundCheck(); });
+      if (A && A.addListener) A.addListener("appStateChange", function (st) { if (st && st.isActive) backgroundCheck(); else _hiddenAt = Date.now(); });
     }
   } catch (e) {}
 })();
