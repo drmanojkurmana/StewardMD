@@ -1,15 +1,7 @@
 {
  "version": 2,
- "status": "draft",
- "statusNote": "Written from standard anatomy texts. A sample is waiting for review by Dr. Manoj Kumar.",
- "sources": [
-  "Gray's Anatomy for Students / Gray's Anatomy (41st ed.)",
-  "Moore, Clinically Oriented Anatomy",
-  "Snell, Clinical Anatomy by Regions",
-  "B D Chaurasia, Human Anatomy (Vol 1)",
-  "B D Chaurasia, Human Anatomy (Vol 2)",
-  "B D Chaurasia, Human Anatomy (Vol 3)"
- ],
+ "status": "reviewed",
+ "statusNote": "Written with reference to standard anatomy texts. Reviewed by Dr Manoj Kumar Kurmana (signed off 19 December 2026).",
  "limbs": [
   {
    "id": "upper_limb",
@@ -171,7 +163,7 @@
   },
   {
    "id": "hyoid",
-   "name": "Hyoid and larynx",
+   "name": "Hyoid",
    "limb": "head_neck"
   },
   {
@@ -606,7 +598,7 @@
    "insertion": [
     "Lateral lip of the intertubercular (bicipital) groove of the humerus"
    ],
-   "nerve": "Lateral pectoral nerve (clavicular head) and medial pectoral nerve (sternocostal head)",
+   "nerve": "Lateral pectoral nerve (clavicular head, and part of the sternocostal head) and medial pectoral nerve (sternocostal head)",
    "roots": "C5, C6, C7, C8, T1 (clavicular head mainly C5, C6)",
    "rootsLit": {
     "C5": 1,
@@ -663,7 +655,7 @@
     "Helps lift the ribs in deep, forced breathing (accessory muscle)"
    ],
    "how": "A small muscle under pectoralis major. It anchors the scapula to the ribs, and when the shoulder is fixed it helps lift the ribs for a big breath.",
-   "clinical": "It divides the axillary artery into three parts (a key landmark). A tight muscle can press on nerves and vessels (pectoralis minor syndrome, a form of thoracic outlet syndrome).",
+   "clinical": "The three parts of the axillary artery are defined by their relation to this muscle (a key landmark). A tight muscle can press on nerves and vessels (pectoralis minor syndrome, a form of thoracic outlet syndrome).",
    "daily": "Breathing hard after running up stairs (with hands on knees).",
    "gym": "Dips.",
    "joints": [
@@ -801,7 +793,7 @@
    "region": "shoulder_girdle",
    "group": "posterior thoracoappendicular",
    "origin": [
-    "Spinous processes of T7 to T12, thoracolumbar fascia, iliac crest, and the lower 3 or 4 ribs",
+    "Spinous processes of T7 to T12, lumbar and sacral spinous processes via the thoracolumbar fascia, iliac crest, and the lower 3 or 4 ribs",
     "Often a slip from the inferior angle of the scapula"
    ],
    "insertion": [
@@ -1086,7 +1078,7 @@
    "region": "shoulder",
    "group": "rotator cuff",
    "origin": [
-    "Middle part of the lateral border of the scapula"
+    "Upper two-thirds of the dorsal surface of the lateral border of the scapula"
    ],
    "insertion": [
     "Inferior facet of the greater tubercle of the humerus"
@@ -1163,7 +1155,7 @@
    "region": "shoulder",
    "group": "scapulohumeral",
    "origin": [
-    "Back surface of the inferior angle of the scapula"
+    "Back surface of the inferior angle and lower third of the lateral border of the scapula"
    ],
    "insertion": [
     "Medial lip of the intertubercular groove of the humerus"
@@ -1366,8 +1358,8 @@
    "id": "anconeus",
    "name": "Anconeus",
    "limb": "upper_limb",
-   "region": "arm",
-   "group": "posterior arm",
+   "region": "forearm",
+   "group": "posterior superficial",
    "origin": [
     "Lateral epicondyle of the humerus"
    ],
@@ -1427,7 +1419,7 @@
    "how": "It runs diagonally across the front of the elbow and wraps around the radius, rolling the radius over the ulna to turn the palm down.",
    "clinical": "The median nerve passes between its two heads and can be pressed there (pronator syndrome).",
    "daily": "Pouring water from a jug; turning a doorknob.",
-   "gym": "Wrist rotations with a dumbbell.",
+   "gym": "Forearm rotations (pronation/supination) with a dumbbell.",
    "joints": [
     "elbow",
     "proximal_radioulnar"
@@ -1714,7 +1706,7 @@
    "how": "A square muscle just above the wrist that rolls the radius over the ulna to turn the palm down.",
    "clinical": "On a lateral wrist X-ray, a bulging or blurred pronator quadratus fat pad can point to a hidden distal radius fracture. Tested by pronating with the elbow fully bent.",
    "daily": "Turning a key; pouring from a bottle.",
-   "gym": "Wrist rotations.",
+   "gym": "Forearm rotations (pronation/supination).",
    "joints": [
     "distal_radioulnar"
    ],
@@ -1866,7 +1858,7 @@
     "Helps extend the wrist"
    ],
    "how": "Four tendons on the back of the hand fan out over the fingers and straighten them, like strings pulling up a puppet's fingers.",
-   "clinical": "Injury to the extensor mechanism at the fingertip causes mallet finger; at the middle joint, boutonniere deformity.",
+   "clinical": "Injury to the extensor mechanism at the fingertip causes mallet finger; at the middle joint, boutonnière deformity.",
    "daily": "Opening your hand to let go of a ball; typing.",
    "gym": "Band finger extensions.",
    "joints": [
@@ -1947,7 +1939,7 @@
    ],
    "how": "It runs along the little finger side of the back of the forearm, lifting the wrist and tilting it toward the little finger.",
    "clinical": "Its tendon can slip out of its groove or become inflamed in racket sports, causing ulnar-sided wrist pain.",
-   "daily": "Shaking a thermometer; a tennis forehand follow-through.",
+   "daily": "Shaking a thermometer; stabilising the wrist in a tennis backhand; hammering.",
    "gym": "Reverse wrist curls.",
    "joints": [
     "wrist"
@@ -1973,10 +1965,10 @@
     "Proximal third of the radius"
    ],
    "nerve": "Deep branch of radial nerve",
-   "roots": "C7, C8",
+   "roots": "C5, C6 (mainly C6)",
    "rootsLit": {
-    "C7": 1,
-    "C8": 1
+    "C5": 1,
+    "C6": 1
    },
    "blood": "Recurrent interosseous artery",
    "actions": [
@@ -1985,7 +1977,7 @@
    "how": "It wraps around the top of the radius like a scroll. When it shortens it unrolls the radius, turning the palm up.",
    "clinical": "The posterior interosseous nerve can be trapped as it enters the muscle (arcade of Frohse), causing finger drop without wrist drop.",
    "daily": "Turning a doorknob slowly; carrying a bowl of soup.",
-   "gym": "Wrist rotations with a dumbbell.",
+   "gym": "Forearm rotations (pronation/supination) with a dumbbell.",
    "joints": [
     "proximal_radioulnar"
    ],
@@ -1994,7 +1986,9 @@
    },
    "move": "supinate",
    "colour": "#9e2a6b",
-   "notes": []
+   "notes": [
+    "Root values: Moore/StatPearls give C7, C8; Gray’s for Students/Chaurasia give C5, C6 (mainly C6), house value follows Chaurasia."
+   ]
   },
   {
    "id": "abductor_pollicis_longus",
@@ -2016,7 +2010,7 @@
    },
    "blood": "Posterior interosseous artery",
    "actions": [
-    "Abducts the thumb (moves it away from the palm)",
+    "Abducts the thumb at the CMC joint (radial abduction, in the plane of the palm, away from the index finger)",
     "Extends the thumb at the CMC joint",
     "Helps abduct the wrist"
    ],
@@ -2178,8 +2172,8 @@
     "Abducts the thumb (moves it forward, away from the palm)",
     "Helps with opposition"
    ],
-   "how": "The most surface muscle of the thumb ball. It lifts the thumb up off the palm, ready to grip.",
-   "clinical": "Wastes early in carpal tunnel syndrome; the best muscle to test for median nerve function at the wrist.",
+   "how": "The most superficial muscle of the thumb ball. It lifts the thumb up off the palm, ready to grip.",
+   "clinical": "Wastes in chronic or severe carpal tunnel syndrome (sensory symptoms come first); the best muscle to test for median motor function at the wrist.",
    "daily": "Wrapping your hand around a large cup.",
    "gym": "Grip work.",
    "joints": [
@@ -2476,7 +2470,7 @@
     "Extend the finger joints (IP joints) at the same time"
    ],
    "how": "Small worm-shaped muscles that start on one tendon and pull on another, giving the 'table-top' hand: knuckles bent, fingers straight.",
-   "clinical": "Loss of the 3rd and 4th lumbricals in ulnar nerve injury gives clawing of the ring and little fingers.",
+   "clinical": "Loss of the 3rd and 4th lumbricals and the interossei in ulnar nerve injury gives clawing of the ring and little fingers.",
    "daily": "Holding a plate flat on your fingers; writing.",
    "gym": "Finger push-ups (helper).",
    "joints": [
@@ -2502,7 +2496,7 @@
     "Palmar surfaces of the 2nd, 4th and 5th metacarpals"
    ],
    "insertion": [
-    "Extensor expansions and bases of the proximal phalanges of the index, ring and little fingers"
+    "Extensor expansions and bases of the proximal phalanges: ulnar side of the index finger, radial sides of the ring and little fingers"
    ],
    "nerve": "Deep branch of the ulnar nerve",
    "roots": "C8, T1",
@@ -2542,7 +2536,7 @@
     "Neighbouring sides of two metacarpals (each muscle has two heads)"
    ],
    "insertion": [
-    "Extensor expansions and bases of the proximal phalanges of the index, middle and ring fingers"
+    "Extensor expansions and bases of the proximal phalanges: radial side of the index finger, both sides of the middle finger, ulnar side of the ring finger"
    ],
    "nerve": "Deep branch of the ulnar nerve",
    "roots": "C8, T1",
@@ -2598,7 +2592,7 @@
     "Through the iliotibial tract, steadies the extended knee"
    ],
    "how": "The largest muscle of the body. It is quiet in easy walking and works hard when you lift the body up from a bent hip.",
-   "clinical": "Weakness (inferior gluteal nerve injury) makes rising from sitting and climbing stairs hard; the safe injection site is the upper outer quadrant of the buttock.",
+   "clinical": "Weakness (inferior gluteal nerve injury) makes rising from sitting and climbing stairs hard; for intramuscular injection the ventrogluteal site (gluteus medius/minimus) is preferred over the dorsogluteal upper outer quadrant, which risks the sciatic nerve.",
    "daily": "Standing up from a chair and climbing stairs.",
    "gym": "Squats, hip thrusts, deadlifts.",
    "joints": [
@@ -2703,7 +2697,7 @@
     "Anterior superior iliac spine and the front of the iliac crest"
    ],
    "insertion": [
-    "Iliotibial tract, which ends on the lateral condyle of the tibia (Gerdy tubercle)"
+    "Iliotibial tract, which ends on the lateral condyle of the tibia (Gerdy's tubercle)"
    ],
    "nerve": "Superior gluteal nerve",
    "roots": "L4, L5, S1",
@@ -2718,7 +2712,7 @@
     "Helps flex, abduct and medially rotate the hip"
    ],
    "how": "A short muscle at the front of the hip that pulls on the long iliotibial band down the side of the thigh.",
-   "clinical": "Tightness of the iliotibial tract causes lateral knee pain in runners (iliotibial band syndrome).",
+   "clinical": "Iliotibial tract irritation/compression at the lateral femoral condyle, to which tensor fasciae latae contributes tension, causes lateral knee pain in runners (iliotibial band syndrome).",
    "daily": "Keeps the knee steady when you stand on one leg.",
    "gym": "Hip abduction work, lateral lunges.",
    "joints": [
@@ -2747,8 +2741,9 @@
     "Upper border of the greater trochanter"
    ],
    "nerve": "Nerve to piriformis",
-   "roots": "S1, S2",
+   "roots": "L5, S1, S2",
    "rootsLit": {
+    "L5": 1,
     "S1": 1,
     "S2": 1
    },
@@ -2771,7 +2766,7 @@
    "move": "hip_latrot",
    "colour": "#9e2a6b",
    "notes": [
-    "Root values: texts give S1, S2 or L5, S1, S2."
+    "Root values: house value L5, S1, S2 (Chaurasia); some texts give S1, S2."
    ]
   },
   {
@@ -2798,7 +2793,7 @@
     "Laterally rotates the extended thigh",
     "Steadies the head of the femur in the acetabulum"
    ],
-   "how": "A small slip that joins the tendon of obturator internus above it.",
+   "how": "A small slip above the tendon of obturator internus that joins that tendon.",
    "clinical": "Part of the short rotator group that is cut and repaired in the posterior approach to the hip.",
    "daily": "Turning the leg out.",
    "gym": "Hip external rotation work.",
@@ -2875,7 +2870,7 @@
     "Laterally rotates the extended thigh",
     "Steadies the head of the femur"
    ],
-   "how": "A small slip that joins the tendon of obturator internus below it.",
+   "how": "A small slip below the tendon of obturator internus that joins that tendon.",
    "clinical": "Part of the short rotator group met in the posterior approach to the hip.",
    "daily": "Turning the leg out.",
    "gym": "Hip external rotation work.",
@@ -2914,7 +2909,7 @@
     "Steadies the head of the femur"
    ],
    "how": "A flat square muscle below the gemelli; a strong lateral rotator.",
-   "clinical": "The medial circumflex femoral artery runs deep to it, a main supply to the femoral head.",
+   "clinical": "The deep branch of the medial circumflex femoral artery runs at/above its upper border (between quadratus femoris and obturator externus), a main supply to the femoral head, so quadratus is usually preserved in the posterior hip approach.",
    "daily": "Turning the leg out.",
    "gym": "Hip external rotation work.",
    "joints": [
@@ -2984,8 +2979,8 @@
    },
    "blood": "Iliolumbar artery (iliac branch)",
    "actions": [
-    "Flexes the hip",
-    "With psoas, flexes the trunk on the thigh (sitting up)"
+    "Flexes the hip (with psoas major as iliopsoas)",
+    "When the femur is fixed, tilts the pelvis forward (trunk flexion in sitting up is chiefly psoas major and the abdominals)"
    ],
    "how": "Fills the inside of the iliac bone and joins psoas major as iliopsoas, the main flexor of the hip.",
    "clinical": "An iliacus haematoma (often on anticoagulants) can press on the femoral nerve.",
@@ -3224,7 +3219,7 @@
     "Extends the knee"
    ],
    "how": "Lies deep to rectus femoris on the front of the femur.",
-   "clinical": "Its lowest fibres (articularis genus) lift the suprapatellar bursa during extension.",
+   "clinical": "Its lowest fibres, often described as a separate articularis genus, lift the suprapatellar bursa during extension.",
    "daily": "Straightening the knee.",
    "gym": "Squats, leg extensions.",
    "joints": [
@@ -3369,7 +3364,7 @@
     "Hamstring part: adductor tubercle of the femur"
    ],
    "nerve": "Adductor part: obturator nerve; hamstring part: tibial part of the sciatic nerve",
-   "roots": "L2, L3, L4",
+   "roots": "Adductor part: L2, L3, L4 (obturator nerve); hamstring part: L4 (tibial part of sciatic nerve)",
    "rootsLit": {
     "L2": 1,
     "L3": 1,
@@ -3464,7 +3459,7 @@
     "Long head extends the hip"
    ],
    "how": "The lateral hamstring. Its two heads have two different parts of the sciatic nerve.",
-   "clinical": "Hamstring strains often involve its long head; its tendon guides you to the common fibular nerve behind it.",
+   "clinical": "Hamstring strains often involve its long head; the common fibular nerve runs along the medial border of its tendon, then behind the fibular head and around the fibular neck.",
    "daily": "Bending the knee, walking.",
    "gym": "Leg curls, Romanian deadlifts.",
    "joints": [
@@ -3693,7 +3688,7 @@
    "region": "leg",
    "group": "anterior leg",
    "origin": [
-    "Lower third of the anterior surface of the fibula"
+    "Lower third of the anterior surface of the fibula and the adjacent interosseous membrane"
    ],
    "insertion": [
     "Dorsal surface of the base of the 5th metatarsal"
@@ -3948,7 +3943,7 @@
    },
    "blood": "Inferior genicular arteries",
    "actions": [
-    "Unlocks the extended knee by laterally rotating the femur on the tibia",
+    "Unlocks the extended knee: laterally rotates the femur on the tibia when the foot is fixed, and medially rotates the tibia when the foot is free",
     "Weakly flexes the knee"
    ],
    "how": "A small deep muscle behind the knee. It turns the key that unlocks a fully straightened knee.",
@@ -4034,7 +4029,7 @@
     "Supports the arches"
    ],
    "how": "Curls the four small toes so they grip the ground.",
-   "clinical": "Its tendons cross with flexor hallucis longus in the sole (the knot of Henry).",
+   "clinical": "Its tendon crosses superficial (plantar) to the flexor hallucis longus tendon in the sole (the master knot of Henry), where the two exchange slips.",
    "daily": "Gripping the ground with the toes.",
    "gym": "Towel curls with the toes.",
    "joints": [
@@ -4061,7 +4056,7 @@
     "Interosseous membrane and the adjoining backs of the tibia and fibula"
    ],
    "insertion": [
-    "Tuberosity of the navicular, with slips to the cuneiforms, cuboid and bases of the 2nd to 4th metatarsals"
+    "Tuberosity of the navicular, with slips to the sustentaculum tali of the calcaneus, the cuneiforms, cuboid and bases of the 2nd to 4th metatarsals"
    ],
    "nerve": "Tibial nerve",
    "roots": "L4, L5",
@@ -4090,7 +4085,7 @@
    "move": "invert",
    "colour": "#a8213f",
    "notes": [
-    "Root values: texts give L4, L5 or L5, S1."
+    "House root value L4, L5 follows Chaurasia; some texts give L5, S1."
    ]
   },
   {
@@ -4152,7 +4147,7 @@
     "Extends the big toe at the metatarsophalangeal joint"
    ],
    "how": "The medial slip of extensor digitorum brevis, going to the big toe.",
-   "clinical": "The dorsalis pedis pulse is felt next to its tendon.",
+   "clinical": "Its tendon crosses over the dorsalis pedis artery; the dorsalis pedis pulse itself is palpated just lateral to the tendon of extensor hallucis longus.",
    "daily": "Lifting the big toe.",
    "gym": "Toe raises.",
    "joints": [
@@ -4191,7 +4186,7 @@
     "Supports the medial arch"
    ],
    "how": "Forms the soft medial border of the sole.",
-   "clinical": "The tibial nerve and its plantar branches pass deep to it (tarsal tunnel).",
+   "clinical": "The medial and lateral plantar branches of the tibial nerve pass deep to it under its fascia (distal tarsal tunnel); the tarsal tunnel proper is under the flexor retinaculum at the medial ankle.",
    "daily": "Balancing on the inside of the foot.",
    "gym": "Short foot exercise.",
    "joints": [
@@ -4226,7 +4221,7 @@
    },
    "blood": "Medial and lateral plantar arteries",
    "actions": [
-    "Flexes the 2nd to 5th toes at the middle joints",
+    "Flexes the 2nd to 5th toes at the metatarsophalangeal and proximal interphalangeal joints",
     "Supports the arches"
    ],
    "how": "Lies in the middle of the sole just under the plantar aponeurosis.",
@@ -4329,12 +4324,12 @@
     "Medial sides of the extensor expansions of the 2nd to 5th toes"
    ],
    "nerve": "1st: medial plantar nerve; 2nd to 4th: lateral plantar nerve",
-   "roots": "S2, S3",
+   "roots": "1st: S1, S2 (medial plantar nerve); 2nd to 4th: S2, S3 (lateral plantar nerve)",
    "rootsLit": {
     "S2": 1,
     "S3": 1
    },
-   "blood": "Plantar metatarsal arteries",
+   "blood": "Medial and lateral plantar arteries (and plantar metatarsal arteries)",
    "actions": [
     "Flex the metatarsophalangeal joints",
     "Extend the interphalangeal joints"
@@ -4351,7 +4346,9 @@
    },
    "move": "toe_flex",
    "colour": "#9e2a6b",
-   "notes": []
+   "notes": [
+    "Root values: some texts give S2, S3 for all intrinsic foot muscles."
+   ]
   },
   {
    "id": "flexor_hallucis_brevis",
@@ -4475,7 +4472,7 @@
     "Medial sides of the 3rd to 5th metatarsals"
    ],
    "insertion": [
-    "Medial sides of the bases of the proximal phalanges of the 3rd to 5th toes"
+    "Medial sides of the bases of the proximal phalanges and extensor expansions of the 3rd to 5th toes"
    ],
    "nerve": "Lateral plantar nerve",
    "roots": "S2, S3",
@@ -4486,7 +4483,8 @@
    "blood": "Plantar metatarsal arteries",
    "actions": [
     "Adduct the 3rd to 5th toes towards the 2nd toe",
-    "Flex the metatarsophalangeal joints"
+    "Flex the metatarsophalangeal joints",
+    "Help extend the interphalangeal (IP) joints"
    ],
    "how": "Three small muscles between the metatarsals that bring the toes together (PAD: plantar adduct).",
    "clinical": "In the foot the axis of toe movement is the 2nd toe, not the 3rd finger as in the hand.",
@@ -4512,7 +4510,7 @@
     "Facing sides of the 1st to 5th metatarsals (each with two heads)"
    ],
    "insertion": [
-    "Bases of the proximal phalanges: both sides of the 2nd toe, lateral sides of the 3rd and 4th toes"
+    "Bases of the proximal phalanges and extensor expansions: both sides of the 2nd toe, lateral sides of the 3rd and 4th toes"
    ],
    "nerve": "Lateral plantar nerve",
    "roots": "S2, S3",
@@ -4523,7 +4521,8 @@
    "blood": "Dorsal metatarsal arteries",
    "actions": [
     "Abduct the 2nd to 4th toes away from the line of the 2nd toe",
-    "Flex the metatarsophalangeal joints"
+    "Flex the metatarsophalangeal joints",
+    "Help extend the interphalangeal (IP) joints"
    ],
    "how": "Four bipennate muscles between the metatarsals that spread the toes (DAB: dorsal abduct).",
    "clinical": "The 1st dorsal interosseous space is where the dorsalis pedis artery dives into the sole.",
@@ -4568,7 +4567,7 @@
     "Compresses the abdomen with the other wall muscles"
    ],
    "how": "A long strap on each side of the midline, held in a sheath and crossed by three tendinous intersections, which give the \"six pack\".",
-   "clinical": "Separation of the two recti along the linea alba (divarication of recti) is common after pregnancy; the inferior epigastric artery behind it is a landmark for hernias.",
+   "clinical": "Separation of the two recti along the linea alba (diastasis recti, or divarication of the recti) is common after pregnancy. The inferior epigastric vessels are the key landmark in the groin: an indirect inguinal hernia lies lateral to them and a direct inguinal hernia medial to them.",
    "daily": "Sitting up from lying down.",
    "gym": "Crunches, hanging leg raises.",
    "joints": [
@@ -4593,7 +4592,7 @@
     "Outer surfaces of the lower eight ribs (5th to 12th)"
    ],
    "insertion": [
-    "Linea alba, pubic tubercle and the front half of the iliac crest (its lower edge forms the inguinal ligament)"
+    "Linea alba, pubic tubercle and the anterior half of the outer lip of the iliac crest. The lower border of its aponeurosis, between the anterior superior iliac spine and the pubic tubercle, forms the inguinal ligament."
    ],
    "nerve": "Thoracoabdominal nerves (T7 to T11) and subcostal nerve (T12)",
    "roots": "T7 to T12",
@@ -4637,7 +4636,7 @@
    "region": "abdomen",
    "group": "anterolateral abdominal wall",
    "origin": [
-    "Thoracolumbar fascia, front two thirds of the iliac crest and the lateral half of the inguinal ligament"
+    "Thoracolumbar fascia, anterior two thirds of the intermediate line of the iliac crest and the lateral half of the inguinal ligament"
    ],
    "insertion": [
     "Lower borders of the 10th to 12th ribs, linea alba, and pubic crest with pectineal line (conjoint tendon)"
@@ -4660,7 +4659,7 @@
     "Compresses the abdomen"
    ],
    "how": "Lies under the external oblique with fibres at right angles to it, running up and forward.",
-   "clinical": "Its lowest fibres with transversus form the conjoint tendon, which backs the superficial inguinal ring; L1 injury in hernia repair weakens it.",
+   "clinical": "Its lowest fibres with transversus abdominis form the conjoint tendon (falx inguinalis), which reinforces the medial part of the posterior wall of the inguinal canal, behind the superficial inguinal ring. Injury to the iliohypogastric nerve (L1) during hernia repair can weaken the lower abdominal wall and predispose to direct inguinal hernia.",
    "daily": "Twisting to reach a seat belt.",
    "gym": "Bicycle crunches, side planks.",
    "joints": [
@@ -4685,7 +4684,7 @@
    "region": "abdomen",
    "group": "anterolateral abdominal wall",
    "origin": [
-    "Inner surfaces of the 7th to 12th costal cartilages, thoracolumbar fascia, iliac crest and lateral third of the inguinal ligament"
+    "Inner surfaces of the 7th to 12th costal cartilages, thoracolumbar fascia, anterior two thirds of the inner lip of the iliac crest and lateral third of the inguinal ligament"
    ],
    "insertion": [
     "Linea alba, pubic crest and pectineal line (conjoint tendon)"
@@ -4729,7 +4728,7 @@
     "Front of the pubic body and pubic crest"
    ],
    "insertion": [
-    "Linea alba, below the umbilicus"
+    "Linea alba, about midway between the pubis and the umbilicus"
    ],
    "nerve": "Subcostal nerve",
    "roots": "T12",
@@ -4764,7 +4763,7 @@
     "Iliolumbar ligament and the back of the iliac crest"
    ],
    "insertion": [
-    "Lower border of the 12th rib and the tips of the transverse processes of L1 to L4"
+    "Medial half of the lower border of the 12th rib and the tips of the transverse processes of L1 to L4"
    ],
    "nerve": "Anterior rami of T12 and L1 to L4",
    "roots": "T12, L1 to L4",
@@ -4775,7 +4774,7 @@
     "L4": 1,
     "T12": 1
    },
-   "blood": "Lumbar arteries and the subcostal artery",
+   "blood": "Lumbar arteries, subcostal artery and iliolumbar artery",
    "actions": [
     "Bends the trunk to the same side",
     "Hitches the hip up on the same side when the trunk is fixed",
@@ -4810,20 +4809,20 @@
    "insertion": [
     "Central tendon"
    ],
-   "nerve": "Phrenic nerve (motor); sensory also from the lower intercostal nerves at the edge",
+   "nerve": "Phrenic nerve: motor to the whole diaphragm and sensory to its central part. The peripheral part also receives sensory fibres from the lower intercostal nerves (and subcostal nerve).",
    "roots": "C3, C4, C5",
    "rootsLit": {
     "C3": 1,
     "C4": 1,
     "C5": 1
    },
-   "blood": "Superior and inferior phrenic arteries, pericardiacophrenic and musculophrenic arteries",
+   "blood": "Superior and inferior phrenic arteries, pericardiacophrenic and musculophrenic arteries; lower posterior intercostal arteries (peripheral part)",
    "actions": [
     "Main muscle of breathing in: the domes move down and the chest gets taller",
     "Raises the pressure in the abdomen (straining, childbirth)"
    ],
    "how": "A dome-shaped sheet between chest and abdomen. When it contracts the central tendon moves down and air is drawn in.",
-   "clinical": "\"C3, 4, 5 keeps the diaphragm alive\": high neck injury above C3 stops breathing; irritation under the diaphragm refers pain to the shoulder tip (C4).",
+   "clinical": "\"C3, 4, 5 keeps the diaphragm alive\" (mainly C4): a spinal cord lesion above the phrenic motor neurones (C3 to C5), or bilateral phrenic nerve injury, paralyses the diaphragm and can stop spontaneous breathing; a unilateral phrenic palsy raises that dome. Irritation of the central diaphragm refers pain to the shoulder tip (C4 dermatome).",
    "daily": "Every quiet breath, sniffing.",
    "gym": "Belly breathing, breathing drills.",
    "joints": [],
@@ -4834,7 +4833,7 @@
    "move": "inhale",
    "colour": "#cc5a1f",
    "notes": [
-    "Right crus L1 to L3, left crus L1 to L2 (most texts)."
+    "Right crus L1 to L3, left crus L1 to L2 (most texts). Major openings: caval opening at T8 in the central tendon (inferior vena cava and branches of the right phrenic nerve); oesophageal hiatus at T10 in the muscular right crus (oesophagus, anterior and posterior vagal trunks, oesophageal branches of the left gastric vessels); aortic hiatus at T12 behind the median arcuate ligament, strictly behind the diaphragm (aorta, thoracic duct and usually the azygos vein)."
    ]
   },
   {
@@ -4869,7 +4868,7 @@
     "Lift the ribs in breathing in",
     "Keep the intercostal spaces from bulging or sinking"
    ],
-   "how": "Eleven thin sheets between the ribs, fibres running down and forward like the external oblique.",
+   "how": "Eleven thin sheets between the ribs, fibres running down and forward like the external oblique. Anteriorly, between the costal cartilages, the muscle is replaced by the external intercostal membrane.",
    "clinical": "The intercostal nerve and vessels run in the groove under each rib, so a chest drain or needle goes just above a rib.",
    "daily": "Deep breathing in.",
    "gym": "Rowing and deep breathing work.",
@@ -4890,10 +4889,10 @@
    "region": "thorax",
    "group": "intercostal muscles",
    "origin": [
-    "Upper border of each rib and its costal cartilage"
+    "Floor of the costal groove and lower border of the rib above (and its costal cartilage), extending from the sternum to the angle of the rib; posterior to the angle it continues as the internal intercostal membrane"
    ],
    "insertion": [
-    "Lower border of the rib above"
+    "Upper border of the rib and costal cartilage below"
    ],
    "nerve": "Intercostal nerves",
    "roots": "T1 to T11",
@@ -4915,7 +4914,7 @@
     "Pull the ribs down in forced breathing out (side parts)",
     "The parts between the cartilages may help lift the ribs"
    ],
-   "how": "Lie under the external intercostals, fibres at right angles to them, running up and forward.",
+   "how": "Lie under the external intercostals, fibres at right angles to them, running down and backward from the rib above (up and forward from below).",
    "clinical": "The intercostal neurovascular bundle lies between this layer and the innermost intercostals.",
    "daily": "Forced breathing out, blowing up a balloon.",
    "gym": "Breathing out against resistance.",
@@ -4958,7 +4957,7 @@
    },
    "blood": "Posterior and anterior intercostal arteries",
    "actions": [
-    "Act with the internal intercostals in forced breathing out"
+    "Probably help stiffen the intercostal spaces and may weakly depress the ribs in forced breathing out; their exact respiratory action is uncertain"
    ],
    "how": "The deepest layer, best seen in the sides of the chest. Some texts treat it as part of the internal intercostals.",
    "clinical": "The intercostal nerve and vessels lie just outside it, in the costal groove.",
@@ -4983,7 +4982,7 @@
    "region": "thorax",
    "group": "muscles of breathing",
    "origin": [
-    "Back of the lower sternum and xiphoid process"
+    "Back of the lower third of the body of the sternum, back of the xiphoid process and sternal ends of the costal cartilages of the lower three or four true ribs"
    ],
    "insertion": [
     "Inner surfaces of the 2nd to 6th costal cartilages"
@@ -4997,7 +4996,7 @@
     "T5": 1,
     "T6": 1
    },
-   "blood": "Internal thoracic artery",
+   "blood": "Internal thoracic artery and anterior intercostal arteries",
    "actions": [
     "Pulls the costal cartilages down a little in breathing out"
    ],
@@ -5025,7 +5024,7 @@
     "Tips of the transverse processes of C7 to T11"
    ],
    "insertion": [
-    "Outer surface of the rib below, between its tubercle and angle"
+    "Outer surface of the rib below, between its tubercle and angle (breves); the lower four (longi) skip one rib to insert on the second rib below"
    ],
    "nerve": "Dorsal rami of C8 to T11",
    "roots": "C8, T1 to T11",
@@ -5048,8 +5047,8 @@
     "Lift the ribs",
     "Help bend the spine to the same side"
    ],
-   "how": "Twelve small fans on each side of the back of the spine, each lifting the rib below it.",
-   "clinical": "Supplied by dorsal rami, unlike the intercostals, which helps explain back strain pain over the ribs.",
+   "how": "Twelve small fans on each side of the back of the spine (levatores costarum breves), each passing to the rib below; the lower four also give longer slips (levatores costarum longi) that skip one rib.",
+   "clinical": "Supplied by dorsal rami, unlike the intercostal muscles (anterior rami), as expected for intrinsic back muscles.",
    "daily": "Deep breathing in.",
    "gym": "Deep breathing work.",
    "joints": [
@@ -5114,7 +5113,7 @@
    "insertion": [
     "Lower borders of the 9th to 12th ribs, near their angles"
    ],
-   "nerve": "Anterior rami of T9 to T12",
+   "nerve": "Lower three intercostal nerves (T9 to T11) and subcostal nerve (T12)",
    "roots": "T9 to T12",
    "rootsLit": {
     "T9": 1,
@@ -5153,7 +5152,7 @@
     "Thoracis: angles of the lower six ribs"
    ],
    "insertion": [
-    "Lumborum: angles of the lower six to nine ribs",
+    "Lumborum: inferior borders of the angles of the lower six to nine ribs (that is, the lowest six to nine ribs in number, not ribs 6 to 9; some modern texts say the lower six or seven ribs)",
     "Thoracis: angles of the upper six ribs and the transverse process of C7"
    ],
    "nerve": "Dorsal rami of spinal nerves",
@@ -5210,7 +5209,7 @@
    ],
    "insertion": [
     "Transverse processes of all thoracic vertebrae",
-    "The 2nd to 12th ribs, between their tubercles and angles"
+    "The lower nine or ten ribs (about the 3rd to 12th), between their tubercles and angles"
    ],
    "nerve": "Dorsal rami of spinal nerves",
    "roots": "T1 to L5 (segmental)",
@@ -5256,7 +5255,7 @@
   },
   {
    "id": "spinalis",
-   "name": "Spinalis",
+   "name": "Spinalis thoracis",
    "limb": "trunk",
    "region": "back",
    "group": "erector spinae",
@@ -5267,7 +5266,7 @@
     "Spinous processes of T2 to T8"
    ],
    "nerve": "Dorsal rami of spinal nerves",
-   "roots": "T1 to L2 (segmental)",
+   "roots": "Segmental dorsal rami at the corresponding thoracic and upper lumbar levels",
    "rootsLit": {
     "T1": 1,
     "T2": 1,
@@ -5300,7 +5299,9 @@
    },
    "move": "trunk_ext",
    "colour": "#cc5a1f",
-   "notes": []
+   "notes": [
+    "No single fixed root range is given in Gray’s for Students or Moore."
+   ]
   },
   {
    "id": "semispinalis_thoracis",
@@ -5351,13 +5352,13 @@
    "region": "back",
    "group": "transversospinalis",
    "origin": [
-    "Back of the sacrum, posterior superior iliac spine, mammillary processes of lumbar vertebrae and transverse processes of thoracic vertebrae"
+    "Back of the sacrum, posterior superior iliac spine and posterior sacroiliac ligaments, mammillary processes of lumbar vertebrae, transverse processes of thoracic vertebrae and articular processes of C4 to C7"
    ],
    "insertion": [
     "Spinous processes two to four vertebrae higher"
    ],
    "nerve": "Dorsal rami of spinal nerves",
-   "roots": "T1 to S3 (segmental)",
+   "roots": "Segmental medial branches of the dorsal rami at cervical, thoracic, lumbar and sacral levels (each fascicle supplied at about its own level)",
    "rootsLit": {
     "T1": 1,
     "T2": 1,
@@ -5380,7 +5381,7 @@
     "S2": 1,
     "S3": 1
    },
-   "blood": "Lumbar and posterior intercostal arteries",
+   "blood": "Posterior intercostal, subcostal and lumbar arteries; deep cervical/vertebral arteries (neck) and lateral sacral arteries (sacrum)",
    "actions": [
     "Steadies each spinal segment as the spine moves",
     "Extends the spine",
@@ -5412,10 +5413,10 @@
     "Transverse processes of the vertebrae"
    ],
    "insertion": [
-    "Root of the spinous process one or two vertebrae higher"
+    "Lamina and root of the spinous process of the vertebra one level higher (rotatores breves) or two levels higher (rotatores longi)"
    ],
    "nerve": "Dorsal rami of spinal nerves",
-   "roots": "T1 to T12 (segmental)",
+   "roots": "Segmental medial branches of the dorsal rami; best developed in the thoracic region, small and inconstant in the cervical and lumbar regions",
    "rootsLit": {
     "T1": 1,
     "T2": 1,
@@ -5464,7 +5465,7 @@
     "Lower surface of the spinous process above"
    ],
    "nerve": "Dorsal rami of spinal nerves",
-   "roots": "L1 to L5 (segmental)",
+   "roots": "Segmental dorsal rami in the cervical and lumbar regions (few and inconstant in the thoracic region)",
    "rootsLit": {
     "L1": 1,
     "L2": 1,
@@ -5472,7 +5473,7 @@
     "L4": 1,
     "L5": 1
    },
-   "blood": "Lumbar and posterior intercostal arteries",
+   "blood": "Segmental arteries at the corresponding level: vertebral artery in the neck, posterior intercostal arteries in the thorax and lumbar arteries in the loin (dorsal branches)",
    "actions": [
     "Help extend the spine",
     "Steady the spine"
@@ -5504,7 +5505,7 @@
     "Transverse process of the vertebra above"
    ],
    "nerve": "Dorsal and anterior rami of spinal nerves",
-   "roots": "L1 to L5 (segmental)",
+   "roots": "Segmental rami in the cervical and lumbar regions: posterior cervical and medial lumbar slips from dorsal rami, anterior cervical and lateral lumbar slips from anterior (ventral) rami; poorly developed in the thorax",
    "rootsLit": {
     "L1": 1,
     "L2": 1,
@@ -5512,7 +5513,7 @@
     "L4": 1,
     "L5": 1
    },
-   "blood": "Lumbar arteries",
+   "blood": "Segmental arteries at the corresponding level: vertebral artery in the neck and lumbar arteries in the loin (with posterior intercostal contributions where thoracic slips occur)",
    "actions": [
     "Help bend the spine to the same side",
     "Steady the spine"
@@ -5543,19 +5544,19 @@
    "insertion": [
     "Perineal body, anococcygeal body, coccyx and the walls of the prostate or vagina, rectum and anal canal"
    ],
-   "nerve": "Nerve to levator ani (S4) and branches of the pudendal nerve",
-   "roots": "S3, S4",
+   "nerve": "Nerve to levator ani (mainly S4, often with S3) and pudendal branches (S2 to S4)",
+   "roots": "S2 to S4 overall: nerve to levator ani mainly S4 (often with S3) to the pelvic surface, plus pudendal branches (S2 to S4) to the perineal surface",
    "rootsLit": {
     "S3": 1,
     "S4": 1
    },
-   "blood": "Inferior gluteal, internal pudendal and inferior vesical arteries",
+   "blood": "Inferior gluteal artery, internal pudendal artery (inferior rectal branch) and inferior vesical artery in the male / vaginal artery in the female",
    "actions": [
     "Supports the pelvic organs",
     "Lifts the pelvic floor and helps keep urine and stool in (puborectalis sling)",
     "Resists the rise in abdominal pressure in coughing and straining"
    ],
-   "how": "A thin bowl-shaped sheet (pubococcygeus and iliococcygeus, with the puborectalis sling) that forms most of the pelvic floor.",
+   "how": "A thin bowl-shaped sheet forming most of the pelvic diaphragm: pubococcygeus (including pubovaginalis in the female / puboprostaticus in the male, and puboanalis), iliococcygeus, and the puborectalis sling around the anorectal junction, which maintains the anorectal angle and relaxes in defecation. Some texts list puborectalis as a separate muscle rather than part of levator ani.",
    "clinical": "Stretched or torn in childbirth, a cause of prolapse and stress incontinence; pelvic floor (Kegel) exercises strengthen it.",
    "daily": "Holding in urine when you cough or sneeze.",
    "gym": "Pelvic floor (Kegel) exercises.",
@@ -5566,9 +5567,7 @@
    },
    "move": "pf_lift",
    "colour": "#e0702a",
-   "notes": [
-    "Some texts give S2 to S4."
-   ]
+   "notes": []
   },
   {
    "id": "coccygeus",
@@ -5594,7 +5593,7 @@
     "Pulls the coccyx forward after defecation or childbirth"
    ],
    "how": "A small triangle behind levator ani, lying on the sacrospinous ligament.",
-   "clinical": "Completes the back of the pelvic floor; tension here can cause coccyx pain.",
+   "clinical": "With levator ani it forms the pelvic diaphragm, completing the posterior part of the pelvic floor; it is often largely fibrous and blended with the sacrospinous ligament on its outer surface.",
    "daily": "Supports the pelvic organs when you stand.",
    "gym": "Pelvic floor exercises.",
    "joints": [
@@ -5606,7 +5605,7 @@
    "move": "pf_lift",
    "colour": "#c23a2c",
    "notes": [
-    "Some texts give S3, S4."
+    "House root value S4, S5; some texts give S3, S4."
    ]
   },
   {
@@ -5623,12 +5622,12 @@
     "Lateral surface of the mastoid process and the lateral half of the superior nuchal line"
    ],
    "nerve": "Spinal accessory nerve (CN XI); C2, C3 sensory (proprioception)",
-   "roots": "",
+   "roots": "CN XI (motor); C2, C3 (sensory/proprioception)",
    "rootsLit": {},
    "blood": "Occipital and superior thyroid arteries",
    "actions": [
     "One side: tilts the head to the same side and turns the face to the opposite side",
-    "Both sides: flex the neck and push the head forward",
+    "Both sides: flex the lower neck and protrude the head (the head itself may extend at the atlanto-occipital joint)",
     "Lifts the sternum in forced breathing in when the head is fixed"
    ],
    "how": "The landmark muscle of the neck, dividing it into front and back triangles. You see it stand out when you turn the head.",
@@ -5688,7 +5687,9 @@
    },
    "move": "deep_breath",
    "colour": "#e2463f",
-   "notes": []
+   "notes": [
+    "House root values follow Chaurasia; ranges vary slightly between texts."
+   ]
   },
   {
    "id": "scalenus_medius",
@@ -5778,10 +5779,14 @@
    "region": "neck_front",
    "group": "prevertebral muscles",
    "origin": [
-    "Bodies of T1 to T3 and C5 to C7, and transverse processes of C3 to C6"
+    "Superior oblique part: anterior tubercles of transverse processes of C3 to C5",
+    "Vertical part: bodies of C5 to T3",
+    "Inferior oblique part: bodies of T1 to T3"
    ],
    "insertion": [
-    "Anterior arch of the atlas, bodies of C2 to C4 and transverse processes of C5 and C6"
+    "Superior oblique part: anterior arch of the atlas (C1)",
+    "Vertical part: bodies of C2 to C4",
+    "Inferior oblique part: anterior tubercles of the transverse processes of C5 and C6"
    ],
    "nerve": "Anterior rami of cervical nerves",
    "roots": "C2 to C6",
@@ -5798,7 +5803,7 @@
     "Steadies the cervical spine"
    ],
    "how": "Lies on the front of the vertebral bodies, behind the throat. It holds the neck curve steady.",
-   "clinical": "Weak deep neck flexors are part of forward head posture; it is strained in whiplash.",
+   "clinical": "Weak deep neck flexors are part of forward head posture; strained in whiplash. Acute calcific tendinitis of the superior oblique part (C1–C2) is a rare cause of sudden neck pain, stiffness and painful swallowing.",
    "daily": "Tucking the chin in.",
    "gym": "Chin tucks.",
    "joints": [
@@ -5836,7 +5841,7 @@
     "Turns the head to the same side"
    ],
    "how": "A broad band in front of the upper cervical spine, running up to the base of the skull.",
-   "clinical": "Calcific tendinitis of longus colli or capitis is a rare cause of sudden neck pain and painful swallowing.",
+   "clinical": "Weak deep neck flexors are part of forward head posture.",
    "daily": "Nodding the head forward.",
    "gym": "Chin tucks.",
    "joints": [
@@ -5894,13 +5899,13 @@
    "region": "hyoid",
    "group": "suprahyoid muscles",
    "origin": [
-    "Posterior belly: mastoid notch of the temporal bone"
+    "Posterior belly: mastoid notch of the temporal bone",
+    "Anterior belly: digastric fossa of the mandible"
    ],
    "insertion": [
-    "Anterior belly: digastric fossa of the mandible",
-    "The two bellies are joined by a tendon held to the hyoid by a fibrous sling"
+    "Intermediate tendon joining the two bellies, held to the hyoid bone by a fibrous sling"
    ],
-   "nerve": "Posterior belly: facial nerve (CN VII); anterior belly: nerve to mylohyoid (CN V3)",
+   "nerve": "Posterior belly: digastric branch of facial nerve (CN VII); anterior belly: nerve to mylohyoid (CN V3)",
    "roots": "",
    "rootsLit": {},
    "blood": "Posterior auricular, occipital and submental arteries",
@@ -5935,7 +5940,7 @@
    "insertion": [
     "Body of the hyoid, where it meets the greater horn"
    ],
-   "nerve": "Facial nerve (CN VII)",
+   "nerve": "Stylohyoid branch of the facial nerve (CN VII)",
    "roots": "",
    "rootsLit": {},
    "blood": "Facial and occipital arteries",
@@ -5943,7 +5948,7 @@
     "Pulls the hyoid up and back in swallowing"
    ],
    "how": "A slim muscle that splits around the digastric tendon before it reaches the hyoid.",
-   "clinical": "A long, calcified stylohyoid ligament (Eagle syndrome) can cause throat pain on swallowing.",
+   "clinical": "An elongated styloid process and/or calcified stylohyoid ligament (Eagle syndrome) can cause throat pain on swallowing.",
    "daily": "Swallowing.",
    "gym": "No direct gym work.",
    "joints": [],
@@ -5975,7 +5980,7 @@
     "Helps open the jaw"
    ],
    "how": "The two mylohyoids form a sling, the muscular floor of the mouth.",
-   "clinical": "Infection spreading below it into the floor of the mouth and neck is Ludwig angina, which can block the airway.",
+   "clinical": "Ludwig angina is a rapidly spreading cellulitis of the submandibular, sublingual and submental spaces on both sides (below and above mylohyoid, communicating round its free posterior border); swelling lifts the tongue and can block the airway.",
    "daily": "Swallowing, pushing the tongue up.",
    "gym": "No direct gym work.",
    "joints": [
@@ -6001,7 +6006,7 @@
    "insertion": [
     "Front of the body of the hyoid"
    ],
-   "nerve": "C1 fibres carried by the hypoglossal nerve",
+   "nerve": "C1 fibres carried by the hypoglossal nerve (CN XII), not hypoglossal fibres proper",
    "roots": "C1",
    "rootsLit": {
     "C1": 1
@@ -6012,7 +6017,7 @@
     "Helps open the jaw"
    ],
    "how": "A short strap above the mylohyoid. It widens the throat by pulling the hyoid forward.",
-   "clinical": "Pulling the hyoid forward helps keep the airway open; it is part of the action targeted in some sleep apnoea treatments.",
+   "clinical": "Pulling the hyoid forward helps keep the upper airway open during swallowing; do not confuse this with hypoglossal-nerve stimulation for sleep apnoea, which mainly targets genioglossus.",
    "daily": "Swallowing.",
    "gym": "No direct gym work.",
    "joints": [
@@ -6068,13 +6073,13 @@
    "region": "hyoid",
    "group": "infrahyoid (strap) muscles",
    "origin": [
-    "Back of the manubrium, below the sternohyoid"
+    "Back of the manubrium (below sternohyoid) and the 1st costal cartilage"
    ],
    "insertion": [
     "Oblique line of the thyroid cartilage"
    ],
    "nerve": "Ansa cervicalis",
-   "roots": "C2, C3",
+   "roots": "C1, C2, C3 (via ansa cervicalis)",
    "rootsLit": {
     "C2": 1,
     "C3": 1
@@ -6093,7 +6098,9 @@
    },
    "move": "hyoid_down",
    "colour": "#cc5a1f",
-   "notes": []
+   "notes": [
+    "Root values: Moore gives C2, C3; house value C1, C2, C3 includes C1 fibres via the superior root of ansa cervicalis."
+   ]
   },
   {
    "id": "thyrohyoid",
@@ -6105,9 +6112,9 @@
     "Oblique line of the thyroid cartilage"
    ],
    "insertion": [
-    "Lower border of the greater horn of the hyoid"
+    "Lower border of the greater horn and adjacent body of the hyoid"
    ],
-   "nerve": "C1 fibres carried by the hypoglossal nerve",
+   "nerve": "C1 fibres carried by the hypoglossal nerve (CN XII), not via ansa cervicalis, and not hypoglossal fibres proper",
    "roots": "C1",
    "rootsLit": {
     "C1": 1
@@ -6137,13 +6144,13 @@
    "region": "hyoid",
    "group": "infrahyoid (strap) muscles",
    "origin": [
-    "Inferior belly: upper border of the scapula near the suprascapular notch"
+    "Inferior belly: upper border of the scapula near the suprascapular notch, to the intermediate tendon"
    ],
    "insertion": [
-    "Superior belly: lower border of the body of the hyoid (the two bellies meet at a tendon held to the clavicle)"
+    "Superior belly: from the intermediate tendon to the lower border of the body of the hyoid. The intermediate tendon is anchored by a deep cervical fascial sling to the clavicle and 1st rib"
    ],
    "nerve": "Ansa cervicalis",
-   "roots": "C1, C2, C3",
+   "roots": "C1, C2, C3 (superior belly mainly C1; inferior belly C2, C3, via ansa cervicalis)",
    "rootsLit": {
     "C1": 1,
     "C2": 1,
@@ -6171,7 +6178,7 @@
    "name": "Splenius capitis",
    "limb": "head_neck",
    "region": "neck_back",
-   "group": "superficial deep neck muscles",
+   "group": "superficial layer of intrinsic (deep) back muscles",
    "origin": [
     "Lower half of the ligamentum nuchae and spinous processes of C7 to T3"
    ],
@@ -6211,7 +6218,7 @@
    "name": "Splenius cervicis",
    "limb": "head_neck",
    "region": "neck_back",
-   "group": "superficial deep neck muscles",
+   "group": "superficial layer of intrinsic (deep) back muscles",
    "origin": [
     "Spinous processes of T3 to T6"
    ],
@@ -6227,7 +6234,7 @@
    "blood": "Occipital and deep cervical arteries",
    "actions": [
     "Both sides: extend the neck",
-    "One side: turns the neck to the same side"
+    "One side: bends the neck to the same side and turns the neck to the same side"
    ],
    "how": "The lower part of the splenius, ending on the upper cervical vertebrae instead of the skull.",
    "clinical": "Strained with splenius capitis in neck sprain.",
@@ -6564,7 +6571,8 @@
    "region": "jaw",
    "group": "muscles of mastication",
    "origin": [
-    "Lower border and inner surface of the zygomatic arch"
+    "Superficial part: zygomatic process of maxilla and anterior two-thirds of lower border of zygomatic arch",
+    "Deep part: posterior third/medial surface of zygomatic arch"
    ],
    "insertion": [
     "Lateral surface of the ramus and angle of the mandible"
@@ -6577,7 +6585,7 @@
     "Closes the jaw (elevates the mandible)",
     "Superficial fibres help push the jaw forward"
    ],
-   "how": "The strongest muscle for its size. You can feel it harden at the angle of the jaw when you clench.",
+   "how": "A powerful jaw-closing muscle; you can feel it harden at the angle of the jaw when you clench. Bite force is produced by masseter, temporalis and medial pterygoid together.",
    "clinical": "Grows large with tooth grinding (bruxism); spasm (trismus) limits mouth opening in tetanus or a dental infection.",
    "daily": "Biting and chewing.",
    "gym": "No direct gym work.",
@@ -6607,7 +6615,7 @@
    "nerve": "Deep temporal nerves (CN V3)",
    "roots": "",
    "rootsLit": {},
-   "blood": "Deep temporal arteries (from the maxillary artery), superficial temporal artery",
+   "blood": "Anterior and posterior deep temporal arteries (from maxillary artery) and middle temporal artery (from superficial temporal artery)",
    "actions": [
     "Closes the jaw",
     "Posterior fibres pull the jaw back"
@@ -6648,7 +6656,7 @@
     "Pulls the jaw forward and opens the mouth",
     "One side: swings the jaw to the opposite side (grinding)"
    ],
-   "how": "The only chewing muscle that opens the mouth. It pulls the head of the mandible and the disc forward.",
+   "how": "The only muscle of mastication that depresses (opens) and protrudes the mandible; suprahyoid muscles also help depress the mandible when the hyoid is fixed. It pulls the head of the mandible and the disc forward.",
    "clinical": "Disc problems of the jaw joint (clicking) are linked to its pull on the articular disc.",
    "daily": "Opening the mouth, chewing side to side.",
    "gym": "No direct gym work.",
@@ -6687,7 +6695,7 @@
     "One side: swings the jaw to the opposite side"
    ],
    "how": "Sits inside the ramus like a mirror of the masseter outside it, forming a sling around the angle of the jaw.",
-   "clinical": "An inferior alveolar nerve block is given in the space between it and the ramus.",
+   "clinical": "An inferior alveolar nerve block is given in the pterygomandibular space, between this muscle and the ramus of the mandible.",
    "daily": "Biting and chewing.",
    "gym": "No direct gym work.",
    "joints": [
@@ -6704,7 +6712,7 @@
   },
   {
    "id": "occipitofrontalis",
-   "name": "Occipitofrontalis (frontal belly)",
+   "name": "Frontal belly of occipitofrontalis (frontalis)",
    "limb": "head_neck",
    "region": "face",
    "group": "muscles of the scalp",
@@ -6753,7 +6761,7 @@
     "Closes the eyelids: gently (palpebral part) or tightly (orbital part)",
     "Helps tears drain"
    ],
-   "how": "A ring of muscle around the eye: the inner ring blinks, the outer ring screws the eye shut.",
+   "how": "A ring of muscle around the eye in three parts: palpebral part blinks gently, orbital part screws the eye shut, and the small lacrimal part (deep, from lacrimal bone) helps tear drainage.",
    "clinical": "In facial palsy the eye cannot close, so the cornea dries; this is why the eye is protected after Bell palsy.",
    "daily": "Blinking, squinting.",
    "gym": "No gym work.",
@@ -6808,10 +6816,10 @@
    "insertion": [
     "Skin between the eyebrows"
    ],
-   "nerve": "Facial nerve (CN VII)",
+   "nerve": "Temporal, lower zygomatic and/or buccal branches of the facial nerve (CN VII), branch pattern varies",
    "roots": "",
    "rootsLit": {},
-   "blood": "Dorsal nasal artery",
+   "blood": "Angular and lateral nasal branches of the facial artery (with anastomosis from dorsal nasal artery)",
    "actions": [
     "Pulls the skin between the eyebrows down (horizontal lines at the root of the nose)"
    ],
@@ -6834,7 +6842,8 @@
    "region": "face",
    "group": "muscles of the nose",
    "origin": [
-    "Maxilla, above the canine and incisor teeth"
+    "Transverse part: maxilla lateral to the nose",
+    "Alar part: maxilla above the lateral incisor tooth"
    ],
    "insertion": [
     "Nasal cartilages (transverse part over the bridge, alar part to the nostril)"
@@ -6966,7 +6975,7 @@
    "insertion": [
     "Skin and muscle of the upper lip"
    ],
-   "nerve": "Buccal branch of the facial nerve (CN VII)",
+   "nerve": "Zygomatic and buccal branches of the facial nerve (CN VII)",
    "roots": "",
    "rootsLit": {},
    "blood": "Facial and infraorbital arteries",
@@ -6997,7 +7006,7 @@
    "insertion": [
     "Corner of the mouth (modiolus)"
    ],
-   "nerve": "Buccal branch of the facial nerve (CN VII)",
+   "nerve": "Buccal (and zygomatic) branches of the facial nerve (CN VII)",
    "roots": "",
    "rootsLit": {},
    "blood": "Facial and infraorbital arteries",
@@ -7130,7 +7139,7 @@
    "actions": [
     "Lifts and wrinkles the skin of the chin and pushes the lower lip out (pouting)"
    ],
-   "how": "A small cone in the chin, the only facial muscle that lifts the lower lip.",
+   "how": "A small cone in the chin; it is the main muscle that lifts the chin skin and protrudes/elevates the lower lip in pouting.",
    "clinical": "Overactive mentalis gives a dimpled \"orange peel\" chin.",
    "daily": "Pouting, doubting.",
    "gym": "No gym work.",
@@ -7141,6 +7150,77 @@
    "move": "pout",
    "colour": "#cc5a1f",
    "notes": []
+  },
+  {
+   "id": "buccinator",
+   "name": "Buccinator",
+   "limb": "head_neck",
+   "region": "face",
+   "group": "muscles around the mouth",
+   "origin": [
+    "Outer surfaces of the alveolar processes of the maxilla and mandible opposite the molar teeth, and the pterygomandibular raphe"
+   ],
+   "insertion": [
+    "Fibres converge into orbicularis oris at the angle of the mouth (modiolus): upper fibres pass straight to the upper lip, lower fibres straight to the lower lip, and the middle fibres decussate, upper middle fibres to the lower lip, lower middle fibres to the upper lip"
+   ],
+   "nerve": "Buccal branches of the facial nerve (CN VII)",
+   "roots": "",
+   "rootsLit": {},
+   "blood": "Buccal artery (maxillary) and facial artery",
+   "actions": [
+    "Presses the cheek against the teeth",
+    "Helps in blowing, sucking and keeping food between the teeth in chewing"
+   ],
+   "how": "The deep muscle of the cheek wall. The parotid duct pierces it opposite the upper second molar tooth to open into the mouth.",
+   "clinical": "Weakness in facial nerve palsy lets food collect between cheek and teeth; the parotid duct opening is a landmark inside the cheek.",
+   "daily": "Blowing out a candle; sucking through a straw.",
+   "gym": "No gym work.",
+   "joints": [],
+   "roles": {},
+   "move": "",
+   "colour": "#c0392b",
+   "notes": [],
+   "noModel": true
+  },
+  {
+   "id": "longissimus_cervicis",
+   "name": "Longissimus cervicis",
+   "limb": "head_neck",
+   "region": "neck_back",
+   "group": "erector spinae",
+   "origin": [
+    "Transverse processes of T1 to T5"
+   ],
+   "insertion": [
+    "Posterior tubercles of the transverse processes of C2 to C6"
+   ],
+   "nerve": "Dorsal rami of cervical and upper thoracic spinal nerves",
+   "roots": "Segmental dorsal rami (cervical/upper thoracic)",
+   "rootsLit": {},
+   "blood": "Deep cervical and occipital arteries; posterior intercostal arteries below",
+   "actions": [
+    "Extends the neck",
+    "Bends the neck to the same side"
+   ],
+   "how": "The neck part of the longissimus column of erector spinae, between longissimus thoracis below and longissimus capitis above.",
+   "clinical": "Part of the neck extensors that hold the head and neck against gravity; strained in neck pain.",
+   "daily": "Holding the head up, looking up.",
+   "gym": "Neck extension.",
+   "joints": [],
+   "roles": {},
+   "move": "",
+   "colour": "#8e44ad",
+   "notes": [],
+   "noModel": true
   }
+ ],
+ "references": [
+  "Drake RL, Vogl AW, Mitchell AWM. Gray's Anatomy for Students. 5th edition (2024). Elsevier.",
+  "Standring S (ed). Gray's Anatomy: The Anatomical Basis of Clinical Practice. 41st edition (2016), the edition used for this review. Elsevier. (Newer 42nd and 43rd editions exist; 43rd published October 2025.)",
+  "Dalley AF, Agur AMR, Moore KL. Moore's Clinically Oriented Anatomy. 9th edition (2022). Wolters Kluwer.",
+  "Wineski LE. Snell's Clinical Anatomy by Regions. 10th edition (2019). Wolters Kluwer.",
+  "Chaurasia BD; Garg K (chief editor). B D Chaurasia's Human Anatomy. Volume 1: Upper Limb and Thorax. 10th edition (2025). CBS Publishers & Distributors. (Volumes 1–3 of 4 used; Volume 4 is Brain–Neuroanatomy.)",
+  "Chaurasia BD; Garg K (chief editor). B D Chaurasia's Human Anatomy. Volume 2: Lower Limb, Abdomen and Pelvis. 10th edition (2025). CBS Publishers & Distributors.",
+  "Chaurasia BD; Garg K (chief editor). B D Chaurasia's Human Anatomy. Volume 3: Head and Neck. 10th edition (2025). CBS Publishers & Distributors."
  ]
 }

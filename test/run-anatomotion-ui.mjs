@@ -312,8 +312,8 @@ try {
         await click('.am-root.on [data-am="tog"][data-id="nerve"]'); await sleep(900);
         const roots = await ev(`(() => { const r = document.getElementById('amRoots'); if (!r || r.hidden) return null;
           const lit = {}; r.querySelectorAll('.am-rt').forEach((s) => { lit[s.textContent] = +getComputedStyle(s).getPropertyValue('--lit') || 0; }); return lit; })()`);
-        ok(roots && roots.C7 === 1 && roots.C8 === 1 && !roots.C5 && !roots.C6, `${tag}: supinator roots: C7, C8 (owner check) (${JSON.stringify(roots)})`);
-        ok(await ev(`/Roots: C7, C8/.test(document.querySelector('.am-panel').innerText)`), `${tag}: supinator roots text`);
+        ok(roots && roots.C5 === 1 && roots.C6 === 1 && !roots.C7 && !roots.C8, `${tag}: supinator roots: C5, C6 mainly C6 (signed-off v3, Chaurasia) (${JSON.stringify(roots)})`);
+        ok(await ev(`/Roots: C5, C6/.test(document.querySelector('.am-panel').innerText)`), `${tag}: supinator roots text`);
         await shot(`${tag}-supinator-nerve`);
         await click('.am-root.on [data-am="tog"][data-id="nerve"]');
         await click('.am-root.on [data-am="tog"][data-id="artery"]'); await sleep(900);
