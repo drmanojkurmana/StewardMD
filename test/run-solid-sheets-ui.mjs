@@ -63,6 +63,7 @@ const call = (method, params = {}) => new Promise((resolve) => {
 });
 const ev = async (expression) => {
   const r = await call('Runtime.evaluate', { expression: `(() => { try { return (${expression}); } catch (e) { return { __evalErr: String(e) }; } })()`, returnByValue: true });
+  if (r.result?.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails).slice(0, 300));
   const v = r.result?.result?.value;
   if (v && typeof v === 'object' && v.__evalErr) throw new Error(v.__evalErr);
   return v;
@@ -88,7 +89,7 @@ const ALPHA = String.raw`window.__alpha = function (el) {
   var s = getComputedStyle(el).backgroundColor, k = s.match(/color\(srgb\s+([^)]+)\)/);
   if (k) { var q = k[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return q.length > 3 ? q[3] : 1; }
   var m = s.match(/rgba?\(([^)]+)\)/); if (!m) return 0; var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return p.length > 3 ? p[3] : 1;
-};`;
+}`;
 
 try {
   let version;
