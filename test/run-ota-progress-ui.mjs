@@ -340,7 +340,7 @@ try {
   ok(back.downloads === 1, "still one download: " + back.downloads);
   ok(/use the rest of the app/.test(back.note) && !/Keep the app open/.test(back.note), "the card says he can use the rest of the app: " + back.note);
   if (shot) { const r = await call("Page.captureScreenshot", { format: "jpeg", quality: 80 }); (await import("node:fs")).writeFileSync(shot + "/otp-rejoin-phone-light.jpg", Buffer.from(r.result.data, "base64")); }
-  await ev(`try { while (window.SMD_SWIPE_BACK && SMD_SWIPE_BACK.goBack()) {} } catch (e) {} var s = document.getElementById("sbrSettings"); if (s) s.remove(); return 1;`); await sleep(600);
+  await ev(`try { for (var k = 0; k < 4 && document.getElementById("sbrSettings") && window.SMD_SWIPE_BACK && SMD_SWIPE_BACK.goBack(); k++) {} } catch (e) {} var s = document.getElementById("sbrSettings"); if (s) s.remove(); return 1;`); await sleep(600);
   // It lands while he is on Home: nothing restarts; the update waits for the restart question.
   await ev(`window.__finishDownload(); return 1;`); await sleep(800);
   const landed = await J(`return JSON.stringify({ sets: window.__calls.filter(function (c) { return c[0] === "set"; }).length, ready: SMD_OTA.ready() && SMD_OTA.ready().version });`);
