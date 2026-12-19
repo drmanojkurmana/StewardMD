@@ -699,6 +699,15 @@ test("everyday questions 2026-12-19: scabies, migraine prevention, melaena, acne
   is("acne-vulgaris", "26f acne face 2 yrs. cream");
   is("dyslipidaemia-management-india", "48m ldl 190, diabetes. statin dose"); not("dyslipidaemia-management-india", "ldl 160 on statin, muscle pain, ck 3000. start again?");
 });
+test("new pages 2026-12-19: hip fracture, mastitis in breastfeeding and painful diabetic neuropathy open from everyday wording, near misses do not", () => {
+  const is = (id, ...qs) => qs.forEach((q) => assert.equal(chat(q)[0], id, q)), not = (id, ...qs) => qs.forEach((q) => assert.notEqual(chat(q)[0], id, q));
+  is("hip-fracture", "72f fell in bathroom, hip pain, leg short and externally rotated. next?", "80m fall, can't stand, groin pain, xray normal. what next", "nof fracture on clopidogrel, when to operate");
+  not("hip-fracture", "child 6 yr hip pain fever not walking", "22m fell from bike, hip pain", "femoral neck dexa -2.8, treatment");
+  is("lactational-mastitis", "breastfeeding 3 weeks, breast red painful fever 101. antibiotic?", "lactating mother breast pain and fever, stop feeding?", "mastitis penicillin allergy");
+  not("lactational-mastitis", "breastfeeding mother, breast red swelling with pus, abscess", "45f breast red not breastfeeding, nipple retracted", "fever, breastfeeding 10 days, foul lochia", "breastfeeding mother, red painful eye");
+  is("painful-diabetic-neuropathy", "diabetic 12 years burning feet at night, tablet?", "58m dm, tingling and burning in both feet, creat 2.4, which drug", "pregabalin or duloxetine for diabetic nerve pain");
+  not("painful-diabetic-neuropathy", "burning feet, not diabetic, alcoholic", "trigeminal neuralgia drug", "diabetic foot ulcer with pus antibiotic", "diabetic on metformin 10 yrs, numb feet, b12 low", "diabetic, sudden numb left leg and arm");
+});
 test("simple vivax leads with chloroquine, severe vivax with IV artesunate, on both page routes", async () => {
   const first = async (q) => { const p = { question: q, asked: q, history: [] }; return (await Promise.all([L.decisiveTop(p, { pack: "compact" }), L.protocolSays(p)])).filter(Boolean).map((t) => t.split("\n").find((x) => x.startsWith("- "))); };
   for (const q of ["p vivax, 20f, breastfeeding. which tablets", "25m fever 4 days, chills on alternate days, smear shows p vivax. treatment?"]) { const r = await first(q); assert.ok(r.length); r.forEach((x) => assert.match(x, /^- Chloroquine 25 mg/, q)); }
