@@ -13382,3 +13382,9 @@ The fourth pack completes the whole body (167 muscles). Facial muscles insert in
 so each one pulls a hidden marker segment (the mouth corner, lips, chin, eyebrow, root of the nose) that slides the way
 the muscle acts; the muscle mesh stretches and shortens with it. Sphincters (orbicularis oculi and oris) and nasalis
 are shown working in place.
+
+## 2026-12-19 AnatoMotion stage 5: drawn 3D nerves from Z-Anatomy
+Owner said yes ("a") to drawn nerve paths. BodyParts3D has no limb nerves; Z-Anatomy (already in the app's atlas) does.
+Each pack now carries its nerves, skinned over the bones like the arteries so they bend with the joints. A muscle lights
+its nerve and the trunk it branches from (pattern match on the motor nerve text, so the facts stay the one source).
+Nerves with no 3D model are not invented: those muscles keep the nerve name and root strip, with a one-line note.

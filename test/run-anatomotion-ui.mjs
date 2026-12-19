@@ -24,6 +24,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+const NLIT = `(() => { const e = window.ANATOMOTION._test.engine; return e.nerves.filter((n) => n.userData.on && n.visible).map((n) => n.userData.key).sort().join(','); })()`;
 
 const BEFORE = process.env.BEFORE_ROOT || '';
 const repo = BEFORE ? (BEFORE.endsWith('/') ? BEFORE : BEFORE + '/') : fileURLToPath(new URL('../', import.meta.url));
@@ -314,6 +315,7 @@ try {
           const lit = {}; r.querySelectorAll('.am-rt').forEach((s) => { lit[s.textContent] = +getComputedStyle(s).getPropertyValue('--lit') || 0; }); return lit; })()`);
         ok(roots && roots.C7 === 1 && roots.C8 === 1 && !roots.C5 && !roots.C6, `${tag}: supinator roots: C7, C8 (owner check) (${JSON.stringify(roots)})`);
         ok(await ev(`/Roots: C7, C8/.test(document.querySelector('.am-panel').innerText)`), `${tag}: supinator roots text`);
+        const sn = await ev(NLIT); ok(sn === 'plexus,radial,radial_deep', `${tag}: supinator lights the deep branch, radial nerve and plexus in 3D (${sn})`);
         await shot(`${tag}-supinator-nerve`);
         await click('.am-root.on [data-am="tog"][data-id="nerve"]');
         await click('.am-root.on [data-am="tog"][data-id="artery"]'); await sleep(900);
@@ -348,6 +350,7 @@ try {
           const lr = await ev(`(() => { const r = document.getElementById('amRoots'); if (!r || r.hidden) return null;
             const lit = {}; r.querySelectorAll('.am-rt').forEach((s) => { lit[s.textContent] = +getComputedStyle(s).getPropertyValue('--lit') || 0; }); return lit; })()`);
           ok(lr && lr.L5 === 1 && lr.S1 === 1 && lr.S2 === 1 && !lr.C5 && lr.L1 === 0, `${tag}: leg roots strip runs L1 to S3 (${JSON.stringify(lr)})`);
+          const bn = await ev(NLIT); ok(bn === 'common_fibular,sciatic', `${tag}: biceps femoris lights the sciatic and common fibular nerves (${bn})`);
           await shot(`${tag}-biceps_femoris-nerve`);
           await click('.am-root.on [data-am="tog"][data-id="nerve"]');
           await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(500);
@@ -378,6 +381,7 @@ try {
           const dr = await ev(`(() => { const r = document.getElementById('amRoots'); if (!r || r.hidden) return null;
             const lit = {}; r.querySelectorAll('.am-rt').forEach((s) => { lit[s.textContent] = +getComputedStyle(s).getPropertyValue('--lit') || 0; }); return lit; })()`);
           ok(dr && dr.C3 === 1 && dr.C4 === 1 && dr.C5 === 1 && !dr.T7 && !dr.L1, `${tag}: diaphragm roots strip shows C3, C4, C5 (${JSON.stringify(dr)})`);
+          const dn = await ev(NLIT); ok(dn === '' && await ev(`!!document.querySelector('#amRoots .am-nodraw')`), `${tag}: diaphragm (phrenic, no model) lights no nerve and says so (${dn})`);
           await shot(`${tag}-diaphragm-nerve`);
           await click('.am-root.on [data-am="tog"][data-id="nerve"]');
           await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(500);
@@ -406,6 +410,7 @@ try {
           await pickMuscle('masseter', 400);
           await click('.am-root.on [data-am="tog"][data-id="nerve"]'); await sleep(900);
           ok(await ev(`(() => { const r = document.getElementById('amRoots'); return !!r && !r.hidden && /cranial nerve/.test(r.textContent) && !r.querySelector('.am-rt'); })()`), `${tag}: masseter says its nerve is a cranial nerve (no unlit strip)`);
+          const mn = await ev(NLIT); ok(mn === 'v3', `${tag}: masseter lights the mandibular nerve (${mn})`);
           await shot(`${tag}-masseter-nerve`);
           await click('.am-root.on [data-am="tog"][data-id="nerve"]');
           await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(500);

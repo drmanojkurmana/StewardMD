@@ -306,8 +306,54 @@ a_w = np.take_along_axis(Wa, oa, 1); a_w /= a_w.sum(1, keepdims=True)
 a_q = np.round(a_w * 255).astype(np.int32); a_q[:, 0] += 255 - a_q.sum(1); a_q = np.clip(a_q, 0, 255).astype(np.uint8)
 print('arteries verts', len(ap), 'tris', len(at))
 
+# ---------------------------------------------------------------- nerves (Z-Anatomy, skinned like the arteries)
+# NERVES (limb file): (key, label, [Z-Anatomy part names], match, parent). match is a case-insensitive pattern the app
+# tests against a muscle's nerve text; parent is the nerve it branches from (lit with it, so the path runs back to the
+# plexus or trunk). NERVE_CHAIN: the segments a nerve may ride. Z-Anatomy is shifted onto BodyParts3D like the muscles.
+_ZA = {}
+def za_parts(names):
+    """Several Z-Anatomy parts in one pass over the chunks (cached)."""
+    man = json.load(open(os.path.join(ROOT, 'atlas/3d/manifest.json')))
+    ids = {p[0]: i for i, p in enumerate(man['parts'])}
+    want = [ids[n] for n in names]
+    if not _ZA:
+        for c in man['chunks']:
+            if not c['id'].startswith('za-'): continue
+            raw = gzip.open(os.path.join(ROOT, c['url'].lstrip('/'))).read()
+            _ZA[c['id']] = (np.frombuffer(raw, '<u2', c['v'], c['pid']),
+                            np.frombuffer(raw, '<f4', c['v'] * 3, c['pos']).reshape(-1, 3).astype(np.float64),
+                            np.frombuffer(raw, '<u4', c['i'], c['idx']).astype(np.int64).reshape(-1, 3))
+    P, T, o = [], [], 0
+    for pid, pos, tri in _ZA.values():
+        t = tri[np.isin(pid[tri[:, 0]], want)]
+        if not len(t): continue
+        used = np.unique(t); remap = -np.ones(len(pos), np.int64); remap[used] = np.arange(len(used))
+        P.append(pos[used]); T.append(remap[t] + o); o += len(used)
+    return np.concatenate(P), np.concatenate(T)
+
+def skin_free(pos, tri, chain, fall=0.008):
+    D = np.stack([mind(pos, bone_points([k for k, b in BONE.items() if b['seg'] == s and not b.get('hide')])) for s in chain], 1)
+    W = smooth_weights(np.exp(-(D - D.min(1, keepdims=True)) / fall), tri, 20)
+    W /= W.sum(1, keepdims=True); o = np.argsort(-W, 1)[:, :4]
+    idx = np.take(np.array(chain), o).astype(np.uint8)
+    w = np.take_along_axis(W, o, 1); w /= w.sum(1, keepdims=True)
+    q = np.round(w * 255).astype(np.int32); q[:, 0] += 255 - q.sum(1)
+    return np.concatenate([idx, np.clip(q, 0, 255).astype(np.uint8)], 1)
+
+NRV = []
+if globals().get('NERVES'):
+    if 'ZA_OFFSET' in globals(): z_off = ZA_OFFSET
+    else:
+        zh, zt, _ = za_part(ZA_REF[1]); z_off = BONE[ZA_REF[0]]['pos'].mean(0) - weld(zh, zt)[0].mean(0)
+    chain = globals().get('NERVE_CHAIN', art_chain)
+    for key, label, parts, match, parent in NERVES:
+        npos, ntri = za_parts(['ZA_' + n for n in parts])
+        npos, ntri = prep(npos + z_off, ntri, 1200)
+        NRV.append(dict(key=key, label=label, match=match, parent=parent, pos=npos, tri=ntri, skin=skin_free(npos, ntri, chain)))
+        print('nerve %-22s verts %5d tris %5d' % (key, len(npos), len(ntri)))
+
 # ---------------------------------------------------------------- write
-allp = np.concatenate([b['pos'] for b in BONE.values()] + [m['pos'] for m in MUS.values() if m] + [ap])
+allp = np.concatenate([b['pos'] for b in BONE.values()] + [m['pos'] for m in MUS.values() if m] + [ap] + [n['pos'] for n in NRV])
 lo, hi = allp.min(0) - 0.001, allp.max(0) + 0.001
 def q16(p): return np.round((p - lo) / (hi - lo) * 65535).astype('<u2')
 
@@ -347,6 +393,11 @@ for mid, fjs, okey, ikey in MUSCLES:
 
 art_out = dict(label=ART_LABEL); art_out.update(put_mesh(ap, at)); art_out['skin'] = put(np.concatenate([a_idx, a_q], 1))
 art_out['names'] = sorted({n for _, n in ART})
+nerves_out = []
+for n in NRV:
+    e = dict(key=n['key'], label=n['label'], match=n['match'])
+    if n['parent']: e['parent'] = n['parent']
+    e.update(put_mesh(n['pos'], n['tri'])); e['skin'] = put(n['skin']); nerves_out.append(e)
 
 joints_out = {}
 for k, j in J.items():
@@ -360,12 +411,12 @@ fname = NAME + '.%s.bin.gz' % sha[:8]
 print('pack', fname)
 man = dict(version=1, region=REGION, side='right', frame='metres; x = patient left, y = superior, z = anterior (RadioAnatome 3D frame)',
            bin=fname, bytes=len(raw), gz=len(gz), sha256=sha, qlo=r6(lo), qhi=r6(hi),
-           segs=SEGS, parent=PARENT, joints=joints_out, bones=bones_out, muscles=muscles_out, arteries=art_out,
+           segs=SEGS, parent=PARENT, joints=joints_out, bones=bones_out, muscles=muscles_out, arteries=art_out, nerves=nerves_out,
            marks={k: (r6(v) if hasattr(v, '__len__') else round(float(v), 5)) for k, v in MARKS.items()},
            credit=credit)
 print('raw %.1f MB  gz %.1f MB  bones %d muscles %d (with mesh %d)' % (
     len(raw) / 1e6, len(gz) / 1e6, len(bones_out), len(muscles_out), sum(1 for m in muscles_out if m['mesh'])))
-tris = sum(b['ni'] for b in bones_out) // 3 + sum(m.get('ni', 0) for m in muscles_out) // 3 + art_out['ni'] // 3
+tris = sum(b['ni'] for b in bones_out) // 3 + sum(m.get('ni', 0) for m in muscles_out) // 3 + art_out['ni'] // 3 + sum(n['ni'] for n in nerves_out) // 3
 print('triangles', tris, ' bones', sum(b['ni'] for b in bones_out) // 3, ' muscles', sum(m.get('ni', 0) for m in muscles_out) // 3)
 if WRITE:
     os.makedirs(OUT, exist_ok=True)

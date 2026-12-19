@@ -184,6 +184,14 @@ ART = [('FJ1931', 'Descending thoracic aorta'), ('FJ1932', 'Abdominal aorta'), (
 ap, at = merge([prep(*dag(fj), 1500) for fj, _ in ART])
 limb_keys = ['hip', 'sacrum'] + [v[0] for v in VERT] + ['rr%d' % i for i in range(1, 13)] + ['sternum_body', 'xiphoid']
 art_chain = [SEG['pelvis']] + [SEG[v[0]] for v in VERT] + [SEG['rr%d' % i] for i in range(1, 13)] + [SEG['sternum']]
+
+# ---------------------------------------------------------------- nerves (Z-Anatomy, right side)
+ZA_OFFSET = _off
+NERVES = [(k, l, [p + '_r' for p in ps], m, par) for k, l, ps, m, par in [
+    ('intercostal', 'Intercostal and subcostal nerves', ['Intercostal_nerves'], 'intercostal|thoracoabdominal|subcostal|lower six thoracic', None),
+    ('iliohypogastric', 'Iliohypogastric nerve', ['Iliohypogastric_nerve'], 'iliohypogastric', None),
+    ('ilioinguinal', 'Ilioinguinal nerve', ['Ilio_inguinal_nerve'], 'ilioinguinal|ilio-inguinal', None),
+    ('pudendal', 'Pudendal nerve', ['Pudendal_nerve'], 'pudendal', None)]]
 ART_LABEL = 'Arteries of the trunk wall'
 CREDIT = ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. '
           'Smoothed, recoloured, rigged and animated by StewardMD.',

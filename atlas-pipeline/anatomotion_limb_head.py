@@ -222,6 +222,15 @@ for pat in (r'^right common carotid artery$', r'^right external carotid artery$'
 ap, at = merge([prep(*dag(fj), 1500) for fj, _ in ART])
 limb_keys = ['t1', 'manubrium', 'clavicle', 'c7', 'c6', 'c5', 'c4', 'c3', 'axis', 'atlas', 'mandible', 'hyoid'] + [k for k, _, _ in SKULL]
 art_chain = [SEG['base'], SEG['c7'], SEG['c6'], SEG['c5'], SEG['c4'], SEG['c3'], SEG['axis'], SEG['atlas'], SEG['skull'], SEG['mandible']]
+
+# ---------------------------------------------------------------- nerves (Z-Anatomy, right side)
+ZA_OFFSET = _off
+NERVES = [(k, l, [p + '_r' for p in ps], m, par) for k, l, ps, m, par in [
+    ('facial', 'Facial nerve (CN VII)', ['Facial_nerve_VII'], 'facial nerve', None),
+    ('v3', 'Mandibular nerve, motor part (CN V3)', ['Motor_root_of_trigeminal_nerve', 'Trigeminal_nerve_V', 'Anterior_division_of_mandibular_nerve'], 'CN V3|masseteric|pterygoid|deep temporal', None),
+    ('mylohyoid', 'Nerve to mylohyoid', ['Nerve_to_mylohyoid_muscle'], 'mylohyoid', 'v3'),
+    ('hypoglossal', 'Hypoglossal nerve (CN XII), carrying C1', ['Hypoglossal_nerve_XII'], 'hypoglossal', None),
+    ('accessory', 'Spinal accessory nerve (CN XI)', ['Accessory_nerve_XI'], 'accessory nerve', None)]]
 ART_LABEL = 'Arteries of the head and neck'
 CREDIT = ['Bones, teeth, two neck muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under '
           'CC BY 4.0. Smoothed, recoloured, rigged and animated by StewardMD.',
