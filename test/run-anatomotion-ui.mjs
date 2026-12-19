@@ -164,7 +164,17 @@ const DRAWN = `new Promise((res) => requestAnimationFrame(() => { try {
   const w = 160, h = Math.round(160 * c.height / c.width), k = document.createElement('canvas'); k.width = w; k.height = h;
   const g = k.getContext('2d'); g.drawImage(c, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data;
   let lit = 0, red = 0; for (let i = 0; i < d.length; i += 4) { const L = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; if (L > 90) lit++; if (d[i] > 120 && d[i] > d[i + 1] * 1.6) red++; }
-  res({ lit: lit / (w * h), red: red / (w * h) }); } catch (e) { res(String(e)); } }))`;
+  let out = { lit: lit / (w * h), red: red / (w * h) };
+  // Software WebGL in CI sometimes hands drawImage an empty drawing buffer (the picture taken a moment later is drawn).
+  // Then read the same view back from an off-screen target instead, which does not depend on the presented buffer.
+  if (out.lit <= 0.02) {
+    const E = window.ANATOMOTION._test.engine, T3 = window.ANATOMOTION._test.THREE, rt = new T3.WebGLRenderTarget(w, h);
+    E.renderer.setRenderTarget(rt); E.renderer.render(E.scene, E.camera); const px = new Uint8Array(w * h * 4);
+    E.renderer.readRenderTargetPixels(rt, 0, 0, w, h, px); E.renderer.setRenderTarget(null); rt.dispose();
+    let l2 = 0, r2 = 0; for (let i = 0; i < px.length; i += 4) { const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; if (L > 90) l2++; if (px[i] > 120 && px[i] > px[i + 1] * 1.6) r2++; }
+    out = { lit: l2 / (w * h), red: r2 / (w * h), offscreen: true };
+  }
+  res(out); } catch (e) { res(String(e)); } }))`;
 const T = `window.ANATOMOTION._test`;
 
 async function openModule() {
