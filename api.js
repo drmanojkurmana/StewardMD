@@ -1468,7 +1468,7 @@
       }).join(""));
     }
     if (MP) H += MP.verifyHTML(g);
-    H += S('📚', 'References', 'Source', '<div class="gd-src">' + (g.refs || []).map(function (r) { return '<a href="' + r[1] + '" target="_blank">' + esc(r[0]) + '</a>'; }).join(" · ") + '</div><div class="gd-foot">' + esc(g.footer || "Faithful summary - pending clinician sign-off; verify locally. Full official label preserved internally.") + '</div>');
+    H += S('📚', 'References', 'Source', '<div class="gd-src">' + (g.refs || []).map(function (r) { return '<a href="' + r[1] + '" target="_blank">' + esc(r[0]) + '</a>'; }).join(" · ") + '</div>' + ((g.refs || []).some(function (r) { return /fda|dailymed/i.test(r[0] + " " + r[1]); }) ? '<div class="gd-foot">Doses are based on the US FDA drug label.</div>' : '') + '<div class="gd-foot">' + esc(g.footer || "Faithful summary - pending clinician sign-off; verify locally. Full official label preserved internally.") + '</div>');
     return H;
   }
   function parseGold(s) { try { return JSON.parse(s); } catch (e) { return null; } }

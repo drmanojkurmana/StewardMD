@@ -19,10 +19,16 @@ test("clean: strips AI model names, keeps real people", () => {
 
 test("describe: AI-made and in-house pictures read StewardMD original, never a model name", () => {
   const ai = A.describe({ cr: "AI-generated with Google Gemini, 2026-11" });
-  assert.deepEqual([ai.own, ai.who, ai.ai], [true, "StewardMD original", true]);
-  assert.equal(A.describe({ cr: "StewardMD" }).who, "StewardMD original");
-  assert.equal(A.describe({ cr: "MAIKNOWLEDGE LLP (original SVG authored with Claude)" }).who, "StewardMD original");
-  assert.equal(A.describe({ cr: "Redrawn after Smith 2019" }).who, "StewardMD redrawn figure");
+  assert.deepEqual([ai.own, ai.who, ai.label, ai.ai], [true, "StewardMD Original", "StewardMD Original", true]);
+  assert.equal(A.describe({ cr: "StewardMD" }).who, "StewardMD Original");
+  assert.equal(A.describe({ cr: "MAIKNOWLEDGE LLP (original SVG authored with Claude)" }).who, "StewardMD Original");
+  assert.equal(A.describe({ cr: "Redrawn after Smith 2019" }).who, "StewardMD Original", "redrawn reads StewardMD Original (owner 2026-12-19)");
+  assert.equal(A.label({ cr: "StewardMD original", li: "StewardMD original", o: "stewardmd" }), "StewardMD Original");
+  assert.equal(A.label({ cr: "Nephron", li: "CC BY-SA 3.0" }), "Creative Commons");
+  assert.equal(A.label({ li: "Public domain" }), "Creative Commons");
+  assert.equal(A.label({ o: "commons" }), "Creative Commons");
+  assert.equal(A.label({ cr: "Surawicz B, Chou Electrocardiography" }), "", "no licence recorded: no false label");
+  assert.equal(A.label({}), "");
   const out = A.describe({ cr: "Nephron", li: "CC BY-SA 3.0", u: "https://commons.wikimedia.org/wiki/File:X.jpg" });
   assert.deepEqual([out.own, out.who, out.li, out.u], [false, "Nephron", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:X.jpg"]);
   assert.equal(A.describe({ cr: "X", li: "CC BY 4.0", u: "javascript:alert(1)" }).u, "", "only https source links");
@@ -45,10 +51,11 @@ test("splitCaption: takes a plain credit tail, keeps teaching text", () => {
 test("link: one small button, credit kept in data only, nothing for an empty credit", () => {
   const html = A.link({ cr: "AI-generated with Google Gemini, 2026-11" });
   assert.match(html, /^<button type="button" class="smd-attrib" data-smd-attrib="/);
-  assert.match(html, />Image attribution and license<svg/);
+  assert.match(html, />StewardMD Original<svg/, "only the two labels show (owner 2026-12-19)");
   const visible = html.replace(/data-smd-attrib="[^"]*"/, "");
-  assert.doesNotMatch(visible, /gemini|stewardmd/i, "no credit text shows until tapped");
-  assert.match(A.link({ cr: "X", li: "CC BY 4.0", video: true }), />Video attribution and license/);
+  assert.doesNotMatch(visible, /gemini|redrawn/i, "no model or redrawn text shows");
+  assert.match(A.link({ cr: "Nephron", li: "CC BY-SA 3.0" }), />Creative Commons<svg/);
+  assert.match(A.link({ cr: "X", li: "CC BY 4.0", video: true }), />Creative Commons<svg/);
   assert.equal(A.link(null), "");
   assert.match(A.link({ cr: "a<b>", li: "CC BY 4.0" }, "smd-attrib-dark"), /class="smd-attrib smd-attrib-dark"/);
   assert.doesNotMatch(A.link({ cr: "a<b>\"", li: "CC BY 4.0" }), /a<b>/, "escaped");

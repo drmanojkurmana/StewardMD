@@ -931,7 +931,7 @@ function factsHtml(f) {
     '<div class="am-fact"><span class="am-dot org"></span><div><span class="am-k">Origin</span>' + f.origin.map(esc).join('<br>') + '</div></div>' +
     '<div class="am-fact"><span class="am-dot ins"></span><div><span class="am-k">Insertion</span>' + f.insertion.map(esc).join('<br>') + '</div></div>' +
     '<div class="am-fact"><span class="am-dot nrv"></span><div><span class="am-k">Nerve</span>' + esc(f.nerve) + (f.roots ? '<span class="am-roots-t">Roots: ' + esc(f.roots) + '</span>' : '') + '</div></div>' +
-    '<div class="am-fact"><span class="am-dot art"></span><div><span class="am-k">Blood supply</span>' + esc(f.blood) + '</div></div></div>';
+    '<div class="am-fact"><span class="am-dot art"></span><div><span class="am-k">Main blood supply</span>' + esc(f.blood) + '</div></div></div>';
 }
 function regionMuscles(r) { return F.muscles.filter(m => m.region === r); }
 function navHtml(f) {
@@ -946,7 +946,7 @@ function learnHtml(f) {
   const mvs = movesFor(f);
   const noMesh = !hasMesh(f.id);
   return navHtml(f) +
-    (noMesh ? '<div class="am-note">This muscle is too thin to have its own 3D model. Its facts are below.</div>' : '') +
+    (noMesh ? '<div class="am-note">No 3D model for this muscle yet. Its facts are below.</div>' : '') +
     (mvs.length ? '<div class="am-row2">' +
       '<button class="am-btn am-play" data-am="play" aria-label="' + (S.playing ? 'Pause' : 'Play') + '">' + ico(S.playing ? 'pause' : 'play_arrow') + '</button>' +
       mvs.map(id => { const mv = F.moves.find(x => x.id === id); return '<button class="am-chip" data-am="move" data-id="' + esc(id) + '" aria-pressed="' + (S.move === id) + '">' + esc(mv ? mv.label : id) + (f.roles[id] < 1 ? '<em>helps</em>' : '') + '</button>'; }).join('') +
@@ -1019,7 +1019,7 @@ function buildTest(f) {
   if (f.roots) qs.push(mcq('Which nerve roots supply it?', shortRoots(f), pickOthers(f, shortRoots, 3, seed + 'r'), seed + 'r'));
   qs.push(mcq('What is its main action?', mainAction(f), pickOthers(f, mainAction, 3, seed + 'a'), seed + 'a'));
   qs.push(mcq('Which clinical point belongs to the ' + f.name.toLowerCase() + '?', f.clinical, pickOthers(f, m => m.clinical, 2, seed + 'c'), seed + 'c'));
-  qs.push(mcq('What blood supply does it get?', f.blood, pickOthers(f, m => m.blood, 3, seed + 'b'), seed + 'b'));
+  qs.push(mcq('What is its main blood supply?', f.blood, pickOthers(f, m => m.blood, 3, seed + 'b'), seed + 'b'));
   return qs.slice(0, 6);
 }
 function startTest() {
@@ -1084,10 +1084,10 @@ function openSheet(on) {
 
 /* ---------------------------------------------------------------- info */
 function infoText() {
-  const credit = (M && M.credit) || ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
+  const credit = (M && M.credit) || ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. Smoothed, recoloured, rigged and animated by StewardMD.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
   return '<b>About AnatoMotion</b><p>Real 3D anatomy of the whole body in four parts: upper limb, lower limb, back and trunk, head and neck (right-side muscles, the diaphragm whole). Facial muscles move the soft tissue they pull on (the mouth corner, lips, chin and eyebrow), which is not drawn. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
     '<p>Turn on Nerve to see the nerves in yellow: the chosen muscle\'s nerve lights up with the trunk it branches from, and glows as the muscle works. They are drawn from Z-Anatomy and placed on the BodyParts3D bones. A few nerves have no 3D model (the phrenic nerve, ansa cervicalis, the dorsal rami, the inferior gluteal nerve, the nerve to obturator internus and the small direct branches of the spinal nerves), so those muscles show the nerve name and its roots only. Palmaris brevis has no scanned model in either 3D source, so it is modelled from its textbook position: a thin sheet from the palmar aponeurosis over the hypothenar muscles to the skin of the ulnar border.</p>' +
-    (F ? '<p>' + esc(F.statusNote) + ' Sources: ' + esc(F.sources.join('; ')) + '.</p>' : '') +
+    (F ? '<p>' + esc(F.statusNote) + '</p><p><b>References</b></p><ol class="am-refs">' + (F.references || F.sources || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ol>' : '') +
     '<p class="am-credit">' + credit.map(esc).join('<br>') + '</p>';
 }
 function toggleInfo() {

@@ -159,7 +159,7 @@
   function kidneyOn() { try { return root.localStorage.getItem("smd_maik_kidney") !== "0"; } catch (e) { return true; } }
   function composeAlso(p, a) {
     var items = [], drugs = (p.drugs || []).filter(function (d) { return a.line.test(d.dose || "") || a.line.test(d.notes || ""); });
-    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (a.line.test(x)) items.push(x); }); });
+    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (a.line.test(x)) items.push(s.kind === "pitfalls" ? "Mistake to avoid: " + x.charAt(0).toLowerCase() + x.slice(1) : x); }); });
     var out = ["**" + p.title + ": " + a.name + "**"], hit = items.length || drugs.length;
     if (!hit && !a.none) return null;
     if (!hit) out.push("This protocol has no advice specific to " + a.name + ". " + a.none);
@@ -192,7 +192,7 @@
   function named(q) {
     if (!_names && !_protos) { names().catch(none); protos().catch(none); return null; }
     var w = norm(q).split(" "), n, i, k;
-    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if (w[i - 1] !== "non" && ((_protos && _protos[k]) || (_names && _names[k]))) return k; }   // "non ST elevation MI" is not a STEMI
+    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if (w[i - 1] !== "non" && !(/hepatitis$/.test(k) && /^[a-e]$/.test(w[i + n] || "")) && ((_protos && _protos[k]) || (_names && _names[k]))) return k; }   // "non ST elevation MI" is not a STEMI, "acute hepatitis B" is not any acute hepatitis
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
     return m || "";
   }
@@ -225,16 +225,21 @@
     var p = _shards[h] ? Promise.resolve(_shards[h]) : getJSON("/kb/cards/" + (h < 10 ? "0" : "") + h + ".json").then(function (j) { _shards = {}; return (_shards[h] = j); });   // one shard kept
     return p.then(function (j) { return j[id] || null; });
   }
+  /* Plain "hepatitis B" opens the chronic page, with its limit said first. Named only here: protocolOf() stays empty, so a case of new jaundice is never handed the long-term plan. */
+  var HBV = /^(?:hep(?:atitis)? b|hbv)(?: infection)?$/, HBV_PAGE = "chronic hepatitis b";
+  var HBV_LEAD = "**For chronic hepatitis B only** (HBsAg positive for 6 months or more). Do not use this plan for new (acute) hepatitis B: that usually needs supportive care only. Get urgent hepatology advice if it is severe or fulminant (encephalopathy, INR above 1.5, rising bilirubin or ascites) or the patient is immunocompromised, where antivirals may be started.\n\n";
   /** {text, id, name} or null. history = [{q}] oldest first; a question with no subject of its own is about the last disease named.
    *  continues(q, earlier) says whether an unmatched earlier question ("duration?") was itself a follow-up, so it is looked past. */
   function answer(question, history, continues, urgent) {
     var ask = parse(question);
     if (urgent) return getJSON("/kb/clinical-protocols/" + urgent + ".json").then(function (d) {
+      // "giv imm mx stat": what to do comes first. How to recognise it, discharge and follow-up stay one question away (the whole page was 1,565 words).
+      if (!URGENT_LEAD[urgent]) d.sections = (d.sections || []).filter(function (s) { return /^(?:immediate|treatment|escalate|pitfalls)$/.test(s.kind); });
       var t = composeProtocol(d, { sections: [], detail: false }); if (!t) return null;
       return { text: (URGENT_LEAD[urgent] ? URGENT_LEAD[urgent] + "\n\n" : "") + t.text, refs: t.refs, id: urgent, name: d.title, protocol: true };
     }).catch(function () { return null; });
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
-      var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
+      var N = all[0], P = all[1], plain = HBV.test(ask.subject), key = match(plain ? HBV_PAGE : ask.subject, N, P), h = history || [];
       var also = h.length && adds(question) && kidneyOn() ? ALSO.filter(function (a) { return a.q.test(question); }) : [];
       if (also.length === 1) {   // two at once ("CKD and cirrhosis") is for the model to weigh
         var id0 = P[topic(h, continues)];
@@ -243,7 +248,7 @@
       if (h.length && (adds(question) || how(question))) return null;   // the model weighs both illnesses
       if (!key && ask.subject) return null;
       if (ask.path && !ask.sections.length) return null;   // only the pathogenesis: the knowledge base and the model answer
-      if (!key) key = topic(h, continues);
+      if (!key) { key = topic(h, continues); if (HBV.test(key)) { plain = true; key = HBV_PAGE; } }
       if (!key) return null;
       // "Causes and treatment": the card gives the parts a protocol does not hold, the protocol always gives the treatment.
       var own = P[key] ? ask.sections.filter(function (k) { return !KIND[k]; }) : [], mix = own.length && own.length < ask.sections.length;
@@ -265,6 +270,7 @@
         if (r || !N[key] || (treats && (P[key] || _book.some(function (b) { return N[b] === N[key]; })))) return r;
         return card(N[key]).then(function (rec) { var t = rec && compose(rec, ask); return t ? { text: t.text, refs: t.refs, id: N[key], name: rec.n } : null; });
       }).then(function (r) {
+        if (r && plain) r.text = HBV_LEAD + r.text;
         if (r && ask.path) r.text = r.text.replace(/\n\n/, "\n\nHow the disease develops is not in this summary. Ask for its pathogenesis alone to search the knowledge base.\n\n");
         return r;
       });

@@ -84,13 +84,18 @@
     var sp = A.splitCaption(e.c);
     return A.link({ cr: e.cr || sp.cr, li: e.li || sp.li, u: e.u, o: e.o, ai: isAiMade(e) || sp.ai }, cls);
   }
-  function attributionText(e) {
-    var cr = cleanCredit(e && e.cr), li = cleanCredit(e && e.li);
-    // "StewardMD" + "StewardMD original" reads twice; the licence line already names the maker.
-    if (cr && li && li.toLowerCase().indexOf(cr.toLowerCase()) === 0) cr = "";
-    var out = [cr, li].filter(Boolean).join(" · ");
-    return out || (e && e.o === "stewardmd" && (e.cr || e.li) ? "StewardMD original" : "");
+  /* Owner 2026-12-19: only two labels are shown, "StewardMD Original" or "Creative Commons".
+     No "Redrawn figures" or other collection name; author/licence detail stays in the tap sheet. */
+  function attribLabel(e) {
+    if (!e) return "";
+    var A = G.SMD_ATTRIB;
+    if (A && A.label) return A.label({ cr: e.cr, li: e.li, u: e.u, o: e.o, ai: isAiMade(e) });
+    var li = cleanCredit(e.li), cr = cleanCredit(e.cr);
+    if (/CC|public[-\s]domain|wikimedia/i.test(li + " " + cr + " " + (e.u || "")) || e.o === "commons") return "Creative Commons";
+    if (e.o === "stewardmd" || isAiMade(e) || /stewardmd|maiknowledge|original|redrawn/i.test(cr + " " + li)) return "StewardMD Original";
+    return "";
   }
+  function attributionText(e) { return attribLabel(e); }
   function filterItems(items, f) {
     return (items || []).filter(function (e) {
       if (f.from && e.f !== f.from) return false;
@@ -223,7 +228,7 @@
     redrawFigsOn: redrawFigsOn,
     imgUrl: imgUrl,
     matches: matches,
-    attributionText: attributionText,
+    attributionText: attributionText, attribLabel: attribLabel,
     filterItems: filterItems,
     topicWords: topicWords,
     topicKeys: topicKeys,
@@ -348,11 +353,11 @@
       if (!seenK[e.k]) { seenK[e.k] = 1; kinds.push(e.k); }
     });
     froms.sort(); kinds.sort();
-    box.innerHTML = chipsHTML(froms, "from", "From") + chipsHTML(kinds, "kind", "Kind") +
-      '<span class="igl-chipset"><span class="igl-chiplab">Source</span>' +
+    box.innerHTML = chipsHTML(kinds, "kind", "Kind") +
+      '<span class="igl-chipset"><span class="igl-chiplab">Label</span>' +
       '<button type="button" class="igl-chip' + (!S.origin ? " on" : "") + '" data-igl="chip" data-k="origin" data-v="">All</button>' +
-      '<button type="button" class="igl-chip' + (S.origin === "commons" ? " on" : "") + '" data-igl="chip" data-k="origin" data-v="commons">Commons image</button>' +
-      '<button type="button" class="igl-chip' + (S.origin === "stewardmd" ? " on" : "") + '" data-igl="chip" data-k="origin" data-v="stewardmd">StewardMD</button></span>';
+      '<button type="button" class="igl-chip' + (S.origin === "commons" ? " on" : "") + '" data-igl="chip" data-k="origin" data-v="commons">Creative Commons</button>' +
+      '<button type="button" class="igl-chip' + (S.origin === "stewardmd" ? " on" : "") + '" data-igl="chip" data-k="origin" data-v="stewardmd">StewardMD Original</button></span>';
   }
 
   function paintSystems() {
@@ -384,7 +389,7 @@
         return '<button type="button" class="igl-card" data-igl="open" data-i="' + i + '">' +
           '<span class="igl-thumb smd-wm-host"><img ' + libImgAttrs(e.s) +
           ' alt="' + esc(e.a || e.t) + '" draggable="false" loading="lazy" decoding="async">' + (G.SMD_WM ? G.SMD_WM.html(e.s) : "") + '</span>' +
-          '<span class="igl-cardt">' + esc(e.t) + '</span><span class="igl-cardf">' + esc(e.f) + " · " + esc(e.k) + "</span></button>";
+          '<span class="igl-cardt">' + esc(e.t) + '</span><span class="igl-cardf">' + esc([attribLabel(e), e.k].filter(Boolean).join(" · ")) + "</span></button>";
       }).join("") + "</div>" : '<p class="igl-empty">No images match. Try a shorter search or clear a filter.</p>') +
       (list.length > S.shown ? '<button type="button" class="igl-more" data-igl="more">Show more (' +
         (list.length - S.shown).toLocaleString() + " left)</button>" : "");
@@ -486,7 +491,7 @@
         ? '<video class="igl-vimg" autoplay loop muted playsinline disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video>'
         : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') + '</div>' +
       '<div class="igl-vmeta"><h2>' + esc(e.t) + '</h2><p class="igl-vcap">' + esc(sp.text) + "</p>" +
-      '<p class="igl-vfrom">From ' + esc(e.f) + (e.rn && e.rn !== e.t ? ": " + esc(e.lk === "kb" && e.kn ? e.kn : e.rn) : "") + " · " + esc(e.k) + "</p>" +
+      '<p class="igl-vfrom">' + esc([attribLabel(e), e.k].filter(Boolean).join(" · ")) + "</p>" +
       viewerLinks(e) + (credit ? '<div class="igl-vcredit">' + credit + "</div>" : "") + "</div>";
     if (animBase(e)) playAnim(v.querySelector("video.igl-vimg"), e);
     bindViewerTouch(v);

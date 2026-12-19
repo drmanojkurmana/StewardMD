@@ -1,4 +1,4 @@
-/* smd-attrib.js - one small "Image attribution and license (i)" line under every picture.
+/* smd-attrib.js - one small label line under every picture: "StewardMD Original" or "Creative Commons".
  *
  * Owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen", and "No gemini
  * anywhere, I should see only StewardMD ORIGINAL". So no screen prints a credit under a picture. Each picture gets
@@ -8,7 +8,15 @@
  *   SMD_ATTRIB.link({ cr, li, u, ai, o })   -> HTML for the line (a <button>), "" when there is nothing to say
  *   SMD_ATTRIB.splitCaption(text)          -> { text, cr, li } with a trailing credit sentence taken off the caption
  *   SMD_ATTRIB.clean(s)                    -> s without any AI model or vendor name
- *   SMD_ATTRIB.describe(info)              -> { own, who, li, ai, u } (what the sheet shows; pure, for tests)
+ *   SMD_ATTRIB.describe(info)              -> { own, label, who, li, ai, u } (what the sheet shows; pure, for tests)
+ *   SMD_ATTRIB.label(info)                 -> "StewardMD Original" | "Creative Commons" | "" (licence not recorded)
+ *
+ * Owner 2026-12-19: only two labels are ever shown. Redrawn / original / AI-made / in-house all read
+ * "StewardMD Original"; CC / CC0 / public-domain / Wikimedia Commons read "Creative Commons". No source
+ * collection name ("Redrawn figures", "Lessons", ...) is printed. The detailed author, licence and source
+ * page stay in the tap sheet for Creative Commons pictures (the licence asks for them). A picture whose
+ * licence is not recorded (a textbook or guideline credit with no licence) gets NO label rather than a
+ * false one; its credit still opens in the sheet.
  *
  * cr credit or author, li licence, u source page (https only), ai true for an AI-made picture, o "stewardmd" for
  * an in-house picture. The sheet never names a model: an AI-made picture reads "StewardMD original" and "AI-generated".
@@ -70,14 +78,17 @@
     var ai = !!info.ai || AI_NAME.test(rawCr) || AI_NAME.test(rawLi);
     var cr = clean(rawCr), li = clean(rawLi);
     var u = /^https:\/\/[^\s"'<>]+$/.test(str(info.u)) ? str(info.u) : "";
-    var own = info.o === "stewardmd" || ai || (!cr && !li) || OWN.test(cr) || OWN.test(li) || /redrawn/i.test(cr + " " + li);
-    if (own) {
-      var redraw = /redrawn/i.test(cr + " " + li);
-      return { own: true, who: redraw ? "StewardMD redrawn figure" : "StewardMD original", li: "", ai: ai, u: "" };
-    }
+    var cc = LICENCE.test(li) || LICENCE.test(cr) || info.o === "commons" ||
+      /wikimedia commons/i.test(cr + " " + li + " " + u);
+    var own = !cc && (info.o === "stewardmd" || ai || OWN.test(cr) || OWN.test(li) || /redrawn/i.test(cr + " " + li));
+    if (own) return { own: true, label: "StewardMD Original", who: "StewardMD Original", li: "", ai: ai, u: "" };
     if (li && cr && li.toLowerCase() === cr.toLowerCase()) li = "";
-    return { own: false, who: cr || "", li: li, ai: ai, u: u };
+    /* No credit and no licence recorded: nothing to label (the caller prints no line). A named outside
+       credit with no licence (textbook / guideline) keeps its sheet but gets no label: it is neither
+       StewardMD Original nor known Creative Commons. */
+    return { own: false, label: cc ? "Creative Commons" : "", who: cr || "", li: li, ai: ai, u: u };
   }
+  function label(info) { return describe(info).label; }
 
   var ICON = '<svg class="smd-attrib-i" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">' +
     '<circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
@@ -103,7 +114,8 @@
     if (!d.who && !d.li && !d.u) return "";
     var data = { cr: str(info.cr), li: str(info.li), u: d.u, ai: d.ai ? 1 : 0, o: info.o === "stewardmd" ? "stewardmd" : "", video: info.video ? 1 : 0, audio: info.audio ? 1 : 0 };
     return '<button type="button" class="smd-attrib' + (extraClass ? " " + esc(extraClass) : "") + '" data-smd-attrib="' +
-      esc(JSON.stringify(data)) + '" aria-haspopup="dialog">' + kind(info) + " attribution and license" + ICON + "</button>";
+      esc(JSON.stringify(data)) + '" aria-haspopup="dialog" aria-label="' + esc((d.label || kind(info)) + " attribution and license") + '">' +
+      esc(d.label || (kind(info) + " attribution and license")) + ICON + "</button>";
   }
   /* What the line is about: a picture, a video, or a recorded sound (CliniX heart and lung sounds). */
   function kind(info) { return info && info.video ? "Video" : info && info.audio ? "Sound" : "Image";
@@ -162,7 +174,7 @@
   function swallow(ev) { var t = ev.target; if (t && t.closest && (t.closest("[data-smd-attrib]") || (openEl && openEl.contains(t)))) ev.stopPropagation(); }
   function onKey(ev) { if (openEl && (ev.key === "Escape" || ev.key === "Esc")) { stop(ev); close(); } }
 
-  var API = { link: link, splitCaption: splitCaption, clean: clean, describe: describe, open: open, close: close, esc: esc };
+  var API = { link: link, splitCaption: splitCaption, clean: clean, describe: describe, label: label, open: open, close: close, esc: esc };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = API; return; }
   G.SMD_ATTRIB = API;
   if (G.document && !G.__smdAttribBound) {

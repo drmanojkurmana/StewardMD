@@ -47,11 +47,12 @@
    "kind": "treatment",
    "title": "Treatment",
    "items": [
-    "Pyridostigmine for symptoms: start low and adjust to response. Lower doses may be needed in kidney impairment. Do an ECG first in elderly, frail or cardiac patients.",
+    "Pyridostigmine for symptoms: start 30 mg 3 to 4 times daily and raise to the lowest dose that works, up to 360 mg/day. Above that it rarely helps more: discuss with neurology. Lower doses may be needed in kidney impairment. Do an ECG first in elderly, frail or cardiac patients.",
     "Take the first dose on waking and the others 30 to 60 minutes before meals. Never double a dose after a missed one.",
     "Still weak on pyridostigmine: prednisolone, azathioprine, or both, started with neurology.",
-    "Up to half of patients get weaker when steroids are started, mostly those with severe or bulbar disease. Start low in milder disease and increase slowly. Do not start a high dose at home.",
-    "Azathioprine takes several months to work. Check blood count and liver function before starting, then monthly.",
+    "On prednisolone: give daily doses, not alternate days. Protect bones and stomach, check HbA1c and lipids, and give a steroid card. Taper only after 4 weeks at the dose that controls symptoms.",
+    "Up to half of patients get weaker when steroids are started, mostly those with severe or bulbar disease. Start low and increase slowly, with clear return advice. Do not start a high dose at home. Bulbar or breathing weakness: start in hospital.",
+    "Azathioprine takes several months to work. Before starting, check TPMT (and NUDT15 in India, where available), blood count, kidney and liver function, and screen for infection. Very low TPMT: do not give it. Intermediate: reduced dose, specialist only. Normal tests do not replace blood count checks.",
     "Do not stop immune treatment suddenly: it can bring on a crisis.",
     "Highly active or resistant disease: refer to a myasthenia centre for rituximab, complement inhibitors or FcRn blockers."
    ]
@@ -80,18 +81,18 @@
  "drugs": [
   {
    "name": "Pyridostigmine",
-   "dose": "Start 15 to 30 mg orally 3 to 4 times daily. Most patients need about 180 mg/day; usual maximum 360 mg/day",
-   "notes": "More than 450 mg/day is inadvisable (NHS Greater Glasgow and Clyde 2026)."
+   "dose": "Start 30 mg orally 3 to 4 times daily; raise to the lowest dose that works, up to 360 mg/day in divided doses",
+   "notes": "15 mg to start only if frail or low weight. Above 360 mg/day: discuss with neurology. Do not exceed 450 mg/day without specialist advice."
   },
   {
    "name": "Prednisolone (milder disease, with neurology)",
-   "dose": "10 mg orally daily, increased by 10 mg every 5 to 7 days until controlled",
-   "notes": "Upper limit 1 to 1.5 mg/kg/day (US review 2018, written for prednisone). Use the lowest dose for the shortest time."
+   "dose": "5 to 10 mg orally daily, increased by 5 mg every 3 to 5 days. First target 20 mg/day (ocular) or 30 mg/day (generalised)",
+   "notes": "Maximum 0.5 mg/kg/day, up to 30 mg (ocular); 1 mg/kg/day, up to 60 mg (generalised, specialist decision). Can worsen weakness in the first 2 to 3 weeks."
   },
   {
    "name": "Azathioprine (with neurology)",
-   "dose": "25 to 50 mg orally daily in week 1, increased over 3 to 4 weeks to 2 to 3 mg/kg/day",
-   "notes": "Blood count and liver function at baseline, then monthly. Avoid with allopurinol or febuxostat: they greatly increase its toxicity."
+   "dose": "25 to 50 mg orally daily, increased over 1 to 2 months to about 2.5 mg/kg/day (range 2 to 3)",
+   "notes": "TPMT (and NUDT15 in India) first. Full blood count weekly in month 1, twice a month in months 2 and 3, then monthly. Allopurinol: cut azathioprine to a quarter to a third, specialist only. Febuxostat: do not combine."
   }
  ],
  "sources": [
@@ -118,6 +119,18 @@
    "title": "Treatment of Myasthenia Gravis",
    "year": 2018,
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6690491/"
+  },
+  {
+   "org": "Association of British Neurologists",
+   "title": "Management guidelines for myasthenia gravis, 2025 update",
+   "year": 2025,
+   "url": "https://www.myaware.org/Handlers/Download.ashx?IDMF=3a36d38d-3656-4106-95d7-ca84ed90a965"
+  },
+  {
+   "org": "US FDA (DailyMed)",
+   "title": "Azathioprine prescribing information (accessed 2026)",
+   "year": 2026,
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=59f3219f-898f-4d05-a430-c2b3f5255af1"
   }
  ],
  "review": {

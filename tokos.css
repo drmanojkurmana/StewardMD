@@ -5,10 +5,14 @@
    preference and the in-app choice into body.dark (body.v3-dark on v3 screens), so the paper theme keys off that
    marker; a prefers-color-scheme query would contradict an in-app choice, so none is used. */
 .tok-root {
-  --tk-bg: #000; --tk-s1: #121214; --tk-s2: #1c1c1f; --tk-s3: #2c2c30; --tk-line: #34343a;
-  --tk-text: #f2f2f4; --tk-mut: #a8a8b0; --tk-ok: #34c759; --tk-bad: #ff6961; --tk-warn: #ffc05a;
-  /* accent = the caliper colour, one accent for the whole module; text on the fill is 9.6:1 */
-  --tk-acc: #38bdf8; --tk-on-acc: #031520; --tk-acc-soft: rgba(56, 189, 248, .14);
+  /* Plum theme v3 (2026-12-19, owner chose "B - Plum gradient"): a soft plum gradient wash
+     at the top fading into the page, like the CliniX home wash. Dark wash #2a183d to
+     #1d1229 to page #17101f; ink lavender-white, accent lilac lightened for AA, flat plum
+     primary. Emergency red and the trace keep their own colours below. */
+  --tk-bg: #170f20; --tk-s1: #2e1a44; --tk-s2: #372253; --tk-s3: #422a62; --tk-line: #493065;
+  --tk-text: #f6f0ff; --tk-mut: #cdbce0; --tk-ok: #4cc38a; --tk-bad: #ff8a7a; --tk-warn: #f2b95c;
+  --tk-acc: #d3b4f6; --tk-on-acc: #241331; --tk-acc-soft: rgba(167, 119, 216, .16);
+  --tk-pri: #6e1eb2; --tk-pri-hover: #7f2cc4; --tk-shadow: 0 8px 24px rgba(0, 0, 0, .18);
   /* trace */
   --tk-trace-bg: #05070a; --tk-grid: #16202c; --tk-grid-major: #2a3a4d; --tk-band: rgba(16, 185, 129, .07);
   --tk-normal: #10b981; --tk-amber: #f59e0b; --tk-fhr: #3ee07a; --tk-uc: #fb7185; --tk-axis: #8b98a9; --tk-cal: #38bdf8;
@@ -16,19 +20,23 @@
   /* the engine's tokens, from the palette above */
   --sp-bg: var(--tk-bg); --sp-s1: var(--tk-s1); --sp-s2: var(--tk-s2); --sp-s3: var(--tk-s3); --sp-line: var(--tk-line);
   --sp-text: var(--tk-text); --sp-mut: var(--tk-mut); --sp-acc: var(--tk-acc); --sp-ok: var(--tk-ok); --sp-bad: var(--tk-bad); --sp-warn: var(--tk-warn);
-  --sp-link: #7dd3fc; --sp-link-line: rgba(125, 211, 252, .45);
-  --sp-pri: var(--tk-acc); --sp-on-pri: var(--tk-on-acc); --sp-pri-hover: #67cdf9; --sp-acc-soft: var(--tk-acc-soft);
-  --sp-tile-bg: var(--tk-trace-bg); --sp-tile-fg: var(--tk-fhr); --sp-plate: #000; --sp-card: var(--tk-s3); --sp-on-ok: #04210d;
+  --sp-link: #dfc2fb; --sp-link-line: rgba(220, 198, 245, .45);
+  --sp-pri: var(--tk-pri); --sp-on-pri: #fff; --sp-pri-hover: var(--tk-pri-hover); --sp-acc-soft: var(--tk-acc-soft);
+  --sp-tile-bg: var(--tk-s2); --sp-tile-fg: #d3b4f6; --sp-plate: #341651; --sp-card: var(--tk-s1); --sp-on-ok: #04210d;
   color-scheme: dark;
 }
 body:not(.dark):not(.v3-dark) .tok-root {
-  --tk-bg: #fbf9f4; --tk-s1: #f2eee4; --tk-s2: #e8e2d4; --tk-s3: #d6ceba; --tk-line: #d9d1bf;
-  --tk-text: #1c1b18; --tk-mut: #5a574f; --tk-ok: #15803d; --tk-bad: #b42318; --tk-warn: #9a5b00;
-  --tk-acc: #0e6f86; --tk-on-acc: #fff; --tk-acc-soft: rgba(14, 111, 134, .1);
+  /* Paper light v3: plum wash #d9c7e8 to #efe6f7 fading into page #fcf9ff, white cards,
+     pale plum hairlines, deep plum ink #241331, plum accent #5b2a86. Red is saved for
+     emergency. */
+  --tk-bg: #ffffff; --tk-s1: #ffffff; --tk-s2: #e9dcf7; --tk-s3: #ddc8f2; --tk-line: #e6d9f3;
+  --tk-text: #241331; --tk-mut: #5f4a73; --tk-ok: #146c43; --tk-bad: #b42318; --tk-warn: #8a5200;
+  --tk-acc: #5b238d; --tk-on-acc: #fff; --tk-acc-soft: rgba(91, 35, 141, .08);
+  --tk-pri: #5b238d; --tk-pri-hover: #4a1c75; --tk-shadow: 0 8px 24px rgba(36, 19, 49, .06);
   --tk-trace-bg: #fffdf8; --tk-grid: #f4d3d0; --tk-grid-major: #e3a19b; --tk-band: rgba(15, 118, 110, .07);
   --tk-normal: #0f766e; --tk-amber: #b45309; --tk-fhr: #16181d; --tk-uc: #1e3a8a; --tk-axis: #6b6259; --tk-cal: #0e6f86;
-  --sp-link: #0e6f86; --sp-link-line: rgba(14, 111, 134, .45); --sp-pri-hover: #0b5c70; --sp-card: #fffdf8; --sp-on-ok: #fff;
-  --sp-tile-bg: #fffdf8; --sp-tile-fg: #b42318;
+  --sp-link: #5b238d; --sp-link-line: rgba(91, 35, 141, .4); --sp-pri: var(--tk-pri); --sp-pri-hover: var(--tk-pri-hover); --sp-card: #ffffff; --sp-on-ok: #fff;
+  --sp-tile-bg: #e9dcf7; --sp-tile-fg: #5b238d; --sp-plate: #f1e7fa;
   color-scheme: light;
 }
 /* engine tiles on Tokós: the trace-paper tile with a hairline, like the monitor's own screen */
@@ -203,3 +211,320 @@ body:not(.dark):not(.v3-dark) .tok-root {
    the answers. */
 @media (min-width: 700px) { .tk-axis { font-size: calc(14px / var(--k)); } }
 @media (orientation: landscape) and (min-width: 900px) { .tok-hold svg.tk-svg { max-height: 38vh; } }
+
+/* ================= Classic premium polish (2026-12-19) =================
+   Additive, scoped to Tokós only (.tok-root doubled to win over the clinic/sim/explore sheets,
+   which load after this file). Presentation only: no content, logic or navigation change.
+   Serif display for titles, small-caps eyebrow labels, hairline cards with soft shadow,
+   one Bordeaux primary, 48 px targets (the app shell scales type, so 44 px rendered as 42). */
+.tok-root.tok-root { --tk-serif: Georgia, "Times New Roman", "Noto Serif", serif; }
+
+/* Display titles in serif; body and controls stay sans for bedside speed. Hindi keeps its sans. */
+.tok-root.tok-root:not([lang="hi"]) .sp-mark,
+.tok-root.tok-root:not([lang="hi"]) .ln-h1,
+.tok-root.tok-root:not([lang="hi"]) .ln-title,
+.tok-root.tok-root:not([lang="hi"]) .ln-start-t,
+.tok-root.tok-root:not([lang="hi"]) .ln-choice-b > b,
+.tok-root.tok-root:not([lang="hi"]) .sp-done-h,
+.tok-root.tok-root:not([lang="hi"]) .nt-article h1,
+.tok-root.tok-root:not([lang="hi"]) .dr-score,
+.tok-root.tok-root:not([lang="hi"]) .tok-score b {
+  font-family: var(--tk-serif); font-weight: 600; letter-spacing: 0;
+}
+.tok-root.tok-root .sp-mark { font-size: 23px !important; }
+.tok-root.tok-root .ln-h1, .tok-root.tok-root .ln-title { font-size: 30px; line-height: 1.18; }
+.tok-root.tok-root .ln-start-t { font-size: 24px; line-height: 1.22; }
+.tok-root.tok-root .sp-title span { font-size: 13.5px; letter-spacing: .01em; }
+
+/* Small-caps eyebrow section labels, numbered-list feel without touching content. */
+.tok-root.tok-root .sp-h2, .tok-root.tok-root .mcq-group, .tok-root.tok-root .tcl-h3 {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--tk-acc); margin: 30px 0 10px;
+}
+body:not(.dark):not(.v3-dark) .tok-root.tok-root .sp-h2,
+body:not(.dark):not(.v3-dark) .tok-root.tok-root .mcq-group,
+body:not(.dark):not(.v3-dark) .tok-root.tok-root .tcl-h3 { color: var(--tk-acc); }
+.tok-root.tok-root .sp-h3 { font-size: 16px; letter-spacing: 0; }
+
+/* Touch targets: 48 px so they still clear 44 px after the shell's type scaling. */
+.tok-root.tok-root .sp-back, .tok-root.tok-root .sp-icon, .tok-root.tok-root .tok-icon { width: 48px; height: 48px; }
+.tok-root.tok-root .sp-lang { min-height: 48px; }
+.tok-root.tok-root .sp-seg button, .tok-root.tok-root .tok-seg button { min-height: 48px; }
+.tok-root.tok-root .sp-link { min-height: 48px; padding: 12px 4px; }
+.tok-root.tok-root .mcq-miss summary { min-height: 48px; }
+.tok-root.tok-root .ln-showall, .tok-root.tok-root .ln-play, .tok-root.tok-root .tl-ex { min-height: 48px; }
+.tok-root.tok-root .tcl-tool { min-height: 48px; }
+
+/* Tabs and segmented controls: flat editorial underline, no pill track. The selected
+   item carries a 2 px Ruby rule; the hairline under the row does the separating. */
+.tok-root.tok-root .sp-seg, .tok-root.tok-root .tok-seg {
+  background: transparent; border: 0; border-bottom: 1px solid var(--tk-line);
+  border-radius: 0; padding: 0; gap: 4px;
+}
+.tok-root.tok-root .sp-seg button, .tok-root.tok-root .tok-seg button {
+  border-radius: 0; font-weight: 600; box-shadow: inset 0 -2px 0 transparent;
+}
+.tok-root.tok-root .sp-seg button[aria-pressed="true"],
+.tok-root.tok-root .tok-seg button[aria-pressed="true"] {
+  background: transparent; color: var(--tk-text); box-shadow: inset 0 -2px 0 var(--tk-acc);
+}
+
+/* Cards: white or warm-dark surface, hairline border, one soft shadow, one radius. */
+.tok-root.tok-root .sp-today, .tok-root.tok-root .ln-start, .tok-root.tok-root .ln-choice,
+.tok-root.tok-root .sp-feat, .tok-root.tok-root .tl-sum, .tok-root.tok-root .tok-vrow,
+.tok-root.tok-root .tok-block, .tok-root.tok-root .ln-analogy, .tok-root.tok-root .ln-remember,
+.tok-root.tok-root .nt-pearl, .tok-root.tok-root .tcl-date-b, .tok-root.tok-root .tcl-drug {
+  background: var(--tk-s1); border: 1px solid var(--tk-line); border-radius: 14px; box-shadow: var(--tk-shadow);
+}
+.tok-root.tok-root .ln-choice { padding: 18px 16px; }
+.tok-root.tok-root .sp-feat { border: 1px solid var(--tk-line); background: var(--tk-s1); }
+.tok-root.tok-root .sp-tile { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--tk-line); }
+.tok-root.tok-root .sp-lead img { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--tk-line); }
+
+/* Emergency cards: calm surface, red kept for icon and a single top rule, not a full alarm outline. */
+.tok-root.tok-root .tcl-em {
+  background: var(--tk-s1); border: 1px solid var(--tk-line); border-top: 3px solid var(--tk-bad);
+  border-radius: 14px; box-shadow: var(--tk-shadow); padding: 14px;
+}
+.tok-root.tok-root .tcl-em b { font-size: 16px; line-height: 1.3; }
+.tok-root.tok-root .tcl-em > span:last-child { font-size: 13px; line-height: 1.45; }
+.tok-root.tok-root .tcl-sos { border-radius: 14px; box-shadow: var(--tk-shadow); }
+
+/* Rows: hairline dividers in the line colour, not the surface colour. */
+.tok-root.tok-root .sp-rows li + li .sp-row,
+.tok-root.tok-root .sp-day li + li .sp-plan-row,
+.tok-root.tok-root .ln-lessons li + li .ln-row,
+.tok-root.tok-root .mcq-topics li + li .mcq-topic,
+.tok-root.tok-root .ln-gloss li + li .ln-grow { border-top: 1px solid var(--tk-line); }
+.tok-root.tok-root .ln-num { background: var(--tk-s2); color: var(--tk-acc); border: 1px solid var(--tk-line); }
+.tok-root.tok-root .ln-row[data-done="true"] .ln-num { background: var(--tk-ok); color: #fff; border-color: transparent; }
+
+/* Buttons: one primary, sentence case, soft lift. */
+.tok-root.tok-root .sp-btn, .tok-root.tok-root .tok-btn { border-radius: 12px; letter-spacing: .005em; }
+.tok-root.tok-root .sp-btn.pri, .tok-root.tok-root .tok-btn.pri { box-shadow: var(--tk-shadow); }
+.tok-root.tok-root .sp-btn.sec, .tok-root.tok-root .tok-btn.sec {
+  background: var(--tk-s1); border: 1px solid var(--tk-line); color: var(--tk-text);
+}
+.tok-root.tok-root .sp-back, .tok-root.tok-root .sp-icon, .tok-root.tok-root .tok-icon {
+  background: var(--tk-s1); border: 1px solid var(--tk-line);
+}
+
+/* Answers: calm surface, letter in a quiet disc, weight down so the stem leads. */
+.tok-root.tok-root .sp-ans, .tok-root.tok-root .tok-opt {
+  background: var(--tk-s1); border: 1px solid var(--tk-line); border-radius: 12px;
+  font-weight: 500; box-shadow: none;
+}
+.tok-root.tok-root .sp-ans .k {
+  width: 26px; height: 26px; left: 12px; border-radius: 50%; background: var(--tk-s2);
+  color: var(--tk-acc); display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
+}
+.tok-root.tok-root .sp-ans { padding-left: 52px; }
+.tok-root.tok-root .mcq-stem, .tok-root.tok-root .dr-prompt, .tok-root.tok-root .ln-q { font-weight: 600; }
+
+/* Inputs and search: card surface, hairline, clear focus ring in the accent. */
+.tok-root.tok-root .tcl-search input, .tok-root.tok-root .mcq-search input,
+.tok-root.tok-root .tl-box, .tok-root.tok-root .tl-stack button,
+.tok-root.tok-root .tl-chk, .tok-root.tok-root .tcl-date-b input {
+  background: var(--tk-s1); border: 1px solid var(--tk-line); border-radius: 14px;
+}
+.tok-root.tok-root .tl-stack { border: 1px solid var(--tk-line); border-radius: 14px; }
+.tok-root.tok-root .tl-stack button { border: 0; border-radius: 0; }
+.tok-root.tok-root .tl-stack button + button { border-top: 1px solid var(--tk-line); }
+.tok-root.tok-root .tl-st { background: var(--tk-s1); border: 1px solid var(--tk-line); border-radius: 14px; min-height: 52px; }
+.tok-root.tok-root .tl-box { min-height: 52px; }
+.tok-root.tok-root .tcl-search input:focus-visible, .tok-root.tok-root .mcq-search input:focus-visible,
+.tok-root.tok-root .tl-box:focus-within {
+  outline: 2px solid var(--tk-acc); outline-offset: 1px; border-color: var(--tk-acc);
+}
+
+/* Vitals and patient strip numbers: tabular, label as eyebrow. */
+.tok-root.tok-root .dr-vitals div, .tok-root.tok-root .tok-vc { background: transparent; }
+.tok-root.tok-root .dr-vitals div { background: var(--tk-s1); border: 1px solid var(--tk-line); border-radius: 14px; padding: 10px 12px; }
+.tok-root.tok-root .dr-vitals dt, .tok-root.tok-root .tok-vc span, .tok-root.tok-root .tok-kv dt {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--tk-mut);
+}
+
+/* Lesson figures: warm plate instead of black letterbox bars in light mode. */
+.tok-root.tok-root .ln-banner, .tok-root.tok-root .ln-start-img { border-radius: 14px; }
+.tok-root.tok-root .ln-idea { font-family: var(--tk-serif); font-weight: 500; }
+.tok-root.tok-root[lang="hi"] .ln-idea { font-family: inherit; }
+
+/* Progress and plan: accent fill, calmer track. */
+.tok-root.tok-root .ln-prog, .tok-root.tok-root .sp-bar { background: var(--tk-s2); height: 4px; }
+.tok-root.tok-root .sp-plan-ck { box-shadow: inset 0 0 0 2px var(--tk-line); }
+.tok-root.tok-root .sp-plan-row[data-done="true"] .sp-plan-ck { background: var(--tk-ok); box-shadow: none; }
+
+/* Draft footer: quiet, centred, hairline above so it reads as a footer, not stray text. */
+.tok-root.tok-root .sp-draft {
+  border-top: 1px solid var(--tk-line); padding-top: 14px; letter-spacing: .02em;
+}
+
+/* Focus: always visible, accent ring. */
+.tok-root.tok-root button:focus-visible, .tok-root.tok-root [tabindex]:focus-visible,
+.tok-root.tok-root summary:focus-visible, .tok-root.tok-root a:focus-visible {
+  outline: 2px solid var(--tk-acc); outline-offset: 2px;
+}
+
+/* Bordeaux v2 (owner: lighter background, remove the generated look): flat colour only,
+   no gradients anywhere. Primary CTA is flat Ruby (light) / flat crimson (dark, AA with
+   white text). The hero illustration sits on a pale blush plate (light) or a flat Bordeaux
+   tint (dark) with a hairline under it, framed like a plate in a textbook, no side bars.
+   Emergency stays a flat, brighter crimson so it remains the one loud element. */
+.tok-root.tok-root .sp-btn.pri, .tok-root.tok-root .tok-btn.pri {
+  background: var(--tk-pri); color: #fff; box-shadow: none;
+}
+.tok-root.tok-root .ln-start-img, .tok-root.tok-root .ln-banner {
+  background: var(--sp-plate); border-bottom: 1px solid var(--tk-line);
+}
+.tok-root.tok-root .ln-start-img img, .tok-root.tok-root .ln-banner img {
+  object-fit: contain; padding: 10px 16px;
+}
+.tok-root.tok-root .ln-start { box-shadow: none; }
+.tok-root.tok-root .tok-chip {
+  background: transparent; border: 1px solid var(--tk-line); border-radius: 999px; color: var(--tk-mut);
+}
+.tok-root.tok-root .ln-num { background: var(--tk-s2); }
+.tok-root.tok-root .sp-mark { color: var(--tk-acc); }
+.tok-root.tok-root .tcl-sos { background: #c81e2b; color: #fff; }
+.tok-root.tok-root .ln-term { padding: 14px 0; margin: -14px 0; }
+.tok-root.tok-root .tl-refs a, .tok-root.tok-root .sp-sources a { display: inline-block; padding: 12px 0; }
+
+/* Hub home, family pattern (SURGx + CliniX + Antibiogram homes, 2026-12-19 owner request):
+   big wordmark open on the background, no liner, box or card around the heading; tagline
+   under it (SURGx .sgx-hero-mark 34px + .sgx-hero-tag, CliniX .cx-hero-mark 30px + tag);
+   small-caps section labels (CliniX .cx-sec-h); grouped hairline rows (SURGx grouped list);
+   serif display titles (Antibiogram). Boxes only where function needs them. */
+.tok-root.tok-root .sp-top:has(.sp-hubtitle) {
+  flex-wrap: wrap; align-items: center; gap: 2px 8px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 2px;
+}
+.tok-root.tok-root .sp-top:has(.sp-hubtitle) .sp-back,
+.tok-root.tok-root .sp-top:has(.sp-hubtitle) .sp-icon {
+  background: transparent; border: 0; color: var(--tk-mut); margin-left: -12px;
+}
+.tok-root.tok-root .sp-top:has(.sp-hubtitle) .sp-lang {
+  background: transparent; border: 0; color: var(--tk-acc); font-weight: 650; margin-left: auto; margin-right: -8px;
+}
+.tok-root.tok-root .sp-hubtitle { order: 3; flex: 1 1 100%; padding: 10px 4px 8px; }
+.tok-root.tok-root:not([lang="hi"]) .sp-hubtitle::before {
+  content: "Obstetrics and Gynaecology"; display: block; margin-bottom: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--tk-acc);
+}
+.tok-root.tok-root .sp-mark { font-size: 40px !important; line-height: 1.05; color: var(--tk-text); }
+.tok-root.tok-root .sp-hubtitle span { font-size: 15px; font-weight: 550; color: var(--tk-mut); margin-top: 5px; }
+/* Open sections on the hub: featured and today lose their boxes, rows keep hairlines. */
+.tok-root.tok-root .sp-today, .tok-root.tok-root .sp-feat {
+  background: transparent; border: 0; box-shadow: none; border-radius: 0; padding: 6px 4px;
+}
+.tok-root.tok-root .ln-start { background: transparent; border: 0; box-shadow: none; border-radius: 0; }
+.tok-root.tok-root .ln-start-img { border: 1px solid var(--tk-line); border-radius: 12px; }
+.tok-root.tok-root .ln-start-b { padding: 16px 4px 4px; }
+.tok-root.tok-root .ln-choice {
+  background: transparent; border: 0; border-top: 1px solid var(--tk-line);
+  box-shadow: none; border-radius: 0; padding: 18px 4px;
+}
+
+/* Plum v3 (owner chose "B - Plum gradient", 2026-12-19): CliniX-style home. A soft plum
+   gradient wash at the top of the page fading into the page background; big serif Tokós
+   heading open on the wash, no liner or box; translucent stat chips; segmented
+   Learn/Test/Clinic pill with a white active segment; white Today/featured card with
+   numbered plum discs and hairline rows. Gradient is the page wash only: no gradient
+   text, no gradient hero plate, no gradient CTA (flat plum). Emergency red stays loudest. */
+.tok-root.tok-root {
+  background: linear-gradient(180deg, #2a183d 0, #1d1229 340px, #17101f 640px);
+}
+body:not(.dark):not(.v3-dark) .tok-root.tok-root {
+  background: linear-gradient(180deg, #d9c7e8 0, #efe6f7 340px, #fcf9ff 640px);
+}
+.tok-root.tok-root .sp-mark { font-size: 44px !important; }
+/* Stat chips under the tagline, from what the module actually contains. */
+.tok-root.tok-root:not([lang="hi"]) .sp-top:has(.sp-hubtitle)::after {
+  content: "Lessons  ·  CTG clinic  ·  Emergency drills";
+  order: 4; margin: 8px 0 6px 20px; padding: 7px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .08); color: var(--tk-text);
+  font-size: 11px; font-weight: 700; letter-spacing: .02em;
+}
+body:not(.dark):not(.v3-dark) .tok-root.tok-root:not([lang="hi"]) .sp-top:has(.sp-hubtitle)::after {
+  background: rgba(255, 255, 255, .65);
+}
+/* Segmented Learn/Test/Clinic pill, translucent on the wash, white active segment. */
+.tok-root.tok-root .ln-tabs {
+  display: flex; width: 100%; margin: 10px 0 16px; padding: 4px; gap: 4px;
+  background: rgba(255, 255, 255, .08); border: 0; border-radius: 999px;
+}
+body:not(.dark):not(.v3-dark) .tok-root.tok-root .ln-tabs { background: rgba(255, 255, 255, .72); }
+.tok-root.tok-root .ln-tabs button {
+  flex: 1 1 0; min-height: 48px; border-radius: 999px; box-shadow: none;
+  justify-content: center; color: var(--tk-mut);
+}
+.tok-root.tok-root .ln-tabs button[aria-pressed="true"] {
+  background: #f6f0ff; color: #241331; box-shadow: 0 2px 8px rgba(36, 19, 49, .12);
+}
+body:not(.dark):not(.v3-dark) .tok-root.tok-root .ln-tabs button[aria-pressed="true"] {
+  background: #ffffff; color: #241331;
+}
+/* White Today / featured card on the wash, numbered plum discs, hairline rows. */
+.tok-root.tok-root .sp-today, .tok-root.tok-root .ln-start, .tok-root.tok-root .sp-feat {
+  background: var(--tk-s1); border: 1px solid var(--tk-line); border-radius: 22px;
+  box-shadow: var(--tk-shadow); padding: 18px 16px;
+}
+.tok-root.tok-root .ln-start { padding: 14px; }
+.tok-root.tok-root .ln-start-img { border: 0; border-radius: 16px; background: var(--sp-plate); }
+.tok-root.tok-root .ln-start-b { padding: 16px 4px 4px; }
+.tok-root.tok-root .sp-plan-h b { font-size: 19px; }
+.tok-root.tok-root .sp-day { counter-reset: tkplan; }
+.tok-root.tok-root .sp-plan-row { counter-increment: tkplan; padding: 13px 0; }
+.tok-root.tok-root .sp-plan-ck {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--tk-s2);
+  color: var(--tk-acc); box-shadow: none; font-weight: 800; font-size: 14px;
+}
+.tok-root.tok-root .sp-plan-row:not([data-done="true"]) .sp-plan-ck::before { content: counter(tkplan); }
+.tok-root.tok-root .sp-plan-row[data-done="true"] .sp-plan-ck { background: var(--tk-ok); color: #fff; }
+.tok-root.tok-root .ln-num { background: var(--tk-s2); color: var(--tk-acc); border: 0; }
+.tok-root.tok-root .tcl-copy { min-height: 48px; }
+
+/* Plum v4 (owner: hub must look exactly like the approved Plum preview, 2026-12-19):
+   stronger diagonal gradient falloff, three separate translucent chips, one white Today
+   card with numbered plum-disc rows, no illustration plate on the hub.
+   Plum v5 (owner 2026-12-19: "Increase plum by 15% and white also in light"): gradient
+   stops interpolated 15% toward rich plum (#a87cc9 light / #6d28a8 dark) with saturation
+   +15% (light top #d9c7e8 to #d2b9e6; dark top #2a183d to #341651), and the light body
+   below the wash is pure white (#ffffff, was #fcf9ff) with whiter chips/segmented track,
+   so plum-to-white contrast is stronger. Structure unchanged from v4. */
+.tok-root.tok-root {
+  background: linear-gradient(165deg, #341651 0, #2d1448 170px, #26113c 340px, #170f20 500px);
+}
+body:not(.dark):not(.v3-dark) .tok-root.tok-root {
+  background: linear-gradient(165deg, #d2b9e6 0, #e0ccf1 170px, #fbf8ff 340px, #ffffff 500px);
+}
+/* the v3 single combined chip is replaced by three real chips in the markup */
+.tok-root.tok-root .sp-top:has(.sp-hubtitle)::after { content: none; }
+.tok-root.tok-root .sp-hubchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+.tok-root.tok-root .sp-hubchips span {
+  padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+  background: rgba(255, 255, 255, .12); color: var(--tk-text);
+}
+body:not(.dark):not(.v3-dark) .tok-root.tok-root .sp-hubchips span { background: rgba(255, 255, 255, .85); color: #241331; }
+/* Today card: white (light) / deep plum-charcoal (dark), heading + numbered rows */
+.tok-root.tok-root .sp-todaycard { padding: 18px 16px 8px; margin-bottom: 18px; }
+.tok-root.tok-root .sp-today-h { font-size: 19px; font-weight: 750; margin: 0 0 4px; color: var(--tk-text); }
+.tok-root.tok-root .sp-today-rows { list-style: none; margin: 0; padding: 0; }
+.tok-root.tok-root .sp-today-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px;
+  padding: 13px 0; background: transparent; border: 0; text-align: left; cursor: pointer;
+  color: var(--tk-text); font: inherit;
+}
+.tok-root.tok-root .sp-today-rows li + li .sp-today-row { border-top: 1px solid var(--tk-line); }
+.tok-root.tok-root .sp-today-num {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--tk-s2); color: var(--tk-acc);
+  font-weight: 800; font-size: 14px;
+}
+.tok-root.tok-root .sp-today-b { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tok-root.tok-root .sp-today-b b { font-size: 15px; line-height: 1.3; font-weight: 700; }
+.tok-root.tok-root .sp-today-b span { font-size: 12px; line-height: 1.4; color: var(--tk-mut); }
+.tok-root.tok-root .sp-today-row .sp-chev { flex: 0 0 auto; color: var(--tk-mut); display: inline-flex; }
+/* plain back/language on the hub: no circled button look in normal state */
+.tok-root.tok-root .sp-top:has(.sp-hubtitle) .sp-back { box-shadow: none; border-radius: 12px; }
+.tok-root.tok-root:not([lang="hi"]) .sp-top:has(.sp-hubtitle)::after,
+body:not(.dark):not(.v3-dark) .tok-root.tok-root:not([lang="hi"]) .sp-top:has(.sp-hubtitle)::after { content: none; display: none; }

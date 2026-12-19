@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "07b63fe679c4",
- "count": 270,
+ "version": "4c3773be0f2b",
+ "count": 276,
  "subjects": [
   {
    "key": "emergency",
@@ -26,7 +26,7 @@
   {
    "key": "infectious-disease",
    "label": "Infectious Diseases",
-   "count": 38
+   "count": 39
   },
   {
    "key": "gastroenterology",
@@ -46,7 +46,7 @@
   {
    "key": "neurology",
    "label": "Neurology",
-   "count": 17
+   "count": 18
   },
   {
    "key": "toxicology",
@@ -61,7 +61,7 @@
   {
    "key": "rheumatology-dermatology",
    "label": "Rheumatology and Dermatology",
-   "count": 11
+   "count": 14
   },
   {
    "key": "psychiatry",
@@ -81,7 +81,7 @@
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 12
+   "count": 13
   },
   {
    "key": "urology",
@@ -103,12 +103,12 @@
   {
    "key": "international",
    "label": "International",
-   "count": 236
+   "count": 240
   },
   {
    "key": "india",
    "label": "India",
-   "count": 34
+   "count": 36
   }
  ],
  "protocols": [
@@ -1025,9 +1025,10 @@
     "rheumatic carditis",
     "migratory joint pain after sore throat"
    ],
-   "summary": "Clear the streptococcus with one IM dose of benzathine benzylpenicillin (600,000 units below 20 kg, 1,200,000 units from 20 kg), do an ECG and echocardiogram, and treat joint pain with naproxen once the diagnosis is confirmed. Then give benzathine benzylpenicillin every 28 days to prevent recurrence (Australian guideline, October 2026).",
+   "summary": "Clear the streptococcus with one IM dose of benzathine benzylpenicillin (450,000 units below 10 kg, 600,000 units from 10 to below 20 kg, 1,200,000 units from 20 kg), do an ECG and echocardiogram, and treat joint pain with naproxen once the diagnosis is confirmed. Then give benzathine benzylpenicillin every 28 days to prevent recurrence (Australian guideline, October 2026).",
    "sources": [
-    "RHDAustralia, Menzies School of Health Research 2026"
+    "RHDAustralia, Menzies School of Health Research 2026",
+    "Australian Prescriber 2022"
    ],
    "status": "ai_drafted"
   },
@@ -1310,6 +1311,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "anal-fissure",
+   "title": "Anal fissure (adult)",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "anal fissure",
+    "fissure in ano",
+    "acute anal fissure",
+    "chronic anal fissure",
+    "anal tear",
+    "painful defecation with bleeding"
+   ],
+   "summary": "Acute fissure (under 6 weeks): warm sitz baths, more fibre and water until stools are soft, and pain relief. Chronic fissure: topical calcium channel blocker (nifedipine 0.3% with lidocaine 1.5%) or glyceryl trinitrate 0.4%. Consider surgery only after at least 6 weeks of failed treatment (SIUCP 2023).",
+   "sources": [
+    "Italian Unitary Society of Colon-Proctology (SIUCP) 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "anaphylaxis",
    "title": "Anaphylaxis (adults and children)",
    "subject": "emergency",
@@ -1418,12 +1440,14 @@
     "heparin reversal",
     "acenocoumarol"
    ],
-   "summary": "Classify the bleed; for major or critical-site bleeding stop the anticoagulant and reverse it: warfarin with vitamin K 5 to 10 mg IV plus 4-factor PCC dosed by INR, dabigatran with idarucizumab 5 g, factor Xa inhibitors with 4F-PCC (andexanet is largely unavailable), and heparins with protamine.",
+   "summary": "Classify the bleed; for major or critical-site bleeding stop the anticoagulant and reverse it: warfarin with vitamin K 5 mg IV (US guidance 5 to 10 mg) plus 4-factor PCC dosed by INR, dabigatran with idarucizumab 5 g, factor Xa inhibitors with 4F-PCC (andexanet is largely unavailable), and heparins with protamine.",
    "sources": [
     "American College of Cardiology 2020",
     "European Heart Rhythm Association 2021",
     "Neurocritical Care Society / SCCM 2016",
-    "AABB 2025"
+    "AABB 2025",
+    "British Committee for Standards in Haematology 2013",
+    "British Committee for Standards in Haematology 2011"
    ],
    "status": "ai_drafted"
   },
@@ -2312,9 +2336,10 @@
     "episodic cluster headache",
     "chronic cluster headache"
    ],
-   "summary": "Severe one-sided pain around the eye lasting 15 to 180 minutes, with a watering or red eye or blocked nose on the same side, or restlessness. Treat an attack with 100% oxygen at 12 L/min or more for 15 minutes, or sumatriptan 6 mg subcutaneously. Prevent further attacks with verapamil, with an ECG before starting (EAN 2023).",
+   "summary": "Severe one-sided pain around the eye lasting 15 to 180 minutes, with a watering or red eye or blocked nose on the same side, or restlessness. Treat an attack with 100% oxygen at 12 to 15 L/min for 15 to 20 minutes, or sumatriptan 6 mg subcutaneously. Prevent further attacks with verapamil, with an ECG before starting (EAN 2023).",
    "sources": [
-    "European Academy of Neurology 2023"
+    "European Academy of Neurology 2023",
+    "US FDA (DailyMed) 2021"
    ],
    "status": "ai_drafted"
   },
@@ -2506,10 +2531,11 @@
     "bleach ingestion",
     "drain cleaner ingestion"
    ],
-   "summary": "Secure the airway first. Do not neutralise, induce vomiting, wash out the stomach, give milk or water, or pass a blind nasogastric tube. In adults, contrast CT of the neck, chest and abdomen at 3 to 6 hours decides between emergency surgery and observation. In children, endoscopy is the first test. Assess mental health before discharge (WSES 2015, 2019).",
+   "summary": "Secure the airway first. Do not neutralise, induce vomiting, wash out the stomach, give milk or water, or pass a nasogastric tube. In adults, contrast CT of the neck, chest and abdomen at 3 to 6 hours decides between emergency surgery and observation. In children, endoscopy is the first test. Assess mental health before discharge (WSES 2015, 2019).",
    "sources": [
     "World Society of Emergency Surgery 2015",
-    "World Society of Emergency Surgery 2019"
+    "World Society of Emergency Surgery 2019",
+    "SIGENP 2009"
    ],
    "status": "ai_drafted"
   },
@@ -3094,6 +3120,28 @@
     "European Association of Urology (EAU) 2025",
     "European Association of Urology (EAU) 2025",
     "European Association of Urology (EAU) 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "essential-tremor",
+   "title": "Essential tremor (adult)",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "essential tremor",
+    "benign essential tremor",
+    "familial tremor",
+    "action tremor",
+    "postural tremor",
+    "hand tremor while holding a cup"
+   ],
+   "summary": "Tremor of both hands on holding a posture or moving, often with a family history, without the slowness or stiffness of Parkinson's disease. Treat only if it troubles the patient. Propranolol or primidone is first choice, alone or together; topiramate, gabapentin or atenolol is next (AAN 2005 and 2011).",
+   "sources": [
+    "American Academy of Neurology 2011",
+    "American Family Physician 2005"
    ],
    "status": "ai_drafted"
   },
@@ -4268,6 +4316,28 @@
    "status": "ai_drafted"
   },
   {
+   "id": "impetigo",
+   "title": "Impetigo",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "impetigo",
+    "bullous impetigo",
+    "non-bullous impetigo",
+    "impetigo contagiosa",
+    "honey coloured crusts",
+    "honey colored crusts",
+    "school sores"
+   ],
+   "summary": "Localised non-bullous impetigo in a well patient: consider hydrogen peroxide 1% cream, or fusidic acid 2% if that is unsuitable, for 5 days. Widespread: a topical or an oral antibiotic. Bullous, systemically unwell or high risk: oral flucloxacillin for 5 days. Do not combine topical and oral antibiotics (NICE NG153).",
+   "sources": [
+    "NICE 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "infective-endocarditis",
    "title": "Infective endocarditis: diagnosis, empirical therapy and surgery",
    "subject": "cardiology",
@@ -4393,7 +4463,8 @@
    ],
    "summary": "Low haemoglobin with small pale red cells in a child, usually from diet. Give oral ferrous iron 2 to 3 mg/kg/day of elemental iron once daily, recheck haemoglobin at 14 days (day 7 if severe), and continue for 2 to 3 months after haemoglobin is normal. Transfusion is rarely needed (IAP 2022).",
    "sources": [
-    "Indian Academy of Pediatrics 2022"
+    "Indian Academy of Pediatrics 2022",
+    "Indian Academy of Pediatrics 2026"
    ],
    "status": "ai_drafted"
   },
@@ -4434,6 +4505,32 @@
    "sources": [
     "NICE 2015",
     "KDIGO 2012"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "leprosy-india",
+   "title": "Leprosy (Hansen's disease) (India, NLEP and WHO)",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "leprosy",
+    "hansen's disease",
+    "hansen disease",
+    "paucibacillary leprosy",
+    "multibacillary leprosy",
+    "MDT leprosy",
+    "lepra reaction",
+    "type 1 reaction",
+    "erythema nodosum leprosum",
+    "ENL"
+   ],
+   "summary": "Diagnose on any one of: definite loss of sensation in a pale or reddish patch, a thickened nerve with sensory loss or weakness, or acid-fast bacilli on slit-skin smear. Since 1 April 2025 India gives three drugs (rifampicin, dapsone and clofazimine) to every patient: 6 months for paucibacillary and 12 months for multibacillary leprosy.",
+   "sources": [
+    "DGHS, Ministry of Health and Family Welfare, India 2025",
+    "WHO 2018"
    ],
    "status": "ai_drafted"
   },
@@ -4524,6 +4621,29 @@
    "status": "pending_owner_review"
   },
   {
+   "id": "low-back-pain-sciatica",
+   "title": "Low back pain and sciatica (over 16s)",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "low back pain",
+    "mechanical low back pain",
+    "lumbago",
+    "acute back pain",
+    "back strain",
+    "sciatica",
+    "lumbar radiculopathy",
+    "back pain after lifting"
+   ],
+   "summary": "Exclude a serious cause first. Without red flags, do not image: X-ray or MRI is for specialist settings, and only if the result will change management. Encourage normal activity, consider exercise, and use an oral NSAID at the lowest effective dose for the shortest time. Do not use paracetamol alone, gabapentinoids or routine opioids (NICE NG59).",
+   "sources": [
+    "NICE 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "peripheral-arterial-disease",
    "title": "Lower limb peripheral arterial disease (PAD)",
    "subject": "cardiology",
@@ -4594,7 +4714,9 @@
    "sources": [
     "Ministry of Health Malaysia 2024",
     "Journal of Thoracic Disease 2024",
-    "Case series and review 2025"
+    "Case series and review 2025",
+    "Indian Council of Medical Research 2026",
+    "Malaysian Society of Intensive Care 2017"
    ],
    "status": "ai_drafted"
   },
@@ -4946,7 +5068,9 @@
     "NHS Greater Glasgow and Clyde 2026",
     "German Neurological Society expert panel 2023",
     "Journal of Neurology 2022",
-    "Neurologic Clinics 2018"
+    "Neurologic Clinics 2018",
+    "Association of British Neurologists 2025",
+    "US FDA (DailyMed) 2026"
    ],
    "status": "ai_drafted"
   },
@@ -6174,6 +6298,35 @@
     "EULAR 2026",
     "American College of Rheumatology 2021",
     "EULAR 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "tinea-corporis-cruris-india",
+   "title": "Ringworm: tinea corporis, cruris, pedis and nails (India, ICMR)",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "tinea",
+    "ringworm",
+    "tinea corporis",
+    "tinea cruris",
+    "jock itch",
+    "tinea pedis",
+    "athlete's foot",
+    "tinea manuum",
+    "dermatophytosis",
+    "dermatophyte infection",
+    "onychomycosis",
+    "tinea unguium",
+    "tinea incognito",
+    "fungal skin infection"
+   ],
+   "summary": "Stop every steroid cream. Limited patches: an antifungal cream twice a day. Extensive disease: an oral antifungal, with cream only on the worst patches. Treat until all lesions have completely cleared, usually 3 to 8 weeks or longer. Treat affected family members (ICMR 2022).",
+   "sources": [
+    "ICMR / Department of Health Research, India 2022"
    ],
    "status": "ai_drafted"
   },
@@ -7421,7 +7574,8 @@
    "summary": "Sudden painful inability to pass urine: confirm a full bladder and catheterise at once. Check for cauda equina syndrome, review the medicines, and check kidney function. In men, give an alpha-blocker before the catheter comes out.",
    "sources": [
     "NICE 2015",
-    "American Academy of Family Physicians 2018"
+    "American Academy of Family Physicians 2018",
+    "American Academy of Family Physicians 2023"
    ],
    "status": "ai_drafted"
   },

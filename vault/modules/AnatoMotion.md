@@ -18,7 +18,7 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
 - **Tests:** `test/anatomotion.test.mjs` (pack checksum and slices, facts, rig directions, prime movers shorten,
   Test me, wiring) · `test/run-anatomotion-ui.mjs` in `.github/workflows/anatomotion-ui.yml` (headless Chrome with
   SwiftShader WebGL, phone + iPad, light + dark, before/after shots as an artifact)
-- **Status:** facts are a draft ("To be verified · draft" on the module home) until the owner checks the sample.
+- **Status:** facts reviewed and signed off by Dr Manoj Kumar Kurmana 2026-12-19 (v3, 169 entries, 145 corrections; root values follow Chaurasia, alternates in Notes; buccinator and longissimus cervicis facts only, no 3D model yet; About shows numbered References).
 
 ## Gotchas
 - **The 3D pack is server only (owner 2026-12-18, 2B: "loads from server only on app so no one can steal it").** Not in
@@ -79,8 +79,8 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
 - Bracing and the pelvic floor move no joint, so those muscles only glow and bulge (excluded from the shortening test).
 
 ## Head and neck (2026-12-19, stage 4)
-- 43 muscles in 5 regions: front and side of the neck (sternocleidomastoid, 3 scalenes, longus colli and capitis,
-  platysma), hyoid and larynx (4 suprahyoid, 4 infrahyoid), back of the neck (splenius x2, semispinalis capitis and
+- 45 entries in 5 regions (43 with a 3D model, buccinator and longissimus cervicis facts only): front and side of the neck (sternocleidomastoid, 3 scalenes, longus colli and capitis,
+  platysma), hyoid (4 suprahyoid, 4 infrahyoid), back of the neck (splenius x2, semispinalis capitis and
   cervicis, longissimus capitis, iliocostalis cervicis, 4 suboccipital), chewing (masseter, temporalis, both pterygoids),
   face (14: frontal belly, orbicularis oculi and oris, corrugator, procerus, nasalis, the lip and mouth-corner muscles,
   mentalis). Pack `head-neck.<sha8>.bin.gz` (~4.6 MB, server only), `LIMB=head` with `anatomotion_limb_head.py`, facts

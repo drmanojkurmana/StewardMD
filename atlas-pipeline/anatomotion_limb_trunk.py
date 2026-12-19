@@ -195,6 +195,6 @@ NERVES = [(k, l, [p + '_r' for p in ps], m, par) for k, l, ps, m, par in [
 ART_LABEL = 'Arteries of the trunk wall'
 CREDIT = ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. '
           'Smoothed, recoloured, rigged and animated by StewardMD.',
-          'Diaphragm, coccyx, rectus abdominis, internal oblique, transversus abdominis, pyramidalis, quadratus lumborum and '
+          'Diaphragm, coccygeus, rectus abdominis, internal oblique, transversus abdominis, pyramidalis, quadratus lumborum and '
           'multifidus: Z-Anatomy (Lluis Vinent Juanico, Gauthier Kervyn), CC BY-SA 4.0, built on BodyParts3D.']
 MARKS = dict(l3=J['v_l3']['pivot'], t8=J['v_t8']['pivot'], dome=_tc)

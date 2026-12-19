@@ -107,6 +107,7 @@
     "doxycycline": ["doxycycline"],
     "ecalta": ["anidulafungin"],
     "ecosprin": ["aspirin"],
+    "ecosprin-av": ["aspirin","atorvastatin"],
     "ertapenem": ["ertapenem"],
     "falcigo": ["artesunate"],
     "fasigyn": ["tinidazole"],
@@ -225,6 +226,13 @@
     "zithromax": ["azithromycin"],
     "zobid": ["piperacillin","tazobactam"],
     "zosyn": ["piperacillin","tazobactam"],
+    // checked 2026-12-19 against the maker's document (Combiflam) and pharmacy listings
+    "combiflam": ["ibuprofen","paracetamol"],
+    "dolo": ["paracetamol"],
+    "glycomet": ["metformin"],
+    "glycomet-gp": ["glimepiride","metformin"],
+    "telma": ["telmisartan"],
+    "telma-h": ["telmisartan","hydrochlorothiazide"],
     "zovirax": ["aciclovir","acyclovir"],
   };
 
@@ -235,7 +243,10 @@
     // A prescriber writes "Augmentin 625" or "Monocef 1g", not the bare brand, so try the leading
     // word before giving up. Anything longer is left alone - guessing on partial words is how a
     // brand map starts matching drugs it should not.
-    var first = k.split(/[\s\/,()+-]+/)[0];
+    // "Ecosprin-AV 75/20" is not plain Ecosprin: the two-part name is tried first.
+    var part = k.split(/[\s\/,()+-]+/), two = part[0] + "-" + part[1];
+    if (part.length > 1 && BRANDS[two]) return BRANDS[two].slice();
+    var first = part[0];
     if (first && BRANDS[first]) return BRANDS[first].slice();
     return [];
   }

@@ -110,9 +110,9 @@ test('nerves: drawn in every pack, the right one lights for a muscle, the path r
   assert.equal(lit(HN, 'sternocleidomastoid'), 'accessory');
 });
 
-test('facts: 50 upper limb, 50 lower limb, 24 trunk and 43 head and neck muscles, every one with a 3D model, owner checked supinator', () => {
-  assert.equal(FACTS.muscles.length, 167);
-  assert.equal(FACTS.muscles.filter((m) => m.limb === 'head_neck').length, 43);
+test('facts: 50 upper limb, 50 lower limb, 24 trunk and 45 head and neck muscles, 167 with a 3D model, signed-off v3 review', () => {
+  assert.equal(FACTS.muscles.length, 169);
+  assert.equal(FACTS.muscles.filter((m) => m.limb === 'head_neck').length, 45);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'upper_limb').length, 50);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'lower_limb').length, 50);
   assert.equal(FACTS.muscles.filter((m) => m.limb === 'trunk').length, 24);
@@ -120,8 +120,8 @@ test('facts: 50 upper limb, 50 lower limb, 24 trunk and 43 head and neck muscles
   const withMesh = MAN.muscles.concat(LO.man.muscles, TR.man.muscles, HN.man.muscles).filter((m) => m.mesh).map((m) => m.id);
   assert.equal(withMesh.length, 167);
   const packOf = { upper_limb: MAN, lower_limb: LO.man, trunk: TR.man, head_neck: HN.man };
-  for (const m of FACTS.muscles) assert.ok(packOf[m.limb].muscles.some((e) => e.id === m.id), m.id + ' is in its own limb pack');
-  assert.deepEqual(FACTS.muscles.map((m) => m.id).filter((id) => !withMesh.includes(id)), [], 'every muscle has a 3D model (palmaris brevis is modelled)');
+  for (const m of FACTS.muscles) if (!m.noModel) assert.ok(packOf[m.limb].muscles.some((e) => e.id === m.id), m.id + ' is in its own limb pack');
+  assert.deepEqual(FACTS.muscles.map((m) => m.id).filter((id) => !withMesh.includes(id)).sort(), ['buccinator', 'longissimus_cervicis'], 'only buccinator and longissimus cervicis have no 3D model yet');
   const moves = new Set(FACTS.moves.map((m) => m.id));
   for (const m of FACTS.muscles) {
     for (const k of ['name', 'region', 'nerve', 'blood', 'how', 'clinical', 'daily', 'colour']) assert.ok(m[k], m.id + ' ' + k);
@@ -130,10 +130,10 @@ test('facts: 50 upper limb, 50 lower limb, 24 trunk and 43 head and neck muscles
   }
   for (const mv of moves) assert.ok(T.MOVES[mv], 'movement ' + mv + ' is animated');
   const sup = FACTS.muscles.find((m) => m.id === 'supinator');
-  // owner check 2026-12-19: his text, deep branch of radial nerve (C7, C8)
-  assert.equal(sup.nerve, 'Deep branch of radial nerve');
-  assert.equal(sup.roots, 'C7, C8');
-  assert.deepEqual(sup.rootsLit, { C7: 1, C8: 1 });
+  // signed-off v3 review 2026-12-19: root values follow Chaurasia, alternates in Notes
+  assert.ok(/deep branch of radial nerve/i.test(sup.nerve), 'supinator nerve');
+  assert.equal(sup.roots, 'C5, C6 (mainly C6)');
+  assert.deepEqual(sup.rootsLit, { C5: 1, C6: 1 });
   assert.deepEqual(sup.origin, ['Lateral epicondyle, radial collateral and annular ligaments, and supinator crest of ulna']);
   assert.deepEqual(sup.insertion, ['Proximal third of the radius']);
   assert.ok(FACTS.muscles.find((m) => m.id === 'latissimus_dorsi').origin.some((o) => /inferior angle of the scapula/.test(o)), 'latissimus: the scapular slip');
@@ -144,7 +144,14 @@ test('facts: 50 upper limb, 50 lower limb, 24 trunk and 43 head and neck muscles
   assert.equal(Object.keys(FACTS.muscles.find((m) => m.id === 'rectus_abdominis').rootsLit).join(), 'T7,T8,T9,T10,T11,T12');
   assert.deepEqual(FACTS.muscles.find((m) => m.id === 'masseter').rootsLit, {}, 'masseter: a cranial nerve (CN V3)');
   assert.deepEqual(FACTS.muscles.find((m) => m.id === 'sternocleidomastoid').rootsLit, {}, 'sternocleidomastoid: motor is CN XI');
-  assert.equal(FACTS.status, 'draft');
+  assert.equal(FACTS.status, 'reviewed');
+  assert.ok(/Reviewed by Dr Manoj Kumar Kurmana/.test(FACTS.statusNote), 'signed off');
+  assert.equal(FACTS.references.length, 7);
+  assert.equal(FACTS.regions.find((r) => r.id === 'hyoid').name, 'Hyoid');
+  const cn = FACTS.muscles.filter((m) => /CN (V3|VII)/.test(m.nerve));
+  assert.equal(cn.length, 23); assert.ok(cn.every((m) => !m.roots), 'cranial nerve muscles carry no Roots row');
+  const mjs = read('anatomotion.mjs');
+  assert.ok(mjs.includes('Main blood supply') && mjs.includes('<b>References</b>') && !mjs.includes('Sources: '), 'Main blood supply label and References About');
   const text = JSON.stringify(FACTS) + read('anatomotion.mjs') + read('anatomotion.css');
   assert.ok(!/\u2014/.test(text), 'no em-dash');
   assert.ok(!/gemini/i.test(text), 'no Gemini');
@@ -258,7 +265,7 @@ for (const [P, limb] of [[UP, 'upper_limb'], [LO, 'lower_limb'], [TR, 'trunk'], 
   const MAN = P.man, E = T.rig();
   let good = 0, total = 0; const off = [];
   for (const f of FACTS.muscles.filter((m) => m.limb === limb)) {
-    const e = MAN.muscles.find((x) => x.id === f.id); if (!e.mesh) continue;
+    const e = MAN.muscles.find((x) => x.id === f.id); if (!e || !e.mesh) continue;   // no-model muscles are not in the pack
     for (const [mv, r] of Object.entries(f.roles)) {
       if (r < 1 || ISO.has(mv)) continue;
       T.applyPose(E, T.poseAt(mv, 0)); const a = T.muscleLen(E, e);

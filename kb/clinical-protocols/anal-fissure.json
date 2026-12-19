@@ -1,0 +1,89 @@
+{
+ "id": "anal-fissure",
+ "title": "Anal fissure (adult)",
+ "subject": "surgery-trauma",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Primary care, surgical clinic",
+ "aliases": [
+  "anal fissure",
+  "fissure in ano",
+  "acute anal fissure",
+  "chronic anal fissure",
+  "anal tear",
+  "painful defecation with bleeding"
+ ],
+ "summary": "Acute fissure (under 6 weeks): warm sitz baths, more fibre and water until stools are soft, and pain relief. Chronic fissure: topical calcium channel blocker (nifedipine 0.3% with lidocaine 1.5%) or glyceryl trinitrate 0.4%. Consider surgery only after at least 6 weeks of failed treatment (SIUCP 2023).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Sharp pain during and after passing stool, with a little bright red blood. A tear is seen on gently parting the buttocks, usually in the midline.",
+    "Acute: less than 6 weeks, clean superficial edges. Chronic: more than 6 weeks, with a skin tag, enlarged papilla, raised edges or visible muscle fibres.",
+    "Atypical fissure, for example off the midline, multiple or painless: think of Crohn's disease, infection such as syphilis, HIV or tuberculosis, and cancer."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Investigations",
+   "items": [
+    "A typical fissure needs no tests.",
+    "Atypical fissure or suspected bowel disease or cancer: colonoscopy, anoscopy or endoanal ultrasound.",
+    "Chronic fissure not responding to treatment: look for a hidden abscess with endoanal ultrasound or MRI."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Acute, first line: warm sitz baths, and more fibre and water until stools are soft. Add a fibre supplement or bulk-forming laxative if stools stay hard.",
+    "Pain: simple analgesics and topical local anaesthetic.",
+    "Acute, if these measures are not enough: consider topical nifedipine with lidocaine.",
+    "Chronic, first line: topical calcium channel blocker or nitrate. They work about equally well, and calcium channel blockers cause fewer side effects, mainly less headache.",
+    "Next step: botulinum toxin injection.",
+    "No response after at least 6 weeks: lateral internal sphincterotomy, if there is no incontinence, previous anal surgery, sphincter injury or obstetric trauma."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Refer",
+   "items": [
+    "Chronic fissure not healing after 6 weeks of treatment, atypical fissure, suspected abscess, or severe pain not controlled."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Do not do uncontrolled anal dilatation: more incontinence and less healing.",
+    "Do not offer sphincterotomy to a patient with incontinence or sphincter injury.",
+    "Do not blame a fissure for dark blood, weight loss, anaemia or a change in bowel habit. Investigate."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Nifedipine 0.3% with lidocaine 1.5% ointment",
+   "dose": "Apply to the anal margin for 6 weeks",
+   "notes": "The guideline gives no number of times a day: follow the product label."
+  },
+  {
+   "name": "Glyceryl trinitrate 0.4% ointment",
+   "dose": "Apply to the anal margin as on the product label",
+   "notes": "Headache is common. Do not use with sildenafil or similar drugs."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Italian Unitary Society of Colon-Proctology (SIUCP)",
+   "title": "Guidelines for the management of anal fissure",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10576345/"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}
