@@ -8448,7 +8448,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) { return false; }
     }
     function maikEdgeAutoOpen(holder, er, question, sel) {
-      if (maikEdgeAsk(holder, er, question)) return;
+      if (maikEdgeAsk(holder, er, question) || maikEdgeAskFirst()) return;   // an error drawing the ask line still never opens
       try {
         // er.go (owner, 2026-12-19: "it should take me to the calculator"): a tool asked for by what it does, or a calculator
         // with every value read. The calculator's card keeps its result in the chat.

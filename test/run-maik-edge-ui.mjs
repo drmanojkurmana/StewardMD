@@ -91,6 +91,7 @@ try {
   await ev(`MEDCALC.close && MEDCALC.close(); return 1;`); await openMaik();   // the chat empties on close and comes back with its card
   const calcCard = String(await lastAi());
   ok(/maik-calc-pf/.test(calcCard) && /33 mL\/min/.test(calcCard), "a calculator request is answered by the rules layer with prefill (CrCl 33)");
+  ok(/Shall I open it/.test(calcCard), "the ask line is kept in the saved thread after MaiK reopens");
   ok(await ev(`return window.__engineCalls;`) === callsBefore, "and the model was not called for it");
   ok(!/maik-edge-sib/.test(calcCard), "CrCl has no confusable sibling: no version row");
 
@@ -225,7 +226,22 @@ try {
   ok(await ev(`return window.__aiCalls;`) === aiP0, "no cloud call for it");
   await send("how to treat sepsis in adults", 2500);
   ok(!/Shall I open/.test(String(await lastAi())), "a clinical question is answered, never turned into a card");
+  // A stuck embedder (pack still loading, MaiK busy) must not swallow the message: it goes on to MaiK.
+  await ev(`window.SMD_EDGE_EMBED = function () { return new Promise(function () {}); }; return 1;`);
+  const aiS0 = await ev(`return document.querySelectorAll("#maikBody .maik-b.ai").length;`);
+  await send("glasgow coma scle", 4000);
+  ok(await ev(`return document.querySelectorAll("#maikBody .maik-b.ai").length;`) > aiS0 && !/Shall I open/.test(String(await lastAi())), "a stuck embedder times out and the question still gets an answer");
   await ev(`delete window.SMD_EDGE_EMBED; return 1;`);
+
+  // PrepNucleus: "10 mcqs on lymphoma" asks first; Start closes MaiK and opens the bank on the topic.
+  await ev(`window.__prepOpen = null; window.__prepWas = window.PREP; window.PREP = Object.assign({}, window.PREP || {}, { open: function (o) { window.__prepOpen = o; return true; } }); localStorage.setItem("smd_prep","1"); return 1;`);
+  await send("10 mcqs on lymphoma", 1500);
+  const mcqCard = String(await lastAi());
+  ok(/Shall I start/.test(mcqCard) && /data-maik-tool="__mcq"/.test(mcqCard) && (await ev(`return window.__prepOpen;`)) === null, "a quiz request asks before starting PrepNucleus");
+  await ev(`var b=document.querySelectorAll("#maikBody [data-maik-tool=__mcq]"); b[b.length-1].click(); return 1;`); await sleep(700);
+  const po = await ev(`return JSON.stringify(window.__prepOpen);`);
+  ok(/lymphoma/.test(String(po)) && /"n":10/.test(String(po)), "Start opens the bank on that topic (" + po + ")");
+  await ev(`window.PREP = window.__prepWas; localStorage.removeItem("smd_prep"); return 1;`);
 
   await ev(`localStorage.removeItem("smd_edge"); return 1;`);
 

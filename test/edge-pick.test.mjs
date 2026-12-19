@@ -53,6 +53,10 @@ test("off switch, no embedder, nothing to choose from: no card", async () => {
   on(); assert.equal(await E.pick("glasgow coma scle", []), null);
   globalThis.SMD_EDGE_EMBED = async () => { throw new Error("embed failed"); };
   assert.equal(await E.pick("glasgow coma scle", [C("calculator", "gcs", "Glasgow Coma Scale")]), null, "a failing model is a pass, never a dead end");
+  globalThis.SMD_EDGE_EMBED = () => new Promise(() => {});
+  const t0 = Date.now();
+  assert.equal(await E.pick("glasgow coma scle", [C("calculator", "gcs", "Glasgow Coma Scale")]), null, "a stuck model is a pass too");
+  assert.ok(Date.now() - t0 < 2500, "and it gives up within PICK_MS");
 });
 test("route() uses the picker when no model engine is loaded", async () => {
   on();

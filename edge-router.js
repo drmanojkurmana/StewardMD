@@ -567,13 +567,17 @@
   var _tv = {};
   function vecOf(emb, t, keep) { return _tv[t] ? Promise.resolve(_tv[t]) : Promise.resolve(emb(t)).then(function (v) { if (keep && v && v.length) _tv[t] = v; return v; }); }   // option titles only: they repeat, questions do not
   function dot(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+  var PICK_MS = 1500;
   function pick(text, cands) {
     var t = String(text || ""), emb = embedFn(), P = G.SMD_CPARAMS;
     var bare = P && P.stripValues ? P.stripValues(t) : t;
     if (!pickOn() || !emb || t.length > 160 || !cands.length) { stats.passed++; return Promise.resolve(null); }
     var cue = OPEN_RE.test(t) || KB_NAV_RE.test(lower(t)) || CUE.test(t);
     if (!cue && !cands.some(function (c) { return named(bare, c.title); })) { stats.passed++; return Promise.resolve(null); }
-    return Promise.all([vecOf(emb, t)].concat(cands.map(function (c) { return vecOf(emb, c.title, true); }))).then(function (v) {
+    // A first embed can wait on the model pack or on MaiK generating: past PICK_MS the request goes on to MaiK.
+    var all = Promise.all([vecOf(emb, t)].concat(cands.map(function (c) { return vecOf(emb, c.title, true); })));
+    return Promise.race([all, new Promise(function (r) { setTimeout(function () { r(null); }, PICK_MS); })]).then(function (v) {
+      if (!v) { stats.passed++; return null; }
       var q = v[0]; if (!q || !q.length) { stats.passed++; return null; }
       var s = cands.map(function (c, i) { return { c: c, s: v[i + 1] && v[i + 1].length === q.length ? dot(q, v[i + 1]) : -1 }; }).sort(function (a, b) { return b.s - a.s; });
       var top = s[0], m = top.s - (s[1] ? s[1].s : 0);
