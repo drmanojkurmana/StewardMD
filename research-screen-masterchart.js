@@ -3589,6 +3589,7 @@
     var excelMangledIds = [];
     var repeatedHeaderRows = [];
     var mergedBlankGroupCells = [];
+    var summaryAndFootnoteRows = [];
     var lastGroupByCol = {};
     var sciIdRe = /^[+-]?\d+(?:\.\d+)?[eE][+-]?\d+$/;
     var dateIsoOrNumRe = /^(?:\d{4}[-\/]\d{1,2}[-\/]\d{1,2}|\d{1,2}[-\/]\d{1,2}[-\/]\d{2,4})$/;
@@ -3617,7 +3618,9 @@
     var doseFrequencyWarnings = [];
     var dateWarnings = [];
     var dateIssues = { swappedAdmitDischarge: 0, followUpBeforeBaseline: 0, futureDates: 0, ageDobMismatches: 0, invalidDates: 0 };
-    var summaryLabelRe = /^(?:grand\s*total|sub\s*-?\s*total|total|average|avg|mean|median|mode|std\.?\s*dev\.?|sd|sum|count|min|max|range|summary|footer)$/i;
+    var summaryLabelRe = /^(?:grand\s*total|sub\s*-?\s*total|ward\s*total|overall\s*total|total|average|avg|mean|median|mode|std\.?\s*dev\.?|sd|sum|count|min|max|range|summary|footer)(?:\s*[:\-\u2013(].*)?$/i;
+    var summaryExactGroupRe = /^(?:grand\s*total|sub\s*-?\s*total|total|average|avg|mean|summary|footer)(?:\s*[:\-\u2013(].*)?$/i;
+    var footnoteRowRe = /^(?:\*+|\u2020|\u2021|(?:note|footnote|source|excluded|disclaimer|nb|n\.b\.)\s*:)/i;
     for (var r = 0; r < rawRows.length; r++) {
       var row = rawRows[r].slice();
       for (var gc = 0; gc < row.length; gc++) {
@@ -3648,8 +3651,25 @@
       var pidDisplay = isBlankId ? ("Row " + (r + 1) + " (blank ID)") : pid;
       var firstCell = String(row[0] == null ? "" : row[0]).trim();
       var idCell = idIdx >= 0 ? pid : firstCell;
-      if (summaryLabelRe.test(idCell) || summaryLabelRe.test(firstCell)) {
-        rejected.push({ row: r + 1, id: idCell || firstCell || ("Row " + (r + 1)), reason: "Summary/footer row (" + (idCell || firstCell) + ") skipped so it does not skew patient averages" });
+      var groupCellForSum = (isBlankId && primaryGroupIdx >= 0) ? String(row[primaryGroupIdx] == null ? "" : row[primaryGroupIdx]).trim() : "";
+      var sumLabelHit = "";
+      var sumKind = "";
+      if (footnoteRowRe.test(idCell) || footnoteRowRe.test(firstCell)) {
+        sumKind = "footnote_row";
+        sumLabelHit = footnoteRowRe.test(idCell) ? idCell : firstCell;
+      } else if (summaryLabelRe.test(idCell) || summaryLabelRe.test(firstCell)) {
+        sumKind = "summary_row";
+        sumLabelHit = summaryLabelRe.test(idCell) ? idCell : firstCell;
+      } else if (groupCellForSum && summaryExactGroupRe.test(groupCellForSum)) {
+        sumKind = "summary_row";
+        sumLabelHit = groupCellForSum;
+      }
+      if (sumKind) {
+        var sumReason = sumKind === "footnote_row"
+          ? ("Footnote row (" + sumLabelHit + ") skipped so notes are never counted as a patient")
+          : ("Summary/footer row (" + sumLabelHit + ") skipped so it never enters patient counts, means, or percentages");
+        summaryAndFootnoteRows.push({ row: r + 1, label: sumLabelHit, kind: sumKind, reason: sumReason });
+        rejected.push({ row: r + 1, id: sumLabelHit || ("Row " + (r + 1)), kind: sumKind, reason: sumReason });
         continue;
       }
       for (var gci = 0; gci < groupColIdxs.length; gci++) {
@@ -4216,6 +4236,7 @@
         groupSummary.push({
           group: gb.group,
           n: gb.n,
+          pct: finalRows.length ? Math.round((gb.n / finalRows.length) * 1000) / 10 : 0,
           meanAge: gb.ageN ? Math.round((gb.ageSum / gb.ageN) * 100) / 100 : null,
           meanDose: gb.doseN ? Math.round((gb.doseSum / gb.doseN) * 100) / 100 : null
         });
@@ -4228,6 +4249,7 @@
       : "";
     var keptExplParts = [];
     if (repeatedHeaderRows.length) keptExplParts.push(repeatedHeaderRows.length + " repeated header row(s) skipped");
+    if (summaryAndFootnoteRows.length) keptExplParts.push(summaryAndFootnoteRows.length + " summary/footnote row(s) skipped");
     if (mergedBlankGroupCells.length) keptExplParts.push(mergedBlankGroupCells.length + " blank group cell(s) " + (groupBlankPolicy === "fill_down" ? "filled down from above" : "kept as missing"));
     if (exactDuplicates.length) keptExplParts.push(exactDuplicates.length + " exact duplicate(s) skipped");
     if (conflictingDuplicates.length) keptExplParts.push(conflictingDuplicates.length + " conflicting ID(s) resolved via '" + (dupPolicy === "keep_latest" ? "Keep latest" : "Keep first") + "'");
@@ -4245,6 +4267,7 @@
       blankIdRows: blankIdRows,
       excelMangledIds: excelMangledIds,
       repeatedHeaderRows: repeatedHeaderRows,
+      summaryAndFootnoteRows: summaryAndFootnoteRows,
       mergedBlankGroupCells: mergedBlankGroupCells,
       groupBlankPolicy: groupBlankPolicy,
       groupColName: primaryGroupIdx >= 0 ? columns[primaryGroupIdx] : "",
@@ -4363,16 +4386,33 @@
       h += '  </div>';
       h += '</div>';
     }
-    if (cs && cs.groupSummary && cs.groupSummary.length && cs.mergedBlankGroupCells && cs.mergedBlankGroupCells.length) {
+    if (cs && cs.summaryAndFootnoteRows && cs.summaryAndFootnoteRows.length) {
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-mc-summary-rows="1">';
+      h += '  <strong>Summary / footnote row(s) skipped (' + cs.summaryAndFootnoteRows.length + ') - not counted as patients:</strong>';
+      h += '  <ul style="margin:6px 0 8px;padding-left:18px;font-size:13px;">';
+      for (var sfi = 0; sfi < cs.summaryAndFootnoteRows.length; sfi++) {
+        var sfr = cs.summaryAndFootnoteRows[sfi];
+        h += '<li><strong>Row ' + sfr.row + ' (' + esc(sfr.label) + ')</strong>: ' + esc(sfr.reason) + '.</li>';
+      }
+      h += '  </ul>';
+      h += '  <div style="display:flex;flex-wrap:wrap;gap:8px;">';
+      h += '    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-mc="continue-identifiers">Skip summary rows (recommended)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd-mc="back-upload">Edit in Excel &amp; re-upload</button>';
+      h += '  </div>';
+      h += '</div>';
+    }
+    if (cs && cs.groupSummary && cs.groupSummary.length && ((cs.mergedBlankGroupCells && cs.mergedBlankGroupCells.length) || (cs.summaryAndFootnoteRows && cs.summaryAndFootnoteRows.length))) {
       h += '<div class="rmd-card" data-rmd-mc-group-summary="1">';
       h += '  <h4 style="margin:0 0 6px;">Per-group counts &amp; means (' + esc(cs.groupColName || "group") + ')</h4>';
       if (cs.groupAssumptionNote) {
         h += '  <p class="rmd-muted" style="margin:0 0 6px;font-size:12.5px;">Assumption: ' + esc(cs.groupAssumptionNote) + '.</p>';
+      } else if (cs.summaryAndFootnoteRows && cs.summaryAndFootnoteRows.length) {
+        h += '  <p class="rmd-muted" style="margin:0 0 6px;font-size:12.5px;">Calculated from ' + mc.rows.length + ' real patient rows only (' + cs.summaryAndFootnoteRows.length + ' summary/footnote row(s) excluded).</p>';
       }
       h += '  <ul style="margin:0;padding-left:18px;font-size:13px;">';
       for (var gsi = 0; gsi < cs.groupSummary.length; gsi++) {
         var gs = cs.groupSummary[gsi];
-        var gParts = ["n=" + gs.n];
+        var gParts = ["n=" + gs.n + (gs.pct != null ? " (" + gs.pct + "%)" : "")];
         if (gs.meanAge != null) gParts.push("Mean age: " + gs.meanAge + " yrs");
         if (gs.meanDose != null) gParts.push("Mean dose: " + gs.meanDose + " mg");
         h += '<li><strong>' + esc(gs.group) + '</strong>: ' + esc(gParts.join(" | ")) + '</li>';
@@ -4380,7 +4420,7 @@
       h += '  </ul>';
       h += '</div>';
     }
-    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || (cs.blankIdRows && cs.blankIdRows.length) || (cs.excelMangledIds && cs.excelMangledIds.length) || (cs.repeatedHeaderRows && cs.repeatedHeaderRows.length) || (cs.mergedBlankGroupCells && cs.mergedBlankGroupCells.length) || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
+    if (cs && (cs.skippedBannerRows || cs.skippedBlankRows || cs.rejected.length || (cs.blankIdRows && cs.blankIdRows.length) || (cs.excelMangledIds && cs.excelMangledIds.length) || (cs.repeatedHeaderRows && cs.repeatedHeaderRows.length) || (cs.summaryAndFootnoteRows && cs.summaryAndFootnoteRows.length) || (cs.mergedBlankGroupCells && cs.mergedBlankGroupCells.length) || cs.normalizedUnits || (cs.unitWarnings && cs.unitWarnings.length) || (cs.doseFrequencyWarnings && cs.doseFrequencyWarnings.length) || (cs.dateWarnings && cs.dateWarnings.length))) {
       h += '<div class="rmd-card" data-rmd-mc-cleanup="1">';
       h += '  <h4 style="margin:0 0 6px;">Data cleanup &amp; quality check</h4>';
       h += '  <p class="rmd-muted" style="margin:0 0 6px;">Skipped ' + cs.skippedBannerRows + ' banner row(s) and ' + cs.skippedBlankRows + ' blank row(s). Kept ' + mc.rows.length + ' clean rows of ' + cs.rawCount + ' data rows.</p>';
