@@ -13371,3 +13371,14 @@ Nine were right. Supinator now uses his text: deep branch of radial nerve (C7, C
 collateral and annular ligaments, and supinator crest of ulna to the proximal third of the radius. This replaces the
 2026-12-18 "C6 mainly" line (that came from myotome charts; the app keeps to Moore and Gray's tables). He also asked for
 latissimus dorsi's slip from the inferior angle of the scapula (FDP already listed the interosseous membrane).
+## 2026-12-19 AnatoMotion stage 3: back and trunk as a third pack
+Same pattern as the leg: its own server-only pack and manifest, one engine. Right-side muscles over a full skeleton
+(both hip bones and rib cages), the diaphragm whole. Each vertebra and rib is its own segment so bending, turning and
+breathing move the real bones. Flat muscles get a hand-picked line of pull (ATTACH) where an attachment centroid would
+measure the wrong length. Head and neck is next (stage 4).
+
+## 2026-12-19 AnatoMotion stage 4: head and neck, with hidden markers for facial muscles
+The fourth pack completes the whole body (167 muscles). Facial muscles insert into skin, which the model does not draw,
+so each one pulls a hidden marker segment (the mouth corner, lips, chin, eyebrow, root of the nose) that slides the way
+the muscle acts; the muscle mesh stretches and shortens with it. Sphincters (orbicularis oculi and oris) and nasalis
+are shown working in place.

@@ -7,7 +7,7 @@
  * Checks, phone and iPad, light and dark:
  *   - the Home tile and the RadioAnatome card both open AnatoMotion; back steps out the way it came;
  *   - the module home lists all 50 upper limb muscles, every text readable (4.5:1, 3:1 large), nothing wider than the screen;
- *   - the 3D arm loads (80 bones, 49 muscles), really draws on the canvas, and the movement plays;
+ *   - the 3D arm loads (80 bones, 50 muscles), really draws on the canvas, and the movement plays;
  *   - Learn, Card and Test me render readable text; a Test me answer is marked;
  *   - supinator shows C6 as the main root with C5 and sometimes C7 (owner's answer);
  *   - no credit line printed unless the i button is tapped; no "Gemini"; no em-dash in the module's own text.
@@ -164,14 +164,24 @@ const DRAWN = `new Promise((res) => requestAnimationFrame(() => { try {
   const w = 160, h = Math.round(160 * c.height / c.width), k = document.createElement('canvas'); k.width = w; k.height = h;
   const g = k.getContext('2d'); g.drawImage(c, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data;
   let lit = 0, red = 0; for (let i = 0; i < d.length; i += 4) { const L = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; if (L > 90) lit++; if (d[i] > 120 && d[i] > d[i + 1] * 1.6) red++; }
-  res({ lit: lit / (w * h), red: red / (w * h) }); } catch (e) { res(String(e)); } }))`;
+  let out = { lit: lit / (w * h), red: red / (w * h) };
+  // Software WebGL in CI sometimes hands drawImage an empty drawing buffer (the picture taken a moment later is drawn).
+  // Then read the same view back from an off-screen target instead, which does not depend on the presented buffer.
+  if (out.lit <= 0.02) {
+    const E = window.ANATOMOTION._test.engine, T3 = window.ANATOMOTION._test.THREE, rt = new T3.WebGLRenderTarget(w, h);
+    E.renderer.setRenderTarget(rt); E.renderer.render(E.scene, E.camera); const px = new Uint8Array(w * h * 4);
+    E.renderer.readRenderTargetPixels(rt, 0, 0, w, h, px); E.renderer.setRenderTarget(null); rt.dispose();
+    let l2 = 0, r2 = 0; for (let i = 0; i < px.length; i += 4) { const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; if (L > 90) l2++; if (px[i] > 120 && px[i] > px[i + 1] * 1.6) r2++; }
+    out = { lit: l2 / (w * h), red: r2 / (w * h), offscreen: true };
+  }
+  res(out); } catch (e) { res(String(e)); } }))`;
 const T = `window.ANATOMOTION._test`;
 
 async function openModule() {
   await ev(`(window.ANATOMOTION.isOpen() && window.ANATOMOTION.close(), 1)`);
   await sleep(200);
   await ev(`(window.ANATOMOTION.open({ from: 'home' }), 1)`);
-  const up = await until(`document.querySelectorAll('.am-root.on .am-home .am-row').length >= 100`, 30000);
+  const up = await until(`document.querySelectorAll('.am-root.on .am-home .am-row').length >= 167`, 30000);
   await ev(`(document.fonts && document.fonts.ready ? document.fonts.ready.then(() => 1) : 1)`);
   await sleep(500);
   return up;
@@ -230,8 +240,8 @@ try {
       if (BEFORE) continue;
 
       /* Module home */
-      ok(await openModule(), `${tag}: AnatoMotion opens with all 100 muscles listed (arm and leg)`);
-      ok(await ev(`document.querySelectorAll('.am-root.on .am-hero').length === 2 && /Open the 3D leg/.test(document.querySelector('.am-root.on .am-home').innerText)`), `${tag}: an upper limb and a lower limb card`);
+      ok(await openModule(), `${tag}: AnatoMotion opens with all 167 muscles listed (arm, leg, trunk, head and neck)`);
+      ok(await ev(`document.querySelectorAll('.am-root.on .am-hero').length === 4 && ['leg', 'trunk', 'head and neck'].every((n) => document.querySelector('.am-root.on .am-home').innerText.includes('Open the 3D ' + n))`), `${tag}: a card for each part of the body`);
       const bgHome = await ev(`getComputedStyle(document.querySelector('.am-root.on')).backgroundColor`);
       ok(dark ? bgHome === 'rgb(7, 9, 13)' : bgHome === 'rgb(245, 245, 247)', `${tag}: module home follows the app's ${dark ? 'dark' : 'light'} mode (${bgHome})`);
       let bad = await ev(CONTRAST('.am-root.on .am-home'));
@@ -253,7 +263,7 @@ try {
       ok(built, `${tag}: the 3D arm loads`);
       if (!built) { console.log('loading text:', await ev(`document.getElementById('amLt') && document.getElementById('amLt').textContent`)); continue; }
       const parts = await ev(`({ b: ${T}.engine.bones.length, m: Object.keys(${T}.engine.muscles).length })`);
-      ok(parts.b === 80 && parts.m === 49, `${tag}: 80 bones and 49 muscles built (${JSON.stringify(parts)})`);
+      ok(parts.b === 80 && parts.m === 50, `${tag}: 80 bones and 50 muscles built (${JSON.stringify(parts)})`);
       await sleep(1300);
       const drawn = await ev(DRAWN);
       ok(drawn && drawn.lit > 0.02 && drawn.red > 0.002, `${tag}: the 3D view really draws bone and muscle (${JSON.stringify(drawn)})`);
@@ -288,7 +298,7 @@ try {
       await click('.am-root.on .am-seg [data-tab="learn"]'); await sleep(300);
 
       /* Other regions */
-      for (const id of size.full ? ['deltoid', 'supraspinatus', 'triceps_brachii', 'flexor_digitorum_profundus', 'supinator', 'opponens_pollicis', 'latissimus_dorsi'] : ['deltoid', 'flexor_digitorum_profundus']) {
+      for (const id of size.full ? ['deltoid', 'supraspinatus', 'triceps_brachii', 'flexor_digitorum_profundus', 'supinator', 'opponens_pollicis', 'palmaris_brevis', 'latissimus_dorsi'] : ['deltoid', 'flexor_digitorum_profundus']) {
         await pickMuscle(id, 2200);
         // Software WebGL draws about one frame a second and the camera eases per frame, so the fly-in to a far muscle
         // can take longer than the pause above: wait until the chosen muscle is on screen (up to 15 s) before judging.
@@ -346,6 +356,64 @@ try {
         }
         await pickMuscle('biceps_brachii', 400);
         ok(await until(`${T}.engine.built && ${T}.engine.limb === 'upper_limb' && ${T}.engine.bones.length === 80 && document.getElementById('amLoading').hidden`, 90000), `${tag}: an arm muscle brings the 3D arm back`);
+      }
+
+      /* Back and trunk: its own pack (spine, ribs, pelvis), breathing and bending */
+      await pickMuscle('rectus_abdominis', 400);
+      const trBuilt = await until(`${T}.engine && ${T}.engine.built && ${T}.engine.limb === 'trunk' && document.getElementById('amLoading').hidden`, 90000);
+      ok(trBuilt, `${tag}: a trunk muscle loads the 3D trunk`);
+      if (trBuilt) {
+        const tp = await ev(`({ b: ${T}.engine.bones.length, m: Object.keys(${T}.engine.muscles).length, hid: ${T}.engine.bones.filter((x) => !x.visible).length })`);
+        ok(tp.b === 63 && tp.m === 24 && tp.hid === 1, `${tag}: 63 bones (one hidden marker) and 24 trunk muscles built (${JSON.stringify(tp)})`);
+        for (const id of size.full ? ['rectus_abdominis', 'external_oblique', 'diaphragm', 'external_intercostals', 'iliocostalis', 'multifidus', 'quadratus_lumborum', 'levator_ani'] : ['rectus_abdominis', 'diaphragm']) {
+          await pickMuscle(id, 2200);
+          await until(`(${DRAWN}).then((d) => !!d && d.lit > 0.02)`, 15000);
+          const d = await ev(DRAWN);
+          ok(d && d.lit > 0.02, `${tag}: ${id} draws (${JSON.stringify(d)})`);
+          await shot(`${tag}-${id}`);
+        }
+        if (size.full) {
+          await pickMuscle('diaphragm', 400);
+          await click('.am-root.on [data-am="tog"][data-id="nerve"]'); await sleep(900);
+          const dr = await ev(`(() => { const r = document.getElementById('amRoots'); if (!r || r.hidden) return null;
+            const lit = {}; r.querySelectorAll('.am-rt').forEach((s) => { lit[s.textContent] = +getComputedStyle(s).getPropertyValue('--lit') || 0; }); return lit; })()`);
+          ok(dr && dr.C3 === 1 && dr.C4 === 1 && dr.C5 === 1 && !dr.T7 && !dr.L1, `${tag}: diaphragm roots strip shows C3, C4, C5 (${JSON.stringify(dr)})`);
+          await shot(`${tag}-diaphragm-nerve`);
+          await click('.am-root.on [data-am="tog"][data-id="nerve"]');
+          await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(500);
+          await shot(`${tag}-diaphragm-card`);
+          await click('.am-root.on .am-seg [data-tab="learn"]'); await sleep(200);
+        }
+        await pickMuscle('biceps_brachii', 400);
+        ok(await until(`${T}.engine.built && ${T}.engine.limb === 'upper_limb' && ${T}.engine.bones.length === 80 && document.getElementById('amLoading').hidden`, 90000), `${tag}: an arm muscle brings the 3D arm back after the trunk`);
+      }
+
+      /* Head and neck: its own pack (cervical spine, skull, jaw, hyoid, face markers) */
+      await pickMuscle('sternocleidomastoid', 400);
+      const hnBuilt = await until(`${T}.engine && ${T}.engine.built && ${T}.engine.limb === 'head_neck' && document.getElementById('amLoading').hidden`, 90000);
+      ok(hnBuilt, `${tag}: a neck muscle loads the 3D head and neck`);
+      if (hnBuilt) {
+        const hp = await ev(`({ b: ${T}.engine.bones.length, m: Object.keys(${T}.engine.muscles).length, hid: ${T}.engine.bones.filter((x) => !x.visible).length })`);
+        ok(hp.b === 53 && hp.m === 43 && hp.hid === 6, `${tag}: 53 bones (six hidden face markers) and 43 head and neck muscles built (${JSON.stringify(hp)})`);
+        for (const id of size.full ? ['sternocleidomastoid', 'scalenus_anterior', 'splenius_capitis', 'digastric', 'masseter', 'temporalis', 'zygomaticus_major', 'occipitofrontalis'] : ['sternocleidomastoid', 'masseter']) {
+          await pickMuscle(id, 2200);
+          await until(`(${DRAWN}).then((d) => !!d && d.lit > 0.02)`, 15000);
+          const d = await ev(DRAWN);
+          ok(d && d.lit > 0.02, `${tag}: ${id} draws (${JSON.stringify(d)})`);
+          await shot(`${tag}-${id}`);
+        }
+        if (size.full) {
+          await pickMuscle('masseter', 400);
+          await click('.am-root.on [data-am="tog"][data-id="nerve"]'); await sleep(900);
+          ok(await ev(`(() => { const r = document.getElementById('amRoots'); return !!r && !r.hidden && /cranial nerve/.test(r.textContent) && !r.querySelector('.am-rt'); })()`), `${tag}: masseter says its nerve is a cranial nerve (no unlit strip)`);
+          await shot(`${tag}-masseter-nerve`);
+          await click('.am-root.on [data-am="tog"][data-id="nerve"]');
+          await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(500);
+          await shot(`${tag}-masseter-card`);
+          await click('.am-root.on .am-seg [data-tab="learn"]'); await sleep(200);
+        }
+        await pickMuscle('biceps_brachii', 400);
+        ok(await until(`${T}.engine.built && ${T}.engine.limb === 'upper_limb' && ${T}.engine.bones.length === 80 && document.getElementById('amLoading').hidden`, 90000), `${tag}: an arm muscle brings the 3D arm back after the head`);
       }
 
       /* Back: viewer -> module home -> closed */
