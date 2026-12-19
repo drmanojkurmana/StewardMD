@@ -106,6 +106,8 @@ const APP_RE = new RegExp("^app/(?:" + [
   // CliniX Heart and Lung sounds: AAC audio clips in .mp4 (tools/clinix-ausc-pack.mjs), one folder per lesson.
   "clinix\\/heart-sounds\\/audio\\/hs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
   "clinix\\/lung-sounds\\/audio\\/rs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
+  // AnatoMotion 3D geometry packs (tools/upload-app-media.mjs; the name carries the content hash).
+  "anatomotion\\/[a-z0-9-]{2,40}\\.[0-9a-f]{8}\\.bin\\.gz",
 ].join("|") + ")$");
 // On-phone search vectors (kb/ai/embed-local.js): the EmbeddingGemma disease vectors,
 // v<n>/kb/kb-vectors-q5.json (the id list plus dims/scale) and v<n>/kb/kb-vectors-q5.i8
@@ -175,7 +177,7 @@ function contentTypeFor(p, obj) {
   if (/\.png$/.test(p)) return "image/png";
   if (/\.jpe?g$/.test(p)) return "image/jpeg";
   if (/\.mp4$/.test(p)) return "video/mp4";
-  if (/\.i8$/.test(p)) return "application/octet-stream";
+  if (/\.(?:i8|bin\.gz)$/.test(p)) return "application/octet-stream";
   return "application/json; charset=utf-8";
 }
 

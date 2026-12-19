@@ -461,7 +461,7 @@
       headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
     }
-    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
+    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|gap-check|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
     var timeoutMs = (options && options.timeout) || (isLongAiRoute ? 90000 : 30000);
     opts.timeout = timeoutMs;
     opts.readTimeout = timeoutMs;
@@ -2273,9 +2273,10 @@
       "#researchMD .rmd-tab-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1; }",
       "#researchMD .rmd-tab-lbl { display: inline; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { padding: 0 11px; min-width: 44px; min-height: 44px; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab:not(.rmd-tab-active) .rmd-tab-lbl { display: none; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 6px 13px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 4px; scroll-snap-type: x proximity; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { gap: 4px; padding: 5px 9px; font-size: 12.5px; min-width: 44px; min-height: 44px; scroll-snap-align: start; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-lbl { display: inline; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 5px 11px; }",
       "}",
       "@media (hover: hover) and (pointer: fine) {",
       "  #researchMD .rmd-tab:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -2510,6 +2511,7 @@
       "#researchMD .rmd-proj-bar { width: 100%; height: 4px; border-radius: 999px; background: var(--rmd-line); overflow: hidden; }",
       "#researchMD .rmd-proj-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--rmd-acc); transition: width 180ms ease; }",
       "@media (min-width: 768px) { #researchMD .rmd-more-search, #researchMD .rmd-proj-progress { padding-left: 24px; padding-right: 24px; } }",
+      "#researchMD #rmdHelpWrap, #researchMD #rmdTutWrap { flex: 0 0 auto; }",
       "#researchMD #rmdHelpWrap { padding: 0 16px; }",
       "#researchMD #rmdHelpWrap:empty { padding: 0; }",
       "#researchMD .rmd-help-card { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 8px 12px; margin: 8px 0; font: 400 13px var(--rmd-f); color: var(--rmd-ink); }",
@@ -3026,7 +3028,7 @@
     h.push('  </div>');
     h.push('</div>');
 
-    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study") {
+    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study" && currentScreen !== "gap") {
       var proj = store ? store.getActiveProject() : null;
       var journey = journeyFor(proj);
       var curIdx = -1;
@@ -3042,7 +3044,7 @@
         var stateCls = active ? " rmd-tab-active" : (curIdx >= 0 && t < curIdx ? " rmd-tab-done" : " rmd-tab-later");
         var pillLabel = PILL_LABELS[name] || TAB_LABELS[name] || name;
         var fullLabel = TAB_LABELS[name] || name;
-        var shownLabel = active ? fullLabel : pillLabel;
+        var shownLabel = pillLabel;
         var a11yLabel = name === "search" ? "Search databases (PubMed, OpenAlex)" : fullLabel;
         var labelAttr = ' aria-label="' + esc(a11yLabel) + '" title="' + esc(fullLabel) + '"';
         h.push('<button type="button" class="rmd-tab' + stateCls + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + tabIconSvg(name) + '<span class="rmd-tab-lbl">' + esc(shownLabel) + '</span></button>');
@@ -3060,9 +3062,9 @@
       h.push(renderProjProgressHtml(proj, currentScreen));
     }
 
-    h.push('<div id="rmdHelpWrap"></div>');
-    h.push('<div id="rmdTutWrap"></div>');
     h.push('<div class="rmd-shell-body">');
+    h.push('  <div id="rmdHelpWrap"></div>');
+    h.push('  <div id="rmdTutWrap"></div>');
     h.push('  <div id="rmdScreenBody"></div>');
     h.push('  <div class="rmd-shell-footer"><button type="button" class="rmd-footer-feedback" data-rmd-action="feedback">Feedback</button><button type="button" class="rmd-footer-conditions" data-rmd-action="conditions">*Conditions apply</button></div>');
     h.push('</div>');
@@ -3281,7 +3283,7 @@
   };
 
   function isScreenAllowedForSearch(name, proj) {
-    if (!name || name === "projects" || name === "start" || name === "pubconsent") return false;
+    if (!name || name === "projects" || name === "start" || name === "pubconsent" || name === "gap") return false;
     if (name === "strobe" && studyKey(proj) === "rct") return false;
     return true;
   }
@@ -3342,7 +3344,7 @@
 
   function saveResumeScreen(projectId, screenName) {
     if (!projectId || !screenName) return;
-    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent") return;
+    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent" || screenName === "gap") return;
     try {
       if (!G.localStorage) return;
       var map = readResumeMap();
@@ -3357,7 +3359,7 @@
     if (!pid) return "";
     var map = readResumeMap();
     var saved = map[String(pid)] || (proj.serverId ? map[String(proj.serverId)] : "");
-    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent") return "";
+    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent" || saved === "gap") return "";
     if (saved === "strobe" && studyKey(proj) === "rct") return "";
     if (SMD.screens && !SMD.screens[saved]) return "";
     return saved;
@@ -3492,8 +3494,14 @@
     conflicts: "Conflicts",
     "thesis-auto": "One-tap",
     "thesis-type": "Type",
+    "thesis-journal": "Journal",
+    "thesis-draft": "Draft",
+    "thesis-tables": "Tables",
     "thesis-refs": "Refs",
     masterchart: "Chart",
+    manuscript: "Paper",
+    checklist: "Check",
+    rob: "Bias",
     iec: "Ethics",
     pubconsent: "Consent",
     consort: "CONSORT",
@@ -3943,6 +3951,7 @@
      * the placeholder project resumes the finder; Start this thesis changes
      * the type and enters the normal path. */
     if (t.indexOf("topic") >= 0) return ["topic"];
+    if (t.indexOf("gap") >= 0) return ["gap"];
     if (t.indexOf("thesis") >= 0) return ["thesis", "thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs", "manuscript", "checklist", "ready"];
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) {
       return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
@@ -4744,7 +4753,7 @@
       ];
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
-      var iecJunkRef = !!iecRef && (/^(.)\1{2,}$/i.test(iecRef) || /^(test|tbd|na|n\/a|none|placeholder|sample|example|demo|xxx+|abc+|asdf+)$/i.test(iecRef));
+      var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i.test(iecRef) || /\/0{3,}$/.test(iecRef) || iecRef.length < 4));
       var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
       var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
       var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
@@ -5216,7 +5225,7 @@
   SMD.screens.ready = { render: renderReady };
 
   function navigate(screenName, params, isBack) {
-    if (screenName === "projects" || screenName === "start") {
+    if (screenName === "projects" || screenName === "start" || screenName === "gap") {
       if (screenName === "projects") navStack = [];
       moreOpen = false;
       featureQuery = "";

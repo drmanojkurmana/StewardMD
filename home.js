@@ -1168,6 +1168,14 @@
       modHold("TOKOS");
       if (window.TOKOS && TOKOS.open) TOKOS.open(); else toast("Tokós loading…");
     },
+    // AnatoMotion (anatomotion.mjs, loaded on first open by anatomotion-loader.js): its own module home. Same quiet
+    // no-op when its flag is off.
+    anatomotion: function () {
+      var t = HOME_TOOLS.filter(function (x) { return x.act === "anatomotion"; })[0];
+      if (!t || !homeToolEligible(t)) return;
+      modHold("ANATOMOTION");
+      if (window.ANATOMOTION && ANATOMOTION.open) ANATOMOTION.open({ from: "home" }); else toast("AnatoMotion loading…");
+    },
     // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): same quiet no-op when its flag is off.
     endolab: function () {
       var t = HOME_TOOLS.filter(function (x) { return x.act === "endolab"; })[0];
@@ -2312,6 +2320,11 @@
     { act: "guidelines", ic: "book_2", tt: "Guides", sub: "Treatment protocols to read" },
     { act: "atlas", ic: "body_system", tt: "RadioAnatome", sub: "Anatomy on CT and MRI",
       eligible: function () { try { var q = (location.search.match(/[?&]atlas=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_atlas") !== "0"; } catch (e) { return true; } } },
+    // AnatoMotion (anatomotion.mjs via anatomotion-loader.js): real 3D muscles that contract and move the bones, upper
+    // limb first (stage 1 of the whole body). Also a card inside RadioAnatome. Default ON
+    // (2026-12-18); kill switch smd_anatomotion="0" or ?anatomotion=0. Facts carry the draft mark until reviewed.
+    { act: "anatomotion", ic: "sports_gymnastics", tt: "AnatoMotion", sub: "Muscles in 3D motion",
+      eligible: function () { try { var q = (location.search.match(/[?&]anatomotion=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_anatomotion") !== "0"; } catch (e) { return true; } } },
     // Ophthalmós (ophthalmos.js): eye-imaging clinic trainer. ON for all (owner decision 2026-09-27);
     // kill switch smd_ophthalmos="0" or ?ophthalmos=0. Images load from R2 (ophthalmos-img.stewardmd.in);
     // content is ai_drafted, so every screen carries a "To be verified · draft" mark until sign-off.
@@ -3856,13 +3869,13 @@
         }
       }).catch(function (e) {
         alertBtn.disabled = false;
-        if (msg) msg.textContent = "Request failed: " + (e && e.message ? e.message : "network error");
+        if (msg) msg.textContent = "Check your connection and try again.";
       });
     });
     var rcSave = host.querySelector("[data-aic-rc-save]");
     if (rcSave) rcSave.addEventListener("click", function () {
       var ta = host.querySelector("#aicRcJson"), msg = host.querySelector("#aicRcMsg"); if (!ta) return;
-      var body; try { body = JSON.parse(ta.value); } catch (e) { if (msg) msg.textContent = "Invalid JSON: " + e.message; return; }
+      var body; try { body = JSON.parse(ta.value); } catch (e) { if (msg) msg.textContent = "That JSON isn't valid. Check commas and quotes, then try again."; return; }
       if (msg) msg.textContent = "Saving…";
       aiAdminFetch("/admin/config", { method: "POST", body: body }).then(function (r) {
         if (r && r.ok) { if (window.toast) toast("Remote config saved"); loadAiControl(); }

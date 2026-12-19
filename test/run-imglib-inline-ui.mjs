@@ -109,12 +109,13 @@ try {
   await page.waitForSelector("#smdPrep [data-act=l-open]", { timeout: 8000 });
   await page.evaluate(() => document.querySelector("#smdPrep [data-act=l-open]").click());
   await page.waitForSelector("#smdPrep .pn-lsn-tx", { timeout: 8000 });
+  // own = the picture the lesson itself names (step.vis); linked redrawn figures (.pn-rfig-img) may share a step
   let les = 0, bad = 0;
   for (let i = 0; i < 30 && !(await page.$("#smdPrep .pn-lsn-fin")); i++) {
     await sleep(700);
     const s = await page.evaluate(() => {
       const st = document.querySelector("#smdPrep .pn-lsn-step");
-      return { inl: st ? st.querySelectorAll(".igl-inl .igl-strip-it").length : 0, own: st ? st.querySelectorAll("img:not(.igl-inl img)").length : 0 };
+      return { inl: st ? st.querySelectorAll(".igl-inl .igl-strip-it").length : 0, own: st ? st.querySelectorAll("img:not(.igl-inl img):not(.pn-rfig-img)").length : 0 };
     });
     if (s.inl && s.own) bad++;
     if (s.inl && !les) await shot("prep");

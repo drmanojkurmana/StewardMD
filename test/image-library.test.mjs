@@ -1,4 +1,5 @@
 /* Image Library: builder index, pure helpers, flag. Node tests, no browser. */
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -386,7 +387,20 @@ test("placement map: shipped, every module covered, hypertensive emergency gets 
   // a stale or failed build shows up as a drop here, not as silence on the phone (counts at the 0.8 cut, 2026-12-03)
   assert.ok(screens.kb > 2000 && screens.cx > 500 && screens.sgx > 60 && screens.les > 500, JSON.stringify(screens));
   const shard = JSON.parse(fs.readFileSync(new URL("place/kb-" + (parseInt(PURE.blockKey("htn_emergency"), 36) % ix.n.kb) + ".json", D)));
-  const titles = Object.values(shard.htn_emergency).flat().map(([s, i]) => JSON.parse(fs.readFileSync(new URL(ix.sys[s] + ".json", D))).items[i].t);
+  // the list the phone builds: base file, then the redrawn parts (image-library.js loadSystem)
+  const meta = JSON.parse(fs.readFileSync(new URL("index.json", D))).systems;
+  const listOf = (slug) => {
+    const m = meta.find((x) => x.slug === slug), names = [slug];
+    for (let p = 1; m.redrawCount && p <= (m.redrawParts || 1); p++) names.push(slug + "-redraw" + (p > 1 ? "-" + p : ""));
+    return names.flatMap((n) => JSON.parse(fs.readFileSync(new URL(n + ".json", D))).items);
+  };
+  ix.sys.forEach((slug, i) => {
+    // placements point at pictures by position: a shifted list would put wrong pictures beside clinical text
+    const files = listOf(slug).slice(0, ix.at[i][0]).map((e) => String(e.s).split("?")[0].split("/").pop());
+    assert.equal(createHash("sha1").update(files.join("\n")).digest("hex").slice(0, 12), ix.at[i][1],
+      slug + ": pictures moved; run python3 tools/place-images.py --remap <git ref of the last good library>");
+  });
+  const titles = Object.values(shard.htn_emergency).flat().map(([s, i]) => listOf(ix.sys[s])[i].t);
   assert.ok(titles.some((t) => /retinopathy/i.test(t)), JSON.stringify(titles));
   assert.ok(!titles.some((t) => /pressure injury|erythropoietin|drug therapy/i.test(t)), JSON.stringify(titles));
 });

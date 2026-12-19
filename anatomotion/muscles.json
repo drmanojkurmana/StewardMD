@@ -1,0 +1,4273 @@
+{
+ "version": 2,
+ "status": "draft",
+ "statusNote": "Written from standard anatomy texts. A sample is waiting for review by Dr. Manoj Kumar.",
+ "sources": [
+  "Gray's Anatomy for Students / Gray's Anatomy (41st ed.)",
+  "Moore, Clinically Oriented Anatomy",
+  "Snell, Clinical Anatomy by Regions",
+  "B D Chaurasia, Human Anatomy (Vol 1)",
+  "B D Chaurasia, Human Anatomy (Vol 2)"
+ ],
+ "limbs": [
+  {
+   "id": "upper_limb",
+   "name": "Upper limb",
+   "pack": "upper-limb.json",
+   "roots": [
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "T1"
+   ]
+  },
+  {
+   "id": "lower_limb",
+   "name": "Lower limb",
+   "pack": "lower-limb.json",
+   "roots": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "S1",
+    "S2",
+    "S3"
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "id": "shoulder_girdle",
+   "name": "Shoulder girdle",
+   "limb": "upper_limb"
+  },
+  {
+   "id": "shoulder",
+   "name": "Shoulder",
+   "limb": "upper_limb"
+  },
+  {
+   "id": "arm",
+   "name": "Arm",
+   "limb": "upper_limb"
+  },
+  {
+   "id": "forearm",
+   "name": "Forearm",
+   "limb": "upper_limb"
+  },
+  {
+   "id": "hand",
+   "name": "Hand",
+   "limb": "upper_limb"
+  },
+  {
+   "id": "gluteal",
+   "name": "Buttock",
+   "limb": "lower_limb"
+  },
+  {
+   "id": "hip_front",
+   "name": "Front of the hip",
+   "limb": "lower_limb"
+  },
+  {
+   "id": "thigh",
+   "name": "Thigh",
+   "limb": "lower_limb"
+  },
+  {
+   "id": "leg",
+   "name": "Leg",
+   "limb": "lower_limb"
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "limb": "lower_limb"
+  }
+ ],
+ "moves": [
+  {
+   "id": "shrug",
+   "label": "Shrug",
+   "region": "shoulder_girdle"
+  },
+  {
+   "id": "depress",
+   "label": "Shoulder down",
+   "region": "shoulder_girdle"
+  },
+  {
+   "id": "protract",
+   "label": "Push forward",
+   "region": "shoulder_girdle"
+  },
+  {
+   "id": "retract",
+   "label": "Squeeze back",
+   "region": "shoulder_girdle"
+  },
+  {
+   "id": "sh_flex",
+   "label": "Raise forward",
+   "region": "shoulder"
+  },
+  {
+   "id": "sh_ext",
+   "label": "Swing back",
+   "region": "shoulder"
+  },
+  {
+   "id": "sh_abd",
+   "label": "Raise sideways",
+   "region": "shoulder"
+  },
+  {
+   "id": "sh_add",
+   "label": "Bring down to side",
+   "region": "shoulder"
+  },
+  {
+   "id": "sh_medrot",
+   "label": "Turn arm in",
+   "region": "shoulder"
+  },
+  {
+   "id": "sh_latrot",
+   "label": "Turn arm out",
+   "region": "shoulder"
+  },
+  {
+   "id": "el_flex",
+   "label": "Bend elbow",
+   "region": "arm"
+  },
+  {
+   "id": "el_ext",
+   "label": "Straighten elbow",
+   "region": "arm"
+  },
+  {
+   "id": "supinate",
+   "label": "Turn palm up",
+   "region": "forearm"
+  },
+  {
+   "id": "pronate",
+   "label": "Turn palm down",
+   "region": "forearm"
+  },
+  {
+   "id": "wr_flex",
+   "label": "Bend wrist",
+   "region": "forearm"
+  },
+  {
+   "id": "wr_ext",
+   "label": "Lift wrist back",
+   "region": "forearm"
+  },
+  {
+   "id": "wr_raddev",
+   "label": "Tilt wrist to thumb side",
+   "region": "forearm"
+  },
+  {
+   "id": "wr_uldev",
+   "label": "Tilt wrist to little finger side",
+   "region": "forearm"
+  },
+  {
+   "id": "fist",
+   "label": "Make a fist",
+   "region": "hand"
+  },
+  {
+   "id": "fing_ext",
+   "label": "Open the fingers",
+   "region": "hand"
+  },
+  {
+   "id": "pip_flex",
+   "label": "Bend middle finger joints",
+   "region": "hand"
+  },
+  {
+   "id": "dip_flex",
+   "label": "Bend fingertips",
+   "region": "hand"
+  },
+  {
+   "id": "tabletop",
+   "label": "Knuckles bent, fingers straight",
+   "region": "hand"
+  },
+  {
+   "id": "spread",
+   "label": "Spread the fingers",
+   "region": "hand"
+  },
+  {
+   "id": "close",
+   "label": "Bring the fingers together",
+   "region": "hand"
+  },
+  {
+   "id": "th_flex",
+   "label": "Bend the thumb",
+   "region": "hand"
+  },
+  {
+   "id": "th_ext",
+   "label": "Straighten the thumb out",
+   "region": "hand"
+  },
+  {
+   "id": "th_abd",
+   "label": "Lift the thumb off the palm",
+   "region": "hand"
+  },
+  {
+   "id": "th_add",
+   "label": "Press the thumb to the palm",
+   "region": "hand"
+  },
+  {
+   "id": "oppose",
+   "label": "Touch thumb to little finger",
+   "region": "hand"
+  },
+  {
+   "id": "hip_flex",
+   "label": "Lift the knee",
+   "region": "gluteal"
+  },
+  {
+   "id": "hip_ext",
+   "label": "Swing the leg back",
+   "region": "gluteal"
+  },
+  {
+   "id": "hip_abd",
+   "label": "Lift the leg sideways",
+   "region": "gluteal"
+  },
+  {
+   "id": "hip_add",
+   "label": "Bring the leg in",
+   "region": "gluteal"
+  },
+  {
+   "id": "hip_medrot",
+   "label": "Turn the thigh in",
+   "region": "gluteal"
+  },
+  {
+   "id": "hip_latrot",
+   "label": "Turn the thigh out",
+   "region": "gluteal"
+  },
+  {
+   "id": "knee_flex",
+   "label": "Bend the knee",
+   "region": "thigh"
+  },
+  {
+   "id": "knee_ext",
+   "label": "Straighten the knee",
+   "region": "thigh"
+  },
+  {
+   "id": "ankle_df",
+   "label": "Pull the foot up",
+   "region": "leg"
+  },
+  {
+   "id": "ankle_pf",
+   "label": "Point the foot (tiptoe)",
+   "region": "leg"
+  },
+  {
+   "id": "invert",
+   "label": "Turn the sole in",
+   "region": "leg"
+  },
+  {
+   "id": "evert",
+   "label": "Turn the sole out",
+   "region": "leg"
+  },
+  {
+   "id": "toe_flex",
+   "label": "Curl the toes",
+   "region": "foot"
+  },
+  {
+   "id": "toe_ext",
+   "label": "Lift the toes",
+   "region": "foot"
+  },
+  {
+   "id": "hx_flex",
+   "label": "Bend the big toe",
+   "region": "foot"
+  },
+  {
+   "id": "hx_ext",
+   "label": "Lift the big toe",
+   "region": "foot"
+  }
+ ],
+ "muscles": [
+  {
+   "id": "pectoralis_major",
+   "name": "Pectoralis major",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "anterior thoracoappendicular",
+   "origin": [
+    "Clavicular head: medial half of the front of the clavicle",
+    "Sternocostal head: front of the sternum, upper six costal cartilages, and the aponeurosis of the external oblique"
+   ],
+   "insertion": [
+    "Lateral lip of the intertubercular (bicipital) groove of the humerus"
+   ],
+   "nerve": "Lateral pectoral nerve (clavicular head) and medial pectoral nerve (sternocostal head)",
+   "roots": "C5, C6, C7, C8, T1 (clavicular head mainly C5, C6)",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1,
+    "C7": 1,
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Pectoral branch of the thoracoacromial artery; perforating branches of the internal thoracic artery",
+   "actions": [
+    "Adducts the arm",
+    "Medially rotates the arm",
+    "Clavicular head flexes the arm",
+    "Sternocostal head brings a raised arm back down (extends the flexed arm)"
+   ],
+   "how": "The big fan on the front of the chest. Its fibres twist and meet on the upper humerus, so when it shortens it pulls the arm across the chest and turns it inward.",
+   "clinical": "Tendon rupture near the humerus during heavy bench press; congenital absence of the sternocostal head (Poland syndrome).",
+   "daily": "Hugging someone; pushing a heavy door shut.",
+   "gym": "Bench press, push-up, cable fly.",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_add": 1,
+    "sh_medrot": 1,
+    "sh_flex": 0.5,
+    "sh_ext": 0.5
+   },
+   "move": "sh_add",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "pectoralis_minor",
+   "name": "Pectoralis minor",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "anterior thoracoappendicular",
+   "origin": [
+    "3rd to 5th ribs near their costal cartilages"
+   ],
+   "insertion": [
+    "Medial border and upper surface of the coracoid process of the scapula"
+   ],
+   "nerve": "Medial pectoral nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Pectoral branch of the thoracoacromial artery; lateral thoracic artery",
+   "actions": [
+    "Holds the scapula against the chest wall by pulling it forward and down",
+    "Helps lift the ribs in deep, forced breathing (accessory muscle)"
+   ],
+   "how": "A small muscle under pectoralis major. It anchors the scapula to the ribs, and when the shoulder is fixed it helps lift the ribs for a big breath.",
+   "clinical": "It divides the axillary artery into three parts (a key landmark). A tight muscle can press on nerves and vessels (pectoralis minor syndrome, a form of thoracic outlet syndrome).",
+   "daily": "Breathing hard after running up stairs (with hands on knees).",
+   "gym": "Dips.",
+   "joints": [
+    "scapulothoracic"
+   ],
+   "roles": {
+    "protract": 1,
+    "depress": 1
+   },
+   "move": "protract",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "subclavius",
+   "name": "Subclavius",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "anterior thoracoappendicular",
+   "origin": [
+    "Junction of the 1st rib and its costal cartilage"
+   ],
+   "insertion": [
+    "Inferior surface of the middle third of the clavicle"
+   ],
+   "nerve": "Nerve to subclavius",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Clavicular branch of the thoracoacromial artery",
+   "actions": [
+    "Anchors and depresses the clavicle"
+   ],
+   "how": "A small strap under the collarbone that holds it down toward the first rib, steadying it while the arm moves.",
+   "clinical": "It acts as a cushion that helps protect the subclavian vessels when the clavicle breaks.",
+   "daily": "Keeps the collarbone steady while you carry a bag on your shoulder.",
+   "gym": "Supports the shoulder during overhead pressing.",
+   "joints": [
+    "sternoclavicular"
+   ],
+   "roles": {
+    "depress": 0.5
+   },
+   "move": "depress",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "serratus_anterior",
+   "name": "Serratus anterior",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "anterior thoracoappendicular",
+   "origin": [
+    "Outer surfaces of the lateral parts of the 1st to 8th ribs (sometimes 9th)"
+   ],
+   "insertion": [
+    "Front (costal) surface of the medial border of the scapula"
+   ],
+   "nerve": "Long thoracic nerve",
+   "roots": "C5, C6, C7",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1,
+    "C7": 1
+   },
+   "blood": "Lateral thoracic artery; thoracodorsal artery",
+   "actions": [
+    "Protracts the scapula (moves it forward around the chest)",
+    "Holds the scapula flat against the chest wall",
+    "Lower fibres rotate the scapula upward so the arm can go above the head"
+   ],
+   "how": "Finger-like slips on the side of the chest that pull the scapula forward and keep it pressed to the ribs, like a hand holding a plate against a wall.",
+   "clinical": "Long thoracic nerve injury (for example during axillary surgery or mastectomy) causes a winged scapula, best seen when pushing against a wall.",
+   "daily": "Reaching forward to grab something; throwing a punch.",
+   "gym": "Push-up plus, wall push.",
+   "joints": [
+    "scapulothoracic"
+   ],
+   "roles": {
+    "protract": 1,
+    "sh_flex": 0.5,
+    "sh_abd": 0.5
+   },
+   "move": "protract",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "trapezius",
+   "name": "Trapezius",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "posterior thoracoappendicular",
+   "origin": [
+    "Medial third of the superior nuchal line, external occipital protuberance, ligamentum nuchae, and spinous processes of C7 to T12"
+   ],
+   "insertion": [
+    "Lateral third of the clavicle, acromion, and spine of the scapula"
+   ],
+   "nerve": "Spinal accessory nerve (cranial nerve XI) for movement; C3, C4 for sensation (proprioception)",
+   "roots": "CN XI (motor); C3, C4 (sensory)",
+   "rootsLit": {},
+   "blood": "Superficial branch of the transverse cervical artery; also branches of the occipital, dorsal scapular and posterior intercostal arteries",
+   "actions": [
+    "Upper fibres lift the scapula (shrug)",
+    "Middle fibres pull the scapula back (retract)",
+    "Lower fibres pull the scapula down",
+    "Upper and lower fibres together rotate the scapula upward"
+   ],
+   "how": "A large diamond over the neck and upper back. Its three parts pull the scapula up, back or down, and together they tilt it so the arm can reach overhead.",
+   "clinical": "Spinal accessory nerve injury in the posterior triangle of the neck (for example during lymph node biopsy) causes a dropped shoulder and a weak shrug.",
+   "daily": "Carrying heavy shopping bags.",
+   "gym": "Shrugs, face pulls.",
+   "joints": [
+    "scapulothoracic"
+   ],
+   "roles": {
+    "shrug": 1,
+    "retract": 1,
+    "sh_abd": 0.5,
+    "sh_flex": 0.5,
+    "depress": 0.5
+   },
+   "move": "shrug",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "latissimus_dorsi",
+   "name": "Latissimus dorsi",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "posterior thoracoappendicular",
+   "origin": [
+    "Spinous processes of T7 to T12, thoracolumbar fascia, iliac crest, and the lower 3 or 4 ribs",
+    "Often a slip from the inferior angle of the scapula"
+   ],
+   "insertion": [
+    "Floor of the intertubercular groove of the humerus"
+   ],
+   "nerve": "Thoracodorsal nerve",
+   "roots": "C6, C7, C8",
+   "rootsLit": {
+    "C6": 1,
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Thoracodorsal artery; dorsal perforating branches of the posterior intercostal and lumbar arteries",
+   "actions": [
+    "Extends the arm",
+    "Adducts the arm",
+    "Medially rotates the arm",
+    "With the arms fixed, pulls the body up (climbing)"
+   ],
+   "how": "The widest muscle of the back. It runs from the lower back up to the humerus, so it pulls a raised arm down and back, or pulls your body up toward your hands.",
+   "clinical": "Often used as a muscle flap in breast reconstruction. The thoracodorsal nerve can be injured during axillary surgery.",
+   "daily": "Climbing a ladder; pushing yourself up from a chair with your arms.",
+   "gym": "Pull-up, lat pulldown, rowing.",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_ext": 1,
+    "sh_add": 1,
+    "sh_medrot": 1,
+    "depress": 0.5
+   },
+   "move": "sh_ext",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "levator_scapulae",
+   "name": "Levator scapulae",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "posterior thoracoappendicular",
+   "origin": [
+    "Posterior tubercles of the transverse processes of C1 to C4"
+   ],
+   "insertion": [
+    "Medial border of the scapula, from the superior angle to the root of the spine"
+   ],
+   "nerve": "Dorsal scapular nerve and branches of the cervical plexus",
+   "roots": "C3, C4 (cervical branches) and C5 (dorsal scapular)",
+   "rootsLit": {
+    "C3": 1,
+    "C4": 1,
+    "C5": 1
+   },
+   "blood": "Dorsal scapular artery; transverse cervical artery",
+   "actions": [
+    "Lifts the scapula",
+    "Rotates the scapula downward (tilts the glenoid down)",
+    "With the scapula fixed, bends the neck to the same side"
+   ],
+   "how": "A strap from the side of the neck to the top corner of the scapula. It lifts the shoulder blade, like pulling up a sack by its corner.",
+   "clinical": "A common source of neck and shoulder pain and stiffness, especially with long desk work.",
+   "daily": "Shrugging; carrying a heavy bag on one shoulder.",
+   "gym": "Shrugs.",
+   "joints": [
+    "scapulothoracic"
+   ],
+   "roles": {
+    "shrug": 1
+   },
+   "move": "shrug",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "rhomboid_major",
+   "name": "Rhomboid major",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "posterior thoracoappendicular",
+   "origin": [
+    "Spinous processes of T2 to T5"
+   ],
+   "insertion": [
+    "Medial border of the scapula from the root of the spine to the inferior angle"
+   ],
+   "nerve": "Dorsal scapular nerve",
+   "roots": "C4, C5",
+   "rootsLit": {
+    "C4": 1,
+    "C5": 1
+   },
+   "blood": "Dorsal scapular artery (or deep branch of the transverse cervical artery)",
+   "actions": [
+    "Retracts the scapula (pulls it toward the spine)",
+    "Rotates the scapula downward",
+    "Holds the scapula against the chest wall"
+   ],
+   "how": "A flat band between the spine and the shoulder blade that squeezes the shoulder blades together.",
+   "clinical": "Dorsal scapular nerve injury causes the medial border of the scapula to drift out from the spine.",
+   "daily": "Pulling open a heavy drawer; standing up straight.",
+   "gym": "Seated row, face pulls.",
+   "joints": [
+    "scapulothoracic"
+   ],
+   "roles": {
+    "retract": 1,
+    "shrug": 0.5
+   },
+   "move": "retract",
+   "colour": "#a8213f",
+   "notes": [
+    "Root values: most texts give C4, C5; some give C5 alone."
+   ]
+  },
+  {
+   "id": "rhomboid_minor",
+   "name": "Rhomboid minor",
+   "limb": "upper_limb",
+   "region": "shoulder_girdle",
+   "group": "posterior thoracoappendicular",
+   "origin": [
+    "Ligamentum nuchae and spinous processes of C7 and T1"
+   ],
+   "insertion": [
+    "Medial border of the scapula at the root of the spine"
+   ],
+   "nerve": "Dorsal scapular nerve",
+   "roots": "C4, C5",
+   "rootsLit": {
+    "C4": 1,
+    "C5": 1
+   },
+   "blood": "Dorsal scapular artery (or deep branch of the transverse cervical artery)",
+   "actions": [
+    "Retracts the scapula",
+    "Rotates the scapula downward",
+    "Holds the scapula against the chest wall"
+   ],
+   "how": "The smaller partner just above rhomboid major. Together they draw the shoulder blade back toward the spine.",
+   "clinical": "Same nerve as rhomboid major, so the same scapular drift is seen with dorsal scapular nerve injury.",
+   "daily": "Pulling a rope toward you.",
+   "gym": "Seated row.",
+   "joints": [
+    "scapulothoracic"
+   ],
+   "roles": {
+    "retract": 1,
+    "shrug": 0.5
+   },
+   "move": "retract",
+   "colour": "#d34a6a",
+   "notes": [
+    "Root values: most texts give C4, C5; some give C5 alone."
+   ]
+  },
+  {
+   "id": "deltoid",
+   "name": "Deltoid",
+   "limb": "upper_limb",
+   "region": "shoulder",
+   "group": "scapulohumeral",
+   "origin": [
+    "Lateral third of the clavicle, acromion, and spine of the scapula"
+   ],
+   "insertion": [
+    "Deltoid tuberosity of the humerus"
+   ],
+   "nerve": "Axillary nerve",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Posterior circumflex humeral artery; deltoid branch of the thoracoacromial artery",
+   "actions": [
+    "Anterior part: flexes and medially rotates the arm",
+    "Middle part: abducts the arm (after supraspinatus starts the movement)",
+    "Posterior part: extends and laterally rotates the arm"
+   ],
+   "how": "The rounded cap of the shoulder. Like three ropes on one pulley, the front, middle and back parts lift the arm forward, out to the side, or back.",
+   "clinical": "Axillary nerve injury (fracture of the surgical neck of the humerus or shoulder dislocation) causes a flat shoulder, weak abduction and a numb patch over the lower deltoid. Also a common site for intramuscular injections.",
+   "daily": "Lifting your arm to reach a high shelf.",
+   "gym": "Overhead press, lateral raise.",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_abd": 1,
+    "sh_flex": 1,
+    "sh_ext": 1,
+    "sh_medrot": 0.5,
+    "sh_latrot": 0.5
+   },
+   "move": "sh_abd",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "supraspinatus",
+   "name": "Supraspinatus",
+   "limb": "upper_limb",
+   "region": "shoulder",
+   "group": "rotator cuff",
+   "origin": [
+    "Supraspinous fossa of the scapula"
+   ],
+   "insertion": [
+    "Superior facet of the greater tubercle of the humerus"
+   ],
+   "nerve": "Suprascapular nerve",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Suprascapular artery",
+   "actions": [
+    "Starts abduction of the arm (first part of the movement)",
+    "Holds the head of the humerus in the glenoid cavity (rotator cuff)"
+   ],
+   "how": "It runs over the top of the shoulder joint like a strap. It starts lifting the arm out to the side and keeps the ball of the humerus pressed into its socket.",
+   "clinical": "The rotator cuff tendon most often torn or pinched (impingement), with a painful arc between about 60 and 120 degrees of abduction. Tested with the empty can (Jobe) test.",
+   "daily": "Starting to lift your arm sideways to wave.",
+   "gym": "Start of a lateral raise.",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_abd": 1
+   },
+   "move": "sh_abd",
+   "colour": "#d8283b",
+   "notes": [
+    "Root values: most texts give C5, C6; Moore adds C4."
+   ]
+  },
+  {
+   "id": "infraspinatus",
+   "name": "Infraspinatus",
+   "limb": "upper_limb",
+   "region": "shoulder",
+   "group": "rotator cuff",
+   "origin": [
+    "Infraspinous fossa of the scapula"
+   ],
+   "insertion": [
+    "Middle facet of the greater tubercle of the humerus"
+   ],
+   "nerve": "Suprascapular nerve",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Suprascapular artery; circumflex scapular artery",
+   "actions": [
+    "Laterally rotates the arm",
+    "Holds the head of the humerus in the glenoid cavity (rotator cuff)"
+   ],
+   "how": "It covers the back of the shoulder blade and wraps to the back of the humerus, turning the arm outward like opening a door.",
+   "clinical": "The suprascapular nerve can be trapped at the spinoglenoid notch, causing wasting of infraspinatus alone (seen in volleyball players).",
+   "daily": "Brushing your hair; turning to reach the car seat belt.",
+   "gym": "External rotation with a band.",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_latrot": 1
+   },
+   "move": "sh_latrot",
+   "colour": "#b31b56",
+   "notes": [
+    "Root values: most texts give C5, C6; Moore adds C4."
+   ]
+  },
+  {
+   "id": "teres_minor",
+   "name": "Teres minor",
+   "limb": "upper_limb",
+   "region": "shoulder",
+   "group": "rotator cuff",
+   "origin": [
+    "Middle part of the lateral border of the scapula"
+   ],
+   "insertion": [
+    "Inferior facet of the greater tubercle of the humerus"
+   ],
+   "nerve": "Axillary nerve",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Circumflex scapular artery",
+   "actions": [
+    "Laterally rotates the arm",
+    "Holds the head of the humerus in the glenoid cavity (rotator cuff)"
+   ],
+   "how": "A small partner just below infraspinatus that also turns the arm outward and steadies the joint.",
+   "clinical": "Can be weak with axillary nerve injury. Loss of outward rotation with the arm raised (hornblower sign) points to a teres minor problem.",
+   "daily": "Lifting a cup to your mouth with the elbow out.",
+   "gym": "External rotation with a band.",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_latrot": 1
+   },
+   "move": "sh_latrot",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "subscapularis",
+   "name": "Subscapularis",
+   "limb": "upper_limb",
+   "region": "shoulder",
+   "group": "rotator cuff",
+   "origin": [
+    "Subscapular fossa (the front surface of the scapula)"
+   ],
+   "insertion": [
+    "Lesser tubercle of the humerus"
+   ],
+   "nerve": "Upper and lower subscapular nerves",
+   "roots": "C5, C6, C7",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1,
+    "C7": 1
+   },
+   "blood": "Subscapular artery",
+   "actions": [
+    "Medially rotates the arm",
+    "Adducts the arm",
+    "Holds the head of the humerus in the glenoid cavity (rotator cuff) and resists forward dislocation"
+   ],
+   "how": "It lies on the front of the shoulder blade, against the ribs, and turns the arm inward like closing a door.",
+   "clinical": "Torn after anterior shoulder dislocation. Tested with the lift-off (Gerber) and belly-press tests.",
+   "daily": "Tucking your shirt in at the back; putting a hand on your tummy.",
+   "gym": "Internal rotation with a band.",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_medrot": 1,
+    "sh_add": 0.5
+   },
+   "move": "sh_medrot",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "teres_major",
+   "name": "Teres major",
+   "limb": "upper_limb",
+   "region": "shoulder",
+   "group": "scapulohumeral",
+   "origin": [
+    "Back surface of the inferior angle of the scapula"
+   ],
+   "insertion": [
+    "Medial lip of the intertubercular groove of the humerus"
+   ],
+   "nerve": "Lower subscapular nerve",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Circumflex scapular artery; thoracodorsal artery",
+   "actions": [
+    "Adducts the arm",
+    "Medially rotates the arm",
+    "Extends the arm"
+   ],
+   "how": "The little helper of latissimus dorsi. It pulls a raised arm down and inward toward the body.",
+   "clinical": "It forms a border of the quadrangular space, where the axillary nerve and posterior circumflex humeral artery pass and can be pressed.",
+   "daily": "Pulling down a window blind.",
+   "gym": "Lat pulldown, rowing.",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_medrot": 1,
+    "sh_add": 1,
+    "sh_ext": 1
+   },
+   "move": "sh_medrot",
+   "colour": "#9e2a6b",
+   "notes": [
+    "Root values: most texts give C5, C6; some give C5, C6, C7."
+   ]
+  },
+  {
+   "id": "biceps_brachii",
+   "name": "Biceps brachii",
+   "limb": "upper_limb",
+   "region": "arm",
+   "group": "anterior arm",
+   "origin": [
+    "Short head: tip of the coracoid process of the scapula",
+    "Long head: supraglenoid tubercle of the scapula"
+   ],
+   "insertion": [
+    "Radial tuberosity",
+    "Through the bicipital aponeurosis, into the deep fascia on the inner (ulnar) side of the forearm"
+   ],
+   "nerve": "Musculocutaneous nerve",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Muscular branches of the brachial artery",
+   "actions": [
+    "Supinates the forearm (turns the palm up), strongest when the elbow is bent",
+    "Flexes the elbow, strongest when the palm faces up",
+    "Weakly flexes the arm at the shoulder"
+   ],
+   "how": "Two heads join into one belly that pulls on the radius. Because it attaches on the radius, it both bends the elbow and turns the palm up, like turning a key while lifting.",
+   "clinical": "Biceps reflex tests C5, C6. A long head rupture makes a 'Popeye' bulge. The bicipital aponeurosis protects the brachial artery and median nerve at the elbow (the venepuncture area).",
+   "daily": "Lifting a grocery bag; turning a screwdriver to tighten a screw with the right hand.",
+   "gym": "Biceps curl, chin-up.",
+   "joints": [
+    "shoulder",
+    "elbow",
+    "proximal_radioulnar"
+   ],
+   "roles": {
+    "el_flex": 1,
+    "supinate": 1,
+    "sh_flex": 0.5
+   },
+   "move": "el_flex",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "coracobrachialis",
+   "name": "Coracobrachialis",
+   "limb": "upper_limb",
+   "region": "arm",
+   "group": "anterior arm",
+   "origin": [
+    "Tip of the coracoid process of the scapula"
+   ],
+   "insertion": [
+    "Medial surface of the middle third of the humerus"
+   ],
+   "nerve": "Musculocutaneous nerve",
+   "roots": "C5, C6, C7",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1,
+    "C7": 1
+   },
+   "blood": "Muscular branches of the brachial artery",
+   "actions": [
+    "Flexes the arm",
+    "Adducts the arm",
+    "Helps resist shoulder dislocation"
+   ],
+   "how": "A slim muscle on the inner arm that pulls the arm forward and in, toward the chest.",
+   "clinical": "The musculocutaneous nerve passes through it, a useful landmark in surgery and nerve blocks.",
+   "daily": "Bringing your arm across your chest to scratch the other shoulder.",
+   "gym": "Cable fly (helper).",
+   "joints": [
+    "shoulder"
+   ],
+   "roles": {
+    "sh_flex": 1,
+    "sh_add": 1
+   },
+   "move": "sh_flex",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "brachialis",
+   "name": "Brachialis",
+   "limb": "upper_limb",
+   "region": "arm",
+   "group": "anterior arm",
+   "origin": [
+    "Lower half of the front of the humerus"
+   ],
+   "insertion": [
+    "Coronoid process and tuberosity of the ulna"
+   ],
+   "nerve": "Musculocutaneous nerve (main); a small part from the radial nerve",
+   "roots": "C5, C6 (musculocutaneous); C7 (radial part)",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1,
+    "C7": 1
+   },
+   "blood": "Muscular branches of the brachial artery; radial recurrent artery",
+   "actions": [
+    "Flexes the elbow in every forearm position"
+   ],
+   "how": "It lies under the biceps and pulls straight on the ulna, so it bends the elbow whether the palm faces up, down or sideways. It is the main worker of elbow bending.",
+   "clinical": "Can form bone inside the muscle (myositis ossificans) after an elbow injury or supracondylar fracture.",
+   "daily": "Lifting a cup of tea.",
+   "gym": "Hammer curl, reverse curl.",
+   "joints": [
+    "elbow"
+   ],
+   "roles": {
+    "el_flex": 1
+   },
+   "move": "el_flex",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "triceps_brachii",
+   "name": "Triceps brachii",
+   "limb": "upper_limb",
+   "region": "arm",
+   "group": "posterior arm",
+   "origin": [
+    "Long head: infraglenoid tubercle of the scapula",
+    "Lateral head: back of the humerus above the radial groove",
+    "Medial head: back of the humerus below the radial groove"
+   ],
+   "insertion": [
+    "Upper end of the olecranon of the ulna and deep fascia of the forearm"
+   ],
+   "nerve": "Radial nerve",
+   "roots": "C6, C7, C8",
+   "rootsLit": {
+    "C6": 1,
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Profunda brachii (deep brachial) artery",
+   "actions": [
+    "Extends the elbow (main extensor)",
+    "Long head also steadies the shoulder and helps extend and adduct the arm"
+   ],
+   "how": "Three heads on the back of the arm pull on the point of the elbow, straightening it like opening a hinge.",
+   "clinical": "Triceps reflex tests mainly C7. In a mid-shaft humerus fracture the radial nerve is hurt below the triceps branches, so the triceps usually still works while the wrist drops.",
+   "daily": "Pushing yourself up from a chair.",
+   "gym": "Push-up, dips, triceps pushdown.",
+   "joints": [
+    "elbow",
+    "shoulder"
+   ],
+   "roles": {
+    "el_ext": 1,
+    "sh_ext": 0.5,
+    "sh_add": 0.5
+   },
+   "move": "el_ext",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "anconeus",
+   "name": "Anconeus",
+   "limb": "upper_limb",
+   "region": "arm",
+   "group": "posterior arm",
+   "origin": [
+    "Lateral epicondyle of the humerus"
+   ],
+   "insertion": [
+    "Lateral surface of the olecranon and upper back of the ulna"
+   ],
+   "nerve": "Radial nerve (branch to anconeus)",
+   "roots": "C7, C8, T1",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Middle collateral branch of the profunda brachii artery; recurrent interosseous artery",
+   "actions": [
+    "Helps triceps extend the elbow",
+    "Steadies the elbow joint"
+   ],
+   "how": "A small triangle at the back of the elbow that helps straighten it and keeps the joint steady.",
+   "clinical": "A landmark in the posterior lateral approach to the elbow (Kocher approach, between anconeus and extensor carpi ulnaris).",
+   "daily": "Steadies the elbow when you lean on a straight arm.",
+   "gym": "Triceps exercises (helper).",
+   "joints": [
+    "elbow"
+   ],
+   "roles": {
+    "el_ext": 0.5
+   },
+   "move": "el_ext",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "pronator_teres",
+   "name": "Pronator teres",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "anterior superficial",
+   "origin": [
+    "Humeral head: medial epicondyle (common flexor origin)",
+    "Ulnar head: coronoid process of the ulna"
+   ],
+   "insertion": [
+    "Middle of the lateral surface of the radius"
+   ],
+   "nerve": "Median nerve",
+   "roots": "C6, C7",
+   "rootsLit": {
+    "C6": 1,
+    "C7": 1
+   },
+   "blood": "Ulnar and radial arteries (anterior ulnar recurrent branch)",
+   "actions": [
+    "Pronates the forearm (turns the palm down)",
+    "Helps flex the elbow"
+   ],
+   "how": "It runs diagonally across the front of the elbow and wraps around the radius, rolling the radius over the ulna to turn the palm down.",
+   "clinical": "The median nerve passes between its two heads and can be pressed there (pronator syndrome).",
+   "daily": "Pouring water from a jug; turning a doorknob.",
+   "gym": "Wrist rotations with a dumbbell.",
+   "joints": [
+    "elbow",
+    "proximal_radioulnar"
+   ],
+   "roles": {
+    "pronate": 1,
+    "el_flex": 0.5
+   },
+   "move": "pronate",
+   "colour": "#d8283b",
+   "notes": [
+    "Blood supply is given in general terms (texts list ulnar and radial branches)."
+   ]
+  },
+  {
+   "id": "flexor_carpi_radialis",
+   "name": "Flexor carpi radialis",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "anterior superficial",
+   "origin": [
+    "Medial epicondyle of the humerus (common flexor origin)"
+   ],
+   "insertion": [
+    "Base of the 2nd metacarpal (some fibres to the 3rd)"
+   ],
+   "nerve": "Median nerve",
+   "roots": "C6, C7",
+   "rootsLit": {
+    "C6": 1,
+    "C7": 1
+   },
+   "blood": "Branches of the radial artery",
+   "actions": [
+    "Flexes the wrist",
+    "Abducts the wrist (bends it toward the thumb side)"
+   ],
+   "how": "It crosses the front of the wrist on the thumb side, bending the wrist forward and toward the thumb.",
+   "clinical": "Its tendon is the guide to the radial pulse, which lies just lateral to it.",
+   "daily": "Waving goodbye; flicking water off your hand.",
+   "gym": "Wrist curls.",
+   "joints": [
+    "elbow",
+    "wrist"
+   ],
+   "roles": {
+    "wr_flex": 1,
+    "wr_raddev": 1
+   },
+   "move": "wr_flex",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "palmaris_longus",
+   "name": "Palmaris longus",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "anterior superficial",
+   "origin": [
+    "Medial epicondyle of the humerus (common flexor origin)"
+   ],
+   "insertion": [
+    "Distal half of the flexor retinaculum and the palmar aponeurosis"
+   ],
+   "nerve": "Median nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Branches of the ulnar artery",
+   "actions": [
+    "Flexes the wrist",
+    "Tightens the palmar aponeurosis"
+   ],
+   "how": "A thin tendon in the middle of the wrist that tightens the sheet of tissue in the palm, helping you cup the hand.",
+   "clinical": "Absent in about 1 in 7 people (varies between populations). Often taken as a tendon graft.",
+   "daily": "Cupping your palm to hold water.",
+   "gym": "Wrist curls (helper).",
+   "joints": [
+    "wrist"
+   ],
+   "roles": {
+    "wr_flex": 0.5
+   },
+   "move": "wr_flex",
+   "colour": "#e0702a",
+   "notes": [
+    "How often it is absent varies a lot between populations and studies; about 14% is the commonly quoted figure."
+   ]
+  },
+  {
+   "id": "flexor_carpi_ulnaris",
+   "name": "Flexor carpi ulnaris",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "anterior superficial",
+   "origin": [
+    "Humeral head: medial epicondyle",
+    "Ulnar head: olecranon and posterior border of the ulna"
+   ],
+   "insertion": [
+    "Pisiform, hook of the hamate, and base of the 5th metacarpal"
+   ],
+   "nerve": "Ulnar nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Ulnar artery; posterior ulnar recurrent artery",
+   "actions": [
+    "Flexes the wrist",
+    "Adducts the wrist (bends it toward the little finger side)"
+   ],
+   "how": "It runs along the little finger side of the forearm and bends the wrist forward and toward the little finger, as when hammering a nail.",
+   "clinical": "The ulnar nerve enters the forearm between its two heads and can be trapped there (cubital tunnel syndrome).",
+   "daily": "Hammering a nail.",
+   "gym": "Wrist curls.",
+   "joints": [
+    "elbow",
+    "wrist"
+   ],
+   "roles": {
+    "wr_flex": 1,
+    "wr_uldev": 1
+   },
+   "move": "wr_flex",
+   "colour": "#c23a2c",
+   "notes": [
+    "Root values: Moore gives C7, C8; some texts give C8, T1."
+   ]
+  },
+  {
+   "id": "flexor_digitorum_superficialis",
+   "name": "Flexor digitorum superficialis",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "anterior intermediate",
+   "origin": [
+    "Humero-ulnar head: medial epicondyle and coronoid process of the ulna",
+    "Radial head: upper half of the anterior border of the radius"
+   ],
+   "insertion": [
+    "Shafts of the middle phalanges of the index, middle, ring and little fingers"
+   ],
+   "nerve": "Median nerve",
+   "roots": "C7, C8, T1",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Ulnar and radial arteries",
+   "actions": [
+    "Flexes the middle joints (PIP) of the four fingers",
+    "Helps flex the knuckles (MCP) and the wrist"
+   ],
+   "how": "Four tendons split near their ends to let the deeper tendons through, then pull on the middle bones of the fingers to bend the middle finger joints.",
+   "clinical": "Tested by holding the other fingers straight and asking the patient to bend one finger at the middle joint.",
+   "daily": "Carrying a bag by its handle (hook grip).",
+   "gym": "Farmer's carry, dead hang.",
+   "joints": [
+    "elbow",
+    "wrist",
+    "mcp",
+    "pip"
+   ],
+   "roles": {
+    "pip_flex": 1,
+    "fist": 1,
+    "wr_flex": 0.5
+   },
+   "move": "pip_flex",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "flexor_digitorum_profundus",
+   "name": "Flexor digitorum profundus",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "anterior deep",
+   "origin": [
+    "Upper three quarters of the front and medial surfaces of the ulna and the interosseous membrane"
+   ],
+   "insertion": [
+    "Bases of the distal phalanges of the index, middle, ring and little fingers"
+   ],
+   "nerve": "Medial part (ring, little): ulnar nerve; lateral part (index, middle): anterior interosseous nerve (median)",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Ulnar artery; anterior interosseous artery",
+   "actions": [
+    "Flexes the fingertip joints (DIP), the only muscle that can",
+    "Helps flex all the joints it crosses, including the wrist"
+   ],
+   "how": "Its tendons pass through the split superficialis tendons to reach the fingertips, so it can curl the fingertips and close a tight fist.",
+   "clinical": "Avulsion of its tendon from the fingertip (jersey finger, usually the ring finger). Dual nerve supply explains why ulnar and median injuries affect different fingers.",
+   "daily": "Making a tight fist; gripping a steering wheel.",
+   "gym": "Deadlift grip, pull-up grip.",
+   "joints": [
+    "wrist",
+    "mcp",
+    "pip",
+    "dip"
+   ],
+   "roles": {
+    "dip_flex": 1,
+    "fist": 1,
+    "wr_flex": 0.5
+   },
+   "move": "dip_flex",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "flexor_pollicis_longus",
+   "name": "Flexor pollicis longus",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "anterior deep",
+   "origin": [
+    "Front of the radius and the nearby interosseous membrane"
+   ],
+   "insertion": [
+    "Base of the distal phalanx of the thumb"
+   ],
+   "nerve": "Anterior interosseous nerve (branch of the median nerve)",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Anterior interosseous artery",
+   "actions": [
+    "Flexes the thumb tip joint (IP)",
+    "Helps flex the thumb at the MCP and CMC joints"
+   ],
+   "how": "The only muscle that bends the tip of the thumb, which lets you pinch with the thumb tip.",
+   "clinical": "Anterior interosseous nerve palsy: the patient cannot make an 'OK' sign and pinches with flat thumb and index tips.",
+   "daily": "Holding a pen; picking up a coin.",
+   "gym": "Grip work with a pinch block.",
+   "joints": [
+    "wrist",
+    "thumb_cmc",
+    "thumb_mcp",
+    "thumb_ip"
+   ],
+   "roles": {
+    "th_flex": 1
+   },
+   "move": "th_flex",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "pronator_quadratus",
+   "name": "Pronator quadratus",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "anterior deep",
+   "origin": [
+    "Distal quarter of the front of the ulna"
+   ],
+   "insertion": [
+    "Distal quarter of the front of the radius"
+   ],
+   "nerve": "Anterior interosseous nerve (branch of the median nerve)",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Anterior interosseous artery",
+   "actions": [
+    "Pronates the forearm (main pronator, starts the movement)",
+    "Holds the lower ends of the radius and ulna together"
+   ],
+   "how": "A square muscle just above the wrist that rolls the radius over the ulna to turn the palm down.",
+   "clinical": "On a lateral wrist X-ray, a bulging or blurred pronator quadratus fat pad can point to a hidden distal radius fracture. Tested by pronating with the elbow fully bent.",
+   "daily": "Turning a key; pouring from a bottle.",
+   "gym": "Wrist rotations.",
+   "joints": [
+    "distal_radioulnar"
+   ],
+   "roles": {
+    "pronate": 1
+   },
+   "move": "pronate",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "brachioradialis",
+   "name": "Brachioradialis",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior superficial (lateral group)",
+   "origin": [
+    "Upper two thirds of the lateral supracondylar ridge of the humerus"
+   ],
+   "insertion": [
+    "Lateral surface of the distal radius, just above the styloid process"
+   ],
+   "nerve": "Radial nerve",
+   "roots": "C5, C6",
+   "rootsLit": {
+    "C5": 1,
+    "C6": 1
+   },
+   "blood": "Radial recurrent artery",
+   "actions": [
+    "Flexes the elbow, strongest with the thumb pointing up (mid-prone)",
+    "Brings the forearm to the mid-prone position"
+   ],
+   "how": "Although it lies with the extensors and is supplied by the radial nerve, it bends the elbow, most strongly when the thumb points up.",
+   "clinical": "Brachioradialis (supinator) reflex tests C5, C6. An inverted supinator reflex suggests a C5, C6 spinal cord lesion.",
+   "daily": "Lifting a mug with the thumb up.",
+   "gym": "Hammer curl.",
+   "joints": [
+    "elbow"
+   ],
+   "roles": {
+    "el_flex": 1
+   },
+   "move": "el_flex",
+   "colour": "#d34a6a",
+   "notes": [
+    "Some texts add C7 to the root values."
+   ]
+  },
+  {
+   "id": "extensor_carpi_radialis_longus",
+   "name": "Extensor carpi radialis longus",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior superficial",
+   "origin": [
+    "Lower third of the lateral supracondylar ridge of the humerus"
+   ],
+   "insertion": [
+    "Back of the base of the 2nd metacarpal"
+   ],
+   "nerve": "Radial nerve",
+   "roots": "C6, C7",
+   "rootsLit": {
+    "C6": 1,
+    "C7": 1
+   },
+   "blood": "Radial artery; radial recurrent artery",
+   "actions": [
+    "Extends the wrist",
+    "Abducts the wrist (toward the thumb side)",
+    "Holds the wrist up when you make a fist"
+   ],
+   "how": "It lifts the back of the hand and keeps the wrist up so the finger flexors can grip strongly.",
+   "clinical": "Paralysed in radial nerve palsy above the elbow, causing wrist drop.",
+   "daily": "Holding your wrist up while typing.",
+   "gym": "Reverse wrist curls.",
+   "joints": [
+    "elbow",
+    "wrist"
+   ],
+   "roles": {
+    "wr_ext": 1,
+    "wr_raddev": 1
+   },
+   "move": "wr_ext",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "extensor_carpi_radialis_brevis",
+   "name": "Extensor carpi radialis brevis",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior superficial",
+   "origin": [
+    "Lateral epicondyle of the humerus (common extensor origin)"
+   ],
+   "insertion": [
+    "Back of the base of the 3rd metacarpal"
+   ],
+   "nerve": "Deep branch of the radial nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Radial artery",
+   "actions": [
+    "Extends the wrist",
+    "Abducts the wrist"
+   ],
+   "how": "The shorter partner of the longus. It pulls on the middle metacarpal to lift the wrist.",
+   "clinical": "The main tendon involved in tennis elbow (lateral epicondylitis).",
+   "daily": "Using a computer mouse; a tennis backhand.",
+   "gym": "Reverse wrist curls.",
+   "joints": [
+    "wrist"
+   ],
+   "roles": {
+    "wr_ext": 1,
+    "wr_raddev": 0.5
+   },
+   "move": "wr_ext",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "extensor_digitorum",
+   "name": "Extensor digitorum",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior superficial",
+   "origin": [
+    "Lateral epicondyle of the humerus (common extensor origin)"
+   ],
+   "insertion": [
+    "Extensor expansions of the index, middle, ring and little fingers"
+   ],
+   "nerve": "Posterior interosseous nerve (branch of the radial nerve)",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Posterior interosseous artery",
+   "actions": [
+    "Extends the four fingers at the knuckles (MCP), and with help at the finger joints",
+    "Helps extend the wrist"
+   ],
+   "how": "Four tendons on the back of the hand fan out over the fingers and straighten them, like strings pulling up a puppet's fingers.",
+   "clinical": "Injury to the extensor mechanism at the fingertip causes mallet finger; at the middle joint, boutonniere deformity.",
+   "daily": "Opening your hand to let go of a ball; typing.",
+   "gym": "Band finger extensions.",
+   "joints": [
+    "wrist",
+    "mcp",
+    "pip",
+    "dip"
+   ],
+   "roles": {
+    "fing_ext": 1,
+    "wr_ext": 0.5
+   },
+   "move": "fing_ext",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "extensor_digiti_minimi",
+   "name": "Extensor digiti minimi",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior superficial",
+   "origin": [
+    "Lateral epicondyle of the humerus (common extensor origin)"
+   ],
+   "insertion": [
+    "Extensor expansion of the little finger"
+   ],
+   "nerve": "Posterior interosseous nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Posterior interosseous artery",
+   "actions": [
+    "Extends the little finger"
+   ],
+   "how": "A slim muscle that lets the little finger straighten on its own.",
+   "clinical": "In rheumatoid arthritis, ulnar-side extensor tendons can rupture, often starting with this one (Vaughan-Jackson lesion).",
+   "daily": "Lifting your little finger off the keyboard.",
+   "gym": "Band finger extensions.",
+   "joints": [
+    "wrist",
+    "mcp",
+    "pip",
+    "dip"
+   ],
+   "roles": {
+    "fing_ext": 0.5
+   },
+   "move": "fing_ext",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "extensor_carpi_ulnaris",
+   "name": "Extensor carpi ulnaris",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior superficial",
+   "origin": [
+    "Lateral epicondyle of the humerus and posterior border of the ulna"
+   ],
+   "insertion": [
+    "Base of the 5th metacarpal"
+   ],
+   "nerve": "Posterior interosseous nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Posterior interosseous artery; ulnar artery",
+   "actions": [
+    "Extends the wrist",
+    "Adducts the wrist (toward the little finger side)"
+   ],
+   "how": "It runs along the little finger side of the back of the forearm, lifting the wrist and tilting it toward the little finger.",
+   "clinical": "Its tendon can slip out of its groove or become inflamed in racket sports, causing ulnar-sided wrist pain.",
+   "daily": "Shaking a thermometer; a tennis forehand follow-through.",
+   "gym": "Reverse wrist curls.",
+   "joints": [
+    "wrist"
+   ],
+   "roles": {
+    "wr_ext": 1,
+    "wr_uldev": 1
+   },
+   "move": "wr_ext",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "supinator",
+   "name": "Supinator",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior deep",
+   "origin": [
+    "Lateral epicondyle, radial collateral and annular ligaments, and supinator crest of ulna"
+   ],
+   "insertion": [
+    "Proximal third of the radius"
+   ],
+   "nerve": "Deep branch of radial nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Recurrent interosseous artery",
+   "actions": [
+    "Supinates the forearm (turns the palm up), main supinator when the elbow is straight or the movement is slow"
+   ],
+   "how": "It wraps around the top of the radius like a scroll. When it shortens it unrolls the radius, turning the palm up.",
+   "clinical": "The posterior interosseous nerve can be trapped as it enters the muscle (arcade of Frohse), causing finger drop without wrist drop.",
+   "daily": "Turning a doorknob slowly; carrying a bowl of soup.",
+   "gym": "Wrist rotations with a dumbbell.",
+   "joints": [
+    "proximal_radioulnar"
+   ],
+   "roles": {
+    "supinate": 1
+   },
+   "move": "supinate",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "abductor_pollicis_longus",
+   "name": "Abductor pollicis longus",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior deep",
+   "origin": [
+    "Back surfaces of the ulna, radius and interosseous membrane"
+   ],
+   "insertion": [
+    "Base of the 1st metacarpal (lateral side)"
+   ],
+   "nerve": "Posterior interosseous nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Posterior interosseous artery",
+   "actions": [
+    "Abducts the thumb (moves it away from the palm)",
+    "Extends the thumb at the CMC joint",
+    "Helps abduct the wrist"
+   ],
+   "how": "It winds around the thumb side of the wrist and pulls the thumb out and away, opening the hand wide.",
+   "clinical": "Inflamed together with extensor pollicis brevis in De Quervain tenosynovitis (positive Finkelstein test).",
+   "daily": "Spreading your thumb to grip a big bottle; lifting a baby.",
+   "gym": "Band thumb abduction.",
+   "joints": [
+    "wrist",
+    "thumb_cmc"
+   ],
+   "roles": {
+    "th_abd": 1,
+    "wr_raddev": 0.5
+   },
+   "move": "th_abd",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "extensor_pollicis_brevis",
+   "name": "Extensor pollicis brevis",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior deep",
+   "origin": [
+    "Back of the radius and the interosseous membrane"
+   ],
+   "insertion": [
+    "Base of the proximal phalanx of the thumb"
+   ],
+   "nerve": "Posterior interosseous nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Posterior interosseous artery",
+   "actions": [
+    "Extends the thumb at the MCP joint",
+    "Helps extend the thumb at the CMC joint"
+   ],
+   "how": "It lifts the thumb at its knuckle and, with abductor pollicis longus, forms the front border of the anatomical snuffbox.",
+   "clinical": "De Quervain tenosynovitis. Tenderness in the anatomical snuffbox suggests a scaphoid fracture.",
+   "daily": "Lifting your thumb to start a thumbs-up.",
+   "gym": "Band thumb extension.",
+   "joints": [
+    "wrist",
+    "thumb_cmc",
+    "thumb_mcp"
+   ],
+   "roles": {
+    "th_ext": 1
+   },
+   "move": "th_ext",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "extensor_pollicis_longus",
+   "name": "Extensor pollicis longus",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior deep",
+   "origin": [
+    "Back of the middle third of the ulna and the interosseous membrane"
+   ],
+   "insertion": [
+    "Base of the distal phalanx of the thumb"
+   ],
+   "nerve": "Posterior interosseous nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Posterior interosseous artery",
+   "actions": [
+    "Extends the thumb tip joint (IP)",
+    "Helps extend the thumb at the MCP and CMC joints"
+   ],
+   "how": "Its tendon turns around Lister's tubercle on the radius like a rope around a pulley, then straightens the whole thumb. It forms the back border of the anatomical snuffbox.",
+   "clinical": "Can rupture weeks after a distal radius fracture, where it turns around Lister's tubercle.",
+   "daily": "Hitchhiking thumb; a full thumbs-up.",
+   "gym": "Band thumb extension.",
+   "joints": [
+    "wrist",
+    "thumb_cmc",
+    "thumb_mcp",
+    "thumb_ip"
+   ],
+   "roles": {
+    "th_ext": 1
+   },
+   "move": "th_ext",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "extensor_indicis",
+   "name": "Extensor indicis",
+   "limb": "upper_limb",
+   "region": "forearm",
+   "group": "posterior deep",
+   "origin": [
+    "Back of the lower ulna and the interosseous membrane"
+   ],
+   "insertion": [
+    "Extensor expansion of the index finger"
+   ],
+   "nerve": "Posterior interosseous nerve",
+   "roots": "C7, C8",
+   "rootsLit": {
+    "C7": 1,
+    "C8": 1
+   },
+   "blood": "Posterior interosseous artery",
+   "actions": [
+    "Extends the index finger on its own",
+    "Helps extend the wrist"
+   ],
+   "how": "It gives the index finger its own extensor, so you can point while the other fingers stay bent.",
+   "clinical": "A common donor tendon for transfer, for example to replace a ruptured extensor pollicis longus.",
+   "daily": "Pointing at something.",
+   "gym": "Band finger extensions.",
+   "joints": [
+    "wrist",
+    "mcp",
+    "pip",
+    "dip"
+   ],
+   "roles": {
+    "fing_ext": 0.5
+   },
+   "move": "fing_ext",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "abductor_pollicis_brevis",
+   "name": "Abductor pollicis brevis",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "thenar",
+   "origin": [
+    "Flexor retinaculum and tubercles of the scaphoid and trapezium"
+   ],
+   "insertion": [
+    "Lateral side of the base of the proximal phalanx of the thumb"
+   ],
+   "nerve": "Recurrent (thenar) branch of the median nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Superficial palmar branch of the radial artery",
+   "actions": [
+    "Abducts the thumb (moves it forward, away from the palm)",
+    "Helps with opposition"
+   ],
+   "how": "The most surface muscle of the thumb ball. It lifts the thumb up off the palm, ready to grip.",
+   "clinical": "Wastes early in carpal tunnel syndrome; the best muscle to test for median nerve function at the wrist.",
+   "daily": "Wrapping your hand around a large cup.",
+   "gym": "Grip work.",
+   "joints": [
+    "thumb_cmc",
+    "thumb_mcp"
+   ],
+   "roles": {
+    "th_abd": 1,
+    "oppose": 0.5
+   },
+   "move": "th_abd",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "flexor_pollicis_brevis",
+   "name": "Flexor pollicis brevis",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "thenar",
+   "origin": [
+    "Superficial head: flexor retinaculum and tubercle of the trapezium",
+    "Deep head: trapezoid and capitate"
+   ],
+   "insertion": [
+    "Lateral side of the base of the proximal phalanx of the thumb"
+   ],
+   "nerve": "Superficial head: recurrent branch of the median nerve; deep head: deep branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Superficial palmar branch of the radial artery",
+   "actions": [
+    "Flexes the thumb at the MCP joint"
+   ],
+   "how": "It bends the thumb at its knuckle, pulling it across the palm.",
+   "clinical": "Because it often has supply from both median and ulnar nerves, some thumb bending can remain after a median nerve injury.",
+   "daily": "Pressing a doorbell with your thumb.",
+   "gym": "Grip work.",
+   "joints": [
+    "thumb_cmc",
+    "thumb_mcp"
+   ],
+   "roles": {
+    "th_flex": 1,
+    "oppose": 0.5
+   },
+   "move": "th_flex",
+   "colour": "#d8283b",
+   "notes": [
+    "The deep head and its ulnar supply vary a lot between people."
+   ]
+  },
+  {
+   "id": "opponens_pollicis",
+   "name": "Opponens pollicis",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "thenar",
+   "origin": [
+    "Flexor retinaculum and tubercle of the trapezium"
+   ],
+   "insertion": [
+    "Lateral (radial) border of the 1st metacarpal"
+   ],
+   "nerve": "Recurrent branch of the median nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Superficial palmar branch of the radial artery",
+   "actions": [
+    "Opposes the thumb: rotates and pulls the 1st metacarpal toward the centre of the palm"
+   ],
+   "how": "It turns the whole thumb bone so the thumb pad can face the finger pads, the key movement of the human hand.",
+   "clinical": "Loss of opposition with thenar wasting in median nerve injury ('ape hand').",
+   "daily": "Touching your thumb to your little finger; holding a pen.",
+   "gym": "Grip work.",
+   "joints": [
+    "thumb_cmc"
+   ],
+   "roles": {
+    "oppose": 1
+   },
+   "move": "oppose",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "adductor_pollicis",
+   "name": "Adductor pollicis",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "adductor",
+   "origin": [
+    "Oblique head: bases of the 2nd and 3rd metacarpals, capitate and nearby carpal bones",
+    "Transverse head: front of the shaft of the 3rd metacarpal"
+   ],
+   "insertion": [
+    "Medial side of the base of the proximal phalanx of the thumb"
+   ],
+   "nerve": "Deep branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Deep palmar arch",
+   "actions": [
+    "Adducts the thumb (pulls it toward the palm and index finger)",
+    "Gives power to key pinch"
+   ],
+   "how": "A fan in the web of the thumb that pulls the thumb in against the side of the index finger.",
+   "clinical": "Froment sign: in ulnar nerve palsy the patient bends the thumb tip (using flexor pollicis longus) to hold a sheet of paper.",
+   "daily": "Holding a key or a card between thumb and index finger.",
+   "gym": "Plate pinch hold.",
+   "joints": [
+    "thumb_cmc",
+    "thumb_mcp"
+   ],
+   "roles": {
+    "th_add": 1
+   },
+   "move": "th_add",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "palmaris_brevis",
+   "name": "Palmaris brevis",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "hypothenar",
+   "origin": [
+    "Medial border of the palmar aponeurosis and flexor retinaculum"
+   ],
+   "insertion": [
+    "Skin on the little finger side of the palm"
+   ],
+   "nerve": "Superficial branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Superficial palmar arch",
+   "actions": [
+    "Wrinkles the skin over the little finger side of the palm and deepens the hollow of the palm"
+   ],
+   "how": "A thin skin muscle that bunches the palm skin to improve grip and cover the ulnar nerve and artery.",
+   "clinical": "It covers the ulnar nerve and artery in Guyon canal; whether it still works helps show where an ulnar nerve injury at the wrist is.",
+   "daily": "Cupping your hand tightly.",
+   "gym": "Grip work (helper).",
+   "joints": [],
+   "roles": {},
+   "move": null,
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "abductor_digiti_minimi",
+   "name": "Abductor digiti minimi",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "hypothenar",
+   "origin": [
+    "Pisiform"
+   ],
+   "insertion": [
+    "Medial side of the base of the proximal phalanx of the little finger"
+   ],
+   "nerve": "Deep branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Deep palmar branch of the ulnar artery",
+   "actions": [
+    "Abducts the little finger"
+   ],
+   "how": "It runs along the edge of the hand and pulls the little finger away from the others.",
+   "clinical": "Hypothenar wasting in ulnar nerve injury; tested by spreading the little finger against resistance.",
+   "daily": "Spreading your hand to hold a large ball.",
+   "gym": "Finger spreads with a band.",
+   "joints": [
+    "little_mcp"
+   ],
+   "roles": {
+    "spread": 1
+   },
+   "move": "spread",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "flexor_digiti_minimi_brevis",
+   "name": "Flexor digiti minimi brevis",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "hypothenar",
+   "origin": [
+    "Hook of the hamate and flexor retinaculum"
+   ],
+   "insertion": [
+    "Medial side of the base of the proximal phalanx of the little finger"
+   ],
+   "nerve": "Deep branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Deep palmar branch of the ulnar artery",
+   "actions": [
+    "Flexes the little finger at the MCP joint"
+   ],
+   "how": "It bends the little finger at its knuckle.",
+   "clinical": "Wastes with the other hypothenar muscles in ulnar nerve injury.",
+   "daily": "Gripping a handle with the little finger side of the hand.",
+   "gym": "Grip work.",
+   "joints": [
+    "little_mcp"
+   ],
+   "roles": {
+    "fist": 0.5
+   },
+   "move": "fist",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "opponens_digiti_minimi",
+   "name": "Opponens digiti minimi",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "hypothenar",
+   "origin": [
+    "Hook of the hamate and flexor retinaculum"
+   ],
+   "insertion": [
+    "Medial border of the 5th metacarpal"
+   ],
+   "nerve": "Deep branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Deep palmar branch of the ulnar artery",
+   "actions": [
+    "Draws the 5th metacarpal forward and rotates it, bringing the little finger toward the thumb"
+   ],
+   "how": "It tips the little finger's hand bone forward to cup the palm and meet the thumb.",
+   "clinical": "Wastes with the other hypothenar muscles in ulnar nerve injury.",
+   "daily": "Cupping your hand to drink water.",
+   "gym": "Grip work.",
+   "joints": [
+    "little_cmc"
+   ],
+   "roles": {
+    "oppose": 0.5
+   },
+   "move": "oppose",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "lumbricals",
+   "name": "Lumbricals (4)",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "intrinsic",
+   "origin": [
+    "Tendons of flexor digitorum profundus (1st and 2nd from one tendon each; 3rd and 4th from two neighbouring tendons)"
+   ],
+   "insertion": [
+    "Lateral sides of the extensor expansions of the index, middle, ring and little fingers"
+   ],
+   "nerve": "1st and 2nd: median nerve; 3rd and 4th: deep branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Superficial and deep palmar arches",
+   "actions": [
+    "Flex the knuckles (MCP joints)",
+    "Extend the finger joints (IP joints) at the same time"
+   ],
+   "how": "Small worm-shaped muscles that start on one tendon and pull on another, giving the 'table-top' hand: knuckles bent, fingers straight.",
+   "clinical": "Loss of the 3rd and 4th lumbricals in ulnar nerve injury gives clawing of the ring and little fingers.",
+   "daily": "Holding a plate flat on your fingers; writing.",
+   "gym": "Finger push-ups (helper).",
+   "joints": [
+    "mcp",
+    "pip",
+    "dip"
+   ],
+   "roles": {
+    "tabletop": 1,
+    "fing_ext": 0.5
+   },
+   "move": "tabletop",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "palmar_interossei",
+   "name": "Palmar interossei (3)",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "intrinsic",
+   "origin": [
+    "Palmar surfaces of the 2nd, 4th and 5th metacarpals"
+   ],
+   "insertion": [
+    "Extensor expansions and bases of the proximal phalanges of the index, ring and little fingers"
+   ],
+   "nerve": "Deep branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Palmar metacarpal arteries from the deep palmar arch",
+   "actions": [
+    "Adduct the fingers toward the middle finger (PAD)",
+    "Help the lumbricals flex the knuckles and extend the finger joints"
+   ],
+   "how": "Three small muscles between the hand bones that pull the fingers together toward the middle finger.",
+   "clinical": "Card test: in ulnar nerve palsy the patient cannot hold a card tightly between straight fingers.",
+   "daily": "Holding a card between straight fingers; closing your fingers together.",
+   "gym": "Finger squeeze with a ball.",
+   "joints": [
+    "mcp"
+   ],
+   "roles": {
+    "close": 1,
+    "tabletop": 0.5
+   },
+   "move": "close",
+   "colour": "#d34a6a",
+   "notes": [
+    "Some texts count a 4th palmar interosseous for the thumb; we show 3."
+   ]
+  },
+  {
+   "id": "dorsal_interossei",
+   "name": "Dorsal interossei (4)",
+   "limb": "upper_limb",
+   "region": "hand",
+   "group": "intrinsic",
+   "origin": [
+    "Neighbouring sides of two metacarpals (each muscle has two heads)"
+   ],
+   "insertion": [
+    "Extensor expansions and bases of the proximal phalanges of the index, middle and ring fingers"
+   ],
+   "nerve": "Deep branch of the ulnar nerve",
+   "roots": "C8, T1",
+   "rootsLit": {
+    "C8": 1,
+    "T1": 1
+   },
+   "blood": "Dorsal metacarpal arteries; deep palmar arch",
+   "actions": [
+    "Abduct the fingers away from the middle finger (DAB)",
+    "Help the lumbricals flex the knuckles and extend the finger joints"
+   ],
+   "how": "Four muscles on the back side between the hand bones that spread the fingers apart from the middle finger.",
+   "clinical": "Wasting of the 1st dorsal interosseous leaves a hollow between thumb and index, seen in ulnar nerve or T1 root damage (for example a Pancoast tumour).",
+   "daily": "Spreading your fingers wide; typing.",
+   "gym": "Finger spreads with a band.",
+   "joints": [
+    "mcp"
+   ],
+   "roles": {
+    "spread": 1,
+    "tabletop": 0.5
+   },
+   "move": "spread",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "gluteus_maximus",
+   "name": "Gluteus maximus",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "gluteal",
+   "origin": [
+    "Outer surface of the ilium behind the posterior gluteal line",
+    "Back of the sacrum and coccyx, and the sacrotuberous ligament"
+   ],
+   "insertion": [
+    "Iliotibial tract (most fibres)",
+    "Gluteal tuberosity of the femur (deep lower fibres)"
+   ],
+   "nerve": "Inferior gluteal nerve",
+   "roots": "L5, S1, S2",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Inferior and superior gluteal arteries",
+   "actions": [
+    "Extends the hip, strongest from a bent hip (rising from a chair, climbing)",
+    "Laterally rotates the thigh",
+    "Through the iliotibial tract, steadies the extended knee"
+   ],
+   "how": "The largest muscle of the body. It is quiet in easy walking and works hard when you lift the body up from a bent hip.",
+   "clinical": "Weakness (inferior gluteal nerve injury) makes rising from sitting and climbing stairs hard; the safe injection site is the upper outer quadrant of the buttock.",
+   "daily": "Standing up from a chair and climbing stairs.",
+   "gym": "Squats, hip thrusts, deadlifts.",
+   "joints": [
+    "hip",
+    "knee"
+   ],
+   "roles": {
+    "hip_ext": 1,
+    "hip_latrot": 1
+   },
+   "move": "hip_ext",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "gluteus_medius",
+   "name": "Gluteus medius",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "gluteal",
+   "origin": [
+    "Outer surface of the ilium between the anterior and posterior gluteal lines"
+   ],
+   "insertion": [
+    "Lateral surface of the greater trochanter"
+   ],
+   "nerve": "Superior gluteal nerve",
+   "roots": "L4, L5, S1",
+   "rootsLit": {
+    "L4": 1,
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Superior gluteal artery",
+   "actions": [
+    "Abducts the hip",
+    "Front fibres medially rotate the thigh",
+    "Holds the pelvis level when the other foot is off the ground"
+   ],
+   "how": "A fan on the side of the pelvis. Its main job is to keep the pelvis from dropping to the swinging side as you walk.",
+   "clinical": "Paralysis (superior gluteal nerve injury) gives a positive Trendelenburg sign: the pelvis drops to the opposite side on standing on the affected leg.",
+   "daily": "Standing on one leg, walking.",
+   "gym": "Side-lying leg raises, banded side steps.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_abd": 1,
+    "hip_medrot": 0.5
+   },
+   "move": "hip_abd",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "gluteus_minimus",
+   "name": "Gluteus minimus",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "gluteal",
+   "origin": [
+    "Outer surface of the ilium between the anterior and inferior gluteal lines"
+   ],
+   "insertion": [
+    "Anterior surface of the greater trochanter"
+   ],
+   "nerve": "Superior gluteal nerve",
+   "roots": "L4, L5, S1",
+   "rootsLit": {
+    "L4": 1,
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Superior gluteal artery",
+   "actions": [
+    "Abducts the hip",
+    "Medially rotates the thigh",
+    "Holds the pelvis level in walking (with gluteus medius)"
+   ],
+   "how": "Lies under gluteus medius and works with it as a hip abductor and pelvis stabiliser.",
+   "clinical": "Shares the Trendelenburg sign with gluteus medius when the superior gluteal nerve is injured.",
+   "daily": "Walking, standing on one leg.",
+   "gym": "Hip abduction machine.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_abd": 1,
+    "hip_medrot": 1
+   },
+   "move": "hip_abd",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "tensor_fasciae_latae",
+   "name": "Tensor fasciae latae",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "gluteal",
+   "origin": [
+    "Anterior superior iliac spine and the front of the iliac crest"
+   ],
+   "insertion": [
+    "Iliotibial tract, which ends on the lateral condyle of the tibia (Gerdy tubercle)"
+   ],
+   "nerve": "Superior gluteal nerve",
+   "roots": "L4, L5, S1",
+   "rootsLit": {
+    "L4": 1,
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Superior gluteal artery and lateral circumflex femoral artery",
+   "actions": [
+    "Tightens the iliotibial tract to steady the extended knee",
+    "Helps flex, abduct and medially rotate the hip"
+   ],
+   "how": "A short muscle at the front of the hip that pulls on the long iliotibial band down the side of the thigh.",
+   "clinical": "Tightness of the iliotibial tract causes lateral knee pain in runners (iliotibial band syndrome).",
+   "daily": "Keeps the knee steady when you stand on one leg.",
+   "gym": "Hip abduction work, lateral lunges.",
+   "joints": [
+    "hip",
+    "knee"
+   ],
+   "roles": {
+    "hip_abd": 0.5,
+    "hip_flex": 0.5,
+    "hip_medrot": 0.5
+   },
+   "move": "hip_abd",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "piriformis",
+   "name": "Piriformis",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "short lateral rotators",
+   "origin": [
+    "Front (pelvic) surface of the sacrum, between the 2nd to 4th sacral foramina"
+   ],
+   "insertion": [
+    "Upper border of the greater trochanter"
+   ],
+   "nerve": "Nerve to piriformis",
+   "roots": "S1, S2",
+   "rootsLit": {
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Superior and inferior gluteal arteries",
+   "actions": [
+    "Laterally rotates the extended thigh",
+    "Abducts the flexed thigh",
+    "Holds the head of the femur in the acetabulum"
+   ],
+   "how": "Passes out through the greater sciatic foramen and divides it into an upper and a lower part, a key landmark of the buttock.",
+   "clinical": "The sciatic nerve may pass through or near it; piriformis syndrome can cause buttock pain spreading down the leg.",
+   "daily": "Turning the foot out when standing.",
+   "gym": "Clamshells, hip external rotation work.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_latrot": 1
+   },
+   "move": "hip_latrot",
+   "colour": "#9e2a6b",
+   "notes": [
+    "Root values: texts give S1, S2 or L5, S1, S2."
+   ]
+  },
+  {
+   "id": "gemellus_superior",
+   "name": "Gemellus superior",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "short lateral rotators",
+   "origin": [
+    "Outer surface of the ischial spine"
+   ],
+   "insertion": [
+    "Tendon of obturator internus, to the greater trochanter"
+   ],
+   "nerve": "Nerve to obturator internus",
+   "roots": "L5, S1, S2",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Inferior gluteal artery",
+   "actions": [
+    "Laterally rotates the extended thigh",
+    "Steadies the head of the femur in the acetabulum"
+   ],
+   "how": "A small slip that joins the tendon of obturator internus above it.",
+   "clinical": "Part of the short rotator group that is cut and repaired in the posterior approach to the hip.",
+   "daily": "Turning the leg out.",
+   "gym": "Hip external rotation work.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_latrot": 1
+   },
+   "move": "hip_latrot",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "obturator_internus",
+   "name": "Obturator internus",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "short lateral rotators",
+   "origin": [
+    "Inner surface of the obturator membrane and the bone around the obturator foramen"
+   ],
+   "insertion": [
+    "Medial surface of the greater trochanter, above the trochanteric fossa"
+   ],
+   "nerve": "Nerve to obturator internus",
+   "roots": "L5, S1, S2",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Internal pudendal and obturator arteries",
+   "actions": [
+    "Laterally rotates the extended thigh",
+    "Abducts the flexed thigh",
+    "Steadies the head of the femur"
+   ],
+   "how": "Starts inside the pelvis, turns a right angle around the lesser sciatic notch and runs out to the femur.",
+   "clinical": "Forms part of the side wall of the pelvis and of the ischioanal fossa.",
+   "daily": "Turning the leg out.",
+   "gym": "Hip external rotation work.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_latrot": 1
+   },
+   "move": "hip_latrot",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "gemellus_inferior",
+   "name": "Gemellus inferior",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "short lateral rotators",
+   "origin": [
+    "Upper part of the ischial tuberosity"
+   ],
+   "insertion": [
+    "Tendon of obturator internus, to the greater trochanter"
+   ],
+   "nerve": "Nerve to quadratus femoris",
+   "roots": "L4, L5, S1",
+   "rootsLit": {
+    "L4": 1,
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Medial circumflex femoral artery",
+   "actions": [
+    "Laterally rotates the extended thigh",
+    "Steadies the head of the femur"
+   ],
+   "how": "A small slip that joins the tendon of obturator internus below it.",
+   "clinical": "Part of the short rotator group met in the posterior approach to the hip.",
+   "daily": "Turning the leg out.",
+   "gym": "Hip external rotation work.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_latrot": 1
+   },
+   "move": "hip_latrot",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "quadratus_femoris",
+   "name": "Quadratus femoris",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "short lateral rotators",
+   "origin": [
+    "Lateral border of the ischial tuberosity"
+   ],
+   "insertion": [
+    "Quadrate tubercle on the intertrochanteric crest of the femur"
+   ],
+   "nerve": "Nerve to quadratus femoris",
+   "roots": "L4, L5, S1",
+   "rootsLit": {
+    "L4": 1,
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Medial circumflex femoral artery",
+   "actions": [
+    "Laterally rotates the thigh",
+    "Steadies the head of the femur"
+   ],
+   "how": "A flat square muscle below the gemelli; a strong lateral rotator.",
+   "clinical": "The medial circumflex femoral artery runs deep to it, a main supply to the femoral head.",
+   "daily": "Turning the leg out.",
+   "gym": "Hip external rotation work.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_latrot": 1
+   },
+   "move": "hip_latrot",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "obturator_externus",
+   "name": "Obturator externus",
+   "limb": "lower_limb",
+   "region": "gluteal",
+   "group": "short lateral rotators",
+   "origin": [
+    "Outer surface of the obturator membrane and the bone around it"
+   ],
+   "insertion": [
+    "Trochanteric fossa of the femur"
+   ],
+   "nerve": "Obturator nerve (posterior branch)",
+   "roots": "L3, L4",
+   "rootsLit": {
+    "L3": 1,
+    "L4": 1
+   },
+   "blood": "Obturator and medial circumflex femoral arteries",
+   "actions": [
+    "Laterally rotates the thigh",
+    "Steadies the head of the femur"
+   ],
+   "how": "Runs under the neck of the femur from the front of the pelvis to the trochanteric fossa.",
+   "clinical": "Supplied by the obturator nerve, unlike the other short rotators.",
+   "daily": "Turning the leg out.",
+   "gym": "Hip external rotation work.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_latrot": 1
+   },
+   "move": "hip_latrot",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "iliacus",
+   "name": "Iliacus",
+   "limb": "lower_limb",
+   "region": "hip_front",
+   "group": "iliopsoas",
+   "origin": [
+    "Iliac fossa, iliac crest and the ala of the sacrum"
+   ],
+   "insertion": [
+    "Lesser trochanter of the femur (with the psoas major tendon)"
+   ],
+   "nerve": "Femoral nerve",
+   "roots": "L2, L3",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1
+   },
+   "blood": "Iliolumbar artery (iliac branch)",
+   "actions": [
+    "Flexes the hip",
+    "With psoas, flexes the trunk on the thigh (sitting up)"
+   ],
+   "how": "Fills the inside of the iliac bone and joins psoas major as iliopsoas, the main flexor of the hip.",
+   "clinical": "An iliacus haematoma (often on anticoagulants) can press on the femoral nerve.",
+   "daily": "Lifting the leg to climb a step.",
+   "gym": "Hanging knee raises, sit-ups.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_flex": 1
+   },
+   "move": "hip_flex",
+   "colour": "#d8283b",
+   "notes": []
+  },
+  {
+   "id": "psoas_major",
+   "name": "Psoas major",
+   "limb": "lower_limb",
+   "region": "hip_front",
+   "group": "iliopsoas",
+   "origin": [
+    "Sides of the bodies of T12 to L5 and their discs",
+    "Transverse processes of the lumbar vertebrae"
+   ],
+   "insertion": [
+    "Lesser trochanter of the femur (with iliacus)"
+   ],
+   "nerve": "Anterior rami of the lumbar nerves",
+   "roots": "L1, L2, L3",
+   "rootsLit": {
+    "L1": 1,
+    "L2": 1,
+    "L3": 1
+   },
+   "blood": "Lumbar arteries",
+   "actions": [
+    "Flexes the hip",
+    "Flexes the trunk on the thigh",
+    "Bends the lumbar spine to the same side"
+   ],
+   "how": "Runs from the lumbar spine over the brim of the pelvis to the femur, joining the trunk to the leg.",
+   "clinical": "The psoas sign (pain on extending the hip) points to an inflamed retrocaecal appendix or a psoas abscess.",
+   "daily": "Lifting the knee when you walk upstairs.",
+   "gym": "Leg raises, hanging knee raises.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_flex": 1
+   },
+   "move": "hip_flex",
+   "colour": "#b31b56",
+   "notes": [
+    "Root values: texts give L1, L2, L3 or L1 to L3 with L4."
+   ]
+  },
+  {
+   "id": "sartorius",
+   "name": "Sartorius",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "anterior thigh",
+   "origin": [
+    "Anterior superior iliac spine"
+   ],
+   "insertion": [
+    "Upper medial surface of the tibia (pes anserinus)"
+   ],
+   "nerve": "Femoral nerve",
+   "roots": "L2, L3",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1
+   },
+   "blood": "Muscular branches of the femoral artery",
+   "actions": [
+    "Flexes, abducts and laterally rotates the hip",
+    "Flexes the knee"
+   ],
+   "how": "The longest muscle of the body. It crosses the thigh like a strap and puts the leg in the cross-legged sitting position.",
+   "clinical": "Forms the lateral border of the femoral triangle and the roof of the adductor canal.",
+   "daily": "Sitting cross-legged.",
+   "gym": "Hip flexion and rotation drills.",
+   "joints": [
+    "hip",
+    "knee"
+   ],
+   "roles": {
+    "hip_flex": 0.5,
+    "hip_latrot": 0.5,
+    "hip_abd": 0.5,
+    "knee_flex": 0.5
+   },
+   "move": "hip_flex",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "rectus_femoris",
+   "name": "Rectus femoris",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "anterior thigh (quadriceps)",
+   "origin": [
+    "Straight head: anterior inferior iliac spine",
+    "Reflected head: groove above the acetabulum"
+   ],
+   "insertion": [
+    "Base of the patella, then the tibial tuberosity through the patellar ligament"
+   ],
+   "nerve": "Femoral nerve",
+   "roots": "L2, L3, L4",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1,
+    "L4": 1
+   },
+   "blood": "Lateral circumflex femoral artery",
+   "actions": [
+    "Extends the knee",
+    "Flexes the hip"
+   ],
+   "how": "The only part of quadriceps that crosses the hip, so it both kicks the leg forward and straightens the knee.",
+   "clinical": "Often strained in sprinters and footballers; the knee jerk (L3, L4) tests the quadriceps.",
+   "daily": "Kicking a ball.",
+   "gym": "Squats, leg extensions.",
+   "joints": [
+    "hip",
+    "knee"
+   ],
+   "roles": {
+    "knee_ext": 1,
+    "hip_flex": 1
+   },
+   "move": "knee_ext",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "vastus_lateralis",
+   "name": "Vastus lateralis",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "anterior thigh (quadriceps)",
+   "origin": [
+    "Greater trochanter, intertrochanteric line and the lateral lip of the linea aspera"
+   ],
+   "insertion": [
+    "Patella and the tibial tuberosity through the patellar ligament"
+   ],
+   "nerve": "Femoral nerve",
+   "roots": "L2, L3, L4",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1,
+    "L4": 1
+   },
+   "blood": "Lateral circumflex femoral artery",
+   "actions": [
+    "Extends the knee"
+   ],
+   "how": "The largest part of quadriceps, on the outer side of the thigh.",
+   "clinical": "A common site for intramuscular injection in infants and for muscle biopsy.",
+   "daily": "Getting up from a chair.",
+   "gym": "Squats, leg press.",
+   "joints": [
+    "knee"
+   ],
+   "roles": {
+    "knee_ext": 1
+   },
+   "move": "knee_ext",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "vastus_medialis",
+   "name": "Vastus medialis",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "anterior thigh (quadriceps)",
+   "origin": [
+    "Intertrochanteric line, spiral line and the medial lip of the linea aspera"
+   ],
+   "insertion": [
+    "Patella and the tibial tuberosity through the patellar ligament"
+   ],
+   "nerve": "Femoral nerve",
+   "roots": "L2, L3, L4",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1,
+    "L4": 1
+   },
+   "blood": "Femoral artery and descending genicular artery",
+   "actions": [
+    "Extends the knee",
+    "Lower oblique fibres pull the patella medially and keep it in its groove"
+   ],
+   "how": "Forms the teardrop bulge above the inner side of the knee; its lowest fibres hold the patella in line.",
+   "clinical": "Weakness lets the patella slip laterally (patellar maltracking); it wastes early after knee injury.",
+   "daily": "Locking the knee straight.",
+   "gym": "Terminal knee extensions, squats.",
+   "joints": [
+    "knee"
+   ],
+   "roles": {
+    "knee_ext": 1
+   },
+   "move": "knee_ext",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "vastus_intermedius",
+   "name": "Vastus intermedius",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "anterior thigh (quadriceps)",
+   "origin": [
+    "Front and lateral surfaces of the upper two thirds of the femoral shaft"
+   ],
+   "insertion": [
+    "Deep surface of the quadriceps tendon to the patella and tibial tuberosity"
+   ],
+   "nerve": "Femoral nerve",
+   "roots": "L2, L3, L4",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1,
+    "L4": 1
+   },
+   "blood": "Lateral circumflex femoral artery",
+   "actions": [
+    "Extends the knee"
+   ],
+   "how": "Lies deep to rectus femoris on the front of the femur.",
+   "clinical": "Its lowest fibres (articularis genus) lift the suprapatellar bursa during extension.",
+   "daily": "Straightening the knee.",
+   "gym": "Squats, leg extensions.",
+   "joints": [
+    "knee"
+   ],
+   "roles": {
+    "knee_ext": 1
+   },
+   "move": "knee_ext",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "pectineus",
+   "name": "Pectineus",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "medial thigh",
+   "origin": [
+    "Pecten pubis (pectineal line of the pubis)"
+   ],
+   "insertion": [
+    "Pectineal line of the femur, below the lesser trochanter"
+   ],
+   "nerve": "Femoral nerve (sometimes also the obturator nerve)",
+   "roots": "L2, L3",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1
+   },
+   "blood": "Medial circumflex femoral and obturator arteries",
+   "actions": [
+    "Adducts the hip",
+    "Flexes the hip"
+   ],
+   "how": "A flat muscle in the floor of the femoral triangle, between the hip flexors and the adductors.",
+   "clinical": "Forms part of the floor of the femoral triangle.",
+   "daily": "Bringing the legs together.",
+   "gym": "Adductor machine.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_add": 1,
+    "hip_flex": 0.5
+   },
+   "move": "hip_add",
+   "colour": "#a8213f",
+   "notes": [
+    "Double nerve supply in some texts (femoral and obturator)."
+   ]
+  },
+  {
+   "id": "adductor_longus",
+   "name": "Adductor longus",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "medial thigh",
+   "origin": [
+    "Body of the pubis, below the pubic crest"
+   ],
+   "insertion": [
+    "Middle third of the linea aspera"
+   ],
+   "nerve": "Obturator nerve (anterior branch)",
+   "roots": "L2, L3, L4",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1,
+    "L4": 1
+   },
+   "blood": "Profunda femoris artery and obturator artery",
+   "actions": [
+    "Adducts the hip",
+    "Helps flex the hip"
+   ],
+   "how": "The most forward adductor; its edge forms the medial border of the femoral triangle.",
+   "clinical": "Groin strain in footballers usually tears this muscle.",
+   "daily": "Squeezing the knees together when riding.",
+   "gym": "Adductor machine, Copenhagen planks.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_add": 1,
+    "hip_flex": 0.5
+   },
+   "move": "hip_add",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "adductor_brevis",
+   "name": "Adductor brevis",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "medial thigh",
+   "origin": [
+    "Body and inferior ramus of the pubis"
+   ],
+   "insertion": [
+    "Pectineal line and upper part of the linea aspera"
+   ],
+   "nerve": "Obturator nerve",
+   "roots": "L2, L3, L4",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1,
+    "L4": 1
+   },
+   "blood": "Profunda femoris artery and obturator artery",
+   "actions": [
+    "Adducts the hip",
+    "Helps flex the hip"
+   ],
+   "how": "Lies behind pectineus and adductor longus; the two branches of the obturator nerve lie in front of and behind it.",
+   "clinical": "A landmark for finding the branches of the obturator nerve.",
+   "daily": "Bringing the legs together.",
+   "gym": "Adductor machine.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_add": 1
+   },
+   "move": "hip_add",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "adductor_magnus",
+   "name": "Adductor magnus",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "medial thigh",
+   "origin": [
+    "Adductor part: inferior ramus of the pubis and ramus of the ischium",
+    "Hamstring part: ischial tuberosity"
+   ],
+   "insertion": [
+    "Adductor part: gluteal tuberosity, linea aspera and medial supracondylar line",
+    "Hamstring part: adductor tubercle of the femur"
+   ],
+   "nerve": "Adductor part: obturator nerve; hamstring part: tibial part of the sciatic nerve",
+   "roots": "L2, L3, L4",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1,
+    "L4": 1
+   },
+   "blood": "Profunda femoris artery and obturator artery",
+   "actions": [
+    "Adducts the hip",
+    "Adductor part flexes the hip; hamstring part extends it"
+   ],
+   "how": "A large triangular sheet with two parts and two nerves. The femoral artery passes through the gap in it (adductor hiatus).",
+   "clinical": "The adductor hiatus is where the femoral artery becomes the popliteal artery.",
+   "daily": "Holding the legs together, climbing.",
+   "gym": "Wide stance squats, adductor machine.",
+   "joints": [
+    "hip"
+   ],
+   "roles": {
+    "hip_add": 1,
+    "hip_ext": 0.5
+   },
+   "move": "hip_add",
+   "colour": "#d8283b",
+   "notes": [
+    "Root values: hamstring part L4; some texts give L2 to L4 for the whole muscle."
+   ]
+  },
+  {
+   "id": "gracilis",
+   "name": "Gracilis",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "medial thigh",
+   "origin": [
+    "Body and inferior ramus of the pubis"
+   ],
+   "insertion": [
+    "Upper medial surface of the tibia (pes anserinus)"
+   ],
+   "nerve": "Obturator nerve (anterior branch)",
+   "roots": "L2, L3",
+   "rootsLit": {
+    "L2": 1,
+    "L3": 1
+   },
+   "blood": "Profunda femoris and medial circumflex femoral arteries",
+   "actions": [
+    "Adducts the hip",
+    "Flexes the knee",
+    "Medially rotates the leg"
+   ],
+   "how": "A long thin strap on the inner thigh, the only adductor that crosses the knee.",
+   "clinical": "Often used as a muscle or tendon graft (for example in cruciate ligament repair) because it can be spared.",
+   "daily": "Bringing the legs together.",
+   "gym": "Adductor machine.",
+   "joints": [
+    "hip",
+    "knee"
+   ],
+   "roles": {
+    "hip_add": 1,
+    "knee_flex": 0.5
+   },
+   "move": "hip_add",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "biceps_femoris",
+   "name": "Biceps femoris",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "posterior thigh (hamstrings)",
+   "origin": [
+    "Long head: ischial tuberosity",
+    "Short head: lateral lip of the linea aspera"
+   ],
+   "insertion": [
+    "Head of the fibula"
+   ],
+   "nerve": "Long head: tibial part of the sciatic nerve; short head: common fibular part",
+   "roots": "L5, S1, S2",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Perforating branches of the profunda femoris artery",
+   "actions": [
+    "Flexes the knee",
+    "Laterally rotates the leg when the knee is bent",
+    "Long head extends the hip"
+   ],
+   "how": "The lateral hamstring. Its two heads have two different parts of the sciatic nerve.",
+   "clinical": "Hamstring strains often involve its long head; its tendon guides you to the common fibular nerve behind it.",
+   "daily": "Bending the knee, walking.",
+   "gym": "Leg curls, Romanian deadlifts.",
+   "joints": [
+    "hip",
+    "knee"
+   ],
+   "roles": {
+    "knee_flex": 1,
+    "hip_ext": 1
+   },
+   "move": "knee_flex",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "semitendinosus",
+   "name": "Semitendinosus",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "posterior thigh (hamstrings)",
+   "origin": [
+    "Ischial tuberosity"
+   ],
+   "insertion": [
+    "Upper medial surface of the tibia (pes anserinus)"
+   ],
+   "nerve": "Tibial part of the sciatic nerve",
+   "roots": "L5, S1, S2",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Perforating branches of the profunda femoris artery",
+   "actions": [
+    "Extends the hip",
+    "Flexes the knee",
+    "Medially rotates the leg when the knee is bent"
+   ],
+   "how": "A medial hamstring with a long cord-like tendon in its lower half.",
+   "clinical": "Its tendon is a common graft for anterior cruciate ligament reconstruction.",
+   "daily": "Walking, running.",
+   "gym": "Leg curls, Nordic curls.",
+   "joints": [
+    "hip",
+    "knee"
+   ],
+   "roles": {
+    "knee_flex": 1,
+    "hip_ext": 1
+   },
+   "move": "knee_flex",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "semimembranosus",
+   "name": "Semimembranosus",
+   "limb": "lower_limb",
+   "region": "thigh",
+   "group": "posterior thigh (hamstrings)",
+   "origin": [
+    "Ischial tuberosity"
+   ],
+   "insertion": [
+    "Back of the medial condyle of the tibia"
+   ],
+   "nerve": "Tibial part of the sciatic nerve",
+   "roots": "L5, S1, S2",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Perforating branches of the profunda femoris artery",
+   "actions": [
+    "Extends the hip",
+    "Flexes the knee",
+    "Medially rotates the leg when the knee is bent"
+   ],
+   "how": "The deeper medial hamstring, flat and membranous above.",
+   "clinical": "A Baker (popliteal) cyst often arises from the bursa between it and the medial head of gastrocnemius.",
+   "daily": "Walking, running.",
+   "gym": "Leg curls, Romanian deadlifts.",
+   "joints": [
+    "hip",
+    "knee"
+   ],
+   "roles": {
+    "knee_flex": 1,
+    "hip_ext": 1
+   },
+   "move": "knee_flex",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "tibialis_anterior",
+   "name": "Tibialis anterior",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "anterior leg",
+   "origin": [
+    "Lateral condyle and upper half of the lateral surface of the tibia",
+    "Interosseous membrane"
+   ],
+   "insertion": [
+    "Medial and plantar surfaces of the medial cuneiform and the base of the 1st metatarsal"
+   ],
+   "nerve": "Deep fibular nerve",
+   "roots": "L4, L5",
+   "rootsLit": {
+    "L4": 1,
+    "L5": 1
+   },
+   "blood": "Anterior tibial artery",
+   "actions": [
+    "Dorsiflexes the ankle",
+    "Inverts the foot",
+    "Holds up the medial arch"
+   ],
+   "how": "Lies just lateral to the shin. It lifts the front of the foot so the toes clear the ground when you walk.",
+   "clinical": "Weakness (deep or common fibular nerve injury) gives foot drop with a high-stepping gait.",
+   "daily": "Clearing the toes in walking.",
+   "gym": "Toe raises (heel walking), resisted dorsiflexion.",
+   "joints": [
+    "ankle",
+    "subtalar"
+   ],
+   "roles": {
+    "ankle_df": 1,
+    "invert": 1
+   },
+   "move": "ankle_df",
+   "colour": "#e2463f",
+   "notes": []
+  },
+  {
+   "id": "extensor_hallucis_longus",
+   "name": "Extensor hallucis longus",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "anterior leg",
+   "origin": [
+    "Middle half of the anterior surface of the fibula",
+    "Interosseous membrane"
+   ],
+   "insertion": [
+    "Base of the distal phalanx of the big toe"
+   ],
+   "nerve": "Deep fibular nerve",
+   "roots": "L5, S1",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Anterior tibial artery",
+   "actions": [
+    "Extends the big toe",
+    "Dorsiflexes the ankle"
+   ],
+   "how": "Lifts the big toe; its tendon stands out on the top of the foot.",
+   "clinical": "Testing big toe extension checks the L5 root.",
+   "daily": "Lifting the big toe.",
+   "gym": "Toe raises.",
+   "joints": [
+    "ankle",
+    "big_toe_mtp",
+    "big_toe_ip"
+   ],
+   "roles": {
+    "hx_ext": 1,
+    "ankle_df": 0.5
+   },
+   "move": "hx_ext",
+   "colour": "#cc5a1f",
+   "notes": [
+    "Root values: texts give L5 or L5, S1."
+   ]
+  },
+  {
+   "id": "extensor_digitorum_longus",
+   "name": "Extensor digitorum longus",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "anterior leg",
+   "origin": [
+    "Lateral condyle of the tibia",
+    "Upper three quarters of the anterior surface of the fibula",
+    "Interosseous membrane"
+   ],
+   "insertion": [
+    "Middle and distal phalanges of the 2nd to 5th toes through the extensor expansions"
+   ],
+   "nerve": "Deep fibular nerve",
+   "roots": "L5, S1",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Anterior tibial artery",
+   "actions": [
+    "Extends the 2nd to 5th toes",
+    "Dorsiflexes the ankle"
+   ],
+   "how": "Lifts the four small toes; its four tendons fan out on the top of the foot.",
+   "clinical": "Paralysed with tibialis anterior in foot drop.",
+   "daily": "Lifting the toes.",
+   "gym": "Toe raises.",
+   "joints": [
+    "ankle",
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_ext": 1,
+    "ankle_df": 0.5
+   },
+   "move": "toe_ext",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "fibularis_tertius",
+   "name": "Fibularis tertius",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "anterior leg",
+   "origin": [
+    "Lower third of the anterior surface of the fibula"
+   ],
+   "insertion": [
+    "Dorsal surface of the base of the 5th metatarsal"
+   ],
+   "nerve": "Deep fibular nerve",
+   "roots": "L5, S1",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Anterior tibial artery",
+   "actions": [
+    "Dorsiflexes the ankle",
+    "Everts the foot"
+   ],
+   "how": "A small lower part of extensor digitorum longus that goes to the 5th metatarsal; it is absent in some people.",
+   "clinical": "Sometimes absent, so it should not be relied on as a landmark.",
+   "daily": "Lifting the outer edge of the foot.",
+   "gym": "Toe raises.",
+   "joints": [
+    "ankle",
+    "subtalar"
+   ],
+   "roles": {
+    "ankle_df": 0.5,
+    "evert": 0.5
+   },
+   "move": "ankle_df",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "fibularis_longus",
+   "name": "Fibularis longus",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "lateral leg",
+   "origin": [
+    "Head and upper two thirds of the lateral surface of the fibula"
+   ],
+   "insertion": [
+    "Base of the 1st metatarsal and the medial cuneiform (its tendon crosses the sole)"
+   ],
+   "nerve": "Superficial fibular nerve",
+   "roots": "L5, S1, S2",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Fibular and anterior tibial arteries",
+   "actions": [
+    "Everts the foot",
+    "Plantarflexes the ankle",
+    "Supports the arches of the foot"
+   ],
+   "how": "Its tendon passes behind the lateral malleolus and under the foot like a sling.",
+   "clinical": "Fibular tendon injury follows ankle sprains; weak eversion is part of common fibular nerve palsy.",
+   "daily": "Balancing on uneven ground.",
+   "gym": "Banded eversion, single-leg balance work.",
+   "joints": [
+    "ankle",
+    "subtalar"
+   ],
+   "roles": {
+    "evert": 1,
+    "ankle_pf": 0.5
+   },
+   "move": "evert",
+   "colour": "#b8462a",
+   "notes": [
+    "Root values: texts give L5, S1 or L5, S1, S2."
+   ]
+  },
+  {
+   "id": "fibularis_brevis",
+   "name": "Fibularis brevis",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "lateral leg",
+   "origin": [
+    "Lower two thirds of the lateral surface of the fibula"
+   ],
+   "insertion": [
+    "Tuberosity on the base of the 5th metatarsal"
+   ],
+   "nerve": "Superficial fibular nerve",
+   "roots": "L5, S1, S2",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Fibular artery",
+   "actions": [
+    "Everts the foot",
+    "Plantarflexes the ankle"
+   ],
+   "how": "Lies under fibularis longus; its tendon runs behind the lateral malleolus to the 5th metatarsal.",
+   "clinical": "An inversion injury can pull off the base of the 5th metatarsal where this tendon attaches.",
+   "daily": "Catching the foot when the ankle rolls in.",
+   "gym": "Banded eversion.",
+   "joints": [
+    "ankle",
+    "subtalar"
+   ],
+   "roles": {
+    "evert": 1,
+    "ankle_pf": 0.5
+   },
+   "move": "evert",
+   "colour": "#d8283b",
+   "notes": [
+    "Root values: texts give L5, S1 or L5, S1, S2."
+   ]
+  },
+  {
+   "id": "gastrocnemius",
+   "name": "Gastrocnemius",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "posterior leg (superficial)",
+   "origin": [
+    "Lateral head: lateral surface of the lateral condyle of the femur",
+    "Medial head: popliteal surface above the medial condyle"
+   ],
+   "insertion": [
+    "Back of the calcaneus through the calcaneal (Achilles) tendon"
+   ],
+   "nerve": "Tibial nerve",
+   "roots": "S1, S2",
+   "rootsLit": {
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Sural arteries (from the popliteal artery)",
+   "actions": [
+    "Plantarflexes the ankle",
+    "Flexes the knee"
+   ],
+   "how": "The rounded calf muscle. It crosses the knee too, so it is strongest when the knee is straight.",
+   "clinical": "The ankle jerk tests S1; Achilles tendon rupture gives a positive Thompson test.",
+   "daily": "Pushing off when walking, running, jumping.",
+   "gym": "Standing calf raises.",
+   "joints": [
+    "knee",
+    "ankle"
+   ],
+   "roles": {
+    "ankle_pf": 1,
+    "knee_flex": 0.5
+   },
+   "move": "ankle_pf",
+   "colour": "#b31b56",
+   "notes": []
+  },
+  {
+   "id": "soleus",
+   "name": "Soleus",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "posterior leg (superficial)",
+   "origin": [
+    "Back of the head and upper fibula",
+    "Soleal line and medial border of the tibia",
+    "Tendinous arch between them"
+   ],
+   "insertion": [
+    "Back of the calcaneus through the calcaneal (Achilles) tendon"
+   ],
+   "nerve": "Tibial nerve",
+   "roots": "S1, S2",
+   "rootsLit": {
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Posterior tibial, fibular and sural arteries",
+   "actions": [
+    "Plantarflexes the ankle",
+    "Keeps the body from falling forward when standing"
+   ],
+   "how": "A flat broad muscle under gastrocnemius. It works all day in standing and pumps venous blood back up the leg.",
+   "clinical": "The calf muscle pump: poor pumping with immobility helps clots form in the deep veins.",
+   "daily": "Standing still, walking.",
+   "gym": "Seated calf raises.",
+   "joints": [
+    "ankle"
+   ],
+   "roles": {
+    "ankle_pf": 1
+   },
+   "move": "ankle_pf",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "plantaris",
+   "name": "Plantaris",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "posterior leg (superficial)",
+   "origin": [
+    "Lower lateral supracondylar line of the femur and the oblique popliteal ligament"
+   ],
+   "insertion": [
+    "Back of the calcaneus, beside the calcaneal tendon"
+   ],
+   "nerve": "Tibial nerve",
+   "roots": "S1, S2",
+   "rootsLit": {
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Sural arteries",
+   "actions": [
+    "Weakly helps gastrocnemius plantarflex the ankle and flex the knee"
+   ],
+   "how": "A small belly with a very long thin tendon; it is missing in some people.",
+   "clinical": "Its tendon is used as a graft; its rupture can mimic a calf tear.",
+   "daily": "Pushing off in walking.",
+   "gym": "Calf raises (helper).",
+   "joints": [
+    "knee",
+    "ankle"
+   ],
+   "roles": {
+    "ankle_pf": 0.5
+   },
+   "move": "ankle_pf",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "popliteus",
+   "name": "Popliteus",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "posterior leg (deep)",
+   "origin": [
+    "Lateral surface of the lateral condyle of the femur",
+    "Lateral meniscus"
+   ],
+   "insertion": [
+    "Back of the tibia above the soleal line"
+   ],
+   "nerve": "Tibial nerve",
+   "roots": "L4, L5, S1",
+   "rootsLit": {
+    "L4": 1,
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Inferior genicular arteries",
+   "actions": [
+    "Unlocks the extended knee by laterally rotating the femur on the tibia",
+    "Weakly flexes the knee"
+   ],
+   "how": "A small deep muscle behind the knee. It turns the key that unlocks a fully straightened knee.",
+   "clinical": "Pulls the lateral meniscus back during flexion, which protects it from being trapped.",
+   "daily": "Starting to bend the knee from standing straight.",
+   "gym": "Leg curls (start of the movement).",
+   "joints": [
+    "knee"
+   ],
+   "roles": {
+    "knee_flex": 0.5
+   },
+   "move": "knee_flex",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "flexor_hallucis_longus",
+   "name": "Flexor hallucis longus",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "posterior leg (deep)",
+   "origin": [
+    "Lower two thirds of the back of the fibula",
+    "Interosseous membrane"
+   ],
+   "insertion": [
+    "Base of the distal phalanx of the big toe"
+   ],
+   "nerve": "Tibial nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Fibular artery",
+   "actions": [
+    "Flexes the big toe",
+    "Helps plantarflex the ankle",
+    "Supports the medial arch"
+   ],
+   "how": "Gives the final push-off from the big toe in walking.",
+   "clinical": "Its tendon can be pinched behind the ankle in dancers (posterior ankle impingement).",
+   "daily": "Pushing off from the big toe.",
+   "gym": "Toe curls, calf raises.",
+   "joints": [
+    "ankle",
+    "big_toe_mtp",
+    "big_toe_ip"
+   ],
+   "roles": {
+    "hx_flex": 1,
+    "ankle_pf": 0.5
+   },
+   "move": "hx_flex",
+   "colour": "#e2463f",
+   "notes": [
+    "Root values: texts give S2, S3 or L5, S1, S2."
+   ]
+  },
+  {
+   "id": "flexor_digitorum_longus",
+   "name": "Flexor digitorum longus",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "posterior leg (deep)",
+   "origin": [
+    "Back of the tibia below the soleal line"
+   ],
+   "insertion": [
+    "Bases of the distal phalanges of the 2nd to 5th toes"
+   ],
+   "nerve": "Tibial nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Posterior tibial artery",
+   "actions": [
+    "Flexes the 2nd to 5th toes",
+    "Helps plantarflex the ankle",
+    "Supports the arches"
+   ],
+   "how": "Curls the four small toes so they grip the ground.",
+   "clinical": "Its tendons cross with flexor hallucis longus in the sole (the knot of Henry).",
+   "daily": "Gripping the ground with the toes.",
+   "gym": "Towel curls with the toes.",
+   "joints": [
+    "ankle",
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_flex": 1,
+    "ankle_pf": 0.5
+   },
+   "move": "toe_flex",
+   "colour": "#cc5a1f",
+   "notes": [
+    "Root values: texts give S2, S3 or L5, S1, S2."
+   ]
+  },
+  {
+   "id": "tibialis_posterior",
+   "name": "Tibialis posterior",
+   "limb": "lower_limb",
+   "region": "leg",
+   "group": "posterior leg (deep)",
+   "origin": [
+    "Interosseous membrane and the adjoining backs of the tibia and fibula"
+   ],
+   "insertion": [
+    "Tuberosity of the navicular, with slips to the cuneiforms, cuboid and bases of the 2nd to 4th metatarsals"
+   ],
+   "nerve": "Tibial nerve",
+   "roots": "L4, L5",
+   "rootsLit": {
+    "L4": 1,
+    "L5": 1
+   },
+   "blood": "Posterior tibial artery",
+   "actions": [
+    "Inverts the foot",
+    "Plantarflexes the ankle",
+    "Main support of the medial arch"
+   ],
+   "how": "The deepest calf muscle. Its tendon runs behind the medial malleolus to hold up the arch.",
+   "clinical": "Tibialis posterior tendon dysfunction is the commonest cause of acquired flat foot in adults.",
+   "daily": "Holding the arch when standing and walking.",
+   "gym": "Single-leg heel raises, banded inversion.",
+   "joints": [
+    "ankle",
+    "subtalar"
+   ],
+   "roles": {
+    "invert": 1,
+    "ankle_pf": 0.5
+   },
+   "move": "invert",
+   "colour": "#a8213f",
+   "notes": [
+    "Root values: texts give L4, L5 or L5, S1."
+   ]
+  },
+  {
+   "id": "extensor_digitorum_brevis",
+   "name": "Extensor digitorum brevis",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "dorsum of foot",
+   "origin": [
+    "Upper surface of the calcaneus and the inferior extensor retinaculum"
+   ],
+   "insertion": [
+    "Tendons of extensor digitorum longus to the 2nd to 4th toes"
+   ],
+   "nerve": "Deep fibular nerve",
+   "roots": "L5, S1",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Dorsalis pedis artery (lateral tarsal branch)",
+   "actions": [
+    "Extends the 2nd to 4th toes"
+   ],
+   "how": "A small soft bulge on the outer top of the foot, in front of the ankle.",
+   "clinical": "Its bulk is checked when testing the deep fibular nerve (L5, S1); it can be mistaken for swelling.",
+   "daily": "Lifting the toes.",
+   "gym": "Toe raises.",
+   "joints": [
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_ext": 0.5
+   },
+   "move": "toe_ext",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "extensor_hallucis_brevis",
+   "name": "Extensor hallucis brevis",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "dorsum of foot",
+   "origin": [
+    "Upper surface of the calcaneus (with extensor digitorum brevis)"
+   ],
+   "insertion": [
+    "Base of the proximal phalanx of the big toe"
+   ],
+   "nerve": "Deep fibular nerve",
+   "roots": "L5, S1",
+   "rootsLit": {
+    "L5": 1,
+    "S1": 1
+   },
+   "blood": "Dorsalis pedis artery",
+   "actions": [
+    "Extends the big toe at the metatarsophalangeal joint"
+   ],
+   "how": "The medial slip of extensor digitorum brevis, going to the big toe.",
+   "clinical": "The dorsalis pedis pulse is felt next to its tendon.",
+   "daily": "Lifting the big toe.",
+   "gym": "Toe raises.",
+   "joints": [
+    "big_toe_mtp"
+   ],
+   "roles": {
+    "hx_ext": 0.5
+   },
+   "move": "hx_ext",
+   "colour": "#b8462a",
+   "notes": []
+  },
+  {
+   "id": "abductor_hallucis",
+   "name": "Abductor hallucis",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (1st layer)",
+   "origin": [
+    "Medial process of the calcaneal tuberosity",
+    "Flexor retinaculum and plantar aponeurosis"
+   ],
+   "insertion": [
+    "Medial side of the base of the proximal phalanx of the big toe"
+   ],
+   "nerve": "Medial plantar nerve",
+   "roots": "S1, S2",
+   "rootsLit": {
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Medial plantar artery",
+   "actions": [
+    "Abducts the big toe",
+    "Helps flex the big toe",
+    "Supports the medial arch"
+   ],
+   "how": "Forms the soft medial border of the sole.",
+   "clinical": "The tibial nerve and its plantar branches pass deep to it (tarsal tunnel).",
+   "daily": "Balancing on the inside of the foot.",
+   "gym": "Short foot exercise.",
+   "joints": [
+    "big_toe_mtp"
+   ],
+   "roles": {
+    "hx_flex": 0.5
+   },
+   "move": "hx_flex",
+   "colour": "#d8283b",
+   "notes": [
+    "Root values: texts give S1, S2 or S2, S3 (medial plantar nerve)."
+   ]
+  },
+  {
+   "id": "flexor_digitorum_brevis",
+   "name": "Flexor digitorum brevis",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (1st layer)",
+   "origin": [
+    "Medial process of the calcaneal tuberosity and the plantar aponeurosis"
+   ],
+   "insertion": [
+    "Middle phalanges of the 2nd to 5th toes"
+   ],
+   "nerve": "Medial plantar nerve",
+   "roots": "S1, S2",
+   "rootsLit": {
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Medial and lateral plantar arteries",
+   "actions": [
+    "Flexes the 2nd to 5th toes at the middle joints",
+    "Supports the arches"
+   ],
+   "how": "Lies in the middle of the sole just under the plantar aponeurosis.",
+   "clinical": "Its tendons split to let the flexor digitorum longus tendons pass, like the hand.",
+   "daily": "Gripping the ground with the toes.",
+   "gym": "Towel curls.",
+   "joints": [
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_flex": 1
+   },
+   "move": "toe_flex",
+   "colour": "#b31b56",
+   "notes": [
+    "Root values: texts give S1, S2 or S2, S3 (medial plantar nerve)."
+   ]
+  },
+  {
+   "id": "abductor_digiti_minimi_foot",
+   "name": "Abductor digiti minimi (foot)",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (1st layer)",
+   "origin": [
+    "Medial and lateral processes of the calcaneal tuberosity and the plantar aponeurosis"
+   ],
+   "insertion": [
+    "Lateral side of the base of the proximal phalanx of the little toe"
+   ],
+   "nerve": "Lateral plantar nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Lateral plantar artery",
+   "actions": [
+    "Abducts and flexes the little toe",
+    "Supports the lateral arch"
+   ],
+   "how": "Forms the soft lateral border of the sole.",
+   "clinical": "Entrapment of the nerve to it (Baxter nerve) is a cause of heel pain.",
+   "daily": "Balancing on the outer edge of the foot.",
+   "gym": "Toe spreading drills.",
+   "joints": [
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_flex": 0.5
+   },
+   "move": "toe_flex",
+   "colour": "#e0702a",
+   "notes": []
+  },
+  {
+   "id": "quadratus_plantae",
+   "name": "Quadratus plantae",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (2nd layer)",
+   "origin": [
+    "Medial and lateral sides of the plantar surface of the calcaneus"
+   ],
+   "insertion": [
+    "Lateral border of the flexor digitorum longus tendon"
+   ],
+   "nerve": "Lateral plantar nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Medial and lateral plantar arteries",
+   "actions": [
+    "Straightens the pull of flexor digitorum longus so the toes flex in line"
+   ],
+   "how": "Pulls on the long flexor tendon from the side, correcting its oblique pull.",
+   "clinical": "Also called flexor accessorius.",
+   "daily": "Curling the toes evenly.",
+   "gym": "Toe curls.",
+   "joints": [],
+   "roles": {
+    "toe_flex": 0.5
+   },
+   "move": "toe_flex",
+   "colour": "#c23a2c",
+   "notes": []
+  },
+  {
+   "id": "lumbricals_foot",
+   "name": "Lumbricals (foot)",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (2nd layer)",
+   "origin": [
+    "Tendons of flexor digitorum longus (1st from one tendon, 2nd to 4th from two neighbouring tendons)"
+   ],
+   "insertion": [
+    "Medial sides of the extensor expansions of the 2nd to 5th toes"
+   ],
+   "nerve": "1st: medial plantar nerve; 2nd to 4th: lateral plantar nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Plantar metatarsal arteries",
+   "actions": [
+    "Flex the metatarsophalangeal joints",
+    "Extend the interphalangeal joints"
+   ],
+   "how": "Four small worm-like muscles, like those of the hand, that keep the toes straight while the knuckles bend.",
+   "clinical": "Weak intrinsic muscles lead to claw toes.",
+   "daily": "Keeping the toes flat while pushing off.",
+   "gym": "Short foot exercise.",
+   "joints": [
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_flex": 0.5
+   },
+   "move": "toe_flex",
+   "colour": "#9e2a6b",
+   "notes": []
+  },
+  {
+   "id": "flexor_hallucis_brevis",
+   "name": "Flexor hallucis brevis",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (3rd layer)",
+   "origin": [
+    "Plantar surfaces of the cuboid and lateral cuneiform"
+   ],
+   "insertion": [
+    "Both sides of the base of the proximal phalanx of the big toe, through two sesamoid bones"
+   ],
+   "nerve": "Medial plantar nerve",
+   "roots": "S1, S2",
+   "rootsLit": {
+    "S1": 1,
+    "S2": 1
+   },
+   "blood": "Medial plantar artery",
+   "actions": [
+    "Flexes the big toe at the metatarsophalangeal joint"
+   ],
+   "how": "Has two heads, each with a sesamoid bone in its tendon under the head of the 1st metatarsal.",
+   "clinical": "Sesamoiditis and sesamoid fractures cause pain under the big toe joint.",
+   "daily": "Pushing off from the big toe.",
+   "gym": "Toe curls, calf raises.",
+   "joints": [
+    "big_toe_mtp"
+   ],
+   "roles": {
+    "hx_flex": 1
+   },
+   "move": "hx_flex",
+   "colour": "#e2463f",
+   "notes": [
+    "Root values: texts give S1, S2 or S2, S3 (medial plantar nerve)."
+   ]
+  },
+  {
+   "id": "adductor_hallucis",
+   "name": "Adductor hallucis",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (3rd layer)",
+   "origin": [
+    "Oblique head: bases of the 2nd to 4th metatarsals",
+    "Transverse head: plantar ligaments of the 3rd to 5th metatarsophalangeal joints"
+   ],
+   "insertion": [
+    "Lateral side of the base of the proximal phalanx of the big toe"
+   ],
+   "nerve": "Deep branch of the lateral plantar nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Lateral plantar artery",
+   "actions": [
+    "Adducts the big toe",
+    "Helps hold the transverse arch"
+   ],
+   "how": "Two heads, oblique and transverse, that pull the big toe towards the 2nd toe.",
+   "clinical": "Its pull adds to the deformity in hallux valgus (bunion).",
+   "daily": "Keeping the forefoot together.",
+   "gym": "Short foot exercise.",
+   "joints": [
+    "big_toe_mtp"
+   ],
+   "roles": {
+    "hx_flex": 0.5
+   },
+   "move": "hx_flex",
+   "colour": "#cc5a1f",
+   "notes": []
+  },
+  {
+   "id": "flexor_digiti_minimi_brevis_foot",
+   "name": "Flexor digiti minimi brevis (foot)",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (3rd layer)",
+   "origin": [
+    "Base of the 5th metatarsal"
+   ],
+   "insertion": [
+    "Lateral side of the base of the proximal phalanx of the little toe"
+   ],
+   "nerve": "Superficial branch of the lateral plantar nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Lateral plantar artery",
+   "actions": [
+    "Flexes the little toe at the metatarsophalangeal joint"
+   ],
+   "how": "A small muscle under the 5th metatarsal.",
+   "clinical": "Part of the lateral group supplied by the lateral plantar nerve.",
+   "daily": "Gripping with the little toe.",
+   "gym": "Toe curls.",
+   "joints": [
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_flex": 0.5
+   },
+   "move": "toe_flex",
+   "colour": "#a8213f",
+   "notes": []
+  },
+  {
+   "id": "plantar_interossei",
+   "name": "Plantar interossei",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (4th layer)",
+   "origin": [
+    "Medial sides of the 3rd to 5th metatarsals"
+   ],
+   "insertion": [
+    "Medial sides of the bases of the proximal phalanges of the 3rd to 5th toes"
+   ],
+   "nerve": "Lateral plantar nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Plantar metatarsal arteries",
+   "actions": [
+    "Adduct the 3rd to 5th toes towards the 2nd toe",
+    "Flex the metatarsophalangeal joints"
+   ],
+   "how": "Three small muscles between the metatarsals that bring the toes together (PAD: plantar adduct).",
+   "clinical": "In the foot the axis of toe movement is the 2nd toe, not the 3rd finger as in the hand.",
+   "daily": "Keeping the toes together.",
+   "gym": "Toe squeezes.",
+   "joints": [
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_flex": 0.5
+   },
+   "move": "toe_flex",
+   "colour": "#d34a6a",
+   "notes": []
+  },
+  {
+   "id": "dorsal_interossei_foot",
+   "name": "Dorsal interossei (foot)",
+   "limb": "lower_limb",
+   "region": "foot",
+   "group": "sole (4th layer)",
+   "origin": [
+    "Facing sides of the 1st to 5th metatarsals (each with two heads)"
+   ],
+   "insertion": [
+    "Bases of the proximal phalanges: both sides of the 2nd toe, lateral sides of the 3rd and 4th toes"
+   ],
+   "nerve": "Lateral plantar nerve",
+   "roots": "S2, S3",
+   "rootsLit": {
+    "S2": 1,
+    "S3": 1
+   },
+   "blood": "Dorsal metatarsal arteries",
+   "actions": [
+    "Abduct the 2nd to 4th toes away from the line of the 2nd toe",
+    "Flex the metatarsophalangeal joints"
+   ],
+   "how": "Four bipennate muscles between the metatarsals that spread the toes (DAB: dorsal abduct).",
+   "clinical": "The 1st dorsal interosseous space is where the dorsalis pedis artery dives into the sole.",
+   "daily": "Spreading the toes.",
+   "gym": "Toe spreading drills.",
+   "joints": [
+    "toe_mtp"
+   ],
+   "roles": {
+    "toe_flex": 0.5
+   },
+   "move": "toe_flex",
+   "colour": "#b8462a",
+   "notes": []
+  }
+ ]
+}

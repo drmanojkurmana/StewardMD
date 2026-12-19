@@ -129,6 +129,14 @@
 
   function cleared() { return st.rec.status === "approved" || st.rec.status === "waiver"; }
 
+  var JUNK_IEC_RE = /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i;
+  function checkJunkIecRef(val) {
+    var s = String(val || "").trim();
+    if (!s) return false;
+    return /(.)\1{4,}/.test(s) || /^(.)\1{2,}$/i.test(s) || JUNK_IEC_RE.test(s) || /\/0{3,}$/.test(s) || s.length < 4;
+  }
+  SMD.isJunkIecRef = checkJunkIecRef;
+
   function draw() {
     if (!st || !st.container) return;
     var h = [], i, item, checked, ready = 0;
@@ -147,7 +155,7 @@
     h.push('<div class="rmd-card">');
     h.push('<h3>Ethics committee</h3>');
     var refVal = String(st.rec.reference || "").trim();
-    var isJunkRef = !!refVal && (/(.)\1{4,}/.test(refVal) || /^(test|demo|sample|placeholder|none|nil|na|n\/a|xxx+|12345|abcde)$/i.test(refVal) || refVal.length < 4);
+    var isJunkRef = checkJunkIecRef(refVal);
     if (st.rec.status === "none" && refVal) {
       h.push('<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1">Status is "Not submitted" while an approval reference is filled. Clear the reference or select Approved / Waiver granted.</div>');
     }
@@ -177,8 +185,8 @@
     h.push('<div class="rmd-field"><label for="rmdIecDate">Date on the letter</label>');
     h.push('<input type="date" id="rmdIecDate" data-rmd-iec-field="date" value="' + esc(st.rec.date) + '"></div>');
     h.push('</div>');
-    if (cleared()) {
-      h.push('<p class="rmd-muted" role="status">Keep the letter. Journals will ask for this reference number at submission.</p>');
+    if (cleared() && !isJunkRef) {
+      h.push('<p class="rmd-muted" id="rmdIecKeepNote" role="status">Keep the letter. Journals will ask for this reference number at submission.</p>');
     }
     h.push('</div>');
 
@@ -228,13 +236,19 @@
         var field = this.getAttribute("data-rmd-iec-field");
         st.rec[field] = this.value;
         st.saved = false;
-        if (field === "status") {
+        if (field === "status" || field === "reference") {
           save();
           draw();
         } else {
           save();
         }
       };
+      if (els[i].getAttribute("data-rmd-iec-field") === "reference") {
+        els[i].oninput = function () {
+          st.rec.reference = this.value;
+          st.saved = false;
+        };
+      }
     }
     els = c.querySelectorAll("[data-rmd-iec-packet]");
     for (i = 0; i < els.length; i++) {

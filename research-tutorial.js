@@ -2067,7 +2067,7 @@
     var wrap = rootEl.querySelector("#rmdTutWrap");
     if (!wrap) return;
 
-    if (!proj || !proj.tutorial || screenName === "projects" || screenName === "start") {
+    if (!proj || !proj.tutorial || screenName === "projects" || screenName === "start" || screenName === "gap") {
       coachMsg = "";
       coachScreen = "";
       howOpen = false;

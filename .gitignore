@@ -226,3 +226,7 @@ test/fixtures/research/parity-statfile.json
 # Mascot pack copied in by test/run-prep-mascot-pack-ui.mjs while it runs (served same-origin), removed after
 .mascot-test/
 test-artifacts/
+
+# AnatoMotion 3D geometry packs: server only (R2 via /api/prep/bank/app/anatomotion/), never in git.
+# tools/fetch-anatomotion-pack.mjs puts them here for tests.
+anatomotion/*.bin.gz

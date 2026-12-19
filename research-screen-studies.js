@@ -668,7 +668,7 @@
     h.push('      </div>');
     h.push('    </div>');
 
-    h.push('    <details class="rmd-banner-details"><summary>Details for support</summary><span class="rmd-banner-code">Code: stale_version (HTTP 409)</span></details>');
+    h.push('    <details class="rmd-banner-details"><summary>Details for support</summary><span class="rmd-banner-code">Code: stale_version</span></details>');
 
     h.push('  </div>');
     h.push('</div>');

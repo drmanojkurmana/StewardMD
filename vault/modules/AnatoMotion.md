@@ -1,0 +1,55 @@
+# AnatoMotion
+
+Muscles in real 3D motion. Tap a muscle: it contracts, its bones move, the origin glows red and the insertion
+blue, effort bars show who does the work, nerve roots light on a C3 to T1 strip, and a flat Card and a
+6-question Test me sit under the 3D stage. Upper limb first (50 muscles, 49 in 3D); then lower limb, back
+and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
+
+- **Entry points:** Home tile `anatomotion` (Learn tab; `home.js` act + `HOME_TOOLS`) · RadioAnatome catalog card
+  "AnatoMotion" (`atlas.js` `anatoMotionCard`, class `.atlas-am-card`, never `.atlas-3d-card`: other tests treat that class as the 3D Anatomy card and expect it gone when 3D Anatomy is off) · `ANATOMOTION.open({from, muscle})`, `ANATOMOTION.openMuscle(id)`
+- **Files:** `anatomotion-loader.js` (only thing loaded at boot; stub `window.ANATOMOTION`), `anatomotion.mjs`
+  (whole module: data load, three.js scene, rig, UI), `anatomotion.css`, `anatomotion/upper-limb.json` (manifest),
+  `anatomotion/upper-limb.<sha8>.bin.gz` (geometry pack, about 6 MB), `anatomotion/muscles.json` (facts),
+  `vendor/three/` (three.js r170 + the addons it uses, MIT)
+- **Pipeline (dev only):** `atlas-pipeline/anatomotion_build.py --write` (BodyParts3D meshes from `$SOMA`, Z-Anatomy
+  latissimus from `$DAG`; rig joints measured from the bones, 4-influence skin weights, attachment glow bands) and
+  `atlas-pipeline/anatomotion_facts.py` (facts from `/mnt/project-files/kinetiq/upper-limb.json`)
+- **Flag:** `smd_anatomotion` (default ON; localStorage `0` or `?anatomotion=0` hides the tile, the card and the module)
+- **Tests:** `test/anatomotion.test.mjs` (pack checksum and slices, facts, rig directions, prime movers shorten,
+  Test me, wiring) · `test/run-anatomotion-ui.mjs` in `.github/workflows/anatomotion-ui.yml` (headless Chrome with
+  SwiftShader WebGL, phone + iPad, light + dark, before/after shots as an artifact)
+- **Status:** facts are a draft ("To be verified · draft" on the module home) until the owner checks the sample.
+
+## Gotchas
+- **The 3D pack is server only (owner 2026-12-18, 2B: "loads from server only on app so no one can steal it").** Not in
+  git (`.gitignore` `anatomotion/*.bin.gz`), not in the OTA bundle (`build-www.sh` copies a local pack only when
+  `SMD_REMOTE_MEDIA` is not 1). It lives on R2 at `prep-bank/app/anatomotion/` and the app reads it signed in through
+  `/api/prep/bank/app/anatomotion/<pack>` with prep-bank-client.js headers (loaded on demand), then keeps it in the Cache
+  API `smd-anatomotion-v1`. Upload a new pack: put it on a branch, run Actions > "App media upload" on that branch with
+  `only = anatomotion`, then `git rm --cached` it before merging (squash). Tests and CI get it with
+  `node tools/fetch-anatomotion-pack.mjs` (tool token, sha256 checked against the manifest).
+- **Pack file names carry the sha.** A rebuild writes a new `upper-limb.<sha8>.bin.gz`; delete the old one only if no
+  shipped build named it.
+- **Skin buffer stride is 8 bytes per vertex** (4 segment ids, 4 weights). A chain shorter than 4 segments must be
+  padded, or every vertex after the first reads the wrong bytes (bug found 2026-12-18 in 15 girdle and hand muscles;
+  the test now checks every muscle).
+- **Frame:** metres, +x = patient LEFT (the right arm is at negative x), +y up, +z anterior.
+- **No 3D nerves.** BodyParts3D has no arm nerve meshes; nerves show as the named nerve plus the root strip.
+- **Palmaris brevis** has no mesh in either source: card only, no tap questions.
+- **Shortening is checked origin-to-insertion in a straight line**, so wrap-around muscles (serratus round the chest)
+  and group muscles (interossei) can read as not shortening; the test allows a few.
+- **Never invent labels:** bone labels come from the mesh names in the manifest; muscle names and facts only from the dataset.
+
+## Lower limb (2026-12-19, stage 2)
+- Owner answer 5ABC: whole body in stages. Lower limb = 50 muscles (buttock, front of hip, thigh, leg, foot), its own
+  pack `anatomotion/lower-limb.<sha8>.bin.gz` (~4 MB, server only like the arm) and manifest `lower-limb.json`.
+- Pipeline: `anatomotion_build.py` is shared; limb specifics live in `anatomotion_limb_upper.py` / `anatomotion_limb_lower.py`
+  (run with `LIMB=lower`). The upper limb rebuilds byte for byte the same pack (6ffe868a). Facts: the lower dataset is
+  `anatomotion_lower_data.py` -> /mnt/project-files/kinetiq/lower-limb.json; `anatomotion_facts.py` merges both into
+  `muscles.json` (version 2: `limbs`, each muscle has `limb`, regions carry `limb`, roots strip per limb: C3-T1 / L1-S3).
+- Rig: pelvis, femur, leg (tibia, fibula, patella), foot, big toe (2), toes 2 to 5 (one segment). Joints hip (flex, abd,
+  lrot), knee (flex, lrot), ankle (df), subtalar (inv), mtp1, ip1, mtp. 16 leg movements in `MOVES` (anatomotion.mjs).
+- Via points: quadriceps over the trochlea (femur), FHL and FDL under the metatarsal heads; gastrocnemius mesh includes
+  the calcaneal tendon (FJ1405). Without them a straight O-I line lengthens when it should shorten.
+- App: one engine; opening a muscle of the other limb tears the scene down (`teardown`) and builds that limb's pack.
+  `PACKS[limb]`, `useLimb()`, `limbOf(id)`. Home shows two hero cards; last muscle remembered per limb.

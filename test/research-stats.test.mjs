@@ -87,14 +87,22 @@ test("source is ES5 and has no em or en dash", function () {
 
 test("parseCsv handles quotes, delimiters, BOM, and blank rows", function () {
   const quoted = STATS.parseCsv("\uFEFFa,b\r\n\"hello, \"\"x\"\"\",2\r\n\r\n");
-  assert.deepEqual(quoted, { columns: ["a", "b"], rows: [["hello, \"x\"", "2"]] });
-  assert.deepEqual(STATS.parseCsv("a;b\n1;2\n"), { columns: ["a", "b"], rows: [["1", "2"]] });
-  assert.deepEqual(STATS.parseCsv("a\tb\n1\t2\n"), { columns: ["a", "b"], rows: [["1", "2"]] });
-  assert.deepEqual(STATS.parseCsv("a,b;c\n1,2\n"), { columns: ["a", "b;c"], rows: [["1", "2"]] });
+  assert.deepEqual({ columns: quoted.columns, rows: quoted.rows }, { columns: ["a", "b"], rows: [["hello, \"x\"", "2"]] });
+  assert.deepEqual(quoted.parseMeta, { delimiter: ",", skippedBannerRows: 0, skippedBlankRows: 0 });
+  const semi = STATS.parseCsv("a;b\n1;2\n");
+  assert.deepEqual({ columns: semi.columns, rows: semi.rows }, { columns: ["a", "b"], rows: [["1", "2"]] });
+  assert.equal(semi.parseMeta.delimiter, ";");
+  const tsv = STATS.parseCsv("a\tb\n1\t2\n");
+  assert.deepEqual({ columns: tsv.columns, rows: tsv.rows }, { columns: ["a", "b"], rows: [["1", "2"]] });
+  assert.equal(tsv.parseMeta.delimiter, "\t");
+  const mixed = STATS.parseCsv("a,b;c\n1,2\n");
+  assert.deepEqual({ columns: mixed.columns, rows: mixed.rows }, { columns: ["a", "b;c"], rows: [["1", "2"]] });
+  assert.equal(mixed.parseMeta.delimiter, ",");
   const nl = STATS.parseCsv("name,note\nAnn,\"line1\nline2\"\n");
   assert.deepEqual(nl.rows, [["Ann", "line1\nline2"]]);
   const mid = STATS.parseCsv("a,b\n1,2\n,\n3,4\n\n");
-  assert.deepEqual(mid.rows, [["1", "2"], ["", ""], ["3", "4"]]);
+  assert.deepEqual(mid.rows, [["1", "2"], ["3", "4"]]);
+  assert.equal(mid.parseMeta.skippedBlankRows, 1);
   assert.deepEqual(STATS.parseCsv("a,b,c\n1,2\n").rows, [["1", "2", ""]]);
   throwsResearch(function () { STATS.parseCsv("a,b\n1,2,3\n"); });
   throwsResearch(function () { STATS.parseCsv("\"a,b\n"); });

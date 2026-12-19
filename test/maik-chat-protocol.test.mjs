@@ -513,3 +513,7 @@ test("locked set 6: dissection, missed pills, tetanus, infected ascites, postura
   assert.match(lines("ascites-and-sbp", "cirrhosis with tense ascites, which drug to start"), /Spironolactone/);
   assert.match(lines("hypoglycaemia", "75f on gliclazide, sugar 44, awake, what to give, can she go home"), /admit and monitor glucose/);
 });
+test("a non ST elevation MI is never given the STEMI protocol (2026-12-19)", () => {
+  for (const q of ["non st elevation mi what next", "non-ST elevation MI, can we thrombolyse", "treatment of non ST elevation myocardial infarction", "nstemi can we thrombolyse"]) assert.notEqual(chat(q)[0], "stemi", q);
+  assert.equal(chat("st elevation mi what next")[0], "stemi");
+});

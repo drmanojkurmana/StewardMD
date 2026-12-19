@@ -486,6 +486,7 @@ export async function search(query, filters = {}, dateTo = null, opts = {}) {
       const id = shortId(raw && raw.id);
       if (!id) continue;
       ids.push(id);
+      if (raws.length <= 10) await cacheWrite(o.cache, cacheKey("openalex_id", id), raw, TTL_SECONDS);
     }
     const totalCount = parseInt((body && body.meta && body.meta.count), 10) || ids.length;
     const executedAt = new Date(o.now()).toISOString();
