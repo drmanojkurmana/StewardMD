@@ -5,6 +5,18 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-19 · One sign-in for every module (SMD_SSO)
+- **Decision.** The live Firebase session is the only meaning of "signed in". `smd-sso.js` waits for Firebase to restore
+  it after launch, hands every module its token (`SMD_SSO.token()`), and brings back the ONE sign-in sheet when it is
+  really gone. Modules open through one door (`SMD_SSO.open(id)`): signed in, then entitled. Server side, one rule
+  (`functions/_module_access.js`) serves `/api/access` and guards each module's bank files.
+- **Why.** Owner: AnatoMotion, CliniX and others asked for sign-in after he had signed in. The gate read the saved account
+  record while ~100 files read Firebase on their own, before it had restored or after it was lost.
+- **Trade-off.** A phone whose Firebase session is really gone now shows the sign-in sheet once instead of looking signed
+  in with every module broken. Subscriptions stay off (`MODULE_SUBSCRIPTIONS_LIVE`) until payments and public rollout.
+  Older direct token reads remain (baseline list in the test); new code may not add any.
+- **Status.** PR open; not tried on a phone yet. See [[One Sign-In]].
+
 ## 2026-12-17 · Redrawn pictures: exact copies, small first look, 1,235 new photos
 - **Decision.** Every redrawn picture has two files on R2: the exact copy `figs-redraw/<book>-x/<name>.webp|jpg` (drawings
   as lossless WebP, photos as their own JPG data; only the 48 px maker's logo corner is changed) and the old 1600 px

@@ -474,7 +474,30 @@
         });
       }
     } catch (e) {
-      return null;
+      var msg = String((e && e.message) || "").replace(/^research:\s*/i, "");
+      var hint = "";
+      var dropNum = Number(inp.dropout);
+      if (/dropout/i.test(msg)) {
+        hint = (isFinite(dropNum) && dropNum > 1 && dropNum <= 100)
+          ? "Enter loss to follow-up as a decimal between 0 and 0.99 (for example, " + (dropNum / 100).toFixed(2) + " for " + dropNum + "%, not " + dropNum + ")."
+          : "Enter loss to follow-up as a decimal from 0 to 0.99 (for example, 0.10 for 10%).";
+      } else if (/\b(p|p1|p2|p0|prevalence|sensitivity|specificity|power|alpha)\b/i.test(msg)) {
+        var mField = msg.match(/\b(p1|p2|p0|prevalence|sensitivity|specificity|power|alpha|p)\b/i);
+        var fKey = mField ? mField[1] : "";
+        var fVal = fKey ? Number(inp[fKey]) : NaN;
+        if (isFinite(fVal) && fVal > 1 && fVal <= 100) {
+          hint = "Enter " + fKey + " as a decimal between 0.01 and 0.99 (for example, " + (fVal / 100).toFixed(2) + " for " + fVal + "%, not " + fVal + ").";
+        } else {
+          hint = "Check your inputs: " + msg + ". Enter proportions and percentages as decimals between 0 and 1 (for example, 0.30 for 30%).";
+        }
+      } else if (/proportions must not be equal/i.test(msg)) {
+        hint = "Group 1 (p1) and Group 2 (p2) must be different so there is a difference to detect.";
+      } else if (msg) {
+        hint = "Check your numbers: " + msg + ".";
+      } else {
+        hint = "Check the sample size numbers you entered.";
+      }
+      return { ok: false, warnings: [hint] };
     }
     return null;
   }

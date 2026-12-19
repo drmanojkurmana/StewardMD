@@ -249,7 +249,7 @@
       h.push('<h3 class="rmd-card-heading">Flow Diagram</h3>');
       h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-prisma-fit-btn" data-rmd="prisma-fit" aria-pressed="' + (st.fitMode ? "true" : "false") + '">' + (st.fitMode ? "Full size" : "Fit screen") + '</button>');
       h.push('</div>');
-      h.push('<p class="rmd-prisma-hint" data-rmd="prisma-hint">' + (st.fitMode ? "Fitted to screen width. Tap Full size to read larger text." : "Full size — swipe diagram sideways (← / →) to see excluded branches, or tap Fit screen.") + '</p>');
+      h.push('<p class="rmd-prisma-hint" data-rmd="prisma-hint">' + (st.fitMode ? "Fitted to screen width. Tap Full size to read larger text." : "Full size: swipe diagram sideways (← / →) to see excluded branches, or tap Fit screen.") + '</p>');
       h.push('<div class="rmd-prisma-scroll-wrap ' + (st.fitMode ? "is-fit" : "is-scrollable") + '">');
       h.push('<div class="rmd-svg-scroll-container" tabindex="0" aria-label="PRISMA 2020 flow diagram scroll area">' + buildDiagramSvg(pr) + '</div>');
       h.push('</div>');

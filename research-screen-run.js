@@ -754,7 +754,7 @@
     h.push('          <p class="rmd-plain-why" id="rmdPlainModelWhy">' + esc(modelWhyText) + '</p>');
     h.push('        </div>');
 
-    h.push('        <form id="rmdRunConfigForm" class="rmd-form">');
+    h.push('        <form id="rmdRunConfigForm" class="rmd-form" novalidate>');
 
     h.push('          <div class="rmd-field">');
     h.push('            <label for="rmd_run_measure">Effect Measure</label>');

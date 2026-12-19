@@ -128,11 +128,11 @@
     h.push('    <span class="rmd-badge rmd-badge-pill" data-rmd="gap-token-cost">0 MaiK tokens</span>');
     h.push('  </div>');
 
-    h.push('  <form id="rmdGapForm" class="rmd-card" style="display:flex;flex-direction:column;gap:12px;">');
+    h.push('  <form id="rmdGapForm" class="rmd-card" style="display:flex;flex-direction:column;gap:12px;" novalidate>');
     h.push('    <div class="rmd-field">');
     h.push('      <label for="rmd_gap_area">Clinical area or topic</label>');
     h.push('      <input type="text" id="rmd_gap_area" placeholder="e.g. SGLT2 inhibitors in heart failure" maxlength="180" value="' + esc(st.area) + '">');
-    h.push('      <span class="rmd-field-hint">Type a topic OR open the optional PICO fields below. Free server check — 0 MaiK tokens.</span>');
+    h.push('      <span class="rmd-field-hint">Type a topic OR open the optional PICO fields below. Free server check, 0 MaiK tokens.</span>');
     h.push('    </div>');
 
     h.push('    <details style="border-top:1px solid var(--rmd-line);padding-top:10px;"' + ((st.population || st.intervention || st.comparator || st.outcome) ? ' open' : '') + '>');
@@ -152,7 +152,10 @@
     h.push('  </form>');
 
     if (st.error) {
-      h.push(SMD.friendlyError ? ('<div class="rmd-banner rmd-banner-error" role="alert"><strong>' + esc(SMD.friendlyError(st.error).message) + '</strong><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="gap-recheck">Retry</button></div>') : ('<div class="rmd-banner rmd-banner-error" role="alert">Check your connection and try again.</div>'));
+      var errMsg = SMD.friendlyError ? SMD.friendlyError(st.error).message : (st.error.message || "Check your connection and try again.");
+      var isVal = !!st.error.isValidation;
+      var retryBtn = isVal ? "" : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="gap-recheck">Retry</button>';
+      h.push('<div class="rmd-banner ' + (isVal ? 'rmd-banner-warn' : 'rmd-banner-error') + '" role="alert"' + (isVal ? ' data-rmd-gap-err="validation"' : '') + '><strong>' + esc(errMsg) + '</strong>' + retryBtn + '</div>');
     }
     if (st.result && st.result.ok) {
       h.push(renderVerdictCard(st.result));
@@ -175,8 +178,10 @@
   function runCheck(container, refresh) {
     readInputs(container);
     if (!st.area && !st.population && !st.intervention && !st.comparator && !st.outcome) {
-      st.error = { message: "Enter a clinical topic or at least one PICO field." };
+      st.error = { message: "Enter a clinical topic or at least one PICO field.", isValidation: true };
       render(container);
+      var areaInput = container.querySelector("#rmd_gap_area");
+      if (areaInput && areaInput.focus) try { areaInput.focus(); } catch (fe) {}
       return;
     }
     st.busy = true;
