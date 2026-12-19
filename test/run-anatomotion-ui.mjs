@@ -169,7 +169,7 @@ async function openModule() {
   await ev(`(window.ANATOMOTION.isOpen() && window.ANATOMOTION.close(), 1)`);
   await sleep(200);
   await ev(`(window.ANATOMOTION.open({ from: 'home' }), 1)`);
-  const up = await until(`document.querySelectorAll('.am-root.on .am-home .am-row').length >= 50`, 30000);
+  const up = await until(`document.querySelectorAll('.am-root.on .am-home .am-row').length >= 100`, 30000);
   await ev(`(document.fonts && document.fonts.ready ? document.fonts.ready.then(() => 1) : 1)`);
   await sleep(500);
   return up;
@@ -228,7 +228,8 @@ try {
       if (BEFORE) continue;
 
       /* Module home */
-      ok(await openModule(), `${tag}: AnatoMotion opens with all 50 muscles listed`);
+      ok(await openModule(), `${tag}: AnatoMotion opens with all 100 muscles listed (arm and leg)`);
+      ok(await ev(`document.querySelectorAll('.am-root.on .am-hero').length === 2 && /Open the 3D leg/.test(document.querySelector('.am-root.on .am-home').innerText)`), `${tag}: an upper limb and a lower limb card`);
       const bgHome = await ev(`getComputedStyle(document.querySelector('.am-root.on')).backgroundColor`);
       ok(dark ? bgHome === 'rgb(7, 9, 13)' : bgHome === 'rgb(245, 245, 247)', `${tag}: module home follows the app's ${dark ? 'dark' : 'light'} mode (${bgHome})`);
       let bad = await ev(CONTRAST('.am-root.on .am-home'));
@@ -313,6 +314,36 @@ try {
         ok(await ev(`/CC BY 4\\.0/.test(document.querySelector('.am-infop').innerText)`), `${tag}: the i button shows the model credit and licence`);
         await shot(`${tag}-info`);
         await ev(`(window.ANATOMOTION.back(), 1)`); await sleep(200);
+      }
+
+      /* Lower limb: a leg muscle builds the leg's own 3D pack in the same view, and an arm muscle brings the arm back */
+      await pickMuscle('gluteus_medius', 400);
+      const legBuilt = await until(`${T}.engine && ${T}.engine.built && ${T}.engine.limb === 'lower_limb' && document.getElementById('amLoading').hidden`, 90000);
+      ok(legBuilt, `${tag}: a leg muscle loads the 3D leg`);
+      if (legBuilt) {
+        const lp = await ev(`({ b: ${T}.engine.bones.length, m: Object.keys(${T}.engine.muscles).length })`);
+        ok(lp.b === 38 && lp.m === 50, `${tag}: 38 bones and 50 leg muscles built (${JSON.stringify(lp)})`);
+        for (const id of size.full ? ['gluteus_medius', 'rectus_femoris', 'biceps_femoris', 'gastrocnemius', 'tibialis_anterior', 'abductor_hallucis'] : ['gluteus_medius', 'tibialis_anterior']) {
+          await pickMuscle(id, 2200);
+          await until(`(${DRAWN}).then((d) => !!d && d.lit > 0.02)`, 15000);
+          const d = await ev(DRAWN);
+          ok(d && d.lit > 0.02, `${tag}: ${id} draws (${JSON.stringify(d)})`);
+          await shot(`${tag}-${id}`);
+        }
+        if (size.full) {
+          await pickMuscle('biceps_femoris', 400);
+          await click('.am-root.on [data-am="tog"][data-id="nerve"]'); await sleep(900);
+          const lr = await ev(`(() => { const r = document.getElementById('amRoots'); if (!r || r.hidden) return null;
+            const lit = {}; r.querySelectorAll('.am-rt').forEach((s) => { lit[s.textContent] = +getComputedStyle(s).getPropertyValue('--lit') || 0; }); return lit; })()`);
+          ok(lr && lr.L5 === 1 && lr.S1 === 1 && lr.S2 === 1 && !lr.C5 && lr.L1 === 0, `${tag}: leg roots strip runs L1 to S3 (${JSON.stringify(lr)})`);
+          await shot(`${tag}-biceps_femoris-nerve`);
+          await click('.am-root.on [data-am="tog"][data-id="nerve"]');
+          await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(500);
+          await shot(`${tag}-biceps_femoris-card`);
+          await click('.am-root.on .am-seg [data-tab="learn"]'); await sleep(200);
+        }
+        await pickMuscle('biceps_brachii', 400);
+        ok(await until(`${T}.engine.built && ${T}.engine.limb === 'upper_limb' && ${T}.engine.bones.length === 80 && document.getElementById('amLoading').hidden`, 90000), `${tag}: an arm muscle brings the 3D arm back`);
       }
 
       /* Back: viewer -> module home -> closed */

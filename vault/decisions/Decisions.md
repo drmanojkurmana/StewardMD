@@ -13359,3 +13359,9 @@ owner: C6 mainly, with C5 and sometimes C7. Facts stay a draft until he checks a
 Update (same day, owner answer 2B): the pack moved OUT of the bundle and out of git. It is served only to signed-in app
 users through the existing gated bank route (R2 `prep-bank/app/anatomotion/`), like PrepNucleus lessons and CliniX media,
 so it cannot be downloaded from the site or the public repo. Copies in the PR's earlier commits stay on GitHub.
+
+## 2026-12-19 AnatoMotion stage 2: lower limb as its own pack, same engine
+Owner (5ABC): complete the whole body, same quality, save tokens. The lower limb ships as a second server-only pack with
+its own manifest rather than one whole-body pack, so the arm still opens fast and each limb downloads only when first
+opened. One engine rebuilds its scene on a limb switch. The pipeline was split into a shared core plus one file per limb.
+Back and trunk, then head and neck, follow the same pattern.
