@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "1e77f05a8c1c",
- "count": 270,
+ "version": "4c3773be0f2b",
+ "count": 276,
  "subjects": [
   {
    "key": "emergency",
@@ -26,7 +26,7 @@
   {
    "key": "infectious-disease",
    "label": "Infectious Diseases",
-   "count": 38
+   "count": 39
   },
   {
    "key": "gastroenterology",
@@ -46,7 +46,7 @@
   {
    "key": "neurology",
    "label": "Neurology",
-   "count": 17
+   "count": 18
   },
   {
    "key": "toxicology",
@@ -61,7 +61,7 @@
   {
    "key": "rheumatology-dermatology",
    "label": "Rheumatology and Dermatology",
-   "count": 11
+   "count": 14
   },
   {
    "key": "psychiatry",
@@ -81,7 +81,7 @@
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 12
+   "count": 13
   },
   {
    "key": "urology",
@@ -103,12 +103,12 @@
   {
    "key": "international",
    "label": "International",
-   "count": 236
+   "count": 240
   },
   {
    "key": "india",
    "label": "India",
-   "count": 34
+   "count": 36
   }
  ],
  "protocols": [
@@ -1307,6 +1307,27 @@
     "MoHFW, Government of India 2019",
     "WHO 2024",
     "WHO / FIGO / ICM 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "anal-fissure",
+   "title": "Anal fissure (adult)",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "anal fissure",
+    "fissure in ano",
+    "acute anal fissure",
+    "chronic anal fissure",
+    "anal tear",
+    "painful defecation with bleeding"
+   ],
+   "summary": "Acute fissure (under 6 weeks): warm sitz baths, more fibre and water until stools are soft, and pain relief. Chronic fissure: topical calcium channel blocker (nifedipine 0.3% with lidocaine 1.5%) or glyceryl trinitrate 0.4%. Consider surgery only after at least 6 weeks of failed treatment (SIUCP 2023).",
+   "sources": [
+    "Italian Unitary Society of Colon-Proctology (SIUCP) 2023"
    ],
    "status": "ai_drafted"
   },
@@ -3103,6 +3124,28 @@
    "status": "ai_drafted"
   },
   {
+   "id": "essential-tremor",
+   "title": "Essential tremor (adult)",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "essential tremor",
+    "benign essential tremor",
+    "familial tremor",
+    "action tremor",
+    "postural tremor",
+    "hand tremor while holding a cup"
+   ],
+   "summary": "Tremor of both hands on holding a posture or moving, often with a family history, without the slowness or stiffness of Parkinson's disease. Treat only if it troubles the patient. Propranolol or primidone is first choice, alone or together; topiramate, gabapentin or atenolol is next (AAN 2005 and 2011).",
+   "sources": [
+    "American Academy of Neurology 2011",
+    "American Family Physician 2005"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "neonatal-exchange-transfusion",
    "title": "Exchange transfusion in neonates (double-volume)",
    "subject": "paediatrics",
@@ -4273,6 +4316,28 @@
    "status": "ai_drafted"
   },
   {
+   "id": "impetigo",
+   "title": "Impetigo",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "impetigo",
+    "bullous impetigo",
+    "non-bullous impetigo",
+    "impetigo contagiosa",
+    "honey coloured crusts",
+    "honey colored crusts",
+    "school sores"
+   ],
+   "summary": "Localised non-bullous impetigo in a well patient: consider hydrogen peroxide 1% cream, or fusidic acid 2% if that is unsuitable, for 5 days. Widespread: a topical or an oral antibiotic. Bullous, systemically unwell or high risk: oral flucloxacillin for 5 days. Do not combine topical and oral antibiotics (NICE NG153).",
+   "sources": [
+    "NICE 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "infective-endocarditis",
    "title": "Infective endocarditis: diagnosis, empirical therapy and surgery",
    "subject": "cardiology",
@@ -4444,6 +4509,32 @@
    "status": "ai_drafted"
   },
   {
+   "id": "leprosy-india",
+   "title": "Leprosy (Hansen's disease) (India, NLEP and WHO)",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "leprosy",
+    "hansen's disease",
+    "hansen disease",
+    "paucibacillary leprosy",
+    "multibacillary leprosy",
+    "MDT leprosy",
+    "lepra reaction",
+    "type 1 reaction",
+    "erythema nodosum leprosum",
+    "ENL"
+   ],
+   "summary": "Diagnose on any one of: definite loss of sensation in a pale or reddish patch, a thickened nerve with sensory loss or weakness, or acid-fast bacilli on slit-skin smear. Since 1 April 2025 India gives three drugs (rifampicin, dapsone and clofazimine) to every patient: 6 months for paucibacillary and 12 months for multibacillary leprosy.",
+   "sources": [
+    "DGHS, Ministry of Health and Family Welfare, India 2025",
+    "WHO 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "leptospirosis",
    "title": "Leptospirosis (adult, India)",
    "subject": "infectious-disease",
@@ -4528,6 +4619,29 @@
     "Association of Anaesthetists 2010"
    ],
    "status": "pending_owner_review"
+  },
+  {
+   "id": "low-back-pain-sciatica",
+   "title": "Low back pain and sciatica (over 16s)",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "low back pain",
+    "mechanical low back pain",
+    "lumbago",
+    "acute back pain",
+    "back strain",
+    "sciatica",
+    "lumbar radiculopathy",
+    "back pain after lifting"
+   ],
+   "summary": "Exclude a serious cause first. Without red flags, do not image: X-ray or MRI is for specialist settings, and only if the result will change management. Encourage normal activity, consider exercise, and use an oral NSAID at the lowest effective dose for the shortest time. Do not use paracetamol alone, gabapentinoids or routine opioids (NICE NG59).",
+   "sources": [
+    "NICE 2026"
+   ],
+   "status": "ai_drafted"
   },
   {
    "id": "peripheral-arterial-disease",
@@ -6184,6 +6298,35 @@
     "EULAR 2026",
     "American College of Rheumatology 2021",
     "EULAR 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "tinea-corporis-cruris-india",
+   "title": "Ringworm: tinea corporis, cruris, pedis and nails (India, ICMR)",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "tinea",
+    "ringworm",
+    "tinea corporis",
+    "tinea cruris",
+    "jock itch",
+    "tinea pedis",
+    "athlete's foot",
+    "tinea manuum",
+    "dermatophytosis",
+    "dermatophyte infection",
+    "onychomycosis",
+    "tinea unguium",
+    "tinea incognito",
+    "fungal skin infection"
+   ],
+   "summary": "Stop every steroid cream. Limited patches: an antifungal cream twice a day. Extensive disease: an oral antifungal, with cream only on the worst patches. Treat until all lesions have completely cleared, usually 3 to 8 weeks or longer. Treat affected family members (ICMR 2022).",
+   "sources": [
+    "ICMR / Department of Health Research, India 2022"
    ],
    "status": "ai_drafted"
   },

@@ -159,7 +159,7 @@
   function kidneyOn() { try { return root.localStorage.getItem("smd_maik_kidney") !== "0"; } catch (e) { return true; } }
   function composeAlso(p, a) {
     var items = [], drugs = (p.drugs || []).filter(function (d) { return a.line.test(d.dose || "") || a.line.test(d.notes || ""); });
-    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (a.line.test(x)) items.push(x); }); });
+    (p.sections || []).forEach(function (s) { if (KIDNEY_KIND.indexOf(s.kind) >= 0) (s.items || []).forEach(function (x) { if (a.line.test(x)) items.push(s.kind === "pitfalls" ? "Mistake to avoid: " + x.charAt(0).toLowerCase() + x.slice(1) : x); }); });
     var out = ["**" + p.title + ": " + a.name + "**"], hit = items.length || drugs.length;
     if (!hit && !a.none) return null;
     if (!hit) out.push("This protocol has no advice specific to " + a.name + ". " + a.none);
@@ -233,6 +233,8 @@
   function answer(question, history, continues, urgent) {
     var ask = parse(question);
     if (urgent) return getJSON("/kb/clinical-protocols/" + urgent + ".json").then(function (d) {
+      // "giv imm mx stat": what to do comes first. How to recognise it, discharge and follow-up stay one question away (the whole page was 1,565 words).
+      if (!URGENT_LEAD[urgent]) d.sections = (d.sections || []).filter(function (s) { return /^(?:immediate|treatment|escalate|pitfalls)$/.test(s.kind); });
       var t = composeProtocol(d, { sections: [], detail: false }); if (!t) return null;
       return { text: (URGENT_LEAD[urgent] ? URGENT_LEAD[urgent] + "\n\n" : "") + t.text, refs: t.refs, id: urgent, name: d.title, protocol: true };
     }).catch(function () { return null; });

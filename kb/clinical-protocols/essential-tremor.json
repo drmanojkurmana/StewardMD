@@ -1,0 +1,99 @@
+{
+ "id": "essential-tremor",
+ "title": "Essential tremor (adult)",
+ "subject": "neurology",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Primary care, neurology clinic",
+ "aliases": [
+  "essential tremor",
+  "benign essential tremor",
+  "familial tremor",
+  "action tremor",
+  "postural tremor",
+  "hand tremor while holding a cup"
+ ],
+ "summary": "Tremor of both hands on holding a posture or moving, often with a family history, without the slowness or stiffness of Parkinson's disease. Treat only if it troubles the patient. Propranolol or primidone is first choice, alone or together; topiramate, gabapentin or atenolol is next (AAN 2005 and 2011).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Both hands shake when holding a posture or doing a task such as writing or lifting a cup. The head or voice may shake too.",
+    "Parkinson's disease is more likely if the tremor is at rest, on one side, or comes with slowness or stiffness.",
+    "Look for another cause: thyroid disease, salbutamol, valproate, lithium, steroids, caffeine, and alcohol withdrawal."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Investigations",
+   "items": [
+    "Check thyroid function and review medicines. A young patient with tremor and liver, speech or movement problems needs tests for Wilson's disease."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Mild tremor that does not trouble the patient needs no drug.",
+    "First choice for limb tremor: propranolol or primidone (Level A). Combine them if one alone is not enough (Level B).",
+    "Next: topiramate, gabapentin alone, atenolol or sotalol (Level B). Alprazolam only with caution because of dependence.",
+    "Head tremor: propranolol.",
+    "Disabling limb tremor despite drugs: refer for deep brain stimulation or thalamotomy."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Do not give propranolol in asthma, heart block or marked bradycardia.",
+    "Start every drug low and increase slowly. Primidone often causes sedation and unsteadiness at the start.",
+    "Levetiracetam and trazodone are not recommended for limb tremor."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Propranolol, long-acting",
+   "dose": "80 to 320 mg orally once daily",
+   "notes": "Range used in the trials. Start at the low end and increase to effect."
+  },
+  {
+   "name": "Primidone",
+   "dose": "Up to 750 mg/day orally",
+   "notes": "Total daily maximum studied. Start very low at night and increase slowly."
+  },
+  {
+   "name": "Topiramate",
+   "dose": "Up to 400 mg/day orally",
+   "notes": "Total daily maximum studied. Avoid in pregnancy."
+  },
+  {
+   "name": "Gabapentin",
+   "dose": "1200 to 1800 mg/day orally in divided doses",
+   "notes": "Reduce in kidney disease."
+  },
+  {
+   "name": "Atenolol",
+   "dose": "50 to 150 mg/day orally"
+  }
+ ],
+ "sources": [
+  {
+   "org": "American Academy of Neurology",
+   "title": "Evidence-based guideline update: treatment of essential tremor",
+   "year": 2011,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3208950/"
+  },
+  {
+   "org": "American Family Physician",
+   "title": "AAN releases recommendations for managing essential tremor",
+   "year": 2005,
+   "url": "https://www.aafp.org/afp/2005/1101/p1908"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

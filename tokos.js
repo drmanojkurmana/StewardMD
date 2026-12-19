@@ -16,8 +16,12 @@
     title: { en: "Tokós", hi: "टोकोस" }, subtitle: { en: "Obstetrics and Gynaecology", hi: "प्रसूति एवं स्त्री रोग" },
     levels: { free: ["mbbs"] }, proFeature: "tokos", models: "TOKOS_MODELS", caseClinic: "ctg",
     statusBg: "#fbf9f4", draft: true,
+    hubToday: { clinic: "ctg", chip: { en: "CTG clinic", hi: "CTG क्लिनिक" },
+      title: { en: "CTG trace reading", hi: "CTG ट्रेस पढ़ना" },
+      line: { en: "Practise in the clinic", hi: "क्लिनिक में अभ्यास करें" } },
     strings: {
       learn: {
+        homeSub: { en: "One idea at a time. Pregnancy, labour and women's health.", hi: "एक समय में एक बात। गर्भावस्था, प्रसव और महिला स्वास्थ्य।" },
         learnLine: { en: "Short lessons on pregnancy, labour and women's health, with pictures. Start here if you are new.", hi: "गर्भावस्था, प्रसव और महिला स्वास्थ्य पर तस्वीरों के साथ छोटे पाठ। नए हैं तो यहीं से शुरू करें।" },
         testLine: { en: "CTG clinic, questions, emergency drills and calculators to practise on.", hi: "अभ्यास के लिए CTG क्लिनिक, प्रश्न, आपात ड्रिल और कैलकुलेटर।" }
       }

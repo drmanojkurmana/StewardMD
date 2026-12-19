@@ -212,3 +212,5 @@ body.am-lock { overflow: hidden; }
 }
 @media (min-width: 700px) and (max-aspect-ratio: 1/1) { .am-panel { height: min(40vh, 520px); } }
 @media (prefers-reduced-motion: reduce) { .am-root * { transition: none !important; } }
+
+.am-refs{margin:6px 0 10px;padding-left:20px}.am-refs li{margin:4px 0}

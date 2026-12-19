@@ -9859,8 +9859,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * 72K" got the same canned redirect to Dx My Patient three times, "Give me dd" included. Now it
      * offers the structured tools the way the drug card offers the monograph, and answers on request.
      * The card shows once per conversation; a message that asks for something ("dd", "management",
-     * "???") is answered at once, and "Answer, don't ask again" (smd_maik_ptask=0) retires the card. */
-    var MAIK_PT_ASK = /\?\?|\b(dd|ddx|d\/d|differentials?|diagnos\w*|causes?|what could|possibilit\w*|likely|answer|explain|tell me|why|manage\w*|treat\w*|rx|work ?up|investigat\w*|next step)\b/i;
+     * "???") is answered at once, and "Answer, don't ask again" (smd_maik_ptask=0) retires the card.
+     * Ward typing asks too: "wat 1st drug n exact dose?" for a fitting child got the card (2026-12-19). */
+    var MAIK_PT_ASK = /\?\?|\b(dd|ddx|d\/d|differentials?|diagnos\w*|causes?|what|wat|wht|which|how|possibilit\w*|likely|answer|explain|tell me|why|manage\w*|treat\w*|rx|work ?up|investigat\w*|next step|dos(?:e|es|age)|drugs?|giv|give|start|stat|shd|should|can (?:i|we))\b/i;
     function maikPtAskOn() { try { return localStorage.getItem("smd_maik_ptask") !== "0"; } catch (e) { return true; } }
     // Hospital identifiers and emails only; lab values, ages and doses stay (functions/_deid.js also
     // drops every 4+ digit run, which would eat "platelets 72000").
