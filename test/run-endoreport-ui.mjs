@@ -1,7 +1,7 @@
 /* Endoscopy Clinical Reporting: headless-browser replay test of the real app (CDP, like run-abx-ui.mjs).
  *
  * A synthetic "endoscopy tower" is drawn on a canvas in the page: a dark room, a tilted monitor, and on it a round
- * endoscopic view whose picture changes between scenes, with sensor noise (flicker bands on request). Its stream stands in for
+ * endoscopic view whose picture changes between scenes, with mains-like flicker and noise. Its stream stands in for
  * the phone camera (getUserMedia is pointed at the canvas in this harness only). Speech is replayed as utterances with
  * measured timing, because this app build's Whisper gives no timing (the native change is in the draft PR).
  * Nothing here is patient data: the names and numbers are made up for the test.
@@ -64,7 +64,10 @@ const TOWER = `
     grd.addColorStop(0, scene === "lesion" ? "#e8a08a" : "#d07f6c"); grd.addColorStop(1, "#5a2018");
     s.fillStyle = grd; s.fillRect(0, 0, 400, 300);
     s.strokeStyle = "rgba(120,30,30,0.55)"; s.lineWidth = 3;
-    for (var i = 0; i < 14; i++) { s.beginPath(); var yy = 30 + i * 18 + (scene === "away" ? 9 : 0); s.moveTo(60, yy); s.bezierCurveTo(140, yy + (scene === "lesion" ? 25 : -30), 260, yy - 20, 340, yy + 10); s.stroke(); }
+    // mucosal folds run up and down the view: since EndoScribe ERP8 a frame whose rows swing more than its columns
+    // (banding > 0.35, read as screen flicker) is never proposed automatically, and folds drawn across the view
+    // scored 0.52 on their own, so every spoken finding went to the choose tray.
+    for (var i = 0; i < 14; i++) { s.beginPath(); var xx = 70 + i * 19 + (scene === "away" ? 9 : 0); s.moveTo(xx, 30); s.bezierCurveTo(xx + (scene === "lesion" ? 25 : -30), 110, xx - 20, 190, xx + 10, 270); s.stroke(); }
     if (scene === "lesion") { s.fillStyle = "#f4efe2"; s.beginPath(); s.ellipse(225, 140, 28, 20, 0.3, 0, Math.PI * 2); s.fill(); s.strokeStyle = "#a0302a"; s.lineWidth = 5; s.stroke(); }
     else { s.fillStyle = "rgba(20,4,4,0.9)"; s.beginPath(); s.ellipse(270, 200, 34, 26, 0.5, 0, Math.PI * 2); s.fill(); s.fillStyle = "rgba(255,255,255,0.8)"; s.beginPath(); s.arc(120, 90, 9, 0, Math.PI * 2); s.fill(); }
     s.restore();
@@ -75,11 +78,9 @@ const TOWER = `
     drawScreen();
     g.setTransform(A.a, A.b, A.c, A.d, A.e, A.f); g.drawImage(scr, 0, 0);
     g.setTransform(1, 0, 0, 1, 0, 0);
-    // sensor noise, and mains-like flicker bands only when a check asks for them (window.__tower.flicker = true):
-    // since EndoScribe ERP8 a frame with flicker bands (banding > 0.35) is never proposed automatically, it goes to
-    // the clinician to choose, so the default scene is a clean view like a good capture.
+    // mains-like flicker bands and sensor noise
     flick = (flick + 1) % 3;
-    if (window.__tower && window.__tower.flicker) { g.fillStyle = "rgba(0,0,0,0.05)"; for (var y = (frame * 7) % 40; y < H; y += 40) g.fillRect(0, y, W, 14); }
+    g.fillStyle = "rgba(0,0,0,0.05)"; for (var y = (frame * 7) % 40; y < H; y += 40) g.fillRect(0, y, W, 14);
     var id = g.getImageData(0, 0, W, H), d = id.data;
     for (var k = 0; k < d.length; k += 4 * 37) { var n = ((k * 13 + frame * 7) % 9) - 4; d[k] += n; d[k + 1] += n; d[k + 2] += n; }
     g.putImageData(id, 0, 0);
