@@ -465,3 +465,19 @@ test("an epilepsy drug is not stopped in pregnancy, thyroiditis after delivery i
   assert.match(await f("2 months after delivery, palpitations, tsh 0.02, start carbimazole?"), /^\*\*Not yet\./);
   assert.equal(await f("graves, tsh 0.02, carbimazole dose"), "");
 });
+
+test("nothing by mouth when unconscious, NIV for acidotic COPD, aspirin for a STEMI, magnesium for severe pre-eclampsia", () => {
+  const lines = (q) => { const pkg = { question: q, asked: q, history: [] }, p = L.chatProtocol(pkg, P) || {}; assert.ok(p.id, q); return L.planLines(JSON.parse(readFileSync(at("/kb/clinical-protocols/" + p.id + ".json"), "utf8")), pkg); };
+  const low = lines("type 2 dm found unresponsive, sugar 31, cant get iv line, what to give");
+  assert.ok(low.some((t) => /glucagon/i.test(t))); assert.ok(!low.some((t) => /juice|^oral glucose/i.test(t)), low.join("\n"));
+  assert.ok(lines("diabetic awake, sugar 52, what to give").some((t) => /^oral glucose/i.test(t)));
+  assert.match(lines("66m copd, pco2 72, ph 7.26, what next")[0], /^NIV if any/);
+  assert.match(lines("61m chest pain 1 hr, ecg st elevation in inferior leads, first drugs")[0], /^Aspirin/);
+  assert.match(lines("34 weeks, bp 168/114, urine protein 2+, blurred vision. which injection").join("\n"), /Magnesium sulphate[^\n]*Loading 4 g IV/);
+});
+
+test("stop it, start it: the drug is the one just discussed, unless a new patient is described", () => {
+  const h = [{ q: "33f epilepsy on valproate", a: "x" }];
+  assert.equal(L.continues("missed period, upt positive. should i stop it?", h), true);
+  assert.equal(L.continues("45m with gout on febuxostat, rash today, stop it?", h), false);
+});

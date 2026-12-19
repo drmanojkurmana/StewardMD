@@ -818,11 +818,12 @@
   }
   // "about it", "treat them": the object is in the previous turn, whatever else is misspelt around it.
   var POINTS_AT = /\b(?:about|explain|treat|manage|diagnose|prevent|describe|elaborate)\s+(?:it|them)\b/i;
+  var DO_IT = /\b(?:stop|continue|hold|start|give|increase|reduce|repeat|change|switch|restart) (?:it|them|this)\b/i;   // "upt positive. should i stop it?": the drug is the one just discussed
   function continues(q, hist) {
     q = unglue(q);
     hist = histTurns(hist);
     if (!hist.length) return false;
-    if (POINTS_AT.test(q) || /\bsame (?:tablets?|drugs?|medicines?|treatment|dose)\b/i.test(q)) return true;
+    if (POINTS_AT.test(q) || (DO_IT.test(q) && !NEW_PATIENT.test(q)) || /\bsame (?:tablets?|drugs?|medicines?|treatment|dose)\b/i.test(q)) return true;
     if (isFollowUp(q)) return true;
     var subj = subjectTokens(q);
     if (!subj.length) return true;
@@ -950,7 +951,7 @@
     return !!(g && g.passages && g.passages.some(function (x) { return x.protocol; })) && (PATIENT_Q.test(q) || isChildQ(q) || PRESENTS.test(labProtocolId(q)) || (h.length > 0 && continues(q, h) && PATIENT_Q.test(String(h[h.length - 1].q || ""))));
   }
   var BEDSIDE_ASK = "\n\nThis is one patient, being treated now. First line: the direct answer for this patient, in one sentence (what to do or give next, or yes or no with the reason). Then 2 to 5 short bullet points, each a different action, the most urgent first, each starting with its key term in **bold**. Use the protocol lines above, with their doses. Do not define the illness. Do not repeat a point.";
-  var ACT_Q = /\b(?:wh?at|wt|wht|which|wch) (?:to|2|first|next|nxt|now|drug|dose|iv|vent|abx|antibiotic)\b|\b(?:giv|give|drug|dose|dosage|rx|mx|start|stat|imm\w*|next|nxt|protocol|manage\w*|treat\w*|lys\w*|shd i|should i|can (?:i|we)|double)\b/i;
+  var ACT_Q = /\b(?:wh?at|wt|wht|which|wch) (?:to|2|first|next|nxt|now|drug|dose|iv|vent|abx|antibiotic|injections?|tablets?|inhalers?|medicines?)\b|\b(?:giv|give|drugs?|dose|dosage|rx|mx|start|stat|imm\w*|next|nxt|protocol|manage\w*|treat\w*|lys\w*|shd i|should i|can (?:i|we)|double)\b/i;
   function outlineFor(q, packId, opts) {
     q = String(q || "");
     var pk = (models() && models().PACKS[packId]) || {};
@@ -1892,10 +1893,10 @@
     ["scrub-typhus", /\beschar\b|\bblack crust\w*/i, /\b(?:no|without) eschar/i],
     ["organophosphate-poisoning", /\borgano\s?phos\w*|\bop (?:compound|poison\w*)|\b(?:chlorpyri\w*|monocrotophos|parathion|dimethoate|quinalphos|dichlorvos)\b|\b(?:pesticide|insecticide)\b[\s\S]*\b(?:pin\s?point|miosis|secretions|saliv\w*|froth\w*)/i],
     ["ectopic-pregnancy", /\b(?:upt|pregnancy test)\b[\s\S]*\b(?:free fluid|empty uterus)|\blmp\b[\s\S]*\b(?:faint\w*|syncope|collaps\w*|pallor)|\b(?:faint\w*|syncope|collaps\w*)[\s\S]*\blmp\b/i],
-    ["pre-eclampsia-eclampsia-india", /\b(?:gestation|pregnan\w*|g\d+p\d+)\b[\s\S]*\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b|\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b[\s\S]*\b(?:gestation|pregnan\w*)\b/i],
+    ["pre-eclampsia-eclampsia-india", /^(?=[\s\S]*\b(?:2\d|3\d|4[0-2]) ?(?:wks?|weeks)\b)(?=[\s\S]*\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b)(?=[\s\S]*\b(?:protein\w*|albumin)\b)|\b(?:gestation|pregnan\w*|g\d+p\d+)\b[\s\S]*\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b|\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b[\s\S]*\b(?:gestation|pregnan\w*)\b/i],
     ["pulmonary-tuberculosis", /\bmtb\s+(?:is\s+|was\s+)?(?:detected|positive)/i],
     ["sepsis-septic-shock", /\b(?:uro)?sepsis\b|\bseptic\b/i, /\bneonat\w*|\bnewborn/i],
-    ["copd-exacerbation", /\b(?:copd|aecopd)\b[\s\S]*\b(?:exacerbat\w*|sob|breathless\w*|dyspn\w*|sputum|drows\w*|spo2|wheez\w*)/i],
+    ["copd-exacerbation", /\b(?:copd|aecopd)\b[\s\S]*\b(?:exacerbat\w*|sob|breathless\w*|dyspn\w*|sputum|drows\w*|spo2|pa?co2|abg|wheez\w*)/i],
     ["community-acquired-pneumonia", /\bconsolidation\b[\s\S]*\b(?:curb|fever|cough)|\b(?:fever|cough)\b[\s\S]*\bconsolidation\b/i, /\b(?:ventilat\w*|intubated|post-?op\w*|\d+ ?(?:yr|year|month|mo)s?[- ]old (?:child|baby|boy|girl)|tb|hiv)\b/i],
     ["dengue", /\bns1\b/i, /\bns1[^.]{0,25}\bneg/i]
   ];
@@ -1975,7 +1976,7 @@
   var LOW_SUGAR = /\b(?:sugar|glucose|rbs|grbs|cbg|bsl)\b[^.\d]{0,12}(\d{2,3})\b(?!\s*(?:%|mmol|mg\/kg|ml|g\b))/i;
   function foldSp(x) { return String(x || "").toLowerCase().replace(/ae|oe/g, "e"); }   // ischaemic = ischemic
   /* now = the last question alone: "no iv line" from the question before must not steer "got iv access now". */
-  var WARD_WORDS = [[/\bsunken eyes?\b|\bnot (?:drinking|able to drink)\b|\bunable to drink\b/i, "severe plan ringer lactate"], [/\bnarrow\b/i, "vagal manoeuvres valsalva adenosine"], [/\b(?:broad|wide)\b/i, "cardioversion monomorphic"], [/\bcd4\b/i, "trimoxazole"], [/\b(?:vaso)?pressors?\b|\binotrop\w*/i, "noradrenaline"], [/\b(?:allopurinol|febuxostat)\b/i, "flare starting"], [/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b/i, "acidosis ventilation"],
+  var WARD_WORDS = [[/\bsunken eyes?\b|\bnot (?:drinking|able to drink)\b|\bunable to drink\b/i, "severe plan ringer lactate"], [/\bnarrow\b/i, "vagal manoeuvres valsalva adenosine"], [/\b(?:broad|wide)\b/i, "cardioversion monomorphic"], [/\bcd4\b/i, "trimoxazole"], [/\b(?:vaso)?pressors?\b|\binotrop\w*/i, "noradrenaline"], [/\b(?:allopurinol|febuxostat)\b/i, "flare starting"], [/\b(?:mgso4|mag(?:nesium)? ?sul\w*|magnesium)\b[\s\S]*(?:\breflex\w*[^.]{0,12}(?:absent|lost|gone)|\brespiratory rate (?:drop|fell|\d\b)|\brr (?:drop|fell|[4-9]\b|1[01]\b))/i, "toxicity gluconate"], [/\bhow long\b|\bduration\b|\bhow many (?:days|weeks|months)\b/i, "continue months duration"], [/\bsilent chest|\bexhaust|\btiring out/i, "life-threatening magnesium"], [/\babx\b|\bantibio/i, "antibiotics"], [/\bneb\w*/i, "nebulised salbutamol ipratropium"], [/\bsteroids?\b/i, "prednisolone hydrocortisone"], [/\b(?:a|b|ab|o) ?(?:neg\w*|-ve)\b|\brh ?(?:neg|-)/i, "anti-d immunoglobulin rhd-negative"], [/\bniv\b|\bvent\w*\b|\bpa?co2\b/i, "acidosis ventilation"], [/\bunconscious|\bunresponsive|\bcomatose/i, "glucagon"],
     [/\bpam\b|\b2-?pam\b/i, "pralidoxime"], [/\bdrowsy|\bnarcos/i, "retainer consciousness"], [/\b(?:drop|lower|reduce|bring down)\b.{0,12}\bbp\b|\bbp\b.{0,30}\b(?:drop|lower|reduce)\b/i, "nitrates"], [/\bmtx\b/i, "methotrexate"], [/\b(?:lipase|amylase|pancreatitis)\b/i, "ringer"], [/\bsilent chest\b/i, "magnesium sulfate anaesthesia"], [/\bors\b/i, "osmolarity"], [/\b(?:newborn|neonat\w*|days?[- ]old)\b[\s\S]*\bantibiotics?\b|\bantibiotics?\b[\s\S]*\b(?:newborn|neonat\w*)\b/i, "ampicillin gentamicin"], [/\bplt\b|\bsdp\b|\brdp\b/i, "platelets"], [/\b(?:hct|pcv)\b/i, "haematocrit"], [/\b(?:drop(?:s|ped|ping)?|fell|fallen)\b/i, "falling"]];
   function wardWords(q) { return WARD_WORDS.map(function (x) { return x[0].test(q || "") ? " " + x[1] : ""; }).join(""); }
   var ILL_NOW = /\b(?:imm(?:ed\w*)?|stat|nxt|next)\b|\bbp ?[4-8]\d ?\//i;
@@ -1993,7 +1994,7 @@
     if (noIv) add += " access";
     var ws = foldSp(String(q || "") + add).split(/[^a-z0-9]+/).filter(function (w) { return (w.length > 3 || /^\d{2,}$/.test(w)) && !/^(?:what|when|which|with|that|this|give|have|should|from|after|about|patient|mmol|year|still|last|immediate|only|just|told|came|having|pain|then|them|they|also|dist|hosp|hospital|giving|gave|started)$/.test(w); }).map(function (w) { return w.slice(0, 6); });
     var all = [];
-    (d.sections || []).forEach(function (s) { (s.items || []).forEach(function (x) { all.push({ t: String(x), k: s.kind }); }); });
+    (d.sections || []).forEach(function (s) { (s.items || []).forEach(function (x) { all.push({ t: String(x), k: s.kind, h: s.title }); }); });
     (d.drugs || []).forEach(function (x) { all.push({ t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), k: "drug" }); });
     ward.forEach(function (w) { if (ws.indexOf(w) < 0) ws.push(w); });
     var df = {}; ws.forEach(function (w) { df[w] = all.filter(function (a) { return foldSp(a.t).indexOf(w) >= 0; }).length; });
@@ -2395,7 +2396,7 @@
    * pregnant" the model wrote lorazepam 2 mg/kg, max 40 mg (iPhone 15 Pro); the database says 4 mg IV. Any answer that carries an unchecked
    * dose now opens with the stored dose of each drug it doses: the rows for the illness being discussed, else the drug's usual dose, named so. */
   var DB_HEAD = "## Doses from the StewardMD Drug Database";
-  var DOSE_PLAIN = /^(?:with|from|what|when|which|dose|dosing|dosage|drug|drugs|adult|adults|acute|severe|chronic|mild|moderate|disease|syndrome|infection|treatment|treat|management|manage|first|line|initial|therapy|patient|also|give|this|that|have|does|should|medicine)$/;
+  var DOSE_PLAIN = /^(?:with|from|what|when|which|dose|dosing|dosage|drug|drugs|adult|adults|acute|severe|chronic|mild|moderate|hours?|minutes?|days?|weeks?|months?|years?|sudden|onset|disease|syndrome|infection|treatment|treat|management|manage|first|line|initial|therapy|patient|also|give|this|that|have|does|should|medicine)$/;
   function doseWords(s) { return Object.keys(wordSet(s)).filter(function (w) { return !DOSE_PLAIN.test(w); }).map(function (w) { return w.slice(0, 7); }); }
   function doseHits(s, words) { s = String(s || "").toLowerCase(); return words.filter(function (w) { return s.indexOf(w) >= 0; }).length; }
   function dbDoseLine(n, words, child, find) {
@@ -2766,10 +2767,13 @@
     if (PLACE_Q.test(now)) return all.filter(function (a) { return /^(?:escalate|disposition)$/.test(a.k); }).slice(0, 3).map(function (a) { return a.t; });
     all = all.filter(function (a) { return !/^(?:recognise|disposition|prevention|pitfalls)$/.test(a.k) && !END_LINE.test(a.t)
       && !(/\bresistant regimen\b/i.test(a.t) && !/\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(now)); });
+    if (CANT_SWALLOW.test(now)) all = all.filter(function (a) { return !/^conscious\b/i.test(a.h || ""); });
     // A new emergency gets the protocol's immediate steps. Later in the chat it may be a complication of them, so the words must match.
     var first = !past && (ILL_NOW.test(now) || newIll(now)) ? all.filter(function (a) { return a.k === "immediate"; }) : [];
     // The best four, in the protocol's own order: "shock persists with haematocrit falling" stood above the first bolus.
     first = first.slice(0, 4).sort(function (a, b) { return a.i - b.i; });
+    // "pco2 78 ph 7.24" got oxygen, nebulisers and no NIV (2026-12-19).
+    if (first.length && /\bpa?co2\b/i.test(now) && /\bph\D{0,4}7\.(?:[0-2]\d?|3[0-5]?)(?!\d)/i.test(now)) first = all.filter(function (a) { return /^niv if\b/i.test(a.t); }).slice(0, 1).concat(first);
     // "Which IV drug to drop the BP?": the line on that drug leads, not the transfer times.
     if (/\bnitrates\b/.test(wardWords(now))) all.sort(function (a, b) { return /^nitrates?\b/i.test(b.t) - /^nitrates?\b/i.test(a.t); });
     return (first.length ? first : all.filter(function (a) { return a.s >= (sure || 1) && (!sure || a.k === "immediate" || /\btoxicity: stop\b/i.test(a.t)); }).slice(0, sure ? 2 : 3)).map(function (a) { return a.t; });
@@ -2782,6 +2786,9 @@
   var LATER_Q = /\b(?:lifelong|life long|long[- ]term|for how long|rest of (?:his|her) life|counsel\w*|parents? (?:are |r )?(?:panick\w*|asking|worried)|attenders? (?:are |is )?asking)\b/i;
   var NOT_PLAN = /\b(?:compare|vs|versus|why|explain|mechanism|trial|study|note|summary|summari[sz]e|mcqs?|side effects?|interact\w*|safe(?! (?:antibiotics?|abx|drugs?|medicines?|tablets?|pain ?killers?))|criteria|differential|dd|ddx|diagnosis)\b/i;
   var NUMBER_Q = /\b(?:dos(?:e|es|age)|(?:fluid|infusion|drip) rate|rate of (?:fluid|infusion)|how much)\b/i;
+  var DRUG_ASK = /\b(?:which|what|first) (?:drugs?|injections?|inhalers?|tablets?|medicines?|antibiotics?|pills?)\b/i;
+  // Sugar 28, unconscious: glucose tablets and juice led the answer (2026-12-19). Nothing goes by mouth.
+  var CANT_SWALLOW = /\bunconscious|\bunresponsive|\bcomatose|\bcan ?no?'?t swallow|\bnil by mouth\b|\bfitting\b|\bconvulsing\b/i, BY_MOUTH = /\boral(?:ly)?\b|\bby mouth\b|\bjuice\b|\bswallow/i, NOT_MOUTH = /\b(?:iv|im|sc|intraven\w*|intramusc\w*|intranasal|buccal|nasogastric|tube)\b/i;
   function planQ(pkg) {
     var q = String(pkg && pkg.question || "");
     return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || NUMBER_Q.test(q) || /\b(?:regimen|antibiotics?|drug of choice|first[- ]?line|pain ?killer)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
@@ -2789,11 +2796,13 @@
   function planLines(d, pkg) {
     var named = foldSp(pkg && pkg.question).match(/\b(?:falciparum|vivax|complicated|severe|prophyla\w+)\b/g) || [], q = String(pkg && pkg.question || ""), fal = /falciparum/i.test(q) && !/vivax|mixed/i.test(q);
     if (fal) named = ["act-sp", "act-al", "falciparum"];   // the two ACT rows do not name the species, and chloroquine does not treat it
-    return nowLines(d, pkg).slice(0, 2).concat((d.drugs || []).filter(function (x) { return !/\bresistant regimen\b/i.test(x.name) || /\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(String(pkg && pkg.question || "")); }).filter(function (x) {
-      return !(fal && /chloroquine|vivax/i.test(x.name)) && !(/^first[- ]trimester/i.test(x.notes || "") && !PREG_Q.test(q));
+    var mouth = CANT_SWALLOW.test(q) && !/\b(?:not|never|no longer) (?:unconscious|fitting)/i.test(q), noIv = /\b(?:no|without|can'?t get) (?:iv|i\.v\.?|vein|line|access)\b/i.test(q);
+    function fits(t) { return !(mouth && (BY_MOUTH.test(t) && !NOT_MOUTH.test(t) || /\bacarbose\b/i.test(t))); }
+    return nowLines(d, pkg).filter(fits).slice(0, 2).concat((d.drugs || []).filter(function (x) { return !/\bresistant regimen\b/i.test(x.name) || /\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(String(pkg && pkg.question || "")); }).filter(function (x) {
+      return !(fal && /chloroquine|vivax/i.test(x.name)) && !(/^first[- ]trimester/i.test(x.notes || "") && !PREG_Q.test(q)) && fits(x.name + " " + x.dose);
     }).map(function (x, i) {
       // "Falciparum, which drug": the chloroquine and vivax rows came first. The type named in the question goes first; the order is kept otherwise.
-      return { x: x, i: i, s: named.some(function (w) { return foldSp(x.name + " " + (x.notes || "") + " " + x.dose).indexOf(w) >= 0; }) ? 1 : 0 };
+      return { x: x, i: i, s: named.some(function (w) { return foldSp(x.name + " " + (x.notes || "") + " " + x.dose).indexOf(w) >= 0; }) || (noIv && /\b(?:im|intranasal|buccal|intramusc\w*)\b/i.test(x.name + " " + x.dose)) ? 1 : 0 };
     }).sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (y) { return y.x; }).slice(0, 4).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); })).filter(function (t, i, a) { return a.indexOf(t) === i; });
   }
   function protocolSays(pkg, sure, whole) {
