@@ -22,6 +22,7 @@
     var STR = {
       learn: T("Learn", "सीखें"), test: T("Test", "टेस्ट"), mode: T("Learn or test", "सीखें या टेस्ट"),
       homeSub: T("One idea at a time", "एक समय में एक बात"), language: T("Language", "भाषा"),
+      today: T("Today", "आज"), units: T("{n} units", "{n} यूनिट"), drills: T("Drills", "ड्रिल"),
       welcome: T("Welcome to {h}", "{h} में आपका स्वागत है"),
       choose: T("Where would you like to begin?", "आप कहाँ से शुरू करना चाहेंगे?"),
       learnLine: T("Short lessons with pictures. Start here if you are new.", "तस्वीरों के साथ छोटे पाठ। नए हैं तो यहीं से शुरू करें।"),
@@ -225,13 +226,37 @@
       else if (!allIds().length) body = '<section class="sp-today ln-empty"><p class="sp-today-line">' + s("none") + '</p><button type="button" class="sp-btn sec sp-wide" data-act="tab" data-t="test">' + ico("target") + " " + s("goTest") + "</button></section>";
       else body = startCard() + reviseRow() + unitsHtml();
       paint(I.markTop(s("homeSub")) +
-        '<div class="sp-scroll sp-pad ln-home"><div class="sp-col">' + tabs("learn") + (I.featuredHtml ? I.featuredHtml() : "") + body + (host._exploreUI ? host._exploreUI.homeHtml() : "") + referenceHtml() +
+        '<div class="sp-scroll sp-pad ln-home"><div class="sp-col">' + (cfg.hubToday && W.ix ? chipsHtml() : "") + tabs("learn") + (I.featuredHtml ? I.featuredHtml() : "") + body + (host._exploreUI ? host._exploreUI.homeHtml() : "") + referenceHtml() +
         "</div></div>", focusSel);
       wireUnits();
     }
 
+    function chipsHtml() {
+      return '<div class="sp-hubchips" aria-hidden="true"><span>' + s("units", { n: fmt(W.ix.units.length) }) + '</span><span>' + esc(I.t(cfg.hubToday.chip)) + '</span><span>' + s("drills") + '</span></div>';
+    }
+    // Host-configured hub (cfg.hubToday): one Today card, numbered rows for the real next
+    // lesson and the host's case clinic. No illustration plate on the hub.
+    function hubToday(nx, anyDone) {
+      var ctg = '<li><button type="button" class="sp-today-row" data-act="clinic" data-t="' + esc(cfg.hubToday.clinic) + '">' +
+        '<span class="sp-today-num" aria-hidden="true">2</span><span class="sp-today-b"><b>' + esc(I.t(cfg.hubToday.title)) + '</b><span>' + esc(I.t(cfg.hubToday.line)) + '</span></span>' +
+        '<span class="sp-chev" aria-hidden="true">' + ico("chev") + '</span></button></li>';
+      var first;
+      if (!nx) {
+        first = '<li><button type="button" class="sp-today-row" data-act="tab" data-t="test">' +
+          '<span class="sp-today-num" aria-hidden="true">1</span><span class="sp-today-b"><b>' + s("allDoneH") + '</b><span>' + s("allDone") + '</span></span>' +
+          '<span class="sp-chev" aria-hidden="true">' + ico("chev") + '</span></button></li>';
+      } else {
+        var l = meta(nx.id), u = unitOf(nx.id);
+        var unitShort = u ? tx(u.title).split(" and ")[0] : "";
+        first = '<li><button type="button" class="sp-today-row" data-act="lesson" data-l="' + esc(nx.id) + '" aria-label="' + (anyDone ? s("cont") : s("startHere")) + ': ' + esc(tx(l.title)) + '">' +
+          '<span class="sp-today-num" aria-hidden="true">1</span><span class="sp-today-b"><b>' + tx(l.title) + '</b><span>' + s("min", { n: l.minutes }) + (unitShort ? " · " + unitShort : "") + '</span></span>' +
+          '<span class="sp-chev" aria-hidden="true">' + ico("chev") + '</span></button></li>';
+      }
+      return '<section class="ln-start sp-todaycard" aria-label="' + s("today") + '"><h2 class="sp-today-h">' + s("today") + '</h2><ol class="sp-today-rows">' + first + ctg + '</ol></section>';
+    }
     function startCard() {
       var nx = D.nextLesson(W.ix, st.store), anyDone = doneCount(allIds()) > 0;
+      if (cfg.hubToday) return hubToday(nx, anyDone);
       if (!nx) {
         return '<section class="ln-start"><div class="ln-start-b"><h2 class="ln-start-t ln-alldone">' + ico("check") + s("allDoneH") + "</h2>" +
           '<p class="ln-start-idea">' + s("allDone") + "</p>" +
