@@ -417,6 +417,8 @@ test("the patient's blood thinner or kidney disease is remembered when a painkil
   assert.match(await f("64m on apixaban for dvt", "has knee osteoarthritis pain, can i write aceclofenac"), /With an anticoagulant it can cause serious bleeding/);
   assert.match(await f("70f ckd 4", "back pain since 3 days, can i give voveran"), /make the kidney disease worse/);
   assert.equal(await f("64m on apixaban", "write a discharge note, he asked for ibuprofen"), "", "a writing task is not a question");
+  const pk = await f("70f ckd 4, knee pain", "which painkiller is safe for her"); assert.match(pk, /make the kidney disease worse/);
+  assert.doesNotMatch(await f("64m on warfarin", "can i give naproxen"), /500 mg/, "no NSAID dose under the line that forbids it");
   assert.equal(await f("50m, no dm no ckd, sprain ankle, ibuprofen dose?"), ""); assert.equal(await f("64m on warfarin", "can i give diclofenac gel for knee"), "");
   assert.equal(await f("64m on warfarin for af", "25f ankle sprain, can i give ibuprofen"), "", "a new patient is not on the last one's warfarin");
   assert.match(await f("30f new tb started hrze", "she takes ocps, anything to tell her"), /Add a barrier method/);

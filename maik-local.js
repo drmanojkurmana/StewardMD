@@ -2232,10 +2232,10 @@
           lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : ""));
         });
         if (x[1]) now.slice(0, 3).forEach(function (n) {
-          var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t)) return;
+          var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t) || /^no (?:dose|dosage) (?:adjustment|reduction)/i.test(t)) return;
           if (t.length > 300) t = t.slice(0, 300).replace(/[^.]*$/, "") || t.slice(0, 300);
           if (AVOID.test(t) && !/\b(?:reduc\w*|adjust\w*|every \d+)\b/i.test(t) && bad.indexOf(n.g) < 0) bad.push(n.g);
-          if (!/\bno (?:fixed )?dose (?:reduction|adjustment)\b/i.test(t)) dosed.push(n.g);   // insulin for potassium 6.4: the whole dose was hidden (Mac replay 2026-12-19)
+          if (!/\bno (?:fixed )?dos(?:e|age) (?:reduction|adjustment)\b/i.test(t)) dosed.push(n.g);   // insulin for potassium 6.4: the whole dose was hidden (Mac replay 2026-12-19)
           lines.push("- **" + n.n + " in kidney disease:** " + t);
         });
         return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed } : null;
@@ -2604,13 +2604,13 @@
   }
   /* Questions whose answer sits in named protocol lines that the word match did not reach (Mac replay 2026-12-19): the model held insulin for a TB
    * patient, gave atropine for a neck that would not lift, and offered a gout test for fever after an appendix operation. Headlines need clinical sign-off. */
-  var NSAID = /\b(?:nsaids?|ibuprofen|brufen|combiflam|diclofenac|voveran|dynapar|aceclofenac|zerodol|naproxen|etoricoxib|ketorolac|ketanov|indomethacin|piroxicam|mefenamic|meftal|nimesulide|nise|lornoxicam)\b/i, ON_SKIN = /\b(?:gel|topical|ointment|cream|patch|spray|eye ?drops?)\b/i;
+  var NSAID = /\b(?:nsaids?|ibuprofen|brufen|combiflam|diclofenac|voveran|dynapar|aceclofenac|zerodol|naproxen|etoricoxib|ketorolac|ketanov|indomethacin|piroxicam|mefenamic|meftal|nimesulide|nise|lornoxicam)\b|\bpain ?killers?\b|\banalgesi\w*|\bpain (?:relief|regimen|medicines?|control)\b/i, ON_SKIN = /\b(?:gel|topical|ointment|cream|patch|spray|eye ?drops?)\b/i;
   var FACTS = [
     // `sick` is tested on this patient's own messages with what is ruled out removed. The interaction rules hold no NSAID pair for a DOAC, and the kidney
     // text has none for ibuprofen; the protocols have both.
     { sick: /\b(?:warfarin|acenocoumarol|acitrom|nicoumalone|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|pradaxa|edoxaban|enoxaparin|lmwh|heparin|anticoagula\w*|doacs?|noacs?)\b/i, now: NSAID, not: ON_SKIN,
       say: "**Avoid an NSAID here. With an anticoagulant it can cause serious bleeding. Paracetamol is the usual first choice for pain.**",
-      from: [["acute-gout", /^NSAID at full dose for a short course/i], ["atrial-fibrillation", /^do not use aspirin or other antiplatelets/i], ["osteoarthritis", /^before an oral NSAID/i]] },
+      from: [["atrial-fibrillation", /^do not use aspirin or other antiplatelets/i], ["osteoarthritis", /^before an oral NSAID/i]] },
     { sick: /\b(?:ckd|aki|esrd|dialysis|chronic kidney|acute kidney|renal (?:failure|impairment|disease))\b|\b(?:egfr|gfr|crcl)\D{0,10}(?:[1-5]?\d)\b(?!\d)/i, now: NSAID, not: ON_SKIN,
       say: "**Avoid an NSAID here. It can make the kidney disease worse. Paracetamol is the usual first choice for pain.**",
       from: [["chronic-kidney-disease", /^drug safety: avoid NSAIDs/i], ["acute-kidney-injury", /^stop or hold nephrotoxins/i], ["osteoarthritis", /^before an oral NSAID/i]] },
