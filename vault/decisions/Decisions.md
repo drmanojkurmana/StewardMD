@@ -13349,6 +13349,13 @@ points and enoxaparin bands), WHO MEC 6th edition 2025. One system per view: ACO
 NICE and ACOG CTG views kept apart; sFlt-1/PlGF read only for the assay its cut-offs belong to. Content stays
 `ai_drafted` until a named obstetrician signs off. Kill switch `smd_tokos_clinic_y`; recovery branch `recovery/pre-tokos-y`.
 
+## 2026-12-19 Drug list: the ward dose comes first, label detail under it
+
+The 81 doses came back checked (C1 to C81). A full label dose as the headline was rejected: labels are narrow, some are old
+(fixed-dose heparin) and some are unsafe as a first dose (morphine 0.1 to 0.2 mg/kg). Cancer drugs mostly keep the label dose.
+The drug list and calculator show the same lines, with the source in small print.
+Uses that are not on the label (adrenaline in arrest, levetiracetam in status) stay, marked "Guideline use, not on the label".
+
 ## 2026-12-18 AnatoMotion: real 3D muscle motion, upper limb first, data bundled in the app
 
 Owner approved the real 3D biceps preview ("This is what I need. Excellent") and asked for it in the app as both a
@@ -13371,3 +13378,14 @@ Nine were right. Supinator now uses his text: deep branch of radial nerve (C7, C
 collateral and annular ligaments, and supinator crest of ulna to the proximal third of the radius. This replaces the
 2026-12-18 "C6 mainly" line (that came from myotome charts; the app keeps to Moore and Gray's tables). He also asked for
 latissimus dorsi's slip from the inferior angle of the scapula (FDP already listed the interosseous membrane).
+## 2026-12-19 AnatoMotion stage 3: back and trunk as a third pack
+Same pattern as the leg: its own server-only pack and manifest, one engine. Right-side muscles over a full skeleton
+(both hip bones and rib cages), the diaphragm whole. Each vertebra and rib is its own segment so bending, turning and
+breathing move the real bones. Flat muscles get a hand-picked line of pull (ATTACH) where an attachment centroid would
+measure the wrong length. Head and neck is next (stage 4).
+
+## 2026-12-19 AnatoMotion stage 4: head and neck, with hidden markers for facial muscles
+The fourth pack completes the whole body (167 muscles). Facial muscles insert into skin, which the model does not draw,
+so each one pulls a hidden marker segment (the mouth corner, lips, chin, eyebrow, root of the nose) that slides the way
+the muscle acts; the muscle mesh stretches and shortens with it. Sphincters (orbicularis oculi and oris) and nasalis
+are shown working in place.

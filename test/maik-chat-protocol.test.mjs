@@ -549,9 +549,9 @@ test("torsion, pyloric stenosis, hyperemesis, cluster headache, rheumatic fever 
 });
 test("myasthenia gravis, lung abscess and urinary retention have their own page (2026-12-19)", async () => {
   const text = async (q) => (((await CARDS.answer(q, [], () => false)) || {}).text || "").replace(/\*\*/g, "");
-  assert.match(await text("myasthenia gravis treatment"), /15 to 30 mg orally 3 to 4 times daily/);
+  assert.match(await text("myasthenia gravis treatment"), /Start 30 mg orally 3 to 4 times daily/);
   assert.match(await text("myasthenia gravis treatment"), /choking or difficulty swallowing/i);
-  assert.match(await text("lung abscess treatment"), /1\.2 g IV every 6 to 8 hours[\s\S]*3 g IV every 6 hours/);
+  assert.match(await text("lung abscess treatment"), /1\.2 g IV every 8 hours[\s\S]*3 g IV every 6 hours/);
   assert.match(await text("lung abscess treatment"), /4 to 6 weeks/);
   assert.match(await text("urinary retention management"), /catheterise immediately[\s\S]*cauda equina/i);
   same("myasthenia-gravis", "myasthenia gravis treatment");
@@ -672,7 +672,9 @@ test("locked test 2026-12-19: the emergency page opens, and its near miss does n
   const is = (id, ...qs) => qs.forEach((q) => assert.equal(chat(q)[0], id, q)), not = (id, ...qs) => qs.forEach((q) => assert.notEqual(chat(q)[0], id, q));
   is("cauda-equina-syndrome", "back pain 4 days, legs weak since morning, no urine. which tablet", "sciatica both legs, cannot pass urine since 10 hrs", "low back pain, numb around anus");
   not("cauda-equina-syndrome", "back pain since 3 days, no leg weakness, passing urine ok", "low back pain, no weakness, no incontinence", "sciatica, power normal, pregabalin?");
-  is("stemi", "chest pain 1 hr, st up in ii iii avf, bp 90/60. give gtn?", "st raised v1 to v4"); not("stemi", "chest pain, no st elevation, trop negative");
+  is("stemi", "chest pain 1 hr, st up in ii iii avf, bp 90/60. give gtn?", "st raised v1 to v4"); is("stemi", "crushing chest pain, st up in all anterior leads", "chest pain 2 hrs, st elevation v1 to v6");
+  not("stemi", "25f sharp chest pain, worse lying flat, better leaning forward, after viral fever. ecg st up in all leads. drug?", "chest pain with diffuse st elevation and pr depression", "pleuritic chest pain eased by sitting up, st raised everywhere");
+  is("cauda-equina-syndrome", "back pain with numb private area and cant pass urine since morning"); not("stemi", "chest pain, no st elevation, trop negative");
   is("diabetic-ketoacidosis", "sugar 480, ketones 3 plus, ph 7.1. insulin rate and potassium");
   is("acute-kidney-injury", "creatinine 1.1 to 3.2 in 2 days after diarrhoea. what now"); not("acute-kidney-injury", "loose stools 8 times, creatinine 1.0 to 1.1");
   is("febrile-seizure-india", "9 month baby fever 39.5, first fit 2 minutes, now playing. tests needed?"); not("febrile-seizure-india", "2 yr fever, first fit, neck stiff and drowsy", "fever and first fit 40m");

@@ -22,7 +22,9 @@ for (const f of readdirSync(SRC).sort()) {
   if (!f.endsWith(".json")) continue;
   let g; try { g = JSON.parse(readFileSync(join(SRC, f), "utf8")); } catch (e) { console.error("skip (bad JSON):", f); continue; }
   if (!g || !g.generic) continue;
-  drugs.push(parseDrug(g));
+  const d = parseDrug(g);
+  d.label = /\bfda\b|dailymed/i.test(JSON.stringify(g.refs || ""));   // the monograph cites the US drug label
+  drugs.push(d);
 }
 drugs.sort((a, b) => a.name.localeCompare(b.name));
 
@@ -31,7 +33,7 @@ const ship = {
   version: new Date().toISOString().slice(0, 10),
   source: "worker/data/gold (StewardMD monographs)",
   drugs: drugs.map((d) => ({
-    n: d.name, c: d.cls, k: d.kind, q: d.quick,
+    n: d.name, c: d.cls, k: d.kind, q: d.quick, lb: d.label ? 1 : undefined,
     rows: d.rows.map((r) => ({ k: r.kind, pop: r.pop, b: r.basis, ctx: r.c, rt: r.r, d: r.d, t: r.t, note: r.n,
       p: r.parts.map((p) => ({ per: p.per, lo: p.lo, hi: p.hi, u: p.unit, tm: p.time, l: p.label, up: p.upTo || undefined, src: p.src })),
       cap: r.caps.map((c) => ({ v: c.value, u: c.unit, per: c.per || undefined, tm: c.time, src: c.src })) })),

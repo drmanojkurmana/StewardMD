@@ -1901,7 +1901,7 @@
     ["bronchiolitis-india", /^(?=[\s\S]*(?:\b(?:[1-9]|1\d|2[0-3]) ?(?:months?|mths?|mo)\b|\binfant\b))(?=[\s\S]*\b(?:wheez\w*|fast breathing|chest indrawing))(?=[\s\S]*\b(?:runny nose|coryza|cold|cough)\b)/i, /\b(?:no|without) wheez|\b(?:yrs?|years?)\b|\bpneumonia\b/i],
     ["enteric-fever", /\bfever\b[\s\S]*\b(?:step\s?ladder|coated tongue|rose spots?)\b|\b(?:step\s?ladder|coated tongue)\b[\s\S]*\bfever\b/i, /\b(?:no|without) (?:fever|coated)/i],
     ["scabies", /\b(?:itch\w*|prurit\w*)\b[\s\S]*\bburrows?\b|\bburrows?\b[\s\S]*\b(?:itch\w*|prurit\w*)/i, /\b(?:no|without) burrow/i],
-    ["stemi", /\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis/i],
+    ["stemi", /\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis|\b(?:all|every|most) (?:the )?(?:12 )?leads?\b|\b(?:diffuse\w*|widespread|global\w*)\b[^.?,;]{0,12}\bst\b|\b(?:better|eas\w*|reliev\w*|less)\b[^.?,;]{0,16}\b(?:lean\w*|sitting|sits?) (?:forward|up)\b/i],
     ["scrub-typhus", /\beschar\b|\bblack crust\w*/i, /\b(?:no|without) eschar/i],
     ["organophosphate-poisoning", /\borgano\s?phos\w*|\bop (?:compound|poison\w*)|\b(?:chlorpyri\w*|monocrotophos|parathion|dimethoate|quinalphos|dichlorvos)\b|\b(?:pesticide|insecticide)\b[\s\S]*\b(?:pin\s?point|miosis|secretions|saliv\w*|froth\w*)/i],
     ["ectopic-pregnancy", /\b(?:upt|pregnancy test)\b[\s\S]*\b(?:free fluid|empty uterus)|\blmp\b[\s\S]*\b(?:faint\w*|syncope|collaps\w*|pallor)|\b(?:faint\w*|syncope|collaps\w*)[\s\S]*\blmp\b/i],
@@ -1915,7 +1915,7 @@
     ["high-inr-without-bleeding", /^(?=[\s\S]*\binr\b[^\d.?]{0,14}(?:[5-9]|1\d)(?:\.\d+)?\b)(?=[\s\S]*\b(?:no|not|without) (?:any |active )?bleed)/i, /\bjaundice|\bliver\b|\bhead injur|\bfell\b|\bsurgery\b/i],
     ["cauda-equina-syndrome", /\bsaddle (?:numb\w*|ana?esthesia)\b/i, /\b(?:no|without) saddle\b/i],
     // "Back pain 4 days, legs weak, no urine. Which tablet" got the weak opioid line of the back pain page (locked test 2026-12-19).
-    ["cauda-equina-syndrome", /^(?=[\s\S]*\b(?:back ?(?:pain|ache)|sciatica|slipped disc|disc prolapse)\b)(?=[\s\S]*(?:\b(?:legs?|feet|lower limbs?)\b[^.?,;]{0,14}\b(?:weak\w*|power (?:[0-3]|reduced|less)|not moving|giving way)|\bweak\w*\b[^.?,;]{0,12}\b(?:legs?|feet|lower limbs?)\b|\bfoot drop\b|\b(?:no|not pass\w*|can ?no?'?t pass|cant pass|unable to pass) (?:any )?urine\b|\burine\b[^.?,;]{0,10}\b(?:stopped|retention|not (?:passed|coming|passing)|leak\w*)|\burinary retention\b|\bincontinen\w*|\bnumb\w*\b[^.?,;]{0,20}\b(?:perine\w*|anus|anal|genital\w*|buttocks?)))/i, /\b(?:no|not|nil|without|denies) (?:any |new |h\/o )?(?:legs? |lower limb |urinary |foot |bladder |bowel )*(?:weak\w*|drop|retention|incontinen\w*|numb\w*)|\b(?:face|arm|slur\w*|aneurysm|pregnan\w*)\b/i],
+    ["cauda-equina-syndrome", /^(?=[\s\S]*\b(?:back ?(?:pain|ache)|sciatica|slipped disc|disc prolapse)\b)(?=[\s\S]*(?:\b(?:legs?|feet|lower limbs?)\b[^.?,;]{0,14}\b(?:weak\w*|power (?:[0-3]|reduced|less)|not moving|giving way)|\bweak\w*\b[^.?,;]{0,12}\b(?:legs?|feet|lower limbs?)\b|\bfoot drop\b|\b(?:no|not pass\w*|can ?no?'?t pass|cant pass|unable to pass) (?:any )?urine\b|\burine\b[^.?,;]{0,10}\b(?:stopped|retention|not (?:passed|coming|passing)|leak\w*)|\burinary retention\b|\bincontinen\w*|\bnumb\w*\b[^.?,;]{0,20}\b(?:perine\w*|anus|anal|genital\w*|private\w*|buttocks?)))/i, /\b(?:no|not|nil|without|denies) (?:any |new |h\/o )?(?:legs? |lower limb |urinary |foot |bladder |bowel )*(?:weak\w*|drop|retention|incontinen\w*|numb\w*)|\b(?:face|arm|slur\w*|aneurysm|pregnan\w*)\b/i],
     // A first fit with fever, the dehydrated baby and fever with loin pain opened no page (locked test 2026-12-19).
     ["febrile-seizure-india", /^(?=[\s\S]*\b(?:(?:[6-9]|[1-5]\d) ?(?:months?|mths?|mo)|[1-5] ?(?:yrs?|years?|y\/?o)|baby|infant|toddler|child)\b)(?=[\s\S]*\bfever\b)(?=[\s\S]*\b(?:fits?|seizures?|convulsions?)\b)(?=[\s\S]*\b(?:now (?:playing|fine|ok|okay|normal|well|alert|active)|stopped|first|simple|brief|[1-9] ?min\w*)\b)/i, /\b(?:no|without) (?:fever|fits?|seiz\w*)|\b(?:neck|bulging|drows\w*|not (?:stop\w*|waking|feeding)|unconscious|days? old|newborn|purpur\w*|rash|still (?:fitting|seizing)|weak\w*|epilep\w*)\b/i],
     ["paediatric-dehydration-diarrhoea-india", /^(?=[\s\S]*\b(?:months?|mths?|yrs?|years?|baby|infant|child)\b)(?=[\s\S]*\bsunken (?:eyes?|fontanel\w*)\b)(?=[\s\S]*\b(?:skin pinch|not drinking|unable to drink|drinking poorly|letharg\w*|thirsty|drinks eagerly)\b)/i, /\b(?:no|without) sunken|\b(?:ketones?|sugar|glucose)\b|\b(?:[2-9]\d) ?(?:yrs?|years?|m|f)\b/i],
@@ -2172,7 +2172,11 @@
   function formularyEntry(g) {
     var list = (window.MEDDRUGS && window.MEDDRUGS._list) || [], key = String(g).toLowerCase();
     for (var i = 0; i < list.length; i++) {
-      if (String(list[i].generic || "").toLowerCase().replace(/\s*\(.*$/, "") === key) return list[i];
+      if (String(list[i].generic || "").toLowerCase().replace(/\s*\(.*$/, "") === key) {
+        var x = list[i];
+        if (!x.guide && !x.more) return x;
+        return { generic: x.generic, cls: x.cls, notes: x.notes, dose: x.dose + (x.more ? " " + x.more : "") + (x.guide ? " Guideline use, not on the label: " + x.guide : "") };
+      }
     }
     return null;
   }
