@@ -286,8 +286,13 @@ try {
       await shot(`${tag}-biceps-card`);
 
       /* Test me */
+      const STAGE_H = `document.querySelector('.am-root.on .am-stage-wrap').getBoundingClientRect().height`;
+      const learnH = await ev(STAGE_H);
       await click('.am-root.on .am-seg [data-tab="test"]'); await sleep(700);
       ok(await ev(`!!${T}.S.test && ${T}.S.test.qs.length === 6`), `${tag}: Test me has 6 questions`);
+      const testH = await ev(STAGE_H), sideP = size.width >= 900 && size.width >= size.height;
+      ok(sideP ? testH >= learnH - 1 : testH > learnH + 60, `${tag}: Test me gives the 3D view more room (${Math.round(learnH)} to ${Math.round(testH)} px)`);
+      ok(await ev(`getComputedStyle(document.querySelector('.am-root.on .am-hud')).display === 'none'`), `${tag}: Test me hides the effort bars`);
       await shot(`${tag}-biceps-test`);
       const mcqAt = await ev(`${T}.S.test.qs.findIndex((q) => q.type === 'mcq')`);
       await ev(`(${T}.S.test.i = ${mcqAt}, ${T}.S.test.answered = false, ${T}.renderTest(), 1)`); await sleep(300);
@@ -327,6 +332,10 @@ try {
         await click('.am-root.on .am-vtop [data-am="info"]'); await sleep(400);
         ok(await ev(`/CC BY 4\\.0/.test(document.querySelector('.am-infop').innerText)`), `${tag}: the i button shows the model credit and licence`);
         await shot(`${tag}-info`);
+        const done = await ev(`(() => { const r = document.querySelector('.am-infop .am-done').getBoundingClientRect(); return { t: r.top, b: r.bottom, h: innerHeight }; })()`);
+        ok(done.t >= 0 && done.b <= done.h, `${tag}: the info sheet's Done button is on screen (${JSON.stringify(done)})`);
+        await click('.am-root.on .am-infop .am-done'); await sleep(200);
+        ok(await ev(`!document.querySelector('.am-infop')`), `${tag}: Done closes the info sheet`);
         await ev(`(window.ANATOMOTION.back(), 1)`); await sleep(200);
       }
 
