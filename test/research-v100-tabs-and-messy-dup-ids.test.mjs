@@ -25,6 +25,8 @@ test("v100 owner tab order: every navigation tab ALWAYS displays icon + text lab
   assert.ok(rj.includes(".rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-lbl { display: inline; }"), "mobile CSS must explicitly keep tab text labels visible");
   assert.ok(rj.includes("tabIconSvg(name) + '<span class=\"rmd-tab-lbl\">' + esc(shownLabel) + '</span></button>'"), "every tab button must render icon + text label");
   assert.ok(rj.includes("min-width: 44px; min-height: 44px;"), "mobile tabs must preserve >=44px tap targets");
+  assert.ok(rj.includes('manuscript: "Paper"') && rj.includes('checklist: "Check"') && rj.includes('masterchart: "Chart"'), "compact whole-word pill labels prevent mid-word clipping on 390px");
+  assert.ok(rj.includes("var shownLabel = pillLabel;"), "consistent whole-word icon+text labels across active and inactive tabs");
 });
 
 const COLS = ["patient_id", "age", "dose", "outcome"];
