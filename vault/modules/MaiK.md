@@ -729,3 +729,9 @@ A Knowledge Base link card now counts as a chat turn, so "she is pregnant" after
 protocol's matching lines in the model's evidence. High and low sugar answer straight from the stored protocol (`urgentId`). A dose with no
 drug named is removed (`dropNoDrug`). The `CLUES` patterns were tuned on the owner's 15 question sets, so those sets are not an independent
 test of the matching. Clinical sign-off of the patterns is pending.
+
+## Tools opened from the doctor's words (2026-12-19)
+`edge-router.js` `toolAsk()` / `calcAsk()` decide; `clinical-params.js` reads the numbers; `calc-prefill.js` fills them;
+`home.js` `maikEdgeRender` / `maikEdgeAutoOpen` draw and open. A chip that must pass the tool rules uses `data-maik-send`
+(as if typed); `data-maik-q` goes straight to the model. The chat body empties on close and is restored on open, so a test
+must reopen MaiK before reading the card. Tests: `test/edge-tool-asks.test.mjs`, `test/run-maik-calc-prefill-ui.mjs`.

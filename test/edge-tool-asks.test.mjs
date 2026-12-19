@@ -1,0 +1,52 @@
+/* Owner 2026-12-19: "tell crcl" with the values typed fills and opens the calculator; every tool opens by rule.
+ * node --test test/edge-tool-asks.test.mjs */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+globalThis.window = globalThis;
+globalThis.document = { createElement: () => ({ style: {}, setAttribute() {}, appendChild() {}, addEventListener() {} }), addEventListener() {},
+  getElementById: () => null, querySelector: () => null, body: { appendChild() {}, classList: { add() {}, remove() {} } }, head: { appendChild() {} } };
+globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+globalThis.SMD_HOME_TOOLS = () => [["antibiogram", "Antibiogram"], ["icu", "ICU & Ward"], ["insulin", "Insulin"], ["interactions", "Scan Meds"], ["adultref", "Adult normal values"], ["dosecalc", "Dose calculator"]].map(([act, tt]) => ({ act, tt, sub: "" }));
+globalThis.SMD_DRUGLINK = { drugsIn: (t) => (String(t).match(/insulin|paracetamol|metformin|enoxaparin|vancomycin/gi) || []).map((d) => ({ generic: d.toLowerCase(), typed: d, name: d })) };
+["calculators.js", "calculators-ext.js", "clinical-params.js", "calc-prefill.js", "search.js", "edge-runtime.js", "edge-router.js"].forEach((f) => vm.runInThisContext(fs.readFileSync(path.join(ROOT, f), "utf8"), { filename: f }));
+const R = (q) => globalThis.SMD_EDGE.rules(q);
+const val = (r) => Number(globalThis.MEDCALC.run(r.id, r.prefill.prefill).value);
+
+test("CrCl: the owner's own sentence is read, filled and ready to open", () => {
+  for (const q of ["his Age is 53 and creat is 1.0 weight is 63kgs tell crcl", "53 year old male creatinine 1.0 weight 63 kg crcl?", "53/M wt 63 kg creat 1 crcl batao"]) {
+    const r = R(q); assert.equal(r && r.id, "crcl", q); assert.equal(r.go, true, q); assert.equal(val(r), 76, q);
+  }
+});
+test("no weight: CKD-EPI 2021, and the card says why; a child gets Schwartz", () => {
+  const r = R("his age is 53 and creat is 1.0 tell crcl"); assert.equal(r.id, "ckdepi"); assert.equal(r.go, true); assert.equal(val(r), 90); assert.match(r.note, /No weight/);
+  assert.equal(R("8 year old boy creat 0.6 egfr").id, "schwartz");
+});
+test("sex is never assumed: not stated means not opened by itself", () => {
+  const r = R("age 53 creat 1.0 weight 63 kg crcl"); assert.equal(r.id, "crcl"); assert.equal(r.go, false); assert.deepEqual(r.prefill.notStated, ["Sex"]);
+  assert.ok(R("mother is ill, her age 53 creat 1.0 weight 63 kg crcl") === null);
+});
+test("common calculators fill from ordinary typing", () => {
+  const ok = [["qtc for qt 400 hr 90 male", "qtc"], ["sodium 128 glucose 500 corrected sodium", "corr_na"], ["bsa for 60kg 160cm", "bsa"], ["ideal body weight 170 cm male", "ibw"],
+    ["serum osmolality na 140 glucose 180 bun 14", "osm"], ["abg ph 7.2 pco2 30 hco3 12", "abg_analyzer"], ["60 yr female creatinine 2.1 what is her gfr", "ckdepi"], ["egfr for 45m creat 1.8", "ckdepi"]];
+  for (const [q, id] of ok) { const r = R(q); assert.equal(r && r.id, id, q); assert.equal(r.go, true, q + " " + JSON.stringify(r.prefill)); }
+  assert.equal(R("curb65 78 confused RR 32 BP 88/50 urea 9").id, "curb65");
+});
+test("a unit that is not the input's own is never filled in", () => {
+  assert.equal(R("abg ph 7.2 pco2 4 kpa hco3 12"), null);
+});
+test("a value that is GIVEN is not a request: these go on to MaiK", () => {
+  for (const q of ["crcl 30 vancomycin dose", "egfr 25 metformin", "gcs 8 intubate?", "bmi 40 surgery risk", "65f ckd crcl 25 enoxaparin dose", "when to stop metformin by egfr",
+    "53m creat 1.0, weight 63 kg, uti. which antibiotic", "creat rose from 1.0 to 2.4 after contrast, what to do", "egfr 25", "map of india", "insulin in dka", "how to treat dka", "start insulin 10 units",
+    "how much insulin in dka", "types of insulin", "klebsiella resistance mechanism", "normal range of bp in pregnancy", "paracetamol dose for 12 kg child"]) assert.equal(R(q), null, q);
+});
+test("tools open by rule", () => {
+  const ok = [["insulin dose calculator", "insulin"], ["how much insulin to start 80kg type 2 dm sugar 300", "insulin"], ["sliding scale for sugar 280", "insulin"], ["show local antibiogram for e coli", "antibiogram"],
+    ["which antibiotic is klebsiella sensitive to in my hospital", "antibiogram"], ["drug interactions", "interactions"], ["open icu", "icu"], ["what is the normal potassium range", "adultref"], ["paracetamol dose for 3 year old child 14 kg", "dosecalc"]];
+  for (const [q, id] of ok) { const r = R(q); assert.equal(r && r.kind + ":" + r.id, "tool:" + id, q); assert.equal(r.go, true, q); }
+  assert.equal(R("find icd of acute appendicitis").id, "acute appendicitis");
+});

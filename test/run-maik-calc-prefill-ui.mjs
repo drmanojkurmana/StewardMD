@@ -57,7 +57,7 @@ try {
   ok(ready, "the app, MaiK, the calculators, the parser and the prefill mapper load");
   await ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); return 1;`);
   await openMaik();
-  await ev(`window.__aiCalls = 0; var _f = window.fetch; window.fetch = function (u, o) { try { if (String(u).indexOf("/api/ai") > -1) window.__aiCalls++; } catch (e) {} return _f.apply(this, arguments); }; return 1;`);
+  await ev(`window.__aiCalls = 0; var _f = window.fetch; window.fetch = function (u, o) { try { if (String(u).indexOf("/api/ai") > -1 && !/\\/(health|usage)/.test(String(u))) { window.__aiCalls++; window.__aiUrl = String(u); } } catch (e) {} return _f.apply(this, arguments); }; return 1;`);
 
   // ── flag OFF (default): behaviour unchanged ──
   await ev(`localStorage.removeItem("smd_calc_prefill"); return 1;`);
@@ -70,13 +70,15 @@ try {
   ok(await ev(`var r = __MAIK_TEST.route("meld 3.0 bili 3.2 inr 1.8 creat 2.1 na 128", null); return r.calc && r.calc.id;`) === "meld3", "the score VERSION is kept: 'meld 3.0 ...' opens MELD 3.0");
 
   await ev(`var q=document.getElementById("maikQ"); q.value="crcl 72F 58kg cr 1.4"; q.dispatchEvent(new Event("input",{bubbles:true})); document.getElementById("maikSend").click(); return 1;`);
-  await sleep(1000);
+  await sleep(2500);
+  ok(await overlayOn() === true, "every value was given: the calculator opens by itself");
+  await closeCalc(); await openMaik();
   const card = String(await ev(`var c=[].slice.call(document.querySelectorAll("#maikBody .maik-calc")).pop(); return c ? c.innerText : "";`));
   ok(/From your words/.test(card), "the card shows the values it found");
   ok(/Age:\s*72/.test(card) && /Weight:\s*58 kg/.test(card) && /Serum creatinine:\s*1\.4 mg\/dL/.test(card) && /Sex:\s*Female/.test(card), "each value is listed with its unit");
   ok(/"cr 1\.4"/.test(card), "with the exact words it came from");
   ok(/Result:\s*33 mL\/min/.test(card), "the result is the calculator's own (33 mL/min)");
-  ok(await ev(`return window.__aiCalls;`) === 0, "ZERO paid model calls");
+  ok(await ev(`return window.__aiCalls;`) === 0, "ZERO paid model calls " + await ev(`return window.__aiUrl || "";`));
 
   await ev(`[].slice.call(document.querySelectorAll('#maikBody [data-maik-calc="crcl"][data-maik-calcq]')).pop().click(); return 1;`); await sleep(700);
   ok(await overlayOn() === true, "tapping 'with these values' opens the calculator");

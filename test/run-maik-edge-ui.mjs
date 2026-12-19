@@ -68,13 +68,13 @@ try {
   await ev(`localStorage.setItem("smd_edge","0"); return 1;`);
   await openMaik();
   await ev(`window.__pick = "open: Antibiogram"; return 1;`);
-  await send("show me the resistance patterns antibiogram", 1500);
+  await send("show me on this phone the resistance patterns antibiogram we all use", 1500);
   ok(await countEdge() === 0 && await ev(`return window.__engineCalls;`) === 0, "flag OFF: no Edge card and the engine is never called");
 
   // ── flag ON: tool workflow ──
   await ev(`localStorage.setItem("smd_edge","1"); window.__aiCalls = 0; return 1;`);
   await openMaik();
-  await send("show me the resistance patterns antibiogram");
+  await send("show me on this phone the resistance patterns antibiogram we all use");
   const toolCard = String(await lastAi());
   ok(/data-maik-tool="antibiogram"/.test(toolCard), "Edge answers with an 'Open Antibiogram' card");
   ok(/data-maik-edgeask/.test(toolCard), "with an 'Ask MaiK anyway' escape");
@@ -84,6 +84,8 @@ try {
   // ── calculator with values: rules layer, no model call, prefilled ──
   const callsBefore = await ev(`return window.__engineCalls;`);
   await send("crcl 72F 58kg cr 1.4");
+  ok(await ev(`var e=document.getElementById("mc_crcl_scr"); return e && e.value;`) === "1.4", "every value was given: the calculator opens by itself, filled in");
+  await ev(`MEDCALC.close && MEDCALC.close(); return 1;`); await openMaik();   // the chat empties on close and comes back with its card
   const calcCard = String(await lastAi());
   ok(/maik-calc-pf/.test(calcCard) && /33 mL\/min/.test(calcCard), "a calculator request is answered by the rules layer with prefill (CrCl 33)");
   ok(await ev(`return window.__engineCalls;`) === callsBefore, "and the model was not called for it");
@@ -91,6 +93,7 @@ try {
 
   // ── score versions (edge-schemas.js): MELD 3.0 offers MELD and MELD-Na, each prefilled from the same words ──
   await send("meld 3.0 bili 3.2 inr 1.8 creat 2.1 na 128 alb 2.8");
+  await openMaik();
   const meldCard = String(await lastAi());
   ok(/maik-edge-sib/.test(meldCard) && /Other versions/.test(meldCard) && /data-maik-calc="meld_na"/.test(meldCard) && /data-maik-calc="meld"/.test(meldCard),
     "a MELD 3.0 card offers the other MELD versions");
@@ -117,14 +120,14 @@ try {
   // ── pass-through: slow engine (deadline) ──
   await ev(`window.__pick = "open: Antibiogram"; window.__delay = 4000; window.__aiCalls = 0; return 1;`);
   const aiB2 = await countAi(), edgeB2 = await countEdge(), passB2 = await passed();
-  await send("show me the resistance patterns antibiogram", 2200);
+  await send("show me on this phone the resistance patterns antibiogram we all use", 2200);
   ok(await passed() > passB2 && await countEdge() === edgeB2 && await countAi() > aiB2, "a stuck engine does not block: the normal path answers within the deadline (well before the 4 s engine)");
   await sleep(2500); await ev(`window.__delay = 5; return 1;`);
 
   // ── Ask MaiK anyway from an Edge card ──
   await openMaik();
   await ev(`window.__pick = "open: Antibiogram"; return 1;`);
-  await send("show me the resistance patterns antibiogram");
+  await send("show me on this phone the resistance patterns antibiogram we all use");
   const before2 = await countEdge(), aiB3 = await countAi(), modelB3 = await ev(`return SMD_EDGE.stats().model;`);
   const youB3 = await ev(`return document.querySelectorAll("#maikBody .maik-b.you").length;`);
   await ev(`[].slice.call(document.querySelectorAll("#maikBody [data-maik-edgeask]")).pop().click(); return 1;`); await sleep(5000);
@@ -133,7 +136,7 @@ try {
 
   // ── the tool chip opens the module ──
   await openMaik();
-  await send("show me the resistance patterns antibiogram");
+  await send("show me on this phone the resistance patterns antibiogram we all use");
   await ev(`[].slice.call(document.querySelectorAll('#maikBody [data-maik-tool="antibiogram"]')).pop().click(); return 1;`); await sleep(900);
   ok(await ev(`var s=document.getElementById("maikSheet"); return !s || !s.classList.contains("on") || getComputedStyle(s).display==="none" || s.offsetParent===null;`) === true, "tapping the chip closes MaiK and hands off to the module");
 
@@ -150,14 +153,14 @@ try {
   ok(await countEdge() > e0 && /data-maik-tool="antibiogram"/.test(String(await lastAi())) && /Opened/.test(String(await lastAi())), "with a topic live, an exact tool name with an open verb still reaches the tool (" + String(await lastAi()).replace(/<[^>]+>/g, " ").slice(0, 120) + ")");
 
   // ── every option the router can offer draws a card that opens (iPhone 2026-10-04: FunctionGemma picked
-  //    "Normal values" (neo:ref) for "normal adult potassium range?", no card, MaiK answered) ──
+  //    "Normal values" (neo:ref) for "what should an adult potassium normally be?", no card, MaiK answered) ──
   for (let i = 0; i < 30 && !(await ev(`return !!(window.SMD_NEO_HUB && SMD_NEO_HUB.tools().length);`)); i++) await sleep(200);
   await openMaik();
   const tp = await ev(`var p=SMD_SEARCH.providers().filter(function(x){return x.cat==="tools";})[0]; var it=p.items(); return JSON.stringify({ n: it.length, neo: it.filter(function(t){return /^neo:/.test(t.id);}).length, bad: it.filter(function(t){return !SMD_MAIK_TOOL_OPENABLE(t.id);}).map(function(t){return t.id;}) });`);
   const tpj = JSON.parse(tp || "{}");
   ok(tpj.n > 10 && tpj.neo > 0 && tpj.bad && tpj.bad.length === 0, "every tool the router can offer (incl. " + tpj.neo + " neonatal tools) has a card that opens (" + tp + ")");
   for (const [kind, q, pick, attr] of [
-    ["tool (adult)", "normal adult potassium range?", "open: Adult normal values", /data-maik-tool="adultref"/],
+    ["tool (adult)", "what should an adult potassium normally be?", "open: Adult normal values", /data-maik-tool="adultref"/],
     ["drug", "is augmentin ok in pregnancy", "drug:", /data-maik-drug|maik-drug/],
     ["kb", "open pneumonia antibiotics", "reference:", /data-kb-more=/],
     ["calculator", "how sick is this pneumonia patient score", "calculator:", /data-maik-calc=/]

@@ -63,6 +63,19 @@ try {
   // Asked from a chat opened on top of PrepNucleus: it moves there instead of doing nothing.
   await openMaik(); await ask("10 mcqs on dengue"); const d = await see(/Dengue/i);
   ok(/Dengue/i.test(d.text) && d.top && !d.sheet, "with PrepNucleus already open, the new topic opens" + (/Dengue/i.test(d.text) ? "" : " | saw: " + d.text.slice(0, 160)));
+  // No topic anywhere: MaiK asks which, and every subject button opens that subject (not a search miss).
+  const anyTopic = async () => { await ev(`PREP.close(); return 1;`); await sleep(500); await openMaik(); await ev(`__MAIK_TEST.setTopic(null); return 1;`); await ask("give me mcqs"); await sleep(900); };
+  await anyTopic();
+  const subs = JSON.parse(await ev(`return JSON.stringify([].slice.call(document.querySelectorAll("#maikBody .maik-b.ai")).pop().innerText.indexOf("Which subject or topic?") < 0 ? [] : [].slice.call([].slice.call(document.querySelectorAll("#maikBody .maik-b.ai")).pop().querySelectorAll("[data-maik-send]")).map(function(b){return b.textContent;}));`));
+  ok(subs.length >= 8, "MCQs with no topic: MaiK asks which subject or topic (" + subs.join(", ") + ")");
+  for (const s of subs) {
+    if (s !== subs[0]) await anyTopic();
+    await ev(`[].slice.call(document.querySelectorAll("#maikBody [data-maik-send]")).filter(function(b){return b.textContent===${JSON.stringify(s)};}).pop().click(); return 1;`);
+    const o = await see(new RegExp(s, "i"));
+    ok(new RegExp("^\\W*(\\w+\\W+){0,6}?" + s, "i").test(o.text) && o.top && !o.sheet, `button "${s}" opens it | ` + o.text.replace(/\s+/g, " ").slice(0, 110));
+  }
+  await anyTopic(); await ask("heart failure"); const hf = await see(/Heart failure/i);
+  ok(/Heart failure/i.test(hf.text) && hf.top && !hf.sheet, "a typed topic is the answer to that question");
   if (process.env.SHOT) { await sleep(4000); const r = await call("Page.captureScreenshot", { format: "png" }); (await import("node:fs")).writeFileSync(process.env.SHOT, Buffer.from(r.result.data, "base64")); }
 } catch (e) { console.log("❌ " + (e && e.stack || e)); fails++; }
 finally { try { ws.close(); } catch {} chrome.kill(); if (serveProc) serveProc.kill(); }
