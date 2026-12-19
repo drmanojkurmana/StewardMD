@@ -699,7 +699,7 @@ test("simple vivax leads with chloroquine, severe vivax with IV artesunate, on b
 test("fresh questions 2026-12-19: emergencies and stable COPD open their page, near misses do not", () => {
   const is = (id, ...qs) => qs.forEach((q) => assert.equal(chat(q)[0], id, q)), not = (id, ...qs) => qs.forEach((q) => assert.notEqual(chat(q)[0], id, q));
   is("copd-stable-management", "68m copd stable, breathless on walking. which inhaler"); is("copd-exacerbation", "copd patient more breathless, sputum, spo2 82", "known copd was stable, now worse, spo2 80");
-  is("acute-bacterial-meningitis", "fever with rash not fading on glass, 6 yr, drowsy. give what"); not("acute-bacterial-meningitis", "fever, petechiae, platelets 20000, dengue positive", "rash fades on pressure, fever");
+  is("fever-in-under-5s", "fever with rash not fading on glass, 6 yr, drowsy. give what"); is("acute-bacterial-meningitis", "22m fever, rash not fading on glass, drowsy"); not("fever-in-under-5s", "fever, rash not fading on glass, diabetic, 6 yr, drowsy"); not("acute-bacterial-meningitis", "fever, petechiae, platelets 20000, dengue positive", "rash fades on pressure, fever");
   is("acute-ischaemic-stroke", "60m left face droop, arm weak 1 hr, sugar 110. next step"); not("acute-ischaemic-stroke", "face droop and arm weak 20 min, now fully normal", "face droop, cannot close eye, arm normal", "face droop arm weak 1 hr, ct shows bleed", "left arm weak, slurred 1 hr, sugar 38");
   is("acute-urinary-retention", "75m not passing urine since night, lower belly swelling. what to do"); is("cauda-equina-syndrome", "back pain, legs weak, not passed urine, bladder full");
   is("spontaneous-pneumothorax", "24m tall thin, sudden right chest pain, pneumothorax 3 cm on xray, breathless");
