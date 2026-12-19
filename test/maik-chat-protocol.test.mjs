@@ -90,9 +90,9 @@ test("a non ST elevation MI is never given the STEMI protocol (2026-12-19)", () 
   assert.equal(chat("st elevation mi what next")[0], "stemi");
 });
 test("torsion, pyloric stenosis, hyperemesis, cluster headache, rheumatic fever and child iron deficiency have their own page (2026-12-19)", async () => {
-  const text = async (q) => ((await CARDS.answer(q, [], () => false)) || {}).text || "";
+  const text = async (q) => (((await CARDS.answer(q, [], () => false)) || {}).text || "").replace(/\*\*/g, "");
   assert.match(await text("testicular torsion management"), /do not wait for an ultrasound/i);
-  assert.match(await text("pyloric stenosis treatment"), /normal bicarbonate/i);
+  assert.match(await text("pyloric stenosis treatment"), /before the bicarbonate is normal/i);
   assert.match(await text("hyperemesis gravidarum treatment"), /thiamine/i);
   assert.match(await text("cluster headache treatment"), /12 L\/min[\s\S]*sumatriptan 6 mg/i);
   assert.match(await text("rheumatic fever treatment"), /600,000 units[\s\S]*1,200,000 units/);
@@ -101,4 +101,26 @@ test("torsion, pyloric stenosis, hyperemesis, cluster headache, rheumatic fever 
   const mine = ["testicular-torsion", "infantile-pyloric-stenosis", "hyperemesis-gravidarum", "cluster-headache", "acute-rheumatic-fever", "iron-deficiency-anaemia-child"];
   for (const q of ["ovarian torsion treatment", "cannabinoid hyperemesis syndrome treatment", "migraine treatment", "acute angle closure glaucoma treatment", "rheumatoid arthritis treatment", "iron deficiency anaemia in adults treatment", "gastric outlet obstruction treatment", "scarlet fever treatment"])
     assert.ok(!mine.includes(chat(q)[0]), q);
+});
+test("myasthenia gravis, lung abscess and urinary retention have their own page (2026-12-19)", async () => {
+  const text = async (q) => (((await CARDS.answer(q, [], () => false)) || {}).text || "").replace(/\*\*/g, "");
+  assert.match(await text("myasthenia gravis treatment"), /15 to 30 mg orally 3 to 4 times daily/);
+  assert.match(await text("myasthenia gravis treatment"), /choking or difficulty swallowing/i);
+  assert.match(await text("lung abscess treatment"), /1\.2 g IV every 6 to 8 hours[\s\S]*3 g IV every 6 hours/);
+  assert.match(await text("lung abscess treatment"), /4 to 6 weeks/);
+  assert.match(await text("urinary retention management"), /catheterise immediately[\s\S]*cauda equina/i);
+  same("myasthenia-gravis", "myasthenia gravis treatment");
+  same("lung-abscess", "lung abscess which antibiotic");
+  same("acute-urinary-retention", "acute urinary retention management");
+  // Neighbours keep their own route.
+  same("myasthenic-crisis", "myasthenic crisis management");
+  same("benign-prostatic-hyperplasia", "bph treatment");
+  // A danger sign beats the illness name.
+  for (const q of ["myasthenia gravis patient breathless", "myasthenia gravis with difficulty swallowing", "known myasthenia, cant swallow tablets"]) assert.equal(chat(q)[0], "myasthenic-crisis", q);
+  assert.equal(chat("myasthenia gravis, no breathlessness, treatment")[0], "myasthenia-gravis");
+  assert.equal(chat("urinary retention with leg weakness and saddle numbness")[0], "cauda-equina-syndrome");
+  assert.equal(chat("urinary retention, no saddle numbness")[0], "acute-urinary-retention");
+  const mine = ["myasthenia-gravis", "lung-abscess", "acute-urinary-retention"];
+  for (const q of ["empyema treatment", "pulmonary tuberculosis treatment", "aspiration pneumonia treatment", "liver abscess treatment", "skin abscess treatment", "brain abscess treatment", "lambert eaton syndrome treatment", "congenital myasthenia treatment", "urinary incontinence treatment", "co2 retention in copd", "saddle numbness and urinary retention"])
+    assert.ok(!mine.includes(chat(q)[0]), q + " -> " + chat(q)[0]);
 });

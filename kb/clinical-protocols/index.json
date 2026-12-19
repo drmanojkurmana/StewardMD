@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "54fbe562f6c2",
- "count": 267,
+ "version": "07b63fe679c4",
+ "count": 270,
  "subjects": [
   {
    "key": "emergency",
@@ -21,7 +21,7 @@
   {
    "key": "respiratory",
    "label": "Respiratory Medicine",
-   "count": 13
+   "count": 14
   },
   {
    "key": "infectious-disease",
@@ -46,7 +46,7 @@
   {
    "key": "neurology",
    "label": "Neurology",
-   "count": 16
+   "count": 17
   },
   {
    "key": "toxicology",
@@ -86,7 +86,7 @@
   {
    "key": "urology",
    "label": "Urology",
-   "count": 4
+   "count": 5
   },
   {
    "key": "anaesthesia",
@@ -103,7 +103,7 @@
   {
    "key": "international",
    "label": "International",
-   "count": 233
+   "count": 236
   },
   {
    "key": "india",
@@ -1702,9 +1702,6 @@
     "finasteride",
     "dutasteride",
     "5-ARI",
-    "acute urinary retention",
-    "AUR",
-    "TWOC",
     "TURP",
     "HoLEP"
    ],
@@ -4580,6 +4577,28 @@
    "status": "ai_drafted"
   },
   {
+   "id": "lung-abscess",
+   "title": "Lung abscess",
+   "subject": "respiratory",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "lung abscess",
+    "pulmonary abscess",
+    "cavitating pneumonia",
+    "lung cavity with air fluid level",
+    "foul smelling sputum"
+   ],
+   "summary": "A pus-filled cavity in the lung, usually after aspiration. Treat with IV antibiotics that cover anaerobes, then change to oral once improving. Expect weeks of treatment, not days. Look for tuberculosis, a blocked bronchus and cancer, and get a drainage or surgical opinion if it is large or not settling.",
+   "sources": [
+    "Ministry of Health Malaysia 2024",
+    "Journal of Thoracic Disease 2024",
+    "Case series and review 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "major-haemorrhage-trauma",
    "title": "Major haemorrhage in trauma (massive transfusion)",
    "subject": "surgery-trauma",
@@ -4908,6 +4927,30 @@
    "status": "ai_drafted"
   },
   {
+   "id": "myasthenia-gravis",
+   "title": "Myasthenia gravis (stable or newly diagnosed)",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "myasthenia gravis",
+    "MG",
+    "ocular myasthenia",
+    "generalised myasthenia",
+    "pyridostigmine",
+    "MuSK myasthenia"
+   ],
+   "summary": "Weakness that gets worse with use and better with rest, often drooping eyelids, double vision, or trouble chewing and swallowing. Check breathing and swallowing first. Start pyridostigmine low, scan the chest for thymoma in every patient, and plan steroids and other immune treatment with neurology.",
+   "sources": [
+    "NHS Greater Glasgow and Clyde 2026",
+    "German Neurological Society expert panel 2023",
+    "Journal of Neurology 2022",
+    "Neurologic Clinics 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "myasthenic-crisis",
    "title": "Myasthenic crisis",
    "subject": "neurology",
@@ -4916,11 +4959,9 @@
    "counterpart": null,
    "aliases": [
     "MG crisis",
-    "myasthenia gravis",
     "myasthenia gravis exacerbation",
     "impending myasthenic crisis",
     "cholinergic crisis",
-    "pyridostigmine",
     "PLEX",
     "IVIg",
     "MGFA class V",
@@ -7355,6 +7396,32 @@
    "summary": "Classify incontinence as stress, urgency (overactive bladder) or mixed and treat the predominant type: supervised pelvic floor training for at least 3 months for stress or mixed, bladder training for at least 6 weeks for urgency, then an OAB medicine (weighing anticholinergic burden in older women) or a beta-3 agonist, and refer when conservative care fails or red flags are present.",
    "sources": [
     "NICE 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acute-urinary-retention",
+   "title": "Urinary retention (acute and chronic)",
+   "subject": "urology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "acute urinary retention",
+    "urinary retention",
+    "AUR",
+    "retention of urine",
+    "unable to pass urine",
+    "cannot pass urine",
+    "TWOC",
+    "trial without catheter",
+    "chronic urinary retention",
+    "postpartum urinary retention"
+   ],
+   "summary": "Sudden painful inability to pass urine: confirm a full bladder and catheterise at once. Check for cauda equina syndrome, review the medicines, and check kidney function. In men, give an alpha-blocker before the catheter comes out.",
+   "sources": [
+    "NICE 2015",
+    "American Academy of Family Physicians 2018"
    ],
    "status": "ai_drafted"
   },

@@ -1,0 +1,127 @@
+{
+ "id": "myasthenia-gravis",
+ "title": "Myasthenia gravis (stable or newly diagnosed)",
+ "subject": "neurology",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Outpatient, ward",
+ "aliases": [
+  "myasthenia gravis",
+  "MG",
+  "ocular myasthenia",
+  "generalised myasthenia",
+  "pyridostigmine",
+  "MuSK myasthenia"
+ ],
+ "summary": "Weakness that gets worse with use and better with rest, often drooping eyelids, double vision, or trouble chewing and swallowing. Check breathing and swallowing first. Start pyridostigmine low, scan the chest for thymoma in every patient, and plan steroids and other immune treatment with neurology.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Weakness improves after rest. With drooping eyelids, look for more drooping on sustained upgaze.",
+    "Ice-pack test: cold over the drooping eyelid for 2 minutes. The lid lifts (median 4.5 mm) if myasthenia is the cause.",
+    "Mainly bulbar, face and neck weakness suggests the MuSK type."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First, check for an impending crisis",
+   "items": [
+    "Call neurology urgently and follow the myasthenic crisis page if any of these is present: choking or difficulty swallowing, jaw weakness on chewing, nasal or very slurred speech, dropped head, or worsening breathlessness.",
+    "The same applies if vital capacity is below 20 mL/kg, the single breath count is below 25 or falling, or CO2 is rising.",
+    "Missed pyridostigmine doses can bring on a crisis. If the patient cannot swallow or is nil by mouth, give it by nasogastric tube and get neurology and pharmacy advice."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Acetylcholine receptor (AChR) antibody first. It is positive in 85 to 90% of generalised and 50 to 70% of ocular disease, so a negative result does not exclude myasthenia.",
+    "If negative, test MuSK antibody.",
+    "Repetitive nerve stimulation and single-fibre EMG help when antibodies are negative. Single-fibre EMG is the most sensitive test.",
+    "CT or MRI of the chest in every patient to look for thymoma."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Pyridostigmine for symptoms: start low and adjust to response. Lower doses may be needed in kidney impairment. Do an ECG first in elderly, frail or cardiac patients.",
+    "Take the first dose on waking and the others 30 to 60 minutes before meals. Never double a dose after a missed one.",
+    "Still weak on pyridostigmine: prednisolone, azathioprine, or both, started with neurology.",
+    "Up to half of patients get weaker when steroids are started, mostly those with severe or bulbar disease. Start low in milder disease and increase slowly. Do not start a high dose at home.",
+    "Azathioprine takes several months to work. Check blood count and liver function before starting, then monthly.",
+    "Do not stop immune treatment suddenly: it can bring on a crisis.",
+    "Highly active or resistant disease: refer to a myasthenia centre for rituximab, complement inhibitors or FcRn blockers."
+   ]
+  },
+  {
+   "kind": "special",
+   "title": "Thymus surgery and vaccines",
+   "items": [
+    "Thymoma found or suspected: remove the thymus.",
+    "No thymoma, AChR-positive generalised disease, age 18 to 65: thymectomy as early as possible, within 2 years and no later than 5 years after diagnosis.",
+    "MuSK-positive disease: no thymectomy.",
+    "Give routine vaccines, but no live vaccines during immune treatment."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Calling it a stroke: weakness that changes through the day and improves with rest points to myasthenia.",
+    "Excluding myasthenia because the antibody test is negative.",
+    "Raising pyridostigmine again and again. Weakness soon after a dose (15 to 60 minutes) with cramps, diarrhoea or small pupils suggests too much.",
+    "Starting a fluoroquinolone, macrolide, aminoglycoside or beta-blocker without checking: they can worsen weakness."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Pyridostigmine",
+   "dose": "Start 15 to 30 mg orally 3 to 4 times daily. Most patients need about 180 mg/day; usual maximum 360 mg/day",
+   "notes": "More than 450 mg/day is inadvisable (NHS Greater Glasgow and Clyde 2026)."
+  },
+  {
+   "name": "Prednisolone (milder disease, with neurology)",
+   "dose": "10 mg orally daily, increased by 10 mg every 5 to 7 days until controlled",
+   "notes": "Upper limit 1 to 1.5 mg/kg/day (US review 2018, written for prednisone). Use the lowest dose for the shortest time."
+  },
+  {
+   "name": "Azathioprine (with neurology)",
+   "dose": "25 to 50 mg orally daily in week 1, increased over 3 to 4 weeks to 2 to 3 mg/kg/day",
+   "notes": "Blood count and liver function at baseline, then monthly. Avoid with allopurinol or febuxostat: they greatly increase its toxicity."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NHS Greater Glasgow and Clyde",
+   "title": "Pyridostigmine for myasthenia gravis Q&A, version 3",
+   "year": 2026,
+   "url": "https://www.rightdecisions.scot.nhs.uk/ggc-clinical-guidelines/central-nervous-system/myasthenia/pyridostigmine-for-myasthenia-gravis-qa-1061/"
+  },
+  {
+   "org": "German Neurological Society expert panel",
+   "title": "Guideline for the management of myasthenic syndromes",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10752078/"
+  },
+  {
+   "org": "Journal of Neurology",
+   "title": "Bedside and laboratory diagnostic testing in myasthenia",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119875/"
+  },
+  {
+   "org": "Neurologic Clinics",
+   "title": "Treatment of Myasthenia Gravis",
+   "year": 2018,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6690491/"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

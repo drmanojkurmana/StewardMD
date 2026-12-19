@@ -16,7 +16,7 @@
 (function (root) {
   "use strict";
   var G = root, D = root.document;
-  var CONTENT_V = "54fbe562f6c2";
+  var CONTENT_V = "07b63fe679c4";
   var BASE = "/kb/clinical-protocols/";
 
   var KINDS = {
