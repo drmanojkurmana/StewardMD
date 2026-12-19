@@ -1,0 +1,41 @@
+name: Solid sheets UI
+# Owner's Android phone, 2026-12-19: the Drugs & Interactions sheet over Home was see-through, so Home's Clinical Tools
+# text sat under the sheet's rows. Runs test/run-solid-sheets-ui.mjs in a real headless Chrome: every sheet and pop-up
+# dialog is solid in every appearance, each row is on top, and the greeting note keeps normal letter spacing.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['appearance.css', 'redesign-system.css', 'test/run-solid-sheets-ui.mjs', '.github/workflows/solid-sheets-ui.yml']
+  push:
+    branches: [main]
+    paths: ['appearance.css', 'test/run-solid-sheets-ui.mjs', '.github/workflows/solid-sheets-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone, ipad]
+        theme: [light, dark]
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Sheets are solid
+        run: mkdir -p test-output/solid-sheets && SHEET_SIZE=${{ matrix.size }} SHEET_THEME=${{ matrix.theme }} SHOTS=test-output/solid-sheets node test/run-solid-sheets-ui.mjs
+      - name: Small copies of the pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/solid-sheets 'sht-'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solid-sheets-${{ matrix.size }}-${{ matrix.theme }}
+          path: test-output/solid-sheets/
+          if-no-files-found: ignore

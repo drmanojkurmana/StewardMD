@@ -1,0 +1,189 @@
+/* test/run-solid-sheets-ui.mjs - sheets and pop-up dialogs are solid in every appearance (owner 2026-12-19).
+ *
+ * Owner's Android phone: the Drugs & Interactions sheet opened over Home was see-through. The glass appearance
+ * (default "Liquid") painted every sheet at 60% and relied on the blur; on his phone the blur did not hold, so the
+ * Home screen's Clinical Tools heading, tabs, tiles and tab bar sat sharp under the sheet's own rows.
+ *
+ * In a real headless Chrome, at one size and theme (SHEET_SIZE phone|ipad, SHEET_THEME light|dark):
+ *  1. Home scrolled so Clinical Tools sits low on the screen, then Drugs & Interactions opened.
+ *  2. The sheet's own background is fully solid in every appearance (liquid, frosted, tinted3d, blend, standard).
+ *  3. Every row of the sheet is what a tap at its centre lands on (nothing from Home on top of it).
+ *  4. The other floating sheets and dialogs (.rds-sheet, .rds-dialog, Settings sheet and confirm box) are solid too.
+ *  5. The greeting's small note keeps normal letter spacing (it inherited -0.48px from the big greeting).
+ * Pictures (SHOTS dir): before = the old 60% glass with no blur (how the phone showed it), after = now.
+ * Exit 1 on any failure. */
+import { spawn } from 'node:child_process';
+import http from 'node:http';
+import { existsSync, readFile, rmSync } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { fileURLToPath } from 'node:url';
+const repo = fileURLToPath(new URL('../', import.meta.url));
+const CHROME = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => existsSync(p));
+if (!CHROME) { console.error('No Chrome found. Set CHROME=/path/to/chrome.'); process.exit(1); }
+
+const SIZES = { phone: { width: 393, height: 852 }, ipad: { width: 820, height: 1180 } };
+const SIZE_NAME = process.env.SHEET_SIZE || 'phone';
+const SIZE = SIZES[SIZE_NAME] || SIZES.phone;
+const DARK = (process.env.SHEET_THEME || 'light') === 'dark';
+const TAG = `${SIZE_NAME}-${DARK ? 'dark' : 'light'}`;
+const SHOTS = process.env.SHOTS || '';
+const PORT = 9100 + Math.floor(Math.random() * 400);
+const CDP = PORT + 500;
+const USER_DIR = `/tmp/solid-sheets-chrome-${process.pid}`;
+const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.wasm': 'application/wasm' };
+
+const server = http.createServer((req, res) => {
+  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p.startsWith('/api/')) { res.writeHead(404, { 'content-type': 'application/json' }); res.end('{"error":"not_found"}'); return; }
+  const fp = join(repo, normalize(p === '/' ? '/index.html' : p).replace(/^(\.\.[/\\])+/, ''));
+  readFile(fp, (err, data) => {
+    if (err) { res.writeHead(404); res.end('404'); return; }
+    res.writeHead(200, { 'content-type': TYPES[extname(fp)] || 'application/octet-stream' });
+    res.end(data);
+  });
+}).listen(PORT);
+
+try { rmSync(USER_DIR, { recursive: true, force: true }); } catch {}
+const chrome = spawn(CHROME, [
+  ...(process.env.CHROME_FLAGS || '').split(' ').filter(Boolean),
+  '--headless=new', '--no-sandbox', `--remote-debugging-port=${CDP}`, `--user-data-dir=${USER_DIR}`,
+  '--no-first-run', '--no-default-browser-check', '--disable-dev-shm-usage', '--disable-gpu', '--mute-audio'
+], { stdio: ['ignore', 'ignore', 'pipe'] });
+let chromeErr = '';
+chrome.stderr.on('data', (d) => { chromeErr += d; });
+
+let ws, sid, msgId = 0;
+const pending = new Map();
+const call = (method, params = {}) => new Promise((resolve) => {
+  const id = ++msgId;
+  pending.set(id, resolve);
+  ws.send(JSON.stringify({ id, method, params, sessionId: sid }));
+});
+const ev = async (expression) => {
+  const r = await call('Runtime.evaluate', { expression: `(() => { try { return (${expression}); } catch (e) { return { __evalErr: String(e) }; } })()`, returnByValue: true });
+  const v = r.result?.result?.value;
+  if (v && typeof v === 'object' && v.__evalErr) throw new Error(v.__evalErr);
+  return v;
+};
+const until = async (expr, ms = 8000) => {
+  for (let t = 0; t < ms; t += 150) { try { if (await ev(expr)) return true; } catch {} await sleep(150); }
+  return false;
+};
+async function shot(name) {
+  if (!SHOTS) return;
+  try {
+    await mkdir(SHOTS, { recursive: true });
+    const r = await call('Page.captureScreenshot', { format: 'jpeg', quality: 72 });
+    if (r.result?.data) await writeFile(join(SHOTS, `sht-${TAG}-${name}.jpg`), Buffer.from(r.result.data, 'base64'));
+  } catch {}
+}
+
+let fails = 0, passes = 0;
+const ok = (cond, msg) => { if (cond) { passes++; console.log('PASS ' + msg); } else { fails++; console.log('FAIL ' + msg); } };
+
+/* In the page: the alpha of an element's own background colour (color-mix comes back as color(srgb r g b / a)). */
+const ALPHA = String.raw`window.__alpha = function (el) {
+  var s = getComputedStyle(el).backgroundColor, k = s.match(/color\(srgb\s+([^)]+)\)/);
+  if (k) { var q = k[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return q.length > 3 ? q[3] : 1; }
+  var m = s.match(/rgba?\(([^)]+)\)/); if (!m) return 0; var p = m[1].split(/[ ,\/]+/).filter(Boolean).map(parseFloat); return p.length > 3 ? p[3] : 1;
+};`;
+
+try {
+  let version;
+  for (let i = 0; i < 300; i++) { try { version = await (await fetch(`http://localhost:${CDP}/json/version`)).json(); break; } catch { await sleep(200); } }
+  if (!version) throw new Error('Chrome did not start: ' + chromeErr.slice(-400));
+  ws = new WebSocket(version.webSocketDebuggerUrl);
+  await new Promise((r, rej) => { ws.onopen = r; ws.onerror = rej; });
+  ws.onmessage = (e) => {
+    const m = JSON.parse(typeof e.data === 'string' ? e.data : String(e.data));
+    if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+  };
+  const created = await call('Target.createTarget', { url: 'about:blank' });
+  sid = (await call('Target.attachToTarget', { targetId: created.result.targetId, flatten: true })).result.sessionId;
+  await call('Emulation.setDeviceMetricsOverride', { width: SIZE.width, height: SIZE.height, deviceScaleFactor: 2, mobile: true });
+  await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: DARK ? 'dark' : 'light' }] });
+  await call('Page.enable');
+  await call('Runtime.enable');
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try {
+    localStorage.setItem('smd_onboarded', '1'); localStorage.setItem('smd_onboard_v2_done', '1'); localStorage.setItem('smd_intro_seen', '1');
+    localStorage.removeItem('smd_resume_route'); localStorage.setItem('smd_theme', ${JSON.stringify(DARK ? 'dark' : 'light')});
+  } catch (e) {}` });
+  await call('Page.navigate', { url: `http://localhost:${PORT}/` });
+  ok(await until('!!(window.SMD_openRoute && window.SB)', 40000), 'app loaded');
+  await sleep(1500);
+  await ev(`(['introPoster','splash','accountGate','introOverlay','smdBootSplash','frsSheet'].forEach(k => document.getElementById(k)?.remove()), 1)`);
+  await ev(`(document.body.classList.toggle('dark', ${DARK}), document.documentElement.classList.toggle('dark', ${DARK}), 1)`);
+  await ev(ALPHA);
+
+  const appear = await ev(`document.documentElement.getAttribute('data-appearance') || 'standard'`);
+  ok(appear === 'liquid', `the default appearance is the glass one this bug is about (got ${appear})`);
+
+  /* 5. Greeting note letter spacing. */
+  const note = await ev(`(function(){ var n = document.querySelector('#homeV2 .hrf-greet-note'); if (!n) return null; return getComputedStyle(n).letterSpacing; })()`);
+  ok(note === null || note === 'normal' || note === '0px', `greeting note keeps normal letter spacing (got ${note})`);
+
+  /* 1. Home scrolled so the Clinical Tools heading sits in the lower part of the screen, as in his picture. */
+  await ev(`(function(){ var h = document.getElementById('rnavToolsH'); if (!h) return 0; var sc = null; for (var e = h.parentElement; e; e = e.parentElement) { var cs = getComputedStyle(e); if (/(auto|scroll)/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 20) { sc = e; break; } } var r = h.getBoundingClientRect(); var want = innerHeight * 0.72; if (sc) sc.scrollTop += r.top - want; else window.scrollBy(0, r.top - want); return 1; })()`);
+  await sleep(500);
+  await ev(`(window.SMD_openRoute('drugmenu'), 1)`);
+  const open = await until(`!!document.querySelector('#hvSheet.on')`, 6000);
+  ok(open, 'Drugs & Interactions sheet opened');
+  await sleep(700);
+
+  /* Before picture: the old 60% glass with the blur gone, the way his Android phone drew it. */
+  await ev(`(function(){ var s = document.getElementById('hvSheet'); s.dataset.keep = s.getAttribute('style') || ''; s.style.setProperty('background', 'color-mix(in srgb, var(--panel, #ffffff) 60%, transparent)', 'important'); s.style.setProperty('backdrop-filter', 'none', 'important'); s.style.setProperty('-webkit-backdrop-filter', 'none', 'important'); return 1; })()`);
+  await sleep(250);
+  await shot('before');
+  await ev(`(function(){ var s = document.getElementById('hvSheet'); s.setAttribute('style', s.dataset.keep); return 1; })()`);
+  await sleep(250);
+  await shot('after');
+
+  /* 2. Solid in every appearance. */
+  for (const a of ['liquid', 'frosted', 'tinted3d', 'blend', 'standard']) {
+    await ev(`(${a === 'standard'} ? document.documentElement.removeAttribute('data-appearance') : document.documentElement.setAttribute('data-appearance', ${JSON.stringify(a)}), 1)`);
+    await sleep(120);
+    const al = await ev(`window.__alpha(document.getElementById('hvSheet'))`);
+    ok(al >= 0.999, `${a}: Drugs sheet background is solid (alpha ${al})`);
+  }
+  await ev(`(document.documentElement.setAttribute('data-appearance', 'liquid'), 1)`);
+  await sleep(150);
+
+  /* 3. Each row is on top where it is drawn. */
+  const rows = await ev(`(function(){
+    var s = document.getElementById('hvSheet'), out = [];
+    [].slice.call(s.querySelectorAll('button, [role=button]')).forEach(function (b) {
+      var r = b.getBoundingClientRect(); if (r.width < 40 || r.height < 20 || r.bottom > innerHeight || r.top < 0) return;
+      var h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      out.push({ t: (b.innerText || b.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 30), mine: !!h && s.contains(h) });
+    });
+    return out;
+  })()`);
+  ok(rows.length >= 3, `sheet shows its rows (${rows.length})`);
+  rows.forEach((r) => ok(r.mine, `row "${r.t}" is on top, nothing from Home over it`));
+
+  /* 4. The other floating sheets and dialogs, built as plain elements so each rule is checked alone. */
+  const others = await ev(`(function(){
+    var out = {}, host = document.createElement('div'); document.body.appendChild(host);
+    host.innerHTML = '<div class="rds-sheet" id="t1"></div><div class="rds-dialog" id="t2"></div><div class="sw-sheet" id="t3"></div><div class="sw-confirm"><div class="box" id="t4"></div></div>';
+    ['liquid','frosted','tinted3d','blend'].forEach(function (a) {
+      document.documentElement.setAttribute('data-appearance', a);
+      ['t1','t2','t3','t4'].forEach(function (id) { out[a + ' ' + document.getElementById(id).className + (id === 't4' ? ' box' : '')] = window.__alpha(document.getElementById(id)); });
+    });
+    host.remove(); document.documentElement.setAttribute('data-appearance', 'liquid');
+    return out;
+  })()`);
+  Object.entries(others).forEach(([k, al]) => ok(al >= 0.999, `${k} is solid (alpha ${al})`));
+} catch (e) {
+  fails++;
+  console.error('FAIL crashed: ' + String(e).slice(0, 400));
+} finally {
+  try { await call('Browser.close'); } catch {}
+  try { ws?.close(); } catch {}
+  try { chrome.kill('SIGKILL'); } catch {}
+  try { server.close(); } catch {}
+  try { rmSync(USER_DIR, { recursive: true, force: true }); } catch {}
+}
+console.log(`${TAG}: ${passes} passed, ${fails} failed`);
+process.exit(fails ? 1 : 0);
