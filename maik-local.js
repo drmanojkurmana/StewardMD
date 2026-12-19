@@ -1949,7 +1949,11 @@
   function formularyEntry(g) {
     var list = (window.MEDDRUGS && window.MEDDRUGS._list) || [], key = String(g).toLowerCase();
     for (var i = 0; i < list.length; i++) {
-      if (String(list[i].generic || "").toLowerCase().replace(/\s*\(.*$/, "") === key) return list[i];
+      if (String(list[i].generic || "").toLowerCase().replace(/\s*\(.*$/, "") === key) {
+        var x = list[i];
+        if (!x.guide && !x.more) return x;
+        return { generic: x.generic, cls: x.cls, notes: x.notes, dose: x.dose + (x.more ? " " + x.more : "") + (x.guide ? " Guideline use, not on the label: " + x.guide : "") };
+      }
     }
     return null;
   }

@@ -12,7 +12,7 @@
   "rheumatic carditis",
   "migratory joint pain after sore throat"
  ],
- "summary": "Clear the streptococcus with one IM dose of benzathine benzylpenicillin (600,000 units below 20 kg, 1,200,000 units from 20 kg), do an ECG and echocardiogram, and treat joint pain with naproxen once the diagnosis is confirmed. Then give benzathine benzylpenicillin every 28 days to prevent recurrence (Australian guideline, October 2026).",
+ "summary": "Clear the streptococcus with one IM dose of benzathine benzylpenicillin (450,000 units below 10 kg, 600,000 units from 10 to below 20 kg, 1,200,000 units from 20 kg), do an ECG and echocardiogram, and treat joint pain with naproxen once the diagnosis is confirmed. Then give benzathine benzylpenicillin every 28 days to prevent recurrence (Australian guideline, October 2026).",
  "sections": [
   {
    "kind": "recognise",
@@ -50,7 +50,7 @@
    "kind": "prevention",
    "title": "Prevent recurrence",
    "items": [
-    "Benzathine benzylpenicillin IM every 28 days, counted from the first treatment dose. Consider every 21 days after a breakthrough attack on full treatment, or with severe valve disease or previous valve surgery.",
+    "Benzathine benzylpenicillin IM every 28 days, counted from the first treatment dose. Recall from day 21 so it is given by day 28. Every 21 days only after a breakthrough attack despite full 28-day treatment, or with severe valve disease or previous valve surgery.",
     "Definite or probable, heart not involved: at least 5 years after the last episode or until age 21, whichever is longer.",
     "Definite with a conduction abnormality: at least 10 years or until age 21, whichever is longer. With rheumatic heart disease, duration depends on its severity.",
     "Possible, heart not involved: 12 months, then reassess."
@@ -76,8 +76,12 @@
  "drugs": [
   {
    "name": "Benzathine benzylpenicillin (treatment)",
-   "dose": "600,000 units IM once below 20 kg; 1,200,000 units IM once from 20 kg",
-   "notes": "The same dose every 28 days prevents recurrence."
+   "dose": "Deep IM once: below 10 kg 450,000 units; 10 to below 20 kg 600,000 units; 20 kg or more 1,200,000 units"
+  },
+  {
+   "name": "Benzathine benzylpenicillin (prevention)",
+   "dose": "IM every 28 days: below 20 kg 600,000 units; 20 kg or more 1,200,000 units",
+   "notes": "Below 10 kg: get paediatric advice. Every 21 days only for selected patients."
   },
   {
    "name": "Phenoxymethylpenicillin (if IM is not possible)",
@@ -89,15 +93,17 @@
   },
   {
    "name": "Azithromycin (severe penicillin allergy)",
-   "dose": "12 mg/kg, maximum 500 mg, orally daily for 5 days (adult 500 mg)"
+   "dose": "12 mg/kg, maximum 500 mg, orally daily for 5 days (adult 500 mg)",
+   "notes": "For severe or immediate penicillin allergy."
   },
   {
    "name": "Naproxen (after diagnosis)",
-   "dose": "Child 10 to 20 mg/kg/day orally in 2 divided doses; adult 250 to 500 mg twice daily"
+   "dose": "Child 10 to 20 mg/kg/day orally in 2 divided doses; adult 250 to 500 mg twice daily; maximum 1,250 mg/day",
+   "notes": "Only after the diagnosis is confirmed, for arthritis or severe joint pain."
   },
   {
    "name": "Paracetamol (before diagnosis)",
-   "dose": "15 mg/kg orally every 4 hours, maximum 60 mg/kg/day or 4 g/day (adult 1 g per dose)"
+   "dose": "15 mg/kg orally every 4 hours as needed, maximum 60 mg/kg/day or 4 g/day (adult 1 g per dose)"
   }
  ],
  "sources": [
@@ -106,6 +112,12 @@
    "title": "Australian guideline for the prevention, diagnosis and management of acute rheumatic fever and rheumatic heart disease, edition 3.4",
    "year": 2026,
    "url": "https://rhdaustralia.org.au/arf-rhd-guidelines/"
+  },
+  {
+   "org": "Australian Prescriber",
+   "title": "Acute rheumatic fever and rheumatic heart disease (Ralph and Currie)",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427630/"
   }
  ],
  "review": {

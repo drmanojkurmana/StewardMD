@@ -99,3 +99,17 @@ test("a spelling guess never changes the type of a disease, and a loose word nam
     assert.equal(await id("treatment?", [{ q: "diffuse large b cell lymphoma treatment" }]), "");
   } finally { globalThis.fetch = was; }
 });
+
+test("plain hepatitis B opens the chronic page with its limit first; acute hepatitis B never does (2026-12-19)", async () => {
+  const was = globalThis.fetch, req = createRequire(import.meta.url); delete req.cache[req.resolve("../maik-cards.js")]; const M = req("../maik-cards.js");
+  globalThis.fetch = async (p) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL(".." + p, import.meta.url), "utf8")) });
+  const ans = (q, h) => M.answer(q, h || [], L.continues), LIMIT = /^\*\*For chronic hepatitis B only/;
+  try {
+    for (const q of ["hepatitis b treatment", "hep b treatment", "HBV treatment", "hepatitis B"]) { const r = await ans(q); assert.equal(r && r.id, "chronic-hepatitis-b", q); assert.match(r.text, LIMIT, q); }
+    const f = await ans("treatment?", [{ q: "hepatitis b" }]); assert.equal(f && f.id, "chronic-hepatitis-b"); assert.match(f.text, LIMIT);
+    const c = await ans("chronic hepatitis b treatment"); assert.equal(c.id, "chronic-hepatitis-b"); assert.doesNotMatch(c.text, LIMIT);
+    for (const q of ["acute hepatitis b treatment", "new hepatitis b with jaundice 2 weeks treatment", "fulminant hepatitis b treatment", "hepatitis b vaccine schedule", "hepatitis d treatment", "hepatitis e treatment"]) { const r = await ans(q); assert.notEqual(r && r.id, "chronic-hepatitis-b", q); assert.notEqual(r && r.id, "hepatitis-c", q); }
+    const a = await ans("treatment?", [{ q: "acute hepatitis b" }]); assert.equal(a, null);   // opened a general card that starts with a hepatitis C drug
+    assert.equal(M.protocolOf("jaundice 2 weeks, hepatitis b positive, treatment"), "");
+  } finally { globalThis.fetch = was; }
+});

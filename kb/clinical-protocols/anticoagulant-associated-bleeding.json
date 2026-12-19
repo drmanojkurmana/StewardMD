@@ -22,7 +22,7 @@
     "heparin reversal",
     "acenocoumarol"
   ],
-  "summary": "Classify the bleed; for major or critical-site bleeding stop the anticoagulant and reverse it: warfarin with vitamin K 5 to 10 mg IV plus 4-factor PCC dosed by INR, dabigatran with idarucizumab 5 g, factor Xa inhibitors with 4F-PCC (andexanet is largely unavailable), and heparins with protamine.",
+  "summary": "Classify the bleed; for major or critical-site bleeding stop the anticoagulant and reverse it: warfarin with vitamin K 5 mg IV (US guidance 5 to 10 mg) plus 4-factor PCC dosed by INR, dabigatran with idarucizumab 5 g, factor Xa inhibitors with 4F-PCC (andexanet is largely unavailable), and heparins with protamine.",
   "sections": [
     {
       "kind": "recognise",
@@ -31,7 +31,7 @@
         "Major bleed if any: haemodynamic instability (SBP below 90 mmHg, fall of more than 40 mmHg, MAP below 65 mmHg, or postural drop), bleeding at a critical site, Hb fall of 2 g/dL or more, or need for 2 or more red cell units.",
         "Critical sites: intracranial, intraocular, spinal, airway, pericardial, thoracic, intra-abdominal, retroperitoneal, intra-articular, and intramuscular with compartment syndrome.",
         "Record the anticoagulant, dose, time of last dose, creatinine clearance, and any antiplatelet, NSAID or interacting drug.",
-        "Non-major bleeding: local measures and supportive care; reversal agents are not indicated for DOACs. For warfarin, consider vitamin K 2 to 5 mg orally or IV."
+        "Non-major bleeding: local measures and supportive care; reversal agents are not indicated for DOACs. For warfarin: withhold it, give vitamin K 1 to 3 mg IV if the INR is above the target range, and recheck the INR next day. No PCC."
       ]
     },
     {
@@ -49,8 +49,8 @@
       "kind": "treatment",
       "title": "Warfarin and other vitamin K antagonists",
       "items": [
-        "Vitamin K 5 to 10 mg IV by slow infusion for every major bleed; always give it with PCC because the PCC effect wears off before warfarin does.",
-        "4-factor PCC dosed by INR: INR 2 to below 4: 25 units/kg (maximum 2500 units); INR 4 to 6: 35 units/kg (maximum 3500 units); INR above 6: 50 units/kg (maximum 5000 units).",
+        "Vitamin K 5 mg IV slowly for every major bleed (UK, BSH; US guidance 5 to 10 mg); always give it with PCC because the PCC effect wears off before warfarin does.",
+        "4-factor PCC dosed by INR: INR 2 to below 4: 25 units/kg (maximum 2500 units); INR 4 to 6: 35 units/kg (maximum 3500 units); INR above 6: 50 units/kg (maximum 5000 units). In intracranial or catastrophic bleeding do not wait for the INR.",
         "Alternative fixed-dose PCC: 1000 units for non-intracranial major bleeding, 1500 units for intracranial haemorrhage.",
         "Recheck INR after the infusion and give further PCC if reversal is inadequate.",
         "If 4F-PCC is unavailable: FFP 10 to 15 mL/kg with vitamin K. It is slower (thawing, volume) and carries TACO and TRALI risk.",
@@ -102,7 +102,7 @@
   "drugs": [
     {
       "name": "Vitamin K (phytomenadione)",
-      "dose": "Major bleeding: 5 to 10 mg IV by slow infusion. Non-major bleeding: 2 to 5 mg orally or IV",
+      "dose": "Major bleeding: 5 mg IV slowly (US guidance 5 to 10 mg). Non-major bleeding with INR above range: 1 to 3 mg IV",
       "notes": "Always combine with PCC for major warfarin-associated bleeding."
     },
     {
@@ -165,6 +165,18 @@
       "title": "AstraZeneca withdraws factor Xa reversal agent (andexanet alfa) from US market",
       "year": 2025,
       "url": "https://www.aabb.org/news-resources/news/article/2025/12/23/astrazeneca-withdraws-factor-xa-reversal-agent-from-u.s.-market"
+    },
+    {
+      "org": "British Committee for Standards in Haematology",
+      "title": "Guideline on the management of bleeding in patients on antithrombotic agents",
+      "year": 2013,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23116425/"
+    },
+    {
+      "org": "British Committee for Standards in Haematology",
+      "title": "Guidelines on oral anticoagulation with warfarin, fourth edition",
+      "year": 2011,
+      "url": "https://www.gloshospitals.nhs.uk/documents/1895/BCSH_Guidelines_for_Oral_Anticoagulation_with_Warfarin.pdf"
     }
   ],
   "review": {
@@ -231,7 +243,7 @@
         ],
         [
           "Pharmacotherapy",
-          "Vitamin K (phytomenadione): Major bleeding: 5 to 10 mg IV by slow infusion. Non-major bleeding: 2 to 5 mg orally or IV",
+          "Vitamin K (phytomenadione): Major bleeding: 5 mg IV slowly (US guidance 5 to 10 mg). Non-major bleeding with INR above range: 1 to 3 mg IV",
           "First-line disease modifying agent"
         ],
         [

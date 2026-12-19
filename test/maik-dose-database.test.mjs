@@ -27,7 +27,7 @@ const L = local(), WRONG = "Give intravenous **lorazepam 2 mg/kg** over 1-2 minu
 
 test("the database's status epilepticus dose, not the anxiety dose, sits beside an invented one", async () => {
   const s = await L.dbDoses(WRONG, { question: "status epilepticus in pregnancy", history: [] });
-  assert.match(s, /^## Doses from the StewardMD Drug Database\n- \*\*Lorazepam\*\*: Status epilepticus: 4 mg IV/);
+  assert.match(s, /^## Doses from the StewardMD Drug Database\n- \*\*Lorazepam\*\*: Status epilepticus: 4 mg slow IV/);
   assert.doesNotMatch(s, /2 mg\/kg|40 mg/);
   assert.match(s, /MaiK wrote below are not checked/);
 });
