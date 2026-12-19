@@ -481,3 +481,17 @@ test("stop it, start it: the drug is the one just discussed, unless a new patien
   assert.equal(L.continues("missed period, upt positive. should i stop it?", h), true);
   assert.equal(L.continues("45m with gout on febuxostat, rash today, stop it?", h), false);
 });
+
+test("a low potassium stops insulin in DKA, a high pressure stops thrombolysis, and the page lines fit the question", async () => {
+  const f = (...qs) => L.factAnswer({ question: qs.at(-1), history: qs.slice(0, -1).map((q) => ({ q, a: "" })) });
+  assert.match(await f("27m dka, glucose 510, k+ 2.9, begin insulin infusion?"), /^\*\*Not yet\. Potassium/);
+  assert.match(await f("9 yr old with dka, potassium 3.1, start insulin?"), /^\*\*Not yet\.[^]*0\.5 mmol\/kg\/h/);
+  for (const q of ["27m dka, k 4.2, start insulin?", "dka, k 3.5 start insulin", "dka k 30 units insulin"]) assert.equal(await f(q), "", q);
+  assert.match(await f("70f left sided weakness 90 min, ct clear, bp 210/100, give alteplase?"), /^\*\*Not at this blood pressure/);
+  assert.equal(await f("70f left sided weakness 90 min, ct clear, bp 170/100, give alteplase?"), "");
+  const lines = (q) => { const pkg = { question: q, asked: q, history: [] }, p = L.chatProtocol(pkg, P) || {}; assert.ok(p.id, q); return L.planLines(JSON.parse(readFileSync(at("/kb/clinical-protocols/" + p.id + ".json"), "utf8")), pkg).join("\n"); };
+  assert.doesNotMatch(lines("26f uti, burning, not pregnant, antibiotic and dose"), /^Pregnancy/m);
+  const m = lines("acute migraine attack, which tablet"); assert.match(m, /Sumatriptan[^\n]*orally/i); assert.doesNotMatch(m, /Ketorolac/);
+  const v = lines("vivax malaria adult, treatment and dose"); assert.match(v, /Chloroquine/); assert.doesNotMatch(v, /quinine 20|ACT-SP/);
+  assert.match(lines("22m swallowed 25 tablets of crocin 500 three hours ago, nac or wait"), /acetylcysteine/i);
+});

@@ -1872,6 +1872,7 @@
     // A trigger, an allergic sign and a falling circulation or breath: "collapsed after ceftriaxone injection, wheeze" got asthma drugs (Mac replay 2026-12-19).
     ["anaphylaxis", /^(?=[\s\S]*\b(?:inj(?:ection)?|injected|vaccin\w*|contrast|antivenom|asv|penicillin|\w*cillin|cef\w+|sting|stung|bee|wasp|peanuts?|prawns?|shellfish)\b)(?=[\s\S]*\b(?:wheez\w*|stridor|hives|urticaria|(?:lips?|tongue|face|throat) (?:is |are )?(?:swell\w*|swollen)|swollen (?:lips?|tongue|face|throat))\b)(?=[\s\S]*\b(?:collaps\w*|faint\w*|shock|breathless\w*|bp [4-8]\d ?\/))/i, /\b(?:no|without) (?:wheez|stridor|hives|urticaria)|\b(?:hydrocort\w*|dexameth\w*|aminophyl\w*|deriphyl\w*|terbutaline|magnesium) (?:inj|given)/i],
     ["hyperthyroidism-graves", /^(?=[\s\S]*\b(?:carbimazole|methimazole|thiamazole|propylthiouracil|ptu|neomercazole)\b)(?=[\s\S]*\b(?:fever|sore throat|throat pain|mouth ulcers?|jaundice)\b)/i, /\b(?:no|without) (?:fever|sore throat)/i],
+    ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
     ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:heparin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
     ["subarachnoid-haemorrhage", /\bthunder\s?clap\b|\bworst (?:ever )?headache\b|\bheadache\b[^.?]{0,40}\bworst (?:ever|(?:of|in) (?:his |her |my |the )?life)\b/i, /\b(?:no|not|without|never) (?:a |the )?(?:thunder|worst)/i],
@@ -2000,6 +2001,7 @@
     var df = {}; ws.forEach(function (w) { df[w] = all.filter(function (a) { return foldSp(a.t).indexOf(w) >= 0; }).length; });
     all.forEach(function (a, i) { var t = foldSp(a.t); a.i = i; a.s = (a.k === "immediate" ? (ill ? 0.8 : 0.3) : 0); ws.forEach(function (w) { if (df[w] && t.indexOf(w) >= 0) a.s += (ward.indexOf(w) >= 0 ? 2 : 1) / Math.sqrt(df[w]); });
       if (gotIv && /\bno iv access/.test(t)) a.s -= 3;
+      if (/\btablets?\b/i.test(now || "") && a.s && /\borally\b/.test(t)) a.s += 1;
       if (kid && /\bchild|\bmonths?\b|\binfants?\b/.test(t)) a.s += 1;   // "3yr old 14kg, 1st drug": the age-band dose was never picked
       if (noIv && /\bno iv access|buccal|intranasal/.test(t)) a.s += 1;
       // "Acute severe asthma in pregnancy" was the whole answer for a woman who is not pregnant (2026-12-19).
@@ -2622,7 +2624,15 @@
   /* Questions whose answer sits in named protocol lines that the word match did not reach (Mac replay 2026-12-19): the model held insulin for a TB
    * patient, gave atropine for a neck that would not lift, and offered a gout test for fever after an appendix operation. Headlines need clinical sign-off. */
   var NSAID = /\b(?:nsaids?|ibuprofen|brufen|combiflam|diclofenac|voveran|dynapar|aceclofenac|zerodol|naproxen|etoricoxib|ketorolac|ketanov|indomethacin|piroxicam|mefenamic|meftal|nimesulide|nise|lornoxicam)\b|\bpain ?killers?\b|\banalgesi\w*|\bpain (?:relief|regimen|medicines?|control)\b/i, ON_SKIN = /\b(?:gel|topical|ointment|cream|patch|spray|eye ?drops?)\b/i;
+  var LOW_K = /\b(?:k\+?|potassium)(?![a-z])\D{0,6}(?:[12](?:\.\d+)?|3(?:\.[0-4]\d?)?)(?![\d.]*\d)/i;
   var FACTS = [
+    // Both got "Yes" (Mac replay 2026-12-19): insulin in DKA with potassium 3.0, and thrombolysis at 200/115.
+    { now: /\binsulin\b/i, chat: /\b(?:dka|keto\w*)\b/i, all: LOW_K, not: /\bno ketones?\b/i,
+      say: "**Not yet. Potassium is below 3.5: replace it first, then start insulin.**", from: [["diabetic-ketoacidosis", /^check potassium before insulin/i]] },
+    { kid: "only", now: /\binsulin\b/i, chat: /\b(?:dka|keto\w*)\b/i, all: LOW_K, not: /\bno ketones?\b/i,
+      say: "**Not yet. Potassium is below 3.5: replace it first, then start insulin.**", from: [["paediatric-dka", /^if potassium is below 3\.5/i]] },
+    { now: /\b(?:thromboly\w*|lys(?:e|is|ing)|alteplase|tenecteplase|r?-?tpa)\b/i, chat: /\b(?:stroke|weakness|hemipar\w*|hemipleg\w*|slurred|aphasi\w*|facial droop)\b/i, all: /\b(?:1(?:8[6-9]|9\d)|2\d\d) ?\/ ?\d{2,3}\b|\b\d{3} ?\/ ?1(?:1[1-9]|[2-9]\d)\b/,
+      say: "**Not at this blood pressure. Bring it below 185/110 first.**", from: [["acute-ischaemic-stroke", /^BP must be below 185\/110/i]] },
     // `sick` is tested on this patient's own messages with what is ruled out removed. The interaction rules hold no NSAID pair for a DOAC, and the kidney
     // text has none for ibuprofen; the protocols have both.
     { sick: /\b(?:warfarin|acenocoumarol|acitrom|nicoumalone|apixaban|eliquis|rivaroxaban|xarelto|dabigatran|pradaxa|edoxaban|enoxaparin|lmwh|heparin|anticoagula\w*|doacs?|noacs?)\b/i, now: NSAID, not: ON_SKIN,
@@ -2762,7 +2772,7 @@
   function nowLines(d, pkg, sure) {
     var now = String(pkg && pkg.question || ""), past = ((pkg && pkg.history) || []).map(function (t) { return t && t.q || ""; }).join(" "), kid = isChildQ(now) || isChildQ(past);
     // A dengue patient in shock was shown "stop or reduce IV fluids" and the discharge line (Mac replay 2026-12-19): only lines about acting now.
-    var all = protocolScored(d, now + (kid ? " child" : "") + (PREG_Q.test(past) ? " pregnant" : ""), now);
+    var all = protocolScored(d, now.replace(NOT_HERE, " ") + (kid ? " child" : "") + (PREG_Q.test(past) ? " pregnant" : ""), now);
     // "Where to admit?", "can I send him home?": the protocol's own admission and discharge lines, not its list of tests.
     if (PLACE_Q.test(now)) return all.filter(function (a) { return /^(?:escalate|disposition)$/.test(a.k); }).slice(0, 3).map(function (a) { return a.t; });
     all = all.filter(function (a) { return !/^(?:recognise|disposition|prevention|pitfalls)$/.test(a.k) && !END_LINE.test(a.t)
@@ -2789,6 +2799,7 @@
   var DRUG_ASK = /\b(?:which|what|first) (?:drugs?|injections?|inhalers?|tablets?|medicines?|antibiotics?|pills?)\b/i;
   // Sugar 28, unconscious: glucose tablets and juice led the answer (2026-12-19). Nothing goes by mouth.
   var CANT_SWALLOW = /\bunconscious|\bunresponsive|\bcomatose|\bcan ?no?'?t swallow|\bnil by mouth\b|\bfitting\b|\bconvulsing\b/i, BY_MOUTH = /\boral(?:ly)?\b|\bby mouth\b|\bjuice\b|\bswallow/i, NOT_MOUTH = /\b(?:iv|im|sc|intraven\w*|intramusc\w*|intranasal|buccal|nasogastric|tube)\b/i;
+  var NOT_HERE = /\b(?:not|non)[- ]pregnan\w*|\bupt (?:is )?neg\w*|\b(?:no|without|nil) (?:pus|abscess|collection|pregnancy)\b/ig;   // "no pus" got the drainage lines, "not pregnant" the pregnancy line
   function planQ(pkg) {
     var q = String(pkg && pkg.question || "");
     return !((pkg && pkg.history) || []).length && (ACT_Q.test(q) || NUMBER_Q.test(q) || /\b(?:regimen|antibiotics?|drug of choice|first[- ]?line|pain ?killer)\b/i.test(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45;
@@ -2797,7 +2808,12 @@
     var named = foldSp(pkg && pkg.question).match(/\b(?:falciparum|vivax|complicated|severe|prophyla\w+)\b/g) || [], q = String(pkg && pkg.question || ""), fal = /falciparum/i.test(q) && !/vivax|mixed/i.test(q);
     if (fal) named = ["act-sp", "act-al", "falciparum"];   // the two ACT rows do not name the species, and chloroquine does not treat it
     var mouth = CANT_SWALLOW.test(q) && !/\b(?:not|never|no longer) (?:unconscious|fitting)/i.test(q), noIv = /\b(?:no|without|can'?t get) (?:iv|i\.v\.?|vein|line|access)\b/i.test(q);
-    function fits(t) { return !(mouth && (BY_MOUTH.test(t) && !NOT_MOUTH.test(t) || /\bacarbose\b/i.test(t))); }
+    var viv = /\bvivax\b/i.test(q) && !/falciparum|mixed|severe|complicated/i.test(q), tab = /\b(?:tablets?|tabs?|oral(?:ly)?|pills?)\b/i.test(q) && !mouth && !/\b(?:took|taking|swallow\w*|taken|already on)\b/i.test(q);
+    function fits(t) {
+      if (viv && /\b(?:artesunate|artemether|quinine|falciparum)\b/i.test(t)) return false;
+      if (tab && /\b(?:IV|IM|SC)\b/.test(t) && !/\boral/i.test(t)) return false;   // "which tablet" for a migraine got four injections
+      return !(mouth && (BY_MOUTH.test(t) && !NOT_MOUTH.test(t) || /\bacarbose\b/i.test(t)));
+    }
     return nowLines(d, pkg).filter(fits).slice(0, 2).concat((d.drugs || []).filter(function (x) { return !/\bresistant regimen\b/i.test(x.name) || /\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(String(pkg && pkg.question || "")); }).filter(function (x) {
       return !(fal && /chloroquine|vivax/i.test(x.name)) && !(/^first[- ]trimester/i.test(x.notes || "") && !PREG_Q.test(q)) && fits(x.name + " " + x.dose);
     }).map(function (x, i) {
@@ -2896,7 +2912,7 @@
       if (LATER_Q.test(String(pkg && pkg.question || ""))) act = none;   // "does he need lifelong medicine?" got the steps for a seizure now
       var act2 = act && (none || own) && ACT_Q.test(String(pkg && pkg.question || ""));   // "spo2 98% bt pt geting drowsy. y??" asks for no action but needs the oxygen line
       // "Which statin dose" got "Initiate a statin", "fluid rate" got the warning signs (common questions, 2026-12-19): a number was asked for and none came.
-      var whole = act && r.text && planQ(pkg) && (own || r.text.indexOf(GENERAL_HEAD) >= 0 || doseOpen(r.text) || NUMBER_Q.test(String(pkg && pkg.question || "")) || DOSE_IN_TEXT.test(r.text));   // a cited dose can still be the wrong plan's: 75 mL/kg of Ringer lactate for severe dehydration (locked test 2026-12-19)
+      var whole = act && r.text && planQ(pkg) && (own || r.text.indexOf(GENERAL_HEAD) >= 0 || doseOpen(r.text) || NUMBER_Q.test(String(pkg && pkg.question || "")) || DRUG_ASK.test(String(pkg && pkg.question || "")) || /^\W*(?:(?:overview|answer)\W+)?yes\b/i.test(r.text) || DOSE_IN_TEXT.test(r.text));   // a cited dose can still be the wrong plan's: 75 mL/kg of Ringer lactate for severe dehydration (locked test 2026-12-19)
       return (act ? protocolSays(pkg, act2 || whole ? 0 : 2.5, whole) : Promise.resolve("")).then(function (say) {
         if (say && whole) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
         if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
