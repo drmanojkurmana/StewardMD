@@ -2510,6 +2510,7 @@
       "#researchMD .rmd-proj-bar { width: 100%; height: 4px; border-radius: 999px; background: var(--rmd-line); overflow: hidden; }",
       "#researchMD .rmd-proj-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--rmd-acc); transition: width 180ms ease; }",
       "@media (min-width: 768px) { #researchMD .rmd-more-search, #researchMD .rmd-proj-progress { padding-left: 24px; padding-right: 24px; } }",
+      "#researchMD #rmdHelpWrap, #researchMD #rmdTutWrap { flex: 0 0 auto; }",
       "#researchMD #rmdHelpWrap { padding: 0 16px; }",
       "#researchMD #rmdHelpWrap:empty { padding: 0; }",
       "#researchMD .rmd-help-card { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 8px 12px; margin: 8px 0; font: 400 13px var(--rmd-f); color: var(--rmd-ink); }",
@@ -3060,9 +3061,9 @@
       h.push(renderProjProgressHtml(proj, currentScreen));
     }
 
-    h.push('<div id="rmdHelpWrap"></div>');
-    h.push('<div id="rmdTutWrap"></div>');
     h.push('<div class="rmd-shell-body">');
+    h.push('  <div id="rmdHelpWrap"></div>');
+    h.push('  <div id="rmdTutWrap"></div>');
     h.push('  <div id="rmdScreenBody"></div>');
     h.push('  <div class="rmd-shell-footer"><button type="button" class="rmd-footer-feedback" data-rmd-action="feedback">Feedback</button><button type="button" class="rmd-footer-conditions" data-rmd-action="conditions">*Conditions apply</button></div>');
     h.push('</div>');
