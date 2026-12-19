@@ -325,7 +325,7 @@ test("ward words for an emergency reach its protocol, and everyday look-alikes d
   assert.match(await top("adult fitting 12 min, lorazepam 4 mg given once, still fitting"), /repeat once, then one second-line IV drug/);
   const p = await top("epigastric pain to back, lipase 1500, bp 100/70. fluid and antibiotic?"); assert.match(p, /- No prophylactic antibiotics/); assert.match(p, /Ringer lactate/);
   assert.match(await top("55f dka on insulin infusion", "glucose now 190, ketones still 2+. stop insulin?"), /Mistake to avoid: stopping the insulin infusion[^\n]*continue insulin/);
-  assert.match(await top("30f acute severe asthma, neb given", "still spo2 88, silent chest now. next?"), /magnesium sulfate 2 g/);
+  assert.match(await top("30f acute severe asthma, neb given", "still spo2 88, silent chest now. next?"), /^(?=[^]*call ICU or anaesthesia)[^]*magnesium sulfate 2 g/i);
   assert.match(await L.protocolSays({ question: "hb not rising after 4 wk oral iron, what to check", history: [] }), /check adherence/);
   assert.doesNotMatch(await top("3yr old boy 14kg fitting since 15min, no iv line yet. 1st drug n exact dose?"), /In short/);
 });
