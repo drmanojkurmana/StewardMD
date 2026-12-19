@@ -8421,7 +8421,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     // "Showing results for dental abscess": a misspelt disease word was searched corrected.
     function maikFixedLine(term) { return '<div class="maik-tools-lbl maik-edge-fix">Showing results for <b>' + maikEscH(term) + '</b></div>'; }
-    var _maikMcqAsk = null, MAIK_MCQ_SUBJECTS = ["Medicine", "Surgery", "Obstetrics", "Paediatrics", "Pharmacology", "Pathology", "Anatomy", "Physiology"];
+    var _maikMcqAsk = null, MAIK_MCQ_SUBJECTS = ["Medicine", "Surgery", "Obstetrics and Gynaecology","Paediatrics", "Pharmacology", "Pathology", "Anatomy", "Physiology"];
     // "Which subject or topic?" was just asked: a short reply that is not a question or a request of its own is the topic.
     function maikMcqReply(q) {
       var a = _maikMcqAsk; _maikMcqAsk = null;
