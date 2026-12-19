@@ -691,6 +691,14 @@ test("locked test 10, 2026-12-19: the finding opens its own page", () => {
   is("childhood-pneumonia", "1 yr cough fast breathing 56, no indrawing, 9 kg. which syrup"); not("childhood-pneumonia", "3 yr cough, fast breathing, wheeze, known asthma", "45 yrs cough, fast breathing");
   is("deep-vein-thrombosis", "calf swelling after long flight, doppler dvt. tablet and how long"); 
 });
+test("everyday questions 2026-12-19: scabies, migraine prevention, melaena, acne and LDL open their page, near misses do not", () => {
+  const is = (id, ...qs) => qs.forEach((q) => assert.equal(chat(q)[0], id, q)), not = (id, ...qs) => qs.forEach((q) => assert.notEqual(chat(q)[0], id, q));
+  is("scabies", "12 yr boy itchy rash between fingers, family also itching. treatment", "itching worse at night, wife has same"); not("scabies", "itching between toes, peeling skin", "itchy wheals after food", "itching and jaundice in pregnancy");
+  is("migraine-prevention", "35f migraine 8 days a month. prevention tablet", "migraine 5 attacks per month, which prophylaxis"); is("migraine-prevention", "no asthma, 30f migraine 6 per month. propranolol dose"); not("migraine-prevention", "migraine now, vomiting, which injection", "24f asthma and migraine, 5 attacks a month", "migraine 6 per month, uses inhaler. prevention tablet");
+  is("upper-gi-bleeding-nonvariceal", "60m black stools, bp 90/50, hb 7. first steps"); not("upper-gi-bleeding-nonvariceal", "cirrhosis, vomiting blood, bp 80/50", "black stools on iron tablets, hb 9", "on warfarin, black stools, inr 7");
+  is("acne-vulgaris", "26f acne face 2 yrs. cream");
+  is("dyslipidaemia-management-india", "48m ldl 190, diabetes. statin dose"); not("dyslipidaemia-management-india", "ldl 160 on statin, muscle pain, ck 3000. start again?");
+});
 test("simple vivax leads with chloroquine, severe vivax with IV artesunate, on both page routes", async () => {
   const first = async (q) => { const p = { question: q, asked: q, history: [] }; return (await Promise.all([L.decisiveTop(p, { pack: "compact" }), L.protocolSays(p)])).filter(Boolean).map((t) => t.split("\n").find((x) => x.startsWith("- "))); };
   for (const q of ["p vivax, 20f, breastfeeding. which tablets", "25m fever 4 days, chills on alternate days, smear shows p vivax. treatment?"]) { const r = await first(q); assert.ok(r.length); r.forEach((x) => assert.match(x, /^- Chloroquine 25 mg/, q)); }
