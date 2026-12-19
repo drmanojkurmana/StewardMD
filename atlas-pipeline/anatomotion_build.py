@@ -171,6 +171,7 @@ def unit(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
 LIMB = os.environ.get('LIMB', 'upper')
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anatomotion_limb_%s.py' % LIMB)).read())
 VIA = globals().get('VIA', {})   # optional in the limb file: muscle id -> (point, segment) its tendon wraps
+ATTACH = globals().get('ATTACH', {})   # optional: muscle id -> f(mesh points) -> (O, origin bones, I, insertion bones)
 
 def path_segs(a, b):
     """segments on the tree path from a to b (inclusive)"""
@@ -192,9 +193,11 @@ def muscle_mesh(fjs):
             zh, zt, _ = za_part(ZA_REF[1])
             off = BONE[ZA_REF[0]]['pos'].mean(0) - weld(zh, zt)[0].mean(0)
             parts.append(prep(p + off, t, 9000)); continue
+        whole = fj.startswith('W:'); fj = fj[2:] if whole else fj                  # W: an unpaired muscle
+        light = fj.startswith('D:'); fj = fj[2:] if light else fj                  # D: the lighter DAG copy (a very dense mesh)
         if fj not in DPARTS and fj not in SOMA_INDEX: continue
-        p, t = load(fj)
-        if p[:, 0].mean() > 0: continue                                            # left side by position: skip
+        p, t = dag(fj) if light else load(fj)
+        if not whole and p[:, 0].mean() > 0: continue                              # left side by position: skip
         parts.append(prep(p, t, 4500))
     return merge(parts) if parts else (None, None)
 
@@ -268,7 +271,14 @@ for mid, fjs, okey, ikey in MUSCLES:
         MUS[mid] = None; print('%-32s no mesh (card only)' % mid); continue
     o_keys, i_keys = bones_of(okey), bones_of(ikey)
     O = attach_ends(pos, o_keys, None); I = attach_ends(pos, i_keys, None)
+    if np.linalg.norm(I - O) < 0.012:                                             # both ends on the same bones (short spinal
+        a, b, _ = pca_ends(pos)                                                   # muscles, pyramidalis): use the muscle's own
+        O, I = (a, b) if np.linalg.norm(a - O) <= np.linalg.norm(b - O) else (b, a)   # long axis, origin end nearer the origin bones
+        if np.linalg.norm(I - O) < 0.012: O, I = (b, a)
     distal_multi = len({BONE[k]['seg'] for k in i_keys}) > 1
+    o_len, i_len = o_keys, i_keys                                                 # bones whose segments carry the length ends
+    if mid in ATTACH:                                                             # limb file: a truer line of pull than the
+        O, o_len, I, i_len = ATTACH[mid](pos)                                     # attachment centroids (flat, wrapping muscles)
     sidx, sw, chain, t = skin(pos, tri, o_keys, i_keys, O, I, distal_multi)
     # attachment glow: split the muscle into its origin third and insertion third
     om = t < 0.35; im = t > 0.65
@@ -277,7 +287,7 @@ for mid, fjs, okey, ikey in MUSCLES:
     glow_o = contact_list(o_keys, pos[om], None)
     glow_i = contact_list(i_keys, pos[im], None)
     MUS[mid] = dict(pos=pos, tri=tri, O=O, I=I, sidx=sidx, sw=sw, chain=chain, okeys=o_keys, ikeys=i_keys,
-                    o_seg=sorted({BONE[k]['seg'] for k in o_keys}), i_seg=sorted({BONE[k]['seg'] for k in i_keys}),
+                    o_seg=sorted({BONE[k]['seg'] for k in o_len}), i_seg=sorted({BONE[k]['seg'] for k in i_len}),
                     glow_o=glow_o, glow_i=glow_i, fjs=fjs)
     print('%-32s verts %6d tris %6d chain %s O-I %.3f m  glow O %d I %d' % (
         mid, len(pos), len(tri), [SEGS[s] for s in chain], np.linalg.norm(I - O),
@@ -311,7 +321,9 @@ bones_out = []
 BIDX = {}
 for k, b in BONE.items():
     BIDX[k] = len(bones_out)
-    e = dict(key=k, label=b['label'], seg=b['seg'], ctx=b['ctx']); e.update(put_mesh(b['pos'], b['tri'])); bones_out.append(e)
+    e = dict(key=k, label=b['label'], seg=b['seg'], ctx=b['ctx'])
+    if b.get('hide'): e['hide'] = 1                                               # an attachment marker, not drawn (central tendon)
+    e.update(put_mesh(b['pos'], b['tri'])); bones_out.append(e)
 
 def r6(v): return [round(float(x), 6) for x in v]
 muscles_out = []
