@@ -513,12 +513,61 @@ test("locked set 6: dissection, missed pills, tetanus, infected ascites, postura
   assert.match(lines("ascites-and-sbp", "cirrhosis with tense ascites, which drug to start"), /Spironolactone/);
   assert.match(lines("hypoglycaemia", "75f on gliclazide, sugar 44, awake, what to give, can she go home"), /admit and monitor glucose/);
 });
+test("croup, high INR, cauda equina and corrosive ingestion have their own page (2026-12-19)", async () => {
+  same("croup", "3 yr old barking cough with stridor at rest, what to give");
+  same("cauda-equina-syndrome", "back pain with saddle numbness and cant pass urine");
+  same("corrosive-ingestion", "acid ingestion, do we give milk");
+  // Neighbours keep their own route.
+  for (const q of ["anaphylaxis with stridor", "warfarin bleeding with inr 8", "acid eye injury", "bph with urinary retention", "sore throat with fever"])
+    assert.ok(!["croup", "high-inr-without-bleeding", "cauda-equina-syndrome", "corrosive-ingestion"].includes(chat(q)[0]), q);
+  const text = async (q) => (await CARDS.answer(q, [], () => false)).text;
+  assert.match(await text("high inr management"), /no bleeding[\s\S]*INR above 8[^\n]*1 to 5 mg[\s\S]*valve/i);
+  assert.match(await text("cauda equina syndrome management"), /within 4 hours/);
+  assert.match(await text("corrosive ingestion treatment"), /not neutralise[\s\S]*psychiatric/);
+  assert.match(await text("croup treatment"), /0\.15 mg\/kg[\s\S]*0\.6 mg\/kg \(maximum 12 mg\)/);
+});
 test("a non ST elevation MI is never given the STEMI protocol (2026-12-19)", () => {
   for (const q of ["non st elevation mi what next", "non-ST elevation MI, can we thrombolyse", "treatment of non ST elevation myocardial infarction", "nstemi can we thrombolyse"]) assert.notEqual(chat(q)[0], "stemi", q);
   assert.equal(chat("st elevation mi what next")[0], "stemi");
 });
-test("warfarin with a bleed, sudden liver failure, and unending fits open the right page (2026-12-19)", () => {
+test("torsion, pyloric stenosis, hyperemesis, cluster headache, rheumatic fever and child iron deficiency have their own page (2026-12-19)", async () => {
+  const text = async (q) => (((await CARDS.answer(q, [], () => false)) || {}).text || "").replace(/\*\*/g, "");
+  assert.match(await text("testicular torsion management"), /do not wait for an ultrasound/i);
+  assert.match(await text("pyloric stenosis treatment"), /before the bicarbonate is normal/i);
+  assert.match(await text("hyperemesis gravidarum treatment"), /thiamine/i);
+  assert.match(await text("cluster headache treatment"), /12 L\/min[\s\S]*sumatriptan 6 mg/i);
+  assert.match(await text("rheumatic fever treatment"), /600,000 units[\s\S]*1,200,000 units/);
+  assert.match(await text("iron deficiency anaemia in children treatment"), /2 to 3 mg\/kg\/day/);
+  // Neighbours keep their own route.
+  const mine = ["testicular-torsion", "infantile-pyloric-stenosis", "hyperemesis-gravidarum", "cluster-headache", "acute-rheumatic-fever", "iron-deficiency-anaemia-child"];
+  for (const q of ["ovarian torsion treatment", "cannabinoid hyperemesis syndrome treatment", "migraine treatment", "acute angle closure glaucoma treatment", "rheumatoid arthritis treatment", "iron deficiency anaemia in adults treatment", "gastric outlet obstruction treatment", "scarlet fever treatment"])
+    assert.ok(!mine.includes(chat(q)[0]), q);
+});
+test("myasthenia gravis, lung abscess and urinary retention have their own page (2026-12-19)", async () => {
+  const text = async (q) => (((await CARDS.answer(q, [], () => false)) || {}).text || "").replace(/\*\*/g, "");
+  assert.match(await text("myasthenia gravis treatment"), /15 to 30 mg orally 3 to 4 times daily/);
+  assert.match(await text("myasthenia gravis treatment"), /choking or difficulty swallowing/i);
+  assert.match(await text("lung abscess treatment"), /1\.2 g IV every 6 to 8 hours[\s\S]*3 g IV every 6 hours/);
+  assert.match(await text("lung abscess treatment"), /4 to 6 weeks/);
+  assert.match(await text("urinary retention management"), /catheterise immediately[\s\S]*cauda equina/i);
+  same("myasthenia-gravis", "myasthenia gravis treatment");
+  same("lung-abscess", "lung abscess which antibiotic");
+  same("acute-urinary-retention", "acute urinary retention management");
+  // Neighbours keep their own route.
+  same("myasthenic-crisis", "myasthenic crisis management");
+  same("benign-prostatic-hyperplasia", "bph treatment");
+  // A danger sign beats the illness name.
+  for (const q of ["myasthenia gravis patient breathless", "myasthenia gravis with difficulty swallowing", "known myasthenia, cant swallow tablets"]) assert.equal(chat(q)[0], "myasthenic-crisis", q);
+  assert.equal(chat("myasthenia gravis, no breathlessness, treatment")[0], "myasthenia-gravis");
+  assert.equal(chat("urinary retention with leg weakness and saddle numbness")[0], "cauda-equina-syndrome");
+  assert.equal(chat("urinary retention, no saddle numbness")[0], "acute-urinary-retention");
+  const mine = ["myasthenia-gravis", "lung-abscess", "acute-urinary-retention"];
+  for (const q of ["empyema treatment", "pulmonary tuberculosis treatment", "aspiration pneumonia treatment", "liver abscess treatment", "skin abscess treatment", "brain abscess treatment", "lambert eaton syndrome treatment", "congenital myasthenia treatment", "urinary incontinence treatment", "co2 retention in copd", "saddle numbness and urinary retention"])
+    assert.ok(!mine.includes(chat(q)[0]), q + " -> " + chat(q)[0]);
+});
+test("warfarin with a bleed, sudden liver failure, unending fits and a high INR open the right page (2026-12-19)", () => {
   for (const q of ["on warfarin inr 8 and black stools", "taking rivaroxaban, vomiting blood since morning"]) assert.equal(chat(q)[0], "anticoagulant-associated-bleeding", q);
+  assert.equal(chat("inr 9.5 on warfarin, no bleeding. what to do")[0], "high-inr-without-bleeding");
   assert.equal(chat("jaundice 5 days, confused, inr 6.2, no bleeding")[0], "acute-liver-failure");
   assert.equal(chat("cirrhosis jaundice and confused")[0], "hepatic-encephalopathy");
   assert.equal(chat("seizure not stopping, which drug first")[0], "status-epilepticus");
