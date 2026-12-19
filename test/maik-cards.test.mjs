@@ -92,6 +92,9 @@ test("a spelling guess never changes the type of a disease, and a loose word nam
     assert.equal(C.disease("accidental hyperthermia"), "");
     assert.equal(await id("hyperkalamia treatment"), "hyperkalaemia");   // a real misspelling still works
     for (const q of ["thyroid treatment", "colitis treatment", "neutropenia causes", "epilepsy causes"]) assert.equal(await id(q), "", q);
+    for (const q of ["treatment?", "investigations?"]) assert.equal(await id(q, [{ q: "type 2 respiratory failure" }]), "acute-respiratory-failure-niv-hfnc", q);   // was a kidney tubule disease
+    assert.equal(C.protocolOf("non st elevation mi, what next"), ""); assert.equal(C.protocolOf("st elevation mi, what next"), "stemi");
+    assert.equal(C.disease("non hodgkin lymphoma treatment"), "non hodgkin lymphoma");
     assert.equal(await id("investigations?", [{ q: "congenital heart disease management" }]), "");
     assert.equal(await id("treatment?", [{ q: "diffuse large b cell lymphoma treatment" }]), "");
   } finally { globalThis.fetch = was; }
