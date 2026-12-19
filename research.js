@@ -762,7 +762,7 @@
       return { message: e.message || "The uploaded file could not be processed. Try a selectable-text PDF or Word (.docx) file.", action: "retry", actionLabel: "Try again" };
     }
     if (code === "invalid_protocol" || code === "invalid_study" || code === "invalid_extraction") {
-      return { message: e.message || "Check the required fields and try again.", action: "retry", actionLabel: "Try again" };
+      return { message: e.message || "Check the required fields and try again.", action: "none", actionLabel: "" };
     }
     var isTimeout = code === "timeout" || code === "timed_out" || code === "SocketTimeoutException" ||
       code === "http_502" || code === "http_504" || code === "http_524" || code === "http_408" ||
@@ -780,10 +780,13 @@
   function errHtml(err, retryAttr) {
     var e = err || {};
     var f = friendlyError(e);
-    var h = '<div class="rmd-banner rmd-banner-error" role="alert">';
+    var isValOnly = f.action === "none";
+    var h = '<div class="rmd-banner ' + (isValOnly ? 'rmd-banner-warn' : 'rmd-banner-error') + '" role="alert">';
     h += '<strong>' + esc(f.message) + '</strong>';
     if (f.sub) h += '<span class="rmd-banner-sub">' + esc(f.sub) + '</span>';
-    if (f.action === "signin") {
+    if (isValOnly) {
+      // Client-side validation error: guide the user to fix fields; never show a useless Try again button.
+    } else if (f.action === "signin") {
       h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="signin">' + esc(f.actionLabel) + '</button>';
     } else if (f.action === "credits") {
       h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="credits">' + esc(f.actionLabel) + '</button>';
@@ -800,7 +803,7 @@
     } else {
       h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="retry">Try again</button>';
     }
-    if ((e.code || e.status) && e.code !== "link_unrecognised") {
+    if (!isValOnly && (e.code || e.status) && e.code !== "link_unrecognised") {
       h += '<details class="rmd-banner-details"><summary>Details for support</summary>';
       h += '<span class="rmd-banner-code">Code: ' + esc(e.code || "unknown") + (e.status ? " (HTTP " + e.status + ")" : "") + '</span>';
       h += '</details>';
@@ -2503,7 +2506,9 @@
       "#researchMD .rmd-tab-later { color: var(--rmd-mut); opacity: 1; }",
       "#researchMD .rmd-tab-more { font-weight: 600; }",
       "#researchMD .rmd-tab-stepback { color: var(--rmd-acc); font-weight: 600; }",
-      "#researchMD .rmd-shell-tabs-more { padding-top: 0; flex: 0 0 auto; overflow-x: auto; align-items: center; }",
+      "#researchMD .rmd-shell-tabs-more { padding-top: 0; flex: 0 0 auto; overflow-x: auto; align-items: center; gap: 4px; scroll-padding-inline: 12px; }",
+      "#researchMD .rmd-shell-tabs-more .rmd-tab { gap: 4px; padding: 5px 10px; font-size: 12.5px; min-width: 44px; min-height: 44px; flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-tabs-more .rmd-tab .rmd-tab-lbl { display: inline; }",
       "#researchMD .rmd-more-search { flex: 0 0 auto; padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
       "#researchMD .rmd-more-search-input { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 400 13.5px var(--rmd-f); box-sizing: border-box; }",
       "#researchMD .rmd-proj-progress { padding: 4px 16px 10px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--rmd-line); }",
@@ -3061,9 +3066,13 @@
       h.push('</div>');
       if (moreOpen) {
         h.push('<div class="rmd-more-search"><input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" /></div>');
+        h.push('<div class="rmd-shell-tabs-wrap rmd-shell-tabs-more-wrap" data-rmd-tabs-wrap="more">');
+        h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll more tools left">&#8249;</button>');
         h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">');
         h.push(renderMoreTabButtons(proj, journey, featureQuery));
         h.push('</nav>');
+        h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll more tools right">&#8250;</button>');
+        h.push('</div>');
       }
       h.push(renderProjProgressHtml(proj, currentScreen));
     }
@@ -3087,15 +3096,17 @@
 
   function updateTabScrollCues() {
     if (!root) return;
-    var wrap = root.querySelector("[data-rmd-tabs-wrap]");
-    if (!wrap) return;
-    var nav = wrap.querySelector(".rmd-shell-tabs");
-    if (!nav || !nav.clientWidth) return;
-    var maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
-    var hasLeft = maxScroll > 4 && nav.scrollLeft > 4;
-    var hasRight = maxScroll > 4 && nav.scrollLeft < (maxScroll - 4);
-    wrap.classList.toggle("has-left", hasLeft);
-    wrap.classList.toggle("has-right", hasRight);
+    var wraps = root.querySelectorAll("[data-rmd-tabs-wrap]");
+    for (var wi = 0; wi < wraps.length; wi++) {
+      var wrap = wraps[wi];
+      var nav = wrap.querySelector(".rmd-shell-tabs");
+      if (!nav || !nav.clientWidth) continue;
+      var maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
+      var hasLeft = maxScroll > 4 && nav.scrollLeft > 4;
+      var hasRight = maxScroll > 4 && nav.scrollLeft < (maxScroll - 4);
+      wrap.classList.toggle("has-left", hasLeft);
+      wrap.classList.toggle("has-right", hasRight);
+    }
   }
 
   function scrollActiveTabsIntoView() {
@@ -3125,28 +3136,30 @@
   function bindShellEvents() {
     if (!root) return;
     bindSyncBadgeEvent();
-    var tabWrap = root.querySelector("[data-rmd-tabs-wrap]");
-    if (tabWrap) {
-      var primaryNav = tabWrap.querySelector(".rmd-shell-tabs");
-      if (primaryNav) {
-        primaryNav.addEventListener("scroll", updateTabScrollCues, { passive: true });
-      }
-      var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
-      for (var ci = 0; ci < cueBtns.length; ci++) {
-        cueBtns[ci].onclick = function () {
-          if (!primaryNav) return;
-          var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
-          var step = Math.max(120, Math.round((primaryNav.clientWidth || 240) * 0.65));
-          if (typeof primaryNav.scrollBy === "function") {
-            primaryNav.scrollBy({ left: dir * step, behavior: "smooth" });
-          } else {
-            primaryNav.scrollLeft += dir * step;
-          }
-          if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
-        };
-      }
-      updateTabScrollCues();
+    var tabWraps = root.querySelectorAll("[data-rmd-tabs-wrap]");
+    for (var wi = 0; wi < tabWraps.length; wi++) {
+      (function (tabWrap) {
+        var navEl = tabWrap.querySelector(".rmd-shell-tabs");
+        if (navEl) {
+          navEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
+        }
+        var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+        for (var ci = 0; ci < cueBtns.length; ci++) {
+          cueBtns[ci].onclick = function () {
+            if (!navEl) return;
+            var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+            var step = Math.max(120, Math.round((navEl.clientWidth || 240) * 0.65));
+            if (typeof navEl.scrollBy === "function") {
+              navEl.scrollBy({ left: dir * step, behavior: "smooth" });
+            } else {
+              navEl.scrollLeft += dir * step;
+            }
+            if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+          };
+        }
+      })(tabWraps[wi]);
     }
+    if (tabWraps.length) updateTabScrollCues();
 
     var closeBtn = root.querySelector('[data-rmd="close"]');
     if (closeBtn) {
@@ -3332,8 +3345,8 @@
       var isDiagStrobe = aName === "strobe" && proj && String(proj.studyType || proj.study_type || "").toLowerCase().indexOf("diagnostic") >= 0;
       var aPill = isDiagStrobe ? "STARD flow" : (PILL_LABELS[aName] || TAB_LABELS[aName] || aName);
       var aFull = isDiagStrobe ? "STARD flow" : (TAB_LABELS[aName] || aName);
-      var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '"' : '';
-      out.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + esc(aPill) + '</button>');
+      var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '" title="' + esc(aFull) + '"' : ' title="' + esc(aFull) + '"';
+      out.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + tabIconSvg(aName) + '<span class="rmd-tab-lbl">' + esc(aPill) + '</span></button>');
     }
     return out.join("\n");
   }
@@ -3491,6 +3504,16 @@
     else if (name === "run") d = "M5 3l14 9-14 9V3z";
     else if (name === "manuscript" || name === "thesis-draft" || name === "protocol" || name === "novelty") d = "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z";
     else if (name === "studies" || name === "thesis-refs" || name === "journals") d = "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z";
+    else if (name === "ipd") d = "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.87";
+    else if (name === "credits") d = "M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6";
+    else if (name === "institution") d = "M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6z";
+    else if (name === "templates") d = "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z";
+    else if (name === "sources") d = "M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 4c4 0 7-1 7-2M3 12c0 1.7 4 3 9 3s9-1.3 9-3";
+    else if (name === "timeline") d = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5v5l3.5 2";
+    else if (name === "topic") d = "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2v.3h6v-.3c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z";
+    else if (name === "pubconsent") d = "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zm-3-9 2 2 4-4";
+    else if (name === "images") d = "M3 5h18v14H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm12.5 5-5-5-4 4-3-3-6 6";
+    else if (name === "ctri") d = "M9 3h6v4H9zM5 5h4m6 0h4v16H5V5zm4 7h6m-6 4h4";
     else if (name === "more") d = "M4 6h16M4 12h16M4 18h16";
     return '<span class="rmd-tab-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg></span>';
   }

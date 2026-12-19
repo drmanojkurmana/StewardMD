@@ -299,6 +299,18 @@
       });
     }).catch(function (err) {
       if (mySeq !== seq) return;
+      var curProj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
+      var isLocalTut = curProj && (curProj.tutorial || curProj.practice || !curProj.serverId);
+      var status = (err && (err.status || err.statusCode)) || 0;
+      if (isLocalTut && (status === 403 || status === 404)) {
+        st.protocol = null;
+        st.versions = [];
+        st.error = null;
+        st.loading = false;
+        st.loaded = true;
+        render(container);
+        return;
+      }
       st.loading = false;
       st.loaded = true;
       st.error = err;
@@ -370,7 +382,7 @@
     if (st.announce) {
       h.push('<div class="rmd-banner rmd-banner-info" aria-live="polite">' + esc(st.announce) + '</div>');
     }
-    if (st.error) h.push(p2().errHtml(st.error, "proto-retry"));
+    if (st.error) h.push(p2().errHtml(st.error, st.error.code === "invalid_protocol" ? null : "proto-retry"));
     if (st.loading) h.push(p2().loadingHtml("Loading protocol"));
 
     if (st.viewedVersion != null && st.viewedProtocol) {
@@ -1214,6 +1226,8 @@
     if (missing.length) {
       st.error = { message: "Required before saving: " + missing.join(", ") + ".", code: "invalid_protocol" };
       render(container);
+      var alertEl = container.querySelector('.rmd-banner[role="alert"]');
+      if (alertEl && alertEl.scrollIntoView) { try { alertEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (se) {} }
       return;
     }
     st.busy = true;
