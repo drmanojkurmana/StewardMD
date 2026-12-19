@@ -16,9 +16,8 @@ struct WatchlistView: View {
     var body: some View {
         Group {
             if groups.isEmpty {
-                ContentUnavailableView("No patients yet",
-                                       systemImage: "person.2",
-                                       description: Text("Your list syncs from iPhone."))
+                WatchEmptyState(symbol: "person.2", title: "No patients",
+                                detail: "Sync your patient list from iPhone.")
             } else {
                 VStack(spacing: 0) {
                     if groups.count > 1 { unitTabs }
@@ -38,6 +37,7 @@ struct WatchlistView: View {
             }
         }
         .navigationTitle(groups.count > 1 ? (current?.id ?? "My patients") : "My patients")
+        .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .top) { ConnectivityBanner() }
     }
 

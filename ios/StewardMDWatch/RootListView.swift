@@ -21,14 +21,13 @@ enum ResusAlerts {
     }
 }
 
-/// Root / Home: wordmark + doctor header, one-tap Code Blue shortcut, and the
-/// root navigation list. Critical labs and Tasks show live local counts.
 struct RootListView: View {
     @EnvironmentObject private var session: WatchSessionStore
     @EnvironmentObject private var labs: CriticalLabsModel
     @EnvironmentObject private var tasksModel: TasksModel
     @EnvironmentObject private var features: FeatureFlagsModel
     @ObservedObject private var bridge = WatchConnectivityManager.shared
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage("smd.homeTool") private var homeToolRaw = ""
 
     private var preferredDestination: RootDestination? {
@@ -40,68 +39,105 @@ struct RootListView: View {
         }
     }
 
-    private var orderedDestinations: [RootDestination] {
-        guard let preferred = preferredDestination else { return RootDestination.allCases }
-        var first: [RootDestination] = []
-        if labs.unacknowledgedCount > 0 { first.append(.criticalLabs) }
-        if tasksModel.openCount > 0 { first.append(.tasks) }
-        first.append(preferred)
-        return first + RootDestination.allCases.filter { !first.contains($0) }
+    private var tools: [RootDestination] {
+        var items = RootDestination.allCases.filter { $0 != .criticalLabs && $0 != .tasks }
+        if let preferredDestination {
+            items.removeAll { $0 == preferredDestination }
+            items.insert(preferredDestination, at: 0)
+        }
+        return items
     }
 
     var body: some View {
-        List {
-            Section {
-                HomeHeader()
-                    .listRowBackground(Color.clear)
-                    // Align the header's leading edge with the module rows below.
-                    .listRowInsets(EdgeInsets(top: SMDSpacing.s, leading: SMDSpacing.m,
-                                              bottom: SMDSpacing.xs, trailing: SMDSpacing.m))
+        VStack(spacing: 0) {
+            HStack(spacing: 3) {
+                Image("StewardMDMark").resizable().scaledToFit().frame(width: 19, height: 19)
+                    .accessibilityHidden(true)
+                Text("StewardMD").font(.system(.caption, design: .rounded, weight: .bold))
+                    .lineLimit(1).minimumScaleFactor(0.75)
+                Spacer(minLength: 0)
             }
-            // Keep Code Blue one tap from Home rather than behind Emergency.
-            Section {
-                NavigationLink(value: EmergencyRoute.codeBlue) {
-                    CodeBlueShortcutRow()
-                }
-                .listRowBackground(SMDPalette.critical.color.opacity(0.20))
-            }
-            if bridge.pendingCount > 0 {
-                Button {
-                    bridge.retryWrites()
-                } label: {
-                    Label(bridge.blocked ? "Update needs review" : "Retry pending updates (\(bridge.pendingCount))",
-                          systemImage: "arrow.clockwise")
-                        .font(.caption)
-                }
-            }
-            if let msg = features.announcement {
-                Text(msg)
-                    .font(.caption2)
-                    .foregroundStyle(SMDPalette.text1.color)
-                    .padding(SMDSpacing.s)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(SMDPalette.ai.color.opacity(0.25), in: RoundedRectangle(cornerRadius: SMDSpacing.radiusChip))
-                    .listRowBackground(Color.clear)
-            }
-            Section {
-                ForEach(orderedDestinations) { dest in
-                    let locked = dest.feature.map { !features.gate.allows($0) } ?? false
-                    NavigationLink(value: dest) {
-                        RootRow(destination: dest,
-                                badge: dest == .criticalLabs ? labs.unacknowledgedCount
-                                     : dest == .tasks ? tasksModel.openCount : 0,
-                                badgeLabel: dest == .criticalLabs ? "unacknowledged"
-                                          : dest == .tasks ? "open" : "",
-                                preferred: dest == preferredDestination,
-                                locked: locked)
+            .padding(.leading, 13)
+            .padding(.trailing, 54)
+            .padding(.top, 6)
+            .frame(height: 38)
+            ScrollView {
+                VStack(spacing: 6) {
+                    NavigationLink(value: EmergencyRoute.codeBlue) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "bolt.heart.fill")
+                                .font(.title3)
+                                .foregroundStyle(.white)
+                                .frame(width: 35, height: 35)
+                                .background(SMDPalette.critical.color.opacity(0.78), in: Circle())
+                            Text("Code Blue").font(.system(.headline, design: .rounded, weight: .bold))
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").font(.caption2.bold()).foregroundStyle(.secondary)
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .background(SMDPalette.critical.color.opacity(0.23), in: RoundedRectangle(cornerRadius: 18))
+                        .contentShape(Rectangle())
                     }
-                    .disabled(locked)
-                    .listRowBackground(SMDPalette.surface.color)
+                    .accessibilityLabel("Code Blue")
+                    .accessibilityHint("Opens the resuscitation timer and CPR assist")
+
+                    if typeSize >= .accessibility1 {
+                        VStack(spacing: 6) { shortcuts }
+                    } else {
+                        HStack(spacing: 6) { shortcuts }
+                    }
+                    if bridge.pendingCount > 0 {
+                        Button { bridge.retryWrites() } label: {
+                            Label(bridge.blocked ? "Update needs review" : "Retry updates (\(bridge.pendingCount))", systemImage: "arrow.clockwise")
+                                .font(.caption).foregroundStyle(SMDPalette.warning.color)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                    }
+                    if let message = features.announcement {
+                        Text(message).font(.caption).frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    ForEach(tools) { destination in
+                        let locked = destination.feature.map { !features.gate.allows($0) } ?? false
+                        NavigationLink(value: destination) {
+                            HStack(spacing: 8) {
+                                Image(systemName: destination.symbol)
+                                    .foregroundStyle(SMDPalette.teal.color)
+                                    .frame(width: 24)
+                                Text(destination.title)
+                                    .font(.system(.body, design: .rounded, weight: .medium))
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Spacer(minLength: 0)
+                                if locked || destination == preferredDestination {
+                                    Image(systemName: locked ? "lock.fill" : "star.fill")
+                                        .font(.caption2).foregroundStyle(.secondary)
+                                }
+                            }
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .frame(maxWidth: .infinity, minHeight: 46)
+                            .background(SMDPalette.surface.color, in: RoundedRectangle(cornerRadius: 16))
+                            .contentShape(Rectangle())
+                        }
+                        .disabled(locked)
+                        .accessibilityLabel(destination.title)
+                        .accessibilityValue(locked ? "Locked" : destination == preferredDestination ? "Preferred shortcut" : "")
+                    }
+                    if let name = session.session.doctorName, !name.isEmpty {
+                        Text(name).font(.caption).privacySensitive()
+                    }
+                    ConnectivityBanner()
+                    if bridge.isReachable, let date = bridge.lastReceived, !StalenessPolicy.isStale(asOf: date) {
+                        Label { Text("Updated \(date, style: .relative)") } icon: { Image(systemName: "clock") }
+                            .font(.caption2).foregroundStyle(.secondary)
+                    }
                 }
+                .buttonStyle(.plain)
             }
         }
-        // Empty nav title: HomeHeader is the sole wordmark (avoids the duplicate title).
+        .ignoresSafeArea(.container, edges: .top)
         .navigationTitle("")
+        .toolbar(.hidden, for: .navigationBar)
         .navigationDestination(for: RootDestination.self) { dest in
             switch dest {
             case .criticalLabs: CriticalLabsView()
@@ -131,6 +167,43 @@ struct RootListView: View {
         .onChange(of: labs.unacknowledgedCount) { _, _ in publishGlance() }
     }
 
+    @ViewBuilder private var shortcuts: some View {
+        let open = TasksView.visibleTasks(tasksModel, uid: session.session.uid, role: bridge.role)
+            .filter { $0.status != "done" }.count
+        shortcut(.criticalLabs, title: "Labs", count: labs.unacknowledgedCount, detail: "unacknowledged")
+        shortcut(.tasks, title: "Tasks", count: open, detail: "open")
+    }
+
+    private func shortcut(_ destination: RootDestination, title: String, count: Int, detail: String) -> some View {
+        let locked = destination.feature.map { !features.gate.allows($0) } ?? false
+        let tint = destination == .tasks ? SMDPalette.teal.color : (count > 0 ? SMDPalette.critical.color : SMDPalette.info.color)
+        return NavigationLink(value: destination) {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 3) {
+                    Image(systemName: destination == .tasks ? "checklist" : "testtube.2")
+                        .font(.headline).foregroundStyle(tint)
+                    Spacer(minLength: 0)
+                    if locked { Image(systemName: "lock.fill").font(.caption2) }
+                    else if count > 0 {
+                        Text(count > 99 ? "99+" : String(count))
+                            .font(.caption.bold()).monospacedDigit()
+                            .lineLimit(1).minimumScaleFactor(0.75)
+                            .foregroundStyle(tint)
+                    }
+                }
+                Text(title).font(.system(.caption, design: .rounded, weight: .semibold))
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 11).padding(.vertical, 7)
+            .frame(maxWidth: .infinity, minHeight: 57, alignment: .leading)
+            .background(tint.opacity(0.16), in: RoundedRectangle(cornerRadius: 16))
+            .contentShape(Rectangle())
+        }
+        .disabled(locked)
+        .accessibilityLabel(destination.title)
+        .accessibilityValue(locked ? "Locked" : count > 0 ? "\(count) \(detail)" : "")
+    }
+
     private func publishGlance() {
         let top = labs.labs.first { !labs.isAcknowledged($0.id) }
         GlancePublisher.setCritical(
@@ -140,9 +213,47 @@ struct RootListView: View {
     }
 }
 
-/// A thin amber bar shown on phone-tethered screens when the iPhone isn't
-/// reachable, so an empty list reads as "out of range" — not "no data". Renders
-/// nothing when connected.
+struct WatchEmptyState: View {
+    let symbol: String
+    let title: String
+    let detail: String
+    @AppStorage("smd.privateMode") private var hidden = false
+    @EnvironmentObject private var session: WatchSessionStore
+    @ObservedObject private var bridge = WatchConnectivityManager.shared
+
+    private var content: (String, String, String) {
+        if hidden {
+            return ("eye.slash", "Private mode", "Turn off “Hide patient lists” on iPhone and sync.")
+        }
+        if session.session.uid == nil {
+            return ("iphone", "Set up on iPhone", "Sign in, then open Settings › Apple Watch and tap Sync now.")
+        }
+        if bridge.lastReceived == nil {
+            return ("arrow.triangle.2.circlepath", "Waiting for sync", "On iPhone, open Settings › Apple Watch and tap Sync now.")
+        }
+        return (symbol, title, detail)
+    }
+
+    var body: some View {
+        let (icon, heading, explanation) = content
+        ScrollView {
+            VStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.title2)
+                    .foregroundStyle(SMDPalette.teal.color)
+                    .accessibilityHidden(true)
+                Text(heading).font(.system(.headline, design: .rounded))
+                Text(explanation).font(.caption).foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 5)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
 struct ConnectivityBanner: View {
     @ObservedObject private var conn = WatchConnectivityManager.shared
 
@@ -159,12 +270,12 @@ struct ConnectivityBanner: View {
             VStack(spacing: 1) {
                 HStack(spacing: 5) {
                     Image(systemName: "iphone.slash")
-                        .font(.system(size: 11))
+                        .font(.caption2)
                         .accessibilityHidden(true)
                     Text("iPhone not connected").font(.caption2)
                 }
                 Text("Last sync: \(syncDetail)")
-                    .font(.system(size: 9))
+                    .font(.caption2)
             }
             .foregroundStyle(SMDPalette.warning.color)
             .frame(maxWidth: .infinity)
@@ -205,18 +316,6 @@ enum RootDestination: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    var accent: SMDColor {
-        switch self {
-        case .criticalLabs: return SMDPalette.critical
-        case .patients: return SMDPalette.teal
-        case .tasks: return SMDPalette.accent
-        case .wardSync: return SMDPalette.info
-        case .drugs: return SMDPalette.ai
-        case .calculators: return SMDPalette.success
-        case .emergency: return SMDPalette.accent
-        }
-    }
-
     /// The gateable feature backing this row, if any (patients / emergency are
     /// always available).
     var feature: WatchFeature? {
@@ -229,117 +328,3 @@ enum RootDestination: String, CaseIterable, Identifiable, Hashable {
         }
     }
 }
-
-private struct CodeBlueShortcutRow: View {
-    var body: some View {
-        HStack(spacing: SMDSpacing.s) {
-            Image(systemName: "bolt.heart.fill")
-                .font(.headline)
-                .foregroundStyle(SMDPalette.critical.color)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text("Code Blue")
-                    .font(.headline)
-                    .foregroundStyle(SMDPalette.text1.color)
-                Text("Timer and CPR assist")
-                    .font(.caption2)
-                    .foregroundStyle(SMDPalette.text2.color)
-            }
-            Spacer(minLength: 0)
-        }
-        .frame(minHeight: SMDSpacing.minTapTarget)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Code Blue")
-        .accessibilityHint("Opens the resuscitation timer and CPR assist")
-    }
-}
-
-private struct HomeHeader: View {
-    @ObservedObject private var bridge = WatchConnectivityManager.shared
-    @EnvironmentObject private var session: WatchSessionStore
-
-    var body: some View {
-        let raw = session.session.doctorName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let doctor = raw.isEmpty ? "" : (raw.lowercased().hasPrefix("dr") ? raw : "Dr. " + raw)
-        HStack(spacing: 7) {
-            Image("StewardMDMark")
-                .resizable().scaledToFit()
-                .frame(width: 24, height: 24)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("StewardMD")
-                    .font(.system(.headline, design: .rounded)).bold()
-                    .foregroundStyle(SMDPalette.accent.color)
-                if let date = bridge.lastReceived {
-                    HStack(spacing: 3) {
-                        Text("Updated")
-                        Text(date, style: .relative)
-                    }
-                    .font(.caption2)
-                    .accessibilityElement(children: .combine)
-                } else if !doctor.isEmpty {
-                    Text(doctor)
-                        .font(.caption2)
-                        .foregroundStyle(SMDPalette.text2.color)
-                }
-            }
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
-private struct RootRow: View {
-    let destination: RootDestination
-    let badge: Int
-    var badgeLabel: String = ""
-    var preferred: Bool = false
-    var locked: Bool = false
-
-    private var accessibilityText: String {
-        var parts = [destination.title]
-        if preferred { parts.append("preferred shortcut") }
-        if locked {
-            parts.append("locked")
-        } else if badge > 0 {
-            parts.append(badgeLabel.isEmpty ? "\(badge)" : "\(badge) \(badgeLabel)")
-        }
-        return parts.joined(separator: ", ")
-    }
-
-    var body: some View {
-        HStack(spacing: SMDSpacing.m) {
-            Image(systemName: destination.symbol)
-                .foregroundStyle(locked ? SMDPalette.text2.color : destination.accent.color)
-                .font(.headline)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(destination.title)
-                    .foregroundStyle(locked ? SMDPalette.text2.color : SMDPalette.text1.color)
-                if preferred {
-                    Text("Preferred shortcut")
-                        .font(.system(size: 10))
-                        .foregroundStyle(locked ? SMDPalette.text2.color : destination.accent.color)
-                }
-            }
-            Spacer()
-            if locked {
-                Image(systemName: "lock.fill")
-                    .font(.caption2).foregroundStyle(SMDPalette.text2.color)
-                    .accessibilityHidden(true)
-            } else if badge > 0 {
-                Text("\(badge)")
-                    .font(.caption2).bold()
-                    .monospacedDigit()
-                    .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(SMDPalette.critical.color, in: Capsule())
-                    .foregroundStyle(.white)
-                    .accessibilityHidden(true)
-            }
-        }
-        .frame(minHeight: SMDSpacing.minTapTarget)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(accessibilityText)
-        .accessibilityHint(locked ? "Unavailable under current settings" : "")
-    }
-}
-

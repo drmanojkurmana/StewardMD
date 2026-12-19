@@ -33,6 +33,7 @@ struct CodeBlueView: View {
     @State private var showResume = false
     @State private var showJoin = false
     @ObservedObject private var connectivity = WatchConnectivityManager.shared
+    @State private var choosingMode = false
     @State private var selectedMode: CodeMode = .adult
     @State private var lastCueElapsed: TimeInterval = 0
     @Environment(\.scenePhase) private var scenePhase
@@ -91,13 +92,13 @@ struct CodeBlueView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: SMDSpacing.s) {
-                SeverityChip(tier: .critical, text: "CODE BLUE")
-                Text(model.elapsedLabel)
-                    .font(.system(size: 40, weight: .bold, design: .rounded))
-                    .monospacedDigit().foregroundStyle(SMDPalette.text1.color)
-                    .accessibilityLabel("Elapsed time \(model.elapsedLabel)")
-
                 if running {
+                    Text(model.elapsedLabel)
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                        .monospacedDigit()
+                        .minimumScaleFactor(0.7)
+                        .lineLimit(1)
+                        .accessibilityLabel("Elapsed time \(model.elapsedLabel)")
                     Text("Cycle \(model.cycle), rhythm in \(model.rhythmCountdownLabel)")
                         .font(.caption2).foregroundStyle(SMDPalette.text2.color)
                         .accessibilityLabel("Cycle \(model.cycle), rhythm check in \(model.rhythmCountdownLabel)")
@@ -118,6 +119,12 @@ struct CodeBlueView: View {
                 }
 
                 startEndButton
+                if !running {
+                    Text(codeBlueEntryDisclaimer)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
 
                 if let s = summary, !running { summaryLine(s) }
 
@@ -130,9 +137,10 @@ struct CodeBlueView: View {
 
                 captureControls
             }
-            .padding(SMDSpacing.screenMargin)
+            .padding(.horizontal, 3)
         }
         .navigationTitle("Code Blue")
+        .navigationBarTitleDisplayMode(.inline)
         .focusable(running)
         .digitalCrownRotation($crown)
         .onReceive(ticker) { _ in syncTick() }
@@ -187,26 +195,45 @@ struct CodeBlueView: View {
 
     private var modePicker: some View {
         VStack(spacing: 4) {
-            HStack(spacing: 4) {
-                ForEach(CodeMode.allCases, id: \.rawValue) { mode in
-                    Button(mode.displayName) { selectedMode = mode }
-                        .buttonStyle(.bordered)
-                        .tint(selectedMode == mode ? SMDPalette.accent.color : SMDPalette.text2.color)
-                        .font(.caption)
+            Button { choosingMode = true } label: {
+                HStack {
+                    Image(systemName: "person.fill").foregroundStyle(SMDPalette.teal.color)
+                    Text(selectedMode.displayName).font(.headline)
+                    Spacer(minLength: 2)
+                    Image(systemName: "chevron.up.chevron.down").font(.caption2)
+                }
+                .padding(.horizontal, 10)
+                .frame(minHeight: 44)
+                .background(SMDPalette.surface.color, in: RoundedRectangle(cornerRadius: 15))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Resuscitation mode")
+            .accessibilityValue(selectedMode.displayName)
+            .sheet(isPresented: $choosingMode) {
+                NavigationStack {
+                    List(CodeMode.allCases, id: \.rawValue) { mode in
+                        Button {
+                            selectedMode = mode
+                            choosingMode = false
+                        } label: {
+                            HStack {
+                                Text(mode.displayName)
+                                Spacer()
+                                if selectedMode == mode {
+                                    Image(systemName: "checkmark").foregroundStyle(SMDPalette.teal.color)
+                                }
+                            }.frame(minHeight: 44)
+                        }
                         .accessibilityAddTraits(selectedMode == mode ? .isSelected : [])
+                    }
+                    .navigationTitle("Mode")
                 }
             }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel("Resuscitation mode")
             Text(selectedMode.compressionVentilationLabel)
                 .font(.caption2).foregroundStyle(SMDPalette.text2.color)
                 .multilineTextAlignment(.center)
-            Text(codeBlueEntryDisclaimer)
-                .font(.system(size: 10)).foregroundStyle(SMDPalette.text2.color)
-                .multilineTextAlignment(.center)
         }
-        .frame(maxWidth: .infinity).padding(SMDSpacing.cardPadding)
-        .background(SMDPalette.surface.color, in: RoundedRectangle(cornerRadius: SMDSpacing.radiusCard))
+        .frame(maxWidth: .infinity)
     }
 
     // MARK: - Epinephrine countdown chip
@@ -397,7 +424,7 @@ struct CodeBlueView: View {
     }
 
     private var startEndButton: some View {
-        Button(running ? "End" : "Start") {
+        Button(running ? "End" : "Start · \(selectedMode.displayName)") {
             running.toggle()
             if running {
                 beginCode(from: nil)
@@ -409,7 +436,8 @@ struct CodeBlueView: View {
             }
         }
         .buttonStyle(.borderedProminent)
-        .tint(running ? SMDPalette.critical.color : SMDPalette.success.color)
+        .tint(running ? SMDPalette.critical.color : SMDPalette.teal.color)
+        .foregroundStyle(running ? Color.white : Color.black)
     }
 
     /// Start the code. `phoneStart` is set when joining a code the iPhone started: the clock is
