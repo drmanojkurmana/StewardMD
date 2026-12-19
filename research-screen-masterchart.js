@@ -80,7 +80,7 @@
     return {
       pid: pid, stage: "upload", fileName: "", sample: false, fromCasefiles: false,
       columns: [], rows: [], rawColumns: [], rawRows: [], auditLog: [],
-      types: {}, infer: {}, phiCols: [], varLabels: {}, varUnits: {}, valueLabels: {},
+      types: {}, infer: {}, phiCols: [], codedIdCols: [], varLabels: {}, varUnits: {}, valueLabels: {},
       dataSource: defaultDataSource(), editingSource: false, dictLoaded: false,
       analysis: "", showMean: false, matched: false, matchedToggled: false, running: false,
       ctri: null, iecStatus: null, journey: [],
@@ -712,8 +712,34 @@
     return /(?:रोगी[\s_-]*आईडी|मरीज[\s_-]*आईडी|रोगी[\s_-]*संख्या|पंजीयन)/.test(s);
   }
 
+  function isDirectHospitalIdName(name) {
+    var s = String(name || "").replace(/^\s+|\s+$/g, "");
+    if (/^(?:mrn|uhid|op[\s_-]*no|ip[\s_-]*no|hospital[\s_-]*(?:no|num|number|id)|abha|aadha?ar|cr[\s_-]*no)$/i.test(s)) return true;
+    return /(?:पंजीयन)/.test(s);
+  }
+
   function isHindiDirectPhiName(name) {
     return /(?:^|[\s_-])(?:नाम|रोगी[\s_-]*नाम|मरीज[\s_-]*नाम|मोबाइल|फ़ोन|फोन|आधार|पता)(?:$|[\s_-])/.test(String(name || ""));
+  }
+
+  function hasRealPhiValues(vals, includeNames) {
+    if (!Array.isArray(vals) || !vals.length) return false;
+    var i, s, digits;
+    for (i = 0; i < vals.length; i++) {
+      s = String(vals[i] == null ? "" : vals[i]).replace(/^\s+|\s+$/g, "");
+      if (!s) continue;
+      // Email
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return true;
+      // Aadhaar (12 digits with optional spaces/hyphens)
+      digits = s.replace(/[\s\-]/g, "");
+      if (/^\d{12}$/.test(digits)) return true;
+      // Indian/international phone (10 digits starting 6-9, or +91/+cc with >=10 digits)
+      var ph = s.replace(/[\s\-()]/g, "");
+      if (/^(?:\+?91)?[6-9]\d{9}$/.test(ph) || /^\+\d{10,15}$/.test(ph)) return true;
+      // Full human name (only checked on ID/name-candidate columns to avoid false positives on e.g. "Standard Care")
+      if (includeNames && /^(?:dr\.?\s+)?[a-z]{2,}(?:\s+[a-z]{2,}){1,3}$/i.test(s) && !/^(?:patient|study|case|subject|control|sample|record)\s+(?:id|no|num|code)$/i.test(s)) return true;
+    }
+    return false;
   }
 
   function clinicalBoundsFor(colName) {
@@ -959,12 +985,18 @@
     mc.analysis = "";
     mc.error = "";
     inferAll();
+    mc.codedIdCols = [];
     for (var idi = 0; idi < mc.columns.length; idi++) {
-      if (isIdColumnName(mc.columns[idi])) {
-        mc.types[mc.columns[idi]] = "id";
-        if (mc.phiCols && mc.phiCols.indexOf(mc.columns[idi]) === -1) mc.phiCols.push(mc.columns[idi]);
-      } else if (isHindiDirectPhiName(mc.columns[idi])) {
-        if (mc.phiCols && mc.phiCols.indexOf(mc.columns[idi]) === -1) mc.phiCols.push(mc.columns[idi]);
+      var colI = mc.columns[idi];
+      if (isIdColumnName(colI)) {
+        mc.types[colI] = "id";
+        if (isDirectHospitalIdName(colI) || hasRealPhiValues(colValues(colI), true)) {
+          if (mc.phiCols && mc.phiCols.indexOf(colI) === -1) mc.phiCols.push(colI);
+        } else if (mc.phiCols && mc.phiCols.indexOf(colI) === -1) {
+          mc.codedIdCols.push(colI);
+        }
+      } else if (isHindiDirectPhiName(colI) || hasRealPhiValues(colValues(colI), false)) {
+        if (mc.phiCols && mc.phiCols.indexOf(colI) === -1) mc.phiCols.push(colI);
       }
     }
     applyColumnDictDefaults();
@@ -4072,8 +4104,11 @@
       : (mc.rows.length + " patients, " + mc.columns.length + " columns in " + mc.fileName + ".");
     var h = headHtml("Check for patient identifiers", subText);
     if (mc.phiCols.length) {
-      h += '<div class="rmd-banner rmd-banner-warn" role="alert"><strong>Patient identifiers (names, phone numbers, hospital numbers) found in: ' +
+      h += '<div class="rmd-banner rmd-banner-warn" role="alert"><strong>Patient identifiers (names, phone numbers, Aadhaar, emails, hospital numbers) found in: ' +
         esc(mc.phiCols.join(", ")) + '.</strong> They are left out of every analysis.</div>';
+    } else if (mc.codedIdCols && mc.codedIdCols.length) {
+      h += '<div class="rmd-banner rmd-banner-info" role="status"><strong>No personal identifiers found.</strong> Coded study ID column (' +
+        esc(mc.codedIdCols.join(", ")) + ') is kept only for duplicate checks and left out of statistics.</div>';
     } else {
       h += '<div class="rmd-banner rmd-banner-info" role="status">No patient identifier columns were found.</div>';
     }
