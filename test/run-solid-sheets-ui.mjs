@@ -197,13 +197,13 @@ try {
     const isFlat = (x) => !x.inline && (x.comp === 'none' || x.comp === 'matrix(1, 0, 0, 1, 0, 0)') && !/th-flip/.test(x.cls);
     // a. a tilt left behind with no turn running is flattened within the one-second guard
     await ev(`(function(){ var b = document.getElementById('hrfBanner'); b.style.transform = 'perspective(900px) rotateX(62deg) scale(.98)'; return 1; })()`);
-    if (SHOTS) { await sleep(100); await shot('banner-stuck-before'); }
     await sleep(1400);
     let x = await ev(flat); ok(isFlat(x), 'a banner left tilted is flattened by itself: ' + JSON.stringify(x));
     // b. a fold class left on (the app was sent to the background mid-turn) is removed
     await ev(`(document.getElementById('hrfBanner').classList.add('th-flipout'), 1)`);
     await sleep(1400);
     x = await ev(flat); ok(isFlat(x), 'a half-done fold is cleared by itself: ' + JSON.stringify(x));
+    if (SHOTS) await shot('banner-flat-after');   // before the swipe checks: their 3D turns leave software-render tiles in headless pictures
     // c. a swipe in progress when the app leaves the screen ends flat at once
     const armed = await ev(`(function(){ var b = document.getElementById('hrfBanner'); if (!b.getAttribute('data-th-swipe')) return 'not armed'; var r = b.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + 20;
       function pe(t, y) { b.dispatchEvent(new PointerEvent(t, { pointerId: 7, pointerType: 'touch', isPrimary: true, clientX: x0, clientY: y, bubbles: true })); }
@@ -225,7 +225,6 @@ try {
     } else {
       console.log('NOTE swipe not exercised here (' + armed + '): no event for today in the test data');
     }
-    if (SHOTS) await shot('banner-flat-after');
     // e. no shine on the history face
     const shine = await ev(`(function(){ var b = document.getElementById('hrfBanner'), f = document.createElement('div'); f.className = 'th-face'; b.appendChild(f); b.classList.add('th-back'); var c = getComputedStyle(f, '::after'); var out = c.content + '/' + c.display; b.classList.remove('th-back'); f.remove(); return out; })()`);
     ok(/^none\/|\/none$/.test(shine), 'the history face has no shine sweep (' + shine + ')');
