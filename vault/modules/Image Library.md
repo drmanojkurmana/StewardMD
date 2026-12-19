@@ -90,6 +90,12 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   Gemini (Nano Banana keyframes, Python only to join them and write the labels) from prompts GIF1 to GIF4, topics
   ranked by how many modules mention them. GIF2, GIF3 and GIF4 are in (158 GIFs with GIF1, about 150 MB). Left out for errors: gif077 P2Y12 (platelets drawn as red cells), gif114 urinary catheter (balloon labelled in the urethra). Not yet shown inline
   inside KB articles, lessons or drug pages; that needs a topic-to-GIF lookup per module.
+  **3D procedure animations (owner 2026-12-20):** 253 more from `~/Downloads/ANIMATED_OUTPUT_3D_V2` (Gemini, from the
+  SMD PROCEDURES drawings), named `media/anim/proc3d_<specialty>_<procedure>`, same three files and same encoding.
+  Captions from three frames each and title capitals by the local Qwen 4 35B RCO (llama.cpp, `--cpu-moe`, one at a
+  time: the 26 GB model fits the 32 GB Mac only with its experts left in the mmap). Left out: `DEPRECATED_old_amniocentesis`.
+  Adding pictures to a system moves later pictures' positions: run `python3 tools/place-images.py --remap HEAD`
+  after the build, or the placement test fails (0 lost here).
 - **One picture bank reused by every module (owner 2026-11-23):** the builder tags every picture with the topics its
   title and caption name (KB disease and reference names and aliases, drug generics from `drugs.js` and
   `prep/figures/figures.json`, drug classes via the figure `terms` so a class picture reaches every drug in the class,
