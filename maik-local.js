@@ -1872,6 +1872,8 @@
     // A trigger, an allergic sign and a falling circulation or breath: "collapsed after ceftriaxone injection, wheeze" got asthma drugs (Mac replay 2026-12-19).
     ["anaphylaxis", /^(?=[\s\S]*\b(?:inj(?:ection)?|injected|vaccin\w*|contrast|antivenom|asv|penicillin|\w*cillin|cef\w+|sting|stung|bee|wasp|peanuts?|prawns?|shellfish)\b)(?=[\s\S]*\b(?:wheez\w*|stridor|hives|urticaria|(?:lips?|tongue|face|throat) (?:is |are )?(?:swell\w*|swollen)|swollen (?:lips?|tongue|face|throat))\b)(?=[\s\S]*\b(?:collaps\w*|faint\w*|shock|breathless\w*|bp [4-8]\d ?\/))/i, /\b(?:no|without) (?:wheez|stridor|hives|urticaria)|\b(?:hydrocort\w*|dexameth\w*|aminophyl\w*|deriphyl\w*|terbutaline|magnesium) (?:inj|given)/i],
     ["hyperthyroidism-graves", /^(?=[\s\S]*\b(?:carbimazole|methimazole|thiamazole|propylthiouracil|ptu|neomercazole)\b)(?=[\s\S]*\b(?:fever|sore throat|throat pain|mouth ulcers?|jaundice)\b)/i, /\b(?:no|without) (?:fever|sore throat)/i],
+    ["tetanus", /\b(?:lock ?jaw|trismus|risus)\b|^(?=[\s\S]*\bjaws?\b[^.?]{0,12}\b(?:tight|stiff|lock\w*|clench\w*)|[\s\S]*\b(?:tight|stiff|locked) jaws?\b)(?=[\s\S]*\b(?:spasms?|stiff\w*|rigid\w*|arching)\b)/i, /\b(?:tooth|dental|molar|quinsy|tonsil\w*|haloperidol|metoclopramide)\b/i],
+    ["syncope-evaluation", /^(?=[\s\S]*\b(?:lying|supine)\b[^.?]{0,12}\d{2,3} ?\/ ?\d)(?=[\s\S]*\b(?:standing|upright)\b[^.?]{0,12}\d{2,3} ?\/ ?\d)/i],
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
     ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:heparin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
@@ -2214,7 +2216,7 @@
     try { var B = window.SMD_LAZY_BOOT; return Promise.resolve(B && B.load ? B.load("drugs_ddi") : null).catch(function () { return null; }); } catch (e) { return Promise.resolve(null); }
   }
   // "Took sildenafil last night, can I give GTN now" was never checked: the drug list has no "GTN".
-  function fullNames(t) { return String(t || "").replace(/\b(?:gtn|ntg)\b/gi, "nitroglycerin").replace(/\bismn\b/gi, "isosorbide mononitrate").replace(/\bisdn\b/gi, "isosorbide dinitrate"); }
+  function fullNames(t) { return String(t || "").replace(/\b(?:gtn|ntg)\b/gi, "nitroglycerin").replace(/\bismn\b/gi, "isosorbide mononitrate").replace(/\bisdn\b/gi, "isosorbide dinitrate").replace(/\bhctz\b/gi, "hydrochlorothiazide"); }
   function drugNames(text) { try { return window.SMD_DRUGLINK.drugsIn(fullNames(text)).map(function (d) { return { g: d.generic, n: d.name || d.generic }; }); } catch (e) { return []; } }
   // What the doctor has said about this patient so far, newest first, back to where the case began.
   function caseText(pkg) {
@@ -2242,12 +2244,13 @@
       return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null]).then(function (x) {
         // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
         var may = PROPOSE_Q.test(q) || /\b(?:ok|okay|fine|safe|together|along with|combine|wrote|written|prescribed|advised|added|started|giving)\b/i.test(q);
-        var lines = [], bad = [], dosed = [], seen = [], IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
+        var lines = [], bad = [], dosed = [], seen = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
           if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
-          if (seen.some(function (e) { return overlap(f.effect, e) >= 0.4; })) return;
-          seen.push(f.effect); if (f.severity === "contraindicated" || AVOID.test(f.action || "")) f.drugs.filter(asked).forEach(function (g) { if (bad.indexOf(g) < 0) bad.push(g); });
+          // The same harm twice for one drug is a repeat; for a second drug asked about it is its own warning (telmisartan or HCTZ with lithium).
+          if (seen.some(function (e) { return overlap(f.effect, e) >= 0.4; }) && f.drugs.filter(asked).every(function (g) { return named[g.toLowerCase()]; })) return;
+          f.drugs.forEach(function (g) { named[g.toLowerCase()] = 1; }); seen.push(f.effect); if (f.severity === "contraindicated" || AVOID.test(f.action || "")) f.drugs.filter(asked).forEach(function (g) { if (bad.indexOf(g) < 0) bad.push(g); });
           lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : ""));
         });
         if (x[1]) now.slice(0, 3).forEach(function (n) {
@@ -2626,6 +2629,11 @@
   var NSAID = /\b(?:nsaids?|ibuprofen|brufen|combiflam|diclofenac|voveran|dynapar|aceclofenac|zerodol|naproxen|etoricoxib|ketorolac|ketanov|indomethacin|piroxicam|mefenamic|meftal|nimesulide|nise|lornoxicam)\b|\bpain ?killers?\b|\banalgesi\w*|\bpain (?:relief|regimen|medicines?|control)\b/i, ON_SKIN = /\b(?:gel|topical|ointment|cream|patch|spray|eye ?drops?)\b/i;
   var LOW_K = /\b(?:k\+?|potassium)(?![a-z])\D{0,6}(?:[12](?:\.\d+)?|3(?:\.[0-4]\d?)?)(?![\d.]*\d)/i;
   var FACTS = [
+    { now: /\b(?:heparin|enoxaparin|lmwh|clexane|anticoag\w*|aspirin|ecosprin|clopidogrel|dapt|thromboly\w*|lys(?:e|is|ing)|tenecteplase|streptokinase)\b/i, chat: /\b(?:tearing|ripping|dissection)\b/i, not: /\b(?:motion|stool|anal|anus)\b/i,
+      say: "**No. Do not give it until aortic dissection is excluded.**", from: [["acute-aortic-syndrome", /^do not give thrombolysis, antiplatelets or anticoagulants/i]] },
+    // "No risk of pregnancy" was the answer to two missed pills and sex the day before (locked test 2026-12-19).
+    { now: /\b(?:forgot\w*|miss(?:ed)?|skipped)\b[^.?]{0,30}\b(?:pills?|tablets?|tabs?|ocps?)\b|\b(?:pills?|ocps?)\b[^.?]{0,20}\b(?:forgot\w*|missed|skipped)\b/i, and: /\b(?:contact|sex|intercourse|unprotected|relations?)\b/i, chat: /\b(?:ocps?|pills?|contracept\w*|mala[- ]?[dn])\b/i,
+      say: "**Pregnancy is possible. Consider emergency contraception now.**", from: [["contraception", /^offer EC after unprotected sex or method failure/i]] },
     // Both got "Yes" (Mac replay 2026-12-19): insulin in DKA with potassium 3.0, and thrombolysis at 200/115.
     { now: /\binsulin\b/i, chat: /\b(?:dka|keto\w*)\b/i, all: LOW_K, not: /\bno ketones?\b/i,
       say: "**Not yet. Potassium is below 3.5: replace it first, then start insulin.**", from: [["diabetic-ketoacidosis", /^check potassium before insulin/i]] },
@@ -2809,12 +2817,19 @@
     if (fal) named = ["act-sp", "act-al", "falciparum"];   // the two ACT rows do not name the species, and chloroquine does not treat it
     var mouth = CANT_SWALLOW.test(q) && !/\b(?:not|never|no longer) (?:unconscious|fitting)/i.test(q), noIv = /\b(?:no|without|can'?t get) (?:iv|i\.v\.?|vein|line|access)\b/i.test(q);
     var viv = /\bvivax\b/i.test(q) && !/falciparum|mixed|severe|complicated/i.test(q), tab = /\b(?:tablets?|tabs?|oral(?:ly)?|pills?)\b/i.test(q) && !mouth && !/\b(?:took|taking|swallow\w*|taken|already on)\b/i.test(q);
+    // A neutrophil count in the tap names the infection: water tablets came first and no antibiotic was named (locked test 2026-12-19).
+    if (d.id === "ascites-and-sbp" && /\b(?:sbp|pmn|neutrophils?|poly\w*)\b/i.test(q)) named = ["sbp"];
+    // "What to give" is not answered by which samples to send.
+    var tests = {}; if (/\b(?:give|drugs?|treat\w*|medicines?|antibiotics?|rx)\b/i.test(q) && !/\btests?\b|\binvestigat/i.test(q)) (d.sections || []).forEach(function (x) { if (x.kind === "investigations") (x.items || []).forEach(function (t) { tests[t] = 1; }); });
     function fits(t) {
+      if (tests[t]) return false;
       if (viv && /\b(?:artesunate|artemether|quinine|falciparum)\b/i.test(t)) return false;
       if (tab && /\b(?:IV|IM|SC)\b/.test(t) && !/\boral/i.test(t)) return false;   // "which tablet" for a migraine got four injections
       return !(mouth && (BY_MOUTH.test(t) && !NOT_MOUTH.test(t) || /\bacarbose\b/i.test(t)));
     }
-    return nowLines(d, pkg).filter(fits).slice(0, 2).concat((d.drugs || []).filter(function (x) { return !/\bresistant regimen\b/i.test(x.name) || /\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(String(pkg && pkg.question || "")); }).filter(function (x) {
+    // "What to give, can he go home": the second half was left out.
+    var home = /\b(?:go|going|send|sent)\b[^.?]{0,14}\bhome\b|\bdischarge\b/i.test(q) ? protocolScored(d, q, q).filter(function (a) { return a.s > 0 && a.k !== "pitfalls" && a.k !== "drug" && /\b(?:admit|discharge|observe)\b/i.test(a.t); }).slice(0, 1).map(function (a) { return a.t; }) : [];
+    return nowLines(d, pkg).filter(fits).slice(0, 2).concat(home, (d.drugs || []).filter(function (x) { return !/\bresistant regimen\b/i.test(x.name) || /\bresist\w*|\b(?:mono|mdr|xdr|dr-?tb)\b/i.test(String(pkg && pkg.question || "")); }).filter(function (x) {
       return !(fal && /chloroquine|vivax/i.test(x.name)) && !(/^first[- ]trimester/i.test(x.notes || "") && !PREG_Q.test(q)) && fits(x.name + " " + x.dose);
     }).map(function (x, i) {
       // "Falciparum, which drug": the chloroquine and vivax rows came first. The type named in the question goes first; the order is kept otherwise.

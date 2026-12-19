@@ -223,6 +223,7 @@ test("a protocol's mistakes are labelled, harm on treatment gets the stop line, 
   same("copd-exacerbation", "copd acute exacerbation steroid dose and how many days"); same("community-acquired-pneumonia", "45m cough fever, right lower consolidation, curb65 0. opd antibiotic");
   const mal = L.planLines(doc("malaria"), { question: "falciparum malaria adult uncomplicated, which drug to start" }).join("\n"); assert.doesNotMatch(mal, /^Chloroquine|first trimester/m); assert.match(mal, /artemether|ACT-SP/i);
   assert.deepEqual(L.drugNames("took sildenafil. can i give gtn now").map((d) => d.g).sort(), ["nitroglycerin", "sildenafil"]);
+  assert.deepEqual(L.drugNames("add hctz?").map((d) => d.g.toLowerCase()), ["hydrochlorothiazide"]);
 });
 test("emergencies after a drug find their own page", () => {
   const doc = (id) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8"));
@@ -494,4 +495,21 @@ test("a low potassium stops insulin in DKA, a high pressure stops thrombolysis, 
   const m = lines("acute migraine attack, which tablet"); assert.match(m, /Sumatriptan[^\n]*orally/i); assert.doesNotMatch(m, /Ketorolac/);
   const v = lines("vivax malaria adult, treatment and dose"); assert.match(v, /Chloroquine/); assert.doesNotMatch(v, /quinine 20|ACT-SP/);
   assert.match(lines("22m swallowed 25 tablets of crocin 500 three hours ago, nac or wait"), /acetylcysteine/i);
+});
+
+test("locked set 6: dissection, missed pills, tetanus, infected ascites, postural fall, sugar and home", async () => {
+  const f = (q) => L.factAnswer({ question: q, history: [] });
+  assert.match(await f("60m ripping chest pain into back, left arm pulse weak. start enoxaparin?"), /^\*\*No\. Do not give it until aortic dissection/);
+  assert.equal(await f("28f tearing pain on passing motion, on aspirin"), "");
+  assert.match(await f("22f takes mala d pills, missed three pills, unprotected sex 2 days ago"), /^\*\*Pregnancy is possible/);
+  assert.equal(await f("22f takes mala d pills, missed one pill, no sex this month"), "");
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("carpenter nail injury 10 days back, jaw stiff, back arching and spasms with noise"), "tetanus");
+  assert.notEqual(id("wisdom tooth swelling, jaw tight, spasm of jaw muscles"), "tetanus");
+  assert.equal(id("80f dizzy when she stands, supine bp 150/84, standing 112/66, on amlodipine"), "syncope-evaluation");
+  const lines = (p, q) => L.planLines(JSON.parse(readFileSync(at("/kb/clinical-protocols/" + p + ".json"), "utf8")), { question: q, asked: q, history: [] }).join("\n");
+  const a = lines("ascites-and-sbp", "cirrhotic with tense belly, fever, ascitic fluid neutrophils 900, treatment");
+  assert.match(a, /Cefotaxime: 2 g/); assert.doesNotMatch(a, /^Send ascitic/m);
+  assert.match(lines("ascites-and-sbp", "cirrhosis with tense ascites, which drug to start"), /Spironolactone/);
+  assert.match(lines("hypoglycaemia", "75f on gliclazide, sugar 44, awake, what to give, can she go home"), /admit and monitor glucose/);
 });
