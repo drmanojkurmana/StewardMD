@@ -571,6 +571,10 @@ function build(E) {
   (M.nerves || []).forEach(e => {
     const g = geom(e); skinAttrs(g, e);
     const mat = new THREE.MeshPhysicalMaterial({ color: 0xf6c94a, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.25, emissive: 0x8a5d00, emissiveIntensity: 0.5 });
+    // a little thicker than the scan (nerves are 2 to 4 mm tubes, hard to see on a phone) and drawn over the muscles when
+    // lit, so a deep nerve (sciatic under the hamstrings) can still be traced from the plexus to the muscle
+    mat.userData.uInflate = { value: 0.0012 };
+    mat.onBeforeCompile = sh => { sh.uniforms.uInflate = mat.userData.uInflate; sh.vertexShader = 'uniform float uInflate;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += objectNormal * uInflate;'); };
     const mesh = new THREE.SkinnedMesh(g, mat); mesh.bindMode = THREE.DetachedBindMode; mesh.bind(E.skeleton, ident);
     mesh.frustumCulled = false; mesh.visible = false; mesh.name = 'nerve:' + e.key;
     mesh.userData = { kind: 'nerve', key: e.key, label: e.label, re: new RegExp(e.match, 'i'), parent: e.parent || null, on: false };
@@ -667,10 +671,10 @@ function applyLook(E) {
   if (E.art) E.art.visible = S.artery;
   const lit = litNerves(E, FM[sel]);
   for (const n of E.nerves) {
-    const on = lit.has(n.userData.key), mat = n.material, tr = !on;
+    const on = lit.has(n.userData.key), mat = n.material, tr = true;
     n.userData.on = on; n.visible = S.nerve && (on || (S.ctx && !test));
     if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
-    mat.opacity = on ? 1 : 0.22; mat.depthWrite = on; n.renderOrder = on ? 2 : 3; mat.emissiveIntensity = on ? 0.6 : 0.15;
+    mat.opacity = on ? 0.96 : 0.22; mat.depthWrite = false; mat.depthTest = !on; n.renderOrder = on ? 9 : 3; mat.emissiveIntensity = on ? 0.6 : 0.15;
   }
   setGlow(E);
 }
