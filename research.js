@@ -4783,10 +4783,6 @@
         : (!isPrimaryObs && typeKey !== "case-report" && typeKey !== "case-series" && typeKey !== "case-control" && typeKey !== "rct" && typeKey !== "cohort");
       var flowDone = !isReview || !!(snap && snap.prisma && snap.prisma.studiesIncluded > 0);
       var checklistAllFilled = !!(counts && counts.missing === 0 && counts.partial === 0);
-      var items = [
-        { done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" },
-        { done: checklistDone, yes: "The reporting checklist is complete.", no: (!fcChecklistFail && checklistAllFilled && !checklistApproved ? "All reporting checklist items are filled. Tap Approve on the Checklist tab." : "Some reporting checklist items are still missing."), screen: "checklist" }
-      ];
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
       var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i.test(iecRef) || /\/0{3,}$/.test(iecRef) || iecRef.length < 4));
@@ -4794,6 +4790,8 @@
       var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
       var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
       var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch || iecJunkRef);
+      // Prerequisite order: Ethics -> CTRI -> SR PRISMA counts -> Checklist -> Manuscript approval
+      var items = [];
       if (needsIecGate) {
         items.push({
           done: iecCleared,
@@ -4826,6 +4824,8 @@
         });
       }
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
+      items.push({ done: checklistDone, yes: "The reporting checklist is complete.", no: (!fcChecklistFail && checklistAllFilled && !checklistApproved ? "All reporting checklist items are filled. Tap Approve on the Checklist tab." : "Some reporting checklist items are still missing."), screen: "checklist" });
+      items.push({ done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" });
       var allDone = true;
       var missingCount = 0;
       var firstMissing = "";
@@ -4847,8 +4847,13 @@
       if (allDone) {
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
       } else {
-        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : (firstMissing === "iec" ? "Record ethics approval" : (firstMissing === "ctri" ? "Record CTRI registration" : "Fill in the study counts")));
+        var nextLabel = firstMissing === "iec" ? "Record ethics approval"
+          : (firstMissing === "ctri" ? "Record CTRI registration"
+          : (firstMissing === "prisma" ? "Fill in the study counts"
+          : (firstMissing === "checklist" ? "Finish the checklist"
+          : "Get the manuscript approved")));
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="' + esc(firstMissing) + '">' + esc(nextLabel) + '</button>';
+        h += '<p class="rmd-field-hint" style="margin:6px 0 0;">Complete items in order above. Approval alone will not unlock submission or downloads until ethics and checklist gates are Done.</p>';
       }
       h += '</div>';
 
@@ -4978,26 +4983,34 @@
         }
       } catch (e) {}
 
-      h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card">';
-      h += '  <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
-      h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">Fill your author and declaration details once, then download the Title page, Cover letter, ICMJE/COI, CRediT, and AI-use statements alongside your Word file and checklist.</p>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_authors">Authors (in submission order)</label><input id="rmd_sp_authors" type="text" placeholder="e.g. Dr A. Sharma, Dr R. Nair" value="' + esc(subPack.authors) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_affil">Department and institution (affiliations)</label><input id="rmd_sp_affil" type="text" placeholder="e.g. Department of General Medicine, Government Medical College" value="' + esc(subPack.affiliations) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_corr">Corresponding author email</label><input id="rmd_sp_corr" type="email" placeholder="e.g. author@hospital.edu" value="' + esc(subPack.corresponding) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_credit">Author contributions (CRediT roles)</label><input id="rmd_sp_credit" type="text" placeholder="e.g. Conceptualization, Data curation, Writing - original draft, Supervision" value="' + esc(subPack.credit) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_funding">Funding statement</label><input id="rmd_sp_funding" type="text" value="' + esc(subPack.funding) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_coi">Competing interests / ICMJE COI statement</label><input id="rmd_sp_coi" type="text" value="' + esc(subPack.conflicts) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_data">Data availability statement</label><input id="rmd_sp_data" type="text" value="' + esc(subPack.dataAvailability) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_ai">AI-use disclosure statement</label><input id="rmd_sp_ai" type="text" value="' + esc(subPack.aiUse) + '"></div>';
-      h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save">Save details</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="sp-cover-dl">Download Cover Letter (.txt)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl">Download Title Page &amp; COI (.txt)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man">Word file (.docx)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-pdf">PDF file (.pdf)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk">Checklist (.csv)</button>';
+      var spDis = allDone ? '' : ' disabled';
+      h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card" data-rmd-sp-locked="' + (allDone ? '0' : '1') + '">';
+      h += '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+      h += '    <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
+      if (!allDone) h += '    <span class="rmd-badge rmd-badge-pill" data-rmd-sp-badge="locked">Locked</span>';
       h += '  </div>';
-      h += '  <div id="rmdSpPreview" class="rmd-muted" style="margin-top:8px;font-size:12.5px;"></div>';
+      if (!allDone) {
+        h += '  <div class="rmd-banner rmd-banner-warn" role="status" data-rmd-sp-lock-banner="1" style="margin:8px 0;"><span><strong>Submission package is locked until ready to submit.</strong> Complete the ' + missingCount + ' missing ' + (missingCount === 1 ? 'item' : 'items') + ' above first (' + esc(nextLabel) + '). Editing and file downloads unlock once every gate shows Done.</span></div>';
+      } else {
+        h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">Fill your author and declaration details once, then download the Title page, Cover letter, ICMJE/COI, CRediT, and AI-use statements alongside your Word file and checklist.</p>';
+      }
+      h += '  <div class="rmd-field"><label for="rmd_sp_authors">Authors (in submission order)</label><input id="rmd_sp_authors" type="text" placeholder="e.g. Dr A. Sharma, Dr R. Nair" value="' + esc(subPack.authors) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_affil">Department and institution (affiliations)</label><input id="rmd_sp_affil" type="text" placeholder="e.g. Department of General Medicine, Government Medical College" value="' + esc(subPack.affiliations) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_corr">Corresponding author email</label><input id="rmd_sp_corr" type="email" placeholder="e.g. author@hospital.edu" value="' + esc(subPack.corresponding) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_credit">Author contributions (CRediT roles)</label><input id="rmd_sp_credit" type="text" placeholder="e.g. Conceptualization, Data curation, Writing - original draft, Supervision" value="' + esc(subPack.credit) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_funding">Funding statement</label><input id="rmd_sp_funding" type="text" value="' + esc(subPack.funding) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_coi">Competing interests / ICMJE COI statement</label><input id="rmd_sp_coi" type="text" value="' + esc(subPack.conflicts) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_data">Data availability statement</label><input id="rmd_sp_data" type="text" value="' + esc(subPack.dataAvailability) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_ai">AI-use disclosure statement</label><input id="rmd_sp_ai" type="text" value="' + esc(subPack.aiUse) + '"' + spDis + '></div>';
+      h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save"' + spDis + '>Save details</button>';
+      h += '    <button type="button" class="rmd-btn ' + (allDone ? 'rmd-btn-primary' : 'rmd-btn-subtle') + '" data-rmd="sp-cover-dl"' + spDis + '>Download Cover Letter (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl"' + spDis + '>Download Title Page &amp; COI (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man"' + spDis + '>Word file (.docx)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-pdf"' + spDis + '>PDF file (.pdf)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk"' + spDis + '>Checklist (.csv)</button>';
+      h += '  </div>';
+      h += '  <div id="rmdSpPreview" class="rmd-muted" style="margin-top:8px;font-size:12.5px;">' + (allDone ? '' : 'Downloads are locked until all readiness checks above are Done.') + '</div>';
       h += '</div>';
 
       h += '<div class="rmd-card rmd-pub-card" data-rmd="submission-tracker">';
@@ -5105,6 +5118,7 @@
       var spSaveBtn = container.querySelector('[data-rmd="sp-save"]');
       if (spSaveBtn) {
         spSaveBtn.onclick = function () {
+          if (!allDone) return;
           readSubPackInputs();
           var pv = container.querySelector("#rmdSpPreview");
           if (pv) pv.textContent = "Submission details saved on this device.";
@@ -5113,6 +5127,7 @@
       var spCovBtn = container.querySelector('[data-rmd="sp-cover-dl"]');
       if (spCovBtn) {
         spCovBtn.onclick = function () {
+          if (!allDone) return;
           var d = readSubPackInputs();
           var SUB = G.SMD_RESEARCH_SUBMISSION;
           var today = new Date().toISOString().slice(0, 10);
@@ -5140,6 +5155,7 @@
       var spTitleBtn = container.querySelector('[data-rmd="sp-title-dl"]');
       if (spTitleBtn) {
         spTitleBtn.onclick = function () {
+          if (!allDone) return;
           var d = readSubPackInputs();
           var lines = [
             "TITLE PAGE & DECLARATIONS",
@@ -5163,9 +5179,10 @@
         };
       }
       var spGoMan = container.querySelector('[data-rmd="sp-go-man"]');
-      if (spGoMan) spGoMan.onclick = function () { navigate("manuscript", {}); };
+      if (spGoMan) spGoMan.onclick = function () { if (!allDone) return; navigate("manuscript", {}); };
       var spGoPdf = container.querySelector('[data-rmd="sp-go-pdf"]');
       if (spGoPdf) spGoPdf.onclick = function () {
+        if (!allDone) return;
         if (SMD.screens && SMD.screens.manuscript && typeof SMD.screens.manuscript._exportPdf === "function") {
           navigate("manuscript", {});
           setTimeout(function () {
@@ -5177,7 +5194,7 @@
         }
       };
       var spGoChk = container.querySelector('[data-rmd="sp-go-chk"]');
-      if (spGoChk) spGoChk.onclick = function () { navigate("checklist", {}); };
+      if (spGoChk) spGoChk.onclick = function () { if (!allDone) return; navigate("checklist", {}); };
 
       var subBtn = container.querySelector('[data-rmd="submit-paper"]');
       if (subBtn) {
