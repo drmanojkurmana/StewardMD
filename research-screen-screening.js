@@ -75,6 +75,43 @@
 
   function itemKey(stage, id) { return stage + ":" + id; }
 
+  var RESUME_STORE_KEY = "smd_rmd_screen_resume_v1";
+  function readScreenResume(pid) {
+    try {
+      if (!pid || !G.localStorage) return null;
+      var all = JSON.parse(G.localStorage.getItem(RESUME_STORE_KEY) || "{}");
+      return (all && all[pid]) || null;
+    } catch (e) { return null; }
+  }
+  function saveScreenResume() {
+    try {
+      if (!st.projectId || !G.localStorage) return;
+      var all = JSON.parse(G.localStorage.getItem(RESUME_STORE_KEY) || "{}");
+      if (!all || typeof all !== "object") all = {};
+      all[st.projectId] = {
+        stage: st.stage,
+        currentId: st.currentId || null,
+        seen: st.seen || {}
+      };
+      G.localStorage.setItem(RESUME_STORE_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  function isDecisionDone(outcome) {
+    return outcome === "include" || outcome === "exclude" || outcome === "uncertain" || outcome === "conflict";
+  }
+
+  function extractSelfDecision(data) {
+    if (!data || !Array.isArray(data.votes)) return "";
+    for (var i = 0; i < data.votes.length; i++) {
+      var v = data.votes[i];
+      if (v && v.reviewer === "self" && v.decision && v.decision !== "hidden") {
+        return String(v.decision);
+      }
+    }
+    return "";
+  }
+
   function recordById(id) {
     for (var i = 0; i < st.records.length; i++) {
       if (st.records[i].id === id) return st.records[i];
@@ -106,7 +143,7 @@
     var out = [];
     for (var i = 0; i < items.length; i++) {
       var outcome = st.seen[itemKey(st.stage, items[i].id)];
-      var done = outcome === "include" || outcome === "exclude";
+      var done = isDecisionDone(outcome);
       if (st.filter === "done" && done) out.push(items[i]);
       if (st.filter === "todo" && !done) out.push(items[i]);
     }
@@ -167,11 +204,29 @@
       }
       st.loaded = true;
       st.loading = false;
+      var saved = readScreenResume(st.projectId);
+      if (saved && saved.seen && typeof saved.seen === "object") {
+        for (var sk in saved.seen) {
+          if (Object.prototype.hasOwnProperty.call(saved.seen, sk) && !st.seen[sk]) {
+            st.seen[sk] = saved.seen[sk];
+          }
+        }
+      }
+      var items = queueItems();
+      if (!st.currentId && saved && saved.currentId && saved.stage === st.stage) {
+        for (var ri = 0; ri < items.length; ri++) {
+          if (items[ri].id === saved.currentId) { st.currentId = saved.currentId; break; }
+        }
+      }
       if (!st.currentId) {
-        var items = queueItems();
-        st.currentId = items.length ? items[0].id : null;
+        var firstUndecided = null;
+        for (var ui = 0; ui < items.length; ui++) {
+          if (!isDecisionDone(st.seen[itemKey(st.stage, items[ui].id)])) { firstUndecided = items[ui].id; break; }
+        }
+        st.currentId = firstUndecided || (items.length ? items[0].id : null);
       }
       st.votesLoading = !!st.currentId;
+      saveScreenResume();
       render(container);
       if (st.currentId) loadVotes(container);
     }).catch(function (err) {
@@ -198,7 +253,10 @@
       if (mySeq !== seq) return;
       st.votesLoading = false;
       st.votes = data;
-      st.seen[itemKey(st.stage, item.id)] = data.outcome;
+      var selfDec = extractSelfDecision(data);
+      var effOutcome = (data && data.outcome && data.outcome !== "pending") ? data.outcome : (selfDec || (data && data.outcome) || "");
+      st.seen[itemKey(st.stage, item.id)] = effOutcome;
+      saveScreenResume();
       render(container);
     }).catch(function (err) {
       if (mySeq !== seq) return;
@@ -216,6 +274,7 @@
     st.phoneView = "current";
     st.votes = null;
     st.votesLoading = true;
+    saveScreenResume();
     render(container);
     loadVotes(container);
   }
@@ -255,7 +314,9 @@
     SMD.api.request("POST", decisionsPath(item), body).then(function (data) {
       if (mySeq !== seq) return;
       st.busy = false;
-      st.seen[key] = data.outcome;
+      var effective = (data && data.outcome && data.outcome !== "pending") ? data.outcome : decision;
+      st.seen[key] = effective;
+      saveScreenResume();
       if (data.outcome === "conflict") {
         st.announce = "Conflict opened. Both reviewers have now voted, so both votes are visible to you. An owner or editor resolves it on the Conflicts screen.";
         render(container);
@@ -279,6 +340,7 @@
   function outcomeBadge(outcome) {
     if (outcome === "include") return '<span class="rmd-badge rmd-badge-pill">Included</span>';
     if (outcome === "exclude") return '<span class="rmd-badge rmd-badge-soft">Excluded</span>';
+    if (outcome === "uncertain") return '<span class="rmd-badge rmd-badge-warn">Uncertain</span>';
     if (outcome === "conflict") return '<span class="rmd-badge rmd-badge-neutral">Conflict</span>';
     return "";
   }
@@ -424,6 +486,7 @@
       return;
     }
     if (st.projectId !== project.id) {
+      var prevSaved = readScreenResume(project.id);
       st.projectId = project.id;
       st.loaded = false;
       st.loading = false;
@@ -432,9 +495,10 @@
       st.reports = [];
       st.reasons = [];
       st.dupRemoved = {};
-      st.currentId = null;
+      st.currentId = (prevSaved && prevSaved.currentId) || null;
+      st.stage = (prevSaved && prevSaved.stage === "full_text") ? "full_text" : "title_abstract";
       st.votes = null;
-      st.seen = {};
+      st.seen = (prevSaved && prevSaved.seen && typeof prevSaved.seen === "object") ? prevSaved.seen : {};
       st.filter = "all";
       st.reasonFor = null;
       st.voteError = null;
@@ -455,9 +519,15 @@
       if (item && allItems[i].id === item.id) { idx = i; break; }
     }
     var todoCount = 0;
+    var incCount = 0;
+    var excCount = 0;
+    var uncCount = 0;
     for (var t = 0; t < allItems.length; t++) {
       var oc = st.seen[itemKey(st.stage, allItems[t].id)];
-      if (oc !== "include" && oc !== "exclude") todoCount++;
+      if (!isDecisionDone(oc)) todoCount++;
+      if (oc === "include") incCount++;
+      else if (oc === "exclude") excCount++;
+      else if (oc === "uncertain") uncCount++;
     }
 
     var h = [];
@@ -492,7 +562,27 @@
     if (!items.length && st.loaded && !st.loading) {
       h.push('<div class="rmd-empty-state"><h3>' + (allItems.length ? "Nothing matches this filter" : "Queue is empty") + '</h3>');
       h.push('<p>' + (allItems.length ? "Switch the filter to see the rest of the queue." : (st.stage === "title_abstract" ? "Run a search or import references first." : "No reports sought yet. Include records at title/abstract to seek their full text.")) + '</p>');
-      if (!allItems.length && st.stage === "title_abstract") h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-search">Go to Search</button>');
+      if (allItems.length) {
+        h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-screen-filter="all">Show all items</button>');
+      } else if (st.stage === "title_abstract") {
+        h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-search">Go to Search</button>');
+      } else {
+        h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-ta-stage">Back to Title &amp; Abstract</button>');
+      }
+      h.push('</div>');
+    }
+    if (allItems.length > 0 && todoCount === 0 && st.loaded && !st.loading) {
+      var isAllExcluded = incCount === 0 && uncCount === 0 && excCount === allItems.length;
+      h.push('<div class="rmd-banner ' + (isAllExcluded ? 'rmd-banner-warn' : 'rmd-banner-info') + '" style="margin:8px 12px;" data-rmd="screen-complete-summary" role="status">');
+      if (isAllExcluded) {
+        h.push('<strong>All ' + allItems.length + ' records excluded.</strong> Review your criteria or broaden your search before moving on.');
+        h.push('<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-search">Go to Search</button><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-screen-filter="all">Review decisions</button></div>');
+      } else {
+        h.push('<strong>All ' + allItems.length + ' items decided</strong> (' + incCount + ' included, ' + excCount + ' excluded' + (uncCount ? ', ' + uncCount + ' uncertain' : '') + ').');
+        if (st.stage === "title_abstract" && incCount > 0) {
+          h.push('<div style="margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-ft-stage">Open Full Text</button></div>');
+        }
+      }
       h.push('</div>');
     }
     h.push('<div role="list">');
@@ -514,7 +604,10 @@
       h.push('<p class="rmd-progress-line"><span>Item ' + (idx + 1) + ' of ' + allItems.length + '</span><span>' + (st.stage === "title_abstract" ? "Title &amp; abstract stage" : "Full-text stage") + '</span></p>');
       h.push(renderItemDetail(item, role));
     } else if (st.loaded && !st.loading) {
-    h.push('    <div class="rmd-empty-state"><h3>Nothing to screen</h3><p>The queue for this stage is empty.</p></div>');
+      h.push('    <div class="rmd-empty-state" data-rmd="screen-empty-detail"><h3>Nothing to screen</h3>');
+      h.push('      <p>' + (st.stage === "title_abstract" ? "Run a search or import references to start screening." : "No full-text reports are ready yet. Include records at Title &amp; Abstract first.") + '</p>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="' + (st.stage === "title_abstract" ? "to-search" : "to-ta-stage") + '">' + (st.stage === "title_abstract" ? "Go to Search" : "Back to Title &amp; Abstract") + '</button>');
+      h.push('    </div>');
     }
     h.push('</div>');
 
@@ -528,7 +621,8 @@
           blocked: true,
           text: st.stage === "title_abstract" ? "Run a search or import references before screening" : "Include records at Title & Abstract before full-text screening",
           ctaLabel: st.stage === "title_abstract" ? "Fix: Go to Search" : "Fix: Title & Abstract",
-          targetTab: st.stage === "title_abstract" ? "search" : "screening"
+          targetTab: st.stage === "title_abstract" ? "search" : "screening",
+          fixSel: st.stage === "title_abstract" ? "" : '[data-rmd-stage="title_abstract"]'
         });
       } else {
         SMD.setStepBannerGateLock("screening", { blocked: false });
@@ -607,6 +701,30 @@
     on('[data-rmd="to-search"]', function () { SMD.navigate("search", {}); });
     on('[data-rmd="to-conflicts"]', function () { SMD.navigate("conflicts", {}); });
     on('[data-rmd="screen-retry"]', function () { st.loaded = false; render(container); });
+    on('[data-rmd="to-ta-stage"]', function () {
+      st.stage = "title_abstract";
+      st.currentId = null;
+      st.reasonFor = null;
+      st.voteError = null;
+      st.announce = "";
+      var taItems = queueItems();
+      st.currentId = taItems.length ? taItems[0].id : null;
+      saveScreenResume();
+      render(container);
+      if (st.currentId) loadVotes(container);
+    });
+    on('[data-rmd="to-ft-stage"]', function () {
+      st.stage = "full_text";
+      st.currentId = null;
+      st.reasonFor = null;
+      st.voteError = null;
+      st.announce = "";
+      var ftItems = queueItems();
+      st.currentId = ftItems.length ? ftItems[0].id : null;
+      saveScreenResume();
+      render(container);
+      if (st.currentId) loadVotes(container);
+    });
     on('[data-rmd="screen-skip"]', function () { advance(container); });
     on('[data-rmd="vote-cancel-reason"]', function () { st.reasonFor = null; render(container); });
 
@@ -625,6 +743,7 @@
         var items = queueItems();
         st.currentId = items.length ? items[0].id : null;
         st.votesLoading = !!st.currentId;
+        saveScreenResume();
         render(container);
         if (st.currentId) loadVotes(container);
       };
@@ -785,6 +904,12 @@
 
   SMD.screens.screening = {
     render: render,
+    invalidate: function (pid) {
+      if (!pid || st.projectId === pid) {
+        st.loaded = false;
+        st.loading = false;
+      }
+    },
     fetchAllPages: fetchAllPages,
     initLocalWizard: function (records, opts) {
       var o = opts || {};
