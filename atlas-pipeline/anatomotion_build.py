@@ -173,6 +173,8 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anatomotion_
 VIA = globals().get('VIA', {})   # optional in the limb file: muscle id -> (point, segment) its tendon wraps
 GEN = globals().get('GEN', {})         # optional: muscle mesh builders for muscles no 3D source has
 ATTACH = globals().get('ATTACH', {})   # optional: muscle id -> f(mesh points) -> (O, origin bones, I, insertion bones)
+EXTRA = globals().get('EXTRA', {})     # optional: muscle id -> (segment, radius m): the part of the muscle within radius of
+                                      # that segment's bones also rides it (digastric tendon sling on the hyoid)
 
 def path_segs(a, b):
     """segments on the tree path from a to b (inclusive)"""
@@ -283,6 +285,16 @@ for mid, fjs, okey, ikey in MUSCLES:
     if mid in ATTACH:                                                             # limb file: a truer line of pull than the
         O, o_len, I, i_len = ATTACH[mid](pos)                                     # attachment centroids (flat, wrapping muscles)
     sidx, sw, chain, t = skin(pos, tri, o_keys, i_keys, O, I, distal_multi)
+    if mid in EXTRA:                                                              # a part of the muscle rides another segment
+        xs, rad = EXTRA[mid]; xs = SEG[xs]
+        d = mind(pos, bone_points([k for k, b in BONE.items() if b['seg'] == xs and not b.get('hide')]))
+        a = smooth_weights(np.clip((rad - d) / rad, 0, 1)[:, None] ** 0.5, tri)[:, 0]
+        w5 = np.concatenate([sw.astype(np.float64) / 255 * (1 - a)[:, None], a[:, None]], 1)
+        i5 = np.concatenate([sidx, np.full((len(pos), 1), xs, np.uint8)], 1)
+        o = np.argsort(-w5, 1, kind='stable')[:, :4]
+        sidx = np.take_along_axis(i5, o, 1).astype(np.uint8); w4 = np.take_along_axis(w5, o, 1); w4 /= w4.sum(1, keepdims=True)
+        q = np.round(w4 * 255).astype(np.int32); q[:, 0] += 255 - q.sum(1); sw = np.clip(q, 0, 255).astype(np.uint8)
+        if xs not in chain: chain = chain + [xs]
     # attachment glow: split the muscle into its origin third and insertion third
     om = t < 0.35; im = t > 0.65
     if om.sum() < 30: om = t < np.percentile(t, 25)

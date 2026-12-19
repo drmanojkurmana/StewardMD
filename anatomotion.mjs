@@ -1094,8 +1094,8 @@ function toggleInfo() {
 /* ---------------------------------------------------------------- actions */
 function select(id, keepMove) {
   const f = FM[id]; if (!f) return;
+  if (S.test) endTest();                                   // leave Test me first, also when the muscle is on another limb
   if (S.view === 'viewer' && eng && (eng.limb || eng.buildLimb) && limbOf(id) !== (eng.buildLimb || eng.limb)) { openViewer(id); return; }
-  if (S.test) endTest();
   if (S.tab === 'test') S.tab = 'learn';
   S.sel = id;
   if (!keepMove) { S.move = movesFor(f)[0] || null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move; }
@@ -1124,7 +1124,8 @@ function openViewer(id) {
   resize(eng);
   remember(id);
   const limb = limbOf(id), noun = limbInfo(limb).noun;
-  if (eng.built && eng.limb === limb) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
+  // back to the limb already built: a pending build of another limb must not replace it when it lands
+  if (eng.built && eng.limb === limb) { eng.buildLimb = limb; applyLook(eng); eng.dirtyPose = true; fitView(eng, true); setLoading(null, null, true); start(); return; }
   // One build per limb: opening a second muscle of the same limb while its load is still running must not build twice
   // (two skeletons, duplicate meshes). Later calls share the same promise and only re-aim the view.
   if (eng.buildP && eng.buildLimb === limb) { eng.buildP.then(() => { if (S.view === 'viewer' && S.sel === id) { applyLook(eng); eng.dirtyPose = true; fitView(eng, true); } }, () => {}); return; }

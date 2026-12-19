@@ -60,6 +60,17 @@ for (const [P, nBones] of [[UP, 80], [LO, 38], [TR, 63], [HN, 53]]) test('geomet
   check(MAN.arteries, 'arteries');
 });
 
+// Digastric: the intermediate tendon rides the hyoid (fibrous sling), so swallowing lifts both bellies with it.
+test('digastric tendon rides the hyoid', () => {
+  const M = HN.man, hy = M.segs.indexOf('hyoid'), d = M.muscles.find((m) => m.id === 'digastric');
+  assert.ok(hy >= 0 && d && d.mesh);
+  assert.ok(d.chain.includes(hy), 'hyoid is on the digastric chain');
+  assert.equal(d.vseg, hy, 'length runs through the tendon on the hyoid');
+  const sk = new Uint8Array(HN.buf, d.skin, d.n * 8);
+  let on = 0; for (let i = 0; i < d.n; i++) for (let k = 0; k < 4; k++) if (sk[i * 8 + k] === hy && sk[i * 8 + 4 + k] > 128) { on++; break; }
+  assert.ok(on / d.n > 0.03 && on / d.n < 0.6, 'the tendon part, not the whole muscle, follows the hyoid (' + (on / d.n).toFixed(3) + ')');
+});
+
 // Drawn nerves: every pack carries its Z-Anatomy nerves, each skinned on the pack's own segments, and the chosen muscle
 // lights its nerve with the trunk it branches from (owner: "a", Dec 19). Nerves with no model keep name + roots.
 test('nerves: drawn in every pack, the right one lights for a muscle, the path runs back to its trunk', () => {

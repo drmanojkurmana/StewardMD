@@ -225,6 +225,11 @@ art_chain = [SEG['base'], SEG['c7'], SEG['c6'], SEG['c5'], SEG['c4'], SEG['c3'],
 
 # ---------------------------------------------------------------- nerves (Z-Anatomy, right side)
 ZA_OFFSET = _off
+# Digastric: the intermediate tendon is held to the hyoid by a fibrous sling, so it rides the hyoid (swallowing lifts
+# both bellies with it) and the muscle's length runs mastoid notch -> tendon -> digastric fossa.
+_dgt, _dgtt, _ = za_part('ZA_Intermediate_tendon_of_digastric_muscle_r')
+VIA = {'digastric': ((_dgt + _off).mean(0), 'hyoid')}
+EXTRA = {'digastric': ('hyoid', 0.014)}
 NERVES = [(k, l, [p + '_r' for p in ps], m, par) for k, l, ps, m, par in [
     ('facial', 'Facial nerve (CN VII)', ['Facial_nerve_VII'], 'facial nerve', None),
     ('v3', 'Mandibular nerve, motor part (CN V3)', ['Motor_root_of_trigeminal_nerve', 'Trigeminal_nerve_V', 'Anterior_division_of_mandibular_nerve'], 'CN V3|masseteric|pterygoid|deep temporal', None),
