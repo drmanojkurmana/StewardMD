@@ -402,6 +402,58 @@
     });
   }
 
+  function friendlyStatusMsg(statusCode) {
+    var st = Number(statusCode) || 0;
+    if (st === 0) return "Check your connection and try again.";
+    if (st === 401) return "Please sign in again to continue.";
+    if (st === 402) return "You have used today's free MaiK Tokens. Add tokens or go Pro to continue.";
+    if (st === 403) return "You don't have access to this project. Ask the owner to share it.";
+    if (st === 404) return "We couldn't find that item. Refresh and try again.";
+    if (st === 408 || st === 504 || st === 524) return "That took too long. Check your connection and try again.";
+    if (st === 409) return "Someone updated this record. Refresh to see the latest version.";
+    if (st === 429) return "Too many requests just now. Wait a moment and try again.";
+    return "Something went wrong on our side. Please try again.";
+  }
+
+  function stripRawErrorText(msg) {
+    var s = String(msg || "").trim();
+    if (!s) return "";
+    if (/HTTP\s*\d{3}|Firebase:|firestore|auth\/|Failed to fetch|NetworkError|TypeError:|SyntaxError:|ReferenceError:|Unexpected token|Unexpected end of JSON|is not valid JSON|\bat\s+\S+\s+\(/i.test(s)) {
+      return "";
+    }
+    return s;
+  }
+
+  /* Crisp shared SVG icons (Feather/Lucide 1.85px stroke) + accessible icon-only button helper. */
+  var RMD_ICONS = {
+    save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    add: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    back: '<polyline points="15 18 9 12 15 6"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    chevron: '<polyline points="6 9 12 15 18 9"/>'
+  };
+  function rmdIcon(name, size) {
+    var sz = size || 18;
+    var body = RMD_ICONS[name] || "";
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+  function rmdIconBtn(iconName, ariaLabel, attrs, cls) {
+    return '<button type="button" class="rmd-icon-btn' + (cls ? ' ' + cls : '') + '" aria-label="' + esc(ariaLabel) + '" title="' + esc(ariaLabel) + '"' + (attrs ? ' ' + attrs : '') + '>' + rmdIcon(iconName, 18) + '</button>';
+  }
+  function maikAskHtml(label, size) {
+    var M = G.SMD_MAIK_MARK;
+    var txt = label || "Ask MaiK";
+    var ico = M ? M.html("tile", { size: size || 26 }) : '';
+    return ico + '<span>' + (M ? M.label(txt) : esc(txt)) + '</span>';
+  }
+
   function dispatchRequest(method, path, body, options) {
     var headers = { "Accept": "application/json" };
     var opts = { method: method, headers: headers };
@@ -409,7 +461,7 @@
       headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
     }
-    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
+    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|gap-check|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
     var timeoutMs = (options && options.timeout) || (isLongAiRoute ? 90000 : 30000);
     opts.timeout = timeoutMs;
     opts.readTimeout = timeoutMs;
@@ -441,7 +493,7 @@
           var statusCode = (res && res.status) || 200;
           if (statusCode >= 400 || statusCode === 0) {
             var env = (data && data.error) || {};
-            var err = new Error(env.message || ("Request failed (HTTP " + statusCode + "). Retry, or check the project role."));
+            var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(statusCode));
             err.status = statusCode;
             err.code = env.code || ("http_" + statusCode);
             err.current = data && data.current;
@@ -459,7 +511,7 @@
           try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
           if (!res.ok) {
             var env = (data && data.error) || {};
-            var err = new Error(env.message || ("Request failed (HTTP " + res.status + "). Retry, or check the project role."));
+            var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(res.status));
             err.status = res.status;
             err.code = env.code || ("http_" + res.status);
             err.current = data && data.current;
@@ -482,7 +534,7 @@
         throw tout;
       }
       if (e && e.code) throw e;
-      var net = new Error("Cannot reach the research service. Check the connection and retry.");
+      var net = new Error("Check your connection and try again.");
       net.code = "network";
       net.status = 0;
       throw net;
@@ -567,7 +619,7 @@
         try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
         if (!res.ok) {
           var env = (data && data.error) || {};
-          var err = new Error(env.message || ("Upload failed (HTTP " + res.status + "). Retry with a smaller file."));
+          var err = new Error(stripRawErrorText(env.message) || "Upload couldn't finish. Check your connection or try a smaller file.");
           err.status = res.status;
           err.code = env.code || ("http_" + res.status);
           throw err;
@@ -576,7 +628,7 @@
       });
     }).catch(function (e) {
       if (e && e.code) throw e;
-      var net = new Error("Cannot reach the research service. Check the connection and retry.");
+      var net = new Error("Check your connection and try again.");
       net.code = "network";
       net.status = 0;
       throw net;
@@ -607,7 +659,8 @@
       if (/SocketTimeoutException|timed?\s*out|ETIMEDOUT/i.test(String(e.message || ""))) {
         return { message: "MaiK is taking longer than usual. Try again.", action: "retry", actionLabel: "Try again" };
       }
-      return { message: e.message || "Something went wrong on our side.", action: "retry", actionLabel: "Try again" };
+      var cleanMsg = stripRawErrorText(e.message);
+      return { message: cleanMsg || "Check your connection and try again.", action: "retry", actionLabel: "Try again" };
     }
     if (code === "link_unrecognised") {
       return { message: e.message || "We could not recognise this link. Check the link and try again.", action: "retry", actionLabel: "Try again" };
@@ -1013,7 +1066,12 @@
     }, 9000) : null;
     return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) {
-        if (!r || !r.ok) throw new Error("Europe PMC HTTP " + (r ? r.status : 0));
+        if (!r || !r.ok) {
+          var epErr = new Error("Check your connection and try again.");
+          epErr.status = r ? r.status : 0;
+          epErr.code = r ? ("http_" + r.status) : "network";
+          throw epErr;
+        }
         return r.json();
       })
       .then(function (data) {
@@ -1746,7 +1804,7 @@
     s.textContent = [
       "/* ResearchMD Shell & Overlay */",
       "#researchMD {",
-      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 */",
+      "  /* Owner palette 2026-11-24 (restored per owner 2026-12-19 02:53 IST): Deep Navy #111C44, Cobalt #2457FF / #1b41bf, Cream #f7f4ec */",
       "  --rmd-bg: #f7f4ec;",
       "  --rmd-panel: #ffffff;",
       "  --rmd-ink: #101820;",
@@ -1765,21 +1823,21 @@
       "  --rmd-fill: rgba(16, 24, 32, 0.045);",
       "  --rmd-acc-grad: linear-gradient(180deg, #2349c9 0%, #1b41bf 50%, #17379f 100%);",
       "  --rmd-wash: none;",
-      "  --rmd-r-card: 20px;",
+      "  --rmd-r-card: 18px;",
       "  --rmd-r-ctl: 12px;",
       "  --rmd-r-chip: 999px;",
       "  --rmd-r-chk: 6px;",
       "  --rmd-logo-a: #2457ff;",
       "  --rmd-logo-b: #101820;",
       "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(16, 24, 32, 0.18), 0 3px 8px -3px rgba(16, 24, 32, 0.2);",
-      "  --rmd-f: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;",
+      "  --rmd-f: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;",
       "  --rmd-mono: ui-monospace, 'SF Mono', Menlo, monospace;",
       "  position: fixed;",
       "  inset: 0;",
       "  z-index: 10050;",
       "  background: var(--rmd-bg);",
       "  color: var(--rmd-body);",
-      "  font: 400 15px/1.45 var(--rmd-f);",
+      "  font: 400 15px/1.5 var(--rmd-f);",
       "  letter-spacing: -0.004em;",
       "  display: flex;",
       "  flex-direction: column;",
@@ -2215,9 +2273,10 @@
       "#researchMD .rmd-tab-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1; }",
       "#researchMD .rmd-tab-lbl { display: inline; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { padding: 0 11px; min-width: 44px; min-height: 44px; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab:not(.rmd-tab-active) .rmd-tab-lbl { display: none; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 6px 13px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 4px; scroll-snap-type: x proximity; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { gap: 4px; padding: 5px 9px; font-size: 12.5px; min-width: 44px; min-height: 44px; scroll-snap-align: start; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-lbl { display: inline; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 5px 11px; }",
       "}",
       "@media (hover: hover) and (pointer: fine) {",
       "  #researchMD .rmd-tab:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -2237,6 +2296,19 @@
       "#researchMD .rmd-banner-error { background: var(--rmd-bad-soft); border: 1px solid var(--rmd-bad); color: var(--rmd-bad); }",
       "#researchMD .rmd-banner-warn { background: var(--rmd-warn-soft); border: 1px solid var(--rmd-warn); color: var(--rmd-warn); }",
       "#researchMD .rmd-banner-info { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-acc); color: var(--rmd-acc); }",
+      "#researchMD .rmd-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-ctl); background: var(--rmd-panel); color: var(--rmd-ink); cursor: pointer; flex: 0 0 auto; transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s; -webkit-tap-highlight-color: transparent; }",
+      "#researchMD .rmd-icon-btn:hover { background: var(--rmd-fill); border-color: rgba(20, 32, 43, 0.24); }",
+      "#researchMD .rmd-icon-btn:active { transform: scale(0.95); }",
+      "#researchMD .rmd-icon-btn:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD .rmd-icon-btn-primary { background: var(--rmd-acc); border-color: var(--rmd-acc); color: #ffffff; }",
+      "#researchMD .rmd-icon-btn-primary:hover { background: var(--rmd-acc-dark); border-color: var(--rmd-acc-dark); color: #ffffff; }",
+      "#researchMD .rmd-icon-btn-quiet { background: transparent; border-color: transparent; color: var(--rmd-mut); }",
+      "#researchMD .rmd-icon-btn-quiet:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
+      "#researchMD .rmd-icon-btn-danger:hover, #researchMD .rmd-icon-btn-danger:active { background: var(--rmd-bad-soft); border-color: rgba(180, 35, 24, 0.25); color: var(--rmd-bad); }",
+      "#researchMD .rmd-disclosure-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 15px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-disclosure-summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-disclosure-chev { flex: 0 0 auto; color: var(--rmd-mut); transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }",
+      "#researchMD details[open] > .rmd-disclosure-summary .rmd-disclosure-chev { transform: rotate(180deg); }",
       "#researchMD .rmd-banner-code { font: 500 11.5px var(--rmd-mono); opacity: 0.85; }",
       "#researchMD .rmd-loading { padding: 16px 0; text-align: left; color: var(--rmd-ink); font-size: 15px; }",
       "#researchMD .rmd-loading-box { padding: 8px 0; }",
@@ -2439,6 +2511,7 @@
       "#researchMD .rmd-proj-bar { width: 100%; height: 4px; border-radius: 999px; background: var(--rmd-line); overflow: hidden; }",
       "#researchMD .rmd-proj-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--rmd-acc); transition: width 180ms ease; }",
       "@media (min-width: 768px) { #researchMD .rmd-more-search, #researchMD .rmd-proj-progress { padding-left: 24px; padding-right: 24px; } }",
+      "#researchMD #rmdHelpWrap, #researchMD #rmdTutWrap { flex: 0 0 auto; }",
       "#researchMD #rmdHelpWrap { padding: 0 16px; }",
       "#researchMD #rmdHelpWrap:empty { padding: 0; }",
       "#researchMD .rmd-help-card { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 8px 12px; margin: 8px 0; font: 400 13px var(--rmd-f); color: var(--rmd-ink); }",
@@ -2955,7 +3028,7 @@
     h.push('  </div>');
     h.push('</div>');
 
-    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study") {
+    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study" && currentScreen !== "gap") {
       var proj = store ? store.getActiveProject() : null;
       var journey = journeyFor(proj);
       var curIdx = -1;
@@ -2971,8 +3044,9 @@
         var stateCls = active ? " rmd-tab-active" : (curIdx >= 0 && t < curIdx ? " rmd-tab-done" : " rmd-tab-later");
         var pillLabel = PILL_LABELS[name] || TAB_LABELS[name] || name;
         var fullLabel = TAB_LABELS[name] || name;
-        var shownLabel = active ? fullLabel : pillLabel;
-        var labelAttr = ' aria-label="' + esc(fullLabel) + '" title="' + esc(fullLabel) + '"';
+        var shownLabel = pillLabel;
+        var a11yLabel = name === "search" ? "Search databases (PubMed, OpenAlex)" : fullLabel;
+        var labelAttr = ' aria-label="' + esc(a11yLabel) + '" title="' + esc(fullLabel) + '"';
         h.push('<button type="button" class="rmd-tab' + stateCls + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + tabIconSvg(name) + '<span class="rmd-tab-lbl">' + esc(shownLabel) + '</span></button>');
       }
       h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-label="More screens and tools" title="More screens and tools" aria-expanded="' + (moreOpen ? "true" : "false") + '">' + tabIconSvg("more") + '<span class="rmd-tab-lbl">More</span></button>');
@@ -2988,9 +3062,9 @@
       h.push(renderProjProgressHtml(proj, currentScreen));
     }
 
-    h.push('<div id="rmdHelpWrap"></div>');
-    h.push('<div id="rmdTutWrap"></div>');
     h.push('<div class="rmd-shell-body">');
+    h.push('  <div id="rmdHelpWrap"></div>');
+    h.push('  <div id="rmdTutWrap"></div>');
     h.push('  <div id="rmdScreenBody"></div>');
     h.push('  <div class="rmd-shell-footer"><button type="button" class="rmd-footer-feedback" data-rmd-action="feedback">Feedback</button><button type="button" class="rmd-footer-conditions" data-rmd-action="conditions">*Conditions apply</button></div>');
     h.push('</div>');
@@ -3209,7 +3283,7 @@
   };
 
   function isScreenAllowedForSearch(name, proj) {
-    if (!name || name === "projects" || name === "start" || name === "pubconsent") return false;
+    if (!name || name === "projects" || name === "start" || name === "pubconsent" || name === "gap") return false;
     if (name === "strobe" && studyKey(proj) === "rct") return false;
     return true;
   }
@@ -3270,7 +3344,7 @@
 
   function saveResumeScreen(projectId, screenName) {
     if (!projectId || !screenName) return;
-    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent") return;
+    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent" || screenName === "gap") return;
     try {
       if (!G.localStorage) return;
       var map = readResumeMap();
@@ -3285,7 +3359,7 @@
     if (!pid) return "";
     var map = readResumeMap();
     var saved = map[String(pid)] || (proj.serverId ? map[String(proj.serverId)] : "");
-    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent") return "";
+    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent" || saved === "gap") return "";
     if (saved === "strobe" && studyKey(proj) === "rct") return "";
     if (SMD.screens && !SMD.screens[saved]) return "";
     return saved;
@@ -3420,8 +3494,14 @@
     conflicts: "Conflicts",
     "thesis-auto": "One-tap",
     "thesis-type": "Type",
+    "thesis-journal": "Journal",
+    "thesis-draft": "Draft",
+    "thesis-tables": "Tables",
     "thesis-refs": "Refs",
     masterchart: "Chart",
+    manuscript: "Paper",
+    checklist: "Check",
+    rob: "Bias",
     iec: "Ethics",
     pubconsent: "Consent",
     consort: "CONSORT",
@@ -3757,6 +3837,13 @@
     }
   };
 
+  function stepTipFor(screenName, proj) {
+    if (screenName === "plan" && proj && studyKey(proj) !== "rct") {
+      return "Calculate sample size, draft ethics, and consent";
+    }
+    return STEP_TIPS[screenName] || "";
+  }
+
   var STEP_TIPS = {
     plan: "Calculate sample size, draft ethics, consent, and CTRI",
     studies: "Add the studies to combine",
@@ -3864,6 +3951,7 @@
      * the placeholder project resumes the finder; Start this thesis changes
      * the type and enters the normal path. */
     if (t.indexOf("topic") >= 0) return ["topic"];
+    if (t.indexOf("gap") >= 0) return ["gap"];
     if (t.indexOf("thesis") >= 0) return ["thesis", "thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs", "manuscript", "checklist", "ready"];
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) {
       return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
@@ -4182,7 +4270,7 @@
     }
     if (info && idx >= 0 && !(proj && proj.tutorial) && helpPrefs()[screenName] !== "closed") {
       var seen = seenPrefs();
-      var tip = STEP_TIPS[screenName] || "";
+      var tip = stepTipFor(screenName, proj);
       var label = TAB_LABELS[screenName] || info.name;
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
       h += '<div class="rmd-step-banner" id="rmdStepBanner" data-rmd="proj-progress">';
@@ -4269,7 +4357,7 @@
       }
       banner.setAttribute("data-rmd-step-locked", "1");
     } else {
-      var tip = STEP_TIPS[screenName] || "";
+      var tip = stepTipFor(screenName, proj);
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
       if (textEl) {
         textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? (': ' + esc(tip)) : '');
@@ -4538,10 +4626,10 @@
         '<h3>Submission check timed out</h3>' +
         '<p>Checking your manuscript, ethics, and checklist took too long. Check your connection and try again, or open any step directly.</p>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
-        '<button type="button" class="rmd-btn rmd-btn-pri" data-rmd-go="ready">Retry</button>' +
-        '<button type="button" class="rmd-btn" data-rmd-go="iec">Ethics</button>' +
-        '<button type="button" class="rmd-btn" data-rmd-go="manuscript">Manuscript</button>' +
-        '<button type="button" class="rmd-btn" data-rmd-go="checklist">Checklist</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-go="ready">Retry</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="iec">Ethics</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="manuscript">Manuscript</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="checklist">Checklist</button>' +
         '</div></section>';
       container.querySelectorAll("[data-rmd-go]").forEach(function (b) {
         b.addEventListener("click", function () { openScreen(b.getAttribute("data-rmd-go")); });
@@ -4556,12 +4644,19 @@
             return G.RMDStore.get(proj.serverId, "iec", "iec").catch(function () { return null; });
           }).catch(function () { return null; })
         : Promise.resolve(null);
+      var readCtriRec = (G.RMDStore && typeof G.RMDStore.get === "function")
+        ? G.RMDStore.get(proj.id, "ctri", "registration").then(function (rec) {
+            if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+            return G.RMDStore.get(proj.serverId, "ctri", "registration").catch(function () { return null; });
+          }).catch(function () { return null; })
+        : Promise.resolve(null);
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
         SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals").catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; }),
-        readIecRec
+        readIecRec,
+        readCtriRec
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
@@ -4582,7 +4677,8 @@
       var journalsSeed = res[2] || null;
       var journalsCat = res[3] || null;
       var iecRec = res[4] || null;
-      var formatCheck = res[5] || null;
+      var ctriRec = res[5] || null;
+      var formatCheck = res[6] || null;
       var mergedById = {};
       var mergedList = [];
       var catArr = (journalsCat && Array.isArray(journalsCat.journals)) ? journalsCat.journals : [];
@@ -4657,7 +4753,7 @@
       ];
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
-      var iecJunkRef = !!iecRef && (/^(.)\1{2,}$/i.test(iecRef) || /^(test|tbd|na|n\/a|none|placeholder|sample|example|demo|xxx+|abc+|asdf+)$/i.test(iecRef));
+      var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i.test(iecRef) || /\/0{3,}$/.test(iecRef) || iecRef.length < 4));
       var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
       var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
       var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
@@ -4674,6 +4770,23 @@
                 ? "Ethics status is Approved, but the approval reference number is blank. Enter your real IEC letter number on the Ethics step."
                 : "Ethics committee approval or waiver is not recorded yet.")),
           screen: "iec"
+        });
+      }
+      if (typeKey === "rct") {
+        var ctriRawNum = String((ctriRec && (ctriRec.ctriNumber || ctriRec.number)) || "").trim().toUpperCase();
+        var ctriIsRef = /^REF\/\d{4}\/\d{2}\/\d{6}$/.test(ctriRawNum);
+        var ctriFormatOk = /^CTRI\/\d{4}\/\d{2}\/\d{6}$/.test(ctriRawNum);
+        var ctriStatus = String((ctriRec && ctriRec.status) || "").toLowerCase();
+        var ctriDone = ctriFormatOk && ctriStatus === "registered";
+        items.push({
+          done: ctriDone,
+          yes: "Trial registration (CTRI) is recorded (" + ctriRawNum + ").",
+          no: ctriIsRef
+            ? "CTRI number is a submission reference (" + ctriRawNum + "), not your final registration number. Update it on the CTRI step."
+            : (ctriRawNum && !ctriFormatOk
+              ? "CTRI registration number (\"" + ctriRawNum + "\") does not match CTRI/YYYY/MM/XXXXXX. Check it on the CTRI step."
+              : "Trial registration (CTRI) is not recorded yet. ICMJE journals require prospective registration before enrolment."),
+          screen: "ctri"
         });
       }
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
@@ -4698,7 +4811,7 @@
       if (allDone) {
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
       } else {
-        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : (firstMissing === "iec" ? "Record ethics approval" : "Fill in the study counts"));
+        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : (firstMissing === "iec" ? "Record ethics approval" : (firstMissing === "ctri" ? "Record CTRI registration" : "Fill in the study counts")));
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="' + esc(firstMissing) + '">' + esc(nextLabel) + '</button>';
       }
       h += '</div>';
@@ -5112,7 +5225,7 @@
   SMD.screens.ready = { render: renderReady };
 
   function navigate(screenName, params, isBack) {
-    if (screenName === "projects" || screenName === "start") {
+    if (screenName === "projects" || screenName === "start" || screenName === "gap") {
       if (screenName === "projects") navStack = [];
       moreOpen = false;
       featureQuery = "";
@@ -5253,8 +5366,8 @@
           delete failedItemMap[item.id];
           return processNext(index + 1);
         }
-        // Network or 5xx error: record error on item and stop drain for now
-        var errMsg = (err && (err.message || err.code || (st ? "Server error " + st : ""))) || "Could not send";
+        // Network or 5xx error: friendly message only (never raw code / HTTP status)
+        var errMsg = (st === 0 || !st) ? "Check your connection and try again." : "Could not sync right now. We will retry automatically.";
         item.error = errMsg;
         failedItemMap[item.id] = errMsg;
         isDraining = false;
@@ -5362,6 +5475,10 @@
     close: close,
     navigate: navigate,
     refreshScreen: function () { navigate(currentScreen, {}, true); },
+    friendlyError: friendlyError,
+    icon: rmdIcon,
+    iconBtn: rmdIconBtn,
+    maikAskHtml: maikAskHtml,
     esc: esc,
     orbHtml: orbHtml,
     haptic: haptic,
@@ -5373,6 +5490,7 @@
     queryEuropePmcDirect: queryEuropePmcDirect,
     HELP: HELP,
     STEP_TIPS: STEP_TIPS,
+    stepTipFor: stepTipFor,
     TAB_LABELS: TAB_LABELS,
     drainQueue: drainQueue,
     openSyncSheet: openSyncSheet,

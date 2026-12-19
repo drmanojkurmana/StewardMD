@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   backup:
@@ -20,31 +21,15 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check required secrets
-        id: secrets
-        env:
-          GCP_SA_KEY: ${{ secrets.GCP_FIRESTORE_BACKUP_SA_JSON }}
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          BACKUP_KEY: ${{ secrets.FIRESTORE_BACKUP_PASSPHRASE }}
-        run: |
-          if [ -z "$GCP_SA_KEY" ] || [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ] || [ -z "$BACKUP_KEY" ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Missing one or more required secrets (GCP_FIRESTORE_BACKUP_SA_JSON, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, FIRESTORE_BACKUP_PASSPHRASE)."
-          else
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Authenticate to Google Cloud
+      - name: Authenticate to Google Cloud (keyless Workload Identity Federation)
         id: auth
-        if: steps.secrets.outputs.ready == 'true'
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.GCP_FIRESTORE_BACKUP_SA_JSON }}
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_BACKUP_SA_EMAIL }}
           token_format: access_token
 
       - name: Run full Firestore backup & R2 restore verification
-        if: steps.secrets.outputs.ready == 'true'
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -55,3 +40,12 @@ jobs:
             --project stewardmd-498ec \
             --r2-bucket stewardmd-firestore-backups \
             --proof-out /tmp/firestore-backup-proof.json
+
+      - name: Upload zero-PII backup proof metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firestore-backup-proof
+          path: /tmp/firestore-backup-proof.json
+          if-no-files-found: ignore
+          retention-days: 30

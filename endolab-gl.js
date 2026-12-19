@@ -261,6 +261,7 @@
         var lip=gauss(sweep,0.21)*(0.62+0.38*Math.cos(arc+site.angle));
         var contour=1-site.fold*lip+0.11*Math.sin(2*arc+site.angle+dz*0.9)
           +0.055*Math.sin(3*arc+site.angle*5+dz*1.6)+0.023*Math.cos(6*arc+dz*3.2);
+        contour+=M.outline(q.site,arc+dz*0.47)*gauss(dz-0.64,0.62);
         m=lerp(m,contour,blend);
         crest=Math.max(crest,lip*blend);
         if (Math.abs(fx)<12 && Math.abs(fy)<12) {
@@ -466,35 +467,36 @@
           var narrow = q.secured ? (q.phase==="close" ? 0.63+0.32*Math.cos(a) : 0.24) : 1;
           var heat = 0;
           if (bed) {
-            var rim=Math.exp(-110*(r-0.91)*(r-0.91));
+
             var ripple=0.052*Math.sin(7*a)+0.026*Math.cos(13*a+q.vessel);
             x*=1+ripple*r; y*=1+ripple*r;
-            h = 0.017+0.015*r*r+rim*(0.023+0.007*Math.sin(17*a))+0.004*r*Math.cos(23*a+4*r);
+            h = M.bedHeight(x,y);
             y *= narrow;
             heat = q.heat;
           } else if (q.phase) {
-            var tension = dividing || fragment ? 0.16+0.84*progress : 0;
+            var localCut=progress+0.62*progress*(1-progress)*Math.sin(a-q.angle*Math.PI/180);
+            var tension = dividing || fragment ? localCut : 0;
             var pinch = 1-tension*(0.25+0.26*smooth((r-0.67)/0.33));
             h = capHeight(x,y,q.phase==="snare" || dividing || fragment);
             h += tension*(0.05+0.095*(1-r*r)+0.025*Math.cos(5*a)*r);
-            heat = q.heat*smooth((r-0.52)/0.45);
+            heat = q.heat*smooth((r-0.52)/0.45)*(0.78+0.22*localCut);
             if (underside>0) {
-              pinch *= 1-underside*(fragment ? 0.999 : 0.24+0.75*progress);
-              h = lerp(h,fragment ? 0.008 : 0.019,underside);
+              h = lerp(h,0.019-0.011*localCut,underside);
               heat = Math.min(1,heat+0.18*underside);
             }
-            if (fragment) {
-              x = x*pinch*(1-0.2*release)+4*release;
-              y = y*pinch*(1-0.27*release)+2*release;
-              h = h*(1-0.6*release)+0.044*release+0.18*Math.sin(release*Math.PI);
-            } else if (underside>0) {
+            x*=pinch; y*=pinch;
+            if (underside>0) {
               var edge=snarePoint(q,a-q.angle*Math.PI/180);
-              var neck=M.cinch(q), blend=smooth(underside);
-              var outer=1-tension*0.51;
-              x=lerp(x*outer,edge[0]*neck,blend);
-              y=lerp(y*outer,edge[1]*neck,blend);
-              h+=0.013*Math.sin(underside*Math.PI)*Math.sin(19*a+3*progress);
-            } else { x *= pinch; y *= pinch; }
+              var neck=M.cinch(q)*(1-smooth((localCut-0.83)/0.17)), blend=smooth(underside);
+              x=lerp(x,edge[0]*neck,blend);
+              y=lerp(y,edge[1]*neck,blend);
+              h+=0.013*localCut*Math.sin(underside*Math.PI)*Math.sin(19*a+3*progress);
+            }
+            if (fragment) {
+              x=x*(1-0.2*release)+4*release;
+              y=y*(1-0.27*release)+2*release;
+              h=h*(1-0.6*release)+0.044*release+0.18*Math.sin(release*Math.PI);
+            }
           }
           p = surface(x,y,h);
           B.vert(p[0],p[1],p[2],0,0,1,x*0.062,y*0.062,h,dyed?3:2,0.91,0.48,0.44,0.6,r,heat,bed?12:4,1);
@@ -541,12 +543,12 @@
     }
     function jaws(c, open) {
       var lift = open ? gap : 0;
-      var a = c.angle*TAU/360, mid = surface(c.x+(open ? 1.25 : 0),c.y,open ? 0.24+lift : 0.15);
+      var mid = surface(c.x+(open ? 1.25 : 0),c.y,open ? 0.24+lift : 0.15);
       for (var k=-1;k<=1;k+=2) {
-        var dx = k*Math.cos(a)*c.span/2, dy = k*Math.sin(a)*c.span/2;
-        var end = surface(c.x+dx,c.y+dy,0.08+lift);
+        var hit=M.jawContact(q,c,k);
+        var end=surface(hit[0],hit[1],hit[2]+0.064+lift);
         rod(mid,end,0.022,9);
-        rod(end,surface(c.x+dx*0.87,c.y+dy*0.87,0.032+lift),0.016,9);
+        rod(end,surface(hit[0],hit[1],hit[2]+0.016+lift),0.016,9);
       }
       if (open) shaft(mid);
     }
@@ -560,28 +562,42 @@
       }
       if (phase !== "snare" && !dividing) {
         q.clips.forEach(function (c) { jaws(c,false); });
-        if (phase === "clear" || phase === "control") {
-          if (phase === "clear") {
-            var pool = B.nv;
-            for (i=0; i<=15; i++) {
-              var radB = (i+0.01)/15.01;
-              for (j=0; j<=56; j++) {
-                a = TAU*j/56;
-                var ripple = 1+0.08*Math.sin(3*a+t)+0.05*Math.sin(7*a-t*1.7)+0.02*Math.cos(13*a);
-                var px = q.vessel+radB*3.6*Math.cos(a)*ripple;
-                var py = -2+radB*4.7*Math.sin(a)*ripple;
-                var depth = 0.046+0.09*(1-radB*radB)+0.008*Math.sin(4*px+t*3+py);
-                p = surface(px,py,depth);
-                B.vert(p[0],p[1],p[2],0,0,1,p[0],p[1],p[2],1,1,1,1,1,radB,0,11,1);
+        var flow=q.flow;
+        var active=phase==="clear" || phase==="control" || (phase==="separate" && flow.entered>0);
+        if (active || ((phase==="inspect" || phase==="close") && flow.residual>0.003)) {
+          var time=flow.time, slope=M.SITES[q.site].skew;
+          var amount=Math.min(1,Math.sqrt(flow.pool*0.94));
+          if (amount>0.045) {
+            var pool=B.nv;
+            for (i=0;i<=15;i++) {
+              var radB=(i+0.01)/15.01;
+              for (j=0;j<=56;j++) {
+                a=TAU*j/56;
+                var ripple=1+0.09*Math.sin(3*a+0.36*time)+0.056*Math.sin(7*a-time)+0.025*Math.cos(13*a);
+                var py=-3.4+radB*4.2*amount*Math.sin(a)*ripple;
+                var px=q.vessel-slope*py+radB*3.9*amount*Math.cos(a)*ripple;
+                var depth=M.bedHeight(px,py)+0.009+amount*(0.072*(1-radB*radB)+0.007*Math.sin(4*px+time*3+py));
+                p=surface(px,py,depth);
+                B.vert(p[0],p[1],p[2],0,0,1,px*0.06,py*0.06,depth,1,1,1,1,1,radB,0,11,1);
               }
             }
             B.gridNormals(pool,16,57,{wrap:true,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
             B.grid(pool,16,57);
           }
-          wire(function (u) {
-            return surface(q.vessel+0.48*Math.sin(6*u+t*1.7)*u,-u*4.4,0.065+0.05*Math.sin(u*Math.PI));
-          },24,0.023,11);
-          ring(q.vessel,0,0.29,0.29,0.077,11);
+          var stream=B.nv;
+          for (i=0;i<16;i++) {
+            var u=i/15, vol=Math.min(1,flow.cells[i]*15);
+            var sy=-u*3.7, sx=q.vessel-slope*sy+0.29*Math.sin(7*u-time*1.8)*u;
+            for (j=0;j<=8;j++) {
+              var v=j/4-1, bx=sx+v*vol*(0.55+0.86*u);
+              var z=M.bedHeight(bx,sy)+0.008+vol*(1-v*v)*(0.1+0.06*Math.sin(u*Math.PI));
+              p=surface(bx,sy,z);
+              B.vert(p[0],p[1],p[2],0,0,1,bx*0.06,sy*0.06,z,1,1,1,1,1,Math.abs(v),0,11,1);
+            }
+          }
+          B.gridNormals(stream,16,9,{wrap:false,x:function(){return 0;},y:function(){return 0;},z:function(){return 0;}});
+          B.grid(stream,16,9);
+          if (active && phase!=="separate") ring(q.vessel,0,0.29,0.29,0.077,11);
         }
         if (phase === "close") {
           var tx = q.secured ? 1.8 : -1.8;
@@ -604,8 +620,8 @@
     function loop(u) {
       var pt = snarePoint(q, TAU*u);
       if (dividing) {
-        var cinch = M.cinch(q);
-        return surface(pt[0]*cinch,pt[1]*cinch,0.041+0.014*progress+gap);
+        var cinch = M.cinch(q), wx=pt[0]*cinch, wy=pt[1]*cinch;
+        return surface(wx,wy,Math.max(0.035+0.014*progress,M.bedHeight(wx,wy)+0.011)+gap);
       }
       var inside = Math.max(0, 1 - 4 * (pt[0]*pt[0] + pt[1]*pt[1]) / (q.size*q.size));
       return surface(pt[0],pt[1],q.phase ? gap+capHeight(pt[0],pt[1],true)+0.016 : 0.028+rw*0.68*Math.pow(inside,1.45));

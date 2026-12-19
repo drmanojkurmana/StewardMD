@@ -417,17 +417,50 @@
   }
   // Best module for a typed topic ("brachial plexus", "lymphoma"): word overlap with module, section and subject
   // names; ties go to the earlier module. null when nothing matches.
+  /* A typed topic to its module. American and British spellings read the same ("leukemia" = "leukaemia"), short forms are
+     spelled out, and a shared general word ("acute", "medical") is never enough on its own: "medical oncology" opened
+     Forensic Medicine and "acute leukemia" opened Acute inflammation (owner 2026-12-19). A clinical subject wins a near
+     tie over a basic one unless the subject is named. Naming a whole subject gives { subject, module: null }. */
+  var FM_SHORT = { mi: "acute coronary syndromes", "myocardial infarction": "acute coronary syndromes", "heart attack": "acute coronary syndromes", "renal failure": "kidney injury disease", "kidney failure": "kidney injury disease", anemia: "anemia microcytic", tb: "tuberculosis", dka: "diabetic ketoacidosis dka", ckd: "chronic kidney disease", aki: "acute kidney injury", copd: "chronic obstructive pulmonary disease", acs: "acute coronary syndromes",
+    sle: "lupus", uti: "urinary tract infection", dvt: "venous thromboembolism", pe: "pulmonary embolism", dm: "diabetes", htn: "hypertension", pph: "postpartum haemorrhage", aml: "acute myeloid leukaemia", cll: "chronic lymphocytic leukaemia",
+    cml: "chronic myeloid leukaemia", ra: "rheumatoid arthritis", ca: "cancer", obg: "obstetrics gynaecology", ent: "ent", ortho: "orthopaedics", pharma: "pharmacology", gynae: "gynaecology", peds: "paediatrics",
+    hypokalemia: "potassium", hyperkalemia: "potassium", hyponatremia: "sodium", hypernatremia: "sodium", hypocalcemia: "calcium", hypercalcemia: "calcium" };
+  var FM_WEAK = /^(?:acut|chroni|diseas|disorder|syndrom|manageme|treatmen|medic|clinic|drug|approac|patien|diagnos|basic|advance|disease|general|and|the|with|for|from)/;
+  var FM_BASIC = /^(?:anatomy|physiology|biochemistry|pathology|pharmacology|microbiology|community-medicine|forensic-medicine)$/;
+  function fmNorm(t) { return String(t || "").toLowerCase().replace(/ae|\u00e6/g, "e").replace(/oe|\u0153/g, "e").replace(/tumour/g, "tumor").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function fmWords(q) {
+    var seen = {}, out = [];
+    fmNorm(Object.prototype.hasOwnProperty.call(FM_SHORT, fmNorm(q)) ? FM_SHORT[fmNorm(q)] : q).split(" ").map(function (w) { return Object.prototype.hasOwnProperty.call(FM_SHORT, w) ? fmNorm(FM_SHORT[w]) : w; }).join(" ").split(" ").forEach(function (w) {
+      if (w.length > 4) w = w.replace(/(?:ies|es|s|y|a|ic)$/, "");
+      if (w.length >= 3 && !seen[w]) { seen[w] = 1; out.push(w); }
+    });
+    return out;
+  }
   function findModule(subjects, query) {
-    var q = String(query || "").toLowerCase().match(/[a-z0-9]+/g) || [], best = null, bestS = 0;
+    var q = fmWords(query), qn = fmNorm(query), strong = q.filter(function (w) { return !FM_WEAK.test(w); }), best = null, bestS = 0, whole = null, df = {}, rows = [];
     if (!q.length) return null;
     subjects.forEach(function (sb) {
-      sb.sections.forEach(function (sec) {
-        sec.modules.forEach(function (m) {
-          var mt = (m.name.en || "").toLowerCase(), ct = (sec.name.en + " " + sb.name.en).toLowerCase(), sc = 0;
-          q.forEach(function (w) { if (w.length < 3) return; if (new RegExp("\\b" + w).test(mt)) sc += 3; else if (new RegExp("\\b" + w).test(ct)) sc += 1; });
-          if (sc > bestS) { bestS = sc; best = { subject: sb.id, module: m.id }; }
-        });
+      var sn = fmNorm(sb.name.en);
+      if (!whole && (sn === qn || sn === qn + " ss" || sn === fmNorm(FM_SHORT[qn]))) whole = { subject: sb.id, module: null };
+      sb.sections.forEach(function (sec) { sec.modules.forEach(function (m) { rows.push({ s: sb.id, m: m.id, t: " " + fmNorm(m.name.en), c: " " + fmNorm(sec.name.en) + " " + sn, sn: " " + sn }); }); });
+    });
+    if (whole) return whole;
+    if (!strong.length) return null;
+    strong.forEach(function (w) { df[w] = rows.filter(function (r) { return r.t.indexOf(" " + w) >= 0; }).length; });
+    // The rarest strong word carries the topic: a module without it in the title or section is not this topic.
+    var known = strong.filter(function (w) { return df[w]; }), key = known.sort(function (a, b) { return df[a] - df[b]; })[0];
+    rows.forEach(function (r) {
+      var sc = 0, hit = 0, named = false;
+      q.forEach(function (w) {
+        var weak = FM_WEAK.test(w);
+        if (r.t.indexOf(" " + w) >= 0) { sc += weak ? 1 : 3; if (!weak) hit++; } else if (r.c.indexOf(" " + w) >= 0) { sc += weak ? 0.3 : 1; if (!weak) hit++; }
+        if (!weak && r.sn.indexOf(" " + w) >= 0) named = true;
       });
+      if (!hit || hit < strong.length / 2 || (key && r.t.indexOf(" " + key) < 0 && r.c.indexOf(" " + key) < 0)) return;
+      if (r.t.indexOf(" " + q[0]) === 0) sc += 1;               // the title opens with the topic
+      sc += 1 / r.t.split(" ").length;                           // and says little else
+      if (FM_BASIC.test(r.s) && !named) sc -= 1.5;
+      if (sc > bestS) { bestS = sc; best = { subject: r.s, module: r.m }; }
     });
     return best;
   }
@@ -1700,7 +1733,10 @@
   function open(opts) {
     // A shared ID (deep link stewardmd://prep/<ID>) while PrepNucleus is already open: open it over the current screen.
     // Still loading (the taxonomy): kept for the first screen, which opens it.
-    if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); } return true; }
+    if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); }
+      // A quiz asked for from the chat on top of it ("10 questions on lymphoma"): straight to that module, unless a set is running.
+      else if (opts && opts.query && st.tax && st.stack.length) { if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again."); else openQuery(opts); }
+      return true; }
     var play = false;
     try { play = !!(G.PREP_STARTUP && G.PREP_STARTUP.willPlay && G.PREP_STARTUP.willPlay(opts) && !G.PREP_STARTUP._active()); } catch (e) {}
     try { if (G.PREP_STARTUP && G.PREP_STARTUP.noteOpen) G.PREP_STARTUP.noteOpen(); } catch (e) {}
@@ -1779,9 +1815,11 @@
   // else of any subject; practice (or a timed test with mode "exam") of n questions, at most 50.
   function openQuery(opts) {
     var s = load(), hit = findModule(subjectsOf(s.exam), opts.query), all = [];
-    if (!hit) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); hit = findModule(all, opts.query); }
+    // Outside the exam's own subjects when nothing there matches, or when a whole subject is named ("medical oncology").
+    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module)) hit = any; }
     st.stack = [renderHome];
     if (!hit) { push(renderHome); return toast("No module matches \u201c" + String(opts.query).slice(0, 60) + "\u201d. Pick one from the list."); }
+    if (!hit.module) return push(function () { renderSubject(hit.subject); });   // a whole subject: its module list
     loadIndex(hit.subject).then(function () {
       var n = Math.max(1, Math.min(50, Number(opts.n) || SESSION)), md = opts.mode === "exam" ? "exam" : "study";
       push(function () { renderSubject(hit.subject); });

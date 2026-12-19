@@ -1168,6 +1168,14 @@
       modHold("TOKOS");
       if (window.TOKOS && TOKOS.open) TOKOS.open(); else toast("Tokós loading…");
     },
+    // AnatoMotion (anatomotion.mjs, loaded on first open by anatomotion-loader.js): its own module home. Same quiet
+    // no-op when its flag is off.
+    anatomotion: function () {
+      var t = HOME_TOOLS.filter(function (x) { return x.act === "anatomotion"; })[0];
+      if (!t || !homeToolEligible(t)) return;
+      modHold("ANATOMOTION");
+      if (window.ANATOMOTION && ANATOMOTION.open) ANATOMOTION.open({ from: "home" }); else toast("AnatoMotion loading…");
+    },
     // Endoscopy Lab (endolab.js, loaded on first open by endolab-loader.js): same quiet no-op when its flag is off.
     endolab: function () {
       var t = HOME_TOOLS.filter(function (x) { return x.act === "endolab"; })[0];
@@ -2312,6 +2320,11 @@
     { act: "guidelines", ic: "book_2", tt: "Guides", sub: "Treatment protocols to read" },
     { act: "atlas", ic: "body_system", tt: "RadioAnatome", sub: "Anatomy on CT and MRI",
       eligible: function () { try { var q = (location.search.match(/[?&]atlas=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_atlas") !== "0"; } catch (e) { return true; } } },
+    // AnatoMotion (anatomotion.mjs via anatomotion-loader.js): real 3D muscles that contract and move the bones, upper
+    // limb first (stage 1 of the whole body). Also a card inside RadioAnatome. Default ON
+    // (2026-12-18); kill switch smd_anatomotion="0" or ?anatomotion=0. Facts carry the draft mark until reviewed.
+    { act: "anatomotion", ic: "sports_gymnastics", tt: "AnatoMotion", sub: "Muscles in 3D motion",
+      eligible: function () { try { var q = (location.search.match(/[?&]anatomotion=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_anatomotion") !== "0"; } catch (e) { return true; } } },
     // Ophthalmós (ophthalmos.js): eye-imaging clinic trainer. ON for all (owner decision 2026-09-27);
     // kill switch smd_ophthalmos="0" or ?ophthalmos=0. Images load from R2 (ophthalmos-img.stewardmd.in);
     // content is ai_drafted, so every screen carries a "To be verified · draft" mark until sign-off.
@@ -3856,13 +3869,13 @@
         }
       }).catch(function (e) {
         alertBtn.disabled = false;
-        if (msg) msg.textContent = "Request failed: " + (e && e.message ? e.message : "network error");
+        if (msg) msg.textContent = "Check your connection and try again.";
       });
     });
     var rcSave = host.querySelector("[data-aic-rc-save]");
     if (rcSave) rcSave.addEventListener("click", function () {
       var ta = host.querySelector("#aicRcJson"), msg = host.querySelector("#aicRcMsg"); if (!ta) return;
-      var body; try { body = JSON.parse(ta.value); } catch (e) { if (msg) msg.textContent = "Invalid JSON: " + e.message; return; }
+      var body; try { body = JSON.parse(ta.value); } catch (e) { if (msg) msg.textContent = "That JSON isn't valid. Check commas and quotes, then try again."; return; }
       if (msg) msg.textContent = "Saving…";
       aiAdminFetch("/admin/config", { method: "POST", body: body }).then(function (r) {
         if (r && r.ok) { if (window.toast) toast("Remote config saved"); loadAiControl(); }
@@ -8439,8 +8452,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // PrepNucleus "10 questions on lymphoma" (edge-router.js start_mcq): opens the bank, never a model. startMcq is
       // false when smd_prep is off, and MaiK then answers as before.
       if (er.kind === "start_mcq") {
-        if (!(window.SMD_EDGE && SMD_EDGE.startMcq && SMD_EDGE.startMcq(er))) return false;
-        bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>'); try { scroll(); } catch (e) {}
+        if (!(window.SMD_EDGE && SMD_EDGE.startMcq && window.PREP && typeof PREP.open === "function")) return false;
+        // "Create 10 MCQs" with no topic named is about what this chat is about.
+        var _mt = er.topic || er.mode === "mistakes" ? null : _maikTopic;
+        if (_mt && _mt.topic && !(_mt.ts && Date.now() - _mt.ts > 30 * 60 * 1000)) { er.topic = _mt.topic; er.title = er.title + " on " + _mt.topic; }
+        bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>');
+        try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
+        // MaiK sits above PrepNucleus: it opened behind the chat (owner 2026-12-19). Close first, like every other "Open in app".
+        close(); setTimeout(function () { try { SMD_EDGE.startMcq(er); } catch (e) {} }, 180);
         return true;
       }
       return false;
@@ -8657,24 +8676,34 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var F = window.SMD_MAIK_FIGS;
       if (!F || !F.flagOn || !F.flagOn() || !question || !bubble) return;
       if (bubble.querySelector(".maik-rfigs")) return;
-      F.search(question, { topic: topic || "" }).then(function (figs) {
+      var shown = [];   // a picture already in this chat is not repeated under the next answer
+      try { Array.prototype.forEach.call(document.querySelectorAll("#maikBody .maik-rfigs"), function (x) { JSON.parse(x.getAttribute("data-rfigs") || "[]").forEach(function (f) { shown.push(f.s); }); }); } catch (e) {}
+      F.search(question, { topic: topic || "", shown: shown }).then(function (figs) {
         if (!figs || !figs.length || !bubble || !bubble.isConnected || bubble.querySelector(".maik-rfigs")) return;
         var rmOff = false;
         try { rmOff = localStorage.getItem("smd_remote_media") === "0"; } catch (e) {}
         var cleanList = figs.slice(0, 2).map(function (f) {
-          return {
-            id: f.id, s: f.s, t: f.t, c: f.c, a: f.a, ar: f.ar, k: f.k,
+          var item = {
+            id: f.id || f.s, s: f.s, t: f.t, c: f.c, a: f.a, ar: f.ar, k: f.k,
             o: f.o, f: f.f, ri: f.ri, rn: f.rn, tg: f.tg,
-            cr: f.cr, li: f.li, lk: f.lk, rf: 1
+            cr: f.cr, li: f.li, lk: f.lk, u: f.u
           };
+          if (f.lk === "redraw") item.rf = 1;
+          return item;
         });
         var cards = cleanList.map(function (f, idx) {
           var url = (window.KBFigure && window.KBFigure.apiUrl) ? window.KBFigure.apiUrl(f.s) : f.s;
           var imgAttrs = (!rmOff && window.KBFigure && window.KBFigure.imgAttrs)
             ? window.KBFigure.imgAttrs(url)
             : ('src="' + maikEscH(url) + '"');
+          var capOpt = { captionClass: "maik-rfig-body", titleClass: "maik-rfig-t", legendClass: "maik-rfig-fact", creditClass: "maik-rfig-cr" };
+          if (!f.rf && window.SMD_ATTRIB) {   // a library photo keeps its own author and licence behind the (i)
+            var sp = window.SMD_ATTRIB.splitCaption(f.c);
+            capOpt.legend = sp.text;
+            capOpt.attrib = { cr: f.cr || sp.cr, li: f.li || sp.li, u: f.u, o: f.o, ai: sp.ai };
+          }
           var capHtml = (window.KBFigure && window.KBFigure.redrawCaptionHtml)
-            ? window.KBFigure.redrawCaptionHtml(f, { captionClass: "maik-rfig-body", titleClass: "maik-rfig-t", legendClass: "maik-rfig-fact", creditClass: "maik-rfig-cr" })
+            ? window.KBFigure.redrawCaptionHtml(f, capOpt)
             : ('<figcaption class="smd-rfig-cap maik-rfig-body"><b class="smd-rfig-t maik-rfig-t">' + maikEscH(f.t) + '</b>' +
               '<span class="smd-rfig-leg maik-rfig-fact">' + maikEscH(f.c || f.t || "") + '</span>' +
               '<span class="smd-rfig-cr maik-rfig-cr">Credits: StewardMD Original</span></figcaption>');
@@ -8953,7 +8982,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // it (SMD_AI.figures -> /api/ai/figures -> TinyFish). The image is loaded by the phone straight
       // from the source site: nothing hosted, cached or regenerated by us. Hidden when nothing fits,
       // and any image that fails to load removes its own card, so a broken hotlink never shows.
-      try { maikRedrawFigsStrip(think, question || topicLabel, cacheKey, active, topicLabel); } catch (e) {}
+      // The topic only counts when this turn follows one: a new question carries its own words as topicLabel, and the search took that
+      // for a chat about something else and showed nothing (40 of 50 test questions had a picture, 10 reached the doctor, 2026-12-19).
+      try { maikRedrawFigsStrip(think, question || topicLabel, cacheKey, active, _maikFollowUp ? topicLabel : ""); } catch (e) {}
       try { maikFiguresStrip(think, topicLabel || question, question); } catch (e) {}
       var chipsHTML = (_proofOn && _proofFollowups.length)
         ? SMD_MAIK_PROOF.renderFollowupsHTML(_proofFollowups, { topic: _maikKbName || topicLabel || "", active: !!active })
@@ -9793,14 +9824,20 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         '<div class="maik-dose-n">' + maikEscH(drug.generic) + '</div>' +
         (drug.cls ? '<div class="maik-dose-c">' + maikEscH(drug.cls) + '</div>' : '') +
         (dose ? '<div class="maik-dose-d">' + maikEscH(dose) + '</div>' : '') +
+        (drug.more ? '<div class="maik-dose-note">' + maikEscH(drug.more) + '</div>' : '') +
         (drug.guide ? '<div class="maik-dose-note">Guideline use, not on the label: ' + maikEscH(drug.guide) + '</div>' : '') +
         (drug.notes ? '<div class="maik-dose-note">' + maikEscH(drug.notes) + '</div>' : '') +
-        (dose ? '<div class="maik-dose-note">' + (drug.label ? "Dose from the US FDA drug label." : "Usual practice dose, not from a US drug label.") + '</div>' : '') +
+        (dose ? '<div class="maik-dose-note">' + (drug.label ? "Dose from the US FDA drug label." : drug.checked ? "Ward dose, checked against the US FDA label and guidelines." : "Usual practice dose, not from a US drug label.") + '</div>' : '') +
         '<div class="maik-dose-acts">' +
           '<button class="maik-fu maik-dose-go" data-maik-drugidx="' + maikEscH(drug.generic) + '">Open in Drug Index</button>' +
           '<button class="maik-fu" data-maik-anyway="' + maikEscH(question) + '">Let MaiK answer</button>' +
         '</div></div>';
       bubble("ai", html); scroll();
+      // The card is a turn too: "and in kidney failure" after an enoxaparin card was answered about levothyroxine (2026-12-18).
+      try {
+        if (maikV2()) _maikTopic = { topic: drug.generic, question: question, depth: "concise", lastDrug: drug.generic, ts: Date.now() };
+        maikRememberTurn(question, [drug.generic + ": " + dose, drug.notes || ""].join("\n"));
+      } catch (e) {}
       try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
     }
     function maikDrugAskCard(drugs, question) {

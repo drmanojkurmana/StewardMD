@@ -38,6 +38,12 @@ jobs:
       # tests' createRequire find it.
       - name: Install test-only deps
         run: npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/testdeps" jsqr@1.4.0
+      # AnatoMotion's 3D packs are not in git (owner: server only, so nobody can take them); its tests read them
+      # from the bank with the tool credential and check them against the manifest's sha256.
+      - name: AnatoMotion 3D pack
+        env:
+          SMD_TOOL_TOKEN: ${{ secrets.SMD_TOOL_TOKEN }}
+        run: node tools/fetch-anatomotion-pack.mjs
       - name: Run unit tests
         env:
           NODE_PATH: ${{ runner.temp }}/testdeps/node_modules

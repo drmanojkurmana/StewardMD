@@ -43,3 +43,25 @@ test("v82 timeout guards: Checklist and Submit never spin infinitely on slow/off
   assert.match(rsSrc, /data-rmd-ready-timeout="1"/);
   assert.match(rsSrc, /Submission check timed out/);
 });
+
+test("v85 a11y fix: SR Search tab aria-label disambiguated from global app header Search", () => {
+  const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  new vm.Script(rsSrc, { filename: "research.js" });
+  assert.match(rsSrc, /Search databases \(PubMed, OpenAlex\)/);
+});
+
+test("v86 UX fixes: observational Plan hides CTRI/trial registry copy, and RCT Submit flags missing/REF/invalid CTRI", () => {
+  const startSrc = fs.readFileSync(path.join(ROOT, "research-screen-start.js"), "utf8");
+  new vm.Script(startSrc, { filename: "research-screen-start.js" });
+  assert.match(startSrc, /isTrialProject\(proj\)\s*\?\s*'Sample size, ethics committee application, consent form, and trial registry\.'\s*:\s*'Sample size, ethics committee application, and consent form\.'/);
+
+  const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  new vm.Script(rsSrc, { filename: "research.js" });
+  assert.match(rsSrc, /function stepTipFor\(screenName, proj\)/);
+  assert.match(rsSrc, /studyKey\(proj\) !== "rct"/);
+  assert.match(rsSrc, /Calculate sample size, draft ethics, and consent/);
+  assert.match(rsSrc, /if \(typeKey === "rct"\)/);
+  assert.match(rsSrc, /Trial registration \(CTRI\) is not recorded yet\./);
+  assert.match(rsSrc, /Record CTRI registration/);
+  assert.match(rsSrc, /REF\\\/\\d\{4\}\\\/\\d\{2\}\\\/\\d\{6\}/);
+});

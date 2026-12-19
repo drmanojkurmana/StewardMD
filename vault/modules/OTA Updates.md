@@ -78,7 +78,7 @@ instant it does, unless you also block those two URLs at the network layer (CDP 
 never by calling an internal function name directly — there isn't one to call.
 
 ## Default ON (2026-12-05)
-Automatic updates are ON by default on every phone (`isAuto()` true unless `smd_ota_auto` = "0"; a one-time `smd_ota_auto_mig1` switches older "0" phones on). Every cold open checks and downloads; the bundle applies on the next open (`next()`). Statements below that say "opt-in" describe the earlier posture. See [[Decisions]].
+Automatic updates are ON by default on every phone (`isAuto()` true unless `smd_ota_auto` = "0"; a one-time `smd_ota_auto_mig1` switches older "0" phones on). Every cold open checks and downloads quietly; since 2026-12-18 the app then ASKS (see the section at the end); `next()` is no longer used by the automatic path. Statements below that say "opt-in" describe the earlier posture. See [[Decisions]].
 
 ## Phase 2 — the native client (built)
 - `native-ota.js` (`window.SMD_OTA`) — implements the contract `home.js`'s Settings page has
@@ -255,3 +255,35 @@ Card now: once the estimate hits its ceiling it says "Still downloading" with th
 percent, no countdown); the retry is named ("second try", "Downloading again"); a failure in Settings turns the card
 into "Download didn't finish" with Try again (`progressUI().fail(msg, retry)`). CI: `.github/workflows/ota-progress-ui.yml`.
 Root size problem untouched: every OTA is the whole app as one zip; delta is still opt-in.
+
+## Ask before restarting (2026-12-18)
+Owner: "When automatic updates are on they should be automatically downloaded in background once app is open and ask can
+we restart to use new version before restart". His phone sat on "Installing 100%, verifying and unpacking" (bundle 1027).
+- **Why `next()` had to go:** @capgo/capacitor-updater applies a `next()` bundle on ANY move to the background
+  (`appMovedToBackground` -> `installNext()` -> `set` + reload), so the "silent" path restarted the app without asking.
+  `setMultiDelay` "kill" still applies on a background event, so it is not a fix either.
+- **Now:** `maybeAutoApply` -> `install(pending, null, "ready")` downloads only (no `next`, no `set`, no `setMyVersion`)
+  and stores `smd_ota_ready` = `{id, version, at, tries}`, then `askRestart()` shows `#smdOtaAsk` (Apple-style alert,
+  "Later" / "Restart now"), gated by `SMD_PROMPT` like the banner. Restart now -> `applyNow()` -> `set({id})`.
+  Later -> `smd_ota_later_at`, not asked again for 24 h; the update is applied at the next app start by
+  `applyReadyAtLaunch()` (after `reconcileVersion`, from `callAppReady`), at most 2 tries, so a bad bundle cannot loop.
+- A Settings tap for the same version uses the stored bundle (no second download); Settings shows "Restart to update"
+  while one waits (`SMD_OTA.ready()`, `SMD_OTA.restartNow()`). A stored bundle that has gone from `list()` is dropped
+  and downloaded again.
+- Tests: `test/native-ota-progress.test.mjs` (ready mode, fast path, launch apply, two-try limit), browser check
+  `test/run-ota-progress-ui.mjs` (question on phone + iPad, light + dark; Later; Restart now).
+
+
+### Three looks, each where it fits (2026-12-18)
+Owner on the first look (blue download tile, Apple alert): "This looks vibe coded". Three looks were made (real app icon
+`apple-touch-icon.png`, system font, glass surface, light and dark). Shown all three he said "Use as per situation", so
+`askSituation()` in `native-ota.js` picks one each time:
+- **wait, show nothing** while he types in a field, dictates (`.smdv-sheet[data-state=recording|listening|transcribing]`), a
+  scribe session listens (`SMD_AMBIENT.live()`, added in `voice-ambient.js`) or a video/audio plays;
+- **card** (centred) when he asks himself (`askRestart(true)`) or on Home after he has said Later once (`smd_ota_later_n`);
+- **sheet** (bottom) for the first ask on Home with nothing open (`#homeV2.on`, no `.v3-screen.on`, centre of screen is Home);
+- **banner** (top, no dim, `pointer-events:none` outside the box) inside any other screen; slides away by itself after 10 s
+  (not a Later) and comes once per app session, then the question waits for Home.
+All still take their turn through `SMD_PROMPT`. `localStorage smd_ota_ask_style` forces one look (tests and pictures only).
+`readyClear()` also clears the Later time and count. Pictures: `test/run-ota-progress-ui.mjs` writes
+`otp-sit-<home-first|home-after-later|in-screen>-<size>-<mode>.jpg`.

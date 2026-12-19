@@ -7,10 +7,13 @@ const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const LIST = Function("return [" + read("drugs.js").match(/\{ cat:"[^\n]*generic:"[^\n]*\}/g).join(",\n") + "]")();
 const get = (n) => LIST.find((d) => d.generic.startsWith(n));
 
-test("every drug has a dose; off-label uses sit on their own line", () => {
-  for (const d of LIST) { assert.ok(d.dose, d.generic); if (d.guide) assert.equal(d.label, 1, d.generic + ": a guideline line needs a label dose above it"); }
-  assert.match(get("Adrenaline").guide, /Cardiac arrest: 1 mg IV/); assert.doesNotMatch(get("Adrenaline").dose, /arrest/i);
-  assert.match(get("Phenytoin").dose, /10–15 mg\/kg/);
+test("every drug has a dose, with one source, and the checked answers of 2026-12-19 hold", () => {
+  for (const d of LIST) { assert.ok(d.dose, d.generic); assert.ok(!(d.label && d.checked), d.generic); if (d.more || d.guide) assert.ok(d.label || d.checked, d.generic); }
+  assert.equal(LIST.filter((d) => d.checked).length, 59);
+  const has = { Metoclopramide: /Max 30 mg\/day/, Morphine: /^2\.5–5 mg slow IV/, "Noradrenaline": /0\.05–0\.5 mcg\/kg\/min/, Tirzepatide: /7\.5, 10, 12\.5, max 15/, "Calcium gluconate": /30 mL of 10%/,
+    Zolbetuximab: /400 mg\/m² q2w/, Methotrexate: /once WEEKLY/, Heparin: /^80 units\/kg/, Adrenaline: /^Cardiac arrest: 1 mg/, Cefiderocol: /CrCl 15–29: 1 g/ };
+  for (const n in has) assert.match(get(n).dose, has[n], n);
+  assert.doesNotMatch(get("Metoclopramide").dose, /four times/); assert.doesNotMatch(get("Morphine").dose, /mg\/kg/); assert.match(get("Haloperidol").more, /Avoid IV/);
 });
 test("a drug whose only label is another product keeps its usual dose and is not called a label dose", () => {
   for (const n of ["Aspirin", "Salbutamol", "Ipratropium", "Insulin (Regular)", "Spironolactone", "Diclofenac", "Tramadol", "Chlorpheniramine"]) assert.ok(!get(n).label, n);
@@ -22,7 +25,7 @@ test("the calculator prints the list's own line, with its source, for adults onl
   const x = RULES.find((d) => d.n === "Levetiracetam");
   const line = new Function("G", "esc", "findDrug", src.slice(a, b) + "return wardLine")({ MEDDRUGS: { _list: LIST } }, String, (n) => RULES.find((d) => d.n === n));
   const h = line(x, { derived: { ageY: 40 } });
-  assert.ok(h.includes(get("Levetiracetam").dose)); assert.match(h, /From the US FDA drug label/); assert.match(h, /Guideline use, not on the label:<\/b> Status epilepticus: 60 mg\/kg/);
+  assert.ok(h.includes(get("Levetiracetam").dose)); assert.match(h, /Ward dose, checked against the US FDA label and guidelines/); assert.match(h, /Guideline use, not on the label:<\/b> Status epilepticus, second line: 60 mg\/kg/);
   assert.equal(line(x, { derived: { ageY: 6 } }), "");
   assert.ok(x.lb, "the monograph's label source is shipped");
 });

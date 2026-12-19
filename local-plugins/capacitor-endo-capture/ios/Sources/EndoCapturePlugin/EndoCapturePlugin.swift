@@ -73,7 +73,7 @@ public class EndoCapturePlugin: CAPPlugin, CAPBridgedPlugin, AVCaptureVideoDataO
         maxWidth = CGFloat(max(320, min(1920, call.getInt("maxWidth") ?? 960)))
         minGap = 1.0 / Double(max(1, min(15, call.getInt("fps") ?? 6)))
         let devices = externalDevices()
-        guard let dev = devices.first(where: { wanted == nil || $0.uniqueID == wanted }) ?? (wanted == nil ? nil : devices.first) else {
+        guard let dev = devices.first(where: { wanted == nil ? devices.count == 1 : $0.uniqueID == wanted }) else {
             call.reject("No external video device is connected.", "no-device"); return
         }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -104,7 +104,7 @@ public class EndoCapturePlugin: CAPPlugin, CAPBridgedPlugin, AVCaptureVideoDataO
             s.commitConfiguration()
             self.session = s
             self.lastSent = 0
-            self.watch(s)
+            self.watch(s, device: dev)
             s.startRunning()
             let dims = CMVideoFormatDescriptionGetDimensions(dev.activeFormat.formatDescription)
             call.resolve(["ok": s.isRunning, "width": Int(dims.width), "height": Int(dims.height)])
@@ -112,12 +112,12 @@ public class EndoCapturePlugin: CAPPlugin, CAPBridgedPlugin, AVCaptureVideoDataO
         }
     }
 
-    private func watch(_ s: AVCaptureSession) {
+    private func watch(_ s: AVCaptureSession, device: AVCaptureDevice) {
         let nc = NotificationCenter.default
         observers.append(nc.addObserver(forName: .AVCaptureSessionRuntimeError, object: s, queue: nil) { [weak self] _ in
             self?.notifyListeners("endoState", data: ["state": "lost", "reason": "runtime-error"])
         })
-        observers.append(nc.addObserver(forName: .AVCaptureDeviceWasDisconnected, object: nil, queue: nil) { [weak self] _ in
+        observers.append(nc.addObserver(forName: .AVCaptureDeviceWasDisconnected, object: device, queue: nil) { [weak self] _ in
             self?.notifyListeners("endoState", data: ["state": "lost", "reason": "disconnected"])
         })
     }

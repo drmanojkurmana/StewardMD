@@ -2,15 +2,15 @@
  * readiness computation, and partial-failure reporting.
  * ES5 IIFE, dual export (window.SMD_DUTYPACK_CORE and module.exports for node:test).
  * Asset URLs match the app's real loaders:
- *   - dose-calc.js: /dose-rules.json.gz?v=dr3 (fallback /dose-rules.json?v=dr3)
+ *   - dose-calc.js: /dose-rules.json.gz?v=dr4 (fallback /dose-rules.json?v=dr4)
  *   - offline-clinical.js: /clinical-index.js?v=idx18, /offline-clinical.json.gz?v=gold241, /clinical-supplement.json.gz?v=sup5
  *   - antibiogram-store.js: /kb/antibiogram/antibiogram.json?v=cf3668260f3d, /kb/antibiogram/antibiogram-detail.json?v=cf3668260f3d
  *   - calculators.js: /calculators.js?<q>, /calculators-how.js?<q>, /calculators-ext.js?v=ext2
  *   - icd.js: /icd/icd10.min.json
  *   - kb-loader.js: /kb/dist/kb.core.js?v=gold364-dsh1, kb.clinical.js?v=gold364-dsh1, kb.expanded.js?v=gold364-dsh1,
  *       /kb/dist/enrich/manifest.json?v=gold411-dsh1-s1 (or kb.enrichment.js?v=gold411-dsh1 + kb.enrichment.2.js?v=gold411-dsh1)
- *   - steward-ai.browser.js: /kb/dist/kb.rag.js?v=gold118-dsh1
- *   - kb-v2-loader.js: /kb/dist/v2/b00..b63.json?v=kbv24-nopdf, /kb/dist/handouts/b00..b63.json?v=kbh1
+ *   - steward-ai.browser.js: /kb/dist/kb.rag.js?v=gold118-dsh1-dose1
+ *   - kb-v2-loader.js: /kb/dist/v2/b00..b63.json?v=kbv25-dose1, /kb/dist/handouts/b00..b63.json?v=kbh1
  *   - kb-protocols.js: /kb/clinical-protocols/index.json?v=bd81955dcc91 (+ <id>.json?v=bd81955dcc91)
  *   - prep-loader.js / prep.js / prep-plan.js / prep-flash.js: /prep/taxonomy.json, /prep/taxonomy/crosslist.json,
  *       /prep/bank/v5/manifest.json, /prep/cards/v1/index.json (+ due module JSONs)
@@ -20,7 +20,7 @@
   "use strict";
 
   var DEFAULTS = {
-    doseRulesVer: "dr3",
+    doseRulesVer: "dr4",
     clinicalVer: "gold241",
     supplementVer: "sup5",
     clinicalIndexVer: "idx18",
@@ -28,8 +28,8 @@
     kbCoreVer: "gold364-dsh1",
     kbEnrichVer: "gold411-dsh1",
     kbEnrichManifestVer: "gold411-dsh1-s1",
-    kbRagVer: "gold118-dsh1",
-    kbV2Ver: "kbv24-nopdf",
+    kbRagVer: "gold118-dsh1-dose1",
+    kbV2Ver: "kbv25-dose1",
     kbV2Buckets: 64,
     handoutsVer: "kbh1",
     protocolsVer: "bd81955dcc91",

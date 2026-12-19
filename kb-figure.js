@@ -297,7 +297,7 @@
     if (title) out += '<b class="' + esc(tCls) + '">' + esc(title) + "</b>";
     if (legend) out += '<span class="' + esc(lCls) + '">' + esc(legend) + "</span>";
     // Owner 2026-12-16: the credit shows only when the (i) line is tapped; the printed text is the fallback without smd-attrib.js.
-    if (credit) out += root.SMD_ATTRIB ? root.SMD_ATTRIB.link({ cr: credit.replace(/^Credits:\s*/i, "") }) : '<span class="' + esc(cCls) + '">' + esc(credit) + "</span>";
+    if (credit) out += root.SMD_ATTRIB ? root.SMD_ATTRIB.link(opts.attrib || { cr: credit.replace(/^Credits:\s*/i, "") }) : '<span class="' + esc(cCls) + '">' + esc(credit) + "</span>";
     if (opts.extraHtml) out += String(opts.extraHtml);
     return out;
   }

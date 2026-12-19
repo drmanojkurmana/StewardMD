@@ -46,6 +46,9 @@
   }
   /** The stored name a subject means, or null. The whole subject must be a disease name: a word left over means a narrower question.
    *  names = {name: card id}, protos = {name: protocol id}. */
+  /* "Hepatitis B treatment" got the hepatitis C drugs: one letter apart is another disease when that letter is the type (2026-12-19). */
+  function kindOf(s) { return s.split(" ").filter(function (w) { return w.length < 3 || /\d/.test(w) || w === "iii"; }).join(" "); }
+  function otherKind(a, b) { return kindOf(a) !== kindOf(b) || (/hypo/.test(a) && /hyper/.test(b)) || (/hyper/.test(a) && /hypo/.test(b)); }
   function match(subject, names, protos) {
     protos = protos || {};
     function has(k) { return !!(names[k] || protos[k]); }
@@ -63,7 +66,7 @@
     var max = subject.length >= 12 ? 2 : 1, best = 99, key = null, tie = false;
     [names, protos].forEach(function (set) {
       for (var k in set) {
-        if (k.charAt(0) !== subject.charAt(0) || Math.abs(k.length - subject.length) > max) continue;
+        if (k.charAt(0) !== subject.charAt(0) || Math.abs(k.length - subject.length) > max || otherKind(k, subject)) continue;
         var d = lev(k, subject, max);
         if (d < best) { best = d; key = k; tie = false; }
         else if (d === best && k !== key && !(names[k] && names[k] === names[key]) && !(protos[k] && protos[k] === protos[key])) tie = true;
@@ -173,6 +176,10 @@
     });
   }
   function none() { return {}; }
+  var URGENT_LEAD = {
+    hypoglycaemia: "**Check the blood sugar now.** If it is below 70 mg/dL, or cannot be checked at once, treat as low blood sugar (hypoglycaemia).",
+    "inpatient-hyperglycaemia": "**First rule out diabetic ketoacidosis (DKA) and the hyperosmolar state (HHS):** check ketones, blood gas, sodium, potassium, kidney function and how alert the patient is. If either is present, ask for \"DKA\" or \"HHS\": the treatment is different from what is below."
+  };
   /** The stored disease name inside a question ("dose in dengue shock" -> "dengue shock"), "" when it names none, null before the lists are loaded. */
   /* "He also has chronic kidney disease": a second illness in the patient being discussed, not a new subject. It took over the chat, so
    * "when do I refer" after pneumonia was answered about the kidney (100-chat test, 2026-12-17). */
@@ -185,15 +192,22 @@
   function named(q) {
     if (!_names && !_protos) { names().catch(none); protos().catch(none); return null; }
     var w = norm(q).split(" "), n, i, k;
-    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if ((_protos && _protos[k]) || (_names && _names[k])) return k; }
+    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if (w[i - 1] !== "non" && ((_protos && _protos[k]) || (_names && _names[k]))) return k; }   // "non ST elevation MI" is not a STEMI
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
     return m || "";
   }
+  /** The protocol id of the illness a message names. Illness names only: the protocols' own search words also hold drugs and tests. */
+  function protocolOf(q) { var d = named(q); return (d && _protos && _protos[d]) || ""; }
   /** Every stored name of the same disease ("cap" -> "pneumonia", "community acquired pneumonia", ...). */
   function aliases(name) {
     var out = [name], n = _names && _names[name], p = _protos && _protos[name], k;
     for (k in _protos || {}) if (p && _protos[k] === p) { out.push(k); if (!n && _names && _names[k]) n = _names[k]; }
     for (k in _names || {}) if (n && _names[k] === n && out.indexOf(k) < 0) out.push(k);
+    return out;
+  }
+  /** Knowledge-page ids of a disease, its own name first ("cap" -> ["pneumonia"]). */
+  function kbIds(name) {
+    var out = []; aliases(name).forEach(function (k) { var id = _names && _names[k]; if (id && out.indexOf(id) < 0) out.push(id); });
     return out;
   }
   /** The disease a conversation is about: the last one the doctor named, looking past every follow-up. "" when there is none. */
@@ -213,8 +227,12 @@
   }
   /** {text, id, name} or null. history = [{q}] oldest first; a question with no subject of its own is about the last disease named.
    *  continues(q, earlier) says whether an unmatched earlier question ("duration?") was itself a follow-up, so it is looked past. */
-  function answer(question, history, continues) {
+  function answer(question, history, continues, urgent) {
     var ask = parse(question);
+    if (urgent) return getJSON("/kb/clinical-protocols/" + urgent + ".json").then(function (d) {
+      var t = composeProtocol(d, { sections: [], detail: false }); if (!t) return null;
+      return { text: (URGENT_LEAD[urgent] ? URGENT_LEAD[urgent] + "\n\n" : "") + t.text, refs: t.refs, id: urgent, name: d.title, protocol: true };
+    }).catch(function () { return null; });
     return Promise.all([names().catch(none), protos().catch(none)]).then(function (all) {
       var N = all[0], P = all[1], key = match(ask.subject, N, P), h = history || [];
       var also = h.length && adds(question) && kidneyOn() ? ALSO.filter(function (a) { return a.q.test(question); }) : [];
@@ -252,7 +270,7 @@
       });
     }).catch(function () { return null; });   // no card data on this phone: the model answers
   }
-  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, how: how, aliases: aliases, topic: topic };
+  var API = { answer: answer, parse: parse, match: match, compose: compose, composeProtocol: composeProtocol, refs: refs, norm: norm, disease: disease, protocolOf: protocolOf, how: how, aliases: aliases, kbIds: kbIds, topic: topic };
   root.SMD_MAIK_CARDS = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

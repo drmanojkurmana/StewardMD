@@ -126,14 +126,23 @@
     opts = opts || {};
     var before = opts.before == null ? 3000 : opts.before, after = opts.after == null ? 1000 : opts.after;
     if (!ev || ev.timing !== "measured" || ev.onset == null) return { status: "choose", best: null, alternatives: [], reason: "speech time not measured" };
-    if (ring.caseId && ev.caseId && ev.caseId !== ring.caseId) return { status: "none", best: null, alternatives: [], reason: "event belongs to another case" };
-    var frames = ring.window(ev.onset - before, ev.onset + after, ev.epoch);
+    if (ring.caseId && ev.caseId !== ring.caseId) return { status: "none", best: null, alternatives: [], reason: "event belongs to another case" };
+    if (typeof ev.onset !== "number" || !isFinite(ev.onset) || ev.epoch == null)
+      return { status:"choose", best:null, alternatives:[], reason:"invalid speech time" };
+    var frames = ring.window(ev.onset - before, ev.onset + after, ev.epoch).filter(function (f) {
+      return !ring.caseId || f.caseId === ring.caseId;
+    });
     if (!frames.length) return { status: "choose", best: null, alternatives: [], reason: "no frames near the time you spoke" };
     var sc = scenes(frames, opts.sceneThreshold);
     // the scene that held at onset (or the last one that started before onset)
     var hold = null;
     sc.forEach(function (s) { if (s.from <= ev.onset) hold = s; });
     if (!hold) hold = sc[0];
+    var at=hold.frames.filter(function (f) { return f.t<=ev.onset; }).pop();
+    var stable=at && at.metrics && qualityScore(at.metrics)>0 && hold.frames.some(function (f) {
+      return f.t<at.t && at.t-f.t<=400 && qualityScore(f.metrics)>0 &&
+        hamming64(f.metrics.dhash,at.metrics.dhash)<=10;
+    });
     var ranked = frames.map(function (f) {
       var q = qualityScore(f.metrics);
       var dt = f.t - ev.onset;
@@ -151,8 +160,15 @@
       if ((!h1 || !h2 || hamming64(h1, h2) > 4) && !dup) alts.push(ranked[i]);
     }
     if (alts.length < 2) for (var j = 1; j < ranked.length && alts.length < 2; j++) if (alts.indexOf(ranked[j]) < 0) alts.push(ranked[j]);
-    var status = best.q >= MIN_QUALITY && best.scene === "held" ? "auto" : "choose";
-    var reason = status === "auto" ? "" : (best.q < MIN_QUALITY ? "the clearest frame is below the quality limit" : "the view changed while you were speaking");
+    var m=best.frame.metrics, reason="";
+    if (best.q<MIN_QUALITY || !isFinite(best.q) || m.blurred || m.overexposed || m.underexposed || m.banding>0.35)
+      reason="check image quality";
+    else if (best.scene!=="held") reason="the view changed while you were speaking";
+    else if (hold.from>ev.onset || ev.onset-hold.to>500 || Math.abs(best.dt)>750)
+      reason="no close view at speech onset";
+    else if (!stable || ev.onset-at.t>350 || hamming64(m.dhash,at.metrics.dhash)>10)
+      reason="check the view at speech onset";
+    var status=reason ? "choose" : "auto";
     return { status: status, best: best, alternatives: alts, reason: reason, scenes: sc.length };
   }
 

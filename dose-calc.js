@@ -248,7 +248,7 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = ENGINE; return; }
 
   /* ================================ DATA ================================ */
-  var VER = "dr3", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
+  var VER = "dr4", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
   function gunzipText(gz) {
     // A server that sends the .gz with Content-Encoding: gzip has already inflated it.
     if (!(gz[0] === 0x1f && gz[1] === 0x8b)) return Promise.resolve(new TextDecoder().decode(gz));
@@ -540,7 +540,8 @@
   function wardLine(x, res) {
     var w = wardEntry(x), age = res.derived && res.derived.ageY; if (!w || (age != null && age < 18)) return "";
     return '<div class="dc-row"><div class="dc-ctx">Usual adult dose</div><div class="dc-fixed">' + esc(w.dose) + '</div><div class="dc-src">' +
-      (w.label ? "From the US FDA drug label." : "Usual practice dose, not from a US drug label.") + "</div>" +
+      (w.label ? "From the US FDA drug label." : w.checked ? "Ward dose, checked against the US FDA label and guidelines." : "Usual practice dose, not from a US drug label.") + "</div>" +
+      (w.more ? '<div class="dc-src">' + esc(w.more) + "</div>" : "") +
       (w.guide ? '<div class="dc-src"><b>Guideline use, not on the label:</b> ' + esc(w.guide) + "</div>" : "") + "</div>";
   }
   function footText(x) { return "Calculated from the StewardMD monograph" + (x.lb ? ", which cites the US FDA drug label" : "") + ". Decision support: verify before prescribing."; }

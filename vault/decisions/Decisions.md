@@ -13349,7 +13349,43 @@ points and enoxaparin bands), WHO MEC 6th edition 2025. One system per view: ACO
 NICE and ACOG CTG views kept apart; sFlt-1/PlGF read only for the assay its cut-offs belong to. Content stays
 `ai_drafted` until a named obstetrician signs off. Kill switch `smd_tokos_clinic_y`; recovery branch `recovery/pre-tokos-y`.
 
-## 2026-12-18 Drug doses follow the US FDA label, with guideline use on its own line
+## 2026-12-19 Drug list: the ward dose comes first, label detail under it
 
-Owner: the dose calculator goes by the drug label, says so in small print, and the drug list and calculator show the same dose.
+The 81 doses came back checked (C1 to C81). A full label dose as the headline was rejected: labels are narrow, some are old
+(fixed-dose heparin) and some are unsafe as a first dose (morphine 0.1 to 0.2 mg/kg). Cancer drugs mostly keep the label dose.
+The drug list and calculator show the same lines, with the source in small print.
 Uses that are not on the label (adrenaline in arrest, levetiracetam in status) stay, marked "Guideline use, not on the label".
+
+## 2026-12-18 AnatoMotion: real 3D muscle motion, upper limb first, data bundled in the app
+
+Owner approved the real 3D biceps preview ("This is what I need. Excellent") and asked for it in the app as both a
+RadioAnatome card and its own Home module, upper limb first (arm, shoulder, forearm and hand). Built on three.js with
+BodyParts3D (CC BY 4.0) and one Z-Anatomy mesh (CC BY-SA 4.0), credits only behind the info button. The geometry pack is
+bundled in the app (about 6 MB) because stewardmd.in sends no CORS headers for static files. Supinator roots follow the
+owner: C6 mainly, with C5 and sometimes C7. Facts stay a draft until he checks a sample. Kill switch `smd_anatomotion`.
+Update (same day, owner answer 2B): the pack moved OUT of the bundle and out of git. It is served only to signed-in app
+users through the existing gated bank route (R2 `prep-bank/app/anatomotion/`), like PrepNucleus lessons and CliniX media,
+so it cannot be downloaded from the site or the public repo. Copies in the PR's earlier commits stay on GitHub.
+
+## 2026-12-19 AnatoMotion stage 2: lower limb as its own pack, same engine
+Owner (5ABC): complete the whole body, same quality, save tokens. The lower limb ships as a second server-only pack with
+its own manifest rather than one whole-body pack, so the arm still opens fast and each limb downloads only when first
+opened. One engine rebuilds its scene on a limb switch. The pipeline was split into a shared core plus one file per limb.
+Back and trunk, then head and neck, follow the same pattern.
+
+## 2026-12-19 AnatoMotion: owner checked a sample of 10 muscles
+Nine were right. Supinator now uses his text: deep branch of radial nerve (C7, C8); lateral epicondyle, radial
+collateral and annular ligaments, and supinator crest of ulna to the proximal third of the radius. This replaces the
+2026-12-18 "C6 mainly" line (that came from myotome charts; the app keeps to Moore and Gray's tables). He also asked for
+latissimus dorsi's slip from the inferior angle of the scapula (FDP already listed the interosseous membrane).
+## 2026-12-19 AnatoMotion stage 3: back and trunk as a third pack
+Same pattern as the leg: its own server-only pack and manifest, one engine. Right-side muscles over a full skeleton
+(both hip bones and rib cages), the diaphragm whole. Each vertebra and rib is its own segment so bending, turning and
+breathing move the real bones. Flat muscles get a hand-picked line of pull (ATTACH) where an attachment centroid would
+measure the wrong length. Head and neck is next (stage 4).
+
+## 2026-12-19 AnatoMotion stage 4: head and neck, with hidden markers for facial muscles
+The fourth pack completes the whole body (167 muscles). Facial muscles insert into skin, which the model does not draw,
+so each one pulls a hidden marker segment (the mouth corner, lips, chin, eyebrow, root of the nose) that slides the way
+the muscle acts; the muscle mesh stretches and shortens with it. Sphincters (orbicularis oculi and oris) and nasalis
+are shown working in place.
