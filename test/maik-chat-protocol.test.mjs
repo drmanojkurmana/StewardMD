@@ -728,3 +728,11 @@ test("a non-selective beta-blocker in a patient with asthma is stopped first", a
   assert.equal(await safe("no asthma, migraine 6 per month. propranolol dose"), null);
   assert.match((await safe("atenolol ok?", [{ q: "50m asthma and high bp", a: "" }])).text, /Atenolol in asthma:\*\* avoid unless there is no alternative/); assert.equal(await safe("no asthma, high bp. atenolol dose"), null);
 });
+
+test("a named NSAID on a page that forbids it gets that line; a page that treats with one does not", () => {
+  const doc = (id) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8"));
+  assert.match(L.decisive(doc("hip-fracture"), "hip fracture can i give diclofenac for pain")[0], /^Do not use NSAIDs/);
+  assert.match(L.decisive(doc("dengue"), "dengue day 4, can i give brufen for fever")[0], /NSAIDs/);
+  assert.deepEqual(L.decisive(doc("hip-fracture"), "hip fracture can i give paracetamol"), []);
+  for (const id of ["renal-colic-and-kidney-stones", "acute-gout", "osteoarthritis", "acute-pericarditis"]) assert.deepEqual(L.decisive(doc(id), "can i give diclofenac"), [], id);
+});
