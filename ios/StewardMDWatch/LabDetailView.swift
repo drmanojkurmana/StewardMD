@@ -136,7 +136,7 @@ private struct InstructionEntryView: View {
     private var suggestions: [String] {
         let a = alert.analyte.lowercased()
         if a.contains("potassium") || a == "k" || a.contains("k+") {
-            return ["Inj Calcium gluconate 10 mL IV STAT",
+            return ["Inj Calcium gluconate 10% 30 mL IV over 10 min if ECG changes",
                     "Insulin 10 U + 25% Dextrose 50 mL IV",
                     "Salbutamol nebulisation"]
         }

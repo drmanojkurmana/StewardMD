@@ -248,7 +248,7 @@
   if (typeof module !== "undefined" && module.exports) { module.exports = ENGINE; return; }
 
   /* ================================ DATA ================================ */
-  var VER = "dr2", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
+  var VER = "dr3", URL = "/dose-rules.json.gz?v=" + VER, _data = null, _loading = null;
   function gunzipText(gz) {
     // A server that sends the .gz with Content-Encoding: gzip has already inflated it.
     if (!(gz[0] === 0x1f && gz[1] === 0x8b)) return Promise.resolve(new TextDecoder().decode(gz));

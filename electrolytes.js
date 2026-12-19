@@ -79,7 +79,7 @@
       sev=k>6.5?"Critical hyperkalaemia":k>6.0?"Severe hyperkalaemia":k>5.5?"Moderate hyperkalaemia":"Mild hyperkalaemia";
       level=k>6.0?"crit":k>5.5?"red":"amber";
       lines.push(["ECG","Obtain immediately: peaked T, wide QRS, sine wave = emergency."]);
-      lines.push(["Membrane stabilisation","If K >6.0 or ECG changes: IV calcium gluconate 10% 10 mL over 2–3 min (repeat if needed)."]);
+      lines.push(["Membrane stabilisation","If K >6.0 or ECG changes: IV calcium gluconate 10% 30 mL over 10 min (repeat if ECG changes persist)."]);
       lines.push(["Shift intracellular","Insulin 10 U IV + 25 g dextrose; salbutamol 10–20 mg neb; NaHCO₃ if acidotic."]);
       lines.push(["Remove K","Loop diuretic if making urine; K-binder (patiromer/SZC); dialysis if refractory/anuric."]);
       lines.push(["Recheck","K + glucose q1 h after insulin."]);
