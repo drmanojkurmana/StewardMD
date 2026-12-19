@@ -184,8 +184,10 @@
   function settle(b) {
     if (!b) return;
     b.classList.remove("th-flipout", "th-flipin", "th-fade");
-    b.style.transform = ""; b.style.filter = ""; b.style.transition = "";
+    // straight to flat: with the banner's own transition switched off, so it does not ease back through the tilt
+    b.style.transition = "none"; b.style.transform = ""; b.style.filter = "";
     void b.offsetWidth;
+    b.style.transition = "";
   }
   function setBusy(on) { busy = on; busyAt = on ? Date.now() : 0; }
   function abandonTurn() {   // left the app, or Home redrew the banner: drop the turn and lie flat on the face shown
