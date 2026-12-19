@@ -300,10 +300,17 @@
    * own specific words in the title. Nothing fits = no strip. */
   var COMMON = /^(?:what|when|which|does|with|from|that|this|have|about|explain|detail|details|show|give|should|acute|chronic|severe|mild|moderate|adult|adults|child|children|childhood|paediatric|pediatric|patient|patients|disease|diseases|disorder|disorders|syndrome|infection|infections|treat|treatment|management|manage|diagnosis|diagnostic|clinical|features|feature|signs|symptoms|causes|etiology|aetiology|criteria|approach|algorithm|classification|initial|first|line|drug|drugs|dose|doses|therapy|risk|factors|changes|levels|level|findings|pathway|pathways|types|type|stages|staging|grading|complications|monitoring|evaluation|assessment|steps|between|difference|normal|used|using|unspecified)$/;
   // Bare words the disease list stores as names ("distal" = a wrist condition): alone they name no disease.
-  var LOOSE = /^(?:distal|congenital|diffuse|temporal|cardiogenic|mediastinum|thyroid|endoscopy|malignancy|falls|flutter)$/;
+  var LOOSE = /^(?:distal|congenital|diffuse|temporal|cardiogenic|mediastinum|thyroid|endoscopy|malignancy|falls|flutter|type \d)$/;
   var CHILD = /\b(?:child(?:ren|hood)?|p(?:a)?ediatric|infants?|neonat\w*|newborns?|toddlers?|adolescents?)\b/i;
   function plain(s) { return String(s || "").toLowerCase().replace(/['\u2019]s?\b/g, "").replace(/aem/g, "em").replace(/oed/g, "ed").replace(/pr(?:a)?evia\b/g, "previa").replace(/[^a-z0-9]+/g, " ").replace(/\bpre eclamp/g, "preeclamp").trim(); }
   function words(s) { return plain(s).split(" ").filter(function (w) { return w.length > 1 && !/^(?:of|in|the|and|or|to|for|with|by|an|is|as|on|at)$/.test(w); }); }
+  /* The letter or number that makes it another disease: hepatitis B is not C, type 1 diabetes is not type 2. */
+  function kinds(s) {
+    var out = [], re = /\b(hepatitis|influenza|vitamin|type|group|factor|hemophilia) (a|b|c|d|e|g|k|iii|ii|iv|i|\d{1,2})\b/g, m;
+    s = plain(s).replace(/\bt([12])dm?\b/g, "type $1").replace(/\bh([abce])v\b/g, "hepatitis $1");
+    while ((m = re.exec(s))) out.push(m[1] + " " + ({ i: 1, ii: 2, iii: 3, iv: 4 }[m[2]] || m[2]));
+    return out;
+  }
   /** A test (item, bm, sim) -> is this figure about what was asked? .disease = the question, or the chat's topic, names a known disease. */
   function aboutTest(query, topic, bmMin) {
     var C = g().SMD_MAIK_CARDS, d = "", all = [];
@@ -316,10 +323,16 @@
     var names = base.concat(all.filter(function (n) { return shares(key(n), core); })).map(key);
     if (!names.length && topic && words(topic).length) names = [key(topic)];   // a chat about something the cards do not name: the title still names it
     var child = CHILD.test(query + " " + (topic || "") + " " + d);
-    var specific = words(query).filter(function (w) { return w.length > 2 && !COMMON.test(w) && !/^(?:how|you|are|can|its|did|has|had|who|any|use|via|per|new|fever|normal|levels?)$/.test(w); });
+    var specific = words(query).filter(function (w) { return w.length > 2 && !COMMON.test(w) && !/^(?:how|you|are|can|its|did|has|had|who|any|use|via|per|new|fever|normal|levels?|years?|old|man|men|woman|women|male|female|boy|girl|days?|weeks?|months?|history|case|after)$/.test(w); });
+    var kind = kinds(query + " . " + (topic || "") + " . " + d);
+    var non = /\bnon ([a-z]+)/.exec(plain(query + " " + (topic || "")));
     var asks = asked(query), scans = asks.filter(function (a) { return a[3]; });
     function test(it, bm, sim) {
       var title = String(it.t || it.title || ""), t = " " + plain(title) + " ";
+      if (/boceprevir|telaprevir/i.test(title) && !/boceprevir|telaprevir/i.test(query)) return false;   // withdrawn drugs: never beside today's treatment
+      if (non) { if (t.indexOf(" non " + non[1] + " ") === -1) return false; }   // non-small-cell is not small-cell
+      else t = t.replace(/ non \w+/g, "");
+      if (kind.length) { var tk = kinds(title); if (!kind.some(function (x) { return tk.indexOf(x) !== -1; })) return false; }
       if (!child && CHILD.test(title)) return false;
       var pace = /\b(acute|chronic)\b/i.exec(d || "");   // acute myeloid leukaemia is not the chronic one
       if (pace && new RegExp("\\b" + (/acute/i.test(pace[1]) ? "chronic" : "acute") + "\\b", "i").test(title) && !new RegExp("\\b" + pace[1] + "\\b", "i").test(title)) return false;
@@ -360,6 +373,7 @@
   ];
   function asked(q) { return ASKS.filter(function (a) { return a[0].test(q); }); }
   /* The pictures a vision check already tied to the disease's own knowledge page, and the searched figures, ranked by what was asked. */
+  var NOT_IT = /\b(?:no|not|without|absen\w*|exclud\w*|rul\w* out|mimic\w*|differential|versus|vs|rather than|unlike|negative)\b/i;   // "no evidence of pneumonia"
   function rank(q, about, ids, list) {
     var asks = asked(q), scans = asks.filter(function (a) { return a[3]; }), own = words(about.known);
     if (scans.length) asks = scans;   // "pneumonia x ray findings" wants the x-ray
@@ -369,7 +383,7 @@
       var named = searched || ids.indexOf(e.ka) !== -1 || about(e, 0, 0);
       var hit = asks.filter(function (a) { return a[1].test(t) || (a[2] && a[2].test(k)); }).length;
       if (asks.length && !hit && (scans.length || !searched)) return null;
-      if (!named && !(hit && scans.length && about({ t: e.c }, 0, 0))) return null;   // a checked scan whose caption names the disease
+      if (!named && !(hit && scans.length && !NOT_IT.test(e.c || "") && about({ t: e.c }, 0, 0))) return null;   // a checked scan whose caption names the disease
       if (/\bwithout\b|^no /i.test(t) || (/prevalence|incidence|survival|outcomes?\b/i.test(t) && !/prevalence|incidence|survival|outcome|prognos|epidemiol/i.test(q))) return null;
       var same = tw.filter(function (w, j) { return tw.indexOf(w) === j && (own.indexOf(w) !== -1 || qw.indexOf(w) !== -1); }).length;
       var x = extra.filter(function (w) { return cw.indexOf(w) !== -1; }).length;
@@ -504,6 +518,7 @@
     fuse: fuse,
     viewerItem: viewerItem,
     search: search,
+    _rank: function (q, ids, list) { return rank(q, aboutTest(q, "", BM_MIN), ids, list); },
     reset: reset
   };
 });

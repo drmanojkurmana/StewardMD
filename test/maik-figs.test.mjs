@@ -237,6 +237,12 @@ test("the checked placements of the disease's own page reach the answer (owner 2
       assert.ok(r.length > 0 && r.length <= 2, q);
       assert.ok(r.every((x) => t.test(x.t) && (!k || k.test(x.k))), q + ": " + r.map((x) => x.t + "/" + x.k));
     }
+    const scan = (c) => F._rank("pneumonia x ray", ["CAP"], [{ s: "a.webp", t: "Chest film", k: "X-ray", c }]).length;
+    assert.equal(scan("Right lower lobe pneumonia."), 1);
+    for (const c of ["No evidence of pneumonia.", "Lung collapse mimics pneumonia."]) assert.equal(scan(c), 0, c);
+    assert.ok((await ask("35 year old man with a wrist injury")).every((x) => /wrist/i.test(x.t)), "a new question carries nothing from the last disease, and an age is no match");
+    for (const [q, t] of [["hepatitis B treatment", /hepatitis b/i], ["hepatitis C treatment", /hepatitis c/i], ["type 1 diabetes", /type 1/i], ["type 2 diabetes treatment", /type 2/i], ["non small cell lung cancer", /non.small/i], ["type 2 respiratory failure", /respiratory/i]])
+      assert.ok((await ask(q)).every((x) => t.test(x.t)), q);
     assert.match((await ask("management of absent distal pulse and limb vascular injury after fracture"))[0].t, /limb vascular/i);   // the disease list holds a bare "distal"
     for (const q of ["psoriasis: when to refer", "monitoring in pneumonia", "leptospirosis clinical features and treatment", "normal sodium level"]) assert.deepEqual(await ask(q), [], q);
   } finally { for (const k in was) was[k] ? Object.defineProperty(globalThis, k, was[k]) : delete globalThis[k]; }
