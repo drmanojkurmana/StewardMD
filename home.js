@@ -7072,6 +7072,7 @@ body.v3-dark #maikSheet .maik-cmp-in{background:var(--mk-field);box-shadow:0 6px
 body.dark .maik-kbmore,body.v3-dark .maik-kbmore{background:rgba(14,110,99,.16)}
 .maik-kbgroup{flex-direction:column;align-items:stretch}
 .maik-edge-fix{margin-top:6px;font:500 12.5px/1.35 var(--sans,system-ui);color:var(--mk-mut)}
+.maik-edge-ask{margin-top:8px;font:500 14px/1.4 var(--sans,system-ui);color:inherit}
 .maik-scheme-list{margin-top:8px}
 .maik-scheme-h{margin-top:10px;font:700 12.5px/1.3 var(--sans,system-ui);color:var(--mk-ink,inherit)}
 .maik-scheme{margin:4px 0 0;padding-left:18px}
@@ -8375,7 +8376,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     // Edge result cards. Read-only: each one opens something the doctor taps; nothing is written.
     // Every card carries "Ask MaiK anyway" so the request can always continue on the normal path.
-    function maikEdgeAskChip(question) { return '<button class="maik-fu" data-maik-edgeask="' + maikEscH(String(question || "")) + '">Ask MaiK anyway</button>'; }
+    function maikEdgeAskChip(question) { return '<button class="maik-fu" data-maik-edgeask="' + maikEscH(String(question || "")) + '">Answer here</button>'; }
     /* Score versions a request can confuse (edge-schemas.js, generated from calculators.js): a MaiK
      * or Edge calculator card for MELD offers MELD-Na and MELD 3.0 one tap away, each with the same words
      * re-read for its own inputs. Nothing renders when the map is absent or has no siblings. */
@@ -8411,6 +8412,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         } catch (e) { o = {}; }
         SMD_DOSECALC.open(o);
       };
+      if (id === "__mcq") { var mq = null; try { mq = JSON.parse(q || "null"); } catch (e) {} return mq && window.SMD_EDGE && SMD_EDGE.startMcq ? function () { SMD_EDGE.startMcq(mq); } : null; }
       if (ACT[id]) return ACT[id];
       var N = window.SMD_NEO_HUB, m = /^neo:(.+)$/.exec(id);
       if (m && N && N.open && N.on && N.on() && N.tools && N.tools().some(function (t) { return t.id === m[1]; })) return function () { N.open(m[1]); };
@@ -8421,7 +8423,32 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * An explicit open verb and ONE exact rules match (Layer 0, not a model pick): the card's own open
      * button is pressed, so the opening path is the chip's, and the bubble keeps a short "Opened X" line
      * with that button as the way back. Several matches or no open verb: the card stays as it was. */
+    /* Ask before opening (owner, 2026-12-20: "before opening anything it should ask shall i continue? or answer here").
+     * Every Edge card waits for a tap: "Open ..." or "Answer here". Near ties from the meaning picker (edge-router.js pick)
+     * are offered as "Or did you mean". smd_edge_ask "0" brings back opening on an exact "open X". */
+    function maikEdgeAskFirst() { try { return localStorage.getItem("smd_edge_ask") !== "0"; } catch (e) { return true; } }
+    function maikEdgeAltsHTML(er, question) {
+      var q = maikEscH(String(question || "")), b = (er && er.alts || []).map(function (a) {
+        if (a.kind === "calculator" && window.MEDCALC && MEDCALC.get && MEDCALC.get(a.id)) return '<button class="maik-fu" data-maik-calc="' + maikEscH(a.id) + '" data-maik-calcq="' + q + '">' + maikEscH(a.title) + '</button>';
+        if (a.kind === "tool" && maikToolOpener(a.id)) return '<button class="maik-fu" data-maik-tool="' + maikEscH(a.id) + '" data-maik-toolq="' + q + '">' + maikEscH(a.title) + '</button>';
+        if (a.kind === "kb" && window.SMD_REASON && SMD_REASON.hasDiseaseRef && SMD_REASON.hasDiseaseRef(a.id)) return '<button class="maik-fu" data-kb-more="' + maikEscH(a.id) + '">' + maikEscH(a.title) + '</button>';
+        return "";
+      }).filter(Boolean);
+      return b.length ? '<div class="maik-tools maik-edge-alt"><span class="maik-tools-lbl">Or did you mean</span>' + b.join("") + '</div>' : "";
+    }
+    function maikEdgeAsk(holder, er, question) {
+      try {
+        if (!holder || !maikEdgeAskFirst()) return false;
+        var w = holder.querySelector(".maik-welcome");
+        // A calculator's card keeps its values and result; the question goes under them.
+        if (w && er.kind === "calculator") w.insertAdjacentHTML("beforeend", '<div class="maik-edge-ask">Shall I open it? Or I can answer here.</div>');
+        else if (w) w.innerHTML = 'Shall I open <b>' + maikEscH(er.title) + '</b>? Or I can answer here.';
+        var alt = maikEdgeAltsHTML(er, question); if (alt) holder.insertAdjacentHTML("beforeend", alt);
+        return true;
+      } catch (e) { return false; }
+    }
     function maikEdgeAutoOpen(holder, er, question, sel) {
+      if (maikEdgeAsk(holder, er, question)) return;
       try {
         // er.go (owner, 2026-12-19: "it should take me to the calculator"): a tool asked for by what it does, or a calculator
         // with every value read. The calculator's card keeps its result in the chat.
@@ -8509,6 +8536,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); scroll(); } catch (e) {}
           return true;
         }
+        if (maikEdgeAskFirst()) {
+          bubble("ai", '<div class="maik-welcome maik-edge">Shall I start <b>' + maikEscH(er.title) + '</b> in PrepNucleus? Or I can answer here.</div><div class="maik-tools"><span class="maik-tools-lbl">Open in app</span><button class="maik-fu maik-tool" data-maik-tool="__mcq" data-maik-toolq="' + maikEscH(JSON.stringify({ kind: "start_mcq", topic: er.topic || null, n: er.n || null, mode: er.mode || "study" })) + '">Start in PrepNucleus</button>' + maikEdgeAskChip(question) + '</div>');
+          try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); scroll(); } catch (e) {}
+          return true;
+        }
         bubble("ai", '<div class="maik-welcome maik-edge">Opening PrepNucleus: <b>' + maikEscH(er.title) + '</b>.</div>');
         try { _maikBodyHTML = body.innerHTML; maikSaveThread(_maikBodyHTML); } catch (e) {}
         // MaiK sits above PrepNucleus: it opened behind the chat (owner 2026-12-19). Close first, like every other "Open in app".
@@ -8572,14 +8604,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           '<div class="maik-tools"><span class="maik-tools-lbl">Open in app</span>' +
           '<button class="maik-fu maik-tool" data-maik-calc="' + maikEscH(c.id) + '" data-maik-calcq="' + maikEscH(String(question || "")) + '">' + maikEscH("Open " + c.title + " with these values") + '</button>' +
           '<button class="maik-fu" data-maik-calc="' + maikEscH(c.id) + '">Open empty</button>' +
-          '<button class="maik-fu" data-maik-calcask="' + maikEscH(String(question || "")) + '">Ask MaiK anyway</button></div>' +
+          '<button class="maik-fu" data-maik-calcask="' + maikEscH(String(question || "")) + '">Answer here</button></div>' +
           maikEdgeSiblingsHTML(c.id, question);
       }
       var need = inputs.length ? '<div class="maik-calc-in">Needs: ' + maikEscH(inputs.slice(0, 6).join(" · ")) + (inputs.length > 6 ? " · …" : "") + '</div>' : "";
       return '<div class="maik-welcome maik-calc"><b>' + maikEscH(c.title) + '</b> is in your calculators.' + (c.desc ? " " + maikEscH(c.desc) : "") + need + '</div>' +
         '<div class="maik-tools"><span class="maik-tools-lbl">Open in app</span>' +
         '<button class="maik-fu maik-tool" data-maik-calc="' + maikEscH(c.id) + '">' + maikEscH("Open " + c.title) + '</button>' +
-        '<button class="maik-fu" data-maik-calcask="' + maikEscH(String(question || "")) + '">Ask MaiK anyway</button></div>' +
+        '<button class="maik-fu" data-maik-calcask="' + maikEscH(String(question || "")) + '">Answer here</button></div>' +
         maikEdgeSiblingsHTML(c.id, question);
     }
     // Phase 4 — tool-calling: detect when a question is best answered by a structured in-app tool and

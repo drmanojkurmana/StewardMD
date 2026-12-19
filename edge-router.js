@@ -533,6 +533,59 @@
     stats.requests++; stats.rules++;
     return resultFor(cands[0], text, "rules", null);
   }
+  /* Meaning picker (owner 2026-12-20: "use our own embedding gemma", typos must still find the tool). With no
+   * model engine, the on-device EmbeddingGemma (SMD_EMBED_LOCAL, the Knowledge Base search model) compares the
+   * request with each option's title and offers the closest one. It only OFFERS: MaiK's card asks before anything
+   * opens (home.js maikEdgeRender). A question ("how to treat sepsis", "ilaaj kya hai") is never a card, MaiK answers it.
+   * Flag smd_edge_pick ("0" = off). Thresholds from the frozen Edge set (vault/plans/edge-data, 2026-12-20). */
+  var ASKQ = /\?|\b(what|whats|how|why|when|which|who|is|are|does|do|can|should|could|would)\b/i;
+  var NAVQ = /\b(can|could|would|will)\s+(you|u|i)\s+(please\s+)?(open|show|pull|bring|take|launch|get|see|have)\b|\bwhere\s+is\b/i;
+  var TOPICQ = /\b(treat(ment|ed|ing)?|manage(ment)?|symptoms?|signs?|causes?|diagnos\w*|workup|work-up|prognosis|contagious|red flags?|complications?|differential|investigations?|pathophysiology|risk factors?|prevention|dose|dosage|ilaaj|ilaj|kya|kaise|kyun|enti|emiti|lakshanalu|chikitsa|vaidyam|karanalu|upchar)\b/ig;
+  var CUE = /\b(calculator|calculater|calc|score|scale|criteria|index|kb|knowledge|page|notes|monograph|reference|details|info|tool|chart|kholiye|chalao|chahiye|chupinchu|teravandi|teruvu|kholo|khol)\b/i;
+  function questionFor(t, title) {
+    if (NAVQ.test(t)) return false;
+    if (ASKQ.test(t)) return true;
+    var m, low = lower(title); TOPICQ.lastIndex = 0;
+    while ((m = TOPICQ.exec(t))) if (low.indexOf(lower(m[0])) < 0) return true;
+    return false;
+  }
+  function pickOn() { try { return !(G.localStorage && G.localStorage.getItem("smd_edge_pick") === "0"); } catch (e) { return true; } }
+  function embedFn() {
+    if (typeof G.SMD_EDGE_EMBED === "function") return G.SMD_EDGE_EMBED;   // tests and the Mac harness
+    var E = G.SMD_EMBED_LOCAL;
+    return E && E.embedText && E.packReady && E.packReady() && E.embedAvailable && E.embedAvailable() ? function (t) { return E.embedText(t); } : null;
+  }
+  // With no navigation word, every word typed must be a (misspelt) word of the option's own name: "glasgow coma scle"
+  // is the GCS, "mitral stenosis" is a disease for MaiK, not the valve-area calculator.
+  function named(req, title) {
+    var tw = norm(String(title).replace(/\(.*$/, "")).split(" ").filter(function (x) { return x && !STOP[x] && !/^\d/.test(x); }), rw = content(req).filter(function (w) { return !/^\d/.test(w); });
+    function near(w, x) { w = w.replace(/[.-]/g, ""); var d = w.length >= 8 ? 2 : 1; return x === w || (w.length >= 4 && x.length >= 4 && (x.indexOf(w) === 0 || editDist(w, x, d) <= d)); }
+    var got = tw.filter(function (x) { return rw.some(function (w) { return near(w, x); }); }).length;
+    // ...and most of the name is there: "bipolar disorder" is not "DSM-5 Criteria for Bipolar Disorder".
+    return rw.length > 0 && got * 2 > tw.length && rw.every(function (w) { return GENERIC[w] || tw.some(function (x) { return near(w, x); }); });
+  }
+  var _tv = {};
+  function vecOf(emb, t, keep) { return _tv[t] ? Promise.resolve(_tv[t]) : Promise.resolve(emb(t)).then(function (v) { if (keep && v && v.length) _tv[t] = v; return v; }); }   // option titles only: they repeat, questions do not
+  function dot(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+  function pick(text, cands) {
+    var t = String(text || ""), emb = embedFn(), P = G.SMD_CPARAMS;
+    var bare = P && P.stripValues ? P.stripValues(t) : t;
+    if (!pickOn() || !emb || t.length > 160 || !cands.length) { stats.passed++; return Promise.resolve(null); }
+    var cue = OPEN_RE.test(t) || KB_NAV_RE.test(lower(t)) || CUE.test(t);
+    if (!cue && !cands.some(function (c) { return named(bare, c.title); })) { stats.passed++; return Promise.resolve(null); }
+    return Promise.all([vecOf(emb, t)].concat(cands.map(function (c) { return vecOf(emb, c.title, true); }))).then(function (v) {
+      var q = v[0]; if (!q || !q.length) { stats.passed++; return null; }
+      var s = cands.map(function (c, i) { return { c: c, s: v[i + 1] && v[i + 1].length === q.length ? dot(q, v[i + 1]) : -1 }; }).sort(function (a, b) { return b.s - a.s; });
+      var top = s[0], m = top.s - (s[1] ? s[1].s : 0);
+      // A question about a topic is MaiK's to answer; a request with no navigation word needs a close match.
+      if (questionFor(t, top.c.title) || top.s < (cue ? 0.65 : 0.7) || m < 0.02 || (!cue && !named(bare, top.c.title))) { stats.passed++; return null; }
+      stats.chosen++;
+      var r = resultFor(top.c, t, "pick", Math.round(top.s * 1000) / 1000);
+      // Near ties ride along, so the card can offer "or did you mean" instead of guessing.
+      r.alts = s.slice(1, 3).filter(function (x) { return top.s - x.s < 0.06; }).map(function (x) { return resultFor(x.c, t, "pick", Math.round(x.s * 1000) / 1000); });
+      return r;
+    }).then(null, function () { stats.passed++; return null; });
+  }
   function route(text, ctx) {
     try {
       if (G.SMD_LAZY_BOOT && G.SMD_LAZY_BOOT.isLazy && G.SMD_LAZY_BOOT.isLazy("calculators") && !G.SMD_LAZY_BOOT.loaded("calculators") && !(ctx && ctx._lazyDone)) {
@@ -550,7 +603,7 @@
     // Layer 0: the first option is exact (a calculator's or tool's own name, a named drug, an explicit
     // ICD request) -> rules answer, no model.
     if (layer0(cands)) { stats.rules++; return Promise.resolve(resultFor(cands[0], text, "rules", null)); }
-    if (!available() || !runtime) { stats.passed++; return Promise.resolve(null); }
+    if (!available() || !runtime) return pick(text, cands);
     if (ctx && ctx.patient_session_id != null) runtime.setSession(ctx.patient_session_id);
     // The first model-routed request waits for one device reading, so a state set before it (the
     // renderer died and the activity recreated, low memory) is already seen. Later requests read the
@@ -589,7 +642,7 @@
   function autoEngine() { return null; }
 
   var API = {
-    route: route, rules: rules, candidates: candidates, schemeAsk: schemeAsk, toolAsk: toolAsk, mcqParse: mcqParse, mcqAsk: mcqAsk, startMcq: startMcq, spell: spell, openVerb: function (t) { return OPEN_RE.test(String(t || "")); }, layer0: layer0, negated: guarded, ordered: function (t) { return ordered(String(t || "")); }, enabled: flagOn, available: available, setEngine: setEngine,
+    route: route, rules: rules, pick: pick, isQuestion: questionFor, candidates: candidates, schemeAsk: schemeAsk, toolAsk: toolAsk, mcqParse: mcqParse, mcqAsk: mcqAsk, startMcq: startMcq, spell: spell, openVerb: function (t) { return OPEN_RE.test(String(t || "")); }, layer0: layer0, negated: guarded, ordered: function (t) { return ordered(String(t || "")); }, enabled: flagOn, available: available, setEngine: setEngine,
     autoEngine: autoEngine,
     engineChoice: engineChoice, setEngineChoice: setEngineChoice, engineName: function () { return engine ? engine.name : null; }, promptFor: promptFor, SYSTEM: SYSTEM, optionFrom: optionFrom,
     TOOL_SCHEMA: TOOL_SCHEMA, stats: function () { return JSON.parse(JSON.stringify(stats)); },
