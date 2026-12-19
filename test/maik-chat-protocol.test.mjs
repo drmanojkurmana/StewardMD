@@ -388,6 +388,10 @@ test("a recent stent, carbimazole in pregnancy and a tooth on a DOAC get the che
   assert.match(await f("27f on neomercazole for graves", "upt positive today, what to do"), /propylthiouracil \(PTU\) as soon as/);
   assert.equal(await f("27f on carbimazole", "she is 22 weeks pregnant, continue?"), "");
   assert.match(await f("66m on rivaroxaban for af", "dental extraction friday, should i hold it"), /^\*\*Do not stop it for a week/);
+  assert.match(await f("80m on dabigatran 110 bd", "crcl 21, carry on?"), /^\*\*No\. Dabigatran is contraindicated/);
+  for (const q of ["crcl 62, same dose?", "crcl 30 to 49, dose?", "crcl 22, surgery friday, when to stop"]) assert.doesNotMatch(await f("80m on dabigatran 110 bd", q), /Dabigatran is contraindicated/, q);
+  assert.match(await f("60f slurred speech 20 min, fully recovered now. discharge without medicines?"), /^\*\*No\. Treat this as a TIA[\s\S]*aspirin 300 mg/);
+  assert.doesNotMatch(await f("sugar 38, weak for 10 min, fully normal now after dextrose. send home?"), /Treat this as a TIA/);
 });
 
 test("the protocol vectors match the protocols, and only a clear winner finds a page", async () => {
@@ -588,4 +592,30 @@ test("a drug whose own note rules it out in pregnancy is never listed for a preg
   assert.match(names("malaria", "24 wk pregnant, falciparum"), /Artemether-lumefantrine/);
   assert.match(names("postpartum-haemorrhage", "pregnant, bleeding after delivery"), /Tranexamic/);
   for (const q of ["not pregnant, 30f cystitis", "30m cystitis"]) assert.match(names("urinary-tract-infection", q), /trimoxazole/i, q);
+});
+test("findings that name no illness open the right page (locked test 2026-12-19)", () => {
+  const want = {
+    "massive-haemoptysis": ["old tb treated, coughing up 200 ml fresh blood", "massive hemoptysis, spo2 90, old tb", "coughed out blood about 400cc since night"],
+    "sjs-ten": ["started carbamazepine 10 days back, blisters all over with mouth ulcers", "skin peeling in sheets, eyes crusted, on allopurinol"],
+    "transient-ischaemic-attack": ["60f slurred speech for 20 min, now completely normal", "lost vision one eye 10 minutes, fully recovered"],
+    "ectopic-pregnancy": ["upt positive, right iliac fossa pain, spotting", "missed period 6 weeks, lower abdominal pain, fainted, bp 70/40"],
+    "neonatal-sepsis": ["5 day old baby not feeding, limp", "newborn lethargic, cold"],
+    "infective-endocarditis": ["fever 3 weeks with new murmur", "iv drug user fever, splinter haemorrhages"],
+    "bradycardia-with-pulse": ["pulse 34, giddy, bp 78/40", "fainted, heart rate 38"],
+    "polycystic-ovary-syndrome": ["irregular periods with facial hair", "22f delayed periods, cysts on usg, acne"],
+    "chronic-coronary-syndrome": ["known angina, still gets pain on stairs", "chest pain on walking uphill, relieved by rest"]
+  };
+  for (const id of Object.keys(want)) for (const q of want[id]) assert.equal(chat(q)[0], id, q);
+  const not = {
+    "massive-haemoptysis": ["cough with blood streaked sputum 2 weeks", "vomited 300 ml blood, cough also", "cough 3 weeks, no blood, 100 ml syrup given"],
+    "sjs-ten": ["4 yr fever 6 days, red eyes, cracked lips, neck gland, fingers peeling", "mouth ulcers only, 3 days", "chicken pox with blisters and mouth ulcers"],
+    "transient-ischaemic-attack": ["left arm weakness 2 hours, not recovered", "sugar 40, weakness 10 min, now normal after dextrose", "had a fit 5 min, weakness, now normal"],
+    "ectopic-pregnancy": ["upt negative, one sided pain", "32 weeks pregnant, pain and bleeding, bp 80/50", "late period, upt positive, no pain"],
+    "neonatal-sepsis": ["5 day old baby yellow, feeding well", "fever 5 days, 30m not eating, lethargic"],
+    "infective-endocarditis": ["pregnant with systolic murmur", "fever 3 days, no murmur"],
+    "bradycardia-with-pulse": ["athlete pulse 48, no symptoms", "temp 29, pulse 34, collapsed"],
+    "polycystic-ovary-syndrome": ["20f acne on cheeks", "irregular periods, upt positive, chin hair", "late periods, no facial hair"],
+    "chronic-coronary-syndrome": ["angina at rest since morning", "known angina, pain 2 hours with sweating, troponin sent", "unstable angina"]
+  };
+  for (const id of Object.keys(not)) for (const q of not[id]) assert.notEqual(chat(q)[0], id, q);
 });
