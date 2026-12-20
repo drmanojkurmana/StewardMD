@@ -316,12 +316,12 @@ function homeHtml() {
   const rows = groups.map(g => '<section class="am-grp"><h3>' + esc(g.r.name) + '<span>' + g.ms.length + '</span></h3>' +
     g.ms.map(m => '<button class="am-row" data-am="muscle" data-id="' + esc(m.id) + '"><i style="background:' + esc(m.colour) + '"></i>' +
       '<span class="am-row-t"><b>' + esc(m.name) + '</b><span>' + esc(m.nerve.split(/[;(]/)[0].trim()) + (m.roots ? ' · ' + esc(shortRoots(m)) : '') + '</span></span>' +
-      '<span class="am-chev" aria-hidden="true">›</span></button>').join('') + '</section>').join('');
+      '<span class="am-arrow" aria-hidden="true">\u2197</span></button>').join('') + '</section>').join('');
   return '<div class="am-top">' +
       '<button class="am-back" data-am="close" aria-label="Close">‹</button>' +
       '<span class="am-hd"><span class="am-ttl">AnatoMotion</span><span class="am-sub">Muscles in motion, in real 3D</span></span>' +
       '<button class="am-info-btn" data-am="info" aria-label="About AnatoMotion">' + ico('info') + '</button></div>' +
-    '<div class="am-scroll">' +
+    '<div class="am-scroll">' + livelyHtml() +
       heroHtml('upper_limb') + heroHtml('lower_limb') + heroHtml('trunk') + heroHtml('head_neck') +
       '<div class="am-stages" aria-label="Body stages">' +
         '<span class="am-stage on">Upper limb</span><span class="am-stage on">Lower limb</span><span class="am-stage on">Back and trunk</span><span class="am-stage on">Head and neck</span></div>' +
@@ -349,17 +349,51 @@ const HERO_ART = {
     '<path d="M44 80l30 30" stroke="url(#amg)" stroke-width="11" stroke-linecap="round"/>' +
     '<circle cx="44" cy="80" r="6" fill="#3d8bff"/><circle cx="74" cy="110" r="6" fill="#ff3b30"/>',
 };
+
+function livelyHtml() {
+  const total = F ? F.muscles.length : 169, regs = F ? F.regions.length : 19;
+  const limbs = ['upper_limb','lower_limb','trunk','head_neck'].map(l => {
+    const n = F ? F.muscles.filter(m => (m.limb || 'upper_limb') === l).length : {upper_limb:50,lower_limb:50,trunk:24,head_neck:45}[l];
+    const pct = Math.round(n / total * 100);
+    return '<button class="am-limb" data-am="start" data-id="' + l + '"><span class="am-limb-t"><b>' + (LIMB_NAME[l] || l) + '</b><span><span data-am-count="' + n + '">' + n + '</span> muscles · ' + pct + '%</span>' +
+      '<span class="am-limb-bar"><span data-am-bar="' + pct + '" style="width:' + pct + '%"></span></span></span><span class="am-arrow" aria-hidden="true">\u2197</span></button>';
+  }).join('');
+  return '<div class="am-lively"><p class="am-eyebrow">Anatomy in 3D</p>' +
+    '<h2 class="am-headline">Move with <em>anatomy.</em></h2>' +
+    '<p class="am-lede">Real muscles that contract and move real bones.</p>' +
+    '<div class="am-stats"><div class="am-stat"><b data-am-count="' + total + '">' + total + '</b><span>Muscles</span></div>' +
+    '<div class="am-stat"><b data-am-count="' + regs + '">' + regs + '</b><span>Regions</span></div>' +
+    '<div class="am-stat"><b data-am-count="4">4</b><span>Body areas</span></div></div>' +
+    '<div class="am-limbs" aria-label="Body areas">' + limbs + '</div></div>';
+}
+function animateCounts(scope) {
+  if (!scope || !scope.querySelectorAll) return;
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scope.querySelectorAll('[data-am-count]').forEach(el => {
+    const end = parseInt(el.getAttribute('data-am-count'), 10) || 0;
+    if (reduce || !end) { el.textContent = String(end); return; }
+    const t0 = performance.now(), dur = 900;
+    const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = String(Math.round(end * e)); if (k < 1) requestAnimationFrame(tick); };
+    el.textContent = '0'; requestAnimationFrame(tick);
+  });
+  scope.querySelectorAll('[data-am-bar]').forEach(el => {
+    const pct = el.getAttribute('data-am-bar');
+    if (reduce) { el.style.width = pct + '%'; return; }
+    el.style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = pct + '%'; }));
+  });
+}
 function heroHtml(l) {
   const n = F ? F.muscles.filter(m => (m.limb || 'upper_limb') === l).length : 50, info = limbInfo(l);
   const name = LIMB_NAME[l] || 'Upper limb';
   return '<button class="am-hero" data-am="start" data-id="' + l + '">' +
     '<span class="am-hero-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="amg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff5a52"/><stop offset="1" stop-color="#7a0f22"/></radialGradient></defs>' +
     HERO_ART[l] + '</svg></span>' +
-    '<span class="am-hero-t"><b>' + name + '</b><span>' + n + ' muscles that contract and move real bones. Tap one to see it work.</span>' +
+    '<span class="am-hero-t"><b>' + name + '</b><span><span data-am-count="' + n + '">' + n + '</span> muscles that contract and move real bones. Tap one to see it work.</span>' +
     '<span class="am-hero-cta">Open the 3D ' + info.noun + '</span></span></button>';
 }
 function shortRoots(m) { return String(m.roots || '').split('(')[0].trim(); }
-function paintHome() { const h = $('amHome'); if (h) h.innerHTML = homeHtml(); }
+function paintHome() { const h = $('amHome'); if (h) { h.innerHTML = homeHtml(); animateCounts(h); } }
 function paintList() { const l = $('amList'); if (l) { const tmp = document.createElement('div'); tmp.innerHTML = homeHtml(); const n = tmp.querySelector('#amList'); l.innerHTML = n ? n.innerHTML : ''; } }
 
 /* ---------- viewer shell */
