@@ -140,6 +140,9 @@
   function msg(k, t) { var m = document.getElementById("cptMsg"); if (m) { m.textContent = t || ""; m.style.color = k === "err" ? "#e5484d" : k === "warn" ? "#d9a441" : "var(--slate,#9bb0c2)"; } }
 
   function open(preTenant, prePatient, preConn, preName) {
+    // The ICU dashboard and the medication list may still be lazy stubs; start loading them so a sync or
+    // "Send to med list" finds them (lazyparity1).
+    try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { SMD_LAZY_BOOT.load("icu"); SMD_LAZY_BOOT.load("drugs_ddi"); } } catch (e) {}
     if (!flagOn()) { tt("Connect EMR is off."); return; }
     close();
     var ov = document.createElement("div"); ov.id = "smdConnectPtOverlay";
