@@ -263,9 +263,46 @@
     clear.type = "button"; clear.className = "smd-search-clear";
     clear.setAttribute("aria-label", "Clear search"); clear.textContent = "✕";
     wrap.appendChild(clear);
+    /* Symmetric X (owner 2026-12-20): glyph centre inset from the field's right
+       inner edge must equal the search icon's centre inset from the left inner
+       edge. Fields differ (padded label + svg icon, padded wrap + emoji icon,
+       bare input), so measure the real field/icon and set the button's right
+       offset; glyph stays centred in its 47px target, target extends inward.
+       No icon sibling: standard 21.5px centre inset from the input's right. */
+    function alignClear() {
+      try {
+        var wr = wrap.getBoundingClientRect();
+        if (!wr.width || !wrap.offsetWidth) return;
+        var scale = wr.width / wrap.offsetWidth; /* app 0.95 zoom */
+        var host = wrap.parentElement;
+        var icon = host && host.querySelector ? host.querySelector("svg,.sp-icon,.search-icon") : null;
+        if (icon && wrap.contains(icon)) icon = null;
+        var field = wrap, targetInset = 21.5 * scale;
+        if (icon && host) {
+          var hr = host.getBoundingClientRect(), ir = icon.getBoundingClientRect();
+          if (hr.width > wr.width + 8 && ir.width) {
+            field = host;
+            var bb = null;
+            try { bb = icon.getBBox ? icon.getBBox() : null; } catch (e) { bb = null; }
+            var iconCx = bb ? ir.left + (bb.x + bb.width / 2) / 24 * ir.width
+                            : ir.left + ir.width / 2;
+            var hcs = window.getComputedStyle(host);
+            targetInset = iconCx - (hr.left + (parseFloat(hcs.borderLeftWidth) || 0) * scale);
+          }
+        }
+        var fr = field.getBoundingClientRect();
+        var fcs = window.getComputedStyle(field);
+        var centre = fr.right - (parseFloat(fcs.borderRightWidth) || 0) * scale - targetInset;
+        var btnW = (clear.offsetWidth || 47) * scale;
+        clear.style.right = ((wr.right - (centre + btnW / 2)) / scale).toFixed(2) + "px";
+      } catch (e) { /* CSS right:4px fallback stays */ }
+    }
+    if (window.requestAnimationFrame) window.requestAnimationFrame(alignClear);
+    window.addEventListener("resize", alignClear);
     function sync() { wrap.classList.toggle("smd-search-has", !!input.value); }
     input.addEventListener("input", sync); sync();
     input.addEventListener("focus", function () {
+      alignClear();
       wrap.classList.add("smd-search-open");
       input.classList.remove("smd-search-in"); void input.offsetWidth;
       input.classList.add("smd-search-in");
@@ -322,7 +359,7 @@
       document.querySelectorAll(".smd-glide").forEach(function (b) { place(b, false); });
     });
   }
-  G.SMD_TAB_GLIDE = { scan: scan, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg5" };
+  G.SMD_TAB_GLIDE = { scan: scan, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg6" };
   if (typeof module !== "undefined" && module.exports) module.exports = G.SMD_TAB_GLIDE;
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

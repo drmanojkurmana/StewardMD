@@ -9,7 +9,9 @@ assert.match(js, /ArrowRight/);
 assert.doesNotMatch(js, /smd-search-cancel|textContent = "Cancel"/); // owner: no Cancel, X inside field
 assert.match(js, /if \(!input\.value\) \{ collapse\(\); return; \}/); // X on empty collapses
 assert.match(css, /\.smd-search-clear\{position:absolute;right:4px/);
-assert.match(css, /width:44px;height:44px/); // X hit area
+assert.match(css, /width:47px;height:47px/); // X hit area (>=44 rendered under 0.95 zoom)
+assert.doesNotMatch(css, /\.smd-search-clear::before/); // plain X, no disc (owner 2026-12-20)
+assert.match(css, /\.smd-search-clear\{[^}]*background:transparent/);
 assert.match(css, /::-webkit-search-cancel-button/); // native duplicate hidden
 assert.doesNotMatch(css, /smd-search-cancel/);
 assert.match(js, /Escape/);
@@ -41,5 +43,6 @@ assert.match(js, /\.rnav-tabbar/); // in denylist only
 assert.doesNotMatch(js, /sel = .*rnav-tabbar/);
 assert.doesNotMatch(js, /class\*=\"-tabs\"|class\*=\"-seg\"|role="tablist"\],/);
 assert.doesNotMatch(css, /rnav-tabbar/);
-assert.match(js, /version: "tg5"/);
+assert.match(js, /version: "tg6"/);
+assert.match(js, /function alignClear\(\)/); // X centre mirrors search-icon inset (owner 2026-12-20)
 console.log("tab-glide assertions pass");
