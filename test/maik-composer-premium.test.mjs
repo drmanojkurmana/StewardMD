@@ -1,36 +1,76 @@
 import {readFileSync} from 'fs'; import assert from 'assert';
 const pol=readFileSync('maik-polish.css','utf8'), idx=readFileSync('index.html','utf8'), sw=readFileSync('sw.js','utf8'), home=readFileSync('home.js','utf8');
-// v3 system present, v2 superseded
+// lineage
 assert(pol.includes('Composer premium v3'),'v3 block present');
-assert(!pol.includes('Composer premium v2'),'v2 block superseded');
-assert(pol.includes('grid-template-columns:auto auto auto minmax(8px,1fr) auto auto 44px'),'three-group grid');
-// attach always visible: markup has no hidden, plus glyph, correct label, leading edge
-assert(home.includes('id="maikImg" type="button" title="Attach photo or file" aria-label="Attach photo or file"'),'attach button labelled');
-assert(!/id="maikImg"[^>]*hidden/.test(home),'attach never hidden in markup');
-assert(home.includes('svg("plus", "smd-ico")'),'plus glyph');
-assert(pol.includes('#maikImg{grid-column:1;grid-row:2}'),'attach leading edge');
-assert(home.includes('imgBtn.removeAttribute("hidden")'),'sync keeps attach visible');
-assert(home.includes('addEventListener("smd:maik-engine", maikSyncImageBtn)'),'engine switch re-syncs attach');
-// attach sheet: real rows only, no Close button, dismissal paths
-for(const r of ['Photo or image','Camera','PDF file','Use MaiK Cloud','Choose a vision model'])
-  assert(home.includes(r),'sheet row: '+r);
-assert(home.includes('capture", "environment"'),'camera capture wiring');
-assert(home.includes('imgFile.accept = "application/pdf"'),'pdf accept wiring');
-assert(home.includes('imgFile.accept = "image/*"'),'photo accept wiring');
-assert(!home.includes('maik-as-close'),'no Close button in attach sheet');
-assert(home.includes('maikAttachOutside')&&home.includes('maikAttachEsc'),'tap-outside + Esc dismissal');
-assert(pol.includes('.maik-attach-sheet{position:absolute'),'attach sheet glass');
-// states: recording orb + timer, research on, staged chip, sheet-open rotation
-assert(pol.includes('#maikMic.live{background:var(--mk-teal)!important'),'recording clean orb in place');
-assert(home.includes('Listening\\u2026 " + Math.floor(sec / 60)'),'recording timer');
-assert(pol.includes('#maikResearch.on{background:var(--mk-teal)!important'),'research on state');
-assert(pol.includes('.maik-attach-x{width:44px;height:44px'),'staged remove 44px');
-assert(pol.includes('#maikImg[aria-expanded="true"] svg{transform:rotate(45deg)}'),'plus rotates to x');
-// accessibility + motion fallbacks
-assert(pol.includes('prefers-reduced-transparency'),'reduced transparency fallback');
+assert(pol.includes('Composer v6 (owner'),'v6 block present');
+assert(pol.includes('Composer v7 (owner'),'v7 block present');
+assert(pol.includes('Composer v8 (owner'),'v8 royal block present');
+assert(!home.includes('function maikWireSwap()'),'v5 sliding pill retired');
+// mic/send morph kept
+assert(pol.includes('.maik-cmp-in:not(.has-text) #maikSend'),'mic/send morph empty');
+assert(pol.includes('.maik-cmp-in.has-text #maikMic'),'mic/send morph typing');
+assert(home.includes('function maikSyncMorph()'),'morph sync wired');
+assert(home.includes('_maikDictated = !!((qEl.value || "").trim()); maikSyncMorph();'),'dictation end converts mic to send');
+assert(home.includes('if (!text) _maikDictated = false;'),'clearing text returns mic');
+// Research = proper labelled button below text, after +
+assert(home.includes('<span class="maik-res-lbl">Research</span>'),'research label in markup');
+assert(home.includes('maik-res-check'),'research on check (state not colour alone)');
+assert(pol.includes('button#maikResearch[type="button"][aria-label]:not(.on),html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{order:3'),'research in control row after +');
+assert(pol.includes('button#maikResearch.on{background:var(--mk-tsoft)!important'),'research on filled tint pill');
+assert(pol.includes('button#maikResearch.on .maik-res-check{display:block}'),'check badge shows when on');
+assert(pol.includes('button#maikResearch .maik-res-lbl{display:none}'),'research icon-only (label hidden, aria kept)');
+assert(pol.includes('width:44px!important;flex:0 0 44px'),'research 44px circle');
+assert(home.includes('researchBtn.setAttribute("aria-label", "Research")'),'research aria name');
+assert(home.includes('researchBtn.setAttribute("aria-pressed", _researchMode ? "true" : "false")'),'research aria-pressed');
+// first-use explanation: once, on first tap, real copy, long-press re-read
+assert(home.includes('smd_maik_research_seen_v6'),'first-use seen key');
+assert(home.includes('if (!_researchMode && !maikResearchSeen()) { maikOpenResearchSheet(); return; }'),'first tap explains before turning on');
+assert(home.includes('Turn on Research')&&home.includes('Not now'),'sheet actions');
+assert(home.includes('PubMed, WHO, CDC, NICE, ICMR, Cochrane'),'accurate sources copy');
+assert(home.includes('2 per day'),'cloud cap copy');
+assert(home.includes('Use it for')&&home.includes('Skip it for'),'when to use / skip');
+assert(home.includes('_resLong = true; maikOpenResearchSheet();'),'long-press reopens explanation');
+assert(!home.includes('maik-res-close'),'no Close button in research sheet');
+assert(pol.includes('.maik-res-sheet{padding:8px 20px 14px}'),'research sheet glass padding');
+// model + effort label and dotted slider
+assert(home.includes('function maikWireModelEffort()'),'model/effort wiring');
+assert(home.includes('maik-me-label')&&home.includes('maik-me-model')&&home.includes('maik-me-effort'),'quiet model effort label');
+assert(home.includes('role="slider"')&&home.includes('aria-valuemin="0"')&&home.includes('aria-valuemax="2"'),'slider aria');
+for(const s of ['data-me-stop="0">Short','data-me-stop="1">Balanced','data-me-stop="2">Detailed'])
+  assert(home.includes(s),'slider stop '+s);
+assert(home.includes('setIdx(Math.round(ratioAt(ev) * 2))'),'drag snaps to stop');
+assert(home.includes('localStorage.setItem("smd_maik_len", next)'),'slider writes length pref');
+assert(home.includes('if (chip) chip.click();'),'model name opens existing picker');
+assert(pol.includes('.maik-me-track{position:absolute'),'dotted track');
+assert(pol.includes('radial-gradient(circle at center'),'dotted track dots');
+assert(pol.includes('.maik-me-fill{position:absolute'),'slider fill');
+assert(pol.includes('--mk-royal:#1d4ed8'),'royal blue token');
+assert(pol.includes('linear-gradient(90deg,var(--mk-royal-deep),var(--mk-royal) 55%,var(--mk-royal-bright))'),'royal fill gradient');
+assert(pol.includes('.maik-me-thumb{position:absolute'),'round thumb');
+assert(!pol.includes('#0a84ff'),'royal, not video blue');
+// v7/v8c: text-lines level icon right, floating slider, medium 2-row box
+assert(home.includes('maik-me-lines'),'text-lines level icon in label');
+assert(!home.includes('maik-me-bars')&&!pol.includes('maik-me-bars'),'signal bars retired, no dead CSS');
+assert(home.includes('label.setAttribute("data-level", String(i + 1))'),'lines level state');
+assert(home.includes('" of 3. Double tap to change length or model"'),'voiceover value text');
+assert(pol.includes('.maik-me-lines i:nth-child(1){width:14px}')&&pol.includes('.maik-me-lines i:nth-child(2){width:9px}')&&pol.includes('.maik-me-lines i:nth-child(3){width:14px}'),'text lines widths');
+assert(pol.includes('.maik-me-lines i.on{background:linear-gradient(90deg,var(--mk-royal-deep),var(--mk-royal-bright))}'),'active lines royal');
+assert(pol.includes('.maik-me-label{order:4;flex:0 1 auto;margin-left:auto'),'model+lines on right');
+assert(pol.includes('.maik-me-panel{position:absolute;left:10px;right:10px;bottom:calc(100% + 10px)'),'slider floats above, box never grows');
+assert(pol.includes('.maik-cmp-in.me-open .maik-me-label{display:flex}'),'label stays while slider open');
+// attach always visible + sheet rows
+assert(home.includes('id="maikImg" type="button" title="Attach photo or file" aria-label="Attach photo or file"'),'attach labelled');
+assert(!/id="maikImg"[^>]*hidden/.test(home),'attach never hidden');
+for(const r of ['Photo or image','Camera','PDF file']) assert(home.includes(r),'sheet row '+r);
+assert(pol.includes('#maikMic.live{background:var(--mk-teal)!important'),'recording clean orb');
 assert(pol.includes('prefers-reduced-motion'),'reduced motion fallback');
-assert(home.includes('aria-haspopup="dialog" aria-expanded="false"'),'attach aria state');
+assert(pol.includes('prefers-reduced-transparency'),'reduced transparency fallback');
 // tokens
-assert(idx.includes('maik-polish.css?v=mkpremium2-'),'polish token');
-assert(sw.includes('-mkpremium2"'),'sw cache token');
-console.log('maik-composer-premium v3 assertions pass');
+assert(idx.includes('maik-polish.css?v=mkpremium8-'),'polish token');
+assert(idx.includes('mkresearch2-mktlines1'),'home token');
+assert(sw.includes('-sgxliv1-mkpremium8-mkmorph2-mkresearch2-mktlines1-mkroyal1"'),'sw cache token');
+// royal scope: hexes only inside v8 block selectors
+const v8=pol.slice(pol.indexOf('Composer v8'));
+for(const hex of ['#1d4ed8','#1e40af','#3b82f6','#7aa7ff','#2563eb','#60a5fa']) assert(v8.includes(hex),'royal hex '+hex);
+assert(!pol.slice(0,pol.indexOf('Composer v8')).includes('#1d4ed8'),'royal not app-wide');
+console.log('maik-composer v8c assertions pass');

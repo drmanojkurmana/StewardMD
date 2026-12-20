@@ -6561,7 +6561,7 @@
           '<button class="maik-img" id="maikImg" type="button" title="Attach photo or file" aria-label="Attach photo or file" aria-haspopup="dialog" aria-expanded="false">' + svg("plus", "smd-ico") + '</button>' +
           '<input type="file" id="maikImgFile" accept="image/*,application/pdf" multiple hidden>' +
           '<button class="maik-mic" id="maikMic" type="button" title="Dictate" aria-label="Dictate to MaiK">' + MK.mic + '</button>' +
-          (researchModeAvail() ? '<button class="maik-research" id="maikResearch" type="button" title="Research mode: review journals" aria-label="Research mode: review journals" aria-pressed="false">' + MK.research + '</button>' : '') +
+          (researchModeAvail() ? '<button class="maik-research" id="maikResearch" type="button" title="Research mode: review journals" aria-label="Research mode: review journals" aria-pressed="false">' + MK.research + '<span class="maik-res-lbl">Research</span><span class="maik-res-check" aria-hidden="true">\u2713</span></button>' : '') +
           // Model chip: shows what will answer, tap to switch (Cloud / KB only / any downloaded
           // on-device model). It lived in the header's top-right slot, capped at 150px, where a
           // label like "MAiK Lite (not ready)" never fit (owner screenshot, 2026-09-20). The
@@ -7447,6 +7447,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       sb.innerHTML = busy ? MK.stop : MK.send;
       sb.title = busy ? "Stop" : "Send";
       sb.setAttribute("aria-label", busy ? "Stop generating" : "Send");
+      try { maikSyncMorph(); } catch (e) {}   // v4 morph: Stop must stay visible while busy
       if (!busy) _maikStop = null;
     }
 
@@ -9945,7 +9946,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // Sending while an answer is still running did nothing at all ("Uti rx?" got no reply in the
       // owner's 2026-10-01 transcript). The text stays in the box; say why.
       if (_maikBusy) { try { if ((qEl.value || "").trim()) toast("MaiK is still answering. Tap Stop, then send."); } catch (e) {} return; }
-      var q = (qEl.value || "").trim(); if (!q) return; qEl.value = "";
+      var q = (qEl.value || "").trim(); if (!q) return; qEl.value = ""; _maikDictated = false;
       try { autosizeQ(); } catch (e) {}
       try { scAbort(); } catch (e) {}   // sending stops any active dictation (red off) + keeps the box clear
       try { var _ex = sheet.querySelector("#maikExtract"); if (_ex) _ex.classList.remove("show"); } catch (e) {}
@@ -11240,7 +11241,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     function maikResearchLabel() {
       var left = maikResearchLeft();
-      if (researchBtn) { var t = "Research mode: review journals" + (left == null ? " (2 per day)" : " (" + left + " left today)"); researchBtn.title = t; researchBtn.setAttribute("aria-label", t); }
+      if (researchBtn) { var t = "Research mode: review journals" + (left == null ? " (2 per day)" : " (" + left + " left today)"); researchBtn.title = t; researchBtn.setAttribute("aria-label", "Research"); }
       return left;
     }
     function setResearchMode(on) {
@@ -11258,7 +11259,63 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       sync();
       try { window.addEventListener("online", sync); window.addEventListener("offline", sync); } catch (e) {}
     })();
-    if (researchBtn) researchBtn.addEventListener("click", function () {
+    /* Composer v6 (owner 2026-12-20): Research is a proper labelled button in the
+       control row below the text, after +. First tap explains it before turning it
+       on (less intrusive than explaining on composer open); seen once, never again.
+       Long-press the button to re-read the explanation. Copy is the real function:
+       Evidence Review over trusted literature on Cloud (2/day), trusted-source
+       search + on-device polish on local engines. */
+    var _resSheet = null, _resLong = false;
+    function maikResearchSeen() { try { return localStorage.getItem("smd_maik_research_seen_v6") === "1"; } catch (e) { return true; } }
+    function maikCloseResearchSheet() {
+      if (!_resSheet) return;
+      _resSheet.remove(); _resSheet = null;
+      document.removeEventListener("pointerdown", maikResearchOutside, true);
+      document.removeEventListener("keydown", maikResearchEsc, true);
+    }
+    function maikResearchOutside(ev) {
+      if (_resSheet && !_resSheet.contains(ev.target) && ev.target !== researchBtn && !(researchBtn && researchBtn.contains(ev.target))) maikCloseResearchSheet();
+    }
+    function maikResearchEsc(ev) { if (ev.key === "Escape") maikCloseResearchSheet(); }
+    function maikOpenResearchSheet() {
+      if (_resSheet) { maikCloseResearchSheet(); return; }
+      var cmp = sheet.querySelector(".maik-cmp"); if (!cmp) return;
+      var eff = maikEffEngine(), cloud = (!eff || eff === "cloud");
+      var el = document.createElement("div");
+      el.className = "maik-attach-sheet maik-res-sheet"; el.id = "maikResearchSheet";
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "About Research");
+      el.innerHTML = '<span class="maik-as-grab" aria-hidden="true"></span>' +
+        '<h3 class="maik-res-tt">Research</h3>' +
+        '<p class="maik-res-body">' + (cloud
+          ? "MaiK reviews trusted medical literature \u2014 PubMed, WHO, CDC, NICE, ICMR, Cochrane and specialty guidelines \u2014 and answers with sources you can check. It is an evidence review, not a general web search."
+          : "MaiK searches trusted medical sources and writes the answer on this phone, with sources you can check.") + '</p>' +
+        '<div class="maik-res-rows">' +
+          '<p><b>Use it for</b> guidelines, doses and recent evidence \u2014 when the source matters.</p>' +
+          '<p><b>Skip it for</b> quick recall. Normal MaiK is faster.</p>' +
+          '<p><b>How</b> turn Research on, ask your question, tap it off when done.' + (cloud ? " Cloud reviews: 2 per day." : "") + '</p>' +
+        '</div>' +
+        '<button type="button" class="maik-res-primary" data-res-act="on">' + (_researchMode ? "Keep Research on" : "Turn on Research") + '</button>' +
+        '<button type="button" class="maik-res-quiet" data-res-act="later">Not now</button>';
+      cmp.appendChild(el); _resSheet = el;
+      Array.prototype.forEach.call(el.querySelectorAll("[data-res-act]"), function (b) {
+        b.addEventListener("click", function () {
+          try { localStorage.setItem("smd_maik_research_seen_v6", "1"); } catch (e) {}
+          var act = b.getAttribute("data-res-act");
+          maikCloseResearchSheet();
+          if (act === "on" && !_researchMode) maikToggleResearch();
+          try { qEl.focus({ preventScroll: true }); } catch (e) {}
+        });
+      });
+      document.addEventListener("pointerdown", maikResearchOutside, true);
+      document.addEventListener("keydown", maikResearchEsc, true);
+      var ty = null;
+      el.addEventListener("touchstart", function (ev) { ty = ev.touches[0].clientY; }, { passive: true });
+      el.addEventListener("touchmove", function (ev) {
+        if (ty != null && ev.touches[0].clientY - ty > 56) { ty = null; maikCloseResearchSheet(); }
+      }, { passive: true });
+      var prim = el.querySelector(".maik-res-primary"); if (prim) try { prim.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function maikToggleResearch() {
       setResearchMode(!_researchMode);
       if (_researchMode) {
         var _effT = maikEffEngine();
@@ -11269,7 +11326,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { toast("Research mode on. MaiK reviews trusted medical literature" + (_left == null ? " (2 per day)." : (_left ? ". " + _left + " left today." : ". None left today; resets at midnight."))); } catch (e) {}
         }
       }
-    });
+    }
+    if (researchBtn) {
+      researchBtn.addEventListener("click", function () {
+        if (_resLong) { _resLong = false; return; }
+        if (!_researchMode && !maikResearchSeen()) { maikOpenResearchSheet(); return; }
+        maikToggleResearch();
+      });
+      var _resT = null;
+      researchBtn.addEventListener("pointerdown", function () {
+        _resT = setTimeout(function () { _resLong = true; maikOpenResearchSheet(); }, 600);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (evn) {
+        researchBtn.addEventListener(evn, function () { if (_resT) { clearTimeout(_resT); _resT = null; } });
+      });
+      researchBtn.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+    }
     /* ---- Offline image reading (on-device engines only) ----------------------------------------
      *
      * The button exists in the markup but stays hidden unless ALL of these hold:
@@ -11309,6 +11381,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       imgBtn.title = "Attach photo or file";
       imgBtn.setAttribute("aria-label", "Attach photo or file");
       maikRenderAttachChip();
+      try { maikSyncMorph(); } catch (e) {}   // staged attachment alone must reveal Send
     }
     // Engine switches used to leave the button in its previous state until the sheet reopened.
     try { window.addEventListener("smd:maik-engine", maikSyncImageBtn); } catch (e) {}
@@ -11676,8 +11749,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         }, 500);
       } else if (s !== "live" && _scTimer) { clearInterval(_scTimer); _scTimer = null; }
     }
-    function scWrite(t) { if (recSuppress || t == null) return; var s = String(t).trim(); qEl.value = recBase ? (recBase + " " + s) : s; autosizeQ(); refreshExtract(); }
-    function scEnd(focusBox) { recGen++; if (recWatch) { clearTimeout(recWatch); recWatch = null; } recActive = null; recStopping = false; scMicState("idle"); scPh(""); try { micBtn.title = "Dictate"; } catch (e) {} try { if (window.SMD_VOICE && SMD_VOICE.stop) SMD_VOICE.stop(); } catch (e) {} if (focusBox) { try { qEl.focus(); } catch (e) {} } }
+    function scWrite(t) { if (recSuppress || t == null) return; var s = String(t).trim(); qEl.value = recBase ? (recBase + " " + s) : s; autosizeQ(); refreshExtract(); try { maikSyncMorph(); } catch (e) {} }
+    function scEnd(focusBox) { try { _maikDictated = !!((qEl.value || "").trim()); maikSyncMorph(); } catch (e) {} recGen++; if (recWatch) { clearTimeout(recWatch); recWatch = null; } recActive = null; recStopping = false; scMicState("idle"); scPh(""); try { micBtn.title = "Dictate"; } catch (e) {} try { if (window.SMD_VOICE && SMD_VOICE.stop) SMD_VOICE.stop(); } catch (e) {} if (focusBox) { try { qEl.focus(); } catch (e) {} } }
     // Hard stop used by send(): stop recording immediately (red off) and SUPPRESS any trailing
     // partial/final so the just-cleared composer box stays clear. Reset on the next scStart.
     function scAbort() { recGen++; if (recWatch) { clearTimeout(recWatch); recWatch = null; } recSuppress = true; recActive = null; recStopping = false; try { if (window.SMD_VOICE && SMD_VOICE.stop) SMD_VOICE.stop(); } catch (e) {} scMicState("idle"); scPh(""); try { if (micBtn) micBtn.title = "Dictate"; } catch (e) {} }
@@ -11795,9 +11868,157 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         d.appendChild(ob); scroll(); extractBtn.classList.remove("show");
       }).catch(function () { exIdle(); toast("Couldn’t extract findings right now: please try again."); });
     });
-    qEl.addEventListener("input", function () { autosizeQ(); refreshExtract(); maikBuddyCue("typing"); });
+    /* Composer v7 (owner 2026-12-20), evolving v6:
+       (a) Mic/Send: empty = mic; typing, staged attachment, busy (Stop) or a finished
+           dictation with text in the box = Send. Clearing the text slides mic back.
+           Recording overrides via CSS (clean orb in place). Same footprint, zero shift.
+       (b) v6: Research is a labelled pill in the control row below the text, after
+           +; first tap explains it (sheet, seen once). Model + length become the
+           quiet "MaiK Cloud \u00b7 Balanced \u203a" label bottom-left; tap expands the
+           dotted Short/Balanced/Detailed slider, model name opens the picker. */
+    var _maikDictated = false;
+    function maikSyncMorph() {
+      try {
+        var cmpIn = sheet.querySelector(".maik-cmp-in"); if (!cmpIn) return;
+        var text = !!((qEl.value || "").trim());
+        if (!text) _maikDictated = false;
+        var has = !!(text || _maikBusy || _pendingImages.length || _cloudImages.length || _maikDictated);
+        cmpIn.classList.toggle("has-text", has);
+        cmpIn.classList.toggle("dictated", !!(_maikDictated && text));
+      } catch (e) {}
+    }
+    function maikWireModelEffort() {
+      try {
+        var cmpIn = sheet.querySelector(".maik-cmp-in");
+        var len = sheet.querySelector("#maikLen"), chip = sheet.querySelector("#maikModelChip");
+        if (!cmpIn || !len || cmpIn.querySelector(".maik-me-label")) return;
+        /* Quiet label, bottom-left like the reference: "MaiK Cloud \u00b7 Balanced \u203a".
+           The real #maikLen / #maikModelChip stay in the DOM (picker + length state
+           live there) but are visually retired; this label mirrors them. */
+        var label = document.createElement("button");
+        label.type = "button"; label.className = "maik-me-label";
+        label.setAttribute("aria-haspopup", "true"); label.setAttribute("aria-expanded", "false");
+        label.innerHTML = '<span class="maik-me-model"></span>' +
+          '<span class="maik-me-lines" aria-hidden="true"><i></i><i></i><i></i></span>';
+        cmpIn.appendChild(label);
+        /* Expanded panel: dotted slider, 3 stops, teal fill to the thumb. */
+        var panel = document.createElement("div");
+        panel.className = "maik-me-panel"; panel.hidden = true;
+        panel.innerHTML =
+          '<div class="maik-me-head">' +
+            '<button type="button" class="maik-me-pick"><span class="maik-me-model"></span><span class="maik-me-dot" aria-hidden="true">\u00b7</span><span class="maik-me-effort"></span><span class="maik-me-chev" aria-hidden="true">\u203a</span></button>' +
+            '<button type="button" class="maik-me-done">Done</button>' +
+          '</div>' +
+          '<div class="maik-me-slider" role="slider" tabindex="0" aria-label="Answer length" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Balanced">' +
+            '<span class="maik-me-track" aria-hidden="true"></span><span class="maik-me-fill" aria-hidden="true"></span>' +
+            '<span class="maik-me-thumb" aria-hidden="true"></span>' +
+          '</div>' +
+          '<div class="maik-me-stops">' +
+            '<button type="button" data-me-stop="0">Short</button>' +
+            '<button type="button" data-me-stop="1">Balanced</button>' +
+            '<button type="button" data-me-stop="2">Detailed</button>' +
+          '</div>';
+        cmpIn.appendChild(panel);
+        var slider = panel.querySelector(".maik-me-slider");
+        function idx() { return Math.max(0, MAIK_LEN.indexOf(maikLenPref())); }
+        function paint() {
+          var lbl = sheet.querySelector("#maikModelChipLbl");
+          var model = ((lbl && lbl.textContent) || "MaiK Cloud").trim();
+          var effort = MAIK_LEN_LABEL[maikLenPref()];
+          Array.prototype.forEach.call(cmpIn.querySelectorAll(".maik-me-model"), function (n) { n.textContent = model; });
+          Array.prototype.forEach.call(cmpIn.querySelectorAll(".maik-me-effort"), function (n) { n.textContent = effort; });
+          var i = idx(), pct = i * 50;
+          label.setAttribute("data-level", String(i + 1));
+          label.setAttribute("aria-label", model + ", " + effort + ", " + (i + 1) + " of 3. Double tap to change length or model");
+          Array.prototype.forEach.call(label.querySelectorAll(".maik-me-lines i"), function (b, bi) {
+            b.classList.toggle("on", bi <= i);
+          });
+          panel.style.setProperty("--me-pct", pct + "%");
+          slider.setAttribute("aria-valuenow", String(i));
+          slider.setAttribute("aria-valuetext", effort);
+          Array.prototype.forEach.call(panel.querySelectorAll("[data-me-stop]"), function (b) {
+            var on = Number(b.getAttribute("data-me-stop")) === i;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        function setIdx(i, quiet) {
+          i = Math.max(0, Math.min(2, i));
+          if (i === idx()) { paint(); return; }
+          var next = MAIK_LEN[i];
+          try { localStorage.setItem("smd_maik_len", next); } catch (e) {}
+          len.textContent = MAIK_LEN_LABEL[next];
+          try { maikSyncEffortBar(); } catch (e) {}
+          if (!quiet) { try { maikHaptic("pick"); } catch (e) {} }
+          paint();
+        }
+        function openPanel(open) {
+          panel.hidden = !open;
+          cmpIn.classList.toggle("me-open", !!open);
+          label.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) paint();
+        }
+        label.addEventListener("click", function () { openPanel(panel.hidden); });
+        panel.querySelector(".maik-me-done").addEventListener("click", function () { openPanel(false); try { qEl.focus({ preventScroll: true }); } catch (e) {} });
+        panel.querySelector(".maik-me-pick").addEventListener("click", function () {
+          openPanel(false);
+          if (chip) chip.click();   /* existing model picker, unchanged */
+        });
+        Array.prototype.forEach.call(panel.querySelectorAll("[data-me-stop]"), function (b) {
+          b.addEventListener("click", function () { setIdx(Number(b.getAttribute("data-me-stop"))); });
+        });
+        /* Drag the thumb / tap the track: fill follows the finger, snaps to a stop. */
+        var dragging = false;
+        function ratioAt(ev) {
+          var r = slider.getBoundingClientRect();
+          return Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
+        }
+        slider.addEventListener("pointerdown", function (ev) {
+          dragging = true;
+          try { slider.setPointerCapture(ev.pointerId); } catch (e) {}
+          panel.classList.add("me-dragging");
+          panel.style.setProperty("--me-pct", (ratioAt(ev) * 100) + "%");
+          ev.preventDefault();
+        });
+        slider.addEventListener("pointermove", function (ev) {
+          if (!dragging) return;
+          panel.style.setProperty("--me-pct", (ratioAt(ev) * 100) + "%");
+        });
+        function endSlide(ev) {
+          if (!dragging) return;
+          dragging = false;
+          panel.classList.remove("me-dragging");
+          setIdx(Math.round(ratioAt(ev) * 2));
+        }
+        slider.addEventListener("pointerup", endSlide);
+        slider.addEventListener("pointercancel", function () { dragging = false; panel.classList.remove("me-dragging"); paint(); });
+        slider.addEventListener("keydown", function (ev) {
+          if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") { ev.preventDefault(); setIdx(idx() - 1); }
+          else if (ev.key === "ArrowRight" || ev.key === "ArrowUp") { ev.preventDefault(); setIdx(idx() + 1); }
+          else if (ev.key === "Home") { ev.preventDefault(); setIdx(0); }
+          else if (ev.key === "End") { ev.preventDefault(); setIdx(2); }
+        });
+        document.addEventListener("pointerdown", function (ev) {
+          if (!panel.hidden && !panel.contains(ev.target) && !label.contains(ev.target)) openPanel(false);
+        }, true);
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !panel.hidden) openPanel(false);
+        }, true);
+        try {
+          var mo = new MutationObserver(paint);
+          mo.observe(len, { childList: true, characterData: true, subtree: true });
+          var lbl0 = sheet.querySelector("#maikModelChipLbl");
+          if (lbl0) mo.observe(lbl0, { childList: true, characterData: true, subtree: true });
+        } catch (e) {}
+        try { window.addEventListener("smd:maik-engine", paint); } catch (e) {}
+        paint();
+      } catch (e) {}
+    }
+    qEl.addEventListener("input", function () { autosizeQ(); refreshExtract(); maikSyncMorph(); maikBuddyCue("typing"); });
+    maikSyncMorph();
+    maikWireModelEffort();
     qEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); send(); } });
-    if (prefill && typeof prefill === "string") { try { qEl.value = prefill; autosizeQ(); } catch (e) {} }
+    if (prefill && typeof prefill === "string") { try { qEl.value = prefill; autosizeQ(); maikSyncMorph(); } catch (e) {} }
     // ---- Topic chip (a Knowledge page's "Ask MaiK"): "About: <disease>", clearable; Ask or Research ----
     var topicBar = sheet.querySelector("#maikTopicBar");
     function maikPaintTopic() {
