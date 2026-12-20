@@ -817,6 +817,11 @@ test("the drug named in the question leads, and drowsy patients get no sugar by 
   for (const q of ["on glimepiride, sugar 38, drowsy, what to give", "alcoholic, sugar 35, unconscious"]) assert.match(await f(q), /^\*\*Nothing by mouth[\s\S]*octreotide/, q);
   assert.match(await f("burn 30% 60 kg fluid in first 8 hours"), /2 mL x weight[\s\S]*Children|2 mL\/kg\/%TBSA/);
   assert.match(await f("ckd stage 4 hb 8.5, epo start?"), /Check iron first[\s\S]*9 to 10 g\/dL/);
+  assert.match(await f("warfarin inr 7 with melena"), /^\*\*Warfarin with a major bleed[\s\S]*4-factor PCC dosed by INR: INR 2/);
+  assert.match(await f("warfarin inr 9 no bleeding"), /^\*\*High INR with no bleeding[\s\S]*INR above 8: stop warfarin/);
+  assert.match(await f("heat stroke temp 41.5 confused, first step"), /^\*\*Heat stroke: cool first[\s\S]*ice-water immersion/);
+  assert.match(await f("digoxin toxicity bradycardia"), /^\*\*Digoxin toxicity: stop digoxin[\s\S]*Indications for Fab/);
+  for (const q of ["apixaban with melena, reversal", "on warfarin for af, had gi bleed last month, restart?", "warfarin inr 9 no bleeding, head injury", "heat exhaustion in a child, what to do", "digoxin dose in heart failure"]) assert.doesNotMatch(await f(q), /Warfarin with a major bleed|High INR with no bleeding|Heat stroke: cool first|Digoxin toxicity: stop/, q);
   for (const q of ["herpes zoster day 2 65f, drug and dose", "shingles treatment", "herpes zoster on chest 2 days, 60 year old, what antiviral"]) assert.match(await f(q), /^\*\*Shingles in an adult: valaciclovir 1 g[\s\S]*72 hours/, q);
   for (const q of ["shingles near the eye, treatment", "zoster in a kidney transplant patient, treatment", "shingles vaccine dose", "post herpetic neuralgia treatment", "shingles treatment in CKD stage 4"]) assert.doesNotMatch(await f(q), /Shingles in an adult/, q);
   for (const q of ["22f first trimester bleeding, os closed, management", "8 weeks pregnant spotting, what to do", "threatened abortion management"]) assert.match(await f(q), /^\*\*Bleeding in early pregnancy[\s\S]*unknown location/i, q);
