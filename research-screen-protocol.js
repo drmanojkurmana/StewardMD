@@ -508,16 +508,16 @@
     h.push('<details class="rmd-proto-cover-form" style="margin:12px 0;padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-fill);"' + ((cmForm.candidate || cmForm.guide || cmForm.department || cmForm.institution) ? ' open' : '') + '>');
     h.push('  <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">' + (primaryProj ? "Thesis Cover Page &amp; Institutional Details (for PDF export)" : "Cover Page &amp; Institutional Details (for PDF export)") + '</summary>');
     h.push('  <div class="rmd-form-row" style="margin-top:10px;">');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_cand">Candidate Name</label><input type="text" id="rmd_proto_cand" data-rmd-cover="candidate" maxlength="140" value="' + esc(cmForm.candidate) + '" placeholder="e.g. Dr. A. Resident, MD/MS Junior Resident"></div>');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_guide">Thesis Guide / Supervisor</label><input type="text" id="rmd_proto_guide" data-rmd-cover="guide" maxlength="160" value="' + esc(cmForm.guide) + '" placeholder="e.g. Prof. B. Senior Faculty, MD"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_cand">Candidate Name</label><input type="text" id="rmd_proto_cand" data-rmd-cover="candidate" maxlength="140" value="' + esc(cmForm.candidate) + '" placeholder="e.g. Dr. A. Resident"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_guide">Thesis Guide / Supervisor</label><input type="text" id="rmd_proto_guide" data-rmd-cover="guide" maxlength="160" value="' + esc(cmForm.guide) + '" placeholder="e.g. Prof. B. Faculty, MD"></div>');
     h.push('  </div>');
     h.push('  <div class="rmd-form-row">');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_coguide">Co-Guide (optional)</label><input type="text" id="rmd_proto_coguide" data-rmd-cover="coGuide" maxlength="160" value="' + esc(cmForm.coGuide) + '" placeholder="e.g. Dr. C. Associate Professor"></div>');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_dept">Department</label><input type="text" id="rmd_proto_dept" data-rmd-cover="department" maxlength="160" value="' + esc(cmForm.department) + '" placeholder="e.g. Department of General Medicine"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_coguide">Co-Guide (optional)</label><input type="text" id="rmd_proto_coguide" data-rmd-cover="coGuide" maxlength="160" value="' + esc(cmForm.coGuide) + '" placeholder="e.g. Dr. C. Assoc. Prof."></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_dept">Department</label><input type="text" id="rmd_proto_dept" data-rmd-cover="department" maxlength="160" value="' + esc(cmForm.department) + '" placeholder="e.g. General Medicine"></div>');
     h.push('  </div>');
     h.push('  <div class="rmd-form-row">');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_inst">Institution / Medical College</label><input type="text" id="rmd_proto_inst" data-rmd-cover="institution" maxlength="180" value="' + esc(cmForm.institution) + '" placeholder="e.g. Government Medical College & Hospital"></div>');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_sess">Course &amp; Academic Session</label><input type="text" id="rmd_proto_sess" data-rmd-cover="session" maxlength="100" value="' + esc(cmForm.session) + '" placeholder="e.g. MD / MS / DNB (2025-2028)"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_inst">Institution / Medical College</label><input type="text" id="rmd_proto_inst" data-rmd-cover="institution" maxlength="180" value="' + esc(cmForm.institution) + '" placeholder="e.g. Govt. Medical College"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_sess">Course &amp; Academic Session</label><input type="text" id="rmd_proto_sess" data-rmd-cover="session" maxlength="100" value="' + esc(cmForm.session) + '" placeholder="e.g. MD / DNB (2025-28)"></div>');
     h.push('  </div>');
     h.push('</details>');
 
@@ -1469,6 +1469,12 @@
       st.viewedVersion = null;
       st.viewedProtocol = null;
       render(container);
+      var scrollTopFn = function () {
+        var card = container.querySelector(".rmd-form-card") || container.querySelector("#rmd_proto_title");
+        if (card && card.scrollIntoView) { try { card.scrollIntoView({ block: "start" }); } catch (se) {} }
+      };
+      scrollTopFn();
+      if (typeof setTimeout === "function") setTimeout(scrollTopFn, 30);
     });
     on('[data-rmd="proto-edit"]', function () {
       st.draft = draftFromContent(st.protocol.content && st.protocol.content.title, st.protocol.content);
@@ -1578,6 +1584,12 @@
       st.viewedVersion = null;
       st.viewedProtocol = null;
       render(container);
+      var scrollTopFn = function () {
+        var card = container.querySelector(".rmd-form-card") || container.querySelector("#rmd_proto_title");
+        if (card && card.scrollIntoView) { try { card.scrollIntoView({ block: "start" }); } catch (se) {} }
+      };
+      scrollTopFn();
+      if (typeof setTimeout === "function") setTimeout(scrollTopFn, 30);
     });
 
     var versionBtns = container.querySelectorAll("[data-rmd-version]");

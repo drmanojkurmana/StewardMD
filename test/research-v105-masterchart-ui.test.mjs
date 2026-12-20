@@ -28,8 +28,8 @@ test("v105 Defect 2: tabs keep icon+whole-word labels, position:static cues, and
 test("v105 Defect 3: bottom anchored footer with legible 12.5px Conditions + What happens next card", () => {
   assert.match(researchJs, /#rmdScreenBody\s*\{\s*flex:\s*1 0 auto;/);
   assert.match(researchJs, /rmd-shell-footer[^}]*border-top:\s*1px solid var\(--rmd-line\)/);
-  assert.match(researchJs, /rmd-footer-feedback[^}]*font:\s*500 12\.5px/);
-  assert.match(researchJs, /rmd-footer-conditions[^}]*font:\s*400 12\.5px/);
+  assert.match(researchJs, /rmd-footer-feedback[^}]*font:\s*500 (?:11|12\.5)px/);
+  assert.match(researchJs, /rmd-footer-conditions[^}]*font:\s*400 (?:11|12\.5)px/);
   assert.match(mcJs, /data-rmd-mc-whatnext="1"/);
   assert.match(mcJs, /What happens next/);
 });

@@ -1431,7 +1431,7 @@ html:not(.no-native-feel) .tl-box:focus-within { border-color: color-mix(in srgb
 /* v89 Restored Home Premium Polish (owner 03:25 IST, fixed version): smooth fade scrim behind floating pill nav + bottom scroll clearance
  * so Clinical Tools icons dissolve cleanly instead of getting chopped underneath the floating tabbar.
  * Never override #homeV2.rnav position (keeps floating nav bar pinned cleanly at the bottom). */
-#homeV2.rnav .rnav-stack { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+#homeV2.rnav .rnav-stack { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important; }
 #homeV2.rnav .hrf-tabbar::before { content: none; }
 #homeV2.rnav::after {
   content: "";
