@@ -26,7 +26,7 @@
  * ----------------------------------------------------------------------------
  */
 
-import { requirePro } from "./auth.js";
+import { requirePro, requireAppAuth } from "./auth.js";
 import {
   normalizeDosageForm,
   parseStewardComposition,
@@ -51,7 +51,7 @@ function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "GET,OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization,X-Firebase-AppCheck",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
   };
@@ -705,6 +705,14 @@ export default {
 
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
+    // Public liveness only. Every data endpoint requires a valid Firebase ID token or App Check token.
+    if (path === "/" || path === "/health") return withCors(await handleHealth(env), origin);
+    if (path === "/offline-db/version") return withCors(await handleOfflineDbVersion(request, env), origin);
+    if (path === "/offline-db") return withCors(await handleOfflineDb(request, env), origin);
+
+    try { await requireAppAuth(request, env); }
+    catch (e) { return withCors(json({ error: "unauthorized" }, { status: e.status || 401 }), origin); }
+
     const cacheable = path === "/search" || path === "/compositions" || path === "/classes" || path === "/class" || path === "/brand-search" || path === "/suggest" || path === "/composition" || path === "/monograph" || path === "/structured" || path.startsWith("/drug/");
 
     const cache = caches.default;
@@ -716,8 +724,7 @@ export default {
     }
 
     let res;
-    if (path === "/" || path === "/health") res = await handleHealth(env);
-    else if (path === "/search") res = await handleSearch(url, env);
+    if (path === "/search") res = await handleSearch(url, env);
     else if (path === "/brand-search") res = await handleBrandSearch(url, env);
     else if (path === "/compositions") res = await handleCompositions(url, env);
     else if (path === "/classes") res = await handleClasses(url, env);
@@ -727,8 +734,6 @@ export default {
     else if (path === "/monograph") res = await handleMonograph(url, env);
     else if (path === "/structured") res = await handleStructured(url, env);
     else if (path.startsWith("/drug/")) res = await handleDrug(decodeURIComponent(path.slice("/drug/".length)), env);
-    else if (path === "/offline-db/version") res = await handleOfflineDbVersion(request, env);
-    else if (path === "/offline-db") res = await handleOfflineDb(request, env);
     else res = json({ error: "not_found" }, { status: 404 });
 
     const cc = res.headers.get("Cache-Control") || "";

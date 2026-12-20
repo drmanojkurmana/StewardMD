@@ -55,3 +55,75 @@ export async function requirePro(request, env) {
   if (!user.pro) { const e = new Error("upgrade_required"); e.status = 403; throw e; }
   return user;
 }
+
+const APPCHECK_JWKS_URL = "https://firebaseappcheck.googleapis.com/v1/jwks";
+const APPCHECK_PROJECT_NUMBER_DEFAULT = "911280405587";
+let _acKeys = null;
+let _acExp = 0;
+
+function b64urlToBytes(s) {
+  s = String(s).replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+
+async function getAppCheckKeys(force) {
+  const now = Date.now();
+  if (!force && _acKeys && now < _acExp) return _acKeys;
+  const r = await fetch(APPCHECK_JWKS_URL);
+  if (!r.ok) return {};
+  const data = await r.json();
+  const map = {};
+  for (const k of (data.keys || [])) if (k && k.kid) map[k.kid] = k;
+  _acKeys = map;
+  _acExp = now + 6 * 3600 * 1000;
+  return map;
+}
+
+/** Verify X-Firebase-AppCheck JWT (RS256 against Google's App Check JWKS). Returns payload or null. */
+export async function verifyAppCheck(request, env) {
+  try {
+    const token = request && request.headers && request.headers.get("X-Firebase-AppCheck");
+    if (!token) return null;
+    const parts = String(token).split(".");
+    if (parts.length !== 3) return null;
+    const header = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[0])));
+    const payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1])));
+    if (!header || header.alg !== "RS256" || !header.kid || !payload || typeof payload !== "object") return null;
+    const num = String((env && (env.FIREBASE_PROJECT_NUMBER || env.APPCHECK_PROJECT_NUMBER)) || APPCHECK_PROJECT_NUMBER_DEFAULT).trim();
+    const now = Math.floor(Date.now() / 1000);
+    if (payload.iss !== "https://firebaseappcheck.googleapis.com/" + num) return null;
+    const aud = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+    if (!aud.some((a) => a === "projects/" + num)) return null;
+    if (!(typeof payload.exp === "number" && payload.exp > now)) return null;
+    let jwk = (await getAppCheckKeys(false))[header.kid];
+    if (!jwk) jwk = (await getAppCheckKeys(true))[header.kid];
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify(
+      "RSASSA-PKCS1-v1_5", key, b64urlToBytes(parts[2]),
+      new TextEncoder().encode(parts[0] + "." + parts[1])
+    );
+    return ok ? payload : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/** Require a valid Firebase ID token OR a valid Firebase App Check token. */
+export async function requireAppAuth(request, env) {
+  const authz = request.headers.get("Authorization") || "";
+  if (authz.startsWith("Bearer ")) {
+    try {
+      const user = await verifyFirebaseToken(request, env);
+      return { kind: "firebase", uid: user.uid };
+    } catch (_) { /* fall through to App Check */ }
+  }
+  const ac = await verifyAppCheck(request, env);
+  if (ac) return { kind: "appcheck" };
+  const e = new Error("unauthorized");
+  e.status = 401;
+  throw e;
+}

@@ -404,6 +404,7 @@ export async function onRequest(context) {
     h.set("pragma", "no-cache");
     h.set("expires", "0");
     h.set("x-robots-tag", isPreviewHost ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+    h.delete("access-control-allow-origin");
     return new Response(marketing.body, { status: 200, headers: h });
   }
   // Fallback only if the marketing page is somehow unavailable.

@@ -22,10 +22,32 @@
   function inr(v) { return (v == null || v === "") ? "" : "₹" + v; }
 
   /* ---------------- fetch client ---------------- */
+  function authHeaders() {
+    var idP = Promise.resolve("");
+    var acP = Promise.resolve("");
+    try {
+      if (window.firebase && window.firebase.auth && window.firebase.auth().currentUser) {
+        idP = window.firebase.auth().currentUser.getIdToken().catch(function () { return ""; });
+      }
+    } catch (e) {}
+    try {
+      if (window.firebase && window.firebase.appCheck) {
+        acP = window.firebase.appCheck().getToken(false).then(function (r) { return (r && r.token) || ""; }).catch(function () { return ""; });
+      }
+    } catch (e) {}
+    return Promise.all([idP, acP]).then(function (pair) {
+      var h = {};
+      if (pair[0]) h["Authorization"] = "Bearer " + pair[0];
+      if (pair[1]) h["X-Firebase-AppCheck"] = pair[1];
+      return h;
+    });
+  }
   function api(path) {
     var controller = new AbortController();
     var timeoutId = setTimeout(function() { controller.abort(); }, 20000);
-    return fetch(API_BASE + path, { signal: controller.signal }).then(function (r) { clearTimeout(timeoutId); return r.ok ? r.json() : null; }).catch(function () { clearTimeout(timeoutId); return null; });
+    return authHeaders().then(function (headers) {
+      return fetch(API_BASE + path, { signal: controller.signal, headers: headers });
+    }).then(function (r) { clearTimeout(timeoutId); return r.ok ? r.json() : null; }).catch(function () { clearTimeout(timeoutId); return null; });
   }
   var MEDAPI = {
     base: API_BASE,
