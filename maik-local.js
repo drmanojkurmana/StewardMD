@@ -1854,7 +1854,7 @@
    * of 6.0 or more (or peaked T waves with a potassium), or a raised BNP with a congestion sign. */
   function labProtocolId(q) {
     var k = /\b(?:k|k\+|potassium)\s*(?:of|is|was|=|:)?\s*(\d{1,2}(?:\.\d+)?)\b/i.exec(q);
-    if (k && (+k[1] >= 6 || /\bpeaked t\b/i.test(q)) && +k[1] < 10) return "hyperkalaemia";
+    if (k && (+k[1] >= 6 || /\bpeaked t\b/i.test(q)) && +k[1] < 10 && !/\b(?:suxameth\w*|sux|scoline|succinylcholine)\b/i.test(q)) return "hyperkalaemia";   // a suxamethonium question needs the RSI page's "use rocuronium" (b046-46)
     var ca = /\b(?:corrected |serum |total )*(?:calcium|ca)\s*(?:of|is|was|=|:)?\s*(1[2-9](?:\.\d+)?)\b(?!\s*(?:m[gl]|%|\/))/i.exec(q);
     if (ca && !/\bca ?-?\d/i.test(ca[0]) && !isChildQ(q)) return "hypercalcaemia";   // "myeloma, calcium 13.8" needs the calcium treated first
     if (/\b(?:nt[- ]?pro[- ]?)?bnp\b/i.test(q) && /\b(?:pedal|leg|ankle|peripheral)\s+(?:o?edema|oedema)\b|\borthopn\w*|\bpulmonary (?:o?edema|oedema)\b|\bcrepitations?\b|\bjvp\b/i.test(q)) return "acute-heart-failure";
@@ -1877,6 +1877,12 @@
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
     ["drug-rash-and-dress", /\bdrug (?:rash|eruption)\b/i, /\b(?:blister\w*|peel\w*|sjs|ten)\b/i],
+    // Each of these got a page without the safety line it needed (2026-12-21): "fever headache rt weakness, mri ring lesion" got
+    // leptospirosis (no "do not do an LP"), "postcoital bleed + visible cervical growth" got none (biopsy, not a Pap), and RSI with
+    // suxamethonium after burns got hyperkalaemia (no "use rocuronium").
+    ["brain-abscess", /^(?=[\s\S]*\bring(?:[- ]enhanc\w*)? (?:lesions?|enhanc\w*))(?=[\s\S]*\b(?:fever\w*|febrile|pyrexi\w*))/i, /\b(?:hiv|cd4|plwh|calcif\w*|scolex|cysticerc\w*|nc[cm])\b/i],
+    ["cervical-cancer-screening", /\b(?:visible|fungating|friable|ulcerat\w*|obvious)\b[^.?]{0,20}\bcervi(?:x|cal) (?:growth|mass|lesion|tumou?r)\b|\b(?:growth|mass) (?:on|over) (?:the )?cervix\b|\bcervi(?:x|cal) growth\b/i],
+    ["rapid-sequence-intubation", /^(?=[\s\S]*\b(?:rsi|rapid sequence|intubat\w*|induction)\b)(?=[\s\S]*\b(?:suxameth\w*|sux|scoline|succinylcholine)\b)/i],
     // "Known hypothyroidism, temperature 34C, bradycardia and altered sensorium" got the slow heart page (b036-08, 2026-12-20).
     ["myxoedema-coma", /^(?=[\s\S]*\b(?:hypothyroid\w*|myx\w*edema|on (?:levo)?thyrox\w*|eltroxin|thyronorm)\b)(?=[\s\S]*(?:\bhypotherm\w*|\b(?:temp\w*|t)\W{0,4}(?:2\d|3[0-4])(?:\.\d)?\b|\b(?:2\d|3[0-4])(?:\.\d)? ?(?:°|deg\w*)? ?c\b))(?=[\s\S]*\b(?:drows\w*|confus\w*|altered|obtund\w*|coma\w*|stupor\w*|unresponsive|sleepy|letharg\w*|gcs)\b)/i],
     ["hanging-and-strangulation", /^\s*hanging\s*$|\b(?:attempted|suicidal|after|partial|case of) hanging\b|\bhanging (?:attempt|case|patient|injury)\b/i],

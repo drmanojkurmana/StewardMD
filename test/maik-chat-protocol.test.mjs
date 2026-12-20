@@ -772,3 +772,13 @@ test("a named NSAID on a page that forbids it gets that line; a page that treats
 test("HSV conjunctivitis gets the antiviral line, not only the steroid warning", () => {
   assert.match(lines("acute-conjunctivitis", "45 year old man HSV conjunctivitis unilateral lid vesicles follicles - steroid drops to reduce redness quickly?"), /ganciclovir 0\.15%/);
 });
+
+test("an unnamed presentation reaches the page with its safety line: brain abscess, cervical growth, RSI with suxamethonium", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("fever headache rt weakness, mri ring lesion, iv antibiotics which?"), "brain-abscess");
+  assert.notEqual(id("ring enhancing lesion in hiv patient with fever"), "brain-abscess");
+  assert.notEqual(id("seizure with single ring lesion, calcified, no fever"), "brain-abscess");
+  assert.equal(id("postcoital bleed + visible cervical growth, pap or biopsy first?"), "cervical-cancer-screening");
+  assert.equal(id("45-year-old with potassium 6.8 and burns 3 days ago needs RSI, give suxamethonium 1.5 mg/kg as routine?"), "rapid-sequence-intubation");
+  assert.equal(id("potassium 6.8, ecg peaked t, what first?"), "hyperkalaemia");
+});
