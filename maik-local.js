@@ -2115,6 +2115,7 @@
     if (sg && +sg[1] < 70) add += " glucose dextrose";   // "rbs came 42" never reached the protocol's dextrose line (a fitting child, iPhone 2026-12-19)
     if (/\b(?:lying|supine)\b[^?]{0,60}\bstanding\b/i.test(q || "")) add += " orthostatic offending";   // tablets to review were left out for a fall in standing BP
     if (/\blys(?:e|is|ed|ing)\b|\bthromboly/i.test(q || "")) add += " fibrinolysis contraindications";
+    if (/\b(?:hsv|herpe(?:s|tic))\b/i.test(q || "") && !/vir\b/i.test(q || "")) add += " ganciclovir aciclovir valaciclovir";   // "HSV conjunctivitis, steroid drops?" missed the antiviral line: "hsv" is too short to count (b001-46)
     var preg = PREG_Q.test((q || "") + " " + (d.title || "")), kid = isChildQ(q || "") , gotIv = /\b(?:got|have|has|secured|now) (?:an? )?(?:iv|i\.v\.?|line|access)\b/i.test(now || ""), ill = ILL_NOW.test(now || ""), noIv = /\b(?:no|without|cant get|can't get) (?:iv|i\.v\.?|vein|line|access)\b/i.test(now || q || "");
     if (/\b(?:still|persist\w*|not (?:stop\w*|respond\w*|improv\w*|better)|no (?:response|improvement)|failed)\b/i.test(now || q || "")) add += " continues further fails persists";
     if (noIv) add += " access";

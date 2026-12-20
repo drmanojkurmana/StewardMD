@@ -766,3 +766,7 @@ test("a named NSAID on a page that forbids it gets that line; a page that treats
   assert.deepEqual(L.decisive(doc("hip-fracture"), "hip fracture can i give paracetamol"), []);
   for (const id of ["renal-colic-and-kidney-stones", "acute-gout", "osteoarthritis", "acute-pericarditis"]) assert.deepEqual(L.decisive(doc(id), "can i give diclofenac"), [], id);
 });
+
+test("HSV conjunctivitis gets the antiviral line, not only the steroid warning", () => {
+  assert.match(lines("acute-conjunctivitis", "45 year old man HSV conjunctivitis unilateral lid vesicles follicles - steroid drops to reduce redness quickly?"), /ganciclovir 0\.15%/);
+});
