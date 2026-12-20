@@ -803,8 +803,54 @@
     installOpeners("electrolytes", ["ELYTE"], "Electrolyte correction");
   };
 
+  /* Knowledge Library tabs owned by lazy modules (kbtabs1). ipathway.js and kb-protocols.js each add their own
+   * tab button to the Knowledge Library strip when they load. With lazy boot on, nothing loaded them until the
+   * tab was tapped, and the tab never appeared, so iPathway and Protocols vanished (2026-12-13 to 2026-12-20).
+   * This adds the same buttons, in the same places, while the module is still a stub; a tap loads the module
+   * and opens it. Once loaded, the module's own ensureTab finds the button and takes over its clicks. */
+  var kbTabDefs = [];
+  var kbTabWired = false;
+  function kbTabsFill() {
+    var body = D && D.getElementById("sbrefBody"); if (!body) return false;
+    var tabs = body.querySelector(".sbref-tabs"); if (!tabs) return true;
+    kbTabDefs.forEach(function (t) {
+      if (!G[t.global] || !G[t.global].__lazyBoot) return;        // real module loaded: it owns its tab
+      if (t.on && !t.on()) return;
+      if (tabs.querySelector("[" + t.attr + "]")) return;
+      var b = D.createElement("button");
+      b.type = "button"; b.className = "sbref-tab"; b.setAttribute(t.attr, "");
+      b.innerHTML = t.html();
+      var first = tabs.firstElementChild;
+      if (t.afterFirst && first && first.nextSibling) tabs.insertBefore(b, first.nextSibling); else tabs.appendChild(b);
+      tabs.classList.add("kbp-5");
+    });
+    var sc = tabs.scrollWidth > tabs.clientWidth + 1;
+    tabs.classList.toggle("can-scroll", sc);
+    return true;
+  }
+  function kbTab(def) {
+    kbTabDefs.push(def);
+    if (kbTabWired || !D || typeof D.addEventListener !== "function" || typeof D.getElementById !== "function") return;
+    kbTabWired = true;
+    D.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      for (var i = 0; i < kbTabDefs.length; i++) {
+        var d = kbTabDefs[i], stub = G[d.global];
+        if (stub && stub.__lazyBoot && t.closest("[" + d.attr + "]")) { e.preventDefault(); stub.open(); return; }
+      }
+    });
+    var tries = 0;
+    (function wire() {
+      var body = D.getElementById("sbrefBody");
+      if (!body || !G.MutationObserver) { if (tries++ < 120) setTimeout(wire, 250); return; }
+      new G.MutationObserver(function () { try { kbTabsFill(); } catch (e) {} }).observe(body, { childList: true });
+      try { kbTabsFill(); } catch (e2) {}
+    })();
+  }
+
   STUBS.ipathway = function () {
     installOpeners("ipathway", ["SMD_IPATHWAY"], "Interactive pathways");
+    try { kbTab({ global: "SMD_IPATHWAY", attr: "data-ip-tab", afterFirst: true, html: function () { return "iPathway"; } }); } catch (e) {}
   };
 
   STUBS.kb_protocols = function () {
@@ -814,6 +860,13 @@
         index: function () { return null; }
       }
     });
+    try {
+      kbTab({
+        global: "SMD_KBPROTO", attr: "data-kbp-tab",
+        on: function () { try { return !G.SMD_KBPROTO_FLAGS || G.SMD_KBPROTO_FLAGS.on(); } catch (e) { return true; } },
+        html: function () { var i = ""; try { i = (G.ICONS && G.ICONS.get) ? G.ICONS.get("list") : ""; } catch (e) {} return i + " Protocols"; }
+      });
+    } catch (e) {}
   };
 
   STUBS.fig_viewer = function () {
