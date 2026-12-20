@@ -150,6 +150,7 @@
       return;
     }
     if (el.autoplay || (el.hasAttribute && el.hasAttribute("autoplay"))) {
+      el.muted = true; el.playsInline = true;
       var pr = el.play && el.play();
       if (pr && pr.catch) pr.catch(function () {});
     }

@@ -181,7 +181,9 @@
   }
   function animSrc(base, canPlay) {
     var av1 = false;
-    try { av1 = !!(canPlay && canPlay('video/mp4; codecs="av01.0.05M.08"')); } catch (x) {}
+    // "maybe" is not enough: WebKit answers maybe for AV1 on phones with no AV1 decoder, and the
+    // clip then sits blank. Only a firm "probably" picks AV1; HEVC plays on every iPhone.
+    try { av1 = !!(canPlay && canPlay('video/mp4; codecs="av01.0.05M.08"') === "probably"); } catch (x) {}
     return base + (av1 ? ".av1.mp4" : ".mp4");
   }
 
@@ -238,6 +240,7 @@
     PLACE_PROFILES: PLACE_PROFILES,
     animBase: animBase,
     animSrc: animSrc,
+    playAnim: playAnim,
     zoomAt: PURE_MATH.zoomAt,
     bounds: PURE_MATH.bounds,
     clampPan: PURE_MATH.clampPan,
@@ -500,8 +503,8 @@
       '</div>' +
       (n > 1 ? '<span class="igl-vprog" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' : "") +
       '<button type="button" class="igl-vzoom" data-igl="vreset" aria-label="Reset zoom">100% · Reset</button>' +
-      '<figure class="igl-vfig"><div class="igl-vstage">' + (animBase(e)
-        ? '<video class="igl-vimg" autoplay loop muted playsinline disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video>'
+      '<figure class="igl-vfig"><div class="igl-vstage' + (animBase(e) ? " igl-anim-loading" : "") + '">' + (animBase(e)
+        ? '<video class="igl-vimg" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="' + esc(e.a || e.t) + '"></video><span class="igl-anim-orb" aria-hidden="true"></span>'
         : '<img class="igl-vimg" ' + libImgAttrs(e.s) + ' alt="' + esc(e.a || e.t) + '" draggable="false">') +
       (n > 1 ? '<button type="button" class="igl-vedge igl-vedge-l" data-igl="vprev" aria-label="Previous image"' + (S.vi <= 0 ? " disabled" : "") + ">" + ICON_CHEV_L + "</button>" +
         '<button type="button" class="igl-vedge igl-vedge-r" data-igl="vnext" aria-label="Next image"' + (S.vi >= n - 1 ? " disabled" : "") + ">" + ICON_CHEV_R + "</button>" : "") +
@@ -649,17 +652,67 @@
     if (cv) cv.hidden = true;
   }
 
-  /* Bundled build: plain paths. SMD_REMOTE_MEDIA build: the poster and the video come from R2 as blob URLs. */
+  /* Bundled build: plain paths. SMD_REMOTE_MEDIA build: the poster and the video come from R2 as blob URLs.
+     Playback must start AFTER the src lands: in the remote build the blob URL arrives asynchronously, and
+     play() called before that (the old code) rejects with no source, after which WebKit does not honour the
+     autoplay attribute for a src set later - every animation sat blank on the phone (owner 2026-12-21).
+     So: muted/playsInline as properties, play() on src-set and on canplay, and if the chosen codec fails
+     to load or decode, fall back once to the other file (AV1 <-> HEVC). The poster stays if both fail. */
   function playAnim(vid, e) {
+    if (!vid) return;
     var base = animBase(e), RM = G.SMD_REMOTE_MEDIA, remote = G.SMD_REMOTE_MEDIA_ON === 1;
-    function put(path, attr) {
-      var p = RM && RM.key(path, { remoteBundle: remote });
-      if (!p) { vid[attr] = imgUrl(path); return; }
-      RM.load(p).then(function (u) { if (vid.isConnected) vid[attr] = u; }, function () {});
+    vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.loop = true; vid.autoplay = true;
+    try { vid.preload = "auto"; } catch (x) {}
+    var first = animSrc(base, function (t) { return vid.canPlayType(t); });
+    var second = first.slice(-8) === ".av1.mp4" ? base + ".mp4" : base + ".av1.mp4";
+    var tried = {};
+    var stage = vid.parentNode;
+    function setLoading(on) {
+      if (stage && stage.classList) stage.classList.toggle("igl-anim-loading", !!on);
     }
-    put(e.s, "poster");
-    put(animSrc(base, function (t) { return vid.canPlayType(t); }), "src");
-    try { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (x) {}
+    function start() {
+      if (!vid.isConnected || !vid.getAttribute("src")) return;
+      vid.muted = true;
+      try {
+        var pr = vid.play();
+        if (pr && pr.then) pr.then(function () { setLoading(false); }, function (err) {
+          if (err && err.name === "NotSupportedError") fallback();
+        });
+      } catch (x) { fallback(); }
+    }
+    function fallback() {
+      if (!vid.isConnected) return;
+      if (tried[second]) { setLoading(false); return; }   // both files failed: poster only, no orb forever
+      tried[second] = 1;
+      put(second);
+    }
+    function put(path) {
+      tried[path] = 1;
+      var p = RM && RM.key(path, { remoteBundle: remote });
+      if (!p) { vid.src = imgUrl(path); start(); return; }
+      RM.load(p).then(function (u) {
+        if (!vid.isConnected) return;
+        vid.src = u;
+        start();
+      }, function () { fallback(); });
+    }
+    function putPoster(path) {
+      var p = RM && RM.key(path, { remoteBundle: remote });
+      if (!p) { vid.poster = imgUrl(path); return; }
+      RM.load(p).then(function (u) { if (vid.isConnected) vid.poster = u; }, function () {});
+    }
+    vid.addEventListener("error", fallback);
+    vid.addEventListener("canplay", function () { setLoading(false); start(); });
+    vid.addEventListener("playing", function () { setLoading(false); });
+    vid.addEventListener("waiting", function () { setLoading(true); });
+    if (vid.parentNode) vid.parentNode.addEventListener("pointerdown", function () { if (vid.paused) start(); });
+    // Watchdog: a codec the phone claims but cannot decode can stall with no error event.
+    var watchdog = setTimeout(function () {
+      if (vid.isConnected && vid.paused && vid.readyState < 3) fallback();
+    }, 8000);
+    if (watchdog && watchdog.unref) watchdog.unref();
+    putPoster(e.s);
+    put(first);
   }
   function bindViewerTouch(v) {
     if (v._cleanup) { try { v._cleanup(); } catch (x) {} }
@@ -1138,4 +1191,4 @@
   }
 
   G.SMD_IMGLIB = { enabled: enabled, redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksFor: redrawLinksFor, open: open, close: close, back: back, isOpen: isOpen, related: related, strip: strip, inline: inline, placed: placed, openList: openList, _blocks: blocksOf, _pure: PURE, _state: viewerState };
-})(typeof window !== "undefined" ? window : this);
+})(typeof window !== "undefined" ? window : globalThis);
