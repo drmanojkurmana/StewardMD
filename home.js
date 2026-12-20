@@ -5960,8 +5960,7 @@
   var _mkdRaf = 0, _mkdState = null, _mkdOnRz = null, _mkdCueFn = null, _mkdOnTap = null, _mkdResume = null, _mkdOnVis = null;
   /* MaiK companion v2 (owner, 2026-09-25: "redesign him ... more professional, more lively and
    * understanding ... I will select one from 3"). maik-companion.js draws three styles on one engine;
-   * localStorage smd_maik_doc_style picks attending | oncall | bot, and "classic" (the default until
-   * the owner chooses) keeps the Fable pixel doctor below. _mkc is the mounted companion, if any. */
+   * localStorage smd_maik_doc_style picks attending | oncall | bot, and "classic" keeps the Fable pixel doctor below. _mkc is the mounted companion, if any. */
   var _mkc = null;
   function maikDocStyle() { try { var v = localStorage.getItem("smd_maik_doc_style"); return !v && window.MaiKMotion ? "attending" : (v === "attending" || v === "oncall" || v === "bot") ? v : "classic"; } catch (e) { return "classic"; } }
   function maikCompanionStop() { if (_mkc) { try { _mkc.destroy(); } catch (e) {} _mkc = null; } }
@@ -10472,7 +10471,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { toast("Deleted"); } catch (e) {}
       });
     });
-    /* ---- MaiK buddy chooser. Classic stays the default until the owner picks one of the three. ---- */
+    /* ---- MaiK buddy chooser. The saved choice takes priority. ---- */
     var MAIK_BD_SHORT = { attending: "Attending", oncall: "On-Call", bot: "Bot", classic: "Classic", off: "Standing" };
     function maikBuddyChoice() { return maikLiveDocOn() ? maikDocStyle() : "off"; }
     function maikBuddyThumb(v) {
@@ -10489,7 +10488,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         ["attending", C ? C.LABEL.attending : "Dr. MaiK, Attending", C ? C.BLURB.attending : ""],
         ["oncall", C ? C.LABEL.oncall : "Dr. MaiK, On-Call", C ? C.BLURB.oncall : ""],
         ["bot", C ? C.LABEL.bot : "MaiK Bot", C ? C.BLURB.bot : ""],
-        ["classic", "Classic pixel doctor (default)", "The original pixel doctor: walks, jumps and waves."],
+        ["classic", "Classic pixel doctor", "The original pixel doctor: walks, jumps and waves."],
         ["off", "Standing buddy", "A quiet Stetho Buddy who stays in one place."]
       ].filter(function (o) { return C || o[0] === "classic" || o[0] === "off"; });
       el.innerHTML = '<div class="maik-me-hd"><button type="button" class="maik-me-back" id="maikBdBack" aria-label="Back to conversations">&#8249;</button><b>MaiK buddy</b></div>' +

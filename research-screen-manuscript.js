@@ -30,7 +30,7 @@
     var strip = SMD.stripRawErrorText;
     if (typeof strip === "function") {
       try { s = strip(s); } catch (eClean) { s = ""; }
-    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
       s = "";
     }
     if (!s) return fallback || "";
@@ -1532,7 +1532,7 @@
     if (needsIec) {
       var iecSt = String(st.iecStatus || "none").toLowerCase();
       var iecRef = String(st.iecRef || "").replace(/^\s+|\s+$/g, "");
-      var iecJunk = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i.test(iecRef) || /\/0{3,}$/.test(iecRef) || iecRef.length < 4));
+      var iecJunk = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
       var iecBlankApproved = (iecSt === "approved" && !iecRef);
       var manObjIec = st.manuscript || null;
       var manHasIec = !!(manObjIec && (manObjIec.iecWaiver || (manObjIec.iecLetterMeta && manObjIec.iecLetterMeta.fileName)));
@@ -1918,13 +1918,16 @@
       if (/thesis text is required/i.test(msg)) {
         return { message: "Upload or paste your thesis text first before drafting from a thesis." };
       }
-      return { message: msg || fallbackMsg || "Check the section text and try again." };
+      return { message: cleanErrMsg(msg, fallbackMsg || "Check the section text and try again.") };
     }
     if (code === "manuscript_not_found" || code === "section_not_found") {
       return { message: "Write a few lines first or save this section before asking MaiK." };
     }
     if (code === "invalid_draft") {
-      return { message: msg || "MaiK's draft did not pass safety checks. Try again." };
+      return { message: cleanErrMsg(msg, "MaiK's draft did not pass safety checks. Try again.") };
+    }
+    if (err && typeof err === "object" && err.message) {
+      return { message: cleanErrMsg(err.message, fallbackMsg || "Could not complete this step. Check your connection and try again."), code: err.code, status: err.status };
     }
     return err;
   }
@@ -9331,9 +9334,11 @@
       "#researchMD .rmd-maik-compare-ex-title { font: 700 13px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-maik-compare-example p { margin: 0; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-maik-compare-example strong { color: var(--rmd-ink); }",
-      "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; background: var(--rmd-panel); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
-      "#researchMD .rmd-man-phone-btn { flex: 1; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
+      "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; gap: 4px; background: var(--rmd-panel); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-man-phone-btn { flex: 1 1 auto; min-width: max-content; white-space: nowrap; overflow: visible; text-overflow: clip; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px 10px; border-radius: 6px; cursor: pointer; }",
       "#researchMD .rmd-man-phone-btn.rmd-seg-active { background: var(--rmd-panel); color: var(--rmd-ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }",
+      "@media (max-width: 390px) { #researchMD .rmd-man-phone-btn { font-size: 12.5px; padding: 7px 8px; } }",
+      "@media (max-width: 340px) { #researchMD .rmd-man-phone-bar { flex-wrap: wrap; } }",
       "#researchMD .rmd-man-split { display: flex; flex: 1; min-height: 0; overflow: hidden; }",
       "#researchMD .rmd-man-left { flex: 0 0 340px; border-right: 1px solid var(--rmd-line); display: flex; flex-direction: column; overflow-y: auto; background: var(--rmd-panel); }",
       "#researchMD .rmd-man-right { flex: 1; overflow-y: auto; padding: 18px 22px 40px; background: var(--rmd-bg); display: flex; flex-direction: column; gap: 16px; }",
@@ -12188,6 +12193,7 @@
     },
     _loadCasePromise: loadCasePromise,
     _mapPoError: mapPoError,
+    _manuscriptAiError: manuscriptAiError,
     _clearPoPoll: clearPoPoll,
     _pollPoJob: pollPoJob,
     _cancelPoJob: cancelPoJob,

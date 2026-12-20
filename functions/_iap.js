@@ -238,6 +238,7 @@ function timingSafeStrEq(a, b) {
 
 function readDerNode(bytes, offset) {
   if (offset >= bytes.length) throw new Error("asn1-eof");
+  if (offset + 1 >= bytes.length) throw new Error("asn1-truncated");
   const tag = bytes[offset];
   let lenByte = bytes[offset + 1];
   let headerLen = 2;
@@ -247,7 +248,7 @@ function readDerNode(bytes, offset) {
   } else {
     const numOctets = lenByte & 0x7f;
     if (numOctets === 0 || numOctets > 4 || offset + 2 + numOctets > bytes.length) throw new Error("asn1-bad-len");
-    for (let i = 0; i < numOctets; i++) len = (len << 8) | bytes[offset + 2 + i];
+    for (let i = 0; i < numOctets; i++) len = len * 256 + bytes[offset + 2 + i];
     headerLen = 2 + numOctets;
   }
   const start = offset + headerLen;
@@ -319,12 +320,19 @@ function parseDerTime(tag, content) {
     while (s[idx] >= "0" && s[idx] <= "9") { frac += s[idx]; idx++; }
     ms = parseInt((frac + "000").slice(0, 3), 10) || 0;
   }
+  if (!(mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31 && hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59 && ss >= 0 && ss <= 59)) throw new Error("x509-bad-time-range");
   let t = Date.UTC(year, mo - 1, dy, hh, mm, ss, ms);
-  if (s[idx] === "+" || s[idx] === "-") {
+  const dt0 = new Date(t);
+  if (dt0.getUTCFullYear() !== year || dt0.getUTCMonth() !== mo - 1 || dt0.getUTCDate() !== dy) throw new Error("x509-bad-time-date");
+  if (s[idx] === "Z") {
+    idx++;
+  } else if (s[idx] === "+" || s[idx] === "-") {
     const sign = s[idx] === "+" ? 1 : -1;
     const oh = parseInt(s.slice(idx + 1, idx + 3), 10) || 0;
     const om = parseInt(s.slice(idx + 3, idx + 5), 10) || 0;
     t -= sign * ((oh * 60 + om) * 60000);
+  } else {
+    throw new Error("x509-bad-time-tz");
   }
   return t;
 }
@@ -335,6 +343,7 @@ function ecdsaDerToRaw(sigContent, curveBytes) {
   const rn = readDerNode(sigContent, seq.start);
   const sn = readDerNode(sigContent, rn.totalEnd);
   if (rn.tag !== 0x02 || sn.tag !== 0x02) throw new Error("ecdsa-sig-not-ints");
+  if (sn.totalEnd !== seq.end || seq.totalEnd !== sigContent.length) throw new Error("ecdsa-sig-trailing-bytes");
   const out = new Uint8Array(curveBytes * 2);
   const coords = [sigContent.slice(rn.start, rn.end), sigContent.slice(sn.start, sn.end)];
   for (let c = 0; c < 2; c++) {
@@ -354,6 +363,7 @@ function parseX509Cert(derBytes) {
   const u = derBytes instanceof Uint8Array ? derBytes : new Uint8Array(derBytes);
   const cert = readDerNode(u, 0);
   if (cert.tag !== 0x30) throw new Error("x509-not-seq");
+  if (cert.totalEnd !== u.length) throw new Error("x509-trailing-bytes");
   const tbs = readDerNode(u, cert.start);
   if (tbs.tag !== 0x30) throw new Error("x509-tbs-not-seq");
   const tbsRaw = u.slice(tbs.offset, tbs.totalEnd);
@@ -383,7 +393,41 @@ function parseX509Cert(derBytes) {
   const spki = readDerNode(u, subject.totalEnd);
   if (spki.tag !== 0x30) throw new Error("x509-spki-not-seq");
   const spkiRaw = u.slice(spki.offset, spki.totalEnd);
-  return { der: u, tbsRaw, spkiRaw, notBeforeMs, notAfterMs, sigAlgOid, sigBytes: sigBytes };
+  let isCa = false;
+  {
+    let epos = spki.totalEnd;
+    while (epos < tbs.end) {
+      const enode = readDerNode(u, epos);
+      if (enode.tag === 0xa3) {
+        const extSeq = readDerNode(u, enode.start);
+        if (extSeq.tag === 0x30) {
+          let xpos = extSeq.start;
+          while (xpos < extSeq.end) {
+            const ext = readDerNode(u, xpos);
+            if (ext.tag !== 0x30) break;
+            const eoid = readDerNode(u, ext.start);
+            const oidStr = derOidToString(u.slice(eoid.start, eoid.end));
+            let vpos = eoid.totalEnd;
+            let vnode = vpos < ext.end ? readDerNode(u, vpos) : null;
+            if (vnode && vnode.tag === 0x01) { vpos = vnode.totalEnd; vnode = vpos < ext.end ? readDerNode(u, vpos) : null; }
+            if (oidStr === "2.5.29.19" && vnode && vnode.tag === 0x04) {
+              const bcBytes = u.slice(vnode.start, vnode.end);
+              const bcSeq = readDerNode(bcBytes, 0);
+              if (bcSeq.tag === 0x30 && bcSeq.start < bcSeq.end) {
+                const first = readDerNode(bcBytes, bcSeq.start);
+                if (first.tag === 0x01 && first.end > first.start && bcBytes[first.start] !== 0) isCa = true;
+              }
+            }
+            xpos = ext.totalEnd;
+            if (isCa) break;
+          }
+        }
+        break;
+      }
+      epos = enode.totalEnd;
+    }
+  }
+  return { der: u, tbsRaw, spkiRaw, notBeforeMs, notAfterMs, sigAlgOid, sigBytes: sigBytes, isCa: isCa };
 }
 
 const X509_SIG_ALGS = {
@@ -444,11 +488,15 @@ function bytesToHex(bytes) {
 // last cert pinned by DER SHA-256 to Apple Root CA - G3 (or a test-injected
 // trusted root), and each cert signature verified with its parent's key.
 async function verifyX5cChain(derList, opts, subtle) {
+  if (derList.length > 6) return { ok: false, status: 401, reason: "x5c-chain-too-long" };
   let parsed;
   try {
     parsed = derList.map((d) => parseX509Cert(d));
   } catch (e) {
     return { ok: false, status: 401, reason: "invalid-x5c-cert" };
+  }
+  for (let i = 1; i < parsed.length; i++) {
+    if (parsed[i].isCa !== true) return { ok: false, status: 401, reason: "invalid-x5c-ca-constraint" };
   }
   const nowMs = typeof opts.nowMs === "number" ? opts.nowMs : Date.now();
   for (let i = 0; i < parsed.length; i++) {

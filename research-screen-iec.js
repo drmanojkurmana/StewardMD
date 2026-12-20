@@ -71,6 +71,9 @@
     if (!store || !store.get || !projectId) return Promise.resolve("none");
     return store.get(projectId, "iec", "iec").then(function (v) {
       var rec = normRecord(v);
+      var refVal = String(rec.reference || "").trim();
+      if (rec.status === "approved" && (!refVal || checkJunkIecRef(refVal))) return "none";
+      if (rec.status === "waiver" && refVal && checkJunkIecRef(refVal)) return "none";
       return rec.status;
     }).catch(function () { return "none"; });
   }
@@ -129,11 +132,11 @@
 
   function cleared() { return st.rec.status === "approved" || st.rec.status === "waiver"; }
 
-  var JUNK_IEC_RE = /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i;
+  var JUNK_IEC_RE = /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i;
   function checkJunkIecRef(val) {
     var s = String(val || "").trim();
     if (!s) return false;
-    return /(.)\1{4,}/.test(s) || /^(.)\1{2,}$/i.test(s) || JUNK_IEC_RE.test(s) || /\/0{3,}$/.test(s) || s.length < 4;
+    return /(.)\1{4,}/.test(s) || /^(.)\1{2,}$/i.test(s) || JUNK_IEC_RE.test(s) || /[\/_\s-]0{3,}$/.test(s) || s.length < 4;
   }
   SMD.isJunkIecRef = checkJunkIecRef;
 
@@ -189,7 +192,8 @@
     sel += '</select>';
     h.push('<div class="rmd-field"><label for="rmdIecStatus">Status</label>' + sel + '</div>');
     h.push('<div class="rmd-field"><label for="rmdIecRef">Approval or permission reference</label>');
-    h.push('<input type="text" id="rmdIecRef" data-rmd-iec-field="reference" value="' + esc(st.rec.reference) + '" autocomplete="off" placeholder="Letter number from the committee"></div>');
+    h.push('<input type="text" id="rmdIecRef" data-rmd-iec-field="reference" value="' + esc(st.rec.reference) + '" autocomplete="off" placeholder="Letter number from the committee">' +
+      '<div id="rmdIecRefAlert">' + (isJunkRef ? '<p class="rmd-banner rmd-banner-warn" role="status" style="margin:6px 0 0"><strong>Check this reference:</strong> Looks like a placeholder. Enter the real committee letter number (e.g. IEC/INST/2026/014) or leave blank.</p>' : "") + '</div></div>');
     h.push('<div class="rmd-field"><label for="rmdIecDate">Date on the letter</label>');
     h.push('<input type="date" id="rmdIecDate" data-rmd-iec-field="date" value="' + esc(st.rec.date) + '"></div>');
     h.push('</div>');
@@ -257,8 +261,14 @@
           st.saved = false;
           var alertsEl = c.querySelector("#rmdIecLiveAlerts");
           if (alertsEl) alertsEl.innerHTML = ethicsAlertsHtml(st.rec);
+          var refNow = String(st.rec.reference || "").trim();
+          var junkNow = checkJunkIecRef(refNow);
+          var refAlertEl = c.querySelector("#rmdIecRefAlert");
+          if (refAlertEl) {
+            refAlertEl.innerHTML = junkNow ? '<p class="rmd-banner rmd-banner-warn" role="status" style="margin:6px 0 0"><strong>Check this reference:</strong> Looks like a placeholder. Enter the real committee letter number (e.g. IEC/INST/2026/014) or leave blank.</p>' : "";
+          }
           var keepEl = c.querySelector("#rmdIecKeepNote");
-          if (keepEl) keepEl.style.display = (cleared() && !checkJunkIecRef(String(st.rec.reference || "").trim())) ? "" : "none";
+          if (keepEl) keepEl.style.display = (cleared() && !junkNow && (st.rec.status !== "approved" || !!refNow)) ? "" : "none";
           save();
         };
       }

@@ -37,7 +37,10 @@ test("stripRawErrorText is exposed on SMD and strips raw JS/server leaks", () =>
     "connect ETIMEDOUT 10.0.0.1:443",
     "getaddrinfo ENOTFOUND api.example.internal",
     "Error: something broke\n    at Object.<anonymous> (app.js:10:5) - stack trace",
-    "failed with code: 500"
+    "failed with code: 500",
+    "Request failed (502)",
+    "500 Internal Server Error",
+    "Cannot read properties of undefined"
   ];
   for (const raw of rawLeaks) {
     assert.equal(strip(raw), "", `expected strip to blank: ${raw}`);
@@ -109,6 +112,46 @@ test("manuscript _mapPoError sanitizes raw messages and keeps plain guidance", (
     mapPoError({ code: "ceiling_input_tokens", message: "Input for outline exceeds the model limit. Trim quotes and try again." }),
     "Input for outline exceeds the model limit. Trim quotes and try again."
   );
+});
+
+test("manuscript _manuscriptAiError executed: raw HTTP and JS engine messages never surface", () => {
+  globalThis.window = globalThis;
+  if (!globalThis.document) {
+    globalThis.document = {
+      head: { appendChild: () => {} },
+      body: { contains: () => true },
+      getElementById: () => null,
+      createElement: () => ({ style: {}, setAttribute: () => {} })
+    };
+  }
+  if (!globalThis.localStorage) {
+    globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+  }
+  globalThis.SMD_RESEARCH = SMD;
+  const src = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
+  new Function("window", "global", src)(globalThis, globalThis);
+  const aiError = globalThis.SMD_RESEARCH.screens.manuscript._manuscriptAiError;
+  assert.equal(typeof aiError, "function");
+
+  const generic = aiError({ code: "other", message: "Request failed (502)" }, "Fallback guidance here.");
+  assert.equal(generic.message, "Fallback guidance here.");
+  assert.ok(!/502/.test(generic.message));
+
+  const leading = aiError({ code: "other", message: "500 Internal Server Error" });
+  assert.ok(!/500/.test(leading.message), leading.message);
+  assert.ok(!/Internal Server Error/.test(leading.message), leading.message);
+
+  const jsEngine = aiError({ message: "Cannot read properties of undefined (reading 'manuscript')" });
+  assert.ok(!/Cannot read propert/.test(jsEngine.message), jsEngine.message);
+
+  const invalidBody = aiError({ code: "invalid_body", message: "Request failed (502)" }, "Check the section text and try again.");
+  assert.equal(invalidBody.message, "Check the section text and try again.");
+
+  const invalidDraft = aiError({ code: "invalid_draft", message: "500 Internal Server Error" });
+  assert.equal(invalidDraft.message, "MaiK's draft did not pass safety checks. Try again.");
+
+  const plain = aiError({ code: "invalid_body", message: "Please shorten the section and try again." });
+  assert.equal(plain.message, "Please shorten the section and try again.");
 });
 
 test("manuscript and checklist screens contain none of the audited raw leak patterns", () => {

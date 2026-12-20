@@ -16,7 +16,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
+import { createRequire } from "node:module";
 import { verifyGooglePlayRtdn } from "../functions/_iap.js";
+
+const require = createRequire(import.meta.url);
+const SMD = require("../research.js");
+const SUB = require("../research-submission.js");
 
 const ROOT = process.cwd();
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -49,9 +55,10 @@ test("WARN 2: checklist exportCsv warns when unloaded and drafts incomplete CSVs
     /"Checklist items have not loaded yet\. Tap Retry and try again\.", "warn"/
   );
   assert.match(checklistSrc, /var remCount = remainingRequiredCount\(\);/);
-  assert.match(checklistSrc, /var isDraft = !st\.approved \|\| remCount > 0;/);
+  assert.match(checklistSrc, /var isDraft = !st\.approved \|\| remCount !== 0;/);
   assert.match(checklistSrc, /"-checklist" \+ \(isDraft \? "-draft" : ""\) \+ "\.csv"/);
-  assert.match(checklistSrc, /Draft checklist CSV ready \(not yet approved; /);
+  assert.match(checklistSrc, /Draft checklist CSV ready \(checklist items still incomplete\)\./);
+  assert.match(checklistSrc, /Draft checklist CSV ready \(" \+ remCount \+ " required item"/);
   /* Unresolved-token export block stays intact. */
   assert.match(checklistSrc, /Export blocked: checklist CSV contains unresolved analysis tokens\./);
   /* Button copy unchanged. */
@@ -65,11 +72,10 @@ test("WARN 3: cover letter ethics wording comes from the IEC record, not hardcod
   const handler = researchSrc.slice(start, end);
   assert.doesNotMatch(handler, /"Institutional Ethics Committee"/);
   assert.doesNotMatch(handler, /"Written informed consent obtained from patient\."/);
-  assert.match(handler, /iecRec\.board \|\| iecRec\.committee \|\| iecRec\.iecName/);
-  assert.match(handler, /"as recorded on the Ethics step"/);
-  assert.match(handler, /"Consent status as recorded on the Ethics step\."/);
-  assert.match(handler, /iecStatus === "waiver"/);
-  assert.match(handler, /notRequired: true/);
+  assert.doesNotMatch(handler, /"Consent status as recorded on the Ethics step\."/);
+  assert.match(handler, /buildCoverEthicsArg\(iecRec, iecStatus, iecRef\)/);
+  assert.match(researchSrc, /number: ref/);
+  assert.match(researchSrc, /iecRec\.number \|\| iecRec\.approvalNumber/);
 });
 
 test("WARN 4: billing header drops stale scaffold labels", () => {
@@ -104,6 +110,208 @@ test("WARN 4: verifyGooglePlayRtdn fails closed when PLAY_RTDN_TOKEN is unset", 
   assert.equal(wrong.ok, false);
   assert.equal(wrong.status, 401);
   assert.equal(wrong.reason, "invalid-rtdn-token");
+});
+
+test("behavioural: buildCoverEthicsArg feeds SUB.declarations with the real IEC reference", () => {
+  assert.equal(typeof SMD.p2.buildCoverEthicsArg, "function");
+  const build = SMD.p2.buildCoverEthicsArg;
+
+  const approvedArg = build(
+    { status: "approved", reference: "IEC/INST/2026/014", date: "2026-01-10" },
+    "approved",
+    "IEC/INST/2026/014"
+  );
+  assert.equal(approvedArg.number, "IEC/INST/2026/014");
+  assert.equal(approvedArg.board, "");
+  const approvedDecl = SUB.declarations({
+    funding: "Self funded.", conflicts: "None.", ethics: approvedArg,
+    dataAvailability: "On request.", aiUse: { used: false }
+  });
+  assert.ok(approvedDecl.text.includes("Ethics reference IEC/INST/2026/014."), approvedDecl.text);
+  assert.ok(!approvedDecl.text.includes("as recorded on the Ethics step"), approvedDecl.text);
+
+  const boardArg = build(
+    { status: "approved", board: "Institutional Ethics Committee", consent: "Written consent obtained.", reference: "IEC/1" },
+    "approved",
+    "IEC/1"
+  );
+  const boardDecl = SUB.declarations({ ethics: boardArg });
+  assert.ok(boardDecl.text.includes("Reviewed by Institutional Ethics Committee (IEC/1)."), boardDecl.text);
+  assert.ok(boardDecl.text.includes("Consent: Written consent obtained."), boardDecl.text);
+
+  const waiverArg = build({ status: "waiver", reference: "WVR/2026/7" }, "waiver", "WVR/2026/7");
+  assert.equal(waiverArg.notRequired, true);
+  const waiverDecl = SUB.declarations({ ethics: waiverArg });
+  assert.ok(waiverDecl.text.includes("Ethics review was not required."), waiverDecl.text);
+  assert.ok(waiverDecl.text.includes("(WVR/2026/7)"), waiverDecl.text);
+
+  const emptyDecl = SUB.declarations({ ethics: build(null, "none", "") });
+  assert.equal(emptyDecl.ethics.status, "missing");
+  assert.ok(emptyDecl.missing.includes("Ethics"), emptyDecl.text);
+});
+
+function bootVmEnv(extraCtx) {
+  const bag = {};
+  const ctx = Object.assign({
+    console,
+    Promise,
+    Error,
+    Object,
+    Array,
+    RegExp,
+    String,
+    Number,
+    Boolean,
+    Math,
+    Date,
+    JSON,
+    TextDecoder,
+    setInterval,
+    clearInterval,
+    localStorage: {
+      getItem: (k) => (Object.prototype.hasOwnProperty.call(bag, k) ? bag[k] : null),
+      setItem: (k, v) => { bag[k] = String(v); },
+      removeItem: (k) => { delete bag[k]; }
+    },
+    document: {
+      head: { appendChild: () => {} },
+      body: { contains: () => true },
+      getElementById: () => null,
+      createElement: () => ({ style: {}, setAttribute: () => {} }),
+      querySelector: () => null,
+      querySelectorAll: () => []
+    },
+    RMDStore: { get: () => Promise.resolve(null) }
+  }, extraCtx || {});
+  ctx.window = ctx;
+  ctx.self = ctx;
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  return ctx;
+}
+
+test("behavioural: manuscript 8s timer shows Retry and a late resolution does not overwrite", async () => {
+  const timers = [];
+  let nextId = 1;
+  const deferred = {};
+  deferred.promise = new Promise((resolve) => { deferred.resolve = resolve; });
+  const ctx = bootVmEnv({
+    setTimeout: (fn, ms) => { const id = nextId++; timers.push({ fn, ms, id }); return id; },
+    clearTimeout: (id) => {
+      const i = timers.findIndex((t) => t.id === id);
+      if (i >= 0) timers.splice(i, 1);
+    },
+    SMD_RESEARCH: {
+      screens: {},
+      esc: (s) => String(s == null ? "" : s),
+      store: {
+        getProject: () => ({ id: "p1", title: "Timer Study" }),
+        getActiveProject: () => ({ id: "p1", title: "Timer Study" }),
+        getState: () => ({ runs: {} })
+      },
+      api: { request: () => deferred.promise },
+      p2: {
+        loadingHtml: (t) => "<div>" + t + "</div>",
+        fileSlug: (s) => String(s || "doc").toLowerCase().replace(/[^a-z0-9]+/g, "-")
+      },
+      ai: { state: () => ({ busy: false }), barHtml: () => "", bind: () => {} }
+    }
+  });
+  ctx.SMD = ctx.SMD_RESEARCH;
+  vm.runInContext(manuscriptSrc, ctx, { filename: "research-screen-manuscript.js" });
+
+  const container = { innerHTML: "", querySelector: () => null, querySelectorAll: () => [] };
+  ctx.SMD_RESEARCH.screens.manuscript.render(container, {});
+  assert.ok(container.innerHTML.includes("Loading manuscript"), container.innerHTML.slice(0, 200));
+  const timer = timers.find((t) => t.ms === 8000);
+  assert.ok(timer, "8000ms load timer was not registered");
+
+  timer.fn();
+  assert.ok(
+    container.innerHTML.includes("Manuscript took too long to load. Check your connection and tap Retry."),
+    container.innerHTML.slice(0, 400)
+  );
+  assert.ok(container.innerHTML.includes('data-rmd-action="man-retry"'), container.innerHTML.slice(0, 400));
+  const afterTimeout = container.innerHTML;
+
+  deferred.resolve({
+    manuscript: {
+      id: "m1", version: 1, status: "draft", title: "Late Title",
+      sections: [{ id: "abstract", heading: "Abstract", text: "Late resolving words." }]
+    }
+  });
+  await new Promise((r) => setImmediate(r));
+  await new Promise((r) => setImmediate(r));
+  assert.equal(container.innerHTML, afterTimeout);
+});
+
+function bootChecklistEnv() {
+  const notices = [];
+  const downloads = [];
+  SMD.p2.flashNotice = (container, msg, kind) => { notices.push({ msg, kind }); };
+  SMD.p2.downloadText = (name, content) => { downloads.push({ name, content }); return Promise.resolve(); };
+  SMD.p2.friendlyError = () => ({ message: "Download failed. Try again." });
+  SMD.store = {
+    getActiveProject: () => ({ id: "p1", title: "My Study" }),
+    getProject: () => ({ id: "p1", title: "My Study" })
+  };
+  const ctx = bootVmEnv({
+    setTimeout,
+    clearTimeout,
+    SMD_RESEARCH: SMD,
+    SMD_RESEARCH_CHECKLIST: { toCsv: () => "num,text\n1,Hello" }
+  });
+  ctx.SMD = ctx.SMD_RESEARCH;
+  vm.runInContext(checklistSrc, ctx, { filename: "research-screen-checklist.js" });
+  return { notices, downloads, checklist: ctx.SMD_RESEARCH.screens.checklist };
+}
+
+async function runExport(env, filled, approved) {
+  const st = env.checklist._getState();
+  st.filled = filled;
+  st.approved = approved;
+  env.notices.length = 0;
+  env.downloads.length = 0;
+  env.checklist._exportCsv();
+  await new Promise((r) => setImmediate(r));
+  await new Promise((r) => setImmediate(r));
+}
+
+test("behavioural: checklist exportCsv executed for unloaded, incomplete, empty and complete states", async () => {
+  const env = bootChecklistEnv();
+  assert.equal(typeof env.checklist._exportCsv, "function");
+
+  await runExport(env, null, false);
+  assert.equal(env.downloads.length, 0);
+  assert.equal(env.notices.length, 1);
+  assert.equal(env.notices[0].kind, "warn");
+  assert.ok(env.notices[0].msg.includes("Checklist items have not loaded yet."), env.notices[0].msg);
+
+  await runExport(env, { items: [{ num: 1, status: "partial", filled: "" }, { num: 2, status: "partial", filled: "" }] }, true);
+  assert.equal(env.downloads.length, 1);
+  assert.ok(env.downloads[0].name.endsWith("-checklist-draft.csv"), env.downloads[0].name);
+  assert.ok(!env.notices[0].msg.includes("not yet approved"), env.notices[0].msg);
+  assert.ok(env.notices[0].msg.includes("required items left"), env.notices[0].msg);
+
+  await runExport(env, { items: [] }, true);
+  assert.equal(env.downloads.length, 1);
+  assert.ok(env.downloads[0].name.endsWith("-checklist-draft.csv"), env.downloads[0].name);
+  assert.ok(!env.notices[0].msg.includes("not yet approved"), env.notices[0].msg);
+  assert.ok(env.notices[0].msg.includes("checklist items still incomplete"), env.notices[0].msg);
+
+  await runExport(env, { items: [{ num: 1, status: "auto", filled: "Done" }] }, true);
+  assert.equal(env.downloads.length, 1);
+  assert.ok(env.downloads[0].name.endsWith("-checklist.csv"), env.downloads[0].name);
+  assert.ok(!env.downloads[0].name.endsWith("-checklist-draft.csv"), env.downloads[0].name);
+  assert.equal(env.notices[0].msg, "Your file is ready to save or share.");
+
+  await runExport(env, { items: [{ num: 1, status: "partial", filled: "" }] }, false);
+  assert.ok(env.downloads[0].name.endsWith("-checklist-draft.csv"), env.downloads[0].name);
+  assert.ok(env.notices[0].msg.includes("not yet approved; 1 required item left"), env.notices[0].msg);
+
+  await runExport(env, { items: [{ num: 1, status: "auto", filled: "Done" }] }, false);
+  assert.ok(env.downloads[0].name.endsWith("-checklist-draft.csv"), env.downloads[0].name);
+  assert.ok(env.notices[0].msg.includes("not yet approved; tap Approve when finished"), env.notices[0].msg);
 });
 
 test("no literal en/em dashes in edited source files", () => {
