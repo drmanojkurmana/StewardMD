@@ -33,7 +33,7 @@ test("v122: Submit bottom helper text and footer keep safe-area clearance above 
   assert.match(rj, /\.rmd-shell-footer\s*\{[^}]*margin-top:\s*auto;/);
   assert.match(rj, /\.rmd-p2-screen\s*\{[^}]*padding:\s*20px 16px 48px;/);
   // Blue/cream owner palette preserved
-  assert.match(rj, /--rmd-bg:\s*#f7f4ec;/);
+  assert.match(rj, /--rmd-bg:\s*#f8f1e4;/);
   assert.match(rj, /--rmd-acc:\s*#1b41bf;/);
 });
 
@@ -41,10 +41,10 @@ test("v122: cache-bust tokens bumped on index.html and sw.js", () => {
   const idx = read("index.html");
   const sw = read("sw.js");
   assert.match(idx, /research-screen-manuscript\.js\?v=[^"]*-v122fix1"/);
-  assert.match(idx, /research\.js\?v=[^"]*-v122fix1-v122fix2"/);
+  assert.match(idx, /research\.js\?v=[^"]*-v122fix1-v122fix2-hdrfix1"/);
   assert.match(idx, /research-screen-iec\.js\?v=[^"]*-v122fix2"/);
   assert.match(idx, /research-screen-start\.js\?v=[^"]*-v122fix2"/);
-  assert.match(sw, /var CACHE = "[^"]*-v122fix2";/);
+  assert.match(sw, /var CACHE = "[^"]*-hdrfix1";/);
 });
 
 test("v122: owner fixed spacing scale, 4-col equal pill grid, slim step banner, and compact Submit card", () => {
@@ -52,7 +52,7 @@ test("v122: owner fixed spacing scale, 4-col equal pill grid, slim step banner, 
   assert.match(rj, /--rmd-s1:\s*4px;/);
   assert.match(rj, /--rmd-s4:\s*16px;/);
   assert.match(rj, /grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/);
-  assert.match(rj, /\.rmd-shell-tabs:not\(\.rmd-shell-tabs-more\)\s+\.rmd-tab\s*\{[^}]*height:\s*36px;/);
+  assert.match(rj, /\.rmd-shell-tabs:not\(\.rmd-shell-tabs-more\)\s+\.rmd-tab\s*\{[^}]*height:\s*44px;/);
   assert.match(rj, /\.rmd-shell-tabs:not\(\.rmd-shell-tabs-more\)\s+\.rmd-tab\s+\.rmd-tab-lbl\s*\{\s*display:\s*inline;\s*\}/);
   assert.match(rj, /\.rmd-ready-list\s+\.rmd-badge\s*\{[^}]*min-width:\s*68px;/);
   assert.match(rj, /\.rmd-ready-screen\s+\.rmd-btn-primary\s*\{\s*width:\s*100%;/);
