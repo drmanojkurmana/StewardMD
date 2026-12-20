@@ -6553,13 +6553,15 @@
           '</span>' +
         '</div>' +
         '<div class="maik-cmp-in">' +
+          // ATTACH (owner 2026-12-20: "Where is attach file or image button"). Always visible,
+          // leading edge, Apple Messages pattern: a + that opens the attach sheet (photo / camera /
+          // PDF). It used to be a camera icon hidden unless the engine could see, so in the
+          // premium preview it vanished entirely and nobody read it as "attach". The sheet itself
+          // explains when the current engine cannot read attachments, so the button is never dead.
+          '<button class="maik-img" id="maikImg" type="button" title="Attach photo or file" aria-label="Attach photo or file" aria-haspopup="dialog" aria-expanded="false">' + svg("plus", "smd-ico") + '</button>' +
+          '<input type="file" id="maikImgFile" accept="image/*,application/pdf" multiple hidden>' +
           '<button class="maik-mic" id="maikMic" type="button" title="Dictate" aria-label="Dictate to MaiK">' + MK.mic + '</button>' +
           (researchModeAvail() ? '<button class="maik-research" id="maikResearch" type="button" title="Research mode: review journals" aria-label="Research mode: review journals" aria-pressed="false">' + MK.research + '</button>' : '') +
-          // IMAGE, on-device engines only. Rendered hidden and revealed by maikSyncImageBtn() once
-          // the selected engine is on-device AND that pack can see AND its projector is downloaded.
-          // Cloud/KB answers have no image path, so showing it there would be a dead button.
-          '<button class="maik-img" id="maikImg" type="button" hidden title="Read an image or PDF offline" aria-label="Read an image or PDF with the on-device model">' + svg("camera", "smd-ico") + '</button>' +
-          '<input type="file" id="maikImgFile" accept="image/*,application/pdf" multiple hidden>' +
           // Model chip: shows what will answer, tap to switch (Cloud / KB only / any downloaded
           // on-device model). It lived in the header's top-right slot, capped at 150px, where a
           // label like "MAiK Lite (not ready)" never fit (owner screenshot, 2026-09-20). The
@@ -11300,14 +11302,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     function maikSyncImageBtn() {
       if (!imgBtn) return;
-      var on = maikVisionAvailable();
-      if (on) imgBtn.removeAttribute("hidden"); else imgBtn.setAttribute("hidden", "");
+      // Attach is ALWAYS visible (owner 2026-12-20). Whether the current engine can read the
+      // attachment is answered inside the attach sheet, never by hiding the button.
+      imgBtn.removeAttribute("hidden");
       imgBtn.classList.toggle("has", _pendingImages.length > 0 || _cloudImages.length > 0);
-      var _cl = on && maikCloudMode();
-      imgBtn.title = _cl ? "Add images (up to 3)" : "Read an image or PDF offline";
-      imgBtn.setAttribute("aria-label", _cl ? "Add up to 3 images to your question" : "Read an image or PDF with the on-device model");
+      imgBtn.title = "Attach photo or file";
+      imgBtn.setAttribute("aria-label", "Attach photo or file");
       maikRenderAttachChip();
     }
+    // Engine switches used to leave the button in its previous state until the sheet reopened.
+    try { window.addEventListener("smd:maik-engine", maikSyncImageBtn); } catch (e) {}
 
     /* THE ATTACHED-FILE CHIP.
      *
@@ -11405,11 +11409,88 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       _pendingImages = []; _pendingThumb = ""; _pendingName = ""; _asked = false;
       maikSyncImageBtn();
     }
-    if (imgBtn && imgFile) {
-      imgBtn.addEventListener("click", function () {
-        if (maikCloudMode() && !maikCloudImageConsent()) return;
-        try { imgFile.value = ""; imgFile.click(); } catch (e) {}
+    /* THE ATTACH SHEET. One + opens every way in: photo, camera, PDF file. Each row feeds the
+     * same staging pipeline as before (Cloud: up to 3 images, PDF page 1 rasterised; on-device
+     * vision: 1 image/PDF page, read offline). No Close button: tap outside, swipe down, Esc,
+     * or tap + again. When the current engine cannot read attachments (MaiK Edge/KB, a text-only
+     * on-device pack, or no projector yet) the sheet says so plainly and offers the two real
+     * ways forward instead of staging a file nothing will read. */
+    var _attachSheet = null;
+    function maikCloseAttachSheet() {
+      if (!_attachSheet) return;
+      _attachSheet.remove(); _attachSheet = null;
+      if (imgBtn) imgBtn.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", maikAttachOutside, true);
+      document.removeEventListener("keydown", maikAttachEsc, true);
+    }
+    function maikAttachOutside(ev) {
+      if (_attachSheet && !_attachSheet.contains(ev.target) && ev.target !== imgBtn && !(imgBtn && imgBtn.contains(ev.target))) maikCloseAttachSheet();
+    }
+    function maikAttachEsc(ev) { if (ev.key === "Escape") maikCloseAttachSheet(); }
+    function maikPickAttach(kind) {
+      maikCloseAttachSheet();
+      if (!imgFile) return;
+      if (maikCloudMode() && !maikCloudImageConsent()) return;
+      try {
+        imgFile.removeAttribute("capture");
+        if (kind === "camera") { imgFile.accept = "image/*"; imgFile.removeAttribute("multiple"); imgFile.setAttribute("capture", "environment"); }
+        else if (kind === "pdf") { imgFile.accept = "application/pdf"; if (maikCloudMode()) imgFile.setAttribute("multiple", ""); else imgFile.removeAttribute("multiple"); }
+        else { imgFile.accept = "image/*"; if (maikCloudMode()) imgFile.setAttribute("multiple", ""); else imgFile.removeAttribute("multiple"); }
+        imgFile.value = ""; imgFile.click();
+      } catch (e) {}
+    }
+    function maikOpenAttachSheet() {
+      if (_attachSheet) { maikCloseAttachSheet(); return; }
+      var cmp = sheet.querySelector(".maik-cmp");
+      if (!cmp) { maikPickAttach("photo"); return; }
+      var canSee = maikVisionAvailable(), cloud = maikCloudMode();
+      var el = document.createElement("div");
+      el.className = "maik-attach-sheet"; el.id = "maikAttachSheet";
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Attach photo or file");
+      var row = function (kind, icon, tt, sub) {
+        return '<button type="button" class="maik-as-row" data-attach="' + kind + '">' +
+          '<span class="maik-as-ic" aria-hidden="true">' + svg(icon, "smd-ico") + '</span>' +
+          '<span class="maik-as-meta"><span class="maik-as-tt">' + tt + '</span>' +
+          '<span class="maik-as-sub">' + sub + '</span></span></button>';
+      };
+      el.innerHTML = '<span class="maik-as-grab" aria-hidden="true"></span>' +
+        (canSee
+          ? row("photo", "snapshot", "Photo or image", cloud ? "Up to 3 images with your question" : "Read on this phone, offline") +
+            row("camera", "camera", "Camera", "Take a photo now") +
+            row("pdf", "note", "PDF file", "First page is read") +
+            '<p class="maik-as-note">' + (cloud
+              ? "Sent to MaiK Cloud to answer, not saved. Crop out patient names, faces and ID numbers first."
+              : "Stays on this phone. The on-device model reads it offline.") + '</p>'
+          : '<p class="maik-as-note maik-as-note-top">Attachments are read by MaiK Cloud or an on-device vision model. The current model cannot see photos or files.</p>' +
+            row("cloud", "cloud", "Use MaiK Cloud", "Attach a photo or PDF and ask") +
+            row("model", "settings", "Choose a vision model", "Pick a model that can see"));
+      cmp.appendChild(el);
+      _attachSheet = el;
+      if (imgBtn) imgBtn.setAttribute("aria-expanded", "true");
+      Array.prototype.forEach.call(el.querySelectorAll("[data-attach]"), function (b) {
+        b.addEventListener("click", function () {
+          var kind = b.getAttribute("data-attach");
+          if (kind === "cloud") {
+            maikCloseAttachSheet();
+            try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.setPref) SMD_MAIK_ENGINE.setPref("cloud"); } catch (e) {}
+            maikSyncImageBtn(); maikPickAttach("photo");
+          } else if (kind === "model") {
+            maikCloseAttachSheet();
+            var chip = sheet.querySelector("#maikModelChip"); if (chip) chip.click();
+          } else maikPickAttach(kind);
+        });
       });
+      document.addEventListener("pointerdown", maikAttachOutside, true);
+      document.addEventListener("keydown", maikAttachEsc, true);
+      var ty = null;
+      el.addEventListener("touchstart", function (ev) { ty = ev.touches[0].clientY; }, { passive: true });
+      el.addEventListener("touchmove", function (ev) {
+        if (ty != null && ev.touches[0].clientY - ty > 56) { ty = null; maikCloseAttachSheet(); }
+      }, { passive: true });
+      var first = el.querySelector("[data-attach]"); if (first) try { first.focus({ preventScroll: true }); } catch (e) {}
+    }
+    if (imgBtn && imgFile) {
+      imgBtn.addEventListener("click", maikOpenAttachSheet);
       imgFile.addEventListener("change", function () {
         if (maikCloudMode()) { if (imgFile.files && imgFile.files.length) maikStageCloudImages(imgFile.files); return; }
         var f = imgFile.files && imgFile.files[0];
@@ -11580,7 +11661,21 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // The composer placeholder says what the mic is doing: a 181 MB first-use download or a model load used
     // to show only as a teal pulse with an empty box (owner video 2026-11-28, ~15 s that looked dead).
     function scPh(t) { try { qEl.setAttribute("placeholder", t || recPh); } catch (e) {} }
-    function scMicState(s) { if (!micBtn) return; micBtn.classList.toggle("live", s === "live"); micBtn.classList.toggle("prep", s === "prep"); micBtn.setAttribute("aria-label", s === "live" ? "Stop dictation" : "Dictate to MaiK"); }
+    var _scTimer = null, _scT0 = 0;
+    function scMicState(s) {
+      if (!micBtn) return;
+      micBtn.classList.toggle("live", s === "live"); micBtn.classList.toggle("prep", s === "prep");
+      micBtn.setAttribute("aria-label", s === "live" ? "Stop dictation" : "Dictate to MaiK");
+      // Recording timer in the placeholder (owner 2026-12-20 premium pass): the mic segment is
+      // the clean orb in place; time is the one extra fact, shown where the text will land.
+      if (s === "live" && !_scTimer) {
+        _scT0 = Date.now();
+        _scTimer = setInterval(function () {
+          var sec = Math.floor((Date.now() - _scT0) / 1000);
+          scPh("Listening\u2026 " + Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2));
+        }, 500);
+      } else if (s !== "live" && _scTimer) { clearInterval(_scTimer); _scTimer = null; }
+    }
     function scWrite(t) { if (recSuppress || t == null) return; var s = String(t).trim(); qEl.value = recBase ? (recBase + " " + s) : s; autosizeQ(); refreshExtract(); }
     function scEnd(focusBox) { recGen++; if (recWatch) { clearTimeout(recWatch); recWatch = null; } recActive = null; recStopping = false; scMicState("idle"); scPh(""); try { micBtn.title = "Dictate"; } catch (e) {} try { if (window.SMD_VOICE && SMD_VOICE.stop) SMD_VOICE.stop(); } catch (e) {} if (focusBox) { try { qEl.focus(); } catch (e) {} } }
     // Hard stop used by send(): stop recording immediately (red off) and SUPPRESS any trailing

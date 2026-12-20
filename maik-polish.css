@@ -153,7 +153,7 @@ html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic:not(.live):not(.pre
 html body #maikSheet.maik-polished .maik-cmp-in :is(#maikLen,#maikModelChip){font:600 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:0}
 html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikResearch,#maikImg,#maikExtract) svg{width:20px;height:20px}
 html body #maikSheet.maik-polished #maikModelChip>span[aria-hidden="true"]{font-size:10px!important;opacity:.75!important}
-@media (max-width:370px){html body #maikSheet.maik-polished .maik-cmp-in{grid-template-columns:auto auto auto auto minmax(4px,1fr) minmax(0,auto) 44px}html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikResearch,#maikImg){margin-right:4px}html body #maikSheet.maik-polished #maikModelChip{margin-right:4px;padding:0 10px 0 12px!important}html body #maikSheet.maik-polished #maikLen{padding:0 12px}}
+@media (max-width:370px){html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished.mk-atmosphere .maik-cmp-in{grid-template-columns:auto auto auto auto minmax(4px,1fr) minmax(0,auto) 44px}html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikResearch,#maikImg){margin-right:4px}html body #maikSheet.maik-polished #maikModelChip{margin-right:4px;padding:0 10px 0 12px!important}html body #maikSheet.maik-polished #maikLen{padding:0 12px}}
 /* Under 350px the engine's name matters more than the caret: the pill already reads as a button. */
 @media (max-width:350px){html body #maikSheet.maik-polished .maik-cmp-in :is(#maikLen,#maikModelChip){font-size:12px!important}html body #maikSheet.maik-polished #maikLen{padding:0 8px}html body #maikSheet.maik-polished #maikModelChip{padding:0 10px!important}html body #maikSheet.maik-polished #maikModelChip>span[aria-hidden="true"]{display:none}}
 /* Keyboard focus shows a round ring on these buttons only (a tap never triggers :focus-visible). */
@@ -301,3 +301,102 @@ html body.dark #maikSheet.maik-polished .maik-tiernote,html body.v3-dark #maikSh
 /* Answers open in full (owner 2026-12-16): conversations saved before that still carry the old fold and its "Show more" button. */
 html body #maikSheet .maik-collapsed{max-height:none!important;overflow:visible!important}
 html body #maikSheet .maik-more{display:none}
+
+/* Composer premium v3 (owner 2026-12-20: "Where is attach file or image button" + "100x,
+   think harder"). The whole composer as one Apple system, not a button added to v2:
+   - Attach + is ALWAYS visible at the leading edge (Apple Messages pattern) and opens the
+     attach sheet (photo / camera / PDF). It was a hidden camera icon; that was the miss.
+   - Radical subtraction kept: three groups only - tool cluster (+ / dictate / research),
+     answer-length pill, Send alone filled. Model name sits quiet in the text row, full
+     label, never truncated. Findings takes that slot while it shows (layout never shifts).
+   - Glass ONLY on the floating composer bar and attach sheet; content solid. One accent:
+     Send. Neutral chrome, no glow, no gradient text, no decorative anything.
+   - Geometry: 32px outer squircle, 8px padding, 44px capsule controls (concentric),
+     8pt spacing, equal 12px screen margins, shared leading edge.
+   - Type: SF stack, optical sizing, text 17px/-.025em, labels 13px semibold, quiet weights.
+   - Every state, zero layout shift: empty / typing / sheet open (+ rotates to x) / staged
+     thumbnail chip / recording (mic segment becomes the clean solid orb in place, same
+     footprint, timer in the placeholder) / research on / long text grows to a cap then
+     scrolls inside. Colours are existing --mk-* tokens only; gradient untouched. */
+html body #maikSheet.maik-polished .maik-cmp{position:relative;background:transparent;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished.mk-atmosphere .maik-cmp-in{display:grid;grid-template-columns:auto auto auto minmax(8px,1fr) auto auto 44px;grid-template-rows:auto 44px;gap:8px 0;padding:8px;border:1px solid color-mix(in srgb,var(--mk-ink) 10%,transparent);border-radius:32px;background:color-mix(in srgb,var(--mk-bg) 82%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 16px 40px -18px rgba(15,23,42,.35)}
+html body #maikSheet.maik-polished .maik-cmp-in:focus-within{border-color:color-mix(in srgb,var(--mk-ink) 18%,transparent)}
+html body #maikSheet.maik-polished .maik-cmp-in #maikQ{grid-column:1/-1;grid-row:1;box-sizing:border-box;width:100%;height:60px!important;min-height:60px;max-height:132px;padding:8px 12px;font:400 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;letter-spacing:-.025em;font-optical-sizing:auto;overflow-y:auto}
+@supports (field-sizing:content){html body #maikSheet.maik-polished .maik-cmp-in #maikQ{field-sizing:content;height:auto!important}}
+/* Tool cluster: + attach, dictate, research - one segmented capsule, hairline dividers. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg{grid-column:1;grid-row:2}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic{grid-column:2;grid-row:2}
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch{grid-column:3;grid-row:2}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg,#maikMic,#maikResearch,#maikLen,#maikModelChip){margin-right:0!important;transition:background-color .15s ease}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg:not(.has),#maikMic:not(.live):not(.prep),#maikResearch:not(.on),#maikLen){border:0!important;background:var(--mk-ctl-bg)!important;color:var(--mk-ink)!important}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg,#maikMic,#maikResearch,#maikLen,#maikModelChip):active{transform:none;background:var(--mk-ctl-bd)!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg{border-radius:22px 0 0 22px!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic{border-radius:0!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch{border-radius:0 22px 22px 0!important}
+html body #maikSheet.maik-polished .maik-cmp-in:not(:has(#maikResearch)) #maikMic{border-radius:0 22px 22px 0!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikMic[type="button"][aria-label],html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--mk-ink) 12%,transparent)!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg svg{transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg[aria-expanded="true"] svg{transform:rotate(45deg)}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg.has{background:var(--mk-tsoft)!important;color:var(--mk-teal)!important}
+/* Recording: the mic segment itself becomes the clean solid orb, same footprint, no rings,
+   no glow, no rainbow. White glyph, quiet pulse of opacity only. Timer lives in the
+   placeholder (tabular), aria-label already switches to Stop dictation. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic.live{background:var(--mk-teal)!important;color:#fff!important;animation:maikOrbBreath 1.6s ease-in-out infinite}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic.prep{background:var(--mk-tsoft)!important;color:var(--mk-teal)!important}
+@keyframes maikOrbBreath{0%,100%{opacity:1}50%{opacity:.82}}
+/* Research on: filled segment, white glyph, aria-pressed carries the state too. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch.on{background:var(--mk-teal)!important;color:#fff!important}
+/* Answer length: one quiet pill. Model: quiet text-row label at phone widths (full name,
+   never truncated); joined pair only where there is truly room. */
+html body #maikSheet.maik-polished .maik-cmp-in button#maikLen.maik-len.maik-chip{grid-column:5;grid-row:2;border-radius:22px!important;padding:0 12px;margin-right:8px;font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important;letter-spacing:0}
+html body #maikSheet.maik-polished .maik-cmp-in #maikModelChip{grid-column:6;grid-row:2;margin:0 8px 0 0;padding:0 12px!important;border:0!important;border-radius:22px!important;background:var(--mk-ctl-bg)!important;color:var(--mk-ink)!important;white-space:nowrap;font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikModelChipLbl{overflow:visible;text-overflow:clip}
+@media (max-width:430px){
+  html body #maikSheet.maik-polished .maik-cmp-in button#maikModelChip[type="button"][aria-haspopup]{grid-column:4/-1;grid-row:1;justify-self:end;align-self:start;margin:0;padding:0 8px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikQ{padding-right:148px}
+  /* Findings takes the model slot while it shows; the model returns after. No shift. */
+  html body #maikSheet.maik-polished .maik-cmp-in:has(#maikExtract.show) #maikModelChip{visibility:hidden}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikExtract{grid-column:4/-1;grid-row:1;justify-self:end;align-self:start;margin:0}
+}
+@media (min-width:431px){
+  html body #maikSheet.maik-polished .maik-cmp-in button#maikLen.maik-len.maik-chip{border-radius:22px 0 0 22px!important;margin-right:0;box-shadow:inset -1px 0 0 color-mix(in srgb,var(--mk-ink) 12%,transparent)!important}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikModelChip{border-radius:0 22px 22px 0!important}
+}
+/* Send: the only filled control, no coloured glow. Spring press, transform only. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikSend{grid-column:7;grid-row:2;border-radius:50%!important;box-shadow:none!important;transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in #maikSend:active{transform:scale(.94)}
+@media (max-width:370px){
+  html body #maikSheet.maik-polished .maik-cmp{padding-left:10px;padding-right:10px}
+  html body #maikSheet.maik-polished .maik-cmp-in button#maikLen.maik-len.maik-chip{padding:0 10px}
+}
+/* Attach sheet: bottom-sheet v4 pattern in miniature - glass with body, 38px top squircle,
+   grouped hairline rows, neutral icon discs, fit-content, NO Close button. */
+html body #maikSheet.maik-polished .maik-attach-sheet{position:absolute;left:12px;right:12px;bottom:calc(100% - 4px);z-index:5;padding:8px 8px 12px;border:1px solid color-mix(in srgb,var(--mk-ink) 10%,transparent);border-radius:38px 38px 32px 32px;background:color-mix(in srgb,var(--mk-bg) 86%,transparent);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 24px 48px -16px rgba(15,23,42,.4);animation:maikSheetIn .38s cubic-bezier(.32,1.25,.64,1)}
+@keyframes maikSheetIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+html body #maikSheet.maik-polished .maik-as-grab{display:block;width:40px;height:5px;margin:4px auto 8px;border-radius:3px;background:color-mix(in srgb,var(--mk-ink) 22%,transparent)}
+html body #maikSheet.maik-polished .maik-as-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:0;background:transparent;color:var(--mk-ink);text-align:left;cursor:pointer;border-radius:20px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+html body #maikSheet.maik-polished .maik-as-row + .maik-as-row{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--mk-ink) 8%,transparent)}
+html body #maikSheet.maik-polished .maik-as-row:active{background:var(--mk-ctl-bg)}
+html body #maikSheet.maik-polished .maik-as-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--mk-ctl-bg);color:var(--mk-ink)}
+html body #maikSheet.maik-polished .maik-as-ic svg{width:20px;height:20px}
+html body #maikSheet.maik-polished .maik-as-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #maikSheet.maik-polished .maik-as-tt{font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+html body #maikSheet.maik-polished .maik-as-sub{font-size:13px;line-height:1.35;font-weight:400;color:var(--mk-mut)}
+html body #maikSheet.maik-polished .maik-as-note{margin:8px 12px 4px;font-size:12.5px;line-height:1.45;color:var(--mk-mut);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+html body #maikSheet.maik-polished .maik-as-note-top{margin:4px 12px 8px;font-size:13.5px;color:var(--mk-ink)}
+/* Staged attachment chip: solid content card, thumbnail, name, one remove target. */
+html body #maikSheet.maik-polished .maik-attach{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:8px;border:1px solid color-mix(in srgb,var(--mk-ink) 10%,transparent);border-radius:24px;background:var(--mk-bg);box-shadow:0 8px 24px -12px rgba(15,23,42,.25)}
+html body #maikSheet.maik-polished .maik-attach-th{width:44px;height:44px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--mk-soft)}
+html body #maikSheet.maik-polished .maik-attach-nm{font:600 13.5px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--mk-ink)}
+html body #maikSheet.maik-polished .maik-attach-sub{font:400 12.5px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--mk-mut)}
+html body #maikSheet.maik-polished .maik-attach-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--mk-ctl-bg);color:var(--mk-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+html body #maikSheet.maik-polished .maik-attach-x svg{width:16px;height:16px}
+@media (prefers-reduced-transparency:reduce){
+  html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished .maik-attach-sheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--mk-bg)}
+}
+@media (prefers-reduced-motion:reduce){
+  html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg,#maikMic,#maikResearch,#maikLen,#maikModelChip,#maikSend),html body #maikSheet.maik-polished .maik-cmp-in #maikImg svg{transition:none}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikSend:active{transform:none}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikMic.live{animation:none}
+  html body #maikSheet.maik-polished .maik-attach-sheet{animation:none}
+}
