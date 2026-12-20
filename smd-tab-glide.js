@@ -248,10 +248,19 @@
     if (root.nodeType === 1 && qualifies(root)) enhance(root);
   }
   /* ---- Search expand ---- */
+  /* Search intent is the WORD "search", never a substring: "Research",
+     "Research mode: review journals" (MaiK toggle), "Scroll research steps
+     left" (ResearchMD cues) and the old "Back to Research Projects" all
+     contain "earch" and must never be treated as search. The \b before
+     "search" excludes re-search; every genuine label in the app is
+     "Search", "Search <thing>" or "Clear/Close search". */
+  function isSearchLabel(al) {
+    return /\bsearch(?:ing|es)?\b/i.test(String(al || ""));
+  }
   function enhanceSearch(input) {
     if (input._smdSearch || input.type === "hidden") return;
     var ph = (input.getAttribute("placeholder") || "") + " " + (input.getAttribute("aria-label") || "");
-    if (input.type !== "search" && !/search/i.test(ph)) return;
+    if (input.type !== "search" && !isSearchLabel(ph)) return;
     if (input.closest && input.closest("#sbDrawer,.sb-drawer,[data-no-glide]")) return;
     input._smdSearch = true;
     input.classList.add("smd-search-field");
@@ -327,11 +336,14 @@
   }
   function scanSearch(root) {
     if (!root || !root.querySelectorAll) return;
-    var inputs = root.querySelectorAll('input[type="search"],input[placeholder*="earch"],input[aria-label*="earch"]'), i;
+    /* Broad "earch" selectors are only a candidate net; isSearchLabel
+       decides, so Research-labelled controls are never tagged. */
+    var inputs = root.querySelectorAll('input[type="search"],input[placeholder*="earch" i],input[aria-label*="earch" i]'), i;
     for (i = 0; i < inputs.length; i++) enhanceSearch(inputs[i]);
-    var btns = root.querySelectorAll('button[aria-label*="earch"],[data-act="search"]');
+    var btns = root.querySelectorAll('button[aria-label*="earch" i],[data-act="search"]');
     for (i = 0; i < btns.length; i++) { var al = btns[i].getAttribute("aria-label") || "";
-      if (/^(clear|close)/i.test(al) || btns[i]._smdSearchBtn) continue;
+      if (btns[i]._smdSearchBtn || /^\s*(clear|close)\b/i.test(al)) continue;
+      if (btns[i].getAttribute("data-act") !== "search" && !isSearchLabel(al)) continue;
       btns[i]._smdSearchBtn = true; btns[i].classList.add("smd-search-btn");
       btns[i].addEventListener("click", function () {
         setTimeout(function () {
@@ -359,7 +371,7 @@
       document.querySelectorAll(".smd-glide").forEach(function (b) { place(b, false); });
     });
   }
-  G.SMD_TAB_GLIDE = { scan: scan, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg6" };
+  G.SMD_TAB_GLIDE = { scan: scan, scanSearch: scanSearch, isSearchLabel: isSearchLabel, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg7" };
   if (typeof module !== "undefined" && module.exports) module.exports = G.SMD_TAB_GLIDE;
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
