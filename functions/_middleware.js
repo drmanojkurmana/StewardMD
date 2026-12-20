@@ -124,6 +124,12 @@ export async function onRequest(context) {
   if (url.pathname === "/.well-known/assetlinks.json") {
     return new Response(JSON.stringify(ASSETLINKS), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
   }
+  if (url.pathname === "/.well-known/security.txt") {
+    return new Response(
+      "Contact: mailto:support@stewardmd.in\nExpires: 2027-12-21T00:00:00.000Z\nPreferred-Languages: en\nCanonical: https://stewardmd.in/.well-known/security.txt\n",
+      { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
+    );
+  }
 
   // Kill-switch for any previously cached web-app service worker on phones/browsers.
   // Clears all Cache Storage entries, unregisters itself, and navigates open tabs to /.
