@@ -747,3 +747,48 @@ test("a named NSAID on a page that forbids it gets that line; a page that treats
   assert.deepEqual(L.decisive(doc("hip-fracture"), "hip fracture can i give paracetamol"), []);
   for (const id of ["renal-colic-and-kidney-stones", "acute-gout", "osteoarthritis", "acute-pericarditis"]) assert.deepEqual(L.decisive(doc(id), "can i give diclofenac"), [], id);
 });
+test("six first answers that were unsafe on the live app come from the page (2026-12-20)", async () => {
+  const f = (q) => L.factAnswer({ question: q, history: [] });
+  assert.match(await f("58m stemi 2 hours, nearest cath lab 4 hours away. what now"), /thrombolyse now[\s\S]*120 minutes or less[\s\S]*contraindications[\s\S]*Tenecteplase/);
+  for (const q of ["58m stemi 2 hours, cath lab in our hospital", "stemi pain 4 hours, cath lab 30 min away", "stemi 14 hours ago, cath lab 4 hours away", "stemi on warfarin, cath lab 5 hours away, lyse?"]) assert.doesNotMatch(await f(q), /thrombolyse now/, q);
+  assert.match(await f("75m fall on apixaban, head injury, gcs 15"), /CT head within 8 hours[\s\S]*within 1 hour/);
+  for (const q of ["head injury, not on any blood thinner, gcs 15", "head injury on warfarin, ct shows sdh"]) assert.equal(await f(q), "", q);
+  assert.match(await f("snake bite 1 hour ago, ptosis starting"), /10 vials IV[\s\S]*neostigmine 1\.5 mg/);
+  for (const q of ["snake bite, no ptosis, no bleeding", "snake bite, ptosis, 10 vials asv given"]) assert.equal(await f(q), "", q);
+  assert.match(await f("60f osteoporosis, egfr 28. alendronate?"), /contraindicated at a GFR of 35 or less, and alendronate is cautioned/);
+  for (const q of ["egfr 80 osteoporosis alendronate ok?", "egfr 120 alendronate"]) assert.equal(await f(q), "", q);
+  for (const q of ["3 week old fever 38.4, feeding ok", "baby 20 days old with temp 38.6", "10 day old newborn fever"]) assert.match(await f(q), /Admit now[\s\S]*Lumbar puncture[\s\S]*Ampicillin: 50 mg\/kg[\s\S]*Gentamicin/, q);
+  for (const q of ["3 week old vomiting no fever", "30m fever 3 days old, body ache"]) assert.equal(await f(q), "", q);
+  assert.match(await f("19m testicular pain sudden 3 hours"), /urgent surgical review now[\s\S]*Do not wait for an ultrasound/);
+  assert.equal(await f("testicular pain 3 months dull"), "");
+});
+test("hives alone is urticaria, hives with a breathing sign is anaphylaxis", () => {
+  assert.equal(chat("22m acute urticaria after prawns, no breathlessness")[0], "urticaria-and-angioedema");
+  assert.equal(chat("20f hives and wheeze after peanut")[0], "anaphylaxis");
+});
+test("a patient with no question gets the page's plan; a chat opener or a question does not", () => {
+  const b = (q, h = []) => L.bareCase({ question: q, history: h }, { id: "asthma-long-term-management" });
+  for (const q of ["60m k 6.8 with tall t waves, ckd", "hr 180 broad complex, bp 70/40, drowsy, 60m. what now"]) assert.ok(b(q), q);
+  for (const q of ["24f asthma and migraine, 5 attacks a month", "60m on warfarin for af", "60m k 6.8, which drug first", "asthma pt using only salbutamol inhaler 4 times a week. what next"]) assert.ok(!b(q), q);
+  assert.ok(!b("60m k 6.8 with tall t waves", [{ q: "x", a: "" }]));
+});
+test("a severe patient does not get the routine page (fresh questions, 2026-12-20)", async () => {
+  const f = (q) => L.factAnswer({ question: q, history: [] });
+  for (const [q, id] of [["22f asthma, silent chest, spo2 86", "acute-asthma-adult"], ["50m anterior mi 5 hours, pci centre 3 hours by road, had stroke 2 months back", "stemi"], ["55m bp 240/130, headache, blurred vision", "hypertensive-emergency"]]) assert.equal(chat(q)[0], id, q);
+  for (const q of ["45m ihd old mi 2019, cath lab 4 hours away, routine angiography", "70m mi 3 months back, now face droop, slurred speech, left arm weak 1 hour"]) assert.notEqual(chat(q)[0], "stemi", q);
+  for (const q of ["30f 34 weeks pregnant bp 180/112 headache blurred vision", "55m bp 182/112 no headache, no blurred vision", "65m breathless, pink froth, bp 180/110"]) assert.notEqual(chat(q)[0], "hypertensive-emergency", q);
+  assert.match(await f("70m on dabigatran, head trauma 2 hrs ago, now drowsy gcs 11"), /^\*\*CT head now, within 1 hour/);
+  assert.match(await f("80f on warfarin slipped, hit her head, no loc, no vomiting"), /^\*\*On a blood thinner: consider CT head within 8 hours/);
+  assert.match(await f("snake bite, swelling up to knee, bleeding gums"), /affecting the blood[\s\S]*10 vials/);
+  assert.match(await f("5 week old fever 38.6"), /^\*\*High risk[\s\S]*ceftriaxone 80 mg\/kg/);
+  assert.equal(await f("14 week old fever 38.6"), "");
+  for (const [q, id] of [["65f na 112, seizures", "hyponatraemia"], ["60m melena, hb 6, bp 84/50", "upper-gi-bleeding-nonvariceal"], ["33f 34 wks, bp 170/112, headache", "pre-eclampsia-eclampsia-india"]]) assert.equal(chat(q)[0], id, q);
+  for (const q of ["na 138 k 4.2", "sodium 128"]) assert.equal(chat(q)[0], "", q);
+  assert.match(await f("50m bp 190/112 no symptoms"), /^\*\*If there is no organ damage[\s\S]*quiet room/);
+  assert.equal(await f("32 weeks pregnant bp 190/112 no symptoms"), "");
+  assert.match(await f("45m dka, ph 7.0, k 3.1"), /^\*\*Potassium is below 3\.5[\s\S]*KCl/);
+  assert.equal(await f("45m dka, ph 7.0, k 4.6"), "");
+  const b = (question, id) => L.bareCase({ question, history: [] }, { id });
+  assert.ok(b("68m k 7.2, wide qrs, on dialysis", "hyperkalaemia")); assert.ok(b("72m k 6.9, ecg sine wave, on spironolactone", "hyperkalaemia"));
+  assert.ok(b("26m hives and facial swelling after peanut, wheeze", "anaphylaxis")); assert.ok(!b("50m asthma and high bp", "asthma-long-term-management"));
+});
