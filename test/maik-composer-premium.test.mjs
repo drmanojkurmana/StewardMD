@@ -52,7 +52,7 @@ assert(home.includes('if (chip) chip.click();'),'model name opens existing picke
 assert(pol.includes('.maik-me-track{position:absolute'),'dotted track');
 assert(pol.includes('radial-gradient(circle at center'),'dotted track dots');
 assert(pol.includes('.maik-me-fill{position:absolute'),'slider fill');
-assert(pol.includes('--mk-royal:#1d4ed8'),'royal blue token');
+assert(pol.includes('--mk-royal:#1e6b4a'),'logo green token');
 assert(pol.includes('linear-gradient(90deg,var(--mk-royal-deep),var(--mk-royal) 55%,var(--mk-royal-bright))'),'royal fill gradient');
 assert(pol.includes('.maik-me-thumb{position:absolute'),'round thumb');
 assert(!pol.includes('#0a84ff'),'royal, not video blue');
@@ -74,13 +74,14 @@ assert(pol.includes('#maikMic.live{background:var(--mk-teal)!important'),'record
 assert(pol.includes('prefers-reduced-motion'),'reduced motion fallback');
 assert(pol.includes('prefers-reduced-transparency'),'reduced transparency fallback');
 // tokens
-assert(idx.includes('maik-polish.css?v=mkpremium10-mkresplain1-mkroyalsend1-'),'polish token');
+assert(idx.includes('maik-polish.css?v=mkpremium11-mkgreen1-mkresplain1-mkroyalsend1-'),'polish token');
 assert(idx.includes('mkresearch2-mktlines1-mkresglass1'),'home token');
-assert(sw.includes('-mkresglass1-mkroyalsend1')&&sw.includes('-am11-mkresplain1"'),'sw cache token');
+assert(sw.includes('-mkresglass1-mkroyalsend1')&&sw.includes('-mkgreen1"'),'sw cache token');
 // royal scope: hexes only inside v8 block selectors
 const v8=pol.slice(pol.indexOf('Composer v8'));
-for(const hex of ['#1d4ed8','#1e40af','#3b82f6','#7aa7ff','#2563eb','#60a5fa']) assert(v8.includes(hex),'royal hex '+hex);
-assert(!pol.slice(0,pol.indexOf('Composer v8')).includes('#1d4ed8'),'royal not app-wide');
-assert(pol.includes('.maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,var(--mk-royal-deep),#2563eb)!important'),'send royal blue, stop excluded');
+for(const hex of ['#1e6b4a','#14402c','#2f9e6e','#6fd3a7','#8fe3bb']) assert(v8.includes(hex),'logo green hex '+hex);
+for(const hex of ['#1d4ed8','#1e40af','#3b82f6','#7aa7ff','#2563eb','#60a5fa']) assert(!v8.includes(hex),'royal blue gone '+hex);
+assert(!pol.slice(0,pol.indexOf('Composer v8')).includes('#1e6b4a'),'green accent not app-wide');
+assert(pol.includes('.maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,var(--mk-royal-deep),#2f9e6e)!important'),'send logo green, stop excluded');
 assert(home.includes('.maik-send.stopping{background:var(--mk-soft)'),'busy stop stays neutral, distinct from send');
-console.log('maik-composer v10 plain research icon + royal-send assertions pass');
+console.log('maik-composer v11 logo-green slider/send assertions pass');
