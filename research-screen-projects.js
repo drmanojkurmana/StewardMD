@@ -513,7 +513,7 @@
       h.push('        </div>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_type">Study Design <span class="rmd-req">*</span></label>');
-      h.push('          <select id="rmd_proj_type" name="studyType" required>');
+      h.push('          <select id="rmd_proj_type" name="studyType" required style="min-height:48px;font-size:16px;">');
       h.push('            <option value=""' + (!phase1SelectedStudyType ? ' selected' : '') + '>Choose study design...</option>');
       h.push('            <option value="Cross-Sectional / Master Chart Study"' + (phase1SelectedStudyType === "Cross-Sectional / Master Chart Study" ? ' selected' : '') + '>Ward Excel / Master Chart (STROBE)</option>');
       h.push('            <option value="Cohort study"' + (phase1SelectedStudyType === "Cohort study" ? ' selected' : '') + '>Cohort Study (STROBE)</option>');
@@ -539,6 +539,9 @@
       h.push('          <label for="rmd_proj_q">Research Question (PICO)</label>');
       h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="4" maxlength="2000" placeholder="P: Heart failure; I: SGLT2i; C: Placebo; O: Death or hospitalization"></textarea>');
       h.push('        </div>');
+      var initConfirmLabel = phase1SelectedStudyType ? esc(phase1SelectedStudyType) : "Not selected yet (tap Study Design above)";
+      var initConfirmBg = phase1SelectedStudyType ? "background:#eef5fc;border:1px solid #b8d3ee;color:#1b4965;" : "background:#fff7e6;border:1px solid #f0cf85;color:#7a4f01;";
+      h.push('        <div id="rmd_proj_type_confirm" data-rmd-design-confirm="1" role="status" aria-live="polite" style="font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;margin-bottom:6px;' + initConfirmBg + '">Design to create: <strong>' + initConfirmLabel + '</strong>' + (phase1SelectedStudyType ? ' (tap Study Design above to change)' : '') + '</div>');
       h.push('        <div id="rmdProjCreateErr" data-rmd-create-err-box="1"></div>');
       h.push('        <div class="rmd-modal-footer" data-rmd-create-footer="1">');
       h.push('          <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="create-project-cancel">Cancel</button>');
@@ -638,9 +641,30 @@
       };
     }
 
+    function updateDesignConfirm(selEl) {
+      var cEl = container.querySelector("#rmd_proj_type_confirm");
+      if (!cEl || !selEl) return;
+      var v = String(selEl.value || "").trim();
+      if (!v) {
+        cEl.style.background = "#fff7e6";
+        cEl.style.borderColor = "#f0cf85";
+        cEl.style.color = "#7a4f01";
+        cEl.innerHTML = 'Design to create: <strong>Not selected yet (tap Study Design above)</strong>';
+        return;
+      }
+      var opt = selEl.options && selEl.selectedIndex >= 0 ? selEl.options[selEl.selectedIndex] : null;
+      var label = opt && opt.textContent ? opt.textContent.trim() : v;
+      cEl.style.background = "#eef5fc";
+      cEl.style.borderColor = "#b8d3ee";
+      cEl.style.color = "#1b4965";
+      cEl.innerHTML = 'Design to create: <strong>' + esc(label) + '</strong> (tap Study Design above to change)';
+    }
+
     var typeSelGuide = container.querySelector("#rmd_proj_type");
     if (typeSelGuide) {
+      updateDesignConfirm(typeSelGuide);
       typeSelGuide.onchange = function () {
+        updateDesignConfirm(this);
         var gEl = container.querySelector("#rmd_proj_type_guide");
         if (!gEl) return;
         var v = String(this.value || "");
@@ -658,6 +682,19 @@
           gEl.innerHTML = '<span>Selected: <strong>' + esc(v) + '</strong>. You can switch later using the 5-question route picker.</span>';
         }
       };
+    }
+
+    function scrollCreateErrIntoView(formEl, errEl) {
+      var card = formEl && formEl.closest ? formEl.closest(".rmd-modal-card") : null;
+      var doScroll = function () {
+        if (card) {
+          card.scrollTop = card.scrollHeight;
+        } else if (errEl && typeof errEl.scrollIntoView === "function") {
+          errEl.scrollIntoView({ block: "end" });
+        }
+      };
+      doScroll();
+      if (typeof setTimeout === "function") setTimeout(doScroll, 30);
     }
 
     // Submit new project form
@@ -678,7 +715,7 @@
         if (titleErr) {
           if (errBox) {
             errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + titleErr.code + '">' + esc(titleErr.message) + '</div>';
-            if (typeof errBox.scrollIntoView === "function") errBox.scrollIntoView({ block: "nearest" });
+            scrollCreateErrIntoView(form, errBox);
           }
           if (titleInput && titleInput.focus && !errBox) titleInput.focus();
           return false;
@@ -687,7 +724,7 @@
         if (!chosenType) {
           if (errBox) {
             errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-type-err="missing">Please choose a study design above (for example, Ward Excel / Master Chart or Cohort Study). Not sure? Tap "Not sure? Answer 5 plain questions".</div>';
-            if (typeof errBox.scrollIntoView === "function") errBox.scrollIntoView({ block: "nearest" });
+            scrollCreateErrIntoView(form, errBox);
           }
           if (typeInput && typeInput.focus && !errBox) typeInput.focus();
           return false;

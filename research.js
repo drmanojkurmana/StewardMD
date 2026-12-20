@@ -2196,7 +2196,7 @@
       "#researchMD .rmd-modal-warn { border-bottom-color: var(--rmd-warn); }",
       "#researchMD .rmd-warn-hdr-icon { color: var(--rmd-warn); flex-shrink: 0; margin-right: 8px; }",
       "#researchMD .rmd-modal-footer { position: sticky; bottom: -22px; background: var(--rmd-panel); z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rmd-line); padding: 12px 0 14px; margin-top: 6px; }",
-      "#researchMD #rmdProjCreateErr, #researchMD #rmdRenameErr { margin-bottom: 6px; position: relative; z-index: 1; }",
+      "#researchMD #rmdProjCreateErr, #researchMD #rmdRenameErr { margin-bottom: 6px; position: relative; z-index: 1; scroll-margin-bottom: 84px; }",
       "#researchMD #rmdProjCreateErr:empty, #researchMD #rmdRenameErr:empty { display: none; }",
       "/* Glossary sheet */",
       "#researchMD .rmd-glossary-card { max-width: 560px; }",
