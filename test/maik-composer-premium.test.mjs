@@ -17,13 +17,17 @@ assert(home.includes('<span class="maik-res-lbl">Research</span>'),'research lab
 assert(!home.includes('maik-res-check')&&!pol.includes('maik-res-check'),'green tick badge deleted, markup + CSS');
 assert(pol.includes('button#maikResearch[type="button"][aria-label]:not(.on),html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{order:3'),'research in control row after +');
 assert(pol.includes('Composer v9 (owner'),'v9 research glass block present');
-assert(pol.includes('button#maikResearch[type="button"][aria-label].on{border:1px solid color-mix(in srgb,var(--mk-royal) 58%,transparent)!important'),'research on = royal hairline ring glass');
-assert(pol.includes('backdrop-filter:blur(26px) saturate(190%)'),'research on liquid glass with body');
+assert(pol.includes('Composer v10 (owner'),'v10 plain research icon block present');
+assert(pol.includes('button#maikResearch[type="button"][aria-label].on{border:0!important;background:transparent!important'),'research on = plain royal glyph, no disc/ring');
+assert(!pol.includes('button#maikResearch[type="button"][aria-label].on{border:1px solid'),'no ring on research');
+assert(!/button#maikResearch[^}]*border-radius:50%/.test(pol),'no circle on research');
+assert(pol.includes('button#maikResearch:active{transform:scale(.92)'),'press scale + blue flash');
+assert(!/button#maikResearch[^}]*backdrop-filter:blur/.test(pol),'no glass disc on research');
 assert(pol.includes('button#maikResearch.on svg path{fill:color-mix(in srgb,var(--mk-royal) 26%,transparent)}'),'research on filled glyph (state not colour alone)');
 assert(pol.includes('.maik-res-sheet .maik-res-primary{background:linear-gradient(180deg,var(--mk-royal),var(--mk-royal-deep))'),'first-use sheet primary royal, no green');
 assert(pol.includes('.maik-res-sheet .maik-res-quiet{color:var(--mk-royal)}'),'first-use sheet quiet royal');
 assert(pol.includes('button#maikResearch .maik-res-lbl{display:none}'),'research icon-only (label hidden, aria kept)');
-assert(pol.includes('width:44px!important;flex:0 0 44px'),'research 44px circle');
+assert(pol.includes('width:44px!important;flex:0 0 44px'),'research 44px invisible hit area');
 assert(home.includes('researchBtn.setAttribute("aria-label", "Research")'),'research aria name');
 assert(home.includes('researchBtn.setAttribute("aria-pressed", _researchMode ? "true" : "false")'),'research aria-pressed');
 // first-use explanation: once, on first tap, real copy, long-press re-read
@@ -70,13 +74,13 @@ assert(pol.includes('#maikMic.live{background:var(--mk-teal)!important'),'record
 assert(pol.includes('prefers-reduced-motion'),'reduced motion fallback');
 assert(pol.includes('prefers-reduced-transparency'),'reduced transparency fallback');
 // tokens
-assert(idx.includes('maik-polish.css?v=mkpremium9-mkresglass1-mkroyalsend1-'),'polish token');
+assert(idx.includes('maik-polish.css?v=mkpremium10-mkresplain1-mkroyalsend1-'),'polish token');
 assert(idx.includes('mkresearch2-mktlines1-mkresglass1'),'home token');
-assert(sw.includes('-mkresglass1-mkroyalsend1"'),'sw cache token');
+assert(sw.includes('-mkresglass1-mkroyalsend1')&&sw.includes('-am11-mkresplain1"'),'sw cache token');
 // royal scope: hexes only inside v8 block selectors
 const v8=pol.slice(pol.indexOf('Composer v8'));
 for(const hex of ['#1d4ed8','#1e40af','#3b82f6','#7aa7ff','#2563eb','#60a5fa']) assert(v8.includes(hex),'royal hex '+hex);
 assert(!pol.slice(0,pol.indexOf('Composer v8')).includes('#1d4ed8'),'royal not app-wide');
 assert(pol.includes('.maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,var(--mk-royal-deep),#2563eb)!important'),'send royal blue, stop excluded');
 assert(home.includes('.maik-send.stopping{background:var(--mk-soft)'),'busy stop stays neutral, distinct from send');
-console.log('maik-composer v9 research-glass + royal-send assertions pass');
+console.log('maik-composer v10 plain research icon + royal-send assertions pass');

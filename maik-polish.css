@@ -545,8 +545,8 @@ html body #maikSheet.maik-polished .maik-res-quiet{display:block;width:100%;min-
 html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished.mk-atmosphere .maik-cmp-in{padding:6px;border-radius:26px}
 html body #maikSheet.maik-polished .maik-cmp-in #maikQ{order:1;flex:1 1 100%;min-height:42px;padding:10px 12px 2px}
 html body #maikSheet.maik-polished .maik-cmp-in #maikImg{order:2}
-/* Research: icon-only circle; label stays in markup for a11y. */
-html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]:not(.on),html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{order:3;position:relative;width:44px!important;flex:0 0 44px;height:44px;min-height:44px;margin:0 0 0 2px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--mk-ink) 22%,transparent)!important;border-radius:50%!important}
+/* Research: icon-only plain glyph (v10: no circle/disc); label stays in markup for a11y. */
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]:not(.on),html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{order:3;position:relative;width:44px!important;flex:0 0 44px;height:44px;min-height:44px;margin:0 0 0 2px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:0!important;border-radius:22px!important;background:transparent!important;box-shadow:none!important}
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch .maik-res-lbl{display:none}
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch svg{width:19px;height:19px}
 /* Model + text-lines level icon (owner picked C, 2026-12-20), right side
@@ -604,27 +604,27 @@ html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button:last-child
 @media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{animation:none}html body #maikSheet.maik-polished .maik-cmp-in .maik-me-thumb{transition:none}}
 
 /* Composer v9 (owner 2026-12-20, circled Research-on tick + first-use sheet):
-   "add glass when on rather than thick green tick" + "Make this greens darker
-   or change to Same blue so it matches". Selected state = liquid-glass disc
-   with body + filled book glyph + thin royal hairline ring (same royal system
-   as slider/level icon). Tick badge deleted (markup + CSS). First-use sheet
-   greens -> same royal. Composer scope only; gradient/rest of MaiK untouched. */
+   tick badge deleted, first-use sheet greens -> same royal.
+   Composer v10 (owner 2026-12-20): "Show blue only on press remove that
+   circle to that evidence icon". Research = plain icon like + and mic, no
+   disc/ring/glass/badge in either state; blue only when on (filled glyph,
+   state not colour alone) and as press flash. 44px hit area stays invisible.
+   Composer scope only; gradient/rest of MaiK untouched. */
 html body #maikSheet.maik-polished .maik-res-sheet{--mk-royal:#1d4ed8;--mk-royal-deep:#1e40af;--mk-royal-bright:#3b82f6}
 html body.dark #maikSheet.maik-polished .maik-res-sheet,html body.v3-dark #maikSheet.maik-polished .maik-res-sheet{--mk-royal:#7aa7ff;--mk-royal-deep:#2563eb;--mk-royal-bright:#60a5fa}
-html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{transition:background-color .25s ease,border-color .25s ease,box-shadow .3s ease,color .25s ease,transform .3s cubic-bezier(.34,1.35,.64,1)}
-html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]:not(.on){background:var(--mk-ctl-bg)!important;color:var(--mk-ink)!important;box-shadow:none!important}
-html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{border:1px solid color-mix(in srgb,var(--mk-royal) 58%,transparent)!important;background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.58)),color-mix(in srgb,var(--mk-royal) 12%,transparent)!important;-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 color-mix(in srgb,var(--mk-royal) 14%,transparent),0 0 0 1px color-mix(in srgb,var(--mk-royal) 22%,transparent),0 6px 18px -8px color-mix(in srgb,var(--mk-royal) 55%,transparent)!important;color:var(--mk-royal-deep)!important}
-html body.dark #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on,html body.v3-dark #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{background:linear-gradient(180deg,rgba(96,110,140,.52),rgba(52,64,92,.46)),color-mix(in srgb,var(--mk-royal-deep) 26%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.25),0 0 0 1px color-mix(in srgb,var(--mk-royal) 30%,transparent),0 8px 20px -8px rgba(0,0,0,.6)!important;color:var(--mk-royal)!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{transition:color .2s ease,transform .3s cubic-bezier(.34,1.35,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]:not(.on){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mk-ink)!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{border:0!important;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;color:var(--mk-royal)!important}
+html body.dark #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on,html body.v3-dark #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{background:transparent!important;box-shadow:none!important;color:var(--mk-royal)!important}
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch svg path{transition:fill .25s ease}
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch.on svg{stroke-width:2.35}
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch.on svg path{fill:color-mix(in srgb,var(--mk-royal) 26%,transparent)}
-html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:scale(.97)}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:scale(.92);background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mk-royal)!important}
 /* First-use sheet: royal primary + quiet, matching slider system. */
 html body #maikSheet.maik-polished .maik-res-sheet .maik-res-primary{background:linear-gradient(180deg,var(--mk-royal),var(--mk-royal-deep));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -12px color-mix(in srgb,var(--mk-royal-deep) 70%,transparent)}
 html body.dark #maikSheet.maik-polished .maik-res-sheet .maik-res-primary,html body.v3-dark #maikSheet.maik-polished .maik-res-sheet .maik-res-primary{background:linear-gradient(180deg,#2563eb,#1d4ed8)}
 html body #maikSheet.maik-polished .maik-res-sheet .maik-res-quiet{color:var(--mk-royal)}
 html body #maikSheet.maik-polished .maik-res-sheet{border-color:color-mix(in srgb,var(--mk-royal) 18%,transparent)}
-@media (prefers-reduced-transparency:reduce){html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{background:color-mix(in srgb,var(--mk-royal) 14%,var(--mk-bg))!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{transition:none}html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:none}}
 
 /* Composer v9 royal Send (owner 2026-12-20): "Also make Send royal blue".
