@@ -20,6 +20,14 @@
   function el(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function inr(v) { return (v == null || v === "") ? "" : "₹" + v; }
+  // Search-match highlight: escaped text with the typed substring marked. Name only, never animated.
+  function hl(text, q) {
+    var t = String(text == null ? "" : text), qq = String(q == null ? "" : q).trim();
+    if (!qq) return esc(t);
+    var i = t.toLowerCase().indexOf(qq.toLowerCase());
+    if (i < 0) return esc(t);
+    return esc(t.slice(0, i)) + '<mark class="db-hl">' + esc(t.slice(i, i + qq.length)) + "</mark>" + esc(t.slice(i + qq.length));
+  }
 
   /* ---------------- fetch client ---------------- */
   function authHeaders() {
@@ -221,9 +229,9 @@
     // When an offline copy is installed, show ITS row count (authoritative for offline).
     try {
       var off = window.SMD_OFFLINEDB;
-      if (off && off.installed && off.installed()) { var info = off.info && off.info(); if (info && info.rowCount) { el.dataset.live = "1"; el.textContent = info.rowCount.toLocaleString(); return; } }
+      if (off && off.installed && off.installed()) { var info = off.info && off.info(); if (info && info.rowCount) { el.dataset.live = "1"; el.textContent = info.rowCount.toLocaleString("en-IN"); return; } }
     } catch (e) {}
-    MEDAPI.count().then(function (n) { var e2 = root && root.querySelector("#dbCount"); if (e2 && n) { e2.dataset.live = "1"; e2.textContent = n.toLocaleString(); } }).catch(function () {});
+    MEDAPI.count().then(function (n) { var e2 = root && root.querySelector("#dbCount"); if (e2 && n) { e2.dataset.live = "1"; e2.textContent = n.toLocaleString("en-IN"); } }).catch(function () {});
   }
 
   /* ---- A-to-Z molecule browse (the landing view; search-first left it looking empty) ----
@@ -468,15 +476,12 @@
   /* ---- list/search view ---- */
   /* Lively Drugs hub v6 (drgliv6): count-up real counts only, hub/browse only.
      Dose, strength, price and monograph values are never animated. */
+  // Real counts immediately (owner 2026-12-21): count-up from 0 flashed "0 Ward molecules /
+  // 0 Drug groups" on the phone. A count is a fact, not an animation: final value, first paint.
   function livelyCounts(scope) {
-    var els = scope.querySelectorAll("[data-count]"), reduce = false;
-    try { reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-    Array.prototype.forEach.call(els, function (el) {
+    Array.prototype.forEach.call(scope.querySelectorAll("[data-count]"), function (el) {
       var end = +el.getAttribute("data-count") || 0;
-      if (reduce || !window.requestAnimationFrame) { el.textContent = end.toLocaleString("en-IN"); return; }
-      var t0 = null;
-      function step(t) { if (el.dataset && el.dataset.live) return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString("en-IN"); if (k < 1 && el.isConnected) requestAnimationFrame(step); }
-      requestAnimationFrame(step);
+      el.textContent = end > 0 ? end.toLocaleString("en-IN") : "\u2014";
     });
   }
   function renderSideList() {
@@ -487,19 +492,30 @@
     b.innerHTML =
       '<section class="db-hero">' +
       (isWide() ? '' : '<div class="db-hero-top"><img class="db-rx-logo" src="data:image/webp;base64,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" alt="" aria-hidden="true"><h1 class="db-bigt db-lively-h">Drugs</h1><button class="db-hero-x" id="dbHeroX" aria-label="Close Drugs">' + dbIco("close") + '</button></div><p class="db-lede">Prescribe with <em>clarity.</em> Every molecule, brand and class.</p>') +
-      '<div class="db-searchbar db-hero-search">' + dbIco("search", "db-search-ic") + '<input id="dbSearch" class="db-search" type="text" placeholder="Search drug or brand — pantoprazole, augmentin…" autocomplete="off" value="' + esc(q2) + '"></div>' +
-      '<div class="db-stats"><div class="db-stat-main"><b id="dbCount" data-count="412224">0</b><span>Indian brands</span></div>' +
-      '<div><b data-count="' + ward.length + '">0</b><span>Ward molecules</span></div>' +
-      '<div><b data-count="' + Object.keys(groups).length + '">0</b><span>Drug groups</span></div></div></section>' +
+      '<div class="db-searchbar db-hero-search">' + dbIco("search", "db-search-ic") + '<input id="dbSearch" class="db-search" type="text" placeholder="Search drug or brand" aria-label="Search drug or brand, for example pantoprazole or augmentin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" value="' + esc(q2) + '">' +
+      '<button type="button" class="db-search-cancel" id="dbSearchCancel">Cancel</button></div>' +
+      '<div class="db-stats"><div class="db-stat-main"><b id="dbCount" data-count="412224">4,12,224</b><span>Indian brands</span></div>' +
+      '<div><b data-count="' + ward.length + '">' + (ward.length ? ward.length.toLocaleString("en-IN") : "\u2014") + '</b><span>Ward molecules</span></div>' +
+      '<div><b data-count="' + Object.keys(groups).length + '">' + (Object.keys(groups).length ? Object.keys(groups).length.toLocaleString("en-IN") : "\u2014") + '</b><span>Drug groups</span></div></div></section>' +
       '<div class="db-note"><span class="db-note-dot" aria-hidden="true"></span>Adult dosing only — verify against the patient and local protocol.</div>' +
       ((window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? '<div id="dbShelf"' + (q2.length >= MINLEN ? ' hidden' : '') + '>' + SMD_MONO_PLUS.shelfHTML() + '</div>' : '') +
       '<div id="dbResults" class="db-results"></div>';
     livelyCounts(b); updateCount();
     var hx = b.querySelector("#dbHeroX"); if (hx) hx.addEventListener("click", function () { close(); });
     var si = b.querySelector("#dbSearch");
-    si.addEventListener("input", function () { onListInput(si.value); });
+    // Search mode (owner 2026-12-21): focused or typing, the hero/counts/note/shelf collapse
+    // so results start under the sticky search field; Cancel restores the full home exactly.
+    function setSearching(on) { b.classList.toggle("db-searching", !!on); if (on) { try { b.scrollTop = 0; } catch (e) {} } }
+    if (q2) setSearching(true);
+    si.addEventListener("focus", function () { setSearching(true); });
+    si.addEventListener("blur", function () { setTimeout(function () { if (!si.value.trim()) setSearching(false); }, 120); });
+    var sc = b.querySelector("#dbSearchCancel");
+    if (sc) {
+      sc.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      sc.addEventListener("click", function () { si.value = ""; onListInput(""); setSearching(false); si.blur(); });
+    }
+    si.addEventListener("input", function () { setSearching(true); onListInput(si.value); });
     si.addEventListener("keydown", function (e) { e.stopPropagation(); });
-    if (!isWide()) setTimeout(function () { try { si.focus(); } catch (e) {} }, 50);
     if (q2.length >= MINLEN) runList(q2);
     else renderBrowse(true);                 // no query → the browser (A-Z or by class), never an empty screen
   }
@@ -523,7 +539,7 @@
   function compCardHTML(x) {
     var cls = compClass(x.composition, x["class"]);
     var sub = [cls, (x.brands != null ? x.brands.toLocaleString() + " brands" : "")].filter(Boolean).join(" · ");
-    return '<button class="db-comp" data-comp="' + esc(x.composition) + '"><span class="db-comp-ic">' + dbIco("pills") + '</span><span class="db-comp-main"><span class="db-comp-name">' + esc(x.composition) + '</span><span class="db-comp-sub">' + esc(sub) + '</span></span><span class="db-chev">' + dbIco("chev") + '</span></button>';
+    return '<button class="db-comp" data-comp="' + esc(x.composition) + '"><span class="db-comp-ic">' + dbIco("pills") + '</span><span class="db-comp-main"><span class="db-comp-name">' + hl(x.composition, q2) + '</span><span class="db-comp-sub">' + esc(sub) + '</span></span><span class="db-chev">' + dbIco("chev") + '</span></button>';
   }
   // Brand hit: brand name (carries the dose, e.g. "Pantocid 40 Tablet") on top,
   // composition + manufacturer/form/price underneath. Tapping opens its molecule.
@@ -531,7 +547,7 @@
     var meta = [bd.manufacturer, bd.form, (bd.mrp != null ? inr(bd.mrp) : "")].filter(Boolean).join(" · ");
     return '<button class="db-comp db-brandhit' + (bd.discontinued ? " disc" : "") + '" data-comp="' + esc(bd.composition || "") + '">' +
       '<span class="db-comp-ic">' + dbIco("pills") + '</span><span class="db-comp-main">' +
-        '<span class="db-comp-name">' + esc(bd.brand) + (bd.discontinued ? ' <span class="db-disc">discontinued</span>' : '') + '</span>' +
+        '<span class="db-comp-name">' + hl(bd.brand, q2) + (bd.discontinued ? ' <span class="db-disc">discontinued</span>' : '') + '</span>' +
         '<span class="db-comp-sub"><b class="db-bh-comp">' + esc(bd.composition || "—") + '</b>' + (meta ? ' · ' + esc(meta) : '') + '</span>' +
       '</span><span class="db-chev">' + dbIco("chev") + '</span></button>';
   }
@@ -566,7 +582,7 @@
     return '<div class="db-sec-l">' + dbIco("flask") + ' Clinical monographs</div>' + fresh.map(function (x) {
       var sub = [x.c, x.d ? "draft monograph" : "monograph"].filter(Boolean).join(" · ");
       return '<button class="db-comp" data-comp="' + esc(x.n) + '"><span class="db-comp-ic">' + dbIco("pills") +
-        '</span><span class="db-comp-main"><span class="db-comp-name">' + esc(x.n) +
+        '</span><span class="db-comp-main"><span class="db-comp-name">' + hl(x.n, q2) +
         '</span><span class="db-comp-sub">' + esc(sub) + '</span></span><span class="db-chev">' + dbIco("chev") + '</span></button>';
     }).join("");
   }
@@ -1854,6 +1870,31 @@
       "body.dark .db-hero-search .db-search,body.v3-dark .db-hero-search .db-search{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16);color:#fff}",
       "@keyframes dbLiv{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}",
       "@media(min-width:820px){.db-hero{margin:-12px -12px 0;padding:14px 12px}.db-stats{grid-template-columns:1fr 1fr}.db-stats .db-stat-main{grid-column:span 2}}",
+      /* Drugs A-Z + search fix (owner 2026-12-21): the old .db-overlay .db-az{height:0} clip
+         (chips hidden for the right-edge rail) survived into v6, so the 38px letter discs
+         rendered as clipped semicircles over the heading. Disc row is the letter picker now;
+         the fixed rail is suppressed inside Drugs so it cannot cover cards or the note line. */
+      ".db-liv2 .db-az{height:auto;overflow-x:auto;overflow-y:hidden;pointer-events:auto}",
+      "body.db-lock #smdAzStrip{display:none!important}",
+      /* Search icon above the opaque input (tab-glide wraps the input after the icon, so the
+         icon painted underneath it); X only with text, plain, symmetric inset via alignClear. */
+      ".db-hero-search{display:flex;align-items:center;gap:8px}",
+      ".db-hero-search .smd-search-wrap{flex:1;min-width:0}",
+      ".db-hero-search .db-search-ic{z-index:2;width:20px;height:20px;max-width:20px;max-height:20px}",
+      ".db-hero-search .db-search{padding-left:46px;padding-right:52px}",
+      "html body .db-hero-search .smd-search-wrap .smd-search-clear{opacity:0;pointer-events:none}",
+      "html body .db-hero-search .smd-search-wrap.smd-search-has .smd-search-clear{opacity:1;pointer-events:auto}",
+      "body.dark .db-hero-search .db-search-ic,body.v3-dark .db-hero-search .db-search-ic{color:#a5b4fc}",
+      ".db-search-cancel{display:none;flex:none;border:0;background:transparent;padding:0 2px;min-height:45px;font:600 15px var(--sans,system-ui);color:var(--db-acc);cursor:pointer}",
+      ".db-hl{background:var(--db-amber-soft);color:inherit;border-radius:3px;padding:0 1px}",
+      "body.dark .db-hl,body.v3-dark .db-hl{background:rgba(245,158,11,.32)}",
+      /* Search mode: results directly under a sticky search field, maximum rows above keyboard. */
+      ".db-liv2.db-searching .db-hero-top,.db-liv2.db-searching .db-lede,.db-liv2.db-searching .db-stats,.db-liv2.db-searching .db-note,.db-liv2.db-searching #dbShelf{display:none}",
+      ".db-liv2.db-searching .db-hero{position:sticky;top:-14px;z-index:4;margin-bottom:0;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:10px;background:linear-gradient(180deg,var(--db-wash1) 0%,var(--db-wash2) 78%,transparent 100%)}",
+      ".db-liv2.db-searching .db-search-cancel{display:block}",
+      ".db-liv2.db-searching .db-results{padding-bottom:45vh}",
+      "body.dark .db-liv2.db-searching .db-hero,body.v3-dark .db-liv2.db-searching .db-hero{background:linear-gradient(180deg,color-mix(in srgb,var(--db-acc) 34%,#0b0b12) 0%,color-mix(in srgb,var(--db-acc2) 20%,#0b0b12) 82%,transparent 100%)}",
+      "body.dark .db-search-cancel,body.v3-dark .db-search-cancel{color:#a5b4fc}",
       "@media(prefers-reduced-motion:reduce){.db-hero,.db-stats div,.db-results.db-browsing .db-comp{animation:none}}"
     ].join("");
     var s = document.createElement("style"); s.id = "smd-db-styles"; s.textContent = css; document.head.appendChild(s);
