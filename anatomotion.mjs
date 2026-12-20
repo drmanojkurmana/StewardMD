@@ -317,10 +317,15 @@ function homeHtml() {
     g.ms.map(m => '<button class="am-row" data-am="muscle" data-id="' + esc(m.id) + '"><i style="background:' + esc(m.colour) + '"></i>' +
       '<span class="am-row-t"><b>' + esc(m.name) + '</b><span>' + esc(m.nerve.split(/[;(]/)[0].trim()) + (m.roots ? ' · ' + esc(shortRoots(m)) : '') + '</span></span>' +
       '<span class="am-arrow" aria-hidden="true">\u2197</span></button>').join('') + '</section>').join('');
+  /* Home header (owner 2026-12-20): logo tile left of the title, no back chevron;
+     close is the X disc outermost right (same data-am="close" handler the chevron used),
+     info disc immediately left of it. Logo = minimal A (owner pick), inlined as a 3.9 KB data URI so the header ships
+     in one text commit through the GitHub connector, which cannot push binary files. */
   return '<div class="am-top">' +
-      '<button class="am-back" data-am="close" aria-label="Close">‹</button>' +
+      '<span class="am-logo" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="46" height="46"></span>' +
       '<span class="am-hd"><span class="am-ttl">AnatoMotion</span><span class="am-sub">Muscles in motion, in real 3D</span></span>' +
-      '<button class="am-info-btn" data-am="info" aria-label="About AnatoMotion">' + ico('info') + '</button></div>' +
+      '<button class="am-info-btn" data-am="info" aria-label="About AnatoMotion">' + ico('info') + '</button>' +
+      '<button class="am-close-btn" data-am="close" aria-label="Close AnatoMotion">' + ico('close') + '</button></div>' +
     '<div class="am-scroll">' + livelyHtml() +
       heroHtml('upper_limb') + heroHtml('lower_limb') + heroHtml('trunk') + heroHtml('head_neck') +
       '<div class="am-stages" aria-label="Body stages">' +
@@ -354,9 +359,9 @@ function livelyHtml() {
   const total = F ? F.muscles.length : 169, regs = F ? F.regions.length : 19;
   const limbs = ['upper_limb','lower_limb','trunk','head_neck'].map(l => {
     const n = F ? F.muscles.filter(m => (m.limb || 'upper_limb') === l).length : {upper_limb:50,lower_limb:50,trunk:24,head_neck:45}[l];
-    const pct = Math.round(n / total * 100);
-    return '<button class="am-limb" data-am="start" data-id="' + l + '"><span class="am-limb-t"><b>' + (LIMB_NAME[l] || l) + '</b><span><span data-am-count="' + n + '">' + n + '</span> muscles · ' + pct + '%</span>' +
-      '<span class="am-limb-bar"><span data-am-bar="' + pct + '" style="width:' + pct + '%"></span></span></span><span class="am-arrow" aria-hidden="true">\u2197</span></button>';
+    const rn = F ? F.regions.filter(r => (r.limb || 'upper_limb') === l).length : {upper_limb:5,lower_limb:5,trunk:4,head_neck:5}[l];
+    return '<button class="am-limb" data-am="start" data-id="' + l + '"><span class="am-limb-t"><b>' + (LIMB_NAME[l] || l) + '</b><span><span data-am-count="' + n + '">' + n + '</span> muscles · ' + rn + ' regions</span></span>' +
+      '<span class="am-arrow" aria-hidden="true">\u2197</span></button>';
   }).join('');
   return '<div class="am-lively"><p class="am-eyebrow">Anatomy in 3D</p>' +
     '<h2 class="am-headline">Move with <em>anatomy.</em></h2>' +
@@ -376,11 +381,6 @@ function animateCounts(scope) {
     const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       el.textContent = String(Math.round(end * e)); if (k < 1) requestAnimationFrame(tick); };
     el.textContent = '0'; requestAnimationFrame(tick);
-  });
-  scope.querySelectorAll('[data-am-bar]').forEach(el => {
-    const pct = el.getAttribute('data-am-bar');
-    if (reduce) { el.style.width = pct + '%'; return; }
-    el.style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = pct + '%'; }));
   });
 }
 function heroHtml(l) {
@@ -1283,7 +1283,7 @@ function open(opts) {
     .catch(() => { const l = $('amList'); if (l) l.innerHTML = '<div class="am-empty">Could not load the muscles. Check your connection and try again.</div>'; });
   // start the 3D download early (the limb last used): the module home is usually a short stop
   loadFacts().then(() => loadGeometry(null, limbOf(opts.muscle && FM[opts.muscle] ? opts.muscle : lastMuscle('upper_limb')))).catch(() => {});
-  setTimeout(() => { const b = root.querySelector('.am-back'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  setTimeout(() => { const b = root.querySelector('.am-top .am-close-btn'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 60);
   return true;
 }
 function openMuscle(id, opts) { return open(Object.assign({}, opts || {}, { muscle: id })); }

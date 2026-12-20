@@ -7,8 +7,13 @@
   --am-ink: #14161c; --am-soft: #4a5060; --am-mute: #5c6271; --am-acc: #0a64d8;
   --am-red: #e5312b; --am-blue: #1f6fe0; --am-ok: #0f7a47; --am-bad: #c62d24; --am-art: #d63a30; --am-nrv: #c99400;
   --am-btn: #14161c; --am-btn-ink: #ffffff;
+  /* CliniX-family wash (owner 2026-12-20: top area blended like Antibiogram/CliniX, not a separate bar):
+     origin-red glow top right, insertion-blue top left, fading into the page. Sits on the root behind
+     the transparent top bar and headline, the way clinix.css puts --cx-wash on #clinixRoot. */
+  --am-wash: radial-gradient(70% 55% at 100% 0, rgba(244, 190, 184, .50) 0, rgba(244, 190, 184, 0) 70%), radial-gradient(80% 60% at 0 0, rgba(150, 190, 235, .60) 0, rgba(150, 190, 235, 0) 72%), linear-gradient(180deg, #d7e5f4 0, #e6eef7 42%, rgba(245, 245, 247, 0) 100%);
   position: fixed; inset: 0; z-index: 890; display: none;
-  background: var(--am-bg); color: var(--am-ink);
+  background: var(--am-wash), var(--am-bg); background-size: 100% 460px, 100% 460px, 100% 460px, auto; background-repeat: no-repeat;
+  color: var(--am-ink);
   font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased; overflow: hidden; color-scheme: light;
 }
@@ -17,6 +22,7 @@ body.dark .am-root, body.v3-dark .am-root {
   --am-ink: #f2f4f8; --am-soft: #b3bac8; --am-mute: #8a93a5; --am-acc: #7fb2ff;
   --am-red: #ff4b45; --am-blue: #3d8bff; --am-ok: #3ddc97; --am-bad: #ff8a85; --am-art: #ff5a4f; --am-nrv: #ffc94d;
   --am-btn: #f2f4f8; --am-btn-ink: #0a0c10;
+  --am-wash: radial-gradient(70% 55% at 100% 0, rgba(229, 49, 43, .14) 0, rgba(229, 49, 43, 0) 70%), radial-gradient(80% 60% at 0 0, rgba(31, 111, 224, .22) 0, rgba(31, 111, 224, 0) 72%), linear-gradient(180deg, #0e1626 0, #0b111d 42%, rgba(7, 9, 13, 0) 100%);
   color-scheme: dark;
 }
 .am-root.on { display: block; }
@@ -32,11 +38,21 @@ body.am-lock { overflow: hidden; }
 /* ---------------- module home */
 .am-home { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .am-root.viewer .am-home { display: none; }
-.am-top { display: flex; align-items: center; gap: 10px; padding: calc(env(safe-area-inset-top, 0px) + 8px) calc(env(safe-area-inset-right, 0px) + 12px) 8px calc(env(safe-area-inset-left, 0px) + 12px); flex: 0 0 auto; }
+/* Top bar is transparent on the wash (no separate bar, no dividing edge); logo tile left of the
+   title, info and close (X, outermost right) are frosted discs floating in the same wash as the
+   headline below, CliniX .cx-head/.cx-hero-close style. No back chevron on the home. */
+.am-top { display: flex; align-items: center; gap: 10px; background: transparent; padding: calc(env(safe-area-inset-top, 0px) + 10px) calc(env(safe-area-inset-right, 0px) + 16px) 2px calc(env(safe-area-inset-left, 0px) + 16px); flex: 0 0 auto; }
+.am-logo { width: 46px; height: 46px; border-radius: 13px; overflow: hidden; flex: 0 0 auto; box-shadow: 0 1px 3px rgba(20, 24, 36, .18), inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.am-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.am-top .am-info-btn, .am-top .am-close-btn { width: 44px; height: 44px; flex: 0 0 auto; background: rgba(255, 255, 255, .62); color: var(--am-ink); box-shadow: 0 1px 2px rgba(20, 24, 36, .10); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .15s ease; }
+.am-close-btn { border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; }
+.am-top .am-info-btn:active, .am-top .am-close-btn:active { transform: scale(.94); }
+body.dark .am-top .am-info-btn, body.v3-dark .am-top .am-info-btn, body.dark .am-top .am-close-btn, body.v3-dark .am-top .am-close-btn { background: rgba(255, 255, 255, .10); box-shadow: none; }
+.am-top .am-sub { color: var(--am-soft); }
 .am-back { width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--am-s2); font-size: 28px; line-height: 1; display: grid; place-items: center; padding-bottom: 3px; flex: 0 0 auto; }
-.am-hd { flex: 1 1 auto; display: flex; flex-direction: column; }
-.am-ttl { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
-.am-sub { font-size: 13px; color: var(--am-mute); }
+.am-hd { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.am-ttl { font-size: 20px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.am-sub { font-size: 13px; color: var(--am-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .am-info-btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; color: var(--am-mute); display: grid; place-items: center; }
 .am-info-btn .am-ic { font-size: 20px; }
 .am-scroll { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
@@ -194,7 +210,7 @@ body.am-lock { overflow: hidden; }
 .am-sheet-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; font-size: 17px; }
 .am-sheet-b { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 16px 20px; }
 .am-sheet-b .am-grp { margin-top: 14px; }
-.am-infop { position: absolute; z-index: 7; right: calc(env(safe-area-inset-right, 0px) + 12px); top: calc(env(safe-area-inset-top, 0px) + 56px); width: min(340px, calc(100% - 24px));
+.am-infop { position: absolute; z-index: 7; right: calc(env(safe-area-inset-right, 0px) + 16px); top: calc(env(safe-area-inset-top, 0px) + 64px); width: min(340px, calc(100% - 24px));
   max-height: calc(100% - 80px); overflow-y: auto; background: var(--am-s1); color: var(--am-ink); border: 1px solid var(--am-line); border-radius: 16px; padding: 14px 16px;
   font-size: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, .3); }
 .am-infop p { margin: 8px 0; color: var(--am-soft); }
@@ -215,9 +231,10 @@ body.am-lock { overflow: hidden; }
 
 .am-refs{margin:6px 0 10px;padding-left:20px}.am-refs li{margin:4px 0}
 
-/* lively home (am9): serif-i headline, stagger, count-up, limb progress. Existing tokens only. */
-.am-lively{padding:10px 4px 18px;animation:am-rise .55s cubic-bezier(.22,1,.36,1) both}
-.am-eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--am-mute)}
+/* lively home (am9, header blended am10): serif-i headline in the wash, stagger, count-up.
+   No share percentages or bars on the body areas: they read as fake progress (owner 2026-12-20). */
+.am-lively{padding:14px 4px 18px;animation:am-rise .55s cubic-bezier(.22,1,.36,1) both}
+.am-eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--am-soft)}
 .am-headline{margin:6px 0 0;font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1.08}
 .am-headline em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400}
 .am-lede{margin:8px 0 0;font-size:15px;color:var(--am-soft)}
@@ -231,12 +248,10 @@ body.am-lock { overflow: hidden; }
 .am-limb-t{flex:1;display:flex;flex-direction:column;gap:2px}
 .am-limb-t b{font-size:16px;font-weight:600}
 .am-limb-t>span{font-size:13px;color:var(--am-mute);font-variant-numeric:tabular-nums}
-.am-limb-bar{display:block;height:5px;border-radius:5px;background:var(--am-s2);overflow:hidden;margin-top:6px}
-.am-limb-bar>span{display:block;height:100%;border-radius:5px;background:var(--am-acc);transition:width .9s cubic-bezier(.22,1,.36,1)}
 .am-arrow{width:30px;height:30px;border-radius:50%;background:var(--am-s2);color:var(--am-soft);display:grid;place-items:center;font-size:15px;flex:0 0 auto}
 .am-hero{animation:am-rise .55s cubic-bezier(.22,1,.36,1) both}
 .am-scroll>.am-hero:nth-of-type(2){animation-delay:.06s}.am-scroll>.am-hero:nth-of-type(3){animation-delay:.12s}
 .am-scroll>.am-hero:nth-of-type(4){animation-delay:.18s}.am-scroll>.am-hero:nth-of-type(5){animation-delay:.24s}
 .am-stages,.am-search{animation:am-rise .55s cubic-bezier(.22,1,.36,1) .3s both}
 @keyframes am-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.am-lively,.am-hero,.am-stages,.am-search{animation:none}.am-limb-bar>span{transition:none}}
+@media (prefers-reduced-motion:reduce){.am-lively,.am-hero,.am-stages,.am-search{animation:none}}
