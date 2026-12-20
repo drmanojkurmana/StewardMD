@@ -117,12 +117,26 @@
     ];
     var DEFAULT_TRACE = "0,20 9,20 13,16 17,20 21,23 24,6 27,29 30,20 39,20 45,13 51,20 60,20";
   
-    var TILES = [
-      { act: "kardiox-learn",   icon: "school",  ic2: "",                    title: "Learn",           sub: '<span data-hook="learn-total">100</span> ECGs, echo &amp; cases' },
-      { act: "kardiox-daily",   icon: "bolt",    ic2: " kx-tile-ic--cardiac", title: "Daily Challenge", sub: 'Streak · <span data-hook="streak">12</span> days' },
-      { act: "kardiox-history", icon: "history", ic2: "",                    title: "History",         sub: '<span data-hook="history">24</span> ECGs' },
-      { act: "kardiox-quiz",    icon: "quiz",    ic2: "",                    title: "Quiz Mode",       sub: "Test yourself" }
+    /* Unslop home (kxliv2): all 11 tools on home, grouped. ECG tools reuse landing
+       acts; echo and lab tools reuse render08 kx-kardia delegation (data-tab), no new
+       routing. Counts are the real ones already stated in render08. */
+    var TOOL_GROUPS = [
+      { label: "ECG tools", tools: [
+        { act: "kardiox-learn",   icon: "school",  title: "Learn ECG atlas", sub: '<span data-hook="learn-total">100</span> ECGs, echo and cases' },
+        { act: "kardiox-daily",   icon: "today",   title: "Daily challenge", sub: '<span data-hook="streak">12</span> day streak' },
+        { act: "kardiox-quiz",    icon: "quiz",    title: "Quiz mode",       sub: "Practice questions" },
+        { act: "kardiox-history", icon: "history", title: "History",         sub: '<span data-hook="history">24</span> saved ECGs' }
+      ]},
+      { label: "Echo, labs and cases", tools: [
+        { act: "kx-kardia", tab: "learn",    icon: "menu_book",     title: "Echo and POCUS lessons", sub: "88 lessons and teach pack" },
+        { act: "kx-kardia", tab: "cases",    icon: "folder_open",   title: "Patient cases",          sub: "30 whole patient cases" },
+        { act: "kx-kardia", tab: "echo",     icon: "monitor_heart", title: "ProbeLab",               sub: "Interactive 3D echo lab" },
+        { act: "kx-kardia", tab: "angio",    icon: "vital_signs",   title: "AngioLAB",               sub: "Coronary angiography views" },
+        { act: "kx-kardia", tab: "practice", icon: "quiz",          title: "MCQs and drills",        sub: "Question bank and drills" },
+        { act: "kx-kardia", tab: "calc",     icon: "calculate",     title: "Echo calculators",       sub: "74 calculators and pathways" }
+      ]}
     ];
+    var TOOL_COUNT = 1 + TOOL_GROUPS.reduce(function (n, g) { return n + g.tools.length; }, 0);
   
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -155,38 +169,58 @@
         '<div class="kx-empty">' +
           '<span class="kx-empty-ic" aria-hidden="true">' + ic("monitor_heart") + "</span>" +
           '<b class="kx-empty-title">No analyses yet</b>' +
-          '<span class="kx-empty-sub">Analyze an ECG to see it here.</span>' +
+          '<span class="kx-empty-sub">Analyze an ECG to see it here</span>' +
         "</div>";
     }
   
     var header = "" +
-      '<header class="kx-land-head">' +
+      '<header class="kx-land-head kx-u2-head">' +
         '<button class="kx-land-close" type="button" data-act="kardiox-close" aria-label="Close KardiQ X">' + ic("close") + "</button>" +
         '<div class="kx-land-titles">' +
-          '<div class="kx-land-title">KardiQ X<span> AI</span></div>' +
-          '<div class="kx-land-sub">ECG interpretation &amp; learning</div>' +
+          '<div class="kx-land-title">KardiQ X AI</div>' +
+          '<div class="kx-land-sub">ECG analysis, echo lessons and cases</div>' +
         "</div>" +
         '<button class="kx-land-gear" type="button" data-act="kardiox-settings" aria-label="KardiQ X settings">' + ic("settings") + "</button>" +
       "</header>";
   
+    /* Signature moment: an ECG paper strip. Grid + static trace, never animated. */
     var cta = "" +
-      '<button class="kx-cta" type="button" data-act="kardiox-add">' +
-        '<span class="kx-cta-ic" aria-hidden="true">' + ic("add_a_photo") + "</span>" +
-        '<span class="kx-cta-txt">' +
-          '<b class="kx-cta-title">Analyze an ECG</b>' +
-          '<span class="kx-cta-sub">Camera, photo, file or PDF</span>' +
+      '<button class="kx-cta kx-u2-cta" type="button" data-act="kardiox-add" aria-label="Analyze an ECG from camera, photo, file or PDF">' +
+        '<span class="kx-u2-cta-top">' +
+          '<span class="kx-cta-txt">' +
+            '<b class="kx-cta-title">Analyze an ECG</b>' +
+            '<span class="kx-cta-sub">Camera, photo, file or PDF</span>' +
+          "</span>" +
+          '<span class="kx-cta-go" aria-hidden="true">' + ic("arrow_forward") + "</span>" +
         "</span>" +
-        '<span class="kx-cta-go" aria-hidden="true">' + ic("arrow_forward") + "</span>" +
+        '<span class="kx-u2-paper" aria-hidden="true">' +
+          '<svg viewBox="0 0 320 48" preserveAspectRatio="none">' +
+            '<defs><pattern id="kxU2Grid" width="8" height="8" patternUnits="userSpaceOnUse">' +
+              '<path class="kx-u2-grid-s" d="M8 0H0V8" fill="none"/>' +
+            '</pattern><pattern id="kxU2GridL" width="40" height="40" patternUnits="userSpaceOnUse">' +
+              '<path class="kx-u2-grid-l" d="M40 0H0V40" fill="none"/>' +
+            "</pattern></defs>" +
+            '<rect width="320" height="48" fill="url(#kxU2Grid)"/>' +
+            '<rect width="320" height="48" fill="url(#kxU2GridL)"/>' +
+            '<polyline class="kx-u2-trace" points="0,28 36,28 46,22 56,28 68,32 76,8 84,40 92,28 128,28 140,20 152,28 188,28 198,22 208,28 220,32 228,8 236,40 244,28 280,28 292,20 304,28 320,28"/>' +
+          "</svg>" +
+        "</span>" +
+        '<span class="kx-u2-meta"><span>25 mm/s \u00b7 10 mm/mV</span><span>Sample trace</span></span>' +
       "</button>";
   
-    var grid = '<div class="kx-grid">' + TILES.map(function (t) {
-      return "" +
-        '<button class="kx-tile" type="button" data-act="' + t.act + '">' +
-          '<span class="kx-tile-ic' + t.ic2 + '" aria-hidden="true">' + ic(t.icon) + "</span>" +
-          '<span class="kx-tile-title">' + t.title + "</span>" +
-          '<span class="kx-tile-sub">' + t.sub + "</span>" +
-        "</button>";
-    }).join("") + "</div>";
+    var stats = '<div class="kx-u2-stats">' + TOOL_COUNT + " tools \u00b7 88 echo lessons \u00b7 30 cases \u00b7 74 calculators</div>";
+
+    var grid = TOOL_GROUPS.map(function (g) {
+      return '<div class="kx-u2-group">' + g.label + "</div>" +
+        '<div class="kx-u2-rows">' + g.tools.map(function (t) {
+          return '<button class="kx-u2-row" type="button" data-act="' + t.act + '"' +
+            (t.tab ? ' data-tab="' + t.tab + '"' : "") + ">" +
+            '<span class="kx-u2-ic" aria-hidden="true">' + ic(t.icon) + "</span>" +
+            '<span class="kx-u2-body"><span class="kx-u2-t">' + t.title + "</span>" +
+            '<span class="kx-u2-s">' + t.sub + "</span></span>" +
+            '<span class="kx-u2-go" aria-hidden="true">' + ic("chevron_right") + "</span></button>";
+        }).join("") + "</div>";
+    }).join("");
   
     var secHead = "" +
       '<div class="kx-sec-head">' +
@@ -199,7 +233,7 @@
     var foot = '<div class="kx-foot">' + ic("verified_user") + "ECGs stay on your device</div>";
   
     host.innerHTML = header +
-      '<div class="kx-landing">' + cta + grid + secHead + recent + foot + "</div>";
+      '<div class="kx-landing kx-u2">' + cta + stats + grid + secHead + recent + foot + "</div>";
   
     /* ── Async hydration (providers are async; render is sync). Only overwrite when data is present so
           the handoff-exact defaults survive in mock/preview; live-empty shows a real empty state. ── */
