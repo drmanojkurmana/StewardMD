@@ -450,6 +450,8 @@ test("a background illness after 'with' does not outrank the emergency the docto
   assert.equal(id("suspected myxoedema coma in a man with ischaemic heart disease, first steps?"), "myxoedema-coma");
   assert.equal(id("62M with diabetes presents with crushing chest pain and ST elevation, what first?") === "type-2-diabetes-outpatient", false);
   assert.notEqual(id("copd patient with heart failure, which diuretic?"), "copd-stable-management");
+  const fit = (id, q) => L.fitPopulation({ id }, [q], false, false, () => null);
+  assert.equal(fit("preterm-labour", "38-week pregnant woman in labour with genital herpes"), null); assert.equal(fit("preterm-labour", "32 weeks, contractions every 5 min").id, "preterm-labour"); assert.equal(fit("preterm-labour", "preterm labour at 30 weeks").id, "preterm-labour");
   assert.equal(id("A 72-year-old woman with known hypothyroidism, temperature 34C, bradycardia and altered sensorium - what now?"), "myxoedema-coma");
   assert.notEqual(id("hypothyroid lady on thyronorm 50, tsh 8, increase dose?"), "myxoedema-coma");
   assert.notEqual(id("drowsy, temp 34 c after found outside in winter, no thyroid history"), "myxoedema-coma");

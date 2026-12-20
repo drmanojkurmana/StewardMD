@@ -2159,6 +2159,8 @@
   }
   /** The child, newborn or adult version of a protocol page, for the patient this chat is about. */
   function fitPopulation(x, chain, child, newborn, byId) {
+    // "38-week pregnant woman ... onset of labour" was handed the preterm labour page (b024-28, 2026-12-20).
+    if (x && x.id === "preterm-labour" && chain.some(function (t) { return /\b(?:3[7-9]|4[0-2])(?:\+\d)? ?-?(?:wks?|weeks?)\b|\bterm (?:pregnan\w*|labou?r)\b/i.test(t); })) return null;
     if (x && !child && x.id === "acute-otitis-media" && chain.some(function (t) { return /\badults?\b|\b(?:1[89]|[2-9]\d) ?(?:yrs?|years?|y|m|f)\b/i.test(t); })) return byId("acute-otitis-media-adult") || x;
     if (!x || !child || !/^adults?$/i.test(String(x.population || "").trim())) return x || null;
     return byId(newborn && x.id === "sepsis-septic-shock" ? "neonatal-sepsis" : newborn && x.id === "hypoglycaemia" ? "neonatal-hypoglycaemia" : CHILD_PAGE[x.id]);
@@ -2187,11 +2189,12 @@
       var p = pick.p, pair = p && pick.alt ? [p, pick.alt] : (!p && ragEligible(packId) && RAG ? nearPairFor(pkg, protos) : []);
       if ((!p && !pair.length) || typeof fetch !== "function") return Promise.resolve(g);
       var h = (pkg.history || []), q = (pkg.question || "") + (h.length && continues(pkg.question, h) ? " " + (h[h.length - 1].q || "") : "");
+      // One page left after the population check gets both pages' room: at 600 the herpes page lost "caesarean if lesions at labour" (b024-28).
       if (pair.length) {
         return Promise.all(pair.map(function (x) {
           return fetch("/kb/clinical-protocols/" + x.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
             if (!d) return null;
-            return { heading: "StewardMD Protocol > " + String(x.title).slice(0, 70), text: cutAt(cleanPassage(x.summary) + " " + protocolLines(d, q, pkg.question || ""), 600), curated: true, protocol: x.id, full: true };
+            return { heading: "StewardMD Protocol > " + String(x.title).slice(0, 70), text: cutAt(cleanPassage(x.summary) + " " + protocolLines(d, q, pkg.question || ""), pair.length > 1 ? 600 : 1200), curated: true, protocol: x.id, full: true };
           }).catch(function () { return null; });
         })).then(function (ps) {
           ps = ps.filter(Boolean);
@@ -5515,7 +5518,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, near: near, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, near: near, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
