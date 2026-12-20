@@ -1268,7 +1268,7 @@
       render(container);
       var scrollErr = function () {
         var box = container.querySelector('#rmdProtoErr') || container.querySelector('.rmd-banner[role="alert"]');
-        if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: "smooth", block: "end" }); } catch (se) {} }
+        if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (se) {} }
       };
       scrollErr();
       if (typeof setTimeout === "function") setTimeout(scrollErr, 30);

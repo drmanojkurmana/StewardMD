@@ -1952,10 +1952,10 @@
       "#researchMD .rmd-shell-body {",
       "  flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;",
       "  display: flex; flex-direction: column; width: 100%; max-width: 100%; min-width: 0;",
-      "  scroll-padding-top: 28px; scroll-padding-bottom: 96px;",
+      "  scroll-padding-top: 64px; scroll-padding-bottom: 108px;",
       "}",
       "#researchMD #rmdScreenBody { flex: 1 0 auto; }",
-      "#researchMD .rmd-field, #researchMD .rmd-field input, #researchMD .rmd-field textarea, #researchMD .rmd-field select, #researchMD .rmd-form-card { scroll-margin-top: 28px; scroll-margin-bottom: 96px; }",
+      "#researchMD .rmd-field, #researchMD .rmd-field label, #researchMD .rmd-field input, #researchMD .rmd-field textarea, #researchMD .rmd-field select, #researchMD .rmd-form-card { scroll-margin-top: 64px; scroll-margin-bottom: 108px; }",
       "/* Common Components: Buttons, Badges, Cards */",
       "#researchMD .rmd-btn {",
       "  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;",
@@ -3258,6 +3258,53 @@
             navigate("read-study", { link: val });
           }
         }, 0);
+      });
+    }
+    var shellBody = root.querySelector(".rmd-shell-body");
+    if (shellBody && shellBody.addEventListener) {
+      var ensureFocusedFieldClear = function (target) {
+        if (!target || !target.tagName) return;
+        var tag = String(target.tagName).toUpperCase();
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") return;
+        if (!shellBody.contains || !shellBody.contains(target)) return;
+        var field = (target.closest && target.closest(".rmd-field")) || target;
+        if (!field || !field.getBoundingClientRect || !shellBody.getBoundingClientRect) return;
+        var bodyRect = shellBody.getBoundingClientRect();
+        var progEl = root.querySelector(".rmd-proj-progress");
+        var headerBottom = bodyRect.top;
+        if (progEl && progEl.getBoundingClientRect) {
+          var progRect = progEl.getBoundingClientRect();
+          if (progRect.bottom > headerBottom) headerBottom = progRect.bottom;
+        }
+        var safeTop = headerBottom + 16;
+        var footerEl = shellBody.querySelector(".rmd-modal-footer");
+        var safeBottom = bodyRect.bottom - 12;
+        if (footerEl && footerEl.getBoundingClientRect) {
+          var fRect = footerEl.getBoundingClientRect();
+          if (fRect.height > 0 && fRect.top > safeTop && fRect.top < safeBottom) {
+            safeBottom = fRect.top - 12;
+          }
+        }
+        var fieldRect = field.getBoundingClientRect();
+        if (fieldRect.top < safeTop) {
+          var deltaUp = safeTop - fieldRect.top;
+          shellBody.scrollTop = Math.max(0, shellBody.scrollTop - deltaUp);
+        } else if (fieldRect.bottom > safeBottom && fieldRect.height < (safeBottom - safeTop)) {
+          var deltaDown = fieldRect.bottom - safeBottom;
+          shellBody.scrollTop = shellBody.scrollTop + deltaDown;
+        }
+      };
+      shellBody.addEventListener("focusin", function (ev) {
+        var t = ev && ev.target ? ev.target : null;
+        if (!t) return;
+        if (G.requestAnimationFrame) {
+          G.requestAnimationFrame(function () { ensureFocusedFieldClear(t); });
+        } else {
+          ensureFocusedFieldClear(t);
+        }
+        if (G.setTimeout) {
+          G.setTimeout(function () { ensureFocusedFieldClear(t); }, 220);
+        }
       });
     }
   }
