@@ -3211,18 +3211,74 @@
     }
     bindTabButtons(root);
 
-    var searchInp = root.querySelector('[data-rmd="feature-search"]');
-    if (searchInp) {
-      searchInp.oninput = function () {
+    function bindMoreSearchInput() {
+      var sInp = root.querySelector('[data-rmd="feature-search"]');
+      if (!sInp) return;
+      sInp.oninput = function () {
         featureQuery = String(this.value || "");
         var resultsNav = root.querySelector('[data-rmd="more-results"]');
         if (resultsNav) {
-          var proj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
-          resultsNav.innerHTML = renderMoreTabButtons(proj, journeyFor(proj), featureQuery);
+          var pNow = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+          resultsNav.innerHTML = renderMoreTabButtons(pNow, journeyFor(pNow), featureQuery);
           bindTabButtons(resultsNav);
+          updateTabScrollCues();
         }
       };
     }
+    bindMoreSearchInput();
+
+    function bindTabWrapCues(tabWrap) {
+      if (!tabWrap) return;
+      var navEl = tabWrap.querySelector(".rmd-shell-tabs");
+      if (navEl) navEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
+      var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+      for (var ci = 0; ci < cueBtns.length; ci++) {
+        cueBtns[ci].onclick = function () {
+          if (!navEl) return;
+          var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+          var step = Math.max(120, Math.round((navEl.clientWidth || 240) * 0.65));
+          if (typeof navEl.scrollBy === "function") navEl.scrollBy({ left: dir * step, behavior: "smooth" });
+          else navEl.scrollLeft += dir * step;
+          if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+        };
+      }
+    }
+
+    SMD._toggleMoreInPlace = function () {
+      if (!root) return false;
+      var mainWrap = root.querySelector('[data-rmd-tabs-wrap="1"]');
+      if (!mainWrap || !mainWrap.parentNode) return false;
+      var btn = root.querySelector('[data-rmd-action="toggle-more"]');
+      if (btn && btn.setAttribute) btn.setAttribute("aria-expanded", moreOpen ? "true" : "false");
+      var oldSearch = root.querySelector(".rmd-more-search");
+      var oldMoreWrap = root.querySelector('[data-rmd-tabs-wrap="more"]');
+      if (oldSearch && oldSearch.parentNode) oldSearch.parentNode.removeChild(oldSearch);
+      if (oldMoreWrap && oldMoreWrap.parentNode) oldMoreWrap.parentNode.removeChild(oldMoreWrap);
+      if (moreOpen && G.document && typeof G.document.createElement === "function") {
+        var pCur = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+        var sDiv = G.document.createElement("div");
+        sDiv.className = "rmd-more-search";
+        sDiv.innerHTML = '<input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" />';
+        var mDiv = G.document.createElement("div");
+        mDiv.className = "rmd-shell-tabs-wrap rmd-shell-tabs-more-wrap";
+        mDiv.setAttribute("data-rmd-tabs-wrap", "more");
+        mDiv.innerHTML = '<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll more tools left">&#8249;</button>' +
+          '<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">' +
+          renderMoreTabButtons(pCur, journeyFor(pCur), featureQuery) +
+          '</nav>' +
+          '<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll more tools right">&#8250;</button>';
+        var afterEl = mainWrap.nextSibling;
+        mainWrap.parentNode.insertBefore(sDiv, afterEl);
+        mainWrap.parentNode.insertBefore(mDiv, afterEl);
+        bindTabWrapCues(mDiv);
+        bindTabButtons(mDiv);
+        bindMoreSearchInput();
+        updateTabScrollCues();
+      }
+      return true;
+    };
+
+
 
     var rstuBtn = root.querySelector('[data-rmd="open-read-study"]');
     if (rstuBtn) {
@@ -4589,7 +4645,7 @@
     } else if (act === "toggle-more") {
       moreOpen = !moreOpen;
       if (!moreOpen) featureQuery = "";
-      navigate(currentScreen, {}, true);
+      if (!(SMD._toggleMoreInPlace && SMD._toggleMoreInPlace())) navigate(currentScreen, {}, true);
     } else if (act === "step-back") {
       var prevStep = null;
       while (navStack.length > 0) {
@@ -4860,7 +4916,7 @@
       var checklistAllFilled = !!(counts && counts.missing === 0 && counts.partial === 0);
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
-      var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i.test(iecRef) || /\/0{3,}$/.test(iecRef) || iecRef.length < 4));
+      var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
       var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
       var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
       var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
