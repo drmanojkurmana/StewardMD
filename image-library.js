@@ -101,6 +101,7 @@
       if (f.from && e.f !== f.from) return false;
       if (f.kind && e.k !== f.kind) return false;
       if (f.origin && e.o !== f.origin) return false;
+      if (f.sys && e._sys !== f.sys) return false;
       return matches(e, f.q);
     });
   }
@@ -179,6 +180,20 @@
     var m = e && e.k === "Animation" && /^(.*media\/anim\/[\w-]+)\.webp$/.exec(String(e.s || ""));
     return m ? m[1] : null;
   }
+  /* Horizontal pictures (and the 16:9 teaching animations) get a rotate option
+     in the viewer (owner 2026-12-21): landscape full screen on phones. */
+  function isHorizontal(e, nw, nh) {
+    if (nw && nh) return nw > nh * 1.02;
+    var ar = Number(e && e.ar);
+    if (ar > 0 && isFinite(ar)) return ar > 1.02;
+    return !!animBase(e);
+  }
+  /* Pointer mapping for the CSS-rotate fallback: the viewer is laid out
+     landscape (width 100dvh, height 100dvw) and turned 90deg clockwise on a
+     portrait phone, so a screen point (x, y) is viewer-local (y, viewW - x).
+     (ox, oy) is the stage origin inside the viewer. Pinch, pan, double-tap
+     and swipe then keep working in the rotated frame. */
+  function rotLoc(x, y, viewW, ox, oy) { return { x: y - ox, y: viewW - x - oy }; }
   function animSrc(base, canPlay) {
     var av1 = false;
     // "maybe" is not enough: WebKit answers maybe for AV1 on phones with no AV1 decoder, and the
@@ -240,6 +255,8 @@
     PLACE_PROFILES: PLACE_PROFILES,
     animBase: animBase,
     animSrc: animSrc,
+    isHorizontal: isHorizontal,
+    rotLoc: rotLoc,
     playAnim: playAnim,
     zoomAt: PURE_MATH.zoomAt,
     bounds: PURE_MATH.bounds,
@@ -302,7 +319,7 @@
     return loadIndex().then(function (j) {
       return Promise.all(j.systems.map(function (s) { return loadSystem(s.slug); })).then(function () {
         var all = [];
-        j.systems.forEach(function (s) { cache[s.slug].forEach(function (e) { all.push(e); }); });
+        j.systems.forEach(function (s) { cache[s.slug].forEach(function (e) { e._sys = s.slug; e._sysName = s.name; all.push(e); }); });
         return all;
       });
     });
@@ -319,9 +336,13 @@
     r.setAttribute("aria-modal", "true");
     r.setAttribute("aria-label", "Image Library");
     r.innerHTML = '<div class="igl-bar"><button type="button" class="igl-back" data-igl="back" aria-label="Back">‹</button>' +
-      '<h1 class="igl-title">Image Library</h1><span class="igl-count" role="status"></span></div>' +
-      '<div class="igl-tools"><label class="igl-search"><span class="igl-sr">Search images</span>' +
-      '<input type="search" class="igl-q" placeholder="Search title or caption" autocomplete="off"></label>' +
+      '<h1 class="igl-title">Image Library</h1><span class="igl-count" role="status"></span>' +
+      '<button type="button" class="igl-searchicon" data-igl="togglesearch" aria-label="Search images" aria-expanded="false">' +
+      '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg></button></div>' +
+      '<div class="igl-tools"><div class="igl-search"><span class="igl-sr">Search images</span>' +
+      '<svg class="igl-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>' +
+      '<input type="search" class="igl-q" placeholder="Search title or caption" autocomplete="off" enterkeyhint="search">' +
+      '<button type="button" class="igl-clearq" data-igl="clearq" aria-label="Clear search" hidden>\u00d7</button></div>' +
       '<div class="igl-chips" role="group" aria-label="Filters"></div></div>' +
       '<div class="igl-body"></div><div class="igl-viewer" hidden></div>';
     G.document.body.appendChild(r);
@@ -331,6 +352,7 @@
     });
     var q = r.querySelector(".igl-q"), t = null;
     q.addEventListener("input", function () {
+      var x = r.querySelector(".igl-clearq"); if (x) x.hidden = !q.value;
       clearTimeout(t);
       t = setTimeout(function () { S.q = q.value.trim(); S.shown = 60; paintGrid(); }, 180);
     });
@@ -356,13 +378,72 @@
       if (!seenK[e.k]) { seenK[e.k] = 1; kinds.push(e.k); }
     });
     froms.sort(); kinds.sort();
-    box.innerHTML = chipsHTML(kinds, "kind", "Kind") +
+    var sysChips = "";
+    if (S.slug === "__all" && ix) {
+      sysChips = '<span class="igl-chipset"><span class="igl-chiplab">System</span>' +
+        '<button type="button" class="igl-chip' + (!S.sys ? " on" : "") + '" data-igl="chip" data-k="sys" data-v="">All</button>' +
+        ix.systems.map(function (x) {
+          return '<button type="button" class="igl-chip' + (S.sys === x.slug ? " on" : "") +
+            '" data-igl="chip" data-k="sys" data-v="' + esc(x.slug) + '">' + esc(x.name) + "</button>";
+        }).join("") + "</span>";
+    }
+    box.innerHTML = sysChips + chipsHTML(kinds, "kind", "Type") +
       '<span class="igl-chipset"><span class="igl-chiplab">Label</span>' +
       '<button type="button" class="igl-chip' + (!S.origin ? " on" : "") + '" data-igl="chip" data-k="origin" data-v="">All</button>' +
       '<button type="button" class="igl-chip' + (S.origin === "commons" ? " on" : "") + '" data-igl="chip" data-k="origin" data-v="commons">Creative Commons</button>' +
       '<button type="button" class="igl-chip' + (S.origin === "stewardmd" ? " on" : "") + '" data-igl="chip" data-k="origin" data-v="stewardmd">StewardMD Original</button></span>';
   }
 
+  /* Unslop v2 home (owner 2026-12-21): an archival plate index, not template cards.
+     One rich moment: the plate of the day, a real system sample picture shown whole
+     on a white plate, rotating deterministically by date. Everything else is quiet
+     typography: numbered index rows, static tabular counts, plain chevrons, a
+     largest / A-to-Z sort, and recently opened systems (real, on this device only).
+     Labels read StewardMD Original or Creative Commons, nothing else. */
+  var sysSort = "largest";
+  function recentSystems() {
+    try {
+      var raw = JSON.parse(G.localStorage.getItem("smd_imglib_recent") || "[]");
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function (slug) {
+        return (ix.systems || []).some(function (x) { return x.slug === slug; });
+      }).slice(0, 4);
+    } catch (e) { return []; }
+  }
+  function noteRecent(slug) {
+    try {
+      var next = [slug].concat(recentSystems().filter(function (x) { return x !== slug; })).slice(0, 4);
+      G.localStorage.setItem("smd_imglib_recent", JSON.stringify(next));
+    } catch (e) {}
+  }
+  function plateOfDay() {
+    var now = new Date();
+    var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    return ix.systems[day % ix.systems.length];
+  }
+  function sysCount(s, rf) { return rf ? s.count : (s.baseCount != null ? s.baseCount : s.count); }
+
+  /* Unslop v3 loading orb (owner 2026-12-21): clean solid orb only while a
+     picture loads - no PrepNucleus watermark, logo or text in the loading
+     state. Skeleton plate holds the frame, picture fades in on load. */
+  function orbHTML() { return '<span class="igl-orb" aria-hidden="true"></span>'; }
+  function wireImgLoading(scope) {
+    if (!scope) return;
+    var imgs = scope.querySelectorAll(".igl-plate-img img, .igl-sysimg img, .igl-thumb img");
+    for (var i = 0; i < imgs.length; i++) (function (img) {
+      var box = img.parentNode;
+      function done() { if (box) box.classList.add("igl-loaded"); }
+      if (img.complete && img.naturalWidth > 0) { done(); return; }
+      img.addEventListener("load", done);
+      img.addEventListener("error", done);
+    })(imgs[i]);
+  }
+  function loadingHTML() {
+    var cell = '<div class="igl-skel" aria-hidden="true"><span class="igl-skel-plate">' + orbHTML() +
+      '</span><span class="igl-skel-line"></span><span class="igl-skel-line igl-skel-line2"></span></div>';
+    return '<div class="igl-grid igl-loading-grid" role="status" aria-label="Loading images">' +
+      cell + cell + cell + cell + "</div>";
+  }
   function paintSystems() {
     var r = root(); if (!r || !ix) return;
     var rf = redrawFigsOn();
@@ -370,18 +451,79 @@
     r.querySelector(".igl-title").textContent = "Image Library";
     r.querySelector(".igl-count").textContent = total.toLocaleString() + " images";
     r.querySelector(".igl-tools").hidden = true;
-    r.querySelector(".igl-body").innerHTML = '<p class="igl-intro">Every captioned image in the app, in one place. Pick a system to browse, or search across all of them.</p>' +
-      '<div class="igl-sysgrid">' + ix.systems.map(function (s) {
-        var count = rf ? s.count : (s.baseCount != null ? s.baseCount : s.count);
+    var sic = r.querySelector(".igl-searchicon"); if (sic) { sic.hidden = false; sic.setAttribute("aria-expanded", "false"); }
+    var plate = plateOfDay();
+    var systems = ix.systems.slice();
+    if (sysSort === "az") systems.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var recent = recentSystems().map(function (slug) {
+      return ix.systems.filter(function (x) { return x.slug === slug; })[0];
+    }).filter(Boolean);
+    r.querySelector(".igl-body").innerHTML =
+      '<p class="igl-intro">' + total.toLocaleString() + " captioned images across " + ix.systems.length +
+      ' systems, indexed by plate. Labels read StewardMD Original or Creative Commons.</p>' +
+      '<button type="button" class="igl-plate" data-igl="sys" data-v="' + esc(plate.slug) + '" aria-label="Plate of the day, ' + esc(plate.name) + '">' +
+      '<span class="igl-plate-img">' + orbHTML() + '<img ' + libImgAttrs(plate.sample) + ' alt="" draggable="false" decoding="async"></span>' +
+      '<span class="igl-plate-cap"><span class="igl-plate-lab">Plate of the day</span>' +
+      '<span class="igl-plate-name">' + esc(plate.name) + '</span>' +
+      '<span class="igl-plate-meta">Sample plate \u00b7 ' + sysCount(plate, rf).toLocaleString() + ' images</span></span>' +
+      '<span class="igl-chev" aria-hidden="true">\u203a</span></button>' +
+      '<div class="igl-expandsearch" hidden><form class="igl-homesearch">' +
+      '<div class="igl-search igl-search-home">' +
+      '<svg class="igl-search-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>' +
+      '<input type="search" class="igl-homeq" placeholder="Search title or caption" autocomplete="off" enterkeyhint="search" aria-label="Search title or caption">' +
+      '<button type="button" class="igl-clearq igl-homeclear" data-igl="homeclear" aria-label="Clear or close search">\u00d7</button></div>' +
+      '<div class="igl-filters" role="group" aria-label="Filters">' +
+      '<label class="igl-filter"><span>System</span><select class="igl-fsys" aria-label="Filter by system">' +
+      '<option value="">All</option>' + ix.systems.map(function (x) {
+        return '<option value="' + esc(x.slug) + '">' + esc(x.name) + "</option>";
+      }).join("") + "</select></label>" +
+      '<label class="igl-filter"><span>Label</span><select class="igl-forigin" aria-label="Filter by label">' +
+      '<option value="">All</option><option value="stewardmd">StewardMD Original</option>' +
+      '<option value="commons">Creative Commons</option></select></label>' +
+      '<label class="igl-filter"><span>Type</span><select class="igl-fkind" aria-label="Filter by type">' +
+      '<option value="">All</option>' +
+      ["Illustration", "Clinical photo", "Histopathology", "Diagram", "Flowchart", "ECG", "Histology", "Chart", "Animation", "Anatomy", "X-ray", "CT", "Ultrasound", "MRI", "Fundus", "OCT"].map(function (k) {
+        return '<option value="' + esc(k) + '">' + esc(k) + "</option>";
+      }).join("") + "</select></label></div>" +
+      '<button type="submit" class="igl-searchbtn">Search</button></form>' +
+      '<p class="igl-searchmeta">' + total.toLocaleString() + ' images. Search and filters apply across every system.</p></div>' +
+      (recent.length ? '<h2 class="igl-sect">Recently opened</h2><div class="igl-recent">' +
+        recent.map(function (x) {
+          return '<button type="button" class="igl-recent-it" data-igl="sys" data-v="' + esc(x.slug) + '">' +
+            esc(x.name) + '<span>' + sysCount(x, rf).toLocaleString() + "</span></button>";
+        }).join("") + "</div>" : "") +
+      '<div class="igl-indexhead"><h2 class="igl-sect">Systems</h2>' +
+      '<span class="igl-sort" role="group" aria-label="Sort systems">' +
+      '<button type="button" class="igl-sortb' + (sysSort === "largest" ? " on" : "") + '" data-igl="sort" data-v="largest" aria-pressed="' + (sysSort === "largest") + '">Largest</button>' +
+      '<button type="button" class="igl-sortb' + (sysSort === "az" ? " on" : "") + '" data-igl="sort" data-v="az" aria-pressed="' + (sysSort === "az") + '">A to Z</button></span></div>' +
+      '<div class="igl-sysgrid">' + systems.map(function (s, i) {
+        var num = ("0" + (i + 1)).slice(-2);
         return '<button type="button" class="igl-sys" data-igl="sys" data-v="' + esc(s.slug) + '">' +
-          '<span class="igl-sysimg"><img ' + libImgAttrs(s.sample) + ' alt="" draggable="false" loading="lazy" decoding="async"></span>' +
-          '<span class="igl-sysname">' + esc(s.name) + '</span><span class="igl-syscount">' + count.toLocaleString() + " images</span></button>";
-      }).join("") + "</div>";
+          '<span class="igl-sysnum" aria-hidden="true">' + num + "</span>" +
+          '<span class="igl-sysimg">' + orbHTML() + '<img ' + libImgAttrs(s.sample) + ' alt="" draggable="false" loading="lazy" decoding="async"></span>' +
+          '<span class="igl-sysname">' + esc(s.name) + '</span>' +
+          '<span class="igl-syscount">' + sysCount(s, rf).toLocaleString() + "</span>" +
+          '<span class="igl-chev" aria-hidden="true">\u203a</span></button>';
+      }).join("") + "</div>" +
+      '<p class="igl-foot">Every plate keeps its caption. Tap a picture for its label: StewardMD Original or Creative Commons.</p>';
+    var form = r.querySelector(".igl-homesearch"), hq = r.querySelector(".igl-homeq"), hx = r.querySelector(".igl-homeclear");
+    if (form) form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var preset = { q: hq ? hq.value.trim() : "", sys: r.querySelector(".igl-fsys").value,
+        origin: r.querySelector(".igl-forigin").value, kind: r.querySelector(".igl-fkind").value };
+      if (preset.sys) {
+        var one = ix.systems.filter(function (x) { return x.slug === preset.sys; })[0];
+        noteRecent(preset.sys);
+        openSystem(preset.sys, one ? one.name : preset.sys, preset);
+      } else openSearchAll(preset);
+    });
+    wireImgLoading(r);
   }
 
   function paintGrid() {
     var r = root(); if (!r) return;
     r.querySelector(".igl-tools").hidden = false;
+    var sic2 = r.querySelector(".igl-searchicon"); if (sic2) sic2.hidden = true;
     paintChips();
     var list = filtered();
     r.querySelector(".igl-title").textContent = S.name || "Images";
@@ -390,7 +532,7 @@
     r.querySelector(".igl-body").innerHTML =
       (shown.length ? '<div class="igl-grid">' + shown.map(function (e, i) {
         return '<button type="button" class="igl-card" data-igl="open" data-i="' + i + '">' +
-          '<span class="igl-thumb smd-wm-host"><img ' + libImgAttrs(e.s) +
+          '<span class="igl-thumb smd-wm-host">' + orbHTML() + '<img ' + libImgAttrs(e.s) +
           ' alt="' + esc(e.a || e.t) + '" draggable="false" loading="lazy" decoding="async">' + (G.SMD_WM ? G.SMD_WM.html(e.s) : "") + '</span>' +
           '<span class="igl-cardt">' + esc(e.t) + '</span><span class="igl-cardf">' + esc([attribLabel(e), e.k].filter(Boolean).join(" · ")) + "</span></button>";
       }).join("") + "</div>" : '<p class="igl-empty">No images match. Try a shorter search or clear a filter.</p>') +
@@ -401,11 +543,19 @@
     for (var gi = 0; gi < gImgs.length; gi++) {
       try { gImgs[gi].style.webkitTouchCallout = "none"; } catch (x) {}
     }
+    wireImgLoading(r);
   }
 
-  function openSystem(slug, name) {
+  function applyPreset(preset) {
+    preset = preset || {};
+    S.q = preset.q || ""; S.kind = preset.kind || ""; S.origin = preset.origin || ""; S.sys = preset.sys || "";
+    var q = root().querySelector(".igl-q"); if (q) q.value = S.q;
+    var x = root().querySelector(".igl-clearq"); if (x) x.hidden = !S.q;
+  }
+  function openSystem(slug, name, preset) {
     S.view = "grid"; S.slug = slug; S.name = name; S.items = []; S.shown = 60; S.list = [];
-    root().querySelector(".igl-body").innerHTML = '<p class="igl-loading" role="status">Loading images</p>';
+    applyPreset(preset);
+    root().querySelector(".igl-body").innerHTML = loadingHTML();
     loadSystem(slug).then(function (items) {
       if (!S || S.slug !== slug) return;
       S.items = items; paintGrid();
@@ -414,9 +564,10 @@
         '<p class="igl-empty">These images did not load. Check your connection and try again.</p>';
     });
   }
-  function openSearchAll() {
+  function openSearchAll(preset) {
     S.view = "grid"; S.slug = "__all"; S.name = "All systems"; S.items = []; S.shown = 60; S.list = [];
-    root().querySelector(".igl-body").innerHTML = '<p class="igl-loading" role="status">Loading images</p>';
+    applyPreset(preset);
+    root().querySelector(".igl-body").innerHTML = loadingHTML();
     loadAll().then(function (items) { if (S && S.slug === "__all") { S.items = items; paintGrid(); } }, function () {});
   }
 
@@ -481,6 +632,67 @@
   var ICON_FLAG = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path d="M5 21V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 4h12l-2.5 4L17 12H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var ICON_CHEV_L = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M14.5 5L8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_CHEV_R = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9.5 5L16 12l-6.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_ROTATE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20.8 2.8v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_ROTATE_EXIT = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* Rotate to landscape full screen (owner 2026-12-21). First choice: real
+     fullscreen + screen.orientation.lock("landscape") where the phone allows
+     it. iOS WKWebView allows neither for a div, so the fallback turns the
+     whole viewer with CSS (igl-cssrot) and the user turns the phone; pinch
+     zoom, pan, double-tap, swipe and animations keep working either way.
+     Toggling never repaints the viewer, so a playing animation keeps playing. */
+  var ROT = { on: false, css: false, fs: false };
+  function rotateBtnHTML() {
+    return '<button type="button" class="igl-vbtn igl-vrotate" data-igl="vrotate" aria-pressed="' + ROT.on +
+      '" aria-label="' + (ROT.on ? "Exit landscape full screen" : "Rotate to landscape full screen") +
+      '" title="' + (ROT.on ? "Exit landscape" : "Rotate") + '">' + (ROT.on ? ICON_ROTATE_EXIT : ICON_ROTATE) + "</button>";
+  }
+  function applyRotate(v) {
+    if (!v) return;
+    v.classList.toggle("igl-landscape", ROT.on);
+    v.classList.toggle("igl-cssrot", ROT.on && ROT.css);
+    if (ROT.on) v.classList.add("igl-can-rotate");
+    var b = v.querySelector(".igl-vrotate");
+    if (b) {
+      b.setAttribute("aria-pressed", String(ROT.on));
+      b.setAttribute("aria-label", ROT.on ? "Exit landscape full screen" : "Rotate to landscape full screen");
+      b.title = ROT.on ? "Exit landscape" : "Rotate";
+      b.innerHTML = ROT.on ? ICON_ROTATE_EXIT : ICON_ROTATE;
+    }
+    if (v._V && !v._V.destroyed) {
+      v._V.cssRot = ROT.on && ROT.css;
+      v._V.s = 1; v._V.t = { x: 0, y: 0 };   // refit at 100% in the new frame; pinch from there
+      viewerFit(v._V); viewerApply(v._V, true);
+    }
+  }
+  function enterRotate(v) {
+    if (!v || ROT.on) return;
+    ROT.on = true; ROT.css = false; ROT.fs = false;
+    var alreadyLandscape = G.innerWidth > G.innerHeight;
+    var done = false;
+    function finish(css) { if (done || !ROT.on) return; done = true; ROT.css = css; applyRotate(v); }
+    function fallback() { finish(!alreadyLandscape); }
+    try {
+      var p = v.requestFullscreen ? v.requestFullscreen() : null;
+      Promise.resolve(p).then(function () {
+        ROT.fs = !!(G.document && G.document.fullscreenElement);
+        var so = G.screen && G.screen.orientation;
+        if (so && so.lock) return so.lock("landscape");
+        throw new Error("no orientation lock");
+      }).then(function () { finish(false); }, fallback);
+    } catch (x) { fallback(); }
+  }
+  function exitRotate(v) {
+    if (!ROT.on && !ROT.css && !ROT.fs) { if (v) applyRotate(v); return; }
+    ROT.on = false; ROT.css = false; ROT.fs = false;
+    try { if (G.screen && G.screen.orientation && G.screen.orientation.unlock) G.screen.orientation.unlock(); } catch (x) {}
+    try {
+      if (G.document && G.document.fullscreenElement && G.document.exitFullscreen) {
+        var p = G.document.exitFullscreen(); if (p && p.catch) p.catch(function () {});
+      }
+    } catch (x) {}
+    applyRotate(v);
+  }
+  function toggleRotate(v) { if (ROT.on) exitRotate(v); else enterRotate(v); }
   function paintViewer() {
     var v = root().querySelector(".igl-viewer"), e = S.list[S.vi];
     if (!e) { v.hidden = true; return; }
@@ -492,12 +704,16 @@
     v.hidden = false;
     v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-label", e.t || "Image viewer");
     v.classList.remove("igl-chrome-off");
+    v.classList.toggle("igl-landscape", ROT.on);
+    v.classList.toggle("igl-cssrot", ROT.on && ROT.css);
+    v.classList.toggle("igl-can-rotate", ROT.on || isHorizontal(e));
     var amb = (!animBase(e) && e.s) ? '<div class="igl-vamb" aria-hidden="true" style="background-image:url(&quot;' + esc(imgUrl(e.s)) + '&quot;)"></div><div class="igl-vtint" aria-hidden="true"></div>' : '<div class="igl-vtint" aria-hidden="true"></div>';
     v.innerHTML = amb +
       '<div class="igl-vbar">' +
       '<button type="button" class="igl-vbtn igl-vclose" data-igl="vclose" aria-label="Close viewer">' + ICON_X + '</button>' +
       '<span class="igl-vsep" aria-hidden="true"></span>' +
       '<span class="igl-vpos" role="status" aria-label="Image ' + (S.vi + 1) + ' of ' + n + '">' + (S.vi + 1) + ' <small>of</small> ' + n.toLocaleString() + '</span>' +
+      '<span class="igl-vsep igl-vsep-rot" aria-hidden="true"></span>' + rotateBtnHTML() +
       '<span class="igl-vsep" aria-hidden="true"></span>' +
       (G.SMD_IMGZOOM ? '<button type="button" class="igl-vbtn igl-vreport" data-igl="vreport" aria-label="Report this image" title="Report this image">' + ICON_FLAG + "</button>" : '<span class="igl-vbtn igl-vspacer" aria-hidden="true"></span>') +
       '</div>' +
@@ -522,12 +738,30 @@
   function reduced() { try { return G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
 
   function viewerDims(V) {
-    var r = V.stage.getBoundingClientRect(), ow = V.stage.offsetWidth || r.width || 1, z = (r.width || ow) / ow, cs = G.getComputedStyle(V.stage);
+    var cs = G.getComputedStyle(V.stage);
+    if (V.cssRot) {
+      // Laid out landscape, turned by CSS: offset sizes are already the
+      // landscape frame, no scale factor.
+      var cow = V.stage.offsetWidth || 1, coh = V.stage.offsetHeight || 1;
+      var cpl = parseFloat(cs.paddingLeft) || 0, cpr = parseFloat(cs.paddingRight) || 0,
+          cpt = parseFloat(cs.paddingTop) || 0, cpb = parseFloat(cs.paddingBottom) || 0;
+      var cW = Math.max(1, cow - cpl - cpr), cH = Math.max(1, coh - cpt - cpb);
+      return { W: cW, H: cH, w: V.img.offsetWidth || 1, h: V.img.offsetHeight || 1, cx: cpl + cW / 2, cy: cpt + cH / 2, z: 1, left: 0, top: 0 };
+    }
+    var r = V.stage.getBoundingClientRect(), ow = V.stage.offsetWidth || r.width || 1, z = (r.width || ow) / ow;
     var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
     var oh = V.stage.offsetHeight || 1, W = Math.max(1, ow - pl - pr), H = Math.max(1, oh - pt - pb);
     return { W: W, H: H, w: V.img.offsetWidth || 1, h: V.img.offsetHeight || 1, cx: pl + W / 2, cy: pt + H / 2, z: z || 1, left: r.left, top: r.top };
   }
-  function viewerLoc(V, x, y) { var d = viewerDims(V); return { x: (x - d.left) / d.z, y: (y - d.top) / d.z }; }
+  function stageOrigin(V) {
+    var x = 0, y = 0, n = V.stage;
+    while (n && n !== V.el) { x += n.offsetLeft || 0; y += n.offsetTop || 0; n = n.offsetParent; }
+    return { x: x, y: y };
+  }
+  function viewerLoc(V, x, y) {
+    if (V.cssRot) { var o = stageOrigin(V); return rotLoc(x, y, G.innerWidth, o.x, o.y); }
+    var d = viewerDims(V); return { x: (x - d.left) / d.z, y: (y - d.top) / d.z };
+  }
 
   function viewerApply(V, ease) {
     V.img.style.transition = ease && !reduced() ? "transform 260ms cubic-bezier(.23, 1, .32, 1)" : "none";
@@ -647,6 +881,7 @@
   }
   function closeViewer() {
     var cv = root() && root().querySelector(".igl-viewer");
+    if (ROT.on) exitRotate(cv);
     if (cv && cv._cleanup) { try { cv._cleanup(); } catch (x) {} }
     if (S && S.view === "strip") { close(); return; }
     if (cv) cv.hidden = true;
@@ -727,6 +962,7 @@
       s: 1,
       t: { x: 0, y: 0 },
       pts: {},
+      cssRot: ROT.on && ROT.css,
       g: null,
       tap: null,
       destroyed: false
@@ -863,8 +1099,19 @@
     };
     G.addEventListener("resize", V.onResize);
 
-    img.addEventListener(img.tagName === "VIDEO" ? "loadedmetadata" : "load", function () { if (!V.destroyed) { viewerFit(V); viewerApply(V, false); } });
-    if (img.complete && (img.naturalWidth > 1 || img.videoWidth > 1)) viewerFit(V);
+    var onImgLoad = function () {
+      if (V.destroyed) return;
+      var nw = img.naturalWidth || img.videoWidth, nh = img.naturalHeight || img.videoHeight;
+      v.classList.toggle("igl-can-rotate", ROT.on || isHorizontal(null, nw, nh) || img.tagName === "VIDEO");
+      viewerFit(V); viewerApply(V, false);
+    };
+    img.addEventListener(img.tagName === "VIDEO" ? "loadedmetadata" : "load", onImgLoad);
+    if (img.complete && (img.naturalWidth > 1 || img.videoWidth > 1)) onImgLoad();
+    // System exit from real fullscreen (Esc / swipe) also exits rotate.
+    V.onFsChange = function () {
+      if (!V.destroyed && ROT.on && ROT.fs && G.document && !G.document.fullscreenElement) exitRotate(v);
+    };
+    G.document.addEventListener("fullscreenchange", V.onFsChange);
 
     v._cleanup = function () {
       V.destroyed = true;
@@ -872,6 +1119,7 @@
       if (V.tapTimer) { clearTimeout(V.tapTimer); V.tapTimer = null; }
       v.style.removeProperty("--igl-dismiss");
       G.removeEventListener("resize", V.onResize);
+      G.document.removeEventListener("fullscreenchange", V.onFsChange);
       stage.removeEventListener("pointerdown", onPointerDown);
       stage.removeEventListener("pointermove", onPointerMove);
       stage.removeEventListener("pointerup", onPointerUp);
@@ -889,7 +1137,7 @@
   function viewerState() {
     var v = root() && root().querySelector(".igl-viewer");
     if (v && v._V) {
-      return { s: v._V.s, x: v._V.t.x, y: v._V.t.y };
+      return { s: v._V.s, x: v._V.t.x, y: v._V.t.y, rot: ROT.on, cssRot: ROT.on && ROT.css };
     }
     return null;
   }
@@ -904,15 +1152,34 @@
     if (!b) return;
     var a = b.getAttribute("data-igl");
     if (a === "back") { back(); return; }
+    if (a === "searchall") { openSearchAll(); return; }
+    if (a === "clearq") { var q = root().querySelector(".igl-q"); if (q) { q.value = ""; q.focus(); } b.hidden = true; S.q = ""; S.shown = 60; paintGrid(); return; }
+    if (a === "togglesearch") {
+      var panel = root().querySelector(".igl-expandsearch");
+      if (panel) { panel.hidden = !panel.hidden; b.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) { var hq2 = panel.querySelector(".igl-homeq"); if (hq2) hq2.focus(); } }
+      return;
+    }
+    if (a === "homeclear") {
+      var hq = root().querySelector(".igl-homeq");
+      if (hq && hq.value) { hq.value = ""; hq.focus(); return; }
+      var panel2 = root().querySelector(".igl-expandsearch"), sic3 = root().querySelector(".igl-searchicon");
+      if (panel2) panel2.hidden = true;
+      if (sic3) { sic3.setAttribute("aria-expanded", "false"); sic3.focus(); }
+      return;
+    }
+    if (a === "sort") { sysSort = b.getAttribute("data-v") === "az" ? "az" : "largest"; paintSystems(); return; }
     if (a === "sys") {
       var slug = b.getAttribute("data-v");
       var sys = (ix.systems || []).filter(function (s) { return s.slug === slug; })[0];
+      noteRecent(slug);
       openSystem(slug, sys ? sys.name : slug); return;
     }
     if (a === "chip") { S[b.getAttribute("data-k")] = b.getAttribute("data-v") || ""; S.shown = 60; paintGrid(); return; }
     if (a === "more") { S.shown += 60; paintGrid(); return; }
     if (a === "open") { S.vi = +b.getAttribute("data-i"); paintViewer(); return; }
     if (a === "vclose") { closeViewer(); return; }
+    if (a === "vrotate") { toggleRotate(root().querySelector(".igl-viewer")); return; }
     if (a === "vprev") { stepViewer(-1); return; }
     if (a === "vreset") { var vv = root().querySelector(".igl-viewer"); if (vv && vv._V) viewerZoomTo(vv._V, 1, null, null, true); return; }
     if (a === "vnext") { stepViewer(1); return; }
@@ -927,7 +1194,10 @@
     if (v && !v.hidden && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) {
       ev.preventDefault(); stepViewer(ev.key === "ArrowRight" ? 1 : -1); return;
     }
-    if (ev.key === "Escape") back();
+    if (ev.key === "Escape") {
+      if (v && !v.hidden && ROT.on) { exitRotate(v); return; }
+      back();
+    }
   }
 
   function open(opts) {
@@ -935,7 +1205,7 @@
     opts = opts || {};
     ensureRoot();
     S = { view: "systems", slug: "", name: "", items: [], shown: 60, list: [], q: "", from: opts.from || "",
-      kind: opts.kind || "", origin: "", vi: 0, scale: 1 };
+      kind: opts.kind || "", origin: "", sys: "", vi: 0, scale: 1 };
     root().hidden = false;
     root().classList.remove("igl-top");
     var v = root().querySelector(".igl-viewer");
@@ -962,6 +1232,7 @@
     if (r) {
       var v = r.querySelector(".igl-viewer");
       if (v) {
+        if (ROT.on) exitRotate(v);
         if (v._cleanup) { try { v._cleanup(); } catch (x) {} }
         v.hidden = true;
       }
@@ -972,6 +1243,7 @@
   }
   function back() {
     var v = root() && root().querySelector(".igl-viewer");
+    if (v && !v.hidden && ROT.on) { exitRotate(v); return true; }
     if (v && v._cleanup && (!v.hidden || (S && S.view === "strip"))) { try { v._cleanup(); } catch (x) {} }
     if (S && S.view === "strip") { close(); return true; }
     if (v && !v.hidden) { v.hidden = true; return true; }
