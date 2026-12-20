@@ -96,6 +96,9 @@ Library, plus the same screen in Ophthalmós filtered to Eye, and ECGs included.
   time: the 26 GB model fits the 32 GB Mac only with its experts left in the mmap). Left out: `DEPRECATED_old_amniocentesis`.
   Adding pictures to a system moves later pictures' positions: run `python3 tools/place-images.py --remap HEAD`
   after the build, or the placement test fails (0 lost here).
+  Shipped in #3181, live as OTA 1095. Upload BEFORE the OTA: the "App media upload" action's `only` input defaults to
+  the heart and lung sound folders, so a plain run skips new media. Run `gh workflow run app-media-upload.yml -f only=media/anim`
+  (or the new folder) and wait for "all N files answer 200" (2,637 here), then publish.
 - **One picture bank reused by every module (owner 2026-11-23):** the builder tags every picture with the topics its
   title and caption name (KB disease and reference names and aliases, drug generics from `drugs.js` and
   `prep/figures/figures.json`, drug classes via the figure `terms` so a class picture reaches every drug in the class,
