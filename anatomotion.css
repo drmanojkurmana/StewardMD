@@ -130,7 +130,7 @@ body.dark .am-top .am-info-btn, body.v3-dark .am-top .am-info-btn, body.dark .am
 .am-meter > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .am-meter + .am-meter { margin-top: 5px; }
 .am-bar { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .09); overflow: hidden; }
-.am-bar span { display: block; height: 100%; width: 0; border-radius: 6px; }
+.am-bar span { display: block; height: 100%; width: 100%; border-radius: 6px; transform: scaleX(0); transform-origin: 0 50%; }
 .am-angle { text-align: right; font-size: 11.5px; color: #a7afbf; background: rgba(8, 10, 15, .62); border: 1px solid rgba(255, 255, 255, .09); border-radius: 14px; padding: 7px 11px; max-width: 42%;
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .am-angle span { display: block; }
@@ -255,3 +255,17 @@ body.dark .am-top .am-info-btn, body.v3-dark .am-top .am-info-btn, body.dark .am
 .am-stages,.am-search{animation:am-rise .55s cubic-bezier(.22,1,.36,1) .3s both}
 @keyframes am-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.am-lively,.am-hero,.am-stages,.am-search{animation:none}}
+/* viewer background option (am11): white / dark black stage, toggle + light-stage chrome. Stage only. */
+.am-bgbtn{width:44px;height:44px}
+.am-stage-light{background:#eef1f6;color:#14161c;color-scheme:light}
+.am-stage-light .am-back.dark{background:rgba(20,24,36,.07);color:#14161c}
+.am-stage-light .am-vsub{color:#5c6271}
+.am-stage-light .am-icon{border-color:rgba(20,24,36,.1);background:rgba(255,255,255,.65);color:#3c4352}
+.am-stage-light .am-lab{background:rgba(255,255,255,.85);border-color:rgba(20,24,36,.1);color:#14161c}
+.am-stage-light .am-lead{background:rgba(20,24,36,.45)}
+.am-stage-light .am-meters,.am-stage-light .am-angle,.am-stage-light .am-roots,.am-stage-light .am-tip{background:rgba(255,255,255,.78);border-color:rgba(20,24,36,.1);color:#4a5060}
+.am-stage-light .am-angle b{color:#14161c}
+.am-stage-light .am-meter{color:#4a5060}
+.am-stage-light .am-bar{background:rgba(20,24,36,.1)}
+.am-stage-light .am-loading{background:radial-gradient(circle at 50% 40%,#fff,#e2e7f0 70%);color:#5c6271}
+.am-stage-light .am-loading b{color:#14161c}

@@ -174,7 +174,8 @@ const LIMB_NAME = { upper_limb: 'Upper limb', lower_limb: 'Lower limb', trunk: '
 /* ---------------------------------------------------------------- state */
 const S = {
   open: false, from: 'home', view: 'home', tab: 'learn', sel: null, move: null, playing: true, t: 0, k: 0, ph: 0, scrub: false,
-  nerve: false, artery: false, ctx: true, labels: true, test: null, sheet: false, q: '', boneTip: null
+  nerve: false, artery: false, ctx: true, labels: true, test: null, sheet: false, q: '', boneTip: null,
+  bg: (() => { try { return G.localStorage.getItem('smd_am_bg') === 'white' ? 'white' : 'dark'; } catch (e) { return 'dark'; } })()
 };
 let F = null, FM = {}, M = null, BUF = null;          // facts, facts by id, manifest and geometry of the limb on screen
 const PACKS = {};                                     // limb id -> { M, BUF, p } (each limb is its own 3D pack)
@@ -402,6 +403,7 @@ function viewerHtml() {
       '<div class="am-vtop">' +
         '<button class="am-back dark" data-am="back" aria-label="Back">‹</button>' +
         '<span class="am-vhd"><span class="am-vttl" id="amName">AnatoMotion</span><span class="am-vsub" id="amRegion"></span></span>' +
+        '<button class="am-icon am-bgbtn" data-am="bg" aria-pressed="' + (S.bg === 'white') + '" aria-label="White or dark black background">' + ico(S.bg === 'white' ? 'light_mode' : 'dark_mode') + '</button>' +
         '<button class="am-icon" data-am="list" aria-label="All muscles">' + ico('format_list_bulleted') + '</button>' +
         '<button class="am-icon" data-am="reset" aria-label="Reset view">' + ico('center_focus_strong') + '</button>' +
         '<button class="am-icon" data-am="info" aria-label="About this model">' + ico('info') + '</button>' +
@@ -434,11 +436,16 @@ function makeEngine() {
   stage.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const c = document.createElement('canvas'); c.width = 64; c.height = 512; const g = c.getContext('2d');
-  const gr = g.createLinearGradient(0, 0, 0, 512);
-  gr.addColorStop(0, '#0d1220'); gr.addColorStop(.55, '#070a12'); gr.addColorStop(1, '#030407');
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
-  const bg = new THREE.CanvasTexture(c); bg.colorSpace = THREE.SRGBColorSpace; scene.background = bg;
+  const bgTex = stops => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 512; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 512);
+    stops.forEach(([o, col]) => gr.addColorStop(o, col));
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  };
+  const bgDark = bgTex([[0, '#0d1220'], [.55, '#070a12'], [1, '#030407']]);
+  const bgWhite = bgTex([[0, '#ffffff'], [.55, '#f2f4f8'], [1, '#e2e7f0']]);
+  scene.background = S.bg === 'white' ? bgWhite : bgDark;
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.38;
@@ -456,12 +463,14 @@ function makeEngine() {
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.55, 1.05));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 1.15)); // gentler: strong bloom + pulsing glow read as screen blinking
   composer.addPass(new OutputPass());
 
   const E = { stage, renderer, scene, camera, controls, composer, clock: new THREE.Clock(), U: { uTime: { value: 0 }, uGlow: { value: 1 } },
-    bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false };
+    bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false,
+    bgDark, bgWhite, lights: { key, fill, rim, rim2 }, boneMats: null, w: 0, h: 0 };
   scene.add(E.rig);
+  applyBg(E);
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; setLoading('The 3D view was paused by the phone. Close and open AnatoMotion again.'); });
   const ro = new ResizeObserver(() => resize(E)); ro.observe(stage); E.ro = ro;
   bindPicking(E);
@@ -469,7 +478,8 @@ function makeEngine() {
 }
 function resize(E) {
   const w = E.stage.clientWidth, h = E.stage.clientHeight;
-  if (!w || !h) return;
+  if (!w || !h || (w === E.w && h === E.h)) return; // setSize clears the drawing buffer: a same-size resize blinked the stage
+  E.w = w; E.h = h;
   E.renderer.setSize(w, h, false); E.composer.setSize(w, h); E.camera.aspect = w / h;
   // Keep the model clear of the header: draw the view centre a little lower on phones.
   E.camera.setViewOffset(w, h, 0, w > 700 ? -h * 0.03 : -h * 0.07, w, h);
@@ -495,7 +505,7 @@ function boneMat(E, ctx) {
       float n1 = fract(sin(dot(floor(vWP*900.0), vec3(12.9898,78.233,37.719)))*43758.5453);
       diffuseColor.rgb *= 0.95 + 0.05*n1;
       vec2 at = vAtt * uGlow;
-      float pulse = 0.78 + 0.22*sin(uTime*2.6);
+      float pulse = 0.9 + 0.1*sin(uTime*2.6);
       vec3 cR = vec3(1.0,0.10,0.07); vec3 cB = vec3(0.10,0.42,1.0);
       diffuseColor.rgb = mix(diffuseColor.rgb, cR*0.55, at.x*0.9);
       diffuseColor.rgb = mix(diffuseColor.rgb, cB*0.55, at.y*0.9);
@@ -505,7 +515,7 @@ function boneMat(E, ctx) {
   return m;
 }
 function muscleMat(E, colour) {
-  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.4, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.32, sheen: 0.5, sheenColor: 0xff8f80, sheenRoughness: 0.45 });
+  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.4, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.4, sheen: 0.3, sheenColor: 0xff8f80, sheenRoughness: 0.45 });
   m.userData.uAct = { value: 0 }; m.userData.uBulge = { value: 0 }; m.userData.uSel = { value: 0 };
   m.onBeforeCompile = sh => {
     sh.uniforms.uTime = E.U.uTime; sh.uniforms.uAct = m.userData.uAct; sh.uniforms.uBulge = m.userData.uBulge; sh.uniforms.uSel = m.userData.uSel;
@@ -566,12 +576,12 @@ function fibreAttrs(g, O, I, colour) {
     const b = clamp(Math.floor(ti * NB), 0, NB - 1); bins[b] += rad[i]; cnt[b]++;
   }
   let mx = 0; for (let b = 0; b < NB; b++) { bins[b] = cnt[b] ? bins[b] / cnt[b] : 0; mx = Math.max(mx, bins[b]); }
-  const c1 = new THREE.Color(colour), c2 = new THREE.Color(0xe6ded0), c = new THREE.Color();
+  const c1 = new THREE.Color(colour).lerp(new THREE.Color(0x4a060d), 0.42), c2 = new THREE.Color(0xd8c9ae), c = new THREE.Color(); /* darker tint only; model geometry untouched */
   for (let i = 0; i < n; i++) {
     const b = clamp(Math.floor(t[i] * NB), 0, NB - 1);
     const belly = smooth(0.22, 0.5, mx ? bins[b] / mx : 1) * smooth(-0.05, 0.12, t[i]) * smooth(1.05, 0.88, t[i]);
     fib[i * 4 + 3] = belly;
-    c.copy(c2).lerp(c1, Math.max(belly, 0.35)); const k = 0.9 + 0.1 * Math.sin(t[i] * 37 + fib[i * 4] * 400);
+    c.copy(c2).lerp(c1, Math.max(belly, 0.58)); const k = 0.9 + 0.1 * Math.sin(t[i] * 37 + fib[i * 4] * 400);
     col[i * 3] = c.r * k; col[i * 3 + 1] = c.g * k; col[i * 3 + 2] = c.b * k;
   }
   g.setAttribute('aFib', new THREE.BufferAttribute(fib, 4));
@@ -584,7 +594,7 @@ function build(E) {
   for (let s = 0; s < nseg; s++) { E.segW.push(new THREE.Matrix4()); E.segBones.push([]); }
   E.skBones = M.segs.map(() => { const b = new THREE.Bone(); b.matrixAutoUpdate = false; return b; });
   E.skeleton = new THREE.Skeleton(E.skBones, M.segs.map(() => new THREE.Matrix4()));
-  const bm = boneMat(E, false), cm = boneMat(E, true);
+  const bm = boneMat(E, false), cm = boneMat(E, true); E.boneMats = { bm, cm }; applyBg(E);
   M.bones.forEach((e, i) => {
     const g = geom(e); g.setAttribute('aAtt', new THREE.BufferAttribute(new Float32Array(e.n * 2), 2));
     const mesh = new THREE.Mesh(g, e.ctx ? cm : bm);
@@ -710,7 +720,7 @@ function applyLook(E) {
     m.visible = op > 0;
     const tr = op < 1;
     if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
-    mat.opacity = op; mat.depthWrite = !tr; m.renderOrder = tr ? 3 : 0;
+    mat.opacity = op; mat.depthWrite = true; m.renderOrder = tr ? 3 : 0; // depthWrite on context muscles stops transparent-sort flicker between overlapping muscles
     mat.userData.uSel.value = on ? 1 : 0;
     if (!on) { mat.userData.uAct.value = 0; mat.userData.uBulge.value = 0; }
   }
@@ -804,6 +814,18 @@ function fitView(E, instant) {
   else E.camGoal = { t: v.t, p: v.p, k: 0 };
 }
 
+/* ---------- stage background: white or dark black (stage only, panel keeps app theme) */
+function applyBg(E) {
+  const white = S.bg === 'white';
+  if (E.scene) E.scene.background = white ? E.bgWhite : E.bgDark;
+  if (E.stage) E.stage.classList.toggle('am-stage-light', white);
+  if (E.lights) { E.lights.rim.intensity = white ? 1.1 : 3.2; E.lights.rim2.intensity = white ? 0.4 : 1.1; E.lights.key.intensity = white ? 2.0 : 2.4; }
+  if (E.scene) E.scene.environmentIntensity = white ? 0.55 : 0.38;
+  if (E.renderer) E.renderer.toneMappingExposure = white ? 1.0 : 1.05;
+  if (E.boneMats) { E.boneMats.bm.color.set(white ? 0xd6c5a2 : 0xe9dcc6); E.boneMats.cm.color.set(white ? 0xa8977a : 0xb9ad98); }
+  if (root) root.querySelectorAll('[data-am="bg"]').forEach(b => { b.setAttribute('aria-pressed', String(white)); const i = b.querySelector('.am-ic'); if (i) i.textContent = white ? 'light_mode' : 'dark_mode'; });
+}
+
 /* ---------- labels */
 function labelEls(E) {
   if (E.lab) return E.lab;
@@ -813,19 +835,28 @@ function labelEls(E) {
   return E.lab;
 }
 function placeLabel(E, L, p, side, w, h, placed) {
-  if (!p) { L.el.style.opacity = 0; L.ln.style.opacity = 0; return; }
+  // Sticky side + smoothed position + faded opacity: the old code flipped side the frame a point crossed centre and
+  // toggled opacity 0/1 at the stage edges, so labels blinked and jumped during the movement.
+  if (!p) { L.fade = 0; L.el.style.opacity = 0; L.ln.style.opacity = 0; return; }
   const q = p.clone().project(E.camera);
   const ax = (q.x * .5 + .5) * w, ay = (-q.y * .5 + .5) * h;
   const bw = L.el.offsetWidth || 90;
-  const right = side > 0;
+  if (L.side == null || Math.abs(ax - w / 2) > 42) L.side = side; // hysteresis: flip only well past centre
+  const right = L.side > 0;
   let x = right ? Math.min(w - 10 - bw, ax + 34) : Math.max(10, ax - 34 - bw);
   let y = ay - 10;
   for (const o of placed) if (Math.abs(o.y - y) < 30 && Math.abs(o.x - x) < bw) y = o.y + 30;
   placed.push({ x, y });
-  const vis = q.z < 1 && ay > 70 && ay < h - 50 && ax > 0 && ax < w;
-  L.el.style.opacity = vis ? 1 : 0; L.ln.style.opacity = vis ? 1 : 0;
-  L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translateY(-50%)';
-  const ex = right ? x : x + bw, dx = ex - ax, dy = y - ay;
+  if (L.x == null || Math.hypot(x - L.x, y - L.y) > 140) { L.x = x; L.y = y; }
+  else { L.x += (x - L.x) * 0.32; L.y += (y - L.y) * 0.32; }
+  const inside = q.z < 1 && ay > 70 && ay < h - 50 && ax > 0 && ax < w;
+  const outside = q.z >= 1 || ay < 46 || ay > h - 26 || ax < -24 || ax > w + 24;
+  L.vis = inside ? true : outside ? false : !!L.vis; // bounds hysteresis, no edge flicker
+  L.fade = (L.fade || 0) + ((L.vis ? 1 : 0) - (L.fade || 0)) * 0.22;
+  if (L.fade < 0.02) L.fade = L.vis ? L.fade : 0;
+  L.el.style.opacity = L.fade.toFixed(2); L.ln.style.opacity = L.fade.toFixed(2);
+  L.el.style.transform = 'translate(' + L.x.toFixed(1) + 'px,' + L.y.toFixed(1) + 'px) translateY(-50%)';
+  const ex = right ? L.x : L.x + bw, dx = ex - ax, dy = L.y - ay;
   L.ln.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px) rotate(' + Math.atan2(dy, dx) + 'rad)';
   L.ln.style.width = Math.hypot(dx, dy).toFixed(1) + 'px';
 }
@@ -838,7 +869,7 @@ function updateLabels(E) {
   const L = labelEls(E), w = E.stage.clientWidth, h = E.stage.clientHeight, placed = [];
   const pts = orbPoints(E), show = S.labels && !S.test && pts;
   const f = FM[S.sel];
-  if (f && L.mus.name !== f.name) { L.mus.el.querySelector('span').textContent = f.name; L.mus.el.querySelector('i').style.background = f.colour; L.mus.name = f.name; }
+  if (f && L.mus.name !== f.name) { [L.org, L.ins, L.mus].forEach(x => { x.side = null; x.x = null; x.vis = false; x.fade = 0; }); L.mus.el.querySelector('span').textContent = f.name; L.mus.el.querySelector('i').style.background = f.colour; L.mus.name = f.name; }
   const side = (p) => { const c = E.controls.target.clone().project(E.camera); return p.clone().project(E.camera).x >= c.x ? 1 : -1; };
   if (show) {
     placeLabel(E, L.org, pts.o, side(pts.o), w, h, placed);
@@ -850,7 +881,7 @@ function updateLabels(E) {
   E.orbs.forEach((o, k) => {
     o.visible = !!pts && glowOn && (S.labels || S.tab === 'card' || !!S.test);
     if (!pts) return; o.position.copy(k ? pts.i : pts.o);
-    const s = 0.75 + 0.25 * Math.sin(E.U.uTime.value * 2.6 + k);
+    const s = 0.9 + 0.1 * Math.sin(E.U.uTime.value * 2.6 + k);
     const d = E.camera.position.distanceTo(o.position);
     o.scale.setScalar(0.024 * s * clamp(d / 1.2, 0.35, 1.4));
   });
@@ -908,7 +939,7 @@ function loop() {
       ms.dataset.k = key;
       ms.innerHTML = ids.map(id => '<div class="am-meter"><span>' + esc((FM[id] || {}).name || id) + '</span><div class="am-bar"><span data-m="' + esc(id) + '" style="background:' + esc((FM[id] || {}).colour || '#d33') + '"></span></div></div>').join('');
     }
-    ms.querySelectorAll('[data-m]').forEach(b => { const m = E.muscles[b.dataset.m]; const v = m ? m.userData.act : (act[b.dataset.m] || 0); b.style.width = (clamp(v, 0, 1) * 100).toFixed(0) + '%'; });
+    ms.querySelectorAll('[data-m]').forEach(b => { const m = E.muscles[b.dataset.m]; const v = m ? m.userData.act : (act[b.dataset.m] || 0); b.style.transform = 'scaleX(' + clamp(v, 0, 1).toFixed(3) + ')'; });
   }
   const an = $('amAngle');
   if (an) { const mv = F && F.moves.find(x => x.id === S.move); const txt = mv ? mv.label : ''; if (an.dataset.t !== txt) { an.dataset.t = txt; an.innerHTML = mv ? '<span>Movement</span><b>' + esc(txt) + '</b>' : ''; an.hidden = !mv; } }
@@ -1246,6 +1277,7 @@ function onClick(e) {
     case 'list': openSheet(true); break;
     case 'sheetclose': openSheet(false); break;
     case 'reset': if (eng) fitView(eng, false); break;
+    case 'bg': S.bg = S.bg === 'white' ? 'dark' : 'white'; try { G.localStorage.setItem('smd_am_bg', S.bg); } catch (e) {} if (eng) applyBg(eng); else if (root) root.querySelectorAll('[data-am="bg"]').forEach(x => x.setAttribute('aria-pressed', String(S.bg === 'white'))); break;
     case 'play': S.playing = !S.playing; renderPanel(); break;
     case 'move': S.move = id; S.t = 0; S.k = 0; S.playing = true; renderPanel(); if (eng) fitView(eng, false); break;
     case 'tog': S[id] = !S[id]; if (eng && eng.built) applyLook(eng); b.setAttribute('aria-pressed', String(S[id])); if (id === 'nerve') renderPanel(); break;
@@ -1308,7 +1340,7 @@ function close() {
 
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
-  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves,
+  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg,
     attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),
