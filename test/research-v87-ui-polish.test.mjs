@@ -75,7 +75,7 @@ test("v87 cohesive palette & icon buttons: clean white/dark-navy/one teal + acce
 
   const startSrc = fs.readFileSync(path.join(ROOT, "research-screen-start.js"), "utf8");
   new vm.Script(startSrc, { filename: "research-screen-start.js" });
-  assert.match(startSrc, /SMD\.iconBtn\("save", "Save plan"/);
+  assert.match(startSrc, /data-rmd="plan-save" aria-label="Save plan"[\s\S]{0,160}<span>Save<\/span>/);
   assert.match(startSrc, /SMD\.iconBtn\("copy", "Copy ethics draft"/);
 
   const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");

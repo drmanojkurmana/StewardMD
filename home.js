@@ -2387,7 +2387,7 @@
     { act: "dosecalc", ic: "medication", tt: "Dose calculator", sub: "Dose for one patient", defOn: false,
       eligible: function () { return doseCalcOn(); } },
     // ResearchMD meta-analysis workspace (research.js). Flag smd_research, DEFAULT ON.
-    { act: "research", ic: "science", tt: "ResearchMD", sub: "Research to publication", defOn: true, beta: true,
+    { act: "research", ic: "science", tt: "ResearchMD", sub: "Study to paper, guided", defOn: true,
       eligible: function () { return researchOn(); } },
     // Neonatal hub: dosing, preparation, infusions, fluids, growth, bilirubin, scores, reference values,
     // procedures, drug levels. Shown on Home by default once the flag is on.

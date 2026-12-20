@@ -805,7 +805,7 @@
       : 'Sample size, ethics committee application, and consent form.') + '</p>');
     h.push('    </div>');
     h.push('    <div>');
-    h.push('      ' + (SMD.iconBtn ? SMD.iconBtn("save", "Save plan", 'data-rmd="plan-save"', "rmd-icon-btn-primary") : '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="plan-save">Save plan</button>'));
+    h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="plan-save" aria-label="Save plan" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap;">' + (SMD.icon ? SMD.icon("save", 16) : '') + '<span>Save</span></button>');
     h.push('    </div>');
     h.push('  </div>');
 

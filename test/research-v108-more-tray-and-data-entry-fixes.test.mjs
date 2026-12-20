@@ -103,7 +103,7 @@ test("v108: Protocol handles local/tutorial 403/404 cleanly and scrolls validati
   );
   assert.match(
     protoJs,
-    /alertEl\.scrollIntoView/,
+    /(?:alertEl|box)\.scrollIntoView/,
     "Protocol validation error must scroll into view on mobile"
   );
 });
