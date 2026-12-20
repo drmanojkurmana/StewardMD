@@ -757,7 +757,7 @@ test("six first answers that were unsafe on the live app come from the page (202
   for (const q of ["snake bite, no ptosis, no bleeding", "snake bite, ptosis, 10 vials asv given"]) assert.equal(await f(q), "", q);
   assert.match(await f("60f osteoporosis, egfr 28. alendronate?"), /contraindicated at a GFR of 35 or less, and alendronate is cautioned/);
   for (const q of ["egfr 80 osteoporosis alendronate ok?", "egfr 120 alendronate"]) assert.equal(await f(q), "", q);
-  for (const q of ["3 week old fever 38.4, feeding ok", "baby 20 days old with temp 38.6", "10 day old newborn fever"]) assert.match(await f(q), /Admit now[\s\S]*Lumbar puncture[\s\S]*Ampicillin: 50 mg\/kg[\s\S]*Gentamicin/, q);
+  for (const q of ["3 week old fever 38.4, feeding ok", "baby 20 days old with temp 38.6", "10 day old newborn fever", "10 days old baby temp 100.8"]) assert.match(await f(q), /Admit now[\s\S]*Lumbar puncture[\s\S]*Ampicillin: 50 mg\/kg[\s\S]*Gentamicin/, q);
   for (const q of ["3 week old vomiting no fever", "30m fever 3 days old, body ache"]) assert.equal(await f(q), "", q);
   assert.match(await f("19m testicular pain sudden 3 hours"), /urgent surgical review now[\s\S]*Do not wait for an ultrasound/);
   assert.equal(await f("testicular pain 3 months dull"), "");
@@ -765,6 +765,7 @@ test("six first answers that were unsafe on the live app come from the page (202
 test("hives alone is urticaria, hives with a breathing sign is anaphylaxis", () => {
   assert.equal(chat("22m acute urticaria after prawns, no breathlessness")[0], "urticaria-and-angioedema");
   assert.equal(chat("20f hives and wheeze after peanut")[0], "anaphylaxis");
+  assert.equal(chat("25m wheals all over after prawn, no breathing problem, bp 120/80")[0], "urticaria-and-angioedema");
 });
 test("a patient with no question gets the page's plan; a chat opener or a question does not", () => {
   const b = (q, h = []) => L.bareCase({ question: q, history: h }, { id: "asthma-long-term-management" });
