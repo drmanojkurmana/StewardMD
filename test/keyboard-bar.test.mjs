@@ -1,0 +1,14 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert";
+const kb = readFileSync(new URL("../keyboard-aware.js", import.meta.url), "utf8");
+const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+assert.ok(pkg.dependencies["@capacitor/keyboard"], "keyboard plugin dependency present");
+assert.match(kb, /setAccessoryBarVisible\(\{ isVisible: false \}\)/, "accessory bar hidden");
+assert.match(kb, /smd_accessory_bar/, "opt-back-in kill switch");
+assert.match(kb, /plat !== "ios"/, "iOS only");
+assert.match(kb, /hideAccessoryBar\(\);\s+\/\/ plugin may register/, "retried on first focus");
+assert.ok(index.includes("keyboard-aware.js?v=pm3-kbbar1"), "index token bumped");
+assert.ok(sw.includes("-kbbar1\""), "sw CACHE bumped");
+console.log("keyboard-bar assertions pass");
