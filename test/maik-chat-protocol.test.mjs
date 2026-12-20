@@ -807,14 +807,21 @@ test("common questions get the page's lines (2026-12-20)", async () => {
   assert.match(await f("5 yr 18 kg paracetamol dose for fever"), /15 mg\/kg[\s\S]*60 mg\/kg in 24 hours/);
   assert.match(await f("24f pid outpatient regimen"), /pregnancy test[\s\S]*ceftriaxone 500 mg IM[\s\S]*14 days/);
   for (const q of ["dog bite again, fully vaccinated last year", "dog bite, which antibiotic", "snake bite leg swelling", "scabies in pregnancy treatment", "crusted scabies treatment", "iron deficiency with ckd, iv iron dose", "2 yr child iron deficiency dose", "34 weeks pregnant, vomiting, headache, which drug",
-    "pregnant with tb, vomiting after att drugs, what to do", "adult paracetamol dose", "3 yr took 10 g paracetamol, dose of nac", "10 day old paracetamol dose", "pid l4 l5 treatment", "pid with tubo-ovarian abscess treatment"]) assert.doesNotMatch(await f(q), /Wash the wound now|every household and close contact|One tablet a day is enough|First line in early pregnancy|Work it out by weight|Do a pregnancy test first/, q);
+    "pregnant with tb, vomiting after att drugs, what to do", "adult paracetamol dose", "3 yr took 10 g paracetamol, dose of nac", "10 day old paracetamol dose", "pid l4 l5 treatment", "PID, 14 weeks pregnant, regimen", "10 weeks pregnant, vomiting, cannot keep anything down, which drug", "pid with tubo-ovarian abscess treatment"]) assert.doesNotMatch(await f(q), /Wash the wound now|every household and close contact|One tablet a day is enough|First line in early pregnancy|Work it out by weight|Do a pregnancy test first/, q);
 });
 test("the drug named in the question leads, and drowsy patients get no sugar by mouth (2026-12-20)", async () => {
   const doc = (p) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + p + ".json"), "utf8")), f = (q) => L.factAnswer({ question: q, history: [] });
   assert.match(L.planLines(doc("pre-eclampsia-eclampsia"), { question: "eclampsia magnesium dose" }).find((t) => /: /.test(t) && !/^Give/.test(t)), /^Magnesium sulphate/);
   assert.ok(L.planLines(doc("nste-acs"), { question: "60m unstable angina troponin positive, anticoagulant dose" }).some((t) => /^Fondaparinux: 2.5 mg/.test(t)));
   const h = await f("hypoglycemia sugar 42 drowsy, what to give"); assert.match(h, /^\*\*Nothing by mouth[\s\S]*10% glucose 200 mL[\s\S]*glucagon 1 mg IM/); assert.doesNotMatch(h, /fruit juice/);
+  for (const q of ["on glimepiride, sugar 38, drowsy, what to give", "alcoholic, sugar 35, unconscious"]) assert.match(await f(q), /^\*\*Nothing by mouth[\s\S]*octreotide/, q);
   assert.match(await f("burn 30% 60 kg fluid in first 8 hours"), /2 mL x weight[\s\S]*Children|2 mL\/kg\/%TBSA/);
   assert.match(await f("ckd stage 4 hb 8.5, epo start?"), /Check iron first[\s\S]*9 to 10 g\/dL/);
-  for (const q of ["sugar 42, alert and sweating, what to give", "sugar 450 drowsy, what to give", "sugar 300 confused", "sugar 48, confused but swallowing, what to give", "burning urine, fluids", "electric burn fluid", "child 4 yr 15 kg burn 20% fluid", "glimepiride hypoglycemia drowsy"]) assert.doesNotMatch(await f(q), /Nothing by mouth|2 mL x weight/, q);
+  assert.match(await f("PID, 14 weeks pregnant, regimen"), /^\*\*PID in pregnancy: admit her. Do not give doxycycline[\s\S]*Metronidazole/);
+  assert.match(await f("10 weeks pregnant, vomiting, cannot keep anything down, which drug"), /^\*\*She needs IV fluids, thiamine/);
+  for (const q of ["24f pid, not pregnant, regimen", "32 weeks pregnant, vomiting, cannot eat"]) assert.doesNotMatch(await f(q), /PID in pregnancy|She needs IV fluids/, q);
+  assert.match(await f("found unconscious, sugar 34, on glimepiride. after dextrose can go home?"), /^\*\*No, not yet: admit/);
+  assert.doesNotMatch(await f("68m on glimepiride, sweating and confused, sugar 42, can swallow. what to give, can he go home after"), /not yet: admit/);
+  assert.doesNotMatch(await f("on glimepiride, sugar 110, can go home?"), /not yet: admit/);
+  for (const q of ["sugar 42, alert and sweating, what to give", "sugar 450 drowsy, what to give", "sugar 300 confused", "sugar 48, confused but swallowing, what to give", "burning urine, fluids", "electric burn fluid", "child 4 yr 15 kg burn 20% fluid", "2nd degree burn 5% hand, fluids?"]) assert.doesNotMatch(await f(q), /Nothing by mouth|2 mL x weight/, q);
 });
