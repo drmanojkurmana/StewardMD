@@ -41,7 +41,7 @@
     var strip = SMD.stripRawErrorText;
     if (typeof strip === "function") {
       try { s = strip(s); } catch (eClean) { s = ""; }
-    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
       s = "";
     }
     if (!s) return fallback || "";
@@ -856,11 +856,17 @@
     if (lastContainer) paint(lastContainer);
     var proj = activeProject();
     var remCount = remainingRequiredCount();
-    var isDraft = !st.approved || remCount > 0;
+    var isDraft = !st.approved || remCount !== 0;
     var name = SMD.p2.fileSlug(proj && proj.title, "reporting-checklist") + "-checklist" + (isDraft ? "-draft" : "") + ".csv";
     SMD.p2.downloadText(name, st.csv, "text/csv").then(function () {
       if (isDraft) {
-        SMD.p2.flashNotice(lastContainer, "Draft checklist CSV ready (not yet approved; " + (remCount > 0 ? remCount + " required item" + (remCount === 1 ? "" : "s") + " left" : "tap Approve when finished") + ").", "info");
+        var draftMsg;
+        if (!st.approved && remCount > 0) draftMsg = "Draft checklist CSV ready (not yet approved; " + remCount + " required item" + (remCount === 1 ? "" : "s") + " left).";
+        else if (!st.approved && remCount === 0) draftMsg = "Draft checklist CSV ready (not yet approved; tap Approve when finished).";
+        else if (!st.approved && remCount < 0) draftMsg = "Draft checklist CSV ready (not yet approved; checklist items still incomplete).";
+        else if (st.approved && remCount > 0) draftMsg = "Draft checklist CSV ready (" + remCount + " required item" + (remCount === 1 ? "" : "s") + " left).";
+        else draftMsg = "Draft checklist CSV ready (checklist items still incomplete).";
+        SMD.p2.flashNotice(lastContainer, draftMsg, "info");
       } else {
         SMD.p2.flashNotice(lastContainer, "Your file is ready to save or share.", "info");
       }
@@ -1500,6 +1506,6 @@
     bindBreakpoint();
   }
 
-  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText, _exportCsv: exportCsv, _getState: function () { return st; } };
+  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText, _exportCsv: exportCsv, _remainingRequiredCount: remainingRequiredCount, _getState: function () { return st; } };
 
 })(typeof window !== "undefined" ? window : globalThis);

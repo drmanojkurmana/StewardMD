@@ -30,7 +30,7 @@
     var strip = SMD.stripRawErrorText;
     if (typeof strip === "function") {
       try { s = strip(s); } catch (eClean) { s = ""; }
-    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
       s = "";
     }
     if (!s) return fallback || "";
@@ -1918,13 +1918,16 @@
       if (/thesis text is required/i.test(msg)) {
         return { message: "Upload or paste your thesis text first before drafting from a thesis." };
       }
-      return { message: msg || fallbackMsg || "Check the section text and try again." };
+      return { message: cleanErrMsg(msg, fallbackMsg || "Check the section text and try again.") };
     }
     if (code === "manuscript_not_found" || code === "section_not_found") {
       return { message: "Write a few lines first or save this section before asking MaiK." };
     }
     if (code === "invalid_draft") {
-      return { message: msg || "MaiK's draft did not pass safety checks. Try again." };
+      return { message: cleanErrMsg(msg, "MaiK's draft did not pass safety checks. Try again.") };
+    }
+    if (err && typeof err === "object" && err.message) {
+      return { message: cleanErrMsg(err.message, fallbackMsg || "Could not complete this step. Check your connection and try again."), code: err.code, status: err.status };
     }
     return err;
   }
@@ -12188,6 +12191,7 @@
     },
     _loadCasePromise: loadCasePromise,
     _mapPoError: mapPoError,
+    _manuscriptAiError: manuscriptAiError,
     _clearPoPoll: clearPoPoll,
     _pollPoJob: pollPoJob,
     _cancelPoJob: cancelPoJob,

@@ -418,12 +418,22 @@
   function stripRawErrorText(msg) {
     var s = String(msg || "").trim();
     if (!s) return "";
-    if (/HTTP\s*\d{3}|Firebase:|firestore|auth\/|Failed to fetch|NetworkError|TypeError:|SyntaxError:|ReferenceError:|Unexpected token|Unexpected end of JSON|is not valid JSON|\bat\s+\S+\s+\(|Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|PERMISSION_DENIED|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|^\d{3}$/i.test(s)) {
+    if (/HTTP\s*\d{3}|Firebase:|firestore|auth\/|Failed to fetch|NetworkError|TypeError:|SyntaxError:|ReferenceError:|Unexpected token|Unexpected end of JSON|is not valid JSON|\bat\s+\S+\s+\(|Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|PERMISSION_DENIED|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|^\d{3}$|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s)) {
       return "";
     }
     return s;
   }
   SMD.stripRawErrorText = stripRawErrorText;
+
+  function buildCoverEthicsArg(iecRec, iecStatus, iecRef) {
+    var ref = String(iecRef || (iecRec && (iecRec.reference || iecRec.number || iecRec.approvalNumber)) || "").replace(/^\s+|\s+$/g, "");
+    var board = String((iecRec && (iecRec.board || iecRec.committee || iecRec.iecName || iecRec.committeeName)) || "").replace(/^\s+|\s+$/g, "");
+    var consent = String((iecRec && (iecRec.consent || iecRec.consentStatus)) || "").replace(/^\s+|\s+$/g, "");
+    if (iecStatus === "waiver" || (iecRec && iecRec.status === "waiver")) {
+      return { notRequired: true, reason: "Ethics waiver/exemption as recorded on the Ethics step" + (ref ? " (" + ref + ")" : "") + ".", board: board, number: ref, consent: consent };
+    }
+    return { notRequired: false, board: board, number: ref, consent: consent };
+  }
 
   /* Crisp shared SVG icons (Feather/Lucide 1.85px stroke) + accessible icon-only button helper. */
   var RMD_ICONS = {
@@ -1247,7 +1257,8 @@
     flashNotice: flashNotice,
     saveProjectToAccount: saveActiveProjectToAccount,
     openPhiOverrideDialog: openPhiOverrideDialog,
-    phiNeverOverridable: phiNeverOverridable
+    phiNeverOverridable: phiNeverOverridable,
+    buildCoverEthicsArg: buildCoverEthicsArg
   };
 
   /* Shared "Ask MaiK to draft it" bar. One helper for every step: the draft
@@ -5184,11 +5195,7 @@
           var d = readSubPackInputs();
           var SUB = G.SMD_RESEARCH_SUBMISSION;
           var today = new Date().toISOString().slice(0, 10);
-          var iecBoard = String((iecRec && (iecRec.board || iecRec.committee || iecRec.iecName || iecRec.committeeName)) || "").replace(/^\s+|\s+$/g, "");
-          var iecConsent = String((iecRec && (iecRec.consent || iecRec.consentStatus)) || "").replace(/^\s+|\s+$/g, "");
-          var ethicsArg = iecStatus === "waiver"
-            ? { notRequired: true, reason: "Ethics waiver/exemption as recorded on the Ethics step" + (iecRef ? " (" + iecRef + ")" : "") + ".", board: iecBoard, consent: iecConsent }
-            : { notRequired: false, board: iecBoard || "as recorded on the Ethics step", consent: iecConsent || "Consent status as recorded on the Ethics step." };
+          var ethicsArg = buildCoverEthicsArg(iecRec, iecStatus, iecRef);
           var declRes = SUB && SUB.declarations ? SUB.declarations({
             funding: d.funding, conflicts: d.conflicts,
             ethics: ethicsArg,
