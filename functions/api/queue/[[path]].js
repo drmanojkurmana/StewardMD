@@ -1052,7 +1052,10 @@ export async function onRequest(context) {
   const parts = url.pathname.replace(/^\/api\/queue\/?/, "").replace(/\/+$/, "").split("/");
   const seg = parts[0] || "", sub = parts[1] || "";
 
-  if (method === "GET" && seg === "ready") return json({ ok: true, enabled: queueEnabled(env), configured: isQueueConfigured(env), documentStorage: await documentStorageProbe(env) }, 200, request);
+  if (method === "GET" && seg === "ready") {
+    if (!(await ownerOK(request, env))) return json({ ok: true }, 200, request);
+    return json({ ok: true, enabled: queueEnabled(env), configured: isQueueConfigured(env), documentStorage: await documentStorageProbe(env) }, 200, request);
+  }
 
   // When deployed under an auxiliary domain/project (e.g. wardsynq.com) without direct Firebase service account credentials,
   // proxy the queue request upstream to stewardmd.in where the service account and databases are configured.
@@ -1093,8 +1096,13 @@ export async function onRequest(context) {
       if (!staffEnabled(env)) return json({ ok: false, error: "staff_disabled" }, 404, request);
       const b = await readBody(request);
       if (sub === "pin") {
+        const cleanPin = String(b.pin || "").trim();
         const orgId = await ORG.resolveOrgId(env, b.clinicCode || b.orgId || "");   // accept the SMD-XXXXXX clinic code
-        if (!orgId) return json({ ok: false, error: "invalid_login" }, 401, request);
+        if (!orgId) {
+          // L-1: burn the same PBKDF2 work as a wrong PIN so clinic-code non-existence is constant-time.
+          await verifySecret(cleanPin || "000000", "0000000000000000", "0000000000000000000000000000000000000000000000000000000000000000");
+          return json({ ok: false, error: "invalid_login" }, 401, request);
+        }
         /* THE LOGIN NAME IS MATCHED EXACTLY FIRST, THEN IN LOWER CASE.
          *
          * The staff console lowercases a login name when it creates the member (mobile keyboards
@@ -1110,12 +1118,12 @@ export async function onRequest(context) {
         /* EVERY OUTCOME IS AUDITED under the hospital, so "who tried to get in as this nurse at 3am"
          * has an answer. Unknown IDs are recorded too when the hospital resolved. Never the PIN. */
         if (!auth || !auth.active || !auth.pinHash) {
+          await verifySecret(cleanPin || "000000", "0000000000000000", "0000000000000000000000000000000000000000000000000000000000000000");
           if (orgId) await loginAudit(orgId, b.identity, "login:pin_refused", !auth ? "unknown" : !auth.active ? "disabled" : "no_pin");
           return json({ ok: false, error: "invalid_login" }, 401, request);
         }
         const gate = pinLocked(auth, Date.now());
         if (gate.locked) { await loginAudit(auth.orgId, auth.identity, "login:pin_locked", ""); return json({ ok: false, error: "locked", retryInMs: gate.remainingMs }, 429, request); }
-        const cleanPin = String(b.pin || "").trim();
         const ok = await verifySecret(cleanPin, auth.pinSalt, auth.pinHash);
         const nx = nextPinState(auth, Date.now(), ok);
         await ORG.recordMemberPinAttempt(env, auth.orgId, auth.identity, nx);
