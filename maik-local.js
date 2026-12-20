@@ -1877,6 +1877,8 @@
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
     ["drug-rash-and-dress", /\bdrug (?:rash|eruption)\b/i, /\b(?:blister\w*|peel\w*|sjs|ten)\b/i],
+    // "Known hypothyroidism, temperature 34C, bradycardia and altered sensorium" got the slow heart page (b036-08, 2026-12-20).
+    ["myxoedema-coma", /^(?=[\s\S]*\b(?:hypothyroid\w*|myx\w*edema|on (?:levo)?thyrox\w*|eltroxin|thyronorm)\b)(?=[\s\S]*(?:\bhypotherm\w*|\b(?:temp\w*|t)\W{0,4}(?:2\d|3[0-4])(?:\.\d)?\b|\b(?:2\d|3[0-4])(?:\.\d)? ?(?:°|deg\w*)? ?c\b))(?=[\s\S]*\b(?:drows\w*|confus\w*|altered|obtund\w*|coma\w*|stupor\w*|unresponsive|sleepy|letharg\w*|gcs)\b)/i],
     ["hanging-and-strangulation", /^\s*hanging\s*$|\b(?:attempted|suicidal|after|partial|case of) hanging\b|\bhanging (?:attempt|case|patient|injury)\b/i],
     ["acute-otitis-media-adult", /\badults?\b.{0,20}\b(?:aom|acute otitis media)\b|\b(?:aom|acute otitis media)\b.{0,12}\badults?\b/i],
     // Sugar 480 with ketones 3+ and pH 7.1, and sugar 620 with osmolality 345: both got the ward sugar page (2026-12-19).
@@ -1974,6 +1976,16 @@
   ];
   var LOW_SUGAR_SIGNS = /\b(?:shak(?:ing|y)|trembl\w*|tremors?|sweat\w*|sweting|drows\w*|confus\w*|unconscious|unresponsive|fitting|seiz\w*)\b/i, SUGAR_DRUG = /\b(?:insulin|glargine|glimepiride|gliclazide|glibenclamide|glipizide|sulfonylurea)\b/i;
   var KNOWN = /\b(?:k\/?c\/?o|known case of|h\/o|history of)\b[^.,;]{0,40}/ig;   // background illness, not what is being asked
+  /* "80-year-old with ischaemic heart disease ... suspected myxoedema coma" got the angina page: the longest name wins, so a
+   * background illness after "with" or "known" outranked the emergency (b036-09, 2026-12-20). Tried without it first; kept only
+   * when what is left names its own illness and that is not just another background one. */
+  var BG_ILL = "(?:ischa?emic heart disease|ihd|cad|coronary artery disease|heart failure|ckd|chronic kidney disease|diabetes(?: mellitus)?|t2dm|dm|hypertension|htn|copd|asthma|cirrhosis|cld|hypothyroidism|epilepsy|atrial fibrillation|af)";
+  var BG = new RegExp("\\b(?:with|known)\\s+(?:known\\s+|underlying\\s+|a history of\\s+|background\\s+)?" + BG_ILL + "\\b", "ig"), BG_ANY = new RegExp("\\b" + BG_ILL + "\\b", "i");
+  function ownIll(K, t) {
+    var bare = t.replace(BG, " ");
+    if (bare !== t && !BG_ANY.test(bare)) { var o = K.protocolOf(bare); if (o) return o; }
+    return K.protocolOf(t);
+  }
   /** The protocol a message is about: its own, else the one the chat is on. "He is shaking now, sweating" after an insulin question is a low sugar. */
   /* An illness the doctor rules out is not the subject: "bp 162/100, no dm no ckd, which drug" got the kidney protocol (common questions, 2026-12-19).
    * Only the word ruled out goes, so "no improvement in asthma" and "no fever, dengue positive" keep their illness. */
@@ -2044,7 +2056,7 @@
     // A finding that points one way decides. An illness merely named later ("he had a stroke 2 months back") does not move the chat off its own.
     for (i = 0; i < chain.length && !p; i++) { p = found(chain[i]); if (p) locked = true; }
     for (i = chain.length - 1; i >= 0 && !p; i--) {
-      raw = K && K.protocolOf ? byId(K.protocolOf(chain[i].replace(NOT_MOOD, " ").replace(KNOWN, " ").replace(RULED_OUT, " "))) : protocolFor({ question: chain[i].replace(NOT_MOOD, " ").replace(RULED_OUT, " ") }, protos);
+      raw = K && K.protocolOf ? byId(ownIll(K, chain[i].replace(NOT_MOOD, " ").replace(KNOWN, " ").replace(RULED_OUT, " "))) : protocolFor({ question: chain[i].replace(NOT_MOOD, " ").replace(RULED_OUT, " ") }, protos);
       p = fits(raw);
       if (p && raw && p.id !== raw.id) locked = true;
     }

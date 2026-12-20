@@ -444,6 +444,17 @@ test("a cold heart in arrest gets the hypothermia page, not adrenaline every 3 t
   assert.equal(id("cardiac arrest 45m, VF, 2 shocks given, next drug"), "adult-cardiac-arrest");
 });
 
+test("a background illness after 'with' does not outrank the emergency the doctor names", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("An 80-year-old man with ischaemic heart disease presents drowsy and hypothermic with suspected myxoedema coma, pulse 48/min - first steps?"), "myxoedema-coma");
+  assert.equal(id("suspected myxoedema coma in a man with ischaemic heart disease, first steps?"), "myxoedema-coma");
+  assert.equal(id("62M with diabetes presents with crushing chest pain and ST elevation, what first?") === "type-2-diabetes-outpatient", false);
+  assert.notEqual(id("copd patient with heart failure, which diuretic?"), "copd-stable-management");
+  assert.equal(id("A 72-year-old woman with known hypothyroidism, temperature 34C, bradycardia and altered sensorium - what now?"), "myxoedema-coma");
+  assert.notEqual(id("hypothyroid lady on thyronorm 50, tsh 8, increase dose?"), "myxoedema-coma");
+  assert.notEqual(id("drowsy, temp 34 c after found outside in winter, no thyroid history"), "myxoedema-coma");
+});
+
 test("a near page is not given for another illness, and the classic signs find theirs", () => {
   const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
   assert.equal(id("23m pain started near umbilicus now right iliac fossa, guarding present"), "acute-appendicitis");
