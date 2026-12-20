@@ -817,6 +817,9 @@ test("the drug named in the question leads, and drowsy patients get no sugar by 
   for (const q of ["on glimepiride, sugar 38, drowsy, what to give", "alcoholic, sugar 35, unconscious"]) assert.match(await f(q), /^\*\*Nothing by mouth[\s\S]*octreotide/, q);
   assert.match(await f("burn 30% 60 kg fluid in first 8 hours"), /2 mL x weight[\s\S]*Children|2 mL\/kg\/%TBSA/);
   assert.match(await f("ckd stage 4 hb 8.5, epo start?"), /Check iron first[\s\S]*9 to 10 g\/dL/);
+  for (const q of ["22f first trimester bleeding, os closed, management", "8 weeks pregnant spotting, what to do", "threatened abortion management"]) assert.match(await f(q), /^\*\*Bleeding in early pregnancy[\s\S]*unknown location/i, q);
+  assert.match(await f("8 weeks pregnant spotting, os closed, scan shows live fetus. what to do"), /^\*\*The Knowledge Base has no page on threatened miscarriage[\s\S]*anti-D/);
+  for (const q of ["ectopic 6 weeks bleeding, methotrexate?", "postpartum bleeding 2 hours after delivery", "20 weeks pregnant bleeding"]) assert.doesNotMatch(await f(q), /Bleeding in early pregnancy/, q);
   assert.match(await f("PID, 14 weeks pregnant, regimen"), /^\*\*PID in pregnancy: admit her. Do not give doxycycline[\s\S]*Metronidazole/);
   assert.match(await f("10 weeks pregnant, vomiting, cannot keep anything down, which drug"), /^\*\*She needs IV fluids, thiamine/);
   for (const q of ["24f pid, not pregnant, regimen", "32 weeks pregnant, vomiting, cannot eat"]) assert.doesNotMatch(await f(q), /PID in pregnancy|She needs IV fluids/, q);
