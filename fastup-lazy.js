@@ -90,9 +90,6 @@
       }).then(null, function () { toast("ResearchMD could not load. Try again."); });
     }
     R.open = stubOpen; R.__lazy = true;
-    if (G.location && String(G.location.search || "").indexOf("rmd_pilot_invite=") >= 0) {
-      idle(function () { if (R.open) R.open(); }, 300);
-    }
     // research.js drains the offline queue on "online"; while it is not loaded, do that only if work is queued.
     if (G.addEventListener) G.addEventListener("online", function () {
       if (mods.research && mods.research.loaded) return;
