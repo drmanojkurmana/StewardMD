@@ -130,6 +130,9 @@ export async function onRequest(context) {
       { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
     );
   }
+  if (url.pathname.startsWith("/.well-known/")) {
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
 
   // Kill-switch for any previously cached web-app service worker on phones/browsers.
   // Clears all Cache Storage entries, unregisters itself, and navigates open tabs to /.
@@ -332,7 +335,14 @@ export async function onRequest(context) {
       // literal text instead of an icon on every one of those pages.
       /^\/assets\/fonts\/[\w.-]+\.(woff2?|ttf|otf)$/i.test(url.pathname) ||
       url.pathname.startsWith("/atlas/")) {
-    return next();
+    const res = await next();
+    if (url.pathname.startsWith("/api/") && (res.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+      return new Response(JSON.stringify({ error: "not_found" }), {
+        status: 404,
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+    return res;
   }
 
   // Legal / support pages are PUBLIC even while the app is private — App Store & Play Store review
