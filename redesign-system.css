@@ -1450,9 +1450,15 @@ body.dark #homeV2.rnav::after {
 /* Ensure Ask MaiK bottom sphere stays crisp above the fade scrim. */
 #homeV2#homeV2#homeV2.rnav .hrf-tabbar { z-index: 6; }
 
-/* v115: Ensure ResearchMD Home tile always renders identically to sibling tool tiles:
- * full 70x70 glossy green sphere + white R mark + visible title & subtitle, never clipped to 41x41. */
-#homeV2#homeV2.rnav .rnav-tile[data-act="research"] {
+/* Home tile geometry guard (tilefix1). ResearchMD was clipped to 41x41 on the phone
+ * (v115) and the same collapse then hit the local_hospital tile (Hospital / Scheme
+ * Search): squashed badge, title and subtitle clipped away. The v115 guard covered
+ * ResearchMD only, so the next tile broke the same way. Cover EVERY plain tool tile
+ * in the Clinical Tools grids (graphic kx/fx/tx tiles keep their own layout):
+ * full grid-cell width, auto height, 70x70 badge that cannot flex-shrink, and a
+ * title/subtitle that cannot be clipped. Geometry only: colours, card material,
+ * border and shadow stay with the appearance rules. */
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -1462,13 +1468,9 @@ body.dark #homeV2.rnav::after {
   max-width: none !important;
   height: auto !important;
   min-height: 0 !important;
-  overflow: visible !important;
   padding: 4px 2px !important;
-  border: none !important;
-  background: none !important;
-  box-shadow: none !important;
 }
-#homeV2#homeV2.rnav .rnav-tile[data-act="research"] .rnav-badge {
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-badge {
   width: 70px !important;
   height: 70px !important;
   flex: 0 0 70px !important;
@@ -1482,8 +1484,8 @@ body.dark #homeV2.rnav::after {
   color: #fff !important;
   fill: #fff !important;
 }
-#homeV2#homeV2.rnav .rnav-tile[data-act="research"] .rnav-tile-tt,
-#homeV2#homeV2.rnav .rnav-tile[data-act="research"] .rnav-tile-sub {
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-tile-tt,
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-tile-sub {
   display: block !important;
   opacity: 1 !important;
   visibility: visible !important;
