@@ -414,13 +414,107 @@ function viewerHtml() {
       '<div class="am-hud"><div class="am-meters" id="amMeters"></div><div class="am-angle" id="amAngle"></div></div>' +
       '<div class="am-loading" id="amLoading"><b>Loading the 3D arm</b><span id="amLt">Getting ready…</span><div class="am-pb"><span id="amLp"></span></div></div>' +
     '</div>' +
-    '<div class="am-panel">' +
+    '<div class="am-panel" id="amPanel" data-detent="half">' +
+      '<div class="am-grab" id="amGrab" role="slider" tabindex="0" aria-label="Panel height. Swipe up or down, or use arrow keys" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Half"><span></span></div>' +
       '<div class="am-seg" role="tablist">' +
         '<button role="tab" data-tab="learn" aria-selected="true">Learn</button>' +
         '<button role="tab" data-tab="card" aria-selected="false">Card</button>' +
         '<button role="tab" data-tab="test" aria-selected="false">Test me</button></div>' +
       '<div class="am-body" id="amBody"></div>' +
     '</div>';
+}
+
+/* ---------------------------------------------------------------- draggable sheet detents
+   Peek / Half / Full. The panel is a fixed-height (92%) overlay moved with transform only, so dragging
+   never resizes the 3D canvas (a resize clears the drawing buffer and reads as a blink). Models untouched. */
+const DETENTS = [0.28, 0.44, 0.92];
+const DETENT_NAMES = ['Peek', 'Half', 'Full'];
+let detentIdx = (() => { try { const v = +G.sessionStorage.getItem('smd_am_detent'); return v >= 0 && v <= 2 ? v : 1; } catch (e) { return 1; } })();
+let sheetFrac = DETENTS[detentIdx];
+/* Pure snap: velocity is finger dy in px/ms (negative = swiping up). A fling moves one detent past
+   the release point in its direction; a slow release settles on the nearest detent. */
+function sheetSnap(frac, vel) {
+  if (vel < -0.45) { const i = DETENTS.findIndex(d => d > frac + 0.02); return i < 0 ? 2 : i; }
+  if (vel > 0.45) { for (let i = 2; i >= 0; i--) if (DETENTS[i] < frac - 0.02) return i; return 0; }
+  let best = 0; DETENTS.forEach((d, i) => { if (Math.abs(d - frac) < Math.abs(DETENTS[best] - frac)) best = i; });
+  return best;
+}
+function sheetRubber(frac) {           // 1:1 inside the ends, rubber-band beyond them
+  const lo = DETENTS[0], hi = DETENTS[2];
+  if (frac < lo) return lo + (frac - lo) * 0.35;
+  if (frac > hi) return hi + (frac - hi) * 0.35;
+  return frac;
+}
+function applySheet(frac) {
+  const v = $('amViewer'), p = $('amPanel'); if (!v || !p) return;
+  const H = v.clientHeight || G.innerHeight || 1;
+  sheetFrac = frac;
+  p.style.transform = 'translateY(' + Math.round((DETENTS[2] - frac) * H) + 'px)';
+  v.style.setProperty('--am-sheet', Math.round(frac * H) + 'px');
+  v.dataset.detent = frac > 0.68 ? 'full' : frac < 0.36 ? 'peek' : 'half';
+}
+function setDetent(i, save) {
+  detentIdx = Math.max(0, Math.min(2, i));
+  const p = $('amPanel'), g = $('amGrab');
+  if (p) p.dataset.detent = DETENT_NAMES[detentIdx].toLowerCase();
+  if (g) { g.setAttribute('aria-valuenow', String(detentIdx)); g.setAttribute('aria-valuetext', DETENT_NAMES[detentIdx]); }
+  applySheet(DETENTS[detentIdx]);
+  if (save !== false) { try { G.sessionStorage.setItem('smd_am_detent', String(detentIdx)); } catch (e) {} }
+}
+function wireSheet() {
+  const p = $('amPanel'), g = $('amGrab'), body = $('amBody'), seg = p && p.querySelector('.am-seg');
+  if (!p || !g || p.dataset.wired) return;
+  p.dataset.wired = '1';
+  let drag = null;
+  const wide = () => G.matchMedia && G.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches;
+  const start = (e, fromBody) => {
+    if (wide() || drag) return;
+    drag = { id: e.pointerId, y0: e.clientY, f0: sheetFrac, y: e.clientY, t: performance.now(), v: 0, live: !fromBody, fromBody };
+  };
+  const move = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = e.clientY - drag.y0;
+    if (!drag.live) {
+      if (Math.abs(dy) < 8) return;
+      /* Body drags become sheet drags only when they cannot scroll: below Full the body does not
+         scroll at all; at Full, only a pull-down from the very top hands over to the sheet. */
+      if (detentIdx === 2 && !(dy > 0 && body.scrollTop <= 0)) { drag = null; return; }
+      drag.live = true; drag.y0 = e.clientY; drag.f0 = sheetFrac;
+    }
+    const now = performance.now(), dt = Math.max(1, now - drag.t);
+    drag.v = 0.7 * drag.v + 0.3 * ((e.clientY - drag.y) / dt);
+    drag.y = e.clientY; drag.t = now;
+    const H = ($('amViewer') || {}).clientHeight || G.innerHeight || 1;
+    p.classList.add('dragging');
+    applySheet(sheetRubber(drag.f0 - (e.clientY - drag.y0) / H));
+    if (e.cancelable) e.preventDefault();
+  };
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const wasLive = drag.live, v = drag.v; drag = null;
+    p.classList.remove('dragging');
+    if (wasLive) setDetent(sheetSnap(sheetFrac, v));
+  };
+  const bind = (el, fromBody) => {
+    if (!el) return;
+    el.addEventListener('pointerdown', e => {
+      if (e.target.closest('button, input, select, textarea, a')) return;   // tabs, play, Move slider keep their gestures
+      start(e, fromBody);
+      if (drag && el.setPointerCapture) { try { el.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  };
+  bind(g, false); bind(seg, false); bind(body, true);
+  g.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { setDetent(detentIdx + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { setDetent(detentIdx - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { setDetent(0); e.preventDefault(); }
+    else if (e.key === 'End') { setDetent(2); e.preventDefault(); }
+  });
+  G.addEventListener('resize', () => { if (!wide()) applySheet(DETENTS[detentIdx]); });
+  setDetent(detentIdx, false);
 }
 
 /* ---------------------------------------------------------------- 3D engine */
@@ -1199,6 +1293,7 @@ function openViewer(id) {
   root.classList.add('viewer');
   const v = $('amViewer');
   if (!v.firstChild) v.innerHTML = viewerHtml();
+  wireSheet();
   S.sel = id; S.tab = 'learn';
   const f = FM[id]; S.move = f ? movesFor(f)[0] || null : null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move;
   renderPanel();
@@ -1340,7 +1435,7 @@ function close() {
 
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
-  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg,
+  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg, DETENTS, sheetSnap, sheetRubber,
     attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),
