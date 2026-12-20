@@ -665,7 +665,15 @@
     s.textContent = [
       "#researchMD .rmd-plan-screen .rmd-btn, #researchMD .rmd-plan-screen label.rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-plan-screen input[type=text], #researchMD .rmd-plan-screen input[type=number], #researchMD .rmd-plan-screen input[type=date], #researchMD .rmd-plan-screen select, #researchMD .rmd-plan-screen textarea { min-height: 44px; }",
-      "#researchMD .rmd-plan-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }"
+      "#researchMD .rmd-plan-screen input[type=date] { width: 100%; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
+      "#researchMD .rmd-plan-topbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-card, 16px); padding: 10px 14px; }",
+      "#researchMD .rmd-plan-topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }",
+      "#researchMD .rmd-plan-topbar-title { font: 700 15px/1.25 var(--rmd-f); color: var(--rmd-ink); margin: 0; }",
+      "#researchMD .rmd-plan-save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; height: 40px; padding: 0 14px; white-space: nowrap; }",
+      "#researchMD .rmd-plan-warn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; }",
+      "#researchMD .rmd-plan-warn-row details { flex: 1 1 170px; min-width: 0; font-size: 12.5px; line-height: 1.35; }",
+      "#researchMD .rmd-plan-warn-row summary { cursor: pointer; font-weight: 600; color: var(--rmd-ink); }",
+      "#researchMD .rmd-plan-warn-row details p { margin: 4px 0 0; color: var(--rmd-mut); }"
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -796,17 +804,13 @@
     var h = [];
     h.push('<div class="rmd-p2-screen rmd-plan-screen">');
 
-    // Header
-    h.push('  <div class="rmd-screen-header">');
-    h.push('    <div>');
-    h.push('      <h2 class="rmd-screen-title">Plan my study</h2>');
-    h.push('      <p class="rmd-screen-subtitle">' + (isTrialProject(proj)
-      ? 'Sample size, ethics committee application, consent form, and trial registry.'
-      : 'Sample size, ethics committee application, and consent form.') + '</p>');
+    // Compact symmetrical action row (no duplicate step heading/subtitle)
+    h.push('  <div class="rmd-plan-topbar">');
+    h.push('    <div class="rmd-plan-topbar-left">');
+    h.push('      <span class="rmd-plan-topbar-title">Sample size &amp; study setup</span>');
+    h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
     h.push('    </div>');
-    h.push('    <div>');
-    h.push('      <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="plan-save" aria-label="Save plan" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap;">' + (SMD.icon ? SMD.icon("save", 16) : '') + '<span>Save</span></button>');
-    h.push('    </div>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-plan-save-btn" data-rmd="plan-save" aria-label="Save plan">' + (SMD.icon ? SMD.icon("save", 16) : '') + '<span>Save</span></button>');
     h.push('  </div>');
 
     if (st.topicNote) {
@@ -817,14 +821,11 @@
 
     // CARD 1: Sample size
     h.push('  <div class="rmd-card" id="rmdCardSampleSize">');
-    h.push('    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
-    h.push('      <h3 class="rmd-card-heading">Sample size (how many patients you need)</h3>');
-    h.push('      <span class="rmd-badge rmd-badge-pill" style="font-weight:600;">0 MaiK tokens</span>');
-    h.push('    </div>');
+    h.push('    <h3 class="rmd-card-heading" style="margin:0 0 8px;">Sample size</h3>');
     if (st.ssUsingExamples) {
-      h.push('    <div class="rmd-banner rmd-banner-warn" role="status" id="rmdSsExampleBanner" data-rmd-ss-example-banner="1" style="margin:8px 0;">');
-      h.push('      <span><strong>Example starting values shown</strong> (not your study data). Replace and confirm every number using a similar published study or your pilot before saving.</span>');
-      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="ss-confirm-examples" style="min-height:36px;margin-top:4px;">Confirm these values</button>');
+      h.push('    <div class="rmd-banner rmd-banner-warn rmd-plan-warn-row" role="status" id="rmdSsExampleBanner" data-rmd-ss-example-banner="1">');
+      h.push('      <details><summary>Example starting values shown (tap to read)</summary><p>Not your study data. Replace and confirm every number using a similar published study or your pilot before saving.</p></details>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="ss-confirm-examples" style="min-height:36px;white-space:nowrap;">Confirm values</button>');
       h.push('    </div>');
     }
 
