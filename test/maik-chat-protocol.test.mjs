@@ -797,3 +797,24 @@ test("a severe patient does not get the routine page (fresh questions, 2026-12-2
   assert.ok(b("68m k 7.2, wide qrs, on dialysis", "hyperkalaemia")); assert.ok(b("72m k 6.9, ecg sine wave, on spironolactone", "hyperkalaemia"));
   assert.ok(b("26m hives and facial swelling after peanut, wheeze", "anaphylaxis")); assert.ok(!b("50m asthma and high bp", "asthma-long-term-management"));
 });
+test("common questions get the page's lines (2026-12-20)", async () => {
+  const f = (q) => L.factAnswer({ question: q, history: [] });
+  assert.match(await f("dog bite category 3, never vaccinated"), /^\*\*Wash the wound[\s\S]*ERIG 40 IU\/kg[\s\S]*days 0, 3, 7 and 28[\s\S]*Pregnancy, lactation/);
+  assert.match(await f("6 yr girl bitten by stray dog, bleeding"), /^\*\*Wash the wound/);
+  assert.match(await f("scabies whole family treatment"), /Permethrin 5%[\s\S]*ivermectin 200 mcg\/kg/);
+  assert.match(await f("28f iron deficiency hb 8, oral iron dose and how long"), /50 to 100 mg[\s\S]*3 months/);
+  assert.match(await f("28f 10 weeks pregnant, nausea vomiting, safe drug"), /doxylamine[\s\S]*20 mg\/20 mg/i);
+  assert.match(await f("5 yr 18 kg paracetamol dose for fever"), /15 mg\/kg[\s\S]*60 mg\/kg in 24 hours/);
+  assert.match(await f("24f pid outpatient regimen"), /pregnancy test[\s\S]*ceftriaxone 500 mg IM[\s\S]*14 days/);
+  for (const q of ["dog bite again, fully vaccinated last year", "dog bite, which antibiotic", "snake bite leg swelling", "scabies in pregnancy treatment", "crusted scabies treatment", "iron deficiency with ckd, iv iron dose", "2 yr child iron deficiency dose", "34 weeks pregnant, vomiting, headache, which drug",
+    "pregnant with tb, vomiting after att drugs, what to do", "adult paracetamol dose", "3 yr took 10 g paracetamol, dose of nac", "10 day old paracetamol dose", "pid l4 l5 treatment", "pid with tubo-ovarian abscess treatment"]) assert.doesNotMatch(await f(q), /Wash the wound now|every household and close contact|One tablet a day is enough|First line in early pregnancy|Work it out by weight|Do a pregnancy test first/, q);
+});
+test("the drug named in the question leads, and drowsy patients get no sugar by mouth (2026-12-20)", async () => {
+  const doc = (p) => JSON.parse(readFileSync(at("/kb/clinical-protocols/" + p + ".json"), "utf8")), f = (q) => L.factAnswer({ question: q, history: [] });
+  assert.match(L.planLines(doc("pre-eclampsia-eclampsia"), { question: "eclampsia magnesium dose" }).find((t) => /: /.test(t) && !/^Give/.test(t)), /^Magnesium sulphate/);
+  assert.ok(L.planLines(doc("nste-acs"), { question: "60m unstable angina troponin positive, anticoagulant dose" }).some((t) => /^Fondaparinux: 2.5 mg/.test(t)));
+  const h = await f("hypoglycemia sugar 42 drowsy, what to give"); assert.match(h, /^\*\*Nothing by mouth[\s\S]*10% glucose 200 mL[\s\S]*glucagon 1 mg IM/); assert.doesNotMatch(h, /fruit juice/);
+  assert.match(await f("burn 30% 60 kg fluid in first 8 hours"), /2 mL x weight[\s\S]*Children|2 mL\/kg\/%TBSA/);
+  assert.match(await f("ckd stage 4 hb 8.5, epo start?"), /Check iron first[\s\S]*9 to 10 g\/dL/);
+  for (const q of ["sugar 42, alert and sweating, what to give", "sugar 450 drowsy, what to give", "sugar 300 confused", "sugar 48, confused but swallowing, what to give", "burning urine, fluids", "electric burn fluid", "child 4 yr 15 kg burn 20% fluid", "glimepiride hypoglycemia drowsy"]) assert.doesNotMatch(await f(q), /Nothing by mouth|2 mL x weight/, q);
+});
