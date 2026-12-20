@@ -25,6 +25,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  function cleanErrMsg(msg, fallback) {
+    var s = msg == null ? "" : String(msg);
+    var strip = SMD.stripRawErrorText;
+    if (typeof strip === "function") {
+      try { s = strip(s); } catch (eClean) { s = ""; }
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+      s = "";
+    }
+    if (!s) return fallback || "";
+    return s.replace(/[\u2014\u2013]/g, "-");
+  }
+
   var TOKEN_RE = /\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}/g;
 
   function extractTokens(text) {
@@ -841,7 +853,7 @@
     }
     var msg = (err.error && err.error.message) || err.message || "";
     if (code === "ceiling_input_tokens" && msg) {
-      return String(msg).replace(/[\u2014\u2013]/g, "-");
+      return cleanErrMsg(msg, "This text is too large for a single AI call. Trim quotes and try again.");
     }
     if (code && PO_ERROR_MESSAGES[code]) {
       return PO_ERROR_MESSAGES[code];
@@ -849,7 +861,7 @@
     if (err.status === 402) {
       return PO_ERROR_MESSAGES.insufficient_credits;
     }
-    if (msg) return String(msg).replace(/[\u2014\u2013]/g, "-");
+    if (msg) return cleanErrMsg(msg, "Could not complete draft. Try again.");
     return "Could not complete draft. Try again.";
   }
 
@@ -1840,10 +1852,11 @@
         manuscriptMissing[mpid] = true;
       } else {
         var rawLoadMsg = String((err && (err.message || (err.error && err.error.message))) || "");
-        if (!rawLoadMsg || /taking longer/i.test(rawLoadMsg)) {
-          rawLoadMsg = "Could not reach the server to refresh this manuscript right now; showing saved copy.";
+        var cleanedLoadMsg = cleanErrMsg(rawLoadMsg, "");
+        if (!cleanedLoadMsg || /taking longer/i.test(rawLoadMsg)) {
+          cleanedLoadMsg = "Could not reach the server to refresh this manuscript right now; showing saved copy.";
         }
-        loadError = rawLoadMsg.replace(/[\u2014\u2013]/g, "-");
+        loadError = cleanedLoadMsg;
       }
       /* Fallback to local default if API unmocked or offline */
       st.manuscript = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
@@ -3032,7 +3045,7 @@
           render(container);
         } else {
           sendBtn.disabled = false;
-          var msg = (resp.data && resp.data.error && resp.data.error.message) || "Draft request failed";
+          var msg = cleanErrMsg(resp.data && resp.data.error && resp.data.error.message, "Draft request failed. Check your connection and try again.");
           if (resp.data && resp.data.error && resp.data.error.code === "publication_consent_required") {
             showConsentBlockedInModal(msg);
             return;
@@ -3042,10 +3055,10 @@
       }).catch(function (err) {
         sendBtn.disabled = false;
         if (err && err.code === "publication_consent_required") {
-          showConsentBlockedInModal(err.message);
+          showConsentBlockedInModal(cleanErrMsg(err && err.message, ""));
           return;
         }
-        if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-bad);">Error: ' + esc(err.message || String(err)) + '</span>';
+        if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-bad);">' + esc(cleanErrMsg(err && err.message, "Could not draft right now. Check your connection and try again.")) + '</span>';
       });
     };
 
@@ -5276,7 +5289,7 @@
           st.manuscript.version = err.current.manuscript.version;
           return sendApprove(st.manuscript.version, true);
         }
-        st.saveNotice = (err && err.message) ? ("Could not mark as final: " + err.message) : "Could not mark as final on server.";
+        st.saveNotice = "Could not mark as final on server. Please try again.";
         render(container);
       });
     }
@@ -5350,7 +5363,7 @@
         }, function () { render(container); });
       }
     }, function (err) {
-      st.saveNotice = (err && err.message) || "Could not start a new draft version.";
+      st.saveNotice = cleanErrMsg(err && err.message, "Could not start a new draft version.");
       render(container);
     });
   }
@@ -8487,7 +8500,7 @@
             focusBlockedNotice();
           } else if (err && err.code === "gate_failed") {
             st.exporting = false;
-            st.exportNotice = err.message || "Some sections need a fix before downloading. Check Results and citations, then try again.";
+            st.exportNotice = cleanErrMsg(err && err.message, "Some sections need a fix before downloading. Check Results and citations, then try again.");
             st.exportNoticeKind = "warn";
             render(container);
             focusBlockedNotice();
@@ -9480,7 +9493,7 @@
     }, function (err) {
       st.citeSuggestions[sugKey] = {
         loading: false,
-        error: (err && err.message) || "PubMed could not be reached right now.",
+        error: cleanErrMsg(err && err.message, "PubMed could not be reached right now. Check your connection and try again."),
         refs: []
       };
       render(container);

@@ -418,11 +418,12 @@
   function stripRawErrorText(msg) {
     var s = String(msg || "").trim();
     if (!s) return "";
-    if (/HTTP\s*\d{3}|Firebase:|firestore|auth\/|Failed to fetch|NetworkError|TypeError:|SyntaxError:|ReferenceError:|Unexpected token|Unexpected end of JSON|is not valid JSON|\bat\s+\S+\s+\(/i.test(s)) {
+    if (/HTTP\s*\d{3}|Firebase:|firestore|auth\/|Failed to fetch|NetworkError|TypeError:|SyntaxError:|ReferenceError:|Unexpected token|Unexpected end of JSON|is not valid JSON|\bat\s+\S+\s+\(|Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|PERMISSION_DENIED|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|^\d{3}$/i.test(s)) {
       return "";
     }
     return s;
   }
+  SMD.stripRawErrorText = stripRawErrorText;
 
   /* Crisp shared SVG icons (Feather/Lucide 1.85px stroke) + accessible icon-only button helper. */
   var RMD_ICONS = {
@@ -805,7 +806,7 @@
     }
     if (!isValOnly && (e.code || e.status) && e.code !== "link_unrecognised") {
       h += '<details class="rmd-banner-details"><summary>Details for support</summary>';
-      h += '<span class="rmd-banner-code">Code: ' + esc(e.code || "unknown") + (e.status ? " (HTTP " + e.status + ")" : "") + '</span>';
+      h += '<span class="rmd-banner-code">Code: ' + esc(e.code || "unknown") + '</span>';
       h += '</details>';
     }
     h += '</div>';

@@ -36,6 +36,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  function cleanErrMsg(msg, fallback) {
+    var s = msg == null ? "" : String(msg);
+    var strip = SMD.stripRawErrorText;
+    if (typeof strip === "function") {
+      try { s = strip(s); } catch (eClean) { s = ""; }
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+      s = "";
+    }
+    if (!s) return fallback || "";
+    return s.replace(/[\u2014\u2013]/g, "-");
+  }
+
   var st = {
     projectId: null,
     loading: false,
@@ -760,7 +772,7 @@
         compute();
       } catch (err) {
         st.filled = null;
-        st.error = (err && err.message) ? String(err.message) : "Could not fill the checklist.";
+        st.error = "Could not fill the checklist right now. Check your connection and try again.";
         st.errObj = err || null;
       }
       if (lastContainer) paint(lastContainer);
@@ -913,9 +925,7 @@
     }, function (err) {
       st.approving = false;
       var msg = err && (err.message || (err.error && err.error.message));
-      st.approveError = msg
-        ? String(msg).replace(/[\u2014\u2013]/g, "-")
-        : "Could not save the approval. Check the connection and try again.";
+      st.approveError = cleanErrMsg(msg, "Could not save the approval. Check the connection and try again.");
       paint(target);
     });
   }
