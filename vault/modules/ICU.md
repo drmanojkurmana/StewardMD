@@ -160,3 +160,10 @@ reachable from `MEDCALC.find`. Test: `test/camicu.test.mjs`.
   `icu-autoscores.js` already forward-fills (NEWS2 was never affected).
   Regression test: `test/run-icu-livestatus-merge.mjs`.
 Deps: [[Scan-Meds and Drug Index]] · [[Medical Knowledge Base]] · [[FollowCare]] (discharge). See [[Roadmap]].
+
+## PDF import through the Rust reader (2026-12-20)
+`handleImportFile` / `snapPdf` read a PDF with `vendor/rust-pdf/rust-pdf.js` (`readForOcr`, up to 6 pages for
+"all"): text pages go to `SMD_AI.readTextLocal` (on-device parser, no chooser, nothing uploaded), scan pages hand
+their own JPEG to the engine chooser / OCR, anything else is drawn by pdf.js. `pdfjsImport` is the old whole-PDF
+path and the fallback (Rust off: `smd_rust_pdf=0`, missing or failed). Text-only PDFs get their review thumbnail
+drawn after the sheet opens (`addPdfThumbLater`). See Decisions 2026-12-20.

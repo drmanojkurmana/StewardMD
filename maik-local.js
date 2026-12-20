@@ -969,6 +969,15 @@
     var h = TREAT_Q.test(q) ? "Immediate steps, Drug treatment, If there is no response, Monitoring" : "Overview, Clinical features, Diagnosis, Treatment, Follow-up";
     return "\n\nAnswer in Markdown under these headings, each on its own line starting with \"## \", with 2 to 5 short bullet points under each: " + h + ". Start every bullet with its key term in **bold**. Give a dose only if the reference material states it. Leave out a heading the reference material says nothing about.";
   }
+  /* How much of an attached PDF's text goes in: about a third of the context window (4 chars a token), at least
+     1,500 characters, so the page-1 picture, the question and the answer still fit. A cut says where it stopped. */
+  function docClip(t, packId) {
+    var ctx = 4096; try { ctx = ctxOf((models() && models().PACKS[packId]) || {}) || 4096; } catch (e) {}
+    var cap = Math.max(1500, Math.floor(ctx * 4 / 3));
+    if (t.length <= cap) return t;
+    var cut = t.slice(0, cap).replace(/\s+\S*$/, "");
+    return cut + "\n[The rest of the PDF did not fit.]";
+  }
   function buildPrompt(pkg, packId) { var p = buildPromptParts(pkg, packId); return p ? p.history + p.question : ""; }
 
   /** Does this pack's base model need its thinking mode switched off? Registry-driven, not hardcoded. */
@@ -3203,6 +3212,9 @@
     return ensureLoaded(packId, { vision: images.length > 0, _diag: _diagLoad }).then(function () {
       var prompt = buildPrompt(pkg, packId);
       if (!prompt) return { error: "no-package" };
+      // An attached PDF's own text (every page, read on this phone by the Rust reader; maik-engine.js passes it
+      // with the page-1 picture). Clipped so it leaves the picture and the answer room in the context.
+      if (images.length && opts && opts.docText) prompt = "TEXT OF THE ATTACHED PDF (all pages, as written in it):\n" + docClip(String(opts.docText), packId) + "\n\n" + prompt;
       if (grounding) {
         // History FIRST, evidence second, question last: the prefix up to the evidence is the same
         // tokens on every turn of a thread, so the engine can keep its KV and prefill only the rest.
