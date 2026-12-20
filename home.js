@@ -6561,7 +6561,7 @@
           '<button class="maik-img" id="maikImg" type="button" title="Attach photo or file" aria-label="Attach photo or file" aria-haspopup="dialog" aria-expanded="false">' + svg("plus", "smd-ico") + '</button>' +
           '<input type="file" id="maikImgFile" accept="image/*,application/pdf" multiple hidden>' +
           '<button class="maik-mic" id="maikMic" type="button" title="Dictate" aria-label="Dictate to MaiK">' + MK.mic + '</button>' +
-          (researchModeAvail() ? '<button class="maik-research" id="maikResearch" type="button" title="Research mode: review journals" aria-label="Research mode: review journals" aria-pressed="false">' + MK.research + '<span class="maik-res-lbl">Research</span><span class="maik-res-check" aria-hidden="true">\u2713</span></button>' : '') +
+          (researchModeAvail() ? '<button class="maik-research" id="maikResearch" type="button" title="Research mode: review journals" aria-label="Research mode: review journals" aria-pressed="false">' + MK.research + '<span class="maik-res-lbl">Research</span></button>' : '') +
           // Model chip: shows what will answer, tap to switch (Cloud / KB only / any downloaded
           // on-device model). It lived in the header's top-right slot, capped at 150px, where a
           // label like "MAiK Lite (not ready)" never fit (owner screenshot, 2026-09-20). The
