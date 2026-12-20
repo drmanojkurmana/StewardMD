@@ -289,14 +289,17 @@
         var field = wrap, targetInset = 21.5 * scale;
         if (icon && host) {
           var hr = host.getBoundingClientRect(), ir = icon.getBoundingClientRect();
-          if (hr.width > wr.width + 8 && ir.width) {
-            field = host;
+          if (ir.width) {
+            // Icon inside the wrap's bounds overlays the input (Drugs hero search, Cancel
+            // beside it): the wrap is the field. Icon in host padding left of the wrap
+            // (padded label): the host is the field.
+            field = ir.left >= wr.left - 2 ? wrap : host;
             var bb = null;
             try { bb = icon.getBBox ? icon.getBBox() : null; } catch (e) { bb = null; }
             var iconCx = bb ? ir.left + (bb.x + bb.width / 2) / 24 * ir.width
                             : ir.left + ir.width / 2;
             var hcs = window.getComputedStyle(host);
-            targetInset = iconCx - (hr.left + (parseFloat(hcs.borderLeftWidth) || 0) * scale);
+            targetInset = iconCx - ((field === host ? hr.left : wr.left) + (parseFloat(hcs.borderLeftWidth) || 0) * scale);
           }
         }
         var fr = field.getBoundingClientRect();
