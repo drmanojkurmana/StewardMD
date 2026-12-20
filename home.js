@@ -5963,7 +5963,7 @@
    * localStorage smd_maik_doc_style picks attending | oncall | bot, and "classic" (the default until
    * the owner chooses) keeps the Fable pixel doctor below. _mkc is the mounted companion, if any. */
   var _mkc = null;
-  function maikDocStyle() { try { var v = localStorage.getItem("smd_maik_doc_style"); return (v === "attending" || v === "oncall" || v === "bot") ? v : "classic"; } catch (e) { return "classic"; } }
+  function maikDocStyle() { try { var v = localStorage.getItem("smd_maik_doc_style"); return !v && window.MaiKMotion ? "attending" : (v === "attending" || v === "oncall" || v === "bot") ? v : "classic"; } catch (e) { return "classic"; } }
   function maikCompanionStop() { if (_mkc) { try { _mkc.destroy(); } catch (e) {} _mkc = null; } }
   // What MaiK is doing, for the companion only (typing, stream, error, offline, stop, rate-yes/no).
   function maikBuddyCue(kind, data) { try { if (_mkc) _mkc.cue(kind, data); } catch (e) {} }
