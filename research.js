@@ -4730,9 +4730,20 @@
         '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="manuscript">Manuscript</button>' +
         '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="checklist">Checklist</button>' +
         '</div></section>';
-      container.querySelectorAll("[data-rmd-go]").forEach(function (b) {
-        b.addEventListener("click", function () { openScreen(b.getAttribute("data-rmd-go")); });
-      });
+      var goBtns = container.querySelectorAll("[data-rmd-go]");
+      for (var ri = 0; ri < goBtns.length; ri++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            var dest = b.getAttribute("data-rmd-go");
+            if (!dest) return;
+            if (SMD && typeof SMD.navigate === "function") {
+              SMD.navigate(dest, {});
+            } else {
+              navigate(dest, {});
+            }
+          });
+        })(goBtns[ri]);
+      }
     }, 8000);
     waitThesis.then(function () {
       return SMD.api.request("GET", base + "/manuscript").catch(softFail);
