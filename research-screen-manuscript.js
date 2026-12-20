@@ -1709,6 +1709,19 @@
   function load(container, params) {
     var mySeq = ++seq;
     var newPid = activeProjectId();
+    st._loadParams = params || null;
+    if (st._loadTimer != null && typeof clearTimeout === "function") {
+      try { clearTimeout(st._loadTimer); } catch (eClearPrev) {}
+      st._loadTimer = null;
+    }
+    var myTimer = null;
+    function clearMyLoadTimer() {
+      if (myTimer != null && st._loadTimer === myTimer && typeof clearTimeout === "function") {
+        try { clearTimeout(myTimer); } catch (eClearMine) {}
+      }
+      if (myTimer != null && st._loadTimer === myTimer) st._loadTimer = null;
+      myTimer = null;
+    }
     if (st.projectId !== newPid) {
       st.ai = null;
       st.polishBusy = false;
@@ -1759,6 +1772,21 @@
     st.saveNotice = null;
     loadError = null;
     render(container);
+    if (typeof setTimeout === "function") {
+      myTimer = setTimeout(function () {
+        myTimer = null;
+        st._loadTimer = null;
+        if (!st.loading || mySeq !== seq) return;
+        st.loading = false;
+        loadError = "Manuscript took too long to load. Check your connection and tap Retry.";
+        if (!st.manuscript) {
+          st.manuscript = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
+        }
+        seq++;
+        render(container);
+      }, 8000);
+      st._loadTimer = myTimer;
+    }
 
     var mpid = apiProjectId();
     var base = "/v1/projects/" + encodeURIComponent(mpid);
@@ -1771,7 +1799,7 @@
       ? G.SMD_RESEARCH_THESIS.pendingSave()
       : Promise.resolve();
     waitSave.then(function () {
-      if (mySeq !== seq) return;
+      if (mySeq !== seq) { clearMyLoadTimer(); return; }
       var pMan = (SMD.api && !knownMissing) ? SMD.api.request("GET", base + "/manuscript") : Promise.resolve(null);
       var pVers = (SMD.api && !knownMissing) ? SMD.api.request("GET", base + "/manuscript/versions") : Promise.resolve(null);
       /* Saved runs are server data; hydrate them so a manuscript drafted in an
@@ -1782,7 +1810,8 @@
       var pMc = readStoreRec(activeProjectId(), mpid, "masterchart", "chart");
       return Promise.all([pMan, pVers, pRuns, pStudies, pIec, pMc]);
     }).then(function (res) {
-      if (!res || mySeq !== seq) return;
+      if (!res || mySeq !== seq) { clearMyLoadTimer(); return; }
+      clearMyLoadTimer();
       st.loading = false;
       var manRes = res && res[0];
       var versRes = res && res[1];
@@ -1846,7 +1875,8 @@
       render(container);
       checkResumeCheckpoint(container, mpid);
     }).catch(function (err) {
-      if (mySeq !== seq) return;
+      if (mySeq !== seq) { clearMyLoadTimer(); return; }
+      clearMyLoadTimer();
       st.loading = false;
       if (err && (err.status === 404 || err.code === "manuscript_not_found" || err.code === "not_found")) {
         manuscriptMissing[mpid] = true;
@@ -9670,7 +9700,7 @@
     var h = [];
     h.push('<div class="rmd-manuscript-screen">');
     if (loadError) {
-      h.push('<div class="rmd-banner rmd-banner-error" role="alert" style="margin:10px 16px 0;"><strong>' + esc(loadError) + '</strong></div>');
+      h.push('<div class="rmd-banner rmd-banner-error" role="alert" style="margin:10px 16px 0;"><strong>' + esc(loadError) + '</strong> <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="man-retry">Retry</button></div>');
     }
 
     /* Header */
@@ -10386,6 +10416,14 @@
       pTabs[pt].onclick = function () {
         st.phoneTab = this.getAttribute("data-rmd-phone-tab");
         render(container);
+      };
+    }
+
+    /* Load-error Retry: re-run the load so a timeout never strands the doctor */
+    var btnManRetry = container.querySelector('[data-rmd-action="man-retry"]');
+    if (btnManRetry) {
+      btnManRetry.onclick = function () {
+        load(container, st._loadParams || null);
       };
     }
 
@@ -12138,6 +12176,10 @@
       load(container, params);
     },
     cleanup: function () {
+      if (st._loadTimer != null && typeof clearTimeout === "function") {
+        try { clearTimeout(st._loadTimer); } catch (eClearLoad) {}
+        st._loadTimer = null;
+      }
       clearPoPoll();
       st.poCancelling = false;
       st.poCancelError = null;

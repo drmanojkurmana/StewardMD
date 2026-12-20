@@ -645,24 +645,26 @@ export async function verifyAppleNotificationV2(env, body, io) {
   };
 }
 
-// Google Play RTDN (Pub/Sub push) verifier: validates optional token, decodes base64 message.data,
-// checks packageName, then ALWAYS re-verifies subscription state server-side via Play Developer API.
+// Google Play RTDN (Pub/Sub push) verifier: validates the configured token (fail-closed 501 when
+// PLAY_RTDN_TOKEN is unset), decodes base64 message.data, checks packageName, then ALWAYS
+// re-verifies subscription state server-side via Play Developer API.
 export async function verifyGooglePlayRtdn(env, body, request, io) {
   io = io || {};
   const fetchFn = io.fetch || (typeof fetch !== "undefined" ? fetch : null);
   const expectedToken = env && env.PLAY_RTDN_TOKEN ? String(env.PLAY_RTDN_TOKEN).trim() : "";
-  if (expectedToken) {
-    let supplied = "";
-    if (request) {
-      const auth = String(request.headers.get("Authorization") || "").trim();
-      if (auth.toLowerCase().startsWith("bearer ")) supplied = auth.slice(7).trim();
-      if (!supplied) {
-        try { supplied = new URL(request.url).searchParams.get("token") || ""; } catch (e) {}
-      }
+  if (!expectedToken) {
+    return { ok: false, status: 501, reason: "rtdn-token-not-configured" };
+  }
+  let supplied = "";
+  if (request) {
+    const auth = String(request.headers.get("Authorization") || "").trim();
+    if (auth.toLowerCase().startsWith("bearer ")) supplied = auth.slice(7).trim();
+    if (!supplied) {
+      try { supplied = new URL(request.url).searchParams.get("token") || ""; } catch (e) {}
     }
-    if (!timingSafeStrEq(supplied, expectedToken)) {
-      return { ok: false, status: 401, reason: "invalid-rtdn-token" };
-    }
+  }
+  if (!timingSafeStrEq(supplied, expectedToken)) {
+    return { ok: false, status: 401, reason: "invalid-rtdn-token" };
   }
 
   const msg = body && body.message && typeof body.message === "object" ? body.message : null;

@@ -5184,9 +5184,14 @@
           var d = readSubPackInputs();
           var SUB = G.SMD_RESEARCH_SUBMISSION;
           var today = new Date().toISOString().slice(0, 10);
+          var iecBoard = String((iecRec && (iecRec.board || iecRec.committee || iecRec.iecName || iecRec.committeeName)) || "").replace(/^\s+|\s+$/g, "");
+          var iecConsent = String((iecRec && (iecRec.consent || iecRec.consentStatus)) || "").replace(/^\s+|\s+$/g, "");
+          var ethicsArg = iecStatus === "waiver"
+            ? { notRequired: true, reason: "Ethics waiver/exemption as recorded on the Ethics step" + (iecRef ? " (" + iecRef + ")" : "") + ".", board: iecBoard, consent: iecConsent }
+            : { notRequired: false, board: iecBoard || "as recorded on the Ethics step", consent: iecConsent || "Consent status as recorded on the Ethics step." };
           var declRes = SUB && SUB.declarations ? SUB.declarations({
             funding: d.funding, conflicts: d.conflicts,
-            ethics: { notRequired: false, board: "Institutional Ethics Committee", consent: "Written informed consent obtained from patient." },
+            ethics: ethicsArg,
             dataAvailability: d.dataAvailability, aiUse: d.aiUse
           }) : { text: "" };
           var letter = SUB && SUB.coverLetter ? SUB.coverLetter({

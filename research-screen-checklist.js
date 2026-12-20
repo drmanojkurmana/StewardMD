@@ -839,7 +839,12 @@
   }
 
   function exportCsv() {
-    if (!st.filled || !engine() || typeof engine().toCsv !== "function") return;
+    if (!st.filled || !engine() || typeof engine().toCsv !== "function") {
+      if (SMD.p2 && typeof SMD.p2.flashNotice === "function") {
+        SMD.p2.flashNotice(lastContainer, "Checklist items have not loaded yet. Tap Retry and try again.", "warn");
+      }
+      return;
+    }
     var csv = engine().toCsv(st.filled);
     if (/\{\{run:[^}]*\}\}|\[result pending\]/i.test(csv)) {
       st.csv = "";
@@ -850,9 +855,15 @@
     st.csv = csv;
     if (lastContainer) paint(lastContainer);
     var proj = activeProject();
-    var name = SMD.p2.fileSlug(proj && proj.title, "reporting-checklist") + "-checklist.csv";
+    var remCount = remainingRequiredCount();
+    var isDraft = !st.approved || remCount > 0;
+    var name = SMD.p2.fileSlug(proj && proj.title, "reporting-checklist") + "-checklist" + (isDraft ? "-draft" : "") + ".csv";
     SMD.p2.downloadText(name, st.csv, "text/csv").then(function () {
-      SMD.p2.flashNotice(lastContainer, "Your file is ready to save or share.", "info");
+      if (isDraft) {
+        SMD.p2.flashNotice(lastContainer, "Draft checklist CSV ready (not yet approved; " + (remCount > 0 ? remCount + " required item" + (remCount === 1 ? "" : "s") + " left" : "tap Approve when finished") + ").", "info");
+      } else {
+        SMD.p2.flashNotice(lastContainer, "Your file is ready to save or share.", "info");
+      }
     }, function (err) {
       SMD.p2.flashNotice(lastContainer, SMD.p2.friendlyError(err).message, "error");
     });
