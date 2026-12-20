@@ -787,6 +787,10 @@ test("a severe patient does not get the routine page (fresh questions, 2026-12-2
   for (const q of ["na 138 k 4.2", "sodium 128"]) assert.equal(chat(q)[0], "", q);
   assert.match(await f("50m bp 190/112 no symptoms"), /^\*\*If there is no organ damage[\s\S]*quiet room/);
   assert.equal(await f("32 weeks pregnant bp 190/112 no symptoms"), "");
+  assert.match(await f("na 118, 70f on thiazide, slightly confused, not fitting. how fast to correct"), /^\*\*Raise the sodium[\s\S]*single 150 mL[\s\S]*10 mmol\/L in the first 24 hours[\s\S]*recheck sodium within 2 hours/);
+  assert.match(await f("65f na 112, seizures, how much 3% saline"), /^\*\*Severe symptoms[\s\S]*150 mL 3%/);
+  assert.match(await f("70m sodium 119, no symptoms, plan"), /Chronic without moderate/);
+  for (const q of ["sodium 128, plan", "65f sodium 128 how fast to correct", "na 138 what now", "6 yr boy na 118 fits how much 3% saline"]) assert.doesNotMatch(await f(q), /Raise the sodium|give 3% saline now/, q);
   assert.match(await f("45m dka, ph 7.0, k 3.1"), /^\*\*Potassium is below 3\.5[\s\S]*KCl/);
   assert.equal(await f("45m dka, ph 7.0, k 4.6"), "");
   const b = (question, id) => L.bareCase({ question, history: [] }, { id });
