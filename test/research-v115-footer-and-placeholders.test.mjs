@@ -22,6 +22,8 @@ test("v115: Home bottom padding clears floating nav, Protocol placeholders fit c
   assert.match(pj, /placeholder="e\.g\. General Medicine"/);
   assert.match(pj, /placeholder="e\.g\. Govt\. Medical College"/);
   assert.match(pj, /card\.scrollIntoView\(\{ block: "start" \}\)/);
+  assert.match(css, /\.rnav-tile\[data-act="research"\]/);
+  assert.match(css, /\.rnav-badge svg\.rmd-tile-mark/);
 });
 
 test("v115 edited files contain zero literal em/en dashes", () => {
