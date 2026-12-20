@@ -120,9 +120,42 @@ async function loginGhis(userId, password) {
 // The token maps to a short-lived GHIS session (cookie jar) in KV. When the GHIS
 // session expires, the doctor simply logs in again — we do not persist credentials
 // and cannot silently re-login. This removes stored-password risk entirely.
+
+// ── pentest H-1 (2026-12-21): GHIS session cookies/CSRF encrypted at rest in KV ──
+// AES-GCM with env.GHIS_SESS_KEY (Pages secret; any passphrase, SHA-256 derived).
+// Stored form: "enc1:<iv b64>:<ciphertext b64>". Legacy plaintext JSON still reads
+// (and is rewritten encrypted on next use) so live sessions survive the deploy.
+// If the secret is not set yet, writes stay plaintext — set it: wrangler pages secret put GHIS_SESS_KEY
+async function sessKey(env) {
+  if (!env || !env.GHIS_SESS_KEY) return null;
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ghis-sess:' + env.GHIS_SESS_KEY));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+async function sessPut(env, token, sess) {
+  const key = await sessKey(env);
+  if (!key) { await sessPut(env, token, sess); return; }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(sess)));
+  await env.GHIS_KV.put('sess:' + token, 'enc1:' + b64(iv) + ':' + b64(ct), { expirationTtl: SESS_KV_TTL });
+}
+async function sessGet(env, token) {
+  const raw = await env.GHIS_KV.get('sess:' + token);
+  if (!raw) return null;
+  if (raw.startsWith('enc1:')) {
+    const key = await sessKey(env); if (!key) return null;
+    try {
+      const [, iv, ct] = raw.split(':');
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, key, unb64(ct));
+      return JSON.parse(new TextDecoder().decode(pt));
+    } catch (e) { return null; }
+  }
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
 async function getSession(env, token) {
   if (!token || !env.GHIS_KV) return null;
-  const sess = await env.GHIS_KV.get('sess:' + token, 'json');
+  const sess = await sessGet(env, token);
   if (!sess) return null;                     // GHIS validates freshness; a stale cookie → unauth → re-login
   // SLIDING expiry: on use, extend the KV TTL to 30 min from NOW so an ACTIVE session never times out
   // mid-work (it only lapses after 30 min of inactivity). Throttled to ~once per 5 min to avoid a KV write
@@ -130,7 +163,7 @@ async function getSession(env, token) {
   try {
     if (Date.now() - (sess.ts || 0) > 5 * 60 * 1000) {
       sess.ts = Date.now();
-      await env.GHIS_KV.put('sess:' + token, JSON.stringify(sess), { expirationTtl: SESS_KV_TTL });
+      await sessPut(env, token, sess);
     }
   } catch (e) {}
   return { token, ...sess };
@@ -1073,7 +1106,7 @@ export async function onRequest(context) {
       try { sess = await loginGhis(String(body.userId), String(body.password)); }
       catch (e) { return json({ error: e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed' }, 401); }
       const t = randToken();
-      await env.GHIS_KV.put('sess:' + t, JSON.stringify({ ...sess, userId: String(body.userId), ts: Date.now() }), { expirationTtl: SESS_KV_TTL });
+      await sessPut(env, t, { ...sess, userId: String(body.userId), ts: Date.now() });
       // NOTE: we intentionally do NOT persist credentials (no "remember" store) — the
       // password never leaves this request. Sessions are token-only; on GHIS timeout the
       // doctor logs in again. `body.remember` is accepted but ignored for compatibility.
@@ -1093,7 +1126,7 @@ export async function onRequest(context) {
       try { sess = await loginGhis(String(body.userId), String(body.password)); }
       catch (e) { return json({ error: e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed' }, 401); }
       const t = randToken();
-      await env.GHIS_KV.put('sess:' + t, JSON.stringify({ ...sess, userId: String(body.userId), staff: true, ts: Date.now() }), { expirationTtl: SESS_KV_TTL });
+      await sessPut(env, t, { ...sess, userId: String(body.userId), staff: true, ts: Date.now() });
       return json({ token: t, userId: String(body.userId), doctorName: (sess && sess.doctorName) || '' });
     }
 
@@ -1111,13 +1144,14 @@ export async function onRequest(context) {
       try { sess = await loginGhis(String(cred.userId), String(cred.password)); }
       catch (e) { return json({ error: e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed' }, 401); }
       const t = randToken();
-      await env.GHIS_KV.put('sess:' + t, JSON.stringify({ ...sess, userId: String(cred.userId), ts: Date.now() }), { expirationTtl: SESS_KV_TTL });
+      await sessPut(env, t, { ...sess, userId: String(cred.userId), ts: Date.now() });
       return json({ token: t, userId: String(cred.userId), refreshed: true });
     }
 
     // ---- logout ----
     if (seg === 'logout' && request.method === 'POST') {
-      if (token) { await env.GHIS_KV.delete('sess:' + token); await env.GHIS_KV.delete('cred:' + token); }
+      if (!token) return json({ error: 'unauthorized' }, 401); /* pentest L: no unauthenticated ok */
+      await env.GHIS_KV.delete('sess:' + token); await env.GHIS_KV.delete('cred:' + token);
       return json({ ok: true });
     }
 

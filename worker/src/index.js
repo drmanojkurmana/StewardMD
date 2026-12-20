@@ -586,7 +586,7 @@ async function handleHealth(env) {
   let dbReady = false, rows = null;
   try { const r = await env.DB.prepare(`SELECT count(*) AS n FROM drugs`).first(); dbReady = true; rows = r ? r.n : null; }
   catch (_) { dbReady = false; }
-  return json({ ok: true, service: "stewardmd-api", db: "stewardmd-prod", dbReady, rows }, { ttl: 0 });
+  return json({ ok: true, service: "stewardmd-api", dbReady }, { ttl: 0 }); /* pentest M-1: no db name/row count unauthenticated */
 }
 
 // ---- Paid-only offline database download (served from R2). Gate: Firebase token + pro claim (src/auth.js). ----
