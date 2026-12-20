@@ -106,6 +106,14 @@
       "#researchMD .rmd-iec-packet input[type=checkbox] { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
       "#researchMD .rmd-iec-packet label { font: 400 14px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-iec-savestatus { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 0; }",
+      "#researchMD .rmd-iec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }",
+      "#researchMD .rmd-iec-head h3 { margin: 0; }",
+      "#researchMD .rmd-iec-how { margin: 0; }",
+      "#researchMD .rmd-iec-how summary { list-style: none; cursor: pointer; font: 600 12.5px var(--rmd-f); color: var(--rmd-acc); text-decoration: underline; padding: 4px 0; }",
+      "#researchMD .rmd-iec-how summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-iec-how p { margin: 6px 0 8px; padding: 8px 10px; border-radius: 10px; background: var(--rmd-fill); border: 1px solid var(--rmd-line); font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-iec-screen .rmd-form { gap: 10px; margin-top: 8px; }",
+      "#researchMD .rmd-iec-screen .rmd-banner { padding: 8px 12px; font-size: 13px; line-height: 1.35; margin: 0 0 8px; }",
       /* Shared base only forces 44px targets at iPad width and skips date inputs; scope phone fixes here. */
       "#researchMD .rmd-iec-screen .rmd-btn, #researchMD .rmd-iec-screen label.rmd-btn { min-height: 44px; }",
       "#researchMD .rmd-iec-screen input[type=text], #researchMD .rmd-iec-screen input[type=date], #researchMD .rmd-iec-screen select { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }",
@@ -141,16 +149,19 @@
   SMD.isJunkIecRef = checkJunkIecRef;
 
   function ethicsAlertsHtml(rec) {
+    var mode = st ? st.mode : "study";
     var refVal = String((rec && rec.reference) || "").trim();
     var isJunkRef = checkJunkIecRef(refVal);
-    var out = "";
     if (rec && rec.status === "none" && refVal) {
-      out += '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1"><strong>Status mismatch:</strong> Status is "Not submitted" while an approval reference is filled. Clear the reference or select Approved / Waiver granted.</div>';
+      return '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1"><span><strong>Status mismatch:</strong> Clear the reference or change Status to Approved / Waiver granted.</span></div>';
     }
     if (isJunkRef) {
-      out += '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1"><strong>Check this reference ("' + esc(refVal) + '"):</strong> It looks like a placeholder or repeated-character entry. Enter the real letter number from your ethics committee (e.g. IEC/INST/2026/014), or leave it blank until issued. Never invent an IEC number.</div>';
+      return '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1"><span><strong>Check reference ("' + esc(refVal) + '"):</strong> Enter your real IEC letter number (e.g. IEC/INST/2026/014) or leave blank.</span></div>';
     }
-    return out;
+    if (mode !== "report" && !(rec && (rec.status === "approved" || rec.status === "waiver"))) {
+      return '<div class="rmd-banner rmd-banner-warn" role="status"><span><strong>Approval needed:</strong> Prepare forms now; upload patient data only after IEC approval or waiver.</span></div>';
+    }
+    return "";
   }
 
   function draw() {
@@ -169,18 +180,15 @@
       st.rec.reference = "";
     }
     h.push('<div class="rmd-card">');
-    h.push('<h3>Ethics committee</h3>');
+    h.push('<div class="rmd-iec-head"><h3>Ethics committee</h3></div>');
     var refVal = String(st.rec.reference || "").trim();
     var isJunkRef = checkJunkIecRef(refVal);
     h.push('<div id="rmdIecLiveAlerts">' + ethicsAlertsHtml(st.rec) + '</div>');
-    if (st.mode === "report") {
-      h.push('<div class="rmd-banner rmd-banner-info" role="note">Ask your ethics committee or HOD whether they need to review it; many institutions issue a permission or waiver letter. Patient consent is still needed.</div>');
-    } else {
-      h.push('<div class="rmd-banner rmd-banner-info" role="note">Under ICMR 2017 guidelines, only the ethics committee can decide that a study is exempt; you cannot decide it yourself.</div>');
-      if (!cleared()) {
-        h.push('<div class="rmd-banner rmd-banner-warn" role="status">The committee has not approved this study yet. Prepare your documents now, and enter patient data only after approval or a waiver.</div>');
-      }
-    }
+    h.push('<details class="rmd-iec-how"><summary>How? (ICMR 2017 &amp; consent)</summary><p>' +
+      (st.mode === "report"
+        ? 'Ask your ethics committee or HOD whether review or waiver is needed. Patient consent is still required.'
+        : 'Under ICMR 2017 guidelines, only the ethics committee can decide that a study is exempt; you cannot decide it yourself.') +
+      '</p></details>');
     if (st.error) {
       h.push(SMD.p2 ? SMD.p2.errHtml(st.error, "iec-retry") : '<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.error.message) + '</div>');
     }
