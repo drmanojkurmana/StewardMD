@@ -94,7 +94,7 @@
     return new Promise(function(resolve,reject){
       var X=G.CapacitorWebXMLHttpRequest&&G.CapacitorWebXMLHttpRequest.fullObject||G.XMLHttpRequest,x=new X();
       var nativeApp=G.Capacitor && G.Capacitor.isNativePlatform && G.Capacitor.isNativePlatform();
-      x.open("GET",(nativeApp?"https://stewardmd.in":"")+"/maik-models/"+key,true);
+      x.open("GET",(nativeApp || G.location.protocol==="https:" ? "https://models.stewardmd.in" : "")+"/maik-models/"+key,true);
       x.responseType="arraybuffer";
       x.timeout=60000;
       x.onload=function(){
