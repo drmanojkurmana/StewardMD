@@ -49,7 +49,7 @@ test("v105 Defect 5: 'Nothing is uploaded.' appears only once in drawUpload/head
 test("v105 Defect 6: Read paper has book icon and Close X has crisp border & panel background", () => {
   assert.match(researchJs, /data-rmd="open-read-study"[^>]*><svg[^>]*>.*<\/svg><span>Read paper<\/span><\/button>/);
   assert.match(researchJs, /data-rmd="close" title="Close ResearchMD" aria-label="Close ResearchMD"/);
-  assert.match(researchJs, /\.rmd-shell-close\s*\{[^}]*border:\s*1px solid var\(--rmd-line\);/);
+  assert.match(researchJs, /\.rmd-shell-close\s*\{[^}]*border:\s*1px solid (?:var\(--rmd-line\)|rgba\(27, 65, 191, 0\.18\));/);
 });
 
 test("v105 Defect 7: step bar has clean bottom border separator and tutorial card breathing room", () => {

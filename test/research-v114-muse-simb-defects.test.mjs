@@ -41,6 +41,17 @@ test("v114 D3: Plan Save button displays icon + visible Save text", () => {
   assert.match(sj, /data-rmd="plan-save" aria-label="Save plan"[\s\S]{0,180}SMD\.icon\("save", 16\)[\s\S]{0,40}<span>Save<\/span><\/button>/);
 });
 
+test("v114 owner restore: light blue gradient header, solid blue selected pill, cream Read paper/Next pills, circular X", () => {
+  const rj = read("research.js");
+  assert.match(rj, /\.rmd-shell-top\s*\{[^}]*linear-gradient\(180deg,\s*#d7e4fb/);
+  assert.match(rj, /\.rmd-shell-tabs-wrap\s*\{[^}]*linear-gradient\(180deg,\s*#e9f0fc/);
+  assert.match(rj, /\.rmd-tab-active\s*\{[^}]*background:\s*var\(--rmd-acc-grad\);[^}]*color:\s*#ffffff;/);
+  assert.match(rj, /\.rmd-head-rstu-btn\s*\{[^}]*background:\s*#fbf8f1;/);
+  assert.match(rj, /\.rmd-shell-close\s*\{[^}]*background:\s*#fbf8f1;/);
+  assert.match(rj, /\.rmd-step-next\s*\{[^}]*background:\s*#fbf8f1;/);
+  assert.match(rj, /\.rmd-shell-tabs:not\(\.rmd-shell-tabs-more\)\s*\{[^}]*flex-wrap:\s*wrap;/);
+});
+
 test("v114 edited files contain zero literal em/en dashes", () => {
   for (const f of ["tool-groups.js", "research-screen-protocol.js", "research-screen-start.js", "research.js"]) {
     assert.equal(/[\u2013\u2014]/.test(read(f)), false, `Found literal em/en dash in ${f}`);
