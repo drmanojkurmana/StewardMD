@@ -436,6 +436,14 @@ test("swallowed acid is not a skin burn", () => {
   assert.notEqual(id("swallowed acid by mistake, mouth burns, wash stomach?"), "burns-initial-management"); assert.equal(id("30 percent burns, 60 kg, fluid plan"), "burns-initial-management");
 });
 
+test("a cold heart in arrest gets the hypothermia page, not adrenaline every 3 to 5 minutes", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("Patient in VF arrest with core temperature 26 degrees C has had 3 shocks, should I give adrenaline 1 mg every 3 to 5 min"), "accidental-hypothermia");
+  assert.equal(id("pulseless, temp 36, adrenaline?") === "accidental-hypothermia", false);
+  assert.equal(id("cardiac arrest after drowning, temp 29 c, adrenaline when?"), "accidental-hypothermia");
+  assert.equal(id("cardiac arrest 45m, VF, 2 shocks given, next drug"), "adult-cardiac-arrest");
+});
+
 test("a near page is not given for another illness, and the classic signs find theirs", () => {
   const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
   assert.equal(id("23m pain started near umbilicus now right iliac fossa, guarding present"), "acute-appendicitis");

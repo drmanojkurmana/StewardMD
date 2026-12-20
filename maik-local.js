@@ -1838,9 +1838,11 @@
   // Not "kidney" or "Child-Pugh": a 68 year old's kidneys made every dose read "no child dose" (2026-12-19).
   var CHILD_W = /\b(child(?![\s-]*(?:pugh|turcotte|bearing|birth))|kids?\b|infant|baby|toddler|neonat|newborn|paediatric|pediatric|month[- ]old)/i;
   // "a 50 year old man" is not a child: an age counts only under 18 years, a weight under 40 kg.
+  // "My patient gained 6 kg" is a change in weight, not a 6 kg child (childhood TB page, 2026-12-20).
+  var WT_CHANGE = /\b(?:gain\w*|los[st]\w*|down|dropp?\w*|put on|reduc\w*)\s*(?:of\s*)?(?:about\s*|around\s*|~\s*)?\d{1,3}(?:\.\d)? ?kgs?\b|\b\d{1,3}(?:\.\d)? ?kgs? ?(?:of )?(?:weight )?(?:loss|gain|lost|gained|down|up|less|more|in (?:the last )?\d+ ?(?:days?|weeks?|wks?|months?|mo|yrs?|years?))\b/gi;
   function isChildQ(q) {
     if (CHILD_W.test(q)) return true;
-    var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q);   // "3yr boy", "8y/m"
+    var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q.replace(WT_CHANGE, " "));   // "3yr boy", "8y/m"
     // "3 yr runny nose": an age that opens the message, unless it is how long an illness has lasted ("10 yr diabetes").
     y = y || /^\s*(\d{1,2}) ?(?:yrs?|years?)\b(?!\s*(?:back|ago|h\/o|k\/?c|history|of|post|since|after|later|on|known|old (?:dm|htn|cabg|stent)|dm|t[12]dm|diabet\w*|htn|hypert\w*|copd|ckd|cad|smok\w*|alcohol\w*|survival|follow))/i.exec(q);
     // "fever with rash not fading, 6 yr, drowsy" got the adult page: an age alone between commas, unless an adult or a long illness is named (2026-12-19).
@@ -1988,7 +1990,13 @@
    * doctors type (scripts/maik-proto-cases.txt, the rows after `pages`). Both must point to one page, or the cases must be clearly ahead. A case marked "-" is
    * a common problem with no protocol, and stops a near miss. On 227 labelled questions: 115 or more right by name, clue or meaning, 1 wrong (2026-12-19). When that finds none, page (7 parts) and cases (3 parts) together may, if one page is far ahead (2026-12-20). An illness the Knowledge Base knows but has no protocol for ("stye") is not given its neighbour's page. Used only when nothing else matched. An overdose page also needs a word for taking it: "paracetamol dose for 10 kg child" found it. */
   function other(q) { var K = window.SMD_MAIK_CARDS; try { var d = K && K.disease && K.disease(q); return !!d && !(K.protocolOf && K.protocolOf(q)); } catch (e) { return false; } }
-  var _near = {}, _nearV = null, TAKEN = /\b(?:took|taken|ate|eaten|drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*|overdos\w*|od|poison\w*|suicid\w*)\b/i;
+  var _near = {}, _nearPair = {}, _nearRank = {}, NEAR_PAIR_MIN = 0.6, NEAR_OVR_MIN = 0.72, NEAR_OVR_GAP = 0.05, _nearV = null, TAKEN = /\b(?:took|taken|ate|eaten|drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*|overdos\w*|od|poison\w*|suicid\w*)\b/i;
+  function protoFam(id) { return String(id || "").replace(/-(?:india|international)$/, ""); }
+  function nearOk(id, q, big) {
+    return !!id && (big || !other(q)) && !(/overdose|poison/.test(id) && !TAKEN.test(q))
+      && !(id === "acute-conjunctivitis" && /\b(?:stye|styes|hordeolum|chalazion|eye ?lids?|lid)\b/i.test(q))
+      && !(/bleeding$/.test(id) && !/\b(?:bleed\w*|blood|mela?ena|ha?emat\w+|ha?emorrh\w*)\b/i.test(q.replace(RULED_OUT, " ")));   // "INR 7, no bleed" found the page that gives PCC
+  }
   function near(q) {
     var BV = window.SMD_MAIK_BOOK_VEC; q = String(q || "");
     if (!q || q in _near || !BV || !BV.queryVec || typeof fetch !== "function") return Promise.resolve();
@@ -1996,7 +2004,7 @@
       if (!j) return null; var b = atob(j.v), v = new Int8Array(b.length), i; for (i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
       return (_nearV = { ids: j.ids, d: j.dims, v: v, pages: j.pages });
     })]).then(function (x) {
-      var qv = x[0], N = x[1], page = {}, cases = {}, qn = 0, k, top, t, m, at, big, sure; if (!qv || !N || qv.length !== N.d) return;
+      var qv = x[0], N = x[1], page = {}, cases = {}, qn = 0, k, top, t, m, at, big, sure, pair; if (!qv || !N || qv.length !== N.d) return;
       for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
       N.ids.forEach(function (id, n) {
         var dot = 0, dn = 0, w, f = id.replace(/-(?:india|international)$/, ""); for (k = 0; k < N.d; k++) { w = N.v[n * N.d + k]; dot += w * qv[k]; dn += w * w; }
@@ -2008,50 +2016,72 @@
       sure = Object.keys(cases).map(function (f) { var a = cases[f].sort(function (x1, y1) { return y1 - x1; }); return { f: f, s: 0.3 * (0.7 * a[0] + 0.3 * (a.length > 1 ? a[1] : a[0] - 0.04)) + 0.7 * (page[f] ? page[f].s : at) }; }).sort(function (a, b) { return b.s - a.s; });
       sure = page[sure[0].f] && sure[0].s >= 0.7 && sure[0].s - sure[1].s >= 0.045 ? page[sure[0].f] : null;
       page = Object.keys(page).map(function (f) { return page[f]; }).sort(function (a, b) { return b.s - a.s; });
+      _nearRank[q] = page.slice(0, 5).map(function (c) { return { id: c.id, s: c.s }; });
       top = Object.keys(cases).map(function (f) { var a = cases[f].sort(function (x1, y1) { return y1 - x1; }).slice(0, 2); return { f: f, s: (a[0] + (a.length > 1 ? a[1] : a[0])) / 2 }; }).sort(function (a, b) { return b.s - a.s; });
       t = top[0]; m = t.s - top[1].s; at = page.map(function (a) { return a.f; }).indexOf(t.f);
       big = t.s >= 0.78 && m >= 0.055;
       top = at >= 0 && (big || (at === 0 ? t.s >= 0.74 && m >= 0.02 : at < 6 && t.s >= 0.78 && m >= 0.03)) ? [page[at]] : [{ id: "" }];
       if (sure && !top[0].id) top = [sure];
-      _near[q] = (big || !other(q)) && !(/overdose|poison/.test(top[0].id) && !TAKEN.test(q))
-        && !(top[0].id === "acute-conjunctivitis" && /\b(?:stye|styes|hordeolum|chalazion|eye ?lids?|lid)\b/i.test(q))
-        && !(/bleeding$/.test(top[0].id) && !/\b(?:bleed\w*|blood|mela?ena|ha?emat\w+|ha?emorrh\w*)\b/i.test(q.replace(RULED_OUT, " "))) ? top[0].id : "";   // "INR 7, no bleed" found the page that gives PCC
+      _near[q] = nearOk(top[0].id, q, big) ? top[0].id : "";
+      if (window.SMD_MAIK_NEAR_PAIR !== false && !_near[q] && page.length && page[0].s >= NEAR_PAIR_MIN) {
+        pair = page.slice(0, 2).filter(function (c) { return nearOk(c.id, q, false); }).map(function (c) { return { id: c.id, s: c.s }; });
+        if (pair.length) _nearPair[q] = pair;
+      }
     }).catch(function () {});
   }
-  function chatProtocol(pkg, protos) {
-    protos = protos || _protoList; if (!protos || !protos.length) return null;
+  function chatProtocolPick(pkg, protos) {
+    protos = protos || _protoList; if (!protos || !protos.length) return { p: null, alt: null, locked: false, fromNear: false };
     var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "");
     function byId(id) { for (var i = 0; i < protos.length; i++) if (protos[i] && protos[i].id === id && protos[i].summary) return protos[i]; return null; }
-    var chain = [q], K = window.SMD_MAIK_CARDS, i, p = null;
+    var chain = [q], K = window.SMD_MAIK_CARDS, i, p = null, locked = false, fromNear = false, raw, hyp, alt = null;
     for (i = h.length; i > 0 && continues(i === h.length ? q : h[i].q, h.slice(0, i)); i--) chain.push(h[i - 1].q);
     var child = chain.some(isChildQ);
     var newborn = chain.some(function (t) { return /\b(?:newborn|neonat\w*|\d+ ?days?[- ]old)\b/i.test(t); });
-    function fits(x) {
-      if (x && !child && x.id === "acute-otitis-media" && chain.some(function (t) { return /\badults?\b|\b(?:1[89]|[2-9]\d) ?(?:yrs?|years?|y|m|f)\b/i.test(t); })) return byId("acute-otitis-media-adult") || x;
-      if (!x || !child || !/^adults?$/i.test(String(x.population || "").trim())) return x || null;
-      return byId(newborn && x.id === "sepsis-septic-shock" ? "neonatal-sepsis" : newborn && x.id === "hypoglycaemia" ? "neonatal-hypoglycaemia" : CHILD_PAGE[x.id]);
-    }
+    function fits(x) { return fitPopulation(x, chain, child, newborn, byId); }
     function found(x) { return fits(byId(labProtocolId(x))); }
     var last = chain.length > 1 ? h[h.length - 1] : null;
-    if (last && !child && LOW_SUGAR_SIGNS.test(q) && SUGAR_DRUG.test(last.q + " " + (last.a || ""))) return byId("hypoglycaemia");
+    if (last && !child && LOW_SUGAR_SIGNS.test(q) && SUGAR_DRUG.test(last.q + " " + (last.a || ""))) return { p: byId("hypoglycaemia"), alt: null, locked: true, fromNear: false };
     // A finding that points one way decides. An illness merely named later ("he had a stroke 2 months back") does not move the chat off its own.
-    for (i = 0; i < chain.length && !p; i++) p = found(chain[i]);
-    for (i = chain.length - 1; i >= 0 && !p; i--) p = K && K.protocolOf ? fits(byId(K.protocolOf(chain[i].replace(NOT_MOOD, " ").replace(KNOWN, " ").replace(RULED_OUT, " ")))) : protocolFor({ question: chain[i].replace(NOT_MOOD, " ").replace(RULED_OUT, " ") }, protos);
+    for (i = 0; i < chain.length && !p; i++) { p = found(chain[i]); if (p) locked = true; }
+    for (i = chain.length - 1; i >= 0 && !p; i--) {
+      raw = K && K.protocolOf ? byId(K.protocolOf(chain[i].replace(NOT_MOOD, " ").replace(KNOWN, " ").replace(RULED_OUT, " "))) : protocolFor({ question: chain[i].replace(NOT_MOOD, " ").replace(RULED_OUT, " ") }, protos);
+      p = fits(raw);
+      if (p && raw && p.id !== raw.id) locked = true;
+    }
     // Back pain with leg weakness or a bladder that stopped is an emergency, and back pain with fever, cancer or a fall is not simple back pain.
     if (p && p.id === "low-back-pain-sciatica") {
       var bk = chain.join(" . ").replace(/\b(?:no|not pass(?:ing|ed)?|unable to pass|can'?t pass) urine\b/gi, "cannot pass urine").replace(/\b(?:no|not|nil|without|denies|never)\b[^.,;?]*/gi, " ");
-      if (/\b(?:cannot pass urine|retention|incontinen\w*|saddle|perineal|perianal|bladder|bowel|foot drop|paraly\w*|paraplegi\w*|leaking urine)\b|\b(?:weak\w*|numb\w*|heavy)\b[^.?]{0,25}\b(?:legs?|foot|feet|limbs?)\b|\b(?:legs?|foot|feet|limbs?)\b[^.?]{0,25}\b(?:weak\w*|numb\w*|not moving)\b/i.test(bk)) p = byId("cauda-equina-syndrome");
+      if (/\b(?:cannot pass urine|retention|incontinen\w*|saddle|perineal|perianal|bladder|bowel|foot drop|paraly\w*|paraplegi\w*|leaking urine)\b|\b(?:weak\w*|numb\w*|heavy)\b[^.?]{0,25}\b(?:legs?|foot|feet|limbs?)\b|\b(?:legs?|foot|feet|limbs?)\b[^.?]{0,25}\b(?:weak\w*|numb\w*|not moving)\b/i.test(bk)) { p = byId("cauda-equina-syndrome"); locked = true; }
       else if (/\b(?:fever|cancer|carcinoma|myeloma|metasta\w*|weight loss|injects|iv drug|hiv|tb|tuberculosis|fell|fall|accident|trauma|osteoporo\w*|pregnan\w*|aneurysm|tearing|loin|flank|epigastr\w*|abdom\w*)\b/i.test(bk)) p = null;
     }
     // "Drank toilet acid, mouth burns" got the skin burns page.
     if (p && p.id === "burns-initial-management" && chain.some(function (t) { return /\b(?:drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*)\b/i.test(t); })) p = null;
+    // "VF arrest, core temp 26" got adrenaline every 3 to 5 min; below 30 degrees C the hypothermia page withholds it.
+    if ((p ? /^adult-cardiac-arrest/.test(p.id) : chain.some(function (t) { return /\b(?:arrest|pulseless|vf|vt|asystole|pea|cpr)\b/i.test(t); })) && !child && chain.some(function (t) { return /\bhypoth?e?r?m\w*|\b(?:core )?temp\w*\s*(?:is|of|=|:)?\s*(?:[12]\d|3[0-4])(?:\.\d)?\b|\b(?:[12]\d|3[0-4])(?:\.\d)?\s*(?:\u00b0\s*c|degrees? c|deg c|c)\b/i.test(t); })) { hyp = byId("accidental-hypothermia"); if (hyp) { p = hyp; locked = true; } }
     // "Loose motions" names this page, but weak legs after them is not diarrhoea, and neither is a year of them (locked test 2026-12-19).
     if (p && p.id === "acute-infectious-diarrhoea-adult" && chain.some(function (t) { t = t.replace(RULED_OUT, " "); return /\b(?:ascending|areflexi\w*|both legs weak\w*|weakness (?:of |in )?(?:both )?(?:legs|limbs))\b|\b(?:weak\w*|paraly\w*)[^.?]{0,30}\b(?:legs|limbs)\b|\b(?:[4-9]|\d\d) ?(?:wks?|weeks)\b|\b(?:months?|mths?|years?|yrs?)\b(?! ?(?:old|m\b|f\b))|\bchronic\b/i.test(t); })) p = null;
     // Joint pains moving from one to another after a sore throat is rheumatic fever, which has no protocol here.
     if (p && p.id === "acute-pharyngitis" && chain.some(function (t) { return /\b(?:joints?|knees?|arthritis|chorea|murmur)\b/i.test(t.replace(RULED_OUT, " ")); })) p = null;
-    if (!p && chain.length === 1 && !child && OPD_BP.test(q) && BP_ASK.test(q) && !BP_ILL.test(q.replace(RULED_OUT, " ")) && !PREG_Q.test(q)) p = byId("hypertension-management-india");
-    for (i = 0; i < chain.length && !p; i++) if (_near[chain[i]]) p = fits(byId(_near[chain[i]]));
-    return p;
+    if (!p && chain.length === 1 && !child && OPD_BP.test(q) && BP_ASK.test(q) && !BP_ILL.test(q.replace(RULED_OUT, " ")) && !PREG_Q.test(q)) { p = byId("hypertension-management-india"); locked = true; }
+    for (i = 0; i < chain.length && !p; i++) if (_near[chain[i]]) { p = fits(byId(_near[chain[i]])); if (p) fromNear = true; }
+    // Clear meaning winner beside a keyword pick becomes a second page instead of being ignored.
+    if (window.SMD_MAIK_NEAR_OVERRIDE !== false && p && !locked && !fromNear) {
+      for (i = 0; i < chain.length; i++) if (_nearRank[chain[i]] && _nearRank[chain[i]].length) break;
+      if (i < chain.length) {
+        var rank = _nearRank[chain[i]], rq = chain[i], top = rank[0], pScore = -1, j, cand;
+        if (top && top.s >= NEAR_OVR_MIN && protoFam(top.id) !== protoFam(p.id) && nearOk(top.id, rq, false)) {
+          for (j = 0; j < rank.length; j++) if (protoFam(rank[j].id) === protoFam(p.id)) { pScore = rank[j].s; break; }
+          if (pScore < 0 || top.s - pScore >= NEAR_OVR_GAP - 1e-9) {
+            cand = fits(byId(top.id));
+            if (cand && protoFam(cand.id) !== protoFam(p.id)) alt = cand;
+          }
+        }
+      }
+    }
+    return { p: p, alt: alt, locked: locked, fromNear: fromNear };
+  }
+  function chatProtocol(pkg, protos) {
+    return chatProtocolPick(pkg, protos).p;
   }
   /* The protocol's own lines that answer the question, not only its one-paragraph summary: "what is the ceiling in 24 hours" got no protocol at
    * all and the model wrote 18 mmol/L (the protocol says 10, or 8 at high risk; iPhone 2026-12-18). */
@@ -2114,12 +2144,50 @@
     });
     return n >= 2;
   }
+  /** The child, newborn or adult version of a protocol page, for the patient this chat is about. */
+  function fitPopulation(x, chain, child, newborn, byId) {
+    if (x && !child && x.id === "acute-otitis-media" && chain.some(function (t) { return /\badults?\b|\b(?:1[89]|[2-9]\d) ?(?:yrs?|years?|y|m|f)\b/i.test(t); })) return byId("acute-otitis-media-adult") || x;
+    if (!x || !child || !/^adults?$/i.test(String(x.population || "").trim())) return x || null;
+    return byId(newborn && x.id === "sepsis-septic-shock" ? "neonatal-sepsis" : newborn && x.id === "hypoglycaemia" ? "neonatal-hypoglycaemia" : CHILD_PAGE[x.id]);
+  }
+  function nearPairFor(pkg, protos) {
+    if (window.SMD_MAIK_NEAR_PAIR === false || !protos || !protos.length) return [];
+    var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "");
+    var chain = [q], i, j, k, child, newborn, out = [], seen = {};
+    for (i = h.length; i > 0 && continues(i === h.length ? q : h[i].q, h.slice(0, i)); i--) chain.push(h[i - 1].q);
+    for (i = 0; i < chain.length; i++) if (_nearPair[chain[i]] && _nearPair[chain[i]].length) break;
+    if (i >= chain.length) return [];
+    child = chain.some(isChildQ);
+    newborn = chain.some(function (t) { return /\b(?:newborn|neonat\w*|\d+ ?days?[- ]old)\b/i.test(t); });
+    function byId(id) { for (var m = 0; m < protos.length; m++) if (protos[m] && protos[m].id === id && protos[m].summary) return protos[m]; return null; }
+    function fits(x) { return fitPopulation(x, chain, child, newborn, byId); }
+    for (j = 0; j < _nearPair[chain[i]].length; j++) {
+      k = fits(byId(_nearPair[chain[i]][j].id));
+      if (k && !seen[k.id]) { seen[k.id] = 1; out.push(k); }
+    }
+    return out;
+  }
   /** Puts the chat's protocol, with its matching lines, first in the evidence. Never rejects. */
   function withProtocol(g, pkg, packId, protos) {
     try {
-      var RAG = (g && g.RAG) || window.SMD_MAIK_RAG, p = ragEligible(packId) && RAG ? chatProtocol(pkg, protos) : null;
-      if (!p || typeof fetch !== "function") return Promise.resolve(g);
+      var RAG = (g && g.RAG) || window.SMD_MAIK_RAG, pick = ragEligible(packId) && RAG ? chatProtocolPick(pkg, protos) : { p: null, alt: null };
+      var p = pick.p, pair = p && pick.alt ? [p, pick.alt] : (!p && ragEligible(packId) && RAG ? nearPairFor(pkg, protos) : []);
+      if ((!p && !pair.length) || typeof fetch !== "function") return Promise.resolve(g);
       var h = (pkg.history || []), q = (pkg.question || "") + (h.length && continues(pkg.question, h) ? " " + (h[h.length - 1].q || "") : "");
+      if (pair.length) {
+        return Promise.all(pair.map(function (x) {
+          return fetch("/kb/clinical-protocols/" + x.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+            if (!d) return null;
+            return { heading: "StewardMD Protocol > " + String(x.title).slice(0, 70), text: cutAt(cleanPassage(x.summary) + " " + protocolLines(d, q, pkg.question || ""), 600), curated: true, protocol: x.id, full: true };
+          }).catch(function () { return null; });
+        })).then(function (ps) {
+          ps = ps.filter(Boolean);
+          if (!ps.length) return g;
+          var rest = ((g && g.passages) || []).filter(function (x) { return !x.protocol; });
+          var merged = ps.concat(rest).slice(0, 3);
+          return { evidenceText: evidenceOf(merged), passages: merged, RAG: RAG, anchors: (g && g.anchors) || [], expansion: (g && g.expansion) || [], curated: true };
+        }).catch(function () { return g; });
+      }
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return g;
         var text = cleanPassage(p.summary) + " " + protocolLines(d, q, pkg.question || "");
@@ -2878,7 +2946,7 @@
         // Facial palsy, "treatment": the plan said prednisolone and no line gave its dose (common questions, 2026-12-19).
         if (!first.length && !h.length && newIll(q) && RX_WORD.test(q) && !top.some(function (t) { return DOSE_IN_TEXT.test(t); })) top = top.slice(0, 3).concat((d.drugs || []).slice(0, 3).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
         // The illness was worked out from findings: the plan goes first, so the doctor sees what was assumed. "First drug?" for drooping eyelids got one line on timing (Mac replay 2026-12-19).
-        var guess = byMeaning(pkg, p);
+        var guess = byMeaning(pkg, p, L0);
         if (guess && top.length && RX_WORD.test(q) && !top.some(function (t) { return DOSE_IN_TEXT.test(t); })) top = top.slice(0, 3).concat((d.drugs || []).slice(0, 2).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); }));
         if (!top.length) return "";
         // What else the protocol says about the words in THIS question, never about the ones before it.
@@ -3043,18 +3111,19 @@
   function findNear(pkg, opts) {
     if (!ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride))) return Promise.resolve();
     return loadProtocols().then(function (L0) {
-      if (chatProtocol(pkg, L0)) return;
+      var pick = chatProtocolPick(pkg, L0);
+      if (pick.p && (window.SMD_MAIK_NEAR_OVERRIDE === false || pick.locked)) return;
       return Promise.all([pkg && (pkg.asked || pkg.question)].concat(((pkg && pkg.history) || []).slice(-3).map(function (t) { return t && t.q; })).map(near));
     }).catch(function () {});
   }
   /** True for a first question whose page was found from its findings, not from a name in it. */
-  function byMeaning(pkg, p) { return !!p && !((pkg && pkg.history) || []).length && String(_near[String(pkg && (pkg.asked || pkg.question) || "")] || "") === p.id; }
+  function byMeaning(pkg, p, L0) { return !!p && !((pkg && pkg.history) || []).length && (!L0 || chatProtocolPick(pkg, L0).fromNear) && String(_near[String(pkg && (pkg.asked || pkg.question) || "")] || "") === p.id; }
   function answerPlain(pkg, opts, onDelta) {
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
       if (!top) return answerBody(pkg, opts, onDelta).then(function (r) {
         if (!r || !r.text || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
         return loadProtocols().then(function (L0) {
-          var p = chatProtocol(pkg, L0); if (byMeaning(pkg, p)) r.text = "**Closest StewardMD page: " + p.title + "**\n" + shortPlan(p) + r.text;
+          var p = chatProtocol(pkg, L0); if (byMeaning(pkg, p, L0)) r.text = "**Closest StewardMD page: " + p.title + "**\n" + shortPlan(p) + r.text;
           return r;
         });
       });
