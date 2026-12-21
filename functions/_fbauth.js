@@ -61,6 +61,21 @@ export function isAnonymousClaims(claims) {
   return !!(claims && claims.firebase && String(claims.firebase.sign_in_provider || "").toLowerCase() === "anonymous");
 }
 
+/**
+ * True when the request's Bearer JWT declares firebase.sign_in_provider === "anonymous"
+ * (used by routes with guest fallthrough like /api/ai/* to reject anonymous tokens loudly
+ * instead of silently falling through to Origin/app-key checks).
+ */
+export function hasAnonymousBearer(request) {
+  try {
+    const authz = (request && request.headers && request.headers.get("Authorization")) || "";
+    const tok = authz.replace(/^Bearer\s+/i, "").trim();
+    if (!tok) return false;
+    const jwt = parseJwt(tok);
+    return !!(jwt && isAnonymousClaims(jwt.payload));
+  } catch (e) { return false; }
+}
+
 export async function verifyFirebaseClaims(token, env) {
   const project = env.FIREBASE_PROJECT_ID || FB_PROJECT_DEFAULT;
   const jwt = parseJwt(token);

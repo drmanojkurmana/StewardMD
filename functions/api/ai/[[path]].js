@@ -139,7 +139,7 @@ import { proFromRequest } from "../../_entitlement.js";
 import { normalizeResearchQuery, researchCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
 import { requireAppCheck } from "../../_appcheck.js";
-import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail } from "../../_fbauth.js";
+import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail, hasAnonymousBearer } from "../../_fbauth.js";
 import { hitLimit, clientIp } from "../../_ratelimit.js";
 import { getClientErrors, clearClientErrors } from "../../_clientlog.js";
 import { getFeedback, getFeedbackAgg, clearFeedback } from "../../_maik_feedback.js";
@@ -1361,6 +1361,7 @@ export async function onRequest(context) {
     const _acErr = await requireAppCheck(request, env);
     if (_acErr) return withCors(request, _acErr);
   }
+  if (hasAnonymousBearer(request)) return withCors(request, json({ error: "anonymous_not_allowed" }, 403));
   if (!(await authorise(request, env))) return json({ error: "unauthorised" }, 403);
   if (request.method === "POST") {
     const cl = Number(request.headers.get("content-length") || "0");

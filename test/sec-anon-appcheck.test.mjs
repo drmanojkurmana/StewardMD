@@ -206,6 +206,8 @@ test("3) Anonymous Firebase token + VALID App Check is rejected (401/403) on ent
     ["account device GET", () => accountDeviceReq({ request: new Request("https://stewardmd.in/api/account/device", { headers: h }), env })],
     ["nmc-search GET", () => nmcSearchReq({ request: new Request("https://stewardmd.in/api/nmc-search?q=sharma", { headers: h }), env })],
     ["queue my-orgs GET", () => queueReq({ request: new Request("https://stewardmd.in/api/queue/my-orgs", { headers: h }), env })],
+    ["ai status GET", () => aiReq({ request: new Request("https://stewardmd.in/api/ai/status", { headers: h }), env, params: { path: ["status"] }, waitUntil: () => {} })],
+    ["ai explain POST", () => aiReq({ request: new Request("https://stewardmd.in/api/ai/explain", { method: "POST", headers: h, body: "{}" }), env, params: { path: ["explain"] }, waitUntil: () => {} })],
     ["prep explain POST", () => prepExplainPost({ request: new Request("https://stewardmd.in/api/prep/explain", { method: "POST", headers: h, body: "{}" }), env, waitUntil: () => {} })],
     ["prep session POST", () => prepSessionPost({ request: new Request("https://stewardmd.in/api/prep/session", { method: "POST", headers: h, body: "{}" }), env })],
     ["prep flag POST", () => prepFlagPost({ request: new Request("https://stewardmd.in/api/prep/flag", { method: "POST", headers: h, body: "{}" }), env })],

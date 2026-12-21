@@ -201,12 +201,13 @@ service cloud.firestore {
                       && resource.data.role != 'head'
                       && request.resource.data.role != 'head'
                       && (request.resource.data.role != 'professor' || roleOf(groupId) == 'head'))
-                      || (request.auth.uid == uid
+                      || (isSignedIn()
+                          && request.auth.uid == uid
                           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notif']));
 
         // Delete: leave on your OWN (any non-head member) OR an admin removes a non-head member.
         // The head can never be removed by anyone.
-        allow delete: if (request.auth.uid == uid && resource.data.role != 'head')
+        allow delete: if (isSignedIn() && request.auth.uid == uid && resource.data.role != 'head')
                       || (isAdmin(groupId) && resource.data.role != 'head');
       }
 
