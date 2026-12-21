@@ -13471,3 +13471,11 @@ is no longer accepted and is dropped. UI test runners seed a Google-type account
 **Why.** Its credentials shipped inside the app bundle (owner asked for removal).
 
 **Follow-up.** App store reviewers need a real review account before the next store submission.
+
+## 2026-12-21 · The app sends App Check on every StewardMD API call
+
+**Decision.** `app-check-init.js` wraps `fetch` and `CapacitorWebFetch` and adds `X-Firebase-AppCheck` to StewardMD API
+hosts only. Push subscriptions must be `https`.
+
+**Why.** The server gate (`requireAppCheck`) is fail-closed but most callers never sent the header. Server switch if
+attestation fails in the field: `APPCHECK_EMERGENCY_OFF=1` (auth, anonymous rejection and limits stay).

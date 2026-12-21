@@ -65,6 +65,43 @@
     window.SMD_APPCHECK.getToken = getAppCheckToken;
   } catch (e) {}
 
+  /* The API now refuses a request without X-Firebase-AppCheck (functions/_appcheck.js requireAppCheck), and most
+   * callers never added it. It is attached here, once, for StewardMD's own API only, never to another host. A missing
+   * or slow token (4 s) sends the request unchanged: the server decides. Loads after native-bridge.js. */
+  var OWN_API = /^(?:\/api\/|https:\/\/(?:www\.)?stewardmd\.in\/api\/|https:\/\/api\.stewardmd\.in\/)/;
+  function tokenSoon() {
+    return new Promise(function (resolve) {
+      var t = setTimeout(function () { resolve(null); }, 4000);
+      getAppCheckToken(false).then(function (tok) { clearTimeout(t); resolve(tok); });
+    });
+  }
+  function withToken(orig) {
+    return function (input, init) {
+      var self = this;
+      var url = typeof input === "string" ? input : (input && (input.url || input.href)) || "";
+      if (!OWN_API.test(url)) return orig.call(self, input, init);
+      return tokenSoon().then(function (tok) {
+        if (!tok) return orig.call(self, input, init);
+        var src = (init && init.headers) || (input && input.headers) || {};
+        var headers;
+        if (typeof window.Headers === "function" && src instanceof window.Headers) {
+          headers = new window.Headers(src);
+          if (!headers.has("X-Firebase-AppCheck")) headers.set("X-Firebase-AppCheck", tok);
+        } else {
+          headers = {};
+          for (var k in src) headers[k] = src[k];
+          if (!headers["X-Firebase-AppCheck"]) headers["X-Firebase-AppCheck"] = tok;
+        }
+        var next = {};
+        for (var i in (init || {})) next[i] = init[i];
+        next.headers = headers;
+        return orig.call(self, input, next);
+      });
+    };
+  }
+  if (typeof window.fetch === "function") window.fetch = withToken(window.fetch);
+  if (typeof window.CapacitorWebFetch === "function") window.CapacitorWebFetch = withToken(window.CapacitorWebFetch);
+
   var initStarted = false, activated = false;
 
   function start() {
