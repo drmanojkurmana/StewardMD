@@ -14,7 +14,7 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceSc
 // Signed in, onboarding done: the page stays quiet so the demos are driven directly.
 await ctx.addInitScript(() => {
   localStorage.setItem("smd_consent", "1"); localStorage.setItem("smd_ob2_pre_done", "keep");
-  localStorage.setItem("smd_sso","0");localStorage.setItem("stewardmd_account",JSON.stringify({type:"google",name:"Tester",email:"qa@example.test"}));
+  localStorage.setItem("smd_sso","0");localStorage.setItem("smd_applock_method","none");localStorage.setItem("stewardmd_account",JSON.stringify({type:"google",name:"Tester",email:"qa@example.test"}));
 });
 const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 200)));
 await p.goto(BASE); await p.waitForTimeout(3500);
