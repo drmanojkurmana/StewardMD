@@ -9,7 +9,7 @@
  * overridable via env.PRO_FREE_UNTIL (ms epoch or ISO string) without a code change.
  */
 import { mergeUserClaims, getUserClaims } from "./_fbadmin.js";
-import { verifiedClaimsFor } from "./_fbauth.js";
+import { verifiedClaimsFor, verifiedEmailOf } from "./_fbauth.js";
 import { cfgFlag, warmBillingCfg } from "./_billingcfg.js";
 import { ownerEmails } from "./_adminauth.js";
 
@@ -68,7 +68,8 @@ export function verifiedProDays(env) {
  *                              outage for an intern or student who did everything right.
  * Reads CLAIMS ONLY - no KV or Firestore lookup - because this runs on every gated request. */
 /* A platform owner (functions/_adminauth.js OWNER_EMAILS) holds Pro as a team entitlement. The
- * email is read from the SIGNED token, so a client cannot claim it. Deliberately NOT the same as
+ * email is read from the SIGNED token AND must be verified (SEC-01): Firebase signs tokens for
+ * self-signed-up addresses nobody confirmed. Deliberately NOT the same as
  * `verified`: verification also unlocks the prescription pad, which stamps a real registration
  * number, and an owner who is not a registered doctor must still not have that. So an owner is
  * `allowed` (Pro) but only `verified` if they actually verified.
@@ -77,7 +78,7 @@ export function verifiedProDays(env) {
  * Subscription row said "needs a verified registration" - accessState() had no notion of an owner,
  * so /billing/status answered `unverified` and the paywall bounced to the verify explainer. */
 export function isOwnerClaims(env, claims) {
-  const e = claims && typeof claims.email === "string" ? claims.email.trim().toLowerCase() : "";
+  const e = verifiedEmailOf(claims);
   return !!e && ownerEmails(env).indexOf(e) > -1;
 }
 
@@ -277,7 +278,8 @@ export async function entitlementFor(env, uid, email) {
   if (!uid) return entitlementState(env, null);
   let claims = {};
   try { claims = await getUserClaims(env, uid); } catch (e) {}
-  if (email && typeof email === "string" && !claims.email) claims.email = email;
+  // `email` is identify().email, which is only ever a VERIFIED address.
+  if (email && typeof email === "string" && !claims.email) { claims.email = email; claims.email_verified = true; }
   // Start the per-user trial clock on first status check (no pro, no trial yet). One write per new
   // account; done here (not on the hot proFromRequest gate) so gates stay read-only.
   try { if (!claims.pro && !claims.trialStart) { const ts = Date.now(); await mergeUserClaims(env, uid, { trialStart: ts }); claims.trialStart = ts; } } catch (e) {}

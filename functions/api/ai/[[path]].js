@@ -1785,6 +1785,8 @@ export async function onRequest(context) {
   }
 
   if (seg === "health") {
+    // Providers, models and auth mode are for the admin console only; the app's warm-up ping needs none of it.
+    if (!(await aiAdminAuthed(request, env, new URL(request.url)))) return json({ enabled: enabled });
     const order = providerOrder(env);
     const vAvail = PROVIDERS.vertex.available(env), dAvail = PROVIDERS.developer.available(env);
     const fb = order[1] || null;
