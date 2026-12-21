@@ -14,7 +14,7 @@ const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 });
 await ctx.addInitScript(() => {
   localStorage.setItem("smd_consent", "1"); localStorage.setItem("smd_ob2_pre_done", "keep");
-  localStorage.setItem("stewardmd_account", JSON.stringify({ type: "tester", name: "Tester" }));
+  localStorage.setItem("smd_sso","0");localStorage.setItem("stewardmd_account",JSON.stringify({type:"google",name:"Tester",email:"qa@example.test"}));
 });
 const p = await ctx.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 200)));
 await p.goto(BASE); await p.waitForTimeout(3500);

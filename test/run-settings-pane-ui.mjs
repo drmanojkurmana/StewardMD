@@ -219,7 +219,7 @@ try {
   sid = (await call('Target.attachToTarget', { targetId: created.result.targetId, flatten: true })).result.sessionId;
   await call('Page.enable');
   await call('Runtime.enable');
-  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",JSON.stringify({type:"tester",name:"Dr Test Tablet"}));["smd_settings_v2","smd_settings_split","smd_settings_pane","smd_settings_classic","smd_settings_look","smd_settings_tint"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}` });
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("smd_sso","0");localStorage.setItem("stewardmd_account",JSON.stringify({type:"google",name:"Dr Test Tablet",email:"qa@example.test"}));["smd_settings_v2","smd_settings_split","smd_settings_pane","smd_settings_classic","smd_settings_look","smd_settings_tint"].forEach(function(k){localStorage.removeItem(k)})}catch(e){}` });
 
   /* ---------- iPad ---------- */
   for (const size of TABLETS) {

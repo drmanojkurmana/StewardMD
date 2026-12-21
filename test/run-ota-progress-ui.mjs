@@ -164,7 +164,7 @@ try {
    * asks; nothing restarts until Restart now. */
   // A fresh start of the page: the card checks above left an apply in flight (the fake set() does not reload).
   // This time start as a returning signed-in tester, so the pictures show the question over the real Home screen.
-  await call("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",JSON.stringify({type:"tester",name:"Dr Test"}))}catch(e){}` });
+  await call("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("smd_sso","0");localStorage.setItem("stewardmd_account",JSON.stringify({type:"google",email:"qa@example.test",name:"Dr Test"}))}catch(e){}` });
   await call("Page.navigate", { url: BASE + "?tour=0" });
   for (let i = 0; i < 90; i++) { await sleep(300); if (await ev(`return typeof window.SMD_OTA`) === "object") break; }
   for (let i = 0; i < 50; i++) { if (await ev(`return !!document.querySelector("#homeV2 .hrf-head")`)) break; await sleep(300); }

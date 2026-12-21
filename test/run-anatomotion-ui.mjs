@@ -206,7 +206,7 @@ try {
   sid = (await call('Target.attachToTarget', { targetId: created.result.targetId, flatten: true })).result.sessionId;
   await call('Page.enable');
   await call('Runtime.enable');
-  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",JSON.stringify({type:"tester",name:"Dr Test"}));localStorage.removeItem("smd_anatomotion");localStorage.removeItem("smd_anatomotion_last")}catch(e){}` });
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("smd_sso","0");localStorage.setItem("stewardmd_account",JSON.stringify({type:"google",name:"Dr Test",email:"qa@example.test"}));localStorage.removeItem("smd_anatomotion");localStorage.removeItem("smd_anatomotion_last")}catch(e){}` });
 
   for (const size of SIZES) {
     await boot(size);

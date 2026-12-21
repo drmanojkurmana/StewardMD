@@ -143,14 +143,14 @@ test("signed out for real: modules get a 401 the screens can read, and the one g
   assert.equal(S.signedIn(), true);
 });
 
-test("the tester login opens the app but is never treated as a lost session", async () => {
+test("a session left by the removed tester login does not open the app", async () => {
   const win = makeWin({ storage: { stewardmd_account: JSON.stringify({ type: "tester", name: "Tester" }) } });
   const A = fakeAuth();
   win.SMD_AUTH = A;
   load(win, ["smd-sso.js"]);
   A.fire(null);
   await wait(1700);
-  assert.equal(win.SMD_SSO.signedIn(), true);
+  assert.equal(win.SMD_SSO.signedIn(), false);
   assert.equal(win.SMD_SSO.sessionLost(), false);
 });
 
@@ -242,4 +242,10 @@ test("no new screen reads the Firebase session directly (it uses the one sign-in
     if (/\.currentUser\b|getIdToken\s*\(|SMD_IDTOKEN\s*\(/.test(s) && !DIRECT_BASELINE.has(f)) offenders.push(f);
   }
   assert.deepEqual(offenders, [], "use window.SMD_SSO.token() / signedIn() instead: " + offenders.join(", "));
+});
+
+test("the tester / reviewer login is gone from the app", () => {
+  const html = read("index.html"), app = read("app.js");
+  assert.doesNotMatch(html, /tester(Block|Toggle|Form|Id|Pw|Submit)\b|account-tester|tester-input/);
+  assert.doesNotMatch(app, /testerToggle|testerPw|type:"tester"|"tester"===/);
 });

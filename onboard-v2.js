@@ -1146,7 +1146,7 @@
   }
   function accountSignedIn() {
     if (user()) return true;
-    try { var a = JSON.parse(G.localStorage.getItem("stewardmd_account") || "null"); return !!a && a.type !== "guest" && (a.type === "google" || a.type === "email" || a.type === "apple" || a.type === "tester" || !!a.email); } catch (e) { return false; }
+    try { var a = JSON.parse(G.localStorage.getItem("stewardmd_account") || "null"); return !!a && a.type !== "guest" && (a.type === "google" || a.type === "email" || a.type === "apple" || (a.type !== "tester" && !!a.email)); } catch (e) { return false; }
   }
   function isShown(id) {
     var el = D.getElementById(id);
