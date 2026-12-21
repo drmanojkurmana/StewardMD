@@ -208,7 +208,7 @@ body.dark .smd-kb-logo { filter: brightness(1.9) saturate(.85); }
 /* search: a big, friendly field with a drawn magnifier */
 .kblib-discover .kblib-search-label, .kblib-tool-intro label, .kblib-tool-intro .kblib-search-label { display: block; margin: 0 0 8px; font: 600 15px var(--sans); color: var(--ink); }
 .kblib-searchbox { position: relative; }
-.kblib-searchbox svg { position: absolute; left: 15px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); fill: none; stroke: var(--slate-soft, #646b77); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
+.kblib-searchbox svg { position: absolute; z-index: 2; left: 15px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); fill: none; stroke: var(--slate-soft, #646b77); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
 .kblib-searchbox :is(.kblib-search, .kblib-tool-search) { width: 100%; min-height: 54px; padding: 12px 14px 12px 46px; border-radius: 14px; font-size: 17px; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; }
 .kblib-searchbox :is(.kblib-search, .kblib-tool-search)::placeholder { color: var(--slate-soft, #646b77); opacity: 1; }
 #sbrefOverlay .kblib-searchbox :is(.kblib-search, .kblib-tool-search):focus { outline: none; border-color: color-mix(in srgb, var(--ink, #1d1d1f) 32%, var(--kl-line, #e3e5eb)) !important; box-shadow: none !important; }

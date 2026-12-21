@@ -67,7 +67,7 @@
 <!-- Native-app behaviour app-wide (no tap flash, no double-tap zoom, no selectable buttons, no page rubber-band). Owner 2026-10-16. localStorage smd_native_feel=0 turns it off. -->
 <link rel="stylesheet" href="/native-feel.css?v=nf1-calmfocus1-nosel1-and1"><link rel="stylesheet" href="/ui-refine.css?v=uir1"><link rel="stylesheet" href="/tablet-fit.css?v=tf6-ipad2"><link rel="stylesheet" href="/ipad-native.css?v=ipn1"><link rel="stylesheet" href="/ipad-clinical.css?v=ipm2-dcnative2"><link rel="stylesheet" href="/ipad-knowledge.css?v=ipm5-top1"><link rel="stylesheet" href="/ipad-hospital.css?v=ipm2"><link rel="stylesheet" href="/ipad-learning.css?v=ipm2"><link rel="stylesheet" href="/ipad-specialty.css?v=ipm2"><link rel="stylesheet" href="/ipad-care.css?v=ipm3"><link rel="stylesheet" href="/ipad-account.css?v=ipm2"><script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script><script>try{if(localStorage.getItem("smd_native_feel")==="0")document.documentElement.classList.add("no-native-feel")}catch(e){}</script><script>try{if(localStorage.getItem("smd_ui_refine")==="0")document.documentElement.classList.add("no-ui-refine")}catch(e){}</script>
 <link rel="stylesheet" href="/motion.css?v=gold1-pf2">
-<link rel="stylesheet" href="/smd-tab-glide.css?v=tg6">
+<link rel="stylesheet" href="/smd-tab-glide.css?v=tg9">
 <link rel="stylesheet" href="/liquid-header.css?v=lqh9">
 <script src="/smd-num.js?v=num2" defer></script>
 <!-- B2 privacy mode (window.SMD_PRIVACY_MODE; not privacy-config.js's SMD_PRIVACY): one tap in the home header masks patient names, IDs, phones and photos ON
@@ -118,7 +118,7 @@ try{var _sq=location.search||"";var _sv=!/[?&]splashv2=0\b/.test(_sq)&&(/[?&]spl
 <link rel="stylesheet" href="/cme.css?v=cme2">
 <link rel="stylesheet" href="/govschemes.css?v=gs2-browse-r2a">
 <link rel="stylesheet" href="/icd.css?v=icd1-ipad3-off1">
-<link rel="stylesheet" href="/ref-ui.css?v=r2a-off1-nosel1">
+<link rel="stylesheet" href="/ref-ui.css?v=r2a-off1-nosel1-srchfix1">
 <!-- App-wide Liquid Glass appearance (Display & Accessibility → App appearance). Sets
      html[data-appearance] before paint so glass surfaces don't flash. ICU/GHIS never touched. -->
 <link rel="stylesheet" href="/appearance.css?v=appx6-flatsquare-kbglass1-rd1-km1-notile1-brands2-read1-uia2-solidsheet1-glassb1">
@@ -2449,7 +2449,7 @@ window.openExternal = function (u) {
 <script>window.SMD_REMOTE_MEDIA_ON=0;/* build-www SMD_REMOTE_MEDIA=1 flips this to 1 once lesson files, lesson diagrams and CliniX photos are on R2 and left out of the app */</script>
 <script src="/remote-media.js?v=rm6-img3-hs1-sso1-animplay1" defer></script>
 <link rel="stylesheet" href="/reasoning-workspace.css?v=kbbrand2-fr1-dxask2-simple1-taste1-priorsw-r20-hdr1-dxclear1-hyb1">
-<link rel="stylesheet" href="/knowledge-library.css?v=klall6-kbbrand2-rd1-km1-ls1-synmgmt1-kbnav1-kbrd1-kbs1-rl1-oncolinks1-fig1-il1-hy1-ipad1-ipad2-kbrcard1-kbrrow1-kbredge1-kbfold1-kbrcard2-kbl1-ns1-hyb1-kbback1-nofab1-kbpage1-ip2-home3-ipf2-kbimg1-nosave1-kbtidy1-rdf9">
+<link rel="stylesheet" href="/knowledge-library.css?v=klall6-srchfix1-kbbrand2-rd1-km1-ls1-synmgmt1-kbnav1-kbrd1-kbs1-rl1-oncolinks1-fig1-il1-hy1-ipad1-ipad2-kbrcard1-kbrrow1-kbredge1-kbfold1-kbrcard2-kbl1-ns1-hyb1-kbback1-nofab1-kbpage1-ip2-home3-ipf2-kbimg1-nosave1-kbtidy1-rdf9">
 <link rel="stylesheet" href="/kb-head.css?v=kbh2">
 <link rel="stylesheet" href="/image-library.css?v=imglib5-animplay1-topics1-inl1-srch1-kbimg1-nosave1-attr2-rdf9-vwr3-unslop4-phaco1">
 <!-- One "Image attribution and license (i)" line under every picture; the credit shows only on tap (owner 2026-12-16). -->
@@ -2463,7 +2463,7 @@ window.openExternal = function (u) {
 <script src="/kb-search.js?v=kbs1-refrank1-fu2-usearchkb1" defer></script>
 <script src="/cancer-protocols-map.js?v=oncolinks1-fig1" defer></script>
 <script src="/smd-hy.js?v=hy2" defer></script>
-<script src="/reasoning.js?v=hardlocal4-clinix1-figs1-tex1-kbchip1-kbexists1-kbopen1-kbopen2-us1-safetyux1-kbtitle1-kbbrand2-phiindia1-ci1-audA-fr1-abg6-sttfb2-gatev2a-nlpv2a-rankv3a-kbv2a-calib1-prior1-dxask2-why1-simple1-taste1-on1-gate1-over1-nlp2r-abgr4-rank2-rankon-allon-r79-bl1-rd1-km1-kbls1-kbkeys1-mgmt1-dedup1-dedup2-onemgmt1-convo1002-cost1002-synmgmt1-kbnav1-emptyreply1-noloc1-kbrd1-mkai1-mkw1-quota1-cutshort1-kbs1-rl1-oncolinks1-kbfig1-fig1-il1-wiz1-hy1-figart1-ipad2-kbrcard1-kbrrow1-ipad3-kbfold1-wm1-dxclear1-hl1-kbh1-kbl1-kbh2-ns1-hyb1-kbback1-mkroll1-imgs1-phi4-scim6-kbpage1-ip2-fit2-home3-webpolish1-neopulse1-npfix1-npfix2-pv2-imginl2-fu2-fu4-kbw1-freecheck1-aitiers1-clinfix1-mkproof4-lb2-kbimg1-hap1-rdf2-kbtidy1-rdf9-dsh1-img1-maik1-strm1-rustpdf1" defer></script>
+<script src="/reasoning.js?v=hardlocal4-clinix1-figs1-tex1-kbchip1-kbexists1-kbopen1-kbopen2-us1-safetyux1-kbtitle1-kbbrand2-phiindia1-ci1-audA-fr1-abg6-sttfb2-gatev2a-nlpv2a-rankv3a-kbv2a-calib1-prior1-dxask2-why1-simple1-taste1-on1-gate1-over1-nlp2r-abgr4-rank2-rankon-allon-r79-bl1-rd1-km1-kbls1-kbkeys1-mgmt1-dedup1-dedup2-onemgmt1-convo1002-cost1002-synmgmt1-kbnav1-emptyreply1-noloc1-kbrd1-mkai1-mkw1-quota1-cutshort1-kbs1-rl1-oncolinks1-kbfig1-fig1-il1-wiz1-hy1-figart1-ipad2-kbrcard1-kbrrow1-ipad3-kbfold1-wm1-dxclear1-hl1-kbh1-kbl1-kbh2-ns1-hyb1-kbback1-mkroll1-imgs1-phi4-scim6-kbpage1-ip2-fit2-home3-webpolish1-neopulse1-npfix1-npfix2-pv2-imginl2-fu2-fu4-kbw1-freecheck1-aitiers1-clinfix1-mkproof4-lb2-kbimg1-hap1-rdf2-kbtidy1-rdf9-dsh1-img1-maik1-strm1-rustpdf1-srchfix1" defer></script>
 <!-- Knowledge Library Protocols tab: clinical protocols across specialties (kb/clinical-protocols/).
      Flag smd_kb_protocols (default ON, ?kbproto=0 hides it). The kb-protocols.js ?v= token is kept in
      step with the content hash by scripts/build-clinical-protocols.mjs. -->
@@ -2691,7 +2691,7 @@ window.openExternal = function (u) {
 <script src="/view-transitions.js?v=pm3" defer></script>
 <script src="/smd-motion.js?v=sm3" defer></script>
 <script src="/btn-motion.js?v=bm1" defer></script>
-<script src="/smd-tab-glide.js?v=tg8" defer></script>
+<script src="/smd-tab-glide.js?v=tg9" defer></script>
 <script src="/menu-origin.js?v=mo1" defer></script>
 <script src="/scroll-fade.js?v=sf1" defer></script>
 <script src="/page-motion.js?v=pgm7" defer></script>
@@ -3287,7 +3287,7 @@ window.openExternal = function (u) {
 <script src="/image-zoom.js?v=iz2-nosave1" defer></script>
 <script src="/prep-viewer.js?v=pv-wm2-nosave1-rdfleg1" defer></script>
 <!-- Tokós: only the loader at boot; the engine and Tokós files load on first open (tokos-loader.js) -->
-<script src="/tokos-loader.js?v=tok32-lnliv1" defer></script>
+<script src="/tokos-loader.js?v=tok33-srchfix1" defer></script>
 <!-- AnatoMotion: only the loader at boot; three.js, the module and its 3D data load on first open (anatomotion-loader.js) -->
 <script src="/anatomotion-loader.js?v=am13" defer></script>
 <!-- Endoscopy Lab: only the loader at boot; the model, renderer and screens load on first open (endolab-loader.js) -->

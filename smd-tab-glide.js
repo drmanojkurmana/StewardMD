@@ -262,6 +262,13 @@
     var ph = (input.getAttribute("placeholder") || "") + " " + (input.getAttribute("aria-label") || "");
     if (input.type !== "search" && !isSearchLabel(ph)) return;
     if (input.closest && input.closest("#sbDrawer,.sb-drawer,[data-no-glide]")) return;
+    /* Fields that own a clear button (universal #usClear, Scheme .r2-clear,
+       Image Library .igl-clearq) must not get a second glide X on top of it.
+       Their own X already shows only with text (home igl X is clear-or-close). */
+    var host0 = input.parentElement;
+    if (host0 && host0.querySelector && host0.querySelector('button[class*="clear" i],button[aria-label^="Clear" i]')) {
+      input._smdSearch = true; input.classList.add("smd-search-field"); return;
+    }
     input._smdSearch = true;
     input.classList.add("smd-search-field");
     var wrap = document.createElement("span");
@@ -374,7 +381,7 @@
       document.querySelectorAll(".smd-glide").forEach(function (b) { place(b, false); });
     });
   }
-  G.SMD_TAB_GLIDE = { scan: scan, scanSearch: scanSearch, isSearchLabel: isSearchLabel, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg7" };
+  G.SMD_TAB_GLIDE = { scan: scan, scanSearch: scanSearch, isSearchLabel: isSearchLabel, place: place, qualifies: qualifies, isActive: isActive, allow: GLIDE_ALLOW, version: "tg9" };
   if (typeof module !== "undefined" && module.exports) module.exports = G.SMD_TAB_GLIDE;
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

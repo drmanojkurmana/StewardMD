@@ -68,7 +68,9 @@ body.dark .smd-glide-flying .smd-glide-pill,body.v3-dark .smd-glide-flying .smd-
 body .smd-search-wrap .smd-search-clear:active{background:transparent;opacity:.55;transform:translateY(calc(-50% + 1px)) scale(.92)}
 body.dark .smd-search-clear,body.v3-dark .smd-search-clear{color:#aeaeb8}
 .smd-search-clear{z-index:2}
-.smd-search-wrap.smd-search-open .smd-search-clear,.smd-search-wrap:focus-within .smd-search-clear,.smd-search-wrap.smd-search-has .smd-search-clear{opacity:1;pointer-events:auto;transform:translateY(calc(-50% + 1px)) scale(1)}
+/* X only with text (owner 2026-12-21, Drugs precedent): empty focused field shows no X;
+   collapse stays on Esc / blur / module Cancel. */
+.smd-search-wrap.smd-search-has .smd-search-clear{opacity:1;pointer-events:auto;transform:translateY(calc(-50% + 1px)) scale(1)}
 .smd-search-btn{transition:transform .18s cubic-bezier(.32,1.22,.36,1)}
 .smd-search-btn:active{transform:scale(.88)}
 @media (prefers-reduced-motion:reduce){
