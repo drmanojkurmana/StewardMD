@@ -224,6 +224,9 @@ RESEARCH_CONTACT_EMAIL = "support@stewardmd.in"
 compatibility_date = "2026-06-28"
 
 [env.production.vars]
+# TEMPORARY (2026-12-21): phones do not send the App Check token yet, so the gate rejected the app. Sign-in, anonymous
+# rejection and rate limits stay. Remove once the client fix (PR 3194) has reached phones by OTA.
+APPCHECK_EMERGENCY_OFF = "1"
 # PrepNucleus MaiK modules (functions/_prep-qgen.js) set NO vars here on purpose: production is at Cloudflare's limit
 # of 128 text bindings (vars + secrets; 133 failed the 640190c deploy). The secret ANTHROPIC_API_KEY switches it on;
 # code defaults: 3 modules a day, 30 questions a module, $5 a day for all students, Author = drmanojkurmana@gmail.com.
