@@ -631,6 +631,11 @@
       </div>
 
       <div class="pane" id="pane-audit" data-need-auth>
+        <div class="card"><b>Screenshot &amp; Recording Guard</b><button class="ghost" id="capReload" style="float:right">Refresh</button>
+          <p class="hint">Daily screenshot and screen-recording counts per signed-in user (metadata only; no screen images stored). Screen recording is banned; users with <b>more than 20 screenshots in a day</b> are flagged automatically.</p>
+          <label for="capDay">Date (UTC)</label><input id="capDay" type="date" style="max-width:200px">
+          <div class="msg" id="capMsg"></div><div id="capList"></div>
+        </div>
         <div class="card"><b>Recent admin activity</b><button class="ghost" id="auditReload" style="float:right">Refresh</button>
           <p class="hint">The latest 60 recorded AI and fleet-control changes. Release history is available under App updates. This is a recent activity log, not a complete compliance archive.</p>
           <label for="auditFilter">Filter activity</label><input id="auditFilter" type="search" placeholder="Search action, actor, or detail">
@@ -1641,7 +1646,26 @@
   // ---- Remote config ----
   var auditRows=[],auditSeq=0;
   function auditRender(){var q=$("auditFilter").value.toLowerCase().trim();var rows=auditRows.filter(function(a){return [a.action,a.detail,a.by].join(" ").toLowerCase().indexOf(q)>=0;});$("auditList").innerHTML=rows.length?rows.map(function(a){return '<div class="item"><div class="title">'+esc(a.action)+'</div><div class="body">'+esc(a.detail)+'</div><div class="meta">'+esc(a.by||"Admin")+' · '+esc(a.ts?new Date(a.ts).toLocaleString():"Time unavailable")+'</div></div>';}).join(""):'<p class="hint">'+(q?"No activity matches this filter.":"No recorded activity available.")+'</p>';}
-  function auditLoad(){var seq=++auditSeq;auditRows=[];$("auditList").textContent="";say("auditMsg","","Loading activity…");api("/api/ai/admin/audit").then(function(x){if(seq!==auditSeq||!(auth&&auth.currentUser))return;if(x.s!==200){say("auditMsg","err",forbid(x));return;}auditRows=Array.isArray(x.d.audit)?x.d.audit:[];auditRender();say("auditMsg","","Showing "+auditRows.length+" recorded changes.");}).catch(function(){if(seq===auditSeq)say("auditMsg","err","Activity could not be loaded. Try Refresh.");});}
+  function capLoad(){
+    var el=$("capList"); if(!el)return;
+    var day=$("capDay").value || new Date().toISOString().slice(0,10);
+    if(!$("capDay").value)$("capDay").value=day;
+    el.textContent=""; say("capMsg","","Loading screenshot counts…");
+    api("/api/capture-event?day="+encodeURIComponent(day)).then(function(x){
+      if(!(auth&&auth.currentUser))return;
+      if(x.s!==200){ say("capMsg","err",forbid(x)); return; }
+      var users=Array.isArray(x.d.users)?x.d.users:[];
+      var flagged=Number(x.d.flaggedCount||0);
+      say("capMsg",flagged?"err":"",""+users.length+" user(s) on "+day+" · "+flagged+" flagged (>20 screenshots or recording).");
+      el.innerHTML=users.length?users.map(function(u){
+        var badge=u.flagged?'<span class="hi" style="margin-left:8px">FLAGGED</span>':'';
+        return '<div class="item"><div class="title">'+esc(u.email||u.name||u.uid)+badge+'</div><div class="body">Screenshots: <b>'+esc(u.screenshots)+'</b> / '+esc(x.d.limit||20)+' · Recording attempts: <b>'+esc(u.recordings)+'</b></div><div class="meta">'+esc(u.uid)+' · Last: '+esc(u.lastAt?new Date(u.lastAt).toLocaleString():"—")+'</div></div>';
+      }).join(""):'<p class="hint">No screenshot or recording events recorded for '+esc(day)+'.</p>';
+    }).catch(function(){ say("capMsg","err","Could not load screenshot counts."); });
+  }
+  if($("capReload"))$("capReload").onclick=capLoad;
+  if($("capDay"))$("capDay").onchange=capLoad;
+  function auditLoad(){capLoad();var seq=++auditSeq;auditRows=[];$("auditList").textContent="";say("auditMsg","","Loading activity…");api("/api/ai/admin/audit").then(function(x){if(seq!==auditSeq||!(auth&&auth.currentUser))return;if(x.s!==200){say("auditMsg","err",forbid(x));return;}auditRows=Array.isArray(x.d.audit)?x.d.audit:[];auditRender();say("auditMsg","","Showing "+auditRows.length+" recorded changes.");}).catch(function(){if(seq===auditSeq)say("auditMsg","err","Activity could not be loaded. Try Refresh.");});}
   $("auditReload").onclick=auditLoad;$("auditFilter").oninput=auditRender;
   function cfgSyncFields(){try{var c=JSON.parse($("cfgJson").value);$("cfgMaintenance").checked=!!(c.maintenance&&c.maintenance.on);$("cfgMaintenanceMessage").value=c.maintenance&&c.maintenance.message||"";$("cfgMinimumBuild").value=c.minBuild==null?"":c.minBuild;$("cfgUpgradeUrl").value=c.upgradeUrl||"";}catch(e){}}
   function cfgFieldsToJson(){try{var c=JSON.parse($("cfgJson").value);if(!c||Array.isArray(c)||typeof c!=="object")throw new Error("object required");c.maintenance={on:$("cfgMaintenance").checked,message:$("cfgMaintenanceMessage").value};c.minBuild=$("cfgMinimumBuild").value===""?0:Number($("cfgMinimumBuild").value);c.upgradeUrl=$("cfgUpgradeUrl").value;$("cfgJson").value=JSON.stringify(c,null,2);say("cfgMsg","","Unsaved changes. Review and save to apply.");}catch(e){say("cfgMsg","err","Fix the advanced JSON before changing these controls.");cfgSyncFields();}}
