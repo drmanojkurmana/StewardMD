@@ -782,3 +782,37 @@ test("an unnamed presentation reaches the page with its safety line: brain absce
   assert.equal(id("45-year-old with potassium 6.8 and burns 3 days ago needs RSI, give suxamethonium 1.5 mg/kg as routine?"), "rapid-sequence-intubation");
   assert.equal(id("potassium 6.8, ecg peaked t, what first?"), "hyperkalaemia");
 });
+test("high potassium from a named cause goes to that cause's page; plain high potassium stays", () => {
+  assert.equal(chat("19m kaner seeds 3 vomit K 6.1 bradycardia wat first")[0], "yellow-oleander-poisoning");
+  assert.equal(chat("digoxin toxicity k 6.5 what to do")[0], "digoxin-toxicity");
+  assert.equal(chat("burkitt k 6.2 urate 14, rasburicase dose?")[0], "tumour-lysis-syndrome");
+  assert.equal(chat("CKD on dialysis K 6.8 missed session")[0], "hyperkalaemia");
+  assert.equal(chat("on digoxin, nausea, k 5.1. plan")[0] === "hyperkalaemia", false);
+});
+test("an umbrella page yields to the specific illness named; a background illness does not take over", () => {
+  assert.equal(chat("puerperal sepsis me antiboitics kab tak IV dun?")[0], "puerperal-sepsis");
+  assert.equal(chat("38m fever dysuria perineal pain, prostatitis antibiotics?")[0], "prostatitis");
+  assert.equal(chat("70-year-old man on glibenclamide with CKD, glucose 45 mg/dL")[0], "hypoglycaemia");
+});
+test("MH crisis with high potassium gets the MH page; back pain with leg weakness in cancer gets cord compression", () => {
+  assert.equal(chat("mh crisis k+ 6.3, insulin glucose dose?")[0], "malignant-hyperthermia");
+  assert.equal(chat("cancer pt back pain + leg weaknes, dexamethasone dose??")[0], "malignant-spinal-cord-compression");
+  assert.equal(chat("back pain with leg weakness and saddle numbness after lifting")[0], "cauda-equina-syndrome");
+});
+test("a typed 'heprin' still reaches HIT; a COPD patient with a pneumothorax is not a COPD flare", () => {
+  assert.equal(chat("68m post hip surgery day7 heprin, platelet fall 60% new leg swelling, hit likely?")[0], "heparin-induced-thrombocytopenia");
+  assert.notEqual(chat("58-year-old man with COPD, sudden breathlessness, SpO2 89% and large secondary pneumothorax on x-ray")[0], "copd-exacerbation");
+});
+test("a febrile seizure still going stays on status epilepticus; one that stopped gets the febrile seizure page", () => {
+  assert.match(chat("18 mo febrile seizure 7 mins still seizing, midazolam dose?")[0], /^status-epilepticus/);
+});
+test("SBP with a number is a blood pressure, not spontaneous bacterial peritonitis", () => {
+  assert.notEqual(chat("55m fall from height, SBP 82, thigh bleeding controlled, tourniquet on, next step?")[0], "ascites-and-sbp");
+  assert.equal(chat("cirrhosis ascites fever, ascitic PMN 400, SBP antibiotic?")[0], "ascites-and-sbp");
+});
+test("RSI with rocuronium, an air enema, fresh blood PR and continuous vertigo each get their page", () => {
+  assert.equal(chat("70kg full stomach rsi roc dose kitna du?")[0], "rapid-sequence-intubation");
+  assert.equal(chat("10-month-old with rigid abdomen, free air on X-ray and shock, pehle air enema try karu kya?")[0], "intussusception");
+  assert.equal(chat("68-year-old man with fresh blood per rectum, heart rate 118, systolic BP 98 mmHg, first investigation?")[0], "lower-gi-bleeding");
+  assert.equal(chat("58-year-old man with 3 days of continuous severe spinning vertigo, vomiting and unsteadiness, what treatment")[0], "acute-vertigo-and-vestibular-neuritis");
+});

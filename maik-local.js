@@ -1854,6 +1854,13 @@
    * of 6.0 or more (or peaked T waves with a potassium), or a raised BNP with a congestion sign. */
   function labProtocolId(q) {
     var k = /\b(?:k|k\+|potassium)\s*(?:of|is|was|=|:)?\s*(\d{1,2}(?:\.\d+)?)\b/i.exec(q);
+    // High potassium from a named cause goes to that cause's page: glycoside poisoning needs the antidote, TLS needs rasburicase (2026-12-21).
+    if (k && +k[1] >= 6 && +k[1] < 10) {
+      if (/\b(?:kaner|oleander|thevetia|cascabela)\b/i.test(q)) return "yellow-oleander-poisoning";
+      if (/\b(?:digoxin|digitalis|lanoxin)\b/i.test(q)) return "digoxin-toxicity";
+      if (/\bmalignant hyperthermia\b|\bmh (?:crisis|episode)\b|\bdantrolene\b/i.test(q)) return "malignant-hyperthermia";
+      if (/\btumou?r lysis\b|\btls\b|\brasburicase\b|\bburkitt\w*/i.test(q) && !isChildQ(q)) return "tumour-lysis-syndrome";
+    }
     if (k && (+k[1] >= 6 || /\bpeaked t\b/i.test(q)) && +k[1] < 10 && !/\b(?:suxameth\w*|sux|scoline|succinylcholine)\b/i.test(q)) return "hyperkalaemia";   // a suxamethonium question needs the RSI page's "use rocuronium" (b046-46)
     var ca = /\b(?:corrected |serum |total )*(?:calcium|ca)\s*(?:of|is|was|=|:)?\s*(1[2-9](?:\.\d+)?)\b(?!\s*(?:m[gl]|%|\/))/i.exec(q);
     if (ca && !/\bca ?-?\d/i.test(ca[0]) && !isChildQ(q)) return "hypercalcaemia";   // "myeloma, calcium 13.8" needs the calcium treated first
@@ -1882,7 +1889,11 @@
     // suxamethonium after burns got hyperkalaemia (no "use rocuronium").
     ["brain-abscess", /^(?=[\s\S]*\bring(?:[- ]enhanc\w*)? (?:lesions?|enhanc\w*))(?=[\s\S]*\b(?:fever\w*|febrile|pyrexi\w*))/i, /\b(?:hiv|cd4|plwh|calcif\w*|scolex|cysticerc\w*|nc[cm])\b/i],
     ["cervical-cancer-screening", /\b(?:visible|fungating|friable|ulcerat\w*|obvious)\b[^.?]{0,20}\bcervi(?:x|cal) (?:growth|mass|lesion|tumou?r)\b|\b(?:growth|mass) (?:on|over) (?:the )?cervix\b|\bcervi(?:x|cal) growth\b/i],
-    ["rapid-sequence-intubation", /^(?=[\s\S]*\b(?:rsi|rapid sequence|intubat\w*|induction)\b)(?=[\s\S]*\b(?:suxameth\w*|sux|scoline|succinylcholine)\b)/i],
+    // Named-finding clues the meaning search got wrong in the chat1 answer test (2026-12-21).
+    ["intussusception", /\b(?:air|barium|contrast|pneumatic|hydrostatic) enema\b|\bintussuscep\w*/i],
+    ["lower-gi-bleeding", /\b(?:fresh|bright red|frank) blood (?:per rectum|pr|from (?:the )?(?:rectum|back passage))\b|\bblood per rectum\b|\bhaematochezia\b|\bhematochezia\b/i, /\b(?:haemorrhoid\w*|hemorrhoid\w*|piles|fissure|child|baby|infant)\b/i],
+    ["acute-vertigo-and-vestibular-neuritis", /^(?=[\s\S]*\b(?:vertigo|spinning)\b)(?=[\s\S]*\b(?:continuous|constant|days?|hours?|vomit\w*|unsteady|unsteadiness)\b)/i, /\b(?:positional|turning (?:in|over)|rolling over|dix|epley|bppv|hearing loss|tinnitus|ear fullness|weakness|diplopia|slurred|stroke)\b/i],
+    ["rapid-sequence-intubation", /^(?=[\s\S]*\b(?:rsi|rapid sequence|intubat\w*|induction)\b)(?=[\s\S]*\b(?:suxameth\w*|sux|scoline|succinylcholine|roc|rocuronium|full stomach|ketamine|etomidate)\b)/i],
     // "Known hypothyroidism, temperature 34C, bradycardia and altered sensorium" got the slow heart page (b036-08, 2026-12-20).
     ["myxoedema-coma", /^(?=[\s\S]*\b(?:hypothyroid\w*|myx\w*edema|on (?:levo)?thyrox\w*|eltroxin|thyronorm)\b)(?=[\s\S]*(?:\bhypotherm\w*|\b(?:temp\w*|t)\W{0,4}(?:2\d|3[0-4])(?:\.\d)?\b|\b(?:2\d|3[0-4])(?:\.\d)? ?(?:°|deg\w*)? ?c\b))(?=[\s\S]*\b(?:drows\w*|confus\w*|altered|obtund\w*|coma\w*|stupor\w*|unresponsive|sleepy|letharg\w*|gcs)\b)/i],
     ["hanging-and-strangulation", /^\s*hanging\s*$|\b(?:attempted|suicidal|after|partial|case of) hanging\b|\bhanging (?:attempt|case|patient|injury)\b/i],
@@ -1897,7 +1908,7 @@
     ["tetanus", /\b(?:lock ?jaw|trismus|risus)\b|^(?=[\s\S]*\bjaws?\b[^.?]{0,12}\b(?:tight|stiff|lock\w*|clench\w*)|[\s\S]*\b(?:tight|stiff|locked) jaws?\b)(?=[\s\S]*\b(?:spasms?|stiff\w*|rigid\w*|arching)\b)/i, /\b(?:tooth|dental|molar|quinsy|tonsil\w*|haloperidol|metoclopramide)\b/i],
     ["syncope-evaluation", /^(?=[\s\S]*\b(?:lying|supine)\b[^.?]{0,12}\d{2,3} ?\/ ?\d)(?=[\s\S]*\b(?:standing|upright)\b[^.?]{0,12}\d{2,3} ?\/ ?\d)/i],
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
-    ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:heparin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
+    ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:hepa?rin|heprin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
     ["subarachnoid-haemorrhage", /\bthunder\s?clap\b|\bworst (?:ever )?headache\b|\bheadache\b[^.?]{0,40}\bworst (?:ever|(?:of|in) (?:his |her |my |the )?life)\b/i, /\b(?:no|not|without|never) (?:a |the )?(?:thunder|worst)/i],
     ["giant-cell-arteritis", /^(?=[\s\S]*\b(?:headache|esr|vision|visual)\b)(?=[\s\S]*(?:\bscalp (?:is )?tender|\bjaw (?:pain|claudication|ache)[^.?]{0,15}(?:chew|eat|claud)|\bjaw claudication))/i, /\b(?:no|without) (?:scalp|jaw)/i],
@@ -1925,12 +1936,14 @@
     ["pre-eclampsia-eclampsia-india", /^(?=[\s\S]*\b(?:2\d|3\d|4[0-2]) ?(?:wks?|weeks)\b)(?=[\s\S]*\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b)(?=[\s\S]*\b(?:protein\w*|albumin)\b)|\b(?:gestation|pregnan\w*|g\d+p\d+)\b[\s\S]*\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b|\b1[4-9]\d\s*\/\s*(?:9\d|1[0-4]\d)\b[\s\S]*\b(?:gestation|pregnan\w*)\b/i],
     ["pulmonary-tuberculosis", /\bmtb\s+(?:is\s+|was\s+)?(?:detected|positive)/i],
     ["sepsis-septic-shock", /\b(?:uro)?sepsis\b|\bseptic\b/i, /\bneonat\w*|\bnewborn/i],
-    ["copd-exacerbation", /\b(?:copd|aecopd)\b[\s\S]*\b(?:exacerbat\w*|sob|breathless\w*|dyspn\w*|sputum|drows\w*|spo2|pa?co2|abg|wheez\w*)/i, /\bstable copd\b|\bcopd[^.?]{0,14}\bstable\b(?![\s\S]*\b(?:spo2|drows\w*|exacerbat\w*|worse))/i],
+    ["copd-exacerbation", /\b(?:copd|aecopd)\b[\s\S]*\b(?:exacerbat\w*|sob|breathless\w*|dyspn\w*|sputum|drows\w*|spo2|pa?co2|abg|wheez\w*)/i, /\bpneumothora\w*|\bstable copd\b|\bcopd[^.?]{0,14}\bstable\b(?![\s\S]*\b(?:spo2|drows\w*|exacerbat\w*|worse))/i],
     ["copd-stable-management", /\bstable copd\b|\bcopd[^.?]{0,14}\bstable\b/i, /\b(?:spo2|drows\w*|exacerbat\w*|worse\w*|unstable|not stable)\b/i],
     ["community-acquired-pneumonia", /\bconsolidation\b[\s\S]*\b(?:curb|fever|cough)|\b(?:fever|cough)\b[\s\S]*\bconsolidation\b/i, /\b(?:ventilat\w*|intubated|post-?op\w*|\d+ ?(?:yr|year|month|mo)s?[- ]old (?:child|baby|boy|girl)|tb|hiv)\b/i],
     ["dengue", /\bns1\b/i, /\bns1[^.]{0,25}\bneg/i],
     ["myasthenic-crisis", /\bmyasthen\w*[\s\S]*\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b[\s\S]*\bmyasthen\w*/i, /\b(?:no|not|without|never|denies) (?:any )?(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|congenital|lambert/i],
     ["high-inr-without-bleeding", /^(?=[\s\S]*\binr\b[^\d.?]{0,14}(?:[5-9]|1\d)(?:\.\d+)?\b)(?=[\s\S]*\b(?:no|not|without) (?:any |active )?bleed)/i, /\bjaundice|\bliver\b|\bhead injur|\bfell\b|\bsurgery\b/i],
+    // Back pain with leg weakness in a cancer patient is cord compression until proven otherwise: dexamethasone and MRI within 24 h (2026-12-21).
+    ["malignant-spinal-cord-compression", /^(?=[\s\S]*\b(?:cancer|carcinoma|malignan\w*|metasta\w*|myeloma|lymphoma|k\/c\/o ca)\b)(?=[\s\S]*\b(?:back ?(?:pain|ache)|spin\w*)\b)(?=[\s\S]*(?:\b(?:legs?|lower limbs?)\b[^.?,;]{0,14}\b(?:weak\w*|numb\w*)|\bweak\w*\b[^.?,;]{0,12}\b(?:legs?|lower limbs?)\b|\bincontinen\w*|\bretention\b|\bcord compression\b))/i, /\b(?:no|without|denies) (?:leg )?weak/i],
     ["cauda-equina-syndrome", /\bsaddle (?:numb\w*|ana?esthesia)\b/i, /\b(?:no|without) saddle\b/i],
     // "Back pain 4 days, legs weak, no urine. Which tablet" got the weak opioid line of the back pain page (locked test 2026-12-19).
     ["cauda-equina-syndrome", /^(?=[\s\S]*\b(?:back ?(?:pain|ache)|sciatica|slipped disc|disc prolapse)\b)(?=[\s\S]*(?:\b(?:legs?|feet|lower limbs?)\b[^.?,;]{0,14}\b(?:weak\w*|power (?:[0-3]|reduced|less)|not moving|giving way)|\bweak\w*\b[^.?,;]{0,12}\b(?:legs?|feet|lower limbs?)\b|\bfoot drop\b|\b(?:no|not pass\w*|can ?no?'?t pass|cant pass|unable to pass) (?:any )?urine\b|\burine\b[^.?,;]{0,10}\b(?:stopped|retention|not (?:passed|coming|passing)|leak\w*)|\burinary retention\b|\bincontinen\w*|\bnumb\w*\b[^.?,;]{0,20}\b(?:perine\w*|anus|anal|genital\w*|private\w*|buttocks?)))/i, /\b(?:no|not|nil|without|denies) (?:any |new |h\/o )?(?:legs? |lower limb |urinary |foot |bladder |bowel )*(?:weak\w*|drop|retention|incontinen\w*|numb\w*)|\b(?:face|arm|slur\w*|aneurysm|pregnan\w*)\b/i],
@@ -1988,6 +2001,7 @@
   var BG_ILL = "(?:ischa?emic heart disease|ihd|cad|coronary artery disease|heart failure|ckd|chronic kidney disease|diabetes(?: mellitus)?|t2dm|dm|hypertension|htn|copd|asthma|cirrhosis|cld|hypothyroidism|epilepsy|atrial fibrillation|af)";
   var BG = new RegExp("\\b(?:with|known)\\s+(?:known\\s+|underlying\\s+|a history of\\s+|background\\s+)?" + BG_ILL + "\\b", "ig"), BG_ANY = new RegExp("\\b" + BG_ILL + "\\b", "i");
   function ownIll(K, t) {
+    t = t.replace(/\bsbp(?=\s*(?:of|is|was|=|:|<|>|~)?\s*\d)/gi, "systolic");   // "SBP 82" is a blood pressure, not peritonitis (8 practice questions, 2026-12-21)
     var bare = t.replace(BG, " ");
     if (bare !== t && !BG_ANY.test(bare)) { var o = K.protocolOf(bare); if (o) return o; }
     return K.protocolOf(t);
@@ -2047,6 +2061,7 @@
       }
     }).catch(function () {});
   }
+  var UMBRELLA = /^(?:sepsis-septic-shock|urinary-tract-infection|inpatient-hyperglycaemia|status-epilepticus)$/, BACKGROUND_PAGE = /^(?:type-[12]-diabetes|chronic-|hypothyroid|hypertension|copd-stable)/;
   function chatProtocolPick(pkg, protos) {
     protos = protos || _protoList; if (!protos || !protos.length) return { p: null, alt: null, locked: false, fromNear: false };
     var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "");
@@ -2060,7 +2075,14 @@
     var last = chain.length > 1 ? h[h.length - 1] : null;
     if (last && !child && LOW_SUGAR_SIGNS.test(q) && SUGAR_DRUG.test(last.q + " " + (last.a || ""))) return { p: byId("hypoglycaemia"), alt: null, locked: true, fromNear: false };
     // A finding that points one way decides. An illness merely named later ("he had a stroke 2 months back") does not move the chat off its own.
-    for (i = 0; i < chain.length && !p; i++) { p = found(chain[i]); if (p) locked = true; }
+    var fi = -1;
+    for (i = 0; i < chain.length && !p; i++) { p = found(chain[i]); if (p) { locked = true; fi = i; } }
+    // An umbrella page found from a finding yields to the specific illness the doctor named: puerperal sepsis, prostatitis, HHS, febrile seizure (2026-12-21).
+    // A seizure still going is status epilepticus whatever started it: stop the seizure first (muse wonder review, 2026-12-21).
+    if (p && UMBRELLA.test(p.id) && K && K.protocolOf && !(/^status-epilepticus/.test(p.id) && /\bstill (?:seiz\w*|fitting|convuls\w*)|\b(?:ongoing|continu\w*|not stopp\w*|persist\w*) (?:seiz\w*|fit\w*|convuls\w*)|\bseiz\w* (?:continu\w*|ongoing)/i.test(chain[fi]))) {
+      var named = fits(byId(ownIll(K, chain[fi].replace(NOT_MOOD, " ").replace(KNOWN, " ").replace(RULED_OUT, " "))));
+      if (named && named.id !== p.id && !BACKGROUND_PAGE.test(named.id)) p = named;
+    }
     for (i = chain.length - 1; i >= 0 && !p; i--) {
       raw = K && K.protocolOf ? byId(ownIll(K, chain[i].replace(NOT_MOOD, " ").replace(KNOWN, " ").replace(RULED_OUT, " "))) : protocolFor({ question: chain[i].replace(NOT_MOOD, " ").replace(RULED_OUT, " ") }, protos);
       p = fits(raw);
