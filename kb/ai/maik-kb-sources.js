@@ -99,7 +99,7 @@
   var GUIDE_RE = /guideline|recommendation|CMDT|DeVita|Nelson|API textbook|textbook/i;
   function classify(row) {
     var src = row && row.source;
-    if (src === "cancer") return "cancer";
+    if (src === "standard" || src === "cancer") return src;
     if (src === "guidelines" || src === "guideline" || src === "textbook") return "guidelines";
     var head = String((row && (row.headings || []).join(" ")) || "");
     var hay = head + " " + String((row && row.text) || "");
@@ -113,9 +113,17 @@
      Most specific wins: cancer > guidelines > standard. Returns {sources, report}. */
   function splitRows(rows) {
     var out = { standard: [], cancer: [], guidelines: [] };
-    var seen = {}, kept = [], report = { input: rows.length, exactRemoved: 0, nearRemoved: 0, pairs: {}, threshold: NEAR_THRESHOLD, method: "normalised hash + 5-word shingle Jaccard" };
+    var seen = {}, kept = [], report = { input: rows.length, exactRemoved: 0, nearRemoved: 0, pairs: {}, threshold: NEAR_THRESHOLD, method: "normalised hash + 5-word shingle Jaccard (8-hash min-hash candidates)" };
     function pairKey(a, b) { return [a, b].sort().join("+"); }
     function bump(a, b) { var k = pairKey(a, b); report.pairs[k] = (report.pairs[k] || 0) + 1; }
+    // Min-hash sketch: each row is indexed by its 8 smallest shingle hashes, and only rows sharing one get a full Jaccard
+    // (all-pairs was 7e9 checks on 120k rows; indexing every shingle overflowed memory). Rows with Jaccard >= 0.8 share the
+    // smallest hash with probability 0.8 on its own, so near-duplicates are found almost always.
+    var post = new Map();   // build-script only
+    function hnum(str) { var x = 2166136261; for (var i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
+    function hashSet(sh) { var a = Object.keys(sh).map(hnum).sort(function (x, y) { return x - y; }), o = [], i; for (i = 0; i < a.length; i++) if (!i || a[i] !== a[i - 1]) o.push(a[i]); return o; }
+    function jacInts(a, b) { var i = 0, j = 0, n = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { n++; i++; j++; } else if (a[i] < b[j]) i++; else j++; } var u = a.length + b.length - n; return u ? n / u : 1; }
+    function index(idx, hs) { for (var j = 0, a; j < hs.length && j < 8; j++) { a = post.get(hs[j]); if (!a) post.set(hs[j], a = []); a.push(idx); } }
     rows.forEach(function (row) {
       var dest = classify(row), h = textHash(row && row.text);
       if (seen[h]) {
@@ -124,15 +132,18 @@
         if (SPECIFICITY[dest] > SPECIFICITY[prev.dest]) { prev.row = row; prev.dest = dest; }
         return;
       }
-      var sh = shingles(row && row.text), near = null;
-      for (var i = 0; i < kept.length; i++) { if (jaccard(sh, kept[i].sh) >= NEAR_THRESHOLD) { near = kept[i]; break; } }
+      var hs = hashSet(shingles(row && row.text)), near = null, tried = {}, j, k, p;
+      for (j = 0; j < hs.length && j < 8 && !near; j++) {
+        p = post.get(hs[j]); if (!p) continue;
+        for (k = 0; k < p.length; k++) { if (tried[p[k]]) continue; tried[p[k]] = 1; if (jacInts(hs, kept[p[k]].hs) >= NEAR_THRESHOLD) { near = kept[p[k]]; break; } }
+      }
       if (near) {
         bump(near.dest, dest); report.nearRemoved++;
-        if (SPECIFICITY[dest] > SPECIFICITY[near.dest]) { near.row = row; near.dest = dest; near.sh = sh; near.hash = h; seen[h] = near; }
+        if (SPECIFICITY[dest] > SPECIFICITY[near.dest]) { near.row = row; near.dest = dest; near.hs = hs; near.hash = h; seen[h] = near; index(near.idx, hs); }
         return;
       }
-      var rec = { row: row, dest: dest, sh: sh, hash: h };
-      seen[h] = rec; kept.push(rec);
+      var rec = { row: row, dest: dest, hs: hs, hash: h, idx: kept.length };
+      seen[h] = rec; kept.push(rec); index(rec.idx, hs);
     });
     kept.forEach(function (r) { out[r.dest].push(r.row); });
     report.kept = kept.length;

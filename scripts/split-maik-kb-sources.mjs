@@ -21,7 +21,7 @@ function readJsonl(f) {
   return rows;
 }
 const base = readJsonl(baseF);
-let rows = base.map((r) => ({ ...r }));
+let rows = base.map((r) => ({ ...r, source: "standard" }));   // a source is the file a row came from, never a keyword guess
 if (oncoF) readJsonl(oncoF).slice(base.length).forEach((r) => rows.push({ ...r, source: "cancer" }));
 if (guideF) {
   const prev = oncoF ? readJsonl(oncoF).length : base.length;
