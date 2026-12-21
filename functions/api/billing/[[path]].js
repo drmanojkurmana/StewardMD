@@ -19,6 +19,7 @@
  * (501) until the store products + credentials are enabled.
  */
 import { identify, verifiedClaimsFor } from "../../_fbauth.js";
+import { hitLimit, clientIp } from "../../_ratelimit.js";
 import { ownerOK } from "../../_adminauth.js";
 import { entitlementFor, grantPro, revokePro, promoUntil, promoActive } from "../../_entitlement.js";
 import { markFirstSeen } from "../../_lifecycle.js";
@@ -258,6 +259,16 @@ export async function onRequest(context) {
   const seg = parts[0] || "status";
   const sub = parts[1] || "";
   const method = request.method;
+
+  // Burst cap on billing writes (order/subscription/coupon/grant attempts): 60/min per IP.
+  // Provider webhooks/notifications are exempt — Razorpay/Apple/Google retry on their own
+  // schedule and are signature-verified in their handlers; throttling them loses payments.
+  const isProviderHook = (seg === "razorpay" && sub === "webhook") || (seg === "apple" && sub === "notify")
+    || (seg === "google" && sub === "rtdn") || (seg === "phonepe" && sub === "webhook");
+  if (method === "POST" && !isProviderHook) {
+    const rl = await hitLimit(usageKv(env), "billing-post", clientIp(request) || "unknown", 60, 60, context.waitUntil);
+    if (!rl.ok) return json({ error: "rate_limited" }, 429);
+  }
 
   try {
     try { await warmBillingCfg(usageKv(env)); } catch (e) {}   // load live price/flag overrides (cached 30s)

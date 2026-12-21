@@ -46,6 +46,12 @@ export async function verifyFirebaseToken(request, env) {
       algorithms: ["RS256"],
     }));
   } catch (_) { const e = new Error("invalid_token"); e.status = 401; throw e; }
+  // Anonymous Auth tokens verify like real ones but prove no identity: never a signed-in user
+  // (mirrors functions/_fbauth.js isAnonymousClaims). requireAppAuth may still pass on a valid
+  // App Check token alone, which is the app-possession gate for this read-only drug DB.
+  if (payload.firebase && payload.firebase.sign_in_provider === "anonymous") {
+    const e = new Error("anonymous_not_allowed"); e.status = 401; throw e;
+  }
   return { uid: payload.user_id || payload.sub, email: payload.email || null, pro: payload.pro === true };
 }
 

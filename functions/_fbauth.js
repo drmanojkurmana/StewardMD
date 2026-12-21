@@ -57,6 +57,19 @@ async function signatureOk(jwt, jwksUrl) {
  * `if (!claims.sub) reject` guard sees a function, happily passes, and every claim then reads as
  * undefined. functions/api/rx/issue.js recorded prescriptions with a blank prescriber that way.
  */
+/* Firebase Anonymous Auth mints a fully valid ID token to ANYONE who asks (no email, phone or
+ * identity proof): firebase.sign_in_provider === "anonymous". It must never count as a signed-in
+ * clinician. Rejecting it HERE, the one verifier every Pages route funnels through (AI, billing,
+ * queue, NMC, pglog, entitlements, owner), means an anonymous token is treated exactly like no
+ * token: protected routes 401, guest-bucketed routes meter it as a guest. Real providers
+ * (google.com, apple.com, password, phone, custom) are untouched. The one legitimate anonymous
+ * use, caseshare.js guest share links, talks to Firestore directly and never to these APIs.
+ * Owner console step that completes this: Firebase console > Authentication > Sign-in method >
+ * disable Anonymous (after this ships), so new anonymous accounts cannot be minted at all. */
+export function isAnonymousClaims(claims) {
+  return !!(claims && claims.firebase && claims.firebase.sign_in_provider === "anonymous");
+}
+
 export async function verifyFirebaseClaims(token, env) {
   const project = env.FIREBASE_PROJECT_ID || FB_PROJECT_DEFAULT;
   const jwt = parseJwt(token);
@@ -67,6 +80,7 @@ export async function verifyFirebaseClaims(token, env) {
   if (!payload.sub) return null;
   if (!(typeof payload.exp === "number" && payload.exp > now)) return null;
   if (typeof payload.iat === "number" && payload.iat > now + 300) return null;
+  if (isAnonymousClaims(payload)) return null;   // anonymous provider: never a signed-in clinician
   return (await signatureOk(jwt, JWK_URL)) ? payload : null;
 }
 
