@@ -2170,7 +2170,13 @@
         }
       }
     }
-    if (pickOn() && !locked && _mpick[q]) { var mp = fits(byId(_mpick[q])); if (mp) { p = mp; alt = null; } }
+    // Fill an empty answer only, never override a page the rules or search chose: a sure search gives its top page, an unsure one the model's pick.
+    if (pickOn() && !locked && !p) {
+      var rk = _nearRank[q], mp = null;
+      if (_mpick[q]) mp = fits(byId(_mpick[q]));
+      else if (rk && rk.length > 1 && rk[0].s - rk[1].s >= PICK_MARGIN) mp = fits(byId(rk[0].id));
+      if (mp) { p = mp; alt = null; }
+    }
     return { p: p, alt: alt, locked: locked, fromNear: fromNear };
   }
   function chatProtocol(pkg, protos) {
