@@ -13,6 +13,7 @@
  * No PHI: the request is exam question text only. Errors carry a code, never provider text or the key.
  */
 import { identify } from "../../_fbauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
 import { callMessages, creds, usd, PRICES, QgenError } from "../../_prep-qgen.js";
 
 export const AX_MODEL = "claude-haiku-5-5";
@@ -90,6 +91,11 @@ async function readR2(bucket, k) {
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
+  const acErr = await requireAppCheck(request, env);
+  if (acErr) return acErr;
+  // Require a real (non-anonymous) authenticated user on AI prep explain.
+  const who = await identify(request, env).catch(() => null);
+  if (!who) return json({ error: "signin-required" }, 401);
   const no = (v) => v === "0" || v === "false";
   if (no(env && env.PREP_AX_ON) || !creds(env).key) return json({ error: "not-configured" }, 503);
   const bucket = env.PREP_BANK_R2;
@@ -103,9 +109,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   // Limits, only for a question nobody has had explained yet.
   const kv = kvOf(env), now = Date.now(), day = istDay(now);
-  const who = await identify(request, env).catch(() => null);
-  const caller = who || "ip:" + (request.headers.get("CF-Connecting-IP") || "0");
-  const cap = who ? num(env, "PREP_AX_USER_DAY", 300) : num(env, "PREP_AX_GUEST_DAY", 40);
+  const caller = who;
+  const cap = num(env, "PREP_AX_USER_DAY", 300);
   const capKey = "prep:ax:n:" + caller + ":" + day, usdKey = "prep:ax:usd:" + day;
   if (kv) {
     const [used, spent] = await Promise.all([kv.get(capKey), kv.get(usdKey)]).catch(() => [0, 0]);

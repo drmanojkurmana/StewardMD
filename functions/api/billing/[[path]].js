@@ -18,9 +18,10 @@
  * Google Play RTDN token check plus Play Developer API re-verification) and stay fail-closed
  * (501) until the store products + credentials are enabled.
  */
-import { identify, verifiedClaimsFor } from "../../_fbauth.js";
+import { identify, verifiedClaimsFor, cfAccessEmail } from "../../_fbauth.js";
 import { hitLimit, clientIp } from "../../_ratelimit.js";
-import { ownerOK } from "../../_adminauth.js";
+import { ownerOK, tokenMatch } from "../../_adminauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
 import { entitlementFor, grantPro, revokePro, promoUntil, promoActive } from "../../_entitlement.js";
 import { markFirstSeen } from "../../_lifecycle.js";
 import { reconcileVerifiedClaim } from "../../_verify_claim.js";
@@ -260,11 +261,25 @@ export async function onRequest(context) {
   const sub = parts[1] || "";
   const method = request.method;
 
+  // Fail-closed App Check gate on all billing routes except public GET /plans, server-to-server webhooks
+  // (signature-verified in their handlers), and trusted ops calls (X-Admin-Token / verified Cf-Access).
+  const isPublicPlans = method === "GET" && seg === "plans";
+  const isProviderHook = (seg === "razorpay" && sub === "webhook") || (seg === "apple" && sub === "notify")
+    || (seg === "google" && sub === "rtdn") || (seg === "phonepe" && sub === "webhook");
+  const isWebhook = method === "POST" && isProviderHook;
+  if (!isPublicPlans && !isWebhook) {
+    const adminTok = request.headers.get("X-Admin-Token") || "";
+    const trustedOps = tokenMatch(adminTok, env.UPDATES_ADMIN_TOKEN)
+      || tokenMatch(adminTok, env.VERIFY_ADMIN_TOKEN)
+      || !!(await cfAccessEmail(request, env));
+    if (!trustedOps) {
+      const acErr = await requireAppCheck(request, env);
+      if (acErr) return acErr;
+    }
+  }
   // Burst cap on billing writes (order/subscription/coupon/grant attempts): 60/min per IP.
   // Provider webhooks/notifications are exempt — Razorpay/Apple/Google retry on their own
   // schedule and are signature-verified in their handlers; throttling them loses payments.
-  const isProviderHook = (seg === "razorpay" && sub === "webhook") || (seg === "apple" && sub === "notify")
-    || (seg === "google" && sub === "rtdn") || (seg === "phonepe" && sub === "webhook");
   if (method === "POST" && !isProviderHook) {
     const rl = await hitLimit(usageKv(env), "billing-post", clientIp(request) || "unknown", 60, 60, context.waitUntil);
     if (!rl.ok) return json({ error: "rate_limited" }, 429);
@@ -286,6 +301,7 @@ export async function onRequest(context) {
 
     if (method === "GET" && seg === "status") {
       const uid = rawUid(await identify(request, env));
+      if (!uid) return json({ ok: false, error: "signin-required" }, 401);
       /* BEFORE the entitlement is computed, not after: a doctor whose KV record says verified but
        * whose claim never landed was told every Pro feature "needs a verified registration" while
        * the verification screen showed a green tick. Reconciling here means Pro returns on the next
@@ -510,10 +526,10 @@ export async function onRequest(context) {
 
     // ---- Razorpay (web / off-Play Android) ----
     if (method === "POST" && seg === "razorpay" && sub === "order") {
-      const rz = razorpayCfg(env);
-      if (!rz.keyId || !rz.keySecret) return json({ error: "razorpay-not-configured" }, 501);
       const uid = rawUid(await identify(request, env));
       if (!uid) return json({ error: "signin-required" }, 401);
+      const rz = razorpayCfg(env);
+      if (!rz.keyId || !rz.keySecret) return json({ error: "razorpay-not-configured" }, 501);
       let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
       const tv = await traineeGate(env, uid, body); if (tv) return json(tv, 403);
       let sel = selectAmount(env, body);

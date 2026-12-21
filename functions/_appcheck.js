@@ -117,5 +117,34 @@ export async function verifyAppCheck(request, env) {
   }
 }
 
+const _acMemo = new WeakMap();
+/**
+ * Fail-closed App Check gate for protected/AI/billing/queue/NMC/entitlement/account/prep routes.
+ * Default enforcement is ON. No client flag (including smd_appcheck_off) bypasses verification.
+ * Server-side emergency kill-switch: env.APPCHECK_EMERGENCY_OFF === "1" disables App Check ONLY
+ * (explicitly logged) and NEVER bypasses auth, anonymous rejection, entitlements, or rate limits.
+ * @returns {Promise<Response|null>} 403 Response when missing/invalid/unverifiable, or null when valid.
+ */
+export async function requireAppCheck(request, env) {
+  if (env && String(env.APPCHECK_EMERGENCY_OFF || "") === "1") {
+    try { console.warn("[appcheck] EMERGENCY OFF via env.APPCHECK_EMERGENCY_OFF=1 — auth/entitlements remain enforced"); } catch (e) {}
+    return null;
+  }
+  let ok = false;
+  if (request && typeof request === "object") {
+    let p = _acMemo.get(request);
+    if (!p) {
+      p = verifyAppCheck(request, env).catch(() => null);
+      _acMemo.set(request, p);
+    }
+    ok = !!(await p);
+  }
+  if (ok) return null;
+  return new Response(
+    JSON.stringify({ ok: false, error: "appcheck_required", message: "Valid Firebase App Check token required" }),
+    { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } }
+  );
+}
+
 export const APPCHECK_JWKS_URL = JWKS_URL;
 export const APPCHECK_PROJECT_NUMBER_DEFAULT = PROJECT_NUMBER_DEFAULT;

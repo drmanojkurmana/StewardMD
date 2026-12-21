@@ -57,17 +57,23 @@ async function signatureOk(jwt, jwksUrl) {
  * `if (!claims.sub) reject` guard sees a function, happily passes, and every claim then reads as
  * undefined. functions/api/rx/issue.js recorded prescriptions with a blank prescriber that way.
  */
-/* Firebase Anonymous Auth mints a fully valid ID token to ANYONE who asks (no email, phone or
- * identity proof): firebase.sign_in_provider === "anonymous". It must never count as a signed-in
- * clinician. Rejecting it HERE, the one verifier every Pages route funnels through (AI, billing,
- * queue, NMC, pglog, entitlements, owner), means an anonymous token is treated exactly like no
- * token: protected routes 401, guest-bucketed routes meter it as a guest. Real providers
- * (google.com, apple.com, password, phone, custom) are untouched. The one legitimate anonymous
- * use, caseshare.js guest share links, talks to Firestore directly and never to these APIs.
- * Owner console step that completes this: Firebase console > Authentication > Sign-in method >
- * disable Anonymous (after this ships), so new anonymous accounts cannot be minted at all. */
 export function isAnonymousClaims(claims) {
-  return !!(claims && claims.firebase && claims.firebase.sign_in_provider === "anonymous");
+  return !!(claims && claims.firebase && String(claims.firebase.sign_in_provider || "").toLowerCase() === "anonymous");
+}
+
+/**
+ * True when the request's Bearer JWT declares firebase.sign_in_provider === "anonymous"
+ * (used by routes with guest fallthrough like /api/ai/* to reject anonymous tokens loudly
+ * instead of silently falling through to Origin/app-key checks).
+ */
+export function hasAnonymousBearer(request) {
+  try {
+    const authz = (request && request.headers && request.headers.get("Authorization")) || "";
+    const tok = authz.replace(/^Bearer\s+/i, "").trim();
+    if (!tok) return false;
+    const jwt = parseJwt(tok);
+    return !!(jwt && isAnonymousClaims(jwt.payload));
+  } catch (e) { return false; }
 }
 
 export async function verifyFirebaseClaims(token, env) {

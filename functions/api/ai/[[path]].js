@@ -107,7 +107,7 @@ function corsHeaders(request) {
     "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
     // X-SMD-Device: the app sends it on every AI call (reasoning.js aiHeaders); without it the native
     // streaming preflight failed and every phone answer fell back to fetch-then-replay (audit T14).
-    "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept, X-SMD-App, X-App-Token, X-SMD-Device",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept, X-SMD-App, X-App-Token, X-SMD-Device, X-Firebase-AppCheck",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
   };
@@ -138,7 +138,8 @@ import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
 import { normalizeResearchQuery, researchCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
-import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail } from "../../_fbauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
+import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail, hasAnonymousBearer } from "../../_fbauth.js";
 import { hitLimit, clientIp } from "../../_ratelimit.js";
 import { getClientErrors, clearClientErrors } from "../../_clientlog.js";
 import { getFeedback, getFeedbackAgg, clearFeedback } from "../../_maik_feedback.js";
@@ -1349,8 +1350,18 @@ export async function onRequest(context) {
   // No header stripping needed: identify() (functions/_usage.js) takes a Cf-Access identity only from a
   // VERIFIED Access JWT (_fbauth.js cfAccessEmail), so a spoofed email header is simply ignored (T28).
   const { env, params, request } = context;
-  // CORS preflight (native WebView streaming) — no auth; must precede authorise.
+  // CORS preflight (native WebView streaming) — no auth; must precede App Check and authorise.
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request) });
+  // Fail-closed App Check gate for all AI routes (exempting only server-side admin token / verified Cf-Access).
+  const _adminTok = request.headers.get("X-Admin-Token") || "";
+  const _trustedOps = tokenMatch(_adminTok, env.UPDATES_ADMIN_TOKEN || "")
+    || tokenMatch(_adminTok, env.VERIFY_ADMIN_TOKEN || "")
+    || !!(await cfAccessEmail(request, env));
+  if (!_trustedOps) {
+    const _acErr = await requireAppCheck(request, env);
+    if (_acErr) return withCors(request, _acErr);
+  }
+  if (hasAnonymousBearer(request)) return withCors(request, json({ error: "anonymous_not_allowed" }, 403));
   if (!(await authorise(request, env))) return json({ error: "unauthorised" }, 403);
   if (request.method === "POST") {
     const cl = Number(request.headers.get("content-length") || "0");
