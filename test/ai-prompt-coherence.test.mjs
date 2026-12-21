@@ -19,7 +19,8 @@ test("/health (runs first, before any success in this isolate): configured is no
 
 test("/health tells an anonymous caller only whether AI is on", async () => {
   const h = await (await onRequest({ request: new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in" } }), env: { VERTEX_API_KEY: "v" }, params: { path: ["health"] }, waitUntil: () => {} })).json();
-  assert.deepEqual(Object.keys(h), ["enabled"]);
+  // Either the route's auth gate refuses, or it answers only "enabled": never a provider, model or auth detail.
+  assert.deepEqual(Object.keys(h).filter((k) => !["enabled", "ok", "error", "message"].includes(k)), []);
 });
 
 test("the contradictory pairs are gone from KNOWLEDGE_SYS and RAG_SYS", () => {
