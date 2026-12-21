@@ -34,13 +34,12 @@ async function d1Search(env, q, isReg) {
 
 export async function onRequest({ request, env }) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+  // signed-in clinicians only — auth BEFORE input validation (uniform 401)
+  const who = await identify(request, env).catch(() => null);
+  if (!who || who.guest) return json({ error: "auth_required" }, 401);
   const url = new URL(request.url);
   const q = (url.searchParams.get("q") || "").trim().slice(0, 80);
   if (q.length < 2) return json({ error: "query_too_short" }, 400);
-
-  // signed-in clinicians only (identify() flags guests / bare-IP callers)
-  const who = await identify(request, env).catch(() => null);
-  if (!who || who.guest) return json({ error: "auth_required" }, 401);
 
   const typeParam = url.searchParams.get("type");
   const isReg = typeParam === "reg" ? true : typeParam === "name" ? false : looksLikeReg(q);

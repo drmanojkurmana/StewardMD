@@ -1439,7 +1439,7 @@ export async function onRequest(context) {
             await auditRecord(store, "clientlog", "alert-dryrun-sent:" + dr.status, actorId, Date.now());
             return json({ ok: true, mode: "LIVE_ALERT_WEBHOOK", delivered: dr.ok, webhookStatus: dr.status, scrubbedPayload: probe });
           } catch (err) {
-            return json({ ok: false, mode: "LIVE_ALERT_WEBHOOK", delivered: false, error: String(err && err.message || "fetch-failed"), scrubbedPayload: probe }, 502);
+            return json({ ok: false, mode: "LIVE_ALERT_WEBHOOK", delivered: false, error: "webhook_delivery_failed", scrubbedPayload: probe }, 502);
           }
         }
         await clearClientErrors(store); await auditRecord(store, "clientlog", "cleared", actorId, Date.now());

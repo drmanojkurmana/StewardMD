@@ -12,7 +12,8 @@
  *   /api/icd/code/<id>                  -> the single code row, or 404
  */
 import * as repo from "../../_icd_repo.js";
-import { cfAccessEmail } from "../../_fbauth.js";
+import { cfAccessEmail, verifiedClaimsFor } from "../../_fbauth.js";
+import { verifyAppCheck } from "../../_appcheck.js";
 
 const json = (obj, opts) => {
   opts = opts || {};
@@ -25,14 +26,13 @@ const PUB_CACHE = "public, max-age=3600"; // static WHO/CMS reference data - saf
 
 // Same coarse app gate as functions/api/schemes/[[path]].js.
 async function authorise(request, env) {
-  if (await cfAccessEmail(request, env)) return true;   // a VERIFIED Access JWT; the bare email header is forgeable
+  if (await cfAccessEmail(request, env)) return true;
   const tok = request.headers.get("X-App-Token");
-  if (env.GHIS_APP_TOKEN && tok === env.GHIS_APP_TOKEN) return true;
-  if (env.GHIS_APP_TOKEN === undefined && env.AI_APP_TOKEN && tok === env.AI_APP_TOKEN) return true;
-  const o = request.headers.get("Origin") || "";
-  // wardsynq.com's worker forwards /api/* with this Origin (wardsynq/site/_worker.js). Refused, the
-  // ward's code search there came back empty and read as "no matching code".
-  return o === "https://stewardmd.in" || o === "https://www.stewardmd.in" || o === "https://wardsynq.com" || o === "https://localhost" || o === "capacitor://localhost" || o === "";
+  if (env.GHIS_APP_TOKEN && tok && tok === env.GHIS_APP_TOKEN) return true;
+  const claims = await verifiedClaimsFor(request, env).catch(() => null);
+  if (claims && claims.sub) return true;
+  if (await verifyAppCheck(request, env).catch(() => null)) return true;
+  return false; // Origin (incl. empty) never authorizes: any HTTP client can forge/omit it
 }
 
 function validQuery(raw) {

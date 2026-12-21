@@ -1134,7 +1134,7 @@ export async function onRequest(context) {
   const q = url.searchParams;
   const token = bearer(request, url);
   try {
-    if (!env.GHIS_KV) return json({ error: 'server_misconfigured', detail: 'GHIS_KV binding missing' }, 500);
+    if (!env.GHIS_KV) return json({ error: 'internal_error' }, 500);
 
     // ---- login ----
     if (seg === 'login' && request.method === 'POST') {
@@ -1213,7 +1213,7 @@ export async function onRequest(context) {
 
     // ---- everything else needs a valid token ----
     const unauth = (r) => r && r.unauth;
-    if (seg === 'status')          { const s = await getSession(env, token); return json({ connected: !!s, userId: s ? s.userId : null }); }
+    if (seg === 'status')          { if (!token) return json({ error: 'unauthorized' }, 401); const s = await getSession(env, token); if (!s) return json({ error: 'unauthorized' }, 401); return json({ connected: true, userId: s.userId }); }
     if (seg === 'patients')        { const r = await getPatients(env, token);        return unauth(r) ? json({ error: 'login_required' }, 401) : json(r); }
     if (seg === 'opd-patients')    { const dbg = q.get('raw') === '1'; const r = await getOpdPatients(env, token, q.get('sdate') || '', dbg, q.get('cb') || ''); return unauth(r) ? json({ error: 'login_required' }, 401) : (dbg ? json(r) : json({ rows: r })); }
     if (seg === 'demographics')    { const r = await getDemographics(env, token, q.get('patientId') || '', q.get('recordNo') || ''); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r); }
@@ -1231,7 +1231,7 @@ export async function onRequest(context) {
     if (seg === 'history')         { const r = await getOpdHistory(env, token, q.get('patientId') || '', q.get('visitId') || '', q.get('episodeId') || '', q.get('dbg') === '1'); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r); }
 
     // ---- OPD write-back: WRITES (P2/P3/P4). Gate FIRST: inert (501, nothing hits GHIS) until QUEUE_EMR_WRITE=1 ----
-    const writeGate = () => json({ error: 'emr_write_disabled', detail: 'Set QUEUE_EMR_WRITE=1 server-side only after the payload is verified against a real captured request' }, 501);
+    const writeGate = () => json({ error: 'feature_disabled' }, 501);
     if (seg === 'inv-order' && request.method === 'POST') {
       if (!emrWriteEnabled(env)) return writeGate();
       const r = await orderInvestigation(env, token, await request.json().catch(() => ({}))); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r);
@@ -1240,7 +1240,7 @@ export async function onRequest(context) {
       // SAFETY HARD-BLOCK: the CreateDrugs payload is NOT captured/verified, so prescribing stays inert even when
       // QUEUE_EMR_WRITE=1 (a wrong field could mis-prescribe a drug). Owner sets QUEUE_EMR_PRESCRIBE_OK=1 ONLY after
       // the real CreateDrugs request is captured and prescribe()'s field names are verified.
-      if (env.QUEUE_EMR_PRESCRIBE_OK !== '1') return json({ error: 'prescribe_not_verified', detail: 'Prescribing is not enabled yet (CreateDrugs payload not verified). Assessment + investigation orders are live.' }, 501);
+      if (env.QUEUE_EMR_PRESCRIBE_OK !== '1') return json({ error: 'feature_disabled' }, 501);
       if (!emrWriteEnabled(env)) return writeGate();
       const r = await prescribe(env, token, await request.json().catch(() => ({}))); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r);
     }
@@ -1285,8 +1285,8 @@ export async function onRequest(context) {
       });
       return unauth(r) ? json({ error: 'login_required' }, 401) : json(r);
     }
-    return json({ error: 'unknown endpoint', seg }, 404);
+    return json({ error: 'not_found' }, 404);
   } catch (e) {
-    return json({ error: String(e.message || e) }, 500);
+    return json({ error: 'internal_error' }, 500);
   }
 }

@@ -36,14 +36,12 @@ import { listSessions, listTickets, opdDate } from "../../_queue_engine.js";
 import { listDefinitions as listFormDefinitions, publishedVersion as publishedFormVersion } from "../../_forms_store.js";
 import { portalIntake, portalSubmitIntake } from "../../_wardsynq/form-response.js";
 
+const CORS_ORIGINS = ["https://stewardmd.in","https://www.stewardmd.in","https://wardsynq.com","https://www.wardsynq.com","https://stewardmd.pages.dev","capacitor://localhost","ionic://localhost","http://localhost","https://localhost"];
 function corsHeaders(request) {
   const origin = (request && request.headers && request.headers.get("Origin")) || "";
-  return {
-    "Access-Control-Allow-Origin": origin || "*",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    Vary: "Origin",
-  };
+  const h = { "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", Vary: "Origin" };
+  if (CORS_ORIGINS.indexOf(origin) > -1) h["Access-Control-Allow-Origin"] = origin;
+  return h;
 }
 
 function json(obj, status, request) {

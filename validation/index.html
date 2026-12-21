@@ -114,8 +114,8 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
 <div id="gate"><div class="box">
   <div class="eyebrow">RadioAnatome</div>
   <h2>Clinical sign-off</h2>
-  <input id="gu" placeholder="ID" value="admin" autocomplete="username">
-  <input id="gp" type="password" placeholder="Password" autocomplete="current-password">
+  <input id="gu" placeholder="Reviewer name" autocomplete="username">
+  <input id="gp" type="password" placeholder="Reviewer access token" autocomplete="current-password">
   <button id="gb">Open</button>
   <div id="gerr"></div>
 </div></div>
@@ -196,25 +196,22 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
   var LABEL = { ok: "verified", fix: "needs fix", no: "rejected", pending: "not reviewed" };
   var PW = "";
 
-  /* The passphrase gate is a courtesy: /validation is a public URL and this page must
-     send the passphrase to write, so anyone reading the source can find it. The server
-     stores every submission as an immutable append-only entry, which is what actually
-     protects the record. */
+  /* Reviewer access token is entered by the reviewer and sent as a header; never embedded. */
   var gate = document.getElementById("gate"), app = document.getElementById("app");
   function unlock(pw) {
     PW = pw; gate.remove(); app.hidden = false;
-    try { sessionStorage.setItem("ra_pw", pw); } catch (e) {}
+    try { sessionStorage.setItem("ra_tok", pw); } catch (e) {}
     boot();
   }
   function tryUnlock() {
     var u = (document.getElementById("gu").value || "").trim().toLowerCase();
     var p = (document.getElementById("gp").value || "").trim();
-    if (u === "admin" && p === "5959") unlock(p);
-    else document.getElementById("gerr").textContent = "Not recognised. Check the ID and password you were given.";
+    if (p.length >= 16) unlock(p);
+    else document.getElementById("gerr").textContent = "Enter the reviewer access token you were given.";
   }
   document.getElementById("gb").addEventListener("click", tryUnlock);
   gate.addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlock(); });
-  try { var s = sessionStorage.getItem("ra_pw"); if (s) unlock(s); } catch (e) {}
+  try { var s = sessionStorage.getItem("ra_tok"); if (s) unlock(s); } catch (e) {}
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -240,18 +237,17 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
 
   function send(tr) {
     var body = {
-      pw: PW,
       module: tr.getAttribute("data-id"),
       verdict: tr.getAttribute("data-status") || "pending",
       note: (tr.querySelector("textarea.note") || {}).value || "",
       who: (document.getElementById("who") || {}).value || ""
     };
     return fetch("/api/validation", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+      method: "POST", headers: { "Content-Type": "application/json", "X-Validation-Token": PW }, body: JSON.stringify(body)
     }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (j) {
         if (j && j.ok) flash(j.enabled === false ? "saved locally only (no server store bound)" : "saved");
-        else if (j && j.error === "unauthorized") flash("password rejected by the server", true);
+        else if (j && j.error === "unauthorized") flash("access token rejected by the server", true);
         else if (j && j.error === "rate_limited") flash("too many saves, slow down", true);
         else flash("could not save — your verdict is still on screen", true);
       })
@@ -337,7 +333,7 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
     }
     Promise.all([
       atlasJson("/atlas/modules.json"),
-      fetch("/api/validation").then(function (r) { return r.json(); })
+      fetch("/api/validation", { headers: { "X-Validation-Token": PW } }).then(function (r) { return r.json(); })
         .catch(function () { return { current: {}, enabled: false }; })
     ]).then(function (res) {
       var cat = res[0], rec = res[1] || {};
