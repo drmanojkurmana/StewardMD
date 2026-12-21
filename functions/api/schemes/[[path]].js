@@ -23,6 +23,7 @@
  */
 import * as repo from "../../_schemes_repo.js";
 import { cfAccessEmail, verifiedClaimsFor } from "../../_fbauth.js";
+import { tokenMatch } from "../../_adminauth.js";
 import { verifyAppCheck } from "../../_appcheck.js";
 
 const json = (obj, opts) => {
@@ -39,7 +40,7 @@ const PUB_CACHE = "public, max-age=300";
 async function authorise(request, env) {
   if (await cfAccessEmail(request, env)) return true;
   const tok = request.headers.get("X-App-Token");
-  if (env.GHIS_APP_TOKEN && tok && tok === env.GHIS_APP_TOKEN) return true;
+  if (tokenMatch(tok || "", env.GHIS_APP_TOKEN)) return true;
   const claims = await verifiedClaimsFor(request, env).catch(() => null);
   if (claims && claims.sub) return true;
   if (await verifyAppCheck(request, env).catch(() => null)) return true;

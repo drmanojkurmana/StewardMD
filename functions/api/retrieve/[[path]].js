@@ -12,6 +12,7 @@
  */
 import { cfAccessEmail, verifiedClaimsFor } from "../../_fbauth.js";
 import { verifyAppCheck } from "../../_appcheck.js";
+import { tokenMatch } from "../../_adminauth.js";
 const EMBED_MODEL = "text-embedding-005";
 const EMBED_URL = "https://aiplatform.googleapis.com/v1/publishers/google/models/" + EMBED_MODEL + ":predict";
 const WAI_MODEL = "@cf/baai/bge-base-en-v1.5";           // 768-d, the model the old stewardmd-kb index was built with
@@ -81,7 +82,7 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, 
 async function authorise(request, env) {
   if (await cfAccessEmail(request, env)) return true;
   const tok = request.headers.get("X-App-Token");
-  if (env.GHIS_APP_TOKEN && tok && tok === env.GHIS_APP_TOKEN) return true;
+  if (tokenMatch(tok || "", env.GHIS_APP_TOKEN)) return true;
   const claims = await verifiedClaimsFor(request, env).catch(() => null);
   if (claims && claims.sub) return true;
   if (await verifyAppCheck(request, env).catch(() => null)) return true;

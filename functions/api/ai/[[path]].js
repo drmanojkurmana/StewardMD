@@ -70,8 +70,8 @@ async function authorise(request, env) {
   // it falls through to the app/origin checks below, which the native app and the site pass anyway.
   // The verification is memoised per request (verifiedClaimsFor), so later gates reuse it.
   if (await verifiedClaimsFor(request, env)) return true;
-  if (env.GHIS_APP_TOKEN && request.headers.get("X-App-Token") === env.GHIS_APP_TOKEN) return true;
-  if (env.GHIS_APP_TOKEN === undefined && env.AI_APP_TOKEN && request.headers.get("X-App-Token") === env.AI_APP_TOKEN) return true;
+  if (tokenMatch(request.headers.get("X-App-Token") || "", env.GHIS_APP_TOKEN)) return true;
+  if (env.GHIS_APP_TOKEN === undefined && tokenMatch(request.headers.get("X-App-Token") || "", env.AI_APP_TOKEN)) return true;
   // Exact host allowlist (NOT endsWith — that matched attacker domains like
   // "evil-stewardmd.in"). Empty Origin is still allowed for same-origin GETs,
   // which browsers send without an Origin header. The Capacitor native app is
@@ -81,7 +81,7 @@ async function authorise(request, env) {
   // _usage.js, which is the real abuse control — the Origin check is not auth.)
   // Native-app gate: the native app sends its shipped marker as X-SMD-App on every /api/* call
   // (native-bridge.js). When APP_GATE_KEY is configured, that header is a valid app credential.
-  if (env.APP_GATE_KEY && request.headers.get("X-SMD-App") === env.APP_GATE_KEY) return true;
+  if (tokenMatch(request.headers.get("X-SMD-App") || "", env.APP_GATE_KEY)) return true;
   const o = request.headers.get("Origin") || "";
   if (o === "https://stewardmd.in" || o === "https://www.stewardmd.in"
     || o === "https://localhost" || o === "capacitor://localhost") return true;

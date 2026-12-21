@@ -26,7 +26,7 @@ import * as FC from "../../_followcare.js";
 import Pathways from "../../../followcare-pathways.js";
 import { verifyFirebaseToken, cfAccessEmail } from "../../_fbauth.js";
 import { lookupUidByEmail, lookupUserByUid } from "../../_fbadmin.js";
-import { ownerOK } from "../../_adminauth.js";
+import { ownerOK, tokenMatch } from "../../_adminauth.js";
 import { quotaOn, quotaKv, consume as quotaConsume, quotaRefusal } from "../../_quota.js";
 import { getEntitlement } from "../../_entitlements.js";
 import { fcKv } from "../../_followcare.js";
@@ -65,7 +65,7 @@ function enabled(env) { return String((env && env.FOLLOWCARE_ENABLED) == null ? 
 async function authorise(request, env) {
   if (await cfAccessEmail(request, env)) return true;   // a VERIFIED Access JWT; the bare email header is forgeable
   const tok = request.headers.get("X-App-Token");
-  if (tok && (tok === env.FOLLOWCARE_APP_TOKEN || tok === env.AI_APP_TOKEN || tok === env.FUNDX_APP_TOKEN)) return true;
+  if (tokenMatch(tok || "", env.FOLLOWCARE_APP_TOKEN) || tokenMatch(tok || "", env.AI_APP_TOKEN) || tokenMatch(tok || "", env.FUNDX_APP_TOKEN)) return true;
   const o = request.headers.get("Origin") || "";
   return o === "https://stewardmd.in" || o === "https://www.stewardmd.in" || o === "https://localhost" || o === "capacitor://localhost" || o === "";
 }
