@@ -162,6 +162,11 @@
   }
   function wrapIcu(tries) {
     tries = tries || 0;
+    // ICU can be a lazy stub until first open (lazy-boot.js); wrap the real API once it loads (lazyparity1).
+    if (window.ICU && window.ICU.__lazyBoot && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.whenLoaded) {
+      SMD_LAZY_BOOT.whenLoaded("icu", function () { wrapIcu(0); });
+      return;
+    }
     if (!(window.ICU && window.ICU.loadPatient) && tries < 40) { setTimeout(function () { wrapIcu(tries + 1); }, 300); return; }
     if (!window.ICU || window.ICU._smdRecentWrapped) return;
     ["loadPatient", "savePatient"].forEach(function (m) {
