@@ -919,7 +919,7 @@
   var DX_TYPES = {
     t1: {
       id: "t1", label: "Type 1 diabetes", short: "T1DM",
-      detail: "Absolute insulin deficiency. Always needs basal plus prandial.",
+      detail: "No insulin of their own. Always basal plus meal insulin (prandial).",
       resistance: "sensitive", tddFactor: 0.5, correctionOnly: "never", basalMayStop: false,
       notes: [
         "NEVER stop basal insulin, even when nil by mouth or when the glucose is normal - stopping it causes ketoacidosis within hours.",
@@ -933,19 +933,21 @@
     },
     t2: {
       id: "t2", label: "Type 2 diabetes", short: "T2DM",
-      detail: "Insulin resistance. Basal-only is a valid start; premix is common.",
+      detail: "Insulin resistance. Basal-only is a valid start.",
       resistance: "usual", tddFactor: 0.4, correctionOnly: "discouraged", basalMayStop: true,
       notes: [
         "Basal-only initiation is appropriate; prandial insulin is added later if post-meal readings stay high.",
         "Review oral agents: hold metformin for AKI or contrast, reduce or stop sulfonylureas if eating poorly, hold SGLT2 inhibitors when acutely unwell or fasting.",
-        "Above about 0.5 u/kg/day of basal, add prandial cover rather than more basal."
+        "Above about 0.5 u/kg/day of basal, add prandial cover rather than more basal.",
+        "Without severe hyperglycaemia or catabolism, GLP-1 based therapy is preferred before insulin; if insulin is used, combine with GLP-1 based therapy and reassess (usually reduce) the insulin dose when it is started or increased (ADA 2027 section 9, rec. 9.22).",
+        "Once-weekly basal insulins (icodec, efsitora) are an option in type 2 only, dosed per WEEK, never charted as a daily dose. Avoid with frequent or unpredictable hypoglycaemia, irregular eating, or rapidly changing needs such as acute illness or hospitalisation (ADA 2027 section 9). This calculator does not dose weekly insulin."
       ],
       suggest: ["basalT2", "titrate", "premix", "premixTitr", "inpatient", "scale", "discharge"],
       discourage: {}
     },
     stress: {
       id: "stress", label: "Stress / illness hyperglycaemia", short: "Stress",
-      detail: "High glucose during acute illness, in someone with no known diabetes.",
+      detail: "High glucose in acute illness, no known diabetes.",
       resistance: "resistant", tddFactor: 0.4, correctionOnly: "acceptable", basalMayStop: true,
       notes: [
         "This is the ONE setting where correction-only insulin is acceptable: mild hyperglycaemia in non-critical care without known diabetes. Add basal if corrections are needed repeatedly or glucose stays above 180 mg/dL.",
@@ -958,7 +960,7 @@
     },
     steroid: {
       id: "steroid", label: "Steroid-induced hyperglycaemia", short: "Steroid",
-      detail: "Driven by glucocorticoids. Mostly post-lunch and evening.",
+      detail: "From steroids. Mostly post-lunch and evening.",
       resistance: "resistant", tddFactor: 0.4, correctionOnly: "discouraged", basalMayStop: true,
       notes: [
         "The pattern is post-lunch and evening hyperglycaemia with a NORMAL fasting glucose - a normal morning reading is falsely reassuring. Check pre-lunch, pre-dinner and bedtime.",
@@ -971,17 +973,42 @@
     },
     secondary: {
       id: "secondary", label: "Secondary diabetes", short: "Secondary",
-      detail: "Pancreatic (type 3c), post-transplant, cystic-fibrosis-related.",
+      detail: "Pancreatic (type 3c), malnutrition-related, post-transplant, cystic fibrosis.",
       resistance: "sensitive", tddFactor: 0.3, correctionOnly: "never", basalMayStop: false,
       notes: [
         "Pancreatogenic (type 3c) diabetes loses GLUCAGON as well as insulin, so hypoglycaemia is more frequent, more severe and slower to self-correct. Dose conservatively and set a higher target.",
         "Brittle control is expected: prefer small, frequent adjustments over large ones.",
         "Consider exocrine insufficiency - untreated malabsorption makes intake, and therefore glucose, unpredictable. Check whether pancreatic enzyme replacement is prescribed.",
         "Post-transplant diabetes tracks the immunosuppression (tacrolimus, steroids); requirements change when those doses change.",
-        "Specialist input is advised before initiating or intensifying."
+        "Specialist input is advised before initiating or intensifying.",
+        "Malnutrition-related diabetes is now a distinct type (ADA 2027 section 2, rec. 2.26): young, lean (BMI under 18.5), chronic undernutrition, severe hyperglycaemia but resistant to ketoacidosis, often misread as type 1 or type 2. Impaired insulin secretion with usually normal sensitivity, so dose conservatively like this group; no separate dose factor is used here."
       ],
       suggest: ["inpatient", "correction", "titrate", "npo", "sick"],
       discourage: { scale: "Correction-only is not appropriate here: these patients are insulin-deficient and hypoglycaemia-prone." }
+    },
+    gdm: {
+      id: "gdm", label: "Pregnancy / GDM", short: "GDM",
+      detail: "Diabetes in pregnancy. Tighter targets, specialist care.",
+      resistance: "usual", tddFactor: 0.4, correctionOnly: "discouraged", basalMayStop: true,
+      notes: [
+        "Targets in pregnancy (ADA 2027 section 15, rec. 15.8): fasting under 95 mg/dL, and 1-hour post-meal under 140 mg/dL or 2-hour under 120 mg/dL. This calculator tightens the correction target to 100 mg/dL; type any value to override.",
+        "Insulin is the preferred agent when medication is needed in pregnancy (ADA 2027 section 15). Requirements rise as pregnancy advances and FALL abruptly after delivery: reduce or stop and recheck immediately post-partum.",
+        "Selecting this type only switches on the existing pregnancy context and target. It does not add a pregnancy dose factor, and it does not replace obstetric or endocrine input."
+      ],
+      suggest: ["correction", "combined", "titrate", "inpatient", "discharge"],
+      discourage: { basalT2: "Basal-only initiation is a type 2 regimen, not a pregnancy regimen. Use specialist-guided basal plus meal cover as needed." }
+    },
+    unsure: {
+      id: "unsure", label: "Type unsure / already on insulin", short: "Unsure",
+      detail: "General scale only. Set the type when you know it.",
+      resistance: "usual", tddFactor: 0.4, correctionOnly: "discouraged", basalMayStop: true,
+      notes: [
+        "General (usual-sensitivity) scale with no type-specific warnings. Confirm the diabetes type as soon as you can: type 1 and secondary diabetes need a more sensitive scale and basal must never be stopped.",
+        "If this could be type 1, do not stop basal insulin and do not use a correction scale alone.",
+        "Already on insulin: use the current total daily dose and the reading pattern, not the type, to choose the next step."
+      ],
+      suggest: ["titrate", "scale", "basalT2", "inpatient", "correction", "npo", "steroid", "ivsc"],
+      discourage: {}
     }
   };
   function dxGuidance(dxType) {

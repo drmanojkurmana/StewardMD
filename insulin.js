@@ -24,8 +24,10 @@
 
   // showRounding: rounding is a device/setup preference, set once in Settings. It is only
   // repeated per-calculation for users who ask for it (0.5 u pens, paediatric practice).
-  // dxSkipped is a PREFERENCE and persists: a clinician who has said "don't ask me the type"
-  // should not be asked again on every launch. The type itself is deliberately NOT persisted
+  // dxSkipped is SESSION-ONLY (gate audit): one tap on Skip must not silence the type
+  // question forever, because the type changes the scale and the warnings. It is re-asked
+  // on the next open; SET.dxSkipped is kept only to purge the old persisted value.
+  // The type itself is deliberately NOT persisted
   // globally - it belongs to a patient, and carrying one patient's type to the next is exactly
   // the sort of silent staleness this module is trying to remove.
   var DEFAULTS = { units: "mgdl", increment: 1, target: 120, maxBolus: 15, maxDaily: 100, institution: "", bolusInsulin: "aspart", homeGlass: "standard", showRounding: false, dxSkipped: false };
@@ -130,6 +132,7 @@
       var g = window.INSULIN_ENGINE.dxGuidance(p.dxType);
       st.scaleResist = g.resistance || "usual";
       if (p.dxType === "t1" || p.dxType === "secondary") st.npoType1 = true;
+      if (p.dxType === "gdm") st.ctx.pregnancy = true;
     }
   }
   function num(x) { return x !== "" && x != null && isFinite(Number(x)); }
@@ -173,7 +176,7 @@
     // Diabetes type is asked once, up front, and drives the scale band, the suggested
     // workflows and the type-specific warnings. dxSkipped remembers "just take me to the
     // calculator" so the gate is never shown twice in a session.
-    st.dxType = st.dxType || ""; st.dxSkipped = !!(st.dxSkipped || SET.dxSkipped);
+    st.dxType = st.dxType || ""; st.dxSkipped = !!st.dxSkipped;   // session only, never from SET
     st.askQ = ""; st.askText = ""; st.askResult = null; st.askSource = "";
     st.nutCarbs = ""; st.nutFeed = "continuous"; st.nutFeeds = 4; st.nutDextrose = "";
     st.hba1c = ""; st.inpBasal = "";
@@ -355,7 +358,10 @@
     else if (st.screen === "convert") { title = "Insulin conversion"; sub = "Clinician-guided switch"; }
     else if (st.screen === "history") { title = "Dose history"; sub = loadLog().length + " records (audit trail)"; }
     else { title = "Insulin dose"; sub = modeLabel(st.mode); }
-    return '<div class="ins-head ins-bf"><button class="ins-hbtn" data-ins="' + back + '" aria-label="Back">' + ICON_BACK + '</button>' +
+    // The gate is the first screen: no Back button, an equal spacer keeps it symmetrical.
+    var lead = st.screen === "dxgate" ? '<span class="ins-head-spacer" aria-hidden="true"></span>'
+      : '<button class="ins-hbtn" data-ins="' + back + '" aria-label="Back">' + ICON_BACK + '</button>';
+    return '<div class="ins-head ins-bf">' + lead +
       '<div><div class="ins-title">' + title + '</div><div class="ins-sub">' + sub + '</div></div>' +
       '<button class="ins-hbtn" data-ins="close" aria-label="Close">&times;</button></div>';
   }
@@ -367,23 +373,23 @@
    * because a clinician who already knows what they want should not be interrogated. */
   function dxTypes() { var E = window.INSULIN_ENGINE; return (E && E.DX_TYPES) || {}; }
   function dxGateHTML() {
-    var T = dxTypes(), ids = ["t1", "t2", "stress", "steroid", "secondary"];
+    var T = dxTypes(), ids = ["t1", "t2", "gdm", "stress", "steroid", "secondary", "unsure"];
     var cards = ids.filter(function (id) { return T[id]; }).map(function (id) {
       var d = T[id];
-      return '<button class="ins-askbtn" data-ins="dx-pick" data-v="' + id + '">' +
-        '<span class="ins-ask-q">' + esc(d.label) + '</span>' +
-        '<span class="ins-ask-d">' + esc(d.detail) + '</span>' + ICON_CHEVR + '</button>';
+      return '<button class="ins-askbtn ins-dxbtn" data-ins="dx-pick" data-v="' + id + '">' +
+        '<span class="ins-dxbtn-tx"><span class="ins-ask-q">' + esc(d.label) + '</span>' +
+        '<span class="ins-ask-d">' + esc(d.detail) + '</span></span>' + ICON_CHEVR + '</button>';
     }).join("");
-    return '<div class="ins-card ins-bf"><div class="ins-card-t">Which patient is this?</div>' +
-      '<div class="ins-hint" style="margin-bottom:10px">The type sets the correction scale, the starting doses and the safety checks. Type 1 and type 2 are not interchangeable here.</div>' +
-      '<div class="ins-ask">' + cards + '</div></div>' +
+    // One short line only (the header subtitle): no repeated heading and paragraph.
+    return '<div class="ins-ask ins-bf">' + cards + '</div>' +
       '<button class="ins-skip ins-bf" data-ins="dx-skip">Skip - take me straight to the calculator</button>' +
-      '<div class="ins-tgt-note ins-bf">Skipping is safe: every calculation still works, you just get the general scale instead of a type-specific one, and no type-specific warnings.</div>';
+      '<div class="ins-tgt-note ins-bf">Skip: general scale only, no type-specific warnings. You will be asked again next time.</div>';
   }
   function dxChipHTML() {
     var T = dxTypes(), d = T[st.dxType];
-    if (!d) return '<button class="ins-dxchip ins-dxchip-empty ins-bf" data-ins="dx-open">' +
-      '<span>No diabetes type set</span><span class="ins-dxchip-a">Choose</span></button>';
+    if (!d || st.dxType === "unsure") return '<button class="ins-dxchip ins-dxchip-empty ins-bf" data-ins="dx-open">' +
+      '<span>' + (d ? "Type unsure - general scale, no type warnings" : "No diabetes type set") + '</span>' +
+      '<span class="ins-dxchip-a">Set type</span></button>';
     return '<button class="ins-dxchip ins-bf" data-ins="dx-open">' +
       '<span class="ins-dxchip-t">' + esc(d.short) + '</span>' +
       '<span class="ins-dxchip-s">' + esc(d.label) + '</span>' +
@@ -535,6 +541,7 @@
       var g = window.INSULIN_ENGINE.dxGuidance(r.dxType);
       st.scaleResist = g.resistance || "usual";
       if (r.dxType === "t1" || r.dxType === "secondary") st.npoType1 = true;
+      if (r.dxType === "gdm") st.ctx.pregnancy = true;
     }
     if (r.mode) { st.mode = r.mode; st.group = groupOf(r.mode); st.advAck = false; }
   }
@@ -587,11 +594,39 @@
         statTile("Target", fmt(st.target), gUnit()) + statTile("Carb ratio", fmt(st.icr), "g/u") + statTile("Sensitivity", fmt(st.isf), isfUnit()) +
       '</div>' : "";
 
-    return patientBarHTML() + dxChipHTML() + askBarHTML() + summary +
+    return patientBarHTML() + dxChipHTML() + fastLaneHTML() + askBarHTML() + summary +
       askCardHTML() +
       libEntryHTML() + convEntryHTML() +
       '<div class="ins-card ins-bf"><div class="ins-card-t ins-card-t-row">Recent doses' +
         (log.length ? '<button class="ins-linkbtn" data-ins="go-history">View all and export</button>' : '') + '</div>' + recent + '</div>';
+  }
+  /* Fast lane: the three commonest ward jobs, one tap from the dashboard top.
+   * Start routes by type: basal-only (basalT2) is a type 2 regimen, so type 1,
+   * secondary and pregnancy go to basal-bolus (inpatient) instead. Last used comes
+   * from the dose log, only when it is not already one of the three. */
+  function fastLaneHTML() {
+    var startMode = (st.dxType === "t1" || st.dxType === "secondary" || st.dxType === "gdm") ? "inpatient"
+      : st.dxType === "steroid" ? "steroid" : st.dxType === "stress" ? "scale" : "basalT2";
+    var startLabel = startMode === "inpatient" ? "Start basal + meal"
+      : startMode === "steroid" ? "Steroid cover" : startMode === "scale" ? "Correction scale" : "Start basal";
+    var startSub = startMode === "inpatient" ? "Basal-bolus, weight based"
+      : startMode === "steroid" ? "NPH matched to steroid dose"
+      : startMode === "scale" ? "q6h supplemental scale" : "10 units or 0.1-0.2 u/kg/day";
+    function fb(mode, label, sub) {
+      return '<button class="ins-fastbtn" data-ins="qa" data-mode="' + mode + '">' +
+        '<span class="ins-fast-t">' + label + '</span><span class="ins-fast-s">' + sub + '</span></button>';
+    }
+    var btns = fb("correction", "Correction now", "One high reading") +
+      fb(startMode, startLabel, startSub) +
+      fb("titrate", "Titrate basal", "Against fasting readings");
+    var log = loadLog(), last = log.length ? log[0].mode : "";
+    if (last && QUESTIONS[last] && ["correction", "titrate", startMode].indexOf(last) < 0)
+      btns += fb(last, "Last used", modeLabel(last));
+    var note = "In hospital, confirm a CGM reading with point-of-care glucose before dosing (ADA 2027 section 16, rec. 16.6).";
+    if (st.dxType === "t2" || st.dxType === "unsure" || !st.dxType)
+      note += " Type 2: consider GLP-1 based therapy before insulin if no crisis or catabolism (ADA 2027 section 9). Weekly basal insulin is dosed per week, never daily.";
+    return '<div class="ins-fast ins-bf" aria-label="Common tasks">' + btns + '</div>' +
+      '<div class="ins-fast-note ins-bf">' + note + '</div>';
   }
   function convEntryHTML() {
     if (!window.INSULIN_DB) return "";
@@ -1606,14 +1641,22 @@
     }
     if (a === "ask-clear") { st.askResult = null; st.askText = ""; st.askSource = ""; paint(); return; }
     if (a === "dx-pick") {
+      var prevDx = st.dxType;
       st.dxType = t.getAttribute("data-v");
       // The diagnosis sets the scale band unless the user later overrides it by hand.
       var dg = window.INSULIN_ENGINE.dxGuidance(st.dxType);
       st.scaleResist = dg.resistance || "usual";
       if (st.dxType === "t1" || st.dxType === "secondary") st.npoType1 = true;
+      // Pregnancy / GDM reuses the EXISTING pregnancy context and target tightening
+      // (same as the Pregnancy chip); no new dose factor is introduced.
+      if (st.dxType === "gdm") {
+        st.ctx.pregnancy = true;
+        if (st.target > 110) { st._preTarget = st.target; st.target = 100;
+          st.targetNote = "Target tightened to 100 mg/dL for pregnancy. Type any value to override."; }
+      } else if (prevDx === "gdm") { st.ctx.pregnancy = false; }
       return go("dashboard");
     }
-    if (a === "dx-skip") { st.dxSkipped = true; SET.dxSkipped = true; saveSettings(); return go("dashboard"); }
+    if (a === "dx-skip") { st.dxSkipped = true; return go("dashboard"); }   // session only, not saved
     if (a === "dx-open") return go("dxgate");
     if (a === "go-settings") return go("settings");
     if (a === "go-dash") return go("dashboard");
@@ -1846,6 +1889,8 @@
     if (!on()) return;
     if (!window.INSULIN_ENGINE || !window.INSULIN_SAFETY) return;
     SET = loadSettings();
+    SET.dxSkipped = false;                // purge legacy persisted skip; gate re-asks each open
+    st.dxSkipped = false;
     SET.units = "mgdl";                   // mg/dL only (India standard); no other units
     if (!(SET.target >= 60 && SET.target <= 400)) SET.target = DEFAULTS.target;  // sanitise any stale/implausible target
     saveSettings();
@@ -1878,6 +1923,6 @@
     calc: calcHTML, modes: visibleModes, groupOf: groupOf, wardProfile: wardProfile,
     compute: compute, safety: safety, modeLabel: modeLabel, howItWorks: howItWorks,
     todayTotal: todayTotal, logForPatient: logForPatient,
-    questions: function () { return QUESTIONS; }, missingFields: missingFields,
+    questions: function () { return QUESTIONS; }, missingFields: missingFields, fastLane: fastLaneHTML,
     render: render, renderInputs: renderInputs, applyAsk: applyAsk, askReadout: askReadoutHTML };
 })();
