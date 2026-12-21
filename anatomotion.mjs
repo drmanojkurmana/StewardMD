@@ -431,6 +431,14 @@ const DETENTS = [0.28, 0.44, 0.92];
 const DETENT_NAMES = ['Peek', 'Half', 'Full'];
 let detentIdx = (() => { try { const v = +G.sessionStorage.getItem('smd_am_detent'); return v >= 0 && v <= 2 ? v : 1; } catch (e) { return 1; } })();
 let sheetFrac = DETENTS[detentIdx];
+/* Overlay boxes (labels, effort meters, movement, roots) fade light after 2s idle so they
+   stop hiding the model; any click/touch on the stage brings them back, then they fade again. */
+let boxFadeTm = 0;
+function wakeBoxes() {
+  const st = $('amStage'); if (st) st.classList.remove('am-boxes-faded');
+  clearTimeout(boxFadeTm);
+  boxFadeTm = setTimeout(() => { const s2 = $('amStage'); if (s2) s2.classList.add('am-boxes-faded'); }, 2000);
+}
 /* Pure snap: velocity is finger dy in px/ms (negative = swiping up). A fling moves one detent past
    the release point in its direction; a slow release settles on the nearest detent. */
 function sheetSnap(frac, vel) {
@@ -452,6 +460,7 @@ function applySheet(frac) {
   p.style.transform = 'translateY(' + Math.round((DETENTS[2] - frac) * H) + 'px)';
   v.style.setProperty('--am-sheet', Math.round(frac * H) + 'px');
   v.dataset.detent = frac > 0.68 ? 'full' : frac < 0.36 ? 'peek' : 'half';
+  if (typeof eng !== 'undefined' && eng) applyViewOffset(eng);
 }
 function setDetent(i, save) {
   detentIdx = Math.max(0, Math.min(2, i));
@@ -546,7 +555,9 @@ function makeEngine() {
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 20);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 0.85;
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.minDistance = 0.12; controls.maxDistance = 3.4; controls.rotateSpeed = 0.7;
 
   const key = new THREE.DirectionalLight(0xfff0e0, 2.4); key.position.set(-1.2, 2.2, 2.0); scene.add(key);
@@ -567,17 +578,26 @@ function makeEngine() {
   applyBg(E);
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; setLoading('The 3D view was paused by the phone. Close and open AnatoMotion again.'); });
   const ro = new ResizeObserver(() => resize(E)); ro.observe(stage); E.ro = ro;
+  stage.addEventListener('pointerdown', e => { if (!e.target.closest('button')) wakeBoxes(); });
+  stage.addEventListener('pointerup', () => wakeBoxes());
+  wakeBoxes();
   bindPicking(E);
   return E;
+}
+/* Centre the model in the VISIBLE stage above the sheet, not the full stage behind it:
+   positive view-offset y lifts the model up into the space the sheet does not cover. */
+function applyViewOffset(E) {
+  if (!E || !E.w || !E.h) return;
+  const y = E.w > 700 ? 0 : E.h * Math.max(0, sheetFrac / 2 - 0.05);
+  E.camera.setViewOffset(E.w, E.h, 0, y, E.w, E.h);
+  E.camera.updateProjectionMatrix();
 }
 function resize(E) {
   const w = E.stage.clientWidth, h = E.stage.clientHeight;
   if (!w || !h || (w === E.w && h === E.h)) return; // setSize clears the drawing buffer: a same-size resize blinked the stage
   E.w = w; E.h = h;
   E.renderer.setSize(w, h, false); E.composer.setSize(w, h); E.camera.aspect = w / h;
-  // Keep the model clear of the header: draw the view centre a little lower on phones.
-  E.camera.setViewOffset(w, h, 0, w > 700 ? -h * 0.03 : -h * 0.07, w, h);
-  E.camera.updateProjectionMatrix();
+  applyViewOffset(E);
 }
 
 /* ---------- materials */
@@ -904,6 +924,8 @@ function frameFor(E) {
 function fitView(E, instant) {
   if (!E || !M) return;
   const v = frameFor(E);
+  E.panHome = v.t.clone(); E.panMax = Math.max(0.18, v.p.distanceTo(v.t) * 0.45);
+  wakeBoxes();
   if (instant) { E.controls.target.copy(v.t); E.camera.position.copy(v.p); E.controls.update(); E.camGoal = null; }
   else E.camGoal = { t: v.t, p: v.p, k: 0 };
 }
@@ -1045,6 +1067,8 @@ function loop() {
   }
   if (E.camGoal) { E.camGoal.k += dtv * 2.2; const kk = ease(Math.min(1, E.camGoal.k)); E.controls.target.lerp(E.camGoal.t, Math.min(1, kk * 0.2 * Math.max(1, dtv * 60))); E.camera.position.lerp(E.camGoal.p, Math.min(1, kk * 0.2 * Math.max(1, dtv * 60))); if (E.camGoal.k >= 1.4) E.camGoal = null; }
   E.controls.update();
+  if (E.panHome) { const off = E.controls.target.clone().sub(E.panHome), d = off.length();
+    if (d > E.panMax) { E.controls.target.copy(E.panHome).add(off.multiplyScalar(E.panMax / d)); } }
   updateLabels(E);
   E.composer.render();
 }

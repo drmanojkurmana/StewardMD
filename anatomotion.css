@@ -290,3 +290,8 @@ body.dark .am-top .am-info-btn, body.v3-dark .am-top .am-info-btn, body.dark .am
 .am-stage-light .am-bar{background:rgba(20,24,36,.1)}
 .am-stage-light .am-loading{background:radial-gradient(circle at 50% 40%,#fff,#e2e7f0 70%);color:#5c6271}
 .am-stage-light .am-loading b{color:#14161c}
+
+/* Overlay boxes fade light after 2s idle (JS wakeBoxes); touch/click brings them back. */
+.am-hud, .am-labels, .am-roots { transition: opacity .6s ease; }
+.am-boxes-faded .am-hud, .am-boxes-faded .am-labels, .am-boxes-faded .am-roots { opacity: .12; }
+@media (prefers-reduced-motion: reduce) { .am-hud, .am-labels, .am-roots { transition: none; } }
