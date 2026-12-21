@@ -40,14 +40,13 @@ const ALLOWED_ORIGINS = [
   // The native apps run at https://localhost (capacitor.config iosScheme/androidScheme "https").
   "https://localhost", "capacitor://localhost", "ionic://localhost", "http://localhost",
 ];
-const DEV_ORIGIN_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const TTL = { search: 300, suggest: 600, comp: 600, drug: 86400, list: 86400 };
 // Bump to invalidate all edge/Worker-cached responses after a response-shape change.
 const CACHE_VERSION = "12";
 
 function corsHeaders(origin) {
   let allow = "https://stewardmd.in";
-  if (origin && (ALLOWED_ORIGINS.includes(origin) || DEV_ORIGIN_RE.test(origin))) allow = origin;
+  if (origin && ALLOWED_ORIGINS.includes(origin)) allow = origin;
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "GET,OPTIONS",
