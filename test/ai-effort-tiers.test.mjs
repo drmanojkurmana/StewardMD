@@ -123,7 +123,8 @@ test("entitlement gating: free / trial / free-week / guest NEVER get HIGH; payin
   // Paying subscriber claims, active paid tier in entitlements, or owner -> paying
   assert.equal(isPayingSubscriber(env, { sub: "u5", pro: true, proExp: future, source: "razorpay" }, null, now), true, "paid pro claim");
   assert.equal(isPayingSubscriber(env, { sub: "u6" }, { tier: "physician", tierExp: future }, now), true, "entitlement record tier");
-  assert.equal(isPayingSubscriber(env, { sub: "u7", email: "owner@example.com" }, null, now), true, "owner");
+  assert.equal(isPayingSubscriber(env, { sub: "u7", email: "owner@example.com", email_verified: true }, null, now), true, "owner");
+  assert.equal(isPayingSubscriber(env, { sub: "u8", email: "owner@example.com", email_verified: false }, null, now), false, "unverified owner address");
 
   // Owner 2026-12-10: everyone signed in gets Detailed (HIGH) 2 a day; Pro subscribers 25 a day.
   const kv = fakeKv();

@@ -13451,3 +13451,14 @@ it ships by OTA with no store build.
 - Kill switch: `localStorage.smd_rust_pdf = "0"` sends every path back to pdf.js. pdf.js stays for page views,
   thumbnails and every page the reader cannot hand over.
 - Not changed: MedList's PDF branch is web-only (the app's scan uses the camera), so it was left as it is.
+
+## 2026-12-21 · Owner access needs a verified email; emailed codes are capped
+
+**Decision.** Every owner-by-email check uses `verifiedEmailOf()` (never `claims.email` or a decoded token). Code
+that merges an email into claims passes only `identify().email` and marks it `email_verified`. Emailed codes are
+capped per address per day, reset routes per IP (`functions/api/auth/[[path]].js`). `/api/ai/health` gives details
+to admins only. FollowCare photo upload needs a declared length.
+
+**Why.** Firebase signs tokens for unconfirmed addresses. A per-code try limit does not limit how many codes exist.
+
+**Limit.** The caps are KV fixed windows (not atomic). An exact limit needs D1 or a Durable Object.

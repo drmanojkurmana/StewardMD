@@ -10,11 +10,16 @@ const { KNOWLEDGE_SYS, RAG_SYS, ABSTAIN_RULE, onRequest } = M;
 const SRC = readFileSync(new URL("../functions/api/ai/[[path]].js", import.meta.url), "utf8");
 
 test("/health (runs first, before any success in this isolate): configured is not healthy; real auth mode", async () => {
-  const h = await (await onRequest({ request: new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in" } }), env: { VERTEX_API_KEY: "v", GEMINI_API_KEY: "d" }, params: { path: ["health"] }, waitUntil: () => {} })).json();
+  const h = await (await onRequest({ request: new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in", "X-Admin-Token": "adm" } }), env: { VERTEX_API_KEY: "v", GEMINI_API_KEY: "d", UPDATES_ADMIN_TOKEN: "adm" }, params: { path: ["health"] }, waitUntil: () => {} })).json();
   assert.equal(h.vertex_configured, true);
   assert.notEqual(h.vertex_status, "healthy");
   assert.equal(h.authentication, "API key (Vertex express mode)");
   assert.ok("vertex_last_success" in h && "developer_last_success" in h);
+});
+
+test("/health tells an anonymous caller only whether AI is on", async () => {
+  const h = await (await onRequest({ request: new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in" } }), env: { VERTEX_API_KEY: "v" }, params: { path: ["health"] }, waitUntil: () => {} })).json();
+  assert.deepEqual(Object.keys(h), ["enabled"]);
 });
 
 test("the contradictory pairs are gone from KNOWLEDGE_SYS and RAG_SYS", () => {

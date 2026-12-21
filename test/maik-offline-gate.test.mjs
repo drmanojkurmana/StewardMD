@@ -39,14 +39,14 @@ test("an owner whose verified free week has ended is still Pro, but ONLY if the 
   const noEmail = entitlementState(ENV, expired, now);
   assert.equal(noEmail.pro, false, "custom claims alone: the week is over and nobody knows this is the owner");
   assert.equal(noEmail.reason, "verified-week-expired");
-  const withEmail = entitlementState(ENV, { ...expired, email: "owner@stewardmd.test" }, now);
+  const withEmail = entitlementState(ENV, { ...expired, email: "owner@stewardmd.test", email_verified: true }, now);
   assert.equal(withEmail.pro, true);
   assert.equal(withEmail.source, "owner");
 });
 
 test("entitlementFor merges the token email into the claims it evaluates, and /billing/status passes it", () => {
   assert.match(ENT, /export async function entitlementFor\(env, uid, email\)/);
-  assert.match(ENT, /if \(email && typeof email === "string" && !claims\.email\) claims\.email = email;/);
+  assert.match(ENT, /if \(email && typeof email === "string" && !claims\.email\) \{ claims\.email = email; claims\.email_verified = true; \}/);
   assert.match(BILL, /const state = await entitlementFor\(env, uid, _em\);/);
   assert.match(BILL, /_em = \(w0 && !w0\.guest && w0\.email\) \|\| ""/, "only a verified, non-guest email is trusted");
 });

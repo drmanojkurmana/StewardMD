@@ -25,6 +25,7 @@ import { markPhoneVerified, checkPhoneAvailable, bindPhone } from "../../_lifecy
 import { clearBudgetCache } from "../../_aibudget.js";
 import { fsGet, fsCommit, wUpdate } from "../../_fbfirestore.js";
 import { tokenMatch } from "../../_adminauth.js";
+import { hitLimit, clientIp } from "../../_ratelimit.js";
 
 async function otpHash(email, code) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("reset-otp:" + email + ":" + code));
@@ -36,6 +37,12 @@ const TTL = 600;            // 10 minutes
 const RESEND_THROTTLE = 30; // seconds between OTP sends
 const RESET_THROTTLE = 60;  // seconds between password-reset requests per email
 const MAX_TRIES = 5;
+/* MAX_TRIES only limits guesses per code. Without a ceiling on codes, a new one every 30 to 60 s gives
+ * thousands of guesses a day. These are KV fixed windows (fail-open, not atomic): a ceiling, not a lock. */
+export const CODES_PER_DAY = 10;       // per target address
+export const RESET_IP_PER_10MIN = 20;  // per caller IP, request and verify each
+async function codeCapHit(store, bucket, id) { return !(await hitLimit(store, bucket, id, CODES_PER_DAY, 86400)).ok; }
+async function ipCapHit(store, request, bucket) { return !(await hitLimit(store, bucket, clientIp(request) || "unknown", RESET_IP_PER_10MIN, 600)).ok; }
 
 function kv(env) { return env.CASES_KV || env.GHIS_KV || null; }
 function otpKey(uid) { return "otp:email:" + uid; }
@@ -59,7 +66,7 @@ async function authed(request, env) {
   var uid = await verifyFirebaseToken(tok, env);
   if (!uid) return null;
   var p = tokenPayload(tok);
-  return { uid: uid, email: (p.email || "").toLowerCase(), name: p.name || p.displayName || "" };
+  return { uid: uid, email: (p.email || "").toLowerCase(), name: p.name || p.displayName || "", claims: p };
 }
 
 export async function onRequestPost(context) {
@@ -193,7 +200,7 @@ async function handle(context) {
           if ((await warmTrialMode(env)) !== "off") {
             try {
               const c = (await getUserClaims(env, who.uid)) || {};
-              const patch = await phoneTrialPatch(env, who.uid, phone, c, request, { owner: isOwnerClaims(env, { email: who.email }) });
+              const patch = await phoneTrialPatch(env, who.uid, phone, c, request, { owner: isOwnerClaims(env, who.claims) });
               if (patch.trialDenied) await mergeUserClaims(env, who.uid, patch);
             } catch (e) {}
           }
@@ -210,6 +217,7 @@ async function handle(context) {
     if (existing && existing.sentAt && (now() - existing.sentAt) < RESEND_THROTTLE) {
       return json({ ok: false, error: "too-soon", retryAfter: RESEND_THROTTLE - (now() - existing.sentAt) }, 429);
     }
+    if (await codeCapHit(store, "otp-email", who.email)) return json({ ok: false, error: "daily-cap" }, 429);
     var code = gen6();
     var rec = { code: code, email: who.email, exp: now() + TTL, tries: 0, sentAt: now() };
     try { await store.put(otpKey(who.uid), JSON.stringify(rec), { expirationTtl: TTL }); } catch (e) { return json({ ok: false, error: "store-failed" }, 500); }
@@ -263,6 +271,7 @@ export async function anchorStart(who, body, store, sendCode) {
   if (existing && existing.sentAt && (now() - existing.sentAt) < RESEND_THROTTLE) {
     return { ok: false, error: "too-soon", retryAfter: RESEND_THROTTLE - (now() - existing.sentAt), status: 429 };
   }
+  if ((await codeCapHit(store, "anchor-uid", who.uid)) || (await codeCapHit(store, "anchor-to", email))) return { ok: false, error: "daily-cap", status: 429 };
   var code = gen6();
   var rec = { code: code, email: email, exp: now() + TTL, tries: 0, sentAt: now() };
   try { await store.put(anchorKey(who.uid), JSON.stringify(rec), { expirationTtl: TTL }); } catch (e) { return { ok: false, error: "store-failed", status: 500 }; }
@@ -303,9 +312,12 @@ async function resetRequest(request, env, store) {
    * that still send "temp" get the code email instead. */
   if (!validEmail(email)) return json({ ok: false, error: "bad-email" }, 400);
   var generic = json({ ok: true, sent: true });
+  if (await ipCapHit(store, request, "reset-req-ip")) return json({ ok: false, error: "rate_limited" }, 429);
 
   var rlKey = "reset:rl:" + email;
   try { var rl = await store.get(rlKey, "json"); if (rl && rl.at && (now() - rl.at) < RESET_THROTTLE) return generic; } catch (e) {}
+
+  if (await codeCapHit(store, "reset-to", email)) return generic;
 
   var uid = null;
   try { var found = await lookupUidByEmail(env, email); uid = found && found.uid; } catch (e) {}  // returns {uid,email,name}
@@ -321,6 +333,7 @@ async function resetRequest(request, env, store) {
 
 // Redeem a reset code + set the user's chosen new password.
 async function resetVerify(request, env, store) {
+  if (await ipCapHit(store, request, "reset-verify-ip")) return json({ ok: false, error: "rate_limited" }, 429);
   var body = {}; try { body = await request.json(); } catch (e) {}
   var email = String((body && body.email) || "").trim().toLowerCase();
   var code = String((body && body.code) || "").replace(/\D/g, "");
