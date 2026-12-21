@@ -1,10 +1,16 @@
 /* StewardMD — Screen recording ban & daily screenshot cap telemetry/admin API.
  *
+ *   GET  /api/capture-event?mode=config                              (public, non-PII)
+ *     -> { ok, enabled, dailyScreenshotLimit: 20 }
+ *
+ *   POST /api/capture-event   { action: "set_ban", enabled: bool }   (owner only)
+ *     -> { ok, enabled, dailyScreenshotLimit: 20, updatedAt }
+ *
  *   POST /api/capture-event   { kind: "screenshot" | "recording" }   (signed-in user)
- *     -> { ok, day, screenshots, recordings, limit: 20, flagged }
+ *     -> { ok, day, screenshots, recordings, limit: 20, flagged, banEnabled }
  *
  *   GET  /api/capture-event?day=YYYY-MM-DD                           (owner only)
- *     -> { ok, day, limit: 20, totalUsers, flaggedCount, users: [...] }
+ *     -> { ok, day, limit: 20, banEnabled, totalUsers, flaggedCount, users: [...] }
  *
  * Privacy: stores ONLY per-user daily counters (uid, email/name if present, counts, last timestamp).
  * Never captures or stores screen content, URLs, or patient data.
@@ -13,29 +19,50 @@ import { identify } from "../_usage.js";
 import { ownerOK } from "../_adminauth.js";
 
 export const DAILY_SCREENSHOT_LIMIT = 20;
+const BAN_KEY = "capture:ban:cfg";
 const TTL_SECONDS = 35 * 24 * 3600;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
+const json = (obj, status = 200, cache = "no-store") => new Response(JSON.stringify(obj), {
   status,
-  headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  headers: { "Content-Type": "application/json", "Cache-Control": cache },
 });
 
 function todayUtc() { return new Date().toISOString().slice(0, 10); }
 function validDay(raw) { const s = String(raw || "").trim(); return DAY_RE.test(s) ? s : todayUtc(); }
 function storeOf(env) { return (env && (env.MAIK_KV || env.UPDATES_KV || env.GHIS_KV)) || null; }
 
+async function getBanEnabled(kv) {
+  if (!kv) return true; // default ON when KV is unset
+  try {
+    const cfg = await kv.get(BAN_KEY, "json");
+    if (cfg && typeof cfg.enabled === "boolean") return cfg.enabled;
+  } catch (_) {}
+  return true;
+}
+
 export async function onRequestPost({ request, env }) {
+  const body = await request.json().catch(() => null);
+  const kv = storeOf(env);
+
+  // Owner-only app-wide ON/OFF switch for debugging.
+  if (body && body.action === "set_ban") {
+    if (!(await ownerOK(request, env))) return json({ error: "unauthorized" }, 401);
+    const enabled = !!body.enabled;
+    const updatedAt = new Date().toISOString();
+    if (kv) await kv.put(BAN_KEY, JSON.stringify({ enabled, updatedAt }));
+    return json({ ok: true, enabled, dailyScreenshotLimit: DAILY_SCREENSHOT_LIMIT, updatedAt });
+  }
+
   const who = await identify(request, env).catch(() => null);
   if (!who || who.guest || !who.id) return json({ error: "auth_required" }, 401);
 
-  const body = await request.json().catch(() => null);
   const kind = body && (body.kind === "recording" ? "recording" : body.kind === "screenshot" ? "screenshot" : "");
   if (!kind) return json({ error: "invalid_kind" }, 400);
 
-  const kv = storeOf(env);
   const day = todayUtc();
-  if (!kv) return json({ ok: true, day, screenshots: 0, recordings: 0, limit: DAILY_SCREENSHOT_LIMIT, flagged: false });
+  const banEnabled = await getBanEnabled(kv);
+  if (!kv) return json({ ok: true, day, screenshots: 0, recordings: 0, limit: DAILY_SCREENSHOT_LIMIT, flagged: false, banEnabled });
 
   const uid = String(who.id).slice(0, 128);
   const key = `capture:${day}:${uid}`;
@@ -85,15 +112,24 @@ export async function onRequestPost({ request, env }) {
     recordings: rec.recordings,
     limit: DAILY_SCREENSHOT_LIMIT,
     flagged: rec.flagged,
+    banEnabled,
   });
 }
 
 export async function onRequestGet({ request, env }) {
-  if (!(await ownerOK(request, env))) return json({ error: "unauthorized" }, 401);
   const url = new URL(request.url);
-  const day = validDay(url.searchParams.get("day"));
   const kv = storeOf(env);
-  if (!kv) return json({ ok: true, day, limit: DAILY_SCREENSHOT_LIMIT, totalUsers: 0, flaggedCount: 0, users: [] });
+
+  // Public non-PII switch read so the app knows whether capture ban is ON or in debug OFF mode.
+  if (url.searchParams.get("mode") === "config") {
+    const enabled = await getBanEnabled(kv);
+    return json({ ok: true, enabled, dailyScreenshotLimit: DAILY_SCREENSHOT_LIMIT }, 200, "public, max-age=30");
+  }
+
+  if (!(await ownerOK(request, env))) return json({ error: "unauthorized" }, 401);
+  const day = validDay(url.searchParams.get("day"));
+  const banEnabled = await getBanEnabled(kv);
+  if (!kv) return json({ ok: true, day, limit: DAILY_SCREENSHOT_LIMIT, banEnabled, totalUsers: 0, flaggedCount: 0, users: [] });
 
   let idx = [];
   try { const parsed = await kv.get(`capture:idx:${day}`, "json"); if (Array.isArray(parsed)) idx = parsed; } catch (_) {}
@@ -123,5 +159,5 @@ export async function onRequestGet({ request, env }) {
   });
 
   const flaggedCount = users.filter((u) => u.flagged).length;
-  return json({ ok: true, day, limit: DAILY_SCREENSHOT_LIMIT, totalUsers: users.length, flaggedCount, users });
+  return json({ ok: true, day, limit: DAILY_SCREENSHOT_LIMIT, banEnabled, totalUsers: users.length, flaggedCount, users });
 }

@@ -632,7 +632,11 @@
 
       <div class="pane" id="pane-audit" data-need-auth>
         <div class="card"><b>Screenshot &amp; Recording Guard</b><button class="ghost" id="capReload" style="float:right">Refresh</button>
-          <p class="hint">Daily screenshot and screen-recording counts per signed-in user (metadata only; no screen images stored). Screen recording is banned; users with <b>more than 20 screenshots in a day</b> are flagged automatically.</p>
+          <p class="hint">App-wide screen-recording ban &amp; screenshot limit (20/day). Turn OFF temporarily during debugging; turns back ON immediately with no app rebuild.</p>
+          <div style="display:flex;align-items:center;gap:10px;margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+            <b id="capBanState" style="flex:1">Ban: checking…</b>
+            <button class="ghost" id="capBanToggle" disabled>…</button>
+          </div>
           <label for="capDay">Date (UTC)</label><input id="capDay" type="date" style="max-width:200px">
           <div class="msg" id="capMsg"></div><div id="capList"></div>
         </div>
@@ -1646,6 +1650,15 @@
   // ---- Remote config ----
   var auditRows=[],auditSeq=0;
   function auditRender(){var q=$("auditFilter").value.toLowerCase().trim();var rows=auditRows.filter(function(a){return [a.action,a.detail,a.by].join(" ").toLowerCase().indexOf(q)>=0;});$("auditList").innerHTML=rows.length?rows.map(function(a){return '<div class="item"><div class="title">'+esc(a.action)+'</div><div class="body">'+esc(a.detail)+'</div><div class="meta">'+esc(a.by||"Admin")+' · '+esc(a.ts?new Date(a.ts).toLocaleString():"Time unavailable")+'</div></div>';}).join(""):'<p class="hint">'+(q?"No activity matches this filter.":"No recorded activity available.")+'</p>';}
+  var capBanEnabled=true;
+  function capRenderSwitch(){
+    var st=$("capBanState"), bt=$("capBanToggle");
+    if(!st||!bt)return;
+    st.textContent=capBanEnabled?"Ban: ON (app-wide)":"Ban: OFF (debug mode)";
+    st.style.color=capBanEnabled?"var(--ok)":"var(--red)";
+    bt.textContent=capBanEnabled?"Turn OFF (debug mode)":"Turn ON (ban active)";
+    bt.disabled=false;
+  }
   function capLoad(){
     var el=$("capList"); if(!el)return;
     var day=$("capDay").value || new Date().toISOString().slice(0,10);
@@ -1654,6 +1667,7 @@
     api("/api/capture-event?day="+encodeURIComponent(day)).then(function(x){
       if(!(auth&&auth.currentUser))return;
       if(x.s!==200){ say("capMsg","err",forbid(x)); return; }
+      if(typeof x.d.banEnabled==="boolean"){ capBanEnabled=x.d.banEnabled; capRenderSwitch(); }
       var users=Array.isArray(x.d.users)?x.d.users:[];
       var flagged=Number(x.d.flaggedCount||0);
       say("capMsg",flagged?"err":"",""+users.length+" user(s) on "+day+" · "+flagged+" flagged (>20 screenshots or recording).");
@@ -1663,6 +1677,16 @@
       }).join(""):'<p class="hint">No screenshot or recording events recorded for '+esc(day)+'.</p>';
     }).catch(function(){ say("capMsg","err","Could not load screenshot counts."); });
   }
+  if($("capBanToggle"))$("capBanToggle").onclick=function(){
+    var next=!capBanEnabled;
+    var msg=next?"Turn ON the app-wide screen-recording ban and 20/day screenshot limit?":"Turn OFF the screen-recording ban for debugging? Remember to turn it back ON when done.";
+    if(!confirm(msg))return;
+    $("capBanToggle").disabled=true;
+    api("/api/capture-event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"set_ban",enabled:next})}).then(function(x){
+      if(x.s===200&&x.d.ok){ capBanEnabled=!!x.d.enabled; capRenderSwitch(); say("capMsg","ok",capBanEnabled?"Ban is now ON (app-wide).":"Ban is now OFF (debug mode)."); }
+      else { $("capBanToggle").disabled=false; say("capMsg","err","Could not update switch: "+(x.d&&x.d.error||x.s)); }
+    }).catch(function(){ $("capBanToggle").disabled=false; say("capMsg","err","Sign in as owner first."); });
+  };
   if($("capReload"))$("capReload").onclick=capLoad;
   if($("capDay"))$("capDay").onchange=capLoad;
   function auditLoad(){capLoad();var seq=++auditSeq;auditRows=[];$("auditList").textContent="";say("auditMsg","","Loading activity…");api("/api/ai/admin/audit").then(function(x){if(seq!==auditSeq||!(auth&&auth.currentUser))return;if(x.s!==200){say("auditMsg","err",forbid(x));return;}auditRows=Array.isArray(x.d.audit)?x.d.audit:[];auditRender();say("auditMsg","","Showing "+auditRows.length+" recorded changes.");}).catch(function(){if(seq===auditSeq)say("auditMsg","err","Activity could not be loaded. Try Refresh.");});}

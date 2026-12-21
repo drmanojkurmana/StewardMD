@@ -78,5 +78,43 @@ test("terms.html, capture-guard.js, and admin/index.html enforce and display pol
   const adm = fs.readFileSync(path.resolve("admin/index.html"), "utf8");
   assert.match(adm, /Screenshot &amp; Recording Guard/);
   assert.match(adm, /\/api\/capture-event\?day=/);
+  assert.match(adm, /capBanToggle/);
   assert.match(adm, /FLAGGED/);
+  assert.match(cg, /var wantSecure = banEnabled;/);
+  assert.match(cg, /mode=config/);
+});
+
+test("capture-event: ban defaults ON, owner-only set_ban toggles OFF for debugging", async () => {
+  const kv = memKv();
+  const env = { MAIK_KV: kv, UPDATES_ADMIN_TOKEN: "adm-tok" };
+
+  // Default ON
+  const cfg1 = await (await onRequestGet({ request: new Request("https://stewardmd.in/api/capture-event?mode=config"), env })).json();
+  assert.equal(cfg1.enabled, true);
+  assert.equal(cfg1.dailyScreenshotLimit, 20);
+
+  // Non-owner cannot flip switch
+  const deny = await onRequestPost({
+    request: new Request("https://stewardmd.in/api/capture-event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "set_ban", enabled: false }),
+    }),
+    env,
+  });
+  assert.equal(deny.status, 401);
+
+  // Owner flips OFF for debugging
+  const offRes = await (await onRequestPost({
+    request: new Request("https://stewardmd.in/api/capture-event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Admin-Token": "adm-tok" },
+      body: JSON.stringify({ action: "set_ban", enabled: false }),
+    }),
+    env,
+  })).json();
+  assert.equal(offRes.enabled, false);
+
+  const cfg2 = await (await onRequestGet({ request: new Request("https://stewardmd.in/api/capture-event?mode=config"), env })).json();
+  assert.equal(cfg2.enabled, false);
 });

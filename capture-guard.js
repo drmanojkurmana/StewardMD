@@ -44,6 +44,7 @@
 
   var DEBOUNCE_MS = 80, TOAST_GAP_MS = 4000;
   var plugin = null, platform = "", timer = 0, visible = false, secureSent = null, lastToast = 0, lastLang = "en";
+  var banEnabled = true, lastCaptured = false; // default ON (app-wide) unless admin toggles OFF for debugging
 
   function findPlugin() {
     var C = W.Capacitor;
@@ -71,7 +72,7 @@
     p.setAttribute(ATTR, !pos || pos === "static" ? "s" : "p");
   }
 
-  // One pass: mark containers, work out whether a real image is on screen, drive FLAG_SECURE.
+  // One pass: mark containers, work out whether a real image is on screen, drive app-wide FLAG_SECURE.
   function scan() {
     timer = 0;
     var imgs = D.getElementsByTagName("img"), any = false, lang = "en";
@@ -87,9 +88,11 @@
     }
     visible = any;
     lastLang = lang;
-    if (platform === "android" && secureSent !== any) {
-      secureSent = any;
-      try { plugin.setSecure({ secure: any }); } catch (e) {}
+    // App-wide FLAG_SECURE on Android when ban is ON; OFF during admin debug mode.
+    var wantSecure = banEnabled;
+    if (platform === "android" && secureSent !== wantSecure) {
+      secureSent = wantSecure;
+      try { plugin.setSecure({ secure: wantSecure }); } catch (e) {}
     }
     return any;
   }
@@ -122,11 +125,27 @@
 
   var lastRecState = false;
   function setCaptured(on) {
-    var flag = !!on;
-    D.documentElement.classList.toggle(ON, flag);
-    if (flag) ensureRecBlock();
-    if (flag && !lastRecState) reportEvent("recording");
-    lastRecState = flag;
+    lastCaptured = !!on;
+    var showBan = banEnabled && lastCaptured;
+    D.documentElement.classList.toggle(ON, showBan);
+    if (showBan) ensureRecBlock();
+    if (showBan && !lastRecState) reportEvent("recording");
+    lastRecState = showBan;
+  }
+
+  function syncConfig() {
+    try {
+      return fetch("/api/capture-event?mode=config", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && typeof d.enabled === "boolean") {
+            banEnabled = d.enabled;
+            setCaptured(lastCaptured);
+            scan();
+          }
+          return banEnabled;
+        }).catch(function () { return banEnabled; });
+    } catch (e) { return Promise.resolve(banEnabled); }
   }
 
   function localShotCount() {
@@ -141,6 +160,7 @@
 
   function onScreenshot() {
     scan();
+    if (!banEnabled) return; // debug mode ON in admin console — allow unobstructed screenshots
     var localN = localShotCount();
     reportEvent("screenshot").then(function (res) {
       var n = (res && typeof res.screenshots === "number") ? res.screenshots : localN;
@@ -186,14 +206,15 @@
     W.addEventListener("scroll", schedule, { capture: true, passive: true });
     W.addEventListener("resize", schedule);
     W.addEventListener("load", schedule, true); // img load events, captured at window
-    D.addEventListener("visibilitychange", schedule);
+    D.addEventListener("visibilitychange", function () { if (!D.hidden) syncConfig(); schedule(); });
+    syncConfig();
     scan();
     return true;
   }
 
   W.SMD_CaptureGuard = {
-    start: start, scan: scan, onScreenshot: onScreenshot, setCaptured: setCaptured,
-    state: function () { return { active: !!plugin, platform: platform, visible: visible, secure: secureSent, lang: lastLang, dailyShotLimit: DAILY_SHOT_LIMIT }; },
+    start: start, scan: scan, syncConfig: syncConfig, onScreenshot: onScreenshot, setCaptured: setCaptured,
+    state: function () { return { active: !!plugin, platform: platform, visible: visible, secure: secureSent, lang: lastLang, banEnabled: banEnabled, dailyShotLimit: DAILY_SHOT_LIMIT }; },
     DAILY_SHOT_LIMIT: DAILY_SHOT_LIMIT,
     MSG: MSG
   };
