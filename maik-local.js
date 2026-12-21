@@ -2052,7 +2052,8 @@
   }
   function protoFam(id) { return String(id || "").replace(/-(?:india|international)$/, ""); }
   function nearOk(id, q, big) {
-    return !!id && (big || !other(q)) && !(/overdose|poison/.test(id) && !TAKEN.test(q))
+    // "verapamil overdose, complete heart block": the illness card is the poison's effect, so it does not block the overdose page.
+    var tox = /overdose|poison/.test(id); return !!id && (big || !other(q) || (tox && TAKEN.test(q))) && !(tox && !TAKEN.test(q))
       && !(id === "acute-conjunctivitis" && /\b(?:stye|styes|hordeolum|chalazion|eye ?lids?|lid)\b/i.test(q))
       && !(/bleeding$/.test(id) && !/\b(?:bleed\w*|blood|mela?ena|ha?emat\w+|ha?emorrh\w*)\b/i.test(q.replace(RULED_OUT, " ")));   // "INR 7, no bleed" found the page that gives PCC
   }
