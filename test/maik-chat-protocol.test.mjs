@@ -972,3 +972,26 @@ test("model pick: the prompt has page titles only, no summaries, and asks for th
     for (const [id] of mpCand) { const p = P.find((x) => x.id === id); assert.ok(p); assert.doesNotMatch(prompt, new RegExp(p.summary.slice(0, 40).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), id + " summary leaked"); }
   } finally { onFlag(); mock.restore(); }
 });
+
+test("review of PR 3182: normal breathing is not anaphylaxis, a past stroke blocks lysis, ASV is not given for snakes it cannot treat (2026-12-21)", async () => {
+  for (const q of ["22m hives after prawns, breathing normally, bp 120/80", "22m hives, wheeze absent", "hives all over, throat clear, breathing is normal"]) assert.equal(chat(q)[0], "urticaria-and-angioedema", q);
+  for (const q of ["20f hives and wheeze after peanut", "hives after prawns, breathing difficulty", "hives with wheeze but bp fine"]) assert.equal(chat(q)[0], "anaphylaxis", q);
+  const f = (q, h = []) => L.factAnswer({ question: q, history: h });
+  assert.equal(await f("cath lab 4 hours away, can we lyse?", [{ q: "58m STEMI 2 hours, ischemic stroke 2 months ago", a: "" }]), "");
+  assert.match(await f("cath lab 4 hours away, can we lyse?", [{ q: "58m STEMI 2 hours", a: "" }]), /thrombolyse now/);
+  for (const q of ["confirmed hump-nosed pit viper bite, bleeding gums", "confirmed sea snake bite, bleeding gums", "sea snake bite, ptosis"]) {
+    const a = await f(q); assert.doesNotMatch(a, /give antivenom \(ASV\) IV now/, q); assert.match(a, /does not neutralise hump-nosed pit viper or sea snake venom/, q);
+  }
+  assert.doesNotMatch(await f("bleeding gums now", [{ q: "hump nosed viper bite 2 hours ago", a: "" }]), /give antivenom/);
+  assert.match(await f("snake bite, swelling up to knee, bleeding gums"), /affecting the blood[\s\S]*10 vials/);
+});
+test("the page's kidney answer for a bisphosphonate keeps the Drug Database warning for other drugs (review of PR 3182, 2026-12-21)", async () => {
+  const head = "**Caution at this kidney function. Zoledronic acid is contraindicated at a GFR of 35 or less, and alendronate is cautioned.**\n- x";
+  const s = { text: "**Check first: StewardMD drug safety**\n- **Alendronate in kidney disease:** not recommended below 35.\n- **Diclofenac in kidney disease:** avoid in advanced renal disease.", bad: ["alendronate", "diclofenac"], dosed: ["alendronate"], only: null };
+  const k = L.keepOthers(s, head);
+  assert.match(k.text, /Diclofenac in kidney disease/); assert.doesNotMatch(k.text, /Alendronate in kidney disease/);
+  assert.deepEqual(k.bad, ["diclofenac"]); assert.deepEqual(k.dosed, []);
+  assert.equal(L.keepOthers({ text: "**Check first: StewardMD drug safety**\n- **Alendronate in kidney disease:** caution.", bad: [], dosed: [], only: null }, head), null);
+  const asth = L.keepOthers({ text: "**Check first: StewardMD drug safety**\n- **Propranolol in asthma:** avoid.", bad: ["propranolol"], dosed: [], only: null }, head);
+  assert.match(asth.text, /Propranolol in asthma/);
+});
