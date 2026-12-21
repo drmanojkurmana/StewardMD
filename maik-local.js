@@ -1136,7 +1136,7 @@
       // A bigger window the device then refuses falls back to the proven size rather than failing.
       var base = pk.nCtx || 4096, want = wantCtx(packId, pk, _mem);
       return want > base ? loadAt(want).catch(function () { return loadAt(base); }) : loadAt(base);
-    }).then(function () { _loadedPack = packId; if (loadOpts && loadOpts._diag) loadOpts._diag.loadMs = Math.max(0, Date.now() - loadOpts._diag.t0); if (_engine !== "mlx") fetchDraftOnce(packId); return null; }, function (err) {
+    }).then(function () { _loadedPack = packId; try { localStorage.removeItem("smd_maik_loadfail:" + packId); } catch (e) {} if (loadOpts && loadOpts._diag) loadOpts._diag.loadMs = Math.max(0, Date.now() - loadOpts._diag.t0); if (_engine !== "mlx") fetchDraftOnce(packId); return null; }, function (err) {
       /* MLX NEVER COSTS AN ANSWER. Any MLX load failure (too little memory, a runtime that rejects the
        * files) switches this pack back to llama.cpp for the session and loads the GGUF instead. The
        * MLX files are NOT deleted here: a failure is not proof they are corrupt, and the GGUF must
@@ -1165,6 +1165,17 @@
       var code = String((err && (err.code || err.message)) || "");
       if (/model-corrupted|corrupt|failed to load/i.test(code)) {
         _loadedPack = null;
+        // llama.cpp also refuses a good file when the phone is short of memory (photo just taken), and
+        // deleting on that cost the owner a 2.5 GB re-download twice (2026-12-22). Delete only on the
+        // second failure in a row of a text-only load; the first failure keeps the file.
+        var FK = "smd_maik_loadfail:" + packId, fails = 0;
+        try { fails = (parseInt(localStorage.getItem(FK), 10) || 0) + 1; localStorage.setItem(FK, String(fails)); } catch (e) {}
+        if (fails < 2 || (loadOpts && loadOpts.vision)) {
+          var e1 = new Error("Could not load the on-device model just now, usually because the phone is short of memory. Close some apps and ask again, or use MaiK Cloud.");
+          e1.code = "load-failed";
+          throw e1;
+        }
+        try { localStorage.removeItem(FK); } catch (e) {}
         try { if (M.remove) M.remove(packId); } catch (e) {}
         var e2 = new Error("model-corrupted");
         e2.code = "model-corrupted";
@@ -3914,6 +3925,7 @@
         return { error: "Not enough free memory to load the on-device model right now (" + mm[1] +
                         " MB free, " + mm[2] + " GB needed). Close some apps and try again, or use MaiK Cloud." };
       }
+      if (e && e.code === "load-failed") return { error: msg };   // a sentence the doctor can act on, file kept
       // Otherwise surface the plugin's stable error code; the UI maps it to copy.
       return { error: String((e && (e.code || e.message)) || e || "local-failed") };
     }).then(function (out) {
