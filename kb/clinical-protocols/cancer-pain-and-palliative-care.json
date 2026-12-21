@@ -1,0 +1,119 @@
+{
+ "id": "cancer-pain-and-palliative-care",
+ "title": "Cancer pain and palliative care",
+ "subject": "haematology-oncology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Cancer pain and palliative care",
+  "cancer pain",
+  "palliative care",
+  "Oncology pain",
+  "Opioid titration",
+  "Palliative medicine",
+  "Breakthrough pain"
+ ],
+ "summary": "Assess pain severity and mechanism (nociceptive vs neuropathic), prescribe oral morphine around-the-clock (never PRN-only) for moderate-to-severe cancer pain with a 1/6th total-daily-dose breakthrough rescue, ALWAYS co-prescribe a stimulant laxative (senna/bisacodyl) with every opioid, and switch to fentanyl or buprenorphine in severe renal failure.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Pain affects 60 to 80% of advanced cancer patients; classify as somatic (aching/well-localised bone pain), visceral (deep cramping), or neuropathic (burning/shooting/electric).",
+    "Screen for palliative emergencies: malignant spinal cord compression (back pain + leg weakness), pathologic fracture, bowel obstruction, hypercalcaemia, or severe dyspnoea.",
+    "Assess total pain (physical, psychological, social, spiritual) and concurrent symptoms (nausea, constipation, delirium, breathlessness)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Rate baseline and worst pain (0 to 10 NRS) and identify neuropathic vs bone/visceral components.",
+    "Start scheduled around-the-clock (by-the-clock) oral analgesics per the modified WHO ladder, never leave chronic severe cancer pain on 'PRN only'.",
+    "ALWAYS prescribe a prophylactic stimulant laxative (senna or bisacodyl) on Day 1 of starting any opioid (tolerance NEVER develops to opioid constipation!).",
+    "Check eGFR/creatinine before choosing morphine (active M6G metabolite accumulates in renal failure causing neurotoxicity/myoclonus)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Baseline RFT/eGFR (critical for opioid selection), LFT, serum calcium, and imaging targeted to new focal bone/back pain (MRI spine if cord compression suspected)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Step 1 (Mild pain, NRS 1 to 3): Paracetamol and/or NSAIDs (short-term, gastroprotection, monitor kidneys).",
+    "Step 2 (Moderate, NRS 4 to 6): Weak opioid (tramadol) OR low-dose strong opioid (low-dose oral morphine, now preferred over weak opioids by WHO/ESMO).",
+    "Step 3 (Severe, NRS 7 to 10): Strong pure mu-opioid agonist (no ceiling effect), Oral Morphine IR (q4h) to titrate, then convert total 24-h dose to Morphine SR q12h PLUS Morphine IR breakthrough rescue = 1/6th (10 to 20%) of total 24-h dose q1 to 4h PRN.",
+    "Step 4 (Refractory focal pain): Interventional nerve blocks (coeliac plexus block for pancreatic cancer), palliative radiotherapy (single 8 Gy fraction for painful bone metastases), or intrathecal analgesia.",
+    "Adjuvants: Neuropathic pain -> pregabalin/gabapentin or duloxetine/amitriptyline; Bone/nerve-compression/brain-oedema pain -> dexamethasone; Cancer dyspnoea -> low-dose oral/SC morphine (NOT benzodiazepines alone)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Pain crisis unresponsive to oral titration (admit for IV/SC opioid titration), spinal cord compression, pathologic fracture, malignant bowel obstruction, or opioid neurotoxicity (myoclonus, delirium, RR <10 -> naloxone/opioid rotation).",
+    "Early palliative care referral for all metastatic or symptom-burdened cancer patients."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing morphine 'PRN only' instead of scheduled around-the-clock + 1/6th breakthrough dosing.",
+    "Forgetting a stimulant laxative with opioids (or giving bulk psyllium husk, which worsens opioid faecal impaction).",
+    "Putting a transdermal fentanyl patch on an opioid-naive patient for acute pain (delayed 12 to 24 h onset causes fatal respiratory depression) or using oral morphine in ESRD."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Oral Morphine IR (opioid-naive titration, eGFR >=30)",
+   "dose": "Start 5 to 10 mg PO q4h around-the-clock + 5 mg PO q1 to 2h PRN breakthrough (older/frail: start 2.5 to 5 mg q4h). Once stable, switch to Morphine SR (e.g., 30 mg PO q12h) + IR rescue = 1/6th of 24-h dose (10 mg PO PRN)."
+  },
+  {
+   "name": "Transdermal Fentanyl patch (stable chronic pain only, renal-safe, less constipation; AVOID in opioid-naive or severe cachexia)",
+   "dose": "12 to 25 mcg/h patch q72h (takes 12 to 24 h to reach steady state, give IR rescue initially; ~25 mcg/h about 60 mg/day oral morphine)."
+  },
+  {
+   "name": "Mandatory OIC prophylaxis (start Day 1)",
+   "dose": "Senna 15 mg PO nocte (or Bisacodyl 5 to 10 mg PO nocte) +/- PEG 3350 17 g PO OD (AVOID bulk-forming psyllium in opioid constipation!)."
+  },
+  {
+   "name": "Neuropathic adjuvants",
+   "dose": "Pregabalin 75 to 150 mg PO BID OR Gabapentin 300 mg PO nocte->TID OR Duloxetine 30 to 60 mg PO OD. Bone/oedema pain: Dexamethasone 4 to 8 mg PO morning."
+  },
+  {
+   "name": "Antiemetic (first 5 to 7 days of opioid start)",
+   "dose": "Metoclopramide 10 mg PO TDS or Haloperidol 0.5 to 1.5 mg PO nocte."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Oral Morphine IR 0.2 to 0.3 mg/kg PO q4h from 1 year of age (titrate to comfort; infants need a lower specialist dose) + stimulant laxative."
+  },
+  {
+   "name": "Kidney disease (eGFR <30 mL/min)",
+   "dose": "AVOID morphine and codeine (M3G/M6G neurotoxicity/sedation), use Fentanyl (IV/SC/transdermal) or Buprenorphine (transdermal) instead."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Short-term morphine/fentanyl under specialist care if severe maternal cancer pain; monitor newborn for neonatal abstinence."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ESMO",
+   "title": "Management of cancer pain in adult patients: ESMO Clinical Practice Guidelines",
+   "year": 2018,
+   "url": "https://doi.org/10.1093/annonc/mdy152"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

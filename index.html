@@ -25,7 +25,7 @@
 <!-- Fleet crash/error telemetry: registers global error + unhandledrejection handlers FIRST (before the
      app) so silent crashes are reported to /api/clientlog. Metadata only, never PHI. -->
 <script src="/client-errors.js?v=clog2"></script>
-<script src="/fastup-lazy.js?v=fl6-ld1"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1-cxb1-hs1-ld1-tokx1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
+<script src="/fastup-lazy.js?v=fl6-ld1-nopilot1-lazyparity1"></script><script src="/lazy-boot.js?v=lb3-on2-rdfon1-cxb1-hs1-ld1-tokx1-kbtabs1-lazyparity1"></script><script src="/fastup-blur.js?v=fb3" defer></script>
 <script src="/fastup-css.js?v=fc1" defer></script>
 <!-- Google Identity Services — required for the in-menu Google sign-in button to render. -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -61,14 +61,14 @@
 <!-- The header, tab bar and home tools draw their icons from this font. Fetched early so the splash can
      wait for it: revealing home before it loaded made every icon pop in a beat after the splash lifted. -->
 <link rel="preload" href="/assets/fonts/material-symbols-rounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/redesign-system.css?v=hit1-spheretiles2-splashv2e-betachip1-darksphere1-appfeel1-energy1-icons1-fr1-live1-knife1-ox2-alltools1-maikmark3-glow20-atkinson1-facts1-dens1-homefix1-bannermd1-home10b-ns2-hdr1-thm1-a11y2-calmfocus1-nosel1-ipadhdr1-notesp1">
+<link rel="stylesheet" href="/redesign-system.css?v=hit1-spheretiles2-splashv2e-betachip1-darksphere1-appfeel1-energy1-icons1-fr1-live1-knife1-ox2-alltools1-maikmark3-glow20-atkinson1-facts1-dens1-homefix1-bannermd1-home10b-ns2-hdr1-thm1-a11y2-calmfocus1-nosel1-ipadhdr1-notesp1-tilefix1">
 <!-- Refined clinical look for INNER screens only (never #homeV2; owner 2026-10-12). Class smd-refined on <html> is set below; localStorage smd_refined="0" turns it off. -->
 <link rel="stylesheet" href="/refined.css?v=rf1-noempty1">
 <!-- Native-app behaviour app-wide (no tap flash, no double-tap zoom, no selectable buttons, no page rubber-band). Owner 2026-10-16. localStorage smd_native_feel=0 turns it off. -->
 <link rel="stylesheet" href="/native-feel.css?v=nf1-calmfocus1-nosel1-and1"><link rel="stylesheet" href="/ui-refine.css?v=uir1"><link rel="stylesheet" href="/tablet-fit.css?v=tf6-ipad2"><link rel="stylesheet" href="/ipad-native.css?v=ipn1"><link rel="stylesheet" href="/ipad-clinical.css?v=ipm2-dcnative2"><link rel="stylesheet" href="/ipad-knowledge.css?v=ipm5-top1"><link rel="stylesheet" href="/ipad-hospital.css?v=ipm2"><link rel="stylesheet" href="/ipad-learning.css?v=ipm2"><link rel="stylesheet" href="/ipad-specialty.css?v=ipm2"><link rel="stylesheet" href="/ipad-care.css?v=ipm3"><link rel="stylesheet" href="/ipad-account.css?v=ipm2"><script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script><script>try{if(localStorage.getItem("smd_native_feel")==="0")document.documentElement.classList.add("no-native-feel")}catch(e){}</script><script>try{if(localStorage.getItem("smd_ui_refine")==="0")document.documentElement.classList.add("no-ui-refine")}catch(e){}</script>
 <link rel="stylesheet" href="/motion.css?v=gold1-pf2">
-<link rel="stylesheet" href="/smd-tab-glide.css?v=tg4">
-<link rel="stylesheet" href="/liquid-header.css?v=lqh7">
+<link rel="stylesheet" href="/smd-tab-glide.css?v=tg9">
+<link rel="stylesheet" href="/liquid-header.css?v=lqh9">
 <script src="/smd-num.js?v=num2" defer></script>
 <!-- B2 privacy mode (window.SMD_PRIVACY_MODE; not privacy-config.js's SMD_PRIVACY): one tap in the home header masks patient names, IDs, phones and photos ON
      SCREEN. Presentation only: data, print, export and share are untouched. Kill switch smd_privacy_mode_enabled="0". -->
@@ -107,18 +107,18 @@ try{var _sq=location.search||"";var _sv=!/[?&]splashv2=0\b/.test(_sq)&&(/[?&]spl
 <link rel="stylesheet" href="/protocol-maker.css?v=pm2-fr1-ic2">
 <link rel="stylesheet" href="/fundx.css?v=sar1-fr1-ipad1">
 <link rel="stylesheet" href="/kardiox.css?v=kx7-dark-fr2">
-<link rel="stylesheet" href="/kardiox-screens.css?v=kx7-fr1-pf2-paywallcut2-xend1">
+<link rel="stylesheet" href="/kardiox-screens.css?v=kx7-fr1-pf2-paywallcut2-xend1-kxliv2">
 <link rel="stylesheet" href="/thorex.css?v=tx2">
 <link rel="stylesheet" href="/thorex-screens.css?v=tx13-fr1-pf1-xend1">
 <link rel="stylesheet" href="/sknx-screens.css?v=sx18-calm-fr1-ns1">
-<link rel="stylesheet" href="/insulin.css?v=ins15-fr1-ipad1-ns1">
+<link rel="stylesheet" href="/insulin.css?v=ins15-fr1-ipad1-ns1-gatefl1-ins10v2">
 <link rel="stylesheet" href="/clinix.css?v=cx20b927-prac1-osce2-skfind1-ipad2-ns1-nofab1-fu1-rdf2-pres1-rdf9">
-<link rel="stylesheet" href="/surgx.css?v=sg9-bkenc-md1-ipad1-ipad2-allspec1-polish2-cxhome2-ns1-vid1-bold1-ipad3-sec2-atlas1-fs1-scribe5">
+<link rel="stylesheet" href="/surgx.css?v=sg9-bkenc-md1-ipad1-ipad2-allspec1-polish2-cxhome2-ns1-vid1-bold1-ipad3-sec2-atlas1-fs1-scribe5-sgxliv1">
 <link rel="stylesheet" href="/pglog.css?v=pgl5-guestbar-quick1-fr1-easy1-pf1-ipad3-ns1">
 <link rel="stylesheet" href="/cme.css?v=cme2">
 <link rel="stylesheet" href="/govschemes.css?v=gs2-browse-r2a">
 <link rel="stylesheet" href="/icd.css?v=icd1-ipad3-off1">
-<link rel="stylesheet" href="/ref-ui.css?v=r2a-off1-nosel1">
+<link rel="stylesheet" href="/ref-ui.css?v=r2a-off1-nosel1-srchfix1">
 <!-- App-wide Liquid Glass appearance (Display & Accessibility → App appearance). Sets
      html[data-appearance] before paint so glass surfaces don't flash. ICU/GHIS never touched. -->
 <link rel="stylesheet" href="/appearance.css?v=appx6-flatsquare-kbglass1-rd1-km1-notile1-brands2-read1-uia2-solidsheet1-glassb1">
@@ -285,7 +285,7 @@ body.smd-ddi-open #infFab,
 body.smd-ddi-open .ghis-ward-fab,
 body.smd-ddi-open #smdBackToTop{display:none!important}
 </style>
-<link rel="stylesheet" href="/maik-polish.css?v=mkcomposer1-chip1-side1-side2-audA-audB-fr1-mkclose1-tblscroll1-glass1-convo1002-ipad1-ipad3-mkroll1-mkgroup1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-freecheck1-aitiers1-nofold1"><link rel="stylesheet" href="/maik-proof.css?v=mkproof4">
+<link rel="stylesheet" href="/maik-polish.css?v=mkpremium11-mkgreen1-mkresplain1-mkroyalsend1-chip1-side1-side2-audA-audB-fr1-mkclose1-tblscroll1-glass1-convo1002-ipad1-ipad3-mkroll1-mkgroup1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-freecheck1-aitiers1-nofold1"><link rel="stylesheet" href="/maik-proof.css?v=mkproof4">
 <link rel="stylesheet" href="/prescription-mobile.css?v=rxfull1-fr1-ipad1">
 <style>/* Boot splash first paint. Its full styles sit after the markup in <body>, and a device recording
    (2026-10-03) caught ~300ms of the unstyled splash (giant black mark on light) before they parsed. Until
@@ -348,7 +348,9 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
    700ms so it never looks stuck. localStorage smd_splash_fast="0" restores the old pace.
    Signed-in clinicians are the exception (owner 2026-10-30): the personalised script below turns the
    fast path back off, so they get the logo intro and then the welcome-back screen on every open. */
-(function(){try{var s=document.getElementById("smdBootSplash");if(!s)return;s.classList.add("sbs-dark");var L=window.localStorage,fast=false;try{var C0=window.Capacitor;if(C0&&(typeof C0.isNativePlatform==="function"?C0.isNativePlatform():(C0.platform&&C0.platform!=="web"))&&L.getItem("smd_launch_logo")!=="0")s.classList.add("sbs-held");}catch(e){}try{fast=L.getItem("smd_splash_fast")!=="0"&&!!(L.getItem("smd_boot_seen")||L.getItem("stewardmd_account")||L.getItem("stewardmd_guest_used"));}catch(e){}if(fast){window.__smdBootFast=1;s.classList.add("sbs-fast");}}catch(e){}})();</script>
+(function(){try{var s=document.getElementById("smdBootSplash");if(!s)return;s.classList.add("sbs-dark");var L=window.localStorage,fast=false;try{fast=L.getItem("smd_splash_fast")!=="0"&&!!(L.getItem("smd_boot_seen")||L.getItem("stewardmd_account")||L.getItem("stewardmd_guest_used"));}catch(e){}/* Live formation (owner 2026-12-22): the held finished-mark state is only for fast opens.
+   A full intro (first open, signed-in welcome) must actually draw, so it is never held. */
+try{var C0=window.Capacitor;if(fast&&C0&&(typeof C0.isNativePlatform==="function"?C0.isNativePlatform():(C0.platform&&C0.platform!=="web"))&&L.getItem("smd_launch_logo")!=="0")s.classList.add("sbs-held");}catch(e){}if(fast){window.__smdBootFast=1;s.classList.add("sbs-fast");}}catch(e){}})();</script>
 <script>/* Personalised boot splash (flag smd-splash-v2). Reads the SAME account record the sidebar and
    profile sheet read — localStorage "stewardmd_account" (.name/.email/.picture, mirrored from the
    Firebase user by account.js) — because Firebase has not booted this early. Signed-in users only;
@@ -376,7 +378,7 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
   /* Owner 2026-10-30: a signed-in clinician gets BOTH screens on every open (logo intro, then the
      welcome-back screen). The fast later-open pace lifted the splash at 0.7s, before screen 2 ever
      appeared, so it is switched off here and the shared 3s window applies. */
-  window.__smdBootFast=0;window.__smdBootPersonal=1;s.classList.remove("sbs-fast");
+  window.__smdBootFast=0;window.__smdBootPersonal=1;s.classList.remove("sbs-fast");s.classList.remove("sbs-held");
   /* SEQUENCE: the classic frame holds a beat, then crossfades into the personalised phase 2
      (avatar, name, glass foot), which stays within the boot script's three-second total and
      Face ID / PIN fires by itself. Both screens are passive: no button, no hold. */
@@ -438,26 +440,27 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
   #smdBootSplash.sbs-dark .sbs-maik-dark{display:inline-block}
   @keyframes sbsBar{0%{transform:translateX(-130%)}100%{transform:translateX(340%)}}
   @keyframes sbsLogoTrace{to{stroke-dashoffset:0}}
-  /* Signature Trace: the existing solid 107px mark is present from the first frame. The
-     pearl highlight traces over a lighter base that settles into the original colour. */
+  /* Live logo formation (owner 2026-12-21, slowed 35%): the three exact strokes trace
+     first and the solid mark fills in as they complete, inside the existing classic intro.
+     Wordmark, tagline, bar and foot stay fully present; held/fast/reduced-motion unchanged. */
   #smdBootSplash .sbs-logo,#smdBootSplash .sbs-mark{animation:none;opacity:1}
   /* Selected variant 5 for light mode: focus settles, then a soft reflection crosses. */
-  #smdBootSplash:not(.sbs-dark) .sbs-logo{animation:sbsQuietFocus 2.4s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+  #smdBootSplash:not(.sbs-dark) .sbs-logo{animation:sbsQuietFocus 3.24s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
   #smdBootSplash .sbs-reflection{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.65;-webkit-mask:url(/logo.png) center/contain no-repeat;mask:url(/logo.png) center/contain no-repeat}
-  #smdBootSplash .sbs-reflection::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 30%,#dbeaff88 42%,#fff 49%,#fff 51%,#dbeaff88 58%,transparent 70%);animation:sbsQuietReflection 2.4s ease-in-out both;animation-play-state:paused}
+  #smdBootSplash .sbs-reflection::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 30%,#dbeaff88 42%,#fff 49%,#fff 51%,#dbeaff88 58%,transparent 70%);animation:sbsQuietReflection 3.24s ease-in-out both;animation-play-state:paused}
   #smdBootSplash.sbs-dark .sbs-reflection{display:none}
-  #smdBootSplash:not(.sbs-dark) .sbs-logo-trace{display:none}
-  #smdBootSplash .sbs-logo-trace{--sbs-halo:rgba(188,215,255,.95);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo));animation:sbsSignatureGlow 2.4s cubic-bezier(.4,0,.2,1) both;animation-play-state:paused;shape-rendering:geometricPrecision;pointer-events:none}
+  #smdBootSplash:not(.sbs-dark) .sbs-logo-trace{display:block;color:#0e6e63;--sbs-halo:rgba(14,110,99,.35)}
+  #smdBootSplash .sbs-logo-trace{--sbs-halo:rgba(188,215,255,.95);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo));animation:sbsSignatureGlow 3.24s cubic-bezier(.4,0,.2,1) both;animation-play-state:paused;shape-rendering:geometricPrecision;pointer-events:none}
   #smdBootSplash.sbs-dark .sbs-logo-trace{--sbs-halo:rgba(206,225,255,1);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo))}
-  #smdBootSplash.sbs-dark .sbs-mark{background:#9bb5ae;animation:sbsSignatureFillDark 1.35s ease-in-out both;animation-play-state:paused}
+  #smdBootSplash.sbs-dark .sbs-mark{background:#9bb5ae;animation:sbsSignatureFillDark 1.82s ease-in-out both;animation-play-state:paused}
   #smdBootSplash.sbs-visible:not(.sbs-dark) .sbs-logo,#smdBootSplash.sbs-visible .sbs-mark,#smdBootSplash.sbs-visible .sbs-reflection::after{animation-play-state:running}
   #smdBootSplash.sbs-visible .sbs-logo-trace{animation-play-state:running}
-  #smdBootSplash .sbs-logo-trace path{stroke-width:6;animation-duration:calc(var(--sbs-trace-duration) * .72);animation-delay:calc(var(--sbs-trace-delay) * .72)}
+  #smdBootSplash .sbs-logo-trace path{stroke-width:6;animation-duration:calc(var(--sbs-trace-duration) * .97);animation-delay:calc(var(--sbs-trace-delay) * .97)}
   /* Variant 1 for dark mode keeps the pearl light on the contour, without a background aura. */
   @keyframes sbsSignatureGlow{0%,35%{opacity:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo))}48%,58%{opacity:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px var(--sbs-halo)) drop-shadow(0 0 14px var(--sbs-halo))}100%{opacity:0;filter:drop-shadow(0 0 0 transparent)}}
-  @keyframes sbsQuietFocus{0%{filter:blur(1.6px);transform:scale(.96);opacity:.45}30%,100%{filter:blur(0);transform:scale(1);opacity:1}}
+  @keyframes sbsQuietFocus{0%{filter:blur(1.6px);transform:scale(.96);opacity:0}38%{filter:blur(.6px);transform:scale(.985);opacity:.55}62%,100%{filter:blur(0);transform:scale(1);opacity:1}}
   @keyframes sbsQuietReflection{0%,22%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
-  @keyframes sbsSignatureFillDark{0%,12%{background:#9bb5ae}100%{background:#4b9e8d}}
+  @keyframes sbsSignatureFillDark{0%,12%{background:#9bb5ae;opacity:0}60%{opacity:1}100%{background:#4b9e8d;opacity:1}}
   @media (prefers-reduced-motion:reduce){
     #smdBootSplash .sbs-bar>span{animation-duration:2.2s}
     #smdBootSplash:not(.sbs-dark) .sbs-logo,#smdBootSplash .sbs-mark{animation:none;opacity:1}
@@ -642,7 +645,7 @@ try{requestAnimationFrame(function(){requestAnimationFrame(function(){window.__s
     /* the native launch logo view over the web view goes now: this splash shows the same mark at the same spot */
     try{if(P.SmdDevice&&P.SmdDevice.launchLogo){var rl=P.SmdDevice.launchLogo({up:false});if(rl&&rl.catch)rl.catch(function(){});}}catch(e){}
     /* the stroke ticks belong to the stroke draw: none when the splash starts from the finished mark */
-    if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[468,"light"],[936,"medium"],[1190,"heavy"],[1260,"heavy"],[1560,"success"]].forEach(function(b){
+    if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[632,"light"],[1264,"medium"],[1607,"heavy"],[1701,"heavy"],[2106,"success"]].forEach(function(b){
       setTimeout(function(){try{if(document.hidden)return;var H=window.SMD_HAPTICS;if(H&&H[b[1]])return H[b[1]]();var Hp=(C.Plugins||{}).Haptics;if(!Hp)return;
         if(b[1]==="success")Hp.notification({type:"SUCCESS"});else Hp.impact({style:b[1].toUpperCase()});}catch(e){}},b[0]);});
   }catch(e){}}
@@ -2327,7 +2330,7 @@ window.openExternal = function (u) {
   </div>
 </div>
 
-<script src="/native-bridge.js?v=nb-pdf4-scribe18-frs1-ondev2-edge4-ondev3-wg1-add1-alts1-rmdtout1-rod5-segs1-hap1-boot1-fc1-rpdf4-ll1-p1calc1-hap1-erp2-svfb1-dsh1-watchreceipt2" defer></script>
+<script src="/native-bridge.js?v=erp10-nb-pdf4-scribe18-frs1-ondev2-edge4-ondev3-wg1-add1-alts1-rmdtout1-rod5-segs1-hap1-boot1-fc1-rpdf4-ll1-p1calc1-hap1-erp2-svfb1-dsh1-watchreceipt2" defer></script>
 <!-- Server-driven fleet controls: force-upgrade floor, maintenance mode, remote banners, feature flags.
      Loads after native-bridge so /api/config routes correctly on native. Fail-open. -->
 <script src="/remote-config.js?v=rc1" defer></script>
@@ -2341,7 +2344,7 @@ window.openExternal = function (u) {
 <!-- Firebase App Check bridge: native App Attest/Play Integrity token -> compat JS SDK. Fail-open,
      native-only, no-op unless the plugin + app-check-compat are present. Loads after app.js (which
      calls firebase.initializeApp); it polls until firebase is booted, then activates. -->
-<script src="/app-check-init.js?v=appcheck4" defer></script>
+<script src="/app-check-init.js?v=appcheck5" defer></script>
 <script src="/content-crypt.js?v=cc1" defer></script>
 <script src="/antibiogram-data.js?v=abgd1.cf3668260f3d" defer></script>
 <!-- Antibiogram rules + store (v2): validation rules shared with the build, and the data layer that
@@ -2377,7 +2380,8 @@ window.openExternal = function (u) {
      retinoscope): iso-figures.js is the small runtime; each figure (iso-fig-<id>.js, built by tools/iso/build.mjs with
      the MIT Anatomy kit) and iso-figures.css load only when a module shows one. Kill switch: smd_iso = "0" or ?iso=0. -->
 <script src="/iso-figures.js?v=iso3" defer></script>
-<script>/* smd_lazy_boot: Rx, RxChoice & WhatsApp Share scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("rx",["/rx-brand-match.js?v=rxb1","/rxchoice-flags.js?v=rxc3","/rxchoice-core.js?v=rxc4-p1rx1","/rxchoice-ui.js?v=rxc6-p1rx1-lb2","/washare-flags.js?v=wa1-on1","/washare-core.js?v=wa1","/washare.js?v=wa2-hap1","/prescription.js?v=gold982-brandsearch-dict1-ui1-rxscan1-why1-pdfqr1-always1-qrfix1-mask1-rxc4-rxmobile1-rxfull1-rxcde1-fr1-exp1-trainee1-cel1-pf1-ddisync1-ns2-h2cfast1-rpdf1-wa1-p1rx1-lb2-hap1-dsh1"],{deps:["drugs_ddi"]});</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/rxchoice-flags.js?v=rxc3" defer></script><script src="/washare-flags.js?v=wa1-on1" defer></script>
+<script>/* smd_lazy_boot: Rx, RxChoice & WhatsApp Share scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("rx",["/rx-brand-match.js?v=rxb1","/rxchoice-core.js?v=rxc4-p1rx1","/rxchoice-ui.js?v=rxc6-p1rx1-lb2","/washare-core.js?v=wa1","/washare.js?v=wa2-hap1","/prescription.js?v=gold982-brandsearch-dict1-ui1-rxscan1-why1-pdfqr1-always1-qrfix1-mask1-rxc4-rxmobile1-rxfull1-rxcde1-fr1-exp1-trainee1-cel1-pf1-ddisync1-ns2-h2cfast1-rpdf1-wa1-p1rx1-lb2-hap1-dsh1"],{deps:["drugs_ddi"]});</script>
 <script src="/ku.js?v=gold434-thread-authwatch1-ns2" defer></script>
 <!-- Learning-streak active-time engine, achievement share card, and the Clinical Progress
      dashboard (levels / quests / badges / stats / timeline). Load after ku.js + account.js. -->
@@ -2407,7 +2411,7 @@ window.openExternal = function (u) {
 <script src="/applock.js?v=gold8-relock1-onb3b-erp1" defer></script>
 <script src="/policy.js?v=gold363-abg10" defer></script>
 <script src="/features.js?v=gold997-dsh1" defer></script>
-<script>/* smd_lazy_boot: Calculators scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("calculators",["/calculators.js?v=gold1051-r1d-rail1-find1-kits1-fr1-cbac2-neo1-pf1-letter1-wg1-ipad2-polish1-elts1-all1-calcv2-pick3-labmap1-how4-p1calc2-calcice1-calmfocus1-hap1-dsh1","/la-doses.js?v=33d1d11f44af","/calculators-ext.js?v=ext3","/calc-links.js?v=gold400-rl1","/icu-autoscores.js?v=gold403-dsh1"]);</script>
+<script>/* smd_lazy_boot: Calculators scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("calculators",["/calculators.js?v=gold1051-r1d-rail1-find1-kits1-fr1-cbac2-neo1-pf1-letter1-wg1-ipad2-polish1-elts1-all1-calcv2-pick3-labmap1-how4-p1calc2-calcice1-calmfocus1-hap1-dsh1-plainxalign1","/la-doses.js?v=33d1d11f44af","/calculators-ext.js?v=ext3","/calc-links.js?v=gold400-rl1","/icu-autoscores.js?v=gold403-dsh1"]);</script>
 <script>/* smd_lazy_boot: Drugs & DDI scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("drugs_ddi",["/drugs.js?v=gold978-sheet1-universal3-cefiderocol1-fr1-dsh1-dose1-label2","/interaction-rules.js?v=ddisync20261002-dsh1","/ddi-catalog.js?v=ddiaudit20260925","/medlist.js?v=ddiaudit20260925-fr2-mlwrap1-ledger1-qa7-cel1-pf2-fu36-dsh1","/ghis-meds.js?v=gold364-dsh1","/interactions.js?v=ddiaudit20260925-dsh1"]);</script>
 <script defer src="/kb/ai/drug-fuzzy.js?v=gold1047-convo1002"></script>
 <!-- Drug names highlighted + linked to their monograph (drug-link.js; lexicon generated from
@@ -2429,8 +2433,8 @@ window.openExternal = function (u) {
      JPEG quality is only a bytes lever. pdfParts() reads a PDF's text layer instead of OCR-ing a rasterised
      page, which is both far cheaper and more accurate on numbers. Loads BEFORE the modules that use it. -->
 <script defer src="/img-compress.js?v=imgc1-fu36"></script>
-<script src="/drug-mono-plus.js?v=monoplus2" defer></script>
-<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2-brands2-monoplus1-hap1-allb1-pick1-mphead1-dsh1-label1" defer></script>
+<script src="/drug-mono-plus.js?v=monoplus2-drgcompact1" defer></script>
+<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2-brands2-monoplus1-hap1-allb1-pick1-mphead1-dsh1-label1-drgliv6-drgaz1-drgcompact1" defer></script>
 <!-- Offline drug database (native + Pro only; no-op on web). Loads after api.js so it can
      route MEDAPI drug searches to the local SQLite copy when offline. -->
 <script src="/fflate.min.js" defer></script>
@@ -2445,11 +2449,11 @@ window.openExternal = function (u) {
 <script src="/clinical-nlp.js?v=gold363-nlpv2a-kbv2a-nlp2r-allon-r79" defer></script>
 <script src="/id-token.js?v=idtok2-quota1-sso1" defer></script>
 <script>window.SMD_REMOTE_MEDIA_ON=0;/* build-www SMD_REMOTE_MEDIA=1 flips this to 1 once lesson files, lesson diagrams and CliniX photos are on R2 and left out of the app */</script>
-<script src="/remote-media.js?v=rm6-img3-hs1-sso1" defer></script>
+<script src="/remote-media.js?v=rm6-img3-hs1-sso1-animplay1" defer></script>
 <link rel="stylesheet" href="/reasoning-workspace.css?v=kbbrand2-fr1-dxask2-simple1-taste1-priorsw-r20-hdr1-dxclear1-hyb1">
-<link rel="stylesheet" href="/knowledge-library.css?v=klall6-kbbrand2-rd1-km1-ls1-synmgmt1-kbnav1-kbrd1-kbs1-rl1-oncolinks1-fig1-il1-hy1-ipad1-ipad2-kbrcard1-kbrrow1-kbredge1-kbfold1-kbrcard2-kbl1-ns1-hyb1-kbback1-nofab1-kbpage1-ip2-home3-ipf2-kbimg1-nosave1-kbtidy1-rdf9">
+<link rel="stylesheet" href="/knowledge-library.css?v=klall6-srchfix1-kbbrand2-rd1-km1-ls1-synmgmt1-kbnav1-kbrd1-kbs1-rl1-oncolinks1-fig1-il1-hy1-ipad1-ipad2-kbrcard1-kbrrow1-kbredge1-kbfold1-kbrcard2-kbl1-ns1-hyb1-kbback1-nofab1-kbpage1-ip2-home3-ipf2-kbimg1-nosave1-kbtidy1-rdf9">
 <link rel="stylesheet" href="/kb-head.css?v=kbh2">
-<link rel="stylesheet" href="/image-library.css?v=imglib5-topics1-inl1-srch1-kbimg1-nosave1-attr2-rdf9-vwr3">
+<link rel="stylesheet" href="/image-library.css?v=imglib5-animplay1-topics1-inl1-srch1-kbimg1-nosave1-attr2-rdf9-vwr3-unslop4-phaco1">
 <!-- One "Image attribution and license (i)" line under every picture; the credit shows only on tap (owner 2026-12-16). -->
 <link rel="stylesheet" href="/smd-attrib.css?v=attr3">
 <link rel="stylesheet" href="/image-viewer.css?v=iv6-nosave1-rdf9">
@@ -2461,7 +2465,7 @@ window.openExternal = function (u) {
 <script src="/kb-search.js?v=kbs1-refrank1-fu2-usearchkb1" defer></script>
 <script src="/cancer-protocols-map.js?v=oncolinks1-fig1" defer></script>
 <script src="/smd-hy.js?v=hy2" defer></script>
-<script src="/reasoning.js?v=hardlocal4-clinix1-figs1-tex1-kbchip1-kbexists1-kbopen1-kbopen2-us1-safetyux1-kbtitle1-kbbrand2-phiindia1-ci1-audA-fr1-abg6-sttfb2-gatev2a-nlpv2a-rankv3a-kbv2a-calib1-prior1-dxask2-why1-simple1-taste1-on1-gate1-over1-nlp2r-abgr4-rank2-rankon-allon-r79-bl1-rd1-km1-kbls1-kbkeys1-mgmt1-dedup1-dedup2-onemgmt1-convo1002-cost1002-synmgmt1-kbnav1-emptyreply1-noloc1-kbrd1-mkai1-mkw1-quota1-cutshort1-kbs1-rl1-oncolinks1-kbfig1-fig1-il1-wiz1-hy1-figart1-ipad2-kbrcard1-kbrrow1-ipad3-kbfold1-wm1-dxclear1-hl1-kbh1-kbl1-kbh2-ns1-hyb1-kbback1-mkroll1-imgs1-phi4-scim6-kbpage1-ip2-fit2-home3-webpolish1-neopulse1-npfix1-npfix2-pv2-imginl2-fu2-fu4-kbw1-freecheck1-aitiers1-clinfix1-mkproof4-lb2-kbimg1-hap1-rdf2-kbtidy1-rdf9-dsh1-img1-maik1" defer></script>
+<script src="/reasoning.js?v=hardlocal4-clinix1-figs1-tex1-kbchip1-kbexists1-kbopen1-kbopen2-us1-safetyux1-kbtitle1-kbbrand2-phiindia1-ci1-audA-fr1-abg6-sttfb2-gatev2a-nlpv2a-rankv3a-kbv2a-calib1-prior1-dxask2-why1-simple1-taste1-on1-gate1-over1-nlp2r-abgr4-rank2-rankon-allon-r79-bl1-rd1-km1-kbls1-kbkeys1-mgmt1-dedup1-dedup2-onemgmt1-convo1002-cost1002-synmgmt1-kbnav1-emptyreply1-noloc1-kbrd1-mkai1-mkw1-quota1-cutshort1-kbs1-rl1-oncolinks1-kbfig1-fig1-il1-wiz1-hy1-figart1-ipad2-kbrcard1-kbrrow1-ipad3-kbfold1-wm1-dxclear1-hl1-kbh1-kbl1-kbh2-ns1-hyb1-kbback1-mkroll1-imgs1-phi4-scim6-kbpage1-ip2-fit2-home3-webpolish1-neopulse1-npfix1-npfix2-pv2-imginl2-fu2-fu4-kbw1-freecheck1-aitiers1-clinfix1-mkproof4-lb2-kbimg1-hap1-rdf2-kbtidy1-rdf9-dsh1-img1-maik1-strm1-rustpdf1-srchfix1" defer></script>
 <!-- Knowledge Library Protocols tab: clinical protocols across specialties (kb/clinical-protocols/).
      Flag smd_kb_protocols (default ON, ?kbproto=0 hides it). The kb-protocols.js ?v= token is kept in
      step with the content hash by scripts/build-clinical-protocols.mjs. -->
@@ -2470,7 +2474,7 @@ window.openExternal = function (u) {
 <script src="/kb-flowchart.js?v=kbfc3" defer></script>
 <script src="/kb-figure.js?v=kbfg4-wm1-kbimg1-nosave1-rdfleg1-rdf9-img3-mkpic1-sso1" defer></script>
 <script src="/kb-v2-loader.js?v=kbv26-nopdf-kbimg1-dose1" defer></script>
-<script>/* smd_lazy_boot: Clinical Protocols tab */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("kb_protocols",["/kb-protocols.js?v=kbp13rdf5rdfleg1.8fbf0df29181"]);</script>
+<script>/* smd_lazy_boot: Clinical Protocols tab */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("kb_protocols",["/kb-protocols.js?v=kbp13rdf5rdfleg1.9d285e5b2c8c"]);</script>
 <script>/* smd_lazy_boot: Interactive pathways */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("ipathway",["/ipathway.js?v=ip4-fu1"]);</script>
 <!-- Clinical documents (certificates, consent forms, handouts, MLC, MCCD draft). Flag smd_clinical_docs
      (default ON, ?docs=0). Token kept in step with kb/documents/documents.json by scripts/build-documents.mjs. -->
@@ -2501,14 +2505,14 @@ window.openExternal = function (u) {
 "/research-figure-export.js?v=rmd-scirfig6-scir2-1",
 "/research-plots.js?v=rmd-scratch-m1-scim9-scirfig4-scim29-scir2-2-scir2-4-scis8-scis13-gold1",
 "/research-store.js?v=rmd6-lf1-lf2-sb1-scia1-scim3",
-"/research-screen-projects.js?v=ra3-lf1-scim2-scim3-scip1-scip4-scis2-scis4-scis12-scit1-uipolish1-tut1-uiaudit1-p1v27id1",
+"/research-screen-projects.js?v=ra3-lf1-scim2-scim3-scip1-scip4-scis2-scis4-scis12-scit1-uipolish1-tut1-uiaudit1-p1v27id1-nopilot1",
 "/research-timeline.js?v=scip4",
-"/research-screen-topic.js?v=scip5-scis1-scis2-acpt3-cond1",
+"/research-screen-topic.js?v=scip5-scis1-scis2-acpt3-cond1-hdrfix2",
 "/research-screen-gap.js?v=v89gap1",
 "/research-screen-timeline.js?v=scip4",
 "/research-ondevice-checkpoint.js?v=rod1",
 "/research-ondevice-jobs.js?v=rod4-fx1-ux1-scih1",
-"/research-ondevice-pdf.js?v=rod5-fx1",
+"/research-ondevice-pdf.js?v=rod5-fx1-rustpdf1",
 "/research-draft-options.js?v=sciq1-sciq2-scis2-scis5-acpt5-thesis10",
 "/research-humanizer.js?v=sciq3",
 "/research-po-prompts.js?v=rod3-scid1-scig1-scih1-sciq1",
@@ -2521,7 +2525,7 @@ window.openExternal = function (u) {
 "/research-screen-papercard.js?v=rmd5-sf1-fa1-on1-f20-scim1-hap1-cond1",
 "/research-screen-run.js?v=rmd9-lf1-scia1-scratchm1-scirfig2-scirfig6-scir2-2-scir2-4-scis13-acpt1-mobux1",
 "/research-samplesize.js?v=ra2-scis6-scis9-scis12b",
-"/research-screen-start.js?v=ra4-lf1-scij1-scim1-scip2-scip4-scis4-scis5-scis6-scis12-hap1",
+"/research-screen-start.js?v=ra4-lf1-scij1-scim1-scip2-scip4-scis4-scis5-scis6-scis12-hap1-v122fix2",
 "/research-academic-frontmatter.js?v=rmd-acad5-thesis12-prodhard1-v5deep1-v6accept1",
 "/research-screen-protocol.js?v=rmd4-scim1-scip2-scis4-scis12-acpt1-gold1-ux200-mobux1-acad4",
 "/research-screen-search.js?v=rmd8-fa1-on1-lf1-ov2-f20-scia1-scim1-scim7",
@@ -2537,12 +2541,12 @@ window.openExternal = function (u) {
 "/research-pdf-doc.js?v=rmd-acpt5-gold1-mobux1-acad1-gates1-v4guide1-v5deep1-v8honest1-v16id1",
 "/research-submission-gates.js?v=gates1-prodhard1-v5deep1-v6accept1-v7ssot1-v8honest1-v11bind1-v12pub1-v40id1",
 "/research-dataset-engine.js?v=v6accept1-v7ssot1-v8honest1-v9green1-v11bind1-v12pub1-v16id1-v23id1",
-"/research-phase1-guided.js?v=p1v40id1",
-"/research-screen-manuscript.js?v=ra6-po1-sf1-on1-lf1-f10-rod3-rod4-fx1-sb1-scia1-scid1-scie1-scif1-scig1-scih1-scij1-scii1-scil1-scim1-scim2-scim3-scim5-scim6-scim7-scim8-scim9-scim11-scim12-scim13-scim14-scim15-scim17-scim18-scim19-scim20-scim21-scim22-scirfig5-scim23-scim24-scirfig7-scim31-sciq2-sciq3-sciq4-scir2-1-scis2-scis3g-scis4-scis5-scis6-scis8-scis9-scis11-scis12-scis13-acpt5-gold1-ux200-mobux8-acad5-cond1-uiaudit1-pubfix1-gates1-ipadopt1-prodhard1-v4guide1-v5deep1-v6accept1-v7ssot1-v8honest1-v9green1-v10prov1-v11bind1-v12pub1-v17id1-v33id1",
+"/research-phase1-guided.js?v=p1v40id1-nopilot1",
+"/research-screen-manuscript.js?v=ra6-po1-sf1-on1-lf1-f10-rod3-rod4-fx1-sb1-scia1-scid1-scie1-scif1-scig1-scih1-scij1-scii1-scil1-scim1-scim2-scim3-scim5-scim6-scim7-scim8-scim9-scim11-scim12-scim13-scim14-scim15-scim17-scim18-scim19-scim20-scim21-scim22-scirfig5-scim23-scim24-scirfig7-scim31-sciq2-sciq3-sciq4-scir2-1-scis2-scis3g-scis4-scis5-scis6-scis8-scis9-scis11-scis12-scis13-acpt5-gold1-ux200-mobux8-acad5-cond1-uiaudit1-pubfix1-gates1-ipadopt1-prodhard1-v4guide1-v5deep1-v6accept1-v7ssot1-v8honest1-v9green1-v10prov1-v11bind1-v12pub1-v17id1-v33id1-v118fix1-v121fix1-v122fix1",
 "/research-checklist.js?v=rmd4-ck1-scim2-scim3-scim5-scim10-scim17-scim18-scim19-scim22-scim24-scim25-scim29-scis3-scis4-scis9-scis10-scis12-scis13",
 "/research-doc-editor.js?v=rmddoc1-sf1-ck1-scif1-scij1-scim1-scim18-scim19-scim20-sciq2-mobux2",
 "/research-submission.js?v=rmd3",
-"/research-screen-checklist.js?v=rmd11-ck1-lf1-sb1-scic1-scim5-scim7-scim10-scim18-scim20-scim21-scim24-scim26-scis9-uiaudit1",
+"/research-screen-checklist.js?v=rmd11-ck1-lf1-sb1-scic1-scim5-scim7-scim10-scim18-scim20-scim21-scim24-scim26-scis9-uiaudit1-v118fix1",
 "/research-screen-ipd.js?v=rmd3",
 "/research-screen-credits.js?v=rmd5-scit1-cond1",
 "/research-screen-institution.js?v=rmd3-lf1",
@@ -2562,7 +2566,7 @@ window.openExternal = function (u) {
 "/research-backup.js?v=ra2",
 "/research-screen-casefile.js?v=ra2-scis3-gold1-mobux1",
 "/research-screen-novelty.js?v=ra5-ux1-scia1",
-"/research-screen-iec.js?v=ra2",
+"/research-screen-iec.js?v=ra2-v121fix1-v122fix2",
 "/research-screen-pubconsent.js?v=ra6-ce1-lf1-f12-scia1-scii1-scim1-hap1-mobux2-cond1-uiaudit1-ipadopt1",
 "/research-screen-images.js?v=ra2-scii1-scis2",
 "/research-screen-ctri.js?v=ra4-lf1-hap1",
@@ -2571,7 +2575,7 @@ window.openExternal = function (u) {
 "/research-screen-strobe.js?v=scir2-1-scis12-scit1",
 "/research-screen-backup.js?v=ra2-scir2-1",
 "/research-tutorial.js?v=rmd2-ck1-ce1-lf1-scij5-acpt5-hap1-tut1-uiaudit1-pubfix1-gates1-ipadopt1-prodhard1-v5deep1-v8honest1-v14id1",
-"/research.js?v=rmd32-po2-sf1-hb1-ck1-ov1-lf1-lf2-ov2-f20-sb1-scia1-scid1-scij2-scii1-scil1-scin1-scim1-qloop1-scip1-scip4-scirfig5-sciq2-sciq3-sciq4-scir2-1-scir2-4-scir2-6-scis1-scis2-scis4-b1fix-scis5-scis6-scis7-scis9-scis12b-scis13-scit1-acpt1-acpt4-ns1-uipolish1-mobux1-cond1-uiaudit1-dsh1"
+"/research.js?v=rmd32-po2-sf1-hb1-ck1-ov1-lf1-lf2-ov2-f20-sb1-scia1-scid1-scij2-scii1-scil1-scin1-scim1-qloop1-scip1-scip4-scirfig5-sciq2-sciq3-sciq4-scir2-1-scir2-4-scir2-6-scis1-scis2-scis4-b1fix-scis5-scis6-scis7-scis9-scis12b-scis13-scit1-acpt1-acpt4-ns1-uipolish1-mobux1-cond1-uiaudit1-dsh1-v118fix1-v120fix1-v121fix1-v122fix1-v122fix2-hdrfix1-nopilot1-hdrfix2"
 ]);</script>
 <!-- ResearchMD Phase 2 screens: protocol, search, screening, conflicts, PRISMA.
      protocol + prisma stay ?v=rmd2: the frozen Phase 2 harness pins that token. -->
@@ -2603,7 +2607,7 @@ window.openExternal = function (u) {
 <!-- MaiK Answer Engine chooser (MaiK Edge · Cloud · On-device). DECORATES window.SMD_AI, so it must
      load after reasoning.js; the Settings row is rendered by home.js. Default pref is "cloud", so
      an untouched install is byte-for-byte the current behaviour. -->
-<script src="/maik-engine.js?v=hardlocal3-dose1-raglink1-uigroups1-thread1-gate1-free1-picker1-hap1-onepage1-codedb1-audOff-fr1-qa16-mlx3-eng1-maikedge1-conv5-sui1-bookext1-noedgemodel1-bookdl1-native1-one1-compactmlx1-webpolish1-neopulse1-npfix1-npfix2-mlxslow1-aitiers1-kompact1-kbword1" defer></script>
+<script src="/maik-engine.js?v=hardlocal3-dose1-raglink1-uigroups1-thread1-gate1-free1-picker1-hap1-onepage1-codedb1-audOff-fr1-qa16-mlx3-eng1-maikedge1-conv5-sui1-bookext1-noedgemodel1-bookdl1-native1-one1-compactmlx1-webpolish1-neopulse1-npfix1-npfix2-mlxslow1-aitiers1-kompact1-kbword1-rustpdf1" defer></script>
 <!-- On-device MaiK: model pack download/cache (SMD_MAIK_MODELS) + llama.cpp inference
      (SMD_MAIK_LOCAL). Native-only in effect; both are inert on the web PWA because the
      capacitor-llama plugin is absent, which is what keeps the picker's third option hidden there. -->
@@ -2626,8 +2630,9 @@ window.openExternal = function (u) {
 <script src="/kb/ai/maik-book-vec.js?v=bookvec1-bookdl1-native1-one1" defer></script>
 <!-- MaiK AI mark: the icon on every "Ask MaiK" entry (one SVG in assets/maik-ai-mark.svg). Before home.js. -->
 <script src="/maik-ai-mark.js?v=mkai7" defer></script>
-<script src="/maik-cards.js?v=card3-adds1-how1-kid1-ref1-also1-urgent2-type1-mkpic1-hepb2"></script>
-<script src="/maik-local.js?v=hardlocal3-opdcols1-cont2-tworags1-raglink1-raghybrid1-thread1-webretry1-fu2-scribe18-c4-perf1-nerdrugs2-len1-mem1-bal1-audOff-nopass1-litemeta1-literet1-literx1-mlx1-convo1002-liteproto1-litedrug1-ntb1-tools1-eng1-liteval1-fgwarm1-adultref1-bookvec1-noedgemodel1-native1-one1-single1-clinicalmlx1-noner1-diag1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-diag2-mlxslow1-twopart1-npattr1-heat1-mc2-heat2-cards-how1-run1-trim1-mix2-loop1-dosedb1-chatproto3-short1-safe6-emerg5-label2-pg3" defer></script>
+<script src="/maik-cards.js?v=card3-adds1-how1-kid1-ref1-also1-urgent2-type1-mkpic1-hepb2-soft1"></script>
+<script src="/maik-local.js?v=hardlocal3-opdcols1-cont2-tworags1-raglink1-raghybrid1-thread1-webretry1-fu2-scribe18-c4-perf1-nerdrugs2-len1-mem1-bal1-audOff-nopass1-litemeta1-literet1-literx1-mlx1-convo1002-liteproto1-litedrug1-ntb1-tools1-eng1-liteval1-fgwarm1-adultref1-bookvec1-noedgemodel1-native1-one1-single1-clinicalmlx1-noner1-diag1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-diag2-mlxslow1-twopart1-npattr1-heat1-mc2-heat2-cards-how1-run1-trim1-mix2-loop1-dosedb1-chatproto3-short1-safe6-emerg5-label2-pg4-ns1-rustpdf1-near2-spick1" defer></script>
+<script src="/maik-upload-guard.js?v=uploadguard1" defer></script>
 <!-- On-phone semantic search (window.SMD_EMBED_LOCAL): EmbeddingGemma disease vectors through
      the prep-bank API plus IndexedDB cache, read lazily by steward-ai.browser.js (only when the
      smd_local_embed flag is on and the search pack is on disk). Defining the global is harmless
@@ -2647,7 +2652,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Electrolyte correction */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("electrolytes",["/electrolytes.js?v=bug808-nodupe-focus1-fr1-worksheet1-carepath1-nodraft1-ipad2-dsh1-dose1"]);</script>
 <script src="/caseshare.js?v=gold363-hap1-dsh1" defer></script>
 <script src="/abdm.js?v=abdm1" defer></script>
-<!-- lazy loaded: hospitals-in --><script src="/connect-source.js?v=cs3docs" defer></script><script src="/connect-patient.js?v=cp4-pm1-dsh1" defer></script><script src="/hospital-registry.js?v=hr1" defer></script><script src="/institutions-in.js?v=inst2" defer></script><script src="/connect-agent-boot.js?v=cab42" defer></script><script src="/queue-flags.js?v=q5-all-on-imm1-q2a" defer></script><script src="/govschemes-flags.js?v=gs2-defaulton" defer></script><link rel="stylesheet" href="/maik-atmosphere.css?v=5-gradientorb-fr1-mkbg1-dim1-ocean1-a11y1"><script src="/maik-atmosphere.js?v=2-energy1-mkbg1-pwr1-th1" defer></script><script src="/maik-companion.js?v=2b-quiz1-hap1" defer></script><script src="/thinking-orbs.js?v=3-gradientorb-pal1-ocean1-pwr1-detach1" defer></script><script src="/tool-groups.js?v=tg3-hometabs1-cme1-paywallcut2-edl1-evn1-am1" defer></script><script src="/home-greetings.js?v=greet1" defer></script><script src="/maik-store.js?v=mks1" defer></script><script src="/maik-backup.js?v=mkbk3" defer></script><script src="/dutypack-flags.js?v=dp1-on1" defer></script><script src="/dutypack-core.js?v=dp2-clinfix1-monoplus1-dsh1-dose1-label2" defer></script><script src="/dutypack-engine.js?v=dp1-ios1-dsh1-sso1" defer></script><script src="/referral-flags.js?v=ref1-on1" defer></script><script src="/referral.js?v=ref1-hap1" defer></script><script src="/maik-proof-flags.js?v=mkproof1" defer></script><script src="/maik-proof.js?v=mkproof4-sheets1" defer></script><script src="/home.js?v=alerts5b-greet1-surgx1-hardlocal3-hint10s-connecthosp1-kbguard1-hosptile1-mkpolish1-mkactions1-mkcomposer1-hospitalglass1-maikglass2-thinkingorbs1-nofocusbox1-assumecheck1-clinix1-figs1-chiptopic1-cont2-audit1-calcroute1-ui2-researchchip1-betatiles1-raghybrid1-pdf1-kbchip1-kbexists1-kbopen1-thread1-chip1-hap1-fu2-us1-c4-v11facts1-whoanswers1-perf1-agentperm1-darksphere1-opdbilling1-wsqbilling1-druglink1-ci1-stop1-len1-lenscope1-mem1-stopweb1-me1-nodash1-audA-audB-onedir-kbprev1-energy1-buddy2-kits3-fr1-kxon1-flagrel925-mtretail1-mkclose1-ptcard1-roles1-pfopen1-roleios1-hub1-phonehub1-pfdraw1-helpcentre1-phoneok1-qa16-stream1-corrupt1-live1-knife1-ox2-alltools1-dosecalc1-dosecalc2-toolicons1-bl2-tokos3-neo1-neo2-convo1002-cost1002-pf1-pm1-mail1-edge4-fa1-edgeon1-edgefirst1-edgeneo1-kbnav1-maikedge1-conv5-askany1-adultref1-emptyreply1-pfsrv1-prep2-nrk1-nrkon1-prepndg1-settings1005-mkai1-mkw1-maikmark1-stopall1-pnscale1-quota1-usagepro1-cutshort1-usage2-pfsave2-snd1-dd1-errwhy1-toolgroups1-menus1-tablet5-liq1-krd1-calm1-anest1-onc2-ipad2-hometabs2-seg1-facts1-fontlbl1-hold2-homefix1-bannermd1-homefit2-home10b-gender1-ns2-acctdel1-mkroll1-hdr1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-rmdon1-micseg1-scin1-diag1-md1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-ob2pin1-fu5-ll1-mkidb1-ref1-digest2-cme1-freecheck1-paywallcut2-aitiers1-mkproof4-noeffbar1-cblogo1-hospaddroute1-a11y1-p1calc1-lb2-brands2-rdf1-edl1-rdf2-nosel1-and2-rdf6-rdfleg1-ldkinds1-sv2a-erp1-alerts6-evn2-uia2-dsh1-m1-how1-img1-dosecard1-mcq2-am1-mkpic1-ask1-ward1-label2-tools1-sso1-askfirst1-sheetui3" defer></script><link rel="stylesheet" href="/today-history.css?v=th22-a11y1-noshine1"><script src="/today-history.js?v=th22-flat1" defer></script><link rel="stylesheet" href="/dutypack-ui.css?v=dp2-row1"><script src="/dutypack-ui.js?v=dp2-hap1" defer></script><script src="/role-features.js?v=roles3-roleios1" defer></script><script src="/profile-setup.js?v=pfs5-kbsheet1-savefix1-roles1-srvsave1-patch1-gender1-ns2-sf1-ob2v1-ref1" defer></script><script src="/phone-verify.js?v=phv6-hw-roles1-phonehub1-phoneok1-claimfresh1-honest1-hap1" defer></script><script src="/bug-report.js?v=bug4-realtime-honest1-nophi1-ipad1-a11y1" defer></script><script src="/syndromes-motion.js?v=synmo5-norip1" defer></script><script src="/dialog-motion.js?v=dm5-ipad1-own1-ns2-pop1" defer></script>
+<!-- lazy loaded: hospitals-in --><script src="/connect-source.js?v=cs3docs" defer></script><script src="/connect-patient.js?v=cp4-pm1-dsh1-lazyparity1" defer></script><script src="/hospital-registry.js?v=hr1" defer></script><script src="/institutions-in.js?v=inst2" defer></script><script src="/connect-agent-boot.js?v=cab42" defer></script><script src="/queue-flags.js?v=q5-all-on-imm1-q2a" defer></script><script src="/govschemes-flags.js?v=gs2-defaulton" defer></script><link rel="stylesheet" href="/maik-atmosphere.css?v=6-gradientfull-fr1-mkbg1-dim1-ocean1-a11y1"><script src="/maik-atmosphere.js?v=2-energy1-mkbg1-pwr1-th1" defer></script><script src="/maik-motion.js?v=mk360r2" defer></script><script src="/maik-companion.js?v=mk360r2" defer></script><script src="/thinking-orbs.js?v=3-gradientorb-pal1-ocean1-pwr1-detach1" defer></script><script src="/tool-groups.js?v=tg3-hometabs1-cme1-paywallcut2-edl1-evn1-am1" defer></script><script src="/home-greetings.js?v=greet1" defer></script><script src="/maik-store.js?v=mks1" defer></script><script src="/maik-backup.js?v=mkbk3" defer></script><script src="/dutypack-flags.js?v=dp1-on1" defer></script><script src="/dutypack-core.js?v=dp2-clinfix1-monoplus1-dsh1-dose1-label2" defer></script><script src="/dutypack-engine.js?v=dp1-ios1-dsh1-sso1" defer></script><script src="/referral-flags.js?v=ref1-on1" defer></script><script src="/referral.js?v=ref1-hap1" defer></script><script src="/maik-proof-flags.js?v=mkproof1" defer></script><script src="/maik-proof.js?v=mkproof4-sheets1" defer></script><script src="/home.js?v=mk360r2-alerts5b-greet1-surgx1-hardlocal3-hint10s-connecthosp1-kbguard1-hosptile1-mkpolish1-mkactions1-mkcomposer1-hospitalglass1-maikglass2-thinkingorbs1-nofocusbox1-assumecheck1-clinix1-figs1-chiptopic1-cont2-audit1-calcroute1-ui2-researchchip1-betatiles1-raghybrid1-pdf1-kbchip1-kbexists1-kbopen1-thread1-chip1-hap1-fu2-us1-c4-v11facts1-whoanswers1-perf1-agentperm1-darksphere1-opdbilling1-wsqbilling1-druglink1-ci1-stop1-len1-lenscope1-mem1-stopweb1-me1-nodash1-audA-audB-onedir-kbprev1-energy1-buddy2-kits3-fr1-kxon1-flagrel925-mtretail1-mkclose1-ptcard1-roles1-pfopen1-roleios1-hub1-phonehub1-pfdraw1-helpcentre1-phoneok1-qa16-stream1-corrupt1-live1-knife1-ox2-alltools1-dosecalc1-dosecalc2-toolicons1-bl2-tokos3-neo1-neo2-convo1002-cost1002-pf1-pm1-mail1-edge4-fa1-edgeon1-edgefirst1-edgeneo1-kbnav1-maikedge1-conv5-askany1-adultref1-emptyreply1-pfsrv1-prep2-nrk1-nrkon1-prepndg1-settings1005-mkai1-mkw1-maikmark1-stopall1-pnscale1-quota1-usagepro1-cutshort1-usage2-pfsave2-snd1-dd1-errwhy1-toolgroups1-menus1-tablet5-liq1-krd1-calm1-anest1-onc2-ipad2-hometabs2-seg1-facts1-fontlbl1-hold2-homefix1-bannermd1-homefit2-home10b-gender1-ns2-acctdel1-mkroll1-hdr1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-rmdon1-micseg1-scin1-diag1-md1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-ob2pin1-fu5-ll1-mkidb1-ref1-digest2-cme1-freecheck1-paywallcut2-aitiers1-mkproof4-noeffbar1-cblogo1-hospaddroute1-a11y1-p1calc1-lb2-brands2-rdf1-edl1-rdf2-nosel1-and2-rdf6-rdfleg1-ldkinds1-sv2a-erp1-alerts6-evn2-uia2-dsh1-m1-how1-img1-dosecard1-mcq2-am1-mkpic1-ask1-ward1-label2-tools1-sso1-strm1-sheetui3-mkattach1-mkresearch2-mktlines1-mkresglass1-rustpdf1-askfirst1" defer></script><link rel="stylesheet" href="/today-history.css?v=th22-a11y1-noshine1"><script src="/today-history.js?v=th22-flat1" defer></script><link rel="stylesheet" href="/dutypack-ui.css?v=dp2-row1"><script src="/dutypack-ui.js?v=dp2-hap1" defer></script><script src="/role-features.js?v=roles3-roleios1" defer></script><script src="/profile-setup.js?v=pfs5-kbsheet1-savefix1-roles1-srvsave1-patch1-gender1-ns2-sf1-ob2v1-ref1" defer></script><script src="/phone-verify.js?v=phv6-hw-roles1-phonehub1-phoneok1-claimfresh1-honest1-hap1" defer></script><script src="/bug-report.js?v=bug4-realtime-honest1-nophi1-ipad1-a11y1" defer></script><script src="/syndromes-motion.js?v=synmo5-norip1" defer></script><script src="/dialog-motion.js?v=dm5-ipad1-own1-ns2-pop1" defer></script>
 <!-- Lean sidebar redesign (Tools / Reference & Help / Settings / Advanced / Experimental). Additive; wraps
      SB.open and rebuilds #sbMenu, superseding home.js's legacy reorganizer (which stands down
      via window.SMD_SBR). Must load AFTER home.js. -->
@@ -2689,20 +2694,20 @@ window.openExternal = function (u) {
 <script src="/view-transitions.js?v=pm3" defer></script>
 <script src="/smd-motion.js?v=sm3" defer></script>
 <script src="/btn-motion.js?v=bm1" defer></script>
-<script src="/smd-tab-glide.js?v=tg4" defer></script>
+<script src="/smd-tab-glide.js?v=tg9" defer></script>
 <script src="/menu-origin.js?v=mo1" defer></script>
 <script src="/scroll-fade.js?v=sf1" defer></script>
-<script src="/page-motion.js?v=pgm6" defer></script>
+<script src="/page-motion.js?v=pgm7" defer></script>
 <script src="/large-title.js?v=pm1" defer></script>
 <!-- Melting header (owner 2026-12-16): liquid-header.js is the engine (SVG goo melt + morphing pinned bar), prep-lqh.js puts it on PrepNucleus home. Kill switch: localStorage smd_liquid_header="0". -->
 <script src="/liquid-header.js?v=lqh8" defer></script>
-<script src="/prep-lqh.js?v=lqh6" defer></script>
+<script src="/prep-lqh.js?v=lqh8" defer></script>
 <!-- The same melt on the KardiQ X and ThoreX home screens only (lqh-modules.js, each screen unchanged at rest). One module off: localStorage smd_liquid_<key>="0". -->
 <script src="/lqh-modules.js?v=lqh11" defer></script>
 <script src="/pull-refresh.js?v=pm3-own1" defer></script>
 <script src="/home-pull.js?v=hvp5-seam1" defer></script>
 <script src="/picker-haptics.js?v=pm1-hap1" defer></script>
-<script src="/smd-loader.js?v=ld9-specialty1-am1" defer></script>
+<script src="/smd-loader.js?v=ld9-specialty1-am1-ldhold1" defer></script>
 <script src="/skeletons.js?v=pm3-ld3-field1-kinds2" defer></script>
 <script src="/live-activities.js?v=pm1" defer></script>
 <!-- Premium motion layer, round 2 (same rules: generic, additive, one kill switch each):
@@ -2713,13 +2718,13 @@ window.openExternal = function (u) {
 <script src="/swipe-actions.js?v=pm2-gest2" defer></script>
 <script src="/tab-bar.js?v=pm4-noind1" defer></script>
 <script src="/az-scrubber.js?v=pm2-ipad1-fold1-gest2-peek1-norip1" defer></script>
-<script src="/keyboard-aware.js?v=pm2" defer></script>
+<script src="/keyboard-aware.js?v=pm3-kbbar2" defer></script>
 <script src="/screen-fit.js?v=fit1" defer></script>
 <script src="/blur-up.js?v=pm2" defer></script>
 <script src="/launch-morph.js?v=pm2" defer></script>
 <script>/* smd_lazy_boot: Clinical Workspaces */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("workspaces",["/workspaces.js?v=gold1051-wsroute-surgx1-energy1-esc1-neo1-mkai1-mkw1-ipad2-dsh1-tokx1","/ws-surgery.js?v=gold363-dsh1","/ws-ent.js?v=gold363-dsh1","/ws-ophthalmology.js?v=gold363-dsh1","/ws-obstetrics_gynaecology.js?v=gold363-dsh1","/ws-urology.js?v=gold363-dsh1","/ws-dentistry_omfs.js?v=gold363-dsh1","/ws-paediatrics.js?v=gold363-dsh1"]);</script>
 <!-- Clinical vocabulary registry (SMD_VOCAB) + ICU dashboard + collab backend -->
-<script>/* smd_lazy_boot: ICU Workstation */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s,o){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("icu",["/clinical-vocab.js?v=gold363","/icu.js?v=hardlocal3-qa24-fr1r925-pushdiag1-dosecalc1-cel1-pm2-wg1-mkai1-mkw1-la1-snd1-grp1-ui1-kit1-ov1-ty2-wpick1-fu36-phi1-digest1-mkproof3-secicu1-bc5-hap1-dsh1-dose1-watchreceipt2","/discharge-ghis.js?v=dg1-dsh1","/icu-crypto.js?v=secicu1","/icu-collab.js?v=gold455-energy1-grp1-secicu2-watchreceipt2"],{deps:["calculators","drugs_ddi"],onLoad:function(){if(window.INF&&window.ICU&&window.ICU.open)window.INF.openDashboard=window.ICU.open;}});</script>
+<script>/* smd_lazy_boot: ICU Workstation */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s,o){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("icu",["/clinical-vocab.js?v=gold363","/icu.js?v=hardlocal3-qa24-fr1r925-pushdiag1-dosecalc1-cel1-pm2-wg1-mkai1-mkw1-la1-snd1-grp1-ui1-kit1-ov1-ty2-wpick1-fu36-phi1-digest1-mkproof3-secicu1-bc5-hap1-dsh1-dose1-watchreceipt2-rustpdf1","/discharge-ghis.js?v=dg1-dsh1","/icu-crypto.js?v=secicu1","/icu-collab.js?v=gold455-energy1-grp1-secicu2-watchreceipt2"],{deps:["calculators","drugs_ddi"],onLoad:function(){if(window.INF&&window.ICU&&window.ICU.open)window.INF.openDashboard=window.ICU.open;}});</script>
 
 <!-- WardSynQ shadow observation of GHIS ingest. BOTH DEFAULT OFF and neither ships enabled.
 
@@ -2791,7 +2796,7 @@ window.openExternal = function (u) {
 <script src="/maik-reasoning.js?v=scribequota1-hap1" defer></script>
 <script src="/maik-pathways.js?v=maik1" defer></script>
 <script src="/maik-ask.js?v=mkfast2-mixlang1-dsh1" defer></script>
-<script src="/recent.js?v=gold983-pm1-wiz2-dsh1" defer></script>
+<script src="/recent.js?v=gold983-pm1-wiz2-dsh1-lazyparity1" defer></script>
 <!-- Experimental Access framework (window.SMD_DEVICE + window.SMD_XACCESS) — the one-code /
      one-device beta unlock gate. Loaded before FundX so its tile/Settings entry can gate on it.
      All validation is server-side (/api/experimental/*); the client keeps only a signed token. -->
@@ -2802,23 +2807,27 @@ window.openExternal = function (u) {
      persistence (fundx-store.js) + UI/overlay (fundx.js). Loaded after image-engine,
      haptics and swipe-back so those globals are available at runtime. When the flag
      is off, fundx.js returns early and the module is a complete no-op. -->
-<script>/* smd_lazy_boot: FundX AI scripts load on first open when enabled; otherwise identical defer tags (lazy-boot.js) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("fundx",["/fundx-flags.js?v=gold1050r925-edu-roles1","/fundx-vision.js?v=gold1049-edu-dsh1","/fundx-engine.js?v=gold474-dsh1","/fundx-hud.js?v=gold475","/fundx-enhance.js?v=gold456","/fundx-providers.js?v=gold456","/fundx-clinical.js?v=gold1049-edu-dsh1","/fundx-sensors.js?v=gold467","/fundx-detect.js?v=gold1048-ondemand-dsh1","/fundx-store.js?v=gold456","/fundx-telemetry.js?v=gold456","/fundx.js?v=sar2-beta1-nogem1-speak1-hap1-dsh1"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/fundx-flags.js?v=gold1050r925-edu-roles1" defer></script>
+<script>/* smd_lazy_boot: FundX AI scripts load on first open when enabled; otherwise identical defer tags (lazy-boot.js) */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("fundx",["/fundx-vision.js?v=gold1049-edu-dsh1","/fundx-engine.js?v=gold474-dsh1","/fundx-hud.js?v=gold475","/fundx-enhance.js?v=gold456","/fundx-providers.js?v=gold456","/fundx-clinical.js?v=gold1049-edu-dsh1","/fundx-sensors.js?v=gold467","/fundx-detect.js?v=gold1048-ondemand-dsh1","/fundx-store.js?v=gold456","/fundx-telemetry.js?v=gold456","/fundx.js?v=sar2-beta1-nogem1-speak1-hap1-dsh1"]);</script>
 <!-- KardioX AI · ECG interpretation + learning module (additive, flag-gated smd_kardiox, DEFAULT OFF;
      enable with ?kardiox=1 or Settings). Sibling of FundX: scoped #kardioxRoot + .kx-* + SMD_KARDIOX_*
      globals + SMD_KARDIOX_PROVIDERS seam. When the flag is off, kardiox.js is a complete no-op. -->
 <script src="/prep-shuffle.js?v=prep265" defer></script>
-<script>/* smd_lazy_boot: KardioX AI scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("kardiox",["/kardiox-flags.js?v=kx11r925-roles1-dsh1","/kardiox-signal.js?v=kx1","/kardiox-models.js?v=kx2-dsh1","/kardiox-content.js?v=kx6-realimg-dsh1-dose1","/kardiox-store.js?v=kx3","/kardiox-rules.js?v=kx3","/kardiox-fusion.js?v=kx1","/kardiox-ort-image.js?v=kx1","/kardiox-providers.js?v=kx22-progress-dsh1","/kardiox-net.js?v=kx4","/kardiox-reconstruct.js?v=kx1-dsh1","/kardiox-stemi.js?v=kx1-dsh1","/kardiox-engines.js?v=kx2-dsh1","/kardiox-vertex.js?v=kx1-dsh1","/kardiox-model-manager.js?v=kx3","/kardiox-digitize.js?v=kx2-fu38","/kardiox-digitize-learned.js?v=kx5","/kardiox-ort.js?v=kx8-dsh1","/kardiox-acs.js?v=kx1-dsh1","/kardiox-feedback.js?v=kx1-dsh1","/kardiox-pdf.js?v=kx1-dsh1","/kardiox-screens.js?v=kx24-bmfix-wipe-atlas1-beta1-roles1-wg1-hyb1-paywallcut2-shufkx1-dsh1","/kardiox.js?v=kx7-roles1-dsh1"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/kardiox-flags.js?v=kx11r925-roles1-dsh1" defer></script>
+<script>/* smd_lazy_boot: KardioX AI scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("kardiox",["/kardiox-signal.js?v=kx1","/kardiox-models.js?v=kx2-dsh1","/kardiox-content.js?v=kx6-realimg-dsh1-dose1","/kardiox-store.js?v=kx3","/kardiox-rules.js?v=kx3","/kardiox-fusion.js?v=kx1","/kardiox-ort-image.js?v=kx1","/kardiox-providers.js?v=kx22-progress-dsh1","/kardiox-net.js?v=kx4","/kardiox-reconstruct.js?v=kx1-dsh1","/kardiox-stemi.js?v=kx1-dsh1","/kardiox-engines.js?v=kx2-dsh1","/kardiox-vertex.js?v=kx1-dsh1","/kardiox-model-manager.js?v=kx3","/kardiox-digitize.js?v=kx2-fu38","/kardiox-digitize-learned.js?v=kx5","/kardiox-ort.js?v=kx8-dsh1","/kardiox-acs.js?v=kx1-dsh1","/kardiox-feedback.js?v=kx1-dsh1","/kardiox-pdf.js?v=kx1-dsh1","/kardiox-screens.js?v=kx24-bmfix-wipe-atlas1-beta1-roles1-wg1-hyb1-paywallcut2-shufkx1-dsh1-kxliv2","/kardiox.js?v=kx7-roles1-dsh1"]);</script>
 <!-- ThoreX AI · chest X-ray interpretation (additive, flag-gated smd_thorex, DEFAULT OFF;
      enable with ?thorex=1 or Settings). Sibling of KardioX: scoped #thorexRoot + .tx-* +
      SMD_THOREX_* globals + SMD_THOREX_PROVIDERS seam. No-op when the flag is off. -->
-<script>/* smd_lazy_boot: ThoreX AI scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("thorex",["/thorex-flags.js?v=gold1049r925-edu-roles1-dsh1","/thorex-models.js?v=tx3","/thorex-entitlement.js?v=tx3-roles1","/thorex-store.js?v=tx1","/thorex-net.js?v=tx1","/thorex-model-cache.js?v=tx1-p3","/thorex-ort.js?v=gold1084-modeldl","/thorex-providers.js?v=bothengines","/thorex-report.js?v=tx8-dsh1","/thorex-llm.js?v=hardlocal3-dsh1","/thorex-correlate.js?v=tx1-dsh1","/thorex-screens.js?v=tx16-askmaik-mkai1-mkw1-hap1-dsh1","/thorex.js?v=tx1-dsh1"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/thorex-flags.js?v=gold1049r925-edu-roles1-dsh1" defer></script>
+<script>/* smd_lazy_boot: ThoreX AI scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("thorex",["/thorex-models.js?v=tx3","/thorex-entitlement.js?v=tx3-roles1","/thorex-store.js?v=tx1","/thorex-net.js?v=tx1","/thorex-model-cache.js?v=tx1-p3","/thorex-ort.js?v=gold1084-modeldl","/thorex-providers.js?v=bothengines","/thorex-report.js?v=tx8-dsh1","/thorex-llm.js?v=hardlocal3-dsh1","/thorex-correlate.js?v=tx1-dsh1","/thorex-screens.js?v=tx16-askmaik-mkai1-mkw1-hap1-dsh1","/thorex.js?v=tx1-dsh1"]);</script>
 <!-- SknX AI · on-device dermatology (lesion/rash) analysis (additive, flag-gated smd_sknx, DEFAULT ON
      in dev - gated before public release, see sknx-flags.js). Sibling of ThoreX/KardioX: scoped
      #sknxRoot + .sknx-* + SMD_SKNX_* globals + SMD_SKNX_PROVIDERS seam. Mock-first in Phase 1; a
      later native vision plugin swaps SMD_SKNX_VISION.analyze in without touching this load order.
      LOAD ORDER IS LOAD-BEARING: sknx-engines MUST load before sknx-providers (the provider resolves
      window.SMD_SKNX_ENGINES at call time; wrong order -> null engines in a pure browser). -->
-<script>/* smd_lazy_boot: SknX AI scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("sknx",["/sknx-flags.js?v=gold1085-realvision","/sknx-entitlement.js?v=sx13-roles1","/sknx-engines.js?v=sx13","/sknx-features.js?v=sx13","/sknx-vision.js?v=sx13","/sknx-realvision.js?v=sx13","/sknx-cloudvision.js?v=sx13-fu36","/sknx-history.js?v=sx16-ux","/sknx-providers.js?v=sx13","/sknx-store.js?v=sx16-ux","/sknx-evidence.js?v=sx13","/sknx-llm.js?v=hardlocal3","/sknx-report.js?v=sx13-md1-hap1","/sknx-compare.js?v=sx13","/sknx-rx.js?v=sx13","/sknx.js?v=sx16-ux-roles1","/sknx-screens.js?v=sx17-calm-beta1-ipad1"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/sknx-flags.js?v=gold1085-realvision" defer></script>
+<script>/* smd_lazy_boot: SknX AI scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("sknx",["/sknx-entitlement.js?v=sx13-roles1","/sknx-engines.js?v=sx13","/sknx-features.js?v=sx13","/sknx-vision.js?v=sx13","/sknx-realvision.js?v=sx13","/sknx-cloudvision.js?v=sx13-fu36","/sknx-history.js?v=sx16-ux","/sknx-providers.js?v=sx13","/sknx-store.js?v=sx16-ux","/sknx-evidence.js?v=sx13","/sknx-llm.js?v=hardlocal3","/sknx-report.js?v=sx13-md1-hap1","/sknx-compare.js?v=sx13","/sknx-rx.js?v=sx13","/sknx.js?v=sx16-ux-roles1","/sknx-screens.js?v=sx17-calm-beta1-ipad1"]);</script>
 <!-- Mandatory beta notice for the four clinically unvalidated imaging AI modules (ThoreX, KardiQ X,
      SknX, FundX). Wraps each module's own open(), so every entry path shows it: home tile, sidebar
      row, deep link, access-code gate, and the Physician Pro early-access path. Must load AFTER all
@@ -2833,7 +2842,8 @@ window.openExternal = function (u) {
      licence gates), and store before screens (screens read window.SMD_CLINIX_PROGRESS at mount).
      Content itself is NOT bundled here - it is lazily fetched from /clinix/*.json on first open,
      deliberately unlike kardiox-content-pack.js which parses 1.9 MB on every page load. -->
-<script>/* smd_lazy_boot: CliniX entry scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinix",["/clinix-flags.js?v=cx14r925d928-media-pn2-on2-hab1-hs1","/clinix.js?v=cx14-lazy1-own4-obg1-cel1-nk1-mkai1-osce2-pn2-prac1-hyb1-cme1-rdf3-rdfon1-pres1-hab1-rdf9-hab3-hs3"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/clinix-flags.js?v=cx14r925d928-media-pn2-on2-hab1-hs1" defer></script>
+<script>/* smd_lazy_boot: CliniX entry scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinix",["/clinix.js?v=cx14-lazy1-own4-obg1-cel1-nk1-mkai1-osce2-pn2-prac1-hyb1-cme1-rdf3-rdfon1-pres1-hab1-rdf9-hab3-hs3"]);</script>
 <!-- CliniX <-> PrepNucleus bridge and the shared study streak (small, always loaded so PrepNucleus can link to CliniX and
      the CliniX reminders keep rolling before CliniX is first opened). Flags smd_clinix_bridge / smd_clinix_habit. -->
 <script src="/clinix-bridge.js?v=cxb1" defer></script>
@@ -2847,7 +2857,8 @@ window.openExternal = function (u) {
      (ws-surgery.js, loaded above at the workspaces block) onto its seven-band spine, so the
      surgical decision engine has exactly one home and parity is structural.
      Content is NOT bundled - it is lazily fetched from /surgx/*.json on first open. -->
-<script>/* smd_lazy_boot: SURGX scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("surgx",["/surgx-flags.js?v=sg14-allopen3-media-img1-on2","/surgx-model.js?v=sg17-allopen-iso1-img1","/surgx-content.js?v=sg2-allopen-allspec1-clip1","/surgx-note-schema.js?v=sg1-allspec1-surgxuro2","/surgx-store.js?v=sg13-backup","/surgx-entitlement.js?v=sg10-nogate","/surgx-patient.js?v=sg14-create","/surgx-destinations.js?v=sg6-bk","/surgx-backup.js?v=sgbk2-enc","/surgx-evidence.js?v=hardlocal3","/surgx-diagrams.js?v=sg1","/surgx-screens.js?v=hardlocal3-allopen1-cel1-pm1-mkai1-mkw1-iso1-ipad1-allspec1-polish2-cxhome2-vid1-img1-clip1-cr1-bold1-sec2-atlas1-fs1-imgs1-imginl2-fu2-hap1-scribe5","/surgx.js?v=sg1"],{deps:["workspaces"]});</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/surgx-flags.js?v=sg14-allopen3-media-img1-on2" defer></script>
+<script>/* smd_lazy_boot: SURGX scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("surgx",["/surgx-model.js?v=sg17-allopen-iso1-img1","/surgx-content.js?v=sg2-allopen-allspec1-clip1","/surgx-note-schema.js?v=sg1-allspec1-surgxuro2","/surgx-store.js?v=sg13-backup","/surgx-entitlement.js?v=sg10-nogate","/surgx-patient.js?v=sg14-create","/surgx-destinations.js?v=sg6-bk","/surgx-backup.js?v=sgbk2-enc","/surgx-evidence.js?v=hardlocal3","/surgx-diagrams.js?v=sg1","/surgx-screens.js?v=hardlocal3-allopen1-cel1-pm1-mkai1-mkw1-iso1-ipad1-allspec1-polish2-cxhome2-vid1-img1-clip1-cr1-bold1-sec2-atlas1-fs1-imgs1-imginl2-fu2-hap1-scribe5-sgxliv1","/surgx.js?v=sg1"],{deps:["workspaces"]});</script>
 <!-- NMC Logbook (PG digital logbook) - additive, flag-gated smd_pglog, DEFAULT ON for testers, same
      owner decision as clinix/surgx (see pglog-flags.js, which is the authority); force either way
      with ?pglog=1 / ?pglog=0. Scoped #pglogRoot + .pgl-* + SMD_PGLOG_* globals. Flag off = a
@@ -2868,10 +2879,12 @@ window.openExternal = function (u) {
 <!-- Prescription validity + schedule rules (pure). Decides which prescriptions get a verification
      QR and how long they stay valid; the QR itself is encoded by pglog-qr.js above. -->
 <script src="/rx-validity.js?v=rxv3-brands" defer></script>
-<script>/* smd_lazy_boot: NMC Logbook scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("pglog",["/pglog-flags.js?v=pgl4-easy1","/pglog-model.js?v=pgl4","/pglog-curriculum.js?v=pgl4","/pglog-store.js?v=pgl14-token-easy1-ms1","/pglog-quick.js?v=pglq1","/pglog-analytics.js?v=pgla1","/pglog-photos.js?v=pglp1-fu36","/pglog-backup.js?v=pglb1","/pglog-reports.js?v=pgl5-diag-fr1-dsh1","/pglog-ai.js?v=hardlocal3-easy1-dsh1","/pglog-screens.js?v=pgl27-quick-easy1-cel1-pm1-ipad1-hap1","/pglog.js?v=pgl5"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/pglog-flags.js?v=pgl4-easy1" defer></script>
+<script>/* smd_lazy_boot: NMC Logbook scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("pglog",["/pglog-model.js?v=pgl4","/pglog-curriculum.js?v=pgl4","/pglog-store.js?v=pgl14-token-easy1-ms1","/pglog-quick.js?v=pglq1","/pglog-analytics.js?v=pgla1","/pglog-photos.js?v=pglp1-fu36","/pglog-backup.js?v=pglb1","/pglog-reports.js?v=pgl5-diag-fr1-dsh1","/pglog-ai.js?v=hardlocal3-easy1-dsh1","/pglog-screens.js?v=pgl27-quick-easy1-cel1-pm1-ipad1-hap1","/pglog.js?v=pgl5"]);</script>
 <!-- CME/CPD credit tracker (flag smd_cme, DEFAULT OFF; ?cme=1 enables).
      Scoped #cmeRoot + .cme-* + SMD_CME_* globals. Flag off = complete no-op. -->
-<script>/* smd_lazy_boot: CME tracker scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("cme",["/cme-flags.js?v=cme1-on1","/cme-model.js?v=cme1","/cme-store.js?v=cme1","/cme-screens.js?v=cme1-hap1","/cme.js?v=cme1"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/cme-flags.js?v=cme1-on1" defer></script>
+<script>/* smd_lazy_boot: CME tracker scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("cme",["/cme-model.js?v=cme1","/cme-store.js?v=cme1","/cme-screens.js?v=cme1-hap1","/cme.js?v=cme1"]);</script>
 <!-- Insulin dose CDSS · additive, flag-gated smd_insulin (DEFAULT OFF; reveal with ?insulin=1). Pure
      engine + safety load before the UI; when the flag is off, insulin.js is a complete no-op. -->
 
@@ -2885,12 +2898,14 @@ window.openExternal = function (u) {
 <script src="/edge-schemas.js?v=schemas1-dsh1" defer></script>
 <script src="/edge-runtime.js?v=edge3" defer></script>
 <script src="/edge-router.js?v=edge19-kbnav1-conv5-adultref1-dose1-neg2-mcq1-noedgemodel1-lb2-mcq2-tools1-pick1" defer></script>
-<script>/* FASTUP 1.2: Insulin calculator scripts, at boot or, with smd_fastup_lazy on, on first open (fastup-lazy.js) */(window.SMD_LAZY?SMD_LAZY.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("insulin",["/insulin-flags.js?v=ins17","/insulin-engine.js?v=ins17","/insulin-safety.js?v=ins15","/insulin-db.js?v=ins11","/insulin-convert.js?v=ins11","/insulin-ask.js?v=ins16","/insulin.js?v=ins18-ask1"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/insulin-flags.js?v=ins17" defer></script>
+<script>/* FASTUP 1.2: Insulin calculator scripts, at boot or, with smd_fastup_lazy on, on first open (fastup-lazy.js) */(window.SMD_LAZY?SMD_LAZY.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("insulin",["/insulin-engine.js?v=ins18-gatefl1-ins10v2","/insulin-safety.js?v=ins15","/insulin-db.js?v=ins11","/insulin-convert.js?v=ins11","/insulin-ask.js?v=ins16-ins10v2","/insulin.js?v=ins19-gatefl1-ins10v2"]);</script>
 <!-- FollowCare AI · post-discharge recovery follow-up (additive, flag-gated smd_followcare, DEFAULT OFF;
      enable with ?fc=1 or Settings). Doctor module only — patients use the login-free web portal
      (/followcare?t=…), never the app. Engines (pathways/engine/assessment/schedule) also power the
      server Pages Functions. When the flag is off, followcare.js is a complete no-op (no home tile). -->
-<script>/* smd_lazy_boot: FollowCare scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("followcare",["/followcare-flags.js?v=fc12","/followcare-pathways.js?v=fc7","/followcare-diagnosis.js?v=fc7","/followcare-i18n.js?v=fc14-dsh1","/followcare-comms.js?v=fc8-dsh1","/followcare-ai.js?v=fc2-dsh1","/followcare-analytics.js?v=fc3-dsh1","/followcare-integration.js?v=fc7","/followcare-intel.js?v=fc7-dsh1","/followcare.js?v=fc22-secfc-members1-hap1-dsh1"]);</script>
+<!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/followcare-flags.js?v=fc12" defer></script>
+<script>/* smd_lazy_boot: FollowCare scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("followcare",["/followcare-pathways.js?v=fc7","/followcare-diagnosis.js?v=fc7","/followcare-i18n.js?v=fc14-dsh1","/followcare-comms.js?v=fc8-dsh1","/followcare-ai.js?v=fc2-dsh1","/followcare-analytics.js?v=fc3-dsh1","/followcare-integration.js?v=fc7","/followcare-intel.js?v=fc7-dsh1","/followcare.js?v=fc22-secfc-members1-hap1-dsh1"]);</script>
 <!-- Smart OPD Queue (flag smd_opd_queue, default OFF). Inert unless the flag is on + QUEUE.open() is
      called (or ?queue=1). Doctor dashboard is a faithful port of the Google Stitch design. -->
 
@@ -3269,29 +3284,29 @@ window.openExternal = function (u) {
 </script>
 <script>/* smd_lazy_boot: RadioAnatome scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("atlas",["/atlas.js?v=atlas6-lvl1-am2","/atlas3d.js?v=a3d23-nobody"]);</script>
 <script>/* smd_lazy_boot: Ophthalmós scripts */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("ophthalmos",["/ophthalmos-core.js?v=oph21-and2","/ophthalmos-data.js?v=oph21-and2","/ophthalmos-stage.js?v=oph21-and2","/ophthalmos.js?v=oph21-and2","/ophthalmos-screens.js?v=oph21-and2","/ophthalmos-mcq.js?v=oph21-and2","/ophthalmos-notes.js?v=oph21-and2","/ophthalmos-retino-model.js?v=oph21-and2","/ophthalmos-retino.js?v=oph21-and2","/ophthalmos-neuro.js?v=oph21-and2","/ophthalmos-tools-model.js?v=oph21-and2","/ophthalmos-tools.js?v=oph21-and2","/ophthalmos-learn.js?v=oph21-and2","/ophthalmos-explore.js?v=oph21-and2"]);</script>
-<script>/* smd_lazy_boot: Figures & Image Library */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("fig_viewer",["/fig-guide.js?v=fig18","/fig-viewer.js?v=fig19-kbtidy1","/ilearn.js?v=il1-md1","/image-library.js?v=imglib7-video1-zoom2-inl2-attr2-kbimg1-rdf2-rdfon1-kbtidy1-rdf9-mkpic1-attrlbl1-vwr3"]);</script>
+<script>/* smd_lazy_boot: Figures & Image Library */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("fig_viewer",["/fig-guide.js?v=fig18","/fig-viewer.js?v=fig19-kbtidy1","/ilearn.js?v=il1-md1","/image-library.js?v=imglib7-video1-animplay1-zoom2-inl2-attr2-kbimg1-rdf2-rdfon1-kbtidy1-rdf9-mkpic1-attrlbl1-vwr3-unslop4-phaco1"]);</script>
 <script src="/smd-attrib.js?v=attr5" defer></script>
 <script src="/image-watermark.js?v=wm4" defer></script>
 <script src="/image-zoom.js?v=iz2-nosave1" defer></script>
 <script src="/prep-viewer.js?v=pv-wm2-nosave1-rdfleg1" defer></script>
 <!-- Tokós: only the loader at boot; the engine and Tokós files load on first open (tokos-loader.js) -->
-<script src="/tokos-loader.js?v=tok31" defer></script>
+<script src="/tokos-loader.js?v=tok33-srchfix1" defer></script>
 <!-- AnatoMotion: only the loader at boot; three.js, the module and its 3D data load on first open (anatomotion-loader.js) -->
-<script src="/anatomotion-loader.js?v=am8" defer></script>
+<script src="/anatomotion-loader.js?v=am13" defer></script>
 <!-- Endoscopy Lab: only the loader at boot; the model, renderer and screens load on first open (endolab-loader.js) -->
 <script src="/endolab-loader.js?v=edl71-and2" defer></script>
 <script src="/endoreport-flags.js?v=erp2" defer></script>
-<script src="/endoreport-loader.js?v=erp9" defer></script>
+<script src="/endoreport-loader.js?v=erp10" defer></script>
 <!-- PrepNucleus: only the loader at boot; prep.css, specialty-core.js and prep.js load on first open (prep-loader.js).
      Flag smd_prep, default ON ("0" or ?prep=0 turns it off). -->
 <script src="/prep-startup.js?v=pnstart5-hap1-skip1-ld1" defer></script>
 <script src="/prep-cohort-flags.js?v=pncoh1-on1" defer></script>
-<script src="/prep-loader.js?v=prep279" defer></script>
+<script src="/prep-loader.js?v=prep282" defer></script>
 <script src="/smd-speak.js?v=speak2-natural1" defer></script>
 <!-- Anaesthetica (Anaesthesia, code id narke): only the loader at boot; the engine and its files load on first open (narke-loader.js) -->
-<script src="/narke-loader.js?v=nrk22" defer></script>
+<script src="/narke-loader.js?v=nrk22-lnliv1" defer></script>
 <!-- Kardia (Echo + ECG learning): only the loader at boot; the engine and Kardia files load on first open (kardia-loader.js).
      Flag smd_kardia, default OFF for everyone (?kardia=1 per tester device). -->
-<script src="/kardia-loader.js?v=krd29" defer></script>
+<script src="/kardia-loader.js?v=krd29-lnliv1-ecgliv2" defer></script>
 </body>
 </html>

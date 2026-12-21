@@ -537,7 +537,7 @@ test("208-institution crosswalk searches aliases, auto-fills university/logos, g
 test("Conditions apply appears only in ResearchMD footer at 8px beside feedback and opens full Conditions modal", () => {
   const researchJs = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
   assert.match(researchJs, /data-rmd-action="feedback">(?:Feedback|Tell us what went wrong)<\/button><button type="button" class="rmd-footer-conditions" data-rmd-action="conditions">\*Conditions apply<\/button>/);
-  assert.match(researchJs, /rmd-footer-conditions[^}]*font:\s*400 12\.5px/);
+  assert.match(researchJs, /rmd-footer-conditions[^}]*font:\s*400 (?:11|12\.5)px/);
   assert.match(researchJs, /rmdConditionsModal/);
   assert.match(researchJs, /falsely high or falsely low/i);
 

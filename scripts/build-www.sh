@@ -223,6 +223,9 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 # Teaching animations (still WebP poster + AV1 and HEVC MP4) shared by every module; kb/imglib/gifs.json lists them for the Image Library.
 # With SMD_REMOTE_MEDIA=1 they are left out below and load from R2 (app/media/anim/).
 [ -d media/anim ] && mkdir -p "$WWW/media/anim" && cp media/anim/*.webp media/anim/*.mp4 "$WWW/media/anim/"
+# Owner plates (kb/imglib/owner-plates.json): StewardMD original plates added straight to the
+# Image Library. Always bundled (not a remote-media prefix), so they show offline and in OTA builds.
+[ -d media/plates ] && mkdir -p "$WWW/media/plates" && cp media/plates/*.webp "$WWW/media/plates/"
 # BugCompass 3D characters (~1.2 MB WebP): always bundled, so the Antibiogram tab works offline and is not
 # subject to SMD_REMOTE_MEDIA (media/bugcompass is not a remote-media prefix).
 [ -d media/bugcompass ] && mkdir -p "$WWW/media/bugcompass/bugs" "$WWW/media/bugcompass/warriors" && cp media/bugcompass/*.webp "$WWW/media/bugcompass/" 2>/dev/null; [ -d media/bugcompass ] && cp media/bugcompass/bugs/*.webp "$WWW/media/bugcompass/bugs/" && cp media/bugcompass/warriors/*.webp "$WWW/media/bugcompass/warriors/"

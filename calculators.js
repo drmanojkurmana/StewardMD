@@ -9572,7 +9572,7 @@
       Q+" .mc-pin{padding:2px 16px 0!important;border:none!important}",
       Q+" .mc-sbox{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--a-field)!important;border:1px solid var(--a-line);color:var(--a-mut);margin:6px 0 10px;cursor:text}",
       Q+" .mc-sbox svg{width:17px;height:17px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}",
-      Q+" .mc-sbox .mc-search{flex:1;min-width:0;height:38px!important;margin:0!important;padding:0!important;border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important;font:500 16px var(--a-font)!important;color:var(--a-ink)!important}",
+      Q+" .mc-sbox .mc-search{flex:1;min-width:0;height:38px!important;margin:0!important;padding:0 36px 0 0!important;border:none!important;outline:none!important;box-shadow:none!important;background:transparent!important;font:500 16px var(--a-font)!important;color:var(--a-ink)!important}",
       Q+" .mc-sbox .mc-search::placeholder{color:var(--a-mut);opacity:1}",
       Q+" .mc-sbox:focus-within{background:var(--a-card)!important;border-color:color-mix(in srgb,var(--a-ink) 32%,var(--a-line));outline:none}",
       Q+" .mc-sub{font-family:-apple-system,system-ui,'Segoe UI',Roboto,sans-serif!important}",

@@ -22,7 +22,7 @@
     var STR = {
       learn: T("Learn", "सीखें"), test: T("Test", "टेस्ट"), mode: T("Learn or test", "सीखें या टेस्ट"),
       homeSub: T("One idea at a time", "एक समय में एक बात"), language: T("Language", "भाषा"),
-      today: T("Today", "आज"), units: T("{n} units", "{n} यूनिट"), drills: T("Drills", "ड्रिल"),
+      today: T("Today", "आज"), livelyEyebrow: T("Lessons", "पाठ"), livelyHead: T("Learn one", "एक"), livelyIdea: T("idea.", "बात।"), doneWord: T("done", "पूरे"), units: T("{n} units", "{n} यूनिट"), unitsWord: T("units", "यूनिट"), lessonsWord: T("lessons", "पाठ"), drills: T("Drills", "ड्रिल"),
       welcome: T("Welcome to {h}", "{h} में आपका स्वागत है"),
       choose: T("Where would you like to begin?", "आप कहाँ से शुरू करना चाहेंगे?"),
       learnLine: T("Short lessons with pictures. Start here if you are new.", "तस्वीरों के साथ छोटे पाठ। नए हैं तो यहीं से शुरू करें।"),
@@ -226,33 +226,69 @@
       else if (!allIds().length) body = '<section class="sp-today ln-empty"><p class="sp-today-line">' + s("none") + '</p><button type="button" class="sp-btn sec sp-wide" data-act="tab" data-t="test">' + ico("target") + " " + s("goTest") + "</button></section>";
       else body = startCard() + reviseRow() + unitsHtml();
       paint(I.markTop(s("homeSub")) +
-        '<div class="sp-scroll sp-pad ln-home"><div class="sp-col">' + (cfg.hubToday && W.ix ? chipsHtml() : "") + tabs("learn") + (I.featuredHtml ? I.featuredHtml() : "") + body + (host._exploreUI ? host._exploreUI.homeHtml() : "") + referenceHtml() +
+        '<div class="sp-scroll sp-pad ln-home"><div class="sp-col">' + (cfg.hubToday && W.ix ? chipsHtml() : "") + tabs("learn") + (!cfg.hubToday && W.ix && allIds().length ? livelyHeadHtml() : "") + (I.featuredHtml ? I.featuredHtml() : "") + body + (host._exploreUI ? host._exploreUI.homeHtml() : "") + referenceHtml() +
         "</div></div>", focusSel);
-      wireUnits();
+      wireUnits(); livelyCounts();
+    }
+    function livelyCounts() {
+      var root = I.root(); if (!root || !root.querySelectorAll) return;
+      var sub = root.querySelector(".sp-hubtitle span");
+      if (sub && !sub.querySelector("em") && root.getAttribute("lang") !== "hi") {
+        var words = sub.textContent.trim().split(/\s+/);
+        if (words.length > 2) { var last = words.pop(); sub.textContent = words.join(" ") + " ";
+          var em = G.document.createElement("em"); em.className = "sp-serif-i"; em.textContent = last; sub.appendChild(em); }
+      }
+      var els = root.querySelectorAll(".sp-count[data-count]");
+      var reduced = G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      Array.prototype.forEach.call(els, function (el) {
+        var target = +el.getAttribute("data-count") || 0;
+        if (reduced || !G.requestAnimationFrame) { el.textContent = fmt(target); return; }
+        var t0 = null;
+        function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 700); k = 1 - Math.pow(1 - k, 3);
+          el.textContent = fmt(Math.round(target * k)); if (k < 1) G.requestAnimationFrame(step); }
+        el.textContent = fmt(0); G.requestAnimationFrame(step);
+      });
     }
 
+    // Lively Lessons header for hosts without a configured hub (Tokos keeps its own Today card):
+    // serif-italic headline, real count-up stats and progress, existing tokens only.
+    function livelyHeadHtml() {
+      var ids = allIds(), done = doneCount(ids), pct = ids.length ? Math.round(done * 100 / ids.length) : 0;
+      var head = L() === "hi" ? esc(s("livelyHead")) + ' <em class="sp-serif-i">' + esc(s("livelyIdea")) + "</em>"
+        : esc(s("livelyHead")) + ' <em class="sp-serif-i">' + esc(s("livelyIdea")) + "</em>";
+      return '<section class="ln-lively" aria-label="' + s("livelyEyebrow") + '"><p class="ln-lively-eye">' + s("livelyEyebrow") + '</p>' +
+        '<h1 class="ln-lively-h">' + head + "</h1>" +
+        '<div class="ln-lively-stats">' +
+        '<span><b class="sp-count" data-count="' + W.ix.units.length + '">' + fmt(W.ix.units.length) + "</b> " + s("unitsWord") + "</span>" +
+        '<span><b class="sp-count" data-count="' + ids.length + '">' + fmt(ids.length) + "</b> " + s("lessonsWord") + "</span>" +
+        '<span><b class="sp-count" data-count="' + done + '">' + fmt(done) + "</b> " + s("doneWord") + "</span></div>" +
+        '<div class="ln-lively-prog" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + s("lessonsWord") + " " + pct + '%"><i style="--p:' + pct + '%"></i></div></section>';
+    }
     function chipsHtml() {
-      return '<div class="sp-hubchips" aria-hidden="true"><span>' + s("units", { n: fmt(W.ix.units.length) }) + '</span><span>' + esc(I.t(cfg.hubToday.chip)) + '</span><span>' + s("drills") + '</span></div>';
+      return '<div class="sp-hubchips"><span><b class="sp-count" data-count="' + W.ix.units.length + '">' + fmt(W.ix.units.length) + '</b> ' + s("unitsWord") + '</span><span>' + esc(I.t(cfg.hubToday.chip)) + '</span><span>' + s("drills") + '</span></div>';
     }
     // Host-configured hub (cfg.hubToday): one Today card, numbered rows for the real next
     // lesson and the host's case clinic. No illustration plate on the hub.
     function hubToday(nx, anyDone) {
       var ctg = '<li><button type="button" class="sp-today-row" data-act="clinic" data-t="' + esc(cfg.hubToday.clinic) + '">' +
         '<span class="sp-today-num" aria-hidden="true">2</span><span class="sp-today-b"><b>' + esc(I.t(cfg.hubToday.title)) + '</b><span>' + esc(I.t(cfg.hubToday.line)) + '</span></span>' +
-        '<span class="sp-chev" aria-hidden="true">' + ico("chev") + '</span></button></li>';
+        '<span class="sp-open" aria-hidden="true">\u2197</span></button></li>';
       var first;
       if (!nx) {
         first = '<li><button type="button" class="sp-today-row" data-act="tab" data-t="test">' +
           '<span class="sp-today-num" aria-hidden="true">1</span><span class="sp-today-b"><b>' + s("allDoneH") + '</b><span>' + s("allDone") + '</span></span>' +
-          '<span class="sp-chev" aria-hidden="true">' + ico("chev") + '</span></button></li>';
+          '<span class="sp-open" aria-hidden="true">\u2197</span></button></li>';
       } else {
         var l = meta(nx.id), u = unitOf(nx.id);
         var unitShort = u ? tx(u.title).split(" and ")[0] : "";
         first = '<li><button type="button" class="sp-today-row" data-act="lesson" data-l="' + esc(nx.id) + '" aria-label="' + (anyDone ? s("cont") : s("startHere")) + ': ' + esc(tx(l.title)) + '">' +
           '<span class="sp-today-num" aria-hidden="true">1</span><span class="sp-today-b"><b>' + tx(l.title) + '</b><span>' + s("min", { n: l.minutes }) + (unitShort ? " · " + unitShort : "") + '</span></span>' +
-          '<span class="sp-chev" aria-hidden="true">' + ico("chev") + '</span></button></li>';
+          '<span class="sp-open" aria-hidden="true">\u2197</span></button></li>';
       }
-      return '<section class="ln-start sp-todaycard" aria-label="' + s("today") + '"><h2 class="sp-today-h">' + s("today") + '</h2><ol class="sp-today-rows">' + first + ctg + '</ol></section>';
+      var ids = allIds(), done = doneCount(ids), pct = ids.length ? Math.round(done * 100 / ids.length) : 0;
+      return '<section class="ln-start sp-todaycard" aria-label="' + s("today") + '"><div class="sp-today-head"><h2 class="sp-today-h">' + s("today") + '</h2><span class="sp-today-meta"><b class="sp-count" data-count="' + done + '">' + fmt(done) + '</b> / ' + fmt(ids.length) + ' ' + s("lessonsWord") + '</span></div>' +
+        '<div class="sp-today-prog" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + s("today") + ' ' + pct + '%"><i style="--p:' + pct + '%"></i></div>' +
+        '<ol class="sp-today-rows">' + first + ctg + '</ol></section>';
     }
     function startCard() {
       var nx = D.nextLesson(W.ix, st.store), anyDone = doneCount(allIds()) > 0;
@@ -315,7 +351,7 @@
               return '<li><button type="button" class="ln-row" data-act="lesson" data-l="' + esc(id) + '" data-done="' + dn + '">' +
                 '<span class="ln-num" aria-hidden="true">' + (dn ? ico("check") || "✓" : i + 1) + "</span>" +
                 '<span class="ln-row-b"><b>' + tx(l.title) + '</b><span class="sp-small">' + line + (lv === "resident" ? " " + badge("learn.resident") : "") + "</span></span>" +
-                '<span class="sp-chev" aria-hidden="true">' + ico("chev") + '</span><span class="sp-sr">' + (dn ? s("done") : s("toDo")) + "</span></button></li>";
+                (cfg.hubToday ? '<span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span>" : '<span class="sp-open" aria-hidden="true">\u2197</span>') + '<span class="sp-sr">' + (dn ? s("done") : s("toDo")) + "</span></button></li>";
             }).join("") + "</ol></details>";
         });
       });

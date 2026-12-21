@@ -1,0 +1,118 @@
+{
+ "id": "hypertrophic-cardiomyopathy",
+ "title": "Hypertrophic cardiomyopathy",
+ "subject": "cardiology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Hypertrophic cardiomyopathy",
+  "HOCM",
+  "Hypertrophic obstructive cardiomyopathy"
+ ],
+ "summary": "Start a non-vasodilating beta-blocker (or verapamil) for symptomatic LV outflow tract obstruction, strictly avoid dehydration, vasodilators, and digoxin, anticoagulate ANY atrial fibrillation regardless of CHA2DS2-VASc score, and stratify sudden cardiac death risk for ICD plus screen all first-degree relatives.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Unexplained LV wall thickness >=15 mm (>=13 mm in family members) in the absence of hypertension or aortic stenosis; autosomal dominant sarcomere mutation.",
+    "Exertional dyspnoea, angina, palpitations, presyncope, or exertional syncope (major red flag for sudden cardiac death).",
+    "Harsh crescendo-decrescendo systolic murmur at left lower sternal border that INCREASES with Valsalva/standing (reduced preload) and DECREASES with squatting/handgrip.",
+    "ECG often shows marked LVH, deep anterolateral T-wave inversions (apical HCM), and dagger-like Q waves."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Screen for sudden cardiac death (SCD) red flags: unexplained syncope, family history of young SCD (<50 yr), non-sustained VT, massive LVH >=30 mm, or apical aneurysm.",
+    "Stop aggravating drugs immediately: arterial vasodilators (nifedipine, amlodipine, hydralazine, nitrates, ACEi/ARBs), digoxin, and high-dose diuretics (all worsen LVOT obstruction).",
+    "Perform 12-lead ECG and order transthoracic echocardiogram with resting and Valsalva/exercise LVOT gradient.",
+    "Advise avoiding dehydration and refer to cardiology for formal SCD risk stratification and family screening."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Transthoracic echocardiogram (wall thickness, SAM of mitral valve, resting & provoked LVOT gradient >=30 mmHg = obstructive; >=50 mmHg = threshold for septal reduction).",
+    "12-lead ECG and 24 to 48 h ambulatory Holter monitor (detect NSVT and occult AF).",
+    "Cardiac MRI with late gadolinium enhancement (quantifies fibrosis >=15% = high SCD risk, apical aneurysm, and excludes mimics like Fabry/amyloid).",
+    "Genetic testing + cascade ECG/echo screening of all first-degree relatives."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Symptomatic obstructive HCM (1st-line): Non-vasodilating beta-blocker (metoprolol, bisoprolol, propranolol) titrated to symptom relief / resting HR ~60/min.",
+    "2nd-line (if beta-blocker fails/intolerated): Verapamil or diltiazem; if still symptomatic, add disopyramide, cardiac myosin inhibitor (mavacamten, requires echo LVEF monitoring), or refer for septal reduction therapy (surgical myectomy or alcohol septal ablation).",
+    "Atrial fibrillation: Anticoagulate ALL HCM patients with AF (DOAC or warfarin) regardless of CHA2DS2-VASc score (very high stroke risk); favour rhythm control (amiodarone/sotalol).",
+    "ICD implantation for secondary prevention (prior cardiac arrest/sustained VT) or primary prevention if >=1 major SCD risk factor (or ESC 5-yr risk >=6%)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Syncope, sustained VT/cardiac arrest, acute pulmonary oedema, or new rapid AF (immediate hospital/cardiology admission).",
+    "ALL confirmed HCM patients require specialist cardiology follow-up for SCD risk/ICD evaluation, genetic counselling, and family screening."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing nitrates, dihydropyridine CCBs (amlodipine/nifedipine), ACE inhibitors, or digoxin for chest pain/dyspnoea in obstructive HCM (catastrophically worsens LVOT obstruction).",
+    "Using CHA2DS2-VASc = 0 to withhold anticoagulation in an HCM patient with atrial fibrillation.",
+    "Giving dobutamine or aggressive diuresis for hypotension in obstructive HCM instead of IV fluids and phenylephrine."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Beta-blocker (1st-line)",
+   "dose": "Metoprolol succinate 25 to 200 mg PO OD OR Bisoprolol 2.5 to 10 mg PO OD OR Propranolol 40 to 160 mg/day div BID to TID."
+  },
+  {
+   "name": "Non-DHP CCB (2nd-line if beta-blocker contraindicated; avoid in severe resting gradient >=100 mmHg or pulmonary oedema)",
+   "dose": "Verapamil SR 120 to 480 mg/day PO OR Diltiazem CD 120 to 360 mg PO OD."
+  },
+  {
+   "name": "Add-on for refractory obstruction",
+   "dose": "Disopyramide 100 to 200 mg PO TID (combine with beta-blocker; check QTc) OR Mavacamten 2.5 to 15 mg PO OD (specialist REMS/echo LVEF >=55% required)."
+  },
+  {
+   "name": "AF anticoagulation",
+   "dose": "Apixaban 5 mg PO BID (or Rivaroxaban 20 mg OD / Warfarin INR 2 to 3)."
+  },
+  {
+   "name": "Acute hypotension in obstructive HCM",
+   "dose": "IV phenylephrine + IV fluids + IV beta-blocker (NEVER dobutamine/dopamine/nitrates)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Propranolol 1 to 4 mg/kg/day div TID (or Nadolol/Metoprolol) under pediatric cardiology."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust disopyramide and DOACs by CrCl; beta-blockers/verapamil require minimal change."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Beta-blockers (metoprolol/propranolol) are safe; mavacamten is CONTRAINDICATED (teratogenic); co-manage high-risk obstructive HCM with cardio-obstetrics."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AHA and ACC",
+   "title": "2024 AHA/ACC/AMSSM/HRS/PACES/SCMR Guideline for the Management of Hypertrophic Cardiomyopathy: A Report of the American Heart Association/American College of Cardiology Joint Committee on Clinical Practice Guidelines",
+   "year": 2024,
+   "url": "https://doi.org/10.1161/cir.0000000000001250"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

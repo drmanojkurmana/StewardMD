@@ -6935,15 +6935,18 @@ test("DOCUMENTS: with no storage configured, an upload is refused and says so, a
   assert.equal(list.storageConfigured, false);
 });
 
-test("DOCUMENTS: the public ready check says whether storage really works - a round trip, not just settings present", async () => {
-  const ready = async () => (await (await onRequest({ request: new Request("https://x/api/queue/ready"), env: ENV })).json()).documentStorage;
+test("DOCUMENTS: ready hides storage internals unauthenticated, and reports real probe to owner", async () => {
+  const pubReady = await (await onRequest({ request: new Request("https://x/api/queue/ready"), env: ENV })).json();
+  assert.deepEqual(pubReady, { ok: true });
+  const ownerReq = () => new Request("https://x/api/queue/ready", { headers: { "X-Admin-Token": "test-owner-tok" } });
+  const ready = async () => (await (await onRequest({ request: ownerReq(), env: { ...ENV, UPDATES_ADMIN_TOKEN: "test-owner-tok" } })).json()).documentStorage;
   assert.deepEqual(await ready(), { state: "not_configured" });
   await withDocStore(async ({ objects, calls }) => {
     assert.deepEqual(await ready(), { state: "ok" });
     assert.deepEqual(calls.map((c) => c.method), ["PUT", "GET", "DELETE"], "it saved, read back and deleted");
     assert.equal(objects.size, 0, "and left nothing behind");
     await ready();
-    assert.equal(calls.length, 3, "cached, so the public endpoint cannot run up storage calls");
+    assert.equal(calls.length, 3, "cached, so even the owner probe cannot run up storage calls");
   });
 });
 

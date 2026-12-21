@@ -2387,7 +2387,7 @@
     { act: "dosecalc", ic: "medication", tt: "Dose calculator", sub: "Dose for one patient", defOn: false,
       eligible: function () { return doseCalcOn(); } },
     // ResearchMD meta-analysis workspace (research.js). Flag smd_research, DEFAULT ON.
-    { act: "research", ic: "science", tt: "ResearchMD", sub: "Research to publication", defOn: true, beta: true,
+    { act: "research", ic: "science", tt: "ResearchMD", sub: "Study to paper, guided", defOn: true,
       eligible: function () { return researchOn(); } },
     // Neonatal hub: dosing, preparation, infusions, fluids, growth, bilirubin, scores, reference values,
     // procedures, drug levels. Shown on Home by default once the flag is on.
@@ -5960,10 +5960,9 @@
   var _mkdRaf = 0, _mkdState = null, _mkdOnRz = null, _mkdCueFn = null, _mkdOnTap = null, _mkdResume = null, _mkdOnVis = null;
   /* MaiK companion v2 (owner, 2026-09-25: "redesign him ... more professional, more lively and
    * understanding ... I will select one from 3"). maik-companion.js draws three styles on one engine;
-   * localStorage smd_maik_doc_style picks attending | oncall | bot, and "classic" (the default until
-   * the owner chooses) keeps the Fable pixel doctor below. _mkc is the mounted companion, if any. */
+   * localStorage smd_maik_doc_style picks attending | oncall | bot, and "classic" keeps the Fable pixel doctor below. _mkc is the mounted companion, if any. */
   var _mkc = null;
-  function maikDocStyle() { try { var v = localStorage.getItem("smd_maik_doc_style"); return (v === "attending" || v === "oncall" || v === "bot") ? v : "classic"; } catch (e) { return "classic"; } }
+  function maikDocStyle() { try { var v = localStorage.getItem("smd_maik_doc_style"); return !v && window.MaiKMotion ? "attending" : (v === "attending" || v === "oncall" || v === "bot") ? v : "classic"; } catch (e) { return "classic"; } }
   function maikCompanionStop() { if (_mkc) { try { _mkc.destroy(); } catch (e) {} _mkc = null; } }
   // What MaiK is doing, for the companion only (typing, stream, error, offline, stop, rate-yes/no).
   function maikBuddyCue(kind, data) { try { if (_mkc) _mkc.cue(kind, data); } catch (e) {} }
@@ -6553,13 +6552,15 @@
           '</span>' +
         '</div>' +
         '<div class="maik-cmp-in">' +
-          '<button class="maik-mic" id="maikMic" type="button" title="Dictate" aria-label="Dictate to MaiK">' + MK.mic + '</button>' +
-          (researchModeAvail() ? '<button class="maik-research" id="maikResearch" type="button" title="Research mode: review journals" aria-label="Research mode: review journals" aria-pressed="false">' + MK.research + '</button>' : '') +
-          // IMAGE, on-device engines only. Rendered hidden and revealed by maikSyncImageBtn() once
-          // the selected engine is on-device AND that pack can see AND its projector is downloaded.
-          // Cloud/KB answers have no image path, so showing it there would be a dead button.
-          '<button class="maik-img" id="maikImg" type="button" hidden title="Read an image or PDF offline" aria-label="Read an image or PDF with the on-device model">' + svg("camera", "smd-ico") + '</button>' +
+          // ATTACH (owner 2026-12-20: "Where is attach file or image button"). Always visible,
+          // leading edge, Apple Messages pattern: a + that opens the attach sheet (photo / camera /
+          // PDF). It used to be a camera icon hidden unless the engine could see, so in the
+          // premium preview it vanished entirely and nobody read it as "attach". The sheet itself
+          // explains when the current engine cannot read attachments, so the button is never dead.
+          '<button class="maik-img" id="maikImg" type="button" title="Attach photo or file" aria-label="Attach photo or file" aria-haspopup="dialog" aria-expanded="false">' + svg("plus", "smd-ico") + '</button>' +
           '<input type="file" id="maikImgFile" accept="image/*,application/pdf" multiple hidden>' +
+          '<button class="maik-mic" id="maikMic" type="button" title="Dictate" aria-label="Dictate to MaiK">' + MK.mic + '</button>' +
+          (researchModeAvail() ? '<button class="maik-research" id="maikResearch" type="button" title="Research mode: review journals" aria-label="Research mode: review journals" aria-pressed="false">' + MK.research + '<span class="maik-res-lbl">Research</span></button>' : '') +
           // Model chip: shows what will answer, tap to switch (Cloud / KB only / any downloaded
           // on-device model). It lived in the header's top-right slot, capped at 150px, where a
           // label like "MAiK Lite (not ready)" never fit (owner screenshot, 2026-09-20). The
@@ -7446,6 +7447,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       sb.innerHTML = busy ? MK.stop : MK.send;
       sb.title = busy ? "Stop" : "Send";
       sb.setAttribute("aria-label", busy ? "Stop generating" : "Send");
+      try { maikSyncMorph(); } catch (e) {}   // v4 morph: Stop must stay visible while busy
       if (!busy) _maikStop = null;
     }
 
@@ -7890,9 +7892,6 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       });
       return out;
     }
-    // Phase 2 — streaming is ON by default (self-falls-back on any failure); set localStorage
-    // smd_maik_stream="0" to force the classic non-stream path.
-    function maikStreamOn() { try { return localStorage.getItem("smd_maik_stream") !== "0"; } catch (e) { return true; } }
     function maikKbPreviewOn() { try { return localStorage.getItem("smd_maik_kb_preview") !== "0"; } catch (e) { return true; } }
     // Diagnostics: when smd_maik_perf="1" (Settings › Interface › "AI response timing"), MaiK prints
     // first-token + full-answer time under each answer so real-device / native TTFT is readable.
@@ -8954,6 +8953,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         tryB.addEventListener("click", function () {
           if (_maikBusy) return;
           var bub = think.closest(".maik-b") || think; try { bub.remove(); } catch (e) {}
+          _maikWrite = true;
           runClinical(question, question, depth, active, topicLabel);
         });
         think.appendChild(tryB);
@@ -9032,6 +9032,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
       } else { think.innerHTML = full; }   // always open in full: no "Show more" fold (owner 2026-12-16)
       if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
+      if (r && r.ask) think.insertAdjacentHTML("beforeend", '<div class="maik-refine maik-ask"><div class="maik-refine-lbl">Still want MaiK to write an answer?</div><div class="maik-followups">' +
+        '<button type="button" class="maik-fu" style="min-height:48px" data-maik-write="' + maikEscH(question) + '" data-depth="' + maikEscH(depth || "") + '" data-topic="' + maikEscH(topicLabel || "") + '">Write answer</button></div></div>');
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
       // delegated listener on the chat body handles taps even after cache restore.
       // UpToDate-style LLM refinement chips first (primary), then the KB-derived follow-ups.
@@ -9168,12 +9170,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { if (window.SMD_MAIK_ENGINE && window.SMD_MAIK_ENGINE.effective) eng = window.SMD_MAIK_ENGINE.effective() + ((window.SMD_MAIK_ENGINE.activePack && window.SMD_MAIK_ENGINE.activePack()) || ""); } catch (e) {}
       return maikNorm(q) + "|" + eng + "|" + maikLenPref() + (active ? "|case" : "");
     }
+    var _maikWrite = false;   // one-shot: the doctor asked for a written answer, so skip the saved and Knowledge Base answers
     function runClinical(question, retrieval, depth, active, topicLabel) {
       depth = maikApplyLen(depth);   // the length preference rides the depth channel (Short / Balanced / Detailed)
+      var _write = _maikWrite || _maikRegen; _maikWrite = false;
       var userQ = _maikUserQ || question; _maikUserQ = null;   // what the clinician typed, before any topic prefix
       var _isProofFu = _maikProofFuCase; _maikProofFuCase = false;
       var cacheKey = maikCacheKey(question, active);
-      if (!active && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cb = body.lastElementChild; if (_cb && !_cb.querySelector(".maik-rfigs")) maikRedrawFigsStrip(_cb, question || topicLabel, cacheKey, active); } catch (e) {} try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
+      if (!active && !_write && _maikCache[cacheKey]) { bubble("ai", _maikCache[cacheKey]); try { var _cb = body.lastElementChild; if (_cb && !_cb.querySelector(".maik-rfigs")) maikRedrawFigsStrip(_cb, question || topicLabel, cacheKey, active); } catch (e) {} try { var _cm = document.createElement("div"); _cm.innerHTML = _maikCache[cacheKey]; maikRememberTurn(question, maikAnswerText(_cm)); } catch (e) {} if (maikV2()) _maikTopic = { topic: topicLabel, question: question, depth: depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; return; }
       _maikBusy = true; maikSetSendMode(true);
       var think = bubble("ai", maikBufferHTML("Searching StewardMD knowledge", "maik-thinking"));
       // Tie the answer to the CONVERSATION, not this sheet instance. If the user closes MaiK and reopens
@@ -9212,13 +9216,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         _maikDone = true; _clearStages(); clearTimeout(_maikTO); _fsResume();
         try {
           var h = _live(), s = h.querySelector(".maik-streaming");
-          var pv = h.querySelector(".maik-kbpreview");
           if (s && s.textContent.trim()) {
             var c = s.querySelector(".maik-caret"); if (c) c.parentNode.removeChild(c);
             s.className = "maik-stopped-answer";
-            h.insertAdjacentHTML("beforeend", '<div class="maik-stopped">Stopped</div>');
-          } else if (pv) {
-            var pvh = pv.querySelector(".maik-kbpreview-h"); if (pvh) pvh.textContent = "From the StewardMD Knowledge Base";
             h.insertAdjacentHTML("beforeend", '<div class="maik-stopped">Stopped</div>');
           } else {
             h.innerHTML = '<div class="maik-welcome">Stopped.</div>';
@@ -9298,7 +9298,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { _tw.removeAttribute("data-mg"); } catch (e) {}
           _persist();
           var _rl = _tw.querySelector(".maik-retry");
-          if (_rl) _rl.addEventListener("click", function (ev) { ev.preventDefault(); try { _tw.parentNode && _tw.parentNode.removeChild(_tw); } catch (e) {} runClinical(question, retrieval, depth, active, topicLabel); });
+          if (_rl) _rl.addEventListener("click", function (ev) { ev.preventDefault(); try { _tw.parentNode && _tw.parentNode.removeChild(_tw); } catch (e) {} _maikWrite = true; runClinical(question, retrieval, depth, active, topicLabel); });
         } catch (e) {}
         _maikBusy = false; maikSetSendMode(false);
         try { console.warn("[MaiK] knowledge search timed out after " + MAIK_TO_MS + "ms with no progress:", question); } catch (e) {}
@@ -9447,12 +9447,18 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             // Paint at most every 50 ms, always the latest text (audit T47): every chunk used to re-render
             // the whole answer's markdown. The first chunk paints at once. A pending paint never runs after
             // Stop or once the final answer is being rendered.
+            // Words always appear progressively (owner, 2026-12-20): a whole answer landing in one piece
+            // (offline card, lookup, replay, buffered stream) is still revealed over at most about 3 s.
             _paintAcc = acc;
             if (_paintT) return;
             var paint = function () {
               _paintT = null;
-              if (_maikStopped || _streamFinal) return;
-              var _accS = maikStripMarkers(_paintAcc).replace(/@@\s*MORE\s*@@/gi, "\n\n");   // hide the @@REFINE@@ / @@FOLLOWUP@@ / @@MORE@@ markers while streaming
+              var _len = _paintAcc.length;
+              if (_maikStopped || _timedOut || _streamFinal || _shown >= _len) { if (_typedDone) { var _td = _typedDone; _typedDone = null; _td(); } return; }
+              _shown = document.hidden ? _len : Math.min(_len, _shown + Math.max(30, Math.ceil((_len - _shown) / 25)));
+              while (_shown < _len && !/\s/.test(_paintAcc.charAt(_shown))) _shown++;
+              _paintT = (_shown < _len || _typedDone) ? setTimeout(paint, 50) : null;
+              var _accS = maikStripMarkers(_paintAcc.slice(0, _shown)).replace(/@@\s*MORE\s*@@/gi, "\n\n");   // hide the @@REFINE@@ / @@FOLLOWUP@@ / @@MORE@@ markers while streaming
               var rn = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_accS) : maikEscH(_accS);
               // SMD-02 (QA sheet 2026-09-27): no flicker, no jumping. Only the blocks that changed are
               // replaced (normally just the last paragraph), the caret sits at the end of the text rather
@@ -9462,7 +9468,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             };
             if (!_paintedOnce) { _paintedOnce = true; paint(); } else { _paintT = setTimeout(paint, 50); }
           };
-          var _paintAcc = "", _paintT = null, _paintedOnce = false, _streamFinal = false;
+          var _paintAcc = "", _paintT = null, _paintedOnce = false, _streamFinal = false, _shown = 0, _typedDone = null;
+          // Resolves once every word of the finished answer has been typed out (or the turn was stopped).
+          var _typeOut = function (r) {
+            if (!r || r.error || !r.text || _maikDone) return r;
+            return new Promise(function (res) { _typedDone = function () { res(r); }; onDelta(String(r.text)); });
+          };
           // Streaming on every platform: explainGroundedStream (reasoning.js) streams on web and, on native,
           // through the pristine WebView fetch/XHR to the absolute API origin (audit T14); if the stream
           // stalls or fails it falls back to the bounded whole-answer call and a typewriter replay.
@@ -9479,7 +9490,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           function finishKB(kb, pkgForKb, label) {
             _streamStarted = true; _clearStages();
             var _h = _live();
-            maikRenderAnswer(_h, { text: kb.text, mode: "kb", kb: true, confidence: kb.confidence, intent: kb.intent }, pkgForKb, active, cacheKey, topicLabel, question, depth, assume);
+            maikRenderAnswer(_h, { text: kb.text, mode: "kb", kb: true, ask: kb.ask,confidence: kb.confidence, intent: kb.intent }, pkgForKb, active, cacheKey, topicLabel, question, depth, assume);
             // Trust signal: a qualitative KB-match confidence chip. "Lower → verify" is the honest,
             // cite-or-abstain client cue (a doctor should know when the match is only moderate).
             try {
@@ -9690,7 +9701,6 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               w.appendChild(up); w.appendChild(dn); host.appendChild(w);
             } catch (e) {}
           }
-          var _pvKB = null;   // the Knowledge Base preview on screen while the model writes (see _strictKB)
           function _gemini() {
             try { _brainEnrichPkg(pkg); } catch (e) {}
             var _effort = effortTiersOn() ? maikEffortFromDepth(depth) : undefined;
@@ -9700,9 +9710,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _imgs = (window.__MAIK_IMAGES && window.__MAIK_IMAGES.cloudTake) ? window.__MAIK_IMAGES.cloudTake() : [];
             if (_imgs.length) _tier = undefined;   // an image answer is one full High answer, not a lazy lead
             var _imgOpt = _imgs.length ? _imgs : undefined;
-            var call = (window.SMD_AI.explainGroundedStream && maikStreamOn())
-              ? window.SMD_AI.explainGroundedStream(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt }, onDelta)
-              : window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt });
+            // Streaming is a hard rule with no off switch (owner, 2026-12-20).
+            var _ask = function () { return window.SMD_AI.explainGroundedStream(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt }, onDelta); };
+            var call = _ask();
             // server_error three times in a row on one iPad, gone after an app restart (owner, 2026-10-01):
             // the in-memory conversation (history + earlier turns) rode along on every re-ask, and the
             // same oversized request failed the same way. Retry ONCE without the conversation before
@@ -9713,9 +9723,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // usually already billed: retrying paid twice for nothing (cost audit 2026-10-02).
               if (!r || r.error !== "server_error" || /timeout|unavailable|rate|auth/i.test(String(r.reason || "")) || _maikStopped || _streamStarted || !(pkg.history && pkg.history.length || pkg.earlier)) return r;
               try { delete pkg.history; delete pkg.earlier; pkg.newTopic = true; } catch (e) {}
-              return window.SMD_AI.explainGrounded(pkg, { depth: depth, effort: _effort, tier: _tier, proof: _proof, regen: _regen, images: _imgOpt }).catch(function () { return r; });
+              return _ask().catch(function () { return r; });
             });
-            return call.then(function (r) {
+            return call.then(_typeOut).then(function (r) {
               _streamFinal = true; if (_paintT) { clearTimeout(_paintT); _paintT = null; }
               // Stopped (audit T03): the request could not be recalled (CapacitorHttp ignores abort), so
               // its answer is dropped here. Rendering it overwrote "Stopped" and freed the composer while a
@@ -9726,7 +9736,6 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               // Network gone (audit T18): the provider call resolves {error} rather than rejecting, so the
               // Knowledge Base fallback in .catch below never ran and the doctor got "MaiK is unavailable".
               // Answer from the on-device Knowledge Base instead, labelled as the offline answer.
-              if (r && r.error && _pvKB) { finishKB(_pvKB, pkg, "preview"); return; }   // the KB preview already on screen stays as the answer
               if (r && r.error && !active && window.MaiKKB && /timeout|fetch|network|load failed|offline|internet|connection/i.test(String(r.error))) {
                 try { var _kbN = window.MaiKKB.compose(question, pkg, {}); if (_kbN && _kbN.text) { maikBuddyCue("offline"); finishKB(_kbN, pkg, "offline"); return; } } catch (e) {}
               }
@@ -9820,7 +9829,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             } catch (e) {}
             return null;
           }
-          var _kbOn = window.MaiKKB && maikKB() && !active && !maikLLMFirst();   // LLM-first: skip templated-KB short-circuits, answer via Gemini with the KB as grounding
+          var _kbOn = window.MaiKKB && maikKB() && !active && !_write && !maikLLMFirst();  // LLM-first: skip templated-KB short-circuits, answer via Gemini with the KB as grounding
           // ── CLINICAL DIALOGUE MANAGER (above the router): an underspecified BROAD concept (meningitis,
           // diabetes, shock…) must NOT silently answer an arbitrary subtype. Prefer a general overview +
           // subtype drill-down chips; ask ONE clarification only when the KB has no safe general answer.
@@ -9859,22 +9868,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _lf = _strictKB();
             if (_lf) { finishKB(_lf, pkg, "instant"); return; }                            // deterministic, unambiguous → instant, no Vertex
           }
-          // Knowledge Base preview (audit section 8: show the zero-token answer first). In LLM-first mode the
-          // model writes every answer, so an exact, unambiguous KB match (the same gate as the instant path
-          // above) is shown at once, labelled as a preview; the model's first words replace it, and if the
-          // model call fails the preview becomes the answer. Flag smd_maik_kb_preview, default ON; "0" = off.
-          if (!_kbOn && !active && window.MaiKKB && maikKB() && maikKbPreviewOn()) {
-            _pvKB = _strictKB();
-            if (_pvKB) {
-              try {
-                _streamStarted = true; _clearStages();
-                var _pvT = maikParseRefine(maikStripMarkers(String(_pvKB.text).trim())).text, _pvS = maikSplitMore(_pvT);   // same clean-up as the final render
-                _pvT = _pvS.detail ? (_pvS.lead + "\n\n" + _pvS.detail) : _pvS.lead;
-                var _pvMd = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_pvT) : maikEscH(_pvT);
-                _live().innerHTML = '<div class="maik-kbpreview"><div class="maik-kbpreview-h">From the StewardMD Knowledge Base. MaiK is writing the full answer.</div>' + _pvMd + '</div>';
-                scroll();
-              } catch (e) {}
-            }
+          // An exact Knowledge Base match (same gate as the instant path) ends the turn and asks whether MaiK
+          // should still write an answer (owner, 2026-12-20). Off: smd_maik_kb_preview = "0".
+          // An attached photo needs the model, so it never stops here.
+          var _hasImg = false; try { _hasImg = !!(window.__MAIK_IMAGES.attached().length || window.__MAIK_IMAGES.cloudPending().length); } catch (e) {}
+          if (!_kbOn && !_write && !active && !_hasImg && window.MaiKKB && maikKB() && maikKbPreviewOn()) {
+            var _pvKB = _strictKB();
+            if (_pvKB) { _pvKB.ask = true; finishKB(_pvKB, pkg, "preview"); return; }
           }
           // ── V4 — the UNIVERSAL SEMANTIC ROUTER runs on EVERY query (cached): parse the medical meaning
           // → canonical concept + intent → deterministic KB retrieval keyed on that concept; genuine
@@ -9977,7 +9977,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // Sending while an answer is still running did nothing at all ("Uti rx?" got no reply in the
       // owner's 2026-10-01 transcript). The text stays in the box; say why.
       if (_maikBusy) { try { if ((qEl.value || "").trim()) toast("MaiK is still answering. Tap Stop, then send."); } catch (e) {} return; }
-      var q = (qEl.value || "").trim(); if (!q) return; qEl.value = "";
+      var q = (qEl.value || "").trim(); if (!q) return; qEl.value = ""; _maikDictated = false;
       try { autosizeQ(); } catch (e) {}
       try { scAbort(); } catch (e) {}   // sending stops any active dictation (red off) + keeps the box clear
       try { var _ex = sheet.querySelector("#maikExtract"); if (_ex) _ex.classList.remove("show"); } catch (e) {}
@@ -10503,7 +10503,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { toast("Deleted"); } catch (e) {}
       });
     });
-    /* ---- MaiK buddy chooser. Classic stays the default until the owner picks one of the three. ---- */
+    /* ---- MaiK buddy chooser. The saved choice takes priority. ---- */
     var MAIK_BD_SHORT = { attending: "Attending", oncall: "On-Call", bot: "Bot", classic: "Classic", off: "Standing" };
     function maikBuddyChoice() { return maikLiveDocOn() ? maikDocStyle() : "off"; }
     function maikBuddyThumb(v) {
@@ -10520,7 +10520,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         ["attending", C ? C.LABEL.attending : "Dr. MaiK, Attending", C ? C.BLURB.attending : ""],
         ["oncall", C ? C.LABEL.oncall : "Dr. MaiK, On-Call", C ? C.BLURB.oncall : ""],
         ["bot", C ? C.LABEL.bot : "MaiK Bot", C ? C.BLURB.bot : ""],
-        ["classic", "Classic pixel doctor (default)", "The original pixel doctor: walks, jumps and waves."],
+        ["classic", "Classic pixel doctor", "The original pixel doctor: walks, jumps and waves."],
         ["off", "Standing buddy", "A quiet Stetho Buddy who stays in one place."]
       ].filter(function (o) { return C || o[0] === "classic" || o[0] === "off"; });
       el.innerHTML = '<div class="maik-me-hd"><button type="button" class="maik-me-back" id="maikBdBack" aria-label="Back to conversations">&#8249;</button><b>MaiK buddy</b></div>' +
@@ -11112,6 +11112,16 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         runClinical(npQ, npQ, npD, maikActiveCase(), maikV2() ? maikCanonTopic(npQ) : npQ);
         return;
       }
+      var wr = ev.target && ev.target.closest ? ev.target.closest("[data-maik-write]") : null;
+      if (wr) {
+        ev.preventDefault();
+        if (_maikBusy) return;
+        var wq = wr.getAttribute("data-maik-write") || "", wc = wr.closest(".maik-ask");
+        if (wc) wc.remove();
+        _maikWrite = true;
+        runClinical(wq, wq, wr.getAttribute("data-depth") || undefined, maikActiveCase(), wr.getAttribute("data-topic") || wq);
+        return;
+      }
       var anyway = ev.target && ev.target.closest ? ev.target.closest("[data-maik-anyway]") : null;
       if (anyway) {
         ev.preventDefault();
@@ -11119,6 +11129,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (anyway.hasAttribute("data-maik-ptnoask")) { try { localStorage.setItem("smd_maik_ptask", "0"); toast("MaiK will answer patient cases directly. Start Case and Dx My Patient stay on the home screen."); } catch (e) {} }
         var aq = anyway.getAttribute("data-maik-anyway") || "";
         var acard = anyway.closest(".maik-dosecard"); if (acard) acard.querySelector(".maik-dose-acts").remove();
+        _maikWrite = true;
         runClinical(aq, aq, "concise", maikActiveCase(), maikV2() ? maikCanonTopic(aq) : aq);
         return;
       }
@@ -11261,7 +11272,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     function maikResearchLabel() {
       var left = maikResearchLeft();
-      if (researchBtn) { var t = "Research mode: review journals" + (left == null ? " (2 per day)" : " (" + left + " left today)"); researchBtn.title = t; researchBtn.setAttribute("aria-label", t); }
+      if (researchBtn) { var t = "Research mode: review journals" + (left == null ? " (2 per day)" : " (" + left + " left today)"); researchBtn.title = t; researchBtn.setAttribute("aria-label", "Research"); }
       return left;
     }
     function setResearchMode(on) {
@@ -11279,7 +11290,63 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       sync();
       try { window.addEventListener("online", sync); window.addEventListener("offline", sync); } catch (e) {}
     })();
-    if (researchBtn) researchBtn.addEventListener("click", function () {
+    /* Composer v6 (owner 2026-12-20): Research is a proper labelled button in the
+       control row below the text, after +. First tap explains it before turning it
+       on (less intrusive than explaining on composer open); seen once, never again.
+       Long-press the button to re-read the explanation. Copy is the real function:
+       Evidence Review over trusted literature on Cloud (2/day), trusted-source
+       search + on-device polish on local engines. */
+    var _resSheet = null, _resLong = false;
+    function maikResearchSeen() { try { return localStorage.getItem("smd_maik_research_seen_v6") === "1"; } catch (e) { return true; } }
+    function maikCloseResearchSheet() {
+      if (!_resSheet) return;
+      _resSheet.remove(); _resSheet = null;
+      document.removeEventListener("pointerdown", maikResearchOutside, true);
+      document.removeEventListener("keydown", maikResearchEsc, true);
+    }
+    function maikResearchOutside(ev) {
+      if (_resSheet && !_resSheet.contains(ev.target) && ev.target !== researchBtn && !(researchBtn && researchBtn.contains(ev.target))) maikCloseResearchSheet();
+    }
+    function maikResearchEsc(ev) { if (ev.key === "Escape") maikCloseResearchSheet(); }
+    function maikOpenResearchSheet() {
+      if (_resSheet) { maikCloseResearchSheet(); return; }
+      var cmp = sheet.querySelector(".maik-cmp"); if (!cmp) return;
+      var eff = maikEffEngine(), cloud = (!eff || eff === "cloud");
+      var el = document.createElement("div");
+      el.className = "maik-attach-sheet maik-res-sheet"; el.id = "maikResearchSheet";
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "About Research");
+      el.innerHTML = '<span class="maik-as-grab" aria-hidden="true"></span>' +
+        '<h3 class="maik-res-tt">Research</h3>' +
+        '<p class="maik-res-body">' + (cloud
+          ? "MaiK reviews trusted medical literature \u2014 PubMed, WHO, CDC, NICE, ICMR, Cochrane and specialty guidelines \u2014 and answers with sources you can check. It is an evidence review, not a general web search."
+          : "MaiK searches trusted medical sources and writes the answer on this phone, with sources you can check.") + '</p>' +
+        '<div class="maik-res-rows">' +
+          '<p><b>Use it for</b> guidelines, doses and recent evidence \u2014 when the source matters.</p>' +
+          '<p><b>Skip it for</b> quick recall. Normal MaiK is faster.</p>' +
+          '<p><b>How</b> turn Research on, ask your question, tap it off when done.' + (cloud ? " Cloud reviews: 2 per day." : "") + '</p>' +
+        '</div>' +
+        '<button type="button" class="maik-res-primary" data-res-act="on">' + (_researchMode ? "Keep Research on" : "Turn on Research") + '</button>' +
+        '<button type="button" class="maik-res-quiet" data-res-act="later">Not now</button>';
+      cmp.appendChild(el); _resSheet = el;
+      Array.prototype.forEach.call(el.querySelectorAll("[data-res-act]"), function (b) {
+        b.addEventListener("click", function () {
+          try { localStorage.setItem("smd_maik_research_seen_v6", "1"); } catch (e) {}
+          var act = b.getAttribute("data-res-act");
+          maikCloseResearchSheet();
+          if (act === "on" && !_researchMode) maikToggleResearch();
+          try { qEl.focus({ preventScroll: true }); } catch (e) {}
+        });
+      });
+      document.addEventListener("pointerdown", maikResearchOutside, true);
+      document.addEventListener("keydown", maikResearchEsc, true);
+      var ty = null;
+      el.addEventListener("touchstart", function (ev) { ty = ev.touches[0].clientY; }, { passive: true });
+      el.addEventListener("touchmove", function (ev) {
+        if (ty != null && ev.touches[0].clientY - ty > 56) { ty = null; maikCloseResearchSheet(); }
+      }, { passive: true });
+      var prim = el.querySelector(".maik-res-primary"); if (prim) try { prim.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function maikToggleResearch() {
       setResearchMode(!_researchMode);
       if (_researchMode) {
         var _effT = maikEffEngine();
@@ -11290,7 +11357,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           try { toast("Research mode on. MaiK reviews trusted medical literature" + (_left == null ? " (2 per day)." : (_left ? ". " + _left + " left today." : ". None left today; resets at midnight."))); } catch (e) {}
         }
       }
-    });
+    }
+    if (researchBtn) {
+      researchBtn.addEventListener("click", function () {
+        if (_resLong) { _resLong = false; return; }
+        if (!_researchMode && !maikResearchSeen()) { maikOpenResearchSheet(); return; }
+        maikToggleResearch();
+      });
+      var _resT = null;
+      researchBtn.addEventListener("pointerdown", function () {
+        _resT = setTimeout(function () { _resLong = true; maikOpenResearchSheet(); }, 600);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (evn) {
+        researchBtn.addEventListener(evn, function () { if (_resT) { clearTimeout(_resT); _resT = null; } });
+      });
+      researchBtn.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+    }
     /* ---- Offline image reading (on-device engines only) ----------------------------------------
      *
      * The button exists in the markup but stays hidden unless ALL of these hold:
@@ -11305,6 +11387,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // The attached image persists across turns (see __MAIK_IMAGES below); _asked tracks whether it has
     // already been read once, so a second question is a FOLLOW-UP rather than a fresh reading.
     var _pendingImages = [], _pendingThumb = "", _pendingName = "", _asked = false;
+    // The attached PDF's own text, every page the Rust reader could read (on-device engine only; see maikPdfRead).
+    var _pendingDocText = "";
     // MaiK Cloud images (owner, 2026-12-18): up to 3 per question, sent once with the next question and
     // then cleared, because each image counts toward the plan's daily image limit. The server answers
     // these at High effort and keeps the count; nothing here is stored.
@@ -11323,14 +11407,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     function maikSyncImageBtn() {
       if (!imgBtn) return;
-      var on = maikVisionAvailable();
-      if (on) imgBtn.removeAttribute("hidden"); else imgBtn.setAttribute("hidden", "");
+      // Attach is ALWAYS visible (owner 2026-12-20). Whether the current engine can read the
+      // attachment is answered inside the attach sheet, never by hiding the button.
+      imgBtn.removeAttribute("hidden");
       imgBtn.classList.toggle("has", _pendingImages.length > 0 || _cloudImages.length > 0);
-      var _cl = on && maikCloudMode();
-      imgBtn.title = _cl ? "Add images (up to 3)" : "Read an image or PDF offline";
-      imgBtn.setAttribute("aria-label", _cl ? "Add up to 3 images to your question" : "Read an image or PDF with the on-device model");
+      imgBtn.title = "Attach photo or file";
+      imgBtn.setAttribute("aria-label", "Attach photo or file");
       maikRenderAttachChip();
+      try { maikSyncMorph(); } catch (e) {}   // staged attachment alone must reveal Send
     }
+    // Engine switches used to leave the button in its previous state until the sheet reopened.
+    try { window.addEventListener("smd:maik-engine", maikSyncImageBtn); } catch (e) {}
 
     /* THE ATTACHED-FILE CHIP.
      *
@@ -11405,6 +11492,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (ok) { try { localStorage.setItem("smd_maik_img_ok", "1"); } catch (e) {} }
       return ok;
     }
+    // Magic bytes decide what a file is (maik-upload-guard.js); a renamed script or archive stops here.
+    function maikCheckFile(file) {
+      var U = window.SMD_MAIK_UPLOAD;
+      if (!U) return Promise.resolve({ ok: false });   // fail closed: no guard, no upload
+      var read = file.arrayBuffer ? file.arrayBuffer() : new Promise(function (res, rej) {
+        var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsArrayBuffer(file);
+      });
+      return read.then(function (buf) {
+        var v = U.validateBytes(new Uint8Array(buf), file.type || "");
+        return v.ok ? { ok: true, mime: v.mime } : { ok: false };
+      }, function () { return { ok: false }; });
+    }
+    function maikSafeName(file) {
+      var U = window.SMD_MAIK_UPLOAD;
+      return U && U.sanitizeFileName ? U.sanitizeFileName(file.name || "") : String(file.name || "file");
+    }
     function maikStageCloudImages(files) {
       var room = MAIK_CLOUD_IMG_MAX - _cloudImages.length;
       if (room <= 0) { toast("Up to " + MAIK_CLOUD_IMG_MAX + " images per question."); return; }
@@ -11412,11 +11515,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var picked = Array.prototype.slice.call(files, 0, room);
       picked.reduce(function (chain, f) {
         return chain.then(function () {
-          var isPdf = /pdf$/i.test(f.type || "") || /\.pdf$/i.test(f.name || "");
-          return (isPdf ? maikPdfFirstPageDataUrl(f) : maikFileDataUrl(f)).then(maikShrinkDataUrl).then(function (d) {
-            if (_cloudImages.length < MAIK_CLOUD_IMG_MAX) _cloudImages.push(d);
-            maikSyncImageBtn();
-          }, function () { toast("Could not attach " + (f.name || "that image") + "."); });
+          return maikCheckFile(f).then(function (chk) {
+            if (!chk.ok) { toast("Only photos and PDFs can be attached."); return; }
+            var isPdf = chk.mime === "application/pdf";
+            return (isPdf ? maikPdfPage1(f) : maikFileDataUrl(f)).then(maikShrinkDataUrl).then(function (d) {
+              if (_cloudImages.length < MAIK_CLOUD_IMG_MAX) _cloudImages.push(d);
+              maikSyncImageBtn();
+            }, function () { toast("Could not attach " + maikSafeName(f) + "."); });
+          });
         });
       }, Promise.resolve()).then(function () {
         if (_cloudImages.length && !(qEl.value || "").trim()) qEl.value = "What does this show?";
@@ -11425,14 +11531,91 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
 
     function maikClearImages() {
-      _pendingImages = []; _pendingThumb = ""; _pendingName = ""; _asked = false;
+      _pendingImages = []; _pendingThumb = ""; _pendingName = ""; _asked = false; _pendingDocText = "";
       maikSyncImageBtn();
     }
-    if (imgBtn && imgFile) {
-      imgBtn.addEventListener("click", function () {
-        if (maikCloudMode() && !maikCloudImageConsent()) return;
-        try { imgFile.value = ""; imgFile.click(); } catch (e) {}
+    /* THE ATTACH SHEET. One + opens every way in: photo, camera, PDF file. Each row feeds the
+     * same staging pipeline as before (Cloud: up to 3 images, PDF page 1 rasterised; on-device
+     * vision: 1 image/PDF page, read offline). No Close button: tap outside, swipe down, Esc,
+     * or tap + again. When the current engine cannot read attachments (MaiK Edge/KB, a text-only
+     * on-device pack, or no projector yet) the sheet says so plainly and offers the two real
+     * ways forward instead of staging a file nothing will read. */
+    var _attachSheet = null;
+    function maikCloseAttachSheet() {
+      if (!_attachSheet) return;
+      _attachSheet.remove(); _attachSheet = null;
+      if (imgBtn) imgBtn.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", maikAttachOutside, true);
+      document.removeEventListener("keydown", maikAttachEsc, true);
+    }
+    function maikAttachOutside(ev) {
+      if (_attachSheet && !_attachSheet.contains(ev.target) && ev.target !== imgBtn && !(imgBtn && imgBtn.contains(ev.target))) maikCloseAttachSheet();
+    }
+    function maikAttachEsc(ev) { if (ev.key === "Escape") maikCloseAttachSheet(); }
+    function maikPickAttach(kind) {
+      maikCloseAttachSheet();
+      if (!imgFile) return;
+      if (maikCloudMode() && !maikCloudImageConsent()) return;
+      try {
+        imgFile.removeAttribute("capture");
+        if (kind === "camera") { imgFile.accept = "image/*"; imgFile.removeAttribute("multiple"); imgFile.setAttribute("capture", "environment"); }
+        else if (kind === "pdf") { imgFile.accept = "application/pdf"; if (maikCloudMode()) imgFile.setAttribute("multiple", ""); else imgFile.removeAttribute("multiple"); }
+        else { imgFile.accept = "image/*"; if (maikCloudMode()) imgFile.setAttribute("multiple", ""); else imgFile.removeAttribute("multiple"); }
+        imgFile.value = ""; imgFile.click();
+      } catch (e) {}
+    }
+    function maikOpenAttachSheet() {
+      if (_attachSheet) { maikCloseAttachSheet(); return; }
+      var cmp = sheet.querySelector(".maik-cmp");
+      if (!cmp) { maikPickAttach("photo"); return; }
+      var canSee = maikVisionAvailable(), cloud = maikCloudMode();
+      var el = document.createElement("div");
+      el.className = "maik-attach-sheet"; el.id = "maikAttachSheet";
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Attach photo or file");
+      var row = function (kind, icon, tt, sub) {
+        return '<button type="button" class="maik-as-row" data-attach="' + kind + '">' +
+          '<span class="maik-as-ic" aria-hidden="true">' + svg(icon, "smd-ico") + '</span>' +
+          '<span class="maik-as-meta"><span class="maik-as-tt">' + tt + '</span>' +
+          '<span class="maik-as-sub">' + sub + '</span></span></button>';
+      };
+      el.innerHTML = '<span class="maik-as-grab" aria-hidden="true"></span>' +
+        (canSee
+          ? row("photo", "snapshot", "Photo or image", cloud ? "Up to 3 images with your question" : "Read on this phone, offline") +
+            row("camera", "camera", "Camera", "Take a photo now") +
+            row("pdf", "note", "PDF file", cloud ? "First page is read" : "Every page's text, and page 1 as a picture") +
+            '<p class="maik-as-note">' + (cloud
+              ? "Sent to MaiK Cloud to answer, not saved. Crop out patient names, faces and ID numbers first."
+              : "Stays on this phone. The on-device model reads it offline.") + '</p>'
+          : '<p class="maik-as-note maik-as-note-top">Attachments are read by MaiK Cloud or an on-device vision model. The current model cannot see photos or files.</p>' +
+            row("cloud", "cloud", "Use MaiK Cloud", "Attach a photo or PDF and ask") +
+            row("model", "settings", "Choose a vision model", "Pick a model that can see"));
+      cmp.appendChild(el);
+      _attachSheet = el;
+      if (imgBtn) imgBtn.setAttribute("aria-expanded", "true");
+      Array.prototype.forEach.call(el.querySelectorAll("[data-attach]"), function (b) {
+        b.addEventListener("click", function () {
+          var kind = b.getAttribute("data-attach");
+          if (kind === "cloud") {
+            maikCloseAttachSheet();
+            try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.setPref) SMD_MAIK_ENGINE.setPref("cloud"); } catch (e) {}
+            maikSyncImageBtn(); maikPickAttach("photo");
+          } else if (kind === "model") {
+            maikCloseAttachSheet();
+            var chip = sheet.querySelector("#maikModelChip"); if (chip) chip.click();
+          } else maikPickAttach(kind);
+        });
       });
+      document.addEventListener("pointerdown", maikAttachOutside, true);
+      document.addEventListener("keydown", maikAttachEsc, true);
+      var ty = null;
+      el.addEventListener("touchstart", function (ev) { ty = ev.touches[0].clientY; }, { passive: true });
+      el.addEventListener("touchmove", function (ev) {
+        if (ty != null && ev.touches[0].clientY - ty > 56) { ty = null; maikCloseAttachSheet(); }
+      }, { passive: true });
+      var first = el.querySelector("[data-attach]"); if (first) try { first.focus({ preventScroll: true }); } catch (e) {}
+    }
+    if (imgBtn && imgFile) {
+      imgBtn.addEventListener("click", maikOpenAttachSheet);
       imgFile.addEventListener("change", function () {
         if (maikCloudMode()) { if (imgFile.files && imgFile.files.length) maikStageCloudImages(imgFile.files); return; }
         var f = imgFile.files && imgFile.files[0];
@@ -11453,15 +11636,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikStageImage(file) {
       var FS = (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Filesystem) || null;
       if (!FS) { toast("Image reading needs the app."); return; }
-      var isPdf = /pdf$/i.test(file.type || "") || /\.pdf$/i.test(file.name || "");
+      maikCheckFile(file).then(function (chk) {
+        if (!chk.ok) { toast("Only photos and PDFs can be attached."); return; }
+        maikStageImageChecked(file, chk.mime === "application/pdf");
+      });
+    }
+    function maikStageImageChecked(file, isPdf) {
+      var FS = (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Filesystem) || null;
+      if (!FS) { toast("Image reading needs the app."); return; }
       // Show the doctor something IMMEDIATELY. Writing the file and rasterising a PDF both take a
       // moment, and silence there is exactly the "no confirmation" complaint.
-      _pendingName = file.name || (isPdf ? "Document.pdf" : "Image");
-      _pendingThumb = ""; _asked = false;
+      _pendingName = maikSafeName(file) || (isPdf ? "Document.pdf" : "Image");
+      _pendingThumb = ""; _asked = false; _pendingDocText = "";
       _pendingImages = ["pending"];
       maikSyncImageBtn();
 
-      (isPdf ? maikPdfFirstPageDataUrl(file) : maikFileDataUrl(file)).then(function (dataUrl) {
+      (isPdf ? maikPdfRead(file).then(function (r) { _pendingDocText = r.text || ""; return r.dataUrl; }) : maikFileDataUrl(file)).then(function (dataUrl) {
         var b64 = String(dataUrl || "").split(",")[1] || "";
         if (!b64) throw new Error("empty");
         _pendingThumb = dataUrl;                       // the chip shows the real page/photo
@@ -11547,6 +11737,58 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       });
     }
 
+    /* FAST PDF READ (owner 2026-12-20: "We need rust pdf reader to run fast on phone").
+     * The Rust reader (vendor/rust-pdf/rust-pdf.js) reads the PDF on this phone in milliseconds:
+     *   - page 1's picture: a scanned page's own JPEG, so nothing is drawn; any other page 1 is drawn by
+     *     pdf.js as before (maikPdfFirstPageDataUrl);
+     *   - every page's own text (up to MAIK_PDF_PAGES pages), so the on-device model reads the whole
+     *     document and not only the picture of page 1. That text stays on the phone: MaiK Cloud still gets
+     *     page 1's picture only, as before.
+     * Anything the Rust reader cannot do (off: localStorage smd_rust_pdf = "0", failed, not a PDF it reads)
+     * falls back to the old page-1 picture with no text. */
+    var MAIK_PDF_PAGES = 40, _maikRustP = null;
+    function maikLoadRustPdf() {
+      if (window.SMD_RUST_PDF) return Promise.resolve(window.SMD_RUST_PDF);
+      if (_maikRustP) return _maikRustP;
+      _maikRustP = new Promise(function (res) {
+        var sc = document.createElement("script"); sc.src = "/vendor/rust-pdf/rust-pdf.js";
+        sc.onload = function () { res(window.SMD_RUST_PDF || null); };
+        sc.onerror = function () { _maikRustP = null; res(null); };
+        document.head.appendChild(sc);
+      });
+      return _maikRustP;
+    }
+    // Every page's text, with page markers, and page 1's scan JPEG (upright, at most 1600 px) when it is one.
+    function maikPdfFast(u8) {
+      var R = null;
+      return maikLoadRustPdf().then(function (r) {
+        R = r; if (!R) return null;
+        var nums = []; for (var i = 1; i <= MAIK_PDF_PAGES; i++) nums.push(i);   // pages past the end are left out
+        return R.pages(u8, nums).then(function (res) {
+          if (!res || !res.pages.length) return null;
+          var n = res.total;
+          var parts = [];
+          res.pages.forEach(function (p) { var t = String(p.text || "").trim(); if (t) parts.push("[Page " + p.n + "]\n" + t); });
+          var text = parts.length ? parts.join("\n\n") + (n > MAIK_PDF_PAGES ? "\n\n[Pages " + (MAIK_PDF_PAGES + 1) + " to " + n + " not read]" : "") : "";
+          var p1 = res.pages[0];
+          var imgP = (p1 && p1.n === 1 && p1.scan) ? R.scanDataUrl(p1.scan, 1600).catch(function () { return null; }) : Promise.resolve(null);
+          return imgP.then(function (url) { return { text: text, page1: url }; });
+        });
+      }).catch(function () { return null; });
+    }
+    /** Page 1 as a JPEG data URL: the scan's own picture when it is one, else drawn by pdf.js. */
+    function maikPdfPage1(file) {
+      return file.arrayBuffer().then(function (buf) { return maikPdfFast(new Uint8Array(buf)); }, function () { return null; })
+        .then(function (f) { return (f && f.page1) ? f.page1 : maikPdfFirstPageDataUrl(file); });
+    }
+    /** { dataUrl: page 1's picture, text: every page's text ("" when it has none or the reader is off) }. */
+    function maikPdfRead(file) {
+      return file.arrayBuffer().then(function (buf) { return maikPdfFast(new Uint8Array(buf)); }, function () { return null; }).then(function (f) {
+        var text = (f && f.text) || "";
+        return ((f && f.page1) ? Promise.resolve(f.page1) : maikPdfFirstPageDataUrl(file)).then(function (d) { return { dataUrl: d, text: text }; });
+      });
+    }
+
     /* The attached image STAYS attached across turns.
      *
      * It used to be taken and cleared on send, so the obvious next question - "is this normal?" -
@@ -11561,6 +11803,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         asked: function () { return _asked; },
         markAsked: function () { _asked = true; maikRenderAttachChip(); },
         thumb: function () { return _pendingThumb; },
+        // The attached PDF's own text (every page the Rust reader read), for the on-device engine only.
+        docText: function () { return _pendingDocText; },
         // Cloud: the images for THIS question, then cleared (each one counts toward today's image limit).
         cloudPending: function () { return maikCloudMode() ? _cloudImages.slice() : []; },
         cloudTake: function () { if (!maikCloudMode()) return []; var a = _cloudImages; _cloudImages = []; maikSyncImageBtn(); return a; },
@@ -11603,9 +11847,23 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // The composer placeholder says what the mic is doing: a 181 MB first-use download or a model load used
     // to show only as a teal pulse with an empty box (owner video 2026-11-28, ~15 s that looked dead).
     function scPh(t) { try { qEl.setAttribute("placeholder", t || recPh); } catch (e) {} }
-    function scMicState(s) { if (!micBtn) return; micBtn.classList.toggle("live", s === "live"); micBtn.classList.toggle("prep", s === "prep"); micBtn.setAttribute("aria-label", s === "live" ? "Stop dictation" : "Dictate to MaiK"); }
-    function scWrite(t) { if (recSuppress || t == null) return; var s = String(t).trim(); qEl.value = recBase ? (recBase + " " + s) : s; autosizeQ(); refreshExtract(); }
-    function scEnd(focusBox) { recGen++; if (recWatch) { clearTimeout(recWatch); recWatch = null; } recActive = null; recStopping = false; scMicState("idle"); scPh(""); try { micBtn.title = "Dictate"; } catch (e) {} try { if (window.SMD_VOICE && SMD_VOICE.stop) SMD_VOICE.stop(); } catch (e) {} if (focusBox) { try { qEl.focus(); } catch (e) {} } }
+    var _scTimer = null, _scT0 = 0;
+    function scMicState(s) {
+      if (!micBtn) return;
+      micBtn.classList.toggle("live", s === "live"); micBtn.classList.toggle("prep", s === "prep");
+      micBtn.setAttribute("aria-label", s === "live" ? "Stop dictation" : "Dictate to MaiK");
+      // Recording timer in the placeholder (owner 2026-12-20 premium pass): the mic segment is
+      // the clean orb in place; time is the one extra fact, shown where the text will land.
+      if (s === "live" && !_scTimer) {
+        _scT0 = Date.now();
+        _scTimer = setInterval(function () {
+          var sec = Math.floor((Date.now() - _scT0) / 1000);
+          scPh("Listening\u2026 " + Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2));
+        }, 500);
+      } else if (s !== "live" && _scTimer) { clearInterval(_scTimer); _scTimer = null; }
+    }
+    function scWrite(t) { if (recSuppress || t == null) return; var s = String(t).trim(); qEl.value = recBase ? (recBase + " " + s) : s; autosizeQ(); refreshExtract(); try { maikSyncMorph(); } catch (e) {} }
+    function scEnd(focusBox) { try { _maikDictated = !!((qEl.value || "").trim()); maikSyncMorph(); } catch (e) {} recGen++; if (recWatch) { clearTimeout(recWatch); recWatch = null; } recActive = null; recStopping = false; scMicState("idle"); scPh(""); try { micBtn.title = "Dictate"; } catch (e) {} try { if (window.SMD_VOICE && SMD_VOICE.stop) SMD_VOICE.stop(); } catch (e) {} if (focusBox) { try { qEl.focus(); } catch (e) {} } }
     // Hard stop used by send(): stop recording immediately (red off) and SUPPRESS any trailing
     // partial/final so the just-cleared composer box stays clear. Reset on the next scStart.
     function scAbort() { recGen++; if (recWatch) { clearTimeout(recWatch); recWatch = null; } recSuppress = true; recActive = null; recStopping = false; try { if (window.SMD_VOICE && SMD_VOICE.stop) SMD_VOICE.stop(); } catch (e) {} scMicState("idle"); scPh(""); try { if (micBtn) micBtn.title = "Dictate"; } catch (e) {} }
@@ -11723,9 +11981,157 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         d.appendChild(ob); scroll(); extractBtn.classList.remove("show");
       }).catch(function () { exIdle(); toast("Couldn’t extract findings right now: please try again."); });
     });
-    qEl.addEventListener("input", function () { autosizeQ(); refreshExtract(); maikBuddyCue("typing"); });
+    /* Composer v7 (owner 2026-12-20), evolving v6:
+       (a) Mic/Send: empty = mic; typing, staged attachment, busy (Stop) or a finished
+           dictation with text in the box = Send. Clearing the text slides mic back.
+           Recording overrides via CSS (clean orb in place). Same footprint, zero shift.
+       (b) v6: Research is a labelled pill in the control row below the text, after
+           +; first tap explains it (sheet, seen once). Model + length become the
+           quiet "MaiK Cloud \u00b7 Balanced \u203a" label bottom-left; tap expands the
+           dotted Short/Balanced/Detailed slider, model name opens the picker. */
+    var _maikDictated = false;
+    function maikSyncMorph() {
+      try {
+        var cmpIn = sheet.querySelector(".maik-cmp-in"); if (!cmpIn) return;
+        var text = !!((qEl.value || "").trim());
+        if (!text) _maikDictated = false;
+        var has = !!(text || _maikBusy || _pendingImages.length || _cloudImages.length || _maikDictated);
+        cmpIn.classList.toggle("has-text", has);
+        cmpIn.classList.toggle("dictated", !!(_maikDictated && text));
+      } catch (e) {}
+    }
+    function maikWireModelEffort() {
+      try {
+        var cmpIn = sheet.querySelector(".maik-cmp-in");
+        var len = sheet.querySelector("#maikLen"), chip = sheet.querySelector("#maikModelChip");
+        if (!cmpIn || !len || cmpIn.querySelector(".maik-me-label")) return;
+        /* Quiet label, bottom-left like the reference: "MaiK Cloud \u00b7 Balanced \u203a".
+           The real #maikLen / #maikModelChip stay in the DOM (picker + length state
+           live there) but are visually retired; this label mirrors them. */
+        var label = document.createElement("button");
+        label.type = "button"; label.className = "maik-me-label";
+        label.setAttribute("aria-haspopup", "true"); label.setAttribute("aria-expanded", "false");
+        label.innerHTML = '<span class="maik-me-model"></span>' +
+          '<span class="maik-me-lines" aria-hidden="true"><i></i><i></i><i></i></span>';
+        cmpIn.appendChild(label);
+        /* Expanded panel: dotted slider, 3 stops, teal fill to the thumb. */
+        var panel = document.createElement("div");
+        panel.className = "maik-me-panel"; panel.hidden = true;
+        panel.innerHTML =
+          '<div class="maik-me-head">' +
+            '<button type="button" class="maik-me-pick"><span class="maik-me-model"></span><span class="maik-me-dot" aria-hidden="true">\u00b7</span><span class="maik-me-effort"></span><span class="maik-me-chev" aria-hidden="true">\u203a</span></button>' +
+            '<button type="button" class="maik-me-done">Done</button>' +
+          '</div>' +
+          '<div class="maik-me-slider" role="slider" tabindex="0" aria-label="Answer length" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Balanced">' +
+            '<span class="maik-me-track" aria-hidden="true"></span><span class="maik-me-fill" aria-hidden="true"></span>' +
+            '<span class="maik-me-thumb" aria-hidden="true"></span>' +
+          '</div>' +
+          '<div class="maik-me-stops">' +
+            '<button type="button" data-me-stop="0">Short</button>' +
+            '<button type="button" data-me-stop="1">Balanced</button>' +
+            '<button type="button" data-me-stop="2">Detailed</button>' +
+          '</div>';
+        cmpIn.appendChild(panel);
+        var slider = panel.querySelector(".maik-me-slider");
+        function idx() { return Math.max(0, MAIK_LEN.indexOf(maikLenPref())); }
+        function paint() {
+          var lbl = sheet.querySelector("#maikModelChipLbl");
+          var model = ((lbl && lbl.textContent) || "MaiK Cloud").trim();
+          var effort = MAIK_LEN_LABEL[maikLenPref()];
+          Array.prototype.forEach.call(cmpIn.querySelectorAll(".maik-me-model"), function (n) { n.textContent = model; });
+          Array.prototype.forEach.call(cmpIn.querySelectorAll(".maik-me-effort"), function (n) { n.textContent = effort; });
+          var i = idx(), pct = i * 50;
+          label.setAttribute("data-level", String(i + 1));
+          label.setAttribute("aria-label", model + ", " + effort + ", " + (i + 1) + " of 3. Double tap to change length or model");
+          Array.prototype.forEach.call(label.querySelectorAll(".maik-me-lines i"), function (b, bi) {
+            b.classList.toggle("on", bi <= i);
+          });
+          panel.style.setProperty("--me-pct", pct + "%");
+          slider.setAttribute("aria-valuenow", String(i));
+          slider.setAttribute("aria-valuetext", effort);
+          Array.prototype.forEach.call(panel.querySelectorAll("[data-me-stop]"), function (b) {
+            var on = Number(b.getAttribute("data-me-stop")) === i;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        function setIdx(i, quiet) {
+          i = Math.max(0, Math.min(2, i));
+          if (i === idx()) { paint(); return; }
+          var next = MAIK_LEN[i];
+          try { localStorage.setItem("smd_maik_len", next); } catch (e) {}
+          len.textContent = MAIK_LEN_LABEL[next];
+          try { maikSyncEffortBar(); } catch (e) {}
+          if (!quiet) { try { maikHaptic("pick"); } catch (e) {} }
+          paint();
+        }
+        function openPanel(open) {
+          panel.hidden = !open;
+          cmpIn.classList.toggle("me-open", !!open);
+          label.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) paint();
+        }
+        label.addEventListener("click", function () { openPanel(panel.hidden); });
+        panel.querySelector(".maik-me-done").addEventListener("click", function () { openPanel(false); try { qEl.focus({ preventScroll: true }); } catch (e) {} });
+        panel.querySelector(".maik-me-pick").addEventListener("click", function () {
+          openPanel(false);
+          if (chip) chip.click();   /* existing model picker, unchanged */
+        });
+        Array.prototype.forEach.call(panel.querySelectorAll("[data-me-stop]"), function (b) {
+          b.addEventListener("click", function () { setIdx(Number(b.getAttribute("data-me-stop"))); });
+        });
+        /* Drag the thumb / tap the track: fill follows the finger, snaps to a stop. */
+        var dragging = false;
+        function ratioAt(ev) {
+          var r = slider.getBoundingClientRect();
+          return Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
+        }
+        slider.addEventListener("pointerdown", function (ev) {
+          dragging = true;
+          try { slider.setPointerCapture(ev.pointerId); } catch (e) {}
+          panel.classList.add("me-dragging");
+          panel.style.setProperty("--me-pct", (ratioAt(ev) * 100) + "%");
+          ev.preventDefault();
+        });
+        slider.addEventListener("pointermove", function (ev) {
+          if (!dragging) return;
+          panel.style.setProperty("--me-pct", (ratioAt(ev) * 100) + "%");
+        });
+        function endSlide(ev) {
+          if (!dragging) return;
+          dragging = false;
+          panel.classList.remove("me-dragging");
+          setIdx(Math.round(ratioAt(ev) * 2));
+        }
+        slider.addEventListener("pointerup", endSlide);
+        slider.addEventListener("pointercancel", function () { dragging = false; panel.classList.remove("me-dragging"); paint(); });
+        slider.addEventListener("keydown", function (ev) {
+          if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") { ev.preventDefault(); setIdx(idx() - 1); }
+          else if (ev.key === "ArrowRight" || ev.key === "ArrowUp") { ev.preventDefault(); setIdx(idx() + 1); }
+          else if (ev.key === "Home") { ev.preventDefault(); setIdx(0); }
+          else if (ev.key === "End") { ev.preventDefault(); setIdx(2); }
+        });
+        document.addEventListener("pointerdown", function (ev) {
+          if (!panel.hidden && !panel.contains(ev.target) && !label.contains(ev.target)) openPanel(false);
+        }, true);
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !panel.hidden) openPanel(false);
+        }, true);
+        try {
+          var mo = new MutationObserver(paint);
+          mo.observe(len, { childList: true, characterData: true, subtree: true });
+          var lbl0 = sheet.querySelector("#maikModelChipLbl");
+          if (lbl0) mo.observe(lbl0, { childList: true, characterData: true, subtree: true });
+        } catch (e) {}
+        try { window.addEventListener("smd:maik-engine", paint); } catch (e) {}
+        paint();
+      } catch (e) {}
+    }
+    qEl.addEventListener("input", function () { autosizeQ(); refreshExtract(); maikSyncMorph(); maikBuddyCue("typing"); });
+    maikSyncMorph();
+    maikWireModelEffort();
     qEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); send(); } });
-    if (prefill && typeof prefill === "string") { try { qEl.value = prefill; autosizeQ(); } catch (e) {} }
+    if (prefill && typeof prefill === "string") { try { qEl.value = prefill; autosizeQ(); maikSyncMorph(); } catch (e) {} }
     // ---- Topic chip (a Knowledge page's "Ask MaiK"): "About: <disease>", clearable; Ask or Research ----
     var topicBar = sheet.querySelector("#maikTopicBar");
     function maikPaintTopic() {

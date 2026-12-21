@@ -1,3 +1,6 @@
+import { ownerOK } from "../_adminauth.js";
+import { getReviewers, validationKv } from "../_validation_reviewers.js";
+import { verifiedClaimsFor, verifiedEmailOf } from "../_fbauth.js";
 /* StewardMD — RadioAnatome clinical sign-off record (Cloudflare Pages Function).
  *
  * Backs /validation, where a radiologist marks each atlas module verified / needs-fix /
@@ -10,16 +13,11 @@
  * destroy the real review. GET returns both the resolved current state and the full
  * history so the record can always be audited.
  *
- * AUTH IS DELIBERATELY WEAK, AND THAT IS ACKNOWLEDGED. /validation is a public URL and
- * its page must send the passphrase, so anyone reading the page source can find it.
- * The passphrase stops casual passers-by, not a determined one. Append-only storage is
- * what actually protects the record; treat the history as the truth. Set
- * env.VALIDATION_PW to change it without touching this file.
- *
- * PRIVACY: no patient data of any kind. Only module ids, a verdict, a reviewer-supplied
- * name, free-text notes about the LABELS, a server timestamp and request country.
- * Storage: env.VALID_KV || CASES_KV || GHIS_KV || MAIK_KV || UPDATES_KV. Fail-open
- * no-op when no KV is bound (the page then keeps verdicts locally and says so).
+ * AUTH (2026-12-21): GET+POST require ownerOK (owner Firebase/admin token) or a
+ * verified Firebase sign-in whose email is on the owner-managed reviewer list
+ * (Admin Console -> Validation reviewers; see _validation_reviewers.js). No shared
+ * token/passphrase. Fail closed.
+ * Storage: env.VALID_KV if bound, else legacy shared KV (keys namespaced).
  */
 const CUR_KEY = "radioanatome:signoff:current";
 const LOG_PREFIX = "radioanatome:signoff:log:";
@@ -29,9 +27,7 @@ const WHO_MAX = 120;
 const IP_HOURLY_CAP = 240;
 const VERDICTS = ["pending", "ok", "fix", "no"];
 
-function kv(env) {
-  return env.VALID_KV || env.CASES_KV || env.GHIS_KV || env.MAIK_KV || env.UPDATES_KV || null;
-}
+const kv = validationKv;
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
 });
@@ -43,12 +39,17 @@ async function sha256hex(str) {
   return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 
-function passOk(env, given) {
-  const want = (env && env.VALIDATION_PW) || "5959";
-  return clip(given, 64) === want;
+async function authorised(request, env) {
+  if (await ownerOK(request, env).catch(() => false)) return true;
+  const claims = await verifiedClaimsFor(request, env).catch(() => null);
+  const email = claims ? verifiedEmailOf(claims) : null;
+  if (!email) return false;
+  const reviewers = await getReviewers(env).catch(() => []);
+  return reviewers.indexOf(email) > -1;
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
+  if (!(await authorised(request, env))) return json({ ok: false, error: "unauthorized" }, 401);
   const store = kv(env);
   if (!store) return json({ ok: true, enabled: false, current: {}, log: [] });
   let current = {};
@@ -67,10 +68,9 @@ export async function onRequestGet({ env }) {
 
 export async function onRequestPost({ request, env }) {
   const store = kv(env);
+  if (!(await authorised(request, env))) return json({ ok: false, error: "unauthorized" }, 401);
   let body = {};
   try { body = await request.json(); } catch (e) { return json({ ok: false, error: "bad_json" }, 400); }
-
-  if (!passOk(env, body.pw)) return json({ ok: false, error: "unauthorized" }, 401);
 
   const module_id = slug(body.module);
   const verdict = VERDICTS.indexOf(body.verdict) >= 0 ? body.verdict : null;

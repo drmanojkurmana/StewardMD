@@ -89,7 +89,7 @@ const SENTS = [
   { n: 7, p: 3, h: "Chest radiology", tx: "Figure 2 is a chest X-ray of tension pneumothorax with mediastinal shift to the opposite side." },
   { n: 8, p: 3, h: "Chest radiology", tx: "Immediate needle decompression in the second intercostal space is life saving." },
 ];
-const IMG = Buffer.alloc(3000, 7).toString("base64");
+const IMG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(2996, 7)]).toString("base64");   // real JPEG signature: the upload guard checks magic bytes
 const FACTS_REPLY = JSON.stringify({ fs: [{ ft: "Tension pneumothorax shifts the mediastinum away.", cq: "Which way does the mediastinum shift?", sn: [7], fk: "dx" }] });
 const factsBody = (deck) => ({ op: "facts", deckId: deck, idem: idem(), exam: "neet-pg", profileV: 1, pv: "p1", chunk: { i: 0, sents: SENTS } });
 const imcqBody = (deck, extra) => Object.assign({ op: "imcq", deckId: deck, idem: idem(), exam: "neet-pg", profileV: 1, pv: "p1", img: { mime: "image/jpeg", data: IMG }, near: SENTS, t: "sec-0", src: { doc: "abcdef123456", name: "Chest notes.pdf" } }, extra || {});

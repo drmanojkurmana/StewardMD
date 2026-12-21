@@ -27,8 +27,9 @@
  * The handlers themselves are pure + deps-injectable (see _entitlements.js); this router
  * just authenticates, stamps the auditable `updatedBy`, and dispatches by last path segment.
  */
-import { ownerOK, emailFromToken } from "../../_adminauth.js";
-import { identify } from "../../_fbauth.js";
+import { ownerOK, emailFromToken, tokenMatch } from "../../_adminauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
+import { identify, cfAccessEmail } from "../../_fbauth.js";
 import { getPrepRecord, prepProView, quoteFor, getOffer, dismissOffer, recordReferral, adminPrep } from "../../_prep_pro.js";
 import { adminLookup, adminSetRole, adminSetTier, adminClearOverride, adminSetBudget, adminAddGrant, adminSetModel, adminSetFlag, adminClearFlag, adminSetPlan, adminUltimateMigration } from "../../_entitlements.js";
 
@@ -41,9 +42,20 @@ async function prepUid(request, env) {
 }
 const lastSeg = (params) => { const r = (params && params.path) || []; return Array.isArray(r) ? (r[r.length - 1] || "") : r; };
 
+const hasTrustedAdminBypass = async (request, env) => {
+  const tok = request.headers.get("X-Admin-Token") || "";
+  if (tokenMatch(tok, env.UPDATES_ADMIN_TOKEN) || tokenMatch(tok, env.VERIFY_ADMIN_TOKEN)) return true;
+  if (await cfAccessEmail(request, env)) return true;
+  return false;
+};
+
 export async function onRequestGet(context) {
   const { request, env, params } = context;
   try {
+    if (!(await hasTrustedAdminBypass(request, env))) {
+      const acErr = await requireAppCheck(request, env);
+      if (acErr) return acErr;
+    }
     const uid = await prepUid(request, env);
     if (!uid) return json({ ok: false, error: "signin-required" }, 401);
     const seg = lastSeg(params);
@@ -59,6 +71,8 @@ export async function onRequestPost(context) {
   const pseg = lastSeg(params), pparts = (params && params.path) || [];
   if (pseg === "prep-referral" || (pseg === "dismiss" && pparts[0] === "prep-offer")) {
     try {
+      const acErr = await requireAppCheck(request, env);
+      if (acErr) return acErr;
       const uid = await prepUid(request, env);
       if (!uid) return json({ ok: false, error: "signin-required" }, 401);
       if (pseg === "dismiss") return json(await dismissOffer(env, uid));
@@ -67,6 +81,10 @@ export async function onRequestPost(context) {
       const st = r.status || 200; delete r.status;
       return json(r, st);
     } catch (e) { return json({ ok: false, error: "server_error" }, 500); }
+  }
+  if (!(await hasTrustedAdminBypass(request, env))) {
+    const acErr = await requireAppCheck(request, env);
+    if (acErr) return acErr;
   }
   if (!(await ownerOK(request, env))) return json({ ok: false, error: "forbidden" }, 403);
   /* Owner-only, so the real reason is returned (owner, 2026-10-09: User control showed a bare "Failed: 500").

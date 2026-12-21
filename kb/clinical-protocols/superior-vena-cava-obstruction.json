@@ -1,0 +1,120 @@
+{
+ "id": "superior-vena-cava-obstruction",
+ "title": "Superior vena cava obstruction",
+ "subject": "haematology-oncology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Superior vena cava obstruction",
+  "svc obstruction",
+  "SVCO",
+  "SVC syndrome",
+  "Superior vena cava syndrome",
+  "Mediastinal mass emergency"
+ ],
+ "summary": "First assess for IMMEDIATE life-threatening laryngeal/airway oedema (stridor) or cerebral oedema (confusion/coma), if present, arrange emergent endovascular SVC stenting (+/- IV Dexamethasone) immediately.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Progressive facial, periorbital, neck, and bilateral upper-extremity swelling (worse on waking or bending forward, positive Pemberton sign: raising arms causes facial plethora/cyanosis/dyspnoea!), dyspnoea, cough, hoarseness, and dilated collateral veins across the upper chest/neck with non-pulsatile distended jugular veins.",
+    "Life-threatening Grade 4 emergency red flags (<5%): inspiratory stridor/laryngeal oedema, cyanosis, confusion/obtundation/headache (cerebral oedema), or syncope/hypotension.",
+    "Causes: Malignancy (~65 to 85%: NSCLC, SCLC, Non-Hodgkin Lymphoma, thymoma, germ cell tumour) vs Benign (~15 to 35%, rising: central venous catheters/ports/pacemaker-lead thrombosis, fibrosing mediastinitis/TB)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "First assess for IMMEDIATE life-threatening laryngeal/airway oedema (stridor) or cerebral oedema (confusion/coma), if present, arrange emergent endovascular SVC stenting (+/- IV Dexamethasone) immediately; in stable patients (the majority!), DO NOT give empiric steroids or radiation BEFORE obtaining a tissue biopsy, because lymphoma and small-cell lung cancer require histological diagnosis for curative chemotherapy and steroids can wipe out lymphoma cells!",
+    "Elevate head of bed to 45 to 60 degrees, give supplemental O2 if hypoxic, and establish IV access in the LOWER extremities (avoid upper-limb IV infusions, which worsen venous pressure and extravasate!).",
+    "Triage immediately by Yu/Yale clinical grade: Stridor, hypoxia, or altered mental status (Grade 4) -> EMERGENCY endovascular SVC stenting + airway protection + IV Dexamethasone; Stable (Grade 1 to 3) -> urgent CT chest with IV contrast and expeditious tissue biopsy BEFORE steroids/radiotherapy!",
+    "Avoid aggressive diuretics (can cause hypotension by dropping preload across a fixed venous obstruction)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Contrast-enhanced CT chest/neck (venous phase, gold standard: defines level/severity of SVC compression, intraluminal thrombus vs external mass, collaterals, and biopsy target).",
+    "Tissue diagnosis (MANDATORY before definitive oncology treatment unless life-threatening Grade 4): Core needle biopsy of mediastinal/supraclavicular node, EBUS-TBNA, pleural fluid cytology, or bone marrow (avoid general anaesthesia if severe tracheal compression, use local anaesthesia!).",
+    "Serum LDH, uric acid, AFP, beta-hCG (in young males with anterior mediastinal mass -> germ cell tumour!)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Grade 4 emergency (stridor, cerebral oedema, haemodynamic instability): Immediate Endovascular SVC Stenting (provides fastest symptom relief within 24 to 72 h, does NOT interfere with subsequent biopsy!) + IV Dexamethasone +/- urgent radiotherapy if stenting unavailable.",
+    "Catheter- or thrombus-associated benign SVCO: Systemic anticoagulation (LMWH/UFH -> DOAC/warfarin >=3 mo) + consider catheter removal (if no longer needed/infected) or catheter-directed thrombolysis/stenting.",
+    "Malignant SVCO (stable, AFTER tissue biopsy): Chemosensitive tumours (SCLC, Lymphoma, Germ cell tumour) -> immediate systemic chemotherapy (rapid shrinkage within days!); NSCLC / chemo-resistant tumours -> endovascular SVC stenting (rapid relief) + radiotherapy/systemic therapy.",
+    "Steroids: Reserve Dexamethasone for airway/cerebral oedema or AFTER biopsy in lymphoma/thymoma, avoid blind pre-biopsy steroids in stable patients."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital/ICU admission for Grade 3 to 4 SVCO (stridor, hypoxia, confusion, severe dyspnoea/syncope) or suspected paediatric mediastinal mass.",
+    "Urgent multidisciplinary referral: Interventional radiology (stenting), pulmonology/thoracic surgery (biopsy), and medical/radiation oncology."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving high-dose Dexamethasone or emergency radiotherapy BEFORE obtaining a tissue biopsy in a stable patient, lyses lymphoma cells and destroys the chance of accurate curative diagnosis!",
+    "Placing a patient with a large anterior mediastinal mass flat under general anaesthesia for biopsy (causes catastrophic total tracheal/SVC collapse!).",
+    "Inserting IV lines in swollen arms or giving aggressive IV furosemide (precipitates hypotension)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Emergency airway/cerebral oedema ONLY (or post-biopsy lymphoma/radiation oedema)",
+   "dose": "Dexamethasone 8 to 16 mg IV load, then 4 mg IV/PO q6h (taper once obstruction relieved; AVOID before biopsy in stable suspected lymphoma!)."
+  },
+  {
+   "name": "If intraluminal SVC thrombus / catheter thrombosis",
+   "dose": "Enoxaparin 1 mg/kg SC q12h (or IV UFH) -> transition to Apixaban/Rivaroxaban or LMWH (continue >=3 months or while catheter/cancer active)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Paediatric anterior mediastinal mass (T-ALL/lymphoma) is an extreme anaesthesia hazard (tracheal collapse on supine/GA!), keep upright, biopsy under LOCAL anaesthesia, avoid steroids until marrow/biopsy unless life-threatening airway obstruction (Dexamethasone 0.15 to 0.25 mg/kg IV q6h)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust Enoxaparin to 1 mg/kg SC OD (or use UFH) if CrCl <30; Dexamethasone needs no renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Elevate head, LMWH if thrombus, urgent MRI chest (non-contrast) or shielded CT, multidisciplinary oncology/interventional radiology."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Wolters Kluwer",
+   "title": "The Washington Manual of Critical Care, 4th edition",
+   "year": 2024,
+   "url": "https://shop.lww.com/The-Washington-Manual-of-Critical-Care/p/9781975215453"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "svc-obstruction-fig1",
+   "type": "image",
+   "title": "Superior Vena Cava Obstruction",
+   "src": "v1/kb/media/svc-obstruction-fig1.webp",
+   "alt": "Medical illustration of superior vena cava obstruction caused by extrinsic bronchogenic tumor compression, demonstrating elevated upper body venous pressure, facial plethora, internal jugular distension, and prominent chest wall collateral veins.",
+   "caption": "Illustration of tumour compressing superior vena cava, causing facial plethora and collateral engorgement. Illustration: StewardMD original.",
+   "ar": 1.3405,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

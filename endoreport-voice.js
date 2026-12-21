@@ -35,6 +35,17 @@
   function livePresent(lang) { return !!liveW() && (lang || "en") === "en"; }
   function whisperPresent() { try { return !!(nat() && nat().transcribeWhisper && G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.Whisper); } catch (e) { return false; } }
   function canFlush() { try { return !!(nat() && nat().whisperCanFlush && nat().whisperCanFlush()); } catch (e) { return false; } }
+  function voiceModels() {
+    var registry = (nat() || {}).WHISPER_MODELS || {};
+    return Object.keys(registry).filter(function (key) {
+      var m = registry[key];
+      return key && m && m.file && m.sha256 && !m.unpublished;
+    }).map(function (key) {
+      var m = registry[key];
+      return { key: key, language: m.onlyLanguage || "",
+        label: (m.label || key) + (m.bytes ? " · " + Math.ceil(m.bytes / 1000000) + " MB" : "") };
+    });
+  }
   function langCode(l) { return l === "hi" ? "hi" : (l === "te" ? "te" : (l === "mixed" ? "" : "en")); }
   // Terms that help the model spell endoscopy words. Nothing about the patient goes here.
   var PROMPT = "Endoscopy report. Oesophagus, GE junction, Z line, cardia, fundus, gastric body, incisura, antrum, pylorus, duodenal bulb, D2. " +
@@ -153,6 +164,7 @@
       try {
         self.cancel = nat().transcribeWhisper({
           model: self.model || undefined,
+          requireModel: !!self.model,
           language: langCode(self.language) || "auto",
           initialPrompt: PROMPT,
           silenceEndpointMs: self.engine === "whisper-loop" ? 900 : 0,
@@ -275,5 +287,5 @@
   // Microphones the phone offers now, for the microphone choice. [] on builds that cannot list them.
   function inputs() { try { return (nat() && nat().whisperInputs) ? nat().whisperInputs() : Promise.resolve([]); } catch (e) { return Promise.resolve([]); } }
   function canTime() { try { var W = G.Capacitor.Plugins.Whisper; return !!(W && typeof W.clockNow === "function"); } catch (e) { return false; } }
-  G.ENDOREPORT_VOICE = { Session: Session, livePresent: livePresent, whisperPresent: whisperPresent, canFlush: canFlush, canTime: canTime, inputs: inputs, sentences: sentences, timingOf: timingOf, mapUptime: mapUptime, PROMPT: PROMPT, FLUSH_MS: FLUSH_MS };
+  G.ENDOREPORT_VOICE = { voiceModels: voiceModels, Session: Session, livePresent: livePresent, whisperPresent: whisperPresent, canFlush: canFlush, canTime: canTime, inputs: inputs, sentences: sentences, timingOf: timingOf, mapUptime: mapUptime, PROMPT: PROMPT, FLUSH_MS: FLUSH_MS };
 })(typeof window !== "undefined" ? window : this);

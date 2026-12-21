@@ -735,3 +735,10 @@ test of the matching. Clinical sign-off of the patterns is pending.
 `home.js` `maikEdgeRender` / `maikEdgeAutoOpen` draw and open. A chip that must pass the tool rules uses `data-maik-send`
 (as if typed); `data-maik-q` goes straight to the model. The chat body empties on close and is restored on open, so a test
 must reopen MaiK before reading the card. Tests: `test/edge-tool-asks.test.mjs`, `test/run-maik-calc-prefill-ui.mjs`.
+
+## PDF attach: every page's text on-device (2026-12-20)
+`maikPdfRead` (home.js) reads the PDF with the Rust reader: page 1's picture is the scan's own JPEG when it is one
+(else pdf.js draws it, `maikPdfFirstPageDataUrl`), and every page's text (up to 40 pages) is kept as
+`__MAIK_IMAGES.docText()`. `maik-engine.js localAnswer` passes it as `opts.docText`; `maik-local.js` puts it before
+the prompt on the image path, clipped by `docClip` to about a third of the context. MaiK Cloud still sends page 1's
+picture only (`maikPdfPage1`). Kill switch `smd_rust_pdf=0`.

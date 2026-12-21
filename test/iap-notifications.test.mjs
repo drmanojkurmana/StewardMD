@@ -10,7 +10,8 @@ import {
   b64urlStr,
   verifyJwsEs256,
   verifyAppleNotificationV2,
-  verifyGooglePlayRtdn
+  verifyGooglePlayRtdn,
+  APPLE_ROOT_CA_G3_SHA256
 } from "../functions/_iap.js";
 
 function makeEs256KeyPair() {
@@ -38,7 +39,8 @@ function makeSelfSignedEcCertDer() {
   execFileSync("openssl", [
     "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
     "-nodes", "-keyout", keyFile, "-outform", "DER", "-out", certFile,
-    "-days", "1", "-subj", "/CN=StewardMD-Test-Cert"
+    "-days", "1", "-subj", "/CN=StewardMD-Test-Cert",
+    "-addext", "basicConstraints=critical,CA:TRUE", "-addext", "keyUsage=critical,keyCertSign,cRLSign"
   ], { stdio: "pipe" });
   const keyPem = fs.readFileSync(keyFile, "utf8");
   const certDer = fs.readFileSync(certFile);
@@ -66,17 +68,20 @@ test("Apple JWS: verifies real x5c ES256 cert chain and rejects incomplete chain
   assert.equal(singleFail.ok, false);
   assert.equal(singleFail.reason, "incomplete-x5c-chain");
 
-  // With 2-cert x5c array + real leaf signature -> passes
+  // A duplicated self-signed leaf is NOT a trusted chain: the last cert is
+  // not the pinned Apple Root CA - G3, so it is rejected before signature
+  // verification (previously this wrongly passed).
   const jwsChain = await signEs256Jws(
     { alg: "ES256", x5c: [leaf.certB64, leaf.certB64] },
     { notificationType: "SUBSCRIBED" },
     leaf.privateKey
   );
   const okRes = await verifyJwsEs256(jwsChain);
-  assert.equal(okRes.ok, true);
-  assert.equal(okRes.payload.notificationType, "SUBSCRIBED");
+  assert.equal(okRes.ok, false);
+  assert.equal(okRes.status, 401);
+  assert.equal(okRes.reason, "untrusted-x5c-root");
 
-  // Forged signature signed by a different key -> 401 rejected
+  // Forged signature signed by a different key -> 401 rejected (untrusted root wins)
   const forged = await signEs256Jws(
     { alg: "ES256", x5c: [leaf.certB64, leaf.certB64] },
     { notificationType: "SUBSCRIBED" },
@@ -85,7 +90,136 @@ test("Apple JWS: verifies real x5c ES256 cert chain and rejects incomplete chain
   const badRes = await verifyJwsEs256(forged);
   assert.equal(badRes.ok, false);
   assert.equal(badRes.status, 401);
-  assert.equal(badRes.reason, "invalid-jws-signature");
+  assert.equal(badRes.reason, "untrusted-x5c-root");
+});
+
+test("Apple Root CA - G3 fingerprint constant is the pinned official value", () => {
+  assert.equal(APPLE_ROOT_CA_G3_SHA256, "63343abfb89a6a03ebb57e9b3f5fa7be7c4f5c756f3017b3a8c488c3653e9179");
+  assert.match(APPLE_ROOT_CA_G3_SHA256, /^[0-9a-f]{64}$/);
+});
+
+test("Apple x5c: root DER SHA-256 via Node crypto matches the chain verifier trust pin", async () => {
+  const chain = makeEcCaChain();
+  const rootDer = Buffer.from(chain.rootB64, "base64");
+  const nodeHex = crypto.createHash("sha256").update(rootDer).digest("hex");
+  assert.match(nodeHex, /^[0-9a-f]{64}$/);
+  assert.equal(nodeHex, chain.rootSha256);
+  const jws = await signEs256Jws(
+    { alg: "ES256", x5c: [chain.leafB64, chain.intB64, chain.rootB64] },
+    { notificationType: "SUBSCRIBED" },
+    chain.leafPrivateKey
+  );
+  const res = await verifyJwsEs256(jws, { trustedRootCertSha256List: [nodeHex] });
+  assert.equal(res.ok, true);
+});
+
+function makeEcCaChain() {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "smd-x5c-chain-"));
+  const run = (args) => execFileSync("openssl", args, { stdio: "pipe", cwd: tmpDir });
+  const certDerB64 = (pemName) => {
+    const derName = pemName.replace(/\.pem$/, ".der");
+    run(["x509", "-in", pemName, "-outform", "DER", "-out", derName]);
+    return fs.readFileSync(path.join(tmpDir, derName));
+  };
+  try {
+    run(["req", "-x509", "-sha256", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+      "-nodes", "-keyout", "root.key", "-out", "root.pem", "-days", "3650", "-subj", "/CN=StewardMD Test Root",
+      "-addext", "basicConstraints=critical,CA:TRUE", "-addext", "keyUsage=critical,keyCertSign,cRLSign"]);
+    run(["req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+      "-nodes", "-keyout", "int.key", "-out", "int.csr", "-subj", "/CN=StewardMD Test Intermediate"]);
+    fs.writeFileSync(path.join(tmpDir, "int.ext"), "basicConstraints=critical,CA:TRUE,pathlen:0\nkeyUsage=critical,keyCertSign,cRLSign\n");
+    run(["x509", "-req", "-sha256", "-in", "int.csr", "-CA", "root.pem", "-CAkey", "root.key",
+      "-CAcreateserial", "-days", "1825", "-out", "int.pem", "-extfile", "int.ext"]);
+    run(["req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+      "-nodes", "-keyout", "int2.key", "-out", "int2.csr", "-subj", "/CN=StewardMD Wrong Intermediate"]);
+    run(["x509", "-req", "-sha256", "-in", "int2.csr", "-CA", "root.pem", "-CAkey", "root.key",
+      "-CAcreateserial", "-days", "1825", "-out", "int2.pem", "-extfile", "int.ext"]);
+    run(["req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+      "-nodes", "-keyout", "leaf.key", "-out", "leaf.csr", "-subj", "/CN=StewardMD Test Leaf"]);
+    fs.writeFileSync(path.join(tmpDir, "leaf.ext"), "basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\n");
+    run(["x509", "-req", "-sha256", "-in", "leaf.csr", "-CA", "int.pem", "-CAkey", "int.key",
+      "-CAcreateserial", "-days", "825", "-out", "leaf.pem", "-extfile", "leaf.ext"]);
+    const rootDer = certDerB64("root.pem");
+    return {
+      leafPrivateKey: crypto.createPrivateKey(fs.readFileSync(path.join(tmpDir, "leaf.key"), "utf8")),
+      leafB64: certDerB64("leaf.pem").toString("base64"),
+      intB64: certDerB64("int.pem").toString("base64"),
+      intWrongB64: certDerB64("int2.pem").toString("base64"),
+      rootB64: rootDer.toString("base64"),
+      rootSha256: crypto.createHash("sha256").update(rootDer).digest("hex")
+    };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+test("Apple x5c: 3-cert EC chain anchored to an injected test root verifies; untrusted, tampered and expired chains rejected", async () => {
+  const chain = makeEcCaChain();
+  const x5c = [chain.leafB64, chain.intB64, chain.rootB64];
+  const jws = await signEs256Jws({ alg: "ES256", x5c }, { notificationType: "SUBSCRIBED" }, chain.leafPrivateKey);
+
+  const okRes = await verifyJwsEs256(jws, { trustedRootCertSha256List: [chain.rootSha256] });
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.payload.notificationType, "SUBSCRIBED");
+
+  const untrusted = await verifyJwsEs256(jws);
+  assert.equal(untrusted.ok, false);
+  assert.equal(untrusted.status, 401);
+  assert.equal(untrusted.reason, "untrusted-x5c-root");
+
+  const tamperedJws = await signEs256Jws(
+    { alg: "ES256", x5c: [chain.leafB64, chain.intWrongB64, chain.rootB64] },
+    { notificationType: "SUBSCRIBED" },
+    chain.leafPrivateKey
+  );
+  const tampered = await verifyJwsEs256(tamperedJws, { trustedRootCertSha256List: [chain.rootSha256] });
+  assert.equal(tampered.ok, false);
+  assert.equal(tampered.status, 401);
+  assert.equal(tampered.reason, "invalid-x5c-chain-signature");
+
+  const expired = await verifyJwsEs256(jws, {
+    trustedRootCertSha256List: [chain.rootSha256],
+    nowMs: Date.now() + 20 * 365 * 86400 * 1000
+  });
+  assert.equal(expired.ok, false);
+  assert.equal(expired.status, 401);
+  assert.equal(expired.reason, "x5c-cert-expired");
+
+  // Forged self-signed 2-cert chain claiming the app bundle id is not trusted.
+  const leaf = makeSelfSignedEcCertDer();
+  const forged = await signEs256Jws(
+    { alg: "ES256", x5c: [leaf.certB64, leaf.certB64] },
+    { bundleId: "in.stewardmd.app", notificationType: "SUBSCRIBED" },
+    leaf.privateKey
+  );
+  const forgedRes = await verifyJwsEs256(forged);
+  assert.equal(forgedRes.ok, false);
+  assert.equal(forgedRes.status, 401);
+  assert.equal(forgedRes.reason, "untrusted-x5c-root");
+});
+
+test("Apple ASSN v2: trustedRootCertSha256List and nowMs thread through to outer and inner JWS verification", async () => {
+  const chain = makeEcCaChain();
+  const x5c = [chain.leafB64, chain.intB64, chain.rootB64];
+  const env = { APPLE_BUNDLE_ID: "in.stewardmd.app" };
+  const exp = Date.now() + 30 * 86400 * 1000;
+  const inner = await signEs256Jws(
+    { alg: "ES256", x5c },
+    { bundleId: "in.stewardmd.app", environment: "Sandbox", originalTransactionId: "200001", productId: "in.stewardmd.pro.monthly", expiresDate: exp },
+    chain.leafPrivateKey
+  );
+  const outer = await signEs256Jws(
+    { alg: "ES256", x5c },
+    { notificationType: "SUBSCRIBED", notificationUUID: "uuid-chain-1", data: { bundleId: "in.stewardmd.app", environment: "Sandbox", signedTransactionInfo: inner } },
+    chain.leafPrivateKey
+  );
+  const okRes = await verifyAppleNotificationV2(env, { signedPayload: outer }, { trustedRootCertSha256List: [chain.rootSha256] });
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.action, "grant");
+
+  const untrusted = await verifyAppleNotificationV2(env, { signedPayload: outer }, {});
+  assert.equal(untrusted.ok, false);
+  assert.equal(untrusted.reason, "untrusted-x5c-root");
 });
 
 test("Apple JWS: rejects missing x5c, unsupported alg, and malformed JWS", async () => {
@@ -284,4 +418,103 @@ test("Billing routes fail-closed (501) when APPLE_IAP_ENABLED/PLAY_IAP_ENABLED u
   assert.match(src, /iap:evt:play:/);
   assert.match(src, /iap:apple:origtx:/);
   assert.match(src, /iap:google:tok:/);
+});
+
+function makeNonCaIntermediateChain() {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "smd-x5c-nonca-"));
+  const run = (args) => execFileSync("openssl", args, { stdio: "pipe", cwd: tmpDir });
+  const certDerB64 = (pemName) => {
+    const derName = pemName.replace(/\.pem$/, ".der");
+    run(["x509", "-in", pemName, "-outform", "DER", "-out", derName]);
+    return fs.readFileSync(path.join(tmpDir, derName));
+  };
+  try {
+    run(["req", "-x509", "-sha256", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+      "-nodes", "-keyout", "root.key", "-out", "root.pem", "-days", "3650", "-subj", "/CN=StewardMD Test Root",
+      "-addext", "basicConstraints=critical,CA:TRUE", "-addext", "keyUsage=critical,keyCertSign,cRLSign"]);
+    run(["req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+      "-nodes", "-keyout", "int.key", "-out", "int.csr", "-subj", "/CN=StewardMD Non-CA Intermediate"]);
+    fs.writeFileSync(path.join(tmpDir, "int.ext"), "basicConstraints=critical,CA:FALSE\nkeyUsage=critical,keyCertSign,cRLSign\n");
+    run(["x509", "-req", "-sha256", "-in", "int.csr", "-CA", "root.pem", "-CAkey", "root.key",
+      "-CAcreateserial", "-days", "1825", "-out", "int.pem", "-extfile", "int.ext"]);
+    run(["req", "-new", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1",
+      "-nodes", "-keyout", "leaf.key", "-out", "leaf.csr", "-subj", "/CN=StewardMD Test Leaf"]);
+    fs.writeFileSync(path.join(tmpDir, "leaf.ext"), "basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature\n");
+    run(["x509", "-req", "-sha256", "-in", "leaf.csr", "-CA", "int.pem", "-CAkey", "int.key",
+      "-CAcreateserial", "-days", "825", "-out", "leaf.pem", "-extfile", "leaf.ext"]);
+    const rootDer = certDerB64("root.pem");
+    return {
+      leafPrivateKey: crypto.createPrivateKey(fs.readFileSync(path.join(tmpDir, "leaf.key"), "utf8")),
+      leafB64: certDerB64("leaf.pem").toString("base64"),
+      intB64: certDerB64("int.pem").toString("base64"),
+      rootB64: rootDer.toString("base64"),
+      rootSha256: crypto.createHash("sha256").update(rootDer).digest("hex")
+    };
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+test("Apple x5c DER strictness: trailing garbage, truncated DER, Dec 32 date, non-CA intermediate and over-long chains rejected", async () => {
+  const chain = makeEcCaChain();
+  const leafDer = Buffer.from(chain.leafB64, "base64");
+
+  const garbageB64 = Buffer.concat([leafDer, Buffer.from("GARBAGE!")]).toString("base64");
+  const garbageJws = await signEs256Jws(
+    { alg: "ES256", x5c: [garbageB64, chain.intB64, chain.rootB64] },
+    { notificationType: "SUBSCRIBED" },
+    chain.leafPrivateKey
+  );
+  const garbageRes = await verifyJwsEs256(garbageJws, { trustedRootCertSha256List: [chain.rootSha256] });
+  assert.equal(garbageRes.ok, false);
+  assert.equal(garbageRes.status, 401);
+  assert.equal(garbageRes.reason, "invalid-x5c-cert");
+
+  const truncB64 = Buffer.from([0x30]).toString("base64");
+  const truncJws = await signEs256Jws(
+    { alg: "ES256", x5c: [truncB64, chain.rootB64] },
+    { notificationType: "SUBSCRIBED" },
+    chain.leafPrivateKey
+  );
+  const truncRes = await verifyJwsEs256(truncJws, { trustedRootCertSha256List: [chain.rootSha256] });
+  assert.equal(truncRes.ok, false);
+  assert.equal(truncRes.status, 401);
+  assert.equal(truncRes.reason, "invalid-x5c-cert");
+
+  const latin = leafDer.toString("latin1").slice(0, 600);
+  const timeMatch = latin.match(/\d{12}Z/);
+  assert.ok(timeMatch, "leaf DER validity UTCTime not found");
+  const mutated = Buffer.from(leafDer);
+  mutated[timeMatch.index + 4] = 0x33;
+  mutated[timeMatch.index + 5] = 0x32;
+  const dec32Jws = await signEs256Jws(
+    { alg: "ES256", x5c: [mutated.toString("base64"), chain.intB64, chain.rootB64] },
+    { notificationType: "SUBSCRIBED" },
+    chain.leafPrivateKey
+  );
+  const dec32Res = await verifyJwsEs256(dec32Jws, { trustedRootCertSha256List: [chain.rootSha256] });
+  assert.equal(dec32Res.ok, false);
+  assert.equal(dec32Res.status, 401);
+  assert.equal(dec32Res.reason, "invalid-x5c-cert");
+
+  const longJws = await signEs256Jws(
+    { alg: "ES256", x5c: [chain.leafB64, chain.intB64, chain.rootB64, chain.rootB64, chain.rootB64, chain.rootB64, chain.rootB64] },
+    { notificationType: "SUBSCRIBED" },
+    chain.leafPrivateKey
+  );
+  const longRes = await verifyJwsEs256(longJws, { trustedRootCertSha256List: [chain.rootSha256] });
+  assert.equal(longRes.ok, false);
+  assert.equal(longRes.status, 401);
+  assert.equal(longRes.reason, "x5c-chain-too-long");
+
+  const nonCa = makeNonCaIntermediateChain();
+  const nonCaJws = await signEs256Jws(
+    { alg: "ES256", x5c: [nonCa.leafB64, nonCa.intB64, nonCa.rootB64] },
+    { notificationType: "SUBSCRIBED" },
+    nonCa.leafPrivateKey
+  );
+  const nonCaRes = await verifyJwsEs256(nonCaJws, { trustedRootCertSha256List: [nonCa.rootSha256] });
+  assert.equal(nonCaRes.ok, false);
+  assert.equal(nonCaRes.status, 401);
+  assert.equal(nonCaRes.reason, "invalid-x5c-ca-constraint");
 });

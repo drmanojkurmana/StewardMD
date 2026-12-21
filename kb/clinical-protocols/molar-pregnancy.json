@@ -1,0 +1,127 @@
+{
+ "id": "molar-pregnancy",
+ "title": "Molar pregnancy",
+ "subject": "obstetrics-gynaecology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Molar pregnancy",
+  "Hydatidiform mole",
+  "Gestational trophoblastic disease",
+  "GTD",
+  "Complete mole",
+  "Partial mole"
+ ],
+ "summary": "Perform urgent suction curettage under ultrasound guidance (never medical misoprostol evacuation alone), send tissue for histopathology, give anti-D if Rh-negative, and mandate strict serial serum beta-hCG surveillance with reliable contraception for 6 months post-normalisation to catch gestational trophoblastic neoplasia (GTN) early.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "1st/early 2nd trimester vaginal bleeding (dark/prune-juice or passage of grape-like vesicles), uterus larger than dates, severe hyperemesis gravidarum, early-onset pre-eclampsia (<20 wk), or hyperthyroidism (hCG cross-reacts with TSH receptor).",
+    "Markedly elevated serum beta-hCG (often >100,000 mIU/mL in complete mole).",
+    "Ultrasound: 'snowstorm' / cluster-of-grapes intrauterine mass without a fetus (complete mole, 46,XX) or thickened cystic placenta with abnormal fetus (partial mole, triploid 69,XXY), often with bilateral ovarian theca-lutein cysts."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check vital signs, haemoglobin, and blood group/Rh status; crossmatch blood before uterine evacuation (high haemorrhage risk).",
+    "Screen for urgent medical complications: pre-eclampsia (BP, urine protein), thyrotoxicosis (HR, TSH/free T4, treat thyroid storm before anaesthesia!), and respiratory distress (trophoblastic embolisation).",
+    "Arrange prompt suction dilation and curettage (suction evacuation) under ultrasound guidance, AVOID medical induction with misoprostol/oxytocin before suction (increases trophoblastic embolisation and persistent GTN risk).",
+    "Send ALL evacuated tissue for formal histopathology (and p57 immunostaining if needed)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Quantitative serum beta-hCG (baseline pre-evacuation, 48 h post-evacuation, then weekly until 3 consecutive normal values, then monthly for 6 months).",
+    "Pelvic ultrasound, chest X-ray (baseline, rules out pulmonary metastases), CBC, blood group/Rh, LFT, RFT, TSH/free T4, and coagulation profile."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Definitive primary therapy: Suction evacuation (vacuum aspiration) under ultrasound guidance; give IV oxytocin ONLY AFTER suction evacuation is underway/complete if bleeding (or hysterectomy if older woman who has completed childbearing, still needs hCG follow-up!).",
+    "Give RhIG (anti-D immunoglobulin) within 72 hours to all Rh-negative mothers.",
+    "Mandatory contraception (combined OCP or barrier, avoid IUD until hCG normalises) during the entire hCG surveillance period (6 months after normalisation for complete mole; 1 month after normalisation for partial mole per RCOG/FIGO).",
+    "Persistent GTN (hCG plateau over 3 wk, rise >=10% over 2 wk, or histologic choriocarcinoma): Refer immediately to gynaecologic/medical oncology for FIGO scoring and chemotherapy (low-risk FIGO <7: single-agent methotrexate or actinomycin D; high-risk >=7: EMA-CO)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital admission for suction evacuation, heavy bleeding, pre-eclampsia <20 wk, hyperthyroidism, or dyspnoea.",
+    "Urgent gynaecologic/medical oncology referral if hCG plateaus/rises, remains positive at 6 months, or CXR/imaging shows metastases (GTN)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Using misoprostol tablets for medical evacuation of a molar pregnancy instead of suction curettage (increases persistent GTN and haemorrhage).",
+    "Failing to enforce strict weekly->monthly beta-hCG follow-up and contraception (missed GTN metastasises rapidly to lungs and brain).",
+    "Operating on bilateral ovarian theca-lutein cysts (they regress spontaneously once hCG falls, only intervene if torsion/rupture)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Post-evacuation uterotonic (ONLY after suction initiated/completed)",
+   "dose": "Oxytocin 10 to 20 IU in 1 L IV crystalloid infusion; Misoprostol 800 mcg PR if persistent PPH."
+  },
+  {
+   "name": "Rh-negative prophylaxis",
+   "dose": "Anti-D immunoglobulin (RhIG) 50 to 300 mcg IM within 72 h."
+  },
+  {
+   "name": "Contraception during surveillance",
+   "dose": "Combined oral contraceptive pill (COC) or progestin-only pill/barrier."
+  },
+  {
+   "name": "Low-risk GTN (oncology specialist only)",
+   "dose": "Methotrexate (e.g., 50 mg IM Days 1, 3, 5, 7 with folinic acid rescue Days 2, 4, 6, 8 q14d) OR Actinomycin D 1.25 mg/m2 IV q14d."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Not applicable."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Methotrexate is contraindicated/requires switch to actinomycin D if CrCl <50 mL/min."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Contraception is mandatory throughout surveillance so a new pregnancy does not mask rising beta-hCG from malignant GTN."
+  }
+ ],
+ "sources": [
+  {
+   "org": "RCOG",
+   "title": "Management of Gestational Trophoblastic Disease: Green-top Guideline No. 38 - June 2020",
+   "year": 2021,
+   "url": "https://doi.org/10.1111/1471-0528.16266"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "gestational-trophoblastic-disease-fig1",
+   "type": "image",
+   "title": "Molar Pregnancy Ultrasound",
+   "src": "v1/kb/media/gestational-trophoblastic-disease-fig1.webp",
+   "alt": "Two ultrasound images. One shows a complete hydatidiform mole with a 'snowstorm' appearance and no fetal parts. The other shows a partial mole with some fetal parts and abnormal placental tissue.",
+   "caption": "Ultrasound differentiating complete and partial hydatidiform moles. Illustration: StewardMD original.",
+   "ar": 1.8349,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

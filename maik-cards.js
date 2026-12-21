@@ -172,7 +172,9 @@
   function names() { return _names ? Promise.resolve(_names) : getJSON("/kb/cards/names.json").then(function (j) { return (_names = j); }); }
   function protos() {
     return _protos ? Promise.resolve(_protos) : getJSON("/kb/cards/protocols.json").then(function (j) {
-      var o = {}; _book = j._book || []; delete j._book; Object.keys(j).forEach(function (id) { j[id].forEach(function (n) { o[parse(n).subject || norm(n)] = id; }); }); return (_protos = o);
+      var o = {}; _book = j._book || []; delete j._book; Object.keys(j).forEach(function (id) { j[id].forEach(function (n) { o[parse(n).subject || norm(n)] = id; }); });
+      Object.keys(j).forEach(function (id) { j[id].forEach(function (n) { if (!o[norm(n)]) o[norm(n)] = id; }); });   // "nephrotic syndrome in children" as written, or the adult page answers it
+      return (_protos = o);
     });
   }
   function none() { return {}; }
@@ -189,10 +191,13 @@
   var HOW = /\b(?:terms(?! of)|terminology|language|jargon|naive|simpl(?:y|er|e|ify)|layman|technical|rephrase|reword|rewrite|easier|english|hindi|telugu|tamil|kannada|malayalam|marathi|bengali|same (?:topic|thing|question)|i mean|i meant)\b/i;
   function how(q) { q = String(q || "").trim(); return HOW.test(q) && q.split(/\s+/).length <= 14 && !named(q); }
   function disease(q) { var d = named(q); return d && adds(q) ? "" : d; }
+  // A sign or complication: "DKA with metabolic acidosis" asks about DKA. It decides only when no illness is named.
+  var SOFT = /^(?:hematuria|blood urine|metabolic acidosis|insomnia|sleeplessness|psychosis|acute psychosis|neck pain|hair loss|dic|disseminated intravascular coagulation|sudden loss vision|failure thrive|choking|chronic cough|cancer pain|palliative care)$/;
   function named(q) {
     if (!_names && !_protos) { names().catch(none); protos().catch(none); return null; }
-    var w = norm(q).split(" "), n, i, k;
-    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if (w[i - 1] !== "non" && !(/hepatitis$/.test(k) && /^[a-e]$/.test(w[i + n] || "")) && ((_protos && _protos[k]) || (_names && _names[k]))) return k; }   // "non ST elevation MI" is not a STEMI, "acute hepatitis B" is not any acute hepatitis
+    var w = norm(q).split(" "), n, i, k, soft = "";
+    for (n = Math.min(6, w.length); n > 0; n--) for (i = 0; i + n <= w.length; i++) { k = w.slice(i, i + n).join(" "); if (w[i - 1] !== "non" && !(/hepatitis$/.test(k) && /^[a-e]$/.test(w[i + n] || "")) && ((_protos && _protos[k]) || (_names && _names[k]))) { if (!SOFT.test(k)) return k; soft = soft || k; } }   // "non ST elevation MI" is not a STEMI, "acute hepatitis B" is not any acute hepatitis
+    if (soft) return soft;
     var p = parse(q), m = p.subject && match(p.subject, _names || {}, _protos || {});   // misspelt
     return m || "";
   }

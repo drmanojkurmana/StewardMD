@@ -19,7 +19,7 @@ const ORIGINS = ["https://stewardmd.in", "https://www.stewardmd.in", "https://st
 function corsHeaders(request) {
   const o = request.headers.get("Origin") || "";
   const h = { "Vary": "Origin", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization" };
-  if (ORIGINS.indexOf(o) > -1 || o === "") h["Access-Control-Allow-Origin"] = o || "*";
+  if (ORIGINS.indexOf(o) > -1) h["Access-Control-Allow-Origin"] = o;
   return h;
 }
 function json(obj, status, request) {

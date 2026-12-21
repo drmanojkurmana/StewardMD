@@ -211,7 +211,7 @@ test("a granted gate carries no reason to leak into a message", () => {
 // row said "needs a verified registration". accessState() had no notion of an owner, so
 // /billing/status answered `unverified` for the person who runs the platform.
 const TEAM = { OWNER_EMAILS: "team@example.test" };
-const ownerClaims = (extra) => ({ email: "team@example.test", ...(extra || {}) });
+const ownerClaims = (extra) => ({ email: "team@example.test", email_verified: true, ...(extra || {}) });
 
 test("an owner is Pro even with no verified claim and no paid claim", () => {
   assert.equal(isPro(TEAM, ownerClaims(), now), true);
@@ -241,7 +241,8 @@ test("a paid owner reports the subscription, not the team entitlement", () => {
 });
 
 test("the email must come from the token and match exactly; anyone else is unchanged", () => {
-  assert.equal(isPro(TEAM, { email: "TEAM@example.test" }, now), true, "case-insensitive");
+  assert.equal(isPro(TEAM, { email: "TEAM@example.test", email_verified: true }, now), true, "case-insensitive");
+  assert.equal(isPro(TEAM, { email: "team@example.test", email_verified: false }, now), false, "an unconfirmed address is nobody");
   assert.equal(isPro(TEAM, { email: "someone@example.test" }, now), false);
   assert.equal(isPro(TEAM, {}, now), false, "no email, no entitlement");
   assert.equal(entitlementState(TEAM, { email: "someone@example.test" }, now).reason, "unverified");

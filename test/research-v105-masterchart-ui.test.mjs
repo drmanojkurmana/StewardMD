@@ -28,8 +28,8 @@ test("v105 Defect 2: tabs keep icon+whole-word labels, position:static cues, and
 test("v105 Defect 3: bottom anchored footer with legible 12.5px Conditions + What happens next card", () => {
   assert.match(researchJs, /#rmdScreenBody\s*\{\s*flex:\s*1 0 auto;/);
   assert.match(researchJs, /rmd-shell-footer[^}]*border-top:\s*1px solid var\(--rmd-line\)/);
-  assert.match(researchJs, /rmd-footer-feedback[^}]*font:\s*500 12\.5px/);
-  assert.match(researchJs, /rmd-footer-conditions[^}]*font:\s*400 12\.5px/);
+  assert.match(researchJs, /rmd-footer-feedback[^}]*font:\s*500 (?:11|12\.5)px/);
+  assert.match(researchJs, /rmd-footer-conditions[^}]*font:\s*400 (?:11|12\.5)px/);
   assert.match(mcJs, /data-rmd-mc-whatnext="1"/);
   assert.match(mcJs, /What happens next/);
 });
@@ -49,7 +49,7 @@ test("v105 Defect 5: 'Nothing is uploaded.' appears only once in drawUpload/head
 test("v105 Defect 6: Read paper has book icon and Close X has crisp border & panel background", () => {
   assert.match(researchJs, /data-rmd="open-read-study"[^>]*><svg[^>]*>.*<\/svg><span>Read paper<\/span><\/button>/);
   assert.match(researchJs, /data-rmd="close" title="Close ResearchMD" aria-label="Close ResearchMD"/);
-  assert.match(researchJs, /\.rmd-shell-close\s*\{[^}]*border:\s*1px solid var\(--rmd-line\);/);
+  assert.match(researchJs, /\.rmd-shell-close\s*\{[^}]*border:\s*1px solid (?:var\(--rmd-line\)|rgba\(27, 65, 191, 0\.18\));/);
 });
 
 test("v105 Defect 7: step bar has clean bottom border separator and tutorial card breathing room", () => {

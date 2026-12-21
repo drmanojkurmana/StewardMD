@@ -61,8 +61,8 @@ test("v87 cohesive palette & icon buttons: clean white/dark-navy/one teal + acce
   assert.match(delBtn, /rmd-icon-btn-danger/);
 
   const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
-  assert.match(rsSrc, /--rmd-bg:\s*#f7f4ec;/);
-  assert.match(rsSrc, /--rmd-ink:\s*#101820;/);
+  assert.match(rsSrc, /--rmd-bg:\s*#f8f1e4;/);
+  assert.match(rsSrc, /--rmd-ink:\s*#111c44;/);
   assert.match(rsSrc, /--rmd-acc:\s*#1b41bf;/);
   assert.match(rsSrc, /rmd-icon-btn/);
   assert.match(rsSrc, /maikAskHtml:\s*maikAskHtml/);
@@ -75,7 +75,7 @@ test("v87 cohesive palette & icon buttons: clean white/dark-navy/one teal + acce
 
   const startSrc = fs.readFileSync(path.join(ROOT, "research-screen-start.js"), "utf8");
   new vm.Script(startSrc, { filename: "research-screen-start.js" });
-  assert.match(startSrc, /SMD\.iconBtn\("save", "Save plan"/);
+  assert.match(startSrc, /data-rmd="plan-save" aria-label="Save plan"[\s\S]{0,160}<span>Save<\/span>/);
   assert.match(startSrc, /SMD\.iconBtn\("copy", "Copy ethics draft"/);
 
   const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");

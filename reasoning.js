@@ -6431,7 +6431,7 @@
     var tile = function (b) { return f(_libState.branch === b, "br", b, '<span class="kblib-tile-icon" aria-hidden="true">' + rIco("book") + '</span><span>' + esc(b) + '</span><small>' + seen[b].toLocaleString() + ' entries</small>'); };
     sec.innerHTML =
       '<header class="kblib-intro">' + kbBannerHTML() + '<h1>Find any disease</h1><p><strong>' + (entries.length >= 4800 ? '4,800+ diseases' : entries.length.toLocaleString() + ' disease entries') + '</strong> across ' + branches.length + ' medical branches.</p></header>' +
-      kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease, symptom or clinical detail", _libState.q) +
+      kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease or symptom", _libState.q) +
       '<div class="kblib-try" id="kblibTry"' + (_libState.q ? ' hidden' : '') + '><span>Try</span>' + ["Meningitis", "Sepsis", "Dengue", "DKA", "Heart failure"].map(function (q) { return '<button type="button" data-kbtry="' + q + '">' + q + '</button>'; }).join("") + '</div>' +
       kbPersonalHTML(entries) +
       ((window.SMD_IMGLIB && window.SMD_IMGLIB.enabled()) ? '<button type="button" class="kblib-imglib" id="kblibImgLib"><span class="kblib-imglib-t">Image Library</span><small>Every captioned image in the app, by system</small></button>' : '') +
@@ -7445,9 +7445,8 @@
        *     ABANDONING the stream instead of waiting for it to die. A leaked request is survivable;
        *     a clinician staring at a spinner is not.
        *
-       * Reversible: localStorage smd_maik_native_stream="0" restores the fetch-then-replay behaviour.
+       * Streaming has no off switch (owner, 2026-12-20).
        */
-      var nativeStreamOn = (function () { try { return localStorage.getItem("smd_maik_native_stream") !== "0"; } catch (e) { return true; } })();
       // .bind(window): an unbound fetch throws "Illegal invocation" - native-bridge.js:631 binds it the same way.
       var pristine = (typeof window !== "undefined" && typeof window.CapacitorWebFetch === "function") ? window.CapacitorWebFetch.bind(window) : null;
       // `|| !pristine` restores what the block comment above still promises: with no pristine fetch
@@ -7455,14 +7454,14 @@
       // bridge. Behaviour-preserving - a null sfetch already fell back at the !sfetch check ~100
       // lines below - but it says so HERE, next to the reasoning, and stops us doing a page of
       // stream setup we are about to throw away. (test/maik-native-stream.test.mjs asserts it.)
-      if (isNative && (!nativeStreamOn || !pristine)) return fallback();
+      if (isNative && !pristine) return fallback();
       var sfetch = isNative ? pristine : ((typeof fetch === "function") ? fetch : null);
       // Remember a native stream failure for the session so we don't keep paying the probe timeout.
       // Time-boxed, NOT a session-long latch: one transient stream failure (a flaky first request,
       // a momentary CORS/WebKit hiccup) must not force EVERY later query onto the slower whole-answer
       // fetch for the whole session. We record WHEN it failed and re-probe streaming after a cooldown.
       function nsBad(set) {
-        var COOL = 180000;   // 3 min — after this, try the pristine SSE stream again
+        var COOL = 30000;   // skips a dead stream's 12 s probe on an immediate re-ask, no longer (owner, 2026-12-20)
         try {
           if (set === undefined) { var t = +sessionStorage.getItem("smd_maik_nstream_bad") || 0; return t > 0 && (Date.now() - t) < COOL; }
           if (set) sessionStorage.setItem("smd_maik_nstream_bad", String(Date.now()));
@@ -7484,7 +7483,7 @@
        * costs one short watchdog and nothing more, instead of 25 seconds. Use the PRISTINE XHR:
        * CapacitorHttp patches the global one to buffer through the native bridge.
        *
-       * Worst case is now ~4s + the normal whole-answer fetch, and it is remembered for 3 minutes
+       * Worst case is now ~4s + the normal whole-answer fetch, and it is remembered for 30 seconds
        * (nsBad) so a device where this does not stream pays the probe once, not once per question.
        */
       if (isNative) {
@@ -7796,6 +7795,20 @@
     },
     // Crop of the original capture (normalized region, optional scale / maxLong) as a JPEG data URL, or null.
     cropImage: function (dataUrl, region) { return smdCropDataUrl(dataUrl, region); },
+    // A PDF page's own text layer (vendor/rust-pdf, read on this phone): the same on-device parser that
+    // readImageLocal runs over OCR text, with no picture and no OCR. Never uploads. Vitals are not
+    // auto-filled from flattened text, exactly as for OCR text without boxes.
+    readTextLocal: function (text, kind) {
+      var monitorKind = /^(?:monitor|vitals|all)$/.test(String(kind));
+      var lines = String(text == null ? "" : text).split(/\n+/).map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+      // The parser was written for OCR text, where PaCO₂ reads as PaCO2 and Na⁺ as Na+: fold those three marks
+      // for the parser only (the lines shown keep the PDF's own characters). Not a full NFKC fold: HCO₃ must stay
+      // HCO₃, or "Bicarbonate (HCO3-) 18" reads as 3.
+      var flat = lines.join("\n").replace(/\u2082/g, "2").replace(/\u207a/g, "+").replace(/\u207b/g, "-");
+      var f0 = parseFieldsOnDevice(flat, kind, []) || {};
+      if (kind === "all") delete f0.vitals; else if (monitorKind) f0 = {};
+      return Object.keys(f0).length ? { mode: "fields", fields: f0, lines: lines, boxes: [], source: "pdf-text" } : { mode: "lines", lines: lines, boxes: [], source: "pdf-text" };
+    },
     // Private Device OCR — device only, NEVER uploads. Native OCR (Apple Vision / ML Kit
     // bridge) → on-device field parse (labels + reading order preserved) + recognized lines
     // for tap-to-fill. Resolves { mode, fields, lines, source } | { error }.

@@ -22,7 +22,7 @@ import { weekPatch, trialOnceMode, backfillLedger, warmTrialMode } from "../../_
 import { clearBudgetCache } from "../../_aibudget.js";
 import { emailVerified, emailTraineeVerified, emailFailed } from "../../_email.js";
 import { markVerified, sendProUpsellOnce, getLifecycle } from "../../_lifecycle.js";
-import { verifyFirebaseToken } from "../../_fbauth.js";
+import { verifyFirebaseClaims, verifiedEmailOf } from "../../_fbauth.js";
 import { normalizeVerifyRole, isTraineeVerifyRole, recordVerifiedRole } from "../../_entitlement.js";
 import { actionSigOK as verifyActionSig } from "../../_verify_action.js";
 
@@ -35,13 +35,6 @@ function ownerEmails(env) {
   return (env.OWNER_EMAILS ? String(env.OWNER_EMAILS).split(",") : OWNER_EMAILS_DEFAULT)
     .map((s) => s.trim().toLowerCase()).filter(Boolean);
 }
-function emailFromToken(idToken) {
-  try {
-    const p = String(idToken).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    return String(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p), (c) => c.charCodeAt(0)))).email || "").toLowerCase();
-  } catch (e) { return ""; }
-}
-
 function kv(env) { return env.CASES_KV || env.GHIS_KV || null; }
 const DOCTOR_PREFIX = "icu:doctor:";
 const doctorKey = (uid) => DOCTOR_PREFIX + uid;
@@ -67,9 +60,9 @@ function tokenOK(request, env) {
 async function authOK(request, env) {
   const bearer = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   if (bearer) {
-    const uid = await verifyFirebaseToken(bearer, env);
-    if (uid) {
-      const email = emailFromToken(bearer);
+    const claims = await verifyFirebaseClaims(bearer, env);
+    if (claims) {
+      const email = verifiedEmailOf(claims) || "";   // an unverified address proves nothing (SEC-01)
       if (email && ownerEmails(env).indexOf(email) > -1) return { ok: true, who: email };
       return { ok: false, who: email || "signed-in" };  // valid Google user but not an owner
     }
@@ -164,7 +157,7 @@ export async function doApprove(store, env, uid, regNo, deps, roleOverride, opts
  * (POST /approve with role "resident" or "intern"/"student"), never a bulk rewrite. */
 export async function listLegacyTraineeVerified(store) {
   const out = [];
-  let cursor;
+  let cursor, pages = 0;
   do {
     const page = await store.list({ prefix: DOCTOR_PREFIX, cursor });
     for (const k of page.keys) {
@@ -177,7 +170,7 @@ export async function listLegacyTraineeVerified(store) {
                  verifiedAt: rec.verifiedAt || "", reason: rec.reason || "" });
     }
     cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  } while (cursor && ++pages < 10);
   out.sort((a, b) => String(b.verifiedAt).localeCompare(String(a.verifiedAt)));
   return out;
 }
@@ -202,7 +195,7 @@ const htmlPage = (title, body) => new Response(
 
 async function listDoctors(store, statusFilter) {
   const out = [];
-  let cursor;
+  let cursor, pages = 0;
   do {
     const page = await store.list({ prefix: DOCTOR_PREFIX, cursor });
     for (const k of page.keys) {
@@ -212,7 +205,7 @@ async function listDoctors(store, statusFilter) {
       if (statusFilter === "all" || st === statusFilter) out.push({ ...rec, status: st });
     }
     cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  } while (cursor && ++pages < 10);
   // pending first, then newest
   out.sort((a, b) => {
     if (a.status === "pending" && b.status !== "pending") return -1;

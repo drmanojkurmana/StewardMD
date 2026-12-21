@@ -54,6 +54,11 @@
 
         <!-- PrepNucleus Focus app blocking (SmdFocusPlugin.java). The guard runs only while a Focus session the student
              started is blocking the apps they picked, and stops at the session's end. -->
+        <!-- WorkManager's foreground service, given the dataSync type for the app-update download (see above). -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
         <service
             android:name=".FocusGuardService"
             android:exported="false"
@@ -101,6 +106,10 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- App updates (owner 2026-12-19, "Background download that never stops"): the patched Capgo updater runs the
+         update download as WorkManager foreground work of type dataSync, with a progress notification, so Android
+         does not pause it when the app leaves the screen. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <queries>
         <!-- Focus "Block during focus" picker lists the phone's apps (launcher entries only). -->

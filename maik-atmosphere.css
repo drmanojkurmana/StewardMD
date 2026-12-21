@@ -12,8 +12,8 @@ html body:not(.dark):not(.v3-dark) #maikSheet.mk-atmosphere { --mk-bg:#fff; back
 #maikSheet .mk-atmo-thinking .mk-atmo-aurora { opacity:0; }
 #maikSheet .mk-atmo-thinking .mk-atmo-code { opacity:.28; }
 #maikSheet .mk-atmo-dark.mk-atmo-thinking .mk-atmo-code { opacity:.46; }
-#maikSheet .mk-atmo-veil { position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.05) 25%,rgba(255,255,255,.45) 75%,var(--mk-bg) 100%); }
-#maikSheet .mk-atmo-dark .mk-atmo-veil { background:linear-gradient(180deg,transparent 0%,rgba(20,24,33,.05) 25%,rgba(20,24,33,.45) 75%,var(--mk-bg) 100%); }
+#maikSheet .mk-atmo-veil { position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.03) 40%,rgba(255,255,255,.14) 100%); }
+#maikSheet .mk-atmo-dark .mk-atmo-veil { background:linear-gradient(180deg,transparent 0%,rgba(20,24,33,.03) 40%,rgba(20,24,33,.14) 100%); }
 #maikSheet .mk-atmo-thinking .mk-atmo-veil { background:radial-gradient(ellipse at center,var(--mk-bg),transparent 90%),linear-gradient(0deg,var(--mk-bg),transparent 25%); }
 #maikSheet.mk-atmosphere>.maik-grab,#maikSheet.mk-atmosphere>.maik-hd,#maikSheet.mk-atmosphere>.maik-disc,#maikSheet.mk-atmosphere>.maik-body,#maikSheet.mk-atmosphere>.maik-cmp { position:relative;z-index:1; }
 html body #maikSheet.mk-atmosphere .maik-hd { background:transparent; }

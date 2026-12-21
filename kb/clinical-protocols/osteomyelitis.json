@@ -1,0 +1,122 @@
+{
+ "id": "osteomyelitis",
+ "title": "Osteomyelitis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Osteomyelitis",
+  "Acute osteomyelitis",
+  "Chronic osteomyelitis",
+  "Bone infection",
+  "Vertebral osteomyelitis",
+  "Brodie abscess"
+ ],
+ "summary": "Obtain blood cultures and bone biopsy/aspirate before starting antibiotics whenever the patient is stable, start empiric IV anti-staphylococcal therapy (covering MRSA and Gram-negatives by age/risk), and coordinate early orthopaedic debridement for abscess, sequestrum, or prosthesis.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Acute haematogenous (common in children's long bone metaphyses or adult vertebrae): localised bone pain, tenderness, refusal to bear weight (pseudoparalysis), swelling, warmth, and fever.",
+    "Contiguous/diabetic foot/post-traumatic: chronic non-healing ulcer probing to bone, draining sinus tract, or persistent post-surgical pain.",
+    "Staphylococcus aureus (MSSA/MRSA) is the leading pathogen across all ages; Kingella kingae in children <4 yr; Salmonella in sickle cell disease; polymicrobial in diabetic foot."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Assess for sepsis/haemodynamic instability and adjacent septic arthritis (restricted painful joint motion).",
+    "Draw 2 sets of blood cultures, CBC, ESR, and CRP immediately.",
+    "If haemodynamically stable without spinal cord compression or sepsis, hold empiric antibiotics briefly until image-guided bone biopsy/aspirate is obtained.",
+    "If septic, unstable, or neurological deficit (vertebral), start empiric IV antibiotics immediately after blood cultures."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "MRI with contrast (gold standard for early marrow oedema, subperiosteal/epidural abscess, and surgical planning).",
+    "Plain X-ray (baseline to exclude fracture/tumour; lytic changes/periosteal reaction take 10 to 14 days to appear).",
+    "Blood cultures (x2), bone biopsy/aspirate for Gram stain, aerobic/anaerobic/mycobacterial/fungal culture, and histopathology.",
+    "CBC, ESR, CRP (serial CRP tracks treatment response), RFT, LFT, blood glucose/HbA1c."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Empiric IV therapy covering S. aureus (vancomycin or cloxacillin/cefazolin depending on MRSA risk) + Gram-negative coverage (ceftriaxone/cefepime/piperacillin-tazobactam) in neonates, sickle cell, trauma, or diabetic foot.",
+    "De-escalate strictly to culture-directed therapy; switch to high-bioavailability oral therapy (OVIVA trial) once clinically improving, afebrile, and CRP falling.",
+    "Total duration: Adult native bone 6 weeks (4 to 6 wk); pediatric acute haematogenous 3 to 4 weeks (short IV 3 to 7 days then oral if rapid CRP fall).",
+    "Surgical drainage/debridement for subperiosteal/soft-tissue abscess, necrotic sequestrum, prosthetic joint infection, or spinal cord compression."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "All acute osteomyelitis cases require inpatient admission for IV antibiotics, MRI, and orthopaedic/ID co-management.",
+    "Emergent surgical referral for spinal epidural abscess/cord compression, concomitant septic arthritis, subperiosteal abscess, or prosthetic/hardware infection."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Relying on superficial sinus-tract swabs instead of deep bone biopsy/cultures (swabs grow skin flora and mislead therapy).",
+    "Ruling out acute osteomyelitis because an early plain X-ray is normal.",
+    "Using rifampicin as monotherapy (rapidly selects resistance, always combine with a partner drug)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Adult empiric (MRSA + Gram-negative)",
+   "dose": "Vancomycin 15 to 20 mg/kg IV q8 to 12h (AUC/MIC 400 to 600) PLUS Ceftriaxone 2 g IV q24h (or Cefepime 2 g IV q8h / Piperacillin-tazobactam 4.5 g IV q6h if Pseudomonas/diabetic foot risk). Total 6 weeks."
+  },
+  {
+   "name": "Targeted MSSA (adult)",
+   "dose": "Cefazolin 2 g IV q8h or Cloxacillin 2 g IV q4h; oral step-down (OVIVA): Cephalexin 1 g PO q6h, Clindamycin 600 mg PO q8h, or TMP-SMX + Rifampicin (if hardware)."
+  },
+  {
+   "name": "Child empiric (>3 mo)",
+   "dose": "Cefazolin 50 mg/kg IV q8h (or Cloxacillin 50 mg/kg IV q6h) if low MRSA; add/use Vancomycin 15 mg/kg IV q6h or Clindamycin 10 to 13 mg/kg IV q8h if MRSA suspected; add Ceftriaxone 50 to 75 mg/kg/day IV if sickle cell or <4 yr (Kingella). Total 3 to 4 weeks."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust vancomycin by serum levels/CrCl; reduce cefazolin, cefepime, piperacillin-tazobactam, and fluoroquinolones when CrCl <30 to 50 mL/min; ceftriaxone/clindamycin need no adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Beta-lactams (cefazolin, ceftriaxone) and clindamycin are safe; vancomycin acceptable if MRSA; avoid fluoroquinolones and tetracyclines."
+  }
+ ],
+ "sources": [
+  {
+   "org": "PIDS and IDSA",
+   "title": "Clinical Practice Guideline by the Pediatric Infectious Diseases Society and the Infectious Diseases Society of America: 2021 Guideline on Diagnosis and Management of Acute Hematogenous Osteomyelitis in Pediatrics",
+   "year": 2021,
+   "url": "https://doi.org/10.1093/jpids/piab027"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "osteomyelitis-sequestrum-brodie-management-fig2",
+   "type": "image",
+   "title": "Bony sequestrum in chronic osteomyelitis",
+   "src": "v1/kb/media/osteomyelitis-sequestrum-brodie-management-fig2.webp",
+   "alt": "Radiograph of a child's proximal femur photographed from film, showing a dense sequestrum with a blue ink arrow pointing at it.",
+   "caption": "Radiograph of chronic osteomyelitis of the proximal femur in a child showing a dense sequestrum within a radiolucent cloaca. Photographed from film with visible glare and banding; a hand-drawn blue ink arrow marks the lesion. Image: Sarindam7, CC BY-SA 3.0, Wikimedia Commons.",
+   "ar": 0.75,
+   "credit": "Sarindam7",
+   "licence": "CC BY-SA 3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bony_sequestrum_in_a_child_femur.jpg"
+  }
+ ]
+}

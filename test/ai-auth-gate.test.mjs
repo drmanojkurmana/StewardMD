@@ -5,9 +5,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { verifiedClaimsFor, cfAccessEmail } from "../functions/_fbauth.js";
+import { resetAppCheckJwksCache, APPCHECK_JWKS_URL, APPCHECK_PROJECT_NUMBER_DEFAULT } from "../functions/_appcheck.js";
 
 const { onRequest } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
-const GATE = { APP_GATE_KEY: "app-secret" };
+const GATE = { APP_GATE_KEY: "app-secret", FIREBASE_PROJECT_NUMBER: APPCHECK_PROJECT_NUMBER_DEFAULT };
 
 function fakeKv() {
   const m = new Map();
@@ -26,25 +27,49 @@ async function mint(claims) {
   const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kp.privateKey, new TextEncoder().encode(h + "." + p));
   return h + "." + p + "." + b64u(sig);
 }
+async function mintAc(claims) {
+  const now = Math.floor(Date.now() / 1000);
+  const h = b64u(JSON.stringify({ alg: "RS256", kid: "k1", typ: "JWT" }));
+  const p = b64u(JSON.stringify(Object.assign({
+    iss: "https://firebaseappcheck.googleapis.com/" + APPCHECK_PROJECT_NUMBER_DEFAULT,
+    aud: ["projects/" + APPCHECK_PROJECT_NUMBER_DEFAULT],
+    sub: "1:" + APPCHECK_PROJECT_NUMBER_DEFAULT + ":ios:test",
+    iat: now,
+    exp: now + 600,
+  }, claims || {})));
+  const sig = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kp.privateKey, new TextEncoder().encode(h + "." + p));
+  return h + "." + p + "." + b64u(sig);
+}
 let jwksFetches = 0;
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (u, i) => {
   if (String(u).indexOf("securetoken@system.gserviceaccount.com") >= 0) { jwksFetches++; return new Response(JSON.stringify({ keys: [jwk] }), { headers: { "Cache-Control": "max-age=3600" } }); }
+  if (String(u) === APPCHECK_JWKS_URL) return new Response(JSON.stringify({ keys: [jwk] }), { headers: { "Cache-Control": "max-age=21600" } });
   return realFetch(u, i);
 };
 
 test("a junk Authorization header no longer passes the gate", async () => {
-  assert.equal(await status({ Authorization: "Bearer junk" }), 403);
+  resetAppCheckJwksCache();
+  assert.equal(await status({ Authorization: "Bearer junk", "X-Firebase-AppCheck": await mintAc() }), 403);
 });
 
-test("an invalid token falls through to the app checks instead of hard-failing", async () => {
-  assert.equal(await status({ Authorization: "Bearer junk", "X-SMD-App": "app-secret" }), 200);
-  assert.equal(await status({ Authorization: "Bearer junk", Origin: "capacitor://localhost" }), 200);
+test("missing App Check is rejected fail-closed (403) even with valid Firebase token", async () => {
+  resetAppCheckJwksCache();
+  assert.equal(await status({ Authorization: "Bearer " + (await mint()) }), 403);
 });
 
-test("a VERIFIED Firebase token passes with no Origin (same-origin GET from the admin console)", async () => {
-  assert.equal(await status({ Authorization: "Bearer " + (await mint()) }), 200);
-  assert.equal(await status({ Authorization: "Bearer " + (await mint({ exp: 1 })) }), 403, "an expired token does not");
+test("an invalid token falls through to the app checks instead of hard-failing (with valid App Check)", async () => {
+  resetAppCheckJwksCache();
+  const ac = await mintAc();
+  assert.equal(await status({ Authorization: "Bearer junk", "X-SMD-App": "app-secret", "X-Firebase-AppCheck": ac }), 200);
+  assert.equal(await status({ Authorization: "Bearer junk", Origin: "capacitor://localhost", "X-Firebase-AppCheck": ac }), 200);
+});
+
+test("a VERIFIED Firebase token + App Check passes with no Origin (same-origin GET from the admin console)", async () => {
+  resetAppCheckJwksCache();
+  const ac = await mintAc();
+  assert.equal(await status({ Authorization: "Bearer " + (await mint()), "X-Firebase-AppCheck": ac }), 200);
+  assert.equal(await status({ Authorization: "Bearer " + (await mint({ exp: 1 })), "X-Firebase-AppCheck": ac }), 403, "an expired token does not");
 });
 
 test("Cf-Access headers alone (email, or email + an unverified assertion) never pass", async () => {
@@ -80,9 +105,11 @@ test("token verification is memoised per request", async () => {
 });
 
 test("guests get a per-IP burst limit on /explain; signed-in callers do not", async () => {
+  resetAppCheckJwksCache();
+  const ac = await mintAc();
   const kv = fakeKv();
-  const env = { MAIK_KV: kv, MAIK_GUEST_BURST_PER_MIN: "3", AI_PROVIDER: "developer", GEMINI_API_KEY: "k" };
-  const post = (headers) => onRequest({ request: new Request("https://stewardmd.in/api/ai/explain", { method: "POST", headers: Object.assign({ "CF-Connecting-IP": "1.1.1.1", "Content-Type": "application/json" }, headers), body: "{}" }), env, params: { path: ["explain"] }, waitUntil: () => {} }).then((r) => r.status);
+  const env = { MAIK_KV: kv, MAIK_GUEST_BURST_PER_MIN: "3", AI_PROVIDER: "developer", GEMINI_API_KEY: "k", FIREBASE_PROJECT_NUMBER: APPCHECK_PROJECT_NUMBER_DEFAULT };
+  const post = (headers) => onRequest({ request: new Request("https://stewardmd.in/api/ai/explain", { method: "POST", headers: Object.assign({ "CF-Connecting-IP": "1.1.1.1", "Content-Type": "application/json", "X-Firebase-AppCheck": ac }, headers), body: "{}" }), env, params: { path: ["explain"] }, waitUntil: () => {} }).then((r) => r.status);
   for (let i = 0; i < 3; i++) assert.notEqual(await post({}), 429);
   assert.equal(await post({}), 429, "the 4th guest request in a minute is refused");
   const tok = await mint();

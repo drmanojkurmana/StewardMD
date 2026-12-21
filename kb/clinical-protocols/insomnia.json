@@ -1,0 +1,109 @@
+{
+ "id": "insomnia",
+ "title": "Insomnia",
+ "subject": "psychiatry",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Insomnia",
+  "Chronic insomnia",
+  "Sleeplessness",
+  "Sleep-onset insomnia",
+  "Sleep-maintenance insomnia"
+ ],
+ "summary": "Screen for secondary causes (OSA, depression, anxiety, restless legs, caffeine/alcohol), offer Cognitive Behavioural Therapy for Insomnia (CBT-I) as first-line treatment, and restrict hypnotics (zolpidem, eszopiclone, ramelteon, low-dose doxepin) strictly to short-term use (<=4 weeks) while avoiding OTC antihistamines and trazodone.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Difficulty initiating sleep, maintaining sleep, or early-morning awakening >=3 nights/week for >=3 months (chronic) despite adequate opportunity, causing daytime fatigue, poor concentration, or irritability.",
+    "Screen for mimics: obstructive sleep apnoea (loud snoring, witnessed apnoeas, obesity, morning headache), restless legs syndrome (evening leg urge relieved by movement), depression/anxiety, GERD, nocturia, pain, or medications (steroids, decongestants, beta-blockers, caffeine)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Take a 2-week sleep diary history (bedtime, sleep latency, awakenings, naps, caffeine/alcohol/screen use).",
+    "Screen for OSA (STOP-BANG), depression/anxiety (PHQ-9/GAD-7), restless legs (check ferritin), and offending drugs.",
+    "Educate on stimulus control and sleep hygiene (consistent wake time, bed only for sleep/sex, leave bed if awake >20 min, no screens/caffeine late, no daytime naps).",
+    "Refer or start structured CBT-I before reaching for sleeping pills."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical diagnosis; no routine polysomnography for uncomplicated insomnia.",
+    "Order polysomnography (sleep study) ONLY if suspected OSA, periodic limb movement disorder, or parasomnias.",
+    "TSH, serum ferritin (if restless legs symptoms), and HbA1c if clinically indicated."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line (strongest evidence, durable benefit): Cognitive Behavioural Therapy for Insomnia (CBT-I: stimulus control, sleep restriction, cognitive restructuring, relaxation), superior long-term to any hypnotic.",
+    "Second-line (short-term <=2 to 4 weeks if CBT-I unavailable/insufficient): Target drug to symptom, sleep-onset (ramelteon, zolpidem, zaleplon); sleep-maintenance (low-dose doxepin 3 to 6 mg, eszopiclone, suvorexant/daridorexant).",
+    "AASM guidelines explicitly recommend AGAINST routine use of OTC diphenhydramine/doxylamine, trazodone, valerian, and OTC melatonin 2 mg for chronic adult insomnia.",
+    "In older adults (>65 yr), strictly avoid benzodiazepines and Z-drugs where possible (falls, hip fracture, delirium)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Suspected obstructive sleep apnoea, narcolepsy, violent parasomnias, or comorbid severe depression/suicidality.",
+    "Chronic insomnia refractory to CBT-I and short-term pharmacotherapy (sleep medicine/psychiatry referral)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing long-term alprazolam, clonazepam, or zolpidem for months/years (causes tolerance, rebound insomnia, falls, and dementia risk).",
+    "Prescribing diphenhydramine, chlorpheniramine, or trazodone as routine chronic sleep aids.",
+    "Missing obstructive sleep apnoea and giving a sedative hypnotic that worsens nocturnal hypoxia."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Sleep-onset (short-term <=4 wk)",
+   "dose": "Zolpidem 5 mg PO QHS (women/elderly; max 10 mg in non-elderly men; warn complex sleep behaviours) OR Ramelteon 8 mg PO 30 min before bed (non-habit-forming)."
+  },
+  {
+   "name": "Sleep-maintenance (short-term <=4 wk)",
+   "dose": "Low-dose Doxepin 3 to 6 mg PO 30 min before bed OR Eszopiclone 1 to 3 mg PO QHS (max 2 mg elderly)."
+  },
+  {
+   "name": "Circadian/elderly >=55 yr (short-term)",
+   "dose": "Prolonged-release Melatonin 2 mg PO 1 to 2 h before bed (NICE option; AASM advises against OTC IR melatonin for chronic insomnia)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Behavioural sleep interventions ONLY; avoid Z-drugs/benzodiazepines in children (melatonin 1 to 3 mg only in neurodevelopmental disorders/autism under specialist guidance)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Zolpidem, ramelteon, and low-dose doxepin require no major renal adjustment; start low in elderly/severe CKD."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "CBT-I is strictly first-line; avoid Z-drugs and benzodiazepines unless specialist-approved for severe refractory insomnia."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AASM",
+   "title": "Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia in Adults: An American Academy of Sleep Medicine Clinical Practice Guideline",
+   "year": 2017,
+   "url": "https://doi.org/10.5664/jcsm.6470"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

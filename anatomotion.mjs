@@ -174,7 +174,8 @@ const LIMB_NAME = { upper_limb: 'Upper limb', lower_limb: 'Lower limb', trunk: '
 /* ---------------------------------------------------------------- state */
 const S = {
   open: false, from: 'home', view: 'home', tab: 'learn', sel: null, move: null, playing: true, t: 0, k: 0, ph: 0, scrub: false,
-  nerve: false, artery: false, ctx: true, labels: true, test: null, sheet: false, q: '', boneTip: null
+  nerve: false, artery: false, ctx: true, labels: true, test: null, sheet: false, q: '', boneTip: null,
+  bg: (() => { try { return G.localStorage.getItem('smd_am_bg') === 'white' ? 'white' : 'dark'; } catch (e) { return 'dark'; } })()
 };
 let F = null, FM = {}, M = null, BUF = null;          // facts, facts by id, manifest and geometry of the limb on screen
 const PACKS = {};                                     // limb id -> { M, BUF, p } (each limb is its own 3D pack)
@@ -316,12 +317,17 @@ function homeHtml() {
   const rows = groups.map(g => '<section class="am-grp"><h3>' + esc(g.r.name) + '<span>' + g.ms.length + '</span></h3>' +
     g.ms.map(m => '<button class="am-row" data-am="muscle" data-id="' + esc(m.id) + '"><i style="background:' + esc(m.colour) + '"></i>' +
       '<span class="am-row-t"><b>' + esc(m.name) + '</b><span>' + esc(m.nerve.split(/[;(]/)[0].trim()) + (m.roots ? ' · ' + esc(shortRoots(m)) : '') + '</span></span>' +
-      '<span class="am-chev" aria-hidden="true">›</span></button>').join('') + '</section>').join('');
+      '<span class="am-arrow" aria-hidden="true">\u2197</span></button>').join('') + '</section>').join('');
+  /* Home header (owner 2026-12-20): logo tile left of the title, no back chevron;
+     close is the X disc outermost right (same data-am="close" handler the chevron used),
+     info disc immediately left of it. Logo = minimal A (owner pick), inlined as a 3.9 KB data URI so the header ships
+     in one text commit through the GitHub connector, which cannot push binary files. */
   return '<div class="am-top">' +
-      '<button class="am-back" data-am="close" aria-label="Close">‹</button>' +
+      '<span class="am-logo" aria-hidden="true"><img src="data:image/webp;base64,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" alt="" width="46" height="46"></span>' +
       '<span class="am-hd"><span class="am-ttl">AnatoMotion</span><span class="am-sub">Muscles in motion, in real 3D</span></span>' +
-      '<button class="am-info-btn" data-am="info" aria-label="About AnatoMotion">' + ico('info') + '</button></div>' +
-    '<div class="am-scroll">' +
+      '<button class="am-info-btn" data-am="info" aria-label="About AnatoMotion">' + ico('info') + '</button>' +
+      '<button class="am-close-btn" data-am="close" aria-label="Close AnatoMotion">' + ico('close') + '</button></div>' +
+    '<div class="am-scroll">' + livelyHtml() +
       heroHtml('upper_limb') + heroHtml('lower_limb') + heroHtml('trunk') + heroHtml('head_neck') +
       '<div class="am-stages" aria-label="Body stages">' +
         '<span class="am-stage on">Upper limb</span><span class="am-stage on">Lower limb</span><span class="am-stage on">Back and trunk</span><span class="am-stage on">Head and neck</span></div>' +
@@ -349,17 +355,46 @@ const HERO_ART = {
     '<path d="M44 80l30 30" stroke="url(#amg)" stroke-width="11" stroke-linecap="round"/>' +
     '<circle cx="44" cy="80" r="6" fill="#3d8bff"/><circle cx="74" cy="110" r="6" fill="#ff3b30"/>',
 };
+
+function livelyHtml() {
+  const total = F ? F.muscles.length : 169, regs = F ? F.regions.length : 19;
+  const limbs = ['upper_limb','lower_limb','trunk','head_neck'].map(l => {
+    const n = F ? F.muscles.filter(m => (m.limb || 'upper_limb') === l).length : {upper_limb:50,lower_limb:50,trunk:24,head_neck:45}[l];
+    const rn = F ? F.regions.filter(r => (r.limb || 'upper_limb') === l).length : {upper_limb:5,lower_limb:5,trunk:4,head_neck:5}[l];
+    return '<button class="am-limb" data-am="start" data-id="' + l + '"><span class="am-limb-t"><b>' + (LIMB_NAME[l] || l) + '</b><span><span data-am-count="' + n + '">' + n + '</span> muscles · ' + rn + ' regions</span></span>' +
+      '<span class="am-arrow" aria-hidden="true">\u2197</span></button>';
+  }).join('');
+  return '<div class="am-lively"><p class="am-eyebrow">Anatomy in 3D</p>' +
+    '<h2 class="am-headline">Move with <em>anatomy.</em></h2>' +
+    '<p class="am-lede">Real muscles that contract and move real bones.</p>' +
+    '<div class="am-stats"><div class="am-stat"><b data-am-count="' + total + '">' + total + '</b><span>Muscles</span></div>' +
+    '<div class="am-stat"><b data-am-count="' + regs + '">' + regs + '</b><span>Regions</span></div>' +
+    '<div class="am-stat"><b data-am-count="4">4</b><span>Body areas</span></div></div>' +
+    '<div class="am-limbs" aria-label="Body areas">' + limbs + '</div></div>';
+}
+function animateCounts(scope) {
+  if (!scope || !scope.querySelectorAll) return;
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scope.querySelectorAll('[data-am-count]').forEach(el => {
+    const end = parseInt(el.getAttribute('data-am-count'), 10) || 0;
+    if (reduce || !end) { el.textContent = String(end); return; }
+    const t0 = performance.now(), dur = 900;
+    const tick = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = String(Math.round(end * e)); if (k < 1) requestAnimationFrame(tick); };
+    el.textContent = '0'; requestAnimationFrame(tick);
+  });
+}
 function heroHtml(l) {
   const n = F ? F.muscles.filter(m => (m.limb || 'upper_limb') === l).length : 50, info = limbInfo(l);
   const name = LIMB_NAME[l] || 'Upper limb';
   return '<button class="am-hero" data-am="start" data-id="' + l + '">' +
     '<span class="am-hero-art" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><radialGradient id="amg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ff5a52"/><stop offset="1" stop-color="#7a0f22"/></radialGradient></defs>' +
     HERO_ART[l] + '</svg></span>' +
-    '<span class="am-hero-t"><b>' + name + '</b><span>' + n + ' muscles that contract and move real bones. Tap one to see it work.</span>' +
+    '<span class="am-hero-t"><b>' + name + '</b><span><span data-am-count="' + n + '">' + n + '</span> muscles that contract and move real bones. Tap one to see it work.</span>' +
     '<span class="am-hero-cta">Open the 3D ' + info.noun + '</span></span></button>';
 }
 function shortRoots(m) { return String(m.roots || '').split('(')[0].trim(); }
-function paintHome() { const h = $('amHome'); if (h) h.innerHTML = homeHtml(); }
+function paintHome() { const h = $('amHome'); if (h) { h.innerHTML = homeHtml(); animateCounts(h); } }
 function paintList() { const l = $('amList'); if (l) { const tmp = document.createElement('div'); tmp.innerHTML = homeHtml(); const n = tmp.querySelector('#amList'); l.innerHTML = n ? n.innerHTML : ''; } }
 
 /* ---------- viewer shell */
@@ -368,6 +403,7 @@ function viewerHtml() {
       '<div class="am-vtop">' +
         '<button class="am-back dark" data-am="back" aria-label="Back">‹</button>' +
         '<span class="am-vhd"><span class="am-vttl" id="amName">AnatoMotion</span><span class="am-vsub" id="amRegion"></span></span>' +
+        '<button class="am-icon am-bgbtn" data-am="bg" aria-pressed="' + (S.bg === 'white') + '" aria-label="White or dark black background">' + ico(S.bg === 'white' ? 'light_mode' : 'dark_mode') + '</button>' +
         '<button class="am-icon" data-am="list" aria-label="All muscles">' + ico('format_list_bulleted') + '</button>' +
         '<button class="am-icon" data-am="reset" aria-label="Reset view">' + ico('center_focus_strong') + '</button>' +
         '<button class="am-icon" data-am="info" aria-label="About this model">' + ico('info') + '</button>' +
@@ -378,13 +414,116 @@ function viewerHtml() {
       '<div class="am-hud"><div class="am-meters" id="amMeters"></div><div class="am-angle" id="amAngle"></div></div>' +
       '<div class="am-loading" id="amLoading"><b>Loading the 3D arm</b><span id="amLt">Getting ready…</span><div class="am-pb"><span id="amLp"></span></div></div>' +
     '</div>' +
-    '<div class="am-panel">' +
+    '<div class="am-panel" id="amPanel" data-detent="half">' +
+      '<div class="am-grab" id="amGrab" role="slider" tabindex="0" aria-label="Panel height. Swipe up or down, or use arrow keys" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Half"><span></span></div>' +
       '<div class="am-seg" role="tablist">' +
         '<button role="tab" data-tab="learn" aria-selected="true">Learn</button>' +
         '<button role="tab" data-tab="card" aria-selected="false">Card</button>' +
         '<button role="tab" data-tab="test" aria-selected="false">Test me</button></div>' +
       '<div class="am-body" id="amBody"></div>' +
     '</div>';
+}
+
+/* ---------------------------------------------------------------- draggable sheet detents
+   Peek / Half / Full. The panel is a fixed-height (92%) overlay moved with transform only, so dragging
+   never resizes the 3D canvas (a resize clears the drawing buffer and reads as a blink). Models untouched. */
+const DETENTS = [0.28, 0.44, 0.92];
+const DETENT_NAMES = ['Peek', 'Half', 'Full'];
+let detentIdx = (() => { try { const v = +G.sessionStorage.getItem('smd_am_detent'); return v >= 0 && v <= 2 ? v : 1; } catch (e) { return 1; } })();
+let sheetFrac = DETENTS[detentIdx];
+/* Overlay boxes (labels, effort meters, movement, roots) fade light after 2s idle so they
+   stop hiding the model; any click/touch on the stage brings them back, then they fade again. */
+let boxFadeTm = 0;
+function wakeBoxes() {
+  const st = $('amStage'); if (st) st.classList.remove('am-boxes-faded');
+  clearTimeout(boxFadeTm);
+  boxFadeTm = setTimeout(() => { const s2 = $('amStage'); if (s2) s2.classList.add('am-boxes-faded'); }, 2000);
+}
+/* Pure snap: velocity is finger dy in px/ms (negative = swiping up). A fling moves one detent past
+   the release point in its direction; a slow release settles on the nearest detent. */
+function sheetSnap(frac, vel) {
+  if (vel < -0.45) { const i = DETENTS.findIndex(d => d > frac + 0.02); return i < 0 ? 2 : i; }
+  if (vel > 0.45) { for (let i = 2; i >= 0; i--) if (DETENTS[i] < frac - 0.02) return i; return 0; }
+  let best = 0; DETENTS.forEach((d, i) => { if (Math.abs(d - frac) < Math.abs(DETENTS[best] - frac)) best = i; });
+  return best;
+}
+function sheetRubber(frac) {           // 1:1 inside the ends, rubber-band beyond them
+  const lo = DETENTS[0], hi = DETENTS[2];
+  if (frac < lo) return lo + (frac - lo) * 0.35;
+  if (frac > hi) return hi + (frac - hi) * 0.35;
+  return frac;
+}
+function applySheet(frac) {
+  const v = $('amViewer'), p = $('amPanel'); if (!v || !p) return;
+  const H = v.clientHeight || G.innerHeight || 1;
+  sheetFrac = frac;
+  p.style.transform = 'translateY(' + Math.round((DETENTS[2] - frac) * H) + 'px)';
+  v.style.setProperty('--am-sheet', Math.round(frac * H) + 'px');
+  v.dataset.detent = frac > 0.68 ? 'full' : frac < 0.36 ? 'peek' : 'half';
+  if (typeof eng !== 'undefined' && eng) applyViewOffset(eng);
+}
+function setDetent(i, save) {
+  detentIdx = Math.max(0, Math.min(2, i));
+  const p = $('amPanel'), g = $('amGrab');
+  if (p) p.dataset.detent = DETENT_NAMES[detentIdx].toLowerCase();
+  if (g) { g.setAttribute('aria-valuenow', String(detentIdx)); g.setAttribute('aria-valuetext', DETENT_NAMES[detentIdx]); }
+  applySheet(DETENTS[detentIdx]);
+  if (save !== false) { try { G.sessionStorage.setItem('smd_am_detent', String(detentIdx)); } catch (e) {} }
+}
+function wireSheet() {
+  const p = $('amPanel'), g = $('amGrab'), body = $('amBody'), seg = p && p.querySelector('.am-seg');
+  if (!p || !g || p.dataset.wired) return;
+  p.dataset.wired = '1';
+  let drag = null;
+  const wide = () => G.matchMedia && G.matchMedia('(min-width: 900px) and (min-aspect-ratio: 1/1)').matches;
+  const start = (e, fromBody) => {
+    if (wide() || drag) return;
+    drag = { id: e.pointerId, y0: e.clientY, f0: sheetFrac, y: e.clientY, t: performance.now(), v: 0, live: !fromBody, fromBody };
+  };
+  const move = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = e.clientY - drag.y0;
+    if (!drag.live) {
+      if (Math.abs(dy) < 8) return;
+      /* Body drags become sheet drags only when they cannot scroll: below Full the body does not
+         scroll at all; at Full, only a pull-down from the very top hands over to the sheet. */
+      if (detentIdx === 2 && !(dy > 0 && body.scrollTop <= 0)) { drag = null; return; }
+      drag.live = true; drag.y0 = e.clientY; drag.f0 = sheetFrac;
+    }
+    const now = performance.now(), dt = Math.max(1, now - drag.t);
+    drag.v = 0.7 * drag.v + 0.3 * ((e.clientY - drag.y) / dt);
+    drag.y = e.clientY; drag.t = now;
+    const H = ($('amViewer') || {}).clientHeight || G.innerHeight || 1;
+    p.classList.add('dragging');
+    applySheet(sheetRubber(drag.f0 - (e.clientY - drag.y0) / H));
+    if (e.cancelable) e.preventDefault();
+  };
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const wasLive = drag.live, v = drag.v; drag = null;
+    p.classList.remove('dragging');
+    if (wasLive) setDetent(sheetSnap(sheetFrac, v));
+  };
+  const bind = (el, fromBody) => {
+    if (!el) return;
+    el.addEventListener('pointerdown', e => {
+      if (e.target.closest('button, input, select, textarea, a')) return;   // tabs, play, Move slider keep their gestures
+      start(e, fromBody);
+      if (drag && el.setPointerCapture) { try { el.setPointerCapture(e.pointerId); } catch (err) {} }
+    });
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  };
+  bind(g, false); bind(seg, false); bind(body, true);
+  g.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') { setDetent(detentIdx + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') { setDetent(detentIdx - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { setDetent(0); e.preventDefault(); }
+    else if (e.key === 'End') { setDetent(2); e.preventDefault(); }
+  });
+  G.addEventListener('resize', () => { if (!wide()) applySheet(DETENTS[detentIdx]); });
+  setDetent(detentIdx, false);
 }
 
 /* ---------------------------------------------------------------- 3D engine */
@@ -400,18 +539,25 @@ function makeEngine() {
   stage.prepend(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const c = document.createElement('canvas'); c.width = 64; c.height = 512; const g = c.getContext('2d');
-  const gr = g.createLinearGradient(0, 0, 0, 512);
-  gr.addColorStop(0, '#0d1220'); gr.addColorStop(.55, '#070a12'); gr.addColorStop(1, '#030407');
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
-  const bg = new THREE.CanvasTexture(c); bg.colorSpace = THREE.SRGBColorSpace; scene.background = bg;
+  const bgTex = stops => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 512; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 512);
+    stops.forEach(([o, col]) => gr.addColorStop(o, col));
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  };
+  const bgDark = bgTex([[0, '#0d1220'], [.55, '#070a12'], [1, '#030407']]);
+  const bgWhite = bgTex([[0, '#ffffff'], [.55, '#f2f4f8'], [1, '#e2e7f0']]);
+  scene.background = S.bg === 'white' ? bgWhite : bgDark;
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.38;
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 20);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 0.85;
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.minDistance = 0.12; controls.maxDistance = 3.4; controls.rotateSpeed = 0.7;
 
   const key = new THREE.DirectionalLight(0xfff0e0, 2.4); key.position.set(-1.2, 2.2, 2.0); scene.add(key);
@@ -422,24 +568,36 @@ function makeEngine() {
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.55, 1.05));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 1.15)); // gentler: strong bloom + pulsing glow read as screen blinking
   composer.addPass(new OutputPass());
 
   const E = { stage, renderer, scene, camera, controls, composer, clock: new THREE.Clock(), U: { uTime: { value: 0 }, uGlow: { value: 1 } },
-    bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false };
+    bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false,
+    bgDark, bgWhite, lights: { key, fill, rim, rim2 }, boneMats: null, w: 0, h: 0 };
   scene.add(E.rig);
+  applyBg(E);
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; setLoading('The 3D view was paused by the phone. Close and open AnatoMotion again.'); });
   const ro = new ResizeObserver(() => resize(E)); ro.observe(stage); E.ro = ro;
+  stage.addEventListener('pointerdown', e => { if (!e.target.closest('button')) wakeBoxes(); });
+  stage.addEventListener('pointerup', () => wakeBoxes());
+  wakeBoxes();
   bindPicking(E);
   return E;
 }
+/* Centre the model in the VISIBLE stage above the sheet, not the full stage behind it:
+   positive view-offset y lifts the model up into the space the sheet does not cover. */
+function applyViewOffset(E) {
+  if (!E || !E.w || !E.h) return;
+  const y = E.w > 700 ? 0 : E.h * Math.max(0, sheetFrac / 2 - 0.05);
+  E.camera.setViewOffset(E.w, E.h, 0, y, E.w, E.h);
+  E.camera.updateProjectionMatrix();
+}
 function resize(E) {
   const w = E.stage.clientWidth, h = E.stage.clientHeight;
-  if (!w || !h) return;
+  if (!w || !h || (w === E.w && h === E.h)) return; // setSize clears the drawing buffer: a same-size resize blinked the stage
+  E.w = w; E.h = h;
   E.renderer.setSize(w, h, false); E.composer.setSize(w, h); E.camera.aspect = w / h;
-  // Keep the model clear of the header: draw the view centre a little lower on phones.
-  E.camera.setViewOffset(w, h, 0, w > 700 ? -h * 0.03 : -h * 0.07, w, h);
-  E.camera.updateProjectionMatrix();
+  applyViewOffset(E);
 }
 
 /* ---------- materials */
@@ -461,7 +619,7 @@ function boneMat(E, ctx) {
       float n1 = fract(sin(dot(floor(vWP*900.0), vec3(12.9898,78.233,37.719)))*43758.5453);
       diffuseColor.rgb *= 0.95 + 0.05*n1;
       vec2 at = vAtt * uGlow;
-      float pulse = 0.78 + 0.22*sin(uTime*2.6);
+      float pulse = 0.9 + 0.1*sin(uTime*2.6);
       vec3 cR = vec3(1.0,0.10,0.07); vec3 cB = vec3(0.10,0.42,1.0);
       diffuseColor.rgb = mix(diffuseColor.rgb, cR*0.55, at.x*0.9);
       diffuseColor.rgb = mix(diffuseColor.rgb, cB*0.55, at.y*0.9);
@@ -471,7 +629,7 @@ function boneMat(E, ctx) {
   return m;
 }
 function muscleMat(E, colour) {
-  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.4, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.32, sheen: 0.5, sheenColor: 0xff8f80, sheenRoughness: 0.45 });
+  const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.4, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.4, sheen: 0.3, sheenColor: 0xff8f80, sheenRoughness: 0.45 });
   m.userData.uAct = { value: 0 }; m.userData.uBulge = { value: 0 }; m.userData.uSel = { value: 0 };
   m.onBeforeCompile = sh => {
     sh.uniforms.uTime = E.U.uTime; sh.uniforms.uAct = m.userData.uAct; sh.uniforms.uBulge = m.userData.uBulge; sh.uniforms.uSel = m.userData.uSel;
@@ -532,12 +690,12 @@ function fibreAttrs(g, O, I, colour) {
     const b = clamp(Math.floor(ti * NB), 0, NB - 1); bins[b] += rad[i]; cnt[b]++;
   }
   let mx = 0; for (let b = 0; b < NB; b++) { bins[b] = cnt[b] ? bins[b] / cnt[b] : 0; mx = Math.max(mx, bins[b]); }
-  const c1 = new THREE.Color(colour), c2 = new THREE.Color(0xe6ded0), c = new THREE.Color();
+  const c1 = new THREE.Color(colour).lerp(new THREE.Color(0x4a060d), 0.42), c2 = new THREE.Color(0xd8c9ae), c = new THREE.Color(); /* darker tint only; model geometry untouched */
   for (let i = 0; i < n; i++) {
     const b = clamp(Math.floor(t[i] * NB), 0, NB - 1);
     const belly = smooth(0.22, 0.5, mx ? bins[b] / mx : 1) * smooth(-0.05, 0.12, t[i]) * smooth(1.05, 0.88, t[i]);
     fib[i * 4 + 3] = belly;
-    c.copy(c2).lerp(c1, Math.max(belly, 0.35)); const k = 0.9 + 0.1 * Math.sin(t[i] * 37 + fib[i * 4] * 400);
+    c.copy(c2).lerp(c1, Math.max(belly, 0.58)); const k = 0.9 + 0.1 * Math.sin(t[i] * 37 + fib[i * 4] * 400);
     col[i * 3] = c.r * k; col[i * 3 + 1] = c.g * k; col[i * 3 + 2] = c.b * k;
   }
   g.setAttribute('aFib', new THREE.BufferAttribute(fib, 4));
@@ -550,7 +708,7 @@ function build(E) {
   for (let s = 0; s < nseg; s++) { E.segW.push(new THREE.Matrix4()); E.segBones.push([]); }
   E.skBones = M.segs.map(() => { const b = new THREE.Bone(); b.matrixAutoUpdate = false; return b; });
   E.skeleton = new THREE.Skeleton(E.skBones, M.segs.map(() => new THREE.Matrix4()));
-  const bm = boneMat(E, false), cm = boneMat(E, true);
+  const bm = boneMat(E, false), cm = boneMat(E, true); E.boneMats = { bm, cm }; applyBg(E);
   M.bones.forEach((e, i) => {
     const g = geom(e); g.setAttribute('aAtt', new THREE.BufferAttribute(new Float32Array(e.n * 2), 2));
     const mesh = new THREE.Mesh(g, e.ctx ? cm : bm);
@@ -676,7 +834,7 @@ function applyLook(E) {
     m.visible = op > 0;
     const tr = op < 1;
     if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
-    mat.opacity = op; mat.depthWrite = !tr; m.renderOrder = tr ? 3 : 0;
+    mat.opacity = op; mat.depthWrite = true; m.renderOrder = tr ? 3 : 0; // depthWrite on context muscles stops transparent-sort flicker between overlapping muscles
     mat.userData.uSel.value = on ? 1 : 0;
     if (!on) { mat.userData.uAct.value = 0; mat.userData.uBulge.value = 0; }
   }
@@ -766,8 +924,22 @@ function frameFor(E) {
 function fitView(E, instant) {
   if (!E || !M) return;
   const v = frameFor(E);
+  E.panHome = v.t.clone(); E.panMax = Math.max(0.18, v.p.distanceTo(v.t) * 0.45);
+  wakeBoxes();
   if (instant) { E.controls.target.copy(v.t); E.camera.position.copy(v.p); E.controls.update(); E.camGoal = null; }
   else E.camGoal = { t: v.t, p: v.p, k: 0 };
+}
+
+/* ---------- stage background: white or dark black (stage only, panel keeps app theme) */
+function applyBg(E) {
+  const white = S.bg === 'white';
+  if (E.scene) E.scene.background = white ? E.bgWhite : E.bgDark;
+  if (E.stage) E.stage.classList.toggle('am-stage-light', white);
+  if (E.lights) { E.lights.rim.intensity = white ? 1.1 : 3.2; E.lights.rim2.intensity = white ? 0.4 : 1.1; E.lights.key.intensity = white ? 2.0 : 2.4; }
+  if (E.scene) E.scene.environmentIntensity = white ? 0.55 : 0.38;
+  if (E.renderer) E.renderer.toneMappingExposure = white ? 1.0 : 1.05;
+  if (E.boneMats) { E.boneMats.bm.color.set(white ? 0xd6c5a2 : 0xe9dcc6); E.boneMats.cm.color.set(white ? 0xa8977a : 0xb9ad98); }
+  if (root) root.querySelectorAll('[data-am="bg"]').forEach(b => { b.setAttribute('aria-pressed', String(white)); const i = b.querySelector('.am-ic'); if (i) i.textContent = white ? 'light_mode' : 'dark_mode'; });
 }
 
 /* ---------- labels */
@@ -779,19 +951,28 @@ function labelEls(E) {
   return E.lab;
 }
 function placeLabel(E, L, p, side, w, h, placed) {
-  if (!p) { L.el.style.opacity = 0; L.ln.style.opacity = 0; return; }
+  // Sticky side + smoothed position + faded opacity: the old code flipped side the frame a point crossed centre and
+  // toggled opacity 0/1 at the stage edges, so labels blinked and jumped during the movement.
+  if (!p) { L.fade = 0; L.el.style.opacity = 0; L.ln.style.opacity = 0; return; }
   const q = p.clone().project(E.camera);
   const ax = (q.x * .5 + .5) * w, ay = (-q.y * .5 + .5) * h;
   const bw = L.el.offsetWidth || 90;
-  const right = side > 0;
+  if (L.side == null || Math.abs(ax - w / 2) > 42) L.side = side; // hysteresis: flip only well past centre
+  const right = L.side > 0;
   let x = right ? Math.min(w - 10 - bw, ax + 34) : Math.max(10, ax - 34 - bw);
   let y = ay - 10;
   for (const o of placed) if (Math.abs(o.y - y) < 30 && Math.abs(o.x - x) < bw) y = o.y + 30;
   placed.push({ x, y });
-  const vis = q.z < 1 && ay > 70 && ay < h - 50 && ax > 0 && ax < w;
-  L.el.style.opacity = vis ? 1 : 0; L.ln.style.opacity = vis ? 1 : 0;
-  L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translateY(-50%)';
-  const ex = right ? x : x + bw, dx = ex - ax, dy = y - ay;
+  if (L.x == null || Math.hypot(x - L.x, y - L.y) > 140) { L.x = x; L.y = y; }
+  else { L.x += (x - L.x) * 0.32; L.y += (y - L.y) * 0.32; }
+  const inside = q.z < 1 && ay > 70 && ay < h - 50 && ax > 0 && ax < w;
+  const outside = q.z >= 1 || ay < 46 || ay > h - 26 || ax < -24 || ax > w + 24;
+  L.vis = inside ? true : outside ? false : !!L.vis; // bounds hysteresis, no edge flicker
+  L.fade = (L.fade || 0) + ((L.vis ? 1 : 0) - (L.fade || 0)) * 0.22;
+  if (L.fade < 0.02) L.fade = L.vis ? L.fade : 0;
+  L.el.style.opacity = L.fade.toFixed(2); L.ln.style.opacity = L.fade.toFixed(2);
+  L.el.style.transform = 'translate(' + L.x.toFixed(1) + 'px,' + L.y.toFixed(1) + 'px) translateY(-50%)';
+  const ex = right ? L.x : L.x + bw, dx = ex - ax, dy = L.y - ay;
   L.ln.style.transform = 'translate(' + ax.toFixed(1) + 'px,' + ay.toFixed(1) + 'px) rotate(' + Math.atan2(dy, dx) + 'rad)';
   L.ln.style.width = Math.hypot(dx, dy).toFixed(1) + 'px';
 }
@@ -804,7 +985,7 @@ function updateLabels(E) {
   const L = labelEls(E), w = E.stage.clientWidth, h = E.stage.clientHeight, placed = [];
   const pts = orbPoints(E), show = S.labels && !S.test && pts;
   const f = FM[S.sel];
-  if (f && L.mus.name !== f.name) { L.mus.el.querySelector('span').textContent = f.name; L.mus.el.querySelector('i').style.background = f.colour; L.mus.name = f.name; }
+  if (f && L.mus.name !== f.name) { [L.org, L.ins, L.mus].forEach(x => { x.side = null; x.x = null; x.vis = false; x.fade = 0; }); L.mus.el.querySelector('span').textContent = f.name; L.mus.el.querySelector('i').style.background = f.colour; L.mus.name = f.name; }
   const side = (p) => { const c = E.controls.target.clone().project(E.camera); return p.clone().project(E.camera).x >= c.x ? 1 : -1; };
   if (show) {
     placeLabel(E, L.org, pts.o, side(pts.o), w, h, placed);
@@ -816,7 +997,7 @@ function updateLabels(E) {
   E.orbs.forEach((o, k) => {
     o.visible = !!pts && glowOn && (S.labels || S.tab === 'card' || !!S.test);
     if (!pts) return; o.position.copy(k ? pts.i : pts.o);
-    const s = 0.75 + 0.25 * Math.sin(E.U.uTime.value * 2.6 + k);
+    const s = 0.9 + 0.1 * Math.sin(E.U.uTime.value * 2.6 + k);
     const d = E.camera.position.distanceTo(o.position);
     o.scale.setScalar(0.024 * s * clamp(d / 1.2, 0.35, 1.4));
   });
@@ -874,7 +1055,7 @@ function loop() {
       ms.dataset.k = key;
       ms.innerHTML = ids.map(id => '<div class="am-meter"><span>' + esc((FM[id] || {}).name || id) + '</span><div class="am-bar"><span data-m="' + esc(id) + '" style="background:' + esc((FM[id] || {}).colour || '#d33') + '"></span></div></div>').join('');
     }
-    ms.querySelectorAll('[data-m]').forEach(b => { const m = E.muscles[b.dataset.m]; const v = m ? m.userData.act : (act[b.dataset.m] || 0); b.style.width = (clamp(v, 0, 1) * 100).toFixed(0) + '%'; });
+    ms.querySelectorAll('[data-m]').forEach(b => { const m = E.muscles[b.dataset.m]; const v = m ? m.userData.act : (act[b.dataset.m] || 0); b.style.transform = 'scaleX(' + clamp(v, 0, 1).toFixed(3) + ')'; });
   }
   const an = $('amAngle');
   if (an) { const mv = F && F.moves.find(x => x.id === S.move); const txt = mv ? mv.label : ''; if (an.dataset.t !== txt) { an.dataset.t = txt; an.innerHTML = mv ? '<span>Movement</span><b>' + esc(txt) + '</b>' : ''; an.hidden = !mv; } }
@@ -886,6 +1067,8 @@ function loop() {
   }
   if (E.camGoal) { E.camGoal.k += dtv * 2.2; const kk = ease(Math.min(1, E.camGoal.k)); E.controls.target.lerp(E.camGoal.t, Math.min(1, kk * 0.2 * Math.max(1, dtv * 60))); E.camera.position.lerp(E.camGoal.p, Math.min(1, kk * 0.2 * Math.max(1, dtv * 60))); if (E.camGoal.k >= 1.4) E.camGoal = null; }
   E.controls.update();
+  if (E.panHome) { const off = E.controls.target.clone().sub(E.panHome), d = off.length();
+    if (d > E.panMax) { E.controls.target.copy(E.panHome).add(off.multiplyScalar(E.panMax / d)); } }
   updateLabels(E);
   E.composer.render();
 }
@@ -1134,6 +1317,7 @@ function openViewer(id) {
   root.classList.add('viewer');
   const v = $('amViewer');
   if (!v.firstChild) v.innerHTML = viewerHtml();
+  wireSheet();
   S.sel = id; S.tab = 'learn';
   const f = FM[id]; S.move = f ? movesFor(f)[0] || null : null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move;
   renderPanel();
@@ -1212,6 +1396,7 @@ function onClick(e) {
     case 'list': openSheet(true); break;
     case 'sheetclose': openSheet(false); break;
     case 'reset': if (eng) fitView(eng, false); break;
+    case 'bg': S.bg = S.bg === 'white' ? 'dark' : 'white'; try { G.localStorage.setItem('smd_am_bg', S.bg); } catch (e) {} if (eng) applyBg(eng); else if (root) root.querySelectorAll('[data-am="bg"]').forEach(x => x.setAttribute('aria-pressed', String(S.bg === 'white'))); break;
     case 'play': S.playing = !S.playing; renderPanel(); break;
     case 'move': S.move = id; S.t = 0; S.k = 0; S.playing = true; renderPanel(); if (eng) fitView(eng, false); break;
     case 'tog': S[id] = !S[id]; if (eng && eng.built) applyLook(eng); b.setAttribute('aria-pressed', String(S[id])); if (id === 'nerve') renderPanel(); break;
@@ -1249,7 +1434,7 @@ function open(opts) {
     .catch(() => { const l = $('amList'); if (l) l.innerHTML = '<div class="am-empty">Could not load the muscles. Check your connection and try again.</div>'; });
   // start the 3D download early (the limb last used): the module home is usually a short stop
   loadFacts().then(() => loadGeometry(null, limbOf(opts.muscle && FM[opts.muscle] ? opts.muscle : lastMuscle('upper_limb')))).catch(() => {});
-  setTimeout(() => { const b = root.querySelector('.am-back'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  setTimeout(() => { const b = root.querySelector('.am-top .am-close-btn'); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }, 60);
   return true;
 }
 function openMuscle(id, opts) { return open(Object.assign({}, opts || {}, { muscle: id })); }
@@ -1274,7 +1459,7 @@ function close() {
 
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
-  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves,
+  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg, DETENTS, sheetSnap, sheetRubber,
     attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),

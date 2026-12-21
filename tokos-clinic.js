@@ -267,6 +267,7 @@
     clinicLine: T("Bedside: emergencies, doses, calculators", "बेडसाइड: आपात स्थिति, खुराक, कैलकुलेटर"),
     sub: T("Bedside reference", "बेडसाइड संदर्भ"),
     search: T("Search emergencies, references, calculators", "आपात स्थिति, संदर्भ, कैलकुलेटर खोजें"),
+    searchPh: T("Search clinic", "क्लिनिक खोजें"),
     noHits: T("Nothing matches. Try another word.", "कुछ नहीं मिला। कोई दूसरा शब्द आज़माएँ।"),
     emerg: T("Emergencies", "आपात स्थिति"),
     dating: T("Dates", "तिथियाँ"),
@@ -602,7 +603,7 @@
     frame(s("sub"),
       (X.sos || "") +
       '<div class="tcl-search"><span aria-hidden="true">' + ico("search") + '</span><input type="search" id="tclQ" autocomplete="off" aria-label="' + s("search") +
-        '" placeholder="' + s("search") + '" value="' + esc(C.q) + '"></div>' +
+        '" placeholder="' + s("searchPh") + '" value="' + esc(C.q) + '"></div>' +
       '<p class="tcl-none sp-mut" id="tclNone" role="status" hidden>' + s("noHits") + "</p>" + (X.drugQ || "") +
       (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") + (X.favs || "") +
       '<section data-sec="1" aria-labelledby="tclEmH"><h2 class="sp-h2" id="tclEmH">' + s("emerg") + '</h2><ul class="tcl-grid">' + grid + "</ul></section>" +

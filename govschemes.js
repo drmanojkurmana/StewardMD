@@ -69,7 +69,9 @@
   function g(o, k) { return (o && o[k] != null) ? o[k] : ""; }
 
   function api(path) {
-    return fetch(path).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var headers = {};
+    var hp = (async function(){ try{ var u=window.firebase&&window.firebase.auth&&window.firebase.auth().currentUser; if(u) headers.Authorization='Bearer '+await u.getIdToken(); }catch(e){} try{ if(window.firebase&&window.firebase.appCheck){ var r=await window.firebase.appCheck().getToken(false); if(r&&r.token) headers['X-Firebase-AppCheck']=r.token; } }catch(e){} })();
+    return hp.then(function(){ return fetch(path,{headers:headers}); }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   var GSAPI = {
     jurisdictions: function () { return api("/api/schemes/jurisdictions"); },

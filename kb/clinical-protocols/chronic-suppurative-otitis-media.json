@@ -1,0 +1,110 @@
+{
+ "id": "chronic-suppurative-otitis-media",
+ "title": "Chronic suppurative otitis media",
+ "subject": "ophthalmology-ent",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Chronic suppurative otitis media",
+  "CSOM",
+  "Chronic otitis media",
+  "Atticoantral CSOM",
+  "Cholesteatoma",
+  "Chronic ear discharge"
+ ],
+ "summary": "Clean the ear canal thoroughly (dry mopping/aural toilet) and treat active discharge with topical ciprofloxacin 0.3% ear drops (never aminoglycosides), while checking carefully for cholesteatoma or intracranial red flags that require urgent ENT surgery.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Persistent or recurrent painless purulent ear discharge (otorrhoea) through a perforated tympanic membrane lasting >=2 weeks (WHO) to >=3 months, with conductive hearing loss.",
+    "Mucosal ('safe'/tubotympanic) CSOM: central perforation, mucopurulent non-foul discharge, lower complication risk.",
+    "Squamous ('unsafe'/atticoantral) CSOM / cholesteatoma: attic or marginal perforation, white keratin debris/retraction pocket, foul-smelling scant discharge, erodes bone and causes intracranial complications.",
+    "Emergency red flags: deep ear pain/headache, fever, vertigo/nystagmus, facial palsy, mastoid swelling, or meningism."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Screen immediately for intracranial/intratemporal red flags (mastoiditis, labyrinthitis, facial weakness, severe headache, fever, altered sensorium).",
+    "Perform meticulous dry aural toilet (cotton-wool wick mopping or microsuction) so topical drops actually reach the middle ear.",
+    "Inspect perforation site (central vs attic/marginal) and look for foul odour or white cholesteatoma scales.",
+    "Counsel strict dry-ear precautions (keep water out during bathing; no swimming or cotton buds)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Otoscopy / oto-microscopy to classify central perforation vs attic/marginal cholesteatoma.",
+    "Pure-tone audiometry (quantify conductive or mixed hearing loss).",
+    "Ear swab for culture/sensitivity if failing 2 weeks of topical fluoroquinolone drops.",
+    "HRCT temporal bone (for suspected cholesteatoma, bony erosion, or pre-operative planning) and contrast CT/MRI brain if any intracranial red flag."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line active mucosal CSOM: Daily dry aural toilet + topical non-ototoxic fluoroquinolone ear drops (ciprofloxacin 0.3% or ofloxacin 0.3%) for 10 to 14 days (superior to oral antibiotics).",
+    "Avoid routine oral antibiotics unless systemic illness, cellulitis, or refractory culture-guided infection.",
+    "Once dry for >=3 months: ENT referral for elective tympanoplasty/myringoplasty to close perforation and restore hearing.",
+    "Cholesteatoma (atticoantral CSOM): Definitive ENT surgical eradication (mastoidectomy + tympanoplasty), medical drops alone never cure cholesteatoma.",
+    "Avoid aminoglycoside ear drops (gentamicin, neomycin, tobramycin) whenever TM is perforated."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate emergency ENT admission for mastoiditis, facial nerve palsy, vertigo/labyrinthitis, meningitis, lateral sinus thrombosis, or brain abscess.",
+    "Prompt ENT referral for attic/marginal perforation, foul discharge/cholesteatoma, persistent discharge >2 weeks despite ciprofloxacin drops, or bilateral hearing loss in children (speech delay)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing aminoglycoside (gentamicin/neomycin) ear drops through a perforated eardrum (ototoxic).",
+    "Putting drops into an ear full of pus without performing dry aural toilet first.",
+    "Treating foul-smelling attic discharge (cholesteatoma) repeatedly with drops instead of referring for surgery."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Topical 1st-line (non-ototoxic, safe in perforation)",
+   "dose": "Ciprofloxacin 0.3% ear drops 5 drops in affected ear BID x 10 to 14 days (tragus pumping after instillation) OR Ofloxacin 0.3% 5 to 10 drops BID x 14 days."
+  },
+  {
+   "name": "Complicated/intracranial CSOM (urgent hospital IV)",
+   "dose": "Ceftriaxone 2 g IV q12h (or Cefepime/Piperacillin-tazobactam for Pseudomonas) + Metronidazole 500 mg IV q8h."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Ciprofloxacin 0.3% ear drops (>=1 mo) 5 drops BID x 10 to 14 days; Ofloxacin 0.3% 5 drops BID (<12 yr)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Topical ear drops need no renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Topical ciprofloxacin drops have negligible systemic absorption; use with dry aural toilet when clinically needed; avoid systemic fluoroquinolones."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Cochrane",
+   "title": "Topical antibiotics for chronic suppurative otitis media",
+   "year": 2020,
+   "url": "https://doi.org/10.1002/14651858.cd013051.pub2"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}
