@@ -583,10 +583,7 @@ async function handleDrug(id, env) {
 }
 
 async function handleHealth(env) {
-  let dbReady = false, rows = null;
-  try { const r = await env.DB.prepare(`SELECT count(*) AS n FROM drugs`).first(); dbReady = true; rows = r ? r.n : null; }
-  catch (_) { dbReady = false; }
-  return json({ ok: true, service: "stewardmd-api", dbReady }, { ttl: 0 }); /* pentest M-1: no db name/row count unauthenticated */
+  return json({ ok: true }, { ttl: 0 }); /* zero-leak: unauthenticated health reveals nothing beyond ok */
 }
 
 // ---- Paid-only offline database download (served from R2). Gate: Firebase token + pro claim (src/auth.js). ----

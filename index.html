@@ -438,26 +438,27 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
   #smdBootSplash.sbs-dark .sbs-maik-dark{display:inline-block}
   @keyframes sbsBar{0%{transform:translateX(-130%)}100%{transform:translateX(340%)}}
   @keyframes sbsLogoTrace{to{stroke-dashoffset:0}}
-  /* Signature Trace: the existing solid 107px mark is present from the first frame. The
-     pearl highlight traces over a lighter base that settles into the original colour. */
+  /* Live logo formation (owner 2026-12-21, slowed 35%): the three exact strokes trace
+     first and the solid mark fills in as they complete, inside the existing classic intro.
+     Wordmark, tagline, bar and foot stay fully present; held/fast/reduced-motion unchanged. */
   #smdBootSplash .sbs-logo,#smdBootSplash .sbs-mark{animation:none;opacity:1}
   /* Selected variant 5 for light mode: focus settles, then a soft reflection crosses. */
-  #smdBootSplash:not(.sbs-dark) .sbs-logo{animation:sbsQuietFocus 2.4s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+  #smdBootSplash:not(.sbs-dark) .sbs-logo{animation:sbsQuietFocus 3.24s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
   #smdBootSplash .sbs-reflection{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.65;-webkit-mask:url(/logo.png) center/contain no-repeat;mask:url(/logo.png) center/contain no-repeat}
-  #smdBootSplash .sbs-reflection::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 30%,#dbeaff88 42%,#fff 49%,#fff 51%,#dbeaff88 58%,transparent 70%);animation:sbsQuietReflection 2.4s ease-in-out both;animation-play-state:paused}
+  #smdBootSplash .sbs-reflection::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 30%,#dbeaff88 42%,#fff 49%,#fff 51%,#dbeaff88 58%,transparent 70%);animation:sbsQuietReflection 3.24s ease-in-out both;animation-play-state:paused}
   #smdBootSplash.sbs-dark .sbs-reflection{display:none}
-  #smdBootSplash:not(.sbs-dark) .sbs-logo-trace{display:none}
-  #smdBootSplash .sbs-logo-trace{--sbs-halo:rgba(188,215,255,.95);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo));animation:sbsSignatureGlow 2.4s cubic-bezier(.4,0,.2,1) both;animation-play-state:paused;shape-rendering:geometricPrecision;pointer-events:none}
+  #smdBootSplash:not(.sbs-dark) .sbs-logo-trace{display:block;color:#0e6e63;--sbs-halo:rgba(14,110,99,.35)}
+  #smdBootSplash .sbs-logo-trace{--sbs-halo:rgba(188,215,255,.95);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo));animation:sbsSignatureGlow 3.24s cubic-bezier(.4,0,.2,1) both;animation-play-state:paused;shape-rendering:geometricPrecision;pointer-events:none}
   #smdBootSplash.sbs-dark .sbs-logo-trace{--sbs-halo:rgba(206,225,255,1);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo))}
-  #smdBootSplash.sbs-dark .sbs-mark{background:#9bb5ae;animation:sbsSignatureFillDark 1.35s ease-in-out both;animation-play-state:paused}
+  #smdBootSplash.sbs-dark .sbs-mark{background:#9bb5ae;animation:sbsSignatureFillDark 1.82s ease-in-out both;animation-play-state:paused}
   #smdBootSplash.sbs-visible:not(.sbs-dark) .sbs-logo,#smdBootSplash.sbs-visible .sbs-mark,#smdBootSplash.sbs-visible .sbs-reflection::after{animation-play-state:running}
   #smdBootSplash.sbs-visible .sbs-logo-trace{animation-play-state:running}
-  #smdBootSplash .sbs-logo-trace path{stroke-width:6;animation-duration:calc(var(--sbs-trace-duration) * .72);animation-delay:calc(var(--sbs-trace-delay) * .72)}
+  #smdBootSplash .sbs-logo-trace path{stroke-width:6;animation-duration:calc(var(--sbs-trace-duration) * .97);animation-delay:calc(var(--sbs-trace-delay) * .97)}
   /* Variant 1 for dark mode keeps the pearl light on the contour, without a background aura. */
   @keyframes sbsSignatureGlow{0%,35%{opacity:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo))}48%,58%{opacity:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px var(--sbs-halo)) drop-shadow(0 0 14px var(--sbs-halo))}100%{opacity:0;filter:drop-shadow(0 0 0 transparent)}}
-  @keyframes sbsQuietFocus{0%{filter:blur(1.6px);transform:scale(.96);opacity:.45}30%,100%{filter:blur(0);transform:scale(1);opacity:1}}
+  @keyframes sbsQuietFocus{0%{filter:blur(1.6px);transform:scale(.96);opacity:0}38%{filter:blur(.6px);transform:scale(.985);opacity:.55}62%,100%{filter:blur(0);transform:scale(1);opacity:1}}
   @keyframes sbsQuietReflection{0%,22%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
-  @keyframes sbsSignatureFillDark{0%,12%{background:#9bb5ae}100%{background:#4b9e8d}}
+  @keyframes sbsSignatureFillDark{0%,12%{background:#9bb5ae;opacity:0}60%{opacity:1}100%{background:#4b9e8d;opacity:1}}
   @media (prefers-reduced-motion:reduce){
     #smdBootSplash .sbs-bar>span{animation-duration:2.2s}
     #smdBootSplash:not(.sbs-dark) .sbs-logo,#smdBootSplash .sbs-mark{animation:none;opacity:1}
@@ -642,7 +643,7 @@ try{requestAnimationFrame(function(){requestAnimationFrame(function(){window.__s
     /* the native launch logo view over the web view goes now: this splash shows the same mark at the same spot */
     try{if(P.SmdDevice&&P.SmdDevice.launchLogo){var rl=P.SmdDevice.launchLogo({up:false});if(rl&&rl.catch)rl.catch(function(){});}}catch(e){}
     /* the stroke ticks belong to the stroke draw: none when the splash starts from the finished mark */
-    if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[468,"light"],[936,"medium"],[1190,"heavy"],[1260,"heavy"],[1560,"success"]].forEach(function(b){
+    if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[632,"light"],[1264,"medium"],[1607,"heavy"],[1701,"heavy"],[2106,"success"]].forEach(function(b){
       setTimeout(function(){try{if(document.hidden)return;var H=window.SMD_HAPTICS;if(H&&H[b[1]])return H[b[1]]();var Hp=(C.Plugins||{}).Haptics;if(!Hp)return;
         if(b[1]==="success")Hp.notification({type:"SUCCESS"});else Hp.impact({style:b[1].toUpperCase()});}catch(e){}},b[0]);});
   }catch(e){}}
