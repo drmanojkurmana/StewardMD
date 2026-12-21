@@ -99,6 +99,7 @@
         <div class="grp">Content</div>
         <a data-p="notif">🔔 Publish &amp; notify</a>
         <a data-p="sources">📚 Medical sources</a>
+        <a data-p="valrev">🔬 Validation reviewers</a>
         <a data-p="logs">🛰️ Crawl logs</a>
         <div class="grp">Users</div>
         <a data-p="verif">🩺 Verifications <span class="b" id="navVerif">0</span></a>
@@ -382,6 +383,21 @@
           <div class="msg" id="aiMsg"></div><div id="aiBox" style="margin-top:12px"></div>
         </div>
       </div>
+            <!-- VALIDATION REVIEWERS -->
+      <div class="pane" id="pane-valrev" data-need-auth>
+        <div class="card">
+          <b>RadioAnatome validation reviewers</b>
+          <div class="hint" style="margin:4px 0 8px">Emails allowed to open <code>stewardmd.in/validation</code> and sign off atlas modules. They sign in there with Google using exactly this email — no token to share. Removing an email revokes access immediately.</div>
+          <div class="row"><div><label>Reviewer email</label><input id="vrEmail" type="email" placeholder="reviewer@gmail.com" autocapitalize="none" spellcheck="false"></div></div>
+          <div style="margin-top:12px"><button class="primary" id="vrAddBtn">Add reviewer</button></div>
+          <div class="msg" id="vrMsg"></div>
+        </div>
+        <div class="card">
+          <b>Current reviewers</b>
+          <div id="vrList" class="hint" style="margin-top:8px">Loading…</div>
+        </div>
+      </div>
+
       <!-- EXPERIMENTAL FEATURES -->
       <div class="pane" id="pane-tenants" data-need-auth>
         <div class="card">
@@ -685,8 +701,8 @@
   var FB={apiKey:"AIzaSyCaqxRQfMtq95j0J_vLj7EF4sxrN0FhO0I",authDomain:"stewardmd-498ec.firebaseapp.com",projectId:"stewardmd-498ec",storageBucket:"stewardmd-498ec.firebasestorage.app",messagingSenderId:"911280405587",appId:"1:911280405587:web:d09038e15e98d69dc79aa6"};
   var auth=null; try{ firebase.initializeApp(FB); auth=firebase.auth(); }catch(e){}
   var vFilter="pending", activePane="overview", _aiStructured=null;
-  var PANES=["audit","overview","bugs","support","userctl","aictl","config","crashes","analytics","feedback","colreports","notif","sources","logs","verif","pro","ota","push","watch","ai","kardiox","xa","tenants"];
-  var TITLES={audit:"Admin activity",overview:"Overview",bugs:"Help & Support",support:"Support tickets",userctl:"User control",aictl:"AI control",config:"Remote config",crashes:"Crashes",analytics:"Usage analytics",feedback:"MaiK feedback",colreports:"Colleague reports",notif:"Publish & notify",sources:"Medical sources",logs:"Crawl logs",verif:"Doctor verifications",pro:"Payments & Billing",ota:"App updates (OTA)",push:"Push blast",watch:"Lab-watch",ai:"AI usage",kardiox:"KardiQ X training",xa:"Experimental Features",tenants:"Medical colleges"};
+  var PANES=["audit","overview","bugs","support","userctl","aictl","config","crashes","analytics","feedback","colreports","notif","sources","logs","verif","pro","ota","push","watch","ai","kardiox","xa","tenants","valrev"];
+  var TITLES={audit:"Admin activity",overview:"Overview",bugs:"Help & Support",support:"Support tickets",userctl:"User control",aictl:"AI control",config:"Remote config",crashes:"Crashes",analytics:"Usage analytics",feedback:"MaiK feedback",colreports:"Colleague reports",notif:"Publish & notify",sources:"Medical sources",logs:"Crawl logs",verif:"Doctor verifications",pro:"Payments & Billing",ota:"App updates (OTA)",push:"Push blast",watch:"Lab-watch",ai:"AI usage",kardiox:"KardiQ X training",xa:"Experimental Features",tenants:"Medical colleges",valrev:"Validation reviewers"};
   var TYPE2CAT={guideline:"guideline",drug_approval:"approval",safety_alert:"safety",trial:"study",general:"general"};
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   function when(ts){ if(!ts)return""; if(typeof ts==="number"){var s=Math.floor((Date.now()-ts)/1000); if(s<3600)return Math.floor(s/60)+"m ago"; if(s<86400)return Math.floor(s/3600)+"h ago"; return new Date(ts).toLocaleDateString();} return String(ts).slice(0,16).replace("T"," "); }
@@ -1691,7 +1707,41 @@
   $("fbReload").onclick=fbLoad;
   $("fbClear").onclick=function(){ if(!confirm("Clear all MaiK feedback?"))return; api(AI+"/maik-feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"}).then(function(){ fbLoad(); }); };
 
-  function refresh(pane){ if(!(auth&&auth.currentUser))return; if(pane==="audit")auditLoad(); else if(pane==="overview")ovLoad(); else if(pane==="support")supLoad(); else if(pane==="bugs")bugLoad(); else if(pane==="userctl")ucLoad(); else if(pane==="aictl")aicLoad(); else if(pane==="config")cfgLoad(); else if(pane==="crashes")crLoad(); else if(pane==="analytics")anLoad(); else if(pane==="feedback")fbLoad(); else if(pane==="colreports")colReportsLoad(); else if(pane==="notif")nLoad(); else if(pane==="sources")sLoad(); else if(pane==="logs")lLoad(); else if(pane==="verif")vLoad(); else if(pane==="ota")otaLoad(); else if(pane==="watch"){} else if(pane==="push")pStatus(); else if(pane==="ai")aiLoad(); else if(pane==="kardiox")kxLoad(); else if(pane==="xa")xaLoad(); else if(pane==="tenants")tnLoad(); else if(pane==="pro"){ try{ if(!$("etEmail").value) $("etEmail").value=(auth.currentUser.email||""); }catch(e){} try{ pbLoad(); }catch(e){} try{ bcLoad(); }catch(e){} try{ cpnLoad(); }catch(e){} } }
+  function refresh(pane){ if(!(auth&&auth.currentUser))return; if(pane==="audit")auditLoad(); else if(pane==="overview")ovLoad(); else if(pane==="support")supLoad(); else if(pane==="bugs")bugLoad(); else if(pane==="userctl")ucLoad(); else if(pane==="aictl")aicLoad(); else if(pane==="config")cfgLoad(); else if(pane==="crashes")crLoad(); else if(pane==="analytics")anLoad(); else if(pane==="feedback")fbLoad(); else if(pane==="colreports")colReportsLoad(); else if(pane==="notif")nLoad(); else if(pane==="sources")sLoad(); else if(pane==="logs")lLoad(); else if(pane==="verif")vLoad(); else if(pane==="ota")otaLoad(); else if(pane==="watch"){} else if(pane==="push")pStatus(); else if(pane==="ai")aiLoad(); else if(pane==="kardiox")kxLoad(); else if(pane==="xa")xaLoad(); else if(pane==="tenants")tnLoad(); else if(pane==="valrev")vrLoad(); else if(pane==="pro"){ try{ if(!$("etEmail").value) $("etEmail").value=(auth.currentUser.email||""); }catch(e){} try{ pbLoad(); }catch(e){} try{ bcLoad(); }catch(e){} try{ cpnLoad(); }catch(e){} } }
+
+
+  // ---- Validation reviewers (owner-managed email allowlist for /validation) ----
+  function vrRender(list){
+    $("vrList").innerHTML=(list&&list.length)?list.map(function(e){
+      return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-weight:600">'+esc(e)+'</span><button class="ghost vrRemove" data-email="'+esc(e)+'" style="padding:5px 11px">Remove</button></div>';
+    }).join(""):'<span class="hint">No reviewers yet. Add an email above.</span>';
+    Array.prototype.forEach.call(document.querySelectorAll(".vrRemove"),function(b){
+      b.onclick=function(){ vrEdit("remove",b.getAttribute("data-email")); };
+    });
+  }
+  function vrLoad(){
+    say("vrMsg","",""); $("vrList").textContent="Loading…";
+    api("/api/validation-reviewers").then(function(r){
+      if(r.s!==200||!r.d||!r.d.ok){ $("vrList").innerHTML='<span class="hint">Unavailable (need owner login).</span>'; return; }
+      vrRender(r.d.reviewers||[]);
+    }).catch(function(){ $("vrList").innerHTML='<span class="hint">Could not load. Check your connection and reload.</span>'; });
+  }
+  function vrEdit(action,email){
+    say("vrMsg","",action==="add"?"Adding…":"Removing…");
+    api("/api/validation-reviewers",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:action,email:email})}).then(function(r){
+      if(r.s!==200||!r.d||!r.d.ok){ say("vrMsg","err",r.d&&r.d.error==="bad_email"?"Enter a valid email address.":"Could not save. Please try again."); return; }
+      say("vrMsg","ok",action==="add"?"Reviewer added. They can now sign in at stewardmd.in/validation with this Google account.":"Reviewer removed.");
+      if(action==="add")$("vrEmail").value="";
+      vrRender(r.d.reviewers||[]);
+    }).catch(function(){ say("vrMsg","err","Check your connection and try again."); });
+  }
+  $("vrAddBtn").onclick=function(){
+    var email=($("vrEmail").value||"").trim().toLowerCase();
+    if(!email){ say("vrMsg","err","Enter the reviewer email."); return; }
+    vrEdit("add",email);
+  };
+  $("vrEmail").addEventListener("keydown",function(e){ if(e.key==="Enter")$("vrAddBtn").click(); });
 
   // ---- Medical colleges (tenant provisioning; owner-gated /api/tenants) ----
   function tnRow(t){

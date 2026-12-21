@@ -1,4 +1,5 @@
-import { ownerOK, tokenMatch } from "../_adminauth.js";
+import { ownerOK } from "../_adminauth.js";
+import { getReviewers, validationKv } from "../_validation_reviewers.js";
 import { verifiedClaimsFor, verifiedEmailOf } from "../_fbauth.js";
 /* StewardMD — RadioAnatome clinical sign-off record (Cloudflare Pages Function).
  *
@@ -12,13 +13,10 @@ import { verifiedClaimsFor, verifiedEmailOf } from "../_fbauth.js";
  * destroy the real review. GET returns both the resolved current state and the full
  * history so the record can always be audited.
  *
- * AUTH (secfix 2026-12-21): GET+POST require ownerOK (owner Firebase/admin token),
- * a verified Firebase reviewer in env.VALIDATION_REVIEWERS (comma emails), or the
- * server secret env.VALIDATION_TOKEN sent as X-Validation-Token header (reviewer
- * enters it on the page; never embedded in source). No default: fail closed.
- *
- * PRIVACY: no patient data of any kind. Only module ids, a verdict, a reviewer-supplied
- * name, free-text notes about the LABELS, a server timestamp and request country.
+ * AUTH (2026-12-21): GET+POST require ownerOK (owner Firebase/admin token) or a
+ * verified Firebase sign-in whose email is on the owner-managed reviewer list
+ * (Admin Console -> Validation reviewers; see _validation_reviewers.js). No shared
+ * token/passphrase. Fail closed.
  * Storage: env.VALID_KV if bound, else legacy shared KV (keys namespaced).
  */
 const CUR_KEY = "radioanatome:signoff:current";
@@ -29,9 +27,7 @@ const WHO_MAX = 120;
 const IP_HOURLY_CAP = 240;
 const VERDICTS = ["pending", "ok", "fix", "no"];
 
-function kv(env) {
-  return env.VALID_KV || env.CASES_KV || env.GHIS_KV || env.MAIK_KV || env.UPDATES_KV || null;
-}
+const kv = validationKv;
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }
 });
@@ -45,12 +41,11 @@ async function sha256hex(str) {
 
 async function authorised(request, env) {
   if (await ownerOK(request, env).catch(() => false)) return true;
-  const tok = request.headers.get("X-Validation-Token") || "";
-  if (env.VALIDATION_TOKEN && tokenMatch(tok, String(env.VALIDATION_TOKEN))) return true;
   const claims = await verifiedClaimsFor(request, env).catch(() => null);
   const email = claims ? verifiedEmailOf(claims) : null;
-  const reviewers = String(env.VALIDATION_REVIEWERS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-  return !!(email && reviewers.indexOf(email) > -1);
+  if (!email) return false;
+  const reviewers = await getReviewers(env).catch(() => []);
+  return reviewers.indexOf(email) > -1;
 }
 
 export async function onRequestGet({ request, env }) {
