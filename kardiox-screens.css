@@ -1758,3 +1758,111 @@
 #kardioxRoot .kx-land-head .kx-land-close[data-act="kardiox-close"] { order: 3; }
 #kardioxRoot .kx-land-head .kx-land-gear { order: 2; }
 #kardioxRoot .kx-land-head .kx-land-titles { order: 1; }
+
+/* ===== unslop KardiaX home (kxliv2) =====
+   Direction: exact, calm, clinical. World: ECG paper and monitor trace.
+   One rich moment (paper strip in Analyze), quiet neutral chrome elsewhere.
+   No hue gradient, glow, italic, uppercase labels, icon tiles or discs. */
+#kardioxRoot .kx-u2-head { gap: 4px; padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  border-bottom: 0; background: var(--kx-bg); }
+#kardioxRoot .kx-u2-head .kx-land-close,
+#kardioxRoot .kx-u2-head .kx-land-gear { width: 44px; height: 44px; border-radius: 12px;
+  background: transparent; color: var(--kx-text-2); }
+#kardioxRoot .kx-u2-head .kx-land-close .material-symbols-rounded,
+#kardioxRoot .kx-u2-head .kx-land-gear .material-symbols-rounded { font-size: 20px;
+  font-variation-settings: "FILL" 0, "wght" 400; }
+#kardioxRoot .kx-u2-head .kx-land-titles { padding-left: 4px; }
+#kardioxRoot .kx-u2-head .kx-land-title { font-size: 28px; line-height: 32px; font-weight: 600;
+  letter-spacing: -.02em; color: var(--kx-text); }
+#kardioxRoot .kx-u2-head .kx-land-sub { margin-top: 0; font-size: 13px; line-height: 16px;
+  font-weight: 400; color: var(--kx-text-2); }
+#kardioxRoot .kx-landing.kx-u2 { padding: 8px 16px 24px; animation: kxU2In .24s ease-out both; }
+@keyframes kxU2In { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Analyze: ECG paper strip, the one moment that carries color */
+#kardioxRoot .kx-u2 .kx-u2-cta { display: block; width: 100%; text-align: left; cursor: pointer;
+  padding: 16px; border: 1px solid var(--kx-hairline); border-radius: 16px;
+  background: #fff8f6; color: var(--kx-text); box-shadow: none;
+  transition: transform .12s ease-out, background-color .12s ease-out; }
+body.dark #kardioxRoot .kx-u2 .kx-u2-cta,
+body.v3-dark #kardioxRoot .kx-u2 .kx-u2-cta { background: #20191a; }
+#kardioxRoot .kx-u2 .kx-u2-cta:active { transform: scale(.99); }
+#kardioxRoot .kx-u2-cta-top { display: flex; align-items: center; gap: 12px; }
+#kardioxRoot .kx-u2 .kx-cta-title { font-size: 17px; line-height: 20px; font-weight: 600; }
+#kardioxRoot .kx-u2 .kx-cta-sub { margin-top: 0; font-size: 13px; line-height: 16px;
+  font-weight: 400; color: var(--kx-text-2); opacity: 1; }
+#kardioxRoot .kx-u2 .kx-cta-go { color: var(--kx-text-2); opacity: 1; }
+#kardioxRoot .kx-u2 .kx-cta-go .material-symbols-rounded { font-size: 20px;
+  font-variation-settings: "FILL" 0, "wght" 400; }
+#kardioxRoot .kx-u2-paper { display: block; margin-top: 12px; border-radius: 8px; overflow: hidden; }
+#kardioxRoot .kx-u2-paper svg { display: block; width: 100%; height: 48px; }
+#kardioxRoot .kx-u2-grid-s { stroke: rgba(201, 58, 63, .16); stroke-width: 1; }
+#kardioxRoot .kx-u2-grid-l { stroke: rgba(201, 58, 63, .30); stroke-width: 1; }
+#kardioxRoot .kx-u2-trace { fill: none; stroke: #c93a3f; stroke-width: 2;
+  stroke-linejoin: round; stroke-linecap: round; }
+#kardioxRoot .kx-u2-meta { display: flex; justify-content: space-between; margin-top: 8px;
+  font-family: var(--kx-mono); font-size: 11px; line-height: 16px; font-weight: 400;
+  color: var(--kx-muted); font-variant-numeric: tabular-nums; }
+
+/* Quiet counts, exact and static */
+#kardioxRoot .kx-u2-stats { margin: 12px 4px 0; font-size: 12px; line-height: 16px;
+  font-weight: 400; color: var(--kx-muted); font-variant-numeric: tabular-nums; }
+
+/* Grouped tool rows: one icon column, one label line, plain chevron */
+#kardioxRoot .kx-u2-group { margin: 24px 4px 8px; font-size: 13px; line-height: 16px;
+  font-weight: 500; color: var(--kx-text-2); }
+#kardioxRoot .kx-u2-rows { background: var(--kx-card); border: 1px solid var(--kx-hairline);
+  border-radius: 16px; overflow: hidden; }
+#kardioxRoot .kx-u2-row { display: flex; align-items: center; gap: 12px; width: 100%;
+  min-height: 56px; padding: 8px 16px; border: 0; background: transparent;
+  text-align: left; cursor: pointer; font-family: inherit;
+  transition: background-color .12s ease-out; }
+#kardioxRoot .kx-u2-row + .kx-u2-row { border-top: 1px solid var(--kx-hairline); }
+#kardioxRoot .kx-u2-row:active { background: var(--kx-surf-2); }
+#kardioxRoot .kx-u2-ic { flex: 0 0 24px; display: inline-flex; justify-content: center;
+  color: var(--kx-text-2); }
+#kardioxRoot .kx-u2-ic .material-symbols-rounded { font-size: 20px;
+  font-variation-settings: "FILL" 0, "wght" 400; }
+#kardioxRoot .kx-u2-body { flex: 1; min-width: 0; }
+#kardioxRoot .kx-u2-t { display: block; font-size: 15px; line-height: 20px; font-weight: 500;
+  color: var(--kx-text); }
+#kardioxRoot .kx-u2-s { display: block; font-size: 12px; line-height: 16px; font-weight: 400;
+  color: var(--kx-text-2); font-variant-numeric: tabular-nums; }
+#kardioxRoot .kx-u2-go { flex: 0 0 auto; display: inline-flex; color: var(--kx-muted); }
+#kardioxRoot .kx-u2-go .material-symbols-rounded { font-size: 20px;
+  font-variation-settings: "FILL" 0, "wght" 400; }
+
+/* Recent: same grouped rhythm, severity as quiet text with icon, never color alone */
+#kardioxRoot .kx-u2 .kx-sec-head { margin: 24px 4px 8px; }
+#kardioxRoot .kx-u2 .kx-sec-title { font-size: 13px; line-height: 16px; font-weight: 500;
+  letter-spacing: 0; text-transform: none; color: var(--kx-text-2); }
+#kardioxRoot .kx-u2 .kx-seeall { min-height: 44px; padding: 8px 4px; font-size: 13px;
+  font-weight: 500; color: var(--kx-text-2); }
+#kardioxRoot .kx-u2 .kx-recent { gap: 0; background: var(--kx-card);
+  border: 1px solid var(--kx-hairline); border-radius: 16px; overflow: hidden; }
+#kardioxRoot .kx-u2 .kx-rec { gap: 12px; padding: 8px 16px; border: 0; border-radius: 0;
+  background: transparent; min-height: 60px; }
+#kardioxRoot .kx-u2 .kx-rec + .kx-rec { border-top: 1px solid var(--kx-hairline); }
+#kardioxRoot .kx-u2 .kx-rec-thumb { width: 44px; height: 44px; border-radius: 8px; background: #fff8f6; }
+body.dark #kardioxRoot .kx-u2 .kx-rec-thumb,
+body.v3-dark #kardioxRoot .kx-u2 .kx-rec-thumb { background: #20191a; }
+#kardioxRoot .kx-u2 .kx-rec-title { font-size: 15px; line-height: 20px; font-weight: 500; }
+#kardioxRoot .kx-u2 .kx-rec-meta { font-size: 12px; line-height: 16px; font-weight: 400; }
+#kardioxRoot .kx-u2 .kx-pill { gap: 4px; padding: 0; border-radius: 0; background: transparent;
+  font-size: 12px; font-weight: 500; }
+#kardioxRoot .kx-u2 .kx-pill .material-symbols-rounded { font-size: 16px;
+  font-variation-settings: "FILL" 0, "wght" 400; }
+#kardioxRoot .kx-u2 .kx-empty { border: 0; border-radius: 0; padding: 24px 16px; }
+#kardioxRoot .kx-u2 .kx-empty-title { font-size: 15px; font-weight: 500; }
+#kardioxRoot .kx-u2 .kx-empty-sub { font-size: 12px; font-weight: 400; }
+#kardioxRoot .kx-u2 .kx-foot { justify-content: flex-start; margin: 16px 4px 0;
+  font-size: 12px; line-height: 16px; font-weight: 400; color: var(--kx-muted); }
+#kardioxRoot .kx-u2 .kx-foot .material-symbols-rounded { font-size: 16px; color: var(--kx-muted);
+  font-variation-settings: "FILL" 0, "wght" 400; }
+#kardioxRoot .kx-u2-row:focus-visible,
+#kardioxRoot .kx-u2 .kx-u2-cta:focus-visible,
+#kardioxRoot .kx-u2 .kx-rec:focus-visible { outline: 2px solid #c93a3f; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  #kardioxRoot .kx-landing.kx-u2 { animation: none; }
+  #kardioxRoot .kx-u2 .kx-u2-cta, #kardioxRoot .kx-u2-row { transition: none; }
+}

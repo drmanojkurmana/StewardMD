@@ -113,6 +113,7 @@
       if (typeof m.onLoad === "function") {
         try { m.onLoad(); } catch (e2) {}
       }
+      runAfterLoad(name);
     }, function (e) {
       m.loading = null;
       throw e;
@@ -200,14 +201,18 @@
     };
     function forward(method, useLoader, targetGlobal) {
       var gname = targetGlobal || primary;
-      return function () {
+      var fn = function () {
         var args = arguments;
         var p = load(mod);
         if (useLoader) p = shown(p, mod);
         return p.then(function () {
           var real = G[gname];
-          if (real && !real.__lazyBoot && typeof real[method] === "function") {
-            return real[method].apply(real, args);
+          // lazyparity1: a module may fill in the stub object itself (atlas.js: G.ATLAS = G.ATLAS || {}), and an alias
+          // global the real code never defines (SMD_FUNDX, SMD_FOLLOWCARE) stays the stub; use the real method either way.
+          if (real === stub && G[primary] && G[primary] !== stub) real = G[primary];
+          var m = real && real[method];
+          if (typeof m === "function" && m !== fn && !(m.__lbForward)) {
+            return m.apply(real, args);
           }
           throw new Error(label + " did not start");
         }).then(null, function (err) {
@@ -215,6 +220,8 @@
           else throw err;
         });
       };
+      fn.__lbForward = true;
+      return fn;
     }
     stub.open = forward((extra && extra.primaryMethod) || "open", true);
     if (extra) {
@@ -552,6 +559,7 @@
         listPatients: function () { return []; }
       }
     });
+    asyncProxy("icu", "ICU", ["listCasesForMyCases"]);
     try {
       if (/[?&]icujoin=[^&]+/.test((G.location && G.location.search) || "")) {
         onReady(function () { load("icu"); });
@@ -585,16 +593,32 @@
   };
 
   STUBS.calculators = function () {
+    // Calculators other files add with MEDCALC.register (the neonatal scores) are kept here and handed to the real
+    // MEDCALC when it loads, so they stay in search and the calculator list (lazyparity1).
+    var pendingCalcs = [];
     installOpeners("calculators", ["MEDCALC"], "Calculators", {
       primaryMethod: "openList",
       asyncMethods: ["openList", "open"],
       syncProps: {
+        register: function (c) {
+          if (!c || !c.id) return false;
+          for (var i = 0; i < pendingCalcs.length; i++) if (pendingCalcs[i].id === c.id) return false;
+          pendingCalcs.push(c);
+          try { G.MEDCALC._calcs.push(c); } catch (e) {}
+          return true;
+        },
         _calcs: [],
         list: function () { return []; },
         get: function () { return null; },
         find: function () { return null; },
         run: function () { return null; }
       }
+    });
+    whenLoaded("calculators", function () {
+      var M = G.MEDCALC;
+      if (!M || M.__lazyBoot || typeof M.register !== "function") return;
+      pendingCalcs.forEach(function (c) { try { M.register(c); } catch (e) {} });
+      pendingCalcs = [];
     });
   };
 
@@ -803,8 +827,71 @@
     installOpeners("electrolytes", ["ELYTE"], "Electrolyte correction");
   };
 
+  /* Knowledge Library tabs owned by lazy modules (kbtabs1). ipathway.js and kb-protocols.js each add their own
+   * tab button to the Knowledge Library strip when they load. With lazy boot on, nothing loaded them until the
+   * tab was tapped, and the tab never appeared, so iPathway and Protocols vanished (2026-12-13 to 2026-12-20).
+   * This adds the same buttons, in the same places, while the module is still a stub; a tap loads the module
+   * and opens it. Once loaded, the module's own ensureTab finds the button and takes over its clicks. */
+  var kbTabDefs = [];
+  var kbTabWired = false;
+  var refTries = 0;
+  function kbTabsFill() {
+    var body = D && D.getElementById("sbrefBody"); if (!body) return false;
+    var tabs = body.querySelector(".sbref-tabs"); if (!tabs) return true;
+    kbTabDefs.forEach(function (t) {
+      if (!G[t.global] || !G[t.global].__lazyBoot) return;        // real module loaded: it owns its tab
+      if (t.on && !t.on()) return;
+      if (tabs.querySelector("[" + t.attr + "]")) return;
+      var b = D.createElement("button");
+      b.type = "button"; b.className = "sbref-tab"; b.setAttribute(t.attr, "");
+      b.innerHTML = t.html();
+      var first = tabs.firstElementChild;
+      if (t.afterFirst && first && first.nextSibling) tabs.insertBefore(b, first.nextSibling); else tabs.appendChild(b);
+      tabs.classList.add("kbp-5");
+    });
+    var sc = tabs.scrollWidth > tabs.clientWidth + 1;
+    tabs.classList.toggle("can-scroll", sc);
+    return true;
+  }
+  function kbTab(def) {
+    kbTabDefs.push(def);
+    if (kbTabWired || !D || typeof D.addEventListener !== "function" || typeof D.getElementById !== "function") return;
+    kbTabWired = true;
+    D.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      for (var i = 0; i < kbTabDefs.length; i++) {
+        var d = kbTabDefs[i], stub = G[d.global];
+        if (stub && stub.__lazyBoot && t.closest("[" + d.attr + "]")) { e.preventDefault(); stub.open(); return; }
+      }
+    });
+    // A deep link, search hit or tab button that calls SB.openRef("ipathway" | "protocols") before the module
+    // loaded would reach app.js, which has no such page. Route it to the stub, which loads and opens the module.
+    (function wrapRef() {
+      var SB = G.SB;
+      if (!SB || typeof SB.openRef !== "function") { if (refTries++ < 120) setTimeout(wrapRef, 250); return; }
+      if (SB.__smdLbKbWrapped) return;
+      var orig = SB.openRef;
+      SB.__smdLbKbWrapped = true;
+      SB.openRef = function (tab) {
+        for (var i = 0; i < kbTabDefs.length; i++) {
+          var d = kbTabDefs[i], stub = G[d.global];
+          if (d.ref === tab && stub && stub.__lazyBoot && (!d.on || d.on())) { stub.open(); return; }
+        }
+        return orig.apply(this, arguments);
+      };
+    })();
+    var tries = 0;
+    (function wire() {
+      var body = D.getElementById("sbrefBody");
+      if (!body || !G.MutationObserver) { if (tries++ < 120) setTimeout(wire, 250); return; }
+      new G.MutationObserver(function () { try { kbTabsFill(); } catch (e) {} }).observe(body, { childList: true });
+      try { kbTabsFill(); } catch (e2) {}
+    })();
+  }
+
   STUBS.ipathway = function () {
     installOpeners("ipathway", ["SMD_IPATHWAY"], "Interactive pathways");
+    try { kbTab({ global: "SMD_IPATHWAY", ref: "ipathway", attr: "data-ip-tab", afterFirst: true, html: function () { return "iPathway"; } }); } catch (e) {}
   };
 
   STUBS.kb_protocols = function () {
@@ -814,6 +901,13 @@
         index: function () { return null; }
       }
     });
+    try {
+      kbTab({
+        global: "SMD_KBPROTO", ref: "protocols", attr: "data-kbp-tab",
+        on: function () { try { return !G.SMD_KBPROTO_FLAGS || G.SMD_KBPROTO_FLAGS.on(); } catch (e) { return true; } },
+        html: function () { var i = ""; try { i = (G.ICONS && G.ICONS.get) ? G.ICONS.get("list") : ""; } catch (e) {} return i + " Protocols"; }
+      });
+    } catch (e) {}
   };
 
   STUBS.fig_viewer = function () {
@@ -834,6 +928,7 @@
         }
       }
     });
+    asyncProxy("fig_viewer", "SMD_IMGLIB", ["inline", "strip"]);
   };
 
   STUBS.icd = function () {
@@ -877,8 +972,12 @@
     } catch (e) { return false; }
   }
 
+  /* lazyparity1: modules whose functions other screens call synchronously while they render (the drug page's
+   * renal dose and dose calculator buttons, the Home dose tile check) load at boot, as before 2026-12-13. */
+  var EAGER = { dose_calc: true };
+
   function block(name, srcs, opts) {
-    if (!modOn(name) || !STUBS[name]) {
+    if (!modOn(name) || !STUBS[name] || EAGER[name]) {
       writeTags(srcs);
       return;
     }
@@ -903,6 +1002,68 @@
     try { STUBS[name](); } catch (e) {}
   }
 
+  /* lazyparity1: nothing is sacrificed for a faster start.
+   * - whenLoaded(name, fn): run fn once a lazy module's real code is in (at once if it already is, or was never lazy).
+   * - asyncProxy: a few promise-returning methods that other screens call (Knowledge Base pictures, My Cases' ICU
+   *   list) load their module and answer, instead of being missing on the stub.
+   * - Idle preload: once the first screen is up and the phone is idle, every lazy module loads in the background, one
+   *   at a time, so every function other screens look for (ICU in My Cases and Connect EMR, voice and WhatsApp rows in
+   *   Settings, digest counts, watch rounds) is there within seconds of launch, exactly as before lazy boot.
+   *   Kill switch: ?lazyidle=0 or localStorage smd_lazy_idle = "0" (modules then load only on first open). */
+  var afterLoad = {};
+  function whenLoaded(name, fn) {
+    var m = mods[name];
+    if (!m || m.loaded) { try { fn(); } catch (e) {} return; }
+    (afterLoad[name] = afterLoad[name] || []).push(fn);
+  }
+  function runAfterLoad(name) {
+    var l = afterLoad[name]; if (!l) return;
+    delete afterLoad[name];
+    l.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+  function asyncProxy(mod, globalName, methods) {
+    var stub = G[globalName];
+    if (!stub || !stub.__lazyBoot) return;
+    methods.forEach(function (meth) {
+      if (typeof stub[meth] === "function") return;
+      stub[meth] = function () {
+        var args = arguments;
+        return load(mod).then(function () {
+          var real = G[globalName];
+          if (real && !real.__lazyBoot && typeof real[meth] === "function") return real[meth].apply(real, args);
+          return undefined;
+        });
+      };
+    });
+  }
+  var IDLE_FIRST = ["dose_calc", "fig_viewer", "calculators", "drugs_ddi", "icu", "voice", "rx", "kits_share", "followcare", "queue", "clinic", "kb_protocols", "ipathway"];
+  var IDLE_SKIP = { onboard: true };
+  function idleOn() {
+    return ON && readFlag(["lazyidle", "smd_lazy_idle"], "smd_lazy_idle") !== "0";
+  }
+  function idlePreload() {
+    if (!idleOn()) return;
+    var order = IDLE_FIRST.filter(function (n) { return mods[n]; });
+    Object.keys(mods).forEach(function (n) { if (order.indexOf(n) < 0) order.push(n); });
+    order = order.filter(function (n) { return !IDLE_SKIP[n]; });
+    var i = 0;
+    function idle(fn) {
+      if (typeof G.requestIdleCallback === "function") G.requestIdleCallback(fn, { timeout: 2000 });
+      else setTimeout(fn, 250);
+    }
+    function next() {
+      if (i >= order.length) return;
+      var n = order[i++];
+      var m = mods[n];
+      if (!m || m.loaded) { idle(next); return; }
+      load(n).then(function () { idle(next); }, function () { idle(next); });
+    }
+    idle(next);
+  }
+  if (G.addEventListener) {
+    G.addEventListener("load", function () { setTimeout(idlePreload, 2500); });
+  }
+
   function stats() {
     var keys = Object.keys(mods), loaded = 0, i;
     for (i = 0; i < keys.length; i++) if (mods[keys[i]].loaded) loaded++;
@@ -918,6 +1079,7 @@
     open: openWith,
     isLazy: function (n) { return !!mods[n]; },
     loaded: function (n) { return !mods[n] || mods[n].loaded; },
+    whenLoaded: whenLoaded,
     stats: stats,
     _mods: mods,
     _stubs: STUBS

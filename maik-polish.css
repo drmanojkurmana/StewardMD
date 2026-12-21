@@ -573,11 +573,16 @@ html body #maikSheet.maik-polished .maik-cmp-in #maikQ{height:auto!important}
 
 /* Composer v8 (owner 2026-12-20, circled v7 slider panel): "just polish this.
    Add royal blue here. Make it look premium. Green is not suiting."
+   Composer v11 (owner 2026-12-20): "Convert to same green as it matches
+   logo. Blue is good but still" — royal accents become MaiK logo deep
+   green (sampled wordmark #24523c family): text #1e6b4a AA on white,
+   deep #14402c, bright #2f9e6e; dark #6fd3a7/#2f9e6e/#8fe3bb. Same
+   scope: slider/level/research/sheet/Send only. Gradient untouched."
    Royal blue scoped ONLY to slider panel + level icon. Gradient/theme/send/
-   research untouched. Deep royal #1d4ed8 (AA on white), bright #3b82f6 for
-   fill gradient end; dark glass uses #7aa7ff for text legibility. */
-html body #maikSheet.maik-polished .maik-cmp-in{--mk-royal:#1d4ed8;--mk-royal-deep:#1e40af;--mk-royal-bright:#3b82f6}
-html body.dark #maikSheet.maik-polished .maik-cmp-in,html body.v3-dark #maikSheet.maik-polished .maik-cmp-in{--mk-royal:#7aa7ff;--mk-royal-deep:#2563eb;--mk-royal-bright:#60a5fa}
+   research untouched. Deep royal #1e6b4a (AA on white), bright #2f9e6e for
+   fill gradient end; dark glass uses #6fd3a7 for text legibility. */
+html body #maikSheet.maik-polished .maik-cmp-in{--mk-royal:#1e6b4a;--mk-royal-deep:#14402c;--mk-royal-bright:#2f9e6e}
+html body.dark #maikSheet.maik-polished .maik-cmp-in,html body.v3-dark #maikSheet.maik-polished .maik-cmp-in{--mk-royal:#6fd3a7;--mk-royal-deep:#2f9e6e;--mk-royal-bright:#8fe3bb}
 /* Level text-lines: royal, subtle horizontal sheen. */
 html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines i.on{background:linear-gradient(90deg,var(--mk-royal-deep),var(--mk-royal-bright))}
 /* Floating panel: liquid glass with body, concentric squircle, specular edge. */
@@ -610,8 +615,8 @@ html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button:last-child
    disc/ring/glass/badge in either state; blue only when on (filled glyph,
    state not colour alone) and as press flash. 44px hit area stays invisible.
    Composer scope only; gradient/rest of MaiK untouched. */
-html body #maikSheet.maik-polished .maik-res-sheet{--mk-royal:#1d4ed8;--mk-royal-deep:#1e40af;--mk-royal-bright:#3b82f6}
-html body.dark #maikSheet.maik-polished .maik-res-sheet,html body.v3-dark #maikSheet.maik-polished .maik-res-sheet{--mk-royal:#7aa7ff;--mk-royal-deep:#2563eb;--mk-royal-bright:#60a5fa}
+html body #maikSheet.maik-polished .maik-res-sheet{--mk-royal:#1e6b4a;--mk-royal-deep:#14402c;--mk-royal-bright:#2f9e6e}
+html body.dark #maikSheet.maik-polished .maik-res-sheet,html body.v3-dark #maikSheet.maik-polished .maik-res-sheet{--mk-royal:#6fd3a7;--mk-royal-deep:#2f9e6e;--mk-royal-bright:#8fe3bb}
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{transition:color .2s ease,transform .3s cubic-bezier(.34,1.35,.64,1)}
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]:not(.on){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mk-ink)!important}
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{border:0!important;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;color:var(--mk-royal)!important}
@@ -622,7 +627,7 @@ html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch.on svg path{
 html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:scale(.92);background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mk-royal)!important}
 /* First-use sheet: royal primary + quiet, matching slider system. */
 html body #maikSheet.maik-polished .maik-res-sheet .maik-res-primary{background:linear-gradient(180deg,var(--mk-royal),var(--mk-royal-deep));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -12px color-mix(in srgb,var(--mk-royal-deep) 70%,transparent)}
-html body.dark #maikSheet.maik-polished .maik-res-sheet .maik-res-primary,html body.v3-dark #maikSheet.maik-polished .maik-res-sheet .maik-res-primary{background:linear-gradient(180deg,#2563eb,#1d4ed8)}
+html body.dark #maikSheet.maik-polished .maik-res-sheet .maik-res-primary,html body.v3-dark #maikSheet.maik-polished .maik-res-sheet .maik-res-primary{background:linear-gradient(180deg,#2f9e6e,#1e6b4a)}
 html body #maikSheet.maik-polished .maik-res-sheet .maik-res-quiet{color:var(--mk-royal)}
 html body #maikSheet.maik-polished .maik-res-sheet{border-color:color-mix(in srgb,var(--mk-royal) 18%,transparent)}
 @media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{transition:none}html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:none}}
@@ -631,6 +636,6 @@ html body #maikSheet.maik-polished .maik-res-sheet{border-color:color-mix(in srg
    Send joins royal system (slider/level/research glass/sheet). Busy Stop
    stays neutral soft disc (home.js .stopping), never royal-as-send.
    Recording orb stays approved teal. Composer scope only. */
-html body #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,var(--mk-royal-deep),#2563eb)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px -4px color-mix(in srgb,var(--mk-royal-deep) 65%,transparent)!important}
-html body.dark #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping),html body.v3-dark #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,#2563eb,#1d4ed8)!important}
-html body #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping):active{background:linear-gradient(140deg,#1e40af,#1d4ed8)!important;transform:scale(.94)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,var(--mk-royal-deep),#2f9e6e)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px -4px color-mix(in srgb,var(--mk-royal-deep) 65%,transparent)!important}
+html body.dark #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping),html body.v3-dark #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,#2f9e6e,#1e6b4a)!important}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping):active{background:linear-gradient(140deg,#14402c,#1e6b4a)!important;transform:scale(.94)}

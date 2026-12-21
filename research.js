@@ -1819,15 +1819,15 @@
     s.textContent = [
       "/* ResearchMD Shell & Overlay */",
       "#researchMD {",
-      "  /* Owner palette 2026-11-24 (restored per owner 2026-12-19 02:53 IST): Deep Navy #111C44, Cobalt #2457FF / #1b41bf, Cream #f7f4ec */",
-      "  --rmd-bg: #f7f4ec;",
-      "  --rmd-panel: #ffffff;",
-      "  --rmd-ink: #101820;",
-      "  --rmd-body: #3c4a56;",
-      "  --rmd-mut: #5a6773;",
-      "  --rmd-line: #e5e0d5;",
+      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 — gradient theme restored same-to-same from 2026-12-14 per owner 2026-12-21 */",
+      "  --rmd-bg: #f8f1e4;",
+      "  --rmd-panel: #fffdf9;",
+      "  --rmd-ink: #111c44;",
+      "  --rmd-body: #111c44;",
+      "  --rmd-mut: #475069;",
+      "  --rmd-line: #e5ddce;",
       "  --rmd-acc: #1b41bf;",
-      "  --rmd-acc-soft: #e8eefc;",
+      "  --rmd-acc-soft: #e4e9f8;",
       "  --rmd-acc-dark: #142f8c;",
       "  --rmd-ok: #15803d;",
       "  --rmd-ok-soft: #ecfdf5;",
@@ -1835,24 +1835,30 @@
       "  --rmd-warn-soft: #fdebdf;",
       "  --rmd-bad: #b42318;",
       "  --rmd-bad-soft: #fdecea;",
-      "  --rmd-fill: rgba(16, 24, 32, 0.045);",
+      "  --rmd-fill: rgba(17, 28, 68, 0.055);",
       "  --rmd-acc-grad: linear-gradient(180deg, #2349c9 0%, #1b41bf 50%, #17379f 100%);",
-      "  --rmd-wash: linear-gradient(180deg, #d7e4fb 0%, #edf2fc 52%, #f7f4ec 100%);",
-      "  --rmd-r-card: 18px;",
+      "  --rmd-wash: radial-gradient(85% 60% at 0 0, rgba(216, 227, 255, 0.95) 0, rgba(216, 227, 255, 0) 72%), radial-gradient(70% 55% at 100% 0, rgba(192, 235, 255, 0.9) 0, rgba(192, 235, 255, 0) 70%), radial-gradient(45% 38% at 92% 4%, rgba(245, 158, 113, 0.22) 0, rgba(245, 158, 113, 0) 100%), linear-gradient(180deg, #dde5fa 0, #e8ecf4 40%, rgba(248, 241, 228, 0) 100%);",
+      "  --rmd-s1: 4px;",
+      "  --rmd-s2: 8px;",
+      "  --rmd-s3: 12px;",
+      "  --rmd-s4: 16px;",
+      "  --rmd-r-card: 16px;",
       "  --rmd-r-ctl: 12px;",
       "  --rmd-r-chip: 999px;",
       "  --rmd-r-chk: 6px;",
       "  --rmd-logo-a: #2457ff;",
-      "  --rmd-logo-b: #101820;",
-      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(16, 24, 32, 0.18), 0 3px 8px -3px rgba(16, 24, 32, 0.2);",
-      "  --rmd-f: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;",
+      "  --rmd-logo-b: #111c44;",
+      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(17, 28, 68, 0.22), 0 3px 8px -3px rgba(17, 28, 68, 0.28);",
+      "  --rmd-f: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;",
       "  --rmd-mono: ui-monospace, 'SF Mono', Menlo, monospace;",
       "  position: fixed;",
       "  inset: 0;",
       "  z-index: 10050;",
-      "  background: var(--rmd-bg);",
-      "  color: var(--rmd-body);",
-      "  font: 400 15px/1.5 var(--rmd-f);",
+      "  background: var(--rmd-wash), var(--rmd-bg);",
+      "  background-size: 100% 440px, 100% 440px, 100% 440px, 100% 440px, auto;",
+      "  background-repeat: no-repeat;",
+      "  color: var(--rmd-ink);",
+      "  font: 15.5px/1.6 var(--rmd-f);",
       "  letter-spacing: -0.004em;",
       "  display: flex;",
       "  flex-direction: column;",
@@ -1892,7 +1898,7 @@
       "  align-items: center;",
       "  gap: 12px;",
       "  padding: calc(env(safe-area-inset-top, 0px) + 6px) 14px 8px;",
-      "  background: linear-gradient(180deg, #d7e4fb 0%, #e9f0fc 100%);",
+      "  background: transparent;",
       "  color: var(--rmd-ink);",
       "  position: relative;",
       "  z-index: 10;",
@@ -1901,8 +1907,9 @@
       "#researchMD .rmd-nav-back {",
       "  border: 0; background: none; color: var(--rmd-acc); font: 600 15px var(--rmd-f);",
       "  display: inline-flex; align-items: center; gap: 4px; padding: 8px 6px; cursor: pointer;",
-      "  min-height: 44px; min-width: 44px; touch-action: manipulation;",
+      "  min-height: 44px; min-width: 44px; width: auto; flex: 0 0 auto; justify-content: flex-start; white-space: nowrap; touch-action: manipulation;",
       "}",
+      "#researchMD .rmd-nav-back svg { flex: 0 0 auto; }",
       "#researchMD .rmd-shell-brand { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }",
       "#researchMD .rmd-logo { width: auto; height: 30px; flex: none; display: block; }",
       "#researchMD .rmd-shell-brand strong { font: 700 24px var(--rmd-f); letter-spacing: -0.02em; color: var(--rmd-ink); }",
@@ -1919,13 +1926,13 @@
       "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; gap: 5px; border: 1px solid rgba(27, 65, 191, 0.24); background: #fbf8f1; color: var(--rmd-ink); box-shadow: 0 1px 3px rgba(17, 28, 68, 0.10); }",
       "#researchMD .rmd-shell-right .rmd-head-rstu-btn svg { flex: 0 0 auto; color: var(--rmd-acc); }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding-left: 10px; padding-right: 10px; }",
+      "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: var(--rmd-s2); min-height: 48px; padding: calc(var(--rmd-s2) + env(safe-area-inset-top, 0px)) var(--rmd-s4) var(--rmd-s2); }",
       "  #researchMD .rmd-shell-brand { gap: 6px; }",
       "  #researchMD .rmd-shell-right { gap: 6px; }",
       "  #researchMD .rmd-sync-pill { padding: 4px 10px; font-size: 11px; min-height: 48px; min-width: 48px; }",
       "  #researchMD .rmd-shell-close { width: 44px; height: 44px; }",
       "  #researchMD .rmd-shell-center { display: none; }",
-      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 11px; font-size: 12.5px; }",
+      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; align-items: center; min-height: 44px; height: 44px; padding: 0 var(--rmd-s3); font-size: 12.5px; }",
       "}",
       "#researchMD .rmd-sync-pill {",
       "  font: 500 12px/1.3 var(--rmd-f); border-radius: 999px; padding: 6px 12px;",
@@ -2297,11 +2304,13 @@
       "#researchMD .rmd-tab-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1; }",
       "#researchMD .rmd-tab-lbl { display: inline; }",
       "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) { padding: 0 var(--rmd-s4); }",
       "  #researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) .rmd-tabs-cue { display: none !important; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { flex-wrap: wrap; overflow-x: visible; justify-content: flex-start; gap: 6px 6px; padding: 6px 8px 8px; -webkit-mask-image: none; mask-image: none; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { margin: 0; box-sizing: border-box; gap: 4px; padding: 5px 10px; font-size: 12px; min-width: 0; min-height: 40px; max-width: none; overflow: visible; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-wrap: wrap; gap: 6px; padding: 4px 0 var(--rmd-s2); overflow-x: visible; -webkit-mask-image: none; mask-image: none; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { width: 100%; margin: 0; box-sizing: border-box; gap: 4px; padding: 0 6px; font-size: 12px; line-height: 1; min-width: 0; height: 44px; min-height: 44px; max-width: none; overflow: visible; justify-content: center; align-items: center; }",
       "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-lbl { display: inline; }",
-      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 5px 12px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab-wide { grid-column: span 2; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 0 6px; }",
       "}",
       "@media (hover: hover) and (pointer: fine) {",
       "  #researchMD .rmd-tab:hover { background: #fbf8f1; color: var(--rmd-ink); border-color: rgba(27, 65, 191, 0.28); }",
@@ -2500,22 +2509,22 @@
       "#researchMD .rmd-banner-sub { display: block; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin-top: 2px; }",
       "#researchMD .rmd-banner-details { margin-top: 6px; font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-banner-details summary { cursor: pointer; }",
-      "#researchMD .rmd-step-banner { background: linear-gradient(180deg, #eef3fd 0%, #e5edfc 100%); border: 1px solid rgba(27, 65, 191, 0.22); border-radius: 12px; margin: 8px 0; padding: 8px 10px; font: 500 13px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-step-line { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }",
-      "#researchMD .rmd-step-text { flex: 1 1 180px; min-width: 0; line-height: 1.35; }",
+      "#researchMD .rmd-step-banner { background: linear-gradient(180deg, #eef3fd 0%, #e5edfc 100%); border: 1px solid rgba(27, 65, 191, 0.22); border-radius: var(--rmd-r-ctl, 12px); margin: var(--rmd-s2) 0 0; padding: 2px 6px 2px var(--rmd-s3); font: 500 12.5px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-step-line { display: flex; align-items: center; justify-content: space-between; gap: var(--rmd-s2); flex-wrap: nowrap; }",
+      "#researchMD .rmd-step-text { flex: 1 1 auto; min-width: 0; line-height: 1.3; }",
       "#researchMD .rmd-step-text strong { color: var(--rmd-acc); font-weight: 700; }",
-      "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }",
-      "#researchMD .rmd-step-next { border: 1px solid rgba(27, 65, 191, 0.28); background: #fbf8f1; color: var(--rmd-acc); border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; box-shadow: 0 1px 2px rgba(17, 28, 68, 0.08); }",
-      "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 6px; min-height: 44px; text-decoration: underline; touch-action: manipulation; }",
-      "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
+      "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto; }",
+      "#researchMD .rmd-step-next { border: 1px solid rgba(27, 65, 191, 0.28); background: #fbf8f1; color: var(--rmd-acc); border-radius: 999px; padding: 4px 10px; font: 600 12px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; box-shadow: 0 1px 2px rgba(17, 28, 68, 0.08); }",
+      "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12px var(--rmd-f); cursor: pointer; padding: 4px 6px; min-height: 44px; min-width: 44px; text-decoration: underline; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 0; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-step-banner { padding: 7px 10px; font-size: 12.5px; }",
-      "  #researchMD .rmd-step-line { flex-wrap: wrap; gap: 6px 8px; }",
-      "  #researchMD .rmd-step-text { flex: 1 1 100%; min-width: 0; white-space: normal; line-height: 1.35; display: block; overflow: visible; }",
-      "  #researchMD .rmd-step-actions { width: 100%; justify-content: flex-end; }",
-      "  #researchMD .rmd-step-next { max-width: none; overflow: visible; white-space: nowrap; padding: 6px 12px; font-size: 12px; min-height: 44px; }",
-      "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; padding: 6px 6px; }",
+      "  #researchMD .rmd-step-banner { padding: 2px 6px 2px var(--rmd-s3); font-size: 12.5px; }",
+      "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 4px 8px; }",
+      "  #researchMD .rmd-step-text { flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.3; overflow: visible; }",
+      "  #researchMD .rmd-step-actions { flex: 0 0 auto; justify-content: flex-end; }",
+      "  #researchMD .rmd-step-next { max-width: none; overflow: visible; white-space: nowrap; padding: 4px 10px; font-size: 12px; min-height: 44px; }",
+      "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; min-width: 44px; padding: 4px 6px; }",
       "  #researchMD .rmd-step-dismiss { min-height: 44px; min-width: 44px; }",
       "}",
       "#researchMD .rmd-step-tip { margin-top: 6px; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-mut); border-top: 1px solid var(--rmd-line); padding-top: 6px; }",
@@ -2557,8 +2566,14 @@
       "#researchMD .rmd-start-choice { text-align: left; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 14px 16px; cursor: pointer; font: 600 15px var(--rmd-f); color: var(--rmd-ink); display: flex; flex-direction: column; gap: 4px; }",
       "#researchMD .rmd-start-choice span { font: 400 13px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-start-choice:hover { border-color: var(--rmd-acc); }",
-      "#researchMD .rmd-ready-list { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
-      "#researchMD .rmd-ready-list li { display: flex; align-items: center; gap: 8px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-ready-screen, #researchMD .rmd-iec-screen, #researchMD .rmd-plan-screen { padding: var(--rmd-s3) var(--rmd-s4) 124px; gap: var(--rmd-s3); }",
+      "#researchMD .rmd-ready-screen .rmd-card, #researchMD .rmd-iec-screen .rmd-card, #researchMD .rmd-plan-screen .rmd-card { padding: 14px var(--rmd-s4); border-radius: var(--rmd-r-card, 16px); }",
+      "#researchMD .rmd-ready-screen h3, #researchMD .rmd-iec-screen h3 { margin: 0 0 var(--rmd-s2); font-size: 16.5px; line-height: 1.3; }",
+      "#researchMD .rmd-ready-list { list-style: none; margin: 0 0 var(--rmd-s2); padding: 0; display: flex; flex-direction: column; gap: 6px; }",
+      "#researchMD .rmd-ready-list li { display: flex; align-items: flex-start; gap: 10px; font: 400 13.5px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-ready-list .rmd-badge { min-width: 68px; text-align: center; justify-content: center; flex: 0 0 auto; margin-top: 1px; }",
+      "#researchMD .rmd-ready-screen .rmd-help-eg { margin: 0 0 10px; font-size: 13px; line-height: 1.35; }",
+      "#researchMD .rmd-ready-screen .rmd-btn-primary { width: 100%; justify-content: center; }",
       "#researchMD .rmd-format-check-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
       "#researchMD .rmd-format-check-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--rmd-line); border-radius: 8px; background: var(--rmd-fill); }",
       "#researchMD .rmd-format-check-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }",
@@ -2566,7 +2581,9 @@
       "#researchMD .rmd-format-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }",
       "#researchMD .rmd-format-check-label { font: 600 13.5px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-format-check-detail { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); line-height: 1.4; }",
-      "#researchMD .rmd-shell-footer { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; padding: 2px 12px max(4px, env(safe-area-inset-bottom, 0px)); margin-top: auto; border-top: 1px solid var(--rmd-line); flex: 0 0 auto; }",
+      "#researchMD .rmd-ready-screen { padding-bottom: max(124px, calc(96px + env(safe-area-inset-bottom, 0px))); scroll-padding-bottom: 124px; }",
+      "#researchMD .rmd-ready-screen .rmd-field-hint, #researchMD .rmd-ready-screen #rmdSpPreview { scroll-margin-bottom: 124px; }",
+      "#researchMD .rmd-shell-footer { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; padding: 6px 12px max(24px, env(safe-area-inset-bottom, 0px)); margin-top: auto; border-top: 1px solid var(--rmd-line); flex: 0 0 auto; }",
       "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 4px 8px; min-height: 28px; font: 500 11px/1.2 var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }",
       "#researchMD .rmd-footer-conditions { background: none; border: none; padding: 4px 8px; min-height: 28px; font: 400 11px/1.2 var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }",
       "#researchMD .rmd-feedback-card { max-width: 480px; }",
@@ -2638,6 +2655,41 @@
       "#researchMD .rmd-phi-ovr-note { margin: 0; padding: 10px 12px; background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; font: 400 12.5px/1.5 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-phi-ovr-footer .rmd-btn:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       "#researchMD .rmd-phi-ovr-footer { flex-wrap: wrap; }",
+      "/* Dark header: shell/tab/banner surfaces follow the dark vars (were hard-coded light) */",
+      "body.dark #researchMD .rmd-shell-top, body.v3-dark #researchMD .rmd-shell-top { background: linear-gradient(180deg, #16235c 0%, #111c44 100%); }",
+      "body.dark #researchMD .rmd-shell-tabs-wrap, body.v3-dark #researchMD .rmd-shell-tabs-wrap { background: linear-gradient(180deg, #111c44 0%, var(--rmd-bg) 100%); }",
+      "body.dark #researchMD .rmd-tab, body.v3-dark #researchMD .rmd-tab { background: var(--rmd-panel); border-color: var(--rmd-line); color: var(--rmd-ink); }",
+      "body.dark #researchMD .rmd-tab-active, body.v3-dark #researchMD .rmd-tab-active { background: var(--rmd-acc-grad); color: #ffffff; border-color: transparent; }",
+      "body.dark #researchMD .rmd-shell-right .rmd-head-rstu-btn, body.dark #researchMD .rmd-shell-close, body.v3-dark #researchMD .rmd-shell-right .rmd-head-rstu-btn, body.v3-dark #researchMD .rmd-shell-close { background: var(--rmd-panel); border-color: var(--rmd-line); color: var(--rmd-ink); }",
+      "body.dark #researchMD .rmd-step-banner, body.v3-dark #researchMD .rmd-step-banner { background: var(--rmd-acc-soft); border-color: var(--rmd-line); }",
+      "body.dark #researchMD .rmd-step-next, body.v3-dark #researchMD .rmd-step-next { background: var(--rmd-panel); border-color: var(--rmd-line); }",
+      "/* hdrfix2: one header family. Back, Read paper, Close and every tab are the same 44px tonal control; the tab row",
+      "   sits on the same wash as the header (no second band); one gutter (16px phone, 24px tablet) for header, tabs,",
+      "   step banner and screen so every left edge lines up. */",
+      "#researchMD { --rmd-gutter: 16px; --rmd-tonal-bg: rgba(255, 253, 249, 0.92); --rmd-tonal-bd: rgba(27, 65, 191, 0.16); }",
+      "@media (min-width: 768px) { #researchMD { --rmd-gutter: 24px; } }",
+      "#researchMD .rmd-shell-top { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-nav-back, #researchMD .rmd-shell-right .rmd-head-rstu-btn, #researchMD .rmd-shell-close, #researchMD .rmd-tab {",
+      "  height: 44px; min-height: 44px; box-sizing: border-box; border-radius: 999px; border: 1px solid var(--rmd-tonal-bd);",
+      "  background: var(--rmd-tonal-bg); color: var(--rmd-ink); box-shadow: none; font: 600 13px/1 var(--rmd-f); letter-spacing: 0;",
+      "}",
+      "#researchMD .rmd-nav-back { padding: 0 14px 0 10px; gap: 4px; color: var(--rmd-acc); }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { padding: 0 14px; gap: 6px; }",
+      "#researchMD .rmd-shell-close { width: 44px; padding: 0; }",
+      "#researchMD .rmd-shell-close svg, #researchMD .rmd-nav-back svg, #researchMD .rmd-head-rstu-btn svg, #researchMD .rmd-tab .rmd-tab-ico { width: 16px; height: 16px; flex: 0 0 16px; }",
+      "#researchMD .rmd-shell-tabs-wrap { background: transparent; padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-shell-tabs { padding-left: 0; padding-right: 0; gap: 8px; }",
+      "#researchMD .rmd-tab { padding: 0 14px; gap: 6px; }",
+      "#researchMD .rmd-tab-active, #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-grad); color: #ffffff; border-color: transparent; box-shadow: none; }",
+      "#researchMD #rmdHelpWrap { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 8px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { font-size: 12.5px; padding: 0 8px; }",
+      "}",
+      "#researchMD .rmd-step-how { text-decoration: none; font-weight: 600; }",
+      "body.dark #researchMD, body.v3-dark #researchMD { --rmd-tonal-bg: var(--rmd-panel); --rmd-tonal-bd: var(--rmd-line); }",
+      "body.dark #researchMD .rmd-nav-back, body.v3-dark #researchMD .rmd-nav-back { color: #a9bcff; }",
       "#researchMD .rmd-phi-ovr-footer .rmd-btn { min-height: 44px; }"
     ].join("\n");
     D.head.appendChild(s);
@@ -3027,7 +3079,7 @@
     h.push('<div class="rmd-shell-top">');
     h.push('  <div class="rmd-shell-nav">');
     if (showBack) {
-      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back" aria-label="Back to Research Projects">');
+      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back" aria-label="Back to projects">');
       h.push('      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>');
       h.push('      <span>Projects</span>');
       h.push('    </button>');
@@ -3077,7 +3129,7 @@
         var shownLabel = pillLabel;
         var a11yLabel = name === "search" ? "Search databases (PubMed, OpenAlex)" : fullLabel;
         var labelAttr = ' aria-label="' + esc(a11yLabel) + '" title="' + esc(fullLabel) + '"';
-        h.push('<button type="button" class="rmd-tab' + stateCls + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + tabIconSvg(name) + '<span class="rmd-tab-lbl">' + esc(shownLabel) + '</span></button>');
+        h.push('<button type="button" class="rmd-tab' + stateCls + (shownLabel.length > 9 ? ' rmd-tab-wide' : '') + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + tabIconSvg(name) + '<span class="rmd-tab-lbl">' + esc(shownLabel) + '</span></button>');
       }
       h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-label="More screens and tools" title="More screens and tools" aria-expanded="' + (moreOpen ? "true" : "false") + '">' + tabIconSvg("more") + '<span class="rmd-tab-lbl">More</span></button>');
       h.push('</nav>');
@@ -3211,18 +3263,74 @@
     }
     bindTabButtons(root);
 
-    var searchInp = root.querySelector('[data-rmd="feature-search"]');
-    if (searchInp) {
-      searchInp.oninput = function () {
+    function bindMoreSearchInput() {
+      var sInp = root.querySelector('[data-rmd="feature-search"]');
+      if (!sInp) return;
+      sInp.oninput = function () {
         featureQuery = String(this.value || "");
         var resultsNav = root.querySelector('[data-rmd="more-results"]');
         if (resultsNav) {
-          var proj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
-          resultsNav.innerHTML = renderMoreTabButtons(proj, journeyFor(proj), featureQuery);
+          var pNow = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+          resultsNav.innerHTML = renderMoreTabButtons(pNow, journeyFor(pNow), featureQuery);
           bindTabButtons(resultsNav);
+          updateTabScrollCues();
         }
       };
     }
+    bindMoreSearchInput();
+
+    function bindTabWrapCues(tabWrap) {
+      if (!tabWrap) return;
+      var navEl = tabWrap.querySelector(".rmd-shell-tabs");
+      if (navEl) navEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
+      var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+      for (var ci = 0; ci < cueBtns.length; ci++) {
+        cueBtns[ci].onclick = function () {
+          if (!navEl) return;
+          var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+          var step = Math.max(120, Math.round((navEl.clientWidth || 240) * 0.65));
+          if (typeof navEl.scrollBy === "function") navEl.scrollBy({ left: dir * step, behavior: "smooth" });
+          else navEl.scrollLeft += dir * step;
+          if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+        };
+      }
+    }
+
+    SMD._toggleMoreInPlace = function () {
+      if (!root) return false;
+      var mainWrap = root.querySelector('[data-rmd-tabs-wrap="1"]');
+      if (!mainWrap || !mainWrap.parentNode) return false;
+      var btn = root.querySelector('[data-rmd-action="toggle-more"]');
+      if (btn && btn.setAttribute) btn.setAttribute("aria-expanded", moreOpen ? "true" : "false");
+      var oldSearch = root.querySelector(".rmd-more-search");
+      var oldMoreWrap = root.querySelector('[data-rmd-tabs-wrap="more"]');
+      if (oldSearch && oldSearch.parentNode) oldSearch.parentNode.removeChild(oldSearch);
+      if (oldMoreWrap && oldMoreWrap.parentNode) oldMoreWrap.parentNode.removeChild(oldMoreWrap);
+      if (moreOpen && G.document && typeof G.document.createElement === "function") {
+        var pCur = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+        var sDiv = G.document.createElement("div");
+        sDiv.className = "rmd-more-search";
+        sDiv.innerHTML = '<input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" />';
+        var mDiv = G.document.createElement("div");
+        mDiv.className = "rmd-shell-tabs-wrap rmd-shell-tabs-more-wrap";
+        mDiv.setAttribute("data-rmd-tabs-wrap", "more");
+        mDiv.innerHTML = '<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll more tools left">&#8249;</button>' +
+          '<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">' +
+          renderMoreTabButtons(pCur, journeyFor(pCur), featureQuery) +
+          '</nav>' +
+          '<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll more tools right">&#8250;</button>';
+        var afterEl = mainWrap.nextSibling;
+        mainWrap.parentNode.insertBefore(sDiv, afterEl);
+        mainWrap.parentNode.insertBefore(mDiv, afterEl);
+        bindTabWrapCues(mDiv);
+        bindTabButtons(mDiv);
+        bindMoreSearchInput();
+        updateTabScrollCues();
+      }
+      return true;
+    };
+
+
 
     var rstuBtn = root.querySelector('[data-rmd="open-read-study"]');
     if (rstuBtn) {
@@ -3451,112 +3559,6 @@
   }
 
   var accountSaveNotice = "";
-  var PILOT_KEY = "smd_rmd_pilot_v1";
-  var activePilotSession = null;
-
-  function parsePilotInviteFromSearch(searchStr) {
-    var q = String(searchStr != null ? searchStr : ((G.location && G.location.search) || ""));
-    if (!q || q.indexOf("rmd_pilot_invite=") === -1) return null;
-    if (q.charAt(0) === "?") q = q.slice(1);
-    var parts = q.split("&");
-    var out = { inviteId: "", routeKey: "thesis", personaRole: "pg_thesis_resident" };
-    for (var i = 0; i < parts.length; i++) {
-      var kv = parts[i].split("=");
-      if (kv.length < 2) continue;
-      var k = decodeURIComponent(kv[0] || "");
-      var v = decodeURIComponent(kv.slice(1).join("=") || "");
-      if (k === "rmd_pilot_invite") out.inviteId = v;
-      else if (k === "route") out.routeKey = v || out.routeKey;
-      else if (k === "role") out.personaRole = v || out.personaRole;
-    }
-    return out.inviteId ? out : null;
-  }
-
-  function savePilotSessionToStorage(sess) {
-    if (!sess) return;
-    try {
-      if (typeof localStorage !== "undefined") {
-        localStorage.setItem(PILOT_KEY, JSON.stringify(sess));
-      } else if (G.localStorage) {
-        G.localStorage.setItem(PILOT_KEY, JSON.stringify(sess));
-      }
-    } catch (e) {}
-  }
-
-  function readPilotSessionFromStorage() {
-    try {
-      var raw = typeof localStorage !== "undefined"
-        ? localStorage.getItem(PILOT_KEY)
-        : (G.localStorage ? G.localStorage.getItem(PILOT_KEY) : "");
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function startPilotSession(opts) {
-    var o = opts || {};
-    var p1 = G.SMD_RMD_PHASE1 || SMD.phase1;
-    var existing = readPilotSessionFromStorage();
-    if (existing && o.inviteId && existing.inviteId === o.inviteId && !o.forceNew) {
-      activePilotSession = existing;
-      return activePilotSession;
-    }
-    if (p1 && typeof p1.startRealPilotSession === "function") {
-      activePilotSession = p1.startRealPilotSession({
-        inviteId: o.inviteId || "",
-        routeKey: o.routeKey || "thesis",
-        personaRole: o.personaRole || "pg_thesis_resident",
-        authenticatedSessionId: o.authenticatedSessionId || "",
-        authenticatedUser: o.authenticatedUser || "",
-        authenticatedEmail: o.authenticatedEmail || "",
-        isScriptedQaRun: Boolean(o.isScriptedQaRun)
-      });
-    } else {
-      activePilotSession = {
-        schemaVersion: "v50-real-pilot-session",
-        inviteId: String(o.inviteId || ""),
-        routeKey: String(o.routeKey || "thesis"),
-        personaRole: String(o.personaRole || "pg_thesis_resident"),
-        isFixture: true,
-        provenanceMode: "QA_SIMULATED",
-        steps: [],
-        rescues: []
-      };
-    }
-    savePilotSessionToStorage(activePilotSession);
-    return activePilotSession;
-  }
-
-  function recordPilotRescueAction(stepId, reason) {
-    if (!activePilotSession) activePilotSession = readPilotSessionFromStorage();
-    if (!activePilotSession) return null;
-    var p1 = G.SMD_RMD_PHASE1 || SMD.phase1;
-    var entry = null;
-    if (p1 && typeof p1.recordPilotRescue === "function") {
-      entry = p1.recordPilotRescue(activePilotSession, {
-        stepId: stepId || currentScreen || "unknown_step",
-        reason: reason || ("Clinician requested help on " + (stepId || currentScreen || "step"))
-      });
-    } else {
-      if (!activePilotSession.rescues) activePilotSession.rescues = [];
-      entry = {
-        rescueId: "rescue_" + (activePilotSession.rescues.length + 1),
-        stepId: String(stepId || currentScreen || "unknown_step"),
-        reason: String(reason || "Clinician requested help"),
-        timestamp: new Date().toISOString()
-      };
-      activePilotSession.rescues.push(entry);
-    }
-    savePilotSessionToStorage(activePilotSession);
-    return entry;
-  }
-
-  function getPilotSession() {
-    if (!activePilotSession) activePilotSession = readPilotSessionFromStorage();
-    return activePilotSession;
-  }
-
   function tabIconSvg(name) {
     var d = "M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z";
     if (name === "plan" || name === "thesis-type") d = "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2";
@@ -4344,13 +4346,6 @@
       h += '<div class="rmd-banner rmd-banner-warn" role="status"><span>' + esc(accountSaveNotice) + '</span></div>';
       accountSaveNotice = "";
     }
-    if (activePilotSession && activePilotSession.inviteId) {
-      var rescueCount = activePilotSession.rescues ? activePilotSession.rescues.length : 0;
-      h += '<div class="rmd-banner rmd-banner-info rmd-banner-compact" id="rmdPilotBanner" role="status">';
-      h += '<span>Pilot session ' + esc(activePilotSession.inviteId) + ' &middot; Rescues: ' + rescueCount + '</span>';
-      h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="pilot-rescue">Record help needed</button>';
-      h += '</div>';
-    }
     if (screenName === "studies" && localOnly(proj)) {
       h += '<div class="rmd-banner rmd-banner-info rmd-banner-compact" role="status">';
       h += '<span>' + (proj.practice ? "Practice project (offline). Explore freely or make your own copy." : "Saved on this phone only.") + '</span>';
@@ -4373,7 +4368,7 @@
       var stepHead = (journey.length === 1 && screenName === "topic")
         ? ('<strong>' + esc(label) + '</strong>')
         : ('<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label));
-      h += '<span class="rmd-step-text">' + stepHead + (tip ? ": " + esc(tip) : "") + '</span>';
+      h += '<span class="rmd-step-text">' + stepHead + '</span>';
       h += '<span class="rmd-step-actions">';
       if (nextName) {
         h += '<button type="button" class="rmd-step-next" data-rmd-action="help-next" data-help-sel="" data-help-fallback="' + esc(nextName) + '">Next: ' + esc(TAB_LABELS[nextName] || nextName) + '</button>';
@@ -4589,7 +4584,7 @@
     } else if (act === "toggle-more") {
       moreOpen = !moreOpen;
       if (!moreOpen) featureQuery = "";
-      navigate(currentScreen, {}, true);
+      if (!(SMD._toggleMoreInPlace && SMD._toggleMoreInPlace())) navigate(currentScreen, {}, true);
     } else if (act === "step-back") {
       var prevStep = null;
       while (navStack.length > 0) {
@@ -4629,10 +4624,6 @@
           if (j[i] === currentScreen && i + 1 < j.length) { navigate(j[i + 1], {}); break; }
         }
       }
-    } else if (act === "pilot-rescue") {
-      recordPilotRescueAction(currentScreen, el.getAttribute("data-reason") || ("Clinician requested help on " + currentScreen));
-      var rProj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-      renderHelp(currentScreen, rProj);
     }
   }
 
@@ -4730,9 +4721,20 @@
         '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="manuscript">Manuscript</button>' +
         '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="checklist">Checklist</button>' +
         '</div></section>';
-      container.querySelectorAll("[data-rmd-go]").forEach(function (b) {
-        b.addEventListener("click", function () { openScreen(b.getAttribute("data-rmd-go")); });
-      });
+      var goBtns = container.querySelectorAll("[data-rmd-go]");
+      for (var ri = 0; ri < goBtns.length; ri++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            var dest = b.getAttribute("data-rmd-go");
+            if (!dest) return;
+            if (SMD && typeof SMD.navigate === "function") {
+              SMD.navigate(dest, {});
+            } else {
+              navigate(dest, {});
+            }
+          });
+        })(goBtns[ri]);
+      }
     }, 8000);
     waitThesis.then(function () {
       return SMD.api.request("GET", base + "/manuscript").catch(softFail);
@@ -4849,7 +4851,7 @@
       var checklistAllFilled = !!(counts && counts.missing === 0 && counts.partial === 0);
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
-      var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i.test(iecRef) || /\/0{3,}$/.test(iecRef) || iecRef.length < 4));
+      var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
       var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
       var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
       var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
@@ -5516,10 +5518,6 @@
 
   function open(opts) {
     injectCSS();
-    var inviteOpts = (opts && opts.pilotInvite) ? opts.pilotInvite : parsePilotInviteFromSearch();
-    if (inviteOpts && inviteOpts.inviteId) {
-      startPilotSession(inviteOpts);
-    }
     if (SMD.store) SMD.store.init();
     drainQueue();
     if (G.RMDStore && G.RMDStore.available) {
@@ -5617,13 +5615,7 @@
     updateSyncBadge: updateSyncBadge,
     isObservationalDesign: isObservationalDesign,
     setStepBannerGateLock: setStepBannerGateLock,
-    getResumeScreen: getResumeScreen,
-    pilot: {
-      start: startPilotSession,
-      recordRescue: recordPilotRescueAction,
-      getSession: getPilotSession,
-      parseInviteFromSearch: parsePilotInviteFromSearch
-    }
+    getResumeScreen: getResumeScreen
   };
 
   for (var k in SHELL) {

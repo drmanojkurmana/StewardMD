@@ -74,8 +74,8 @@ test("two-bone IK: reachable targets are met exactly, elbows hang low, far targe
   assert.ok(knee.ey < 0 && knee.ex > 0);
 });
 
-test("MaiK wiring: classic stays the default until the owner picks, and every hook reaches the companion", () => {
-  assert.match(H, /function maikDocStyle\(\) \{ try \{ var v = localStorage\.getItem\("smd_maik_doc_style"\); return \(v === "attending" \|\| v === "oncall" \|\| v === "bot"\) \? v : "classic";/);
+test("MaiK wiring: the attending is the 3D default and saved choices win, and every hook reaches the companion", () => {
+  assert.match(H, /function maikDocStyle\(\) \{ try \{ var v = localStorage\.getItem\("smd_maik_doc_style"\); return !v && window\.MaiKMotion \? "attending" : \(v === "attending" \|\| v === "oncall" \|\| v === "bot"\) \? v : "classic";/);
   assert.match(H, /if \(maikLiveDocOn\(\) && style !== "classic" && window\.MaiKCompanion\) \{ maikCompanionMount\(cmp, style, reduce, greetNow\); return; \}/);
   assert.match(H, /if \(_mkc\) _mkc\.cue\("send", q\); else maikDocCue\(maikDocClassify\(q\)\);/);
   assert.match(H, /try \{ if \(_mkc\) _mkc\.busy\(!!on\); \} catch \(e\) \{\}/);
@@ -86,10 +86,10 @@ test("MaiK wiring: classic stays the default until the owner picks, and every ho
   assert.match(IDX, /<script src="\/maik-companion\.js\?v=[^"]+" defer><\/script>/);
 });
 
-test("owner, 2026-09-25: he only jumps, never circles, and the classic doctor stays the default", () => {
+test("owner, 2026-09-25: he only jumps, never circles, and the classic doctor remains selectable", () => {
   assert.doesNotMatch(H, /setSt\("flip"/);          // the classic pixel doctor: jumps, no backflips
   assert.doesNotMatch(SRC, /"spin"|"flip"/);         // v2: joy is a jump for every style
-  assert.match(H, /\["classic", "Classic pixel doctor \(default\)"/);
+  assert.match(H, /\["classic", "Classic pixel doctor"/);
 });
 
 test("energy: the loop parks unless something on him moves; the bot lands when idle and while asleep", () => {

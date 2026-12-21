@@ -5960,10 +5960,9 @@
   var _mkdRaf = 0, _mkdState = null, _mkdOnRz = null, _mkdCueFn = null, _mkdOnTap = null, _mkdResume = null, _mkdOnVis = null;
   /* MaiK companion v2 (owner, 2026-09-25: "redesign him ... more professional, more lively and
    * understanding ... I will select one from 3"). maik-companion.js draws three styles on one engine;
-   * localStorage smd_maik_doc_style picks attending | oncall | bot, and "classic" (the default until
-   * the owner chooses) keeps the Fable pixel doctor below. _mkc is the mounted companion, if any. */
+   * localStorage smd_maik_doc_style picks attending | oncall | bot, and "classic" keeps the Fable pixel doctor below. _mkc is the mounted companion, if any. */
   var _mkc = null;
-  function maikDocStyle() { try { var v = localStorage.getItem("smd_maik_doc_style"); return (v === "attending" || v === "oncall" || v === "bot") ? v : "classic"; } catch (e) { return "classic"; } }
+  function maikDocStyle() { try { var v = localStorage.getItem("smd_maik_doc_style"); return !v && window.MaiKMotion ? "attending" : (v === "attending" || v === "oncall" || v === "bot") ? v : "classic"; } catch (e) { return "classic"; } }
   function maikCompanionStop() { if (_mkc) { try { _mkc.destroy(); } catch (e) {} _mkc = null; } }
   // What MaiK is doing, for the companion only (typing, stream, error, offline, stop, rate-yes/no).
   function maikBuddyCue(kind, data) { try { if (_mkc) _mkc.cue(kind, data); } catch (e) {} }
@@ -10472,7 +10471,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         try { toast("Deleted"); } catch (e) {}
       });
     });
-    /* ---- MaiK buddy chooser. Classic stays the default until the owner picks one of the three. ---- */
+    /* ---- MaiK buddy chooser. The saved choice takes priority. ---- */
     var MAIK_BD_SHORT = { attending: "Attending", oncall: "On-Call", bot: "Bot", classic: "Classic", off: "Standing" };
     function maikBuddyChoice() { return maikLiveDocOn() ? maikDocStyle() : "off"; }
     function maikBuddyThumb(v) {
@@ -10489,7 +10488,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         ["attending", C ? C.LABEL.attending : "Dr. MaiK, Attending", C ? C.BLURB.attending : ""],
         ["oncall", C ? C.LABEL.oncall : "Dr. MaiK, On-Call", C ? C.BLURB.oncall : ""],
         ["bot", C ? C.LABEL.bot : "MaiK Bot", C ? C.BLURB.bot : ""],
-        ["classic", "Classic pixel doctor (default)", "The original pixel doctor: walks, jumps and waves."],
+        ["classic", "Classic pixel doctor", "The original pixel doctor: walks, jumps and waves."],
         ["off", "Standing buddy", "A quiet Stetho Buddy who stays in one place."]
       ].filter(function (o) { return C || o[0] === "classic" || o[0] === "off"; });
       el.innerHTML = '<div class="maik-me-hd"><button type="button" class="maik-me-back" id="maikBdBack" aria-label="Back to conversations">&#8249;</button><b>MaiK buddy</b></div>' +
@@ -11356,6 +11355,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     // The attached image persists across turns (see __MAIK_IMAGES below); _asked tracks whether it has
     // already been read once, so a second question is a FOLLOW-UP rather than a fresh reading.
     var _pendingImages = [], _pendingThumb = "", _pendingName = "", _asked = false;
+    // The attached PDF's own text, every page the Rust reader could read (on-device engine only; see maikPdfRead).
+    var _pendingDocText = "";
     // MaiK Cloud images (owner, 2026-12-18): up to 3 per question, sent once with the next question and
     // then cleared, because each image counts toward the plan's daily image limit. The server answers
     // these at High effort and keeps the count; nothing here is stored.
@@ -11467,7 +11468,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       picked.reduce(function (chain, f) {
         return chain.then(function () {
           var isPdf = /pdf$/i.test(f.type || "") || /\.pdf$/i.test(f.name || "");
-          return (isPdf ? maikPdfFirstPageDataUrl(f) : maikFileDataUrl(f)).then(maikShrinkDataUrl).then(function (d) {
+          return (isPdf ? maikPdfPage1(f) : maikFileDataUrl(f)).then(maikShrinkDataUrl).then(function (d) {
             if (_cloudImages.length < MAIK_CLOUD_IMG_MAX) _cloudImages.push(d);
             maikSyncImageBtn();
           }, function () { toast("Could not attach " + (f.name || "that image") + "."); });
@@ -11479,7 +11480,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
 
     function maikClearImages() {
-      _pendingImages = []; _pendingThumb = ""; _pendingName = ""; _asked = false;
+      _pendingImages = []; _pendingThumb = ""; _pendingName = ""; _asked = false; _pendingDocText = "";
       maikSyncImageBtn();
     }
     /* THE ATTACH SHEET. One + opens every way in: photo, camera, PDF file. Each row feeds the
@@ -11530,7 +11531,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         (canSee
           ? row("photo", "snapshot", "Photo or image", cloud ? "Up to 3 images with your question" : "Read on this phone, offline") +
             row("camera", "camera", "Camera", "Take a photo now") +
-            row("pdf", "note", "PDF file", "First page is read") +
+            row("pdf", "note", "PDF file", cloud ? "First page is read" : "Every page's text, and page 1 as a picture") +
             '<p class="maik-as-note">' + (cloud
               ? "Sent to MaiK Cloud to answer, not saved. Crop out patient names, faces and ID numbers first."
               : "Stays on this phone. The on-device model reads it offline.") + '</p>'
@@ -11588,11 +11589,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // Show the doctor something IMMEDIATELY. Writing the file and rasterising a PDF both take a
       // moment, and silence there is exactly the "no confirmation" complaint.
       _pendingName = file.name || (isPdf ? "Document.pdf" : "Image");
-      _pendingThumb = ""; _asked = false;
+      _pendingThumb = ""; _asked = false; _pendingDocText = "";
       _pendingImages = ["pending"];
       maikSyncImageBtn();
 
-      (isPdf ? maikPdfFirstPageDataUrl(file) : maikFileDataUrl(file)).then(function (dataUrl) {
+      (isPdf ? maikPdfRead(file).then(function (r) { _pendingDocText = r.text || ""; return r.dataUrl; }) : maikFileDataUrl(file)).then(function (dataUrl) {
         var b64 = String(dataUrl || "").split(",")[1] || "";
         if (!b64) throw new Error("empty");
         _pendingThumb = dataUrl;                       // the chip shows the real page/photo
@@ -11678,6 +11679,58 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       });
     }
 
+    /* FAST PDF READ (owner 2026-12-20: "We need rust pdf reader to run fast on phone").
+     * The Rust reader (vendor/rust-pdf/rust-pdf.js) reads the PDF on this phone in milliseconds:
+     *   - page 1's picture: a scanned page's own JPEG, so nothing is drawn; any other page 1 is drawn by
+     *     pdf.js as before (maikPdfFirstPageDataUrl);
+     *   - every page's own text (up to MAIK_PDF_PAGES pages), so the on-device model reads the whole
+     *     document and not only the picture of page 1. That text stays on the phone: MaiK Cloud still gets
+     *     page 1's picture only, as before.
+     * Anything the Rust reader cannot do (off: localStorage smd_rust_pdf = "0", failed, not a PDF it reads)
+     * falls back to the old page-1 picture with no text. */
+    var MAIK_PDF_PAGES = 40, _maikRustP = null;
+    function maikLoadRustPdf() {
+      if (window.SMD_RUST_PDF) return Promise.resolve(window.SMD_RUST_PDF);
+      if (_maikRustP) return _maikRustP;
+      _maikRustP = new Promise(function (res) {
+        var sc = document.createElement("script"); sc.src = "/vendor/rust-pdf/rust-pdf.js";
+        sc.onload = function () { res(window.SMD_RUST_PDF || null); };
+        sc.onerror = function () { _maikRustP = null; res(null); };
+        document.head.appendChild(sc);
+      });
+      return _maikRustP;
+    }
+    // Every page's text, with page markers, and page 1's scan JPEG (upright, at most 1600 px) when it is one.
+    function maikPdfFast(u8) {
+      var R = null;
+      return maikLoadRustPdf().then(function (r) {
+        R = r; if (!R) return null;
+        var nums = []; for (var i = 1; i <= MAIK_PDF_PAGES; i++) nums.push(i);   // pages past the end are left out
+        return R.pages(u8, nums).then(function (res) {
+          if (!res || !res.pages.length) return null;
+          var n = res.total;
+          var parts = [];
+          res.pages.forEach(function (p) { var t = String(p.text || "").trim(); if (t) parts.push("[Page " + p.n + "]\n" + t); });
+          var text = parts.length ? parts.join("\n\n") + (n > MAIK_PDF_PAGES ? "\n\n[Pages " + (MAIK_PDF_PAGES + 1) + " to " + n + " not read]" : "") : "";
+          var p1 = res.pages[0];
+          var imgP = (p1 && p1.n === 1 && p1.scan) ? R.scanDataUrl(p1.scan, 1600).catch(function () { return null; }) : Promise.resolve(null);
+          return imgP.then(function (url) { return { text: text, page1: url }; });
+        });
+      }).catch(function () { return null; });
+    }
+    /** Page 1 as a JPEG data URL: the scan's own picture when it is one, else drawn by pdf.js. */
+    function maikPdfPage1(file) {
+      return file.arrayBuffer().then(function (buf) { return maikPdfFast(new Uint8Array(buf)); }, function () { return null; })
+        .then(function (f) { return (f && f.page1) ? f.page1 : maikPdfFirstPageDataUrl(file); });
+    }
+    /** { dataUrl: page 1's picture, text: every page's text ("" when it has none or the reader is off) }. */
+    function maikPdfRead(file) {
+      return file.arrayBuffer().then(function (buf) { return maikPdfFast(new Uint8Array(buf)); }, function () { return null; }).then(function (f) {
+        var text = (f && f.text) || "";
+        return ((f && f.page1) ? Promise.resolve(f.page1) : maikPdfFirstPageDataUrl(file)).then(function (d) { return { dataUrl: d, text: text }; });
+      });
+    }
+
     /* The attached image STAYS attached across turns.
      *
      * It used to be taken and cleared on send, so the obvious next question - "is this normal?" -
@@ -11692,6 +11745,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         asked: function () { return _asked; },
         markAsked: function () { _asked = true; maikRenderAttachChip(); },
         thumb: function () { return _pendingThumb; },
+        // The attached PDF's own text (every page the Rust reader read), for the on-device engine only.
+        docText: function () { return _pendingDocText; },
         // Cloud: the images for THIS question, then cleared (each one counts toward today's image limit).
         cloudPending: function () { return maikCloudMode() ? _cloudImages.slice() : []; },
         cloudTake: function () { if (!maikCloudMode()) return []; var a = _cloudImages; _cloudImages = []; maikSyncImageBtn(); return a; },

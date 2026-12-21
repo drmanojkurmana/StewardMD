@@ -59,10 +59,10 @@ test("v95 IEC junk reference check catches TBD/PENDING/XYZ-123/trailing-0000 con
   assert.ok(src.includes("cleared() && !isJunkRef"), "IEC screen must hide Keep-the-letter copy when ref is junk");
   const manSrc = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
   const rjSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
-  assert.ok(manSrc.includes("SMD.isJunkIecRef") && manSrc.includes("xyz[\\s_-]*\\d*"), "manuscript must share widened junk IEC guard");
-  assert.ok(rjSrc.includes("SMD.isJunkIecRef") && rjSrc.includes("xyz[\\s_-]*\\d*"), "research.js Submit must share widened junk IEC guard");
+  assert.ok(manSrc.includes("SMD.isJunkIecRef") && manSrc.includes("(?:xyz|abc)[\\s_-]*\\d*"), "manuscript must share widened junk IEC guard");
+  assert.ok(rjSrc.includes("SMD.isJunkIecRef") && rjSrc.includes("(?:xyz|abc)[\\s_-]*\\d*"), "research.js Submit must share widened junk IEC guard");
   const fn = new Function("val", reM[0] + "\n" + fnM[0] + "\nreturn checkJunkIecRef(val);");
-  for (const bad of ["Aaaaaaa", "TBD", "pending", "XYZ-123", "ABC-45", "asdf", "qwerty", "IEC/XXXX/0000", "0000", "na"]) {
+  for (const bad of ["Aaaaaaa", "TBD", "TBD-0000", "pending", "PENDING-2026", "XYZ-123", "ABC-45", "asdf", "qwerty", "IEC/XXXX/0000", "IEC-0000", "0000", "na"]) {
     assert.equal(fn(bad), true, `Expected junk ref flagged: ${bad}`);
   }
   for (const good of ["IEC/BMCRI/2026/041", "JSS/2023/114", "KMC/IEC/2025/09", "ECR/1234/Inst/KA/2024"]) {
