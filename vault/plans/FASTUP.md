@@ -281,7 +281,7 @@ Still open, and why each is large:
 - 5.3 AI answer streaming: already live, nothing to build. `explainGroundedStream` (reasoning.js) streams the
   server's SSE; on the phone it uses `window.CapacitorWebFetch` (the WebView's own fetch, which streams; the
   CapacitorHttp bridge buffers) against `SMD_API_BASE`, with a first-token watchdog that falls back to the whole
-  answer. Default on; `smd_maik_native_stream = "0"` turns it off. Closed.
+  answer. Always on, no off switch since 2026-12-20. Closed.
 
 ### 2026-12-06 (later) - owner decisions 2; 1.4 built (default OFF); 3.3, 3.5, 5.2 closed; 5.1 skipped
 Owner decisions (asked with options):

@@ -33,7 +33,9 @@
     var el = $(ROOT_ID);
     if (!el) {
       el = G.document.createElement("div");
-      el.id = ROOT_ID; el.className = "erp-overlay";
+      el.id = ROOT_ID; el.className = "erp-overlay ev-classic";
+      // A rapid close and reopen must not leave the full screen translated offscreen by dialog-motion.
+      el.setAttribute("data-own-motion", "");
       el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "EndoScribe");
       el.addEventListener("click", onClick);
       el.addEventListener("change", onChange);
@@ -58,7 +60,7 @@
   function statusBar(on) {
     try {
       var SB = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.StatusBar;
-      if (on) { if (SB && SB.setStyle) SB.setStyle({ style: "DARK" }); if (SB && SB.setBackgroundColor) SB.setBackgroundColor({ color: "#0e1114" }); return; }
+      if (on) { if (SB && SB.setStyle) SB.setStyle({ style: "LIGHT" }); if (SB && SB.setBackgroundColor) SB.setBackgroundColor({ color: "#f5f9fd" }); return; }
       if (G.SMD_THEME_REVEAL && G.SMD_THEME_REVEAL.syncSystemUI) G.SMD_THEME_REVEAL.syncSystemUI();
     } catch (e) {}
   }
@@ -68,13 +70,13 @@
     return [p.name, p.mrn, p.id2, p.ageSex].filter(Boolean).join("  |  ");
   }
   function save() {
-    if (!st.c) return;
+    if (!st.c || st.c.status==="signed") return;
     if (st.saveT) G.clearTimeout(st.saveT);
     var c = st.c;
     st.saveT = G.setTimeout(function () { st.saveT = 0; S.saveCase(c).catch(function () { toast("Could not save on this device. Keep the app open and try again."); }); }, 350);
   }
   function saveNow() {
-    if (!st.c) return Promise.resolve();
+    if (!st.c || st.c.status === "signed") return Promise.resolve();
     if (st.saveT) { G.clearTimeout(st.saveT); st.saveT = 0; }
     return S.saveCase(st.c);
   }
@@ -127,6 +129,7 @@
   function isOpen() { var el = $(ROOT_ID); return !!(el && el.classList.contains("on")); }
   function back() {
     if (!isOpen()) return false;
+    if (st.signing) return true;
     if (st.sheet) { closeSheet(); return true; }
     if (st.view === "hub") { close(); return true; }
     if (st.view === "live") { leaveLive(); return true; }
@@ -160,9 +163,9 @@
     }
     paint(top("Close EndoScribe", "EndoScribe", "OGD and colonoscopy") +
       '<div class="erp-scroll"><div class="erp-col">' +
-      '<div id="erpRecover"></div>' +
-      '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="new" data-id="ogd">' + icon("add") + "New OGD</button>" +
-      '<button class="erp-btn erp-pri" data-act="new" data-id="colon">' + icon("add") + "New colonoscopy</button></div>" +
+      '<div id="erpRecover"></div><div class="erp-over">Create a procedure report</div>' +
+      '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="new" data-id="ogd">' + icon("medical_services") + "<span>Upper GI<small>OGD examination</small></span>" + icon("add") + "</button>" +
+      '<button class="erp-btn erp-pri" data-act="new" data-id="colon">' + icon("gastroenterology") + "<span>Colonoscopy<small>Lower GI examination</small></span>" + icon("add") + "</button></div>" +
       '<h2 class="erp-h2">Reports on this device</h2><div id="erpList" class="erp-list"><p class="erp-mut">Loading...</p></div>' +
       '<h2 class="erp-h2">Set up</h2><button class="erp-card" data-act="settings"><span class="erp-card-t">' + icon("apartment") + "Hospital, signatory and storage</span>" +
       '<span class="erp-card-b erp-mut">Letterhead and logo for the PDF, your name and registration, and how long drafts are kept.</span></button>' +
@@ -194,9 +197,12 @@
     paint(top("Back to reports", proc === "colon" ? "New colonoscopy" : "New OGD", "Patient and procedure") +
       '<form class="erp-scroll" id="erpNewForm" autocomplete="off"><div class="erp-col">' +
       '<p class="erp-small erp-mut">Two identifiers are needed. They stay encrypted on this phone and are printed on the report.</p>' +
+      '<h2 class="erp-h2">Patient details</h2>' +
       field("name", "Patient name", "", true) + field("mrn", "Hospital ID (UHID or MRN)", "", true) +
       field("id2", "Second identifier (date of birth or IP number)", "", true) + field("ageSex", "Age and sex", "") +
+      '<h2 class="erp-h2">Clinical team</h2>' +
       field("referrer", "Referred by", "") + field("endoscopist", "Endoscopist", s.signatory || "") + field("assistant", "Assistant", "") +
+      '<h2 class="erp-h2">Capture settings</h2>' +
       '<label class="erp-check"><input type="checkbox" name="consentImages" checked> Photographs may be stored with this report</label>' +
       (cloud ? '<label class="erp-check"><input type="checkbox" name="cloudDraft"> Let MaiK suggest wording for the draft. Only findings text is sent, never names, IDs, audio or images.</label>' : "") +
       '<h2 class="erp-h2">Language you will dictate in</h2>' +
@@ -204,6 +210,7 @@
       '<p class="erp-small erp-mut">The report is always written in English. Words that change meaning in translation are flagged for you to check.</p>' +
       '<h2 class="erp-h2">Pictures from</h2>' +
       seg("source", [["camera", "Phone camera at the monitor"]].concat(net ? [["network", "Network video"]] : []).concat(C.nativeAvailable() ? [["capture", "Capture device"]] : []).concat([["none", "No pictures"]]), "camera") +
+      (C.nativeAvailable() ? '<label class="erp-field" id="erpTowerBox" hidden><span>Video input</span><select id="erpTower" name="tower"><option value="">Choose a connected device</option></select></label>' : "") +
       (net ? '<div class="erp-netbox" id="erpNet" hidden>' + field("streamUrl", "Video address on the hospital network (WebRTC)", "") +
         '<p class="erp-small erp-mut">RTSP streams are not supported in this app build. Use a WebRTC address' + (C.nativeAvailable() ? ", a capture device" : "") + " or the phone camera.</p></div>" : "") +
       '<button type="submit" class="erp-btn erp-pri erp-wide">' + icon("play_arrow") + "Start</button>" +
@@ -217,9 +224,20 @@
       return '<label class="erp-seg-o"><input type="radio" name="' + name + '" value="' + o[0] + '"' + (o[0] === val ? " checked" : "") + "><span>" + esc(o[1]) + "</span></label>";
     }).join("") + "</div>";
   }
+  function refreshTower() {
+    var select=$("erpTower"); if (!select) return;
+    select.options.length=1; select.options[0].text="Looking for capture devices";
+    C.towerSources().then(function (sources) {
+      if ($("erpTower")!==select) return;
+      select.options[0].text=sources.length ? "Choose a capture device" : "No device found. Reconnect and reselect capture.";
+      sources.forEach(function (x,i) { select.add(new G.Option(x.name || ("Input "+(i+1)),String(x.id))); });
+      if (sources.length===1) select.selectedIndex=1;
+    },function () { select.options[0].text="Could not list capture devices"; });
+  }
   function submitNew(form) {
     var d = {}; Array.prototype.forEach.call(form.elements, function (e) { if (!e.name) return; if (e.type === "checkbox") d[e.name] = e.checked; else if (e.type === "radio") { if (e.checked) d[e.name] = e.value; } else d[e.name] = String(e.value || "").trim(); });
     if (!d.name || !d.mrn || !d.id2) { toast("Enter the patient's name and two identifiers."); return; }
+    if (d.source==="capture" && !d.tower) { toast("Choose a connected capture device."); return; }
     if (d.source === "network") {
       var chk = C.parseStreamUrl(d.streamUrl || "");
       if (!chk.ok) { toast(chk.reason); return; }
@@ -228,7 +246,7 @@
     var c = M.newCase({ procedure: st.newProc, cloudDraft: !!d.cloudDraft && F.bool("smd_endoreport_cloud"), consentImages: d.consentImages !== false,
       patient: { name: d.name, mrn: d.mrn, id2: d.id2, ageSex: d.ageSex, label: d.name + " · " + d.mrn },
       author: d.endoscopist });
-    c.meta = { referrer: d.referrer, endoscopist: d.endoscopist, assistant: d.assistant, lang: d.lang || "en", source: d.source || "camera", streamUrl: d.source === "network" ? d.streamUrl : "", date: Date.now() };
+    c.meta = { referrer: d.referrer, endoscopist: d.endoscopist, assistant: d.assistant, lang: d.lang || "en", source: d.source || "camera", tower:d.source==="capture"?d.tower:null, streamUrl: d.source === "network" ? d.streamUrl : "", date: Date.now() };
     st.busy = true;
     S.createCase(c).then(function () { return S.setActive(c.id); }).then(function () {
       st.busy = false; st.c = c; st.previewRev = -1; st.needCheck = false; st.tray = []; st.ask = [];
@@ -356,11 +374,11 @@
     var c = st.c; if (!c) return;
     var src = (c.meta && c.meta.source) || "camera";
     if (src !== "none" && !st.pipe) {
-      var cal = (st.settings.calibration || {})[src === "network" || src === "capture" ? src : "camera"] || null;
+      var cal = (st.settings.calibration || {})[src==="capture" ? "capture:"+c.meta.tower : src==="network" ? src : "camera"] || null;
       st.det = { mode: cal && cal.quad ? "saved" : "auto", hits: 0, cand: null, at: 0, warn: {} };
       st.pipe = new C.Pipeline({ caseId: c.id, quad: cal && cal.quad, mask: cal && cal.mask, onStatus: function () { paintChips(); detectTick(); paintVf(); }, onFrame: function (f) { var l = $("erpLost"); if (l) l.hidden = !!f; } });
       var spec = src === "network" ? { kind: "whep", url: c.meta.streamUrl, label: "Network video" } :
-        (src === "capture" ? { kind: "native", label: "Capture device" } : { kind: "camera", label: "Phone camera" });
+        (src === "capture" ? { kind: "native", deviceId:c.meta.tower, label: "Capture device" } : { kind: "camera", label: "Phone camera" });
       st.src = spec;
       st.pipe.start(spec).then(function () { mountVideo(); }, function (e) { toast(C.errorText(e)); paintChips(); });
     } else if (st.pipe) { mountVideo(); }
@@ -446,8 +464,17 @@
   function startVoice() {
     var c = st.c;
     var mic = micPref();
+    var language = (c.meta && c.meta.lang) || "en";
+    var key = (st.settings || {}).voiceModel;
+    var selected = key && V.voiceModels().filter(function (m) { return m.key === key; })[0];
+    if (key && !selected) toast("Saved model unavailable. Using Automatic.");
+    if (selected && selected.language && selected.language !== language) {
+      toast("The selected model does not support this language. Using Automatic.");
+      selected = null;
+    }
     st.voice = new V.Session({
-      language: (c.meta && c.meta.lang) || "en",
+      language: language,
+      model: selected ? selected.key : null,
       clock: st.pipe ? st.pipe.clock : null,      // speech times go on the capture clock when the build reports them
       allowBluetooth: mic.bt,
       inputUID: mic.uid,
@@ -480,16 +507,17 @@
     if (st.needCheck) return;   // nothing is added until the patient is confirmed again
     var res = M.addUtterance(c, u);
     if (!res.utterance) return;
-    res.effects.forEach(function (e) { handleEffect(e, res.utterance); });
+    var multiple=res.effects.filter(function (e) { return e.type==="finding"; }).length>1;
+    res.effects.forEach(function (e) { handleEffect(e, res.utterance, multiple); });
     save(); paintFindings(); paintHeard(); paintAsk(); paintTray();
   }
-  function handleEffect(e, ut) {
+  function handleEffect(e, ut, multiple) {
     if (e.type === "command") return runCommand(e.command);
     if (e.type === "ask") { st.ask.push(e); return; }
     if (e.type === "finding") {
       var f = M.findingById(st.c, e.findingId);
       if (!f || f.polarity !== "present" || !st.pipe) return;
-      photoForFinding(f, ut);
+      photoForFinding(f, multiple ? { timing:"none" } : ut);
     }
   }
   function runCommand(cmd) {
@@ -513,6 +541,7 @@
     }
     if (r.status === "none") return;
     var stamp = p.now();
+    if (ut.epoch!=null && ut.epoch!==stamp.epoch) return;
     p.pin(stamp.t, stamp.epoch, "tray-" + f.id);
     var frames = p.ring.window(stamp.t - 30000, stamp.t, stamp.epoch);
     var sc = Y.scenes(frames).slice(-4).map(function (s) {
@@ -534,6 +563,7 @@
       return out.blob.arrayBuffer().then(function (buf) {
         var key = "img-" + M.randHex(8);
         return S.putBlob(cid, key, new Uint8Array(buf), "jpeg").then(function () {
+          if (st.c!==c || st.signing || c.status==="signed") return null;
           var ph = M.addPhoto(st.c, { source: out.origin === "digital" ? "digital" : "monitor-photo", t: fr.t, epoch: fr.epoch, caseId: cid, hash: fr.metrics && fr.metrics.dhash,
             quality: fr.metrics ? { score: fr.metrics.score, warnings: fr.metrics.warnings } : null, crop: { w: out.width, h: out.height }, transform: out.transform, storeKey: key, origin: origin });
           save(); paintTray(); paintFindings();
@@ -663,7 +693,7 @@
   }
   function saveCorners(clear) {
     var p = st.pipe, cal = st.calib; st.calib = null;
-    var key = st.src && st.src.kind === "whep" ? "network" : (st.src && st.src.kind === "native" ? "capture" : "camera");
+    var key = st.src && st.src.kind === "whep" ? "network" : (st.src && st.src.kind === "native" ? "capture:"+st.src.deviceId : "camera");
     var all = st.settings.calibration || {};
     if (clear) { delete all[key]; if (p) p.quad = null; if (st.det) st.det.mode = "whole"; }
     else if (cal && Y.quadArea(cal.quad) > 0.05 * cal.vw * cal.vh) { all[key] = { quad: cal.quad, at: Date.now() }; if (p) { p.quad = cal.quad; p.prevLuma = null; } if (st.det) st.det.mode = "manual"; }
@@ -722,8 +752,8 @@
       '<button class="erp-btn erp-danger" data-act="fremove" data-id="' + f.id + '">Remove</button></div>', { finding: f.id });
     fillThumbs();
   }
-  function sel(id, label, opts, val, blank) {
-    return '<label class="erp-field"><span>' + esc(label) + '</span><select id="' + id + '">' + (blank ? '<option value=""' + (val ? "" : " selected") + ">Choose</option>" : "") +
+  function sel(id, label, opts, val, blank, name) {
+    return '<label class="erp-field"><span>' + esc(label) + '</span><select id="' + id + '"' + (name ? ' name="' + esc(name) + '"' : '') + '>' + (blank ? '<option value=""' + (val ? "" : " selected") + ">Choose</option>" : "") +
       opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === val ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></label>";
   }
   function readFindingForm(f) {
@@ -878,7 +908,7 @@
   function makePdf() {
     var c = st.c; if (!c) return;
     var r = M.reportModel(c);
-    var imgs = {}, cid = c.id;
+    var imgs = {}, cid = c.id, revision=c.revision;
     P.load().then(function () {
       return Promise.all(r.figures.map(function (f) {
         var ph = M.photoById(c, f.photoId); if (!ph) return null;
@@ -886,6 +916,7 @@
       }));
     }).then(function () {
       var s = st.settings || {};
+      if (st.c!==c || c.revision!==revision) throw new Error("report-changed");
       var doc = P.build({ report: r, header: headerFor(c), brand: { name: s.hospital, unit: s.unit, address: s.address, phone: s.phone, logo: s.logo, footer: s.footer }, images: imgs, validated: VALIDATED });
       S.audit("pdf-exported", cid, { revision: r.revision });
       return P.share(P.bytesOf(doc), P.fileName(r));
@@ -917,17 +948,32 @@
     if (!name) { toast("Enter the name of the person signing."); return; }
     if (st.previewRev !== c.revision) { renderSign(); return; }
     var pin = $("erpPin") ? $("erpPin").value : "";
+    var reviewed=c.revision;
     L.confirmIdentity("Sign the endoscopy report", pin).then(function (r) {
       if (!r || !r.ok) { toast((r && r.text) || "Not confirmed."); return; }
-      var res = M.sign(c, { name: name, reg: reg }, { identityConfirmed: true, authenticated: true, pdfReviewed: st.previewRev === c.revision, method: L.method(), validationBuild: !VALIDATED });
+      if (st.signing || st.c!==c || reviewed!==c.revision || st.previewRev!==c.revision ||
+          c.status==="signed" || $("erpIdOk")!==ok || !ok.checked) return;
+      var signed=JSON.parse(JSON.stringify(c));
+      var res = M.sign(signed, { name: name, reg: reg }, { identityConfirmed: true, authenticated: true, pdfReviewed: st.previewRev === c.revision, method: L.method(), validationBuild: !VALIDATED });
       if (!res.ok) { toast(res.reason === "unresolved" ? "Some items still need resolving." : "The report could not be signed."); renderReview(); return; }
       // A signed report takes nothing more: stop the camera and microphone now, not after the save, so they never run on
       // past signing (and stay stopped if the save fails).
       stopLive();
       st.settings.signatory = name; st.settings.reg = reg; S.setSetting("brand", stripCal(st.settings)).catch(function () {});
-      saveNow().then(function () { S.audit("case-signed", c.id, { revision: c.revision }); return S.setActive(null); }).then(function () {
+      if (st.saveT) { G.clearTimeout(st.saveT); st.saveT=0; }
+      st.signing=true;
+      S.saveCase(signed).then(function () {
+        st.signing=false;
+        S.audit("case-signed", signed.id, { revision:signed.revision });
+        if (st.c!==c) return;
+        st.c=signed; S.setActive(null).catch(function () {});
         toast("Signed."); renderPreview();
-      }, function () { toast("Signed, but saving failed. Do not close the app; try Open PDF to keep a copy."); renderPreview(); });
+      }, function () {
+        st.signing=false;
+        if (st.c!==c) return;
+        save(); st.previewRev=-1; renderReview();
+        toast("Signing failed. Check photos and storage, then preview again.");
+      });
     });
   }
   function stripCal(s) { var o = {}; Object.keys(s || {}).forEach(function (k) { if (k !== "calibration") o[k] = s[k]; }); return o; }
@@ -940,21 +986,30 @@
     var why = String(($("erpAmendWhy") || {}).value || "").trim(); if (!why) { toast("Give a reason."); return; }
     var old = st.c, next = M.amend(old, { name: (st.settings && st.settings.signatory) || "" }, why); if (!next) return;
     closeSheet();
-    S.saveCase(old).then(function () { return S.createCase(next); }).then(function () { st.c = next; st.previewRev = -1; dropUrls(); return copyBlobs(old, next); }).then(function () { renderReview(); }, function () { toast("The amendment could not be created."); });
-  }
-  // The amendment keeps its own encrypted copies of the photographs, so each case stays separate.
-  function copyBlobs(from, to) {
-    return Promise.all(to.photos.map(function (p) {
-      return S.getBlob(from.id, p.storeKey).then(function (b) { if (b) return S.putBlob(to.id, p.storeKey, b, "jpeg"); });
-    })).then(function () { to.photos.forEach(function (p) { p.caseId = to.id; }); return S.saveCase(to); });
+    S.createAmendment(old,next).then(function () {
+      if (st.c !== old) return;
+      st.c=next; st.previewRev=-1; dropUrls(); renderReview();
+    }, function () { toast("Amendment failed. Check the original photos and available storage."); });
   }
 
+
   /* ---------- settings ---------- */
+  function voiceSettings(key) {
+    var models = V.voiceModels();
+    var choices = [["", "Automatic"]].concat(models.map(function (m) { return [m.key, m.label]; }));
+    var missing = key && !models.some(function (m) { return m.key === key; });
+    return '<h2 class="erp-h2">Dictation</h2>' +
+      sel("erpVoiceModel", "Offline voice model", choices, missing ? "" : key || "", false, "voiceModel") +
+      '<p class="erp-small erp-mut">' + (missing ? "Your previous model is unavailable. " : "") +
+      (models.length ? "Missing models download when you start dictation. Other languages use Automatic if the model supports only one language." :
+        "No downloadable models are available in this build.") + "</p>";
+  }
   function renderSettings() {
     st.view = "settings";
     var s = st.settings || {};
     paint(top("Back to reports", "Report settings", "No patient details here") +
       '<form class="erp-scroll" id="erpSetForm"><div class="erp-col">' +
+      voiceSettings(s.voiceModel) +
       '<h2 class="erp-h2">Letterhead</h2>' + field("hospital", "Hospital name", s.hospital || "") + field("unit", "Department or unit", s.unit || "") +
       field("address", "Address", s.address || "") + field("phone", "Phone", s.phone || "") + field("footer", "Footer line", s.footer || "") +
       '<label class="erp-field"><span>Logo (PNG or JPEG, small)</span><input type="file" id="erpLogo" accept="image/png,image/jpeg"></label>' +
@@ -969,10 +1024,9 @@
     S.auditLines(50).then(function (lines) { var u = $("erpAudit"); if (u) u.innerHTML = lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") || "<li>Nothing yet.</li>"; }, function () {});
   }
   function saveSettings(form) {
-    var s = st.settings || {};
+    var s = stripCal(st.settings);
     Array.prototype.forEach.call(form.elements, function (e) { if (!e.name) return; if (e.type === "radio") { if (e.checked) s[e.name] = Number(e.value); } else if (e.type !== "file") s[e.name] = String(e.value || "").trim(); });
-    st.settings = s;
-    S.setSetting("brand", stripCal(s)).then(function () { toast("Saved."); renderHub(); }, function () { toast("Settings could not be saved."); });
+    S.setSetting("brand", s).then(function () { s.calibration = (st.settings || {}).calibration || {}; st.settings = s; toast("Saved."); renderHub(); }, function () { toast("Settings could not be saved."); });
   }
   function readLogo(input) {
     var f = input.files && input.files[0]; if (!f) return;
@@ -1026,6 +1080,7 @@
 
   /* ---------- events ---------- */
   function onClick(ev) {
+    if (st.signing) return;
     var b = ev.target.closest ? ev.target.closest("[data-act]") : null; if (!b || b.disabled) return;
     var act = b.getAttribute("data-act"), id = b.getAttribute("data-id");
     var c = st.c;
@@ -1085,7 +1140,7 @@
         '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="nophotoyes" data-id="' + esc(id) + '">Save</button><button class="erp-btn" data-act="closesheet">Cancel</button></div>');
     }
     if (act === "nophotoyes") { M.setNoPhotoReason(c, id, ($("erpNoPh") || {}).value); save(); closeSheet(); refresh(); return; }
-    if (act === "delphoto") { M.removePhoto(c, id, "clinician"); var ph = M.photoById(c, id); if (ph && ph.storeKey) S.deleteBlob(c.id, ph.storeKey).catch(function () {}); save(); renderReview(); return; }
+    if (act === "delphoto") { if (!c || c.status==="signed") return; M.removePhoto(c, id, "clinician"); var ph = M.photoById(c, id); if (ph && ph.storeKey) S.saveCase(c).then(function () { return S.deleteBlob(c.id, ph.storeKey); }).catch(function () { toast("Photo removal could not be saved."); }); else save(); renderReview(); return; }
     if (act === "addfinding") {
       return openSheet('<h2 class="erp-h2">Add a finding</h2><label class="erp-field"><span>As you would say it</span><input id="erpAddIn" placeholder="for example: bulb, two erosions"></label>' +
         '<div class="erp-row2"><button class="erp-btn erp-pri" data-act="addyes">Add</button><button class="erp-btn" data-act="closesheet">Cancel</button></div>');
@@ -1113,7 +1168,10 @@
   function onChange(ev) {
     var t = ev.target, c = st.c;
     if (t.id === "erpLogo") return readLogo(t);
-    if (t.name === "source") { var n = $("erpNet"); if (n) n.hidden = t.value !== "network"; return; }
+    if (t.name === "source") {
+      var box=$("erpTowerBox");
+      if (box) { box.hidden=t.value!=="capture"; if (!box.hidden) refreshTower(); }
+      var n = $("erpNet"); if (n) n.hidden = t.value !== "network"; return; }
     if (!c || c.status === "signed") return;
     if (t.getAttribute && t.getAttribute("data-site")) { M.setSite(c, t.getAttribute("data-site"), t.value, "clinician"); save(); renderReview(); return; }
     if (t.getAttribute && t.getAttribute("data-field")) { M.setField(c, t.getAttribute("data-field"), String(t.value || "").trim(), "clinician"); save(); return; }

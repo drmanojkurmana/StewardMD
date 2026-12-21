@@ -1,0 +1,108 @@
+{
+ "id": "brucellosis",
+ "title": "Brucellosis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Brucellosis",
+  "Undulant fever",
+  "Malta fever",
+  "Bang disease"
+ ],
+ "summary": "Always treat brucellosis with a prolonged (>=6-week) dual-antibiotic regimen, doxycycline plus gentamicin (or rifampicin), to prevent high relapse rates, screen for focal osteoarticular/cardiac/CNS disease, and substitute TMP-SMX plus rifampicin in young children (<8 yr) and pregnant women.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Zoonosis acquired from unpasteurised milk/dairy or livestock contact (veterinarians, farmers, abattoir workers, endemic in rural India).",
+    "Subacute/chronic undulating fever, drenching malodorous night sweats, arthralgias, malaise, weight loss, hepatosplenomegaly, and lymphadenopathy.",
+    "Common focal complications: sacroiliitis/spondylitis (lumbar back pain, mimics spinal TB!), peripheral arthritis, epididymo-orchitis, endocarditis (leading cause of death), and neurobrucellosis."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Ask specifically about unpasteurised milk/cheese consumption and cattle/goat/sheep contact in any patient with PUO or sacroiliitis.",
+    "Draw 2 to 3 sets of blood cultures BEFORE antibiotics (alert lab for prolonged incubation and biosafety precautions, Brucella is a lab-acquired hazard!).",
+    "Examine spine, sacroiliac joints, testes, heart (new murmur -> echo for endocarditis), and neurological status to rule out focal/complicated disease.",
+    "Start combination therapy (NEVER monotherapy) once suspected/confirmed."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Blood cultures (and bone marrow culture if chronic/prior antibiotics) + Brucella standard agglutination test (SAT >=1:160 in non-endemic, >=1:320 in endemic areas, or 4-fold rise) and Brucella IgM/IgG ELISA.",
+    "CBC (cytopenias/leukopenia common), LFT (mild transaminitis), ESR/CRP.",
+    "MRI spine if back pain (spondylitis), transthoracic/transoesophageal echo if murmur or persistent bacteraemia (endocarditis), CSF study if CNS signs."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Uncomplicated adult brucellosis (6 weeks): Doxycycline x 6 weeks PLUS Gentamicin IV/IM x 7 to 14 days (or Streptomycin IM x 14 to 21 days, lowest relapse rate); all-oral alternative: Doxycycline + Rifampicin x 6 weeks (NOTE: in India, avoid rifampicin unless active TB is excluded, to prevent rifampicin-resistant TB!).",
+    "Spondylitis/osteoarticular: Doxycycline + Rifampicin (or FQ) for >=3 months + initial Gentamicin 7 to 14 days.",
+    "Neurobrucellosis or endocarditis: Triple therapy (Doxycycline + Rifampicin + Ceftriaxone IV or TMP-SMX) for 3 to 6+ months (+ valve surgery for endocarditis)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Suspected Brucella endocarditis, neurobrucellosis, spinal epidural abscess/cord compression, or severe sepsis (urgent hospital admission).",
+    "Infectious disease consultation for spondylitis, pregnancy, relapse, or lab-confirmed cases."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Treating brucellosis with a single antibiotic or for only 1 to 2 weeks (relapse rate exceeds 30 to 50%).",
+    "Using rifampicin-based brucellosis therapy in India without first ruling out concurrent TB.",
+    "Failing to warn microbiology lab staff of suspected Brucella (high risk of laboratory-acquired aerosol infection)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Adult 1st-line (uncomplicated)",
+   "dose": "Doxycycline 100 mg PO BID x 6 weeks PLUS Gentamicin 5 mg/kg IV/IM OD x 7 to 14 days (or Streptomycin 1 g IM OD x 14 to 21 days)."
+  },
+  {
+   "name": "Adult all-oral alternative (exclude TB first in India)",
+   "dose": "Doxycycline 100 mg PO BID + Rifampicin 600 to 900 mg PO OD x 6 weeks."
+  },
+  {
+   "name": "Child >=8 years",
+   "dose": "Doxycycline 2.2 mg/kg/dose (max 100 mg) PO BID x 6 wk + Rifampicin 15 to 20 mg/kg/day (max 600 to 900 mg) PO OD x 6 wk (or Gentamicin 5 mg/kg IV/IM OD x 7 to 10 d)."
+  },
+  {
+   "name": "Child <8 years (avoid doxycycline)",
+   "dose": "TMP-SMX (TMP 8 to 10 mg/kg/day PO div BID, max 320 mg TMP/day) + Rifampicin 15 to 20 mg/kg/day PO OD x 6 weeks (or Gentamicin x 7 d)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Doxycycline and rifampicin need NO renal adjustment; avoid/extend gentamicin interval and monitor troughs if CrCl <60 mL/min; halve TMP-SMX if CrCl 15 to 30."
+  },
+  {
+   "name": "Pregnancy (avoid doxycycline & aminoglycosides)",
+   "dose": "Rifampicin 600 to 900 mg PO OD x 6 weeks PLUS TMP-SMX 160/800 mg PO BID x 6 weeks (in 2nd trimester; avoid TMP-SMX near term/1st trimester, use Rifampicin + Ceftriaxone or specialist ID guidance)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "PLoS Med",
+   "title": "Perspectives for the treatment of brucellosis in the 21st century: the Ioannina recommendations",
+   "year": 2007,
+   "url": "https://doi.org/10.1371/journal.pmed.0040317"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

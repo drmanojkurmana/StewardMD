@@ -64,7 +64,7 @@ const HANDLER = readFileSync(new URL("../functions/api/ai/[[path]].js", import.m
 
 test("the answer cache is consulted BEFORE the live-stream early return", () => {
   const cache = HANDLER.indexOf("// \u2500\u2500 Answer cache (flag MAIK_ANSWER_CACHE");
-  const stream = HANDLER.indexOf("if (wantStream && liveStream) {");
+  const stream = HANDLER.indexOf("if (wantStream && liveStream");
   assert.ok(cache > 0, "answer-cache block not found in the handler");
   assert.ok(stream > 0, "live-stream block not found in the handler");
   assert.ok(cache < stream, "the answer cache must be read before /explain can return a live stream");

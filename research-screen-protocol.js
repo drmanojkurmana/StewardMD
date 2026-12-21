@@ -66,6 +66,10 @@
     var s = D.createElement("style");
     s.id = "rmdProtocolCss";
     s.textContent = [
+      "#researchMD .rmd-proto-screen { padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); }",
+      "#researchMD .rmd-proto-screen .rmd-modal-footer { position: sticky; bottom: 0; background: var(--rmd-panel); z-index: 2; padding: 12px 0 max(20px, env(safe-area-inset-bottom, 0px)); margin-top: 8px; border-top: 1px solid var(--rmd-line); }",
+      "#researchMD #rmdProtoErr { margin: 8px 0 4px; scroll-margin-bottom: 96px; }",
+      "#researchMD #rmdProtoErr:empty { display: none; }",
       "#researchMD .rmd-proto-screen .rmd-chip { min-height: 44px; padding: 8px 14px; display: inline-flex; align-items: center; }",
       "#researchMD .rmd-proto-screen .rmd-btn-close, #researchMD .rmd-proto-screen .rmd-icon-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }",
       "#researchMD .rmd-proto-screen input[type=text], #researchMD .rmd-proto-screen textarea, #researchMD .rmd-proto-screen select { min-height: 44px; }",
@@ -299,6 +303,18 @@
       });
     }).catch(function (err) {
       if (mySeq !== seq) return;
+      var curProj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
+      var isLocalTut = curProj && (curProj.tutorial || curProj.practice || !curProj.serverId);
+      var status = (err && (err.status || err.statusCode)) || 0;
+      if (isLocalTut && (status === 403 || status === 404)) {
+        st.protocol = null;
+        st.versions = [];
+        st.error = null;
+        st.loading = false;
+        st.loaded = true;
+        render(container);
+        return;
+      }
       st.loading = false;
       st.loaded = true;
       st.error = err;
@@ -370,7 +386,7 @@
     if (st.announce) {
       h.push('<div class="rmd-banner rmd-banner-info" aria-live="polite">' + esc(st.announce) + '</div>');
     }
-    if (st.error) h.push(p2().errHtml(st.error, "proto-retry"));
+    if (st.error) h.push(p2().errHtml(st.error, st.error.code === "invalid_protocol" ? null : "proto-retry"));
     if (st.loading) h.push(p2().loadingHtml("Loading protocol"));
 
     if (st.viewedVersion != null && st.viewedProtocol) {
@@ -390,6 +406,17 @@
       if (canEdit) h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="proto-create">' +
         (topicReady ? "Create Protocol from your topic" : "Create Protocol") + '</button>');
       else h.push('<p class="rmd-muted">Only an owner or editor can create the protocol.</p>');
+      if (!primaryProj) {
+        h.push('<div class="rmd-card" style="margin-top:14px;text-align:left;" data-rmd-prospero-guide="1">');
+        h.push('  <h4 style="margin:0 0 6px;">PROSPERO Registration Guide (No ID Yet?)</h4>');
+        h.push('  <p class="rmd-muted" style="margin:0 0 6px;"><strong>What PROSPERO is:</strong> The international prospective register for systematic reviews (NIHR/York). Journals require registration before screening starts.</p>');
+        h.push('  <ol style="margin:0 0 6px;padding-left:18px;font-size:13px;">');
+        h.push('    <li>Tap <strong>Create Protocol</strong> above to draft your PICO, eligibility, and outcomes here first.</li>');
+        h.push('    <li>Register free at <strong>crd.york.ac.uk/prospero</strong> and paste your real <code>CRD420...</code> ID once issued.</li>');
+        h.push('    <li><strong>Never invent an ID:</strong> if you have not registered yet, leave PROSPERO blank and note it honestly in your manuscript.</li>');
+        h.push('  </ol>');
+        h.push('</div>');
+      }
       h.push('</div>');
     }
 
@@ -439,12 +466,12 @@
     h.push('<div class="rmd-form-card">');
     h.push('<div class="rmd-detail-header"><h3 class="rmd-detail-title">' + (st.protocol && !st.startingNew ? "Edit Protocol (saves as v" + ((st.protocol.version || 1) + 1) + ")" : "New Protocol") + '</h3>');
     h.push('<button type="button" class="rmd-btn-close" data-rmd="proto-cancel" aria-label="Cancel editing">&times;</button></div>');
-    h.push('<form id="rmdProtoForm" class="rmd-form">');
+    h.push('<form id="rmdProtoForm" class="rmd-form" novalidate>');
 
     if (canEdit && st.ai) h.push(SMD.ai.barHtml(st.ai, { task: "protocol", label: "protocol" }));
 
     h.push('<div class="rmd-field"><label for="rmd_proto_title">' + (primaryProj ? "Study Title" : "Review Title") + '</label>');
-    h.push('<input type="text" id="rmd_proto_title" maxlength="240" value="' + esc(d.title) + '" placeholder="' + (obsProj ? "e.g. Sleep quality and bedtime screen time among medical students…" : "e.g. BCG vaccination for tuberculosis prevention…") + '" autocomplete="off">' + SMD.ai.noteHtml(st.ai, "title") + '</div>');
+    h.push('<input type="text" id="rmd_proto_title" maxlength="240" value="' + esc(d.title) + '" placeholder="' + (obsProj ? "e.g. Screen time and sleep quality" : "e.g. BCG vaccine for TB prevention") + '" autocomplete="off">' + SMD.ai.noteHtml(st.ai, "title") + '</div>');
 
     h.push('<div class="rmd-field"><span class="rmd-section-label">Question Framework</span>');
     h.push('<div class="rmd-filter-tabs" role="group" aria-label="Question framework">');
@@ -454,47 +481,49 @@
 
     h.push('<div class="rmd-form-row">');
     h.push('<div class="rmd-field"><label for="rmd_proto_pop">Population (who was studied) <span class="rmd-req">*</span></label>');
-    h.push('<textarea id="rmd_proto_pop" data-rmd-pico="population" rows="2" maxlength="2000" placeholder="' + (obsProj ? "e.g. Undergraduate medical students aged 18 to 25 years…" : "e.g. Adults with latent tuberculosis infection…") + '">' + esc(d.population) + '</textarea>' + SMD.ai.noteHtml(st.ai, "population") + '</div>');
+    h.push('<textarea id="rmd_proto_pop" data-rmd-pico="population" rows="2" maxlength="2000" placeholder="' + (obsProj ? "e.g. Medical students aged 18-25" : "e.g. Adults with latent TB") + '">' + esc(d.population) + '</textarea>' + SMD.ai.noteHtml(st.ai, "population") + '</div>');
     h.push('<div class="rmd-field"><label for="rmd_proto_int">' + (peco ? "Exposure (what people were exposed to)" : "Intervention (what was given or done)") + ' <span class="rmd-req">*</span></label>');
-    h.push('<textarea id="rmd_proto_int" data-rmd-pico="intervention" rows="2" maxlength="2000" placeholder="' + (peco ? "e.g. Bedtime smartphone screen time >= 2 hours/night…" : "e.g. BCG vaccination at birth…") + '">' + esc(d.intervention) + '</textarea>' + SMD.ai.noteHtml(st.ai, "intervention") + '</div>');
+    h.push('<textarea id="rmd_proto_int" data-rmd-pico="intervention" rows="2" maxlength="2000" placeholder="' + (peco ? "e.g. Screen time >= 2 hrs/night" : "e.g. BCG vaccine at birth") + '">' + esc(d.intervention) + '</textarea>' + SMD.ai.noteHtml(st.ai, "intervention") + '</div>');
     h.push('</div>');
     h.push('<div class="rmd-form-row">');
     h.push('<div class="rmd-field"><label for="rmd_proto_cmp">' + (peco ? "Comparator (the unexposed group)" : "Comparison (what it was compared with)") + '</label>');
-    h.push('<textarea id="rmd_proto_cmp" data-rmd-pico="comparison" rows="2" maxlength="2000" placeholder="' + (peco ? "e.g. Bedtime screen time < 2 hours/night…" : "e.g. No vaccination or placebo…") + '">' + esc(d.comparison) + '</textarea>' + SMD.ai.noteHtml(st.ai, "comparison") + '</div>');
+    h.push('<textarea id="rmd_proto_cmp" data-rmd-pico="comparison" rows="2" maxlength="2000" placeholder="' + (peco ? "e.g. Screen time < 2 hrs/night" : "e.g. No vaccine or placebo") + '">' + esc(d.comparison) + '</textarea>' + SMD.ai.noteHtml(st.ai, "comparison") + '</div>');
     h.push('<div class="rmd-field"><label for="rmd_proto_out">Outcome (what was measured) <span class="rmd-req">*</span></label>');
-    h.push('<textarea id="rmd_proto_out" data-rmd-pico="outcome" rows="2" maxlength="2000" placeholder="' + (obsProj ? "e.g. Poor sleep quality (PSQI global score > 5)…" : "e.g. Incidence of active tuberculosis…") + '">' + esc(d.outcome) + '</textarea>' + SMD.ai.noteHtml(st.ai, "outcome") + '</div>');
+    h.push('<textarea id="rmd_proto_out" data-rmd-pico="outcome" rows="2" maxlength="2000" placeholder="' + (obsProj ? "e.g. Poor sleep (PSQI > 5)" : "e.g. Active TB incidence") + '">' + esc(d.outcome) + '</textarea>' + SMD.ai.noteHtml(st.ai, "outcome") + '</div>');
     h.push('</div>');
 
-    h.push(fieldListHtml("Eligibility Criteria (who can be included) *", "eligibility", d.eligibility, primaryProj ? "e.g. Enrolled students providing informed consent…" : "e.g. Randomized or quasi-randomized trials…", 500));
+    h.push(fieldListHtml("Eligibility Criteria (who can be included) *", "eligibility", d.eligibility, primaryProj ? "e.g. Consented adult patients" : "e.g. Randomized trials only", 500));
     h.push(SMD.ai.noteHtml(st.ai, "eligibility"));
 
     h.push('<div class="rmd-field"><label for="rmd_proto_primary">Primary Outcome (the main result measured) <span class="rmd-req">*</span></label>');
-    h.push('<input type="text" id="rmd_proto_primary" data-rmd-out="primary" maxlength="500" value="' + esc(d.primary) + '" placeholder="' + (obsProj ? "e.g. Poor sleep quality (PSQI global score > 5)…" : "e.g. Confirmed tuberculosis at any follow-up…") + '" autocomplete="off">' + SMD.ai.noteHtml(st.ai, "primary") + '</div>');
-    h.push(fieldListHtml("Secondary Outcomes (other results measured)", "secondary", d.secondary, "e.g. All-cause mortality…", 500));
+    h.push('<input type="text" id="rmd_proto_primary" data-rmd-out="primary" maxlength="500" value="' + esc(d.primary) + '" placeholder="' + (obsProj ? "e.g. Poor sleep (PSQI > 5)" : "e.g. Confirmed TB at follow-up") + '" autocomplete="off">' + SMD.ai.noteHtml(st.ai, "primary") + '</div>');
+    h.push(fieldListHtml("Secondary Outcomes (other results measured)", "secondary", d.secondary, "e.g. All-cause mortality", 500));
     h.push(SMD.ai.noteHtml(st.ai, "secondary"));
-    h.push(fieldListHtml("Time Points (when outcomes were measured)", "timePoints", d.timePoints, "e.g. 12 months…", 200));
+    h.push(fieldListHtml("Time Points (when outcomes were measured)", "timePoints", d.timePoints, "e.g. 12 months", 200));
     h.push(SMD.ai.noteHtml(st.ai, "timePoints"));
-    h.push(fieldListHtml("Planned Subgroups (groups analysed separately)", "subgroups", d.subgroups, "e.g. Age under 5 years…", 500));
+    h.push(fieldListHtml("Planned Subgroups (groups analysed separately)", "subgroups", d.subgroups, "e.g. Age under 5 years", 500));
     h.push(SMD.ai.noteHtml(st.ai, "subgroups"));
 
     var cmForm = cleanCoverMeta(d.coverMeta);
     h.push('<details class="rmd-proto-cover-form" style="margin:12px 0;padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-fill);"' + ((cmForm.candidate || cmForm.guide || cmForm.department || cmForm.institution) ? ' open' : '') + '>');
     h.push('  <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">' + (primaryProj ? "Thesis Cover Page &amp; Institutional Details (for PDF export)" : "Cover Page &amp; Institutional Details (for PDF export)") + '</summary>');
     h.push('  <div class="rmd-form-row" style="margin-top:10px;">');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_cand">Candidate Name</label><input type="text" id="rmd_proto_cand" data-rmd-cover="candidate" maxlength="140" value="' + esc(cmForm.candidate) + '" placeholder="e.g. Dr. A. Resident, MD/MS Junior Resident"></div>');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_guide">Thesis Guide / Supervisor</label><input type="text" id="rmd_proto_guide" data-rmd-cover="guide" maxlength="160" value="' + esc(cmForm.guide) + '" placeholder="e.g. Prof. B. Senior Faculty, MD"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_cand">Candidate Name</label><input type="text" id="rmd_proto_cand" data-rmd-cover="candidate" maxlength="140" value="' + esc(cmForm.candidate) + '" placeholder="e.g. Dr. A. Resident"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_guide">Thesis Guide / Supervisor</label><input type="text" id="rmd_proto_guide" data-rmd-cover="guide" maxlength="160" value="' + esc(cmForm.guide) + '" placeholder="e.g. Prof. B. Faculty, MD"></div>');
     h.push('  </div>');
     h.push('  <div class="rmd-form-row">');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_coguide">Co-Guide (optional)</label><input type="text" id="rmd_proto_coguide" data-rmd-cover="coGuide" maxlength="160" value="' + esc(cmForm.coGuide) + '" placeholder="e.g. Dr. C. Associate Professor"></div>');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_dept">Department</label><input type="text" id="rmd_proto_dept" data-rmd-cover="department" maxlength="160" value="' + esc(cmForm.department) + '" placeholder="e.g. Department of General Medicine"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_coguide">Co-Guide (optional)</label><input type="text" id="rmd_proto_coguide" data-rmd-cover="coGuide" maxlength="160" value="' + esc(cmForm.coGuide) + '" placeholder="e.g. Dr. C. Assoc. Prof."></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_dept">Department</label><input type="text" id="rmd_proto_dept" data-rmd-cover="department" maxlength="160" value="' + esc(cmForm.department) + '" placeholder="e.g. General Medicine"></div>');
     h.push('  </div>');
     h.push('  <div class="rmd-form-row">');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_inst">Institution / Medical College</label><input type="text" id="rmd_proto_inst" data-rmd-cover="institution" maxlength="180" value="' + esc(cmForm.institution) + '" placeholder="e.g. Government Medical College & Hospital"></div>');
-    h.push('    <div class="rmd-field"><label for="rmd_proto_sess">Course &amp; Academic Session</label><input type="text" id="rmd_proto_sess" data-rmd-cover="session" maxlength="100" value="' + esc(cmForm.session) + '" placeholder="e.g. MD / MS / DNB (2025-2028)"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_inst">Institution / Medical College</label><input type="text" id="rmd_proto_inst" data-rmd-cover="institution" maxlength="180" value="' + esc(cmForm.institution) + '" placeholder="e.g. Govt. Medical College"></div>');
+    h.push('    <div class="rmd-field"><label for="rmd_proto_sess">Course &amp; Academic Session</label><input type="text" id="rmd_proto_sess" data-rmd-cover="session" maxlength="100" value="' + esc(cmForm.session) + '" placeholder="e.g. MD / DNB (2025-28)"></div>');
     h.push('  </div>');
     h.push('</details>');
 
-    h.push('<div class="rmd-modal-footer">');
+    h.push('<div id="rmdProtoErr" data-rmd-proto-err-box="1">' + (st.error && st.error.message ? '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-proto-inline-err="1">' + esc(st.error.message) + '</div>' : '') + '</div>');
+    h.push('<p class="rmd-muted" data-rmd-proto-autosave="1" style="margin:2px 0 4px;font-size:12px;">' + (st.dirty ? 'Unsaved draft autosaved on this phone. Tap Save to keep it as a version.' : 'Draft autosaves on this phone while you type.') + '</p>');
+    h.push('<div class="rmd-modal-footer" data-rmd-proto-footer="1">');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-cancel">Cancel</button>');
     if (canEdit) {
       h.push('<button type="submit" class="rmd-btn rmd-btn-primary" data-rmd="proto-save"' + (st.busy ? " disabled" : "") + '>' + (st.busy ? "Saving…" : (st.protocol && !st.startingNew ? "Save as Version " + ((st.protocol.version || 1) + 1) : "Create Draft Protocol")) + '</button>');
@@ -1156,7 +1185,9 @@
     h.push('<button type="button" class="rmd-btn-close" data-rmd="proto-lock-cancel" aria-label="Close dialog">&times;</button></div>');
     h.push('<p><strong>The protocol cannot be edited after locking.</strong> Screening will use this exact version. A timestamped hash of the content is stored for audit, and any later write to this version is rejected.</p>');
     h.push('<p class="rmd-muted">To change the question, eligibility or outcomes later, create a new protocol. Locking is one-way.</p>');
-    h.push('<div class="rmd-modal-footer">');
+    h.push('<div id="rmdProtoErr" data-rmd-proto-err-box="1">' + (st.error && st.error.message ? '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-proto-inline-err="1">' + esc(st.error.message) + '</div>' : '') + '</div>');
+    h.push('<p class="rmd-muted" data-rmd-proto-autosave="1" style="margin:2px 0 4px;font-size:12px;">' + (st.dirty ? 'Unsaved draft autosaved on this phone. Tap Save to keep it as a version.' : 'Draft autosaves on this phone while you type.') + '</p>');
+    h.push('<div class="rmd-modal-footer" data-rmd-proto-footer="1">');
     h.push('<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="proto-lock-cancel">Cancel</button>');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="proto-lock-confirm"' + (st.busy ? " disabled" : "") + '>' + (st.busy ? "Locking…" : "Lock Version " + (proto.version || 1)) + '</button>');
     h.push('</div></div></div>');
@@ -1197,12 +1228,50 @@
     return text;
   }
 
+  function protoDraftKey(pid) {
+    return "rmd_proto_unsaved_v1_" + String(pid || "");
+  }
+  function saveLocalProtoDraft(pid) {
+    if (!pid || !st.draft) return;
+    try {
+      if (G.localStorage) {
+        G.localStorage.setItem(protoDraftKey(pid), JSON.stringify({ draft: st.draft, framework: st.framework, ts: Date.now() }));
+      }
+    } catch (e) {}
+  }
+  function readLocalProtoDraft(pid) {
+    if (!pid) return null;
+    try {
+      if (!G.localStorage) return null;
+      var raw = G.localStorage.getItem(protoDraftKey(pid));
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return (parsed && parsed.draft && typeof parsed.draft === "object") ? parsed : null;
+    } catch (e) { return null; }
+  }
+  function clearLocalProtoDraft(pid) {
+    if (!pid) return;
+    try { if (G.localStorage) G.localStorage.removeItem(protoDraftKey(pid)); } catch (e) {}
+  }
+  function markProtoDirty(pid, container) {
+    st.dirty = true;
+    saveLocalProtoDraft(pid);
+    var note = container && container.querySelector ? container.querySelector('[data-rmd-proto-autosave="1"]') : null;
+    if (note) note.textContent = "Unsaved draft autosaved on this phone. Tap Save to keep it as a version.";
+  }
+
   function saveDraft(container, project) {
     var d = st.draft;
     var missing = validateDraft(d);
     if (missing.length) {
       st.error = { message: "Required before saving: " + missing.join(", ") + ".", code: "invalid_protocol" };
       render(container);
+      var scrollErr = function () {
+        var box = container.querySelector('#rmdProtoErr') || container.querySelector('.rmd-banner[role="alert"]');
+        if (box && box.scrollIntoView) { try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (se) {} }
+      };
+      scrollErr();
+      if (typeof setTimeout === "function") setTimeout(scrollErr, 30);
       return;
     }
     st.busy = true;
@@ -1228,7 +1297,9 @@
       st.protocol = data.protocol;
       st.editing = false;
       st.startingNew = false;
+      st.dirty = false;
       st.draft = null;
+      clearLocalProtoDraft(project && project.id);
       st.announce = "Saved protocol version " + (data.protocol.version || 1) + " as a draft.";
       st.versions = [data.protocol].concat((st.versions || []).filter(function (v) { return v && v.version !== data.protocol.version; }));
       st.loaded = true;
@@ -1376,20 +1447,41 @@
     on('[data-rmd="proto-retry"]', function () { reload(container); });
     on('[data-rmd="proto-create"]', function () {
       var savedTopic = savedTopicFor(project.id);
-      st.draft = savedTopic ? draftFromTopic(savedTopic) : emptyDraft();
-      st.framework = savedTopic
-        ? frameworkForTopic(savedTopic.topic)
-        : (isObservationalStudy(project) ? "PECO" : "PICO");
+      var autosaved = readLocalProtoDraft(project.id);
+      if (autosaved) {
+        st.draft = autosaved.draft;
+        st.framework = autosaved.framework || (isObservationalStudy(project) ? "PECO" : "PICO");
+        st.dirty = true;
+      } else {
+        st.draft = savedTopic ? draftFromTopic(savedTopic) : emptyDraft();
+        if (!String(st.draft.title || "").trim() && project && project.title) {
+          st.draft.title = String(project.title).trim();
+        }
+        st.framework = savedTopic
+          ? frameworkForTopic(savedTopic.topic)
+          : (isObservationalStudy(project) ? "PECO" : "PICO");
+        st.dirty = false;
+      }
       st.editing = true;
       st.startingNew = true;
       st.ai = SMD.ai.state();
-      st.announce = "";
+      st.announce = autosaved ? "Restored your unsaved protocol draft from this phone." : "";
       st.viewedVersion = null;
       st.viewedProtocol = null;
       render(container);
+      var scrollTopFn = function () {
+        var card = container.querySelector(".rmd-form-card") || container.querySelector("#rmd_proto_title");
+        if (card && card.scrollIntoView) { try { card.scrollIntoView({ block: "start" }); } catch (se) {} }
+      };
+      scrollTopFn();
+      if (typeof setTimeout === "function") setTimeout(scrollTopFn, 30);
     });
     on('[data-rmd="proto-edit"]', function () {
       st.draft = draftFromContent(st.protocol.content && st.protocol.content.title, st.protocol.content);
+      if (!String(st.draft.title || "").trim() && project && project.title) {
+        st.draft.title = String(project.title).trim();
+      }
+      st.dirty = false;
       st.editing = true;
       st.startingNew = false;
       st.ai = SMD.ai.state();
@@ -1397,11 +1489,18 @@
       render(container);
     });
     on('[data-rmd="proto-cancel"]', function () {
+      if (st.dirty && typeof G.confirm === "function") {
+        if (!G.confirm("Discard your unsaved protocol draft? If you leave without discarding, your draft stays autosaved on this phone.")) {
+          return;
+        }
+      }
       st.editing = false;
       st.startingNew = false;
+      st.dirty = false;
       st.draft = null;
       st.ai = null;
       st.error = null;
+      clearLocalProtoDraft(project && project.id);
       render(container);
     });
     on('[data-rmd="proto-lock"]', function () {
@@ -1485,6 +1584,12 @@
       st.viewedVersion = null;
       st.viewedProtocol = null;
       render(container);
+      var scrollTopFn = function () {
+        var card = container.querySelector(".rmd-form-card") || container.querySelector("#rmd_proto_title");
+        if (card && card.scrollIntoView) { try { card.scrollIntoView({ block: "start" }); } catch (se) {} }
+      };
+      scrollTopFn();
+      if (typeof setTimeout === "function") setTimeout(scrollTopFn, 30);
     });
 
     var versionBtns = container.querySelectorAll("[data-rmd-version]");
@@ -1528,17 +1633,18 @@
         return false;
       };
       var titleInput = form.querySelector("#rmd_proto_title");
-      if (titleInput) titleInput.oninput = function () { st.draft.title = this.value; SMD.ai.clearNote(st.ai, "title"); };
+      if (titleInput) titleInput.oninput = function () { st.draft.title = this.value; SMD.ai.clearNote(st.ai, "title"); markProtoDirty(project.id, container); };
       var picoFields = form.querySelectorAll("[data-rmd-pico]");
       for (var p = 0; p < picoFields.length; p++) {
         picoFields[p].oninput = function () {
           var k = this.getAttribute("data-rmd-pico");
           st.draft[k] = this.value;
           SMD.ai.clearNote(st.ai, k);
+          markProtoDirty(project.id, container);
         };
       }
       var primary = form.querySelector("[data-rmd-out='primary']");
-      if (primary) primary.oninput = function () { st.draft.primary = this.value; SMD.ai.clearNote(st.ai, "primary"); };
+      if (primary) primary.oninput = function () { st.draft.primary = this.value; SMD.ai.clearNote(st.ai, "primary"); markProtoDirty(project.id, container); };
       var listInputs = form.querySelectorAll("[data-rmd-list]");
       for (var l = 0; l < listInputs.length; l++) {
         listInputs[l].oninput = function () {
@@ -1546,6 +1652,7 @@
           var idx = parseInt(this.getAttribute("data-rmd-idx"), 10);
           st.draft[key][idx] = this.value;
           SMD.ai.clearNote(st.ai, key);
+          markProtoDirty(project.id, container);
         };
       }
       if (st.ai) {

@@ -3,7 +3,7 @@
  *   - MaiK answer strip (.maik-rfigs) renders thumbnail + fact text, loads local WebP, opens #smdImgLib viewer
  *   - PrepNucleus lesson (med-acs) renders linked figure (.pn-rfigs), loads local WebP, opens zoom viewer
  *   - CliniX pathway (copd) renders linked figure (.cx-redraw-fig)
- *   - Image Library shows base count (15,330) when off vs 22,308 when on
+ *   - Image Library shows base count (15,330) when off vs 22,334 when on
  *   - Image Library Procedure filter renders an animated procedure figure (800x450 WebP)
  *
  * USAGE: node test/run-redraw-figs-ui.mjs   (WEB_DIR=~/prep-data/imgbank/web)
@@ -220,7 +220,7 @@ async function setupContext(browser, dsf = 1) {
     const rel = url.pathname.replace(/^.*\/api\/prep\/bank\/figs-redraw\//, "");
     const safeRel = normalize(rel).replace(/^(\.\.[/\\])+/, "");
     // Exact copies (<book>-x/) and the small copies of the 2026-12-17 photos sit beside the older small ones.
-    const fp = [join(WEB_DIR, safeRel), join(WEB_DIR, "..", "exact", "web", safeRel), join(WEB_DIR, "..", "exact", "small", safeRel)].find(existsSync) || "";
+    const fp = [join(WEB_DIR, safeRel), join(WEB_DIR, "..", "exact", "web", safeRel), join(WEB_DIR, "..", "exact", "small", safeRel), join(WEB_DIR, "..", "p12", "web", safeRel)].find(existsSync) || "";
     if (!fp) {
       route.fulfill({ status: 404, body: "Not found: " + safeRel });
       return;
@@ -549,9 +549,9 @@ try {
     if (theme === "light") {
       await page.evaluate(() => SMD_IMGLIB.open());
       await page.waitForSelector("#smdImgLib .igl-count", { timeout: 10000 });
-      await page.waitForFunction(() => /22,308/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
-      ok(await page.evaluate(() => /22,308/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
-        `${theme}: Image Library shows 22,308 total with flag ON`);
+      await page.waitForFunction(() => /22,334/.test((document.querySelector("#smdImgLib .igl-count") || {}).textContent || ""), null, { timeout: 10000 });
+      ok(await page.evaluate(() => /22,334/.test(document.querySelector("#smdImgLib .igl-count").textContent)),
+        `${theme}: Image Library shows 22,334 total with flag ON`);
 
       // Image Library Procedure filter renders animated procedure figure
       await page.click('#smdImgLib .igl-sys[data-v="emergency-and-critical-care"]');
@@ -572,7 +572,7 @@ try {
           h: im ? im.naturalHeight : 0,
         };
       });
-      ok(procInfo.cards === 3 && /3 images/.test(procInfo.countText) && /\/figs-redraw\/procedures\/[a-z0-9_-]+\.webp/.test(procInfo.src) && procInfo.w === 800 && procInfo.h === 450,
+      ok(procInfo.cards === 5 && /5 images/.test(procInfo.countText) && /\/figs-redraw\/procedures\/[a-z0-9_-]+\.webp/.test(procInfo.src) && procInfo.w === 800 && procInfo.h === 450,
         `${theme}: Image Library Procedure filter renders animated procedure WebP (${procInfo.cards} cards, ${procInfo.w}x${procInfo.h})`);
       await assertAntiSave(page, "#smdImgLib .igl-grid", ".igl-card img", `${theme}: Image Library Procedure card`);
 

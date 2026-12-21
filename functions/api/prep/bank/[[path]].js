@@ -20,6 +20,8 @@
 
 import { identify, sha256hex } from "../../../_usage.js";
 import { cfgFlag, warmBillingCfg } from "../../../_billingcfg.js";
+import { moduleForBankPath, moduleAccess, subscriptionsLive } from "../../../_module_access.js";
+import { needsProBody } from "../../../_entitlement.js";
 import {
   isAllowedOrigin,
   corsHeaders,
@@ -106,6 +108,8 @@ const APP_RE = new RegExp("^app/(?:" + [
   // CliniX Heart and Lung sounds: AAC audio clips in .mp4 (tools/clinix-ausc-pack.mjs), one folder per lesson.
   "clinix\\/heart-sounds\\/audio\\/hs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
   "clinix\\/lung-sounds\\/audio\\/rs\\d{2}\\/[a-z0-9_-]{2,80}\\.mp4",
+  // AnatoMotion 3D geometry packs (tools/upload-app-media.mjs; the name carries the content hash).
+  "anatomotion\\/[a-z0-9-]{2,40}\\.[0-9a-f]{8}\\.bin\\.gz",
 ].join("|") + ")$");
 // On-phone search vectors (kb/ai/embed-local.js): the EmbeddingGemma disease vectors,
 // v<n>/kb/kb-vectors-q5.json (the id list plus dims/scale) and v<n>/kb/kb-vectors-q5.i8
@@ -175,7 +179,7 @@ function contentTypeFor(p, obj) {
   if (/\.png$/.test(p)) return "image/png";
   if (/\.jpe?g$/.test(p)) return "image/jpeg";
   if (/\.mp4$/.test(p)) return "video/mp4";
-  if (/\.i8$/.test(p)) return "application/octet-stream";
+  if (/\.(?:i8|bin\.gz)$/.test(p)) return "application/octet-stream";
   return "application/json; charset=utf-8";
 }
 
@@ -464,6 +468,21 @@ async function handleGet(ctx) {
       return notAllowed(401, proof.code || "app-proof-required", proof.message || "Valid app proof signature required");
     } else {
       console.warn("[bank-gate-shadow] would-deny: missing or invalid app proof", { path: p, code: proof.code });
+    }
+  }
+
+  // 5b. Module entitlement (functions/_module_access.js, owner 2026-12-19). A module's own files (app/<module>/...)
+  // are served only to an account that holds the module. Off until MODULE_SUBSCRIPTIONS_LIVE=1: no change today.
+  if (user && !user.guest && subscriptionsLive(env)) {
+    const mod = moduleForBankPath(p);
+    if (mod) {
+      const acc = await moduleAccess(env, reqObj, mod);
+      if (!acc.ok) {
+        return new Response(JSON.stringify(needsProBody(acc.gate, { module: mod })), {
+          status: 402,
+          headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+        });
+      }
     }
   }
 

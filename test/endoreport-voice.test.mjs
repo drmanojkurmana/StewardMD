@@ -225,3 +225,47 @@ test('the iOS Whisper change is opt-in and keeps the old event shape', () => {
   assert.deepEqual(order.slice(-3).join(','), 'liveHush,clockNow,audioInputs');
   assert.ok(/@objc func clockNow\(/.test(plug) && /@objc func audioInputs\(/.test(plug));
 });
+
+test('dictation keeps decimal measurements together across partial results',()=>{
+  const split=voiceWorld().w.ENDOREPORT_VOICE.sentences;
+  assert.equal(split('Antrum 1.').rest,'Antrum 1.');
+  assert.deepEqual([...split('Antrum 1.5 cm ulcer. Body normal.').done],['Antrum 1.5 cm ulcer.','Body normal.']);
+});
+
+test('invalid speech clocks cannot pick photos',()=>{
+  const V=voiceWorld().w.ENDOREPORT_VOICE;
+  for(const speechStartMs of [null,'',false,-1,NaN,Infinity,200]){
+    const event={speechStartMs,speechEndMs:100,epoch:1};
+    assert.equal(V.timingOf(event).kind,'none');
+    assert.equal(V.mapUptime(event,{offset:0},{now:()=>300}).kind,'none');
+  }
+});
+
+test('model choices follow published registry entries and exact keys', async () => {
+  const { w, fired } = voiceWorld({ clock: false });
+  const { N } = bridge();
+  w.SMD_NATIVE.WHISPER_MODELS = N.WHISPER_MODELS;
+  const V = w.ENDOREPORT_VOICE;
+  assert.equal(V.voiceModels().find(m => m.key === 'small.en-q5_1').language, 'en');
+  assert.ok(!V.voiceModels().some(m => m.key === 'hindi-small-q8_0'));
+  N.WHISPER_MODELS['Future-1'] = { file: 'new.bin', sha256: 'a'.repeat(64) };
+  assert.ok(V.voiceModels().some(m => m.key === 'Future-1'));
+  new V.Session({ model: 'Future-1' }).start();
+  await tick();
+  assert.equal(fired.opts.model, 'Future-1');
+  assert.equal(fired.opts.requireModel, true);
+});
+
+test('explicit selection downloads even when Small is installed', async () => {
+  const { N, W, calls } = bridge();
+  const downloaded = [];
+  W.isModelInstalled = async ({model}) => ({installed: model === 'small-q8_0'});
+  W.downloadModel = async ({model}) => downloaded.push(model);
+  N.transcribeWhisper({ model: 'large-v3-turbo-q5_0', requireModel: true });
+  await tick();
+  assert.deepEqual(downloaded, ['large-v3-turbo-q5_0']);
+  assert.equal(calls[0].model, downloaded[0]);
+  N.transcribeWhisper({ model: 'tiny-q5_1' });
+  await tick();
+  assert.equal(calls[1].model, 'small-q8_0');
+});

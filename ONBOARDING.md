@@ -76,7 +76,7 @@ guess-edit secrets.
 ## Live smoke tests still owed (couldn't run headless)
 - **MaiK (#328):** ask a comparison question → a markdown table renders; `[n]`
   citation chips appear and open the numbered sources footer; tokens stream in.
-  Kill-switch: `localStorage smd_maik_stream="0"` reverts to non-stream.
+  Streaming has no off switch (owner, 2026-12-20).
 - **Knowledge Units (#329):** sign in → read a few clinical pages → the ◆ KU chip
   climbs; open the Knowledge Points panel → progress + breakdown; re-read the same
   page the same day → no double count; sign out → chip hides.

@@ -1,0 +1,13 @@
+import assert from 'node:assert';import fs from 'node:fs';
+const api=fs.readFileSync(new URL('../api.js',import.meta.url),'utf8');
+const mono=fs.readFileSync(new URL('../drug-mono-plus.js',import.meta.url),'utf8');
+assert.match(mono,/\.mp-acts\{display:grid;grid-template-columns:1fr 1fr/);
+assert.doesNotMatch(mono,/mp-ixb\{flex-basis:100%/);
+assert.match(mono,/\.mp-jump\{[^}]*background:var\(--paper/);
+assert.doesNotMatch(mono,/mp-jump\{[^}]*backdrop-filter/);
+assert.match(mono,/db-float \.mp-jump\{top:calc\(env\(safe-area-inset-top\) \+ 52px\)\}/);
+assert.match(api,/db-float\.db-scrolled \.db-top\{background:var\(--paper/);
+assert.match(api,/db-float\.db-scrolled \.db-title\{display:block/);
+assert.match(api,/db-float \.db-body\{padding-top:calc\(env\(safe-area-inset-top\) \+ 54px\)/);
+assert.doesNotMatch(api,/db-float \.db-body\{[^}]*mask-image/);
+console.log('drugs-detail-compact assertions pass');

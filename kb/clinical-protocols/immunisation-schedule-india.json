@@ -1,0 +1,105 @@
+{
+ "id": "immunisation-schedule-india",
+ "title": "Immunisation schedule and catch-up (India)",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "india",
+ "aliases": [
+  "Immunisation schedule and catch-up (India)",
+  "immunisation schedule",
+  "immunization schedule",
+  "vaccination schedule",
+  "catch-up immunisation",
+  "NIS India",
+  "IAP ACVIP schedule",
+  "Catch-up vaccination"
+ ],
+ "summary": "Verify the written vaccination card or U-WIN record first, never restart an interrupted series, simply resume with minimum valid intervals, and keep an anaphylaxis kit ready with 30 minutes post-vaccine observation.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "India uses two aligned schedules: Government Universal Immunisation Programme (UIP/NIS, free nationwide) and IAP-ACVIP (2025, adds TCV, HepA, Varicella, MMR, Influenza, and HPV for boys/9 to 14 yr).",
+    "Birth: BCG, bOPV-0, HepB birth dose (within 24 h).",
+    "Primary infant series (6, 10, 14 weeks): Pentavalent/DTwP-Hib-HepB, OPV, RVV, IPV/fIPV, PCV.",
+    "9 to 18 months: MR/MMR, PCV booster, TCV (IAP 6 to 9 mo), HepA (IAP 12 & 18 mo), Varicella (IAP 15 & 18 mo), DTP/IPV/Hib booster (16 to 18 mo), JE (endemic districts)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Inspect written immunisation record (MCP card / U-WIN); unverified verbal history should generally be treated as unimmunised.",
+    "Screen for true contraindications only: prior anaphylaxis to vaccine/component, severe immunodeficiency (avoid live vaccines), or encephalopathy within 7 days of pertussis vaccine.",
+    "Do NOT defer vaccination for mild afebrile/low-grade URI, mild diarrhoea, or current antibiotic use.",
+    "Check vaccine vial monitor (VVM) and expiry date; prepare adrenaline 1:1000 (0.01 mg/kg IM) before injecting and observe 30 minutes."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "No routine laboratory tests before vaccination.",
+    "Check HIV status/CD4 count before live vaccines if HIV-exposed or suspected immunodeficiency; check anti-HBs only in high-risk post-exposure or healthcare/CKD settings."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "UIP Core Schedule: Birth (BCG, OPV-0, HepB-BD); 6/10/14 wk (Penta 1-3, OPV 1-3, RVV 1-3, fIPV at 6 & 14 wk, PCV at 6 & 14 wk); 9 to 12 mo (MR-1, JE-1*, PCV-B, fIPV-3, Vit A-1); 16 to 24 mo (MR-2, JE-2*, DPT-B1, OPV-B, Vit A-2); 5 to 6 yr (DPT-B2); 10 & 16 yr (Td); age 14 girls (single-dose HPV launched Feb 2026).",
+    "IAP-ACVIP 2025 additions: Full-dose IM IPV (6, 10, 14 wk, 16 to 18 mo, 4 to 6 yr); PCV 3+1; Influenza (IIV at 6 & 7 mo, then annual to 5 yr); TCV (6 to 9 mo); MMR (9 mo, 15 mo, 4 to 6 yr); HepA (12 & 18 mo); Varicella (15 & 18 mo); Tdap (10 yr); HPV (girls 9 to <15 yr: 1 dose; boys 9 to <15 yr: 2 doses at 0, 6 mo; >=15 yr: 3 doses at 0, 2, 6 mo).",
+    "Catch-up principles: Never restart a missed series; minimum interval between doses of same inactivated vaccine is usually 4 weeks; two live parenteral vaccines not given on the same day must be spaced >=28 days apart.",
+    "After blood products or IVIG, defer live parenteral vaccines (MMR, Varicella) for 3 to 11 months depending on product dose (11 months after high-dose IVIG for Kawasaki)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate emergency resuscitation and admission for post-vaccine anaphylaxis or hypotonic-hyporesponsive episode.",
+    "Refer to pediatric immunology/ID for severely immunocompromised children (chemotherapy, primary immunodeficiency, HIV with CD4 <15%) needing tailored schedules."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Restarting a multi-dose vaccine series from dose 1 because the child came late.",
+    "Postponing vaccines for a mild cold, low-grade fever, or teething.",
+    "Giving live parenteral vaccines (MMR, Varicella) within 28 days of another live parenteral vaccine or within 11 months of Kawasaki IVIG."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Standard infant IM volume",
+   "dose": "0.5 mL anterolateral thigh (vastus lateralis) in infants/toddlers; deltoid in older children/adolescents. BCG: 0.05 mL ID (<1 mo) or 0.1 mL ID (>=1 mo) left upper arm. fIPV: 0.1 mL ID right upper arm. bOPV: 2 drops PO."
+  },
+  {
+   "name": "Anaphylaxis rescue",
+   "dose": "Adrenaline 1:1000 (1 mg/mL) 0.01 mL/kg IM anterolateral thigh (max 0.3 mL child, 0.5 mL adult); repeat q5 to 15 min."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Standard doses; prioritize HepB (higher/extra dose if on dialysis), PCV, and annual inactivated influenza; avoid live vaccines if on heavy immunosuppression."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Give Td-1 early and Td-2 4 weeks later (or Tdap in 27 to 36 weeks per IAP/ACOG); strictly avoid live vaccines (MMR, Varicella, BCG)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Indian Academy of Pediatrics",
+   "title": "Indian Academy of Pediatrics (IAP) Advisory Committee on Vaccines and Immunization Practices (ACVIP): Recommended Immunization Schedule (2020-21) and Update on Immunization for Children Aged 0 Through 18 Years",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33257602/"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

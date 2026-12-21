@@ -457,6 +457,18 @@
     h.push('</div></div>');
 
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      if (st.loaded && !isEvidenceApproved()) {
+        SMD.setStepBannerGateLock("ipd", {
+          blocked: true,
+          text: "Approve ethics/IRB compliance evidence before IPD upload",
+          ctaLabel: "Fix: Ethics approval",
+          targetTab: "iec"
+        });
+      } else {
+        SMD.setStepBannerGateLock("ipd", { blocked: false });
+      }
+    }
     bind(container);
   }
 

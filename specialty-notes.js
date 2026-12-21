@@ -52,7 +52,7 @@
     var STR = {
       title: T("Study notes", "अध्ययन नोट्स"), sub: T("Signs, grading, next steps", "लक्षण, ग्रेडिंग, आगे क्या करें"),
       nRead: T("{d} of {n} read", "{n} में से {d} पढ़े"), read: T("Read", "पढ़ा"), min: T("{n} min read", "{n} मिनट"),
-      back: T("Back", "वापस"), backNotes: T("Back to notes", "नोट्स पर वापस"), sources: T("Sources", "स्रोत"), next: T("Next note", "अगला नोट"),
+      back: T("Back", "वापस"), backNotes: T("Back to notes", "नोट्स पर वापस"), sources: T("Reference", "संदर्भ"), next: T("Next note", "अगला नोट"),
       pearl: T("Pearl.", "सूत्र।"), practise: T("Practise this topic in the question bank", "इस विषय का अभ्यास प्रश्न बैंक में करें"),
       practiseClinic: T("Practise in {c}", "{c} में अभ्यास करें"), enlarge: T("Enlarge: {x}", "बड़ा करें: {x}"),
       enlarged: T("Enlarged image", "बड़ी तस्वीर"), closeImg: T("Close image", "तस्वीर बंद करें"), zoomHint: T("Pinch, double-tap or + and -", "पिंच, डबल-टैप या + और -"),

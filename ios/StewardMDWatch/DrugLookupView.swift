@@ -19,12 +19,22 @@ struct DrugLookupView: View {
                 Text("Dictate or type a drug name")
                     .font(.caption).foregroundStyle(SMDPalette.text2.color)
             case .loading:
-                ProgressView()
+                HStack(spacing: 6) {
+                    ProgressView()
+                    Text("Searching").font(.caption).foregroundStyle(SMDPalette.text2.color)
+                }
+                .accessibilityElement(children: .combine)
             case .empty:
                 Text("No matches").foregroundStyle(SMDPalette.text2.color)
             case .error:
-                Button("Retry") { Task { await model.search(query) } }
-                    .tint(SMDPalette.accent.color)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Search failed. Check connection.")
+                        .font(.caption2).foregroundStyle(SMDPalette.warning.color)
+                    Button("Retry") { Task { await model.search(query) } }
+                        .frame(minHeight: SMDSpacing.minTapTarget)
+                        .tint(SMDPalette.accent.color)
+                }
+                .listRowBackground(SMDPalette.surface.color)
             case .results(let rows):
                 ForEach(rows) { row in
                     NavigationLink {
@@ -43,6 +53,7 @@ struct DrugLookupView: View {
             }
         }
         .navigationTitle("Drugs")
+        .safeAreaInset(edge: .top) { ConnectivityBanner() }
         .onAppear {
             // Siri "amiodarone dose" prefills + runs the search.
             if let q = WatchServices.store.takePendingDrug(), !q.isEmpty {
@@ -77,7 +88,7 @@ private struct DrugDetailView: View {
                     factRow("Class", c)
                 }
             } else if failed {
-                Text("Couldn't load details — try again on the phone.")
+                Text("Could not load details. Try again on the phone.")
                     .font(.caption).foregroundStyle(SMDPalette.text2.color)
                     .listRowBackground(SMDPalette.surface.color)
             } else {

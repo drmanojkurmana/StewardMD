@@ -742,3 +742,358 @@ body.dark #surgxRoot .sgx-secbtn.on .ct, body.v3-dark #surgxRoot .sgx-secbtn.on 
 #surgxRoot .sgx-secnav::-webkit-scrollbar { display: none; }
 #surgxRoot .sgx-secbtn { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
 @media (min-width: 700px) { #surgxRoot .sgx-secnav { scroll-padding-left: max(16px, calc((100% - 700px) / 2)); } }
+
+/* ── note editor premium + Audio Scribe (owner 2026-12-20) ──────────────────
+   Fixes from the phone screenshots: dictation textarea was outside .sgx-fld so it
+   rendered tiny/default while its explanation inherited huge type; sticky bar
+   covered the preview and clipped "filled". Scoped to note editor classes. */
+#surgxRoot .sgx-notewrap { padding: 16px 16px 132px; }
+#surgxRoot .sgx-dictcard, #surgxRoot .sgx-previewcard {
+  border-radius: 28px; padding: 18px; margin-bottom: 14px;
+  box-shadow: 0 12px 32px rgba(13,27,36,.08), inset 0 1px 0 rgba(255,255,255,.5);
+}
+#surgxRoot .sgx-dict-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#surgxRoot .sgx-dictcard h4, #surgxRoot .sgx-previewcard h4 {
+  margin: 0; font: 700 17px/1.25 var(--sgx-sans); letter-spacing: -.021em; color: var(--sgx-ink);
+}
+#surgxRoot .sgx-ondevice {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+  font: 600 11.5px/1 var(--sgx-sans); color: var(--sgx-muted);
+  border: 1px solid var(--sgx-line); border-radius: 999px; padding: 6px 9px;
+}
+#surgxRoot .sgx-ondevice .material-symbols-rounded { font-size: 14px; }
+#surgxRoot .sgx-dict-note { margin: 8px 0 0; font: 500 13.5px/1.55 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-microw { display: flex; align-items: center; gap: 12px; margin: 16px 0 14px; }
+#surgxRoot .sgx-mic {
+  flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: var(--sgx-steel);
+  box-shadow: 0 10px 24px rgba(15,94,85,.32), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .18s var(--sgx-ease), background-color .18s var(--sgx-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+#surgxRoot .sgx-mic .material-symbols-rounded { font-size: 30px; }
+#surgxRoot .sgx-mic:active { transform: scale(.96); }
+#surgxRoot .sgx-micmeta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#surgxRoot #sgxScribeStatus { font: 600 13.5px/1.4 var(--sgx-sans); color: var(--sgx-ink); }
+#surgxRoot .sgx-mictimer { font: 600 13px/1.2 var(--sgx-sans); color: var(--sgx-muted); font-variant-numeric: tabular-nums; min-height: 16px; }
+#surgxRoot .sgx-miccancel { flex: 0 0 auto; border-radius: 999px; min-height: 44px; }
+#surgxRoot .sgx-dict-label { display: block; margin: 0 2px 6px; font: 650 12px/1.3 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-dict-text {
+  width: 100%; box-sizing: border-box; min-height: 128px; resize: vertical; -webkit-appearance: none;
+  border: 1px solid var(--sgx-line); border-radius: 20px; padding: 14px 15px;
+  background: var(--sgx-surface-2); color: var(--sgx-ink); font: 500 15.5px/1.55 var(--sgx-sans);
+}
+#surgxRoot .sgx-dict-text:focus { outline: none; border-color: color-mix(in srgb, var(--sgx-ink) 32%, var(--sgx-line)); }
+#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn { border-radius: 999px; min-height: 52px; font-size: 15px; }
+#surgxRoot .sgx-struct-note { margin-top: 12px; font: 600 13px/1.55 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-fieldmic {
+  flex: 0 0 auto; margin-left: auto; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--sgx-line); background: var(--sgx-surface); color: var(--sgx-muted);
+  display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+#surgxRoot .sgx-fld label .sgx-prov + .sgx-fieldmic { margin-left: 0; }
+#surgxRoot .sgx-fieldmic .material-symbols-rounded { font-size: 20px; }
+#surgxRoot .sgx-fld input, #surgxRoot .sgx-fld textarea { border-radius: 16px; padding: 12px 13px; font-size: 15px; min-height: 48px; }
+#surgxRoot .sgx-confirm { min-height: 44px; padding: 10px 14px; font-size: 12.5px; }
+#surgxRoot .sgx-previewcard .sgx-pre { border-radius: 20px; padding: 15px; margin-top: 12px; font-size: 13px; }
+#surgxRoot .sgx-sticky {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); gap: 10px;
+  background: color-mix(in srgb, var(--sgx-surface) 86%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%);
+  box-shadow: 0 -10px 30px rgba(13,27,36,.10), inset 0 1px 0 rgba(255,255,255,.45);
+}
+#surgxRoot .sgx-sticky .stat { font-size: 13px; line-height: 1.35; text-decoration: none !important; }
+#surgxRoot .sgx-sticky .stat .sub { display: block; margin-top: 1px; font-weight: 500; color: var(--sgx-muted); }
+#surgxRoot .sgx-sticky .sgx-btn { flex: 0 0 auto; min-height: 52px; border-radius: 999px; padding: 12px 18px; font-size: 14.5px; }
+#surgxRoot .sgx-sticky .sgx-btn.pri[disabled] { background: var(--sgx-surface-2); border-color: var(--sgx-line); color: var(--sgx-faint); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-mic.rec, #surgxRoot .sgx-fieldmic.rec, }
+#surgxRoot .sgx-dict-text { resize: none; }
+body.dark #surgxRoot, body.v3-dark #surgxRoot {
+  --sgx-bad-bg: rgba(180,35,50,.18); --sgx-warn-bg: rgba(217,164,65,.16); --sgx-ok-bg: rgba(46,160,113,.16);
+}
+#surgxRoot .sgx-miccancel[hidden] { display: none !important; }
+#surgxRoot .sgx-mic { background: #0F5E55; }
+#surgxRoot .sgx-mic.rec { background: #B42332; }
+#surgxRoot .sgx-dictcard .sgx-btn.pri { background: #0F5E55; border-color: #0F5E55; color: #fff; }
+
+/* ── note editor v2 · Apple HIG pass (owner 2026-12-20) ───────────────────
+   Research rules applied (RESEARCH.md in patch): Liquid Glass is for the
+   material; inset-grouped sections like iOS Settings; SF type scale;
+   8pt grid, 16pt margins; concentric radii; spring motion, interruptible,
+   transform/opacity only; reduced motion = fades. No gradient text/glow. */
+#surgxRoot { --sgx-spring: cubic-bezier(.32,1.18,.36,1); --sgx-grouped: #F2F2F7; --sgx-grouped-card: #FFFFFF; }
+body.dark #surgxRoot, body.v3-dark #surgxRoot { --sgx-grouped: #000000; --sgx-grouped-card: #1C1C1E; }
+/* glass header over content (control layer), content scrolls beneath */
+#surgxRoot:has(.sgx-notewrap) .sgx-head {
+  background: color-mix(in srgb, var(--sgx-surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 0; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--sgx-ink) 8%, transparent);
+}
+#surgxRoot:has(.sgx-notewrap) .sgx-hbtn { width: 44px; height: 44px; border-radius: 50%; transition: transform .18s var(--sgx-spring), background-color .18s ease; }
+#surgxRoot:has(.sgx-notewrap) .sgx-hbtn:active { transform: scale(.92); }
+#surgxRoot .sgx-notewrap { background: var(--sgx-grouped); padding: 8px 16px 140px; border-radius: 0; }
+/* large title hierarchy (Title 1 / Subheadline), left aligned */
+#surgxRoot .sgx-notetitle { padding: 8px 4px 16px; }
+#surgxRoot .sgx-notetitle h2 { margin: 0; font: 700 28px/1.15 var(--sgx-sans); letter-spacing: -.024em; color: var(--sgx-ink); }
+#surgxRoot .sgx-notetitle p { margin: 6px 0 0; font: 500 15px/1.45 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font: 600 12.5px/1 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#surgxRoot .sgx-legend .dot { width: 8px; height: 8px; border-radius: 50%; }
+#surgxRoot .sgx-legend .dot.ok { background: var(--sgx-ok); }
+#surgxRoot .sgx-legend .dot.ai { background: #D9A441; }
+#surgxRoot .sgx-legend .dot.bad { background: var(--sgx-bad); }
+/* content cards: solid grouped material, NOT glass (Apple rule) */
+#surgxRoot .sgx-notewrap .sgx-card { background: var(--sgx-grouped-card); border: 0; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+#surgxRoot .sgx-dictcard, #surgxRoot .sgx-previewcard { padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+#surgxRoot .sgx-dictcard h4, #surgxRoot .sgx-previewcard h4 { font: 700 20px/1.2 var(--sgx-sans); letter-spacing: -.02em; }
+#surgxRoot .sgx-dict-note { font: 500 13px/1.55 var(--sgx-sans); margin-top: 8px; }
+#surgxRoot .sgx-microw { margin: 20px 0 16px; gap: 16px; }
+#surgxRoot .sgx-mic {
+  position: relative; width: 72px; height: 72px; background: var(--sgx-steel); color: #fff;
+  box-shadow: 0 12px 28px rgba(15,94,85,.30), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -8px 16px rgba(0,0,0,.14);
+  transition: transform .22s var(--sgx-spring), background-color .2s ease;
+}
+body.dark #surgxRoot .sgx-mic, body.v3-dark #surgxRoot .sgx-mic { background: #14544B; }
+#surgxRoot .sgx-mic:active { transform: scale(.93); }
+#surgxRoot #sgxScribeStatus { font: 600 15px/1.35 var(--sgx-sans); letter-spacing: -.01em; }
+#surgxRoot .sgx-mictimer { font: 600 15px/1.2 var(--sgx-sans); color: var(--sgx-bad); }
+/* transcript: grouped inset field, Body size, concentric radius 20-? */
+#surgxRoot .sgx-dict-label { font: 600 13px/1.3 var(--sgx-sans); text-transform: uppercase; letter-spacing: .04em; margin: 0 4px 8px; }
+#surgxRoot .sgx-dict-text {
+  background: var(--sgx-grouped); border: 0; border-radius: 16px; padding: 16px;
+  font: 500 17px/1.5 var(--sgx-sans); min-height: 120px; transition: box-shadow .2s ease;
+}
+#surgxRoot .sgx-dict-text:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sgx-steel) 55%, transparent); }
+#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn { min-height: 50px; font: 600 16px/1 var(--sgx-sans); letter-spacing: -.01em; transition: transform .18s var(--sgx-spring); }
+#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn:active { transform: scale(.975); }
+#surgxRoot .sgx-struct-note { background: var(--sgx-grouped); border-radius: 12px; padding: 12px 14px; font: 600 13px/1.5 var(--sgx-sans); color: var(--sgx-ink); }
+/* inset-grouped sections: header outside, card, hairlines inset, borderless fields */
+#surgxRoot .sgx-notesec { margin-bottom: 24px; }
+#surgxRoot .sgx-notesec > .h {
+  font: 600 13px/1.3 var(--sgx-sans); text-transform: uppercase; letter-spacing: .05em;
+  color: var(--sgx-muted); margin: 0 4px 8px;
+}
+#surgxRoot .sgx-notesec > .n { font: 500 13px/1.45 var(--sgx-sans); margin: 0 4px 8px; }
+#surgxRoot .sgx-notesec .sgx-fld {
+  background: var(--sgx-grouped-card); margin: 0; padding: 12px 16px 12px; position: relative;
+}
+#surgxRoot .sgx-notesec .sgx-fld:first-of-type { border-radius: 20px 20px 0 0; }
+#surgxRoot .sgx-notesec .sgx-fld:last-of-type { border-radius: 0 0 20px 20px; }
+#surgxRoot .sgx-notesec .sgx-fld:only-of-type { border-radius: 20px; }
+#surgxRoot .sgx-notesec .sgx-fld + .sgx-fld::before {
+  content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px;
+  background: color-mix(in srgb, var(--sgx-ink) 10%, transparent);
+}
+#surgxRoot .sgx-notewrap .sgx-fld label { font: 600 13px/1.3 var(--sgx-sans); color: var(--sgx-muted); margin-bottom: 2px; min-height: 20px; }
+#surgxRoot .sgx-notewrap .sgx-fld input, #surgxRoot .sgx-notewrap .sgx-fld textarea {
+  border: 0; background: transparent; border-radius: 0; padding: 4px 0 6px; min-height: 32px;
+  font: 500 17px/1.45 var(--sgx-sans); color: var(--sgx-ink);
+}
+#surgxRoot .sgx-notewrap .sgx-fld textarea { min-height: 44px; }
+#surgxRoot .sgx-notewrap .sgx-fld.is-missing input, #surgxRoot .sgx-notewrap .sgx-fld.is-missing textarea,
+#surgxRoot .sgx-notewrap .sgx-fld.is-ai input, #surgxRoot .sgx-notewrap .sgx-fld.is-ai textarea { background: transparent; }
+#surgxRoot .sgx-notewrap .sgx-fld:focus-within { box-shadow: inset 3px 0 0 var(--sgx-steel); }
+#surgxRoot .sgx-prov { font: 600 11px/1 var(--sgx-sans); padding: 4px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; }
+#surgxRoot .sgx-fieldmic { width: 36px; height: 36px; border: 0; background: var(--sgx-grouped); color: var(--sgx-muted); transition: transform .18s var(--sgx-spring); position: relative; }
+#surgxRoot .sgx-fieldmic::after { content: ""; position: absolute; inset: -4px; } /* 44pt target */
+#surgxRoot .sgx-fieldmic:active { transform: scale(.9); }
+#surgxRoot .sgx-confirm { margin: 8px 0 4px; min-height: 36px; padding: 8px 14px; font: 600 13px/1 var(--sgx-sans); background: var(--sgx-steel-soft); border: 0; color: var(--sgx-steel); transition: transform .18s var(--sgx-spring); position: relative; }
+#surgxRoot .sgx-confirm::after { content: ""; position: absolute; inset: -4px 0; }
+#surgxRoot .sgx-confirm:active { transform: scale(.96); }
+#surgxRoot .sgx-confirm.done { background: var(--sgx-ok-bg); color: var(--sgx-ok); }
+#surgxRoot .sgx-notewrap .sgx-chip { min-height: 44px; border-radius: 999px; padding: 10px 16px; font: 600 15px/1 var(--sgx-sans); transition: transform .18s var(--sgx-spring), background-color .18s ease, color .18s ease; }
+#surgxRoot .sgx-notewrap .sgx-chip:active { transform: scale(.95); }
+/* filled fields: subtle tint, fades out */
+@keyframes sgxFill { 0% { background: var(--sgx-warn-bg); } 100% { background: var(--sgx-grouped-card); } }
+#surgxRoot .sgx-fld.just-filled { animation: sgxFill 1.2s ease-out both; }
+/* preview: document on grouped, mono footnote */
+#surgxRoot .sgx-previewcard .sgx-pre { background: var(--sgx-grouped); border: 0; border-radius: 16px; padding: 16px; font: 500 13px/1.65 var(--sgx-mono); }
+#surgxRoot .sgx-previewcard .sgx-btn { min-height: 50px; border-radius: 999px; font: 600 15px/1 var(--sgx-sans); transition: transform .18s var(--sgx-spring); }
+#surgxRoot .sgx-previewcard .sgx-btn:active { transform: scale(.97); }
+/* sticky bar: floating glass capsule (control layer), progress + actions */
+#surgxRoot .sgx-sticky {
+  margin: 0 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-radius: 28px;
+  padding: 12px 12px 12px 18px; gap: 8px; border: 0;
+  background: color-mix(in srgb, var(--sgx-surface) 78%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(190%); backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: 0 16px 40px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px color-mix(in srgb, var(--sgx-ink) 8%, transparent);
+}
+#surgxRoot .sgx-sticky .stat { font: 600 13px/1.3 var(--sgx-sans); }
+#surgxRoot .sgx-prog { display: block; height: 4px; border-radius: 999px; margin-top: 6px; max-width: 128px; background: color-mix(in srgb, var(--sgx-ink) 12%, transparent); overflow: hidden; }
+#surgxRoot .sgx-prog i { display: block; height: 100%; border-radius: 999px; background: var(--sgx-steel); transition: width .5s var(--sgx-spring); }
+#surgxRoot .sgx-sticky .stat.ok .sgx-prog i { background: var(--sgx-ok); }
+#surgxRoot .sgx-sticky .sgx-btn { min-height: 50px; border-radius: 999px; padding: 12px 18px; font: 600 15px/1 var(--sgx-sans); transition: transform .18s var(--sgx-spring); }
+#surgxRoot .sgx-sticky .sgx-btn:active { transform: scale(.95); }
+#surgxRoot .sgx-disclaim { font: 500 13px/1.55 var(--sgx-sans); color: var(--sgx-muted); padding: 4px 4px 0; }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-notewrap > *, #surgxRoot .sgx-fld.just-filled { animation: none; }
+  #surgxRoot .sgx-mic, #surgxRoot .sgx-sticky .sgx-btn, #surgxRoot .sgx-prog i,
+  #surgxRoot .sgx-notewrap .sgx-chip, #surgxRoot .sgx-confirm { transition: none; }
+}
+
+body.dark #surgxRoot .sgx-mic.rec, body.v3-dark #surgxRoot .sgx-mic.rec { background: var(--sgx-bad); }
+#surgxRoot .sgx-sticky .stat b { white-space: nowrap; }
+#surgxRoot .sgx-sticky .sgx-btn { padding: 12px 16px; }
+@media (max-width: 380px) { #surgxRoot .sgx-sticky .stat { font-size: 12px; } #surgxRoot .sgx-sticky .sgx-btn { padding: 12px 14px; font-size: 14px; } }
+
+/* SF typography: optical sizes (Text ≤19, Display ≥20), tracking tightest at Body 17. */
+#surgxRoot {
+  --sgx-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif;
+  --sgx-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+  font-optical-sizing: auto; text-rendering: optimizeLegibility; letter-spacing: -.011em;
+}
+#surgxRoot .sgx-notetitle h2 { font: 700 28px/1.12 var(--sgx-display); letter-spacing: -.02em; }
+#surgxRoot .sgx-dictcard h4, #surgxRoot .sgx-previewcard h4 { font: 700 20px/1.2 var(--sgx-display); letter-spacing: -.02em; }
+#surgxRoot .sgx-notetitle p { font: 400 15px/1.45 var(--sgx-sans); letter-spacing: -.015em; }
+#surgxRoot .sgx-dict-note { font: 400 13px/1.55 var(--sgx-sans); letter-spacing: -.006em; }
+#surgxRoot .sgx-dict-text, #surgxRoot .sgx-notewrap .sgx-fld input, #surgxRoot .sgx-notewrap .sgx-fld textarea {
+  font: 400 17px/1.45 var(--sgx-sans); letter-spacing: -.025em;
+}
+#surgxRoot .sgx-notesec > .h, #surgxRoot .sgx-dict-label {
+  font: 600 13px/1.3 var(--sgx-sans); text-transform: uppercase; letter-spacing: .06em;
+}
+#surgxRoot .sgx-notewrap .sgx-fld label { font: 600 13px/1.3 var(--sgx-sans); letter-spacing: -.006em; }
+#surgxRoot #sgxScribeStatus { font: 600 15px/1.35 var(--sgx-sans); letter-spacing: -.015em; }
+#surgxRoot .sgx-mictimer { font: 600 15px/1.2 var(--sgx-sans); font-variant-numeric: tabular-nums; min-height: 18px; }
+#surgxRoot .sgx-sticky .stat, #surgxRoot .sgx-sticky .sgx-btn { letter-spacing: -.01em; }
+
+/* fixed-height row: idle and recording occupy identical space */
+#surgxRoot .sgx-microw { height: 72px; margin: 16px 0 16px; gap: 14px; }
+#surgxRoot .sgx-micmeta { min-height: 40px; justify-content: center; }
+/* idle mic disc (restraint pass below sets final material) */
+#surgxRoot .sgx-mic {
+  flex: 0 0 72px; width: 72px; height: 72px; color: var(--sgx-steel);
+  background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.58));
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 10px 26px rgba(15,94,85,.16), inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(15,94,85,.14);
+  transition: transform .28s var(--sgx-spring), background-color .3s ease, box-shadow .3s ease;
+}
+body.dark #surgxRoot .sgx-mic, body.v3-dark #surgxRoot .sgx-mic {
+  color: #7FD1C0; background: linear-gradient(180deg, rgba(66,66,74,.66), rgba(38,38,44,.60));
+  box-shadow: 0 10px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.10);
+}
+#surgxRoot .sgx-micglyph { width: 34px; height: 34px; display: block; margin: auto;
+  transition: opacity .3s ease, transform .38s var(--sgx-spring); }
+#surgxRoot .sgx-micglyph.sm { width: 19px; height: 19px; }
+
+/* ── v4 restraint pass (owner 2026-12-20): less vibe-coded, more professional ──
+   Voice Memos / Notes / Health register. No orb, rings, breath, decorative
+   waveform, glow or stagger theatrics. Glass only on the sticky bar. One
+   accent (steel), red only for recording. Weights regular/semibold only. */
+@keyframes sgxFade { from { opacity: 0; } to { opacity: 1; } }
+#surgxRoot .sgx-notewrap > * { animation: sgxFade .25s ease both; }
+#surgxRoot:has(.sgx-notewrap) .sgx-head {
+  background: var(--sgx-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 -1px 0 var(--sgx-line);
+}
+#surgxRoot .sgx-notetitle h2 { font: 600 22px/1.2 var(--sgx-sans); letter-spacing: -.02em; }
+#surgxRoot .sgx-dictcard h4, #surgxRoot .sgx-previewcard h4 { font: 600 17px/1.3 var(--sgx-sans); letter-spacing: -.015em; }
+#surgxRoot .sgx-notewrap .sgx-card, #surgxRoot .sgx-dictcard, #surgxRoot .sgx-previewcard { box-shadow: none; }
+#surgxRoot #sgxScribeStatus { font-weight: 400; color: var(--sgx-ink); }
+#surgxRoot .sgx-mictimer { font: 400 15px/1.2 var(--sgx-sans); color: var(--sgx-muted); min-height: 18px; }
+#surgxRoot .sgx-mictimer:not(:empty)::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #FF3B30; margin-right: 6px; vertical-align: 1px;
+}
+/* mic: neutral solid disc, glyph only. Listening: same button, clean solid orb.
+   One colour (deep teal identity), subtle top light, white level bars. No rings/glow/rainbow. */
+#surgxRoot .sgx-microw { height: 64px; margin: 16px 0; gap: 14px; }
+#surgxRoot .sgx-mic {
+  flex: 0 0 64px; width: 64px; height: 64px; position: relative; display: grid; place-items: center;
+  color: var(--sgx-steel); background: rgba(120,120,128,.16);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  transition: transform .15s ease, background-color .15s ease;
+}
+body.dark #surgxRoot .sgx-mic, body.v3-dark #surgxRoot .sgx-mic {
+  color: #5FB8A6; background: rgba(120,120,128,.28); box-shadow: none;
+}
+#surgxRoot .sgx-mic:active { transform: scale(.97); }
+#surgxRoot .sgx-micglyph { width: 30px; height: 30px; transition: opacity .18s ease, transform .22s ease; }
+#surgxRoot .sgx-orb {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; gap: 3.5px;
+  background: radial-gradient(130% 130% at 50% 16%, #17796B 0%, #0F5E55 58%, #0B4A42 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -12px 20px rgba(0,0,0,.16);
+  opacity: 0; transform: scale(.82); transition: opacity .2s ease, transform .28s cubic-bezier(.32,1.25,.4,1);
+}
+#surgxRoot .sgx-orb i {
+  width: 3.5px; height: 24px; border-radius: 999px; background: #fff; transform-origin: center;
+  transform: scaleY(.55);
+}
+#surgxRoot .sgx-mic.rec .sgx-orb i, #surgxRoot .sgx-fieldmic.rec .sgx-orb i { animation: sgxOrbBars .9s ease-in-out infinite; }
+#surgxRoot .sgx-orb i:nth-child(1) { animation-delay: 0s; }
+#surgxRoot .sgx-orb i:nth-child(2) { animation-delay: .14s; }
+#surgxRoot .sgx-orb i:nth-child(3) { animation-delay: .28s; }
+#surgxRoot .sgx-orb i:nth-child(4) { animation-delay: .14s; }
+#surgxRoot .sgx-orb i:nth-child(5) { animation-delay: 0s; }
+@keyframes sgxOrbBars { 0%, 100% { transform: scaleY(.5); } 50% { transform: scaleY(1); } }
+#surgxRoot .sgx-mic.rec, body.dark #surgxRoot .sgx-mic.rec, body.v3-dark #surgxRoot .sgx-mic.rec { background: transparent; box-shadow: none; animation: none; }
+#surgxRoot .sgx-mic.rec .sgx-micglyph { opacity: 0; transform: scale(.8); }
+#surgxRoot .sgx-mic.rec .sgx-orb { opacity: 1; transform: scale(1); }
+/* per-field mic: same glyph, same clean mini orb */
+#surgxRoot .sgx-fieldmic { position: relative; display: grid; place-items: center; background: rgba(120,120,128,.14); color: var(--sgx-muted); transition: transform .15s ease, background-color .15s ease; }
+body.dark #surgxRoot .sgx-fieldmic, body.v3-dark #surgxRoot .sgx-fieldmic { background: rgba(120,120,128,.26); }
+#surgxRoot .sgx-fieldmic:active { transform: scale(.95); }
+#surgxRoot .sgx-fieldmic .sgx-orb { gap: 2px; }
+#surgxRoot .sgx-fieldmic .sgx-orb i { width: 2.5px; height: 13px; }
+#surgxRoot .sgx-fieldmic.rec { background: transparent; color: #fff; animation: none; }
+#surgxRoot .sgx-fieldmic.rec .sgx-micglyph { opacity: 0; transform: scale(.8); }
+#surgxRoot .sgx-fieldmic.rec .sgx-orb { opacity: 1; transform: scale(1); }
+/* quiet press states, no spring overshoot anywhere in the note editor */
+#surgxRoot .sgx-notewrap .sgx-chip, #surgxRoot .sgx-confirm, #surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn,
+#surgxRoot .sgx-previewcard .sgx-btn, #surgxRoot .sgx-sticky .sgx-btn, #surgxRoot:has(.sgx-notewrap) .sgx-hbtn {
+  transition: transform .15s ease, background-color .15s ease, color .15s ease;
+}
+#surgxRoot .sgx-notewrap .sgx-chip:active, #surgxRoot .sgx-confirm:active, #surgxRoot .sgx-sticky .sgx-btn:active { transform: scale(.98); }
+#surgxRoot .sgx-prog i { transition: width .3s ease; }
+#surgxRoot .sgx-sticky { box-shadow: 0 8px 24px rgba(0,0,0,.12), inset 0 0 0 1px color-mix(in srgb, var(--sgx-ink) 8%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-notewrap > *, #surgxRoot .sgx-fld.just-filled { animation: none; }
+  #surgxRoot .sgx-mic, #surgxRoot .sgx-fieldmic, #surgxRoot .sgx-micglyph, #surgxRoot .sgx-orb { transition: none; }
+  #surgxRoot .sgx-mic.rec .sgx-orb i, #surgxRoot .sgx-fieldmic.rec .sgx-orb i { animation: none; transform: scaleY(.65); }
+}
+
+/* ── lively hub (owner 2026-12-20, Tokos pilot family) ─────────────────────
+   Light sans headline, italic-serif last word, stagger fade+rise, count-up
+   live catalog stats, grouped rows with ↗ discs. Existing --sgx-* tokens
+   only, zero new colours. Hub only: protocol steps, doses and the Audio
+   Scribe clean orb (.sgx-mic) are untouched. */
+#surgxRoot .sgx-hero-eyebrow {
+  margin-top: 14px; font: 650 12px/1.3 var(--sgx-sans); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--sgx-muted);
+}
+#surgxRoot .sgx-hero-head {
+  margin: 4px 0 0; font: 300 34px/1.12 var(--sgx-sans); letter-spacing: -.021em; color: var(--sgx-ink);
+}
+#surgxRoot .sgx-hero-head em {
+  font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
+}
+#surgxRoot .sgx-liv-hero .sgx-hero-tag { font-weight: 500; color: var(--sgx-muted); }
+#surgxRoot .sgx-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+#surgxRoot .sgx-stat {
+  background: var(--sgx-surface); border: 1px solid var(--sgx-line); border-radius: 20px;
+  padding: 14px 14px 12px; box-sizing: border-box;
+}
+#surgxRoot .sgx-statn {
+  display: block; font: 300 30px/1.05 var(--sgx-sans); letter-spacing: -.02em;
+  color: var(--sgx-ink); font-variant-numeric: tabular-nums;
+}
+#surgxRoot .sgx-statl { display: block; margin-top: 3px; font: 600 12.5px/1.3 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-statbar {
+  display: block; margin-top: 10px; height: 4px; border-radius: 999px;
+  background: var(--sgx-surface-2); overflow: hidden;
+}
+#surgxRoot .sgx-statbar i { display: block; height: 100%; border-radius: 999px; background: var(--sgx-steel); }
+#surgxRoot .sgx-seclabel-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+#surgxRoot .sgx-secmeta { flex: 0 0 auto; font: 600 12.5px/1.3 var(--sgx-sans); color: var(--sgx-muted); font-variant-numeric: tabular-nums; }
+#surgxRoot .sgx-godisc {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font: 600 15px/1 var(--sgx-sans);
+  background: var(--sgx-steel-soft); color: var(--sgx-steel);
+}
+#surgxRoot .sgx-liv { animation: sgx-liv-in .55s var(--sgx-ease) both; animation-delay: var(--sgx-d, 0ms); }
+@keyframes sgx-liv-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-liv { animation: none; }
+}

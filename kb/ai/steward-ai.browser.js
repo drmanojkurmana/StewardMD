@@ -61,6 +61,7 @@
     try {
       var u = window.firebase && firebase.auth && firebase.auth().currentUser;
       p = (u && u.getIdToken) ? u.getIdToken().then(function (t) { if (t) headers["Authorization"] = "Bearer " + t; }).catch(function () {}) : Promise.resolve();
+      p = p.then(function(){ try{ if(window.firebase&&window.firebase.appCheck) return window.firebase.appCheck().getToken(false).then(function(r){ if(r&&r.token) headers["X-Firebase-AppCheck"]=r.token; }).catch(function(){}); }catch(e){} });
     } catch (e) { p = Promise.resolve(); }
     // Bounded: hybrid must never delay a MaiK answer if /api/retrieve is slow.
     var ac = (typeof AbortController !== "undefined") ? new AbortController() : null;
@@ -421,7 +422,17 @@
   function plainWord(t) { return !!(CONNECT[t] || Q_STOP[t] || GENERIC_TOPIC[t] || LEAD_Q[t] || HEAD_Q[t]) || /^\d+$/.test(t); }
   // A form must carry identity: a word of 5+ letters that is not a qualifier or a question word
   // (4+ inside a longer form).
-  function validForm(f) { return f.some(function (w) { return w.length >= (f.length > 1 ? 4 : 5) && !LEAD_Q[w] && !HEAD_Q[w] && !GENERIC_TOPIC[w]; }); }
+  // Everyday and ward words that a title shortens to ("Still disease" -> "still", "Sweet syndrome" -> "sweet",
+  // "Protein S deficiency" -> "protein"). Alone they name nothing: "bp still 195/112, pt still having pain"
+  // put juvenile arthritis under a heart attack answer (owner, 2026-12-19). The full name still matches.
+  var NOT_ALONE = {};
+  ("still sweet protein access emergency surgical systemic bedside block bloom brown charge conduct consent copper crest crush dress eating " +
+   "excess environmental enzyme genetic grading growth hereditary hunter inhaled intersection involution levator locked margin metal monitoring " +
+   "movement multiple muscle occupational pediatric personality phase potency procedure receptor related rupture salvage silver spectrum staging " +
+   "survey taper temple transition vascular arterial abdomen abdominal bladder calcium cervical classification complement confluent eyelid " +
+   "febrile gastric intestinal lactate metabolic nasal neonatal ovarian pelvic platelet pulmonary shunt spinal spine spleen steroid stent " +
+   "thyroid tonsil trauma valve finnish poland").split(" ").forEach(function (w) { NOT_ALONE[w] = 1; });
+  function validForm(f) { return !(f.length === 1 && NOT_ALONE[f[0]]) && f.some(function (w) { return w.length >= (f.length > 1 ? 4 : 5) && !LEAD_Q[w] && !HEAD_Q[w] && !GENERIC_TOPIC[w]; }); }
   function nameForms(name) {
     var pieces = [], out = [], seen = {}, raw = String(name || "");
     // "(Typhoid)" at the end is a synonym; "Giant cell (temporal) arteritis" means "temporal arteritis".
@@ -481,6 +492,7 @@
   function clash(qa, s, e, own, acro) {
     var p = qa[s - 1], n = qa[e + 1];
     if (p && (p.length >= 3 || acro[p]) && !plainWord(p) && !ownWord(p, own)) return true;   // "heat" stroke
+    if (s === e && qa[s] === "ra" && p && /^(on|at|in|\d+)$/.test(p)) return true;              // "spo2 92% on RA" is room air
     return !!(n && /^([a-z]|\d+)$/.test(n) && !own[n]);                                       // hepatitis "b"
   }
   // id -> longest form of that entry the question names (in order, connectives skipped, no clash).
@@ -516,7 +528,9 @@
       return b;
     }
     var hits = nameHits(qa, acro), b = best(hits), mode = "confident";
-    if (!b) {
+    // Short questions only: a ward story has many shorthand words, and one near a disease name is chance
+    // ("chlorpyrifos, crepts" -> CREST).
+    if (!b && raw.length <= 12) {
       // A spelling slip: a word the KB text never uses, one or two letters from a name word with the
       // same first letter ("malria", "clostridiym"). A real word is never "corrected": "value" is not
       // "valve", "anion" is not "Anton", "brucella" is not "rubella".
@@ -549,7 +563,7 @@
         // FASTUP 1.1b: launch loads only the lite KB; retrieval reads every disease's text, so load it all first
         var K = window.SMD_KBDATA; return K && K.full ? K.full() : true;
       }).then(function () {
-        return !window.KB_RAG ? loadScript("/kb/dist/kb.rag.js?v=gold118-dsh1") : Promise.resolve();
+        return !window.KB_RAG ? loadScript("/kb/dist/kb.rag.js?v=gold118-dsh1-dose1") : Promise.resolve();
       }).then(function () {
         return import("/kb/ai/interface.mjs?v=gold1035-kbgate");
       }).then(function (mod) {

@@ -1,0 +1,111 @@
+{
+ "id": "idiopathic-intracranial-hypertension",
+ "title": "Idiopathic intracranial hypertension",
+ "subject": "neurology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Idiopathic intracranial hypertension",
+  "IIH",
+  "Pseudotumour cerebri",
+  "Benign intracranial hypertension"
+ ],
+ "summary": "Order MRI + MRV first to exclude a mass or cerebral venous thrombosis, confirm elevated LP opening pressure (>=25 cmH2O) with normal CSF, protect vision immediately with oral acetazolamide plus structured weight loss, and refer urgently for optic nerve sheath fenestration or CSF shunting if vision is rapidly failing.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classically occurs in young women of childbearing age with overweight/obesity (BMI >25 to 30 kg/m2).",
+    "Daily throbbing/pressure headache (worse mornings/Valsalva), transient visual obscurations (brief greying out on standing/bending), pulsatile whooshing tinnitus, and diplopia (false-localising CN VI palsy).",
+    "Hallmark on fundoscopy: bilateral papilloedema (optic disc swelling), untreated papilloedema causes permanent blindness!",
+    "Exclude secondary triggers: Vitamin A/isotretinoin/tretinoin, tetracyclines (doxycycline/minocycline), steroid withdrawal, growth hormone, severe anaemia, and CVT."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Perform urgent visual acuity, colour vision, pupillary reactivity (RAPD), and fundoscopy, fulminant rapid visual loss is an ophthalmic emergency!",
+    "Order urgent MRI brain + MRV (or CTV) to rule out space-occupying lesion, hydrocephalus, and cerebral venous sinus thrombosis BEFORE lumbar puncture.",
+    "Perform lumbar puncture in the lateral decubitus position with legs extended to measure exact opening pressure (>=25 cmH2O in adults, >=28 cmH2O in children) and confirm normal CSF cell/protein/glucose.",
+    "Stop offending medications immediately (isotretinoin, tetracyclines, high-dose vitamin A)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "MRI brain + MRV (normal parenchyma/no thrombosis; supportive signs: empty sella, flattened posterior globes, distended optic nerve sheaths, transverse sinus stenosis).",
+    "Lumbar puncture (lateral decubitus opening pressure >=25 cmH2O; normal CSF chemistry/cytology).",
+    "Formal ophthalmology baseline & serial monitoring: visual acuity, automated perimetry (visual fields, enlarged blind spot, nasal step, constriction), Frisen papilloedema grade, and optic nerve OCT.",
+    "CBC (exclude severe iron-deficiency anaemia)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Disease-modifying cornerstone: Sustained 5 to 10% (up to 15%) body weight reduction (diet, exercise, GLP-1/bariatric referral if BMI >=35), the ONLY intervention that achieves long-term remission.",
+    "First-line medication (to protect vision): Oral acetazolamide titrated up to tolerated target dose (IIHTT trial proved visual field improvement).",
+    "Second-line (if acetazolamide intolerant): Topiramate (dual benefit: mild carbonic anhydrase inhibition + weight loss + headache prophylaxis) or furosemide.",
+    "Vision-threatening / fulminant IIH (rapidly declining acuity or severe visual field loss): Urgent surgical CSF diversion (VP/LP shunt), optic nerve sheath fenestration (ONSF), or venous sinus stenting, temporising lumbar drain/serial LP while awaiting theatre."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Fulminant IIH: severe papilloedema (Frisen Grade 4 to 5), rapid visual acuity drop, or severe visual field constriction (immediate hospital admission for ophthalmology/neurosurgery).",
+    "ALL confirmed IIH patients need co-management by neurology and ophthalmology for serial perimetry/OCT."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Diagnosing IIH without an MRV/CTV to exclude cerebral venous thrombosis (clinical presentation is identical).",
+    "Measuring LP opening pressure in a sitting position or with knees tightly flexed to the chest (falsely elevates pressure).",
+    "Treating IIH headaches with amitriptyline, valproate, or flunarizine (causes weight gain and worsens ICP)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Acetazolamide (1st-line)",
+   "dose": "Start 250 to 500 mg PO BID; increase by 250 mg/week as tolerated to typical 1,000 to 2,000 mg/day (max 3 to 4 g/day in divided doses; warn paresthesias, metallic taste, mild metabolic acidosis, nephrolithiasis)."
+  },
+  {
+   "name": "Topiramate (2nd-line)",
+   "dose": "Start 25 mg PO nocte, titrate weekly to 50 to 100 mg PO BID (warn cognitive slowing, kidney stones, glaucoma; strictly teratogenic!)."
+  },
+  {
+   "name": "Headache prophylaxis",
+   "dose": "Standard migraine/TTH options (avoid weight-gaining drugs like valproate, amitriptyline, flunarizine!)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Acetazolamide start 15 to 25 mg/kg/day (up to <=8 mg/kg TID, max 100 mg/kg/day or 2 g/day); Topiramate 1.5 to 3 mg/kg/day div BID (max 200 mg/day)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Acetazolamide CrCl 10 to 50 mL/min -> max 250 mg PO BID; CrCl <10 mL/min -> AVOID; monitor serum bicarbonate and K+."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "STRICTLY AVOID topiramate (cleft palate/teratogen); weight gain should be kept modest (no crash dieting); acetazolamide may be used if vision-threatened after risk-benefit discussion (caution in 1st trimester) with close ophthalmology follow-up."
+  }
+ ],
+ "sources": [
+  {
+   "org": "J Neurol Neurosurg Psychiatry",
+   "title": "Idiopathic intracranial hypertension: consensus guidelines on management",
+   "year": 2018,
+   "url": "https://doi.org/10.1136/jnnp-2017-317440"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

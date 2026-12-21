@@ -87,3 +87,13 @@ test("no rotating ring or spinner is left in the loader styles", async () => {
   assert.ok(!/smd-ld-dial|smdLdSpin|smd-ld-pl\b/.test(src));
   assert.ok(!/rotate\(360deg\)/.test(src));
 });
+
+test("loaders dismiss fast and touch-and-hold pauses them (owner 2026-12-20)", () => {
+  const { TIMING } = createRequire(import.meta.url)("../smd-loader.js");
+  assert.deepEqual(TIMING, { duringGrace: 150, holdCap: 900, openGrace: 250, releaseGrace: 350, holdEngage: 280, exitFade: 200 });
+  const src = createRequire(import.meta.url)("node:fs").readFileSync(new URL("../smd-loader.js", import.meta.url), "utf8");
+  assert.ok(src.includes("c.pending || c.held"), "settle must not dismiss while held");
+  assert.ok(src.includes('classList.add("held")') && src.includes("pauseFacts()"), "hold pauses animation and facts");
+  assert.ok(src.includes("> 12) endPress(e, true)"), "a swipe cancels the hold before it engages");
+  assert.ok(!src.includes("Date.now() + 700"), "no 700ms artificial wait after ready");
+});

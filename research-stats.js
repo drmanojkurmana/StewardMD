@@ -479,7 +479,7 @@
 
   function detectDelim(text) {
     var i = 0, n = text.length, inQ = false, c;
-    var commas = 0, semis = 0, tabs = 0, best = ",", bestN;
+    var commas = 0, semis = 0, tabs = 0, linesScanned = 0, best = ",", bestN;
     while (i < n) {
       c = text.charAt(i);
       if (inQ) {
@@ -491,7 +491,13 @@
         continue;
       }
       if (c === '"') { inQ = true; i++; continue; }
-      if (c === "\n" || c === "\r") break;
+      if (c === "\n" || c === "\r") {
+        linesScanned++;
+        if (linesScanned >= 10 && (commas > 0 || semis > 0 || tabs > 0)) break;
+        if (linesScanned >= 15) break;
+        i++;
+        continue;
+      }
       if (c === ",") commas++;
       else if (c === ";") semis++;
       else if (c === "\t") tabs++;
@@ -562,18 +568,68 @@
       row.push(field);
       records.push(row);
     }
+    while (records.length && rowBlank(records[0])) records.shift();
     while (records.length && rowBlank(records[records.length - 1])) records.pop();
     if (!records.length) bad("csv is empty");
-    columns = records[0];
+    var skippedBannerRows = 0;
+    var skippedBlankRows = 0;
+    function nonEmptyCount(recArr) {
+      var cnt = 0;
+      for (var k = 0; k < recArr.length; k++) {
+        if (trim(recArr[k]) !== "") cnt++;
+      }
+      return cnt;
+    }
+    while (records.length > 1 && nonEmptyCount(records[0]) <= 1) {
+      var foundMultiColBelow = false;
+      for (var nextIdx = 1; nextIdx < records.length; nextIdx++) {
+        if (nonEmptyCount(records[nextIdx]) >= 2) { foundMultiColBelow = true; break; }
+      }
+      if (foundMultiColBelow) {
+        if (rowBlank(records[0])) skippedBlankRows++;
+        else skippedBannerRows++;
+        records.shift();
+        while (records.length && rowBlank(records[0])) {
+          skippedBlankRows++;
+          records.shift();
+        }
+      } else {
+        break;
+      }
+    }
+    columns = [];
+    for (r = 0; r < records[0].length; r++) {
+      columns.push(trim(records[0][r]));
+    }
+    while (columns.length && columns[columns.length - 1] === "") columns.pop();
     if (!columns.length) bad("csv header is empty");
     rows = [];
     for (r = 1; r < records.length; r++) {
       rec = records[r];
-      if (rec.length > columns.length) bad("row has more columns than the header");
+      if (rowBlank(rec)) { skippedBlankRows++; continue; }
+      if (rec.length > columns.length) {
+        var extraNonEmpty = false;
+        for (var ex = columns.length; ex < rec.length; ex++) {
+          if (trim(rec[ex]) !== "") { extraNonEmpty = true; break; }
+        }
+        if (extraNonEmpty) bad("Row " + (r + 1) + " has more filled cells than the header row. In Excel, delete any extra merged title rows at the top so row 1 holds your column names (e.g. patient_id, age, group, event).");
+        rec = rec.slice(0, columns.length);
+      }
       while (rec.length < columns.length) rec.push("");
+      if (delim === ";") {
+        for (var dci = 0; dci < rec.length; dci++) {
+          var dv = trim(rec[dci]);
+          if (/^-?\d+,\d+$/.test(dv)) rec[dci] = dv.replace(",", ".");
+          else if (/^-?\d+,\d+\s*(mg|mcg|g|ml|iu)$/i.test(dv)) rec[dci] = dv.replace(",", ".");
+        }
+      }
       rows.push(rec);
     }
-    return { columns: columns, rows: rows };
+    return {
+      columns: columns,
+      rows: rows,
+      parseMeta: { skippedBannerRows: skippedBannerRows, skippedBlankRows: skippedBlankRows, delimiter: delim }
+    };
   }
 
   function inferColumn(name, values) {

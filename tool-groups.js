@@ -15,7 +15,7 @@
   var ROLE_ORDER = ["student", "intern", "resident", "doctor"];
   var GROUPS = [
     { role: "student", tt: "Students", sub: "Learn and practise",
-      acts: ["clinix", "prep", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "endolab", "guidelines", "codeblue", "research"] },
+      acts: ["clinix", "prep", "kxlearn", "atlas", "anatomotion", "ophthalmos", "tokos", "narke", "endolab", "guidelines", "codeblue", "research"] },
     { role: "intern", tt: "Interns", sub: "Bedside and ward work",
       acts: ["startcase", "reasoning", "askai", "drugmenu", "calculators", "dosecalc", "dosing", "insulin", "electrolytes",
         "interactions", "syndromes", "antibiogram", "neo", "icu", "speckit", "docs", "dictate", "icdsearch"] },
@@ -47,8 +47,9 @@
     dictate: "Speak a note and get it written up.",
     interactions: "Photograph medicines and check their interactions.",
     guidelines: "Clinical protocols and guidelines to read.",
-    research: "Meta analysis with sources.",
+    research: "Ward Excel, cohort or review to paper, step by step.",
     atlas: "Radiological anatomy atlas.",
+    anatomotion: "Muscles in real 3D: contract them, see the bones move, test yourself.",
     ophthalmos: "Eye imaging clinic trainer.",
     tokos: "Obstetrics and gynaecology: learn, CTG clinic, drills.",
     endolab: "EndoVision: EndoSim scope trainer, steer, find and grade lesions.",
@@ -79,16 +80,16 @@
   // Case, Dx Patient, Drugs, Calculators; chips: Syndromes, Antibiogram, Dosing, Hospital; the Ask MaiK tab), so the grid adds to them.
   var ON_HOME_ALREADY = ["startcase", "reasoning", "drugmenu", "calculators", "syndromes", "antibiogram", "dosing", "hospital", "askai"];
   var STARTER = {
-    student: ["clinix", "prep", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "narke"],
-    intern: ["askai", "dosecalc", "icu", "docs", "interactions", "speckit", "dictate", "neo", "icdsearch"],
-    resident: ["pglog", "askai", "speckit", "kxinbox", "docs", "dictate", "ward", "dosecalc", "icdsearch"],
-    doctor: ["askai", "speckit", "docs", "followcare", "kxinbox", "dictate", "maitri", "cme", "govschemes", "icdsearch"],
-    none: ["askai", "speckit", "clinix", "docs", "interactions", "guidelines", "dosecalc", "cme", "kxlearn"]
+    student: ["clinix", "prep", "research", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "narke"],
+    intern: ["askai", "dosecalc", "research", "icu", "docs", "interactions", "speckit", "dictate", "neo", "icdsearch"],
+    resident: ["pglog", "research", "askai", "speckit", "kxinbox", "docs", "dictate", "ward", "dosecalc", "icdsearch"],
+    doctor: ["askai", "research", "speckit", "docs", "followcare", "kxinbox", "dictate", "maitri", "cme", "govschemes", "icdsearch"],
+    none: ["askai", "research", "speckit", "clinix", "docs", "interactions", "guidelines", "dosecalc", "cme", "kxlearn"]
   };
   // Specialty starter packs, by specialty-kits.js kit id (smd_my_specialty). They go in front of the role's tools.
   var PACKS = {
     obgyn: ["tokos"], paediatrics: ["neo"], ophthalmology: ["ophthalmos", "retinalscan"], anaesthesia: ["narke", "electrolytes"],
-    emergency: ["icu", "kardiox"], "general-surgery": ["surgx", "staging"], orthopaedics: ["surgx", "atlas"],
+    emergency: ["icu", "kardiox"], "general-surgery": ["surgx", "staging"], orthopaedics: ["surgx", "atlas", "anatomotion"],
     cardiology: ["kardiox", "kxlearn"], pulmonology: ["thorex"], dermatology: ["sknx"], "cancer-screening": ["oncotree", "staging"],
     "diabetes-endocrine": ["insulin", "electrolytes"], "nephrology-urology": ["electrolytes", "dosecalc"], neurology: ["atlas"],
     "community-medicine": ["govschemes"], "gastro-hepatology": ["endolab"]
@@ -163,7 +164,7 @@
    * Flag: smd_home_tabs, default ON; "0" (localStorage) or ?hometabs=0 restores the single grid. */
   var TASKS = [
     { id: "learn", tt: "Learn", sub: "Study, practise and prepare for exams",
-      acts: ["prep", "kxlearn", "clinix", "atlas", "ophthalmos", "tokos", "narke", "endolab", "guidelines", "research"] },
+      acts: ["prep", "kxlearn", "clinix", "atlas", "anatomotion", "ophthalmos", "tokos", "narke", "endolab", "guidelines", "research"] },
     { id: "bedside", tt: "Bedside", sub: "For the patient in front of you",
       acts: ["dosecalc", "icu", "neo", "codeblue", "insulin", "electrolytes", "interactions", "speckit", "surgx", "oncohome", "oncotree",
         "staging", "kardiox", "thorex", "sknx", "retinalscan", "docs", "dictate", "icdsearch"] },
@@ -263,6 +264,7 @@
     thorex: ["x-ray", "xray", "cxr", "chest film", "radiograph"],
     sknx: ["skin", "rash", "lesion", "mole", "melanoma", "derm"],
     retinalscan: ["fundus", "retina", "retinopathy", "diabetic eye"],
+    anatomotion: ["anatomotion", "muscle", "origin", "insertion", "nerve supply", "myology", "biceps", "deltoid", "rotator cuff"],
     ophthalmos: ["eye", "oct", "slit lamp", "glaucoma", "cataract"],
     tokos: ["pregnan", "ctg", "labour", "labor", "obstetric", "antenatal", "gynae", "pph"],
     endolab: ["endovision", "endosim", "endoscribe", "endoscop", "colonoscop", "ogd", "gastroscop", "polyp", "forrest", "oesophagitis", "esophagitis", "bowel prep", "upper gi bleed"],

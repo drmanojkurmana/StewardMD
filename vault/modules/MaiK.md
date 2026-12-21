@@ -712,6 +712,36 @@ laryngectomy for nasopharyngeal carcinoma.
 - Dropping reference-list pages from the search did not help the exam. Rewriting pages as facts and adding search questions to pages did not help either.
 - `kb/ai/maik-figs.js`: in a chat, a figure must match the kind of question asked, or none is shown.
 - Earlier 77.6% for this model came from a stronger search (with a reranker model) that the phone does not have. Compare phone changes with 76.1%.
+- **Kidney follow-up (2026-12-18, flag `smd_maik_kidney`, "0" turns it off):** "he also has CKD" inside a protocol chat is answered by `composeKidney` in `maik-cards.js`: that protocol's own kidney lines and whole drug rows, word for word, no model. A protocol with none says so and names no drug. Spelling the question out for the model was tried first and gave unsafe advice (avoid salbutamol in asthma, avoid penicillin in leptospirosis). `drug-dose.js` renal data is online-only, so it cannot help offline. Other added illnesses still go to the model. Tests: `test/maik-cards-kidney.test.mjs`.
+- **Mistakes and referral follow-ups (2026-12-18):** "what mistakes should I avoid" lays out the protocol's pitfalls section; "when do I refer" lays out its referral, ICU and specialist lines (`composeRefer`), only when one is in the escalate section or starts with refer, admit, ICU or transfer. No model. "Which single test" still goes to the model.
+- **Pregnancy and liver disease follow-ups (2026-12-18):** "she is pregnant" and "he also has cirrhosis" use the same path as kidney disease (`ALSO`, `composeAlso`; same flag `smd_maik_kidney`). Protocol lines and drug rows word for word. If the protocol is silent, or two such illnesses are named together, the model answers. Blood-test lines ("renal and liver function", "pregnancy test") do not count as advice. No regex lookbehind here: iOS before 16.4 cannot parse it.
+
+## Unchecked doses show the Drug Database's dose (2026-12-18)
+Owner decision: a dose the model wrote that the Knowledge Base did not confirm stays visible, with a warning, and the answer opens with the
+stored dose of each drug it doses (`dbDoses` in `maik-local.js`, card "Doses from the StewardMD Drug Database"). Source: the ward formulary
+(`drugs.js`) and `data/dose-rules.json.gz`, matched to the illness under discussion; no match is said plainly. The dose calculator is lazy,
+so `doseFinder()` loads it: before this, offline drug questions could not see its 1,554 drugs until the calculator had been opened once.
+A Knowledge Base link card now counts as a chat turn, so "she is pregnant" after it reaches the stored protocol.
+
+### Which protocol a chat is about (2026-12-19)
+`chatProtocol()` in `maik-local.js`: a finding that points one way (`labProtocolId`, `CLUES`) decides, then the illness the chat opened with
+(`SMD_MAIK_CARDS.protocolOf`, illness names only). An illness merely mentioned later does not move the chat. `withProtocol()` puts that
+protocol's matching lines in the model's evidence. High and low sugar answer straight from the stored protocol (`urgentId`). A dose with no
+drug named is removed (`dropNoDrug`). The `CLUES` patterns were tuned on the owner's 15 question sets, so those sets are not an independent
+test of the matching. Clinical sign-off of the patterns is pending.
+
+## Tools opened from the doctor's words (2026-12-19)
+`edge-router.js` `toolAsk()` / `calcAsk()` decide; `clinical-params.js` reads the numbers; `calc-prefill.js` fills them;
+`home.js` `maikEdgeRender` / `maikEdgeAutoOpen` draw and open. A chip that must pass the tool rules uses `data-maik-send`
+(as if typed); `data-maik-q` goes straight to the model. The chat body empties on close and is restored on open, so a test
+must reopen MaiK before reading the card. Tests: `test/edge-tool-asks.test.mjs`, `test/run-maik-calc-prefill-ui.mjs`.
+
+## PDF attach: every page's text on-device (2026-12-20)
+`maikPdfRead` (home.js) reads the PDF with the Rust reader: page 1's picture is the scan's own JPEG when it is one
+(else pdf.js draws it, `maikPdfFirstPageDataUrl`), and every page's text (up to 40 pages) is kept as
+`__MAIK_IMAGES.docText()`. `maik-engine.js localAnswer` passes it as `opts.docText`; `maik-local.js` puts it before
+the prompt on the image path, clipped by `docClip` to about a third of the context. MaiK Cloud still sends page 1's
+picture only (`maikPdfPage1`). Kill switch `smd_rust_pdf=0`.
 
 ## Library page order (2026-12-18)
 - Guideline library mode (keyword + meaning search) keeps the fused order: RRF with k = 6 (`BV.fuse` 5th argument) and no re-scoring by topic words, value or treatment rules afterwards. The encyclopedia path is unchanged.

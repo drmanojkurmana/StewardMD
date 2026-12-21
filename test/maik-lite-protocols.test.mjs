@@ -43,6 +43,10 @@ test("a child with dehydration gets the paediatric protocol, an adult question d
   assert.equal(L.isChildQ("first line drug for hypertension in a 50 year old Indian man"), false);
   assert.equal(L.isChildQ("paracetamol dose for a 12 kg child"), true);
   assert.equal(L.isChildQ("fever in a 6 year old"), true);
+  assert.equal(L.isChildQ("my patient gained 6 kg mid-treatment for TB, what now"), false);
+  assert.equal(L.isChildQ("lost 8 kg in 2 months with cough and night sweats"), false);
+  assert.equal(L.isChildQ("6 kg weight loss, fever, what workup"), false);
+  assert.equal(L.isChildQ("14 kg, fever 3 days, paracetamol dose"), true);
 });
 
 test("septic shock: the infective regimen (dosing lines, no steps) still makes a regimen passage", () => {

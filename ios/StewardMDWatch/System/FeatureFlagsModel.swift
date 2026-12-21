@@ -18,7 +18,7 @@ final class FeatureFlagsModel: ObservableObject {
         do { pro = try await WatchServices.appAPI.billingStatus().pro } catch { pro = false }
         gate = FeatureGate(flags: flags, isPro: pro, appVersion: WatchServices.appVersion)
         announcement = flags.announcement
-        WatchServices.ackQueue.flushInBackground()   // opportunistic sync of queued acks
+        await WatchServices.labs.syncAcknowledgements()
     }
 }
 

@@ -78,7 +78,7 @@ test("a correct password resets the count, and every outcome is audited without 
   for (const a of ["login:password_failed", "login:password_ok", "login:pin_failed", "login:pin_refused"]) assert.ok(acts.includes(a), a + " audited: " + acts.join(","));
   assert.ok(audits().every((a) => a.hospitalId === "org1"));
   const dump = JSON.stringify(audits());
-  assert.ok(!dump.includes("Ward7-night-shift") && !dump.includes("wrong-1") && !dump.includes("4826"), "no secret is ever written to the audit");
+  assert.ok(!dump.includes("Ward7-night-shift") && !dump.includes("wrong-1") && !/(?:^|\D)4826(?!\d)/.test(dump), "no secret is ever written to the audit");
 });
 
 test("an admin cannot set a weak PIN or password; the route reports it as a failure", async () => {

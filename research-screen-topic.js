@@ -325,7 +325,12 @@
     }, 9000) : null;
     return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) {
-        if (!r || !r.ok) throw new Error("Europe PMC HTTP " + (r ? r.status : 0));
+        if (!r || !r.ok) {
+          var epErr = new Error("Check your connection and try again.");
+          epErr.status = r ? r.status : 0;
+          epErr.code = r ? ("http_" + r.status) : "network";
+          throw epErr;
+        }
         return r.json();
       })
       .then(function (data) {
@@ -505,17 +510,21 @@
     var s = D.createElement("style");
     s.id = "rmdTopicCss";
     s.textContent = [
-      "#researchMD .rmd-topic-progress { height: 4px; background: var(--rmd-line); border-radius: 999px; overflow: hidden; margin: 4px 0 16px; }",
+      "#researchMD .rmd-topic-progress { height: 4px; background: var(--rmd-line); border-radius: 999px; overflow: hidden; margin: 0 0 4px; }",
+      "#researchMD .rmd-topic-stepno { margin: 0; font: 600 12.5px/1.4 var(--rmd-f); color: var(--rmd-mut); letter-spacing: 0.01em; }",
       "#researchMD .rmd-topic-progress i { display: block; height: 100%; background: var(--rmd-acc); border-radius: 999px; transition: width .18s ease; }",
       "#researchMD .rmd-topic-q { font: 800 22px/1.3 var(--rmd-f); color: var(--rmd-ink); margin: 0 0 8px; letter-spacing: -0.015em; }",
       "#researchMD .rmd-topic-choose { display: grid; gap: 8px; margin: 10px 0 4px; }",
       "#researchMD .rmd-topic-choose label { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 12px 14px; border: 1px solid var(--rmd-line); border-radius: 12px; background: var(--rmd-panel); color: var(--rmd-ink); font: 500 15px/1.4 var(--rmd-f); box-sizing: border-box; }",
       "#researchMD .rmd-topic-choose input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
       "#researchMD .rmd-topic-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-top: 14px; }",
-      "#researchMD .rmd-topic-actions .rmd-btn { min-height: 44px; }",
-      "#researchMD .rmd-topic-helprow { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }",
-      "#researchMD .rmd-topic-helprow .rmd-muted { flex: 1 1 190px; margin: 0; font-size: 14.5px; line-height: 1.55; }",
-      "#researchMD .rmd-topic-why { min-height: 44px; padding: 0 8px; font-size: 13px; }",
+      "#researchMD .rmd-topic-actions .rmd-btn { min-height: 44px; height: 44px; padding: 0 16px; border-radius: var(--rmd-r-ctl, 12px); font: 600 14px/1 var(--rmd-f); box-shadow: none; }",
+      "#researchMD .rmd-topic-actions [data-rmd-topic=\"back\"] { margin-right: auto; padding: 0 8px; color: var(--rmd-acc); }",
+      "#researchMD .rmd-topic-actions .rmd-btn-subtle { background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
+      "#researchMD .rmd-topic-actions .rmd-btn-primary { background: var(--rmd-acc-grad); color: #ffffff; }",
+      "#researchMD .rmd-topic-helprow { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }",
+      "#researchMD .rmd-topic-helprow .rmd-muted { margin: 0; font-size: 14.5px; line-height: 1.55; }",
+      "#researchMD .rmd-topic-why { min-height: 44px; padding: 0; margin: -4px 0 -8px; font: 600 14px/1.3 var(--rmd-f); color: var(--rmd-acc); background: none; justify-content: flex-start; }",
       "#researchMD .rmd-topic-card { margin-top: 16px; }",
       "#researchMD .rmd-topic-card h3 { margin: 0 0 8px; font: 800 20px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.015em; }",
       "#researchMD .rmd-topic-fit { min-width: 54px; text-align: center; }",
@@ -569,8 +578,8 @@
     var s = currentStep();
     var h = [];
     h.push('<div class="rmd-card">');
+    h.push('<p class="rmd-topic-stepno">Step ' + (st.step + 1) + ' of ' + STEPS.length + '</p>');
     h.push(progressHtml());
-    h.push('<p class="rmd-topic-small">Step ' + (st.step + 1) + ' of ' + STEPS.length + '</p>');
     h.push('<h2 class="rmd-topic-q">' + esc(s.title) + '</h2>');
     h.push('<div class="rmd-topic-helprow"><p class="rmd-muted">' + esc(s.help) + '</p>' +
       '<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="' + esc(s.key) + '">Why this matters</button></div>');
@@ -662,8 +671,8 @@
   function reviewHtml() {
     var h = [];
     h.push('<div class="rmd-card">');
+    h.push('<p class="rmd-topic-stepno">Step ' + STEPS.length + ' of ' + STEPS.length + '</p>');
     h.push(progressHtml());
-    h.push('<p class="rmd-topic-small">Step ' + STEPS.length + ' of ' + STEPS.length + '</p>');
     h.push('<h2 class="rmd-topic-q">Ready to find topics?</h2>');
     h.push('<div class="rmd-topic-helprow"><p class="rmd-muted">We will propose 3 to 5 topics, then check real papers in Europe PMC and your patient numbers before showing them. A topic is dropped if we cannot verify at least 2 PMIDs or if it needs more patients than you can see in the time left.</p>' +
       '<button type="button" class="rmd-btn rmd-btn-quiet rmd-topic-why" data-rmd-topic="why" data-why="review">Why this matters</button></div>');

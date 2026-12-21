@@ -1103,13 +1103,13 @@
   }
 
   /* ------------------------------------------------------------------- tasks */
-  function subscribeTasks(gid, pid, cb) {
+  function subscribeTasks(gid, pid, cb, onErr) {
     if (!icuGroupsOn() || !gid || !pid) { cb && cb([]); return function () {}; }
     return makeSub(function (db) {
       return ptRef(db, gid, pid).collection("tasks").orderBy("ts", "desc")
         .onSnapshot(function (snap) {
           var a = []; snap.forEach(function (x) { a.push(mapTask(x.id, x.data())); }); cb && cb(a);
-        }, function () { cb && cb([]); });
+        }, function (err) { if (onErr) onErr(err); else cb && cb([]); });
     });
   }
   // Create a task — ANY unit member (a resident routinely logs the consultant's verbal round order;

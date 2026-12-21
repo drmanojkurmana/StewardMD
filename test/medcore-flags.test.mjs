@@ -12,7 +12,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative } from "node:path";
 import F from "../medcore-flags.js";
@@ -88,7 +88,7 @@ test("inert: only the named consumers read the Medical Core flags", () => {
       const rel = relative(ROOT, p);
       if (SKIP_DIRS.has(name)) continue;
       const st = statSync(p);
-      if (st.isDirectory()) { walk(p); continue; }
+      if (st.isDirectory()) { if (!existsSync(join(p, ".git"))) walk(p); continue; }
       if (!/\.(js|mjs|html)$/.test(name)) continue;
       if (ALLOWED.has(rel)) continue;
       const src = readFileSync(p, "utf8");

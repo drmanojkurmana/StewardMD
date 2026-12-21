@@ -31,7 +31,7 @@ ok("Copy strips chips, sources and chrome before copying (answer text only)", /\
 ok("Regenerate drops the cached render for this question, flags regen, re-runs the SAME resolved call (never send())", /delete _maikCache\[maikCacheKey\(question/.test(f) && /_maikRegen = true;/.test(f) && /runClinical\(question, retrieval, depth, active, topicLabel\)/.test(f) && !/send\(\);/.test(f));
 ok("Edit puts the TYPED text back in the composer (userQ, not the rewritten question) and focuses it", /qEl\.value = userQ; qEl\.focus\(\)/.test(f) && !/qEl\.value = question/.test(f));
 ok("runClinical captures the typed text before the cache lookup", /var userQ = _maikUserQ \|\| question; _maikUserQ = null;/.test(home));
-ok("the regen flag is consumed for exactly the next send and passed to the engine", /var _regen = _maikRegen; _maikRegen = false;/.test(home) && /regen: _regen \}, onDelta\)/.test(home));
+ok("the regen flag is consumed for exactly the next send and passed to the engine", /var _regen = _maikRegen; _maikRegen = false;/.test(home) && /regen: _regen(, images: _imgOpt)? \}, onDelta\)/.test(home));
 
 console.log(`maik-followup-actions: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

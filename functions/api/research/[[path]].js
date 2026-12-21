@@ -51,6 +51,8 @@ import { extractionTemplates, getExtraction, putExtraction, verifyExtraction,
   listArtifacts, uploadPdfArtifact, uploadDeviceExtraction, artifactResult } from "./_extraction.js";
 import { extractionSuggestions, screeningSuggestion, listScreeningSuggestions } from "./_suggest.js";
 import { thesisTopics, refineThesisTopic } from "./_thesis_topics.js";
+import { gapCheckRoute } from "./_gap_check.js";
+import { fetchGuidelineRoute } from "./_guideline_fetch.js";
 import { robTools, getRob, submitRob, listRobConflicts, resolveRobConflict, robAudit } from "./_rob.js";
 import { getDictionary, putDictionary, uploadData, createDataImport,
   listDataImports, getDataImport, getDataSnapshot, freezeDataImport } from "./_data.js";
@@ -1629,7 +1631,7 @@ async function createSearchRun(env, db, uid, projectId, body, requestId) {
   try {
     const fetchIds = isEpmc && result.ids.length > 200 ? result.ids.slice(0, 200) : result.ids;
     if (fetchIds.length < result.ids.length) partial = true;
-    raws = await connector.fetchRecords(fetchIds, config);
+    raws = Array.isArray(result.records) && result.records.length ? result.records : await connector.fetchRecords(fetchIds, config);
     if (isEpmc && (!raws || !raws.length) && Array.isArray(result.liteRecords) && result.liteRecords.length) {
       raws = result.liteRecords;
       partial = true;
@@ -2508,6 +2510,14 @@ export async function onRequest({ request, env, params }) {
   if (path === "/v1/thesis-topics/refine" && request.method === "POST") {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid topic refine payload", requestId); }
     return refineThesisTopic(p3Ctx, body);
+  }
+  if (path === "/v1/gap-check" && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid gap check payload", requestId); }
+    return gapCheckRoute(p3Ctx, body);
+  }
+  if (path === "/v1/guidelines/fetch" && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid guideline fetch payload", requestId); }
+    return fetchGuidelineRoute(p3Ctx, body);
   }
   const paperExplainStandalone = path === "/v1/paper-card/explain";
   if (paperExplainStandalone && request.method === "POST") {

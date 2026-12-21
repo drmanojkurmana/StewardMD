@@ -1,0 +1,92 @@
+{
+ "id": "lactational-mastitis",
+ "title": "Mastitis in a breastfeeding mother",
+ "subject": "obstetrics-gynaecology",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Primary care, outpatient",
+ "aliases": [
+  "lactational mastitis",
+  "mastitis",
+  "puerperal mastitis",
+  "breastfeeding mastitis",
+  "breast infection while breastfeeding"
+ ],
+ "summary": "Continue breastfeeding and reduce the inflammation first. Add an antibiotic when there are signs of bacterial infection, such as a focal breast area with systemic symptoms. Review at or within 48 hours if not improving (HSE Ireland, reviewed December 2024).",
+ "sections": [
+  {
+   "kind": "immediate",
+   "title": "For every patient",
+   "items": [
+    "Keep breastfeeding or expressing. Feed responsively, at least 10 to 12 times a day. Do not switch to formula unless medically indicated.",
+    "Paracetamol, ibuprofen or both for pain unless contraindicated. Ice packs after feeds.",
+    "Avoid excessive heat and deep tissue massage.",
+    "Drink to thirst. If a bra is worn, it should be well fitted and not wired."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "When to add an antibiotic",
+   "items": [
+    "Consider it when there is evidence of bacterial infection: focal breast findings with systemic symptoms. It is added to the measures above and does not replace them.",
+    "Flucloxacillin for 5 days, then reassess.",
+    "Penicillin allergy: clindamycin for 5 days, then reassess.",
+    "Improving but not fully better at 5 days: extend up to 10 days, not longer."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Breast milk culture is generally not helpful in primary care."
+   ]
+  },
+  {
+   "kind": "disposition",
+   "title": "Review and referral",
+   "items": [
+    "Admit if there are signs of sepsis, the infection is progressing rapidly, or the patient is haemodynamically unstable or immunocompromised.",
+    "Ask the patient to return at or within 48 hours if not improving. Referral to hospital may be needed."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Telling the mother to stop breastfeeding.",
+    "Assuming every case is infection. In rare cases the symptoms are due to malignancy."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Flucloxacillin (first choice)",
+   "dose": "500 mg to 1 g orally every 6 hours for 5 days, then reassess",
+   "notes": "Take on an empty stomach: 1 hour before or 2 hours after food. Avoid in penicillin allergy. NHS Forth Valley (Scotland) uses 500 mg four times daily for 7 days."
+  },
+  {
+   "name": "Clindamycin (penicillin allergy)",
+   "dose": "300 to 450 mg orally every 6 hours for 5 days, then reassess",
+   "notes": "Risk of C. difficile infection."
+  }
+ ],
+ "sources": [
+  {
+   "org": "HSE Ireland Antimicrobial Resistance and Infection Control Programme",
+   "title": "Lactational mastitis, version 3.0",
+   "year": 2026,
+   "url": "https://assets.hse.ie/media/documents/Lactational_mastitis_V3.0_220326.pdf"
+  },
+  {
+   "org": "NHS Forth Valley",
+   "title": "Antimicrobial prescribing, primary care: mastitis",
+   "year": 2026,
+   "url": "https://www.rightdecisions.scot.nhs.uk/antimicrobial-prescribing-nhs-forth-valley/primary-care-guidance/skin-infections/mastitis"
+  }
+ ],
+ "review": {
+  "status": "reviewed",
+  "compiled": "2026-12-19",
+  "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine"
+ }
+}

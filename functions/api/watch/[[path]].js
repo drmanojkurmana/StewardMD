@@ -25,6 +25,23 @@ import { notifyNewInstruction } from "../../_taskpush.js";
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
 });
+const ACK_TTL_S = 90 * 24 * 3600;
+async function sha256Hex(s) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+function bodyStr(v) {
+  return (typeof v === "string" || typeof v === "number") ? String(v) : "";
+}
+function writeStatus(r) {
+  if (r && r.ok) return 200;
+  if (!r) return 502;
+  if (r.error === "forbidden") return 403;
+  if (r.error === "not-found") return 404;
+  if (r.error === "operation-conflict") return 409;
+  if (r.error === "write-failed") return 502;
+  return 400;
+}
 function adminOK(request, env) {
   const want = env.UPDATES_ADMIN_TOKEN || ""; if (!want) return null;
   const got = request.headers.get("X-Admin-Token") || "";
@@ -150,30 +167,42 @@ export async function onRequest(context) {
   const origin = new URL(request.url).origin;
 
   // ── Apple Watch: acknowledge a critical result ──────────────────────────────
-  // Placed BEFORE the Lab-Watch config guard so acks work even where the GHIS
-  // Lab-Watch feature isn't configured. Idempotent by client key; appended to a
-  // per-user audit log. Uses the cases KV (independent of Lab-Watch encryption).
+  // Placed before the Lab-Watch config guard so acks work without Lab-Watch configured.
+  // One KV key per (verified uid, ackId) avoids read-modify-write races across acks.
   if (method === "POST" && seg === "ack") {
     const auid = await identify(request, env);
     if (!auid) return json({ error: "auth-required" }, 401);
     const store = env.CASES_KV || env.GHIS_KV || null;
     if (!store) return json({ error: "no-store" }, 501);
     let b = {}; try { b = await request.json(); } catch (e) {}
-    const ackId = String(b.id || "").slice(0, 120);
+    if (!b || typeof b !== "object" || Array.isArray(b)) b = {};
+    const ackId = bodyStr(b.id).trim().slice(0, 120);
     if (!ackId) return json({ error: "missing-id" }, 400);
-    const key = "watchack:" + auid;
-    let log = [];
-    try { log = (await store.get(key, "json")) || []; } catch (e) {}
-    if (log.some((a) => a.id === ackId)) return json({ ok: true, idempotent: true });
-    log.push({
-      id: ackId,
-      labId: String(b.labId || "").slice(0, 120),
-      patient: String(b.patientLabel || "").slice(0, 120),
-      ackedAt: Number(b.ackedAt) || Math.floor(Date.now() / 1000),
+    const uidHash = await sha256Hex(auid);
+    const ackHash = await sha256Hex(ackId);
+    const opKey = "watchack:v2:" + uidHash + ":" + ackHash;
+    const existing = await store.get(opKey, "json");
+    if (existing != null) return json({ ok: true, idempotent: true });
+    // Read-only check keeps pre-migration acks idempotent without writing to the shared array.
+    try {
+      const legacy = await store.get("watchack:" + auid, "json");
+      if (Array.isArray(legacy) && legacy.some((a) => a && a.id === ackId)) {
+        return json({ ok: true, idempotent: true });
+      }
+    } catch (e) {}
+    const labId = bodyStr(b.labId).trim().slice(0, 120);
+    const rawAckedAt = Number(b.ackedAt);
+    const ackedAt = Number.isFinite(rawAckedAt) && rawAckedAt > 0
+      ? Math.floor(rawAckedAt)
+      : Math.floor(Date.now() / 1000);
+    const rec = {
+      v: 2,
+      idHash: ackHash,
+      labIdHash: labId ? await sha256Hex(labId) : null,
+      ackedAt,
       at: Date.now(),
-    });
-    log = log.slice(-500);
-    await store.put(key, JSON.stringify(log));
+    };
+    await store.put(opKey, JSON.stringify(rec), { expirationTtl: ACK_TTL_S });
     return json({ ok: true });
   }
 
@@ -184,16 +213,25 @@ export async function onRequest(context) {
     const wuid = await identify(request, env);
     if (!wuid) return json({ error: "auth-required" }, 401);
     let b = {}; try { b = await request.json(); } catch (e) {}
-    const r = await watchSetTaskStatus(env, wuid, String(b.gid || ""), String(b.pid || ""), String(b.taskId || ""), String(b.status || ""));
-    return json(r, r.ok ? 200 : (r.error === "forbidden" ? 403 : 400));
+    if (!b || typeof b !== "object" || Array.isArray(b)) b = {};
+    const r = await watchSetTaskStatus(
+      env, wuid, bodyStr(b.gid), bodyStr(b.pid), bodyStr(b.taskId), bodyStr(b.status),
+      b.operationId !== undefined ? { operationId: b.operationId } : undefined
+    );
+    return json(r, writeStatus(r));
   }
   if (method === "POST" && seg === "timeline") {
     const wuid = await identify(request, env);
     if (!wuid) return json({ error: "auth-required" }, 401);
     let b = {}; try { b = await request.json(); } catch (e) {}
-    const r = await watchAppendTimeline(env, wuid, String(b.gid || ""), String(b.pid || ""),
-      { type: b.type, title: String(b.title || "").slice(0, 180), detail: String(b.detail || "").slice(0, 500) });
-    return json(r, r.ok ? 200 : (r.error === "forbidden" ? 403 : 400));
+    if (!b || typeof b !== "object" || Array.isArray(b)) b = {};
+    const r = await watchAppendTimeline(env, wuid, bodyStr(b.gid), bodyStr(b.pid), {
+      type: b.type,
+      title: typeof b.title === "string" ? b.title.slice(0, 180) : "",
+      detail: typeof b.detail === "string" ? b.detail.slice(0, 500) : "",
+      operationId: b.operationId,
+    });
+    return json(r, writeStatus(r));
   }
 
   // Instruction dictated on the watch (e.g. after a critical-value ack) → write it as a pending
@@ -202,10 +240,13 @@ export async function onRequest(context) {
     const wuid = await identify(request, env);
     if (!wuid) return json({ error: "auth-required" }, 401);
     let b = {}; try { b = await request.json(); } catch (e) {}
-    const gid = String(b.gid || ""), pid = String(b.pid || "");
-    const r = await watchPostInstruction(env, wuid, gid, pid, String(b.text || ""), String(b.priority || "high"));
-    if (r && r.ok) { try { await notifyNewInstruction(env, gid, pid, wuid, { text: r.text, priority: r.priority, count: 1 }); } catch (e) {} }
-    return json(r, r && r.ok ? 200 : (r && r.error === "forbidden" ? 403 : 400));
+    if (!b || typeof b.text !== "string") return json({ error: "bad-args" }, 400);
+    const gid = bodyStr(b.gid), pid = bodyStr(b.pid);
+    const r = await watchPostInstruction(env, wuid, gid, pid, b.text, b.priority, b.operationId);
+    if (r.ok && !r.idempotent) {
+      try { await notifyNewInstruction(env, gid, pid, wuid, { text: r.text, priority: r.priority, count: 1 }); } catch (e) {}
+    }
+    return json(r, writeStatus(r));
   }
   // Code Blue started on the watch → push a guaranteed alert to the clinician's own
   // iPhone (shows even when the app is force-quit; local notifications can't). Tapping

@@ -18,7 +18,9 @@
  */
 import { queueEnabled, isQueueConfigured, mintDisplayToken, verifyDisplayToken, ticketIdFromToken } from "../../_queue.js";
 import { identify, sha256hex } from "../../_usage.js";
-import { ownerEmails, ownerOK } from "../../_adminauth.js";
+import { ownerEmails, ownerOK, tokenMatch } from "../../_adminauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
+import { cfAccessEmail } from "../../_fbauth.js";
 import { lookupUidByEmail } from "../../_fbadmin.js";
 // NOTE: roleForActor is deliberately NOT imported. It prefers actor.role, which resolveActor
 // hardcodes to "viewer" for staff sessions, so using it here would silently demote every nurse
@@ -583,7 +585,7 @@ function activeStandardProtocols() { return Object.keys(ONCO_PROTOCOLS).map(func
 const CORS_ORIGINS = ["https://localhost", "capacitor://localhost", "http://localhost", "ionic://localhost", "https://stewardmd.in", "https://www.stewardmd.in", "https://wardsynq.com", "https://www.wardsynq.com"];
 function corsHeaders(request) {
   const o = request.headers.get("Origin") || ""; const h = { "Vary": "Origin" };
-  if (CORS_ORIGINS.indexOf(o) >= 0) { h["Access-Control-Allow-Origin"] = o; h["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"; h["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-App-Token, X-Admin-Token, X-Staff-Token, X-Offline-Created-At, X-Offline-Conflict-Reason"; h["Access-Control-Max-Age"] = "86400"; }
+  if (CORS_ORIGINS.indexOf(o) >= 0) { h["Access-Control-Allow-Origin"] = o; h["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"; h["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-App-Token, X-Admin-Token, X-Staff-Token, X-Offline-Created-At, X-Offline-Conflict-Reason, X-Firebase-AppCheck"; h["Access-Control-Max-Age"] = "86400"; }
   return h;
 }
 /* `extra` is optional response headers. Added for TASK 9.15's 429s: a rate-limit refusal without a
@@ -1052,7 +1054,10 @@ export async function onRequest(context) {
   const parts = url.pathname.replace(/^\/api\/queue\/?/, "").replace(/\/+$/, "").split("/");
   const seg = parts[0] || "", sub = parts[1] || "";
 
-  if (method === "GET" && seg === "ready") return json({ ok: true, enabled: queueEnabled(env), configured: isQueueConfigured(env), documentStorage: await documentStorageProbe(env) }, 200, request);
+  if (method === "GET" && seg === "ready") {
+    if (!(await ownerOK(request, env))) return json({ ok: true }, 200, request);
+    return json({ ok: true, enabled: queueEnabled(env), configured: isQueueConfigured(env), documentStorage: await documentStorageProbe(env) }, 200, request);
+  }
 
   // When deployed under an auxiliary domain/project (e.g. wardsynq.com) without direct Firebase service account credentials,
   // proxy the queue request upstream to stewardmd.in where the service account and databases are configured.
@@ -1081,6 +1086,21 @@ export async function onRequest(context) {
 
   if (!queueEnabled(env)) return json({ ok: false, error: "disabled" }, 404, request);
 
+  // Fail-closed App Check gate for queue routes (exempting trusted ops: X-Admin-Token / verified Cf-Access).
+  const _adminTok = request.headers.get("X-Admin-Token") || "";
+  const _trustedOps = tokenMatch(_adminTok, env.UPDATES_ADMIN_TOKEN)
+    || tokenMatch(_adminTok, env.VERIFY_ADMIN_TOKEN)
+    || !!(await cfAccessEmail(request, env));
+  if (!_trustedOps) {
+    const acErr = await requireAppCheck(request, env);
+    if (acErr) {
+      const h = new Headers(acErr.headers);
+      const cors = corsHeaders(request);
+      Object.keys(cors).forEach((k) => h.set(k, cors[k]));
+      return new Response(acErr.body, { status: acErr.status, headers: h });
+    }
+  }
+
   try {
     // ---- StewardMD-native staff login (email / PIN) — GHIS-INDEPENDENT (Phase 5), pre-auth ----
     if (method === "POST" && seg === "auth" && (sub === "pin" || sub === "email" || sub === "mfa")) {   // SEC-15: one address, all sign-in doors
@@ -1093,8 +1113,13 @@ export async function onRequest(context) {
       if (!staffEnabled(env)) return json({ ok: false, error: "staff_disabled" }, 404, request);
       const b = await readBody(request);
       if (sub === "pin") {
+        const cleanPin = String(b.pin || "").trim();
         const orgId = await ORG.resolveOrgId(env, b.clinicCode || b.orgId || "");   // accept the SMD-XXXXXX clinic code
-        if (!orgId) return json({ ok: false, error: "invalid_login" }, 401, request);
+        if (!orgId) {
+          // L-1: burn the same PBKDF2 work as a wrong PIN so clinic-code non-existence is constant-time.
+          await verifySecret(cleanPin || "000000", "0000000000000000", "0000000000000000000000000000000000000000000000000000000000000000");
+          return json({ ok: false, error: "invalid_login" }, 401, request);
+        }
         /* THE LOGIN NAME IS MATCHED EXACTLY FIRST, THEN IN LOWER CASE.
          *
          * The staff console lowercases a login name when it creates the member (mobile keyboards
@@ -1110,12 +1135,12 @@ export async function onRequest(context) {
         /* EVERY OUTCOME IS AUDITED under the hospital, so "who tried to get in as this nurse at 3am"
          * has an answer. Unknown IDs are recorded too when the hospital resolved. Never the PIN. */
         if (!auth || !auth.active || !auth.pinHash) {
+          await verifySecret(cleanPin || "000000", "0000000000000000", "0000000000000000000000000000000000000000000000000000000000000000");
           if (orgId) await loginAudit(orgId, b.identity, "login:pin_refused", !auth ? "unknown" : !auth.active ? "disabled" : "no_pin");
           return json({ ok: false, error: "invalid_login" }, 401, request);
         }
         const gate = pinLocked(auth, Date.now());
         if (gate.locked) { await loginAudit(auth.orgId, auth.identity, "login:pin_locked", ""); return json({ ok: false, error: "locked", retryInMs: gate.remainingMs }, 429, request); }
-        const cleanPin = String(b.pin || "").trim();
         const ok = await verifySecret(cleanPin, auth.pinSalt, auth.pinHash);
         const nx = nextPinState(auth, Date.now(), ok);
         await ORG.recordMemberPinAttempt(env, auth.orgId, auth.identity, nx);

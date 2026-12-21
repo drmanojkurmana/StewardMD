@@ -25,6 +25,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  function cleanErrMsg(msg, fallback) {
+    var s = msg == null ? "" : String(msg);
+    var strip = SMD.stripRawErrorText;
+    if (typeof strip === "function") {
+      try { s = strip(s); } catch (eClean) { s = ""; }
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+      s = "";
+    }
+    if (!s) return fallback || "";
+    return s.replace(/[\u2014\u2013]/g, "-");
+  }
+
   var TOKEN_RE = /\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}/g;
 
   function extractTokens(text) {
@@ -492,7 +504,11 @@
     moreMenuOpen: false,
     draftOption: null,
     draftWarnings: [],
-    poQuoteOptionKey: ""
+    poQuoteOptionKey: "",
+    iecStatus: null,
+    iecRef: "",
+    mcEntry: null,
+    prereqsChecked: false
   };
 
   function draftOptionsApi() {
@@ -837,7 +853,7 @@
     }
     var msg = (err.error && err.error.message) || err.message || "";
     if (code === "ceiling_input_tokens" && msg) {
-      return String(msg).replace(/[\u2014\u2013]/g, "-");
+      return cleanErrMsg(msg, "This text is too large for a single AI call. Trim quotes and try again.");
     }
     if (code && PO_ERROR_MESSAGES[code]) {
       return PO_ERROR_MESSAGES[code];
@@ -845,7 +861,7 @@
     if (err.status === 402) {
       return PO_ERROR_MESSAGES.insufficient_credits;
     }
-    if (msg) return String(msg).replace(/[\u2014\u2013]/g, "-");
+    if (msg) return cleanErrMsg(msg, "Could not complete draft. Try again.");
     return "Could not complete draft. Try again.";
   }
 
@@ -1191,6 +1207,13 @@
     if (st.poCreating || st.poStatus === "queued" || st.poStatus === "running") return;
     var store = SMD.store;
     var proj = store ? store.getActiveProject() : null;
+    var gateBlock = manuscriptStudyDataBlock(proj);
+    if (gateBlock.blocked) {
+      st.exportNotice = gateBlock.reasons[0] || "Drafting is locked until ethics approval and real patient data are recorded.";
+      st.exportNoticeKind = "warn";
+      render(container);
+      return;
+    }
     var opt = getActiveDraftOption();
     var optKey = draftOptionKey(opt);
     st.poConfirm = { quote: st.poQuoteMicroUsd };
@@ -1485,9 +1508,86 @@
     });
   }
 
+  function manuscriptStudyDataBlock(proj) {
+    var out = { blocked: false, reasons: [], iecMissing: false, iecMismatch: false, sampleDataOnly: false, noRealDataset: false, watermark: "" };
+    var pObj = proj || (SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null);
+    if (!pObj) return out;
+    if (pObj.tutorial || pObj.isTutorial || pObj.isDemo || isDemoProject(pObj)) return out;
+    var localPid = (pObj && pObj.id) || st.projectId || "";
+    var apiPid = (pObj && pObj.serverId) || localPid;
+    var localMc = readLocalMasterChartEntry(localPid, apiPid);
+    var mcObj = st.mcEntry || localMc || null;
+    if (mcObj && mcObj.sample === true) {
+      out.sampleDataOnly = true;
+      out.blocked = true;
+      out.reasons.push("Only the practice sample master chart is loaded. Sample numbers cannot be used to draft, approve, or export a real manuscript.");
+      out.watermark = "PRACTICE SAMPLE DATA - NOT FOR SUBMISSION";
+    }
+    if (!st.prereqsChecked) return out;
+    var journey = [];
+    try { journey = (SMD.journeyFor && pObj) ? (SMD.journeyFor(pObj) || []) : []; } catch (e) { journey = []; }
+    var isSingleCase = isCaseProject(pObj) && !isCaseSeriesProject(pObj);
+    var needsIec = journey.indexOf("plan") >= 0 || (journey.indexOf("iec") >= 0 && !isSingleCase);
+    var needsMc = journey.indexOf("masterchart") >= 0;
+    if (needsIec) {
+      var iecSt = String(st.iecStatus || "none").toLowerCase();
+      var iecRef = String(st.iecRef || "").replace(/^\s+|\s+$/g, "");
+      var iecJunk = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
+      var iecBlankApproved = (iecSt === "approved" && !iecRef);
+      var manObjIec = st.manuscript || null;
+      var manHasIec = !!(manObjIec && (manObjIec.iecWaiver || (manObjIec.iecLetterMeta && manObjIec.iecLetterMeta.fileName)));
+      if ((iecSt !== "approved" && iecSt !== "waiver" && !manHasIec) || iecJunk || (iecBlankApproved && !manHasIec)) {
+        out.iecMissing = true;
+        out.iecMismatch = (iecSt === "none" && iecRef.length > 0);
+        out.blocked = true;
+        if (out.iecMismatch) {
+          out.reasons.push("Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted before drafting or exporting.");
+        } else if (iecJunk) {
+          out.reasons.push("Ethics reference (\"" + iecRef + "\") looks like a placeholder or repeated-character entry. Enter your real IEC letter number on the Ethics step before drafting or exporting.");
+        } else if (iecBlankApproved) {
+          out.reasons.push("Ethics status is Approved, but the approval reference number is blank. Enter your real IEC letter number on the Ethics step.");
+        } else {
+          out.reasons.push("Ethics committee approval or waiver is not recorded yet. Prepare-only mode locks manuscript generation, final approval, and export.");
+        }
+      }
+    }
+    if (needsMc && !out.sampleDataOnly) {
+      var curMan = st.manuscript || null;
+      var hasServerDataset = !!(curMan && (curMan.datasetHash || curMan.datasetStats));
+      var localRowCount = (mcObj && !mcObj.sample && Array.isArray(mcObj.rows)) ? mcObj.rows.length : 0;
+      var hasLocalRealRows = localRowCount > 0;
+      var hasCleanupRejects = !!(mcObj && mcObj.cleanupSummary && Array.isArray(mcObj.cleanupSummary.rejected) && mcObj.cleanupSummary.rejected.length > 0);
+      if (!hasServerDataset && !hasLocalRealRows) {
+        out.noRealDataset = true;
+        out.blocked = true;
+        out.reasons.push("No real patient master chart has been uploaded yet. Upload your de-identified dataset after ethics approval to unlock drafting, approval, and export.");
+      } else if (!hasServerDataset && hasCleanupRejects && hasLocalRealRows && localRowCount < 5) {
+        out.insufficientRows = true;
+        out.blocked = true;
+        out.reasons.push("Only " + localRowCount + " clean patient row(s) remain after data cleaning - at least 5 clean rows are needed to draft or export a real study manuscript. Review the rejected rows in Master chart or upload a complete sheet.");
+        out.watermark = "PREPARE-ONLY - INSUFFICIENT CLEAN ROWS (< 5) - NOT FOR SUBMISSION";
+      }
+    }
+    if (out.blocked && !out.watermark) {
+      var missingTags = [];
+      if (out.iecMissing || out.iecMismatch) missingTags.push("NO VALID ETHICS");
+      if (out.sampleDataOnly) missingTags.push("SAMPLE DATA ONLY");
+      else if (out.noRealDataset) missingTags.push("NO REAL DATA");
+      out.watermark = "PREPARE-ONLY - NOT FOR APPROVAL OR SUBMISSION" + (missingTags.length ? (" - " + missingTags.join(" / ")) : "");
+    }
+    return out;
+  }
+
   function startPoDraft(container) {
     if (st.poCreating || st.poStatus === "queued" || st.poStatus === "running") return;
     var target = container || lastContainer;
+    var gateBlock = manuscriptStudyDataBlock();
+    if (gateBlock.blocked) {
+      st.poStatus = "failed";
+      st.poError = gateBlock.reasons[0] || "Drafting is locked until ethics approval and real patient data are recorded.";
+      if (target) render(target);
+      return;
+    }
     if (!SMD.api || typeof SMD.api.request !== "function") {
       st.poStatus = "failed";
       st.poError = "API not available";
@@ -1609,6 +1709,19 @@
   function load(container, params) {
     var mySeq = ++seq;
     var newPid = activeProjectId();
+    st._loadParams = params || null;
+    if (st._loadTimer != null && typeof clearTimeout === "function") {
+      try { clearTimeout(st._loadTimer); } catch (eClearPrev) {}
+      st._loadTimer = null;
+    }
+    var myTimer = null;
+    function clearMyLoadTimer() {
+      if (myTimer != null && st._loadTimer === myTimer && typeof clearTimeout === "function") {
+        try { clearTimeout(myTimer); } catch (eClearMine) {}
+      }
+      if (myTimer != null && st._loadTimer === myTimer) st._loadTimer = null;
+      myTimer = null;
+    }
     if (st.projectId !== newPid) {
       st.ai = null;
       st.polishBusy = false;
@@ -1643,6 +1756,10 @@
       st.draftOption = null;
       st.draftWarnings = [];
       st.poQuoteOptionKey = "";
+      st.iecStatus = null;
+      st.iecRef = "";
+      st.mcEntry = null;
+      st.prereqsChecked = false;
     }
     st.projectId = newPid;
     if (params && params.sectionId) {
@@ -1655,6 +1772,21 @@
     st.saveNotice = null;
     loadError = null;
     render(container);
+    if (typeof setTimeout === "function") {
+      myTimer = setTimeout(function () {
+        myTimer = null;
+        st._loadTimer = null;
+        if (!st.loading || mySeq !== seq) return;
+        st.loading = false;
+        loadError = "Manuscript took too long to load. Check your connection and tap Retry.";
+        if (!st.manuscript) {
+          st.manuscript = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
+        }
+        seq++;
+        render(container);
+      }, 8000);
+      st._loadTimer = myTimer;
+    }
 
     var mpid = apiProjectId();
     var base = "/v1/projects/" + encodeURIComponent(mpid);
@@ -1667,21 +1799,30 @@
       ? G.SMD_RESEARCH_THESIS.pendingSave()
       : Promise.resolve();
     waitSave.then(function () {
-      if (mySeq !== seq) return;
+      if (mySeq !== seq) { clearMyLoadTimer(); return; }
       var pMan = (SMD.api && !knownMissing) ? SMD.api.request("GET", base + "/manuscript") : Promise.resolve(null);
       var pVers = (SMD.api && !knownMissing) ? SMD.api.request("GET", base + "/manuscript/versions") : Promise.resolve(null);
       /* Saved runs are server data; hydrate them so a manuscript drafted in an
        * earlier session can still resolve its {{run:...}} tokens after reload. */
       var pRuns = SMD.api ? SMD.api.request("GET", base + "/runs?limit=50").catch(function () { return null; }) : Promise.resolve(null);
       var pStudies = SMD.api ? SMD.api.request("GET", base + "/studies?limit=100").catch(function () { return null; }) : Promise.resolve(null);
-      return Promise.all([pMan, pVers, pRuns, pStudies]);
+      var pIec = readStoreRec(activeProjectId(), mpid, "iec", "iec");
+      var pMc = readStoreRec(activeProjectId(), mpid, "masterchart", "chart");
+      return Promise.all([pMan, pVers, pRuns, pStudies, pIec, pMc]);
     }).then(function (res) {
-      if (!res || mySeq !== seq) return;
+      if (!res || mySeq !== seq) { clearMyLoadTimer(); return; }
+      clearMyLoadTimer();
       st.loading = false;
       var manRes = res && res[0];
       var versRes = res && res[1];
       var runsRes = res && res[2];
       var studiesRes = res && res[3];
+      var iecRes = res && res[4];
+      var mcRes = res && res[5];
+      st.iecStatus = String((iecRes && iecRes.status) || "none").toLowerCase();
+      st.iecRef = String((iecRes && iecRes.reference) || "").replace(/^\s+|\s+$/g, "");
+      st.mcEntry = mcRes || readLocalMasterChartEntry(activeProjectId(), mpid) || null;
+      st.prereqsChecked = true;
       st.serverRuns[st.projectId] = (runsRes && runsRes.runs) || [];
       st.serverStudies[st.projectId] = (studiesRes && studiesRes.studies) || [];
       if (manRes && manRes.manuscript) {
@@ -1734,16 +1875,18 @@
       render(container);
       checkResumeCheckpoint(container, mpid);
     }).catch(function (err) {
-      if (mySeq !== seq) return;
+      if (mySeq !== seq) { clearMyLoadTimer(); return; }
+      clearMyLoadTimer();
       st.loading = false;
       if (err && (err.status === 404 || err.code === "manuscript_not_found" || err.code === "not_found")) {
         manuscriptMissing[mpid] = true;
       } else {
         var rawLoadMsg = String((err && (err.message || (err.error && err.error.message))) || "");
-        if (!rawLoadMsg || /taking longer/i.test(rawLoadMsg)) {
-          rawLoadMsg = "Could not reach the server to refresh this manuscript right now; showing saved copy.";
+        var cleanedLoadMsg = cleanErrMsg(rawLoadMsg, "");
+        if (!cleanedLoadMsg || /taking longer/i.test(rawLoadMsg)) {
+          cleanedLoadMsg = "Could not reach the server to refresh this manuscript right now; showing saved copy.";
         }
-        loadError = rawLoadMsg.replace(/[\u2014\u2013]/g, "-");
+        loadError = cleanedLoadMsg;
       }
       /* Fallback to local default if API unmocked or offline */
       st.manuscript = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
@@ -1775,13 +1918,16 @@
       if (/thesis text is required/i.test(msg)) {
         return { message: "Upload or paste your thesis text first before drafting from a thesis." };
       }
-      return { message: msg || fallbackMsg || "Check the section text and try again." };
+      return { message: cleanErrMsg(msg, fallbackMsg || "Check the section text and try again.") };
     }
     if (code === "manuscript_not_found" || code === "section_not_found") {
       return { message: "Write a few lines first or save this section before asking MaiK." };
     }
     if (code === "invalid_draft") {
-      return { message: msg || "MaiK's draft did not pass safety checks. Try again." };
+      return { message: cleanErrMsg(msg, "MaiK's draft did not pass safety checks. Try again.") };
+    }
+    if (err && typeof err === "object" && err.message) {
+      return { message: cleanErrMsg(err.message, fallbackMsg || "Could not complete this step. Check your connection and try again."), code: err.code, status: err.status };
     }
     return err;
   }
@@ -2491,6 +2637,13 @@
   function openCaseReportDraftModal(container) {
     var store = SMD.store;
     var proj = store ? store.getActiveProject() : null;
+    var gateBlock = manuscriptStudyDataBlock(proj);
+    if (gateBlock.blocked) {
+      st.exportNotice = gateBlock.reasons[0] || "Drafting is locked until ethics approval and real patient data are recorded.";
+      st.exportNoticeKind = "warn";
+      render(container);
+      return;
+    }
     var pid = (proj && proj.id) || activeProjectId();
     var apiPid = (proj && (proj.serverId || proj.id)) || pid;
     var isSeries = isCaseSeriesProject(proj);
@@ -2925,7 +3078,7 @@
           render(container);
         } else {
           sendBtn.disabled = false;
-          var msg = (resp.data && resp.data.error && resp.data.error.message) || "Draft request failed";
+          var msg = cleanErrMsg(resp.data && resp.data.error && resp.data.error.message, "Draft request failed. Check your connection and try again.");
           if (resp.data && resp.data.error && resp.data.error.code === "publication_consent_required") {
             showConsentBlockedInModal(msg);
             return;
@@ -2935,10 +3088,10 @@
       }).catch(function (err) {
         sendBtn.disabled = false;
         if (err && err.code === "publication_consent_required") {
-          showConsentBlockedInModal(err.message);
+          showConsentBlockedInModal(cleanErrMsg(err && err.message, ""));
           return;
         }
-        if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-bad);">Error: ' + esc(err.message || String(err)) + '</span>';
+        if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-bad);">' + esc(cleanErrMsg(err && err.message, "Could not draft right now. Check your connection and try again.")) + '</span>';
       });
     };
 
@@ -3053,6 +3206,7 @@
 
   function renderDraftCard(man, proj, isCaseReport, hasDraft) {
     var srForPo = isSrProjectForPo(proj);
+    var gateBlock = manuscriptStudyDataBlock(proj);
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
     var poBusyOrReview = !!(st.poConfirm || isPoActive || st.poResumeCheckpoint || st.poStatus === "failed" || st.poStatus === "paused" || st.poStatus === "cancelled" || st.poError || (st.ai && (st.ai.busy || st.ai.error)));
     var caseStillEmpty = isCaseReport && !hasSectionText(man, "casePresentation") && !hasSectionText(man, "abstract");
@@ -3062,6 +3216,15 @@
     var draftOpt = getActiveDraftOption();
     var h = [];
     if (!showFullCard) {
+      if (gateBlock.blocked) {
+        h.push('<div class="rmd-man-redraft-bar" data-rmd-man-draft-blocked="1">');
+        h.push('  <span class="rmd-man-redraft-note">Prepare-only mode: drafting and redrafting are locked until ethics approval and real patient data are recorded.</span>');
+        h.push('  <div class="rmd-man-redraft-actions">');
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" disabled aria-disabled="true" data-rmd="manuscript-draft-locked">Redraft (Locked)</button>');
+        h.push('  </div>');
+        h.push('</div>');
+        return h.join("\n");
+      }
       h.push('<div class="rmd-man-redraft-bar">');
       h.push('  <span class="rmd-man-redraft-note">Draft ready. Check every section before marking as final.</span>');
       h.push('  <div class="rmd-man-redraft-actions">');
@@ -3096,7 +3259,18 @@
       }));
     }
     h.push('  <div class="rmd-man-draft-options">');
-    if (!isCaseReport) {
+    if (gateBlock.blocked) {
+      h.push('    <div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-man-draft-blocked="1"><strong>Drafting locked:</strong> ' + esc(gateBlock.reasons[0] || "Complete ethics approval and real patient data first.") + '</div>');
+      h.push('    <div class="rmd-ai-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">');
+      if (gateBlock.iecMissing) {
+        h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-open-iec">Record ethics approval</button>');
+      }
+      if (gateBlock.sampleDataOnly || gateBlock.noRealDataset) {
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-open-mc">Open Master chart</button>');
+      }
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" disabled aria-disabled="true" data-rmd="manuscript-draft-locked">' + (isCaseReport ? "Ask MaiK to draft it (Locked)" : "Quick draft (Ask MaiK) - Locked") + '</button>');
+      h.push('    </div>');
+    } else if (!isCaseReport) {
       var showPoCard = isPoEnabled() && srForPo;
       if (showPoCard) {
         h.push('    <div class="rmd-draft-opt">');
@@ -3323,6 +3497,10 @@
     var localPid = activeProjectId();
     var store = SMD.store;
     var proj = store ? store.getActiveProject() : null;
+    var gateBlock = manuscriptStudyDataBlock(proj);
+    if (gateBlock.blocked) {
+      return Promise.reject({ message: gateBlock.reasons[0] || "Drafting is locked until ethics approval and real patient data are recorded." });
+    }
     var man = st.manuscript || localManuscript(st.projectId);
     var savedResults = "";
     var secs = (man && man.sections) || [];
@@ -5115,6 +5293,12 @@
 
   function approveManuscript(container) {
     if (!st.manuscript || st.manuscript.status === "locked") return;
+    var gateBlock = manuscriptStudyDataBlock();
+    if (gateBlock.blocked) {
+      st.saveNotice = gateBlock.reasons[0] || "Approval is locked until ethics approval and real patient data are recorded.";
+      render(container);
+      return;
+    }
     var pid = encodeURIComponent(apiProjectId());
     var payload = { version: st.manuscript.version, decision: "approved" };
 
@@ -5138,7 +5322,7 @@
           st.manuscript.version = err.current.manuscript.version;
           return sendApprove(st.manuscript.version, true);
         }
-        st.saveNotice = (err && err.message) ? ("Could not mark as final: " + err.message) : "Could not mark as final on server.";
+        st.saveNotice = "Could not mark as final on server. Please try again.";
         render(container);
       });
     }
@@ -5152,6 +5336,12 @@
 
   function lockManuscript(container) {
     if (!st.manuscript || st.manuscript.status === "locked") return;
+    var gateBlock = manuscriptStudyDataBlock();
+    if (gateBlock.blocked) {
+      st.saveNotice = gateBlock.reasons[0] || "Locking is disabled until ethics approval and real patient data are recorded.";
+      render(container);
+      return;
+    }
     var pid = encodeURIComponent(apiProjectId());
     var payload = { version: st.manuscript.version };
 
@@ -5206,7 +5396,7 @@
         }, function () { render(container); });
       }
     }, function (err) {
-      st.saveNotice = (err && err.message) || "Could not start a new draft version.";
+      st.saveNotice = cleanErrMsg(err && err.message, "Could not start a new draft version.");
       render(container);
     });
   }
@@ -7801,7 +7991,13 @@
   }
 
   function evaluateSubmissionReadiness(man, proj, submissionMode) {
+    var pObjGate = proj || (SMD.store && typeof SMD.store.getProject === "function" ? SMD.store.getProject(st.projectId) : (SMD.store && typeof SMD.store.getActiveProject === "function" ? SMD.store.getActiveProject() : null)) || {};
+    var prereqBlock = manuscriptStudyDataBlock(pObjGate);
     if (!SMD.gates || typeof SMD.gates.evaluateManuscript !== "function") {
+      if (prereqBlock.blocked) {
+        var bIssues = prereqBlock.reasons.map(function (r) { return { severity: "P0", code: "study_prereq_blocked", message: r }; });
+        return { ok: false, light: "RED", red: bIssues, amber: [], green: [], issues: bIssues, isDemo: false };
+      }
       return { ok: true, light: "GREEN", red: [], amber: [], green: [], issues: [], isDemo: false };
     }
     var mObj = man || defaultManuscript(st.projectId);
@@ -7972,6 +8168,15 @@
         res.ok = false;
         res.light = "RED";
       }
+    }
+    if (prereqBlock.blocked) {
+      for (var pbi = 0; pbi < prereqBlock.reasons.length; pbi++) {
+        var pIssue = { severity: "P0", code: prereqBlock.sampleDataOnly ? "sample_data_not_submittable" : "study_ethics_or_data_missing", message: prereqBlock.reasons[pbi] };
+        res.red = (res.red || []).concat([pIssue]);
+        res.issues = (res.issues || []).concat([pIssue]);
+      }
+      res.ok = false;
+      res.light = "RED";
     }
     if (!isDemo && mObj.guidelineUploadMeta && mObj.guidelineUploadMeta.issues && mObj.guidelineUploadMeta.issues.length) {
       res.red = (res.red || []).concat(mObj.guidelineUploadMeta.issues);
@@ -8154,6 +8359,12 @@
         return kp;
       });
     }
+    var gateBlockW = manuscriptStudyDataBlock(activeProj || null);
+    var resolvedWatermark = (extras && extras.watermark)
+      ? extras.watermark
+      : (gateBlockW.blocked
+        ? gateBlockW.watermark
+        : ((activeProj && (activeProj.tutorial || activeProj.isTutorial || activeProj.isDemo || isDemoProject(activeProj)) && !isSubMode) ? "DEMONSTRATION - NOT FOR SUBMISSION" : ""));
     return pdfGen(fullTitle, secList, {
       subtitle: subParts.join(" | "),
       frontMatter: fmObj,
@@ -8164,7 +8375,7 @@
       figures: extras.figures || [],
       references: refsOut,
       submissionMode: isSubMode,
-      watermark: (extras && extras.watermark) ? extras.watermark : ((activeProj && (activeProj.tutorial || activeProj.isTutorial || activeProj.isDemo || isDemoProject(activeProj)) && !isSubMode) ? "DEMONSTRATION - NOT FOR SUBMISSION" : "")
+      watermark: resolvedWatermark
     });
   }
 
@@ -8173,6 +8384,13 @@
 
     var store = SMD.store;
     var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
+    var dataEthicsBlock = manuscriptStudyDataBlock(proj);
+    if (dataEthicsBlock.blocked) {
+      st.exportNotice = dataEthicsBlock.reasons[0] || "Export is locked until ethics approval and real patient data are recorded.";
+      st.exportNoticeKind = "warn";
+      render(container);
+      return;
+    }
     if (proj && !proj.serverId) {
       st.exportNotice = "This project is saved on this phone only. Save it to your account to download the file.";
       st.exportNoticeKind = "warn";
@@ -8315,7 +8533,7 @@
             focusBlockedNotice();
           } else if (err && err.code === "gate_failed") {
             st.exporting = false;
-            st.exportNotice = err.message || "Some sections need a fix before downloading. Check Results and citations, then try again.";
+            st.exportNotice = cleanErrMsg(err && err.message, "Some sections need a fix before downloading. Check Results and citations, then try again.");
             st.exportNoticeKind = "warn";
             render(container);
             focusBlockedNotice();
@@ -8742,6 +8960,88 @@
     return fixed;
   }
 
+  function guidelineDraftKey(text, url, absVal, mainVal, refsVal, styleVal) {
+    var normTxt = String(text || "").replace(/\s+/g, " ").trim();
+    return [normTxt, String(url || "").trim(), String(absVal || "").trim(), String(mainVal || "").trim(), String(refsVal || "").trim(), String(styleVal || "").trim()].join("|");
+  }
+
+  function hasAnyGuidelineLimit(ext) {
+    if (!ext || typeof ext !== "object") return false;
+    return Boolean(ext.maxAbstractWords || ext.maxMainWords || ext.maxReferences || ext.referenceStyle);
+  }
+
+  function renderGuidelineUploadCardHtml(man, proj, isCompactWrapper) {
+    var gUpMeta = (man && man.guidelineUploadMeta) || null;
+    var gSt = (gUpMeta && gUpMeta.limitsVerifiedStatus) || "UNVERIFIED";
+    var curRouteG = String((proj && (proj.studyType || proj.study_type)) || "").toLowerCase();
+    var isExt03Route = /case|thesis|dissertation|cross/.test(curRouteG);
+    var autoOpenGuideline = (gSt !== "VERIFIED_BY_USER_UPLOAD" && isExt03Route);
+    var curGProf = (SMD.phase1 && typeof SMD.phase1.loadJournalProfile === "function")
+      ? SMD.phase1.loadJournalProfile(curRouteG)
+      : null;
+    var gPreview = (st.guidelineDraft && st.guidelineDraft.extractedLimits) || (gUpMeta && gUpMeta.extractedLimits) || null;
+    var gDraftText = (st.guidelineDraft && st.guidelineDraft.text != null) ? st.guidelineDraft.text : ((gUpMeta && gUpMeta.pastedText) || "");
+    var gDraftUrl = (st.guidelineDraft && st.guidelineDraft.url != null) ? st.guidelineDraft.url : ((gUpMeta && gUpMeta.sourceUrl) || (curGProf && curGProf.sourceUrl) || "");
+    var gAbsVal = (gPreview && gPreview.maxAbstractWords) || "";
+    var gMainVal = (gPreview && gPreview.maxMainWords) || "";
+    var gRefsVal = (gPreview && gPreview.maxReferences) || "";
+    var gStyleVal = (gPreview && gPreview.referenceStyle) || "";
+    var curKey = guidelineDraftKey(gDraftText, gDraftUrl, gAbsVal, gMainVal, gRefsVal, gStyleVal);
+    var canConfirmG = Boolean(
+      String(gDraftText || "").trim().length >= 40 &&
+      hasAnyGuidelineLimit({ maxAbstractWords: gAbsVal, maxMainWords: gMainVal, maxReferences: gRefsVal, referenceStyle: gStyleVal }) &&
+      st.guidelinePreviewedKey &&
+      st.guidelinePreviewedKey === curKey
+    );
+    var confirmHint = canConfirmG
+      ? "Preview checked. Tap Confirm & Bind Guidelines to save and lock these limits."
+      : (st.guidelineEditedSincePreview
+        ? "Values changed. Tap Preview limits again before saving."
+        : "Preview first: paste the guidelines paragraph and tap Preview limits (with at least one real limit filled) to enable saving.");
+    var out = [];
+    if (isCompactWrapper) out.push('<div style="margin:10px 0 12px;">');
+    out.push('    <details data-rmd="guideline-verify-details"' + (autoOpenGuideline || st.guidelineDraft ? ' open' : '') + ' style="padding:10px 12px;border:1px solid var(--rmd-line);border-radius:10px;background:var(--rmd-card,#fff);font-size:12.5px;">');
+    out.push('      <summary style="cursor:pointer;font-weight:700;color:var(--rmd-ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>Journal / University Limits (2 min setup)</span><span class="rmd-badge ' + (gSt === "VERIFIED_BY_USER_UPLOAD" ? 'rmd-badge-pill' : 'rmd-badge-soft') + '">' + esc(gSt === "VERIFIED_BY_USER_UPLOAD" ? "Verified" : "Needs upload") + '</span></summary>');
+    out.push('      <div style="margin-top:8px;display:grid;gap:8px;">');
+    if (curGProf && curGProf.sourceUrl) {
+      out.push('        <div style="color:var(--rmd-mut);font-size:12px;">Default link: <a href="' + esc(curGProf.sourceUrl) + '" target="_blank" rel="noopener">' + esc(curGProf.journalName || curGProf.sourceUrl) + '</a></div>');
+    }
+    out.push('        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">');
+    out.push('          <input type="url" id="rmd_qf_guideline_url" class="rmd-input" placeholder="Paste https:// journal guidelines URL" value="' + esc(gDraftUrl) + '" style="flex:1 1 180px;min-height:40px;font-size:12.5px;">');
+    out.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-fetch-guideline-url" style="min-height:40px;">Fetch page</button>');
+    out.push('        </div>');
+    out.push('        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">');
+    out.push('          <label class="rmd-btn rmd-btn-subtle rmd-btn-sm" for="rmd_qf_guideline_file" style="min-height:40px;display:inline-flex;align-items:center;cursor:pointer;">Upload PDF / HTML / TXT</label>');
+    out.push('          <input type="file" id="rmd_qf_guideline_file" accept=".pdf,.txt,.html,.htm,.md,application/pdf,text/plain,text/html" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;">');
+    if (st.guidelineDraft && st.guidelineDraft.fileName) {
+      out.push('          <span style="font-size:11.5px;color:var(--rmd-ink);font-weight:600;overflow-wrap:anywhere;">' + esc(st.guidelineDraft.fileName) + '</span>');
+    }
+    out.push('        </div>');
+    out.push('        <div style="color:var(--rmd-mut);font-size:11.5px;line-height:1.4;">If the journal website blocks automatic reading, save the page as PDF or copy the word/table limits paragraph and paste it below.</div>');
+    out.push('        <textarea id="rmd_qf_guideline_paste" class="rmd-input" rows="3" placeholder="Paste official abstract word count, main text limit, references, and table/figure limits...">' + esc(gDraftText) + '</textarea>');
+    out.push('        <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-bg,#f7f4ec);display:grid;gap:6px;">');
+    out.push('          <div style="font-weight:600;font-size:12px;color:var(--rmd-ink);">Preview &amp; confirm limits before saving</div>');
+    out.push('          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Abstract max words<input type="number" id="rmd_qf_gl_abs" class="rmd-input" min="50" max="1500" placeholder="e.g. 250" value="' + esc(gAbsVal) + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Main text max words<input type="number" id="rmd_qf_gl_main" class="rmd-input" min="250" max="80000" placeholder="e.g. 3500" value="' + esc(gMainVal) + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Max references<input type="number" id="rmd_qf_gl_refs" class="rmd-input" min="5" max="1000" placeholder="e.g. 40" value="' + esc(gRefsVal) + '" style="width:100%;margin-top:2px;min-height:36px;"></label>');
+    out.push('            <label style="font-size:11.5px;color:var(--rmd-mut);">Reference style<select id="rmd_qf_gl_style" class="rmd-input" style="width:100%;margin-top:2px;min-height:36px;"><option value="">Not specified</option><option value="vancouver"' + (gStyleVal === "vancouver" ? ' selected' : '') + '>Vancouver</option><option value="ama"' + (gStyleVal === "ama" ? ' selected' : '') + '>AMA</option><option value="harvard"' + (gStyleVal === "harvard" ? ' selected' : '') + '>Harvard</option><option value="apa"' + (gStyleVal === "apa" ? ' selected' : '') + '>APA</option></select></label>');
+    out.push('          </div>');
+    out.push('          <div id="rmd_qf_gl_hint" role="status" style="font-size:11.5px;line-height:1.35;color:' + (canConfirmG ? '#065F46' : 'var(--rmd-mut)') + ';">' + esc(confirmHint) + '</div>');
+    out.push('          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">');
+    out.push('            <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="readiness-preview-guideline" style="min-height:38px;">Preview limits</button>');
+    out.push('            <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="readiness-verify-guideline-paste"' + (canConfirmG ? '' : ' disabled aria-disabled="true"') + ' style="min-height:38px;' + (canConfirmG ? '' : 'opacity:0.55;cursor:not-allowed;') + '">Confirm &amp; Bind Guidelines</button>');
+    if (gUpMeta && gUpMeta.fileSha256) {
+      out.push('            <span style="font-family:monospace;font-size:10.5px;color:#065F46;">SHA-256: ' + esc(gUpMeta.fileSha256.slice(0, 12)) + '...</span>');
+    }
+    out.push('          </div>');
+    out.push('        </div>');
+    out.push('      </div>');
+    out.push('    </details>');
+    if (isCompactWrapper) out.push('</div>');
+    return out.join("\n");
+  }
+
   function renderPreflightGateHtml(man, isLocked) {
     var pf = computeManuscriptPreflight(man);
     var store = SMD.store;
@@ -8895,22 +9195,7 @@
           h.push('      </div>');
           h.push('    </div>');
         }
-        var gUpMeta = (man && man.guidelineUploadMeta) || null;
-        var gSt = (gUpMeta && gUpMeta.limitsVerifiedStatus) || "UNVERIFIED";
-        var curGProf = (SMD.phase1 && typeof SMD.phase1.loadJournalProfile === "function")
-          ? SMD.phase1.loadJournalProfile(proj && (proj.studyType || proj.study_type))
-          : null;
-        h.push('    <details data-rmd="guideline-verify-details" style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:rgba(255,255,255,0.55);font-size:12px;">');
-        h.push('      <summary style="cursor:pointer;font-weight:600;color:var(--rmd-ink);">Target Journal Guidelines Verification (' + esc(gSt) + ')</summary>');
-        h.push('      <div style="margin-top:6px;display:grid;gap:6px;">');
-        if (curGProf && curGProf.sourceUrl) {
-          h.push('        <div>Official guidelines URL: <a href="' + esc(curGProf.sourceUrl) + '" target="_blank" rel="noopener">' + esc(curGProf.journalName || curGProf.sourceUrl) + '</a></div>');
-        }
-        h.push('        <div style="color:var(--rmd-mut);">If automated fetch hits a publisher 403/JS wall, open the link above, copy the word/table limits paragraph, and paste it below (>= 40 chars).</div>');
-        h.push('        <textarea id="rmd_qf_guideline_paste" class="rmd-input" rows="3" placeholder="Paste official journal word count, abstract limit, and table/figure limit rules here...">' + esc((gUpMeta && gUpMeta.pastedText) || "") + '</textarea>');
-        h.push('        <div style="display:flex;gap:8px;align-items:center;"><button type="button" class="rmd-btn rmd-btn-quiet rmd-btn-sm" data-rmd="readiness-verify-guideline-paste">Verify Pasted Guidelines</button>' + (gUpMeta && gUpMeta.fileSha256 ? ('<span style="font-family:monospace;font-size:10.5px;color:#065F46;">SHA256: ' + esc(gUpMeta.fileSha256.slice(0, 12)) + '...</span>') : '') + '</div>');
-        h.push('      </div>');
-        h.push('    </details>');
+        h.push(renderGuidelineUploadCardHtml(man, proj, false));
         if (st.pendingMessyReport && st.pendingMessyCsv) {
           var pmr = st.pendingMessyReport;
           h.push('    <div class="rmd-messy-mapping-card" data-rmd-messy-card="1" style="padding:10px;border:1px solid #D97706;border-radius:8px;background:rgba(254,243,199,0.55);display:grid;gap:6px;">');
@@ -9049,9 +9334,11 @@
       "#researchMD .rmd-maik-compare-ex-title { font: 700 13px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-maik-compare-example p { margin: 0; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-maik-compare-example strong { color: var(--rmd-ink); }",
-      "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; background: var(--rmd-panel); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
-      "#researchMD .rmd-man-phone-btn { flex: 1; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
+      "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; gap: 4px; background: var(--rmd-panel); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-man-phone-btn { flex: 1 1 auto; min-width: max-content; white-space: nowrap; overflow: visible; text-overflow: clip; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px 10px; border-radius: 6px; cursor: pointer; }",
       "#researchMD .rmd-man-phone-btn.rmd-seg-active { background: var(--rmd-panel); color: var(--rmd-ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }",
+      "@media (max-width: 390px) { #researchMD .rmd-man-phone-btn { font-size: 12.5px; padding: 7px 8px; } }",
+      "@media (max-width: 340px) { #researchMD .rmd-man-phone-bar { flex-wrap: wrap; } }",
       "#researchMD .rmd-man-split { display: flex; flex: 1; min-height: 0; overflow: hidden; }",
       "#researchMD .rmd-man-left { flex: 0 0 340px; border-right: 1px solid var(--rmd-line); display: flex; flex-direction: column; overflow-y: auto; background: var(--rmd-panel); }",
       "#researchMD .rmd-man-right { flex: 1; overflow-y: auto; padding: 18px 22px 40px; background: var(--rmd-bg); display: flex; flex-direction: column; gap: 16px; }",
@@ -9241,7 +9528,7 @@
     }, function (err) {
       st.citeSuggestions[sugKey] = {
         loading: false,
-        error: (err && err.message) || "PubMed could not be reached right now.",
+        error: cleanErrMsg(err && err.message, "PubMed could not be reached right now. Check your connection and try again."),
         refs: []
       };
       render(container);
@@ -9401,6 +9688,7 @@
     var hasDraft = hasAnyDraftText(man);
     var draftedList = draftedSectionsForApproval(man);
     var allApproved = allSectionsApproved(man);
+    var manGateBlock = manuscriptStudyDataBlock(proj);
     var isPoActive = st.poCreating || st.poStatus === "queued" || st.poStatus === "running";
     var poBusyOrReview = !!(st.poConfirm || isPoActive || st.poResumeCheckpoint || st.poStatus === "failed" || st.poStatus === "paused" || st.poStatus === "cancelled" || st.poError || (st.ai && (st.ai.busy || st.ai.error)));
 
@@ -9417,7 +9705,7 @@
     var h = [];
     h.push('<div class="rmd-manuscript-screen">');
     if (loadError) {
-      h.push('<div class="rmd-banner rmd-banner-error" role="alert" style="margin:10px 16px 0;"><strong>' + esc(loadError) + '</strong></div>');
+      h.push('<div class="rmd-banner rmd-banner-error" role="alert" style="margin:10px 16px 0;"><strong>' + esc(loadError) + '</strong> <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="man-retry">Retry</button></div>');
     }
 
     /* Header */
@@ -9432,23 +9720,23 @@
     /* Stage-matched action buttons */
     h.push('  <div class="rmd-man-actions">');
     if (hasDraft) {
-      h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-export">Download Word file</button>');
+      h.push('    <button type="button" class="rmd-btn ' + (manGateBlock.blocked ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd="manuscript-export"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Download Word (Locked)' : 'Download Word file') + '</button>');
       var isDemoProjBtn = !!(proj && (proj.tutorial || proj.isTutorial || proj.isDemo || isDemoProject(proj)));
       var btnReadinessEval = evaluateSubmissionReadiness(man, proj, true);
-      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf">Download Draft PDF</button>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-pdf"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Draft PDF (Locked)' : 'Download Draft PDF') + '</button>');
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-submission-pdf"' +
-        (isDemoProjBtn ? ' disabled title="Demo project - start a real project with your own data and ethics approval to export a clean Submission PDF."' : '') +
-        '>' + (isDemoProjBtn ? 'Submission PDF (Demo Locked)' : 'Submission PDF') + '</button>');
+        ((isDemoProjBtn || manGateBlock.blocked) ? ' disabled title="Locked until ethics approval and real patient data are recorded."' : '') +
+        '>' + (isDemoProjBtn ? 'Submission PDF (Demo Locked)' : (manGateBlock.blocked ? 'Submission PDF (Locked)' : 'Submission PDF')) + '</button>');
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-export-package"' +
-        ((isDemoProjBtn || !btnReadinessEval.ok) ? ' disabled title="Complete Readiness intake (GREEN) to unlock clean unbranded Submission Package."' : '') +
+        ((isDemoProjBtn || manGateBlock.blocked || !btnReadinessEval.ok) ? ' disabled title="Complete Readiness intake (GREEN) to unlock clean unbranded Submission Package."' : '') +
         '>Export Submission Package</button>');
       if (isPrimaryStudyType(proj)) {
         h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-thesis-setup">College &amp; thesis cover</button>');
       }
       if (allApproved && !isApproved) {
-        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-approve">Mark as final</button>');
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-approve"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Mark as final (Locked)' : 'Mark as final') + '</button>');
       } else if (isApproved && !isLocked) {
-        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-lock">Lock this version</button>');
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-lock"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>Lock this version</button>');
       }
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="to-format-check">Journal format check</button>');
       h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-mode-editor">Editor</button>');
@@ -9501,11 +9789,30 @@
       h.push('  <button type="button" role="tab" aria-selected="' + (st.phoneTab === "approve" ? "true" : "false") + '" class="rmd-man-phone-btn' + (st.phoneTab === "approve" ? " rmd-seg-active" : "") + '" data-rmd-phone-tab="approve">Approve</button>');
       h.push('</div>');
       h.push('<div class="rmd-phone-notice">');
-      h.push('  Tap a section to read, edit, or approve.');
+      h.push('  ' + (manGateBlock.blocked ? 'Prepare-only mode: tap a section to outline or read. Drafting, approval, and export are locked.' : 'Tap a section to read, edit, or approve.'));
       h.push('</div>');
       if (st.phoneTab === "sections" && st.exportNotice) {
         h.push('<div style="padding:0 12px;">' + exportNoticeBannerHtml() + '</div>');
       }
+    }
+
+    if (manGateBlock.blocked) {
+      h.push('<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-man-prereq-gate="1" style="margin:10px 16px;">');
+      h.push('  <strong>Prepare-only mode:</strong> ' + esc(manGateBlock.watermark) + '. Manuscript generation, final clinician approval, and submission export are locked.');
+      h.push('  <ul style="margin:6px 0 8px 18px;padding:0;">');
+      for (var mbi = 0; mbi < manGateBlock.reasons.length; mbi++) {
+        h.push('    <li>' + esc(manGateBlock.reasons[mbi]) + '</li>');
+      }
+      h.push('  </ul>');
+      h.push('  <div style="display:flex;gap:8px;flex-wrap:wrap;">');
+      if (manGateBlock.iecMissing) {
+        h.push('    <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="manuscript-open-iec">Record ethics approval</button>');
+      }
+      if (manGateBlock.sampleDataOnly || manGateBlock.noRealDataset) {
+        h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="manuscript-open-mc">Open Master chart</button>');
+      }
+      h.push('  </div>');
+      h.push('</div>');
     }
 
     /* Unified Draft your paper card (collapses to Redraft once draft exists) */
@@ -9520,6 +9827,8 @@
 
     if (hasDraft) {
       h.push(renderPreflightGateHtml(man, isLocked));
+    } else if ((!proj || !proj.isTutorial) && (!phone || st.phoneTab === "sections")) {
+      h.push(renderGuidelineUploadCardHtml(man, proj, true));
     }
 
     /* Main split layout */
@@ -9728,7 +10037,7 @@
       h.push('<div class="rmd-approve-list">');
       h.push('  <div class="rmd-approve-card">');
       h.push('    <h4 class="rmd-approve-card-title">Approve sections (' + appCount + ' of ' + draftedList.length + ')</h4>');
-      h.push('    <p class="rmd-approve-card-preview">' + (draftedList.length ? 'Check the wording and numbers in each section, then mark it approved. Mark as final unlocks once every section is approved.' : 'Draft your manuscript first before approving sections.') + '</p>');
+      h.push('    <p class="rmd-approve-card-preview">' + (manGateBlock.blocked ? 'Prepare-only mode: section and final approval stay locked until ethics approval and real patient data are recorded.' : (draftedList.length ? 'Check the wording and numbers in each section, then mark it approved. Mark as final unlocks once every section is approved.' : 'Draft your manuscript first before approving sections.')) + '</p>');
       h.push('  </div>');
       for (var di = 0; di < draftedList.length; di++) {
         var dSec = draftedList[di];
@@ -9748,7 +10057,7 @@
         h.push('    <div class="rmd-approve-card-actions">');
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-read-sec="' + esc(dSec.id) + '">Read section</button>');
         if (!isLocked) {
-          h.push('      <button type="button" class="rmd-btn ' + (dApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(dSec.id) + '">' + (dApproved ? 'Approved section' : 'Approve section') + '</button>');
+          h.push('      <button type="button" class="rmd-btn ' + (dApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(dSec.id) + '"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Approve locked' : (dApproved ? 'Approved section' : 'Approve section')) + '</button>');
         }
         h.push('    </div>');
         h.push('  </div>');
@@ -9756,7 +10065,10 @@
       h.push('  <div class="rmd-approve-card">');
       h.push('    <h4 class="rmd-approve-card-title">Mark as final and lock</h4>');
       h.push('    <p class="rmd-approve-card-preview">Check the numbers and claims, then mark this version as final. Locking is final and cannot be undone.</p>');
-      if (isLocked) {
+      if (manGateBlock.blocked) {
+        h.push('    <div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-man-approve-blocked="1">Final approval and export are locked until ethics approval and real patient data are recorded.</div>');
+        h.push('    <div style="margin-top:8px;"><button type="button" class="rmd-btn rmd-btn-subtle" disabled aria-disabled="true" data-rmd="manuscript-approve-locked">Mark as final (Locked)</button></div>');
+      } else if (isLocked) {
         h.push('    <div><span class="rmd-badge rmd-badge-pill">Locked</span></div>');
       } else if (isApproved) {
         h.push('    <div><button type="button" class="rmd-btn rmd-btn-primary" data-rmd="manuscript-lock">Lock this version (make it read-only)</button></div>');
@@ -9788,10 +10100,10 @@
       if (!isLocked && !phone) {
         h.push('    <div class="rmd-editor-actions">');
         if (curSec && isDraftableSectionId(curSec.id)) {
-          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="draft-this-section">Draft section</button>');
+          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="draft-this-section"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>Draft section</button>');
         }
-        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="polish-wording">Ask MaiK: polish the wording</button>');
-        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-open">Humanize text</button>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="polish-wording"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>Ask MaiK: polish the wording</button>');
+        h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="humanize-open"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>Humanize text</button>');
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="insert-result">Insert a result</button>');
         if (curSec && wordCount(secText) > 0) {
           h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
@@ -9812,7 +10124,7 @@
           h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="section-save">Save</button>');
         }
         if (curSec && wordCount(secText) > 0) {
-          h.push('      <button type="button" class="rmd-btn ' + (curSecApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '">' + (curSecApproved ? 'Approved section' : 'Approve section') + '</button>');
+          h.push('      <button type="button" class="rmd-btn ' + (curSecApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Approve locked' : (curSecApproved ? 'Approved section' : 'Approve section')) + '</button>');
         }
         if (curSec && isDraftableSectionId(curSec.id)) {
           h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="draft-this-section">Draft section</button>');
@@ -10054,6 +10366,18 @@
     h.push('</div>'); /* /rmd-manuscript-screen */
 
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      var bannerLockState = manGateBlock;
+      if (!bannerLockState.blocked && st.consentBlocked) {
+        bannerLockState = {
+          blocked: true,
+          text: "Record publication consent before exporting",
+          ctaLabel: "Fix: Publication consent",
+          targetTab: "pubconsent"
+        };
+      }
+      SMD.setStepBannerGateLock("manuscript", bannerLockState);
+    }
     bindEvents(container);
     var poSlot = container.querySelector("#rmdPoSnakeSlot");
     if (poSlot && (st.poCreating || st.poStatus === "queued" || st.poStatus === "running")) {
@@ -10097,6 +10421,14 @@
       pTabs[pt].onclick = function () {
         st.phoneTab = this.getAttribute("data-rmd-phone-tab");
         render(container);
+      };
+    }
+
+    /* Load-error Retry: re-run the load so a timeout never strands the doctor */
+    var btnManRetry = container.querySelector('[data-rmd-action="man-retry"]');
+    if (btnManRetry) {
+      btnManRetry.onclick = function () {
+        load(container, st._loadParams || null);
       };
     }
 
@@ -10531,6 +10863,19 @@
       };
     }
 
+    var openIecBtns = container.querySelectorAll('[data-rmd="manuscript-open-iec"]');
+    for (var oib = 0; oib < openIecBtns.length; oib++) {
+      openIecBtns[oib].onclick = function () {
+        if (SMD.navigate) SMD.navigate("iec", {});
+      };
+    }
+    var openMcBtns = container.querySelectorAll('[data-rmd="manuscript-open-mc"]');
+    for (var omb = 0; omb < openMcBtns.length; omb++) {
+      openMcBtns[omb].onclick = function () {
+        if (SMD.navigate) SMD.navigate("masterchart", {});
+      };
+    }
+
     var btnPubConsent = container.querySelector('[data-rmd="open-pubconsent"]');
     if (btnPubConsent) {
       btnPubConsent.onclick = function () {
@@ -10832,25 +11177,243 @@
       };
     }
 
+    function stripGuidelineHtml(raw) {
+      return String(raw || "")
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<\/(p|div|li|tr|h[1-6]|br)>/gi, "\n")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/&amp;/gi, "&")
+        .replace(/[ \t]+/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    var btnFetchGUrl = container.querySelector('[data-rmd="readiness-fetch-guideline-url"]');
+    if (btnFetchGUrl) {
+      btnFetchGUrl.onclick = function () {
+        var urlEl = container.querySelector("#rmd_qf_guideline_url");
+        var uVal = urlEl ? String(urlEl.value || "").trim() : "";
+        if (!/^https:\/\//i.test(uVal)) {
+          st.exportNotice = "Enter a valid https:// journal or university guidelines link, or paste/upload the rules below.";
+          st.exportNoticeKind = "warn";
+          render(container);
+          return;
+        }
+        st.exportNotice = "Reading official guidelines page...";
+        st.exportNoticeKind = "info";
+        render(container);
+        var reqFn = (SMD.api && typeof SMD.api.request === "function")
+          ? SMD.api.request("POST", "/v1/guidelines/fetch", { url: uVal })
+          : Promise.reject(new Error("offline"));
+        reqFn.then(function (data) {
+          var txt = (data && data.plainTextExcerpt) || "";
+          var ext = (data && data.extractedLimits) || (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText ? SMD.phase1.parseGuidelineLimitsFromText(txt) : null);
+          st.guidelineDraft = {
+            url: uVal,
+            text: txt,
+            fileName: "",
+            liveAutoFetchStatus: (data && data.status) || "UNVERIFIED",
+            extractedLimits: ext
+          };
+          st.guidelineEditedSincePreview = false;
+          st.guidelinePreviewedKey = (txt.length >= 40 && hasAnyGuidelineLimit(ext))
+            ? guidelineDraftKey(txt, uVal, (ext && ext.maxAbstractWords) || "", (ext && ext.maxMainWords) || "", (ext && ext.maxReferences) || "", (ext && ext.referenceStyle) || "")
+            : "";
+          st.exportNotice = (data && data.note) || (txt ? "Page captured. Review the numbers below and tap Confirm & Bind Guidelines." : "Could not read that page automatically. Paste or upload the rules below.");
+          st.exportNoticeKind = (data && data.status === "CAPTURED_LIVE_200") ? "info" : "warn";
+          render(container);
+        }, function () {
+          st.guidelineDraft = { url: uVal, text: (st.guidelineDraft && st.guidelineDraft.text) || "", fileName: "", liveAutoFetchStatus: "FETCH_OFFLINE_OR_UNAUTH", extractedLimits: null };
+          st.exportNotice = "Could not fetch that link automatically right now. Open it in your browser, save as PDF or copy the limits paragraph, and paste/upload it below.";
+          st.exportNoticeKind = "warn";
+          render(container);
+        });
+      };
+    }
+
+    var gFileEl = container.querySelector("#rmd_qf_guideline_file");
+    if (gFileEl) {
+      gFileEl.onchange = function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        var isPdf = /\.pdf$/i.test(f.name) || String(f.type || "").toLowerCase() === "application/pdf";
+        reader.onload = function () {
+          var txt = "";
+          if (isPdf && SMD.gates && typeof SMD.gates.inspectPdfBytes === "function") {
+            var meta = SMD.gates.inspectPdfBytes(new Uint8Array(reader.result), f.name);
+            txt = String((meta && meta.extractedText) || "").trim();
+          } else {
+            var raw = String(reader.result || "");
+            txt = /\.html?$/i.test(f.name) ? stripGuidelineHtml(raw) : raw.trim();
+          }
+          var ext = (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText) ? SMD.phase1.parseGuidelineLimitsFromText(txt) : null;
+          var urlEl = container.querySelector("#rmd_qf_guideline_url");
+          var fUrl = urlEl ? String(urlEl.value || "").trim() : "";
+          st.guidelineDraft = {
+            url: fUrl,
+            text: txt.slice(0, 8000),
+            fileName: f.name,
+            liveAutoFetchStatus: "USER_FILE_UPLOAD",
+            extractedLimits: ext
+          };
+          st.guidelineEditedSincePreview = false;
+          st.guidelinePreviewedKey = (txt.length >= 40 && hasAnyGuidelineLimit(ext))
+            ? guidelineDraftKey(txt.slice(0, 8000), fUrl, (ext && ext.maxAbstractWords) || "", (ext && ext.maxMainWords) || "", (ext && ext.maxReferences) || "", (ext && ext.referenceStyle) || "")
+            : "";
+          st.exportNotice = txt.length >= 40
+            ? ("Loaded " + f.name + " (" + (ext && ext.foundFields ? ext.foundFields.length : 0) + " limit field(s) detected). Check the preview below and confirm.")
+            : ("Loaded " + f.name + ", but text could not be read cleanly (it may be a scanned image PDF). Paste the limits paragraph below and confirm.");
+          st.exportNoticeKind = txt.length >= 40 ? "info" : "warn";
+          render(container);
+        };
+        if (isPdf) reader.readAsArrayBuffer(f);
+        else reader.readAsText(f);
+      };
+    }
+
+    var gWatchIds = ["#rmd_qf_guideline_paste", "#rmd_qf_guideline_url", "#rmd_qf_gl_abs", "#rmd_qf_gl_main", "#rmd_qf_gl_refs", "#rmd_qf_gl_style"];
+    function invalidateGuidelinePreview() {
+      var confirmBtn = container.querySelector('[data-rmd="readiness-verify-guideline-paste"]');
+      var hintEl = container.querySelector("#rmd_qf_gl_hint");
+      if (st.guidelinePreviewedKey) st.guidelineEditedSincePreview = true;
+      st.guidelinePreviewedKey = "";
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.setAttribute("aria-disabled", "true");
+        confirmBtn.style.opacity = "0.55";
+        confirmBtn.style.cursor = "not-allowed";
+      }
+      if (hintEl) {
+        hintEl.style.color = "var(--rmd-mut)";
+        hintEl.textContent = st.guidelineEditedSincePreview
+          ? "Values changed. Tap Preview limits again before saving."
+          : "Preview first: paste the guidelines paragraph and tap Preview limits (with at least one real limit filled) to enable saving.";
+      }
+    }
+    for (var gwi = 0; gwi < gWatchIds.length; gwi++) {
+      var gwEl = container.querySelector(gWatchIds[gwi]);
+      if (gwEl) {
+        gwEl.oninput = invalidateGuidelinePreview;
+        gwEl.onchange = invalidateGuidelinePreview;
+      }
+    }
+
+    var btnPreviewG = container.querySelector('[data-rmd="readiness-preview-guideline"]');
+    if (btnPreviewG) {
+      btnPreviewG.onclick = function () {
+        var pasteEl = container.querySelector("#rmd_qf_guideline_paste");
+        var urlEl = container.querySelector("#rmd_qf_guideline_url");
+        var absEl = container.querySelector("#rmd_qf_gl_abs");
+        var mainEl = container.querySelector("#rmd_qf_gl_main");
+        var refsEl = container.querySelector("#rmd_qf_gl_refs");
+        var styleEl = container.querySelector("#rmd_qf_gl_style");
+        var rawTxt = pasteEl ? String(pasteEl.value || "").trim() : "";
+        var cleanTxt = /<[a-z][\s\S]*>/i.test(rawTxt) ? stripGuidelineHtml(rawTxt) : rawTxt;
+        var chosenUrl = urlEl ? String(urlEl.value || "").trim() : "";
+        var autoExt = (SMD.phase1 && SMD.phase1.parseGuidelineLimitsFromText) ? SMD.phase1.parseGuidelineLimitsFromText(cleanTxt) : {};
+        var mergedExt = {
+          maxAbstractWords: (absEl && absEl.value) ? parseInt(absEl.value, 10) : (autoExt.maxAbstractWords || null),
+          maxMainWords: (mainEl && mainEl.value) ? parseInt(mainEl.value, 10) : (autoExt.maxMainWords || null),
+          maxReferences: (refsEl && refsEl.value) ? parseInt(refsEl.value, 10) : (autoExt.maxReferences || null),
+          referenceStyle: (styleEl && styleEl.value) ? styleEl.value : (autoExt.referenceStyle || ""),
+          foundFields: autoExt.foundFields || []
+        };
+        var curManP = (st && st.manuscript) || {};
+        var prevMetaP = (curManP.guidelineUploadMeta && typeof curManP.guidelineUploadMeta === "object") ? curManP.guidelineUploadMeta : {};
+        var preservedPStatus = prevMetaP.liveAutoFetchStatus || prevMetaP.captureStatus || (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || "USER_MANUAL_PASTE";
+        var isQaStubP = /QA_GENERATED_GUIDELINE_FIXTURE|AUTO_GENERATED_STUB/i.test(cleanTxt);
+        st.guidelineDraft = {
+          url: chosenUrl,
+          text: cleanTxt,
+          fileName: (st.guidelineDraft && st.guidelineDraft.fileName) || "",
+          liveAutoFetchStatus: preservedPStatus,
+          extractedLimits: mergedExt
+        };
+        if (isQaStubP) {
+          curManP.guidelineUploadMeta = {
+            pastedText: cleanTxt,
+            fileName: st.guidelineDraft.fileName || "manual-paste.txt",
+            fileSha256: "",
+            limitsVerifiedStatus: "UNVERIFIED",
+            liveAutoFetchStatus: preservedPStatus,
+            guidelineVerificationPath: "UNVERIFIED_LIVE_BLOCKED",
+            sourceUrl: chosenUrl || prevMetaP.sourceUrl || "",
+            issues: [{ code: "generated_guideline_stub_rejected", severity: "error", message: "Placeholder/test guideline text cannot be bound. Paste real official author instructions." }]
+          };
+          st.guidelineEditedSincePreview = false;
+          st.guidelinePreviewedKey = "";
+          st.exportNotice = "This looks like a placeholder or test guideline stub. Paste real official author instructions from the journal website.";
+          st.exportNoticeKind = "warn";
+          render(container);
+          return;
+        }
+        var okPreview = cleanTxt.length >= 40 && hasAnyGuidelineLimit(mergedExt);
+        st.guidelineEditedSincePreview = false;
+        st.guidelinePreviewedKey = okPreview
+          ? guidelineDraftKey(cleanTxt, chosenUrl, mergedExt.maxAbstractWords || "", mergedExt.maxMainWords || "", mergedExt.maxReferences || "", mergedExt.referenceStyle || "")
+          : "";
+        st.exportNotice = okPreview
+          ? ("Preview ready: review the filled limits and tap Confirm & Bind Guidelines to save.")
+          : (cleanTxt.length < 40
+            ? "Paste at least 40 characters of official guidelines first, then tap Preview limits."
+            : "No numeric limits matched automatically. Enter at least one real limit (abstract, main text, references, or style) and tap Preview limits again.");
+        st.exportNoticeKind = okPreview ? "info" : "warn";
+        render(container);
+      };
+    }
+
     var btnVerifyPaste = container.querySelector('[data-rmd="readiness-verify-guideline-paste"]');
     if (btnVerifyPaste) {
       btnVerifyPaste.onclick = function () {
         var manObj = syncQuickFixInputsToMan();
         var pasteEl = container.querySelector("#rmd_qf_guideline_paste");
-        var pasteTxt = pasteEl ? String(pasteEl.value || "").trim() : "";
+        var urlEl = container.querySelector("#rmd_qf_guideline_url");
+        var absEl = container.querySelector("#rmd_qf_gl_abs");
+        var mainEl = container.querySelector("#rmd_qf_gl_main");
+        var refsEl = container.querySelector("#rmd_qf_gl_refs");
+        var styleEl = container.querySelector("#rmd_qf_gl_style");
+        var rawPaste = pasteEl ? String(pasteEl.value || "").trim() : "";
+        var pasteTxt = /<[a-z][\s\S]*>/i.test(rawPaste) ? stripGuidelineHtml(rawPaste) : rawPaste;
+        var chosenUrl = urlEl ? String(urlEl.value || "").trim() : "";
+        var curKeyCheck = guidelineDraftKey(pasteTxt, chosenUrl, absEl && absEl.value, mainEl && mainEl.value, refsEl && refsEl.value, styleEl && styleEl.value);
+        if (pasteTxt.length < 40 || !hasAnyGuidelineLimit({
+          maxAbstractWords: absEl && absEl.value ? parseInt(absEl.value, 10) : null,
+          maxMainWords: mainEl && mainEl.value ? parseInt(mainEl.value, 10) : null,
+          maxReferences: refsEl && refsEl.value ? parseInt(refsEl.value, 10) : null,
+          referenceStyle: styleEl ? styleEl.value : ""
+        }) || !st.guidelinePreviewedKey || st.guidelinePreviewedKey !== curKeyCheck) {
+          st.exportNotice = "Preview first: paste official guidelines, check at least one real limit, and tap Preview limits before confirming.";
+          st.exportNoticeKind = "warn";
+          render(container);
+          return;
+        }
         var curProjG = (SMD.store && typeof SMD.store.getActiveProject === "function") ? SMD.store.getActiveProject() : null;
         var stypeG = (curProjG && (curProjG.studyType || curProjG.study_type)) || "cohort";
         if (SMD.phase1 && typeof SMD.phase1.verifyManualGuidelinePaste === "function") {
           var profG = SMD.phase1.loadJournalProfile(stypeG);
+          if (chosenUrl) profG.sourceUrl = chosenUrl;
+          var parsedAuto = SMD.phase1.parseGuidelineLimitsFromText ? SMD.phase1.parseGuidelineLimitsFromText(pasteTxt) : {};
+          var userAbs = absEl && absEl.value ? parseInt(absEl.value, 10) : parsedAuto.maxAbstractWords;
+          var userMain = mainEl && mainEl.value ? parseInt(mainEl.value, 10) : parsedAuto.maxMainWords;
+          var userRefs = refsEl && refsEl.value ? parseInt(refsEl.value, 10) : parsedAuto.maxReferences;
+          var userStyle = (styleEl && styleEl.value) ? styleEl.value : (parsedAuto.referenceStyle || "");
+          if (userAbs && isFinite(userAbs)) profG.maxAbstractWords = userAbs;
+          if (userMain && isFinite(userMain)) profG.maxMainWords = userMain;
+          if (userRefs && isFinite(userRefs)) profG.maxReferences = userRefs;
+          if (userStyle) profG.referenceStyle = userStyle;
           var signerG = (Array.isArray(manObj.authors) && manObj.authors[0] ? manObj.authors[0] : "Corresponding Author") + (manObj.correspondingEmail ? (" <" + manObj.correspondingEmail + ">") : "");
           var gRes = SMD.phase1.verifyManualGuidelinePaste(profG, {
+            fileName: (st.guidelineDraft && st.guidelineDraft.fileName) || ((stypeG || "journal") + "-manual-paste.txt"),
             pastedText: pasteTxt,
             confirmedBy: signerG,
             sessionId: st.authSessionId || ("rmd_sess_" + Date.now()),
             confirmedAt: new Date().toISOString()
           }, { title: manObj.title || "", studyType: stypeG });
           var prevMeta = (manObj.guidelineUploadMeta && typeof manObj.guidelineUploadMeta === "object") ? manObj.guidelineUploadMeta : {};
-          var preservedLiveStatus = prevMeta.liveAutoFetchStatus || prevMeta.captureStatus || "UNVERIFIED";
+          var preservedLiveStatus = prevMeta.liveAutoFetchStatus || prevMeta.captureStatus || (st.guidelineDraft && st.guidelineDraft.liveAutoFetchStatus) || "UNVERIFIED";
           var limCheck = null;
           if (gRes.ok && typeof SMD.phase1.computeManuscriptMetrics === "function" && typeof SMD.phase1.checkJournalLimits === "function") {
             var pMetrics = (manObj.verifiedManuscriptMetrics && typeof manObj.verifiedManuscriptMetrics === "object")
@@ -10860,19 +11423,31 @@
           }
           manObj.guidelineUploadMeta = {
             pastedText: pasteTxt,
+            fileName: (st.guidelineDraft && st.guidelineDraft.fileName) || ((stypeG || "journal") + "-manual-paste.txt"),
             fileSha256: gRes.userUploadedGuidelineSha256 || "",
             limitsVerifiedStatus: gRes.limitsVerifiedStatus || "UNVERIFIED",
             limitsVerifiedDate: gRes.limitsVerifiedDate || null,
             liveAutoFetchStatus: preservedLiveStatus,
             guidelineVerificationPath: gRes.ok ? "GUIDED_MANUAL_ENTRY_COMPLETED" : "UNVERIFIED_LIVE_BLOCKED",
-            sourceUrl: (gRes.profile && gRes.profile.sourceUrl) || "",
+            sourceUrl: chosenUrl || (gRes.profile && gRes.profile.sourceUrl) || "",
+            extractedLimits: {
+              maxAbstractWords: userAbs || null,
+              maxMainWords: userMain || null,
+              maxReferences: userRefs || null,
+              referenceStyle: userStyle || ""
+            },
             boundLimitsCheck: limCheck,
             issues: gRes.issues || [],
             uploadProvenance: gRes.uploadProvenance || null
           };
+          if (gRes.ok) {
+            st.guidelineDraft = null;
+            st.guidelinePreviewedKey = "";
+            st.guidelineEditedSincePreview = false;
+          }
           saveLocalManuscript(activeProjectId() || st.projectId, manObj);
           st.exportNotice = gRes.ok
-            ? "Official journal guideline excerpt verified from your manual paste."
+            ? ("Official guidelines verified & bound (SHA-256: " + String(gRes.userUploadedGuidelineSha256 || "").slice(0, 12) + "...).")
             : (gRes.issues && gRes.issues[0] ? gRes.issues[0].message : "Paste at least 40 characters of non-stub official guidelines.");
           st.exportNoticeKind = gRes.ok ? "info" : "warn";
           render(container);
@@ -11606,6 +12181,10 @@
       load(container, params);
     },
     cleanup: function () {
+      if (st._loadTimer != null && typeof clearTimeout === "function") {
+        try { clearTimeout(st._loadTimer); } catch (eClearLoad) {}
+        st._loadTimer = null;
+      }
       clearPoPoll();
       st.poCancelling = false;
       st.poCancelError = null;
@@ -11614,6 +12193,7 @@
     },
     _loadCasePromise: loadCasePromise,
     _mapPoError: mapPoError,
+    _manuscriptAiError: manuscriptAiError,
     _clearPoPoll: clearPoPoll,
     _pollPoJob: pollPoJob,
     _cancelPoJob: cancelPoJob,
@@ -11653,6 +12233,7 @@
     buildSubmissionPackageData: buildSubmissionPackageData,
     exportSubmissionPackage: exportSubmissionPackage,
     _evaluateSubmissionReadiness: evaluateSubmissionReadiness,
+    _manuscriptStudyDataBlock: manuscriptStudyDataBlock,
     _saveLocalManuscript: saveLocalManuscript,
     _reRender: function () { if (lastContainer) render(lastContainer); },
     showDraftPreviewModal: showDraftPreviewModal

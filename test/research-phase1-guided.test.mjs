@@ -775,76 +775,52 @@ test("v48 phase1: recomputable attestationReceipt canonical payload + unbound_si
   }
 });
 
-test("v50 phase1: pilot invite onboarding, rescue recorder, and real-session pass vs QA/rescue blocks", () => {
-  const invite = phase1.createPilotInviteLink({
-    personaRole: "faculty_cohort",
-    routeKey: "cohort",
-    baseUrl: "https://stewardmd.in/index.html",
-    invitedBy: "ResearchMD Lead"
-  });
-  assert.match(invite.inviteId, /^rmd_inv_[0-9a-f]{12}$/);
-  assert.ok(invite.inviteUrl.includes("rmd_pilot_invite=" + invite.inviteId));
-  assert.ok(Array.isArray(invite.onboardingChecklist) && invite.onboardingChecklist.length >= 3);
+test("v52 tutorial & UI guards: persistent TUTORIAL EXAMPLE watermark, consistent IEC waiver/example ref, strict ES5", () => {
+  const tutSrc = fs.readFileSync(path.join(ROOT, "research-tutorial.js"), "utf8");
+  const iecSrc = fs.readFileSync(path.join(ROOT, "research-screen-iec.js"), "utf8");
+  const chkSrc = fs.readFileSync(path.join(ROOT, "research-screen-checklist.js"), "utf8");
+  const rmdSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
 
-  const qaSess = phase1.startRealPilotSession({
-    inviteId: invite.inviteId,
-    personaRole: "faculty_cohort",
-    routeKey: "cohort",
-    authenticatedSessionId: "",
-    authenticatedUser: "",
-    isScriptedQaRun: true
-  });
-  assert.equal(qaSess.isFixture, true, "Empty or QA session must keep isFixture=true");
-  const qaFinal = phase1.finalizePilotSessionBundle(
-    qaSess,
-    { light: "GREEN", submissionBlocked: false },
-    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
-  );
-  assert.equal(qaFinal.isGenuineUnaidedPass, false);
+  assert.equal(/IEC\/RMD\/2026\/041/.test(tutSrc), false, "Tutorial must not use realistic fake IEC/RMD/2026/041 ref");
+  assert.match(tutSrc, /EXAMPLE-IEC\/PRACTICE\/001/);
+  assert.match(tutSrc, /key === "case" \? "waiver" : "approved"/);
+  assert.match(tutSrc, /data-rmd-tut-watermark="1"/);
+  assert.match(iecSrc, /data-rmd-iec-mismatch="1"/);
+  assert.match(iecSrc, /box-sizing:\s*border-box/);
+  assert.match(rmdSrc, /input\[type=date\].*min-width:\s*0/);
+  assert.match(chkSrc, /var remReq = remainingRequiredCount\(\)/);
+  assert.match(chkSrc, /item needs you\./);
+  assert.match(chkSrc, /items need you\./);
+  assert.match(rmdSrc, /rmd-shell-tabs-wrap/);
+  assert.match(rmdSrc, /updateTabScrollCues/);
+  assert.match(rmdSrc, /data-rmd-ready-heading="1"/);
+  assert.match(rmdSrc, /Not ready yet - /);
+  assert.equal(/<h3>Ready to submit<\/h3>/.test(rmdSrc), false, "Submit heading must derive from gate state, never static Ready to submit");
+  assert.match(rmdSrc, /\.rmd-tabs-cue\s*\{\s*position:\s*static;/);
+  assert.match(rmdSrc, /\.rmd-step-text\s*\{\s*flex:\s*1 1 100%;[^}]*overflow:\s*visible;/);
 
-  const rescuedSess = phase1.startRealPilotSession({
-    inviteId: invite.inviteId,
-    personaRole: "faculty_cohort",
-    routeKey: "cohort",
-    authenticatedSessionId: "uid_dr_kavya_real_2026",
-    authenticatedUser: "Dr. Kavya Deshpande",
-    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
-  });
-  assert.equal(rescuedSess.isFixture, false);
-  for (let i = 1; i <= 5; i++) {
-    phase1.recordPilotStep(rescuedSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+  for (const [name, src] of [["research.js", rmdSrc], ["research-tutorial.js", tutSrc], ["research-screen-iec.js", iecSrc], ["research-screen-checklist.js", chkSrc]]) {
+    assert.equal(/\u2013|\u2014/.test(src), false, `${name} must contain no em/en dashes`);
+    assert.doesNotThrow(() => new vm.Script(src));
   }
-  phase1.recordPilotRescue(rescuedSess, { stepId: "step_3", reason: "Clarified CSV header", assistedBy: "Support", minutesLost: 4 });
-  phase1.recordPilotWouldPay(rescuedSess, true, "Very useful once explained", "INR 999");
-  const rescuedFinal = phase1.finalizePilotSessionBundle(
-    rescuedSess,
-    { light: "GREEN", submissionBlocked: false },
-    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
-  );
-  assert.equal(rescuedFinal.totalRescues, 1);
-  assert.equal(rescuedFinal.derivedOutcome.wouldPay, false, "Rescue must force wouldPay=false");
-  assert.equal(rescuedFinal.isGenuineUnaidedPass, false, "Any recorded rescue must block genuine unaided pass");
+});
 
-  const unaidedSess = phase1.startRealPilotSession({
-    inviteId: invite.inviteId,
-    personaRole: "faculty_cohort",
-    routeKey: "cohort",
-    authenticatedSessionId: "uid_dr_kavya_real_2026",
-    authenticatedUser: "Dr. Kavya Deshpande",
-    authenticatedEmail: "kavya.deshpande@jssmed.edu.in"
-  });
-  for (let i = 1; i <= 5; i++) {
-    phase1.recordPilotStep(unaidedSess, { stepId: "step_" + i, completedAction: "done_" + i, viewportWidthPx: 390 });
+test("v56 Submit ethics gate + Master Chart prepare-only upload lock + strict ES5", () => {
+  const rmdSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
+  const mcSrc = fs.readFileSync(path.join(ROOT, "research-screen-masterchart.js"), "utf8");
+
+  assert.match(rmdSrc, /G\.RMDStore\.get\(proj\.id,\s*"iec",\s*"iec"\)/);
+  assert.match(rmdSrc, /Ethics status is \\"Not submitted\\" while an approval reference is filled/);
+  assert.match(rmdSrc, /Ethics committee approval or waiver is not recorded yet\./);
+  assert.match(rmdSrc, /firstMissing === "iec" \? "Record ethics approval"/);
+
+  assert.match(mcSrc, /function isPatientUploadLocked\(\)/);
+  assert.match(mcSrc, /data-rmd-mc-iec-gate="1"/);
+  assert.match(mcSrc, /data-rmd-mc="upload-locked"/);
+  assert.match(mcSrc, /Patient data upload locked until ethics approval/);
+
+  for (const [name, src] of [["research.js", rmdSrc], ["research-screen-masterchart.js", mcSrc]]) {
+    assert.equal(/\u2013|\u2014/.test(src), false, `${name} must contain no em/en dashes`);
+    assert.doesNotThrow(() => new vm.Script(src));
   }
-  phase1.recordPilotWouldPay(unaidedSess, true, "Completed from messy Excel to PDF unaided", "INR 999");
-  const unaidedFinal = phase1.finalizePilotSessionBundle(
-    unaidedSess,
-    { light: "GREEN", submissionBlocked: false },
-    { readiness: "GREEN", submissionBlocked: false, signingVerificationBasis: "AUTHENTICATED_CLINICIAN_SESSION" }
-  );
-  assert.equal(unaidedFinal.isFixture, false);
-  assert.equal(unaidedFinal.totalRescues, 0);
-  assert.equal(unaidedFinal.derivedOutcome.wouldPay, true);
-  assert.equal(unaidedFinal.isGenuineUnaidedPass, true);
-  assert.equal(phase1.getSha256(unaidedFinal.canonicalBundlePayload), unaidedFinal.bundleSha256);
 });

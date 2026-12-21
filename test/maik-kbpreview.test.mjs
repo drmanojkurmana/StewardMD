@@ -9,12 +9,14 @@ const KB = readFileSync(new URL("../kb/ai/maik-kb.js", import.meta.url), "utf8")
 
 test("the preview uses the same strict gate as the instant Knowledge Base path, and is on by default", () => {
   assert.match(H, /if \(_kbOn\) \{\n\s*var _lf = _strictKB\(\);/);
-  assert.match(H, /if \(!_kbOn && !active && window\.MaiKKB && maikKB\(\) && maikKbPreviewOn\(\)\) \{\n\s*_pvKB = _strictKB\(\);/);
+  assert.match(H, /if \(!_kbOn && !_write && !active && !_hasImg && window\.MaiKKB && maikKB\(\) && maikKbPreviewOn\(\)\) \{\n\s*var _pvKB = _strictKB\(\);/);
   assert.match(H, /function maikKbPreviewOn\(\) \{ try \{ return localStorage\.getItem\("smd_maik_kb_preview"\) !== "0";/);
 });
 
-test("a failed model call keeps the preview as the answer", () => {
-  assert.match(H, /if \(r && r\.error && _pvKB\) \{ finishKB\(_pvKB, pkg, "preview"\); return; \}/);
+test("streaming is always on: no off switch, and no answer is asked for whole", () => {
+  assert.doesNotMatch(H, /smd_maik_stream/);
+  assert.match(H, /return _ask\(\)\.catch\(/);
+  assert.match(H, /call\.then\(_typeOut\)/);
 });
 
 test("figures: one search per topic per session, one strip per topic per thread", () => {

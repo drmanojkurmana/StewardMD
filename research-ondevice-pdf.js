@@ -459,6 +459,25 @@
     }, function () { return null; });
   }
 
+  /* Scanned pages (no text layer) as their own JPEGs, from the same Rust reader: { n: scan } for each page in nums
+     that is one plain JPEG. Read BEFORE pdf.js opens the file (a pdf.js worker may take the bytes). The in-process
+     OCR then reads that picture instead of drawing the page; any page not in the map is drawn as before. */
+  function rustScansFor(u8, opts, byN, maxPages) {
+    if (opts.rust === false || !byN) return Promise.resolve(null);
+    var src = (opts.rust && typeof opts.rust.pages === "function") ? Promise.resolve(opts.rust) : loadRust();
+    return src.then(function (R) {
+      if (!R || typeof R.pages !== "function" || (typeof R.isEnabled === "function" && !R.isEnabled())) return null;
+      var nums = []; for (var i = 1; i <= maxPages; i++) if (!byN[i]) nums.push(i);
+      if (!nums.length) return null;
+      return R.pages(u8, nums).then(function (res) {
+        if (!res || !Array.isArray(res.pages)) return null;
+        var m = {}, any = false;
+        res.pages.forEach(function (p) { if (p && p.scan && (!p.text || p.hidden)) { m[p.n] = p.scan; any = true; } });
+        return any ? { scans: m, R: R } : null;
+      });
+    }).catch(function () { return null; });
+  }
+
   function extract(source, opts) {
     opts = opts || {};
     var maxPages = (typeof opts.maxPages === "number" && opts.maxPages > 0) ? opts.maxPages : DEFAULT_MAX_PAGES;
@@ -485,8 +504,10 @@
       var u8 = pair[1];
       if (signal && signal.aborted) throw makeError("aborted", "Extraction aborted");
       var preSha = (typeof opts.sha256 === "string" && /^[0-9a-f]{64}$/.test(opts.sha256)) ? opts.sha256 : null;
-      return Promise.all([preSha ? Promise.resolve(preSha) : sha256Hex(u8), rustPagesFor(u8, opts, maxPages)]).then(function (sr) {
-        var sha256Val = sr[0], rustPages = sr[1], usedRust = false;
+      return Promise.all([preSha ? Promise.resolve(preSha) : sha256Hex(u8), rustPagesFor(u8, opts, maxPages).then(function (byN) {
+        return rustScansFor(u8, opts, byN, maxPages).then(function (sc) { return { byN: byN, scans: sc }; });
+      })]).then(function (sr) {
+        var sha256Val = sr[0], rustPages = sr[1].byN, rustScans = sr[1].scans, usedRust = false;
         if (signal && signal.aborted) throw makeError("aborted", "Extraction aborted");
         var openOpts = isNativeShell() ? { data: u8, disableWorker: true } : { data: u8 };
         var docPromise;
@@ -568,6 +589,20 @@
             var canvas = null;
             function dropCanvas() {
               if (canvas) { try { canvas.width = 0; canvas.height = 0; } catch (e) {} canvas = null; }
+            }
+            // A scanned page that is one plain JPEG: OCR reads that picture (turned upright, at most MAX_RENDER_PX),
+            // with no drawing. If it cannot be decoded, the page is drawn as before.
+            var scan = rustScans && rustScans.scans[pNo];
+            if (scan && typeof rustScans.R.scanDataUrl === "function") {
+              return rustScans.R.scanDataUrl(scan, MAX_RENDER_PX).then(function (url) {
+                return Promise.resolve(ocrFn(url, { languageCorrection: true })).then(function (ocrRes) {
+                  usedEngine = detectedEngine || opts.ocrEngine || null;
+                  return ocrResultToPage(ocrRes, pNo, ptW, ptH);
+                }, function (ocrErr) {
+                  if (ocrErr && (ocrErr.code === "ocr-unavailable" || ocrErr.message === "ocr-unavailable")) throw makeError("ocr-unavailable", ocrErr.message, pNo);
+                  throw makeError("ocr-failed", (ocrErr && ocrErr.message) || "OCR failed on page " + pNo, pNo);
+                });
+              }, function () { delete rustScans.scans[pNo]; return renderAndOcr(page, pNo, ptW, ptH); });
             }
             return Promise.resolve().then(function () {
               var scale = dpi / 72;

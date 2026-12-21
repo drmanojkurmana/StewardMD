@@ -1,0 +1,118 @@
+{
+ "id": "heart-failure-with-preserved-ef",
+ "title": "Heart failure with preserved EF",
+ "subject": "cardiology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Heart failure with preserved EF",
+  "heart failure with preserved ejection fraction",
+  "HFpEF",
+  "Diastolic heart failure"
+ ],
+ "summary": "Relieve congestion with loop diuretics, start an SGLT2 inhibitor (empagliflozin or dapagliflozin) as universal first-line disease-modifying therapy, add finerenone (nonsteroidal MRA) and GLP-1/GIP therapy for obesity-related HFpEF, and control BP (<130/80 mmHg) while excluding mimics like cardiac amyloidosis.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Symptoms and signs of heart failure (exertional dyspnoea, orthopnoea, fatigue, peripheral oedema, elevated JVP, crackles) with LVEF >=50%.",
+    "Classic phenotype: older age, hypertension, obesity, type 2 diabetes, atrial fibrillation, or CKD.",
+    "Elevated natriuretic peptides (BNP/NT-proBNP, note levels may be falsely low in obesity) plus echocardiographic diastolic dysfunction/LVH/LA enlargement.",
+    "Always screen for specific HFpEF mimics: cardiac amyloidosis (ATTR/AL), hypertrophic cardiomyopathy, constrictive pericarditis, valvular disease, or high-output HF."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Assess volume status and oxygenation; treat acute congestion promptly with IV/oral loop diuretics.",
+    "Confirm LVEF >=50% on echocardiogram and calculate H2FPEF or HFA-PEFF score if diagnosis is uncertain.",
+    "Screen for reversible triggers/mimics: uncontrolled hypertension, rapid AF, ischaemia, anaemia, thyroid disease, or cardiac amyloidosis (low QRS voltage + thick LV wall).",
+    "Initiate an SGLT2 inhibitor early (even during/soon after HF hospitalisation once stable)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Transthoracic echocardiogram (LVEF >=50%, E/e' ratio, LAVI, LV mass, PASP, global longitudinal strain).",
+    "NT-proBNP / BNP, 12-lead ECG, chest X-ray.",
+    "CBC, RFT/eGFR, electrolytes, HbA1c, lipid profile, TSH, iron studies (ferritin/TSAT), and urine ACR."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Cornerstone disease-modifying therapy (Class I): SGLT2 inhibitor (empagliflozin or dapagliflozin) regardless of diabetes status.",
+    "Decongestion: Loop diuretic (furosemide/torsemide) at the lowest dose maintaining euvolaemia.",
+    "Additional disease-modifying therapy (2026 ACC ECDP): Nonsteroidal MRA (finerenone, preferred over spironolactone/eplerenone if K+ <=5.0 and eGFR >=25) AND GLP-1 RA / GIP-GLP-1 (semaglutide or tirzepatide) for obesity phenotype (BMI >=30 kg/m2); consider ARNI (sacubitril/valsartan) or ARB especially if LVEF 50 to 55%.",
+    "Aggressive comorbidity control: target SBP 120 to 129 mmHg, rate/rhythm control + anticoagulation for AF, exercise training, and sodium/fluid moderation."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Acute decompensated pulmonary oedema, hypoxia, worsening renal function/diuretic resistance, or rapid AF with instability (hospital admission).",
+    "Suspected cardiac amyloidosis, hypertrophic cardiomyopathy, or constrictive pericarditis (urgent cardiology referral)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Ruling out HFpEF in an obese patient because BNP/NT-proBNP is normal (adipose tissue clears natriuretic peptides).",
+    "Over-diuresing a stiff small-cavity LV, causing prerenal AKI and hypotension.",
+    "Using beta-blockers routinely in HFpEF without a clear indication (AF, CAD), they can worsen chronotropic incompetence and exercise capacity."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "SGLT2i (1st-line, all HFpEF)",
+   "dose": "Empagliflozin 10 mg PO OD OR Dapagliflozin 10 mg PO OD."
+  },
+  {
+   "name": "Loop diuretic (for congestion)",
+   "dose": "Torsemide 10 to 40 mg PO OD OR Furosemide 20 to 80 mg PO OD to BID (titrate to dry weight)."
+  },
+  {
+   "name": "MRA (2026 ACC elevated)",
+   "dose": "Finerenone 10 to 20 mg PO OD (per eGFR/K+) OR Spironolactone 12.5 to 25 mg PO OD (monitor K+ and eGFR at 1 to 4 wk)."
+  },
+  {
+   "name": "Obesity-HFpEF (BMI >=30)",
+   "dose": "Semaglutide titrated to 2.4 mg SC weekly OR Tirzepatide titrated to 10 to 15 mg SC weekly."
+  },
+  {
+   "name": "ARNI (optional, lower-end LVEF 50 to 55%)",
+   "dose": "Sacubitril/Valsartan 24/26->97/103 mg PO BID."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Adult condition (rare pediatric restrictive/diastolic HF managed by pediatric cardiology)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Empagliflozin initiation eGFR >=20 mL/min; Dapagliflozin >=25 to 30 mL/min (do not stop for small <30% initial eGFR dip); avoid MRA if eGFR <25 to 30 or K+ >5.0 mEq/L."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "AVOID SGLT2i, MRAs, ARNI/ARB, and GLP-1 RAs in pregnancy."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ESC",
+   "title": "2023 Focused Update of the 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure",
+   "year": 2023,
+   "url": "https://doi.org/10.1093/eurheartj/ehad195"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

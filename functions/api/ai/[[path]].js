@@ -36,6 +36,8 @@
 // model named there is ignored, see envModel in _ai_usage.js).
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative } from "../../_runware.js";
 import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
+import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, imageLimitMessage } from "../../_maik_images.js";
+import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
@@ -69,8 +71,8 @@ async function authorise(request, env) {
   // it falls through to the app/origin checks below, which the native app and the site pass anyway.
   // The verification is memoised per request (verifiedClaimsFor), so later gates reuse it.
   if (await verifiedClaimsFor(request, env)) return true;
-  if (env.GHIS_APP_TOKEN && request.headers.get("X-App-Token") === env.GHIS_APP_TOKEN) return true;
-  if (env.GHIS_APP_TOKEN === undefined && env.AI_APP_TOKEN && request.headers.get("X-App-Token") === env.AI_APP_TOKEN) return true;
+  if (tokenMatch(request.headers.get("X-App-Token") || "", env.GHIS_APP_TOKEN)) return true;
+  if (env.GHIS_APP_TOKEN === undefined && tokenMatch(request.headers.get("X-App-Token") || "", env.AI_APP_TOKEN)) return true;
   // Exact host allowlist (NOT endsWith — that matched attacker domains like
   // "evil-stewardmd.in"). Empty Origin is still allowed for same-origin GETs,
   // which browsers send without an Origin header. The Capacitor native app is
@@ -80,7 +82,7 @@ async function authorise(request, env) {
   // _usage.js, which is the real abuse control — the Origin check is not auth.)
   // Native-app gate: the native app sends its shipped marker as X-SMD-App on every /api/* call
   // (native-bridge.js). When APP_GATE_KEY is configured, that header is a valid app credential.
-  if (env.APP_GATE_KEY && request.headers.get("X-SMD-App") === env.APP_GATE_KEY) return true;
+  if (tokenMatch(request.headers.get("X-SMD-App") || "", env.APP_GATE_KEY)) return true;
   const o = request.headers.get("Origin") || "";
   if (o === "https://stewardmd.in" || o === "https://www.stewardmd.in"
     || o === "https://localhost" || o === "capacitor://localhost") return true;
@@ -105,7 +107,7 @@ function corsHeaders(request) {
     "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
     // X-SMD-Device: the app sends it on every AI call (reasoning.js aiHeaders); without it the native
     // streaming preflight failed and every phone answer fell back to fetch-then-replay (audit T14).
-    "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept, X-SMD-App, X-App-Token, X-SMD-Device",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, Accept, X-SMD-App, X-App-Token, X-SMD-Device, X-Firebase-AppCheck",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
   };
@@ -136,7 +138,8 @@ import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
 import { normalizeResearchQuery, researchCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
-import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail } from "../../_fbauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
+import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail, hasAnonymousBearer } from "../../_fbauth.js";
 import { hitLimit, clientIp } from "../../_ratelimit.js";
 import { getClientErrors, clearClientErrors } from "../../_clientlog.js";
 import { getFeedback, getFeedbackAgg, clearFeedback } from "../../_maik_feedback.js";
@@ -800,7 +803,7 @@ const RAG_SYS =
   "### Additional differentials\n### Missing investigations\n### Teaching points\n### Alternative interpretations\n" +
   "(Add '### Culture-directed antibiotic considerations' ONLY when culture/sensitivity data is provided.) " +
   "Keep each section to 1–4 short bullets unless a LENGTH instruction below asks for more. Cite sources inline (their [n], or the treatment tier). Prefer the treatment resolution's dosing when present; where it names a drug without a dose and a dose is clinically pivotal, you may state the standard adult reference dose labelled '(standard reference — verify locally)'. Do not fabricate figures you are unsure of. Never use patient identifiers. " +
-  "End with exactly: 'Decision-support only — the StewardMD rule engine owns the diagnosis; verify clinically.'";
+  "End with exactly: 'Decision-support only — the StewardMD rule engine owns the diagnosis; verify clinically.'" + "\n" + ATTACH_GUARD_LINE;
 
 // General-knowledge system prompt (gold122): used when NO deterministic diagnosis
 // has been computed (empty differential) — the clinician is asking a general named-
@@ -859,7 +862,7 @@ const KNOWLEDGE_SYS =
   "5. STAY ON TOPIC: your notes are keyword-matched and can be OFF-TOPIC, especially for short follow-ups. Judge each against the question and the RECENT CONVERSATION; silently skip one about a different condition (never tell the clinician it was irrelevant) and continue the conversation's topic from mainstream knowledge (a follow-up about 'first-line treatment' of the current topic must never become an answer about 'First Bite Syndrome').\n" +
   "6. DELIVER, DON'T RE-OFFER: when the clinician affirms an offer you just made ('yes', 'sure', 'go ahead', 'both') or follows up on it, deliver it now, in full (the actual doses, options or steps); never repeat the same offer or ask again. Check the RECENT CONVERSATION so you don't re-describe what you already said.\n" +
   "7. " + ABSTAIN_RULE + "\n" +
-  "If the medicine itself is genuinely uncertain, say so in ONE plain sentence about the clinical question and give the best next step; never blame missing notes or sources, and do not pad with unrelated content." + MEDICAL_ONLY;
+  "If the medicine itself is genuinely uncertain, say so in ONE plain sentence about the clinical question and give the best next step; never blame missing notes or sources, and do not pad with unrelated content. " + ATTACH_GUARD_LINE + MEDICAL_ONLY;
 
 /* CliniX student tutor. KNOWLEDGE_SYS is wrong for this audience in three specific ways: it opens
  * "a clinical AI assistant for qualified doctors", it enforces the two-tier @@MORE@@ / @@REFINE:@@
@@ -1247,7 +1250,7 @@ function visionTextPrompt(kind, ocr) {
   var schema = String(VISION_SYS[kind] || VISION_SYS.monitor).replace(/^Read this [^.]*\.\s*/i, "");
   return "The following is text extracted ON-DEVICE by OCR from a " + (VISION_LABEL[kind] || "clinical source") +
     " (no image is sent to the server). Extract the structured values from THIS TEXT ONLY; never invent values not present. " +
-    schema + "\n\n=== OCR TEXT ===\n" + ocr;
+    schema + "\n" + ATTACH_GUARD_LINE + "\n\n=== OCR TEXT ===\n" + wrapAttachedText(ocr);
 }
 
 // Voice extract (MaiK Scribe): a spoken clinician dictation → structured ICU fields.
@@ -1347,9 +1350,23 @@ export async function onRequest(context) {
   // No header stripping needed: identify() (functions/_usage.js) takes a Cf-Access identity only from a
   // VERIFIED Access JWT (_fbauth.js cfAccessEmail), so a spoofed email header is simply ignored (T28).
   const { env, params, request } = context;
-  // CORS preflight (native WebView streaming) — no auth; must precede authorise.
+  // CORS preflight (native WebView streaming) — no auth; must precede App Check and authorise.
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request) });
+  // Fail-closed App Check gate for all AI routes (exempting only server-side admin token / verified Cf-Access).
+  const _adminTok = request.headers.get("X-Admin-Token") || "";
+  const _trustedOps = tokenMatch(_adminTok, env.UPDATES_ADMIN_TOKEN || "")
+    || tokenMatch(_adminTok, env.VERIFY_ADMIN_TOKEN || "")
+    || !!(await cfAccessEmail(request, env));
+  if (!_trustedOps) {
+    const _acErr = await requireAppCheck(request, env);
+    if (_acErr) return withCors(request, _acErr);
+  }
+  if (hasAnonymousBearer(request)) return withCors(request, json({ error: "anonymous_not_allowed" }, 403));
   if (!(await authorise(request, env))) return json({ error: "unauthorised" }, 403);
+  if (request.method === "POST") {
+    const cl = Number(request.headers.get("content-length") || "0");
+    if (cl > 12 * 1024 * 1024) return json({ error: "payload_too_large" }, 413);
+  }
   const seg = Array.isArray(params.path) ? params.path.join("/") : (params.path || "");
   const enabled = aiEnabled(env);
   // This request's generation metadata (T41) and the call wrapper that fills it. Each recordUsage runs
@@ -1405,7 +1422,44 @@ export async function onRequest(context) {
     if (seg === "admin/audit") return json({ audit: await getAudit(store) });
 
     if (seg === "admin/clientlog") {
-      if (request.method === "POST") { await clearClientErrors(store); await auditRecord(store, "clientlog", "cleared", actorId, Date.now()); }
+      if (request.method === "POST") {
+        let cb = {}; try { cb = (await request.json()) || {}; } catch (e) {}
+        if (cb.action === "alert-dryrun") {
+          const dryUrl = String(env.ALERT_WEBHOOK_URL || "").trim();
+          const probe = {
+            kind: "alert_dryrun",
+            level: "fatal",
+            rule: "owner_alert_dryrun",
+            fatalCount: 2,
+            message: String(cb.message || "StewardMD alert webhook dry-run verification").slice(0, 200),
+            url: "https://stewardmd.in/research?redacted=1",
+            ts: Date.now()
+          };
+          if (!dryUrl) {
+            await auditRecord(store, "clientlog", "alert-dryrun-missing-webhook", actorId, Date.now());
+            return json({
+              ok: true,
+              mode: "DRYRUN_MISSING_ALERT_WEBHOOK_URL",
+              delivered: false,
+              missingSecret: "ALERT_WEBHOOK_URL",
+              exactConsoleStep: "npx wrangler pages secret put ALERT_WEBHOOK_URL --project-name=stewardmd",
+              scrubbedPayload: probe
+            });
+          }
+          try {
+            const dr = await fetch(dryUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(probe)
+            });
+            await auditRecord(store, "clientlog", "alert-dryrun-sent:" + dr.status, actorId, Date.now());
+            return json({ ok: true, mode: "LIVE_ALERT_WEBHOOK", delivered: dr.ok, webhookStatus: dr.status, scrubbedPayload: probe });
+          } catch (err) {
+            return json({ ok: false, mode: "LIVE_ALERT_WEBHOOK", delivered: false, error: "webhook_delivery_failed", scrubbedPayload: probe }, 502);
+          }
+        }
+        await clearClientErrors(store); await auditRecord(store, "clientlog", "cleared", actorId, Date.now());
+      }
       return json({ errors: await getClientErrors(store) });
     }
 
@@ -1731,6 +1785,8 @@ export async function onRequest(context) {
   }
 
   if (seg === "health") {
+    // Providers, models and auth mode are for the admin console only; the app's warm-up ping needs none of it.
+    if (!(await aiAdminAuthed(request, env, new URL(request.url)))) return json({ enabled: enabled });
     const order = providerOrder(env);
     const vAvail = PROVIDERS.vertex.available(env), dAvail = PROVIDERS.developer.available(env);
     const fb = order[1] || null;
@@ -1932,6 +1988,10 @@ export async function onRequest(context) {
       // it to Gemini with the KB-primary system prompt. The whole KB never transits.
       const pkg = body.package || (body.grounding || body.reasoning ? body : null);
       if (pkg && (pkg.grounding || pkg.reasoning)) {
+        // Image questions (owner 2026-12-18): up to 3 images, always HIGH, on their own daily counter.
+        const _imgs = parseQuestionImages(body && body.images);
+        if (_imgs.error) return json({ error: "bad-images", message: _imgs.error }, 400);
+        let _imgInfo = null;
         /* STAGE INSTRUMENTATION (?diag=1 only; no content, no PHI, no behaviour change).
          * Retrieval happens ON DEVICE - the client posts an already-grounded package - so the server
          * stages are: quota gate -> cross-encoder re-rank (Workers AI) -> Connect context -> runtime
@@ -1976,6 +2036,29 @@ export async function onRequest(context) {
         // Effective MaiK config = owner runtime overrides (AI Control Center, KV) layered over env,
         // cached per isolate like the other config (T15; maikCfg).
         const [_mcfg] = await Promise.all([maikCfg(env), _tierP]);
+        if (_imgs.count) {
+          const _iOwner = await Promise.resolve(ownerOK(request, env)).catch(() => false);
+          const _iClaims = await verifiedClaimsFor(request, env).catch(() => null);
+          let _iKey = _tierDocKey;
+          if (!_iKey && _iClaims) {
+            const _iWho = await identify(request, env).catch(() => null);
+            const _iRaw = _iWho ? usageKeyFor(_iWho) : null;
+            _iKey = (_acStore && _iRaw) ? await poolKeyFor(_acStore, _iRaw) : _iRaw;
+          }
+          // 429 + message, like the other MaiK limits, so the app shows the reason in the chat.
+          if (!_iOwner && (!_iClaims || !_iKey)) return json({ error: "quota", reason: "image-sign-in", message: "Sign in to send images to MaiK." }, 429);
+          let _plan = "free";
+          try { _plan = effectiveTierFor(_iClaims ? await getEntitlement(env, _iClaims.sub) : null); } catch (e) { _plan = "free"; }
+          if (_plan === "free" && _iClaims && _iClaims.pro === true && (!_iClaims.proExp || +_iClaims.proExp > Date.now())) _plan = "pro";
+          const _iLimit = imageDailyLimit(env, _plan);
+          const _iUsed = await getImageUsage(_acStore, _iKey);
+          if (!_iOwner && _iUsed + _imgs.count > _iLimit) {
+            return json({ error: "quota", reason: "image-daily-limit", used: _iUsed, limit: _iLimit, plan: _plan, message: imageLimitMessage(env, _plan, _iLimit) }, 429);
+          }
+          _imgInfo = { key: _iKey, used: _iUsed, limit: _iLimit };
+          // Always HIGH, and never spends one of the daily HIGH answers (_didConsumeHigh skips image questions).
+          if (_tierRes) _tierRes = Object.assign({}, _tierRes, { requested: "high", actual: "high", model: tierModel(env, "high"), downgraded: false, reason: "images", note: null });
+        }
         const _effModel = (_tierRes && _tierRes.model) || null;
         // All three tiers can be Runware models now (owner 2026-12-10: HIGH = DeepSeek V4.1 Flash).
         const _isMedOrLow = !!(_tierRes && (_tierRes.actual === "low" || _tierRes.actual === "medium" || _tierRes.actual === "high"));
@@ -1997,6 +2080,7 @@ export async function onRequest(context) {
             highLimit: _tierRes.highLimit,
             highUsed: used,
             highRemaining: rem,
+            ...(_imgInfo ? { imagesUsed: _imgInfo.used + _imgs.count, imagesLimit: _imgInfo.limit, imagesRemaining: Math.max(0, _imgInfo.limit - _imgInfo.used - _imgs.count) } : {}),
           };
         };
         _at("cfg");
@@ -2033,7 +2117,7 @@ export async function onRequest(context) {
          * skips the READ but still writes, so the fresh answer replaces the one the doctor rejected. */
         const _tier = (body && body.tier) || 0;
         const _tierCacheable = (_tier === 0 || _tier === 1) && !(body && body.priorLead);
-        const _cacheEligible = _mcfg.answerCache && !hasDx && _tierCacheable && !maikWiringOn(env) && cacheEligibleCtx(pkg);
+        const _cacheEligible = _mcfg.answerCache && !hasDx && _tierCacheable && !maikWiringOn(env) && cacheEligibleCtx(pkg) && !_imgs.count;   // an image answer is never shared
         let _ckey = null, _hitP = null;
         if (_cacheEligible) {
           try {
@@ -2165,7 +2249,7 @@ export async function onRequest(context) {
         // Default stays OFF: absent the param and the env flag, behaviour is byte-identical, so a
         // regression here cannot reach a clinician who did not ask for it.
         // (liveStream is computed above, before the cache read.)
-        if (wantStream && liveStream) {
+        if (wantStream && liveStream && !_imgs.count) {   // image questions take the whole-answer path below
           let up = null;
           const _tUp = Date.now();   // when we ISSUE the upstream request — the baseline for firstTokMs
           const _streamReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
@@ -2241,7 +2325,7 @@ export async function onRequest(context) {
         // STOP well under the 2560-token cap). isTutor takes precedence over complex-based tiering.
         const _nsReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
         const _nsGenOpts = { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: _nsReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined };
-        try { text = await gen([{ text: grounded }], nsCap, _nsGenOpts); }
+        try { text = await gen([{ text: grounded }].concat(_imgs.parts), nsCap, _nsGenOpts); }
         catch (e) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, model: _nsReqModel || modelId(env), status: "failed" })); throw e; }
         /* WHY THE MODEL STOPPED (owner, 2026-10-10: an answer ended mid table header, twice). Anything but STOP
          * is a cut answer that used to be served as if whole. One more attempt, on a different sample (which
@@ -2258,7 +2342,7 @@ export async function onRequest(context) {
               const _retryOpts = (_gm && _gm.fallbackReason && _gm.model)
                 ? Object.assign({}, _nsGenOpts, { model: _gm.model, preferRunware: false, firstTokenMs: undefined, temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) })
                 : Object.assign({}, _nsGenOpts, { temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) });
-              const t2 = await gen([{ text: grounded }], _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, _retryOpts);
+              const t2 = await gen([{ text: grounded }].concat(_imgs.parts), _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, _retryOpts);
               const best = betterAttempt(_first, { text: t2, finish: (_gm && _gm.finishReason) || "" });
               text = best.text; _finish = best.finish;
             } catch (e) { text = _first.text; _finish = _first.finish; }
@@ -2276,8 +2360,9 @@ export async function onRequest(context) {
         const _medFallback = (_tierRes && _tierRes.actual === "medium" && !isTutor && _gm && _gm.fallbackReason) ? _gm.fallbackReason : null;
         const _tok = tokens(nsSys.length + grounded.length, text);
         const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
-        const _didConsumeHigh = !!(text && _tierRes && _tierRes.actual === "high" && !_isTier2);
+        const _didConsumeHigh = !!(text && _tierRes && _tierRes.actual === "high" && !_isTier2 && !_imgs.count);
         if (_didConsumeHigh && _acStore && _tierDocKey) _later(recordHighUse(_acStore, _tierDocKey));
+        if (text && _imgInfo && _imgInfo.key) _later(recordImageUse(_acStore, _imgInfo.key, _imgs.count));
         _later(Promise.resolve(recordUsage(gate, { ..._tok, model: _usedModel, status: text ? "success" : "failed", noCount: _tier === 2 }))
           .then(() => { if (text) return _countQuestion({ model: _usedModel, provider: _gm && _gm.provider, latencyMs: _totalMs, status: "success", feature: _tierRes ? ("effort:" + _tierRes.actual) : "" }); }));
         if (_tierRes && _tierRes.actual === "medium" && !isTutor && text) {
@@ -2585,6 +2670,9 @@ export async function onRequest(context) {
       const mime = (b64.match(/^data:([^;]+);base64,/) || [])[1] || "image/jpeg";
       b64 = b64.replace(/^data:[^;]+;base64,/, "");
       if (!b64) return json({ error: "no image or text" }, 400);
+      const _vBytes = decodeBase64Strict(b64);
+      const _vCheck = _vBytes ? validateBytes(_vBytes, mime, 10 * 1024 * 1024) : { ok: false };
+      if (!_vCheck.ok || _vCheck.mime === "application/pdf") return json({ error: "bad-image", message: ATTACH_REJECT }, 400);
       const gate = await checkQuota(env, request, "ocr");
       if (!gate.ok) return json({ error: "quota", reason: gate.reason, needsPro: !!gate.needsPro, message: gate.message }, gate.needsPro ? 402 : 429);
       let text;

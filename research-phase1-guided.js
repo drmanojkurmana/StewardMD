@@ -2468,6 +2468,62 @@
     };
   }
 
+  function parseGuidelineLimitsFromText(rawText) {
+    var t = String(rawText || "");
+    var out = {
+      maxAbstractWords: null,
+      maxMainWords: null,
+      maxReferences: null,
+      maxTables: null,
+      maxFigures: null,
+      referenceStyle: "",
+      foundFields: []
+    };
+    function pickNum(patterns) {
+      for (var i = 0; i < patterns.length; i++) {
+        var m = patterns[i].exec(t);
+        if (m && m[1]) {
+          var n = parseInt(String(m[1]).replace(/,/g, ""), 10);
+          if (isFinite(n) && n > 0 && n < 100000) return n;
+        }
+      }
+      return null;
+    }
+    var abs = pickNum([
+      /abstract[^.\n]{0,60}?(?:not\s+exceed|maximum(?:\s+of)?|max\.?|up\s+to|limit(?:\s+of)?|<=?)\s*([\d,]{2,4})\s*words/i,
+      /([\d,]{2,4})\s*(?:-|\s)?word\s+(?:structured\s+)?abstract/i,
+      /abstract\s*[:\-]\s*([\d,]{2,4})\s*words/i
+    ]);
+    if (abs && abs >= 50 && abs <= 1500) { out.maxAbstractWords = abs; out.foundFields.push("maxAbstractWords"); }
+    var main = pickNum([
+      /(?:main\s+text|manuscript|body(?:\s+text)?|article\s+text|text(?:\s+count)?)[^.\n]{0,60}?(?:not\s+exceed|maximum(?:\s+of)?|max\.?|up\s+to|limit(?:\s+of)?|<=?)\s*([\d,]{3,6})\s*words/i,
+      /word\s+count[^.\n]{0,40}?(?:not\s+exceed|maximum(?:\s+of)?|max\.?|up\s+to|limit(?:\s+of)?|<=?)\s*([\d,]{3,6})/i,
+      /([\d,]{3,6})\s*words\s+(?:excluding|maximum|max\.?)/i
+    ]);
+    if (main && main >= 250 && main <= 80000) { out.maxMainWords = main; out.foundFields.push("maxMainWords"); }
+    var refs = pickNum([
+      /(?:references|citations)[^.\n]{0,50}?(?:not\s+exceed|maximum(?:\s+of)?|max\.?|up\s+to|limit(?:\s+of)?|<=?)\s*([\d,]{1,4})/i,
+      /(?:maximum(?:\s+of)?|up\s+to|no\s+more\s+than)\s*([\d,]{1,4})\s*references/i
+    ]);
+    if (refs && refs >= 5 && refs <= 1000) { out.maxReferences = refs; out.foundFields.push("maxReferences"); }
+    var tbl = pickNum([
+      /(?:maximum(?:\s+of)?|up\s+to|no\s+more\s+than)\s*(\d{1,2})\s*tables/i,
+      /tables[^.\n]{0,30}?(?:limit|max(?:imum)?|up\s+to)\s*(\d{1,2})/i
+    ]);
+    if (tbl && tbl >= 1 && tbl <= 50) { out.maxTables = tbl; out.foundFields.push("maxTables"); }
+    var fig = pickNum([
+      /(?:maximum(?:\s+of)?|up\s+to|no\s+more\s+than)\s*(\d{1,2})\s*figures/i,
+      /tables\s+(?:and|or)\s+(\d{1,2})\s*figures/i,
+      /figures[^.\n]{0,30}?(?:limit|max(?:imum)?|up\s+to)\s*(\d{1,2})/i
+    ]);
+    if (fig && fig >= 1 && fig <= 50) { out.maxFigures = fig; out.foundFields.push("maxFigures"); }
+    if (/\bvancouver\b/i.test(t)) { out.referenceStyle = "vancouver"; out.foundFields.push("referenceStyle"); }
+    else if (/\bama\s+style\b|\bama\s+manual\b|\bamerican medical association\b/i.test(t)) { out.referenceStyle = "ama"; out.foundFields.push("referenceStyle"); }
+    else if (/\bharvard\b/i.test(t)) { out.referenceStyle = "harvard"; out.foundFields.push("referenceStyle"); }
+    else if (/\bapa\s*(?:7|6|style)\b/i.test(t)) { out.referenceStyle = "apa"; out.foundFields.push("referenceStyle"); }
+    return out;
+  }
+
   function verifyManualGuidelinePaste(profile, pasteMeta, context) {
     var p = profile || {};
     var u = pasteMeta || {};
@@ -2558,175 +2614,6 @@
     };
   }
 
-  /* ── 7. Real Clinician Pilot Invite, Onboarding & Rescue Recorder (v50) ── */
-  function createPilotInviteLink(opts) {
-    var o = opts || {};
-    var role = String(o.personaRole || "pg_thesis_resident").trim();
-    var routeKey = normalizeRouteKey(o.routeKey || "thesis");
-    var baseUrl = String(o.baseUrl || "https://stewardmd.in/index.html").replace(/\/+$/, "");
-    var expDays = Math.max(1, Math.min(90, parseInt(o.expiresInDays, 10) || 14));
-    var invitedBy = String(o.invitedBy || "StewardMD Pilot Coordinator").trim();
-    var createdAt = String(o.createdAt || new Date().toISOString());
-    var createdMs = Date.parse(createdAt);
-    var expiresAt = new Date((isFinite(createdMs) ? createdMs : Date.now()) + expDays * 86400000).toISOString();
-    var seed = [role, routeKey, invitedBy, createdAt, String(o.nonce || Math.random())].join("|");
-    var fullSha = getSha256(seed);
-    var inviteId = "rmd_inv_" + fullSha.slice(0, 12);
-    var inviteToken = fullSha.slice(0, 32);
-    var sep = baseUrl.indexOf("?") >= 0 ? "&" : "?";
-    var inviteUrl = baseUrl + sep + "rmd_pilot_invite=" + encodeURIComponent(inviteId) + "&route=" + encodeURIComponent(routeKey) + "&role=" + encodeURIComponent(role);
-    return {
-      schemaVersion: "v50-pilot-invite",
-      inviteId: inviteId,
-      inviteToken: inviteToken,
-      personaRole: role,
-      routeKey: routeKey,
-      invitedBy: invitedBy,
-      createdAt: createdAt,
-      expiresAt: expiresAt,
-      inviteUrl: inviteUrl,
-      onboardingChecklist: [
-        "1. Sign in with your real institutional email so the session carries an authenticated clinician ID.",
-        "2. Answer the 5 plain-English study questions and upload your own spreadsheet / ethics PDF / consent PDF.",
-        "3. Tap each individual declaration as your own co-authors and confirm any cleanup or guideline paste prompts without external help.",
-        "4. Answer the final honest readiness and would-you-pay prompt."
-      ]
-    };
-  }
-
-  function startRealPilotSession(opts) {
-    var o = opts || {};
-    var authSess = String(o.authenticatedSessionId || "").trim();
-    var authUser = String(o.authenticatedUser || "").trim();
-    var authEmail = String(o.authenticatedEmail || "").trim();
-    var isQa = Boolean(o.isScriptedQaRun || /qa_sim|fixture|demo/i.test(authSess) || /qa_sim|fixture|demo/i.test(authUser));
-    var isFixture = !(authSess.length > 0 && authUser.length > 0 && !isQa);
-    var startedAt = String(o.startedAt || new Date().toISOString());
-    var sessId = String(o.sessionId || ("rmd_pilot_" + getSha256([authSess || "anon", startedAt, String(o.routeKey || "")].join("|")).slice(0, 12)));
-    return {
-      schemaVersion: "v50-real-pilot-session",
-      sessionId: sessId,
-      inviteId: String(o.inviteId || "").trim(),
-      personaRole: String(o.personaRole || "pg_thesis_resident").trim(),
-      routeKey: normalizeRouteKey(o.routeKey || "thesis"),
-      authenticatedSessionId: isFixture ? "" : authSess,
-      authenticatedUser: isFixture ? "" : authUser,
-      authenticatedEmail: authEmail,
-      isFixture: isFixture,
-      viewportWidthPx: Number(o.viewportWidthPx) || 390,
-      startedAt: startedAt,
-      steps: [],
-      rescues: [],
-      wouldPayRecord: null
-    };
-  }
-
-  function recordPilotStep(session, stepObj) {
-    if (!session || typeof session !== "object") return null;
-    if (!Array.isArray(session.steps)) session.steps = [];
-    var s = stepObj || {};
-    var entry = {
-      stepId: String(s.stepId || ("step_" + (session.steps.length + 1))),
-      promptShown: String(s.promptShown || ""),
-      enteredValues: (s.enteredValues && typeof s.enteredValues === "object") ? s.enteredValues : {},
-      errorTriggered: Boolean(s.errorTriggered),
-      actualErrorText: s.actualErrorText != null ? String(s.actualErrorText) : null,
-      guidanceUsed: s.guidanceUsed != null ? String(s.guidanceUsed) : null,
-      completedAction: String(s.completedAction || ""),
-      viewportWidthPx: Number(s.viewportWidthPx || session.viewportWidthPx || 390),
-      interruptedAndResumed: Boolean(s.interruptedAndResumed),
-      timestamp: String(s.timestamp || new Date().toISOString())
-    };
-    session.steps.push(entry);
-    return entry;
-  }
-
-  function recordPilotRescue(session, rescueObj) {
-    if (!session || typeof session !== "object") return null;
-    if (!Array.isArray(session.rescues)) session.rescues = [];
-    var r = rescueObj || {};
-    var entry = {
-      rescueId: String(r.rescueId || ("rescue_" + (session.rescues.length + 1))),
-      stepId: String(r.stepId || "unknown_step"),
-      reason: String(r.reason || "Human facilitator intervention required"),
-      assistedBy: String(r.assistedBy || "Facilitator"),
-      minutesLost: Number(r.minutesLost) || 0,
-      timestamp: String(r.timestamp || new Date().toISOString())
-    };
-    session.rescues.push(entry);
-    return entry;
-  }
-
-  function recordPilotWouldPay(session, answerBool, rationale, priceBand) {
-    if (!session || typeof session !== "object") return null;
-    var ts = new Date().toISOString();
-    var rec = {
-      explicitWouldPayStep: true,
-      wouldPayAnswer: Boolean(answerBool),
-      rationale: String(rationale || ""),
-      priceBand: String(priceBand || ""),
-      timestamp: ts
-    };
-    session.wouldPayRecord = rec;
-    recordPilotStep(session, {
-      stepId: "would_pay_prompt",
-      promptShown: "Would you pay for ResearchMD to prepare a submission like this on your own?",
-      enteredValues: { answer: rec.wouldPayAnswer, rationale: rec.rationale, priceBand: rec.priceBand },
-      errorTriggered: false,
-      completedAction: "recorded_explicit_would_pay",
-      viewportWidthPx: session.viewportWidthPx || 390,
-      timestamp: ts
-    });
-    session.steps[session.steps.length - 1].explicitWouldPayStep = true;
-    session.steps[session.steps.length - 1].wouldPayAnswer = rec.wouldPayAnswer;
-    return rec;
-  }
-
-  function finalizePilotSessionBundle(session, evalResult, boundPackage, opts) {
-    var sess = (session && typeof session === "object") ? session : {};
-    var o = opts || {};
-    var pkg = (boundPackage && typeof boundPackage === "object") ? boundPackage : null;
-    var derived = derivePilotPersonaOutcome(sess.steps || [], evalResult, Object.assign({}, o, { boundPackage: pkg }));
-    var explicitRescuesCount = Array.isArray(sess.rescues) ? sess.rescues.length : 0;
-    var totalRescues = Math.max(explicitRescuesCount, derived.rescuesRequired || 0);
-    var effectiveWouldPay = totalRescues > 0 ? false : derived.wouldPay;
-    var hasRealAuth = Boolean(!sess.isFixture && String(sess.authenticatedSessionId || "").trim() && String(sess.authenticatedUser || "").trim());
-    var isGenuineUnaidedPass = Boolean(
-      hasRealAuth &&
-      totalRescues === 0 &&
-      derived.readiness === "GREEN" &&
-      derived.submissionBlocked === false &&
-      effectiveWouldPay === true
-    );
-    var finalOutcome = Object.assign({}, derived, {
-      rescuesRequired: totalRescues,
-      explicitRescuesCount: explicitRescuesCount,
-      wouldPay: effectiveWouldPay
-    });
-    var canonicalBody = {
-      schemaVersion: "v50-real-pilot-bundle",
-      sessionId: String(sess.sessionId || ""),
-      inviteId: String(sess.inviteId || ""),
-      personaRole: String(sess.personaRole || ""),
-      routeKey: String(sess.routeKey || ""),
-      authenticatedSessionId: String(sess.authenticatedSessionId || ""),
-      authenticatedUser: String(sess.authenticatedUser || ""),
-      authenticatedEmail: String(sess.authenticatedEmail || ""),
-      isFixture: Boolean(sess.isFixture),
-      stepsCount: Array.isArray(sess.steps) ? sess.steps.length : 0,
-      rescues: Array.isArray(sess.rescues) ? sess.rescues.slice() : [],
-      totalRescues: totalRescues,
-      wouldPayRecord: sess.wouldPayRecord || null,
-      derivedOutcome: finalOutcome,
-      isGenuineUnaidedPass: isGenuineUnaidedPass
-    };
-    var canonicalBundlePayload = JSON.stringify(canonicalBody);
-    return Object.assign({}, canonicalBody, {
-      canonicalBundlePayload: canonicalBundlePayload,
-      bundleSha256: getSha256(canonicalBundlePayload)
-    });
-  }
-
   SMD.phase1 = {
     POSITIONING_PROMISE: POSITIONING_PROMISE,
     BANNED_MARKETING_CLAIMS: BANNED_MARKETING_CLAIMS,
@@ -2758,14 +2645,9 @@
     checkGuidelineExcerptHashConsistency: checkGuidelineExcerptHashConsistency,
     verifyUserUploadedGuidelineCapture: verifyUserUploadedGuidelineCapture,
     verifyManualGuidelinePaste: verifyManualGuidelinePaste,
+    parseGuidelineLimitsFromText: parseGuidelineLimitsFromText,
     getSha256: getSha256,
-    derivePilotPersonaOutcome: derivePilotPersonaOutcome,
-    createPilotInviteLink: createPilotInviteLink,
-    startRealPilotSession: startRealPilotSession,
-    recordPilotStep: recordPilotStep,
-    recordPilotRescue: recordPilotRescue,
-    recordPilotWouldPay: recordPilotWouldPay,
-    finalizePilotSessionBundle: finalizePilotSessionBundle
+    derivePilotPersonaOutcome: derivePilotPersonaOutcome
   };
 
   if (typeof module !== "undefined" && module.exports) {

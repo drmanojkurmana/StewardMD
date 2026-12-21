@@ -101,3 +101,21 @@ the module and the MaiK step on, for device testing only. That is not a clinical
 Installable iOS test builds need the owner's Mac, Xcode and the Apple developer signing identity; none of these are
 available in the build container, so no signed build was produced. Android debug builds need the Android SDK, which is
 also not in the container.
+
+## EndoScribe erp8 integrity checks
+
+Run `node --test test/endoreport*.mjs` and, with Playwright and Chromium available, `node test/endoreport-integrity.cjs` from the repository root.
+
+The isolated browser test uses a credited REAL-Colon image and synthetic report data. It checks capture, rejection after a case switch, PDF creation, refusal of missing figures, encrypted photo retrieval, stale draft rejection, rollback on a duplicate key, and the original image after deleting an amendment. It exercises storage directly. It does not verify native identity confirmation.
+
+Local replay sampled eight authorized clips at five frames per second. Across 1,850 frames, 370 simulated speech onsets produced 326 automatic proposals and 44 manual selections. A second check sampled 101 approved still images, with 99 proposals and two manual selections. These counts measure selection behavior only. There were no clinician-labeled onset matches or measured speech recognition results. No personal footage was added to the repository.
+
+Existing reports that lost photo access before erp8 require separate review. Keep related amendments and exported copies until the originals have been checked. The update does not reconstruct missing images. Routine report deletion, device wipe and draft retention still apply.
+
+Physical device, native audio, tower capture, clinical and governance checks above remain open. Keep clinical validation disabled.
+
+## ERP9 matching and tower checks
+
+Local replay used 1,850 frames from eight authorized clips at five frames per second. At 370 simulated speech onsets the matcher proposed 221 views and deferred 149 to manual review. The previous build proposed 326. Each of 101 separately sampled stills required manual review because a single frame cannot establish a stable scene. These are proposal counts. No clinician-labeled matches or reference transcripts were available to calculate accuracy.
+
+The Chromium integrity harness mocks two native inputs, checks that a missing input fails, delivers a credited REAL-Colon JPEG over the selected input and disconnects it. It verifies that the earlier frame cannot be reused. The iOS plugin passed Swift parsing only. Physical capture, audio synchronization, disconnect recovery, supported adapters and end-to-end clinical accuracy still require validation. Android native capture remains unsupported.

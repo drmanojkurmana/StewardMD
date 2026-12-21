@@ -24,8 +24,10 @@
 
   // showRounding: rounding is a device/setup preference, set once in Settings. It is only
   // repeated per-calculation for users who ask for it (0.5 u pens, paediatric practice).
-  // dxSkipped is a PREFERENCE and persists: a clinician who has said "don't ask me the type"
-  // should not be asked again on every launch. The type itself is deliberately NOT persisted
+  // dxSkipped is SESSION-ONLY (gate audit): one tap on Skip must not silence the type
+  // question forever, because the type changes the scale and the warnings. It is re-asked
+  // on the next open; SET.dxSkipped is kept only to purge the old persisted value.
+  // The type itself is deliberately NOT persisted
   // globally - it belongs to a patient, and carrying one patient's type to the next is exactly
   // the sort of silent staleness this module is trying to remove.
   var DEFAULTS = { units: "mgdl", increment: 1, target: 120, maxBolus: 15, maxDaily: 100, institution: "", bolusInsulin: "aspart", homeGlass: "standard", showRounding: false, dxSkipped: false };
@@ -39,6 +41,12 @@
   }
   function saveSettings() { try { localStorage.setItem(keyFor("settings"), JSON.stringify(SET)); } catch (e) {} }
 
+  function logUnit(e) {
+    var u = (e && e.unit) || "units";
+    if (u.indexOf("hour") > -1) return "u/h";
+    if (u.indexOf("week") > -1) return "u/week";
+    return "u";
+  }
   function loadLog() { try { return JSON.parse(localStorage.getItem(keyFor("log")) || "[]"); } catch (e) { return []; } }
   function saveLog(list) { try { localStorage.setItem(keyFor("log"), JSON.stringify(list.slice(0, 200))); } catch (e) {} }
   function pushLog(entry) { var l = loadLog(); l.unshift(entry); saveLog(l); }
@@ -54,7 +62,9 @@
     return loadLog().filter(function (e) { return e.patientId === pid; });
   }
   // Only true single boluses count toward a daily UNIT total. Basal/paediatric results are
-  // whole-day totals and DKA is units/HOUR - summing those into a unit count is meaningless.
+  // whole-day totals, DKA is units/HOUR and weekly basal is units/WEEK - summing any of
+  // those into a daily unit count is meaningless and dangerous (a 210 u/week dose must
+  // never trip the max-daily interrupt or feed insulin-on-board).
   var BOLUS_LOG_MODES = ["combined", "meal", "correction"];
   function todayTotal() {
     var l = logForPatient(), n = new Date(), y = n.getFullYear(), m = n.getMonth(), d = n.getDate(), sum = 0;
@@ -130,6 +140,7 @@
       var g = window.INSULIN_ENGINE.dxGuidance(p.dxType);
       st.scaleResist = g.resistance || "usual";
       if (p.dxType === "t1" || p.dxType === "secondary") st.npoType1 = true;
+      if (p.dxType === "gdm") st.ctx.pregnancy = true;
     }
   }
   function num(x) { return x !== "" && x != null && isFinite(Number(x)); }
@@ -173,7 +184,7 @@
     // Diabetes type is asked once, up front, and drives the scale band, the suggested
     // workflows and the type-specific warnings. dxSkipped remembers "just take me to the
     // calculator" so the gate is never shown twice in a session.
-    st.dxType = st.dxType || ""; st.dxSkipped = !!(st.dxSkipped || SET.dxSkipped);
+    st.dxType = st.dxType || ""; st.dxSkipped = !!st.dxSkipped;   // session only, never from SET
     st.askQ = ""; st.askText = ""; st.askResult = null; st.askSource = "";
     st.nutCarbs = ""; st.nutFeed = "continuous"; st.nutFeeds = 4; st.nutDextrose = "";
     st.hba1c = ""; st.inpBasal = "";
@@ -183,7 +194,8 @@
     st.steroidKind = "prednisolone"; st.steroidMg = "";
     st.ivRate = ""; st.ivPercent = 0.8;
     st.pmMorning = ""; st.pmEvening = ""; st.npoType1 = false; st.npoHypoRisk = false;
-    st.creatinine = "";
+    st.creatinine = ""; st.changeOpen = false; st.changeQ = "";
+    st.wkProduct = "icodec"; st.wkPath = "naive"; st.wkPlan = "fixed"; st.wkDaily = ""; st.wkFasting = ""; st.wkFrom80 = false; st.wkPen = "u500";
     st.dkaRate = 0.1; st.dkaMax = ""; st.pedStage = "prepubertal"; st.dkaPaeds = false; st.advAck = false;
     // First-dose / no-prior-data correction pathway (correction mode only). Default "isf" keeps the
     // existing manual behaviour untouched.
@@ -217,11 +229,11 @@
   function sevIcon(s) { return s === "critical" || s === "warning" ? SVG_TRI : s === "caution" ? SVG_EXC : SVG_INFO; }
   function sevLabel(s) { return s === "critical" ? "Critical" : s === "warning" ? "Warning" : s === "caution" ? "Caution" : "Note"; }
   function modeLabel(m) {
-    var L = { combined: "Combined meal + correction", meal: "Meal bolus", correction: "Correction",
-      basal: "Basal initiation", isf: "Insulin sensitivity factor", icr: "Insulin-to-carb ratio",
-      iob: "Active insulin (IOB)", pediatric: "Paediatric initiation", dka: "DKA insulin infusion",
-      basalT2: "Basal initiation (type 2)", inpatient: "Inpatient basal-bolus initiation",
-      premix: "Premix initiation", premixTitr: "Premix titration", titrate: "Basal titration",
+    var L = { combined: "Meal insulin + correction", meal: "Meal insulin (bolus)", correction: "Correction",
+      basal: "Background insulin start (basal)", isf: "1 unit drops sugar by (ISF)", icr: "Carbs covered by 1 unit (ICR)",
+      iob: "Insulin still working (IOB)", weekly: "Weekly background insulin (type 2)", pediatric: "Paediatric initiation", dka: "DKA insulin infusion",
+      basalT2: "Start background insulin, type 2 (basal)", inpatient: "Start background + meal insulin (basal-bolus)",
+      premix: "Premix initiation", premixTitr: "Premix titration", titrate: "Adjust background insulin (basal titration)",
       scale: "Correction scale", npo: "Nil by mouth regimen", steroid: "Glucocorticoid cover",
       ivsc: "Intravenous to subcutaneous transition", nutrition: "Enteral or parenteral nutrition",
       periop: "Perioperative regimen", discharge: "Discharge regimen", sick: "Sick-day rules" };
@@ -316,6 +328,13 @@
     el.addEventListener("input", onInput);
     return el;
   }
+  function focusGlucose() {
+    if (!glucoseMode(st.mode)) return;
+    setTimeout(function () {
+      var el = document.querySelector('[data-ins="num"][data-f="glucose"]');
+      if (el && el.focus) { el.focus(); if (el.select) el.select(); }
+    }, 60);
+  }
   function paint() {
     var root = document.getElementById(ROOT_ID);
     if (root) {
@@ -355,7 +374,10 @@
     else if (st.screen === "convert") { title = "Insulin conversion"; sub = "Clinician-guided switch"; }
     else if (st.screen === "history") { title = "Dose history"; sub = loadLog().length + " records (audit trail)"; }
     else { title = "Insulin dose"; sub = modeLabel(st.mode); }
-    return '<div class="ins-head ins-bf"><button class="ins-hbtn" data-ins="' + back + '" aria-label="Back">' + ICON_BACK + '</button>' +
+    // The gate is the first screen: no Back button, an equal spacer keeps it symmetrical.
+    var lead = st.screen === "dxgate" ? '<span class="ins-head-spacer" aria-hidden="true"></span>'
+      : '<button class="ins-hbtn" data-ins="' + back + '" aria-label="Back">' + ICON_BACK + '</button>';
+    return '<div class="ins-head ins-bf">' + lead +
       '<div><div class="ins-title">' + title + '</div><div class="ins-sub">' + sub + '</div></div>' +
       '<button class="ins-hbtn" data-ins="close" aria-label="Close">&times;</button></div>';
   }
@@ -367,23 +389,23 @@
    * because a clinician who already knows what they want should not be interrogated. */
   function dxTypes() { var E = window.INSULIN_ENGINE; return (E && E.DX_TYPES) || {}; }
   function dxGateHTML() {
-    var T = dxTypes(), ids = ["t1", "t2", "stress", "steroid", "secondary"];
+    var T = dxTypes(), ids = ["t1", "t2", "gdm", "stress", "steroid", "secondary", "unsure"];
     var cards = ids.filter(function (id) { return T[id]; }).map(function (id) {
       var d = T[id];
-      return '<button class="ins-askbtn" data-ins="dx-pick" data-v="' + id + '">' +
-        '<span class="ins-ask-q">' + esc(d.label) + '</span>' +
-        '<span class="ins-ask-d">' + esc(d.detail) + '</span>' + ICON_CHEVR + '</button>';
+      return '<button class="ins-askbtn ins-dxbtn" data-ins="dx-pick" data-v="' + id + '">' +
+        '<span class="ins-dxbtn-tx"><span class="ins-ask-q">' + esc(d.label) + '</span>' +
+        '<span class="ins-ask-d">' + esc(d.detail) + '</span></span>' + ICON_CHEVR + '</button>';
     }).join("");
-    return '<div class="ins-card ins-bf"><div class="ins-card-t">Which patient is this?</div>' +
-      '<div class="ins-hint" style="margin-bottom:10px">The type sets the correction scale, the starting doses and the safety checks. Type 1 and type 2 are not interchangeable here.</div>' +
-      '<div class="ins-ask">' + cards + '</div></div>' +
+    // One short line only (the header subtitle): no repeated heading and paragraph.
+    return '<div class="ins-ask ins-bf">' + cards + '</div>' +
       '<button class="ins-skip ins-bf" data-ins="dx-skip">Skip - take me straight to the calculator</button>' +
-      '<div class="ins-tgt-note ins-bf">Skipping is safe: every calculation still works, you just get the general scale instead of a type-specific one, and no type-specific warnings.</div>';
+      '<div class="ins-tgt-note ins-bf">Skip: general scale only, no type-specific warnings. You will be asked again next time.</div>';
   }
   function dxChipHTML() {
     var T = dxTypes(), d = T[st.dxType];
-    if (!d) return '<button class="ins-dxchip ins-dxchip-empty ins-bf" data-ins="dx-open">' +
-      '<span>No diabetes type set</span><span class="ins-dxchip-a">Choose</span></button>';
+    if (!d || st.dxType === "unsure") return '<button class="ins-dxchip ins-dxchip-empty ins-bf" data-ins="dx-open">' +
+      '<span>' + (d ? "Type unsure - general scale, no type warnings" : "No diabetes type set") + '</span>' +
+      '<span class="ins-dxchip-a">Set type</span></button>';
     return '<button class="ins-dxchip ins-bf" data-ins="dx-open">' +
       '<span class="ins-dxchip-t">' + esc(d.short) + '</span>' +
       '<span class="ins-dxchip-s">' + esc(d.label) + '</span>' +
@@ -438,11 +460,12 @@
     if (r.mode === "correction") return ASK_REQ_CORR[st.corrSource] || ASK_REQ_CORR.isf;
     if (r.mode === "meal") return ["carbs", "icr"];
     if (r.mode === "combined") return ["carbs", "icr", "glucose", "isf"];
+    if (r.mode === "weekly" && r.slots && r.slots.wkPath === "switch") return ["wkDaily"];
     return [];
   }
   function askStGet(k) { return k.indexOf(".") > -1 ? st[k.split(".")[0]][k.split(".")[1]] : st[k]; }
   function askStSet(k, v) { if (k.indexOf(".") > -1) st[k.split(".")[0]][k.split(".")[1]] = v; else st[k] = v; }
-  function askSlotOf(k) { return k.replace("ctx.", "").replace("fdTdd", "tdd"); }
+  function askSlotOf(k) { return k.replace("ctx.", "").replace("fdTdd", "tdd").replace("wkDaily", "curBasal"); }
   function askArmHold(r) {
     if (!r || !r.mode) { st.askPending = false; return; }
     var slots = r.slots || {};
@@ -460,7 +483,8 @@
     });
   }
   var ASK_LBL = { isf: "ISF", glucose: "Current glucose", carbs: "Carbohydrates", icr: "Carb ratio (ICR)",
-    fdTdd: "Usual total daily dose", "ctx.weightKg": "Weight" };
+    fdTdd: "Usual total insulin per day (TDD)", "ctx.weightKg": "Weight",
+    wkDaily: "Current daily background insulin dose (basal)" };
   function askHoldHTML() {
     var un = askUnfilled();
     var need = un.map(function (k) {
@@ -522,6 +546,10 @@
     if (s.pmMorning != null) st.pmMorning = s.pmMorning;
     if (s.pmEvening != null) st.pmEvening = s.pmEvening;
     if (s.nutCarbs != null) st.nutCarbs = s.nutCarbs;
+    if (s.wkProduct) st.wkProduct = s.wkProduct;
+    if (s.wkPath) st.wkPath = s.wkPath;
+    if (s.curBasal != null) st.wkDaily = s.curBasal;
+    if (s.fasting != null) st.wkFasting = s.fasting;
     ["pregnancy", "renal", "hepatic", "exercise", "steroids", "pediatric", "dialysis"].forEach(function (k) {
       if (c[k]) st.ctx[k] = true;
     });
@@ -535,6 +563,7 @@
       var g = window.INSULIN_ENGINE.dxGuidance(r.dxType);
       st.scaleResist = g.resistance || "usual";
       if (r.dxType === "t1" || r.dxType === "secondary") st.npoType1 = true;
+      if (r.dxType === "gdm") st.ctx.pregnancy = true;
     }
     if (r.mode) { st.mode = r.mode; st.group = groupOf(r.mode); st.advAck = false; }
   }
@@ -571,7 +600,7 @@
     var log = loadLog(), recent = "";
     if (log.length) {
       recent = log.slice(0, 4).map(function (e) {
-        var u = e.unit && e.unit.indexOf("hour") > -1 ? "u/h" : "u";
+        var u = logUnit(e);
         var shown = e.givenDose != null ? e.givenDose : e.confirmedDose;
         var who = e.patientName ? ' &middot; ' + esc(e.patientName) : '';
         return '<div class="ins-rec-row"><div class="ins-rec-dose">' + shown + '<span>' + u + '</span></div>' +
@@ -584,14 +613,43 @@
 
     // Real profile parameters only when a patient is loaded (glucose/IOB are live inputs, not dashboard data).
     var summary = st.patientId ? '<div class="ins-stats ins-bf">' +
-        statTile("Target", fmt(st.target), gUnit()) + statTile("Carb ratio", fmt(st.icr), "g/u") + statTile("Sensitivity", fmt(st.isf), isfUnit()) +
+        statTile("Target", fmt(st.target), gUnit()) + statTile("Carbs per unit (ICR)", fmt(st.icr), "g/u") + statTile("1 unit drops sugar by (ISF)", fmt(st.isf), isfUnit()) +
       '</div>' : "";
 
-    return patientBarHTML() + dxChipHTML() + askBarHTML() + summary +
+    return patientBarHTML() + dxChipHTML() + fastLaneHTML() +
       askCardHTML() +
-      libEntryHTML() + convEntryHTML() +
+      '<details class="ins-more ins-bf"><summary>More tools: Ask MaiK, library, conversion, recent doses</summary>' +
+      askBarHTML() + summary + libEntryHTML() + convEntryHTML() +
       '<div class="ins-card ins-bf"><div class="ins-card-t ins-card-t-row">Recent doses' +
-        (log.length ? '<button class="ins-linkbtn" data-ins="go-history">View all and export</button>' : '') + '</div>' + recent + '</div>';
+        (log.length ? '<button class="ins-linkbtn" data-ins="go-history">View all and export</button>' : '') + '</div>' + recent + '</div></details>';
+  }
+  /* Fast lane: the three commonest ward jobs, one tap from the dashboard top.
+   * Start routes by type: basal-only (basalT2) is a type 2 regimen, so type 1,
+   * secondary and pregnancy go to basal-bolus (inpatient) instead. Last used comes
+   * from the dose log, only when it is not already one of the three. */
+  function fastLaneHTML() {
+    var startMode = (st.dxType === "t1" || st.dxType === "secondary" || st.dxType === "gdm") ? "inpatient"
+      : st.dxType === "steroid" ? "steroid" : st.dxType === "stress" ? "scale" : "basalT2";
+    var startLabel = startMode === "inpatient" ? "Start basal + meal"
+      : startMode === "steroid" ? "Steroid cover" : startMode === "scale" ? "Correction scale" : "Start basal";
+    var startSub = startMode === "inpatient" ? "Basal-bolus, weight based"
+      : startMode === "steroid" ? "NPH matched to steroid dose"
+      : startMode === "scale" ? "q6h supplemental scale" : "10 units or 0.1-0.2 u/kg/day";
+    function fb(mode, label, sub) {
+      return '<button class="ins-fastbtn" data-ins="qa" data-mode="' + mode + '">' +
+        '<span class="ins-fast-t">' + label + '</span><span class="ins-fast-s">' + sub + '</span></button>';
+    }
+    var btns = fb("correction", "Correction now", "One high reading") +
+      fb(startMode, startLabel, startSub) +
+      fb("titrate", "Titrate basal", "Against fasting readings");
+    var log = loadLog(), last = log.length ? log[0].mode : "";
+    if (last && QUESTIONS[last] && ["correction", "titrate", startMode].indexOf(last) < 0)
+      btns += fb(last, "Last used", modeLabel(last));
+    var note = "In hospital, confirm a CGM reading with point-of-care glucose before dosing (ADA 2027 section 16, rec. 16.6).";
+    if (st.dxType === "t2" || st.dxType === "unsure" || !st.dxType)
+      note += " Type 2: consider GLP-1 based therapy before insulin if no crisis or catabolism (ADA 2027 section 9). Weekly basal insulin is dosed per week, never daily.";
+    return '<div class="ins-fast ins-bf" aria-label="Common tasks">' + btns + '</div>' +
+      '<div class="ins-fast-note ins-bf">' + note + '</div>';
   }
   function convEntryHTML() {
     if (!window.INSULIN_DB) return "";
@@ -655,10 +713,11 @@
     sick:       ["Patient is unwell at home", "Sick-day rules and extra insulin", "sick day illness fever vomiting ketones"],
     dka:        ["Diabetic ketoacidosis", "Fixed-rate insulin infusion", "dka hhs ketoacidosis infusion"],
     pediatric:  ["A child needs insulin started", "Weight-based paediatric initiation", "child paediatric pediatric kid"],
-    isf:        ["Work out the correction factor", "ISF from the total daily dose", "isf sensitivity 1800 rule"],
-    icr:        ["Work out the carbohydrate ratio", "ICR from the total daily dose", "icr carb ratio 500 rule"],
-    iob:        ["How much insulin is still acting", "Insulin on board from recorded doses", "iob active insulin stacking"],
-    basal:      ["Basal-bolus with my own factor", "Weight-based, you choose the u/kg/day", "custom factor basal bolus"]
+    isf:        ["Work out the correction factor", "1 unit drops sugar by how much (ISF), from total insulin per day", "isf sensitivity 1800 rule"],
+    icr:        ["Work out the carbohydrate ratio", "Carbs covered by 1 unit (ICR), from total insulin per day", "icr carb ratio 500 rule"],
+    iob:        ["How much insulin is still working", "Insulin still working (IOB) from recorded doses", "iob active insulin stacking"],
+    weekly:     ["Weekly background insulin, type 2 only", "Once-weekly basal (icodec / efsitora), never daily", "weekly icodec efsitora once weekly basal"],
+    basal:      ["Background + meal insulin with my own factor (basal-bolus)", "Weight-based, you choose the u/kg/day", "custom factor basal bolus"]
   };
   function askOf(id) { var q = QUESTIONS[id]; return q ? ask(id, q[0], q[1]) : ""; }
 
@@ -672,7 +731,7 @@
     var DEFAULT_ORDER = ["titrate", "scale", "basalT2", "inpatient", "correction", "npo", "steroid", "ivsc"];
     var primary = suggested || DEFAULT_ORDER;
     var seen = {}, primaryHTML = "";
-    primary.forEach(function (id) { if (QUESTIONS[id] && !seen[id]) { seen[id] = 1; primaryHTML += askOf(id); } });
+    primary.slice(0, 4).forEach(function (id) { if (QUESTIONS[id] && !seen[id]) { seen[id] = 1; primaryHTML += askOf(id); } });
     var restHTML = Object.keys(QUESTIONS).filter(function (id) { return !seen[id]; }).map(askOf).join("");
     var title = dx ? "For " + esc(dx.label.toLowerCase()) : "What do you need to do?";
     return '<div class="ins-card ins-bf"><div class="ins-card-t">' + title + '</div>' +
@@ -720,7 +779,7 @@
     if (!rows.length) { list.innerHTML = '<div class="ins-empty">No records' + (st.histFilter === "all" ? " yet." : " for this filter.") + '</div>'; return; }
     list.innerHTML = rows.map(function (e) {
       var w = (e.warnings && e.warnings.length) ? e.warnings.length + " flag" + (e.warnings.length > 1 ? "s" : "") : "no flags";
-      var u = e.unit && e.unit.indexOf("hour") > -1 ? "u/h" : "u";
+      var u = logUnit(e);
       var shown = e.givenDose != null ? e.givenDose : e.confirmedDose;
       // An audit trail has to name the patient and show where the given dose differed
       // from the suggestion, or it is an audit of the calculator rather than of care.
@@ -984,22 +1043,23 @@
     { id: "adjust", label: "Adjusting",         hint: "Already on insulin, the numbers are wrong." },
     { id: "now",    label: "High sugar now",    hint: "A single reading to bring down." },
     { id: "special", label: "Special situations", hint: "Fasting, steroids, drips, DKA, children." },
-    { id: "derive", label: "Work out a ratio",  hint: "Derive ISF, carb ratio or insulin on board." }
+    { id: "derive", label: "Work out a ratio",  hint: "Work out ISF, ICR or insulin still working (IOB)." }
   ];
   var MODES = [
     // Starting insulin
-    { id: "basalT2",   label: "Start basal (T2DM)", group: "start" },
-    { id: "inpatient", label: "Start basal-bolus",  group: "start" },
+    { id: "basalT2",   label: "Start background insulin (basal, type 2)", group: "start" },
+    { id: "inpatient", label: "Start background + meal (basal-bolus)",  group: "start" },
     { id: "premix",    label: "Start premix",       group: "start" },
-    { id: "basal",     label: "Basal-bolus (custom factor)", group: "start" },
+    { id: "weekly",    label: "Weekly background insulin (type 2 only)", group: "start" },
+    { id: "basal",     label: "Background + meal, own factor (basal-bolus)", group: "start" },
     // Adjusting
-    { id: "titrate",     label: "Titrate basal",  group: "adjust" },
+    { id: "titrate",     label: "Adjust background insulin (basal)",  group: "adjust" },
     { id: "premixTitr",  label: "Titrate premix", group: "adjust" },
     // High sugar now
     { id: "correction", label: "Correction",    group: "now" },
     { id: "scale",      label: "Correction scale", group: "now" },
     { id: "combined",   label: "Meal + correction", group: "now" },
-    { id: "meal",       label: "Meal bolus",    group: "now" },
+    { id: "meal",       label: "Meal insulin (bolus)",    group: "now" },
     // Special situations
     { id: "npo",       label: "Nil by mouth",  group: "special" },
     { id: "steroid",   label: "Steroid cover", group: "special" },
@@ -1011,9 +1071,9 @@
     { id: "pediatric", label: "Pediatric",     group: "special", clin: true },
     { id: "dka",       label: "DKA infusion",  group: "special", clin: true },
     // Derivations
-    { id: "isf", label: "ISF",           group: "derive" },
-    { id: "icr", label: "Carb ratio",    group: "derive" },
-    { id: "iob", label: "Active insulin", group: "derive" }
+    { id: "isf", label: "1 unit drops sugar by (ISF)",           group: "derive" },
+    { id: "icr", label: "Carbs per unit (ICR)",    group: "derive" },
+    { id: "iob", label: "Insulin still working (IOB)", group: "derive" }
   ];
   function groupOf(id) { var m = MODES.filter(function (x) { return x.id === id; })[0]; return m ? m.group : "now"; }
   function activeGroup() { return st.group || groupOf(st.mode); }
@@ -1024,28 +1084,38 @@
   function clinMode(m) { return m === "pediatric" || m === "dka"; }
   function doseUnitMode(m) { return ["combined", "meal", "correction", "basal", "pediatric", "inpatient", "premix", "npo", "steroid", "ivsc", "basalT2"].indexOf(m) > -1; }
 
+  function changeSheetHTML() {
+    if (!st.changeOpen) return "";
+    var q = (st.changeQ || "").trim().toLowerCase();
+    var body = GROUPS.map(function (g) {
+      var rows = MODES.filter(function (m) {
+        if (m.group !== g.id) return false;
+        if (!q) return true;
+        var qu = QUESTIONS[m.id] || [];
+        return (m.label + " " + qu.join(" ") + " " + modeLabel(m.id)).toLowerCase().indexOf(q) > -1;
+      }).map(function (m) {
+        return '<button class="ins-askbtn' + (st.mode === m.id ? " ins-askbtn-on" : "") + '" data-ins="mode" data-mode="' + m.id + '" aria-pressed="' + (st.mode === m.id) + '">' +
+          '<span class="ins-ask-q">' + m.label + '</span><span class="ins-ask-d">' + ((QUESTIONS[m.id] || [])[1] || "") + '</span>' + ICON_CHEVR + '</button>';
+      }).join("");
+      return rows ? '<div class="ins-change-g">' + g.label + '</div><div class="ins-ask">' + rows + '</div>' : "";
+    }).join("");
+    return '<div class="ins-card ins-bf ins-change" role="dialog" aria-label="Change calculator">' +
+      '<div class="ins-card-t">Change calculator</div>' +
+      '<div class="ins-search"><span class="ins-search-ic">' + ICON_SEARCH + '</span>' +
+      '<input class="ins-search-in" data-ins="change-q" type="search" placeholder="Search all calculators" aria-label="Search all calculators" value="' + esc(st.changeQ || "") + '"></div>' +
+      '<div id="insChangeList">' + (body || '<div class="ins-empty">Nothing matches. Try "steroid", "premix" or "weekly".</div>') + '</div></div>';
+  }
   function calcHTML() {
     return (st.patientId ? '<div class="ins-patchip ins-bf">' + ICON_USER + '<span>' + esc(st.patientName) + '</span>' +
         '<button data-ins="p-clear" aria-label="Clear patient">&times;</button></div>' : '') +
-      '<div class="ins-ai ins-bf">' + ICON_AI +
-        '<div><b>AI-assisted recommendation.</b> The treating physician makes the final decision. ' +
-        'Every value below is shown with its formula and assumptions - nothing is hidden.</div></div>' +
-      '<div class="ins-groups ins-bf" role="tablist" aria-label="Clinical task">' + GROUPS.map(function (g) {
-        var sel = activeGroup() === g.id;
-        return '<button class="ins-groupbtn" role="tab" data-ins="group" data-g="' + g.id + '"' +
-          ' aria-selected="' + (sel ? "true" : "false") + '" tabindex="' + (sel ? "0" : "-1") + '">' + g.label + '</button>';
-      }).join("") + '</div>' +
-      '<div class="ins-level-h ins-bf">' + (GROUPS.filter(function (g) { return g.id === activeGroup(); })[0] || GROUPS[0]).hint + '</div>' +
-      // role="tab" needs aria-selected and roving tabindex, and must point at the panel it
-      // controls - otherwise a screen-reader user hears 18 unlabelled buttons.
-      '<div class="ins-modes ins-bf" role="tablist" aria-label="Calculation">' + visibleModes().map(function (m) {
-        var sel = st.mode === m.id;
-        return '<button class="ins-modebtn' + (m.clin ? " clin" : "") + '" role="tab" id="insTab-' + m.id + '"' +
-          ' aria-controls="insInputs" aria-selected="' + (sel ? "true" : "false") + '" tabindex="' + (sel ? "0" : "-1") + '"' +
-          ' data-ins="mode" data-mode="' + m.id + '">' + m.label + '</button>';
-      }).join("") + '</div>' +
+      '<div class="ins-ai ins-ai-one ins-bf">' + ICON_AI +
+        '<div><b>AI-assisted.</b> Physician decides. Formula and assumptions shown.</div></div>' +
+      '<div class="ins-calchead ins-bf"><div><div class="ins-calchead-t">' + modeLabel(st.mode) + '</div>' +
+      '<div class="ins-calchead-s">Background insulin = basal. Meal insulin = bolus (prandial).</div></div>' +
+      '<button class="ins-changebtn" data-ins="change-open" aria-expanded="' + !!st.changeOpen + '">' + (st.changeOpen ? "Close" : "Change calculator") + '</button></div>' +
+      changeSheetHTML() +
       askReadoutHTML() +
-      '<div class="ins-card ins-bf" id="insInputs" role="tabpanel" aria-labelledby="insTab-' + st.mode + '"></div>' +
+      '<div class="ins-card ins-bf" id="insInputs"></div>' +
       '<div id="insOut"></div>';
   }
   function clinBanner(m) {
@@ -1082,7 +1152,7 @@
       }).join("");
       return '<optgroup label="' + cls + '">' + g + '</optgroup>';
     }
-    return '<select class="ins-select" data-ins="bolus" aria-label="Bolus insulin">' + opts("Rapid-acting") + opts("Short-acting") + '</select>';
+    return '<select class="ins-select" data-ins="bolus" aria-label="Meal insulin (bolus)">' + opts("Rapid-acting") + opts("Short-acting") + '</select>';
   }
   function bolusGuideHTML() {
     var d = bolusInsulin(); if (!d) return "";
@@ -1116,26 +1186,26 @@
     // IOB is now scoped to the selected patient, so with no patient there is nothing
     // legitimate to estimate from. Say that, rather than showing a dead "no doses" button.
     if (!st.patientId) {
-      return '<div class="ins-field"><button class="ins-iob-est" data-ins="go-patients">Select a patient to estimate insulin on board</button>' +
-        '<div class="ins-tgt-note">Active insulin is counted from that patient\'s own recorded doses only. Without a patient selected it cannot be estimated, and is left for you to enter.</div></div>';
+      return '<div class="ins-field"><button class="ins-iob-est" data-ins="go-patients">Select a patient to estimate insulin still working (IOB)</button>' +
+        '<div class="ins-tgt-note">Insulin still working (IOB) is counted from that patient\'s own recorded doses only. Without a patient selected it cannot be estimated, and is left for you to enter.</div></div>';
     }
     var nd = recentBolusDoses().length;
     return '<div class="ins-field"><button class="ins-iob-est" data-ins="iob-est"' + (nd ? "" : " disabled") + '>' +
-      (nd ? 'Estimate IOB from ' + nd + ' recorded dose' + (nd > 1 ? 's' : '') + ' for ' + esc(st.patientName) : 'No recorded doses for ' + esc(st.patientName) + ' in the last ' + bolusDia() + ' h') + '</button>' +
+      (nd ? 'Estimate insulin still working (IOB) from ' + nd + ' recorded dose' + (nd > 1 ? 's' : '') + ' for ' + esc(st.patientName) : 'No recorded doses for ' + esc(st.patientName) + ' in the last ' + bolusDia() + ' h') + '</button>' +
       (st.iobNote ? '<div class="ins-iob-note">' + st.iobNote + '</div>' : '') + '</div>';
   }
   function fdSrcBtn(v, label) { return '<button class="ins-chip" data-ins="corr-source" data-v="' + v + '" aria-pressed="' + (st.corrSource === v ? "true" : "false") + '">' + label + '</button>'; }
   function firstDoseInputs() {
     var h = '<div class="ins-field"><div class="ins-lab">No previous insulin data?</div><div class="ins-chips">' +
-      fdSrcBtn("isf", "Known ISF") + fdSrcBtn("tdd", "Known TDD") + fdSrcBtn("estimate", "First dose / Estimate") + '</div></div>';
+      fdSrcBtn("isf", "Known ISF") + fdSrcBtn("tdd", "Known total per day (TDD)") + fdSrcBtn("estimate", "First dose / Estimate") + '</div></div>';
     if (st.corrSource === "isf") {
-      h += '<div class="ins-field"><div class="ins-grid2">' + mini("isf", "ISF " + isfUnit(), st.isf) + mini("iob", "Active insulin (IOB) u", st.iob) + '</div></div>' + iobEstBtn();
+      h += '<div class="ins-field"><div class="ins-grid2">' + mini("isf", "1 unit drops sugar by (ISF) " + isfUnit(), st.isf) + mini("iob", "Insulin still working (IOB) u", st.iob) + '</div></div>' + iobEstBtn();
       return h;
     }
     if (st.corrSource === "tdd") {
-      h += '<div class="ins-field"><div class="ins-lab">Known usual total daily dose <span class="u">u/day</span></div>' + stepper("fdTdd", st.fdTdd, 1) +
-        '<div class="ins-tgt-note">Estimated ISF = 1800 / TDD (shown in the result). Enter a known ISF below to override.</div></div>' +
-        '<div class="ins-field"><div class="ins-grid2">' + mini("isfOverride", "Override ISF " + isfUnit() + " (optional)", st.isfOverride) + mini("iob", "Active insulin (IOB) u", st.iob) + '</div></div>' + iobEstBtn();
+      h += '<div class="ins-field"><div class="ins-lab">Known total insulin per day (TDD) <span class="u">u/day</span></div>' + stepper("fdTdd", st.fdTdd, 1) +
+        '<div class="ins-tgt-note">Estimated ISF = 1800 / total per day (TDD) (shown in the result). Enter a known ISF below to override.</div></div>' +
+        '<div class="ins-field"><div class="ins-grid2">' + mini("isfOverride", "Override ISF (1 unit drops sugar by) " + isfUnit() + " (optional)", st.isfOverride) + mini("iob", "Insulin still working (IOB) u", st.iob) + '</div></div>' + iobEstBtn();
       return h;
     }
     // estimate
@@ -1144,14 +1214,14 @@
         '<button class="ins-chip" data-ins="fd-naive" data-v="1" aria-pressed="' + (st.fdNaive ? "true" : "false") + '">Insulin-naive</button>' +
         '<button class="ins-chip" data-ins="fd-naive" data-v="0" aria-pressed="' + (!st.fdNaive ? "true" : "false") + '">Already using insulin</button></div></div>';
     if (st.fdNaive) {
-      h += '<div class="ins-field"><div class="ins-lab">Initial TDD assumption <span class="u">u/kg/day</span></div>' + mini("fdFactor", "u/kg/day", st.fdFactor) +
-        '<div class="ins-tgt-note">An ASSUMPTION, not a known value. Estimated TDD + ISF and IOB 0 u are shown with their sources in the result.</div></div>' +
-        '<div class="ins-field"><div class="ins-grid2">' + mini("isfOverride", "Override ISF " + isfUnit() + " (optional)", st.isfOverride) + '</div></div>';
+      h += '<div class="ins-field"><div class="ins-lab">Initial total-per-day (TDD) assumption <span class="u">u/kg/day</span></div>' + mini("fdFactor", "u/kg/day", st.fdFactor) +
+        '<div class="ins-tgt-note">An ASSUMPTION, not a known value. Estimated total per day (TDD), ISF and insulin still working (IOB) 0 u are shown with their sources in the result.</div></div>' +
+        '<div class="ins-field"><div class="ins-grid2">' + mini("isfOverride", "Override ISF (1 unit drops sugar by) " + isfUnit() + " (optional)", st.isfOverride) + '</div></div>';
     } else {
-      h += '<div class="ins-field"><div class="ins-grid2">' + mini("fdTdd", "Known usual TDD u/day (optional)", st.fdTdd) + mini("isfOverride", "Override ISF " + isfUnit() + " (optional)", st.isfOverride) + '</div>' +
-        '<div class="ins-tgt-note">A known TDD (or ISF) overrides the weight estimate.</div></div>' +
-        '<div class="ins-field"><div class="ins-lab">Recent rapid-acting dose (for IOB)</div><div class="ins-grid2">' + mini("fdPriorUnits", "Units", st.fdPriorUnits) + mini("fdPriorMins", "Minutes ago", st.fdPriorMins) + '</div>' +
-        '<div class="ins-tgt-note">Leave units at 0 if none or unknown - IOB is never fabricated.</div></div>';
+      h += '<div class="ins-field"><div class="ins-grid2">' + mini("fdTdd", "Known total per day (TDD) u/day (optional)", st.fdTdd) + mini("isfOverride", "Override ISF (1 unit drops sugar by) " + isfUnit() + " (optional)", st.isfOverride) + '</div>' +
+        '<div class="ins-tgt-note">A known total per day (TDD) or ISF overrides the weight estimate.</div></div>' +
+        '<div class="ins-field"><div class="ins-lab">Recent rapid-acting dose (insulin still working, IOB)</div><div class="ins-grid2">' + mini("fdPriorUnits", "Units", st.fdPriorUnits) + mini("fdPriorMins", "Minutes ago", st.fdPriorMins) + '</div>' +
+        '<div class="ins-tgt-note">Leave units at 0 if none or unknown. Insulin still working (IOB) is never fabricated.</div></div>';
     }
     h += '<div class="ins-field"><div class="ins-lab">Clinical context</div><div class="ins-chips">' +
       '<button class="ins-chip" data-ins="fd-route" data-v="" aria-pressed="' + (!st.fdRoute ? "true" : "false") + '">Stable / ward</button>' +
@@ -1163,10 +1233,10 @@
   function renderInputs() {
     var m = st.mode, h = "", presets = targetPresets(), i;
     if (clinMode(m)) h += clinBanner(m);
-    if (bolusMode(m)) h += '<div class="ins-field"><div class="ins-lab">Bolus insulin</div>' + bolusSelectHTML() + bolusGuideHTML() + '</div>';
+    if (bolusMode(m)) h += '<div class="ins-field"><div class="ins-lab">Meal insulin (bolus)</div>' + bolusSelectHTML() + bolusGuideHTML() + '</div>';
 
     if (glucoseMode(m)) {
-      h += '<div class="ins-field"><div class="ins-lab">Current glucose <span class="u">' + gUnit() + '</span></div>' + stepper("glucose", st.glucose, gStep()) + '</div>';
+      h += '<div class="ins-field"><div class="ins-lab">Current glucose <span class="u">' + gUnit() + '</span></div>' + stepper("glucose", st.glucose, gStep()).replace('inputmode="decimal"', 'inputmode="numeric" autocomplete="off"') + '</div>';
       var chips = ""; for (i = 0; i < presets.length; i++) chips += tgtChip(presets[i]);
       h += '<div class="ins-field"><div class="ins-lab">Target glucose <span class="u">' + gUnit() + '</span></div>' +
         '<div class="ins-tgt"><input class="ins-tgt-in" data-ins="num" data-f="target" type="number" inputmode="decimal" min="1" value="' + st.target + '" aria-label="Target glucose">' +
@@ -1181,11 +1251,11 @@
       h += firstDoseInputs();
     } else if (glucoseMode(m) || m === "meal") {   // combined + meal keep the plain ISF/ICR/IOB inputs
       h += '<div class="ins-field"><div class="ins-grid2">';
-      if (glucoseMode(m)) h += mini("isf", "ISF " + isfUnit(), st.isf);
-      if (m === "combined" || m === "meal") h += mini("icr", "ICR g/u", st.icr);
+      if (glucoseMode(m)) h += mini("isf", "1 unit drops sugar by (ISF) " + isfUnit(), st.isf);
+      if (m === "combined" || m === "meal") h += mini("icr", "Carbs covered by 1 unit (ICR) g/u", st.icr);
       // IOB matters just as much for a PURE correction (the classic stacking scenario) as
       // for a combined bolus, so it is collected in both.
-      if (glucoseMode(m)) h += mini("iob", "Active insulin (IOB) u", st.iob);
+      if (glucoseMode(m)) h += mini("iob", "Insulin still working (IOB) u", st.iob);
       h += '</div></div>';
       if (glucoseMode(m)) h += iobEstBtn();
     }
@@ -1220,9 +1290,9 @@
           '<button class="ins-round-b" data-ins="titrmethod" data-v="percent" aria-pressed="' + (st.titrMethod === "percent" ? "true" : "false") + '">10% steps</button></div></div>';
     }
     if (m === "scale") {
-      h += '<div class="ins-field"><div class="ins-lab">Total daily insulin dose <span class="u">units/day</span></div>' + stepper("tdd", st.tdd, 2) +
+      h += '<div class="ins-field"><div class="ins-lab">Total insulin per day (TDD) <span class="u">units/day</span></div>' + stepper("tdd", st.tdd, 2) +
         '<div class="ins-tgt-note">Leave blank to estimate from weight and the sensitivity band below.</div></div>' +
-        '<div class="ins-field"><div class="ins-lab">Weight <span class="u">kg</span> (used only if no TDD)</div>' + stepper("ctx.weightKg", st.ctx.weightKg, 1) + '</div>' +
+        '<div class="ins-field"><div class="ins-lab">Weight <span class="u">kg</span> (used only if no total per day (TDD))</div>' + stepper("ctx.weightKg", st.ctx.weightKg, 1) + '</div>' +
         '<div class="ins-field"><div class="ins-lab">Insulin sensitivity</div><div class="ins-chips">' +
           ["sensitive", "usual", "resistant"].map(function (v) {
             return '<button class="ins-chip" data-ins="resist" data-v="' + v + '" aria-pressed="' + (st.scaleResist === v ? "true" : "false") + '">' + v.charAt(0).toUpperCase() + v.slice(1) + '</button>';
@@ -1247,7 +1317,7 @@
           '<div class="ins-tgt-note">The morning dose is judged on the pre-dinner reading and the evening dose on the fasting reading. Each injection is judged by the value before the next one.</div></div>';
     if (m === "npo")
       h += '<div class="ins-field"><div class="ins-lab">Current basal dose <span class="u">units/day</span></div>' + stepper("curBasal", st.curBasal, 2) + '</div>' +
-        '<div class="ins-field"><div class="ins-lab">Or a total daily dose <span class="u">units/day</span></div>' + stepper("tdd", st.tdd, 2) + '</div>' +
+        '<div class="ins-field"><div class="ins-lab">Or total insulin per day (TDD) <span class="u">units/day</span></div>' + stepper("tdd", st.tdd, 2) + '</div>' +
         '<div class="ins-field"><div class="ins-lab">Patient</div><div class="ins-chips">' +
           '<button class="ins-chip" data-ins="npoflag" data-k="npoType1" aria-pressed="' + (st.npoType1 ? "true" : "false") + '">Type 1 diabetes</button>' +
           '<button class="ins-chip" data-ins="npoflag" data-k="npoHypoRisk" aria-pressed="' + (st.npoHypoRisk ? "true" : "false") + '">Hypoglycaemia risk</button></div>' +
@@ -1277,15 +1347,38 @@
         '<div class="ins-field"><div class="ins-lab">Weight <span class="u">kg</span></div>' + stepper("ctx.weightKg", st.ctx.weightKg, 1) + '</div>';
     if (m === "periop")
       h += '<div class="ins-field"><div class="ins-lab">Usual basal dose <span class="u">units/day</span></div>' + stepper("curBasal", st.curBasal, 2) + '</div>' +
-        '<div class="ins-field"><div class="ins-lab">Or a total daily dose <span class="u">units/day</span></div>' + stepper("tdd", st.tdd, 2) + '</div>';
+        '<div class="ins-field"><div class="ins-lab">Or total insulin per day (TDD) <span class="u">units/day</span></div>' + stepper("tdd", st.tdd, 2) + '</div>';
     if (m === "discharge")
       h += '<div class="ins-field"><div class="ins-lab">Inpatient basal dose <span class="u">units/day</span></div>' + stepper("inpBasal", st.inpBasal, 2) + '</div>' +
-        '<div class="ins-field"><div class="ins-grid2">' + mini("hba1c", "HbA1c %", st.hba1c) + mini("tdd", "Inpatient TDD (optional)", st.tdd) + '</div>' +
+        '<div class="ins-field"><div class="ins-grid2">' + mini("hba1c", "HbA1c %", st.hba1c) + mini("tdd", "Inpatient total per day (TDD, optional)", st.tdd) + '</div>' +
           '<div class="ins-tgt-note">The HbA1c decides the regimen that goes home: it reflects control BEFORE this admission, which the inpatient doses do not.</div></div>';
     if (m === "sick")
-      h += '<div class="ins-field"><div class="ins-lab">Usual total daily dose <span class="u">units/day</span></div>' + stepper("tdd", st.tdd, 2) + '</div>' +
+      h += '<div class="ins-field"><div class="ins-lab">Usual total insulin per day (TDD) <span class="u">units/day</span></div>' + stepper("tdd", st.tdd, 2) + '</div>' +
         '<div class="ins-field"><div class="ins-lab">Or weight <span class="u">kg</span></div>' + stepper("ctx.weightKg", st.ctx.weightKg, 1) + '</div>';
 
+    if (m === "weekly") {
+      if (st.dxType !== "t2") h += '<div class="ins-clin ins-bf"><span class="ins-warn-band">' + SVG_TRI + '</span><div class="ins-warn-body"><span class="ins-warn-sig">Type 2 only</span><span class="bd">Weekly background insulin is blocked unless type 2 diabetes is set at the gate. Not for type 1, pregnancy/GDM, children, DKA, steroid or stress hyperglycaemia.</span></div></div>';
+      h += '<div class="ins-field"><div class="ins-lab">Weekly insulin</div><div class="ins-chips">' +
+        '<button class="ins-chip" data-ins="wk-product" data-v="icodec" aria-pressed="' + (st.wkProduct === "icodec") + '">Icodec (Awiqli)</button>' +
+        '<button class="ins-chip" data-ins="wk-product" data-v="efsitora" aria-pressed="' + (st.wkProduct === "efsitora") + '">Efsitora (Onswik)</button></div>' +
+        '<div class="ins-tgt-note">Once weekly only, never daily. India: icodec approved for adults with prescriber restriction; efsitora India approval not verified.</div></div>' +
+        '<div class="ins-field"><div class="ins-lab">Starting or switching?</div><div class="ins-chips">' +
+        '<button class="ins-chip" data-ins="wk-path" data-v="naive" aria-pressed="' + (st.wkPath === "naive") + '">No insulin before</button>' +
+        '<button class="ins-chip" data-ins="wk-path" data-v="switch" aria-pressed="' + (st.wkPath === "switch") + '">Switching from daily basal</button></div></div>';
+      if (st.wkProduct === "efsitora" && st.wkPath === "naive")
+        h += '<div class="ins-field"><div class="ins-lab">Efsitora plan</div><div class="ins-chips">' +
+          '<button class="ins-chip" data-ins="wk-plan" data-v="fixed" aria-pressed="' + (st.wkPlan === "fixed") + '">Fixed: 100, then steps</button>' +
+          '<button class="ins-chip" data-ins="wk-plan" data-v="flexible" aria-pressed="' + (st.wkPlan === "flexible") + '">Flexible: 300 once, then 100</button></div></div>';
+      if (st.wkPath === "switch") {
+        h += '<div class="ins-field"><div class="ins-lab">Current daily background insulin (basal) <span class="u">units/day</span></div>' + stepper("wkDaily", st.wkDaily, 1) + '</div>';
+        if (st.wkProduct === "efsitora")
+          h += '<div class="ins-field"><div class="ins-grid2">' + mini("wkFasting", "Fasting glucose mg/dL", st.wkFasting) + '</div>' +
+            '<div class="ins-chips" style="margin-top:10px"><button class="ins-chip" data-ins="wk-from80" aria-pressed="' + !!st.wkFrom80 + '">From glargine U-300 daily or NPH twice daily (80% rule)</button></div>' +
+            '<div class="ins-chips" style="margin-top:10px">' +
+            '<button class="ins-chip" data-ins="wk-pen" data-v="u500" aria-pressed="' + (st.wkPen === "u500") + '">U-500 pen (5-unit steps)</button>' +
+            '<button class="ins-chip" data-ins="wk-pen" data-v="u1000" aria-pressed="' + (st.wkPen === "u1000") + '">U-1000 pen (10-unit steps)</button></div></div>';
+      }
+    }
     if (m === "iob") {
       var doses = recentBolusDoses();
       h += '<div class="ins-field"><div class="ins-lab">Active insulin from recent doses</div>' +
@@ -1301,7 +1394,7 @@
     // Context chips only where the engine actually consumes them. Showing five chips that
     // change nothing on a titration or a correction table is noise that reads as a bug.
     if (["isf", "icr", "iob", "scale", "titrate", "premixTitr", "npo", "steroid", "ivsc", "premix",
-         "nutrition", "periop", "discharge", "sick"].indexOf(m) < 0) {
+         "nutrition", "periop", "discharge", "sick", "weekly"].indexOf(m) < 0) {
       h += '<div class="ins-field"><div class="ins-lab">Patient context</div><div class="ins-chips">' +
       ctxChip("pregnancy", "Pregnancy") + ctxChip("renal", "Renal") + ctxChip("hepatic", "Hepatic") + ctxChip("exercise", "Exercise") + ctxChip("steroids", "Steroids") +
       (m !== "pediatric" ? '<button class="ins-chip" data-ins="peds" aria-pressed="' + (st.ctx.pediatric ? "true" : "false") + '">Pediatric</button>' : '') + '</div></div>';
@@ -1320,9 +1413,9 @@
    * "Still needed: current basal dose, fasting glucose" instead of making the user hunt for
    * the blank box. `any` groups alternatives - only one of them has to be filled. */
   var NEEDS = {
-    correction: [["glucose", "current glucose"], ["isf", "ISF"]],
-    combined:   [["glucose", "current glucose"], ["target", "target glucose"], ["isf", "ISF"], ["carbs", "carbohydrates"], ["icr", "carb ratio"]],
-    meal:       [["carbs", "carbohydrates"], ["icr", "carb ratio"]],
+    correction: [["glucose", "current glucose"], ["isf", "1 unit drops sugar by (ISF)"]],
+    combined:   [["glucose", "current glucose"], ["target", "target glucose"], ["isf", "1 unit drops sugar by (ISF)"], ["carbs", "carbohydrates"], ["icr", "carbs covered by 1 unit (ICR)"]],
+    meal:       [["carbs", "carbohydrates"], ["icr", "carbs covered by 1 unit (ICR)"]],
     isf:        [["tdd", "total daily dose"]],
     icr:        [["tdd", "total daily dose"]],
     basal:      [["ctx.weightKg", "weight"]],
@@ -1340,13 +1433,18 @@
     nutrition:  [{ any: [["nutCarbs", "carbohydrate in the feed"], ["ctx.weightKg", "weight"]] }],
     periop:     [{ any: [["curBasal", "usual basal dose"], ["tdd", "total daily dose"]] }],
     discharge:  [{ any: [["inpBasal", "inpatient basal dose"], ["tdd", "total daily dose"]] }],
-    sick:       [{ any: [["tdd", "total daily dose"], ["ctx.weightKg", "weight"]] }]
+    sick:       [{ any: [["tdd", "total daily dose"], ["ctx.weightKg", "weight"]] }],
+    weekly:     [["wkDaily", "current daily background insulin dose (basal)"]]
   };
   function fieldFilled(path) {
     var v = path.indexOf(".") > -1 ? st[path.split(".")[0]][path.split(".")[1]] : st[path];
     return num(v) && Number(v) > 0;
   }
   function missingFields(m) {
+    if (m === "weekly") {
+      if (st.dxType !== "t2") return ["type 2 diabetes set at the gate (weekly insulin is type 2 only)"];
+      return st.wkPath === "switch" && !fieldFilled("wkDaily") ? ["current daily background insulin dose (basal)"] : [];
+    }
     var spec = NEEDS[m]; if (!spec) return [];
     var out = [];
     spec.forEach(function (item) {
@@ -1423,6 +1521,7 @@
     if (m === "steroid") return E.steroidCover({ weightKg: N(st.ctx.weightKg), steroid: st.steroidKind,
       steroidMg: N(st.steroidMg), increment: st.increment });
     if (m === "ivsc") return E.ivToSubcut({ avgRatePerHour: N(st.ivRate), percent: st.ivPercent, increment: st.increment });
+    if (m === "weekly") return E.weeklyBasal({ product: st.wkProduct, path: st.wkPath, plan: st.wkPlan, dailyBasal: N(st.wkDaily), fasting: N(st.wkFasting), from80: st.wkFrom80, pen: st.wkPen, dxType: st.ctx.pregnancy ? "gdm" : (st.dxType || "") });
     if (m === "isf") return E.isfFromTdd({ tdd: st.tdd, rule: st.isfRule });
     if (m === "icr") return E.icrFromTdd({ tdd: st.tdd, rule: st.icrRule });
     if (m === "iob") return E.activeInsulin({ doses: recentBolusDoses(), dia: bolusDia() });
@@ -1503,13 +1602,13 @@
     var blockedHTML = res.blocked ? '<div class="ins-warn warning"><span class="ins-warn-band">' + SVG_TRI + '</span>' +
       '<div class="ins-warn-body"><span class="ins-warn-sig">Not appropriate for this diagnosis</span>' +
       '<span class="bd">' + esc(res.blocked) + '</span></div></div>' : "";
-    var cardTitle = (m === "isf" || m === "icr") ? "Result" : m === "iob" ? "Active insulin (IOB)" : m === "dka" ? "Infusion rate"
+    var cardTitle = (m === "isf" || m === "icr") ? "Result" : m === "iob" ? "Insulin still working (IOB)" : m === "dka" ? "Infusion rate"
       : m === "scale" ? "Correction scale" : m === "titrate" ? "New basal dose"
       : ["basal", "pediatric", "inpatient", "premix", "premixTitr", "npo", "ivsc", "basalT2"].indexOf(m) > -1 ? "Suggested regimen"
-      : m === "steroid" ? "Steroid cover (in addition to usual insulin)" : "Recommended dose";
+      : m === "steroid" ? "Steroid cover (in addition to usual insulin)" : m === "weekly" ? "Weekly dose (once a week, never daily)" : "Recommended dose";
     // Mirror the engine exactly: IOB nets off the CORRECTION, never the meal cover.
     var extraRaw = m === "combined"
-      ? 'meal ' + res.mealComponent + 'u + correction ' + (res.iobSubtracted ? '(' + res.correctionComponent + ' - IOB ' + res.iobSubtracted + ' = ' + res.correctionAfterIob + ')u' : res.correctionComponent + 'u')
+      ? 'meal ' + res.mealComponent + 'u + correction ' + (res.iobSubtracted ? '(' + res.correctionComponent + ' - insulin still working (IOB) ' + res.iobSubtracted + ' = ' + res.correctionAfterIob + ')u' : res.correctionComponent + 'u')
       : (m === "correction" && res.iobSubtracted) ? 'correction ' + res.grossCorrection + 'u - IOB ' + res.iobSubtracted + 'u' : "";
     var unitNote = mmolMode() ? ' &middot; working shown in mg/dL (canonical); entries converted from mmol/L' : '';
     var fromraw = 'Computed ' + res.result + ' ' + res.unit + (doseUnitMode(m) ? ', rounded to ' + st.increment + ' unit' : '') + (extraRaw ? ' &middot; ' + extraRaw : '') + unitNote;
@@ -1526,7 +1625,7 @@
       res.rows.map(function (r) {
         return '<tr><td>' + r.label + '</td><td><b>' + r.units + '</b> u' + (r.cappedAt ? ' <span class="cap">capped</span>' : '') + '</td></tr>';
       }).join("") + '</tbody></table>' +
-      '<div class="ins-tgt-note">Below ' + res.rows[0].from + ' mg/dL give nothing. Built from ISF ' + res.isf + ' mg/dL per unit.</div></div>' : "";
+      '<div class="ins-tgt-note">Below ' + res.rows[0].from + ' mg/dL give nothing. Built from 1 unit drops sugar by (ISF) ' + res.isf + ' mg/dL per unit.</div></div>' : "";
 
     /* Multi-part regimens (basal + prandial, morning + evening premix) must show every
      * component. Collapsing them to one "dose" is how a resident gives the total at once. */
@@ -1606,14 +1705,22 @@
     }
     if (a === "ask-clear") { st.askResult = null; st.askText = ""; st.askSource = ""; paint(); return; }
     if (a === "dx-pick") {
+      var prevDx = st.dxType;
       st.dxType = t.getAttribute("data-v");
       // The diagnosis sets the scale band unless the user later overrides it by hand.
       var dg = window.INSULIN_ENGINE.dxGuidance(st.dxType);
       st.scaleResist = dg.resistance || "usual";
       if (st.dxType === "t1" || st.dxType === "secondary") st.npoType1 = true;
+      // Pregnancy / GDM reuses the EXISTING pregnancy context and target tightening
+      // (same as the Pregnancy chip); no new dose factor is introduced.
+      if (st.dxType === "gdm") {
+        st.ctx.pregnancy = true;
+        if (st.target > 110) { st._preTarget = st.target; st.target = 100;
+          st.targetNote = "Target tightened to 100 mg/dL for pregnancy. Type any value to override."; }
+      } else if (prevDx === "gdm") { st.ctx.pregnancy = false; }
       return go("dashboard");
     }
-    if (a === "dx-skip") { st.dxSkipped = true; SET.dxSkipped = true; saveSettings(); return go("dashboard"); }
+    if (a === "dx-skip") { st.dxSkipped = true; return go("dashboard"); }   // session only, not saved
     if (a === "dx-open") return go("dxgate");
     if (a === "go-settings") return go("settings");
     if (a === "go-dash") return go("dashboard");
@@ -1690,8 +1797,9 @@
       var cd = document.getElementById("insConvDone"); if (cd) { cd.style.display = "block"; springIn(cd); }
       return;
     }
-    if (a === "qa") { st.mode = t.getAttribute("data-mode"); st.group = groupOf(st.mode); st.advAck = false; go("calc"); return; }
-    if (a === "mode") { st.mode = t.getAttribute("data-mode"); st.advAck = false; syncSeg(); renderInputs(); render(); return; }
+    if (a === "qa") { st.mode = t.getAttribute("data-mode"); st.group = groupOf(st.mode); st.advAck = false; st.changeOpen = false; go("calc"); focusGlucose(); return; }
+    if (a === "change-open") { st.changeOpen = !st.changeOpen; paint(); return; }
+    if (a === "mode") { st.mode = t.getAttribute("data-mode"); st.group = groupOf(st.mode); st.advAck = false; st.changeOpen = false; paint(); focusGlucose(); return; }
     if (a === "inc" || a === "dec") {
       var f = t.getAttribute("data-f"), s = parseFloat(t.getAttribute("data-s"));
       var nv = Math.max(0, Math.round((stGet(f) + (a === "inc" ? s : -s)) * 100) / 100);
@@ -1706,6 +1814,11 @@
     if (a === "corr-source") { st.corrSource = t.getAttribute("data-v"); renderInputs(); render(); return; }
     if (a === "fd-naive") { st.fdNaive = t.getAttribute("data-v") === "1"; renderInputs(); render(); return; }
     if (a === "fd-route") { st.fdRoute = t.getAttribute("data-v"); renderInputs(); render(); return; }
+    if (a === "wk-product") { st.wkProduct = t.getAttribute("data-v"); renderInputs(); render(); return; }
+    if (a === "wk-path") { st.wkPath = t.getAttribute("data-v"); renderInputs(); render(); return; }
+    if (a === "wk-plan") { st.wkPlan = t.getAttribute("data-v"); renderInputs(); render(); return; }
+    if (a === "wk-pen") { st.wkPen = t.getAttribute("data-v"); renderInputs(); render(); return; }
+    if (a === "wk-from80") { st.wkFrom80 = !st.wkFrom80; renderInputs(); render(); return; }
     if (a === "nutfeed") { st.nutFeed = t.getAttribute("data-v"); renderInputs(); render(); return; }
     if (a === "titrmethod") { st.titrMethod = t.getAttribute("data-v"); renderInputs(); render(); return; }
     if (a === "resist") { st.scaleResist = t.getAttribute("data-v"); renderInputs(); render(); return; }
@@ -1778,6 +1891,7 @@
     if (a === "set-glass") { SET.homeGlass = t.value; saveSettings(); return; }
     if (a === "ask-text") { st.askText = t.value; return; }
     if (a === "ask-q") { st.askQ = t.value; renderAskSearch(); return; }
+    if (a === "change-q") { st.changeQ = t.value; var cl = document.getElementById("insChangeList"); if (cl) { var tmp = document.createElement("div"); tmp.innerHTML = changeSheetHTML(); var nl = tmp.querySelector("#insChangeList"); if (nl) cl.innerHTML = nl.innerHTML; } return; }
     if (a === "lib-q") { st.libQ = t.value; renderLibList(); return; }
     if (a === "pat-q") { st.patQ = t.value; renderPatientList(); return; }
     if (a === "p-field") { if (!st.editP) st.editP = newProfile(); st.editP[t.getAttribute("data-k")] = t.value; return; }
@@ -1840,10 +1954,14 @@
   }
 
   /* ---------- open / close ---------- */
-  function open() {
+  // opts.ask: the doctor's own words from MaiK ("how much insulin to start, 80 kg type 2"). They fill the Ask box; when they
+  // name everything a calculator needs it is opened filled in. The dose is still the engine's, behind the same confirm step.
+  function open(opts) {
     if (!on()) return;
     if (!window.INSULIN_ENGINE || !window.INSULIN_SAFETY) return;
     SET = loadSettings();
+    SET.dxSkipped = false;                // purge legacy persisted skip; gate re-asks each open
+    st.dxSkipped = false;
     SET.units = "mgdl";                   // mg/dL only (India standard); no other units
     if (!(SET.target >= 60 && SET.target <= 400)) SET.target = DEFAULTS.target;  // sanitise any stale/implausible target
     saveSettings();
@@ -1852,10 +1970,13 @@
     el.classList.add("ins-open");
     document.documentElement.classList.add("ins-lock");
     document.body.classList.add("ins-lock");
+    var ask = opts && typeof opts.ask === "string" && askAvailable() ? opts.ask.slice(0, 300) : "", read = ask ? window.INSULIN_ASK.parse(ask) : null;
+    if (read) { st.askText = ask; if (read.dxType && !st.dxType && dxTypes()[read.dxType]) st.dxType = read.dxType; }
     // Ask the type first, unless it is already known (from a patient profile) or was skipped.
     st.screen = (st.dxType || st.dxSkipped) ? "dashboard" : "dxgate";
     paint();
     springIn(el.querySelector(".ins-wrap"));
+    if (read && read.mode && !read.unresolved.length && st.screen === "dashboard") askRun();   // nothing missing: no AI call
   }
   function close() {
     var el = document.getElementById(ROOT_ID);
@@ -1872,7 +1993,7 @@
   window.INSULIN._build = { dashboard: dashboardHTML, dxGate: dxGateHTML, dxChip: dxChipHTML,
     calc: calcHTML, modes: visibleModes, groupOf: groupOf, wardProfile: wardProfile,
     compute: compute, safety: safety, modeLabel: modeLabel, howItWorks: howItWorks,
-    todayTotal: todayTotal, logForPatient: logForPatient,
-    questions: function () { return QUESTIONS; }, missingFields: missingFields,
+    todayTotal: todayTotal, logForPatient: logForPatient, logUnit: logUnit, recentBolusDoses: recentBolusDoses,
+    questions: function () { return QUESTIONS; }, missingFields: missingFields, fastLane: fastLaneHTML, changeSheet: changeSheetHTML, allModes: function () { return MODES; }, groups: function () { return GROUPS; },
     render: render, renderInputs: renderInputs, applyAsk: applyAsk, askReadout: askReadoutHTML };
 })();

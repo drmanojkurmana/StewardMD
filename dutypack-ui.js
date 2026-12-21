@@ -97,7 +97,7 @@
     } else if (state === "partial") {
       meta = r.verifiedItems + "/" + r.totalCoreItems + " files · " + fmtBytes(r.bytesCached);
     } else {
-      meta = "Duty pack · Tap to prepare";
+      meta = "Duty pack · Tap to download";
     }
 
     return {

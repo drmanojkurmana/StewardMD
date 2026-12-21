@@ -16,14 +16,9 @@ import PackageDescription
 // `npx cap sync`. The real 16.4 floor is enforced by the app build setting + the framework's own
 // min-OS at link time.
 //
-// SLICES: the PrismML prism-b10685 xcframework ships ios-arm64 (device), ios simulator, macos, tvOS
-// and visionOS. (The mainline b10502 zip it replaced had NO simulator slice.) Real-device testing is
-// still the documented practice for this repo's native work.
-//
-// The url + checksum are PINNED. checksum == `swift package compute-checksum <zip>` == the SHA-256
-// of the release zip (computed 2026-09-19 against the PrismML release below, 322,127,363 bytes; the
-// mainline b10502 zip before it was 78,745,806 bytes, checksum f81c3c17...).
-// The Android side vendors the SAME fork tag as a submodule, so both platforms run identical inference code.
+// The published binary has no iOS Simulator slice. For simulator builds only,
+// run scripts/build-llama-simulator.sh and set SMD_LLAMA_SIMULATOR=1.
+let simulator = Context.environment["SMD_LLAMA_SIMULATOR"] == "1"
 let package = Package(
     name: "StewardmdCapacitorLlama",
     platforms: [.iOS(.v15)],
@@ -51,11 +46,13 @@ let package = Package(
         // Labs pack bonsai2-27b ("Stock llama.cpp will not run these files") no longer loads. Every
         // other pack is a plain GGUF and is unaffected. Revert path: repin this target + the Android
         // submodule to the fork and drop LlamaPlugin.embed.
-        .binaryTarget(
-            name: "LlamaFramework",
-            url: "https://github.com/ggml-org/llama.cpp/releases/download/b11696/llama-b11696-xcframework.zip",
-            checksum: "556dfee9c19b62a6db6fb625d0f20d09ccca030ee3f75cf39ac09d0f25e5fe3d"
-        ),
+        simulator
+            ? .binaryTarget(name: "LlamaFramework", path: ".build/b11696/llama.xcframework")
+            : .binaryTarget(
+                name: "LlamaFramework",
+                url: "https://github.com/ggml-org/llama.cpp/releases/download/b11696/llama-b11696-xcframework.zip",
+                checksum: "556dfee9c19b62a6db6fb625d0f20d09ccca030ee3f75cf39ac09d0f25e5fe3d"
+            ),
         .target(
             name: "LlamaPlugin",
             dependencies: [

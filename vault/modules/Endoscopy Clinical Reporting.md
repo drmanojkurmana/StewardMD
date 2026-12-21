@@ -70,3 +70,13 @@ reviewed change sets it after validation.
 - `findScreen` floods the room in from the frame edge and keeps what it cannot reach (black panel plus picture). The old version took the bright picture's diagonal extremes, a square INSIDE the round endoscope image, which cut its edges off. Dark room fallback: a box around the whole picture, never inside it.
 - On-camera: REC badge, one instruction line (where to point, hold still, recording the monitor screen only, or the one picture problem after 1.5 s), outline with the room dimmed, big round shutter.
 - Dictation: Whisper writes the report (more accurate on medical words, takes the endoscopy vocabulary prompt). Apple live recognition only when a build has no Whisper.
+
+## erp8 report integrity
+
+The store rejects writes over signed cases. Signing uses a separate snapshot and checks that each retained photo can be decrypted. The original signed case stays unchanged during amendment. The new draft and independently encrypted photos commit together with fresh keys. PDF creation stops if a figure cannot be loaded or embedded.
+
+Speech parsing preserves decimal measurements. Frame selection requests review for unreliable timing and quality. Pending captures are discarded when the source or case changes. See the validation document for replay counts, test commands and limits.
+
+## ERP9 dictation and matching
+
+The parser accepts mixed spoken and numeric decimal parts. Invalid times, unsupported views and multiple findings at one speech onset require manual matching. A lost feed clears buffered frames and starts a new clock epoch. Native input selection and saved calibration are device-specific. The iOS bridge rejects a missing selected device. The Android plugin does not offer native external input.

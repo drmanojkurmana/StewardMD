@@ -307,12 +307,16 @@ test("redrawCaptionHtml renders figcaption with legend and exact Credits: Stewar
   assert.match(escaped, /Credits: StewardMD Original/);
 });
 
-test("redrawCaptionHtml keeps the credit behind the (i) line when smd-attrib.js is loaded", async () => {
+test("redrawCaptionHtml shows the original label and keeps the detailed credit in the attribution button", async () => {
   const prev = globalThis.SMD_ATTRIB;
   globalThis.SMD_ATTRIB = (await import("../smd-attrib.js")).default;
   try {
     const html = KBFigure.redrawCaptionHtml({ t: "Mitral stenosis", c: "Opening snap." });
     assert.match(html, /class="smd-attrib"/);
-    assert.equal(/StewardMD/i.test(html.replace(/data-smd-attrib="[^"]*"/, "")), false, "no printed credit");
+    const visible = html.replace(/data-smd-attrib="[^"]*"/, "");
+    assert.match(visible, />StewardMD Original<svg/);
+    assert.match(visible, /aria-label="StewardMD Original attribution and license"/);
+    assert.equal(visible.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+      "Mitral stenosis Opening snap. StewardMD Original");
   } finally { if (prev === undefined) delete globalThis.SMD_ATTRIB; else globalThis.SMD_ATTRIB = prev; }
 });

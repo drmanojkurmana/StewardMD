@@ -466,6 +466,7 @@ export async function search(query, filters = {}, dateTo = null, opts = {}) {
       ids: cached.ids,
       totalCount: Number(cached.totalCount) || cached.ids.length,
       metadata: cached.metadata || { apiVersion: "works-v1", executedAt: new Date(o.now()).toISOString(), queryEcho: query.trim() },
+      records: Array.isArray(cached.records) ? cached.records : undefined,
       cached: true,
     };
   }
@@ -485,7 +486,7 @@ export async function search(query, filters = {}, dateTo = null, opts = {}) {
       const id = shortId(raw && raw.id);
       if (!id) continue;
       ids.push(id);
-      await cacheWrite(o.cache, cacheKey("openalex_id", id), raw, TTL_SECONDS);
+      if (raws.length <= 10) await cacheWrite(o.cache, cacheKey("openalex_id", id), raw, TTL_SECONDS);
     }
     const totalCount = parseInt((body && body.meta && body.meta.count), 10) || ids.length;
     const executedAt = new Date(o.now()).toISOString();
@@ -493,6 +494,7 @@ export async function search(query, filters = {}, dateTo = null, opts = {}) {
       ids,
       totalCount,
       metadata: { apiVersion: "works-v1", executedAt, queryEcho: query.trim() },
+      records: raws,
     };
     await cacheWrite(o.cache, cKey, out, SEARCH_CACHE_TTL_SECONDS);
     return out;
@@ -514,8 +516,9 @@ export async function fetchRecords(ids, opts = {}) {
   const out = [];
   const misses = [];
   const cachedById = new Map();
+  const usePerIdCache = list.length <= 10;
   for (const id of list) {
-    const hit = await cacheRead(o.cache, cacheKey("openalex_id", id));
+    const hit = usePerIdCache ? await cacheRead(o.cache, cacheKey("openalex_id", id)) : null;
     if (hit && hit.id) cachedById.set(id, hit);
     else misses.push(id);
   }
@@ -534,7 +537,7 @@ export async function fetchRecords(ids, opts = {}) {
         const id = shortId(raw && raw.id);
         if (!id) continue;
         freshById.set(id, raw);
-        await cacheWrite(o.cache, cacheKey("openalex_id", id), raw, TTL_SECONDS);
+        if (usePerIdCache) await cacheWrite(o.cache, cacheKey("openalex_id", id), raw, TTL_SECONDS);
       }
     } catch (e) {
       if (e && (e.dailyQuotaExhausted || e.code === "search_rate_limited")) {

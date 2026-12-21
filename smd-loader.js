@@ -22,6 +22,9 @@
  * for the line, a warm off-white (or the app's dark) cover with a back arrow in a hairline circle.
  * Every loader carries a line (owner 2026-12-17: "should have the quote or whatever fact with it"): a lesser-known
  * medical fact, or now and then (about one in four) a funny one.
+ * Dismissal is fast (owner 2026-12-20: "loaders go away faster"): no artificial minimum once ready. Touch and hold
+ * any loader (owner same day) pauses dismissal, the animation and the fact rotation so the line can be read;
+ * release resumes and dismisses after a short grace if ready. A swipe cancels the hold before it engages.
  * Touch (a delight layer only, loading never waits for it): the heart races, the lungs breathe in while held, the traces
  * speed up, the scan line follows a finger, the eye looks at it, the scope travels in, the deck deals a card, and the
  * specialty drawings quicken. Reduced motion: all still, no touch effects.
@@ -184,7 +187,7 @@
     THOREX: "breath", thorex: "breath",
     NARKE: "capno", narke: "capno",
     TOKOS: "ctg", tokos: "ctg",
-    ATLAS: "scan", atlas: "scan",
+    ATLAS: "scan", atlas: "scan", ANATOMOTION: "scan", anatomotion: "scan",
     SKNX: "image", sknx: "image", fig_viewer: "image",
     OPHTHALMOS: "eye", ophthalmos: "eye", FUNDX: "eye", fundx: "eye",
     ENDOLAB: "scope", endolab: "scope", ENDOREPORT: "scope", endoreport: "scope",
@@ -199,7 +202,7 @@
     thorexRoot: "breath",
     smdNarke: "capno", "nrk-root": "capno",
     smdTokos: "ctg", "tok-root": "ctg",
-    smdAtlas: "scan", atlasSheet: "scan", "atlas-overlay": "scan", "a3d-overlay": "scan",
+    smdAtlas: "scan", atlasSheet: "scan", "atlas-overlay": "scan", "a3d-overlay": "scan", amRoot: "scan", "am-root": "scan",
     sknxRoot: "image", smdImgLib: "image",
     smdOphthalmos: "eye", "oph-overlay": "eye", fundxRoot: "eye",
     edlSheet: "scope", "edl-overlay": "scope",
@@ -214,7 +217,7 @@
     for (var i = 0; i < tokens.length; i++) if (tokens[i] && Object.prototype.hasOwnProperty.call(ROOT_KIND, tokens[i])) return ROOT_KIND[tokens[i]];
     return "";
   }
-  if (typeof module !== "undefined" && module.exports) module.exports = { FACTS: FACTS, JOKES: JOKES, nextLine: nextLine, KINDS: KINDS, LOOKS: LOOKS, SLOT_LOOKS: SLOT_LOOKS, MODULE_KIND: MODULE_KIND, ROOT_KIND: ROOT_KIND, kindFor: kindFor, kindOfTokens: kindOfTokens };
+  if (typeof module !== "undefined" && module.exports) module.exports = { TIMING: { duringGrace: 150, holdCap: 900, openGrace: 250, releaseGrace: 350, holdEngage: 280, exitFade: 200 }, FACTS: FACTS, JOKES: JOKES, nextLine: nextLine, KINDS: KINDS, LOOKS: LOOKS, SLOT_LOOKS: SLOT_LOOKS, MODULE_KIND: MODULE_KIND, ROOT_KIND: ROOT_KIND, kindFor: kindFor, kindOfTokens: kindOfTokens };
   if (typeof window === "undefined") return;
   try { if (localStorage.getItem("smd_loader") === "0") return; } catch (e) {}
 
@@ -245,6 +248,10 @@
     /* the stage: the instrument on its dial. Staggered entrance: the instrument, then the line, then the hint. */
     ".smd-ld-st{position:relative;flex:none;width:210px;height:200px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer;animation:smdLdUp .7s " + EASE + " both}" +
     ".smd-ld-st.drag{touch-action:none}" +
+    ".smd-ld{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}" +
+    ".smd-ld.held *{animation-play-state:paused!important}" +
+    ".smd-ld.held .smd-ld-st{transform:scale(.98)}" +
+    ".smd-ld-st{transition:transform .25s " + SPRING + "}" +
     ".smd-ld-vis{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}" +
     ".smd-ld-fact{margin:0;max-width:20.5em;min-height:4.35em;font-family:" + SERIF + ";font-size:17.5px;line-height:1.45;font-weight:400;letter-spacing:-.002em;opacity:.88;text-wrap:balance;transition:opacity .3s ease;animation:smdLdUp .7s " + EASE + " .09s both}" +
     ".smd-ld-fact.out{opacity:0}" +
@@ -494,12 +501,22 @@
   }
 
   /* The line under the loader: a fact, or now and then a funny line (nextLine, above). */
-  var lines = {}, fact = "", timer = 0;
+  var lines = {}, fact = "", timer = 0, factDue = 0, factLeft = 0, heldCount = 0;
   function next() { return (fact = nextLine(lines, Math.random)); }
-  function arm() { if (!timer) timer = setTimeout(tick, Math.max(6000, fact.length * 55)); }
+  function arm(ms) {
+    if (timer || heldCount) return;
+    var wait = ms || Math.max(6000, fact.length * 55);
+    factDue = Date.now() + wait;
+    timer = setTimeout(tick, wait);
+  }
+  function pauseFacts() {
+    if (timer) { factLeft = Math.max(400, factDue - Date.now()); clearTimeout(timer); timer = 0; }
+  }
+  function resumeFacts() { if (!heldCount) arm(factLeft || 0); factLeft = 0; }
   function each(fn) { var a = document.querySelectorAll(".smd-ld-fact"); for (var i = 0; i < a.length; i++) fn(a[i]); return a.length; }
   function tick() {
     timer = 0;
+    if (heldCount) return;
     if (!each(function (el) { el.classList.add("out"); })) return;
     setTimeout(function () {
       var f = next();
@@ -527,7 +544,7 @@
     return '<div class="smd-ld smd-ld-' + kind + (pageDark() ? " dk" : "") + '" data-no-skel data-kind="' + kind + '" data-look="' + look + '" style="--ld-acc:' + ACCENT[kind] + '">' +
       '<div class="smd-ld-st' + (hk === "scan" || hk === "image" || hk === "eye" ? " drag" : "") + '" data-ld="' + hk + '">' +
       '<div class="smd-ld-vis" aria-hidden="true">' + lookVis(look) + '</div></div><p class="smd-ld-fact">' + fact + "</p>" +
-      '<p class="smd-ld-hint" aria-hidden="true">' + HINT[hk] + "</p></div>";
+      '<p class="smd-ld-hint" aria-hidden="true">' + HINT[hk] + ' Hold to pause.</p></div>';
   }
 
   /* ---------------- touch: one set of listeners on the document serves every loader, inline or full screen ---------------- */
@@ -644,12 +661,65 @@
     var s = stateOf(stage); if (s.kind === "eye") look(stage, null);
   }, true);
   document.addEventListener("click", function (e) {
+    if (Date.now() - lastHeldEnd < 400 && loaderOf(e)) { e.stopPropagation(); e.preventDefault(); return; }
     var stage = stageOf(e); if (!stage) return;
     /* The instrument is for touching: a tap on it never reaches the screen behind. */
     e.stopPropagation();
     if (reducedMotion()) return;
     var s = stateOf(stage); if (TAP[s.kind]) TAP[s.kind](stage, s);
   }, true);
+
+  /* ---------------- touch and hold: pause dismissal, animation and fact rotation ----------------
+     Pressing a loader blocks dismissal at once; holding 280ms engages the pause (pressed state, hint,
+     animations frozen, fact timer frozen). Moving more than 12px before it engages cancels it, so a
+     PrepReels swipe-up still swipes. Once engaged the gesture is ours: no scroll, no swipe, no tap delight.
+     Release resumes everything; a ready cover then dismisses after a 350ms grace to finish reading. */
+  var press = null, lastHeldEnd = 0;
+  function loaderOf(e) { var t = e.target; return t && t.closest ? t.closest(".smd-ld") : null; }
+  function blockDismiss(on) { if (active && press && active.el.contains(press.root)) active.held = on; }
+  function engage() {
+    if (!press || press.engaged) return;
+    press.engaged = true; heldCount++;
+    press.root.classList.add("held");
+    press.root.setAttribute("aria-label", "Loading paused. Release to continue.");
+    pauseFacts();
+    var stage = press.root.querySelector(".smd-ld-st");
+    if (stage) say(stateOf(stage), "Held. Release to continue.");
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (x) {}
+  }
+  function endPress(e, cancelled) {
+    if (!press || (e && e.pointerId !== press.id)) return;
+    var was = press.engaged, root = press.root;
+    clearTimeout(press.t); blockDismiss(false); press = null;
+    if (was) {
+      heldCount = Math.max(0, heldCount - 1); lastHeldEnd = Date.now();
+      root.classList.remove("held"); root.removeAttribute("aria-label");
+      var stage = root.querySelector(".smd-ld-st");
+      if (stage) { var s = stateOf(stage); say(s, HINT[s.kind] + " Hold to pause."); }
+      resumeFacts();
+      if (active && !cancelled) { active.until = Math.min(active.until, Date.now() + 350); settle(active); }
+      else if (active) settle(active);
+    } else if (active) settle(active);
+  }
+  document.addEventListener("pointerdown", function (e) {
+    var root = loaderOf(e); if (!root || press) return;
+    if (e.target.closest && e.target.closest(".smd-ld-back")) return;
+    press = { id: e.pointerId, root: root, x: e.clientX, y: e.clientY, engaged: false,
+      t: setTimeout(engage, 280) };
+    blockDismiss(true);
+  }, true);
+  document.addEventListener("pointermove", function (e) {
+    if (!press || e.pointerId !== press.id) return;
+    if (press.engaged) { e.preventDefault(); e.stopPropagation(); return; }
+    if (Math.abs(e.clientX - press.x) + Math.abs(e.clientY - press.y) > 12) endPress(e, true);
+  }, true);
+  document.addEventListener("pointerup", function (e) {
+    var was = press && press.engaged;
+    endPress(e, false);
+    if (was) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener("pointercancel", function (e) { endPress(e, true); }, true);
+  document.addEventListener("contextmenu", function (e) { if (loaderOf(e)) e.preventDefault(); }, true);
   /* The kind for a placeholder: an explicit data-smd-loader on it or an ancestor, else the module root it sits in. */
   function contextKind(el) {
     for (var n = el; n && n.nodeType === 1 && n !== document.body; n = n.parentElement) {
@@ -666,7 +736,7 @@
   function cover(kind) {
     if (active) return active;
     kind = kindFor(kind);
-    var el = document.createElement("div"), c = { el: el, until: 0, pending: 0, cancelled: false, onBack: null, t: 0 };
+    var el = document.createElement("div"), c = { el: el, until: 0, pending: 0, cancelled: false, onBack: null, t: 0, held: false };
     el.className = "smd-ld-cover" + (pageDark() ? " dk" : "");
     el.innerHTML = '<button type="button" class="smd-ld-back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="smd-ld-sr" role="status">Loading</span>' + html(kind);
     document.body.appendChild(el);
@@ -680,11 +750,11 @@
     clearTimeout(c.t); clearInterval(c.poll);
     if (active === c) active = null;
     c.el.classList.add("out");
-    setTimeout(function () { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); }, 220);
+    setTimeout(function () { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); }, 200);
   }
   function settle(c) {
     clearTimeout(c.t);
-    if (c.pending) return;
+    if (c.pending || c.held) return;
     var left = c.until - Date.now();
     if (left <= 0) hide(c); else c.t = setTimeout(function () { settle(c); }, left);
   }
@@ -693,16 +763,18 @@
      kind: a loader kind or the module's name (KARDIOX, THOREX...). */
   function hold(ms, onBack, isOpen, kind) {
     var c = cover(kind);
-    c.until = Math.max(c.until, Date.now() + ms);
+    /* Faster (owner 2026-12-20): ms is a ceiling, not a minimum to sit through. Cap at 900ms, and once the
+       module behind is open, leave after a 250ms grace whatever ms asked for (home.js asks 2400). */
+    c.until = Math.max(c.until, Date.now() + Math.min(ms || 0, 900));
     if (onBack) c.onBack = onBack;
     if (isOpen && !c.poll) {
-      var seen = false, check = function () { if (active !== c) return; if (isOpen()) seen = true; else if (seen) hide(c); };
+      var seen = false, check = function () { if (active !== c) return; if (isOpen()) { if (!seen) { seen = true; c.until = Math.min(c.until, Date.now() + 250); settle(c); } } else if (seen) hide(c); };
       setTimeout(check, 0);
       c.poll = setInterval(check, 150);
     }
     settle(c);
   }
-  /* Keep the cover up while p is pending, plus a moment for the module's first paint. The result passes straight through,
+  /* Keep the cover up while p is pending, plus 150ms for the module's first paint (was 700ms). The result passes straight through,
      so the caller opens the module behind the cover. After a back tap the result never arrives and nothing opens. */
   function during(p, kind) {
     var c = cover(kind);
@@ -710,7 +782,7 @@
     return p.then(function (v) {
       if (c.cancelled) return new Promise(function () {});
       c.pending--;
-      c.until = Math.max(c.until, Date.now() + 700);
+      c.until = Math.max(c.until, Date.now() + 150);
       settle(c);
       return v;
     }, function (e) { c.pending--; hide(c); throw e; });

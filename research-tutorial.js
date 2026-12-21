@@ -1495,8 +1495,8 @@
           for (var i = 0; i < chks.length; i++) {
             if (!chks[i].checked) { chks[i].checked = true; chks[i].dispatchEvent(new Event("change", { bubbles: true })); }
           }
-          setInput(body.querySelector("#rmdIecStatus"), key === "case" ? "exempt" : "approved");
-          setInput(body.querySelector("#rmdIecRef"), "IEC/RMD/2026/041");
+          setInput(body.querySelector("#rmdIecStatus"), key === "case" ? "waiver" : "approved");
+          setInput(body.querySelector("#rmdIecRef"), "EXAMPLE-IEC/PRACTICE/001");
           setInput(body.querySelector("#rmdIecDate"), nowIsoDate());
           return "Recorded Ethics committee clearance (" + (key === "case" ? "Case report waiver" : "IEC approved") + ").";
         }
@@ -2067,7 +2067,7 @@
     var wrap = rootEl.querySelector("#rmdTutWrap");
     if (!wrap) return;
 
-    if (!proj || !proj.tutorial || screenName === "projects" || screenName === "start") {
+    if (!proj || !proj.tutorial || screenName === "projects" || screenName === "start" || screenName === "gap") {
       coachMsg = "";
       coachScreen = "";
       howOpen = false;
@@ -2103,7 +2103,7 @@
      * and tutorial cards. One clear label everywhere. */
     var costStr = "No MaiK tokens needed";
     var stepTag = idx >= 0 ? ("Step " + (idx + 1) + " of " + journey.length) : "Guided practice";
-    var shortTip = stepTips[screenName] || (tabLabels[screenName] || screenName);
+    var shortTip = (SMD.stepTipFor ? SMD.stepTipFor(screenName, proj) : stepTips[screenName]) || (tabLabels[screenName] || screenName);
     var toggleChev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
     var checkIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
     var primaryLabel = !stepCompleted
@@ -2115,11 +2115,9 @@
     h.push('<div class="rmd-tut-bar" id="rmdTutBar" role="region" aria-label="Interactive tutorial coach">');
     h.push('  <div class="rmd-tut-compact">');
     h.push('    <div class="rmd-tut-compact-main">');
-    h.push('      <p class="rmd-tut-eyebrow">' + esc(stepTag) + '</p>');
+    h.push('      <p class="rmd-tut-eyebrow">' + esc(stepTag) + ' &middot; <span class="rmd-badge" style="font-size:10px;padding:1px 6px;background:var(--rmd-acc-soft);color:var(--rmd-acc);" data-rmd-tut-watermark="1">TUTORIAL EXAMPLE</span></p>');
     h.push('      <p class="rmd-tut-title">' + esc(shortTip) + '</p>');
-    if (idx === 0) {
-      h.push('      <p class="rmd-tut-meta">Tutorial &middot; ' + esc(ex.label) + ' &middot; ' + esc(ex.journal || 'Journal') + ' &middot; ' + esc(costStr) + '</p>');
-    }
+    h.push('      <p class="rmd-tut-meta" data-rmd-tut-meta="1">Tutorial practice only &middot; ' + esc(ex.label) + ' &middot; ' + esc(ex.journal || 'Journal') + ' &middot; ' + esc(costStr) + '</p>');
     h.push('    </div>');
     h.push('    <div class="rmd-tut-compact-btns">');
     h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" ' + primaryAttr + '>' + esc(primaryLabel) + '</button>');

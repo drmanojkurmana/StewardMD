@@ -340,22 +340,32 @@
       .split(/\s+/).filter(Boolean);
   }
   // Read spoken or written numbers out of a token list. Returns [{ value, start, end }]. "one eight" stays two numbers.
+  function fraction(toks,i) {
+    var digits="";
+    while (i<toks.length && /^(?:[0-9]+|zero|one|two|three|four|five|six|seven|eight|nine)$/.test(toks[i])) {
+      digits+=has(NUM_WORDS,toks[i]) ? String(NUM_WORDS[toks[i]]) : toks[i];
+      i++;
+    }
+    return { digits:digits, end:i };
+  }
   function readNumbers(toks) {
     var out = [], i = 0;
     while (i < toks.length) {
       var t = toks[i];
       if (/^\d+(\.\d+)?$/.test(t)) {
         var v = parseFloat(t), j = i + 1;
-        if (toks[j] === "point" && /^\d+$/.test(toks[j + 1] || "")) { v = parseFloat(t + "." + toks[j + 1]); j += 2; }
+        if (toks[j]==="point" && t.indexOf(".")<0) {
+          var tail=fraction(toks,j+1);
+          if (tail.digits) { v=parseFloat(t+"."+tail.digits); j=tail.end; }
+        }
         out.push({ value: v, start: i, end: j }); i = j; continue;
       }
       if (has(NUM_WORDS, t) && t !== "a" && t !== "an" && t !== "single" && t !== "solitary" && t !== "couple") {
         var val = NUM_WORDS[t], k = i + 1;
         if (val >= 20 && val < 100 && has(NUM_WORDS, toks[k] || "") && NUM_WORDS[toks[k]] < 10 && NUM_WORDS[toks[k]] >= 1 && toks[k] !== "a" && toks[k] !== "an") { val += NUM_WORDS[toks[k]]; k++; }
         if (toks[k] === "point") {
-          var dec = "", m2 = k + 1;
-          while (m2 < toks.length && has(NUM_WORDS, toks[m2]) && NUM_WORDS[toks[m2]] < 10 && toks[m2] !== "a" && toks[m2] !== "an") { dec += String(NUM_WORDS[toks[m2]]); m2++; }
-          if (dec) { val = parseFloat(String(val) + "." + dec); k = m2; }
+          var part=fraction(toks,k+1);
+          if (part.digits) { val=parseFloat(String(val)+"."+part.digits); k=part.end; }
         }
         if (toks[k] === "and" && toks[k + 1] === "a" && toks[k + 2] === "half") { val += 0.5; k += 3; }
         out.push({ value: val, start: i, end: k }); i = k; continue;
@@ -439,7 +449,7 @@
 
   /* ---------------- clause reader ---------------- */
   function splitClauses(en) {
-    return String(en || "").split(/(?:[.;\n]+|\band then\b|\bnext\b|\bmoving on\b)/i).map(function (c) { return c.trim(); }).filter(function (c) { return c.length > 0; });
+    return String(en || "").split(/(?:[;\n]+|\.(?!\d)|\band then\b|\bnext\b|\bmoving on\b)/i).map(function (c) { return c.trim(); }).filter(function (c) { return c.length > 0; });
   }
   var FIELD_KEYS = [
     { k: "indication", re: /^(?:indication|indications|reason for (?:the )?procedure)\s*(?:is|was|:)?\s*(.+)$/ },
@@ -891,6 +901,7 @@
 
   /* ---------------- photos and links ---------------- */
   function addPhoto(c, p) {
+    if (c.status === "signed") return null;
     var ph = { id: nextId(c, "p"), source: p.source === "digital" ? "digital" : (p.source === "import" ? "import" : "monitor-photo"), t: num(p.t), epoch: p.epoch != null ? p.epoch : null,
       caseId: c.id, hash: p.hash || null, quality: p.quality || null, crop: p.crop || null, transform: p.transform || [], storeKey: p.storeKey || null,
       thumbKey: p.thumbKey || null, status: "kept", caption: p.caption || "", origin: p.origin || "manual", wall: p.wall || Date.now() };
@@ -900,10 +911,15 @@
     return ph;
   }
   function link(c, photoId, findingId, origin, confidence) {
+    if (c.status === "signed") return null;
     if (!photoById(c, photoId) || !findingById(c, findingId)) return null;
     for (var i = 0; i < c.links.length; i++) {
       var l = c.links[i];
-      if (l.photoId === photoId && l.findingId === findingId) { l.status = origin === "auto" ? l.status : "confirmed"; if (l.status === "removed") l.status = "proposed"; return l; }
+      if (l.photoId === photoId && l.findingId === findingId) {
+        var updated=origin==="auto" ? (l.status==="removed" ? "proposed" : l.status) : "confirmed";
+        if (updated!==l.status) { l.status=updated; bump(c,"link"); }
+        return l;
+      }
     }
     var nl = { photoId: photoId, findingId: findingId, origin: origin || "manual", confidence: confidence == null ? null : confidence, status: origin === "auto" ? "proposed" : "confirmed" };
     c.links.push(nl);
@@ -911,11 +927,13 @@
     return nl;
   }
   function unlink(c, photoId, findingId) {
+    if (c.status === "signed") return 0;
     var n = 0; c.links.forEach(function (l) { if (l.photoId === photoId && l.findingId === findingId && l.status !== "removed") { l.status = "removed"; n++; } });
     if (n) bump(c, "unlink");
     return n;
   }
   function confirmLink(c, photoId, findingId) {
+    if (c.status === "signed") return 0;
     var n = 0; c.links.forEach(function (l) { if (l.photoId === photoId && l.findingId === findingId && l.status !== "removed") { l.status = "confirmed"; n++; } });
     if (n) bump(c, "link-confirm");
     return n;
@@ -1162,7 +1180,7 @@
     next.amends = { caseId: c.id, revision: c.revision, reason: String(reason).trim(), by: who && who.name || "", at: Date.now() };
     next.status = "draft"; next.signature = null; next.amendments = (c.amendments || []).concat([{ caseId: c.id, revision: c.revision, at: Date.now(), reason: String(reason).trim() }]);
     next.audit = []; next.revision = 0;
-    c.supersededBy = next.id;
+    next.createdAt = Date.now();
     return next;
   }
 

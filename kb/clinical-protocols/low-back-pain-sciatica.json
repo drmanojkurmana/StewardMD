@@ -1,0 +1,76 @@
+{
+ "id": "low-back-pain-sciatica",
+ "title": "Low back pain and sciatica (over 16s)",
+ "subject": "rheumatology-dermatology",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Primary care, outpatient clinic",
+ "aliases": [
+  "low back pain",
+  "mechanical low back pain",
+  "lumbago",
+  "acute back pain",
+  "back strain",
+  "sciatica",
+  "lumbar radiculopathy",
+  "back pain after lifting"
+ ],
+ "summary": "Exclude a serious cause first. Without red flags, do not image: X-ray or MRI is for specialist settings, and only if the result will change management. Encourage normal activity, consider exercise, and use an oral NSAID at the lowest effective dose for the shortest time. Do not use paracetamol alone, gabapentinoids or routine opioids (NICE NG59).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Exclude a serious cause",
+   "items": [
+    "Emergency: new leg weakness, numbness around the anus or genitals, urinary retention, or new bladder or bowel incontinence. Treat as possible cauda equina syndrome or cord compression: urgent MRI and spinal referral.",
+    "Look for cancer, infection (fever, immunosuppression, injecting drug use), fracture (trauma, osteoporosis, long-term steroids) and inflammatory disease such as spondyloarthritis.",
+    "Review the diagnosis again if symptoms are new or change."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Imaging",
+   "items": [
+    "Do not routinely offer imaging in a non-specialist setting, with or without sciatica.",
+    "In a specialist setting, consider imaging only if the result is likely to change management.",
+    "Suspected cauda equina syndrome, cancer, infection or fracture is different: image for that cause without delay."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Encourage normal activities and return to work. Give advice on self-management.",
+    "Consider a risk tool such as STarT Back: simple support if likely to recover quickly, more intensive support if at higher risk of a poor outcome.",
+    "Consider a group exercise programme. Manual therapy only as part of a package that includes exercise.",
+    "Low back pain: consider an oral NSAID after checking stomach, kidney, liver and heart risk and age. Think about gastroprotection. Lowest effective dose, shortest time.",
+    "Acute low back pain when an NSAID is contraindicated, not tolerated or has not worked: consider a weak opioid, with or without paracetamol.",
+    "Sciatica: NSAIDs have limited evidence of benefit; if used, lowest effective dose for the shortest time.",
+    "Acute severe sciatica: consider an epidural injection of local anaesthetic and steroid. Consider spinal decompression if non-surgical treatment fails and imaging matches the symptoms."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Do not offer",
+   "items": [
+    "Paracetamol alone for low back pain.",
+    "Opioids for chronic low back pain or chronic sciatica, and not routinely for acute low back pain.",
+    "Gabapentinoids or other antiepileptics for low back pain or sciatica. Oral steroids or benzodiazepines for sciatica.",
+    "SSRIs, SNRIs or tricyclic antidepressants for low back pain.",
+    "Belts, corsets, traction, TENS, therapeutic ultrasound or acupuncture. Spinal injections for low back pain without sciatica."
+   ]
+  }
+ ],
+ "drugs": [],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Low back pain and sciatica in over 16s: assessment and management (NG59)",
+   "year": 2026,
+   "url": "https://www.nice.org.uk/guidance/ng59"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

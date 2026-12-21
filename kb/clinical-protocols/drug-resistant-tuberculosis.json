@@ -1,0 +1,114 @@
+{
+ "id": "drug-resistant-tuberculosis",
+ "title": "Drug-resistant tuberculosis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "india",
+ "aliases": [
+  "Drug-resistant tuberculosis",
+  "mdr tb",
+  "multidrug resistant tuberculosis",
+  "drug resistant tb",
+  "DR-TB",
+  "MDR-TB",
+  "RR-TB",
+  "Pre-XDR TB",
+  "XDR-TB"
+ ],
+ "summary": "Confirm resistance with universal drug susceptibility testing (Xpert/LPA/liquid DST), refer immediately to a Nodal/District DR-TB Centre, and treat eligible MDR/RR-TB patients (>=14 yr) with the 6-month all-oral BPaLM regimen while monitoring QTc, CBC, and neuropathy.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Suspect in TB relapse, treatment failure (smear/culture positive at >=2 to 4 months), loss to follow-up, household DR-TB contact, or HIV-TB co-infection.",
+    "RR-TB: rifampicin resistant; MDR-TB: resistant to both isoniazid and rifampicin; Pre-XDR: MDR/RR-TB plus fluoroquinolone resistance; XDR-TB: Pre-XDR plus resistance to bedaquiline or linezolid.",
+    "Presents with persistent cough, fever, weight loss, or extrapulmonary disease failing first-line ATT."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Obtain sputum (or extrapulmonary sample) for Universal DST: Xpert MTB/RIF Ultra / TrueNat, First- & Second-line Line Probe Assay (FL-LPA, SL-LPA), and MGIT liquid culture DST.",
+    "Refer and link immediately to the NTEP Nodal/District DR-TB Centre (N/DDR-TBC) and notify on Nikshay.",
+    "Perform mandatory pre-treatment safety panel: 12-lead ECG (QTcF), serum K/Mg/Ca, CBC, LFT, RFT, TSH, HIV, pregnancy test, visual acuity/colour vision, and peripheral neuropathy check.",
+    "Implement airborne infection control (N95/surgical mask, ventilated room, contact tracing)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Xpert MTB/RIF Ultra, FL-LPA (H/R), SL-LPA (FQ), and liquid culture DST (Bdq, Lzd, Cfz, Dlm, Mfx, Lfx).",
+    "Baseline and monthly ECG (QTcF), CBC (linezolid myelosuppression), LFT, RFT, electrolytes, and monthly sputum smear/culture.",
+    "Ishihara colour vision, visual acuity, and Brief Peripheral Neuropathy Screen (linezolid toxicity)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line MDR/RR-TB (age >=14 yr, <1 month prior Bdq exposure, non-CNS/osteoarticular/disseminated): 26-week all-oral BPaLM (Bedaquiline + Pretomanid + Linezolid + Moxifloxacin); drop Moxifloxacin to BPaL (26 to 39 wk) if FQ-resistant.",
+    "Alternative 6-month regimen (WHO 2025, suitable for children & pregnancy): BDLLfxC (Bedaquiline, Delamanid, Linezolid, Levofloxacin, Clofazimine).",
+    "Shorter oral Bdq-containing regimen (9 to 11 mo) or Longer oral M/XDR-TB regimen (18 to 20 mo: Lfx, Bdq, Lzd, Cfz, Cs) for patients ineligible for BPaLM (e.g., CNS/miliary/skeletal DR-TB, extensive prior exposure).",
+    "Never add a single new drug to a failing regimen."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL confirmed or suspected DR-TB cases must be managed with a Nodal/District DR-TB Centre (N/DDR-TBC).",
+    "Urgent inpatient admission for QTcF >500 ms (or >60 ms rise), severe anaemia/thrombocytopenia (Hb <8 g/dL), optic neuritis, hepatotoxicity, severe haemoptysis, or respiratory failure."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Adding a single fluoroquinolone or second-line drug to a failing first-line ATT regimen (rapidly amplifies resistance).",
+    "Starting BPaLM without checking baseline QTcF, electrolytes, and pregnancy status, or co-prescribing strong CYP3A4 inducers (rifampicin/efavirenz).",
+    "Missing early linezolid optic neuropathy or peripheral neuropathy, monitor vision and sensation monthly."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "BPaLM (26 weeks, age >=14 yr; NOT for CNS, osteoarticular, or disseminated/miliary TB)",
+   "dose": "Bedaquiline 400 mg PO OD x 2 wk then 200 mg PO 3x/wk (wk 3-26) + Pretomanid 200 mg PO OD + Linezolid 600 mg PO OD + Moxifloxacin 400 mg PO OD. Add Pyridoxine (50 mg OD if 16-29 kg; 100 mg OD if >=30 kg per NTEP India)."
+  },
+  {
+   "name": "Toxicity/extension",
+   "dose": "Per NTEP India (2025/2026), if grade 3-4 linezolid toxicity (myelosuppression/neuropathy/optic neuritis) occurs after 9 consecutive weeks, reduce linezolid to 300 mg OD and extend BPaLM up to 39 wk (if FQ intolerance, drop Mfx -> BPaL and extend up to 39 wk). Note: WHO 2022 operational handbook reserves routine 26->39 wk extension wording for BPaL. Complete 26 wk within 30 wk (or 39 wk within 43 wk)."
+  },
+  {
+   "name": "Shorter oral Bdq regimen (9 to 11 mo)",
+   "dose": "4 to 6 mo Bdq(6m)-Lfx-Cfz-Eto-High-dose H-Z-E / 5 mo Lfx-Cfz-Z-E."
+  },
+  {
+   "name": "Child dose (<14 yr)",
+   "dose": "BPaLM is NOT approved <14 yr; use WHO 2025 BDLLfxC or weight-band all-oral regimens (Bdq, Delamanid, Lfx, Lzd, Cfz) at N/DDR-TBC."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Severe renal failure (SCr >3x ULN) is a relative contraindication to BPaLM; adjust Lfx, cycloserine, Z, and E by CrCl under specialist care."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Avoid pretomanid (BPaLM) and ethionamide (teratogenic <32 wk); use longer oral M/XDR regimen without ethionamide or WHO 2025 BDLLfxC under N/DDR-TBC + obstetric co-management."
+  }
+ ],
+ "sources": [
+  {
+   "org": "WHO",
+   "title": "Consolidated guidelines on tuberculosis. Module 4: treatment and care",
+   "year": 2025,
+   "url": "https://www.who.int/publications/i/item/9789240107243"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

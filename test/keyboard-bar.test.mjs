@@ -1,0 +1,21 @@
+import { readFileSync } from "node:fs";
+import assert from "node:assert";
+const kb = readFileSync(new URL("../keyboard-aware.js", import.meta.url), "utf8");
+const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
+assert.ok(pkg.dependencies["@capacitor/keyboard"], "keyboard plugin dependency present");
+assert.match(kb, /setAccessoryBarVisible\(\{ isVisible: false \}\)/, "accessory bar hidden");
+assert.match(kb, /smd_accessory_bar/, "opt-back-in kill switch");
+assert.match(kb, /plat !== "ios"/, "iOS only");
+assert.match(kb, /hideAccessoryBar\(\);\s+\/\/ retry every focus/, "retried on focus");
+assert.ok(index.includes("keyboard-aware.js?v=pm3-kbbar2"), "index token bumped");
+assert.ok(sw.includes("-kbbar2\""), "sw CACHE bumped");
+console.log("keyboard-bar assertions pass");
+
+const spm = readFileSync(new URL("../ios/App/CapApp-SPM/Package.swift", import.meta.url), "utf8");
+assert.ok(spm.includes('.package(name: "CapacitorKeyboard", path: "../../../node_modules/@capacitor/keyboard")'), "SPM package registered");
+assert.ok(spm.includes('.product(name: "CapacitorKeyboard", package: "CapacitorKeyboard")'), "SPM product linked");
+assert.match(kb, /isPluginAvailable\("Keyboard"\)/, "checks native registration");
+assert.match(kb, /barPending/, "retries until native confirms");
+console.log("keyboard-bar v2 assertions pass");

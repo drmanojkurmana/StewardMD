@@ -34,7 +34,6 @@
  * text colour and a white highlight (liquid-header.js glassFx). At rest it is hidden and the disc is drawn as always. */
 .pn-root .lqh-hero > .lqh-goo { z-index: -1; }
 .pn-root .lqh-hero > .lqh-goo circle, .pn-root .lqh-hero > .lqh-goo rect { fill: var(--pn-card); }
-/* The cards melt into the same clear liquid, in the cards' own colour. */
-.pn-root > .lqh-sheet-goo circle, .pn-root > .lqh-sheet-goo rect { fill: var(--pn-card); }
+/* PrepNucleus: melting scoped to the countdown hero (owner 2026-12-20). No sheet-goo layer over content below it. */
 .pn-root { --lqh-rim: color-mix(in srgb, var(--pn-text) 26%, transparent); }
 .pn-root .lqh-hero .pl-ring > svg, .pn-root .lqh-hero .pl-num, .pn-root .lqh-hero .pl-hs > * { will-change: transform, opacity; }

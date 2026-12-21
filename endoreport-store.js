@@ -44,7 +44,7 @@
         t.oncomplete = function () { res(out); };
         t.onerror = function () { rej(t.error || new Error("idb-tx")); };
         t.onabort = function () { rej(t.error || new Error("idb-abort")); };
-        out = fn(t);
+        try { out = fn(t); } catch (e) { t.abort(); rej(e); }
       });
     });
   }
@@ -130,20 +130,71 @@
         keyCache[c.id] = k;
         return enc(k, c, "case:" + c.id).then(function (box) {
           var rec = { id: c.id, key: w, box: box, updated: Date.now(), status: c.status, procedure: c.procedure, created: c.createdAt || Date.now(), purgeAt: purgeTime(c) };
-          return tx(["cases"], true, function (t) { t.objectStore("cases").put(rec); }).then(function () { audit("case-created", c.id, { status: c.status }); return rec; });
+          return tx(["cases"], true, function (t) { t.objectStore("cases").add(rec); }).then(function () { audit("case-created", c.id, { status: c.status }); return rec; });
         });
       });
     });
   }
+  function activePhotos(c) {
+    return c.photos.filter(function (p) { return p.status !== "removed"; });
+  }
+  function verifiedPhoto(id, p) {
+    if (!p.storeKey || p.caseId !== id) return Promise.reject(new Error("photo-owner"));
+    return getBlob(id, p.storeKey).then(function (bytes) {
+      if (!bytes || !bytes.length) throw new Error("photo-missing");
+      return bytes;
+    });
+  }
+  function createAmendment(from, next) {
+    var id = next.id, rows = [];
+    return loadCase(from.id).then(function (old) {
+      if (!old || old.status !== "signed" || old.revision !== from.revision ||
+          next.status !== "draft" || next.amends.caseId !== from.id || next.amends.revision !== old.revision ||
+          JSON.stringify(old.photos) !== JSON.stringify(next.photos)) throw new Error("invalid-amendment");
+      return newCaseKey();
+    }).then(function (key) {
+      return activePhotos(next).reduce(function (chain, p) {
+        return chain.then(function () {
+          return verifiedPhoto(from.id, p).then(function (bytes) {
+            var name = id + "-" + rows.length;
+            return enc(key, bytes, "blob:" + id + ":" + name).then(function (box) {
+              rows.push({ key:name, caseId:id, kind:"jpeg", box:box, size:bytes.length, at:Date.now() });
+              p.caseId = id; p.storeKey = name;
+            });
+          });
+        });
+      }, Promise.resolve()).then(function () {
+        next.photos.forEach(function (p) { if (p.status === "removed") { p.caseId=id; p.storeKey=null; } });
+        return Promise.all([wrap(key), enc(key, next, "case:" + id)]);
+      }).then(function (parts) {
+        return tx(["cases","blobs"], true, function (t) {
+          var cases=t.objectStore("cases"), read=cases.get(from.id);
+          read.onsuccess=function () {
+            if (!read.result || read.result.status !== "signed") { t.abort(); return; }
+            cases.add({id:id,key:parts[0],box:parts[1],updated:Date.now(),status:"draft",rev:next.revision,
+              procedure:next.procedure,created:Date.now(),purgeAt:purgeTime(next)});
+            rows.forEach(function (row) { t.objectStore("blobs").add(row); });
+          };
+        });
+      }).then(function () { keyCache[id]=key; audit("case-amended",id,{ revision:from.revision }); });
+    });
+  }
   function saveCase(c) {
-    return caseKey(c.id).then(function (k) {
+    c = JSON.parse(JSON.stringify(c));
+    var signed=c.status==="signed";
+    var check=signed ? Promise.all(activePhotos(c).map(function (p) { return verifiedPhoto(c.id,p); })) : Promise.resolve();
+    return check.then(function () { return caseKey(c.id); }).then(function (k) {
       return enc(k, c, "case:" + c.id).then(function (box) {
-        return tx(["cases"], true, function (t) {
+        return tx(signed ? ["cases","blobs"] : ["cases"], true, function (t) {
           var s = t.objectStore("cases");
           var g = s.get(c.id);
           g.onsuccess = function () {
             var rec = g.result; if (!rec) { t.abort(); return; }
-            if (rec.status === "signed" && c.status === "signed" && rec.rev != null && c.revision !== rec.rev) { t.abort(); return; }   // a signed record is not rewritten
+            if (rec.status === "signed" || (rec.rev != null && c.revision < rec.rev)) { t.abort(); return; }
+            if (signed) activePhotos(c).forEach(function (p) {
+              var r=t.objectStore("blobs").get(p.storeKey);
+              r.onsuccess=function () { if (!r.result || r.result.caseId!==c.id) t.abort(); };
+            });
             rec.box = box; rec.updated = Date.now(); rec.status = c.status; rec.rev = c.revision; rec.purgeAt = purgeTime(c);
             s.put(rec);
           };
@@ -183,7 +234,7 @@
   function putBlob(caseId, key, bytes, kind) {
     return caseKey(caseId).then(function (k) {
       return enc(k, bytes, "blob:" + caseId + ":" + key).then(function (box) {
-        return tx(["blobs"], true, function (t) { t.objectStore("blobs").put({ key: key, caseId: caseId, kind: kind || "jpeg", box: box, size: bytes.byteLength || bytes.length || 0, at: Date.now() }); });
+        return tx(["blobs"], true, function (t) { t.objectStore("blobs").add({ key: key, caseId: caseId, kind: kind || "jpeg", box: box, size: bytes.byteLength || bytes.length || 0, at: Date.now() }); });
       });
     }).then(function () { return key; });
   }
@@ -194,11 +245,16 @@
     });
   }
   function deleteBlob(caseId, key) {
-    return tx(["blobs"], true, function (t) {
-      var s = t.objectStore("blobs"), g = s.get(key);
-      g.onsuccess = function () { if (g.result && g.result.caseId === caseId) s.delete(key); };
+    return tx(["cases","blobs"], true, function (t) {
+      var owner=t.objectStore("cases").get(caseId);
+      owner.onsuccess=function () {
+        if (!owner.result || owner.result.status==="signed") { t.abort(); return; }
+        var s=t.objectStore("blobs"), g=s.get(key);
+        g.onsuccess=function () { if (g.result && g.result.caseId===caseId) s.delete(key); };
+      };
     });
   }
+
 
   /* ---------------- crash recovery ---------------- */
   // The case open on the capture screen. Recovery asks for app authentication and the patient check again.
@@ -239,7 +295,7 @@
 
   G.ENDOREPORT_STORE = {
     open: open, mode: function () { return mode || (secure() ? "keychain" : "device-key"); }, masterKey: masterKey,
-    createCase: createCase, saveCase: saveCase, loadCase: loadCase, listCases: listCases, deleteCase: deleteCase,
+    createAmendment:createAmendment, createCase: createCase, saveCase: saveCase, loadCase: loadCase, listCases: listCases, deleteCase: deleteCase,
     putBlob: putBlob, getBlob: getBlob, deleteBlob: deleteBlob, setActive: setActive, getActive: getActive,
     getSetting: getSetting, setSetting: setSetting, purge: purge, wipe: wipe, forget: forget, audit: audit, auditLines: auditLines, DRAFT_DAYS: DRAFT_DAYS
   };

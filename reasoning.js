@@ -3939,7 +3939,7 @@
       var h = null; ((window.HOSPITAL && window.HOSPITAL.list) || []).forEach(function (x) { if (x.id === id) h = x; });
       if (!h || h.hasPolicy || h.abg || h.abgScope || h.type === "region" || h.type === "study" || h.type === "network" || h.type === "local" || h.id === "ICMR") return;
       var name = h.name || h.short || "my hospital";
-      var go = window.confirm("StewardMD doesn't yet hold the local antimicrobial policy / antibiogram for " + name + ".\n\nWould you like to email it so we can add your hospital? This opens your mail app addressed to Support@StewardMD.in: attach your latest antibiogram PDF before sending.");
+      var go = window.confirm("StewardMD doesn't yet hold the local antimicrobial policy / antibiogram for " + name + ".\n\nWould you like to email it so we can add your hospital? This opens your mail app addressed to Hello@MaiKnowledge.com: attach your latest antibiogram PDF before sending.");
       if (!go) return;
       var subject = "StewardMD: Local antibiogram upload (" + name + ")";
       var body = "Hi StewardMD Support Team,\n\nI would like StewardMD to support my hospital's local antimicrobial policy / antibiogram.\n\nHospital: " + name + "\nCity / location: \nDepartment / unit: \n\nI have attached our latest local antibiogram / antibiotic policy PDF.\n(Please attach the PDF before sending.)\n\nThank you!";
@@ -3949,7 +3949,7 @@
         window.SMD_NATIVE.share({ title: subject, text: body, dialogTitle: "Email antibiogram" }).catch(function () {});
         return;
       }
-      window.location.href = "mailto:Support@StewardMD.in?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:Hello@MaiKnowledge.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     } catch (e) {}
   }
 
@@ -6431,7 +6431,7 @@
     var tile = function (b) { return f(_libState.branch === b, "br", b, '<span class="kblib-tile-icon" aria-hidden="true">' + rIco("book") + '</span><span>' + esc(b) + '</span><small>' + seen[b].toLocaleString() + ' entries</small>'); };
     sec.innerHTML =
       '<header class="kblib-intro">' + kbBannerHTML() + '<h1>Find any disease</h1><p><strong>' + (entries.length >= 4800 ? '4,800+ diseases' : entries.length.toLocaleString() + ' disease entries') + '</strong> across ' + branches.length + ' medical branches.</p></header>' +
-      kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease, symptom or clinical detail", _libState.q) +
+      kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease or symptom", _libState.q) +
       '<div class="kblib-try" id="kblibTry"' + (_libState.q ? ' hidden' : '') + '><span>Try</span>' + ["Meningitis", "Sepsis", "Dengue", "DKA", "Heart failure"].map(function (q) { return '<button type="button" data-kbtry="' + q + '">' + q + '</button>'; }).join("") + '</div>' +
       kbPersonalHTML(entries) +
       ((window.SMD_IMGLIB && window.SMD_IMGLIB.enabled()) ? '<button type="button" class="kblib-imglib" id="kblibImgLib"><span class="kblib-imglib-t">Image Library</span><small>Every captioned image in the app, by system</small></button>' : '') +
@@ -7321,7 +7321,7 @@
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       if (!pkg) return Promise.resolve({ error: "no-package" });
       try { if (window.SMD_MaiK && SMD_MaiK.sourceList && !pkg.sources) pkg.sources = SMD_MaiK.sourceList(pkg); } catch (e) {}
-      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined });
+      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined });
       // A 429 with reason "rate" is a transient 3s throttle, NOT a usage cap — retry ONCE
       // silently after the window so a fast follow-up never surfaces "usage limit reached".
       /* A refusal of a call that went out WITHOUT the sign-in token is retried once with a fresh one
@@ -7445,9 +7445,8 @@
        *     ABANDONING the stream instead of waiting for it to die. A leaked request is survivable;
        *     a clinician staring at a spinner is not.
        *
-       * Reversible: localStorage smd_maik_native_stream="0" restores the fetch-then-replay behaviour.
+       * Streaming has no off switch (owner, 2026-12-20).
        */
-      var nativeStreamOn = (function () { try { return localStorage.getItem("smd_maik_native_stream") !== "0"; } catch (e) { return true; } })();
       // .bind(window): an unbound fetch throws "Illegal invocation" - native-bridge.js:631 binds it the same way.
       var pristine = (typeof window !== "undefined" && typeof window.CapacitorWebFetch === "function") ? window.CapacitorWebFetch.bind(window) : null;
       // `|| !pristine` restores what the block comment above still promises: with no pristine fetch
@@ -7455,14 +7454,14 @@
       // bridge. Behaviour-preserving - a null sfetch already fell back at the !sfetch check ~100
       // lines below - but it says so HERE, next to the reasoning, and stops us doing a page of
       // stream setup we are about to throw away. (test/maik-native-stream.test.mjs asserts it.)
-      if (isNative && (!nativeStreamOn || !pristine)) return fallback();
+      if (isNative && !pristine) return fallback();
       var sfetch = isNative ? pristine : ((typeof fetch === "function") ? fetch : null);
       // Remember a native stream failure for the session so we don't keep paying the probe timeout.
       // Time-boxed, NOT a session-long latch: one transient stream failure (a flaky first request,
       // a momentary CORS/WebKit hiccup) must not force EVERY later query onto the slower whole-answer
       // fetch for the whole session. We record WHEN it failed and re-probe streaming after a cooldown.
       function nsBad(set) {
-        var COOL = 180000;   // 3 min — after this, try the pristine SSE stream again
+        var COOL = 30000;   // skips a dead stream's 12 s probe on an immediate re-ask, no longer (owner, 2026-12-20)
         try {
           if (set === undefined) { var t = +sessionStorage.getItem("smd_maik_nstream_bad") || 0; return t > 0 && (Date.now() - t) < COOL; }
           if (set) sessionStorage.setItem("smd_maik_nstream_bad", String(Date.now()));
@@ -7484,7 +7483,7 @@
        * costs one short watchdog and nothing more, instead of 25 seconds. Use the PRISTINE XHR:
        * CapacitorHttp patches the global one to buffer through the native bridge.
        *
-       * Worst case is now ~4s + the normal whole-answer fetch, and it is remembered for 3 minutes
+       * Worst case is now ~4s + the normal whole-answer fetch, and it is remembered for 30 seconds
        * (nsBad) so a device where this does not stream pays the probe once, not once per question.
        */
       if (isNative) {
@@ -7554,7 +7553,7 @@
             try { xhr.timeout = NX_TOTAL; } catch (e) {}
             armx(NX_FIRST);
             try {
-              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined }));
+              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined }));
             } catch (e) { nsBad(true); settle(fallback()); }
           });
         });
@@ -7589,7 +7588,7 @@
       });
       var attempt = aiHeaders().then(function (h) {
         var hh = Object.assign({}, h, { "Accept": "text/event-stream" });
-        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined }), signal: ctrl.signal });
+        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined }), signal: ctrl.signal });
       }).then(function (r) {
         var ct = (r.headers && r.headers.get("Content-Type")) || "";
         if (!r.ok || !r.body || ct.indexOf("text/event-stream") < 0) { done(); if (isNative) nsBad(true); return fallback(); }
@@ -7796,6 +7795,20 @@
     },
     // Crop of the original capture (normalized region, optional scale / maxLong) as a JPEG data URL, or null.
     cropImage: function (dataUrl, region) { return smdCropDataUrl(dataUrl, region); },
+    // A PDF page's own text layer (vendor/rust-pdf, read on this phone): the same on-device parser that
+    // readImageLocal runs over OCR text, with no picture and no OCR. Never uploads. Vitals are not
+    // auto-filled from flattened text, exactly as for OCR text without boxes.
+    readTextLocal: function (text, kind) {
+      var monitorKind = /^(?:monitor|vitals|all)$/.test(String(kind));
+      var lines = String(text == null ? "" : text).split(/\n+/).map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+      // The parser was written for OCR text, where PaCO₂ reads as PaCO2 and Na⁺ as Na+: fold those three marks
+      // for the parser only (the lines shown keep the PDF's own characters). Not a full NFKC fold: HCO₃ must stay
+      // HCO₃, or "Bicarbonate (HCO3-) 18" reads as 3.
+      var flat = lines.join("\n").replace(/\u2082/g, "2").replace(/\u207a/g, "+").replace(/\u207b/g, "-");
+      var f0 = parseFieldsOnDevice(flat, kind, []) || {};
+      if (kind === "all") delete f0.vitals; else if (monitorKind) f0 = {};
+      return Object.keys(f0).length ? { mode: "fields", fields: f0, lines: lines, boxes: [], source: "pdf-text" } : { mode: "lines", lines: lines, boxes: [], source: "pdf-text" };
+    },
     // Private Device OCR — device only, NEVER uploads. Native OCR (Apple Vision / ML Kit
     // bridge) → on-device field parse (labels + reading order preserved) + recognized lines
     // for tap-to-fill. Resolves { mode, fields, lines, source } | { error }.

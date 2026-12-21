@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "version": "484b285ca6d5",
- "count": 257,
+ "version": "9d285e5b2c8c",
+ "count": 456,
  "subjects": [
   {
    "key": "emergency",
    "label": "Emergency and Resuscitation",
-   "count": 11
+   "count": 12
   },
   {
    "key": "critical-care",
@@ -16,77 +16,77 @@
   {
    "key": "cardiology",
    "label": "Cardiology",
-   "count": 20
+   "count": 28
   },
   {
    "key": "respiratory",
    "label": "Respiratory Medicine",
-   "count": 13
+   "count": 22
   },
   {
    "key": "infectious-disease",
    "label": "Infectious Diseases",
-   "count": 38
+   "count": 61
   },
   {
    "key": "gastroenterology",
    "label": "Gastroenterology and Hepatology",
-   "count": 19
+   "count": 25
   },
   {
    "key": "nephrology",
    "label": "Nephrology and Electrolytes",
-   "count": 10
+   "count": 15
   },
   {
    "key": "endocrinology",
    "label": "Endocrinology and Diabetes",
-   "count": 16
+   "count": 22
   },
   {
    "key": "neurology",
    "label": "Neurology",
-   "count": 14
+   "count": 26
   },
   {
    "key": "toxicology",
    "label": "Toxicology and Envenomation",
-   "count": 11
+   "count": 24
   },
   {
    "key": "haematology-oncology",
    "label": "Haematology and Oncology",
-   "count": 12
+   "count": 26
   },
   {
    "key": "rheumatology-dermatology",
    "label": "Rheumatology and Dermatology",
-   "count": 11
+   "count": 31
   },
   {
    "key": "psychiatry",
    "label": "Psychiatry",
-   "count": 8
+   "count": 19
   },
   {
    "key": "obstetrics-gynaecology",
    "label": "Obstetrics and Gynaecology",
-   "count": 15
+   "count": 27
   },
   {
    "key": "paediatrics",
    "label": "Paediatrics and Neonatology",
-   "count": 26
+   "count": 49
   },
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 11
+   "count": 29
   },
   {
    "key": "urology",
    "label": "Urology",
-   "count": 4
+   "count": 9
   },
   {
    "key": "anaesthesia",
@@ -96,22 +96,69 @@
   {
    "key": "ophthalmology-ent",
    "label": "Ophthalmology and ENT",
-   "count": 7
+   "count": 20
   }
  ],
  "bases": [
   {
    "key": "international",
    "label": "International",
-   "count": 224
+   "count": 414
   },
   {
    "key": "india",
    "label": "India",
-   "count": 33
+   "count": 42
   }
  ],
  "protocols": [
+  {
+   "id": "abdominal-trauma",
+   "title": "Abdominal trauma",
+   "subject": "surgery-trauma",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Abdominal trauma",
+    "Blunt abdominal trauma",
+    "Penetrating abdominal trauma",
+    "Splenic injury",
+    "Liver laceration",
+    "Haemoperitoneum"
+   ],
+   "summary": "Follow ATLS primary survey (ABCDE) immediately; haemodynamically unstable blunt trauma with a positive eFAST, or penetrating trauma with peritonitis, evisceration, or hypotension, goes straight to emergency laparotomy (never to the CT scanner), while stable patients undergo contrast CT abdomen/pelvis for non-operative vs operative planning.",
+   "sources": [
+    "WSES 2017",
+    "Wolters Kluwer 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "abdominal-tuberculosis",
+   "title": "Abdominal tuberculosis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "Abdominal tuberculosis",
+    "abdominal tb",
+    "intestinal tuberculosis",
+    "peritoneal tuberculosis",
+    "GI TB",
+    "Intestinal TB",
+    "Peritoneal TB",
+    "TB peritonitis",
+    "Ileocaecal TB",
+    "Koch's abdomen"
+   ],
+   "summary": "Rule out surgical emergencies (perforation, obstruction, massive bleed) first, obtain tissue or ascitic fluid for Xpert MTB/RIF before starting therapy, and treat drug-susceptible disease with 6 months of daily ATT (2HRZE/4HRE).",
+   "sources": [
+    "INDEX-TB 2017"
+   ],
+   "status": "ai_drafted"
+  },
   {
    "id": "accidental-hypothermia",
    "title": "Accidental hypothermia (adult)",
@@ -166,6 +213,25 @@
    "sources": [
     "American Academy of Dermatology 2024",
     "NICE 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acromegaly",
+   "title": "Acromegaly",
+   "subject": "endocrinology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Acromegaly",
+    "Growth hormone excess",
+    "GH-secreting pituitary adenoma",
+    "Gigantism"
+   ],
+   "summary": "Screen with age- and sex-matched serum IGF-1 (never random GH), confirm with an oral glucose tolerance test showing failure of GH suppression, localise the pituitary adenoma on contrast MRI sella, and refer for first-line transsphenoidal surgical resection while screening for cardiac, sleep apnoea, diabetes, and colonic complications.",
+   "sources": [
+    "Nat Rev Endocrinol 2025"
    ],
    "status": "ai_drafted"
   },
@@ -386,6 +452,24 @@
     "NICE 2024",
     "ICMR 2022",
     "IDSA 2004"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acute-bronchitis",
+   "title": "Acute bronchitis",
+   "subject": "respiratory",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Acute bronchitis",
+    "Chest cold",
+    "Acute tracheobronchitis"
+   ],
+   "summary": "Rule out pneumonia first by checking vital signs and lung auscultation, reassure the patient that acute bronchitis is >90% viral and lasts 2 to 3 weeks, and avoid routine antibiotics.",
+   "sources": [
+    "CHEST 2020"
    ],
    "status": "ai_drafted"
   },
@@ -617,6 +701,29 @@
    "status": "ai_drafted"
   },
   {
+   "id": "acute-glomerulonephritis-and-iga-nephropathy",
+   "title": "Acute glomerulonephritis and IgA nephropathy",
+   "subject": "nephrology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Acute glomerulonephritis and IgA nephropathy",
+    "acute glomerulonephritis",
+    "iga nephropathy",
+    "IgAN",
+    "Berger disease",
+    "RPGN",
+    "Nephritic syndrome",
+    "Synpharyngitic haematuria"
+   ],
+   "summary": "Recognise acute glomerulonephritis by dysmorphic haematuria/RBC casts, hypertension, oedema, and rising creatinine; screen urgently for Rapidly Progressive GN (RPGN, needs immediate nephrology biopsy and IV pulse steroids).",
+   "sources": [
+    "KDIGO 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "acute-infectious-diarrhoea-adult",
    "title": "Acute infectious diarrhoea and dysentery (adult)",
    "subject": "infectious-disease",
@@ -703,6 +810,28 @@
     "KDIGO 2012",
     "KDIGO 2026",
     "KDIGO 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acute-leukaemia-first-steps",
+   "title": "Acute leukaemia: first steps",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Acute leukaemia: first steps",
+    "acute leukaemia",
+    "acute leukemia",
+    "AML",
+    "APL",
+    "Acute myeloid leukaemia",
+    "Acute lymphoblastic leukaemia"
+   ],
+   "summary": "Treat as an urgent haematologic emergency: inspect the peripheral smear immediately (if Auer rods/promyelocytes suggest APL, start oral ATRA TODAY to prevent fatal brain haemorrhage), manage febrile neutropenia within 1 hour, prevent tumour lysis syndrome with IV hydration plus allopurinol/rasburicase, and refer immediately to tertiary haematology/oncology.",
+   "sources": [
+    "BSH 2025"
    ],
    "status": "ai_drafted"
   },
@@ -812,6 +941,24 @@
     "AAP 2013",
     "AAP 2021",
     "AAFP 2013"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acute-otitis-media-adult",
+   "title": "Acute otitis media in adults",
+   "subject": "ophthalmology-ent",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Acute otitis media in adults",
+    "Adult AOM",
+    "Acute middle ear infection"
+   ],
+   "summary": "Confirm acute bulging tympanic membrane on otoscopy, give prompt analgesia plus high-dose oral amoxicillin (or amoxicillin-clavulanate if recent antibiotics/severe), and evaluate any adult with persistent unilateral effusion for a nasopharyngeal mass.",
+   "sources": [
+    "American Academy of Pediatrics 2013"
    ],
    "status": "ai_drafted"
   },
@@ -1012,6 +1159,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "acute-rheumatic-fever",
+   "title": "Acute rheumatic fever",
+   "subject": "cardiology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "acute rheumatic fever",
+    "rheumatic fever",
+    "sydenham chorea",
+    "rheumatic carditis",
+    "migratory joint pain after sore throat"
+   ],
+   "summary": "Clear the streptococcus with one IM dose of benzathine benzylpenicillin (450,000 units below 10 kg, 600,000 units from 10 to below 20 kg, 1,200,000 units from 20 kg), do an ECG and echocardiogram, and treat joint pain with naproxen once the diagnosis is confirmed. Then give benzathine benzylpenicillin every 28 days to prevent recurrence (Australian guideline, October 2026).",
+   "sources": [
+    "RHDAustralia, Menzies School of Health Research 2026",
+    "Australian Prescriber 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "acute-rhinosinusitis",
    "title": "Acute rhinosinusitis (adult)",
    "subject": "ophthalmology-ent",
@@ -1062,6 +1230,26 @@
    "sources": [
     "American College of Gastroenterology 2025",
     "British Society of Gastroenterology 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acute-transverse-myelitis",
+   "title": "Acute transverse myelitis",
+   "subject": "neurology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Acute transverse myelitis",
+    "Transverse myelitis",
+    "Acute myelopathy",
+    "LETM",
+    "Longitudinally extensive transverse myelitis"
+   ],
+   "summary": "Perform an EMERGENCY contrast MRI of the entire spine first to exclude compressive myelopathy (epidural abscess, tumour, disc), then initiate high-dose IV methylprednisolone (1 g/day x 3 to 5 days) promptly while testing for NMOSD (AQP4-IgG), MOGAD (MOG-IgG), MS, and infectious/nutritional mimics.",
+   "sources": [
+    "AAN 2011"
    ],
    "status": "ai_drafted"
   },
@@ -1125,6 +1313,48 @@
    "status": "ai_drafted"
   },
   {
+   "id": "acute-vertigo-and-vestibular-neuritis",
+   "title": "Acute vertigo and vestibular neuritis",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Acute vertigo and vestibular neuritis",
+    "acute vertigo",
+    "vestibular neuritis",
+    "Acute vestibular syndrome",
+    "Vestibular neuronitis",
+    "Labyrinthitis"
+   ],
+   "summary": "Always rule out a posterior-circulation (brainstem/cerebellar) stroke first using the HINTS exam and gait/neurological assessment; treat benign vestibular neuritis with short-term vestibular suppressants (<=3 days only!), a brief oral corticosteroid taper, and early vestibular rehabilitation, and treat BPPV with the Epley manoeuvre.",
+   "sources": [
+    "SAEM 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "adhd-and-autism",
+   "title": "ADHD and autism",
+   "subject": "paediatrics",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "ADHD and autism",
+    "adhd",
+    "autism",
+    "Autism spectrum disorder",
+    "Neurodevelopmental disorders",
+    "Hyperkinetic disorder"
+   ],
+   "summary": "Screen early using validated tools (M-CHAT-R/F for autism at 18 & 24 months; Vanderbilt/Conners for ADHD) and start behavioural, speech, and occupational therapy immediately without waiting for a formal label; for ADHD >=6 years, combine parent/school behavioural therapy with stimulant or non-stimulant medication.",
+   "sources": [
+    "American Academy of Pediatrics 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "adrenal-crisis",
    "title": "Adrenal crisis",
    "subject": "endocrinology",
@@ -1179,6 +1409,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "alcohol-dependence-after-withdrawal",
+   "title": "Alcohol dependence after withdrawal",
+   "subject": "psychiatry",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Alcohol dependence after withdrawal",
+    "alcohol dependence",
+    "alcohol use disorder",
+    "Anti-craving therapy",
+    "Alcohol rehabilitation"
+   ],
+   "summary": "Detoxification alone has a >80% relapse rate without ongoing relapse-prevention treatment, immediately after acute withdrawal resolves, combine psychosocial support (CBT, Motivational Enhancement Therapy, AA/peer groups, family engagement).",
+   "sources": [
+    "APA 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "alcohol-withdrawal",
    "title": "Alcohol withdrawal and delirium tremens",
    "subject": "psychiatry",
@@ -1206,6 +1456,64 @@
    "status": "ai_drafted"
   },
   {
+   "id": "allergic-bronchopulmonary-aspergillosis",
+   "title": "Allergic bronchopulmonary aspergillosis",
+   "subject": "respiratory",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Allergic bronchopulmonary aspergillosis",
+    "ABPA",
+    "Aspergillus hypersensitivity"
+   ],
+   "summary": "Suspect ABPA in every patient with difficult-to-control asthma or cystic fibrosis (especially in India where ABPA is frequently misdiagnosed as smear-negative TB!); diagnose via elevated Aspergillus fumigatus-specific IgE (>0.35 kUA/L), total serum IgE >=500 IU/mL, eosinophilia, and central bronchiectasis/high-attenuation mucus on HRCT.",
+   "sources": [
+    "ISHAM 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "allergic-rhinitis",
+   "title": "Allergic rhinitis",
+   "subject": "respiratory",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Allergic rhinitis",
+    "Hay fever",
+    "Perennial allergic rhinitis",
+    "Allergic rhinosinusitis"
+   ],
+   "summary": "Intranasal corticosteroids (fluticasone, mometasone) are the single most effective first-line therapy for persistent or moderate-to-severe allergic rhinitis (superior to oral antihistamines for nasal congestion!), paired with saline nasal irrigation and allergen avoidance.",
+   "sources": [
+    "AAO-HNS 2015"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "alopecia-areata-and-hair-loss",
+   "title": "Alopecia areata and hair loss",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Alopecia areata and hair loss",
+    "hair loss",
+    "Alopecia areata",
+    "Patchy hair loss",
+    "Androgenetic alopecia",
+    "Telogen effluvium"
+   ],
+   "summary": "First distinguish non-scarring hair loss (alopecia areata, telogen effluvium, androgenetic alopecia, tinea capitis) from scarring alopecia (shiny obliterated follicles, requires urgent dermatology biopsy to prevent permanent loss).",
+   "sources": [
+    "British Association of Dermatologists 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "aluminium-phosphide-poisoning",
    "title": "Aluminium phosphide (celphos) poisoning",
    "subject": "toxicology",
@@ -1227,6 +1535,25 @@
     "ISCCM 2024",
     "Indian J Crit Care Med (Farahani et al.) 2016",
     "BMC Pharmacol Toxicol (Shaker et al.) 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "amoebic-liver-abscess",
+   "title": "Amoebic liver abscess",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Amoebic liver abscess",
+    "Hepatic amoebiasis",
+    "Entamoeba histolytica liver abscess"
+   ],
+   "summary": "Treat amoebic liver abscess immediately with a tissue amoebicide (Metronidazole 7 to 10 days or Tinidazole 3 days) ALWAYS followed by a luminal amoebicide (Paromomycin or Diloxanide furoate) to eradicate intestinal cysts and prevent relapse.",
+   "sources": [
+    "Oxford University Press 2021",
+    "McGraw Hill 2022"
    ],
    "status": "ai_drafted"
   },
@@ -1290,6 +1617,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "anal-fissure",
+   "title": "Anal fissure (adult)",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "anal fissure",
+    "fissure in ano",
+    "acute anal fissure",
+    "chronic anal fissure",
+    "anal tear",
+    "painful defecation with bleeding"
+   ],
+   "summary": "Acute fissure (under 6 weeks): warm sitz baths, more fibre and water until stools are soft, and pain relief. Chronic fissure: topical calcium channel blocker (nifedipine 0.3% with lidocaine 1.5%) or glyceryl trinitrate 0.4%. Consider surgery only after at least 6 weeks of failed treatment (SIUCP 2023).",
+   "sources": [
+    "Italian Unitary Society of Colon-Proctology (SIUCP) 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "anaphylaxis",
    "title": "Anaphylaxis (adults and children)",
    "subject": "emergency",
@@ -1311,6 +1659,30 @@
     "Resuscitation Council UK 2021",
     "World Allergy Organization 2020",
     "Resuscitation Council UK 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "anca-vasculitis",
+   "title": "ANCA vasculitis",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "ANCA vasculitis",
+    "wegener's granulomatosis",
+    "anca associated vasculitis",
+    "GPA",
+    "Wegener granulomatosis",
+    "MPA",
+    "Microscopic polyangiitis",
+    "EGPA",
+    "Churg-Strauss"
+   ],
+   "summary": "Suspect ANCA-associated vasculitis urgently in any patient with rapidly progressive glomerulonephritis (haematuria + rising creatinine), haemoptysis/diffuse alveolar haemorrhage, chronic crusting sinusitis, or mononeuritis multiplex.",
+   "sources": [
+    "KDIGO 2024"
    ],
    "status": "ai_drafted"
   },
@@ -1375,6 +1747,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "ankylosing-spondylitis",
+   "title": "Ankylosing spondylitis",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Ankylosing spondylitis",
+    "Axial spondyloarthritis",
+    "axSpA",
+    "Radiographic axSpA",
+    "Non-radiographic axSpA",
+    "Bechterew disease"
+   ],
+   "summary": "Suspect axial spondyloarthritis in adults <45 years with >=3 months of inflammatory back pain (insidious onset, morning stiffness >30 min, improves with exercise, worsens with rest); start full-dose NSAIDs + daily spinal mobility physiotherapy first-line, and escalate early to TNF or IL-17 inhibitors (after mandatory TB/HBV screening) for active axial disease.",
+   "sources": [
+    "ASAS and EULAR 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "anticoagulant-associated-bleeding",
    "title": "Anticoagulant-associated bleeding: reversal",
    "subject": "haematology-oncology",
@@ -1398,12 +1791,14 @@
     "heparin reversal",
     "acenocoumarol"
    ],
-   "summary": "Classify the bleed; for major or critical-site bleeding stop the anticoagulant and reverse it: warfarin with vitamin K 5 to 10 mg IV plus 4-factor PCC dosed by INR, dabigatran with idarucizumab 5 g, factor Xa inhibitors with 4F-PCC (andexanet is largely unavailable), and heparins with protamine.",
+   "summary": "Classify the bleed; for major or critical-site bleeding stop the anticoagulant and reverse it: warfarin with vitamin K 5 mg IV (US guidance 5 to 10 mg) plus 4-factor PCC dosed by INR, dabigatran with idarucizumab 5 g, factor Xa inhibitors with 4F-PCC (andexanet is largely unavailable), and heparins with protamine.",
    "sources": [
     "American College of Cardiology 2020",
     "European Heart Rhythm Association 2021",
     "Neurocritical Care Society / SCCM 2016",
-    "AABB 2025"
+    "AABB 2025",
+    "British Committee for Standards in Haematology 2013",
+    "British Committee for Standards in Haematology 2011"
    ],
    "status": "ai_drafted"
   },
@@ -1458,6 +1853,24 @@
    "sources": [
     "ESC / EACTS 2025",
     "ESC 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "aplastic-anaemia",
+   "title": "Aplastic anaemia",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Aplastic anaemia",
+    "Severe aplastic anaemia",
+    "Bone marrow failure"
+   ],
+   "summary": "Admit urgently for neutropenic fever or severe bleeding, confirm hypocellular marrow (<25% cellularity) by bone marrow biopsy while excluding leukaemia, B12/folate deficiency, PNH, and inherited syndromes, use ONLY irradiated leucodepleted blood products (never from family donors!), and refer immediately for matched-sibling HSCT (<40 yr) or horse ATG plus cyclosporine plus eltrombopag.",
+   "sources": [
+    "BSH 2024"
    ],
    "status": "ai_drafted"
   },
@@ -1610,6 +2023,87 @@
    "status": "ai_drafted"
   },
   {
+   "id": "autoimmune-haemolytic-anaemia",
+   "title": "Autoimmune haemolytic anaemia",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Autoimmune haemolytic anaemia",
+    "AIHA",
+    "Warm AIHA",
+    "Cold agglutinin disease",
+    "Coombs-positive haemolytic anaemia",
+    "Evans syndrome"
+   ],
+   "summary": "Confirm AIHA by haemolytic markers (high reticulocytes, elevated LDH & indirect bilirubin, undetectable haptoglobin, spherocytes on smear) PLUS a positive Direct Antiglobulin Test (DAT/Coombs); start oral Prednisolone (1 mg/kg/day) immediately for Warm AIHA (with Folic acid + early Rituximab if severe/secondary).",
+   "sources": [
+    "Blood Rev 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "autoimmune-hepatitis",
+   "title": "Autoimmune hepatitis",
+   "subject": "gastroenterology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Autoimmune hepatitis",
+    "AIH",
+    "Type 1 AIH",
+    "Type 2 AIH",
+    "Autoimmune chronic active hepatitis"
+   ],
+   "summary": "Suspect autoimmune hepatitis in unexplained acute or chronic transaminitis with elevated serum IgG and positive autoantibodies (ANA/ASMA in Type 1; anti-LKM1 in Type 2) after excluding viral hepatitis, Wilson disease, and drugs.",
+   "sources": [
+    "AASLD 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "bedwetting",
+   "title": "Bedwetting",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Bedwetting",
+    "Nocturnal enuresis",
+    "Primary monosymptomatic nocturnal enuresis",
+    "Enuresis"
+   ],
+   "summary": "First rule out secondary causes (UTI, diabetes mellitus/insipidus, constipation, daytime LUTS, or spinal dysraphism) with a focused history, exam, and urinalysis; for primary monosymptomatic bedwetting in children >=5 to 6 years, reassure without punishment, treat constipation, and use an enuresis alarm (best long-term cure) or oral desmopressin.",
+   "sources": [
+    "NICE 2010"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "bee-and-wasp-sting",
+   "title": "Bee and wasp sting",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Bee and wasp sting",
+    "bee sting",
+    "wasp sting",
+    "Hymenoptera sting",
+    "Hornet sting",
+    "Honeybee sting"
+   ],
+   "summary": "Screen immediately for anaphylaxis (airway swelling, wheeze, hypotension, diffuse urticaria), give Intramuscular Adrenaline (0.3 to 0.5 mg into anterolateral thigh) FIRST without delay; remove honeybee stingers promptly by scraping/flicking, treat uncomplicated local reactions with ice, oral antihistamines, and analgesia, and admit mass stings (>20 to 50 stings) for rhabdomyolysis, haemolysis.",
+   "sources": [
+    "AAAAI and ACAAI 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "bells-palsy",
    "title": "Bell's palsy (adult)",
    "subject": "neurology",
@@ -1682,9 +2176,6 @@
     "finasteride",
     "dutasteride",
     "5-ARI",
-    "acute urinary retention",
-    "AUR",
-    "TWOC",
     "TURP",
     "HoLEP"
    ],
@@ -1692,6 +2183,91 @@
    "sources": [
     "American Urological Association (AUA) 2023",
     "European Association of Urology (EAU) 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "benzodiazepine-overdose",
+   "title": "Benzodiazepine overdose",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "benzodiazepine poisoning",
+    "BZD overdose",
+    "Sedative-hypnotic overdose"
+   ],
+   "summary": "Isolated oral benzodiazepine overdose is rarely fatal if the airway is protected, manage primarily with supportive care (ABCDE, oxygen, airway positioning/intubation if apnoeic, and IV fluids), ALWAYS screen for lethal co-ingestants (opioids, alcohol, paracetamol, TCAs), and AVOID routine Flumazenil because it precipitates refractory seizures and arrhythmias in chronic users or mixed overdoses.",
+   "sources": [
+    "McGraw Hill 2019",
+    "Wolters Kluwer 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "beta-thalassaemia",
+   "title": "Beta thalassaemia",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Beta thalassaemia",
+    "Thalassemia major",
+    "Thalassaemia intermedia",
+    "Cooley anaemia",
+    "Transfusion-dependent thalassaemia"
+   ],
+   "summary": "Maintain pre-transfusion Hb at 9.5 to 10.5 g/dL with leucodepleted, phenotyped PRBCs every 3 to 4 weeks, start iron chelation once ferritin exceeds 1,000 ng/mL (or after 10 to 20 transfusions), and screen parents/relatives for carrier status.",
+   "sources": [
+    "TIF 2021",
+    "McGraw Hill 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "beta-blocker-and-calcium-blocker-overdose",
+   "title": "Beta-blocker and calcium blocker overdose",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Beta-blocker and calcium blocker overdose",
+    "beta blocker poisoning",
+    "verapamil overdose",
+    "amlodipine overdose",
+    "Beta-blocker toxicity",
+    "CCB overdose",
+    "HIET"
+   ],
+   "summary": "Beta-blocker and Calcium Channel Blocker (CCB) overdoses cause catastrophic refractory cardiogenic/vasoplegic shock and bradycardia (especially Verapamil, Diltiazem, and Propranolol!); start IV fluids, IV Atropine, and IV Calcium immediately.",
+   "sources": [
+    "Crit Care Med 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "bipolar-disorder-and-mania",
+   "title": "Bipolar disorder and mania",
+   "subject": "psychiatry",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Bipolar disorder and mania",
+    "bipolar disorder",
+    "mania",
+    "BPAD",
+    "Bipolar affective disorder",
+    "Acute mania",
+    "Hypomania",
+    "Manic episode"
+   ],
+   "summary": "Assess suicide, aggression, and medical/substance mimics first, stop any antidepressant immediately in acute mania, start a mood stabiliser (lithium or valproate, strictly avoid valproate in females of childbearing potential) and/or second-generation antipsychotic, and check pregnancy status before prescribing.",
+   "sources": [
+    "NICE 2025"
    ],
    "status": "ai_drafted"
   },
@@ -1752,6 +2328,84 @@
     "American Heart Association 2025",
     "Resuscitation Council UK 2025",
     "Resuscitation Council UK 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "brain-abscess",
+   "title": "Brain abscess",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Brain abscess",
+    "Cerebral abscess",
+    "Intracranial abscess",
+    "Pyogenic brain abscess"
+   ],
+   "summary": "NEVER perform a lumbar puncture (high risk of fatal brain herniation); confirm with contrast MRI brain, consult neurosurgery immediately for stereotactic aspiration (abscess >=2.5 cm), and start broad-spectrum IV ceftriaxone plus metronidazole (plus vancomycin if post-surgical/trauma/MRSA risk).",
+   "sources": [
+    "ESCMID 2024",
+    "McGraw Hill 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "breast-abscess",
+   "title": "Breast abscess",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Breast abscess",
+    "Lactational breast abscess",
+    "Mammary abscess",
+    "Suppurative mastitis",
+    "Subareolar abscess"
+   ],
+   "summary": "Drain the pus promptly via ultrasound-guided needle aspiration (or incision and drainage if skin is thinned/necrotic), start anti-staphylococcal antibiotics, and strongly encourage continued breastfeeding or pumping from the affected breast.",
+   "sources": [
+    "Academy of Breastfeeding Medicine 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "breast-cancer-first-steps",
+   "title": "Breast cancer: first steps",
+   "subject": "haematology-oncology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Breast cancer: first steps",
+    "Carcinoma breast",
+    "TNBC",
+    "HER2-positive breast cancer"
+   ],
+   "summary": "Evaluate EVERY suspicious breast lump via the mandatory Triple Assessment, (1) clinical breast exam, (2) bilateral diagnostic mammogram + targeted ultrasound, and (3) IMAGE-GUIDED CORE NEEDLE BIOPSY (NEVER jump straight to excisional lumpectomy or rely on FNAC alone!) so full receptor profiling (ER, PR, HER2, Ki-67) guides modern multidisciplinary treatment.",
+   "sources": [
+    "ESMO 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "breast-lump",
+   "title": "Breast lump",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Breast lump",
+    "Breast mass",
+    "Palpable breast lump",
+    "Fibroadenoma"
+   ],
+   "summary": "Evaluate every discrete breast lump with formal triple assessment, clinical exam, age-appropriate imaging (ultrasound <30 to 35 yr; mammogram + ultrasound >=30 to 35 yr), and core needle biopsy, never dismiss a solid lump on clinical feel alone.",
+   "sources": [
+    "CRC Press 2023"
    ],
    "status": "ai_drafted"
   },
@@ -1831,6 +2485,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "brucellosis",
+   "title": "Brucellosis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Brucellosis",
+    "Undulant fever",
+    "Malta fever",
+    "Bang disease"
+   ],
+   "summary": "Always treat brucellosis with a prolonged (>=6-week) dual-antibiotic regimen, doxycycline plus gentamicin (or rifampicin), to prevent high relapse rates, screen for focal osteoarticular/cardiac/CNS disease, and substitute TMP-SMX plus rifampicin in young children (<8 yr) and pregnant women.",
+   "sources": [
+    "PLoS Med 2007"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "burns-initial-management",
    "title": "Burns: initial assessment and fluid resuscitation",
    "subject": "surgery-trauma",
@@ -1861,6 +2534,28 @@
    "status": "ai_drafted"
   },
   {
+   "id": "cancer-pain-and-palliative-care",
+   "title": "Cancer pain and palliative care",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Cancer pain and palliative care",
+    "cancer pain",
+    "palliative care",
+    "Oncology pain",
+    "Opioid titration",
+    "Palliative medicine",
+    "Breakthrough pain"
+   ],
+   "summary": "Assess pain severity and mechanism (nociceptive vs neuropathic), prescribe oral morphine around-the-clock (never PRN-only) for moderate-to-severe cancer pain with a 1/6th total-daily-dose breakthrough rescue, ALWAYS co-prescribe a stimulant laxative (senna/bisacodyl) with every opioid, and switch to fentanyl or buprenorphine in severe renal failure.",
+   "sources": [
+    "ESMO 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "candidaemia",
    "title": "Candidaemia and invasive candidiasis (adult)",
    "subject": "infectious-disease",
@@ -1881,6 +2576,62 @@
    "sources": [
     "IDSA 2016",
     "CDC 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "carbon-monoxide-poisoning",
+   "title": "Carbon monoxide poisoning",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "CO poisoning",
+    "Carboxyhaemoglobinaemia"
+   ],
+   "summary": "Standard pulse oximetry (SpO2) is FALSELY NORMAL in carbon monoxide poisoning, diagnose immediately with venous/arterial co-oximetry (carboxyhaemoglobin level), remove the patient from the source, and start 100% normobaric oxygen via non-rebreather mask immediately (cuts CO half-life from ~5 hours to ~75 minutes), escalating to hyperbaric oxygen (HBOT) for coma, neurological deficits.",
+   "sources": [
+    "ACEP 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "carpal-tunnel-syndrome",
+   "title": "Carpal tunnel syndrome",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Carpal tunnel syndrome",
+    "CTS",
+    "Median nerve entrapment",
+    "Median neuropathy at wrist"
+   ],
+   "summary": "Start neutral nocturnal wrist splinting for mild-to-moderate CTS and screen for diabetes, hypothyroidism, and rheumatoid arthritis; add local corticosteroid injection for persistent symptoms, and refer promptly for surgical carpal tunnel release if thenar wasting, constant numbness, or severe nerve conduction loss is present.",
+   "sources": [
+    "AAOS and ASSH 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "cataract",
+   "title": "Cataract",
+   "subject": "ophthalmology-ent",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Cataract",
+    "Motiyabind",
+    "Lens opacity",
+    "Senile cataract",
+    "Congenital cataract"
+   ],
+   "summary": "Cataract causes gradual, painless blurring and glare, surgery (phacoemulsification or manual small-incision cataract surgery with IOL implantation) is the ONLY effective treatment, indicated whenever visual impairment affects daily activities; NEVER miss a white pupil (leukocoria) in a newborn/infant (urgent referral to prevent permanent amblyopia and exclude retinoblastoma).",
+   "sources": [
+    "AAO 2022"
    ],
    "status": "ai_drafted"
   },
@@ -1931,6 +2682,45 @@
    "sources": [
     "IDSA 2014",
     "ICMR 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "cerebral-venous-thrombosis",
+   "title": "Cerebral venous thrombosis",
+   "subject": "neurology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Cerebral venous thrombosis",
+    "CVT",
+    "CVST",
+    "Dural venous sinus thrombosis"
+   ],
+   "summary": "Confirm urgently with MRI + MRV (or CTV) and start immediate therapeutic anticoagulation with subcutaneous LMWH or IV UFH, EVEN IF venous haemorrhagic infarction is present on the scan, then transition to warfarin or a DOAC for 3 to 12 months (or indefinitely if unprovoked/severe thrombophilia).",
+   "sources": [
+    "AHA and ASA 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "cervical-cancer-screening",
+   "title": "Cervical cancer screening",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Cervical cancer screening",
+    "Pap smear",
+    "HPV DNA testing",
+    "Visual inspection with acetic acid",
+    "CIN screening"
+   ],
+   "summary": "Screen women using primary high-risk HPV DNA testing every 5 to 10 years (WHO/FOGSI gold standard, starting age 25 to 30) or Pap cytology every 3 years (or VIA every 3 to 5 years in resource-limited Indian clinics), refer any visible suspicious cervical growth directly for punch biopsy regardless of Pap result, and vaccinate girls against HPV.",
+   "sources": [
+    "ASCCP 2020"
    ],
    "status": "ai_drafted"
   },
@@ -1992,6 +2782,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "chickenpox",
+   "title": "Chickenpox",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Chickenpox",
+    "Varicella",
+    "Varicella-zoster"
+   ],
+   "summary": "Isolate the patient until all lesions crust over, start oral acyclovir/valacyclovir within 24 hours of rash onset for adults, adolescents (>=12 yr), pregnant women, and high-risk hosts, and give IV acyclovir immediately for pneumonia, encephalitis, or immunocompromised patients.",
+   "sources": [
+    "RCOG 2015",
+    "McGraw Hill 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "chikungunya",
    "title": "Chikungunya: acute, subacute and chronic (India, NCVBDC)",
    "subject": "infectious-disease",
@@ -2041,6 +2850,30 @@
    "status": "ai_drafted"
   },
   {
+   "id": "childhood-tuberculosis",
+   "title": "Childhood tuberculosis",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "Childhood tuberculosis",
+    "tuberculosis in children",
+    "tb in children",
+    "Paediatric TB",
+    "Pediatric TB",
+    "Child TB",
+    "Primary complex",
+    "Pulmonary TB in children"
+   ],
+   "summary": "Weigh the child accurately, obtain sputum/gastric aspirate/stool for Xpert MTB/RIF while ruling out TB meningitis or miliary disease, and treat drug-susceptible TB with daily NTEP dispersible weight-band FDCs (2HRZE/4HRE) plus pyridoxine.",
+   "sources": [
+    "WHO 2022",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "chronic-coronary-syndrome",
    "title": "Chronic coronary syndrome (stable angina)",
    "subject": "cardiology",
@@ -2064,6 +2897,26 @@
     "ESC 2024",
     "ESC 2024",
     "European Heart Journal: Cardiovascular Pharmacotherapy 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "chronic-cough",
+   "title": "Chronic cough",
+   "subject": "respiratory",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Chronic cough",
+    "Persistent cough",
+    "UACS",
+    "Post-nasal drip",
+    "Cough-variant asthma"
+   ],
+   "summary": "In India, rule out pulmonary TB (chest X-ray and sputum Xpert) and red flags first, stop any ACE inhibitor immediately, and systematically treat the top three non-TB causes: upper airway cough syndrome (UACS), asthma/eosinophilic bronchitis, and GERD.",
+   "sources": [
+    "ERS 2020"
    ],
    "status": "ai_drafted"
   },
@@ -2187,6 +3040,24 @@
    "status": "ai_drafted"
   },
   {
+   "id": "chronic-hypertension-in-pregnancy",
+   "title": "Chronic hypertension in pregnancy",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Chronic hypertension in pregnancy",
+    "CHTN in pregnancy",
+    "Pre-existing hypertension in pregnancy"
+   ],
+   "summary": "Stop teratogenic drugs (ACEi/ARB/statins) immediately, treat to a target BP <140/90 mmHg with labetalol or nifedipine ER (per CHAP trial), and start low-dose aspirin at 12 to 16 weeks to prevent superimposed pre-eclampsia.",
+   "sources": [
+    "N Engl J Med 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "chronic-constipation",
    "title": "Chronic idiopathic constipation (adult)",
    "subject": "gastroenterology",
@@ -2243,6 +3114,68 @@
    "status": "ai_drafted"
   },
   {
+   "id": "chronic-myeloid-leukaemia",
+   "title": "Chronic myeloid leukaemia",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Chronic myeloid leukaemia",
+    "CML",
+    "Chronic myelogenous leukaemia",
+    "Philadelphia chromosome leukaemia",
+    "BCR-ABL1 leukaemia"
+   ],
+   "summary": "Confirm BCR-ABL1 (Philadelphia chromosome) by FISH/RT-PCR before starting a BCR-ABL1 tyrosine kinase inhibitor (imatinib, dasatinib, or nilotinib), use hydroxyurea plus hydration/allopurinol temporarily if WBC is very high while awaiting results, and monitor quantitative BCR-ABL1 PCR every 3 months to verify deep molecular milestones.",
+   "sources": [
+    "ELN 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "chronic-open-angle-glaucoma",
+   "title": "Chronic open-angle glaucoma",
+   "subject": "ophthalmology-ent",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Chronic open-angle glaucoma",
+    "POAG",
+    "Primary open-angle glaucoma",
+    "Kala motia",
+    "Ocular hypertension",
+    "Normal-tension glaucoma"
+   ],
+   "summary": "Primary open-angle glaucoma is the 'silent thief of sight', painless, progressive peripheral visual field loss that is irreversible once lost; confirm open angles on gonioscopy with optic disc cupping/RNFL thinning and visual field defects, and lower intraocular pressure (IOP) by 20 to 30% first-line with a nightly prostaglandin analogue eye drop or selective laser trabeculoplasty (SLT).",
+   "sources": [
+    "AAO 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "chronic-suppurative-otitis-media",
+   "title": "Chronic suppurative otitis media",
+   "subject": "ophthalmology-ent",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Chronic suppurative otitis media",
+    "CSOM",
+    "Chronic otitis media",
+    "Atticoantral CSOM",
+    "Cholesteatoma",
+    "Chronic ear discharge"
+   ],
+   "summary": "Clean the ear canal thoroughly (dry mopping/aural toilet) and treat active discharge with topical ciprofloxacin 0.3% ear drops (never aminoglycosides), while checking carefully for cholesteatoma or intracranial red flags that require urgent ENT surgery.",
+   "sources": [
+    "Cochrane 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "clinical-examination",
    "title": "Clinical examination: systems, sequence and closure",
    "subject": "emergency",
@@ -2279,6 +3212,68 @@
    "sources": [
     "IDSA / SHEA 2021",
     "IDSA / SHEA 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "cluster-headache",
+   "title": "Cluster headache",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cluster headache",
+    "cluster headaches",
+    "episodic cluster headache",
+    "chronic cluster headache"
+   ],
+   "summary": "Severe one-sided pain around the eye lasting 15 to 180 minutes, with a watering or red eye or blocked nose on the same side, or restlessness. Treat an attack with 100% oxygen at 12 to 15 L/min for 15 to 20 minutes, or sumatriptan 6 mg subcutaneously. Prevent further attacks with verapamil, with an ECG before starting (EAN 2023).",
+   "sources": [
+    "European Academy of Neurology 2023",
+    "US FDA (DailyMed) 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "coeliac-disease",
+   "title": "Coeliac disease",
+   "subject": "gastroenterology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Coeliac disease",
+    "Celiac disease",
+    "Gluten-sensitive enteropathy",
+    "Coeliac sprue"
+   ],
+   "summary": "Test serum tTG-IgA plus total IgA WHILE the patient is still eating gluten, confirm with duodenal biopsy (Marsh classification) before starting a strict lifelong gluten-free diet (wheat, barley, rye), and screen for iron, folate, B12, vitamin D, and bone density deficiencies.",
+   "sources": [
+    "ACG 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "colorectal-cancer-first-steps",
+   "title": "Colorectal cancer: first steps",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Colorectal cancer: first steps",
+    "colorectal cancer",
+    "Colon cancer",
+    "Rectal cancer",
+    "CRC",
+    "Carcinoma colon",
+    "Carcinoma rectum",
+    "Bowel cancer"
+   ],
+   "summary": "Investigate unexplained iron-deficiency anaemia, persistent change in bowel habit, or rectal bleeding with a full colonoscopy and biopsy (never assume 'piles' in adults >40 yr without evaluation); once confirmed.",
+   "sources": [
+    "ESMO 2020"
    ],
    "status": "ai_drafted"
   },
@@ -2333,6 +3328,72 @@
     "WHO 2014",
     "British Thoracic Society 2011",
     "NICE 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "congenital-heart-disease-and-cyanotic-spell",
+   "title": "Congenital heart disease and cyanotic spell",
+   "subject": "paediatrics",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Congenital heart disease and cyanotic spell",
+    "congenital heart disease",
+    "cyanotic spell",
+    "Tet spell",
+    "Hypercyanotic spell",
+    "Tetralogy of Fallot",
+    "Cyanotic CHD",
+    "Duct-dependent CHD"
+   ],
+   "summary": "During a hypercyanotic ('Tet') spell, immediately calm the child, place them in knee-chest (squatting) position, give 100% oxygen, IV morphine, and an isotonic fluid bolus (10 to 20 mL/kg) to relax infundibular spasm and raise systemic vascular resistance; in a collapsed cyanotic neonate (<2 weeks), start IV prostaglandin E1 immediately until duct-dependent CHD is excluded.",
+   "sources": [
+    "AHA and ACC 2019",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "constipation-in-children",
+   "title": "Constipation in children",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Constipation in children",
+    "constipation in a child",
+    "childhood constipation",
+    "Pediatric constipation",
+    "Faecal impaction",
+    "Encopresis",
+    "Overflow soiling"
+   ],
+   "summary": "Rule out organic red flags (Hirschsprung disease, spinal dysraphism), disimpact retained stool first with high-dose oral PEG 3350, and continue daily maintenance osmotic laxatives for months until soft painless stools are established.",
+   "sources": [
+    "ESPGHAN and NASPGHAN 2014"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "contact-dermatitis",
+   "title": "Contact dermatitis",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Contact dermatitis",
+    "Allergic contact dermatitis",
+    "Irritant contact dermatitis",
+    "Parthenium dermatitis",
+    "Hair dye dermatitis"
+   ],
+   "summary": "Identify and strictly eliminate the offending irritant or allergen (soaps, nickel, hair dye/PPD, cement, Parthenium weed in India), restore the skin barrier with frequent thick emollients, and calm inflammation with site-appropriate topical corticosteroids.",
+   "sources": [
+    "British Association of Dermatologists 2017"
    ],
    "status": "ai_drafted"
   },
@@ -2453,6 +3514,32 @@
    "status": "ai_drafted"
   },
   {
+   "id": "corrosive-ingestion",
+   "title": "Corrosive (caustic) ingestion",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "corrosive ingestion",
+    "caustic ingestion",
+    "corrosive poisoning",
+    "acid ingestion",
+    "swallowed acid",
+    "toilet cleaner ingestion",
+    "alkali ingestion",
+    "bleach ingestion",
+    "drain cleaner ingestion"
+   ],
+   "summary": "Secure the airway first. Do not neutralise, induce vomiting, wash out the stomach, give milk or water, or pass a nasogastric tube. In adults, contrast CT of the neck, chest and abdomen at 3 to 6 hours decides between emergency surgery and observation. In children, endoscopy is the first test. Assess mental health before discharge (WSES 2015, 2019).",
+   "sources": [
+    "World Society of Emergency Surgery 2015",
+    "World Society of Emergency Surgery 2019",
+    "SIGENP 2009"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "covid-19",
    "title": "COVID-19 (adult): severity-based treatment",
    "subject": "infectious-disease",
@@ -2476,6 +3563,46 @@
     "WHO 2025",
     "IDSA 2026",
     "WHO 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "crohn-disease",
+   "title": "Crohn disease",
+   "subject": "gastroenterology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Crohn disease",
+    "Crohn's disease",
+    "Regional enteritis"
+   ],
+   "summary": "In India, rigorously exclude intestinal tuberculosis before starting immunosuppression, induce remission of active flares with corticosteroids (budesonide or prednisolone) or early biologics, and maintain steroid-free remission with immunomodulators (azathioprine) or biologics (anti-TNF/ustekinumab/vedolizumab) plus strict smoking cessation.",
+   "sources": [
+    "ECCO 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "croup",
+   "title": "Croup (laryngotracheobronchitis)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "croup",
+    "acute laryngotracheobronchitis",
+    "viral croup",
+    "barking cough",
+    "barking cough with stridor",
+    "barking cough in a child",
+    "stridor in a child with cough"
+   ],
+   "summary": "Viral upper airway swelling, usually between 6 months and 6 years, with barking cough, hoarseness and stridor. Keep the child calm. If stridor is present give one oral steroid: dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg. Severe croup needs nebulised adrenaline plus dexamethasone 0.6 mg/kg (maximum 12 mg) and senior airway help (RCH Melbourne 2024).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2024"
    ],
    "status": "ai_drafted"
   },
@@ -2506,6 +3633,26 @@
    "sources": [
     "WHO 2022",
     "WHO 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "cushing-syndrome",
+   "title": "Cushing syndrome",
+   "subject": "endocrinology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Cushing syndrome",
+    "Hypercortisolism",
+    "Cushing disease",
+    "Exogenous Cushing syndrome",
+    "Steroid-induced Cushing's"
+   ],
+   "summary": "ALWAYS rule out EXOGENOUS corticosteroid use FIRST (the #1 cause worldwide and in India, including hidden steroids in OTC skin creams, joint powders, asthma/Ayurvedic/unani remedies, and intra-articular injections!).",
+   "sources": [
+    "Pituitary Society 2021"
    ],
    "status": "ai_drafted"
   },
@@ -2682,6 +3829,50 @@
    "status": "ai_drafted"
   },
   {
+   "id": "dhatura-poisoning",
+   "title": "Dhatura (datura) poisoning",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Dhatura (datura) poisoning",
+    "dhatura poisoning",
+    "dhatura",
+    "datura",
+    "Datura stramonium",
+    "Thorn apple poisoning",
+    "Anticholinergic plant poisoning"
+   ],
+   "summary": "Control severe anticholinergic agitation and delirium with titrated IV benzodiazepines, cool hyperthermia aggressively, check for urinary retention and QTc prolongation, and reserve physostigmine strictly for refractory severe delirium with a normal ECG.",
+   "sources": [
+    "McGraw Hill 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "diabetic-foot-infection",
+   "title": "Diabetic foot infection",
+   "subject": "infectious-disease",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Diabetic foot infection",
+    "DFI",
+    "Diabetic foot ulcer",
+    "DFU",
+    "Diabetic foot osteomyelitis",
+    "Charcot foot",
+    "Neuroischaemic ulcer"
+   ],
+   "summary": "Assess EVERY diabetic foot infection immediately for limb- or life-threatening emergencies (necrotising fasciitis, deep abscess/gas, sepsis, or critical limb ischaemia, ABI <0.5/absent pulses) requiring urgent surgical debridement and revascularisation.",
+   "sources": [
+    "IWGDF and IDSA 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "diabetic-ketoacidosis",
    "title": "Diabetic ketoacidosis (adult)",
    "subject": "endocrinology",
@@ -2732,6 +3923,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "diabetic-retinopathy",
+   "title": "Diabetic retinopathy",
+   "subject": "ophthalmology-ent",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Diabetic retinopathy",
+    "NPDR",
+    "Diabetic macular oedema",
+    "Diabetic eye disease"
+   ],
+   "summary": "Diabetic retinopathy is often completely asymptomatic until irreversible vision loss occurs, ensure dilated fundus screening at diagnosis in Type 2 DM (and 5 years after diagnosis in Type 1 DM) and annually thereafter.",
+   "sources": [
+    "AAO 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "difficult-airway",
    "title": "Difficult airway: oxygenate first, follow the plan",
    "subject": "anaesthesia",
@@ -2742,6 +3952,106 @@
    "summary": "Call for help early, preoxygenate and position well, limit laryngoscopy attempts, oxygenate with supraglottic airway or mask, wake the patient if safe, and proceed without delay to emergency front of neck access when intubation and oxygenation both fail. Confirm every tube with waveform capnography. No drug doses are stated; drug charts and local DAS charts govern them.",
    "sources": [
     "Difficult Airway Society and Association of Anaesthetists 2015"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "digoxin-toxicity",
+   "title": "Digoxin toxicity",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Digitalis toxicity",
+    "Digoxin overdose",
+    "Cardiac glycoside toxicity"
+   ],
+   "summary": "Stop digoxin immediately, place on continuous ECG monitoring, correct hypokalaemia and hypomagnesaemia, and administer digoxin-specific Fab fragments urgently for life-threatening arrhythmias, severe bradycardia/AV block, or serum potassium >5.0 to 5.5 mEq/L in acute overdose.",
+   "sources": [
+    "EXTRIP 2016",
+    "McGraw Hill 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "dilated-and-peripartum-cardiomyopathy",
+   "title": "Dilated and peripartum cardiomyopathy",
+   "subject": "cardiology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Dilated and peripartum cardiomyopathy",
+    "dilated cardiomyopathy",
+    "peripartum cardiomyopathy",
+    "DCM",
+    "PPCM",
+    "Non-ischaemic cardiomyopathy"
+   ],
+   "summary": "Stabilise congestion and initiate the four-pillar HFrEF therapy (ARNI/ACEi, beta-blocker, MRA, SGLT2i) for dilated cardiomyopathy, while in pregnant PPCM strictly avoid ACEi/ARB/ARNI/MRA/SGLT2i, using hydralazine, nitrates, beta-blockers, and furosemide instead, and anticoagulate if LVEF <30 to 35%.",
+   "sources": [
+    "ESC 2023",
+    "McGraw Hill 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "diphtheria",
+   "title": "Diphtheria",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Corynebacterium diphtheriae",
+    "Faucial diphtheria",
+    "Bull-neck diphtheria",
+    "Pseudomembranous pharyngitis"
+   ],
+   "summary": "Diphtheria is a TRUE MEDICAL EMERGENCY, give Equine Diphtheria Antitoxin (DAT) IV IMMEDIATELY on clinical suspicion (do NOT wait for throat swab culture!) because antitoxin neutralises ONLY circulating toxin before it binds heart and nerves.",
+   "sources": [
+    "WHO 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "disseminated-intravascular-coagulation",
+   "title": "Disseminated intravascular coagulation",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "DIC",
+    "Consumptive coagulopathy",
+    "Defibrination syndrome"
+   ],
+   "summary": "Identify and aggressively treat the underlying trigger (sepsis, placental abruption, trauma, APL, snakebite) as the ONLY definitive cure, calculate the ISTH DIC score, and transfuse blood products (platelets, FFP, cryoprecipitate) ONLY for active bleeding or urgent procedures, not solely to fix lab numbers.",
+   "sources": [
+    "ISTH 2013",
+    "Wolters Kluwer 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "distal-radius-fracture",
+   "title": "Distal radius fracture",
+   "subject": "surgery-trauma",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Distal radius fracture",
+    "Colles fracture",
+    "Smith fracture",
+    "Barton fracture",
+    "Wrist fracture",
+    "FOOSH fracture"
+   ],
+   "summary": "Always check distal neurovascular status (especially median nerve sensation in the thumb/index/middle fingers and radial pulse) before and after manipulation; reduce displaced fractures under haematoma block or procedural sedation, apply a well-padded sugar-tong or below-elbow backslab (not a tight circumferential cast acutely), and verify alignment on post-reduction X-ray.",
+   "sources": [
+    "AAOS and ASSH 2022"
    ],
    "status": "ai_drafted"
   },
@@ -2766,6 +4076,72 @@
     "European Resuscitation Council 2025",
     "Resuscitation Council UK 2025",
     "Pellegrino F, et al. Ital J Pediatr 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "drug-rash-and-dress",
+   "title": "Drug rash and DRESS",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Drug rash and DRESS",
+    "drug rash",
+    "dress syndrome",
+    "Cutaneous adverse drug reaction",
+    "CADR",
+    "DIHS",
+    "Drug reaction with eosinophilia and systemic symptoms",
+    "Morbilliform drug eruption"
+   ],
+   "summary": "Immediately screen EVERY drug rash for Severe Cutaneous Adverse Reactions (SCARs), facial oedema, high fever, lymphadenopathy, eosinophilia, and liver/kidney injury signal DRESS (delayed 2 to 8 weeks after starting aromatic anticonvulsants, allopurinol, dapsone, sulfonamides, or ATT!), while painful dusky skin, mucosal erosions, or positive Nikolsky sign signal SJS/TEN.",
+   "sources": [
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "drug-resistant-tuberculosis",
+   "title": "Drug-resistant tuberculosis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "Drug-resistant tuberculosis",
+    "mdr tb",
+    "multidrug resistant tuberculosis",
+    "drug resistant tb",
+    "DR-TB",
+    "MDR-TB",
+    "RR-TB",
+    "Pre-XDR TB",
+    "XDR-TB"
+   ],
+   "summary": "Confirm resistance with universal drug susceptibility testing (Xpert/LPA/liquid DST), refer immediately to a Nodal/District DR-TB Centre, and treat eligible MDR/RR-TB patients (>=14 yr) with the 6-month all-oral BPaLM regimen while monitoring QTc, CBC, and neuropathy.",
+   "sources": [
+    "WHO 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "dry-eye",
+   "title": "Dry eye",
+   "subject": "ophthalmology-ent",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Dry eye",
+    "Dry eye disease",
+    "Keratoconjunctivitis sicca",
+    "Computer vision syndrome"
+   ],
+   "summary": "Distinguish aqueous-deficient dry eye (e.g., Sjogren syndrome) from evaporative dry eye (meibomian gland dysfunction/prolonged screen use); treat first-line with frequent preservative-free artificial tears, screen/blink habits, and warm compresses for MGD, escalating to topical cyclosporine or lifitegrast for chronic inflammatory disease.",
+   "sources": [
+    "TFOS 2017"
    ],
    "status": "ai_drafted"
   },
@@ -2836,6 +4212,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "eating-disorders",
+   "title": "Eating disorders",
+   "subject": "psychiatry",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Eating disorders",
+    "Anorexia nervosa",
+    "Bulimia nervosa",
+    "Binge eating disorder",
+    "ARFID"
+   ],
+   "summary": "Always assess IMMEDIATE medical stability first in anorexia and bulimia (bradycardia <50 bpm, hypotension/orthostasis, hypothermia, hypokalaemia <3.0 mEq/L, QTc prolongation, or BMI <15 kg/m2 require urgent hospitalisation).",
+   "sources": [
+    "APA 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "ectopic-pregnancy",
    "title": "Ectopic pregnancy (tubal): diagnosis and management",
    "subject": "obstetrics-gynaecology",
@@ -2862,6 +4258,26 @@
     "NICE 2026",
     "ACOG 2018",
     "RCOG / AEPU 2016"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "endometriosis",
+   "title": "Endometriosis",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Endometriosis",
+    "Endometrioma",
+    "Chocolate cyst",
+    "Deep infiltrating endometriosis",
+    "Pelvic endometriosis"
+   ],
+   "summary": "Start empiric first-line hormonal suppression (combined oral contraceptives or progestins such as dienogest) plus NSAIDs for typical pelvic pain without waiting for laparoscopy, and tailor surgical vs fertility care to the patient's pregnancy goals.",
+   "sources": [
+    "ESHRE 2022"
    ],
    "status": "ai_drafted"
   },
@@ -2921,6 +4337,26 @@
     "CDC 2024",
     "UKHSA 2024",
     "WHO 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "epididymo-orchitis",
+   "title": "Epididymo-orchitis",
+   "subject": "urology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Epididymo-orchitis",
+    "Acute epididymitis",
+    "Orchitis",
+    "Testicular infection"
+   ],
+   "summary": "Always exclude testicular torsion FIRST in every acute painful scrotum (especially adolescents and men <35 years); once torsion is excluded, treat empirically based on likely pathogens, ceftriaxone + doxycycline for sexually active men (<35 yr, STI risk) or fluoroquinolone/ceftriaxone for enteric organisms (>35 yr/UTI/catheter), plus scrotal support and analgesia.",
+   "sources": [
+    "CDC 2021",
+    "EAU 2024"
    ],
    "status": "ai_drafted"
   },
@@ -3011,6 +4447,28 @@
     "European Association of Urology (EAU) 2025",
     "European Association of Urology (EAU) 2025",
     "European Association of Urology (EAU) 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "essential-tremor",
+   "title": "Essential tremor (adult)",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "essential tremor",
+    "benign essential tremor",
+    "familial tremor",
+    "action tremor",
+    "postural tremor",
+    "hand tremor while holding a cup"
+   ],
+   "summary": "Tremor of both hands on holding a posture or moving, often with a family history, without the slowness or stiffness of Parkinson's disease. Treat only if it troubles the patient. Propranolol or primidone is first choice, alone or together; topiramate, gabapentin or atenolol is next (AAN 2005 and 2011).",
+   "sources": [
+    "American Academy of Neurology 2011",
+    "American Family Physician 2005"
    ],
    "status": "ai_drafted"
   },
@@ -3172,6 +4630,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "fibromyalgia",
+   "title": "Fibromyalgia",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Fibromyalgia",
+    "Fibromyalgia syndrome",
+    "Central sensitisation syndrome",
+    "Chronic widespread pain"
+   ],
+   "summary": "Diagnose fibromyalgia positively from >=3 months of widespread musculoskeletal pain, non-restorative sleep, fatigue, and cognitive fog ('fibro fog') after excluding simple mimics (hypothyroidism, vitamin D deficiency, inflammatory arthritis).",
+   "sources": [
+    "EULAR 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "first-unprovoked-seizure",
    "title": "First unprovoked seizure (adult)",
    "subject": "neurology",
@@ -3194,6 +4671,48 @@
     "NICE 2022",
     "NICE 2022",
     "DVLA (UK) 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "foreign-body-aspiration",
+   "title": "Foreign body aspiration",
+   "subject": "paediatrics",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "foreign body airway",
+    "inhaled foreign body",
+    "Choking",
+    "Airway foreign body",
+    "Tracheobronchial foreign body",
+    "Peanut aspiration"
+   ],
+   "summary": "If a choking patient cannot cough or speak, perform immediate age-appropriate airway clearance (back blows/chest thrusts in infants <1 yr; abdominal thrusts/Heimlich in >=1 yr); for stable suspected tracheobronchial aspiration (especially organic nuts/seeds in toddlers), arrange urgent rigid bronchoscopy, a normal chest X-ray NEVER rules it out.",
+   "sources": [
+    "AHA 2020",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "frozen-shoulder",
+   "title": "Frozen shoulder (adhesive capsulitis)",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Frozen shoulder",
+    "Adhesive capsulitis",
+    "Periarthritis shoulder",
+    "Painful stiff shoulder",
+    "Frozen shoulder in diabetes"
+   ],
+   "summary": "A clinical diagnosis: global loss of active and passive shoulder movement, worst in external rotation, with a normal X-ray apart from osteopenia. Rest plus gentle movement within pain, simple analgesia, an intra-articular steroid injection for moderate to severe pain, and surgical referral only after 10 to 12 months without progress.",
+   "sources": [
+    "UpToDate (Wolters Kluwer) 2026"
    ],
    "status": "ai_drafted"
   },
@@ -3395,6 +4914,153 @@
    "status": "ai_drafted"
   },
   {
+   "id": "haematuria-work-up",
+   "title": "Haematuria work-up",
+   "subject": "urology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Haematuria work-up",
+    "Gross haematuria",
+    "Microscopic haematuria",
+    "Blood in urine",
+    "Painless haematuria"
+   ],
+   "summary": "Painless gross (visible) haematuria in ANY adult is urothelial/renal cancer until proven otherwise, NEVER dismiss it because the patient takes aspirin/anticoagulants or has a single episode! Always confirm true haematuria on urine microscopy (>=3 RBCs/HPF, not dipstick alone).",
+   "sources": [
+    "AUA and SUFU 2025",
+    "CRC Press 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "haemophilia-and-von-willebrand-disease",
+   "title": "Haemophilia and von Willebrand disease",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Haemophilia and von Willebrand disease",
+    "haemophilia",
+    "hemophilia",
+    "von willebrand disease",
+    "Haemophilia A",
+    "Haemophilia B",
+    "Factor VIII deficiency",
+    "Factor IX deficiency",
+    "vWD",
+    "Haemarthrosis"
+   ],
+   "summary": "In any patient with known haemophilia and suspected head trauma, neck/throat bleed, GI bleed, or major trauma, INFUSE FACTOR CONCENTRATE FIRST, BEFORE CT scans or waiting for lab levels ('Factor First!').",
+   "sources": [
+    "WFH 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "haemorrhoids",
+   "title": "Haemorrhoids",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Haemorrhoids",
+    "Piles",
+    "Internal haemorrhoids",
+    "External haemorrhoids",
+    "Thrombosed pile"
+   ],
+   "summary": "Always exclude colorectal malignancy in patients >=40 to 45 years or with alarm symptoms before attributing bleeding to piles, treat Grade I to II disease with high fibre, fluids, and sitz baths, and refer Grade III to IV or refractory bleeding for rubber band ligation or surgery.",
+   "sources": [
+    "ASCRS 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "hand-foot-and-mouth-disease",
+   "title": "Hand, foot and mouth disease",
+   "subject": "infectious-disease",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Hand, foot and mouth disease",
+    "HFMD",
+    "Enterovirus 71",
+    "EV-A71"
+   ],
+   "summary": "Provide supportive hydration and analgesia for this self-limiting enteroviral illness (usually resolving in 7 to 10 days), avoid unnecessary antibiotics or steroids, and monitor closely for dehydration or rare EV-A71 brainstem encephalitis.",
+   "sources": [
+    "WHO 2011",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "hanging-and-strangulation",
+   "title": "Hanging and strangulation",
+   "subject": "emergency",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Hanging and strangulation",
+    "hanging",
+    "strangulation injury",
+    "Near-hanging",
+    "Non-fatal strangulation",
+    "Ligature strangulation",
+    "Manual strangulation"
+   ],
+   "summary": "Protect the airway early (anticipate rapid laryngeal oedema and difficult intubation), immobilise the cervical spine, monitor closely for delayed post-obstructive pulmonary oedema, and perform CT angiography of neck vessels.",
+   "sources": [
+    "Wolters Kluwer 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "head-lice",
+   "title": "Head lice",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Head lice",
+    "Pediculosis capitis",
+    "Lice infestation",
+    "Nits",
+    "Joon"
+   ],
+   "summary": "Diagnose active head lice ONLY by finding LIVE moving lice (or viable nits firmly glued <6 mm from the scalp), empty white shells further down the hair shaft are old/dead; treat first-line with topical Permethrin 1% lotion/creme rinse (or topical Ivermectin 0.5% / Dimeticone 4% silicone lotion for resistant lice) with a mandatory REPEAT application at Day 7 to 9 and thorough wet-combing.",
+   "sources": [
+    "American Academy of Pediatrics 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "heart-failure-with-preserved-ef",
+   "title": "Heart failure with preserved EF",
+   "subject": "cardiology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Heart failure with preserved EF",
+    "heart failure with preserved ejection fraction",
+    "HFpEF",
+    "Diastolic heart failure"
+   ],
+   "summary": "Relieve congestion with loop diuretics, start an SGLT2 inhibitor (empagliflozin or dapagliflozin) as universal first-line disease-modifying therapy, add finerenone (nonsteroidal MRA) and GLP-1/GIP therapy for obesity-related HFpEF, and control BP (<130/80 mmHg) while excluding mimics like cardiac amyloidosis.",
+   "sources": [
+    "ESC 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "heat-stroke",
    "title": "Heat stroke (India, NCDC)",
    "subject": "emergency",
@@ -3504,6 +5170,27 @@
     "American College of Gastroenterology 2024",
     "European Helicobacter and Microbiota Study Group 2022",
     "American College of Gastroenterology 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "henoch-schonlein-purpura-iga-vasculitis",
+   "title": "Henoch-Schonlein purpura (IgA vasculitis)",
+   "subject": "paediatrics",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Henoch-Schonlein purpura (IgA vasculitis)",
+    "henoch schonlein purpura",
+    "IgA vasculitis",
+    "IgAV",
+    "HSP",
+    "Anaphylactoid purpura"
+   ],
+   "summary": "Recognise IgA vasculitis by palpable purpura on the legs and buttocks with normal platelets plus arthralgia, abdominal pain, or nephritis; most children recover with supportive care, but every patient needs at least 6 to 12 months of blood pressure and urine surveillance for delayed IgA nephritis.",
+   "sources": [
+    "SHARE 2019"
    ],
    "status": "ai_drafted"
   },
@@ -3620,6 +5307,57 @@
    "status": "ai_drafted"
   },
   {
+   "id": "high-inr-without-bleeding",
+   "title": "High INR on warfarin without bleeding",
+   "subject": "haematology-oncology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "high INR",
+    "raised INR",
+    "supratherapeutic INR",
+    "INR high no bleeding",
+    "INR above 8",
+    "INR 9 not bleeding",
+    "warfarin overdose INR",
+    "over-anticoagulation with warfarin",
+    "asymptomatic high INR"
+   ],
+   "summary": "For adults on warfarin with a high INR and no bleeding. INR above 5: withhold 1 to 2 doses, lower the maintenance dose and find the cause. INR above 8: also give oral vitamin K 1 to 5 mg. With a mechanical heart valve, discuss vitamin K with cardiology or haematology first. Any bleeding needs the bleeding protocol instead (BCSH 2011, ACC/AHA 2020).",
+   "sources": [
+    "British Committee for Standards in Haematology 2011",
+    "ACC/AHA 2020",
+    "NHS Borders 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "hip-fracture",
+   "title": "Hip fracture in adults",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "hip fracture",
+    "fracture neck of femur",
+    "neck of femur fracture",
+    "fractured neck of femur",
+    "nof fracture",
+    "femoral neck fracture",
+    "intertrochanteric fracture",
+    "trochanteric fracture",
+    "subtrochanteric fracture",
+    "broken hip"
+   ],
+   "summary": "Give pain relief at once, correct anything that would delay theatre, and operate on the day of admission or the day after. A normal X-ray does not exclude a fracture if the hip is still suspicious (NICE CG124).",
+   "sources": [
+    "NICE 2023"
+   ],
+   "status": "reviewed"
+  },
+  {
    "id": "hiv-post-exposure-prophylaxis",
    "title": "HIV post-exposure prophylaxis and hepatitis B exposure (adult)",
    "subject": "infectious-disease",
@@ -3701,6 +5439,29 @@
    "sources": [
     "IDSA / ATS 2016",
     "ICMR 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "hydrocele-and-varicocele",
+   "title": "Hydrocele and varicocele",
+   "subject": "urology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Hydrocele and varicocele",
+    "hydrocele",
+    "varicocele",
+    "Vaginal hydrocele",
+    "Congenital hydrocele",
+    "Scrotal swelling",
+    "Pampiniform plexus varicocele"
+   ],
+   "summary": "Confirm benign hydrocele or varicocele with a focused exam and scrotal ultrasound, ALWAYS rule out an underlying testicular tumour in a new adult hydrocele and order a renal ultrasound for any new right-sided or non-reducible varicocele (retroperitoneal/renal mass).",
+   "sources": [
+    "EAU 2024",
+    "CRC Press 2023"
    ],
    "status": "ai_drafted"
   },
@@ -3801,6 +5562,29 @@
    "sources": [
     "ADA / EASD / JBDS / AACE / DTS 2024",
     "JBDS-IP 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "hyperphosphataemia-and-ckd-bone-disease",
+   "title": "Hyperphosphataemia and CKD bone disease",
+   "subject": "nephrology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Hyperphosphataemia and CKD bone disease",
+    "hyperphosphataemia",
+    "hyperphosphatemia",
+    "ckd bone disease",
+    "renal bone disease",
+    "Renal osteodystrophy",
+    "Secondary hyperparathyroidism in CKD",
+    "High phosphate CKD"
+   ],
+   "summary": "Treat progressively rising serum phosphate toward normal in CKD G3a to G5D using dietary phosphate restriction (especially avoiding processed-food phosphate additives) plus phosphate binders taken WITH meals, restricting calcium-based binders to avoid vascular calcification, and manage secondary hyperparathyroidism based on serial trends of phosphate, calcium, and PTH.",
+   "sources": [
+    "KDIGO 2017"
    ],
    "status": "ai_drafted"
   },
@@ -3945,6 +5729,24 @@
     "American Thyroid Association 2016",
     "NICE 2019",
     "EUGOGO 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "hypertrophic-cardiomyopathy",
+   "title": "Hypertrophic cardiomyopathy",
+   "subject": "cardiology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Hypertrophic cardiomyopathy",
+    "HOCM",
+    "Hypertrophic obstructive cardiomyopathy"
+   ],
+   "summary": "Start a non-vasodilating beta-blocker (or verapamil) for symptomatic LV outflow tract obstruction, strictly avoid dehydration, vasodilators, and digoxin, anticoagulate ANY atrial fibrillation regardless of CHA2DS2-VASc score, and stratify sudden cardiac death risk for ICD plus screen all first-degree relatives.",
+   "sources": [
+    "AHA and ACC 2024"
    ],
    "status": "ai_drafted"
   },
@@ -4103,6 +5905,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "idiopathic-intracranial-hypertension",
+   "title": "Idiopathic intracranial hypertension",
+   "subject": "neurology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Idiopathic intracranial hypertension",
+    "IIH",
+    "Pseudotumour cerebri",
+    "Benign intracranial hypertension"
+   ],
+   "summary": "Order MRI + MRV first to exclude a mass or cerebral venous thrombosis, confirm elevated LP opening pressure (>=25 cmH2O) with normal CSF, protect vision immediately with oral acetazolamide plus structured weight loss, and refer urgently for optic nerve sheath fenestration or CSF shunting if vision is rapidly failing.",
+   "sources": [
+    "J Neurol Neurosurg Psychiatry 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "idiopathic-pulmonary-fibrosis",
    "title": "Idiopathic pulmonary fibrosis (IPF) and progressive pulmonary fibrosis",
    "subject": "respiratory",
@@ -4159,6 +5980,116 @@
    "status": "ai_drafted"
   },
   {
+   "id": "immunisation-schedule-india",
+   "title": "Immunisation schedule and catch-up (India)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "Immunisation schedule and catch-up (India)",
+    "immunisation schedule",
+    "immunization schedule",
+    "vaccination schedule",
+    "catch-up immunisation",
+    "NIS India",
+    "IAP ACVIP schedule",
+    "Catch-up vaccination"
+   ],
+   "summary": "Verify the written vaccination card or U-WIN record first, never restart an interrupted series, simply resume with minimum valid intervals, and keep an anaphylaxis kit ready with 30 minutes post-vaccine observation.",
+   "sources": [
+    "Indian Academy of Pediatrics 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "impetigo",
+   "title": "Impetigo",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "impetigo",
+    "bullous impetigo",
+    "non-bullous impetigo",
+    "impetigo contagiosa",
+    "honey coloured crusts",
+    "honey colored crusts",
+    "school sores"
+   ],
+   "summary": "Localised non-bullous impetigo in a well patient: consider hydrogen peroxide 1% cream, or fusidic acid 2% if that is unsuitable, for 5 days. Widespread: a topical or an oral antibiotic. Bullous, systemically unwell or high risk: oral flucloxacillin for 5 days. Do not combine topical and oral antibiotics (NICE NG153).",
+   "sources": [
+    "NICE 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "induction-of-labour-and-labour-care",
+   "title": "Induction of labour and labour care",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Induction of labour and labour care",
+    "induction of labour",
+    "labour induction",
+    "induction of labor",
+    "Cervical ripening",
+    "Oxytocin augmentation",
+    "Partograph labour care"
+   ],
+   "summary": "Verify valid obstetric indication, gestational age, presentation, and reassuring fetal heart tracing before ripening an unfavourable cervix (Bishop <6) with low-dose misoprostol, dinoprostone, or Foley balloon, then titrate IV oxytocin safely.",
+   "sources": [
+    "NICE 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "infant-colic-and-reflux",
+   "title": "Infant colic and reflux",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Infant colic and reflux",
+    "infant colic",
+    "reflux in infants",
+    "infant reflux",
+    "Infantile colic",
+    "GERD in infants",
+    "Happy spitter"
+   ],
+   "summary": "Rule out surgical and infectious red flags first, reassure parents that physiologic reflux ('happy spitter') and colic are self-limiting, and avoid routine PPIs or H2 blockers unless true erosive GERD is proven.",
+   "sources": [
+    "NASPGHAN and ESPGHAN 2018",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "infectious-mononucleosis",
+   "title": "Infectious mononucleosis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Infectious mononucleosis",
+    "Glandular fever",
+    "EBV mononucleosis",
+    "Kissing disease"
+   ],
+   "summary": "Manage supportively with hydration and analgesia, strictly avoid amoxicillin/ampicillin (causes a severe maculopapular drug rash), restrict contact sports and heavy lifting for at least 3 to 4 weeks to prevent fatal splenic rupture, and reserve steroids strictly for impending airway obstruction.",
+   "sources": [
+    "McGraw Hill 2022",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "infective-endocarditis",
    "title": "Infective endocarditis: diagnosis, empirical therapy and surgery",
    "subject": "cardiology",
@@ -4182,6 +6113,27 @@
    "sources": [
     "ESC 2023",
     "ESC 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "inguinal-hernia",
+   "title": "Inguinal hernia",
+   "subject": "surgery-trauma",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Inguinal hernia",
+    "Groin hernia",
+    "Indirect inguinal hernia",
+    "Direct inguinal hernia",
+    "Obstructed hernia",
+    "Strangulated hernia"
+   ],
+   "summary": "Examine immediately for irreducibility, tenderness, skin erythema, or bowel obstruction, strangulated hernia is a surgical emergency requiring urgent theatre; reducible hernias are repaired electively (all pediatric hernias repaired promptly due to high incarceration risk).",
+   "sources": [
+    "HerniaSurge 2018"
    ],
    "status": "ai_drafted"
   },
@@ -4213,6 +6165,70 @@
    "status": "ai_drafted"
   },
   {
+   "id": "insomnia",
+   "title": "Insomnia",
+   "subject": "psychiatry",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Insomnia",
+    "Chronic insomnia",
+    "Sleeplessness",
+    "Sleep-onset insomnia",
+    "Sleep-maintenance insomnia"
+   ],
+   "summary": "Screen for secondary causes (OSA, depression, anxiety, restless legs, caffeine/alcohol), offer Cognitive Behavioural Therapy for Insomnia (CBT-I) as first-line treatment, and restrict hypnotics (zolpidem, eszopiclone, ramelteon, low-dose doxepin) strictly to short-term use (<=4 weeks) while avoiding OTC antihistamines and trazodone.",
+   "sources": [
+    "AASM 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "intestinal-obstruction",
+   "title": "Intestinal obstruction",
+   "subject": "surgery-trauma",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "SBO",
+    "LBO",
+    "Small bowel obstruction",
+    "Large bowel obstruction",
+    "Subacute intestinal obstruction"
+   ],
+   "summary": "Keep nil by mouth, decompress with a nasogastric tube, resuscitate aggressively with IV crystalloids and potassium, and call surgery immediately if any sign of strangulation, closed-loop obstruction, or peritonitis is present.",
+   "sources": [
+    "WSES 2018",
+    "CRC Press 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "intestinal-worms-and-neurocysticercosis",
+   "title": "Intestinal worms and neurocysticercosis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Intestinal worms and neurocysticercosis",
+    "neurocysticercosis",
+    "intestinal worms",
+    "Ascariasis",
+    "NCC",
+    "Taenia solium",
+    "Brain cysticerci"
+   ],
+   "summary": "Treat common intestinal nematodes (Ascaris, hookworm, pinworm) with single-dose oral Albendazole 400 mg (repeat at 2 weeks for pinworm); for Neurocysticercosis (NCC, leading cause of acquired epilepsy in India!), ALWAYS perform a fundoscopic eye exam BEFORE giving antiparasitics (ocular cysticercosis is a strict contraindication to albendazole!), control seizures with antiseizure medication.",
+   "sources": [
+    "IDSA and ASTMH 2018",
+    "Oxford University Press 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "neonatal-intraosseous-access",
    "title": "Intraosseous access in neonates",
    "subject": "paediatrics",
@@ -4236,6 +6252,25 @@
     "Front Pediatr (Schwindt E et al.) 2022",
     "Eur J Pediatr (Schwindt EM et al.) 2023",
     "J Perinatol (Sengasai C et al.) 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "intussusception",
+   "title": "Intussusception",
+   "subject": "paediatrics",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Intussusception",
+    "Ileocolic intussusception",
+    "Bowel telescoping",
+    "Red currant jelly stool"
+   ],
+   "summary": "In infants and toddlers (typically 3 to 36 months), suspect intussusception in intermittent severe crying with leg drawing-up or unexplained lethargy; resuscitate first, confirm on abdominal ultrasound, and perform urgent pneumatic or hydrostatic enema reduction unless peritonitis/perforation requires immediate surgery.",
+   "sources": [
+    "Elsevier 2024"
    ],
    "status": "ai_drafted"
   },
@@ -4268,6 +6303,46 @@
    "status": "ai_drafted"
   },
   {
+   "id": "iron-deficiency-anaemia-child",
+   "title": "Iron deficiency anaemia (child)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "iron deficiency anaemia in children",
+    "iron deficiency in a child",
+    "paediatric iron deficiency anaemia",
+    "nutritional anaemia in children",
+    "anaemia in a toddler",
+    "iron drops dose"
+   ],
+   "summary": "Low haemoglobin with small pale red cells in a child, usually from diet. Give oral ferrous iron 2 to 3 mg/kg/day of elemental iron once daily, recheck haemoglobin at 14 days (day 7 if severe), and continue for 2 to 3 months after haemoglobin is normal. Transfusion is rarely needed (IAP 2022).",
+   "sources": [
+    "Indian Academy of Pediatrics 2022",
+    "Indian Academy of Pediatrics 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "iron-poisoning",
+   "title": "Iron poisoning",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Ferrous sulphate overdose",
+    "Accidental paediatric iron ingestion"
+   ],
+   "summary": "Always calculate the ingested dose in mg/kg of ELEMENTAL iron (not total salt weight, >40 mg/kg is moderately toxic, >60 mg/kg potentially lethal); activated charcoal does NOT bind iron (use whole-bowel irrigation for radiopaque tablets on X-ray), resuscitate GI fluid losses aggressively, and start IV Deferoxamine immediately for systemic toxicity, metabolic acidosis.",
+   "sources": [
+    "McGraw Hill 2019",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "irritable-bowel-syndrome",
    "title": "Irritable bowel syndrome (adult)",
    "subject": "gastroenterology",
@@ -4293,6 +6368,45 @@
    "status": "ai_drafted"
   },
   {
+   "id": "kawasaki-disease",
+   "title": "Kawasaki disease",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Kawasaki disease",
+    "Mucocutaneous lymph node syndrome",
+    "Incomplete Kawasaki disease",
+    "Coronary artery aneurysm"
+   ],
+   "summary": "Suspect Kawasaki disease in any child with >=5 days of persistent high fever and >=4 principal features (bilateral non-purulent conjunctivitis, strawberry tongue/cracked red lips, polymorphous rash, red/swollen hands/feet, unilateral cervical node >=1.5 cm, or fewer in 'incomplete KD', especially infants <6 mo!).",
+   "sources": [
+    "AHA 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "kerosene-and-hydrocarbon-ingestion",
+   "title": "Kerosene and hydrocarbon ingestion",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Kerosene and hydrocarbon ingestion",
+    "kerosene ingestion",
+    "hydrocarbon ingestion",
+    "Lamp oil ingestion"
+   ],
+   "summary": "The primary lethal danger of kerosene/hydrocarbon ingestion is pulmonary aspiration causing severe chemical pneumonitis, NEVER induce vomiting, NEVER insert an NG tube for gastric lavage, and NEVER give activated charcoal (all drastically increase aspiration!).",
+   "sources": [
+    "McGraw Hill 2019",
+    "Oxford University Press 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "lab-interpretation",
    "title": "Laboratory interpretation: blood count, chemistry and gases",
    "subject": "emergency",
@@ -4304,6 +6418,32 @@
    "sources": [
     "NICE 2015",
     "KDIGO 2012"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "leprosy-india",
+   "title": "Leprosy (Hansen's disease) (India, NLEP and WHO)",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "leprosy",
+    "hansen's disease",
+    "hansen disease",
+    "paucibacillary leprosy",
+    "multibacillary leprosy",
+    "MDT leprosy",
+    "lepra reaction",
+    "type 1 reaction",
+    "erythema nodosum leprosum",
+    "ENL"
+   ],
+   "summary": "Diagnose on any one of: definite loss of sensation in a pale or reddish patch, a thickened nerve with sensory loss or weakness, or acid-fast bacilli on slit-skin smear. Since 1 April 2025 India gives three drugs (rifampicin, dapsone and clofazimine) to every patient: 6 months for paucibacillary and 12 months for multibacillary leprosy.",
+   "sources": [
+    "DGHS, Ministry of Health and Family Welfare, India 2025",
+    "WHO 2018"
    ],
    "status": "ai_drafted"
   },
@@ -4363,6 +6503,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "lichen-planus",
+   "title": "Lichen planus",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Lichen planus",
+    "Cutaneous lichen planus",
+    "Oral lichen planus",
+    "Lichen planus pigmentosus",
+    "Lichen planopilaris"
+   ],
+   "summary": "Recognise cutaneous lichen planus by the '6 Ps' (violaceous, polygonal, planar, pruritic papules/plaques with lacy white Wickham striae), always inspect the oral/genital mucosa and nails, screen for Hepatitis C and drug triggers, and treat with potent topical corticosteroids (or systemic steroids for widespread/erosive/scarring disease).",
+   "sources": [
+    "European Dermatology Forum 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "local-anaesthetic-systemic-toxicity",
    "title": "Local anaesthetic systemic toxicity (LAST)",
    "subject": "anaesthesia",
@@ -4392,6 +6552,29 @@
     "Association of Anaesthetists 2010"
    ],
    "status": "pending_owner_review"
+  },
+  {
+   "id": "low-back-pain-sciatica",
+   "title": "Low back pain and sciatica (over 16s)",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "low back pain",
+    "mechanical low back pain",
+    "lumbago",
+    "acute back pain",
+    "back strain",
+    "sciatica",
+    "lumbar radiculopathy",
+    "back pain after lifting"
+   ],
+   "summary": "Exclude a serious cause first. Without red flags, do not image: X-ray or MRI is for specialist settings, and only if the result will change management. Encourage normal activity, consider exercise, and use an oral NSAID at the lowest effective dose for the shortest time. Do not use paracetamol alone, gabapentinoids or routine opioids (NICE NG59).",
+   "sources": [
+    "NICE 2026"
+   ],
+   "status": "ai_drafted"
   },
   {
    "id": "peripheral-arterial-disease",
@@ -4443,6 +6626,95 @@
     "Int J Pediatr (Zubi ZBH et al.) 2023",
     "J Educ Teach Emerg Med (Lei C et al.) 2025",
     "Eur J Pediatr (Kuitunen I, Renko M) 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "lung-abscess",
+   "title": "Lung abscess",
+   "subject": "respiratory",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "lung abscess",
+    "pulmonary abscess",
+    "cavitating pneumonia",
+    "lung cavity with air fluid level",
+    "foul smelling sputum"
+   ],
+   "summary": "A pus-filled cavity in the lung, usually after aspiration. Treat with IV antibiotics that cover anaerobes, then change to oral once improving. Expect weeks of treatment, not days. Look for tuberculosis, a blocked bronchus and cancer, and get a drainage or surgical opinion if it is large or not settling.",
+   "sources": [
+    "Ministry of Health Malaysia 2024",
+    "Journal of Thoracic Disease 2024",
+    "Case series and review 2025",
+    "Indian Council of Medical Research 2026",
+    "Malaysian Society of Intensive Care 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "lung-cancer",
+   "title": "Lung cancer",
+   "subject": "respiratory",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Lung cancer",
+    "Bronchogenic carcinoma",
+    "NSCLC",
+    "SCLC",
+    "Non-small cell lung cancer",
+    "Small cell lung cancer"
+   ],
+   "summary": "Never start antitubercular therapy empirically for a suspicious lung mass, obtain adequate core tissue biopsy for BOTH histology (NSCLC vs SCLC) and mandatory molecular biomarker testing (EGFR, ALK, ROS1, PD-L1, etc.) alongside complete PET-CT and brain MRI staging before oncology MDT treatment.",
+   "sources": [
+    "NCCN 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "lymph-node-tuberculosis",
+   "title": "Lymph node tuberculosis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "Lymph node tuberculosis",
+    "lymph node tb",
+    "tuberculous lymphadenitis",
+    "TB lymphadenitis",
+    "Cervical lymph node TB",
+    "Scrofula"
+   ],
+   "summary": "Confirm the diagnosis with FNAC for Xpert MTB/RIF and cytology before starting 6 months of daily ATT (2HRZE/4HRE), exclude pulmonary TB and HIV, and reassure the patient that transient paradoxical node enlargement does not mean treatment failure.",
+   "sources": [
+    "INDEX-TB 2017",
+    "Oxford University Press 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "lymphatic-filariasis",
+   "title": "Lymphatic filariasis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Lymphatic filariasis",
+    "Elephantiasis",
+    "Wuchereria bancrofti",
+    "Brugia malayi",
+    "Filarial lymphoedema",
+    "Tropical pulmonary eosinophilia"
+   ],
+   "summary": "Treat individual active lymphatic filariasis (microfilaraemia, acute adenolymphangitis, or Tropical Pulmonary Eosinophilia) with Diethylcarbamazine (DEC) 6 mg/kg/day for 12 days (21 days for TPE), ONLY AFTER excluding co-endemic Loiasis/Onchocerciasis if African travel!, while managing chronic lymphoedema/elephantiasis primarily with lifelong limb hygiene, skin/antifungal care, elevation.",
+   "sources": [
+    "WHO 2017",
+    "Oxford University Press 2021"
    ],
    "status": "ai_drafted"
   },
@@ -4597,6 +6869,106 @@
    "status": "ai_drafted"
   },
   {
+   "id": "lactational-mastitis",
+   "title": "Mastitis in a breastfeeding mother",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "lactational mastitis",
+    "mastitis",
+    "puerperal mastitis",
+    "breastfeeding mastitis",
+    "breast infection while breastfeeding"
+   ],
+   "summary": "Continue breastfeeding and reduce the inflammation first. Add an antibiotic when there are signs of bacterial infection, such as a focal breast area with systemic symptoms. Review at or within 48 hours if not improving (HSE Ireland, reviewed December 2024).",
+   "sources": [
+    "HSE Ireland Antimicrobial Resistance and Infection Control Programme 2026",
+    "NHS Forth Valley 2026"
+   ],
+   "status": "reviewed"
+  },
+  {
+   "id": "measles",
+   "title": "Measles",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Measles",
+    "Rubeola",
+    "Khasra",
+    "Morbilli"
+   ],
+   "summary": "Isolate immediately under AIRBORNE precautions (highly contagious 4 days before to 4 days after rash), give TWO age-appropriate doses of high-dose oral Vitamin A (Day 1 and Day 2) to ALL children with measles (reduces mortality by ~50%!), provide supportive hydration and nutrition, treat secondary bacterial pneumonia/otitis promptly, and notify public health for outbreak ring-vaccination.",
+   "sources": [
+    "WHO 2020",
+    "Oxford University Press 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "melasma",
+   "title": "Melasma",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Melasma",
+    "Chloasma",
+    "Mask of pregnancy",
+    "Facial hypermelanosis"
+   ],
+   "summary": "Strict daily broad-spectrum tinted sunscreen (SPF >=50 with iron oxide to block visible light) is the non-negotiable foundation of melasma treatment; combine with first-line topical triple-combination cream (hydroquinone + tretinoin + fluocinolone) for short courses (8 to 12 weeks) or azelaic acid/kojic acid/niacinamide maintenance, and NEVER allow unsupervised chronic potent steroid creams.",
+   "sources": [
+    "Indian Pigmentary Expert Group 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "meniere-disease",
+   "title": "Meniere disease",
+   "subject": "ophthalmology-ent",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Meniere disease",
+    "Endolymphatic hydrops",
+    "Meniere's syndrome",
+    "Episodic vertigo with hearing loss"
+   ],
+   "summary": "Diagnose Meniere disease from recurrent spontaneous vertigo attacks lasting 20 minutes to 12 hours accompanied by fluctuating low-frequency sensorineural hearing loss, roaring tinnitus, and aural fullness.",
+   "sources": [
+    "AAO-HNS 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "meningitis-in-children",
+   "title": "Meningitis in children",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Meningitis in children",
+    "bacterial meningitis in children",
+    "meningitis in a child",
+    "childhood meningitis",
+    "Pediatric meningitis"
+   ],
+   "summary": "Stabilise ABCs, draw blood cultures, and administer IV dexamethasone plus empiric IV ceftriaxone (with vancomycin where pneumococcal resistance is high) immediately, never delay antibiotics for LP or CT.",
+   "sources": [
+    "WHO 2025",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "menopause",
    "title": "Menopause: diagnosis and hormone replacement therapy",
    "subject": "obstetrics-gynaecology",
@@ -4627,6 +6999,51 @@
     "NICE 2024",
     "The North American Menopause Society (The Menopause Society) 2022",
     "NICE 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "mesenteric-ischaemia",
+   "title": "Mesenteric ischaemia",
+   "subject": "gastroenterology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Mesenteric ischaemia",
+    "Acute mesenteric ischaemia",
+    "Bowel ischaemia",
+    "SMA embolism",
+    "Mesenteric venous thrombosis",
+    "Ischaemic colitis"
+   ],
+   "summary": "Suspect acute mesenteric ischaemia immediately in any older patient (especially with atrial fibrillation, recent MI, or vascular disease) presenting with sudden severe abdominal pain 'out of proportion to physical exam'.",
+   "sources": [
+    "WSES 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "metabolic-acidosis-and-renal-tubular-acidosis",
+   "title": "Metabolic acidosis and renal tubular acidosis",
+   "subject": "nephrology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Metabolic acidosis and renal tubular acidosis",
+    "renal tubular acidosis",
+    "metabolic acidosis",
+    "HAGMA",
+    "NAGMA",
+    "Type 1 distal RTA",
+    "Type 2 proximal RTA",
+    "Type 4 hyperkalaemic RTA"
+   ],
+   "summary": "Always calculate the albumin-corrected Anion Gap (AG = Na - [Cl + HCO3] + 2.5 x [4 - Albumin]) to split metabolic acidosis into High-Anion-Gap (HAGMA: lactic acidosis, DKA, uraemia, toxic alcohols/salicylates, treat the underlying cause first!) vs Normal-Anion-Gap (NAGMA: diarrhoea vs Renal Tubular Acidosis).",
+   "sources": [
+    "Lancet 2018",
+    "McGraw Hill 2022"
    ],
    "status": "ai_drafted"
   },
@@ -4775,6 +7192,170 @@
    "status": "ai_drafted"
   },
   {
+   "id": "mitral-regurgitation",
+   "title": "Mitral regurgitation",
+   "subject": "cardiology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Mitral regurgitation",
+    "mitral incompetence",
+    "Mitral valve prolapse with MR"
+   ],
+   "summary": "Differentiate acute severe MR (cardiogenic shock/pulmonary oedema requiring emergency afterload reduction and urgent surgery) from chronic primary vs secondary MR; refer chronic severe primary MR for surgical valve repair BEFORE LVEF drops below 60% or LVESD reaches 40 mm.",
+   "sources": [
+    "ESC and EACTS 2025",
+    "McGraw Hill 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "mitral-stenosis-and-rheumatic-heart-disease",
+   "title": "Mitral stenosis and rheumatic heart disease",
+   "subject": "cardiology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Mitral stenosis and rheumatic heart disease",
+    "mitral stenosis",
+    "rheumatic heart disease",
+    "RHD",
+    "Rheumatic mitral stenosis"
+   ],
+   "summary": "Control ventricular rate and congestion, anticoagulate moderate-to-severe rheumatic MS with warfarin (never DOACs) when AF or thrombus is present, maintain long-term benzathine penicillin G prophylaxis, and refer early for balloon mitral valvuloplasty.",
+   "sources": [
+    "ESC and EACTS 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "molar-pregnancy",
+   "title": "Molar pregnancy",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Molar pregnancy",
+    "Hydatidiform mole",
+    "Gestational trophoblastic disease",
+    "GTD",
+    "Complete mole",
+    "Partial mole"
+   ],
+   "summary": "Perform urgent suction curettage under ultrasound guidance (never medical misoprostol evacuation alone), send tissue for histopathology, give anti-D if Rh-negative, and mandate strict serial serum beta-hCG surveillance with reliable contraception for 6 months post-normalisation to catch gestational trophoblastic neoplasia (GTN) early.",
+   "sources": [
+    "RCOG 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "mucormycosis",
+   "title": "Mucormycosis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Mucormycosis",
+    "Black fungus",
+    "Rhino-orbital-cerebral mucormycosis",
+    "ROCM",
+    "Zygomycosis",
+    "Pulmonary mucormycosis"
+   ],
+   "summary": "Treat as a surgical and medical emergency: start high-dose IV liposomal amphotericin B IMMEDIATELY on suspicion, arrange urgent radical surgical debridement of all necrotic tissue, and aggressively reverse diabetic ketoacidosis/hyperglycaemia and taper steroids.",
+   "sources": [
+    "ECMM and MSG ERC 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "multiple-myeloma",
+   "title": "Multiple myeloma",
+   "subject": "haematology-oncology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Multiple myeloma",
+    "Plasma cell myeloma",
+    "Myeloma",
+    "M-band myeloma"
+   ],
+   "summary": "Recognise CRAB features (hypercalcaemia, renal failure, anaemia, lytic bone lesions), stabilise emergencies immediately (IV saline + bisphosphonate/denosumab for hypercalcaemia, urgent dexamethasone + MRI for spinal cord compression, IV hydration for cast nephropathy), and confirm via SPEP/immunofixation, serum free light chains, bone marrow biopsy.",
+   "sources": [
+    "IMWG 2014"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "multiple-sclerosis",
+   "title": "Multiple sclerosis",
+   "subject": "neurology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Multiple sclerosis",
+    "RRMS",
+    "PPMS",
+    "SPMS"
+   ],
+   "summary": "Suspect MS in young adults with subacute focal demyelinating episodes (painful unilateral optic neuritis, partial transverse myelitis, internuclear ophthalmoplegia, or brainstem/cerebellar deficits) disseminated in space and time on MRI, ALWAYS exclude NMOSD (anti-AQP4) and MOGAD (anti-MOG) before starting MS drugs (interferons/fingolimod WORSEN NMOSD!).",
+   "sources": [
+    "ECTRIMS and EAN 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "mumps",
+   "title": "Mumps",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Mumps",
+    "Epidemic parotitis",
+    "Mumps parotitis"
+   ],
+   "summary": "Provide supportive analgesia, hydration, and droplet isolation for 5 days after parotid swelling onset, avoid unnecessary antibiotics, and monitor post-pubertal males and all patients for orchitis, aseptic meningitis, pancreatitis, or sensorineural deafness.",
+   "sources": [
+    "CDC 2024",
+    "McGraw Hill 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "myasthenia-gravis",
+   "title": "Myasthenia gravis (stable or newly diagnosed)",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "myasthenia gravis",
+    "MG",
+    "ocular myasthenia",
+    "generalised myasthenia",
+    "pyridostigmine",
+    "MuSK myasthenia"
+   ],
+   "summary": "Weakness that gets worse with use and better with rest, often drooping eyelids, double vision, or trouble chewing and swallowing. Check breathing and swallowing first. Start pyridostigmine low, scan the chest for thymoma in every patient, and plan steroids and other immune treatment with neurology.",
+   "sources": [
+    "NHS Greater Glasgow and Clyde 2026",
+    "German Neurological Society expert panel 2023",
+    "Journal of Neurology 2022",
+    "Neurologic Clinics 2018",
+    "Association of British Neurologists 2025",
+    "US FDA (DailyMed) 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "myasthenic-crisis",
    "title": "Myasthenic crisis",
    "subject": "neurology",
@@ -4783,11 +7364,9 @@
    "counterpart": null,
    "aliases": [
     "MG crisis",
-    "myasthenia gravis",
     "myasthenia gravis exacerbation",
     "impending myasthenic crisis",
     "cholinergic crisis",
-    "pyridostigmine",
     "PLEX",
     "IVIg",
     "MGFA class V",
@@ -4798,6 +7377,47 @@
     "MGFA international consensus 2021",
     "MGFA international consensus 2016",
     "Neurocritical Care 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "myocarditis",
+   "title": "Myocarditis",
+   "subject": "cardiology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Myocarditis",
+    "Acute myocarditis",
+    "Viral myocarditis",
+    "Fulminant myocarditis"
+   ],
+   "summary": "Admit for continuous telemetry and urgent echocardiography, exclude acute coronary syndrome, manage heart failure and arrhythmias supportively (avoiding NSAIDs unless pure pericarditis with preserved EF), and mandate strict exercise restriction for 3 to 6 months to prevent sudden arrhythmic death.",
+   "sources": [
+    "ACC 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "myositis",
+   "title": "Myositis",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Myositis",
+    "Idiopathic inflammatory myopathy",
+    "Dermatomyositis",
+    "Polymyositis",
+    "Antisynthetase syndrome",
+    "IMNM",
+    "Inclusion body myositis"
+   ],
+   "summary": "Suspect inflammatory myositis in symmetric subacute proximal muscle weakness (difficulty climbing stairs, rising from squatting, or combing hair) with elevated CK (+/- pathognomonic heliotrope/Gottron rash in dermatomyositis).",
+   "sources": [
+    "British Society for Rheumatology 2022"
    ],
    "status": "ai_drafted"
   },
@@ -4825,6 +7445,28 @@
    "status": "ai_drafted"
   },
   {
+   "id": "neck-pain-and-cervical-spondylosis",
+   "title": "Neck pain and cervical spondylosis",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Neck pain and cervical spondylosis",
+    "neck pain",
+    "cervical spondylosis",
+    "Cervicalgia",
+    "Cervical radiculopathy",
+    "Cervical myelopathy",
+    "Cervical disc prolapse"
+   ],
+   "summary": "Screen every patient for cervical myelopathy (gait instability, clumsy hands, hyperreflexia, bowel/bladder changes) and trauma/infection red flags first; treat uncomplicated mechanical neck pain and mild radiculopathy conservatively with NSAIDs, early mobilisation, and physiotherapy without routine MRI.",
+   "sources": [
+    "North American Spine Society 2011"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "necrotising-soft-tissue-infection",
    "title": "Necrotising soft tissue infection (necrotising fasciitis)",
    "subject": "surgery-trauma",
@@ -4848,6 +7490,25 @@
     "IDSA 2014",
     "WSES / SIS-E 2018",
     "British Orthopaedic Association 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "neonatal-hypoglycaemia",
+   "title": "Neonatal hypoglycaemia",
+   "subject": "paediatrics",
+   "population": "Neonates",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Neonatal hypoglycaemia",
+    "Newborn hypoglycaemia",
+    "Low blood sugar neonate",
+    "Neonatal low BG"
+   ],
+   "summary": "Give an immediate IV bolus of 10% dextrose (2 mL/kg) followed by a continuous dextrose infusion (GIR 6 to 8 mg/kg/min) for any symptomatic neonate or blood glucose <20 to 25 mg/dL, and feed asymptomatic borderline newborns immediately with a 1-hour recheck.",
+   "sources": [
+    "Pediatric Endocrine Society 2015"
    ],
    "status": "ai_drafted"
   },
@@ -4944,6 +7605,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "neonatal-seizures",
+   "title": "Neonatal seizures",
+   "subject": "paediatrics",
+   "population": "Neonates",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Neonatal seizures",
+    "Newborn seizures",
+    "Neonatal convulsions",
+    "HIE seizures",
+    "Neonatal fits"
+   ],
+   "summary": "Stabilise ABCs, check and correct hypoglycaemia (D10W 2 mL/kg IV) and hypocalcaemia immediately, give IV phenobarbitone 20 mg/kg as first-line anticonvulsant, and investigate urgently for HIE, sepsis/meningitis, and intracranial haemorrhage.",
+   "sources": [
+    "ILAE 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "neonatal-sepsis",
    "title": "Neonatal sepsis",
    "subject": "paediatrics",
@@ -4969,6 +7650,48 @@
     "WHO 2024",
     "NNF India 2021",
     "IAP / NNF India 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "nephrotic-syndrome-in-adults",
+   "title": "Nephrotic syndrome in adults",
+   "subject": "nephrology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Nephrotic syndrome in adults",
+    "nephrotic syndrome",
+    "Nephrotic-range proteinuria",
+    "Membranous nephropathy",
+    "FSGS",
+    "Minimal change disease"
+   ],
+   "summary": "Confirm adult nephrotic syndrome by heavy proteinuria (>3.5 g/day or UPCR >3.5 g/g), hypoalbuminaemia (<3.0 g/dL), and oedema; unlike children, ALMOST ALL non-diabetic adults require a native kidney biopsy (plus anti-PLA2R testing) to guide targeted therapy.",
+   "sources": [
+    "KDIGO 2021",
+    "McGraw Hill 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "nephrotic-syndrome-in-children",
+   "title": "Nephrotic syndrome in children",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Nephrotic syndrome in children",
+    "Idiopathic nephrotic syndrome",
+    "Minimal change nephrotic syndrome",
+    "SSNS",
+    "SRNS"
+   ],
+   "summary": "In children aged 1 to 12 years with classic idiopathic nephrotic syndrome (heavy proteinuria 3+/4+, serum albumin <2.5 to 3.0 g/dL, oedema, normal BP/creatinine/C3), start empiric oral Prednisolone IMMEDIATELY (60 mg/m2/day for 6 weeks, then 40 mg/m2 alternate days for 6 weeks, ISPN 2021) WITHOUT an initial renal biopsy.",
+   "sources": [
+    "Indian Society of Pediatric Nephrology 2021"
    ],
    "status": "ai_drafted"
   },
@@ -5022,6 +7745,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "nutritional-rickets",
+   "title": "Nutritional rickets",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Nutritional rickets",
+    "Vitamin D deficiency rickets",
+    "Calcipenic rickets"
+   ],
+   "summary": "Confirm nutritional rickets with wrist/knee X-rays (cupping, fraying, widening of metaphyses) and biochemistry (markedly elevated ALP, high PTH, low 25-OH Vitamin D, low-normal calcium/phosphate); treat with age-based Cholecalciferol (Vitamin D3) for 3 months ALWAYS paired with oral elemental Calcium (500 mg/day) to prevent 'hungry bone' hypocalcaemic seizures.",
+   "sources": [
+    "J Clin Endocrinol Metab 2016",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "obesity-management",
    "title": "Obesity management (adult)",
    "subject": "endocrinology",
@@ -5051,6 +7793,42 @@
     "American Diabetes Association 2026",
     "NICE 2025",
     "AACE 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "obsessive-compulsive-disorder",
+   "title": "Obsessive-compulsive disorder (OCD)",
+   "subject": "psychiatry",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Obsessive-compulsive disorder (OCD)",
+    "Obsessive-compulsive disorder",
+    "Obsessional neurosis"
+   ],
+   "summary": "Treat OCD first-line with Exposure and Response Prevention (ERP), a specialised form of CBT, and/or high-dose SSRIs (e.g., fluoxetine, sertraline, fluvoxamine, escitalopram) maintained for an adequate 8 to 12 week trial, because OCD requires HIGHER SSRI doses and LONGER response times than depression; always screen for suicidality and bipolar disorder before starting SSRIs.",
+   "sources": [
+    "Indian Psychiatric Society 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "obstetric-cholestasis",
+   "title": "Obstetric cholestasis",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Obstetric cholestasis",
+    "Intrahepatic cholestasis of pregnancy",
+    "Cholestasis of pregnancy"
+   ],
+   "summary": "Measure non-fasting serum total bile acids and LFTs in any pregnant woman with unexplained pruritus (especially palms and soles without rash), risk-stratify stillbirth risk by peak bile acid concentration (>=100 umol/L mandates planned birth at 35 to 36 weeks), and use ursodeoxycholic acid for symptom relief.",
+   "sources": [
+    "RCOG 2022"
    ],
    "status": "ai_drafted"
   },
@@ -5108,6 +7886,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "opioid-dependence",
+   "title": "Opioid dependence",
+   "subject": "psychiatry",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Opioid dependence",
+    "opioid use disorder",
+    "heroin dependence",
+    "OUD"
+   ],
+   "summary": "Offer long-term Opioid Substitution Therapy (sublingual buprenorphine-naloxone or methadone) as the gold standard that cuts overdose mortality by >50%, wait for objective mild-to-moderate withdrawal before starting buprenorphine to avoid precipitated withdrawal, and co-prescribe take-home naloxone.",
+   "sources": [
+    "ASAM 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "opioid-overdose",
    "title": "Opioid overdose (adult)",
    "subject": "toxicology",
@@ -5132,6 +7929,49 @@
     "WHO 2014",
     "Utah Poison Control Center 2026",
     "AHA 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "oral-cancer-and-oral-ulcers",
+   "title": "Oral cancer and oral ulcers",
+   "subject": "haematology-oncology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Oral cancer and oral ulcers",
+    "oral cancer",
+    "mouth ulcers",
+    "oral ulcer",
+    "Oral squamous cell carcinoma",
+    "OSCC",
+    "Mouth ulcer",
+    "Aphthous ulcer",
+    "Leukoplakia",
+    "Oral submucous fibrosis"
+   ],
+   "summary": "BIOPSY ANY oral ulcer, indurated plaque, or red/white patch persisting >2 weeks, especially in Indian tobacco/areca-nut/paan/gutkha users, never repeatedly treat a persistent non-healing ulcer with gels or steroids; manage simple recurrent aphthous ulcers (<2 wk) with topical corticosteroid paste and screen for B12/iron/folate deficiency.",
+   "sources": [
+    "NCCN 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "orbital-cellulitis",
+   "title": "Orbital cellulitis",
+   "subject": "ophthalmology-ent",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Postseptal cellulitis",
+    "Preseptal cellulitis",
+    "Subperiosteal orbital abscess"
+   ],
+   "summary": "Differentiate sight- and life-threatening orbital (postseptal) cellulitis from milder preseptal cellulitis by checking for proptosis, painful or restricted eye movements (ophthalmoplegia), reduced vision, or an RAPD.",
+   "sources": [
+    "Elsevier 2019"
    ],
    "status": "ai_drafted"
   },
@@ -5211,6 +8051,27 @@
    "status": "ai_drafted"
   },
   {
+   "id": "osteomyelitis",
+   "title": "Osteomyelitis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Osteomyelitis",
+    "Acute osteomyelitis",
+    "Chronic osteomyelitis",
+    "Bone infection",
+    "Vertebral osteomyelitis",
+    "Brodie abscess"
+   ],
+   "summary": "Obtain blood cultures and bone biopsy/aspirate before starting antibiotics whenever the patient is stable, start empiric IV anti-staphylococcal therapy (covering MRSA and Gram-negatives by age/risk), and coordinate early orthopaedic debridement for abscess, sequestrum, or prosthesis.",
+   "sources": [
+    "PIDS and IDSA 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "osteoporosis",
    "title": "Osteoporosis: fracture risk and drug treatment",
    "subject": "endocrinology",
@@ -5245,6 +8106,51 @@
    "status": "ai_drafted"
   },
   {
+   "id": "otitis-externa-and-ear-wax",
+   "title": "Otitis externa and ear wax",
+   "subject": "ophthalmology-ent",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Otitis externa and ear wax",
+    "otitis externa",
+    "ear wax",
+    "impacted ear wax",
+    "Swimmer's ear",
+    "Acute otitis externa",
+    "Cerumen impaction",
+    "Malignant otitis externa"
+   ],
+   "summary": "Treat uncomplicated acute otitis externa with topical antimicrobial-steroid ear drops plus analgesia, never routine oral antibiotics, and refer elderly or diabetic patients with severe deep ear pain, granulation tissue, or cranial nerve palsy urgently for malignant (necrotising) otitis externa.",
+   "sources": [
+    "AAO-HNS 2014"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "ovarian-cyst-and-torsion",
+   "title": "Ovarian cyst and torsion",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Ovarian cyst and torsion",
+    "ovarian cyst",
+    "torsion of ovary",
+    "Adnexal torsion",
+    "Twisted ovarian cyst",
+    "Haemorrhagic cyst",
+    "Dermoid cyst"
+   ],
+   "summary": "Suspected ovarian torsion is a surgical emergency requiring urgent diagnostic laparoscopy and detorsion to salvage the ovary, never delay theatre waiting for absent Doppler flow, which can still be present early due to dual blood supply.",
+   "sources": [
+    "RCOG 2011"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "paediatric-cardiac-arrest",
    "title": "Paediatric cardiac arrest (PALS)",
    "subject": "paediatrics",
@@ -5270,6 +8176,48 @@
     "AHA / AAP 2025",
     "AHA / AAP 2025",
     "Anesth Pain Med (Seoul) 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "painful-diabetic-neuropathy",
+   "title": "Painful diabetic neuropathy",
+   "subject": "endocrinology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "painful diabetic neuropathy",
+    "diabetic neuropathy pain",
+    "diabetic peripheral neuropathic pain",
+    "painful diabetic peripheral neuropathy",
+    "burning feet in diabetes",
+    "diabetic neuropathy"
+   ],
+   "summary": "Offer amitriptyline, duloxetine, gabapentin or pregabalin first. If one does not work or is not tolerated, change to another of the four (NICE CG173). Check kidney function before duloxetine or pregabalin.",
+   "sources": [
+    "NICE 2020",
+    "US label, DailyMed 2016",
+    "US label, DailyMed 2026"
+   ],
+   "status": "reviewed"
+  },
+  {
+   "id": "panic-disorder",
+   "title": "Panic disorder",
+   "subject": "psychiatry",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Panic disorder",
+    "Panic attacks",
+    "Panic disorder with agoraphobia",
+    "Acute anxiety attack"
+   ],
+   "summary": "Rule out life-threatening cardiopulmonary and endocrine mimics (ACS, PE, arrhythmia, hyperthyroidism) first, offer CBT and/or a first-line SSRI (starting at half dose to prevent initial jitteriness), and avoid routine long-term benzodiazepines or propranolol.",
+   "sources": [
+    "Indian Psychiatric Society 2017"
    ],
    "status": "ai_drafted"
   },
@@ -5303,6 +8251,24 @@
    "status": "ai_drafted"
   },
   {
+   "id": "paraquat-poisoning",
+   "title": "Paraquat poisoning",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Paraquat herbicide poisoning",
+    "Gramoxone poisoning",
+    "Bipyridylium herbicide"
+   ],
+   "summary": "STRICTLY AVOID supplemental oxygen unless SpO2 falls below 88 to 90% (oxygen accelerates fatal pulmonary free-radical fibrosis), decontaminate early with activated charcoal or Fuller's earth, and provide aggressive supportive/renal care with early prognosis counselling.",
+   "sources": [
+    "McGraw Hill 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "parkinsons-disease",
    "title": "Parkinson's disease: diagnosis and drug management",
    "subject": "neurology",
@@ -5332,6 +8298,51 @@
     "NICE 2017",
     "International Parkinson and Movement Disorder Society 2018",
     "International Parkinson and Movement Disorder Society 2015"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "pemphigus-and-pemphigoid",
+   "title": "Pemphigus and pemphigoid",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Pemphigus and pemphigoid",
+    "pemphigus",
+    "pemphigoid",
+    "Pemphigus vulgaris",
+    "Pemphigus foliaceus",
+    "Bullous pemphigoid",
+    "Autoimmune bullous diseases"
+   ],
+   "summary": "Distinguish pemphigus vulgaris (flaccid intraepidermal blisters, painful oral erosions, positive Nikolsky sign, life-threatening if untreated) from bullous pemphigoid (tense subepidermal blisters in older adults, usually sparing the mouth).",
+   "sources": [
+    "EADV 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "perianal-abscess-and-fistula",
+   "title": "Perianal abscess and fistula",
+   "subject": "surgery-trauma",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Perianal abscess and fistula",
+    "perianal abscess",
+    "anal fistula",
+    "fistula in ano",
+    "Anorectal abscess",
+    "Ischiorectal abscess",
+    "Fistula-in-ano",
+    "Perianal fistula"
+   ],
+   "summary": "Perform prompt surgical incision and drainage for every anorectal abscess, antibiotics alone never cure an abscess, and screen high-risk patients (diabetes, immunosuppression, spreading cellulitis) for Fournier gangrene; evaluate chronic discharging openings for fistula-in-ano with MRI pelvis.",
+   "sources": [
+    "ASCRS 2022"
    ],
    "status": "ai_drafted"
   },
@@ -5393,6 +8404,127 @@
    "status": "ai_drafted"
   },
   {
+   "id": "pertussis",
+   "title": "Pertussis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Pertussis",
+    "Whooping cough",
+    "Bordetella pertussis",
+    "100-day cough"
+   ],
+   "summary": "Start oral azithromycin immediately on clinical suspicion (without waiting for PCR) to halt transmission and shorten early illness, hospitalise ALL infants <4 to 6 months due to fatal apnoea risk, and give macrolide post-exposure prophylaxis to household and high-risk contacts.",
+   "sources": [
+    "CDC 2024",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "phaeochromocytoma",
+   "title": "Phaeochromocytoma",
+   "subject": "endocrinology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Phaeochromocytoma",
+    "Pheochromocytoma",
+    "Paraganglioma",
+    "PPGL",
+    "Catecholamine-secreting tumour",
+    "Adrenal medullary tumour"
+   ],
+   "summary": "Screen for phaeochromocytoma with plasma-free or 24-hour urinary fractionated metanephrines (BEFORE imaging!) in paroxysmal hypertension with headache/sweating/palpitations, resistant HTN, or adrenal incidentalomas.",
+   "sources": [
+    "Endocrine Society 2014"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "pilonidal-sinus",
+   "title": "Pilonidal sinus",
+   "subject": "surgery-trauma",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Pilonidal sinus",
+    "Pilonidal cyst",
+    "Pilonidal abscess",
+    "Sacrococcygeal pilonidal disease",
+    "Jeep driver's disease"
+   ],
+   "summary": "Drain an acute painful pilonidal abscess promptly with a lateral (off-midline) incision and curettage under local or regional anaesthesia; for chronic recurrent sinus disease, use definitive off-midline flap procedures (Karydakis or Bascom cleft lift) or minimally invasive pit-picking/laser with strict natal cleft hair control to minimise recurrence.",
+   "sources": [
+    "ASCRS 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "pityriasis-versicolor",
+   "title": "Pityriasis versicolor",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Pityriasis versicolor",
+    "Tinea versicolor",
+    "Malassezia infection",
+    "Sun fungus",
+    "Senhua"
+   ],
+   "summary": "Treat localised disease with topical ketoconazole 2% shampoo/cream or selenium sulphide 2.5% wash for 1 to 2 weeks, reserve short-course oral itraconazole or fluconazole for extensive/recurrent disease (never oral terbinafine), and warn patients that pigment recovery takes 2 to 6 months.",
+   "sources": [
+    "Danish Society of Dermatology 2015"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "placenta-praevia-and-abruption",
+   "title": "Placenta praevia and abruption",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Placenta praevia and abruption",
+    "placenta praevia",
+    "abruptio placenta",
+    "Antepartum haemorrhage",
+    "APH"
+   ],
+   "summary": "NEVER perform a digital vaginal examination before ultrasound excludes placenta praevia; resuscitate maternal haemodynamics aggressively, give RhIG if Rh-negative, and deliver urgently by C-section for maternal instability, severe bleeding, or fetal distress.",
+   "sources": [
+    "RCOG 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "plantar-fasciitis",
+   "title": "Plantar fasciitis",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Plantar fasciitis",
+    "Plantar heel pain",
+    "Calcaneal spur syndrome",
+    "Policeman's heel",
+    "Plantar fasciopathy"
+   ],
+   "summary": "Diagnose plantar fasciitis clinically from classic sharp medial heel pain on the first steps out of bed in the morning; >85 to 90% resolve over 3 to 6 months with daily plantar-fascia-specific and calf stretching, supportive cushioned/arch-support footwear, weight/load modification, and short-term analgesia, reserve corticosteroid injections for refractory cases.",
+   "sources": [
+    "APTA 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "pleural-infection-empyema",
    "title": "Pleural infection and empyema (adult)",
    "subject": "respiratory",
@@ -5446,6 +8578,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "polycystic-kidney-disease",
+   "title": "Polycystic kidney disease",
+   "subject": "nephrology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Polycystic kidney disease",
+    "ADPKD",
+    "Autosomal dominant polycystic kidney disease",
+    "ARPKD",
+    "PKD"
+   ],
+   "summary": "Control blood pressure strictly (<110/75 mmHg in young adults with eGFR >60 per HALT-PKD) using an ACE inhibitor or ARB, encourage high water intake (>=2.5 to 3 L/day) and low sodium (<2 g/day), refer rapidly progressing adults for tolvaptan, and screen for intracranial aneurysms in high-risk family histories.",
+   "sources": [
+    "KDIGO 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "polycystic-ovary-syndrome",
    "title": "Polycystic ovary syndrome (PCOS)",
    "subject": "obstetrics-gynaecology",
@@ -5470,6 +8622,24 @@
    "summary": "Diagnose in adults with 2 of ovulatory dysfunction, hyperandrogenism and polycystic ovaries on ultrasound or raised AMH, after excluding mimics; screen all for dysglycaemia (OGTT), lipids, blood pressure and depression; use lifestyle, the COCP and metformin for symptoms and metabolic risk; and use letrozole first line for anovulatory infertility.",
    "sources": [
     "International PCOS Network (Monash University, ESHRE, ASRM, Endocrine Society, ESE) 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "polycythaemia-vera",
+   "title": "Polycythaemia vera",
+   "subject": "haematology-oncology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Polycythaemia vera",
+    "Primary polycythaemia",
+    "JAK2-positive erythrocytosis"
+   ],
+   "summary": "Always separate true primary Polycythaemia Vera (JAK2 V617F positive in ~97%, SUPPRESSED serum erythropoietin!) from much more common secondary erythrocytosis (smoking, COPD, OSA, high altitude, testosterone, renal tumour, normal/high EPO).",
+   "sources": [
+    "N Engl J Med 2013"
    ],
    "status": "ai_drafted"
   },
@@ -5521,6 +8691,66 @@
     "American Heart Association 2025",
     "ERC / ESICM 2025",
     "Resuscitation Council UK 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "post-streptococcal-glomerulonephritis",
+   "title": "Post-streptococcal glomerulonephritis",
+   "subject": "paediatrics",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Post-streptococcal glomerulonephritis",
+    "post streptococcal gn",
+    "PSGN",
+    "Acute post-streptococcal glomerulonephritis",
+    "APSGN",
+    "Post-infectious glomerulonephritis"
+   ],
+   "summary": "Suspect PSGN when cola-coloured urine, periorbital oedema, and hypertension appear 1 to 3 weeks after streptococcal pharyngitis or 3 to 6 weeks after impetigo; manage fluid overload and hypertension aggressively with salt/fluid restriction and loop diuretics, and verify C3 normalises within 8 to 12 weeks.",
+   "sources": [
+    "KDIGO 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "post-traumatic-stress-disorder",
+   "title": "Post-traumatic stress disorder (PTSD)",
+   "subject": "psychiatry",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Post-traumatic stress disorder (PTSD)",
+    "Post-traumatic stress disorder",
+    "Acute stress disorder",
+    "Complex PTSD"
+   ],
+   "summary": "Offer trauma-focused psychotherapy (Trauma-Focused CBT, Prolonged Exposure, Cognitive Processing Therapy, or EMDR) as first-line treatment for PTSD; add an SSRI (sertraline, paroxetine, or fluoxetine) or venlafaxine for moderate-to-severe symptoms or comorbid depression, use prazosin for severe trauma nightmares, and strictly AVOID benzodiazepines (they worsen PTSD outcomes and cause dependence).",
+   "sources": [
+    "NICE 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "postnatal-depression",
+   "title": "Postnatal depression",
+   "subject": "psychiatry",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Postnatal depression",
+    "Postpartum depression",
+    "Perinatal depression",
+    "Postpartum blues",
+    "Postpartum psychosis"
+   ],
+   "summary": "Screen every postpartum woman with the Edinburgh Postnatal Depression Scale (EPDS) and IMMEDIATELY distinguish common 'baby blues' (days 3 to 10, self-limiting) from Postnatal Depression (>2 weeks, needs therapy + breastfeeding-safe SSRI like sertraline) and Postpartum Psychosis (psychiatric emergency with hallucinations/delusions/infanticide risk requiring immediate inpatient admission).",
+   "sources": [
+    "ACOG 2023"
    ],
    "status": "ai_drafted"
   },
@@ -5680,6 +8910,45 @@
    "status": "ai_drafted"
   },
   {
+   "id": "primary-aldosteronism",
+   "title": "Primary aldosteronism",
+   "subject": "endocrinology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Primary aldosteronism",
+    "Conn syndrome",
+    "Hyperaldosteronism",
+    "Aldosterone-producing adenoma",
+    "Bilateral adrenal hyperplasia"
+   ],
+   "summary": "Screen for primary aldosteronism (the #1 curable cause of secondary hypertension, 5 to 10% of all HTN, ~20% of resistant HTN!) using morning Plasma Aldosterone-to-Renin Ratio (ARR) even when serum potassium is NORMAL (most PA patients are normokalaemic!).",
+   "sources": [
+    "Endocrine Society 2016"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "primary-dysmenorrhoea",
+   "title": "Primary dysmenorrhoea",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Primary dysmenorrhoea",
+    "Period pain",
+    "Menstrual cramps",
+    "Spasmodic dysmenorrhoea"
+   ],
+   "summary": "Primary dysmenorrhoea is prostaglandin-mediated cramping starting near menarche with normal pelvic anatomy, treat first-line with scheduled NSAIDs (mefenamic acid, ibuprofen, or naproxen) started at the VERY ONSET of bleeding/pain for 2 to 3 days plus local heat, adding hormonal contraception (combined pills or LNG-IUD) if needed.",
+   "sources": [
+    "ACOG 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "hypothyroidism",
    "title": "Primary hypothyroidism (adult)",
    "subject": "endocrinology",
@@ -5704,6 +8973,45 @@
     "American Thyroid Association 2014",
     "NICE 2019",
     "American Thyroid Association 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "prolactinoma",
+   "title": "Prolactinoma",
+   "subject": "endocrinology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Prolactinoma",
+    "Hyperprolactinaemia",
+    "Pituitary lactotroph adenoma",
+    "Microprolactinoma",
+    "Macroprolactinoma"
+   ],
+   "summary": "Exclude pregnancy, hypothyroidism, and offending drugs (antipsychotics, metoclopramide, domperidone) first, confirm a pituitary adenoma on contrast MRI sella, and treat BOTH micro- and macroprolactinomas medically with oral cabergoline (dopamine agonist) as first-line therapy rather than surgery.",
+   "sources": [
+    "Pituitary Society 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "prostatitis",
+   "title": "Prostatitis",
+   "subject": "urology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Prostatitis",
+    "Acute bacterial prostatitis",
+    "Chronic bacterial prostatitis",
+    "Chronic pelvic pain syndrome"
+   ],
+   "summary": "In Acute Bacterial Prostatitis (fever, chills, dysuria, perineal pain, tender boggy prostate), NEVER perform vigorous prostatic massage (precipitates bacteraemic septic shock!) and avoid urethral catheterisation if possible (use suprapubic catheter if retention!).",
+   "sources": [
+    "EAU 2024"
    ],
    "status": "ai_drafted"
   },
@@ -5737,6 +9045,28 @@
     "AAD / National Psoriasis Foundation 2019",
     "AAD / National Psoriasis Foundation 2020",
     "AAD / National Psoriasis Foundation 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "puerperal-sepsis",
+   "title": "Puerperal sepsis",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Puerperal sepsis",
+    "postpartum infection",
+    "Postpartum sepsis",
+    "Puerperal pyrexia",
+    "Endometritis",
+    "Maternal sepsis",
+    "Postpartum endometritis"
+   ],
+   "summary": "Give broad-spectrum IV antibiotics within 1 hour of recognising severe sepsis, resuscitate with IV crystalloids, and rapidly identify and remove the source (retained products, wound/pelvic abscess).",
+   "sources": [
+    "RCOG 2025"
    ],
    "status": "ai_drafted"
   },
@@ -5831,6 +9161,47 @@
    "status": "ai_drafted"
   },
   {
+   "id": "infantile-pyloric-stenosis",
+   "title": "Pyloric stenosis (infant)",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "pyloric stenosis",
+    "infantile hypertrophic pyloric stenosis",
+    "hypertrophic pyloric stenosis",
+    "projectile vomiting in a baby",
+    "projectile non bilious vomiting in an infant"
+   ],
+   "summary": "Progressive, forceful, non-bilious vomiting, usually between 2 and 6 weeks of age, in a baby who may be hungry afterwards. Stop feeds, get IV access, and correct dehydration, electrolytes and acid-base before surgery. Wait for a normal bicarbonate because alkalosis raises the risk of apnoea after the operation (RCH Melbourne 2024).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "pyrexia-of-unknown-origin",
+   "title": "Pyrexia of unknown origin",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Pyrexia of unknown origin",
+    "PUO",
+    "FUO",
+    "Fever of unknown origin",
+    "Prolonged undiagnosed fever"
+   ],
+   "summary": "Stop non-essential drugs to rule out drug fever, avoid blind empiric antibiotics or corticosteroids in stable patients, and conduct a structured search for diagnostic clues targeting India's leading causes: extrapulmonary TB, enteric/zoonotic infections, lymphoma, and connective tissue/vasculitic diseases.",
+   "sources": [
+    "McGraw Hill 2022",
+    "Oxford University Press 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "rabies-post-exposure-prophylaxis-international",
    "title": "Rabies post-exposure prophylaxis (WHO)",
    "subject": "infectious-disease",
@@ -5889,6 +9260,49 @@
     "DAS / ICS / FICM / RCoA 2018",
     "All India Difficult Airway Association 2025",
     "SCCM 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "red-eye-uveitis-and-corneal-ulcer",
+   "title": "Red eye: uveitis and corneal ulcer",
+   "subject": "ophthalmology-ent",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Red eye: uveitis and corneal ulcer",
+    "uveitis",
+    "corneal ulcer",
+    "keratitis",
+    "Acute anterior uveitis",
+    "Iridocyclitis",
+    "Microbial keratitis",
+    "Infectious corneal ulcer",
+    "Fungal keratitis",
+    "Herpes simplex keratitis"
+   ],
+   "summary": "Any painful red eye with blurred vision, photophobia, ciliary flush, or a white corneal opacity is a sight-threatening emergency, NEVER prescribe topical steroid drops or steroid-antibiotic combinations before an ophthalmologist performs a slit-lamp exam and fluorescein stain, because steroids can cause catastrophic corneal perforation in fungal or herpes simplex keratitis.",
+   "sources": [
+    "AAO 2019",
+    "Elsevier 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "refeeding-syndrome",
+   "title": "Refeeding syndrome",
+   "subject": "gastroenterology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Refeeding syndrome",
+    "Refeeding hypophosphataemia"
+   ],
+   "summary": "Identify high-risk malnourished patients BEFORE starting oral, enteral, or parenteral nutrition, give IV/oral Thiamine FIRST, start calories VERY slowly (10 to 20 kcal/kg/day; as low as 5 to 10 kcal/kg/day in extreme risk), and monitor and aggressively replace Phosphate, Potassium, and Magnesium daily for the first 5 to 7 days to prevent fatal arrhythmias, respiratory failure, heart failure.",
+   "sources": [
+    "ASPEN 2020"
    ],
    "status": "ai_drafted"
   },
@@ -5984,6 +9398,62 @@
    "status": "ai_drafted"
   },
   {
+   "id": "tinea-corporis-cruris-india",
+   "title": "Ringworm: tinea corporis, cruris, pedis and nails (India, ICMR)",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "tinea",
+    "ringworm",
+    "tinea corporis",
+    "tinea cruris",
+    "jock itch",
+    "tinea pedis",
+    "athlete's foot",
+    "tinea manuum",
+    "dermatophytosis",
+    "dermatophyte infection",
+    "onychomycosis",
+    "tinea unguium",
+    "tinea incognito",
+    "fungal skin infection"
+   ],
+   "summary": "Stop every steroid cream. Limited patches: an antifungal cream twice a day. Extensive disease: an oral antifungal, with cream only on the worst patches. Treat until all lesions have completely cleared, usually 3 to 8 weeks or longer. Treat affected family members (ICMR 2022).",
+   "sources": [
+    "ICMR / Department of Health Research, India 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "rodenticide-poisoning",
+   "title": "Rodenticide poisoning",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Rodenticide poisoning",
+    "rat poison",
+    "rat poisoning",
+    "rodenticide",
+    "yellow phosphorus poisoning",
+    "superwarfarin poisoning",
+    "Rat killer poisoning",
+    "Ratol paste",
+    "Yellow phosphorus",
+    "Bromadiolone",
+    "Superwarfarin"
+   ],
+   "summary": "Identify the exact Indian rodenticide packet immediately because management differs completely: yellow phosphorus (Ratol paste) causes delayed fulminant liver failure needing immediate IV N-acetylcysteine; metal phosphides (zinc/aluminium phosphide) cause refractory shock/acidosis; and superwarfarins (bromadiolone) cause delayed coagulopathy treated with prolonged oral Vitamin K1.",
+   "sources": [
+    "Indian J Gastroenterol 2021",
+    "McGraw Hill 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "routine-antenatal-care",
    "title": "Routine antenatal care (uncomplicated pregnancy)",
    "subject": "obstetrics-gynaecology",
@@ -6014,6 +9484,46 @@
    "status": "ai_drafted"
   },
   {
+   "id": "salicylate-poisoning",
+   "title": "Salicylate poisoning",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Salicylism",
+    "Oil of wintergreen poisoning",
+    "Methyl salicylate toxicity"
+   ],
+   "summary": "Suspect salicylate toxicity in tinnitus, hyperventilation, diaphoresis, and a mixed respiratory alkalosis + high-anion-gap metabolic acidosis; give activated charcoal early, alkalinise the urine immediately with IV sodium bicarbonate (target urine pH 7.5 to 8.0) plus aggressive potassium replacement, AVOID intubation unless absolutely unavoidable (worsens acidaemia and CNS toxicity).",
+   "sources": [
+    "EXTRIP 2015",
+    "McGraw Hill 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "sarcoidosis",
+   "title": "Sarcoidosis",
+   "subject": "respiratory",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Sarcoidosis",
+    "Systemic sarcoidosis",
+    "Pulmonary sarcoidosis",
+    "Lofgren syndrome",
+    "Neurosarcoidosis",
+    "Cardiac sarcoidosis"
+   ],
+   "summary": "Sarcoidosis is a diagnosis of EXCLUSION, in India, ALWAYS rigorously exclude Tuberculosis (sputum/EBUS Xpert MTB/RIF, AFB culture, histopathology for caseation) before calling non-caseating granulomas sarcoidosis and giving steroids!",
+   "sources": [
+    "ERS 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "scabies",
    "title": "Scabies, including crusted scabies",
    "subject": "rheumatology-dermatology",
@@ -6040,6 +9550,26 @@
     "CDC 2021",
     "CDC 2023",
     "WHO 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "schizophrenia-and-first-psychosis",
+   "title": "Schizophrenia and first psychosis",
+   "subject": "psychiatry",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Schizophrenia and first psychosis",
+    "schizophrenia",
+    "First-episode psychosis",
+    "Psychosis",
+    "Paranoid schizophrenia"
+   ],
+   "summary": "Rule out delirium, substance intoxication, and organic CNS causes first, initiate a low-dose second-generation antipsychotic (risperidone, olanzapine, or aripiprazole) with baseline metabolic and ECG checks, and escalate early to clozapine if two adequate trials fail.",
+   "sources": [
+    "Indian Psychiatric Society 2017"
    ],
    "status": "ai_drafted"
   },
@@ -6156,6 +9686,30 @@
     "MoHFW / NCDC 2019",
     "IDSA 2019",
     "CDC 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "seborrhoeic-dermatitis-and-dandruff",
+   "title": "Seborrhoeic dermatitis and dandruff",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Seborrhoeic dermatitis and dandruff",
+    "seborrhoeic dermatitis",
+    "seborrheic dermatitis",
+    "Seborrhoeic eczema",
+    "Dandruff",
+    "Pityriasis capitis",
+    "Cradle cap",
+    "Seb derm"
+   ],
+   "summary": "Control Malassezia yeast and inflammation with antifungal shampoos (ketoconazole 2% or ciclopirox/selenium sulphide) left on the scalp for 5 minutes twice weekly, adding short courses of low-potency topical steroid or calcineurin inhibitor for facial flares, and screen for HIV or Parkinson's disease if onset is sudden, severe, or refractory.",
+   "sources": [
+    "Danish Society of Dermatology 2015",
+    "Elsevier 2024"
    ],
    "status": "ai_drafted"
   },
@@ -6377,6 +9931,25 @@
    "status": "ai_drafted"
   },
   {
+   "id": "hyperemesis-gravidarum",
+   "title": "Severe vomiting in pregnancy (hyperemesis gravidarum)",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "hyperemesis gravidarum",
+    "severe vomiting in pregnancy",
+    "nausea and vomiting of pregnancy",
+    "morning sickness"
+   ],
+   "summary": "Give an antiemetic, replace fluid with 0.9% sodium chloride plus potassium guided by daily electrolytes, and give thiamine before any dextrose. Start with an antihistamine, a phenothiazine or doxylamine with pyridoxine; ondansetron and metoclopramide are second line. Ketones in the urine do not measure dehydration or severity (RCOG 2024).",
+   "sources": [
+    "Royal College of Obstetricians and Gynaecologists 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "sexually-transmitted-infections",
    "title": "Sexually transmitted infections: treatment and partner management (adult)",
    "subject": "infectious-disease",
@@ -6413,6 +9986,48 @@
    "status": "ai_drafted"
   },
   {
+   "id": "short-stature-and-poor-weight-gain",
+   "title": "Short stature and poor weight gain",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Short stature and poor weight gain",
+    "short stature",
+    "poor weight gain",
+    "Failure to thrive",
+    "Growth faltering",
+    "Stunting"
+   ],
+   "summary": "Plot accurate serial height/length, weight, and head circumference on WHO (0 to 5 yr) or IAP (5 to 18 yr) growth charts to separate weight-first faltering (nutrition/malabsorption/chronic illness) from height-first faltering (endocrine/genetic), calculate mid-parental height and growth velocity, and rule out coeliac disease, hypothyroidism, and severe acute malnutrition.",
+   "sources": [
+    "Indian Academy of Pediatrics 2015"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "shoulder-dislocation",
+   "title": "Shoulder dislocation",
+   "subject": "surgery-trauma",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Shoulder dislocation",
+    "Glenohumeral dislocation",
+    "Anterior shoulder dislocation",
+    "Posterior shoulder dislocation",
+    "Bankart lesion",
+    "Hill-Sachs lesion"
+   ],
+   "summary": "Check and document axillary nerve sensation ('regimental badge' over lateral deltoid) and distal pulses BEFORE and AFTER reduction; confirm direction and exclude surgical neck fracture on X-ray, reduce gently under analgesia/intra-articular lidocaine or sedation (Cunningham, scapular manipulation, or traction-countertraction), and verify concentric reduction on post-reduction X-ray.",
+   "sources": [
+    "BESS and BOA 2015"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "sickle-cell-vaso-occlusive-crisis",
    "title": "Sickle cell disease: vaso-occlusive crisis (adult)",
    "subject": "haematology-oncology",
@@ -6436,6 +10051,51 @@
     "American Society of Hematology 2020",
     "MoHFW / NHM, Government of India 2023",
     "NHM, Government of India 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "silicosis-and-occupational-lung-disease",
+   "title": "Silicosis and occupational lung disease",
+   "subject": "respiratory",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Silicosis and occupational lung disease",
+    "silicosis",
+    "occupational lung disease",
+    "Pneumoconiosis",
+    "Silicotuberculosis",
+    "Asbestosis",
+    "Byssinosis",
+    "Coal worker's pneumoconiosis"
+   ],
+   "summary": "Remove the patient immediately from further crystalline silica or occupational dust exposure, actively screen for pulmonary tuberculosis (silicotuberculosis is extremely common in India), and provide supportive pulmonary care, vaccinations, and statutory occupational notification/compensation.",
+   "sources": [
+    "McGraw Hill 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "smoking-and-tobacco-cessation",
+   "title": "Smoking and tobacco cessation",
+   "subject": "psychiatry",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Smoking and tobacco cessation",
+    "tobacco cessation",
+    "quit smoking",
+    "stopping smoking",
+    "Tobacco use disorder",
+    "Nicotine dependence",
+    "Smoking cessation"
+   ],
+   "summary": "Deliver brief 5As counselling at every clinical encounter and combine behavioural support with first-line pharmacotherapy, varenicline or dual nicotine replacement therapy (patch plus gum/lozenge), which doubles to triples 6-month quit rates.",
+   "sources": [
+    "American Thoracic Society 2020"
    ],
    "status": "ai_drafted"
   },
@@ -6495,6 +10155,43 @@
    "summary": "Reassure, immobilise and transport without cutting, sucking or tight tourniquets. Give IV antivenom (no skin test) for systemic or severe local envenoming, the same dose for children, repeat by 20WBCT and clinical response, try atropine-neostigmine in neurotoxicity, and treat antivenom anaphylaxis with IM adrenaline.",
    "sources": [
     "WHO Regional Office for South-East Asia 2016"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "solitary-lung-nodule",
+   "title": "Solitary lung nodule",
+   "subject": "respiratory",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Solitary lung nodule",
+    "Solitary pulmonary nodule",
+    "IPN",
+    "Indeterminate pulmonary nodule",
+    "Coin lesion"
+   ],
+   "summary": "Compare immediately with any prior chest imaging to assess 2-year stability, then stratify malignancy risk by nodule size, morphology, and smoking history using Fleischner/BTS criteria before ordering PET-CT or biopsy.",
+   "sources": [
+    "Fleischner Society 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "spinal-cord-injury",
+   "title": "Spinal cord injury",
+   "subject": "surgery-trauma",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Acute SCI",
+    "Traumatic spinal cord injury"
+   ],
+   "summary": "Immobilise the entire spine immediately, prevent secondary cord ischaemia by maintaining MAP >=85 to 90 mmHg and SpO2 >=94%, perform a complete ASIA neurological exam, obtain urgent MRI/CT spine, and arrange early surgical decompression (ideally within 24 hours), routine high-dose IV methylprednisolone is NO longer recommended.",
+   "sources": [
+    "AO Spine 2024"
    ],
    "status": "ai_drafted"
   },
@@ -6582,6 +10279,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "status-epilepticus-in-children",
+   "title": "Status epilepticus in children",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Status epilepticus in children",
+    "status epilepticus in a child",
+    "Pediatric SE",
+    "Prolonged seizure in child"
+   ],
+   "summary": "Stabilise ABCs and check blood glucose immediately, give a benzodiazepine at 5 minutes of continuous seizing, and escalate promptly to IV levetiracetam, fosphenytoin, or valproate by 10 to 20 minutes if seizures persist.",
+   "sources": [
+    "American Epilepsy Society 2016",
+    "Elsevier 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "sjs-ten",
    "title": "Stevens-Johnson syndrome and toxic epidermal necrolysis (SJS/TEN)",
    "subject": "rheumatology-dermatology",
@@ -6611,6 +10328,95 @@
    "status": "ai_drafted"
   },
   {
+   "id": "stye-and-blepharitis",
+   "title": "Stye and blepharitis",
+   "subject": "ophthalmology-ent",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Stye and blepharitis",
+    "stye",
+    "blepharitis",
+    "Hordeolum",
+    "External hordeolum",
+    "Internal hordeolum",
+    "Chalazion",
+    "Meibomian gland dysfunction",
+    "Lid margin inflammation"
+   ],
+   "summary": "Treat acute painful stye (hordeolum) and chronic blepharitis primarily with frequent warm compresses (10 to 15 minutes, 3 to 4 times daily) and gentle daily lid-margin hygiene; NEVER squeeze or pop a stye (risks preseptal/orbital cellulitis), and refer recurrent unilateral 'chalazia' in older adults to rule out sebaceous gland carcinoma.",
+   "sources": [
+    "AAO 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "sudden-hearing-loss",
+   "title": "Sudden hearing loss",
+   "subject": "ophthalmology-ent",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Sudden hearing loss",
+    "SSNHL",
+    "Sudden sensorineural hearing loss",
+    "Sudden deafness",
+    "Idiopathic SSNHL"
+   ],
+   "summary": "Sudden unilateral hearing loss (>=30 dB over <=72 hours) is an ENT EMERGENCY, distinguish conductive loss (wax/effusion) from sensorineural loss immediately using otoscopy and Weber/Rinne tuning-fork tests, start high-dose oral corticosteroids promptly (ideally within 14 days, best within 72 hours), arrange urgent audiometry.",
+   "sources": [
+    "AAO-HNS 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "sudden-loss-of-vision",
+   "title": "Sudden loss of vision (retinal artery or vein occlusion, retinal detachment)",
+   "subject": "ophthalmology-ent",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Sudden loss of vision (retinal artery or vein occlusion, retinal detachment)",
+    "sudden loss of vision",
+    "retinal artery occlusion",
+    "retinal vein occlusion",
+    "CRAO",
+    "CRVO",
+    "BRVO",
+    "Retinal detachment"
+   ],
+   "summary": "Sudden painless monocular vision loss is a true ocular and vascular emergency, in patients >50 years, ALWAYS rule out Giant Cell Arteritis (ESR/CRP + immediate high-dose steroids if suspected) to save the fellow eye; treat CRAO as an acute ischaemic stroke (urgent stroke-unit & carotid/cardiac workup), and refer retinal detachment urgently for surgical repair before the macula detaches.",
+   "sources": [
+    "AHA 2021",
+    "Elsevier 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "superior-vena-cava-obstruction",
+   "title": "Superior vena cava obstruction",
+   "subject": "haematology-oncology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Superior vena cava obstruction",
+    "svc obstruction",
+    "SVCO",
+    "SVC syndrome",
+    "Superior vena cava syndrome",
+    "Mediastinal mass emergency"
+   ],
+   "summary": "First assess for IMMEDIATE life-threatening laryngeal/airway oedema (stridor) or cerebral oedema (confusion/coma), if present, arrange emergent endovascular SVC stenting (+/- IV Dexamethasone) immediately.",
+   "sources": [
+    "Wolters Kluwer 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "surgical-antibiotic-prophylaxis",
    "title": "Surgical antibiotic prophylaxis (adult)",
    "subject": "surgery-trauma",
@@ -6632,6 +10438,29 @@
    "sources": [
     "ASHP / IDSA / SIS / SHEA 2013",
     "WHO 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "cauda-equina-syndrome",
+   "title": "Suspected cauda equina syndrome",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cauda equina",
+    "cauda equina syndrome",
+    "cauda equina compression",
+    "saddle anaesthesia",
+    "saddle numbness",
+    "back pain with urinary retention",
+    "sciatica with bladder symptoms"
+   ],
+   "summary": "Back or leg pain with new bladder, bowel, saddle or sexual symptoms, or weakness of both legs, is cauda equina syndrome until MRI shows otherwise. Get an emergency MRI as soon as possible and within 4 hours of the request. If compression is confirmed, refer immediately to spinal surgery and keep nil by mouth. A normal bladder scan does not exclude it (GIRFT, NHS England 2026).",
+   "sources": [
+    "Getting It Right First Time, NHS England 2026",
+    "British Association of Urological Surgeons 2026"
    ],
    "status": "ai_drafted"
   },
@@ -6694,6 +10523,28 @@
    "status": "ai_drafted"
   },
   {
+   "id": "systemic-sclerosis",
+   "title": "Systemic sclerosis",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Systemic sclerosis",
+    "Scleroderma",
+    "SSc",
+    "Diffuse cutaneous SSc",
+    "Limited cutaneous SSc",
+    "CREST syndrome",
+    "Scleroderma renal crisis"
+   ],
+   "summary": "Systemic sclerosis is a multisystem fibrosing/vasculopathic disease, screen EVERY patient early for its two leading causes of death: Interstitial Lung Disease (HRCT chest + PFT/DLCO -> Mycophenolate/Nintedanib) and Pulmonary Arterial Hypertension (annual Echo + DLCO), treat Raynaud phenomenon with Dihydropyridine CCBs/PDE-5 inhibitors.",
+   "sources": [
+    "EULAR 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "tachycardia-with-pulse",
    "title": "Tachycardia with a pulse (adult)",
    "subject": "emergency",
@@ -6720,6 +10571,28 @@
     "American Heart Association 2025",
     "European Resuscitation Council 2025",
     "Resuscitation Council UK 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "tb-meningitis",
+   "title": "TB meningitis",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "TB meningitis",
+    "tubercular meningitis",
+    "TBM",
+    "Tuberculous meningitis",
+    "CNS tuberculosis",
+    "Neuro-TB"
+   ],
+   "summary": "Start empiric antitubercular therapy (2HRZE/7 to 10HRE) plus adjunctive IV dexamethasone immediately on clinical suspicion, never delay treatment waiting for CSF Xpert or culture, and monitor closely for hydrocephalus and hyponatraemia.",
+   "sources": [
+    "INDEX-TB 2017",
+    "McGraw Hill 2022"
    ],
    "status": "ai_drafted"
   },
@@ -6785,6 +10658,48 @@
     "WHO 2024",
     "WHO 2024",
     "NTCA / CDC 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "tension-type-headache",
+   "title": "Tension-type headache",
+   "subject": "neurology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Tension-type headache",
+    "TTH",
+    "Tension headache",
+    "Stress headache",
+    "Muscle contraction headache"
+   ],
+   "summary": "Screen for secondary headache red flags (SNOOP4) first, treat episodic attacks with simple analgesics (ibuprofen or paracetamol) strictly limited to <10 to 15 days/month to prevent medication-overuse headache, and use amitriptyline plus non-pharmacologic stress/posture therapy for frequent or chronic TTH.",
+   "sources": [
+    "EFNS 2010"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "testicular-torsion",
+   "title": "Testicular torsion",
+   "subject": "surgery-trauma",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "testicular torsion",
+    "torsion of the testis",
+    "torsion testis",
+    "twisted testicle",
+    "sudden testicular pain in a boy",
+    "acute scrotum",
+    "acute scrotal pain"
+   ],
+   "summary": "Sudden severe testicular pain, usually at puberty and rarely in newborns. Call surgery at once if torsion is suspected or cannot be confidently excluded, and do not wait for an ultrasound. Testicular viability is 80 to 100% when torsion lasts under 4 to 6 hours (RCH Melbourne 2026).",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2026"
    ],
    "status": "ai_drafted"
   },
@@ -6869,6 +10784,27 @@
    "sources": [
     "ETA / BTA / Society for Endocrinology 2026",
     "Japan Thyroid Association / Japan Endocrine Society 2016"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "toxoplasmosis-in-hiv",
+   "title": "Toxoplasmosis in HIV",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Toxoplasmosis in HIV",
+    "toxoplasmosis",
+    "cerebral toxoplasmosis",
+    "Toxoplasmic encephalitis",
+    "CNS toxoplasmosis"
+   ],
+   "summary": "Suspect cerebral toxoplasmosis in any HIV patient with CD4 <100 to 200 cells/uL presenting with headache, fever, focal neurological deficits, or seizures and multiple ring-enhancing brain lesions (basal ganglia/corticomedullary junction).",
+   "sources": [
+    "HHS Panel on Opportunistic Infections 2024",
+    "Oxford University Press 2021"
    ],
    "status": "ai_drafted"
   },
@@ -6984,6 +10920,24 @@
     "AHA 2023",
     "EXTRIP Workgroup (Seminars in Dialysis) 2014",
     "ISCCM 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "trigeminal-neuralgia",
+   "title": "Trigeminal neuralgia",
+   "subject": "neurology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Trigeminal neuralgia",
+    "Tic douloureux",
+    "Trigeminal nerve pain"
+   ],
+   "summary": "Start carbamazepine or oxcarbazepine as first-line preventive therapy AFTER mandatory HLA-B*1502 screening in Indian/Asian patients (to prevent fatal SJS/TEN), and order a high-resolution brain MRI to exclude secondary causes (MS, tumour) and assess neurovascular compression.",
+   "sources": [
+    "EAN 2019"
    ],
    "status": "ai_drafted"
   },
@@ -7142,6 +11096,33 @@
    "status": "ai_drafted"
   },
   {
+   "id": "acute-urinary-retention",
+   "title": "Urinary retention (acute and chronic)",
+   "subject": "urology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "acute urinary retention",
+    "urinary retention",
+    "AUR",
+    "retention of urine",
+    "unable to pass urine",
+    "cannot pass urine",
+    "TWOC",
+    "trial without catheter",
+    "chronic urinary retention",
+    "postpartum urinary retention"
+   ],
+   "summary": "Sudden painful inability to pass urine: confirm a full bladder and catheterise at once. Check for cauda equina syndrome, review the medicines, and check kidney function. In men, give an alpha-blocker before the catheter comes out.",
+   "sources": [
+    "NICE 2015",
+    "American Academy of Family Physicians 2018",
+    "American Academy of Family Physicians 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "urinary-tract-infection",
    "title": "Urinary tract infection (adult): cystitis, pyelonephritis, complicated and catheter UTI",
    "subject": "infectious-disease",
@@ -7230,6 +11211,75 @@
    "status": "ai_drafted"
   },
   {
+   "id": "urticaria-and-angioedema",
+   "title": "Urticaria and angioedema",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Urticaria and angioedema",
+    "urticaria",
+    "angioedema",
+    "Hives",
+    "Acute urticaria",
+    "Chronic spontaneous urticaria",
+    "ACE-inhibitor angioedema",
+    "Hereditary angioedema"
+   ],
+   "summary": "First rule out anaphylaxis (airway oedema, wheeze, hypotension -> immediate IM Adrenaline!) and bradykinin-mediated angioedema (ACE-inhibitor or hereditary angioedema, NO hives, does NOT respond to antihistamines/steroids!).",
+   "sources": [
+    "EAACI, GA2LEN, EuroGuiDerm and APAAACI 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "varicose-veins-and-venous-ulcer",
+   "title": "Varicose veins and venous ulcer",
+   "subject": "cardiology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Varicose veins and venous ulcer",
+    "varicose veins",
+    "venous ulcer",
+    "Chronic venous insufficiency",
+    "Venous leg ulcer",
+    "Stasis dermatitis",
+    "Saphenous varicosities"
+   ],
+   "summary": "Check ankle-brachial index (ABI) BEFORE applying compression to rule out arterial disease, treat chronic venous insufficiency and ulcers with graduated compression therapy (30 to 40 mmHg if ABI >=0.8) plus limb elevation and moist wound care, and refer early for endovenous thermal ablation to accelerate ulcer healing and prevent recurrence.",
+   "sources": [
+    "ESVS 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "visceral-leishmaniasis-kala-azar",
+   "title": "Visceral leishmaniasis (kala-azar)",
+   "subject": "infectious-disease",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Visceral leishmaniasis (kala-azar)",
+    "visceral leishmaniasis",
+    "kala azar",
+    "Kala-azar",
+    "Black fever",
+    "Leishmania donovani",
+    "PKDL",
+    "Post-kala-azar dermal leishmaniasis"
+   ],
+   "summary": "Suspect kala-azar in any patient from endemic eastern India (Bihar, Jharkhand, West Bengal, eastern UP) or East Africa/Mediterranean with >2 weeks of fever, massive splenomegaly, and pancytopenia; confirm with rapid rK39 dipstick (or splenic/bone marrow aspirate for LD bodies), ALWAYS test for HIV co-infection.",
+   "sources": [
+    "WHO 2022",
+    "Oxford University Press 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "vitamin-b12-and-folate-deficiency",
    "title": "Vitamin B12 and folate deficiency (adult)",
    "subject": "haematology-oncology",
@@ -7289,6 +11339,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "vitiligo",
+   "title": "Vitiligo",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Vitiligo",
+    "Leukoderma",
+    "Safed daag",
+    "Non-segmental vitiligo",
+    "Segmental vitiligo"
+   ],
+   "summary": "Confirm depigmented (chalky-white) macules with normal sensation (always exclude leprosy in India!), screen for autoimmune thyroid disease, and start early repigmentation therapy with topical corticosteroids or calcineurin inhibitors (or topical ruxolitinib where available) plus narrowband UVB phototherapy, using oral mini-pulse steroids ONLY to halt rapidly spreading disease.",
+   "sources": [
+    "Vitiligo Task Force 2023"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "vte-prophylaxis-medical-inpatients",
    "title": "VTE prophylaxis in medical inpatients",
    "subject": "haematology-oncology",
@@ -7342,6 +11412,96 @@
     "American Society of Hematology 2019",
     "ACCP 2012",
     "ACCP 2012"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "warts-and-molluscum",
+   "title": "Warts and molluscum",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Warts and molluscum",
+    "warts",
+    "molluscum contagiosum",
+    "Verruca vulgaris",
+    "Plantar wart",
+    "Condyloma acuminata",
+    "Genital warts",
+    "HPV warts"
+   ],
+   "summary": "Reassure that nongenital warts and molluscum are benign viral infections that often self-resolve, treat bothersome cutaneous warts with daily salicylic acid (or cryotherapy) and genital warts with imiquimod/podophyllotoxin, and screen for HIV/STIs in widespread adult molluscum or anogenital lesions.",
+   "sources": [
+    "British Association of Dermatologists 2014"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "wilson-disease",
+   "title": "Wilson disease",
+   "subject": "gastroenterology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Wilson disease",
+    "Hepatolenticular degeneration",
+    "ATP7B deficiency"
+   ],
+   "summary": "Suspect Wilson disease in ANY child or young adult (<40 to 50 yr) with unexplained liver disease, Coombs-negative haemolytic anaemia with low ALP, or movement/psychiatric disorder; confirm with low serum ceruloplasmin, high 24-hour urinary copper, slit-lamp Kayser-Fleischer rings, and Leipzig score >=4, and start lifelong copper chelation (Trientine or D-Penicillamine) or Zinc.",
+   "sources": [
+    "AASLD 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "worm-infestation-in-children",
+   "title": "Worm infestation in children",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Worm infestation in children",
+    "worm infestation",
+    "worms in children",
+    "deworming a child",
+    "Helminthiasis",
+    "Soil-transmitted helminths",
+    "Ascaris",
+    "Pinworm",
+    "Hookworm",
+    "Deworming"
+   ],
+   "summary": "Screen for intestinal obstruction, severe anaemia, or seizure history (neurocysticercosis) first, then treat common soil-transmitted helminths with single-dose oral albendazole (200 mg for 12 to 23 months; 400 mg for >=2 years).",
+   "sources": [
+    "WHO 2017",
+    "Oxford University Press 2021"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "yellow-oleander-poisoning",
+   "title": "Yellow oleander poisoning",
+   "subject": "toxicology",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "Yellow oleander poisoning",
+    "oleander poisoning",
+    "kaner poisoning",
+    "Thevetia peruviana",
+    "Cascabela thevetia",
+    "Kaner seed poisoning",
+    "Cardiac glycoside plant poisoning"
+   ],
+   "summary": "Place on continuous cardiac monitoring immediately, give multiple-dose activated charcoal if awake, treat severe hyperkalaemia and symptomatic bradyarrhythmias with IV atropine and early temporary transvenous pacing (or digoxin-specific Fab where available), and strictly avoid IV calcium.",
+   "sources": [
+    "Lancet 2000",
+    "McGraw Hill 2019"
    ],
    "status": "ai_drafted"
   }

@@ -1,0 +1,109 @@
+{
+ "id": "iron-deficiency-anaemia-child",
+ "title": "Iron deficiency anaemia (child)",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "india",
+ "setting": "Outpatient, ward, primary care",
+ "aliases": [
+  "iron deficiency anaemia in children",
+  "iron deficiency in a child",
+  "paediatric iron deficiency anaemia",
+  "nutritional anaemia in children",
+  "anaemia in a toddler",
+  "iron drops dose"
+ ],
+ "summary": "Low haemoglobin with small pale red cells in a child, usually from diet. Give oral ferrous iron 2 to 3 mg/kg/day of elemental iron once daily, recheck haemoglobin at 14 days (day 7 if severe), and continue for 2 to 3 months after haemoglobin is normal. Transfusion is rarely needed (IAP 2022).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Diagnose and grade",
+   "items": [
+    "Suspect from diet (late or poor complementary feeding, milk above 800 mL a day in the second year), pallor, irritability, and a blood film showing small pale red cells of varying size.",
+    "Anaemia (WHO cut-offs used by IAP): haemoglobin below 11 g/dL at 6 to 59 months, below 11.5 g/dL at 5 to 11 years, below 12 g/dL at 12 to 14 years.",
+    "Severe: haemoglobin below 7 g/dL at 6 to 59 months, or below 8 g/dL from 5 years.",
+    "Low MCV: below 70 fL up to 2 years, below 70 plus age in years from 2 to 10 years, below 80 fL after 10 years.",
+    "Low ferritin: below 12 micrograms/L under 5 years, below 15 micrograms/L over 5 years, below 30 micrograms/L if there is infection."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Complete blood count with MCV and a blood film. Oral iron can be started on history, haemoglobin, MCV and film without iron studies.",
+    "Do ferritin when the diagnosis is uncertain or the child does not respond to iron.",
+    "Thalassaemia trait can look the same. It is suggested by a red cell count above 5 million/mm3, RDW below 14% and a Mentzer index (MCV divided by red cell count) below 13. Confirm with HPLC (HbA2 above 3.5%)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Oral iron",
+   "items": [
+    "Elemental iron 2 to 3 mg/kg/day by mouth as a single daily dose, with folic acid. Work out the dose from the elemental iron on the label, not the weight of the salt.",
+    "Use a ferrous salt (sulphate, fumarate or gluconate). Do not use enteric-coated, prolonged-release or liposomal iron.",
+    "Give with water, not with milk, curd, tea, calcium or antacids. It is absorbed best on an empty stomach but tolerated better after food.",
+    "Stomach upset: split the daily dose, or give it on alternate days and accept a slower response.",
+    "Continue for 2 to 3 months after haemoglobin becomes normal, then go back to the national programme's preventive dose.",
+    "Correct the diet: iron-rich foods, vitamin C rich fruit, and 400 to 600 mL of milk a day in the second year of life."
+   ]
+  },
+  {
+   "kind": "monitoring",
+   "title": "Check the response",
+   "items": [
+    "Severe anaemia: review on day 7 and day 14. Mild or moderate: repeat haemoglobin on day 14.",
+    "Expect haemoglobin to rise by 1 g/dL or more in 14 days, and by 3 to 5 g/dL in 8 to 12 weeks. The rise can be smaller in mild anaemia.",
+    "Poor response: first check that the iron is being given, at the right dose. Then look for coeliac disease, H. pylori, blood loss in the stool, thalassaemia trait, chronic disease, and folate or vitamin B12 deficiency."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Transfuse or refer",
+   "items": [
+    "Transfuse packed red cells only for haemoglobin below 4 g/dL, or 4 to 6 g/dL with cardiovascular compromise (not only heart failure).",
+    "Give 5 to 10 mL/kg over 4 hours with close cardiac monitoring, and furosemide if needed. Fast or large transfusion can cause circulatory overload.",
+    "A child with severe anaemia but no cardiovascular compromise can usually be treated with oral iron if follow-up is certain.",
+    "Injected iron is rarely needed in children. Refer if oral iron fails after these checks."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Stopping iron as soon as haemoglobin is normal, before the stores are refilled.",
+    "Transfusing a stable child only because the haemoglobin number is low.",
+    "Keep iron out of reach of children. Overdose can be fatal."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Oral elemental iron (ferrous salt)",
+   "dose": "2 to 3 mg/kg/day of elemental iron orally once daily",
+   "notes": "Continue for 2 to 3 months after haemoglobin is normal. Ferrous sulphate is 20% elemental iron (anhydrous 30%), fumarate 33%, gluconate 12%."
+  },
+  {
+   "name": "Packed red cells",
+   "dose": "5 to 10 mL/kg IV over 4 hours",
+   "notes": "Only for haemoglobin 4 g/dL or less, or 4 to 6 g/dL with heart failure."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Indian Academy of Pediatrics",
+   "title": "Diagnosis, Treatment and Prevention of Nutritional Anemia in Children: Recommendations of the Joint Committee of Pediatric Hematology-Oncology Chapter and Pediatric and Adolescent Nutrition Society",
+   "year": 2022,
+   "url": "https://www.indianpediatrics.net/oct2022/782.pdf"
+  },
+  {
+   "org": "Indian Academy of Pediatrics",
+   "title": "Presidential Action Plan: nutritional anaemia",
+   "year": 2026,
+   "url": "https://iapindia.org/pdf/action-plan-2026/Haemato-Oncology/002-Nutritional-Anaemia-A-Silent-Epidemic.pdf"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

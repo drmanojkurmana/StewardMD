@@ -36,6 +36,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  function cleanErrMsg(msg, fallback) {
+    var s = msg == null ? "" : String(msg);
+    var strip = SMD.stripRawErrorText;
+    if (typeof strip === "function") {
+      try { s = strip(s); } catch (eClean) { s = ""; }
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+      s = "";
+    }
+    if (!s) return fallback || "";
+    return s.replace(/[\u2014\u2013]/g, "-");
+  }
+
   var st = {
     projectId: null,
     loading: false,
@@ -332,7 +344,8 @@
 
   function failLoad(e) {
     st.loading = false;
-    st.error = (e && e.message) ? String(e.message) : "Could not load the checklist.";
+    var f = (SMD && typeof SMD.friendlyError === "function") ? SMD.friendlyError(e) : null;
+    st.error = (f && f.message) ? f.message : "Could not load the checklist. Check your connection and try again.";
     st.errObj = e || null;
     if (lastContainer) paint(lastContainer);
   }
@@ -605,6 +618,18 @@
     return out;
   }
 
+  function startLoadTimer(seq) {
+    if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
+    st._loadTimer = setTimeout(function () {
+      if (seq === st.seq && st.loading && !st.filled) {
+        st.loading = false;
+        st.error = "Checklist took too long to load. Check your connection and tap Retry.";
+        st.errObj = { message: st.error, code: "timeout" };
+        if (lastContainer) paint(lastContainer);
+      }
+    }, 8000);
+  }
+
   function loadGuideline(pid, gid, seq) {
     var base;
     var proj = activeProject();
@@ -614,6 +639,7 @@
     st.loading = true;
     st.error = "";
     st.errObj = null;
+    startLoadTimer(seq);
     st.approved = false;
     st.approving = false;
     st.approveError = "";
@@ -640,10 +666,18 @@
         return G.RMDStore.get(apiPid, kind, key);
       }).catch(function () { return null; });
     };
+    var isLocalTut = !!(proj && (proj.tutorial || proj.practice || !proj.serverId));
+    var safeProjGet = function (url, fallbackVal) {
+      return api("GET", url).catch(function (err) {
+        var sc = (err && (err.status || err.statusCode)) || 0;
+        if (isLocalTut && (sc === 403 || sc === 404)) return fallbackVal;
+        throw err;
+      });
+    };
     return Promise.all([
       api("GET", "/v1/checklists/" + encodeURIComponent(gid)),
-      api("GET", base + "/checklist-snapshot"),
-      api("GET", base + "/checklist-manual/" + encodeURIComponent(gid)),
+      safeProjGet(base + "/checklist-snapshot", null),
+      safeProjGet(base + "/checklist-manual/" + encodeURIComponent(gid), { entries: {} }),
       mcPromise,
       storeGet("ctri", "registration"),
       storeGet("randomfingerprint", "main"),
@@ -697,7 +731,15 @@
       });
     }).then(function (bundle) {
       var manObj, runsList, snapSecs, manSecs, chosenSecs, rawTitle, tokensMap, refsList;
-      if (seq !== st.seq || !bundle) return;
+      if (seq !== st.seq) return;
+      if (!bundle) {
+        st.loading = false;
+        if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
+        st.error = "Checklist items could not be loaded for this project yet. Tap Retry to reload here.";
+        st.errObj = { message: st.error, code: "checklist_empty" };
+        if (lastContainer) paint(lastContainer);
+        return;
+      }
       manObj = bundle.manObj || null;
       runsList = bundle.runsList || null;
       st.manuscript = manObj;
@@ -725,11 +767,12 @@
         };
       }
       st.loading = false;
+      if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
       try {
         compute();
       } catch (err) {
         st.filled = null;
-        st.error = (err && err.message) ? String(err.message) : "Could not fill the checklist.";
+        st.error = "Could not fill the checklist right now. Check your connection and try again.";
         st.errObj = err || null;
       }
       if (lastContainer) paint(lastContainer);
@@ -756,8 +799,8 @@
     st.loading = true;
     st.error = "";
     st.errObj = null;
-    st.checklist = null;
     st.filled = null;
+    startLoadTimer(seq);
     st.approved = false;
     st.approving = false;
     st.approveError = "";
@@ -783,6 +826,7 @@
       }
       if (!id) {
         st.loading = false;
+      if (st._loadTimer) { try { clearTimeout(st._loadTimer); } catch (_t) {} st._loadTimer = null; }
         st.error = "No reporting guidelines are available.";
         if (lastContainer) paint(lastContainer);
         return;
@@ -795,7 +839,12 @@
   }
 
   function exportCsv() {
-    if (!st.filled || !engine() || typeof engine().toCsv !== "function") return;
+    if (!st.filled || !engine() || typeof engine().toCsv !== "function") {
+      if (SMD.p2 && typeof SMD.p2.flashNotice === "function") {
+        SMD.p2.flashNotice(lastContainer, "Checklist items have not loaded yet. Tap Retry and try again.", "warn");
+      }
+      return;
+    }
     var csv = engine().toCsv(st.filled);
     if (/\{\{run:[^}]*\}\}|\[result pending\]/i.test(csv)) {
       st.csv = "";
@@ -806,9 +855,21 @@
     st.csv = csv;
     if (lastContainer) paint(lastContainer);
     var proj = activeProject();
-    var name = SMD.p2.fileSlug(proj && proj.title, "reporting-checklist") + "-checklist.csv";
+    var remCount = remainingRequiredCount();
+    var isDraft = !st.approved || remCount !== 0;
+    var name = SMD.p2.fileSlug(proj && proj.title, "reporting-checklist") + "-checklist" + (isDraft ? "-draft" : "") + ".csv";
     SMD.p2.downloadText(name, st.csv, "text/csv").then(function () {
-      SMD.p2.flashNotice(lastContainer, "Your file is ready to save or share.", "info");
+      if (isDraft) {
+        var draftMsg;
+        if (!st.approved && remCount > 0) draftMsg = "Draft checklist CSV ready (not yet approved; " + remCount + " required item" + (remCount === 1 ? "" : "s") + " left).";
+        else if (!st.approved && remCount === 0) draftMsg = "Draft checklist CSV ready (not yet approved; tap Approve when finished).";
+        else if (!st.approved && remCount < 0) draftMsg = "Draft checklist CSV ready (not yet approved; checklist items still incomplete).";
+        else if (st.approved && remCount > 0) draftMsg = "Draft checklist CSV ready (" + remCount + " required item" + (remCount === 1 ? "" : "s") + " left).";
+        else draftMsg = "Draft checklist CSV ready (checklist items still incomplete).";
+        SMD.p2.flashNotice(lastContainer, draftMsg, "info");
+      } else {
+        SMD.p2.flashNotice(lastContainer, "Your file is ready to save or share.", "info");
+      }
     }, function (err) {
       SMD.p2.flashNotice(lastContainer, SMD.p2.friendlyError(err).message, "error");
     });
@@ -881,9 +942,7 @@
     }, function (err) {
       st.approving = false;
       var msg = err && (err.message || (err.error && err.error.message));
-      st.approveError = msg
-        ? String(msg).replace(/[\u2014\u2013]/g, "-")
-        : "Could not save the approval. Check the connection and try again.";
+      st.approveError = cleanErrMsg(msg, "Could not save the approval. Check the connection and try again.");
       paint(target);
     });
   }
@@ -1029,7 +1088,7 @@
 
   function approveReasonText() {
     var rem = remainingRequiredCount();
-    if (rem < 0) return "Checklist items are still loading.";
+    if (rem < 0) return st.error ? "" : "Checklist items are still loading.";
     if (rem === 0) return "";
     return "Fill the remaining " + rem + " checklist " + (rem === 1 ? "item" : "items") + " to approve.";
   }
@@ -1097,15 +1156,18 @@
       }
     }
     if (st.loading && !st.filled) {
-      h.push('<p class="rmd-checklist-note">Loading the checklist.</p>');
+      h.push('<p class="rmd-checklist-note" data-rmd-checklist-loading="1">Loading your reporting checklist in place. Please wait a moment.</p>');
+    } else if (!st.filled && !st.error) {
+      h.push('<div class="rmd-checklist-banner" role="status" data-rmd-checklist-empty-fallback="1"><strong>Checklist items did not load yet.</strong><span>Stay on this screen and tap Retry to reload the reporting checklist.</span><button type="button" class="rmd-checklist-btn" data-rmd="retry">Retry</button></div>');
     }
     if (st.filled) {
       counts = st.filled.counts || {};
       var totCnt = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
-      var filledCnt = (counts.auto || 0) + (counts.manual || 0);
-      var needCnt = (counts.partial || 0) + (counts.missing || 0);
+      var remReq = remainingRequiredCount();
+      var needCnt = remReq >= 0 ? remReq : ((counts.partial || 0) + (counts.missing || 0));
+      var filledCnt = Math.max(0, totCnt - needCnt);
       var cntSummary = needCnt > 0
-        ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + " needs you.")
+        ? (filledCnt + " of " + totCnt + " items filled · " + needCnt + (needCnt === 1 ? " item needs you." : " items need you."))
         : ("All " + totCnt + " items filled.");
       h.push('<p class="rmd-checklist-counts" data-rmd-counts aria-live="polite">' + esc(cntSummary) + '</p>');
       h.push('<div class="rmd-checklist-layout">');
@@ -1137,7 +1199,10 @@
     var pre = container.querySelector("#rmdChecklistCsv");
     if (pre) pre.textContent = st.csv || "";
     bind(container);
-    if (st.filled) mountDocEditor(container);
+    if (st.filled) {
+      mountDocEditor(container);
+      updateApproveDom();
+    }
   }
 
   function isItemControl(el) {
@@ -1244,10 +1309,11 @@
     el = root.querySelector("[data-rmd-counts]");
     if (el) {
       var totCnt2 = (counts.auto || 0) + (counts.partial || 0) + (counts.manual || 0) + (counts.missing || 0);
-      var filledCnt2 = (counts.auto || 0) + (counts.manual || 0);
-      var needCnt2 = (counts.partial || 0) + (counts.missing || 0);
+      var remReq2 = remainingRequiredCount();
+      var needCnt2 = remReq2 >= 0 ? remReq2 : ((counts.partial || 0) + (counts.missing || 0));
+      var filledCnt2 = Math.max(0, totCnt2 - needCnt2);
       el.textContent = needCnt2 > 0
-        ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + " needs you.")
+        ? (filledCnt2 + " of " + totCnt2 + " items filled · " + needCnt2 + (needCnt2 === 1 ? " item needs you." : " items need you."))
         : ("All " + totCnt2 + " items filled.");
     }
   }
@@ -1305,6 +1371,27 @@
     var btn = root.querySelector("[data-rmd-approve]");
     var reason = root.querySelector("[data-rmd-approve-reason]");
     var rem, msg;
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      var chkRem = remainingRequiredCount();
+      if (!st.approved && chkRem > 0) {
+        var needsIec = false;
+        var itemsAll = (st.filled && st.filled.items) || [];
+        for (var ci = 0; ci < itemsAll.length; ci++) {
+          var itC = itemsAll[ci];
+          if ((itC.status === "missing" || itC.status === "partial") && /ethic|iec|irb|consent/i.test(String(itC.title || "") + " " + String(itC.section || ""))) {
+            needsIec = true; break;
+          }
+        }
+        SMD.setStepBannerGateLock("checklist", {
+          blocked: true,
+          text: chkRem + " checklist " + (chkRem === 1 ? "item needs" : "items need") + " completion before submission",
+          ctaLabel: needsIec ? "Fix: Ethics approval" : "Fix: Complete manuscript",
+          targetTab: needsIec ? "iec" : "manuscript"
+        });
+      } else {
+        SMD.setStepBannerGateLock("checklist", { blocked: false });
+      }
+    }
     if (!btn || st.approved || st.approving) return;
     rem = remainingRequiredCount();
     msg = approveReasonText();
@@ -1419,6 +1506,6 @@
     bindBreakpoint();
   }
 
-  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText, _exportCsv: exportCsv, _getState: function () { return st; } };
+  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText, _exportCsv: exportCsv, _remainingRequiredCount: remainingRequiredCount, _getState: function () { return st; } };
 
 })(typeof window !== "undefined" ? window : globalThis);

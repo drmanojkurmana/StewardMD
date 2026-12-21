@@ -2027,13 +2027,101 @@
       });
     }).catch(function () { cb(null); });
   }
+
+  /* FAST PDF READ (owner 2026-12-20: "We need rust pdf reader to run fast on phone").
+   * The Rust reader (vendor/rust-pdf/rust-pdf.js, WebAssembly, on this phone) hands over each page in milliseconds:
+   *   - a page with a text layer (a hospital lab's PDF): its own text, which the on-device parser reads with no
+   *     drawing and no OCR (exact digits and symbols such as >= and <);
+   *   - a scanned page: the page's own JPEG, so OCR reads it without pdf.js drawing the page first;
+   *   - anything else: drawn with pdf.js exactly as before.
+   * If the Rust reader is off (localStorage smd_rust_pdf = "0"), missing or fails, the whole PDF goes the old way. */
+  var RUST_PDF_JS = "/vendor/rust-pdf/rust-pdf.js", _rustPdfP = null;
+  function loadRustPdf() {
+    if (window.SMD_RUST_PDF) return Promise.resolve(window.SMD_RUST_PDF);
+    if (_rustPdfP) return _rustPdfP;
+    _rustPdfP = new Promise(function (res) {
+      var sc = document.createElement("script"); sc.src = RUST_PDF_JS;
+      sc.onload = function () { res(window.SMD_RUST_PDF || null); };
+      sc.onerror = function () { _rustPdfP = null; res(null); };
+      document.head.appendChild(sc);
+    });
+    return _rustPdfP;
+  }
+  function readPdfBytes(blob) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { res(new Uint8Array(fr.result)); };
+      fr.onerror = function () { rej(new Error("read")); };
+      fr.readAsArrayBuffer(blob);
+    });
+  }
+  function compressP(url) { return new Promise(function (res) { compressImage(url, function (d) { res(d || null); }); }); }
+  /* Up to maxPages pages as items in page order: { n, text } or { n, image } (compressed like a drawn page).
+     Resolves { total, items } or null (read the whole PDF the old way). */
+  function pdfFastItems(u8, maxPages, onStep) {
+    var total = 0;
+    return loadRustPdf().then(function (R) {
+      if (!R) return null;
+      var nums = []; for (var i = 1; i <= maxPages; i++) nums.push(i);   // pages past the end are left out
+      return R.readForOcr(u8, nums, { maxLong: 2000 });
+    }).then(function (r) {
+      if (!r || !r.pages.length) return null;
+      total = r.total;
+      var needDraw = r.pages.some(function (p) { return p.render; });
+      var pdfP = needDraw ? loadPdfJs().then(function (pdfjs) { return pdfjs.getDocument({ data: u8.slice() }).promise; }) : Promise.resolve(null);
+      return pdfP.then(function (pdf) {
+        var items = [];
+        return r.pages.reduce(function (chain, p) {
+          return chain.then(function () {
+            if (p.text && !p.hidden) { items.push({ n: p.n, text: p.text }); return; }   // hidden text: the picture is read, as before
+            if (onStep) onStep(p.n, r.pages.length);
+            var imgP = p.image ? compressP(p.image) : new Promise(function (res) { renderPdfPageToImage(pdf, p.n, res); });
+            return imgP.then(function (d) { if (d) items.push({ n: p.n, image: d }); });
+          });
+        }, Promise.resolve()).then(function () { return { total: total, items: items }; });
+      });
+    }).catch(function () { return null; });
+  }
+  // Page 1 as a picture: the scan's own JPEG when it has one, otherwise drawn with pdf.js. cb(dataUrl | null).
+  function pdfFirstPageImage(u8, cb) {
+    loadRustPdf().then(function (R) { return R ? R.readForOcr(u8, [1], { maxLong: 2000 }) : null; }).then(function (r) {
+      var p = r && r.pages && r.pages[0];
+      if (p && p.image) return compressImage(p.image, function (d) { if (d) cb(d); else drawFirst(); });
+      drawFirst();
+    }, drawFirst);
+    function drawFirst() {
+      loadPdfJs().then(function (pdfjs) { return pdfjs.getDocument({ data: u8.slice() }).promise; })
+        .then(function (pdf) { renderPdfPageToImage(pdf, 1, cb); }, function () { cb(null); });
+    }
+  }
+  // The review sheet's page picture for a PDF read only from its text: drawn small after the sheet opens, so the
+  // values never wait for it. Nothing happens if the sheet was closed first.
+  function addPdfThumbLater(u8) {
+    loadPdfJs().then(function (pdfjs) { return pdfjs.getDocument({ data: u8.slice() }).promise; }).then(function (pdf) {
+      return pdf.getPage(1).then(function (page) {
+        var vp = page.getViewport({ scale: 1 });
+        var cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height;
+        return page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise.then(function () {
+          var box = document.querySelector("#icuImpOv .icu-imp-review");
+          if (!box || box.querySelector(".icu-imp-thumb")) return;
+          var note = box.querySelector(".icu-imp-note");
+          var im = document.createElement("img"); im.className = "icu-imp-thumb"; im.setAttribute("data-phi-img", ""); im.src = cv.toDataURL("image/jpeg", 0.8);
+          if (note && note.parentNode) note.parentNode.insertBefore(im, note.nextSibling);
+        });
+      });
+    }).catch(function () {});
+  }
   // Run a set of page images through the SAME engine chooser the single-image path uses — so the
   // clinician keeps the AI Vision ↔ Apple/Device OCR choice for PDFs too. The engine (+ PHI consent)
   // is chosen ONCE on page 1; pages 2..N reuse it via engineOverride (no re-prompt). Each page is
   // parsed to SECTIONS independently and merged (first page to supply a field wins) so a chemistry
   // HCO₃ on page 1 never bleeds into the ABG section of page 2. gold249.
-  function processImagesCombined(imgs, done) {
-    var sections = {}, lines = [], engineChosen = null, idx = 0;
+  function processImagesCombined(imgs, done) { processItemsCombined(imgs.map(function (d) { return { image: d }; }), done); }
+  /* Items in page order: { image } through the engine chooser as before, or { text } (a PDF page's own text layer)
+     straight to the on-device parser: no chooser, no OCR, nothing uploaded. First page to supply a field wins. */
+  function processItemsCombined(items, done) {
+    var sections = {}, lines = [], engineChosen = null, idx = 0, firstImage = -1;
+    items.forEach(function (it, i) { if (firstImage < 0 && it.image) firstImage = i; });
     function mergeInto(sec) {
       if (!sec) return;
       ["labs", "abg", "vitals", "ventilator"].forEach(function (g) {
@@ -2042,11 +2130,18 @@
       });
     }
     (function next() {
-      if (idx >= imgs.length) { done(sections, lines); return; }
-      var opts = { image: imgs[idx], kind: "all" };
+      if (idx >= items.length) { done(sections, lines); return; }
+      var it = items[idx];
+      if (it.text != null) {
+        var tr = (window.SMD_AI && SMD_AI.readTextLocal) ? SMD_AI.readTextLocal(it.text, "all") : null;
+        if (tr && tr.fields) mergeInto(coerceSections(tr.fields));
+        if (tr && tr.lines) tr.lines.forEach(function (l) { if (l) lines.push(String(l)); });
+        idx++; return next();
+      }
+      var opts = { image: it.image, kind: "all" };
       if (engineChosen) opts.engineOverride = engineChosen;   // page 2+ : reuse page-1's choice
       SMD_IMAGE_ENGINE.process(opts).then(function (r) {
-        if (!r || r.cancelled) { if (idx === 0) { done(null, null); return; } idx++; return next(); }
+        if (!r || r.cancelled) { if (idx === firstImage) { done(null, null); return; } idx++; return next(); }
         if (r.engine && r.engine !== "manual") engineChosen = r.engine;
         if (r.fields) mergeInto(coerceSections(r.fields));
         if (r.lines) r.lines.forEach(function (l) { if (l) lines.push(String(l)); });
@@ -2120,10 +2215,34 @@
   function handleImportFile(kind, file) {
     if (file.type === "application/pdf") {
       importProgress("Reading PDF…");
-      loadPdfJs().then(function (pdfjs) {
-        var fr = new FileReader();
-        fr.onload = function () {
-          pdfjs.getDocument({ data: new Uint8Array(fr.result) }).promise.then(function (pdf) {
+      readPdfBytes(file).then(function (u8) {
+        // "all": up to 6 pages, each from its text or its scan JPEG (Rust), pdf.js only where needed.
+        // Other kinds read page 1 as a picture: the scan's own JPEG when it is one, else pdf.js as before.
+        pdfFastItems(u8, kind === "all" ? 6 : 1, function (n, of) { importProgress("Reading page " + n + " of " + of + "…"); }).then(function (fast) {
+          if (!fast || !fast.items.length) return pdfjsImport(kind, u8);
+          if (kind !== "all") {
+            var it = fast.items[0];
+            if (!it.image) return pdfjsImport(kind, u8);
+            return doOcr(kind, it.image, fast.total > 3 ? "First page of " + fast.total + " (large PDF: capped)" : "");
+          }
+          var capNote = fast.total > 6 ? "First 6 of " + fast.total + " pages" : "";
+          var firstImg = null; fast.items.forEach(function (x) { if (!firstImg && x.image) firstImg = x.image; });
+          importDone();   // process() shows its own engine chooser / busy indicator
+          processItemsCombined(fast.items, function (sections, lines) {
+            if (sections === null) return;   // cancelled at the engine chooser
+            openImportReviewAll(sections || {}, firstImg, lines || [], capNote, "Imported report");
+            if (!firstImg && document.getElementById("icuImpOv")) addPdfThumbLater(u8);
+          });
+        });
+      }, function () { importProgress("Could not open this PDF.", true); });
+      return;
+    }
+    handleImportImage(kind, file);
+  }
+  // The pdf.js reader for a whole PDF (the path before the Rust reader, and its fallback).
+  function pdfjsImport(kind, u8) {
+    loadPdfJs().then(function (pdfjs) {
+          pdfjs.getDocument({ data: u8 }).promise.then(function (pdf) {
             var pages = Math.min(pdf.numPages, 6);   // read up to 6 pages (was: page 1 only)
             var capNote = pdf.numPages > 6 ? "First 6 of " + pdf.numPages + " pages" : "";
             // Combined "all": render EVERY page → run them through the engine chooser (AI Vision vs
@@ -2152,11 +2271,9 @@
               doOcr(kind, img, pdf.numPages > 3 ? "First page of " + pdf.numPages + " (large PDF: capped)" : "");
             });
           }).catch(function () { importProgress("Could not open this PDF.", true); });
-        };
-        fr.readAsArrayBuffer(file);
-      }).catch(function () { importProgress("PDF support unavailable offline: try a photo.", true); });
-      return;
-    }
+    }).catch(function () { importProgress("PDF support unavailable offline: try a photo.", true); });
+  }
+  function handleImportImage(kind, file) {
     // image: compress client-side BEFORE any AI call
     importProgress("Compressing image…");
     compressImage(file, function (dataUrl, meta) {
@@ -6877,19 +6994,13 @@
         if (!blob) { if (out) out.textContent = ""; return; }
         if (out) out.textContent = "📄 Reading PDF…";
         if (kind === "patient") {
-          loadPdfJs().then(function (pdfjs) {
-            var fr = new FileReader();
-            fr.onload = function () {
-              pdfjs.getDocument({ data: new Uint8Array(fr.result) }).promise.then(function (pdf) {
-                renderPdfPageToImage(pdf, 1, function (img) {
-                  if (!img) { if (out) out.textContent = "Couldn't read this PDF: try a photo or enter manually."; return; }
-                  compressImage(img, function (d) { runSnap(kind, out, d, img); });
-                });
-              }).catch(function () { if (out) out.textContent = "Couldn't read this PDF: try a photo or enter manually."; });
-            };
-            fr.onerror = function () { if (out) out.textContent = "Couldn't read this PDF."; };
-            fr.readAsArrayBuffer(blob);
-          }).catch(function () { if (out) out.textContent = "PDF reader unavailable right now."; });
+          // Page 1 as a picture: a scan's own JPEG (Rust, no drawing) or drawn by pdf.js as before.
+          readPdfBytes(blob).then(function (u8) {
+            pdfFirstPageImage(u8, function (img) {
+              if (!img) { if (out) out.textContent = "Couldn't read this PDF: try a photo or enter manually."; return; }
+              compressImage(img, function (d) { runSnap(kind, out, d, img); });
+            });
+          }, function () { if (out) out.textContent = "Couldn't read this PDF."; });
           return;
         }
         if (out) out.textContent = "📄 PDF sent to the reader: review the values when they appear.";
@@ -9388,7 +9499,7 @@
       case "conflict": { var parts = arg.split("|"); ICU.resolveConflict(parts[0], parts[1]); paint(); break; }
       case "dismissupdate": ICU.clearNewUpdate(); paint(); break;
       case "wardsync": try { if (window.openGHIS) openGHIS(); } catch (x) {} break;
-      case "codeblue": try { var cbp = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WatchBridge; if (cbp && cbp.openCodeBlue) cbp.openCodeBlue(); } catch (x) {} break;
+      case "codeblue": try { var cbp = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.WatchBridge; if (cbp && cbp.openCodeBlue) cbp.openCodeBlue(window.SMD_WATCH_CHART ? window.SMD_WATCH_CHART() : {}); } catch (x) {} break;
       case "cblive": try { if (window.CodeBlueLive) CodeBlueLive.open(); } catch (x) {} break;
       case "cbtrain": try { if (window.CodeBlueTrainer) CodeBlueTrainer.open(); } catch (x) {} break;
       case "cbecg": try { if (window.CodeBlueECG) CodeBlueECG.open(); } catch (x) {} break;
@@ -9597,6 +9708,8 @@
   // Light heuristic split of a Drug-Index dose string ("40 mg IV/PO once daily") into dose/route/freq.
   function txParseDose(str) {
     str = String(str || ""); var o = { dose: "", route: "", freq: "" };
+    // One plain dose only: a line with several uses would fill the first one's, and "1 mg/kg" would fill as "1 mg".
+    if (/[:;]|\.\s+\S|\/\s*(?:kg|m²|m2|min|h\b|day|24)/i.test(str)) return o;
     var rt = str.match(/\b(IV|PO|SC|IM|NG|PR|SL|neb|inhaled)\b/i); if (rt) o.route = rt[1].toUpperCase();
     var ds = str.match(/(\d[\d.–—\-]*\s*(?:mcg|µg|mg|g|mL|ml|units?|IU)\b)/i); if (ds) o.dose = ds[1].replace(/\s+/g, " ").trim();
     if (/\bonce (?:a )?daily\b|\bOD\b|\bq24\s?h?\b/i.test(str)) o.freq = "OD";

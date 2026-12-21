@@ -1,0 +1,110 @@
+{
+ "id": "fibromyalgia",
+ "title": "Fibromyalgia",
+ "subject": "rheumatology-dermatology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Fibromyalgia",
+  "Fibromyalgia syndrome",
+  "Central sensitisation syndrome",
+  "Chronic widespread pain"
+ ],
+ "summary": "Diagnose fibromyalgia positively from >=3 months of widespread musculoskeletal pain, non-restorative sleep, fatigue, and cognitive fog ('fibro fog') after excluding simple mimics (hypothyroidism, vitamin D deficiency, inflammatory arthritis).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Chronic widespread pain (>=3 months) affecting both sides of the body, above and below the waist, plus axial skeleton.",
+    "Core non-pain triad: unrefreshing/fragmented sleep, profound fatigue, and cognitive symptoms ('fibro fog', poor memory/concentration); often coexists with IBS, tension/migraine headaches, anxiety, or depression.",
+    "Normal physical joint exam (no true synovitis/swelling, normal muscle strength) and normal inflammatory markers (ESR/CRP).",
+    "Can occur alone (primary) or coexist with rheumatoid arthritis, SLE, or hypothyroidism (secondary, always treat underlying disease too)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Diagnose fibromyalgia positively from >=3 months of widespread musculoskeletal pain, non-restorative sleep, fatigue, and cognitive fog ('fibro fog') after excluding simple mimics (hypothyroidism, vitamin D deficiency, inflammatory arthritis); prioritise graded aerobic exercise, sleep hygiene, and CBT as primary therapy, adding duloxetine, amitriptyline, or pregabalin, NEVER prescribe opioids or corticosteroids.",
+    "Validate the patient's symptoms empathetically, explain fibromyalgia as a real disorder of central pain amplification (nociplastic pain), NOT 'all in the head' and NOT progressive joint destruction.",
+    "Perform a focused joint, neurological, and thyroid exam to exclude inflammatory arthritis, myositis, polymyalgia rheumatica, or neuropathy.",
+    "Avoid ordering broad indiscriminate autoimmune panels (ANA/RF) without clinical signs of connective tissue disease (causes false positives and anxiety)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Minimal targeted exclusion panel: CBC, ESR/CRP (normal in isolated fibromyalgia), TSH, serum 25-OH Vitamin D, Ca/PO4, and CK (only if true proximal muscle weakness).",
+    "Do NOT order routine ANA, RF, anti-CCP, or repeated spine MRIs unless specific inflammatory or neurological signs exist.",
+    "Screen for comorbid depression, anxiety (PHQ-9/GAD-7), and obstructive sleep apnoea."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "1st-line (strongest evidence, EULAR): Patient education + graded low-impact aerobic & strengthening exercise (walking, swimming, cycling, yoga, tai chi, start low and go slow, 20 to 30 min 3 to 5x/wk) + Cognitive Behavioural Therapy (CBT) + strict sleep hygiene.",
+    "Pharmacotherapy (2nd-line adjunct, start low and titrate slowly; expect ~30 to 50% pain reduction, not zero pain): Match to dominant symptom, fatigue/depression -> Duloxetine or Milnacipran; severe insomnia/pain -> low-dose Amitriptyline (or Cyclobenzaprine); severe sleep disruption/neuropathic pain/anxiety -> Pregabalin.",
+    "Correct concomitant Vitamin D deficiency or iron deficiency if present.",
+    "STRICTLY AVOID opioids (worsen central sensitisation/hyperalgesia), systemic corticosteroids, and chronic daily NSAIDs (ineffective for nociplastic pain)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "No hospital admission needed.",
+    "Refer to rheumatology if true joint swelling, elevated ESR/CRP, or systemic connective tissue features appear; refer to pain clinic/psychiatry/physiotherapy for multidisciplinary rehabilitation in refractory cases."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing opioids (tramadol/tapentadol/morphine) or oral steroids for fibromyalgia, ineffective long-term and worsen central hyperalgesia and dependence.",
+    "Ordering indiscriminate ANA/RF tests in diffuse pain without synovitis/rash, leading to misdiagnosis of SLE/RA.",
+    "Starting medications at full adult doses (fibromyalgia patients are highly sensitive to side effects, always start low and go slow)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Pain + fatigue/depression (1st-line SNRI)",
+   "dose": "Duloxetine 30 mg PO OD (morning) x 1 to 2 weeks, then 60 mg PO OD (max 60 to 120 mg/day; little extra gain >60 mg)."
+  },
+  {
+   "name": "Pain + insomnia (cost-effective 1st-line)",
+   "dose": "Amitriptyline 10 mg PO 1 to 2 hours before bed, titrate slowly to 25 to 50 mg HS (avoid in elderly due to anticholinergic/fall risk)."
+  },
+  {
+   "name": "Pain + sleep/anxiety (gabapentinoid)",
+   "dose": "Pregabalin 75 mg PO HS (or 50 to 75 mg BID), titrate to 150 to 225 mg BID (max 450 mg/day); alternative Gabapentin 300 mg HS titrated to 300 to 600 mg TID."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "Juvenile fibromyalgia -> multidisciplinary exercise + CBT is strongly preferred; avoid routine pharmacotherapy unless specialist-guided."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid Duloxetine if CrCl <30; reduce Pregabalin by 50% if CrCl 30 to 60 and to 25 to 75 mg OD if CrCl <30."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Prioritise non-pharmacological therapy (exercise, CBT, aquatic therapy); avoid pregabalin/gabapentin if possible; low-dose amitriptyline or duloxetine only if severe benefit outweighs risk."
+  }
+ ],
+ "sources": [
+  {
+   "org": "EULAR",
+   "title": "EULAR revised recommendations for the management of fibromyalgia",
+   "year": 2017,
+   "url": "https://doi.org/10.1136/annrheumdis-2016-209724"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

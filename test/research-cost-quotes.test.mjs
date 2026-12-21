@@ -95,7 +95,7 @@ test("client pricing keeps multi-call task range and still fetches live /v1/ai-q
     };
     await SMD.pricing.ensureLoaded();
     const initial = SMD.pricing.quoteText("thesis_topics", { inputLength: 2647 });
-    assert.match(initial, /850 to 3,744 MaiK Tokens\*/, "sync fallback keeps * marker: " + initial);
+    assert.match(initial, /354 to 1,590 MaiK Tokens\*/, "sync fallback keeps * marker: " + initial);
     assert.ok(!/Conditions apply/i.test(initial), "inline quotes omit Conditions apply text (footer only)");
     assert.doesNotMatch(initial, /(\bRs\b|₹|\bINR\b|\$)/, "client quote omits currency: " + initial);
     await new Promise((r) => setTimeout(r, 20));

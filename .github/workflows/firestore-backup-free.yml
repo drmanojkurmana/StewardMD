@@ -1,0 +1,51 @@
+name: Firestore Free-Tier Encrypted Backup (R2)
+
+on:
+  schedule:
+    # Daily at 21:00 UTC (02:30 IST)
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  backup:
+    name: Full Firestore REST backup -> AES-256-GCM -> Cloudflare R2
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Authenticate to Google Cloud (keyless Workload Identity Federation)
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_BACKUP_SA_EMAIL }}
+          token_format: access_token
+
+      - name: Run full Firestore backup & R2 restore verification
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BACKUP_PASSPHRASE: ${{ secrets.FIRESTORE_BACKUP_PASSPHRASE }}
+        run: |
+          node scripts/backup-firestore-rest-free.mjs \
+            --project stewardmd-498ec \
+            --r2-bucket stewardmd-firestore-backups \
+            --proof-out /tmp/firestore-backup-proof.json
+
+      - name: Upload zero-PII backup proof metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firestore-backup-proof
+          path: /tmp/firestore-backup-proof.json
+          if-no-files-found: ignore
+          retention-days: 30

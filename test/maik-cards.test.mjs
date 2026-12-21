@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 globalThis.window = globalThis;
 const require = createRequire(import.meta.url), C = require("../maik-cards.js"), L = require("../maik-local.js");
 const card = { n: "Scrub typhus", s: "A rickettsial infection. Spread by mites.", features: ["Incubation period of 6\u201321 days", "Eschar at the bite site"],
@@ -66,7 +67,8 @@ test("a second illness joins the case, and a disease with no summary still holds
     assert.equal(C.disease("he also has chronic kidney disease stage 4"), "");
     assert.equal(C.disease("chronic kidney disease stage 4"), "chronic kidney disease");
     assert.equal(C.topic([{ q: "scrub typhus" }, { q: "he also has chronic kidney disease stage 4" }], yes), "scrub typhus");
-    assert.equal(await C.answer("he also has chronic kidney disease stage 4", [{ q: "scrub typhus" }], yes), null);
+    assert.match((await C.answer("he also has chronic kidney disease stage 4", [{ q: "scrub typhus" }], yes)).text, /^\*\*Scrub typhus: kidney disease/);   // its own kidney advice since 2026-12-18
+    assert.equal(await C.answer("he also has asthma", [{ q: "scrub typhus" }], yes), null);   // the model weighs any other second illness
     assert.equal(C.topic([{ q: "measles" }, { q: "pathogenesis" }], first), "measles");
     assert.equal(C.topic([{ q: "he has gout" }], first), "gout");
     // the owner's alcohol withdrawal chat, 2026-12-17
@@ -74,5 +76,40 @@ test("a second illness joins the case, and a disease with no summary still holds
       assert.equal(C.how(q), true, q); assert.equal(await C.answer(q, [{ q: "gout" }], yes), null, q);
     }
     assert.equal(C.how("explain gout in simple terms"), false); assert.equal(C.how("treatment in terms of dose"), false);
+  } finally { globalThis.fetch = was; }
+});
+
+test("a spelling guess never changes the type of a disease, and a loose word names none (2026-12-19)", async () => {
+  const was = globalThis.fetch;
+  globalThis.fetch = async (p) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL(".." + p, import.meta.url), "utf8")) });
+  try {
+    const req = createRequire(import.meta.url); delete req.cache[req.resolve("../maik-cards.js")];   // earlier tests load made-up names
+    const C = req("../maik-cards.js"), id = async (q, h) => ((await C.answer(q, h || [], () => true)) || {}).id || "";
+    await C.answer("dka", [], null);
+    for (const q of ["hepatitis b", "hepatitis b treatment", "hepatitis d treatment", "hepatitis e treatment"]) assert.notEqual(await id(q), "hepatitis-c", q);
+    assert.equal(await id("hepatitis c treatment"), "hepatitis-c");
+    assert.equal(await id("chronic hepatitis b treatment"), "chronic-hepatitis-b");
+    assert.equal(C.disease("accidental hyperthermia"), "");
+    assert.equal(await id("hyperkalamia treatment"), "hyperkalaemia");   // a real misspelling still works
+    for (const q of ["thyroid treatment", "colitis treatment", "neutropenia causes", "epilepsy causes"]) assert.equal(await id(q), "", q);
+    for (const q of ["treatment?", "investigations?"]) assert.equal(await id(q, [{ q: "type 2 respiratory failure" }]), "acute-respiratory-failure-niv-hfnc", q);   // was a kidney tubule disease
+    assert.equal(C.protocolOf("non st elevation mi, what next"), ""); assert.equal(C.protocolOf("st elevation mi, what next"), "stemi");
+    assert.equal(C.disease("non hodgkin lymphoma treatment"), "non hodgkin lymphoma");
+    assert.equal(await id("investigations?", [{ q: "congenital heart disease management" }]), "congenital-heart-disease-and-cyanotic-spell");
+    assert.equal(await id("treatment?", [{ q: "diffuse large b cell lymphoma treatment" }]), "");
+  } finally { globalThis.fetch = was; }
+});
+
+test("plain hepatitis B opens the chronic page with its limit first; acute hepatitis B never does (2026-12-19)", async () => {
+  const was = globalThis.fetch, req = createRequire(import.meta.url); delete req.cache[req.resolve("../maik-cards.js")]; const M = req("../maik-cards.js");
+  globalThis.fetch = async (p) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL(".." + p, import.meta.url), "utf8")) });
+  const ans = (q, h) => M.answer(q, h || [], L.continues), LIMIT = /^\*\*For chronic hepatitis B only/;
+  try {
+    for (const q of ["hepatitis b treatment", "hep b treatment", "HBV treatment", "hepatitis B"]) { const r = await ans(q); assert.equal(r && r.id, "chronic-hepatitis-b", q); assert.match(r.text, LIMIT, q); }
+    const f = await ans("treatment?", [{ q: "hepatitis b" }]); assert.equal(f && f.id, "chronic-hepatitis-b"); assert.match(f.text, LIMIT);
+    const c = await ans("chronic hepatitis b treatment"); assert.equal(c.id, "chronic-hepatitis-b"); assert.doesNotMatch(c.text, LIMIT);
+    for (const q of ["acute hepatitis b treatment", "new hepatitis b with jaundice 2 weeks treatment", "fulminant hepatitis b treatment", "hepatitis b vaccine schedule", "hepatitis d treatment", "hepatitis e treatment"]) { const r = await ans(q); assert.notEqual(r && r.id, "chronic-hepatitis-b", q); assert.notEqual(r && r.id, "hepatitis-c", q); }
+    const a = await ans("treatment?", [{ q: "acute hepatitis b" }]); assert.equal(a, null);   // opened a general card that starts with a hepatitis C drug
+    assert.equal(M.protocolOf("jaundice 2 weeks, hepatitis b positive, treatment"), "");
   } finally { globalThis.fetch = was; }
 });

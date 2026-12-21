@@ -3,7 +3,7 @@
 //   node --test test/endolab.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
@@ -469,6 +469,96 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
 });
 
+test('throat: the oesophageal opening is marked in every frame, widens into the oesophagus, and the larynx stays upright', () => {
+  const og = JSON.parse(readFileSync(new URL('../assets/endolab/og.json', import.meta.url), 'utf8'));
+  const fr = og.frames.slice(og.segments.pharynx[0], og.segments.uos[1] + 1);
+  assert.ok(fr.every(f => f.up && f.lumen && f.cy >= 0.5), 'opening marked, at or below the middle, larynx never turned');
+  assert.ok(fr[0].cy > 0.65 && Math.abs(fr[fr.length - 1].cy - 0.5) < 0.02, 'below the larynx at first, centred at the end');
+  const st = M.newState('ogd-photo', 1); st.hand = null; st.s = 10;
+  M.setTip(st, 0, 0); assert.match(M.coach(st), /oesophageal opening, not the glottis\. Steer down/);
+  const o = M.lumenOffset(st, 1.5); M.setTip(st, st.tipX + o.x, st.tipY + o.y);
+  assert.match(M.coach(st), /opening is ahead/);
+});
+
+test('throat: the coach asks for both pyriform fossae first, then the opening; pushing on is never blocked', () => {
+  const st = M.newState('ogd-photo', 1); st.hand = null;
+  assert.match(M.coach(st), /Look first: steer left, then right/);
+  M.setTip(st, -0.9, 0); M.step(st, {}, 0.05); st.hand = null;
+  assert.match(M.coach(st), /^Left side seen\. Now steer right/);
+  M.setTip(st, 0.9, 0); M.step(st, {}, 0.05); st.hand = null; M.setTip(st, 0, 0);
+  assert.match(M.coach(st), /oesophageal opening, not the glottis/);
+  const b = M.newState('ogd-photo', 1); b.hand = null; b.s = 10; assert.doesNotMatch(M.coach(b), /fossa/);
+});
+
+test('Real view is on for every case; the button hides it for that case only', () => {
+  const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => '0' } }; vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO; assert.equal(V.on(), true, 'an old saved "off" from the button no longer counts');
+  V.show(false); assert.equal(V.on(), false); V.show(true); assert.equal(V.on(), true);
+  assert.ok(/ENDOLAB_VIDEO\.show\(true\);\s+st\.run = /.test(read('endolab.js')), 'a new case turns it on');
+});
+
+test('colon frames: every segment travels, with measured motion and frames on disk', () => {
+  const d = JSON.parse(read('assets/endolab/rc.json')), fl = JSON.parse(read('assets/endolab/rc-flow.json')), n = d.frames.length;
+  assert.equal(fl.f.length, n); assert.ok(existsSync(new URL('../assets/endolab/rc-' + String(n - 1).padStart(3, '0') + '.jpg', import.meta.url)) && !existsSync(new URL('../assets/endolab/rc-' + String(n).padStart(3, '0') + '.jpg', import.meta.url)));
+  for (const s of M.ROUTES.colon.segments) assert.ok(d.segments[s.id] && d.segments[s.id][1] > d.segments[s.id][0], s.id);
+  for (let i = 1; i < n; i++) assert.ok(d.frames[i].f > d.frames[i - 1].f, 'withdrawal order');
+  assert.ok(fl.f.filter(Boolean).length > n * 0.7, 'most steps move instead of dissolving');
+  for (const f of d.frames) assert.ok(f.f < 20905 || f.f > 21085, 'the possible real polyp stays out');
+});
+
+test('colon polyps are raised out of the living wall, with the drawn ones as fallback', () => {
+  const live = read('endolab-live.js'), vid = read('endolab-video.js');
+  for (const [k, n] of Object.entries({ Is: 1, Ip: 2, Isp: 3, IIa: 4, IIb: 5, IIc: 6 })) assert.ok(new RegExp(k + ': ' + n + '[ ,}]').test(vid), k);
+  assert.ok(/if\(P\.z>0\.\)k=lesion\(k\)/.test(live));
+  const st = M.newState('colon-polyps', 3), f = st.findings[0]; Object.assign(f, { cls: 'Is', hidden: false, clock: 3 }); st.findings.length = 1; st.s = f.at - 2;
+  const ops = (id) => { const c = fakeCtx(); let n = 0; const ctx = new Proxy(c.ctx, { get: (o, k) => { if (k === 'fill' || k === 'drawImage') n++; return o[k]; }, set: (o, k, v) => { o[k] = v; return true; } });
+    R.draw(ctx, st, { now: 1, base: () => { st.wallId = id; return true; } }); return n; };
+  assert.ok(ops(f.id) < ops(null), 'the drawn polyp is skipped only when the wall raised it');
+  assert.ok(/real && st\.wallId === f\.id\) continue/.test(read('endolab-render.js')), 'never drawn twice');
+});
+
+test('the case header is one short line', () => {
+  assert.ok(/c\.title\.split\(":"\)\[0\], st\.run\.coached/.test(read('endolab.js')));
+  for (const c of M.CASES) assert.ok(c.title.split(':')[0].length <= 22, c.title);
+  assert.ok(/\[data-view=run\] \.edl-title h1 \{[^}]*white-space: nowrap/.test(read('endovision.css')));
+});
+
+test('water: the jet crosses the view, lands, runs down and pools, then clears; suction drains it faster', () => {
+  const w0 = {}; vm.runInNewContext(read('endolab-water.js'), { window: w0, Math, Float32Array, Object });
+  const W = w0.ENDOLAB_WATER, run = (w, held, suction, sec) => { for (let t = 0; t < sec; t += 0.02) W.flow(w, held, suction, 0.02); return w; };
+  const w = run(W.fresh(), true, false, 0.06); assert.ok(w.lead > 0.2 && w.lead < 1 && w.hit === 0 && w.film === 0, 'nothing splashes before the jet lands');
+  run(w, true, false, 2.5); assert.ok(w.lead === 1 && w.hit === 1 && w.film === 1 && w.pool > 0.3 && w.bead === 1);
+  const a = Object.assign({}, w), b = Object.assign({}, w); run(a, false, false, 0.5); assert.ok(a.lead === 0 && a.hit === 0 && a.film > 0.7, 'the jet stops, the wall stays wet');
+  run(a, false, false, 1); run(b, false, true, 1.5); assert.ok(b.film === 0 && b.pool < a.pool, 'suction drains it faster');
+  run(a, false, false, 10); for (const k of ['lead', 'hit', 'film', 'pool', 'bead']) assert.equal(a[k], 0, k + ' clears');
+  assert.ok(/smd_endolab_water"\) !== "0"/.test(read('endolab-water.js')), 'kill switch');
+});
+
+test('living wall: forward path, motion fields, air, steering and quiet motion settings', () => {
+  const w = {}; vm.runInNewContext(read('endolab-live.js'), { window: w, Math, JSON, Float32Array, Uint8Array, Object });
+  const L = w.ENDOLAB_LIVE, og = JSON.parse(read('assets/endolab/og.json')), fl = JSON.parse(read('assets/endolab/og-flow.json'));
+  assert.equal(fl.f.length, og.frames.length, 'one entry a frame: run scripts/endolab-flow.py after any change to the frames');
+  assert.ok(fl.f.every(s => s === null || Buffer.from(s, 'base64').length === fl.n * fl.n * 2));
+  for (const [k, [a, z]] of Object.entries(og.segments)) {
+    assert.ok(!fl.skip.includes(a) && !fl.skip.includes(z), k + ' keeps its first and last frame');
+    const kept = og.frames.slice(a, z + 1).filter((f, i) => f.clear !== false && !fl.skip.includes(a + i));
+    assert.ok(kept.length >= 4, k + ' still has a run of frames');
+  }
+  assert.ok(Math.abs(L.shutOf(0.55)) < 1e-9 && L.shutOf(0.1) > 1 && L.shutOf(1) < 0, 'suction shuts the lumen, air opens it');
+  assert.ok(L.shutOf(0) < 2.2, 'the wall never folds back on itself');
+  const o = { cA: [0.5, 0.5], cB: [0.5, 0.5], f: 0, S: 2.35, tq: 0, L: [0.6, 0] }, q = L.place(o);
+  assert.ok(q.x + q.ex > 0.55, 'steering swings the lumen across the view');
+  for (const c of [[0.1, 0.9], [0.9, 0.2], [0.5, 0.5]]) {   // an unmatched pair: the picture reaches the edge of the view, never past it
+    const g = { b: 1, cA: c, cB: [1 - c[0], 1 - c[1]], f: 0.5, S: 2.35, tq: 0.8, L: [0.3, -0.4] }, e = L.place(g), u = L.own(g, c, e), k = Math.cos(0.8), s = Math.sin(0.8);
+    const mx = u[0] + (-e.x * k - e.y * s) / 2.35, my = u[1] + (e.x * s - e.y * k) / 2.35;
+    assert.ok(Math.hypot(mx - 0.5, my - 0.5) <= 0.5 - 1 / 2.35 + 1e-6, 'covered');
+  }
+  const far = L.place(Object.assign({}, o, { L: [3, 0] })); assert.ok(far.x + far.ex < 1, 'and stops at the edge of the picture');
+  for (let t = 0; t < 40; t += 0.1) for (const g of ['oesophagus', 'body', 'antrum', 'd2']) { const l = L.life('ogd', g, 30, t); assert.ok(Math.abs(l.by) < 0.05 && l.pul < 0.06 && l.ringA < 0.1); }
+  assert.ok(/prefers-reduced-motion/.test(read('endolab-live.js')) && /smd_endolab_live"\) !== "0"/.test(read('endolab-live.js')), 'reduced motion and kill switch');
+  assert.ok(/endolab-live\.js", "endolab-water\.js", "endolab-video\.js/.test(read('endolab-loader.js')), 'loaded before the frame player');
+});
+
 test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {
   const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
   assert.equal(GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1).length, 0, 'no glottis decal');
@@ -546,7 +636,7 @@ test('real-video colon: depth picks frames through the segment ranges, the base 
   const st = M.newState('colon-screen', 4); let called = 0;
   const f = fakeCtx(); R.draw(f.ctx, st, { now: 1, base: () => { called++; return true; } }); assert.equal(f.bad(), 0); assert.equal(called, 1);
   assert.ok(/VID\.active\(s\)/.test(read('endolab.js')) && /endolab-video\.js/.test(read('endolab-loader.js')), 'wired in paintView and the loader');
-  assert.ok(/smd_endolab_video"\) !== "0"/.test(read('endolab-video.js')), 'kill switch');
+  assert.ok(/smd_endolab_video"\) !== "off"/.test(read('endolab-video.js')), 'kill switch');
 });
 
 test('real-video colon: the frame is turned so its lumen lies on the side the coach names', () => {
@@ -663,7 +753,7 @@ test('real-video landmarks: landmarks() matches drawFrame transform, drawn marks
   const makeW = (videoOff) => {
     const w = {
       Image: function () { this.complete = true; this.naturalWidth = 384; },
-      localStorage: { getItem: (k) => (k === 'smd_endolab_video' && videoOff ? '0' : null) }
+      localStorage: { getItem: (k) => (k === 'smd_endolab_video' && videoOff ? 'off' : null) }
     };
     w.window = w;
     vm.runInNewContext(read('endolab-model.js'), { window: w, Math, JSON });
@@ -926,4 +1016,380 @@ test('real lesion decals: every patch exists, is a PNG under 60 KB with alpha, s
   assert.equal(lp.data[0], 150, 'red channel clamped to -25% (200 * 0.75 = 150)');
   assert.equal(lp.data[1], 90, 'green channel clamped to -25% (120 * 0.75 = 90)');
   assert.equal(lp.data[2], 82, 'blue channel clamped to -25% (110 * 0.75 = 82.5 -> 82)');
+});
+
+test('OGD real frames: every segment is covered, every file ships, and the twist turns the retroflexed view without a jump', () => {
+  const dir = new URL('../assets/endolab/', import.meta.url), og = JSON.parse(readFileSync(new URL('og.json', dir), 'utf8'));
+  const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => null } };
+  vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
+  const V = w.ENDOLAB_VIDEO, alias = { goj: 'zline', body: 'stomach' };
+  M.ROUTES.ogd.segments.forEach((s) => { const r = og.segments[alias[s.id] || s.id]; assert.ok(r && r[1] >= r[0] && r[1] < og.frames.length, s.id + ' has frames'); });
+  og.frames.forEach((f, i) => assert.ok(existsSync(new URL('og-' + String(i).padStart(3, '0') + '.jpg', dir)), 'frame file ' + i));
+  const r = og.segments.retro;
+  assert.equal(V.retroIdx(r, -Math.PI / 2), r[0]); assert.equal(V.retroIdx(r, Math.PI / 2), r[1]);
+  assert.ok(Math.abs(V.retroIdx(r, Math.PI) - V.retroIdx(r, -Math.PI)) < 1e-9, 'no jump where the torque wraps');
+  for (let t = -Math.PI; t <= Math.PI; t += 0.05) { const u = V.retroIdx(r, t); assert.ok(u >= r[0] - 1e-9 && u <= r[1] + 1e-9); }
+});
+
+test('withdrawal requires distinct clear views, with no credit for elapsed time', () => {
+  const s = M.newState('colon-screen', 123);
+  assert.match(M.score(s).parts[0].label, /Progress toward/);
+  s.reached = true; s.reachedT = 0; s.t = 600; s.s = 31;
+  s.bbps.left = 3; s.residue.left = 0; s.lens.fog = 0;
+  M.step(s, {}, 0.25);
+  assert.equal(M.score(s).parts.find(p => p.id === 'withdrawal').got, 0);
+  M.setTip(s, 0.6, 0);
+  M.step(s, {wash:true}, 0.25);
+  assert.equal(M.coverage(s), 0);
+  for (let i = 0; i < 30; i++) M.step(s, {}, 0.25);
+  const first = M.coverage(s);
+  assert.ok(first > 0);
+  M.step(s, {}, 0.25);
+  assert.equal(M.coverage(s), first);
+  M.setTip(s, 0, 0.6);
+  M.step(s, {}, 0.25);
+  assert.ok(M.coverage(s) > first);
+});
+
+test('atlas series exactly match the attributed WebP copies', () => {
+  const groups = JSON.parse(read('endolab.js').match(/var SERIES = (\[[\s\S]*?\n  \]);/)[1]);
+  const refs = JSON.parse(read('assets/endolab/SOURCES.json')).atlas.images;
+  const names = new Set();
+  for (const [id, , count] of groups) for (let i=1; i<=count; i++) {
+    const file = 'atlas-' + id + '-' + i + '.webp';
+    const data = readFileSync(new URL('../assets/endolab/' + file, import.meta.url));
+    assert.equal(data.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(!data.includes('EXIF'));
+    names.add(refs[file][0]);
+  }
+  assert.equal(names.size, Object.keys(refs).length);
+  assert.equal(names.size, 954);
+});
+
+test('a held frame earns no inspection credit', () => {
+  const s = M.newState('colon-screen', 123);
+  s.reached = true; s.s = 31; s.bbps.left = 3; s.residue.left = 0; s.lens.fog = 0;
+  M.setTip(s, 0.6, 0);
+  s.medium = 'Frame pending';
+  M.step(s, {}, 0.25);
+  assert.equal(M.coverage(s), 0);
+  assert.match(M.viewProblem(s), /Waiting/);
+});
+
+test('snare margin checks both sides and repeated mesh builds stay finite', () => {
+  for (const size of [6,8,9]) {
+    const s = R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:size,seed:17});
+    s.findings[0].sizeMm = size; s.s = 42.4; s.air = 0.94;
+    const q = s.snare = {size, width:size+2.5, angle:0, x:0, y:0};
+    let buf;
+    for (const angle of [-90,0,45,90]) {
+      q.angle = angle;
+      assert.ok(GL.clearance(q).aligned);
+      buf = GL.buildScene(s,3.2,{force:true},buf).buf;
+      assert.ok(buf.v.subarray(0,buf.nv*GL.FLOATS).every(Number.isFinite));
+      assert.ok(buf.i.subarray(0,buf.ni).every(i=>i<buf.nv));
+      assert.ok(buf.v.subarray(0,buf.nv*GL.FLOATS).some((x,i)=>i%GL.FLOATS===16 && x===10));
+    }
+    q.x=3; assert.ok(GL.clearance(q).low<0);
+    q.x=0; q.width=15; assert.ok(!GL.clearance(q).aligned);
+  }
+});
+
+test('therapy guards non-lift, obscured bleeding, recurrent flow and site mismatch', () => {
+  const q = M.newTherapy('nonlift');
+  M.therapyStep(q,'lift');
+  assert.equal(q.phase,'lift');
+  q.x=4.5; M.therapyStep(q,'lift'); M.therapyStep(q,'snare');
+  assert.equal(q.phase,'review'); assert.equal(q.cut,false);
+  M.therapyStep(q,'stop'); assert.equal(q.phase,'stopped');
+  for (const mode of ['standard','rebleed']) {
+    const a = M.newTherapy(mode);
+    const s = R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:8,seed:22});
+    s.s=78.4; s.findings[0].at=80; s.snare=a;
+    function step(op,phase,patch={}) {
+      Object.assign(a,patch);
+      const b=GL.buildScene(s,2.85,{force:true}).buf;
+      assert.ok(b.v.subarray(0,b.nv*GL.FLOATS).every(Number.isFinite));
+      assert.ok(b.i.subarray(0,b.ni).every(i=>i<b.nv));
+      M.therapyStep(a,op); assert.equal(a.phase,phase);
+    }
+    step('lift','lift',{x:NaN}); step('lift','snare',{x:4.5});
+    step('snare','snare'); step('snare','energy',{width:9});
+    a.armed=true;
+    for(let j=0;j<16;j++) M.energyStep(a,0.1,true);
+    assert.equal(a.phase,'separate');
+    a.release=1; step('separate','clear');
+    step('control','clear'); step('clear','control'); step('control','control');
+    step('control','inspect',{x:a.vessel});
+    if(mode==='rebleed'){step('inspect','clear');step('clear','control');step('control','inspect',{x:-2});}
+    step('inspect','close'); step('close','close',{x:-1.75,angle:90});
+    step('close','close',{x:-1.75,angle:90}); step('close','retrieve',{x:1.75,angle:90});
+    step('retrieve','retrieve'); step('retrieve','label',{x:4,y:2});
+    step('wrong','label'); step('label','done');
+    assert.equal(a.clips.length,mode==='standard'?3:4);
+    assert.ok(a.cut && a.recovered);
+  }
+});
+
+test('drawn wire agrees with model clearance at rotation and half turn',()=>{
+  for(const angle of [30,210,-150]){
+    const q={angle,size:8,width:10.5,x:0.4,y:0.3};
+    let near=Infinity;
+    for(let i=0;i<720;i++){
+      const [x,y]=GL.snarePoint(q,i*Math.PI/360);
+      near=Math.min(near,Math.hypot(x,y)-4);
+    }
+    assert.ok(Math.abs(near-M.clearance(q).low)<0.01);
+  }
+});
+
+test('virtual activation locks out missed views, invalid ticks, overheat and stopped cases',()=>{
+  function ready(){
+    const q=M.newTherapy('standard');
+    q.x=4.5; M.therapyStep(q,'lift'); q.width=9; M.therapyStep(q,'snare');
+    assert.equal(q.phase,'energy'); return q;
+  }
+  const q=ready();
+  for(const dt of [0,NaN,Infinity,-1,1]){
+    q.armed=true; M.energyStep(q,dt,true); assert.equal(q.armed,false);
+  }
+  q.armed=true; M.energyStep(q,0.1,false);
+  assert.equal(q.division,0); assert.equal(q.armed,false);
+  q.armed=true; M.energyStep(q,0.1,true);
+  assert.ok(q.division>0 && !q.cut);
+  M.therapyStep(q,'stop');
+  const frozen=JSON.stringify(q);
+  M.therapyStep(q,'lift'); M.energyStep(q,0.1,true);
+  assert.equal(JSON.stringify(q),frozen);
+  const hot=ready(); hot.effect='coag'; hot.armed=true;
+  for(let i=0;i<15;i++) M.energyStep(hot,0.1,true);
+  assert.equal(hot.phase,'thermal'); assert.equal(hot.cut,false);
+  assert.equal(hot.division,0); assert.equal(hot.armed,false);
+});
+
+test('scope moves independently and the staged tissue mesh remains finite',()=>{
+  const s=R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:8,seed:22});
+  s.s=78.4; s.tipX=0;s.tipY=0.34;s.air=0.92;s.findings[0].at=80;
+  const q=s.snare=M.newTherapy('standard'); s.camera=GL.therapyCamera(s);
+  assert.ok(GL.fieldClear(s,3.2));
+  s.camera.yaw+=0.8;assert.ok(!GL.fieldClear(s,3.2));
+  assert.equal(q.x,0); assert.equal(s.findings[0].at,80);
+  for(const depth of [76.9,78.4,79.05]) for(const u of [0,0.25,0.75,1]){
+    s.s=depth; s.camera.roll=u*Math.PI; q.phase=u===1?'separate':'energy';
+    q.division=u; q.cut=u===1; q.release=u*0.7; q.width=9;
+    const b=GL.buildScene(s,3.2,{force:true}).buf;
+    assert.ok(b.v.subarray(0,b.nv*GL.FLOATS).every(Number.isFinite));
+    assert.ok(b.i.subarray(0,b.ni).every(i=>i<b.nv));
+  }
+});
+
+test('a raised tool cannot secure the snare and a completed review is immutable',()=>{
+  const q=M.newTherapy('standard');
+  q.x=4.5; M.therapyStep(q,'lift');
+  q.width=9; q.gap=1; M.therapyStep(q,'snare');
+  assert.equal(q.phase,'snare');
+  q.gap=0; M.therapyStep(q,'snare');
+  assert.equal(q.phase,'energy');
+  q.phase='done'; const before=JSON.stringify(q);
+  M.therapyStep(q,'stop'); M.energyStep(q,0.1,true);
+  assert.equal(JSON.stringify(q),before);
+});
+
+test('contact indents the local patch, rebounds after release and blocks overpressure',()=>{
+  const peaks=[];
+  for(const site of Object.keys(M.SITES)){
+    const q=M.newTherapy('standard',site);
+    q.x=4.5; q.gap=-2;
+    M.therapyStep(q,'lift');
+    assert.equal(q.phase,'lift');
+    q.gap=-1;
+    for(let i=0;i<60;i++) M.advancePatch(q,1/60);
+    const z=M.patchHeight(q.patch,q.x,0);
+    assert.ok(z < -0.01 && z<M.patchHeight(q.patch,-4,0));
+    peaks.push(z);
+    q.gap=2;
+    assert.equal(M.contactSites(q).length,0);
+    for(let i=0;i<90;i++) M.advancePatch(q,1/60);
+    assert.ok(Math.abs(M.patchHeight(q.patch,q.x,0))<0.001);
+    q.gap=0; q.phase='snare';
+    assert.equal(M.contactSites(q).length,24);
+    q.phase='close';
+    assert.equal(M.contactSites(q).length,2);
+    q.angle=NaN;
+    assert.equal(M.contactSites(q).length,0);
+  }
+  assert.ok(new Set(peaks).size>=3);
+});
+
+test('each therapeutic site starts in view and produces valid geometry under load',()=>{
+  for(const [site,profile] of Object.entries(M.SITES)){
+    const s=R.drillState({scheme:'paris',kind:'polyp',cls:'Is',sizeMm:8,seed:22});
+    s.s=profile.at-1.6; s.findings[0].at=profile.at;
+    s.tipX=0;s.tipY=0.34;s.air=0.92;
+    const q=s.snare=M.newTherapy('standard',site);
+    s.camera=GL.therapyCamera(s);s.camera.roll=profile.angle;
+    assert.ok(GL.fieldClear(s,3.2),site);
+    for(const phase of ['lift','snare','control','close']){
+      q.phase=phase;
+      M.advancePatch(q,0.1);
+      const b=GL.buildScene(s,3.2,{force:true}).buf;
+      assert.ok(b.nv>0 && b.nv<20000);
+      assert.ok(b.v.subarray(0,b.nv*GL.FLOATS).every(Number.isFinite));
+      assert.ok(b.i.subarray(0,b.ni).every(i=>i<b.nv));
+    }
+  }
+});
+
+test('leaf wire is symmetric, closes and contracts with the contact footprint',()=>{
+  const q=M.newTherapy('standard');
+  q.phase='snare'; q.width=9;
+  assert.ok(GL.snarePoint(q,Math.PI/2)[1]>5.3);
+  for(let j=0;j<=48;j++){
+    const a=j*Math.PI/24;
+    const [x,y]=GL.snarePoint(q,a), [u,v]=GL.snarePoint(q,Math.PI-a);
+    assert.ok(Math.abs(x+u)+Math.abs(y-v)<1e-9);
+  }
+  assert.ok(Math.abs(GL.snarePoint(q,2*Math.PI)[1])<1e-9);
+  q.phase='energy'; q.angle=32;
+  let last=Infinity;
+  for(const t of [0,0.2,0.6,0.99]){
+    q.division=t;
+    const points=M.contactSites(q);
+    let area=0;
+    points.forEach(([x,y],i)=>{
+      const [u,v]=GL.snarePoint(q,i*Math.PI/12);
+      assert.ok(Math.abs(x-u*M.cinch(q))+Math.abs(y-v*M.cinch(q))<1e-9);
+      const next=points[(i+1)%points.length];
+      area+=x*next[1]-y*next[0];
+    });
+    assert.ok(area>0 && area<last);
+    last=area;
+  }
+});
+
+test('therapeutic capture rejects an external loop and invalid poses',()=>{
+  for(const x of [1,10,NaN,Infinity]){
+    const q=M.newTherapy('standard');
+    q.phase='snare'; q.width=9; q.x=x;
+    assert.ok(M.clearance(q).low<0);
+    M.therapyStep(q,'snare');
+    assert.equal(q.phase,'snare');
+  }
+});
+
+test('scope pan is bounded across refresh rates and converges without overshoot',()=>{
+  const target={yaw:0.45,pitch:-0.3,roll:1.2,depth:79};
+  for(const fps of [15,30,60,120]){
+    const s={camera:{yaw:0,pitch:0,roll:0,zoom:2.12},s:78};
+    const c=s.camera;
+    for(let i=0;i<fps*2;i++){
+      const {yaw,pitch}=c;
+      M.steer(s,target,1/fps,false);
+      assert.ok(Math.hypot(c.yaw-yaw,c.pitch-pitch)*c.zoom/2<=0.644/fps+1e-9);
+      assert.ok(c.yaw>=yaw && c.yaw<=target.yaw && c.pitch<=pitch && c.pitch>=target.pitch);
+    }
+    assert.deepEqual([c.yaw,c.pitch,c.roll,s.s],[0.45,-0.3,1.2,79]);
+    assert.equal(M.steer(s,{...target,yaw:-0.2},0,true),false);
+    assert.equal(c.yaw,-0.2);
+  }
+});
+
+test('lift spreads from the selected edge and subsides after separation',()=>{
+  const q=M.newTherapy('standard');q.x=4.5;
+  M.therapyStep(q,'lift'); M.advancePatch(q,0.05);
+  assert.ok(M.cushion(q,4,0)>M.cushion(q,-4,0));
+  const start=M.cushion(q,0,0);
+  for(let i=0;i<30;i++) M.advancePatch(q,1/60);
+  const full=M.cushion(q,0,0);
+  assert.ok(full>start && M.cushion(q,12,0)===0);
+  q.release=1;
+  assert.ok(M.cushion(q,0,0)<full);
+  const failed=M.newTherapy('nonlift');failed.x=4.5;
+  M.therapyStep(failed,'lift');M.advancePatch(failed,0.1);
+  assert.equal(M.cushion(failed,0,0),0);
+});
+
+test('sustained pressure produces delayed indentation and unloaded tissue settles',()=>{
+  const q=M.newTherapy('standard');q.gap=-1;
+  M.advancePatch(q,0.1);
+  const early=M.patchHeight(q.patch,0,0);
+  for(let i=0;i<60;i++) M.advancePatch(q,1/60);
+  assert.ok(M.patchHeight(q.patch,0,0)<early && early<0);
+  q.gap=1;
+  for(let i=0;i<180;i++) M.advancePatch(q,1/60);
+  assert.ok(q.patch.resting);
+  for(const a of [q.patch.z,q.patch.memory,q.patch.v]) assert.ok(a.every(v=>Math.abs(v)<0.001));
+});
+
+test('flow travels down the bed, conserves volume through wash, then drains after clipping',()=>{
+  for(const fps of [20,60,120]){
+    const q=M.newTherapy('rebleed');
+    q.phase='clear';
+    const b=q.flow;
+    const check=()=>{
+      const total=b.cells.reduce((sum,v)=>sum+v,b.pool);
+      assert.ok(b.cells.every(v=>v>=0) && b.pool>=0);
+      assert.ok(Math.abs(total+b.drained-b.entered)<1e-5);
+    };
+    M.advanceFlow(q,1/120);
+    assert.ok(b.cells[0]>0 && b.cells[15]===0);
+    for(let i=0;i<fps*2;i++) M.advanceFlow(q,1/fps);
+    check();
+    const pool=b.pool;
+    assert.ok(pool>0.4);
+    M.therapyStep(q,'clear');
+    assert.ok(b.pool<pool*0.1 && b.cells[0]>0);
+    check();
+    q.x=2;
+    M.therapyStep(q,'control');
+    const input=b.entered;
+    for(let i=0;i<fps*4;i++) M.advanceFlow(q,1/fps);
+    check();
+    assert.ok(b.entered===input && b.residual<0.001);
+    M.therapyStep(q,'inspect');
+    assert.ok(q.flow!==b && q.flow.pool>0 && q.vessel===-2);
+    M.dismissFlow(q.flow);
+    assert.equal(q.flow.residual,0);
+  }
+});
+
+test('jaw height follows the bed and a prior clip prevents deployment',()=>{
+  const q=M.newTherapy('standard');
+  q.phase='control';q.x=-2;
+  const c={x:-2,y:0,angle:0,span:2.4};
+  const [x,y,h]=M.jawContact(q,c,-1);
+  assert.equal(h,M.bedHeight(x,y));
+  q.clips.push({...c});
+  assert.ok(M.blockedJaw(q));
+  M.therapyStep(q,'control');
+  assert.equal(q.clips.length,1);
+  assert.equal(q.phase,'control');
+  assert.match(q.feedback,/existing clip/);
+  q.x=2;
+  assert.equal(M.blockedJaw(q),false);
+});
+
+test('image-derived radial profiles close smoothly and remain bounded',()=>{
+  for(const site of Object.keys(M.SITES)){
+    for(let i=-40;i<=40;i++){
+      const a=i*0.2, offset=M.outline(site,a);
+      assert.ok(Math.abs(offset)<=0.14);
+      assert.ok(Math.abs(offset-M.outline(site,a+2*Math.PI))<1e-10);
+    }
+  }
+});
+
+test('blood begins beneath the lifting specimen and persists across the stage change',()=>{
+  const q=M.newTherapy('standard');
+  q.phase='separate'; q.cut=true;
+  M.advanceFlow(q,0.05);
+  assert.equal(q.flow.entered,0);
+  q.release=0.2;
+  M.advanceFlow(q,0.05);
+  assert.ok(q.flow.entered>0);
+  const initial=q.flow;
+  q.release=1;
+  M.therapyStep(q,'separate');
+  assert.equal(q.phase,'clear');
+  assert.equal(q.flow,initial);
 });

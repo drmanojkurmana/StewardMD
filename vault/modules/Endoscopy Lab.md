@@ -1,13 +1,15 @@
 # Endoscopy Lab
 
+**Taking over? Read [[2026-12-18-endovision]] (`vault/handoff/`) first: what is not perfect, why, and what is next.**
+
 **Shown in the app as EndoVision (owner, 2026-12-17).** The hub is EndoVision; the simulator inside it is EndoSim; the
 clinical reporting module ([[Endoscopy Clinical Reporting]]) is EndoScribe. Code names, files, flags (`endolab`,
 `smd_endolab`, `endoreport`) are unchanged.
 
 An endoscopy simulator, in the spirit of the echo lab inside [[Kardia]] (EchoSuite Probe Lab, shown as "Echo Lab"), but
 original in look and content. The trainee drives an endoscope through the upper gut (OGD) or the colon, takes the
-standard photo set, then marks and grades what they see. Every view is built from a model of the route: no photographs,
-no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the Canvas 2D drawing stays as the fallback.
+standard photo set, then marks and grades what they see. The simulator combines a rendered route with clinical frames and generated teaching views.
+The separate atlas offers 954 cropped HyperKvasir images for comparison and blind self-review. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the Canvas 2D drawing stays as the fallback.
 
 - **Entry points:** Home tile `endolab` ("Endoscopy Lab", icon `gastroenterology`) · `ENDOLAB.open()`. Tool groups:
   Students section, Learn tab, Medicine branch, the gastro-hepatology specialty pack; search words such as endoscopy,
@@ -115,22 +117,47 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   opens a sheet of genuine HyperKvasir photos (CC BY 4.0) of what the view shows: a visible finding first (LA grade, polyp),
   then retroflexion (cardia, rectum), then position (Z-line, pylorus, caecum). 52 photos `assets/endolab/ph-<key>-<n>.jpg`
   (520 px, about 57 KB each), listed in `SOURCES.json` "photos" and `CREDITS.md`; the debrief adds the reference when used.
-- **Real-video colon (`edl16`, flag `smd_endolab_video`, default ON; `"0"` gives the drawn wall back):** `endolab-video.js`
+- **Real-video colon (`edl16`, flag `smd_endolab_video`, default ON; `"off"` gives the drawn wall back):** `endolab-video.js`
   draws the colonoscopy from 320 frames of one real withdrawal (REAL-Colon 001-011, CC BY 4.0; `assets/endolab/rc-NNN.jpg`,
   `rc.json` with lumen centre, segment ranges and a `clear` mark per frame; made by `scripts/endolab-realcolon.py` plus a
   stool/jet/blur filter). Depth picks the frame through each segment's range, only clear frames are used, the frame is
   turned so its own lumen lies where the model's lumen is (so the coach and the picture agree), grows as you push and
   dissolves briefly into the next. It replaces only `drawTunnel` in `ENDOLAB_RENDER.draw` (`opts.base`); landmarks,
   polyps, taps and scoring are unchanged, and the 3D canvas is hidden while it shows.
+- **Living colon wall (`edl60`):** the colon frames are now picked by `scripts/endolab-colon-path.py` (`measure`, then `ship`;
+  it replaces the `ship` step of `endolab-realcolon.py`, do not run that one again). It reads every fifth source frame, drops
+  jets, stool, red-out and blur, and keeps runs where the scope really travels: 263 frames, 217 moving steps
+  (`rc-flow.json`), 46 cuts. Source frames 20905-21085 are kept out: they show a possible real polyp the case does not list.
+  Polyps are raised out of the wall in the `endolab-live.js` shader (`lesion()`, one at a time, the nearest);
+  `st.wallId` names it so `drawFindings` does not draw it again. Without WebGL the drawn polyps come back.
+- **Real view is on for every new case (`edl60`):** the button hides it for the current case only and saves nothing. The
+  kill switch is now `smd_endolab_video` = `"off"`; a `"0"` saved by the older button is ignored on purpose.
 - **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
   from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;
   dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS
   (og-273..296, segments `pharynx` 0-16 cm and `uos` 16-19 cm) are zoom crops of ONE AI Gemini hypopharynx image
   (`scripts/endolab-pharynx-frames.py`, CC BY-SA 3.0 via its Wikimedia reference; no free real pharynx footage
-  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. Antrum, pylorus and bulb (og-297..318)
-  and retroflexion (og-319..330, segment `retro`, near as the scope pulls back) are zoom crops of two real HyperKvasir
-  stills (`scripts/endolab-pylorus-retro-frames.py`, 2026-12-18, edl53); the bulb is the run into the pyloric opening
-  (the D2 frames have circular folds, wrong for a bulb). Every OGD segment now has real frames.
+  exists, 2026-12-16): a 3D epiglottis was tried and looked like a cartoon disc. edl56: the shut slit below the larynx
+  is warped open frame by frame with og-000 showing through, so the trainee sees the oesophageal opening and passes into
+  the real oesophagus; frames flagged `up` move with the tip but never turn to match the lumen. Antrum, pylorus, bulb
+  (og-297..332) and retroflexion (og-333..372, segment `retro`) are cut from HyperKvasir labelled VIDEOS
+  (`scripts/endolab-pylorus-retro-frames.py`, 2026-12-18, edl55; only og-301..311 are a zoom of one pylorus still). In
+  retroflexion the twist picks the frame (`retroIdx`), so the wall turns round the shaft. The bulb clip (`89893d3f`,
+  14.0-20.4 s) is only labelled "pylorus"; the owner confirmed on 2026-12-18 that it shows the bulb, and that the
+  throat opening is right. The videos are on the SSD at
+  `stewardmd/hyperkvasir-videos/labeled-videos`. Every OGD segment now has real frames; only the throat is AI-made.
+  Simulator testing: the app runs its downloaded OTA, not the installed files; turn `native-ota.js` off in the test copy
+  and raise CFBundleVersion, or you are looking at the published version.
+  Living wall (edl57, `endolab-live.js`, WebGL, flag `smd_endolab_live` = "0" off): the OGD frames are drawn as a wall
+  that moves instead of photos that cross-fade. `scripts/endolab-flow.py` measures the motion between neighbours and
+  drops frames where the endoscopist went backwards (`og-flow.json`; **run it again after any change to the frames**).
+  Steering swings the lumen, air opens and suction shuts it, the wall breathes, pulses and squeezes. Frames are preloaded
+  by depth, not list order (clips are not in list order), and the last picture is held while one loads: otherwise the
+  drawn 3D wall flashed for a moment at 18 cm. The colon and the lesion clips still use the older 2D path.
+  Water jet (edl58, `endolab-water.js`, WebGL, flag `smd_endolab_water` = "0" off): one layer for both the 3D and the
+  real view. It bends the picture behind it and draws the jet, splash, spray, run-off to 6 o'clock, pool and lens drops;
+  `flow()` holds the timings, suction drains it faster. It replaces the lens drop and most of the wet blur of the older
+  camera pass. Without WebGL a plain tapering jet is drawn.
   A "Real view" switch in the scope controls (edl54) flips `smd_endolab_video` so trainees can compare the real frames
   with the 3D view at any depth; off = 3D everywhere, remembered. Lesion cases (oesophagitis, ulcer) stay drawn:
   real erosion patches looked pasted on and were dropped at review. Polyps over real colon frames use 5 real
@@ -151,7 +178,7 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   patient position eases the flexures. Sim time runs 4 times real time, so a 6 minute withdrawal takes 90 seconds.
   `project()` is shared by the renderer and the tap test, so what is drawn is what can be tapped.
 - **Scoring:** reach, photo set, detection, classification (Paris 70% class, 30% size band), technique (wall time,
-  loop size, missed taps; scaled by distance covered), withdrawal time and all-round inspection, Boston scores.
+  loop size, missed taps; scaled by distance covered), clear viewing sectors during withdrawal (elapsed time is descriptive only), Boston scores.
 - **Content status:** `REVIEW = "ai_drafted"`. Overlay carries the small draft mark. Each case and scheme lists its
   references (Forrest 1974, Gralnek ESGE 2021, Lundell 1999, Paris 2003, Ferlitsch ESGE 2024, Lai 2009, Kaminski ESGE
   2017, Rey and Lambert 2001, Bisschops ESGE 2016). Needs a gastroenterologist's review before the mark comes off.
@@ -159,5 +186,70 @@ no third-party images. Since `edl2` the wall is a lit, wet 3D mesh in WebGL; the
   reachable and tappable, scoring, schemes, render smoke against a stand-in 2D context, 3D mesh soundness, 3D wall on
   the tap test's screen places, inward normals, near ring covers the view, 3D flag and fallback, ES5 and text rules,
   wiring). Frames were checked by rendering with headless-gl.
-- **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and therapy (clips, injection, snare), Barrett's
-  (Prague), varices, a lower GI bleed case, landmark photos shown back as thumbnails, real lesion photos on the 3D wall.
+- **Not yet:** device check on a phone (3D frame rate on older Android), haptics, sound, biopsy and free-navigation therapeutic procedures, Barrett's
+  (Prague), varices, a lower GI bleed case, real lesion photos on the 3D wall.
+- **Throat look-round (`edl62`, 2026-12-18):** a case opens on the larynx with the opening low in the view. At 8 to 10 cm
+  the tip can look into each pyriform fossa (`st.fossa`, coached, not scored). The slit stays shut until the sphincter
+  (16 cm), gapes briefly with a swallow every 7 s (`life().gape`, off with reduced motion), and the oesophagus behind it
+  is mirrored past its edges instead of streaked. Still ONE AI image (frames 896 px). "Left" and "right" are sides of the
+  view. No real throat footage is licensed: the clips the owner sent (YouTube pmIHVawWdlU, Instagram DTVFDbtk3vq) show no
+  open licence and were looked at for reference only.
+- **Upper oesophagus centred (`edl62`, 2026-12-18):** the first frames (og-000 to og-020, about 19 to 23 cm) were cut so far
+  right in the source video that the lumen sat left of centre. `scripts/endolab-oes-recrop.py` cuts them again from the same
+  video with the lumen near the middle. Run it, then `endolab-pharynx-frames.py`, then `endolab-flow.py`.
+- **EndoVision dark mode and organ cut-outs (`edl70-and2`, PR 3144, 2026-12-18):** `endovision.css` (Classic Sapphire)
+  was light only and `endolab.css` made the hub titles white, so on the light page "EndoVision" and "EndoSim" vanished.
+  Now every hard-coded light colour in `endovision.css` is a token (`--fill`, `--lesson`, `--icon`, `--ring`, `--okline`,
+  `--val-bg`, `--total`, `--art-shadow`...) and `body.dark .ev-classic` sets them from the app's dark palette (#0b1622 page,
+  #12202f cards). The Upper GI and Colonoscopy tiles use `assets/endolab/ev-stomach.webp` and `ev-colon.webp`: transparent
+  cut-outs of the module's own sprite (no `mix-blend-mode: screen`, which hid the colon on white). Icons are Material
+  Symbols (`icon()`), not ▶ ✓ ›. Check: `test/run-endovision-ui.mjs` (workflow `endovision-ui.yml`, phone + iPad, light +
+  dark, contrast, pictures, overflow; before pictures from main printed into the log).
+
+## Therapy lab (edl66)
+
+Open Therapy lab from the hub with WebGL enabled. Set `smd_endolab_therapy` to `0` to hide it.
+The three synthetic ascending-colon exercises allow drag steering, insertion, withdrawal and roll near the lesion. The controls use arbitrary model coordinates.
+The non-lifting case blocks resection. In the recurrent bleeding case the second point appears on reinspection.
+The two closure targets, net position and specimen label are exercise checks. They cannot assess procedural competence.
+The virtual pedal applies a fictional cumulative heat model. Hold to activate and release to pause. The contact check uses model coordinates and the visibility guard checks projection into the field. It does not detect every occlusion.
+Division gradually narrows the tissue, exposes the bed and releases a separate specimen mesh. These effects have no validated relationship to generator settings, tissue depth, thermal spread or clinical timing. The model omits delayed complications and patient management.
+Clinical review is pending. Reference [ESGE 2024](https://doi.org/10.1055/a-2304-3219).
+
+### edl67 therapeutic contact
+
+The ascending colon, transverse colon, sigmoid and rectum each have a different approach angle, fold contour and simulated stiffness. Each supports the three scenario branches. Specimen labels follow the selected site.
+
+A 33 by 33 spring grid responds to the needle, 24 snare points or two clip jaws. Positive tool lift releases contact. Pressing below -1 blocks the action. The needle and open loop sample the same raised surface as the lesion. The wall material combines generated texture with filtered REAL-Colon detail. See assets/endolab/CREDITS.md.
+
+The stiffness, displacement and pressure limits are illustrative. They have no calibrated relationship to force, tissue injury or generator settings.
+
+### edl68 wire and division
+
+The therapy lab uses a tapered wire with a pointed distal bend and a stepped sheath. Capture checks the same 96 segments that form the visible loop. The deformation grid samples every fourth point. The separate positioning drill retains its original ellipse.
+
+The grid stiffens under compression and distributes load differently along and across the lumen. During division the specimen underside follows the contracting wire. The exposed bed has a raised irregular edge. These are visual approximations. The model does not predict tissue failure or measure force.
+
+### edl69 reference study
+
+The ascending and transverse examples show simulated dye after lift. The sigmoid and rectal examples retain their original colors. This split provides visual variety only. It does not indicate when to use dye.
+
+We sampled 1,002 HyperKvasir dyed lifted polyp images and 989 dyed resection margin images. In a central crop, pixels with blue above 70, blue more than 16 above red and green more than 4 above red had median RGB values of (89,134,139) and (89,132,136). These rough color estimates can include unrelated pixels. They inform the procedural palette. The bed pattern uses local mesh coordinates so it follows the tissue.
+
+Eight local clips sampled at three frames per second showed wide variation in exposure and bright highlights. We kept highlights localized. No footage, filenames or extracted frames ship with this change.
+
+### edl70 scope motion and lift
+
+We sampled eight local videos at 15 fps in grayscale at 192 by 144 pixels. Phase correlation estimated horizontal and vertical shifts in three overlapping 96 px windows. We kept nonzero median shifts where at least two windows were within two pixels of the median. Across 2,655 accepted pairs, median apparent speed was 0.175 frame widths per second and the 95th percentile was 0.644. Long clips contribute more pairs. Tissue motion, lighting changes and camera motion all affect these estimates.
+
+Therapy pan uses the upper percentile as a near-center speed limit. Depth and roll have separate illustrative limits. Reduced motion bypasses easing. Starting an intervention stops pending camera travel.
+
+The grid retains a decaying record of deformation to approximate delayed recovery. A successful lift expands from the chosen point, then partially subsides as the specimen separates. Nonlifting cases bypass the cushion. The bed uses local luminance detail from the existing credited mucosal texture. The motion study cannot establish tissue stiffness, force or timing for clinical use. No source video is bundled.
+
+### edl71 flow, contact and contour references
+
+The simulated vessel feeds 16 linked flow cells. Blood travels toward a pool whose footprint varies with the local contour. Clearing removes most pooled blood while the vessel continues to feed the stream. After a successful clip, the remaining film drains. A second source can open during review. Reduced motion uses still views. Volume, rate, pulse and direction are illustrative.
+
+Clip tips sample the bed height. A tip near the segment occupied by a prior clip stops above it and blocks deployment. This check covers tip contact only. The shaft and tissue do not have a full collision solver. During division the tissue bridge narrows unevenly around the loop. The final underside follows the same mesh into release.
+
+The four lumen outlines use 16 radial brightness samples per image. The first uses a cropped frame from a locally authorized endoscopy clip. The others use the credited REAL-Colon frames rc-147, rc-189 and rc-154 from video 001-011. Each ray ends at a mean RGB intensity above 105 or the sampling limit. The renderer normalizes, bounds and smooths radial variation before blending it into a fold. Assignments to simulated sites are illustrative. The images provide no metric depth, confirmed segment correspondence or patient-specific 3D reconstruction. No personal source images ship in the app.

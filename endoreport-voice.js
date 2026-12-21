@@ -35,6 +35,17 @@
   function livePresent(lang) { return !!liveW() && (lang || "en") === "en"; }
   function whisperPresent() { try { return !!(nat() && nat().transcribeWhisper && G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.Whisper); } catch (e) { return false; } }
   function canFlush() { try { return !!(nat() && nat().whisperCanFlush && nat().whisperCanFlush()); } catch (e) { return false; } }
+  function voiceModels() {
+    var registry = (nat() || {}).WHISPER_MODELS || {};
+    return Object.keys(registry).filter(function (key) {
+      var m = registry[key];
+      return key && m && m.file && m.sha256 && !m.unpublished;
+    }).map(function (key) {
+      var m = registry[key];
+      return { key: key, language: m.onlyLanguage || "",
+        label: (m.label || key) + (m.bytes ? " · " + Math.ceil(m.bytes / 1000000) + " MB" : "") };
+    });
+  }
   function langCode(l) { return l === "hi" ? "hi" : (l === "te" ? "te" : (l === "mixed" ? "" : "en")); }
   // Terms that help the model spell endoscopy words. Nothing about the patient goes here.
   var PROMPT = "Endoscopy report. Oesophagus, GE junction, Z line, cardia, fundus, gastric body, incisura, antrum, pylorus, duodenal bulb, D2. " +
@@ -43,8 +54,14 @@
 
   // Split into whole sentences; return { done: [..], rest: "..." }.
   function sentences(buf) {
-    var out = [], re = /[^.!?।]+[.!?।]+/g, m, last = 0;
-    while ((m = re.exec(buf))) { out.push(m[0].trim()); last = re.lastIndex; }
+    var out = [], last = 0;
+    for (var i=0; i<buf.length; i++) {
+      if (!/[.!?।]/.test(buf.charAt(i))) continue;
+      if (buf.charAt(i)==="." && /[0-9]/.test(buf.charAt(i-1)) &&
+          (i+1===buf.length || /[0-9]/.test(buf.charAt(i+1)))) continue;
+      while (/[.!?।]/.test(buf.charAt(i+1))) i++;
+      out.push(buf.slice(last,i+1).trim()); last=i+1;
+    }
     return { done: out.filter(Boolean), rest: buf.slice(last).trim() };
   }
 
@@ -86,7 +103,11 @@
     function piece(text, timing, final) {
       var carry = self.pend; self.pend = null;
       var all = (carry && carry.text ? carry.text + " " : "") + String(text || "");
+      if (carry && /[0-9]\.$/.test(carry.text) && /^[0-9]/.test(String(text || ""))) {
+        all = carry.text + text;
+      }
       var startTiming = carry && carry.text ? carry.timing : timing;
+      if (carry && carry.timing && timing && timing.kind==="measured" && carry.timing.epoch!==timing.epoch) startTiming=NONE;
       var sp = sentences(all);
       sp.done.forEach(function (s, i) { emit(s, i === 0 ? startTiming : NONE); });
       if (sp.rest) {
@@ -143,6 +164,7 @@
       try {
         self.cancel = nat().transcribeWhisper({
           model: self.model || undefined,
+          requireModel: !!self.model,
           language: langCode(self.language) || "auto",
           initialPrompt: PROMPT,
           silenceEndpointMs: self.engine === "whisper-loop" ? 900 : 0,
@@ -180,19 +202,21 @@
   function timingOf(d) {
     d = d || {};
     if (d.clock === "uptime") return NONE;           // needs the clock mapping: Session.prototype.timing
-    var a = Number(d.speechStartMs), b = Number(d.speechEndMs);
-    if (isFinite(a) && d.epoch != null) return { t0: a, t1: isFinite(b) ? b : null, epoch: d.epoch, kind: "measured" };
+    var a=d.speechStartMs, b=d.speechEndMs;
+    if (typeof a!=="number" || a<0 || (b!=null && (typeof b!=="number" || !isFinite(b) || b<a))) return NONE;
+    if (isFinite(a) && d.epoch != null) return { t0: a, t1: b!=null ? b : null, epoch: d.epoch, kind: "measured" };
     return NONE;
   }
   // Uptime times (ms) onto the capture clock. map: { offset }, clock: the pipeline Clock.
   // seg: { t0Ms, t1Ms } for a whisper segment, or the event itself ({ speechStartMs, speechEndMs }).
   function mapUptime(seg, map, clock) {
     if (!seg || !map || !clock) return NONE;
-    var a = Number(seg.t0Ms != null ? seg.t0Ms : seg.speechStartMs), b = Number(seg.t1Ms != null ? seg.t1Ms : seg.speechEndMs);
-    if (!isFinite(a)) return NONE;
-    var t0 = a + map.offset, t1 = isFinite(b) ? b + map.offset : null, now = clock.now();
+    var a=seg.t0Ms!=null ? seg.t0Ms : seg.speechStartMs, b=seg.t1Ms!=null ? seg.t1Ms : seg.speechEndMs;
+    if (typeof a!=="number" || !isFinite(a) || a<0 || typeof map.offset!=="number" || !isFinite(map.offset) ||
+        (b!=null && (typeof b!=="number" || !isFinite(b) || b<a))) return NONE;
+    var t0=a+map.offset, t1=b==null ? null : b+map.offset, now=clock.now();
     var since = clock.lastRestart ? clock.lastRestart.t : -Infinity;
-    if (t0 < since || t0 > now + 250) return NONE;    // spoken before the stream (re)started, or a bad mapping
+    if (t0<0 || t0 < since || t0 > now + 250 || (t1!=null && t1>now+250)) return NONE;    // spoken before the stream (re)started, or a bad mapping
     return { t0: t0, t1: t1, epoch: clock.epoch, kind: "measured" };
   }
   Session.prototype.timing = function (seg, d) {
@@ -263,5 +287,5 @@
   // Microphones the phone offers now, for the microphone choice. [] on builds that cannot list them.
   function inputs() { try { return (nat() && nat().whisperInputs) ? nat().whisperInputs() : Promise.resolve([]); } catch (e) { return Promise.resolve([]); } }
   function canTime() { try { var W = G.Capacitor.Plugins.Whisper; return !!(W && typeof W.clockNow === "function"); } catch (e) { return false; } }
-  G.ENDOREPORT_VOICE = { Session: Session, livePresent: livePresent, whisperPresent: whisperPresent, canFlush: canFlush, canTime: canTime, inputs: inputs, sentences: sentences, timingOf: timingOf, mapUptime: mapUptime, PROMPT: PROMPT, FLUSH_MS: FLUSH_MS };
+  G.ENDOREPORT_VOICE = { voiceModels: voiceModels, Session: Session, livePresent: livePresent, whisperPresent: whisperPresent, canFlush: canFlush, canTime: canTime, inputs: inputs, sentences: sentences, timingOf: timingOf, mapUptime: mapUptime, PROMPT: PROMPT, FLUSH_MS: FLUSH_MS };
 })(typeof window !== "undefined" ? window : this);

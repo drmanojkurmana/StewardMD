@@ -54,9 +54,10 @@
         clearTimeout(t);
         resolve(val);
       }
-      var opts = ctrl ? { signal: ctrl.signal } : undefined;
+      var opts = ctrl ? { signal: ctrl.signal, headers: {} } : { headers: {} };
+      var _hp = (async function(){ try{ var u=window.firebase&&window.firebase.auth&&window.firebase.auth().currentUser; if(u) opts.headers.Authorization='Bearer '+await u.getIdToken(); }catch(e){} try{ if(window.firebase&&window.firebase.appCheck){ var r=await window.firebase.appCheck().getToken(false); if(r&&r.token) opts.headers['X-Firebase-AppCheck']=r.token; } }catch(e){} })();
       var p;
-      try { p = f(path, opts); } catch (e) { finish(null); return; }
+      p = _hp.then(function(){ return f(path, opts); });
       Promise.resolve(p)
         .then(function (r) { return (r && r.ok) ? r.json() : null; })
         .then(finish, function () { finish(null); });

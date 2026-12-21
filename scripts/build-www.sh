@@ -223,6 +223,9 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 # Teaching animations (still WebP poster + AV1 and HEVC MP4) shared by every module; kb/imglib/gifs.json lists them for the Image Library.
 # With SMD_REMOTE_MEDIA=1 they are left out below and load from R2 (app/media/anim/).
 [ -d media/anim ] && mkdir -p "$WWW/media/anim" && cp media/anim/*.webp media/anim/*.mp4 "$WWW/media/anim/"
+# Owner plates (kb/imglib/owner-plates.json): StewardMD original plates added straight to the
+# Image Library. Always bundled (not a remote-media prefix), so they show offline and in OTA builds.
+[ -d media/plates ] && mkdir -p "$WWW/media/plates" && cp media/plates/*.webp "$WWW/media/plates/"
 # BugCompass 3D characters (~1.2 MB WebP): always bundled, so the Antibiogram tab works offline and is not
 # subject to SMD_REMOTE_MEDIA (media/bugcompass is not a remote-media prefix).
 [ -d media/bugcompass ] && mkdir -p "$WWW/media/bugcompass/bugs" "$WWW/media/bugcompass/warriors" && cp media/bugcompass/*.webp "$WWW/media/bugcompass/" 2>/dev/null; [ -d media/bugcompass ] && cp media/bugcompass/bugs/*.webp "$WWW/media/bugcompass/bugs/" && cp media/bugcompass/warriors/*.webp "$WWW/media/bugcompass/warriors/"
@@ -253,6 +256,19 @@ if [ -d "$WWW/kb/pathways" ] && [ "${SMD_PATHWAYS_SHARE:-1}" = "1" ]; then node 
 # rendered empty on the device because the data never reached www/.)
 [ -d kb/onco ] && mkdir -p "$WWW/kb/onco" && cp -R kb/onco/. "$WWW/kb/onco/"
 # MaiK Ask clinical pathways (fetched at runtime by pathways.js SMD_PATHWAYS.loadAll)
+# AnatoMotion (anatomotion-loader.js / anatomotion.mjs): the manifests (*.json) and the muscle facts ship in the bundle.
+# The 3D geometry packs (*.<hash>.bin.gz) are NOT in git (owner 2026-12-18: "loads from server only on app so no one
+# can steal it"): they live on R2 at prep-bank/app/anatomotion/ and the app loads them, signed in, through
+# /api/prep/bank/app/anatomotion/ (tools/upload-app-media.mjs). A local pack (pipeline output, or fetched by the
+# anatomotion-ui workflow) is copied for test builds only; SMD_REMOTE_MEDIA=1 (OTA) never ships one.
+if [ -d anatomotion ]; then
+  mkdir -p "$WWW/anatomotion"
+  cp anatomotion/*.json "$WWW/anatomotion/"
+  if [ "${SMD_REMOTE_MEDIA:-}" != "1" ]; then
+    for f in anatomotion/*.bin.gz; do [ -f "$f" ] && cp "$f" "$WWW/anatomotion/"; done
+  fi
+fi
+
 # RadioAnatome: ship the JSON but NOT the .webp slices -- those stay on Pages and
 # atlas.js rewrites their URLs natively, mirroring kardiox-screens.js kxImg().
 if [ -d atlas ]; then

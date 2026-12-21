@@ -283,7 +283,7 @@ test("favourites and recents containing legacy ids resolve to canonical ids with
         displayName: "Dr Test",
         getIdTokenResult: async () => ({ token: "tok", expirationTime: new Date(Date.now() + 3600e3).toISOString() }),
       },
-      onAuthStateChanged() {},
+      onAuthStateChanged(callback) { callback(this.currentUser); },
     }),
   };
   vm.runInContext(fs.readFileSync(path.join(ROOT, "native-watch.js"), "utf8"), g, { filename: "native-watch.js" });

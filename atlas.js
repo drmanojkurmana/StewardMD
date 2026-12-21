@@ -768,6 +768,15 @@
       (immersive() ? '<button class="atlas-3d-card imm" data-atlas-act="imm"><i>CT</i>' +
         '<span><b>Immersive CT</b><span>One living patient: 3D body and its CT on one screen, moving together</span></span></button>' : "");
   }
+  // AnatoMotion (anatomotion-loader.js, flag smd_anatomotion): muscles that contract and move the bones. A card in the
+  // catalog (owner 2026-12-18: a tab inside RadioAnatome AND its own Home module); it opens above this overlay and
+  // closes back to it. Shown whatever the 3D-layer flag says, hidden when its own flag is off.
+  function anatoMotion() { return !!(G.ANATOMOTION && G.ANATOMOTION.enabled && G.ANATOMOTION.enabled()); }
+  function anatoMotionCard() {
+    if (!anatoMotion()) return "";
+    return '<button class="atlas-am-card" data-atlas-act="anatomotion"><i aria-hidden="true"></i>' +
+      '<span><b>AnatoMotion</b><span>Muscles in real 3D · contract them, see the bones move</span></span></button>';
+  }
   // Immersive CT (atlas3d.js, flag smd_atlas_imm) lives inside the 3D layer, so it needs both flags.
   function immersive() { return threeD() && !!(G.ATLAS3D.immEnabled && G.ATLAS3D.immEnabled()); }
 
@@ -812,7 +821,7 @@
         '<span class="atlas-hd"><span class="atlas-ttl">RadioAnatome</span></span>' +
         '<button class="atlas-info" data-atlas-act="info" aria-label="About this atlas">' + (ico("info") || "i") + "</button></div>" +
       '<div class="atlas-scroll">' + (mods.length ? searchBoxHtml() : "") +
-        '<div id="atlasBrowse">' + recentsHtml() + bookmarksHtml() + threeDCard() + chipRow() + body + "</div></div>" +
+        '<div id="atlasBrowse">' + recentsHtml() + bookmarksHtml() + threeDCard() + anatoMotionCard() + chipRow() + body + "</div></div>" +
       '<div class="atlas-foot">Educational reference only, not for diagnosis.</div>';
   }
 
@@ -1952,6 +1961,7 @@
     if (a === "zoomreset") { st.z = { s: 1, px: 0, py: 0 }; return drawOverlay(); }
     if (a === "cine") return toggleCine();
     if (a === "imm") { if (immersive()) G.ATLAS3D.openImmersive(); return; }
+    if (a === "anatomotion") { if (anatoMotion()) G.ANATOMOTION.open({ from: "atlas" }); return; }
     if (a === "3d") {
       if (!threeD()) return;
       var canon = b.getAttribute("data-canon");

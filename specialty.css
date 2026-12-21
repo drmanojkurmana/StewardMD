@@ -228,6 +228,7 @@ body.sp-lock { overflow: hidden; }
 .sp-root .ln-tabs { display: flex; width: 100%; margin: 4px 0 20px; }
 .sp-root .ln-tabs button { flex: 1 1 0; }
 .sp-root .ln-tabs .smd-ico { width: 18px; height: 18px; }
+.sp-root .ln-tabs3 button { padding: 0 8px; gap: 4px; }
 .sp-root .ln-first .sp-col { padding-top: 8px; }
 .sp-root .ln-h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 4px; text-wrap: balance; }
 .sp-root .ln-sub { margin: 0 0 20px; font-size: 16px; color: var(--sp-mut); }
@@ -535,4 +536,40 @@ body.sp-lock { overflow: hidden; }
   .sp-root .sp-scroll.sp-pad { padding-left: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 960px) / 2)); padding-right: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 960px) / 2)); }
   .sp-root .sp-col { max-width: none; margin: 0; }
   .sp-root .sp-foot { padding-left: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 960px) / 2)); padding-right: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 960px) / 2)); }
+}
+
+/* Lively Lessons (lnliv1): shared specialty Learn header for hosts without a configured hub.
+   Existing --sp-* tokens only, zero new colours. Tokos (hubToday, no .ln-lively) is untouched:
+   every grouped/stagger rule below is gated on :has(.ln-lively). */
+.sp-root .ln-lively { margin: 2px 0 18px; }
+.sp-root .ln-lively-eye { margin: 0 0 4px; font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--sp-mut); }
+.sp-root .ln-lively-h { margin: 0; font-size: 34px; line-height: 1.12; font-weight: 300; letter-spacing: -.02em; color: var(--sp-text); text-wrap: balance; }
+.sp-root .sp-serif-i { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.sp-root .ln-lively-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.sp-root .ln-lively-stats span { display: inline-flex; align-items: baseline; gap: 5px; min-height: 36px; padding: 7px 13px; border-radius: 999px; background: var(--sp-s1); color: var(--sp-mut); font-size: 13px; font-weight: 600; }
+.sp-root .ln-lively-stats .sp-count { color: var(--sp-text); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sp-root .ln-lively-prog { height: 6px; border-radius: 999px; background: var(--sp-s2); overflow: hidden; margin: 12px 0 2px; }
+.sp-root .ln-lively-prog i { display: block; height: 100%; width: var(--p, 0%); border-radius: 999px; background: var(--sp-acc); transform-origin: left; animation: ln-lively-fill .7s cubic-bezier(.22,1,.36,1) both; }
+@keyframes ln-lively-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ln-lively-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.sp-root .ln-home:has(.ln-lively) .ln-lively,
+.sp-root .ln-home:has(.ln-lively) .ln-start,
+.sp-root .ln-home:has(.ln-lively) .ln-revise,
+.sp-root .ln-home:has(.ln-lively) .ln-unit { animation: ln-lively-in .55s cubic-bezier(.22,1,.36,1) both; }
+.sp-root .ln-home:has(.ln-lively) .ln-start { animation-delay: .08s; }
+.sp-root .ln-home:has(.ln-lively) .ln-revise { animation-delay: .14s; }
+.sp-root .ln-home:has(.ln-lively) .ln-unit:nth-of-type(1) { animation-delay: .18s; }
+.sp-root .ln-home:has(.ln-lively) .ln-unit:nth-of-type(2) { animation-delay: .24s; }
+.sp-root .ln-home:has(.ln-lively) .ln-unit:nth-of-type(3) { animation-delay: .30s; }
+.sp-root .ln-home:has(.ln-lively) .ln-unit { background: var(--sp-s1); border-radius: 20px; padding: 4px 14px 8px; margin-bottom: 12px; }
+.sp-root .ln-home:has(.ln-lively) .ln-lessons li + li .ln-row { border-top: 1px solid var(--sp-s2); }
+.sp-root .ln-home:has(.ln-lively) .ln-row .sp-open { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--sp-card); color: var(--sp-mut); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.sp-root .ln-home:has(.ln-lively) .ln-row { transition: transform .18s cubic-bezier(.22,1,.36,1), background-color 160ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  .sp-root .ln-home:has(.ln-lively) .ln-lively,
+  .sp-root .ln-home:has(.ln-lively) .ln-start,
+  .sp-root .ln-home:has(.ln-lively) .ln-revise,
+  .sp-root .ln-home:has(.ln-lively) .ln-unit { animation: none; }
+  .sp-root .ln-lively-prog i { animation: none; }
+  .sp-root .ln-home:has(.ln-lively) .ln-row { transition: none; }
 }

@@ -6,6 +6,7 @@
  * next call and sign out. INERT unless DEVICE_LOCK_ON="1" (off => a large limit, nothing is evicted).
  */
 import { identify } from "../../_fbauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
 import { getEntitlement, deviceLimit } from "../../_entitlements.js";
 import { registerDevice, listDevices, removeDevice, deviceLockOn } from "../../_devices.js";
 import { usageKv } from "../../_usage.js";
@@ -16,6 +17,8 @@ const rawUid = (id) => (typeof id === "string" && id.indexOf("fb:") === 0 ? id.s
 
 export async function onRequest(context) {
   const { request, env } = context;
+  const acErr = await requireAppCheck(request, env);
+  if (acErr) return acErr;
   const uid = rawUid(await identify(request, env));
   if (!uid) return json({ error: "signin-required" }, 401);
   const store = usageKv(env);

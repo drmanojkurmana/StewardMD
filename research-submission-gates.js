@@ -3138,6 +3138,14 @@
         tpl: "SR Screening Product-Limit Disclosure (PRISMA 2020 Item 8 Automation Cap)",
         ex: "Automated pre-filtering excluded straightforward records with PRISMA Item 8 disclosure; because those records did not undergo dual independent human review in an authenticated session, SR export stays capped at RED."
       },
+      automated_load_test_cannot_lift_sr_red_cap: {
+        what: "An automated UI load test or QA-simulated screening run exercised dual-human buttons without real authenticated clinician reviewers.",
+        why: "Load tests prove mobile 390px performance and state persistence, not real dual human review; using simulated counts to lift the SR RED cap would ship unreviewed exclusions.",
+        next: "Keep SR export capped RED (liftsSrRedCap=false) on automated load tests and record independent dual human screening only inside authenticated real clinician sessions.",
+        help: "Open ResearchMD -> Pilot Session Onboarding -> Sign in as two authenticated reviewers + third adjudicator.",
+        tpl: "Automated UX Load Test Cap Notice",
+        ex: "Simulated 370/370 UX load test verified; genuine dual human count remains 0 and SR export stays RED."
+      },
       exported_folder_incomplete: {
         what: "Exported submission package is missing declared or ethics-claimed files (" + (Array.isArray(it.missingOrMismatched) ? it.missingOrMismatched.join("; ") : String(it.message || "missing file")) + ").",
         why: "A cover letter or intake provenance claiming an uploaded IRB waiver, IEC certificate, or consent PDF without including that hash-verified file in the submission folder leaves the journal with unsubstantiated claims.",
@@ -3429,14 +3437,14 @@
       guideline_capture_domain_mismatch: {
         what: "The captured guideline file came from '" + String(it.capturedDomain || "another site") + "' instead of your target journal's own domain ('" + String(it.expectedDomain || "target journal") + "').",
         why: "Substituting another journal's limits (such as PLOS ONE rules for BMJ Open or JAMA Network Open) causes wrong word/table caps and desk rejection.",
-        next: "Open the target journal URL directly in your browser to verify word/table caps, or mark the live capture as blocked (HTTP 403) rather than substituting another journal.",
+        next: "Open the target journal URL directly in your browser to verify word/table caps, or mark the live capture as blocked by the journal site rather than substituting another journal.",
         help: "Open ResearchMD -> Target Journal Profile -> Verify Live Journal Domain.",
         tpl: "Same-Domain Journal Guideline Verification",
-        ex: "BMJ Open must capture from bmjopen.bmj.com (or report HTTP 403 honestly), never from journals.plos.org."
+        ex: "BMJ Open must capture from bmjopen.bmj.com (or report access blocked honestly), never from journals.plos.org."
       },
       guideline_excerpt_not_in_capture: {
         what: "Your target journal/university profile is marked VERIFIED, but the captured guideline file does not contain the quoted excerpt or stated word limits.",
-        why: "Claiming limits are verified from an HTTP 403 page, JS challenge, or university homepage misleads authors into trusting unverified caps.",
+        why: "Claiming limits are verified from a blocked access page, browser challenge, or university homepage misleads authors into trusting unverified caps.",
         next: "Mark limitsVerifiedStatus as UNVERIFIED until you open the official guidelines page (" + String(it.sourceUrl || "journal instructions") + ") in your browser or upload a screenshot/PDF of the instructions.",
         help: "Open ResearchMD -> Target Journal Profile -> Check Live Guidelines or Upload Screenshot.",
         tpl: "Verified Journal Limits Status: UNVERIFIED (check live page before submitting)",
@@ -3444,7 +3452,7 @@
       },
       guideline_limits_unverified_check_live: {
         what: "Automated verification of your target journal/university limits was blocked or incomplete (" + String(it.captureStatus || "UNVERIFIED") + ").",
-        why: "Many publishers block automated fetches (HTTP 403 or JS challenge), so ResearchMD cannot guarantee the cached word and table limits are current.",
+        why: "Many journal websites block automated reading, so ResearchMD cannot guarantee the cached word and table limits are current.",
         next: "Open " + String(it.sourceUrl || "the target journal guidelines page") + " directly in your browser and confirm the abstract, main-text, and table limits before submitting.",
         help: "Open ResearchMD -> Target Journal Profile -> Open Live Guidelines URL.",
         tpl: "Manual Guideline Check Checklist: Abstract words | Main words | References | Tables",
@@ -4226,7 +4234,28 @@
       }
     }
     var provMode = String(prov.provenanceMode || "");
-    var isQaOrUnauth = Boolean(prov.isFixtureScreening === true || prov.isScriptedQaRun === true || /QA_SIMULATED/i.test(provMode) || !String(prov.authenticatedSessionId || "").trim());
+    var isQaOrLoadOrUnauth = Boolean(
+      prov.isAutomatedLoadTestProof === true ||
+      prov.isFixtureScreening === true ||
+      prov.isScriptedQaRun === true ||
+      /QA_SIMULATED/i.test(provMode) ||
+      !String(prov.authenticatedSessionId || "").trim()
+    );
+    if (isQaOrLoadOrUnauth) {
+      issues.push({
+        severity: "P0",
+        code: "automated_load_test_cannot_lift_sr_red_cap",
+        automationOnlyTaCount: automationOnlyTaCount,
+        totalScreened: totalScreened,
+        dualHumanCount: dualHumanCount,
+        isQaOrUnauthenticated: true,
+        isAutomatedLoadTestProof: Boolean(prov.isAutomatedLoadTestProof),
+        productLimitCappedRed: true,
+        liftsSrRedCap: false,
+        message: "Screening provenance is an automated load test, QA-simulated run, or unauthenticated session; SR export stays capped RED (liftsSrRedCap=false)."
+      });
+    }
+    var isQaOrUnauth = isQaOrLoadOrUnauth;
     if (automationOnlyTaCount > 0) {
       issues.push({
         severity: "P0",

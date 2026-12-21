@@ -188,6 +188,17 @@ public final class CodeBlueModel: ObservableObject {
         sessionStore.clear()
     }
 
+    /// Change resuscitation mode and sync the rhythm-check interval.
+    /// Logs a `modeSet` event only once a code is running.
+    public func setMode(_ newMode: CodeMode) {
+        guard newMode != mode else { return }
+        mode = newMode
+        timer.cycleLength = newMode.rhythmCheckInterval
+        if isRunning {
+            append(.modeSet, "Mode: \(newMode.displayName)")
+        }
+    }
+
     /// Begin a code: reset to a clean slate first (each code stands alone), then
     /// start sensors + keep-alive and log the mode + start events.
     /// `mode` defaults to adult so existing call sites are unchanged.
@@ -339,7 +350,7 @@ public final class CodeBlueModel: ObservableObject {
             if e.kind == .rosc { latestROSC = true }
             else if e.kind == .reArrest { latestROSC = false }
         }
-        if let latestROSC { rosc = latestROSC }
+        rosc = latestROSC ?? false
     }
 
     // MARK: v2 — session snapshot (resume)

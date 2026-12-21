@@ -402,6 +402,69 @@
     });
   }
 
+  function friendlyStatusMsg(statusCode) {
+    var st = Number(statusCode) || 0;
+    if (st === 0) return "Check your connection and try again.";
+    if (st === 401) return "Please sign in again to continue.";
+    if (st === 402) return "You have used today's free MaiK Tokens. Add tokens or go Pro to continue.";
+    if (st === 403) return "You don't have access to this project. Ask the owner to share it.";
+    if (st === 404) return "We couldn't find that item. Refresh and try again.";
+    if (st === 408 || st === 504 || st === 524) return "That took too long. Check your connection and try again.";
+    if (st === 409) return "Someone updated this record. Refresh to see the latest version.";
+    if (st === 429) return "Too many requests just now. Wait a moment and try again.";
+    return "Something went wrong on our side. Please try again.";
+  }
+
+  function stripRawErrorText(msg) {
+    var s = String(msg || "").trim();
+    if (!s) return "";
+    if (/HTTP\s*\d{3}|Firebase:|firestore|auth\/|Failed to fetch|NetworkError|TypeError:|SyntaxError:|ReferenceError:|Unexpected token|Unexpected end of JSON|is not valid JSON|\bat\s+\S+\s+\(|Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|PERMISSION_DENIED|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|^\d{3}$|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s)) {
+      return "";
+    }
+    return s;
+  }
+  SMD.stripRawErrorText = stripRawErrorText;
+
+  function buildCoverEthicsArg(iecRec, iecStatus, iecRef) {
+    var ref = String(iecRef || (iecRec && (iecRec.reference || iecRec.number || iecRec.approvalNumber)) || "").replace(/^\s+|\s+$/g, "");
+    var board = String((iecRec && (iecRec.board || iecRec.committee || iecRec.iecName || iecRec.committeeName)) || "").replace(/^\s+|\s+$/g, "");
+    var consent = String((iecRec && (iecRec.consent || iecRec.consentStatus)) || "").replace(/^\s+|\s+$/g, "");
+    if (iecStatus === "waiver" || (iecRec && iecRec.status === "waiver")) {
+      return { notRequired: true, reason: "Ethics waiver/exemption as recorded on the Ethics step" + (ref ? " (" + ref + ")" : "") + ".", board: board, number: ref, consent: consent };
+    }
+    return { notRequired: false, board: board, number: ref, consent: consent };
+  }
+
+  /* Crisp shared SVG icons (Feather/Lucide 1.85px stroke) + accessible icon-only button helper. */
+  var RMD_ICONS = {
+    save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    add: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    back: '<polyline points="15 18 9 12 15 6"/>',
+    close: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+    chevron: '<polyline points="6 9 12 15 18 9"/>'
+  };
+  function rmdIcon(name, size) {
+    var sz = size || 18;
+    var body = RMD_ICONS[name] || "";
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+  function rmdIconBtn(iconName, ariaLabel, attrs, cls) {
+    return '<button type="button" class="rmd-icon-btn' + (cls ? ' ' + cls : '') + '" aria-label="' + esc(ariaLabel) + '" title="' + esc(ariaLabel) + '"' + (attrs ? ' ' + attrs : '') + '>' + rmdIcon(iconName, 18) + '</button>';
+  }
+  function maikAskHtml(label, size) {
+    var M = G.SMD_MAIK_MARK;
+    var txt = label || "Ask MaiK";
+    var ico = M ? M.html("tile", { size: size || 26 }) : '';
+    return ico + '<span>' + (M ? M.label(txt) : esc(txt)) + '</span>';
+  }
+
   function dispatchRequest(method, path, body, options) {
     var headers = { "Accept": "application/json" };
     var opts = { method: method, headers: headers };
@@ -409,7 +472,7 @@
       headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
     }
-    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
+    var isLongAiRoute = path && /\/(?:ai-draft|paper-card\/explain|extraction\/suggestions|screening-suggestions|grade-suggestions|studies\/auto-add|find-studies|thesis-topics(?:\/refine)?|gap-check|journals\/match|trials\/search|searches)(?:[/?#]|$)/.test(path);
     var timeoutMs = (options && options.timeout) || (isLongAiRoute ? 90000 : 30000);
     opts.timeout = timeoutMs;
     opts.readTimeout = timeoutMs;
@@ -441,7 +504,7 @@
           var statusCode = (res && res.status) || 200;
           if (statusCode >= 400 || statusCode === 0) {
             var env = (data && data.error) || {};
-            var err = new Error(env.message || ("Request failed (HTTP " + statusCode + "). Retry, or check the project role."));
+            var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(statusCode));
             err.status = statusCode;
             err.code = env.code || ("http_" + statusCode);
             err.current = data && data.current;
@@ -459,7 +522,7 @@
           try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
           if (!res.ok) {
             var env = (data && data.error) || {};
-            var err = new Error(env.message || ("Request failed (HTTP " + res.status + "). Retry, or check the project role."));
+            var err = new Error(stripRawErrorText(env.message) || friendlyStatusMsg(res.status));
             err.status = res.status;
             err.code = env.code || ("http_" + res.status);
             err.current = data && data.current;
@@ -482,7 +545,7 @@
         throw tout;
       }
       if (e && e.code) throw e;
-      var net = new Error("Cannot reach the research service. Check the connection and retry.");
+      var net = new Error("Check your connection and try again.");
       net.code = "network";
       net.status = 0;
       throw net;
@@ -567,7 +630,7 @@
         try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
         if (!res.ok) {
           var env = (data && data.error) || {};
-          var err = new Error(env.message || ("Upload failed (HTTP " + res.status + "). Retry with a smaller file."));
+          var err = new Error(stripRawErrorText(env.message) || "Upload couldn't finish. Check your connection or try a smaller file.");
           err.status = res.status;
           err.code = env.code || ("http_" + res.status);
           throw err;
@@ -576,7 +639,7 @@
       });
     }).catch(function (e) {
       if (e && e.code) throw e;
-      var net = new Error("Cannot reach the research service. Check the connection and retry.");
+      var net = new Error("Check your connection and try again.");
       net.code = "network";
       net.status = 0;
       throw net;
@@ -607,7 +670,8 @@
       if (/SocketTimeoutException|timed?\s*out|ETIMEDOUT/i.test(String(e.message || ""))) {
         return { message: "MaiK is taking longer than usual. Try again.", action: "retry", actionLabel: "Try again" };
       }
-      return { message: e.message || "Something went wrong on our side.", action: "retry", actionLabel: "Try again" };
+      var cleanMsg = stripRawErrorText(e.message);
+      return { message: cleanMsg || "Check your connection and try again.", action: "retry", actionLabel: "Try again" };
     }
     if (code === "link_unrecognised") {
       return { message: e.message || "We could not recognise this link. Check the link and try again.", action: "retry", actionLabel: "Try again" };
@@ -709,7 +773,7 @@
       return { message: e.message || "The uploaded file could not be processed. Try a selectable-text PDF or Word (.docx) file.", action: "retry", actionLabel: "Try again" };
     }
     if (code === "invalid_protocol" || code === "invalid_study" || code === "invalid_extraction") {
-      return { message: e.message || "Check the required fields and try again.", action: "retry", actionLabel: "Try again" };
+      return { message: e.message || "Check the required fields and try again.", action: "none", actionLabel: "" };
     }
     var isTimeout = code === "timeout" || code === "timed_out" || code === "SocketTimeoutException" ||
       code === "http_502" || code === "http_504" || code === "http_524" || code === "http_408" ||
@@ -727,10 +791,13 @@
   function errHtml(err, retryAttr) {
     var e = err || {};
     var f = friendlyError(e);
-    var h = '<div class="rmd-banner rmd-banner-error" role="alert">';
+    var isValOnly = f.action === "none";
+    var h = '<div class="rmd-banner ' + (isValOnly ? 'rmd-banner-warn' : 'rmd-banner-error') + '" role="alert">';
     h += '<strong>' + esc(f.message) + '</strong>';
     if (f.sub) h += '<span class="rmd-banner-sub">' + esc(f.sub) + '</span>';
-    if (f.action === "signin") {
+    if (isValOnly) {
+      // Client-side validation error: guide the user to fix fields; never show a useless Try again button.
+    } else if (f.action === "signin") {
       h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="signin">' + esc(f.actionLabel) + '</button>';
     } else if (f.action === "credits") {
       h += '<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd-action="credits">' + esc(f.actionLabel) + '</button>';
@@ -747,9 +814,9 @@
     } else {
       h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="retry">Try again</button>';
     }
-    if ((e.code || e.status) && e.code !== "link_unrecognised") {
+    if (!isValOnly && (e.code || e.status) && e.code !== "link_unrecognised") {
       h += '<details class="rmd-banner-details"><summary>Details for support</summary>';
-      h += '<span class="rmd-banner-code">Code: ' + esc(e.code || "unknown") + (e.status ? " (HTTP " + e.status + ")" : "") + '</span>';
+      h += '<span class="rmd-banner-code">Code: ' + esc(e.code || "unknown") + '</span>';
       h += '</details>';
     }
     h += '</div>';
@@ -1013,7 +1080,12 @@
     }, 9000) : null;
     return G.fetch(url, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) {
-        if (!r || !r.ok) throw new Error("Europe PMC HTTP " + (r ? r.status : 0));
+        if (!r || !r.ok) {
+          var epErr = new Error("Check your connection and try again.");
+          epErr.status = r ? r.status : 0;
+          epErr.code = r ? ("http_" + r.status) : "network";
+          throw epErr;
+        }
         return r.json();
       })
       .then(function (data) {
@@ -1185,7 +1257,8 @@
     flashNotice: flashNotice,
     saveProjectToAccount: saveActiveProjectToAccount,
     openPhiOverrideDialog: openPhiOverrideDialog,
-    phiNeverOverridable: phiNeverOverridable
+    phiNeverOverridable: phiNeverOverridable,
+    buildCoverEthicsArg: buildCoverEthicsArg
   };
 
   /* Shared "Ask MaiK to draft it" bar. One helper for every step: the draft
@@ -1746,15 +1819,15 @@
     s.textContent = [
       "/* ResearchMD Shell & Overlay */",
       "#researchMD {",
-      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 */",
-      "  --rmd-bg: #f7f4ec;",
-      "  --rmd-panel: #ffffff;",
-      "  --rmd-ink: #101820;",
-      "  --rmd-body: #3c4a56;",
-      "  --rmd-mut: #5a6773;",
-      "  --rmd-line: #e5e0d5;",
+      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 — gradient theme restored same-to-same from 2026-12-14 per owner 2026-12-21 */",
+      "  --rmd-bg: #f8f1e4;",
+      "  --rmd-panel: #fffdf9;",
+      "  --rmd-ink: #111c44;",
+      "  --rmd-body: #111c44;",
+      "  --rmd-mut: #475069;",
+      "  --rmd-line: #e5ddce;",
       "  --rmd-acc: #1b41bf;",
-      "  --rmd-acc-soft: #e8eefc;",
+      "  --rmd-acc-soft: #e4e9f8;",
       "  --rmd-acc-dark: #142f8c;",
       "  --rmd-ok: #15803d;",
       "  --rmd-ok-soft: #ecfdf5;",
@@ -1762,24 +1835,30 @@
       "  --rmd-warn-soft: #fdebdf;",
       "  --rmd-bad: #b42318;",
       "  --rmd-bad-soft: #fdecea;",
-      "  --rmd-fill: rgba(16, 24, 32, 0.045);",
+      "  --rmd-fill: rgba(17, 28, 68, 0.055);",
       "  --rmd-acc-grad: linear-gradient(180deg, #2349c9 0%, #1b41bf 50%, #17379f 100%);",
-      "  --rmd-wash: none;",
-      "  --rmd-r-card: 20px;",
+      "  --rmd-wash: radial-gradient(85% 60% at 0 0, rgba(216, 227, 255, 0.95) 0, rgba(216, 227, 255, 0) 72%), radial-gradient(70% 55% at 100% 0, rgba(192, 235, 255, 0.9) 0, rgba(192, 235, 255, 0) 70%), radial-gradient(45% 38% at 92% 4%, rgba(245, 158, 113, 0.22) 0, rgba(245, 158, 113, 0) 100%), linear-gradient(180deg, #dde5fa 0, #e8ecf4 40%, rgba(248, 241, 228, 0) 100%);",
+      "  --rmd-s1: 4px;",
+      "  --rmd-s2: 8px;",
+      "  --rmd-s3: 12px;",
+      "  --rmd-s4: 16px;",
+      "  --rmd-r-card: 16px;",
       "  --rmd-r-ctl: 12px;",
       "  --rmd-r-chip: 999px;",
       "  --rmd-r-chk: 6px;",
       "  --rmd-logo-a: #2457ff;",
-      "  --rmd-logo-b: #101820;",
-      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(16, 24, 32, 0.18), 0 3px 8px -3px rgba(16, 24, 32, 0.2);",
+      "  --rmd-logo-b: #111c44;",
+      "  --rmd-lift: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 2px rgba(17, 28, 68, 0.22), 0 3px 8px -3px rgba(17, 28, 68, 0.28);",
       "  --rmd-f: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;",
       "  --rmd-mono: ui-monospace, 'SF Mono', Menlo, monospace;",
       "  position: fixed;",
       "  inset: 0;",
       "  z-index: 10050;",
-      "  background: var(--rmd-bg);",
-      "  color: var(--rmd-body);",
-      "  font: 400 15px/1.45 var(--rmd-f);",
+      "  background: var(--rmd-wash), var(--rmd-bg);",
+      "  background-size: 100% 440px, 100% 440px, 100% 440px, 100% 440px, auto;",
+      "  background-repeat: no-repeat;",
+      "  color: var(--rmd-ink);",
+      "  font: 15.5px/1.6 var(--rmd-f);",
       "  letter-spacing: -0.004em;",
       "  display: flex;",
       "  flex-direction: column;",
@@ -1828,8 +1907,9 @@
       "#researchMD .rmd-nav-back {",
       "  border: 0; background: none; color: var(--rmd-acc); font: 600 15px var(--rmd-f);",
       "  display: inline-flex; align-items: center; gap: 4px; padding: 8px 6px; cursor: pointer;",
-      "  min-height: 44px; min-width: 44px; touch-action: manipulation;",
+      "  min-height: 44px; min-width: 44px; width: auto; flex: 0 0 auto; justify-content: flex-start; white-space: nowrap; touch-action: manipulation;",
       "}",
+      "#researchMD .rmd-nav-back svg { flex: 0 0 auto; }",
       "#researchMD .rmd-shell-brand { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }",
       "#researchMD .rmd-logo { width: auto; height: 30px; flex: none; display: block; }",
       "#researchMD .rmd-shell-brand strong { font: 700 24px var(--rmd-f); letter-spacing: -0.02em; color: var(--rmd-ink); }",
@@ -1843,15 +1923,16 @@
       "#researchMD .rmd-head-read-bar .rmd-head-read-input { flex: 1 1 0; width: auto; min-width: 0; height: 36px; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); font: 400 13px var(--rmd-f); color: var(--rmd-ink); box-sizing: border-box; }",
       "#researchMD .rmd-head-read-bar .rmd-head-read-btn { min-height: 36px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; white-space: nowrap; flex: 0 0 auto; }",
       "#researchMD .rmd-shell-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; flex: 0 0 auto; }",
-      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); box-shadow: none; }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { display: none; min-height: 44px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; flex: 0 0 auto; gap: 5px; border: 1px solid rgba(27, 65, 191, 0.24); background: #fbf8f1; color: var(--rmd-ink); box-shadow: 0 1px 3px rgba(17, 28, 68, 0.10); }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn svg { flex: 0 0 auto; color: var(--rmd-acc); }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; padding-left: 10px; padding-right: 10px; }",
+      "  #researchMD .rmd-shell-top { grid-template-columns: minmax(0, 1fr) auto; gap: var(--rmd-s2); min-height: 48px; padding: calc(var(--rmd-s2) + env(safe-area-inset-top, 0px)) var(--rmd-s4) var(--rmd-s2); }",
       "  #researchMD .rmd-shell-brand { gap: 6px; }",
-      "  #researchMD .rmd-shell-right { gap: 5px; }",
+      "  #researchMD .rmd-shell-right { gap: 6px; }",
       "  #researchMD .rmd-sync-pill { padding: 4px 10px; font-size: 11px; min-height: 48px; min-width: 48px; }",
       "  #researchMD .rmd-shell-close { width: 44px; height: 44px; }",
       "  #researchMD .rmd-shell-center { display: none; }",
-      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; min-height: 44px; padding: 0 12px; font-size: 12px; }",
+      "  #researchMD .rmd-shell-right .rmd-head-rstu-btn { display: inline-flex; align-items: center; min-height: 44px; height: 44px; padding: 0 var(--rmd-s3); font-size: 12.5px; }",
       "}",
       "#researchMD .rmd-sync-pill {",
       "  font: 500 12px/1.3 var(--rmd-f); border-radius: 999px; padding: 6px 12px;",
@@ -1879,10 +1960,10 @@
       "#researchMD .rmd-sync-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rmd-line); padding-top: 14px; margin-top: 4px; }",
       "#researchMD .rmd-sync-actions button, #researchMD .rmd-sync-confirm-actions button, #researchMD .rmd-sync-discard-wrap button { min-height: 44px; min-width: 44px; }",
       "#researchMD .rmd-shell-close {",
-      "  border: 0; width: 44px; height: 44px; border-radius: 999px; padding: 0; cursor: pointer;",
+      "  border: 1px solid rgba(27, 65, 191, 0.18); width: 44px; height: 44px; border-radius: 999px; padding: 0; cursor: pointer;",
       "  display: inline-flex; align-items: center; justify-content: center; flex: none;",
-      "  color: var(--rmd-ink); background: color-mix(in srgb, var(--rmd-panel) 72%, transparent);",
-      "  box-shadow: 0 1px 2px rgba(17, 28, 68, 0.12); transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);",
+      "  color: var(--rmd-ink); background: #fbf8f1;",
+      "  box-shadow: 0 1px 3px rgba(17, 28, 68, 0.12); transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);",
       "}",
       "#researchMD .rmd-shell-close:active { transform: scale(0.92); }",
       "/* Body Screen Mount */",
@@ -1890,7 +1971,10 @@
       "#researchMD .rmd-shell-body {",
       "  flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;",
       "  display: flex; flex-direction: column; width: 100%; max-width: 100%; min-width: 0;",
+      "  scroll-padding-top: 64px; scroll-padding-bottom: 108px;",
       "}",
+      "#researchMD #rmdScreenBody { flex: 1 0 auto; }",
+      "#researchMD .rmd-field, #researchMD .rmd-field label, #researchMD .rmd-field input, #researchMD .rmd-field textarea, #researchMD .rmd-field select, #researchMD .rmd-form-card { scroll-margin-top: 64px; scroll-margin-bottom: 108px; }",
       "/* Common Components: Buttons, Badges, Cards */",
       "#researchMD .rmd-btn {",
       "  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;",
@@ -1917,7 +2001,7 @@
       "#researchMD .rmd-status-pill { border: 0; border-radius: 999px; padding: 3px 9px; font: 600 11.5px var(--rmd-f); cursor: pointer; }",
       "#researchMD .rmd-status-verified { background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
       "#researchMD .rmd-status-unverified { background: var(--rmd-warn-soft); color: var(--rmd-warn); }",
-      "#researchMD .rmd-card { background: var(--rmd-panel); border-radius: var(--rmd-r-card, 20px); border: 1px solid var(--rmd-line); padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 3px rgba(16, 24, 32, 0.04); }",
+      "#researchMD .rmd-card { background: var(--rmd-panel); border-radius: var(--rmd-r-card, 20px); border: 1px solid var(--rmd-line); padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 3px rgba(16, 24, 32, 0.04); min-width: 0; max-width: 100%; box-sizing: border-box; }",
       "#researchMD .rmd-card-heading { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--rmd-line); font: 700 20px/1.3 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
       "#researchMD .rmd-form { display: flex; flex-direction: column; gap: 14px; }",
       "#researchMD .rmd-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }",
@@ -1958,7 +2042,7 @@
       "#researchMD .rmd-ai-note { display: inline-block; font: 500 11.5px var(--rmd-f); color: var(--rmd-acc); background: var(--rmd-acc-soft); border-radius: 999px; padding: 2px 8px; margin-top: 4px; }",
       "#researchMD .rmd-fillin-note { display: inline-block; font: 500 11.5px var(--rmd-f); color: var(--rmd-warn); background: var(--rmd-warn-soft); border-radius: 999px; padding: 2px 8px; margin-top: 4px; }",
       "#researchMD .rmd-consent-preview { font-size: 13.5px; color: var(--rmd-ink); background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 8px; padding: 8px 12px; white-space: pre-wrap; }",
-      "#researchMD .rmd-field { display: flex; flex-direction: column; gap: 5px; }",
+      "#researchMD .rmd-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-field label { font: 500 13px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-req { color: var(--rmd-bad); }",
       "#researchMD .rmd-field-hint { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); }",
@@ -1968,7 +2052,7 @@
       "}",
       "#researchMD input::placeholder, #researchMD textarea::placeholder { color: #8a97a3; opacity: 1; }",
       "#researchMD input[type=checkbox] { border-radius: var(--rmd-r-chk, 6px); }",
-      "#researchMD input[type=date] { display: block; }",
+      "#researchMD input[type=date] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; }",
       "#researchMD select { padding-right: 34px; text-overflow: ellipsis; }",
       "#researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus, #researchMD input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit],[type=reset],[type=color],[type=file]):focus-visible, #researchMD select:focus, #researchMD select:focus-visible, #researchMD textarea:focus, #researchMD textarea:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--rmd-ink) 32%, var(--rmd-line)); }",
       "#researchMD .rmd-icon-btn { border: 0; background: none; color: var(--rmd-mut); cursor: pointer; padding: 6px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; }",
@@ -1980,16 +2064,17 @@
       "#researchMD .rmd-empty-state h3 { margin: 0; font: 600 17px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-empty-state p { margin: 0; max-width: 400px; font-size: 13.5px; }",
       "/* Projects Screen */",
-      "#researchMD .rmd-projects-screen { padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; margin: 0 auto; width: 100%; }",
-      "#researchMD .rmd-screen-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }",
-      "#researchMD .rmd-screen-title { margin: 0; font: 700 28px/1.2 var(--rmd-f); letter-spacing: -0.02em; color: var(--rmd-ink); text-wrap: balance; }",
-      "#researchMD .rmd-screen-subtitle { margin: 4px 0 0; font: 400 15px/1.45 var(--rmd-f); color: var(--rmd-body); }",
-      "#researchMD .rmd-project-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }",
-      "#researchMD .rmd-project-card { cursor: pointer; transition: transform 0.1s ease, box-shadow 0.15s ease; }",
+      "#researchMD .rmd-projects-screen { padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 20px; max-width: 1080px; margin: 0 auto; width: 100%; min-width: 0; box-sizing: border-box; }",
+      "#researchMD .rmd-screen-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-screen-header > div { min-width: 0; flex: 1 1 200px; max-width: 100%; }",
+      "#researchMD .rmd-screen-title { margin: 0; font: 700 28px/1.2 var(--rmd-f); letter-spacing: -0.02em; color: var(--rmd-ink); text-wrap: balance; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }",
+      "#researchMD .rmd-screen-subtitle { margin: 4px 0 0; font: 400 15px/1.45 var(--rmd-f); color: var(--rmd-body); max-width: 100%; overflow-wrap: anywhere; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }",
+      "#researchMD .rmd-project-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-project-card { cursor: pointer; transition: transform 0.1s ease, box-shadow 0.15s ease; min-width: 0; max-width: 100%; overflow: hidden; box-sizing: border-box; }",
       "#researchMD .rmd-project-card:hover { border-color: var(--rmd-acc); }",
       "#researchMD .rmd-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }",
-      "#researchMD .rmd-card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }",
-      "#researchMD .rmd-project-title { margin: 0; font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; }",
+      "#researchMD .rmd-card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; max-width: 100%; }",
+      "#researchMD .rmd-project-title { margin: 0; font: 700 18px/1.35 var(--rmd-f); color: var(--rmd-ink); letter-spacing: -0.01em; max-width: 100%; min-width: 0; overflow-wrap: anywhere; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-project-q { margin: 0; font: 400 14.5px/1.55 var(--rmd-f); color: var(--rmd-mut); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-project-meta { display: flex; align-items: center; justify-content: space-between; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); border-top: 1px solid var(--rmd-line); padding-top: 10px; margin-top: 2px; }",
       "#researchMD .rmd-meta-val { font-weight: 700; color: var(--rmd-ink); }",
@@ -2001,7 +2086,8 @@
       "#researchMD .rmd-topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 260px; max-width: 100%; }",
       "#researchMD .rmd-topbar-left [data-rmd='to-projects'] { flex: 0 0 auto; }",
       "#researchMD .rmd-topbar-proj-info { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1 1 0; flex-wrap: wrap; }",
-      "#researchMD .rmd-topbar-proj-title { margin: 0; font: 600 16px var(--rmd-f); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      "#researchMD .rmd-topbar-proj-title { margin: 0; font: 600 16px var(--rmd-f); max-width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+      "#researchMD .rmd-topbar-proj-info > .rmd-badge { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box; }",
       "#researchMD .rmd-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; max-width: 100%; }",
       "#researchMD .rmd-phone-seg { display: none; background: var(--rmd-fill); padding: 3px; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-seg-btn { flex: 1; min-height: 44px; box-sizing: border-box; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
@@ -2123,14 +2209,16 @@
       "#researchMD .rmd-fig-custom-actions .rmd-btn { min-height: 48px; }",
       "#researchMD .rmd-mobile-back-studies { display: none; margin-bottom: 10px; }",
       "/* Modals */",
-      "#researchMD .rmd-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10060; display: flex; align-items: center; justify-content: center; padding: 16px; }",
-      "#researchMD .rmd-modal-card { background: var(--rmd-panel); border-radius: 14px; width: 100%; max-width: 500px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }",
+      "#researchMD .rmd-modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10060; display: flex; align-items: center; justify-content: center; padding: 16px 16px max(24px, env(safe-area-inset-bottom, 0px)); }",
+      "#researchMD .rmd-modal-card { background: var(--rmd-panel); border-radius: 14px; width: 100%; max-width: 500px; padding: 22px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); max-height: calc(90vh - env(safe-area-inset-bottom, 0px)); overflow-y: auto; }",
       "#researchMD .rmd-modal-wide { max-width: 680px; }",
       "#researchMD .rmd-modal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rmd-line); padding-bottom: 10px; }",
       "#researchMD .rmd-modal-header h3 { margin: 0; font: 700 17px var(--rmd-f); }",
       "#researchMD .rmd-modal-warn { border-bottom-color: var(--rmd-warn); }",
       "#researchMD .rmd-warn-hdr-icon { color: var(--rmd-warn); flex-shrink: 0; margin-right: 8px; }",
-      "#researchMD .rmd-modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rmd-line); padding-top: 12px; margin-top: 6px; }",
+      "#researchMD .rmd-modal-footer { position: sticky; bottom: -22px; background: var(--rmd-panel); z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--rmd-line); padding: 12px 0 max(20px, env(safe-area-inset-bottom, 0px)); margin-top: 6px; }",
+      "#researchMD #rmdProjCreateErr, #researchMD #rmdRenameErr { margin-bottom: 6px; position: relative; z-index: 1; scroll-margin-bottom: 84px; }",
+      "#researchMD #rmdProjCreateErr:empty, #researchMD #rmdRenameErr:empty { display: none; }",
       "/* Glossary sheet */",
       "#researchMD .rmd-glossary-card { max-width: 560px; }",
       "#researchMD .rmd-glossary-search { width: 100%; box-sizing: border-box; font: 400 15px var(--rmd-f); padding: 10px 12px; border: 1px solid var(--rmd-line); border-radius: 10px; background: var(--rmd-fill); color: var(--rmd-ink); }",
@@ -2185,7 +2273,7 @@
       "}",
       "#researchMD .rmd-topbar-proj-info .rmd-badge { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
       "@media (min-width: 768px) {",
-      "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr; }",
+      "  #researchMD .rmd-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }",
       "  #researchMD .rmd-projects-screen, #researchMD .rmd-p2-screen { max-width: 1240px; padding: 20px max(24px, env(safe-area-inset-right)) 52px max(24px, env(safe-area-inset-left)); }",
       "  #researchMD .rmd-shell-tabs { padding: 6px max(24px, env(safe-area-inset-right)) 10px max(24px, env(safe-area-inset-left)); gap: 8px; }",
       "  #researchMD .rmd-tab { min-height: 44px; padding: 8px 16px; font-size: 14px; }",
@@ -2197,22 +2285,44 @@
       "  #researchMD .rmd-pane-left { flex: 0 0 36%; min-width: 250px; }",
       "}",
       "@media (min-width: 1024px) {",
-      "  #researchMD .rmd-project-grid { grid-template-columns: 1fr 1fr 1fr; }",
+      "  #researchMD .rmd-project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }",
       "}",
       "/* Phase 2: shell screen tabs */",
-      "#researchMD .rmd-shell-tabs { position: relative; display: flex; gap: 6px; padding: 4px 20px 8px; overflow-x: auto; scroll-padding-inline: 20px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }",
+      "#researchMD .rmd-shell-tabs-wrap { position: relative; display: flex; align-items: center; gap: 4px; padding: 0 8px; min-width: 0; max-width: 100%; box-sizing: border-box; background: linear-gradient(180deg, #e9f0fc 0%, #f7f4ec 100%); }",
+      "#researchMD .rmd-shell-tabs { position: relative; flex: 1; min-width: 0; display: flex; gap: 6px; padding: 4px 6px 8px; overflow-x: auto; scroll-padding-inline: 12px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: transparent; scrollbar-width: none; }",
       "#researchMD .rmd-shell-tabs::-webkit-scrollbar { display: none; }",
-      "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0; background: none; font: 500 13px/1.2 var(--rmd-f); color: var(--rmd-mut); padding: 6px 12px; border-radius: var(--rmd-r-chip, 999px); cursor: pointer; min-height: 40px; white-space: nowrap; touch-action: manipulation; }",
-      "@media (hover: hover) and (pointer: fine) {",
-      "  #researchMD .rmd-tab:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
-      "  #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
+      "#researchMD .rmd-shell-tabs-wrap.has-left .rmd-shell-tabs { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 100%); mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 100%); }",
+      "#researchMD .rmd-shell-tabs-wrap.has-right .rmd-shell-tabs { -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 18px), transparent 100%); }",
+      "#researchMD .rmd-shell-tabs-wrap.has-left.has-right .rmd-shell-tabs { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%); }",
+      "#researchMD .rmd-tabs-cue { position: static; transform: none; flex: 0 0 28px; width: 28px; height: 34px; padding: 0; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-acc); font: 700 18px/1 var(--rmd-f); display: none; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 3px rgba(17, 28, 68, 0.08); touch-action: manipulation; }",
+      "#researchMD .rmd-tabs-cue-l { order: 0; }",
+      "#researchMD .rmd-shell-tabs { order: 1; }",
+      "#researchMD .rmd-tabs-cue-r { order: 2; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-left .rmd-tabs-cue-l { display: inline-flex; }",
+      "#researchMD .rmd-shell-tabs-wrap.has-right .rmd-tabs-cue-r { display: inline-flex; }",
+      "#researchMD .rmd-tab { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid rgba(27, 65, 191, 0.14); background: rgba(251, 248, 241, 0.92); font: 500 13px/1.2 var(--rmd-f); color: var(--rmd-ink); padding: 6px 12px; border-radius: var(--rmd-r-chip, 999px); cursor: pointer; min-height: 40px; white-space: nowrap; max-width: none; overflow: visible; touch-action: manipulation; box-shadow: 0 1px 2px rgba(17, 28, 68, 0.05); }",
+      "#researchMD .rmd-tab-ico { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1; }",
+      "#researchMD .rmd-tab-lbl { display: inline; }",
+      "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) { padding: 0 var(--rmd-s4); }",
+      "  #researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) .rmd-tabs-cue { display: none !important; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex-wrap: wrap; gap: 6px; padding: 4px 0 var(--rmd-s2); overflow-x: visible; -webkit-mask-image: none; mask-image: none; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { width: 100%; margin: 0; box-sizing: border-box; gap: 4px; padding: 0 6px; font-size: 12px; line-height: 1; min-width: 0; height: 44px; min-height: 44px; max-width: none; overflow: visible; justify-content: center; align-items: center; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-lbl { display: inline; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab-wide { grid-column: span 2; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab.rmd-tab-active { padding: 0 6px; }",
       "}",
-      "#researchMD .rmd-tab-active { background: var(--rmd-acc-soft); color: var(--rmd-acc); font-weight: 600; box-shadow: none; }",
+      "@media (hover: hover) and (pointer: fine) {",
+      "  #researchMD .rmd-tab:hover { background: #fbf8f1; color: var(--rmd-ink); border-color: rgba(27, 65, 191, 0.28); }",
+      "  #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-grad); color: #ffffff; }",
+      "}",
+      "#researchMD .rmd-tab-active { background: var(--rmd-acc-grad); color: #ffffff; border-color: transparent; font-weight: 600; box-shadow: 0 2px 6px rgba(27, 65, 191, 0.30); }",
+      "#researchMD .rmd-tab-active .rmd-tab-ico, #researchMD .rmd-tab-active .rmd-tab-lbl { color: #ffffff; }",
       "@keyframes rmdScreenEnter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }",
       "#researchMD #rmdScreenBody.rmd-screen-enter { animation: rmdScreenEnter 160ms ease-out; }",
       "#researchMD button:focus-visible, #researchMD a:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       "/* Phase 2: shared screen scaffolding */",
-      "#researchMD .rmd-p2-screen { padding: 16px 16px 48px; display: flex; flex-direction: column; gap: 16px; max-width: 1080px; margin: 0 auto; width: 100%; }",
+      "#researchMD .rmd-p2-screen { padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 16px; max-width: 1080px; margin: 0 auto; width: 100%; min-width: 0; box-sizing: border-box; }",
       "#researchMD .rmd-p2-cols { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }",
       "#researchMD .rmd-banner { border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; align-items: flex-start; }",
       "#researchMD .rmd-banner.rmd-banner-compact { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 6px 10px; margin: 4px 0 2px; font-size: 12.5px; }",
@@ -2221,6 +2331,19 @@
       "#researchMD .rmd-banner-error { background: var(--rmd-bad-soft); border: 1px solid var(--rmd-bad); color: var(--rmd-bad); }",
       "#researchMD .rmd-banner-warn { background: var(--rmd-warn-soft); border: 1px solid var(--rmd-warn); color: var(--rmd-warn); }",
       "#researchMD .rmd-banner-info { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-acc); color: var(--rmd-acc); }",
+      "#researchMD .rmd-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-ctl); background: var(--rmd-panel); color: var(--rmd-ink); cursor: pointer; flex: 0 0 auto; transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s; -webkit-tap-highlight-color: transparent; }",
+      "#researchMD .rmd-icon-btn:hover { background: var(--rmd-fill); border-color: rgba(20, 32, 43, 0.24); }",
+      "#researchMD .rmd-icon-btn:active { transform: scale(0.95); }",
+      "#researchMD .rmd-icon-btn:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
+      "#researchMD .rmd-icon-btn-primary { background: var(--rmd-acc); border-color: var(--rmd-acc); color: #ffffff; }",
+      "#researchMD .rmd-icon-btn-primary:hover { background: var(--rmd-acc-dark); border-color: var(--rmd-acc-dark); color: #ffffff; }",
+      "#researchMD .rmd-icon-btn-quiet { background: transparent; border-color: transparent; color: var(--rmd-mut); }",
+      "#researchMD .rmd-icon-btn-quiet:hover { background: var(--rmd-fill); color: var(--rmd-ink); }",
+      "#researchMD .rmd-icon-btn-danger:hover, #researchMD .rmd-icon-btn-danger:active { background: var(--rmd-bad-soft); border-color: rgba(180, 35, 24, 0.25); color: var(--rmd-bad); }",
+      "#researchMD .rmd-disclosure-summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 15px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-disclosure-summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-disclosure-chev { flex: 0 0 auto; color: var(--rmd-mut); transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1); }",
+      "#researchMD details[open] > .rmd-disclosure-summary .rmd-disclosure-chev { transform: rotate(180deg); }",
       "#researchMD .rmd-banner-code { font: 500 11.5px var(--rmd-mono); opacity: 0.85; }",
       "#researchMD .rmd-loading { padding: 16px 0; text-align: left; color: var(--rmd-ink); font-size: 15px; }",
       "#researchMD .rmd-loading-box { padding: 8px 0; }",
@@ -2267,7 +2390,7 @@
       "#researchMD .rmd-decision-uncertain { color: var(--rmd-warn); font-weight: 600; }",
       "#researchMD .rmd-progress-line { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "/* Phase 2: PRISMA */",
-      "#researchMD .rmd-prisma-svg { width: 100%; min-width: 560px; height: auto; display: block; }",
+      "#researchMD .rmd-prisma-svg { width: 100%; min-width: 0; max-width: 100%; height: auto; display: block; }",
       "#researchMD .rmd-count-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }",
       "#researchMD .rmd-count-table td { padding: 8px 10px; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-count-table td:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }",
@@ -2299,7 +2422,8 @@
       "  #researchMD .rmd-pane-right { padding: 18px 16px 40px; }",
       "  #researchMD .rmd-modal-card { max-width: 880px; }",
       "  #researchMD .rmd-modal-wide { max-width: 880px; }",
-      "  #researchMD .rmd-shell-tabs { flex-wrap: wrap; overflow-x: visible; padding-left: 24px; padding-right: 24px; }",
+      "  #researchMD .rmd-shell-tabs { flex-wrap: wrap; overflow-x: visible; padding-left: 24px; padding-right: 24px; -webkit-mask-image: none; mask-image: none; }",
+      "  #researchMD .rmd-tabs-cue { display: none !important; }",
       "  #researchMD #rmdHelpWrap { padding: 0 24px; }",
       "  #researchMD .rmd-btn { min-height: 44px; }",
       "  #researchMD .rmd-tab { min-height: 44px; }",
@@ -2385,21 +2509,22 @@
       "#researchMD .rmd-banner-sub { display: block; font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin-top: 2px; }",
       "#researchMD .rmd-banner-details { margin-top: 6px; font: 400 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-banner-details summary { cursor: pointer; }",
-      "#researchMD .rmd-step-banner { background: var(--rmd-acc-soft); border: 1px solid var(--rmd-line); border-radius: 10px; margin: 8px 0; padding: 8px 10px; font: 500 13px var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-step-line { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }",
-      "#researchMD .rmd-step-text { flex: 1 1 180px; min-width: 0; line-height: 1.35; }",
+      "#researchMD .rmd-step-banner { background: linear-gradient(180deg, #eef3fd 0%, #e5edfc 100%); border: 1px solid rgba(27, 65, 191, 0.22); border-radius: var(--rmd-r-ctl, 12px); margin: var(--rmd-s2) 0 0; padding: 2px 6px 2px var(--rmd-s3); font: 500 12.5px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-step-line { display: flex; align-items: center; justify-content: space-between; gap: var(--rmd-s2); flex-wrap: nowrap; }",
+      "#researchMD .rmd-step-text { flex: 1 1 auto; min-width: 0; line-height: 1.3; }",
       "#researchMD .rmd-step-text strong { color: var(--rmd-acc); font-weight: 700; }",
-      "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto; }",
-      "#researchMD .rmd-step-next { border: 1px solid rgba(27, 65, 191, 0.28); background: var(--rmd-panel); color: var(--rmd-acc); border-radius: 999px; padding: 6px 12px; font: 600 12.5px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; }",
-      "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12.5px var(--rmd-f); cursor: pointer; padding: 6px 6px; min-height: 44px; text-decoration: underline; touch-action: manipulation; }",
-      "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 4px 8px; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
+      "#researchMD .rmd-step-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; margin-left: auto; }",
+      "#researchMD .rmd-step-next { border: 1px solid rgba(27, 65, 191, 0.28); background: #fbf8f1; color: var(--rmd-acc); border-radius: 999px; padding: 4px 10px; font: 600 12px var(--rmd-f); cursor: pointer; min-height: 44px; touch-action: manipulation; white-space: nowrap; box-shadow: 0 1px 2px rgba(17, 28, 68, 0.08); }",
+      "#researchMD .rmd-step-how { border: 0; background: none; color: var(--rmd-acc); font: 600 12px var(--rmd-f); cursor: pointer; padding: 4px 6px; min-height: 44px; min-width: 44px; text-decoration: underline; touch-action: manipulation; white-space: nowrap; }",
+      "#researchMD .rmd-step-dismiss { border: 0; background: none; color: var(--rmd-mut); font: 600 16px var(--rmd-f); cursor: pointer; padding: 0; min-height: 44px; min-width: 44px; line-height: 1; touch-action: manipulation; }",
       "#researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-step-banner, #researchMD.rmd-has-shell-banner #rmdScreenBody .rmd-next-line { display: none; }",
       "@media (max-width: 767px) {",
-      "  #researchMD .rmd-step-banner { padding: 6px 10px; font-size: 12px; }",
-      "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 6px; }",
-      "  #researchMD .rmd-step-text { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
-      "  #researchMD .rmd-step-next { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; font-size: 12px; min-height: 44px; }",
-      "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; padding: 6px 6px; }",
+      "  #researchMD .rmd-step-banner { padding: 2px 6px 2px var(--rmd-s3); font-size: 12.5px; }",
+      "  #researchMD .rmd-step-line { flex-wrap: nowrap; gap: 4px 8px; }",
+      "  #researchMD .rmd-step-text { flex: 1 1 auto; min-width: 0; white-space: normal; line-height: 1.3; overflow: visible; }",
+      "  #researchMD .rmd-step-actions { flex: 0 0 auto; justify-content: flex-end; }",
+      "  #researchMD .rmd-step-next { max-width: none; overflow: visible; white-space: nowrap; padding: 4px 10px; font-size: 12px; min-height: 44px; }",
+      "  #researchMD .rmd-step-how { font-size: 12px; min-height: 44px; min-width: 44px; padding: 4px 6px; }",
       "  #researchMD .rmd-step-dismiss { min-height: 44px; min-width: 44px; }",
       "}",
       "#researchMD .rmd-step-tip { margin-top: 6px; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-mut); border-top: 1px solid var(--rmd-line); padding-top: 6px; }",
@@ -2408,11 +2533,14 @@
       "#researchMD .rmd-tab-later { color: var(--rmd-mut); opacity: 1; }",
       "#researchMD .rmd-tab-more { font-weight: 600; }",
       "#researchMD .rmd-tab-stepback { color: var(--rmd-acc); font-weight: 600; }",
-      "#researchMD .rmd-shell-tabs-more { padding-top: 0; }",
-      "#researchMD .rmd-more-search { padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
+      "#researchMD .rmd-shell-tabs-more-wrap { flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-tabs-more { padding-top: 0; flex: 1 1 0; min-width: 0; overflow-x: auto; align-items: center; gap: 4px; scroll-padding-inline: 12px; }",
+      "#researchMD .rmd-shell-tabs-more .rmd-tab { gap: 4px; padding: 5px 10px; font-size: 12.5px; min-width: 44px; min-height: 44px; flex: 0 0 auto; }",
+      "#researchMD .rmd-shell-tabs-more .rmd-tab .rmd-tab-lbl { display: inline; }",
+      "#researchMD .rmd-more-search { flex: 0 0 auto; padding: 0 14px 6px; display: flex; align-items: center; gap: 8px; }",
       "#researchMD .rmd-more-search-input { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 400 13.5px var(--rmd-f); box-sizing: border-box; }",
-      "#researchMD .rmd-proj-progress { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 5px; }",
-      "#researchMD .rmd-proj-progress.rmd-proj-progress-slim { padding: 0 14px 4px; gap: 0; }",
+      "#researchMD .rmd-proj-progress { padding: 4px 16px 10px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--rmd-line); background: var(--rmd-bg); position: relative; z-index: 9; box-shadow: 0 6px 10px -8px rgba(17, 28, 68, 0.16); }",
+      "#researchMD .rmd-proj-progress.rmd-proj-progress-slim { padding: 2px 16px 8px; gap: 0; border-bottom: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-proj-progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }",
       "#researchMD .rmd-proj-progress-txt { font: 500 12px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-proj-progress-txt strong { color: var(--rmd-ink); font-weight: 600; }",
@@ -2421,6 +2549,7 @@
       "#researchMD .rmd-proj-bar { width: 100%; height: 4px; border-radius: 999px; background: var(--rmd-line); overflow: hidden; }",
       "#researchMD .rmd-proj-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--rmd-acc); transition: width 180ms ease; }",
       "@media (min-width: 768px) { #researchMD .rmd-more-search, #researchMD .rmd-proj-progress { padding-left: 24px; padding-right: 24px; } }",
+      "#researchMD #rmdHelpWrap, #researchMD #rmdTutWrap { flex: 0 0 auto; }",
       "#researchMD #rmdHelpWrap { padding: 0 16px; }",
       "#researchMD #rmdHelpWrap:empty { padding: 0; }",
       "#researchMD .rmd-help-card { background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 8px 12px; margin: 8px 0; font: 400 13px var(--rmd-f); color: var(--rmd-ink); }",
@@ -2437,8 +2566,14 @@
       "#researchMD .rmd-start-choice { text-align: left; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 12px; padding: 14px 16px; cursor: pointer; font: 600 15px var(--rmd-f); color: var(--rmd-ink); display: flex; flex-direction: column; gap: 4px; }",
       "#researchMD .rmd-start-choice span { font: 400 13px var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-start-choice:hover { border-color: var(--rmd-acc); }",
-      "#researchMD .rmd-ready-list { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
-      "#researchMD .rmd-ready-list li { display: flex; align-items: center; gap: 8px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-ready-screen, #researchMD .rmd-iec-screen, #researchMD .rmd-plan-screen { padding: var(--rmd-s3) var(--rmd-s4) 124px; gap: var(--rmd-s3); }",
+      "#researchMD .rmd-ready-screen .rmd-card, #researchMD .rmd-iec-screen .rmd-card, #researchMD .rmd-plan-screen .rmd-card { padding: 14px var(--rmd-s4); border-radius: var(--rmd-r-card, 16px); }",
+      "#researchMD .rmd-ready-screen h3, #researchMD .rmd-iec-screen h3 { margin: 0 0 var(--rmd-s2); font-size: 16.5px; line-height: 1.3; }",
+      "#researchMD .rmd-ready-list { list-style: none; margin: 0 0 var(--rmd-s2); padding: 0; display: flex; flex-direction: column; gap: 6px; }",
+      "#researchMD .rmd-ready-list li { display: flex; align-items: flex-start; gap: 10px; font: 400 13.5px/1.35 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-ready-list .rmd-badge { min-width: 68px; text-align: center; justify-content: center; flex: 0 0 auto; margin-top: 1px; }",
+      "#researchMD .rmd-ready-screen .rmd-help-eg { margin: 0 0 10px; font-size: 13px; line-height: 1.35; }",
+      "#researchMD .rmd-ready-screen .rmd-btn-primary { width: 100%; justify-content: center; }",
       "#researchMD .rmd-format-check-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }",
       "#researchMD .rmd-format-check-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--rmd-line); border-radius: 8px; background: var(--rmd-fill); }",
       "#researchMD .rmd-format-check-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }",
@@ -2446,15 +2581,17 @@
       "#researchMD .rmd-format-check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }",
       "#researchMD .rmd-format-check-label { font: 600 13.5px var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-format-check-detail { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); line-height: 1.4; }",
-      "#researchMD .rmd-shell-footer { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); margin-top: 8px; }",
-      "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 10px 14px; min-height: 44px; font: 400 13px var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; cursor: pointer; }",
-      "#researchMD .rmd-footer-conditions { background: none; border: none; padding: 10px 8px; min-height: 44px; font: 400 8px var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; cursor: pointer; }",
+      "#researchMD .rmd-ready-screen { padding-bottom: max(124px, calc(96px + env(safe-area-inset-bottom, 0px))); scroll-padding-bottom: 124px; }",
+      "#researchMD .rmd-ready-screen .rmd-field-hint, #researchMD .rmd-ready-screen #rmdSpPreview { scroll-margin-bottom: 124px; }",
+      "#researchMD .rmd-shell-footer { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; padding: 6px 12px max(24px, env(safe-area-inset-bottom, 0px)); margin-top: auto; border-top: 1px solid var(--rmd-line); flex: 0 0 auto; }",
+      "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 4px 8px; min-height: 28px; font: 500 11px/1.2 var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }",
+      "#researchMD .rmd-footer-conditions { background: none; border: none; padding: 4px 8px; min-height: 28px; font: 400 11px/1.2 var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }",
       "#researchMD .rmd-feedback-card { max-width: 480px; }",
       "#researchMD .rmd-feedback-note { font: 400 13px var(--rmd-f); color: var(--rmd-mut); margin: 8px 0; }",
       "#researchMD .rmd-feedback-text { width: 100%; box-sizing: border-box; font: 400 14px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: 10px; padding: 10px; resize: vertical; }",
       "#researchMD .rmd-feedback-status { font: 400 13px var(--rmd-f); color: var(--rmd-mut); margin: 8px 0; min-height: 18px; }",
       "#researchMD .rmd-feedback-actions { display: flex; gap: 8px; margin-top: 4px; }",
-      "#researchMD .rmd-tut-bar { margin: 8px 20px 0; padding: 16px 20px; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-card, 20px); background: var(--rmd-panel); box-sizing: border-box; box-shadow: 0 1px 3px rgba(16, 24, 32, 0.04); }",
+      "#researchMD .rmd-tut-bar { margin: 12px 20px 0; padding: 16px 20px; border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-card, 20px); background: var(--rmd-panel); box-sizing: border-box; box-shadow: 0 1px 3px rgba(16, 24, 32, 0.04); }",
       "#researchMD .rmd-tut-compact { display: flex; flex-direction: column; gap: 12px; min-width: 0; }",
       "#researchMD .rmd-tut-compact-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }",
       "#researchMD .rmd-tut-eyebrow { margin: 0; font: 700 11px/1.2 var(--rmd-f); letter-spacing: 0.06em; text-transform: uppercase; color: var(--rmd-mut); }",
@@ -2480,7 +2617,7 @@
       "#researchMD .rmd-tut-how-tip[hidden] { display: none; }",
       "#researchMD .rmd-tut-how-tip p { margin: 3px 0; }",
       "@media (max-width: 600px) {",
-      "  #researchMD .rmd-tut-bar { margin: 8px 16px 0; padding: 16px; border-radius: var(--rmd-r-card, 20px); }",
+      "  #researchMD .rmd-tut-bar { margin: 12px 16px 0; padding: 16px; border-radius: var(--rmd-r-card, 20px); }",
       "  #researchMD .rmd-tut-def { margin-left: 0; }",
       "}",
       "@media (prefers-reduced-motion: reduce) {",
@@ -2518,6 +2655,41 @@
       "#researchMD .rmd-phi-ovr-note { margin: 0; padding: 10px 12px; background: var(--rmd-fill); border: 1px solid var(--rmd-line); border-radius: 10px; font: 400 12.5px/1.5 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-phi-ovr-footer .rmd-btn:focus-visible { outline: 2px solid var(--rmd-acc); outline-offset: 2px; }",
       "#researchMD .rmd-phi-ovr-footer { flex-wrap: wrap; }",
+      "/* Dark header: shell/tab/banner surfaces follow the dark vars (were hard-coded light) */",
+      "body.dark #researchMD .rmd-shell-top, body.v3-dark #researchMD .rmd-shell-top { background: linear-gradient(180deg, #16235c 0%, #111c44 100%); }",
+      "body.dark #researchMD .rmd-shell-tabs-wrap, body.v3-dark #researchMD .rmd-shell-tabs-wrap { background: linear-gradient(180deg, #111c44 0%, var(--rmd-bg) 100%); }",
+      "body.dark #researchMD .rmd-tab, body.v3-dark #researchMD .rmd-tab { background: var(--rmd-panel); border-color: var(--rmd-line); color: var(--rmd-ink); }",
+      "body.dark #researchMD .rmd-tab-active, body.v3-dark #researchMD .rmd-tab-active { background: var(--rmd-acc-grad); color: #ffffff; border-color: transparent; }",
+      "body.dark #researchMD .rmd-shell-right .rmd-head-rstu-btn, body.dark #researchMD .rmd-shell-close, body.v3-dark #researchMD .rmd-shell-right .rmd-head-rstu-btn, body.v3-dark #researchMD .rmd-shell-close { background: var(--rmd-panel); border-color: var(--rmd-line); color: var(--rmd-ink); }",
+      "body.dark #researchMD .rmd-step-banner, body.v3-dark #researchMD .rmd-step-banner { background: var(--rmd-acc-soft); border-color: var(--rmd-line); }",
+      "body.dark #researchMD .rmd-step-next, body.v3-dark #researchMD .rmd-step-next { background: var(--rmd-panel); border-color: var(--rmd-line); }",
+      "/* hdrfix2: one header family. Back, Read paper, Close and every tab are the same 44px tonal control; the tab row",
+      "   sits on the same wash as the header (no second band); one gutter (16px phone, 24px tablet) for header, tabs,",
+      "   step banner and screen so every left edge lines up. */",
+      "#researchMD { --rmd-gutter: 16px; --rmd-tonal-bg: rgba(255, 253, 249, 0.92); --rmd-tonal-bd: rgba(27, 65, 191, 0.16); }",
+      "@media (min-width: 768px) { #researchMD { --rmd-gutter: 24px; } }",
+      "#researchMD .rmd-shell-top { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-nav-back, #researchMD .rmd-shell-right .rmd-head-rstu-btn, #researchMD .rmd-shell-close, #researchMD .rmd-tab {",
+      "  height: 44px; min-height: 44px; box-sizing: border-box; border-radius: 999px; border: 1px solid var(--rmd-tonal-bd);",
+      "  background: var(--rmd-tonal-bg); color: var(--rmd-ink); box-shadow: none; font: 600 13px/1 var(--rmd-f); letter-spacing: 0;",
+      "}",
+      "#researchMD .rmd-nav-back { padding: 0 14px 0 10px; gap: 4px; color: var(--rmd-acc); }",
+      "#researchMD .rmd-shell-right .rmd-head-rstu-btn { padding: 0 14px; gap: 6px; }",
+      "#researchMD .rmd-shell-close { width: 44px; padding: 0; }",
+      "#researchMD .rmd-shell-close svg, #researchMD .rmd-nav-back svg, #researchMD .rmd-head-rstu-btn svg, #researchMD .rmd-tab .rmd-tab-ico { width: 16px; height: 16px; flex: 0 0 16px; }",
+      "#researchMD .rmd-shell-tabs-wrap { background: transparent; padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap) { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "#researchMD .rmd-shell-tabs { padding-left: 0; padding-right: 0; gap: 8px; }",
+      "#researchMD .rmd-tab { padding: 0 14px; gap: 6px; }",
+      "#researchMD .rmd-tab-active, #researchMD .rmd-tab.rmd-tab-active:hover { background: var(--rmd-acc-grad); color: #ffffff; border-color: transparent; box-shadow: none; }",
+      "#researchMD #rmdHelpWrap { padding-left: max(var(--rmd-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--rmd-gutter), env(safe-area-inset-right, 0px)); }",
+      "@media (max-width: 767px) {",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 8px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { font-size: 12.5px; padding: 0 8px; }",
+      "}",
+      "#researchMD .rmd-step-how { text-decoration: none; font-weight: 600; }",
+      "body.dark #researchMD, body.v3-dark #researchMD { --rmd-tonal-bg: var(--rmd-panel); --rmd-tonal-bd: var(--rmd-line); }",
+      "body.dark #researchMD .rmd-nav-back, body.v3-dark #researchMD .rmd-nav-back { color: #a9bcff; }",
       "#researchMD .rmd-phi-ovr-footer .rmd-btn { min-height: 44px; }"
     ].join("\n");
     D.head.appendChild(s);
@@ -2856,6 +3028,7 @@
 
   function renderProjProgressHtml(proj, curScreen) {
     var journey = journeyFor(proj);
+    if (curScreen === "topic" && journey.length === 1) return "";
     var curIdx = -1;
     for (var ji = 0; ji < journey.length; ji++) {
       if (journey[ji] === curScreen) curIdx = ji;
@@ -2906,7 +3079,7 @@
     h.push('<div class="rmd-shell-top">');
     h.push('  <div class="rmd-shell-nav">');
     if (showBack) {
-      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back" aria-label="Back to Research Projects">');
+      h.push('    <button type="button" class="rmd-nav-back" data-rmd="back" aria-label="Back to projects">');
       h.push('      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>');
       h.push('      <span>Projects</span>');
       h.push('    </button>');
@@ -2924,26 +3097,28 @@
     h.push('  </div>');
 
     h.push('  <div class="rmd-shell-center">');
-    h.push('    <form class="rmd-head-read-bar" data-rmd="header-read-form">');
+    h.push('    <form class="rmd-head-read-bar" data-rmd="header-read-form" novalidate>');
     h.push('      <input type="text" class="rmd-head-read-input" data-rmd="header-paste-link" placeholder="Paste study link or DOI (10.xxxx)" aria-label="Paste study link or DOI" autocomplete="off" />');
     h.push('      <button type="submit" class="rmd-btn rmd-btn-primary rmd-btn-sm rmd-head-read-btn" data-rmd="header-read-study">Read study</button>');
     h.push('    </form>');
     h.push('  </div>');
 
     h.push('  <div class="rmd-shell-right">');
-    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read paper: open and highlight a published paper" aria-label="Open Read paper to inspect a published paper">Read paper</button>');
+    h.push('    <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm rmd-head-rstu-btn" data-rmd="open-read-study" title="Read paper: open and highlight a published paper" aria-label="Open Read paper to inspect a published paper"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Read paper</span></button>');
     h.push(getSyncBadgeHtml(syncState, queueCount, queue));
-    h.push('    <button type="button" class="rmd-shell-close" data-rmd="close" aria-label="Close ResearchMD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
+    h.push('    <button type="button" class="rmd-shell-close" data-rmd="close" title="Close ResearchMD" aria-label="Close ResearchMD"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>');
     h.push('  </div>');
     h.push('</div>');
 
-    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study") {
+    if (currentScreen !== "projects" && currentScreen !== "start" && currentScreen !== "read-study" && currentScreen !== "gap") {
       var proj = store ? store.getActiveProject() : null;
       var journey = journeyFor(proj);
       var curIdx = -1;
       for (var ji = 0; ji < journey.length; ji++) {
         if (journey[ji] === currentScreen) curIdx = ji;
       }
+      h.push('<div class="rmd-shell-tabs-wrap" data-rmd-tabs-wrap="1">');
+      h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll research steps left">&#8249;</button>');
       h.push('<nav class="rmd-shell-tabs" aria-label="Research screens">');
       for (var t = 0; t < journey.length; t++) {
         var name = journey[t];
@@ -2951,23 +3126,31 @@
         var stateCls = active ? " rmd-tab-active" : (curIdx >= 0 && t < curIdx ? " rmd-tab-done" : " rmd-tab-later");
         var pillLabel = PILL_LABELS[name] || TAB_LABELS[name] || name;
         var fullLabel = TAB_LABELS[name] || name;
-        var labelAttr = pillLabel !== fullLabel ? ' aria-label="' + esc(fullLabel) + '"' : '';
-        h.push('<button type="button" class="rmd-tab' + stateCls + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + esc(pillLabel) + '</button>');
+        var shownLabel = pillLabel;
+        var a11yLabel = name === "search" ? "Search databases (PubMed, OpenAlex)" : fullLabel;
+        var labelAttr = ' aria-label="' + esc(a11yLabel) + '" title="' + esc(fullLabel) + '"';
+        h.push('<button type="button" class="rmd-tab' + stateCls + (shownLabel.length > 9 ? ' rmd-tab-wide' : '') + '" data-rmd-tab="' + name + '"' + (active ? ' aria-current="page"' : '') + labelAttr + '>' + tabIconSvg(name) + '<span class="rmd-tab-lbl">' + esc(shownLabel) + '</span></button>');
       }
-      h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-expanded="' + (moreOpen ? "true" : "false") + '">More</button>');
+      h.push('<button type="button" class="rmd-tab rmd-tab-more" data-rmd-action="toggle-more" aria-label="More screens and tools" title="More screens and tools" aria-expanded="' + (moreOpen ? "true" : "false") + '">' + tabIconSvg("more") + '<span class="rmd-tab-lbl">More</span></button>');
       h.push('</nav>');
+      h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll research steps right">&#8250;</button>');
+      h.push('</div>');
       if (moreOpen) {
         h.push('<div class="rmd-more-search"><input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" /></div>');
+        h.push('<div class="rmd-shell-tabs-wrap rmd-shell-tabs-more-wrap" data-rmd-tabs-wrap="more">');
+        h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll more tools left">&#8249;</button>');
         h.push('<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">');
         h.push(renderMoreTabButtons(proj, journey, featureQuery));
         h.push('</nav>');
+        h.push('<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll more tools right">&#8250;</button>');
+        h.push('</div>');
       }
       h.push(renderProjProgressHtml(proj, currentScreen));
     }
 
-    h.push('<div id="rmdHelpWrap"></div>');
-    h.push('<div id="rmdTutWrap"></div>');
     h.push('<div class="rmd-shell-body">');
+    h.push('  <div id="rmdHelpWrap"></div>');
+    h.push('  <div id="rmdTutWrap"></div>');
     h.push('  <div id="rmdScreenBody"></div>');
     h.push('  <div class="rmd-shell-footer"><button type="button" class="rmd-footer-feedback" data-rmd-action="feedback">Feedback</button><button type="button" class="rmd-footer-conditions" data-rmd-action="conditions">*Conditions apply</button></div>');
     h.push('</div>');
@@ -2982,27 +3165,72 @@
     if (G.requestAnimationFrame) G.requestAnimationFrame(scrollActiveTabsIntoView);
   }
 
+  function updateTabScrollCues() {
+    if (!root) return;
+    var wraps = root.querySelectorAll("[data-rmd-tabs-wrap]");
+    for (var wi = 0; wi < wraps.length; wi++) {
+      var wrap = wraps[wi];
+      var nav = wrap.querySelector(".rmd-shell-tabs");
+      if (!nav || !nav.clientWidth) continue;
+      var maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
+      var hasLeft = maxScroll > 4 && nav.scrollLeft > 4;
+      var hasRight = maxScroll > 4 && nav.scrollLeft < (maxScroll - 4);
+      wrap.classList.toggle("has-left", hasLeft);
+      wrap.classList.toggle("has-right", hasRight);
+    }
+  }
+
   function scrollActiveTabsIntoView() {
     if (!root) return;
-    var navs = root.querySelectorAll(".rmd-shell-tabs");
-    for (var i = 0; i < navs.length; i++) {
-      var nav = navs[i];
-      var active = nav.querySelector(".rmd-tab-active");
-      if (!active || !nav.clientWidth) continue;
-      var target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
-      var max = Math.max(0, nav.scrollWidth - nav.clientWidth);
-      var clamped = Math.max(0, Math.min(max, target));
-      if (typeof nav.scrollTo === "function") {
-        nav.scrollTo({ left: clamped, behavior: "smooth" });
-      } else {
-        nav.scrollLeft = clamped;
+    function centerNavs() {
+      var navs = root.querySelectorAll(".rmd-shell-tabs");
+      for (var i = 0; i < navs.length; i++) {
+        var nav = navs[i];
+        var active = nav.querySelector(".rmd-tab-active");
+        if (!active || !nav.clientWidth) continue;
+        var prevBehavior = nav.style.scrollBehavior;
+        nav.style.scrollBehavior = "auto";
+        var target = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+        var max = Math.max(0, nav.scrollWidth - nav.clientWidth);
+        nav.scrollLeft = Math.max(0, Math.min(max, target));
+        nav.style.scrollBehavior = prevBehavior;
       }
     }
+    centerNavs();
+    updateTabScrollCues();
+    // Re-center once after chevrons toggle (.has-left/.has-right) so active tab never clips behind a chevron
+    centerNavs();
+    updateTabScrollCues();
+    if (G.setTimeout) G.setTimeout(function () { centerNavs(); updateTabScrollCues(); }, 120);
   }
 
   function bindShellEvents() {
     if (!root) return;
     bindSyncBadgeEvent();
+    var tabWraps = root.querySelectorAll("[data-rmd-tabs-wrap]");
+    for (var wi = 0; wi < tabWraps.length; wi++) {
+      (function (tabWrap) {
+        var navEl = tabWrap.querySelector(".rmd-shell-tabs");
+        if (navEl) {
+          navEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
+        }
+        var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+        for (var ci = 0; ci < cueBtns.length; ci++) {
+          cueBtns[ci].onclick = function () {
+            if (!navEl) return;
+            var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+            var step = Math.max(120, Math.round((navEl.clientWidth || 240) * 0.65));
+            if (typeof navEl.scrollBy === "function") {
+              navEl.scrollBy({ left: dir * step, behavior: "smooth" });
+            } else {
+              navEl.scrollLeft += dir * step;
+            }
+            if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+          };
+        }
+      })(tabWraps[wi]);
+    }
+    if (tabWraps.length) updateTabScrollCues();
 
     var closeBtn = root.querySelector('[data-rmd="close"]');
     if (closeBtn) {
@@ -3035,18 +3263,74 @@
     }
     bindTabButtons(root);
 
-    var searchInp = root.querySelector('[data-rmd="feature-search"]');
-    if (searchInp) {
-      searchInp.oninput = function () {
+    function bindMoreSearchInput() {
+      var sInp = root.querySelector('[data-rmd="feature-search"]');
+      if (!sInp) return;
+      sInp.oninput = function () {
         featureQuery = String(this.value || "");
         var resultsNav = root.querySelector('[data-rmd="more-results"]');
         if (resultsNav) {
-          var proj = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
-          resultsNav.innerHTML = renderMoreTabButtons(proj, journeyFor(proj), featureQuery);
+          var pNow = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+          resultsNav.innerHTML = renderMoreTabButtons(pNow, journeyFor(pNow), featureQuery);
           bindTabButtons(resultsNav);
+          updateTabScrollCues();
         }
       };
     }
+    bindMoreSearchInput();
+
+    function bindTabWrapCues(tabWrap) {
+      if (!tabWrap) return;
+      var navEl = tabWrap.querySelector(".rmd-shell-tabs");
+      if (navEl) navEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
+      var cueBtns = tabWrap.querySelectorAll("[data-rmd-tabs-scroll]");
+      for (var ci = 0; ci < cueBtns.length; ci++) {
+        cueBtns[ci].onclick = function () {
+          if (!navEl) return;
+          var dir = parseInt(this.getAttribute("data-rmd-tabs-scroll") || "1", 10) || 1;
+          var step = Math.max(120, Math.round((navEl.clientWidth || 240) * 0.65));
+          if (typeof navEl.scrollBy === "function") navEl.scrollBy({ left: dir * step, behavior: "smooth" });
+          else navEl.scrollLeft += dir * step;
+          if (G.setTimeout) G.setTimeout(updateTabScrollCues, 220);
+        };
+      }
+    }
+
+    SMD._toggleMoreInPlace = function () {
+      if (!root) return false;
+      var mainWrap = root.querySelector('[data-rmd-tabs-wrap="1"]');
+      if (!mainWrap || !mainWrap.parentNode) return false;
+      var btn = root.querySelector('[data-rmd-action="toggle-more"]');
+      if (btn && btn.setAttribute) btn.setAttribute("aria-expanded", moreOpen ? "true" : "false");
+      var oldSearch = root.querySelector(".rmd-more-search");
+      var oldMoreWrap = root.querySelector('[data-rmd-tabs-wrap="more"]');
+      if (oldSearch && oldSearch.parentNode) oldSearch.parentNode.removeChild(oldSearch);
+      if (oldMoreWrap && oldMoreWrap.parentNode) oldMoreWrap.parentNode.removeChild(oldMoreWrap);
+      if (moreOpen && G.document && typeof G.document.createElement === "function") {
+        var pCur = (SMD.store && SMD.store.getActiveProject) ? SMD.store.getActiveProject() : null;
+        var sDiv = G.document.createElement("div");
+        sDiv.className = "rmd-more-search";
+        sDiv.innerHTML = '<input type="search" class="rmd-more-search-input" data-rmd="feature-search" value="' + esc(featureQuery || "") + '" placeholder="Find any screen or tool (e.g. bias, journal, consort)" aria-label="Search ResearchMD screens and tools" autocomplete="off" />';
+        var mDiv = G.document.createElement("div");
+        mDiv.className = "rmd-shell-tabs-wrap rmd-shell-tabs-more-wrap";
+        mDiv.setAttribute("data-rmd-tabs-wrap", "more");
+        mDiv.innerHTML = '<button type="button" class="rmd-tabs-cue rmd-tabs-cue-l" data-rmd-tabs-scroll="-1" aria-label="Scroll more tools left">&#8249;</button>' +
+          '<nav class="rmd-shell-tabs rmd-shell-tabs-more" data-rmd="more-results" aria-label="More tools">' +
+          renderMoreTabButtons(pCur, journeyFor(pCur), featureQuery) +
+          '</nav>' +
+          '<button type="button" class="rmd-tabs-cue rmd-tabs-cue-r" data-rmd-tabs-scroll="1" aria-label="Scroll more tools right">&#8250;</button>';
+        var afterEl = mainWrap.nextSibling;
+        mainWrap.parentNode.insertBefore(sDiv, afterEl);
+        mainWrap.parentNode.insertBefore(mDiv, afterEl);
+        bindTabWrapCues(mDiv);
+        bindTabButtons(mDiv);
+        bindMoreSearchInput();
+        updateTabScrollCues();
+      }
+      return true;
+    };
+
+
 
     var rstuBtn = root.querySelector('[data-rmd="open-read-study"]');
     if (rstuBtn) {
@@ -3094,6 +3378,53 @@
             navigate("read-study", { link: val });
           }
         }, 0);
+      });
+    }
+    var shellBody = root.querySelector(".rmd-shell-body");
+    if (shellBody && shellBody.addEventListener) {
+      var ensureFocusedFieldClear = function (target) {
+        if (!target || !target.tagName) return;
+        var tag = String(target.tagName).toUpperCase();
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") return;
+        if (!shellBody.contains || !shellBody.contains(target)) return;
+        var field = (target.closest && target.closest(".rmd-field")) || target;
+        if (!field || !field.getBoundingClientRect || !shellBody.getBoundingClientRect) return;
+        var bodyRect = shellBody.getBoundingClientRect();
+        var progEl = root.querySelector(".rmd-proj-progress");
+        var headerBottom = bodyRect.top;
+        if (progEl && progEl.getBoundingClientRect) {
+          var progRect = progEl.getBoundingClientRect();
+          if (progRect.bottom > headerBottom) headerBottom = progRect.bottom;
+        }
+        var safeTop = headerBottom + 16;
+        var footerEl = shellBody.querySelector(".rmd-modal-footer");
+        var safeBottom = bodyRect.bottom - 12;
+        if (footerEl && footerEl.getBoundingClientRect) {
+          var fRect = footerEl.getBoundingClientRect();
+          if (fRect.height > 0 && fRect.top > safeTop && fRect.top < safeBottom) {
+            safeBottom = fRect.top - 12;
+          }
+        }
+        var fieldRect = field.getBoundingClientRect();
+        if (fieldRect.top < safeTop) {
+          var deltaUp = safeTop - fieldRect.top;
+          shellBody.scrollTop = Math.max(0, shellBody.scrollTop - deltaUp);
+        } else if (fieldRect.bottom > safeBottom && fieldRect.height < (safeBottom - safeTop)) {
+          var deltaDown = fieldRect.bottom - safeBottom;
+          shellBody.scrollTop = shellBody.scrollTop + deltaDown;
+        }
+      };
+      shellBody.addEventListener("focusin", function (ev) {
+        var t = ev && ev.target ? ev.target : null;
+        if (!t) return;
+        if (G.requestAnimationFrame) {
+          G.requestAnimationFrame(function () { ensureFocusedFieldClear(t); });
+        } else {
+          ensureFocusedFieldClear(t);
+        }
+        if (G.setTimeout) {
+          G.setTimeout(function () { ensureFocusedFieldClear(t); }, 220);
+        }
       });
     }
   }
@@ -3145,7 +3476,7 @@
   };
 
   function isScreenAllowedForSearch(name, proj) {
-    if (!name || name === "projects" || name === "start" || name === "pubconsent") return false;
+    if (!name || name === "projects" || name === "start" || name === "pubconsent" || name === "gap") return false;
     if (name === "strobe" && studyKey(proj) === "rct") return false;
     return true;
   }
@@ -3188,8 +3519,8 @@
       var isDiagStrobe = aName === "strobe" && proj && String(proj.studyType || proj.study_type || "").toLowerCase().indexOf("diagnostic") >= 0;
       var aPill = isDiagStrobe ? "STARD flow" : (PILL_LABELS[aName] || TAB_LABELS[aName] || aName);
       var aFull = isDiagStrobe ? "STARD flow" : (TAB_LABELS[aName] || aName);
-      var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '"' : '';
-      out.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + esc(aPill) + '</button>');
+      var aAttr = aPill !== aFull ? ' aria-label="' + esc(aFull) + '" title="' + esc(aFull) + '"' : ' title="' + esc(aFull) + '"';
+      out.push('<button type="button" class="rmd-tab' + (aActive ? ' rmd-tab-active' : '') + '" data-rmd-tab="' + aName + '"' + (aActive ? ' aria-current="page"' : '') + aAttr + '>' + tabIconSvg(aName) + '<span class="rmd-tab-lbl">' + esc(aPill) + '</span></button>');
     }
     return out.join("\n");
   }
@@ -3206,7 +3537,7 @@
 
   function saveResumeScreen(projectId, screenName) {
     if (!projectId || !screenName) return;
-    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent") return;
+    if (screenName === "projects" || screenName === "start" || screenName === "read-study" || screenName === "pubconsent" || screenName === "gap") return;
     try {
       if (!G.localStorage) return;
       var map = readResumeMap();
@@ -3221,21 +3552,53 @@
     if (!pid) return "";
     var map = readResumeMap();
     var saved = map[String(pid)] || (proj.serverId ? map[String(proj.serverId)] : "");
-    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent") return "";
+    if (!saved || saved === "projects" || saved === "start" || saved === "read-study" || saved === "pubconsent" || saved === "gap") return "";
     if (saved === "strobe" && studyKey(proj) === "rct") return "";
     if (SMD.screens && !SMD.screens[saved]) return "";
     return saved;
   }
 
   var accountSaveNotice = "";
+  function tabIconSvg(name) {
+    var d = "M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z";
+    if (name === "plan" || name === "thesis-type") d = "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2";
+    else if (name === "search") d = "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm10 2-4.35-4.35";
+    else if (name === "screening" || name === "checklist" || name === "ready") d = "M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11";
+    else if (name === "conflicts" || name === "iec") d = "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z";
+    else if (name === "prisma" || name === "consort" || name === "strobe") d = "M12 3v6m-6 6h12M6 15v4m12-4v4M8 3h8v4H8z";
+    else if (name === "pdf" || name === "thesis" || name === "casefile") d = "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6";
+    else if (name === "extract" || name === "thesis-tables" || name === "masterchart" || name === "data") d = "M3 3h18v18H3zM3 9h18M9 3v18";
+    else if (name === "rob" || name === "grade") d = "M12 20V10M18 20V4M6 20v-4";
+    else if (name === "run") d = "M5 3l14 9-14 9V3z";
+    else if (name === "manuscript" || name === "thesis-draft" || name === "protocol" || name === "novelty") d = "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z";
+    else if (name === "studies" || name === "thesis-refs" || name === "journals") d = "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z";
+    else if (name === "ipd") d = "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.87";
+    else if (name === "credits") d = "M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6";
+    else if (name === "institution") d = "M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M2 9l10-6 10 6z";
+    else if (name === "templates") d = "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z";
+    else if (name === "sources") d = "M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 4c4 0 7-1 7-2M3 12c0 1.7 4 3 9 3s9-1.3 9-3";
+    else if (name === "timeline") d = "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5v5l3.5 2";
+    else if (name === "topic") d = "M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2v.3h6v-.3c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z";
+    else if (name === "pubconsent") d = "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zm-3-9 2 2 4-4";
+    else if (name === "images") d = "M3 5h18v14H3zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm12.5 5-5-5-4 4-3-3-6 6";
+    else if (name === "ctri") d = "M9 3h6v4H9zM5 5h4m6 0h4v16H5V5zm4 7h6m-6 4h4";
+    else if (name === "more") d = "M4 6h16M4 12h16M4 18h16";
+    return '<span class="rmd-tab-ico" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg></span>';
+  }
 
   var PILL_LABELS = {
     screening: "Screen",
     conflicts: "Conflicts",
     "thesis-auto": "One-tap",
     "thesis-type": "Type",
+    "thesis-journal": "Journal",
+    "thesis-draft": "Draft",
+    "thesis-tables": "Tables",
     "thesis-refs": "Refs",
     masterchart: "Chart",
+    manuscript: "Paper",
+    checklist: "Check",
+    rob: "Bias",
     iec: "Ethics",
     pubconsent: "Consent",
     consort: "CONSORT",
@@ -3571,6 +3934,13 @@
     }
   };
 
+  function stepTipFor(screenName, proj) {
+    if (screenName === "plan" && proj && studyKey(proj) !== "rct") {
+      return "Calculate sample size, draft ethics, and consent";
+    }
+    return STEP_TIPS[screenName] || "";
+  }
+
   var STEP_TIPS = {
     plan: "Calculate sample size, draft ethics, consent, and CTRI",
     studies: "Add the studies to combine",
@@ -3678,6 +4048,7 @@
      * the placeholder project resumes the finder; Start this thesis changes
      * the type and enters the normal path. */
     if (t.indexOf("topic") >= 0) return ["topic"];
+    if (t.indexOf("gap") >= 0) return ["gap"];
     if (t.indexOf("thesis") >= 0) return ["thesis", "thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs", "manuscript", "checklist", "ready"];
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) {
       return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
@@ -3989,12 +4360,15 @@
     }
     if (info && idx >= 0 && !(proj && proj.tutorial) && helpPrefs()[screenName] !== "closed") {
       var seen = seenPrefs();
-      var tip = STEP_TIPS[screenName] || "";
+      var tip = stepTipFor(screenName, proj);
       var label = TAB_LABELS[screenName] || info.name;
       var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
       h += '<div class="rmd-step-banner" id="rmdStepBanner" data-rmd="proj-progress">';
       h += '<div class="rmd-step-line">';
-      h += '<span class="rmd-step-text"><strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? ": " + esc(tip) : "") + '</span>';
+      var stepHead = (journey.length === 1 && screenName === "topic")
+        ? ('<strong>' + esc(label) + '</strong>')
+        : ('<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label));
+      h += '<span class="rmd-step-text">' + stepHead + '</span>';
       h += '<span class="rmd-step-actions">';
       if (nextName) {
         h += '<button type="button" class="rmd-step-next" data-rmd-action="help-next" data-help-sel="" data-help-fallback="' + esc(nextName) + '">Next: ' + esc(TAB_LABELS[nextName] || nextName) + '</button>';
@@ -4041,6 +4415,52 @@
           progTrack.outerHTML = renderProjProgressHtml(proj, screenName);
         }
       };
+    }
+  }
+
+  function setStepBannerGateLock(screenName, lockState) {
+    if (!root || currentScreen !== screenName) return;
+    var banner = root.querySelector('[data-rmd="proj-progress"]');
+    if (!banner) return;
+    var store = SMD.store;
+    var proj = store && store.getActiveProject ? store.getActiveProject() : null;
+    if (!proj || proj.tutorial) return;
+    var journey = journeyFor(proj);
+    var idx = -1;
+    for (var i = 0; i < journey.length; i++) {
+      if (journey[i] === screenName) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    var textEl = banner.querySelector(".rmd-step-text");
+    var nextBtn = banner.querySelector(".rmd-step-next");
+    var label = TAB_LABELS[screenName] || (HELP[screenName] && HELP[screenName].name) || screenName;
+    if (lockState && lockState.blocked) {
+      if (textEl) {
+        var lockedTip = lockState.text || (screenName === "masterchart"
+          ? "Prepare-only (patient upload locked until ethics approval)"
+          : "Prepare-only (drafting & approval locked until prerequisites)");
+        textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + ': ' + esc(lockedTip);
+      }
+      if (nextBtn) {
+        var targetScreen = lockState.targetTab || (lockState.iecMissing ? "iec" : (screenName === "manuscript" ? "masterchart" : "iec"));
+        var ctaLabel = lockState.ctaLabel || (lockState.iecMissing ? "Fix: Ethics approval" : "Fix: Upload Master chart");
+        nextBtn.textContent = ctaLabel;
+        if (lockState.fixSel) nextBtn.setAttribute("data-help-sel", lockState.fixSel);
+        else nextBtn.removeAttribute("data-help-sel");
+        nextBtn.setAttribute("data-help-fallback", targetScreen);
+      }
+      banner.setAttribute("data-rmd-step-locked", "1");
+    } else {
+      var tip = stepTipFor(screenName, proj);
+      var nextName = idx + 1 < journey.length ? journey[idx + 1] : "";
+      if (textEl) {
+        textEl.innerHTML = '<strong>Step ' + (idx + 1) + ' of ' + journey.length + '</strong> &middot; ' + esc(label) + (tip ? (': ' + esc(tip)) : '');
+      }
+      if (nextBtn && nextName) {
+        nextBtn.textContent = "Next: " + (TAB_LABELS[nextName] || nextName);
+        nextBtn.setAttribute("data-help-fallback", nextName);
+      }
+      banner.removeAttribute("data-rmd-step-locked");
     }
   }
 
@@ -4164,7 +4584,7 @@
     } else if (act === "toggle-more") {
       moreOpen = !moreOpen;
       if (!moreOpen) featureQuery = "";
-      navigate(currentScreen, {}, true);
+      if (!(SMD._toggleMoreInPlace && SMD._toggleMoreInPlace())) navigate(currentScreen, {}, true);
     } else if (act === "step-back") {
       var prevStep = null;
       while (navStack.length > 0) {
@@ -4281,19 +4701,71 @@
     var waitThesis = (G.SMD_RESEARCH_THESIS && typeof G.SMD_RESEARCH_THESIS.pendingSave === "function")
       ? G.SMD_RESEARCH_THESIS.pendingSave()
       : Promise.resolve();
+    var readyDone = false;
+    var readyTimer = setTimeout(function () {
+      if (readyDone) return;
+      readyDone = true;
+      if (startScreen === "ready" && currentScreen !== "ready") return;
+      if (container && (!container.isConnected && root)) {
+        var lb = root.querySelector("#rmdScreenBody");
+        if (lb) container = lb;
+      }
+      if (!container) return;
+      container.innerHTML =
+        '<section class="rmd-card" role="alert" data-rmd-ready-timeout="1">' +
+        '<h3>Submission check timed out</h3>' +
+        '<p>Checking your manuscript, ethics, and checklist took too long. Check your connection and try again, or open any step directly.</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
+        '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-go="ready">Retry</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="iec">Ethics</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="manuscript">Manuscript</button>' +
+        '<button type="button" class="rmd-btn rmd-btn-subtle" data-rmd-go="checklist">Checklist</button>' +
+        '</div></section>';
+      var goBtns = container.querySelectorAll("[data-rmd-go]");
+      for (var ri = 0; ri < goBtns.length; ri++) {
+        (function (b) {
+          b.addEventListener("click", function () {
+            var dest = b.getAttribute("data-rmd-go");
+            if (!dest) return;
+            if (SMD && typeof SMD.navigate === "function") {
+              SMD.navigate(dest, {});
+            } else {
+              navigate(dest, {});
+            }
+          });
+        })(goBtns[ri]);
+      }
+    }, 8000);
     waitThesis.then(function () {
       return SMD.api.request("GET", base + "/manuscript").catch(softFail);
     }).then(function (manRes) {
+      var readIecRec = (G.RMDStore && typeof G.RMDStore.get === "function")
+        ? G.RMDStore.get(proj.id, "iec", "iec").then(function (rec) {
+            if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+            return G.RMDStore.get(proj.serverId, "iec", "iec").catch(function () { return null; });
+          }).catch(function () { return null; })
+        : Promise.resolve(null);
+      var readCtriRec = (G.RMDStore && typeof G.RMDStore.get === "function")
+        ? G.RMDStore.get(proj.id, "ctri", "registration").then(function (rec) {
+            if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+            return G.RMDStore.get(proj.serverId, "ctri", "registration").catch(function () { return null; });
+          }).catch(function () { return null; })
+        : Promise.resolve(null);
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
         SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals").catch(function () { return null; }),
-        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; })
+        SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; }),
+        readIecRec,
+        readCtriRec
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
       }
       return Promise.all(reqs).then(function (res) {
+      if (readyDone) return;
+      readyDone = true;
+      try { clearTimeout(readyTimer); } catch (_rt) {}
       if (startScreen === "ready" && currentScreen !== "ready") return;
       if (container && typeof container.isConnected === "boolean" && !container.isConnected) {
         var liveBody = root ? root.querySelector("#rmdScreenBody") : null;
@@ -4305,7 +4777,9 @@
       var checklist = res[1] && (res[1].checklist || res[1]);
       var journalsSeed = res[2] || null;
       var journalsCat = res[3] || null;
-      var formatCheck = res[4] || null;
+      var iecRec = res[4] || null;
+      var ctriRec = res[5] || null;
+      var formatCheck = res[6] || null;
       var mergedById = {};
       var mergedList = [];
       var catArr = (journalsCat && Array.isArray(journalsCat.journals)) ? journalsCat.journals : [];
@@ -4374,28 +4848,78 @@
         ? gid === "prisma2020"
         : (!isPrimaryObs && typeKey !== "case-report" && typeKey !== "case-series" && typeKey !== "case-control" && typeKey !== "rct" && typeKey !== "cohort");
       var flowDone = !isReview || !!(snap && snap.prisma && snap.prisma.studiesIncluded > 0);
-      var items = [
-        { done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" },
-        { done: checklistDone, yes: "The reporting checklist is complete.", no: "Some reporting checklist items are still missing.", screen: "checklist" }
-      ];
+      var checklistAllFilled = !!(counts && counts.missing === 0 && counts.partial === 0);
+      var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
+      var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
+      var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
+      var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
+      var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
+      var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
+      var needsIecGate = !isReview && (typeKey !== "case-report" || iecMismatch || iecJunkRef);
+      // Prerequisite order: Ethics -> CTRI -> SR PRISMA counts -> Checklist -> Manuscript approval
+      var items = [];
+      if (needsIecGate) {
+        items.push({
+          done: iecCleared,
+          yes: iecStatus === "waiver" ? "Ethics waiver is recorded." : "Ethics committee approval is recorded.",
+          no: iecMismatch
+            ? "Ethics status is \"Not submitted\" while an approval reference is filled. Clear the reference or select Approved / Waiver granted."
+            : (iecJunkRef
+              ? ("Ethics reference (\"" + iecRef + "\") looks like a placeholder or repeated-character entry. Enter your real IEC letter number on the Ethics step before submitting.")
+              : (iecBlankWhenApproved
+                ? "Ethics status is Approved, but the approval reference number is blank. Enter your real IEC letter number on the Ethics step."
+                : "Ethics committee approval or waiver is not recorded yet.")),
+          screen: "iec"
+        });
+      }
+      if (typeKey === "rct") {
+        var ctriRawNum = String((ctriRec && (ctriRec.ctriNumber || ctriRec.number)) || "").trim().toUpperCase();
+        var ctriIsRef = /^REF\/\d{4}\/\d{2}\/\d{6}$/.test(ctriRawNum);
+        var ctriFormatOk = /^CTRI\/\d{4}\/\d{2}\/\d{6}$/.test(ctriRawNum);
+        var ctriStatus = String((ctriRec && ctriRec.status) || "").toLowerCase();
+        var ctriDone = ctriFormatOk && ctriStatus === "registered";
+        items.push({
+          done: ctriDone,
+          yes: "Trial registration (CTRI) is recorded (" + ctriRawNum + ").",
+          no: ctriIsRef
+            ? "CTRI number is a submission reference (" + ctriRawNum + "), not your final registration number. Update it on the CTRI step."
+            : (ctriRawNum && !ctriFormatOk
+              ? "CTRI registration number (\"" + ctriRawNum + "\") does not match CTRI/YYYY/MM/XXXXXX. Check it on the CTRI step."
+              : "Trial registration (CTRI) is not recorded yet. ICMJE journals require prospective registration before enrolment."),
+          screen: "ctri"
+        });
+      }
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
+      items.push({ done: checklistDone, yes: "The reporting checklist is complete.", no: (!fcChecklistFail && checklistAllFilled && !checklistApproved ? "All reporting checklist items are filled. Tap Approve on the Checklist tab." : "Some reporting checklist items are still missing."), screen: "checklist" });
+      items.push({ done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" });
       var allDone = true;
+      var missingCount = 0;
       var firstMissing = "";
-      var h = '<div class="rmd-p2-screen rmd-ready-screen"><div class="rmd-card">';
-      h += '<h3>Ready to submit</h3>';
-      h += '<ul class="rmd-ready-list">';
+      var rowsHtml = "";
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
-        if (!it.done) { allDone = false; if (!firstMissing) firstMissing = it.screen; }
-        h += '<li><span class="rmd-badge ' + (it.done ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">' + (it.done ? "Done" : "Missing") + '</span><span>' + esc(it.done ? it.yes : it.no) + '</span></li>';
+        if (!it.done) { allDone = false; missingCount++; if (!firstMissing) firstMissing = it.screen; }
+        rowsHtml += '<li><span class="rmd-badge ' + (it.done ? 'rmd-badge-soft' : 'rmd-badge-pill') + '">' + (it.done ? "Done" : "Missing") + '</span><span>' + esc(it.done ? it.yes : it.no) + '</span></li>';
       }
+      var readyHeading = allDone
+        ? "Ready to submit"
+        : ("Not ready yet - " + missingCount + (missingCount === 1 ? " thing missing" : " things missing"));
+      var h = '<div class="rmd-p2-screen rmd-ready-screen"><div class="rmd-card">';
+      h += '<h3 data-rmd-ready-heading="1">' + esc(readyHeading) + '</h3>';
+      h += '<ul class="rmd-ready-list">';
+      h += rowsHtml;
       h += '</ul>';
       h += '<p class="rmd-help-eg">ResearchMD prepares your files. You upload them on the journal site.</p>';
       if (allDone) {
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
       } else {
-        var nextLabel = firstMissing === "manuscript" ? "Get the manuscript approved" : (firstMissing === "checklist" ? "Finish the checklist" : "Fill in the study counts");
+        var nextLabel = firstMissing === "iec" ? "Record ethics approval"
+          : (firstMissing === "ctri" ? "Record CTRI registration"
+          : (firstMissing === "prisma" ? "Fill in the study counts"
+          : (firstMissing === "checklist" ? "Finish the checklist"
+          : "Get the manuscript approved")));
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="' + esc(firstMissing) + '">' + esc(nextLabel) + '</button>';
+        h += '<p class="rmd-field-hint" style="margin:6px 0 0;">Complete items in order above. Approval alone will not unlock submission or downloads until ethics and checklist gates are Done.</p>';
       }
       h += '</div>';
 
@@ -4525,26 +5049,34 @@
         }
       } catch (e) {}
 
-      h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card">';
-      h += '  <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
-      h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">Fill your author and declaration details once, then download the Title page, Cover letter, ICMJE/COI, CRediT, and AI-use statements alongside your Word file and checklist.</p>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_authors">Authors (in submission order)</label><input id="rmd_sp_authors" type="text" placeholder="e.g. Dr A. Sharma, Dr R. Nair" value="' + esc(subPack.authors) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_affil">Department and institution (affiliations)</label><input id="rmd_sp_affil" type="text" placeholder="e.g. Department of General Medicine, Government Medical College" value="' + esc(subPack.affiliations) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_corr">Corresponding author email</label><input id="rmd_sp_corr" type="email" placeholder="e.g. author@hospital.edu" value="' + esc(subPack.corresponding) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_credit">Author contributions (CRediT roles)</label><input id="rmd_sp_credit" type="text" placeholder="e.g. Conceptualization, Data curation, Writing - original draft, Supervision" value="' + esc(subPack.credit) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_funding">Funding statement</label><input id="rmd_sp_funding" type="text" value="' + esc(subPack.funding) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_coi">Competing interests / ICMJE COI statement</label><input id="rmd_sp_coi" type="text" value="' + esc(subPack.conflicts) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_data">Data availability statement</label><input id="rmd_sp_data" type="text" value="' + esc(subPack.dataAvailability) + '"></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_ai">AI-use disclosure statement</label><input id="rmd_sp_ai" type="text" value="' + esc(subPack.aiUse) + '"></div>';
-      h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save">Save details</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="sp-cover-dl">Download Cover Letter (.txt)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl">Download Title Page &amp; COI (.txt)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man">Word file (.docx)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-pdf">PDF file (.pdf)</button>';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk">Checklist (.csv)</button>';
+      var spDis = allDone ? '' : ' disabled';
+      h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card" data-rmd-sp-locked="' + (allDone ? '0' : '1') + '">';
+      h += '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
+      h += '    <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
+      if (!allDone) h += '    <span class="rmd-badge rmd-badge-pill" data-rmd-sp-badge="locked">Locked</span>';
       h += '  </div>';
-      h += '  <div id="rmdSpPreview" class="rmd-muted" style="margin-top:8px;font-size:12.5px;"></div>';
+      if (!allDone) {
+        h += '  <div class="rmd-banner rmd-banner-warn" role="status" data-rmd-sp-lock-banner="1" style="margin:8px 0;"><span><strong>Submission package is locked until ready to submit.</strong> Complete the ' + missingCount + ' missing ' + (missingCount === 1 ? 'item' : 'items') + ' above first (' + esc(nextLabel) + '). Editing and file downloads unlock once every gate shows Done.</span></div>';
+      } else {
+        h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">Fill your author and declaration details once, then download the Title page, Cover letter, ICMJE/COI, CRediT, and AI-use statements alongside your Word file and checklist.</p>';
+      }
+      h += '  <div class="rmd-field"><label for="rmd_sp_authors">Authors (in submission order)</label><input id="rmd_sp_authors" type="text" placeholder="e.g. Dr A. Sharma, Dr R. Nair" value="' + esc(subPack.authors) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_affil">Department and institution (affiliations)</label><input id="rmd_sp_affil" type="text" placeholder="e.g. Department of General Medicine, Government Medical College" value="' + esc(subPack.affiliations) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_corr">Corresponding author email</label><input id="rmd_sp_corr" type="email" placeholder="e.g. author@hospital.edu" value="' + esc(subPack.corresponding) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_credit">Author contributions (CRediT roles)</label><input id="rmd_sp_credit" type="text" placeholder="e.g. Conceptualization, Data curation, Writing - original draft, Supervision" value="' + esc(subPack.credit) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_funding">Funding statement</label><input id="rmd_sp_funding" type="text" value="' + esc(subPack.funding) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_coi">Competing interests / ICMJE COI statement</label><input id="rmd_sp_coi" type="text" value="' + esc(subPack.conflicts) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_data">Data availability statement</label><input id="rmd_sp_data" type="text" value="' + esc(subPack.dataAvailability) + '"' + spDis + '></div>';
+      h += '  <div class="rmd-field"><label for="rmd_sp_ai">AI-use disclosure statement</label><input id="rmd_sp_ai" type="text" value="' + esc(subPack.aiUse) + '"' + spDis + '></div>';
+      h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save"' + spDis + '>Save details</button>';
+      h += '    <button type="button" class="rmd-btn ' + (allDone ? 'rmd-btn-primary' : 'rmd-btn-subtle') + '" data-rmd="sp-cover-dl"' + spDis + '>Download Cover Letter (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl"' + spDis + '>Download Title Page &amp; COI (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man"' + spDis + '>Word file (.docx)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-pdf"' + spDis + '>PDF file (.pdf)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk"' + spDis + '>Checklist (.csv)</button>';
+      h += '  </div>';
+      h += '  <div id="rmdSpPreview" class="rmd-muted" style="margin-top:8px;font-size:12.5px;">' + (allDone ? '' : 'Downloads are locked until all readiness checks above are Done.') + '</div>';
       h += '</div>';
 
       h += '<div class="rmd-card rmd-pub-card" data-rmd="submission-tracker">';
@@ -4606,7 +5138,7 @@
         h += '  </div>';
         h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">';
         h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="submit-paper"' + (!allDone ? ' disabled' : '') + '>Confirm &amp; Submit Paper</button>';
-        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">Complete approval and checklist items above to unlock submit.</span>';
+        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">' + (needsIecGate ? 'Complete approval, ethics, and checklist items above to unlock submit.' : 'Complete approval and checklist items above to unlock submit.') + '</span>';
         h += '  </div>';
       }
       h += '</div>';
@@ -4652,6 +5184,7 @@
       var spSaveBtn = container.querySelector('[data-rmd="sp-save"]');
       if (spSaveBtn) {
         spSaveBtn.onclick = function () {
+          if (!allDone) return;
           readSubPackInputs();
           var pv = container.querySelector("#rmdSpPreview");
           if (pv) pv.textContent = "Submission details saved on this device.";
@@ -4660,12 +5193,14 @@
       var spCovBtn = container.querySelector('[data-rmd="sp-cover-dl"]');
       if (spCovBtn) {
         spCovBtn.onclick = function () {
+          if (!allDone) return;
           var d = readSubPackInputs();
           var SUB = G.SMD_RESEARCH_SUBMISSION;
           var today = new Date().toISOString().slice(0, 10);
+          var ethicsArg = buildCoverEthicsArg(iecRec, iecStatus, iecRef);
           var declRes = SUB && SUB.declarations ? SUB.declarations({
             funding: d.funding, conflicts: d.conflicts,
-            ethics: { notRequired: false, board: "Institutional Ethics Committee", consent: "Written informed consent obtained from patient." },
+            ethics: ethicsArg,
             dataAvailability: d.dataAvailability, aiUse: d.aiUse
           }) : { text: "" };
           var letter = SUB && SUB.coverLetter ? SUB.coverLetter({
@@ -4687,6 +5222,7 @@
       var spTitleBtn = container.querySelector('[data-rmd="sp-title-dl"]');
       if (spTitleBtn) {
         spTitleBtn.onclick = function () {
+          if (!allDone) return;
           var d = readSubPackInputs();
           var lines = [
             "TITLE PAGE & DECLARATIONS",
@@ -4710,9 +5246,10 @@
         };
       }
       var spGoMan = container.querySelector('[data-rmd="sp-go-man"]');
-      if (spGoMan) spGoMan.onclick = function () { navigate("manuscript", {}); };
+      if (spGoMan) spGoMan.onclick = function () { if (!allDone) return; navigate("manuscript", {}); };
       var spGoPdf = container.querySelector('[data-rmd="sp-go-pdf"]');
       if (spGoPdf) spGoPdf.onclick = function () {
+        if (!allDone) return;
         if (SMD.screens && SMD.screens.manuscript && typeof SMD.screens.manuscript._exportPdf === "function") {
           navigate("manuscript", {});
           setTimeout(function () {
@@ -4724,7 +5261,7 @@
         }
       };
       var spGoChk = container.querySelector('[data-rmd="sp-go-chk"]');
-      if (spGoChk) spGoChk.onclick = function () { navigate("checklist", {}); };
+      if (spGoChk) spGoChk.onclick = function () { if (!allDone) return; navigate("checklist", {}); };
 
       var subBtn = container.querySelector('[data-rmd="submit-paper"]');
       if (subBtn) {
@@ -4808,7 +5345,7 @@
   SMD.screens.ready = { render: renderReady };
 
   function navigate(screenName, params, isBack) {
-    if (screenName === "projects" || screenName === "start") {
+    if (screenName === "projects" || screenName === "start" || screenName === "gap") {
       if (screenName === "projects") navStack = [];
       moreOpen = false;
       featureQuery = "";
@@ -4949,8 +5486,8 @@
           delete failedItemMap[item.id];
           return processNext(index + 1);
         }
-        // Network or 5xx error: record error on item and stop drain for now
-        var errMsg = (err && (err.message || err.code || (st ? "Server error " + st : ""))) || "Could not send";
+        // Network or 5xx error: friendly message only (never raw code / HTTP status)
+        var errMsg = (st === 0 || !st) ? "Check your connection and try again." : "Could not sync right now. We will retry automatically.";
         item.error = errMsg;
         failedItemMap[item.id] = errMsg;
         isDraining = false;
@@ -5054,6 +5591,10 @@
     close: close,
     navigate: navigate,
     refreshScreen: function () { navigate(currentScreen, {}, true); },
+    friendlyError: friendlyError,
+    icon: rmdIcon,
+    iconBtn: rmdIconBtn,
+    maikAskHtml: maikAskHtml,
     esc: esc,
     orbHtml: orbHtml,
     haptic: haptic,
@@ -5065,6 +5606,7 @@
     queryEuropePmcDirect: queryEuropePmcDirect,
     HELP: HELP,
     STEP_TIPS: STEP_TIPS,
+    stepTipFor: stepTipFor,
     TAB_LABELS: TAB_LABELS,
     drainQueue: drainQueue,
     openSyncSheet: openSyncSheet,
@@ -5072,6 +5614,7 @@
     getSyncBadgeHtml: getSyncBadgeHtml,
     updateSyncBadge: updateSyncBadge,
     isObservationalDesign: isObservationalDesign,
+    setStepBannerGateLock: setStepBannerGateLock,
     getResumeScreen: getResumeScreen
   };
 

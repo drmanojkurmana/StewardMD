@@ -22,6 +22,7 @@ pub mod tablefind;
 pub mod words;
 pub mod lines;
 pub mod ffi;
+pub mod scan;
 
 
 use lopdf::{Dictionary, Document, Object, ObjectId};
@@ -72,7 +73,7 @@ const INHERITABLE: [&[u8]; 4] = [b"Resources", b"MediaBox", b"CropBox", b"Rotate
 
 /// pdfminer `PDFPage.create_pages`: depth-first over the page tree, with
 /// inherited attributes.
-fn collect_pages(doc: &Document) -> Result<Vec<Dictionary>, Error> {
+pub(crate) fn collect_pages(doc: &Document) -> Result<Vec<Dictionary>, Error> {
     let catalog = doc.catalog().map_err(|_| Error::Unsupported("no_catalog"))?;
     let root = catalog.get(b"Pages").map_err(|_| Error::Unsupported("no_page_tree"))?;
     let mut out = Vec::new();
@@ -126,7 +127,7 @@ fn collect_pages(doc: &Document) -> Result<Vec<Dictionary>, Error> {
     Ok(out)
 }
 
-fn rect_of(doc: &Document, o: Option<&Object>) -> Option<[f64; 4]> {
+pub(crate) fn rect_of(doc: &Document, o: Option<&Object>) -> Option<[f64; 4]> {
     let a = deref(doc, o?).as_array().ok()?;
     if a.len() != 4 {
         return None;
@@ -135,7 +136,7 @@ fn rect_of(doc: &Document, o: Option<&Object>) -> Option<[f64; 4]> {
     Some([v[0], v[1], v[2], v[3]])
 }
 
-fn page_contents(doc: &Document, attrs: &Dictionary) -> Result<(Vec<u8>, Vec<ObjectId>), Error> {
+pub(crate) fn page_contents(doc: &Document, attrs: &Dictionary) -> Result<(Vec<u8>, Vec<ObjectId>), Error> {
     let mut data = Vec::new();
     let mut ids = Vec::new();
     let refs: Vec<Object> = match attrs.get(b"Contents") {

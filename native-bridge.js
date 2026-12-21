@@ -44,19 +44,19 @@
   var WHISPER_MODELS = {
     // Default: small English-only q5_1 (~181 MB) — best accuracy for accented (Indian) English +
     // medical terms among the on-device options; English-only because Clinical Dictation is English-locked.
-    "small.en-q5_1": { file: "ggml-small.en-q5_1.bin", sha256: "bfdff4894dcb76bbf647d56263ea2a96645423f1669176f4844a1bf8e478ad30", bytes: 190098681 },
+    "small.en-q5_1": { label: "Whisper Small · English only", onlyLanguage: "en", file: "ggml-small.en-q5_1.bin", sha256: "bfdff4894dcb76bbf647d56263ea2a96645423f1669176f4844a1bf8e478ad30", bytes: 190098681 },
     // base-q5_1 RETIRED 2026-08-14 (owner: "remove base") — hallucinated on hard audio; small-q8_0 replaces it everywhere.
-    "tiny-q5_1": { file: "ggml-tiny-q5_1.bin", sha256: "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7", bytes: 32152673 },
+    "tiny-q5_1": { label: "Whisper Tiny", file: "ggml-tiny-q5_1.bin", sha256: "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7", bytes: 32152673 },
     // ── Steward Voice tiers (MULTILINGUAL). Gated behind smd_voice_tiers (voice.js). Each file must be
     //    published by scripts/host-whisper-models.sh + a native rebuild BEFORE the flag is flipped ON. ──
     // BASE + PRO(non-Telugu): multilingual Whisper Small INT8 (q8_0, ~252 MB) — English/Hindi/Telugu/code-switch.
-    "small-q8_0": { file: "ggml-small-q8_0.bin", sha256: "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f", bytes: 264464607 },
+    "small-q8_0": { label: "Whisper Small", file: "ggml-small-q8_0.bin", sha256: "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f", bytes: 264464607 },
     // ULTIMATE(non-Telugu): Large-v3-Turbo Q5_0 (~547 MB) — best on-device English/Hindi (measured en 6.2% WER).
-    "large-v3-turbo-q5_0": { file: "ggml-large-v3-turbo-q5_0.bin", sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes: 574041195 },
+    "large-v3-turbo-q5_0": { label: "Whisper Large V3 Turbo", file: "ggml-large-v3-turbo-q5_0.bin", sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes: 574041195 },
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
     // sha256/bytes stay PENDING (feature flag-gated OFF) until that conversion + upload is done.
-    "telugu-small-q8_0": { file: "ggml-telugu-small-q8_0.bin", sha256: "355cef20a0d433ca6ffae35d414c817e0aeecfce21b934d68203efee1e72dcba", bytes: 264464607 },
+    "telugu-small-q8_0": { label: "Whisper Small · Telugu", onlyLanguage: "te", file: "ggml-telugu-small-q8_0.bin", sha256: "355cef20a0d433ca6ffae35d414c817e0aeecfce21b934d68203efee1e72dcba", bytes: 264464607 },
     // Hindi specialist route (voice.js flag smd_voice_hi_model, DEFAULT OFF). Mirrors the Telugu
     // route: a Hindi fine-tuned Whisper small, converted to ggml + INT8 (q8_0).
     // TODO(unpublished): the file is NOT hosted yet and its sha256/bytes are UNKNOWN. They are left
@@ -64,7 +64,7 @@
     // Android `sha.isEmpty()`) and by downloadWhisperModel() below, so this entry FAILS CLOSED:
     // nothing can download or install it. Publish the file, then fill in the real sha256 + bytes
     // (see scripts/host-whisper-models.sh) before the flag is flipped on.
-    "hindi-small-q8_0": { file: "ggml-hindi-small-q8_0.bin", sha256: "", bytes: 0, unpublished: true }
+    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-q8_0.bin", sha256: "", bytes: 0, unpublished: true }
   };
 
   // ---- Native helpers (native-only; stay UNDEFINED on web because this file
@@ -801,7 +801,7 @@
         // small-q8_0 handles Telugu/Hindi/English + code-switch (the Telugu specialist is only MORE
         // accurate, not required). Only download when no usable model is installed at all.
         var FB = "small-q8_0";
-        if (modelKey !== FB && WHISPER_MODELS[FB]) {
+        if (!opts.requireModel && modelKey !== FB && WHISPER_MODELS[FB]) {
           W.isModelInstalled({ model: FB }).then(function (fr) {
             if (!current()) return;
             if (fr && fr.installed) {
@@ -1247,7 +1247,7 @@
       (function go() {
         if (route === "codeblue") {
           var P2 = plugins(); var cbp = P2 && P2.WatchBridge;
-          if (cbp && cbp.openCodeBlue) { try { cbp.openCodeBlue().catch(function () {}); } catch (e) {} return; }
+          if (cbp && cbp.openCodeBlue) { try { cbp.openCodeBlue(window.SMD_WATCH_CHART ? window.SMD_WATCH_CHART() : {}).catch(function () {}); } catch (e) {} return; }
         }
         if (window.SMD_openRoute) { try { window.SMD_openRoute(route, ropts); } catch (e) {} return; }
         if (tries++ < 40) setTimeout(go, 250);

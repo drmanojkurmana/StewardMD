@@ -1437,6 +1437,22 @@
     }).catch(function () {});
   }
 
+  function isNetworkErr(err) {
+    if (!err) return false;
+    return err.code === "network" || err.status === 0 || /network|failed to fetch|offline|econnrefused|timeout/i.test(String(err.message || ""));
+  }
+
+  function friendlyConsentError(err, fallback) {
+    var fb = fallback || "Could not draft the consent form right now. Try again or use Do it myself.";
+    if (isNetworkErr(err)) return "Check your connection and tap Retry.";
+    if (SMD.p2 && typeof SMD.p2.friendlyError === "function") {
+      var f = SMD.p2.friendlyError(err, fb);
+      if (typeof f === "string" && f) return f;
+      if (f && typeof f.message === "string" && f.message) return f.message;
+    }
+    return fb;
+  }
+
   function langOptionsHtml(selectedCode) {
     var out = [];
     for (var l = 0; l < LANGUAGES.length; l++) {
@@ -1480,8 +1496,8 @@
       h.push('<div class="rmd-consent-saved-head">');
       h.push("<h3>Consent document (" + esc(sLangName) + ")</h3>");
       h.push('<div class="rmd-consent-saved-actions">');
-      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-edit">Edit</button>');
-      h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-copy">Copy</button>');
+      h.push(SMD.iconBtn ? SMD.iconBtn("edit", "Edit consent document", 'data-rmd="pubconsent-edit"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-edit">Edit</button>');
+      h.push(SMD.iconBtn ? SMD.iconBtn("copy", "Copy consent document", 'data-rmd="pubconsent-copy"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="pubconsent-copy">Copy</button>');
       h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="pubconsent-docx">Download (DOCX)</button>');
       h.push("</div></div>");
       h.push('<div id="rmd-pubconsent-status" class="rmd-pc-status"></div>');
@@ -1635,12 +1651,12 @@
         writtenConsentObtained: true, patientSawManuscript: true, consentDate: date
       }).then(function (res) {
         btn.disabled = false;
-        if (res && res.ok === false) return say((res.data && res.data.error && res.data.error.message) || "Could not confirm consent. Try again.");
+        if (res && res.ok === false) return say(friendlyConsentError({ status: res.status, code: (res.data && res.data.error && res.data.error.code) || "", message: (res.data && res.data.error && res.data.error.message) || "" }, "Could not confirm consent. Try again."));
         confirmedFor[pid] = date;
         rerender();
       }, function (err) {
         btn.disabled = false;
-        say((err && err.message) || "Could not confirm consent. Try again.");
+        say(friendlyConsentError(err, "Could not confirm consent. Try again."));
       });
     });
   }
@@ -1851,7 +1867,7 @@
           render(container, { projectId: pid });
         }).catch(function (err) {
           if (statusEl) {
-            statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">Could not save consent: ' + esc((err && err.message) || "Storage error") + "</span>";
+            statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">' + esc(friendlyConsentError(err, "Could not save the consent form on this phone. Tap Save again.")) + "</span>";
           }
         });
       } else {
@@ -1862,82 +1878,89 @@
     }
 
     var genBtn = container.querySelector('[data-rmd="generate-maik-consent"]');
-    if (genBtn) {
-      genBtn.addEventListener("click", function () {
-        var statusEl = container.querySelector("#rmd-maik-consent-status");
-        var langSelect = container.querySelector("#rmd-maik-lang");
-        var imgCheck = container.querySelector("#rmd-maik-images");
-        var journalInput = container.querySelector("#rmd-maik-journal");
+    function runMaikDraft() {
+      if (!genBtn) return;
+      var statusEl = container.querySelector("#rmd-maik-consent-status");
+      var langSelect = container.querySelector("#rmd-maik-lang");
+      var imgCheck = container.querySelector("#rmd-maik-images");
+      var journalInput = container.querySelector("#rmd-maik-journal");
 
-        var langCode = langSelect ? langCodeFor(langSelect.value) : "en";
-        var langName = langNameFor(langCode);
-        var hasImages = imgCheck ? imgCheck.checked : true;
-        var journal = journalInput ? trim(journalInput.value) : "";
+      var langCode = langSelect ? langCodeFor(langSelect.value) : "en";
+      var langName = langNameFor(langCode);
+      var hasImages = imgCheck ? imgCheck.checked : true;
+      var journal = journalInput ? trim(journalInput.value) : "";
 
-        if (statusEl) statusEl.innerHTML = '<span class="rmd-pc-status-info">Drafting consent with MaiK...</span>';
-        genBtn.disabled = true;
+      if (statusEl) statusEl.innerHTML = '<span class="rmd-pc-status-info">Drafting consent with MaiK...</span>';
+      genBtn.disabled = true;
 
-        var body = {
-          task: "publication_consent",
-          input: {
-            language: langName,
-            includesImages: hasImages,
-            journalName: journal
-          }
-        };
-        var apiPid = (proj && proj.serverId) || pid;
-        var reqPromise;
-        if (SMD.api && typeof SMD.api.request === "function") {
-          reqPromise = SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(apiPid) + "/ai-draft", body)
-            .then(function (data) { return { status: 200, data: data }; });
-        } else {
-          reqPromise = fetch("/api/research/v1/projects/" + encodeURIComponent(apiPid) + "/ai-draft", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body)
-          }).then(function (res) {
-            return res.json().then(function (data) { return { status: res.status, data: data }; });
-          });
+      var body = {
+        task: "publication_consent",
+        input: {
+          language: langName,
+          includesImages: hasImages,
+          journalName: journal
         }
-        reqPromise.then(function (resp) {
-          genBtn.disabled = false;
-          if (resp.status >= 200 && resp.status < 300 && resp.data && resp.data.draft) {
-            var draft = resp.data.draft;
-            var engRaw = typeof draft.english === "string" ? draft.english : "";
-            var locRaw = typeof draft.local === "string" ? draft.local : "";
-            if (!trim(engRaw) && !trim(locRaw)) {
-              if (statusEl) {
-                statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">MaiK returned an empty consent. Try again, or type it below.</span>';
-              }
-              return;
-            }
-            var draftCode = langCodeFor(draft.language || draft.languageName || langCode);
-            if (maikLangSel && draftCode !== langCode) {
-              langCode = draftCode;
-              langName = langNameFor(draftCode);
-            }
-            applyTwoEditorLayout("maik", langCode, maikLocalEd, true);
-            if (langCode !== "en" && maikLocalEd) {
-              maikLocalEd.setHtml(toEditorHtml(locRaw));
-            }
-            if (maikEngEd) {
-              maikEngEd.setHtml(toEditorHtml(engRaw));
-            }
-            if (statusEl) {
-              var pcChg = (SMD.pricing && SMD.pricing.chargeMtFromResponse) ? SMD.pricing.chargeMtFromResponse(resp.data) : null;
-              var pcChgStr = (pcChg != null && SMD.pricing && SMD.pricing.formatMt) ? (" Charged: " + SMD.pricing.formatMt(pcChg) + (pcChg === 0 ? " (cached)." : "*.")) : "";
-              statusEl.innerHTML = '<span class="rmd-pc-status-info">Draft loaded below. Review or format it, then tap Save consent.' + esc(pcChgStr) + '</span>';
-            }
-          } else {
-            var msg = (resp.data && resp.data.error && resp.data.error.message) || "Failed to generate consent.";
-            if (statusEl) statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">' + esc(msg) + "</span>";
-          }
-        }).catch(function (err) {
-          genBtn.disabled = false;
-          if (statusEl) statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">Error: ' + esc((err && err.message) || String(err)) + "</span>";
+      };
+      var apiPid = (proj && proj.serverId) || pid;
+      var reqPromise;
+      if (SMD.api && typeof SMD.api.request === "function") {
+        reqPromise = SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(apiPid) + "/ai-draft", body)
+          .then(function (data) { return { status: 200, data: data }; });
+      } else {
+        reqPromise = fetch("/api/research/v1/projects/" + encodeURIComponent(apiPid) + "/ai-draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (res) {
+          return res.json().then(function (data) { return { status: res.status, data: data }; });
         });
+      }
+      reqPromise.then(function (resp) {
+        genBtn.disabled = false;
+        if (resp.status >= 200 && resp.status < 300 && resp.data && resp.data.draft) {
+          var draft = resp.data.draft;
+          var engRaw = typeof draft.english === "string" ? draft.english : "";
+          var locRaw = typeof draft.local === "string" ? draft.local : "";
+          if (!trim(engRaw) && !trim(locRaw)) {
+            if (statusEl) {
+              statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">MaiK returned an empty consent. Try again, or type it below.</span>';
+            }
+            return;
+          }
+          var draftCode = langCodeFor(draft.language || draft.languageName || langCode);
+          if (maikLangSel && draftCode !== langCode) {
+            langCode = draftCode;
+            langName = langNameFor(draftCode);
+          }
+          applyTwoEditorLayout("maik", langCode, maikLocalEd, true);
+          if (langCode !== "en" && maikLocalEd) {
+            maikLocalEd.setHtml(toEditorHtml(locRaw));
+          }
+          if (maikEngEd) {
+            maikEngEd.setHtml(toEditorHtml(engRaw));
+          }
+          if (statusEl) {
+            var pcChg = (SMD.pricing && SMD.pricing.chargeMtFromResponse) ? SMD.pricing.chargeMtFromResponse(resp.data) : null;
+            var pcChgStr = (pcChg != null && SMD.pricing && SMD.pricing.formatMt) ? (" Charged: " + SMD.pricing.formatMt(pcChg) + (pcChg === 0 ? " (cached)." : "*.")) : "";
+            statusEl.innerHTML = '<span class="rmd-pc-status-info">Draft loaded below. Review or format it, then tap Save consent.' + esc(pcChgStr) + '</span>';
+          }
+        } else {
+          var apiErr = { status: resp.status, code: (resp.data && resp.data.error && resp.data.error.code) || "", message: (resp.data && resp.data.error && resp.data.error.message) || "" };
+          showDraftError(friendlyConsentError(apiErr));
+        }
+      }).catch(function (err) {
+        genBtn.disabled = false;
+        showDraftError(friendlyConsentError(err));
       });
     }
+    function showDraftError(msg) {
+      var statusEl = container.querySelector("#rmd-maik-consent-status");
+      if (!statusEl) return;
+      statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">' + esc(msg) + ' <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" id="rmd-pubconsent-retry-btn" style="margin-left:8px;">Retry</button></span>';
+      var rBtn = statusEl.querySelector("#rmd-pubconsent-retry-btn");
+      if (rBtn) rBtn.onclick = runMaikDraft;
+    }
+    if (genBtn) genBtn.addEventListener("click", runMaikDraft);
 
     var saveMaikBtn = container.querySelector('[data-rmd="save-maik-consent"]');
     if (saveMaikBtn) {
@@ -1983,6 +2006,15 @@
         var locHtml = (isNonEng && manualLocalEd) ? manualLocalEd.getHtml() : "";
         var engText = manualEngEd ? manualEngEd.getText() : "";
         var locText = (isNonEng && manualLocalEd) ? manualLocalEd.getText() : "";
+
+        if (!trim(engText) && !trim(locText)) {
+          if (statusEl) statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">Consent text is empty. Journals require documented patient consent before publication. Fill in the consent form above, then tap Save consent.</span>';
+          return;
+        }
+        if (isNonEng && !trim(locText)) {
+          if (statusEl) statusEl.innerHTML = '<span class="rmd-pc-status-error" role="alert">The ' + esc(langName) + ' version is empty. Patients must read and sign consent in a language they understand. Add the ' + esc(langName) + ' text above or switch Language to English.</span>';
+          return;
+        }
 
         persistRecord({
           english: engText,

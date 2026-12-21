@@ -33,8 +33,9 @@ file of each photo is listed under "photos" in SOURCES.json.
 ## Real-video colon
 
 The rc-*.jpg files are withdrawal frames from one complete real colonoscopy in the REAL-Colon dataset (video 001-011),
-cropped to the octagonal frame bounding square and resized to 384x384. No frames outside the body or patient text are
-included. Frame indices, lumen centres and segment boundaries are recorded in rc.json.
+cropped to the octagonal frame bounding square and resized to 448x448. No frames outside the body or patient text are
+included. Frame indices, lumen centres and segment boundaries are recorded in rc.json, the measured motion between frames in
+rc-flow.json. Polyps in the colon cases are computer-drawn on these frames; they are not findings of the patient filmed.
 
 - Dataset: REAL-Colon, video 001-011. https://doi.org/10.25452/figshare.plus.22202866
 - Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: withdrawal frames selected, cropped, resized.
@@ -43,7 +44,7 @@ included. Frame indices, lumen centres and segment boundaries are recorded in rc
 
 ## Real-video OGD
 
-The og-*.jpg files are real upper GI endoscopy frames extracted from five HyperKvasir labelled videos (`67e7ae14`, `3e3a7ac0`, `7940116d`, `e3f6787b` pre-Lugol, and `e8e36826` without scope shaft), ordered top-down from the upper oesophagus through the Z-line into the gastric body. og-239 onward are the second part of the duodenum from two more HyperKvasir labelled videos (`654acacf` optimal view, `f8b700d2` pylorus), same crop (made by scripts/endolab-realogd-d2.py). og-273 to og-296 (the pharynx and upper oesophageal sphincter, segments `pharynx` and `uos`) are NOT real frames: they are crops of one AI-generated teaching image of a healthy hypopharynx, made with Google Gemini using the Wikimedia Commons photo "Larynx endo 2" (original uploader Samir at English Wikipedia, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Larynx_endo_2.jpg) as anatomy reference; not a real patient. Changes: cropped to leave out the generator mark, cut into a far-to-near zoom on the sphincter slit, resized (made by scripts/endolab-pharynx-frames.py). These pharynx frames are shared under the same CC BY-SA 3.0 licence. og-297 to og-330 are real HyperKvasir labelled images (CC BY 4.0, https://osf.io/mh9sj/): og-297 to og-318 from pylorus image `6fac5186-de95-42bd-b13e-ff7c240a8422` (antrum, pylorus and the way into the bulb), og-319 to og-330 from retroflex-stomach image `c2c96dc8-5da3-44b1-a7e6-2995c6999b7f` (cardia in retroflexion). Changes: cropped inside the octagonal mask, cut into a far-to-near zoom, resized (made by scripts/endolab-pylorus-retro-frames.py). No freely licensed real pharynx footage was found. Each frame is cropped strictly inside the octagonal mask to remove all corner overlays and device text, then resized to 384x384. Frame source IDs, timestamps, lumen centres and segment boundaries are recorded in og.json.
+The og-*.jpg files are real upper GI endoscopy frames extracted from five HyperKvasir labelled videos (`67e7ae14`, `3e3a7ac0`, `7940116d`, `e3f6787b` pre-Lugol, and `e8e36826` without scope shaft), ordered top-down from the upper oesophagus through the Z-line into the gastric body. og-239 onward are the second part of the duodenum from two more HyperKvasir labelled videos (`654acacf` optimal view, `f8b700d2` pylorus), same crop (made by scripts/endolab-realogd-d2.py). og-273 to og-296 (the pharynx and upper oesophageal sphincter, segments `pharynx` and `uos`) are NOT real frames: they are crops of one AI-generated teaching image, with the oesophageal opening warped open step by step and the real HyperKvasir frame og-000 (CC BY 4.0) placed in it (scripts/endolab-pharynx-frames.py); the image shows a healthy hypopharynx, made with Google Gemini using the Wikimedia Commons photo "Larynx endo 2" (original uploader Samir at English Wikipedia, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Larynx_endo_2.jpg) as anatomy reference; not a real patient. Changes: cropped to leave out the generator mark, cut into a far-to-near zoom on the sphincter slit, resized (made by scripts/endolab-pharynx-frames.py). These pharynx frames are shared under the same CC BY-SA 3.0 licence. og-297 to og-372 are real HyperKvasir frames (CC BY 4.0, https://osf.io/mh9sj/): og-297 to og-300 from labelled video `f8b700d2` (looking down the antrum), og-301 to og-311 zoomed from labelled pylorus image `6fac5186-de95-42bd-b13e-ff7c240a8422`, og-312 to og-332 from labelled video `89893d3f` (through the pylorus and beyond), og-333 to og-372 from labelled video `16963978` (retroflexion, turning round the shaft). Changes: cropped inside the octagonal mask, sharpest frames picked, resized (made by scripts/endolab-pylorus-retro-frames.py). No freely licensed real pharynx footage was found. Each frame is cropped strictly inside the octagonal mask to remove all corner overlays and device text, then resized to 384x384. Frame source IDs, timestamps, lumen centres and segment boundaries are recorded in og.json.
 
 - Dataset: HyperKvasir, labelled videos. https://osf.io/mh9sj
 - Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: clean segments selected, cropped inside the octagon, resized.
@@ -72,3 +73,15 @@ The `lx-<key>-NN.jpg` files are short far-to-near approach clips (216 frames acr
 ## Earlier look (Lab home: Look > Earlier look)
 
 Files ending `-v1` (and `tex-flat.jpg`, a plain grey tile) keep the textures and lesion clips from before the December 2026 update so both can be compared in the app: `tex-sq-albedo-v1.jpg`, `tex-sq-height-v1.jpg`, `sq_palisade-v1.jpg` (HyperKvasir, CC BY 4.0, credited above), `lx-la-A-v1-*` (HyperKvasir), `lx-la-C-v1-*` (PMC12202123, Tsai MC et al., Endoscopy 2025, doi:10.1055/a-2615-6258, CC BY 4.0) and `lx-f-IIb-v1-*` (PMC12202128, Al Alawi S et al., Endoscopy 2025, doi:10.1055/a-2610-3096, CC BY 4.0). Changes as described for their originals.
+
+## EndoVision photo atlas
+
+The 954 atlas-*.webp teaching images come from [HyperKvasir](https://osf.io/mh9sj/),
+Borgli et al., Scientific Data 7, 283 (2020), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Copies were cropped to reduce overlays, resized to at most 640 pixels, stripped of metadata
+and encoded as WebP. SOURCES.json records the original filenames and crop rectangles.
+Labels describe the original images. Individual crops still need clinical review.
+
+### Therapeutic mucosa texture (edl67)
+
+`tex-mucosa67.jpg` combines a synthetic Nano Banana texture generated with Antigravity and fine surface detail extracted from `rc-078.jpg`. The generator did not report a model version. The REAL-Colon frame comes from video 001-011, credited above under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Dataset](https://doi.org/10.25452/figshare.plus.22202866). We filtered and blended the detail, matched tile edges and compressed the result as a 512 px JPEG. This texture is for simulated views only.

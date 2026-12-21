@@ -56,13 +56,61 @@
     localAdjudicatorName: "",
     localProvenanceMode: "",
     localIsScriptedQa: false,
-    localContainer: null
+    localContainer: null,
+    inviteOpen: false,
+    inviteEmail: "",
+    inviteRole: "reviewer",
+    inviteBusy: false,
+    inviteNotice: "",
+    inviteNoticeKind: "info",
+    inviteList: [],
+    inviteLastToken: "",
+    inviteRevealToken: false,
+    acceptTokenInput: "",
+    acceptBusy: false
   };
   var seq = 0;
 
   function p2() { return SMD.p2 || {}; }
 
   function itemKey(stage, id) { return stage + ":" + id; }
+
+  var RESUME_STORE_KEY = "smd_rmd_screen_resume_v1";
+  function readScreenResume(pid) {
+    try {
+      if (!pid || !G.localStorage) return null;
+      var all = JSON.parse(G.localStorage.getItem(RESUME_STORE_KEY) || "{}");
+      return (all && all[pid]) || null;
+    } catch (e) { return null; }
+  }
+  function saveScreenResume() {
+    try {
+      if (!st.projectId || !G.localStorage) return;
+      var all = JSON.parse(G.localStorage.getItem(RESUME_STORE_KEY) || "{}");
+      if (!all || typeof all !== "object") all = {};
+      all[st.projectId] = {
+        stage: st.stage,
+        currentId: st.currentId || null,
+        seen: st.seen || {}
+      };
+      G.localStorage.setItem(RESUME_STORE_KEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+
+  function isDecisionDone(outcome) {
+    return outcome === "include" || outcome === "exclude" || outcome === "uncertain" || outcome === "conflict";
+  }
+
+  function extractSelfDecision(data) {
+    if (!data || !Array.isArray(data.votes)) return "";
+    for (var i = 0; i < data.votes.length; i++) {
+      var v = data.votes[i];
+      if (v && v.reviewer === "self" && v.decision && v.decision !== "hidden") {
+        return String(v.decision);
+      }
+    }
+    return "";
+  }
 
   function recordById(id) {
     for (var i = 0; i < st.records.length; i++) {
@@ -95,7 +143,7 @@
     var out = [];
     for (var i = 0; i < items.length; i++) {
       var outcome = st.seen[itemKey(st.stage, items[i].id)];
-      var done = outcome === "include" || outcome === "exclude";
+      var done = isDecisionDone(outcome);
       if (st.filter === "done" && done) out.push(items[i]);
       if (st.filter === "todo" && !done) out.push(items[i]);
     }
@@ -156,11 +204,29 @@
       }
       st.loaded = true;
       st.loading = false;
+      var saved = readScreenResume(st.projectId);
+      if (saved && saved.seen && typeof saved.seen === "object") {
+        for (var sk in saved.seen) {
+          if (Object.prototype.hasOwnProperty.call(saved.seen, sk) && !st.seen[sk]) {
+            st.seen[sk] = saved.seen[sk];
+          }
+        }
+      }
+      var items = queueItems();
+      if (!st.currentId && saved && saved.currentId && saved.stage === st.stage) {
+        for (var ri = 0; ri < items.length; ri++) {
+          if (items[ri].id === saved.currentId) { st.currentId = saved.currentId; break; }
+        }
+      }
       if (!st.currentId) {
-        var items = queueItems();
-        st.currentId = items.length ? items[0].id : null;
+        var firstUndecided = null;
+        for (var ui = 0; ui < items.length; ui++) {
+          if (!isDecisionDone(st.seen[itemKey(st.stage, items[ui].id)])) { firstUndecided = items[ui].id; break; }
+        }
+        st.currentId = firstUndecided || (items.length ? items[0].id : null);
       }
       st.votesLoading = !!st.currentId;
+      saveScreenResume();
       render(container);
       if (st.currentId) loadVotes(container);
     }).catch(function (err) {
@@ -187,7 +253,10 @@
       if (mySeq !== seq) return;
       st.votesLoading = false;
       st.votes = data;
-      st.seen[itemKey(st.stage, item.id)] = data.outcome;
+      var selfDec = extractSelfDecision(data);
+      var effOutcome = (data && data.outcome && data.outcome !== "pending") ? data.outcome : (selfDec || (data && data.outcome) || "");
+      st.seen[itemKey(st.stage, item.id)] = effOutcome;
+      saveScreenResume();
       render(container);
     }).catch(function (err) {
       if (mySeq !== seq) return;
@@ -205,6 +274,7 @@
     st.phoneView = "current";
     st.votes = null;
     st.votesLoading = true;
+    saveScreenResume();
     render(container);
     loadVotes(container);
   }
@@ -244,7 +314,9 @@
     SMD.api.request("POST", decisionsPath(item), body).then(function (data) {
       if (mySeq !== seq) return;
       st.busy = false;
-      st.seen[key] = data.outcome;
+      var effective = (data && data.outcome && data.outcome !== "pending") ? data.outcome : decision;
+      st.seen[key] = effective;
+      saveScreenResume();
       if (data.outcome === "conflict") {
         st.announce = "Conflict opened. Both reviewers have now voted, so both votes are visible to you. An owner or editor resolves it on the Conflicts screen.";
         render(container);
@@ -268,6 +340,7 @@
   function outcomeBadge(outcome) {
     if (outcome === "include") return '<span class="rmd-badge rmd-badge-pill">Included</span>';
     if (outcome === "exclude") return '<span class="rmd-badge rmd-badge-soft">Excluded</span>';
+    if (outcome === "uncertain") return '<span class="rmd-badge rmd-badge-warn">Uncertain</span>';
     if (outcome === "conflict") return '<span class="rmd-badge rmd-badge-neutral">Conflict</span>';
     return "";
   }
@@ -413,6 +486,7 @@
       return;
     }
     if (st.projectId !== project.id) {
+      var prevSaved = readScreenResume(project.id);
       st.projectId = project.id;
       st.loaded = false;
       st.loading = false;
@@ -421,9 +495,10 @@
       st.reports = [];
       st.reasons = [];
       st.dupRemoved = {};
-      st.currentId = null;
+      st.currentId = (prevSaved && prevSaved.currentId) || null;
+      st.stage = (prevSaved && prevSaved.stage === "full_text") ? "full_text" : "title_abstract";
       st.votes = null;
-      st.seen = {};
+      st.seen = (prevSaved && prevSaved.seen && typeof prevSaved.seen === "object") ? prevSaved.seen : {};
       st.filter = "all";
       st.reasonFor = null;
       st.voteError = null;
@@ -444,9 +519,15 @@
       if (item && allItems[i].id === item.id) { idx = i; break; }
     }
     var todoCount = 0;
+    var incCount = 0;
+    var excCount = 0;
+    var uncCount = 0;
     for (var t = 0; t < allItems.length; t++) {
       var oc = st.seen[itemKey(st.stage, allItems[t].id)];
-      if (oc !== "include" && oc !== "exclude") todoCount++;
+      if (!isDecisionDone(oc)) todoCount++;
+      if (oc === "include") incCount++;
+      else if (oc === "exclude") excCount++;
+      else if (oc === "uncertain") uncCount++;
     }
 
     var h = [];
@@ -481,7 +562,27 @@
     if (!items.length && st.loaded && !st.loading) {
       h.push('<div class="rmd-empty-state"><h3>' + (allItems.length ? "Nothing matches this filter" : "Queue is empty") + '</h3>');
       h.push('<p>' + (allItems.length ? "Switch the filter to see the rest of the queue." : (st.stage === "title_abstract" ? "Run a search or import references first." : "No reports sought yet. Include records at title/abstract to seek their full text.")) + '</p>');
-      if (!allItems.length && st.stage === "title_abstract") h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-search">Go to Search</button>');
+      if (allItems.length) {
+        h.push('<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-screen-filter="all">Show all items</button>');
+      } else if (st.stage === "title_abstract") {
+        h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-search">Go to Search</button>');
+      } else {
+        h.push('<button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-ta-stage">Back to Title &amp; Abstract</button>');
+      }
+      h.push('</div>');
+    }
+    if (allItems.length > 0 && todoCount === 0 && st.loaded && !st.loading) {
+      var isAllExcluded = incCount === 0 && uncCount === 0 && excCount === allItems.length;
+      h.push('<div class="rmd-banner ' + (isAllExcluded ? 'rmd-banner-warn' : 'rmd-banner-info') + '" style="margin:8px 12px;" data-rmd="screen-complete-summary" role="status">');
+      if (isAllExcluded) {
+        h.push('<strong>All ' + allItems.length + ' records excluded.</strong> Review your criteria or broaden your search before moving on.');
+        h.push('<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-search">Go to Search</button><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-screen-filter="all">Review decisions</button></div>');
+      } else {
+        h.push('<strong>All ' + allItems.length + ' items decided</strong> (' + incCount + ' included, ' + excCount + ' excluded' + (uncCount ? ', ' + uncCount + ' uncertain' : '') + ').');
+        if (st.stage === "title_abstract" && incCount > 0) {
+          h.push('<div style="margin-top:6px;"><button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="to-ft-stage">Open Full Text</button></div>');
+        }
+      }
       h.push('</div>');
     }
     h.push('<div role="list">');
@@ -503,13 +604,92 @@
       h.push('<p class="rmd-progress-line"><span>Item ' + (idx + 1) + ' of ' + allItems.length + '</span><span>' + (st.stage === "title_abstract" ? "Title &amp; abstract stage" : "Full-text stage") + '</span></p>');
       h.push(renderItemDetail(item, role));
     } else if (st.loaded && !st.loading) {
-      h.push('<div class="rmd-empty-state"><h3>Nothing to screen</h3><p>The queue for this stage is empty.</p></div>');
+      h.push('    <div class="rmd-empty-state" data-rmd="screen-empty-detail"><h3>Nothing to screen</h3>');
+      h.push('      <p>' + (st.stage === "title_abstract" ? "Run a search or import references to start screening." : "No full-text reports are ready yet. Include records at Title &amp; Abstract first.") + '</p>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="' + (st.stage === "title_abstract" ? "to-search" : "to-ta-stage") + '">' + (st.stage === "title_abstract" ? "Go to Search" : "Back to Title &amp; Abstract") + '</button>');
+      h.push('    </div>');
     }
     h.push('</div>');
 
-    h.push('</div></div>');
+    h.push('</div>');
+    h.push(renderTeamInviteCard(project, role));
+    h.push('</div>');
     container.innerHTML = h.join("\n");
+    if (typeof SMD.setStepBannerGateLock === "function") {
+      if (!items.length && st.loaded && !st.loading && !allItems.length) {
+        SMD.setStepBannerGateLock("screening", {
+          blocked: true,
+          text: st.stage === "title_abstract" ? "Run a search or import references before screening" : "Include records at Title & Abstract before full-text screening",
+          ctaLabel: st.stage === "title_abstract" ? "Fix: Go to Search" : "Fix: Title & Abstract",
+          targetTab: st.stage === "title_abstract" ? "search" : "screening",
+          fixSel: st.stage === "title_abstract" ? "" : '[data-rmd-stage="title_abstract"]'
+        });
+      } else {
+        SMD.setStepBannerGateLock("screening", { blocked: false });
+      }
+    }
     bindEvents(container, project);
+  }
+
+  function renderTeamInviteCard(project, role) {
+    var canInvite = role === "owner" || role === "editor";
+    var h = [];
+    h.push('<details class="rmd-card" data-rmd="sr-team-invites"' + (st.inviteOpen ? ' open' : '') + ' style="margin:12px 16px 20px;padding:12px;">');
+    h.push('  <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--rmd-ink);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">');
+    h.push('    <span>Team &amp; dual-screening invites</span>');
+    h.push('    <span class="rmd-badge rmd-badge-soft">Blinded dual review</span>');
+    h.push('  </summary>');
+    h.push('  <div style="margin-top:10px;display:grid;gap:10px;font-size:12.5px;">');
+    h.push('    <p class="rmd-muted" style="margin:0;">Invite a second clinician (reviewer) or adjudicator (editor) so both votes stay blinded until both decide.</p>');
+    if (st.inviteNotice) {
+      h.push('    <div class="rmd-banner ' + (st.inviteNoticeKind === "warn" ? 'rmd-banner-warn' : 'rmd-banner-info') + '" role="status">' + esc(st.inviteNotice) + '</div>');
+    }
+    if (canInvite && project && project.id) {
+      h.push('    <div style="display:grid;gap:6px;">');
+      h.push('      <label style="font-weight:600;color:var(--rmd-ink);">Colleague email<input type="email" id="rmd_sr_inv_email" class="rmd-input" placeholder="colleague@hospital.org" value="' + esc(st.inviteEmail) + '" style="width:100%;margin-top:3px;min-height:40px;"></label>');
+      h.push('      <div style="display:grid;gap:8px;">');
+      h.push('        <select id="rmd_sr_inv_role" class="rmd-input" aria-label="Invite role" style="width:100%;min-height:42px;">');
+      h.push('          <option value="reviewer"' + (st.inviteRole === "reviewer" ? ' selected' : '') + '>Reviewer (dual screen)</option>');
+      h.push('          <option value="editor"' + (st.inviteRole === "editor" ? ' selected' : '') + '>Editor (adjudicator)</option>');
+      h.push('          <option value="analyst"' + (st.inviteRole === "analyst" ? ' selected' : '') + '>Analyst</option>');
+      h.push('          <option value="viewer"' + (st.inviteRole === "viewer" ? ' selected' : '') + '>Viewer (read-only)</option>');
+      h.push('        </select>');
+      h.push('        <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="sr-create-invite"' + (st.inviteBusy ? ' disabled' : '') + ' style="width:100%;min-height:42px;">' + (st.inviteBusy ? 'Creating...' : 'Create invite') + '</button>');
+      h.push('      </div>');
+      if (st.inviteLastToken) {
+        var shownTok = st.inviteRevealToken ? st.inviteLastToken : (st.inviteLastToken.slice(0, 6) + "••••••••[hidden]");
+        h.push('      <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-bg,#f7f4ec);display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
+        h.push('        <span style="font-family:monospace;font-size:11.5px;overflow-wrap:anywhere;">Token: ' + esc(shownTok) + '</span>');
+        h.push('        <span style="display:flex;gap:6px;">');
+        h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sr-toggle-token">' + (st.inviteRevealToken ? 'Hide' : 'Reveal') + '</button>');
+        h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sr-copy-token">Copy</button>');
+        h.push('        </span>');
+        h.push('      </div>');
+      }
+      h.push('    </div>');
+      h.push('    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">');
+      h.push('      <span class="rmd-muted">' + (st.inviteList.length ? (st.inviteList.length + ' invite(s) listed') : 'Load sent invites to check status.') + '</span>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sr-refresh-invites">Refresh list</button>');
+      h.push('    </div>');
+      if (st.inviteList.length) {
+        h.push('    <div style="display:grid;gap:4px;">');
+        for (var ii = 0; ii < Math.min(5, st.inviteList.length); ii++) {
+          var iv = st.inviteList[ii];
+          h.push('      <div style="display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border:1px solid var(--rmd-line);border-radius:6px;background:#fff;font-size:11.5px;flex-wrap:wrap;">');
+          h.push('        <span style="overflow-wrap:anywhere;"><strong>' + esc(iv.email || "colleague") + '</strong> (' + esc(iv.role || "reviewer") + ')</span>');
+          h.push('        <span class="rmd-badge rmd-badge-neutral">' + esc(iv.status || "pending") + '</span>');
+          h.push('      </div>');
+        }
+        h.push('    </div>');
+      }
+    }
+    h.push('    <div style="border-top:1px solid var(--rmd-line);padding-top:8px;display:grid;gap:6px;">');
+    h.push('      <label style="font-weight:600;color:var(--rmd-ink);">Have an invite token? Join a review<input type="password" id="rmd_sr_accept_token" class="rmd-input" placeholder="Paste invite token" value="' + esc(st.acceptTokenInput) + '" style="width:100%;margin-top:3px;min-height:40px;" autocomplete="off"></label>');
+    h.push('      <div><button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="sr-accept-invite"' + (st.acceptBusy ? ' disabled' : '') + ' style="min-height:40px;">' + (st.acceptBusy ? 'Joining...' : 'Accept invite &amp; join') + '</button></div>');
+    h.push('    </div>');
+    h.push('  </div>');
+    h.push('</details>');
+    return h.join("\n");
   }
 
   function bindEvents(container, project) {
@@ -521,6 +701,30 @@
     on('[data-rmd="to-search"]', function () { SMD.navigate("search", {}); });
     on('[data-rmd="to-conflicts"]', function () { SMD.navigate("conflicts", {}); });
     on('[data-rmd="screen-retry"]', function () { st.loaded = false; render(container); });
+    on('[data-rmd="to-ta-stage"]', function () {
+      st.stage = "title_abstract";
+      st.currentId = null;
+      st.reasonFor = null;
+      st.voteError = null;
+      st.announce = "";
+      var taItems = queueItems();
+      st.currentId = taItems.length ? taItems[0].id : null;
+      saveScreenResume();
+      render(container);
+      if (st.currentId) loadVotes(container);
+    });
+    on('[data-rmd="to-ft-stage"]', function () {
+      st.stage = "full_text";
+      st.currentId = null;
+      st.reasonFor = null;
+      st.voteError = null;
+      st.announce = "";
+      var ftItems = queueItems();
+      st.currentId = ftItems.length ? ftItems[0].id : null;
+      saveScreenResume();
+      render(container);
+      if (st.currentId) loadVotes(container);
+    });
     on('[data-rmd="screen-skip"]', function () { advance(container); });
     on('[data-rmd="vote-cancel-reason"]', function () { st.reasonFor = null; render(container); });
 
@@ -539,6 +743,7 @@
         var items = queueItems();
         st.currentId = items.length ? items[0].id : null;
         st.votesLoading = !!st.currentId;
+        saveScreenResume();
         render(container);
         if (st.currentId) loadVotes(container);
       };
@@ -604,10 +809,107 @@
         render: function () { render(container); }
       });
     }
+
+    var invDetails = container.querySelector('[data-rmd="sr-team-invites"]');
+    if (invDetails) {
+      invDetails.ontoggle = function () { st.inviteOpen = !!this.open; };
+    }
+    on('[data-rmd="sr-create-invite"]', function () {
+      var emEl = container.querySelector("#rmd_sr_inv_email");
+      var rlEl = container.querySelector("#rmd_sr_inv_role");
+      st.inviteEmail = emEl ? String(emEl.value || "").trim() : "";
+      st.inviteRole = rlEl ? String(rlEl.value || "reviewer") : "reviewer";
+      st.inviteOpen = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(st.inviteEmail)) {
+        st.inviteNotice = "Enter a valid colleague email address first.";
+        st.inviteNoticeKind = "warn";
+        render(container);
+        return;
+      }
+      st.inviteBusy = true;
+      st.inviteNotice = "";
+      render(container);
+      SMD.api.request("POST", "/v1/projects/" + encodeURIComponent(project.id) + "/invitations", {
+        email: st.inviteEmail, role: st.inviteRole, expiresInDays: 14
+      }).then(function (data) {
+        st.inviteBusy = false;
+        st.inviteLastToken = (data && data.token) || "";
+        st.inviteRevealToken = false;
+        if (data && data.invitation) st.inviteList = [data.invitation].concat(st.inviteList);
+        st.inviteNotice = "Invite created (token hidden for privacy). Tap Copy and share it directly with your colleague.";
+        st.inviteNoticeKind = "info";
+        render(container);
+      }, function () {
+        st.inviteBusy = false;
+        st.inviteNotice = "Could not create the invite right now. Check your connection and sign in, then try again.";
+        st.inviteNoticeKind = "warn";
+        render(container);
+      });
+    });
+    on('[data-rmd="sr-toggle-token"]', function () {
+      st.inviteOpen = true;
+      st.inviteRevealToken = !st.inviteRevealToken;
+      render(container);
+    });
+    on('[data-rmd="sr-copy-token"]', function () {
+      st.inviteOpen = true;
+      if (st.inviteLastToken && G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
+        G.navigator.clipboard.writeText(st.inviteLastToken).catch(function () {});
+      }
+      st.inviteNotice = "Token copied to clipboard (kept hidden on screen).";
+      st.inviteNoticeKind = "info";
+      render(container);
+    });
+    on('[data-rmd="sr-refresh-invites"]', function () {
+      st.inviteOpen = true;
+      SMD.api.request("GET", "/v1/projects/" + encodeURIComponent(project.id) + "/invitations").then(function (data) {
+        st.inviteList = (data && data.invitations) || [];
+        st.inviteNotice = st.inviteList.length ? ("Loaded " + st.inviteList.length + " invite(s).") : "No invitations sent yet for this project.";
+        st.inviteNoticeKind = "info";
+        render(container);
+      }, function () {
+        st.inviteNotice = "Could not load invitations right now. Check your connection and retry.";
+        st.inviteNoticeKind = "warn";
+        render(container);
+      });
+    });
+    on('[data-rmd="sr-accept-invite"]', function () {
+      var tokEl = container.querySelector("#rmd_sr_accept_token");
+      st.acceptTokenInput = tokEl ? String(tokEl.value || "").trim() : "";
+      st.inviteOpen = true;
+      if (st.acceptTokenInput.length < 32) {
+        st.inviteNotice = "Paste the full invite token sent by your review owner (at least 32 characters).";
+        st.inviteNoticeKind = "warn";
+        render(container);
+        return;
+      }
+      st.acceptBusy = true;
+      render(container);
+      SMD.api.request("POST", "/v1/invitations/accept", { token: st.acceptTokenInput }).then(function (data) {
+        st.acceptBusy = false;
+        st.acceptTokenInput = "";
+        var roleGot = (data && data.membership && data.membership.role) || "reviewer";
+        st.inviteNotice = "Joined review as " + roleGot + ". Reloading your blinded queue.";
+        st.inviteNoticeKind = "info";
+        st.loaded = false;
+        render(container);
+      }, function () {
+        st.acceptBusy = false;
+        st.inviteNotice = "That invite token could not be accepted (it may be expired, used, or invalid). Ask the owner for a fresh invite.";
+        st.inviteNoticeKind = "warn";
+        render(container);
+      });
+    });
   }
 
   SMD.screens.screening = {
     render: render,
+    invalidate: function (pid) {
+      if (!pid || st.projectId === pid) {
+        st.loaded = false;
+        st.loading = false;
+      }
+    },
     fetchAllPages: fetchAllPages,
     initLocalWizard: function (records, opts) {
       var o = opts || {};
@@ -619,7 +921,8 @@
       st.localAdjudicatorName = String(o.adjudicatorName || "").trim();
       st.localAdjudicatorEmail = String(o.adjudicatorEmail || "").trim();
       st.localScreeningMode = String(o.screeningMode || (st.localReviewer2Name ? "dual_human_reviewer_with_third_adjudicator" : "single_reviewer_wizard_events_with_automated_ta_prefilter")).trim();
-      st.localIsScriptedQa = Boolean(o.isScriptedQaRun || G.__RMD_QA_E2E_MODE);
+      st.localIsAutomatedLoadTest = Boolean(o.isAutomatedLoadTestProof);
+      st.localIsScriptedQa = Boolean(o.isScriptedQaRun || st.localIsAutomatedLoadTest || G.__RMD_QA_E2E_MODE);
       st.localIncludeAllDual = Boolean(o.includeAllRecordsForDualScreening);
       st.localProvenanceMode = String(o.provenanceMode || (st.localIsScriptedQa ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"));
       st.localSessionId = String(o.sessionId || ("rmd_scr_sess_" + Date.now()));
@@ -888,33 +1191,46 @@
           { id: "R1:Single_Reviewer_" + (revCleanSnap || "Clinician"), name: st.localReviewerName, role: revRole },
           { id: "R2:Automated_TA_Prefilter_RuleEngine", name: "ResearchMD Automated Title/Abstract Pre-Filter", role: "Automated Pre-Filter (" + taCount + " Automated-Only TA Exclusions by Design)" }
         ];
+    var isAutoLoadTest = !!st.localIsAutomatedLoadTest;
+    var isQaOrLoadTest = Boolean(isQaRun || isAutoLoadTest);
     var srProductLimitObj = {
-      cappedRed: Boolean(taCount > 0 || isQaRun),
+      cappedRed: Boolean(taCount > 0 || isQaOrLoadTest),
+      liftsSrRedCap: Boolean(!isQaOrLoadTest && taCount === 0 && st.localRecords.length > 0 && dualHumanCompletedCount === st.localRecords.length),
       automationOnlyGreenClaimAllowed: false,
       totalScreened: st.localRecords.length,
-      automationOnlyTaCount: taCount,
-      dualHumanCompletedCount: dualHumanCompletedCount,
+      automationOnlyTaCount: isQaOrLoadTest ? st.localRecords.length : taCount,
+      dualHumanCompletedCount: isQaOrLoadTest ? 0 : dualHumanCompletedCount,
+      genuineDualHumanCompletedCount: isQaOrLoadTest ? 0 : dualHumanCompletedCount,
+      simulatedDualHumanCompletedCount: isQaOrLoadTest ? dualHumanCompletedCount : 0,
+      simulatedAutomationOnlyTaCount: isQaOrLoadTest ? taCount : 0,
       isQaSimulated: isQaRun,
-      disclosure: "PRISMA 2020 Item 8 disclosure does not make automated-only title/abstract exclusion equivalent to independent dual human screening; SR export stays capped at RED unless all screened records complete independent dual human screening in an authenticated session with a distinct third adjudicator for disagreements."
+      isAutomatedLoadTestProof: isAutoLoadTest,
+      capReason: isAutoLoadTest ? "automated_load_test_cannot_lift_sr_red_cap" : (isQaRun ? "qa_simulated_cannot_lift_sr_red_cap" : (taCount > 0 ? "automation_only_ta_exclusion_blocks_green" : "")),
+      disclosure: "PRISMA 2020 Item 8 disclosure does not make automated-only title/abstract exclusion or automated UI load testing equivalent to independent dual human screening; SR export stays capped at RED unless all screened records complete independent dual human screening in an authenticated session with a distinct third adjudicator for disagreements."
     };
     var prov = {
-      isFixtureScreening: isQaRun ? true : false,
+      isFixtureScreening: isQaOrLoadTest ? true : false,
       isScriptedQaRun: isQaRun,
-      provenanceMode: st.localProvenanceMode || (isQaRun ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"),
+      isAutomatedLoadTestProof: isAutoLoadTest,
+      provenanceMode: st.localProvenanceMode || (isQaOrLoadTest ? "QA_SIMULATED_AUTHENTICATED_SESSION" : "AUTHENTICATED_CLINICIAN_SESSION"),
       screeningModeUsed: hasDualHuman ? "dual_human_reviewer_with_third_adjudicator" : "single_reviewer_wizard_events_with_automated_ta_prefilter",
       taExclusionPolicy: "automated_only_by_design_prisma_item_8",
-      requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions " + (isQaRun ? "exercised in QA" : "confirmed") + " (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
+      requiredClinicianScope: "All " + st.localEvents.length + " flagged decisions " + (isQaOrLoadTest ? "exercised in QA/load test" : "confirmed") + " (" + ftCount + " full-text + " + clinTaCount + " TA discrepancies; " + taCount + " automated-only TA exclusions out of " + (taCount + clinTaCount) + " total TA under PRISMA 2020 Item 8)",
       adjudicatorIdentity: adjLabelSnap,
       adjudicatorEmail: distinctAdj ? (st.localAdjudicatorEmail || "") : "",
       distinctAdjudicatorUsed: distinctAdj,
-      automationOnlyTaCount: taCount,
-      dualHumanCompletedCount: dualHumanCompletedCount,
+      automationOnlyTaCount: srProductLimitObj.automationOnlyTaCount,
+      dualHumanCompletedCount: srProductLimitObj.dualHumanCompletedCount,
+      genuineDualHumanCompletedCount: srProductLimitObj.genuineDualHumanCompletedCount,
+      simulatedDualHumanCompletedCount: srProductLimitObj.simulatedDualHumanCompletedCount,
+      simulatedAutomationOnlyTaCount: srProductLimitObj.simulatedAutomationOnlyTaCount,
+      liftsSrRedCap: srProductLimitObj.liftsSrRedCap,
       totalScreenedCount: st.localRecords.length,
       srProductLimitCappedRed: srProductLimitObj.cappedRed,
       srScreeningProductLimit: srProductLimitObj,
-      authenticatedSessionId: isQaRun ? "" : st.localSessionId,
-      qaSimulatedSessionId: isQaRun ? st.localSessionId : "",
-      authenticatedUser: isQaRun ? "" : st.localReviewerName,
+      authenticatedSessionId: isQaOrLoadTest ? "" : st.localSessionId,
+      qaSimulatedSessionId: isQaOrLoadTest ? st.localSessionId : "",
+      authenticatedUser: isQaOrLoadTest ? "" : st.localReviewerName,
       reviewers: reviewersArr,
       clinicianWizardEvents: st.localEvents.slice()
     };

@@ -36,7 +36,7 @@ export function corsHeaders(request) {
   return {
     "Access-Control-Allow-Origin": o,
     "Access-Control-Allow-Methods": "GET, POST, HEAD, OPTIONS",
-    "Access-Control-Allow-Headers": "Authorization, Content-Type, Accept, X-SMD-Session, X-SMD-Timestamp, X-SMD-Nonce, X-SMD-Signature, X-SMD-Device, X-SMD-App, X-App-Token",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type, Accept, X-SMD-Session, X-SMD-Timestamp, X-SMD-Nonce, X-SMD-Signature, X-SMD-Device, X-SMD-App, X-App-Token, X-Firebase-AppCheck",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin, Authorization",
   };

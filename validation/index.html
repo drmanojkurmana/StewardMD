@@ -114,9 +114,8 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
 <div id="gate"><div class="box">
   <div class="eyebrow">RadioAnatome</div>
   <h2>Clinical sign-off</h2>
-  <input id="gu" placeholder="ID" value="admin" autocomplete="username">
-  <input id="gp" type="password" placeholder="Password" autocomplete="current-password">
-  <button id="gb">Open</button>
+  <p class="sub" style="font-size:14px">Sign in with the Google account Dr Kurmana added as a reviewer. No token needed.</p>
+  <button id="gb">Sign in with Google</button>
   <div id="gerr"></div>
 </div></div>
 
@@ -190,31 +189,51 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
     Courtesy of the U.S. National Library of Medicine.</footer>
 </div>
 
-<script src="/atlas.js?v=atlas6-lvl1"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="/atlas.js?v=atlas6-lvl1-am2"></script>
 <script>
 (function () {
   var LABEL = { ok: "verified", fix: "needs fix", no: "rejected", pending: "not reviewed" };
-  var PW = "";
-
-  /* The passphrase gate is a courtesy: /validation is a public URL and this page must
-     send the passphrase to write, so anyone reading the source can find it. The server
-     stores every submission as an immutable append-only entry, which is what actually
-     protects the record. */
+  var FB={apiKey:"AIzaSyCaqxRQfMtq95j0J_vLj7EF4sxrN0FhO0I",authDomain:"stewardmd-498ec.firebaseapp.com",projectId:"stewardmd-498ec",storageBucket:"stewardmd-498ec.firebasestorage.app",messagingSenderId:"911280405587",appId:"1:911280405587:web:d09038e15e98d69dc79aa6"};
+  var auth = null; try { firebase.initializeApp(FB); auth = firebase.auth(); } catch (e) {}
   var gate = document.getElementById("gate"), app = document.getElementById("app");
-  function unlock(pw) {
-    PW = pw; gate.remove(); app.hidden = false;
-    try { sessionStorage.setItem("ra_pw", pw); } catch (e) {}
-    boot();
+  var booted = false;
+  function idToken() {
+    var u = auth && auth.currentUser;
+    return u ? u.getIdToken() : Promise.reject(new Error("signed-out"));
   }
-  function tryUnlock() {
-    var u = (document.getElementById("gu").value || "").trim().toLowerCase();
-    var p = (document.getElementById("gp").value || "").trim();
-    if (u === "admin" && p === "5959") unlock(p);
-    else document.getElementById("gerr").textContent = "Not recognised. Check the ID and password you were given.";
+  function authFetch(url, opts) {
+    opts = opts || {};
+    return idToken().then(function (t) {
+      opts.headers = Object.assign({}, opts.headers || {}, { "Authorization": "Bearer " + t });
+      return fetch(url, opts);
+    });
   }
-  document.getElementById("gb").addEventListener("click", tryUnlock);
-  gate.addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlock(); });
-  try { var s = sessionStorage.getItem("ra_pw"); if (s) unlock(s); } catch (e) {}
+  function unlock(user) {
+    gate.remove(); app.hidden = false;
+    var who = document.getElementById("who");
+    if (who && !who.value) who.value = user.displayName || user.email || "";
+    if (!booted) { booted = true; boot(); }
+  }
+  document.getElementById("gb").addEventListener("click", function () {
+    document.getElementById("gerr").textContent = "";
+    if (!auth) { document.getElementById("gerr").textContent = "Sign-in could not load. Check your connection and reload."; return; }
+    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function () {
+      document.getElementById("gerr").textContent = "Sign-in did not complete. Please try again.";
+    });
+  });
+  if (auth) auth.onAuthStateChanged(function (user) {
+    if (!user) return;
+    // Verify reviewer access before opening: server checks the verified email allowlist.
+    authFetch("/api/validation").then(function (r) {
+      if (r.ok) unlock(user);
+      else document.getElementById("gerr").textContent =
+        "This Google account (" + (user.email || "") + ") is not on the reviewer list yet. Ask Dr Kurmana to add it in the Admin Console.";
+    }).catch(function () {
+      document.getElementById("gerr").textContent = "Check your connection and reload.";
+    });
+  });
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -240,18 +259,17 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
 
   function send(tr) {
     var body = {
-      pw: PW,
       module: tr.getAttribute("data-id"),
       verdict: tr.getAttribute("data-status") || "pending",
       note: (tr.querySelector("textarea.note") || {}).value || "",
       who: (document.getElementById("who") || {}).value || ""
     };
-    return fetch("/api/validation", {
+    return authFetch("/api/validation", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
     }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (j) {
         if (j && j.ok) flash(j.enabled === false ? "saved locally only (no server store bound)" : "saved");
-        else if (j && j.error === "unauthorized") flash("password rejected by the server", true);
+        else if (j && j.error === "unauthorized") flash("your sign-in is not on the reviewer list — ask Dr Kurmana to add your email", true);
         else if (j && j.error === "rate_limited") flash("too many saves, slow down", true);
         else flash("could not save — your verdict is still on screen", true);
       })
@@ -337,7 +355,7 @@ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace}
     }
     Promise.all([
       atlasJson("/atlas/modules.json"),
-      fetch("/api/validation").then(function (r) { return r.json(); })
+      authFetch("/api/validation").then(function (r) { return r.json(); })
         .catch(function () { return { current: {}, enabled: false }; })
     ]).then(function (res) {
       var cat = res[0], rec = res[1] || {};
