@@ -368,3 +368,22 @@ paediatric CLINICAL CONTENT is materially changed, that is a new review, not thi
 - Basal start verified vs ADA 2027 Sec 9 (0.1-0.2 u/kg/day, titrate fasting): unchanged.
   No dosing-math change. Tokens: insulin.css ins15-fr1-ipad1-ns1-gatefl1, engine
   ins18-gatefl1, insulin.js ins19-gatefl1, sw CACHE -insgatefl1. 259 insulin tests pass.
+
+## 2026-12-21 - 10/10 v2 (owner-approved preview merged, ADA 2027)
+- Double tabs removed: one-line AI note + single searchable Change calculator sheet, all
+  modes grouped by 5 clinical tasks, <=2 taps. Plain words with terms in brackets
+  (ISF/ICR/IOB/basal/bolus/TDD). Dashboard first screen patient+type+fast lane+search+
+  top 4 questions; Ask/library/conversion/recent under More tools, nothing removed.
+  Glucose autofocus + numeric keypad.
+- Weekly basal insulin, 23rd calculator, hard type 2 gate in engine (blocked T1/GDM/
+  steroid/stress/secondary/unsure/unset; pregnancy context also blocks). Icodec + efsitora
+  per ADA 2027 Sec 9 + FDA labels (Awiqli rev 10/2026, Onswik rev 09/2026), cited in UI.
+  India: icodec CDSCO-approved adults, prescriber restriction; efsitora India approval
+  NOT verified (CDSCO search found none) - stated in UI, never claimed.
+- Ask MaiK routes weekly sentences (icodec/Awiqli/efsitora/Onswik/once weekly) to weekly
+  mode, slots only never a dose; type is never inferred from a weekly mention, so unstated
+  type stays engine-blocked; switch without daily dose asks, never defaults.
+- Weekly log unit is units/week, shown u/week in history/recent/CSV; excluded from daily
+  total and insulin-on-board (test-asserted).
+- Tokens: css/engine/ask/insulin.js +ins10v2, sw CACHE -ins10v2. 276 insulin tests pass.
+  Phone check still owed: Change sheet, autofocus/keypad, weekly confirm/log, skip re-ask.
