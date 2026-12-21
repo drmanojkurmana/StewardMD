@@ -20,21 +20,21 @@
     } catch (e) { return false; }
   }
 
-  /* PENDING: bytes/sha filled after the split build is uploaded. Sizes are exact sums of files. */
+  /* Sizes and sha256 of the split build (out2, 2026-12-22). The .mbx is the slim index (pairs on <3 rows dropped). */
   var SOURCES = [
     { id: "standard", label: "Standard Knowledge Base", sub: "Core medicine. Searched by words.",
       tickDefault: true, hasVectors: false,
-      files: [{ name: "maik-kb-standard.jsonl", bytes: 0, sha: "PENDING", rows: 0 }] },
+      files: [{ name: "maik-kb-standard.jsonl", bytes: 38490811, sha: "5805d798632449992f31152d809fd8d74052d6b494feb508bcbe0a24b9b443a3", rows: 42143 }] },
     { id: "cancer", label: "Cancer notes", sub: "Cancer only. Searched by words.",
       tickDefault: false, hasVectors: false,
-      files: [{ name: "maik-kb-cancer.jsonl", bytes: 0, sha: "PENDING", rows: 0 }] },
+      files: [{ name: "maik-kb-cancer.jsonl", bytes: 7070635, sha: "8a5628524744744482924c51766453a404bc7bc42b44320f4800b4b792cd9776", rows: 13209 }] },
     { id: "guidelines", label: "Guidelines and textbooks", sub: "Guidelines and textbooks only. Word index and meaning vectors included.",
       tickDefault: false, hasVectors: true,
       files: [
-        { name: "maik-kb-guidelines.jsonl", bytes: 0, sha: "PENDING", rows: 0 },
-        { name: "maik-kb-guidelines.mbx", bytes: 0, sha: "PENDING" },
-        { name: "maik-kb-guidelines.mbd", bytes: 0, sha: "PENDING" },
-        { name: "maik-kb-guidelines.vec-q8.i8", bytes: 0, sha: "PENDING", vec: { dims: 768, scale: 0 } }
+        { name: "maik-kb-guidelines.jsonl", bytes: 110714810, sha: "b365805664a2f251cf249d6c6a98b602c2c0925ed558fe1406e8bc28dd5fc9f1", rows: 64266 },
+        { name: "maik-kb-guidelines.mbx", bytes: 109018834, sha: "1862244e1a9581baca89cff678bb7045b04d242120c354faf60976c4204c6e33" },
+        { name: "maik-kb-guidelines.mbd", bytes: 6677554, sha: "d34f083424322cc90e9adf26b76c51304a28b8e3560b12f84e7980284b7a0b32" },
+        { name: "maik-kb-guidelines.vec-q8.i8", bytes: 49356288, sha: "a95e630f929ba335e8024c5932f93e41688adf1274c3fdd9d6bdcc416f5fbb1d", vec: { dims: 768, scale: 350.97271728515625 } }
       ] },
     { id: "meaning", label: "Meaning search pack", sub: "Finds passages that mean the same thing. Needs a ticked source with vectors.",
       tickDefault: false, hasVectors: false, isPack: true,
