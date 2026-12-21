@@ -17,6 +17,7 @@
  * (falls back to MAIK_KV).
  */
 import { identify } from "../../_fbauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
 import { isEditor } from "../../_prepfix.js";
 import { bump } from "../../_counters.js";
 
@@ -33,6 +34,8 @@ const kvOf = (env) => (env && (env.UPDATES_KV || env.MAIK_KV)) || null;
 const istDay = (t) => new Date((t || Date.now()) + 5.5 * 3600e3).toISOString().slice(0, 10);
 
 export async function onRequestPost({ request, env }) {
+  const acErr = await requireAppCheck(request, env);
+  if (acErr) return acErr;
   const who = await identify(request, env);
   if (!who) return json({ error: "sign-in-required" }, 401);
   const kv = kvOf(env);
