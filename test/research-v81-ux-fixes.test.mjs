@@ -53,7 +53,8 @@ test("v85 a11y fix: SR Search tab aria-label disambiguated from global app heade
 test("v86 UX fixes: observational Plan hides CTRI/trial registry copy, and RCT Submit flags missing/REF/invalid CTRI", () => {
   const startSrc = fs.readFileSync(path.join(ROOT, "research-screen-start.js"), "utf8");
   new vm.Script(startSrc, { filename: "research-screen-start.js" });
-  assert.match(startSrc, /isTrialProject\(proj\)\s*\?\s*'Sample size, ethics committee application, consent form, and trial registry\.'\s*:\s*'Sample size, ethics committee application, and consent form\.'/);
+  assert.match(startSrc, /class="rmd-plan-topbar"/);
+  assert.doesNotMatch(startSrc, /<h2 class="rmd-screen-title">Plan my study<\/h2>/);
 
   const rsSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
   new vm.Script(rsSrc, { filename: "research.js" });

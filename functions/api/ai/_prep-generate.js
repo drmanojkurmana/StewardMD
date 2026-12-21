@@ -56,6 +56,7 @@ import { checkQuota, usageKv, kvGetFirst, identify, usageKeyFor, meterEmail, add
 import { gateAndCount, buildUsageRecord, recordAiUsage, estCostInr, envModel, MODEL_HARD_DEFAULT, poolKeyFor } from "../../_ai_usage.js";
 import { bump, istDay, istNextMidnightMs } from "../../_counters.js";
 import { ownerOK } from "../../_adminauth.js";
+import { validateBytes, decodeBase64Strict } from "../../_maik_upload.js";
 import { getCredits, inrToMt, costCapOn, uidFromWho } from "../../_credits.js";
 import {
   PREP_OPS, PREP_LIMITS, getProfile, cleanText, prepScrub, parseModelJson,
@@ -181,6 +182,8 @@ export function readRequest(body) {
     if (!im || typeof im !== "object" || !IMG_MIMES[im.mime] || typeof im.data !== "string" || im.data.length < 100) return bad("img");
     if (im.data.length > PREP_IMG_B64_MAX) return bad("img", 413);
     if (!/^[A-Za-z0-9+/]+={0,2}$/.test(im.data)) return bad("img");
+    const _ib = decodeBase64Strict(im.data);
+    if (!_ib || !validateBytes(_ib, im.mime, PREP_IMG_B64_MAX).ok) return bad("img");
     const near = readSents(b.near, PREP_LIMITS.imcq.near, 2000);
     if (!near) return bad("near");
     req.img = { mime: im.mime, data: im.data };

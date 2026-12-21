@@ -465,3 +465,37 @@ test("every /check is counted by app version and credential (rollout gate for OT
   await Promise.all(pending);
   assert.deepEqual(rows, ["ota.auth.694.none"]);
 });
+
+test("ranged parts come from the edge copy when it is there, and a request for the start of the file puts one there (iOS background download, 2026-12-19)", async () => {
+  const { env, r2 } = fakeR2Env();
+  const hash = "c".repeat(64);
+  await r2.put("ota/files/" + hash, "0123456789", { httpMetadata: {} });
+  const store = new Map(), puts = [];
+  const edgeCache = {
+    async match(req) {
+      const full = store.get(req.url); if (!full) return undefined;
+      const range = req.headers.get("Range"); if (!range) return full.clone();
+      const m = /bytes=(\d+)-(\d+)/.exec(range); const body = (await full.clone().text()).slice(+m[1], +m[2] + 1);
+      return new Response(body, { status: 206, headers: { "Content-Range": "bytes " + m[1] + "-" + m[2] + "/10" } });
+    },
+    async put(req, res) { const key = typeof req === "string" ? req : req.url; puts.push(key); store.set(key, res); },
+  };
+  const waits = [];
+  const ctx = (request) => ({ request, env, params: { path: ["file", hash] }, waitUntil: (p) => waits.push(p) });
+  const had = globalThis.caches; globalThis.caches = { default: edgeCache };
+  try {
+    // cold: the start of the file is served from R2 and warms the edge copy
+    const first = await onRequest(ctx(new Request("https://stewardmd.in/api/ota/file/" + hash, { headers: { Range: "bytes=0-0" } })));
+    assert.equal(first.status, 206);
+    await Promise.all(waits);
+    assert.equal(puts.length, 1, "one full copy is put at the edge");
+    assert.equal(puts[0], "https://stewardmd.in/api/ota/file/" + hash + "?ct=2", "under the same key whole-file requests use");
+    // warm: a later part is answered from the edge copy
+    const part = await onRequest(ctx(new Request("https://stewardmd.in/api/ota/file/" + hash, { headers: { Range: "bytes=4-6" } })));
+    assert.equal(part.status, 206);
+    assert.equal(await part.text(), "456");
+    assert.equal(puts.length, 1, "a part from the middle does not put another copy");
+  } finally {
+    if (had === undefined) delete globalThis.caches; else globalThis.caches = had;
+  }
+});

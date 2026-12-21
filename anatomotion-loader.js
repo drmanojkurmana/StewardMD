@@ -7,7 +7,7 @@
    or ?anatomotion=0 for this load. Default ON while the app is in testing (owner decision 2026-12-18). */
 (function (G) {
   "use strict";
-  var V = "am8";
+  var V = "am13";
   var loading = null;
 
   function enabled() {

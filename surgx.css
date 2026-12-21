@@ -1053,3 +1053,47 @@ body.dark #surgxRoot .sgx-fieldmic, body.v3-dark #surgxRoot .sgx-fieldmic { back
   #surgxRoot .sgx-mic, #surgxRoot .sgx-fieldmic, #surgxRoot .sgx-micglyph, #surgxRoot .sgx-orb { transition: none; }
   #surgxRoot .sgx-mic.rec .sgx-orb i, #surgxRoot .sgx-fieldmic.rec .sgx-orb i { animation: none; transform: scaleY(.65); }
 }
+
+/* ── lively hub (owner 2026-12-20, Tokos pilot family) ─────────────────────
+   Light sans headline, italic-serif last word, stagger fade+rise, count-up
+   live catalog stats, grouped rows with ↗ discs. Existing --sgx-* tokens
+   only, zero new colours. Hub only: protocol steps, doses and the Audio
+   Scribe clean orb (.sgx-mic) are untouched. */
+#surgxRoot .sgx-hero-eyebrow {
+  margin-top: 14px; font: 650 12px/1.3 var(--sgx-sans); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--sgx-muted);
+}
+#surgxRoot .sgx-hero-head {
+  margin: 4px 0 0; font: 300 34px/1.12 var(--sgx-sans); letter-spacing: -.021em; color: var(--sgx-ink);
+}
+#surgxRoot .sgx-hero-head em {
+  font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
+}
+#surgxRoot .sgx-liv-hero .sgx-hero-tag { font-weight: 500; color: var(--sgx-muted); }
+#surgxRoot .sgx-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+#surgxRoot .sgx-stat {
+  background: var(--sgx-surface); border: 1px solid var(--sgx-line); border-radius: 20px;
+  padding: 14px 14px 12px; box-sizing: border-box;
+}
+#surgxRoot .sgx-statn {
+  display: block; font: 300 30px/1.05 var(--sgx-sans); letter-spacing: -.02em;
+  color: var(--sgx-ink); font-variant-numeric: tabular-nums;
+}
+#surgxRoot .sgx-statl { display: block; margin-top: 3px; font: 600 12.5px/1.3 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-statbar {
+  display: block; margin-top: 10px; height: 4px; border-radius: 999px;
+  background: var(--sgx-surface-2); overflow: hidden;
+}
+#surgxRoot .sgx-statbar i { display: block; height: 100%; border-radius: 999px; background: var(--sgx-steel); }
+#surgxRoot .sgx-seclabel-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+#surgxRoot .sgx-secmeta { flex: 0 0 auto; font: 600 12.5px/1.3 var(--sgx-sans); color: var(--sgx-muted); font-variant-numeric: tabular-nums; }
+#surgxRoot .sgx-godisc {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font: 600 15px/1 var(--sgx-sans);
+  background: var(--sgx-steel-soft); color: var(--sgx-steel);
+}
+#surgxRoot .sgx-liv { animation: sgx-liv-in .55s var(--sgx-ease) both; animation-delay: var(--sgx-d, 0ms); }
+@keyframes sgx-liv-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-liv { animation: none; }
+}

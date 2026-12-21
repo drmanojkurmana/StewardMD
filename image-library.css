@@ -115,6 +115,15 @@ body.dark .igl-vprog{background:rgba(235,235,245,.32);box-shadow:inset 0 1px 0 r
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .igl-vimg{will-change:transform;max-width:100%;max-height:100%;object-fit:contain;border-radius:24px;box-shadow:0 24px 60px rgba(24,26,30,.28),0 4px 16px rgba(24,26,30,.14);transition:transform 160ms ease-out;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 body.dark .igl-vimg{box-shadow:0 24px 60px rgba(0,0,0,.65),0 4px 16px rgba(0,0,0,.4)}
+/* Animation loading: a clean orb only. No PrepNucleus watermark/logo over a blank stage while the clip
+   loads (owner 2026-12-21); the mark returns with the picture once it is playing. */
+.igl-anim-orb{position:absolute;z-index:2;left:50%;top:calc(50% + 40px);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+  background:var(--igl-ink);opacity:0;pointer-events:none;transform:scale(.82);
+  transition:opacity 220ms ease,transform 220ms ease}
+.igl-vstage.igl-anim-loading .igl-anim-orb{opacity:.9;transform:scale(1);animation:igl-anim-pulse 1100ms ease-in-out infinite}
+.igl-vstage.igl-anim-loading .smd-wm{opacity:0!important}
+@keyframes igl-anim-pulse{0%,100%{transform:scale(1)}50%{transform:scale(.86)}}
+@media (prefers-reduced-motion:reduce){.igl-vstage.igl-anim-loading .igl-anim-orb{animation:none}}
 .igl-vedge{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--igl-ink);
   background:var(--igl-glass);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);
   border:1px solid var(--igl-glass-brd);box-shadow:var(--igl-glass-hi),0 8px 22px rgba(24,26,30,.22);
@@ -186,3 +195,154 @@ body.dark .igl-media-box.kb-fig-loading{background:rgba(255,255,255,.08)}
 .igl-inl-one .igl-strip-it img{height:auto;aspect-ratio:auto;max-height:300px;object-fit:contain}
 .igl-inl-one .igl-strip-t{-webkit-line-clamp:3}
 .igl-vmeta .smd-attrib button,.igl-vmeta button.smd-attrib{background:transparent;border:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+
+/* Unslop v2 Image Library (owner 2026-12-21, skill: unslop by Damir Sokolovsky,
+   CC BY 4.0). Direction: exact, calm, archival. World = a labelled plate index
+   in a textbook. One rich moment: the plate of the day, a real picture shown
+   whole on a white plate. Chrome quiet neutral, hairlines, sentence case,
+   SF 400/500/600, static tabular counts, plain chevrons, plain X with no disc
+   aligned to the search icon inset, typing repaints in place with no swipe.
+   No gradient, glow, pastel tiles, count-up or italic. Viewer untouched. */
+.igl-overlay{--igl-bg:#f6f6f4;--igl-surface:#fff;--igl-plate:#fff;--igl-ink:#1c1e22;--igl-ink2:#5a6068;--igl-line:rgba(28,30,34,.09);--igl-fill:rgba(28,30,34,.06);background:var(--igl-bg);color:var(--igl-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Arial,sans-serif}
+body.dark .igl-overlay,body.v3-dark .igl-overlay{--igl-bg:#101214;--igl-surface:#1a1d20;--igl-plate:#fff;--igl-ink:#eceff3;--igl-ink2:#a7b0ba;--igl-line:rgba(236,239,243,.1);--igl-fill:rgba(236,239,243,.08);background:var(--igl-bg);color:var(--igl-ink)}
+.igl-bar{min-height:52px;gap:4px;padding:calc(4px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));border-bottom:1px solid var(--igl-line);background:var(--igl-bg)}
+body.dark .igl-bar,body.v3-dark .igl-bar{background:var(--igl-bg);border-color:var(--igl-line)}
+.igl-back{min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;font-size:26px;font-weight:400;color:var(--igl-ink)}
+.igl-title{font-size:20px;font-weight:600;letter-spacing:-.014em}
+.igl-count{font-size:13px;color:var(--igl-ink2);font-variant-numeric:tabular-nums}
+.igl-body{padding:16px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.igl-intro{font-size:15px;line-height:1.47;color:var(--igl-ink2);margin:0 0 16px;max-width:640px}
+body.dark .igl-intro{color:var(--igl-ink2)}
+/* Plate of the day: the one moment. Picture whole (contain), never cropped. */
+.igl-plate{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;width:100%;margin:0 0 16px;padding:12px;border:0;border-radius:16px;background:var(--igl-surface);color:var(--igl-ink);text-align:left;cursor:pointer;font:inherit}
+.igl-plate-img{grid-column:1/span 2;display:block;height:168px;border-radius:10px;background:var(--igl-plate);overflow:hidden}
+.igl-plate-img img{width:100%;height:100%;object-fit:contain;display:block;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.igl-plate-cap{grid-column:1;display:flex;flex-direction:column;gap:2px;padding:12px 4px 4px;min-width:0}
+.igl-plate-lab{font-size:13px;font-weight:500;color:var(--igl-ink2)}
+.igl-plate-name{font-size:20px;font-weight:600;letter-spacing:-.014em;line-height:1.25}
+.igl-plate-meta{font-size:13px;color:var(--igl-ink2);font-variant-numeric:tabular-nums}
+.igl-plate .igl-chev{grid-column:2;padding-right:4px}
+.igl-chev{font-size:20px;line-height:1;color:var(--igl-ink2)}
+/* Search: prominent field + button on home, same field in grid tools.
+   Plain X, no disc, right inset equals the search icon inset (14px). */
+.igl-homesearch{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 12px}
+.igl-search{position:relative;display:flex;align-items:center}
+.igl-search-ic{position:absolute;left:14px;color:var(--igl-ink2);pointer-events:none;flex:none}
+.igl-homeq,.igl-q{width:100%;min-height:52px;padding:12px 44px 12px 42px;border:0;border-radius:14px;background:var(--igl-fill);color:var(--igl-ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.igl-homeq::-webkit-search-cancel-button,.igl-q::-webkit-search-cancel-button{display:none}
+body.dark .igl-q,body.v3-dark .igl-q{background:var(--igl-fill);border:0}
+.igl-clearq{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:var(--igl-ink2);font-size:22px;line-height:1;cursor:pointer;padding:0}
+.igl-clearq[hidden]{display:none}
+.igl-searchbtn{min-height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--igl-ink);color:var(--igl-bg);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.igl-filters{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:8px;margin:0 0 8px}
+.igl-filter{display:flex;flex-direction:column;gap:4px;min-width:0}
+.igl-filter span{font-size:13px;font-weight:500;color:var(--igl-ink2);padding-left:2px}
+.igl-filter select{width:100%;min-height:44px;padding:10px 28px 10px 12px;border:0;border-radius:12px;background:var(--igl-surface);color:var(--igl-ink);font:inherit;font-size:14px;font-weight:500;text-overflow:ellipsis}
+.igl-searchmeta{font-size:13px;color:var(--igl-ink2);margin:0 0 24px;font-variant-numeric:tabular-nums}
+.igl-tools{padding:12px max(16px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left));background:var(--igl-bg);border-bottom:1px solid var(--igl-line)}
+body.dark .igl-tools,body.v3-dark .igl-tools{background:var(--igl-bg);border-color:var(--igl-line)}
+.igl-tools .igl-q{min-height:48px}
+.igl-chips{gap:16px;padding:8px 0}
+.igl-chiplab{font-size:13px;font-weight:500;color:var(--igl-ink2)}
+.igl-chip{min-height:44px;padding:8px 12px;border:1px solid var(--igl-line);border-radius:999px;background:transparent;font-size:13px;font-weight:500;color:var(--igl-ink)}
+body.dark .igl-chip{border-color:var(--igl-line)}
+.igl-chip.on{background:var(--igl-ink);border-color:var(--igl-ink);color:var(--igl-bg)}
+/* Recently opened: real, this device only. Quiet text chips, no tiles. */
+.igl-sect{font-size:15px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px;color:var(--igl-ink)}
+.igl-recent{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.igl-recent-it{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border:0;border-radius:999px;background:var(--igl-surface);color:var(--igl-ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.igl-recent-it span{font-size:13px;color:var(--igl-ink2);font-variant-numeric:tabular-nums}
+/* Numbered systems index. */
+.igl-indexhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
+.igl-indexhead .igl-sect{margin:0}
+.igl-sort{display:inline-flex;padding:2px;border-radius:999px;background:var(--igl-fill)}
+.igl-sortb{min-height:36px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--igl-ink2);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.igl-sortb.on{background:var(--igl-surface);color:var(--igl-ink);font-weight:600}
+.igl-sysgrid{display:block;max-width:900px;background:var(--igl-surface);border-radius:16px;overflow:hidden}
+.igl-sys{display:grid;grid-template-columns:28px 56px 1fr auto auto;align-items:center;column-gap:12px;width:100%;min-height:72px;padding:8px 16px 8px 12px;border:0;border-bottom:1px solid var(--igl-line);border-radius:0;background:transparent;color:var(--igl-ink);text-align:left;cursor:pointer;font:inherit}
+body.dark .igl-sys,body.v3-dark .igl-sys{border-color:var(--igl-line);background:transparent}
+.igl-sys:last-child{border-bottom:0}
+.igl-sysnum{font-size:13px;color:var(--igl-ink2);font-variant-numeric:tabular-nums;text-align:right}
+.igl-sysimg{width:56px;height:52px;aspect-ratio:auto;border-radius:8px;background:var(--igl-plate);overflow:hidden}
+body.dark .igl-sysimg{background:var(--igl-plate)}
+.igl-sysimg img{object-fit:contain}
+.igl-sysname{font-size:16px;font-weight:500;letter-spacing:-.01em;padding:0;min-width:0}
+.igl-syscount{font-size:13px;color:var(--igl-ink2);padding:0;font-variant-numeric:tabular-nums;text-align:right}
+.igl-foot{font-size:13px;line-height:1.47;color:var(--igl-ink2);margin:16px 2px 0;max-width:640px}
+/* Grid: plates with captions. Typing repaints this in place; no swipe, no stagger. */
+.igl-grid{gap:12px}
+.igl-card{border:0;border-radius:16px;background:var(--igl-surface);padding:0 0 12px}
+body.dark .igl-card,body.v3-dark .igl-card{background:var(--igl-surface);border:0}
+.igl-thumb{background:var(--igl-plate);border-bottom:1px solid var(--igl-line)}
+body.dark .igl-thumb{background:var(--igl-plate);border-color:var(--igl-line)}
+.igl-cardt{font-size:14px;font-weight:500;padding:10px 12px 0}
+.igl-cardf{font-size:12px;color:var(--igl-ink2);padding:4px 12px 0}
+.igl-more{min-height:48px;margin-top:16px;border:0;border-radius:14px;background:var(--igl-surface);color:var(--igl-ink);font-size:15px;font-weight:600}
+body.dark .igl-more{color:var(--igl-ink)}
+.igl-plate:focus-visible,.igl-sys:focus-visible,.igl-searchbtn:focus-visible,.igl-recent-it:focus-visible,.igl-sortb:focus-visible{outline:3px solid var(--igl-ink);outline-offset:-3px}
+.igl-homeq:focus-visible,.igl-q:focus-visible,.igl-filter select:focus-visible{outline:3px solid var(--igl-ink);outline-offset:2px}
+button:active.igl-sys,button:active.igl-plate,button:active.igl-recent-it{opacity:.72;transform:none}
+@media (max-width:360px){.igl-filters{grid-template-columns:1fr 1fr}.igl-filter:last-child{grid-column:1/span 2}.igl-sys{grid-template-columns:24px 48px 1fr auto auto;column-gap:8px;padding-right:12px}.igl-sysimg{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){button:active.igl-sys,button:active.igl-plate,button:active.igl-recent-it{opacity:1}}
+
+/* Unslop v3 loading orb (owner 2026-12-21): clean solid orb only, no rings,
+   no glow, no PrepNucleus watermark/logo/text while loading. Skeleton plate
+   holds the exact frame so nothing shifts; picture fades in once loaded. */
+.igl-plate-img,.igl-sysimg,.igl-thumb{position:relative}
+.igl-plate-img:not(.igl-loaded),.igl-sysimg:not(.igl-loaded),.igl-thumb:not(.igl-loaded){background:var(--igl-fill)}
+.igl-plate-img img,.igl-sysimg img,.igl-thumb img{opacity:0;transition:opacity 240ms ease}
+.igl-plate-img.igl-loaded img,.igl-sysimg.igl-loaded img,.igl-thumb.igl-loaded img{opacity:1}
+.igl-thumb:not(.igl-loaded) .smd-wm{opacity:0;visibility:hidden}
+.igl-thumb.igl-loaded .smd-wm{opacity:1;visibility:visible;transition:opacity 240ms ease}
+.igl-orb{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--igl-ink2);pointer-events:none;animation:igl-orb-pulse 900ms ease-in-out infinite}
+.igl-plate-img .igl-orb{width:18px;height:18px;margin:-9px 0 0 -9px}
+.igl-sysimg .igl-orb{width:10px;height:10px;margin:-5px 0 0 -5px}
+.igl-loaded .igl-orb{display:none}
+@keyframes igl-orb-pulse{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1);opacity:1}}
+.igl-skel{display:flex;flex-direction:column;gap:10px;padding:0 0 12px;border-radius:16px;background:var(--igl-surface);overflow:hidden}
+.igl-skel-plate{position:relative;display:block;aspect-ratio:4/3;background:var(--igl-fill);border-bottom:1px solid var(--igl-line)}
+.igl-skel-line{display:block;height:12px;margin:0 12px;border-radius:6px;background:var(--igl-fill)}
+.igl-skel-line2{width:52%}
+@media (prefers-reduced-motion:reduce){
+  .igl-orb{animation:none;opacity:.7;transform:none}
+  .igl-plate-img img,.igl-sysimg img,.igl-thumb img,.igl-thumb.igl-loaded .smd-wm{transition:none}
+}
+
+/* Expanded search (owner correction 2026-12-21): home top search icon only;
+   tap expands the full field (plain X aligned to icon inset) with filters
+   inside the expanded panel. No always-on search bar on home. */
+.igl-searchicon{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--igl-ink);cursor:pointer;padding:0}
+.igl-searchicon[hidden]{display:none}
+.igl-searchicon:focus-visible{outline:3px solid var(--igl-ink);outline-offset:-3px}
+.igl-expandsearch{margin:0 0 20px}
+.igl-expandsearch[hidden]{display:none}
+.igl-expandsearch .igl-homesearch{grid-template-columns:1fr;margin:0 0 12px}
+.igl-expandsearch .igl-searchbtn{width:100%;margin-top:4px}
+.igl-expandsearch .igl-searchmeta{margin:0 0 4px}
+
+/* Unslop v4 rotate (owner 2026-12-21): horizontal pictures and animations
+   get a rotate button in the viewer bar. Landscape full screen hides the
+   caption card and progress, stage fills the phone, black ground. Where
+   fullscreen + orientation lock are unavailable (iOS WKWebView) the whole
+   viewer is turned with CSS and the user turns the phone; pinch, pan,
+   double-tap and swipe are remapped in JS and keep working. */
+.igl-viewer{transition:transform 320ms cubic-bezier(.23,1,.32,1)}
+.igl-viewer:not(.igl-can-rotate) .igl-vrotate,.igl-viewer:not(.igl-can-rotate) .igl-vsep-rot{display:none}
+.igl-viewer.igl-can-rotate .igl-vbar{grid-template-columns:52px 1px minmax(0,1fr) 1px 52px 1px 52px}
+.igl-vrotate[aria-pressed="true"]{background:var(--igl-press)}
+.igl-viewer.igl-landscape{background:#000}
+.igl-viewer.igl-landscape .igl-vamb,.igl-viewer.igl-landscape .igl-vtint{display:none}
+.igl-viewer.igl-landscape .igl-vmeta,.igl-viewer.igl-landscape .igl-vprog{display:none}
+.igl-viewer.igl-landscape .igl-vstage{padding:calc(76px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.igl-viewer.igl-landscape .igl-vimg{border-radius:12px;box-shadow:none}
+.igl-viewer.igl-landscape .igl-vzoom{top:calc(76px + env(safe-area-inset-top))}
+/* CSS-rotate fallback: laid out landscape, turned 90deg on a portrait phone.
+   Safe-area insets are physical, so inside the turned frame use plain
+   margins; the bar and stage keep clear of the notch side by the 16px. */
+.igl-viewer.igl-cssrot{position:fixed;inset:auto;top:0;left:0;width:100dvh;height:100dvw;transform:rotate(90deg) translateY(-100%);transform-origin:top left;z-index:2147483000}
+.igl-viewer.igl-cssrot .igl-vbar{top:12px;left:16px;right:16px}
+.igl-viewer.igl-cssrot .igl-vstage{padding:76px 16px 16px}
+.igl-viewer.igl-cssrot .igl-vedge-l{left:16px}
+.igl-viewer.igl-cssrot .igl-vedge-r{right:16px}
+.igl-viewer.igl-cssrot .igl-vzoom{top:76px}
+@media (prefers-reduced-motion:reduce){.igl-viewer{transition:none}}

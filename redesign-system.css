@@ -1073,9 +1073,10 @@ html body.rds-on #csOverlay, html body.rds-on #eceOverlay, html body.rds-on #abg
    tile (access code, tester flag, Physician Pro early access) and cannot be dismissed. */
 #homeV2.rnav .rnav-tile { position: relative; }
 #homeV2.rnav .rnav-tile-beta {
-  position: absolute; top: 6px; right: 6px; z-index: 2;
-  font: 800 9px/1 var(--rds-font); letter-spacing: .06em; text-transform: uppercase;
-  padding: 3px 5px; border-radius: 999px; color: #7a4a00; background: #ffd27a; border: 1px solid rgba(0,0,0,.08);
+  position: absolute; top: 4px; right: 4px; z-index: 2; max-width: calc(100% - 8px);
+  font: 800 9px/1 var(--rds-font); letter-spacing: .05em; text-transform: uppercase;
+  padding: 2px 5px; border-radius: 999px; color: #7a4a00; background: #ffd27a; border: 1px solid rgba(0,0,0,.08);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 /* ── APP SHELL FEEL (owner, 2026-09-24: "gives me html vibes, not an app feel") ──────────────────
@@ -1430,7 +1431,7 @@ html:not(.no-native-feel) .tl-box:focus-within { border-color: color-mix(in srgb
 /* v89 Restored Home Premium Polish (owner 03:25 IST, fixed version): smooth fade scrim behind floating pill nav + bottom scroll clearance
  * so Clinical Tools icons dissolve cleanly instead of getting chopped underneath the floating tabbar.
  * Never override #homeV2.rnav position (keeps floating nav bar pinned cleanly at the bottom). */
-#homeV2.rnav .rnav-stack { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+#homeV2.rnav .rnav-stack { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important; }
 #homeV2.rnav .hrf-tabbar::before { content: none; }
 #homeV2.rnav::after {
   content: "";
@@ -1448,3 +1449,45 @@ body.dark #homeV2.rnav::after {
 }
 /* Ensure Ask MaiK bottom sphere stays crisp above the fade scrim. */
 #homeV2#homeV2#homeV2.rnav .hrf-tabbar { z-index: 6; }
+
+/* Home tile geometry guard (tilefix1). ResearchMD was clipped to 41x41 on the phone
+ * (v115) and the same collapse then hit the local_hospital tile (Hospital / Scheme
+ * Search): squashed badge, title and subtitle clipped away. The v115 guard covered
+ * ResearchMD only, so the next tile broke the same way. Cover EVERY plain tool tile
+ * in the Clinical Tools grids (graphic kx/fx/tx tiles keep their own layout):
+ * full grid-cell width, auto height, 70x70 badge that cannot flex-shrink, and a
+ * title/subtitle that cannot be clipped. Geometry only: colours, card material,
+ * border and shadow stay with the appearance rules. */
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 4px 2px !important;
+}
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-badge {
+  width: 70px !important;
+  height: 70px !important;
+  flex: 0 0 70px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+#homeV2#homeV2.rnav .rnav-tile[data-act="research"] .rnav-badge svg.rmd-tile-mark {
+  display: block !important;
+  width: 24px !important;
+  height: 30px !important;
+  color: #fff !important;
+  fill: #fff !important;
+}
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-tile-tt,
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-tile-sub {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: static !important;
+}

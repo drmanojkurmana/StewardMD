@@ -44,12 +44,6 @@
   var startBusy = false;
   var phase1RouteResult = null;
   var phase1SelectedStudyType = "";
-  var pilotInviteOpen = false;
-  var pilotInviteRole = "pg_thesis_resident";
-  var pilotInviteObj = null;
-  var pilotInviteReveal = false;
-  var pilotInviteNotice = "";
-
   var START_CHOICES = [
     {
       key: "topic",
@@ -293,35 +287,6 @@
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="check-gap">Check gap first</button>');
     h.push('  </div>');
 
-    // Pilot invite readiness (tokens masked by default; real human pilots remain 0/3 until external completion).
-    h.push('  <details class="rmd-card" data-rmd="pilot-invite-card"' + (pilotInviteOpen ? ' open' : '') + ' style="margin-bottom:14px;">');
-    h.push('    <summary class="rmd-disclosure-summary"><span>Pilot invite readiness (external doctors: 0/3)</span>' + (SMD.icon ? SMD.icon("chevron", 18).replace('aria-hidden="true"', 'class="rmd-disclosure-chev" aria-hidden="true"') : '') + '</summary>');
-    h.push('    <div style="margin-top:8px;display:grid;gap:8px;font-size:12.5px;">');
-    h.push('      <p class="rmd-muted" style="margin:0;">Create a one-tap pilot invite link for a colleague. Tokens stay hidden on screen unless you tap Reveal.</p>');
-    h.push('      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">');
-    h.push('        <select id="rmd_hub_pilot_role" class="rmd-input" aria-label="Pilot persona role" style="flex:1 1 170px;min-height:40px;">');
-    h.push('          <option value="pg_thesis_resident"' + (pilotInviteRole === "pg_thesis_resident" ? ' selected' : '') + '>PG Thesis Resident</option>');
-    h.push('          <option value="faculty_low_research"' + (pilotInviteRole === "faculty_low_research" ? ' selected' : '') + '>Faculty (Cohort)</option>');
-    h.push('          <option value="sr_curious_no_prospero"' + (pilotInviteRole === "sr_curious_no_prospero" ? ' selected' : '') + '>SR Reviewer (no PROSPERO)</option>');
-    h.push('        </select>');
-    h.push('        <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="hub-create-pilot-invite" style="min-height:40px;">Create pilot invite</button>');
-    h.push('      </div>');
-    if (pilotInviteNotice) {
-      h.push('      <div class="rmd-banner rmd-banner-info" role="status">' + esc(pilotInviteNotice) + '</div>');
-    }
-    if (pilotInviteObj) {
-      var shownUrl = pilotInviteReveal ? pilotInviteObj.inviteUrl : (String(pilotInviteObj.inviteUrl || "").split("?")[0] + "?rmd_pilot_invite=[REDACTED]&route=" + encodeURIComponent(pilotInviteObj.routeKey || "thesis"));
-      h.push('      <div style="padding:8px 10px;border:1px solid var(--rmd-line);border-radius:8px;background:var(--rmd-bg,#f7f4ec);display:grid;gap:6px;">');
-      h.push('        <div style="font-family:monospace;font-size:11px;overflow-wrap:anywhere;">' + esc(shownUrl) + '</div>');
-      h.push('        <div style="display:flex;gap:6px;flex-wrap:wrap;">');
-      h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="hub-toggle-pilot-invite">' + (pilotInviteReveal ? 'Hide' : 'Reveal') + '</button>');
-      h.push('          <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="hub-copy-pilot-invite">Copy link</button>');
-      h.push('        </div>');
-      h.push('      </div>');
-    }
-    h.push('    </div>');
-    h.push('  </details>');
-
     // Phase 1 Additive 5-Question Plain-English Route Recommender + Journal Limit Loader
     if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
       var p1Qs = SMD.phase1.INTAKE_QUESTIONS;
@@ -513,7 +478,7 @@
       h.push('        </div>');
       h.push('        <div class="rmd-field">');
       h.push('          <label for="rmd_proj_type">Study Design <span class="rmd-req">*</span></label>');
-      h.push('          <select id="rmd_proj_type" name="studyType" required>');
+      h.push('          <select id="rmd_proj_type" name="studyType" required style="min-height:48px;font-size:16px;">');
       h.push('            <option value=""' + (!phase1SelectedStudyType ? ' selected' : '') + '>Choose study design...</option>');
       h.push('            <option value="Cross-Sectional / Master Chart Study"' + (phase1SelectedStudyType === "Cross-Sectional / Master Chart Study" ? ' selected' : '') + '>Ward Excel / Master Chart (STROBE)</option>');
       h.push('            <option value="Cohort study"' + (phase1SelectedStudyType === "Cohort study" ? ' selected' : '') + '>Cohort Study (STROBE)</option>');
@@ -539,6 +504,9 @@
       h.push('          <label for="rmd_proj_q">Research Question (PICO)</label>');
       h.push('          <textarea id="rmd_proj_q" name="researchQuestion" rows="4" maxlength="2000" placeholder="P: Heart failure; I: SGLT2i; C: Placebo; O: Death or hospitalization"></textarea>');
       h.push('        </div>');
+      var initConfirmLabel = phase1SelectedStudyType ? esc(phase1SelectedStudyType) : "Not selected yet (tap Study Design above)";
+      var initConfirmBg = phase1SelectedStudyType ? "background:#eef5fc;border:1px solid #b8d3ee;color:#1b4965;" : "background:#fff7e6;border:1px solid #f0cf85;color:#7a4f01;";
+      h.push('        <div id="rmd_proj_type_confirm" data-rmd-design-confirm="1" role="status" aria-live="polite" style="font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;margin-bottom:6px;' + initConfirmBg + '">Design to create: <strong>' + initConfirmLabel + '</strong>' + (phase1SelectedStudyType ? ' (tap Study Design above to change)' : '') + '</div>');
       h.push('        <div id="rmdProjCreateErr" data-rmd-create-err-box="1"></div>');
       h.push('        <div class="rmd-modal-footer" data-rmd-create-footer="1">');
       h.push('          <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="create-project-cancel">Cancel</button>');
@@ -638,9 +606,30 @@
       };
     }
 
+    function updateDesignConfirm(selEl) {
+      var cEl = container.querySelector("#rmd_proj_type_confirm");
+      if (!cEl || !selEl) return;
+      var v = String(selEl.value || "").trim();
+      if (!v) {
+        cEl.style.background = "#fff7e6";
+        cEl.style.borderColor = "#f0cf85";
+        cEl.style.color = "#7a4f01";
+        cEl.innerHTML = 'Design to create: <strong>Not selected yet (tap Study Design above)</strong>';
+        return;
+      }
+      var opt = selEl.options && selEl.selectedIndex >= 0 ? selEl.options[selEl.selectedIndex] : null;
+      var label = opt && opt.textContent ? opt.textContent.trim() : v;
+      cEl.style.background = "#eef5fc";
+      cEl.style.borderColor = "#b8d3ee";
+      cEl.style.color = "#1b4965";
+      cEl.innerHTML = 'Design to create: <strong>' + esc(label) + '</strong> (tap Study Design above to change)';
+    }
+
     var typeSelGuide = container.querySelector("#rmd_proj_type");
     if (typeSelGuide) {
+      updateDesignConfirm(typeSelGuide);
       typeSelGuide.onchange = function () {
+        updateDesignConfirm(this);
         var gEl = container.querySelector("#rmd_proj_type_guide");
         if (!gEl) return;
         var v = String(this.value || "");
@@ -658,6 +647,19 @@
           gEl.innerHTML = '<span>Selected: <strong>' + esc(v) + '</strong>. You can switch later using the 5-question route picker.</span>';
         }
       };
+    }
+
+    function scrollCreateErrIntoView(formEl, errEl) {
+      var card = formEl && formEl.closest ? formEl.closest(".rmd-modal-card") : null;
+      var doScroll = function () {
+        if (card) {
+          card.scrollTop = card.scrollHeight;
+        } else if (errEl && typeof errEl.scrollIntoView === "function") {
+          errEl.scrollIntoView({ block: "end" });
+        }
+      };
+      doScroll();
+      if (typeof setTimeout === "function") setTimeout(doScroll, 30);
     }
 
     // Submit new project form
@@ -678,7 +680,7 @@
         if (titleErr) {
           if (errBox) {
             errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-title-err="' + titleErr.code + '">' + esc(titleErr.message) + '</div>';
-            if (typeof errBox.scrollIntoView === "function") errBox.scrollIntoView({ block: "nearest" });
+            scrollCreateErrIntoView(form, errBox);
           }
           if (titleInput && titleInput.focus && !errBox) titleInput.focus();
           return false;
@@ -687,7 +689,7 @@
         if (!chosenType) {
           if (errBox) {
             errBox.innerHTML = '<div class="rmd-banner rmd-banner-warn" role="alert" data-rmd-type-err="missing">Please choose a study design above (for example, Ward Excel / Master Chart or Cohort Study). Not sure? Tap "Not sure? Answer 5 plain questions".</div>';
-            if (typeof errBox.scrollIntoView === "function") errBox.scrollIntoView({ block: "nearest" });
+            scrollCreateErrIntoView(form, errBox);
           }
           if (typeInput && typeInput.focus && !errBox) typeInput.focus();
           return false;
@@ -764,51 +766,6 @@
     if (gapBtn) {
       gapBtn.onclick = function () {
         if (SMD.navigate) SMD.navigate("gap", {});
-      };
-    }
-
-    var pInvDetails = container.querySelector('[data-rmd="pilot-invite-card"]');
-    if (pInvDetails) {
-      pInvDetails.ontoggle = function () { pilotInviteOpen = !!this.open; };
-    }
-    var pInvCreate = container.querySelector('[data-rmd="hub-create-pilot-invite"]');
-    if (pInvCreate) {
-      pInvCreate.onclick = function () {
-        var rEl = container.querySelector("#rmd_hub_pilot_role");
-        pilotInviteRole = rEl ? String(rEl.value || "pg_thesis_resident") : "pg_thesis_resident";
-        var routeMap = { pg_thesis_resident: "thesis", faculty_low_research: "cohort", sr_curious_no_prospero: "sr" };
-        pilotInviteOpen = true;
-        pilotInviteReveal = false;
-        if (SMD.phase1 && typeof SMD.phase1.createPilotInviteLink === "function") {
-          pilotInviteObj = SMD.phase1.createPilotInviteLink({
-            personaRole: pilotInviteRole,
-            routeKey: routeMap[pilotInviteRole] || "thesis",
-            expiresInDays: 14
-          });
-          pilotInviteNotice = "Pilot invite ready (readiness only; link masked on screen). Real human pilots stay 0/3 until an external doctor completes unaided.";
-        } else {
-          pilotInviteNotice = "Pilot invite helper is still loading. Try again in a moment.";
-        }
-        renderProjects(container);
-      };
-    }
-    var pInvToggle = container.querySelector('[data-rmd="hub-toggle-pilot-invite"]');
-    if (pInvToggle) {
-      pInvToggle.onclick = function () {
-        pilotInviteOpen = true;
-        pilotInviteReveal = !pilotInviteReveal;
-        renderProjects(container);
-      };
-    }
-    var pInvCopy = container.querySelector('[data-rmd="hub-copy-pilot-invite"]');
-    if (pInvCopy) {
-      pInvCopy.onclick = function () {
-        pilotInviteOpen = true;
-        if (pilotInviteObj && pilotInviteObj.inviteUrl && G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
-          G.navigator.clipboard.writeText(pilotInviteObj.inviteUrl).catch(function () {});
-        }
-        pilotInviteNotice = "Pilot invite link copied to clipboard (masked on screen).";
-        renderProjects(container);
       };
     }
 

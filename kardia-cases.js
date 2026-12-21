@@ -137,7 +137,11 @@
   function esc(s) { return I ? I.esc(s) : String(s == null ? "" : s); }
   function pro() { try { return !!(G.SMD_PRO && G.SMD_PRO.isProSync && G.SMD_PRO.isProSync()); } catch (e) { return false; } }
   function level() { try { var p = st && st.prefs; return p && p.klevel ? p.klevel : "mbbs"; } catch (e) { return "mbbs"; } }
-  function repaint(focusSel) { if (S.nav) S.nav(focusSel); else if (hostRef && hostRef._render) hostRef._render(focusSel); }
+  function repaint(focusSel) {
+    if (S.nav) S.nav(focusSel); else if (hostRef && hostRef._render) hostRef._render(focusSel);
+    /* Count-up runs on the case list only, never inside a case. */
+    if (!S.curId && typeof livelyCounts === "function") livelyCounts();
+  }
 
   function lessonTitle(lid) {
     var l = S.lix && S.lix.lessons && S.lix.lessons[lid];
@@ -213,6 +217,43 @@
   }
   function lockedAt(list, i) { return !pro() && level() === "mbbs" && i >= FREE_CASES; }
 
+  /* Lively Cases header: serif-italic headline, stagger and count-up of case
+     counts only. The ECG trace, vitals, values and diagnosis inside a case
+     are never animated; this header exists only on the case list. */
+  function livelyHeadHtml(list) {
+    var total = S.index && S.index.cases ? S.index.cases.length : list.length;
+    var attempted = list.filter(function (c) {
+      return st && st.store && st.store.sims && st.store.sims["case:" + c.id];
+    }).length;
+    function chip(n, label) {
+      return '<span><b class="sp-count" data-count="' + n + '">' + n + "</b> " + label + "</span>";
+    }
+    return '<section class="kc-lively kc-paper kc-paper--coral" aria-label="Cases"><p class="kc-lively-eye">ECG · Cases</p>' +
+      '<h1 class="kc-lively-h">Cases with <em class="sp-serif-i">clarity.</em></h1>' +
+      '<svg class="kc-paper-trace" viewBox="0 0 320 28" aria-hidden="true" focusable="false"><polyline points="0,18 52,18 62,18 70,10 78,22 86,4 94,24 100,18 150,18 160,12 168,18 220,18 228,18 236,10 244,22 252,4 260,24 266,18 320,18" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '<p class="sp-small">Whole patient cases at the level above. Work through the history, examination, ECG and echo, then write a structured report for marking.</p>' +
+      '<div class="kc-lively-stats">' + chip(total, "cases") + chip(list.length, "at this level") +
+      chip(attempted, "attempted") + "</div></section>";
+  }
+  function livelyCounts() {
+    if (!I || !I.root) return;
+    var root = I.root(); if (!root || !root.querySelectorAll) return;
+    var els = root.querySelectorAll(".kc-lively .sp-count[data-count]");
+    var reduced = G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    Array.prototype.forEach.call(els, function (el) {
+      var target = +el.getAttribute("data-count") || 0;
+      if (reduced || !G.requestAnimationFrame) { el.textContent = String(target); return; }
+      var t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 700); k = 1 - Math.pow(1 - k, 3);
+        el.textContent = String(Math.round(target * k));
+        if (k < 1) G.requestAnimationFrame(step);
+      }
+      el.textContent = "0"; G.requestAnimationFrame(step);
+    });
+  }
+
   function listHtml() {
     var head = '<h2 class="sp-h2">Cases</h2><p class="sp-small">Whole patient cases at the level above. Work through the history, examination, ECG and echo, then write a structured report for marking.</p>';
     if (S.err && !S.index) {
@@ -231,7 +272,7 @@
       return I.row("kcase-open", ' data-id="' + esc(c.id) + '"', I.tile("folder"), esc(c.title), esc(sub), line);
     }).join("");
     var note = pro() ? "" : '<div class="krd-note">' + I.ico("lock") + '<span>The first ' + FREE_CASES + ' cases at MBBS are free. The full case library is part of StewardMD Pro.</span></div>';
-    return head + '<ul class="sp-rows">' + rows + "</ul>" + note;
+    return livelyHeadHtml(list) + '<ul class="sp-rows kc-lively-rows kc-paper kc-paper--coral">' + rows + "</ul>" + note;
   }
 
   function vitalsHtml(v) {

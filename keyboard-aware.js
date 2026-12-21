@@ -11,7 +11,12 @@
  * reasoning) are left alone: after their own handling nothing is covered and this does nothing.
  * Uses window.visualViewport (the part the user can see); a no-op where it does not exist or where
  * the web view itself resizes (then the viewport shrinks with the keyboard and nothing is covered).
- * Kill switch: localStorage smd_kb_aware=0. */
+ * Kill switch: localStorage smd_kb_aware=0.
+ *
+ * iOS accessory bar: WKWebView shows a form-accessory bar (^ v tick) above the keyboard with the
+ * app background behind it, leaving a dark band between composer and keyboard. Hidden via the
+ * Capacitor Keyboard plugin (setAccessoryBarVisible false) at boot and on first focus, guarded so
+ * it is a no-op until a native build ships the plugin. Opt back in: localStorage smd_accessory_bar=1. */
 (function () {
   "use strict";
   // How much of the layout viewport the keyboard covers.
@@ -30,6 +35,27 @@
   if (typeof window === "undefined") return;
   try { if (localStorage.getItem("smd_kb_aware") === "0") return; } catch (e) {}
   window.SMD_KB_SEAM = seam;
+
+  // Hide the iOS WKWebView form-accessory bar (^ v tick). Native iOS only; no-op elsewhere and
+  // until @capacitor/keyboard ships in a store build (OTA alone cannot add a native plugin).
+  var barHidden = false, barPending = false;
+  function hideAccessoryBar() {
+    if (barHidden || barPending) return;
+    try { if (localStorage.getItem("smd_accessory_bar") === "1") return; } catch (e) {}
+    try {
+      var C = window.Capacitor;
+      if (!C || !C.Plugins || !C.Plugins.Keyboard || !C.Plugins.Keyboard.setAccessoryBarVisible) return;
+      if (C.isPluginAvailable && !C.isPluginAvailable("Keyboard")) return;
+      var plat = C.getPlatform ? C.getPlatform() : "";
+      if (plat && plat !== "ios") return;
+      barPending = true;
+      var r = C.Plugins.Keyboard.setAccessoryBarVisible({ isVisible: false });
+      if (r && r.then) r.then(function () { barHidden = true; barPending = false; },
+                              function () { barPending = false; });
+      else { barHidden = true; barPending = false; }
+    } catch (e) { barPending = false; }
+  }
+  hideAccessoryBar();
 
   var EDIT = "input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file]),textarea,[contenteditable=''],[contenteditable=true]";
   var moved = [];     // [{ el, prev }] bars we lifted
@@ -93,6 +119,7 @@
     }, rising ? 450 : 200);
   }
   document.addEventListener("focusin", function (e) {
+    hideAccessoryBar();   // retry every focus until native confirms (plugin registers late / OTA-first)
     if (!e.target || !e.target.matches || !e.target.matches(EDIT)) return;
     if (kb >= 60) setTimeout(nudgeField, 120);    // moving between fields with the keyboard already up
   }, true);

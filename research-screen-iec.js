@@ -71,14 +71,17 @@
     if (!store || !store.get || !projectId) return Promise.resolve("none");
     return store.get(projectId, "iec", "iec").then(function (v) {
       var rec = normRecord(v);
+      var refVal = String(rec.reference || "").trim();
+      if (rec.status === "approved" && (!refVal || checkJunkIecRef(refVal))) return "none";
+      if (rec.status === "waiver" && refVal && checkJunkIecRef(refVal)) return "none";
       return rec.status;
     }).catch(function () { return "none"; });
   }
 
   var st = null;
 
-  function freshState(pid, mode) {
-    return { pid: pid, mode: mode, container: null, rec: emptyRecord(), loading: true, error: null, saved: false };
+  function freshState(pid, altPid, mode) {
+    return { pid: pid, altPid: altPid || null, mode: mode, container: null, rec: emptyRecord(), loading: true, error: null, saved: false };
   }
 
   /* Journeys normalise the study type: casefile means a case study; with a
@@ -97,16 +100,33 @@
     var s = D.createElement("style");
     s.id = "rmdIecCss";
     s.textContent = [
-      "#researchMD .rmd-iec-packet { list-style: none; margin: 8px 0 0; padding: 0; }",
-      "#researchMD .rmd-iec-packet li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--rmd-line); min-height: 44px; }",
-      "#researchMD .rmd-iec-packet li:first-child { border-top: 0; }",
-      "#researchMD .rmd-iec-packet input[type=checkbox] { width: 22px; height: 22px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
-      "#researchMD .rmd-iec-packet label { font: 400 14px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-iec-savestatus { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 0; }",
+      "#researchMD .rmd-iec-screen { --rmd-sp-1: 6px; --rmd-sp-2: 10px; --rmd-sp-3: 14px; display: flex; flex-direction: column; gap: var(--rmd-sp-2); }",
+      "#researchMD .rmd-iec-screen .rmd-step-slim { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; margin: 0; border-radius: 12px; background: var(--rmd-acc-soft, #e4e9f8); border: 1px solid rgba(27, 65, 191, 0.18); font: 500 13px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-iec-screen .rmd-step-slim .rmd-next-line { margin: 0; font: 500 12px/1.3 var(--rmd-f); color: var(--rmd-mut); }",
+      "#researchMD .rmd-iec-screen .rmd-card { padding: 12px 14px; margin: 0; border-radius: 14px; }",
+      "#researchMD .rmd-iec-screen .rmd-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }",
+      "#researchMD .rmd-iec-screen .rmd-card-head h3 { margin: 0; font: 700 15px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-iec-screen .rmd-compact-banner { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; font: 500 13px/1.35 var(--rmd-f); }",
+      "#researchMD .rmd-iec-screen .rmd-how { margin-top: 6px; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-iec-screen .rmd-how summary { cursor: pointer; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
+      "#researchMD .rmd-iec-screen .rmd-how summary::-webkit-details-marker { display: none; }",
+      "#researchMD .rmd-iec-screen .rmd-how p { margin: 5px 0 0; color: var(--rmd-mut); }",
+      "#researchMD .rmd-iec-screen .rmd-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }",
+      "#researchMD .rmd-iec-screen .rmd-field { margin: 0; }",
+      "#researchMD .rmd-iec-screen .rmd-field label { display: block; margin: 0 0 4px; font: 600 12.5px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
+      "#researchMD .rmd-iec-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }",
+      "@media (max-width: 359px) { #researchMD .rmd-iec-row2 { grid-template-columns: 1fr; } }",
+      "#researchMD .rmd-iec-packet { list-style: none; margin: 6px 0 0; padding: 0; }",
+      "#researchMD .rmd-iec-packet li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rmd-line); min-height: 44px; }",
+      "#researchMD .rmd-iec-packet li:first-child { border-top: 0; padding-top: 2px; }",
+      "#researchMD .rmd-iec-packet input[type=checkbox] { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--rmd-acc); }",
+      "#researchMD .rmd-iec-packet label { font: 400 13.5px/1.35 var(--rmd-f); color: var(--rmd-ink); flex: 1 1 auto; }",
+      "#researchMD .rmd-iec-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-iec-savestatus { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); margin: 0; }",
       /* Shared base only forces 44px targets at iPad width and skips date inputs; scope phone fixes here. */
-      "#researchMD .rmd-iec-screen .rmd-btn, #researchMD .rmd-iec-screen label.rmd-btn { min-height: 44px; }",
-      "#researchMD .rmd-iec-screen input[type=text], #researchMD .rmd-iec-screen input[type=date], #researchMD .rmd-iec-screen select { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }",
-      "#researchMD .rmd-iec-screen input[type=date] { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; border: 1px solid var(--rmd-line); border-radius: 8px; padding: 9px 12px; font: 400 14.5px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }"
+      "#researchMD .rmd-iec-screen .rmd-btn, #researchMD .rmd-iec-screen label.rmd-btn { min-height: 40px; border-radius: 999px; }",
+      "#researchMD .rmd-iec-screen input[type=text], #researchMD .rmd-iec-screen input[type=date], #researchMD .rmd-iec-screen select { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border-radius: 10px; }",
+      "#researchMD .rmd-iec-screen input[type=date] { display: block; max-width: 100%; min-width: 0; -webkit-appearance: none; appearance: none; border: 1px solid var(--rmd-line); padding: 9px 10px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }"
     ].join("\n");
     D.head.appendChild(s);
   }
@@ -120,34 +140,63 @@
     var stepNo = idx >= 0 ? idx + 1 : 1;
     var stepCount = journey.length || 1;
     var nextLabel = nextName ? labelFor(nextName) : "continue when this step is ready";
-    var h = '<div class="rmd-step-banner" role="status">';
-    h += '<div class="rmd-step-line"><span class="rmd-step-text"><strong>Step ' + stepNo + ' of ' + stepCount + '</strong> ' + esc(labelFor(KEY)) + '</span></div>';
+    var h = '<div class="rmd-step-banner rmd-step-slim" role="status">';
+    h += '<span class="rmd-step-text"><strong>Step ' + stepNo + ' of ' + stepCount + '</strong> &middot; ' + esc(labelFor(KEY)) + '</span>';
+    h += '<span class="rmd-next-line">Next: ' + esc(nextLabel) + '</span>';
     h += '</div>';
-    h += '<p class="rmd-next-line">Next: ' + esc(nextLabel) + '</p>';
     return h;
   }
 
   function cleared() { return st.rec.status === "approved" || st.rec.status === "waiver"; }
 
-  var JUNK_IEC_RE = /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i;
+  var JUNK_IEC_RE = /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i;
   function checkJunkIecRef(val) {
     var s = String(val || "").trim();
     if (!s) return false;
-    return /(.)\1{4,}/.test(s) || /^(.)\1{2,}$/i.test(s) || JUNK_IEC_RE.test(s) || /\/0{3,}$/.test(s) || s.length < 4;
+    return /(.)\1{4,}/.test(s) || /^(.)\1{2,}$/i.test(s) || JUNK_IEC_RE.test(s) || /[\/_\s-]0{3,}$/.test(s) || s.length < 4;
   }
   SMD.isJunkIecRef = checkJunkIecRef;
 
   function ethicsAlertsHtml(rec) {
+    var mode = st ? st.mode : "study";
     var refVal = String((rec && rec.reference) || "").trim();
     var isJunkRef = checkJunkIecRef(refVal);
-    var out = "";
     if (rec && rec.status === "none" && refVal) {
-      out += '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1"><strong>Status mismatch:</strong> Status is "Not submitted" while an approval reference is filled. Clear the reference or select Approved / Waiver granted.</div>';
+      return '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-mismatch="1"><span><strong>Status mismatch:</strong> Clear the reference or change Status to Approved / Waiver granted.</span></div>';
     }
     if (isJunkRef) {
-      out += '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1"><strong>Check this reference ("' + esc(refVal) + '"):</strong> It looks like a placeholder or repeated-character entry. Enter the real letter number from your ethics committee (e.g. IEC/INST/2026/014), or leave it blank until issued. Never invent an IEC number.</div>';
+      return '<div class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1"><span><strong>Check reference ("' + esc(refVal) + '"):</strong> Enter your real IEC letter number (e.g. IEC/INST/2026/014) or leave blank.</span></div>';
     }
-    return out;
+    if (mode !== "report" && !(rec && (rec.status === "approved" || rec.status === "waiver"))) {
+      return '<div class="rmd-banner rmd-banner-warn" role="status"><span><strong>Approval needed:</strong> Prepare forms now; upload patient data only after IEC approval or waiver.</span></div>';
+    }
+    return "";
+  }
+
+  function singleBannerHtml() {
+    var howBody = st.mode === "report"
+      ? "Ask your ethics committee or HOD whether they need to review this case report; many institutions issue a permission or waiver letter. Patient consent is still needed."
+      : "Under ICMR 2017 guidelines, only the ethics committee can decide that a study is exempt; you cannot decide it yourself. Keep the signed approval or waiver letter for submission.";
+    var howHtml = '<details class="rmd-how"><summary>How?</summary><p>' + esc(howBody) + '</p></details>';
+    if (st.error) {
+      return SMD.p2 ? SMD.p2.errHtml(st.error, "iec-retry") : '<div class="rmd-banner rmd-banner-error rmd-compact-banner" role="alert">' + esc(st.error.message) + '</div>';
+    }
+    var hasRef = !!(st.rec.reference && st.rec.reference.replace(/^\s+|\s+$/g, ""));
+    var hasDate = !!(st.rec.date && st.rec.date.replace(/^\s+|\s+$/g, ""));
+    /* Main junk-ref / status-mismatch alerts take priority over the
+     * compact banner states below. */
+    var alert = ethicsAlertsHtml(st.rec);
+    if (alert && alert.indexOf("data-rmd-iec-") >= 0) return alert;
+    if (st.mode !== "report" && !cleared()) {
+      return '<div class="rmd-banner rmd-banner-warn rmd-compact-banner" role="status">Not approved yet. Prepare your packet now, and enter patient data only after ethics approval or a waiver.' + howHtml + '</div>';
+    }
+    if (cleared() && (!hasRef || !hasDate)) {
+      return '<div class="rmd-banner rmd-banner-warn rmd-compact-banner" role="status">Enter the committee\'s approval or waiver letter reference number and date below. Journals require both at submission.' + howHtml + '</div>';
+    }
+    if (cleared()) {
+      return '<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="status">Ethics clearance recorded. Keep the signed letter; journals ask for this reference number at submission.' + howHtml + '</div>';
+    }
+    return '<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="note">Case report: confirm with your ethics committee or HOD if a permission or waiver letter is needed.' + howHtml + '</div>';
   }
 
   function draw() {
@@ -161,26 +210,15 @@
       st.container.innerHTML = h.join("");
       return;
     }
-    var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-    if (proj && proj.tutorial && st.rec.status === "none" && String(st.rec.reference || "").trim() === "IEC/RMD/2026/041") {
+    h.push('<div class="rmd-card">');
+    var proj0 = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
+    if (proj0 && proj0.tutorial && st.rec.status === "none" && String(st.rec.reference || "").trim() === "IEC/RMD/2026/041") {
       st.rec.reference = "";
     }
-    h.push('<div class="rmd-card">');
-    h.push('<h3>Ethics committee</h3>');
     var refVal = String(st.rec.reference || "").trim();
     var isJunkRef = checkJunkIecRef(refVal);
-    h.push('<div id="rmdIecLiveAlerts">' + ethicsAlertsHtml(st.rec) + '</div>');
-    if (st.mode === "report") {
-      h.push('<div class="rmd-banner rmd-banner-info" role="note">Ask your ethics committee or HOD whether they need to review it; many institutions issue a permission or waiver letter. Patient consent is still needed.</div>');
-    } else {
-      h.push('<div class="rmd-banner rmd-banner-info" role="note">Under ICMR 2017 guidelines, only the ethics committee can decide that a study is exempt; you cannot decide it yourself.</div>');
-      if (!cleared()) {
-        h.push('<div class="rmd-banner rmd-banner-warn" role="status">The committee has not approved this study yet. Prepare your documents now, and enter patient data only after approval or a waiver.</div>');
-      }
-    }
-    if (st.error) {
-      h.push(SMD.p2 ? SMD.p2.errHtml(st.error, "iec-retry") : '<div class="rmd-banner rmd-banner-error" role="alert">' + esc(st.error.message) + '</div>');
-    }
+    h.push('<div class="rmd-card-head"><h3>Ethics committee</h3></div>');
+    h.push('<div id="rmdIecLiveAlerts">' + singleBannerHtml() + '</div>');
     h.push('<div class="rmd-form">');
     var sel = '<select id="rmdIecStatus" data-rmd-iec-field="status">';
     for (i = 0; i < STATUSES.length; i++) {
@@ -188,29 +226,34 @@
     }
     sel += '</select>';
     h.push('<div class="rmd-field"><label for="rmdIecStatus">Status</label>' + sel + '</div>');
+    h.push('<div class="rmd-iec-row2">');
     h.push('<div class="rmd-field"><label for="rmdIecRef">Approval or permission reference</label>');
-    h.push('<input type="text" id="rmdIecRef" data-rmd-iec-field="reference" value="' + esc(st.rec.reference) + '" autocomplete="off" placeholder="Letter number from the committee"></div>');
+    h.push('<input type="text" id="rmdIecRef" data-rmd-iec-field="reference" value="' + esc(st.rec.reference) + '" autocomplete="off" placeholder="Letter number from the committee">' +
+      '<div id="rmdIecRefAlert">' + (isJunkRef ? '<p class="rmd-banner rmd-banner-warn" role="status" style="margin:6px 0 0"><strong>Check this reference:</strong> Looks like a placeholder. Enter the real committee letter number (e.g. IEC/INST/2026/014) or leave blank.</p>' : "") + '</div></div>');
     h.push('<div class="rmd-field"><label for="rmdIecDate">Date on the letter</label>');
     h.push('<input type="date" id="rmdIecDate" data-rmd-iec-field="date" value="' + esc(st.rec.date) + '"></div>');
     h.push('</div>');
-    if (cleared() && !isJunkRef) {
-      h.push('<p class="rmd-muted" id="rmdIecKeepNote" role="status">Keep the letter. Journals will ask for this reference number at submission.</p>');
-    }
+    h.push('</div>');
     h.push('</div>');
 
     h.push('<div class="rmd-card">');
-    h.push('<h3>Packet checklist</h3>');
-    h.push('<p class="rmd-muted">' + (st.mode === "report" ? "If your committee asks for a packet, these are the usual documents." : "Tick each document as it is ready. The committee usually asks for all of these.") + '</p>');
+    h.push('<div class="rmd-card-head"><h3>Packet checklist</h3><span class="rmd-badge rmd-badge-soft">' + (function () { var c = 0; for (var k = 0; k < PACKET_ITEMS.length; k++) if (st.rec.packet[PACKET_ITEMS[k].key]) c++; return c + '/' + PACKET_ITEMS.length; })() + '</span></div>');
+    h.push('<p class="rmd-muted" style="margin:0;">' + (st.mode === "report" ? "If your committee asks for a packet, these are the usual documents." : "Tick each document as it is ready. The committee usually asks for all of these.") + '</p>');
     h.push('<ul class="rmd-iec-packet">');
+    var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
+    var journey = SMD.journeyFor ? SMD.journeyFor(proj) : [];
     for (i = 0; i < PACKET_ITEMS.length; i++) {
       item = PACKET_ITEMS[i];
       checked = st.rec.packet[item.key];
       if (checked) ready++;
-      h.push('<li><input type="checkbox" id="rmdIecPk' + i + '" data-rmd-iec-packet="' + item.key + '"' + (checked ? " checked" : "") + '><label for="rmdIecPk' + i + '">' + esc(item.label) + '</label></li>');
+      var jumpScreen = "";
+      var jumpLabel = "";
+      if (item.key === "protocol" && journey.indexOf("protocol") >= 0) { jumpScreen = "protocol"; jumpLabel = "Open Protocol"; }
+      else if ((item.key === "pisEn" || item.key === "pisLocal") && journey.indexOf("pubconsent") >= 0) { jumpScreen = "pubconsent"; jumpLabel = "Open Consent"; }
+      h.push('<li><input type="checkbox" id="rmdIecPk' + i + '" data-rmd-iec-packet="' + item.key + '"' + (checked ? " checked" : "") + '><label for="rmdIecPk' + i + '">' + esc(item.label) + '</label>' + (jumpScreen ? ' <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-iec-jump="' + jumpScreen + '" style="margin-left:auto;flex-shrink:0;">' + jumpLabel + '</button>' : "") + '</li>');
     }
     h.push('</ul>');
-    h.push('<p class="rmd-muted" role="status">' + ready + ' of ' + PACKET_ITEMS.length + ' ready</p>');
-    h.push('<p class="rmd-iec-savestatus" id="rmdIecSaveStatus" role="status" aria-live="polite">' + (st.saved ? "Saved on this phone." : "") + '</p>');
+    h.push('<div class="rmd-iec-foot"><span class="rmd-muted" role="status" style="margin:0;">' + ready + ' of ' + PACKET_ITEMS.length + ' ready</span><span class="rmd-iec-savestatus" id="rmdIecSaveStatus" role="status" aria-live="polite">' + (st.saved ? "Saved on this phone." : "") + '</span></div>');
     h.push('</div>');
     h.push('</div>');
     st.container.innerHTML = h.join("");
@@ -226,6 +269,9 @@
         st.error = { message: (res.warnings && res.warnings[0]) || "Could not save the ethics step on this phone." };
         draw();
         return;
+      }
+      if (st.altPid) {
+        store.put(st.altPid, "iec", "iec", snapshot).catch(function () {});
       }
       st.saved = true;
       var el = st.container && st.container.querySelector("#rmdIecSaveStatus");
@@ -249,6 +295,8 @@
           draw();
         } else {
           save();
+          var alertsEl = c.querySelector("#rmdIecLiveAlerts");
+          if (alertsEl) alertsEl.innerHTML = singleBannerHtml();
         }
       };
       if (els[i].getAttribute("data-rmd-iec-field") === "reference") {
@@ -256,9 +304,12 @@
           st.rec.reference = this.value;
           st.saved = false;
           var alertsEl = c.querySelector("#rmdIecLiveAlerts");
-          if (alertsEl) alertsEl.innerHTML = ethicsAlertsHtml(st.rec);
-          var keepEl = c.querySelector("#rmdIecKeepNote");
-          if (keepEl) keepEl.style.display = (cleared() && !checkJunkIecRef(String(st.rec.reference || "").trim())) ? "" : "none";
+          if (alertsEl) alertsEl.innerHTML = singleBannerHtml();
+          var junkNow = checkJunkIecRef(String(st.rec.reference || "").trim());
+          var refAlertEl = c.querySelector("#rmdIecRefAlert");
+          if (refAlertEl) {
+            refAlertEl.innerHTML = junkNow ? '<p class="rmd-banner rmd-banner-warn" role="status" style="margin:6px 0 0"><strong>Check this reference:</strong> Looks like a placeholder. Enter the real committee letter number (e.g. IEC/INST/2026/014) or leave blank.</p>' : "";
+          }
           save();
         };
       }
@@ -273,9 +324,14 @@
       };
     }
     c.onclick = function (ev) {
-      var el = ev.target, attr;
+      var el = ev.target, attr, jump;
       while (el && el !== c) {
         if (el.getAttribute) {
+          jump = el.getAttribute("data-rmd-iec-jump");
+          if (jump && SMD.navigate) {
+            SMD.navigate(jump);
+            return;
+          }
           attr = el.getAttribute("data-rmd");
           if (attr === "iec-retry") {
             st.error = null;
@@ -299,6 +355,11 @@
     st.loading = true;
     draw();
     store.get(st.pid, "iec", "iec").then(function (v) {
+      if (!v && st.altPid) {
+        return store.get(st.altPid, "iec", "iec");
+      }
+      return v;
+    }).then(function (v) {
       st.rec = normRecord(v);
       st.loading = false;
       st.saved = !!v;
@@ -313,8 +374,9 @@
   function render(container, params) {
     if (!container) return;
     var proj = SMD.store && SMD.store.getActiveProject ? SMD.store.getActiveProject() : null;
-    var pid = (params && params.projectId) || (proj && proj.id) || "local";
-    st = freshState(pid, modeFor(proj));
+    var pid = (params && params.projectId) || (proj && (proj.serverId || proj.id)) || "local";
+    var altPid = (proj && proj.serverId && proj.id && proj.id !== proj.serverId) ? (pid === proj.serverId ? proj.id : proj.serverId) : null;
+    st = freshState(pid, altPid, modeFor(proj));
     st.container = container;
     injectCss();
     load();

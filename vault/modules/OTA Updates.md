@@ -308,3 +308,27 @@ it away and coming back showed "Check for updates", then a new card from 0%, whi
   plugin's native code.
 - Checks: test/native-ota-progress.test.mjs ("leaving the page", "switching apps") and test/run-ota-progress-ui.mjs
   (reopened page shows the same download at the same point; landing while elsewhere asks; iPhone background retry).
+
+## Background download (native, needs a store build) - 2026-12-19
+Owner: "Background download that never stops" (answer 4 A). `patches/@capgo+capacitor-updater+8.51.14.patch`
+(patch-package, applied on `npm install`) changes the plugin itself, so it reaches phones only with a new App Store /
+Play build, never by OTA. If `@capgo/capacitor-updater` is upgraded, the patch must be re-made for the new version.
+- **iOS:** new `SmdOtaDownloader.swift` in the plugin. A fresh bundle download goes through one background
+  URLSession (`in.stewardmd.ota.download`) instead of the ephemeral Alamofire request, split into 32 MB ranged parts
+  (iOS throttles a background transfer per task; same lesson as `ModelDownloader` in capacitor-llama), at most 4 at a
+  time, each written into `Application Support/smd-ota/<version>.bin` with a `.parts` sidecar. It keeps going while
+  the app is in the background or closed by the system, and a later try asks only for missing parts. A user
+  force-quit still cancels it (iOS rule); parts already written are kept. Progress now reaches the app (0-70%).
+  `AppDelegate.handleEventsForBackgroundURLSession` wakes it by ObjC name `SmdOtaDownloader`. Parts are kept per
+  URL without its query, because the server re-signs the file link (expiry in the query) on every check.
+- **Server:** `functions/api/ota/[[path]].js` answers ranged requests from the edge copy when it is there (Cache API
+  gives 206 from a cached full response), and a ranged request at offset 0 (the size probe) puts one full copy at the
+  edge, so the iPhone's ranged parts keep edge speed. Live on push, unlike the native part.
+- **Android:** `DownloadService` (WorkManager) promotes itself to foreground work of type dataSync with a quiet
+  "Downloading StewardMD update" progress notification, so battery saver and app standby do not pause it. Manifest:
+  `FOREGROUND_SERVICE_DATA_SYNC` and `SystemForegroundService` with `foregroundServiceType="dataSync"`. Play Console
+  asks for a foreground-service declaration (type dataSync) on the next release.
+- JS side (`native-ota.js` `leaveNote`) still tells iPhone users that switching apps stops the download; change it
+  once the store build with this patch is what people run.
+- Check: `test/ota-background-native.test.mjs` (the patch applies to the files it names and carries each piece).
+  Not compiled in CI (no Xcode / Android SDK there): the first native build is the compile check.

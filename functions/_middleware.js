@@ -124,6 +124,15 @@ export async function onRequest(context) {
   if (url.pathname === "/.well-known/assetlinks.json") {
     return new Response(JSON.stringify(ASSETLINKS), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
   }
+  if (url.pathname === "/.well-known/security.txt") {
+    return new Response(
+      "Contact: mailto:support@stewardmd.in\nExpires: 2027-12-21T00:00:00.000Z\nPreferred-Languages: en\nCanonical: https://stewardmd.in/.well-known/security.txt\n",
+      { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
+    );
+  }
+  if (url.pathname.startsWith("/.well-known/")) {
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
 
   // Kill-switch for any previously cached web-app service worker on phones/browsers.
   // Clears all Cache Storage entries, unregisters itself, and navigates open tabs to /.
@@ -326,7 +335,14 @@ export async function onRequest(context) {
       // literal text instead of an icon on every one of those pages.
       /^\/assets\/fonts\/[\w.-]+\.(woff2?|ttf|otf)$/i.test(url.pathname) ||
       url.pathname.startsWith("/atlas/")) {
-    return next();
+    const res = await next();
+    if (url.pathname.startsWith("/api/") && (res.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+      return new Response(JSON.stringify({ error: "not_found" }), {
+        status: 404,
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+    return res;
   }
 
   // Legal / support pages are PUBLIC even while the app is private — App Store & Play Store review
@@ -398,6 +414,7 @@ export async function onRequest(context) {
     h.set("pragma", "no-cache");
     h.set("expires", "0");
     h.set("x-robots-tag", isPreviewHost ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+    h.delete("access-control-allow-origin");
     return new Response(marketing.body, { status: 200, headers: h });
   }
   // Fallback only if the marketing page is somehow unavailable.

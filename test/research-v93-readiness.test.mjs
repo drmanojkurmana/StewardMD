@@ -149,15 +149,14 @@ test("v93 masterchart handles photo/PDF rejection, Hindi/typo headers, and case/
   assert.match(noIdRes.rejected[0].reason, /Exact duplicate row/);
 });
 
-test("v93 invite cards mask tokens by default and keep 0/3 pilot honesty", () => {
+test("v93 invite cards mask tokens by default", () => {
   const scr = fs.readFileSync(path.join(ROOT, "research-screen-screening.js"), "utf8");
   const prj = fs.readFileSync(path.join(ROOT, "research-screen-projects.js"), "utf8");
   const man = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
   assert.ok(scr.includes("Team &amp; dual-screening invites"));
   assert.ok(scr.includes("/invitations/accept"));
   assert.ok(scr.includes("[hidden]"));
-  assert.ok(prj.includes("Pilot invite readiness (external doctors: 0/3)"));
-  assert.ok(prj.includes("rmd_pilot_invite=[REDACTED]"));
+  assert.ok(!prj.includes("Pilot invite readiness"));
   assert.ok(man.includes("readiness-fetch-guideline-url"));
   assert.ok(man.includes("rmd_qf_guideline_file"));
   assert.ok(man.includes("Confirm &amp; Bind Guidelines"));

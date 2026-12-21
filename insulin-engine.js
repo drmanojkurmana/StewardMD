@@ -919,7 +919,7 @@
   var DX_TYPES = {
     t1: {
       id: "t1", label: "Type 1 diabetes", short: "T1DM",
-      detail: "Absolute insulin deficiency. Always needs basal plus prandial.",
+      detail: "No insulin of their own. Always basal plus meal insulin (prandial).",
       resistance: "sensitive", tddFactor: 0.5, correctionOnly: "never", basalMayStop: false,
       notes: [
         "NEVER stop basal insulin, even when nil by mouth or when the glucose is normal - stopping it causes ketoacidosis within hours.",
@@ -933,19 +933,21 @@
     },
     t2: {
       id: "t2", label: "Type 2 diabetes", short: "T2DM",
-      detail: "Insulin resistance. Basal-only is a valid start; premix is common.",
+      detail: "Insulin resistance. Basal-only is a valid start.",
       resistance: "usual", tddFactor: 0.4, correctionOnly: "discouraged", basalMayStop: true,
       notes: [
         "Basal-only initiation is appropriate; prandial insulin is added later if post-meal readings stay high.",
         "Review oral agents: hold metformin for AKI or contrast, reduce or stop sulfonylureas if eating poorly, hold SGLT2 inhibitors when acutely unwell or fasting.",
-        "Above about 0.5 u/kg/day of basal, add prandial cover rather than more basal."
+        "Above about 0.5 u/kg/day of basal, add prandial cover rather than more basal.",
+        "Without severe hyperglycaemia or catabolism, GLP-1 based therapy is preferred before insulin; if insulin is used, combine with GLP-1 based therapy and reassess (usually reduce) the insulin dose when it is started or increased (ADA 2027 section 9, rec. 9.22).",
+        "Once-weekly basal insulins (icodec, efsitora) are an option in type 2 only, dosed per WEEK, never charted as a daily dose. Avoid with frequent or unpredictable hypoglycaemia, irregular eating, or rapidly changing needs such as acute illness or hospitalisation (ADA 2027 section 9). This calculator does not dose weekly insulin."
       ],
       suggest: ["basalT2", "titrate", "premix", "premixTitr", "inpatient", "scale", "discharge"],
       discourage: {}
     },
     stress: {
       id: "stress", label: "Stress / illness hyperglycaemia", short: "Stress",
-      detail: "High glucose during acute illness, in someone with no known diabetes.",
+      detail: "High glucose in acute illness, no known diabetes.",
       resistance: "resistant", tddFactor: 0.4, correctionOnly: "acceptable", basalMayStop: true,
       notes: [
         "This is the ONE setting where correction-only insulin is acceptable: mild hyperglycaemia in non-critical care without known diabetes. Add basal if corrections are needed repeatedly or glucose stays above 180 mg/dL.",
@@ -958,7 +960,7 @@
     },
     steroid: {
       id: "steroid", label: "Steroid-induced hyperglycaemia", short: "Steroid",
-      detail: "Driven by glucocorticoids. Mostly post-lunch and evening.",
+      detail: "From steroids. Mostly post-lunch and evening.",
       resistance: "resistant", tddFactor: 0.4, correctionOnly: "discouraged", basalMayStop: true,
       notes: [
         "The pattern is post-lunch and evening hyperglycaemia with a NORMAL fasting glucose - a normal morning reading is falsely reassuring. Check pre-lunch, pre-dinner and bedtime.",
@@ -971,17 +973,42 @@
     },
     secondary: {
       id: "secondary", label: "Secondary diabetes", short: "Secondary",
-      detail: "Pancreatic (type 3c), post-transplant, cystic-fibrosis-related.",
+      detail: "Pancreatic (type 3c), malnutrition-related, post-transplant, cystic fibrosis.",
       resistance: "sensitive", tddFactor: 0.3, correctionOnly: "never", basalMayStop: false,
       notes: [
         "Pancreatogenic (type 3c) diabetes loses GLUCAGON as well as insulin, so hypoglycaemia is more frequent, more severe and slower to self-correct. Dose conservatively and set a higher target.",
         "Brittle control is expected: prefer small, frequent adjustments over large ones.",
         "Consider exocrine insufficiency - untreated malabsorption makes intake, and therefore glucose, unpredictable. Check whether pancreatic enzyme replacement is prescribed.",
         "Post-transplant diabetes tracks the immunosuppression (tacrolimus, steroids); requirements change when those doses change.",
-        "Specialist input is advised before initiating or intensifying."
+        "Specialist input is advised before initiating or intensifying.",
+        "Malnutrition-related diabetes is now a distinct type (ADA 2027 section 2, rec. 2.26): young, lean (BMI under 18.5), chronic undernutrition, severe hyperglycaemia but resistant to ketoacidosis, often misread as type 1 or type 2. Impaired insulin secretion with usually normal sensitivity, so dose conservatively like this group; no separate dose factor is used here."
       ],
       suggest: ["inpatient", "correction", "titrate", "npo", "sick"],
       discourage: { scale: "Correction-only is not appropriate here: these patients are insulin-deficient and hypoglycaemia-prone." }
+    },
+    gdm: {
+      id: "gdm", label: "Pregnancy / GDM", short: "GDM",
+      detail: "Diabetes in pregnancy. Tighter targets, specialist care.",
+      resistance: "usual", tddFactor: 0.4, correctionOnly: "discouraged", basalMayStop: true,
+      notes: [
+        "Targets in pregnancy (ADA 2027 section 15, rec. 15.8): fasting under 95 mg/dL, and 1-hour post-meal under 140 mg/dL or 2-hour under 120 mg/dL. This calculator tightens the correction target to 100 mg/dL; type any value to override.",
+        "Insulin is the preferred agent when medication is needed in pregnancy (ADA 2027 section 15). Requirements rise as pregnancy advances and FALL abruptly after delivery: reduce or stop and recheck immediately post-partum.",
+        "Selecting this type only switches on the existing pregnancy context and target. It does not add a pregnancy dose factor, and it does not replace obstetric or endocrine input."
+      ],
+      suggest: ["correction", "combined", "titrate", "inpatient", "discharge"],
+      discourage: { basalT2: "Basal-only initiation is a type 2 regimen, not a pregnancy regimen. Use specialist-guided basal plus meal cover as needed." }
+    },
+    unsure: {
+      id: "unsure", label: "Type unsure / already on insulin", short: "Unsure",
+      detail: "General scale only. Set the type when you know it.",
+      resistance: "usual", tddFactor: 0.4, correctionOnly: "discouraged", basalMayStop: true,
+      notes: [
+        "General (usual-sensitivity) scale with no type-specific warnings. Confirm the diabetes type as soon as you can: type 1 and secondary diabetes need a more sensitive scale and basal must never be stopped.",
+        "If this could be type 1, do not stop basal insulin and do not use a correction scale alone.",
+        "Already on insulin: use the current total daily dose and the reading pattern, not the type, to choose the next step."
+      ],
+      suggest: ["titrate", "scale", "basalT2", "inpatient", "correction", "npo", "steroid", "ivsc"],
+      discourage: {}
     }
   };
   function dxGuidance(dxType) {
@@ -1152,6 +1179,90 @@
     };
   }
 
+  /* Once-weekly basal insulin, type 2 only. ADA Standards of Care 2027 section 9
+   * (Basal Insulin (Weekly)) + FDA labels: Awiqli (insulin icodec-abae) USPI
+   * rev. 10/2026 sections 1, 2.1-2.5; Onswik (insulin efsitora alfa-gobe) USPI
+   * rev. 09/2026 sections 1, 2.1-2.6. Hard gate: dxType must be "t2". India:
+   * icodec CDSCO-approved for adults (prescriber restriction applies); efsitora
+   * India approval NOT verified - stated in notes, never claimed. */
+  function weeklyBasal(v) {
+    v = v || {};
+    var formula = "once-weekly basal (type 2 only): label starting / switching dose, never daily";
+    if (v.dxType !== "t2") {
+      return { result: null, rounded: null, unit: "units/week", steps: [], formula: formula,
+        assumptions: [], clinicalNotes: [], refs: [],
+        blocked: "Weekly basal insulin is for type 2 diabetes only (ADA 2027 section 9; FDA labels). Not for type 1, pregnancy/GDM, children, DKA, steroid or stress hyperglycaemia, or when the type is unsure. Set type 2 at the gate only if that is the diagnosis.",
+        error: "Type 2 diabetes must be set at the gate for weekly insulin." };
+    }
+    var product = v.product === "efsitora" ? "efsitora" : "icodec";
+    var path = v.path === "switch" ? "switch" : "naive";
+    var daily = ok(v.dailyBasal) && v.dailyBasal > 0 ? v.dailyBasal : null;
+    if (path === "switch" && daily === null) return ERR(formula);
+    var steps = [], notes = [], week1, week2, name, refs;
+    var common = [
+      "ONCE WEEKLY ONLY, same day each week. Never chart or give as a daily dose. Check the pen label before every injection: mix-ups with daily insulin and weekly GLP-1 medicines have caused severe hypoglycaemia (FDA labels, Warnings 5.1).",
+      "May not suit frequent or unpredictable hypoglycaemia, inconsistent eating, or rapidly changing insulin needs such as acute illness or hospitalisation (ADA 2027 section 9). Do not adjust the weekly dose during acute illness or short-term diet/activity change; adjust glucose intake or other medicines instead (FDA labels 2.1).",
+      "Long half-life (icodec about 8 days, efsitora about 17 days): a wrong dose cannot be withdrawn and hypoglycaemia recovery may be delayed. Close glucose monitoring on starting or switching.",
+      "If switching from basal-bolus, keep meal insulin (bolus) at the previous dose and largely stable early, adjusting only for safety in the first about 8 weeks (ADA 2027 section 9)."
+    ];
+    if (product === "icodec") {
+      name = "Insulin icodec (Awiqli, U-700 pen, 10-unit steps, max 700 units per injection)";
+      refs = ["ADA Standards of Care in Diabetes 2027, section 9, Basal Insulin (Weekly).",
+              "Awiqli (insulin icodec-abae) FDA prescribing information, rev. 10/2026, sections 1, 2.1-2.5.",
+              "India: CDSCO-approved for adults; registered endocrinologist or physician with postgraduate medicine qualification only. Verify current India package insert and stock."];
+      if (path === "naive") {
+        week1 = 70; week2 = 70;
+        steps.push({ label: "Week 1 and weekly starting dose", expr: "insulin-naive starting dose (label 2.3)", value: 70 });
+        notes.push("Titrate weekly to fasting (pre-breakfast) glucose 80-130 mg/dL: above goal increase 20 units/week, below 80 decrease 20 units/week, in goal no change (ADA 2027 section 9).");
+      } else {
+        week1 = roundDose(1.5 * daily * 7, 10); week2 = roundDose(daily * 7, 10);
+        steps.push({ label: "Week 1 one-time starting dose", expr: "1.5 x " + daily + " x 7, rounded to nearest 10 (label 2.4)", value: week1 });
+        steps.push({ label: "Week 2 weekly dose", expr: daily + " x 7, rounded to nearest 10. Do not repeat week 1 dose", value: week2 });
+        notes.push("First weekly dose on the day AFTER the last daily basal dose. From week 3 titrate weekly to fasting 80-130 mg/dL by 20 units/week (ADA 2027 section 9). No 80% reduction for glargine U-300/NPH in the icodec label; that rule is efsitora only.");
+        if (week1 > 700) notes.push("Week 1 dose above 700 units: split into two injections, e.g. 700 + " + (week1 - 700) + " units (label Table 1).");
+      }
+      notes.push("Missed dose: give as soon as possible within 4 days, then weekly one week from that day. More than 4 days: skip, resume scheduled day. Increase monitoring (label 2.5).");
+      notes.push("Stop sulfonylureas/meglitinides when starting icodec to reduce hypoglycaemia risk (ADA 2027 section 9).");
+    } else {
+      name = "Insulin efsitora alfa (Onswik, U-500 pen 5-unit steps max 400, U-1000 pen 10-unit steps max 800)";
+      refs = ["ADA Standards of Care in Diabetes 2027, section 9, Basal Insulin (Weekly).",
+              "Onswik (insulin efsitora alfa-gobe) FDA prescribing information, rev. 09/2026, sections 1, 2.1-2.6.",
+              "India approval/availability of efsitora NOT verified. Do not assume CDSCO approval or local stock."];
+      var inc = v.pen === "u1000" ? 10 : 5;
+      if (path === "naive" && v.plan === "flexible") {
+        week1 = 300; week2 = 100;
+        steps.push({ label: "Week 1 one-time starting dose", expr: "flexible plan, first week only (label 2.3)", value: 300 });
+        steps.push({ label: "Week 2 weekly dose", expr: "do not repeat the 300-unit dose", value: 100 });
+        notes.push("From week 3 adjust by 20-40 units/week to the fasting goal. Full effect of a change takes about 4 weeks (label 2.1, ADA 2027 section 9).");
+      } else if (path === "naive") {
+        week1 = 100; week2 = 100;
+        steps.push({ label: "Weekly starting dose", expr: "fixed plan starting dose (label 2.3)", value: 100 });
+        notes.push("Fixed plan: after at least 4 weeks on a stable dose, if fasting remains above 130 mg/dL step to 150, then 250, then 400 units once weekly, at least 4 weeks apart. Withhold increase if hypoglycaemia in the prior week. If fasting below 130 but goal not met, or above 400 units needed, adjust 20-40 units/week (label Table 1).");
+      } else {
+        var base = v.from80 ? daily * 0.8 : daily;
+        week2 = roundDose(base * 7, inc);
+        var omit = ok(v.fasting) && v.fasting <= 120;
+        week1 = omit ? week2 : roundDose(base * 7 * 3, inc);
+        if (v.from80) steps.push({ label: "80% rule", expr: daily + " x 0.8 (glargine U-300 once daily or NPH twice daily, label Table 3)", value: r1(base) });
+        steps.push({ label: omit ? "Week 1 dose (one-time dose omitted)" : "Week 1 one-time starting dose",
+          expr: omit ? r1(base) + " x 7, rounded to nearest " + inc + ". Fasting at or below 120: label says consider omitting the one-time dose"
+                     : r1(base) + " x 7 x 3, rounded to nearest " + inc + " (label 2.4)", value: week1 });
+        steps.push({ label: "Week 2 weekly dose", expr: r1(base) + " x 7, rounded to nearest " + inc + ". Do not repeat week 1 dose", value: week2 });
+        notes.push("First weekly dose on the day AFTER the last daily basal dose. From week 3 adjust 20-40 units/week to fasting goal" + (omit ? "; if the one-time dose was omitted, transient hyperglycaemia may last 4-6 weeks and the dose should not be adjusted until fasting is stable" : "") + " (label Table 3).");
+        var maxInj = v.pen === "u1000" ? 800 : 400;
+        if (week1 > maxInj) notes.push("Week 1 dose exceeds the " + maxInj + "-unit single-injection maximum of the selected pen. The label gives no split-injection rule for efsitora: use the higher-strength pen or specialist advice, do not invent a split.");
+      }
+      notes.push("Missed dose: give as soon as possible within 4 days and keep the regular schedule. More than 4 days: skip and resume scheduled day, or give now and restart weekly from that day. Increase monitoring (label 2.5). Accidental extra dose in a week: skip next week dose and monitor closely (label 2.6).");
+      notes.push("Not recommended in type 1 (severe hypoglycaemia 10% vs 3% degludec in label trial), pregnancy not recommended, paediatric safety not established (label 1, 5.2, 8.1, 8.4).");
+    }
+    return {
+      result: week1, rounded: week1, unit: "units/week", week1: week1, week2: week2, product: product,
+      steps: steps, formula: formula,
+      assumptions: [name + ".", "Adult type 2 diabetes confirmed at the gate. Weekly dose is in units per WEEK."],
+      clinicalNotes: common.concat(notes), refs: refs
+    };
+  }
+
   var API = {
     roundDose: roundDose, mmol: mmol, firstDoseCorrection: firstDoseCorrection,
     DX_TYPES: DX_TYPES, dxGuidance: dxGuidance,
@@ -1163,7 +1274,7 @@
     correctionDose: correctionDose, mealBolus: mealBolus, activeInsulin: activeInsulin,
     combinedDose: combinedDose, isfFromTdd: isfFromTdd, icrFromTdd: icrFromTdd,
     contextAdjust: contextAdjust, bolusContextAdvice: bolusContextAdvice, bolusContextFactor: bolusContextFactor,
-    basalInitiation: basalInitiation, pediatricInit: pediatricInit, dkaInsulin: dkaInsulin
+    basalInitiation: basalInitiation, pediatricInit: pediatricInit, dkaInsulin: dkaInsulin, weeklyBasal: weeklyBasal
   };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   if (typeof window !== "undefined") window.INSULIN_ENGINE = API;

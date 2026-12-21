@@ -54,7 +54,8 @@ async function hit(deps, opts) {
       return { allowed, remaining: allowed ? -1 : 0, retryAfterSeconds: allowed ? 0 : Math.max(1, Math.ceil(windowMs / 1000)), store: "binding" };
     } catch { /* a binding that errors falls through to the store, never to "allowed" without counting */ }
   }
-  const store = (deps && deps.store) || kvStore(deps && deps.kv) || memoryStore();
+  const kv = kvStore(deps && deps.kv);
+  const store = (deps && deps.store) || kv || memoryStore();
   /* KV is eventually consistent, so a read-modify-write on one key under-counts when two isolates
    * race. The window is keyed by its INDEX rather than reset in place, so the worst case is a brief
    * under-count inside one window and never a stuck or runaway counter. ponytail: KV under-counts
@@ -62,7 +63,17 @@ async function hit(deps, opts) {
   const windowStart = Math.floor(now / windowMs) * windowMs;
   const key = `rl:${str(opts.key)}:${windowStart}`;
   const cur = await store.get(key);
-  const count = (cur ? Number(cur.count) || 0 : 0) + 1;
+  let count = (cur ? Number(cur.count) || 0 : 0) + 1;
+  /* SEC fix 2026-12-21 (pentest M-2): KV is eventually consistent (~60s), so a fast
+   * burst read a stale count every time and 90 sign-in attempts never tripped the
+   * 60/min limit. Count in this isolate's memory TOO and take the max: a burst
+   * hitting one isolate trips exactly; KV still bounds the cross-isolate total. */
+  if (kv && store === kv) {
+    const mem = memoryStore();
+    const mcur = await mem.get(key);
+    count = Math.max(count, (mcur ? Number(mcur.count) || 0 : 0) + 1);
+    await mem.put(key, { windowStart, count }, windowMs * 2);
+  }
   await store.put(key, { windowStart, count }, windowMs * 2);
   const allowed = count <= limit;
   return {

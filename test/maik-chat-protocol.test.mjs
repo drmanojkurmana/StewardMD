@@ -436,6 +436,27 @@ test("swallowed acid is not a skin burn", () => {
   assert.notEqual(id("swallowed acid by mistake, mouth burns, wash stomach?"), "burns-initial-management"); assert.equal(id("30 percent burns, 60 kg, fluid plan"), "burns-initial-management");
 });
 
+test("a cold heart in arrest gets the hypothermia page, not adrenaline every 3 to 5 minutes", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("Patient in VF arrest with core temperature 26 degrees C has had 3 shocks, should I give adrenaline 1 mg every 3 to 5 min"), "accidental-hypothermia");
+  assert.equal(id("pulseless, temp 36, adrenaline?") === "accidental-hypothermia", false);
+  assert.equal(id("cardiac arrest after drowning, temp 29 c, adrenaline when?"), "accidental-hypothermia");
+  assert.equal(id("cardiac arrest 45m, VF, 2 shocks given, next drug"), "adult-cardiac-arrest");
+});
+
+test("a background illness after 'with' does not outrank the emergency the doctor names", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("An 80-year-old man with ischaemic heart disease presents drowsy and hypothermic with suspected myxoedema coma, pulse 48/min - first steps?"), "myxoedema-coma");
+  assert.equal(id("suspected myxoedema coma in a man with ischaemic heart disease, first steps?"), "myxoedema-coma");
+  assert.equal(id("62M with diabetes presents with crushing chest pain and ST elevation, what first?") === "type-2-diabetes-outpatient", false);
+  assert.notEqual(id("copd patient with heart failure, which diuretic?"), "copd-stable-management");
+  const fit = (id, q) => L.fitPopulation({ id }, [q], false, false, () => null);
+  assert.equal(fit("preterm-labour", "38-week pregnant woman in labour with genital herpes"), null); assert.equal(fit("preterm-labour", "32 weeks, contractions every 5 min").id, "preterm-labour"); assert.equal(fit("preterm-labour", "preterm labour at 30 weeks").id, "preterm-labour");
+  assert.equal(id("A 72-year-old woman with known hypothyroidism, temperature 34C, bradycardia and altered sensorium - what now?"), "myxoedema-coma");
+  assert.notEqual(id("hypothyroid lady on thyronorm 50, tsh 8, increase dose?"), "myxoedema-coma");
+  assert.notEqual(id("drowsy, temp 34 c after found outside in winter, no thyroid history"), "myxoedema-coma");
+});
+
 test("a near page is not given for another illness, and the classic signs find theirs", () => {
   const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
   assert.equal(id("23m pain started near umbilicus now right iliac fossa, guarding present"), "acute-appendicitis");
@@ -834,4 +855,120 @@ test("the drug named in the question leads, and drowsy patients get no sugar by 
   assert.doesNotMatch(await f("68m on glimepiride, sweating and confused, sugar 42, can swallow. what to give, can he go home after"), /not yet: admit/);
   assert.doesNotMatch(await f("on glimepiride, sugar 110, can go home?"), /not yet: admit/);
   for (const q of ["sugar 42, alert and sweating, what to give", "sugar 450 drowsy, what to give", "sugar 300 confused", "sugar 48, confused but swallowing, what to give", "burning urine, fluids", "electric burn fluid", "child 4 yr 15 kg burn 20% fluid", "2nd degree burn 5% hand, fluids?"]) assert.doesNotMatch(await f(q), /Nothing by mouth|2 mL x weight/, q);
+});
+
+test("HSV conjunctivitis gets the antiviral line, not only the steroid warning", () => {
+  assert.match(lines("acute-conjunctivitis", "45 year old man HSV conjunctivitis unilateral lid vesicles follicles - steroid drops to reduce redness quickly?"), /ganciclovir 0\.15%/);
+});
+
+test("an unnamed presentation reaches the page with its safety line: brain abscess, cervical growth, RSI with suxamethonium", () => {
+  const id = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(id("fever headache rt weakness, mri ring lesion, iv antibiotics which?"), "brain-abscess");
+  assert.notEqual(id("ring enhancing lesion in hiv patient with fever"), "brain-abscess");
+  assert.notEqual(id("seizure with single ring lesion, calcified, no fever"), "brain-abscess");
+  assert.equal(id("postcoital bleed + visible cervical growth, pap or biopsy first?"), "cervical-cancer-screening");
+  assert.equal(id("45-year-old with potassium 6.8 and burns 3 days ago needs RSI, give suxamethonium 1.5 mg/kg as routine?"), "rapid-sequence-intubation");
+  assert.equal(id("potassium 6.8, ecg peaked t, what first?"), "hyperkalaemia");
+});
+test("high potassium from a named cause goes to that cause's page; plain high potassium stays", () => {
+  assert.equal(chat("19m kaner seeds 3 vomit K 6.1 bradycardia wat first")[0], "yellow-oleander-poisoning");
+  assert.equal(chat("digoxin toxicity k 6.5 what to do")[0], "digoxin-toxicity");
+  assert.equal(chat("burkitt k 6.2 urate 14, rasburicase dose?")[0], "tumour-lysis-syndrome");
+  assert.equal(chat("CKD on dialysis K 6.8 missed session")[0], "hyperkalaemia");
+  assert.equal(chat("on digoxin, nausea, k 5.1. plan")[0] === "hyperkalaemia", false);
+});
+test("an umbrella page yields to the specific illness named; a background illness does not take over", () => {
+  assert.equal(chat("puerperal sepsis me antiboitics kab tak IV dun?")[0], "puerperal-sepsis");
+  assert.equal(chat("38m fever dysuria perineal pain, prostatitis antibiotics?")[0], "prostatitis");
+  assert.equal(chat("70-year-old man on glibenclamide with CKD, glucose 45 mg/dL")[0], "hypoglycaemia");
+});
+test("MH crisis with high potassium gets the MH page; back pain with leg weakness in cancer gets cord compression", () => {
+  assert.equal(chat("mh crisis k+ 6.3, insulin glucose dose?")[0], "malignant-hyperthermia");
+  assert.equal(chat("cancer pt back pain + leg weaknes, dexamethasone dose??")[0], "malignant-spinal-cord-compression");
+  assert.equal(chat("back pain with leg weakness and saddle numbness after lifting")[0], "cauda-equina-syndrome");
+});
+test("a typed 'heprin' still reaches HIT; a COPD patient with a pneumothorax is not a COPD flare", () => {
+  assert.equal(chat("68m post hip surgery day7 heprin, platelet fall 60% new leg swelling, hit likely?")[0], "heparin-induced-thrombocytopenia");
+  assert.notEqual(chat("58-year-old man with COPD, sudden breathlessness, SpO2 89% and large secondary pneumothorax on x-ray")[0], "copd-exacerbation");
+});
+test("a febrile seizure still going stays on status epilepticus; one that stopped gets the febrile seizure page", () => {
+  assert.match(chat("18 mo febrile seizure 7 mins still seizing, midazolam dose?")[0], /^status-epilepticus/);
+});
+test("SBP with a number is a blood pressure, not spontaneous bacterial peritonitis", () => {
+  assert.notEqual(chat("55m fall from height, SBP 82, thigh bleeding controlled, tourniquet on, next step?")[0], "ascites-and-sbp");
+  assert.equal(chat("cirrhosis ascites fever, ascitic PMN 400, SBP antibiotic?")[0], "ascites-and-sbp");
+});
+test("RSI with rocuronium, an air enema, fresh blood PR and continuous vertigo each get their page", () => {
+  assert.equal(chat("70kg full stomach rsi roc dose kitna du?")[0], "rapid-sequence-intubation");
+  assert.equal(chat("10-month-old with rigid abdomen, free air on X-ray and shock, pehle air enema try karu kya?")[0], "intussusception");
+  assert.equal(chat("68-year-old man with fresh blood per rectum, heart rate 118, systolic BP 98 mmHg, first investigation?")[0], "lower-gi-bleeding");
+  assert.equal(chat("58-year-old man with 3 days of continuous severe spinning vertigo, vomiting and unsteadiness, what treatment")[0], "acute-vertigo-and-vestibular-neuritis");
+});
+
+// Offline model pick (flag smd_maik_pick / SMD_MAIK_PICK, default off): the local model chooses among the meaning search top 5 by title only.
+const mpJ = JSON.parse(readFileSync(at("/kb/ai/maik-proto-vec.json"), "utf8")), mpV = new Int8Array(Buffer.from(mpJ.v, "base64"));
+const mpRow = (id) => { const n = mpJ.ids.indexOf(id); assert.ok(n >= 0, id); const a = Array.from(mpV.slice(n * mpJ.dims, (n + 1) * mpJ.dims)), m = Math.hypot(...a); return a.map((x) => x / m); };
+const mpCand = [["scabies", 5], ["dengue", 4], ["malaria", 3], ["acne-vulgaris", 2], ["migraine-prevention", 1]];
+const mpVec = () => { const out = new Array(mpJ.dims).fill(0); for (const [id, w] of mpCand) { const r = mpRow(id); for (let i = 0; i < mpJ.dims; i++) out[i] += w * r[i]; } return out; };
+async function mpSeed(q) { const was = window.SMD_MAIK_BOOK_VEC; window.SMD_MAIK_BOOK_VEC = { queryVec: async () => mpVec() }; try { await L.near(q); } finally { window.SMD_MAIK_BOOK_VEC = was; } }
+function mpMock(fn) { const calls = [], was = window.Capacitor; window.Capacitor = { Plugins: { Llama: { generate: (a) => { calls.push(a); return fn(a); } } } }; return { calls, restore: () => { if (was === undefined) delete window.Capacitor; else window.Capacitor = was; } }; }
+function mpSetFlag(on) { const was = window.SMD_MAIK_PICK; if (on) window.SMD_MAIK_PICK = true; else delete window.SMD_MAIK_PICK; return () => { if (was === undefined) delete window.SMD_MAIK_PICK; else window.SMD_MAIK_PICK = was; }; }
+const mpPickId = (pkg) => (L.chatProtocol(pkg, P) || {}).id;
+const mpNthId = (prompt, n) => { const m = new RegExp("^" + n + "\\. (.+)$", "m").exec(prompt); assert.ok(m, "prompt line " + n); const p = P.find((x) => x.title === m[1]); assert.ok(p, "title in prompt: " + m[1]); return p.id; };
+
+test("model pick: flag off leaves chatProtocolPick unchanged even when _mpick is set", async () => {
+  const q = "zzq mpick flag off one", pkg = { question: q, asked: q, history: [] };
+  await mpSeed(q);
+  const offFlag = mpSetFlag(false), base = mpPickId(pkg); offFlag();
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try { await L.modelPick(q, P); assert.ok(mpPickId(pkg), "flag on should pick a page here"); } finally { onFlag(); mock.restore(); }
+  const off2 = mpSetFlag(false);
+  try { assert.equal(mpPickId(pkg), base); } finally { off2(); }
+});
+test("model pick: flag on, mocked generate returns 3, the 3rd ranked page is chosen", async () => {
+  const q = "zzq mpick flag on three", pkg = { question: q, asked: q, history: [] };
+  await mpSeed(q);
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try {
+    await L.modelPick(q, P);
+    assert.equal(mock.calls.length, 1);
+    assert.equal(mpPickId(pkg), mpNthId(mock.calls[0].prompt, 3));
+  } finally { onFlag(); mock.restore(); }
+});
+test("model pick: a sure search (clear top page) never asks the model", async () => {
+  const q = "zzq mpick sure search", was = window.SMD_MAIK_BOOK_VEC;
+  window.SMD_MAIK_BOOK_VEC = { queryVec: async () => mpRow("scabies") };
+  try { await L.near(q); } finally { window.SMD_MAIK_BOOK_VEC = was; }
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try { assert.equal(await L.modelPick(q, P), ""); assert.equal(mock.calls.length, 0); } finally { onFlag(); mock.restore(); }
+});
+test("model pick: a locked question keeps its locked page", async () => {
+  const q = "K 6.8 after oleander seeds", pkg = { question: q, asked: q, history: [] };
+  await mpSeed(q);
+  assert.equal(mpPickId(pkg), "yellow-oleander-poisoning");
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try { await L.modelPick(q, P); assert.equal(mpPickId(pkg), "yellow-oleander-poisoning"); } finally { onFlag(); mock.restore(); }
+});
+test("model pick: a failing or non-numeric generate falls back to the normal pick", async () => {
+  for (const [q, fn] of [["zzq mpick throws", () => { throw new Error("mock generate failed"); }], ["zzq mpick maybe", async () => ({ text: "maybe" })]]) {
+    const pkg = { question: q, asked: q, history: [] };
+    await mpSeed(q);
+    const base = mpPickId(pkg), mock = mpMock(fn), onFlag = mpSetFlag(true);
+    try { assert.equal(await L.modelPick(q, P), ""); assert.equal(mpPickId(pkg), base, q); } finally { onFlag(); mock.restore(); }
+  }
+});
+test("model pick: the prompt has page titles only, no summaries, and asks for the number only", async () => {
+  const q = "zzq mpick prompt shape", pkg = { question: q, asked: q, history: [] };
+  await mpSeed(q);
+  const mock = mpMock(async () => ({ text: "2" })), onFlag = mpSetFlag(true);
+  try {
+    await L.modelPick(q, P);
+    assert.equal(mock.calls.length, 1);
+    const a = mock.calls[0], prompt = a.prompt;
+    assert.equal(a.temperature, 0); assert.ok(a.nPredict <= 4, "at most 4 new tokens");
+    assert.ok(prompt.startsWith("A doctor asks: " + q + "\n\nWhich Knowledge Base page answers this best?\n1. "), prompt);
+    assert.ok(prompt.endsWith("\n\nReply with the number only."), prompt);
+    assert.match(prompt, /\n3\. /);
+    for (const [id] of mpCand) { const p = P.find((x) => x.id === id); assert.ok(p); assert.doesNotMatch(prompt, new RegExp(p.summary.slice(0, 40).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), id + " summary leaked"); }
+  } finally { onFlag(); mock.restore(); }
 });

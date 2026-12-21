@@ -171,6 +171,41 @@
   function paint(html) {
     if (!state.host) return;
     state.host.innerHTML = html;
+    livelyCounts();
+  }
+
+  /* Lively hub (owner 2026-12-20): count-up lands EXACT on the live catalog
+     count already rendered as text; reduced motion / no rAF = final value.
+     Hub only - protocol steps, doses and the Audio Scribe orb never animate. */
+  function livelyCounts() {
+    if (!state.host || routeHead() !== "home") return;
+    var els = state.host.querySelectorAll("[data-sgx-count]");
+    if (!els.length) return;
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    [].forEach.call(els, function (el) {
+      var end = parseInt(el.getAttribute("data-sgx-count"), 10) || 0;
+      var bar = el.parentNode && el.parentNode.querySelector(".sgx-statbar i");
+      var share = bar ? parseFloat(bar.getAttribute("data-sgx-share")) || 0 : 0;
+      if (reduce || !window.requestAnimationFrame) {
+        el.textContent = String(end);
+        if (bar) bar.style.width = share + "%";
+        return;
+      }
+      var t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 900);
+        var e = 1 - Math.pow(1 - k, 3);
+        el.textContent = String(Math.round(end * e));
+        if (bar) bar.style.width = (share * e) + "%";
+        if (k < 1 && el.isConnected) requestAnimationFrame(step);
+        else { el.textContent = String(end); if (bar) bar.style.width = share + "%"; }
+      }
+      el.textContent = "0";
+      if (bar) bar.style.width = "0%";
+      requestAnimationFrame(step);
+    });
   }
 
   /* ── calculator deep links (reuse, never duplicate) ──────────────────────── */
@@ -337,39 +372,74 @@
   function screenHome() {
     var st = ST();
     var notesAccess = ENT() ? ENT().notesAccess() : "off";
+    ensureCatalog();
+    var raw = (state.catalog && state.catalog.raw) || {};
+    function cnt(list) { return Array.isArray(list) ? list.length : null; }
+    var counts = {
+      protocols: cnt(raw.protocols), procedures: cnt(raw.procedures),
+      cases: cnt(raw.cases), specialties: cnt(raw.specialties)
+    };
+    var notesN = null;
+    try { if (st && st.listNotes) notesN = st.listNotes().length; } catch (e) {}
+    var meta = { notes: notesN, protocols: counts.protocols, procedures: counts.procedures, cases: counts.cases };
+    var delay = 0;
+    function liv() { delay += 45; return ' sgx-liv" style="--sgx-d:' + delay + 'ms"'; }
     var rows = SECTIONS.map(function (s) {
       var locked = "";
-      var disabled = "";
       if (s.id === "notes") {
         if (notesAccess === "off") return "";
         if (notesAccess === "verify_required") locked = '<span class="lock">Verify</span>';
       }
-      return '<button class="sgx-sec" data-sgx="go" data-r="' + attr(s.act) + '"' + disabled + '>' +
+      var n = meta[s.id];
+      var metaHTML = (n === null || n === undefined) ? "" :
+        '<span class="sgx-secmeta">' + n + "</span>";
+      return '<button class="sgx-sec' + liv() + ' data-sgx="go" data-r="' + attr(s.act) + '">' +
         '<span class="ico">' + ic(s.icon) + "</span>" +
         '<span class="tx"><span class="tt">' + esc(s.tt) + '</span><span class="sb">' + esc(s.sb) + "</span></span>" +
-        locked +
-        '<span class="go">' + ic("chevron_right") + "</span></button>";
+        metaHTML + locked +
+        '<span class="sgx-godisc" aria-hidden="true">\u2197</span></button>';
     }).join("");
 
     var recents = st ? st.recents() : [];
     var recentHTML = "";
     if (recents.length) {
-      recentHTML = '<div class="sgx-seclabel">Recent</div>' + recents.map(function (r) {
-        return '<button class="sgx-row" data-sgx="go" data-r="' + attr(r.kind + "/" + r.id) + '">' +
+      recentHTML = '<div class="sgx-seclabel">Recent</div><div class="sgx-secs">' + recents.map(function (r) {
+        return '<button class="sgx-sec' + liv() + ' data-sgx="go" data-r="' + attr(r.kind + "/" + r.id) + '">' +
           '<span class="tx"><span class="tt">' + esc(r.title) + '</span><span class="sb">' + esc(r.kind) + "</span></span>" +
-          '<span class="go">' + ic("chevron_right") + "</span></button>";
-      }).join("");
+          '<span class="sgx-godisc" aria-hidden="true">\u2197</span></button>';
+      }).join("") + "</div>";
     }
 
-    /* Home in the CliniX pattern (owner 2026-11-11: "it should look like CliniX UI"): no top bar, a round
-       close button floating on the wash, the monogram INLINE with the live-text wordmark, a one-line
-       tagline, then a titled group of rows with icon tiles. The educational-content note moves to the
-       footer. Inner screens keep the sticky bar from head(). */
-    return '<div class="sgx-hero">' +
+    /* Lively hub (owner 2026-12-20, Tokos pilot family): light sans headline,
+       italic-serif last word, stagger fade+rise, count-up of LIVE catalog
+       counts only (never hard-coded, lands exact), grouped rows with \u2197
+       discs. Colours are the existing theatre-green tokens; the Audio Scribe
+       clean orb, protocol steps and doses are untouched. */
+    var stats = [
+      { n: counts.protocols, label: "Protocols" },
+      { n: counts.procedures, label: "Procedures" },
+      { n: counts.cases, label: "Cases" }
+    ];
+    var maxN = Math.max.apply(null, stats.map(function (x) { return x.n || 0; }).concat([1]));
+    var statHTML = '<div class="sgx-stats">' + stats.map(function (x) {
+      if (x.n === null) return '<div class="sgx-stat' + liv() + '><span class="sgx-statn">\u2026</span>' +
+        '<span class="sgx-statl">' + x.label + '</span><span class="sgx-statbar"><i data-sgx-share="0"></i></span></div>';
+      var share = Math.round((x.n / maxN) * 100);
+      return '<div class="sgx-stat' + liv() + '><span class="sgx-statn" data-sgx-count="' + x.n + '">' + x.n + "</span>" +
+        '<span class="sgx-statl">' + x.label + '</span>' +
+        '<span class="sgx-statbar"><i data-sgx-share="' + share + '" style="width:' + share + '%"></i></span></div>';
+    }).join("") + "</div>";
+    var specMeta = counts.specialties === null ? "" :
+      '<span class="sgx-secmeta">' + counts.specialties + " specialties</span>";
+
+    return '<div class="sgx-hero sgx-liv-hero">' +
       '<button class="sgx-hbtn sgx-close sgx-hero-close" data-sgx="close" aria-label="Close SURGX">' + ic("close") + "</button>" +
-      '<div class="sgx-hero-mark"><span class="sgx-hero-logo" aria-hidden="true"></span><span>SURG<sup>x</sup></span></div>' +
-      '<div class="sgx-hero-tag">Surgical Intelligence. Notes, protocols and procedures for the surgical team.</div></div>' +
-      wrap('<div class="sgx-seclabel">Sections</div><div class="sgx-secs">' + rows + "</div>" + recentHTML +
+      '<div class="sgx-hero-mark sgx-liv" style="--sgx-d:0ms"><span class="sgx-hero-logo" aria-hidden="true"></span><span>SURG<sup>x</sup></span></div>' +
+      '<div class="sgx-hero-eyebrow sgx-liv" style="--sgx-d:45ms">Surgical Intelligence</div>' +
+      '<h1 class="sgx-hero-head sgx-liv" style="--sgx-d:90ms">Operate with <em>clarity.</em></h1>' +
+      '<div class="sgx-hero-tag sgx-liv" style="--sgx-d:135ms">Notes, protocols and procedures for the surgical team.</div></div>' +
+      wrap(statHTML +
+        '<div class="sgx-seclabel sgx-seclabel-row"><span>Sections</span>' + specMeta + '</div><div class="sgx-secs">' + rows + "</div>" + recentHTML +
         '<div class="sgx-disclaim">Decision support for clinicians. Educational content is reference material, not ' +
         "patient-specific advice, and everything here carries its source. Calculators, drug data, the antibiogram and " +
         "MaiK are the app's own; SURGX links into them rather than keeping copies. Surgical protocol logic is shared " +
@@ -399,7 +469,7 @@
       state.catalog = { specialties: (cat && cat.specialties) || [], categories: (cat && cat.categories) || [], raw: cat || {} };
       var h0 = routeHead(); if (h0 === "evidence") render();
       var h = routeHead();
-      if (h === "protocols" || h === "procedures" || h === "cases" || h === "protocol") render();
+      if (h === "home" || h === "protocols" || h === "procedures" || h === "cases" || h === "protocol") render();
     });
   }
   function specTitle(id) {

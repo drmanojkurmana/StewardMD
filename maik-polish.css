@@ -153,7 +153,7 @@ html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic:not(.live):not(.pre
 html body #maikSheet.maik-polished .maik-cmp-in :is(#maikLen,#maikModelChip){font:600 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:0}
 html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikResearch,#maikImg,#maikExtract) svg{width:20px;height:20px}
 html body #maikSheet.maik-polished #maikModelChip>span[aria-hidden="true"]{font-size:10px!important;opacity:.75!important}
-@media (max-width:370px){html body #maikSheet.maik-polished .maik-cmp-in{grid-template-columns:auto auto auto auto minmax(4px,1fr) minmax(0,auto) 44px}html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikResearch,#maikImg){margin-right:4px}html body #maikSheet.maik-polished #maikModelChip{margin-right:4px;padding:0 10px 0 12px!important}html body #maikSheet.maik-polished #maikLen{padding:0 12px}}
+@media (max-width:370px){html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished.mk-atmosphere .maik-cmp-in{grid-template-columns:auto auto auto auto minmax(4px,1fr) minmax(0,auto) 44px}html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikResearch,#maikImg){margin-right:4px}html body #maikSheet.maik-polished #maikModelChip{margin-right:4px;padding:0 10px 0 12px!important}html body #maikSheet.maik-polished #maikLen{padding:0 12px}}
 /* Under 350px the engine's name matters more than the caret: the pill already reads as a button. */
 @media (max-width:350px){html body #maikSheet.maik-polished .maik-cmp-in :is(#maikLen,#maikModelChip){font-size:12px!important}html body #maikSheet.maik-polished #maikLen{padding:0 8px}html body #maikSheet.maik-polished #maikModelChip{padding:0 10px!important}html body #maikSheet.maik-polished #maikModelChip>span[aria-hidden="true"]{display:none}}
 /* Keyboard focus shows a round ring on these buttons only (a tap never triggers :focus-visible). */
@@ -301,3 +301,341 @@ html body.dark #maikSheet.maik-polished .maik-tiernote,html body.v3-dark #maikSh
 /* Answers open in full (owner 2026-12-16): conversations saved before that still carry the old fold and its "Show more" button. */
 html body #maikSheet .maik-collapsed{max-height:none!important;overflow:visible!important}
 html body #maikSheet .maik-more{display:none}
+
+/* Composer premium v3 (superseded by v4 below) (owner 2026-12-20: "Where is attach file or image button" + "100x,
+   think harder"). The whole composer as one Apple system, not a button added to v2:
+   - Attach + is ALWAYS visible at the leading edge (Apple Messages pattern) and opens the
+     attach sheet (photo / camera / PDF). It was a hidden camera icon; that was the miss.
+   - Radical subtraction kept: three groups only - tool cluster (+ / dictate / research),
+     answer-length pill, Send alone filled. Model name sits quiet in the text row, full
+     label, never truncated. Findings takes that slot while it shows (layout never shifts).
+   - Glass ONLY on the floating composer bar and attach sheet; content solid. One accent:
+     Send. Neutral chrome, no glow, no gradient text, no decorative anything.
+   - Geometry: 32px outer squircle, 8px padding, 44px capsule controls (concentric),
+     8pt spacing, equal 12px screen margins, shared leading edge.
+   - Type: SF stack, optical sizing, text 17px/-.025em, labels 13px semibold, quiet weights.
+   - Every state, zero layout shift: empty / typing / sheet open (+ rotates to x) / staged
+     thumbnail chip / recording (mic segment becomes the clean solid orb in place, same
+     footprint, timer in the placeholder) / research on / long text grows to a cap then
+     scrolls inside. Colours are existing --mk-* tokens only; gradient untouched. */
+html body #maikSheet.maik-polished .maik-cmp{position:relative;background:transparent;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished.mk-atmosphere .maik-cmp-in{display:grid;grid-template-columns:auto auto auto minmax(8px,1fr) auto auto 44px;grid-template-rows:auto 44px;gap:8px 0;padding:8px;border:1px solid color-mix(in srgb,var(--mk-ink) 10%,transparent);border-radius:32px;background:color-mix(in srgb,var(--mk-bg) 82%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 16px 40px -18px rgba(15,23,42,.35)}
+html body #maikSheet.maik-polished .maik-cmp-in:focus-within{border-color:color-mix(in srgb,var(--mk-ink) 18%,transparent)}
+html body #maikSheet.maik-polished .maik-cmp-in #maikQ{grid-column:1/-1;grid-row:1;box-sizing:border-box;width:100%;height:60px!important;min-height:60px;max-height:132px;padding:8px 12px;font:400 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;letter-spacing:-.025em;font-optical-sizing:auto;overflow-y:auto}
+@supports (field-sizing:content){html body #maikSheet.maik-polished .maik-cmp-in #maikQ{field-sizing:content;height:auto!important}}
+/* Tool cluster: + attach, dictate, research - one segmented capsule, hairline dividers. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg{grid-column:1;grid-row:2}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic{grid-column:2;grid-row:2}
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch{grid-column:3;grid-row:2}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg,#maikMic,#maikResearch,#maikLen,#maikModelChip){margin-right:0!important;transition:background-color .15s ease}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg:not(.has),#maikMic:not(.live):not(.prep),#maikResearch:not(.on),#maikLen){border:0!important;background:var(--mk-ctl-bg)!important;color:var(--mk-ink)!important}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg,#maikMic,#maikResearch,#maikLen,#maikModelChip):active{transform:none;background:var(--mk-ctl-bd)!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg{border-radius:22px 0 0 22px!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic{border-radius:0!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch{border-radius:0 22px 22px 0!important}
+html body #maikSheet.maik-polished .maik-cmp-in:not(:has(#maikResearch)) #maikMic{border-radius:0 22px 22px 0!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikMic[type="button"][aria-label],html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--mk-ink) 12%,transparent)!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg svg{transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg[aria-expanded="true"] svg{transform:rotate(45deg)}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg.has{background:var(--mk-tsoft)!important;color:var(--mk-teal)!important}
+/* Recording: the mic segment itself becomes the clean solid orb, same footprint, no rings,
+   no glow, no rainbow. White glyph, quiet pulse of opacity only. Timer lives in the
+   placeholder (tabular), aria-label already switches to Stop dictation. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic.live{background:var(--mk-teal)!important;color:#fff!important;animation:maikOrbBreath 1.6s ease-in-out infinite}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic.prep{background:var(--mk-tsoft)!important;color:var(--mk-teal)!important}
+@keyframes maikOrbBreath{0%,100%{opacity:1}50%{opacity:.82}}
+/* Answer length: one quiet pill. Model: quiet text-row label at phone widths (full name,
+   never truncated); joined pair only where there is truly room. */
+html body #maikSheet.maik-polished .maik-cmp-in button#maikLen.maik-len.maik-chip{grid-column:5;grid-row:2;border-radius:22px!important;padding:0 12px;margin-right:8px;font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important;letter-spacing:0}
+html body #maikSheet.maik-polished .maik-cmp-in #maikModelChip{grid-column:6;grid-row:2;margin:0 8px 0 0;padding:0 12px!important;border:0!important;border-radius:22px!important;background:var(--mk-ctl-bg)!important;color:var(--mk-ink)!important;white-space:nowrap;font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikModelChipLbl{overflow:visible;text-overflow:clip}
+@media (max-width:430px){
+  html body #maikSheet.maik-polished .maik-cmp-in button#maikModelChip[type="button"][aria-haspopup]{grid-column:4/-1;grid-row:1;justify-self:end;align-self:start;margin:0;padding:0 8px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikQ{padding-right:148px}
+  /* Findings takes the model slot while it shows; the model returns after. No shift. */
+  html body #maikSheet.maik-polished .maik-cmp-in:has(#maikExtract.show) #maikModelChip{visibility:hidden}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikExtract{grid-column:4/-1;grid-row:1;justify-self:end;align-self:start;margin:0}
+}
+@media (min-width:431px){
+  html body #maikSheet.maik-polished .maik-cmp-in button#maikLen.maik-len.maik-chip{border-radius:22px 0 0 22px!important;margin-right:0;box-shadow:inset -1px 0 0 color-mix(in srgb,var(--mk-ink) 12%,transparent)!important}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikModelChip{border-radius:0 22px 22px 0!important}
+}
+/* Send: the only filled control, no coloured glow. Spring press, transform only. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikSend{grid-column:7;grid-row:2;border-radius:50%!important;box-shadow:none!important;transition:transform .35s cubic-bezier(.34,1.3,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in #maikSend:active{transform:scale(.94)}
+@media (max-width:370px){
+  html body #maikSheet.maik-polished .maik-cmp{padding-left:10px;padding-right:10px}
+  html body #maikSheet.maik-polished .maik-cmp-in button#maikLen.maik-len.maik-chip{padding:0 10px}
+}
+/* Attach sheet: bottom-sheet v4 pattern in miniature - glass with body, 38px top squircle,
+   grouped hairline rows, neutral icon discs, fit-content, NO Close button. */
+html body #maikSheet.maik-polished .maik-attach-sheet{position:absolute;left:12px;right:12px;bottom:calc(100% - 4px);z-index:5;padding:8px 8px 12px;border:1px solid color-mix(in srgb,var(--mk-ink) 10%,transparent);border-radius:38px 38px 32px 32px;background:color-mix(in srgb,var(--mk-bg) 86%,transparent);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:0 1px 0 rgba(255,255,255,.45) inset,0 24px 48px -16px rgba(15,23,42,.4);animation:maikSheetIn .38s cubic-bezier(.32,1.25,.64,1)}
+@keyframes maikSheetIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+html body #maikSheet.maik-polished .maik-as-grab{display:block;width:40px;height:5px;margin:4px auto 8px;border-radius:3px;background:color-mix(in srgb,var(--mk-ink) 22%,transparent)}
+html body #maikSheet.maik-polished .maik-as-row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:0;background:transparent;color:var(--mk-ink);text-align:left;cursor:pointer;border-radius:20px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+html body #maikSheet.maik-polished .maik-as-row + .maik-as-row{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--mk-ink) 8%,transparent)}
+html body #maikSheet.maik-polished .maik-as-row:active{background:var(--mk-ctl-bg)}
+html body #maikSheet.maik-polished .maik-as-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--mk-ctl-bg);color:var(--mk-ink)}
+html body #maikSheet.maik-polished .maik-as-ic svg{width:20px;height:20px}
+html body #maikSheet.maik-polished .maik-as-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+html body #maikSheet.maik-polished .maik-as-tt{font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+html body #maikSheet.maik-polished .maik-as-sub{font-size:13px;line-height:1.35;font-weight:400;color:var(--mk-mut)}
+html body #maikSheet.maik-polished .maik-as-note{margin:8px 12px 4px;font-size:12.5px;line-height:1.45;color:var(--mk-mut);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+html body #maikSheet.maik-polished .maik-as-note-top{margin:4px 12px 8px;font-size:13.5px;color:var(--mk-ink)}
+/* Staged attachment chip: solid content card, thumbnail, name, one remove target. */
+html body #maikSheet.maik-polished .maik-attach{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:8px;border:1px solid color-mix(in srgb,var(--mk-ink) 10%,transparent);border-radius:24px;background:var(--mk-bg);box-shadow:0 8px 24px -12px rgba(15,23,42,.25)}
+html body #maikSheet.maik-polished .maik-attach-th{width:44px;height:44px;border-radius:14px;object-fit:cover;flex:0 0 auto;background:var(--mk-soft)}
+html body #maikSheet.maik-polished .maik-attach-nm{font:600 13.5px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--mk-ink)}
+html body #maikSheet.maik-polished .maik-attach-sub{font:400 12.5px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--mk-mut)}
+html body #maikSheet.maik-polished .maik-attach-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--mk-ctl-bg);color:var(--mk-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+html body #maikSheet.maik-polished .maik-attach-x svg{width:16px;height:16px}
+@media (prefers-reduced-transparency:reduce){
+  html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished .maik-attach-sheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--mk-bg)}
+}
+@media (prefers-reduced-motion:reduce){
+  html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg,#maikMic,#maikResearch,#maikLen,#maikModelChip,#maikSend),html body #maikSheet.maik-polished .maik-cmp-in #maikImg svg{transition:none}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikSend:active{transform:none}
+  html body #maikSheet.maik-polished .maik-cmp-in #maikMic.live{animation:none}
+  html body #maikSheet.maik-polished .maik-attach-sheet{animation:none}
+}
+
+/* Composer v4 alternative (owner 2026-12-20: "Try another new design", after v3 merged).
+   Different concept, NOT three groups: ONE floating capsule, text in the centre, + inside
+   at the left, and ONE right-hand slot that morphs - mic when empty, Send when typing
+   (Apple Messages / ChatGPT pattern). Research, answer length and model become a quiet
+   text line under the capsule: no borders, no fills, no pills, breathing room. Every
+   function kept: attach sheet (photo/camera/PDF), dictate clean orb, research toggle,
+   Balanced cycle, model picker full label, Findings, Send/Stop. Colours are existing
+   --mk-* tokens only; gradient/theme untouched. */
+html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished.mk-atmosphere .maik-cmp-in{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0;padding:6px;border-radius:28px;position:relative}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg{order:1;grid-column:auto;grid-row:auto;border-radius:50%!important;background:transparent!important;box-shadow:none!important;flex:0 0 44px}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg.has{background:var(--mk-tsoft)!important;color:var(--mk-teal)!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikQ{order:2;grid-column:auto;grid-row:auto;flex:1 1 0;min-width:0;width:auto;height:auto!important;min-height:44px;max-height:132px;padding:11px 4px;font-size:17px;line-height:1.4}
+html body #maikSheet.maik-polished .maik-cmp-in:has(#maikExtract.show) #maikQ{padding-right:118px}
+/* Mic/send morph: one slot, cross-fade + spring scale, never both, never a hole. */
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikSend){order:3;grid-column:auto;grid-row:auto;flex:0 0 44px;width:44px;height:44px;border-radius:50%!important;transition:opacity .22s ease,transform .38s cubic-bezier(.34,1.35,.64,1),background-color .15s ease}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic{background:transparent!important;box-shadow:none!important}
+html body #maikSheet.maik-polished .maik-cmp-in #maikSend{margin-left:-44px}
+html body #maikSheet.maik-polished .maik-cmp-in:not(.has-text) #maikSend,html body #maikSheet.maik-polished .maik-cmp-in.has-text #maikMic{opacity:0;transform:scale(.55);pointer-events:none}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic.live,html body #maikSheet.maik-polished .maik-cmp-in #maikMic.prep{opacity:1!important;transform:none!important;pointer-events:auto!important}
+html body #maikSheet.maik-polished .maik-cmp-in:has(#maikMic.live) #maikSend,html body #maikSheet.maik-polished .maik-cmp-in:has(#maikMic.prep) #maikSend{opacity:0;transform:scale(.55);pointer-events:none}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic.live{background:var(--mk-teal)!important;color:#fff!important}
+/* Quiet meta line under the capsule: research / length / model as text, centred. */
+html body #maikSheet.maik-polished .maik-cmp-in::after{content:"";order:4;flex-basis:100%;height:0}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikResearch,#maikLen,#maikModelChip){order:5;grid-column:auto;grid-row:auto;flex:0 0 auto;width:auto;min-width:44px;height:36px;min-height:36px;margin:2px 0 -2px;padding:0 10px!important;border:0!important;border-radius:18px!important;background:transparent!important;box-shadow:none!important;color:var(--mk-mut)!important;font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important;white-space:nowrap}
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch::after{content:"Research"}
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch svg{width:16px;height:16px}
+html body #maikSheet.maik-polished .maik-cmp-in #maikModelChip{margin-right:auto;visibility:visible!important}
+html body #maikSheet.maik-polished .maik-cmp-in:not(:has(#maikResearch)) #maikLen{margin-left:auto}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikResearch,#maikLen,#maikModelChip):active{background:var(--mk-ctl-bg)!important;transform:none}
+html body #maikSheet.maik-polished .maik-cmp-in #maikExtract{position:absolute;top:8px;right:10px;grid-column:auto;grid-row:auto;margin:0}
+@media (max-width:430px){html body #maikSheet.maik-polished .maik-cmp-in #maikQ{padding-right:4px}html body #maikSheet.maik-polished .maik-cmp-in:has(#maikExtract.show) #maikQ{padding-right:118px}html body #maikSheet.maik-polished .maik-cmp-in #maikModelChip{grid-column:auto;grid-row:auto;justify-self:auto;align-self:auto}}
+@media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikSend){transition:opacity .15s ease}html body #maikSheet.maik-polished .maik-cmp-in:not(.has-text) #maikSend,html body #maikSheet.maik-polished .maik-cmp-in.has-text #maikMic{transform:none}}
+
+html body #maikSheet.maik-polished .maik-cmp-in button#maikLen.maik-len.maik-chip,html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch,html body #maikSheet.maik-polished .maik-cmp-in button#maikModelChip{position:static;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mk-mut)!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikImg,html body #maikSheet.maik-polished .maik-cmp-in button#maikMic:not(.live):not(.prep){background:transparent!important;box-shadow:none!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch{order:5}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikLen{order:6}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikModelChip{order:7}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikImg:not(.has),#maikMic:not(.live):not(.prep),#maikResearch:not(.on),#maikLen){background:transparent!important;box-shadow:none!important}
+
+/* Composer v5 (owner 2026-12-20): "Balanced and MaiK Cloud can be made one button.
+   One slides in while we use other. Vice versa. Same with send button and Mic.
+   When you type mic button converts into send button. Mic once used can also be
+   converted into send." So the meta line is now Research (quiet text) + ONE sliding
+   pill: Balanced face / MaiK Cloud face, swipe or tap the swap glyph, direction-aware
+   spring slide. Mic/Send morph kept and extended: finished dictation lands on Send.
+   Lively but premium: springs, slide+fade+slight scale, transform/opacity only.
+   Colours are existing --mk-* tokens only; gradient/theme untouched. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikResearch{order:5;height:44px;min-height:44px;margin:4px 2px 0 auto}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap{order:6;position:relative;flex:0 0 auto;height:44px;margin:4px auto 0 2px;border:1px solid var(--mk-ctl-bd);border-radius:22px;background:color-mix(in srgb,var(--mk-ctl-bg) 55%,transparent);overflow:hidden;touch-action:pan-y;transition:width .42s cubic-bezier(.34,1.28,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap:has(:focus-visible){box-shadow:0 0 0 2px var(--mk-teal)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap :is(button#maikLen.maik-len.maik-chip,button#maikModelChip){position:absolute!important;inset:0;order:initial;width:100%;height:44px;min-height:44px;margin:0!important;padding:0 42px 0 16px!important;display:flex;align-items:center;justify-content:flex-start;border:0!important;border-radius:22px!important;background:transparent!important;box-shadow:none!important;color:var(--mk-ink)!important;font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important;letter-spacing:0;white-space:nowrap;transition:transform .42s cubic-bezier(.34,1.28,.64,1),opacity .24s ease}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap #maikModelChipLbl{overflow:visible;text-overflow:clip;white-space:nowrap}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap #maikModelChip>span[aria-hidden="true"]{display:none}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap[data-face="len"] #maikLen{transform:translateX(var(--swap-dx,0px));opacity:1}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap[data-face="len"] #maikModelChip{transform:translateX(calc(108% + var(--swap-dx,0px))) scale(.96);opacity:0;pointer-events:none}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap[data-face="model"] #maikModelChip{transform:translateX(var(--swap-dx,0px));opacity:1}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap[data-face="model"] #maikLen{transform:translateX(calc(-108% + var(--swap-dx,0px))) scale(.96);opacity:0;pointer-events:none}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap.dragging :is(#maikLen,#maikModelChip){transition:none}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap.sliding .maik-swap-btn,html body #maikSheet.maik-polished .maik-cmp-in .maik-swap.dragging .maik-swap-btn{opacity:.25}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap-btn{position:absolute;right:0;top:0;width:42px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--mk-mut);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .15s ease,opacity .2s ease,transform .3s cubic-bezier(.34,1.35,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap-btn svg{width:17px;height:17px}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap-btn:active{transform:scale(.9);color:var(--mk-teal)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap[data-face="model"] .maik-swap-btn svg{transform:scaleX(-1)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-swap-btn svg{transition:transform .42s cubic-bezier(.34,1.28,.64,1)}
+/* Mic/Send: livelier spring slide-morph, same 44px slot, never a hole, never both. */
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikSend){transition:opacity .2s ease,transform .42s cubic-bezier(.34,1.4,.64,1),background-color .15s ease}
+html body #maikSheet.maik-polished .maik-cmp-in:not(.has-text) #maikSend{transform:translateY(6px) scale(.5)}
+html body #maikSheet.maik-polished .maik-cmp-in.has-text #maikMic:not(.live):not(.prep){transform:translateY(-6px) scale(.5)}
+@media (prefers-reduced-motion:reduce){
+  html body #maikSheet.maik-polished .maik-cmp-in .maik-swap{transition:none}
+  html body #maikSheet.maik-polished .maik-cmp-in .maik-swap :is(#maikLen,#maikModelChip){transition:opacity .15s ease;transform:none!important}
+  html body #maikSheet.maik-polished .maik-cmp-in .maik-swap-btn,html body #maikSheet.maik-polished .maik-cmp-in .maik-swap-btn svg{transition:none}
+  html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikSend){transition:opacity .15s ease}
+  html body #maikSheet.maik-polished .maik-cmp-in:not(.has-text) #maikSend,html body #maikSheet.maik-polished .maik-cmp-in.has-text #maikMic{transform:none}
+}
+
+/* Composer v6 (owner 2026-12-20 + reference video): Research is a proper labelled
+   button in the control row below the text, after + (first tap explains it in a
+   sheet, seen once, long-press re-reads). Model + length are the quiet
+   "MaiK Cloud · Balanced ›" label bottom-left; tap expands a dotted
+   Short/Balanced/Detailed slider (teal fill to a round thumb, drag or tap a stop),
+   model name in the panel head opens the existing picker. Mic/Send morph and
+   attach sheet kept from v5. Existing --mk-* tokens only (thumb is plain white,
+   as in the reference); gradient/theme untouched. */
+html body #maikSheet.maik-polished .maik-cmp-in #maikQ{order:1;flex:1 1 100%}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg{order:2}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]:not(.on),html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{order:3;width:auto!important;flex:0 0 auto;height:44px;min-height:44px;margin:2px 0 0 4px;padding:0 14px!important;display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--mk-ink) 32%,transparent)!important;border-radius:22px!important;background:color-mix(in srgb,var(--mk-ink) 8%,var(--mk-bg))!important;box-shadow:none!important;color:var(--mk-ink)!important;font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif!important;white-space:nowrap;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .3s cubic-bezier(.34,1.35,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch::after,html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch::before{content:none!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch svg{width:16px;height:16px;flex:none}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:scale(.96)}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikSend){order:4}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic{margin-left:auto}
+/* Real length/model controls retired visually; state + picker live there. */
+html body #maikSheet.maik-polished .maik-cmp-in :is(button#maikLen.maik-len.maik-chip,button#maikModelChip){position:absolute!important;left:8px;bottom:8px;width:44px;height:44px;min-width:44px;margin:0!important;padding:0!important;opacity:0;pointer-events:none;overflow:hidden}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-label{order:5;flex:1 1 100%;display:flex;align-items:center;gap:5px;min-height:44px;margin:-2px 0 -4px;padding:0 12px;border:0;background:transparent;color:var(--mk-ink);font:400 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;letter-spacing:0;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-model{font-weight:600;white-space:nowrap}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-effort{color:var(--mk-mut);white-space:nowrap}
+html body #maikSheet.maik-polished .maik-cmp-in :is(.maik-me-dot,.maik-me-chev){color:var(--mk-mut)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-chev{font-size:16px;line-height:1}
+html body #maikSheet.maik-polished .maik-cmp-in.me-open .maik-me-label{display:none}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{order:6;flex:1 1 100%;padding:0 12px 8px;animation:maikMeIn .38s cubic-bezier(.32,1.25,.64,1)}
+@keyframes maikMeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-head{display:flex;align-items:center;justify-content:space-between;margin:-2px 0 -4px}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-pick{display:flex;align-items:center;gap:5px;min-height:44px;padding:0;border:0;background:transparent;color:var(--mk-ink);font:400 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-done{min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--mk-teal);font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-slider{position:relative;height:44px;margin:0 14px;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-slider:focus-visible{outline:2px solid var(--mk-teal);outline-offset:2px;border-radius:22px}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-track{position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);background-image:radial-gradient(circle at center,color-mix(in srgb,var(--mk-ink) 38%,transparent) 2px,transparent 2.6px);background-size:16px 6px;background-repeat:repeat-x;background-position:center}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-fill{position:absolute;left:0;top:50%;height:6px;width:var(--me-pct,50%);border-radius:3px;background:var(--mk-teal);transform:translateY(-50%);transition:width .38s cubic-bezier(.34,1.3,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-thumb{position:absolute;left:var(--me-pct,50%);top:50%;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--mk-ctl-bd);box-shadow:0 2px 8px rgba(15,23,42,.22);transform:translate(-50%,-50%);transition:left .38s cubic-bezier(.34,1.3,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel.me-dragging :is(.maik-me-fill,.maik-me-thumb){transition:none}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops{display:flex;justify-content:space-between;margin:-4px 0 -6px}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button{min-height:44px;padding:0 6px;border:0;background:transparent;color:var(--mk-mut);font:600 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button:first-child{padding-left:0;text-align:left}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button:last-child{padding-right:0;text-align:right}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button.on{color:var(--mk-teal)}
+/* Research first-use sheet: attach-sheet glass, grouped plain copy, no Close. */
+html body #maikSheet.maik-polished .maik-res-sheet{padding:8px 20px 14px}
+html body #maikSheet.maik-polished .maik-res-tt{margin:6px 0 8px;font:600 20px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.01em;color:var(--mk-ink)}
+html body #maikSheet.maik-polished .maik-res-body{margin:0 0 12px;font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--mk-ink)}
+html body #maikSheet.maik-polished .maik-res-rows{border-top:1px solid color-mix(in srgb,var(--mk-ink) 10%,transparent);margin-bottom:14px}
+html body #maikSheet.maik-polished .maik-res-rows p{margin:0;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--mk-ink) 10%,transparent);font:400 15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--mk-mut)}
+html body #maikSheet.maik-polished .maik-res-rows p b{color:var(--mk-ink);font-weight:600}
+html body #maikSheet.maik-polished .maik-res-primary{display:block;width:100%;min-height:52px;border:0;border-radius:26px;background:var(--mk-teal);color:#fff;font:600 16px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body #maikSheet.maik-polished .maik-res-primary:active{transform:scale(.98)}
+html body #maikSheet.maik-polished .maik-res-quiet{display:block;width:100%;min-height:48px;border:0;background:transparent;color:var(--mk-teal);font:600 15px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){
+  html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{animation:none}
+  html body #maikSheet.maik-polished .maik-cmp-in :is(.maik-me-fill,.maik-me-thumb){transition:none}
+  html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch{transition:none}
+  html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:none}
+}
+
+/* Composer v7 (owner 2026-12-20, annotated v6 screenshot): "Dont increase box
+   size. Send model and balanced detailed thing to right. Signal strength symbol
+   beside model, click brings slider. Keep overall textbox medium size not as big
+   as this. Research only icon button, first click explain why we use it."
+   So: exactly TWO rows (text / controls), Research icon-only circle, model +
+   level icon on the RIGHT of the control row, slider floats ABOVE the capsule
+   as an overlay - the box height never increases. Mic/Send morph, attach sheet,
+   first-use sheet kept. Existing --mk-* tokens only; gradient/theme untouched. */
+html body #maikSheet.maik-polished .maik-cmp-in,html body #maikSheet.maik-polished.mk-atmosphere .maik-cmp-in{padding:6px;border-radius:26px}
+html body #maikSheet.maik-polished .maik-cmp-in #maikQ{order:1;flex:1 1 100%;min-height:42px;padding:10px 12px 2px}
+html body #maikSheet.maik-polished .maik-cmp-in #maikImg{order:2}
+/* Research: icon-only plain glyph (v10: no circle/disc); label stays in markup for a11y. */
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]:not(.on),html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{order:3;position:relative;width:44px!important;flex:0 0 44px;height:44px;min-height:44px;margin:0 0 0 2px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:0!important;border-radius:22px!important;background:transparent!important;box-shadow:none!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch .maik-res-lbl{display:none}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch svg{width:19px;height:19px}
+/* Model + text-lines level icon (owner picked C, 2026-12-20), right side
+   of the one control row. More lines = longer answer: Short 1, Balanced 2,
+   Detailed 3; inactive lines stay faint so the scale is visible. */
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-label{order:4;flex:0 1 auto;margin-left:auto;min-height:44px;padding:0 4px 0 10px;gap:7px}
+html body #maikSheet.maik-polished .maik-cmp-in.me-open .maik-me-label{display:flex}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-label .maik-me-model{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines{display:inline-flex;flex-direction:column;justify-content:center;gap:2.5px;width:14px;height:13px;flex:none}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines i{display:block;height:2.5px;border-radius:2px;background:color-mix(in srgb,var(--mk-ink) 16%,transparent);transition:background-color .25s ease}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines i:nth-child(1){width:14px}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines i:nth-child(2){width:9px}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines i:nth-child(3){width:14px}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines i.on{background:var(--mk-teal)}
+html body #maikSheet.maik-polished .maik-cmp-in :is(#maikMic,#maikSend){order:5}
+html body #maikSheet.maik-polished .maik-cmp-in #maikMic{margin-left:2px}
+/* Slider floats above the capsule: overlay, box height never increases. */
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{position:absolute;left:10px;right:10px;bottom:calc(100% + 10px);z-index:30;padding:2px 14px 6px;border:1px solid var(--mk-ctl-bd);border-radius:24px;background:color-mix(in srgb,var(--mk-bg) 88%,transparent);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);box-shadow:0 18px 44px rgba(15,23,42,.22)}
+html body.dark #maikSheet.maik-polished .maik-cmp-in .maik-me-panel,html body.v3-dark #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{background:color-mix(in srgb,var(--mk-field) 90%,transparent);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+@media (prefers-reduced-transparency:reduce){html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{background:var(--mk-bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines i{transition:none}}
+html body #maikSheet.maik-polished .maik-cmp-in::after{content:none}
+html body #maikSheet.maik-polished .maik-cmp-in #maikQ{height:auto!important}
+
+/* Composer v8 (owner 2026-12-20, circled v7 slider panel): "just polish this.
+   Add royal blue here. Make it look premium. Green is not suiting."
+   Composer v11 (owner 2026-12-20): "Convert to same green as it matches
+   logo. Blue is good but still" — royal accents become MaiK logo deep
+   green (sampled wordmark #24523c family): text #1e6b4a AA on white,
+   deep #14402c, bright #2f9e6e; dark #6fd3a7/#2f9e6e/#8fe3bb. Same
+   scope: slider/level/research/sheet/Send only. Gradient untouched."
+   Royal blue scoped ONLY to slider panel + level icon. Gradient/theme/send/
+   research untouched. Deep royal #1e6b4a (AA on white), bright #2f9e6e for
+   fill gradient end; dark glass uses #6fd3a7 for text legibility. */
+html body #maikSheet.maik-polished .maik-cmp-in{--mk-royal:#1e6b4a;--mk-royal-deep:#14402c;--mk-royal-bright:#2f9e6e}
+html body.dark #maikSheet.maik-polished .maik-cmp-in,html body.v3-dark #maikSheet.maik-polished .maik-cmp-in{--mk-royal:#6fd3a7;--mk-royal-deep:#2f9e6e;--mk-royal-bright:#8fe3bb}
+/* Level text-lines: royal, subtle horizontal sheen. */
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-lines i.on{background:linear-gradient(90deg,var(--mk-royal-deep),var(--mk-royal-bright))}
+/* Floating panel: liquid glass with body, concentric squircle, specular edge. */
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{padding:4px 18px 8px;border:1px solid color-mix(in srgb,var(--mk-royal) 20%,transparent);border-radius:28px;background:linear-gradient(180deg,color-mix(in srgb,var(--mk-bg) 92%,transparent),color-mix(in srgb,var(--mk-bg) 82%,transparent));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 6px rgba(15,23,42,.08),0 22px 48px rgba(15,23,42,.24);transform-origin:82% 100%;animation:maikMeIn8 .42s cubic-bezier(.32,1.28,.64,1)}
+@keyframes maikMeIn8{from{opacity:0;transform:translateY(10px) scale(.965)}to{opacity:1;transform:none}}
+html body.dark #maikSheet.maik-polished .maik-cmp-in .maik-me-panel,html body.v3-dark #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{background:linear-gradient(180deg,color-mix(in srgb,var(--mk-field) 94%,transparent),color-mix(in srgb,var(--mk-field) 86%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.3),0 22px 48px rgba(0,0,0,.5)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-head .maik-me-effort{color:var(--mk-royal);font-weight:600;transition:color .25s ease}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-done{color:var(--mk-royal)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-done:active{opacity:.55}
+/* Dotted track, royal-tinted; fill deep-to-bright royal with inner light. */
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-track{background-image:radial-gradient(circle at center,color-mix(in srgb,var(--mk-royal) 34%,transparent) 2px,transparent 2.6px)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-fill{background:linear-gradient(90deg,var(--mk-royal-deep),var(--mk-royal) 55%,var(--mk-royal-bright));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+/* Thumb: white specular disc, royal core, grows while dragging. */
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-thumb{width:30px;height:30px;border:1px solid color-mix(in srgb,var(--mk-royal) 26%,transparent);background:radial-gradient(circle at center,var(--mk-royal) 0 3.5px,transparent 4.5px),linear-gradient(180deg,#fff,#eef2f7);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.18),0 6px 16px rgba(15,23,42,.22);transition:left .38s cubic-bezier(.34,1.3,.64,1),transform .22s cubic-bezier(.34,1.4,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel.me-dragging .maik-me-thumb{transform:translate(-50%,-50%) scale(1.14)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-slider:focus-visible{outline-color:var(--mk-royal)}
+/* Stops: quiet grey, active royal semibold with small pill marker. */
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button{position:relative;transition:color .25s ease}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button.on{color:var(--mk-royal)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button.on::after{content:"";position:absolute;left:50%;bottom:5px;width:16px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--mk-royal-deep),var(--mk-royal-bright));transform:translateX(-50%)}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button:first-child.on::after{left:8px}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-me-stops button:last-child.on::after{left:auto;right:8px;transform:none}
+@media (prefers-reduced-transparency:reduce){html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{background:var(--mk-bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-cmp-in .maik-me-panel{animation:none}html body #maikSheet.maik-polished .maik-cmp-in .maik-me-thumb{transition:none}}
+
+/* Composer v9 (owner 2026-12-20, circled Research-on tick + first-use sheet):
+   tick badge deleted, first-use sheet greens -> same royal.
+   Composer v10 (owner 2026-12-20): "Show blue only on press remove that
+   circle to that evidence icon". Research = plain icon like + and mic, no
+   disc/ring/glass/badge in either state; blue only when on (filled glyph,
+   state not colour alone) and as press flash. 44px hit area stays invisible.
+   Composer scope only; gradient/rest of MaiK untouched. */
+html body #maikSheet.maik-polished .maik-res-sheet{--mk-royal:#1e6b4a;--mk-royal-deep:#14402c;--mk-royal-bright:#2f9e6e}
+html body.dark #maikSheet.maik-polished .maik-res-sheet,html body.v3-dark #maikSheet.maik-polished .maik-res-sheet{--mk-royal:#6fd3a7;--mk-royal-deep:#2f9e6e;--mk-royal-bright:#8fe3bb}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{transition:color .2s ease,transform .3s cubic-bezier(.34,1.35,.64,1)}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]:not(.on){background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mk-ink)!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{border:0!important;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none!important;color:var(--mk-royal)!important}
+html body.dark #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on,html body.v3-dark #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label].on{background:transparent!important;box-shadow:none!important;color:var(--mk-royal)!important}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch svg path{transition:fill .25s ease}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch.on svg{stroke-width:2.35}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch.on svg path{fill:color-mix(in srgb,var(--mk-royal) 26%,transparent)}
+html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:scale(.92);background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mk-royal)!important}
+/* First-use sheet: royal primary + quiet, matching slider system. */
+html body #maikSheet.maik-polished .maik-res-sheet .maik-res-primary{background:linear-gradient(180deg,var(--mk-royal),var(--mk-royal-deep));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 24px -12px color-mix(in srgb,var(--mk-royal-deep) 70%,transparent)}
+html body.dark #maikSheet.maik-polished .maik-res-sheet .maik-res-primary,html body.v3-dark #maikSheet.maik-polished .maik-res-sheet .maik-res-primary{background:linear-gradient(180deg,#2f9e6e,#1e6b4a)}
+html body #maikSheet.maik-polished .maik-res-sheet .maik-res-quiet{color:var(--mk-royal)}
+html body #maikSheet.maik-polished .maik-res-sheet{border-color:color-mix(in srgb,var(--mk-royal) 18%,transparent)}
+@media (prefers-reduced-motion:reduce){html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch[type="button"][aria-label]{transition:none}html body #maikSheet.maik-polished .maik-cmp-in button#maikResearch:active{transform:none}}
+
+/* Composer v9 royal Send (owner 2026-12-20): "Also make Send royal blue".
+   Send joins royal system (slider/level/research glass/sheet). Busy Stop
+   stays neutral soft disc (home.js .stopping), never royal-as-send.
+   Recording orb stays approved teal. Composer scope only. */
+html body #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,var(--mk-royal-deep),#2f9e6e)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px -4px color-mix(in srgb,var(--mk-royal-deep) 65%,transparent)!important}
+html body.dark #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping),html body.v3-dark #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping){background:linear-gradient(140deg,#2f9e6e,#1e6b4a)!important}
+html body #maikSheet.maik-polished .maik-cmp-in .maik-send:not(.stopping):active{background:linear-gradient(140deg,#14402c,#1e6b4a)!important;transform:scale(.94)}

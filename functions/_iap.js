@@ -1,9 +1,9 @@
-/* functions/_iap.js — store In-App-Purchase verification for the native-only lock (Phase 3).
+/* functions/_iap.js - store In-App-Purchase verification for the native-only lock (Phase 3).
  *
  * Verifies a Play / App Store SUBSCRIPTION purchase SERVER-SIDE and reports { valid, expiresAt }, so the
  * caller (functions/api/billing/[[path]].js) can grantPro() into the SAME entitlement store Razorpay + admin
  * comps already use. The actual store API calls live behind per-platform seams gated on the owner's
- * credentials; until those are set the verify() returns { configured:false } and the route replies 501 —
+ * credentials; until those are set the verify() returns { configured:false } and the route replies 501 -
  * it NEVER returns valid:true without a real store confirmation (no fake grants).
  *
  * OWNER PROVISIONING (then the seams below become live):
@@ -75,7 +75,7 @@ export async function verifyPurchase(env, purchase, io) {
   } catch (e) { return { configured: true, valid: false, reason: "verify-error" }; }
 }
 
-// Google Play subscriptions — purchases.subscriptionsv2.get.
+// Google Play subscriptions - purchases.subscriptionsv2.get.
 // VERIFY (owner completes): mint an OAuth access token from GOOGLE_PLAY_SA_JSON (build an RS256 JWT with
 // scope https://www.googleapis.com/auth/androidpublisher, exchange it at https://oauth2.googleapis.com/token),
 // then GET https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{GOOGLE_PLAY_PACKAGE}/
@@ -135,7 +135,7 @@ function decodeJwsPayload(jws) {
 }
 
 async function fetchAppStoreJson(fetchFn, path, jwt) {
-  // Production host first; on 404 (transaction unknown there) retry sandbox — matches Apple's guidance.
+  // Production host first; on 404 (transaction unknown there) retry sandbox - matches Apple's guidance.
   const hosts = ["https://api.storekit.itunes.apple.com", "https://api.storekit-sandbox.itunes.apple.com"];
   for (const h of hosts) {
     const r = await fetchFn(h + path, { headers: { Authorization: "Bearer " + jwt } });
@@ -238,6 +238,7 @@ function timingSafeStrEq(a, b) {
 
 function readDerNode(bytes, offset) {
   if (offset >= bytes.length) throw new Error("asn1-eof");
+  if (offset + 1 >= bytes.length) throw new Error("asn1-truncated");
   const tag = bytes[offset];
   let lenByte = bytes[offset + 1];
   let headerLen = 2;
@@ -247,7 +248,7 @@ function readDerNode(bytes, offset) {
   } else {
     const numOctets = lenByte & 0x7f;
     if (numOctets === 0 || numOctets > 4 || offset + 2 + numOctets > bytes.length) throw new Error("asn1-bad-len");
-    for (let i = 0; i < numOctets; i++) len = (len << 8) | bytes[offset + 2 + i];
+    for (let i = 0; i < numOctets; i++) len = len * 256 + bytes[offset + 2 + i];
     headerLen = 2 + numOctets;
   }
   const start = offset + headerLen;
@@ -274,6 +275,270 @@ export function extractSpkiFromX509Der(derBytes) {
   // 6th node is subjectPublicKeyInfo (SEQUENCE)
   if (n.tag !== 0x30) throw new Error("x509-spki-not-seq");
   return u.slice(n.offset, n.totalEnd);
+}
+
+// Apple Root CA - G3 (DER SHA-256 fingerprint). The x5c chain on every Apple
+// JWS must anchor to this exact root certificate unless a test injects a
+// trustedRootCertSha256List (unit tests only; never passed by the billing route).
+export const APPLE_ROOT_CA_G3_SHA256 = "63343abfb89a6a03ebb57e9b3f5fa7be7c4f5c756f3017b3a8c488c3653e9179";
+
+function derOidToString(content) {
+  if (!content || content.length === 0) throw new Error("asn1-bad-oid");
+  const parts = [Math.floor(content[0] / 40), content[0] % 40];
+  let val = 0;
+  for (let i = 1; i < content.length; i++) {
+    val = (val << 7) | (content[i] & 0x7f);
+    if ((content[i] & 0x80) === 0) { parts.push(val); val = 0; }
+  }
+  return parts.join(".");
+}
+
+function parseDerTime(tag, content) {
+  const s = new TextDecoder().decode(content);
+  let year, restOff;
+  if (tag === 0x17) { // UTCTime YYMMDDHHMM[SS]
+    const yy = parseInt(s.slice(0, 2), 10);
+    year = yy < 50 ? 2000 + yy : 1900 + yy;
+    restOff = 2;
+  } else if (tag === 0x18) { // GeneralizedTime YYYYMMDDHHMM[SS]
+    year = parseInt(s.slice(0, 4), 10);
+    restOff = 4;
+  } else {
+    throw new Error("x509-bad-time-tag");
+  }
+  const mo = parseInt(s.slice(restOff, restOff + 2), 10);
+  const dy = parseInt(s.slice(restOff + 2, restOff + 4), 10);
+  const hh = parseInt(s.slice(restOff + 4, restOff + 6), 10);
+  const mm = parseInt(s.slice(restOff + 6, restOff + 8), 10);
+  let idx = restOff + 8;
+  let ss = 0;
+  if (s[idx] >= "0" && s[idx] <= "9" && s[idx + 1] >= "0" && s[idx + 1] <= "9") { ss = parseInt(s.slice(idx, idx + 2), 10); idx += 2; }
+  let ms = 0;
+  if (s[idx] === "." || s[idx] === ",") {
+    let frac = "";
+    idx++;
+    while (s[idx] >= "0" && s[idx] <= "9") { frac += s[idx]; idx++; }
+    ms = parseInt((frac + "000").slice(0, 3), 10) || 0;
+  }
+  if (!(mo >= 1 && mo <= 12 && dy >= 1 && dy <= 31 && hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59 && ss >= 0 && ss <= 59)) throw new Error("x509-bad-time-range");
+  let t = Date.UTC(year, mo - 1, dy, hh, mm, ss, ms);
+  const dt0 = new Date(t);
+  if (dt0.getUTCFullYear() !== year || dt0.getUTCMonth() !== mo - 1 || dt0.getUTCDate() !== dy) throw new Error("x509-bad-time-date");
+  if (s[idx] === "Z") {
+    idx++;
+  } else if (s[idx] === "+" || s[idx] === "-") {
+    const sign = s[idx] === "+" ? 1 : -1;
+    const oh = parseInt(s.slice(idx + 1, idx + 3), 10) || 0;
+    const om = parseInt(s.slice(idx + 3, idx + 5), 10) || 0;
+    t -= sign * ((oh * 60 + om) * 60000);
+  } else {
+    throw new Error("x509-bad-time-tz");
+  }
+  return t;
+}
+
+function ecdsaDerToRaw(sigContent, curveBytes) {
+  const seq = readDerNode(sigContent, 0);
+  if (seq.tag !== 0x30) throw new Error("ecdsa-sig-not-seq");
+  const rn = readDerNode(sigContent, seq.start);
+  const sn = readDerNode(sigContent, rn.totalEnd);
+  if (rn.tag !== 0x02 || sn.tag !== 0x02) throw new Error("ecdsa-sig-not-ints");
+  if (sn.totalEnd !== seq.end || seq.totalEnd !== sigContent.length) throw new Error("ecdsa-sig-trailing-bytes");
+  const out = new Uint8Array(curveBytes * 2);
+  const coords = [sigContent.slice(rn.start, rn.end), sigContent.slice(sn.start, sn.end)];
+  for (let c = 0; c < 2; c++) {
+    let v = coords[c];
+    let off = 0;
+    while (off < v.length - 1 && v[off] === 0) off++;
+    v = v.slice(off);
+    if (v.length > curveBytes) throw new Error("ecdsa-sig-coord-too-long");
+    out.set(v, c * curveBytes + (curveBytes - v.length));
+  }
+  return out;
+}
+
+// Minimal strict X.509 DER parse: tbsCertificate raw bytes, validity window,
+// subjectPublicKeyInfo DER, signatureAlgorithm OID, signature BIT STRING bytes.
+function parseX509Cert(derBytes) {
+  const u = derBytes instanceof Uint8Array ? derBytes : new Uint8Array(derBytes);
+  const cert = readDerNode(u, 0);
+  if (cert.tag !== 0x30) throw new Error("x509-not-seq");
+  if (cert.totalEnd !== u.length) throw new Error("x509-trailing-bytes");
+  const tbs = readDerNode(u, cert.start);
+  if (tbs.tag !== 0x30) throw new Error("x509-tbs-not-seq");
+  const tbsRaw = u.slice(tbs.offset, tbs.totalEnd);
+  const sigAlgNode = readDerNode(u, tbs.totalEnd);
+  if (sigAlgNode.tag !== 0x30) throw new Error("x509-sigalg-not-seq");
+  const sigOidNode = readDerNode(u, sigAlgNode.start);
+  const sigAlgOid = derOidToString(u.slice(sigOidNode.start, sigOidNode.end));
+  const sigNode = readDerNode(u, sigAlgNode.totalEnd);
+  if (sigNode.tag !== 0x03) throw new Error("x509-sig-not-bitstring");
+  const sigContent = u.slice(sigNode.start, sigNode.end);
+  if (sigContent.length === 0 || sigContent[0] !== 0) throw new Error("x509-sig-bad-unused-bits");
+  const sigBytes = sigContent.slice(1);
+  let pos = tbs.start;
+  let n = readDerNode(u, pos);
+  if (n.tag === 0xa0) { pos = n.totalEnd; n = readDerNode(u, pos); } // [0] version
+  // After serialNumber: signature, issuer, validity, subject, subjectPublicKeyInfo
+  let cur = n;
+  const skip1 = readDerNode(u, cur.totalEnd); // signature
+  const skip2 = readDerNode(u, skip1.totalEnd); // issuer
+  const validity = readDerNode(u, skip2.totalEnd);
+  if (validity.tag !== 0x30) throw new Error("x509-validity-not-seq");
+  const nbNode = readDerNode(u, validity.start);
+  const naNode = readDerNode(u, nbNode.totalEnd);
+  const notBeforeMs = parseDerTime(nbNode.tag, u.slice(nbNode.start, nbNode.end));
+  const notAfterMs = parseDerTime(naNode.tag, u.slice(naNode.start, naNode.end));
+  const subject = readDerNode(u, validity.totalEnd);
+  const spki = readDerNode(u, subject.totalEnd);
+  if (spki.tag !== 0x30) throw new Error("x509-spki-not-seq");
+  const spkiRaw = u.slice(spki.offset, spki.totalEnd);
+  let isCa = false;
+  {
+    let epos = spki.totalEnd;
+    while (epos < tbs.end) {
+      const enode = readDerNode(u, epos);
+      if (enode.tag === 0xa3) {
+        const extSeq = readDerNode(u, enode.start);
+        if (extSeq.tag === 0x30) {
+          let xpos = extSeq.start;
+          while (xpos < extSeq.end) {
+            const ext = readDerNode(u, xpos);
+            if (ext.tag !== 0x30) break;
+            const eoid = readDerNode(u, ext.start);
+            const oidStr = derOidToString(u.slice(eoid.start, eoid.end));
+            let vpos = eoid.totalEnd;
+            let vnode = vpos < ext.end ? readDerNode(u, vpos) : null;
+            if (vnode && vnode.tag === 0x01) { vpos = vnode.totalEnd; vnode = vpos < ext.end ? readDerNode(u, vpos) : null; }
+            if (oidStr === "2.5.29.19" && vnode && vnode.tag === 0x04) {
+              const bcBytes = u.slice(vnode.start, vnode.end);
+              const bcSeq = readDerNode(bcBytes, 0);
+              if (bcSeq.tag === 0x30 && bcSeq.start < bcSeq.end) {
+                const first = readDerNode(bcBytes, bcSeq.start);
+                if (first.tag === 0x01 && first.end > first.start && bcBytes[first.start] !== 0) isCa = true;
+              }
+            }
+            xpos = ext.totalEnd;
+            if (isCa) break;
+          }
+        }
+        break;
+      }
+      epos = enode.totalEnd;
+    }
+  }
+  return { der: u, tbsRaw, spkiRaw, notBeforeMs, notAfterMs, sigAlgOid, sigBytes: sigBytes, isCa: isCa };
+}
+
+const X509_SIG_ALGS = {
+  "1.2.840.10045.4.3.2": { kind: "ECDSA", hash: "SHA-256" },
+  "1.2.840.10045.4.3.3": { kind: "ECDSA", hash: "SHA-384" },
+  "1.2.840.10045.4.3.4": { kind: "ECDSA", hash: "SHA-512" },
+  "1.2.840.113549.1.1.11": { kind: "RSA", hash: "SHA-256" },
+  "1.2.840.113549.1.1.12": { kind: "RSA", hash: "SHA-384" },
+  "1.2.840.113549.1.1.13": { kind: "RSA", hash: "SHA-512" }
+};
+const EC_CURVES = {
+  "1.2.840.10045.3.1.7": { namedCurve: "P-256", curveBytes: 32 },
+  "1.3.132.0.34": { namedCurve: "P-384", curveBytes: 48 },
+  "1.3.132.0.35": { namedCurve: "P-521", curveBytes: 66 }
+};
+
+async function importChainParentKey(spkiRaw, subtle, rsaHash) {
+  const u = spkiRaw instanceof Uint8Array ? spkiRaw : new Uint8Array(spkiRaw);
+  const seq = readDerNode(u, 0);
+  const algSeq = readDerNode(u, seq.start);
+  const oidNode = readDerNode(u, algSeq.start);
+  const algOid = derOidToString(u.slice(oidNode.start, oidNode.end));
+  let paramOid = "";
+  if (oidNode.totalEnd < algSeq.end) {
+    const paramNode = readDerNode(u, oidNode.totalEnd);
+    if (paramNode.tag === 0x06) paramOid = derOidToString(u.slice(paramNode.start, paramNode.end));
+  }
+  const buf = u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength);
+  if (algOid === "1.2.840.10045.2.1") {
+    let c = EC_CURVES[paramOid] || null;
+    if (!c) {
+      // Explicit EC parameters (no named-curve OID): infer the curve from the
+      // uncompressed public-key point length 0x04 || X || Y in the BIT STRING.
+      const bitNode = readDerNode(u, algSeq.totalEnd);
+      const pointLen = (bitNode.end - bitNode.start) - 2;
+      const byLen = { 32: EC_CURVES["1.2.840.10045.3.1.7"], 48: EC_CURVES["1.3.132.0.34"], 66: EC_CURVES["1.3.132.0.35"] };
+      c = byLen[Math.floor(pointLen / 2)] || null;
+    }
+    if (c) {
+      const key = await subtle.importKey("spki", buf, { name: "ECDSA", namedCurve: c.namedCurve }, false, ["verify"]);
+      return { key, kind: "ECDSA", curveBytes: c.curveBytes };
+    }
+  }
+  if (algOid === "1.2.840.113549.1.1.1") {
+    const key = await subtle.importKey("spki", buf, { name: "RSASSA-PKCS1-v1_5", hash: rsaHash || "SHA-256" }, false, ["verify"]);
+    return { key, kind: "RSA", curveBytes: 0 };
+  }
+  throw new Error("x509-unsupported-spki-alg");
+}
+
+function bytesToHex(bytes) {
+  let hex = "";
+  for (let i = 0; i < bytes.length; i++) hex += ("0" + bytes[i].toString(16)).slice(-2);
+  return hex;
+}
+
+// Verify an x5c chain (leaf -> ... -> root): every cert in validity window,
+// last cert pinned by DER SHA-256 to Apple Root CA - G3 (or a test-injected
+// trusted root), and each cert signature verified with its parent's key.
+async function verifyX5cChain(derList, opts, subtle) {
+  if (derList.length > 6) return { ok: false, status: 401, reason: "x5c-chain-too-long" };
+  let parsed;
+  try {
+    parsed = derList.map((d) => parseX509Cert(d));
+  } catch (e) {
+    return { ok: false, status: 401, reason: "invalid-x5c-cert" };
+  }
+  for (let i = 1; i < parsed.length; i++) {
+    if (parsed[i].isCa !== true) return { ok: false, status: 401, reason: "invalid-x5c-ca-constraint" };
+  }
+  const nowMs = typeof opts.nowMs === "number" ? opts.nowMs : Date.now();
+  for (let i = 0; i < parsed.length; i++) {
+    if (!(parsed[i].notBeforeMs <= nowMs && nowMs <= parsed[i].notAfterMs)) {
+      return { ok: false, status: 401, reason: "x5c-cert-expired" };
+    }
+  }
+  let rootHex;
+  try {
+    const digest = await subtle.digest("SHA-256", parsed[parsed.length - 1].der);
+    rootHex = bytesToHex(new Uint8Array(digest));
+  } catch (e) {
+    return { ok: false, status: 401, reason: "invalid-x5c-cert" };
+  }
+  const trusted = [APPLE_ROOT_CA_G3_SHA256]
+    .concat(Array.isArray(opts.trustedRootCertSha256List) ? opts.trustedRootCertSha256List : [])
+    .map((v) => String(v || "").trim().toLowerCase());
+  if (trusted.indexOf(rootHex) === -1) {
+    return { ok: false, status: 401, reason: "untrusted-x5c-root" };
+  }
+  for (let i = 0; i < parsed.length - 1; i++) {
+    const cert = parsed[i];
+    const parent = parsed[i + 1];
+    const sigAlg = X509_SIG_ALGS[cert.sigAlgOid];
+    if (!sigAlg) return { ok: false, status: 401, reason: "invalid-x5c-chain-signature" };
+    let okSig = false;
+    try {
+      const parentKey = await importChainParentKey(parent.spkiRaw, subtle, sigAlg.hash);
+      if (sigAlg.kind === "ECDSA") {
+        if (parentKey.kind !== "ECDSA") return { ok: false, status: 401, reason: "invalid-x5c-chain-signature" };
+        const rawSig = ecdsaDerToRaw(cert.sigBytes, parentKey.curveBytes);
+        okSig = await subtle.verify({ name: "ECDSA", hash: sigAlg.hash }, parentKey.key, rawSig, cert.tbsRaw);
+      } else {
+        if (parentKey.kind !== "RSA") return { ok: false, status: 401, reason: "invalid-x5c-chain-signature" };
+        okSig = await subtle.verify({ name: "RSASSA-PKCS1-v1_5" }, parentKey.key, cert.sigBytes, cert.tbsRaw);
+      }
+    } catch (e) {
+      return { ok: false, status: 401, reason: "invalid-x5c-chain-signature" };
+    }
+    if (!okSig) return { ok: false, status: 401, reason: "invalid-x5c-chain-signature" };
+  }
+  return { ok: true };
 }
 
 export function decodeJwsParts(jws) {
@@ -316,6 +581,14 @@ export async function verifyJwsEs256(jws, opts) {
     const x5c = parsed.header.x5c;
     if (!Array.isArray(x5c) || x5c.length === 0) return { ok: false, status: 401, reason: "missing-x5c" };
     if (x5c.length < 2 && !opts.allowSelfSignedForTest) return { ok: false, status: 401, reason: "incomplete-x5c-chain" };
+    if (!opts.allowSelfSignedForTest) {
+      let derList;
+      try { derList = x5c.map((c) => b64ToBytes(c)); } catch (e) {
+        return { ok: false, status: 401, reason: "invalid-x5c-cert" };
+      }
+      const chain = await verifyX5cChain(derList, opts, subtle);
+      if (!chain.ok) return chain;
+    }
     try {
       const spki = extractSpkiFromX509Der(b64ToBytes(x5c[0]));
       pubKey = await subtle.importKey("spki", spki.buffer.slice(spki.byteOffset, spki.byteOffset + spki.byteLength),
@@ -352,7 +625,9 @@ export async function verifyAppleNotificationV2(env, body, io) {
   const expectedBundleId = a.bundleId || (env && env.APPLE_BUNDLE_ID) || "in.stewardmd.app";
   const outer = await verifyJwsEs256(signedPayload, {
     publicKey: io.publicKey || null,
-    allowSelfSignedForTest: Boolean(io.allowSelfSignedForTest)
+    allowSelfSignedForTest: Boolean(io.allowSelfSignedForTest),
+    trustedRootCertSha256List: io.trustedRootCertSha256List,
+    nowMs: io.nowMs
   });
   if (!outer.ok) return outer;
 
@@ -373,7 +648,9 @@ export async function verifyAppleNotificationV2(env, body, io) {
   if (typeof data.signedTransactionInfo === "string" && data.signedTransactionInfo) {
     const inner = await verifyJwsEs256(data.signedTransactionInfo, {
       publicKey: io.publicKey || null,
-      allowSelfSignedForTest: Boolean(io.allowSelfSignedForTest)
+      allowSelfSignedForTest: Boolean(io.allowSelfSignedForTest),
+      trustedRootCertSha256List: io.trustedRootCertSha256List,
+      nowMs: io.nowMs
     });
     if (!inner.ok) return { ok: false, status: inner.status, reason: "inner-tx-" + inner.reason };
     tx = inner.payload || {};
@@ -416,24 +693,26 @@ export async function verifyAppleNotificationV2(env, body, io) {
   };
 }
 
-// Google Play RTDN (Pub/Sub push) verifier: validates optional token, decodes base64 message.data,
-// checks packageName, then ALWAYS re-verifies subscription state server-side via Play Developer API.
+// Google Play RTDN (Pub/Sub push) verifier: validates the configured token (fail-closed 501 when
+// PLAY_RTDN_TOKEN is unset), decodes base64 message.data, checks packageName, then ALWAYS
+// re-verifies subscription state server-side via Play Developer API.
 export async function verifyGooglePlayRtdn(env, body, request, io) {
   io = io || {};
   const fetchFn = io.fetch || (typeof fetch !== "undefined" ? fetch : null);
   const expectedToken = env && env.PLAY_RTDN_TOKEN ? String(env.PLAY_RTDN_TOKEN).trim() : "";
-  if (expectedToken) {
-    let supplied = "";
-    if (request) {
-      const auth = String(request.headers.get("Authorization") || "").trim();
-      if (auth.toLowerCase().startsWith("bearer ")) supplied = auth.slice(7).trim();
-      if (!supplied) {
-        try { supplied = new URL(request.url).searchParams.get("token") || ""; } catch (e) {}
-      }
+  if (!expectedToken) {
+    return { ok: false, status: 501, reason: "rtdn-token-not-configured" };
+  }
+  let supplied = "";
+  if (request) {
+    const auth = String(request.headers.get("Authorization") || "").trim();
+    if (auth.toLowerCase().startsWith("bearer ")) supplied = auth.slice(7).trim();
+    if (!supplied) {
+      try { supplied = new URL(request.url).searchParams.get("token") || ""; } catch (e) {}
     }
-    if (!timingSafeStrEq(supplied, expectedToken)) {
-      return { ok: false, status: 401, reason: "invalid-rtdn-token" };
-    }
+  }
+  if (!timingSafeStrEq(supplied, expectedToken)) {
+    return { ok: false, status: 401, reason: "invalid-rtdn-token" };
   }
 
   const msg = body && body.message && typeof body.message === "object" ? body.message : null;

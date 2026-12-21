@@ -65,7 +65,7 @@ try {
   ok(r.text === "DEV-OK" && calls.vertex === 2 && calls.dev === 1, "Vertex fails → retry once (2 attempts) → Developer hot standby", r.text + " (vertex attempts:" + calls.vertex + ", dev:" + calls.dev + ")");
 
   // 3b) the failover was logged internally (previous/new provider, reason, timestamp, model)
-  let h = await (await onRequest({ request: new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in" } }), env: { ...VERTEX_ENV, GEMINI_API_KEY: "dev-key" }, params: { path: ["health"] } })).json();
+  let h = await (await onRequest({ request: new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in", "X-Admin-Token": "adm" } }), env: { ...VERTEX_ENV, GEMINI_API_KEY: "dev-key", UPDATES_ADMIN_TOKEN: "adm" }, params: { path: ["health"] } })).json();
   const lf = h.last_failover;
   ok(lf && lf.from === "vertex" && lf.to === "developer" && /5xx|unavailable/i.test(lf.reason) && lf.timestamp && lf.model === "gemini-3.1-flash-lite", "failover recorded (from/to/reason/timestamp/model)", JSON.stringify(lf));
 
@@ -91,7 +91,7 @@ try {
   ok(r.text === "DEV-OK" && calls.vertex === 0, "Vertex unavailable (no GCP env) → Developer used", r.text);
 
   // 8) /api/ai/health endpoint shape (Vertex primary + Developer hot standby configured)
-  h = await (await onRequest({ request: new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in" } }), env: { ...VERTEX_ENV, GEMINI_API_KEY: "dev-key" }, params: { path: ["health"] } })).json();
+  h = await (await onRequest({ request: new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in", "X-Admin-Token": "adm" } }), env: { ...VERTEX_ENV, GEMINI_API_KEY: "dev-key", UPDATES_ADMIN_TOKEN: "adm" }, params: { path: ["health"] } })).json();
   ok(h.enabled === true && h.provider === "vertex" && h.fallback_available === true && h.fallback_provider === "developer" && h.model === "gemini-3.1-flash-lite" && h.token_cache === true && h.vertex_status === "configured" && h.developer_status === "configured" && h.authentication === "Service Account JWT", "/api/ai/health returns full shape", JSON.stringify(h).slice(0, 200));
 
   globalThis.fetch = realFetch;

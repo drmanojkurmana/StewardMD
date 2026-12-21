@@ -26,7 +26,7 @@ import * as FC from "../../_followcare.js";
 import Pathways from "../../../followcare-pathways.js";
 import { verifyFirebaseToken, cfAccessEmail } from "../../_fbauth.js";
 import { lookupUidByEmail, lookupUserByUid } from "../../_fbadmin.js";
-import { ownerOK } from "../../_adminauth.js";
+import { ownerOK, tokenMatch } from "../../_adminauth.js";
 import { quotaOn, quotaKv, consume as quotaConsume, quotaRefusal } from "../../_quota.js";
 import { getEntitlement } from "../../_entitlements.js";
 import { fcKv } from "../../_followcare.js";
@@ -65,7 +65,7 @@ function enabled(env) { return String((env && env.FOLLOWCARE_ENABLED) == null ? 
 async function authorise(request, env) {
   if (await cfAccessEmail(request, env)) return true;   // a VERIFIED Access JWT; the bare email header is forgeable
   const tok = request.headers.get("X-App-Token");
-  if (tok && (tok === env.FOLLOWCARE_APP_TOKEN || tok === env.AI_APP_TOKEN || tok === env.FUNDX_APP_TOKEN)) return true;
+  if (tokenMatch(tok || "", env.FOLLOWCARE_APP_TOKEN) || tokenMatch(tok || "", env.AI_APP_TOKEN) || tokenMatch(tok || "", env.FUNDX_APP_TOKEN)) return true;
   const o = request.headers.get("Origin") || "";
   return o === "https://stewardmd.in" || o === "https://www.stewardmd.in" || o === "https://localhost" || o === "capacitor://localhost" || o === "";
 }
@@ -258,6 +258,8 @@ export async function onRequest(context) {
       if (!rl.ok) return json({ error: "rate_limited" }, 429, request);
       const ct = request.headers.get("content-type") || "";
       const len = parseInt(request.headers.get("content-length") || "0", 10) || null;
+      // No declared length = no size cap on what reaches R2, so refuse it.
+      if (!len) return json({ ok: false, error: "length_required" }, 411, request);
       const res = await FCC.uploadPhoto(env, url.searchParams.get("t") || "", url.searchParams.get("commId") || "", ct, len, request.body);
       return json(res, res.ok ? 200 : (res.error === "link_expired" ? 410 : (res.error === "media_not_configured" ? 503 : 400)), request);
     }
@@ -577,6 +579,7 @@ export async function onRequest(context) {
       const h = new Headers(corsHeaders(request));
       h.set("Content-Type", obj.contentType || "application/octet-stream");
       h.set("Cache-Control", "private, no-store");
+      h.set("X-Content-Type-Options", "nosniff");
       return new Response(obj.body, { status: 200, headers: h });
     }
     if (request.method === "GET" && seg === "export") {

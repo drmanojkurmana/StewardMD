@@ -1,4 +1,4 @@
-/* StewardMD — Pro billing / entitlement API.
+/* StewardMD - Pro billing / entitlement API.
  *
  *   GET  /api/billing/status              -> { pro, source, until, promo, promoUntil }
  *   GET  /api/billing/plans               -> { plans, currency }        (for the paywall UI)
@@ -8,16 +8,20 @@
  *   POST /api/billing/razorpay/subscription   -> { subscriptionId, keyId, plan, ... }    (UPI AutoPay)
  *   POST /api/billing/razorpay/subscription/cancel -> cancel mandate at period end
  *   POST /api/billing/razorpay/webhook        -> verify sig -> grantPro                 (Razorpay -> us)
- *   POST /api/billing/apple/notify            -> App Store Server Notifications v2       (scaffold)
- *   POST /api/billing/google/rtdn             -> Play Real-time Developer Notifications  (scaffold)
+ *   POST /api/billing/apple/notify            -> App Store Server Notifications v2       (implemented; fail-closed 501 until Apple IAP is enabled)
+ *   POST /api/billing/google/rtdn             -> Play Real-time Developer Notifications  (implemented; fail-closed 501 until Play IAP + RTDN token are configured)
  *
- * Entitlement is server truth (Firebase `pro` claim). The webhook — NOT the client success callback —
+ * Entitlement is server truth (Firebase `pro` claim). The webhook - NOT the client success callback -
  * is what grants Pro, so a tampered client can't self-grant. Placeholder prices (env-overridable);
  * set the real amounts before launch. iOS/Android use native IAP (StoreKit/Play Billing); those
- * webhooks are scaffolded here and finish once the store products + credentials exist.
+ * webhooks and their verifiers are implemented here (Apple Root CA - G3 x5c chain validation, and
+ * Google Play RTDN token check plus Play Developer API re-verification) and stay fail-closed
+ * (501) until the store products + credentials are enabled.
  */
-import { identify, verifiedClaimsFor } from "../../_fbauth.js";
-import { ownerOK } from "../../_adminauth.js";
+import { identify, verifiedClaimsFor, cfAccessEmail } from "../../_fbauth.js";
+import { hitLimit, clientIp } from "../../_ratelimit.js";
+import { ownerOK, tokenMatch } from "../../_adminauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
 import { entitlementFor, grantPro, revokePro, promoUntil, promoActive } from "../../_entitlement.js";
 import { markFirstSeen } from "../../_lifecycle.js";
 import { reconcileVerifiedClaim } from "../../_verify_claim.js";
@@ -54,7 +58,7 @@ function razorpayCfg(env) {
   return { keyId: env.RAZORPAY_KEY_ID, keySecret: env.RAZORPAY_KEY_SECRET, webhookSecret: env.RAZORPAY_WEBHOOK_SECRET };
 }
 
-// Plans — amounts in PAISE (₹1 = 100), env-overridable. See docs/PRICING_PACKAGING.md. `monthly`/`annual`
+// Plans - amounts in PAISE (₹1 = 100), env-overridable. See docs/PRICING_PACKAGING.md. `monthly`/`annual`
 // stay as the Pro back-compat keys the current paywall renders; `tiers`/`addons`/`founding` carry the full set.
 export function plans(env) {
   const P = (k, d) => cfgPrice(env, k, d);   // live KV price override > env > default
@@ -80,7 +84,7 @@ export function plans(env) {
       clinic: { amount: P("CLINIC_ADDON_MONTHLY", 13900), label: "Extra clinic" },
       prep: prepAddonPlan(env),   // PrepNucleus, open to anyone; prices live in functions/_prep_pro.js
     },
-    // Clinic Messaging — an add-on-shaped section, but real auto-renewable subscriptions in their own
+    // Clinic Messaging - an add-on-shaped section, but real auto-renewable subscriptions in their own
     // App Store group so they stack on whatever base plan the doctor already holds. Units + product
     // ids live in functions/_quota.js, which is also what meters them.
     msgTiers: msgTiers(env),
@@ -113,7 +117,7 @@ export function selectAmount(env, body) {
 // MaiK Token top-up silently delivered a month of Pro and zero tokens.
 //
 // planKey is the server-issued selection key ("tokens:plus", "pro:monthly", "student:annual", …).
-// The token amount is re-read from the server price table — never from the payment note — so a
+// The token amount is re-read from the server price table - never from the payment note - so a
 // tampered note can't mint tokens. Credits are keyed by EMAIL (em:<email>), the same key the AI meter
 // uses, so a uid-only webhook must resolve the address first.
 //
@@ -136,10 +140,10 @@ export async function fulfilPurchase(env, uid, planKey, months, source, deps) {
     }
     return pr;
   }
-  // Quota packs (patient credits / Scribe consults) — units re-read from the server price table, never
+  // Quota packs (patient credits / Scribe consults) - units re-read from the server price table, never
   // from the payment note. Keyed by uid, which is what functions/_quota.js meters.
   /* Clinic Messaging subscription. It buys a MONTHLY ALLOWANCE, not Pro and not a plan tier, so it
-   * must not fall through to grantPro() below — that was the exact bug the token packs had. Recorded
+   * must not fall through to grantPro() below - that was the exact bug the token packs had. Recorded
    * on the entitlement as msgTier / msgTierExp; the patch is pure and upgrade-only (see _quota.js). */
   if (msgTierFromPlanKey(planKey)) {
     const getEnt = (deps && deps.getEntitlement) || getEntitlement;
@@ -181,7 +185,7 @@ export async function fulfilPurchase(env, uid, planKey, months, source, deps) {
   }
   const g = await grant(env, uid, { months: m, source });
   // Record WHICH plan was bought (tier / onco add-on). Best-effort: the Pro grant above is the money
-  // path and must not fail because the entitlement store blinked — the tier can be reconciled later.
+  // path and must not fail because the entitlement store blinked - the tier can be reconciled later.
   let tier = null;
   try { tier = await (deps && deps.recordTierPurchase || recordTierPurchase)(env, uid, planKey, { months: m }, deps); } catch (e) {}
   return Object.assign({ ok: true }, g, tier ? { tier: tier.tier || null, tierExp: tier.tierExp } : {});
@@ -257,6 +261,30 @@ export async function onRequest(context) {
   const sub = parts[1] || "";
   const method = request.method;
 
+  // Fail-closed App Check gate on all billing routes except public GET /plans, server-to-server webhooks
+  // (signature-verified in their handlers), and trusted ops calls (X-Admin-Token / verified Cf-Access).
+  const isPublicPlans = method === "GET" && seg === "plans";
+  const isProviderHook = (seg === "razorpay" && sub === "webhook") || (seg === "apple" && sub === "notify")
+    || (seg === "google" && sub === "rtdn") || (seg === "phonepe" && sub === "webhook");
+  const isWebhook = method === "POST" && isProviderHook;
+  if (!isPublicPlans && !isWebhook) {
+    const adminTok = request.headers.get("X-Admin-Token") || "";
+    const trustedOps = tokenMatch(adminTok, env.UPDATES_ADMIN_TOKEN)
+      || tokenMatch(adminTok, env.VERIFY_ADMIN_TOKEN)
+      || !!(await cfAccessEmail(request, env));
+    if (!trustedOps) {
+      const acErr = await requireAppCheck(request, env);
+      if (acErr) return acErr;
+    }
+  }
+  // Burst cap on billing writes (order/subscription/coupon/grant attempts): 60/min per IP.
+  // Provider webhooks/notifications are exempt — Razorpay/Apple/Google retry on their own
+  // schedule and are signature-verified in their handlers; throttling them loses payments.
+  if (method === "POST" && !isProviderHook) {
+    const rl = await hitLimit(usageKv(env), "billing-post", clientIp(request) || "unknown", 60, 60, context.waitUntil);
+    if (!rl.ok) return json({ error: "rate_limited" }, 429);
+  }
+
   try {
     try { await warmBillingCfg(usageKv(env)); } catch (e) {}   // load live price/flag overrides (cached 30s)
 
@@ -273,6 +301,7 @@ export async function onRequest(context) {
 
     if (method === "GET" && seg === "status") {
       const uid = rawUid(await identify(request, env));
+      if (!uid) return json({ ok: false, error: "signin-required" }, 401);
       /* BEFORE the entitlement is computed, not after: a doctor whose KV record says verified but
        * whose claim never landed was told every Pro feature "needs a verified registration" while
        * the verification screen showed a green tick. Reconciling here means Pro returns on the next
@@ -334,7 +363,7 @@ export async function onRequest(context) {
       let effortTiers = null;
       try {
         const claims = (uid ? await getUserClaims(env, uid).catch(() => null) : null) || (await verifiedClaimsFor(request, env).catch(() => null));
-        const claimsWithEmail = claims && _em && !claims.email ? Object.assign({}, claims, { email: _em }) : claims;
+        const claimsWithEmail = claims && _em && !claims.email ? Object.assign({}, claims, { email: _em, email_verified: true }) : claims;   // _em is identify().email: verified only
         const pro = isPayingSubscriber(env, claimsWithEmail, ent, Date.now());
         const who = await usageIdentify(request, env).catch(() => null);
         const kv = usageKv(env);
@@ -349,7 +378,7 @@ export async function onRequest(context) {
         tokens: inrToMt(credits), costCapMt: inrToMt(costCap), mtPerInr: MT_PER_INR,   // MaiK Tokens = what the UI shows
         role: role || null, clinicLimit: clinicLimit(env, ent || role), deviceLimit: deviceLimit(env, ent || role), deviceLockOn: deviceLockOn(env),
         // Purchase-derived ladder, so the client can render what was actually bought. The onco trial
-        // end is advisory only — the trial clock starts server-side on first oncology-AI use.
+        // end is advisory only - the trial clock starts server-side on first oncology-AI use.
         tier: effectiveTierFor(ent), tierExp: (ent && ent.tierExp) || null,
         prepPro: prepProView(ent, Date.now(), env),
         oncoAddon: oncoAddonActive(ent), oncoTrialEndsAt: (ent && ent.oncoTrialStart) ? oncoTrialState(ent).endsAt : null,
@@ -429,7 +458,7 @@ export async function onRequest(context) {
       const unsee = async () => { try { if (seenKv) await seenKv.delete(seenKey); } catch (e) {} };
       // Consumable MaiK Token packs (in.stewardmd.tokens.<pack>) are NOT subscriptions: they have no
       // expiry, so the days-from-expiry grant below would have handed out Pro instead of tokens.
-      // Consumable quota packs (in.stewardmd.care.N / in.stewardmd.scribe.N) — same non-subscription path.
+      // Consumable quota packs (in.stewardmd.care.N / in.stewardmd.scribe.N) - same non-subscription path.
       // Clinic Messaging subscriptions (in.stewardmd.msg.small|big.monthly) grant an allowance, not Pro.
       const iapMsg = msgTierKeyForProduct(body.productId);
       if (iapMsg) {
@@ -467,7 +496,7 @@ export async function onRequest(context) {
     if (method === "POST" && (seg === "grant" || seg === "revoke" || seg === "lookup")) {
       if (!(await ownerOK(request, env))) return json({ error: "unauthorised" }, 401);
       let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
-      // Resolve the target by email (preferred — what an admin knows) or a raw uid.
+      // Resolve the target by email (preferred - what an admin knows) or a raw uid.
       let uid = rawUid(String(body.uid || "").trim()), email = String(body.email || "").trim().toLowerCase(), name = "";
       if (!uid && email) {
         const u = await lookupUidByEmail(env, email);
@@ -482,7 +511,7 @@ export async function onRequest(context) {
       if (seg === "lookup") { const st = await entitlementFor(env, uid); return json(Object.assign({ uid, email, name }, st)); }
       if (seg === "revoke") { const r = await revokePro(env, uid); return json(Object.assign({ uid, email }, r)); }
 
-      // grant — mode: forever | trial (7d) | days:<n> | months:<n> (default 1 month)
+      // grant - mode: forever | trial (7d) | days:<n> | months:<n> (default 1 month)
       const mode = String(body.mode || "").toLowerCase();
       let opts = { source: body.source || "owner-comp" }, trial = false;
       if (mode === "forever") opts.forever = true;
@@ -497,10 +526,10 @@ export async function onRequest(context) {
 
     // ---- Razorpay (web / off-Play Android) ----
     if (method === "POST" && seg === "razorpay" && sub === "order") {
-      const rz = razorpayCfg(env);
-      if (!rz.keyId || !rz.keySecret) return json({ error: "razorpay-not-configured" }, 501);
       const uid = rawUid(await identify(request, env));
       if (!uid) return json({ error: "signin-required" }, 401);
+      const rz = razorpayCfg(env);
+      if (!rz.keyId || !rz.keySecret) return json({ error: "razorpay-not-configured" }, 501);
       let body = {}; try { body = (await request.json()) || {}; } catch (e) {}
       const tv = await traineeGate(env, uid, body); if (tv) return json(tv, 403);
       let sel = selectAmount(env, body);
@@ -583,7 +612,7 @@ export async function onRequest(context) {
       const merchantOrderId = "SMDPRO" + crypto.randomUUID().replace(/-/g, "").slice(0, 24);
       const redirectUrl = env.PRO_REDIRECT_URL || "https://stewardmd.in/?pro=return";
       // uid + months + selection key ride in metaInfo (echoed back by the status API) so the webhook
-      // grants the right thing for the right duration — no client-supplied entitlement is trusted.
+      // grants the right thing for the right duration - no client-supplied entitlement is trusted.
       const r = await fetch(cfg.pg + "/checkout/v2/pay", {
         method: "POST",
         headers: { "Authorization": "O-Bearer " + token, "Content-Type": "application/json" },

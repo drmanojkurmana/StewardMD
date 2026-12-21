@@ -23,6 +23,33 @@ size, words with boxes, page text and tables, value for value.
 - **ResearchMD thesis screen (`research-screen-thesis.js`)**: page text of an
   uploaded PDF thesis.
 
+- **Phone page reader (`rs_pages`, `SMD_RUST_PDF.pages` / `readForOcr`, `src/scan.rs`, 2026-12-20)**: for each
+  chosen page, its text (rows in reading order, the same as `rs_run`'s page `text`) or, for a scanned page, the
+  page's own JPEG with the turn that stands it upright, so OCR reads it without pdf.js drawing the page. Used by
+  ICU report import (`icu.js`: text pages go to the on-device parser, scans to OCR), MaiK's PDF attach
+  (`home.js`: every page's text for the on-device model, page 1's scan JPEG) and ResearchMD's in-phone OCR of
+  scanned pages (`research-ondevice-pdf.js`). Anything else is drawn by pdf.js as before.
+
+### Pages: text or the scan's own JPEG
+
+`rs_pages(ptr, len, pages, npages, max_bytes)` (buffers as `rs_lines`) ->
+`{"total", "pages": [{"n", "w", "h", "text", "hidden", "scan"}]}`; a page this reader cannot copy comes back as
+`{"n", "error"}` and the others still come back. `rs_page_count(ptr, len, max_bytes)` -> `{"total"}`.
+
+- `scan` is set only for a page with no visible text whose one drawing is one JPEG covering at least 80% of the
+  page: `DCTDecode` (alone or after `ASCII85Decode`), grey or RGB (never CMYK), 8 bits, default `Decode`, no
+  mask, no EXIF turn of its own, square to the page (no mirror or skew), nothing drawn over it but up to two
+  rectangles. `{"jpeg": base64, "pw", "ph", "rot"}`: the file's own bytes (never decoded) and the clockwise turn
+  (0, 90, 180, 270) that stands it upright on the page as shown (after `/Rotate`).
+- `hidden`: all the page's text is invisible (render mode 3), the OCR text a scanner app lays over its picture.
+  The app still reads such a page from its picture, as it did before.
+
+Timing (desktop, Node 22, same machine, median of 5; `test/` fixtures are synthetic, real phones are slower for
+both readers): one scanned A4 page as an OCR-ready JPEG, pdf.js draw at 2x + JPEG encode 157 ms, Rust 1.6 ms;
+six scanned pages 819 ms vs 9 ms; a 40-page two-column paper's text 165 ms (pdf.js) vs 76 ms (Rust); a one-page
+lab table 4.7 ms vs 0.9 ms. Both read every symbol (≥ ≤ < × ⁹ ₂ ₃ ⁻ β₂); pdf.js turns the micro sign µ (U+00B5)
+into Greek mu μ, Rust keeps it.
+
 ### Lines: how each line looks
 
 `rs_lines` (`SMD_RUST_PDF.lines` in the app) gives every line as

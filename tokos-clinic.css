@@ -2,8 +2,8 @@
    follows the host's light and dark themes. Emergencies are marked by a red outline and icon, not by a red fill, so text
    keeps the theme's contrast. Touch targets are at least 44 px. */
 .tok-root .tcl-search { position: relative; margin: 16px 0 4px; }
-.tok-root .tcl-search span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--sp-mut); display: inline-flex; pointer-events: none; }
-.tok-root .tcl-search span svg { width: 18px; height: 18px; }
+.tok-root .tcl-search > span[aria-hidden="true"] { position: absolute; z-index: 2; left: 14px; top: 50%; transform: translateY(-50%); color: var(--sp-mut); display: inline-flex; pointer-events: none; }
+.tok-root .tcl-search > span[aria-hidden="true"] svg { width: 18px; height: 18px; }
 .tok-root .tcl-search input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 14px 0 42px; border-radius: 12px; border: 1px solid var(--sp-line);
   background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
 .tok-root .tcl-search input:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 1px; }
