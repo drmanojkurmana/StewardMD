@@ -7,6 +7,7 @@
  * (AI_COST_PER_IMAGE_INR), which was sized for the old Gemini image reader.
  */
 import { istDay } from "./_counters.js";
+import { validateImageData, ATTACH_REJECT } from "./_maik_upload.js";
 
 export const MAX_IMAGES_PER_QUESTION = 3;
 export const IMAGE_DAILY_LIMITS = { free: 5, trainee: 5, coresident: 8, pro: 10, physician: 15, physicianpro: 20, ultimate: 30 };
@@ -22,18 +23,13 @@ export function parseQuestionImages(list) {
   if (list.length > MAX_IMAGES_PER_QUESTION) return { error: "At most " + MAX_IMAGES_PER_QUESTION + " images per question." };
   const parts = [];
   for (const it of list) {
-    let mime = "", data = "";
-    if (typeof it === "string") {
-      const m = it.match(/^data:([a-z/+.-]+);base64,(.*)$/i);
-      if (!m) return { error: "Each image must be a base64 data URL." };
-      mime = m[1].toLowerCase(); data = m[2];
-    } else if (it && typeof it === "object") {
-      mime = String(it.mime || "").toLowerCase(); data = String(it.data || "");
-    }
-    if (IMAGE_MIME.indexOf(mime) < 0) return { error: "Only JPEG, PNG or WebP images." };
-    if (!data || data.length > IMAGE_MAX_B64_CHARS) return { error: "Each image must be under 2 MB." };
-    if (!/^[A-Za-z0-9+/=]+$/.test(data)) return { error: "Image data is not valid base64." };
-    parts.push({ inline_data: { mime_type: mime, data: data } });
+    // Magic bytes decide the type (never the claimed MIME); size cap is on the encoded text.
+    const raw = typeof it === "string" ? ((it.match(/^data:[a-z0-9/+.-]+;base64,([\s\S]*)$/i) || [])[1] || "") : String((it && it.data) || "");
+    if (!raw || raw.length > IMAGE_MAX_B64_CHARS) return { error: "Each image must be under 2 MB." };
+    const v = validateImageData(it, Math.ceil(IMAGE_MAX_B64_CHARS * 3 / 4) + 1024);
+    if (!v.ok) return { error: ATTACH_REJECT };
+    if (IMAGE_MIME.indexOf(v.mime) < 0) return { error: ATTACH_REJECT };
+    parts.push({ inline_data: { mime_type: v.mime, data: v.data } });
   }
   return { count: parts.length, parts };
 }

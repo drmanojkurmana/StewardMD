@@ -11460,6 +11460,22 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (ok) { try { localStorage.setItem("smd_maik_img_ok", "1"); } catch (e) {} }
       return ok;
     }
+    // Magic bytes decide what a file is (maik-upload-guard.js); a renamed script or archive stops here.
+    function maikCheckFile(file) {
+      var U = window.SMD_MAIK_UPLOAD;
+      if (!U) return Promise.resolve({ ok: false });   // fail closed: no guard, no upload
+      var read = file.arrayBuffer ? file.arrayBuffer() : new Promise(function (res, rej) {
+        var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsArrayBuffer(file);
+      });
+      return read.then(function (buf) {
+        var v = U.validateBytes(new Uint8Array(buf), file.type || "");
+        return v.ok ? { ok: true, mime: v.mime } : { ok: false };
+      }, function () { return { ok: false }; });
+    }
+    function maikSafeName(file) {
+      var U = window.SMD_MAIK_UPLOAD;
+      return U && U.sanitizeFileName ? U.sanitizeFileName(file.name || "") : String(file.name || "file");
+    }
     function maikStageCloudImages(files) {
       var room = MAIK_CLOUD_IMG_MAX - _cloudImages.length;
       if (room <= 0) { toast("Up to " + MAIK_CLOUD_IMG_MAX + " images per question."); return; }
@@ -11467,11 +11483,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var picked = Array.prototype.slice.call(files, 0, room);
       picked.reduce(function (chain, f) {
         return chain.then(function () {
-          var isPdf = /pdf$/i.test(f.type || "") || /\.pdf$/i.test(f.name || "");
-          return (isPdf ? maikPdfPage1(f) : maikFileDataUrl(f)).then(maikShrinkDataUrl).then(function (d) {
-            if (_cloudImages.length < MAIK_CLOUD_IMG_MAX) _cloudImages.push(d);
-            maikSyncImageBtn();
-          }, function () { toast("Could not attach " + (f.name || "that image") + "."); });
+          return maikCheckFile(f).then(function (chk) {
+            if (!chk.ok) { toast("Only photos and PDFs can be attached."); return; }
+            var isPdf = chk.mime === "application/pdf";
+            return (isPdf ? maikPdfPage1(f) : maikFileDataUrl(f)).then(maikShrinkDataUrl).then(function (d) {
+              if (_cloudImages.length < MAIK_CLOUD_IMG_MAX) _cloudImages.push(d);
+              maikSyncImageBtn();
+            }, function () { toast("Could not attach " + maikSafeName(f) + "."); });
+          });
         });
       }, Promise.resolve()).then(function () {
         if (_cloudImages.length && !(qEl.value || "").trim()) qEl.value = "What does this show?";
@@ -11585,10 +11604,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function maikStageImage(file) {
       var FS = (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Filesystem) || null;
       if (!FS) { toast("Image reading needs the app."); return; }
-      var isPdf = /pdf$/i.test(file.type || "") || /\.pdf$/i.test(file.name || "");
+      maikCheckFile(file).then(function (chk) {
+        if (!chk.ok) { toast("Only photos and PDFs can be attached."); return; }
+        maikStageImageChecked(file, chk.mime === "application/pdf");
+      });
+    }
+    function maikStageImageChecked(file, isPdf) {
+      var FS = (window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Filesystem) || null;
+      if (!FS) { toast("Image reading needs the app."); return; }
       // Show the doctor something IMMEDIATELY. Writing the file and rasterising a PDF both take a
       // moment, and silence there is exactly the "no confirmation" complaint.
-      _pendingName = file.name || (isPdf ? "Document.pdf" : "Image");
+      _pendingName = maikSafeName(file) || (isPdf ? "Document.pdf" : "Image");
       _pendingThumb = ""; _asked = false; _pendingDocText = "";
       _pendingImages = ["pending"];
       maikSyncImageBtn();

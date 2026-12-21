@@ -37,6 +37,7 @@
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative } from "../../_runware.js";
 import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
 import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, imageLimitMessage } from "../../_maik_images.js";
+import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
@@ -801,7 +802,7 @@ const RAG_SYS =
   "### Additional differentials\n### Missing investigations\n### Teaching points\n### Alternative interpretations\n" +
   "(Add '### Culture-directed antibiotic considerations' ONLY when culture/sensitivity data is provided.) " +
   "Keep each section to 1–4 short bullets unless a LENGTH instruction below asks for more. Cite sources inline (their [n], or the treatment tier). Prefer the treatment resolution's dosing when present; where it names a drug without a dose and a dose is clinically pivotal, you may state the standard adult reference dose labelled '(standard reference — verify locally)'. Do not fabricate figures you are unsure of. Never use patient identifiers. " +
-  "End with exactly: 'Decision-support only — the StewardMD rule engine owns the diagnosis; verify clinically.'";
+  "End with exactly: 'Decision-support only — the StewardMD rule engine owns the diagnosis; verify clinically.'" + "\n" + ATTACH_GUARD_LINE;
 
 // General-knowledge system prompt (gold122): used when NO deterministic diagnosis
 // has been computed (empty differential) — the clinician is asking a general named-
@@ -860,7 +861,7 @@ const KNOWLEDGE_SYS =
   "5. STAY ON TOPIC: your notes are keyword-matched and can be OFF-TOPIC, especially for short follow-ups. Judge each against the question and the RECENT CONVERSATION; silently skip one about a different condition (never tell the clinician it was irrelevant) and continue the conversation's topic from mainstream knowledge (a follow-up about 'first-line treatment' of the current topic must never become an answer about 'First Bite Syndrome').\n" +
   "6. DELIVER, DON'T RE-OFFER: when the clinician affirms an offer you just made ('yes', 'sure', 'go ahead', 'both') or follows up on it, deliver it now, in full (the actual doses, options or steps); never repeat the same offer or ask again. Check the RECENT CONVERSATION so you don't re-describe what you already said.\n" +
   "7. " + ABSTAIN_RULE + "\n" +
-  "If the medicine itself is genuinely uncertain, say so in ONE plain sentence about the clinical question and give the best next step; never blame missing notes or sources, and do not pad with unrelated content." + MEDICAL_ONLY;
+  "If the medicine itself is genuinely uncertain, say so in ONE plain sentence about the clinical question and give the best next step; never blame missing notes or sources, and do not pad with unrelated content. " + ATTACH_GUARD_LINE + MEDICAL_ONLY;
 
 /* CliniX student tutor. KNOWLEDGE_SYS is wrong for this audience in three specific ways: it opens
  * "a clinical AI assistant for qualified doctors", it enforces the two-tier @@MORE@@ / @@REFINE:@@
@@ -1248,7 +1249,7 @@ function visionTextPrompt(kind, ocr) {
   var schema = String(VISION_SYS[kind] || VISION_SYS.monitor).replace(/^Read this [^.]*\.\s*/i, "");
   return "The following is text extracted ON-DEVICE by OCR from a " + (VISION_LABEL[kind] || "clinical source") +
     " (no image is sent to the server). Extract the structured values from THIS TEXT ONLY; never invent values not present. " +
-    schema + "\n\n=== OCR TEXT ===\n" + ocr;
+    schema + "\n" + ATTACH_GUARD_LINE + "\n\n=== OCR TEXT ===\n" + wrapAttachedText(ocr);
 }
 
 // Voice extract (MaiK Scribe): a spoken clinician dictation → structured ICU fields.
@@ -2652,6 +2653,9 @@ export async function onRequest(context) {
       const mime = (b64.match(/^data:([^;]+);base64,/) || [])[1] || "image/jpeg";
       b64 = b64.replace(/^data:[^;]+;base64,/, "");
       if (!b64) return json({ error: "no image or text" }, 400);
+      const _vBytes = decodeBase64Strict(b64);
+      const _vCheck = _vBytes ? validateBytes(_vBytes, mime, 10 * 1024 * 1024) : { ok: false };
+      if (!_vCheck.ok || _vCheck.mime === "application/pdf") return json({ error: "bad-image", message: ATTACH_REJECT }, 400);
       const gate = await checkQuota(env, request, "ocr");
       if (!gate.ok) return json({ error: "quota", reason: gate.reason, needsPro: !!gate.needsPro, message: gate.message }, gate.needsPro ? 402 : 429);
       let text;
