@@ -1352,6 +1352,10 @@ export async function onRequest(context) {
   // CORS preflight (native WebView streaming) — no auth; must precede authorise.
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request) });
   if (!(await authorise(request, env))) return json({ error: "unauthorised" }, 403);
+  if (request.method === "POST") {
+    const cl = Number(request.headers.get("content-length") || "0");
+    if (cl > 12 * 1024 * 1024) return json({ error: "payload_too_large" }, 413);
+  }
   const seg = Array.isArray(params.path) ? params.path.join("/") : (params.path || "");
   const enabled = aiEnabled(env);
   // This request's generation metadata (T41) and the call wrapper that fills it. Each recordUsage runs

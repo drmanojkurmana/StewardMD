@@ -24,6 +24,12 @@ import { phoneStart, phoneVerify, deliverOtp, phoneVerifyEnabled } from "../../_
 import { markPhoneVerified, checkPhoneAvailable, bindPhone } from "../../_lifecycle.js";
 import { clearBudgetCache } from "../../_aibudget.js";
 import { fsGet, fsCommit, wUpdate } from "../../_fbfirestore.js";
+import { tokenMatch } from "../../_adminauth.js";
+
+async function otpHash(email, code) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("reset-otp:" + email + ":" + code));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const TTL = 600;            // 10 minutes
@@ -227,7 +233,7 @@ async function handle(context) {
     if (!rec) return json({ ok: false, error: "expired" }, 400);
     if (rec.exp && now() > rec.exp) { try { await store.delete(otpKey(who.uid)); } catch (e) {} return json({ ok: false, error: "expired" }, 400); }
     if ((rec.tries || 0) >= MAX_TRIES) { try { await store.delete(otpKey(who.uid)); } catch (e) {} return json({ ok: false, error: "locked" }, 429); }
-    if (String(rec.code) !== code) {
+    if (!tokenMatch(String(rec.code || ""), code)) {
       rec.tries = (rec.tries || 0) + 1;
       try { await store.put(otpKey(who.uid), JSON.stringify(rec), { expirationTtl: Math.max(1, (rec.exp || now()) - now()) }); } catch (e) {}
       return json({ ok: false, error: "mismatch", triesLeft: Math.max(0, MAX_TRIES - rec.tries) }, 400);
@@ -307,7 +313,8 @@ async function resetRequest(request, env, store) {
   try { await store.put(rlKey, JSON.stringify({ at: now() }), { expirationTtl: RESET_THROTTLE }); } catch (e) {}
 
   var code = gen6();
-  try { await store.put("reset:otp:" + email, JSON.stringify({ code: code, uid: uid, exp: now() + TTL, tries: 0 }), { expirationTtl: TTL }); } catch (e) {}
+  var codeHash = await otpHash(email, code);
+  try { await store.put("reset:otp:" + email, JSON.stringify({ codeHash: codeHash, uid: uid, exp: now() + TTL, tries: 0 }), { expirationTtl: TTL }); } catch (e) {}
   try { await emailResetCode(env, { email: email, code: code, minutes: 10 }); } catch (e) {}
   return generic;
 }
@@ -326,7 +333,10 @@ async function resetVerify(request, env, store) {
   if (!rec) return json({ ok: false, error: "expired" }, 400);
   if (rec.exp && now() > rec.exp) { try { await store.delete(key); } catch (e) {} return json({ ok: false, error: "expired" }, 400); }
   if ((rec.tries || 0) >= MAX_TRIES) { try { await store.delete(key); } catch (e) {} return json({ ok: false, error: "locked" }, 429); }
-  if (String(rec.code) !== code) {
+  var okCode = rec.codeHash
+    ? tokenMatch(await otpHash(email, code), String(rec.codeHash))
+    : tokenMatch(String(rec.code || ""), code);
+  if (!okCode) {
     rec.tries = (rec.tries || 0) + 1;
     try { await store.put(key, JSON.stringify(rec), { expirationTtl: Math.max(1, (rec.exp || now()) - now()) }); } catch (e) {}
     return json({ ok: false, error: "mismatch", triesLeft: Math.max(0, MAX_TRIES - rec.tries) }, 400);

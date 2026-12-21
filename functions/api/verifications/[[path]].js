@@ -164,7 +164,7 @@ export async function doApprove(store, env, uid, regNo, deps, roleOverride, opts
  * (POST /approve with role "resident" or "intern"/"student"), never a bulk rewrite. */
 export async function listLegacyTraineeVerified(store) {
   const out = [];
-  let cursor;
+  let cursor, pages = 0;
   do {
     const page = await store.list({ prefix: DOCTOR_PREFIX, cursor });
     for (const k of page.keys) {
@@ -177,7 +177,7 @@ export async function listLegacyTraineeVerified(store) {
                  verifiedAt: rec.verifiedAt || "", reason: rec.reason || "" });
     }
     cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  } while (cursor && ++pages < 10);
   out.sort((a, b) => String(b.verifiedAt).localeCompare(String(a.verifiedAt)));
   return out;
 }
@@ -202,7 +202,7 @@ const htmlPage = (title, body) => new Response(
 
 async function listDoctors(store, statusFilter) {
   const out = [];
-  let cursor;
+  let cursor, pages = 0;
   do {
     const page = await store.list({ prefix: DOCTOR_PREFIX, cursor });
     for (const k of page.keys) {
@@ -212,7 +212,7 @@ async function listDoctors(store, statusFilter) {
       if (statusFilter === "all" || st === statusFilter) out.push({ ...rec, status: st });
     }
     cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  } while (cursor && ++pages < 10);
   // pending first, then newest
   out.sort((a, b) => {
     if (a.status === "pending" && b.status !== "pending") return -1;
