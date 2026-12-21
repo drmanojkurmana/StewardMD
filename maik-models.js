@@ -145,6 +145,14 @@
   var RETIRED = [{ id: "edge-functiongemma", name: "functiongemma-270m-it-q8_0.gguf" }];
   var KEY_RETIRED = "smd_maik_retired_v1";
   var DRAFT_QWEN3 = { name: "Qwen3-0.6B-Q8_0.gguf", url: HF + "/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf?download=true", bytes: 639446688 };
+  /* The MedGemma 1.5 4B vision projector, shared by every pack built on that base (MxCore, MAiK
+   * Clinical, MAiK Neural, Clinical Kompact V1). One object, so the file can never drift between packs. */
+  var MEDGEMMA_VISION = {
+    name: "mmproj-medgemma-1.5-4b-F16.gguf",
+    url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
+    bytes: 851252224,
+    sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
+  };
 
   /* ON-PHONE SEARCH PACK (owner, 2026-10-16): EmbeddingGemma 2, NOT a chat model.
    *
@@ -281,12 +289,7 @@
       }],
       // Vision is a SEPARATE, optional download. The base pack stays 2.49 GB so a clinician who only
       // wants text answers never pays for the projector.
-      vision: {
-        name: "mmproj-medgemma-1.5-4b-F16.gguf",
-        url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
-        bytes: 851252224,    // exact, HuggingFace paths-info
-        sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
-      }
+      vision: MEDGEMMA_VISION,   // shared MedGemma projector (see MEDGEMMA_VISION above)
     },
     /* MAiK Clinical (2026-11-30): StewardMD's own fine-tune of MedGemma 1.5 4B (plan v2.4 stage 5, checkpoint 544 of run full2,
      * LoRA merged into the base, GGUF with a medical importance matrix). Clean benchmark 63.8% vs base 62.2% (p=0.001), no
@@ -318,12 +321,7 @@
         bytes: 2829698208,   // exact
         sha256: "d972947ac9fa887065a4fa8a40a900655d12b49f773d052f8951caa7ab053753"   // VERIFIED against the complete file before upload
       }],
-      vision: {
-        name: "mmproj-medgemma-1.5-4b-F16.gguf",
-        url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
-        bytes: 851252224,
-        sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
-      },
+      vision: MEDGEMMA_VISION,
       /* MLX build for iPhone (flag smd_maik_mlx): same ck544 weights, MLX mixed_4_6 + 8-bit embeddings,
        * text-only (vision questions stay on llama.cpp). Hosted on our R2 bucket (models.stewardmd.in). */
       mlx: MLX_CLINICAL_FILES,
@@ -360,7 +358,7 @@
     /* Clinical Kompact V1 (owner, 2026-12-16): ck544 plus GRPO reasoning rounds and a round on answering FROM supplied book notes
      * (run grpo-rag-full). Mac tests of this Q4 file: 539 guideline questions WITH notes 77.6% vs 69.9% for the same model before
      * the notes round (p=3e-5); 933 clean questions without notes 68.4 vs 68.5 (tie). A separate pack, so nobody's Compact
-     * download is replaced. TEXT-ONLY for the same reason as Compact. No MLX: the published MLX files are ck544 weights. */
+     * download is replaced. Reads photos and PDFs with the shared MedGemma projector (owner, 2026-12-21). No MLX: the published MLX files are ck544 weights. */
     "clinical-kompact-v1": {
       label: "Clinical Kompact V1",
       actual: "Clinical Kompact V1 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q4_K_M)",
@@ -368,12 +366,12 @@
       tier: 1,
       own: true,
       outline: true,   // named headings after the question (maik-local.js outlineFor)
-      note: "StewardMD's newest 4B fine-tune, trained to answer from the Knowledge Base. Text only. Checked against the Knowledge Base. Testing build.",
+      note: "StewardMD's newest 4B fine-tune, trained to answer from the Knowledge Base. Reads photos and PDFs with the vision download. Checked against the Knowledge Base. Testing build.",
       guide: {
         speed: 3, medical: 3, general: 1,
-        bestFor: "Guideline and treatment questions answered from the Knowledge Base.",
-        why: "Same size as MAiK Clinical Compact, with extra training on reading reference notes and answering from them.",
-        pick: "Testing build: compare it with MAiK Clinical Compact on your own questions. Text only. Check figures against the Knowledge Base."
+        bestFor: "Guideline and treatment questions answered from the Knowledge Base, plus reading a photo or PDF of a report.",
+        why: "Same size as MAiK Clinical Compact, with extra training on reading reference notes and answering from them. It can also read photos and PDFs.",
+        pick: "Testing build: compare it with MAiK Clinical Compact on your own questions. It reads photos and PDFs. Check figures against the Knowledge Base."
       },
       nCtx: 4096,
       nPredict: 512,
@@ -383,7 +381,8 @@
         url: R2 + "/clinical-kompact-v1-safety-Q4_K_M.gguf",
         bytes: 2489894048,   // exact
         sha256: "a455e875f98c6e85bff1f6f38c2aea8b16d4f92f16befd35613fa093dc2fb14e"
-      }]
+      }],
+      vision: MEDGEMMA_VISION
     },
     /* MaiK Clinical 2 (owner, 2026-12-04): Google's MedGemma 2 E4B (Gemma 4, released 2026-12-03), NOT a
      * StewardMD fine-tune, so own:false and no StewardMD badge. Labs: a 5.6 GB opt-in download.
@@ -443,12 +442,7 @@
       // Same weights as MxCore at higher precision, so the SAME projector from the same repo applies.
       // Deliberately not shared by reference: each pack states its own file so a future divergence
       // cannot silently point one tier at the wrong projector.
-      vision: {
-        name: "mmproj-medgemma-1.5-4b-F16.gguf",
-        url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
-        bytes: 851252224,
-        sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
-      }
+      vision: MEDGEMMA_VISION,
     },
     "maik-horizon": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"

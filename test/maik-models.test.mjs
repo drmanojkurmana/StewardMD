@@ -99,11 +99,14 @@ function fakeModel(n) {
   ok("MAiK Clinical Compact (Q4) on R2, exact size, real sha256, TEXT-ONLY (never the smallest seeing pack)",
      M.totalBytes("maik-clinical-compact") === 2489894048 && /^[0-9a-f]{64}$/.test(M.PACKS["maik-clinical-compact"].files[0].sha256) &&
      !M.hasVision("maik-clinical-compact"));
-  ok("Clinical Kompact V1 is its own R2 file (never ck544's), text-only, with no MLX build (those weights are ck544)",
+  // Owner decision 2026-12-21: Clinical Kompact reads photos (shared MedGemma projector).
+  ok("Clinical Kompact V1 is its own R2 file (never ck544's), reads photos, with no MLX build (those weights are ck544)",
      M.PACKS["clinical-kompact-v1"].label === "Clinical Kompact V1" && M.totalBytes("clinical-kompact-v1") === 2489894048 &&
      M.PACKS["clinical-kompact-v1"].files[0].sha256 === "a455e875f98c6e85bff1f6f38c2aea8b16d4f92f16befd35613fa093dc2fb14e" &&
      M.PACKS["clinical-kompact-v1"].files[0].name !== M.PACKS["maik-clinical-compact"].files[0].name &&
-     !M.hasVision("clinical-kompact-v1") && !M.hasMlx("clinical-kompact-v1") && !!M.caps("clinical-kompact-v1"));
+     M.hasVision("clinical-kompact-v1") && M.visionFile("clinical-kompact-v1").sha256 === M.visionFile("maik-mxcore").sha256 &&
+     M.PACKS["clinical-kompact-v1"].vision === M.PACKS["maik-mxcore"].vision &&
+     !M.hasMlx("clinical-kompact-v1") && !!M.caps("clinical-kompact-v1"));
   ok("MAiK Clinical packs reuse the MedGemma projector and draft", M.hasVision("maik-clinical") && M.hasDraft("maik-clinical") &&
      M.visionFile("maik-clinical").sha256 === M.visionFile("maik-mxcore").sha256);
   ok("Neural still fits the 8 GB iPhone budget", M.totalBytes("maik-neural") < 3.0e9);
