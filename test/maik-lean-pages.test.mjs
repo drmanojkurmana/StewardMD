@@ -28,11 +28,11 @@ test("a figure answers the question asked in the chat, or nothing is shown", asy
   assert.match(await ask("which single test is most useful", "hyperkalemia"), /ECG/);
 });
 
-test("library search: a page both searches found survives without the topic word; one search alone is not enough", () => {
+test("library search keeps the fused order (2026-12-18); the encyclopedia still needs the topic word", () => {
   const c = (heading, both, score) => ({ score, both, p: { heading, text: heading }, hay: heading.toLowerCase() });
   const F = { anchors: ["whiplash"], expansion: [], mods: [], topk: 5 }, pool = () => [c("Guide > Neck sprain", true, 1), c("Guide > Dermatitis", false, 9), c("Guide > Whiplash", false, 2)];
   const heads = (mixed) => M.rerankPassages(pool(), { ...F, mixed }).map((x) => x.p.heading);
-  assert.deepEqual(heads(true).sort(), ["Guide > Neck sprain", "Guide > Whiplash"]);
+  assert.deepEqual(heads(true), ["Guide > Neck sprain", "Guide > Dermatitis"], "fused order, third page dropped as far weaker");
   assert.deepEqual(heads(false), ["Guide > Whiplash"]);
 });
 
