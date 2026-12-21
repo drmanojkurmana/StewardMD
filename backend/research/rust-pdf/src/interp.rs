@@ -96,6 +96,8 @@ pub struct Char {
     /// the usual "fake bold") counted as bold.
     pub bold: bool,
     pub italic: bool,
+    /// Drawn with text render mode 3 (invisible: the OCR text a scanner app lays over its picture).
+    pub hidden: bool,
 }
 
 #[derive(Clone)]
@@ -244,13 +246,18 @@ pub struct Interp<'d, 'c> {
     /// at the start of every content stream, but not restored after a Form
     /// XObject. Text and paths are placed with it.
     dev_ctm: M,
+    /// Image XObjects drawn on the page, with the CTM they were drawn under
+    /// (for the phone's scan reader, `scan.rs`). Text and tables ignore them.
+    pub images: Vec<(ObjectId, M)>,
+    /// Inline images (BI ... ID ... EI) drawn on the page.
+    pub inline_images: usize,
 }
 
 const MAX_FORM_DEPTH: usize = 64;
 
 impl<'d, 'c> Interp<'d, 'c> {
     pub fn new(doc: &'d Document, fonts: &'c mut FontCache) -> Self {
-        Interp { doc, fonts, chars: Vec::new(), paths: Paths::default(), cid_buf: Vec::new(), depth: 0, dev_ctm: IDENT }
+        Interp { doc, fonts, chars: Vec::new(), paths: Paths::default(), cid_buf: Vec::new(), depth: 0, dev_ctm: IDENT, images: Vec::new(), inline_images: 0 }
     }
 
     fn font_for(&mut self, frame: &mut Frame<'d>, name: &[u8]) -> Result<Rc<Font>, Unsupported> {
@@ -453,6 +460,7 @@ impl<'d, 'c> Interp<'d, 'c> {
                 self.render(fr, &a[2..]);
             }
             b"Do" => self.do_xobject(fr, &a[0], ancestors)?,
+            b"EI" => self.inline_images += 1,
             b"m" | b"l" | b"c" | b"v" | b"y" => {
                 let f: Vec<Option<f64>> = a.iter().map(safe_float).collect();
                 if f.iter().all(|x| x.is_some()) {
@@ -574,6 +582,10 @@ impl<'d, 'c> Interp<'d, 'c> {
             },
             _ => return Ok(()),
         };
+        if dict_get(doc, &xobj.dict, b"Subtype").and_then(as_name) == Some(b"Image") {
+            self.images.push((id, fr.ctm));
+            return Ok(());
+        }
         if dict_get(doc, &xobj.dict, b"Subtype").and_then(as_name) != Some(b"Form") || xobj.dict.get(b"BBox").is_err() {
             return Ok(());
         }
@@ -657,7 +669,7 @@ impl<'d, 'c> Interp<'d, 'c> {
                         if y1 < y0 {
                             std::mem::swap(&mut y0, &mut y1);
                         }
-                        self.chars.push(Char { text, x0, y0, x1, y1, upright, size: y1 - y0, matrix: m, adv, fs: fontsize, bold, italic });
+                        self.chars.push(Char { text, x0, y0, x1, y1, upright, size: y1 - y0, matrix: m, adv, fs: fontsize, bold, italic, hidden: ts.render == 3 });
                         x += adv;
                         if cid == 32 && wordspace != 0.0 {
                             x += wordspace;
