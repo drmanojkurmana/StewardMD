@@ -348,9 +348,7 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
    700ms so it never looks stuck. localStorage smd_splash_fast="0" restores the old pace.
    Signed-in clinicians are the exception (owner 2026-10-30): the personalised script below turns the
    fast path back off, so they get the logo intro and then the welcome-back screen on every open. */
-(function(){try{var s=document.getElementById("smdBootSplash");if(!s)return;s.classList.add("sbs-dark");var L=window.localStorage,fast=false;try{fast=L.getItem("smd_splash_fast")!=="0"&&!!(L.getItem("smd_boot_seen")||L.getItem("stewardmd_account")||L.getItem("stewardmd_guest_used"));}catch(e){}/* Live formation (owner 2026-12-22): the held finished-mark state is only for fast opens.
-   A full intro (first open, signed-in welcome) must actually draw, so it is never held. */
-try{var C0=window.Capacitor;if(fast&&C0&&(typeof C0.isNativePlatform==="function"?C0.isNativePlatform():(C0.platform&&C0.platform!=="web"))&&L.getItem("smd_launch_logo")!=="0")s.classList.add("sbs-held");}catch(e){}if(fast){window.__smdBootFast=1;s.classList.add("sbs-fast");}}catch(e){}})();</script>
+(function(){try{var s=document.getElementById("smdBootSplash");if(!s)return;s.classList.add("sbs-dark");var L=window.localStorage,fast=false;try{fast=L.getItem("smd_splash_fast")!=="0"&&!!(L.getItem("smd_boot_seen")||L.getItem("stewardmd_account")||L.getItem("stewardmd_guest_used"));}catch(e){}try{var C0=window.Capacitor;if(C0&&(typeof C0.isNativePlatform==="function"?C0.isNativePlatform():(C0.platform&&C0.platform!=="web"))&&L.getItem("smd_launch_logo")!=="0")s.classList.add("sbs-held");}catch(e){}if(fast){window.__smdBootFast=1;s.classList.add("sbs-fast");}}catch(e){}})();</script>
 <script>/* Personalised boot splash (flag smd-splash-v2). Reads the SAME account record the sidebar and
    profile sheet read — localStorage "stewardmd_account" (.name/.email/.picture, mirrored from the
    Firebase user by account.js) — because Firebase has not booted this early. Signed-in users only;
@@ -378,7 +376,7 @@ try{var C0=window.Capacitor;if(fast&&C0&&(typeof C0.isNativePlatform==="function
   /* Owner 2026-10-30: a signed-in clinician gets BOTH screens on every open (logo intro, then the
      welcome-back screen). The fast later-open pace lifted the splash at 0.7s, before screen 2 ever
      appeared, so it is switched off here and the shared 3s window applies. */
-  window.__smdBootFast=0;window.__smdBootPersonal=1;s.classList.remove("sbs-fast");s.classList.remove("sbs-held");
+  window.__smdBootFast=0;window.__smdBootPersonal=1;s.classList.remove("sbs-fast");
   /* SEQUENCE: the classic frame holds a beat, then crossfades into the personalised phase 2
      (avatar, name, glass foot), which stays within the boot script's three-second total and
      Face ID / PIN fires by itself. Both screens are passive: no button, no hold. */
