@@ -816,3 +816,71 @@ test("RSI with rocuronium, an air enema, fresh blood PR and continuous vertigo e
   assert.equal(chat("68-year-old man with fresh blood per rectum, heart rate 118, systolic BP 98 mmHg, first investigation?")[0], "lower-gi-bleeding");
   assert.equal(chat("58-year-old man with 3 days of continuous severe spinning vertigo, vomiting and unsteadiness, what treatment")[0], "acute-vertigo-and-vestibular-neuritis");
 });
+
+// Offline model pick (flag smd_maik_pick / SMD_MAIK_PICK, default off): the local model chooses among the meaning search top 5 by title only.
+const mpJ = JSON.parse(readFileSync(at("/kb/ai/maik-proto-vec.json"), "utf8")), mpV = new Int8Array(Buffer.from(mpJ.v, "base64"));
+const mpRow = (id) => { const n = mpJ.ids.indexOf(id); assert.ok(n >= 0, id); const a = Array.from(mpV.slice(n * mpJ.dims, (n + 1) * mpJ.dims)), m = Math.hypot(...a); return a.map((x) => x / m); };
+const mpCand = [["scabies", 5], ["dengue", 4], ["malaria", 3], ["acne-vulgaris", 2], ["migraine-prevention", 1]];
+const mpVec = () => { const out = new Array(mpJ.dims).fill(0); for (const [id, w] of mpCand) { const r = mpRow(id); for (let i = 0; i < mpJ.dims; i++) out[i] += w * r[i]; } return out; };
+async function mpSeed(q) { const was = window.SMD_MAIK_BOOK_VEC; window.SMD_MAIK_BOOK_VEC = { queryVec: async () => mpVec() }; try { await L.near(q); } finally { window.SMD_MAIK_BOOK_VEC = was; } }
+function mpMock(fn) { const calls = [], was = window.Capacitor; window.Capacitor = { Plugins: { Llama: { generate: (a) => { calls.push(a); return fn(a); } } } }; return { calls, restore: () => { if (was === undefined) delete window.Capacitor; else window.Capacitor = was; } }; }
+function mpSetFlag(on) { const was = window.SMD_MAIK_PICK; if (on) window.SMD_MAIK_PICK = true; else delete window.SMD_MAIK_PICK; return () => { if (was === undefined) delete window.SMD_MAIK_PICK; else window.SMD_MAIK_PICK = was; }; }
+const mpPickId = (pkg) => (L.chatProtocol(pkg, P) || {}).id;
+const mpNthId = (prompt, n) => { const m = new RegExp("^" + n + "\\. (.+)$", "m").exec(prompt); assert.ok(m, "prompt line " + n); const p = P.find((x) => x.title === m[1]); assert.ok(p, "title in prompt: " + m[1]); return p.id; };
+
+test("model pick: flag off leaves chatProtocolPick unchanged even when _mpick is set", async () => {
+  const q = "zzq mpick flag off one", pkg = { question: q, asked: q, history: [] };
+  await mpSeed(q);
+  const offFlag = mpSetFlag(false), base = mpPickId(pkg); offFlag();
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try { await L.modelPick(q, P); assert.ok(mpPickId(pkg), "flag on should pick a page here"); } finally { onFlag(); mock.restore(); }
+  const off2 = mpSetFlag(false);
+  try { assert.equal(mpPickId(pkg), base); } finally { off2(); }
+});
+test("model pick: flag on, mocked generate returns 3, the 3rd ranked page is chosen", async () => {
+  const q = "zzq mpick flag on three", pkg = { question: q, asked: q, history: [] };
+  await mpSeed(q);
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try {
+    await L.modelPick(q, P);
+    assert.equal(mock.calls.length, 1);
+    assert.equal(mpPickId(pkg), mpNthId(mock.calls[0].prompt, 3));
+  } finally { onFlag(); mock.restore(); }
+});
+test("model pick: a sure search (clear top page) never asks the model", async () => {
+  const q = "zzq mpick sure search", was = window.SMD_MAIK_BOOK_VEC;
+  window.SMD_MAIK_BOOK_VEC = { queryVec: async () => mpRow("scabies") };
+  try { await L.near(q); } finally { window.SMD_MAIK_BOOK_VEC = was; }
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try { assert.equal(await L.modelPick(q, P), ""); assert.equal(mock.calls.length, 0); } finally { onFlag(); mock.restore(); }
+});
+test("model pick: a locked question keeps its locked page", async () => {
+  const q = "K 6.8 after oleander seeds", pkg = { question: q, asked: q, history: [] };
+  await mpSeed(q);
+  assert.equal(mpPickId(pkg), "yellow-oleander-poisoning");
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try { await L.modelPick(q, P); assert.equal(mpPickId(pkg), "yellow-oleander-poisoning"); } finally { onFlag(); mock.restore(); }
+});
+test("model pick: a failing or non-numeric generate falls back to the normal pick", async () => {
+  for (const [q, fn] of [["zzq mpick throws", () => { throw new Error("mock generate failed"); }], ["zzq mpick maybe", async () => ({ text: "maybe" })]]) {
+    const pkg = { question: q, asked: q, history: [] };
+    await mpSeed(q);
+    const base = mpPickId(pkg), mock = mpMock(fn), onFlag = mpSetFlag(true);
+    try { assert.equal(await L.modelPick(q, P), ""); assert.equal(mpPickId(pkg), base, q); } finally { onFlag(); mock.restore(); }
+  }
+});
+test("model pick: the prompt has page titles only, no summaries, and asks for the number only", async () => {
+  const q = "zzq mpick prompt shape", pkg = { question: q, asked: q, history: [] };
+  await mpSeed(q);
+  const mock = mpMock(async () => ({ text: "2" })), onFlag = mpSetFlag(true);
+  try {
+    await L.modelPick(q, P);
+    assert.equal(mock.calls.length, 1);
+    const a = mock.calls[0], prompt = a.prompt;
+    assert.equal(a.temperature, 0); assert.ok(a.nPredict <= 4, "at most 4 new tokens");
+    assert.ok(prompt.startsWith("A doctor asks: " + q + "\n\nWhich Knowledge Base page answers this best?\n1. "), prompt);
+    assert.ok(prompt.endsWith("\n\nReply with the number only."), prompt);
+    assert.match(prompt, /\n3\. /);
+    for (const [id] of mpCand) { const p = P.find((x) => x.id === id); assert.ok(p); assert.doesNotMatch(prompt, new RegExp(p.summary.slice(0, 40).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), id + " summary leaked"); }
+  } finally { onFlag(); mock.restore(); }
+});

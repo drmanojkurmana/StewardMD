@@ -2044,7 +2044,11 @@
    * doctors type (scripts/maik-proto-cases.txt, the rows after `pages`). Both must point to one page, or the cases must be clearly ahead. A case marked "-" is
    * a common problem with no protocol, and stops a near miss. On 227 labelled questions: 115 or more right by name, clue or meaning, 1 wrong (2026-12-19). When that finds none, page (7 parts) and cases (3 parts) together may, if one page is far ahead (2026-12-20). An illness the Knowledge Base knows but has no protocol for ("stye") is not given its neighbour's page. Used only when nothing else matched. An overdose page also needs a word for taking it: "paracetamol dose for 10 kg child" found it. */
   function other(q) { var K = window.SMD_MAIK_CARDS; try { var d = K && K.disease && K.disease(q); return !!d && !(K.protocolOf && K.protocolOf(q)); } catch (e) { return false; } }
-  var _near = {}, _nearPair = {}, _nearRank = {}, NEAR_PAIR_MIN = 0.6, NEAR_OVR_MIN = 0.72, NEAR_OVR_GAP = 0.05, _nearV = null, TAKEN = /\b(?:took|taken|ate|eaten|drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*|overdos\w*|od|poison\w*|suicid\w*)\b/i;
+  var _near = {}, _nearPair = {}, _nearRank = {}, _mpick = {}, PICK_MARGIN = 0.025, NEAR_PAIR_MIN = 0.6, NEAR_OVR_MIN = 0.72, NEAR_OVR_GAP = 0.05, _nearV = null, TAKEN = /\b(?:took|taken|ate|eaten|drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*|overdos\w*|od|poison\w*|suicid\w*)\b/i;
+  function pickOn() {
+    try { if (typeof window !== "undefined" && window.SMD_MAIK_PICK === true) return true; } catch (e) {}
+    try { var ls = (typeof window !== "undefined" && window.localStorage) || (typeof localStorage !== "undefined" ? localStorage : null); return !!(ls && ls.getItem && ls.getItem("smd_maik_pick") === "1"); } catch (e) { return false; }
+  }
   function protoFam(id) { return String(id || "").replace(/-(?:india|international)$/, ""); }
   function nearOk(id, q, big) {
     return !!id && (big || !other(q)) && !(/overdose|poison/.test(id) && !TAKEN.test(q))
@@ -2082,6 +2086,32 @@
         if (pair.length) _nearPair[q] = pair;
       }
     }).catch(function () {});
+  }
+  function modelPick(q, protos) {
+    q = String(q || "");
+    if (!pickOn()) return Promise.resolve("");
+    var rank = _nearRank[q], list = protos || _protoList, i, proto, titles = [], L;
+    if (!rank || rank.length < 2 || !list || !list.length) { _mpick[q] = ""; return Promise.resolve(""); }
+    // Ask the model only when the search is unsure: picking on sure questions lost more than it won (held-out 81% vs 75%).
+    if (rank[0].s - rank[1].s >= PICK_MARGIN) { _mpick[q] = ""; return Promise.resolve(""); }
+    function titleOf(id) { for (var j = 0; j < list.length; j++) if (list[j] && list[j].id === id && list[j].title) return list[j]; return null; }
+    for (i = 0; i < rank.length && i < 5; i++) { proto = titleOf(rank[i].id); if (!proto) { _mpick[q] = ""; return Promise.resolve(""); } titles.push(String(proto.title)); }
+    L = llama();
+    if (!L || typeof L.generate !== "function") { _mpick[q] = ""; return Promise.resolve(""); }
+    var prompt = "A doctor asks: " + q + "\n\nWhich Knowledge Base page answers this best?\n" + titles.map(function (t, n) { return (n + 1) + ". " + t; }).join("\n") + "\n\nReply with the number only.";
+    return new Promise(function (resolve) {
+      // A late pick must not keep the model busy when the real answer starts.
+      var done = false, timer = setTimeout(function () { if (!done) { done = true; _mpick[q] = ""; try { if (L.cancel) L.cancel(); } catch (e) {} resolve(""); } }, 1500);
+      function fail() { if (done) return; done = true; clearTimeout(timer); _mpick[q] = ""; resolve(""); }
+      try {
+        Promise.resolve(L.generate({ prompt: prompt, system: "", nPredict: 4, temperature: 0, stream: false, prefillEmptyThink: true })).then(function (r) {
+          if (done) return;
+          var m = /[1-5]/.exec(String((r && r.text) || r || "")), n = m ? +m[0] : 0;
+          if (!n || n > titles.length) { fail(); return; }
+          done = true; clearTimeout(timer); _mpick[q] = rank[n - 1].id; resolve(_mpick[q]);
+        }, fail);
+      } catch (e) { fail(); }
+    });
   }
   var UMBRELLA = /^(?:sepsis-septic-shock|urinary-tract-infection|inpatient-hyperglycaemia|status-epilepticus)$/, BACKGROUND_PAGE = /^(?:type-[12]-diabetes|chronic-|hypothyroid|hypertension|copd-stable)/;
   function chatProtocolPick(pkg, protos) {
@@ -2139,6 +2169,13 @@
           }
         }
       }
+    }
+    // Fill an empty answer only, never override a page the rules or search chose: a sure search gives its top page, an unsure one the model's pick.
+    if (pickOn() && !locked && !p) {
+      var rk = _nearRank[q], mp = null;
+      if (_mpick[q]) mp = fits(byId(_mpick[q]));
+      else if (rk && rk.length > 1 && rk[0].s - rk[1].s >= PICK_MARGIN) mp = fits(byId(rk[0].id));
+      if (mp) { p = mp; alt = null; }
     }
     return { p: p, alt: alt, locked: locked, fromNear: fromNear };
   }
@@ -3179,7 +3216,7 @@
     return loadProtocols().then(function (L0) {
       var pick = chatProtocolPick(pkg, L0);
       if (pick.p && (window.SMD_MAIK_NEAR_OVERRIDE === false || pick.locked)) return;
-      return Promise.all([pkg && (pkg.asked || pkg.question)].concat(((pkg && pkg.history) || []).slice(-3).map(function (t) { return t && t.q; })).map(near));
+      return Promise.all([pkg && (pkg.asked || pkg.question)].concat(((pkg && pkg.history) || []).slice(-3).map(function (t) { return t && t.q; })).map(near)).then(function () { return modelPick(pkg && (pkg.asked || pkg.question), L0); });
     }).catch(function () {});
   }
   /** True for a first question whose page was found from its findings, not from a name in it. */
@@ -5571,7 +5608,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, near: near, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
