@@ -2044,7 +2044,7 @@
    * doctors type (scripts/maik-proto-cases.txt, the rows after `pages`). Both must point to one page, or the cases must be clearly ahead. A case marked "-" is
    * a common problem with no protocol, and stops a near miss. On 227 labelled questions: 115 or more right by name, clue or meaning, 1 wrong (2026-12-19). When that finds none, page (7 parts) and cases (3 parts) together may, if one page is far ahead (2026-12-20). An illness the Knowledge Base knows but has no protocol for ("stye") is not given its neighbour's page. Used only when nothing else matched. An overdose page also needs a word for taking it: "paracetamol dose for 10 kg child" found it. */
   function other(q) { var K = window.SMD_MAIK_CARDS; try { var d = K && K.disease && K.disease(q); return !!d && !(K.protocolOf && K.protocolOf(q)); } catch (e) { return false; } }
-  var _near = {}, _nearPair = {}, _nearRank = {}, _mpick = {}, NEAR_PAIR_MIN = 0.6, NEAR_OVR_MIN = 0.72, NEAR_OVR_GAP = 0.05, _nearV = null, TAKEN = /\b(?:took|taken|ate|eaten|drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*|overdos\w*|od|poison\w*|suicid\w*)\b/i;
+  var _near = {}, _nearPair = {}, _nearRank = {}, _mpick = {}, PICK_MARGIN = 0.025, NEAR_PAIR_MIN = 0.6, NEAR_OVR_MIN = 0.72, NEAR_OVR_GAP = 0.05, _nearV = null, TAKEN = /\b(?:took|taken|ate|eaten|drank|drunk|drinking|swallow\w*|ingest\w*|consum\w*|overdos\w*|od|poison\w*|suicid\w*)\b/i;
   function pickOn() {
     try { if (typeof window !== "undefined" && window.SMD_MAIK_PICK === true) return true; } catch (e) {}
     try { var ls = (typeof window !== "undefined" && window.localStorage) || (typeof localStorage !== "undefined" ? localStorage : null); return !!(ls && ls.getItem && ls.getItem("smd_maik_pick") === "1"); } catch (e) { return false; }
@@ -2092,6 +2092,8 @@
     if (!pickOn()) return Promise.resolve("");
     var rank = _nearRank[q], list = protos || _protoList, i, proto, titles = [], L;
     if (!rank || rank.length < 2 || !list || !list.length) { _mpick[q] = ""; return Promise.resolve(""); }
+    // Ask the model only when the search is unsure: picking on sure questions lost more than it won (held-out 81% vs 75%).
+    if (rank[0].s - rank[1].s >= PICK_MARGIN) { _mpick[q] = ""; return Promise.resolve(""); }
     function titleOf(id) { for (var j = 0; j < list.length; j++) if (list[j] && list[j].id === id && list[j].title) return list[j]; return null; }
     for (i = 0; i < rank.length && i < 5; i++) { proto = titleOf(rank[i].id); if (!proto) { _mpick[q] = ""; return Promise.resolve(""); } titles.push(String(proto.title)); }
     L = llama();

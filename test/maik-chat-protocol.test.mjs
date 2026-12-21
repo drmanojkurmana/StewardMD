@@ -847,6 +847,13 @@ test("model pick: flag on, mocked generate returns 3, the 3rd ranked page is cho
     assert.equal(mpPickId(pkg), mpNthId(mock.calls[0].prompt, 3));
   } finally { onFlag(); mock.restore(); }
 });
+test("model pick: a sure search (clear top page) never asks the model", async () => {
+  const q = "zzq mpick sure search", was = window.SMD_MAIK_BOOK_VEC;
+  window.SMD_MAIK_BOOK_VEC = { queryVec: async () => mpRow("scabies") };
+  try { await L.near(q); } finally { window.SMD_MAIK_BOOK_VEC = was; }
+  const mock = mpMock(async () => ({ text: "3" })), onFlag = mpSetFlag(true);
+  try { assert.equal(await L.modelPick(q, P), ""); assert.equal(mock.calls.length, 0); } finally { onFlag(); mock.restore(); }
+});
 test("model pick: a locked question keeps its locked page", async () => {
   const q = "K 6.8 after oleander seeds", pkg = { question: q, asked: q, history: [] };
   await mpSeed(q);
