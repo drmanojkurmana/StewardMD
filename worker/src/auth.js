@@ -46,7 +46,7 @@ export async function verifyFirebaseToken(request, env) {
       algorithms: ["RS256"],
     }));
   } catch (_) { const e = new Error("invalid_token"); e.status = 401; throw e; }
-  if (payload.firebase && String(payload.firebase.sign_in_provider || "").toLowerCase() === "anonymous") {
+  if (payload.firebase && payload.firebase.sign_in_provider === "anonymous") {
     const e = new Error("anonymous_not_allowed");
     e.status = 403;
     throw e;

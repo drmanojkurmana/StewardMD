@@ -86,8 +86,7 @@ export async function verifyFirebaseClaims(token, env) {
   if (!payload.sub) return null;
   if (!(typeof payload.exp === "number" && payload.exp > now)) return null;
   if (typeof payload.iat === "number" && payload.iat > now + 300) return null;
-  // Anonymous Firebase sessions are never accepted as authenticated users on any server route.
-  if (isAnonymousClaims(payload)) return null;
+  if (isAnonymousClaims(payload)) return null;   // anonymous provider: never a signed-in clinician
   return (await signatureOk(jwt, JWK_URL)) ? payload : null;
 }
 

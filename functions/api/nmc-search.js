@@ -13,6 +13,8 @@
 import { identify } from "../_usage.js";
 import { requireAppCheck } from "../_appcheck.js";
 import { nmcQuery, looksLikeReg, regCore, normalizeResults } from "./_nmc.js";
+import { hitLimit, clientIp } from "../_ratelimit.js";
+import { usageKv } from "../_usage.js";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
@@ -33,13 +35,19 @@ async function d1Search(env, q, isReg) {
   } catch (e) { return null; }
 }
 
-export async function onRequest({ request, env }) {
+export async function onRequest({ request, env, waitUntil }) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const acErr = await requireAppCheck(request, env);
   if (acErr) return acErr;
   // signed-in clinicians only — auth BEFORE input validation (uniform 401)
   const who = await identify(request, env).catch(() => null);
   if (!who || who.guest) return json({ error: "auth_required" }, 401);
+  // This proxies a live government register: cap per account AND per IP so one signed-in (or
+  // formerly anonymous) caller cannot turn it into a scraping proxy. 30/min is far above typing.
+  const rlId = await hitLimit(usageKv(env), "nmc-search", who.id, 30, 60, waitUntil);
+  if (!rlId.ok) return json({ error: "rate_limited" }, 429);
+  const rlIp = await hitLimit(usageKv(env), "nmc-search-ip", clientIp(request) || "unknown", 60, 60, waitUntil);
+  if (!rlIp.ok) return json({ error: "rate_limited" }, 429);
   const url = new URL(request.url);
   const q = (url.searchParams.get("q") || "").trim().slice(0, 80);
   if (q.length < 2) return json({ error: "query_too_short" }, 400);

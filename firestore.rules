@@ -16,9 +16,12 @@ service cloud.firestore {
     // claim. (Previously gated on token.pro with a promo cutoff; a stale DEPLOYED ruleset still
     // requiring the claim would deny every non-owner and churn the client — this removes that risk.)
     // Require a real (non-anonymous) Firebase Auth session on every protected Firestore rule.
-    function isSignedIn() {
+    function isRealUser() {
       return request.auth != null
              && request.auth.token.firebase.get('sign_in_provider', '') != 'anonymous';
+    }
+    function isSignedIn() {
+      return isRealUser();
     }
 
     function isProUser() {
