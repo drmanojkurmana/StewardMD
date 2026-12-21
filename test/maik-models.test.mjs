@@ -101,7 +101,7 @@ function fakeModel(n) {
      !M.hasVision("maik-clinical-compact"));
   ok("Clinical Kompact V1 is its own R2 file (never ck544's), text-only, with no MLX build (those weights are ck544)",
      M.PACKS["clinical-kompact-v1"].label === "Clinical Kompact V1" && M.totalBytes("clinical-kompact-v1") === 2489894048 &&
-     M.PACKS["clinical-kompact-v1"].files[0].sha256 === "5760ae8fe615406dc685e8c4e882e3dfb99f95d55e9bd9ceb13d9125ade02451" &&
+     M.PACKS["clinical-kompact-v1"].files[0].sha256 === "a455e875f98c6e85bff1f6f38c2aea8b16d4f92f16befd35613fa093dc2fb14e" &&
      M.PACKS["clinical-kompact-v1"].files[0].name !== M.PACKS["maik-clinical-compact"].files[0].name &&
      !M.hasVision("clinical-kompact-v1") && !M.hasMlx("clinical-kompact-v1") && !!M.caps("clinical-kompact-v1"));
   ok("MAiK Clinical packs reuse the MedGemma projector and draft", M.hasVision("maik-clinical") && M.hasDraft("maik-clinical") &&
