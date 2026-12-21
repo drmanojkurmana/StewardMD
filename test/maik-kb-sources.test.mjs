@@ -95,6 +95,32 @@ test("every combination searches and merges; single source order unchanged", asy
   }
 });
 
+test("unifyBookStats: merged sources rank like the single book they were split from", () => {
+  const std = [
+    { text: long("pneumonia fever cough sputum antibiotics oxygen in the ward"), headings: ["Pneumonia"], pages: [1] },
+    { text: long("heart failure breathlessness oedema diuretics and fluid restriction"), headings: ["Heart failure"], pages: [2] },
+    { text: long("diabetes glucose insulin metformin diet and exercise review"), headings: ["Diabetes"], pages: [3] },
+  ];
+  const gui = [
+    { text: long("pneumonia guideline recommends antibiotics and oxygen and review"), headings: ["Pneumonia guideline"], pages: [1] },
+    { text: long("asthma inhaler salbutamol spacer technique for children at home"), headings: ["Asthma"], pages: [2] },
+    { text: long("heart failure guideline diuretics monitoring weight and salt intake"), headings: ["Heart failure guideline"], pages: [3] },
+  ];
+  const single = new RAG.Book([...std, ...gui]);
+  const mkB = () => ({ standard: new RAG.Book(std.map((r) => ({ ...r }))), guidelines: new RAG.Book(gui.map((r) => ({ ...r }))) });
+  const mergedTop = (books, q, k) => SRC.mergeHits([{ source: "standard", hits: books.standard.search(q, k) }, { source: "guidelines", hits: books.guidelines.search(q, k) }], k)
+    .map((h) => { const p = SRC.parseRowRef(h[1]); return p.source === "standard" ? p.row : std.length + p.row; });
+  for (const q of ["pneumonia antibiotics", "heart failure diuretics", "asthma inhaler"]) {
+    const before = mkB();
+    assert.ok(SRC.unifyBookStats([before.standard, before.guidelines]), "stats applied");
+    assert.equal(before.standard.avg, single.avg);
+    assert.equal(before.guidelines.idfOf("pneumonia"), single.idfOf("pneumonia"));
+    assert.equal(before.standard.idfOf("asthma"), single.idfOf("asthma"), "idfOf answers for terms absent from that source, from the union vocabulary");
+    assert.deepEqual(mergedTop(before, q, 3), single.search(q, 3).map((h) => h[1]), "merged top-3 = single-book top-3 for: " + q);
+  }
+  assert.equal(SRC.unifyBookStats([{ tid: {}, off: null, idf: null, n: 1, avg: 1 }]), null, "unenumerable book: nothing mutated, null returned");
+});
+
 test("meaning search needs pack tick plus a vector source installed", () => {
   const ls = lsStore({ smd_maik_kb_sources: "1", smd_maik_kb_src_meaning: "1", smd_maik_kb_src_guidelines: "1" });
   assert.equal(SRC.meaningOn({ meaning: true, guidelines: true }, ls), true);

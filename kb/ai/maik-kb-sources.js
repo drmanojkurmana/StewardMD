@@ -169,6 +169,46 @@
   }
   function parseRowRef(ref) { var s = String(ref), i = s.indexOf(":"); return i < 0 ? { source: "", row: Number(s) || 0 } : { source: s.slice(0, i), row: Number(s.slice(i + 1)) || 0 }; }
 
+  /* BM25 scores from separate Books are NOT comparable until their statistics agree: each Book
+     computes idf over its own rows only and normalises by its own average length, so a merged
+     sort by raw score favours whichever source's scale runs hot (measured 2026-12-22, real books:
+     separate sources vs the single guide1 book, top-3 overlap 79.1%, right-page@3 61.7% vs 63.8%).
+     unifyBookStats rewrites every book's idf/avg to the statistics of the union corpus - the same
+     formula Book uses, idf = log(1 + (N - df + 0.5) / (df + 0.5)) with df summed across sources -
+     so a passage scores exactly as it would in the single book and mergeHits can sort by score.
+     Each book's idfOf is also pointed at the union vocabulary: Book.search prepares its query
+     (spelling repair, word-pair filter, coverage denominator, must terms) from idfOf, and a term
+     absent from one source would otherwise change that source's query and rescale every score.
+     Books must expose their terms (Map tid, or sortedTid's _terms/_starts); if one cannot be
+     enumerated nothing is mutated and null is returned. */
+  function bookTerms(book) {
+    var tid = book && book.tid, out = [], i;
+    if (!tid) return null;
+    if (typeof tid.forEach === "function") { tid.forEach(function (id, term) { out[id] = term; }); return out; }
+    if (tid._terms != null && tid._starts && tid._termAt) { for (i = 0; i < tid._starts.length - 1; i++) out[i] = tid._termAt(i); return out; }
+    return null;
+  }
+  function unifyBookStats(books) {
+    books = (books || []).filter(Boolean);
+    if (!books.length) return null;
+    var perBook = [], n = 0, totalLen = 0, gdf = {}, i, j, terms, df;
+    for (i = 0; i < books.length; i++) {
+      terms = bookTerms(books[i]);
+      if (!terms || !books[i].off || !books[i].idf) return null;
+      perBook.push(terms); n += books[i].n; totalLen += books[i].avg * books[i].n;
+      for (j = 0; j < terms.length; j++) { df = books[i].off[j + 1] - books[i].off[j]; if (df) gdf[terms[j]] = (gdf[terms[j]] || 0) + df; }
+    }
+    var avg = totalLen / Math.max(1, n), gidf = {};
+    for (var t in gdf) gidf[t] = Math.log(1 + (n - gdf[t] + 0.5) / (gdf[t] + 0.5));
+    for (i = 0; i < books.length; i++) {
+      terms = perBook[i];
+      for (j = 0; j < terms.length; j++) books[i].idf[j] = gidf[terms[j]];
+      books[i].avg = avg;
+      (function (bk) { bk.idfOf = function (w) { return gidf[w]; }; })(books[i]);
+    }
+    return { n: n, avg: avg, books: books.length };
+  }
+
   function cleanupPlan(existingNames) {
     var have = {}; (existingNames || []).forEach(function (n) { have[n] = 1; });
     return OLD_NESTED_FILES.filter(function (n) { return have[n]; });
@@ -186,6 +226,6 @@
     NEAR_THRESHOLD: NEAR_THRESHOLD, sourcesOn: sourcesOn, byId: byId, totalBytes: totalBytes, sizeLabel: sizeLabel,
     isTicked: isTicked, setTicked: setTicked, tickedIds: tickedIds, meaningOn: meaningOn,
     normalizeText: normalizeText, textHash: textHash, shingles: shingles, jaccard: jaccard, isNearDup: isNearDup,
-    classify: classify, splitRows: splitRows, hashesOverlap: hashesOverlap, mergeHits: mergeHits, parseRowRef: parseRowRef,
+    classify: classify, splitRows: splitRows, hashesOverlap: hashesOverlap, mergeHits: mergeHits, parseRowRef: parseRowRef, unifyBookStats: unifyBookStats,
     cleanupPlan: cleanupPlan, rowState: rowState };
 });

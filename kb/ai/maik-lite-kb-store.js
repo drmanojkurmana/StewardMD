@@ -621,6 +621,10 @@
       }));
     }).then(function (list) {
       var books = {}; list.forEach(function (x) { if (x) books[x.id] = x.book; });
+      /* One corpus, one set of BM25 statistics: without this each source's idf/average length is
+         its own, the merged sort by raw score is not comparable across sources, and the separate
+         sources search worse than the single book they came from (scripts/eval-maik-kb-sources.mjs). */
+      if (SRC_MOD.unifyBookStats) SRC_MOD.unifyBookStats(Object.keys(books).map(function (id) { return books[id]; }));
       var merged = {
         multi: true, books: books, native: false,
         searchP: function (q, k) {
