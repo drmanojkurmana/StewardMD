@@ -10099,7 +10099,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // rules() pass above follow-up resolution (#1360) ignored the calculator card's skip and bounced
       // straight back to the card.
       // Images attached for MaiK Cloud: the question is about the pictures, so no Edge card, calculator or casual reply.
-      var _cloudImgQ = false; try { _cloudImgQ = !!(window.__MAIK_IMAGES && window.__MAIK_IMAGES.cloudPending && window.__MAIK_IMAGES.cloudPending().length); } catch (e) {}
+      // On-device images too (owner 2026-12-22: a Kompact photo question was caught by Edge/casual routes and never reached the model).
+      var _cloudImgQ = false; try { var _IMq = window.__MAIK_IMAGES; _cloudImgQ = !!(_IMq && ((_IMq.cloudPending && _IMq.cloudPending().length) || (_IMq.attached && _IMq.attached().length))); } catch (e) {}
       var _skipEdge = _maikSkipEdge || !!fromDrugAsk || _cloudImgQ; _maikSkipEdge = false; _maikSkipCalc = false;
       if (!_skipEdge && window.SMD_EDGE && SMD_EDGE.rules) {
         var _r0 = null; try { _r0 = SMD_EDGE.rules(q); } catch (e) { _r0 = null; }
