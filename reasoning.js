@@ -6431,7 +6431,7 @@
     var tile = function (b) { return f(_libState.branch === b, "br", b, '<span class="kblib-tile-icon" aria-hidden="true">' + rIco("book") + '</span><span>' + esc(b) + '</span><small>' + seen[b].toLocaleString() + ' entries</small>'); };
     sec.innerHTML =
       '<header class="kblib-intro">' + kbBannerHTML() + '<h1>Find any disease</h1><p><strong>' + (entries.length >= 4800 ? '4,800+ diseases' : entries.length.toLocaleString() + ' disease entries') + '</strong> across ' + branches.length + ' medical branches.</p></header>' +
-      kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease, symptom or clinical detail", _libState.q) +
+      kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease or symptom", _libState.q) +
       '<div class="kblib-try" id="kblibTry"' + (_libState.q ? ' hidden' : '') + '><span>Try</span>' + ["Meningitis", "Sepsis", "Dengue", "DKA", "Heart failure"].map(function (q) { return '<button type="button" data-kbtry="' + q + '">' + q + '</button>'; }).join("") + '</div>' +
       kbPersonalHTML(entries) +
       ((window.SMD_IMGLIB && window.SMD_IMGLIB.enabled()) ? '<button type="button" class="kblib-imglib" id="kblibImgLib"><span class="kblib-imglib-t">Image Library</span><small>Every captioned image in the app, by system</small></button>' : '') +
@@ -7795,6 +7795,20 @@
     },
     // Crop of the original capture (normalized region, optional scale / maxLong) as a JPEG data URL, or null.
     cropImage: function (dataUrl, region) { return smdCropDataUrl(dataUrl, region); },
+    // A PDF page's own text layer (vendor/rust-pdf, read on this phone): the same on-device parser that
+    // readImageLocal runs over OCR text, with no picture and no OCR. Never uploads. Vitals are not
+    // auto-filled from flattened text, exactly as for OCR text without boxes.
+    readTextLocal: function (text, kind) {
+      var monitorKind = /^(?:monitor|vitals|all)$/.test(String(kind));
+      var lines = String(text == null ? "" : text).split(/\n+/).map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+      // The parser was written for OCR text, where PaCO₂ reads as PaCO2 and Na⁺ as Na+: fold those three marks
+      // for the parser only (the lines shown keep the PDF's own characters). Not a full NFKC fold: HCO₃ must stay
+      // HCO₃, or "Bicarbonate (HCO3-) 18" reads as 3.
+      var flat = lines.join("\n").replace(/\u2082/g, "2").replace(/\u207a/g, "+").replace(/\u207b/g, "-");
+      var f0 = parseFieldsOnDevice(flat, kind, []) || {};
+      if (kind === "all") delete f0.vitals; else if (monitorKind) f0 = {};
+      return Object.keys(f0).length ? { mode: "fields", fields: f0, lines: lines, boxes: [], source: "pdf-text" } : { mode: "lines", lines: lines, boxes: [], source: "pdf-text" };
+    },
     // Private Device OCR — device only, NEVER uploads. Native OCR (Apple Vision / ML Kit
     // bridge) → on-device field parse (labels + reading order preserved) + recognized lines
     // for tap-to-fill. Resolves { mode, fields, lines, source } | { error }.

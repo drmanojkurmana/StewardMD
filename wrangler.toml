@@ -281,6 +281,10 @@ binding = "MAIK_KV"
 id = "48a600aeff5b4500a2ae73e632eafe3f"
 binding = "UPDATES_KV"
 
+[[env.production.kv_namespaces]]
+id = "a5966356753246559986e1a16eb6e79e"
+binding = "WSQ_RL_KV"
+
 [env.production.ai]
 binding = "CF_AI_FREE"
 

@@ -90,9 +90,6 @@
       }).then(null, function () { toast("ResearchMD could not load. Try again."); });
     }
     R.open = stubOpen; R.__lazy = true;
-    if (G.location && String(G.location.search || "").indexOf("rmd_pilot_invite=") >= 0) {
-      idle(function () { if (R.open) R.open(); }, 300);
-    }
     // research.js drains the offline queue on "online"; while it is not loaded, do that only if work is queued.
     if (G.addEventListener) G.addEventListener("online", function () {
       if (mods.research && mods.research.loaded) return;
@@ -131,6 +128,21 @@
 
   // Insulin calculator (7 files). Its only outside use is Home's tile: INSULIN.open().
   STUBS.insulin = function () { openers("insulin", ["INSULIN"], "The insulin calculator"); };
+
+  // lazyparity1: once the app is up and idle, ResearchMD and the insulin calculator load in the background too, so every
+  // function other screens look for (thesis reminders, MaiK research actions, the offline queue) is there within seconds,
+  // as before. Kill switch: ?lazyidle=0 or localStorage smd_lazy_idle = "0".
+  (function () {
+    if (read("lazyidle", "smd_lazy_idle") === "0") return;
+    function warmAll() {
+      setTimeout(function () {
+        ["insulin", "research"].forEach(function (n, i) {
+          setTimeout(function () { idle(function () { if (mods[n] && !mods[n].loaded) load(n).then(null, function () {}); }, 8000); }, 4000 + i * 3000);
+        });
+      }, 2500);
+    }
+    if (D.readyState === "complete") warmAll(); else if (G.addEventListener) G.addEventListener("load", warmAll);
+  })();
 
   // Shared flag check for every FASTUP item: own flag (?fastup<item>= / smd_fastup_<item>) wins, else the umbrella.
   G.SMD_FASTUP = { on: function (item) { var v = read("fastup" + item, "smd_fastup_" + item); return v ? v === "1" : read("fastup", "smd_fastup") !== "0"; } };

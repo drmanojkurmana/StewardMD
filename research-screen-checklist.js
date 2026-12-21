@@ -36,6 +36,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  function cleanErrMsg(msg, fallback) {
+    var s = msg == null ? "" : String(msg);
+    var strip = SMD.stripRawErrorText;
+    if (typeof strip === "function") {
+      try { s = strip(s); } catch (eClean) { s = ""; }
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+      s = "";
+    }
+    if (!s) return fallback || "";
+    return s.replace(/[\u2014\u2013]/g, "-");
+  }
+
   var st = {
     projectId: null,
     loading: false,
@@ -760,7 +772,7 @@
         compute();
       } catch (err) {
         st.filled = null;
-        st.error = (err && err.message) ? String(err.message) : "Could not fill the checklist.";
+        st.error = "Could not fill the checklist right now. Check your connection and try again.";
         st.errObj = err || null;
       }
       if (lastContainer) paint(lastContainer);
@@ -827,7 +839,12 @@
   }
 
   function exportCsv() {
-    if (!st.filled || !engine() || typeof engine().toCsv !== "function") return;
+    if (!st.filled || !engine() || typeof engine().toCsv !== "function") {
+      if (SMD.p2 && typeof SMD.p2.flashNotice === "function") {
+        SMD.p2.flashNotice(lastContainer, "Checklist items have not loaded yet. Tap Retry and try again.", "warn");
+      }
+      return;
+    }
     var csv = engine().toCsv(st.filled);
     if (/\{\{run:[^}]*\}\}|\[result pending\]/i.test(csv)) {
       st.csv = "";
@@ -838,9 +855,21 @@
     st.csv = csv;
     if (lastContainer) paint(lastContainer);
     var proj = activeProject();
-    var name = SMD.p2.fileSlug(proj && proj.title, "reporting-checklist") + "-checklist.csv";
+    var remCount = remainingRequiredCount();
+    var isDraft = !st.approved || remCount !== 0;
+    var name = SMD.p2.fileSlug(proj && proj.title, "reporting-checklist") + "-checklist" + (isDraft ? "-draft" : "") + ".csv";
     SMD.p2.downloadText(name, st.csv, "text/csv").then(function () {
-      SMD.p2.flashNotice(lastContainer, "Your file is ready to save or share.", "info");
+      if (isDraft) {
+        var draftMsg;
+        if (!st.approved && remCount > 0) draftMsg = "Draft checklist CSV ready (not yet approved; " + remCount + " required item" + (remCount === 1 ? "" : "s") + " left).";
+        else if (!st.approved && remCount === 0) draftMsg = "Draft checklist CSV ready (not yet approved; tap Approve when finished).";
+        else if (!st.approved && remCount < 0) draftMsg = "Draft checklist CSV ready (not yet approved; checklist items still incomplete).";
+        else if (st.approved && remCount > 0) draftMsg = "Draft checklist CSV ready (" + remCount + " required item" + (remCount === 1 ? "" : "s") + " left).";
+        else draftMsg = "Draft checklist CSV ready (checklist items still incomplete).";
+        SMD.p2.flashNotice(lastContainer, draftMsg, "info");
+      } else {
+        SMD.p2.flashNotice(lastContainer, "Your file is ready to save or share.", "info");
+      }
     }, function (err) {
       SMD.p2.flashNotice(lastContainer, SMD.p2.friendlyError(err).message, "error");
     });
@@ -913,9 +942,7 @@
     }, function (err) {
       st.approving = false;
       var msg = err && (err.message || (err.error && err.error.message));
-      st.approveError = msg
-        ? String(msg).replace(/[\u2014\u2013]/g, "-")
-        : "Could not save the approval. Check the connection and try again.";
+      st.approveError = cleanErrMsg(msg, "Could not save the approval. Check the connection and try again.");
       paint(target);
     });
   }
@@ -1479,6 +1506,6 @@
     bindBreakpoint();
   }
 
-  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText, _exportCsv: exportCsv, _getState: function () { return st; } };
+  SMD.screens.checklist = { render: render, _resolveChecklistText: resolveChecklistText, _exportCsv: exportCsv, _remainingRequiredCount: remainingRequiredCount, _getState: function () { return st; } };
 
 })(typeof window !== "undefined" ? window : globalThis);

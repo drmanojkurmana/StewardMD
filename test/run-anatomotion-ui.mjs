@@ -286,7 +286,9 @@ try {
       await shot(`${tag}-biceps-card`);
 
       /* Test me */
-      const STAGE_H = `document.querySelector('.am-root.on .am-stage-wrap').getBoundingClientRect().height`;
+      // The model shows above the sheet (am12 sheet moves by transform): visible room = viewer height minus the sheet's visible height.
+      const STAGE_H = `(() => { const v = document.querySelector('.am-root.on .am-viewer'), sw = document.querySelector('.am-root.on .am-stage-wrap'); const sh = parseFloat(getComputedStyle(v).getPropertyValue('--am-sheet')) || 0; return getComputedStyle(sw).position === 'relative' ? sw.getBoundingClientRect().height : v.clientHeight - sh; })()`;
+      await ev(`(${T}.setDetent(2, false), 1)`); await sleep(600);   // pulled up to Full while learning
       const learnH = await ev(STAGE_H);
       await click('.am-root.on .am-seg [data-tab="test"]'); await sleep(700);
       ok(await ev(`!!${T}.S.test && ${T}.S.test.qs.length === 6`), `${tag}: Test me has 6 questions`);

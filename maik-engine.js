@@ -572,7 +572,12 @@
       var IM = window.__MAIK_IMAGES;
       if (IM && IM.attached) {
         var imgs = IM.attached();
-        if (imgs && imgs.length) { o.images = imgs; o.imageFollowUp = !!IM.asked(); if (IM.markAsked) IM.markAsked(); }
+        if (imgs && imgs.length) {
+          o.images = imgs; o.imageFollowUp = !!IM.asked(); if (IM.markAsked) IM.markAsked();
+          // An attached PDF's own text, every page (home.js maikPdfRead, read on this phone): the model reads
+          // the whole document, not only the picture of page 1.
+          var dt = IM.docText ? IM.docText() : ""; if (dt) o.docText = dt;
+        }
       }
     } catch (e) {}
     if (o.images && o.images.length) {

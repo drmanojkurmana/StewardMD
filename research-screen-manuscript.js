@@ -25,6 +25,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  function cleanErrMsg(msg, fallback) {
+    var s = msg == null ? "" : String(msg);
+    var strip = SMD.stripRawErrorText;
+    if (typeof strip === "function") {
+      try { s = strip(s); } catch (eClean) { s = ""; }
+    } else if (/Cannot read propert|is not a function|is not defined|undefined is not|null is not|permission[_ -]?denied|ECONN|ETIMEDOUT|ENOTFOUND|stack trace|status\s+\d{3}|code\s*:\s*\d{3}|\(\s*[45]\d{2}\s*\)|^[45]\d{2}\b/i.test(s) || /^\d{3}$/.test(s.replace(/^\s+|\s+$/g, ""))) {
+      s = "";
+    }
+    if (!s) return fallback || "";
+    return s.replace(/[\u2014\u2013]/g, "-");
+  }
+
   var TOKEN_RE = /\{\{run:([A-Za-z0-9_-]+)[:.]([A-Za-z0-9_.]+)\}\}/g;
 
   function extractTokens(text) {
@@ -841,7 +853,7 @@
     }
     var msg = (err.error && err.error.message) || err.message || "";
     if (code === "ceiling_input_tokens" && msg) {
-      return String(msg).replace(/[\u2014\u2013]/g, "-");
+      return cleanErrMsg(msg, "This text is too large for a single AI call. Trim quotes and try again.");
     }
     if (code && PO_ERROR_MESSAGES[code]) {
       return PO_ERROR_MESSAGES[code];
@@ -849,7 +861,7 @@
     if (err.status === 402) {
       return PO_ERROR_MESSAGES.insufficient_credits;
     }
-    if (msg) return String(msg).replace(/[\u2014\u2013]/g, "-");
+    if (msg) return cleanErrMsg(msg, "Could not complete draft. Try again.");
     return "Could not complete draft. Try again.";
   }
 
@@ -1520,7 +1532,7 @@
     if (needsIec) {
       var iecSt = String(st.iecStatus || "none").toLowerCase();
       var iecRef = String(st.iecRef || "").replace(/^\s+|\s+$/g, "");
-      var iecJunk = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|asdf|qwerty|xxx+|0+|12345|abcde|xyz[\s_-]*\d*|abc[\s_-]*\d*)$/i.test(iecRef) || /\/0{3,}$/.test(iecRef) || iecRef.length < 4));
+      var iecJunk = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
       var iecBlankApproved = (iecSt === "approved" && !iecRef);
       var manObjIec = st.manuscript || null;
       var manHasIec = !!(manObjIec && (manObjIec.iecWaiver || (manObjIec.iecLetterMeta && manObjIec.iecLetterMeta.fileName)));
@@ -1697,6 +1709,19 @@
   function load(container, params) {
     var mySeq = ++seq;
     var newPid = activeProjectId();
+    st._loadParams = params || null;
+    if (st._loadTimer != null && typeof clearTimeout === "function") {
+      try { clearTimeout(st._loadTimer); } catch (eClearPrev) {}
+      st._loadTimer = null;
+    }
+    var myTimer = null;
+    function clearMyLoadTimer() {
+      if (myTimer != null && st._loadTimer === myTimer && typeof clearTimeout === "function") {
+        try { clearTimeout(myTimer); } catch (eClearMine) {}
+      }
+      if (myTimer != null && st._loadTimer === myTimer) st._loadTimer = null;
+      myTimer = null;
+    }
     if (st.projectId !== newPid) {
       st.ai = null;
       st.polishBusy = false;
@@ -1747,6 +1772,21 @@
     st.saveNotice = null;
     loadError = null;
     render(container);
+    if (typeof setTimeout === "function") {
+      myTimer = setTimeout(function () {
+        myTimer = null;
+        st._loadTimer = null;
+        if (!st.loading || mySeq !== seq) return;
+        st.loading = false;
+        loadError = "Manuscript took too long to load. Check your connection and tap Retry.";
+        if (!st.manuscript) {
+          st.manuscript = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
+        }
+        seq++;
+        render(container);
+      }, 8000);
+      st._loadTimer = myTimer;
+    }
 
     var mpid = apiProjectId();
     var base = "/v1/projects/" + encodeURIComponent(mpid);
@@ -1759,7 +1799,7 @@
       ? G.SMD_RESEARCH_THESIS.pendingSave()
       : Promise.resolve();
     waitSave.then(function () {
-      if (mySeq !== seq) return;
+      if (mySeq !== seq) { clearMyLoadTimer(); return; }
       var pMan = (SMD.api && !knownMissing) ? SMD.api.request("GET", base + "/manuscript") : Promise.resolve(null);
       var pVers = (SMD.api && !knownMissing) ? SMD.api.request("GET", base + "/manuscript/versions") : Promise.resolve(null);
       /* Saved runs are server data; hydrate them so a manuscript drafted in an
@@ -1770,7 +1810,8 @@
       var pMc = readStoreRec(activeProjectId(), mpid, "masterchart", "chart");
       return Promise.all([pMan, pVers, pRuns, pStudies, pIec, pMc]);
     }).then(function (res) {
-      if (!res || mySeq !== seq) return;
+      if (!res || mySeq !== seq) { clearMyLoadTimer(); return; }
+      clearMyLoadTimer();
       st.loading = false;
       var manRes = res && res[0];
       var versRes = res && res[1];
@@ -1834,16 +1875,18 @@
       render(container);
       checkResumeCheckpoint(container, mpid);
     }).catch(function (err) {
-      if (mySeq !== seq) return;
+      if (mySeq !== seq) { clearMyLoadTimer(); return; }
+      clearMyLoadTimer();
       st.loading = false;
       if (err && (err.status === 404 || err.code === "manuscript_not_found" || err.code === "not_found")) {
         manuscriptMissing[mpid] = true;
       } else {
         var rawLoadMsg = String((err && (err.message || (err.error && err.error.message))) || "");
-        if (!rawLoadMsg || /taking longer/i.test(rawLoadMsg)) {
-          rawLoadMsg = "Could not reach the server to refresh this manuscript right now; showing saved copy.";
+        var cleanedLoadMsg = cleanErrMsg(rawLoadMsg, "");
+        if (!cleanedLoadMsg || /taking longer/i.test(rawLoadMsg)) {
+          cleanedLoadMsg = "Could not reach the server to refresh this manuscript right now; showing saved copy.";
         }
-        loadError = rawLoadMsg.replace(/[\u2014\u2013]/g, "-");
+        loadError = cleanedLoadMsg;
       }
       /* Fallback to local default if API unmocked or offline */
       st.manuscript = localManuscript(st.projectId) || thesisManuscript(st.projectId) || defaultManuscript(st.projectId);
@@ -1875,13 +1918,16 @@
       if (/thesis text is required/i.test(msg)) {
         return { message: "Upload or paste your thesis text first before drafting from a thesis." };
       }
-      return { message: msg || fallbackMsg || "Check the section text and try again." };
+      return { message: cleanErrMsg(msg, fallbackMsg || "Check the section text and try again.") };
     }
     if (code === "manuscript_not_found" || code === "section_not_found") {
       return { message: "Write a few lines first or save this section before asking MaiK." };
     }
     if (code === "invalid_draft") {
-      return { message: msg || "MaiK's draft did not pass safety checks. Try again." };
+      return { message: cleanErrMsg(msg, "MaiK's draft did not pass safety checks. Try again.") };
+    }
+    if (err && typeof err === "object" && err.message) {
+      return { message: cleanErrMsg(err.message, fallbackMsg || "Could not complete this step. Check your connection and try again."), code: err.code, status: err.status };
     }
     return err;
   }
@@ -3032,7 +3078,7 @@
           render(container);
         } else {
           sendBtn.disabled = false;
-          var msg = (resp.data && resp.data.error && resp.data.error.message) || "Draft request failed";
+          var msg = cleanErrMsg(resp.data && resp.data.error && resp.data.error.message, "Draft request failed. Check your connection and try again.");
           if (resp.data && resp.data.error && resp.data.error.code === "publication_consent_required") {
             showConsentBlockedInModal(msg);
             return;
@@ -3042,10 +3088,10 @@
       }).catch(function (err) {
         sendBtn.disabled = false;
         if (err && err.code === "publication_consent_required") {
-          showConsentBlockedInModal(err.message);
+          showConsentBlockedInModal(cleanErrMsg(err && err.message, ""));
           return;
         }
-        if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-bad);">Error: ' + esc(err.message || String(err)) + '</span>';
+        if (statusMsg) statusMsg.innerHTML = '<span style="color:var(--rmd-bad);">' + esc(cleanErrMsg(err && err.message, "Could not draft right now. Check your connection and try again.")) + '</span>';
       });
     };
 
@@ -5276,7 +5322,7 @@
           st.manuscript.version = err.current.manuscript.version;
           return sendApprove(st.manuscript.version, true);
         }
-        st.saveNotice = (err && err.message) ? ("Could not mark as final: " + err.message) : "Could not mark as final on server.";
+        st.saveNotice = "Could not mark as final on server. Please try again.";
         render(container);
       });
     }
@@ -5350,7 +5396,7 @@
         }, function () { render(container); });
       }
     }, function (err) {
-      st.saveNotice = (err && err.message) || "Could not start a new draft version.";
+      st.saveNotice = cleanErrMsg(err && err.message, "Could not start a new draft version.");
       render(container);
     });
   }
@@ -8487,7 +8533,7 @@
             focusBlockedNotice();
           } else if (err && err.code === "gate_failed") {
             st.exporting = false;
-            st.exportNotice = err.message || "Some sections need a fix before downloading. Check Results and citations, then try again.";
+            st.exportNotice = cleanErrMsg(err && err.message, "Some sections need a fix before downloading. Check Results and citations, then try again.");
             st.exportNoticeKind = "warn";
             render(container);
             focusBlockedNotice();
@@ -9288,9 +9334,11 @@
       "#researchMD .rmd-maik-compare-ex-title { font: 700 13px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-maik-compare-example p { margin: 0; font: 400 12.5px/1.45 var(--rmd-f); color: var(--rmd-mut); }",
       "#researchMD .rmd-maik-compare-example strong { color: var(--rmd-ink); }",
-      "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; background: var(--rmd-panel); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
-      "#researchMD .rmd-man-phone-btn { flex: 1; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px; border-radius: 6px; cursor: pointer; }",
+      "#researchMD .rmd-man-phone-bar { display: none; flex-shrink: 0; gap: 4px; background: var(--rmd-panel); padding: 4px; border-bottom: 1px solid var(--rmd-line); }",
+      "#researchMD .rmd-man-phone-btn { flex: 1 1 auto; min-width: max-content; white-space: nowrap; overflow: visible; text-overflow: clip; border: 0; background: none; font: 500 13px var(--rmd-f); color: var(--rmd-mut); padding: 7px 10px; border-radius: 6px; cursor: pointer; }",
       "#researchMD .rmd-man-phone-btn.rmd-seg-active { background: var(--rmd-panel); color: var(--rmd-ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }",
+      "@media (max-width: 390px) { #researchMD .rmd-man-phone-btn { font-size: 12.5px; padding: 7px 8px; } }",
+      "@media (max-width: 340px) { #researchMD .rmd-man-phone-bar { flex-wrap: wrap; } }",
       "#researchMD .rmd-man-split { display: flex; flex: 1; min-height: 0; overflow: hidden; }",
       "#researchMD .rmd-man-left { flex: 0 0 340px; border-right: 1px solid var(--rmd-line); display: flex; flex-direction: column; overflow-y: auto; background: var(--rmd-panel); }",
       "#researchMD .rmd-man-right { flex: 1; overflow-y: auto; padding: 18px 22px 40px; background: var(--rmd-bg); display: flex; flex-direction: column; gap: 16px; }",
@@ -9480,7 +9528,7 @@
     }, function (err) {
       st.citeSuggestions[sugKey] = {
         loading: false,
-        error: (err && err.message) || "PubMed could not be reached right now.",
+        error: cleanErrMsg(err && err.message, "PubMed could not be reached right now. Check your connection and try again."),
         refs: []
       };
       render(container);
@@ -9657,7 +9705,7 @@
     var h = [];
     h.push('<div class="rmd-manuscript-screen">');
     if (loadError) {
-      h.push('<div class="rmd-banner rmd-banner-error" role="alert" style="margin:10px 16px 0;"><strong>' + esc(loadError) + '</strong></div>');
+      h.push('<div class="rmd-banner rmd-banner-error" role="alert" style="margin:10px 16px 0;"><strong>' + esc(loadError) + '</strong> <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd-action="man-retry">Retry</button></div>');
     }
 
     /* Header */
@@ -10373,6 +10421,14 @@
       pTabs[pt].onclick = function () {
         st.phoneTab = this.getAttribute("data-rmd-phone-tab");
         render(container);
+      };
+    }
+
+    /* Load-error Retry: re-run the load so a timeout never strands the doctor */
+    var btnManRetry = container.querySelector('[data-rmd-action="man-retry"]');
+    if (btnManRetry) {
+      btnManRetry.onclick = function () {
+        load(container, st._loadParams || null);
       };
     }
 
@@ -12125,6 +12181,10 @@
       load(container, params);
     },
     cleanup: function () {
+      if (st._loadTimer != null && typeof clearTimeout === "function") {
+        try { clearTimeout(st._loadTimer); } catch (eClearLoad) {}
+        st._loadTimer = null;
+      }
       clearPoPoll();
       st.poCancelling = false;
       st.poCancelError = null;
@@ -12133,6 +12193,7 @@
     },
     _loadCasePromise: loadCasePromise,
     _mapPoError: mapPoError,
+    _manuscriptAiError: manuscriptAiError,
     _clearPoPoll: clearPoPoll,
     _pollPoJob: pollPoJob,
     _cancelPoJob: cancelPoJob,

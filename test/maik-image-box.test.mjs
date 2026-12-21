@@ -11,7 +11,7 @@ function memStore() {
 
 test("parseQuestionImages: accepts up to 3 data URLs, rejects bad ones", () => {
   assert.deepEqual(parseQuestionImages(undefined), { count: 0, parts: [] });
-  const ok = parseQuestionImages([PNG, { mime: "image/jpeg", data: "AAAA" }]);
+  const ok = parseQuestionImages([PNG, { mime: "image/jpeg", data: "/9j/4AAQ" }]); // real JPEG magic bytes
   assert.equal(ok.count, 2);
   assert.deepEqual(ok.parts[0], { inline_data: { mime_type: "image/png", data: "iVBORw0KGgo=" } });
   assert.equal(MAX_IMAGES_PER_QUESTION, 3);

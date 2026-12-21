@@ -528,3 +528,58 @@ body:not(.dark):not(.v3-dark) .tok-root.tok-root .sp-hubchips span { background:
 .tok-root.tok-root .sp-top:has(.sp-hubtitle) .sp-back { box-shadow: none; border-radius: 12px; }
 .tok-root.tok-root:not([lang="hi"]) .sp-top:has(.sp-hubtitle)::after,
 body:not(.dark):not(.v3-dark) .tok-root.tok-root:not([lang="hi"]) .sp-top:has(.sp-hubtitle)::after { content: none; display: none; }
+
+/* Lively pilot (2026-12-20, owner-approved preview): reference concept adapted to Tokós
+   only. Light SF headline, italic-serif last word of the tagline, stagger fade+rise,
+   count-up real numbers (JS), progress fill in sync, grouped white Today card with
+   hairlines and ↗ open discs. Colours/gradient/theme/menu/sidebar untouched: existing
+   --tk-* tokens only, no new colour literals. Calm spring, reduced-motion = fade only. */
+.tok-root.tok-root:not([lang="hi"]) .sp-hubtitle .sp-mark {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, system-ui, sans-serif;
+  font-weight: 300 !important; letter-spacing: -.03em;
+}
+.tok-root.tok-root .sp-hubtitle span { font-weight: 400; }
+.tok-root.tok-root .sp-serif-i {
+  font-family: "New York", ui-serif, Georgia, "Times New Roman", serif;
+  font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: 0;
+}
+@keyframes tk-lively-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.tok-root.tok-root .sp-hubtitle,
+.tok-root.tok-root .sp-hubchips span,
+.tok-root.tok-root .ln-tabs,
+.tok-root.tok-root .sp-todaycard,
+.tok-root.tok-root .ln-home .ln-unit,
+.tok-root.tok-root .ln-home .sp-revise { animation: tk-lively-in .55s cubic-bezier(.22,1,.36,1) both; }
+.tok-root.tok-root .sp-hubchips span:nth-child(2) { animation-delay: .06s; }
+.tok-root.tok-root .sp-hubchips span:nth-child(3) { animation-delay: .12s; }
+.tok-root.tok-root .ln-tabs { animation-delay: .1s; }
+.tok-root.tok-root .sp-todaycard { animation-delay: .16s; }
+.tok-root.tok-root .ln-home .ln-unit:nth-of-type(1) { animation-delay: .22s; }
+.tok-root.tok-root .ln-home .ln-unit:nth-of-type(2) { animation-delay: .28s; }
+.tok-root.tok-root .ln-home .ln-unit:nth-of-type(3) { animation-delay: .34s; }
+.tok-root.tok-root .sp-count { font-variant-numeric: tabular-nums; font-weight: 800; }
+.tok-root.tok-root .sp-today-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tok-root.tok-root .sp-today-meta { font-size: 12px; font-weight: 600; color: var(--tk-mut); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tok-root.tok-root .sp-today-prog { height: 6px; border-radius: 999px; background: var(--tk-s2); overflow: hidden; margin: 8px 0 4px; }
+.tok-root.tok-root .sp-today-prog i {
+  display: block; height: 100%; width: 0; border-radius: 999px; background: var(--tk-acc);
+  animation: tk-lively-fill .9s cubic-bezier(.22,1,.36,1) .25s both;
+}
+@keyframes tk-lively-fill { from { width: 0; } to { width: var(--p, 0%); } }
+.tok-root.tok-root .sp-today-row { transition: transform .18s cubic-bezier(.22,1,.36,1); }
+.tok-root.tok-root .sp-today-row:active { transform: scale(.985); }
+.tok-root.tok-root .sp-open {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--tk-s2); color: var(--tk-acc);
+  font-size: 15px; font-weight: 700; line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tok-root.tok-root .sp-hubtitle, .tok-root.tok-root .sp-hubchips span,
+  .tok-root.tok-root .ln-tabs, .tok-root.tok-root .sp-todaycard,
+  .tok-root.tok-root .ln-home .ln-unit, .tok-root.tok-root .ln-home .sp-revise {
+    animation: tk-lively-fade .2s ease both; }
+  .tok-root.tok-root .sp-today-prog i { animation: none; width: var(--p, 0%); }
+  .tok-root.tok-root .sp-today-row { transition: none; }
+  .tok-root.tok-root .sp-today-row:active { transform: none; }
+}
+@keyframes tk-lively-fade { from { opacity: 0; } to { opacity: 1; } }

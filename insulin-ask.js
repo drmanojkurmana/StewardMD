@@ -136,6 +136,20 @@
       }
     }
 
+    /* Weekly basal: product + path are SLOTS, never a dose. Type is NOT inferred from a
+     * weekly mention - the type 2 gate must be satisfied by the stated diagnosis, or the
+     * engine blocks. "switch/change from daily" needs the current daily basal dose. */
+    var weeklyAsk = has(t, ["icodec", "awiqli", "efsitora", "onswik", "weekly insulin", "weekly basal",
+      "once weekly", "once-weekly", "weekly background"]);
+    if (weeklyAsk) {
+      var wkProd = has(t, ["efsitora", "onswik"]) ? "efsitora" : "icodec";
+      slots.wkProduct = wkProd;
+      matched.push({ key: "wkProduct", value: wkProd, label: "weekly insulin" });
+      slots.wkPath = (slots.curBasal != null || has(t, ["switch", "change from", "changing from", "convert", "instead of daily"]))
+        ? "switch" : "naive";
+      matched.push({ key: "wkPath", value: slots.wkPath, label: slots.wkPath === "switch" ? "switching from daily basal" : "no insulin before" });
+    }
+
     /* ---- clinical context ---- */
     if (has(t, ["pregnan", "gdm", "gestational", "antenatal", "primigravida", "obstetric"])) {
       ctx.pregnancy = true; matched.push({ key: "pregnancy", value: true, label: "pregnancy" });
@@ -172,6 +186,7 @@
      * already exists and is already tested; nothing new is invented here. */
     var mode = null;
     if (has(t, ["dka", "ketoacidosis", "ketoacidotic", "hhs", "hyperosmolar"])) mode = "dka";
+    else if (weeklyAsk) mode = "weekly";
     else if (has(t, ["tube feed", "ryles", "ryle", "ng feed", "nasogastric", "peg feed", "enteral", "tpn", "parenteral"])) mode = "nutrition";
     else if (has(t, ["surgery", "operation", "theatre", "preop", "pre-op", "pre op", "operative"])) mode = "periop";
     else if (has(t, ["nil by mouth", "nbm", "npo", "not eating", "nothing by mouth"])) mode = "npo";
@@ -222,7 +237,8 @@
     dka:        [["weightKg"]],
     pediatric:  [["weightKg"]],
     isf:        [["tdd"]],
-    icr:        [["tdd"]]
+    icr:        [["tdd"]],
+    weekly:     []
   };
   var LABELS = {
     glucose: "current glucose", fasting: "fasting glucose", preDinner: "pre-dinner glucose",
@@ -232,6 +248,9 @@
     inpBasal: "inpatient basal dose", nutCarbs: "carbohydrate in the feed", hba1c: "HbA1c"
   };
   function missingFor(mode, slots) {
+    if (mode === "weekly")
+      return (slots && slots.wkPath === "switch" && slots.curBasal == null)
+        ? ["current daily background insulin dose (basal)"] : [];
     var req = REQUIRES[mode]; if (!req) return [];
     var out = [];
     req.forEach(function (group) {
@@ -250,9 +269,10 @@
     return "Extract clinical values from the sentence into flat JSON. Output JSON only, no prose.\n" +
       "Keys (omit any not stated): " + Object.keys(LABELS).join(", ") + ", steroidKind, " +
       "pregnancy (true/false), trimester (1-3), renal, hepatic, dialysis, exercise, " +
-      "type ('t1'|'t2'|'stress'|'steroid'|'secondary'), " +
+      "type ('t1'|'t2'|'stress'|'steroid'|'secondary'|'gdm'), wkProduct ('icodec'|'efsitora'), " +
+      "wkPath ('naive'|'switch'), " +
       "task ('correction'|'combined'|'meal'|'titrate'|'scale'|'basalT2'|'inpatient'|'premix'|" +
-      "'premixTitr'|'npo'|'steroid'|'ivsc'|'nutrition'|'periop'|'discharge'|'sick'|'dka'|'pediatric'|'isf'|'icr').\n" +
+      "'premixTitr'|'npo'|'steroid'|'ivsc'|'nutrition'|'periop'|'discharge'|'sick'|'dka'|'pediatric'|'isf'|'icr'|'weekly').\n" +
       "All glucose values in mg/dL. Do NOT calculate an insulin dose. Do NOT explain.\n" +
       "Sentence: " + String(question || "").slice(0, 400);
   }
@@ -283,7 +303,12 @@
       if (out.ctx[f] == null && json[f] === true) { out.ctx[f] = true; out.fromLlm.push(f); }
     });
     if (out.ctx.trimester == null && [1, 2, 3].indexOf(json.trimester) > -1) out.ctx.trimester = json.trimester;
-    if (!out.dxType && ["t1", "t2", "stress", "steroid", "secondary"].indexOf(json.type) > -1) out.dxType = json.type;
+    if (!out.slots.wkProduct && ["icodec", "efsitora"].indexOf(json.wkProduct) > -1) {
+      out.slots.wkProduct = json.wkProduct; out.fromLlm.push("wkProduct");
+      out.matched.push({ key: "wkProduct", value: json.wkProduct, label: "weekly insulin", llm: true });
+    }
+    if (!out.slots.wkPath && ["naive", "switch"].indexOf(json.wkPath) > -1) out.slots.wkPath = json.wkPath;
+    if (!out.dxType && ["t1", "t2", "stress", "steroid", "secondary", "gdm"].indexOf(json.type) > -1) out.dxType = json.type;
     if (!out.mode && REQUIRES[json.task]) { out.mode = json.task; out.fromLlm.push("task"); }
 
     out.unresolved = missingFor(out.mode, out.slots);
@@ -327,6 +352,9 @@
       case "pediatric":  return { weightKg: s.weightKg, stage: "prepubertal" };
       case "isf":        return { tdd: s.tdd, rule: 1800 };
       case "icr":        return { tdd: s.tdd, rule: 500 };
+      case "weekly":     return { product: s.wkProduct || "icodec", path: s.wkPath || "naive",
+        dailyBasal: s.curBasal, fasting: s.fasting,
+        dxType: c.pregnancy ? "gdm" : (p.dxType || "") };
       default: return null;
     }
   }
@@ -337,7 +365,7 @@
     inpatient: "inpatientInit", premix: "premixInit", premixTitr: "premixTitration",
     npo: "npoRegimen", steroid: "steroidCover", ivsc: "ivToSubcut", nutrition: "nutritionInsulin",
     periop: "periopRegimen", discharge: "dischargeRegimen", sick: "sickDayRules",
-    dka: "dkaInsulin", pediatric: "pediatricInit", isf: "isfFromTdd", icr: "icrFromTdd"
+    dka: "dkaInsulin", pediatric: "pediatricInit", isf: "isfFromTdd", icr: "icrFromTdd", weekly: "weeklyBasal"
   };
 
   var API = { parse: parse, missingFor: missingFor, llmPrompt: llmPrompt, applyLlm: applyLlm,

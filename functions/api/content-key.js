@@ -9,7 +9,7 @@
  * Cache-Control: private, no-store. Rate-limited per uid/IP.
  */
 import { verifyFirebaseToken } from "../_fbauth.js";
-import { verifyAppCheck } from "../_appcheck.js";
+import { requireAppCheck } from "../_appcheck.js";
 import { hitLimit, clientIp } from "../_ratelimit.js";
 import { usageKv } from "../_usage.js";
 
@@ -68,19 +68,17 @@ export async function onRequest(context) {
   }
   if (request.method !== "GET") return json({ error: "method" }, 405);
 
-  // Gate: App Check OR Firebase ID token.
+  // Fail-closed App Check gate (no bypass via Firebase ID token alone).
+  const acErr = await requireAppCheck(request, env);
+  if (acErr) return acErr;
+
+  // Authenticated non-anonymous Firebase ID token (anonymous rejected in _fbauth.js).
   let uid = null;
-  let appOk = false;
-  try {
-    const ac = await verifyAppCheck(request, env);
-    appOk = !!ac && ac.ok !== false;   // _appcheck.js returns the token payload (or null)
-  } catch (e) { appOk = false; }
   try {
     const tok = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (tok) uid = await verifyFirebaseToken(tok, env);
   } catch (e) { uid = null; }
-
-  if (!appOk && !uid) return json({ error: "auth", message: "App Check or signed-in account required" }, 401);
+  if (!uid) return json({ error: "auth", message: "Signed-in account required" }, 401);
 
   // Rate limit: 30 / min per uid or IP.
   const store = usageKv(env);

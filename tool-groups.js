@@ -47,7 +47,7 @@
     dictate: "Speak a note and get it written up.",
     interactions: "Photograph medicines and check their interactions.",
     guidelines: "Clinical protocols and guidelines to read.",
-    research: "Meta analysis with sources.",
+    research: "Ward Excel, cohort or review to paper, step by step.",
     atlas: "Radiological anatomy atlas.",
     anatomotion: "Muscles in real 3D: contract them, see the bones move, test yourself.",
     ophthalmos: "Eye imaging clinic trainer.",
@@ -80,11 +80,11 @@
   // Case, Dx Patient, Drugs, Calculators; chips: Syndromes, Antibiogram, Dosing, Hospital; the Ask MaiK tab), so the grid adds to them.
   var ON_HOME_ALREADY = ["startcase", "reasoning", "drugmenu", "calculators", "syndromes", "antibiogram", "dosing", "hospital", "askai"];
   var STARTER = {
-    student: ["clinix", "prep", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "narke"],
-    intern: ["askai", "dosecalc", "icu", "docs", "interactions", "speckit", "dictate", "neo", "icdsearch"],
-    resident: ["pglog", "askai", "speckit", "kxinbox", "docs", "dictate", "ward", "dosecalc", "icdsearch"],
-    doctor: ["askai", "speckit", "docs", "followcare", "kxinbox", "dictate", "maitri", "cme", "govschemes", "icdsearch"],
-    none: ["askai", "speckit", "clinix", "docs", "interactions", "guidelines", "dosecalc", "cme", "kxlearn"]
+    student: ["clinix", "prep", "research", "kxlearn", "askai", "codeblue", "atlas", "guidelines", "ophthalmos", "tokos", "narke"],
+    intern: ["askai", "dosecalc", "research", "icu", "docs", "interactions", "speckit", "dictate", "neo", "icdsearch"],
+    resident: ["pglog", "research", "askai", "speckit", "kxinbox", "docs", "dictate", "ward", "dosecalc", "icdsearch"],
+    doctor: ["askai", "research", "speckit", "docs", "followcare", "kxinbox", "dictate", "maitri", "cme", "govschemes", "icdsearch"],
+    none: ["askai", "research", "speckit", "clinix", "docs", "interactions", "guidelines", "dosecalc", "cme", "kxlearn"]
   };
   // Specialty starter packs, by specialty-kits.js kit id (smd_my_specialty). They go in front of the role's tools.
   var PACKS = {

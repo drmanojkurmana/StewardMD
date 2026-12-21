@@ -18,6 +18,8 @@
  * If no KV is bound the endpoint is a fail-open no-op (the client also mirrors locally).
  * Responses are never cached (sw.js also bypasses /api/).
  */
+import { ownerOK } from "../_adminauth.js";
+
 const AGG_KEY = "wsfb:agg";
 const ENTRY_TTL = 60 * 60 * 24 * 400;   // ~400 days
 const NOTE_MAX = 500;
@@ -37,7 +39,8 @@ async function sha256hex(str) {
   return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
+  if (!(await ownerOK(request, env))) return json({ ok: false, error: "unauthorized" }, 401);
   const store = kv(env);
   if (!store) return json({ ok: true, enabled: false, agg: null });
   let agg = null;

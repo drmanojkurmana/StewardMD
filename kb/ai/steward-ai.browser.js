@@ -61,6 +61,7 @@
     try {
       var u = window.firebase && firebase.auth && firebase.auth().currentUser;
       p = (u && u.getIdToken) ? u.getIdToken().then(function (t) { if (t) headers["Authorization"] = "Bearer " + t; }).catch(function () {}) : Promise.resolve();
+      p = p.then(function(){ try{ if(window.firebase&&window.firebase.appCheck) return window.firebase.appCheck().getToken(false).then(function(r){ if(r&&r.token) headers["X-Firebase-AppCheck"]=r.token; }).catch(function(){}); }catch(e){} });
     } catch (e) { p = Promise.resolve(); }
     // Bounded: hybrid must never delay a MaiK answer if /api/retrieve is slow.
     var ac = (typeof AbortController !== "undefined") ? new AbortController() : null;

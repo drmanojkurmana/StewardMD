@@ -57,6 +57,25 @@ async function signatureOk(jwt, jwksUrl) {
  * `if (!claims.sub) reject` guard sees a function, happily passes, and every claim then reads as
  * undefined. functions/api/rx/issue.js recorded prescriptions with a blank prescriber that way.
  */
+export function isAnonymousClaims(claims) {
+  return !!(claims && claims.firebase && String(claims.firebase.sign_in_provider || "").toLowerCase() === "anonymous");
+}
+
+/**
+ * True when the request's Bearer JWT declares firebase.sign_in_provider === "anonymous"
+ * (used by routes with guest fallthrough like /api/ai/* to reject anonymous tokens loudly
+ * instead of silently falling through to Origin/app-key checks).
+ */
+export function hasAnonymousBearer(request) {
+  try {
+    const authz = (request && request.headers && request.headers.get("Authorization")) || "";
+    const tok = authz.replace(/^Bearer\s+/i, "").trim();
+    if (!tok) return false;
+    const jwt = parseJwt(tok);
+    return !!(jwt && isAnonymousClaims(jwt.payload));
+  } catch (e) { return false; }
+}
+
 export async function verifyFirebaseClaims(token, env) {
   const project = env.FIREBASE_PROJECT_ID || FB_PROJECT_DEFAULT;
   const jwt = parseJwt(token);
@@ -67,6 +86,7 @@ export async function verifyFirebaseClaims(token, env) {
   if (!payload.sub) return null;
   if (!(typeof payload.exp === "number" && payload.exp > now)) return null;
   if (typeof payload.iat === "number" && payload.iat > now + 300) return null;
+  if (isAnonymousClaims(payload)) return null;   // anonymous provider: never a signed-in clinician
   return (await signatureOk(jwt, JWK_URL)) ? payload : null;
 }
 

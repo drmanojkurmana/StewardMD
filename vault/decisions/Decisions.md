@@ -13434,5 +13434,34 @@ its nerve and the trunk it branches from (pattern match on the motor nerve text,
 Nerves with no 3D model are not invented: those muscles keep the nerve name and root strip, with a one-line note.
 
 ## 2026-12-20 AnatoMotion: Test me view and info sheet
-- Test me adds the `testing` class to the root: the panel shrinks to the question (max 44vh on phones), the effort bars hide, and the model is framed again, so the 3D view is bigger to tap on. On wide screens the panel stays at the side.
+- Test me adds the `testing` class to the root: the effort bars hide, and on a phone a sheet pulled up to Full drops to Half (2026-12-21, after the am12 draggable sheet replaced the fixed panel), and the model is framed again, so the 3D view is bigger to tap on. On wide screens the panel stays at the side.
 - The info (i) panel is now a bottom sheet like the muscle list, with Done in its header, so Done is always on screen (owner said the floating Done was cut off).
+## 2026-12-20 Fast PDF reading on the phone: the Rust reader hands over text and scan JPEGs
+Owner: "We need rust pdf reader to run fast on phone". The existing Rust reader (`backend/research/rust-pdf`,
+lopdf, MIT; WebAssembly in the app) gained `rs_pages`: each page's own text, or a scanned page's own JPEG (never
+decoded) with the turn that stands it upright. No new library. WebAssembly in the web view, not a native plugin, so
+it ships by OTA with no store build.
+- ICU report import: a page with a text layer goes straight to the on-device parser (`SMD_AI.readTextLocal`, the
+  same `parseFieldsOnDevice` as OCR text, no vitals from flat text); a scanned page's JPEG goes to the engine chooser
+  and OCR as before, without pdf.js drawing it; anything else is drawn by pdf.js. Text pages skip the engine chooser:
+  there are no pixels to read and nothing leaves the phone. A scanner app's page (picture + invisible OCR text) is
+  still read from its picture.
+- MaiK attach: page 1's picture is the scan's own JPEG when it is one; the on-device model also gets every page's
+  text (up to 40 pages, clipped to about a third of its context). MaiK Cloud still gets page 1's picture only:
+  sending the whole report's text to the cloud is the owner's call (asked 2026-12-20).
+- ResearchMD in-phone OCR of scanned pages reads the scan's JPEG instead of drawing the page (the native background
+  job is unchanged).
+- Kill switch: `localStorage.smd_rust_pdf = "0"` sends every path back to pdf.js. pdf.js stays for page views,
+  thumbnails and every page the reader cannot hand over.
+- Not changed: MedList's PDF branch is web-only (the app's scan uses the camera), so it was left as it is.
+
+## 2026-12-21 · Owner access needs a verified email; emailed codes are capped
+
+**Decision.** Every owner-by-email check uses `verifiedEmailOf()` (never `claims.email` or a decoded token). Code
+that merges an email into claims passes only `identify().email` and marks it `email_verified`. Emailed codes are
+capped per address per day, reset routes per IP (`functions/api/auth/[[path]].js`). `/api/ai/health` gives details
+to admins only. FollowCare photo upload needs a declared length.
+
+**Why.** Firebase signs tokens for unconfirmed addresses. A per-code try limit does not limit how many codes exist.
+
+**Limit.** The caps are KV fixed windows (not atomic). An exact limit needs D1 or a Durable Object.
