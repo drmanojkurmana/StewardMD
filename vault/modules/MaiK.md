@@ -742,3 +742,6 @@ must reopen MaiK before reading the card. Tests: `test/edge-tool-asks.test.mjs`,
 `__MAIK_IMAGES.docText()`. `maik-engine.js localAnswer` passes it as `opts.docText`; `maik-local.js` puts it before
 the prompt on the image path, clipped by `docClip` to about a third of the context. MaiK Cloud still sends page 1's
 picture only (`maikPdfPage1`). Kill switch `smd_rust_pdf=0`.
+
+## Separate Knowledge Base sources (flag smd_maik_kb_sources, default OFF)
+Independent tickable sources, each in exactly one place (no passage repeats): Standard, Cancer notes only, Guidelines and textbooks only (own word index + meaning vectors), Meaning search pack (EmbeddingGemma). `kb/ai/maik-kb-sources.js` holds the registry (bytes/sha PENDING until upload), dedup (normalised hash + 5-word shingle Jaccard 0.8, most specific wins) and merged search; `kb/ai/maik-lite-kb-store.js` adds per-source download/Remove and old nested file cleanup; `scripts/split-maik-kb-sources.mjs` writes the split files, dedup report and sha manifest under `build/maik-kb-sources/` (gitignored). Rust `MultiBook` opens N books and merges; iOS/Android bridges gained `openMulti`/`searchMulti` and need a native rebuild. Flag off keeps the nested books byte for byte.

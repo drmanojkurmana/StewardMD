@@ -533,7 +533,118 @@
   /* Retry after a crash: clears the guard; the guideline book is tried again on the next app start. */
   function retryGuide() { lrem(CRASHED); }
 
+  /* --- Separate sources (flag smd_maik_kb_sources, default OFF). Flag off: none of this runs. --- */
+  var SRC_MOD = null;
+  try { SRC_MOD = (typeof window !== "undefined" && window.SMD_MAIK_KB_SOURCES) || (typeof self !== "undefined" && self.SMD_MAIK_KB_SOURCES) || null; } catch (e) {}
+  if (!SRC_MOD && typeof require === "function") { try { SRC_MOD = require("./maik-kb-sources.js"); } catch (e) {} }
+  function sourcesOn() { return !!(SRC_MOD && SRC_MOD.sourcesOn()); }
+  var _srcState = {}, _srcCancel = {}, _srcBooks = null, _srcLoading = null;
+  function srcFiles(src) {
+    return src.files.filter(function (f) { return !f.packId; }).map(function (f) {
+      return { name: f.name, bytes: f.bytes, sha: f.sha, mark: "smd_maik_kb_src_installed:" + f.name, markSha: "smd_maik_kb_src_sha:" + f.name };
+    });
+  }
+  function srcState(id) { return _srcState[id] || { downloading: false, frac: 0, err: null, installed: false }; }
+  function emitSrc(id) { var s = srcState(id); _subs.slice().forEach(function (fn) { try { fn(s, id); } catch (e) {} }); }
+  function installedSource(id) {
+    var src = SRC_MOD && SRC_MOD.byId(id); if (!src || src.isPack) return Promise.resolve(false);
+    if (!isNative() || !fs()) return Promise.resolve(false);
+    var fl = srcFiles(src); if (!fl.length || fl.some(function (f) { return !f.bytes; })) return Promise.resolve(false);
+    return Promise.all(fl.map(installedF)).then(function (r) { var ok = r.every(Boolean); _srcState[id] = { downloading: false, frac: ok ? 1 : 0, err: null, installed: ok }; return ok; });
+  }
+  function ensureSource(id, onProgress) {
+    if (!sourcesOn()) return Promise.reject(new Error("separate sources are off"));
+    var src = SRC_MOD.byId(id); if (!src) return Promise.reject(new Error("unknown source"));
+    if (src.isPack) return Promise.reject(new Error("meaning pack is installed from the model list"));
+    var F = fs(), fx = fetchImpl(); if (!isNative() || !F || !fx) return Promise.reject(new Error("on-device Knowledge Base needs the native app"));
+    var fl = srcFiles(src);
+    _srcCancel[id] = false;
+    return Promise.all(fl.map(installedF)).then(function (oks) {
+      if (oks.every(Boolean)) { _srcState[id] = { downloading: false, frac: 1, err: null, installed: true }; emitSrc(id); return { installed: true }; }
+      var done = 0; fl.forEach(function (f, i) { if (oks[i]) done += f.bytes; });
+      var total = fl.reduce(function (a, f) { return a + f.bytes; }, 0) || 1;
+      _srcState[id] = { downloading: true, frac: done / total, err: null, installed: false }; emitSrc(id);
+      return F.mkdir({ path: SUBDIR, directory: DIR, recursive: true }).catch(function () {}).then(function () {
+        return fl.reduce(function (p, f, i) {
+          if (oks[i]) return p;
+          return p.then(function () {
+            return downloadFile(F, fx, f, function (bytes) {
+              _srcState[id] = { downloading: true, frac: Math.min(1, (done + bytes) / total), err: null, installed: false }; emitSrc(id); if (onProgress) onProgress(_srcState[id].frac);
+            }, function () { return !!_srcCancel[id]; }).then(function () { done += f.bytes; });
+          });
+        }, Promise.resolve());
+      }).then(function () { _srcState[id] = { downloading: false, frac: 1, err: null, installed: true }; emitSrc(id); return { installed: true }; })
+      .catch(function (e) { _srcState[id] = { downloading: false, frac: (_srcState[id] || {}).frac || 0, err: String((e && e.message) || e), installed: false }; emitSrc(id); throw e; });
+    });
+  }
+  function cancelSource(id) { _srcCancel[id] = true; _srcState[id] = { downloading: false, frac: (srcState(id).frac || 0), err: "cancelled", installed: false }; emitSrc(id); }
+  function removeSource(id) {
+    var src = SRC_MOD && SRC_MOD.byId(id); if (!src) return Promise.resolve(false);
+    var F = fs(); if (!F) return Promise.resolve(false);
+    _srcBooks = null;
+    return Promise.all(srcFiles(src).map(function (f) {
+      lset(f.mark, "0"); lset(f.markSha, "");
+      return F.deleteFile({ path: relPath(f.name), directory: DIR }).catch(function () {});
+    })).then(function () { _srcState[id] = { downloading: false, frac: 0, err: null, installed: false }; emitSrc(id); return true; });
+  }
+  function cleanupOldNested() {
+    if (!sourcesOn()) return Promise.resolve([]);
+    if (lget("smd_maik_kb_sources_cleaned") === "1") return Promise.resolve([]);
+    var F = fs(); if (!F) return Promise.resolve([]);
+    return F.readdir({ path: SUBDIR, directory: DIR }).then(function (r) { return (r && r.files) || []; }).catch(function () { return []; })
+      .then(function (names) {
+        var plan = SRC_MOD.cleanupPlan(names.map(function (x) { return String(x.name || x); }));
+        return Promise.all(plan.map(function (n) { return F.deleteFile({ path: relPath(n), directory: DIR }).catch(function () {}); }))
+          .then(function () { lset("smd_maik_kb_sources_cleaned", "1"); return plan; });
+      });
+  }
+  function readSourceText(F, name) {
+    var c = cap();
+    var via = (c && c.convertFileSrc && F.getUri) ? F.getUri({ path: SUBDIR + "/" + name, directory: DIR }).then(function (u) { return fetch(c.convertFileSrc(u.uri)).then(function (r) { if (!r.ok) throw new Error("file " + r.status); return r.text(); }); }) : Promise.reject(new Error("no file url"));
+    return via.catch(function () { return F.readFile({ path: SUBDIR + "/" + name, directory: DIR, encoding: "utf8" }).then(function (r) { return r.data; }); });
+  }
+  function loadSources(RAG) {
+    if (!sourcesOn()) return loadBook(RAG);
+    if (_srcBooks) return Promise.resolve(_srcBooks);
+    if (_srcLoading) return _srcLoading;
+    var F = fs();
+    _srcLoading = cleanupOldNested().then(function () {
+      var ids = SRC_MOD.tickedIds().filter(function (id) { return id !== "meaning"; });
+      return Promise.all(ids.map(function (id) {
+        return installedSource(id).then(function (ok) {
+          if (!ok) return null;
+          var src = SRC_MOD.byId(id), main = src.files[0];
+          return readSourceText(F, main.name).then(function (text) { return parseRowsAsync(text); }).then(function (rows) {
+            return RAG.buildBookAsync ? RAG.buildBookAsync(rows, text, null, {}) : new RAG.Book(rows);
+          }).then(function (bk) { return bk ? { id: id, book: bk } : null; }).catch(function () { return null; });
+        });
+      }));
+    }).then(function (list) {
+      var books = {}; list.forEach(function (x) { if (x) books[x.id] = x.book; });
+      var merged = {
+        multi: true, books: books, native: false,
+        searchP: function (q, k) {
+          k = k || 5; var ids2 = Object.keys(books);
+          if (ids2.length === 1) { var only = books[ids2[0]]; return (only.searchP ? only.searchP(q, k) : Promise.resolve(only.search(q, k))).then(function (hits) { return hits.map(function (h) { return [h[0], ids2[0] + ":" + h[1]]; }); }); }
+          return Promise.all(ids2.map(function (id) { var b = books[id]; return (b.searchP ? b.searchP(q, k) : Promise.resolve(b.search(q, k))).then(function (hits) { return { source: id, hits: hits }; }); }))
+            .then(function (tagged) { return SRC_MOD.mergeHits(tagged, k); });
+        },
+        loadRows: function (refs) {
+          var bySrc = {}; (refs || []).forEach(function (r) { var p = SRC_MOD.parseRowRef(r); (bySrc[p.source] = bySrc[p.source] || []).push(p.row); });
+          return Promise.all(Object.keys(bySrc).map(function (id) { var b = books[id]; return b && b.loadRows ? b.loadRows(bySrc[id]) : Promise.resolve(); }));
+        },
+        cite: function (ref) { var p = SRC_MOD.parseRowRef(ref); var b = books[p.source]; if (!b) throw new Error("source not loaded"); return b.cite(p.row); },
+        idfOf: function (w) { var ids3 = Object.keys(books); for (var i = 0; i < ids3.length; i++) { var v = books[ids3[i]].idfOf && books[ids3[i]].idfOf(w); if (v !== undefined) return v; } return undefined; },
+        rowOk: function (ref) { var p = SRC_MOD.parseRowRef(ref); var b = books[p.source]; return !!(b && (b.rowOk ? b.rowOk(p.row) : true)); }
+      };
+      _srcBooks = merged; _srcLoading = null; return merged;
+    }, function (e) { _srcLoading = null; throw e; });
+    return _srcLoading;
+  }
+
   return { installedCached: installedCached, installed: installed, ensure: ensure, state: state,
            subscribe: subscribe, loadBook: loadBook, releaseSearch: releaseSearch, warm: warm, ready: ready, loading: loading, lastError: lastError, BYTES: BYTES, TOTAL_BYTES: TOTAL_BYTES, NATIVE: NATIVE, GUIDE_NEEDS_UPDATE: GUIDE_NEEDS_UPDATE, SHA256: SHA256, ROWS: ROWS, NAME: NAME, URL: URL,
-           GUIDE: BOOK === BOOKS.guide1, GUIDE_CRASHED: WANT_GUIDE && GUIDE_CRASHED, retryGuide: retryGuide, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE };
+           GUIDE: BOOK === BOOKS.guide1, GUIDE_CRASHED: WANT_GUIDE && GUIDE_CRASHED, retryGuide: retryGuide, GUIDE_NAME: BOOKS.guide1.name, FLAG_GUIDE: FLAG_GUIDE,
+           SOURCES_ON: sourcesOn(), sourcesOn: sourcesOn, ensureSource: ensureSource, removeSource: removeSource, cancelSource: cancelSource,
+           installedSource: installedSource, sourceState: srcState, cleanupOldNested: cleanupOldNested, loadSources: loadSources, loadBookSources: loadSources };
 });

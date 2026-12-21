@@ -1,0 +1,180 @@
+/* kb/ai/maik-kb-sources.js - window.SMD_MAIK_KB_SOURCES
+ * Independent Knowledge Base sources behind flag smd_maik_kb_sources (default OFF).
+ * Each source lives in exactly one place: no passage repeats across sources.
+ * ES5 only. Say "Knowledge Base", never the other word, in user text.
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.SMD_MAIK_KB_SOURCES = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  var FLAG = "smd_maik_kb_sources";
+  var TICK_PREFIX = "smd_maik_kb_src_";
+  var NEAR_THRESHOLD = 0.8;
+
+  function sourcesOn(store) {
+    try {
+      var ls = store || (typeof localStorage !== "undefined" ? localStorage : null);
+      return !!(ls && ls.getItem(FLAG) === "1");
+    } catch (e) { return false; }
+  }
+
+  /* PENDING: bytes/sha filled after the split build is uploaded. Sizes are exact sums of files. */
+  var SOURCES = [
+    { id: "standard", label: "Standard Knowledge Base", sub: "Core medicine. Searched by words.",
+      tickDefault: true, hasVectors: false,
+      files: [{ name: "maik-kb-standard.jsonl", bytes: 0, sha: "PENDING", rows: 0 }] },
+    { id: "cancer", label: "Cancer notes", sub: "Cancer only. Searched by words.",
+      tickDefault: false, hasVectors: false,
+      files: [{ name: "maik-kb-cancer.jsonl", bytes: 0, sha: "PENDING", rows: 0 }] },
+    { id: "guidelines", label: "Guidelines and textbooks", sub: "Guidelines and textbooks only. Word index and meaning vectors included.",
+      tickDefault: false, hasVectors: true,
+      files: [
+        { name: "maik-kb-guidelines.jsonl", bytes: 0, sha: "PENDING", rows: 0 },
+        { name: "maik-kb-guidelines.mbx", bytes: 0, sha: "PENDING" },
+        { name: "maik-kb-guidelines.mbd", bytes: 0, sha: "PENDING" },
+        { name: "maik-kb-guidelines.vec-q8.i8", bytes: 0, sha: "PENDING", vec: { dims: 768, scale: 0 } }
+      ] },
+    { id: "meaning", label: "Meaning search pack", sub: "Finds passages that mean the same thing. Needs a ticked source with vectors.",
+      tickDefault: false, hasVectors: false, isPack: true,
+      files: [{ name: "embedding-gemma-2", bytes: 210000000, sha: "PENDING", packId: "embedding-gemma-2" }] }
+  ];
+  /* Old nested files, deleted on first run of the new code when the flag is on. */
+  var OLD_NESTED_FILES = ["maik-lite-kb-onco1.jsonl", "maik-kb-guide1.jsonl", "maik-kb-guide1.mbx", "maik-kb-guide1.mbd", "maik-kb-guide1.vec-q8.i8", "maik-lite-kb-onco1.vec-q8.i8", "maik-lite-kb-onco1.vec-q8.json", "maik-kb-guide1.vec-q8.i8", "maik-kb-guide1.vec-q8.json"];
+  /* The base file stays: it becomes the Standard source file after the split build renames it.
+     Until then the old base name is kept so flag-off behaviour is untouched. */
+  var OLD_MARK_KEYS = ["smd_maik_kb_installed", "smd_maik_kb_sha"];
+
+  function byId(id) { for (var i = 0; i < SOURCES.length; i++) if (SOURCES[i].id === id) return SOURCES[i]; return null; }
+  function totalBytes(src) { return src.files.reduce(function (a, f) { return a + (f.bytes || 0); }, 0); }
+  function sizeLabel(src) { var b = totalBytes(src); return b ? (Math.round(b / 100000) / 10) + " MB" : "size pending"; }
+  function tickKey(id) { return TICK_PREFIX + id; }
+  function isTicked(id, store) {
+    var s = byId(id); if (!s) return false;
+    try { var ls = store || (typeof localStorage !== "undefined" ? localStorage : null); var v = ls && ls.getItem(tickKey(id)); if (v === "1") return true; if (v === "0") return false; } catch (e) {}
+    return !!s.tickDefault;
+  }
+  function setTicked(id, on, store) {
+    try { var ls = store || (typeof localStorage !== "undefined" ? localStorage : null); if (ls) ls.setItem(tickKey(id), on ? "1" : "0"); } catch (e) {}
+    return isTicked(id, store);
+  }
+  function tickedIds(store) { return SOURCES.filter(function (s) { return isTicked(s.id, store); }).map(function (s) { return s.id; }); }
+
+  /* Meaning search is on only when the pack is ticked and installed and a ticked, installed source has vectors. */
+  function meaningOn(state, store) {
+    state = state || {};
+    if (!isTicked("meaning", store) || !state.meaning) return false;
+    return SOURCES.some(function (s) { return s.hasVectors && isTicked(s.id, store) && !!state[s.id]; });
+  }
+
+  /* --- dedup: a passage lives in exactly one source, the most specific one --- */
+  function normalizeText(t) {
+    return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function textHash(t) {
+    var s = normalizeText(t), h1 = 0x811c9dc5, h2 = 5381, i, c;
+    for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0; h2 = (Math.imul(h2, 33) ^ c) >>> 0; }
+    return ("0000000" + h1.toString(16)).slice(-8) + ("0000000" + h2.toString(16)).slice(-8) + ":" + s.length;
+  }
+  function shingles(t, n) {
+    var w = normalizeText(t).split(" ").filter(Boolean), out = {}, i;
+    n = n || 5;
+    if (!w.length) return out;
+    if (w.length < n) { out[w.join(" ")] = 1; return out; }
+    for (i = 0; i + n <= w.length; i++) out[w.slice(i, i + n).join(" ")] = 1;
+    return out;
+  }
+  function jaccard(a, b) {
+    var ka = Object.keys(a), kb = Object.keys(b), inter = 0, i;
+    if (!ka.length && !kb.length) return 1;
+    for (i = 0; i < ka.length; i++) if (b[ka[i]]) inter++;
+    var uni = ka.length + kb.length - inter;
+    return uni ? inter / uni : 0;
+  }
+  function isNearDup(aText, bText, threshold) {
+    return jaccard(shingles(aText), shingles(bText)) >= (threshold == null ? NEAR_THRESHOLD : threshold);
+  }
+  var CANCER_RE = /cancer|carcinoma|oncolog|tumou?r|neoplasm|lymphoma|leukaemia|leukemia|sarcoma|melanoma|myeloma|metasta/i;
+  var GUIDE_RE = /guideline|recommendation|CMDT|DeVita|Nelson|API textbook|textbook/i;
+  function classify(row) {
+    var src = row && row.source;
+    if (src === "cancer") return "cancer";
+    if (src === "guidelines" || src === "guideline" || src === "textbook") return "guidelines";
+    var head = String((row && (row.headings || []).join(" ")) || "");
+    var hay = head + " " + String((row && row.text) || "");
+    if (GUIDE_RE.test(head)) return "guidelines";
+    if (CANCER_RE.test(hay)) return "cancer";
+    if (GUIDE_RE.test(hay)) return "guidelines";
+    return "standard";
+  }
+  var SPECIFICITY = { standard: 0, guidelines: 1, cancer: 2 };
+  /* Split rows into sources. Exact dup = normalised hash. Near dup = 5-word shingle Jaccard >= 0.8.
+     Most specific wins: cancer > guidelines > standard. Returns {sources, report}. */
+  function splitRows(rows) {
+    var out = { standard: [], cancer: [], guidelines: [] };
+    var seen = {}, kept = [], report = { input: rows.length, exactRemoved: 0, nearRemoved: 0, pairs: {}, threshold: NEAR_THRESHOLD, method: "normalised hash + 5-word shingle Jaccard" };
+    function pairKey(a, b) { return [a, b].sort().join("+"); }
+    function bump(a, b) { var k = pairKey(a, b); report.pairs[k] = (report.pairs[k] || 0) + 1; }
+    rows.forEach(function (row) {
+      var dest = classify(row), h = textHash(row && row.text);
+      if (seen[h]) {
+        var prev = seen[h];
+        bump(prev.dest, dest); report.exactRemoved++;
+        if (SPECIFICITY[dest] > SPECIFICITY[prev.dest]) { prev.row = row; prev.dest = dest; }
+        return;
+      }
+      var sh = shingles(row && row.text), near = null;
+      for (var i = 0; i < kept.length; i++) { if (jaccard(sh, kept[i].sh) >= NEAR_THRESHOLD) { near = kept[i]; break; } }
+      if (near) {
+        bump(near.dest, dest); report.nearRemoved++;
+        if (SPECIFICITY[dest] > SPECIFICITY[near.dest]) { near.row = row; near.dest = dest; near.sh = sh; near.hash = h; seen[h] = near; }
+        return;
+      }
+      var rec = { row: row, dest: dest, sh: sh, hash: h };
+      seen[h] = rec; kept.push(rec);
+    });
+    kept.forEach(function (r) { out[r.dest].push(r.row); });
+    report.kept = kept.length;
+    report.counts = { standard: out.standard.length, cancer: out.cancer.length, guidelines: out.guidelines.length };
+    return { sources: out, report: report };
+  }
+  function hashesOverlap(aRows, bRows) {
+    var s = {}, i;
+    for (i = 0; i < aRows.length; i++) s[textHash(aRows[i].text)] = 1;
+    for (i = 0; i < bRows.length; i++) if (s[textHash(bRows[i].text)]) return true;
+    return false;
+  }
+
+  /* Merge [score,row] hits from many books. tagged: [{source, hits:[[score,localRow]]}]
+     Output rows are "source:localRow" so cite can route back. One source: order unchanged. */
+  function mergeHits(tagged, k) {
+    var all = [];
+    (tagged || []).forEach(function (t, si) {
+      (t.hits || []).forEach(function (h, ri) { all.push({ score: h[0], row: t.source + ":" + h[1], si: si, ri: ri }); });
+    });
+    all.sort(function (a, b) { return (b.score - a.score) || (a.si - b.si) || (a.ri - b.ri); });
+    return all.slice(0, k || all.length).map(function (x) { return [x.score, x.row]; });
+  }
+  function parseRowRef(ref) { var s = String(ref), i = s.indexOf(":"); return i < 0 ? { source: "", row: Number(s) || 0 } : { source: s.slice(0, i), row: Number(s.slice(i + 1)) || 0 }; }
+
+  function cleanupPlan(existingNames) {
+    var have = {}; (existingNames || []).forEach(function (n) { have[n] = 1; });
+    return OLD_NESTED_FILES.filter(function (n) { return have[n]; });
+  }
+  /* Row state for the settings screen. st: {installed, downloading, frac, err} */
+  function rowState(src, st) {
+    st = st || {};
+    if (st.err) return { status: "error", text: "Download failed: " + st.err, action: "Retry" };
+    if (st.downloading) return { status: "downloading", text: "Downloading " + Math.round((st.frac || 0) * 100) + "%", action: "Cancel" };
+    if (st.installed) return { status: "installed", text: "On this phone, " + sizeLabel(src) + ".", action: "Remove" };
+    return { status: "none", text: "Not on this phone, " + sizeLabel(src) + ".", action: "Download" };
+  }
+
+  return { FLAG: FLAG, SOURCES: SOURCES, OLD_NESTED_FILES: OLD_NESTED_FILES, OLD_MARK_KEYS: OLD_MARK_KEYS,
+    NEAR_THRESHOLD: NEAR_THRESHOLD, sourcesOn: sourcesOn, byId: byId, totalBytes: totalBytes, sizeLabel: sizeLabel,
+    isTicked: isTicked, setTicked: setTicked, tickedIds: tickedIds, meaningOn: meaningOn,
+    normalizeText: normalizeText, textHash: textHash, shingles: shingles, jaccard: jaccard, isNearDup: isNearDup,
+    classify: classify, splitRows: splitRows, hashesOverlap: hashesOverlap, mergeHits: mergeHits, parseRowRef: parseRowRef,
+    cleanupPlan: cleanupPlan, rowState: rowState };
+});

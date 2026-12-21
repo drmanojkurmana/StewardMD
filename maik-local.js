@@ -1695,7 +1695,7 @@
     var GUIDE = !!KB.GUIDE, TK = GUIDE ? 3 : RAG.TOPK;   // 539-question exam, 2026-12-18: 3 pages 79.0%, 4 pages 78.5%, 5 pages 77.4%
     var PICK = GUIDE ? 20 : TK * 4;   // candidates the rerank chooses from
     var useVec = (GUIDE || (!rt.length && heatLevel() === 0)) && !!(BV && BV.available());   // hot: the add-on meaning search is skipped (the guideline book keeps it, it is built for it)
-    return KB.loadBook(RAG).then(function (bk) {
+    return (KB.sourcesOn && KB.sourcesOn() && KB.loadSources ? KB.loadSources(RAG) : KB.loadBook(RAG)).then(function (bk) {
       if (!useVec) return [bk, null];
       // Native book (iOS guideline book): Rust searches the memory-mapped vectors; only the question is embedded here.
       // vecTopP resolves null on an app build without native vectors, and the JS vectors take over.
