@@ -46,6 +46,11 @@ export async function verifyFirebaseToken(request, env) {
       algorithms: ["RS256"],
     }));
   } catch (_) { const e = new Error("invalid_token"); e.status = 401; throw e; }
+  if (payload.firebase && String(payload.firebase.sign_in_provider || "").toLowerCase() === "anonymous") {
+    const e = new Error("anonymous_not_allowed");
+    e.status = 403;
+    throw e;
+  }
   return { uid: payload.user_id || payload.sub, email: payload.email || null, pro: payload.pro === true };
 }
 
@@ -119,7 +124,10 @@ export async function requireAppAuth(request, env) {
     try {
       const user = await verifyFirebaseToken(request, env);
       return { kind: "firebase", uid: user.uid };
-    } catch (_) { /* fall through to App Check */ }
+    } catch (err) {
+      if (err && err.message === "anonymous_not_allowed") throw err;
+      /* fall through to App Check */
+    }
   }
   const ac = await verifyAppCheck(request, env);
   if (ac) return { kind: "appcheck" };

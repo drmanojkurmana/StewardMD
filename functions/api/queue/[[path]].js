@@ -18,7 +18,9 @@
  */
 import { queueEnabled, isQueueConfigured, mintDisplayToken, verifyDisplayToken, ticketIdFromToken } from "../../_queue.js";
 import { identify, sha256hex } from "../../_usage.js";
-import { ownerEmails, ownerOK } from "../../_adminauth.js";
+import { ownerEmails, ownerOK, tokenMatch } from "../../_adminauth.js";
+import { requireAppCheck } from "../../_appcheck.js";
+import { cfAccessEmail } from "../../_fbauth.js";
 import { lookupUidByEmail } from "../../_fbadmin.js";
 // NOTE: roleForActor is deliberately NOT imported. It prefers actor.role, which resolveActor
 // hardcodes to "viewer" for staff sessions, so using it here would silently demote every nurse
@@ -583,7 +585,7 @@ function activeStandardProtocols() { return Object.keys(ONCO_PROTOCOLS).map(func
 const CORS_ORIGINS = ["https://localhost", "capacitor://localhost", "http://localhost", "ionic://localhost", "https://stewardmd.in", "https://www.stewardmd.in", "https://wardsynq.com", "https://www.wardsynq.com"];
 function corsHeaders(request) {
   const o = request.headers.get("Origin") || ""; const h = { "Vary": "Origin" };
-  if (CORS_ORIGINS.indexOf(o) >= 0) { h["Access-Control-Allow-Origin"] = o; h["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"; h["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-App-Token, X-Admin-Token, X-Staff-Token, X-Offline-Created-At, X-Offline-Conflict-Reason"; h["Access-Control-Max-Age"] = "86400"; }
+  if (CORS_ORIGINS.indexOf(o) >= 0) { h["Access-Control-Allow-Origin"] = o; h["Access-Control-Allow-Methods"] = "POST, GET, OPTIONS"; h["Access-Control-Allow-Headers"] = "Content-Type, Authorization, X-App-Token, X-Admin-Token, X-Staff-Token, X-Offline-Created-At, X-Offline-Conflict-Reason, X-Firebase-AppCheck"; h["Access-Control-Max-Age"] = "86400"; }
   return h;
 }
 /* `extra` is optional response headers. Added for TASK 9.15's 429s: a rate-limit refusal without a
@@ -1083,6 +1085,21 @@ export async function onRequest(context) {
   }
 
   if (!queueEnabled(env)) return json({ ok: false, error: "disabled" }, 404, request);
+
+  // Fail-closed App Check gate for queue routes (exempting trusted ops: X-Admin-Token / verified Cf-Access).
+  const _adminTok = request.headers.get("X-Admin-Token") || "";
+  const _trustedOps = tokenMatch(_adminTok, env.UPDATES_ADMIN_TOKEN)
+    || tokenMatch(_adminTok, env.VERIFY_ADMIN_TOKEN)
+    || !!(await cfAccessEmail(request, env));
+  if (!_trustedOps) {
+    const acErr = await requireAppCheck(request, env);
+    if (acErr) {
+      const h = new Headers(acErr.headers);
+      const cors = corsHeaders(request);
+      Object.keys(cors).forEach((k) => h.set(k, cors[k]));
+      return new Response(acErr.body, { status: acErr.status, headers: h });
+    }
+  }
 
   try {
     // ---- StewardMD-native staff login (email / PIN) — GHIS-INDEPENDENT (Phase 5), pre-auth ----

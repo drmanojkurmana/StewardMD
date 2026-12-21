@@ -11,6 +11,7 @@
  * only (no phone/email/Aadhaar/address); the same data anyone can search at nmc.org.in.
  */
 import { identify } from "../_usage.js";
+import { requireAppCheck } from "../_appcheck.js";
 import { nmcQuery, looksLikeReg, regCore, normalizeResults } from "./_nmc.js";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -34,6 +35,8 @@ async function d1Search(env, q, isReg) {
 
 export async function onRequest({ request, env }) {
   if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+  const acErr = await requireAppCheck(request, env);
+  if (acErr) return acErr;
   // signed-in clinicians only — auth BEFORE input validation (uniform 401)
   const who = await identify(request, env).catch(() => null);
   if (!who || who.guest) return json({ error: "auth_required" }, 401);

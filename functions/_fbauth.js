@@ -57,6 +57,10 @@ async function signatureOk(jwt, jwksUrl) {
  * `if (!claims.sub) reject` guard sees a function, happily passes, and every claim then reads as
  * undefined. functions/api/rx/issue.js recorded prescriptions with a blank prescriber that way.
  */
+export function isAnonymousClaims(claims) {
+  return !!(claims && claims.firebase && String(claims.firebase.sign_in_provider || "").toLowerCase() === "anonymous");
+}
+
 export async function verifyFirebaseClaims(token, env) {
   const project = env.FIREBASE_PROJECT_ID || FB_PROJECT_DEFAULT;
   const jwt = parseJwt(token);
@@ -67,6 +71,8 @@ export async function verifyFirebaseClaims(token, env) {
   if (!payload.sub) return null;
   if (!(typeof payload.exp === "number" && payload.exp > now)) return null;
   if (typeof payload.iat === "number" && payload.iat > now + 300) return null;
+  // Anonymous Firebase sessions are never accepted as authenticated users on any server route.
+  if (isAnonymousClaims(payload)) return null;
   return (await signatureOk(jwt, JWK_URL)) ? payload : null;
 }
 
