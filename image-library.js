@@ -293,23 +293,26 @@
     var rf = syncCacheMode();
     if (cache[slug]) return Promise.resolve(cache[slug]);
     if (loading[slug]) return loading[slug];
-    var p = !rf
-      ? fetchJSON(BASE + slug + ".json").then(function (j) { return j.items || []; })
-      : loadIndex().then(function (meta) {
-          var sys = (meta.systems || []).filter(function (s) { return s.slug === slug; })[0];
-          var baseP = fetchJSON(BASE + slug + ".json");
-          if (!sys || !sys.redrawCount) return baseP.then(function (j) { return j.items || []; });
-          var redPs = [fetchJSON(BASE + slug + "-redraw.json").catch(function () { return { items: [] }; })];
-          var parts = sys.redrawParts || 1;
-          for (var pi = 2; pi <= parts; pi++) {
-            redPs.push(fetchJSON(BASE + slug + "-redraw-" + pi + ".json").catch(function () { return { items: [] }; }));
-          }
-          return Promise.all([baseP].concat(redPs)).then(function (res) {
-            var out = res[0].items || [];
-            for (var ri = 1; ri < res.length; ri++) out = out.concat(res[ri].items || []);
-            return out;
-          });
-        });
+    /* Owner plates live in <slug>-extra.json after the redrawn figures, so
+       existing topic/placement indices never move; they always load, redraw
+       toggle or not (owner 2026-12-21). Combined order is base, redraw, extra. */
+    var p = loadIndex().then(function (meta) {
+      var sys = (meta.systems || []).filter(function (s) { return s.slug === slug; })[0];
+      var ps = [fetchJSON(BASE + slug + ".json")];
+      if (rf && sys && sys.redrawCount) {
+        ps.push(fetchJSON(BASE + slug + "-redraw.json").catch(function () { return { items: [] }; }));
+        var parts = sys.redrawParts || 1;
+        for (var pi = 2; pi <= parts; pi++) {
+          ps.push(fetchJSON(BASE + slug + "-redraw-" + pi + ".json").catch(function () { return { items: [] }; }));
+        }
+      }
+      if (sys && sys.extraCount) ps.push(fetchJSON(BASE + slug + "-extra.json").catch(function () { return { items: [] }; }));
+      return Promise.all(ps).then(function (res) {
+        var out = res[0].items || [];
+        for (var ri = 1; ri < res.length; ri++) out = out.concat(res[ri].items || []);
+        return out;
+      });
+    });
     loading[slug] = p.then(function (items) {
       cache[slug] = items; delete loading[slug]; return items;
     }, function (e) { delete loading[slug]; throw e; });
@@ -421,7 +424,7 @@
     var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
     return ix.systems[day % ix.systems.length];
   }
-  function sysCount(s, rf) { return rf ? s.count : (s.baseCount != null ? s.baseCount : s.count); }
+  function sysCount(s, rf) { return rf ? s.count : (s.baseCount != null ? s.baseCount + (s.extraCount || 0) : s.count); }
 
   /* Unslop v3 loading orb (owner 2026-12-21): clean solid orb only while a
      picture loads - no PrepNucleus watermark, logo or text in the loading
@@ -447,7 +450,7 @@
   function paintSystems() {
     var r = root(); if (!r || !ix) return;
     var rf = redrawFigsOn();
-    var total = rf ? ix.total : (ix.baseTotal != null ? ix.baseTotal : ix.total);
+    var total = rf ? ix.total : (ix.baseTotal != null ? ix.baseTotal + (ix.extraTotal || 0) : ix.total);
     r.querySelector(".igl-title").textContent = "Image Library";
     r.querySelector(".igl-count").textContent = total.toLocaleString() + " images";
     r.querySelector(".igl-tools").hidden = true;
@@ -1270,7 +1273,7 @@
       function take(keys, cap) {
         for (var r = 0; r < 16 && refs.length < cap; r++) keys.forEach(function (k) {
           var x = T.t[k][r]; if (!x || refs.length >= cap) return;
-          if (!rf && T.bc && x[1] >= T.bc[x[0]]) return;
+          if (!rf && T.bc && x[1] >= T.bc[x[0]] && x[1] < T.bc[x[0]] + (T.rc ? (T.rc[x[0]] || 0) : Infinity)) return;
           var id = x[0] + ":" + x[1]; if (seen[id]) return; seen[id] = 1; refs.push(x);
         });
       }
@@ -1295,7 +1298,11 @@
       }
       var slugs = []; refs.forEach(function (x) { var s = T.sys[x[0]]; if (slugs.indexOf(s) < 0) slugs.push(s); });
       return Promise.all(slugs.map(loadSystem)).then(function () {
-        var list = refs.map(function (x) { return (cache[T.sys[x[0]]] || [])[x[1]]; });
+        var list = refs.map(function (x) {
+          var ii = x[1];
+          if (!rf && T.bc && T.rc && ii >= T.bc[x[0]] + (T.rc[x[0]] || 0)) ii -= T.rc[x[0]] || 0; // extra plates sit after redraw
+          return (cache[T.sys[x[0]]] || [])[ii];
+        });
         if (!strict) return list.filter(Boolean);
         var own = kindWords((phrases || [])[0]), pageId = typeof strict === "string" ? strict : "";
         // a picture filed under this very disease (ka) always fits

@@ -457,6 +457,30 @@ export function buildAll(root = ROOT) {
       sys: slug, sysName: sysName(slug, system) });
   }
 
+  /* 10. Owner plates (kb/imglib/owner-plates.json, owner 2026-12-21): StewardMD
+   * original plates added straight to the library, inlined as data URIs
+   * (connector cannot push binary; same pixels, ships offline). Appended after the redrawn figures and written to
+   * <slug>-extra.json (ex: 1) so every existing item keeps its exact index in
+   * topics.json and the placement shards. The app always loads the extra file,
+   * redraw toggle or not, so an owner plate never hides with that toggle. */
+  const plates = readJSON(path.join(root, "kb/imglib/owner-plates.json"));
+  for (const m of (plates && plates.items) || []) {
+    const cap = clean(m && m.caption);
+    if (!m || !/^[\w./-]+\.(?:webp|jpg|png)$/.test(String(m.file || "")) || !cap) continue;
+    const system = canonicalSystem(m.system);
+    const slug = slugify(system);
+    const tags = Array.isArray(m.tags) ? m.tags.map(clean).filter(Boolean) : [];
+    const les = m.lesson && typeof m.lesson === "object" ? m.lesson : {};
+    push({ s: /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(String(m.data || "")) ? m.data : "/" + m.file, t: clean(m.title) || m.id, c: cap, a: clean(m.alt),
+      ar: m.w && m.h ? +(m.w / m.h).toFixed(4) : null, k: clean(m.kind) || "Illustration",
+      o: "stewardmd", f: clean(m.from) || "Library", ri: clean(m.id), rn: clean(m.title),
+      ...(tags.length ? { tg: tags } : {}),
+      cr: clean(plates.credit) || "StewardMD", li: clean(plates.licence) || "StewardMD original",
+      lk: "ophthalmos", ex: 1,
+      ...(les.ls ? { ls: clean(les.ls), lm: clean(les.lm), lsj: clean(les.lsj), lst: Number(les.lst) || 0 } : {}),
+      sys: slug, sysName: sysName(slug, system) });
+  }
+
   /* Group by system, stable order: count desc, then name. */
   const bySys = new Map();
   for (const e of items) {
@@ -467,7 +491,9 @@ export function buildAll(root = ROOT) {
     const base0 = g.items.find((e) => !e.rf) || g.items[0];
     return {
       slug: g.slug, name: g.name, count: g.items.length,
-      baseCount: g.items.filter((e) => !e.rf).length,
+      baseCount: g.items.filter((e) => !e.rf && !e.ex).length,
+      redrawCount: g.items.filter((e) => !!e.rf).length,
+      extraCount: g.items.filter((e) => !!e.ex).length,
       sample: base0 ? base0.s : "",
     };
   }).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
@@ -481,15 +507,22 @@ export function writeIndex(outDir, data) {
   for (const f of fs.readdirSync(outDir)) if (f.endsWith(".json")) fs.unlinkSync(path.join(outDir, f));
   const sizes = {};
   const sysMeta = [];
-  let baseTotal = 0;
+  let baseTotal = 0, extraTotal = 0;
   for (const s of data.systems) {
     const all = data.bySystem[s.slug] || [];
-    const base = all.filter((e) => !e.rf);
+    const base = all.filter((e) => !e.rf && !e.ex);
     const redraw = all.filter((e) => !!e.rf);
+    const extra = all.filter((e) => !!e.ex);
     baseTotal += base.length;
+    extraTotal += extra.length;
     const body = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: base });
     fs.writeFileSync(path.join(outDir, s.slug + ".json"), body);
     sizes[s.slug] = Buffer.byteLength(body);
+    if (extra.length) {
+      const ebody = JSON.stringify({ v: 1, system: s.slug, name: s.name, items: extra });
+      fs.writeFileSync(path.join(outDir, s.slug + "-extra.json"), ebody);
+      sizes[s.slug + "-extra"] = Buffer.byteLength(ebody);
+    }
     if (redraw.length) {
       const MAX_PART = 650 * 1024;
       const parts = [];
@@ -517,17 +550,19 @@ export function writeIndex(outDir, data) {
       sysMeta.push({
         slug: s.slug, name: s.name, count: s.count, baseCount: base.length,
         redrawCount: redraw.length,
+        ...(extra.length ? { extraCount: extra.length } : {}),
         ...(parts.length > 1 ? { redrawParts: parts.length } : {}),
         sample: s.sample,
       });
     } else {
       sysMeta.push({
         slug: s.slug, name: s.name, count: s.count, baseCount: base.length,
+        ...(extra.length ? { extraCount: extra.length } : {}),
         sample: s.sample,
       });
     }
   }
-  const index = { v: 1, total: data.total, baseTotal, systems: sysMeta };
+  const index = { v: 1, total: data.total, baseTotal, extraTotal, systems: sysMeta };
   fs.writeFileSync(path.join(outDir, "index.json"), JSON.stringify(index));
   return sizes;
 }
@@ -583,7 +618,8 @@ export function buildTopics(data, root = ROOT, cap = 16) {
   // Short picture titles are topics too ("Pneumonia", "Appendicitis"), so a lesson or article of that name finds them.
   for (const slug of Object.keys(data.bySystem)) for (const e of data.bySystem[slug]) if (topicWords(e.t).length <= 4) addName(e.t);
 
-  const sys = data.systems.map((s) => s.slug), bc = data.systems.map((s) => (s.baseCount != null ? s.baseCount : s.count)), direct = new Map(), byClass = new Map();
+  const sys = data.systems.map((s) => s.slug), bc = data.systems.map((s) => (s.baseCount != null ? s.baseCount : s.count)),
+    rc = data.systems.map((s) => s.redrawCount || 0), direct = new Map(), byClass = new Map();
   // Order inside a topic: named in the picture's title before only in its caption, then animation, own, Commons.
   const rank = (e, inTitle) => (inTitle ? 0 : 3) + (e.k === "Animation" ? 0 : e.o === "stewardmd" ? 1 : 2);
   const classRe = figs.map((fg) => { try { return new RegExp("\\b(?:" + (fg.terms || []).join("|") + ")", "i"); } catch { return null; } });
@@ -604,7 +640,7 @@ export function buildTopics(data, root = ROOT, cap = 16) {
     for (const g of Object.keys(fg.drugs || {})) put(topicKey(g), refs);
     for (const k of phrasesOf(fg.title)) if (k.includes(" ")) put(k, refs);
   });
-  return { v: 1, sys, bc, t };
+  return { v: 1, sys, bc, rc, t };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
