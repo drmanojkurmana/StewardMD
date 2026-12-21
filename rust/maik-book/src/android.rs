@@ -87,6 +87,28 @@ pub extern "system" fn Java_in_stewardmd_maikbook_MaikBookNative_vecSearch(mut e
     ret(&mut env, out)
 }
 
+#[no_mangle]
+pub extern "system" fn Java_in_stewardmd_maikbook_MaikBookNative_openMulti(mut env: JNIEnv, _c: JClass, pairs: JString) -> jlong {
+    let s = match jstr(&mut env, &pairs) { Some(s) => s, _ => { let _ = env.throw_new("java/io/IOException", "pairs are required"); return 0; } };
+    let parsed: Result<Vec<(String, String)>, String> = serde_json::from_str(&s).map_err(|e| e.to_string());
+    match catch_unwind(|| parsed.and_then(|p| crate::MultiBook::open(&p))) {
+        Ok(Ok(mb)) => Box::into_raw(Box::new(mb)) as jlong,
+        Ok(Err(e)) => { let _ = env.throw_new("java/io/IOException", e); 0 }
+        Err(_) => { let _ = env.throw_new("java/io/IOException", "panic opening books"); 0 }
+    }
+}
+#[no_mangle]
+pub extern "system" fn Java_in_stewardmd_maikbook_MaikBookNative_searchMulti(mut env: JNIEnv, _c: JClass, h: jlong, req: JString) -> jstring {
+    let out = if h == 0 { err("books not open") } else {
+        match jstr(&mut env, &req) { Some(q) => crate::multi_search_json(unsafe { &*(h as *const crate::MultiBook) }, &q), _ => err("req is required") }
+    };
+    ret(&mut env, out)
+}
+#[no_mangle]
+pub extern "system" fn Java_in_stewardmd_maikbook_MaikBookNative_closeMulti(_env: JNIEnv, _c: JClass, h: jlong) {
+    if h != 0 { unsafe { drop(Box::from_raw(h as *mut crate::MultiBook)) } }
+}
+
 /// Frees the handle (unmaps the files). 0 is ignored.
 #[no_mangle]
 pub extern "system" fn Java_in_stewardmd_maikbook_MaikBookNative_close(_env: JNIEnv, _c: JClass, h: jlong) {
