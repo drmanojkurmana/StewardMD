@@ -77,3 +77,17 @@ test("checkbox words never tick what was denied, hedged or family history", () =
   const perc = p("perc", "PERC: haemoptysis yesterday, on oestrogen pill");
   assert.equal(perc.hemo, false); assert.equal(perc.estrogen, false);
 });
+
+test("APGAR, ABCD2 and Glasgow-Blatchford fill from bedside words and bands (phone run 2026-12-23)", () => {
+  const score = (id, q) => M.get(id).compute(pf(id, q).prefill).v;
+  assert.equal(score("apgar", "APGAR HR 110 weak cry some flexion grimace acrocyanosis"), 6);
+  assert.equal(score("apgar", "apgar baby blue all over, HR 80, no response, limp, apnoeic"), 1);
+  assert.equal(score("abcd2", "ABCD2 score: 65 years, BP 150/95, unilateral weakness, 70 minutes, diabetic"), 7);
+  assert.equal(score("gbs", "Glasgow-Blatchford urea 10 Hb 11 man SBP 105 HR 105 melaena"), 10);
+  const g = pf("gbs", "GBS urea 45 mg/dl hb 9 female sbp 95 syncope").prefill;
+  assert.equal(g.bun, "2"); assert.equal(g.hb, "6");
+  // Hb 11 with no sex: men and women score differently, so it is left for the doctor.
+  assert.equal(pf("gbs", "gbs hb 11 sbp 120").prefill.hb, undefined);
+  // Urea with no unit above 40 may be mg/dL: not read.
+  assert.equal(pf("gbs", "gbs urea 45 hb 14 male").prefill.bun, undefined);
+});

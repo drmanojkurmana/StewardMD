@@ -114,7 +114,7 @@
    * of its label is typed and not negated ("no cough" unticks it); an option is picked only when it is
    * the single match. Anything else stays "not stated" (rule S6). */
   var SOFT = /^(?:clinical|history|active|prior|weeks?|the|and|with|for|from|of|is|in|to|on|or|a|an|any|recent|known|count|score|level|response|diagnosis|reflex|irritability|tone|muscle)$/;
-  var SYN = { rif: "rlq", rlq: "rlq", migratory: "migra", haemoptysis: "hemop", hemoptysis: "hemop", vomiting: "vomit", nausea: "nause" };
+  var SYN = { rif: "rlq", rlq: "rlq", migratory: "migra", haemoptysis: "hemop", hemoptysis: "hemop", vomiting: "vomit", nausea: "nause", melaena: "melen", melena: "melen" };
   function stem(w) { w = w.toLowerCase(); return SYN[w] || (w.length > 5 ? w.slice(0, 5) : w); }
   function wordsOf(t) { var r = [], re = /[a-z0-9]+/gi, m; while ((m = re.exec(t))) r.push({ w: m[0], s: stem(m[0]), at: m.index, seg: (t.slice(0, m.index).match(/[,;:\n]|\.\s/g) || []).length }); return r; }
   function keysOf(label) {
@@ -164,6 +164,51 @@
     return true;
   }
   var GENERIC = /^(?:mild|moderate|severe|none|normal|absent|present|medium|slow|good|abnormal|no)$/i;
+  // Select inputs whose options need a band or a bedside phrase the generic word match cannot read.
+  // Each returns the option value, or undefined to leave the input to the doctor.
+  function band(x, cuts, vals) { for (var i = 0; i < cuts.length; i++) if (x < cuts[i]) return vals[i]; return vals[cuts.length]; }
+  function said(low, re) { var m = re.exec(low); return !!m && !/\b(?:no|not|without|nil|absent)\s+(?:\w+\s+)?$/.test(low.slice(Math.max(0, m.index - 20), m.index)); }
+  var SELECT_RULES = {
+    gbs: {
+      // Original score bands are in urea mmol/L; BUN mg/dL bands as the options print them.
+      bun: function (v) {
+        if (v.urea_mmol_l != null) return band(v.urea_mmol_l, [6.5, 8, 10, 25], ["0", "2", "3", "4", "6"]);
+        if (v.bun_mg_dl != null) return band(v.bun_mg_dl, [18.2, 22.4, 28, 70.01], ["0", "2", "3", "4", "6"]);
+      },
+      hb: function (v) {
+        var h = v.hb_g_dl; if (h == null) return;
+        if (h < 10) return "6";
+        if (v.sex === "male") return band(h, [12, 13], ["3", "1", "0"]);
+        if (v.sex === "female") return h < 12 ? "1" : "0";
+        if (h >= 13) return "0";
+      }
+    },
+    abcd2: {
+      dur: function (v, low) {
+        var m = /(\d+(?:\.\d+)?)\s*(min(?:ute)?s?|hours?|hrs?|h)\b/.exec(low); if (!m) return;
+        var mins = parseFloat(m[1]) * (/^h/.test(m[2]) ? 60 : 1);
+        return band(mins, [10, 60], ["0", "1", "2"]);
+      }
+    },
+    apgar: {
+      col: function (v, low) {
+        if (said(low, /\b(?:acrocyanosis|peripheral cyanosis|blue (?:hands|extremities|limbs|peripheries)|body pink)\b/)) return "1";
+        if (said(low, /\b(?:central cyanosis|pale|pallor|blue all over|cyanosed|cyanotic)\b/)) return "0";
+        if (said(low, /\b(?:pink all over|completely pink|fully pink|pink)\b/)) return "2";
+      },
+      gri: function (v, low) {
+        if (said(low, /\b(?:sneez\w*|cough\w*|pulls? away|cr(?:y|ies) on stimulation|vigorous cry on stimulation)\b/)) return "2";
+        if (said(low, /\bgrimac\w*\b/)) return "1";
+        if (/\bno (?:response|reflex|grimace)\b/.test(low)) return "0";
+      },
+      res: function (v, low) {
+        if (/\b(?:apnoe?ic|apnea|apnoea|not breathing|no breathing|no respirat\w*|absent respirat\w*)\b/.test(low)) return "0";
+        if (said(low, /\b(?:weak cry|slow|irregular|gasping|feeble cry)\b/)) return "1";
+        if (said(low, /\b(?:good cry|strong cry|lusty cry|crying well|loud cry|good respiratory effort)\b/)) return "2";
+      }
+    }
+  };
+
   function build(calc, parsed) {
     var out = { prefill: {}, used: [], notStated: [], skipped: [] };
     if (!calc || !calc.inputs || !parsed || !parsed.usable) return out;
@@ -224,6 +269,15 @@
         out.prefill[inp.id] = opt.v;
         out.used.push({ inputId: inp.id, label: label, field: "sex", value: opt.t || opt.v, source_text: u.sex.source_text });
         return;
+      }
+      var srule = SELECT_RULES[calc.id] && SELECT_RULES[calc.id][inp.id];
+      if (srule && inp.opts) {
+        var sv = srule(plain, low), so = sv == null ? null : inp.opts.filter(function (o) { return String(o.v) === sv; })[0];
+        if (so) {
+          out.prefill[inp.id] = so.v;
+          out.used.push({ inputId: inp.id, label: label, field: "rule:" + calc.id + "." + inp.id, value: so.t, source_text: "" });
+          return;
+        }
       }
       if (inp.type === "select" && inp.opts && inp.opts.length) {
         var pick = null, many = false, f0 = (inp.lab && BY_LAB[inp.lab]) || BY_ID[String(inp.id).toLowerCase()];
@@ -302,7 +356,7 @@
   }
   function tryReq(p) { try { return typeof require !== "undefined" ? require(p) : null; } catch (e) { return null; } }
 
-  var API = { build: build, forText: forText, CHECK_RULES: CHECK_RULES, _version: "1.0" };
+  var API = { build: build, forText: forText, CHECK_RULES: CHECK_RULES, SELECT_RULES: SELECT_RULES, _version: "1.0" };
   if (root) root.SMD_CALC_PREFILL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : null);

@@ -34,7 +34,7 @@
     weight_kg:   { labels: ["wt", "weight", "weighs", "weighing"], units: ["kg", "kgs", "kilo", "kilos", "kilogram", "kilograms"], bounds: [0.3, 350], unit: "kg" },
     height_cm:   { labels: ["ht", "height"], units: ["cm", "cms", "m", "metre", "meter", "metres", "meters"], bounds: [30, 250], unit: "cm" },
     scr_mg_dl:   { labels: ["cr", "scr", "s.cr", "creat", "creatinine", "s.creat", "serum creatinine"], units: ["mg/dl"], bounds: [0.1, 25], unit: "mg/dL" },
-    urea_mmol_l: { labels: ["urea"], units: ["mmol/l"], bounds: [0.5, 100], unit: "mmol/L" },
+    urea_mmol_l: { labels: ["urea"], units: ["mmol/l", "mg/dl"], bounds: [0.5, 100], unit: "mmol/L" },
     bun_mg_dl:   { labels: ["bun"], units: ["mg/dl"], bounds: [1, 300], unit: "mg/dL" },
     sodium:      { labels: ["na", "sodium", "s.na"], units: ["meq/l", "mmol/l"], bounds: [90, 200], unit: "mmol/L" },
     potassium:   { labels: ["k", "potassium", "s.k"], units: ["meq/l"], bounds: [1, 10], unit: "mmol/L" },
@@ -173,6 +173,11 @@
     if (field === "glucose_mg_dl") {
       if (/mmol/.test(unitWord || "") || /\bmmol\b/.test(ctxText)) return { value: Math.round(v * 18), unit: "mg/dL", converted: "mmol/L" };
       if (v < 35) return { reason: "glucose below 35 without a unit (mmol/L?)" };
+    }
+    // Indian labs report urea in mg/dL (urea 45); 1 mmol/L = 6.006 mg/dL.
+    if (field === "urea_mmol_l") {
+      if (/mg/.test(unitWord || "")) return { value: round(v / 6.006, 1), unit: "mmol/L", converted: "mg/dL" };
+      if (v > 40) return { reason: "urea above 40 without a unit (mg/dL?)" };
     }
     if (field === "height_cm" && /^(?:m|metres?|meters?)$/.test(unitWord || "")) {
       if (v >= 0.3 && v < 2.6) return { value: Math.round(v * 100), unit: "cm", converted: "m" };
