@@ -9,4 +9,5 @@ assert.match(css, /\.am-root\.testing \.am-hud \{ display: none; \}/, 'effort ba
 assert.doesNotMatch(css, /\.am-root\.testing \.am-panel/, 'no height rule fights the transform-only sheet');
 assert.match(mjs, /class="am-sheet-h"><b>About AnatoMotion<\/b>[\s\S]{0,80}data-am="infoclose">Done/, 'Done sits in the info sheet header');
 assert.match(css, /\.am-infop \{[^}]*inset: 0[^}]*align-items: flex-end/, 'info is a bottom sheet');
+assert.match(css, /\.am-root\.viewer \.am-viewer \{ display: grid; grid-template-rows: minmax\(0, 1fr\)/, 'wide screens: the 3D view row never grows past the screen');
 console.log('anatomotion test-me assertions pass');
