@@ -33,6 +33,13 @@ export async function atomicCount(env, key, windowSec, now) {
   } catch (e) { return null; }
 }
 
+/* Gives back a slot taken by atomicCount, for a send that never left. */
+export async function atomicRelease(env, key) {
+  const db = env && env.UPDATES_DB;
+  if (!db || !db.prepare) return;
+  try { await db.prepare("UPDATE security_counter SET n = n - 1 WHERE k = ?1 AND n > 0").bind(await sha256hex(key)).run(); } catch (e) {}
+}
+
 /* hitLimit, made exact when the database is bound. Keeps the KV check as the fallback. */
 export async function strictLimit(env, store, bucket, id, limit, windowSec) {
   if (!id) return { ok: true };
