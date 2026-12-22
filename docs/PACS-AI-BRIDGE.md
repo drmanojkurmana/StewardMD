@@ -54,10 +54,17 @@ deliberate: a result on the wrong patient is worse than no result.
 
 ## Limits, stated plainly
 
-- Not yet verified against a live PACS-AI. The bridge is tested against a mocked
-  transport that follows pacs-ai-backend v1.1.0's published routes and shapes.
-  First pilot hospital should run Test connection, open one study, and read one AI
-  result before relying on it.
+- Scan viewing is verified against a live Orthanc 1.12.2 with the DICOMweb plugin
+  (the same archive PACS-AI runs), configured with PACS-AI's ingest transcoding to
+  Implicit VR Little Endian: a synthetic XA study uploaded to Orthanc was found by
+  WardSynQ's QIDO-RS test, its series/instances and header parsed, and its WADO-RS
+  multipart instance read back as a valid DICOM file in the transfer syntax the
+  in-app viewer decodes (2026-12-22).
+- Login and AI results are tested against a mocked transport that follows
+  pacs-ai-backend v1.1.0's published routes and shapes, not yet against a live
+  PACS-AI, whose full stack needs the hospital's Firebase/GCP, Mailgun and
+  DockerHub accounts. First pilot hospital should run Test connection, open one
+  study, and read one AI result before relying on it.
 - Only studies PACS-AI holds for this tenant are visible. A study PACS-AI never
   ingested answers "not in archive", and its AI results list is empty.
 - Model result shapes differ per model. WardSynQ shows the stored predictions and
