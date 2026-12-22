@@ -53,10 +53,10 @@ function r2() {
   };
 }
 
-export async function startRig(name) {
+export async function startRig(name, { outside } = {}) {
   if (!CHROME) throw Error("Chrome not found");
   const env = { RESEARCH_MODE: "pilot", RESEARCH_DB: d1(), RESEARCH_R2: r2(), RESEARCH_CONTACT_EMAIL: "support@example.com", RESEARCH_NCBI_API_KEY: "unit-test-key" };
-  globalThis.fetch = async (u, ...a) => (/^http:\/\/127\.0\.0\.1[:/]/.test(String((u && u.url) || u)) ? nodeFetch(u, ...a) : Promise.reject(new TypeError("outside network refused in this walk")));
+  globalThis.fetch = async (u, ...a) => (/^http:\/\/127\.0\.0\.1[:/]/.test(String((u && u.url) || u)) ? nodeFetch(u, ...a) : (outside && outside(String((u && u.url) || u))) ? Response.json(outside(String((u && u.url) || u))) : Promise.reject(new TypeError("outside network refused in this walk")));
   const api = [];
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
@@ -75,7 +75,7 @@ export async function startRig(name) {
           }).catch((e) => new Response(JSON.stringify({ error: { code: "handler_threw", message: String(e && e.stack) } }), { status: 599 }));
           status = r.status; text = await r.text();
           api.push({ method: req.method, path: p + url.search, status, req: body.toString("utf8"), res: text });
-        } else if (p !== "/api/ota/latest") { status = 200; text = JSON.stringify({ ok: true }); }
+        } else if (p !== "/api/ota/latest") { status = 200; text = JSON.stringify(p === "/api/verify-doctor" ? { ok: true, status: "verified", canPrescribe: true, phoneVerified: true } : { ok: true }); }
         res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store" });
         res.end(text);
       });
@@ -112,7 +112,7 @@ export async function startRig(name) {
   await cdp("Runtime.enable"); await cdp("Page.enable"); await cdp("DOM.enable");
   await cdp("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: dl }, null);
   await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  await cdp("Page.addScriptToEvaluateOnNewDocument", { source: "(function(){var u={uid:'u-doctor',email:'doctor@example.com',getIdToken:function(){return Promise.resolve('tok-doctor')},getIdTokenResult:function(){return Promise.resolve({claims:{verified:true}})}};var v={currentUser:u,onAuthStateChanged:function(cb){setTimeout(function(){cb(u)},0);return function(){}}};Object.defineProperty(window,'SMD_AUTH',{configurable:true,get:function(){return v},set:function(x){if(x){v=x;try{Object.defineProperty(x,'currentUser',{configurable:true,get:function(){return u},set:function(){}})}catch(e){}}}});})();" });
+  await cdp("Page.addScriptToEvaluateOnNewDocument", { source: "(function(){var u={uid:'u-doctor',phoneNumber:'+910000000000',email:'doctor@example.com',getIdToken:function(){return Promise.resolve('tok-doctor')},getIdTokenResult:function(){return Promise.resolve({claims:{verified:true,phoneVerified:true}})}};var v={currentUser:u,onAuthStateChanged:function(cb){setTimeout(function(){cb(u)},0);return function(){}}};Object.defineProperty(window,'SMD_AUTH',{configurable:true,get:function(){return v},set:function(x){if(x){v=x;try{Object.defineProperty(x,'currentUser',{configurable:true,get:function(){return u},set:function(){}})}catch(e){}}}});})();" });
 
   const ev = async (expression) => {
     const r = await cdp("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
@@ -160,7 +160,7 @@ export async function startRig(name) {
   const seen = new Set();
   const download = async (ms = 15000) => {
     for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) {
-      const f = readdirSync(dl).find((x) => !seen.has(x) && !/\.crdownload$|^\./.test(x));
+      const f = readdirSync(dl).find((x) => !seen.has(x) && /\.(zip|docx|pdf|csv|txt)$/.test(x));
       if (f) { seen.add(f); await sleep(150); return { name: f, bytes: readFileSync(join(dl, f)) }; }
     }
     return null;

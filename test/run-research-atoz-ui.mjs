@@ -1,0 +1,239 @@
+// A messy, inexperienced doctor takes each study type from a blank project to
+// an opened submission ZIP, on the real server code (see research-atoz-lib.mjs).
+//   node --experimental-test-module-mocks --experimental-sqlite test/run-research-atoz-ui.mjs cohort
+// No AI is used: the doctor types the paper. Set ATOZ_SHOTS=<dir> for screenshots.
+import { writeFileSync } from "node:fs";
+import { startRig, unzip } from "./research-atoz-lib.mjs";
+
+const kind = process.argv[2] || "cohort";
+const CASE = kind === "case" || kind === "case-series";
+const TITLES = {
+  case: "Raised liver enzymes after a herbal remedy: a case report",
+  "case-series": "Raised liver enzymes after a herbal remedy: a case series of five patients",
+  "case-control": "Poor sleep and high blood pressure: a case-control study",
+  cohort: "Kidney function after a clinic pathway: a cohort study",
+  trial: "Honey dressing against usual dressing for burns: a randomised controlled trial",
+  survey: "Poor sleep in medical students: a cross-sectional survey",
+  diagnostic: "Procalcitonin for blood culture positive sepsis: a diagnostic accuracy study",
+  obs: "Kidney function after a new clinic pathway: an observational study",
+  masterchart: "Kidney function in clinic patients: an observational study"
+};
+// [column that splits patients, its two values, outcome column, its two values]
+const SHAPE = {
+  "case-control": ["Poor sleep", ["Yes", "No"], "Case status", ["Case", "Control"]],
+  trial: ["Arm", ["Honey", "Usual"], "Infection event", ["Yes", "No"]],
+  survey: ["Sex", ["Female", "Male"], "Poor sleep", ["Yes", "No"]],
+  diagnostic: ["Sex", ["Female", "Male"], "Blood culture positive", ["Yes", "No"]]
+};
+const [splitCol, splitVals, outCol, outVals] = SHAPE[kind] || ["Group", ["Pathway", "Usual care"], "Progressed", ["Yes", "No"]];
+
+function sheet() {
+  const rows = [];
+  for (let i = 1; i <= 60; i++) rows.push({ id: "P" + i, age: 30 + ((i * 7) % 41), score: 45 + ((i * 11) % 23), split: splitVals[i <= 30 ? 0 : 1], out: outVals[(i <= 30 ? i % 5 === 0 : i % 3 === 0) ? 0 : 1] });
+  const lines = rows.map((r) => [r.id, r.age, r.split, r.score, r.out].join(","));
+  // The mess: a repeated patient with different values, and a total row.
+  lines.push(`P60,99,${splitVals[1]},12,${outVals[0]}`, "Total,,,,");
+  return { rows, csv: [["Study ID", "Age", splitCol, "Baseline score", outCol].join(","), ...lines].join("\n") };
+}
+
+const fail = [];
+const ok = (pass, label, extra = "") => { console.log((pass ? "PASS " : "FAIL ") + kind + ": " + label + (pass || !extra ? "" : " :: " + extra)); if (!pass) fail.push(label); };
+const did = (why, label) => ok(!why, label, why);
+const sentences = (list, n) => Array.from({ length: n }, (_, i) => list[i % list.length]).join(" ");
+
+// One real paper, so the citation path runs without the network.
+const PUBMED = { esearchresult: { count: "1", idlist: ["8309034"] } };
+const SUMMARY = { result: { uids: ["8309034"], 8309034: { uid: "8309034", title: "Efficacy of BCG vaccine in the prevention of tuberculosis. Meta-analysis of the published literature.", authors: [{ name: "Colditz GA", authtype: "Author" }, { name: "Brewer TF", authtype: "Author" }], source: "JAMA", fulljournalname: "JAMA", pubdate: "1994 Mar 2", volume: "271", issue: "9", pages: "698-702", articleids: [{ idtype: "pubmed", value: "8309034" }], elocationid: "" } } };
+const r = await startRig(kind, { outside: (u) => (/esearch\.fcgi/.test(u) ? PUBMED : /esummary\.fcgi/.test(u) ? SUMMARY : null) });
+const body = () => r.text();
+const state = () => r.ev("(function(){var s=SMD_RESEARCH.screens.manuscript._getState();return (s.manuscript&&s.manuscript.sections||[]).map(function(x){return [x.id,x.text||'']})})()");
+
+async function writeSection(id, text) {
+  await r.go("manuscript"); await r.sleep(400);
+  await r.tap('[data-rmd-phone-tab="sections"]');
+  did((await r.tap(`[data-section-id="${id}"]`)) || (await r.tap('[data-rmd="phone-edit-toggle"]', "Edit")) || (await r.type("#rmdSectionEditor", text)) || (await r.tap('[data-rmd="section-save"]')), "writes " + id);
+  await r.sleep(500);
+}
+
+async function ethics() {
+  const iec = () => r.ev("RMDIec.status(SMD_RESEARCH.store.getActiveProject().serverId)");
+  await r.go("iec");
+  await r.type("#rmdIecRef", "TBD-0000");
+  await r.set("#rmdIecStatus", "approved"); await r.sleep(200);
+  ok(/Check this reference/.test(await body()), "junk ethics number is questioned");
+  ok((await iec()) === "none", "junk ethics number does not count as approval");
+  await r.type("#rmdIecRef", "IEC/GMCH/2026/118");
+  await r.set("#rmdIecDate", "2026-03-12"); await r.sleep(300);
+  ok((await iec()) === "approved", "real ethics number is recorded");
+}
+
+async function chart(data) {
+  await r.go("masterchart");
+  did(await r.upload('input[type="file"]', [{ name: "my data FINAL (2).csv", data: data.csv }]), "uploads the messy sheet");
+  await r.until("/clean rows/.test(document.querySelector('#rmdScreenBody').innerText)");
+  const t = await body();
+  ok(/60 clean rows/.test(t) && /P60/.test(t), "repeated patient and total row are caught", t.slice(0, 200));
+  did(await r.tap('[data-rmd-mc="continue-identifiers"]'), "continues past the identifier check");
+  did(await r.tap('[data-rmd-mc="continue-columns"]'), "continues past the columns");
+  await r.shot("chart-question");
+  did(await r.tap('[data-rmd-mc="battery-to-manuscript"]'), "runs the analyses");
+  await r.until("(SMD_RESEARCH.screens.manuscript._getState().manuscript||{sections:[]}).sections.some(function(s){return s.id==='results'&&/Table 1/.test(s.text)})", 20000);
+  await r.sleep(800);
+}
+
+// Independent check: count the outcome by study group straight from the sheet.
+function expectedCells(rows) {
+  const byOutcome = kind === "case-control" || kind === "diagnostic" || kind === "survey";
+  const [gKey, gVals, cKey, cVal] = byOutcome ? ["out", outVals, "split", splitVals[0]] : ["split", splitVals, "out", outVals[0]];
+  return gVals.map((g) => { const all = rows.filter((x) => x[gKey] === g); const n = all.filter((x) => x[cKey] === cVal).length; return `${n} (${((100 * n) / all.length).toFixed(1)}%)`; });
+}
+
+async function checklist() {
+  await r.go("checklist"); await r.sleep(1200);
+  for (let round = 0; round < 45; round++) {
+    const num = await r.ev("(function(){var a=[].slice.call(document.querySelectorAll('.rmd-checklist-item')).filter(function(e){var s=e.querySelector('[data-rmd-status]').getAttribute('data-rmd-status');var f=(e.querySelector('[data-rmd-filled]').innerText||'').trim();return !(s==='auto'||(s==='manual'&&f&&f!=='Not recorded in the project.'))});return a.length?a[0].getAttribute('data-rmd-item'):''})()");
+    if (!num) break;
+    const why = await r.tap(`[data-rmd-jump="${num}"]`);
+    await r.sleep(1000); // the jump scrolls smoothly; a person waits for it
+    if (why || !(await r.ev("(function(){var e=document.activeElement;return !!(e&&e.closest&&e.closest('[data-doc-body]'))})()"))) { ok(false, "checklist item " + num + " opens for typing", why || "nothing focused"); return; }
+    await r.cdp("Input.insertText", { text: " Item " + num + ": described by the authors for this study in the paper and its tables." });
+    did(await r.tap("[data-doc-save]"), "saves checklist item " + num);
+    await r.sleep(900);
+  }
+  await r.go("checklist"); await r.sleep(1000);
+  did(await r.tap("[data-rmd-approve]"), "approves the checklist");
+  await r.sleep(800);
+}
+
+async function approvePaper() {
+  await r.go("manuscript"); await r.sleep(800);
+  did(await r.tap('[data-rmd-phone-tab="approve"]'), "opens Approve");
+  for (let i = 0; i < 14 && !(await r.tap("[data-rmd-approve-sec]", "Approve section", 600)); i++) await r.sleep(150);
+  did(await r.tap('[data-rmd="manuscript-approve"]', "Mark as final"), "marks the paper as final");
+  await r.sleep(900);
+}
+
+const openSubmit = async () => { await r.go("ready"); await r.until("!!document.querySelector('[data-rmd-ready-heading]')"); await r.sleep(300); };
+
+try {
+  await r.load();
+  await r.ev("SMD_RESEARCH.open({screen:'start'});1");
+  did(await r.tap(`[data-rmd-start-choice="${kind}"]`), "picks the study type");
+  did(await r.type("#rmd_start_title", TITLES[kind]), "names the project");
+  did(await r.tap('[data-rmd="start-create"]'), "creates the project");
+  ok(await r.until("(SMD_RESEARCH.store.getActiveProject()||{}).title===" + JSON.stringify(TITLES[kind]) + "&&!!SMD_RESEARCH.store.getActiveProject().serverId"), "project is saved on the server");
+  const steps = await r.ev("SMD_RESEARCH.journeyFor(SMD_RESEARCH.store.getActiveProject())");
+  ok(steps.includes("iec"), "the steps include Ethics", steps.join(","));
+
+  // Wrong order first: Submit before anything exists must guide, not crash.
+  await openSubmit();
+  ok(/Not ready yet/.test(await body()), "Submit opened too early says what is missing");
+  did(await r.type("#rmd_sp_authors", "A Sharma, R Nair"), "author names can be typed before the study is ready");
+
+  await ethics();
+  const data = sheet();
+  if (CASE) {
+    await r.go("casefile"); await r.sleep(500);
+    did(await r.set("#rmdCfAge", "34"), "fills the patient's age");
+    for (const [f, v] of [["presenting", "Three days of nausea and dark urine."], ["history", "Took a herbal powder daily for four weeks."], ["examination", "Mild jaundice. No confusion."], ["diagnosis", "Drug induced liver injury."], ["treatment", "The powder was stopped and fluids were given."], ["outcome", "Symptoms settled within two weeks."]]) await r.set(`[data-rmd-cf-field="${f}"]`, v);
+    did(await r.tap('[data-rmd-cf="save"]'), "saves the case file");
+    await r.go("pubconsent"); await r.sleep(500);
+    did(await r.set("#rmd-pc-written", true), "ticks written consent"); await r.set("#rmd-pc-saw", true); await r.set("#rmd-pc-date", "2026-03-20");
+    did(await r.tap('[data-rmd="confirm-pubconsent"]'), "confirms patient consent");
+    ok(await r.until("/Consent confirmed/.test(document.querySelector('#rmdScreenBody').innerText)", 5000), "consent is confirmed on the server");
+  }
+  if (kind === "trial") {
+    await r.go("ctri"); await r.sleep(300);
+    await r.set("#rmd-ctri-status", "registered"); await r.set("#rmd-ctri-number", "CTRI/2026/03/012345"); await r.set("#rmd-ctri-date", "2026-03-15");
+    did(await r.tap('[data-rmd="ctri-save"]'), "saves the trial registration");
+  }
+  if (steps.includes("masterchart")) await chart(data);
+
+  const intro = sentences(["This problem is common in our hospital.", "Earlier reports are few and mostly small.", "Doctors here need local figures to plan care.", "We therefore looked at our own patients."], 20);
+  const disc = sentences(["Our figures are from one hospital.", "The number of patients was small, so the intervals are wide.", "Other differences between patients may explain part of the finding.", "The result may not apply to other hospitals.", "A larger study is needed."], 35);
+  if (CASE) {
+    await writeSection("abstract", "Background: Herbal remedies can injure the liver. Case: We describe raised liver enzymes after a herbal powder. Conclusion: Ask every patient about herbal remedies.");
+    await writeSection("introduction", intro);
+    await writeSection("casePresentation", sentences(["The patient was 34 years old and had three days of nausea and dark urine.", "The patient had taken a herbal powder daily for four weeks.", "Examination showed mild jaundice and no confusion.", "The powder was stopped and fluids were given.", "Symptoms settled within two weeks.", "Written informed consent was obtained for publication."], 18));
+    await writeSection("timeline", "Week 0: herbal powder started. Week 4: nausea and dark urine. Week 6: symptoms settled.");
+    await writeSection("discussion", disc);
+    await writeSection("conclusion", "Ask about herbal remedies when liver enzymes are raised.");
+  } else {
+    const before = (await state()).find((s) => s[0] === "results");
+    await writeSection("abstract", "Background: Local figures are few. Methods: We studied 60 patients at one hospital. Results: Table 1 compares the groups. Conclusion: A larger study is needed.");
+    await writeSection("introduction", intro + " Our objective was to compare the groups.");
+    await writeSection("methods", sentences(["We studied patients at one teaching hospital between January and June.", "We included adults who gave written consent and left out patients with missing records.", "Trained staff collected each value from the hospital record.", "We used logistic regression with age and group.", "Missing values were left out of each analysis.", "Sixty patients were enough to describe the groups."], 40));
+    await writeSection("discussion", disc);
+    const after = (await state()).find((s) => s[0] === "results");
+    ok(!!before && after[1] === before[1], "typing other sections never changes the computed Results");
+    for (const cell of expectedCells(data.rows)) ok(after[1].includes(cell), "Results has the recounted figure " + cell, after[1].slice(0, 700));
+  }
+
+  await r.go("manuscript"); await r.sleep(400);
+  await r.tap('[data-rmd-phone-tab="sections"]'); await r.tap('[data-section-id="introduction"]');
+  await r.type("#rmdCiteCustomQuery", "BCG tuberculosis prevention");
+  did(await r.tap("[data-rmd-cite-custom]"), "searches PubMed for a reference");
+  did(await r.tap("[data-rmd-cite-apply]", "Cite this"), "cites a real paper");
+  await r.sleep(900);
+
+  // The phone dies: everything typed must still be there.
+  await r.load();
+  await r.ev("SMD_RESEARCH.open({screen:'projects'});1"); await r.sleep(600);
+  await r.go("manuscript"); await r.sleep(1500);
+  ok((await state()).filter((s) => s[1]).length >= 5, "the paper survives closing the app", JSON.stringify((await state()).map((s) => [s[0], s[1].length])));
+
+  await checklist();
+  await approvePaper();
+
+  await openSubmit();
+  await r.shot("submit-before-details");
+  ok((await r.ev("document.querySelector('#rmd_sp_authors').value")) === "A Sharma, R Nair", "author names typed early are still there");
+  ok((await r.ev("document.querySelector('#rmd_sp_funding').value")) === "", "funding is never pre-filled");
+  await r.type("#rmd_sp_affil", "Department of Medicine, City Medical College");
+  await r.type("#rmd_sp_corr", "not an email");
+  await r.type("#rmd_sp_credit", "AS: study design and writing. RN: data collection.");
+  for (const id of ["funding", "coi", "data", "ai"]) did(await r.tap(`[data-rmd-sp-use="${id}"]`), "accepts the suggested " + id + " statement");
+  if (await r.ev("!!document.querySelector('#rmd_sp_consent')")) await r.set("#rmd_sp_consent", "obtained");
+  await r.set("#rmd_sp_agreed", true);
+  await r.tap('[data-rmd="sp-save"]'); await r.sleep(500); await r.until("!!document.querySelector('[data-rmd-ready-heading]')"); await r.sleep(300);
+  ok(/Still to fill in below: email/.test(await body()), "a wrong email is not accepted");
+  await r.type("#rmd_sp_corr", "asharma@example.org");
+  await r.tap('[data-rmd="sp-save"]');
+  const readyNow = await r.until("/Ready to submit/.test((document.querySelector('[data-rmd-ready-heading]')||{}).innerText||'')", 8000);
+  await r.shot("submit-ready");
+  ok(readyNow, "Submit says Ready", (await body()).slice(0, 900));
+
+  did(await r.tap('[data-rmd="sp-zip"]'), "downloads the package");
+  const got = await r.download(25000);
+  ok(!!got && /submission-package\.zip$/.test(got.name), "a ZIP arrives", got ? got.name : (await r.text("#rmdSpPreview")));
+  if (got) {
+    if (process.env.ATOZ_SHOTS) writeFileSync(process.env.ATOZ_SHOTS + "/" + kind + ".zip", got.bytes);
+    const files = unzip(got.bytes);
+    const names = Object.keys(files);
+    for (const want of ["1-manuscript.docx", "2-manuscript.pdf", "3-title-page.docx", "4-cover-letter.docx", "5-statements.docx", "6-reporting-checklist.csv", "READ-ME-FIRST.txt"]) ok(names.includes(want) && files[want].length > 40, "package has " + want);
+    const plain = (n) => Object.entries(unzip(files[n])).filter(([k]) => /document\.xml$|footer/.test(k)).map(([, v]) => v.toString("utf8").replace(/<[^>]+>/g, " ")).join(" ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+    const docs = Object.fromEntries(names.filter((n) => /\.docx$/.test(n)).map((n) => [n, plain(n)]));
+    const all = Object.values(docs).join("\n") + files["6-reporting-checklist.csv"] + files["READ-ME-FIRST.txt"];
+    const bad = all.match(/\[Author|\[Department|\[Email|\{\{run|\[@|MS-2026|10\.1000\/rmd|undefined|\[object|Powered by|Status: |SUBMISSION BLOCKED|SHA-256/i);
+    ok(!bad, "no placeholders, invented numbers or app wording in the files", bad ? bad[0] + " in " + all.slice(Math.max(0, bad.index - 60), bad.index + 60) : "");
+    ok(/A Sharma/.test(docs["1-manuscript.docx"]) && /A Sharma/.test(docs["3-title-page.docx"]) && /asharma@example\.org/.test(docs["4-cover-letter.docx"]), "the doctor's own names are used");
+    ok(/IEC\/GMCH\/2026\/118/.test(docs["5-statements.docx"]), "the ethics number is in the statements", docs["5-statements.docx"].slice(0, 400));
+    if (!CASE) for (const cell of expectedCells(data.rows)) ok(docs["1-manuscript.docx"].includes(cell), "the Word file has the recounted figure " + cell);
+    if (kind === "trial") ok(/CTRI\/2026\/03\/012345/.test(docs["4-cover-letter.docx"]), "the trial number is in the cover letter");
+    ok(files["2-manuscript.pdf"].subarray(0, 5).toString() === "%PDF-", "the PDF opens as a PDF");
+  }
+
+  did(await r.tap('[data-rmd="submit-paper"]'), "records the upload to the journal");
+  await r.sleep(1500);
+  ok(/Manuscript number: not recorded/.test(await body()), "no manuscript number is made up", (await body()).slice(-500));
+  ok(!/MS-2026|10\.1000\/rmd/.test(await body()), "no DOI is made up");
+} catch (e) {
+  ok(false, "walk finished", e.stack.slice(0, 500));
+}
+await r.shot("last");
+ok(!r.pageErrors.length, "no script errors", r.pageErrors[0]);
+const five = r.api.filter((a) => a.status >= 500);
+ok(!five.length, "no server failures", five.length ? five[0].path + " " + five[0].res.slice(0, 300) : "");
+r.close();
+console.log(fail.length ? `\n${kind}: ${fail.length} FAILED` : `\n${kind}: ALL PASSED`);
+process.exit(fail.length ? 1 : 0);

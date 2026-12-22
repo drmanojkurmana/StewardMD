@@ -5321,7 +5321,9 @@
           if (submitDetailGaps(d, submitFields).length) { renderReady(container); return; }
           spZip.disabled = true;
           say("Preparing your files...");
-          var csv = (G.SMD_RESEARCH_CHECKLIST && checklist && snap) ? G.SMD_RESEARCH_CHECKLIST.toCsv(G.SMD_RESEARCH_CHECKLIST.fill(checklist, snap)) : "";
+          var csv = "";
+          try { csv = localStorage.getItem("smd_rmd_checklist_csv_v1_" + (proj.serverId || proj.id)) || ""; } catch (eCsv) {}
+          if (!csv) csv = (G.SMD_RESEARCH_CHECKLIST && checklist && snap) ? G.SMD_RESEARCH_CHECKLIST.toCsv(G.SMD_RESEARCH_CHECKLIST.fill(checklist, snap)) : "";
           manScreen._buildSubmissionZip(man, proj, paperRecords, { details: d, journal: selJournal, checklistCsv: csv, ethics: buildCoverEthicsArg(iecRec, iecStatus, iecRef) }).then(function (pkg) {
             return SMD.p2.downloadBytes(pkg.filename, pkg.bytes, "application/zip", pkg.filename);
           }).then(function () {

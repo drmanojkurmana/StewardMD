@@ -2033,6 +2033,19 @@
         } catch (e) {}
         el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
         el.className = (el.className || "") + " rmd-doc-target";
+        /* Put the cursor in the box, at the end, so the doctor can type at once. */
+        var box = el.querySelector ? el.querySelector("[data-doc-body]") : null;
+        if (box && typeof box.focus === "function") {
+          box.focus({ preventScroll: true });
+          var sel = G.getSelection && G.getSelection();
+          if (sel && D.createRange) {
+            var range = D.createRange();
+            range.selectNodeContents(box);
+            range.collapse(false);
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
         setTimeout(function () {
           el.className = String(el.className || "").replace(/\s*rmd-doc-target/g, "");
         }, 1400);
