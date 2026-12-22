@@ -10,6 +10,7 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
 
+  var root = typeof window !== "undefined" ? window : globalThis;
   var CITE_RE = /\s*\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g;
   var STOP = {};
   ("a an the of for in on to and or is are was were be been being with without that this these those it its as at by " +

@@ -9,13 +9,18 @@ const MAX_PASSAGE = 480;
 const MAX_PASSAGES_PER_SOURCE = 6;
 const MAX_SOURCES_PER_SENTENCE = 3;
 const TIMEOUT_MS = 12000;
+// One limit for what the model reads and what a citation may quote; long enough to keep the conclusion.
+export const ABSTRACT_MAX = 3000;
 const ABBR_END_RE = /\b(?:e\.g|i\.e|vs|etc|approx|dr|mr|mrs|no|ca|fig|st|prof|al|sp|spp|dept|ref|inc|ltd)$/i;
 
-async function ncbiFetchTimeout(url, init, env) {
+// The timer stays armed across the body read: fetch() resolves on headers, and a stalled body would hang the review.
+async function ncbiRead(url, accept, env, read) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
-    return await ncbiFetch(url, Object.assign({}, init, { signal: ctrl.signal }), env);
+    const r = await ncbiFetch(url, { headers: { "User-Agent": UA, "Accept": accept }, signal: ctrl.signal }, env);
+    if (!r.ok) throw new Error("ncbi " + r.status);
+    return await read(r);
   } finally {
     clearTimeout(timer);
   }
@@ -27,24 +32,18 @@ export async function fetchEvidencePapers(env, topic, opts) {
   const filt = opts.ptypeFilter || DEFAULT_FILTER;
   const q = "(" + String(topic || "") + " AND " + filt + ' AND English[lang] AND ("2013"[dp] : "3000"[dp])) NOT ("Retracted Publication"[pt] OR "Published Erratum"[pt])';
   const cred = ncbiParams(env);
-  const es = await ncbiFetchTimeout(
+  const ej = await ncbiRead(
     EUTILS + "esearch.fcgi?db=pubmed&retmode=json&sort=relevance&retmax=" + limit + "&term=" + encodeURIComponent(q) + cred,
-    { headers: { "User-Agent": UA, "Accept": "application/json" } },
-    env
+    "application/json", env, (r) => r.json()
   );
-  if (!es.ok) throw new Error("esearch " + es.status);
-  const ej = await es.json();
   if (ej && ej.esearchresult && ej.esearchresult.ERROR) throw new Error("esearch-error");
   const ids = ((ej && ej.esearchresult && ej.esearchresult.idlist) || []).slice(0, limit);
   if (!ids.length) return [];
 
-  const ef = await ncbiFetchTimeout(
+  const recs = parsePubmedXml(await ncbiRead(
     EUTILS + "efetch.fcgi?db=pubmed&retmode=xml&rettype=abstract&id=" + ids.join(",") + cred,
-    { headers: { "User-Agent": UA, "Accept": "application/xml" } },
-    env
-  );
-  if (!ef.ok) throw new Error("efetch " + ef.status);
-  const recs = parsePubmedXml(await ef.text());
+    "application/xml", env, (r) => r.text()
+  ));
   const byId = new Map();
   for (let i = 0; i < recs.length; i++) {
     if (recs[i] && recs[i].pmid) byId.set(String(recs[i].pmid), recs[i]);

@@ -40,7 +40,7 @@ import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, im
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
-import { fetchEvidencePapers, splitPassages, evidenceProof } from "../../_maik_evidence.js";
+import { fetchEvidencePapers, splitPassages, evidenceProof, ABSTRACT_MAX } from "../../_maik_evidence.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -2765,7 +2765,7 @@ export async function onRequest(context) {
         if (sources.length) {
           const srcLines = evProofOn
             ? cites.map(function (c, i) {
-              const abs = String(c.abstract || "").trim().slice(0, 1800);
+              const abs = String(c.abstract || "").trim().slice(0, ABSTRACT_MAX);
               const head = (i + 1) + ". " + c.title + (c.pubtype ? " [" + c.pubtype + "]" : "") + " - " + (c.journal || "PubMed") + (c.year ? " (" + c.year + ")" : "");
               return abs ? head + "\nAbstract: " + abs : head;
             }).join("\n\n")
@@ -2786,7 +2786,7 @@ export async function onRequest(context) {
         try { await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" }); } catch (e) {}
         if (evProofOn) {
           const evSources = cites.map(function (c, i) {
-            const abs = String(c.abstract || "").trim().slice(0, 1800);
+            const abs = String(c.abstract || "").trim().slice(0, ABSTRACT_MAX);
             return { n: i + 1, title: c.title, url: c.url, site: c.journal || "PubMed", year: c.year, pmid: c.pmid, pubtype: c.pubtype, passages: abs ? splitPassages(abs) : [] };
           });
           const proof = evidenceProof(text, evSources);
