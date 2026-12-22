@@ -317,15 +317,8 @@
   var RISE = { heart: 1, sparkle: 1, zz: 1 };
 
   var CSS =
-    ".mkc-slot{position:relative;flex:0 0 56px;width:56px;height:44px;pointer-events:none;overflow:visible}" +
+    ".maik-cmp:has(>.mkc:not(.mkc-hidden) canvas){margin-top:24px}" +
     ".mkc{position:absolute;left:0;right:0;top:-36px;height:36px;pointer-events:none;z-index:1;overflow:visible}" +
-    ".mkc.mkc-nav{left:0;right:0;top:0;bottom:0;height:44px;z-index:4}" +
-    ".mkc.mkc-nav .mkc-a{bottom:0;height:44px;transform-origin:23px 100%}" +
-    ".mkc.mkc-nav .mkc-a::after{inset:-4px -2px}" +
-    ".mkc.mkc-nav .mkc-svg{width:38px;height:44px;margin:0 auto}" +
-    ".mkc.mkc-nav .mkc-sh{bottom:0;opacity:.45}" +
-    ".mkc.mkc-nav .mkc-say{top:calc(100% + 6px);bottom:auto}" +
-    ".mkc.mkc-nav .mkc-say::after{top:-5px;bottom:auto;border:5px solid transparent;border-top:0;border-bottom-color:var(--mk-bg,#fff)}" +
     ".mkc-a{position:absolute;left:0;bottom:1px;width:46px;height:54px;pointer-events:auto;cursor:pointer;will-change:transform;transform-origin:23px 100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;filter:drop-shadow(0 1px 1.2px rgba(8,19,26,.26))}" +
     ".mkc-a::after{content:'';position:absolute;inset:-8px}" +
     ".mkc-svg{display:block;overflow:visible}" +
@@ -343,7 +336,6 @@
     ".mkc-say{position:absolute;pointer-events:none;font:600 10.5px/1.35 Inter,system-ui,sans-serif;color:var(--mk-ink,#0f172a);background:var(--mk-bg,#fff);border:1px solid var(--mk-bd,#d5dde6);border-radius:11px;padding:7px 10px;max-width:178px;width:max-content;box-shadow:0 3px 10px rgba(8,19,26,.10);animation:mkcPop .22s cubic-bezier(.3,1.4,.5,1) both;z-index:2}" +
     ".mkc-say::after{content:'';position:absolute;left:var(--mkcTail,50%);bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--mk-bg,#fff)}" +
     ".mkc-tab{display:none;position:absolute;left:0;bottom:6px;z-index:4;width:22px;height:34px;border:1px solid var(--mk-bd,#d5dde6);border-left:0;border-radius:0 10px 10px 0;background:var(--panel,#fff);color:var(--mk-teal,#0e6e63);font:700 15px/1 Inter,system-ui,sans-serif;cursor:pointer;padding:0}" +
-    ".mkc-tab.mkc-tab-nav{left:auto;right:0;bottom:5px;border:1px solid var(--mk-bd,#d5dde6);border-radius:10px}" +
     ".mkc-tab.on{display:block}" +
     ".mkc-eq rect{animation:mkcEq .9s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}" +
     ".mkc-eq rect:nth-child(2){animation-delay:.15s}.mkc-eq rect:nth-child(3){animation-delay:.3s}.mkc-eq rect:nth-child(4){animation-delay:.45s}" +
@@ -377,54 +369,32 @@
     // hideKey: where "swiped away" is remembered. PrepNucleus keeps its own, so hiding him there leaves MaiK alone.
     var hideKey = opts.hideKey || "smd_maik_doc_off";
 
-    // When inside MaiK's full-screen sheet, dock him in the empty gap of the header actions row so he never covers answer text or pushes the composer down.
-    var sheetEl = opts.sheet || (host.closest && host.closest("#maikSheet"));
-    var navHost = sheetEl && sheetEl.querySelector ? sheetEl.querySelector(".maik-nav-actions") : null;
-    var navSlot = null;
-    if (navHost) {
-      navSlot = document.createElement("div");
-      navSlot.className = "mkc-slot";
-      navSlot.setAttribute("aria-hidden", "true");
-      var firstBtn = navHost.querySelector("button");
-      if (firstBtn) navHost.insertBefore(navSlot, firstBtn);
-      else navHost.appendChild(navSlot);
-    }
-    var mountHost = navSlot || host;
     var box = document.createElement("div");
-    box.className = "mkc mkc-" + style + (navSlot ? " mkc-nav" : "");
+    box.className = "mkc mkc-" + style;
     box.setAttribute("aria-hidden", "true");
     box.innerHTML = '<div class="mkc-sh"></div><div class="mkc-a">' + (isBot ? botSVG() : humanSVG(K)) + "</div>";
-    mountHost.appendChild(box);
+    host.appendChild(box);
     var actor = box.querySelector(".mkc-a"), shadow = box.querySelector(".mkc-sh");
     var puppet = window.MaiKMotion && window.MaiKMotion.attach(actor, style, { reduce: reduce });
     var bar = host.querySelector(".maik-cmp-in"), observer;
     function alignBar() {
-      if (!bar || !puppet || navSlot) return;
+      if (!bar || !puppet) return;
       box.style.top = (bar.getBoundingClientRect().top - host.getBoundingClientRect().top - 36) + "px";
     }
     var canRotate = !!(bar && puppet && !reduce);
     if (bar && puppet) {
-      if (navSlot) {
-        puppet.ledge = false;
-        puppet.canvas.style.height = "48px";
-        puppet.canvas.style.bottom = "-2px";
-        actor.style.height = "44px";
-      } else {
-        puppet.ledge = true;
-        puppet.canvas.style.height = "108px";
-        actor.style.height = "94px";
-      }
-      box.style.zIndex = navSlot ? "4" : "3";
+      puppet.ledge = true;
+      puppet.canvas.style.height = "108px";
+      actor.style.height = "94px";
+      box.style.zIndex = "3";
       if (canRotate) actor.style.cursor = "grab";
       bar.addEventListener("focusin", onTyping);
       bar.addEventListener("input", onTyping);
-      if (!navSlot) {
-        alignBar();
-        if (window.ResizeObserver) {
-          observer = new ResizeObserver(alignBar);
-          observer.observe(host);
-          observer.observe(bar);
-        }
+      alignBar();
+      if (window.ResizeObserver) {
+        observer = new ResizeObserver(alignBar);
+        observer.observe(host);
+        observer.observe(bar);
       }
     }
     var motions = { sit: "Sit", walk: "Walk", enter: "Walk", run: "Run", think: "Think", read: "Explain", listen: "Listen", sleep: "Sleep", wave: "Wave", hop: "Hop", nod: "Nod", bow: "Nod", heart: "Nod", comfort: "Listen", palm: "Explain", shrug: "Explain", thumbs: "Explain" };
@@ -438,10 +408,10 @@
     };
     var leg = { B: { p: q("legBp"), s: q("legBs") }, F: { p: q("legFp"), s: q("legFs") } };
 
-    var W = mountHost.clientWidth || (navSlot ? 56 : 320);
-    function homeX() { return navSlot ? Math.max(0, Math.round((W - CW) / 2)) : Math.max(6, Math.round((W - CW) * 0.8)); }
+    var W = host.clientWidth || 320;
+    function homeX() { return Math.max(6, Math.round((W - CW) * 0.8)); }
     var home = homeX();
-    var atHome = reduce || opts.enter === false || !!navSlot;   // enter:false starts him in place (previews, remounts, header dock)
+    var atHome = reduce || opts.enter === false;   // enter:false starts him in place (previews, remounts)
     var x = atHome ? home : W + 6, dir = -1, phase = 0;
     function S(v, k, d) { return new Spring(v, k, d); }
     var SP = {
@@ -539,7 +509,7 @@
       if (an === "enter" || an === "walk" || an === "run") {
         var run = an === "run", spd = (run ? P.run : P.walk) * (busyOn ? 1.15 : 1);
         if (bar && puppet && !isBot) spd = (run ? 94 : 43) * (style === "attending" ? .69 : 1);
-        var inset = navSlot ? 0 : (bar && puppet ? 21 : 4);
+        var inset = bar && puppet ? 21 : 4;
         var to = clamp(A.data.to, inset, Math.max(inset, W - CW - inset)), d = to - x, st = spd * dt;
         if (Math.abs(d) <= st || reduce) { x = to; arrive(t); an = A.name; }
         else {
@@ -767,7 +737,7 @@
       var el = document.createElement("div"); el.className = "mkc-fx";
       el.innerHTML = '<div class="' + (RISE[kind] ? "mkc-rise" : "mkc-pop") + '">' + html + "</div>";
       el.style.left = r2(x + CW / 2 + (dx || 0) * dir) + "px";
-      el.style.top = r2((navSlot ? 6 : SVG_TOP + 3) + (dy || 0) + SP.y.x) + "px";
+      el.style.top = r2(SVG_TOP + 3 + (dy || 0) + SP.y.x) + "px";
       box.appendChild(el);
       later(function () { if (el.parentNode) el.parentNode.removeChild(el); }, life || 1500);
     }
@@ -788,19 +758,7 @@
     function placeSay() {
       if (!sayEl) return;
       if (!sayEl._w) { sayEl._w = sayEl.offsetWidth || 150; sayEl._h = sayEl.offsetHeight || 32; }
-      var cx = x + CW / 2;
-      if (navSlot) {
-        var sr = navSlot.getBoundingClientRect();
-        var vw = window.innerWidth || 390;
-        var minL = 8 - sr.left, maxL = vw - 8 - sayEl._w - sr.left;
-        var leftN = clamp(cx - sayEl._w / 2, minL, Math.max(minL, maxL));
-        sayEl._followY = r2(SP.y.x);
-        sayEl.style.left = r2(leftN) + "px";
-        sayEl.style.top = "calc(100% + 6px)";
-        sayEl.style.setProperty("--mkcTail", r2(clamp(cx - leftN, 12, sayEl._w - 12)) + "px");
-        return;
-      }
-      var left = clamp(cx - sayEl._w / 2, 4, Math.max(4, W - sayEl._w - 4));
+      var cx = x + CW / 2, left = clamp(cx - sayEl._w / 2, 4, Math.max(4, W - sayEl._w - 4));
       sayEl._followY = r2(SP.y.x);
       sayEl.style.left = r2(left) + "px";
       sayEl.style.top = r2(SVG_TOP - sayEl._h - 2 + SP.y.x) + "px";
@@ -1023,12 +981,11 @@
     }
 
     /* ---------------- input: tap, double tap, long-press, swipe away ---------------- */
-    var tab = mountHost.querySelector(".mkc-tab");
+    var tab = host.querySelector(".mkc-tab");
     if (!tab) {
-      tab = document.createElement("button"); tab.type = "button";
-      tab.className = navSlot ? "mkc-tab mkc-tab-nav" : "mkc-tab";
+      tab = document.createElement("button"); tab.type = "button"; tab.className = "mkc-tab";
       tab.setAttribute("aria-label", "Show the MaiK buddy"); tab.innerHTML = "&#8250;";
-      mountHost.appendChild(tab);
+      host.appendChild(tab);
     }
     function applyHidden(h, persist) {
       hidden = !!h;
@@ -1113,7 +1070,7 @@
     actor.addEventListener("pointercancel", onCancel);
     // A tap anywhere else on the sheet sends him over to it (observer only: nothing is prevented).
     function onSheet(e) {
-      if (hidden || reduce || destroyed || navSlot) return;
+      if (hidden || reduce || destroyed) return;
       if (actor.contains(e.target)) return;
       var r = host.getBoundingClientRect(), px = e.clientX - r.left - CW / 2;
       if (px < -20 || px > W + 20) return;
@@ -1130,9 +1087,8 @@
       quietUntil = nowMs() + 15000; }
     if (opts.scroller) opts.scroller.addEventListener("scroll", onScroll, { passive: true });
     function onResize() {
-      var w = mountHost.clientWidth || W; if (w === W) return;
-      var pad = navSlot ? 0 : 4;
-      W = w; home = homeX(); x = clamp(x, pad, Math.max(pad, W - CW - pad)); lastX = -1; kick();
+      var w = host.clientWidth || W; if (w === W) return;
+      W = w; home = homeX(); x = clamp(x, 4, Math.max(4, W - CW - 4)); lastX = -1; kick();
     }
     window.addEventListener("resize", onResize);
     function onVis() { if (!document.hidden) { lastX = -1; kick(); } }
@@ -1158,7 +1114,6 @@
       clearSay();
       if (box.parentNode) box.parentNode.removeChild(box);
       if (tab.parentNode) tab.parentNode.removeChild(tab);
-      if (navSlot && navSlot.parentNode) navSlot.parentNode.removeChild(navSlot);
     }
 
     applyHidden(lsGet(hideKey) === "1", false);
