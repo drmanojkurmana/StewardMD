@@ -1,7 +1,7 @@
-/* StewardMD Graphite dark appearance. Pure black, neutral white/grey only; no teal/green accent in dark mode. Clinical status ramps stay unchanged. */
+/* StewardMD Graphite dark appearance. Pure black with an emerald-green accent; no teal/cyan/mint in dark mode. Clinical status ramps stay unchanged. */
 html:has(body.dark), html:has(body.v3-dark) { background:#000000; }
 
-/* Dark mode is neutral regardless of the saved accent theme: no teal/green
+/* Dark mode is emerald regardless of the saved accent theme: no teal/cyan
    accent may leak back in through a theme picker. */
 html[data-theme]:not([data-theme="classic"]) body.dark,
 html[data-theme]:not([data-theme="classic"]) body.v3-dark,
@@ -22,22 +22,22 @@ html[data-theme]:not([data-theme="classic"]) body.ui-v2.v3-dark {
   --rds-ink:#f4f4f5;
   --rds-muted:#c0c0c5;
   --rds-faint:#9a9aa1;
-  --teal:#e4e4e7;
-  --teal-soft:#1c1c1f;
-  --v3-primary:#e4e4e7;
-  --v3-primary-2:#3f3f46;
-  --v3-primary-3:#f4f4f5;
-  --v3-primary-soft:#1c1c1f;
-  --rds-primary:#e4e4e7;
-  --rds-primary-2:#3f3f46;
-  --rds-primary-soft:#1c1c1f;
-  --sphere-hi:#e4e4e7;
-  --sphere-mid:#3f3f46;
-  --sphere-base:#09090b;
+  --teal:#34d399;
+  --teal-soft:#052e22;
+  --v3-primary:#34d399;
+  --v3-primary-2:#065f46;
+  --v3-primary-3:#6ee7b7;
+  --v3-primary-soft:#052e22;
+  --rds-primary:#34d399;
+  --rds-primary-2:#065f46;
+  --rds-primary-soft:#052e22;
+  --sphere-hi:#34d399;
+  --sphere-mid:#059669;
+  --sphere-base:#022c22;
   --sphere-glow:rgba(0,0,0,.6);
 }
 
-/* Default dark (no data-theme, or classic): pure black with a white/grey
+/* Default dark (no data-theme, or classic): pure black with an emerald
    accent. Sphere tokens also drive the home badges/hero/FAB. */
 html body.dark,
 html body.v3-dark,
@@ -54,8 +54,8 @@ html[data-theme="classic"] body.ui-v2.v3-dark {
   --slate:#c0c0c5;
   --slate-soft:#9a9aa1;
   --line:#303034;
-  --teal:#e4e4e7;
-  --teal-soft:#1c1c1f;
+  --teal:#34d399;
+  --teal-soft:#052e22;
   --amber:#f0c060;
 
   --v3-bg:#000000;
@@ -64,10 +64,10 @@ html[data-theme="classic"] body.ui-v2.v3-dark {
   --v3-border:#303034;
   --v3-ink:#f4f4f5;
   --v3-muted:#a6a6ad;
-  --v3-primary:#e4e4e7;
-  --v3-primary-2:#3f3f46;
-  --v3-primary-3:#f4f4f5;
-  --v3-primary-soft:#1c1c1f;
+  --v3-primary:#34d399;
+  --v3-primary-2:#065f46;
+  --v3-primary-3:#6ee7b7;
+  --v3-primary-soft:#052e22;
 
   --rds-bg:#000000;
   --rds-surface:#0c0c0e;
@@ -77,13 +77,13 @@ html[data-theme="classic"] body.ui-v2.v3-dark {
   --rds-ink:#f4f4f5;
   --rds-muted:#c0c0c5;
   --rds-faint:#9a9aa1;
-  --rds-primary:#e4e4e7;
-  --rds-primary-2:#3f3f46;
-  --rds-primary-soft:#1c1c1f;
+  --rds-primary:#34d399;
+  --rds-primary-2:#065f46;
+  --rds-primary-soft:#052e22;
 
-  --sphere-hi:#e4e4e7;
-  --sphere-mid:#3f3f46;
-  --sphere-base:#09090b;
+  --sphere-hi:#34d399;
+  --sphere-mid:#059669;
+  --sphere-base:#022c22;
   --sphere-glow:rgba(0,0,0,.6);
 }
 
@@ -97,7 +97,7 @@ html body.v3-dark .hv-sheet {
   --hbd:#303034;
   --hink:#f4f4f5;
   --hmut:#a6a6ad;
-  --hps:#26262a;
+  --hps:#064e3b;
   --hsh:0 1px 2px rgba(0,0,0,.28),0 8px 24px rgba(0,0,0,.26);
 }
 
@@ -113,10 +113,10 @@ html body.mk2.v3-dark #maikSheet {
   --mk-bd:#303034;
   --mk-soft:#0c0c0e;
   --mk-field:#161618;
-  --mk-teal:#e4e4e7;
-  --mk-tsoft:#1c1c1f;
-  --mk-acc:#e4e4e7;
-  --mk-glow:rgba(255,255,255,.14);
+  --mk-teal:#34d399;
+  --mk-tsoft:#052e22;
+  --mk-acc:#34d399;
+  --mk-glow:rgba(16,185,129,.28);
 }
 
 html body.dark .sbr-set-ov,
@@ -131,7 +131,7 @@ html body.v3-dark .sbr-set-ov .smd-nav-btn:hover { background:#202023; }
 html body.dark .ai-usage,
 html body.dark .aic { --aiuCard:#0c0c0e; --aiuBg:#000000; --card:#0c0c0e; --bg:#000000; }
 html body.dark .sbref-sec { background:#0c0c0e; }
-html body.dark #smdBackToTop { background:#161618; color:#e4e4e7; }
+html body.dark #smdBackToTop { background:#161618; color:#34d399; }
 
 /* Module palettes that previously bypassed the shared surface tokens. */
 html body.dark #sknxRoot {
@@ -142,7 +142,7 @@ html body.dark #sknxRoot {
   --sknx-ink:#f4f4f5;
   --sknx-text-2:#a6a6ad;
   --sknx-hairline:#303034;
-  --sknx-primary:#e4e4e7;
+  --sknx-primary:#34d399;
 }
 html body.dark .fc-sheet,
 html body.v3-dark .fc-sheet { --panel:#0c0c0e; --ink:#f4f4f5; --slate:#a6a6ad; --line:#303034; }
@@ -152,11 +152,11 @@ html body.v3-dark .fc-sheet.fcai {
   --ink:#f4f4f5;
   --slate:#a6a6ad;
   --line:#303034;
-  --fc-accent:#e4e4e7;
+  --fc-accent:#34d399;
   background:linear-gradient(180deg,#0c0c0e,#000000)!important;
 }
 html body.dark .fc-ov.fcai,
-html body.v3-dark .fc-ov.fcai { background:radial-gradient(900px 500px at 50% -10%,rgba(255,255,255,.08),transparent 58%),rgba(0,0,0,.72)!important; }
+html body.v3-dark .fc-ov.fcai { background:radial-gradient(900px 500px at 50% -10%,rgba(16,185,129,.12),transparent 58%),rgba(0,0,0,.72)!important; }
 html body.dark .fc-sheet.fcai .fc-hd,
 html body.v3-dark .fc-sheet.fcai .fc-hd { background:rgba(12,12,14,.94); border-color:#303034; }
 html body.dark .fc-sheet.fcai :is(.fc-row,.fc-act,.fc-cm,.fc-cc,.fc-hero2),
@@ -176,8 +176,8 @@ html body.v3-dark .cs-ov {
   --ink:#f4f4f5;
   --mut:#a6a6ad;
   --line:#303034;
-  --tl:#e4e4e7;
-  --tls:#1c1c1f;
+  --tl:#34d399;
+  --tls:#052e22;
 }
 html body.dark .smdonb-card,
 html body.v3-dark .smdonb-card,
@@ -208,9 +208,9 @@ html body.dark.abx-ui #abxWizard {
   --w-muted:#8d8d94;
   --w-line:#303034;
   --w-linesoft:#303034;
-  --w-tealsoft:#1c1c1f;
-  --w-tealbd:#3f3f46;
-  --w-teal-ink:#e4e4e7;
+  --w-tealsoft:#052e22;
+  --w-tealbd:#065f46;
+  --w-teal-ink:#34d399;
 }
 
 @media (prefers-color-scheme:dark) { html { background:#000000; } }
@@ -222,7 +222,7 @@ html body:is(.dark,.v3-dark) :is(#icuRoot,.icu-modal,.icu-tour) {
 }
 
 /* Home declares its own teal/green tokens in redesign-system.css and
-   today-history.css; pin every one of them to the neutral scale in dark mode.
+   today-history.css; pin every one of them to the emerald scale in dark mode.
    The hero/banner artwork is desaturated so no teal wash remains. */
 html body.dark #homeV2#homeV2.rnav,
 html body.v3-dark #homeV2#homeV2.rnav {
@@ -233,22 +233,22 @@ html body.v3-dark #homeV2#homeV2.rnav {
   --hrf-card:#0c0c0e;
   --hrf-line:#303034;
   --hrf-hair:rgba(255,255,255,.11);
-  --hrf-tool1:#161618;
+  --hrf-tool1:#052e22;
   --hrf-tool2:#0c0c0e;
-  --hrf-deep:#f4f4f5;
-  --hrf-green:#f4f4f5;
-  --hrf-mint:#f4f4f5;
+  --hrf-deep:#34d399;
+  --hrf-green:#10b981;
+  --hrf-mint:#6ee7b7;
   --hrf-h0:#000000;
   --hrf-h1:#000000;
   --hrf-h2:#0c0c0e;
   --hrf-date:#a6a6ad;
-  --hrf-first1:#1c1c1f;
-  --hrf-first2:#111113;
-  --hrf-firstb:#303034;
+  --hrf-first1:#064e3b;
+  --hrf-first2:#022c22;
+  --hrf-firstb:#065f46;
   --hrf-firstink:#f4f4f5;
-  --hrf-b1:#111113;
-  --hrf-b2:#1c1c1f;
-  --hrf-b3:#26262a;
+  --hrf-b1:#022c22;
+  --hrf-b2:#065f46;
+  --hrf-b3:#047857;
   --hrf-ring:#000000;
   --hrf-sh:rgba(0,0,0,.55);
   --hrf-card-sh:0 1px 2px rgba(0,0,0,.4);
@@ -265,16 +265,16 @@ html body.dark #homeV2#homeV2.rnav .hrf-banner::after,
 html body.v3-dark #homeV2#homeV2.rnav .hrf-banner::after { filter:grayscale(1); }
 html body.dark #homeV2#homeV2.rnav .hrf-banner .th-face,
 html body.v3-dark #homeV2#homeV2.rnav .hrf-banner .th-face {
-  background:linear-gradient(118deg,#09090b 0%,#161618 55%,#26262a 100%);
+  background:linear-gradient(118deg,#022c22 0%,#065f46 55%,#047857 100%);
 }
 html body.dark #homeV2#homeV2.rnav .hrf-banner .th-face-ey,
-html body.v3-dark #homeV2#homeV2.rnav .hrf-banner .th-face-ey { color:#d4d4d8; }
+html body.v3-dark #homeV2#homeV2.rnav .hrf-banner .th-face-ey { color:#a7f3d0; }
 html body.dark #thSheet,
 html body.v3-dark #thSheet {
   --th-bg:#000000; --th-ink:#f4f4f5; --th-muted:#a6a6ad; --th-line:#303034;
-  --th-acc:#e4e4e7; --th-in-bg:#1c1c1f; --th-in-ink:#f4f4f5;
+  --th-acc:#34d399; --th-in-bg:#052e22; --th-in-ink:#f4f4f5;
 }
-/* Refined inner screens hard-code teal fills/text; neutralise in dark mode. */
+/* Refined inner screens hard-code teal fills/text; use emerald in dark mode. */
 html.smd-refined body.dark > :not(#homeV2) .settings-done,
 html.smd-refined body.dark > :not(#homeV2) .hv-seg button.on,
 html.smd-refined body.dark > :not(#homeV2) .db-btab.on,
@@ -282,4 +282,4 @@ html.smd-refined body.dark > :not(#homeV2) .mc-cat.on,
 html.smd-refined body.v3-dark > :not(#homeV2) .settings-done,
 html.smd-refined body.v3-dark > :not(#homeV2) .hv-seg button.on,
 html.smd-refined body.v3-dark > :not(#homeV2) .db-btab.on,
-html.smd-refined body.v3-dark > :not(#homeV2) .mc-cat.on { background:#26262a !important; color:#f4f4f5 !important; }
+html.smd-refined body.v3-dark > :not(#homeV2) .mc-cat.on { background:#065f46 !important; color:#ecfdf5 !important; }
