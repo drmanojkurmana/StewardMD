@@ -201,3 +201,14 @@ test("AI query call only when no kbTopic/query: digits in reply rejected", async
     assert.equal(papers.length, 1);
   } finally { globalThis.fetch = realFetch; }
 });
+
+test("a short alias never pulls in another disease's paper", async () => {
+  const { usableNames, nameInText } = await import(new URL("../functions/_maik_evidence.js", import.meta.url));
+  assert.deepEqual(usableNames(["acute gastroenteritis", "age", "dysentery"]), ["acute gastroenteritis", "dysentery"]);
+  assert.deepEqual(usableNames(["gerd"]), ["gerd"], "kept when it is the only name");
+  assert.equal(nameInText("age", "Management of acute pulmonary embolism"), false);
+  assert.equal(nameInText("burn", "Outcomes of dermal substitutes in burns"), true);
+  assert.equal(nameInText("thyroidism", "Hypothyroidism and hyperthyroidism"), false);
+  assert.equal(nameInText("mecfs", "ME/CFS care"), false);
+  assert.equal(nameInText("me/cfs", "Guideline on ME/CFS: diagnosis"), true);
+});

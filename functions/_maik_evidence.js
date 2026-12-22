@@ -29,6 +29,17 @@ export function cleanPhrase(s, maxWords) {
   while (words.length > 1 && TAIL_DROP.has(words[words.length - 1])) words.pop();
   return words.slice(0, maxWords || 8).join(" ");
 }
+/* Short names mean other things ("AGE" for gastroenteritis is also in "management" and "gestational age"), so they
+ * are used only when a condition has no longer name, and a name must stand as whole words. */
+export function usableNames(names) {
+  const list = (names || []).filter(Boolean), long = list.filter((n) => n.length > 4);
+  return long.length ? long : list;
+}
+export function nameInText(name, text) {
+  const n = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (!n) return false;
+  return new RegExp("\\b" + n + "(?:s|es)?\\b").test(String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " "));
+}
 function cleanList(list, cap) {
   const out = [], seen = new Set();
   (Array.isArray(list) ? list : []).forEach((x) => { const p = cleanPhrase(x, 8); if (p && !seen.has(p)) { seen.add(p); out.push(p); } });
@@ -70,7 +81,7 @@ export async function resolveEvidenceQuery(env, topic, opts) {
   if (!condition && opts.question) condition = cleanPhrase(opts.question, 6);
   if (!focus) focus = focusFromQuestion(opts.question != null ? opts.question : topic);
   const phrases = [];
-  [condition].concat(aliases).forEach((p) => { if (p && phrases.indexOf(p) < 0) phrases.push(p); });
+  usableNames([condition].concat(aliases)).forEach((p) => { if (p && phrases.indexOf(p) < 0) phrases.push(p); });
   return { phrases, focus, condition };
 }
 function phraseGroup(phrases, pubmed) {
@@ -282,12 +293,12 @@ export async function fetchEvidencePapers(env, topic, opts) {
   const ranked = merged.filter((p) => {
     const hay = ((p.title || "") + " " + (p.abstract || "")).toLowerCase();
     if (!phrases.length) return !resolved.focus || hay.indexOf(resolved.focus) >= 0;
-    if (phrases.some((ph) => hay.indexOf(ph) >= 0)) return true;
+    if (phrases.some((ph) => nameInText(ph, hay))) return true;
     // Keyword-topic callers (research) pass a word set, not one name: keep papers hitting any of it
     // (the caller applies its own on-topic filter; ranking still puts full-phrase titles first).
     return gateWords.some((w) => hay.indexOf(w) >= 0);
   })
-    .map((p) => ({ paper: p, phraseInTitle: phrases.some((ph) => (p.title || "").toLowerCase().indexOf(ph) >= 0) ? 1 : 0, tier: pubTypeTier(p.pubTypes), year: parseInt(p.year, 10) || 0, idx: p._idx }));
+    .map((p) => ({ paper: p, phraseInTitle: phrases.some((ph) => nameInText(ph, p.title)) ? 1 : 0, tier: pubTypeTier(p.pubTypes), year: parseInt(p.year, 10) || 0, idx: p._idx }));
   ranked.sort((a, b) => (b.phraseInTitle - a.phraseInTitle) || (b.tier - a.tier) || (b.year - a.year) || (a.idx - b.idx));
   if (!ranked.length) {
     if (!timedOut && efetchError && !ncbiPapers.length && !epmcPapers.length) throw efetchError;
@@ -364,9 +375,9 @@ export function protocolPaperEntries(index, protocolId) {
 export function paperTitleMatchesCondition(title, phrases) {
   const t = String(title || "").toLowerCase();
   if (!t || !Array.isArray(phrases) || !phrases.length) return false;
-  return phrases.some((ph) => {
+  return usableNames(phrases).some((ph) => {
     const p = String(ph || "").toLowerCase().trim();
-    return p.length >= 3 && t.indexOf(p) >= 0;
+    return p.length >= 3 && nameInText(p, t);
   });
 }
 /* One efetch call for the stored PMIDs. Stored meta fills any field the XML

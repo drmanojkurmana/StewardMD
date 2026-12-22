@@ -15,7 +15,7 @@
 import { readFile, writeFile, rename } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { parsePubmedXml } from "../functions/_pubmed.js";
-import { cleanPhrase, pubTypeTier, last10YearMinYear } from "../functions/_maik_evidence.js";
+import { cleanPhrase, pubTypeTier, last10YearMinYear, usableNames, nameInText } from "../functions/_maik_evidence.js";
 
 const EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
 const UA = "StewardMD/1.0 (+https://stewardmd.in)";
@@ -61,7 +61,7 @@ function phrasesFor(proto) {
     const c = cleanPhrase(p, 8);
     if (c && !seen.has(c)) { seen.add(c); out.push(c); }
   });
-  return out.slice(0, 4);
+  return usableNames(out).slice(0, 4);
 }
 
 function primaryPubType(pubTypes) {
@@ -91,7 +91,7 @@ async function papersForProtocol(proto) {
     if (!r || !r.title) return;
     const title = String(r.title).replace(/\s+/g, " ").replace(/\.$/, "").trim();
     // A paper counts only if the condition is in its title.
-    if (!phrases.some((ph) => title.toLowerCase().indexOf(ph) >= 0)) return;
+    if (!phrases.some((ph) => nameInText(ph, title))) return;
     const pubTypes = (r.pubTypes || []).map((x) => String(x || "").trim()).filter(Boolean);
     kept.push({
       pmid: String(id),
