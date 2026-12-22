@@ -113,3 +113,402 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   BATCH 6 — Antibiogram (#abgOverlay: spectrum grid + v2 tabs/sheets)
+   Measurement only: spacing / radius / type / touch. No colour,
+   background, shadow or backdrop. Runtime-injected styles
+   (antibiogram.js / antibiogram-v2.js) load after this file and the
+   incumbent already escalates to html #abgOverlay.abg-pro.abg
+   :not(#_):not(#_) (3 IDs), so every rule here is triple-ID scoped:
+   html body #abgOverlay#abgOverlay#abgOverlay. No !important: the
+   incumbent !important rules are colour/border only and left alone.
+   STICKY: grid header offsets (--abg-r1/--abg-r2/--abg-hd-h) are
+   measured at runtime by syncStickyHeaderOffsets(), but matrix cell /
+   header / row-header geometry is deliberately NOT touched here —
+   dense data grid, scroll-padding-left:160px is coupled to the
+   124-154px row-header column. Chrome around it only.
+   Large serif title (34px) kept as a display exception.
+   ===================================================================== */
+
+/* ---- Header: 16px margin, 48px round back/reset, aligned title ---- */
+html body #abgOverlay#abgOverlay#abgOverlay .abg-top{
+  column-gap:var(--smd-space-12);
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8))
+          var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-ttl-wrap{ padding:0; }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-subttl{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-back,
+html body #abgOverlay#abgOverlay#abgOverlay .abg-reset-btn{
+  width:var(--smd-touch); height:var(--smd-touch); min-width:var(--smd-touch);
+  padding:0; border-radius:var(--smd-radius-pill);
+}
+
+/* ---- Text tabs: 48px hit, 24px gaps, underline design kept ---- */
+html body #abgOverlay#abgOverlay#abgOverlay .abg-tabs{
+  margin:var(--smd-space-8) 0 0; padding:0 var(--smd-margin-screen);
+  gap:var(--smd-space-24);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-tab{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) 0;
+  font-size:15px; line-height:20px;
+}
+@media (min-width:700px){
+  html body #abgOverlay#abgOverlay#abgOverlay .abg-tabs{
+    padding:0 var(--smd-margin-screen); gap:var(--smd-space-32);
+  }
+}
+
+/* ---- Body: one margin (16 phone / 24 >=600px via token) ---- */
+html body #abgOverlay#abgOverlay#abgOverlay .abg-body{
+  padding:var(--smd-space-12) var(--smd-margin-screen)
+          calc(var(--smd-space-32) + env(safe-area-inset-bottom,0px));
+}
+@media (orientation:landscape) and (max-height:560px){
+  /* incumbent spectrum landscape: chrome hidden, safe-area sides */
+  html body #abgOverlay#abgOverlay#abgOverlay.abg-on-spectrum #abgBody{
+    padding-top:var(--smd-space-4);
+    padding-left:env(safe-area-inset-left,0px);
+    padding-right:env(safe-area-inset-right,0px);
+  }
+}
+
+/* ---- Search + family filters: 48px targets, 16px input type ---- */
+html body #abgOverlay#abgOverlay#abgOverlay .abg-filter-bar{
+  gap:var(--smd-space-8); margin-bottom:var(--smd-space-12);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-search-box{
+  gap:var(--smd-space-8); min-height:var(--smd-touch);
+  padding:0; border-radius:0;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-search-icon svg{ width:20px; height:20px; }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-search-input{
+  font-size:16px; line-height:22px; padding:0;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-search-clear{
+  width:var(--smd-touch); height:var(--smd-touch); border-radius:var(--smd-radius-pill);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-filter-pills{
+  gap:var(--smd-space-24); padding:var(--smd-space-8) 0 var(--smd-space-4);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-filter-pill{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) 0; gap:var(--smd-space-4);
+  font-size:13px; line-height:16px;
+}
+
+/* ---- Note / summary card: card pad 16, radius 16, type on scale ---- */
+html body #abgOverlay#abgOverlay#abgOverlay .abg-note{
+  margin:0 0 var(--smd-space-12); padding:0;
+  font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sum{
+  padding:var(--smd-card-pad); margin-bottom:var(--smd-card-gap);
+  border-radius:var(--smd-radius-card); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sum-header{
+  gap:var(--smd-space-8); margin-bottom:var(--smd-space-8); padding-right:var(--smd-space-32);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sum-meta-row{
+  gap:var(--smd-space-8); margin-bottom:var(--smd-space-4);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sum-title-text{
+  margin:var(--smd-space-4) 0 0; font-size:16px; line-height:22px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sum-note,
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sum-pathogen-card{
+  gap:var(--smd-space-8); padding:var(--smd-card-pad-compact);
+  margin:var(--smd-space-8) 0; border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sum-pathogen-intrinsic{
+  gap:var(--smd-space-8); padding:var(--smd-card-pad-compact);
+  margin-top:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+  font-size:12px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sum-cov-label{
+  margin:var(--smd-space-8) 0 var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-tags{ gap:var(--smd-space-8); }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-tags em{
+  min-height:36px; padding:var(--smd-space-4) var(--smd-space-12); gap:var(--smd-space-4);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-clear{
+  top:var(--smd-space-8); width:var(--smd-touch); height:var(--smd-touch);
+  border-radius:var(--smd-radius-pill);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-scroll{ margin-top:var(--smd-space-12); }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-legend{
+  gap:var(--smd-space-8) var(--smd-space-12); margin-top:var(--smd-space-12);
+  font-size:12px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-empty-filter{ padding:var(--smd-space-32) var(--smd-space-16); }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-reset-filter-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-20);
+  border-radius:var(--smd-radius-pill); font-size:15px; line-height:20px;
+}
+
+/* ---- Sheets: radius 24, pad 16, 48px close/buttons ---- */
+html body #abgOverlay#abgOverlay#abgOverlay .abg-sheet-grabber{ margin:0 auto var(--smd-space-12); }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-picker-card,
+html body #abgOverlay#abgOverlay#abgOverlay .abg-cell-action-card{
+  padding:var(--smd-space-16) var(--smd-margin-screen)
+          calc(var(--smd-space-24) + env(safe-area-inset-bottom,0px));
+  border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-picker-head{ margin-bottom:var(--smd-space-8); gap:var(--smd-space-12); }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-picker-title,
+html body #abgOverlay#abgOverlay#abgOverlay .abg-cell-action-title{ font-size:17px; line-height:22px; }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-picker-close{
+  width:var(--smd-touch); height:var(--smd-touch); border-radius:var(--smd-radius-pill);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-picker-sub{
+  margin-bottom:var(--smd-space-12); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-picker-list{ gap:var(--smd-card-gap); }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-picker-item{
+  gap:var(--smd-space-12); min-height:56px;
+  padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:15px; line-height:20px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-cell-action-head{
+  margin-bottom:var(--smd-space-12); gap:var(--smd-space-12);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-cell-banner{
+  gap:var(--smd-space-8); padding:var(--smd-card-pad-compact);
+  margin-bottom:var(--smd-space-12); border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-cell-actions{ gap:var(--smd-card-gap); }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-cell-btn-dossier,
+html body #abgOverlay#abgOverlay#abgOverlay .abg-cell-btn-drug,
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-hero-btn,
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-btn-isolate,
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-btn-done{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:0 var(--smd-space-20); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-hero-btn{ margin:var(--smd-space-8) 0; }
+
+/* ---- Dossier sheet ---- */
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-card{
+  padding-top:var(--smd-space-12);
+  border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-head{
+  margin-top:0; padding:var(--smd-space-16) var(--smd-margin-screen);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-meta{
+  gap:var(--smd-space-8); margin-bottom:var(--smd-space-4); padding-right:var(--smd-space-48);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-badge{
+  padding:var(--smd-space-2) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:11px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-gram{ font-size:12px; line-height:16px; }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-title{
+  padding-right:var(--smd-space-48); font-size:17px; line-height:22px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-close{
+  top:var(--smd-space-8); right:var(--smd-space-8);
+  width:var(--smd-touch); height:var(--smd-touch); border-radius:var(--smd-radius-pill);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-body{
+  padding:var(--smd-space-16) var(--smd-margin-screen)
+          calc(var(--smd-space-24) + env(safe-area-inset-bottom,0px));
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-alert{
+  padding:var(--smd-card-pad-compact); margin-bottom:var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-alert-title{
+  gap:var(--smd-space-8); margin-bottom:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-alert-text{ font-size:13px; line-height:18px; }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-section{ padding:var(--smd-space-12) 0; margin:0; }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-sec-h{
+  gap:var(--smd-space-8); margin-bottom:var(--smd-space-8); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-sec-p{ font-size:15px; line-height:22px; }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-regimens{ gap:var(--smd-card-gap); }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-reg-item{
+  padding:var(--smd-card-pad-compact); border-radius:var(--smd-radius-inner);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-reg-ind{
+  margin-bottom:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-reg-drug{ font-size:13px; line-height:18px; }
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-reg-alt{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .abg-dossier-actions{
+  gap:var(--smd-card-gap); margin-top:var(--smd-space-16);
+}
+
+/* =====================================================================
+   v2 tabs (coverage / resistance / sources / import) inside #abgOverlay
+   ===================================================================== */
+html body #abgOverlay#abgOverlay#abgOverlay .v2{ gap:var(--smd-card-gap); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-bar{ gap:var(--smd-space-8); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-lab{
+  margin:var(--smd-space-16) 0 var(--smd-space-8); font-size:12px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-bar .v2-lab{ margin-top:0; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-sel,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-q,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-in{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay textarea.v2-in{
+  padding:var(--smd-space-12); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-chips{ gap:var(--smd-space-8); padding-bottom:var(--smd-space-4); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-chip{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-tools{ gap:var(--smd-space-8); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-seg{
+  padding:var(--smd-space-4); gap:var(--smd-space-4); border-radius:var(--smd-radius-pill);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-seg button{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-meta,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wis,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-card{
+  padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+  font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wis h3,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-card h3{
+  margin:0 0 var(--smd-space-8); font-size:16px; line-height:22px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-card p{
+  margin:var(--smd-space-8) 0; font-size:15px; line-height:22px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-mut{ font-size:13px; line-height:18px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-link,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-back{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) 0;
+  font-size:13px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-h2{ font-size:22px; line-height:28px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-subnav{ margin-bottom:0; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-btn{
+  min-height:var(--smd-touch); margin:var(--smd-space-8) var(--smd-space-8) 0 0;
+  padding:0 var(--smd-space-20); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-acts{ gap:var(--smd-space-8); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-acts .v2-btn{ margin:0; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-empty{
+  padding:var(--smd-space-32) var(--smd-space-16); font-size:15px; line-height:22px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-stats{
+  margin:var(--smd-space-12) 0; border-radius:var(--smd-radius-inner);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-stats>div{ padding:var(--smd-card-pad-compact); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-stats b{ font-size:17px; line-height:22px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-stats span{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-ph{ gap:var(--smd-grid-gutter); padding-bottom:var(--smd-space-4); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-phc{
+  padding:var(--smd-card-pad-compact); border-radius:var(--smd-radius-inner);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-php{ font-size:22px; line-height:28px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-phl{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-phn{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-tw{ border-radius:var(--smd-radius-inner); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-legend{ gap:var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-lg-row{ gap:var(--smd-space-8) var(--smd-space-12); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-lg-keys{ gap:var(--smd-space-8) var(--smd-space-12); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-gh{
+  margin:var(--smd-space-24) 0 var(--smd-space-8); font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-src{ border-radius:var(--smd-radius-inner); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-src button,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-src li>div{
+  min-height:56px; padding:var(--smd-space-12) var(--smd-space-32) var(--smd-space-12) var(--smd-space-16);
+  font-size:15px; line-height:20px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-kind{
+  padding:var(--smd-space-2) var(--smd-space-8); margin-left:var(--smd-space-4);
+  border-radius:var(--smd-radius-pill); font-size:11px; line-height:16px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wrow{ gap:var(--smd-grid-gutter); margin-top:var(--smd-space-8); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wl{ gap:var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-chk{
+  gap:var(--smd-space-8); margin-top:var(--smd-space-8); min-height:var(--smd-touch);
+  font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wres{ margin-top:var(--smd-space-12); font-size:15px; line-height:22px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wbig{ font-size:22px; line-height:28px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wtab{ margin-top:var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wtab th,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wtab td{ padding:var(--smd-space-8) 0; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wtab th+th,
+html body #abgOverlay#abgOverlay#abgOverlay .v2-wtab td+td{ padding-left:var(--smd-space-12); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-rank{ margin-top:var(--smd-space-16); }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-rankh{ gap:var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-rk{ margin:var(--smd-space-8) 0; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-rk li{ gap:0 var(--smd-space-8); padding:var(--smd-space-8) 0; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-reasons{ margin:var(--smd-space-8) 0 0; }
+html body #abgOverlay#abgOverlay#abgOverlay .v2-reasons li{
+  gap:var(--smd-space-12); padding:var(--smd-space-8) 0; font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-more{
+  margin-top:var(--smd-space-16); padding-top:var(--smd-space-12);
+}
+html body #abgOverlay#abgOverlay#abgOverlay .v2-more>summary{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) 0 var(--smd-space-12) var(--smd-space-20);
+  font-size:13px; line-height:18px;
+}
+html body #abgOverlay#abgOverlay#abgOverlay #v2File{ margin-top:var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #abgOverlay#abgOverlay#abgOverlay #v2File::file-selector-button{
+  min-height:var(--smd-touch); margin-right:var(--smd-space-12);
+  padding:0 var(--smd-space-16); border-radius:var(--smd-radius-pill);
+  font-size:13px; line-height:16px;
+}
+
+/* ---- v2 sheet (#abgV2Sheet lives outside #abgOverlay: double-ID) ---- */
+html body #abgV2Sheet#abgV2Sheet .v2-sh{
+  padding:var(--smd-space-16) var(--smd-margin-screen)
+          calc(var(--smd-space-24) + env(safe-area-inset-bottom,0px));
+  border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0;
+  font-size:15px; line-height:22px;
+}
+html body #abgV2Sheet#abgV2Sheet .v2-shh{ gap:var(--smd-space-12); font-size:17px; line-height:22px; }
+html body #abgV2Sheet#abgV2Sheet .v2-x{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-16);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #abgV2Sheet#abgV2Sheet .v2-sh h4{
+  margin:var(--smd-space-24) 0 var(--smd-space-8); font-size:12px; line-height:16px;
+}
+html body #abgV2Sheet#abgV2Sheet .v2-parts li{ padding:var(--smd-space-12) 0; }
+html body #abgV2Sheet#abgV2Sheet .v2-note{
+  margin:var(--smd-space-12) 0; padding:var(--smd-card-pad-compact);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body #abgV2Sheet#abgV2Sheet .v2-big{
+  margin:var(--smd-space-12) 0 var(--smd-space-4);
+  padding:var(--smd-space-8) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:22px; line-height:28px;
+}
+html body #abgV2Sheet#abgV2Sheet .v2-btn{
+  min-height:var(--smd-touch); margin:var(--smd-space-8) var(--smd-space-8) 0 0;
+  padding:0 var(--smd-space-20); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
