@@ -8,7 +8,9 @@ import { startRig, unzip } from "./research-atoz-lib.mjs";
 const kind = process.argv[2] || "cohort";
 const CASE = kind === "case" || kind === "case-series";
 const REVIEW = kind === "sr";
+const THESIS = kind === "thesis";
 const TITLES = {
+  thesis: "Kidney function after a clinic pathway: thesis to paper",
   sr: "Vaccine against placebo in adults: a systematic review and meta-analysis",
   case: "Raised liver enzymes after a herbal remedy: a case report",
   "case-series": "Raised liver enzymes after a herbal remedy: a case series of five patients",
@@ -179,7 +181,7 @@ try {
   did(await r.tap('[data-rmd="start-create"]'), "creates the project");
   ok(await r.until("(SMD_RESEARCH.store.getActiveProject()||{}).title===" + JSON.stringify(TITLES[kind]) + "&&!!SMD_RESEARCH.store.getActiveProject().serverId"), "project is saved on the server");
   const steps = await r.ev("SMD_RESEARCH.journeyFor(SMD_RESEARCH.store.getActiveProject())");
-  ok(steps.includes("iec") === !REVIEW, "the steps include Ethics only when patients are studied", steps.join(","));
+  ok(steps.includes("iec") === (!REVIEW && !THESIS), "the steps include Ethics only when patients are studied", steps.join(","));
 
   // Wrong order first: Submit before anything exists must guide, not crash.
   await openSubmit();
@@ -205,9 +207,19 @@ try {
   }
   if (steps.includes("masterchart")) await chart(data);
   if (REVIEW) await review();
+  if (THESIS) {
+    const b64 = await r.ev("(function(){var u=SMD_RESEARCH.docxFromSections('Kidney function after a clinic pathway: a cohort study',[{id:'introduction',heading:'Introduction',text:'Kidney decline is common in our clinic.'},{id:'methods',heading:'Methods',text:'We followed 60 adults for one year. SECRET-MARKER-77.'},{id:'results',heading:'Results',text:'Progression was seen in 16 of 60 patients.'},{id:'discussion',heading:'Discussion',text:'The study was small.'}]);var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)})()");
+    await r.go("thesis");
+    did(await r.upload('input[type="file"]', [{ name: "My Thesis final.docx", data: Buffer.from(b64, "base64") }]), "uploads the thesis");
+    ok(await r.until("/Thesis read/.test(document.querySelector('#rmdScreenBody').innerText)", 15000), "the thesis is read");
+    const says = await body(), sent = r.api.some((a) => a.req.includes("SECRET-MARKER-77"));
+    ok(!sent && /stays on this phone/.test(says), "the screen tells the truth about where the thesis text goes (sent: " + sent + ")", says.slice(0, 400));
+    for (const s of ["thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs"]) { await r.go(s); await r.sleep(300); ok(!/not available|went wrong/i.test(await body()), "opens " + s); }
+  }
 
   const intro = sentences(["This problem is common in our hospital.", "Earlier reports are few and mostly small.", "Doctors here need local figures to plan care.", "We therefore looked at our own patients."], 20);
   const disc = sentences(["Our figures are from one hospital.", "The number of patients was small, so the intervals are wide.", "Other differences between patients may explain part of the finding.", "The result may not apply to other hospitals.", "A larger study is needed."], 35);
+  if (THESIS) await writeSection("results", "Progression was seen in 16 of 60 patients (26.7%). It was seen in 6 of 30 patients on the pathway and 10 of 30 patients on usual care.");
   if (CASE) {
     await writeSection("abstract", "Background: Herbal remedies can injure the liver. Case: We describe raised liver enzymes after a herbal powder. Conclusion: Ask every patient about herbal remedies.");
     await writeSection("introduction", intro);
@@ -223,7 +235,7 @@ try {
     await writeSection("discussion", disc);
     const after = (await state()).find((s) => s[0] === "results");
     ok(!!before && after[1] === before[1], "typing other sections never changes the computed Results");
-    if (!REVIEW) for (const cell of expectedCells(data.rows)) ok(after[1].includes(cell), "Results has the recounted figure " + cell, after[1].slice(0, 700));
+    if (!REVIEW && !THESIS) for (const cell of expectedCells(data.rows)) ok(after[1].includes(cell), "Results has the recounted figure " + cell, after[1].slice(0, 700));
   }
 
   await r.go("manuscript"); await r.sleep(400);
@@ -276,7 +288,7 @@ try {
     ok(!bad, "no placeholders, invented numbers or app wording in the files", bad ? bad[0] + " in " + all.slice(Math.max(0, bad.index - 60), bad.index + 60) : "");
     ok(/A Sharma/.test(docs["1-manuscript.docx"]) && /A Sharma/.test(docs["3-title-page.docx"]) && /asharma@example\.org/.test(docs["4-cover-letter.docx"]), "the doctor's own names are used");
     ok((REVIEW ? /published reports only/ : /IEC\/GMCH\/2026\/118/).test(docs["5-statements.docx"]), "the ethics line in the statements is the real one", docs["5-statements.docx"].slice(0, 400));
-    if (!CASE) for (const cell of REVIEW ? pooledRR() : expectedCells(data.rows)) ok(docs["1-manuscript.docx"].includes(cell), "the Word file has the recounted figure " + cell);
+    if (!CASE) for (const cell of REVIEW ? pooledRR() : THESIS ? ["16 of 60"] : expectedCells(data.rows)) ok(docs["1-manuscript.docx"].includes(cell), "the Word file has the recounted figure " + cell);
     if (kind === "trial") ok(/CTRI\/2026\/03\/012345/.test(docs["4-cover-letter.docx"]), "the trial number is in the cover letter");
     ok(files["2-manuscript.pdf"].subarray(0, 5).toString() === "%PDF-", "the PDF opens as a PDF");
   }

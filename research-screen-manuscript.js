@@ -8073,7 +8073,7 @@
     }
     /* A thesis turned into a paper is judged as a paper: no thesis length,
      * plagiarism form or uploaded sheet is needed. */
-    var toArticle = /thesis to journal/i.test(String(pObj.studyType || pObj.study_type || ""));
+    var toArticle = readThesisMode(manPid) !== true && !!SMD.journeyFor && (SMD.journeyFor(pObj) || [])[0] === "thesis";
     var isThesisMode = !toArticle && (readThesisMode(manPid) === true || !!(mObj && mObj._fromThesis) || /thesis/i.test(String(pObj.studyType || pObj.study_type || "")));
     var activeOpt = getActiveDraftOption();
     var artType = resolveSafeArticleType(mObj, null, pObj, activeOpt);
@@ -8199,7 +8199,7 @@
       searchThroughDate: mObj.searchThroughDate || "",
       executedAt: mObj.executedAt || "",
       requireDocumentDepth: !isDemo && Array.isArray(renderedSecs) && renderedSecs.length > 0,
-      studyType: isThesisMode ? "thesis" : (mObj.studyType || pObj.studyType || pObj.study_type || ""),
+      studyType: isThesisMode ? "thesis" : toArticle ? "original article" : (mObj.studyType || pObj.studyType || pObj.study_type || ""),
       refCount: orderedReferences(mObj).length,
       prismaCounts: mObj.prismaCounts || ((mObj.searchExports && mObj.screeningRecords && SMD.datasetEngine && typeof SMD.datasetEngine.computePrismaFromRecords === "function") ? SMD.datasetEngine.computePrismaFromRecords(mObj.searchExports, mObj.screeningRecords) : undefined),
       searchExports: mObj.searchExports,
@@ -8948,19 +8948,21 @@
         if (!hasDecl) full = extendPlain(full, { sections: (full.sections || []).concat([{ id: "declarations", heading: "Declarations", level: 1, text: "Author contributions: " + d.credit + "\n" + decl.text }]) });
         var reg = records.registration && (records.registration.ctriNumber || records.registration.number);
         var title = effectiveManTitle(full) || full.title || proj.title;
+        var typeLabel = /thesis/i.test(proj.studyType || "") ? "Original article" : (proj.studyType || "");
         var letter = SUB.coverLetter({
           title: title, journal: opts.journal, date: new Date().toISOString().slice(0, 10), editor: "Editor-in-Chief",
-          studyType: proj.studyType || "", registration: reg || "", authors: d.authors, corresponding: d.corresponding, declarations: decl.text
+          studyType: typeLabel, registration: reg || "", authors: d.authors, corresponding: d.corresponding, declarations: decl.text
         });
         var plain = { submissionMode: true, suppressDisclosure: true, academicStyle: { suppressDisclosure: true } };
         var enc = new G.TextEncoder();
         function doc(name, heading, text) { return { name: name, data: buildDocxBytes({ title: heading, sections: [{ id: "body", heading: "", text: text }] }, plain) }; }
-        var extras = applyThesisInstitutionalExtras(full, proj, extendPlain(got[0] || {}, { submissionMode: true, suppressDisclosure: true }));
+        /* A journal package never carries the college thesis cover. */
+        var extras = extendPlain(got[0] || {}, { submissionMode: true, suppressDisclosure: true });
         extras.academicStyle = extendPlain(extras.academicStyle || {}, { suppressDisclosure: true });
         var files = [
           { name: "1-manuscript.docx", data: buildDocxBytes(full, extras) },
           { name: "2-manuscript.pdf", data: buildPdfBytesFromManuscript(full, extendPlain(extras, { forPdf: true })) },
-          doc("3-title-page.docx", "Title page", ["Title: " + title, "Authors: " + d.authors, "Affiliations: " + d.affiliations, "Corresponding author: " + d.corresponding, "Study type: " + (proj.studyType || ""), "Author contributions: " + d.credit].join("\n\n")),
+          doc("3-title-page.docx", "Title page", ["Title: " + title, "Authors: " + d.authors, "Affiliations: " + d.affiliations, "Corresponding author: " + d.corresponding, "Study type: " + typeLabel, "Author contributions: " + d.credit].join("\n\n")),
           doc("4-cover-letter.docx", "Cover letter", letter.body.replace(/\n/g, "\n\n")),
           doc("5-statements.docx", "Statements", decl.text.replace(/\n/g, "\n\n"))
         ];
