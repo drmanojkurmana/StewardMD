@@ -1022,7 +1022,7 @@
       "#researchMD .rmd-doc-btn { appearance: none; min-height: 44px; min-width: 44px; padding: 8px 12px; border: 1px solid var(--rmd-line, #e5ddce); border-radius: 8px; background: var(--rmd-panel, #fffdf9); color: var(--rmd-ink, #111c44); font: 600 13px/1.2 var(--rmd-f, system-ui, sans-serif); display: inline-flex; align-items: center; justify-content: center; gap: 4px; touch-action: manipulation; cursor: pointer; transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease-out; }",
       "#researchMD .rmd-doc-btn:active { transform: scale(0.97); }",
       "#researchMD .rmd-doc-btn[aria-pressed=\"true\"] { background: var(--rmd-acc-soft, #e4e9f8); color: var(--rmd-acc, #1b41bf); border-color: var(--rmd-acc, #1b41bf); }",
-      "#researchMD .rmd-doc-btn-primary { background: var(--rmd-acc, #1b41bf); border-color: transparent; color: #fff; }",
+      "#researchMD .rmd-doc-btn-primary { background: var(--rmd-acc-grad, #1b41bf); border-color: transparent; color: #fff; }",
       "#researchMD .rmd-doc-btn[disabled] { opacity: 0.45; cursor: default; transform: none; }",
       "#researchMD .rmd-doc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px solid var(--rmd-line, #e5ddce); border-bottom: 1px solid var(--rmd-line, #e5ddce); background: var(--rmd-panel, #fffdf9); position: sticky; top: 0; z-index: 5; }",
       "#researchMD .rmd-doc-group { display: flex; flex-wrap: wrap; gap: 6px; padding-right: 6px; border-right: 1px solid var(--rmd-line, #e5ddce); }",
@@ -2033,6 +2033,19 @@
         } catch (e) {}
         el.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
         el.className = (el.className || "") + " rmd-doc-target";
+        /* Put the cursor in the box, at the end, so the doctor can type at once. */
+        var box = el.querySelector ? el.querySelector("[data-doc-body]") : null;
+        if (box && typeof box.focus === "function") {
+          box.focus({ preventScroll: true });
+          var sel = G.getSelection && G.getSelection();
+          if (sel && D.createRange) {
+            var range = D.createRange();
+            range.selectNodeContents(box);
+            range.collapse(false);
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        }
         setTimeout(function () {
           el.className = String(el.className || "").replace(/\s*rmd-doc-target/g, "");
         }, 1400);

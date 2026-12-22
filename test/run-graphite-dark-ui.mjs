@@ -28,11 +28,11 @@ try{
  const themes=JSON.parse(await ev(`JSON.stringify(['blue','ocean','tiranga','amber','slate','contrast'].map(t=>{document.documentElement.dataset.theme=t;const s=getComputedStyle(document.body);return [s.getPropertyValue('--paper').trim(),s.getPropertyValue('--panel').trim()]}))`));
  ok(themes.every(x=>x[0]==='#000000'&&x[1]==='#0c0c0e'),'Graphite remains consistent across accent preferences');
  const accent=JSON.parse(await ev(`JSON.stringify((()=>{const g=k=>getComputedStyle(document.body).getPropertyValue(k).trim();document.documentElement.removeAttribute('data-theme');const classic={teal:g('--teal'),rds:g('--rds-primary'),hi:g('--sphere-hi'),mid:g('--sphere-mid')};document.documentElement.dataset.theme='blue';const blue={teal:g('--teal'),rds:g('--rds-primary'),rds2:g('--rds-primary-2'),hi:g('--sphere-hi'),mid:g('--sphere-mid')};document.documentElement.dataset.theme='ocean';const ocean={hi:g('--sphere-hi')};document.documentElement.removeAttribute('data-theme');return {classic,blue,ocean}})()`));
- ok(accent.classic.teal==='#e4e4e7'&&accent.classic.rds==='#e4e4e7','default dark accent is neutral white/grey, no teal/green');
- ok(accent.classic.hi==='#e4e4e7'&&accent.classic.mid==='#3f3f46','default dark sphere tokens are neutral');
- ok(accent.blue.teal==='#e4e4e7','saved theme cannot reintroduce a coloured accent in dark mode');
- ok(accent.blue.rds==='#e4e4e7'&&accent.blue.rds2==='#3f3f46'&&accent.blue.hi==='#e4e4e7'&&accent.blue.mid==='#3f3f46','spheres stay neutral in dark mode');
- ok(accent.ocean.hi==='#e4e4e7','ocean theme cannot reintroduce teal in dark mode');
+ ok(accent.classic.teal==='#34d399'&&accent.classic.rds==='#34d399','default dark accent is emerald, no teal');
+ ok(accent.classic.hi==='#34d399'&&accent.classic.mid==='#059669','default dark sphere tokens are emerald');
+ ok(accent.blue.teal==='#34d399','saved theme cannot reintroduce teal in dark mode');
+ ok(accent.blue.rds==='#34d399'&&accent.blue.rds2==='#065f46'&&accent.blue.hi==='#34d399'&&accent.blue.mid==='#059669','spheres stay emerald in dark mode');
+ ok(accent.ocean.hi==='#34d399','ocean theme cannot reintroduce teal in dark mode');
  await ev(`document.documentElement.removeAttribute('data-theme')`);
  const status=JSON.parse(await ev(`JSON.stringify(['--red','--orange','--yellow','--green'].map(k=>getComputedStyle(document.body).getPropertyValue(k).trim()))`));
  ok(JSON.stringify(status)===JSON.stringify(['#e85070','#f07040','#f0c060','#4dd68c']),'clinical status colors are preserved');

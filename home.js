@@ -9964,7 +9964,25 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var _hasImg = false; try { _hasImg = !!(window.__MAIK_IMAGES.attached().length || window.__MAIK_IMAGES.cloudPending().length); } catch (e) {}
           if (!_kbOn && !_write && !active && !_hasImg && window.MaiKKB && maikKB() && maikKbPreviewOn()) {
             var _pvKB = _strictKB();
-            if (_pvKB) { _pvKB.ask = true; finishKB(_pvKB, pkg, "preview"); return; }
+            // The card is general, not about this patient, so it is never shown unasked (owner, 2026-12-22):
+            // offer Show card / Write answer; "Don't ask next time" saves the pick in smd_maik_kb_pick.
+            var _kbPick = ""; try { _kbPick = localStorage.getItem("smd_maik_kb_pick") || ""; } catch (e) {}
+            if (_pvKB && _kbPick === "card") { _pvKB.ask = true; finishKB(_pvKB, pkg, "preview"); return; }
+            if (_pvKB && _kbPick !== "write") { _kbOffer(_pvKB); return; }
+          }
+          function _kbOffer(kb) {
+            _streamStarted = true; _clearStages();
+            var h = _live();
+            h.innerHTML = '<div class="maik-refine maik-ask maik-kboffer"><div class="maik-refine-lbl">A StewardMD Knowledge Base card matches this question. It is general guidance, not specific to your patient.</div>' +
+              '<div class="maik-followups"><button type="button" class="maik-fu" style="min-height:48px" data-kb-show="1">Show card</button>' +
+              '<button type="button" class="maik-fu" style="min-height:48px" data-maik-write="' + maikEscH(question) + '" data-depth="' + maikEscH(depth || "") + '" data-topic="' + maikEscH(topicLabel || "") + '">Write answer</button></div>' +
+              '<label style="display:flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;font-size:13px;cursor:pointer"><input type="checkbox" data-kb-remember style="width:20px;height:20px"> Don\'t ask next time</label></div>';
+            var remember = function (pick) { try { var cb = h.querySelector("[data-kb-remember]"); if (cb && cb.checked) localStorage.setItem("smd_maik_kb_pick", pick); } catch (e) {} };
+            var show = h.querySelector("[data-kb-show]"), wr = h.querySelector("[data-maik-write]");
+            if (show) show.addEventListener("click", function () { if (_maikBusy) return; remember("card"); kb.ask = true; finishKB(kb, pkg, "preview"); });
+            if (wr) wr.addEventListener("click", function () { remember("write"); });   // the chat-body handler then runs the model
+            _maikDone = true; clearTimeout(_maikTO); _maikBusy = false; maikSetSendMode(false);
+            try { scroll(); } catch (e) {}
           }
           // ── V4 — the UNIVERSAL SEMANTIC ROUTER runs on EVERY query (cached): parse the medical meaning
           // → canonical concept + intent → deterministic KB retrieval keyed on that concept; genuine

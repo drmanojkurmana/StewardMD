@@ -87,6 +87,9 @@ function cleanComment(txt, ref) {
   if (txt.startsWith("//") && (!out.startsWith("//") || /\n/.test(out))) return txt;
   return out;
 }
+// PDF objects ("/Type /Catalog /Pages 2 0 R") and CSS selectors read like page numbers and book names. Cutting
+// them broke three PDF exports on phones (2026-12-22), so strings of code are left alone.
+const CODE_STRING = /\/Type\s*\/(Catalog|Pages?)\b|\]\s*\.[\w-]+\s*\{/;
 // ── JS string-literal lexer ────────────────────────────────────────────────────────────────────────
 function rewriteJsStrings(src, ref) {
   let out = "", i = 0, n = src.length, lastSig = "", changed = 0;
@@ -107,7 +110,7 @@ function rewriteJsStrings(src, ref) {
       while (j < n && src[j] !== c && src[j] !== "\n") { if (src[j] === "\\") j++; j++; }
       const raw = src.slice(i + 1, j);
       let body = raw;
-      if (E.hasBooks(raw.replace(/\\'/g, "'"))) {
+      if (!CODE_STRING.test(raw) && E.hasBooks(raw.replace(/\\'/g, "'"))) {
         const plain = raw.replace(/\\'/g, "'");
         const cleaned = cleanString(plain, ref);
         if (cleaned !== plain) { body = c === "'" ? cleaned.replace(/(^|[^\\])'/g, "$1\\'") : cleaned.replace(/(^|[^\\])"/g, '$1\\"'); changed++; }

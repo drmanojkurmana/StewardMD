@@ -5,6 +5,16 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-22 · ResearchMD: one readiness list, one submission package
+- **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
+  package (one ZIP). The old JSON package button opens Submit. The answers on Submit replace older declarations inside the
+  packaged paper. Real projects never get a made-up manuscript number, DOI or statement; tutorials get no package.
+- **Why.** Two readiness systems disagreed, so a beginner could never reach a package (Sim B). Case reports, reviews and
+  theses had gates they could not pass.
+- **Also.** A repeat reference is stored and flagged as a duplicate, not skipped, so PRISMA counts are true.
+- **Trade-off.** Payments, pilots (0 of 3) and the clinical and statistician sign-off are still open.
+- **Status.** PR #3207. Proof: `test/run-research-atoz-ui.mjs <kind>` for 11 study types. See [[ResearchMD]].
+
 ## 2026-12-22 · EndoVision 3D: shapes stay in code, one surface per lesion, measured colour
 - **Decision.** The 3D engine (`endolab-gl.js`) was rewritten: each lesion is one surface grown out of the wall, tissue colours are
   fitted to real frames, and the same 3D polyp is drawn over the real video. No Blender, Sculta or FLiTo files ship.

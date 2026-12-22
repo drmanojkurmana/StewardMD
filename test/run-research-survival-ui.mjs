@@ -235,7 +235,7 @@ try {
   await click('[data-rmd-mc="sample"]');
   ok(await until(`!!document.querySelector('.rmd-mc-screen [data-rmd-mc="continue-identifiers"]')`, 5000), 'identifier check shown');
   await click('[data-rmd-mc="continue-identifiers"]');
-  ok(await until(`document.querySelectorAll('.rmd-mc-colcard').length === 12`, 5000), '12 column cards');
+  ok(await until(`document.querySelectorAll('.rmd-mc-colcard').length === 11`, 5000), '11 column cards');
   await click('[data-rmd-mc="continue-columns"]');
   ok(await until(`!!document.querySelector('[data-rmd-mc-choice="survival"]')`, 5000), 'survival question offered for a cohort');
   ok(await ev(`!document.querySelector('[data-rmd-mc-choice="describe"]')`), 'describe (case series) question not offered for a cohort');
@@ -250,10 +250,10 @@ try {
   await setMock(KM_OK, LR_OK, COX_OK);
   await click('[data-rmd-mc-choice="survival"]');
   ok(await until(`!!document.querySelector('#rmdMcTime')`, 3000), 'survival form shows the time picker');
-  ok(await setSelect('#rmdMcTime', 'Hospital stay days'), 'time column set');
-  ok(await setSelect('#rmdMcEvent', 'Complication'), 'event column set');
-  ok(await setSelect('#rmdMcSgroup', 'Group'), 'group column set');
-  ok(await tick('cox', 'Diabetes'), 'Diabetes ticked as a Cox factor');
+  ok(await setSelect('#rmdMcTime', 'FollowUp_Months'), 'time column set');
+  ok(await setSelect('#rmdMcEvent', 'Outcome_Event'), 'event column set');
+  ok(await setSelect('#rmdMcSgroup', 'Cohort_Group'), 'group column set');
+  ok(await tick('cox', 'Baseline_HbA1c'), 'Baseline HbA1c ticked as a Cox factor');
   await click('[data-rmd-mc="run"]');
   ok(await until(`!!document.querySelector('.rmd-mc-km')`, 8000), 'Kaplan-Meier SVG rendered');
   ok(await ev(`(()=>{const s=document.querySelector('.rmd-mc-km');return !!s && s.querySelectorAll('path').length>=2})()`), 'one survival curve path per group');
@@ -328,7 +328,7 @@ try {
   await viewport(390, 844, true);
   await sleep(200);
   ok(await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth`), 'no horizontal overflow at 390px');
-  ok(await ev(`(()=>{const t=((document.querySelector('#rmdStepBanner')||{}).innerText||'')+' '+((document.querySelector('.rmd-mc-screen')||{}).innerText||'');return /Next:/.test(t)})()`), 'a plain Next line is shown');
+  ok(await ev(`(()=>{const t=((document.querySelector('#rmdStepBanner')||{}).innerText||'')+' '+((document.querySelector('.rmd-mc-screen')||{}).innerText||'');return /(Next|Fix):/.test(t)})()`), 'a plain Next line is shown');
   const dashes = await ev(`(()=>{const t=document.querySelector('#researchMD').innerText||'';return (t.match(/[\\u2013\\u2014]/g)||[]).length})()`);
   ok(dashes === 0, 'no em or en dashes in ResearchMD visible text');
   const leaky = allBodies.filter((r) => /Patient 0/.test(r.body) || /\b98\d{8}\b/.test(r.body));

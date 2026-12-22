@@ -15,6 +15,9 @@ on:
       - 'research-screen-masterchart.js'
       - 'scripts/research-statfile-*.py'
       - 'test/run-research-statfile-ui.mjs'
+      - 'research*.js'
+      - 'functions/api/research/**'
+      - 'test/*research-atoz*.mjs'
       - 'test/research-*.test.mjs'
       - 'test/fixtures/research/**'
       - 'docs/research/**'
@@ -33,6 +36,9 @@ on:
       - 'research-screen-masterchart.js'
       - 'scripts/research-statfile-*.py'
       - 'test/run-research-statfile-ui.mjs'
+      - 'research*.js'
+      - 'functions/api/research/**'
+      - 'test/*research-atoz*.mjs'
       - 'test/research-*.test.mjs'
       - 'test/fixtures/research/**'
       - 'docs/research/**'
@@ -169,3 +175,18 @@ jobs:
         run: node --test test/research-statfile-parity.test.mjs
       - name: Master chart upload in a real browser (SPSS and Stata)
         run: CHROME="$(command -v google-chrome || command -v chromium)" node test/run-research-statfile-ui.mjs
+
+  # A messy doctor takes every study type from a blank project to an opened ZIP.
+  atoz:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [case, case-series, case-control, cohort, trial, survey, diagnostic, obs, masterchart, sr, thesis]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Blank project to submission package
+        run: CHROME="$(command -v google-chrome || command -v chromium)" node --experimental-test-module-mocks --experimental-sqlite test/run-research-atoz-ui.mjs ${{ matrix.kind }}

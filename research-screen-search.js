@@ -556,7 +556,7 @@
       var run = st.runs[r];
       h.push('<div class="rmd-row-btn" role="listitem" style="cursor:default">');
       h.push('<span class="rmd-row-title">' + esc(dbLabel(run.database)) + ' <span class="rmd-badge rmd-badge-pill">' + run.resultCount + ' records</span></span>');
-      if (run.query) h.push('<span class="rmd-row-meta rmd-mono-sm" translate="no">' + esc(run.query) + '</span>');
+      if (run.query) h.push('<span class="rmd-row-meta rmd-mono-sm" translate="no">' + esc(run.database === "import" ? "Reference file (." + String(run.query).split(".").pop() + ")" : run.query) + '</span>');
       h.push('<span class="rmd-row-meta">' + (run.dateTo ? "Up to " + esc(run.dateTo) + " · " : "") + esc(p2().fmtTs(run.createdTs)) + (run.apiVersion ? ' · API <span translate="no">' + esc(run.apiVersion) + '</span>' : "") + '</span>');
       h.push('</div>');
     }
