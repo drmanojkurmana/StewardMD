@@ -24,7 +24,7 @@ test("buildJudge wraps source text inside untrusted fence and neutralizes inject
   assert.ok(JUDGE_SYSTEM.includes('"contradicted"'));
   assert.ok(JUDGE_SYSTEM.includes('"not_stated"'));
   assert.equal(req.system, JUDGE_SYSTEM);
-  assert.equal(req.maxTokens, 290);
+  assert.equal(req.maxTokens, 660);
 
   const begin = req.user.indexOf("<<<BEGIN UNTRUSTED>>>\n");
   const end = req.user.indexOf("\n<<<END UNTRUSTED>>>");
