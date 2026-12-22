@@ -75,6 +75,12 @@ function primaryPubType(pubTypes) {
     || list[0] || "";
 }
 
+// An adult protocol must not cite a children's study. Protocols that cover children keep them.
+const CHILD = /\b(?:neonat\w*|newborns?|infants?|infancy|p(?:a)?ediatrics?|child(?:ren|hood)?|adolescen\w*)\b/i;
+function wrongAgeGroup(proto, title) {
+  return CHILD.test(title) && !/\badults?\b/i.test(title) && !CHILD.test([proto.title, proto.population].join(" "));
+}
+
 async function papersForProtocol(proto) {
   const phrases = phrasesFor(proto);
   if (!phrases.length) return [];
@@ -94,6 +100,7 @@ async function papersForProtocol(proto) {
     const title = String(r.title).replace(/\s+/g, " ").replace(/\.$/, "").trim();
     // A paper counts only if the condition is in its title.
     if (!phrases.some((ph) => nameInText(ph, title))) return;
+    if (wrongAgeGroup(proto, title)) return;
     const pubTypes = (r.pubTypes || []).map((x) => String(x || "").trim()).filter(Boolean);
     kept.push({
       pmid: String(id),
