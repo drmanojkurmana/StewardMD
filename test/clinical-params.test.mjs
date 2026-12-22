@@ -165,3 +165,12 @@ test("age and sex written as \"44 male\" or \"18yr m\" are read; a count of peop
   assert.equal(u("4 male patients").age_years, undefined);
   assert.equal(u("temp 104f").age_years, undefined);
 });
+test("lone systolic, metres height, durations are not age (phone run 2026-12-23)", () => {
+  const u = (q) => Object.fromEntries(Object.entries(P.parse(q).usable).map(([k, v]) => [k, v.value]));
+  assert.equal(u("Shock index HR 120 SBP 80").sbp, 80);
+  assert.equal(u("systolic 95 mmhg").sbp, 95);
+  assert.equal(u("BMI 80 kg 1.75 m").height_cm, 175);
+  assert.equal(u("Pack years: 20 cigarettes a day for 30 years").age_years, undefined);
+  assert.equal(u("diabetic for 10 years, 60 years old").age_years, 60);
+  assert.equal(u("bp 120/80 sbp 90").sbp, 120);
+});

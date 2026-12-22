@@ -32,7 +32,7 @@
   var FIELDS = {
     age_years:   { labels: ["age", "aged"], units: ["yo", "y/o", "yr", "yrs", "year", "years"], bounds: [0, 120], unit: "years" },
     weight_kg:   { labels: ["wt", "weight", "weighs", "weighing"], units: ["kg", "kgs", "kilo", "kilos", "kilogram", "kilograms"], bounds: [0.3, 350], unit: "kg" },
-    height_cm:   { labels: ["ht", "height"], units: ["cm", "cms"], bounds: [30, 250], unit: "cm" },
+    height_cm:   { labels: ["ht", "height"], units: ["cm", "cms", "m", "metre", "meter", "metres", "meters"], bounds: [30, 250], unit: "cm" },
     scr_mg_dl:   { labels: ["cr", "scr", "s.cr", "creat", "creatinine", "s.creat", "serum creatinine"], units: ["mg/dl"], bounds: [0.1, 25], unit: "mg/dL" },
     urea_mmol_l: { labels: ["urea"], units: ["mmol/l"], bounds: [0.5, 100], unit: "mmol/L" },
     bun_mg_dl:   { labels: ["bun"], units: ["mg/dl"], bounds: [1, 300], unit: "mg/dL" },
@@ -174,6 +174,10 @@
       if (/mmol/.test(unitWord || "") || /\bmmol\b/.test(ctxText)) return { value: Math.round(v * 18), unit: "mg/dL", converted: "mmol/L" };
       if (v < 35) return { reason: "glucose below 35 without a unit (mmol/L?)" };
     }
+    if (field === "height_cm" && /^(?:m|metres?|meters?)$/.test(unitWord || "")) {
+      if (v >= 0.3 && v < 2.6) return { value: Math.round(v * 100), unit: "cm", converted: "m" };
+      return { reason: "height in metres out of range" };
+    }
     if (field === "temp_c") {
       var u = unitWord || "";
       if (/f/.test(u) || (!/c/.test(u) && v >= 90 && v <= 113)) return { value: round((v - 32) * 5 / 9, 1), unit: "°C", converted: "°F" };
@@ -234,6 +238,13 @@
         rec("dbp", d2, "mmHg", at0, m.index + m[0].length, ctxNow, { carried: true });
       }
       mark(at0, m.index + m[0].length);
+    }
+    // A lone systolic: "sbp 80", "systolic 95 mmhg".
+    re = /\b(?:sbp|systolic(?: bp| blood pressure)?)\s*(?:is|of|was|=|:)?\s*(\d{2,3})\b(?!\s*\/)/g;
+    while ((m = re.exec(low))) {
+      if (isTaken(m.index) || records.some(function (r) { return r.field === "sbp"; })) continue;
+      var s3 = parseFloat(m[1]);
+      if (within("sbp", s3)) { rec("sbp", s3, "mmHg", m.index, m.index + m[0].length, contextOf(clauseAt(clauses, m.index))); mark(m.index, m.index + m[0].length); }
     }
     // GCS components "E2V3M5" / "e2 v3 m5".
     re = /\be\s*([1-4])\s*v\s*([1-5])\s*m\s*([1-6])\b/g;
@@ -299,6 +310,8 @@
       if (!at) at = alternativeOf(i);
       if (!at) continue;
       var field = at.field, ctxN = contextOf(clauseAt(clauses, t.start));
+      // "smoked for 30 years", "since 5 years", "10 years ago": a duration, not the age.
+      if (field === "age_years" && !at.labelTok && (/\b(?:for|since|over|past|last|about|nearly|almost)\s*$/.test(low.slice(Math.max(0, t.start - 9), t.start)) || /^\s*(?:years?|yrs?)\s+(?:ago|back|of|duration)\b/.test(low.slice(t.end)))) continue;
       if (field === "sbp" || field === "dbp") continue;
       var unitWord = at.unitTok ? at.unitTok.s : (i + 1 < tok.length && tok[i + 1].num === null ? tok[i + 1].s : "");
       var c = canon(field, t.num, unitWord, clauseAt(clauses, t.start).text);

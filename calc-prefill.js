@@ -91,6 +91,13 @@
       .map(function (n) { return n.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim(); }).filter(function (n) { return n.length >= 2; });
     for (var i = 0; i < names.length; i++) {
       var re = new RegExp("(^|[^a-z0-9])(" + names[i] + "\\s*(?:is|of|=|:)?\\s*(\\d+(?:\\.\\d+)?)(?![\\d/.-]*\\d)\\s*([a-zµμ%][a-z0-9µμ/%]*)?)", "gi"), m = re.exec(text);
+      if (!m && normUnit(unitOf(inp)) === "%") {
+        // "30% TBSA": a percentage typed before the input's name.
+        re = new RegExp("(^|[^a-z0-9.])((\\d+(?:\\.\\d+)?)\\s*%\\s*(?:of\\s+)?(?:" + names[i] + "))(?![a-z])", "gi"); m = re.exec(text);
+        if (m) { if (re.exec(text)) return null; var c0 = P.contextAt(text, m.index + m[1].length);
+          if (c0.assertion !== "present" || c0.time_context !== "current") return null;
+          return { value: parseFloat(m[3]), source_text: m[2].trim() }; }
+      }
       if (!m) continue;
       if (re.exec(text)) return null;   // given twice: ambiguous, leave it to the doctor
       var w = normUnit(m[4]), isUnit = /^(?:[a-zµ]*mol|m?eq|[mkµnpu]?c?g|ng|[kmcd]?l|[cm]m|mmhg|kpa|ms|msec|sec|s|%)(?:\/.*)?$/.test(w);
