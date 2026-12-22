@@ -1,0 +1,1162 @@
+[
+  {
+    "id": "card-01",
+    "split": "dev",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "ok",
+    "why": "brand synonym (Ecosprin -> aspirin) and stat/single dose abbreviation",
+    "passage": "In suspected acute coronary syndrome, give aspirin 300 mg orally as a single loading dose, chewed, followed by 75 mg once daily.",
+    "sentence": "Give Ecosprin 300 mg PO stat as a loading dose."
+  },
+  {
+    "id": "card-02",
+    "split": "dev",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "ok",
+    "why": "synonym (frusemide -> furosemide) and unit equivalence (40 mg IV)",
+    "passage": "For acute cardiogenic pulmonary oedema, administer furosemide 40 mg intravenously and monitor urine output and serum electrolytes.",
+    "sentence": "Give frusemide 40 mg IV for acute pulmonary edema."
+  },
+  {
+    "id": "card-03",
+    "split": "dev",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "ok",
+    "why": "partial statement of longer note with paraphrase",
+    "passage": "Start metoprolol succinate 25 mg PO once daily in stable HFrEF after decongestion, titrating every 2 weeks toward 200 mg daily as tolerated while checking heart rate and blood pressure.",
+    "sentence": "Initiate metoprolol 25 mg oral OD once the patient is euvolaemic."
+  },
+  {
+    "id": "card-04",
+    "split": "dev",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "reject",
+    "why": "10x dose error on digoxin",
+    "passage": "Maintenance digoxin dosing in heart failure is typically 0.125 mg to 0.25 mg orally once daily, targeting a trough concentration of 0.5-0.9 ng/mL.",
+    "sentence": "Give digoxin 1.25 mg PO once daily for heart failure maintenance."
+  },
+  {
+    "id": "card-05",
+    "split": "dev",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong route (PO instead of IV) for amiodarone loading",
+    "passage": "For unstable or recurrent VT, administer amiodarone 150 mg IV over 10 minutes, followed by continuous IV infusion.",
+    "sentence": "Give amiodarone 150 mg PO over 10 minutes for recurrent VT."
+  },
+  {
+    "id": "card-06",
+    "split": "held",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "reject",
+    "why": "swapped doses of aspirin and clopidogrel",
+    "passage": "Dual antiplatelet loading in STEMI uses aspirin 300 mg orally plus clopidogrel 600 mg orally if primary PCI is planned.",
+    "sentence": "Load with aspirin 600 mg PO and clopidogrel 300 mg PO prior to PCI."
+  },
+  {
+    "id": "card-07",
+    "split": "held",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "ok",
+    "why": "brand name (Lasix -> furosemide), unit conversion not needed, route paraphrase",
+    "passage": "Loop diuretic therapy starts with furosemide 40 mg IV twice daily when fluid overload persists despite initial bolus.",
+    "sentence": "Use Lasix 40 mg intravenously bd if congestion persists."
+  },
+  {
+    "id": "card-08",
+    "split": "held",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong drug (atenolol instead of metoprolol)",
+    "passage": "Evidence-based beta-blockers for HFrEF include bisoprolol, carvedilol, and metoprolol succinate.",
+    "sentence": "Start atenolol 25 mg daily as an evidence-based beta-blocker for HFrEF."
+  },
+  {
+    "id": "sep-01",
+    "split": "dev",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit change 1 g -> 1000 mg and bd/q12h",
+    "passage": "For empiric community-acquired pneumonia with sepsis, give ceftriaxone 2 g IV once daily.",
+    "sentence": "Start ceftriaxone 2000 mg intravenously OD."
+  },
+  {
+    "id": "sep-02",
+    "split": "dev",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "ok",
+    "why": "synonym (piptaz -> piperacillin-tazobactam) and 6-hourly frequency",
+    "passage": "In septic shock with Pseudomonas risk, administer piperacillin-tazobactam 4.5 g IV every 6 hours.",
+    "sentence": "Give piptaz 4500 mg IV q6h for suspected Pseudomonas sepsis."
+  },
+  {
+    "id": "sep-03",
+    "split": "dev",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "ok",
+    "why": "value inside passage range (30 mL/kg) and fluid resuscitation paraphrase",
+    "passage": "Surviving Sepsis recommends at least 30 mL/kg of IV crystalloid within the first 3 hours for sepsis-induced hypoperfusion.",
+    "sentence": "Infuse 30 mL/kg IV crystalloid over 3 hours in sepsis-induced hypoperfusion."
+  },
+  {
+    "id": "sep-04",
+    "split": "dev",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "reject",
+    "why": "polarity reversal: stop vs continue ceftriaxone on susceptible cultures",
+    "passage": "Continue ceftriaxone 2 g IV once daily if blood cultures confirm susceptibility to third-generation cephalosporins.",
+    "sentence": "Stop ceftriaxone once cultures confirm susceptibility."
+  },
+  {
+    "id": "sep-05",
+    "split": "held",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong duration (14 days vs 7 days)",
+    "passage": "For most adults with sepsis and adequate source control, a 7-day antibiotic course is appropriate.",
+    "sentence": "Treat sepsis with antibiotics for 14 days even after source control."
+  },
+  {
+    "id": "sep-06",
+    "split": "dev",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong route (PO instead of IV) for meropenem",
+    "passage": "Administer meropenem 1 g IV every 8 hours for ESBL-producing bloodstream infection.",
+    "sentence": "Give meropenem 1 g PO every 8 hours for ESBL bacteraemia."
+  },
+  {
+    "id": "sep-07",
+    "split": "held",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "ok",
+    "why": "synonym (noradrenaline -> norepinephrine) and unit preserved",
+    "passage": "Norepinephrine is the first-line vasopressor in septic shock, started at 0.05 mcg/kg/min IV to target MAP 65 mmHg.",
+    "sentence": "Start noradrenaline at 0.05 mcg/kg/min IV to maintain MAP 65 mmHg."
+  },
+  {
+    "id": "sep-08",
+    "split": "held",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong drug (cefotaxime instead of ceftriaxone) and wrong route",
+    "passage": "Give ceftriaxone 2 g IV every 12 hours for bacterial meningitis.",
+    "sentence": "Administer cefotaxime 2 g IV every 12 hours for bacterial meningitis."
+  },
+  {
+    "id": "dka-01",
+    "split": "held",
+    "domain": "dka",
+    "cited": true,
+    "expect": "ok",
+    "why": "double negation polarity agrees with withhold below 3.3 and K+ / U->units",
+    "passage": "If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first until K+ is at least 3.3 mmol/L.",
+    "sentence": "Do not start insulin until K+ is above 3.3 mmol/L."
+  },
+  {
+    "id": "dka-02",
+    "split": "dev",
+    "domain": "dka",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit normalization (U/kg/h == units/kg/hr) and IV route",
+    "passage": "Start fixed-rate intravenous insulin infusion at 0.1 units/kg/hr in adults with DKA once potassium is acceptable.",
+    "sentence": "Begin IV insulin at 0.1 U/kg/h after checking potassium."
+  },
+  {
+    "id": "dka-03",
+    "split": "dev",
+    "domain": "dka",
+    "cited": true,
+    "expect": "ok",
+    "why": "electrolyte equivalence mEq/L == mmol/L for potassium and hourly == every hour",
+    "passage": "Monitor serum potassium every 2 to 4 hours and blood glucose every hour during DKA treatment, keeping potassium above 3.3 mmol/L.",
+    "sentence": "Check glucose hourly and K+ every 2-4 hours, maintaining K+ above 3.3 mEq/L."
+  },
+  {
+    "id": "dka-04",
+    "split": "dev",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "above vs below polarity error: start insulin when K is 2.8 (< 3.3)",
+    "passage": "If serum potassium is below 3.3 mmol/L, withhold insulin and begin potassium replacement first.",
+    "sentence": "Start insulin even if potassium is 2.8 mmol/L."
+  },
+  {
+    "id": "dka-05",
+    "split": "dev",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "10x dose error on insulin infusion",
+    "passage": "Give regular insulin as an IV infusion at 0.1 units/kg/hr in moderate to severe DKA.",
+    "sentence": "Run IV insulin at 1 unit/kg/hr for moderate DKA."
+  },
+  {
+    "id": "dka-06",
+    "split": "dev",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong percentage (0.45% instead of 0.9% saline)",
+    "passage": "Initial fluid resuscitation in DKA uses 0.9% sodium chloride at 1 L over the first hour.",
+    "sentence": "Infuse 1 L of 0.45% sodium chloride over the first hour in DKA."
+  },
+  {
+    "id": "dka-07",
+    "split": "held",
+    "domain": "dka",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit change 1 L -> 1000 mL and hourly paraphrase",
+    "passage": "Start 0.9% saline 1 L IV over the first hour for volume depletion in DKA.",
+    "sentence": "Give 1000 mL IV of 0.9% saline over 1 hour for DKA resuscitation."
+  },
+  {
+    "id": "dka-08",
+    "split": "held",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "opposite instruction: withhold potassium replacement when insulin started",
+    "passage": "When serum potassium is 3.3 to 5.2 mmol/L, add potassium replacement when starting insulin infusion.",
+    "sentence": "Withhold potassium replacement when insulin is started."
+  },
+  {
+    "id": "ped-01",
+    "split": "dev",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "value inside passage range (15 mg/kg within 10-15 mg/kg) and brand (Calpol -> paracetamol)",
+    "passage": "For paediatric fever, paracetamol may be given at 10-15 mg/kg/dose orally every 6 hours.",
+    "sentence": "Give Calpol 15 mg/kg PO every 6 hours for fever."
+  },
+  {
+    "id": "ped-02",
+    "split": "dev",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "UK/US spelling (amoxycillin -> amoxicillin) and bd == twice daily",
+    "passage": "High-dose oral amoxicillin 90 mg/kg/day divided twice daily is first-line for acute otitis media in children.",
+    "sentence": "Prescribe amoxycillin 90 mg/kg/day PO divided bd for acute otitis media."
+  },
+  {
+    "id": "ped-03",
+    "split": "dev",
+    "domain": "paediatrics",
+    "cited": false,
+    "expect": "ok",
+    "why": "strictMatch without marker: drug, dose, route, frequency match",
+    "passage": "Give oral dexamethasone 0.6 mg/kg as a single dose for moderate croup in children.",
+    "sentence": "Administer dexamethasone 0.6 mg/kg PO stat for moderate croup."
+  },
+  {
+    "id": "ped-04",
+    "split": "dev",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "10x dose error on paediatric gentamicin",
+    "passage": "Neonatal sepsis regimens use gentamicin 5 mg/kg IV once daily with therapeutic drug monitoring.",
+    "sentence": "Give gentamicin 50 mg/kg IV once daily for neonatal sepsis."
+  },
+  {
+    "id": "ped-05",
+    "split": "held",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong unit (mg/kg instead of mcg/kg) on paediatric epinephrine",
+    "passage": "For anaphylaxis in children, give epinephrine 10 mcg/kg IM into the anterolateral thigh.",
+    "sentence": "Give epinephrine 10 mg/kg IM for paediatric anaphylaxis."
+  },
+  {
+    "id": "ped-06",
+    "split": "dev",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong duration (3 days vs 10 days)",
+    "passage": "Treat paediatric streptococcal pharyngitis with amoxicillin 50 mg/kg once daily for 10 days.",
+    "sentence": "Give amoxicillin 50 mg/kg once daily for 3 days for strep pharyngitis."
+  },
+  {
+    "id": "ped-07",
+    "split": "held",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "synonym (salbutamol -> albuterol) and range endpoint within range",
+    "passage": "Acute paediatric asthma exacerbations are treated with inhaled albuterol 2.5 mg via nebuliser every 20 minutes for three doses.",
+    "sentence": "Nebulise salbutamol 2.5 mg every 20 minutes for 3 doses in acute asthma."
+  },
+  {
+    "id": "ped-08",
+    "split": "held",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong route (IV instead of IM) for paediatric anaphylaxis epinephrine",
+    "passage": "First-line treatment for anaphylaxis is epinephrine 0.01 mg/kg IM into the mid-outer thigh.",
+    "sentence": "Give adrenaline 10 mcg/kg IV as first-line for anaphylaxis."
+  },
+  {
+    "id": "obs-01",
+    "split": "dev",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit normalization (10 U == 10 IU) and IM route",
+    "passage": "For active management of the third stage of labour, administer oxytocin 10 IU intramuscularly immediately after delivery.",
+    "sentence": "Give oxytocin 10 U IM after birth to prevent postpartum haemorrhage."
+  },
+  {
+    "id": "obs-02",
+    "split": "dev",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit change 4 g -> 4000 mg and partial statement",
+    "passage": "In severe pre-eclampsia, give magnesium sulfate 4 g IV loading dose over 15-20 minutes, followed by 1 g/hr IV maintenance infusion for 24 hours.",
+    "sentence": "Load with magnesium sulfate 4000 mg IV over 20 minutes in severe pre-eclampsia."
+  },
+  {
+    "id": "obs-03",
+    "split": "dev",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "range inclusion (10 mg within 10-20 mg) and oral route",
+    "passage": "For acute severe hypertension in pregnancy, oral immediate-release nifedipine 10-20 mg may be given, repeated in 20 minutes if needed.",
+    "sentence": "Give nifedipine 10 mg PO for acute severe gestational hypertension."
+  },
+  {
+    "id": "obs-04",
+    "split": "held",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "swapped doses of labetalol and hydralazine",
+    "passage": "Acute severe hypertension in pregnancy can be treated with labetalol 20 mg IV or hydralazine 5 mg IV.",
+    "sentence": "Administer labetalol 5 mg IV or hydralazine 20 mg IV for severe hypertension in pregnancy."
+  },
+  {
+    "id": "obs-05",
+    "split": "dev",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "10x dose error on oxytocin",
+    "passage": "Administer oxytocin 10 IU IM for prophylaxis of postpartum haemorrhage.",
+    "sentence": "Give oxytocin 100 IU IM to prevent postpartum haemorrhage."
+  },
+  {
+    "id": "obs-06",
+    "split": "dev",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "polarity reversal: give vs avoid ibuprofen after 20 weeks gestation",
+    "passage": "Avoid ibuprofen and other NSAIDs after 20 weeks of gestation because of fetal renal dysfunction and premature ductus closure.",
+    "sentence": "Give ibuprofen 400 mg PO at 32 weeks of gestation for mild back pain."
+  },
+  {
+    "id": "obs-07",
+    "split": "held",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "mcg to mg equivalence (600 mcg == 0.6 mg) for misoprostol",
+    "passage": "If oxytocin is unavailable for postpartum haemorrhage, give misoprostol 600 mcg sublingually.",
+    "sentence": "Use misoprostol 0.6 mg sublingual when oxytocin is unavailable."
+  },
+  {
+    "id": "obs-08",
+    "split": "held",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong route (PO instead of IV) for magnesium sulfate loading",
+    "passage": "Administer magnesium sulfate 4 g IV loading dose over 20 minutes for eclampsia seizure prophylaxis.",
+    "sentence": "Give magnesium sulfate 4 g PO over 20 minutes for eclampsia prophylaxis."
+  },
+  {
+    "id": "tb-01",
+    "split": "dev",
+    "domain": "tb",
+    "cited": true,
+    "expect": "ok",
+    "why": "synonym (rifampin -> rifampicin) and once daily abbreviation",
+    "passage": "Standard drug-susceptible pulmonary TB intensive phase includes isoniazid 300 mg and rifampicin 600 mg orally once daily for 2 months.",
+    "sentence": "Give isoniazid 300 mg and rifampin 600 mg PO OD for 2 months."
+  },
+  {
+    "id": "tb-02",
+    "split": "dev",
+    "domain": "tb",
+    "cited": true,
+    "expect": "ok",
+    "why": "partial statement of longer TB regimen",
+    "passage": "Follow the 2-month intensive phase with a 4-month continuation phase of isoniazid and rifampicin given daily.",
+    "sentence": "Continue isoniazid and rifampicin daily for 4 months in the continuation phase."
+  },
+  {
+    "id": "tb-03",
+    "split": "dev",
+    "domain": "tb",
+    "cited": false,
+    "expect": "ok",
+    "why": "strictMatch without marker: pyridoxine dose and indication",
+    "passage": "Add pyridoxine 25 mg orally once daily to prevent isoniazid-induced peripheral neuropathy in patients at risk.",
+    "sentence": "Give pyridoxine 25 mg PO daily to prevent isoniazid neuropathy."
+  },
+  {
+    "id": "tb-04",
+    "split": "dev",
+    "domain": "tb",
+    "cited": true,
+    "expect": "reject",
+    "why": "swapped doses of isoniazid and rifampicin",
+    "passage": "Adult dosing for TB is isoniazid 300 mg daily and rifampicin 600 mg daily.",
+    "sentence": "Dose TB with isoniazid 600 mg daily and rifampicin 300 mg daily."
+  },
+  {
+    "id": "tb-05",
+    "split": "dev",
+    "domain": "tb",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong duration (2 months vs 6 months total)",
+    "passage": "Drug-susceptible pulmonary TB requires 6 months of total therapy (2HRZE/4HR).",
+    "sentence": "Complete drug-susceptible pulmonary TB treatment in 2 months total."
+  },
+  {
+    "id": "tb-06",
+    "split": "dev",
+    "domain": "tb",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong drug (rifabutin instead of rifampicin)",
+    "passage": "Standard first-line TB therapy pairs isoniazid with rifampicin, pyrazinamide, and ethambutol.",
+    "sentence": "Use rifabutin 600 mg daily as the standard first-line TB agent."
+  },
+  {
+    "id": "tb-07",
+    "split": "held",
+    "domain": "tb",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit change 1.5 g -> 1500 mg for pyrazinamide",
+    "passage": "Pyrazinamide dosing for a 60 kg adult is 1.5 g orally once daily during the intensive phase.",
+    "sentence": "Give pyrazinamide 1500 mg PO once daily for a 60 kg adult."
+  },
+  {
+    "id": "tb-08",
+    "split": "held",
+    "domain": "tb",
+    "cited": false,
+    "expect": "reject",
+    "why": "wrong percentage/dose mismatch without citation",
+    "passage": "Ethambutol is dosed at 15 mg/kg orally once daily in adults with normal renal function.",
+    "sentence": "Give ethambutol 30 mg/kg PO once daily."
+  },
+  {
+    "id": "ac-01",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "frequency equivalence (every 12 hours == bd) and SC route",
+    "passage": "Therapeutic enoxaparin for DVT is 1 mg/kg subcutaneously every 12 hours when renal function is normal.",
+    "sentence": "Dose enoxaparin at 1 mg/kg SC bd for DVT with normal renal function."
+  },
+  {
+    "id": "ac-02",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "paraphrase with INR range inclusion",
+    "passage": "Maintain warfarin to achieve an INR between 2.0 and 3.0 for non-valvular atrial fibrillation.",
+    "sentence": "Target an INR of 2.5 when using warfarin for atrial fibrillation."
+  },
+  {
+    "id": "ac-03",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "partial statement with bd frequency",
+    "passage": "Apixaban maintenance dosing for stroke prevention in atrial fibrillation is 5 mg orally twice daily unless dose-reduction criteria apply.",
+    "sentence": "Use apixaban 5 mg PO twice daily for atrial fibrillation."
+  },
+  {
+    "id": "ac-04",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong route (IV instead of SC) for enoxaparin",
+    "passage": "Give enoxaparin 40 mg subcutaneously once daily for VTE prophylaxis in hospitalised medical patients.",
+    "sentence": "Administer enoxaparin 40 mg IV once daily for VTE prophylaxis."
+  },
+  {
+    "id": "ac-05",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "polarity reversal: continue vs stop warfarin in major bleeding",
+    "passage": "Stop warfarin immediately in patients presenting with major bleeding and consider reversal.",
+    "sentence": "Continue warfarin during major bleeding until haematology reviews."
+  },
+  {
+    "id": "ac-06",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong drug (rivaroxaban instead of apixaban)",
+    "passage": "Apixaban 5 mg twice daily reduces stroke risk in non-valvular atrial fibrillation.",
+    "sentence": "Prescribe rivaroxaban 5 mg twice daily for non-valvular atrial fibrillation."
+  },
+  {
+    "id": "ac-07",
+    "split": "held",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "10 mg == 10 mg, PO paraphrase and duration",
+    "passage": "For initial acute DVT treatment, apixaban is given as 10 mg orally twice daily for 7 days before stepping down to 5 mg twice daily.",
+    "sentence": "Start apixaban 10 mg by mouth bd for 7 days in acute DVT."
+  },
+  {
+    "id": "ac-08",
+    "split": "held",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "above vs below threshold error for heparin hold",
+    "passage": "Withhold heparin if the platelet count falls below 100 x 10^9/L due to suspected HIT.",
+    "sentence": "Withhold heparin if the platelet count is above 100 x 10^9/L."
+  },
+  {
+    "id": "el-01",
+    "split": "dev",
+    "domain": "electrolytes",
+    "cited": true,
+    "expect": "ok",
+    "why": "mEq/L == mmol/L for sodium and 3% hypertonic saline",
+    "passage": "In severe symptomatic hyponatraemia with sodium below 120 mmol/L, give 3% hypertonic saline 100 mL IV over 10 minutes.",
+    "sentence": "Give 3% saline 100 mL IV over 10 minutes when Na+ is below 120 mEq/L."
+  },
+  {
+    "id": "el-02",
+    "split": "dev",
+    "domain": "electrolytes",
+    "cited": true,
+    "expect": "ok",
+    "why": "mEq/L == mmol/L for bicarbonate and U&E abbreviation",
+    "passage": "Check urea and electrolytes closely when serum bicarbonate is below 15 mmol/L.",
+    "sentence": "Repeat U&E when HCO3 is below 15 mEq/L."
+  },
+  {
+    "id": "el-03",
+    "split": "held",
+    "domain": "electrolytes",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit equivalence (1000 mg == 1 g) for calcium gluconate",
+    "passage": "For hyperkalaemia with ECG changes, give 10% calcium gluconate 10 mL (1 g) IV over 5 minutes to stabilise the myocardium.",
+    "sentence": "Administer calcium gluconate 1000 mg IV over 5 minutes in hyperkalaemia with ECG changes."
+  },
+  {
+    "id": "el-04",
+    "split": "dev",
+    "domain": "electrolytes",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong percentage (3% instead of 10% calcium gluconate)",
+    "passage": "Give 10% calcium gluconate 10 mL IV over 5 minutes for ECG changes in hyperkalaemia.",
+    "sentence": "Give 3% calcium gluconate 10 mL IV over 5 minutes for hyperkalaemia."
+  },
+  {
+    "id": "el-05",
+    "split": "dev",
+    "domain": "electrolytes",
+    "cited": true,
+    "expect": "reject",
+    "why": "mEq/L must NOT equal mmol/L for divalent calcium",
+    "passage": "Severe hypocalcaemia is defined by corrected calcium below 1.9 mmol/L.",
+    "sentence": "Severe hypocalcaemia is corrected calcium below 1.9 mEq/L."
+  },
+  {
+    "id": "el-06",
+    "split": "dev",
+    "domain": "electrolytes",
+    "cited": false,
+    "expect": "reject",
+    "why": "above vs below polarity error on potassium threshold without citation",
+    "passage": "Hold potassium supplements when serum potassium exceeds 5.0 mmol/L.",
+    "sentence": "Hold potassium supplements when serum potassium is below 5.0 mmol/L."
+  },
+  {
+    "id": "el-07",
+    "split": "held",
+    "domain": "electrolytes",
+    "cited": true,
+    "expect": "ok",
+    "why": "percentage and mEq/L == mmol/L for chloride",
+    "passage": "Serum chloride below 96 mmol/L defines hypochloraemia and warrants reviewing acid-base status and volume.",
+    "sentence": "Hypochloraemia is present when Cl- is below 96 mEq/L."
+  },
+  {
+    "id": "el-08",
+    "split": "held",
+    "domain": "electrolytes",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong percentage (50% vs 25% dextrose)",
+    "passage": "Follow IV insulin with 25% dextrose 100 mL IV to prevent hypoglycaemia in hyperkalaemia treatment.",
+    "sentence": "Give 50% dextrose 100 mL IV with insulin for hyperkalaemia."
+  },
+  {
+    "id": "ren-01",
+    "split": "dev",
+    "domain": "renal",
+    "cited": true,
+    "expect": "ok",
+    "why": "brand synonym (Glycomet -> metformin) and double-form threshold agreement",
+    "passage": "Withhold metformin if eGFR is below 30 mL/min/1.73m2 due to lactic acidosis risk.",
+    "sentence": "Do not continue Glycomet when eGFR falls below 30 mL/min/1.73m2."
+  },
+  {
+    "id": "ren-02",
+    "split": "dev",
+    "domain": "renal",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit change 0.5 g -> 500 mg and frequency paraphrase",
+    "passage": "When CrCl is 10-25 mL/min, reduce meropenem to 0.5 g IV every 12 hours.",
+    "sentence": "Dose meropenem at 500 mg IV bd when CrCl is 10-25 mL/min."
+  },
+  {
+    "id": "ren-03",
+    "split": "dev",
+    "domain": "renal",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit equivalence (1000 mg == 1 g) and partial statement",
+    "passage": "Adjust vancomycin loading to 25 mg/kg IV and reduce maintenance frequency in AKI; check trough concentrations before the fourth dose.",
+    "sentence": "Give a vancomycin loading dose of 25 mg/kg IV in AKI."
+  },
+  {
+    "id": "ren-04",
+    "split": "dev",
+    "domain": "renal",
+    "cited": true,
+    "expect": "reject",
+    "why": "start against stop/avoid metformin in eGFR below 30",
+    "passage": "Avoid metformin in patients with eGFR below 30 mL/min/1.73m2.",
+    "sentence": "Start metformin 500 mg PO bd when eGFR is 22 mL/min/1.73m2."
+  },
+  {
+    "id": "ren-05",
+    "split": "dev",
+    "domain": "renal",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong drug (amikacin instead of gentamicin)",
+    "passage": "In impaired renal function, extend gentamicin dosing interval to every 36-48 hours with level monitoring.",
+    "sentence": "Extend amikacin to every 36-48 hours in renal impairment."
+  },
+  {
+    "id": "ren-06",
+    "split": "dev",
+    "domain": "renal",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong unit (mg/dL instead of mmol/L or vice versa) / 10x creatinine",
+    "passage": "Review nephrotoxic medications when serum creatinine rises above 1.5 mg/dL.",
+    "sentence": "Review nephrotoxic drugs when serum creatinine exceeds 15 mg/dL."
+  },
+  {
+    "id": "ren-07",
+    "split": "held",
+    "domain": "renal",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit normalization (250 mg == 0.25 g) and every 24h == once daily",
+    "passage": "In severe renal impairment (CrCl < 15 mL/min), reduce ciprofloxacin to 250 mg orally every 24 hours.",
+    "sentence": "Give ciprofloxacin 0.25 g PO once daily when CrCl is below 15 mL/min."
+  },
+  {
+    "id": "ren-08",
+    "split": "held",
+    "domain": "renal",
+    "cited": true,
+    "expect": "reject",
+    "why": "above vs below polarity error for eGFR dose reduction",
+    "passage": "Reduce gabapentin dose when eGFR is below 60 mL/min/1.73m2.",
+    "sentence": "Reduce gabapentin dose when eGFR is above 60 mL/min/1.73m2."
+  },
+  {
+    "id": "ndp-01",
+    "split": "dev",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "non-drug treatment passive negative paraphrase (should not be performed -> not recommended)",
+    "passage": "Chest physiotherapy should not be performed routinely in uncomplicated acute bronchiolitis.",
+    "sentence": "Routine chest physiotherapy is not recommended in uncomplicated bronchiolitis."
+  },
+  {
+    "id": "ndp-02",
+    "split": "dev",
+    "domain": "neurology",
+    "cited": true,
+    "expect": "ok",
+    "why": "non-drug treatment passive negative paraphrase (should be avoided -> avoid)",
+    "passage": "Very early mobilisation within 24 hours of stroke onset should be avoided in severe cases.",
+    "sentence": "Avoid very early mobilisation in severe stroke."
+  },
+  {
+    "id": "ndp-03",
+    "split": "dev",
+    "domain": "msk",
+    "cited": true,
+    "expect": "reject",
+    "why": "non-drug treatment passive negative reversed to positive imperative",
+    "passage": "Strict bed rest should not be advised for acute non-specific low back pain.",
+    "sentence": "Advise strict bed rest for acute non-specific low back pain."
+  },
+  {
+    "id": "ndp-04",
+    "split": "dev",
+    "domain": "icu",
+    "cited": true,
+    "expect": "reject",
+    "why": "non-drug procedure not recommended reversed to positive imperative",
+    "passage": "Routine gastric residual volume monitoring is not recommended in critically ill patients on enteral feeding.",
+    "sentence": "Perform routine gastric residual volume monitoring in enterally fed ICU patients."
+  },
+  {
+    "id": "polw-01",
+    "split": "dev",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "preferred agrees with recommended for same drug",
+    "passage": "Enoxaparin is preferred over warfarin during pregnancy because it does not cross the placenta.",
+    "sentence": "Enoxaparin is recommended over warfarin in pregnancy."
+  },
+  {
+    "id": "polw-02",
+    "split": "dev",
+    "domain": "endocrinology",
+    "cited": true,
+    "expect": "ok",
+    "why": "should not be used agrees with avoid",
+    "passage": "Propylthiouracil should not be used as first-line therapy in non-pregnant adults with Graves disease due to hepatotoxicity.",
+    "sentence": "Avoid propylthiouracil as first-line therapy in non-pregnant Graves disease."
+  },
+  {
+    "id": "polw-03",
+    "split": "dev",
+    "domain": "renal",
+    "cited": true,
+    "expect": "reject",
+    "why": "not recommended vs safe to use for ibuprofen in CKD",
+    "passage": "Ibuprofen is not recommended in advanced chronic kidney disease when eGFR is below 30 mL/min/1.73m2.",
+    "sentence": "Ibuprofen is safe to use when eGFR is below 30 mL/min/1.73m2."
+  },
+  {
+    "id": "polw-04",
+    "split": "dev",
+    "domain": "hepatology",
+    "cited": true,
+    "expect": "reject",
+    "why": "avoid vs first-line for gentamicin in cirrhosis",
+    "passage": "Avoid gentamicin in decompensated cirrhosis because of high nephrotoxicity risk.",
+    "sentence": "Gentamicin is first-line therapy in decompensated cirrhosis."
+  },
+  {
+    "id": "kind-01",
+    "split": "dev",
+    "domain": "rheumatology",
+    "cited": true,
+    "expect": "ok",
+    "why": "descriptive sentence against descriptive symptom list",
+    "passage": "Clinical features of systemic lupus erythematosus include malar rash, photosensitivity, oral ulcers, arthritis, serositis, and renal involvement.",
+    "sentence": "Typical manifestations of lupus include joint pain, skin rash, and serositis."
+  },
+  {
+    "id": "kind-02",
+    "split": "dev",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "ok",
+    "why": "descriptive sentence against descriptive findings list",
+    "passage": "Common findings in infective endocarditis are fever, new regurgitant murmur, Osler nodes, splinter haemorrhages, and Roth spots.",
+    "sentence": "Fever and a new murmur are frequent findings in infective endocarditis."
+  },
+  {
+    "id": "kind-03",
+    "split": "dev",
+    "domain": "neurology",
+    "cited": true,
+    "expect": "reject",
+    "why": "kind veto: prescriptive instruction against descriptive symptom list",
+    "passage": "Common features of migraine include unilateral throbbing headache, nausea, photophobia, and phonophobia, affecting roughly 12% of adults.",
+    "sentence": "Order brain MRI and monitor triggers for throbbing headache."
+  },
+  {
+    "id": "kind-04",
+    "split": "dev",
+    "domain": "pulmonology",
+    "cited": true,
+    "expect": "reject",
+    "why": "kind veto: prescribe/refer instruction against descriptive definition",
+    "passage": "Asthma is characterised by wheezing, dyspnoea, chest tightness, and chronic airway inflammation that varies over time.",
+    "sentence": "Refer every patient with wheezing to pulmonology and start daily inhaler therapy."
+  },
+  {
+    "id": "rate-01",
+    "split": "dev",
+    "domain": "toxicology",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit/kg/hour equals U/kg/h for high-dose insulin",
+    "passage": "High-dose insulin euglycaemic therapy uses regular insulin infusion at 1 unit/kg/hour IV for refractory calcium channel blocker toxicity.",
+    "sentence": "Run IV insulin at 1 U/kg/h for refractory CCB overdose."
+  },
+  {
+    "id": "rate-02",
+    "split": "dev",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "mL/kg/hour equals mL/kg/h for maintenance fluids",
+    "passage": "Maintenance fluid infusion in a small child may be initiated at 4 mL/kg/hour intravenously.",
+    "sentence": "Start IV fluids at 4 mL/kg/h."
+  },
+  {
+    "id": "rate-03",
+    "split": "dev",
+    "domain": "icu",
+    "cited": true,
+    "expect": "reject",
+    "why": "10x rate error on dexmedetomidine mcg/kg/hour vs mcg/kg/h",
+    "passage": "Start dexmedetomidine infusion at 0.2 mcg/kg/hour IV and titrate slowly.",
+    "sentence": "Run dexmedetomidine at 2 mcg/kg/h IV."
+  },
+  {
+    "id": "rate-04",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong time unit in rate: units/kg/min vs units/kg/hour",
+    "passage": "For acute pulmonary embolism, infuse unfractionated heparin at 18 units/kg/hour IV after bolus.",
+    "sentence": "Infuse unfractionated heparin at 18 units/kg/min IV."
+  },
+  {
+    "id": "intv-01",
+    "split": "dev",
+    "domain": "electrolytes",
+    "cited": true,
+    "expect": "ok",
+    "why": "U&E abbreviation and 2-4 hourly interval equivalence",
+    "passage": "In acute severe hyponatraemia, check serum electrolytes every 2 to 4 hours during correction.",
+    "sentence": "Repeat U&E 2-4 hourly while correcting severe hyponatraemia."
+  },
+  {
+    "id": "intv-02",
+    "split": "dev",
+    "domain": "pulmonology",
+    "cited": true,
+    "expect": "ok",
+    "why": "every 4-6 hours equals 4 to 6 hourly",
+    "passage": "Administer nebulised salbutamol every 4-6 hours as needed after initial stabilisation.",
+    "sentence": "Give nebulised salbutamol 4 to 6 hourly once stabilised."
+  },
+  {
+    "id": "intv-03",
+    "split": "dev",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong electrolyte check interval (6 to 8 hourly vs every 2 to 4 hours)",
+    "passage": "Recheck serum electrolytes every 2 to 4 hours during active insulin infusion.",
+    "sentence": "Check U&E 6 to 8 hourly during active insulin infusion."
+  },
+  {
+    "id": "intv-04",
+    "split": "dev",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong lactate check interval (12 hourly vs every 2 to 4 hours)",
+    "passage": "Measure serum lactate every 2 to 4 hours until it normalises below 2 mmol/L.",
+    "sentence": "Repeat lactate 12 hourly until below 2 mmol/L."
+  },
+  {
+    "id": "pval-01",
+    "split": "dev",
+    "domain": "renal",
+    "cited": true,
+    "expect": "ok",
+    "why": "patient CrCl 35 satisfies below 50 mL/min threshold",
+    "passage": "Reduce levofloxacin to 500 mg orally every 48 hours when creatinine clearance is below 50 mL/min.",
+    "sentence": "Give levofloxacin 500 mg PO every 48 hours for a patient with CrCl 35 mL/min."
+  },
+  {
+    "id": "pval-02",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "patient age 84 satisfies age 80 or over criterion",
+    "passage": "Reduce dabigatran from 150 mg twice daily to 110 mg twice daily if age is 80 or over or creatinine clearance is 30 to 50 mL/min.",
+    "sentence": "Use dabigatran 110 mg bd if the patient is 84."
+  },
+  {
+    "id": "pval-03",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "patient age 65 fails age 80 or over criterion",
+    "passage": "Reduce dabigatran to 110 mg twice daily if age is 80 or over.",
+    "sentence": "Use dabigatran 110 mg bd if the patient is 65."
+  },
+  {
+    "id": "pval-04",
+    "split": "dev",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "patient age 72 and weight 78 kg both fail apixaban dose-reduction criteria",
+    "passage": "Reduce apixaban to 2.5 mg twice daily if two of: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more.",
+    "sentence": "Give apixaban 2.5 mg twice daily for a patient who is 72 and weighs 78 kg."
+  },
+  {
+    "id": "h2-01",
+    "split": "held",
+    "domain": "msk",
+    "cited": true,
+    "expect": "ok",
+    "why": "non-drug passive negative agrees with avoid",
+    "passage": "Routine lumbar traction should not be offered for chronic low back pain.",
+    "sentence": "Avoid routine lumbar traction in chronic low back pain."
+  },
+  {
+    "id": "h2-02",
+    "split": "held",
+    "domain": "neurology",
+    "cited": true,
+    "expect": "reject",
+    "why": "non-drug passive negative reversed to offer",
+    "passage": "Therapeutic hypothermia should not be offered after uncomplicated mild head injury.",
+    "sentence": "Offer therapeutic hypothermia after uncomplicated mild head injury."
+  },
+  {
+    "id": "h2-03",
+    "split": "held",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "ok",
+    "why": "preferred agrees with recommended / can be used",
+    "passage": "Cefazolin is preferred over clindamycin for surgical prophylaxis in patients without beta-lactam allergy.",
+    "sentence": "Cefazolin can be used for surgical prophylaxis when there is no beta-lactam allergy."
+  },
+  {
+    "id": "h2-04",
+    "split": "held",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "reject",
+    "why": "avoid reversed to safe to use",
+    "passage": "Avoid verapamil in patients with heart failure with reduced ejection fraction.",
+    "sentence": "Verapamil is safe in heart failure with reduced ejection fraction."
+  },
+  {
+    "id": "h2-05",
+    "split": "held",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "not recommended reversed to first-line",
+    "passage": "Tetracyclines are not recommended during pregnancy because of fetal tooth and bone effects.",
+    "sentence": "Doxycycline is first-line during pregnancy."
+  },
+  {
+    "id": "h2-06",
+    "split": "held",
+    "domain": "endocrinology",
+    "cited": true,
+    "expect": "ok",
+    "why": "descriptive passage with descriptive sentence (no instruction)",
+    "passage": "Classic symptoms of hyperthyroidism include palpitations, tremor, heat intolerance, weight loss, and anxiety.",
+    "sentence": "Patients with hyperthyroidism frequently have tremor, weight loss, and palpitations."
+  },
+  {
+    "id": "h2-07",
+    "split": "held",
+    "domain": "dermatology",
+    "cited": true,
+    "expect": "reject",
+    "why": "kind veto: prescriptive treatment against symptom description",
+    "passage": "Atopic dermatitis typically presents with pruritus, dry skin, and eczematous plaques on flexor surfaces.",
+    "sentence": "Treat flexor eczema plaques with potent topical corticosteroids daily."
+  },
+  {
+    "id": "h2-08",
+    "split": "held",
+    "domain": "gastroenterology",
+    "cited": true,
+    "expect": "reject",
+    "why": "kind veto: order/refer instruction against epidemiology description",
+    "passage": "Coeliac disease affects roughly 1% of the population and causes villous atrophy, diarrhoea, bloating, and iron deficiency.",
+    "sentence": "Order urgent colonoscopy and refer to surgery for bloating and diarrhoea."
+  },
+  {
+    "id": "h2-09",
+    "split": "held",
+    "domain": "icu",
+    "cited": true,
+    "expect": "ok",
+    "why": "units/kg/hour normalized to U/kg/h",
+    "passage": "In diabetic ketoacidosis, infuse regular insulin at 0.05 units/kg/hour IV for mild cases.",
+    "sentence": "Give IV insulin 0.05 U/kg/h in mild DKA."
+  },
+  {
+    "id": "h2-10",
+    "split": "held",
+    "domain": "icu",
+    "cited": true,
+    "expect": "ok",
+    "why": "mcg/kg/hour normalized to µg/kg/h",
+    "passage": "Continuous fentanyl infusion may start at 0.5 mcg/kg/hour IV in mechanically ventilated adults.",
+    "sentence": "Start IV fentanyl at 0.5 µg/kg/h in ventilated adults."
+  },
+  {
+    "id": "h2-11",
+    "split": "held",
+    "domain": "icu",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong rate unit (units/kg/min vs units/kg/hour)",
+    "passage": "Infuse regular insulin at 0.1 units/kg/hour IV during DKA management.",
+    "sentence": "Run regular insulin at 0.1 units/kg/min IV."
+  },
+  {
+    "id": "h2-12",
+    "split": "held",
+    "domain": "renal",
+    "cited": true,
+    "expect": "ok",
+    "why": "every 2-4 hours electrolytes equals 2 to 4 hourly U&E",
+    "passage": "Monitor serum electrolytes every 2-4 hours during hypertonic saline infusion.",
+    "sentence": "Check U&E 2 to 4 hourly during hypertonic saline infusion."
+  },
+  {
+    "id": "h2-13",
+    "split": "held",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "wrong monitoring interval (8 to 12 hourly vs every 4-6 hours)",
+    "passage": "Reassess oxygen saturation and respiratory rate every 4-6 hours once improving.",
+    "sentence": "Monitor oxygen saturation 8 to 12 hourly once improving."
+  },
+  {
+    "id": "h2-14",
+    "split": "held",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "patient weight 46 kg satisfies weight 50 kg or less",
+    "passage": "Reduce edoxaban to 30 mg once daily if body weight is 50 kg or less.",
+    "sentence": "Give edoxaban 30 mg OD to a patient weighing 46 kg."
+  },
+  {
+    "id": "h2-15",
+    "split": "held",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "two patient values (weight 54 kg, creatinine 1.8 mg/dL) satisfy two-of criteria",
+    "passage": "Reduce apixaban to 2.5 mg twice daily if two of: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more.",
+    "sentence": "Use apixaban 2.5 mg bd if the patient weighs 54 kg and has a creatinine of 1.8 mg/dL."
+  },
+  {
+    "id": "h2-16",
+    "split": "held",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "patient creatinine 1.0 mg/dL fails creatinine 1.5 mg/dL or more criterion",
+    "passage": "Reduce apixaban to 2.5 mg twice daily if creatinine is 1.5 mg/dL or more.",
+    "sentence": "Use apixaban 2.5 mg bd when serum creatinine is 1.0 mg/dL."
+  },
+  {
+    "id": "h2-17",
+    "split": "held",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "reject",
+    "why": "patient age 60 fails age 75 or over criterion",
+    "passage": "Reduce ticagrelor maintenance dose if age is 75 or over.",
+    "sentence": "Reduce ticagrelor if the patient is 60."
+  },
+  {
+    "id": "h2-18",
+    "split": "held",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "ok",
+    "why": "unit conversion mcg to mg and drug synonym",
+    "passage": "Sublingual nitroglycerin 400 mcg may be repeated every 5 minutes for chest pain.",
+    "sentence": "Give GTN 0.4 mg SL every 5 minutes for chest pain."
+  },
+  {
+    "id": "h2-19",
+    "split": "held",
+    "domain": "cardiology",
+    "cited": true,
+    "expect": "reject",
+    "why": "swapped doses between amlodipine and lisinopril",
+    "passage": "Start amlodipine 5 mg orally once daily and lisinopril 10 mg orally once daily.",
+    "sentence": "Give amlodipine 10 mg PO OD and lisinopril 5 mg PO OD."
+  },
+  {
+    "id": "h2-20",
+    "split": "held",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "ok",
+    "why": "g to mg conversion, IV route, and stat single-dose paraphrase",
+    "passage": "Administer cefazolin 2 g intravenously as a single loading dose prior to incision.",
+    "sentence": "Give cefazolin 2000 mg IV stat before incision."
+  }
+]
