@@ -113,3 +113,366 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   BATCH 3 — Ask MaiK (#maikSheet, opened by window.SMD_askMaik -> openAskAi)
+   Measurement only: spacing / radius / type / touch. No colour, background,
+   shadow or backdrop. Append AFTER batch 1+2 in best-smdui.css.
+   Incumbents beaten by specificity, not load order: maik-polish.css loads
+   after best-smdui.css (index.html:290 vs :127) at html body #maikSheet
+   .maik-polished .x (1 ID), and home.js maikCSS()/maikSideCSS() inject
+   later still at body.mkchat/mk2 #maikSheet .x (1 ID). Double-ID below
+   (2 IDs) wins both. !important only where the incumbent uses it:
+   grouped .maik-cards radius 22px!important and #maikResearch
+   width:44px!important (maik-polish.css).
+   Composer is flex-wrap (v7), not grid: mic/send morph overlaps via
+   margin-left:-44px, so 44->48 must move that offset to -48px or the
+   morph slot leaves a 4px hole. Header IS grid: 44px track -> 48px.
+   ===================================================================== */
+
+/* ---- Header: 48px grid track + targets, 16px margin, 8px gaps ---- */
+html body #maikSheet#maikSheet .maik-hd{
+  padding:max(var(--smd-space-8),env(safe-area-inset-top,0px)) var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #maikSheet#maikSheet .maik-hd-row{
+  grid-template-columns:var(--smd-touch) minmax(0,1fr) auto;
+  gap:var(--smd-space-8);
+}
+html body #maikSheet#maikSheet .maik-hd-btn{
+  width:var(--smd-touch); height:var(--smd-touch);
+  flex:0 0 var(--smd-touch);
+  border-radius:var(--smd-radius-pill);
+}
+html body #maikSheet#maikSheet #maikClose{
+  width:auto; min-width:var(--smd-touch); height:var(--smd-touch);
+  gap:var(--smd-space-8); padding:0 var(--smd-space-16);
+  font-size:15px; line-height:20px;
+}
+html body #maikSheet#maikSheet .maik-nav-actions{ gap:var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-nav-caption{
+  padding-left:var(--smd-space-8); font-size:13px; line-height:18px;
+}
+
+/* ---- Disclaimer strip: 16px margin, caption type ---- */
+html body #maikSheet#maikSheet .maik-disc{ padding:var(--smd-space-8) var(--smd-margin-screen); gap:var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-disc span{ font-size:12px; line-height:16px; }
+
+/* ---- Body: 22/20 -> 24 top / 16 margin, 12px stack gap ---- */
+html body #maikSheet#maikSheet .maik-body{
+  padding:var(--smd-space-24) var(--smd-margin-screen) var(--smd-space-64);
+  gap:var(--smd-card-gap);
+}
+html body #maikSheet#maikSheet .maik-empty{ padding:var(--smd-space-12) 0; }
+html body #maikSheet#maikSheet .maik-hero{ margin-bottom:var(--smd-space-24); }
+html body #maikSheet#maikSheet .maik-kicker{ margin-top:var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #maikSheet#maikSheet .maik-h1{ font-size:22px; line-height:28px; }
+html body #maikSheet#maikSheet .maik-sub{ margin-top:var(--smd-space-8); font-size:15px; line-height:22px; }
+
+/* ---- Welcome cards: grouped radius 22/20 -> 16, card pad 16, type on scale ---- */
+html body #maikSheet#maikSheet .maik-cards{
+  margin-top:var(--smd-space-24);
+  border-radius:var(--smd-radius-card) !important;
+}
+html body #maikSheet#maikSheet .maik-card{
+  min-height:56px; padding:var(--smd-card-pad); gap:var(--smd-space-12);
+}
+html body #maikSheet#maikSheet .maik-card-ic{ width:24px; height:24px; flex:0 0 24px; }
+html body #maikSheet#maikSheet .maik-card-tt{ font-size:16px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-card-sb{ margin-top:var(--smd-space-4); font-size:13px; line-height:18px; }
+
+/* ---- Conversation: body type 15/22, bubble radius 16, 12px gaps ---- */
+html body #maikSheet#maikSheet .maik-b{ font-size:15px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-b.you{
+  padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-card) var(--smd-radius-card) var(--smd-space-8) var(--smd-radius-card);
+  font-size:15px; line-height:22px;
+}
+html body #maikSheet#maikSheet .maik-b.ai p,
+html body #maikSheet#maikSheet .maik-b.ai li{ font-size:15px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-b.ai p{ margin:0 0 var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-b.ai ul,
+html body #maikSheet#maikSheet .maik-b.ai ol{ margin:0 0 var(--smd-space-8); padding-left:var(--smd-space-20); }
+html body #maikSheet#maikSheet .maik-b.ai li{ margin:0 0 var(--smd-space-4); }
+html body #maikSheet#maikSheet .maik-b.ai h1,
+html body #maikSheet#maikSheet .maik-b.ai h2,
+html body #maikSheet#maikSheet .maik-b.ai h3,
+html body #maikSheet#maikSheet .maik-b.ai h4{ font-size:16px; line-height:22px; margin:var(--smd-space-16) 0 var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-welcome{ font-size:15px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-verify,
+html body #maikSheet#maikSheet .maik-edu,
+html body #maikSheet#maikSheet .maik-assume{
+  padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  font-size:12px; line-height:16px;
+}
+html body #maikSheet#maikSheet .maik-verify{ margin-top:var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-edu,
+html body #maikSheet#maikSheet .maik-assume{ margin-bottom:var(--smd-space-8); }
+
+/* ---- Answer actions / follow-ups / tools: 48px targets ---- */
+html body #maikSheet#maikSheet .maik-fb{ margin-top:var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-fb .maik-ib{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  border-radius:var(--smd-radius-pill);
+}
+html body #maikSheet#maikSheet .maik-fb-q{ font-size:13px; line-height:18px; padding:0 var(--smd-space-4); }
+html body #maikSheet#maikSheet .maik-fb-b{
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  font-size:13px; line-height:18px;
+}
+html body #maikSheet#maikSheet .maik-followups{ gap:var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-fu{
+  min-height:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-16);
+  border-radius:var(--smd-radius-pill);
+  font-size:13px; line-height:18px;
+}
+html body #maikSheet#maikSheet .maik-tools{ gap:var(--smd-space-8); margin-top:var(--smd-space-12); }
+html body #maikSheet#maikSheet .maik-tool{
+  min-height:var(--smd-touch);
+  padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  gap:var(--smd-space-12);
+  font-size:15px; line-height:22px;
+}
+html body #maikSheet#maikSheet .maik-chip{
+  min-height:36px; padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-pill);
+  font-size:12px; line-height:16px;
+}
+
+/* ---- Refine row: 48px field/buttons, 16px input type ---- */
+html body #maikSheet#maikSheet .maik-refine{ margin-top:var(--smd-space-16); }
+html body #maikSheet#maikSheet .maik-refine-lbl{ margin:0 0 var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #maikSheet#maikSheet .maik-refine-in{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:var(--smd-space-4) var(--smd-space-4) var(--smd-space-4) var(--smd-space-12);
+  border-radius:var(--smd-radius-pill);
+}
+html body #maikSheet#maikSheet .maik-refine-inp{ font-size:16px; line-height:22px; padding:var(--smd-space-8) 0; }
+html body #maikSheet#maikSheet .maik-refine-x{ width:36px; height:36px; }
+html body #maikSheet#maikSheet .maik-refine-x::after{ inset:-6px; }
+html body #maikSheet#maikSheet .maik-refine-ask{
+  min-height:var(--smd-touch); margin-top:var(--smd-space-8);
+  padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner);
+  font-size:15px; line-height:20px;
+}
+
+/* ---- Composer: 16px margin, capsule radius 24, every control 48px ---- */
+html body #maikSheet#maikSheet .maik-cmp{
+  padding:var(--smd-space-8) var(--smd-margin-screen) max(var(--smd-space-16),env(safe-area-inset-bottom,0px));
+}
+html body #maikSheet#maikSheet .maik-cmp-in{
+  padding:var(--smd-space-8);
+  border-radius:var(--smd-radius-sheet);
+}
+html body #maikSheet#maikSheet .maik-cmp-in #maikQ{
+  min-height:var(--smd-touch);
+  padding:var(--smd-space-12);
+  font-size:16px; line-height:22px;
+}
+html body #maikSheet#maikSheet .maik-cmp-in #maikImg{
+  width:var(--smd-touch); height:var(--smd-touch); flex:0 0 var(--smd-touch);
+}
+html body #maikSheet#maikSheet .maik-cmp-in :is(#maikMic,#maikSend){
+  width:var(--smd-touch); height:var(--smd-touch); flex:0 0 var(--smd-touch);
+}
+html body #maikSheet#maikSheet .maik-cmp-in #maikSend{ margin-left:calc(-1 * var(--smd-touch)); }
+html body #maikSheet#maikSheet .maik-cmp-in #maikMic{ margin-left:0; }
+html body #maikSheet#maikSheet .maik-cmp-in button#maikResearch{
+  width:var(--smd-touch) !important; flex:0 0 var(--smd-touch) !important;
+  height:var(--smd-touch); min-height:var(--smd-touch); margin:0;
+}
+html body #maikSheet#maikSheet .maik-cmp-in .maik-me-label{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:0 var(--smd-space-8) 0 var(--smd-space-12);
+  font-size:13px; line-height:18px;
+}
+/* Findings pill: 36px visual chip, hit area extended to 48px */
+html body #maikSheet#maikSheet .maik-cmp-in #maikExtract{
+  height:36px; min-height:36px;
+  padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill) !important;
+  font-size:13px; line-height:18px;
+}
+html body #maikSheet#maikSheet .maik-cmp-in #maikExtract::before{ inset:-6px -4px; }
+
+/* ---- Model/effort slider panel + effort seg: 48px targets ---- */
+html body #maikSheet#maikSheet .maik-cmp-in .maik-me-panel{
+  left:var(--smd-space-8); right:var(--smd-space-8);
+  bottom:calc(100% + var(--smd-space-8));
+  padding:var(--smd-space-8) var(--smd-space-16);
+  border-radius:var(--smd-radius-sheet);
+}
+html body #maikSheet#maikSheet .maik-cmp-in .maik-me-head{ margin:0; }
+html body #maikSheet#maikSheet .maik-cmp-in .maik-me-pick,
+html body #maikSheet#maikSheet .maik-cmp-in .maik-me-done{ min-height:var(--smd-touch); font-size:15px; line-height:20px; }
+html body #maikSheet#maikSheet .maik-cmp-in .maik-me-slider{ height:var(--smd-touch); margin:0 var(--smd-space-16); }
+html body #maikSheet#maikSheet .maik-cmp-in .maik-me-stops{ margin:0; }
+html body #maikSheet#maikSheet .maik-cmp-in .maik-me-stops button{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-8);
+  font-size:13px; line-height:18px;
+}
+html body #maikSheet#maikSheet .maik-effort{ gap:var(--smd-space-8); margin-top:var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-effort-seg{ gap:var(--smd-space-4); padding:var(--smd-space-4); border-radius:var(--smd-radius-inner); }
+html body #maikSheet#maikSheet .maik-effort-opt{
+  min-width:var(--smd-touch); min-height:var(--smd-touch); height:var(--smd-touch);
+  padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:18px;
+}
+html body #maikSheet#maikSheet .maik-effort-meta{ font-size:12px; line-height:16px; padding-right:0; }
+
+/* ---- Topic bar / offline notice ---- */
+html body #maikSheet#maikSheet .maik-topicbar{ gap:var(--smd-space-8); margin:0 0 var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-topic{
+  min-height:36px; padding:0 var(--smd-space-4) 0 var(--smd-space-12);
+  font-size:13px; line-height:18px;
+}
+html body #maikSheet#maikSheet .maik-topic-x{ width:36px; height:36px; margin-left:var(--smd-space-4); }
+html body #maikSheet#maikSheet .maik-topic-x::after{ inset:-6px; }
+html body #maikSheet#maikSheet .maik-topicmode{ padding:var(--smd-space-4); border-radius:var(--smd-radius-inner); }
+html body #maikSheet#maikSheet .maik-topicmode button{
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0 var(--smd-space-16);
+  border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:18px;
+}
+html body #maikSheet#maikSheet .maik-offline{
+  margin:0 0 var(--smd-space-8); padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:18px;
+}
+
+/* ---- Attach chip + attach/research sheets ---- */
+html body #maikSheet#maikSheet .maik-attach{
+  gap:var(--smd-space-12); margin:0 0 var(--smd-space-8);
+  padding:var(--smd-card-pad-compact);
+  border-radius:var(--smd-radius-card);
+}
+html body #maikSheet#maikSheet .maik-attach-th{ width:40px; height:40px; border-radius:var(--smd-radius-inner); }
+html body #maikSheet#maikSheet .maik-attach-nm{ font-size:13px; line-height:18px; }
+html body #maikSheet#maikSheet .maik-attach-sub{ margin-top:var(--smd-space-4); font-size:12px; line-height:16px; }
+html body #maikSheet#maikSheet .maik-attach-x{ width:var(--smd-touch); height:var(--smd-touch); }
+html body #maikSheet#maikSheet .maik-attach-sheet{
+  left:var(--smd-margin-screen); right:var(--smd-margin-screen);
+  bottom:calc(100% - var(--smd-space-4));
+  padding:var(--smd-space-8) var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-sheet);
+}
+html body #maikSheet#maikSheet .maik-as-grab{ margin:var(--smd-space-4) auto var(--smd-space-8); border-radius:var(--smd-radius-pill); }
+html body #maikSheet#maikSheet .maik-as-row{
+  min-height:56px; gap:var(--smd-space-12);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-card);
+}
+html body #maikSheet#maikSheet .maik-as-meta{ gap:var(--smd-space-4); }
+html body #maikSheet#maikSheet .maik-as-tt{ font-size:16px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-as-sub{ font-size:13px; line-height:18px; }
+html body #maikSheet#maikSheet .maik-as-note{ margin:var(--smd-space-8) var(--smd-space-12); font-size:12px; line-height:16px; }
+html body #maikSheet#maikSheet .maik-res-sheet{ padding:var(--smd-space-8) var(--smd-space-16) var(--smd-space-16); }
+html body #maikSheet#maikSheet .maik-res-tt{ margin:var(--smd-space-8) 0; font-size:17px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-res-body{ margin:0 0 var(--smd-space-12); font-size:15px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-res-rows p{ padding:var(--smd-space-12) 0; font-size:15px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-res-primary{
+  min-height:var(--smd-touch); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #maikSheet#maikSheet .maik-res-quiet{ min-height:var(--smd-touch); font-size:15px; line-height:20px; }
+
+/* ---- Engine picker popover ---- */
+html body #maikSheet#maikSheet .maik-eng{
+  left:var(--smd-space-12); padding:var(--smd-space-8);
+  border-radius:var(--smd-radius-card);
+}
+html body #maikSheet#maikSheet .maik-eng-h{ padding:var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #maikSheet#maikSheet .maik-eng-opt{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:var(--smd-space-8);
+  border-radius:var(--smd-radius-inner);
+}
+html body #maikSheet#maikSheet .maik-eng-tt{ font-size:13px; line-height:18px; }
+html body #maikSheet#maikSheet .maik-eng-sb{ margin-top:var(--smd-space-4); font-size:12px; line-height:16px; }
+
+/* ---- Conversations sidebar: 16px margin, 48px rows/targets ---- */
+html body #maikSheet#maikSheet .maik-side{ border-radius:0 var(--smd-radius-sheet) var(--smd-radius-sheet) 0; }
+html body #maikSheet#maikSheet .maik-side-hd{
+  gap:var(--smd-space-8);
+  padding:max(var(--smd-space-16),calc(env(safe-area-inset-top,0px) + var(--smd-space-8))) var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #maikSheet#maikSheet #maikSideClose{
+  width:var(--smd-touch); height:var(--smd-touch); flex:0 0 var(--smd-touch);
+}
+html body #maikSheet#maikSheet .maik-side-row{
+  min-height:var(--smd-touch); gap:var(--smd-space-12);
+  margin:var(--smd-space-4) var(--smd-space-8);
+  padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  font-size:15px; line-height:22px;
+}
+html body #maikSheet#maikSheet .maik-side-srch{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  margin:var(--smd-space-8) var(--smd-margin-screen);
+  padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+}
+html body #maikSheet#maikSheet .maik-side-srch input{ font-size:16px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-side-lbl{ padding:var(--smd-space-16) var(--smd-margin-screen) var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #maikSheet#maikSheet .maik-side-list{ padding:0 var(--smd-space-8); }
+html body #maikSheet#maikSheet .maik-side-item{ margin:var(--smd-space-4) 0; border-radius:var(--smd-radius-inner); }
+html body #maikSheet#maikSheet .maik-side-open{ gap:var(--smd-space-4); padding:var(--smd-space-12); }
+html body #maikSheet#maikSheet .maik-side-t{ font-size:15px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-side-d{ font-size:12px; line-height:16px; }
+html body #maikSheet#maikSheet .maik-side-del{
+  width:var(--smd-touch); height:var(--smd-touch);
+  padding:0; border-radius:var(--smd-radius-inner);
+}
+html body #maikSheet#maikSheet .maik-side-empty{ padding:var(--smd-space-24) var(--smd-margin-screen); font-size:15px; line-height:22px; }
+html body #maikSheet#maikSheet .maik-side-priv{
+  gap:var(--smd-space-8); padding:var(--smd-space-12) var(--smd-margin-screen);
+  font-size:12px; line-height:16px;
+}
+html body #maikSheet#maikSheet .maik-side-acct{ gap:var(--smd-space-12); padding:var(--smd-space-12) var(--smd-margin-screen) var(--smd-space-16); }
+html body #maikSheet#maikSheet .maik-side-av{ width:40px; height:40px; font-size:13px; line-height:18px; }
+html body #maikSheet#maikSheet .maik-side-em b{ font-size:13px; line-height:18px; }
+html body #maikSheet#maikSheet .maik-side-em span{ font-size:12px; line-height:16px; }
+
+/* ---- Figure lightbox ---- */
+html body #maikSheet#maikSheet .maik-lb-bar{
+  gap:var(--smd-space-8);
+  padding:calc(var(--smd-space-8) + env(safe-area-inset-top,0px)) var(--smd-margin-screen) var(--smd-space-8);
+  font-size:12px; line-height:16px;
+}
+html body #maikSheet#maikSheet .maik-lb-x{ width:var(--smd-touch); height:var(--smd-touch); font-size:15px; line-height:20px; }
+html body #maikSheet#maikSheet .maik-lb-wrap{ padding:var(--smd-space-8) var(--smd-margin-screen); }
+html body #maikSheet#maikSheet .maik-lb-wrap img{ border-radius:var(--smd-radius-inner); }
+html body #maikSheet#maikSheet .maik-lb-foot{
+  padding:var(--smd-space-8) var(--smd-margin-screen) calc(var(--smd-space-16) + env(safe-area-inset-bottom,0px));
+  font-size:12px; line-height:16px;
+}
+
+/* ---- Narrow phone: keep the 16px margin (incumbent drops to 10px);
+        composer row 2 at 360px = 48+48+model label+48 inside 310px,
+        so cap the model name harder instead of shrinking targets ---- */
+@media (max-width:370px){
+  html body #maikSheet#maikSheet .maik-hd,
+  html body #maikSheet#maikSheet .maik-cmp{ padding-left:var(--smd-margin-screen); padding-right:var(--smd-margin-screen); }
+  html body #maikSheet#maikSheet .maik-body{ padding-left:var(--smd-margin-screen); padding-right:var(--smd-margin-screen); }
+  html body #maikSheet#maikSheet .maik-h1{ font-size:22px; line-height:28px; }
+  html body #maikSheet#maikSheet .maik-cmp-in .maik-me-label{ padding:0 var(--smd-space-4) 0 var(--smd-space-8); }
+  html body #maikSheet#maikSheet .maik-cmp-in .maik-me-model{ max-width:80px; }
+}
+
+/* ---- Tablet: keep the centred reading column (incumbent >=700px),
+        margin token steps to 24px; double-ID above would otherwise
+        flatten it to the phone margin ---- */
+@media (min-width:700px){
+  html body #maikSheet#maikSheet .maik-body,
+  html body #maikSheet#maikSheet .maik-cmp{
+    padding-left:max(var(--smd-margin-screen),env(safe-area-inset-left,0px),calc((100vw - 960px)/2));
+    padding-right:max(var(--smd-margin-screen),env(safe-area-inset-right,0px),calc((100vw - 960px)/2));
+  }
+}
