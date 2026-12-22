@@ -60,3 +60,9 @@ test("a dose whose drug is named in the sentence before is looked up too", async
   const s = await L.dbDoses("Allopurinol is the first-line agent. Start before chemotherapy. The usual adult dose is 300 mg four times daily.", { question: "tumour lysis syndrome", history: [] });
   assert.match(s, /\*\*Allopurinol\*\*: /);
 });
+
+test("a dose question that names no illness shows the database rows, not 'no dose listed for this illness'", async () => {
+  const s = await L.dbDoses("Furosemide 900 mg IV stat.", { question: "furosemide loading dose for 80 kg", history: [] });
+  assert.doesNotMatch(s, /no dose listed for this illness/);
+  assert.match(s, /\*\*Furosemide\*\*: /);
+});
