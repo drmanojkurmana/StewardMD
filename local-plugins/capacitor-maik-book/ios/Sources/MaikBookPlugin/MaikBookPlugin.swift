@@ -25,11 +25,15 @@ public class MaikBookPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "rows", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "openVec", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "vecSearch", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "close", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "close", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openMulti", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "searchMulti", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "closeMulti", returnType: CAPPluginReturnPromise)
     ]
 
     private let queue = DispatchQueue(label: "in.stewardmd.maikbook", qos: .userInitiated)
     private var handle: OpaquePointer?
+    private var multiHandle: OpaquePointer?
 
     private static func path(_ s: String) -> String {
         if s.hasPrefix("file://"), let u = URL(string: s) { return u.path }
@@ -88,5 +92,27 @@ public class MaikBookPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func close(_ call: CAPPluginCall) {
         queue.async { self.closeHandle(); call.resolve() }
+    }
+
+    /* Separate sources (flag smd_maik_kb_sources). Needs a native rebuild with mb_multi_* symbols. */
+    @objc func openMulti(_ call: CAPPluginCall) {
+        guard let pairs = call.getString("pairs") else { call.reject("pairs is required"); return }
+        queue.async {
+            if let h = self.multiHandle { mb_multi_close(h); self.multiHandle = nil }
+            var err: UnsafeMutablePointer<CChar>? = nil
+            if let h = mb_multi_open(pairs, &err) { self.multiHandle = h; call.resolve() }
+            else { let msg = err.map { String(cString: $0) } ?? "could not open the sources"; if let e = err { mb_free(e) }; call.reject(msg) }
+        }
+    }
+    @objc func searchMulti(_ call: CAPPluginCall) {
+        guard let arg = call.getString("req") else { call.reject("req is required"); return }
+        queue.async {
+            guard let h = self.multiHandle else { call.reject("sources not open"); return }
+            guard let out = mb_multi_search(h, arg) else { call.reject("no result"); return }
+            let json = String(cString: out); mb_free(out); call.resolve(["json": json])
+        }
+    }
+    @objc func closeMulti(_ call: CAPPluginCall) {
+        queue.async { if let h = self.multiHandle { mb_multi_close(h); self.multiHandle = nil }; call.resolve() }
     }
 }

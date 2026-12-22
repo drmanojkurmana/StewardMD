@@ -285,7 +285,8 @@
           if (t < w) lo = mid + 1; else hi = mid - 1;
         }
         return undefined;
-      }
+      },
+      _terms: terms, _starts: starts, _termAt: termAt   // lets maik-kb-sources.js unifyBookStats enumerate terms
     };
   }
 

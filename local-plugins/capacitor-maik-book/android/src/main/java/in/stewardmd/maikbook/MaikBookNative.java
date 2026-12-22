@@ -40,6 +40,10 @@ public final class MaikBookNative {
     /** {"q":[...],"k":n,"scale":s} -> {"hits":[[cosine,row],...]} or {"error":...} */
     public static native String vecSearch(long handle, String req);
 
+    public static native long openMulti(String pairsJson) throws java.io.IOException;
+    public static native String searchMulti(long handle, String req);
+    public static native void closeMulti(long handle);
+
     /** Unmaps everything. 0 is ignored. */
     public static native void close(long handle);
 }
