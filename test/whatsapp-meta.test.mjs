@@ -73,6 +73,7 @@ test("no template carries patient data, and the OTP template is the one approved
   assert.equal(WA_TEMPLATES.otp.name, "smd_otp");
   assert.equal(WA_TEMPLATES.otp.existing, true);
   assert.equal(WA_TEMPLATES.staff_ambulance.eg.length, 2);   // case reference + time only
+  assert.equal(WA_TEMPLATES.staff_ambulance.name, "smd_staff_ambulance_alert");   // deleted-name cooldown in Meta
   assert.equal(WA_TEMPLATES.day_close.eg.length, 1);          // date only, no counts/collections
   const all = JSON.stringify(WA_TEMPLATES);
   for (const phi of ["Breathlessness", "Sample Patient", "919800000000", "Rs 21,000", "Collected:"]) assert.ok(!all.includes(phi), phi);

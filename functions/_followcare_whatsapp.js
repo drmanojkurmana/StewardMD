@@ -47,7 +47,7 @@ export const WA_TEMPLATES = {
   fc_recap: { name: "smd_fc_recap", text: "Thank you for your recovery check-in today. Your care team has your update. Please take your medicines and rest well.", eg: [] },
   fc_recap_watch: { name: "smd_fc_recap_watch", text: "Thank you for your recovery check-in. Your care team has your update and will follow up. If you feel worse, please contact your doctor or hospital.", eg: [] },
   staff_alert: { name: "smd_staff_alert", text: "URGENT, StewardMD FollowCare. A patient reported a possible danger sign on their recovery call. Case: {{1}}. Time: {{2}}. Please review it now in FollowCare.", eg: ["ep-1042", "2026-12-22T10:15:00Z"] },
-  staff_ambulance: { name: "smd_staff_ambulance", text: "AMBULANCE REQUESTED, StewardMD FollowCare. Case: {{1}}. Time: {{2}}. Please open FollowCare now for the details and respond.", eg: ["ep-1042", "2026-12-22T10:15:00Z"] },
+  staff_ambulance: { name: "smd_staff_ambulance_alert", text: "AMBULANCE REQUESTED, StewardMD FollowCare. Case: {{1}}. Time: {{2}}. Please open FollowCare now for the details and respond.", eg: ["ep-1042", "2026-12-22T10:15:00Z"] },
   day_close: { name: "smd_day_close", text: "Your OPD day close report for {{1}} is ready in StewardMD. Open the app to view it.", eg: ["2026-12-22"] },
 };
 

@@ -4,7 +4,8 @@
  *   node scripts/wa-templates.mjs --submit        submit the ones Meta does not have yet
  * Needs META_WA_TOKEN (whatsapp_business_management) and WABA_ID (WhatsApp Business account id) in the environment.
  * Templates marked existing (smd_otp, already APPROVED) are never resubmitted. smd_staff_ambulance was
- * deleted in Meta for carrying patient data; the generic case-reference version here is safe to resubmit. */
+ * deleted in Meta for carrying patient data; the generic case-reference version is smd_staff_ambulance_alert
+ * (deleted-name cooldown), already submitted and PENDING. */
 import { WA_TEMPLATES, META_API_VERSION } from "../functions/_followcare_whatsapp.js";
 
 export function templateBody(t) {
