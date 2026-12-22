@@ -2698,7 +2698,14 @@
   var DB_HEAD = "## Doses from the StewardMD Drug Database";
   var DOSE_PLAIN = /^(?:with|from|what|when|which|dose|dosing|dosage|drug|drugs|adult|adults|acute|severe|chronic|mild|moderate|hours?|minutes?|days?|weeks?|months?|years?|sudden|onset|disease|syndrome|infection|treatment|treat|management|manage|first|line|initial|therapy|patient|also|give|this|that|have|does|should|medicine)$/;
   var DOSE_ONLY = /^(?:loading|maintena|load|bolus|infusio|once|daily|twice|iv|im|sc|oral|po|kg|kgs|mg|mcg|crcl|egfr|gfr|renal|kidney|clearan|maximum|max|stat|rate|start|startin|usual|standar|elderly|weight|weighin|tablet|tablets|injecti)$/;
-  function doseWords(s) { return Object.keys(wordSet(s)).filter(function (w) { return !DOSE_PLAIN.test(w); }).map(function (w) { return w.slice(0, 7); }); }
+  // "diabetic ketoacidosis" asked, "DKA: 0.1 U/kg/h" on file: the line said "no dose listed for this illness" (iPhone 2026-12-23).
+  var DOSE_ABBR = [["dka", /\bdiabetic keto-?acidosis\b/i], ["hhs", /\bhyperosmolar hyperglyc\w*\b/i], ["acs", /\bacute coronary syndrome\b/i], ["copd", /\bchronic obstructive\b/i],
+    ["uti", /\burinary tract infection\b/i], ["aki", /\bacute kidney injury\b/i], ["ckd", /\bchronic kidney disease\b/i], ["cap", /\bcommunity[- ]acquired pneumonia\b/i], ["stemi", /\bst[- ]elevation (?:mi|myocardial)\w*/i]];
+  function doseWords(s) {
+    var w = Object.keys(wordSet(s)).filter(function (w) { return !DOSE_PLAIN.test(w); }).map(function (w) { return w.slice(0, 7); });
+    DOSE_ABBR.forEach(function (a) { if (a[1].test(s) || new RegExp("\\b" + a[0] + "\\b", "i").test(s)) { if (w.indexOf(a[0]) < 0) w.push(a[0]); String(a[1].source).replace(/\\b|\\w\*|\[[^\]]*\]|\?:|[()?*-]/g, " ").split(/\s+/).forEach(function (x) { x = x.toLowerCase().slice(0, 7); if (x.length > 3 && w.indexOf(x) < 0 && !DOSE_PLAIN.test(x)) w.push(x); }); } });
+    return w;
+  }
   function doseHits(s, words) { s = String(s || "").toLowerCase(); return words.filter(function (w) { return s.indexOf(w) >= 0; }).length; }
   function dbDoseLine(n, words, child, find) {
     var dr = find ? find(n.g) : null, md = child ? null : formularyEntry(n.g), say = "- **" + n.n + "**: ";
