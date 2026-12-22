@@ -25,7 +25,7 @@ import { markPhoneVerified, checkPhoneAvailable, bindPhone } from "../../_lifecy
 import { clearBudgetCache } from "../../_aibudget.js";
 import { fsGet, fsCommit, wUpdate } from "../../_fbfirestore.js";
 import { tokenMatch } from "../../_adminauth.js";
-import { strictLimit, atomicCount, clientIp } from "../../_ratelimit.js";
+import { strictLimit, atomicCount, atomicRelease, clientIp } from "../../_ratelimit.js";
 
 async function otpHash(email, code) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("reset-otp:" + email + ":" + code));
@@ -175,6 +175,8 @@ async function handle(context) {
     var pr = action === "phone-start"
       ? await phoneStart(who, pb, { store: store, defaultCc: env.FOLLOWCARE_DEFAULT_CC,
           checkOwner: function (phone) { return checkPhoneAvailable(env, who.uid, phone); },
+          count: function (key, windowSec) { return atomicCount(env, key, windowSec); },
+          release: function (key) { return atomicRelease(env, key); },
           deliver: function (phone, code, name, channel) { return deliverOtp(env, { phone: phone, code: code, name: name, channel: channel }); } })
       : await phoneVerify(who, pb, { store: store,
           tooMany: function (rec) { return tooManyGuesses(env, "phone:" + who.uid, rec); },
