@@ -113,3 +113,153 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   BEST SMDUI — P11 Prescription / Rx (append to best-smdui.css)
+   Measurement only: spacing / radius / type / touch. No colour,
+   background, shadow or backdrop. @media screen throughout: the
+   printed prescription keeps its established layout (prescription.js
+   print rules + .rx-add/.rx-print display:none!important untouched).
+   Incumbents, in load order: prescription.js injectCSS() (<style
+   id="rxCss">, single-class selectors, some !important on sheet
+   geometry only) and prescription-mobile.css (loaded AFTER
+   best-smdui.css, selectors "html body #rxSheet .rx-…"). Every rule
+   here is html body #rxSheet#rxSheet … so it wins on specificity
+   without !important; sheet inset/height/transform geometry and its
+   incumbent !important are deliberately NOT overridden.
+   ===================================================================== */
+@media screen{
+
+/* ---- Header: 16px margin, 48px back/export targets ---- */
+html body #rxSheet#rxSheet .rx-head{
+  gap:var(--smd-space-4);
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8)) max(var(--smd-margin-screen),env(safe-area-inset-right,0px)) var(--smd-space-12) max(var(--smd-margin-screen),env(safe-area-inset-left,0px));
+}
+html body #rxSheet#rxSheet .rx-head-inner{ gap:var(--smd-space-8); }
+html body #rxSheet#rxSheet .rx-title-main{ font-size:17px; line-height:22px; gap:var(--smd-space-4) var(--smd-space-8); }
+html body #rxSheet#rxSheet .rx-title-sub{ margin-top:var(--smd-space-4); font-size:12px; line-height:16px; }
+html body #rxSheet#rxSheet .rx-saved-indicator{
+  margin-top:var(--smd-space-4); padding:var(--smd-space-2) 0;
+  gap:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #rxSheet#rxSheet .rx-x,
+html body #rxSheet#rxSheet .rx-del{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  border-radius:var(--smd-radius-inner);
+}
+html body #rxSheet#rxSheet #rxX{ gap:var(--smd-space-4); font-size:15px; line-height:20px; }
+html body #rxSheet#rxSheet .rx-top-export{
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:16px;
+}
+
+/* ---- Scroll body + cards: 16px margin, card pad 16, card gap 12 ---- */
+html body #rxSheet#rxSheet .rx-scroll-body{
+  padding:var(--smd-space-16) max(var(--smd-margin-screen),env(safe-area-inset-right,0px)) var(--smd-space-24) max(var(--smd-margin-screen),env(safe-area-inset-left,0px));
+  scroll-padding:var(--smd-space-16);
+}
+html body #rxSheet#rxSheet .rx-disc{
+  margin:0 0 var(--smd-space-16); padding:var(--smd-space-4) 0 var(--smd-space-4) var(--smd-space-12);
+  font-size:13px; line-height:18px;
+}
+html body #rxSheet#rxSheet .rx-clinic-slot{ margin-bottom:var(--smd-card-gap); }
+html body #rxSheet#rxSheet #rxClinicAdd{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body #rxSheet#rxSheet :is(.rx-pt-card,.rx-line,.rx-tpl-card,.rx-clinic-card){
+  padding:var(--smd-card-pad); margin-bottom:var(--smd-card-gap);
+  border-radius:var(--smd-radius-card);
+}
+html body #rxSheet#rxSheet .rx-line{ margin:var(--smd-card-gap) 0; }
+html body #rxSheet#rxSheet :is(.rx-pt-card-title,.rx-sec-title){ font-size:12px; line-height:16px; }
+html body #rxSheet#rxSheet .rx-pt-card-title{ margin-bottom:var(--smd-space-12); }
+html body #rxSheet#rxSheet .rx-sec-head{ gap:var(--smd-space-8); margin:var(--smd-space-16) 0 var(--smd-space-8); }
+html body #rxSheet#rxSheet .rx-clinic-card{ gap:var(--smd-space-12); }
+
+/* ---- Patient form: label gap 8, field gap 16, inputs 48/r12/16px ---- */
+html body #rxSheet#rxSheet .rx-field{ gap:var(--smd-space-8); font-size:13px; line-height:16px; }
+html body #rxSheet#rxSheet .rx-pt-row{ margin-bottom:var(--smd-space-16); }
+html body #rxSheet#rxSheet .rx-pt-grid{ gap:var(--smd-grid-gutter); }
+html body #rxSheet#rxSheet .rx-in{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+html body #rxSheet#rxSheet textarea.rx-in{ padding:var(--smd-space-12); }
+
+/* ---- Drug lines: 8px inner rhythm, 48px frequency pills ---- */
+html body #rxSheet#rxSheet .rx-line .r1{ gap:var(--smd-space-8); }
+html body #rxSheet#rxSheet .rx-line .r2{ gap:var(--smd-space-8); margin-top:var(--smd-space-12); }
+html body #rxSheet#rxSheet .rx-line .r2 input{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  font-size:16px; line-height:22px;
+}
+html body #rxSheet#rxSheet .rx-freq-pills{ gap:var(--smd-space-8); margin-top:var(--smd-space-12); }
+html body #rxSheet#rxSheet .rx-freq-pill{
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #rxSheet#rxSheet .rx-timing-chip{
+  gap:var(--smd-space-4); padding:var(--smd-space-4) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body #rxSheet#rxSheet .rx-ac{ border-radius:var(--smd-radius-inner); }
+html body #rxSheet#rxSheet .rx-ac-item,
+html body #rxSheet#rxSheet .rx-ac-empty{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) var(--smd-space-16);
+  font-size:15px; line-height:20px;
+}
+html body #rxSheet#rxSheet .rx-ac-d{ font-size:12px; line-height:16px; }
+
+/* ---- Buttons / dock: 48px targets, pill primary, 16px margin ---- */
+html body #rxSheet#rxSheet .rx-btn{
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-16);
+  gap:var(--smd-space-8); font-size:13px; line-height:16px;
+}
+html body #rxSheet#rxSheet .rx-dock{
+  gap:var(--smd-space-8);
+  padding:var(--smd-space-12) max(var(--smd-margin-screen),env(safe-area-inset-right,0px)) max(var(--smd-space-16),env(safe-area-inset-bottom,0px)) max(var(--smd-margin-screen),env(safe-area-inset-left,0px));
+}
+html body #rxSheet#rxSheet .rx-dock-quick{ gap:var(--smd-space-8); }
+html body #rxSheet#rxSheet .rx-dock-quick .rx-btn{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) var(--smd-space-4);
+  gap:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:16px;
+}
+html body #rxSheet#rxSheet .rx-hero-export{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) var(--smd-space-16);
+  gap:var(--smd-space-8); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #rxSheet#rxSheet :is(.rx-tpl-sel,.rx-tpl-btn){
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:16px;
+}
+html body #rxSheet#rxSheet .rx-tpl-row{ gap:var(--smd-grid-gutter); }
+html body #rxSheet#rxSheet .rx-row{ gap:var(--smd-space-8); margin-top:var(--smd-space-12); }
+html body #rxSheet#rxSheet .rx-sign-bar{
+  gap:var(--smd-space-8); margin-top:var(--smd-space-16); padding:var(--smd-space-12) 0;
+  font-size:13px; line-height:18px;
+}
+html body #rxSheet#rxSheet .rx-sign{ margin-top:var(--smd-space-16); padding-top:var(--smd-space-12); }
+
+/* ---- Verification gate + bottom sheets (clinic / brands / signature) ---- */
+html body #rxSheet#rxSheet .rx-gate{ font-size:15px; line-height:22px; }
+html body #rxSheet#rxSheet .rx-gate input{ margin-top:var(--smd-space-12); }
+html body #rxSheet#rxSheet .rx-bp{ border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0; }
+html body #rxSheet#rxSheet .rx-bp-h{ gap:var(--smd-space-12); font-size:16px; line-height:22px; }
+html body #rxSheet#rxSheet .rx-bp-x{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+}
+html body #rxSheet#rxSheet .rx-bp-sub{
+  margin:var(--smd-space-4) 0 var(--smd-space-8); font-size:12px; line-height:16px;
+}
+html body #rxSheet#rxSheet .rx-clinic-form{ margin-top:var(--smd-space-12); gap:var(--smd-space-12); }
+html body #rxSheet#rxSheet .rx-logo-prev{ border-radius:var(--smd-radius-inner); }
+html body #rxSheet#rxSheet #rxCSave{ min-height:var(--smd-touch); }
+
+}
