@@ -79,7 +79,3 @@ test("the streaming call site passes the deadlines through", () => {
   assert.match(lim, /totalMs: streamTotalMs\(env\)/, "both bounds must be passed");
 });
 
-test("a citation check that hangs cannot hold the finished answer open", () => {
-  const blk = API.slice(API.indexOf("function streamGeminiToSSE"), API.indexOf("function providerOrder("));
-  assert.match(blk, /Promise\.race\(\[lim\.onBeforeDoneAsync\(full, sMeta\), new Promise/, "the wait before the done event must be bounded");
-});

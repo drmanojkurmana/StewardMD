@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const rootDir = fileURLToPath(new URL("../", import.meta.url)).replace(/\/?$/, "/");
 const { onRequest, buildCite2DoseTail, CITE2_RULE } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
-const { detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, evidenceStrength, answerStrength, splitAnswerSections, createDangerFirstFilter } = await import(new URL("../functions/_maik_cite.js", import.meta.url));
+const { detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, evidenceStrength, answerStrength, splitAnswerSections } = await import(new URL("../functions/_maik_cite.js", import.meta.url));
 const { extractQuotePassage, pickClosestPassages, splitSourceItems } = await import(new URL("../functions/_maik_judge.js", import.meta.url));
 const { loadOwnedDoseCorpus, loadDoseCorpusFromAssets, inheritRepeatSources } = await import(new URL("../functions/_maik_dose_sources.js", import.meta.url));
 const { buildDoseCorpus, serializeDoseCorpus } = await import(new URL("../scripts/build-dose-corpus.mjs", import.meta.url));
@@ -520,25 +520,12 @@ function feedChunks(filter, text, size) {
   return out + filter.flush();
 }
 
-test("splitAnswerSections + danger streaming filter: late Danger swaps ahead of held Answer under arbitrary chunking", () => {
+test("splitAnswerSections names each part of an answer", () => {
   const md = ["Assumed: adult.", "", "### Answer", "Give fluids first in care.", "", "### Danger signs", "- Worsening now.", "", "### Steps", "Monitor hourly.", ""].join("\n");
   const secs = splitAnswerSections(md);
   assert.deepEqual(secs.map((s) => s.kind), ["preamble", "answer", "danger", "steps"]);
-  const out = feedChunks(createDangerFirstFilter({ emergency: true }), md, 7);
-  assert.ok(out.indexOf("### Danger signs") < out.indexOf("### Answer"), "danger emitted first:\n" + out);
-  assert.ok(out.includes("Give fluids first in care.") && out.includes("Monitor hourly."), "no content lost");
-  assert.ok(out.indexOf("Assumed:") < out.indexOf("### Danger signs"), "preamble stays on top");
 });
 
-test("danger streaming filter: emergency insert when no Danger arrives; non-emergency never inserts", () => {
-  const md = "Assumed: adult.\n\n### Answer\nGive fluids.\n\n### Steps\nMonitor.\n";
-  const em = feedChunks(createDangerFirstFilter({ emergency: true }), md, 5);
-  assert.ok(em.indexOf("### Danger signs") < em.indexOf("### Answer"), em);
-  assert.match(em, /Escalate urgently/);
-  const plain = feedChunks(createDangerFirstFilter({ emergency: false }), md, 5);
-  assert.ok(!plain.includes("Danger signs"), "no insert when not emergency: " + plain);
-  assert.ok(plain.includes("Give fluids.") && plain.includes("Monitor."), "content preserved");
-});
 
 const LIVE_SENTS = {
   answer: [
@@ -663,26 +650,7 @@ async function callExplainLive({ cite2 }) {
   } finally { globalThis.fetch = real; }
 }
 
-test("live cite2 stream: Danger signs emitted before Answer even though the model wrote Answer first", async () => {
-  const { deltas, doneEv, status } = await callExplainLive({ cite2: 1 });
-  assert.equal(status, 200);
-  assert.ok(deltas.indexOf("### Danger signs") > -1 && deltas.indexOf("### Danger signs") < deltas.indexOf("### Answer"), "danger first in emitted deltas:\n" + deltas.slice(0, 600));
-  assert.ok(deltas.includes("Watch for deep rapid breathing"), "danger content preserved");
-  assert.ok(doneEv && doneEv.cite2Proof === true, "done event carries cite2Proof: " + JSON.stringify(doneEv).slice(0, 300));
-});
 
-test("live cite2 stream: checking starts per section mid-stream; numbers ride the done event within 3s of the last word", async () => {
-  const { doneEv, judgeCalls, chunkTimes } = await callExplainLive({ cite2: 1 });
-  assert.ok(doneEv && doneEv.cite2Proof === true);
-  assert.ok(judgeCalls.length >= 2, "judge parts ran: " + judgeCalls.length);
-  assert.ok(judgeCalls[0].t < chunkTimes[chunkTimes.length - 1], "first judge part started (" + judgeCalls[0].t + ") before the last upstream chunk (" + chunkTimes[chunkTimes.length - 1] + ")");
-  assert.ok(judgeCalls.length <= 5, "judge calls within today's binary-halves baseline (4 for 20 statements) plus one: " + judgeCalls.length);
-  assert.equal(doneEv.sentences.length, 20, "all statements judged: " + doneEv.sentences.length);
-  assert.ok(doneEv.sentences.every((s) => s.supported), "every statement sourced in the done payload");
-  assert.equal(typeof doneEv.timings.lastWordToNumbersMs, "number");
-  assert.ok(doneEv.timings.lastWordToNumbersMs < 3000, "numbers within 3s after last word: " + doneEv.timings.lastWordToNumbersMs + "ms");
-  assert.ok(doneEv.timings.parts >= 2, "parts started during stream + final: " + doneEv.timings.parts);
-});
 
 test("live stream without cite2: model order preserved, no judge proof, no judge calls (flag off = no change)", async () => {
   const { deltas, doneEv, judgeCalls } = await callExplainLive({ cite2: undefined });

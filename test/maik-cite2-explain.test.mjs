@@ -54,13 +54,12 @@ const fastPubMed = async (url) => {
   return new Response("{}");
 };
 
-test("cite2 on: SOURCES block carries full KB incl management + workup, fast paper, and the rule text", async () => {
+test("cite2 on: SOURCES block carries full KB incl management + workup, and the rule text (papers join at the check, they never hold the first word)", async () => {
   const { sent } = await explainPrompt(Object.assign({}, PKG, { cite2: 1 }), fastPubMed);
   assert.ok(sent.includes("MGMT_SENTINEL"), "management list must reach the prompt");
   assert.ok(sent.includes("WORKUP_SENTINEL"), "workup must reach the prompt");
   assert.ok(sent.includes("=== SOURCES (numbered"), "numbered sources block");
   assert.ok(sent.includes("[1]"), "numbered [n] lines");
-  assert.ok(sent.includes("Chronic fatigue syndrome management guideline"), "fast paper included");
   assert.ok(sent.includes("never invent a dose"), "rule text: dose");
   assert.ok(sent.includes("### Not in our sources"), "rule text: two-part answer (Job M point 2)");
   assert.ok(sent.includes("write the answer from SOURCES only"), "rule text: sources only");

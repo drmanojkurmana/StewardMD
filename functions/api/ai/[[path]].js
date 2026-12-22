@@ -41,7 +41,7 @@ import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATT
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from "../../_maik_proof.js";
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear } from "../../_maik_evidence.js";
-import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, createDangerFirstFilter, textHasDose } from "../../_maik_cite.js";
+import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
 import { buildJudge, readJudge, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
@@ -569,7 +569,6 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     controller.enqueue(enc.encode("data: " + JSON.stringify({ delta: t }) + "\n\n"));
     // Job L point 8: let the caller watch emitted text grow so per-section checking
     // can start while later sections are still streaming (cite2 live path only).
-    if (lim && typeof lim.onSent === "function") { try { lim.onSent(t, full); } catch (e) {} }
   }
   /* One exit for every ending — upstream done, idle stall, or total deadline. Always emits a done
    * event and closes, so the client settles deterministically and never waits on a dead socket. */
@@ -590,15 +589,7 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (reason) _tm.endedBy = reason;
     const sMeta = { model: activeModel, firstTokMs: firstTokMs, totalMs: totalMs, fallbackReason: fallbackReason };
     let _extraDone = null;
-    if (!reason && lim && typeof lim.onBeforeDoneAsync === "function") {
-      // Job L point 8: cite2 live checking finishes its last part here, before the
-      // done event, so source numbers ride the done event itself.
-      // Bounded: the answer is already on screen, and a quiet socket makes the phone treat it as stalled.
-      // On timeout the done event goes out without citations and the app asks /cite for them.
-      let _bt = null;
-      try { _extraDone = await Promise.race([lim.onBeforeDoneAsync(full, sMeta), new Promise((r) => { _bt = setTimeout(() => r(null), lim.beforeDoneMs || 6000); })]); } catch (e) {}
-      clearTimeout(_bt);
-    } else if (!reason && lim && typeof lim.onBeforeDone === "function") {
+    if (!reason && lim && typeof lim.onBeforeDone === "function") {
       try { _extraDone = lim.onBeforeDone(full, sMeta); } catch (e) {}
     }
     const _doneEvt = Object.assign(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }, (_extraDone && typeof _extraDone === "object") ? _extraDone : {});
@@ -3202,7 +3193,8 @@ export async function onRequest(context) {
         if (cite2On && _pickP) {
           // Bounded by the pick's own 2.5s call cap, anchored at pick start:
           // a slow pick never holds the answer beyond it (plus fast local loads).
-          const _pickWait = Math.max(0, PICK_TIMEOUT_MS - (Date.now() - _pickT0));
+          // The app already sent a protocol: write at once, and use the pick only if it is here (a cached one is).
+          const _pickWait = (pkg.protocol && pkg.protocol.summary) ? 150 : Math.max(0, PICK_TIMEOUT_MS - (Date.now() - _pickT0));
           const _pickIdsNow = _pickWait > 0
             ? await Promise.race([_pickP, new Promise((res) => setTimeout(() => res(null), _pickWait))])
             : null;
@@ -3225,7 +3217,7 @@ export async function onRequest(context) {
           }).catch(() => []);
           const _papers = await Promise.race([
             _cite2PapersP,
-            new Promise((res) => setTimeout(() => res(null), _papersBudget + 50))
+            new Promise((res) => setTimeout(() => res(null), 300))   // only a cached search is this fast; the check gets the rest later
           ]);
           _cite2PapersMs = Date.now() - _cite2T0;
           // Loosely matched notes stay behind the picked protocols; a grounding
@@ -3338,27 +3330,9 @@ export async function onRequest(context) {
           const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
           const _canFtFallback = !!(_medFirstTokLimitMs > 0 && _gm && _gm.provider === "runware" && _effFallbackModel);
           if (up) {
-            // Job L points 3+8 (cite2 live stream ONLY): Danger signs first via a
-            // section-holding filter, and citation checking starts per completed
-            // section while later sections still stream; the done event then carries
-            // the judge proof (cite2Proof) so the client need not post /cite again.
-            const _gNameLive0 = Array.isArray(pkg.grounding) && pkg.grounding[0] ? String(pkg.grounding[0].name || pkg.grounding[0].diseaseId || "") : "";
-            const _liveCiteOn = cite2On && !_isTier2 && Array.isArray(_cite2Sources) && _cite2Sources.length > 0;
-            const _lj = { queued: [], promises: [], judged: [], secQueued: 0, started: 0, failed: false, lastWordAt: 0, t0: Date.now() };
-            function _ljFlushPart() {
-              if (!_lj.queued.length) return;
-              const part = _lj.queued; _lj.queued = [];
-              _lj.started++;
-              const p = runCiteJudge(env, _cite2Sources, part, { prune: true, gate, gen, meta: _gm, tokens, recordUsage }).then((out) => {
-                if (out && out.ok) out.verdicts.forEach((v, k) => { if (part[k]) _lj.judged.push({ unit: part[k], verdict: v }); });
-                else _lj.failed = true;
-              }).catch(() => { _lj.failed = true; });
-              _lj.promises.push(p);
-            }
             const _metaFilt = metaTalkStream({ stripFollowup: !wantFollowups });
-            const _dangerFilt = _liveCiteOn ? createDangerFirstFilter({ emergency: isEmergencyTopic(String(pkg.question || "") + " " + _gNameLive0) }) : null;
             const _lim = {
-              filter: _dangerFilt ? { push: (t) => _dangerFilt.push(_metaFilt.push(t)), flush: () => { const m = _metaFilt.flush(); return _dangerFilt.push(m) + _dangerFilt.flush(); } } : _metaFilt,
+              filter: _metaFilt,
               idleMs: streamIdleMs(env),
               totalMs: streamTotalMs(env),
               model: _streamUsedModel,
@@ -3378,53 +3352,6 @@ export async function onRequest(context) {
                 return Object.keys(outDone).length ? outDone : null;
               },
             };
-            if (_liveCiteOn) {
-              _lim.onSent = function (t, full) {
-                _lj.lastWordAt = Date.now();
-                try {
-                  const secs = splitAnswerSections(full);
-                  const complete = secs.length > 1 ? secs.length - 1 : 0;
-                  while (_lj.secQueued < complete) {
-                    const sec = secs[_lj.secQueued]; _lj.secQueued++;
-                    splitCited(sec.text).slice(0, CITE_MAX_SENTENCES).forEach((u) => _lj.queued.push(u));
-                    if (_lj.queued.length >= 6) _ljFlushPart();
-                  }
-                } catch (e) {}
-              };
-              _lim.onBeforeDoneAsync = async function (full, sMeta) {
-                try {
-                  await Promise.all(_lj.promises);
-                  if (_lj.failed) return null;
-                  const units = splitCited(full).slice(0, CITE_MAX_SENTENCES);
-                  if (!units.length) return null;
-                  const verdicts = units.map(() => ({ status: "uncited", source: 0, quote: "", sources: [] }));
-                  let ptr = 0; const unmatched = [];
-                  units.forEach((u, i) => {
-                    let found = -1;
-                    for (let j = ptr; j < _lj.judged.length; j++) {
-                      const ju = _lj.judged[j].unit;
-                      if (ju.text === u.text && (ju.checkText || "") === (u.checkText || "")) { found = j; break; }
-                    }
-                    if (found >= 0) { verdicts[i] = _lj.judged[found].verdict; ptr = found + 1; } else unmatched.push(i);
-                  });
-                  let finalParts = _lj.started;
-                  if (unmatched.length) {
-                    finalParts++;
-                    const sub = await runCiteJudge(env, _cite2Sources, unmatched.map((i) => units[i]), { prune: true, gate, gen, meta: _gm, tokens, recordUsage });
-                    if (!sub || !sub.ok) return null;
-                    sub.verdicts.forEach((v, k) => { verdicts[unmatched[k]] = v; });
-                  }
-                  const _g0 = Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
-                  const _topicLive = String((_g0 && (_g0.name || _g0.diseaseId)) || pkg.question || "").replace(/\b\d+(?:\.\d+)?\b/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
-                  const refined = await refineCite2Verdicts(env, pkg, units, verdicts, _cite2Sources, { gate, gen, meta: _gm, tokens, recordUsage, rawQ: String(pkg.question || ""), cleanTopic: _topicLive, pubmedTopic: _topicLive });
-                  const built = buildCiteResult(units, refined.allJudgeSources, refined.verdicts, { readable: true });
-                  const _sTierInfo2 = _buildTierInfo((sMeta && sMeta.model) || _streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
-                  const extras = buildExplainExtras(wantFollowups ? full : stripFollowups(full)).sseExtra;
-                  return Object.assign({}, extras, { cite2Proof: true, sentences: built.sentences, proofSources: built.proofSources, strength: built.strength, conflicts: detectThresholdConflicts(units), timings: { papersMs: _cite2PapersMs || 0, judgeMs: Date.now() - _lj.t0, lastWordToNumbersMs: Date.now() - (_lj.lastWordAt || Date.now()), parts: finalParts } }, _sTierInfo2 ? { tierInfo: _sTierInfo2 } : {}, (_sTierInfo2 && _sTierInfo2.note) ? { tierNote: _sTierInfo2.note } : {});
-                } catch (e) { return null; }
-              };
-              delete _lim.onBeforeDone;
-            }
             return withCors(request, streamGeminiToSSE(up, function (full, usage, sMeta) {
             const _finalModel = (sMeta && sMeta.model) || _streamUsedModel;
             const _sTok = usageTokens({ usage: usage }, sysA.length + grounded.length, full);
