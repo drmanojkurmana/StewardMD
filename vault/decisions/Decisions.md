@@ -13465,3 +13465,20 @@ to admins only. FollowCare photo upload needs a declared length.
 **Why.** Firebase signs tokens for unconfirmed addresses. A per-code try limit does not limit how many codes exist.
 
 **Limit.** The caps are KV fixed windows (not atomic). An exact limit needs D1 or a Durable Object.
+
+## 2026-12-21 · Tester / reviewer login removed
+
+**Decision.** The device-only tester login is gone from the sign-in screen and `app.js`. A session it saved on a phone
+is no longer accepted and is dropped. UI test runners seed a Google-type account with `smd_sso = "0"`.
+
+**Why.** Its credentials shipped inside the app bundle (owner asked for removal).
+
+**Follow-up.** App store reviewers need a real review account before the next store submission.
+
+## 2026-12-21 · The app sends App Check on every StewardMD API call
+
+**Decision.** `app-check-init.js` wraps `fetch` and `CapacitorWebFetch` and adds `X-Firebase-AppCheck` to StewardMD API
+hosts only. Push subscriptions must be `https`.
+
+**Why.** The server gate (`requireAppCheck`) is fail-closed but most callers never sent the header. Server switch if
+attestation fails in the field: `APPCHECK_EMERGENCY_OFF=1` (auth, anonymous rejection and limits stay).

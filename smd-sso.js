@@ -68,13 +68,12 @@
 
   function off() { try { return G.localStorage && G.localStorage.getItem("smd_sso") === "0"; } catch (e) { return false; } }
   function readAccount() { try { return JSON.parse(G.localStorage.getItem(ACCOUNT_KEY) || "null"); } catch (e) { return null; } }
-  /* A saved account that stands for a real (Firebase) sign-in. The tester / reviewer login is device-only and has no
-   * Firebase user at all, so it never counts as "the session was lost". */
+  /* A saved account that stands for a real (Firebase) sign-in. A "tester" record is what the removed tester login left
+   * behind: it never counts as signed in. */
   function realAccount(a) {
     if (!a || typeof a !== "object" || a.type === "guest" || a.type === "tester") return false;
     return a.type === "google" || a.type === "apple" || a.type === "email" || a.providerType === "email" || !!a.email;
   }
-  function testerAccount(a) { return !!a && typeof a === "object" && a.type === "tester"; }
 
   function fbAuth() { try { return G.SMD_AUTH || null; } catch (e) { return null; } }
   function fbUser() { try { var a = fbAuth(); return (a && a.currentUser) || null; } catch (e) { return null; } }
@@ -182,7 +181,6 @@
   function signedIn() {
     if (fbUser()) return true;
     var a = readAccount();
-    if (testerAccount(a)) return true;                     // device-only reviewer login: the app opens, server files do not
     if (off() || _state === "restoring") return realAccount(a);
     return false;
   }
@@ -253,10 +251,8 @@
     if (!g) return;
     if (reason === "expired" || reason === "module") {
       var t = D.getElementById("accountTitle"), s = D.getElementById("accountSubtitle");
-      var tester = testerAccount(readAccount());
-      if (t) t.textContent = tester ? "Sign in to open this" : "Please sign in again";
-      if (s) s.textContent = tester ? "This part of StewardMD needs a StewardMD account. Sign in with Google, Apple or email."
-        : "Your sign-in on this phone has ended. Sign in once and every module opens again.";
+      if (t) t.textContent = "Please sign in again";
+      if (s) s.textContent = "Your sign-in on this phone has ended. Sign in once and every module opens again.";
     }
     var x = D.getElementById("accountGateClose");
     if (x) x.style.display = "none";

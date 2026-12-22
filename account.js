@@ -29,7 +29,6 @@
       if (pid === "password" || pid.indexOf("email") > -1) return "email";
     }
     var a = legacy();
-    if (a && a.type === "tester") return "tester";
     if (a && a.type === "guest") return "guest";
     if (a && (a.providerType === "email" || a.type === "email")) return "email";
     return (a && a.providerType) || (a && a.type) || "unknown";
@@ -43,8 +42,7 @@
       picture: (u && u.photoURL) || (a && a.picture) || "",
       type: a && a.type, isGuest: !!(a && a.type === "guest"),
       // One sign-in (smd-sso.js): every screen gets the same answer as the gate and the server.
-      // The device-only tester login keeps its old answer here (never "signed in" to Firebase-backed features).
-      signedIn: (window.SMD_SSO && SMD_SSO.signedIn) ? (SMD_SSO.signedIn() && !(a && a.type === "tester" && !fbUser())) : (!!fbUser() || !!(a && (a.email || a.type === "google" || a.type === "apple" || a.type === "email" || a.providerType === "email")))
+      signedIn: (window.SMD_SSO && SMD_SSO.signedIn) ? SMD_SSO.signedIn() : (!!fbUser() || !!(a && (a.email || a.type === "google" || a.type === "apple" || a.type === "email" || a.providerType === "email")))
     };
   }
   var subs = [];
