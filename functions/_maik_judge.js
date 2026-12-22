@@ -75,6 +75,12 @@ export function quoteInSource(quote, sourceText) {
   return q.length >= 8 && src.includes(q);
 }
 
+// Rows of a judge reply, or null when the reply is not usable JSON. A failed
+// or cut-off check must read as failed, never as every statement uncited.
+export function judgeRowsOf(replyText) {
+  return parseJudgeJson(replyText);
+}
+
 function parseJudgeJson(replyText) {
   let raw = String(replyText || "").trim();
   if (!raw) return null;

@@ -1,0 +1,340 @@
+/* functions/_maik_patient_fit.js — Job S: fit the answer to THIS patient (cite2 only).
+ *
+ * Deterministic modifier detection over the question + patientCase, verbatim
+ * fit lines from the picked protocol records, and at most one extra protocol
+ * (the modifier disease's own) whose lines share a topic with the question.
+ * No clinical facts live here: every line quoted comes from our source files.
+ */
+
+import { protocolFullParts, protocolRecord, loadProtocolIndex, pickedProtocolSources } from "./_maik_protocol_pick.js";
+import { splitSourceItems } from "./_maik_judge.js";
+
+const KIND_ORDER = ["pregnancy", "breastfeeding", "child", "older_adult", "renal", "liver", "copd", "asthma", "heart_failure", "shock", "anticoagulant", "allergy", "immunosuppression", "g6pd"];
+const KIND_LABEL = {
+  pregnancy: "pregnant", breastfeeding: "breastfeeding", child: "child", older_adult: "older adult (75+)",
+  renal: "renal impairment", liver: "liver disease", copd: "COPD/CO2 retention", asthma: "asthma",
+  heart_failure: "heart failure", shock: "shock/instability", anticoagulant: "on anticoagulant/antiplatelet",
+  allergy: "drug allergy", immunosuppression: "immunosuppression", g6pd: "G6PD deficiency"
+};
+
+// Term patterns per kind, matched whole-word on the lowered text. A few cheap
+// misspellings ride along; nothing probabilistic.
+const TERMS = {
+  pregnancy: ["pregnan\\w*", "pregnent", "preganant", "gestation\\w*", "antenatal", "(?:first|second|third)\\s*trimester"],
+  breastfeeding: ["breastfeed\\w*", "breast\\s*feeding", "lactating", "lactation"],
+  child: ["child(?![-\\s]*(?:pugh|turcotte))\\w*", "paediatric", "pediatric", "infant\\w*", "neonat\\w*", "baby", "babies", "toddler\\w*", "adolescen\\w*"],
+  older_adult: ["elderly", "geriatric", "older\\s*adult"],
+  renal: ["egfr", "crcl", "creatinine\\s*clearance", "chronic\\s*kidney\\s*disease", "\\bckd\\b", "renal\\s*(impairment|failure|insufficiency|dysfunction)", "kidney\\s*(failure|impairment)", "dialysis", "haemodialysis", "hemodialysis", "\\besrd\\b", "\\besrf\\b"],
+  liver: ["cirrho\\w*", "liver\\s*(disease|failure|impairment|dysfunction)", "hepatic\\s*(impairment|failure|dysfunction)", "chronic\\s*liver", "child[-\\s]pugh"],
+  copd: ["copd", "chronic\\s*obstructive\\s*pulmonary", "co2\\s*retention", "co2\\s*retainer", "hypercapni\\w*", "hypercarbi\\w*"],
+  asthma: ["asthm\\w*"],
+  heart_failure: ["heart\\s*failure", "cardiac\\s*failure", "congestive\\s*cardiac", "\\bchf\\b", "hfref", "hfpef"],
+  shock: ["shock(?!\\s*index)", "haemodynamically\\s*unstable", "hemodynamically\\s*unstable", "hypotens\\w+", "unstable\\s*(patient|bleed|for)"],
+  anticoagulant: ["anticoagul\\w*", "antiplatelet", "(?:on|taking|receiving|prescribed)\\s*(?:warfarin|apixaban|rivaroxaban|dabigatran|heparin|enoxaparin|aspirin|clopidogrel|ticagrelor|prasugrel)"],
+  immunosuppression: ["immunosuppress\\w*", "immunocompromised", "immunocomprise\\w*", "neutropeni\\w*", "on\\s*chemotherapy", "remains\\s*neutropenic"],
+  g6pd: ["g6pd", "glucose[-\\s]6[-\\s]phosphate\\s*dehydrogenase"]
+};
+const termRe = (kind) => new RegExp("\\b(?:" + TERMS[kind].join("|") + ")\\b", "gi");
+
+const NEG_RE = /\b(?:not|no|never|without|denies|denied|non[- ]|does\s+not\s+have|doesn'?t\s+have|no\s+history\s+of|not\s+known\s+to\s+have)\b[^,;]{0,24}$/;
+const OTHER_RE = /\b(?:wife|husband|partner|mother|father|sister|brother|daughter|son|spouse|family\s+history)\b[^,;]{0,30}$/;
+
+function flattenCase(patientCase) {
+  const out = [];
+  if (!patientCase || typeof patientCase !== "object") return out;
+  for (const [k, v] of Object.entries(patientCase)) {
+    if (v == null) continue;
+    if (k === "age" && typeof v === "number") { out.push(v + " years old"); continue; }
+    if (Array.isArray(v)) {
+      v.forEach((x) => {
+        if (typeof x === "string") out.push(x);
+        else if (x && typeof x === "object") out.push([x.name, x.value, x.unit, x.text].filter((p) => p != null).join(" "));
+      });
+    } else if (typeof v === "string") out.push(v);
+    else if (typeof v === "number") out.push(k + " " + v);
+  }
+  return out;
+}
+
+function ageFrom(text) {
+  const m = /(\d{1,3})[-\s]*(?:years?|yrs?)[-\s]*old\b/.exec(text)
+    || /\baged\s*(\d{1,3})\b/.exec(text)
+    // A bare "5 years" is usually a duration: count it only beside a person.
+    || /(\d{1,3})\s*-?\s*(?:years?|yrs?|yo|y\/o|y)\s*-?\s*(?:boy|girl|child|man|woman|male|female|lady|gentleman|m|f)\b/.exec(text)
+    || /(\d{1,3})\s*(?:yo|y\/o|m|f)\b/.exec(text.slice(0, 40));
+  return m ? Number(m[1]) : null;
+}
+function monthsFrom(text) {
+  const m = /(\d{1,3})[-\s]*months?[-\s]*old\b/.exec(text);
+  return m ? Number(m[1]) : null;
+}
+function weightFrom(text) {
+  const m = /(\d{1,3}(?:\.\d+)?)\s*kg\b/.exec(text);
+  return m ? Number(m[1]) : null;
+}
+function bpFrom(text) {
+  let sys = null, hr = null;
+  let m = /\b(?:bp|systolic|sbp)\s*(?:is|:|=)?\s*(\d{2,3})\s*(?:\/\s*\d{2,3})?/.exec(text);
+  if (m) sys = Number(m[1]);
+  m = /\b(?:hr|heart\s*rate|pulse)\s*(?:is|:|=)?\s*(\d{2,3})/.exec(text);
+  if (m) hr = Number(m[1]);
+  m = /shock\s*index\s*(?:is|:|=|of)?\s*(\d+(?:\.\d+)?)/.exec(text);
+  return { sys, hr, shockIndex: m ? Number(m[1]) : null };
+}
+
+function firstNonExcludedMatch(kind, text) {
+  const re = termRe(kind);
+  let m;
+  while ((m = re.exec(text))) {
+    const before = text.slice(Math.max(0, m.index - 60), m.index);
+    if (NEG_RE.test(before)) continue;
+    // Another person's attribute ("his wife is pregnant", "family history of COPD").
+    if (OTHER_RE.test(before) && !/\bpatient\b[^,;]{0,30}$/.test(before)) continue;
+    return m;
+  }
+  return null;
+}
+
+export function patientModifiers(question, patientCase) {
+  const parts = [String(question || "")].concat(flattenCase(patientCase));
+  const text = parts.join(". ").toLowerCase().replace(/’/g, "'");
+  const found = new Map();
+  const add = (kind, detail) => { if (!found.has(kind)) found.set(kind, { kind, label: KIND_LABEL[kind], detail: detail || "" }); };
+
+  const preg = firstNonExcludedMatch("pregnancy", text);
+  if (preg) {
+    const near = text.slice(Math.max(0, preg.index - 40), preg.index + 80);
+    const tri = /(first|second|third)\s*trimester/.exec(near) || /(first|second|third)\s*trimester/.exec(text);
+    const wks = /(\d{1,2})\s*(?:weeks?|wks?)\s*(?:pregnant|pregnancy|gestation|gestational)?/.exec(near) || /(\d{1,2})\s*weeks?\s*gestation/.exec(text);
+    add("pregnancy", (tri ? tri[1] + " trimester" : "") + (wks ? ((tri ? ", " : "") + wks[1] + " weeks") : ""));
+  }
+  if (firstNonExcludedMatch("breastfeeding", text)) add("breastfeeding", "");
+
+  const age = ageFrom(text);
+  const months = monthsFrom(text);
+  const weight = weightFrom(text);
+  const childWord = firstNonExcludedMatch("child", text);
+  if (childWord || (age != null && age < 18) || (months != null && months < 216) || (weight != null && weight < 40 && (childWord || age != null))) {
+    add("child", months != null ? months + " months old" : (age != null ? age + " years old" : (weight != null ? weight + " kg" : "")));
+  }
+  if ((age != null && age >= 75) || firstNonExcludedMatch("older_adult", text)) {
+    add("older_adult", age != null && age >= 75 ? age + " years old" : "");
+  }
+
+  const renalHit = firstNonExcludedMatch("renal", text);
+  if (renalHit) {
+    // An eGFR/CrCl term alone, valued at or above 60, is not impairment.
+    const eg = /(?:egfr|crcl|creatinine\s*clearance)\D{0,12}(\d{1,3})/.exec(text);
+    const egfrOnly = /egfr|crcl|creatinine\s*clearance/.test(renalHit[0]);
+    const impaired = !(egfrOnly && eg && Number(eg[1]) >= 60);
+    if (impaired) add("renal", eg ? (text.slice(Math.max(0, eg.index), eg.index + 24).trim()) : "");
+  }
+  // Creatinine 2 mg/dL (177 micromol/L) or more, in either unit.
+  const cr = /\b(?:creatinine|creat|crea|scr)\s*(?:is|:|=|of)?\s*(\d{1,4}(?:\.\d+)?)/.exec(text);
+  if (cr && !found.has("renal") && ((Number(cr[1]) >= 2 && Number(cr[1]) < 25) || Number(cr[1]) >= 177)) add("renal", cr[0]);
+  if (firstNonExcludedMatch("liver", text)) add("liver", "");
+  if (firstNonExcludedMatch("copd", text)) add("copd", /co2\s*ret|hypercapni/.test(text) && !/\bcopd\b/.test(text) ? "CO2 retention" : "");
+  if (firstNonExcludedMatch("asthma", text)) add("asthma", "");
+  if (firstNonExcludedMatch("heart_failure", text)) add("heart_failure", "");
+
+  // Shock: stated, or systolic <100 with HR >100, or shock index >1.
+  let shock = !!firstNonExcludedMatch("shock", text);
+  const bp = bpFrom(text);
+  if (!shock) {
+    if (bp.shockIndex != null && bp.shockIndex > 1) shock = true;
+    else if (bp.sys != null && bp.sys < 90) shock = true;
+    else if (bp.sys != null && bp.hr != null && bp.sys < 100 && bp.hr > 100) shock = true;
+    else if (bp.sys != null && bp.hr != null && bp.hr / bp.sys > 1) shock = true;
+  }
+  if (shock) add("shock", bp.sys != null && bp.hr != null ? "systolic " + bp.sys + ", hr " + bp.hr : "");
+  if (firstNonExcludedMatch("anticoagulant", text)) add("anticoagulant", "");
+
+  const allergy = /(?:allergic|allergy|allergies|hypersensitivity)\s*(?:to\s+)?([a-z][a-z0-9-]{2,}(?:\s+[a-z][a-z0-9-]{2,})?)/.exec(text)
+    || /([a-z][a-z0-9-]{2,})\s+(?:allergy|allergies)\b/.exec(text);
+  if (allergy && !/^\s*(?:history|reaction|test|rhinitis|conjunctivitis|contact|dermatitis|asthma|bronchopulmonary|food|dust|pollen)\b/.test(allergy[1])) {
+    const before = text.slice(Math.max(0, allergy.index - 60), allergy.index);
+    if (!NEG_RE.test(before)) add("allergy", allergy[1].trim());
+  }
+  if (firstNonExcludedMatch("immunosuppression", text)) add("immunosuppression", "");
+  if (firstNonExcludedMatch("g6pd", text)) add("g6pd", "");
+
+  return KIND_ORDER.filter((k) => found.has(k)).map((k) => found.get(k));
+}
+
+/* Lines of a record: full protocol parts when carried, else the protocol
+ * object's own sections/drug rows, else sentences split from plain text. */
+export function recordLines(record) {
+  if (!record || typeof record !== "object") return [];
+  if (Array.isArray(record.fullParts) && record.fullParts.length) return record.fullParts.map((p) => String(p || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  if (Array.isArray(record.sections) || Array.isArray(record.drugs)) return protocolFullParts(record);
+  if (Array.isArray(record.lines)) return record.lines.map((p) => String(p || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  if (record.text) return splitSourceItems(String(record.text));
+  return [];
+}
+
+const FIT_TERMS = {
+  pregnancy: /\b(?:pregnan\w*|gestation\w*|antenatal|trimester)\b/i,
+  breastfeeding: /\b(?:breastfeed\w*|breast\s*feeding|lactating|lactation)\b/i,
+  child: /\b(?:child(?![-\s]*(?:pugh|turcotte))\w*|paediatric|pediatric|infant\w*|neonat\w*|baby|babies|toddler\w*|adolescen\w*)\b/i,
+  older_adult: /\b(?:elderly|geriatric|older\s*(?:adult|patient|people|person))\b/i,
+  renal: /\b(?:renal|kidney|egfr|creatinine\s*clearance|dialysis|ckd)\b/i,
+  liver: /\b(?:liver|hepatic|cirrho\w*)\b/i,
+  copd: /\b(?:copd|chronic\s*obstructive|hypercapni\w*|co2\s*retention)\b/i,
+  asthma: /\b(?:asthm\w*)\b/i,
+  heart_failure: /\b(?:heart\s*failure|cardiac\s*failure|hfref|hfpef)\b/i,
+  shock: /\b(?:shock|unstable|haemodynamically|hemodynamically|hypotens\w+)\b/i,
+  anticoagulant: /\b(?:anticoagul\w*|antiplatelet|warfarin|apixaban|rivaroxaban|dabigatran|heparin|enoxaparin|clopidogrel|aspirin)\b/i,
+  allergy: /\b(?:allerg\w*|hypersensitivity)\b/i,
+  immunosuppression: /\b(?:immunosuppress\w*|immunocompromised|neutropeni\w*)\b/i,
+  g6pd: /\b(?:g6pd|glucose[- ]6[- ]phosphate)\b/i
+};
+// A disease modifier's own record: its lines qualify by topic, not by naming the disease.
+const DISEASE_RECORD = {
+  copd: /copd|chronic\s*obstructive/i,
+  asthma: /asthma/i,
+  heart_failure: /heart\s*failure/i,
+  renal: /kidney|renal/i,
+  liver: /cirrhosis|liver|hepatic/i
+};
+
+const TOPIC_STOP = new Set("what when which with without from that this have has had are was were will would should could about into dose doses patient child adult pregnant pregnancy years year old male female with and the for".split(" "));
+export function questionTopicTokens(question) {
+  const out = new Set();
+  String(question || "").toLowerCase().replace(/[^a-z0-9.]+/g, " ").split(/\s+/).forEach((w) => {
+    if (w.length >= 4 && !TOPIC_STOP.has(w) && !/^\d+$/.test(w)) out.add(w);
+  });
+  // Keep the topics the brief names even when short forms differ.
+  return out;
+}
+function topicHits(line, toks) {
+  const low = " " + String(line || "").toLowerCase().replace(/[^a-z0-9.]+/g, " ") + " ";
+  let n = 0;
+  toks.forEach((w) => { if (low.indexOf(" " + w) >= 0) n++; });
+  return n;
+}
+
+function rankLines(cands, toks, cap) {
+  const ranked = cands.sort((a, b) => (b.score - a.score) || (a.rec - b.rec) || (a.ord - b.ord));
+  const out = [];
+  let used = 0;
+  for (const c of ranked) {
+    const add = c.line.length + (out.length ? 1 : 0);
+    if (used + add <= cap) { out.push(c); used += add; }
+  }
+  return out;
+}
+
+/* Every line mentioning a modifier, verbatim, best fit first, cap 1,500 chars.
+ * records: [{title, protocolId?, n?, fullParts|sections|text}]. Returns
+ * [{line, title, n}] where n is the record's own number when carried. */
+export function patientFitLines(modifiers, records, opts) {
+  opts = opts || {};
+  const mods = Array.isArray(modifiers) ? modifiers : [];
+  if (!mods.length || !Array.isArray(records) || !records.length) return [];
+  const cap = opts.cap > 0 ? opts.cap : 1500;
+  const toks = questionTopicTokens(opts.question || "");
+  const kinds = mods.map((m) => m.kind);
+  const allergyDrug = (mods.find((m) => m.kind === "allergy") || {}).detail || "";
+  const cands = [];
+  records.forEach((rec, ri) => {
+    const head = String((rec && (rec.protocolId || "")) + " " + (rec && (rec.title || ""))).replace(/-/g, " ");
+    recordLines(rec).forEach((line, ord) => {
+      let score = 0, hit = false;
+      for (const kind of kinds) {
+        const re = FIT_TERMS[kind];
+        if (re && re.test(line)) { const words = (line.match(new RegExp(re.source, "gi")) || []).length; score += 10 * Math.min(3, words); hit = true; }
+        else if (kind === "allergy" && allergyDrug && line.toLowerCase().indexOf(allergyDrug.toLowerCase()) >= 0) { score += 10; hit = true; }
+        if (!hit && DISEASE_RECORD[kind] && DISEASE_RECORD[kind].test(head)) {
+          const th = topicHits(line, toks);
+          if (th > 0) { score += th; hit = true; }
+        }
+      }
+      if (hit) cands.push({ line, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: score + topicHits(line, toks), rec: ri, ord });
+    });
+  });
+  const seen = new Set();
+  const deduped = cands.filter((c) => { const k = c.line.toLowerCase().slice(0, 120); if (seen.has(k)) return false; seen.add(k); return true; });
+  return rankLines(deduped, toks, cap).map((c) => ({ line: c.line, title: c.title, n: c.n }));
+}
+
+/* Lines of one extra protocol that share a topic with the question, cap 600. */
+export function extraProtocolLines(modifiers, lines, question) {
+  const list = (Array.isArray(lines) ? lines : []).map((p) => String(p || "").replace(/\s+/g, " ").trim()).filter((p) => p.length >= 8);
+  if (!list.length) return [];
+  const toks = questionTopicTokens(question || "");
+  if (!toks.size) return [];
+  const cands = list.map((line, ord) => ({ line, ord, rec: 0, score: topicHits(line, toks) })).filter((c) => c.score > 0);
+  return rankLines(cands, toks, 600).map((c) => c.line);
+}
+
+const EXTRA_IDS = {
+  copd: ["copd-exacerbation", "copd-stable-management"],
+  asthma: ["acute-asthma-adult", "asthma-long-term-management", "acute-asthma-child"],
+  heart_failure: ["acute-heart-failure", "chronic-heart-failure-hfref", "heart-failure-with-preserved-ef"],
+  renal: ["chronic-kidney-disease"],
+  liver: ["acute-variceal-bleeding", "ascites-and-sbp", "hepatic-encephalopathy"]
+};
+
+/* The one extra protocol for the first disease modifier (fixed kind order)
+ * whose own protocol is not already picked. Deterministic across /explain
+ * and /cite: same modifiers, same index, same picked ids, same answer. */
+export function deriveExtraProtocolId(modifiers, index, pickedIds) {
+  const mods = Array.isArray(modifiers) ? modifiers : [];
+  const picked = new Set((Array.isArray(pickedIds) ? pickedIds : []).map((x) => String(x || "")).filter(Boolean));
+  const byId = new Map((Array.isArray(index) ? index : []).map((p) => [String(p && p.id), p]));
+  for (const mod of mods) {
+    const wants = EXTRA_IDS[mod.kind];
+    if (!wants) continue;
+    // One target protocol per disease: the first preferred id the index
+    // holds. Already picked means no extra for this kind, never the runner-up.
+    const target = wants.find((id) => byId.has(id));
+    if (target) {
+      if (!picked.has(target)) return target;
+      continue;
+    }
+    // Fall back to a title match inside the index (same order every call).
+    const list = Array.isArray(index) ? index : [];
+    const head = DISEASE_RECORD[mod.kind];
+    if (head) {
+      const hit = list.find((p) => p && head.test(String(p.title || "") + " " + String(p.id || "").replace(/-/g, " ")));
+      if (hit && !picked.has(String(hit.id))) return String(hit.id);
+    }
+  }
+  return null;
+}
+
+/* Load the extra protocol as a numbered-source object holding only its
+ * topic-sharing fit lines (<=600 chars). Null when there is no extra
+ * protocol or no line shares a topic, so numbering simply has no extra. */
+export async function loadExtraProtocolSource(env, modifiers, pickedIds, question, opts) {
+  opts = opts || {};
+  try {
+    const index = Array.isArray(opts.index) ? opts.index : await loadProtocolIndex(env, opts);
+    const id = deriveExtraProtocolId(modifiers, index, pickedIds);
+    if (!id) return null;
+    const loaded = await pickedProtocolSources(env, [id], String(question || ""), { index });
+    const src = loaded && loaded[0];
+    if (!src) return null;
+    const lines = extraProtocolLines(modifiers, src.fullParts || [], question);
+    if (!lines.length) return null;
+    const rec = protocolRecord(index, id);
+    return Object.assign({}, src, {
+      title: String(src.title || (rec && rec.title) || id).slice(0, 140),
+      protocolId: id,
+      kind: "protocol",
+      fullParts: lines,
+      text: lines.join(" ").slice(0, 600)
+    });
+  } catch (e) { return null; }
+}
+
+const PATIENT_FIT_RULE = "The first line of the answer must already fit this patient. If the general first choice does not suit them, say what to give instead. In shock or active major bleeding, resuscitate by haemodynamics and do not wait for a haemoglobin result; otherwise keep transfusion restrictive. Never offer an alternative drug that is unsuitable for this patient. If the sources do not say what is right for this patient, say so.";
+
+export function buildPatientFitTail(modifiers, fitLines) {
+  const mods = Array.isArray(modifiers) ? modifiers : [];
+  if (!mods.length) return "";
+  const who = mods.map((m) => m.label + (m.detail ? " (" + m.detail + ")" : "")).join(", ");
+  const lines = (Array.isArray(fitLines) ? fitLines : []).filter((f) => f && f.line)
+    .map((f) => (f.n != null ? "[" + f.n + "] " : "") + f.line).join(" ");
+  return "\nTHIS PATIENT: " + who + ". These source lines mention this kind of patient. A line about the same decision overrides the general rule; ignore a line about another drug or condition:" + (lines ? " " + lines : "") + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
+}

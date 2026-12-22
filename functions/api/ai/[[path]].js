@@ -42,7 +42,8 @@ import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only I
 import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from "../../_maik_proof.js";
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear, loadProtocolPapersIndex, protocolPaperEntries, fetchPapersByPmids, cleanPhrase } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
-import { buildJudge, readJudge, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
+import { buildJudge, readJudge, judgeRowsOf, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
+import { patientModifiers, patientFitLines, loadExtraProtocolSource, buildPatientFitTail } from "../../_maik_patient_fit.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
 import { kbTableSourcesForExplain, kbTableSourcesForCheck } from "../../_maik_kb_tables.js";
@@ -1970,6 +1971,9 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
   }
 
   if (!String(replyText || "").trim()) return { ok: false };
+  // A cut-off or malformed reply used to parse to every statement uncited;
+  // it is a failed check (callers retry once, then report the failure).
+  if (!judgeRowsOf(replyText)) return { ok: false };
   const verdicts = readJudge(replyText, sources, sentTexts);
   return { ok: true, verdicts };
 }
@@ -2328,7 +2332,17 @@ async function runCite2JobN(env, a) {
     _tableRest = _all.filter((s) => !_seenKeys.has(_tKey(s)));
   } catch (e) { _tableCheckSrc = []; _tableRest = []; }
   tm.kbTableMs = Date.now() - _tblT0;
-  const ownSources = _picked.sources.concat(_tableCheckSrc, kbSources, pre.extras, _tableRest).slice(0, 32);
+  // Job S (cite2 only): the same extra protocol /explain adds, derived the
+  // same deterministic way, right after the picked ones, so [n] keeps meaning.
+  let _extraSrc = null;
+  try {
+    const _modsC = patientModifiers(a.rawQ, a.cpkg && a.cpkg.patientCase);
+    if (_modsC.length) {
+      const _carriedId = a.cpkg && a.cpkg.protocol && a.cpkg.protocol.id ? String(a.cpkg.protocol.id) : "";
+      _extraSrc = await loadExtraProtocolSource(env, _modsC, _picked.ids.concat(_carriedId ? [_carriedId] : []), a.rawQ);
+    }
+  } catch (e) { _extraSrc = null; }
+  const ownSources = _picked.sources.concat(_extraSrc ? [_extraSrc] : [], _tableCheckSrc, kbSources, pre.extras, _tableRest).slice(0, 32);
   const fp = await sha256hex(citeSourceFingerprint(ownSources));
   let verdicts = null;
   const st = (stage === "second" && a.body.citeState && a.body.citeState.fp === fp && Array.isArray(a.body.citeState.verdicts) && a.body.citeState.verdicts.length === a.units.length)
@@ -3261,7 +3275,7 @@ export async function onRequest(context) {
         // search then starts under the picked topic (title + aliases) when a
         // protocol was picked, else the matched grounding topic as before.
         // Both waits stay bounded by the pick's 2.5s anchor (see below).
-        let _cite2PapersP = null, _cite2T0 = 0, _cite2Block = "", _cite2Sources = [], _cite2PapersMs = 0;
+        let _cite2PapersP = null, _cite2T0 = 0, _cite2Block = "", _cite2Sources = [], _cite2PapersMs = 0, _patientFitTail = "";
         let _pickP = null, _pickT0 = 0, _picked = { ids: [], records: [], sources: [] };
         if (cite2On && !_imgs.count) {
           _pickT0 = Date.now();
@@ -3353,7 +3367,24 @@ export async function onRequest(context) {
           // before loosely matched notes; best-fitting rows, 3,000 chars max.
           let _tableSrc = [];
           try { _tableSrc = await kbTableSourcesForExplain(env, { grounding: pkg.grounding, pickedRecords: _picked.records, question: String(pkg.question || "") }); } catch (e) { _tableSrc = []; }
-          _cite2Sources = _picked.sources.concat(_tableSrc, _kb, _monoSrc, _paperSrc);
+          // Job S (cite2 only): patient-fit modifiers, the modifier disease's
+          // own protocol as the next numbered source when not already picked,
+          // and verbatim fit lines from the full picked records.
+          let _extraSrcE = null, _fitMods = [];
+          try {
+            _fitMods = patientModifiers(String(pkg.question || ""), pkg.patientCase);
+            if (_fitMods.length) {
+              const _carriedIdE = pkg.protocol && pkg.protocol.id ? String(pkg.protocol.id) : "";
+              _extraSrcE = await loadExtraProtocolSource(env, _fitMods, _picked.ids.concat(_carriedIdE ? [_carriedIdE] : []), String(pkg.question || ""));
+            }
+          } catch (e) { _extraSrcE = null; }
+          _cite2Sources = _picked.sources.concat(_extraSrcE ? [_extraSrcE] : [], _tableSrc, _kb, _monoSrc, _paperSrc);
+          try {
+            if (_fitMods.length) {
+              const _numbered = _cite2Sources.map((s, i) => Object.assign({}, s, { n: i + 1 }));
+              _patientFitTail = buildPatientFitTail(_fitMods, patientFitLines(_fitMods, _numbered.filter((s) => !s.pmid), { question: String(pkg.question || "") }));
+            }
+          } catch (e) { _patientFitTail = ""; }
           _cite2Block = buildCite2SourcesBlock(_cite2Sources);
           if (_cite2Sources.length) pkg.sources = _cite2Sources.map((s, i) => ({ n: i + 1, title: s.title }));
         }
@@ -3403,6 +3434,7 @@ export async function onRequest(context) {
         } catch (e) {}
         if (cite2On && _cite2Block) { grounded += _cite2Block; sysA += "\n\n" + CITE2_RULE; }
         if (cite2On) grounded += buildCite2DoseTail(pkg.question, { unlimited: body.depth === "detailed" || body.tier === 2 });
+        if (cite2On && _patientFitTail) grounded += _patientFitTail;
         // Phase 2 — opt-in streaming (client sends ?stream=1 + Accept: text/event-stream). If the
         // provider can't stream we fall straight through to the unchanged JSON path below, so the
         // answer never fails to arrive.
