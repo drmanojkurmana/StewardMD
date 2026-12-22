@@ -5189,11 +5189,13 @@
       var spDis = allDone ? '' : ' disabled';
       h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card" data-rmd-sp-locked="' + (allDone ? '0' : '1') + '">';
       h += '  <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
-      h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">' + (allDone
+      h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">' + (proj.tutorial
+        ? 'This is a practice project, so there is no package to send. In your own project, one ZIP file with every document appears here.'
+        : allDone
         ? 'Everything is ready. Download one ZIP file with your paper, title page, cover letter, statements and checklist.'
         : 'Fill these in any time; they save as you type. The files unlock when the list above is all Done.') + '</p>';
       h += submitFieldsHtml(submitFields, subPack);
-      if (allDone) h += '  <button type="button" class="rmd-btn rmd-btn-primary rmd-sp-zip" data-rmd="sp-zip">Download submission package (.zip)</button>';
+      if (allDone && !proj.tutorial) h += '  <button type="button" class="rmd-btn rmd-btn-primary rmd-sp-zip" data-rmd="sp-zip">Download submission package (.zip)</button>';
       h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save">Save details</button>';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-cover-dl"' + spDis + '>Download Cover Letter (.txt)</button>';
@@ -5282,6 +5284,7 @@
           var dest = this.getAttribute("data-rmd-ready");
           if (dest === "pack") {
             var zipBtn = container.querySelector('[data-rmd="sp-zip"]');
+            if (!zipBtn) zipBtn = container.querySelector('[data-rmd="submit-paper"]');
             if (zipBtn) { zipBtn.scrollIntoView({ block: "center" }); zipBtn.focus(); }
             return;
           }

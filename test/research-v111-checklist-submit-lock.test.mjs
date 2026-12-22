@@ -32,7 +32,7 @@ test("v111 item 3: author details stay open; only the final files wait for the r
   const src = read("research.js");
   assert.match(src, /data-rmd-sp-locked="' \+ \(allDone \? '0' : '1'\) \+ '"/);
   assert.match(src, /Fill these in any time; they save as you type\./);
-  assert.match(src, /if \(allDone\) h \+= '  <button[^']*data-rmd="sp-zip"/);
+  assert.match(src, /if \(allDone && !proj\.tutorial\) h \+= '  <button[^']*data-rmd="sp-zip"/);
   assert.match(src, /spCovBtn\.onclick = function \(\) \{\s*if \(!allDone\) return;/);
   assert.match(src, /spTitleBtn\.onclick = function \(\) \{\s*if \(!allDone\) return;/);
   assert.match(src, /spGoMan\.onclick = function \(\) \{ if \(!allDone\) return;/);
