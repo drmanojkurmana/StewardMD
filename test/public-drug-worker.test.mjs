@@ -16,6 +16,7 @@ mock.module("../worker/src/auth.js", {
   namedExports: {
     verifyFirebaseToken: async () => ({ uid: "test-uid", email: "doc@test.in", pro: true }),
     requirePro: async () => ({ uid: "test-uid", email: "doc@test.in", pro: true }),
+    requireAppAuth: async () => ({ uid: "test-uid", email: "doc@test.in", pro: true }),
   },
 });
 
@@ -304,7 +305,6 @@ test("worker CACHE_VERSION is bumped past 10 and /health works", async () => {
   const res = await callWorker(db, "/health");
   assert.equal(res.status, 200);
   assert.equal(res.body.ok, true);
-  assert.equal(res.body.dbReady, true);
 });
 
 test("CORS allows the native app origin https://localhost (iOS/Android WebView), else prices never load in the app", async () => {

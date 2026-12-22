@@ -6,11 +6,11 @@ import { readFileSync } from "node:fs";
 
 const SRC = readFileSync(new URL("../app-check-init.js", import.meta.url), "utf8");
 
-function load(token) {
+function load(token, plugin) {
   const sent = [];
   const fake = (url, init) => { sent.push({ url, init }); return Promise.resolve("ok"); };
   const window = {
-    Capacitor: { isNativePlatform: () => true, Plugins: { FirebaseAppCheck: { getToken: async () => ({ token }) } } },
+    Capacitor: { isNativePlatform: () => true, Plugins: { FirebaseAppCheck: plugin || { initialize: async () => {}, getToken: async () => ({ token }) } } },
     fetch: fake, CapacitorWebFetch: fake, Headers, localStorage: { removeItem() {} },
   };
   vm.runInNewContext(SRC, { window, console, setTimeout, clearTimeout, setInterval: () => 0, clearInterval: () => {}, Promise, Date });
@@ -38,4 +38,19 @@ test("the token never goes to another host, and no token leaves the request unch
   const b = load("");
   await b.window.fetch("/api/ai/explain");
   assert.equal(b.sent[0].init, undefined);
+});
+
+test("a token is asked for only after the native side is ready, and a failure is not retried at once", async () => {
+  const log = [];
+  let ready = false;
+  const a = load("", { initialize: async () => { log.push("init"); await new Promise((r) => setTimeout(r, 20)); ready = true; }, getToken: async () => { log.push("get:" + ready); return { token: "t1" }; } });
+  await Promise.all([a.window.fetch("/api/a"), a.window.fetch("/api/b")]);
+  assert.deepEqual(log, ["init", "get:true", "get:true"]);
+  assert.ok(a.sent.every((s) => s.init.headers["X-Firebase-AppCheck"] === "t1"));
+  let asked = 0;
+  const b = load("", { initialize: async () => {}, getToken: async () => { asked++; throw new Error("attest-failed"); } });
+  await b.window.fetch("/api/a");
+  await b.window.fetch("/api/b");
+  assert.equal(asked, 1);
+  assert.equal(b.sent.length, 2);
 });
