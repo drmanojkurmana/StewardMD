@@ -94,7 +94,7 @@ export async function startRig(name, { outside } = {}) {
   // Port 0 lets Chrome choose, so walks can run side by side.
   const chrome = spawn(CHROME, ["--headless=new", "--no-sandbox", "--disable-gpu", "--no-first-run", "--remote-debugging-port=0", "--user-data-dir=" + join(dir, "profile")], { stdio: "ignore" });
   const portFile = join(dir, "profile", "DevToolsActivePort");
-  for (let i = 0; i < 150 && !existsSync(portFile); i++) await sleep(100);
+  for (let i = 0; i < 600 && !existsSync(portFile); i++) await sleep(100);
   await sleep(100);
   const [cdpPort, wsPath] = readFileSync(portFile, "utf8").split("\n");
   const ws = new WebSocket("ws://127.0.0.1:" + cdpPort + wsPath);
