@@ -10028,10 +10028,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // the monograph card only got in the way there (iPhone 2026-12-02). Answer straight away.
       // A dose question too: it is answered from the Drugs Database at once ("dose of pcm"), so asking
       // first only cost a tap in an emergency ("anaphylaxis adult adrenaline dose and route").
-      var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle|dose|dosing|doses|route|how much)\b/i.test(q);
+      var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle|dose|dosing|doses|loading|bolus|route|how much)\b/i.test(q);
       if (!_researchMode && !_sentThumb) q = maikMcqReply(q);
-      // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph.
+      // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph; so does a named
+      // calculator with a drug finding ("HAS-BLED ... on aspirin", "prednisolone equivalent of hydrocortisone 100 mg").
       var _toolQ = false; try { _toolQ = !!(SMD_EDGE.enabled() && (SMD_EDGE.toolAsk(q) || SMD_EDGE.mcqAsk(q))); } catch (e) {}
+      if (!_toolQ) { try { var _c0 = SMD_EDGE.enabled() && SMD_EDGE.candidates(q); _toolQ = !!(_c0 && _c0[0] && _c0[0].kind === "calculator" && _c0[0].exact); } catch (e) {} }
       if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_toolQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }

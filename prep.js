@@ -422,8 +422,9 @@
      Forensic Medicine and "acute leukemia" opened Acute inflammation (owner 2026-12-19). A clinical subject wins a near
      tie over a basic one unless the subject is named. Naming a whole subject gives { subject, module: null }. */
   var FM_SHORT = { mi: "acute coronary syndromes", "myocardial infarction": "acute coronary syndromes", "heart attack": "acute coronary syndromes", "renal failure": "kidney injury disease", "kidney failure": "kidney injury disease", anemia: "anemia microcytic", tb: "tuberculosis", dka: "diabetic ketoacidosis dka", ckd: "chronic kidney disease", aki: "acute kidney injury", copd: "chronic obstructive pulmonary disease", acs: "acute coronary syndromes",
-    sle: "lupus", uti: "urinary tract infection", dvt: "venous thromboembolism", pe: "pulmonary embolism", dm: "diabetes", htn: "hypertension", pph: "postpartum haemorrhage", aml: "acute myeloid leukaemia", cll: "chronic lymphocytic leukaemia",
+    sle: "lupus", uti: "urinary tract infection", dvt: "venous thromboembolism", pe: "pulmonary embolism", dm: "diabetes", htn: "systemic hypertension", pph: "postpartum haemorrhage", aml: "acute myeloid leukaemia", cll: "chronic lymphocytic leukaemia",
     cml: "chronic myeloid leukaemia", ra: "rheumatoid arthritis", ca: "cancer", obg: "obstetrics gynaecology", ent: "ent", ortho: "orthopaedics", pharma: "pharmacology", gynae: "gynaecology", peds: "paediatrics",
+    hypertension: "systemic hypertension", "rheumatic fever": "valvular rheumatic heart", "rheumatic heart disease": "valvular rheumatic heart", appendicitis: "appendix", preeclampsia: "hypertensive pregnancy", "pre eclampsia": "hypertensive pregnancy", eclampsia: "hypertensive pregnancy",
     hypokalemia: "potassium", hyperkalemia: "potassium", hyponatremia: "sodium", hypernatremia: "sodium", hypocalcemia: "calcium", hypercalcemia: "calcium" };
   var FM_WEAK = /^(?:acut|chroni|diseas|disorder|syndrom|manageme|treatmen|medic|clinic|drug|approac|patien|diagnos|basic|advance|disease|general|and|the|with|for|from)/;
   var FM_BASIC = /^(?:anatomy|physiology|biochemistry|pathology|pharmacology|microbiology|community-medicine|forensic-medicine)$/;
@@ -444,6 +445,8 @@
       if (!whole && (sn === qn || sn === qn + " ss" || sn === fmNorm(FM_SHORT[qn]))) whole = { subject: sb.id, module: null };
       sb.sections.forEach(function (sec) { sec.modules.forEach(function (m) { rows.push({ s: sb.id, m: m.id, t: " " + fmNorm(m.name.en), c: " " + fmNorm(sec.name.en) + " " + sn, sn: " " + sn }); }); });
     });
+    // A section named outright ("cardiology"): its subject, before a superspeciality of the same name in another branch.
+    if (!whole) subjects.some(function (sb) { return sb.sections.some(function (sec) { if (fmNorm(sec.name.en) === qn) { whole = { subject: sb.id, module: null, sec: true }; return true; } return false; }); });
     if (whole) return whole;
     if (!strong.length) return null;
     strong.forEach(function (w) { df[w] = rows.filter(function (r) { return r.t.indexOf(" " + w) >= 0; }).length; });
@@ -1735,6 +1738,7 @@
     // Still loading (the taxonomy): kept for the first screen, which opens it.
     if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); }
       // A quiz asked for from the chat on top of it ("10 questions on lymphoma"): straight to that module, unless a set is running.
+      else if (opts && opts.pyq && !opts.query && st.tax && st.stack.length && G.PREP_PYQ) G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST);
       else if (opts && opts.query && st.tax && st.stack.length) { if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again."); else openQuery(opts); }
       return true; }
     var play = false;
@@ -1795,6 +1799,7 @@
       }
       else if (opts && opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
       else if (opts && opts.mode === "plan") { st.stack = [renderHome]; renderHome(); startPlan(); }
+      else if (opts && opts.pyq && !opts.query && G.PREP_PYQ) { st.stack = [renderHome]; G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST); }
       else if (opts && opts.query) openQuery(opts);
       // A friends or boards nudge (server push, prep-nudges.js): home, then that tab.
       else if (opts && opts.social && G.PrepSocial) { push(renderHome); G.PrepSocial.open(String(opts.social)); }
@@ -1816,7 +1821,7 @@
   function openQuery(opts) {
     var s = load(), hit = findModule(subjectsOf(s.exam), opts.query), all = [];
     // Outside the exam's own subjects when nothing there matches, or when a whole subject is named ("medical oncology").
-    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module)) hit = any; }
+    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module && !any.sec)) hit = any; }
     st.stack = [renderHome];
     if (!hit) { push(renderHome); return toast("No module matches \u201c" + String(opts.query).slice(0, 60) + "\u201d. Pick one from the list."); }
     if (!hit.module) return push(function () { renderSubject(hit.subject); });   // a whole subject: its module list
@@ -1824,6 +1829,8 @@
       var n = Math.max(1, Math.min(50, Number(opts.n) || SESSION)), md = opts.mode === "exam" ? "exam" : "study";
       push(function () { renderSubject(hit.subject); });
       // With the mode sheet the deep link opens the module and the sheet, set to the asked count and mode.
+      // "PYQs on diabetes": the module with its PYQ panel showing, not a fresh practice set.
+      if (opts.pyq && G.PREP_PYQ && G.PREP_PYQ._st) { G.PREP_PYQ._st.mf[hit.module] = "pyq"; return push(function () { renderModule(hit.subject, hit.module); }); }
       if (setupOn()) return openModule(hit.subject, hit.module, { n: n, mode: md });
       push(function () { renderModule(hit.subject, hit.module); });
       startModule(hit.subject, hit.module, md, n);
