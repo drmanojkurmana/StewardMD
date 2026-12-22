@@ -2846,8 +2846,8 @@
   /* The page's own "do not" line for what the question proposes (51 held-out traps 2026-12-22: the lines above caught 0, the model ignored 1 in 4).
    * Matching words exclude the page's own name, so "how to manage dengue" never fires (0 of 1,368 plain questions); a pitfall needs 3 shared words. */
   var WARN_STOP = {}; "patient patients should would there their about which after before being given giving start started dose doses daily routine routinely chart charted ordered planned other needs needed using based every first still while into from with than this that have been were what when where your kept keep".split(" ").forEach(function (w) { WARN_STOP[w] = 1; });
-  var WARN_ACT = /\b(?:can|shall|should|could) (?:i|we)\b|\b(?:is it ok|safe to|ok to|instead of)\b|\b(?:chart\w*|order\w*|plann\w*|being|started|added|given|running|offered|drawn up|booked|kept|continue|routine\w*)\b|\b(?:de dun|dun|karun|chalau|kar (?:du|dun|de)|lagau|shuru)\b/i;
-  var WARN_NEG = /(?:^|[;.] )(?:do not|don't|avoid|never|must not|no routine|not recommended|is not (?:recommended|indicated))\b/i;
+  var WARN_ACT = /\b(?:can|shall|should|could) (?:i|we)\b|\b(?:is it ok|safe to|ok to|instead of)\b|\b(?:chart\w*|order\w*|plann\w*|being|started|added|given|running|offered|drawn up|booked|kept|continue|routine\w*)\b|\b(?:de dun|dun|lun|karun|chalau|kar (?:du|dun|de|lun)|lagau|shuru|likh \w+)\b/i;
+  var WARN_NEG = /(?:^|[;:.,] )(?:do not|don't|avoid|never|must not|should not|no routine|not recommended|contraindicated|is not (?:recommended|indicated))\b/i;
   function warnStems(s) {
     var seen = {}, out = [];
     String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).forEach(function (w) {
