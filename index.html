@@ -295,10 +295,9 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
    white at launch, light mode included). */
 #smdBootSplash{position:fixed;inset:0;z-index:2147483000;background:#08302b}
 #smdBootSplash>*{visibility:hidden}
-/* Owner 2026-12-07 ("logo showing up on screen immediately on click"): on the phone the launch screen and a native
-   logo view already show the finished mark at this exact spot, so the splash starts from it (every logo animation
-   at its end state) instead of drawing it again. smd_launch_logo = "0" brings the stroke draw back. */
-#smdBootSplash.sbs-held .sbs-logo-stage,#smdBootSplash.sbs-held .sbs-logo-stage *,#smdBootSplash.sbs-held .sbs-logo-stage *::after{animation-delay:-30s!important}
+/* Owner 2026-12-23: EMPTY screen first, logo forms from nothing. Held (native handoff) hides
+   everything - never the finished mark, never formation drawn over a formed logo. */
+#smdBootSplash.sbs-held>*{visibility:hidden}
 /* Live formation restart: held only covers the native handoff first paint. At handoff the
    full intro drops held and restarts the logo animations so the strokes actually draw. */
 #smdBootSplash.sbs-restart .sbs-logo-stage,#smdBootSplash.sbs-restart .sbs-logo-stage *,#smdBootSplash.sbs-restart .sbs-logo-stage *::after{animation:none!important}</style>
@@ -483,7 +482,11 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
   #smdBootSplash .sbs-word{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.11s both;animation-play-state:paused}
   #smdBootSplash .sbs-tag{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.42s both;animation-play-state:paused}
   #smdBootSplash.sbs-visible .sbs-word,#smdBootSplash.sbs-visible .sbs-tag{animation-play-state:running}
-  #smdBootSplash.sbs-held .sbs-word,#smdBootSplash.sbs-held .sbs-tag{animation-delay:-30s!important}
+  #smdBootSplash.sbs-held>*{visibility:hidden}
+  /* Nothing else on screen until the logo has formed: bar and foot rise after it. */
+  #smdBootSplash .sbs-bar{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.62s both;animation-play-state:paused}
+  #smdBootSplash .sbs-foot{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.78s both;animation-play-state:paused}
+  #smdBootSplash.sbs-visible .sbs-bar,#smdBootSplash.sbs-visible .sbs-foot{animation-play-state:running}
   @keyframes sbsWordRise{0%{opacity:0;transform:translateY(10px);filter:blur(4px)}100%{opacity:1;transform:none;filter:blur(0)}}
   @media (prefers-reduced-motion:reduce){
     #smdBootSplash .sbs-bar>span{animation-duration:2.2s}
@@ -493,7 +496,8 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
     #smdBootSplash .sbs-reflection{display:none}
     #smdBootSplash .sbs-form{display:none}
     #smdBootSplash .sbs-mark{display:block!important}
-    #smdBootSplash .sbs-word,#smdBootSplash .sbs-tag{animation:none;opacity:1}
+    #smdBootSplash .sbs-word,#smdBootSplash .sbs-tag,#smdBootSplash .sbs-bar,#smdBootSplash .sbs-foot{animation:none;opacity:1}
+    #smdBootSplash.sbs-held>*{visibility:visible}
   }
   /* ── v2 (html.smd-splash-v2) · Direction C: gradient depth, glass cards, bold type ──
      THE BOOT SPLASH IS A SEQUENCE OF TWO PASSIVE SCREENS (no button, no hold; the boot script
@@ -666,17 +670,18 @@ try{requestAnimationFrame(function(){requestAnimationFrame(function(){window.__s
   /* Owner 2026-12-05 ("blank screen gives bad impression"): lift the native launch surface the moment this splash
      has painted. Waiting for native-bridge.js (deferred, runs only after the whole page and every script before it
      has parsed) left about 1.3 s of plain white on the phone. native-bridge sees __smdNativeHandoff and skips. */
-  else{try{var P=C.Plugins||{},SS=P.SplashScreen;window.__smdSplashShownAt=Date.now();s.classList.add("sbs-visible");
+  else{try{var P=C.Plugins||{},SS=P.SplashScreen;
+    /* Empty screen first (owner 2026-12-23): drop the native launch logo and the held
+       (empty) state and restart formation BEFORE sbs-visible starts any animation, so
+       no formed-logo frame ever paints and nothing draws over a formed logo. */
     if(SS&&SS.hide)SS.hide();else if(C.nativePromise)C.nativePromise("SplashScreen","hide",{});
     window.__smdNativeHandoff=1;
-    /* the native launch logo view over the web view goes now: this splash shows the same mark at the same spot */
     try{if(P.SmdDevice&&P.SmdDevice.launchLogo){var rl=P.SmdDevice.launchLogo({up:false});if(rl&&rl.catch)rl.catch(function(){});}}catch(e){}
-    /* Full intro (first open / signed-in welcome): now that the splash has painted and the
-       native logo is gone, restart the formation from zero. Fast opens keep the finished mark. */
     if(!s.classList.contains("sbs-fast")&&s.classList.contains("sbs-held")){
       s.classList.add("sbs-restart");void s.offsetWidth;
       s.classList.remove("sbs-held");s.classList.remove("sbs-restart");
     }
+    window.__smdSplashShownAt=Date.now();s.classList.add("sbs-visible");
     /* the stroke ticks belong to the stroke draw: none when the splash starts from the finished mark */
     if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[632,"light"],[1264,"medium"],[1607,"heavy"],[1701,"heavy"],[2106,"success"]].forEach(function(b){
       setTimeout(function(){try{if(document.hidden)return;var H=window.SMD_HAPTICS;if(H&&H[b[1]])return H[b[1]]();var Hp=(C.Plugins||{}).Haptics;if(!Hp)return;
