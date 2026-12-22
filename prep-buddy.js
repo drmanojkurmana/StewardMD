@@ -178,6 +178,8 @@
     ".pnb-ask .pnb-t{font-weight:650}" +
     // the look picker (bubble and Settings): a 3 x 2 grid of still figures with names; energy as a segmented row
     ".pnb-pick{max-width:min(320px,calc(100vw - 24px))}" +
+    ".pnb-feature{display:flex;justify-content:center;align-items:center;position:relative;touch-action:pan-y;border:0;padding:0;width:100%;height:clamp(174px,28vh,300px);background:none}" +
+    ".pnb-feature .pnm.pnm-thumb{width:100%;height:100%}.pnb-caption{text-align:center;font-size:14px;font-weight:600;margin:0 0 6px}" +
     ".pnb-looks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0}" +
     ".pnb-looks button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px;padding:6px 4px;border:1px solid var(--pn-line,#e9e7e1);border-radius:var(--pn-r-md,12px);background:var(--pn-card,#fff);color:inherit;font-weight:600;font-size:13px;line-height:1.2;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--pn-d-press,120ms) var(--pn-ease,ease)}" +
     ".pnb-looks button.on{border-color:var(--pn-pri,#0f3460);box-shadow:inset 0 0 0 1px var(--pn-pri,#0f3460);background:var(--pn-pri-soft,#e4eaf3)}" +
@@ -413,13 +415,15 @@
     css();
     // a downloaded character (prep-mascot-pack.js) is not one of Nucleo's looks: none of them shows picked then
     var who = charOf(), onNow = on(), cur = who === "maik" ? "maik" : who === "nucleo" ? lookOf() : "", en = energyOf();
+    var chosen = G.PREP_MASCOT.lookOf(cur);
+    var focus = onNow && who === "nucleo" && G.PN_MODEL ? '<button type="button" class="pnb-feature" aria-label="Spin ' + esc(chosen.name) + '">' + G.PREP_MASCOT.thumb(cur) + '</button><p class="pnb-caption">' + esc(chosen.name) + ' · Drag to rotate</p>' : "";
     var chip = function (act, v, on, label) { return '<button type="button" class="pn-chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="' + act + '" data-v="' + v + '">' + label + "</button>"; };
     return '<section class="pl-grp pl-g-buddy"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M9 12h.01M15 12h.01M9.5 15.5q2.5 2 5 0M8 5.5 12 3l4 2.5"/></svg></span>Study buddy</h3>' +
       '<div class="pn-wrap">' + chip("p-buddy", "1", onNow, "On") + chip("p-buddy", "0", !onNow, "Off") + "</div>" +
       // every character, with its preview, in the Study buddy sheet (prep-mascot-pack.js; owner 2026-12-01: "preview at
       // study buddy to see and select each model in settings")
       (onNow && G.PREP_MASCOT_PACK ? '<button type="button" class="pnb-char" data-act="p-char"><span>Character</span><b class="pnb-charv">' + esc(G.PREP_MASCOT_PACK.label()) + '</b><span class="pnb-chev" aria-hidden="true">Preview and choose &#8250;</span></button>' : "") +
-      (onNow ? '<div class="pnb-looks pnb-looks-set" role="radiogroup" aria-label="Look">' + G.PREP_MASCOT.looks.map(function (l) {
+      focus + (onNow ? '<div class="pnb-looks pnb-looks-set" role="radiogroup" aria-label="Look">' + G.PREP_MASCOT.looks.map(function (l) {
         var o = l.id === cur;
         return '<button type="button" role="radio" aria-checked="' + o + '" class="' + (o ? "on" : "") + '" data-act="p-pal" data-v="' + l.id + '" aria-label="' + esc(l.name + ", " + l.what) + '">' + G.PREP_MASCOT.thumb(l.id) + "<span>" + esc(l.name) + "</span></button>";
       }).join("") + "</div>" +

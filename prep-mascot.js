@@ -107,19 +107,30 @@
   }
 
   var seq = 0;
+  if (D.addEventListener) D.addEventListener("error", function (event) {
+    var layer = event.target;
+    if (layer && layer.getAttribute && layer.getAttribute("class") === "pnm-relief") layer.style.display = "none";
+  }, true);
+
+  function relief(look, part) {
+    var asset = "/prep/art/buddy-" + look + "-" + part + ".webp";
+    return '<image class="pnm-relief" width="64" height="76" pointer-events="none" href="' + asset + '" xlink:href="' + asset + '"/>';
+  }
+
   // gid: this mascot's own gradient id (two on one page would otherwise both paint with the first one's colours).
   function svg(gid, look) {
     gid = gid || "pnmG"; look = lookOf(look).id;
-    return '<svg class="pnm-svg" viewBox="0 0 64 76" width="64" height="76" aria-hidden="true" focusable="false">' +
+    return '<svg xmlns:xlink="http://www.w3.org/1999/xlink" class="pnm-svg" viewBox="0 0 64 76" width="64" height="76" aria-hidden="true" focusable="false">' +
       '<defs><radialGradient id="' + gid + '" cx="38%" cy="32%" r="75%"><stop offset="0" style="stop-color:var(--pnm-hi)"/><stop offset="1" style="stop-color:var(--pnm-lo)"/></radialGradient></defs>' +
       '<ellipse class="pnm-shadow" cx="32" cy="72.5" rx="15" ry="2.6" fill="#0b1230" opacity=".22"/>' +
       '<g class="pnm-fig">' +
         // feet
-        '<ellipse cx="25" cy="66.5" rx="5" ry="3" style="fill:var(--pnm-rim)"/><ellipse cx="39" cy="66.5" rx="5" ry="3" style="fill:var(--pnm-rim)"/>' +
+        '<ellipse cx="25" cy="66.5" rx="5" ry="3" style="fill:var(--pnm-rim)"/><ellipse cx="39" cy="66.5" rx="5" ry="3" style="fill:var(--pnm-rim)"/>' + relief(look, "left") + relief(look, "right") +
         // arms (rotate at the shoulder per pose)
-        '<g class="pnm-armL"><ellipse cx="8.4" cy="52.5" rx="3.8" ry="7.6" stroke-width="1.2" style="fill:var(--pnm-lo);stroke:var(--pnm-rim)"/></g>' +
-        '<g class="pnm-armR"><ellipse cx="55.6" cy="52.5" rx="3.8" ry="7.6" stroke-width="1.2" style="fill:var(--pnm-lo);stroke:var(--pnm-rim)"/></g>' +
-        '<g class="pnm-body">' + body(look, gid) + "</g>" +
+        '<g class="pnm-armL"><ellipse cx="8.4" cy="52.5" rx="3.8" ry="7.6" stroke-width="1.2" style="fill:var(--pnm-lo);stroke:var(--pnm-rim)"/>' + relief(look, "arml") + '</g>' +
+        '<g class="pnm-armR"><ellipse cx="55.6" cy="52.5" rx="3.8" ry="7.6" stroke-width="1.2" style="fill:var(--pnm-lo);stroke:var(--pnm-rim)"/>' + relief(look, "armr") + '</g>' +
+        '<g class="pnm-body">' + body(look, gid) + relief(look, "body") + "</g>" +
+        '<g class="pnm-expression">' +
         // cheeks
         '<g class="pnm-cheeks" fill="' + C.cheek + '"><ellipse cx="20" cy="49.5" rx="3.3" ry="2" opacity=".55"/><ellipse cx="44" cy="49.5" rx="3.3" ry="2" opacity=".55"/></g>' +
         // brows
@@ -139,6 +150,7 @@
         // tense: gritted teeth; panic: a scream
         '<g class="pnm-m pnm-m-grit"><rect x="26.4" y="49.6" width="11.2" height="5" rx="1.8" fill="#fff" stroke="' + C.pupil + '" stroke-width="1.2"/><path d="M26.6 52.1h10.8M30.2 49.8v4.6M33.8 49.8v4.6" stroke="' + C.pupil + '" stroke-width=".8"/></g>' +
         '<g class="pnm-m pnm-m-yell"><ellipse cx="32" cy="53" rx="3.6" ry="4.4" fill="' + C.pupil + '"/><ellipse cx="32" cy="55.4" rx="2.2" ry="1.4" fill="#F27D9B"/></g>' +
+        "</g>" +
         // sweat (tense) and steam (panic)
         '<g class="pnm-sweat" fill="#9FDCFF" stroke="#5FB4E6" stroke-width=".5"><path class="s1" d="M48.6 31.5q-2.2 3.6 0 5q2.2-1.4 0-5z"/><path class="s2" d="M15.6 35q-1.8 3 0 4.1q1.8-1.1 0-4.1z"/></g>' +
         '<g class="pnm-steam" fill="#F4F2F7" opacity=".9"><g class="p1"><circle cx="11" cy="21" r="3"/><circle cx="8.6" cy="18.6" r="2.2"/></g><g class="p2"><circle cx="53" cy="21" r="3"/><circle cx="55.4" cy="18.6" r="2.2"/></g></g>' +
@@ -159,8 +171,16 @@
     ".pnm.t1{--pnm-hi:#F0A08F;--pnm-lo:#C84A5C;--pnm-rim:#8F2A40}" +
     ".pnm.t2{--pnm-hi:#FF7B66;--pnm-lo:#C21F2F;--pnm-rim:#7A0E1C;transition-duration:.45s}" +
     ".pnm-hit{position:absolute;inset:-6px;pointer-events:auto;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}" +
-    ".pnm-svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px rgba(8,19,40,.28))}" +
+    ".pnm-model{display:none;position:absolute;left:50%;top:50%;height:110%;width:auto;transform:translate(-50%,-50%);pointer-events:none}" +
+    ".pnm-live:not(.hid)>.pnm-model{display:block}.pnm-live>.pnm-svg{visibility:hidden}" +
+    ".pnb-looks-set button{touch-action:pan-y}.pnb-looks-set .pnm.pnm-thumb{width:100%;height:clamp(72px,11vh,112px)}" +
+    ".pnm-svg{display:block;overflow:visible;filter:drop-shadow(0 1px 1.5px rgba(8,19,40,.2))}" +
     "body.dark .pnm-svg{filter:drop-shadow(0 0 1px rgba(214,220,255,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.5))}" +
+    "@media (prefers-reduced-motion:no-preference){" +
+      ".pnm:not(.pnm-thumb) .pnm-expression{transition:transform .24s cubic-bezier(.2,.7,.2,1)}" +
+      ".pnm[data-face=happy] .pnm-expression,.pnm[data-face=wow] .pnm-expression{transform:translateY(-1.1px)}" +
+      ".pnm[data-face=sad] .pnm-expression,.pnm[data-face=cry] .pnm-expression,.pnm.sleep .pnm-expression{transform:translateY(1.5px)}" +
+      ".pnm[data-pose=wave] .pnm-expression{transform:translate(1.2px,-.7px)}}" +
     ".pnm-fig{transform-origin:32px 70px;transform-box:view-box}" +
     ".pnm-armL{transform-origin:11.5px 45px;transform-box:view-box;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}" +
     ".pnm-armR{transform-origin:52.5px 45px;transform-box:view-box;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}" +
@@ -313,6 +333,7 @@
     el.setAttribute("data-face", "normal"); el.setAttribute("data-pose", "rest"); el.setAttribute("data-look", lookId);
     el.innerHTML = svg("pnmG" + (++seq), lookId) + '<div class="pnm-hit" data-buddy=""></div><button type="button" class="pnm-tab" aria-label="Show the PrepNucleus buddy" tabindex="-1">&#8249;</button>';
     host.appendChild(el);
+    var animateModel = G.PN_MODEL && G.PN_MODEL.attach(el, lookOf(lookId).name, 0, reduce);
     var hit = el.querySelector(".pnm-hit"), tab = el.querySelector(".pnm-tab");
     var timers = [], faceT = 0, poseT = 0, goT = 0, blinkT = 0, mood = 0.2, face = "normal", pose = "rest", hidden = false, dead = false;
     var tens = 0, lastReact = 0, lastInput = Date.now(), sleepy = 0, idleT = 0, zzT = 0, lookT = 0, acts = 0, x = 0, held = false, walkT = 0;
@@ -487,6 +508,7 @@
       later(function () { tens = 0; el.classList.remove("t1", "t2"); mood = Math.min(mood, -0.25); setPose("droop"); }, 1500);
     }
     function onQuiz(kind, n) {
+      if (animateModel) animateModel(({right:"Correct",back:"Correct",streak:"Streak",perfect:"Perfect",redeem:"Perfect",wrong:"Wrong",slump:"Slump",timeout:"Timeout",newq:"Wave",pep:"Wave",beckon:"Wave",done:n===100?"Perfect":"Correct",tense:n===2?"Panic":n?"Tense":"Idle"})[kind] || "Idle");
       wake(false);
       if (kind === "tense") return setTension(n);
       if (kind === "timeout") return timeUp();
@@ -571,6 +593,6 @@
   }
 
   /* thumb(look): a still picture of a look for settings and the picker (a happy face, waving). */
-  function thumb(look) { css(); var l = lookOf(look); return '<span class="pnm pnm-thumb" data-look="' + l.id + '" data-face="happy" data-pose="wave" aria-hidden="true">' + svg("pnmT" + l.id + (++seq), l.id) + "</span>"; }
+  function thumb(look) { css(); if (G.PN_MODEL) G.PN_MODEL.picker(); var l = lookOf(look); return '<span class="pnm pnm-thumb" data-look="' + l.id + '" data-face="happy" data-pose="wave" aria-hidden="true">' + svg("pnmT" + l.id + (++seq), l.id) + "</span>"; }
   G.PREP_MASCOT = { version: "1.2.0", name: "Nucleo", mount: mount, svg: svg, css: css, thumb: thumb, looks: LOOKS.map(function (l) { return { id: l.id, name: l.name, what: l.what }; }), lookOf: function (id) { var l = lookOf(id); return { id: l.id, name: l.name, what: l.what }; } };
 })(typeof window !== "undefined" ? window : this);

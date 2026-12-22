@@ -382,6 +382,8 @@ if [ -f prep/taxonomy.json ]; then
   # Nucleus360 topic list and floor map (prep-nucleus360.js reads prep/nucleus360/topics.json from the app bundle; without it the hub is empty).
   [ -d prep/nucleus360 ] && mkdir -p "$WWW/prep/nucleus360" && cp prep/nucleus360/*.json "$WWW/prep/nucleus360/"
   # Illustrations (home sky, brand banner, logo icon, onboarding, finish screens, Arena lobby, empty states).
+  if [ -d maik-models ]; then mkdir -p "$WWW/maik-models"; cp maik-models/*.glb "$WWW/maik-models/"; fi
+  if [ -d prep/buddies ]; then mkdir -p "$WWW/prep/buddies"; cp prep/buddies/*.glb "$WWW/prep/buddies/"; fi
   [ -d prep/art ] && mkdir -p "$WWW/prep/art" && for a in prep/art/*.webp; do case "$a" in *-4k.webp) ;; *) cp "$a" "$WWW/prep/art/";; esac; done  # 4K masters and PNGs stay out of the app bundle
   # Startup logo reveal clips (vertical + horizontal MP4s and start/end stills, prep-startup.js).
   [ -d prep/startup ] && mkdir -p "$WWW/prep/startup" && cp prep/startup/* "$WWW/prep/startup/" 2>/dev/null || true

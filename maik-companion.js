@@ -297,7 +297,15 @@
     s += '<g class="mkc-propB"></g>' + arm("armF", aF) + '<g class="mkc-propF"></g></g></svg>';
     return s;
   }
-  function thumb(style) { return style === "bot" ? botSVG() : humanSVG(SKIN[style] || SKIN.attending); }
+  function thumb(style) {
+    if (window.MaiKMotion && STYLES.indexOf(style) >= 0) requestAnimationFrame(function () {
+      var el = document.querySelector('.maik-bd-opt[data-bd="' + style + '"] .maik-bd-th');
+      if (el && !el.querySelector("canvas")) {
+        el.style.position = "relative";
+        window.MaiKMotion.attach(el, style, { auto: true });
+      }
+    });
+    return style === "bot" ? botSVG() : humanSVG(SKIN[style] || SKIN.attending); }
 
   var FX = {
     heart: '<svg width="10" height="9" viewBox="0 0 10 9"><path d="M5 8.6C1.4 6 0 4.2 0 2.6 0 1.1 1.2 0 2.6 0c1 0 1.9.6 2.4 1.4C5.5.6 6.4 0 7.4 0 8.8 0 10 1.1 10 2.6c0 1.6-1.4 3.4-5 6Z" fill="#E05252"/></svg>',
@@ -317,6 +325,7 @@
   var RISE = { heart: 1, sparkle: 1, zz: 1 };
 
   var CSS =
+    ".maik-cmp:has(>.mkc:not(.mkc-hidden) canvas){margin-top:24px}" +
     ".mkc{position:absolute;left:0;right:0;top:-36px;height:36px;pointer-events:none;z-index:1;overflow:visible}" +
     ".mkc-a{position:absolute;left:0;bottom:1px;width:46px;height:54px;pointer-events:auto;cursor:pointer;will-change:transform;transform-origin:23px 100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;filter:drop-shadow(0 1px 1.2px rgba(8,19,26,.26))}" +
     ".mkc-a::after{content:'';position:absolute;inset:-8px}" +
@@ -363,7 +372,7 @@
     injectCSS();
     var style = STYLES.indexOf(opts.style) >= 0 ? opts.style : "attending";
     var isBot = style === "bot", K = SKIN[style] || null, P = PERSONA[style], G2 = isBot ? BOTG : HUM;
-    var reduce = !!opts.reduceMotion, sleepMs = opts.sleepMs > 0 ? opts.sleepMs : 45000;
+    var reduce = !!opts.reduceMotion, sleepMs = opts.sleepMs > 0 ? opts.sleepMs : 45000, composeMs = opts.composeMs > 0 ? opts.composeMs : sleepMs * 2;
     var CW = 46, CH = 54, SVG_TOP = 36 - 1 - CH;
     // hideKey: where "swiped away" is remembered. PrepNucleus keeps its own, so hiding him there leaves MaiK alone.
     var hideKey = opts.hideKey || "smd_maik_doc_off";
@@ -374,6 +383,29 @@
     box.innerHTML = '<div class="mkc-sh"></div><div class="mkc-a">' + (isBot ? botSVG() : humanSVG(K)) + "</div>";
     host.appendChild(box);
     var actor = box.querySelector(".mkc-a"), shadow = box.querySelector(".mkc-sh");
+    var puppet = window.MaiKMotion && window.MaiKMotion.attach(actor, style, { reduce: reduce });
+    var bar = host.querySelector(".maik-cmp-in"), observer;
+    function alignBar() {
+      if (!bar || !puppet) return;
+      box.style.top = (bar.getBoundingClientRect().top - host.getBoundingClientRect().top - 36) + "px";
+    }
+    var canRotate = !!(bar && puppet && !reduce);
+    if (bar && puppet) {
+      puppet.ledge = true;
+      puppet.canvas.style.height = "108px";
+      actor.style.height = "94px";
+      box.style.zIndex = "3";
+      if (canRotate) actor.style.cursor = "grab";
+      bar.addEventListener("focusin", onTyping);
+      bar.addEventListener("input", onTyping);
+      alignBar();
+      if (window.ResizeObserver) {
+        observer = new ResizeObserver(alignBar);
+        observer.observe(host);
+        observer.observe(bar);
+      }
+    }
+    var motions = { sit: "Sit", walk: "Walk", enter: "Walk", run: "Run", think: "Think", read: "Explain", listen: "Listen", sleep: "Sleep", wave: "Wave", hop: "Hop", nod: "Nod", bow: "Nod", heart: "Nod", comfort: "Listen", palm: "Explain", shrug: "Explain", thumbs: "Explain" };
     function q(c) { return box.querySelector(".mkc-" + c); }
     var part = { root: q("root"), torso: q("torso"), head: q("head"), propB: q("propB"), propF: q("propF"), bell: q("bell"),
       eyeB: q("eyeB"), eyeF: q("eyeF"), eyes: q("eyes"), browB: q("browB"), browF: q("browF"), mouth: q("mouth"), blush: q("blush"),
@@ -402,6 +434,7 @@
     var busyOn = false, landed = false, hidden = false, destroyed = false, dbl = false;
     var raf = 0, last = nowMs(), blinkT0 = -1e9, lastInput = nowMs(), lastEvent = nowMs(), quietUntil = 0;
     var lastKind = "think", lastSay = -1e9, lastErr = -1e9, lastStop = -1e9, lastDone = -1e9, lastNod = 0, lastTap = 0, typingUntil = 0;
+    var composeStart = null, composeResting = false;
     var mood = { v: 0.25, t: nowMs() };
     var timers = [], ambT = 0, listenT = 0, zzT = 0, readT = 0;
     var sayEl = null, lastX = -1, lastDir = 0;
@@ -441,7 +474,9 @@
     }
 
     /* ---------------- director ---------------- */
-    function setAct(name, data) { A = { name: name, t0: nowMs(), data: data || {} }; phase = 0; kick(); }
+    function setAct(name, data) {
+      if (name === "sit") { cancel(sitTimer); sitMove = "Sit"; }
+      A = { name: name, t0: nowMs(), data: data || {} }; phase = 0; kick(); }
     function gesture(name) {
       if (!name) return;
       if (reduce && TRAVEL[name]) name = "nod";
@@ -481,7 +516,9 @@
       var an = A.name, age = t - A.t0;
       if (an === "enter" || an === "walk" || an === "run") {
         var run = an === "run", spd = (run ? P.run : P.walk) * (busyOn ? 1.15 : 1);
-        var to = clamp(A.data.to, 4, Math.max(4, W - CW - 4)), d = to - x, st = spd * dt;
+        if (bar && puppet && !isBot) spd = (run ? 94 : 43) * (style === "attending" ? .69 : 1);
+        var inset = bar && puppet ? 21 : 4;
+        var to = clamp(A.data.to, inset, Math.max(inset, W - CW - inset)), d = to - x, st = spd * dt;
         if (Math.abs(d) <= st || reduce) { x = to; arrive(t); an = A.name; }
         else {
           dir = d > 0 ? 1 : -1; x += st * dir; phase += dt * (run ? 12.5 : 8.2);
@@ -644,7 +681,17 @@
       tr(l.s, "translate(" + r2(k.hx) + " " + r2(k.hy) + ")");
     }
     function render(t) {
+      if (puppet) {
+        var moving = /^(walk|run|enter)$/.test(A.name);
+        var seated = bar && (A.name === "sit" || A.name === "sleep");
+        puppet.play(seated ? (A.name === "sleep" ? "SitDoze" : sitMove) : motions[!moving && G ? G.name : A.name] || "Idle");
+        puppet.turn = moving ? 1.27 : seated ? .34 : null;
+      }
       if (x !== lastX || dir !== lastDir) {
+        if (puppet && puppet.userYaw !== null && lastDir && dir !== lastDir) {
+          puppet.userYaw = -puppet.userYaw;
+          if (puppet.yaw != null) puppet.yaw = -puppet.yaw;
+        }
         lastX = x; lastDir = dir;
         actor.style.transform = "translate3d(" + r2(x) + "px,0,0) scaleX(" + dir + ")";
         placeSay();
@@ -740,7 +787,15 @@
     function ambient() {
       var t = nowMs();
       if (document.hidden || hidden || busyOn) return;
-      if (A.name === "idle" && !G && t - lastInput > sleepMs) { goSit(); return; }
+      var pauseDue = t - lastInput >= sleepMs;
+      var composeDue = composeStart !== null && t - composeStart >= composeMs;
+      if ((A.name === "idle" || A.name === "listen") && !G && (pauseDue || composeDue)) {
+        if (composeDue && !pauseDue) composeResting = true;
+        goSit();
+        return;
+      }
+      var input = bar && bar.querySelector("textarea,input");
+      if (input && (input.value || input === document.activeElement)) return;
       if (reduce || A.name !== "idle" || G || t < quietUntil) return;
       var g = pick(isNight(new Date()) ? P.ambNight : P.amb);
       if (g === "stroll") { walkTo(clamp(home + rnd(-70, 24), 6, W - CW - 6), false); return; }
@@ -775,14 +830,31 @@
       kick();
     }
     function onTyping() {
+      var t = nowMs();
+      var paused = (t - lastInput) >= sleepMs;
+      if (composeResting && !paused) {
+        lastInput = t; lastEvent = t;
+        return;
+      }
+      if (paused || composeStart === null || composeResting) {
+        composeStart = t;
+        composeResting = false;
+      }
+      if (!busyOn && A.name !== "sit" && A.name !== "sleep" && t - composeStart >= composeMs) {
+        lastInput = t; lastEvent = t;
+        composeResting = true;
+        goSit();
+        return;
+      }
       touch(true);
       if (busyOn) return;
-      var t = nowMs(); typingUntil = t + 1400;
-      if (A.name === "idle") setAct("listen");
+      typingUntil = t + 1400;
+      if (A.name === "idle" || (bar && puppet && /^(walk|enter|run)$/.test(A.name))) setAct("listen");
       if (A.name === "listen" && t - lastNod > 1800) { lastNod = t; later(function () { if (A.name === "listen" && !G) gesture("nod"); }, 450); }
       cancel(listenT); listenT = later(function () { kick(); }, 2700);
     }
     function onSend(kind) {
+      composeStart = null; composeResting = false;
       touch(true); lastKind = kind; clearSay();
       var c = Math.round(W / 2 - CW / 2);
       switch (kind) {
@@ -804,6 +876,7 @@
     function onBusy(on) {
       var was = busyOn; busyOn = !!on;
       box.classList.toggle("busy", busyOn);
+      composeStart = null; composeResting = false;
       touch(false);
       if (busyOn && !was) { if (A.name !== "run" && A.name !== "walk" && A.name !== "enter") setAct("think", { v: variantFor(lastKind) }); }
       else if (!busyOn && was) {
@@ -848,8 +921,27 @@
       if (yes) { feel(0.45); gesture("heart"); if (!reduce && Math.random() < P.joy + 0.2) later(function () { if (!G && A.name === "idle") gesture("hop"); }, 1500); }
       else { feel(-0.05); gesture("nod"); fx("noted", 0, -2, 1500); }
     }
+    var seatedMoves = ["SitKick", "SitDance", "SitWave", "SitPeek"];
+    var sitIndex = 0, sitTimer, sitMove = "Sit";
+    function seatedAction(move) {
+      if (!bar || !puppet || reduce || busyOn || A.name !== "sit") return;
+      cancel(sitTimer);
+      sitMove = move;
+      kick();
+      sitTimer = later(function () {
+        sitMove = "Sit";
+        kick();
+      }, { SitWave: 2400, SitKick: 2600, SitDance: 3000, SitPeek: 3600 }[move]);
+    }
     function onTapSelf() {
+      if (bar && puppet && !reduce && A.name === "sit") {
+        A.t0 = lastInput = nowMs();
+        A.data.performed = true;
+        seatedAction(seatedMoves[sitIndex++ % seatedMoves.length]);
+        return;
+      }
       var t = nowMs(), was = A.name;
+      composeStart = null; composeResting = false;
       touch(true);
       if (was === "sit" || was === "sleep") { later(function () { gesture("wave"); }, 650); return; }
       if (t - lastTap < 330 && !reduce) {   // a double tap is a trick
@@ -914,35 +1006,72 @@
     tab.addEventListener("click", onTab);
     var pd = null, lpT = 0;
     function onDown(e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
       e.stopPropagation();
-      pd = { x: e.clientX, y: e.clientY, moved: false, long: false };
+      pd = {
+        id: e.pointerId, x: e.clientX, y: e.clientY,
+        moved: false, rotating: false, vertical: false, long: false,
+        startYaw: puppet ? (puppet.userYaw !== null ? puppet.userYaw : (puppet.yaw || 0)) : 0,
+        baseDir: dir
+      };
       clearTimeout(lpT);
       lpT = setTimeout(function () {
-        if (!pd || pd.moved) return;
+        if (!pd || pd.moved || pd.rotating || pd.vertical) return;
         pd.long = true;
         try { if (window.SMD_HAPTICS && SMD_HAPTICS.medium) SMD_HAPTICS.medium(); } catch (x) {}
         if (opts.onLongPress) { try { opts.onLongPress(); } catch (x) {} }
       }, 560);
     }
     function onMove(e) {
-      if (!pd) return;
-      var dx = e.clientX - pd.x;
-      if (Math.abs(dx) > 8 || Math.abs(e.clientY - pd.y) > 8) { pd.moved = true; clearTimeout(lpT); }
-      if (dx < 0 && pd.moved) box.style.transform = "translateX(" + r2(dx) + "px)";
+      if (!pd || (pd.id !== undefined && e.pointerId !== pd.id)) return;
+      var dx = e.clientX - pd.x, dy = e.clientY - pd.y;
+      if (!pd.moved) {
+        if (Math.abs(dx) <= 6 && Math.abs(dy) <= 6) return;
+        pd.moved = true; clearTimeout(lpT);
+        if (canRotate) {
+          if (Math.abs(dy) > Math.abs(dx) * 1.25) { pd.vertical = true; return; }
+          pd.rotating = true;
+          puppet.dragging = true;
+          box.style.transform = "";
+          actor.style.cursor = "grabbing";
+          try { actor.setPointerCapture(e.pointerId); } catch (err) {}
+        } else if (Math.abs(dy) > Math.abs(dx) * 1.25) {
+          pd.vertical = true; return;
+        }
+      }
+      if (pd.rotating && puppet) {
+        if (e.cancelable) try { e.preventDefault(); } catch (err) {}
+        puppet.userYaw = pd.startYaw + dx * 0.022 * pd.baseDir;
+        kick();
+      } else if (!canRotate && dx < 0 && pd.moved && !pd.vertical) {
+        box.style.transform = "translateX(" + r2(dx) + "px)";
+      }
     }
     function onUp(e) {
-      if (!pd) return;
+      if (!pd || (pd.id !== undefined && e.pointerId !== pd.id)) return;
       clearTimeout(lpT);
       var was = pd, dx = e.clientX - was.x; pd = null; box.style.transform = "";
-      if (was.long) return;
-      if (dx < -56) { applyHidden(true, true); return; }
+      if (was.rotating) {
+        if (puppet) puppet.dragging = false;
+        if (canRotate) actor.style.cursor = "grab";
+        try { actor.releasePointerCapture(e.pointerId); } catch (err) {}
+        return;
+      }
+      if (was.long || was.vertical) return;
+      if (!canRotate && dx < -56) { applyHidden(true, true); return; }
       if (!was.moved) {
         // opts.onTap (PrepNucleus quick ask): he waves and the host opens its own bubble; no pearl of his own on top.
-        if (opts.onTap) { touch(true); gesture("wave"); try { opts.onTap(); } catch (x) {} }
+        if (opts.onTap) { composeStart = null; composeResting = false; touch(true); gesture("wave"); try { opts.onTap(); } catch (x) {} }
         else onTapSelf();
       }
     }
-    function onCancel() { pd = null; clearTimeout(lpT); box.style.transform = ""; }
+    function onCancel(e) {
+      if (!pd || (e && pd.id !== undefined && e.pointerId !== undefined && e.pointerId !== pd.id)) return;
+      if (pd.rotating && puppet) puppet.dragging = false;
+      if (canRotate) actor.style.cursor = "grab";
+      if (e && e.pointerId !== undefined) try { actor.releasePointerCapture(e.pointerId); } catch (err) {}
+      pd = null; clearTimeout(lpT); box.style.transform = "";
+    }
     actor.addEventListener("pointerdown", onDown);
     actor.addEventListener("pointermove", onMove);
     actor.addEventListener("pointerup", onUp);
@@ -961,7 +1090,9 @@
     }
     if (opts.sheet) opts.sheet.addEventListener("pointerdown", onSheet);
     // Reading the thread: he stays calm and does not fidget for a while.
-    function onScroll() { quietUntil = nowMs() + 15000; }
+    function onScroll() {
+      if (nowMs() >= quietUntil && sitMove === "Sit") seatedAction("SitPeek");
+      quietUntil = nowMs() + 15000; }
     if (opts.scroller) opts.scroller.addEventListener("scroll", onScroll, { passive: true });
     function onResize() {
       var w = host.clientWidth || W; if (w === W) return;
@@ -972,6 +1103,12 @@
     document.addEventListener("visibilitychange", onVis);
 
     function destroy() {
+      if (observer) observer.disconnect();
+      if (bar) {
+        bar.removeEventListener("focusin", onTyping);
+        bar.removeEventListener("input", onTyping);
+      }
+      if (puppet) puppet.destroy();
       if (destroyed) return;
       destroyed = true;
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
@@ -990,6 +1127,35 @@
     applyHidden(lsGet(hideKey) === "1", false);
     render(nowMs());
     scheduleBlink(); scheduleAmbient();
+    if (bar && puppet && !reduce) later(function perch() {
+      var field = bar.querySelector("textarea,input");
+      var fieldBusy = !!(field && (field.value || field === document.activeElement));
+      var now = nowMs();
+      var pauseDue = now - lastInput >= sleepMs;
+      var composeDue = composeStart !== null && now - composeStart >= composeMs;
+      if (!document.hidden && !hidden && !busyOn && !G) {
+        if (fieldBusy) {
+          if ((pauseDue || composeDue) && A.name !== "sit" && A.name !== "sleep") {
+            if (composeDue && !pauseDue) composeResting = true;
+            goSit();
+          }
+        } else if (A.name === "idle" && now - A.t0 > 1800) {
+          setAct("sit");
+        } else if (A.name === "sit" && pauseDue) {
+          setAct("sleep");
+          zz();
+        } else if (A.name === "sit" && !A.data.performed && now - A.t0 > 1700) {
+          A.data.performed = true;
+          seatedAction(seatedMoves[sitIndex++ % seatedMoves.length]);
+        } else if (A.name === "sit" && sitMove === "Sit" && now - A.t0 > 8500) {
+          setAct("idle");
+          later(function () {
+            if (A.name === "idle" && !busyOn && !G) walkTo(x > W * .65 ? W * .48 : homeX(), false);
+          }, 570);
+        }
+      }
+      later(perch, 1000);
+    }, 2500);
     if (atHome) later(greetNow, reduce ? 250 : 400);
     kick();
 
@@ -1008,8 +1174,9 @@
             case "rate-yes": onRate(true); break;
             case "rate-no": onRate(false); break;
             case "tap": onTapSelf(); break;
+            case "sit": if (!busyOn) { cancel(zzT); setAct("sit"); } break;
             case "sleep": goSit(); break;
-            case "wake": touch(true); break;
+            case "wake": composeStart = null; composeResting = false; touch(true); break;
             case "quiz": onQuiz(data && data.kind, data && data.n); break;
             default: if (KIND_SET[kind]) onSend(kind);
           }
