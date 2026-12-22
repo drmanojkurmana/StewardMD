@@ -62,7 +62,8 @@ test("cite2 on: SOURCES block carries full KB incl management + workup, fast pap
   assert.ok(sent.includes("[1]"), "numbered [n] lines");
   assert.ok(sent.includes("Chronic fatigue syndrome management guideline"), "fast paper included");
   assert.ok(sent.includes("never invent a dose"), "rule text: dose");
-  assert.ok(sent.includes("leave general knowledge unmarked"), "rule text: unmarked general knowledge");
+  assert.ok(sent.includes("### Not in our sources"), "rule text: two-part answer (Job M point 2)");
+  assert.ok(sent.includes("write the answer from SOURCES only"), "rule text: sources only");
   assert.ok(sent.includes("NICE where it covers the point"), "rule text: guideline position");
 });
 

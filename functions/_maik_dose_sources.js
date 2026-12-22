@@ -267,7 +267,10 @@ export function inheritRepeatSources(units, verdicts) {
     if (v && v.status && v.status !== "uncited") return;
     const uText = (u && (u.checkText || u.text)) || "";
     if (!uText) return;
-    for (let j = 0; j < i; j++) {
+    // Both directions (Job M point 4): judge calls now run in sorted order, so
+    // the cited original may sit after its repeat in the answer.
+    for (let j = 0; j < us.length; j++) {
+      if (j === i) continue;
       const pv = vs[j];
       if (!pv || (pv.status !== "cited" && pv.status !== "partial")) continue;
       const pool = (Array.isArray(pv.sources) && pv.sources.length) ? pv.sources : (pv.source >= 1 ? [{ source: pv.source, quote: pv.quote }] : []);

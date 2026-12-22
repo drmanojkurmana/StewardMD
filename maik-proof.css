@@ -626,6 +626,23 @@ body.v3-dark #maikSheet .maik-proof-assumed-v{
 #maikSheet .maik-sec-body > *:first-child{
   margin-top:0;
 }
+#maikSheet .maik-sec--general{
+  background:var(--mk-soft,#f6f8fa);
+}
+#maikSheet .maik-sec-note{
+  font:400 12.5px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--mk-mut,#4b5c6e);
+  margin:0 0 7px;
+}
+#maikSheet .maik-proof-refs{
+  margin:8px 0 0;
+  padding-left:16px;
+  font:400 12.5px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--mk-mut,#4b5c6e);
+}
+#maikSheet .maik-proof-refs a{
+  color:inherit;
+}
 #maikSheet .maik-sec-body > *:last-child{
   margin-bottom:0;
 }

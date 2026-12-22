@@ -10,7 +10,9 @@
  * Full results to test/maik-eval/e2e-results.json.
  *
  * USAGE: RUNWARE_API_KEY=... node scripts/maik-online-e2e.mjs --yes-spend --max-usd 2
- *        [--only dka,asthma] [--out path]
+ *        [--only dka,asthma] [--out path] [--repeat 5]
+ * --repeat N re-checks the SAME answer N times and prints the sourced-count
+ * spread (Job M point 4: one answer must not score 2, 5 and 7 of 13).
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -29,6 +31,7 @@ if (!apiKey) {
   console.log("Refusing: RUNWARE_API_KEY is not set in the environment. No AI calls made.");
   process.exit(2);
 }
+const REPEAT = Math.max(1, Math.min(10, Math.floor(Number(flagVal("--repeat"))) || 1));
 const only = (flagVal("--only") || "").split(",").map((s) => s.trim()).filter(Boolean);
 const outPath = flagVal("--out") || join(root, "test/maik-eval/e2e-results.json");
 
@@ -107,18 +110,32 @@ async function runOne(file) {
   const a = await postStreamExplain(explainBody);
   if (!a.text) return { file, q, err: "explain " + a.st + " (no text streamed)" };
   const g0 = Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
-  const c = await post("cite", { answer: a.text, question: q, topic: g0 ? String(g0.name || g0.diseaseId || q) : q, package: pkg });
+  // --repeat: check the SAME answer REPEAT times; the sourced-count spread is
+  // the determinism signal (Job M point 4). Default 1 keeps the old behaviour.
+  const citeBody = { answer: a.text, question: q, topic: g0 ? String(g0.name || g0.diseaseId || q) : q, package: pkg };
+  let c = null;
+  const repeatSourced = [];
+  let judgeCostInr = 0;
+  for (let r = 0; r < REPEAT; r++) {
+    const cr = await post("cite", citeBody);
+    if (!c) c = cr;
+    const rs = ((cr.j && cr.j.sentences) || []).filter((s) => s.supported).length;
+    repeatSourced.push(rs);
+    const rSents = (cr.j && cr.j.sentences) || [];
+    judgeCostInr += estCostInr(env, JUDGE_MODEL, estTok(a.text) + estTok(JSON.stringify(pkg)), estTok(rSents.map((s) => s.text).join(" ")) + 200 * Math.max(1, Math.ceil(rSents.length / 8)));
+  }
   const sents = (c.j && c.j.sentences) || [];
   const proofSources = (c.j && c.j.proofSources) || [];
   const costInr =
-    estCostInr(env, EXPLAIN_MODEL, estTok(JSON.stringify(explainBody)), estTok(a.text)) +
-    estCostInr(env, JUDGE_MODEL, estTok(a.text) + estTok(JSON.stringify(pkg)), estTok(sents.map((s) => s.text).join(" ")) + 200 * Math.max(1, Math.ceil(sents.length / 8)));
+    estCostInr(env, EXPLAIN_MODEL, estTok(JSON.stringify(explainBody)), estTok(a.text)) + judgeCostInr;
   const timings = (c.j && c.j.timings) || {};
   return {
     file, q,
     diseaseId: g0 ? g0.diseaseId : null,
     statements: sents.length,
     sourced: sents.filter((s) => s.supported).length,
+    repeats: repeatSourced,
+    repeatSpread: repeatSourced.length ? Math.max(...repeatSourced) - Math.min(...repeatSourced) : 0,
     partial: sents.filter((s) => s.status === "partial").length,
     conflict: sents.filter((s) => s.status === "conflict").length,
     warn: sents.filter((s) => s.warn).length,
@@ -149,7 +166,7 @@ async function worker(id) {
     results[i] = r;
     if (r.costUsd) spentUsd += r.costUsd;
     if (r.err) console.log(`\n## ${r.q} | ERR ${r.err}`);
-    else console.log(`\n## ${r.q} | ${r.diseaseId || "no-match"} | ${r.statements} statements: sourced ${r.sourced} (partial ${r.partial}) conflict ${r.conflict} warn ${r.warn} | papers ${r.papers} refs ${r.refs} | firstWord ${r.firstWordMs}ms fullAnswer ${r.fullAnswerMs}ms papers ${r.papersMs == null ? "?" : r.papersMs + "ms"} check ${r.checkMs}ms (judge ${r.judgeMs == null ? "?" : r.judgeMs + "ms"})${r.numbersAfterLastWordMs != null ? ` numbersAfterLastWord ${r.numbersAfterLastWordMs}ms (bar 3000)` : ""}${r.conflicts && r.conflicts.length ? " | CONTRADICTION: " + r.conflicts.map((x) => x.message).join(" ") : ""} | est $${r.costUsd} (running $${spentUsd.toFixed(4)} / cap $${maxUsd})`);
+    else console.log(`\n## ${r.q} | ${r.diseaseId || "no-match"} | ${r.statements} statements: sourced ${r.sourced} (partial ${r.partial}) conflict ${r.conflict} warn ${r.warn}${REPEAT > 1 ? ` | repeat sourced [${(r.repeats || []).join(", ")}] spread ${r.repeatSpread}` : ""} | papers ${r.papers} refs ${r.refs} | firstWord ${r.firstWordMs}ms fullAnswer ${r.fullAnswerMs}ms papers ${r.papersMs == null ? "?" : r.papersMs + "ms"} check ${r.checkMs}ms (judge ${r.judgeMs == null ? "?" : r.judgeMs + "ms"})${r.numbersAfterLastWordMs != null ? ` numbersAfterLastWord ${r.numbersAfterLastWordMs}ms (bar 3000)` : ""}${r.conflicts && r.conflicts.length ? " | CONTRADICTION: " + r.conflicts.map((x) => x.message).join(" ") : ""} | est $${r.costUsd} (running $${spentUsd.toFixed(4)} / cap $${maxUsd})`);
   }
 }
 await Promise.all([0, 1, 2, 3].map(worker));

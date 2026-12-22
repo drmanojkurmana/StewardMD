@@ -165,6 +165,13 @@ export function isRealConflict(sentenceText, quoteText) {
 // One verdict per sentence, up to 3 checked sources (each with its own verified quote).
 // Precedence: conflict > cited > partial > uncited. Partial is refused when the sentence's
 // main point is a dose/number/drug claim (claimNeedsWarn), per the verdict definition.
+// Calcium and magnesium carry two charges: 1 mmol/L = 2 mEq/L, so equal figures in the two units are a 2-fold error.
+function divalentUnitClash(a, b) {
+  const meq = /\bmeq\s*\/\s*l\b/i, mmol = /\bmmol\s*\/\s*l\b/i;
+  if (!/calci|calcaem|calcem|magnes/i.test(a + " " + b)) return false;
+  return (meq.test(a) && !mmol.test(a) && mmol.test(b) && !meq.test(b)) || (mmol.test(a) && !meq.test(a) && meq.test(b) && !mmol.test(b));
+}
+
 export function readJudge(replyText, sources, sentences) {
   const srcs = Array.isArray(sources) ? sources : [];
   const sents = Array.isArray(sentences) ? sentences : [];
@@ -183,6 +190,7 @@ export function readJudge(replyText, sources, sentences) {
       if (v !== "supported" && v !== "partial" && v !== "contradicted") continue;
       const quote = String(x.q || "").trim();
       if (!quoteInSource(quote, textOf(srcs[sIdx - 1]))) continue;
+      if (v !== "contradicted" && divalentUnitClash(textOf(sent), quote)) continue;
       if (v === "partial" && claimNeedsWarn(textOf(sent))) continue;
       // No false "Source disagrees": a contradicted row only counts when it is a real
       // same-drug/measure disagreement (number, route or direction differs).
@@ -193,8 +201,8 @@ export function readJudge(replyText, sources, sentences) {
     if (!checked.length) return uncited;
     const pick = (st) => checked.find((c) => c.status === st);
     const conflict = pick("contradicted"), supported = pick("supported"), partial = pick("partial");
-    const head = conflict || supported || partial;
-    const status = conflict ? "conflict" : (supported ? "cited" : "partial");
+    const head = supported || conflict || partial;   // our own notes can differ; one real source is enough
+    const status = supported ? "cited" : (conflict ? "conflict" : "partial");
     const pool = status === "conflict" ? checked.filter((c) => c.status === "contradicted")
       : checked.filter((c) => c.status === "supported" || c.status === "partial");
     return { status, source: head.source, quote: head.quote, sources: pool.slice(0, 3) };
@@ -419,6 +427,72 @@ export function pickClosestPassages(sources, unitText, n) {
     out.push({ source: cands[i].source, passage: cands[i].passage });
   }
   return out;
+}
+
+/* ---------- Job M point 4: same check, same result ----------
+ * One judge call sees at most 8 sources: always those the statements cite,
+ * plus sources sharing a drug, measure, number or key word with them, ranked
+ * by that overlap. The selected sources are then put in one fixed order
+ * (title + text key) whatever order they arrived in, so the same answer and
+ * the same sources always build the same prompt. `map[i]` is the 1-based
+ * index in the original `sources` array of filtered source i+1. */
+export function judgeSourceKey(s) {
+  return String((s && s.title) || "") + "|" + normJudgeText(textOf(s)).slice(0, 120);
+}
+export function selectJudgeSources(sources, sentences, maxN) {
+  const srcs = Array.isArray(sources) ? sources : [];
+  const sents = Array.isArray(sentences) ? sentences : [];
+  const cap = Math.max(1, Math.min(8, Number(maxN) || 8));
+  const cited = new Set();
+  const sDrugs = new Set(), sMeas = new Set(), sNums = new Set(), sTok = new Set();
+  sents.forEach((s) => {
+    const cites = (s && typeof s === "object" && (s.checkCites || s.cites)) || [];
+    (Array.isArray(cites) ? cites : []).forEach((n) => {
+      const v = Number(n);
+      if (Number.isInteger(v) && v >= 1 && v <= srcs.length) cited.add(v - 1);
+    });
+    const t = textOf(s);
+    drugCanons(t).forEach((d) => sDrugs.add(d));
+    measureSet(t).forEach((w) => sMeas.add(w));
+    numberTokens(t).forEach((w) => sNums.add(w));
+    closestTokens(t).forEach((w) => sTok.add(w));
+  });
+  const scored = srcs.map((s, i) => {
+    const t = textOf(s);
+    let score = 0;
+    drugCanons(t).forEach((d) => { if (sDrugs.has(d)) score += 10; });
+    measureSet(t).forEach((w) => { if (sMeas.has(w)) score += 4; });
+    numberTokens(t).forEach((w) => { if (sNums.has(w)) score += 3; });
+    closestTokens(t).forEach((w) => { if (sTok.has(w)) score += 1; });
+    return { i, score, key: judgeSourceKey(s), cited: cited.has(i) };
+  });
+  const byRank = (a, b) => (b.score - a.score) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0) || (a.i - b.i);
+  const citedSorted = scored.filter((x) => x.cited).sort(byRank);
+  const rest = scored.filter((x) => !x.cited && x.score > 0).sort(byRank);
+  let picked = citedSorted.concat(rest).slice(0, cap);
+  if (!picked.length && srcs.length) picked = scored.slice().sort(byRank).slice(0, 1);
+  picked.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0) || (a.i - b.i));
+  return {
+    sources: picked.map((x) => srcs[x.i]),
+    map: picked.map((x) => x.i + 1),
+    scores: picked.map((x) => x.score)
+  };
+}
+
+// Statements in one fixed order for judge calls (text asc, cites asc on ties).
+// Returns { sentences: sortedClones, order } where order maps sorted position
+// back to the original index.
+export function sortJudgeSentences(sentences) {
+  const sents = Array.isArray(sentences) ? sentences : [];
+  const idx = sents.map((s, i) => i);
+  idx.sort((a, b) => {
+    const ta = textOf(sents[a]), tb = textOf(sents[b]);
+    if (ta !== tb) return ta < tb ? -1 : 1;
+    const ca = ((sents[a] && (sents[a].checkCites || sents[a].cites)) || []).join(",");
+    const cb = ((sents[b] && (sents[b].checkCites || sents[b].cites)) || []).join(",");
+    return ca < cb ? -1 : ca > cb ? 1 : (a - b);
+  });
+  return { sentences: idx.map((i) => sents[i]), order: idx };
 }
 
 // True when an uncited sentence states a dose, a clinical number, or directs giving/stopping a named drug.

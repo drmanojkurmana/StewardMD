@@ -1,8 +1,9 @@
 /* functions/_maik_cite.js — sentence splitting and evidence-type labelling for MaiK citations.
  *
- * Pure ES module, zero I/O. Veto and polarity rules were replaced by the second-pass judge
- * in functions/_maik_judge.js.
+ * Zero I/O (one pure predicate imported from _maik_monographs.js). Veto and polarity rules
+ * were replaced by the second-pass judge in functions/_maik_judge.js.
  */
+import { isOfficialLabelRefs } from "./_maik_monographs.js";
 const CITE_RE = /\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g;
 const FOLLOWUP_LINE_RE = /@@\s*FOLLOWUP:\s*([\s\S]*?)(?:@@|$)/gi;
 const CLOSING_LINE_NORM = "this is an evidence summary, not a substitute for clinical judgment.";
@@ -13,7 +14,16 @@ const GUIDELINE_PHRASE_RE = /\b(?:surviving sepsis|world health organization|pra
 
 const CLAIM_VERB_RE = /\b(?:is|are|was|were|should|must|can|may|give|start|stop|avoid|use|consider|exclude|reduce|check|monitor|treat|offer|repeat|order|withhold|hold)\b/i;
 
+const DOSE_UNIT_RE = /\d+(?:\.\d+)?\s*(?:mg|mcg|µg|ug|mmol|meq|iu|units?|ml|%)\b|\d+(?:\.\d+)?\s*(?:mg|mcg|g)\s*\/\s*kg\b/i;
+// True when the text carries a dose figure (a number with a drug-amount unit).
+// Used for the "Not in our sources" section (Job M point 2): statements there
+// keep the amber mark only when they carry a dose.
+export function textHasDose(text) {
+  return DOSE_UNIT_RE.test(String(text || ""));
+}
+
 const TYPE_RANK = {
+  "Drug label": 99,
   "Guideline": 1,
   "Meta-analysis": 2,
   "Systematic review": 3,
@@ -141,6 +151,7 @@ export function splitCited(md) {
       const hm = /^#{1,6}\s+(.+?)\s*$/.exec(trimmed);
       const hn = hm ? hm[1].replace(/\*\*|__/g, "").replace(/:\s*$/, "").trim().toLowerCase() : "";
       if (/^danger\s+signs?$/.test(hn)) currentSection = "Danger signs";
+      else if (/^not\s+in\s+our\s+sources$/.test(hn)) currentSection = "Not in our sources";
       else if (/^(?:direct\s+)?answer$/.test(hn)) currentSection = "Answer";
       else if (/^check\s+first$/.test(hn)) currentSection = "Check first";
       else if (/^(?:(?:next|management)\s+)?steps$/.test(hn)) currentSection = "Steps";
@@ -193,6 +204,14 @@ export function splitCited(md) {
       const noCites = s.replace(CITE_RE, " ").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
       const plain = stripInlineMarkdown(noCites);
       if (!plain || !/[a-z0-9]{2,}/i.test(plain) || isClosingLine(plain) || isHeadingOrLabelOnly(s, plain)) continue;
+      // Not statements (Job M point 3): lead-ins ending in ":", "One of:" lines and the
+      // closing question to the doctor are never judged, counted or marked. A skipped
+      // lead-in still heads the short list under it (fragments join to it below).
+      if (/:$/.test(plain) || /^one\s+of\s*:/i.test(plain)) {
+        pendingLead = { text: plain.replace(/^one\s+of\s*:\s*/i, "").replace(/:$/, "").trim(), cites: extractCiteIds(s) };
+        continue;
+      }
+      if (/\?\s*$/.test(plain) && /^(?:do you|would you|shall i|should i|want me to|are you asking)\b/i.test(plain)) continue;
       const unit = { text: plain, cites, kind: "sentence" };
       if (currentSection) unit.section = currentSection;
       if (isFragmentUnit(plain)) {
@@ -259,6 +278,11 @@ export function evidenceStrength(source) {
     if (/\b(?:randomi[sz]ed controlled trial|controlled clinical trial|pragmatic clinical trial|equivalence trial|clinical trial)\b/i.test(ptJoined)) return { level: 2, label: "Randomised trial" };
     if (/\b(?:observational study|cohort stud(?:y|ies)|case-control stud(?:y|ies)|cross-sectional stud(?:y|ies)|multicenter study|comparative study)\b/i.test(ptJoined)) return { level: 3, label: "Observational study" };
     if (/\bcase reports?\b/i.test(ptJoined)) return { level: 5, label: "Case report" };
+  }
+  // A drug monograph is never a Guideline (Job M point 1): badge "Drug label" only
+  // when its own refs name an official label, otherwise the plain KB label.
+  if (source.kind === "monograph") {
+    return { level: null, label: isOfficialLabelRefs(source.refs) ? "Drug label" : "StewardMD Knowledge Base" };
   }
   if (GUIDELINE_ACRONYMS.test(title) || GUIDELINE_PHRASE_RE.test(title)) return { level: 1, label: "Guideline" };
   // A KB/protocol passage (or the record's own ref list) naming its guideline counts as
@@ -434,6 +458,7 @@ function sectionKindOfHeading(line) {
   if (!m) return null;
   const hn = m[1].replace(/\*\*|__/g, "").replace(/:\s*$/, "").trim().toLowerCase();
   if (/^danger\s+signs?$/.test(hn)) return "danger";
+  if (/^not\s+in\s+our\s+sources$/.test(hn)) return "general";
   if (/^(?:direct\s+)?answer$/.test(hn)) return "answer";
   if (/^check\s+first$/.test(hn)) return "check";
   if (/^(?:(?:next|management)\s+)?steps$/.test(hn)) return "steps";

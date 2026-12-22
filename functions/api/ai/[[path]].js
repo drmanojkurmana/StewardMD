@@ -34,16 +34,17 @@
 // AI transport config. Selection ONLY via env.AI_PROVIDER ("vertex" [primary, default]
 // | "developer"). Model via env.GEMINI_MODEL (default MODEL_HARD_DEFAULT, gemini-3.1-flash-lite; a retiring
 // model named there is ignored, see envModel in _ai_usage.js).
-import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative, RUNWARE_DEFAULT_MODEL } from "../../_runware.js";
+import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative, RUNWARE_DEFAULT_MODEL, RUNWARE_DEEPSEEK_MODEL } from "../../_runware.js";
 import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
 import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, imageLimitMessage } from "../../_maik_images.js";
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from "../../_maik_proof.js";
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear } from "../../_maik_evidence.js";
-import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, createDangerFirstFilter } from "../../_maik_cite.js";
-import { buildJudge, readJudge, extractQuotePassage, claimNeedsWarn, pickClosestPassages, passageSentenceKeys, normJudgeText } from "../../_maik_judge.js";
+import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, createDangerFirstFilter, textHasDose } from "../../_maik_cite.js";
+import { buildJudge, readJudge, extractQuotePassage, claimNeedsWarn, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
+import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -1504,7 +1505,7 @@ function extractCiteKbSources(pkg) {
 
 // cite2 /explain sources: numbered KB blocks (full text incl. management/workup passages
 // and stewardship) followed by papers already in hand. Rule text rides in the system prompt.
-export const CITE2_RULE = "SOURCES: put [n] after each claim a source above supports; leave general knowledge unmarked; when sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. ONE VALUE PER THRESHOLD: give one value for each threshold (dose, rate, cut-off or limit) in an answer; when SOURCES differ, use the named guideline's value, name that guideline, and mention the other value once only. For potassium in DKA use 5.5 mmol/L (JBDS) as the withhold limit. EMERGENCY TOPICS: always include a ### Danger signs section FIRST, before ### Answer, even when it is short.";
+export const CITE2_RULE = "SOURCES: write the answer from SOURCES only, put [n] after every statement a source above supports. Anything essential the sources lack goes at the end under ### Not in our sources, at most 4 short lines, no doses; if there is nothing, leave that section out. When sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. ONE VALUE PER THRESHOLD: give one value for each threshold (dose, rate, cut-off or limit) in an answer; when SOURCES differ, use the named guideline's value, name that guideline, and mention the other value once only. For potassium in DKA use 5.5 mmol/L (JBDS) as the withhold limit. EMERGENCY TOPICS: always include a ### Danger signs section FIRST, before ### Answer, even when it is short.";
 
 // The dose rule rides at the END of the prompt, next to the repeated question (Job K step 4):
 // it is the last thing the model reads before answering. One good and one bad example.
@@ -1521,12 +1522,22 @@ export function buildCite2DoseTail(question, opts) {
 export function buildCite2SourcesBlock(sources) {
   const list = (Array.isArray(sources) ? sources : []).filter((s) => s && s.text);
   if (!list.length) return "";
-  let budget = 12000;
-  const lines = list.map((s, i) => {
-    const text = String(s.text).replace(/<<<|>>>/g, "").slice(0, Math.max(0, Math.min(1500, budget)));
-    budget -= text.length;
-    return "[" + (i + 1) + "] " + String(s.title || "Source").slice(0, 140) + ": " + text;
+  // Fair share first (900 chars each), then top up to 1500: a long KB block at
+  // the head of the list can no longer starve a drug monograph behind it.
+  let budget = 14000;
+  const full = list.map((s) => String(s.text).replace(/<<<|>>>/g, ""));
+  const lens = full.map((t) => {
+    const n = Math.min(900, t.length, Math.max(0, budget));
+    budget -= n;
+    return n;
   });
+  for (let i = 0; i < list.length; i++) {
+    const room = Math.max(0, Math.min(2000, full[i].length) - lens[i]);
+    const add = Math.min(room, Math.max(0, budget));
+    lens[i] += add;
+    budget -= add;
+  }
+  const lines = list.map((s, i) => "[" + (i + 1) + "] " + String(s.title || "Source").slice(0, 140) + ": " + full[i].slice(0, lens[i]));
   return "\n\n=== SOURCES (numbered; cite inline as [n]) ===\n" + lines.join("\n\n");
 }
 
@@ -1536,6 +1547,46 @@ function pkgAliases(g) {
   if (Array.isArray(a)) return a.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 6);
   if (typeof a === "string" && a.trim()) return a.split(/[,;]/).length > 1 ? a.split(/[,;]/).map((x) => x.trim()).filter(Boolean).slice(0, 6) : a.trim().split(/\s+/).filter(Boolean).slice(0, 6);
   return [];
+}
+
+// Job M point 1: drugs for monograph lookup in /explain — named in the question,
+// the matched protocol or the treatment, at most 6, in one fixed (sorted) order.
+export function explainMonoDrugNames(pkg) {
+  const found = new Set();
+  const addText = (t) => { try { drugCanonsOf(String(t || "")).forEach((d) => found.add(d)); } catch (e) {} };
+  addText(pkg && pkg.question);
+  const p = pkg && pkg.protocol;
+  if (p) {
+    addText(p.title);
+    addText(p.summary);
+    addText(Array.isArray(p.lines) ? p.lines.join("\n") : String(p.linesText || ""));
+    (Array.isArray(p.drugs) ? p.drugs : []).forEach((d) => addText(d && (d.name || d.drug)));
+  }
+  const trt = pkg && pkg.treatment;
+  if (trt && typeof trt === "object") {
+    const addReg = (reg) => {
+      if (!reg || typeof reg !== "object") return;
+      (Array.isArray(reg.dosing) ? reg.dosing : []).forEach((d) => addText(d && (d.drug || d.composition)));
+      (Array.isArray(reg.drugRefs) ? reg.drugRefs : []).forEach((d) => addText(d && (d.drug || d.composition || d.name)));
+    };
+    addReg(trt.default);
+    (Array.isArray(trt.alternatives) ? trt.alternatives : []).slice(0, 4).forEach(addReg);
+  }
+  return [...found].sort().slice(0, 6);
+}
+
+// Monograph sources for /explain: the fields that fit the question (a dose
+// question gets dosage, renal, hepatic, contra, interactions, missed).
+export async function cite2MonoSources(env, pkg) {
+  const names = explainMonoDrugNames(pkg);
+  if (!names.length) return [];
+  const found = await findMonographs(env, names);
+  const q = String((pkg && pkg.question) || "");
+  const fields = fieldsForQuestion(q);
+  return found.map(({ mono }) => {
+    const text = monoSourceText(selectMonoFacts(mono, q, { fields, cap: 14 }), mono.name).slice(0, 2400);
+    return { title: monographTitle(mono.name), url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: "monograph", refs: mono.refs, text };
+  }).filter((s) => s.text.length >= 8);
 }
 
 function cite2PaperSources(pkg) {
@@ -1581,6 +1632,12 @@ function buildCiteResult(units, judgeSources, verdicts, opts) {
     };
     const st = evidenceStrength(strengthSrc);
     const cleanStrength = st ? (st.detail ? st.label + " · " + st.detail : st.label) : (src.kind === "kb" && isGenericCiteTitle(src.title) ? "StewardMD Knowledge Base" : "");
+    // Monograph refs go out as given (Job M point 1): [title, url] pairs kept verbatim.
+    const _refs = (Array.isArray(src.refs) ? src.refs : (src.refs ? [src.refs] : [])).slice(0, 6).map((r) => {
+      if (Array.isArray(r)) return [String(r[0] || ""), String(r[1] || "")];
+      if (r && typeof r === "object") return [String(r.title || ""), String(r.url || "")];
+      return [String(r || ""), ""];
+    }).filter((r) => r[0] || r[1]);
     proofSources.push({
       id: newId,
       title: src.title,
@@ -1589,6 +1646,7 @@ function buildCiteResult(units, judgeSources, verdicts, opts) {
       site: src.site || "",
       year: src.year || "",
       strength: cleanStrength,
+      refs: _refs,
       passages: []
     });
     strengthByNewId.set(newId, strengthSrc);
@@ -1601,6 +1659,17 @@ function buildCiteResult(units, judgeSources, verdicts, opts) {
 
   const sentences = units.map((u, i) => {
     const v = verdicts[i] || { status: "uncited", source: 0, quote: "", sources: [] };
+    // "Not in our sources" statements (Job M point 2): not counted as unsourced
+    // and unmarked, unless they carry a dose, which keeps the amber mark.
+    if (u && u.section === "Not in our sources" && (!v.status || v.status === "uncited")) {
+      return {
+        text: u.text,
+        sources: [],
+        supported: false,
+        status: "general",
+        warn: textHasDose(u.checkText || u.text)
+      };
+    }
     const pool = (Array.isArray(v.sources) && v.sources.length)
       ? v.sources
       : ((v.source >= 1 ? [{ source: v.source, quote: v.quote }] : []));
@@ -1682,10 +1751,52 @@ function buildCiteResult(units, judgeSources, verdicts, opts) {
   return { sentences, proofSources: finalSources, strength };
 }
 
+// Job M point 4 (cite2 only, opts.prune): statements in one fixed sorted order,
+// chunked at 8; each call sees only the sources sharing a drug, measure or key
+// word with its statements (at most 8, always including cited ones), in one
+// fixed order. Verdict source numbers are translated back to the caller's list.
+async function runCiteJudgePruned(env, sources, sentTexts, opts) {
+  const sents = Array.isArray(sentTexts) ? sentTexts : [];
+  if (!sents.length) return { ok: true, verdicts: [] };
+  const sorted = sortJudgeSentences(sents);
+  const chunks = [];
+  for (let i = 0; i < sorted.sentences.length; i += 8) chunks.push(sorted.sentences.slice(i, i + 8));
+  const mapVerdict = (v, map) => {
+    if (!v) return v;
+    const tr = (c) => (c && map[c.source - 1] ? { source: map[c.source - 1], quote: c.quote || "", status: c.status } : null);
+    const head = tr(v);
+    const pool = (Array.isArray(v.sources) && v.sources.length ? v.sources.map(tr).filter(Boolean) : (head ? [head] : []));
+    return { status: v.status, source: head ? head.source : 0, quote: head ? (head.quote || "") : "", sources: pool.slice(0, 3) };
+  };
+  const outs = await Promise.all(chunks.map(async (chunk) => {
+    const sel = selectJudgeSources(sources, chunk, 8);
+    const posOf = new Map(sel.map.map((orig, i) => [orig, i + 1]));
+    const clones = chunk.map((s) => {
+      const cites = (s && typeof s === "object" && (s.checkCites || s.cites)) || [];
+      const remapped = (Array.isArray(cites) ? cites : []).map((n) => posOf.get(Number(n))).filter(Boolean);
+      return Object.assign({}, s, { cites: remapped, checkCites: remapped });
+    });
+    const innerOpts = Object.assign({}, opts, { prune: false });
+    const first = await runCiteJudge(env, sel.sources, clones, innerOpts);
+    const out = (first && first.ok) ? first : await runCiteJudge(env, sel.sources, clones, innerOpts);
+    if (!out || !out.ok) return null;
+    return out.verdicts.map((v) => mapVerdict(v, sel.map));
+  }));
+  if (outs.some((o) => !o)) return { ok: false };
+  const verdicts = new Array(sents.length);
+  let at = 0;
+  outs.forEach((chunkVerdicts) => {
+    chunkVerdicts.forEach((v, k) => { verdicts[sorted.order[at + k]] = v; });
+    at += chunkVerdicts.length;
+  });
+  return { ok: true, verdicts };
+}
+
 // Run the second-pass citation judge via Runware (Luna, temp 0, JSON, reasoning none) or gen fallback.
 // More than 8 sentences: two parallel judge calls (halves), merged in order.
 async function runCiteJudge(env, sources, sentTexts, opts) {
   opts = opts || {};
+  if (opts.prune) return runCiteJudgePruned(env, sources, sentTexts, opts);
   const sents = Array.isArray(sentTexts) ? sentTexts : [];
   if (sents.length > 8) {
     // Parts run in parallel (Job L point 8): consecutive statements from the same
@@ -1714,7 +1825,7 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
 
   if (useRunware) {
     const rw = await runwareGenerate(env, [{ text: judge.user }], {
-      model: RUNWARE_DEFAULT_MODEL,
+      model: opts.model || RUNWARE_DEFAULT_MODEL,
       system: judge.system,
       temperature: 0,
       maxTokens: judge.maxTokens,
@@ -1723,7 +1834,7 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
       timeoutMs: 15000
     });
     if (!rw || rw.status >= 400 || !rw.data || rw.data.error) return { ok: false };
-    usedModel = rw.model || RUNWARE_DEFAULT_MODEL;
+    usedModel = rw.model || opts.model || RUNWARE_DEFAULT_MODEL;
     const ch = rw.data.candidates && rw.data.candidates[0];
     const parts = (ch && ch.content && ch.content.parts) || [];
     replyText = parts.map((p) => (p && p.text) || "").join("");
@@ -1791,10 +1902,41 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
       });
       if (extras.length) allJudgeSources = judgeSources.concat(extras);
     }
+    // Job M point 1: monographs for still-unsourced statements naming a drug.
+    // At most 8 facts per drug, chosen by the field and words that fit the
+    // statements; those statements are re-judged once below even when they
+    // carry no dose figure (a missed-dose line has none).
+    const monoIdx = new Set();
+    try {
+      const unsourced = [];
+      units.forEach((u, i) => {
+        const v = verdicts[i];
+        if (v && v.status && v.status !== "uncited") return;
+        const drugs = drugCanonsOf(u.checkText || u.text);
+        if (drugs.length) unsourced.push({ i, drugs, hint: String(u.checkText || u.text || "") });
+      });
+      if (unsourced.length) {
+        const names = [...new Set(unsourced.flatMap((x) => x.drugs))].sort();
+        const found = await findMonographs(env, names);
+        const seenMonoSrc = new Set(allJudgeSources.map((s) => String(s.text || "").toLowerCase().slice(0, 120)));
+        const monoExtras = [];
+        found.forEach(({ query, mono }) => {
+          const mine = unsourced.filter((x) => x.drugs.some((d) => d.toLowerCase() === String(query).toLowerCase()));
+          if (!mine.length) return;
+          const hint = mine.map((x) => x.hint).join(". ");
+          const text = monoSourceText(selectMonoFacts(mono, hint, { cap: 8 }), mono.name).slice(0, 3000);
+          if (!text || seenMonoSrc.has(text.toLowerCase().slice(0, 120))) return;
+          seenMonoSrc.add(text.toLowerCase().slice(0, 120));
+          monoExtras.push({ title: monographTitle(mono.name), url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: "monograph", refs: mono.refs, text });
+          mine.forEach((x) => monoIdx.add(x.i));
+        });
+        if (monoExtras.length) allJudgeSources = allJudgeSources.concat(monoExtras);
+      }
+    } catch (e) { monoIdx.clear(); }
     const markedIdx = [];
     units.forEach((u, i) => {
       const v = verdicts[i];
-      if ((!v || v.status === "uncited") && claimNeedsWarn(u.checkText || u.text)) markedIdx.push(i);
+      if (!v || v.status === "uncited") markedIdx.push(i);
     });
     if (markedIdx.length) {
       const unionSources = [];
@@ -1824,7 +1966,8 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
         return Object.assign({}, units[i], { cites: unionIdxs, checkCites: unionIdxs });
       });
       if (unionSources.length) {
-        const sub = await runCiteJudge(env, unionSources, subUnits, { gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
+        // A different model on purpose: each one misses different lines, so the pair finds more (88% against 84%).
+        const sub = await runCiteJudge(env, unionSources, subUnits, { model: RUNWARE_DEEPSEEK_MODEL, prune: true, gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
         if (sub && sub.ok) {
           sub.verdicts.forEach((v, k) => {
             if (!v || v.status === "uncited") return;
@@ -2714,7 +2857,11 @@ export async function onRequest(context) {
             title: String(c.title || "PubMed reference").slice(0, 200),
             text: String(c.abstract).trim().slice(0, ABSTRACT_MAX)
           }));
-          _cite2Sources = _kb.concat(_paperSrc);
+          // Monographs for drugs in the question / matched protocol or treatment
+          // (Job M point 1): numbered sources the answer can cite, after the KB
+          // blocks and before the papers.
+          const _monoSrc = await cite2MonoSources(env, pkg).catch(() => []);
+          _cite2Sources = _kb.concat(_monoSrc, _paperSrc);
           _cite2Block = buildCite2SourcesBlock(_cite2Sources);
           if (_cite2Sources.length) pkg.sources = _cite2Sources.map((s, i) => ({ n: i + 1, title: s.title }));
         }
@@ -2805,7 +2952,7 @@ export async function onRequest(context) {
               if (!_lj.queued.length) return;
               const part = _lj.queued; _lj.queued = [];
               _lj.started++;
-              const p = runCiteJudge(env, _cite2Sources, part, { gate, gen, meta: _gm, tokens, recordUsage }).then((out) => {
+              const p = runCiteJudge(env, _cite2Sources, part, { prune: true, gate, gen, meta: _gm, tokens, recordUsage }).then((out) => {
                 if (out && out.ok) out.verdicts.forEach((v, k) => { if (part[k]) _lj.judged.push({ unit: part[k], verdict: v }); });
                 else _lj.failed = true;
               }).catch(() => { _lj.failed = true; });
@@ -2866,7 +3013,7 @@ export async function onRequest(context) {
                   let finalParts = _lj.started;
                   if (unmatched.length) {
                     finalParts++;
-                    const sub = await runCiteJudge(env, _cite2Sources, unmatched.map((i) => units[i]), { gate, gen, meta: _gm, tokens, recordUsage });
+                    const sub = await runCiteJudge(env, _cite2Sources, unmatched.map((i) => units[i]), { prune: true, gate, gen, meta: _gm, tokens, recordUsage });
                     if (!sub || !sub.ok) return null;
                     sub.verdicts.forEach((v, k) => { verdicts[unmatched[k]] = v; });
                   }
@@ -3096,15 +3243,30 @@ export async function onRequest(context) {
         }).filter(Boolean);
 
         const maxKb = Math.min(kbSources.length, paperSources.length ? Math.max(0, CITE_MAX_SOURCES - Math.min(paperSources.length, 6)) : CITE_MAX_SOURCES);
-        const judgeSources = kbSources.slice(0, maxKb).concat(paperSources).slice(0, CITE_MAX_SOURCES);
+        let judgeSources = kbSources.slice(0, maxKb).concat(paperSources).slice(0, CITE_MAX_SOURCES);
+        if (!judgeSources.length && cite2On) {
+          // No KB or paper source at all: a named drug's monograph can still
+          // source the statements that name it (Job M point 1).
+          try {
+            const names = [...new Set(units.flatMap((u) => drugCanonsOf(u.checkText || u.text)))].sort().slice(0, 6);
+            const found = await findMonographs(env, names);
+            judgeSources = found.map(({ query, mono }) => {
+              const hint = units.filter((u) => drugCanonsOf(u.checkText || u.text).some((d) => d.toLowerCase() === String(query).toLowerCase())).map((u) => u.checkText || u.text).join(". ");
+              const text = monoSourceText(selectMonoFacts(mono, hint, { cap: 8 }), mono.name).slice(0, 3000);
+              return { title: monographTitle(mono.name), url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: "monograph", refs: mono.refs, text };
+            }).filter((s) => s.text.length >= 8);
+          } catch (e) { judgeSources = []; }
+        }
         if (!judgeSources.length) {
-          const noSrcSents = units.map((u) => ({
-            text: u.text,
-            sources: [],
-            supported: false,
-            status: "uncited",
-            warn: claimNeedsWarn(u.text)
-          }));
+          const noSrcSents = units.map((u) => (u.section === "Not in our sources"
+            ? { text: u.text, sources: [], supported: false, status: "general", warn: textHasDose(u.checkText || u.text) }
+            : {
+              text: u.text,
+              sources: [],
+              supported: false,
+              status: "uncited",
+              warn: claimNeedsWarn(u.text)
+            }));
           return json({ ok: true, sentences: noSrcSents, proofSources: [], strength: null });
         }
 
@@ -3115,7 +3277,7 @@ export async function onRequest(context) {
         let cacheKey = null;
         if (store && canCache) {
           try {
-            const stableIds = judgeSources.map((s) => s.pmid ? ("pmid:" + s.pmid) : (s.url ? ("url:" + s.url) : ("kb:" + s.title + ":" + s.text.slice(0, 60)))).sort().join(",") + (body.cite2 === 1 ? "|doseSrc1" : "");
+            const stableIds = judgeSources.map((s) => s.pmid ? ("pmid:" + s.pmid) : (s.url ? ("url:" + s.url) : ("kb:" + s.title + ":" + s.text.slice(0, 60)))).sort().join(",") + (body.cite2 === 1 ? "|doseSrc1|mono1" : "");
             cacheKey = "maik:cite:v1:" + (await sha256hex(answer.trim() + "|" + stableIds));
             const hit = await store.get(cacheKey, "json");
             if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
@@ -3131,7 +3293,7 @@ export async function onRequest(context) {
 
         _judgeT0 = Date.now();
         const jOut = await runCiteJudge(env, judgeSources, units, {
-          gate, gen, meta: _gm, tokens, recordUsage
+          prune: cite2On, gate, gen, meta: _gm, tokens, recordUsage
         });
         if (!jOut || !jOut.ok) return json({ ok: false });
 

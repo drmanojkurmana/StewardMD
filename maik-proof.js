@@ -415,6 +415,15 @@
         });
       }
       var entry = { id: Number(s.id) || (i + 1), title: String(s.title || "StewardMD Knowledge Base"), passages: ps };
+      // Monograph refs as given (Job M point 1): [title, url] pairs, capped.
+      if (Array.isArray(s.refs) && s.refs.length) {
+        entry.refs = s.refs.slice(0, 6).map(function (x) {
+          if (Array.isArray(x)) return [String(x[0] || "").slice(0, 200), String(x[1] || "").slice(0, 500)];
+          if (x && typeof x === "object") return [String(x.title || "").slice(0, 200), String(x.url || "").slice(0, 500)];
+          return [String(x || "").slice(0, 200), ""];
+        }).filter(function (x) { return x[0] || x[1]; });
+        if (!entry.refs.length) delete entry.refs;
+      }
       var safeU = safeHttpUrl(s.url);
       if (safeU) entry.url = safeU;
       if (s.pmid) entry.pmid = String(s.pmid).slice(0, 40);
@@ -453,7 +462,7 @@
 
   var STRENGTH_ORDER = ["Guideline", "Meta-analysis", "Systematic review", "Randomised trial", "Observational study", "Review", "Case report"];
   function renderBestEvidenceHTML(strength) {
-    if (!strength || !strength.label || strength.label === "StewardMD Knowledge Base") return "";
+    if (!strength || !strength.label || strength.label === "StewardMD Knowledge Base" || strength.label === "Drug label") return "";
     if (/\b(?:GRADE|proven)\b/i.test(strength.label)) return "";
     var text = "Best evidence: " + String(strength.label);
     if (strength.counts && typeof strength.counts === "object") {
@@ -512,10 +521,16 @@
 
   function computeCoverage(sentences) {
     if (!Array.isArray(sentences) || !sentences.length) return null;
-    var total = sentences.length, supported = 0;
-    for (var i = 0; i < total; i++) {
-      if (sentences[i] && sentences[i].supported) supported++;
+    // "Not in our sources" statements (status general) are not counted as
+    // unsourced (Job M point 2); one carrying a dose (warn) still counts.
+    var total = 0, supported = 0;
+    for (var i = 0; i < sentences.length; i++) {
+      var sn = sentences[i];
+      if (sn && sn.status === "general" && !sn.warn) continue;
+      total++;
+      if (sn && sn.supported) supported++;
     }
+    if (!total) return null;
     var pct = Math.round((supported / total) * 100);
     var level, label;
     if (pct >= 75 && supported >= 1) {
@@ -619,6 +634,7 @@
   function classifySectionHeading(rawHeading) {
     var clean = String(rawHeading || "").replace(/^\s*#{1,6}\s+/, "").replace(/\*\*|__|\x60/g, "").replace(/:\s*$/, "").trim();
     if (/^(?:danger\s+signs?|red\s+flags?)$/i.test(clean)) return { kind: "danger", title: "Danger signs" };
+    if (/^not\s+in\s+our\s+sources$/i.test(clean)) return { kind: "general", title: "Not in our sources" };
     if (/^(?:direct\s+)?answer$/i.test(clean)) return { kind: "answer", title: "Answer" };
     if (/^check\s+first$/i.test(clean)) return { kind: "check", title: "Check first" };
     if (/^(?:(?:next|management)\s+)?steps$/i.test(clean)) return { kind: "steps", title: "Steps" };
@@ -690,6 +706,13 @@
         if (cleanSections[di].kind === "danger" && di > 0) {
           cleanSections.unshift(cleanSections.splice(di, 1)[0]);
           break;
+        }
+      }
+      // Job M point 2: the general-knowledge section always shows last.
+      for (var gi = 0; gi < cleanSections.length - 1; gi++) {
+        if (cleanSections[gi].kind === "general") {
+          cleanSections.push(cleanSections.splice(gi, 1)[0]);
+          gi--;
         }
       }
     }
@@ -768,7 +791,7 @@
             '<span class="maik-sec-ic">' + sectionIconSVG(sec.kind) + '</span>' +
             '<span class="maik-sec-title">' + escH(sec.title) + '</span>' +
           '</div>' +
-          '<div class="maik-sec-body">' + fn(sec.md) + '</div>' +
+          '<div class="maik-sec-body">' + (sec.kind === "general" ? '<p class="maik-sec-note">From general knowledge. Check before use.</p>' : '') + fn(sec.md) + '</div>' +
         '</section>'
       );
     }
@@ -931,13 +954,17 @@
     var srcs = (payload && Array.isArray(payload.sources)) ? payload.sources : [];
     var focusSent = (focusSentenceIdx != null && sents[focusSentenceIdx]) ? sents[focusSentenceIdx] : null;
 
-    var supCount = 0;
-    for (var i = 0; i < sents.length; i++) if (sents[i] && sents[i].supported) supCount++;
+    var supCount = 0, countedTotal = 0;
+    for (var i = 0; i < sents.length; i++) {
+      if (sents[i] && sents[i].status === "general" && !sents[i].warn) continue;
+      countedTotal++;
+      if (sents[i] && sents[i].supported) supCount++;
+    }
     var isCite2 = !!(payload && payload.cite2);
     var metaText;
     if (isCite2) {
       metaText = srcs.length + " reference" + (srcs.length === 1 ? "" : "s");
-      if (sents.length > 0) metaText += ", " + supCount + " of " + sents.length + " statement" + (sents.length === 1 ? "" : "s") + " referenced";
+      if (countedTotal > 0) metaText += ", " + supCount + " of " + countedTotal + " statement" + (countedTotal === 1 ? "" : "s") + " referenced";
     } else {
       metaText = srcs.length + " reference" + (srcs.length === 1 ? "" : "s");
       if (sents.length > 0) metaText += " · " + supCount + " of " + sents.length + " sentences matched";
@@ -1059,6 +1086,17 @@
       var extLink = cardUrl
         ? '<a class="maik-proof-ext" href="' + escH(cardUrl) + '" target="_blank" rel="noopener noreferrer" data-proof-ext="' + escH(cardUrl) + '">' + (src.pmid ? "Open on PubMed" : "Open source") + '</a>'
         : '';
+      // Monograph refs shown as given (Job M point 1).
+      var refsHtml = "";
+      if (Array.isArray(src.refs) && src.refs.length) {
+        var refItems = src.refs.map(function (r) {
+          var rt = Array.isArray(r) ? String(r[0] || "") : String((r && r.title) || r || "");
+          var ru = safeHttpUrl(Array.isArray(r) ? r[1] : (r && r.url));
+          if (!rt && !ru) return "";
+          return '<li>' + (ru ? '<a href="' + escH(ru) + '" target="_blank" rel="noopener noreferrer">' + escH(rt || "Reference") + '</a>' : escH(rt)) + '</li>';
+        }).filter(Boolean).join("");
+        if (refItems) refsHtml = '<ul class="maik-proof-refs">' + refItems + '</ul>';
+      }
 
       html.push(
         '<section class="maik-proof-card' + (isFocused ? ' is-focus' : '') + '" data-proof-src-id="' + escH(src.id) + '">' +
@@ -1067,6 +1105,7 @@
             hdBody +
           '</header>' +
           '<div class="maik-proof-passages">' + pHtml.join("") + '</div>' +
+          refsHtml +
           extLink +
         '</section>'
       );

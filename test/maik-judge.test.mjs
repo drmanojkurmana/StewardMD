@@ -144,3 +144,11 @@ test("claimNeedsWarn flags doses, clinical numbers, and named drug directives on
   assert.equal(claimNeedsWarn("Help patients stay within their energy limits to avoid relapses."), false);
   assert.equal(claimNeedsWarn("Sleep hygiene may improve daytime functioning."), false);
 });
+
+test("calcium in mEq/L is never backed by the same figure in mmol/L; potassium is", () => {
+  const src = [{ title: "a", text: "Severe hypocalcaemia is defined by corrected calcium below 1.9 mmol/L. Replace potassium below 3.3 mmol/L." }];
+  const row = (q) => JSON.stringify({ r: [{ i: 1, s: 1, q, v: "supported" }] });
+  assert.equal(readJudge(row("corrected calcium below 1.9 mmol/L"), src, ["Severe hypocalcaemia is corrected calcium below 1.9 mEq/L."])[0].status, "uncited");
+  assert.equal(readJudge(row("corrected calcium below 1.9 mmol/L"), src, ["Severe hypocalcaemia is corrected calcium below 1.9 mmol/L."])[0].status, "cited");
+  assert.equal(readJudge(row("Replace potassium below 3.3 mmol/L"), src, ["Replace potassium below 3.3 mEq/L."])[0].status, "cited");
+});
