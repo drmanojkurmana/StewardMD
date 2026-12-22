@@ -227,7 +227,8 @@
   // Talk around a calculator request, in the three languages. Never a clinical word: "crcl 25 enoxaparin dose" must pass.
   var CALC_FILL = { his: 1, her: 1, he: 1, she: 1, him: 1, they: 1, their: 1, are: 1, has: 1, have: 1, had: 1, patient: 1, pt: 1, patients: 1, tell: 1, give: 1, whats: 1, s: 1,
     value: 1, compute: 1, estimate: 1, male: 1, female: 1, man: 1, woman: 1, lady: 1, gentleman: 1, year: 1, years: 1, yr: 1, yrs: 1, yo: 1, old: 1, age: 1, aged: 1,
-    tall: 1, weight: 1, height: 1, using: 1, formula: 1, calculator: 1, score: 1, how: 1, much: 1, bp: 1, kya: 1, hai: 1, kitna: 1, batao: 1, bata: 1, entha: 1, cheppu: 1, cheppandi: 1, kindly: 1 };
+    tall: 1, weight: 1, height: 1, using: 1, formula: 1, calculator: 1, score: 1, how: 1, much: 1, bp: 1, kya: 1, hai: 1, kitna: 1, batao: 1, bata: 1, entha: 1, cheppu: 1, cheppandi: 1, kindly: 1,
+    new: 1, recent: 1, onset: 1 };   // "new confusion": only qualifies a finding the calculator already read
   // What doctors type for a calculator whose title shares its words with others.
   var CALC_ALIAS = { "crcl": "crcl", "cr cl": "crcl", "creatinine clearance": "crcl", "creat clearance": "crcl", "cockcroft gault": "crcl", "egfr": "ckdepi", "gfr": "ckdepi", "ckd epi": "ckdepi",
     "qtc": "qtc", "corrected qt": "qtc", "corrected sodium": "corr_na", "corrected na": "corr_na", "bsa": "bsa", "body surface area": "bsa", "osmolality": "osm", "serum osmolality": "osm",

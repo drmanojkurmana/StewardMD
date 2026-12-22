@@ -50,3 +50,9 @@ test("tools open by rule", () => {
   for (const [q, id] of ok) { const r = R(q); assert.equal(r && r.kind + ":" + r.id, "tool:" + id, q); assert.equal(r.go, true, q); }
   assert.equal(R("find icd of acute appendicitis").id, "acute appendicitis");
 });
+
+test("CURB-65 written as a sentence with \"new confusion\" opens the filled calculator (phone run 2026-12-23)", () => {
+  const r = R("72 year old, new confusion, urea 9 mmol/L, RR 32, BP 85/50. Calculate CURB-65");
+  assert.equal(r && r.id, "curb65"); assert.equal(r.go, true); assert.equal(val(r), 5);
+  assert.equal(R("crcl new dose of meropenem"), null);   // a leftover drug still means the value is given, not asked
+});
