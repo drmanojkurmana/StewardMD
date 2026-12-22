@@ -284,7 +284,7 @@ try {
   const sheetState = await ev(`(() => {
     const s = document.getElementById('maikProofSheet');
     const text = s ? s.textContent : '';
-    const pubmedLink = s.querySelector('.maik-proof-ext');
+    const pubmedLink = [...s.querySelectorAll("a.maik-proof-ext")].find((a) => a.textContent.trim() === "Open on PubMed");
     const linkH = pubmedLink ? pubmedLink.getBoundingClientRect().height : 0;
     return {
       open: SMD_MAIK_PROOF.isOpen(),
