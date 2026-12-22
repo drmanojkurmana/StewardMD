@@ -1,0 +1,487 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "CAP",
+    "name": "Community Acquired Pneumonia (non-severe)",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Typical and atypical pathogens cannot be reliably separated on clinical or radiographic grounds because both can produce overlapping syndromes; atypicals (Mycoplasma, Chlamydia, Legionella) are not seen on Gram stain or grown on standard media and are intrinsically resistant to beta-lactams (Harrison 22e p.1067).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "In more than half of CAP cases no specific pathogen is identified despite history, examination, and imaging; in one large emergency-department series an etiology was established in under 8% (Harrison 22e p.1068).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Physical examination has limited diagnostic accuracy in pneumonia (sensitivity ~58%, specificity ~67%), so a compatible clinical picture plus a new infiltrate on chest film remains the diagnostic standard (Harrison 22e p.1068).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "In the elderly the presentation may be subtle, manifesting as new or worsening confusion or decompensation of a chronic illness with few classic respiratory findings (Harrison 22e p.1068).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Gross hemoptysis raises concern for necrotizing pneumonia, such as that caused by community-associated MRSA (Harrison 22e p.1067).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Up to about 20% of patients have gastrointestinal symptoms (nausea, vomiting, diarrhea) in addition to constitutional and pulmonary findings (Harrison 22e p.1067-1068).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Aspiration pneumonia sits on a continuum with CAP/HAP and accounts for roughly 5-15% of CAP cases; modern organisms mirror the usual CAP/HAP flora, with anaerobes mainly relevant in poor dentition, lung abscess, necrotizing pneumonia, or empyema (Harrison 22e p.1066-1067).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Epidemiologic exposures can flag specific organisms (e.g. birds for Chlamydia psittaci/Histoplasma, recent hotel or cruise stay for Legionella, local influenza activity for influenza/pneumococcus/S. aureus) (Harrison 22e p.1067).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Sputum Gram stain and culture (recommended chiefly for hospitalized patients, particularly severe cases or those at risk for MRSA or P. aeruginosa; an adequate specimen needs >25 neutrophils and <10 squamous epithelial cells per low-power field) (Harrison 22e p.1068)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Blood cultures (reserved for high-risk patients such as neutropenia, asplenia, complement deficiency, chronic liver disease, or severe CAP, and those at risk for MRSA/P. aeruginosa; yield only ~5-14% in hospitalized CAP) (Harrison 22e p.1068)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Pneumococcal and Legionella urinary antigen tests (reserved for severe cases or relevant epidemiology; Legionella test detects only serogroup 1) (Harrison 22e p.1068)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Multiplex respiratory PCR / nasopharyngeal swab PCR (standard for viral diagnosis including influenza and coronaviruses; can also detect Legionella, M. pneumoniae, C. pneumoniae, mycobacteria) (Harrison 22e p.1068)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Procalcitonin and C-reactive protein (adjuncts for stewardship only; PCT is not accurate enough to diagnose bacterial CAP or to withhold initial antibiotics, and CRP is even less sensitive) (Harrison 22e p.1068-1069)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CT chest (for suspected loculated effusion, cavitary disease, or postobstructive pneumonia from tumor or foreign body) (Harrison 22e p.1068)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Diagnostic pleural fluid sampling for a significant effusion (Harrison 22e p.1072)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Follow-up chest radiograph ~4-6 weeks after hospitalization (not routinely needed in well, nonsmoking outpatients whose symptoms resolve in 5-7 days) (Harrison 22e p.1072)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1066-1072"
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (empiric) for Community Acquired Pneumonia (non-severe): amoxicillin: 1 g Oral every 8 hours for 5 days — Amoxicillin is first-line for outpatient CAP without comorbidity: it reliably covers Streptococcus pneumoniae, the dominant pathogen, with a narrow spectrum that limits collateral damage.; azithromycin: 500 mg day 1, then 250 mg Oral once daily for 5 days total — Added when atypical features (dry cough, extrapulmonary symptoms) or comorbidities are present, to cover Mycoplasma, Chlamydophila and Legionella, which amoxicillin does not cover.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Community Acquired Pneumonia (non-severe): doxycycline: 100 mg Oral every 12 hours for 5-7 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Community Acquired Pneumonia (non-severe): levofloxacin: 750 mg Oral once daily for 5 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "Stewardship principles for Community Acquired Pneumonia (non-severe): No risk factors for Pseudomonas aeruginosa identified: antipseudomonal therapy is not indicated. No indication for respiratory fluoroquinolone as first-line: reserve for treatment failure or allergy. Avoid routine combination beta-lactam + macrolide unless atypical features or comorbidity present, to limit unnecessary macrolide exposure.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "De-escalation for Community Acquired Pneumonia (non-severe): If sputum or blood culture identifies a specific organism with known susceptibility, narrow to the most targeted agent (e.g., penicillin-susceptible S. pneumoniae → amoxicillin alone, discontinuing macrolide).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD Drug Index / protocol",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "cap pneumonia"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "CAP#management.treatment#1",
+    "diseaseId": "CAP",
+    "section": "management.treatment",
+    "text": "Treatment (empiric) for Community Acquired Pneumonia (non-severe): amoxicillin: 1 g Oral every 8 hours for 5 days — Amoxicillin is first-line for outpatient CAP without comorbidity: it reliably covers Streptococcus pneumoniae, the dominant pathogen, with a narrow spectrum that limits collateral damage.; azithromycin: 500 mg day 1, then 250 mg Oral once daily for 5 days total — Added when atypical features (dry cough, extrapulmonary symptoms) or comorbidities are present, to cover Mycoplasma, Chlamydophila and Legionella, which amoxicillin does not cover.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 70.027
+   },
+   {
+    "chunkId": "CAP#management.stewardship#1",
+    "diseaseId": "CAP",
+    "section": "management.stewardship",
+    "text": "Stewardship principles for Community Acquired Pneumonia (non-severe): No risk factors for Pseudomonas aeruginosa identified: antipseudomonal therapy is not indicated. No indication for respiratory fluoroquinolone as first-line: reserve for treatment failure or allergy. Avoid routine combination beta-lactam + macrolide unless atypical features or comorbidity present, to limit unnecessary macrolide exposure.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 52.892
+   },
+   {
+    "chunkId": "CAP#management.stewardship#2",
+    "diseaseId": "CAP",
+    "section": "management.stewardship",
+    "text": "De-escalation for Community Acquired Pneumonia (non-severe): If sputum or blood culture identifies a specific organism with known susceptibility, narrow to the most targeted agent (e.g., penicillin-susceptible S. pneumoniae → amoxicillin alone, discontinuing macrolide).",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 52.892
+   },
+   {
+    "chunkId": "CAP#management.treatment#2",
+    "diseaseId": "CAP",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Community Acquired Pneumonia (non-severe): doxycycline: 100 mg Oral every 12 hours for 5-7 days",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 52.892
+   },
+   {
+    "chunkId": "CAP#management.treatment#3",
+    "diseaseId": "CAP",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Community Acquired Pneumonia (non-severe): levofloxacin: 750 mg Oral once daily for 5 days",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 52.892
+   }
+  ],
+  "treatment": {
+   "diseaseId": "CAP",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "empiric",
+    "source": null,
+    "regimenLabel": null,
+    "steps": null,
+    "drugRefs": [
+     "amoxicillin",
+     "azithromycin"
+    ],
+    "dosing": [
+     {
+      "drug": "amoxicillin",
+      "label": "Amoxicillin",
+      "dose": "1 g",
+      "route": "Oral",
+      "freq": "every 8 hours",
+      "duration": "5 days",
+      "coverage": null,
+      "why": "Amoxicillin is first-line for outpatient CAP without comorbidity: it reliably covers Streptococcus pneumoniae, the dominant pathogen, with a narrow spectrum that limits collateral damage."
+     },
+     {
+      "drug": "azithromycin",
+      "label": "Azithromycin (if atypical features or comorbidity)",
+      "dose": "500 mg day 1, then 250 mg",
+      "route": "Oral",
+      "freq": "once daily",
+      "duration": "5 days total",
+      "coverage": null,
+      "why": "Added when atypical features (dry cough, extrapulmonary symptoms) or comorbidities are present, to cover Mycoplasma, Chlamydophila and Legionella, which amoxicillin does not cover."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "doxycycline"
+     ],
+     "dosing": [
+      {
+       "drug": "doxycycline",
+       "label": "Doxycycline",
+       "dose": "100 mg",
+       "route": "Oral",
+       "freq": "every 12 hours",
+       "duration": "5-7 days",
+       "coverage": "Covers S. pneumoniae, H. influenzae, and atypicals in a single agent; useful in penicillin allergy.",
+       "why": null
+      }
+     ]
+    },
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "levofloxacin"
+     ],
+     "dosing": [
+      {
+       "drug": "levofloxacin",
+       "label": "Levofloxacin",
+       "dose": "750 mg",
+       "route": "Oral",
+       "freq": "once daily",
+       "duration": "5 days",
+       "coverage": "Respiratory fluoroquinolone covering typical and atypical pathogens; reserve for true beta-lactam/macrolide intolerance due to stewardship concerns over fluoroquinolone overuse.",
+       "why": null
+      }
+     ]
+    }
+   ],
+   "overlay": {
+    "hospitalId": "GIMSR",
+    "recommendation": {
+     "preferred": [
+      "Outpatient: Co-amoxiclav",
+      "Inpatient (non-ICU): Ceftriaxone + macrolide/doxycycline"
+     ],
+     "alternatives": [
+      "Outpatient + comorbidity: Co-amoxiclav + macrolide/doxycycline",
+      "Cefuroxime / cefpodoxime + macrolide/doxycycline",
+      "β-lactam hypersensitivity: respiratory fluoroquinolone (exclude TB first)"
+     ],
+     "duration": "5–7 days (guided by response)",
+     "comments": "β-lactam preferred over macrolide alone (high pneumococcal macrolide resistance in India). Add vancomycin/teicoplanin if CA-MRSA suspected; add oseltamivir during influenza season.",
+     "table": "Table 2.7",
+     "page": 25
+    }
+   },
+   "overlayApplied": true,
+   "conflicts": [
+    {
+     "type": "hospital_overlay",
+     "note": "Hospital overlay present — clinician-selected, does not replace national/guideline default by default."
+    }
+   ]
+  },
+  "refs": {
+   "drug": [
+    "amoxicillin",
+    "azithromycin",
+    "doxycycline",
+    "levofloxacin"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": [
+    {
+     "coverageMatrix": {
+      "organisms": [
+       "S. pneumoniae",
+       "H. influenzae",
+       "Mycoplasma",
+       "Chlamydophila",
+       "Legionella"
+      ],
+      "drugs": [
+       "Amoxicillin",
+       "Azithromycin",
+       "Combination"
+      ],
+      "grid": [
+       [
+        "✔",
+        "Partial",
+        "✔"
+       ],
+       [
+        "✔",
+        "Partial",
+        "✔"
+       ],
+       [
+        "✘",
+        "✔",
+        "✔"
+       ],
+       [
+        "✘",
+        "✔",
+        "✔"
+       ],
+       [
+        "✘",
+        "✔",
+        "✔"
+       ]
+      ],
+      "completeness": "Combination therapy covers ~95% of expected outpatient CAP pathogens.",
+      "gaps": [
+       "Pseudomonas and resistant gram-negatives are not covered, not expected in this population."
+      ]
+     },
+     "deescalation": "If sputum or blood culture identifies a specific organism with known susceptibility, narrow to the most targeted agent (e.g., penicillin-susceptible S. pneumoniae → amoxicillin alone, discontinuing macrolide).",
+     "regimens": [
+      {
+       "label": "First-line",
+       "drugs": [
+        {
+         "drug": "Amoxicillin",
+         "dose": "1 g",
+         "route": "Oral",
+         "frequency": "every 8 hours",
+         "duration": "5 days",
+         "why": "Amoxicillin is first-line for outpatient CAP without comorbidity: it reliably covers Streptococcus pneumoniae, the dominant pathogen, with a narrow spectrum that limits collateral damage."
+        },
+        {
+         "drug": "Azithromycin (if atypical features or comorbidity)",
+         "dose": "500 mg day 1, then 250 mg",
+         "route": "Oral",
+         "frequency": "once daily",
+         "duration": "5 days total",
+         "why": "Added when atypical features (dry cough, extrapulmonary symptoms) or comorbidities are present, to cover Mycoplasma, Chlamydophila and Legionella, which amoxicillin does not cover."
+        }
+       ]
+      },
+      {
+       "label": "Alternative",
+       "drugs": [
+        {
+         "drug": "Doxycycline",
+         "dose": "100 mg",
+         "route": "Oral",
+         "frequency": "every 12 hours",
+         "duration": "5-7 days",
+         "coverage": "Covers S. pneumoniae, H. influenzae, and atypicals in a single agent; useful in penicillin allergy."
+        },
+        {
+         "drug": "Levofloxacin",
+         "dose": "750 mg",
+         "route": "Oral",
+         "frequency": "once daily",
+         "duration": "5 days",
+         "coverage": "Respiratory fluoroquinolone covering typical and atypical pathogens; reserve for true beta-lactam/macrolide intolerance due to stewardship concerns over fluoroquinolone overuse."
+        }
+       ]
+      }
+     ],
+     "toxicityFactors": [
+      "fever",
+      "tachycardia",
+      "tachypnea"
+     ],
+     "framework": [
+      "No risk factors for Pseudomonas aeruginosa identified: antipseudomonal therapy is not indicated.",
+      "No indication for respiratory fluoroquinolone as first-line: reserve for treatment failure or allergy.",
+      "Avoid routine combination beta-lactam + macrolide unless atypical features or comorbidity present, to limit unnecessary macrolide exposure."
+     ]
+    }
+   ]
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "community pneumonia antibiotics",
+   "grounded": "Community Acquired Pneumonia (non-severe)"
+  },
+  "question": "community pneumonia empiric antibiotics",
+  "protocol": {
+   "id": "community-acquired-pneumonia",
+   "title": "Community-acquired pneumonia (adult)",
+   "summary": "Stratify by CURB-65 and IDSA/ATS criteria; outpatients get co-amoxiclav (plus a macrolide or doxycycline if comorbid), inpatients ceftriaxone plus a macrolide or doxycycline, with anti-pseudomonal or MRSA cover only for specific risks. Avoid empirical fluoroquinolones in India (TB), and stop at 5 days (outpatient) or about 7 days (inpatient) once stable."
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

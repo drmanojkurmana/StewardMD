@@ -1420,6 +1420,26 @@ function extractCiteKbSources(pkg) {
     if (chunks.length) pushBlock(stwTitle, chunks.join(". "), "kb");
   }
 
+  // Treatment dosing as its OWN block: collectSources joins line+steps+dosing into one
+  // passage capped at 600 chars, so a long steps list silently pushed every dose figure
+  // out of the checker's view (AF/apixaban measured 0 dose-bearing passages). The prompt
+  // already carried the figures; the checker now gets them too.
+  const trt = pkg.treatment;
+  if (trt && typeof trt === "object") {
+    const doseLine = (d) => {
+      if (!d || !d.drug) return "";
+      const parts = [d.dose, d.route, d.freq, d.duration && ("for " + d.duration)].filter(Boolean);
+      return d.drug + (parts.length ? ": " + parts.join(" ") : "") + (d.coverage ? " (covers " + d.coverage + ")" : "") + (d.why ? " - " + d.why : "");
+    };
+    const addDosing = (reg) => {
+      if (!reg || !Array.isArray(reg.dosing) || !reg.dosing.length) return;
+      const lines = reg.dosing.slice(0, 8).map(doseLine).filter(Boolean);
+      if (lines.length) pushBlock(cleanCiteTitle(reg.source || "StewardMD Drug Index / protocol", ""), lines.join("; "), "kb");
+    };
+    addDosing(trt.default);
+    (trt.alternatives || []).slice(0, 4).forEach(addDosing);
+  }
+
   // Hospital overlay recommendation (matches FreeCheck.extractPackageSources).
   const tr = pkg.treatment;
   if (tr && tr.overlayApplied && tr.overlay && tr.overlay.recommendation) {
@@ -1445,7 +1465,7 @@ function extractCiteKbSources(pkg) {
 
 // cite2 /explain sources: numbered KB blocks (full text incl. management/workup passages
 // and stewardship) followed by papers already in hand. Rule text rides in the system prompt.
-export const CITE2_RULE = "SOURCES: put [n] after each claim a source above supports; leave general knowledge unmarked; when sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose.";
+export const CITE2_RULE = "SOURCES: put [n] after each claim a source above supports; leave general knowledge unmarked; when sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. DOSES: write a dose, rate or threshold (a number with a unit, a target or a cut-off) only when a numbered source above states that figure for that drug or measure, and cite it [n]. If no source states the figure, name the drug or action with no number at all and tell the doctor to check the local protocol for the exact figure. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. LENGTH: about 20 statements at most in all (each bullet or sentence counts as one), unless Detailed was chosen.";
 
 export function buildCite2SourcesBlock(sources) {
   const list = (Array.isArray(sources) ? sources : []).filter((s) => s && s.text);
@@ -2457,7 +2477,7 @@ export async function onRequest(context) {
           const _ps = cite2PaperSources(pkg);
           _cite2PapersP = fetchEvidencePapers(env, _ps.kbTopic, {
             question: _ps.question, kbTopic: _ps.kbTopic, aliases: _ps.aliases,
-            gen: _ps.kbTopic ? undefined : gen, limit: 6, budgetMs: 1500
+            gen: _ps.kbTopic ? undefined : gen, limit: 6, budgetMs: 1500, raceFirst: true
           }).catch(() => []);
         }
         // Deterministic, zero-cost lexical re-rank of retrieved evidence before building the prompt.

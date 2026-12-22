@@ -1,0 +1,233 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "urinary_tract_infections_cystitis_prostati",
+    "name": "Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "UTI denotes symptomatic infection somewhere along the urinary tract; bacteria in urine WITHOUT related symptoms is asymptomatic bacteriuria (ASB), not UTI, and generally should NOT be treated (Harrison 22e p.1086).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Treatment of ASB is discouraged except in two settings: pregnancy (untreated ASB is linked to pyelonephritis, preterm delivery, and low birth weight) and before urologic procedures causing mucosal injury such as lithotripsy or transurethral prostate resection (Harrison 22e p.1086).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Cystitis presents with dysuria, frequency, and urgency, often with suprapubic discomfort, new nocturia, hesitancy, or gross hematuria; fever, rigors, and unilateral flank/back pain are INCONSISTENT with uncomplicated cystitis and point to infection beyond the bladder (Harrison 22e p.1088).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Fever is a key feature distinguishing cystitis from pyelonephritis; mild pyelonephritis may show only low-grade fever with or without costovertebral angle pain, while severe disease brings high fever, rigors, nausea, vomiting, and flank pain (Harrison 22e p.1089).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "E. coli is the predominant uropathogen across UTI syndromes, accounting for roughly 75-90% of acute cystitis isolates; Staphylococcus saprophyticus causes about 5-15% (more in younger women) (Harrison 22e p.1087).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Isolation of S. aureus or Salmonella from urine should raise suspicion of concomitant bacteremia, since hematogenous seeding (<2% of UTIs) typically involves these more virulent organisms (Harrison 22e p.1088).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Acute bacterial prostatitis (ABP) is a typically severe illness with dysuria, frequency, and prostatic/pelvic/perineal pain, sometimes with fever, rigors, or bladder outlet obstruction; chronic bacterial prostatitis (CBP) presents insidiously as recurrent cystitis episodes, often without systemic signs (Harrison 22e p.1088).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Chronic pelvic pain syndrome (formerly chronic prostatitis) is far more common than bacterial prostatitis, is NOT associated with bacteriuria, and does NOT improve with antibiotics; obtaining urine cultures in male UTI helps distinguish these entities (Harrison 22e p.1088).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Urine dipstick for nitrite and leukocyte esterase (best used to help rule out UTI; only Enterobacterales convert nitrate to nitrite, so non-Enterobacterales and dilute frequently-voided urine can be falsely negative)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Microscopic urinalysis for pyuria and hematuria",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Urine culture with susceptibilities - warranted in pregnancy, suspected resistant organisms, recurrent or complicated UTI, and all male UTI; ASB screening in pregnancy must use culture because dipstick is not sufficiently sensitive",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Blood cultures when fever or systemic signs suggest infection beyond the bladder",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Imaging (CT or ultrasound) in men with febrile UTI (even first episode) to evaluate for obstruction or anatomic abnormality; suspect intraparenchymal abscess with persistent fever/bacteremia despite therapy",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Urologic consultation for unclear diagnosis or recurrent UTI in men",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Do not treat asymptomatic bacteriuria except in pregnancy and before urological procedures that breach the mucosa",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Treat uncomplicated cystitis with a short course of a first-line oral agent such as nitrofurantoin, trimethoprim, fosfomycin or pivmecillinam, guided by local resistance, with the new oral agent gepotidacin (FDA Mar 2025) kept for resistant organisms",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Treat acute pyelonephritis with a fluoroquinolone or a cephalosporin, using intravenous therapy in systemically unwell patients and de-escalating to culture-directed treatment; for complicated infection including pyelonephritis, the oral carbapenem tebipenem (FDA Jun 2026) is kept for resistant organisms where oral choices are limited, and intravenous cefepime-zidebactam (FDA May 2026) covers designated susceptible organisms",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Treat prostatitis with a prolonged course of a prostate-penetrating agent such as a fluoroquinolone or trimethoprim",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Achieve source control by relieving obstruction, removing or exchanging catheters, and draining any renal or prostatic abscess",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Investigate men and complicated or recurrent infection with imaging, and reduce recurrence with behavioural measures, antibiotic prophylaxis and vaginal oestrogen in postmenopausal women",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Send urine culture with susceptibilities in pregnancy, male, recurrent, complicated or treatment-failing infection, and take blood cultures when systemic features suggest infection beyond the bladder",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.1086"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis: NITROFURANTOIN / TMP-SMX / fosfomycin - first-line uncomplicated cystitis (nitrofurantoin 5d, TMP-SMX 3d where resistance <20%, fosfomycin single 3g dose). CIPROFLOXACIN oral empiric outpatient pyelonephritis; IV CEFTRIAXONE or aminoglycoside if admitted (7-14 d). FLUOROQUINOLONE or TMP-SMX prolonged (acute 2-4 wk, chronic 4-6 wk) for bacterial prostatitis - prostate penetration. SOURCE CONTROL - relieve obstruction, drain perinephric/prostatic abscess, remove or replace catheter. CARBAPENEM if ESBL Enterobacterales; de-escalate on culture; avoid empiric FQ where local resistance >10%. PREGNANCY: fluoroquinolones CONTRAINDICATED, TMP-SMX unsafe 1st trimester & near term, nitrofurantoin avoid at term & G6PD; prefer beta-lactam (cephalexin/amoxicillin-clavulanate) or fosfomycin; DO treat asymptomatic bacteriuria. Do NOT treat asymptomatic bacteriuria except in pregnancy or before urologic procedures; nitrofurantoin/fosfomycin inadequate for pyelonephritis/prostatitis (poor tissue levels); nitrofurantoin avoid if CrCl <30-45 mL/min.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Urinalysis/dipstick - leukocyte esterase, nitrite, pyuria; Midstream urine microscopy, culture and sensitivities; Blood cultures if pyelonephritis/sepsis; Renal tract ultrasound or CT if obstruction/abscess/poor response; Digital rectal exam +/- post-void urine for prostatitis (avoid vigorous massage in acute)",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "uti pregnant",
+   "grounded": "Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis"
+  },
+  "question": "uncomplicated UTI in a pregnant woman",
+  "protocol": {
+   "id": "urinary-tract-infection",
+   "title": "Urinary tract infection (adult): cystitis, pyelonephritis, complicated and catheter UTI",
+   "summary": "Treat afebrile cystitis with nitrofurantoin or fosfomycin. For complicated UTI (fever, flank pain, systemic signs) culture first, choose empirical therapy by sepsis status, prior cultures and local resistance, switch to oral when improving and stop at 7 days in most. Do not treat asymptomatic bacteriuria."
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

@@ -19,9 +19,15 @@ const ABBR_END_RE = /\b(?:e\.g|i\.e|vs|etc|approx|dr|mr|mrs|no|ca|fig|st|prof|al
 const DEFAULT_FILTER = '(Practice Guideline[ptyp] OR Guideline[ptyp] OR "Systematic Review"[ptyp] OR "Meta-Analysis"[ptyp] OR "Randomized Controlled Trial"[ptyp] OR Review[ptyp])';
 const INTENT_WORDS = [[/screen/i, "screening"], [/diagnos|which test|work[- ]?up|imaging/i, "diagnosis"], [/prognos|mortality|survival|life expectancy/i, "prognosis"], [/prophylax|prevent/i, "prophylaxis"], [/dose|dosing|how much/i, "dosing"], [/treat|manage|therap|first[- ]?line|regimen|empiric/i, "management"]];
 
+// Trailing framing words that make a clean topic miss the literature ("Diabetic ketoacidosis
+// (adult)", "... in India", "... international guideline"): dropped from the END of a search
+// phrase only, so a name that merely contains one mid-phrase is untouched.
+const TAIL_DROP = new Set(["adult", "adults", "india", "indian", "international"]);
 export function cleanPhrase(s, maxWords) {
   const t = stripIdentifiers(String(s || "")).replace(/[’]/g, "'").replace(/[^a-zA-Z\s]+/g, " ").replace(/\d+/g, " ").toLowerCase().replace(/\s+/g, " ").trim();
-  return t.split(/\s+/).filter(Boolean).slice(0, maxWords || 8).join(" ");
+  const words = t.split(/\s+/).filter(Boolean);
+  while (words.length > 1 && TAIL_DROP.has(words[words.length - 1])) words.pop();
+  return words.slice(0, maxWords || 8).join(" ");
 }
 function cleanList(list, cap) {
   const out = [], seen = new Set();
@@ -110,7 +116,8 @@ async function ncbiRead(url, accept, env, read, timeoutMs) {
   let timer;
   const abortPromise = new Promise((_, reject) => { timer = setTimeout(() => { ctrl.abort(); const e = new Error("Aborted"); e.name = "AbortError"; reject(e); }, limit); });
   try {
-    const work = (async () => { const r = await ncbiFetch(url, { headers: { "User-Agent": UA, "Accept": accept }, signal: ctrl.signal }, env); if (!r.ok) throw new Error("ncbi " + r.status); return await read(r); })();
+    // 24h edge cache (cf cacheTtl), same as pubmedGuidelines: a repeat topic is instant.
+    const work = (async () => { const r = await ncbiFetch(url, { headers: { "User-Agent": UA, "Accept": accept }, signal: ctrl.signal, cf: { cacheTtl: 86400 } }, env); if (!r.ok) throw new Error("ncbi " + r.status); return await read(r); })();
     work.catch(() => {});
     return await Promise.race([work, abortPromise]);
   } finally { clearTimeout(timer); }
@@ -119,7 +126,7 @@ async function epmcSearch(query, limit, timeoutMs) {
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), Math.max(1, timeoutMs));
   try {
     const url = EPMC + "?query=" + encodeURIComponent(query) + "&format=json&resultType=core&pageSize=" + Math.max(limit, 12);
-    const r = await fetch(url, { headers: { "User-Agent": UA, "Accept": "application/json" }, signal: ctrl.signal });
+    const r = await fetch(url, { headers: { "User-Agent": UA, "Accept": "application/json" }, signal: ctrl.signal, cf: { cacheTtl: 86400 } });
     if (!r.ok) return [];
     const list = (((await r.json()) || {}).resultList || {}).result || [], out = [];
     for (let i = 0; i < list.length; i++) {
@@ -160,22 +167,46 @@ export async function fetchEvidencePapers(env, topic, opts) {
     return out;
   })();
   epmcPromise.catch(() => {});
-  const pmQueries = [queries.pubmed]; if (resolved.focus) pmQueries.push(queries.pubmedNoFocus);
-  const { ids, succeeded, lastError } = await pubmedSearch(pmQueries, env, cred, fetchCap, remainingMs);
-  let ncbiPapers = [], efetchError = null, timedOut = false;
-  const fetchIds = ids.slice(0, fetchCap);
-  if (fetchIds.length && remainingMs() > 20) {
-    try {
-      const xml = await ncbiRead(EUTILS + "efetch.fcgi?db=pubmed&retmode=xml&rettype=abstract&id=" + fetchIds.join(",") + cred, "application/xml", env, (r) => r.text(), remainingMs());
-      const byId = new Map(); (parsePubmedXml(xml) || []).forEach((r) => { if (r.pmid) byId.set(String(r.pmid), r); });
-      fetchIds.forEach((id) => {
-        const r = byId.get(String(id)); if (!r || !r.title) return;
-        const pubTypes = normalizePubTypes(r.pubTypes || []);
-        ncbiPapers.push({ title: String(r.title).replace(/\s+/g, " ").replace(/\.$/, "").trim(), journal: r.journal || "", year: r.ts ? String(new Date(r.ts).getUTCFullYear()) : "", pubtype: pickPrimaryPubType(pubTypes), pubTypes, url: "https://pubmed.ncbi.nlm.nih.gov/" + id + "/", pmid: String(id), doi: String(r.doi || "").trim().toLowerCase(), abstract: r.abstract || "" });
-      });
-    } catch (e) { if (e && e.name === "AbortError") timedOut = true; else efetchError = e; }
+  // PubMed runs as its own promise beside Europe PMC. Default callers await both and merge
+  // (unchanged). raceFirst callers (cite2 /explain, 1.5s budget) take whichever source
+  // answers first with papers; the /cite checker call keeps the full merge, so papers
+  // that arrive later still reach it.
+  const pmState = { succeeded: 0, lastError: null, efetchError: null, timedOut: false };
+  const pubmedPromise = (async () => {
+    const pmQueries = [queries.pubmed]; if (resolved.focus) pmQueries.push(queries.pubmedNoFocus);
+    const sr = await pubmedSearch(pmQueries, env, cred, fetchCap, remainingMs);
+    pmState.succeeded = sr.succeeded; pmState.lastError = sr.lastError;
+    const papers = [];
+    const fetchIds = sr.ids.slice(0, fetchCap);
+    if (fetchIds.length && remainingMs() > 20) {
+      try {
+        const xml = await ncbiRead(EUTILS + "efetch.fcgi?db=pubmed&retmode=xml&rettype=abstract&id=" + fetchIds.join(",") + cred, "application/xml", env, (r) => r.text(), remainingMs());
+        const byId = new Map(); (parsePubmedXml(xml) || []).forEach((r) => { if (r.pmid) byId.set(String(r.pmid), r); });
+        fetchIds.forEach((id) => {
+          const r = byId.get(String(id)); if (!r || !r.title) return;
+          const pubTypes = normalizePubTypes(r.pubTypes || []);
+          papers.push({ title: String(r.title).replace(/\s+/g, " ").replace(/\.$/, "").trim(), journal: r.journal || "", year: r.ts ? String(new Date(r.ts).getUTCFullYear()) : "", pubtype: pickPrimaryPubType(pubTypes), pubTypes, url: "https://pubmed.ncbi.nlm.nih.gov/" + id + "/", pmid: String(id), doi: String(r.doi || "").trim().toLowerCase(), abstract: r.abstract || "" });
+        });
+      } catch (e) { if (e && e.name === "AbortError") pmState.timedOut = true; else pmState.efetchError = e; }
+    }
+    return papers;
+  })();
+  pubmedPromise.catch(() => {});
+  let ncbiPapers = [], epmcPapers = [];
+  if (opts.raceFirst) {
+    const winner = await new Promise((resolve) => {
+      let done = false;
+      const timer = setTimeout(() => { if (!done) { done = true; resolve(null); } }, Math.max(0, remainingMs()));
+      [pubmedPromise, epmcPromise].forEach((p) => Promise.resolve(p).then((papers) => {
+        if (!done && papers && papers.length) { done = true; clearTimeout(timer); resolve(papers); }
+      }, () => {}));
+    });
+    if (winner) ncbiPapers = winner;
+  } else {
+    ncbiPapers = await pubmedPromise;
+    epmcPapers = remainingMs() > 5 ? await Promise.race([epmcPromise, new Promise((res) => setTimeout(() => res([]), remainingMs()))]) : [];
   }
-  const epmcPapers = remainingMs() > 5 ? await Promise.race([epmcPromise, new Promise((res) => setTimeout(() => res([]), remainingMs()))]) : [];
+  const { succeeded, lastError, efetchError, timedOut } = pmState;
   const merged = [], byPmid = new Map(), byDoi = new Map();
   function addPaper(p) {
     if (!p || !p.title) return;

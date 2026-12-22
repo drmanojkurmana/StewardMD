@@ -1,0 +1,305 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "eclampsia",
+    "name": "Eclampsia",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Defined as new-onset generalised tonic-clonic seizures in a woman with pre-eclampsia that cannot be attributed to another cause",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Seizures may occur antepartum, intrapartum, or postpartum, and a substantial proportion arise after delivery",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Premonitory features include severe headache, visual disturbance, epigastric pain, and hyperreflexia, though seizures can occur without warning",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Magnesium sulfate is the treatment of choice for controlling and preventing recurrent seizures and is superior to conventional anticonvulsants in this setting",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Immediate priorities are maternal airway protection, oxygenation, and prevention of injury and aspiration during the seizure",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Blood pressure must be controlled with antihypertensives to reduce the risk of intracranial haemorrhage",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Delivery is undertaken once the mother is stabilised; eclampsia itself is not an indication for immediate caesarean if vaginal delivery is achievable and conditions are favourable",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Magnesium toxicity is monitored clinically (loss of deep tendon reflexes, respiratory depression) and calcium gluconate is the antidote",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Bloods as for severe pre-eclampsia: full blood count, liver enzymes, renal function, coagulation, and lactate dehydrogenase",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Blood glucose to exclude hypoglycaemia",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Neuroimaging (CT or MRI) if seizures are atypical, focal, recurrent despite magnesium, or if focal neurological deficit persists",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Continuous fetal monitoring after maternal stabilisation",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Magnesium level monitoring where clinically indicated during infusion",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Control and prevent recurrent seizures with intravenous magnesium sulphate, the agent of choice, continued through and after delivery",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Give magnesium sulphate 4 g intravenously over 5 to 15 minutes, then 1 g per hour for 24 hours, with a further 2 to 4 g over 5 to 15 minutes for a recurrent seizure",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Secure the airway, give supplemental oxygen and protect from injury and aspiration during convulsions, nursing in the left lateral position",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Control severe hypertension at once with labetalol (oral or intravenous), oral nifedipine or intravenous hydralazine to reduce the risk of intracranial haemorrhage, checking blood pressure every 15 to 30 minutes until it is below 160/110 mmHg",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Expedite delivery once the mother is stabilised, as delivery is the definitive treatment, with continuous foetal monitoring",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Monitor for magnesium toxicity by reflexes, respiration and urine output, keeping calcium gluconate available as antidote, and watch for pulmonary oedema and fluid overload",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Surveil for HELLP syndrome, renal failure, coagulopathy and cerebral haemorrhage, and image the brain if seizures are atypical, focal or persist despite magnesium",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Manage jointly with obstetrics, anaesthetics or critical care and neonatology, with postpartum blood pressure follow-up and counselling on recurrence risk",
+      "source": {
+       "ref": "Williams Obstetrics / Novak's Gynecology",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Williams Obstetrics / Novak's Gynecology"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "eclampsia#harrison.pitfall#2",
+    "diseaseId": "eclampsia",
+    "section": "harrison.pitfall",
+    "text": "Discontinuing magnesium too early after delivery when postpartum eclampsia remains a risk",
+    "source": {
+     "ref": "Williams Obstetrics / Novak's Gynecology",
+     "page": null
+    },
+    "score": 18.095
+   },
+   {
+    "chunkId": "eclampsia#harrison.pathophysiology#1",
+    "diseaseId": "eclampsia",
+    "section": "harrison.pathophysiology",
+    "text": "Eclampsia represents the cerebral manifestation of the endothelial dysfunction and vasospasm of pre-eclampsia. Loss of cerebral autoregulation and endothelial injury lead to hyperperfusion, vasogenic and cytotoxic oedema (often in the posterior circulation, akin to posterior reversible encephalopathy syndrome), and focal ischaemia, which lower the seizure threshold and provoke generalised convulsions. Cerebral haemorrhage is the most feared and lethal complication.",
+    "source": {
+     "ref": "Williams Obstetrics / Novak's Gynecology",
+     "page": null
+    },
+    "score": 14.795
+   },
+   {
+    "chunkId": "eclampsia#harrison.investigation#3",
+    "diseaseId": "eclampsia",
+    "section": "harrison.investigation",
+    "text": "Neuroimaging (CT or MRI) if seizures are atypical, focal, recurrent despite magnesium, or if focal neurological deficit persists",
+    "source": {
+     "ref": "Williams Obstetrics / Novak's Gynecology",
+     "page": null
+    },
+    "score": 13.208
+   },
+   {
+    "chunkId": "eclampsia#harrison.investigation#5",
+    "diseaseId": "eclampsia",
+    "section": "harrison.investigation",
+    "text": "Magnesium level monitoring where clinically indicated during infusion",
+    "source": {
+     "ref": "Williams Obstetrics / Novak's Gynecology",
+     "page": null
+    },
+    "score": 13.208
+   },
+   {
+    "chunkId": "eclampsia#harrison.pearl#4",
+    "diseaseId": "eclampsia",
+    "section": "harrison.pearl",
+    "text": "Magnesium sulfate is the treatment of choice for controlling and preventing recurrent seizures and is superior to conventional anticonvulsants in this setting",
+    "source": {
+     "ref": "Williams Obstetrics / Novak's Gynecology",
+     "page": null
+    },
+    "score": 13.208
+   },
+   {
+    "chunkId": "eclampsia#harrison.pearl#8",
+    "diseaseId": "eclampsia",
+    "section": "harrison.pearl",
+    "text": "Magnesium toxicity is monitored clinically (loss of deep tendon reflexes, respiratory depression) and calcium gluconate is the antidote",
+    "source": {
+     "ref": "Williams Obstetrics / Novak's Gynecology",
+     "page": null
+    },
+    "score": 13.208
+   },
+   {
+    "chunkId": "eclampsia#harrison.pitfall#1",
+    "diseaseId": "eclampsia",
+    "section": "harrison.pitfall",
+    "text": "Attributing a peripartum seizure to epilepsy and delaying magnesium therapy",
+    "source": {
+     "ref": "Williams Obstetrics / Novak's Gynecology",
+     "page": null
+    },
+    "score": 13.208
+   },
+   {
+    "chunkId": "eclampsia#harrison.pitfall#4",
+    "diseaseId": "eclampsia",
+    "section": "harrison.pitfall",
+    "text": "Overlooking magnesium toxicity by not monitoring reflexes and respiratory rate",
+    "source": {
+     "ref": "Williams Obstetrics / Novak's Gynecology",
+     "page": null
+    },
+    "score": 13.208
+   }
+  ],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "eclampsia magnesium",
+   "grounded": "Eclampsia"
+  },
+  "question": "eclampsia magnesium",
+  "protocol": {
+   "id": "pre-eclampsia-eclampsia-india",
+   "title": "Pre-eclampsia, severe hypertension in pregnancy and eclampsia (India, FOGSI)",
+   "summary": "Screen every pregnancy with the HDP-Gestosis score and give aspirin 75 to 150 mg plus calcium to women at risk. Treat BP of 140/90 or more to a target of 140/90 or below, control severe hypertension with oral nifedipine or IV labetalol, give magnesium sulphate (Pritchard or Zuspan) for severe pre-eclampsia and eclampsia, and deliver at 37 weeks (non-severe) or after 34 weeks (severe)."
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

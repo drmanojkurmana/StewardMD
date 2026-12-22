@@ -1,0 +1,240 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "dka",
+    "name": "Diabetic ketoacidosis",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "An acetone-like fruity odour on the breath is a classic bedside clue to ketoacidosis (p.93).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Urine dipstick (nitroprusside reaction) detects acetoacetate but not beta-hydroxybutyrate, so it can underestimate the true degree of ketosis; measure plasma beta-hydroxybutyrate directly (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "As the circulation is restored with fluids, beta-hydroxybutyrate is converted to acetoacetate, so the nitroprusside ketone reading may paradoxically become more positive during treatment rather than reflecting worsening disease (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Glucose may be normal or only mildly raised in euglycaemic DKA (SGLT2-inhibitor associated) and in starvation ketoacidosis, so a normal glucose does not exclude ketoacidosis (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Excretion of ketoacids obligates loss of cations (sodium, potassium), worsening volume depletion and promoting chloride retention (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Alcoholic ketoacidosis: high-anion-gap acidosis (predominantly beta-hydroxybutyrate) without hyperglycaemia, usually with preserved renal function, in chronic alcohol use with vomiting and poor intake (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Starvation ketoacidosis: ketoacidosis with normal or low glucose (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Other high-anion-gap acidoses: lactic acidosis, toxic ingestions (e.g. salicylates), and renal failure/uraemia (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Plasma beta-hydroxybutyrate measured directly (more reliable than urine nitroprusside ketones) (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Anion gap calculation, including assessment for a mixed non-anion-gap / high-anion-gap acidosis when the change in bicarbonate exceeds the change in anion gap (p.413).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.93, p.413, p.1761, p.2788"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Diabetic ketoacidosis: IV fluid resuscitation first, with a balanced crystalloid where available or 0.9% saline (fluid deficit is large); careful in young/cardiac/renal. Fixed-rate IV insulin infusion (~0.1 U/kg/h); continue basal insulin if on it. Replace potassium once K <5.5 and urine output adequate (insulin drives K intracellularly). Add dextrose when glucose <14 mmol/L; monitor ketones, glucose, K, pH hourly. Find and treat the precipitant; do not stop insulin infusion until ketones cleared and eating. Euglycaemic DKA is common with SGLT2 inhibitors: diagnose on ketones and acidosis even when glucose is near normal, stop the SGLT2 inhibitor and give dextrose alongside insulin from the start (ADA/EASD/JBDS consensus 2024).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Glucose, ketones, VBG; U&E (potassium), bicarbonate; Septic screen, ECG",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Diabetic ketoacidosis: sodium chloride 0.9%: ~1 L over the first hour, then titrated to deficit/haemodynamics IV continuous, rate per fluid-replacement protocol — Corrects the large fluid deficit and improves perfusion; give before/alongside insulin. Caution in young, cardiac or renal patients.; insulin (regular / soluble): 0.1 unit/kg/hour IV infusion continuous; adjust to ketone/glucose clearance for until ketones cleared, acidosis resolved and patient eating — Switches off ketogenesis and lowers glucose. Continue long-acting basal insulin if already prescribed.; potassium chloride: add per serum K⁺ (e.g. 40 mmol/L when K⁺ 3.5–5.5) IV (in fluids) guided by hourly/2-hourly K⁺ — Insulin drives K⁺ intracellularly; replace once K⁺ <5.5 mmol/L and urine output is adequate. Withhold if K⁺ >5.5 or anuric.; dextrose 10%: start when glucose <14 mmol/L (~250 mg/dL) IV continuous alongside insulin — Lets the insulin infusion continue to clear ketones without causing hypoglycaemia.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Diabetic ketoacidosis: IV fluid resuscitation first, with a balanced crystalloid where available or 0.9% saline (fluid deficit is large); careful in young/cardiac/renal. Fixed-rate IV insulin infusion (~0.1 U/kg/h); continue basal insulin if on it. Replace potassium once K <5.5 and urine output adequate (insulin drives K intracellularly). Add dextrose when glucose <14 mmol/L; monitor ketones, glucose, K, pH hourly. Find and treat the precipitant; do not stop insulin infusion until ketones cleared and eating. Euglycaemic DKA is common with SGLT2 inhibitors: diagnose on ketones and acidosis even when glucose is near normal, stop the SGLT2 inhibitor and give dextrose alongside insulin from the start (ADA/EASD/JBDS consensus 2024).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "dka ketoacidosis ketones ketone"
+   }
+  ],
+  "retrieved": [],
+  "treatment": {
+   "diseaseId": "dka",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Fluids + fixed-rate insulin + potassium replacement",
+    "steps": [
+     "IV fluid resuscitation first, with a balanced crystalloid where available or 0.9% saline (fluid deficit is large); careful in young/cardiac/renal.",
+     "Fixed-rate IV insulin infusion (~0.1 U/kg/h); continue basal insulin if on it.",
+     "Replace potassium once K <5.5 and urine output adequate (insulin drives K intracellularly).",
+     "Add dextrose when glucose <14 mmol/L; monitor ketones, glucose, K, pH hourly.",
+     "Find and treat the precipitant; do not stop insulin infusion until ketones cleared and eating.",
+     "Euglycaemic DKA is common with SGLT2 inhibitors: diagnose on ketones and acidosis even when glucose is near normal, stop the SGLT2 inhibitor and give dextrose alongside insulin from the start (ADA/EASD/JBDS consensus 2024)."
+    ],
+    "drugRefs": [
+     "sodium chloride 0.9%",
+     "insulin (regular / soluble)",
+     "potassium chloride",
+     "dextrose 10%"
+    ],
+    "dosing": [
+     {
+      "drug": "sodium chloride 0.9%",
+      "label": "IV crystalloid resuscitation",
+      "dose": "~1 L over the first hour, then titrated to deficit/haemodynamics",
+      "route": "IV",
+      "freq": "continuous, rate per fluid-replacement protocol",
+      "duration": null,
+      "coverage": null,
+      "why": "Corrects the large fluid deficit and improves perfusion; give before/alongside insulin. Caution in young, cardiac or renal patients."
+     },
+     {
+      "drug": "insulin (regular / soluble)",
+      "label": "Fixed-rate IV insulin infusion",
+      "dose": "0.1 unit/kg/hour",
+      "route": "IV infusion",
+      "freq": "continuous; adjust to ketone/glucose clearance",
+      "duration": "until ketones cleared, acidosis resolved and patient eating",
+      "coverage": null,
+      "why": "Switches off ketogenesis and lowers glucose. Continue long-acting basal insulin if already prescribed."
+     },
+     {
+      "drug": "potassium chloride",
+      "label": "Potassium replacement (in IV fluids)",
+      "dose": "add per serum K⁺ (e.g. 40 mmol/L when K⁺ 3.5–5.5)",
+      "route": "IV (in fluids)",
+      "freq": "guided by hourly/2-hourly K⁺",
+      "duration": null,
+      "coverage": null,
+      "why": "Insulin drives K⁺ intracellularly; replace once K⁺ <5.5 mmol/L and urine output is adequate. Withhold if K⁺ >5.5 or anuric."
+     },
+     {
+      "drug": "dextrose 10%",
+      "label": "IV dextrose (when glucose falls)",
+      "dose": "start when glucose <14 mmol/L (~250 mg/dL)",
+      "route": "IV",
+      "freq": "continuous alongside insulin",
+      "duration": null,
+      "coverage": null,
+      "why": "Lets the insulin infusion continue to clear ketones without causing hypoglycaemia."
+     }
+    ]
+   },
+   "alternatives": [],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "sodium chloride 0.9%",
+    "insulin (regular / soluble)",
+    "potassium chloride",
+    "dextrose 10%"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "dka fluids insulin potassium",
+   "grounded": "Diabetic ketoacidosis"
+  },
+  "question": "DKA fluids insulin potassium",
+  "protocol": {
+   "id": "diabetic-ketoacidosis",
+   "title": "Diabetic ketoacidosis (adult)",
+   "summary": "Confirm DKA by glucose or known diabetes, ketones and acidosis; give crystalloid, check potassium before insulin, start fixed-rate IV insulin 0.1 units/kg/h, add dextrose when glucose falls below 250 mg/dL (13.9 mmol/L) and continue insulin until ketoacidosis resolves."
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

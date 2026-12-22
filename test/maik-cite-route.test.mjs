@@ -89,7 +89,7 @@ test("POST /api/ai/cite merges KB + stewardship + overlay + PubMed, renumbers 1.
     },
     treatment: {
       overlayApplied: true,
-      overlay: { title: "Local Ward Overlay", recommendation: "Use ceftriaxone 2 g IV daily for community sepsis." }
+      overlay: { title: "Local Ward Overlay", recommendation: "Use ceftriaxone 1 g IV twice daily for community sepsis." }
     }
   };
 
@@ -126,7 +126,7 @@ test("POST /api/ai/cite merges KB + stewardship + overlay + PubMed, renumbers 1.
         judgeReqBody = JSON.parse(init.body);
         const userText = judgeReqBody.messages[1].content;
         assert.ok(userText.includes("De-escalate empiric piperacillin-tazobactam"), "stewardship passed to judge");
-        assert.ok(userText.includes("Use ceftriaxone 2 g IV daily"), "hospital overlay passed to judge");
+        assert.ok(userText.includes("Use ceftriaxone 1 g IV twice daily"), "hospital overlay passed to judge");
         assert.ok(userText.includes("Norepinephrine is the first-line vasopressor"), "PubMed abstract passed to judge");
         return new Response(JSON.stringify({
           choices: [{
@@ -135,7 +135,7 @@ test("POST /api/ai/cite merges KB + stewardship + overlay + PubMed, renumbers 1.
                 r: [
                   { i: 1, s: 1, q: "Measure serum lactate and obtain blood cultures", v: "supported" },
                   { i: 2, s: 2, q: "De-escalate empiric piperacillin-tazobactam once blood cultures return", v: "supported" },
-                  { i: 3, s: 3, q: "Use ceftriaxone 2 g IV daily for community sepsis", v: "contradicted" },
+                  { i: 3, s: 3, q: "Use ceftriaxone 1 g IV twice daily for community sepsis", v: "contradicted" },
                   { i: 4, s: 4, q: "Norepinephrine is the first-line vasopressor in septic shock", v: "supported" },
                   { i: 5, s: 0, q: "", v: "not_stated" }
                 ]
