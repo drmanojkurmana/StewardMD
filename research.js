@@ -3712,7 +3712,7 @@
     "thesis-draft": {
       name: "Shape the draft",
       do: "Ask MaiK to map your thesis chapters to IMRaD and shorten to the word limit, or write it yourself. Every number is checked against your thesis.",
-      eg: "Tap a number to see where it came from, like page 54, Table 7.",
+      eg: "Tap a number to see where it came from, like Table 7 in the paper.",
       gloss: "New words: IMRaD (Introduction, Methods, Results and Discussion, the standard shape of a journal article).",
       action: { label: "Next: pick the tables", fallback: "thesis-tables" }
     },
