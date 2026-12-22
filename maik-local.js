@@ -2840,7 +2840,36 @@
         if (hit.length) out.push("Absolute contraindication to fibrinolysis: " + hit.join(", ").replace(/\.$/, "") + ". If this fits the patient, do not give a clot-buster.");
       });
     }
+    var wl = warnLine(d, q); if (wl && out.length < 2 && out.indexOf(wl) < 0) out.push(wl);
     return out.slice(0, 2);
+  }
+  /* The page's own "do not" line for what the question proposes (51 held-out traps 2026-12-22: the lines above caught 0, the model ignored 1 in 4).
+   * Matching words exclude the page's own name, so "how to manage dengue" never fires (0 of 1,368 plain questions); a pitfall needs 3 shared words. */
+  var WARN_STOP = {}; "patient patients should would there their about which after before being given giving start started dose doses daily routine routinely chart charted ordered planned other needs needed using based every first still while into from with than this that have been were what when where your kept keep".split(" ").forEach(function (w) { WARN_STOP[w] = 1; });
+  var WARN_ACT = /\b(?:can|shall|should|could) (?:i|we)\b|\b(?:is it ok|safe to|ok to|instead of)\b|\b(?:chart\w*|order\w*|plann\w*|being|started|added|given|running|offered|drawn up|booked|kept|continue|routine\w*)\b|\b(?:de dun|dun|karun|chalau|kar (?:du|dun|de)|lagau|shuru)\b/i;
+  var WARN_NEG = /(?:^|[;.] )(?:do not|don't|avoid|never|must not|no routine|not recommended|is not (?:recommended|indicated))\b/i;
+  function warnStems(s) {
+    var seen = {}, out = [];
+    String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).forEach(function (w) {
+      if (w.length < 5 || WARN_STOP[w]) return; var k = w.slice(0, 6); if (!seen[k]) { seen[k] = 1; out.push(k); }
+    });
+    return out;
+  }
+  function warnLine(d, q) {
+    if (!d || !WARN_ACT.test(q || "")) return "";
+    var topic = {}; warnStems([d.title, d.subject, (d.aliases || []).join(" ")].join(" ")).forEach(function (w) { topic[w] = 1; });
+    var qs = {}; warnStems(q).forEach(function (w) { if (!topic[w]) qs[w] = 1; });
+    var long = (String(q).toLowerCase().match(/[a-z]{8,}/g) || []).filter(function (L) { return !WARN_STOP[L] && !topic[L.slice(0, 6)]; });
+    var best = null;
+    (d.sections || []).forEach(function (s) { (s.items || []).forEach(function (x) {
+      var t = String(x), neg = WARN_NEG.test(t), pit = s.kind === "pitfalls"; if (!neg && !pit) return;
+      var sh = warnStems(t).filter(function (w) { return qs[w]; });
+      var n = sh.length + (sh.some(function (w) { return long.some(function (L) { return L.indexOf(w) === 0; }); }) ? 1 : 0);
+      if (n < (pit && !neg ? 3 : 2)) return;
+      var sc = n - (pit ? 0.5 : 0);
+      if (!best || sc > best.sc) best = { sc: sc, t: pit && !neg ? "Avoid: " + t.charAt(0).toLowerCase() + t.slice(1) : t };
+    }); });
+    return best ? best.t : "";
   }
   /* "can we give methotrexate", "wait or double dose?", "exact atropine protocol": the protocol's own rule and dose row for what was named. The model said
    * "Yes, methotrexate" to a ruptured ectopic with BP 84/50 and "wait 30 to 60 minutes" for a wet chest in OP poisoning, both marked as checked
