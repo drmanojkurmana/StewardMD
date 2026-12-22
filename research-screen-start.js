@@ -670,7 +670,7 @@
       "#researchMD .rmd-plan-topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }",
       "#researchMD .rmd-plan-topbar-title { font: 700 15px/1.25 var(--rmd-f); color: var(--rmd-ink); margin: 0; }",
       "#researchMD .rmd-plan-save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; height: 44px; padding: 0 14px; white-space: nowrap; }",
-      "#researchMD .rmd-plan-warn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; }",
+      "#researchMD .rmd-plan-warn-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; }",
       "#researchMD .rmd-plan-warn-row details { flex: 1 1 170px; min-width: 0; font-size: 12.5px; line-height: 1.35; }",
       "#researchMD .rmd-plan-warn-row summary { cursor: pointer; font-weight: 600; color: var(--rmd-ink); }",
       "#researchMD .rmd-plan-warn-row details p { margin: 4px 0 0; color: var(--rmd-mut); }"
