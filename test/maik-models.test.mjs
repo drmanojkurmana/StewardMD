@@ -102,7 +102,7 @@ function fakeModel(n) {
   // Owner decision 2026-12-21: Clinical Kompact reads photos (shared MedGemma projector).
   ok("Clinical Kompact V1 is its own R2 file (never ck544's), reads photos, with no MLX build (those weights are ck544)",
      M.PACKS["clinical-kompact-v1"].label === "Clinical Kompact V1" && M.totalBytes("clinical-kompact-v1") === 2489894048 &&
-     M.PACKS["clinical-kompact-v1"].files[0].sha256 === "a455e875f98c6e85bff1f6f38c2aea8b16d4f92f16befd35613fa093dc2fb14e" &&
+     M.PACKS["clinical-kompact-v1"].files[0].sha256 === "eec0688494851e1e16cb40df384eb3fb31912964d83c00fa3eceb3c116384a97" &&
      M.PACKS["clinical-kompact-v1"].files[0].name !== M.PACKS["maik-clinical-compact"].files[0].name &&
      M.hasVision("clinical-kompact-v1") && M.visionFile("clinical-kompact-v1").sha256 === M.visionFile("maik-mxcore").sha256 &&
      M.PACKS["clinical-kompact-v1"].vision === M.PACKS["maik-mxcore"].vision &&
