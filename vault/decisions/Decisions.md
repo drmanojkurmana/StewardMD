@@ -13433,6 +13433,9 @@ Each pack now carries its nerves, skinned over the bones like the arteries so th
 its nerve and the trunk it branches from (pattern match on the motor nerve text, so the facts stay the one source).
 Nerves with no 3D model are not invented: those muscles keep the nerve name and root strip, with a one-line note.
 
+## 2026-12-20 AnatoMotion: Test me view and info sheet
+- Test me adds the `testing` class to the root: the effort bars hide, and on a phone a sheet pulled up to Full drops to Half (2026-12-21, after the am12 draggable sheet replaced the fixed panel), and the model is framed again, so the 3D view is bigger to tap on. On wide screens the panel stays at the side.
+- The info (i) panel is now a bottom sheet like the muscle list, with Done in its header, so Done is always on screen (owner said the floating Done was cut off).
 ## 2026-12-20 Fast PDF reading on the phone: the Rust reader hands over text and scan JPEGs
 Owner: "We need rust pdf reader to run fast on phone". The existing Rust reader (`backend/research/rust-pdf`,
 lopdf, MIT; WebAssembly in the app) gained `rs_pages`: each page's own text, or a scanned page's own JPEG (never
