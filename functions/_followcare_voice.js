@@ -273,7 +273,9 @@ export async function notifyAmbulance(env, ep, settings, info) {
     + "Reported: " + String((info && info.problem) || "").slice(0, 160) + "\n"
     + "Case: " + ep.episodeId + "\n"
     + "Time: " + new Date(now).toISOString();
-  const res = await sendToNumber(env, amb.phone, body, amb.method);
+  const res = await sendToNumber(env, amb.phone, body, amb.method, { key: "staff_ambulance", slots: [
+    (name || "(name withheld)") + (phone ? " (" + phone + ")" : ""), ep.hospitalId || "not recorded", isoDate(ep.dischargeMs) || "not recorded",
+    String((info && info.problem) || "").slice(0, 160) || "not recorded", ep.episodeId, new Date(now).toISOString()] });
   await audit(env, { hospitalId: ep.hospitalId, episodeId: ep.episodeId, actor: "voice", action: "ambulance_requested", meta: { delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed"), method: amb.method } });
   return { ok: !!res.ok, delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed") };
 }
@@ -293,7 +295,7 @@ export async function voiceAlert(env, body, meta) {
     + "A patient reported a possible danger sign on their AI recovery call. Please review now in FollowCare.\n"
     + "Case: " + ep.episodeId + "\nTime: " + new Date().toISOString();
   let sent = null;
-  if (esc.enabled && esc.phone) { try { sent = await sendToNumber(env, esc.phone, msg, esc.method); } catch (e) {} }
+  if (esc.enabled && esc.phone) { try { sent = await sendToNumber(env, esc.phone, msg, esc.method, { key: "staff_alert", slots: [ep.episodeId, new Date().toISOString()] }); } catch (e) {} }
   if (typeof meta.notify === "function") { try { await meta.notify(ep, "red"); } catch (e) {} }
   await audit(env, { hospitalId: ep.hospitalId, episodeId: ep.episodeId, actor: "voice", action: "voice_alert", meta: { delivered: sent ? (sent.ok ? "sent" : "failed") : "no_contact", method: esc.method } });
   return { ok: true, paged: !!(sent && sent.ok) };
@@ -308,7 +310,7 @@ async function sendPatientRecap(env, ep, r) {
   const method = (env.FOLLOWCARE_MSG_CHANNEL === "whatsapp") ? "whatsapp" : "sms";
   // WhatsApp carries the text above; SMS carries the same meaning as an approved DLT template with no link:
   // Post-Visit Check-in ("if symptoms worsen, contact us") or Care Plan ("please continue your care plan").
-  const res = await sendPatientMessage(env, ep, msg, { dltKey: worrying ? "post_visit" : "care_plan" });
+  const res = await sendPatientMessage(env, ep, msg, { dltKey: worrying ? "post_visit" : "care_plan", wa: { key: worrying ? "fc_recap_watch" : "fc_recap", slots: [] } });
   try { await audit(env, { hospitalId: ep.hospitalId, episodeId: ep.episodeId, actor: "voice", action: "voice_recap", meta: { delivered: res && res.ok ? "sent" : "failed", method } }); } catch (e) {}
   return res || { ok: false };
 }
@@ -374,9 +376,14 @@ export async function markVoiceStatus(env, callId, patch) {
 }
 
 // ---- small local helpers ------------------------------------------------------------------
-async function sendToNumber(env, toE164, body, method) {
-  const payload = { toE164, body, vars: { text: body, name: "", link: "" } };
-  if (method === "whatsapp" && waConfigured(env)) return sendWhatsApp(env, payload);
+async function sendToNumber(env, toE164, body, method, wa) {
+  const payload = { toE164, body, vars: { text: body, name: "", link: "" }, wa };
+  if (method === "whatsapp" && waConfigured(env)) {
+    const res = await sendWhatsApp(env, payload);
+    if (res.ok) return res;
+    const sms = await sendSms(env, payload);   // these are emergencies: a refused WhatsApp still tries SMS
+    return sms.ok ? sms : res;
+  }
   return sendSms(env, payload);
 }
 function outcomeFrom(r) {
