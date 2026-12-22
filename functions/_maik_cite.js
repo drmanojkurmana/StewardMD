@@ -211,7 +211,11 @@ export function splitCited(md) {
         pendingLead = { text: plain.replace(/^one\s+of\s*:\s*/i, "").replace(/:$/, "").trim(), cites: extractCiteIds(s) };
         continue;
       }
-      if (/\?\s*$/.test(plain) && /^(?:do you|would you|shall i|should i|want me to|are you asking)\b/i.test(plain)) continue;
+      // Closing question to the doctor (Job Q point 5): any "Want the ... or ...?"
+      // style sign-off is not a statement. A question carrying a dose figure is a
+      // claim, not a sign-off, and stays counted.
+      if (/\?\s*$/.test(plain) && !textHasDose(plain) &&
+          /^(?:do you|would you|shall i|should i|can i|could i|may i|are you|want\b|is there anything)\b/i.test(plain)) continue;
       const unit = { text: plain, cites, kind: "sentence" };
       if (currentSection) unit.section = currentSection;
       if (isFragmentUnit(plain)) {

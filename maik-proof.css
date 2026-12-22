@@ -486,6 +486,27 @@ body.dark .maik-proof-nosrc-item,body.v3-dark .maik-proof-nosrc-item{color:#f3e3
   outline:2px solid var(--mp-teal);
   outline-offset:2px;
 }
+.maik-proof-basedon{
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px solid var(--mp-bd);
+}
+.maik-proof-basedon-hd{
+  font:600 12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--mp-mut);
+  margin-bottom:2px;
+}
+.maik-proof-basedon ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.maik-proof-basedon-link{
+  min-height:47px;
+  margin-top:0;
+  font-weight:500;
+  overflow-wrap:anywhere;
+}
 .maik-proof-passages{
   display:flex;
   flex-direction:column;

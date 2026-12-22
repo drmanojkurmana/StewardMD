@@ -40,12 +40,13 @@ import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, im
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from "../../_maik_proof.js";
-import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear } from "../../_maik_evidence.js";
+import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear, loadProtocolPapersIndex, protocolPaperEntries, fetchPapersByPmids, cleanPhrase } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
 import { buildJudge, readJudge, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
 import { pickProtocols, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
+import { loadInteractionRules, interactionSourcesFor, namedMembersOfMentionedClasses } from "../../_maik_interactions.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -1637,6 +1638,23 @@ export async function cite2MonoSources(env, pkg) {
   }).filter((s) => s.text.length >= 8);
 }
 
+// Job Q point 3: pre-built papers for a picked protocol. Returns papers from
+// one by-PMID fetch, or null when the protocol has no stored list (search —
+// the old path). Never throws; the search fallback keeps every other case.
+export async function fetchProtocolPapers(env, record, opts) {
+  opts = opts || {};
+  try {
+    if (!record || !record.id) return null;
+    const index = await loadProtocolPapersIndex(env, opts.indexOpts);
+    const entries = protocolPaperEntries(index, record.id);
+    if (!entries.length) return null;
+    const phrases = [record.title].concat(Array.isArray(record.aliases) ? record.aliases : [])
+      .map((p) => cleanPhrase(p, 8)).filter(Boolean);
+    const papers = await fetchPapersByPmids(env, entries, { phrases, budgetMs: opts.budgetMs, limit: opts.limit });
+    return papers && papers.length ? papers.slice(0, opts.limit || 6) : null;
+  } catch (e) { return null; }
+}
+
 function cite2PaperSources(pkg) {
   const g = pkg && Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
   return {
@@ -1704,6 +1722,16 @@ function buildCiteResult(units, judgeSources, verdicts, opts) {
       if (r && typeof r === "object") return [String(r.title || ""), String(r.url || "")];
       return [String(r || ""), ""];
     }).filter((r) => r[0] || r[1]);
+    // Job Q point 2 (cite2 readable only): the picked protocol's own guideline
+    // sources, shown as "Based on:" on the sheet. Badge (strength) unchanged.
+    const _guidelines = readable && Array.isArray(src.guidelines)
+      ? src.guidelines.slice(0, 3).filter((g) => g && g.url).map((g) => ({
+          org: String(g.org || "").slice(0, 80),
+          title: String(g.title || "").slice(0, 200),
+          year: String(g.year || "").slice(0, 10),
+          url: String(g.url || "").slice(0, 500)
+        })).filter((g) => g.org || g.title)
+      : [];
     proofSources.push({
       id: newId,
       title: src.title,
@@ -1713,6 +1741,7 @@ function buildCiteResult(units, judgeSources, verdicts, opts) {
       year: src.year || "",
       strength: cleanStrength,
       refs: _refs,
+      ...(_guidelines.length ? { guidelines: _guidelines } : {}),
       passages: []
     });
     strengthByNewId.set(newId, strengthSrc);
@@ -1838,7 +1867,7 @@ async function runCiteJudgePruned(env, sources, sentTexts, opts) {
     return { status: v.status, source: head ? head.source : 0, quote: head ? (head.quote || "") : "", sources: pool.slice(0, 3) };
   };
   const outs = await Promise.all(chunks.map(async (chunk) => {
-    const sel = selectJudgeSources(sources, chunk, 8);
+    const sel = selectJudgeSources(sources, chunk, (opts && opts.sourceCap) || 8);
     const posOf = new Map(sel.map.map((orig, i) => [orig, i + 1]));
     const clones = chunk.map((s) => {
       const cites = (s && typeof s === "object" && (s.checkCites || s.cites)) || [];
@@ -1969,8 +1998,17 @@ export async function cite2Prelookup(env, cpkg, units, ctx, existingSources) {
       });
     }
   } catch (e) {}
+  // Job Q point 4: a named drug CLASS (SSRI...) promotes the monographs of the
+  // class members the answer actually names, ahead of the alphabetical cap.
+  // Members nobody named are never loaded. Any failure keeps the old order.
+  let _rules = null;
+  try { _rules = await loadInteractionRules(env); } catch (e) { _rules = null; }
   try {
-    const names = allDrugs.slice(0, 8);
+    const _texts = [ctx.rawQ || ""].concat((Array.isArray(units) ? units : []).map((u) => u.checkText || u.text));
+    const _members = _rules ? namedMembersOfMentionedClasses(_rules, allDrugs, _texts) : [];
+    const _memberSet = new Set(_members);
+    const _first = allDrugs.filter((d) => _memberSet.has(String(d).toLowerCase()));
+    const names = _first.concat(allDrugs.filter((d) => !_memberSet.has(String(d).toLowerCase()))).slice(0, 8);
     if (names.length) {
       const found = await findMonographs(env, names);
       found.forEach(({ query, mono }) => {
@@ -1981,6 +2019,19 @@ export async function cite2Prelookup(env, cpkg, units, ctx, existingSources) {
         if (!text || seen.has(key)) return;
         seen.add(key);
         extras.push({ title: monographTitle(mono.name), url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: "monograph", refs: mono.refs, text });
+      });
+    }
+  } catch (e) {}
+  // Job Q point 4: our interaction rule for a named class pair, as its own source.
+  try {
+    if (_rules) {
+      const _namedQ = [];
+      try { drugCanonsOf(ctx.rawQ || "").forEach((d) => _namedQ.push(d)); } catch (e) {}
+      const _srcs = interactionSourcesFor(_rules, allDrugs.concat(_namedQ), [ctx.rawQ || ""].concat((Array.isArray(units) ? units : []).map((u) => u.checkText || u.text)));
+      _srcs.forEach((s) => {
+        if (seen.has(s.text.toLowerCase().slice(0, 120))) return;
+        seen.add(s.text.toLowerCase().slice(0, 120));
+        extras.push(s);
       });
     }
   } catch (e) {}
@@ -2055,6 +2106,20 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
         if (monoExtras.length) allJudgeSources = allJudgeSources.concat(monoExtras);
       }
     } catch (e) { monoIdx.clear(); }
+    // Job Q point 4 (live path): interaction-rule source for a named class pair.
+    if (!ctx.preloaded) {
+      try {
+        const _rules2 = await loadInteractionRules(env);
+        if (_rules2) {
+          const _namedAll = [];
+          units.forEach((u) => { try { drugCanonsOf(u.checkText || u.text).forEach((d) => _namedAll.push(d)); } catch (e) {} });
+          try { drugCanonsOf(ctx.rawQ || "").forEach((d) => _namedAll.push(d)); } catch (e) {}
+          const _isrcs = interactionSourcesFor(_rules2, _namedAll, [ctx.rawQ || ""].concat(units.map((u) => u.checkText || u.text)));
+          const _seenI = new Set(allJudgeSources.map((s) => String(s.text || "").toLowerCase().slice(0, 120)));
+          _isrcs.forEach((s) => { if (!_seenI.has(s.text.toLowerCase().slice(0, 120))) allJudgeSources = allJudgeSources.concat([s]); });
+        }
+      } catch (e) {}
+    }
     const markedIdx = [];
     units.forEach((u, i) => {
       const v = verdicts[i];
@@ -2089,7 +2154,7 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
       });
       if (unionSources.length) {
         // A different model on purpose: each one misses different lines, so the pair finds more (88% against 84%).
-        const sub = await runCiteJudge(env, unionSources, subUnits, { model: RUNWARE_DEEPSEEK_MODEL, prune: true, maxPerCall: ctx.secondChunk || 6, gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
+        const sub = await runCiteJudge(env, unionSources, subUnits, { model: RUNWARE_DEEPSEEK_MODEL, prune: true, sourceCap: 24, maxPerCall: ctx.secondChunk || 6, gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
         if (sub && sub.ok) {
           sub.verdicts.forEach((v, k) => {
             if (!v || v.status === "uncited") return;
@@ -2153,7 +2218,7 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
         });
         const usable = subUnits.map((u, k) => ({ u, k })).filter((x) => (x.u.checkCites || []).length);
         if (unionSources.length && usable.length) {
-          const sub = await runCiteJudge(env, unionSources, usable.map((x) => x.u), { model: RUNWARE_DEEPSEEK_MODEL, prune: true, maxPerCall: ctx.secondChunk || 6, gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
+          const sub = await runCiteJudge(env, unionSources, usable.map((x) => x.u), { model: RUNWARE_DEEPSEEK_MODEL, prune: true, sourceCap: 24, maxPerCall: ctx.secondChunk || 6, gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
           if (sub && sub.ok) {
             usable.forEach((x, n) => {
               const v = sub.verdicts[n];
@@ -2220,6 +2285,10 @@ async function runCite2JobN(env, a) {
       try {
         const _g0 = Array.isArray(a.cpkg.grounding) ? a.cpkg.grounding[0] : null;
         const _rec0 = _picked.records && _picked.records[0];
+        // Job Q point 3: stored list for the picked protocol — one by-PMID
+        // fetch, no search. The check (second step) awaits it beside its work.
+        const _stored = _rec0 ? await fetchProtocolPapers(env, _rec0, { budgetMs: 5000, limit: 6 }) : null;
+        if (_stored && _stored.length) return _stored;
         return await fetchEvidencePapers(env, a.pubmedTopic, {
           question: a.cleanQ,
           kbTopic: _rec0 ? String(_rec0.title || a.pubmedTopic) : (_g0 ? String(_g0.name || _g0.diseaseId || a.pubmedTopic) : ""),
@@ -3210,12 +3279,19 @@ export async function onRequest(context) {
           const _ps = cite2PaperSources(pkg);
           const _rec0 = _picked.records && _picked.records[0];
           const _papersBudget = Math.max(400, Math.min(1500, PICK_TIMEOUT_MS - (_cite2T0 - _pickT0)));
-          _cite2PapersP = fetchEvidencePapers(env, _rec0 ? String(_rec0.title || "") : _ps.kbTopic, {
-            question: _ps.question, kbTopic: _rec0 ? String(_rec0.title || "") : _ps.kbTopic,
-            aliases: _rec0 ? (_rec0.aliases || []).slice(0, 6) : _ps.aliases,
-            gen: (_rec0 || _ps.kbTopic) ? undefined : gen, limit: 6, budgetMs: _papersBudget, raceFirst: true,
-            kv: usageKv(env), minYear: last10YearMinYear()
-          }).catch(() => []);
+          // Job Q point 3: a picked protocol with a stored paper list skips the
+          // search (one by-PMID fetch, beside the pick); races the same 300ms
+          // below, so papers still never delay the first word.
+          _cite2PapersP = (async () => {
+            const _stored = _rec0 ? await fetchProtocolPapers(env, _rec0, { budgetMs: _papersBudget, limit: 6 }) : null;
+            if (_stored && _stored.length) return _stored;
+            return fetchEvidencePapers(env, _rec0 ? String(_rec0.title || "") : _ps.kbTopic, {
+              question: _ps.question, kbTopic: _rec0 ? String(_rec0.title || "") : _ps.kbTopic,
+              aliases: _rec0 ? (_rec0.aliases || []).slice(0, 6) : _ps.aliases,
+              gen: (_rec0 || _ps.kbTopic) ? undefined : gen, limit: 6, budgetMs: _papersBudget, raceFirst: true,
+              kv: usageKv(env), minYear: last10YearMinYear()
+            });
+          })().catch(() => []);
           const _papers = await Promise.race([
             _cite2PapersP,
             new Promise((res) => setTimeout(() => res(null), 300))   // only a cached search is this fast; the check gets the rest later

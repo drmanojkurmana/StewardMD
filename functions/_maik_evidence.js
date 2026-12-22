@@ -303,6 +303,106 @@ export async function fetchEvidencePapers(env, topic, opts) {
   }
   return out;
 }
+/* ---------- Job Q point 3: pre-built protocol paper lists ----------
+ * kb/dist/protocol-papers.json holds, per protocol, up to 8 PMIDs with meta
+ * (no abstracts). At answer time a picked protocol in that file skips the
+ * 3-5s search: its abstracts are fetched by PMID in one efetch call (24h
+ * edge cache via ncbiRead). A paper counts only if the condition is in its
+ * title — checked again here against the picked record's phrases. */
+let _protoPapersMem = { key: undefined, value: null, promise: null };
+export async function loadProtocolPapersIndex(env, opts) {
+  opts = opts || {};
+  if (opts.index) return opts.index;
+  const src = (env && env.ASSETS) || null;
+  if (_protoPapersMem.key === src) {
+    if (_protoPapersMem.value) return _protoPapersMem.value;
+    if (_protoPapersMem.promise) return _protoPapersMem.promise;
+  }
+  _protoPapersMem = { key: src, value: null, promise: null };
+  const p = (async () => {
+    try {
+      if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
+        const res = await env.ASSETS.fetch(new Request("https://stewardmd.in/kb/dist/protocol-papers.json", { method: "GET" }));
+        if (!res || !res.ok) return null;
+        return normProtocolPapersIndex(await res.json());
+      }
+      if (typeof process !== "undefined" && process.versions && process.versions.node) {
+        const fs = await import("node:fs/promises");
+        const raw = await fs.readFile(new URL("../kb/dist/protocol-papers.json", import.meta.url), "utf8");
+        return normProtocolPapersIndex(JSON.parse(raw));
+      }
+    } catch (e) { return null; }
+    return null;
+  })();
+  _protoPapersMem.promise = p;
+  const v = await p;
+  if (v) { _protoPapersMem.value = v; _protoPapersMem.promise = null; return v; }
+  _protoPapersMem = { key: undefined, value: null, promise: null };
+  return null;
+}
+function normProtocolPapersIndex(data) {
+  const protocols = (data && data.protocols && typeof data.protocols === "object") ? data.protocols : {};
+  const out = {};
+  Object.keys(protocols).forEach((id) => {
+    const entry = protocols[id];
+    const papers = (entry && Array.isArray(entry.papers) ? entry.papers : [])
+      .filter((x) => x && x.pmid)
+      .map((x) => ({
+        pmid: String(x.pmid), title: String(x.title || ""), journal: String(x.journal || ""),
+        year: String(x.year || ""), pubtype: String(x.pubtype || "")
+      }))
+      .filter((x) => x.title);
+    if (papers.length) out[id] = { title: String((entry && entry.title) || ""), papers: papers.slice(0, 8) };
+  });
+  return { version: 1, protocols: out };
+}
+export function protocolPaperEntries(index, protocolId) {
+  if (!index || !protocolId) return [];
+  const entry = index.protocols && index.protocols[String(protocolId)];
+  return entry && Array.isArray(entry.papers) ? entry.papers : [];
+}
+export function paperTitleMatchesCondition(title, phrases) {
+  const t = String(title || "").toLowerCase();
+  if (!t || !Array.isArray(phrases) || !phrases.length) return false;
+  return phrases.some((ph) => {
+    const p = String(ph || "").toLowerCase().trim();
+    return p.length >= 3 && t.indexOf(p) >= 0;
+  });
+}
+/* One efetch call for the stored PMIDs. Stored meta fills any field the XML
+ * parse misses; the abstract comes from the fresh fetch only. */
+export async function fetchPapersByPmids(env, entries, opts) {
+  opts = opts || {};
+  const list = (Array.isArray(entries) ? entries : []).filter(Boolean).slice(0, 8);
+  if (!list.length) return [];
+  const phrases = Array.isArray(opts.phrases) ? opts.phrases : [];
+  const kept = phrases.length ? list.filter((e) => paperTitleMatchesCondition(e.title, phrases)) : list;
+  if (!kept.length) return [];
+  const pmids = kept.map((e) => String(e.pmid));
+  const budgetMs = Math.max(1, Number(opts.budgetMs) || 6000);
+  const byId = new Map();
+  try {
+    const xml = await ncbiRead(EUTILS + "efetch.fcgi?db=pubmed&retmode=xml&rettype=abstract&id=" + pmids.join(",") + ncbiParams(env), "application/xml", env, (r) => r.text(), budgetMs);
+    (parsePubmedXml(xml) || []).forEach((r) => { if (r && r.pmid) byId.set(String(r.pmid), r); });
+  } catch (e) { return []; }
+  const out = [];
+  kept.forEach((e) => {
+    const r = byId.get(String(e.pmid));
+    const pubTypes = normalizePubTypes((r && r.pubTypes) || []);
+    out.push({
+      title: String((r && r.title) || e.title || "PubMed reference").replace(/\s+/g, " ").replace(/\.$/, "").trim(),
+      journal: String((r && r.journal) || e.journal || ""),
+      year: String(e.year || (r && r.ts ? new Date(r.ts).getUTCFullYear() : "")),
+      pubtype: String(e.pubtype || pickPrimaryPubType(pubTypes)),
+      pubTypes,
+      url: "https://pubmed.ncbi.nlm.nih.gov/" + e.pmid + "/",
+      pmid: String(e.pmid),
+      doi: String((r && r.doi) || "").trim().toLowerCase(),
+      abstract: String((r && r.abstract) || "")
+    });
+  });
+  return phrases.length ? out.filter((p) => paperTitleMatchesCondition(p.title, phrases)) : out;
+}
 function splitIntoSentences(text) {
   const out = []; let start = 0;
   for (let i = 1; i < text.length - 1; i++) {

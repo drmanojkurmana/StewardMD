@@ -321,15 +321,10 @@ function partScore(text, qt) {
   return score;
 }
 
-/* Every section item and drug row is one whole part. Parts are ranked by fit
- * to the question (original order breaks ties), then taken whole until the
- * cap: doses, contraindications, pregnancy, children and monitoring items
- * survive complete or not at all. */
-export function protocolSourceText(proto, question, opts) {
-  opts = opts || {};
-  const cap = opts.cap > 0 ? opts.cap : 6000;
-  if (!proto || typeof proto !== "object") return "";
+/* Every section item and drug row is one whole part, in file order. */
+export function protocolFullParts(proto) {
   const parts = [];
+  if (!proto || typeof proto !== "object") return parts;
   if (proto.summary) parts.push("Summary: " + String(proto.summary).replace(/\s+/g, " ").trim());
   if (Array.isArray(proto.sections)) {
     proto.sections.forEach((s) => {
@@ -348,6 +343,45 @@ export function protocolSourceText(proto, question, opts) {
       if (t.length >= 8) parts.push(t);
     });
   }
+  return parts;
+}
+
+/* Real guideline sources for the reference sheet (Job Q point 2): up to 3 of
+ * the protocol's own sources, https links only (parse-checked, no embedded
+ * credentials). Our protocol is a summary of them, never a quote from them. */
+export function protocolGuidelines(proto, cap) {
+  const limit = Math.max(1, Math.min(3, Number(cap) || 3));
+  const out = [], seen = new Set();
+  const list = proto && Array.isArray(proto.sources) ? proto.sources : [];
+  for (const s of list) {
+    if (!s || typeof s !== "object") continue;
+    const url = String(s.url || "").trim();
+    let ok = false;
+    try {
+      const u = new URL(url);
+      ok = u.protocol === "https:" && !!u.hostname && !u.username && !u.password;
+    } catch (e) { ok = false; }
+    if (!ok || seen.has(url)) continue;
+    const org = String(s.org || "").replace(/\s+/g, " ").trim().slice(0, 80);
+    const title = String(s.title || "").replace(/\s+/g, " ").trim().slice(0, 200);
+    const year = String(s.year == null ? "" : s.year).replace(/\s+/g, " ").trim().slice(0, 10);
+    if (!org && !title) continue;
+    seen.add(url);
+    out.push({ org, title, year, url: url.slice(0, 500) });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/* Every section item and drug row is one whole part. Parts are ranked by fit
+ * to the question (original order breaks ties), then taken whole until the
+ * cap: doses, contraindications, pregnancy, children and monitoring items
+ * survive complete or not at all. */
+export function protocolSourceText(proto, question, opts) {
+  opts = opts || {};
+  const cap = opts.cap > 0 ? opts.cap : 6000;
+  if (!proto || typeof proto !== "object") return "";
+  const parts = protocolFullParts(proto);
   if (!parts.length) return "";
   const qt = questionTokens(question);
   const ranked = parts.map((p, i) => ({ p, i, score: partScore(p, qt) }))
@@ -385,6 +419,10 @@ export async function pickedProtocolSources(env, ids, question, opts) {
       kind: "protocol",
       protocolId: id,
       refs: [],
+      // Job Q point 1: every line of the file, for the second check's closest picks.
+      fullParts: protocolFullParts(proto),
+      // Job Q point 2: the protocol's own guideline sources for the sheet.
+      guidelines: protocolGuidelines(proto),
       text
     });
   }

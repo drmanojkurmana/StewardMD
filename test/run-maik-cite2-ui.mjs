@@ -95,6 +95,10 @@ const STUB_CITE = {
       site: "NICE Guideline",
       year: "2021",
       strength: "Guideline",
+      guidelines: [
+        { org: "NICE", title: "Myalgic encephalomyelitis (or encephalopathy)/chronic fatigue syndrome: diagnosis and management", year: "2021", url: "https://www.nice.org.uk/guidance/ng206" },
+        { org: "Bad scheme", title: "http link must be dropped", year: "2020", url: "http://example.org/nope" }
+      ],
       passages: [
         { text: "There is currently no cure for ME/CFS; management focuses on symptom relief and energy management through pacing." },
         { text: "Do not offer graded exercise therapy as a cure for ME/CFS." }
@@ -289,6 +293,7 @@ try {
       badge: s.querySelector('.maik-proof-badge')?.textContent.trim() || '',
       linkText: pubmedLink ? pubmedLink.textContent.trim() : '',
       linkH,
+      basedOn: (() => { const b = s.querySelector('.maik-proof-basedon'); const a = b ? b.querySelector('a') : null; return b ? { text: b.textContent.trim(), href: a ? a.getAttribute('href') : '', h: a ? a.getBoundingClientRect().height : 0, count: b.querySelectorAll('a').length } : null; })(),
       hasHarrison: text.includes('Harrison 22e'),
       hasClinRef: /Clinical reference/i.test(text),
       hasNice: text.includes('NICE NG206 ME/CFS guideline'),
@@ -301,6 +306,7 @@ try {
   ok(sheetState.badge === "Guideline", `strength badge in sheet (${sheetState.badge})`);
   ok(sheetState.linkText === "Open on PubMed" && sheetState.linkH >= 44 - 0.1, `Open on PubMed link >= 44px (${sheetState.linkH}px)`);
   ok(sheetState.hasHarrison && sheetState.hasNice && !sheetState.hasClinRef, "real KB ref name shown, no bare 'Clinical reference'");
+  ok(sheetState.basedOn && sheetState.basedOn.text.includes("Based on:") && sheetState.basedOn.text.includes("NICE") && sheetState.basedOn.count === 1 && sheetState.basedOn.href.startsWith("https://") && sheetState.basedOn.h >= 44 - 0.1, `Based-on guideline link https-only, >=44px (${JSON.stringify(sheetState.basedOn)})`);
   ok(!sheetState.overflow, "reference sheet has no horizontal overflow at 390px");
 
   await shot("dark-sheet");

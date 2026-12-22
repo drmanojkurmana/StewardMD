@@ -424,6 +424,20 @@
         }).filter(function (x) { return x[0] || x[1]; });
         if (!entry.refs.length) delete entry.refs;
       }
+      // Guideline sources of a picked protocol (Job Q point 2): https only, cap 3.
+      if (Array.isArray(s.guidelines) && s.guidelines.length) {
+        var gl = [];
+        for (var gi = 0; gi < s.guidelines.length && gl.length < 3; gi++) {
+          var g = s.guidelines[gi];
+          if (!g) continue;
+          var gu = String(g.url || "").trim();
+          if (!/^https:\/\//i.test(gu)) continue;
+          var gorge = String(g.org || "").slice(0, 80), gtitle = String(g.title || "").slice(0, 200);
+          if (!gorge && !gtitle) continue;
+          gl.push({ org: gorge, title: gtitle, year: String(g.year || "").slice(0, 10), url: gu.slice(0, 500) });
+        }
+        if (gl.length) entry.guidelines = gl;
+      }
       var safeU = safeHttpUrl(s.url);
       if (safeU) entry.url = safeU;
       if (s.pmid) entry.pmid = String(s.pmid).slice(0, 40);
@@ -1098,6 +1112,20 @@
         if (refItems) refsHtml = '<ul class="maik-proof-refs">' + refItems + '</ul>';
       }
 
+      // "Based on:" guideline sources of a picked protocol (Job Q point 2).
+      // Our protocol summarises them; the passages above stay ours, not quotes.
+      var basedOnHtml = "";
+      if (Array.isArray(src.guidelines) && src.guidelines.length) {
+        var bItems = src.guidelines.slice(0, 3).map(function (g) {
+          var gu2 = safeHttpUrl(g.url);
+          if (!/^https:\/\//i.test(gu2)) return "";
+          var label = [g.org, g.title, g.year].filter(function (x) { return x && String(x).trim(); }).map(function (x) { return String(x); }).join(" · ");
+          if (!label) return "";
+          return '<li><a class="maik-proof-ext maik-proof-basedon-link" href="' + escH(gu2) + '" target="_blank" rel="noopener noreferrer" data-proof-ext="' + escH(gu2) + '">' + escH(label) + '</a></li>';
+        }).filter(Boolean).join("");
+        if (bItems) basedOnHtml = '<div class="maik-proof-basedon"><div class="maik-proof-basedon-hd">Based on:</div><ul>' + bItems + '</ul></div>';
+      }
+
       html.push(
         '<section class="maik-proof-card' + (isFocused ? ' is-focus' : '') + '" data-proof-src-id="' + escH(src.id) + '">' +
           '<header class="maik-proof-card-hd">' +
@@ -1105,6 +1133,7 @@
             hdBody +
           '</header>' +
           '<div class="maik-proof-passages">' + pHtml.join("") + '</div>' +
+          basedOnHtml +
           refsHtml +
           extLink +
         '</section>'

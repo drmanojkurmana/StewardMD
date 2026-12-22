@@ -404,7 +404,11 @@ export function pickClosestPassages(sources, unitText, n) {
   const srcs = Array.isArray(sources) ? sources : [];
   const cands = [];
   srcs.forEach((s, si) => {
-    const items = splitSourceItems(textOf(s));
+    // Job Q point 1: a picked protocol offers EVERY line of its file here, not
+    // the cut block in `text`, so no line is invisible to the second check.
+    const items = (s && Array.isArray(s.fullParts) && s.fullParts.length)
+      ? s.fullParts.map((p) => String(p || "").replace(/\s+/g, " ").trim()).filter(Boolean)
+      : splitSourceItems(textOf(s));
     const seen = new Set();
     items.forEach((item, ii) => {
       const nk = normJudgeText(item).slice(0, 120);
@@ -444,7 +448,9 @@ export function judgeSourceKey(s) {
 export function selectJudgeSources(sources, sentences, maxN) {
   const srcs = Array.isArray(sources) ? sources : [];
   const sents = Array.isArray(sentences) ? sentences : [];
-  const cap = Math.max(1, Math.min(8, Number(maxN) || 8));
+  // Default cap stays 8; a caller may raise it (Job Q point 1 second check)
+  // so cited passage-sources are never sliced away by selection.
+  const cap = Math.max(1, Number(maxN) || 8);
   const cited = new Set();
   const sDrugs = new Set(), sMeas = new Set(), sNums = new Set(), sTok = new Set();
   sents.forEach((s) => {
