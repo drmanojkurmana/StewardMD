@@ -8170,12 +8170,21 @@
         i--; // for-loop increments
         var th = head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("");
         var tb = rows.map(function (r) { return "<tr>" + head.map(function (_, ci) { return "<td>" + inline(r[ci] || "") + "</td>"; }).join("") + "</tr>"; }).join("");
-        html.push('<div class="maik-tblwrap"><table class="maik-tbl"><thead><tr>' + th + "</tr></thead><tbody>" + tb + "</tbody></table></div>");
+        html.push('<div class="maik-tblwrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="maik-tbl"><thead><tr>' + th + "</tr></thead><tbody>" + tb + "</tbody></table></div>");
         continue;
       }
       if (/^\s*#{1,6}\s+/.test(ln)) { closeL(); html.push("<div class='maik-h'>" + inline(ln.replace(/^\s*#{1,6}\s+/, "")) + "</div>"); continue; }
       if ((m = ln.match(/^\s*(?:[-*•])\s+(.*)/))) { if (lt !== "ul") { closeL(); html.push("<ul>"); lt = "ul"; } html.push("<li>" + inline(m[1]) + "</li>"); continue; }
-      if ((m = ln.match(/^\s*\d+[.)]\s+(.*)/))) { if (lt !== "ol") { closeL(); html.push("<ol>"); lt = "ol"; } html.push("<li>" + inline(m[1]) + "</li>"); continue; }
+      if ((m = ln.match(/^\s*(\d+)[.)]\s+(.*)/))) {
+        if (lt !== "ol") {
+          closeL();
+          var olStart = parseInt(m[1], 10);
+          html.push(olStart !== 1 ? '<ol start="' + olStart + '">' : "<ol>");
+          lt = "ol";
+        }
+        html.push("<li>" + inline(m[2]) + "</li>");
+        continue;
+      }
       if (!ln.trim()) { closeL(); continue; }
       closeL(); html.push("<p>" + inline(ln) + "</p>");
     }
