@@ -155,7 +155,7 @@ export async function startRig(name, { outside } = {}) {
   };
   const text = (sel = "#rmdScreenBody") => ev("(function(){var e=document.querySelector('#researchMD '+" + S(sel) + ");return e?(e.innerText||''):''})()");
   const shot = async (label) => { if (!shots) return; const r = await cdp("Page.captureScreenshot", { format: "png" }); writeFileSync(join(shots, label + ".png"), Buffer.from(r.result.data, "base64")); };
-  const go = async (screen) => { await ev("SMD_RESEARCH.navigate(" + S(screen) + ",{});1"); await sleep(400); };
+  const go = async (screen) => { await until("typeof SMD_RESEARCH.navigate===\"function\""); await ev("SMD_RESEARCH.navigate(" + S(screen) + ",{});1"); await sleep(400); };
   const load = async () => {
     await cdp("Page.navigate", { url: origin + "/?research=1" });
     if (!(await until("!!(window.SMD_RESEARCH&&SMD_RESEARCH.screens&&SMD_RESEARCH.screens.start&&SMD_RESEARCH.screens.manuscript)", 45000))) throw Error("app did not load");
