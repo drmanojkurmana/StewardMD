@@ -1443,55 +1443,102 @@ function extractCiteKbSources(pkg) {
   })).filter((e) => e.text.length >= 8);
 }
 
+// cite2 /explain sources: numbered KB blocks (full text incl. management/workup passages
+// and stewardship) followed by papers already in hand. Rule text rides in the system prompt.
+export const CITE2_RULE = "SOURCES: put [n] after each claim a source above supports; leave general knowledge unmarked; when sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose.";
+
+export function buildCite2SourcesBlock(sources) {
+  const list = (Array.isArray(sources) ? sources : []).filter((s) => s && s.text);
+  if (!list.length) return "";
+  let budget = 12000;
+  const lines = list.map((s, i) => {
+    const text = String(s.text).replace(/<<<|>>>/g, "").slice(0, Math.max(0, Math.min(1500, budget)));
+    budget -= text.length;
+    return "[" + (i + 1) + "] " + String(s.title || "Source").slice(0, 140) + ": " + text;
+  });
+  return "\n\n=== SOURCES (numbered; cite inline as [n]) ===\n" + lines.join("\n\n");
+}
+
+function pkgAliases(g) {
+  if (!g) return [];
+  const a = g.aliases;
+  if (Array.isArray(a)) return a.map((x) => String(x || "").trim()).filter(Boolean).slice(0, 6);
+  if (typeof a === "string" && a.trim()) return a.split(/[,;]/).length > 1 ? a.split(/[,;]/).map((x) => x.trim()).filter(Boolean).slice(0, 6) : a.trim().split(/\s+/).filter(Boolean).slice(0, 6);
+  return [];
+}
+
+function cite2PaperSources(pkg) {
+  const g = pkg && Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
+  return {
+    kbTopic: g ? String(g.diseaseId || g.name || "") : "",
+    aliases: pkgAliases(g),
+    question: String((pkg && pkg.question) || "")
+  };
+}
+
 // Assemble judge reply into renumbered 1..n proofSources with excerpted passages only.
+// A sentence may carry up to 3 checked sources; "partial" counts as supported (shown cited).
 function buildCiteResult(units, judgeSources, verdicts) {
   const oldToNew = new Map();
   const proofSources = [];
   const strengthSources = [];
   const seenPassages = new Map();
 
+  function ensureId(oldId) {
+    let newId = oldToNew.get(oldId);
+    if (newId) return newId;
+    const src = judgeSources[oldId - 1];
+    newId = proofSources.length + 1;
+    oldToNew.set(oldId, newId);
+    const st = evidenceStrength(src);
+    const cleanStrength = st ? st.label : (src.kind === "kb" && isGenericCiteTitle(src.title) ? "StewardMD Knowledge Base" : "");
+    proofSources.push({
+      id: newId,
+      title: src.title,
+      url: src.url || "",
+      pmid: src.pmid || "",
+      site: src.site || "",
+      year: src.year || "",
+      strength: cleanStrength,
+      passages: []
+    });
+    strengthSources.push({
+      id: newId,
+      title: src.title,
+      pubtype: src.pubtype || "",
+      pubTypes: Array.isArray(src.pubTypes) ? src.pubTypes : []
+    });
+    seenPassages.set(newId, new Set());
+    return newId;
+  }
+
   const sentences = units.map((u, i) => {
-    const v = verdicts[i] || { status: "uncited", source: 0, quote: "" };
-    if ((v.status === "cited" || v.status === "conflict") && v.source >= 1 && v.source <= judgeSources.length) {
-      let newId = oldToNew.get(v.source);
-      const src = judgeSources[v.source - 1];
-      if (!newId) {
-        newId = proofSources.length + 1;
-        oldToNew.set(v.source, newId);
-        const st = evidenceStrength(src);
-        const cleanStrength = st ? st.label : (src.kind === "kb" && isGenericCiteTitle(src.title) ? "StewardMD Knowledge Base" : "");
-        proofSources.push({
-          id: newId,
-          title: src.title,
-          url: src.url || "",
-          pmid: src.pmid || "",
-          site: src.site || "",
-          year: src.year || "",
-          strength: cleanStrength,
-          passages: []
-        });
-        strengthSources.push({
-          id: newId,
-          title: src.title,
-          pubtype: src.pubtype || "",
-          pubTypes: Array.isArray(src.pubTypes) ? src.pubTypes : []
-        });
-        seenPassages.set(newId, new Set());
-      }
-      const psg = extractQuotePassage(src.text, v.quote);
-      const target = proofSources[newId - 1];
-      const seenSet = seenPassages.get(newId);
-      if (psg && target && !seenSet.has(psg) && target.passages.length < 6) {
-        seenSet.add(psg);
-        target.passages.push({ text: psg });
-      }
-      const isCited = v.status === "cited";
+    const v = verdicts[i] || { status: "uncited", source: 0, quote: "", sources: [] };
+    const pool = (Array.isArray(v.sources) && v.sources.length)
+      ? v.sources
+      : ((v.source >= 1 ? [{ source: v.source, quote: v.quote }] : []));
+    const usable = pool.filter((c) => c && c.source >= 1 && c.source <= judgeSources.length).slice(0, 3);
+    if ((v.status === "cited" || v.status === "partial" || v.status === "conflict") && usable.length) {
+      const newIds = [];
+      usable.forEach((c) => {
+        const src = judgeSources[c.source - 1];
+        const newId = ensureId(c.source);
+        if (newIds.indexOf(newId) < 0) newIds.push(newId);
+        const psg = extractQuotePassage(src.text, c.quote || v.quote);
+        const target = proofSources[newId - 1];
+        const seenSet = seenPassages.get(newId);
+        if (psg && target && seenSet && !seenSet.has(psg) && target.passages.length < 6) {
+          seenSet.add(psg);
+          target.passages.push({ text: psg });
+        }
+      });
+      const isConflict = v.status === "conflict";
       return {
         text: u.text,
-        sources: [newId],
-        supported: isCited,
+        sources: newIds,
+        supported: !isConflict,
         status: v.status,
-        warn: !isCited
+        warn: isConflict
       };
     }
     return {
@@ -1508,8 +1555,17 @@ function buildCiteResult(units, judgeSources, verdicts) {
 }
 
 // Run the second-pass citation judge via Runware (Luna, temp 0, JSON, reasoning none) or gen fallback.
+// More than 8 sentences: two parallel judge calls (halves), merged in order.
 async function runCiteJudge(env, sources, sentTexts, opts) {
   opts = opts || {};
+  const sents = Array.isArray(sentTexts) ? sentTexts : [];
+  if (sents.length > 8) {
+    const mid = Math.ceil(sents.length / 2);
+    const halves = [sents.slice(0, mid), sents.slice(mid)];
+    const outs = await Promise.all(halves.map((h) => runCiteJudge(env, sources, h, opts)));
+    if (!outs[0] || !outs[0].ok || !outs[1] || !outs[1].ok) return { ok: false };
+    return { ok: true, verdicts: outs[0].verdicts.concat(outs[1].verdicts) };
+  }
   const judge = buildJudge(sources, sentTexts);
   const useRunware = providerOrder(env)[0] === "runware" && runwareAvailable(env);
   let replyText = "";
@@ -2307,6 +2363,7 @@ export async function onRequest(context) {
         _at("cfg");
         const wantStream = (new URL(request.url).searchParams.get("stream") === "1") && (((request.headers.get("Accept")) || "").indexOf("text/event-stream") >= 0);
         const proofOn = String((env && env.MAIK_PROOF) || "") !== "0";
+        const cite2On = !!(body && body.cite2 === 1) && String(env.MAIK_CITE2 || "") !== "0" && !isTutor;
         const wantFollowups = proofOn && !isTutor && !!(body && body.proof === 1) && !(body && body.tier === 2);
         const liveStream = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_LIVE_STREAM || "").toLowerCase()) >= 0
           || new URL(request.url).searchParams.get("livestream") === "1";
@@ -2338,7 +2395,7 @@ export async function onRequest(context) {
          * skips the READ but still writes, so the fresh answer replaces the one the doctor rejected. */
         const _tier = (body && body.tier) || 0;
         const _tierCacheable = (_tier === 0 || _tier === 1) && !(body && body.priorLead);
-        const _cacheEligible = _mcfg.answerCache && !hasDx && _tierCacheable && !maikWiringOn(env) && cacheEligibleCtx(pkg) && !_imgs.count;   // an image answer is never shared
+        const _cacheEligible = _mcfg.answerCache && !hasDx && _tierCacheable && !maikWiringOn(env) && cacheEligibleCtx(pkg) && !_imgs.count && !cite2On;   // an image answer is never shared; a cite2 answer is sourced, never the generic cache
         let _ckey = null, _hitP = null;
         if (_cacheEligible) {
           try {
@@ -2392,6 +2449,17 @@ export async function onRequest(context) {
           }
           _at("cache");
         }
+        // cite2: paper fetch starts NOW so the 1.5s cap runs alongside rerank/connect/render;
+        // whatever is ready by the prompt build joins the numbered SOURCES, the rest is dropped.
+        let _cite2PapersP = null, _cite2T0 = 0, _cite2Block = "", _cite2Sources = [];
+        if (cite2On && !_imgs.count) {
+          _cite2T0 = Date.now();
+          const _ps = cite2PaperSources(pkg);
+          _cite2PapersP = fetchEvidencePapers(env, _ps.kbTopic, {
+            question: _ps.question, kbTopic: _ps.kbTopic, aliases: _ps.aliases,
+            gen: _ps.kbTopic ? undefined : gen, limit: 6, budgetMs: 1500
+          }).catch(() => []);
+        }
         // Deterministic, zero-cost lexical re-rank of retrieved evidence before building the prompt.
         const _didRerank = false;
         try {
@@ -2406,6 +2474,20 @@ export async function onRequest(context) {
         // and never breaks/delays the answer. Inert + byte-identical unless BOTH Connect flags are on.
         if (maikWiringOn(env)) { try { await applyConnectContext(env, request, pkg); } catch (e) {} }
         _at("connect");
+        if (cite2On && _cite2PapersP) {
+          const _wait = Math.max(0, 1500 - (Date.now() - _cite2T0));
+          const _papers = _wait > 0
+            ? await Promise.race([_cite2PapersP, new Promise((res) => setTimeout(() => res(null), _wait))])
+            : null;
+          const _kb = extractCiteKbSources(pkg).slice(0, 8);
+          const _paperSrc = ((_papers || []).filter((c) => c && String(c.abstract || "").trim())).slice(0, Math.max(0, 12 - _kb.length)).map((c) => ({
+            title: String(c.title || "PubMed reference").slice(0, 200),
+            text: String(c.abstract).trim().slice(0, ABSTRACT_MAX)
+          }));
+          _cite2Sources = _kb.concat(_paperSrc);
+          _cite2Block = buildCite2SourcesBlock(_cite2Sources);
+          if (_cite2Sources.length) pkg.sources = _cite2Sources.map((s, i) => ({ n: i + 1, title: s.title }));
+        }
         let grounded = renderGroundedPrompt(pkg, MAX_IN_CHARS);
         _at("prompt");
         // MaiK Brain (Part 2): if the client sent a RANKED evidence bundle, synthesize from it
@@ -2450,6 +2532,7 @@ export async function onRequest(context) {
             sysA += "\n\nCITE-OR-ABSTAIN: mark each claim that rests on your notes with its [n] from SOURCES; never cite a note you set aside." + (sys === KNOWLEDGE_SYS ? "" : " " + ABSTAIN_RULE);
           }
         } catch (e) {}
+        if (cite2On && _cite2Block) { grounded += _cite2Block; sysA += "\n\n" + CITE2_RULE; }
         // Phase 2 — opt-in streaming (client sends ?stream=1 + Accept: text/event-stream). If the
         // provider can't stream we fall straight through to the unchanged JSON path below, so the
         // answer never fails to arrive.
@@ -2666,11 +2749,14 @@ export async function onRequest(context) {
         pubmedTopic = String(pubmedTopic || "").replace(/\b\d+(?:\.\d+)?\b/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
 
         let papers = [];
-        if (pubmedTopic) {
+        if (pubmedTopic || cleanQ) {
           try {
+            const _g0 = Array.isArray(cpkg.grounding) ? cpkg.grounding[0] : null;
             papers = await fetchEvidencePapers(env, pubmedTopic, {
-              question: pubmedTopic,
-              kbTopic: pubmedTopic,
+              question: cleanQ,
+              kbTopic: _g0 ? String(_g0.diseaseId || _g0.name || pubmedTopic) : "",
+              aliases: pkgAliases(_g0),
+              gen: _g0 ? undefined : gen,
               limit: 6,
               budgetMs: 5000
             });
@@ -2721,7 +2807,7 @@ export async function onRequest(context) {
           } catch (e) { cacheKey = null; }
         }
 
-        const jOut = await runCiteJudge(env, judgeSources, units.map((u) => u.text), {
+        const jOut = await runCiteJudge(env, judgeSources, units, {
           gate, gen, meta: _gm, tokens, recordUsage
         });
         if (!jOut || !jOut.ok) return json({ ok: false });
@@ -3123,7 +3209,7 @@ export async function onRequest(context) {
             }).filter(Boolean).slice(0, CITE_MAX_SOURCES);
             const evUnits = splitCited(text).slice(0, CITE_MAX_SENTENCES);
             if (evJudgeSources.length && evUnits.length) {
-              const jOut = await runCiteJudge(env, evJudgeSources, evUnits.map((u) => u.text), {
+              const jOut = await runCiteJudge(env, evJudgeSources, evUnits, {
                 gate, gen, meta: _gm, tokens, recordUsage
               });
               if (jOut && jOut.ok) {

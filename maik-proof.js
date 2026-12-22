@@ -279,7 +279,8 @@
 
   function createCiteNodes(doc, sentIdx, sentObj, isCite2) {
     var nodes = [];
-    if (sentObj.supported && sentObj.sources && sentObj.sources.length) {
+    var isPartial = sentObj.status === "partial";
+    if ((sentObj.supported || isPartial) && sentObj.sources && sentObj.sources.length) {
       for (var i = 0; i < sentObj.sources.length; i++) {
         var n = sentObj.sources[i];
         var sup = doc.createElement("sup");
@@ -291,6 +292,13 @@
         sup.setAttribute("aria-label", "Show reference " + n);
         sup.textContent = String(n);
         nodes.push(sup);
+      }
+      if (isPartial) {
+        var pt = doc.createElement("span");
+        pt.className = "maik-cite-flag is-partly";
+        pt.setAttribute("data-proof-sent", String(sentIdx));
+        pt.textContent = "partly";
+        nodes.push(pt);
       }
     } else if (isCite2) {
       if (sentObj.status === "conflict") {
@@ -972,7 +980,7 @@
           '</div>'
         : '<span class="maik-proof-card-title">' + escH(displayTitle) + '</span>';
       var extLink = cardUrl
-        ? '<a class="maik-proof-ext" href="' + escH(cardUrl) + '" target="_blank" rel="noopener noreferrer" data-proof-ext="' + escH(cardUrl) + '">Open on PubMed</a>'
+        ? '<a class="maik-proof-ext" href="' + escH(cardUrl) + '" target="_blank" rel="noopener noreferrer" data-proof-ext="' + escH(cardUrl) + '">' + (src.pmid ? "Open on PubMed" : "Open source") + '</a>'
         : '';
 
       html.push(
@@ -1037,6 +1045,7 @@
     updateCoverageBadge: updateCoverageBadge,
     renderBestEvidenceHTML: renderBestEvidenceHTML,
     renderCitePendingHTML: renderCitePendingHTML,
+    createCiteNodes: createCiteNodes,
     shouldRunCite2: shouldRunCite2,
     shouldApplyCite2Reply: shouldApplyCite2Reply,
     cite2KbTitle: cite2KbTitle,

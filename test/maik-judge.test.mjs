@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 const {
   JUDGE_SYSTEM,
   buildJudge,
+  buildQueryPrompt,
+  readQuery,
   quoteInSource,
   readJudge,
   extractQuotePassage,
@@ -57,15 +59,15 @@ test("readJudge accepts exact quotes, rejects invented quotes, unknown sources, 
   });
 
   const out = readJudge(goodReply, sources, sentences);
-  assert.deepEqual(out[0], { status: "cited", source: 1, quote: "serum potassium is below 3.3 mmol/L, withhold insulin" });
-  assert.deepEqual(out[1], { status: "conflict", source: 1, quote: "withhold insulin and replace potassium first" });
-  assert.deepEqual(out[2], { status: "uncited", source: 0, quote: "" }); // invented quote rejected
-  assert.deepEqual(out[3], { status: "uncited", source: 0, quote: "" }); // unknown source rejected
-  assert.deepEqual(out[4], { status: "uncited", source: 0, quote: "" }); // missing row -> uncited
+  assert.deepEqual(out[0], { status: "cited", source: 1, quote: "serum potassium is below 3.3 mmol/L, withhold insulin", sources: [{ source: 1, quote: "serum potassium is below 3.3 mmol/L, withhold insulin", status: "supported" }] });
+  assert.deepEqual(out[1], { status: "conflict", source: 1, quote: "withhold insulin and replace potassium first", sources: [{ source: 1, quote: "withhold insulin and replace potassium first", status: "contradicted" }] });
+  assert.deepEqual(out[2], { status: "uncited", source: 0, quote: "", sources: [] }); // invented quote rejected
+  assert.deepEqual(out[3], { status: "uncited", source: 0, quote: "", sources: [] }); // unknown source rejected
+  assert.deepEqual(out[4], { status: "uncited", source: 0, quote: "", sources: [] }); // missing row -> uncited
 
   const badOut = readJudge("not valid json {{{", sources, sentences);
   assert.equal(badOut.length, 5);
-  assert.ok(badOut.every((x) => x.status === "uncited" && x.source === 0 && x.quote === ""));
+  assert.ok(badOut.every((x) => x.status === "uncited" && x.source === 0 && x.quote === "" && Array.isArray(x.sources)));
 });
 
 test("quoteInSource handles ellipsis '...' quotes with 8+ char pieces in order only", () => {
@@ -86,6 +88,53 @@ test("extractQuotePassage returns quoted words with surrounding sentence, never 
   assert.ok(passage.includes("Dexamethasone lowered 28-day mortality to 22.9% versus 25.7% with usual care."));
   assert.ok(!passage.includes("Conclusion notes from authors."), "must not include full abstract tail");
   assert.ok(passage.length < 700, "passage must be short excerpt, got " + passage.length);
+});
+
+test("readJudge: up to 3 sources per statement, partial verdict, partial refused for dose/drug main point", () => {
+  assert.ok(JUDGE_SYSTEM.includes('"partial"'));
+  const sources = [
+    "Energy management helps patients stay within their limits and avoid post-exertional relapses.",
+    "Activity pacing with rest breaks is advised to manage fatigue in this condition.",
+    "Give vancomycin 1 g IV every 12 hours as the standard treatment course."
+  ];
+  const sentences = [
+    "Energy management and activity pacing help patients avoid relapses.",
+    "Give vancomycin as the standard treatment course."
+  ];
+  const reply = JSON.stringify({ r: [
+    { i: 1, s: 1, q: "Energy management helps patients stay within their limits", v: "supported" },
+    { i: 1, s: 2, q: "Activity pacing with rest breaks is advised", v: "partial" },
+    { i: 2, s: 3, q: "vancomycin 1 g IV every 12 hours as the standard treatment", v: "partial" }
+  ] });
+  const out = readJudge(reply, sources, sentences);
+  assert.equal(out[0].status, "cited");
+  assert.deepEqual(out[0].sources.map((s) => s.source), [1, 2]);
+  // partial refused: the sentence's main point is a drug directive with a dose in the source claim
+  assert.equal(out[1].status, "uncited");
+  assert.deepEqual(out[1].sources, []);
+
+  const onlyPartial = readJudge(JSON.stringify({ r: [{ i: 1, s: 2, q: "Activity pacing with rest breaks is advised", v: "partial" }] }), sources, sentences);
+  assert.equal(onlyPartial[0].status, "partial");
+  assert.equal(onlyPartial[0].sources[0].status, "partial");
+});
+
+test("buildJudge appends the model's [n] cites so each is checked", () => {
+  const req = buildJudge(["Source one text here."], [{ text: "Claim one.", cites: [1] }, { text: "Claim two.", cites: [] }]);
+  assert.ok(req.user.includes("1. Claim one. [1]"));
+  assert.ok(req.user.includes("2. Claim two.\n") || req.user.endsWith("2. Claim two."));
+});
+
+test("buildQueryPrompt/readQuery: digits, >4 words, non-JSON rejected", () => {
+  const qp = buildQueryPrompt("what is management of ME/CFS in a 52 year old?");
+  assert.ok(qp.system.includes("JSON only"));
+  assert.ok(qp.user.includes("ME/CFS"));
+  assert.deepEqual(readQuery(JSON.stringify({ condition: "chronic fatigue syndrome", aliases: ["ME/CFS"], focus: "management" })),
+    { condition: "chronic fatigue syndrome", aliases: ["ME/CFS"], focus: "management" });
+  assert.equal(readQuery(JSON.stringify({ condition: "acromegaly 52", aliases: [], focus: "" })), null); // digits
+  assert.equal(readQuery(JSON.stringify({ condition: "one two three four five", aliases: [], focus: "" })), null); // >4 words
+  assert.equal(readQuery(JSON.stringify({ condition: "acromegaly", aliases: ["a b c d e"], focus: "x y z w v" })).aliases.length, 0); // bad alias dropped, focus empty
+  assert.equal(readQuery("not json at all"), null);
+  assert.equal(readQuery(""), null);
 });
 
 test("claimNeedsWarn flags doses, clinical numbers, and named drug directives only", () => {

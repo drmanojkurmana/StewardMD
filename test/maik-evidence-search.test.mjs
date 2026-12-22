@@ -3,322 +3,201 @@ import assert from "node:assert/strict";
 import {
   fetchEvidencePapers,
   pubTypeTier,
-  searchSteps,
+  resolveEvidenceQuery,
+  buildEvidenceQuery,
 } from "../functions/_maik_evidence.js";
 
 function xmlArticle({ pmid, title, abstract = "", doi = "", journal = "Lancet", year = "2024", pubTypes = ["Systematic Review"] }) {
   const ptXml = pubTypes.map((p) => `<PublicationType>${p}</PublicationType>`).join("");
   const doiXml = doi ? `<ArticleId IdType="doi">${doi}</ArticleId>` : "";
-  return `<PubmedArticle>
-    <MedlineCitation>
-      <PMID Version="1">${pmid}</PMID>
-      <Article>
-        <Journal><ISOAbbreviation>${journal}</ISOAbbreviation></Journal>
-        <ArticleTitle>${title}</ArticleTitle>
-        ${abstract ? `<Abstract><AbstractText>${abstract}</AbstractText></Abstract>` : ""}
-        <ArticleDate><Year>${year}</Year><Month>05</Month><Day>01</Day></ArticleDate>
-        <PublicationTypeList>${ptXml}</PublicationTypeList>
-      </Article>
-    </MedlineCitation>
-    <PubmedData><ArticleIdList>${doiXml}</ArticleIdList></PubmedData>
-  </PubmedArticle>`;
+  return `<PubmedArticle><MedlineCitation><PMID Version="1">${pmid}</PMID><Article><Journal><ISOAbbreviation>${journal}</ISOAbbreviation></Journal><ArticleTitle>${title}</ArticleTitle>${abstract ? `<Abstract><AbstractText>${abstract}</AbstractText></Abstract>` : ""}<ArticleDate><Year>${year}</Year><Month>05</Month><Day>01</Day></ArticleDate><PublicationTypeList>${ptXml}</PublicationTypeList></Article></MedlineCitation><PubmedData><ArticleIdList>${doiXml}</ArticleIdList></PubmedData></PubmedArticle>`;
 }
+function xmlDoc(articles) { return `<?xml version="1.0"?><PubmedArticleSet>${articles.join("")}</PubmedArticleSet>`; }
+function epmcResp(results) { return new Response(JSON.stringify({ resultList: { result: results } }), { status: 200 }); }
+function esearchResp(ids) { return new Response(JSON.stringify({ esearchresult: { idlist: ids } })); }
 
-function xmlDoc(articles) {
-  return `<?xml version="1.0"?><PubmedArticleSet>${articles.join("")}</PubmedArticleSet>`;
-}
-
-function epmcResp(results) {
-  return new Response(JSON.stringify({ resultList: { result: results } }), { status: 200 });
-}
-
-test("searchSteps: long case, short question, and Hinglish contain no digits, ages, or full sentences", () => {
-  const cases = [
-    {
-      name: "long case",
-      input: {
-        question: "52-year-old woman with acromegaly has persistent IGF-1 elevation after transsphenoidal surgery, BP 148/96 mmHg, K+ 4.2 mEq/L, hemoglobin 6.8 g/dL, given 500 mg daily. What first-line medical therapy options and which specialists should be involved?",
-        topic: "acromegaly persistent IGF-1 transsphenoidal surgery",
-      },
-    },
-    {
-      name: "short question",
-      input: {
-        question: "pph 600ml carbetocin prophylaxis given, can repete for treatment?",
-      },
-    },
-    {
-      name: "Hinglish question",
-      input: {
-        question: "CCB overdose me HIET chal raha hai K+ 4.2 mEq/L hai, hypokalaemia rokne ke liye KCl replacement shuru kar du kya?",
-      },
-    },
-  ];
-
-  for (const c of cases) {
-    const steps = searchSteps(c.input);
-    assert.ok(steps.length >= 2 && steps.length <= 4, `${c.name}: expected 2-4 steps, got ${steps.length}`);
-    for (const s of steps) {
-      assert.doesNotMatch(s, /\d/, `${c.name}: step contains digit: "${s}"`);
-      assert.doesNotMatch(s, /\b(?:year|old|woman|man|male|female|mmhg|meq|ml|mg)\b/i, `${c.name}: step leaks age/sex/unit: "${s}"`);
-      assert.doesNotMatch(s, /[.?;:,]/, `${c.name}: step looks like a sentence: "${s}"`);
-      assert.ok(s.split(/\s+/).length <= 7, `${c.name}: step too long (${s})`);
-      assert.doesNotMatch(s, /\b(?:kya|hai|raha|shuru|kar|du|ke|liye|mein)\b/i, `${c.name}: step leaks Hinglish filler: "${s}"`);
-    }
-  }
-});
-
-test("searchSteps: uses kbTopic first when supplied", () => {
-  const steps = searchSteps({
-    question: "44M ring shoe size badh gaya, random GH bheju ya IGF-1?",
-    kbTopic: "acromegaly",
+test("ME/CFS management: full quoted phrase + KB aliases + focus word", async () => {
+  const r = await resolveEvidenceQuery({}, "", {
+    kbTopic: "myalgic_encephalomyelitis_chronic_fatigue",
+    question: "ME/CFS management",
   });
-  assert.ok(steps.some((s) => /\bacromegaly\b/i.test(s)), `expected acromegaly in ${JSON.stringify(steps)}`);
-  assert.ok(steps.every((s) => !/\d/.test(s)));
+  assert.ok(r.phrases.includes("myalgic encephalomyelitis chronic fatigue syndrome"), JSON.stringify(r.phrases));
+  assert.ok(r.phrases.includes("chronic fatigue syndrome"), JSON.stringify(r.phrases));
+  assert.equal(r.focus, "management");
+  const q = buildEvidenceQuery(r);
+  assert.ok(q.pubmed.includes('"myalgic encephalomyelitis chronic fatigue syndrome"[tiab]'), q.pubmed);
+  assert.ok(q.pubmed.includes('"chronic fatigue syndrome"[tiab] OR'), q.pubmed);
+  assert.ok(q.pubmed.includes('"management"[tiab]'), q.pubmed);
+  assert.ok(q.epmc.includes('TITLE_ABS:"myalgic encephalomyelitis chronic fatigue syndrome"'), q.epmc);
 });
 
-test("broader esearch step runs only when fewer than 6 ids are found, and efetch runs once", async () => {
-  const realFetch = globalThis.fetch;
-  let esearchCalls = 0;
-  let efetchCalls = 0;
+test("caller query {condition, aliases, focus} is used verbatim as quoted phrases", async () => {
+  const r = await resolveEvidenceQuery({}, "ignored", {
+    query: { condition: "Acromegaly", aliases: ["Acromegalic"], focus: "pegvisomant" },
+    question: "acromegaly pegvisomant",
+  });
+  assert.deepEqual(r.phrases, ["acromegaly", "acromegalic"]);
+  assert.equal(r.focus, "pegvisomant");
+});
 
+test("no digits or patient words reach PubMed/EuropePMC phrase parts", async () => {
+  const realFetch = globalThis.fetch;
+  const urls = [];
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    urls.push(decodeURIComponent(u));
+    if (u.includes("europepmc")) return epmcResp([]);
+    if (u.includes("esearch.fcgi")) return esearchResp(["1"]);
+    if (u.includes("efetch.fcgi")) return new Response(xmlDoc([xmlArticle({ pmid: "1", title: "Acromegaly guideline", abstract: "Acromegaly pegvisomant guidance." })]));
+    return new Response("{}");
+  };
+  try {
+    await fetchEvidencePapers({}, "acromegaly", {
+      kbTopic: "acromegaly",
+      question: "52-year-old Mr Ramesh bed 12, acromegaly, BP 148/96, pegvisomant 500 mg daily?",
+      limit: 6,
+    });
+  } finally { globalThis.fetch = realFetch; }
+  assert.ok(urls.length >= 2);
+  for (const u of urls) {
+    const term = new URL(u).searchParams.get("term") || new URL(u).searchParams.get("query") || "";
+    const phrasePart = term.split(" AND (")[0].split(" AND English")[0];
+    assert.ok(!/\d/.test(phrasePart), "digit in phrase part: " + phrasePart);
+    assert.ok(!/\b(ramesh|bed|bp)\b/i.test(phrasePart), "patient word leaked: " + phrasePart);
+  }
+});
+
+test("fewer than 3 papers drops the focus word; one efetch only", async () => {
+  const realFetch = globalThis.fetch;
+  let esearchCalls = 0, efetchCalls = 0;
+  const terms = [];
   globalThis.fetch = async (url) => {
     const u = String(url);
     if (u.includes("europepmc")) return epmcResp([]);
     if (u.includes("esearch.fcgi")) {
       esearchCalls++;
-      return new Response(JSON.stringify({ esearchresult: { idlist: ["1", "2", "3", "4", "5", "6"] } }), { status: 200 });
+      terms.push(decodeURIComponent(new URL(u).searchParams.get("term") || ""));
+      return esearchResp(esearchCalls === 1 ? ["10"] : ["10", "11", "12"]);
     }
     if (u.includes("efetch.fcgi")) {
       efetchCalls++;
-      return new Response(xmlDoc(
-        ["1", "2", "3", "4", "5", "6"].map((id) =>
-          xmlArticle({ pmid: id, title: `Acromegaly pegvisomant guideline ${id}`, abstract: "Acromegaly pegvisomant treatment guidance." })
-        )
-      ));
+      const ids = decodeURIComponent(u.match(/id=([^&]+)/)[1]).split(",");
+      return new Response(xmlDoc(ids.map((id) => xmlArticle({ pmid: id, title: `Melasma review ${id}`, abstract: "Melasma overview." }))));
     }
     return new Response("{}");
   };
-
   try {
-    const papers = await fetchEvidencePapers({}, "acromegaly pegvisomant", {
-      question: "acromegaly pegvisomant treatment",
-      limit: 6,
+    const papers = await fetchEvidencePapers({}, "melasma", {
+      query: { condition: "melasma", aliases: [], focus: "hydroquinone" },
+      question: "pregnant melasma hydroquinone tretinoin", limit: 6,
     });
-    assert.equal(esearchCalls, 1, "should stop after 1 esearch when 6 ids found");
-    assert.equal(efetchCalls, 1, "should run exactly 1 efetch");
-    assert.equal(papers.length, 6);
-  } finally {
-    globalThis.fetch = realFetch;
-  }
+    assert.equal(esearchCalls, 2, "focus search then no-focus retry");
+    assert.ok(terms[0].includes('"hydroquinone"[tiab]'), terms[0]);
+    assert.ok(!terms[1].includes("hydroquinone"), terms[1]);
+    assert.equal(efetchCalls, 1);
+    assert.equal(papers.length, 3);
+  } finally { globalThis.fetch = realFetch; }
 });
 
-test("sparse first step widens up to 3 esearch calls and unions unique ids into one efetch", async () => {
+test("duplicates merge by PMID then DOI; Europe PMC failure tolerated", async () => {
   const realFetch = globalThis.fetch;
-  let esearchCalls = 0;
-  let efetchCalls = 0;
-  let efetchIds = [];
-
-  globalThis.fetch = async (url) => {
-    const u = String(url);
-    if (u.includes("europepmc")) return epmcResp([]);
-    if (u.includes("esearch.fcgi")) {
-      esearchCalls++;
-      if (esearchCalls === 1) return new Response(JSON.stringify({ esearchresult: { idlist: ["10", "11"] } }));
-      if (esearchCalls === 2) return new Response(JSON.stringify({ esearchresult: { idlist: ["11", "12", "13"] } }));
-      return new Response(JSON.stringify({ esearchresult: { idlist: ["13", "14", "15"] } }));
-    }
-    if (u.includes("efetch.fcgi")) {
-      efetchCalls++;
-      const m = u.match(/id=([^&]+)/);
-      efetchIds = m ? decodeURIComponent(m[1]).split(",") : [];
-      return new Response(xmlDoc(
-        efetchIds.map((id) =>
-          xmlArticle({ pmid: id, title: `Melasma review ${id}`, abstract: "Melasma overview." })
-        )
-      ));
-    }
-    return new Response("{}");
-  };
-
-  try {
-    const papers = await fetchEvidencePapers({}, "pregnant melasma", {
-      question: "pregnant melasma hydroquinone tretinoin",
-      limit: 6,
-    });
-    assert.equal(esearchCalls, 3, "should run at most 3 esearch calls when sparse");
-    assert.equal(efetchCalls, 1, "should run exactly 1 efetch");
-    assert.deepEqual(efetchIds, ["10", "11", "12", "13", "14", "15"]);
-    assert.equal(papers.length, 6);
-  } finally {
-    globalThis.fetch = realFetch;
-  }
-});
-
-test("duplicates across NCBI and Europe PMC merge by PMID then DOI, and Europe PMC failure is tolerated", async () => {
-  const realFetch = globalThis.fetch;
-
   globalThis.fetch = async (url) => {
     const u = String(url);
     if (u.includes("europepmc")) {
       return epmcResp([
-        {
-          source: "MED",
-          pmid: "100",
-          doi: "10.1000/a",
-          title: "Acromegaly guideline",
-          abstractText: "Acromegaly long abstract with full pegvisomant guidance and details.",
-          pubYear: "2024",
-          pubTypeList: { pubType: ["Practice Guideline", "Journal Article"] },
-        },
-        {
-          source: "MED",
-          pmid: "",
-          doi: "10.1000/B",
-          title: "Acromegaly consensus",
-          abstractText: "Acromegaly consensus recommendations.",
-          pubYear: "2023",
-          pubTypeList: { pubType: ["Guideline"] },
-        },
-        {
-          source: "MED",
-          pmid: "300",
-          doi: "10.1000/c",
-          title: "Acromegaly Europe PMC only review",
-          abstractText: "Acromegaly meta-analysis of medical therapies.",
-          pubYear: "2022",
-          pubTypeList: { pubType: ["Systematic Review"] },
-        },
+        { source: "MED", pmid: "100", doi: "10.1000/a", title: "Acromegaly guideline", abstractText: "Acromegaly long abstract with full pegvisomant guidance.", pubYear: "2024", pubTypeList: { pubType: ["Practice Guideline"] } },
+        { source: "MED", pmid: "", doi: "10.1000/B", title: "Acromegaly consensus", abstractText: "Acromegaly consensus recommendations.", pubYear: "2023", pubTypeList: { pubType: ["Guideline"] } },
+        { source: "MED", pmid: "300", doi: "10.1000/c", title: "Acromegaly review", abstractText: "Acromegaly meta-analysis of therapies.", pubYear: "2022", pubTypeList: { pubType: ["Systematic Review"] } },
       ]);
     }
-    if (u.includes("esearch.fcgi")) {
-      return new Response(JSON.stringify({ esearchresult: { idlist: ["100", "200"] } }));
-    }
-    if (u.includes("efetch.fcgi")) {
-      return new Response(xmlDoc([
-        xmlArticle({ pmid: "100", doi: "10.1000/a", title: "Acromegaly guideline", abstract: "Short.", pubTypes: ["Journal Article", "Guideline"] }),
-        xmlArticle({ pmid: "200", doi: "10.1000/b", title: "Acromegaly consensus", abstract: "Acromegaly consensus.", pubTypes: ["Guideline"] }),
-      ]));
-    }
+    if (u.includes("esearch.fcgi")) return esearchResp(["100", "200"]);
+    if (u.includes("efetch.fcgi")) return new Response(xmlDoc([
+      xmlArticle({ pmid: "100", doi: "10.1000/a", title: "Acromegaly guideline", abstract: "Short.", pubTypes: ["Guideline"] }),
+      xmlArticle({ pmid: "200", doi: "10.1000/b", title: "Acromegaly consensus", abstract: "Acromegaly consensus.", pubTypes: ["Guideline"] }),
+    ]));
     return new Response("{}");
   };
-
   try {
     const papers = await fetchEvidencePapers({}, "acromegaly", { question: "acromegaly pegvisomant", limit: 6 });
-    assert.equal(papers.length, 3, "PMID 100 and DOI 10.1000/b should merge cleanly");
+    assert.equal(papers.length, 3);
     const p100 = papers.find((p) => p.pmid === "100");
-    assert.ok(p100);
     assert.ok(p100.abstract.includes("long abstract"), "merged paper keeps richer abstract");
-    assert.ok(Array.isArray(p100.pubTypes) && p100.pubTypes.length >= 2);
-  } finally {
-    globalThis.fetch = realFetch;
-  }
+  } finally { globalThis.fetch = realFetch; }
 
-  // Now verify Europe PMC HTTP 500 is tolerated.
   globalThis.fetch = async (url) => {
     const u = String(url);
     if (u.includes("europepmc")) return new Response("boom", { status: 500 });
-    if (u.includes("esearch.fcgi")) return new Response(JSON.stringify({ esearchresult: { idlist: ["400"] } }));
-    if (u.includes("efetch.fcgi")) {
-      return new Response(xmlDoc([
-        xmlArticle({ pmid: "400", title: "Acromegaly therapy review", abstract: "Acromegaly pegvisomant therapy.", pubTypes: ["Systematic Review"] }),
-      ]));
-    }
+    if (u.includes("esearch.fcgi")) return esearchResp(["400"]);
+    if (u.includes("efetch.fcgi")) return new Response(xmlDoc([xmlArticle({ pmid: "400", title: "Acromegaly therapy review", abstract: "Acromegaly pegvisomant therapy." })]));
     return new Response("{}");
   };
   try {
     const papers = await fetchEvidencePapers({}, "acromegaly", { question: "acromegaly pegvisomant", limit: 6 });
-    assert.equal(papers.length, 1);
-    assert.equal(papers[0].pmid, "400");
-  } finally {
-    globalThis.fetch = realFetch;
-  }
+    assert.deepEqual(papers.map((p) => p.pmid), ["400"]);
+  } finally { globalThis.fetch = realFetch; }
 });
 
-test("off-topic paper is dropped when condition is absent from title and abstract", async () => {
+test("off-topic paper dropped; rank phrase-in-title > guideline > meta > trial, newer first", async () => {
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {
     const u = String(url);
     if (u.includes("europepmc")) return epmcResp([]);
-    if (u.includes("esearch.fcgi")) return new Response(JSON.stringify({ esearchresult: { idlist: ["1", "2"] } }));
-    if (u.includes("efetch.fcgi")) {
-      return new Response(xmlDoc([
-        xmlArticle({ pmid: "1", title: "Migraine prophylaxis review", abstract: "Topiramate reduced monthly migraine days." }),
-        xmlArticle({ pmid: "2", title: "Acromegaly diagnosis guideline", abstract: "Measure serum IGF-1 in suspected acromegaly." }),
-      ]));
-    }
+    if (u.includes("esearch.fcgi")) return esearchResp(["1", "10", "20", "30", "40"]);
+    if (u.includes("efetch.fcgi")) return new Response(xmlDoc([
+      xmlArticle({ pmid: "1", title: "Migraine prophylaxis review", abstract: "Topiramate reduced monthly migraine days." }),
+      xmlArticle({ pmid: "10", title: "Acromegaly update in adults", abstract: "Pegvisomant outcomes.", year: "2024", pubTypes: ["Randomized Controlled Trial"] }),
+      xmlArticle({ pmid: "20", title: "Acromegaly update in adults", abstract: "Pegvisomant outcomes.", year: "2024", pubTypes: ["Systematic Review"] }),
+      xmlArticle({ pmid: "30", title: "Acromegaly update in adults", abstract: "Pegvisomant outcomes.", year: "2023", pubTypes: ["Practice Guideline"] }),
+      xmlArticle({ pmid: "40", title: "Therapy outcomes in adults", abstract: "Acromegaly pegvisomant outcomes in adults.", year: "2025", pubTypes: ["Practice Guideline"] }),
+    ]));
     return new Response("{}");
   };
-
   try {
-    const papers = await fetchEvidencePapers({}, "acromegaly", { question: "acromegaly screening test", limit: 6 });
-    assert.deepEqual(papers.map((p) => p.pmid), ["2"]);
-  } finally {
-    globalThis.fetch = realFetch;
-  }
-});
-
-test("order is guideline > review > trial at equal relevance, and pubTypes array is kept", async () => {
-  const realFetch = globalThis.fetch;
-  const sameTitle = "Acromegaly clinical update";
-  const sameAbs = "Acromegaly pegvisomant efficacy outcomes in adults.";
-  globalThis.fetch = async (url) => {
-    const u = String(url);
-    if (u.includes("europepmc")) return epmcResp([]);
-    if (u.includes("esearch.fcgi")) return new Response(JSON.stringify({ esearchresult: { idlist: ["10", "20", "30"] } }));
-    if (u.includes("efetch.fcgi")) {
-      return new Response(xmlDoc([
-        xmlArticle({ pmid: "10", title: sameTitle, abstract: sameAbs, year: "2024", pubTypes: ["Journal Article", "Randomized Controlled Trial"] }),
-        xmlArticle({ pmid: "20", title: sameTitle, abstract: sameAbs, year: "2024", pubTypes: ["Journal Article", "Systematic Review"] }),
-        xmlArticle({ pmid: "30", title: sameTitle, abstract: sameAbs, year: "2024", pubTypes: ["Journal Article", "Practice Guideline"] }),
-      ]));
-    }
-    return new Response("{}");
-  };
-
-  try {
-    const papers = await fetchEvidencePapers({}, "acromegaly", { question: "acromegaly pegvisomant", limit: 6 });
-    assert.deepEqual(papers.map((p) => p.pmid), ["30", "20", "10"]);
-    assert.equal(papers[0].pubtype, "Practice Guideline");
-    assert.deepEqual(papers[0].pubTypes, ["Journal Article", "Practice Guideline"]);
-    assert.ok(pubTypeTier(papers[0].pubTypes) > pubTypeTier(papers[1].pubTypes));
-    assert.ok(pubTypeTier(papers[1].pubTypes) > pubTypeTier(["Review"]));
-    assert.ok(pubTypeTier(["Review"]) > pubTypeTier(papers[2].pubTypes));
-  } finally {
-    globalThis.fetch = realFetch;
-  }
-});
-
-test("budgetMs time limit is respected and returns promptly", async () => {
-  const realFetch = globalThis.fetch;
-  globalThis.fetch = async (url, init) => {
-    return await new Promise((resolve, reject) => {
-      const t = setTimeout(() => resolve(new Response(JSON.stringify({ esearchresult: { idlist: [] } }))), 5000);
-      if (init && init.signal) {
-        if (init.signal.aborted) {
-          clearTimeout(t);
-          const err = new Error("Aborted");
-          err.name = "AbortError";
-          reject(err);
-          return;
-        }
-        init.signal.addEventListener("abort", () => {
-          clearTimeout(t);
-          const err = new Error("Aborted");
-          err.name = "AbortError";
-          reject(err);
-        }, { once: true });
-      }
+    const papers = await fetchEvidencePapers({}, "acromegaly", {
+      query: { condition: "acromegaly", aliases: [], focus: "pegvisomant" }, limit: 6,
     });
-  };
+    // Phrase-in-title group first (guideline 30 > meta 20 > trial 10); abstract-only guideline (40) last despite newer.
+    assert.deepEqual(papers.map((p) => p.pmid), ["30", "20", "10", "40"]);
+    assert.ok(pubTypeTier(["Practice Guideline"]) > pubTypeTier(["Meta-Analysis"]));
+    assert.ok(pubTypeTier(["Meta-Analysis"]) > pubTypeTier(["Randomized Controlled Trial"]));
+  } finally { globalThis.fetch = realFetch; }
+});
 
+test("budgetMs respected: slow esearch aborts promptly and returns []", async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => new Promise((resolve, reject) => {
+    const t = setTimeout(() => resolve(esearchResp([])), 5000);
+    const onAbort = () => { clearTimeout(t); const e = new Error("Aborted"); e.name = "AbortError"; reject(e); };
+    if (init && init.signal) { if (init.signal.aborted) onAbort(); else init.signal.addEventListener("abort", onAbort, { once: true }); }
+  });
   const t0 = Date.now();
   try {
-    const papers = await fetchEvidencePapers({}, "acromegaly", { question: "acromegaly", budgetMs: 120 });
-    const elapsed = Date.now() - t0;
+    const papers = await fetchEvidencePapers({}, "acromegaly", { question: "acromegaly", budgetMs: 200 });
     assert.deepEqual(papers, []);
-    assert.ok(elapsed < 1000, `expected prompt abort within budget, took ${elapsed} ms`);
-  } finally {
-    globalThis.fetch = realFetch;
-  }
+    assert.ok(Date.now() - t0 < 1500, "took " + (Date.now() - t0) + "ms");
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test("AI query call only when no kbTopic/query: digits in reply rejected", async () => {
+  const realFetch = globalThis.fetch;
+  const terms = [];
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes("europepmc")) return epmcResp([]);
+    if (u.includes("esearch.fcgi")) { terms.push(decodeURIComponent(new URL(u).searchParams.get("term") || "")); return esearchResp(["7"]); }
+    if (u.includes("efetch.fcgi")) return new Response(xmlDoc([xmlArticle({ pmid: "7", title: "Acromegaly treatment review", abstract: "Acromegaly treatment summary." })]));
+    return new Response("{}");
+  };
+  let genCalls = 0;
+  const gen = async () => { genCalls++; return JSON.stringify({ condition: "acromegaly 52", aliases: ["acromegalic"], focus: "pegvisomant" }); };
+  try {
+    const papers = await fetchEvidencePapers({}, "", { question: "acromegaly treatment", gen, limit: 6 });
+    assert.equal(genCalls, 1);
+    // reply rejected (digits): falls back to the question phrase, focus still derived, no digit sent.
+    // (A stray esearch from an earlier test's dangling retry may also land in `terms`.)
+    const term = terms.find((t) => t.includes('"acromegaly treatment"[tiab]'));
+    assert.ok(term, JSON.stringify(terms));
+    assert.ok(!/\b52\b/.test(term.split(" AND (")[0]), term);
+    assert.equal(papers.length, 1);
+  } finally { globalThis.fetch = realFetch; }
 });

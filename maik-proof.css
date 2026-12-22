@@ -75,6 +75,12 @@ body.v3-dark #maikSheet .maik-unsup{
   background:#f5ecdc;
   border-color:#d8be98;
 }
+#maikSheet .maik-cite-flag.is-partly{
+  font-size:10.5px;
+  color:#5b6b76;
+  background:#f4f6f7;
+  border-color:#d8e0e4;
+}
 #maikSheet button.maik-cite-flag{
   cursor:pointer;
   position:relative;
@@ -100,6 +106,12 @@ body.dark #maikSheet .maik-cite-flag.is-conflict,
 body.v3-dark #maikSheet .maik-cite-flag.is-conflict{
   background:rgba(245,158,11,.14);
   border-color:rgba(251,191,36,.34);
+}
+body.dark #maikSheet .maik-cite-flag.is-partly,
+body.v3-dark #maikSheet .maik-cite-flag.is-partly{
+  color:#9fb2c0;
+  background:#0D1D23;
+  border-color:rgba(255,255,255,.12);
 }
 body.dark #maikSheet button.maik-cite-flag:focus-visible,
 body.v3-dark #maikSheet button.maik-cite-flag:focus-visible{

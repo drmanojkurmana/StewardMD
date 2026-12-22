@@ -11,7 +11,7 @@ import {
   researchTopic,
   sourceOnTopic,
 } from "../functions/_research.js";
-import { fetchEvidencePapers, searchSteps } from "../functions/_maik_evidence.js";
+import { fetchEvidencePapers, resolveEvidenceQuery, buildEvidenceQuery } from "../functions/_maik_evidence.js";
 import { ncbiFetch, parsePubmedXml } from "../functions/_pubmed.js";
 import { stripIdentifiers } from "../functions/_deid.js";
 import { RUNWARE_DEFAULT_MODEL } from "../functions/_runware.js";
@@ -676,7 +676,12 @@ export async function runRetrievalBench(rows, opts = {}) {
     const topic = resolveTopic(row.q);
     const kw = researchKeywords(topic);
     const mustItems = Array.isArray(row.must) ? row.must : [];
-    const steps = searchMode === "new" ? searchSteps({ question: cleanQ, topic }) : (topic ? [topic] : []);
+    const steps = searchMode === "new"
+      ? await resolveEvidenceQuery(safeEnv, topic, { question: cleanQ }).then((r) => {
+          const q = buildEvidenceQuery(r, RESEARCH_PUBTYPE_FILTER);
+          return r.focus ? [q.pubmed] : [q.pubmedNoFocus];
+        }).catch(() => (topic ? [topic] : []))
+      : (topic ? [topic] : []);
     const t0 = Date.now();
     try {
       let rawPapers = [];

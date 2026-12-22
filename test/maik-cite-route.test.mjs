@@ -2,9 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const { onRequest } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
+const { sourceTitle } = await import(new URL("../functions/_maik_proof.js", import.meta.url));
 const ProofFlags = require("../maik-proof-flags.js");
 const MaiKProof = require("../maik-proof.js");
 
@@ -276,6 +278,87 @@ test("POST /api/ai/cite returns ok:false on judge failure and when MAIK_CITE='0'
   assert.deepEqual(failRes.data, { ok: false });
 });
 
+test("POST /api/ai/cite checks every [n]: multi-source sentence, partial shown cited", async () => {
+  const pkg = {
+    grounding: [{
+      diseaseId: "me_cfs", name: "ME CFS",
+      knowledge: [
+        { section: "management", text: "Energy management helps patients stay within their limits and avoid relapses.", source: { ref: "Source One" } },
+        { section: "management", text: "Activity pacing with rest breaks is advised for fatigue management.", source: { ref: "Source Two" } },
+        { section: "overview", text: "Sleep regularity may improve daytime functioning over several weeks.", source: { ref: "Source Three" } }
+      ]
+    }]
+  };
+  const answer = "Energy management helps patients avoid relapses. [1][2]\nSleep regularity may improve daytime functioning. [3]";
+  const { status, data } = await callCite(
+    { answer, question: "ME/CFS management", topic: "chronic fatigue syndrome", package: pkg },
+    {},
+    async (url) => {
+      const u = String(url);
+      if (u.includes("europepmc") || u.includes("eutils.ncbi")) {
+        if (u.includes("esearch")) return new Response(JSON.stringify({ esearchresult: { idlist: [] } }));
+        return new Response(JSON.stringify({ resultList: { result: [] } }));
+      }
+      if (u.includes("api.runware.ai")) {
+        return new Response(JSON.stringify({
+          choices: [{ message: { content: JSON.stringify({ r: [
+            { i: 1, s: 1, q: "Energy management helps patients stay within their limits", v: "supported" },
+            { i: 1, s: 2, q: "Activity pacing with rest breaks is advised", v: "partial" },
+            { i: 2, s: 3, q: "Sleep regularity may improve daytime functioning over several weeks", v: "partial" }
+          ] }) }, finish_reason: "stop" }]
+        }));
+      }
+      return new Response("{}");
+    }
+  );
+  assert.equal(status, 200);
+  assert.equal(data.ok, true);
+  assert.equal(data.sentences[0].status, "cited");
+  assert.deepEqual(data.sentences[0].sources, [1, 2], "both checked sources renumbered for the sentence");
+  assert.equal(data.sentences[1].status, "partial");
+  assert.equal(data.sentences[1].supported, true, "partial shown as cited");
+  assert.equal(data.sentences[1].warn, false);
+  assert.deepEqual(data.proofSources.map((s) => s.id), [1, 2, 3]);
+});
+
+test("POST /api/ai/cite splits >8 sentences into 2 parallel judge calls", async () => {
+  const words = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel", "india", "juliet"];
+  const sents = words.map((w) => "Pacing claim " + w + " helps fatigue levels daily.");
+  const kbText = sents.join(" ");
+  let judgeCalls = 0;
+  const { status, data } = await callCite(
+    {
+      answer: sents.join(" "),
+      question: "ME/CFS management", topic: "chronic fatigue syndrome",
+      package: { grounding: [{ diseaseId: "me_cfs", name: "ME CFS", knowledge: [{ section: "management", text: kbText, source: { ref: "Source One" } }] }] }
+    },
+    {},
+    async (url, init) => {
+      const u = String(url);
+      if (u.includes("europepmc") || u.includes("eutils.ncbi")) {
+        if (u.includes("esearch")) return new Response(JSON.stringify({ esearchresult: { idlist: [] } }));
+        return new Response(JSON.stringify({ resultList: { result: [] } }));
+      }
+      if (u.includes("api.runware.ai")) {
+        judgeCalls++;
+        const body = JSON.parse(init.body);
+        const userText = body.messages[1].content;
+        const lines = userText.split("\nSENTENCES\n")[1].split("\n").filter(Boolean);
+        const rows = lines.map((ln) => {
+          const m = /^(\d+)\.\s+(.*)$/.exec(ln);
+          return { i: Number(m[1]), s: 1, q: m[2].replace(/\s*\[[^\]]*\]\s*$/, ""), v: "supported" };
+        });
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ r: rows }) }, finish_reason: "stop" }] }));
+      }
+      return new Response("{}");
+    }
+  );
+  assert.equal(status, 200);
+  assert.equal(judgeCalls, 2, "two parallel judge calls for 10 sentences");
+  assert.equal(data.sentences.length, 10);
+  assert.ok(data.sentences.every((s) => s.status === "cited"), JSON.stringify(data.sentences.map((s) => s.status)));
+});
+
 test("client helpers: flag off default, late reply guard, warn/conflict helpers, KB title, Best evidence", () => {
   assert.equal(ProofFlags.defs().smd_maik_cite2.def, false);
   assert.equal(ProofFlags.cite2On(), false);
@@ -304,4 +387,22 @@ test("client helpers: flag off default, late reply guard, warn/conflict helpers,
   const beText = be.replace(/<[^>]+>/g, " ");
   assert.ok(beText.includes("Best evidence: Guideline"));
   assert.ok(!/\b(?:GRADE|proven)\b/i.test(beText));
+
+  // Partial verdict: cited sup plus a small "partly" note.
+  const fakeEl = () => ({ className: "", textContent: "", setAttribute() {} });
+  const fakeDoc = { createElement: () => fakeEl() };
+  const pNodes = MaiKProof.createCiteNodes(fakeDoc, 0, { supported: true, sources: [1], status: "partial" }, true);
+  assert.equal(pNodes.length, 2);
+  assert.equal(pNodes[0].textContent, "1");
+  assert.ok(pNodes[1].className.includes("is-partly"));
+  assert.equal(pNodes[1].textContent, "partly");
+  const cNodes = MaiKProof.createCiteNodes(fakeDoc, 0, { supported: true, sources: [1], status: "cited" }, true);
+  assert.equal(cNodes.length, 1, "no partly note on a fully cited sentence");
+
+  // Source link label: PubMed only with a pmid, otherwise "Open source".
+  const proofSrc = readFileSync(new URL("../maik-proof.js", import.meta.url), "utf8");
+  assert.ok(proofSrc.includes('src.pmid ? "Open on PubMed" : "Open source"'));
+
+  // Harrison/textbooks keep the existing neutral sourceTitle name.
+  assert.equal(sourceTitle("Harrison 22e", "harrison.pearl"), "Standard internal-medicine reference");
 });

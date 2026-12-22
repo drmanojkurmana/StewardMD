@@ -595,9 +595,16 @@
     var boost = g.diseaseId && _vecSections[g.diseaseId];
     var pri = function (s) { if (boost && s === boost) return -1; var i = PRIORITY.indexOf(s); return i < 0 ? 99 : i; };
     var byPri = g.knowledge.slice().sort(function (a, b) { return pri(a.section) - pri(b.section); }).slice(0, PER_DISEASE);
-    return { diseaseId: g.diseaseId, name: g.name, class: g.class,
+    var cite2 = false; try { cite2 = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()); } catch (e) {}
+    if (cite2) { // full record for cite2: management + workup chunks the priority trim drops, plus aliases
+      var extra = g.knowledge.filter(function (c) { return /^management/.test(c.section) || /investigation/.test(c.section); });
+      extra.forEach(function (c) { if (!byPri.some(function (k) { return k.text === c.text; })) byPri.push(c); });
+    }
+    var outGc = { diseaseId: g.diseaseId, name: g.name, class: g.class,
       knowledge: byPri.map(function (c) { return { section: c.section, text: c.text, source: c.source }; }),
       provenance: g.provenance, drugRefs: (g.drugRefs || []).slice(0, 12) };
+    if (cite2) outGc.aliases = SMD_ALIASES[g.diseaseId] || "";
+    return outGc;
   }
 
   // Assemble the compact, de-identified, citable grounding package. Only the
