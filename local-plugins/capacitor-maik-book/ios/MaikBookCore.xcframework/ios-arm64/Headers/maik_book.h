@@ -13,3 +13,8 @@ char *mb_open_vec(MaikBook *h, const char *path, uint32_t dims);
 char *mb_vec_search(const MaikBook *h, const char *req);
 void mb_free(char *s);
 void mb_close(MaikBook *h);
+/* Multi-source (flag smd_maik_kb_sources): JSON [["mbx","book"],...]. Added in Rust; header in both slices must match. */
+typedef struct MaikMultiBook MaikMultiBook;
+MaikMultiBook *mb_multi_open(const char *pairs_json, char **err);
+char *mb_multi_search(const MaikMultiBook *h, const char *req);
+void mb_multi_close(MaikMultiBook *h);

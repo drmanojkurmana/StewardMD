@@ -1421,7 +1421,31 @@
    * the On-phone search pack, so it is disabled, with the reason, until both are there.
    * Both are read when the app starts, so each sub-label says the change applies after a restart.
    */
+  function kbSourcesOn() { try { var S = window.SMD_MAIK_KB_SOURCES; return !!(S && S.sourcesOn && S.sourcesOn()); } catch (e) { return false; } }
+  function kbSourcesHTML() {
+    var S = window.SMD_MAIK_KB_SOURCES, KB = window.SMD_MAIK_KB_STORE;
+    if (!S) return "";
+    var pack = searchPackReady();
+    var rows = S.SOURCES.map(function (src) {
+      var st = src.isPack ? { installed: pack, downloading: false, frac: pack ? 1 : 0, err: null }
+        : (KB && KB.sourceState ? KB.sourceState(src.id) : { installed: false });
+      var rs = S.rowState(src, st);
+      var ticked = S.isTicked(src.id);
+      var btn = rs.status === "installed" && !src.isPack ? '<button class="smd-nav-btn" data-me-srcremove="' + src.id + '" style="margin:0;min-height:44px;flex:0 0 auto">Remove</button>'
+        : rs.status === "downloading" ? '<button class="smd-nav-btn" data-me-srccancel="' + src.id + '" style="margin:0;min-height:44px;flex:0 0 auto">Cancel</button>'
+        : rs.status === "error" ? '<button class="smd-nav-btn" data-me-srcretry="' + src.id + '" style="margin:0;min-height:44px;flex:0 0 auto">Retry</button>'
+        : !src.isPack ? '<button class="smd-nav-btn" data-me-srcdl="' + src.id + '" style="margin:0;min-height:44px;flex:0 0 auto">Download</button>' : "";
+      var meaningNote = src.id === "meaning" ? (S.meaningOn({ meaning: pack, standard: true, cancer: true, guidelines: !!(KB && KB.sourceState && KB.sourceState("guidelines").installed) }) ? " Meaning search is on." : " Meaning search needs this pack and Guidelines and textbooks on this phone.") : "";
+      return '<div class="smd-nav-row">' +
+        '<label style="display:flex;align-items:center;min-height:44px;min-width:44px"><input type="checkbox" data-me-src="' + src.id + '"' + (ticked ? " checked" : "") + ' aria-label="' + src.label + '"></label>' +
+        '<div class="smd-nav-rl"><div class="smd-nav-lbl">' + src.label + '</div>' +
+        '<div class="smd-nav-sub">' + src.sub + " " + rs.text + meaningNote + '</div></div>' + btn + '</div>';
+    }).join("");
+    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Knowledge Base sources">' +
+      '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Knowledge Base sources. Tick each one you want. MaiK searches every ticked source on this phone.</div>' + rows + '</div>';
+  }
   function bookExtrasHTML() {
+    if (kbSourcesOn()) return kbSourcesHTML();
     var onc = oncoBookOn(), pack = searchPackReady(), vec = bookVecOn(), canVec = onc && pack;
     function row(key, on, label, sub, disabled) {
       return '<div class="smd-nav-row">' +
@@ -1692,6 +1716,26 @@
         if (!ragLinked()) setRagLinked(true);   // picking a book means MaiK should read it (owner 2026-11-30)
         if (v === "std") { setOncoBook(false); setBookVec(false); } else if (v === "onco") setOncoBook(true);
         rerender(b, root);
+      });
+    });
+    root.querySelectorAll("[data-me-src]").forEach(function (el) {
+      el.addEventListener("change", function () { var S = window.SMD_MAIK_KB_SOURCES; if (S) S.setTicked(el.getAttribute("data-me-src"), !!el.checked); rerender(el, root); });
+    });
+    root.querySelectorAll("[data-me-srcdl],[data-me-srcretry]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-me-srcdl") || b.getAttribute("data-me-srcretry"), KB = window.SMD_MAIK_KB_STORE;
+        if (!KB || !KB.ensureSource) return;
+        b.disabled = true;
+        Promise.resolve(KB.ensureSource(id)).then(function () { toast("Knowledge Base source is on this phone."); }, function () { toast("Download failed. Tap Retry to try again."); }).then(function () { rerender(b, root); });
+      });
+    });
+    root.querySelectorAll("[data-me-srccancel]").forEach(function (b) {
+      b.addEventListener("click", function () { var KB = window.SMD_MAIK_KB_STORE; if (KB && KB.cancelSource) KB.cancelSource(b.getAttribute("data-me-srccancel")); rerender(b, root); });
+    });
+    root.querySelectorAll("[data-me-srcremove]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var KB = window.SMD_MAIK_KB_STORE; if (!KB || !KB.removeSource) return;
+        Promise.resolve(KB.removeSource(b.getAttribute("data-me-srcremove"))).then(function () { rerender(b, root); });
       });
     });
     root.querySelectorAll("[data-me-book]").forEach(function (b) {
@@ -2279,7 +2323,7 @@
     KEY_RAG_LINK: KEY_RAG_LINK, ragLinked: ragLinked, setRagLinked: setRagLinked, ragLinkHTML: ragLinkHTML,
     KEY_NEOPULSE: KEY_NEOPULSE, NEOPULSE_LABEL: NEOPULSE_LABEL, neopulseOn: neopulseOn, setNeopulse: setNeopulse, isNeoPulseMedical: isNeoPulseMedical,
     KEY_KB_ONCO: KEY_KB_ONCO, KEY_BOOK_VEC: KEY_BOOK_VEC, oncoBookOn: oncoBookOn, setOncoBook: setOncoBook,
-    bookVecOn: bookVecOn, setBookVec: setBookVec, bookExtrasHTML: bookExtrasHTML,
+    bookVecOn: bookVecOn, setBookVec: setBookVec, bookExtrasHTML: bookExtrasHTML, kbSourcesHTML: kbSourcesHTML, kbSourcesOn: kbSourcesOn,
     warmIfLocal: warmIfLocal,
     // Scheme package lookup and the disease-word spelling fix, shared with the Edge cards in home.js.
     schemeLookup: schemeLookup, schemePrice: schemePrice, fixTerm: fixTerm,
