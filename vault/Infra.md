@@ -272,3 +272,13 @@ route answers 404 `{error:"disabled"}`. Deliberately NOT a wrangler.toml var: pr
 text-binding cap, so the default lives in code and setting the switch needs a free binding. Uses the
 existing `FOLLOWCARE_PHI_KEY` (sealing) and `FIREBASE_SERVICE_ACCOUNT` (Firestore REST, recipient claims);
 rate limits use `CASES_KV` / `GHIS_KV` / `MAIK_KV` (first present). Collections `kx_*` are server-only.
+
+## WhatsApp: Meta Cloud API (built 2026-12-22)
+`FOLLOWCARE_WA_PROVIDER=meta` + the `META_WA_TOKEN` secret (permanent system-user token) send every WhatsApp message (sign-in
+codes, OPD queue, FollowCare, day close, ABDM codes) from "StewardMD by MaiKnowledge". Meta accepts approved templates only:
+the list, wording and phone number id are in `functions/_followcare_whatsapp.js` (`WA_TEMPLATES`).
+- Submit or check templates: `META_WA_TOKEN=... WABA_ID=... node scripts/wa-templates.mjs --submit` (or `--status`).
+- Delete `FOLLOWCARE_WA_URL` and `FOLLOWCARE_WA_BODY` before adding the token: Pages allows 128 bindings.
+- Until a template is approved its message fails and goes by SMS where an SMS template exists.
+- Templates are English only. "Sent" means Meta accepted it; delivery webhooks are not read.
+- Sign-in/ABDM codes use `smd_otp`, APPROVED in Meta 2026-12-22 (Authentication, copy-code, en); `scripts/wa-templates.mjs --submit` skips it. Template status 2026-12-22: smd_otp, smd_fc_update, smd_fc_medicine APPROVED, other smd_* PENDING, smd_staff_ambulance deleted in Meta (PHI); generic version submitted as smd_staff_ambulance_alert (deleted-name cooldown), PENDING. No patient data on WhatsApp: staff ambulance/day-close templates carry only a case reference / date, details stay in the app.
