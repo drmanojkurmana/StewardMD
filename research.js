@@ -647,6 +647,9 @@
   }
 
   SMD.api = { request: apiRequest, upload: apiUpload };
+  /* A tutorial reopened after the app was closed needs its practice server too,
+   * not only one launched in this session. research-tutorial.js loads first. */
+  if (typeof SMD.installTutorialApi === "function") SMD.installTutorialApi();
 
   /* Shared Phase 2 screen helpers (one escaping helper above, one date
    * formatter, one error banner, one download path). */
@@ -5515,6 +5518,11 @@
       }
       });
     }).catch(function (err) {
+      /* The real reason stays on screen; the slow-network card must not replace it. */
+      if (readyDone) return;
+      readyDone = true;
+      clearTimeout(readyTimer);
+      if (currentScreen !== startScreen) return;
       container.innerHTML = '<div class="rmd-p2-screen">' + errHtml(err) + '</div>';
     });
   }
