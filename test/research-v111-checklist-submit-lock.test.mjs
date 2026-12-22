@@ -45,3 +45,11 @@ test("v111 edited files contain zero literal em/en dashes", () => {
     assert.equal(/[\u2013\u2014]/.test(read(f)), false, `Found literal em/en dash in ${f}`);
   }
 });
+
+test("a manuscript number the author typed survives the clean-up of old made-up numbers", () => {
+  const src = read("research.js");
+  const fn = src.slice(src.indexOf("function withoutInventedIds"), src.indexOf("function renderReady"));
+  const clean = new Function(fn + "; return withoutInventedIds;")();
+  assert.equal(clean({ subId: "MS-2026-12345" }).subId, "");
+  assert.equal(clean({ subId: "MS-2026-12345", subIdTyped: true }).subId, "MS-2026-12345");
+});

@@ -7896,7 +7896,7 @@
   function applyThesisInstitutionalExtras(man, proj, baseExtras) {
     var extras = extendPlain(baseExtras || {});
     var ac = acadMod();
-    if (!ac) return extras;
+    if (!ac || extras.journalPackage) return extras;
     var pid = (proj && (proj.id || proj.serverId)) || (man && man.projectId) || st.projectId || "";
     var storedMeta = pid ? ac.readMeta(pid) : ac.cleanMeta({});
     var explicitMeta = (man && man._thesisMeta) || extras.thesisMeta || null;
@@ -8923,6 +8923,25 @@
     return out;
   }
 
+  /* Submit holds the author's latest statements, so they replace older ones in the paper. Anything else is kept. */
+  function reconcileDeclarations(sections, text) {
+    var topic = /^\W*(ethic|consent|funding|financial (support|disclosure)|compet|conflict|declaration of (interest|compet)|data (availab|sharing)|availability of data|(author|credit)\S* (author )?(contribut|statement)|use of (generative|artificial|ai)|ai use)/i;
+    var kept = [], extra = [], i, j, s, parts, dropped;
+    for (i = 0; i < (sections || []).length; i++) {
+      s = sections[i];
+      if (/declaration/i.test(String(s.id) + " " + String(s.heading)) && !topic.test(String(s.heading || ""))) {
+        parts = String(s.text || "").split(/\n+/);
+        dropped = false;
+        for (j = 0; j < parts.length; j++) {
+          if (!parts[j].trim()) continue;
+          dropped = topic.test(parts[j]) || /\[Author:/i.test(parts[j]) || (dropped && /fund|grant|conflict|competing|ethic|consent/i.test(parts[j]));
+          if (!dropped) extra.push(parts[j]);
+        }
+      } else if (!topic.test(String(s.heading || ""))) kept.push(s);
+    }
+    return kept.concat([{ id: "declarations", heading: "Declarations", level: 1, text: [text].concat(extra).join("\n") }]);
+  }
+
   /* One ZIP a doctor can upload from. Every statement is the author's own text. */
   function buildSubmissionZip(man, proj, records, opts) {
     var d = opts.details || {};
@@ -8944,8 +8963,7 @@
         else if (ethics.notRequired) ethics = [ethics.reason, consentText].filter(Boolean).join(" ");
         else if (!ethics.number && isCase) ethics = consentText;
         var decl = SUB.declarations({ funding: d.funding, conflicts: d.conflicts, ethics: ethics, dataAvailability: d.dataAvailability, aiUse: d.aiUse });
-        var hasDecl = (full.sections || []).some(function (x) { return /declaration|funding|competing|conflict/i.test(String(x.id) + " " + String(x.heading)) && String(x.text || "").trim(); });
-        if (!hasDecl) full = extendPlain(full, { sections: (full.sections || []).concat([{ id: "declarations", heading: "Declarations", level: 1, text: "Author contributions: " + d.credit + "\n" + decl.text }]) });
+        full = extendPlain(full, { sections: reconcileDeclarations(full.sections, "Author contributions: " + d.credit + "\n" + decl.text) });
         var reg = records.registration && (records.registration.ctriNumber || records.registration.number);
         var title = effectiveManTitle(full) || full.title || proj.title;
         var typeLabel = /thesis/i.test(proj.studyType || "") ? "Original article" : (proj.studyType || "");
@@ -8957,7 +8975,7 @@
         var enc = new G.TextEncoder();
         function doc(name, heading, text) { return { name: name, data: buildDocxBytes({ title: heading, sections: [{ id: "body", heading: "", text: text }] }, plain) }; }
         /* A journal package never carries the college thesis cover. */
-        var extras = extendPlain(got[0] || {}, { submissionMode: true, suppressDisclosure: true });
+        var extras = extendPlain(got[0] || {}, { submissionMode: true, suppressDisclosure: true, journalPackage: true });
         extras.academicStyle = extendPlain(extras.academicStyle || {}, { suppressDisclosure: true });
         var files = [
           { name: "1-manuscript.docx", data: buildDocxBytes(full, extras) },
@@ -8968,7 +8986,7 @@
         ];
         if (opts.checklistCsv) files.push({ name: "6-reporting-checklist.csv", data: enc.encode("\ufeff" + opts.checklistCsv) });
         var list = files.map(function (f) { return f.name; }).join("\n");
-        files.push({ name: "READ-ME-FIRST.txt", data: enc.encode("Journal: " + opts.journal + "\n\nUpload these files on the journal's website. ResearchMD has not sent them anywhere.\n\n" + list + "\n\nRead every file once before you upload it.\n") });
+        files.push({ name: "READ-ME-FIRST.txt", data: enc.encode("Journal: " + opts.journal + "\n\nUpload these files on the journal's website. ResearchMD has not sent them anywhere.\n\n" + list + "\n\nThe declarations in the manuscript are the answers you gave on Submit.\n\nRead every file once before you upload it.\n") });
         return { filename: SMD.p2.fileSlug(title, "manuscript") + "-submission-package.zip", bytes: zipStore(files), files: files };
       });
     });
@@ -12385,6 +12403,7 @@
     _evaluateSubmissionReadiness: evaluateSubmissionReadiness,
     _evaluateForSubmit: evaluateForSubmit,
     _buildSubmissionZip: buildSubmissionZip,
+    _reconcileDeclarations: reconcileDeclarations,
     _missingPaperParts: missingPaperParts,
     _manuscriptStudyDataBlock: manuscriptStudyDataBlock,
     _saveLocalManuscript: saveLocalManuscript,

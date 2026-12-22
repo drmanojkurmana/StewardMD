@@ -130,3 +130,11 @@ test("dedup: empty and singleton inputs produce no groups", () => {
   const one = dedupRecords([rec("only", { title: "Solo", authors: ["A B"], year: 2020 })]);
   assert.deepEqual(one, { groups: [], duplicatesRemoved: 0 });
 });
+test("a repeat of the same source record is a duplicate even with no DOI, author or year", () => {
+  const out = dedupRecords([
+    { id: "r1", source: "import:ris", externalId: "31234567", title: "Bare entry", authors: [], year: null, createdTs: 1 },
+    { id: "r2", source: "import:ris", externalId: "31234567#dup-ab12cd34", title: "Bare entry", authors: [], year: null, createdTs: 2 },
+    { id: "r3", source: "import:csv", externalId: "31234567", title: "Another source, same number", authors: [], year: null, createdTs: 3 },
+  ]);
+  assert.deepEqual(out.groups, [{ canonicalRecordId: "r1", memberIds: ["r1", "r2"] }]);
+});

@@ -107,7 +107,7 @@
       "#researchMD .rmd-ctri-screen .rmd-card { padding: 12px 14px; margin: 0; border-radius: 14px; }",
       "#researchMD .rmd-ctri-screen .rmd-compact-banner { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; font: 500 13px/1.35 var(--rmd-f); }",
       "#researchMD .rmd-ctri-screen .rmd-how { margin-top: 6px; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-ctri-screen .rmd-how summary { cursor: pointer; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
+      "#researchMD .rmd-ctri-screen .rmd-how summary { cursor: pointer; min-height: 44px; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
       "#researchMD .rmd-ctri-screen .rmd-how summary::-webkit-details-marker { display: none; }",
       "#researchMD .rmd-ctri-screen .rmd-how p { margin: 5px 0 0; color: var(--rmd-mut); }",
       "#researchMD .rmd-ctri-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }",

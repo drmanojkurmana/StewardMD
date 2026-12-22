@@ -4727,7 +4727,7 @@
   function withoutInventedIds(rec) {
     var out = {}, k;
     for (k in rec) if (Object.prototype.hasOwnProperty.call(rec, k)) out[k] = rec[k];
-    if (/^MS-2026-(\d{5}|RMD)$/.test(String(out.subId || ""))) out.subId = "";
+    if (!out.subIdTyped && /^MS-2026-(\d{5}|RMD)$/.test(String(out.subId || ""))) out.subId = "";
     if (/^10\.1000\/rmd\./.test(String(out.doi || ""))) out.doi = "";
     return out;
   }
@@ -5437,6 +5437,7 @@
       if (subIdEl) subIdEl.onchange = function () {
         var cur = SMD.tutorial.getPubStatus(proj.id) || {};
         cur.subId = String(this.value || "").replace(/^\s+|\s+$/g, "");
+        cur.subIdTyped = true;
         SMD.tutorial.setPubStatus(proj.id, cur);
       };
       var subBtn = container.querySelector('[data-rmd="submit-paper"]');
@@ -5471,6 +5472,7 @@
             status: "published",
             journal: curRec.journal || selJournal || "JAMA",
             subId: proj.tutorial ? (curRec.subId || ("MS-2026-" + String(Date.now()).slice(-5))) : (idEl ? String(idEl.value || "").replace(/^\s+|\s+$/g, "") : ""),
+            subIdTyped: !proj.tutorial,
             submittedAt: curRec.submittedAt || Date.now(),
             publishedAt: Date.now(),
             doi: proj.tutorial ? "10.1000/rmd." + keySlug + ".2026" : realDoi
