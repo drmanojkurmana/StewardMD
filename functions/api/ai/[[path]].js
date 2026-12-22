@@ -34,13 +34,15 @@
 // AI transport config. Selection ONLY via env.AI_PROVIDER ("vertex" [primary, default]
 // | "developer"). Model via env.GEMINI_MODEL (default MODEL_HARD_DEFAULT, gemini-3.1-flash-lite; a retiring
 // model named there is ignored, see envModel in _ai_usage.js).
-import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative } from "../../_runware.js";
+import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative, RUNWARE_DEFAULT_MODEL } from "../../_runware.js";
 import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
 import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, imageLimitMessage } from "../../_maik_images.js";
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
-import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
-import { fetchEvidencePapers, splitPassages, evidenceProof, ABSTRACT_MAX } from "../../_maik_evidence.js";
+import { buildSentenceProof, collectSources, stripFollowups } from "../../_maik_proof.js";
+import { fetchEvidencePapers, ABSTRACT_MAX } from "../../_maik_evidence.js";
+import { splitCited, evidenceStrength, answerStrength } from "../../_maik_cite.js";
+import { buildJudge, readJudge, extractQuotePassage, claimNeedsWarn } from "../../_maik_judge.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -218,7 +220,7 @@ function visionModel(env) { return envModel(env && env.VISION_MODEL, ACCURATE_MO
 // KV cache check (a cache hit must not burn a slot); normal web-research is remapped back to "maik"
 // in the gate block below so its prior behaviour is unchanged.
 const MODULE_FOR = {
-  explain: "maik", refine: "maik", route: "maik", research: "research", verify: "maik",
+  explain: "maik", refine: "maik", route: "maik", research: "research", verify: "maik", cite: "maik",
   imaging: "maik_case", correlate: "maik_case", evidence: "maik_case", summary: "summary",
   vision: "ocr", extract: "ocr", transcribe: "stt",
   // CliniX viva judging counts against the student "clinix" bucket (same as mode:"clinix-tutor" on
@@ -1346,6 +1348,222 @@ function routeMemPut(k, v) {
   } catch (e) {}
 }
 
+// Helper: true when a title/ref is only a generic placeholder rather than a real source name.
+function isGenericCiteTitle(t) {
+  const s = String(t || "").trim();
+  if (!s) return true;
+  return /^(?:stewardmd(?:\s+knowledge\s+base|\s+management\s+protocol|\s+clinical\s+protocol)?|clinical\s+reference|standard\s+internal[-\s]medicine\s+reference|harrison\.pearl|pearl|note|source|reference)$/i.test(s);
+}
+
+function cleanCiteTitle(title, ref) {
+  const r = String(ref || "").trim().replace(/\s*·.*$/, "").replace(/\.\s*$/, "").trim();
+  const t = String(title || "").trim();
+  if (r && !isGenericCiteTitle(r) && !/^(urgent|emergency|admit|refer|review|same-day|immediate|escalat|transfer)\b/i.test(r)) return r.slice(0, 140);
+  if (t && !isGenericCiteTitle(t)) return t.slice(0, 140);
+  return "StewardMD Knowledge Base";
+}
+
+const CITE_SOURCE_MAX = 3000;
+const CITE_MAX_SOURCES = 12;
+const CITE_MAX_SENTENCES = 40;
+const CITE_CACHE_TTL = 7 * 24 * 60 * 60;
+
+// Build KB source blocks from collectSources(pkg), plus stewardship notes and hospital overlay.
+function extractCiteKbSources(pkg) {
+  if (!pkg || typeof pkg !== "object") return [];
+  const byTitle = new Map();
+  const order = [];
+  function pushBlock(title, text, kind) {
+    const clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (clean.length < 8) return;
+    const t = String(title || "StewardMD Knowledge Base").trim() || "StewardMD Knowledge Base";
+    let entry = byTitle.get(t);
+    if (!entry) {
+      entry = { title: t, url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: kind || "kb", _parts: [], _seen: new Set() };
+      byTitle.set(t, entry);
+      order.push(entry);
+    }
+    const key = clean.slice(0, 120).toLowerCase();
+    if (entry._seen.has(key)) return;
+    entry._seen.add(key);
+    entry._parts.push(clean);
+  }
+
+  const collected = collectSources(pkg);
+  for (let i = 0; i < collected.length; i++) {
+    const src = collected[i];
+    if (!src || !Array.isArray(src.passages)) continue;
+    for (let j = 0; j < src.passages.length; j++) {
+      const p = src.passages[j];
+      if (!p || !p.text) continue;
+      pushBlock(cleanCiteTitle(src.title, p.ref), p.text, "kb");
+    }
+  }
+
+  // Antibiotic stewardship notes (matches FreeCheck.extractPackageSources).
+  const stw = (pkg.refs && Array.isArray(pkg.refs.stewardship)) ? pkg.refs.stewardship : [];
+  for (let i = 0; i < stw.length; i++) {
+    const s = stw[i];
+    if (!s) continue;
+    const stwTitle = cleanCiteTitle(s.title || s.source || "Antibiotic stewardship notes", "");
+    const chunks = [];
+    if (s.deescalation) chunks.push(String(s.deescalation));
+    if (Array.isArray(s.framework) && s.framework.length) chunks.push(s.framework.join(" "));
+    const regs = Array.isArray(s.regimens) ? s.regimens : [];
+    for (let j = 0; j < regs.length; j++) {
+      const ds = (regs[j] && Array.isArray(regs[j].drugs)) ? regs[j].drugs : [];
+      for (let k = 0; k < ds.length; k++) {
+        const d = ds[k];
+        if (d) chunks.push([d.drug, d.dose, d.route, d.frequency, d.duration].filter(Boolean).join(" "));
+      }
+    }
+    if (chunks.length) pushBlock(stwTitle, chunks.join(". "), "kb");
+  }
+
+  // Hospital overlay recommendation (matches FreeCheck.extractPackageSources).
+  const tr = pkg.treatment;
+  if (tr && tr.overlayApplied && tr.overlay && tr.overlay.recommendation) {
+    const ovRec = typeof tr.overlay.recommendation === "string"
+      ? tr.overlay.recommendation
+      : JSON.stringify(tr.overlay.recommendation);
+    const ovTitle = cleanCiteTitle(tr.overlay.title || tr.overlay.source || "Hospital protocol overlay", "");
+    pushBlock(ovTitle, ovRec, "kb");
+  }
+
+  return order.map((e) => ({
+    title: e.title,
+    url: "",
+    pmid: "",
+    site: "",
+    year: "",
+    pubtype: "",
+    pubTypes: [],
+    kind: e.kind,
+    text: e._parts.join(" ").slice(0, CITE_SOURCE_MAX)
+  })).filter((e) => e.text.length >= 8);
+}
+
+// Assemble judge reply into renumbered 1..n proofSources with excerpted passages only.
+function buildCiteResult(units, judgeSources, verdicts) {
+  const oldToNew = new Map();
+  const proofSources = [];
+  const strengthSources = [];
+  const seenPassages = new Map();
+
+  const sentences = units.map((u, i) => {
+    const v = verdicts[i] || { status: "uncited", source: 0, quote: "" };
+    if ((v.status === "cited" || v.status === "conflict") && v.source >= 1 && v.source <= judgeSources.length) {
+      let newId = oldToNew.get(v.source);
+      const src = judgeSources[v.source - 1];
+      if (!newId) {
+        newId = proofSources.length + 1;
+        oldToNew.set(v.source, newId);
+        const st = evidenceStrength(src);
+        const cleanStrength = st ? st.label : (src.kind === "kb" && isGenericCiteTitle(src.title) ? "StewardMD Knowledge Base" : "");
+        proofSources.push({
+          id: newId,
+          title: src.title,
+          url: src.url || "",
+          pmid: src.pmid || "",
+          site: src.site || "",
+          year: src.year || "",
+          strength: cleanStrength,
+          passages: []
+        });
+        strengthSources.push({
+          id: newId,
+          title: src.title,
+          pubtype: src.pubtype || "",
+          pubTypes: Array.isArray(src.pubTypes) ? src.pubTypes : []
+        });
+        seenPassages.set(newId, new Set());
+      }
+      const psg = extractQuotePassage(src.text, v.quote);
+      const target = proofSources[newId - 1];
+      const seenSet = seenPassages.get(newId);
+      if (psg && target && !seenSet.has(psg) && target.passages.length < 6) {
+        seenSet.add(psg);
+        target.passages.push({ text: psg });
+      }
+      const isCited = v.status === "cited";
+      return {
+        text: u.text,
+        sources: [newId],
+        supported: isCited,
+        status: v.status,
+        warn: !isCited
+      };
+    }
+    return {
+      text: u.text,
+      sources: [],
+      supported: false,
+      status: "uncited",
+      warn: claimNeedsWarn(u.text)
+    };
+  });
+
+  const strength = answerStrength({ sentences, sources: strengthSources });
+  return { sentences, proofSources, strength };
+}
+
+// Run the second-pass citation judge via Runware (Luna, temp 0, JSON, reasoning none) or gen fallback.
+async function runCiteJudge(env, sources, sentTexts, opts) {
+  opts = opts || {};
+  const judge = buildJudge(sources, sentTexts);
+  const useRunware = providerOrder(env)[0] === "runware" && runwareAvailable(env);
+  let replyText = "";
+  let usedModel = "";
+  let tok = null;
+
+  if (useRunware) {
+    const rw = await runwareGenerate(env, [{ text: judge.user }], {
+      model: RUNWARE_DEFAULT_MODEL,
+      system: judge.system,
+      temperature: 0,
+      maxTokens: judge.maxTokens,
+      json: true,
+      thinking: false,
+      timeoutMs: 15000
+    });
+    if (!rw || rw.status >= 400 || !rw.data || rw.data.error) return { ok: false };
+    usedModel = rw.model || RUNWARE_DEFAULT_MODEL;
+    const ch = rw.data.candidates && rw.data.candidates[0];
+    const parts = (ch && ch.content && ch.content.parts) || [];
+    replyText = parts.map((p) => (p && p.text) || "").join("");
+    const um = rw.data.usageMetadata || null;
+    if (um) {
+      tok = {
+        inTok: Number(um.promptTokenCount) || estTokens(judge.system.length + judge.user.length),
+        outTok: Number(um.candidatesTokenCount) || estTokens(replyText.length),
+        thoughtsTok: Number(um.thoughtsTokenCount) || 0
+      };
+    }
+  } else {
+    if (typeof opts.gen !== "function") return { ok: false };
+    replyText = await opts.gen([{ text: judge.user }], judge.maxTokens, {
+      system: judge.system,
+      temperature: 0,
+      json: true,
+      noTier: true,
+      timeoutMs: 15000
+    });
+    usedModel = (opts.meta && opts.meta.model) || modelId(env);
+    tok = opts.tokens ? opts.tokens(judge.system.length + judge.user.length, replyText) : null;
+  }
+
+  if (opts.gate && opts.recordUsage) {
+    try {
+      const usageTok = tok || { inTok: estTokens(judge.system.length + judge.user.length), outTok: estTokens(String(replyText || "").length) };
+      await opts.recordUsage(opts.gate, { ...usageTok, model: usedModel, status: "success", noCount: true });
+    } catch (e) {}
+  }
+
+  if (!String(replyText || "").trim()) return { ok: false };
+  const verdicts = readJudge(replyText, sources, sentTexts);
+  return { ok: true, verdicts };
+}
+
 export async function onRequest(context) {
   const _reqT0 = Date.now();   // request entry — lets headMs separate OUR pre-branch work from network
   // No header stripping needed: identify() (functions/_usage.js) takes a Cf-Access identity only from a
@@ -1817,7 +2035,7 @@ export async function onRequest(context) {
     });
   }
   // prep-qgen calls Anthropic, not Gemini: it answers its own "not-configured" (functions/_prep-qgen.js qgenConfig).
-  if (!enabled && seg !== "prep-qgen" && seg !== "verify") return json({ error: "ai-disabled", enabled: false }, 200);  // client falls back to rule-based
+  if (!enabled && seg !== "prep-qgen" && seg !== "verify" && seg !== "cite") return json({ error: "ai-disabled", enabled: false }, 200);  // client falls back to rule-based
 
   // Related figures under a MaiK answer (owner, 2026-09-18): a SEARCH step, not a model call.
   // TinyFish finds trusted pages for the topic, functions/_figures.js picks the figure each page is
@@ -1849,7 +2067,7 @@ export async function onRequest(context) {
    * keyed by the client-supplied X-SMD-Device, which a script can rotate per request; this bounds
    * one address. Generous (a hospital NAT is many doctors) and fails OPEN when KV is unavailable.
    * Verified Firebase / Cloudflare Access callers are never counted here. */
-  if ((seg === "explain" || seg === "research") && request.method === "POST" && !(await cfAccessEmail(request, env)) && !(await verifiedClaimsFor(request, env))) {
+  if ((seg === "explain" || seg === "research" || seg === "cite") && request.method === "POST" && !(await cfAccessEmail(request, env)) && !(await verifiedClaimsFor(request, env))) {
     const _lim = Number(env.MAIK_GUEST_BURST_PER_MIN) > 0 ? Number(env.MAIK_GUEST_BURST_PER_MIN) : 20;
     const _b = await hitLimit(usageKv(env), "gburst", clientIp(request), _lim, 60, typeof context.waitUntil === "function" ? context.waitUntil.bind(context) : null);
     if (!_b.ok) return json({ error: "quota", reason: "rate", message: "Too many requests from this network. Please wait a minute and try again." }, 429);
@@ -1922,7 +2140,7 @@ export async function onRequest(context) {
      * but never consume or get blocked by the question cap. For /explain the count is DEFERRED and
      * committed only when an answer is actually generated (_countQuestion), so a cache hit or a failed
      * generation never uses up one of the doctor's questions. */
-    const _skipCap = seg === "refine" || seg === "route" || seg === "verify" || (seg === "explain" && !!(body && body.tier === 2 && body.priorLead)) || (seg === "research" && !!(body && body.snippetsOnly));
+    const _skipCap = seg === "refine" || seg === "route" || seg === "verify" || seg === "cite" || (seg === "explain" && !!(body && body.tier === 2 && body.priorLead)) || (seg === "research" && !!(body && body.snippetsOnly));
     const _capped = _mod && !_isEvidReview && !_skipCap && seg !== "prep-generate" && seg !== "prep-teach" && seg !== "prep-qgen";
     const _whoP = _capped ? identify(request, env) : null;
     // Owner check runs alongside the others so the exemption costs no extra wall time. checkQuota
@@ -2423,6 +2641,101 @@ export async function onRequest(context) {
       const v = freeCheckAnswer(String(body.text || "").slice(0, 16000), vpkg, { allowEmptySources: true });
       return json(v);
     }
+    if (seg === "cite" && request.method === "POST") {
+      if (String(env.MAIK_CITE || "") === "0") return json({ ok: false });
+      try {
+        const answer = String(body.answer || "").slice(0, 24000);
+        if (!answer.trim()) return json({ ok: false });
+        const rawQ = String(body.question || "").slice(0, 500);
+        const rawTopic = String(body.topic || "").slice(0, 200);
+        if (firewallBlock(rawQ) || firewallBlock(rawTopic)) return json({ ok: false });
+        const cpkg = (body.package && typeof body.package === "object") ? body.package : {};
+
+        // Same rate/budget gate as /explain without counting a question against the doctor's cap.
+        const gate = await checkQuota(env, request, "router");
+        if (!gate.ok) return json({ ok: false });
+
+        const units = splitCited(answer).slice(0, CITE_MAX_SENTENCES);
+        if (!units.length) return json({ ok: true, sentences: [], proofSources: [], strength: null });
+
+        const kbSources = extractCiteKbSources(cpkg);
+        // PubMed receives only the matched topic or researchTopic(stripIdentifiers(question)), never digits or raw text.
+        const cleanTopic = rawTopic ? stripIdentifiers(rawTopic) : "";
+        const cleanQ = stripIdentifiers(rawQ);
+        let pubmedTopic = cleanTopic || stripIdentifiers(researchTopic(cleanQ, []));
+        pubmedTopic = String(pubmedTopic || "").replace(/\b\d+(?:\.\d+)?\b/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+
+        let papers = [];
+        if (pubmedTopic) {
+          try {
+            papers = await fetchEvidencePapers(env, pubmedTopic, {
+              question: pubmedTopic,
+              kbTopic: pubmedTopic,
+              limit: 6,
+              budgetMs: 5000
+            });
+          } catch (e) { papers = []; }
+        }
+        const paperSources = (Array.isArray(papers) ? papers : []).map((c) => {
+          const abs = String((c && c.abstract) || "").trim().slice(0, CITE_SOURCE_MAX);
+          if (!abs) return null;
+          return {
+            title: String(c.title || "PubMed reference").slice(0, 200),
+            url: c.url ? String(c.url) : "",
+            pmid: c.pmid ? String(c.pmid) : "",
+            site: c.journal ? String(c.journal) : "PubMed",
+            year: c.year ? String(c.year) : "",
+            pubtype: c.pubtype ? String(c.pubtype) : "",
+            pubTypes: Array.isArray(c.pubTypes) ? c.pubTypes : [],
+            kind: "paper",
+            text: abs
+          };
+        }).filter(Boolean);
+
+        const maxKb = Math.min(kbSources.length, paperSources.length ? Math.max(0, CITE_MAX_SOURCES - Math.min(paperSources.length, 6)) : CITE_MAX_SOURCES);
+        const judgeSources = kbSources.slice(0, maxKb).concat(paperSources).slice(0, CITE_MAX_SOURCES);
+        if (!judgeSources.length) {
+          const noSrcSents = units.map((u) => ({
+            text: u.text,
+            sources: [],
+            supported: false,
+            status: "uncited",
+            warn: claimNeedsWarn(u.text)
+          }));
+          return json({ ok: true, sentences: noSrcSents, proofSources: [], strength: null });
+        }
+
+        const hasDx = !!(cpkg.reasoning && Array.isArray(cpkg.reasoning.differential) && cpkg.reasoning.differential.length);
+        const hasPt = !!(cpkg.patientCase && typeof cpkg.patientCase === "object" && Object.keys(cpkg.patientCase).length > 0);
+        const canCache = !hasDx && !hasPt && cacheEligibleCtx(cpkg);
+        const store = usageKv(env);
+        let cacheKey = null;
+        if (store && canCache) {
+          try {
+            const stableIds = judgeSources.map((s) => s.pmid ? ("pmid:" + s.pmid) : (s.url ? ("url:" + s.url) : ("kb:" + s.title + ":" + s.text.slice(0, 60)))).sort().join(",");
+            cacheKey = "maik:cite:v1:" + (await sha256hex(answer.trim() + "|" + stableIds));
+            const hit = await store.get(cacheKey, "json");
+            if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
+              return json({ ok: true, sentences: hit.sentences, proofSources: hit.proofSources || [], strength: hit.strength || null });
+            }
+          } catch (e) { cacheKey = null; }
+        }
+
+        const jOut = await runCiteJudge(env, judgeSources, units.map((u) => u.text), {
+          gate, gen, meta: _gm, tokens, recordUsage
+        });
+        if (!jOut || !jOut.ok) return json({ ok: false });
+
+        const result = buildCiteResult(units, judgeSources, jOut.verdicts);
+        const payload = { ok: true, sentences: result.sentences, proofSources: result.proofSources, strength: result.strength };
+        if (store && canCache && cacheKey) {
+          _later(store.put(cacheKey, JSON.stringify(payload), { expirationTtl: CITE_CACHE_TTL }));
+        }
+        return json(payload);
+      } catch (e) {
+        return json({ ok: false });
+      }
+    }
     if (seg === "refine" || seg === "route") {
       // MaiK V3 — UNIVERSAL MEDICAL SEMANTIC ROUTER. A cheap Vertex-Flash call that parses the medical
       // MEANING of ANY query (abbreviation, acronym, eponym, brand, code, shorthand, typo, BrE/AmE)
@@ -2725,7 +3038,13 @@ export async function onRequest(context) {
             let used = 0, limit = 2;
             try { const mq = await checkModuleQuota(env, store, "research", usageKeyFor(await identify(request, env)), Date.now()); used = mq.used || 0; limit = mq.limit != null ? mq.limit : 2; } catch (e) {}
             const cachedOut = { text: hit.text, mode: "evidence-review", sources: hit.sources || [], cached: true, usage: { module: "research", used: used, limit: limit } };
-            if (evProofOn) { cachedOut.sentences = hit.sentences || []; cachedOut.proofSources = hit.proofSources || []; }
+            if (evProofOn) {
+              if (Array.isArray(hit.sentences)) {
+                cachedOut.sentences = hit.sentences;
+                cachedOut.proofSources = hit.proofSources || [];
+                if (hit.strength) cachedOut.strength = hit.strength;
+              }
+            }
             return json(cachedOut);
           }
         }
@@ -2785,13 +3104,40 @@ export async function onRequest(context) {
         catch (e) { try { console.warn("[ai] evidence-review-failed", String(e && e.message || e).slice(0, 200)); } catch (_e) {} try { await recordUsage(gate, { inTok: inTok, outTok: 0, status: "failed" }); } catch (x) {} return json({ error: "research-failed", mode: "evidence-review" }, 502); }
         try { await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" }); } catch (e) {}
         if (evProofOn) {
-          const evSources = cites.map(function (c, i) {
-            const abs = String(c.abstract || "").trim().slice(0, ABSTRACT_MAX);
-            return { n: i + 1, title: c.title, url: c.url, site: c.journal || "PubMed", year: c.year, pmid: c.pmid, pubtype: c.pubtype, passages: abs ? splitPassages(abs) : [] };
-          });
-          const proof = evidenceProof(text, evSources);
-          if (store && text) { try { await store.put(cacheKey, JSON.stringify({ text: text, sources: sources, sentences: proof.sentences, proofSources: proof.proofSources, ts: Date.now() }), { expirationTtl: 7 * 24 * 60 * 60 }); } catch (e) {} }
-          return json({ text: text, mode: "evidence-review", sources: sources, sentences: proof.sentences, proofSources: proof.proofSources, cached: false, usage: { module: "research", used: usedNow, limit: capNow } });
+          let evResult = null;
+          try {
+            const evJudgeSources = cites.map(function (c) {
+              const abs = String(c.abstract || "").trim().slice(0, ABSTRACT_MAX);
+              if (!abs) return null;
+              return {
+                title: c.title,
+                url: c.url,
+                site: c.journal || "PubMed",
+                year: c.year,
+                pmid: c.pmid,
+                pubtype: c.pubtype,
+                pubTypes: Array.isArray(c.pubTypes) ? c.pubTypes : [],
+                kind: "paper",
+                text: abs
+              };
+            }).filter(Boolean).slice(0, CITE_MAX_SOURCES);
+            const evUnits = splitCited(text).slice(0, CITE_MAX_SENTENCES);
+            if (evJudgeSources.length && evUnits.length) {
+              const jOut = await runCiteJudge(env, evJudgeSources, evUnits.map((u) => u.text), {
+                gate, gen, meta: _gm, tokens, recordUsage
+              });
+              if (jOut && jOut.ok) {
+                evResult = buildCiteResult(evUnits, evJudgeSources, jOut.verdicts);
+              }
+            }
+          } catch (e) { evResult = null; }
+          if (evResult) {
+            if (store && text) { try { await store.put(cacheKey, JSON.stringify({ text: text, sources: sources, sentences: evResult.sentences, proofSources: evResult.proofSources, strength: evResult.strength, ts: Date.now() }), { expirationTtl: 7 * 24 * 60 * 60 }); } catch (e) {} }
+            return json({ text: text, mode: "evidence-review", sources: sources, sentences: evResult.sentences, proofSources: evResult.proofSources, strength: evResult.strength, cached: false, usage: { module: "research", used: usedNow, limit: capNow } });
+          }
+          // Judge failed or had no abstracts: omit sentences so the app renders today's plain reference list.
+          if (store && text) { try { await store.put(cacheKey, JSON.stringify({ text: text, sources: sources, ts: Date.now() }), { expirationTtl: 7 * 24 * 60 * 60 }); } catch (e) {} }
+          return json({ text: text, mode: "evidence-review", sources: sources, cached: false, usage: { module: "research", used: usedNow, limit: capNow } });
         }
         // (5) Cache the synthesized answer (~7-day TTL) so a repeat is free AND slot-free.
         if (store && text) { try { await store.put(cacheKey, JSON.stringify({ text: text, sources: sources, ts: Date.now() }), { expirationTtl: 7 * 24 * 60 * 60 }); } catch (e) {} }

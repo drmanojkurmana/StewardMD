@@ -18,10 +18,10 @@
   font-variant-numeric:tabular-nums;
   border-radius:3px;
 }
-#maikSheet .maik-proof-cite + .maik-proof-cite{
+#maikSheet .maik-proof-cite.is-cont{
   margin-left:0;
 }
-#maikSheet .maik-proof-cite + .maik-proof-cite::before{
+#maikSheet .maik-proof-cite.is-cont::before{
   content:",";
   color:var(--mk-mut,#5b6b7c);
   font-weight:500;
@@ -55,6 +55,69 @@ body.v3-dark #maikSheet .maik-unsup{
   color:#9fb2c0;
   background:#0D1D23;
   border-color:rgba(255,255,255,.12);
+}
+
+/* 2b. Cite2 amber markers ("Check source" / "Source disagrees") and pending state */
+#maikSheet .maik-cite-flag{
+  display:inline-flex;
+  align-items:center;
+  margin-left:5px;
+  padding:1px 7px;
+  border-radius:6px;
+  font:600 11.5px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:#7c4a12;
+  background:#faf7f2;
+  border:1px solid #e8d9c3;
+  white-space:nowrap;
+  vertical-align:baseline;
+}
+#maikSheet .maik-cite-flag.is-conflict{
+  background:#f5ecdc;
+  border-color:#d8be98;
+}
+#maikSheet button.maik-cite-flag{
+  cursor:pointer;
+  position:relative;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#maikSheet button.maik-cite-flag::after{
+  content:"";
+  position:absolute;
+  inset:-12px -4px;
+}
+#maikSheet button.maik-cite-flag:focus-visible{
+  outline:2px solid #7c4a12!important;
+  outline-offset:2px;
+}
+body.dark #maikSheet .maik-cite-flag,
+body.v3-dark #maikSheet .maik-cite-flag{
+  color:#fcd34d;
+  background:rgba(245,158,11,.10);
+  border-color:rgba(251,191,36,.24);
+}
+body.dark #maikSheet .maik-cite-flag.is-conflict,
+body.v3-dark #maikSheet .maik-cite-flag.is-conflict{
+  background:rgba(245,158,11,.14);
+  border-color:rgba(251,191,36,.34);
+}
+body.dark #maikSheet button.maik-cite-flag:focus-visible,
+body.v3-dark #maikSheet button.maik-cite-flag:focus-visible{
+  outline-color:#fcd34d!important;
+}
+#maikSheet .maik-cite-pending{
+  display:flex;
+  align-items:center;
+  min-height:47px;
+  padding:8px 2px;
+}
+#maikSheet .maik-cite-pending-tx{
+  font:500 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:var(--mk-mut,#4b5c6e);
+}
+body.dark #maikSheet .maik-cite-pending-tx,
+body.v3-dark #maikSheet .maik-cite-pending-tx{
+  color:#9bb0bd;
 }
 
 /* 3. Sources trigger row under answer */
@@ -338,10 +401,28 @@ body.v3-dark .maik-proof-sheet{
   color:var(--mp-mut);
   overflow-wrap:anywhere;
 }
+.maik-proof-counts{
+  margin-top:4px;
+  font:500 12px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--mp-mut);
+}
+.maik-proof-badge{
+  align-self:flex-start;
+  display:inline-flex;
+  align-items:center;
+  margin-top:4px;
+  padding:2px 7px;
+  border-radius:6px;
+  border:1px solid var(--mp-bd);
+  background:var(--mp-tsoft);
+  color:var(--mp-teal);
+  font:600 11.5px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
 .maik-proof-ext{
   display:inline-flex;
   align-items:center;
-  min-height:44px;
+  min-height:47px;
   margin-top:4px;
   padding:0 2px;
   border-radius:6px;

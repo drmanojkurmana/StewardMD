@@ -5,10 +5,13 @@ import os from "node:os";
 import path from "node:path";
 import {
   DEFAULT_LIMIT,
+  EVPROOF_PROMPT_ABSTRACT_CHARS,
   abstractHasMust,
+  abstractNamesPageCondition,
   buildAnswerEnv,
   checkSpendGuard,
   estimateCostUsd,
+  estimatePlannedCostUsd,
   formatAnswerSummary,
   formatRetrievalSummary,
   isHinglish,
@@ -19,6 +22,7 @@ import {
   runRetrievalBench,
   scoreWithRewardPy,
   selectQuestions,
+  splitDataset,
   summarizeAnswers,
   summarizeRetrieval,
 } from "../scripts/maik-online-bench.mjs";
@@ -70,6 +74,8 @@ function xmlArticle(pmid, title, abstractText) {
 test("parseArgs parses defaults and explicit flags", () => {
   const def = parseArgs([]);
   assert.equal(def.mode, "retrieval");
+  assert.equal(def.search, "new");
+  assert.equal(def.split, "all");
   assert.equal(def.limit, DEFAULT_LIMIT);
   assert.equal(def.n, null);
   assert.equal(def.seed, null);
@@ -79,6 +85,8 @@ test("parseArgs parses defaults and explicit flags", () => {
 
   const parsed = parseArgs([
     "--mode", "answer",
+    "--search", "old",
+    "--split", "dev",
     "--n", "10",
     "--seed", "42",
     "--limit", "8",
@@ -88,6 +96,8 @@ test("parseArgs parses defaults and explicit flags", () => {
     "--out", "out.json",
   ]);
   assert.equal(parsed.mode, "answer");
+  assert.equal(parsed.search, "old");
+  assert.equal(parsed.split, "dev");
   assert.equal(parsed.n, 10);
   assert.equal(parsed.seed, 42);
   assert.equal(parsed.limit, 8);
@@ -97,6 +107,8 @@ test("parseArgs parses defaults and explicit flags", () => {
   assert.equal(parsed.out, "out.json");
 
   assert.throws(() => parseArgs(["--mode", "invalid"]), /Invalid --mode/);
+  assert.throws(() => parseArgs(["--search", "bogus"]), /Invalid --search/);
+  assert.throws(() => parseArgs(["--split", "half"]), /Invalid --split/);
   assert.throws(() => parseArgs(["--n", "0"]), /Invalid --n/);
   assert.throws(() => parseArgs(["--limit", "-2"]), /Invalid --limit/);
   assert.throws(() => parseArgs(["--max-usd", "0"]), /Invalid --max-usd/);
@@ -163,7 +175,7 @@ test("retrieval mode runs with stubbed fetch and counts failures explicitly", as
         FIXTURE_ROWS[1],
         FIXTURE_ROWS[2],
       ],
-      { limit: 6 }
+      { limit: 6, search: "old" }
     );
 
     assert.equal(res.rows.length, 3);
@@ -339,4 +351,22 @@ test("summary maths, abstract matching and buildAnswerEnv", () => {
   assert.equal(ansSum.overall.meanQuestionSentenceSupportShare, 0.75);
   assert.equal(ansSum.overall.medianMs, 200);
   assert.equal(ansSum.estSpentUsd, 0.003);
+
+  // Split dataset partitions cleanly without overlap.
+  const ten = Array.from({ length: 10 }, (_, i) => ({ qid: `s${i}` }));
+  const dev = splitDataset(ten, "dev", 42).map((r) => r.qid);
+  const held = splitDataset(ten, "held", 42).map((r) => r.qid);
+  assert.equal(dev.length, 5);
+  assert.equal(held.length, 5);
+  assert.equal(new Set([...dev, ...held]).size, 10);
+
+  // Page condition matching derives simple UK/US and acronym synonyms from page slug.
+  assert.equal(abstractNamesPageCondition("Management of PPH in adults.", "postpartum-haemorrhage-india"), true);
+  assert.equal(abstractNamesPageCondition("Migraine prophylaxis guidance.", "postpartum-haemorrhage-india"), false);
+
+  // Planned cost with evproof accounts for 6 x 3,000 abstract characters in prompt.
+  const cOff = estimatePlannedCostUsd([{ q: "acromegaly" }], { evproof: false, model: "openai:gpt@6-luna" });
+  const cOn = estimatePlannedCostUsd([{ q: "acromegaly" }], { evproof: true, model: "openai:gpt@6-luna" });
+  const expectedDelta = (EVPROOF_PROMPT_ABSTRACT_CHARS / 4 / 1e6) * 0.10;
+  assert.ok(cOn - cOff >= expectedDelta - 1e-6, `expected evproof cost delta >= ${expectedDelta}, got ${cOn - cOff}`);
 });

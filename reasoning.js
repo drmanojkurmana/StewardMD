@@ -7668,6 +7668,26 @@
       var p = aiHeaders().then(function (h) { return fetch(b + "/figures?q=" + encodeURIComponent(q) + it, { headers: h }); }).then(function (r) { return r.json(); }).catch(function () { return { figures: [] }; });
       return raceTimeout(p, 15000, { figures: [] });
     },
+    cite: function (payload) {
+      var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ ok: false });
+      var pl = payload || {};
+      var ans = String(pl.answer || "").slice(0, 24000);
+      if (!ans) return Promise.resolve({ ok: false });
+      var body = JSON.stringify({
+        answer: ans,
+        question: String(pl.question || "").slice(0, 500),
+        topic: String(pl.topic || "").slice(0, 200),
+        package: (pl.package && typeof pl.package === "object") ? pl.package : {}
+      });
+      var p = aiHeaders().then(function (h) {
+        return fetch(b + "/cite", { method: "POST", headers: h, body: body });
+      }).then(function (r) {
+        return r && r.ok ? r.json() : { ok: false };
+      }).then(function (j) {
+        return (j && j.ok === true) ? j : { ok: false };
+      }).catch(function () { return { ok: false }; });
+      return raceTimeout(p, 20000, { ok: false, timeout: true });
+    },
     research: function (question, mode, history) {
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       var q = String(question || "").slice(0, 500); if (!q) return Promise.resolve({ error: "no-question" });

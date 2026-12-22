@@ -31,6 +31,12 @@
       def: false,
       query: "maikev",
       desc: "Evidence Review abstract grounding, source sheet citations, and PubMed links. Default OFF."
+    },
+    smd_maik_cite2: {
+      type: "bool",
+      def: false,
+      query: "maikcite",
+      desc: "Second-pass AI citation check, amber Check source / Source disagrees markers, and Best evidence label on MaiK Cloud answers. Default OFF."
     }
   };
 
@@ -40,6 +46,9 @@
     var q = queryVal(d.query);
     if (q === "1" || q === "true") {
       try { LS && LS.removeItem(key); } catch (e) {}
+      if (!d.def) {
+        try { LS && LS.setItem(key, "1"); } catch (e) {}
+      }
       return "1";
     }
     if (q === "0" || q === "false") {
@@ -56,9 +65,10 @@
   function set(key, val) { try { LS && LS.setItem(key, val ? "1" : "0"); } catch (e) {} }
   function on() { return bool("smd_maik_proof"); }
   function evOn() { return bool("smd_maik_evproof"); }
+  function cite2On() { return bool("smd_maik_cite2"); }
   function defs() { return DEFS; }
 
-  var API = { bool: bool, set: set, on: on, evOn: evOn, defs: defs, _version: 1 };
+  var API = { bool: bool, set: set, on: on, evOn: evOn, cite2On: cite2On, defs: defs, _version: 2 };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   G.SMD_MAIK_PROOF_FLAGS = API;
 })(typeof window !== "undefined" ? window : globalThis);

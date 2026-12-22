@@ -11,6 +11,7 @@ import {
   researchTopic,
   sourceOnTopic,
 } from "../functions/_research.js";
+import { fetchEvidencePapers, searchSteps } from "../functions/_maik_evidence.js";
 import { ncbiFetch, parsePubmedXml } from "../functions/_pubmed.js";
 import { stripIdentifiers } from "../functions/_deid.js";
 import { RUNWARE_DEFAULT_MODEL } from "../functions/_runware.js";
@@ -22,6 +23,8 @@ const DEFAULT_EMAIL = "support@stewardmd.in";
 export const DEFAULT_DATASET = "~/medgemma-train/chatrl/set_dev.jsonl";
 export const DEFAULT_SCORER = "~/medgemma-train/chatrl/reward.py";
 export const DEFAULT_LIMIT = 6;
+export const DEFAULT_SPLIT_SEED = 42;
+export const EVPROOF_PROMPT_ABSTRACT_CHARS = 6 * 3000;
 
 // USD per 1M tokens. Converted from repo INR/1k rates (Rs 96/USD) and source comments:
 // - openai:gpt@6-luna: functions/_runware.js line 8 and functions/_ai_usage.js line 115
@@ -96,6 +99,9 @@ export function expandHome(p) {
 export function parseArgs(argv) {
   const opts = {
     mode: "retrieval",
+    search: "new",
+    split: "all",
+    budgetMs: 6000,
     n: null,
     seed: null,
     limit: DEFAULT_LIMIT,
@@ -120,6 +126,23 @@ export function parseArgs(argv) {
         throw new Error(`Invalid --mode "${v}" (expected "retrieval" or "answer")`);
       }
       opts.mode = v;
+    } else if (arg === "--search") {
+      const v = needVal(arg, i++);
+      if (v !== "new" && v !== "old") {
+        throw new Error(`Invalid --search "${v}" (expected "new" or "old")`);
+      }
+      opts.search = v;
+    } else if (arg === "--split") {
+      const v = needVal(arg, i++);
+      if (v !== "dev" && v !== "held" && v !== "all") {
+        throw new Error(`Invalid --split "${v}" (expected "dev", "held", or "all")`);
+      }
+      opts.split = v;
+    } else if (arg === "--budget-ms") {
+      const raw = needVal(arg, i++);
+      const v = Number(raw);
+      if (!Number.isInteger(v) || v <= 0) throw new Error(`Invalid --budget-ms "${raw}" (expected positive integer)`);
+      opts.budgetMs = v;
     } else if (arg === "--n") {
       const raw = needVal(arg, i++);
       const v = Number(raw);
@@ -177,6 +200,13 @@ function mulberry32(seed) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+export function splitDataset(rows, split = "all", seed = DEFAULT_SPLIT_SEED) {
+  if (!split || split === "all") return rows.slice();
+  const shuffled = selectQuestions(rows, { seed });
+  const half = Math.floor(shuffled.length / 2);
+  return split === "dev" ? shuffled.slice(0, half) : shuffled.slice(half);
 }
 
 export function selectQuestions(rows, { n = null, seed = null } = {}) {
@@ -254,6 +284,67 @@ export function abstractHasMust(abstracts, item) {
   return false;
 }
 
+function normUkUsBench(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/haemorrhag/g, "hemorrhag")
+    .replace(/haemoglobin/g, "hemoglobin")
+    .replace(/hypokalaem/g, "hypokalem")
+    .replace(/hyperkalaem/g, "hyperkalem")
+    .replace(/phosphataem/g, "phosphatem")
+    .replace(/candidaem/g, "candidem")
+    .replace(/anaem/g, "anem")
+    .replace(/oedema/g, "edema")
+    .replace(/oesophag/g, "esophag")
+    .replace(/diarrhoe/g, "diarrhe")
+    .replace(/paediatr/g, "pediatr")
+    .replace(/aemia\b/g, "emia")
+    .replace(/haem/g, "hem")
+    .replace(/[-_]+/g, " ")
+    .replace(/[^a-z0-9\s]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const PAGE_NOISE = new Set(["and", "or", "of", "in", "the", "with", "adult", "adults", "india", "international", "disease", "syndrome"]);
+
+// Derive simple synonyms/tokens from the ground-truth `page` slug for scoring ONLY.
+// Never pass `page` into the search.
+export function pageConditionTokens(page) {
+  const clean = normUkUsBench(page);
+  if (!clean) return [];
+  const words = clean.split(" ").filter((w) => w.length >= 3 && !PAGE_NOISE.has(w));
+  const out = new Set(words);
+  if (clean.includes("pre eclampsia")) out.add("preeclampsia");
+  if (clean.includes("hepatitis b")) out.add("hbv");
+  if (clean.includes("hepatitis c")) out.add("hcv");
+  if (clean.includes("postpartum hemorrhage")) out.add("pph");
+  if (clean.includes("immune thrombocytopenia")) out.add("itp");
+  if (clean.includes("pneumocystis pneumonia")) out.add("pcp");
+  if (clean.includes("rapid sequence intubation")) out.add("rsi");
+  if (clean.includes("calcium blocker")) out.add("calcium channel blocker");
+  if (clean.includes("beta blocker")) out.add("betablocker");
+  return Array.from(out);
+}
+
+export function abstractNamesPageCondition(abstractText, page) {
+  const normAbs = normUkUsBench(abstractText);
+  if (!normAbs) return false;
+  const tokens = pageConditionTokens(page);
+  if (!tokens.length) return false;
+  const absWords = new Set(normAbs.split(" "));
+  for (const tok of tokens) {
+    if (tok.includes(" ")) {
+      if (normAbs.includes(tok)) return true;
+    } else if (tok.length <= 4) {
+      if (absWords.has(tok)) return true;
+    } else if (normAbs.includes(tok) || (tok.length >= 7 && normAbs.includes(tok.slice(0, tok.length - 2)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
 export function percentile(values, p) {
   if (!values || !values.length) return null;
   const sorted = values.slice().sort((a, b) => a - b);
@@ -297,6 +388,9 @@ function bucketRetrieval(rows) {
 
   let zeroPapers = 0;
   let atLeast3WithAbstract = 0;
+  let pageHit1 = 0;
+  let pageHit3 = 0;
+  let withPage = 0;
   let mustTotal = 0;
   let mustHit = 0;
 
@@ -307,6 +401,11 @@ function bucketRetrieval(rows) {
   for (const r of succeeded) {
     if (r.paperCount === 0) zeroPapers++;
     if (r.abstractCount >= 3) atLeast3WithAbstract++;
+    if (r.page) {
+      withPage++;
+      if ((r.pageMatchCount || 0) >= 1) pageHit1++;
+      if ((r.pageMatchCount || 0) >= 3) pageHit3++;
+    }
     mustTotal += r.mustTotal || 0;
     mustHit += r.mustHit || 0;
 
@@ -323,6 +422,11 @@ function bucketRetrieval(rows) {
     zeroPaperShare: share(zeroPapers, succeeded.length),
     atLeast3WithAbstract,
     atLeast3WithAbstractShare: share(atLeast3WithAbstract, succeeded.length),
+    withPage,
+    pageHit1,
+    pageHit1Share: share(pageHit1, withPage),
+    pageHit3,
+    pageHit3Share: share(pageHit3, withPage),
     mustTotal,
     mustHit,
     mustInAbstractShare: share(mustHit, mustTotal),
@@ -348,17 +452,27 @@ export function formatRetrievalSummary(summary, meta = {}) {
   const lines = [];
   const o = summary.overall;
   lines.push("MaiK retrieval benchmark summary");
+  if (meta.search) lines.push(`Search mode: ${meta.search}`);
+  if (meta.split) lines.push(`Split: ${meta.split}`);
   if (meta.limit != null) lines.push(`Papers requested per question: ${meta.limit}`);
   lines.push(
     `Questions: ${o.totalQuestions} total, ${o.succeededQuestions} succeeded, ${o.failedQuestions} failed`
   );
   lines.push(
-    `After server sourceOnTopic filter (shares over ${o.succeededQuestions} succeeded):`
+    `After server filter (shares over ${o.succeededQuestions} succeeded):`
   );
   lines.push(`  0 papers: ${o.zeroPapers}/${o.succeededQuestions} (${pct(o.zeroPaperShare)})`);
   lines.push(
     `  >=3 papers with abstract: ${o.atLeast3WithAbstract}/${o.succeededQuestions} (${pct(o.atLeast3WithAbstractShare)})`
   );
+  if (o.withPage > 0) {
+    lines.push(
+      `  page condition in >=1 abstract: ${o.pageHit1}/${o.withPage} (${pct(o.pageHit1Share)})`
+    );
+    lines.push(
+      `  page condition in >=3 abstracts: ${o.pageHit3}/${o.withPage} (${pct(o.pageHit3Share)})`
+    );
+  }
   lines.push(`  must items in >=1 abstract: ${o.mustHit}/${o.mustTotal} (${pct(o.mustInAbstractShare)})`);
   lines.push(`  time: median ${msFmt(o.medianMs)}, p90 ${msFmt(o.p90Ms)}`);
   lines.push(
@@ -482,8 +596,8 @@ export function estimateCostUsd(inTokens, outTokens, model) {
 }
 
 export function estimatePlannedCostUsd(rows, { evproof = false, model = RUNWARE_DEFAULT_MODEL, sysChars = 2400 } = {}) {
-  // Estimate per-call tokens conservatively: abstract-backed evproof prompts are longer.
-  const srcChars = evproof ? 10000 : 1200;
+  // With evproof on, abstracts sit in the prompt (up to 6 x 3,000 chars) even though they are not in the reply.
+  const srcChars = evproof ? EVPROOF_PROMPT_ABSTRACT_CHARS + 1200 : 1200;
   const estOutTok = 700;
   let total = 0;
   for (const row of rows) {
@@ -550,22 +664,47 @@ async function fetchPubmedWithAbstracts(topicStr, limit, env) {
 
 export async function runRetrievalBench(rows, opts = {}) {
   const limit = opts.limit || DEFAULT_LIMIT;
+  const searchMode = opts.search || "new";
   const env = opts.env || { NCBI_EMAIL: process.env.NCBI_EMAIL || DEFAULT_EMAIL };
+  const safeEnv = { NCBI_EMAIL: (env && env.NCBI_EMAIL) || DEFAULT_EMAIL };
   const results = [];
 
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
     const hinglish = isHinglish(row.q);
+    const cleanQ = stripIdentifiers(String(row.q || "").slice(0, 1000));
     const topic = resolveTopic(row.q);
     const kw = researchKeywords(topic);
     const mustItems = Array.isArray(row.must) ? row.must : [];
+    const steps = searchMode === "new" ? searchSteps({ question: cleanQ, topic }) : (topic ? [topic] : []);
     const t0 = Date.now();
     try {
-      const rawPapers = topic ? await fetchPubmedWithAbstracts(topic, limit, env) : [];
+      let rawPapers = [];
+      let onTopicPapers = [];
+      if (searchMode === "new") {
+        // Never pass row.page or row.must into fetchEvidencePapers.
+        const papers = await fetchEvidencePapers(safeEnv, topic, {
+          question: cleanQ,
+          limit,
+          ptypeFilter: RESEARCH_PUBTYPE_FILTER,
+          budgetMs: opts.budgetMs || 6000,
+        });
+        rawPapers = papers;
+        onTopicPapers = papers;
+      } else {
+        rawPapers = topic ? await fetchPubmedWithAbstracts(topic, limit, safeEnv) : [];
+        onTopicPapers = rawPapers.filter((p) => sourceOnTopic(p.title, kw));
+      }
       const ms = Date.now() - t0;
-      const onTopicPapers = rawPapers.filter((p) => sourceOnTopic(p.title, kw));
       const rawAbstracts = rawPapers.map((p) => String(p.abstract || "").trim()).filter(Boolean);
       const abstracts = onTopicPapers.map((p) => String(p.abstract || "").trim()).filter(Boolean);
+
+      let pageMatchCount = 0;
+      if (row.page) {
+        for (const abs of abstracts) {
+          if (abstractNamesPageCondition(abs, row.page)) pageMatchCount++;
+        }
+      }
 
       let mustHit = 0;
       let rawMustHit = 0;
@@ -576,37 +715,47 @@ export async function runRetrievalBench(rows, opts = {}) {
 
       results.push({
         qid: row.qid,
+        page: row.page || "",
         type: row.type,
         hinglish,
         topic,
+        searchMode,
+        searchSteps: steps,
         failed: false,
         ms,
         paperCount: onTopicPapers.length,
         abstractCount: abstracts.length,
+        pageMatchCount,
         rawPaperCount: rawPapers.length,
         rawAbstractCount: rawAbstracts.length,
         mustTotal: mustItems.length,
         mustHit,
         rawMustHit,
         pmids: onTopicPapers.map((p) => p.pmid),
+        topTitles: onTopicPapers.slice(0, 3).map((p) => p.title),
       });
     } catch (err) {
       results.push({
         qid: row.qid,
+        page: row.page || "",
         type: row.type,
         hinglish,
         topic,
+        searchMode,
+        searchSteps: steps,
         failed: true,
         error: String((err && err.message) || err).slice(0, 200),
         ms: Date.now() - t0,
         paperCount: 0,
         abstractCount: 0,
+        pageMatchCount: 0,
         rawPaperCount: 0,
         rawAbstractCount: 0,
         mustTotal: mustItems.length,
         mustHit: 0,
         rawMustHit: 0,
         pmids: [],
+        topTitles: [],
       });
     }
     if (opts.onProgress) opts.onProgress(i + 1, rows.length, results[results.length - 1]);
@@ -695,9 +844,9 @@ export async function runAnswerBench(rows, opts = {}) {
         data = null;
       }
 
-      const srcChars = Array.isArray(data && data.sources)
+      const srcChars = (Array.isArray(data && data.sources)
         ? data.sources.reduce((sum, s) => sum + JSON.stringify(s || "").length, 0)
-        : 0;
+        : 0) + (evproof ? EVPROOF_PROMPT_ABSTRACT_CHARS : 0);
       const outChars = data && typeof data.text === "string" ? data.text.length : 0;
       const inTok = estimateTokens(sysChars + String(row.q || "").length + srcChars);
       const outTok = estimateTokens(outChars);
@@ -780,6 +929,8 @@ function usage() {
   return [
     "Usage: node scripts/maik-online-bench.mjs [options]",
     "  --mode retrieval|answer   Benchmark mode (default: retrieval)",
+    "  --search new|old          Retrieval query strategy (default: new)",
+    "  --split dev|held|all      Dataset split by seeded shuffle (default: all)",
     "  --n N                     Run first N questions after sampling",
     "  --seed S                  Repeatable shuffle seed",
     "  --limit N                 Papers per question in retrieval mode (default: 6)",
@@ -801,19 +952,29 @@ async function main() {
   checkSpendGuard(opts);
 
   const allRows = loadDataset(opts.data);
-  const rows = selectQuestions(allRows, { n: opts.n, seed: opts.seed });
+  const splitRows = splitDataset(allRows, opts.split, DEFAULT_SPLIT_SEED);
+  const rows = selectQuestions(splitRows, { n: opts.n, seed: opts.seed });
 
   if (opts.mode === "retrieval") {
-    const res = await runRetrievalBench(rows, { limit: opts.limit });
+    const res = await runRetrievalBench(rows, { limit: opts.limit, search: opts.search, budgetMs: opts.budgetMs });
     if (opts.out) {
       writeOut(opts.out, {
         mode: "retrieval",
-        config: { n: opts.n, seed: opts.seed, limit: opts.limit, totalLoaded: allRows.length },
+        config: {
+          search: opts.search,
+          split: opts.split,
+          splitSeed: DEFAULT_SPLIT_SEED,
+          n: opts.n,
+          seed: opts.seed,
+          limit: opts.limit,
+          totalLoaded: allRows.length,
+          splitCount: splitRows.length,
+        },
         summary: res.summary,
         rows: res.rows,
       });
     }
-    console.log(formatRetrievalSummary(res.summary, { limit: opts.limit }));
+    console.log(formatRetrievalSummary(res.summary, { limit: opts.limit, search: opts.search, split: opts.split }));
   } else {
     const res = await runAnswerBench(rows, {
       evproof: opts.evproof,

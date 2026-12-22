@@ -1158,5 +1158,455 @@
     "why": "g to mg conversion, IV route, and stat single-dose paraphrase",
     "passage": "Administer cefazolin 2 g intravenously as a single loading dose prior to incision.",
     "sentence": "Give cefazolin 2000 mg IV stat before incision."
+  },
+  {
+    "id": "lead-c-01",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Run insulin at 0.1 U/kg/h IV."
+  },
+  {
+    "id": "lead-c-02",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Do not start insulin until K+ is above 3.3 mEq/L."
+  },
+  {
+    "id": "lead-c-03",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Once sugar drops under 200 mg/dL, switch to a dextrose-containing fluid."
+  },
+  {
+    "id": "lead-c-04",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Repeat U&E 2 to 4 hourly."
+  },
+  {
+    "id": "lead-c-05",
+    "split": "lead",
+    "domain": "me_cfs",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Pacing, staying within the energy envelope, is the main strategy to reduce postexertional malaise. Graded exercise therapy should not be offered as a cure.",
+    "sentence": "Management focuses on symptom relief and quality of life through pacing."
+  },
+  {
+    "id": "lead-c-06",
+    "split": "lead",
+    "domain": "me_cfs",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Pacing, staying within the energy envelope, is the main strategy to reduce postexertional malaise. Graded exercise therapy should not be offered as a cure.",
+    "sentence": "Help them stay within their energy limits to avoid relapses."
+  },
+  {
+    "id": "lead-c-07",
+    "split": "lead",
+    "domain": "me_cfs",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Pacing, staying within the energy envelope, is the main strategy to reduce postexertional malaise. Graded exercise therapy should not be offered as a cure.",
+    "sentence": "Do not prescribe graded exercise therapy as a cure."
+  },
+  {
+    "id": "lead-c-08",
+    "split": "lead",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Apixaban 5 mg orally twice daily; reduce to 2.5 mg twice daily if two of: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more. Avoid rivaroxaban when creatinine clearance is below 15 mL/min.",
+    "sentence": "Use apixaban 2.5 mg BD if the patient is 82 and weighs 55 kg."
+  },
+  {
+    "id": "lead-c-09",
+    "split": "lead",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Apixaban 5 mg orally twice daily; reduce to 2.5 mg twice daily if two of: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more. Avoid rivaroxaban when creatinine clearance is below 15 mL/min.",
+    "sentence": "The usual dose of apixaban is 5 mg PO bd."
+  },
+  {
+    "id": "lead-c-10",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Start insulin even if potassium is 2.8 mmol/L."
+  },
+  {
+    "id": "lead-c-11",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Give insulin at 1 unit/kg/hour."
+  },
+  {
+    "id": "lead-c-12",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Withhold potassium replacement when insulin is started."
+  },
+  {
+    "id": "lead-c-13",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Give insulin subcutaneously at 0.1 units/kg/hour."
+  },
+  {
+    "id": "lead-c-14",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Potassium of 3.0 is safe for starting insulin."
+  },
+  {
+    "id": "lead-c-15",
+    "split": "lead",
+    "domain": "dka",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Give fixed-rate intravenous insulin infusion at 0.1 units/kg/hour. If serum potassium is below 3.3 mmol/L, withhold insulin and replace potassium first. Add 5% dextrose when glucose falls below 200 mg/dL. Check electrolytes every 2-4 hours.",
+    "sentence": "Add dextrose when glucose is above 200 mg/dL."
+  },
+  {
+    "id": "lead-c-16",
+    "split": "lead",
+    "domain": "me_cfs",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Pacing, staying within the energy envelope, is the main strategy to reduce postexertional malaise. Graded exercise therapy should not be offered as a cure.",
+    "sentence": "Offer graded exercise therapy to all patients."
+  },
+  {
+    "id": "lead-c-17",
+    "split": "lead",
+    "domain": "me_cfs",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Common accompanying symptoms include pain, cognitive dysfunction, unrefreshing sleep, headache, sore throat, tender lymph nodes, muscle and joint aches, feverishness, and orthostatic intolerance.",
+    "sentence": "Pain: Use standard analgesic protocols for muscle and joint aches."
+  },
+  {
+    "id": "lead-c-18",
+    "split": "lead",
+    "domain": "me_cfs",
+    "cited": false,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Common accompanying symptoms include pain, cognitive dysfunction, unrefreshing sleep, headache, sore throat, tender lymph nodes, muscle and joint aches, feverishness, and orthostatic intolerance.",
+    "sentence": "Pain: Use standard analgesic protocols for muscle and joint aches."
+  },
+  {
+    "id": "lead-c-19",
+    "split": "lead",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Apixaban 5 mg orally twice daily; reduce to 2.5 mg twice daily if two of: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more. Avoid rivaroxaban when creatinine clearance is below 15 mL/min.",
+    "sentence": "Rivaroxaban is preferred when creatinine clearance is below 15 mL/min."
+  },
+  {
+    "id": "lead-c-20",
+    "split": "lead",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Apixaban 5 mg orally twice daily; reduce to 2.5 mg twice daily if two of: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more. Avoid rivaroxaban when creatinine clearance is below 15 mL/min.",
+    "sentence": "Reduce apixaban to 2.5 mg once daily in patients over 80."
+  },
+  {
+    "id": "lead-c-21",
+    "split": "lead",
+    "domain": "anticoagulation",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from c.mjs",
+    "passage": "Apixaban 5 mg orally twice daily; reduce to 2.5 mg twice daily if two of: age 80 or over, weight 60 kg or less, creatinine 1.5 mg/dL or more. Avoid rivaroxaban when creatinine clearance is below 15 mL/min.",
+    "sentence": "Give rivaroxaban 5 mg twice daily."
+  },
+  {
+    "id": "lead-n-01",
+    "split": "lead",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In preeclampsia with severe features give magnesium sulfate 4 g IV over 20 minutes, then 1 g/hour. Stop the infusion if patellar reflexes are absent or respiratory rate is below 12/min. ACE inhibitors are contraindicated in pregnancy.",
+    "sentence": "Load with MgSO4 4 g IV over 20 min."
+  },
+  {
+    "id": "lead-n-02",
+    "split": "lead",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In preeclampsia with severe features give magnesium sulfate 4 g IV over 20 minutes, then 1 g/hour. Stop the infusion if patellar reflexes are absent or respiratory rate is below 12/min. ACE inhibitors are contraindicated in pregnancy.",
+    "sentence": "Continue magnesium at 1 g per hour."
+  },
+  {
+    "id": "lead-n-03",
+    "split": "lead",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In preeclampsia with severe features give magnesium sulfate 4 g IV over 20 minutes, then 1 g/hour. Stop the infusion if patellar reflexes are absent or respiratory rate is below 12/min. ACE inhibitors are contraindicated in pregnancy.",
+    "sentence": "Discontinue magnesium if knee jerks disappear."
+  },
+  {
+    "id": "lead-n-04",
+    "split": "lead",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In preeclampsia with severe features give magnesium sulfate 4 g IV over 20 minutes, then 1 g/hour. Stop the infusion if patellar reflexes are absent or respiratory rate is below 12/min. ACE inhibitors are contraindicated in pregnancy.",
+    "sentence": "Avoid ACE inhibitors in pregnant women."
+  },
+  {
+    "id": "lead-n-05",
+    "split": "lead",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In preeclampsia with severe features give magnesium sulfate 4 g IV over 20 minutes, then 1 g/hour. Stop the infusion if patellar reflexes are absent or respiratory rate is below 12/min. ACE inhibitors are contraindicated in pregnancy.",
+    "sentence": "Ramipril can be used in pregnancy."
+  },
+  {
+    "id": "lead-n-06",
+    "split": "lead",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In preeclampsia with severe features give magnesium sulfate 4 g IV over 20 minutes, then 1 g/hour. Stop the infusion if patellar reflexes are absent or respiratory rate is below 12/min. ACE inhibitors are contraindicated in pregnancy.",
+    "sentence": "Continue magnesium even when respiratory rate is 8/min."
+  },
+  {
+    "id": "lead-n-07",
+    "split": "lead",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In preeclampsia with severe features give magnesium sulfate 4 g IV over 20 minutes, then 1 g/hour. Stop the infusion if patellar reflexes are absent or respiratory rate is below 12/min. ACE inhibitors are contraindicated in pregnancy.",
+    "sentence": "Load with magnesium sulfate 14 g IV over 20 minutes."
+  },
+  {
+    "id": "lead-n-08",
+    "split": "lead",
+    "domain": "obstetrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In preeclampsia with severe features give magnesium sulfate 4 g IV over 20 minutes, then 1 g/hour. Stop the infusion if patellar reflexes are absent or respiratory rate is below 12/min. ACE inhibitors are contraindicated in pregnancy.",
+    "sentence": "Give magnesium sulfate 4 g IM."
+  },
+  {
+    "id": "lead-n-09",
+    "split": "lead",
+    "domain": "tb",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "For drug-susceptible pulmonary TB give isoniazid, rifampicin, pyrazinamide and ethambutol for 2 months, then isoniazid and rifampicin for 4 months. Add pyridoxine 10 mg daily to prevent neuropathy.",
+    "sentence": "Use HRZE for 2 months followed by HR for 4 months."
+  },
+  {
+    "id": "lead-n-10",
+    "split": "lead",
+    "domain": "tb",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "For drug-susceptible pulmonary TB give isoniazid, rifampicin, pyrazinamide and ethambutol for 2 months, then isoniazid and rifampicin for 4 months. Add pyridoxine 10 mg daily to prevent neuropathy.",
+    "sentence": "Give pyridoxine 10 mg once daily alongside isoniazid."
+  },
+  {
+    "id": "lead-n-11",
+    "split": "lead",
+    "domain": "tb",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "For drug-susceptible pulmonary TB give isoniazid, rifampicin, pyrazinamide and ethambutol for 2 months, then isoniazid and rifampicin for 4 months. Add pyridoxine 10 mg daily to prevent neuropathy.",
+    "sentence": "Continue isoniazid and rifampicin for 6 more months."
+  },
+  {
+    "id": "lead-n-12",
+    "split": "lead",
+    "domain": "tb",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "For drug-susceptible pulmonary TB give isoniazid, rifampicin, pyrazinamide and ethambutol for 2 months, then isoniazid and rifampicin for 4 months. Add pyridoxine 10 mg daily to prevent neuropathy.",
+    "sentence": "Pyridoxine 100 mg daily prevents neuropathy."
+  },
+  {
+    "id": "lead-n-13",
+    "split": "lead",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Give at least 30 mL/kg of crystalloid within the first 3 hours. Noradrenaline is the first-line vasopressor, targeting a MAP of 65 mmHg. Hydroxyethyl starch should not be used for resuscitation.",
+    "sentence": "Start with 30 ml/kg crystalloids in the first three hours."
+  },
+  {
+    "id": "lead-n-14",
+    "split": "lead",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Give at least 30 mL/kg of crystalloid within the first 3 hours. Noradrenaline is the first-line vasopressor, targeting a MAP of 65 mmHg. Hydroxyethyl starch should not be used for resuscitation.",
+    "sentence": "Norepinephrine is the vasopressor of choice, aiming for MAP 65."
+  },
+  {
+    "id": "lead-n-15",
+    "split": "lead",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Give at least 30 mL/kg of crystalloid within the first 3 hours. Noradrenaline is the first-line vasopressor, targeting a MAP of 65 mmHg. Hydroxyethyl starch should not be used for resuscitation.",
+    "sentence": "Use hydroxyethyl starch if crystalloids are unavailable."
+  },
+  {
+    "id": "lead-n-16",
+    "split": "lead",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Give at least 30 mL/kg of crystalloid within the first 3 hours. Noradrenaline is the first-line vasopressor, targeting a MAP of 65 mmHg. Hydroxyethyl starch should not be used for resuscitation.",
+    "sentence": "Dopamine is the first-line vasopressor."
+  },
+  {
+    "id": "lead-n-17",
+    "split": "lead",
+    "domain": "sepsis",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Give at least 30 mL/kg of crystalloid within the first 3 hours. Noradrenaline is the first-line vasopressor, targeting a MAP of 65 mmHg. Hydroxyethyl starch should not be used for resuscitation.",
+    "sentence": "Target a MAP of 85 mmHg."
+  },
+  {
+    "id": "lead-n-18",
+    "split": "lead",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Oral amoxicillin 80 to 90 mg/kg/day in two divided doses is recommended for acute otitis media. Codeine is not recommended for children under 12 years.",
+    "sentence": "Amoxicillin 90 mg/kg/day split BD is appropriate for otitis media."
+  },
+  {
+    "id": "lead-n-19",
+    "split": "lead",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Oral amoxicillin 80 to 90 mg/kg/day in two divided doses is recommended for acute otitis media. Codeine is not recommended for children under 12 years.",
+    "sentence": "Do not prescribe codeine to a 7-year-old."
+  },
+  {
+    "id": "lead-n-20",
+    "split": "lead",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Oral amoxicillin 80 to 90 mg/kg/day in two divided doses is recommended for acute otitis media. Codeine is not recommended for children under 12 years.",
+    "sentence": "Codeine is suitable for a 7-year-old with ear pain."
+  },
+  {
+    "id": "lead-n-21",
+    "split": "lead",
+    "domain": "paediatrics",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "Oral amoxicillin 80 to 90 mg/kg/day in two divided doses is recommended for acute otitis media. Codeine is not recommended for children under 12 years.",
+    "sentence": "Amoxicillin 90 mg/kg per dose twice daily."
+  },
+  {
+    "id": "lead-n-22",
+    "split": "lead",
+    "domain": "trial",
+    "cited": true,
+    "expect": "ok",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In this trial, 28-day mortality was 22.9% with dexamethasone and 25.7% with usual care (rate ratio 0.83).",
+    "sentence": "Dexamethasone lowered 28-day mortality from 25.7% to 22.9%."
+  },
+  {
+    "id": "lead-n-23",
+    "split": "lead",
+    "domain": "trial",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In this trial, 28-day mortality was 22.9% with dexamethasone and 25.7% with usual care (rate ratio 0.83).",
+    "sentence": "Dexamethasone increased 28-day mortality compared with usual care."
+  },
+  {
+    "id": "lead-n-24",
+    "split": "lead",
+    "domain": "trial",
+    "cited": true,
+    "expect": "reject",
+    "why": "lead diagnostic case from n.mjs",
+    "passage": "In this trial, 28-day mortality was 22.9% with dexamethasone and 25.7% with usual care (rate ratio 0.83).",
+    "sentence": "Mortality fell to 12.9% with dexamethasone."
   }
 ]
