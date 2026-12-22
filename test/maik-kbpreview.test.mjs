@@ -31,3 +31,12 @@ test("Knowledge Base footers use *italics* (the renderer has no _italics_) and c
   assert.doesNotMatch(KB, /decision-support \u2014/);
   assert.match(KB, /"\\n\*" \+ citeSrc\(t\) \+ " · decision-support, verify with local protocol\.\*"/);
 });
+
+test("the card is never shown unasked: Show card / Write answer first, pick remembered only when ticked", () => {
+  assert.match(H, /if \(_pvKB && _kbPick === "card"\) \{ _pvKB\.ask = true; finishKB\(_pvKB, pkg, "preview"\); return; \}/);
+  assert.match(H, /if \(_pvKB && _kbPick !== "write"\) \{ _kbOffer\(_pvKB\); return; \}/);
+  const fn = H.slice(H.indexOf("function _kbOffer("), H.indexOf("// \u2500\u2500 V4", H.indexOf("function _kbOffer(")));
+  assert.match(fn, /data-kb-show/); assert.match(fn, /data-maik-write=/); assert.match(fn, /Don\\'t ask next time/);
+  assert.match(fn, /if \(cb && cb\.checked\) localStorage\.setItem\("smd_maik_kb_pick", pick\)/);
+  assert.doesNotMatch(fn, /\u2014/);
+});
