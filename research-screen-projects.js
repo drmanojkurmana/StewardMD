@@ -18,6 +18,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  /* Admin-only entry (Read Any Paper): same client owner check as mail.js.
+   * This only hides the card; the server re-checks every call. */
+  function rmdIsAdmin() {
+    if (SMD.isAdmin) { try { return !!SMD.isAdmin(); } catch (e) {} }
+    try { if (window.SMD_isOwner && window.SMD_isOwner()) return true; } catch (e) {}
+    try {
+      var u = window.SMD_AUTH && window.SMD_AUTH.currentUser;
+      var owners = ["drmanojkurmana@gmail.com", "mkkmanojkumar0@gmail.com", "kdiwakar45@gmail.com"];
+      return owners.indexOf(String((u && u.email) || "").toLowerCase()) >= 0;
+    } catch (e) { return false; }
+  }
+
   function validateProjectTitle(title, opts) {
     var t = String(title || "").trim();
     if (!t || t.length > 180) {
@@ -286,6 +298,18 @@
     h.push('    </div>');
     h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="check-gap">Check gap first</button>');
     h.push('  </div>');
+
+    // Read Any Paper (admin only): SCI-Bot paper search inside ResearchMD.
+    if (rmdIsAdmin()) {
+      h.push('  <div class="rmd-card" data-rmd="readpaper-entry" style="display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">');
+      h.push('    <div style="min-width:0;flex:1 1 220px;">');
+      h.push('      <h3 style="margin:0 0 4px;">Read any paper</h3>');
+      h.push('      <p class="rmd-muted" style="margin:0;">Search papers and research answers in all languages, powered by SCI-Bot.</p>');
+      h.push('      <span class="rmd-badge rmd-badge-pill" style="margin-top:8px;display:inline-flex;white-space:nowrap;">Admin only</span>');
+      h.push('    </div>');
+      h.push('    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="read-any-paper">' + (SMD.icon ? SMD.icon("search", 16) : "") + '<span>Read any paper</span></button>');
+      h.push('  </div>');
+    }
 
     // Phase 1 Additive 5-Question Plain-English Route Recommender + Journal Limit Loader
     if (SMD.phase1 && Array.isArray(SMD.phase1.INTAKE_QUESTIONS)) {
@@ -766,6 +790,13 @@
     if (gapBtn) {
       gapBtn.onclick = function () {
         if (SMD.navigate) SMD.navigate("gap", {});
+      };
+    }
+
+    var readPaperBtn = container.querySelector('[data-rmd="read-any-paper"]');
+    if (readPaperBtn) {
+      readPaperBtn.onclick = function () {
+        if (SMD.navigate) SMD.navigate("readpaper", {});
       };
     }
 
