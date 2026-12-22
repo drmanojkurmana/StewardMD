@@ -85,3 +85,15 @@ Labels describe the original images. Individual crops still need clinical review
 ### Therapeutic mucosa texture (edl67)
 
 `tex-mucosa67.jpg` combines a synthetic Nano Banana texture generated with Antigravity and fine surface detail extracted from `rc-078.jpg`. The generator did not report a model version. The REAL-Colon frame comes from video 001-011, credited above under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Dataset](https://doi.org/10.25452/figshare.plus.22202866). We filtered and blended the detail, matched tile edges and compressed the result as a 512 px JPEG. This texture is for simulated views only.
+
+### 3D view tissue colours (edl72)
+
+The tissue colours of the 3D view are averages fitted to the REAL-Colon and HyperKvasir frames credited above
+(`scripts/endolab-tissue-fit.py`). The wet film, crease and pit patterns are made in code.
+
+`wall-colon.jpg`, `wall-gastric.jpg`, `wall-squamous.jpg` and `wall-duodenum.jpg` hold the surface detail of real mucosa, made by
+`scripts/endolab-wall-tiles.py` from HyperKvasir photos and video frames already in this folder (the `atlas-polyps`, `atlas-cecum`,
+`atlas-ulcerative-colitis-grade-0-1`, `atlas-pylorus`, `atlas-retroflex-stomach`, `atlas-z-line`, `ph-zline` and `og-239` to
+`og-271` files the script lists). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Borgli et al. 2020, credited above.
+Changes: lighting and glints removed, patches cut and joined into seamless tiles, contrast raised. No AI was used.
+The 3D larynx wears `og-280.jpg`, the AI-made throat picture described above.

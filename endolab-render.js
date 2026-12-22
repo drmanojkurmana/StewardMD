@@ -539,7 +539,7 @@
     var g = f.cls, streaks;
     if (g === "A") streaks = [{ c: 0, w: 0.22, l: 0.45 }, { c: 4.5, w: 0.18, l: 0.35 }];
     else if (g === "B") streaks = [{ c: 0, w: 0.3, l: 1.3 }, { c: 5, w: 0.22, l: 0.9 }];
-    else if (g === "C") streaks = [{ c: 0, w: 1.6, l: 1.6 }, { c: 4.5, w: 0.5, l: 1.2 }, { c: 8, w: 0.35, l: 0.8 }];
+    else if (g === "C") streaks = [{ c: 0, w: 1.7, l: 1.6 }, { c: 1.9, w: 1.5, l: 1.05 }, { c: 3.7, w: 1.4, l: 1.35 }, { c: 0.95, w: 1.5, l: 0.5 }, { c: 2.8, w: 1.5, l: 0.5 }];   // grade C: joined across folds
     else streaks = [{ c: 0, w: 5, l: 2 }];
     var top = 38.9;   // breaks run up from the Z-line
     for (var i = 0; i < streaks.length; i++) {

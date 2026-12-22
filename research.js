@@ -2707,6 +2707,8 @@
       "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-ico { width: 14px; height: 14px; flex-basis: 14px; }",
       "}",
       "#researchMD a:not([class]) { color: var(--rmd-acc); }",
+      "#researchMD .rmd-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }",
+      "#researchMD #rmdTopicEntryErr:empty { display: none; }",
       "#researchMD .rmd-step-how { text-decoration: none; font-weight: 600; }",
       "body.dark #researchMD, body.v3-dark #researchMD { --rmd-tonal-bg: var(--rmd-panel); --rmd-tonal-bd: var(--rmd-line); }",
       "body.dark #researchMD .rmd-nav-back, body.v3-dark #researchMD .rmd-nav-back { color: #a9bcff; }",

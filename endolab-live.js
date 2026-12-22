@@ -51,6 +51,7 @@
     "vec3 lesion(vec3 k){",
     "  vec2 d=p-P.xy,o=Q.xy;vec2 e=vec2(d.x*o.y-d.y*o.x,dot(d,o))/P.z;",   // e.y grows outwards, away from the lumen
     "  if(dot(e,e)>14.)return k;",
+    "  if(Q.z>9.){float up=dot(e,vec2(0.,1.)),sh=1.-smoothstep(.7,1.9,length(e*vec2(1.,Q.z>12.?1.:1.15)+vec2(0.,.12)));return k*(1.-(Q.z>12.?.12:.34)*sh*(1.-.35*smoothstep(-.8,.6,up)));}",
     "  vec3 s=wall(P.xy+o*P.z*(1.2+.35*e.y)+vec2(o.y,-o.x)*e.x*P.z*.5);",
     "  float y=dot(s,vec3(.3,.59,.11)),lit=P.w*.5;",
     "  s=mix(vec3(.80,.43,.36)*lit*1.35,s*clamp(lit/max(y,.04),.5,3.),.5);s=min(s,vec3(.9,.55,.48));",
@@ -152,7 +153,7 @@
 
   /* o: {a, b: images (b may be null), flow: string or null, n: flow grid, f: 0..1 from a to b, cA, cB: lumen in each
      picture, L: where the lumen should be, S: picture width, tq: turn, zoom: how much an unmatched step grows,
-     lesion: {x, y, r, ox, oy: from the lumen to it, kind, seed, lit: 0..1} or null, life: life() result, air, t seconds, lumen: false in retroflexion} in view radii. */
+     lesion: {x, y, r, ox, oy: from the lumen to it, kind, seed, lit: 0..1} or null, flat: only its shadow (the 3D view draws the polyp itself), life: life() result, air, t seconds, lumen: false in retroflexion} in view radii. */
   function draw(ctx, o, cx, cy, R) {
     if (!on() || !init()) return false;
     try {
@@ -170,7 +171,7 @@
       var l = o.lesion, m = 0, brk = 0;
       if (l) { m = Math.sqrt(l.ox * l.ox + l.oy * l.oy) || 1; brk = 0.35 + 0.65 * Math.min(1, m); }
       gl.uniform4f(U.P, l ? l.x - L.bx * brk : 0, l ? l.y - L.by * brk : 0, l ? l.r : 0, l ? l.lit : 0);
-      gl.uniform4f(U.Q, l ? l.ox / m : 0, l ? l.oy / m : 1, l ? l.kind : 0, l ? l.seed : 0);
+      gl.uniform4f(U.Q, l ? l.ox / m : 0, l ? l.oy / m : 1, l ? l.kind + (o.flat ? 9 : 0) : 0, l ? l.seed : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (gl.isContextLost()) return false;
       ctx.drawImage(cv, cx - R, cy - R, 2 * R, 2 * R);
