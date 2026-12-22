@@ -6,7 +6,10 @@
  *   - runs 4 questions at a time; stops launching when estimated spend passes the cap
  *   - cost is an ESTIMATE (chars/4 tokens x functions/_ai_usage.js rates, INR/96 = USD)
  * Prints per question: statements, sourced, partial, conflict, warn, papers,
- * timings per stage (first word, full answer, papers, check), cost.
+ * timings per stage (first word, full answer, sources, papers, doseMono,
+ * firstCheck, secondCheck, check), cost. The cite check runs as two calls
+ * (Job N): stage "first" paints the first numbers, stage "second" adds papers
+ * and still-unsourced lines; firstNumbersMs is the time to the first numbers.
  * Full results to test/maik-eval/e2e-results.json.
  *
  * USAGE: RUNWARE_API_KEY=... node scripts/maik-online-e2e.mjs --yes-spend --max-usd 2
@@ -112,12 +115,20 @@ async function runOne(file) {
   const g0 = Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
   // --repeat: check the SAME answer REPEAT times; the sourced-count spread is
   // the determinism signal (Job M point 4). Default 1 keeps the old behaviour.
-  const citeBody = { answer: a.text, question: q, topic: g0 ? String(g0.name || g0.diseaseId || q) : q, package: pkg };
+  const citeBody = { answer: a.text, question: q, topic: g0 ? String(g0.name || g0.diseaseId || q) : q, package: pkg, cite2: 1 };
   let c = null;
+  let firstNumbersMs = null;
   const repeatSourced = [];
   let judgeCostInr = 0;
   for (let r = 0; r < REPEAT; r++) {
-    const cr = await post("cite", citeBody);
+    // Job N two-call check: first numbers paint from stage "first", the final
+    // payload comes from stage "second" (skipped when the first was complete).
+    const tCite = Date.now();
+    const first = await post("cite", Object.assign({}, citeBody, { stage: "first" }));
+    if (!firstNumbersMs) firstNumbersMs = Date.now() - tCite;
+    const cr = (first.j && first.j.partial === true && first.j.citeState)
+      ? await post("cite", Object.assign({}, citeBody, { stage: "second", citeState: first.j.citeState }))
+      : first;
     if (!c) c = cr;
     const rs = ((cr.j && cr.j.sentences) || []).filter((s) => s.supported).length;
     repeatSourced.push(rs);
@@ -143,6 +154,11 @@ async function runOne(file) {
     refs: proofSources.length,
     firstWordMs: a.firstWordMs, fullAnswerMs: a.fullAnswerMs,
     numbersAfterLastWordMs: a.doneTimings && typeof a.doneTimings.lastWordToNumbersMs === "number" ? a.doneTimings.lastWordToNumbersMs : null,
+    firstNumbersMs,
+    sourcesMs: typeof timings.sourcesMs === "number" ? timings.sourcesMs : null,
+    doseMonoMs: typeof timings.doseMonoMs === "number" ? timings.doseMonoMs : null,
+    firstCheckMs: typeof timings.firstCheckMs === "number" ? timings.firstCheckMs : null,
+    secondCheckMs: typeof timings.secondCheckMs === "number" ? timings.secondCheckMs : null,
     papersMs: typeof timings.papersMs === "number" ? timings.papersMs : null,
     judgeMs: typeof timings.judgeMs === "number" ? timings.judgeMs : null,
     writeMs: a.fullAnswerMs, checkMs: typeof timings.totalMs === "number" ? timings.totalMs : c.ms,
@@ -166,7 +182,7 @@ async function worker(id) {
     results[i] = r;
     if (r.costUsd) spentUsd += r.costUsd;
     if (r.err) console.log(`\n## ${r.q} | ERR ${r.err}`);
-    else console.log(`\n## ${r.q} | ${r.diseaseId || "no-match"} | ${r.statements} statements: sourced ${r.sourced} (partial ${r.partial}) conflict ${r.conflict} warn ${r.warn}${REPEAT > 1 ? ` | repeat sourced [${(r.repeats || []).join(", ")}] spread ${r.repeatSpread}` : ""} | papers ${r.papers} refs ${r.refs} | firstWord ${r.firstWordMs}ms fullAnswer ${r.fullAnswerMs}ms papers ${r.papersMs == null ? "?" : r.papersMs + "ms"} check ${r.checkMs}ms (judge ${r.judgeMs == null ? "?" : r.judgeMs + "ms"})${r.numbersAfterLastWordMs != null ? ` numbersAfterLastWord ${r.numbersAfterLastWordMs}ms (bar 3000)` : ""}${r.conflicts && r.conflicts.length ? " | CONTRADICTION: " + r.conflicts.map((x) => x.message).join(" ") : ""} | est $${r.costUsd} (running $${spentUsd.toFixed(4)} / cap $${maxUsd})`);
+    else console.log(`\n## ${r.q} | ${r.diseaseId || "no-match"} | ${r.statements} statements: sourced ${r.sourced} (partial ${r.partial}) conflict ${r.conflict} warn ${r.warn}${REPEAT > 1 ? ` | repeat sourced [${(r.repeats || []).join(", ")}] spread ${r.repeatSpread}` : ""} | papers ${r.papers} refs ${r.refs} | firstWord ${r.firstWordMs}ms fullAnswer ${r.fullAnswerMs}ms firstNumbers ${r.firstNumbersMs == null ? "?" : r.firstNumbersMs + "ms"} (bar 3000) sources ${r.sourcesMs == null ? "?" : r.sourcesMs + "ms"} papers ${r.papersMs == null ? "?" : r.papersMs + "ms"} doseMono ${r.doseMonoMs == null ? "?" : r.doseMonoMs + "ms"} firstCheck ${r.firstCheckMs == null ? "?" : r.firstCheckMs + "ms"} secondCheck ${r.secondCheckMs == null ? "?" : r.secondCheckMs + "ms"} check ${r.checkMs}ms (judge ${r.judgeMs == null ? "?" : r.judgeMs + "ms"})${r.numbersAfterLastWordMs != null ? ` numbersAfterLastWord ${r.numbersAfterLastWordMs}ms (bar 3000)` : ""}${r.conflicts && r.conflicts.length ? " | CONTRADICTION: " + r.conflicts.map((x) => x.message).join(" ") : ""} | est $${r.costUsd} (running $${spentUsd.toFixed(4)} / cap $${maxUsd})`);
   }
 }
 await Promise.all([0, 1, 2, 3].map(worker));

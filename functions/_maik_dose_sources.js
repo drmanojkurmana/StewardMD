@@ -101,6 +101,11 @@ export function findDoseLines(claims, corpus, opts) {
   const seenLine = new Set();
   (Array.isArray(claims) ? claims : []).forEach((claim) => {
     const terms = (claim && claim.terms) || [];
+    // Job N point 2: the claim's own words and figures also rank its lines, so the
+    // line carrying the claim's dose outranks other lines that merely name the
+    // condition (a potassium line must not crowd out the insulin line).
+    const claimWords = new Set(norm(claim && claim.text).split(" ").filter((w) => w.length >= 4 && !STOP.has(w)));
+    const claimNums = new Set((String((claim && claim.text) || "").match(/\d+(?:\.\d+)?/g) || []));
     const lineNormCache = new Map();
     (claim && claim.drugs || []).forEach((canon0) => {
       const canon = String(canon0 || "").toLowerCase();
@@ -123,6 +128,8 @@ export function findDoseLines(claims, corpus, opts) {
           if (wordIn(w, e._searchNorm)) score += w.length >= 5 ? 2 : 1;
           if (wordIn(w, ln)) score += 1;
         });
+        claimWords.forEach((w) => { if (wordIn(w, ln)) score += 1; });
+        claimNums.forEach((n) => { if (wordIn(String(n).replace(".", " "), ln) || (" " + ln + " ").indexOf(" " + n + " ") >= 0 || (" " + ln + " ").indexOf(" " + n + "0") >= 0) score += 3; });
         cands.push({ e, key, score, i });
       }
       cands.sort((a, b) => (b.score - a.score) || (a.i - b.i));

@@ -99,7 +99,7 @@ test("readJudge: up to 3 sources per statement, partial verdict, partial refused
   ];
   const sentences = [
     "Energy management and activity pacing help patients avoid relapses.",
-    "Give vancomycin as the standard treatment course."
+    "Give vancomycin 2 g as the standard treatment course."
   ];
   const reply = JSON.stringify({ r: [
     { i: 1, s: 1, q: "Energy management helps patients stay within their limits", v: "supported" },
@@ -109,7 +109,7 @@ test("readJudge: up to 3 sources per statement, partial verdict, partial refused
   const out = readJudge(reply, sources, sentences);
   assert.equal(out[0].status, "cited");
   assert.deepEqual(out[0].sources.map((s) => s.source), [1, 2]);
-  // partial refused: the sentence's main point is a drug directive with a dose in the source claim
+  // partial refused: the source gives 1 g, so the 2 g in the sentence is not proven
   assert.equal(out[1].status, "uncited");
   assert.deepEqual(out[1].sources, []);
 

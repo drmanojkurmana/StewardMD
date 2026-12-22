@@ -42,7 +42,7 @@ import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only I
 import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from "../../_maik_proof.js";
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, createDangerFirstFilter, textHasDose } from "../../_maik_cite.js";
-import { buildJudge, readJudge, extractQuotePassage, claimNeedsWarn, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
+import { buildJudge, readJudge, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
@@ -1391,7 +1391,53 @@ const CITE_MAX_SENTENCES = 40;
 const CITE_CACHE_TTL = 7 * 24 * 60 * 60;
 
 // Build KB source blocks from collectSources(pkg), plus stewardship notes and hospital overlay.
-function extractCiteKbSources(pkg) {
+// Job N point 2 (opts.hintTexts, cite2 /cite only): when a block's parts exceed the
+// 3000-char cap, the parts that overlap the answer's statements are kept first
+// (original order preserved among those kept) instead of a head slice that cut
+// late treatment/contraindication items. No hints = the old head slice, unchanged.
+function extractCiteKbSources(pkg, opts) {
+  const hintTexts = (opts && Array.isArray(opts.hintTexts)) ? opts.hintTexts.map((t) => String(t || "")).filter(Boolean) : [];
+  const hintTok = new Set(), hintNum = new Set(), hintDrug = new Set();
+  hintTexts.forEach((t) => {
+    String(t).toLowerCase().replace(/[^a-z0-9.]+/g, " ").split(/\s+/).forEach((w) => { if (w.length >= 4) hintTok.add(w); });
+    (String(t).match(/\d+(?:\.\d+)?/g) || []).forEach((n) => hintNum.add(n));
+    try { drugCanonsOf(t).forEach((d) => hintDrug.add(String(d).toLowerCase())); } catch (e) {}
+  });
+  function partScore(text) {
+    if (!hintTexts.length) return 0;
+    const s = String(text || "");
+    let score = 0;
+    const low = s.toLowerCase();
+    hintDrug.forEach((d) => { if (low.indexOf(d) >= 0) score += 4; });
+    (s.match(/\d+(?:\.\d+)?/g) || []).forEach((n) => { if (hintNum.has(n)) score += 3; });
+    const seenW = new Set();
+    low.replace(/[^a-z0-9.]+/g, " ").split(/\s+/).forEach((w) => {
+      if (w.length >= 4 && hintTok.has(w) && !seenW.has(w)) { seenW.add(w); score += 1; }
+    });
+    return score;
+  }
+  function joinPartsCapped(parts) {
+    const joined = parts.join(" ");
+    if (!hintTexts.length || joined.length <= CITE_SOURCE_MAX) return joined.slice(0, CITE_SOURCE_MAX);
+    const ranked = parts.map((p, i) => ({ p, i, score: partScore(p) })).sort((a, b) => (b.score - a.score) || (a.i - b.i));
+    const taken = new Set();
+    let budget = CITE_SOURCE_MAX;
+    for (let k = 0; k < ranked.length; k++) {
+      const len = ranked[k].p.length + (taken.size ? 1 : 0);
+      if (len <= budget) { taken.add(ranked[k].i); budget -= len; }
+    }
+    if (!taken.size && ranked.length) taken.add(ranked[0].i);
+    let out = parts.filter((p, i) => taken.has(i)).join(" ");
+    if (out.length < CITE_SOURCE_MAX) {
+      for (let k = 0; k < ranked.length && out.length < CITE_SOURCE_MAX; k++) {
+        if (taken.has(ranked[k].i)) continue;
+        const room = CITE_SOURCE_MAX - out.length - 1;
+        if (room <= 0) break;
+        out += " " + ranked[k].p.slice(0, room);
+      }
+    }
+    return out.slice(0, CITE_SOURCE_MAX);
+  }
   if (!pkg || typeof pkg !== "object") return [];
   const byTitle = new Map();
   const order = [];
@@ -1438,9 +1484,11 @@ function extractCiteKbSources(pkg) {
     const _pl = Array.isArray(pkg.protocol.lines) ? pkg.protocol.lines : String(pkg.protocol.linesText || "").split("\n");
     // Separate package items keep their borders when joined (Job L point 5): a line
     // with no terminator gets one so items do not run together into one block.
+    // Job N: one part per item, so the hint-ranked cap can keep a late item whole;
+    // joined in order this is the same block text as before.
     const _pt = _pl.map((x) => String(x || "").replace(/\s+/g, " ").trim()).filter(Boolean)
-      .map((x) => (/[.!?]$/.test(x) ? x : x + ".")).join(" ");
-    if (_pt.length >= 8) pushBlock(String(pkg.protocol.title || "StewardMD clinical protocol").slice(0, 140), _pt, "protocol");
+      .map((x) => (/[.!?]$/.test(x) ? x : x + "."));
+    _pt.forEach((x) => { if (x.length >= 8) pushBlock(String(pkg.protocol.title || "StewardMD clinical protocol").slice(0, 140), x, "protocol"); });
   }
 
   // Antibiotic stewardship notes (matches FreeCheck.extractPackageSources).
@@ -1503,7 +1551,7 @@ function extractCiteKbSources(pkg) {
     pubTypes: [],
     kind: e.kind,
     refs: (e._refs || []).slice(0, 6),
-    text: e._parts.join(" ").slice(0, CITE_SOURCE_MAX)
+    text: joinPartsCapped(e._parts)
   })).filter((e) => e.text.length >= 8);
 }
 
@@ -1763,8 +1811,11 @@ async function runCiteJudgePruned(env, sources, sentTexts, opts) {
   const sents = Array.isArray(sentTexts) ? sentTexts : [];
   if (!sents.length) return { ok: true, verdicts: [] };
   const sorted = sortJudgeSentences(sents);
+  // Job N: cite2 first check runs parts of at most 5, second check one call per 6;
+  // other callers keep the established 8.
+  const perCall = Math.max(1, Math.min(8, (opts && opts.maxPerCall) || 8));
   const chunks = [];
-  for (let i = 0; i < sorted.sentences.length; i += 8) chunks.push(sorted.sentences.slice(i, i + 8));
+  for (let i = 0; i < sorted.sentences.length; i += perCall) chunks.push(sorted.sentences.slice(i, i + perCall));
   const mapVerdict = (v, map) => {
     if (!v) return v;
     const tr = (c) => (c && map[c.source - 1] ? { source: map[c.source - 1], quote: c.quote || "", status: c.status } : null);
@@ -1802,14 +1853,15 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
   opts = opts || {};
   if (opts.prune) return runCiteJudgePruned(env, sources, sentTexts, opts);
   const sents = Array.isArray(sentTexts) ? sentTexts : [];
-  if (sents.length > 8) {
+  const perCall = Math.max(1, Math.min(8, (opts && opts.maxPerCall) || 8));
+  if (sents.length > perCall) {
     // Parts run in parallel (Job L point 8): consecutive statements from the same
-    // streamed section form one part, capped at 8 statements per judge call.
+    // streamed section form one part, capped per judge call (8, or 5/6 cite2 Job N).
     const parts = [];
     let part = [], partSection = null;
     sents.forEach((s) => {
       const sec = (s && typeof s === "object" && s.section) || "";
-      if (part.length && (part.length >= 8 || (sec && partSection && sec !== partSection))) { parts.push(part); part = []; partSection = null; }
+      if (part.length && (part.length >= perCall || (sec && partSection && sec !== partSection))) { parts.push(part); part = []; partSection = null; }
       part.push(s);
       if (!partSection) partSection = sec;
     });
@@ -1875,6 +1927,56 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
   return { ok: true, verdicts };
 }
 
+// Job N point 1 (cite2 /cite): dose lines and drug monographs for the drugs named
+// anywhere in the ANSWER are looked up BEFORE the first check, so a dose or
+// monograph-backed statement can pass the first time instead of needing the
+// refinement round. Deterministic (sorted drug names, ranked lines/facts), so the
+// two-call protocol recomputes the identical source list on the second call.
+export async function cite2Prelookup(env, cpkg, units, ctx, existingSources) {
+  const extras = [];
+  const seen = new Set((Array.isArray(existingSources) ? existingSources : []).map((s) => String((s && s.text) || "").toLowerCase().slice(0, 120)));
+  const drugSet = new Set();
+  (Array.isArray(units) ? units : []).forEach((u) => {
+    try { drugCanonsOf(u.checkText || u.text).forEach((d) => drugSet.add(d)); } catch (e) {}
+  });
+  const allDrugs = [...drugSet].sort();
+  try {
+    const terms = conditionTermsOf(cpkg, ctx.rawQ, ctx.cleanTopic || ctx.pubmedTopic, allDrugs);
+    const claims = (Array.isArray(units) ? units : []).map((u) => ({ text: u.checkText || u.text, drugs: drugCanonsOf(u.checkText || u.text), terms })).filter((c) => c.drugs.length);
+    if (claims.length) {
+      const corpus = await loadOwnedDoseCorpus(cpkg, { env });
+      const groups = findDoseLines(claims, corpus, { perDrug: 6 });
+      groups.forEach((g) => {
+        const text = g.lines.join(" ").slice(0, 3000);
+        const key = text.toLowerCase().slice(0, 120);
+        if (!text || seen.has(key)) return;
+        seen.add(key);
+        extras.push({ title: g.title, url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: g.kind === "protocol" ? "protocol" : "kb", refs: [], text });
+      });
+    }
+  } catch (e) {}
+  try {
+    const names = allDrugs.slice(0, 8);
+    if (names.length) {
+      const found = await findMonographs(env, names);
+      found.forEach(({ query, mono }) => {
+        const hint = [ctx.rawQ || ""].concat((Array.isArray(units) ? units : []).filter((u) => drugCanonsOf(u.checkText || u.text).some((d) => d.toLowerCase() === String(query).toLowerCase())).map((u) => u.checkText || u.text)).join(". ");
+        const fields = fieldsForQuestion(hint);
+        const text = monoSourceText(selectMonoFacts(mono, hint, { fields, cap: 12 }), mono.name).slice(0, 3000);
+        const key = text.toLowerCase().slice(0, 120);
+        if (!text || seen.has(key)) return;
+        seen.add(key);
+        extras.push({ title: monographTitle(mono.name), url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: "monograph", refs: mono.refs, text });
+      });
+    }
+  } catch (e) {}
+  return { extras, drugs: allDrugs };
+}
+
+function citeSourceFingerprint(sources) {
+  return (Array.isArray(sources) ? sources : []).map((s) => (s.pmid ? ("pmid:" + s.pmid) : (s.url ? ("url:" + s.url) : ("kb:" + s.title + ":" + String(s.text || "").slice(0, 60)) + ":" + String(s.text || "").length))).join(",");
+}
+
 // Job L point 4 refinement, shared by /cite and the cite2 live-stream done path:
 // 1) repeats inherit their source (free); 2) uncited dose/drug statements are looked
 // up in the owned dose corpus (drug AND condition); 3) only still-marked statements
@@ -1892,7 +1994,9 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
         if (drugs.length) needIdx.push(i);
       }
     });
-    if (needIdx.length) {
+    // Job N: with ctx.preloaded the dose + monograph lookups already ran before the
+    // first check (cite2 /cite); the live path keeps the after-the-fact lookup here.
+    if (needIdx.length && !ctx.preloaded) {
       const terms = conditionTermsOf(cpkg, ctx.rawQ, ctx.cleanTopic || ctx.pubmedTopic, needIdx.flatMap((i) => drugCanonsOf(units[i].checkText || units[i].text)));
       const claims = needIdx.map((i) => ({ text: units[i].checkText || units[i].text, drugs: drugCanonsOf(units[i].checkText || units[i].text), terms }));
       const corpus = await loadOwnedDoseCorpus(cpkg, { env });
@@ -1919,7 +2023,7 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
         const drugs = drugCanonsOf(u.checkText || u.text);
         if (drugs.length) unsourced.push({ i, drugs, hint: String(u.checkText || u.text || "") });
       });
-      if (unsourced.length) {
+      if (unsourced.length && !ctx.preloaded) {
         const names = [...new Set(unsourced.flatMap((x) => x.drugs))].sort();
         const found = await findMonographs(env, names);
         const seenMonoSrc = new Set(allJudgeSources.map((s) => String(s.text || "").toLowerCase().slice(0, 120)));
@@ -1971,7 +2075,7 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
       });
       if (unionSources.length) {
         // A different model on purpose: each one misses different lines, so the pair finds more (88% against 84%).
-        const sub = await runCiteJudge(env, unionSources, subUnits, { model: RUNWARE_DEEPSEEK_MODEL, prune: true, gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
+        const sub = await runCiteJudge(env, unionSources, subUnits, { model: RUNWARE_DEEPSEEK_MODEL, prune: true, maxPerCall: ctx.secondChunk || 6, gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
         if (sub && sub.ok) {
           sub.verdicts.forEach((v, k) => {
             if (!v || v.status === "uncited") return;
@@ -1991,8 +2095,216 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
         }
       }
     }
+    // Job N: papers may add a SECOND source to a statement the first check cited
+    // once. ctx.paperIdxs are 1-based positions in allJudgeSources (papers were
+    // appended by the caller); only supported/partial paper verdicts are kept.
+    if (Array.isArray(ctx.paperIdxs) && ctx.paperIdxs.length) {
+      const paperSet = new Set(ctx.paperIdxs);
+      const secondIdx = [];
+      units.forEach((u, i) => {
+        const v = verdicts[i];
+        if (!v || (v.status !== "cited" && v.status !== "partial")) return;
+        const pool = (Array.isArray(v.sources) && v.sources.length) ? v.sources : (v.source >= 1 ? [{ source: v.source, quote: v.quote, status: v.status }] : []);
+        if (pool.length === 1 && !paperSet.has(pool[0].source)) secondIdx.push(i);
+      });
+      if (secondIdx.length) {
+        const unionSources = [];
+        const unionByKey = new Map();
+        const picksBySecond = [];
+        const subUnits = secondIdx.map((i) => {
+          // Closest passages among the papers alone: filtering the overall top 3
+          // would usually drop the paper pick behind the stronger own sources.
+          const paperPool = ctx.paperIdxs.map((pi) => allJudgeSources[pi - 1]).filter(Boolean);
+          const picks = pickClosestPassages(paperPool, units[i].checkText || units[i].text, 3).map((pk) => ({ source: ctx.paperIdxs[pk.source - 1], passage: pk.passage })).filter((pk) => paperSet.has(pk.source));
+          const unionIdxs = [];
+          picks.forEach((pk) => {
+            const key = pk.source + "|" + normJudgeText(pk.passage).slice(0, 160);
+            let ui = unionByKey.get(key);
+            if (!ui) {
+              const poolSrc = allJudgeSources[pk.source - 1] || {};
+              unionSources.push({
+                title: poolSrc.title || "", url: poolSrc.url || "", pmid: poolSrc.pmid || "",
+                site: poolSrc.site || "", year: poolSrc.year || "", pubtype: poolSrc.pubtype || "",
+                pubTypes: Array.isArray(poolSrc.pubTypes) ? poolSrc.pubTypes : [],
+                kind: poolSrc.kind || "", refs: poolSrc.refs || poolSrc.ref || "",
+                text: pk.passage
+              });
+              ui = unionSources.length;
+              unionByKey.set(key, ui);
+            }
+            unionIdxs.push(ui);
+          });
+          picksBySecond.push(picks);
+          return Object.assign({}, units[i], { cites: unionIdxs, checkCites: unionIdxs });
+        });
+        const usable = subUnits.map((u, k) => ({ u, k })).filter((x) => (x.u.checkCites || []).length);
+        if (unionSources.length && usable.length) {
+          const sub = await runCiteJudge(env, unionSources, usable.map((x) => x.u), { model: RUNWARE_DEEPSEEK_MODEL, prune: true, maxPerCall: ctx.secondChunk || 6, gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
+          if (sub && sub.ok) {
+            usable.forEach((x, n) => {
+              const v = sub.verdicts[n];
+              if (!v || (v.status !== "cited" && v.status !== "partial")) return;
+              const i = secondIdx[x.k];
+              const cur = verdicts[i];
+              const curPool = (Array.isArray(cur.sources) && cur.sources.length) ? cur.sources.slice() : (cur.source >= 1 ? [{ source: cur.source, quote: cur.quote, status: cur.status }] : []);
+              const pool = (Array.isArray(v.sources) && v.sources.length) ? v.sources : (v.source >= 1 ? [{ source: v.source, quote: v.quote, status: v.status }] : []);
+              pool.forEach((c) => {
+                const picks = picksBySecond[x.k] || [];
+                const pos = (usable[n].u.checkCites || []).indexOf(c.source);
+                const pick = pos >= 0 ? picks[pos] : null;
+                if (pick && !curPool.some((p) => p.source === pick.source)) {
+                  curPool.push({ source: pick.source, quote: c.quote || "", status: c.status || v.status });
+                }
+              });
+              if (curPool.length > 1) {
+                verdicts[i] = { status: cur.status, source: curPool[0].source, quote: curPool[0].quote || "", sources: curPool.slice(0, 3) };
+              }
+            });
+          }
+        }
+      }
+    }
+    // Job N point 3: no cited/partial line keeps a dose its quotes do not carry.
+    verdicts = applyDoseCoverageGate(units, verdicts, allJudgeSources);
   } catch (e) {}
   return { verdicts, allJudgeSources };
+}
+
+// Job N (cite2 /cite only): own sources are checked at once (dose lines and
+// monographs looked up before the first check, parts of at most 5 in parallel);
+// papers run beside that work and are only awaited for the second check, which
+// covers still-unsourced statements and adds a second source where a paper
+// supports a once-cited statement (one call per 6 statements, in parallel).
+// body.stage "first" returns after the first check with a citeState the client
+// echoes back to stage "second"; no stage keeps the single-call shape.
+async function runCite2JobN(env, a) {
+  const t0 = Date.now();
+  const stage = a.body.stage === "first" ? "first" : (a.body.stage === "second" ? "second" : "final");
+  const tm = { sourcesMs: 0, papersMs: 0, doseMonoMs: 0, firstCheckMs: 0, secondCheckMs: 0, judgeMs: 0, totalMs: 0 };
+  const _srcT0 = Date.now();
+  const kbSources = extractCiteKbSources(a.cpkg, { hintTexts: a.units.map((u) => u.checkText || u.text) });
+  tm.sourcesMs = Date.now() - _srcT0;
+  let papersP = null;
+  const papersT0 = Date.now();
+  const startPapers = () => {
+    if (papersP) return;
+    papersP = (async () => {
+      if (!(a.pubmedTopic || a.cleanQ)) return [];
+      try {
+        const _g0 = Array.isArray(a.cpkg.grounding) ? a.cpkg.grounding[0] : null;
+        return await fetchEvidencePapers(env, a.pubmedTopic, {
+          question: a.cleanQ,
+          kbTopic: _g0 ? String(_g0.name || _g0.diseaseId || a.pubmedTopic) : "",
+          aliases: pkgAliases(_g0),
+          gen: _g0 ? undefined : a.gen,
+          limit: 6,
+          budgetMs: 5000,
+          kv: usageKv(env),
+          minYear: last10YearMinYear()
+        });
+      } catch (e) { return []; }
+    })();
+  };
+  if (stage !== "first") startPapers();
+  const _dmT0 = Date.now();
+  const pre = await cite2Prelookup(env, a.cpkg, a.units, { rawQ: a.rawQ, cleanTopic: a.cleanTopic, pubmedTopic: a.pubmedTopic }, kbSources);
+  tm.doseMonoMs = Date.now() - _dmT0;
+  const ownSources = kbSources.concat(pre.extras).slice(0, 20);
+  const fp = await sha256hex(citeSourceFingerprint(ownSources));
+  let verdicts = null;
+  const st = (stage === "second" && a.body.citeState && a.body.citeState.fp === fp && Array.isArray(a.body.citeState.verdicts) && a.body.citeState.verdicts.length === a.units.length)
+    ? a.body.citeState.verdicts : null;
+  if (st) {
+    const rebuilt = [];
+    let valid = true;
+    for (let i = 0; i < st.length && valid; i++) {
+      const v = st[i] || {};
+      const poolRaw = (Array.isArray(v.sources) && v.sources.length) ? v.sources : (v.source >= 1 ? [{ source: v.source, quote: v.quote, status: v.status }] : []);
+      const pool = [];
+      for (let k = 0; k < poolRaw.length; k++) {
+        const c = poolRaw[k] || {};
+        const si = Number(c.source);
+        if (!Number.isInteger(si) || si < 1 || si > ownSources.length || !quoteInSource(c.quote || "", ownSources[si - 1].text)) { valid = false; break; }
+        pool.push({ source: si, quote: String(c.quote || ""), status: String(c.status || v.status || "cited") });
+      }
+      if (valid) rebuilt.push({ status: pool.length ? String(v.status || "cited") : "uncited", source: pool.length ? pool[0].source : 0, quote: pool.length ? pool[0].quote : "", sources: pool });
+    }
+    if (valid && rebuilt.length === a.units.length) verdicts = rebuilt;
+  }
+  if (!verdicts) {
+    if (ownSources.length) {
+      const _f0 = Date.now();
+      const jOut = await runCiteJudge(env, ownSources, a.units, { prune: true, maxPerCall: 5, gate: a.gate, gen: a.gen, meta: a.meta, tokens: a.tokens, recordUsage: a.recordUsage });
+      tm.firstCheckMs = Date.now() - _f0;
+      if (!jOut || !jOut.ok) return { ok: false };
+      verdicts = jOut.verdicts;
+    } else {
+      verdicts = a.units.map(() => ({ status: "uncited", source: 0, quote: "", sources: [] }));
+    }
+  }
+  verdicts = inheritRepeatSources(a.units, verdicts);
+  verdicts = applyDoseCoverageGate(a.units, verdicts, ownSources);
+  if (stage === "first") {
+    const built = buildCiteResult(a.units, ownSources, verdicts, { readable: true });
+    tm.judgeMs = tm.firstCheckMs;
+    tm.totalMs = Date.now() - t0;
+    return {
+      ok: true, stage: "first", partial: true, complete: false,
+      sentences: built.sentences, proofSources: built.proofSources, strength: built.strength,
+      conflicts: detectThresholdConflicts(a.units), timings: tm,
+      citeState: {
+        v: 1, fp,
+        verdicts: verdicts.map((v) => {
+          const pool = (Array.isArray(v.sources) && v.sources.length) ? v.sources : (v.source >= 1 ? [{ source: v.source, quote: v.quote, status: v.status }] : []);
+          return { status: v.status, source: v.source || 0, quote: v.quote || "", sources: pool.map((c) => ({ source: c.source, quote: c.quote || "", status: c.status || v.status })) };
+        })
+      }
+    };
+  }
+  startPapers();
+  let papers = [];
+  try { papers = await papersP; } catch (e) { papers = []; }
+  tm.papersMs = Date.now() - papersT0;
+  const paperSources = (Array.isArray(papers) ? papers : []).map((c) => {
+    const abs = String((c && c.abstract) || "").trim().slice(0, CITE_SOURCE_MAX);
+    if (!abs) return null;
+    return {
+      title: String(c.title || "PubMed reference").slice(0, 200),
+      url: c.url ? String(c.url) : "",
+      pmid: c.pmid ? String(c.pmid) : "",
+      site: c.journal ? String(c.journal) : "PubMed",
+      year: c.year ? String(c.year) : "",
+      pubtype: c.pubtype ? String(c.pubtype) : "",
+      pubTypes: Array.isArray(c.pubTypes) ? c.pubTypes : [],
+      kind: "paper",
+      text: abs
+    };
+  }).filter(Boolean);
+  const allSources = ownSources.concat(paperSources);
+  const paperIdxs = paperSources.map((s, i) => ownSources.length + i + 1);
+  const hasDx = !!(a.cpkg.reasoning && Array.isArray(a.cpkg.reasoning.differential) && a.cpkg.reasoning.differential.length);
+  const hasPt = !!(a.cpkg.patientCase && typeof a.cpkg.patientCase === "object" && Object.keys(a.cpkg.patientCase).length > 0);
+  const store = usageKv(env);
+  let cacheKey = null;
+  if (store && !hasDx && !hasPt && cacheEligibleCtx(a.cpkg)) {
+    try {
+      cacheKey = "maik:cite:v2jobn:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",")));
+      const hit = await store.get(cacheKey, "json");
+      if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
+        tm.firstCheckMs = 0; tm.secondCheckMs = 0; tm.judgeMs = 0; tm.totalMs = Date.now() - t0;
+        return { ok: true, stage: "final", complete: true, sentences: hit.sentences, proofSources: hit.proofSources || [], strength: hit.strength || null, conflicts: Array.isArray(hit.conflicts) ? hit.conflicts : detectThresholdConflicts(a.units), timings: tm };
+      }
+    } catch (e) { cacheKey = null; }
+  }
+  const _s0 = Date.now();
+  const refined = await refineCite2Verdicts(env, a.cpkg, a.units, verdicts, allSources, { gate: a.gate, gen: a.gen, meta: a.meta, tokens: a.tokens, recordUsage: a.recordUsage, rawQ: a.rawQ, cleanTopic: a.cleanTopic, pubmedTopic: a.pubmedTopic, preloaded: true, paperIdxs, secondChunk: 6 });
+  tm.secondCheckMs = Date.now() - _s0;
+  const built = buildCiteResult(a.units, refined.allJudgeSources, refined.verdicts, { readable: true });
+  tm.judgeMs = tm.firstCheckMs + tm.secondCheckMs;
+  tm.totalMs = Date.now() - t0;
+  const payload = { ok: true, stage: "final", complete: true, sentences: built.sentences, proofSources: built.proofSources, strength: built.strength, conflicts: detectThresholdConflicts(a.units), timings: tm };
+  if (store && cacheKey) a.later(store.put(cacheKey, JSON.stringify(payload), { expirationTtl: CITE_CACHE_TTL }));
+  return payload;
 }
 
 export async function onRequest(context) {
@@ -3209,6 +3521,13 @@ export async function onRequest(context) {
         const cleanQ = stripIdentifiers(rawQ);
         let pubmedTopic = cleanTopic || stripIdentifiers(researchTopic(cleanQ, []));
         pubmedTopic = String(pubmedTopic || "").replace(/\b\d+(?:\.\d+)?\b/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+
+        // Job N (cite2 only): staged own-sources-first check; flag off keeps the
+        // single-call flow below byte for byte.
+        if (cite2On) {
+          const _p = await runCite2JobN(env, { body, answer, rawQ, cpkg, units, cleanTopic, cleanQ, pubmedTopic, gate, gen, meta: _gm, tokens, recordUsage, later: _later });
+          return json(_p);
+        }
 
         let papers = [];
         if (pubmedTopic || cleanQ) {

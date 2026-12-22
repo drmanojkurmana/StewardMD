@@ -191,7 +191,6 @@ export function readJudge(replyText, sources, sentences) {
       const quote = String(x.q || "").trim();
       if (!quoteInSource(quote, textOf(srcs[sIdx - 1]))) continue;
       if (v !== "contradicted" && divalentUnitClash(textOf(sent), quote)) continue;
-      if (v === "partial" && claimNeedsWarn(textOf(sent))) continue;
       // No false "Source disagrees": a contradicted row only counts when it is a real
       // same-drug/measure disagreement (number, route or direction differs).
       if (v === "contradicted" && !isRealConflict(textOf(sent), quote)) continue;
@@ -199,6 +198,9 @@ export function readJudge(replyText, sources, sentences) {
       checked.push({ source: sIdx, quote, status: v });
     }
     if (!checked.length) return uncited;
+    // "Partly" may stand on a dose line only when every dose and its drug is in the proof.
+    if (!checked.some((c) => c.status !== "partial") && claimNeedsWarn(textOf(sent)) &&
+        applyDoseCoverageGate([{ text: textOf(sent) }], [{ status: "partial", source: checked[0].source, quote: checked[0].quote, sources: checked }], srcs)[0].status === "uncited") return uncited;
     const pick = (st) => checked.find((c) => c.status === st);
     const conflict = pick("contradicted"), supported = pick("supported"), partial = pick("partial");
     const head = supported || conflict || partial;   // our own notes can differ; one real source is enough
@@ -496,6 +498,93 @@ export function sortJudgeSentences(sentences) {
 }
 
 // True when an uncited sentence states a dose, a clinical number, or directs giving/stopping a named drug.
+/* ---------- Job N point 3: every dose in the line must sit inside a quote ----------
+ * A compound line may rest on up to 3 sources, each with its own quote. The judge
+ * already promises every dose agrees; this is the code check behind that promise:
+ * each dose figure (number or range, with a drug-amount unit) in the statement must
+ * appear, with a compatible unit, inside at least one of the verdict's quotes.
+ * Numbers without a drug-amount unit (ages, hours, "twice daily") are not doses. */
+const DOSE_UNIT_SRC = "(?:mg\\s*\\/\\s*kg\\s*\\/\\s*h(?:ours?)?|mcg\\s*\\/\\s*kg\\s*\\/\\s*min(?:utes?)?|mg\\s*\\/\\s*kg|mcg\\s*\\/\\s*kg|units?\\s*\\/\\s*kg\\s*\\/\\s*h(?:ours?)?|units?\\s*\\/\\s*kg|mmol\\s*\\/\\s*l|meq\\s*\\/\\s*l|mg\\s*\\/\\s*dl|g\\s*\\/\\s*kg|mg|mcg|µg|ug|mmol|meq|ml|iu|units?|%)";
+const DOSE_AMT_RE = new RegExp("(\\d+(?:\\.\\d+)?)(?:\\s*(?:[-\\u2013\\u2014]|to)\\s*(\\d+(?:\\.\\d+)?))?\\s*(" + DOSE_UNIT_SRC + ")\\b", "gi");
+function doseUnitNorm(u) {
+  return String(u || "").toLowerCase().replace(/µ/g, "u").replace(/\s+/g, "")
+    .replace(/units/g, "unit").replace(/(hour|hr)s?$/, "h").replace(/minutes?$/, "min");
+}
+function doseAmounts(text) {
+  const out = [];
+  DOSE_AMT_RE.lastIndex = 0;
+  let m;
+  const s = String(text || "").replace(/[\u2010-\u2015]/g, "-");
+  while ((m = DOSE_AMT_RE.exec(s)) !== null) {
+    const lo = parseFloat(m[1]);
+    const hi = m[2] != null ? parseFloat(m[2]) : lo;
+    if (isFinite(lo)) out.push({ lo, hi, unit: doseUnitNorm(m[3]) });
+  }
+  return out;
+}
+function doseNumsIn(text) {
+  const out = [];
+  const re = /\d+(?:\.\d+)?/g;
+  let m;
+  while ((m = re.exec(String(text || "")))) out.push(parseFloat(m[0]));
+  return out;
+}
+// Rounded conversions count as the same figure (13.9 mmol/L quoted as 14); a
+// different dose is never within tolerance.
+function doseNumEq(a, b) {
+  return a === b || Math.abs(a - b) <= Math.max(0.05, Math.abs(b) * 0.01);
+}
+function doseNumInList(v, list) {
+  return list.some((n) => doseNumEq(n, v));
+}
+export function dosesCoveredByQuotes(statementText, quotes) {
+  const needs = doseAmounts(statementText);
+  if (!needs.length) return true;
+  const qs = (Array.isArray(quotes) ? quotes : [quotes]).map((q) => String(q || "")).filter(Boolean);
+  if (!qs.length) return false;
+  const parsed = qs.map((q) => ({ amts: doseAmounts(q), nums: doseNumsIn(q), norm: q.toLowerCase() }));
+  return needs.every((n) => parsed.some((p) => {
+    const unitOk = p.amts.some((a) => a.unit === n.unit)
+      || p.amts.some((a) => a.unit && n.unit && (a.unit.indexOf(n.unit) === 0 || n.unit.indexOf(a.unit) === 0))
+      || p.norm.indexOf(n.unit) >= 0;
+    // A note may write "K <5.5" with no unit. Accept that, never a figure the note gives in another unit.
+    const otherUnit = p.amts.some((a) => (doseNumEq(a.lo, n.lo) || doseNumEq(a.hi, n.lo)) && a.unit !== n.unit);
+    if (!unitOk && otherUnit) return false;
+    if (n.lo === n.hi) return doseNumInList(n.lo, p.nums);
+    return doseNumInList(n.lo, p.nums) && doseNumInList(n.hi, p.nums);
+  }));
+}
+// Downgrade cited/partial verdicts whose quotes do not carry every dose in the line.
+// Conflicts keep their status: a disagreeing quote by definition states another figure.
+// The judge copies the SHORTEST proof, so the doses are looked for in the whole sentence that holds the quote.
+export function applyDoseCoverageGate(units, verdicts, sources) {
+  const srcs = Array.isArray(sources) ? sources : [];
+  const held = (c) => {
+    const src = srcs[c.source - 1];
+    const whole = src ? extractQuotePassage(textOf(src), c.quote) : "";
+    return whole ? c.quote + " " + whole : c.quote;
+  };
+  const us = Array.isArray(units) ? units : [];
+  const vs = Array.isArray(verdicts) ? verdicts.slice() : [];
+  us.forEach((u, i) => {
+    const v = vs[i];
+    if (!v || (v.status !== "cited" && v.status !== "partial")) return;
+    const pool = (Array.isArray(v.sources) && v.sources.length) ? v.sources : (v.source >= 1 ? [{ source: v.source, quote: v.quote }] : []);
+    const quotes = pool.filter((c) => c && c.quote).map(held);
+    const text = (u && (u.checkText || u.text)) || "";
+    // Two drugs, two doses: the figures alone can match one drug's range, so each drug must be in the proof too.
+    const joined = quotes.join(" ").toLowerCase(), inProof = drugCanons(joined);
+    const drugGap = doseAmounts(text).length > 0 && [...drugCanons(text)].some((d) => !inProof.has(d) && joined.indexOf(d) < 0);
+    // "Partly" may lack a detail, never a figure: an interval or duration the source does not give is a wrong instruction.
+    const allNums = doseNumsIn(joined);
+    const numGap = v.status === "partial" && claimNeedsWarn(text) && doseNumsIn(text).some((x) => !doseNumInList(x, allNums));
+    if (!quotes.length || drugGap || numGap || (doseAmounts(text).length > 0 && !dosesCoveredByQuotes(text, quotes))) {
+      vs[i] = { status: "uncited", source: 0, quote: "", sources: [] };
+    }
+  });
+  return vs;
+}
+
 export function claimNeedsWarn(text) {
   const s = String(text || "").trim();
   if (!s) return false;

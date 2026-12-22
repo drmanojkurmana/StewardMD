@@ -148,7 +148,10 @@ function judgeSourcesOf(user) {
 function supportedRow(user, needle, i) {
   const hit = judgeSourcesOf(user).find((s) => s.text.toLowerCase().includes(needle.toLowerCase()));
   if (!hit) return null;
-  return { i: i || 1, s: hit.n, q: hit.text.replace(/\s+/g, " ").trim().slice(0, 60), v: "supported" };
+  // Quote from the needle onward (Job N dose gate: the quote must carry the figure).
+  const t = hit.text.replace(/\s+/g, " ").trim();
+  const at = Math.max(0, t.toLowerCase().indexOf(needle.toLowerCase()));
+  return { i: i || 1, s: hit.n, q: t.slice(at, at + 90), v: "supported" };
 }
 function xmlArticle(pmid, title, abstract) {
   return "<PubmedArticle><MedlineCitation><PMID Version=\"1\">" + pmid + "</PMID><Article><Journal><ISOAbbreviation>Lancet</ISOAbbreviation></Journal><ArticleTitle>" + title + "</ArticleTitle><Abstract><AbstractText>" + abstract + "</AbstractText></Abstract><ArticleDate><Year>2024</Year></ArticleDate><PublicationTypeList><PublicationType>Meta-Analysis</PublicationType></PublicationTypeList></Article></MedlineCitation></PubmedArticle>";
@@ -448,10 +451,17 @@ test("/cite: a paper arriving after writing joins as a second source for the sen
   const { data } = await callCite({
     pkg, answer: "Balanced crystalloid fluids improve outcomes in diabetic ketoacidosis.", question: "DKA fluids", topic: "Diabetic ketoacidosis", cite2: 1, paperImpl,
     judgeReply: (n, user) => {
-      const kbRow = supportedRow(user, "Fluids first in diabetic ketoacidosis", 1);
+      // Job N: papers no longer join the first check; the separate small second
+      // call adds the paper as the second source.
+      if (n === 1) {
+        const kbRow = supportedRow(user, "Fluids first in diabetic ketoacidosis", 1);
+        assert.ok(kbRow, "KB present in first judge call: " + user.slice(0, 400));
+        assert.ok(!/balanced crystalloid improves outcomes/i.test(user), "no paper text in the first check");
+        return { r: [kbRow] };
+      }
       const paperRow = supportedRow(user, "balanced crystalloid improves outcomes", 1);
-      assert.ok(kbRow && paperRow, "both KB and late paper present in first judge call: " + user.slice(0, 400));
-      return { r: [kbRow, paperRow] };
+      assert.ok(paperRow, "paper present in the second-source call: " + user.slice(0, 400));
+      return { r: [paperRow] };
     }
   });
   assert.equal(data.ok, true);
@@ -683,6 +693,6 @@ test("client wiring: reasoning passes cite2Proof/strength/conflicts through; hom
   assert.ok(reasoning.includes("sawCite2Proof2"), "fetch stream handler passes cite2Proof");
   const home = readFileSync(new URL("../home.js", import.meta.url), "utf8");
   assert.ok(home.includes("r.cite2Proof && Array.isArray(r.sentences)"), "home applies live proof directly");
-  assert.ok(home.includes("SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg }).then(_applyCite2)"), "fallback /cite post only when no live proof");
+  assert.ok(home.includes('SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "first" })'), "fallback /cite post (staged, Job N) only when no live proof");
 });
 

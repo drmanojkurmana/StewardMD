@@ -7678,6 +7678,8 @@
         question: String(pl.question || "").slice(0, 500),
         topic: String(pl.topic || "").slice(0, 200),
         cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined,
+        stage: (pl.stage === "first" || pl.stage === "second") ? pl.stage : undefined,
+        citeState: (pl.citeState && typeof pl.citeState === "object") ? pl.citeState : undefined,
         package: (pl.package && typeof pl.package === "object") ? pl.package : {}
       });
       var p = aiHeaders().then(function (h) {

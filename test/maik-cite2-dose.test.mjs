@@ -125,7 +125,10 @@ function supportedBy(user, needle) {
   const srcs = judgeSourcesOf(user);
   const hit = srcs.find((s) => s.text.toLowerCase().includes(needle.toLowerCase()));
   if (!hit) return null;
-  return { i: 1, s: hit.n, q: hit.text.slice(0, 60).trim(), v: "supported" };
+  // Quote from the needle onward (Job N dose gate: the quote must carry the figure).
+  const t = hit.text.replace(/\s+/g, " ").trim();
+  const at = Math.max(0, t.toLowerCase().indexOf(needle.toLowerCase()));
+  return { i: 1, s: hit.n, q: t.slice(at, at + 90), v: "supported" };
 }
 
 test("/cite: uncited dose claim is re-judged with owned lines naming drug + condition", async () => {
@@ -139,7 +142,7 @@ test("/cite: uncited dose claim is re-judged with owned lines naming drug + cond
     pkg, answer, question: "apixaban dose in AF", topic: "atrial fibrillation", cite2: 1,
     judgeReply: (n, user) => {
       if (n === 1) return { r: [{ i: 1, s: 1, q: "Atrial fibrillation stroke prevention uses oral anticoagulation", v: "not_stated" }] };
-      const row = supportedBy(user, "apixaban");
+      const row = supportedBy(user, "5 mg orally twice daily");
       assert.ok(row, "second judge call carries an owned apixaban line: " + user.slice(0, 600));
       return { r: [row] };
     }

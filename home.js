@@ -9061,7 +9061,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           _maikCiteJobs[_ctok] = _cstate;
           try { think.setAttribute("data-cite-tok", _ctok); } catch (e) {}
           var _cTopic = _maikKbName || topicLabel || "";
-          var _applyCite2 = function (cr) {
+          var _applyCite2 = function (cr, keepPartial) {
             delete _maikCiteJobs[_ctok];
             if (!SMD_MAIK_PROOF.shouldApplyCite2Reply(_cstate, _maikConvId, false)) return;
             var lb = document.getElementById("maikBody");
@@ -9069,6 +9069,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             if (!tgt || !tgt.getAttribute || tgt.getAttribute("data-cite-tok") !== _ctok) return;
             var pend = tgt.querySelector(".maik-cite-pending");
             if (cr && (cr.ok === true || cr.cite2Proof) && Array.isArray(cr.sentences)) {
+              // A first-stage paint may already have marked this bubble; clear its
+              // nodes so the final marks replace them (annotate skips marked blocks).
+              var _oldNodes = tgt.querySelectorAll(".maik-proof-cite, .maik-unsup, .maik-cite-flag");
+              for (var _oi = 0; _oi < _oldNodes.length; _oi++) { if (_oldNodes[_oi].parentNode) _oldNodes[_oi].parentNode.removeChild(_oldNodes[_oi]); }
               try { SMD_MAIK_PROOF.annotate(tgt, cr.sentences, 0, 0, { cite2: true }); } catch (e) {}
               var cp = SMD_MAIK_PROOF.buildPayload({ sentences: cr.sentences, proofSources: cr.proofSources, strength: cr.strength, cite2: true, conflicts: cr.conflicts }, pkg, srcArr);
               // Job L point 2: two different limits for one measure/action — banner at the top.
@@ -9086,6 +9090,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                 var anchor = tgt.querySelector(".maik-next") || pend;
                 if (anchor && anchor.parentNode) anchor.insertAdjacentHTML("beforebegin", bestHTML);
               }
+              // Drop a first-stage sources control before the final one replaces the pending marker.
+              var _oldSrc = tgt.querySelectorAll(".maik-proof-src:not(.maik-cite-pending)");
+              for (var _os = 0; _os < _oldSrc.length; _os++) { if (_oldSrc[_os].parentNode) _oldSrc[_os].parentNode.removeChild(_oldSrc[_os]); }
               if (pend && pend.parentNode) {
                 if (newSrcHTML) {
                   var tmp = document.createElement("div"); tmp.innerHTML = newSrcHTML;
@@ -9097,7 +9104,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               }
             } else {
               if (pend && pend.parentNode) {
-                if (_plainSrcHTML) {
+                if (keepPartial) {
+                  pend.parentNode.removeChild(pend);   // first-stage paint stays; only the marker goes
+                } else if (_plainSrcHTML) {
                   var tmp2 = document.createElement("div"); tmp2.innerHTML = _plainSrcHTML;
                   var pNode = tmp2.firstElementChild;
                   if (pNode) pend.parentNode.replaceChild(pNode, pend); else pend.remove();
@@ -9113,12 +9122,39 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               if (!active && cacheKey && tgt.innerHTML) _maikCache[cacheKey] = tgt.innerHTML;
             } catch (e) {}
           };
+          // Job N: paint the first check's numbers as soon as they arrive, then
+          // let the second call (papers + still-unsourced lines) replace them.
+          var _paintCitePartial = function (cr) {
+            if (!SMD_MAIK_PROOF.shouldApplyCite2Reply(_cstate, _maikConvId, false)) return;
+            var lb = document.getElementById("maikBody");
+            var tgt = (lb && lb.querySelector('[data-cite-tok="' + _ctok + '"]')) || think;
+            if (!tgt || !tgt.getAttribute || tgt.getAttribute("data-cite-tok") !== _ctok) return;
+            var pend = tgt.querySelector(".maik-cite-pending");
+            try { SMD_MAIK_PROOF.annotate(tgt, cr.sentences, 0, 0, { cite2: true }); } catch (e) {}
+            var cp = SMD_MAIK_PROOF.buildPayload({ sentences: cr.sentences, proofSources: cr.proofSources, strength: cr.strength, cite2: true, conflicts: cr.conflicts }, pkg, srcArr);
+            var newSrcHTML = (cp && cp.sources && cp.sources.length) ? SMD_MAIK_PROOF.renderSourcesControl(cp) : "";
+            if (pend && pend.parentNode && newSrcHTML) {
+              var tmp = document.createElement("div"); tmp.innerHTML = newSrcHTML;
+              var newNode = tmp.firstElementChild;
+              if (newNode) {
+                pend.parentNode.replaceChild(newNode, pend);
+                newNode.insertAdjacentHTML("afterend", SMD_MAIK_PROOF.renderCitePendingHTML());
+              }
+            }
+          };
           // Job L point 8: a cite2 live stream already judged per section and rode
           // the done event (r.cite2Proof) — apply it directly, no second /cite post.
           if (r && r.cite2Proof && Array.isArray(r.sentences) && r.sentences.length) {
             _applyCite2(r);
           } else {
-            SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg }).then(_applyCite2);
+            SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "first" }).then(function (cr1) {
+              if (cr1 && cr1.ok === true && cr1.partial === true && cr1.citeState && Array.isArray(cr1.sentences)) {
+                _paintCitePartial(cr1);
+                SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "second", citeState: cr1.citeState }).then(function (cr2) { _applyCite2(cr2, true); });
+              } else {
+                _applyCite2(cr1);
+              }
+            });
           }
         })();
       }
