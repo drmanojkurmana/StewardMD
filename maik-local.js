@@ -3359,7 +3359,14 @@
     if (/\b(?:MRP|(?:current|latest|market) price|price (?:of|in|for)|approval status|(?:CDSCO|DCGI|FDA) approv\w*)\b/i.test(q) && (/\b(?:MRP|price|CDSCO|DCGI)\b/i.test(q) || !/approvedby|approvalstatus|fdaapprov/.test(pages))) return "The Knowledge Base does not hold prices or current approval status, so MaiK cannot answer this offline." + ask;
     return "";
   }
+  // App section names are not medical terms: "PrepNucleus quiz on pharmacology" came back as "PrepNucleus is an NSAID" (iPhone 2026-12-23).
+  var APP_WORDS = /\b(?:prep ?nucleus|stewardmd|steward md|maik|wardsynq|clinix|ophthalm[oó]s|tok[oó]s|anaesthetica|radioanatome)\b\s*:?\s*/gi;
+  function appClean(q) { var c = String(q || "").replace(APP_WORDS, " ").replace(/\s+/g, " ").trim(); return c || String(q || ""); }
   function answer(pkg, opts, onDelta) {
+    if (pkg && typeof pkg.question === "string") {
+      var cq = appClean(pkg.question);
+      if (cq !== pkg.question) { var cp = {}; for (var k in pkg) cp[k] = pkg[k]; cp.question = cq; pkg = cp; }
+    }
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
     return drugSafety(pkg, opts).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
@@ -5784,7 +5791,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, collapseRepeats: collapseRepeats, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, trimToQuestion: trimToQuestion, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dbDoses: dbDoses, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dbDoses: dbDoses, appClean: appClean, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),

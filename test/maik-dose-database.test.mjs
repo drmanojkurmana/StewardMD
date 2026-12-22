@@ -66,3 +66,11 @@ test("a dose question that names no illness shows the database rows, not 'no dos
   assert.doesNotMatch(s, /no dose listed for this illness/);
   assert.match(s, /\*\*Furosemide\*\*: /);
 });
+
+test("app section names are taken out of the question before the model sees it (iPhone 2026-12-23)", () => {
+  assert.equal(L.appClean("PrepNucleus quiz on pharmacology"), "quiz on pharmacology");
+  assert.equal(L.appClean("PrepNucleus: microbiology high yield on dengue"), "microbiology high yield on dengue");
+  assert.equal(L.appClean("ask MaiK about dengue"), "ask about dengue");
+  assert.equal(L.appClean("dengue fever management"), "dengue fever management");
+  assert.equal(L.appClean("PrepNucleus"), "PrepNucleus");
+});
