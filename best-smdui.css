@@ -113,3 +113,374 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   P8 — ResearchMD (projects home + Plan/Ethics/Submit wizard shells)
+   BEST SMDUI measurement ONLY. Theme absolutely frozen: blue/cream,
+   gradient header/wash, pill buttons untouched. This section sets NO
+   colour, background, shadow, border-colour or font-family — only
+   margin/padding/gap/size/radius/font-size/line-height.
+   ResearchMD styles are JS-injected (#rmdCss research.js, #rmdProjectsCss,
+   #rmdPlanCss, IEC css — appended to <head> AFTER best-smdui.css), so
+   every selector doubles the ID (html #researchMD#researchMD .x =
+   specificity 2 IDs) to beat the injected "#researchMD .x" rules
+   regardless of source order. Inline style="" in screen HTML cannot be
+   beaten without !important; used once, marked, for an inline margin.
+   Scope: shell chrome (top bar + pill tabs), .rmd-projects-screen,
+   .rmd-p2-screen (Plan=.rmd-plan-screen, Ethics=.rmd-iec-screen,
+   Submit=.rmd-ready-screen all mount inside it). Common .rmd-card/
+   .rmd-btn/.rmd-field rules are scoped to those containers, so the
+   other ~35 screens are not silently restyled by this PR.
+   Tokens (--smd-*) come from batch 1 at the top of best-smdui.css.
+   ===================================================================== */
+
+/* ---- Root type on scale (size/leading only, family frozen) ---- */
+html #researchMD#researchMD{ font-size:15px; line-height:22px; }
+
+/* ---- Shell top bar: 16px margins, 48px targets, gaps on scale ---- */
+html #researchMD#researchMD .rmd-shell-top{
+  gap:var(--smd-space-12);
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8)) var(--smd-margin-screen) var(--smd-space-8);
+}
+html #researchMD#researchMD .rmd-shell-nav,
+html #researchMD#researchMD .rmd-shell-brand,
+html #researchMD#researchMD .rmd-shell-right{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-nav-back{
+  min-height:var(--smd-touch); min-width:var(--smd-touch);
+  padding:0 var(--smd-space-8); gap:var(--smd-space-4);
+  font-size:15px; line-height:20px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-shell-brand strong{ font-size:22px; line-height:28px; }
+html #researchMD#researchMD .rmd-shell-brand span{ font-size:13px; line-height:18px; padding-left:0; }
+html #researchMD#researchMD .rmd-shell-close{
+  width:var(--smd-touch); height:var(--smd-touch); min-width:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-sync-pill{
+  min-height:var(--smd-touch); min-width:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-12); gap:var(--smd-space-8);
+  font-size:12px; line-height:16px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-head-read-bar{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-head-read-bar .rmd-head-read-input{
+  height:var(--smd-touch); min-height:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  font-size:13px; line-height:18px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-head-read-bar .rmd-head-read-btn,
+html #researchMD#researchMD .rmd-shell-right .rmd-head-rstu-btn{
+  height:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0 var(--smd-space-12); gap:var(--smd-space-8);
+  font-size:13px; line-height:16px; border-radius:var(--smd-radius-pill);
+}
+
+/* ---- Pill tab grid: equal pills, 48px, 8px gutters, 16px margins.
+        Text labels kept (in-module tabs, owner rule). ---- */
+html #researchMD#researchMD .rmd-shell-tabs-wrap{ gap:var(--smd-space-8); padding:0 var(--smd-margin-screen); }
+html #researchMD#researchMD .rmd-shell-tabs{ gap:var(--smd-chip-gap); padding:var(--smd-space-4) 0 var(--smd-space-8); }
+html #researchMD#researchMD .rmd-tab{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12); gap:var(--smd-space-8);
+  font-size:13px; line-height:16px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-shell-tabs-more{ gap:var(--smd-chip-gap); padding:0 0 var(--smd-space-8); }
+html #researchMD#researchMD .rmd-shell-tabs-more .rmd-tab{
+  min-height:var(--smd-touch); min-width:var(--smd-touch);
+  padding:0 var(--smd-space-12); gap:var(--smd-space-8);
+  font-size:13px; line-height:16px;
+}
+@media (max-width:767px){
+  /* Phone: existing equal 4-column pill grid kept, measurements fixed. */
+  html #researchMD#researchMD .rmd-shell-tabs-wrap:not(.rmd-shell-tabs-more-wrap){ padding:0 var(--smd-margin-screen); }
+  html #researchMD#researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more){
+    gap:var(--smd-chip-gap); padding:var(--smd-space-4) 0 var(--smd-space-8);
+  }
+  html #researchMD#researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab{
+    height:var(--smd-touch); min-height:var(--smd-touch);
+    padding:0 var(--smd-space-8); gap:var(--smd-space-4);
+    font-size:12px; line-height:16px;
+  }
+}
+
+/* ---- One compact collapsible warning (step banner + banners):
+        measurement only, DOM untouched, summary is a 48px target. ---- */
+html #researchMD#researchMD .rmd-step-banner{
+  margin:var(--smd-space-8) 0 0; padding:var(--smd-space-8) var(--smd-space-8) var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html #researchMD#researchMD .rmd-step-line{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-step-actions{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-step-next{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  font-size:12px; line-height:16px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-step-how{
+  min-height:var(--smd-touch); min-width:var(--smd-touch); padding:0 var(--smd-space-8);
+  font-size:12px; line-height:16px;
+}
+html #researchMD#researchMD .rmd-step-dismiss{
+  min-height:var(--smd-touch); min-width:var(--smd-touch); padding:0;
+  font-size:17px; line-height:22px;
+}
+html #researchMD#researchMD .rmd-step-tip{
+  margin-top:var(--smd-space-8); padding-top:var(--smd-space-8);
+  font-size:13px; line-height:18px;
+}
+html #researchMD#researchMD .rmd-step-tip p{ margin:var(--smd-space-4) 0; }
+html #researchMD#researchMD .rmd-banner{
+  padding:var(--smd-space-12) var(--smd-space-16); gap:var(--smd-space-8);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html #researchMD#researchMD .rmd-banner.rmd-banner-compact{
+  padding:var(--smd-space-8) var(--smd-space-12); margin:0; gap:var(--smd-space-8);
+  font-size:13px; line-height:18px;
+}
+html #researchMD#researchMD .rmd-banner-sub{ margin-top:var(--smd-space-4); font-size:13px; line-height:18px; }
+html #researchMD#researchMD .rmd-banner-details{ margin-top:var(--smd-space-8); font-size:12px; line-height:16px; }
+html #researchMD#researchMD .rmd-banner-details summary{
+  min-height:var(--smd-touch); display:flex; align-items:center; padding:0;
+}
+html #researchMD#researchMD .rmd-disclosure-summary{
+  min-height:var(--smd-touch); gap:var(--smd-space-12);
+  font-size:15px; line-height:20px; padding:0;
+}
+
+/* ---- Screen containers: 16px margins, 12px card gaps, compact.
+        Wizard bottom clearance (124px sticky-footer room) preserved. ---- */
+html #researchMD#researchMD .rmd-projects-screen{
+  padding:var(--smd-space-16) var(--smd-margin-screen) var(--smd-space-40);
+  gap:var(--smd-card-gap);
+}
+html #researchMD#researchMD .rmd-p2-screen{
+  padding:var(--smd-space-16) var(--smd-margin-screen) var(--smd-space-48);
+  gap:var(--smd-card-gap);
+}
+html #researchMD#researchMD .rmd-ready-screen,
+html #researchMD#researchMD .rmd-iec-screen,
+html #researchMD#researchMD .rmd-plan-screen{
+  padding:var(--smd-space-16) var(--smd-margin-screen) 124px;
+  gap:var(--smd-card-gap);
+}
+@media (min-width:600px){
+  html #researchMD#researchMD .rmd-projects-screen,
+  html #researchMD#researchMD .rmd-p2-screen{
+    padding:var(--smd-space-24) var(--smd-margin-screen) var(--smd-space-48);
+  }
+  html #researchMD#researchMD .rmd-ready-screen,
+  html #researchMD#researchMD .rmd-iec-screen,
+  html #researchMD#researchMD .rmd-plan-screen{
+    padding-left:var(--smd-margin-screen); padding-right:var(--smd-margin-screen);
+  }
+}
+
+/* ---- Projects home: header, entry cards, tutorial hub, grid ---- */
+html #researchMD#researchMD .rmd-screen-header{ gap:var(--smd-space-8) var(--smd-space-16); }
+html #researchMD#researchMD .rmd-screen-title{ margin:0; font-size:22px; line-height:28px; }
+html #researchMD#researchMD .rmd-screen-subtitle{ margin:var(--smd-space-4) 0 0; font-size:13px; line-height:18px; }
+html #researchMD#researchMD .rmd-header-actions{ gap:var(--smd-space-8); margin-top:0; }
+@media (max-width:767px){
+  /* Equal pill pair, both edges flush with the 16px margin. */
+  html #researchMD#researchMD .rmd-header-actions{ width:100%; }
+  html #researchMD#researchMD .rmd-header-actions .rmd-btn{ flex:1 1 0; min-width:0; }
+}
+html #researchMD#researchMD .rmd-projects-screen [data-rmd="phase1-route-wizard"]{
+  margin-bottom:0 !important; /* inline style="margin-bottom:14px" in research-screen-projects.js */
+}
+html #researchMD#researchMD .rmd-tut-hub{
+  margin:0; padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+}
+html #researchMD#researchMD .rmd-tut-hub-head{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-12); }
+html #researchMD#researchMD .rmd-tut-grid{ gap:var(--smd-grid-gutter); }
+html #researchMD#researchMD .rmd-tut-card{
+  padding:var(--smd-card-pad-compact); gap:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+}
+html #researchMD#researchMD .rmd-tut-def{ min-height:var(--smd-touch); padding:0; gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-project-grid{ gap:var(--smd-card-gap); }
+html #researchMD#researchMD .rmd-card-top{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-card-badges{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-project-title{ margin:0; font-size:16px; line-height:22px; }
+html #researchMD#researchMD .rmd-project-q{ margin:0; font-size:15px; line-height:22px; }
+html #researchMD#researchMD .rmd-project-meta{
+  padding-top:var(--smd-space-12); margin-top:0; gap:var(--smd-space-8);
+  font-size:13px; line-height:18px;
+}
+html #researchMD#researchMD .rmd-card-actions{ gap:var(--smd-space-8); margin-top:0; }
+html #researchMD#researchMD .rmd-proj-tl{
+  margin:var(--smd-space-8) 0 0; padding:var(--smd-card-pad-compact); border-radius:var(--smd-radius-inner);
+}
+html #researchMD#researchMD .rmd-proj-tl-head{ gap:var(--smd-space-4) var(--smd-space-8); font-size:13px; line-height:18px; }
+html #researchMD#researchMD .rmd-proj-tl-bar{ margin:var(--smd-space-8) 0; }
+html #researchMD#researchMD .rmd-proj-tl-next{ margin:0; font-size:13px; line-height:18px; }
+html #researchMD#researchMD .rmd-proj-tl-actions{ gap:var(--smd-space-8); margin-top:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-empty-state{
+  padding:var(--smd-space-32) var(--smd-space-16); gap:var(--smd-space-12);
+}
+html #researchMD#researchMD .rmd-empty-state h3{ margin:0; font-size:17px; line-height:22px; }
+html #researchMD#researchMD .rmd-empty-state p{ margin:0; font-size:13px; line-height:18px; }
+
+/* ---- Wizard shells (Plan / Ethics / Submit share .rmd-p2-screen) ---- */
+html #researchMD#researchMD .rmd-plan-topbar{
+  gap:var(--smd-space-12); padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-card);
+}
+html #researchMD#researchMD .rmd-plan-topbar-left{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-plan-topbar-title{ margin:0; font-size:15px; line-height:20px; }
+html #researchMD#researchMD .rmd-plan-save-btn{
+  height:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0 var(--smd-space-16); gap:var(--smd-space-8);
+}
+html #researchMD#researchMD .rmd-plan-warn-row{
+  margin:0; padding:var(--smd-space-12); gap:var(--smd-space-8);
+}
+html #researchMD#researchMD .rmd-plan-warn-row details{ font-size:13px; line-height:18px; }
+html #researchMD#researchMD .rmd-plan-warn-row summary{
+  min-height:var(--smd-touch); display:flex; align-items:center;
+}
+html #researchMD#researchMD .rmd-plan-warn-row details p{ margin:var(--smd-space-4) 0 0; }
+html #researchMD#researchMD .rmd-iec-screen .rmd-step-slim{
+  gap:var(--smd-space-8); padding:var(--smd-space-8) var(--smd-space-12); margin:0;
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html #researchMD#researchMD .rmd-iec-screen .rmd-card-head{ gap:var(--smd-space-8); margin:0 0 var(--smd-space-8); }
+html #researchMD#researchMD .rmd-iec-screen .rmd-card-head h3{ margin:0; font-size:16px; line-height:22px; }
+html #researchMD#researchMD .rmd-iec-screen .rmd-compact-banner{
+  margin:0 0 var(--smd-space-12); padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html #researchMD#researchMD .rmd-iec-screen .rmd-how{ margin-top:var(--smd-space-8); font-size:13px; line-height:18px; }
+html #researchMD#researchMD .rmd-iec-screen .rmd-how summary{ min-height:var(--smd-touch); gap:var(--smd-space-4); }
+html #researchMD#researchMD .rmd-iec-screen .rmd-how p{ margin:var(--smd-space-4) 0 0; }
+html #researchMD#researchMD .rmd-ready-screen h3,
+html #researchMD#researchMD .rmd-iec-screen h3{ margin:0 0 var(--smd-space-8); font-size:16px; line-height:22px; }
+html #researchMD#researchMD .rmd-ready-screen .rmd-help-eg{ margin:0 0 var(--smd-space-8); font-size:13px; line-height:18px; }
+html #researchMD#researchMD .rmd-ready-screen .rmd-sp-zip{ margin:var(--smd-space-8) 0; }
+html #researchMD#researchMD .rmd-ready-screen .rmd-sp-use{ margin-top:var(--smd-space-8); line-height:20px; }
+
+/* ---- Common components, scoped to the two containers above ---- */
+html #researchMD#researchMD .rmd-projects-screen .rmd-card,
+html #researchMD#researchMD .rmd-p2-screen .rmd-card{
+  padding:var(--smd-card-pad); gap:var(--smd-space-12); border-radius:var(--smd-radius-card);
+}
+html #researchMD#researchMD .rmd-p2-screen .rmd-detail-card,
+html #researchMD#researchMD .rmd-p2-screen .rmd-form-card{
+  padding:var(--smd-card-pad); gap:var(--smd-space-16); border-radius:var(--smd-radius-card);
+}
+html #researchMD#researchMD .rmd-projects-screen .rmd-card-heading,
+html #researchMD#researchMD .rmd-p2-screen .rmd-card-heading{
+  margin:0; padding-bottom:var(--smd-space-8); font-size:17px; line-height:22px;
+}
+/* Bare entry-card <h3> (no class, UA size) onto the type scale. */
+html #researchMD#researchMD .rmd-projects-screen h3,
+html #researchMD#researchMD .rmd-p2-screen h3{ font-size:17px; line-height:22px; }
+/* Pill buttons (owner): 48px, pill radius, 20px side padding. */
+html #researchMD#researchMD .rmd-projects-screen .rmd-btn,
+html #researchMD#researchMD .rmd-p2-screen .rmd-btn,
+html #researchMD#researchMD .rmd-banner .rmd-btn{
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-20);
+  gap:var(--smd-space-8); font-size:15px; line-height:20px;
+  border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-projects-screen .rmd-btn-sm,
+html #researchMD#researchMD .rmd-p2-screen .rmd-btn-sm,
+html #researchMD#researchMD .rmd-banner .rmd-btn-sm{
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-12);
+  font-size:13px; line-height:16px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-projects-screen .rmd-icon-btn,
+html #researchMD#researchMD .rmd-p2-screen .rmd-icon-btn{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0; border-radius:var(--smd-radius-inner);
+}
+html #researchMD#researchMD .rmd-btn-close{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0; font-size:22px; line-height:28px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-projects-screen .rmd-badge,
+html #researchMD#researchMD .rmd-p2-screen .rmd-badge{
+  padding:var(--smd-space-4) var(--smd-space-8);
+  font-size:12px; line-height:16px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-projects-screen .rmd-status-pill,
+html #researchMD#researchMD .rmd-p2-screen .rmd-status-pill{
+  min-height:var(--smd-touch); min-width:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  font-size:12px; line-height:16px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-projects-screen .rmd-chip,
+html #researchMD#researchMD .rmd-p2-screen .rmd-chip{
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-12);
+  font-size:13px; line-height:16px; border-radius:var(--smd-radius-pill);
+}
+html #researchMD#researchMD .rmd-projects-screen .rmd-filter-tabs,
+html #researchMD#researchMD .rmd-p2-screen .rmd-filter-tabs{ gap:var(--smd-chip-gap); }
+html #researchMD#researchMD .rmd-projects-screen .rmd-seg-btn,
+html #researchMD#researchMD .rmd-p2-screen .rmd-seg-btn{
+  min-height:var(--smd-touch); padding:var(--smd-space-8);
+  font-size:13px; line-height:16px; border-radius:var(--smd-radius-inner);
+}
+
+/* ---- Forms (form first): label 8, fields 16, inputs 48/radius12 ---- */
+html #researchMD#researchMD .rmd-projects-screen .rmd-form,
+html #researchMD#researchMD .rmd-p2-screen .rmd-form{ gap:var(--smd-space-16); }
+html #researchMD#researchMD .rmd-projects-screen .rmd-form-row,
+html #researchMD#researchMD .rmd-p2-screen .rmd-form-row{ gap:var(--smd-grid-gutter); }
+html #researchMD#researchMD .rmd-projects-screen .rmd-field,
+html #researchMD#researchMD .rmd-p2-screen .rmd-field{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-projects-screen .rmd-field label,
+html #researchMD#researchMD .rmd-p2-screen .rmd-field label{
+  margin:0; font-size:13px; line-height:16px;
+}
+html #researchMD#researchMD .rmd-projects-screen .rmd-field-hint,
+html #researchMD#researchMD .rmd-p2-screen .rmd-field-hint{ font-size:12px; line-height:16px; }
+html #researchMD#researchMD .rmd-projects-screen input[type=text],
+html #researchMD#researchMD .rmd-projects-screen input[type=email],
+html #researchMD#researchMD .rmd-projects-screen input[type=number],
+html #researchMD#researchMD .rmd-projects-screen input[type=date],
+html #researchMD#researchMD .rmd-projects-screen select,
+html #researchMD#researchMD .rmd-projects-screen textarea,
+html #researchMD#researchMD .rmd-p2-screen input[type=text],
+html #researchMD#researchMD .rmd-p2-screen input[type=email],
+html #researchMD#researchMD .rmd-p2-screen input[type=number],
+html #researchMD#researchMD .rmd-p2-screen input[type=date],
+html #researchMD#researchMD .rmd-p2-screen select,
+html #researchMD#researchMD .rmd-p2-screen textarea{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  font-size:15px; line-height:22px; border-radius:var(--smd-radius-control);
+}
+html #researchMD#researchMD .rmd-p2-screen select{ padding-right:var(--smd-space-32); }
+html #researchMD#researchMD .rmd-p2-screen .rmd-check-label{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  font-size:15px; line-height:20px;
+}
+html #researchMD#researchMD .rmd-p2-screen .rmd-check-note{ margin:var(--smd-space-4) 0 0 var(--smd-space-24); font-size:12px; line-height:16px; }
+html #researchMD#researchMD .rmd-p2-screen .rmd-ai-bar{
+  padding:var(--smd-card-pad-compact); gap:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+}
+html #researchMD#researchMD .rmd-p2-screen .rmd-ai-actions{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-p2-screen .rmd-data-box,
+html #researchMD#researchMD .rmd-p2-screen .rmd-sub-card,
+html #researchMD#researchMD .rmd-p2-screen .rmd-provenance-box{
+  padding:var(--smd-card-pad-compact); gap:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+}
+html #researchMD#researchMD .rmd-p2-screen .rmd-section-block{ gap:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-p2-screen .rmd-section-label{ margin:0; font-size:12px; line-height:16px; }
+
+/* ---- Modal (new-project / rename on projects home) ---- */
+html #researchMD#researchMD .rmd-modal-backdrop{
+  padding:var(--smd-space-16) var(--smd-space-16) max(var(--smd-space-24),env(safe-area-inset-bottom,0px));
+}
+html #researchMD#researchMD .rmd-modal-card{
+  padding:var(--smd-card-pad); gap:var(--smd-space-16); border-radius:var(--smd-radius-card);
+}
+html #researchMD#researchMD .rmd-modal-header{ gap:var(--smd-space-12); padding-bottom:var(--smd-space-8); }
+html #researchMD#researchMD .rmd-modal-header h3{ margin:0; font-size:17px; line-height:22px; }
+html #researchMD#researchMD .rmd-modal-footer{
+  bottom:calc(-1 * var(--smd-card-pad)); /* sticky offset tracks card pad 16 */
+  gap:var(--smd-space-8); margin-top:0;
+  padding:var(--smd-space-12) 0 max(var(--smd-space-16),env(safe-area-inset-bottom,0px));
+}
+html #researchMD#researchMD .rmd-modal-footer .rmd-btn{
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-20);
+  font-size:15px; line-height:20px; border-radius:var(--smd-radius-pill); flex:1 1 0;
+}
