@@ -55,8 +55,9 @@ export function recordKeys(rec) {
     title: title && author && year !== null && Number.isFinite(year)
       ? title + "|" + year + "|" + author
       : "",
-    /* A repeat stored with a "#dup-" suffix is the same source record. */
-    self: rec.source && rec.externalId ? rec.source + "|" + String(rec.externalId).replace(/#dup-\w+$/, "") : "",
+    /* A repeat stored with a "#dup-" suffix is the same source record. A "t..." ID is
+     * only a hash of the title, year and author, which may be blank, so it proves nothing. */
+    self: rec.source && rec.externalId && !/^t[0-9a-z]+(#|$)/.test(String(rec.externalId)) ? rec.source + "|" + String(rec.externalId).replace(/#dup-\w+$/, "") : "",
   };
 }
 

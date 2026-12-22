@@ -57,7 +57,7 @@ export async function startRig(name, { outside } = {}) {
   if (!CHROME) throw Error("Chrome not found");
   const env = { RESEARCH_MODE: "pilot", RESEARCH_DB: d1(), RESEARCH_R2: r2(), RESEARCH_CONTACT_EMAIL: "support@example.com", RESEARCH_NCBI_API_KEY: "unit-test-key" };
   globalThis.fetch = async (u, ...a) => (/^http:\/\/127\.0\.0\.1[:/]/.test(String((u && u.url) || u)) ? nodeFetch(u, ...a) : (outside && outside(String((u && u.url) || u))) ? Response.json(outside(String((u && u.url) || u))) : Promise.reject(new TypeError("outside network refused in this walk")));
-  const api = [];
+  const api = [], sent = [];
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, "http://127.0.0.1");
     const p = decodeURIComponent(url.pathname);
@@ -66,6 +66,7 @@ export async function startRig(name, { outside } = {}) {
       req.on("data", (c) => chunks.push(c));
       req.on("end", async () => {
         const body = Buffer.concat(chunks);
+        sent.push({ method: req.method, path: p, req: body.toString("utf8") });
         let status = 404, text = JSON.stringify({ ok: false, error: { code: "not_found" } });
         if (p.startsWith("/api/research/")) {
           const headers = { ...req.headers }; delete headers.host; delete headers.connection; delete headers["content-length"];
@@ -103,12 +104,15 @@ export async function startRig(name, { outside } = {}) {
   const cdp = (method, params = {}, s = sid) => new Promise((r) => { const id = ++n; pending.set(id, r); ws.send(JSON.stringify({ id, method, params, ...(s ? { sessionId: s } : {}) })); });
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
+    if (m.method === "Network.requestWillBeSent" && !/^(data|blob):/.test(m.params.request.url)) sent.push({ method: m.params.request.method, path: m.params.request.url, req: m.params.request.url + " " + (m.params.request.postData || "") });
     if (m.method === "Runtime.exceptionThrown") pageErrors.push((m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text || "").slice(0, 300));
     if (m.method === "Page.javascriptDialogOpening") cdp("Page.handleJavaScriptDialog", { accept: true });
     if (pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
   };
   const t = await cdp("Target.createTarget", { url: "about:blank" }, null);
   sid = (await cdp("Target.attachToTarget", { targetId: t.result.targetId, flatten: true }, null)).result.sessionId;
+  await cdp("Network.enable", { maxPostDataSize: 5000000 });
+  await cdp("Network.setBlockedURLs", { urls: ["*googleapis.com*"] }); // a test never touches the live database
   await cdp("Runtime.enable"); await cdp("Page.enable"); await cdp("DOM.enable");
   await cdp("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: dl }, null);
   await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -166,7 +170,7 @@ export async function startRig(name, { outside } = {}) {
     return null;
   };
   const close = () => { try { ws.close(); } catch { /* closed */ } chrome.kill("SIGKILL"); server.close(); server.closeAllConnections(); globalThis.fetch = nodeFetch; try { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* Chrome still exiting */ } };
-  return { ev, until, tap, type, set, upload, text, shot, go, load, download, close, cdp, api, env, pageErrors, sleep };
+  return { ev, until, tap, type, set, upload, text, shot, go, load, download, close, cdp, api, sent, env, pageErrors, sleep };
 }
 
 // Reads a stored or deflated ZIP (DOCX included): { name: Buffer }.

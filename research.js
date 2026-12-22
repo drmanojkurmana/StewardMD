@@ -5351,9 +5351,9 @@
           if (!csv) csv = (G.SMD_RESEARCH_CHECKLIST && checklist && snap) ? G.SMD_RESEARCH_CHECKLIST.toCsv(G.SMD_RESEARCH_CHECKLIST.fill(checklist, snap)) : "";
           manScreen._buildSubmissionZip(man, proj, paperRecords, { details: d, journal: selJournal, checklistCsv: csv, ethics: buildCoverEthicsArg(iecRec, iecStatus, iecRef) }).then(function (pkg) {
             return SMD.p2.downloadBytes(pkg.filename, pkg.bytes, "application/zip", pkg.filename);
-          }).then(function () {
+          }).then(function (res) {
             spZip.disabled = false;
-            say("Package ready. Upload the files on the journal's website.");
+            say(res && res.cancelled ? "Not saved yet. Tap the button again to save the ZIP." : "Package ready. Upload the files on the journal's website.");
           }, function (e) {
             spZip.disabled = false;
             say(friendlyError(e).message);

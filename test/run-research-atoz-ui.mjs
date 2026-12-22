@@ -316,8 +316,13 @@ try {
 await r.shot("last");
 ok(!r.pageErrors.length, "no script errors", r.pageErrors[0]);
 // Phase 1 U4: no phone number, Aadhaar-shaped number or master chart row in any request.
-const leak = r.api.find((a) => /(^|[^\d.])([6-9]\d{9}|\d{12})(?![\d.])/.test(a.req) || /\bP\d{1,2}"?\s*,\s*"?\d{2}\b/.test(a.req));
-ok(!leak, "no patient row or phone number left the phone", leak ? leak.method + " " + leak.path + " " + leak.req.slice(0, 300) : "");
+const LEAK = /(^|[^\d.])([6-9]\d{9}|\d{12})(?![\d.])|\bP\d{1,2}"?\s*,\s*"?\d{2}\b/;
+// Percent codes are read as text; 911280405587 is this app's own public Firebase number.
+const plainReq = (s) => s.replace(/%25/g, "%").replace(/%([0-7][0-9a-f])/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\b911280405587\b|[0-9a-f]{32,}/g, "");
+ok(["P7,37,Pathway", "P7%2C37", '["P12","41"]', "tel=9876543210", "id%3A123412341234"].every((t) => LEAK.test(plainReq(t))), "the scan catches a planted patient row");
+for (const a of r.sent) a.req = plainReq(a.req);
+const leak = r.sent.find((a) => LEAK.test(a.req));
+ok(r.sent.length > 20 && !leak, "no patient row or phone number in any of " + r.sent.length + " requests", leak ? "matched " + JSON.stringify(leak.req.slice(Math.max(0, leak.req.search(LEAK) - 60), leak.req.search(LEAK) + 60)) + " in " + leak.method + " " + leak.path.slice(0, 160) : "");
 const five = r.api.filter((a) => a.status >= 500);
 ok(!five.length, "no server failures", five.length ? five[0].path + " " + five[0].res.slice(0, 300) : "");
 r.close();

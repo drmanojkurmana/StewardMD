@@ -8926,18 +8926,20 @@
   /* Submit holds the author's latest statements, so they replace older ones in the paper. Anything else is kept. */
   function reconcileDeclarations(sections, text) {
     var topic = /^\W*(ethic|consent|funding|financial (support|disclosure)|compet|conflict|declaration of (interest|compet)|data (availab|sharing)|availability of data|(author|credit)\S* (author )?(contribut|statement)|use of (generative|artificial|ai)|ai use)/i;
+    /* Whole sections go only on an exact heading, so "Competing risks analysis" is never lost. */
+    var ownHeading = /^\W*(ethics?( approval| statement| approval and consent)?|consent( for publication| to participate)?|funding( statement| sources?)?|financial (support|disclosure)|competing interests?|conflicts? of interests?|declaration of (competing )?interests?|data (availability|sharing)( statement)?|availability of data( and materials?)?|author('s|s')? contributions?|(use of )?(generative )?ai( use)?( statement)?)\W*$/i;
     var kept = [], extra = [], i, j, s, parts, dropped;
     for (i = 0; i < (sections || []).length; i++) {
       s = sections[i];
-      if (/declaration/i.test(String(s.id) + " " + String(s.heading)) && !topic.test(String(s.heading || ""))) {
+      if (/declaration/i.test(String(s.id) + " " + String(s.heading)) && !ownHeading.test(String(s.heading || ""))) {
         parts = String(s.text || "").split(/\n+/);
         dropped = false;
         for (j = 0; j < parts.length; j++) {
           if (!parts[j].trim()) continue;
-          dropped = topic.test(parts[j]) || /\[Author:/i.test(parts[j]) || (dropped && /fund|grant|conflict|competing|ethic|consent/i.test(parts[j]));
+          dropped = topic.test(parts[j]) || /\[Author:/i.test(parts[j]) || (dropped && /fund|grant|conflict|competing|ethic|consent|approv|waive|reference|\biec\b|\birb\b/i.test(parts[j]));
           if (!dropped) extra.push(parts[j]);
         }
-      } else if (!topic.test(String(s.heading || ""))) kept.push(s);
+      } else if (!ownHeading.test(String(s.heading || ""))) kept.push(s);
     }
     return kept.concat([{ id: "declarations", heading: "Declarations", level: 1, text: [text].concat(extra).join("\n") }]);
   }

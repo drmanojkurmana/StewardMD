@@ -849,12 +849,13 @@ test("journal package: Submit answers replace older declarations and the thesis 
   const secs = [
     { id: "results", heading: "Results", text: "R" },
     { id: "funding", heading: "Funding", text: "Old grant" },
-    { id: "declarations", heading: "Declarations", text: "Funding: Old grant\n\nThe grant number was 7.\n\nCompeting interests: [Author: declare any]\n\nAcknowledgements: We thank the ward staff." },
+    { id: "risks", heading: "Competing risks analysis", text: "CR" },
+    { id: "declarations", heading: "Declarations", text: "Funding: Old grant\n\nThe grant number was 7.\n\nEthics approval: old\n\nApproval number IEC/1/2020.\n\nCompeting interests: [Author: declare any]\n\nAcknowledgements: We thank the ward staff." },
   ];
   const out = scr._reconcileDeclarations(secs, "Funding: New grant");
-  assert.equal(out.map((s) => s.id).join(","), "results,declarations");
-  assert.equal(out[1].text, "Funding: New grant\nAcknowledgements: We thank the ward staff.");
-  assert.equal(secs.length, 3, "the saved paper is not changed");
+  assert.equal(out.map((s) => s.id).join(","), "results,risks,declarations");
+  assert.equal(out[2].text, "Funding: New grant\nAcknowledgements: We thank the ward staff.");
+  assert.equal(secs.length, 4, "the saved paper is not changed");
 
   const man = { title: "T", _fromThesis: true, sections: [] };
   assert.ok(scr._applyThesisInstitutionalExtras(man, null, {}).coverPage, "a thesis export keeps its cover");
