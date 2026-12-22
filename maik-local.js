@@ -2840,7 +2840,6 @@
         if (hit.length) out.push("Absolute contraindication to fibrinolysis: " + hit.join(", ").replace(/\.$/, "") + ". If this fits the patient, do not give a clot-buster.");
       });
     }
-    var wl = warnLine(d, q); if (wl && out.length < 2 && out.indexOf(wl) < 0) out.push(wl);
     return out.slice(0, 2);
   }
   /* The page's own "do not" line for what the question proposes (51 held-out traps 2026-12-22: the lines above caught 0, the model ignored 1 in 4).
@@ -2848,6 +2847,15 @@
   var WARN_STOP = {}; "patient patients should would there their about which after before being given giving start started dose doses daily routine routinely chart charted ordered planned other needs needed using based every first still while into from with than this that have been were what when where your kept keep".split(" ").forEach(function (w) { WARN_STOP[w] = 1; });
   var WARN_ACT = /\b(?:can|shall|should|could) (?:i|we)\b|\b(?:is it ok|safe to|ok to|instead of)\b|\b(?:chart\w*|order\w*|plann\w*|being|started|added|given|running|offered|drawn up|booked|kept|continue|routine\w*)\b|\b(?:de dun|dun|lun|karun|chalau|kar (?:du|dun|de|lun)|lagau|shuru|likh \w+)\b/i;
   var WARN_NEG = /(?:^|[;:.,] )(?:do not|don't|avoid|never|must not|should not|no routine|not recommended|contraindicated|is not (?:recommended|indicated))\b/i;
+  var WARN_HEAD = "Knowledge Base warning";
+  function warnTop(pkg, opts) {
+    if (!ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || typeof fetch !== "function") return Promise.resolve("");
+    var q = String(pkg && (pkg.asked || pkg.question) || "");
+    return loadProtocols().then(function (L0) {
+      var p = chatProtocol(pkg, L0); if (!p) return "";
+      return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return d ? warnLine(forPatient(d, pkg), q) : ""; });
+    }).catch(function () { return ""; });
+  }
   function warnStems(s) {
     var seen = {}, out = [];
     String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).forEach(function (w) {
@@ -3390,15 +3398,23 @@
   function byMeaning(pkg, p, L0) { return !!p && !((pkg && pkg.history) || []).length && (!L0 || chatProtocolPick(pkg, L0).fromNear) && String(_near[String(pkg && (pkg.asked || pkg.question) || "")] || "") === p.id; }
   function answerPlain(pkg, opts, onDelta) {
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
-      if (!top) return answerBody(pkg, opts, onDelta).then(function (r) {
+      // The page's own warning goes above the model's answer, never instead of it: replacing it lost the fuller answer on 5 of 228 chat questions (2026-12-22).
+      if (!top) return warnTop(pkg, opts).then(function (w) {
+        var pre = w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "", od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
+        return answerBody(pkg, opts, od).then(function (r) { if (pre && r && r.text) r.text = pre + r.text; return r; });
+      }).then(function (r) {
         if (!r || !r.text || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
         return loadProtocols().then(function (L0) {
           var p = chatProtocol(pkg, L0); if (byMeaning(pkg, p, L0) || p && /^(?:hyponatraemia|hypertensive-emergency)$/.test(p.id) && !((pkg && pkg.history) || []).length) r.text = "**Closest StewardMD page: " + p.title + "**\n" + shortPlan(p) + r.text;
           return r;
         });
       });
-      if (onDelta) try { onDelta(top); } catch (e) {}
-      return { text: top, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
+      // A protocol answer can miss the page's own warning: heat stroke, "paracetamol given, another dose?" got the cooling plan only (Mac 2026-12-22).
+      return warnTop(pkg, opts).then(function (w) {
+        if (w && top.indexOf(w.slice(0, 60)) < 0) top = "**" + WARN_HEAD + ":** " + w + "\n\n" + top;
+        if (onDelta) try { onDelta(top); } catch (e) {}
+        return { text: top, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
+      });
     });
   }
   /* From memory it said "stop all oral hypoglycaemic agents and insulin" when TB treatment starts (Mac replay 2026-12-19). Stopping a regular medicine
@@ -5776,7 +5792,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
