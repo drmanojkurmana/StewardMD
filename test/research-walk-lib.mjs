@@ -292,6 +292,8 @@ export async function runResearchWalk(cfg) {
       console.log("START TEXT " + (await text("#rmdScreenBody")).slice(0, 300));
     }
 
+    // Later steps stay locked until ethics is recorded and a sheet exists.
+    await ev("(async()=>{var p=SMD_RESEARCH.store.getActiveProject();var ids=[p.id,p.serverId];for(var i=0;i<ids.length;i++){await RMDStore.put(ids[i],'iec','iec',{status:'approved',reference:'IEC/WALK/2026/118',date:'2026-01-05',packet:{}});await RMDStore.put(ids[i],'masterchart','chart',{columns:['Study ID','Age'],rows:[['P1','40'],['P2','41'],['P3','42'],['P4','43'],['P5','44'],['P6','45']],types:{'Study ID':'id',Age:'numeric'},sample:false});}return 1})()");
     const steps = cfg.steps;
     const total = cfg.total;
     for (let i = 0; i < steps.length; i++) {

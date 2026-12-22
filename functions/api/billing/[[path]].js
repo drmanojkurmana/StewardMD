@@ -278,7 +278,7 @@ export async function onRequest(context) {
     }
   }
   // Burst cap on billing writes (order/subscription/coupon/grant attempts): 60/min per IP.
-  // Provider webhooks/notifications are exempt — Razorpay/Apple/Google retry on their own
+  // Provider webhooks/notifications are exempt. Razorpay/Apple/Google retry on their own
   // schedule and are signature-verified in their handlers; throttling them loses payments.
   if (method === "POST" && !isProviderHook) {
     const rl = await hitLimit(usageKv(env), "billing-post", clientIp(request) || "unknown", 60, 60, context.waitUntil);

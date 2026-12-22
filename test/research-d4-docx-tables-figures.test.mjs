@@ -841,3 +841,23 @@ test("buildDocxBytes promotes title section without duplicate heading and render
   assert.match(xml, /Table 1\.\s*<\/w:t>/);
   assert.match(xml, /Discharged day 8/);
 });
+
+test("journal package: Submit answers replace older declarations and the thesis cover never appears", () => {
+  const { ctx } = bootManuscriptEnv();
+  runInContext(readFileSync(repo + "research-academic-frontmatter.js", "utf8"), ctx);
+  const scr = ctx.SMD.screens.manuscript;
+  const secs = [
+    { id: "results", heading: "Results", text: "R" },
+    { id: "funding", heading: "Funding", text: "Old grant" },
+    { id: "risks", heading: "Competing risks analysis", text: "CR" },
+    { id: "declarations", heading: "Declarations", text: "Funding: Old grant\n\nThe grant number was 7.\n\nEthics approval: old\n\nApproval number IEC/1/2020.\n\nCompeting interests: [Author: declare any]\n\nAcknowledgements: We thank the ward staff." },
+  ];
+  const out = scr._reconcileDeclarations(secs, "Funding: New grant");
+  assert.equal(out.map((s) => s.id).join(","), "results,risks,declarations");
+  assert.equal(out[2].text, "Funding: New grant\nAcknowledgements: We thank the ward staff.");
+  assert.equal(secs.length, 4, "the saved paper is not changed");
+
+  const man = { title: "T", _fromThesis: true, sections: [] };
+  assert.ok(scr._applyThesisInstitutionalExtras(man, null, {}).coverPage, "a thesis export keeps its cover");
+  assert.equal(scr._applyThesisInstitutionalExtras(man, null, { journalPackage: true }).coverPage, undefined);
+});

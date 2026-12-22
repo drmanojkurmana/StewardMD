@@ -1291,7 +1291,7 @@
       return pack("partial", trim((view.registrationName || "") + " " + (view.registrationNumber || "")) + ".", ["Registration is incomplete."]);
     }
     if (view.protocolPresent) {
-      return pack("auto", "Protocol prepared in ResearchMD; [Author: insert PROSPERO registration number].", ["Protocol stored without a supplied registration number."]);
+      return pack("auto", "Protocol prepared in ResearchMD. No registration number is recorded.", ["Protocol stored without a supplied registration number."]);
     }
     return pack("missing", "", ["No registration is stored."]);
   }

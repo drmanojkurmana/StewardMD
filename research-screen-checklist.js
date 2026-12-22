@@ -906,6 +906,8 @@
       if (!text) continue;
       rows.push({ num: it.num, text: text.length > 8000 ? text.slice(0, 8000) : text });
     }
+    /* Submit packs the checklist exactly as approved, phone-only answers included. */
+    try { localStorage.setItem("smd_rmd_checklist_csv_v1_" + (apiPid || st.projectId), engine().toCsv(st.filled)); } catch (eCsv) {}
     if (!apiPid || !SMD.api || !gid) {
       st.approved = true;
       st.manual[APPROVAL_KEY] = approvalPayload();

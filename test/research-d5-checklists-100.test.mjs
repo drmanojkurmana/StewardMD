@@ -506,7 +506,7 @@ test("D6 checklist precision: PRISMA 24a aligns with Methods placeholder, PRISMA
   assert.ok(f1.items[0].filled.includes("Mirghafourvand"), f1.items[0].filled);
   assert.ok(!f1.items[0].filled.includes("measure, locator, quote"), f1.items[0].filled);
   assert.equal(f1.items[1].status, "auto");
-  assert.ok(f1.items[1].filled.includes("[Author: insert PROSPERO registration number]"), f1.items[1].filled);
+  assert.ok(f1.items[1].filled.includes("No registration number is recorded"), f1.items[1].filled);
 
   const notRegSnap = { protocol: { protocolStatus: "locked", prospero: { notRegistered: true } } };
   const f2 = CHECK.fill(prismaMini, notRegSnap);

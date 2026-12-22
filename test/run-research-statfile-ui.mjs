@@ -262,8 +262,8 @@ try {
 
   // 1. Upload wording and file picker accept list.
   const upText = await text('.rmd-mc-screen');
-  ok(/\.sav or \.dta/.test(upText), 'upload button names .sav and .dta');
-  ok(/SPSS \(\.sav\) and Stata \(\.dta\) files are read on this phone\. Nothing is uploaded\./.test(upText), 'upload step says SPSS and Stata are read on the phone');
+  ok(/SPSS \(\.sav\), or Stata \(\.dta\)/.test(upText), 'upload step names .sav and .dta');
+  ok(/Your master chart stays on this phone\. Nothing is uploaded\./.test(upText), 'upload step says the file stays on the phone');
   const accept = await ev(`document.querySelector('#rmdMcFile').getAttribute('accept')`);
   ok(/\.sav/.test(accept) && /\.zsav/.test(accept) && /\.dta/.test(accept), 'file picker accepts .sav, .zsav and .dta');
   await shot('phone-390-upload');
@@ -311,7 +311,7 @@ try {
   await until(`!!document.querySelector('[data-rmd-mc="back-upload"]')`, 3000);
   await click('[data-rmd-mc="back-upload"]');
   ok(await until(`!!document.querySelector('#rmdMcFile')`, 3000), 'upload step redrawn');
-  ok(/\(\.csv or \.xlsx\)/.test(await text('.rmd-mc-screen')), 'with smd_rmd_statfile = 0 the upload offers CSV and Excel only');
+  ok(!/\.sav|\.dta/.test(await text('.rmd-mc-screen')) && /Excel \(\.xlsx\)/.test(await text('.rmd-mc-screen')), 'with smd_rmd_statfile = 0 the upload offers CSV and Excel only');
   ok(!/\.sav/.test(await ev(`document.querySelector('#rmdMcFile').getAttribute('accept')`)), 'with the kill switch the picker no longer accepts .sav');
   await ev(`localStorage.removeItem('smd_rmd_statfile');1`);
 

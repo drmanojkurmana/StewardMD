@@ -43,7 +43,8 @@ test("v114 D3: Plan Save button displays icon + visible Save text", () => {
 
 test("v114 owner restore: light blue gradient header, solid blue selected pill, cream Read paper/Next pills, circular X", () => {
   const rj = read("research.js");
-  assert.match(rj, /\.rmd-shell-top\s*\{[^}]*linear-gradient\(180deg,\s*#d7e4fb/);
+  // Owner 2026-12-21 (hdrfix1): the light header is transparent over the cream wash; dark keeps the navy bar.
+  assert.match(rj, /body\.dark #researchMD \.rmd-shell-top[^}]*linear-gradient\(180deg,\s*#16235c/);
   assert.match(rj, /\.rmd-shell-tabs-wrap\s*\{[^}]*linear-gradient\(180deg,\s*#e9f0fc/);
   assert.match(rj, /\.rmd-tab-active\s*\{[^}]*background:\s*var\(--rmd-acc-grad\);[^}]*color:\s*#ffffff;/);
   assert.match(rj, /\.rmd-head-rstu-btn\s*\{[^}]*background:\s*#fbf8f1;/);

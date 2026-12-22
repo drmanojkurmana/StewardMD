@@ -2447,7 +2447,7 @@
           : "Make my journal paper");
       h.push('<div class="rmd-card">');
       h.push('<h2>Thesis read</h2>');
-      h.push('<p class="rmd-screen-subtitle">' + esc(ts.filename || "Your thesis") + ' was read: ' + ts.pages.length + ' page(s). The text stays on this device and on our server; it is only sent to an AI provider when you ask MaiK to draft.</p>');
+      h.push('<p class="rmd-screen-subtitle">' + esc(ts.filename || "Your thesis") + ' was read: ' + ts.pages.length + ' page(s). The text stays on this phone. It goes to our server and an AI provider only when you ask MaiK to draft.</p>');
       if (!isTutorialProject(proj) && estCost) {
         h.push('<p class="rmd-thesis-meta" id="rmdThesisAutoEstimate">Estimated MaiK cost: ' + esc(formatEstimateRange(estCost)) + ' (' + esc(String(estCost.aiCalls)) + ' AI step' + (estCost.aiCalls === 1 ? '' : 's') + '). Charged only for steps that run and succeed. We pause before going above the upper estimate.</p>');
       }
