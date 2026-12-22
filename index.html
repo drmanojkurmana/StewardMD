@@ -296,7 +296,10 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
 /* Owner 2026-12-07 ("logo showing up on screen immediately on click"): on the phone the launch screen and a native
    logo view already show the finished mark at this exact spot, so the splash starts from it (every logo animation
    at its end state) instead of drawing it again. smd_launch_logo = "0" brings the stroke draw back. */
-#smdBootSplash.sbs-held .sbs-logo-stage,#smdBootSplash.sbs-held .sbs-logo-stage *,#smdBootSplash.sbs-held .sbs-logo-stage *::after{animation-delay:-30s!important}</style>
+#smdBootSplash.sbs-held .sbs-logo-stage,#smdBootSplash.sbs-held .sbs-logo-stage *,#smdBootSplash.sbs-held .sbs-logo-stage *::after{animation-delay:-30s!important}
+/* Live formation restart: held only covers the native handoff first paint. At handoff the
+   full intro drops held and restarts the logo animations so the strokes actually draw. */
+#smdBootSplash.sbs-restart .sbs-logo-stage,#smdBootSplash.sbs-restart .sbs-logo-stage *,#smdBootSplash.sbs-restart .sbs-logo-stage *::after{animation:none!important}</style>
 </head>
 
 
@@ -642,6 +645,12 @@ try{requestAnimationFrame(function(){requestAnimationFrame(function(){window.__s
     window.__smdNativeHandoff=1;
     /* the native launch logo view over the web view goes now: this splash shows the same mark at the same spot */
     try{if(P.SmdDevice&&P.SmdDevice.launchLogo){var rl=P.SmdDevice.launchLogo({up:false});if(rl&&rl.catch)rl.catch(function(){});}}catch(e){}
+    /* Full intro (first open / signed-in welcome): now that the splash has painted and the
+       native logo is gone, restart the formation from zero. Fast opens keep the finished mark. */
+    if(!s.classList.contains("sbs-fast")&&s.classList.contains("sbs-held")){
+      s.classList.add("sbs-restart");void s.offsetWidth;
+      s.classList.remove("sbs-held");s.classList.remove("sbs-restart");
+    }
     /* the stroke ticks belong to the stroke draw: none when the splash starts from the finished mark */
     if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[632,"light"],[1264,"medium"],[1607,"heavy"],[1701,"heavy"],[2106,"success"]].forEach(function(b){
       setTimeout(function(){try{if(document.hidden)return;var H=window.SMD_HAPTICS;if(H&&H[b[1]])return H[b[1]]();var Hp=(C.Plugins||{}).Haptics;if(!Hp)return;
