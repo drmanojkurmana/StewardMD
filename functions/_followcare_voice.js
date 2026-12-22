@@ -266,16 +266,19 @@ export async function notifyAmbulance(env, ep, settings, info) {
   try { name = await decPHI(env, ep._phi.nameEnc); } catch (e) {}
   try { phone = await decPHI(env, ep.isMinor ? ep._phi.guardianEnc : ep._phi.phoneEnc); } catch (e) {}
   const now = (info && info.nowMs) || Date.now();
-  const body = "AMBULANCE REQUESTED — StewardMD FollowCare\n"
+  const full = "AMBULANCE REQUESTED — StewardMD FollowCare\n"
     + "Patient: " + (name || "(name withheld)") + (phone ? " (" + phone + ")" : "") + "\n"
     + "Hospital: " + (ep.hospitalId || "") + "\n"
     + "Discharged: " + isoDate(ep.dischargeMs) + "\n"
     + "Reported: " + String((info && info.problem) || "").slice(0, 160) + "\n"
     + "Case: " + ep.episodeId + "\n"
     + "Time: " + new Date(now).toISOString();
-  const res = await sendToNumber(env, amb.phone, body, amb.method, { key: "staff_ambulance", slots: [
-    (name || "(name withheld)") + (phone ? " (" + phone + ")" : ""), ep.hospitalId || "not recorded", isoDate(ep.dischargeMs) || "not recorded",
-    String((info && info.problem) || "").slice(0, 160) || "not recorded", ep.episodeId, new Date(now).toISOString()] });
+  // WhatsApp, and the SMS that backs it up, carry no patient details (owner 2026-12-22: PHI).
+  const at = new Date(now).toISOString(), hospital = ep.hospitalId || "not recorded";
+  const body = amb.method === "whatsapp"
+    ? "AMBULANCE REQUESTED - StewardMD FollowCare\nHospital: " + hospital + "\nCase: " + ep.episodeId + "\nTime: " + at + "\nPlease contact the hospital now for the patient details and respond."
+    : full;
+  const res = await sendToNumber(env, amb.phone, body, amb.method, { key: "staff_ambulance", slots: [hospital, ep.episodeId, at] });
   await audit(env, { hospitalId: ep.hospitalId, episodeId: ep.episodeId, actor: "voice", action: "ambulance_requested", meta: { delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed"), method: amb.method } });
   return { ok: !!res.ok, delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed") };
 }

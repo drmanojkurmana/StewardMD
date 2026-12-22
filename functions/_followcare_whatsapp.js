@@ -23,7 +23,7 @@ export const META_API_VERSION = "v26.0";
 
 /* Our templates on Meta, by the exact registered name, wording and slot order. scripts/wa-templates.mjs submits this
  * table for approval, so a wording change here needs a new submission. `eg` is the sample Meta's reviewer sees.
- * No patient name in any patient message (owner 2026-09-27: PHI). A text may not start or end with a slot.
+ * No patient name, phone or problem in any message, staff ones included (owner 2026-09-27, 2026-12-22: PHI). A text may not start or end with a slot.
  * shortcut: English only, add a language per template when the hi/te texts are clinically reviewed. */
 export const WA_TEMPLATES = {
   otp: { name: "smd_otp", auth: true, eg: ["123456"] },
@@ -44,7 +44,7 @@ export const WA_TEMPLATES = {
   fc_recap: { name: "smd_fc_recap", text: "Thank you for your recovery check-in today. Your care team has your update. Please take your medicines and rest well.", eg: [] },
   fc_recap_watch: { name: "smd_fc_recap_watch", text: "Thank you for your recovery check-in. Your care team has your update and will follow up. If you feel worse, please contact your doctor or hospital.", eg: [] },
   staff_alert: { name: "smd_staff_alert", text: "URGENT, StewardMD FollowCare. A patient reported a possible danger sign on their recovery call. Case: {{1}}. Time: {{2}}. Please review it now in FollowCare.", eg: ["ep-1042", "2026-12-22T10:15:00Z"] },
-  staff_ambulance: { name: "smd_staff_ambulance", text: "AMBULANCE REQUESTED, StewardMD FollowCare. Patient: {{1}}. Hospital: {{2}}. Discharged: {{3}}. Reported: {{4}}. Case: {{5}}. Time: {{6}}. Please respond now.", eg: ["Sample Patient (919800000000)", "City Hospital", "2026-12-20", "Breathlessness", "ep-1042", "2026-12-22T10:15:00Z"] },
+  staff_ambulance: { name: "smd_staff_ambulance_request", text: "AMBULANCE REQUESTED, StewardMD FollowCare. Hospital: {{1}}. Case: {{2}}. Time: {{3}}. Please contact the hospital now for the patient details and respond.", eg: ["City Hospital", "ep-1042", "2026-12-22T10:15:00Z"] },
   day_close: { name: "smd_day_close", text: "Your OPD day close report from StewardMD: {{1}} Open StewardMD for the full report.", eg: ["City Hospital, day close 2026-12-22. Patients seen: 42 of 45 registered. Collected: Rs 21,000 net from 40 bills."] },
 };
 

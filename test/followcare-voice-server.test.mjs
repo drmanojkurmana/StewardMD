@@ -10,7 +10,7 @@ import assert from "node:assert";
 const store = new Map();
 let clock = 1;
 const last = (p) => String(p).slice(String(p).lastIndexOf("/") + 1);
-const smsCalls = [];
+const smsCalls = [], waCalls = [];
 
 const fbMock = {
   fsGet: async (_env, path) => { const d = store.get(String(path).replace(/^\/+/, "")); return d ? { id: last(path), name: path, fields: { ...d.fields }, updateTime: d.updateTime } : null; },
@@ -44,7 +44,7 @@ const fbMock = {
 };
 mock.module("../functions/_fbfirestore.js", { namedExports: fbMock });
 mock.module("../functions/_followcare_sms.js", { namedExports: { sendSms: async (_env, p) => { smsCalls.push(p); return { ok: true, providerId: "mock" }; }, dltConfigured: () => false, sendDlt: async () => ({ ok: false, skipped: true }) } });
-mock.module("../functions/_followcare_whatsapp.js", { namedExports: { sendWhatsApp: async () => ({ ok: true }), waConfigured: () => false } });
+mock.module("../functions/_followcare_whatsapp.js", { namedExports: { sendWhatsApp: async (_env, p) => { waCalls.push(p); return { ok: false, reason: "refused" }; }, waConfigured: (env) => !!env.WA_ON } });
 
 const V = await import("../functions/_followcare_voice.js");
 // tzDateKey is the shared day-key helper the server uses (tzDateKey(ms, tz)); used here so the
@@ -154,6 +154,16 @@ test("submitVoiceResult: a completed call is a real check-in (advances lastDayDo
   assert.equal(vc.status, "completed");
   assert.equal(vc.ambulanceRequested, true);
   assert.equal(vc.patientStatement, "breathing difficulty");
+});
+
+test("ambulance alert by WhatsApp: no patient name, phone or problem, in the message or its SMS backup", async () => {
+  await seedEpisode("ep_wa");
+  smsCalls.length = 0; waCalls.length = 0;
+  const r = await V.notifyAmbulance({ ...ENV, WA_ON: "1" }, await getEpisode(ENV, "ep_wa"), { ambulance: { enabled: true, phone: "918888888888", method: "whatsapp" } }, { problem: "breathing difficulty", nowMs: NOW });
+  assert.equal(r.ok, true, "WhatsApp refused, SMS took over");
+  assert.equal(waCalls.length, 1); assert.equal(smsCalls.length, 1);
+  assert.deepEqual(waCalls[0].wa, { key: "staff_ambulance", slots: ["H1", "ep_wa", new Date(NOW).toISOString()] });
+  assert.doesNotMatch(JSON.stringify([waCalls, smsCalls]), /Ravi|9876543210|breathing/);
 });
 
 test("submitVoiceResult: patient already responded → cancelled, never double-counts", async () => {
