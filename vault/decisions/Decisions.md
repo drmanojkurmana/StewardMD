@@ -13508,3 +13508,5 @@ their own proof (`queueSelfProved`). Deck backups get a second key when `PREP_DE
 `ownerOK` also accepts an `owner` custom claim (`scripts/set-owner-claims.mjs`).
 
 **Why.** WardSynQ browsers, patients and gateways cannot attest; anonymous and credential-less calls stay refused.
+
+- 2026-12-23 Offline duty pack: PrepNucleus removed from the pack (owner: "Remove prepnucleus from offline"). Its cross-list and due question packs kept failing offline ("Cross-origin requests from foreign origins are not allowed"), leaving the pack on Partly ready. Old PrepNucleus failures and Duty Pack cache copies are cleared on upgrade; PrepNucleus own stores untouched. See vault/modules/Duty Pack.md.

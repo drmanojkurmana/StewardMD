@@ -298,7 +298,7 @@
       } else if (report.count > 0) {
         liveEl.textContent = report.summary;
       } else {
-        liveEl.textContent = "Tap Prepare offline to cache all 7 clinical packs for low-signal wards and PHCs.";
+        liveEl.textContent = "Tap Prepare offline to cache all 6 clinical packs for low-signal wards and PHCs.";
       }
     }
 

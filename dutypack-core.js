@@ -12,8 +12,7 @@
  *   - steward-ai.browser.js: /kb/dist/kb.rag.js?v=gold118-dsh1-dose1
  *   - kb-v2-loader.js: /kb/dist/v2/b00..b63.json?v=kbv25-dose1, /kb/dist/handouts/b00..b63.json?v=kbh1
  *   - kb-protocols.js: /kb/clinical-protocols/index.json?v=bd81955dcc91 (+ <id>.json?v=bd81955dcc91)
- *   - prep-loader.js / prep.js / prep-plan.js / prep-flash.js: /prep/taxonomy.json, /prep/taxonomy/crosslist.json,
- *       /prep/bank/v5/manifest.json, /prep/cards/v1/index.json (+ due module JSONs)
+ *   - PrepNucleus is not part of the pack (removed 2026-12-23 on the owner's request)
  *   - maik-models.js: on-device GGUF/MLX packs (never auto-downloaded without explicit tap + Wi-Fi warning)
  */
 (function (G) {
@@ -171,8 +170,6 @@
     var kbV2Buckets = (typeof opts.kbV2Buckets === "number") ? opts.kbV2Buckets : DEFAULTS.kbV2Buckets;
     var handoutsVer = opts.handoutsVer || DEFAULTS.handoutsVer;
     var protoVer = opts.protocolsVer || DEFAULTS.protocolsVer;
-    var prepBv = opts.prepBankVer || DEFAULTS.prepBankVer;
-    var prepCv = opts.prepCardsVer || DEFAULTS.prepCardsVer;
 
     var calcQ = (opts.calcQuery !== undefined) ? String(opts.calcQuery) : detectCalcQuery();
     var calcExtQ = (opts.calcExtQuery !== undefined) ? String(opts.calcExtQuery) : detectCalcExtQuery();
@@ -374,88 +371,9 @@
       });
     }
 
-    // 7. PrepNucleus today's due cards (prep-loader.js / prep.js / prep-plan.js / prep-flash.js)
-    var prepDue = extractPrepDue(opts.prepStore || null, opts.prepToday);
-    var prepMap = buildPrepModuleSubjectMap(opts.prepTaxonomy || null, prepBv);
-    var prepItems = [
-      {
-        url: "/prep/taxonomy.json",
-        kind: "json",
-        loader: "prep",
-        estimatedBytes: 605000,
-        label: "PrepNucleus taxonomy"
-      },
-      {
-        url: "/prep/taxonomy/crosslist.json",
-        kind: "json",
-        loader: "prep",
-        estimatedBytes: 5000,
-        label: "PrepNucleus cross-list index"
-      },
-      {
-        url: "/prep/bank/" + prepBv + "/manifest.json",
-        kind: "json",
-        loader: "prep",
-        estimatedBytes: 5000,
-        label: "PrepNucleus bank manifest"
-      },
-      {
-        url: "/prep/cards/" + prepCv + "/index.json",
-        kind: "json",
-        loader: "prep-flash",
-        estimatedBytes: 1000,
-        label: "PrepNucleus flashcards index"
-      }
-    ];
-
-    var seenDueUrl = {};
-    var dueMcqMods = prepDue.mcqModules.slice(0, 12);
-    for (var dmi = 0; dmi < dueMcqMods.length; dmi++) {
-      var dm = dueMcqMods[dmi];
-      var subInfo = prepMap[dm.moduleId];
-      if (!subInfo) continue;
-      var ixUrl = "/prep/bank/" + subInfo.bankVer + "/" + encodeURIComponent(subInfo.subjectId) + "/index.json";
-      if (!seenDueUrl[ixUrl]) {
-        seenDueUrl[ixUrl] = 1;
-        prepItems.push({
-          url: ixUrl,
-          kind: "json",
-          loader: "prep",
-          estimatedBytes: 22000,
-          label: "Subject index: " + subInfo.subjectId
-        });
-      }
-      prepItems.push({
-        url: "/api/prep/bank/" + subInfo.bankVer + "/" + encodeURIComponent(subInfo.subjectId) + "/mcq/" + encodeURIComponent(dm.moduleId) + ".json",
-        kind: "prep-bank",
-        subjectId: subInfo.subjectId,
-        moduleId: dm.moduleId,
-        dueCount: dm.dueCount,
-        loader: "prep",
-        estimatedBytes: 120000,
-        label: "Due questions: " + dm.moduleId + " (" + dm.dueCount + " due)"
-      });
-    }
-    var dueCardMods = prepDue.cardModules.slice(0, 12);
-    for (var dci = 0; dci < dueCardMods.length; dci++) {
-      var dc = dueCardMods[dci];
-      prepItems.push({
-        url: "/api/prep/bank/" + prepCv + "/cards/" + encodeURIComponent(dc.moduleId) + ".json",
-        altUrls: ["/prep/cards/" + prepCv + "/" + encodeURIComponent(dc.moduleId) + ".json"],
-        kind: "prep-cards",
-        moduleId: dc.moduleId,
-        dueCount: dc.dueCount,
-        loader: "prep-flash",
-        optional: true,
-        estimatedBytes: 40000,
-        label: "Due flashcards: " + dc.moduleId + " (" + dc.dueCount + " due)"
-      });
-    }
-    if (Array.isArray(opts.prepExtraItems)) {
-      for (var pei = 0; pei < opts.prepExtraItems.length; pei++) {
-        prepItems.push(opts.prepExtraItems[pei]);
-      }
-    }
+    // 7. PrepNucleus is NOT in the Offline duty pack (owner 2026-12-23: "Remove prepnucleus from offline").
+    //    The pack is for bedside clinical tools; PrepNucleus files and due cards are left to PrepNucleus itself.
+    //    extractPrepDue / buildPrepModuleSubjectMap stay exported for older callers but are no longer used here.
 
     // 8. On-device MaiK model (maik-models.js) - NEVER auto-downloaded
     var mm = opts.maikModel || {};
@@ -530,17 +448,6 @@
         autoFetch: true,
         dynamicManifest: "/kb/clinical-protocols/index.json?v=" + encodeURIComponent(protoVer),
         items: protoItems
-      },
-      {
-        id: "prep",
-        title: "PrepNucleus due cards",
-        subtitle: prepDue.totalDueCards > 0
-          ? (prepDue.totalDueCards + " due today across " + (prepDue.mcqModules.length + prepDue.cardModules.length) + " modules")
-          : "Taxonomy, manifests, and today's due reviews",
-        kind: "prep",
-        autoFetch: true,
-        dueSummary: prepDue,
-        items: prepItems
       },
       maikPackItem
     ];
