@@ -4958,8 +4958,32 @@
           : "<p class=\"w-empty\">" + wTH("ward.ai-no-readable", "No readable predictions stored for this study.") + "</p>";
       return "<li>" + head + body + "</li>";
     }).join("");
+    var done = (a.results || []).some(function (r) { return r.status === "completed"; });
+    var fileBtn = done && entry.serviceRequestId
+      ? '<button type="button" class="w-btn ghost" data-w-act="aifile:' + esc(sd.id) + ":" + esc(entry.serviceRequestId) + '"' + (a.filing ? " disabled" : "") + ">" +
+        ms("draft") + wTH("ward.ai-file", "File as preliminary AI draft") + "</button>" +
+        '<p class="w-hint">' + ms("info") + wTH("ward.ai-file-hint", "Saves the AI words as a preliminary report with no impression. The radiologist's final report replaces it. It never overwrites a human report.") + "</p>"
+      : "";
+    var filedNote = a.filed ? '<p class="w-hint">' + ms("check_circle") + esc(a.filed) + "</p>" : "";
     return btn + '<p class="w-hint warn">' + ms("warning") + esc(a.disclaimer || "") + "</p>" +
-      (rows ? '<ul class="w-mini">' + rows + "</ul>" : "<p class=\"w-empty\">" + wTH("ward.ai-none", "PACS-AI has no AI result for this study yet.") + "</p>");
+      (rows ? '<ul class="w-mini">' + rows + "</ul>" : "<p class=\"w-empty\">" + wTH("ward.ai-none", "PACS-AI has no AI result for this study yet.") + "</p>") + fileBtn + filedNote;
+  }
+  function aiStudyFile(arg) {
+    var parts = String(arg || "").split(":"), studyId = parts[0], serviceRequestId = parts.slice(1).join(":");
+    if (!studyId || !serviceRequestId || !st.aiStudy || st.aiStudy.studyId !== studyId) return;
+    st.aiStudy.filing = true; paint();
+    apiPost("/ward/imaging-ai-report", { orgId: st.orgId, studyId: studyId, serviceRequestId: serviceRequestId })
+      .then(function (r) {
+        if (!st.aiStudy || st.aiStudy.studyId !== studyId) return;
+        st.aiStudy.filing = false;
+        st.aiStudy.filed = (r && r.ok)
+          ? (r.unchanged ? wT("ward.ai-already-filed", "These exact AI results are already filed as the preliminary draft.") : wT("ward.ai-filed", "Filed as a preliminary AI draft. The radiologist's final report will replace it."))
+          : ((r && r.detail) || wT("ward.ai-file-failed", "The AI draft could not be filed."));
+        paint();
+      })
+      .catch(function () {
+        if (st.aiStudy && st.aiStudy.studyId === studyId) { st.aiStudy.filing = false; st.aiStudy.filed = wT("ward.ai-file-failed", "The AI draft could not be filed."); paint(); }
+      });
   }
   function aiStudyLoad(studyId) {
     if (!studyId) return;
@@ -16991,6 +17015,7 @@
     if (cmd === "radpick") { radiologyPick(arg); return; }
     if (cmd === "dicomview") { dvOpen(arg); return; }
     if (cmd === "aistudy") { aiStudyLoad(arg); return; }
+    if (cmd === "aifile") { aiStudyFile(arg); return; }
     if (cmd === "radprotocolsave") { radiologyProtocolSave(); return; }
     if (cmd === "radreportsave") { radiologyReportSave(); return; }
     if (cmd === "pharmacyopen") { pharmacyOpen(); return; }

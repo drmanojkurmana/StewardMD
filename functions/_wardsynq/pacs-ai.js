@@ -146,6 +146,7 @@ async function sessionToken(deps, force) {
  * -> { ok:true, res } | { ok:false, reason, httpStatus?, detail }
  */
 async function pacsAiFetch(deps, url, init) {
+  const timeoutMs = (init && init.timeoutMs) || CALL_TIMEOUT_MS;
   const dest = await checkDestination(url, deps);
   if (!dest.ok) return { ok: false, reason: dest.reason, detail: `Not contacted: ${dest.detail}.` };
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -155,7 +156,7 @@ async function pacsAiFetch(deps, url, init) {
       method: (init && init.method) || "GET",
       headers: { Accept: "application/json", "User-Agent": "WardSynQ-PACS-AI/1", Authorization: `Bearer ${s.token}`, ...((init && init.headers) || {}) },
       ...(init && init.body != null ? { body: init.body } : {}),
-    }, CALL_TIMEOUT_MS);
+    }, timeoutMs);
     if (r.error) return r.error;
     const code = Number(r.res.status) || 0;
     if (code === 401 && attempt === 0) continue; // the session died quietly: sign in again, once
@@ -180,8 +181,17 @@ async function pacsAiTest(deps) {
   let body;
   try { body = await r.res.json(); } catch { body = undefined; }
   if (!Array.isArray(body)) return { ok: false, reason: "not-dicom-json", httpStatus: code, detail: "Signed in, but the imaging search did not answer with a DICOM JSON array. Check the API base URL ends in /api." };
-  return { ok: true, reason: null, httpStatus: code, count: body.length,
-    detail: `Signed in to PACS-AI and the imaging search answered (${code}) with ${body.length} ${body.length === 1 ? "study" : "studies"}.` };
+  /* Also prove the AI results route answers this user: a study that does not exist should
+   * answer an empty list or 404, never a refusal. A refusal here means scans would open
+   * but AI results would not, which is exactly what a test connection exists to catch. */
+  const ai = await pacsAiFetch(deps, `${baseOf(deps.settings)}/v1/inference/worklist/studies/1.2.3.4.5.6.7.8.9/latest-results`);
+  const aiCode = ai.ok ? Number(ai.res.status) || 0 : 0;
+  const aiNote = ai.ok && (aiCode === 200 || aiCode === 404)
+    ? " AI results route answered too."
+    : ` But the AI results route did not answer cleanly${aiCode ? ` (${aiCode})` : ""}: ${ai.ok ? "check this user may read model results." : ai.detail}`;
+  return { ok: ai.ok && (aiCode === 200 || aiCode === 404), reason: ai.ok && (aiCode === 200 || aiCode === 404) ? null : "ai-route-refused",
+    httpStatus: code, count: body.length,
+    detail: `Signed in to PACS-AI and the imaging search answered (${code}) with ${body.length} ${body.length === 1 ? "study" : "studies"}.${aiNote}` };
 }
 
 /* ---- AI results -------------------------------------------------------------------------------- */
@@ -227,6 +237,10 @@ function resultLines(result) {
   };
   if (root.predictions != null) walk(root.predictions, "predictions", 0);
   if (root.diagnosis != null) walk(root.diagnosis, "diagnosis", 0);
+  const rec = root.modelRecommendations;
+  if (rec && typeof rec === "object" && rec.presentable !== false && str(rec.en)) {
+    lines.push({ label: "model recommendation", value: str(rec.en).slice(0, 500) });
+  }
   if (!lines.length && root.predictions == null && root.diagnosis == null) walk(root, "", 0);
   return lines;
 }
@@ -255,8 +269,7 @@ async function latestAiResults(deps, studyUid) {
   if (str(data.studyInstanceUID) && str(data.studyInstanceUID) !== str(studyUid)) {
     return { ok: false, reason: "wrong-study", detail: "PACS-AI answered for a different study, so nothing was shown." };
   }
-  const results = [];
-  for (const row of rows.slice(0, MAX_MODELS)) {
+  const results = await Promise.all(rows.slice(0, MAX_MODELS).map(async (row) => {
     const item = {
       jobId: str(row.studyServiceJobId) || str(row.jobId) || null, modelName: str(row.modelName) || "AI model",
       modelVersion: str(row.modelVersion) || null, modality: str(row.modality) || null,
@@ -277,8 +290,8 @@ async function latestAiResults(deps, studyUid) {
         item.resultError = jr.ok ? `PACS-AI answered ${jcode} for this model's result.` : jr.detail;
       }
     }
-    results.push(item);
-  }
+    return item;
+  }));
   return { ok: true, results };
 }
 

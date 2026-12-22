@@ -123,7 +123,7 @@ async function archiveGet(o, base, path, accept, timeoutMs, deps) {
    * and signs in again once on a 401 (pacs-ai.js). The answer shape is this file's own. */
   if (o.conn.provider === "pacsai") {
     const r = await pacsAiFetch({ settings: o.conn.settings || {}, secrets: o.secrets, fetchImpl: deps.fetchImpl, resolveHost: deps.resolveHost },
-      `${dicomwebBaseOf(o.conn.settings)}${path}`, { headers: { Accept: accept } });
+      `${dicomwebBaseOf(o.conn.settings)}${path}`, { headers: { Accept: accept }, timeoutMs });
     if (!r.ok) return { error: { ok: false, status: 502, error: r.reason === "timeout" ? "archive_timeout" : r.reason === "unreachable" ? "archive_unreachable" : "archive_auth_refused", detail: r.detail } };
     const code = Number(r.res.status) || 0;
     if (code === 404) return { error: { ok: false, status: 404, error: "not_in_archive", detail: "The archive does not have this study or image." } };

@@ -58,6 +58,7 @@ function fakePacsAi(opts = {}) {
     if (u === `${BASE}/v1/inference/worklist/studies/${STUDY_UID}/jobs/job-1/result`) {
       return json(200, { success: true, data: { studyServiceJobId: "job-1", studyInstanceUID: STUDY_UID, modelName: "CathEF-CLIP", status: "completed",
         result: { diagnosis: "Reduced ejection fraction pattern.", predictions: { LVEF: { value: 42.0, unit: "%" }, reducedEF: { probability: 0.812, threshold: 0.5, diagnosis: "reduced" } },
+          modelRecommendations: { en: "Consider cardiology review.", presentable: true },
           studyInstanceUID: STUDY_UID } } });
     }
     return json(404, { success: false, message: "not found", data: {} });
@@ -113,6 +114,7 @@ test("connector: saved sealed, catalogue offers PACS-AI, test signs in and searc
   assert.equal(tested.__status, 200, tested.__text);
   assert.equal(tested.test.passed, true, tested.__text);
   assert.match(tested.test.detail, /Signed in to PACS-AI/);
+  assert.match(tested.test.detail, /AI results route answered too/);
   assert.equal(fake.logins(), 1);
 });
 
@@ -144,6 +146,7 @@ test("AI results read live as a labelled draft, audited, with the model's own nu
   assert.match(r.disclaimer, /AI draft/);
   assert.equal(r.results[0].modelName, "CathEF-CLIP");
   assert.ok(r.results[0].lines.some((l) => l.label === "predictions.LVEF.value" && l.value === "42"));
+  assert.ok(r.results[0].lines.some((l) => l.label === "model recommendation"));
   assert.ok(!r.__text.includes(PASSWORD) && !r.__text.includes("session-token"), "no credential or session in the answer");
   assert.equal(H.RECORD.audit.filter((a) => a.action === "imaging.ai.open").length, 1);
   const anon = await as(null, `/ward/imaging-ai-results?orgId=${ORG_ID}&studyId=study-pacsai-1`);
