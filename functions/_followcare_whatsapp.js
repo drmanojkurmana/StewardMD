@@ -29,7 +29,7 @@ export const META_API_VERSION = "v26.0";
  * A text may not start or end with a slot.
  * shortcut: English only, add a language per template when the hi/te texts are clinically reviewed. */
 export const WA_TEMPLATES = {
-  otp: { name: "stewardmd_otp", auth: true, existing: true, eg: ["123456"] },   // already Active in WhatsApp Manager; script skips it
+  otp: { name: "smd_otp", auth: true, existing: true, eg: ["123456"] },   // APPROVED in Meta 2026-12-22; script skips resubmission
   q_registered: { name: "smd_q_registered", text: "You are in the queue at {{1}}. Your OPD queue number: {{2}}. Track your turn live: {{3}} We will message you when it is nearly time.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
   q_ahead5: { name: "smd_q_ahead5", text: "Your turn at {{1}} is getting closer. Patients ahead of you: {{2}}. Please start heading over. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "4", "https://stewardmd.in/queue?t=sample"] },
   q_ahead2: { name: "smd_q_ahead2", text: "It is almost your turn at {{1}}. Patients ahead of you: {{2}}. Please be ready near the OPD. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "1", "https://stewardmd.in/queue?t=sample"] },
