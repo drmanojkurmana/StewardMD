@@ -898,9 +898,9 @@
     if (!rows.length) return "";
     return '<div class="db-dw-nppa" id="dbDwNppa" role="region" aria-label="NPPA ceiling price"><div class="db-dw-nppa-h">NPPA ceiling price</div>' + rows.join("") + '</div>';
   }
-  /* ---- India / US price switch (flag smd_us_price, DEFAULT OFF; ?usprice=1 for one visit) ---- */
+  /* ---- India / US price switch (flag smd_us_price, DEFAULT ON since 2026-12-22; "0" or ?usprice=0 hides it) ---- */
   function usPriceOn() {
-    try { if (/[?&]usprice=1\b/.test(location.search)) return true; return localStorage.getItem("smd_us_price") === "1"; } catch (e) { return false; }
+    try { if (/[?&]usprice=0\b/.test(location.search)) return false; return localStorage.getItem("smd_us_price") !== "0"; } catch (e) { return true; }
   }
   function priceRegion() { try { return localStorage.getItem("smd_price_region") === "us" ? "us" : "in"; } catch (e) { return "in"; } }
   var FLAG_IN = '<svg class="db-flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#ff9933" d="M0 0h24v5.33H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/><path fill="#138808" d="M0 10.67h24V16H0z"/><circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" stroke-width=".7"/></svg>';
@@ -932,18 +932,18 @@
       (rows.length > 6 ? '<button type="button" class="db-us-more">Show all ' + rows.length + ' US prices</button>' : '') +
       '<p class="db-us-note">Average paid by US Medicaid in ' + esc(up.year) + ', including the pharmacy fee and before rebates. This is not what a patient pays, and Indian MRP is per pack, so do not compare the two directly.</p>';
   }
-  function priceBlockHTML(d) {
-    if (!usPriceOn()) return nppaCeilingHTML(d.ceilingPrice);
+  // Brands drawer only. Prescribing (pick mode) never gets the switch: it must hand back an Indian brand.
+  function priceSwitchHTML(d, indiaHTML) {
+    if (!usPriceOn() || pickCb) return indiaHTML;
     var us = priceRegion() === "us";
     function btn(k, flag, label) {
-      var on = (k === "us") === us;
-      return '<button type="button" class="db-reg" data-region="' + k + '" aria-pressed="' + on + '">' + flag + '<span>' + label + '</span></button>';
+      return '<button type="button" class="db-reg" data-region="' + k + '" aria-pressed="' + ((k === "us") === us) + '">' + flag + '<span>' + label + '</span></button>';
     }
     return '<div class="db-price" id="dbPrice"><div class="db-regs" role="group" aria-label="Show prices for">' + btn("in", FLAG_IN, "India") + btn("us", FLAG_US, "US") + '</div>' +
-      '<div id="dbPriceIn"' + (us ? ' hidden' : '') + '>' + nppaCeilingHTML(d.ceilingPrice) + '<p class="db-us-none">Indian brand prices are in the brands list.</p></div>' +
+      '<div id="dbPriceIn"' + (us ? ' hidden' : '') + '>' + indiaHTML + '</div>' +
       '<div id="dbPriceUs"' + (us ? '' : ' hidden') + '>' + usPriceHTML(d.usPrice) + '</div></div>';
   }
-  function wirePriceBlock(host) {
+  function wirePriceSwitch(host) {
     var box = host.querySelector("#dbPrice"); if (!box) return;
     box.addEventListener("click", function (e) {
       var b = e.target.closest(".db-reg");
@@ -1060,9 +1060,8 @@
       if (html) {
         if (existing) existing.outerHTML = html;
         else {
-          var slot = host.querySelector("#dbPriceIn"), head = host.querySelector(".db-head");
-          if (slot) slot.insertAdjacentHTML("afterbegin", html);
-          else if (head) head.insertAdjacentHTML("afterend", html);
+          var head = host.querySelector(".db-head");
+          if (head) head.insertAdjacentHTML("afterend", html);
         }
       }
     }
@@ -1122,13 +1121,12 @@
         ((window.SMD_RENAL_DOSE && SMD_RENAL_DOSE.buttonHTML) ? SMD_RENAL_DOSE.buttonHTML(d.composition) : '') +
         ((window.SMD_DOSECALC && SMD_DOSECALC.buttonHTML) ? SMD_DOSECALC.buttonHTML(d.composition) : '') +
         ((window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) ? SMD_MONO_PLUS.headHTML(d.composition) : '') + '</div>' +
-      priceBlockHTML(d) +
+      nppaCeilingHTML(d.ceilingPrice) +
       (d.habit_forming ? '<div class="db-hf">Habit forming: <b>' + esc(d.habit_forming) + '</b></div>' : '') +
       figCard(d) +
       '<div id="dbMono" class="db-mono"><div class="db-soon">Loading prescribing details…</div></div>';
     if (window.SMD_MONO_PLUS && SMD_MONO_PLUS.on()) { try { SMD_MONO_PLUS.pushRecent(d.composition); } catch (e) {} }
     wireFigButtons(b);
-    wirePriceBlock(b);
     figCardLate(d);
     // Shared pictures and animations for this drug and its class, from the one Image Library bank (owner 2026-11-23).
     if (window.SMD_IMGLIB && SMD_IMGLIB.strip) {
@@ -1139,7 +1137,7 @@
     }
     // brands (all filters + sorts preserved) -> right-side slide-in drawer
     var dw = root.querySelector("#dbDwBody");
-    dw.innerHTML =
+    dw.innerHTML = priceSwitchHTML(d,
       '<div class="db-dwsearch">' + dbIco("search", "db-dwsearch-ic") + '<input id="dbBrandQ" class="db-dwsearch-i" type="text" placeholder="Search brands by name…" autocomplete="off" value="' + esc(st.bq) + '"></div>' +
       '<div class="db-filters" role="group" aria-label="Filter brands by manufacturer tier"><span class="db-filt-l">Show</span>' + tierBtn("all", "All") + tierBtn("branded", "Top branded") + tierBtn("generic", "Top generic") + '</div>' +
       nppaDrawerHTML(d.ceilingPrice) +
@@ -1158,7 +1156,8 @@
       '</div>' +
       (pickCb ? '<div class="db-pick-hint">Tap a brand to use it in your prescription</div>' : '') +
       '<div id="dbBrands" class="db-brand-list">' + brandsBody + '</div>' +
-      '<div id="dbMore"></div>';
+      '<div id="dbMore"></div>');
+    wirePriceSwitch(dw);
     var bqi = dw.querySelector("#dbBrandQ");
     if (bqi) {
       bqi.addEventListener("keydown", function (e) { e.stopPropagation(); });
@@ -1730,7 +1729,7 @@
       ".db-sev{color:#1f2d34}.db-sev .db-b li,.db-sev li{color:#1f2d34}",
       ".db-hf{font:600 12px var(--sans,system-ui);color:var(--slate,#555);margin:0 2px 10px}",
       ".db-nppa{font:600 12px/1.45 var(--sans,system-ui);color:var(--slate,#555);margin:0 2px 10px}",
-      ".db-price{margin:0 2px 14px}.db-price .db-nppa{margin:0 0 4px}.db-price [hidden]{display:none}",
+      ".db-price>[hidden],.db-us-list [hidden]{display:none}",
       ".db-regs{display:flex;gap:8px;margin-bottom:10px}",
       ".db-reg{min-height:47px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1px solid var(--line,#d7dee3);background:transparent;color:var(--slate,#2d4356);font:600 13px/1 var(--sans,system-ui);cursor:pointer;touch-action:manipulation;transition:transform 120ms cubic-bezier(.23,1,.32,1)}",
       ".db-reg:active{transform:scale(.97)}.db-reg:focus-visible,.db-us-more:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
@@ -1740,7 +1739,6 @@
       ".db-us-l,.db-us-p{display:flex;flex-direction:column;gap:2px;font:500 12.5px/1.4 var(--sans,system-ui);color:var(--slate,#555);min-width:0}.db-us-l b,.db-us-p b{font-weight:700;font-size:14px;color:var(--ink,#1a1a1a);overflow-wrap:anywhere}.db-us-p{text-align:right;flex:none;font-variant-numeric:tabular-nums}",
       ".db-us-more{min-height:47px;padding:0;border:0;background:none;color:var(--teal,#0e6e63);font:700 13px var(--sans,system-ui);cursor:pointer}",
       ".db-us-note,.db-us-none{margin:6px 0 0;font:500 12px/1.5 var(--sans,system-ui);color:var(--slate,#555)}",
-      ".db-nppa+.db-us-none{display:none}",
       "@media(prefers-reduced-motion:reduce){.db-reg{transition:none}.db-reg:active{transform:none}}",
       ".db-nppa b{color:var(--teal,#0a9396);font-weight:800}",
       ".db-nppa-d{font-weight:500;color:var(--slate-soft,#888)}",

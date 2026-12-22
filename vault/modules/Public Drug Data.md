@@ -27,8 +27,8 @@ Official Indian public-data layer added **alongside** the existing `drugs` table
   - `fixtures/*` — saved real NPPA HTML/PDF and CDSCO PDF text extracts for deterministic parser tests.
 - **Client UI:** `api.js` (`nppaCeilingHTML`, `renderDetail`, `.db-nppa` CSS), `index.html` (`api.js?v=...-nppalist1`), `sw.js` (`CACHE` `-nppalist1`).
 
-## US prices (flag `smd_us_price`, DEFAULT OFF; `?usprice=1` for one visit)
-- India / US buttons on the drug page. India is the default and unchanged; the choice is kept in `smd_price_region`. The brands drawer and prescribing (pick mode) always stay Indian.
+## US prices (flag `smd_us_price`, DEFAULT ON, owner approved 2026-12-22; `smd_us_price=0` or `?usprice=0` hides it)
+- India / US buttons at the top of the brands drawer only, not on the drug page or Drugs home (owner 2026-12-22). India is the default; US swaps the brand list for US prices. The choice is kept in `smd_price_region`. Prescribing (pick mode) has no switch and always stays Indian.
 - **What the number is:** average US Medicaid paid per tablet/capsule in 2025, INCLUDING the pharmacy fee, before rebates. About $5 to $14 of each fill is the fee, so cheap generics look several times dearer than the drug itself. Never label it "drug cost" or convert it to rupees.
 - **Source:** CMS State Drug Utilization Data by NDC (Openpipe parquet, checksum in its manifest) joined to the openFDA NDC file. NADAC was the first choice, but its host refuses automated downloads.
 - **Tablets and capsules only:** the source has no unit column, and injections mix vials with mL. Exact generic + strength + form, at least 100 prescriptions, salts never averaged together, brand and generic separate.
