@@ -168,7 +168,11 @@ async function callCite({ pkg, answer, question, topic, judgeReply, cite2, paper
       return new Response("<PubmedArticleSet></PubmedArticleSet>");
     }
     if (u.includes("api.runware.ai")) {
-      const user = JSON.parse(init.body).messages[1].content;
+      const msgs = JSON.parse(init.body).messages;
+      if (msgs[0] && String(msgs[0].content || "").includes("You match a doctor's question")) {
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ p: [] }) }, finish_reason: "stop" }] }));
+      }
+      const user = msgs[1].content;
       calls.push(user);
       const content = judgeReply(calls.length, user);
       return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) }, finish_reason: "stop" }] }));
@@ -693,6 +697,6 @@ test("client wiring: reasoning passes cite2Proof/strength/conflicts through; hom
   assert.ok(reasoning.includes("sawCite2Proof2"), "fetch stream handler passes cite2Proof");
   const home = readFileSync(new URL("../home.js", import.meta.url), "utf8");
   assert.ok(home.includes("r.cite2Proof && Array.isArray(r.sentences)"), "home applies live proof directly");
-  assert.ok(home.includes('SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "first" })'), "fallback /cite post (staged, Job N) only when no live proof");
+  assert.ok(home.includes('SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "first", pickedProtocols:'), "fallback /cite post (staged, Job N; Job P picked ids echoed) only when no live proof");
 });
 

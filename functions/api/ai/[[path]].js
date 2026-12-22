@@ -45,6 +45,7 @@ import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts,
 import { buildJudge, readJudge, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
+import { pickProtocols, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -1574,17 +1575,21 @@ export function buildCite2DoseTail(question, opts) {
 export function buildCite2SourcesBlock(sources) {
   const list = (Array.isArray(sources) ? sources : []).filter((s) => s && s.text);
   if (!list.length) return "";
-  // Fair share first (900 chars each), then top up to 1500: a long KB block at
+  // Fair share first (900 chars each), then top up to 2000: a long KB block at
   // the head of the list can no longer starve a drug monograph behind it.
+  // Picked protocols (Job P) are ahead of the notes and keep their whole
+  // best-fitting items: the first pick may use 6,000 chars, others 3,000.
   let budget = 14000;
   const full = list.map((s) => String(s.text).replace(/<<<|>>>/g, ""));
-  const lens = full.map((t) => {
-    const n = Math.min(900, t.length, Math.max(0, budget));
+  const capOf = (s, i) => (s && s.kind === "protocol" && s.protocolId) ? (i === 0 ? 6000 : 3000) : 2000;
+  const lens = full.map((t, i) => {
+    const fair = (list[i] && list[i].kind === "protocol" && list[i].protocolId) ? capOf(list[i], i) : 900;
+    const n = Math.min(fair, t.length, Math.max(0, budget));
     budget -= n;
     return n;
   });
   for (let i = 0; i < list.length; i++) {
-    const room = Math.max(0, Math.min(2000, full[i].length) - lens[i]);
+    const room = Math.max(0, Math.min(capOf(list[i], i), full[i].length) - lens[i]);
     const add = Math.min(room, Math.max(0, budget));
     lens[i] += add;
     budget -= add;
@@ -1650,6 +1655,24 @@ function cite2PaperSources(pkg) {
     aliases: pkgAliases(g),
     question: String((pkg && pkg.question) || "")
   };
+}
+
+// Job P: ids already validated against the index (made-up ids refused here),
+// records for topic/filter use, and whole-protocol sources for every pick the
+// package does not already carry (pkg.protocol keeps its own block via
+// extractCiteKbSources). Never throws.
+async function resolvePickedProtocols(env, idsIn, question, pkg) {
+  const out = { ids: [], records: [], sources: [] };
+  try {
+    const carried = pkg && pkg.protocol && pkg.protocol.id ? String(pkg.protocol.id) : "";
+    let index = [];
+    try { index = await loadProtocolIndex(env); } catch (e) { index = []; }
+    out.ids = validatePickedIds(Array.isArray(idsIn) ? idsIn : [], index);
+    out.records = out.ids.map((id) => protocolRecord(index, id)).filter(Boolean);
+    const toLoad = out.ids.filter((id) => id !== carried);
+    if (toLoad.length) out.sources = await pickedProtocolSources(env, toLoad, question, { index });
+  } catch (e) {}
+  return out;
 }
 
 // Assemble judge reply into renumbered 1..n proofSources with excerpted passages only.
@@ -2182,7 +2205,20 @@ async function runCite2JobN(env, a) {
   const stage = a.body.stage === "first" ? "first" : (a.body.stage === "second" ? "second" : "final");
   const tm = { sourcesMs: 0, papersMs: 0, doseMonoMs: 0, firstCheckMs: 0, secondCheckMs: 0, judgeMs: 0, totalMs: 0 };
   const _srcT0 = Date.now();
-  const kbSources = extractCiteKbSources(a.cpkg, { hintTexts: a.units.map((u) => u.checkText || u.text) });
+  // Job P point 3: the app echoes the ids /explain picked, so the check uses
+  // the same sources with no second pick. Missing ids: pick once here (the
+  // KV pick cache makes stage "second" deterministic). Ids are validated
+  // against the index inside resolvePickedProtocols.
+  let _picked = { ids: [], records: [], sources: [] };
+  try {
+    let _idsNow = Array.isArray(a.body.pickedProtocols) ? a.body.pickedProtocols : [];
+    if (!_idsNow.length) _idsNow = await pickProtocols(env, a.rawQ, { kv: usageKv(env) }).catch(() => []);
+    if (_idsNow.length) _picked = await resolvePickedProtocols(env, _idsNow, a.rawQ, a.cpkg);
+  } catch (e) {}
+  const _kbCpkg = _picked.records && _picked.records.length
+    ? Object.assign({}, a.cpkg, { grounding: filterGroundingForPicked(a.cpkg.grounding, _picked.records) })
+    : a.cpkg;
+  const kbSources = extractCiteKbSources(_kbCpkg, { hintTexts: a.units.map((u) => u.checkText || u.text) });
   tm.sourcesMs = Date.now() - _srcT0;
   let papersP = null;
   const papersT0 = Date.now();
@@ -2192,10 +2228,11 @@ async function runCite2JobN(env, a) {
       if (!(a.pubmedTopic || a.cleanQ)) return [];
       try {
         const _g0 = Array.isArray(a.cpkg.grounding) ? a.cpkg.grounding[0] : null;
+        const _rec0 = _picked.records && _picked.records[0];
         return await fetchEvidencePapers(env, a.pubmedTopic, {
           question: a.cleanQ,
-          kbTopic: _g0 ? String(_g0.name || _g0.diseaseId || a.pubmedTopic) : "",
-          aliases: pkgAliases(_g0),
+          kbTopic: _rec0 ? String(_rec0.title || a.pubmedTopic) : (_g0 ? String(_g0.name || _g0.diseaseId || a.pubmedTopic) : ""),
+          aliases: _rec0 ? (_rec0.aliases || []).slice(0, 6) : pkgAliases(_g0),
           gen: _g0 ? undefined : a.gen,
           limit: 6,
           budgetMs: 5000,
@@ -2209,7 +2246,7 @@ async function runCite2JobN(env, a) {
   const _dmT0 = Date.now();
   const pre = await cite2Prelookup(env, a.cpkg, a.units, { rawQ: a.rawQ, cleanTopic: a.cleanTopic, pubmedTopic: a.pubmedTopic }, kbSources);
   tm.doseMonoMs = Date.now() - _dmT0;
-  const ownSources = kbSources.concat(pre.extras).slice(0, 20);
+  const ownSources = _picked.sources.concat(kbSources, pre.extras).slice(0, 20);
   const fp = await sha256hex(citeSourceFingerprint(ownSources));
   let verdicts = null;
   const st = (stage === "second" && a.body.citeState && a.body.citeState.fp === fp && Array.isArray(a.body.citeState.verdicts) && a.body.citeState.verdicts.length === a.units.length)
@@ -3091,13 +3128,14 @@ export async function onRequest(context) {
           } catch (e) { _ckey = null; }
         }
         const _freeCheckOn = String(env.MAIK_FREECHECK || "") !== "0";
+        let _pickedIds = [];   // Job P: picked protocol ids ride the reply to /cite
         function buildExplainExtras(ansText) {
           const fc = _freeCheckOn ? freeCheckAnswer(ansText, pkg) : null;
           const unsupported = (fc && fc.checked) ? fc.unsupported : [];
           const pr = (proofOn && ansText) ? buildSentenceProof(ansText, pkg) : null;
           const proofFields = pr ? Object.assign({ sentences: pr.sentences, proofSources: pr.sources }, (wantFollowups && pr.followups && pr.followups.length) ? { followups: pr.followups } : {}) : {};
-          const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields);
-          const jsonExtra = Object.assign({ unsupported }, proofFields);
+          const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {});
+          const jsonExtra = Object.assign({ unsupported }, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {});
           return { sseExtra, jsonExtra };
         }
         /* BOUND THE GATE (2026-08-24). Measured on production: Gemini's first token is 2.0-4.2s, but
@@ -3136,17 +3174,16 @@ export async function onRequest(context) {
           }
           _at("cache");
         }
-        // cite2: paper fetch starts NOW so the 1.5s cap runs alongside rerank/connect/render;
-        // whatever is ready by the prompt build joins the numbered SOURCES, the rest is dropped.
+        // cite2 + Job P: the protocol pick starts NOW, beside where the paper
+        // search used to start. Rerank/connect run while it flies; the paper
+        // search then starts under the picked topic (title + aliases) when a
+        // protocol was picked, else the matched grounding topic as before.
+        // Both waits stay bounded by the pick's 2.5s anchor (see below).
         let _cite2PapersP = null, _cite2T0 = 0, _cite2Block = "", _cite2Sources = [], _cite2PapersMs = 0;
+        let _pickP = null, _pickT0 = 0, _picked = { ids: [], records: [], sources: [] };
         if (cite2On && !_imgs.count) {
-          _cite2T0 = Date.now();
-          const _ps = cite2PaperSources(pkg);
-          _cite2PapersP = fetchEvidencePapers(env, _ps.kbTopic, {
-            question: _ps.question, kbTopic: _ps.kbTopic, aliases: _ps.aliases,
-            gen: _ps.kbTopic ? undefined : gen, limit: 6, budgetMs: 1500, raceFirst: true,
-            kv: usageKv(env), minYear: last10YearMinYear()
-          }).catch(() => []);
+          _pickT0 = Date.now();
+          _pickP = pickProtocols(env, String(pkg.question || ""), { kv: usageKv(env) }).catch(() => []);
         }
         // Deterministic, zero-cost lexical re-rank of retrieved evidence before building the prompt.
         const _didRerank = false;
@@ -3162,22 +3199,66 @@ export async function onRequest(context) {
         // and never breaks/delays the answer. Inert + byte-identical unless BOTH Connect flags are on.
         if (maikWiringOn(env)) { try { await applyConnectContext(env, request, pkg); } catch (e) {} }
         _at("connect");
-        if (cite2On && _cite2PapersP) {
-          const _wait = Math.max(0, 1500 - (Date.now() - _cite2T0));
-          const _papers = _wait > 0
-            ? await Promise.race([_cite2PapersP, new Promise((res) => setTimeout(() => res(null), _wait))])
+        if (cite2On && _pickP) {
+          // Bounded by the pick's own 2.5s call cap, anchored at pick start:
+          // a slow pick never holds the answer beyond it (plus fast local loads).
+          const _pickWait = Math.max(0, PICK_TIMEOUT_MS - (Date.now() - _pickT0));
+          const _pickIdsNow = _pickWait > 0
+            ? await Promise.race([_pickP, new Promise((res) => setTimeout(() => res(null), _pickWait))])
             : null;
+          if (Array.isArray(_pickIdsNow) && _pickIdsNow.length) {
+            _picked = await resolvePickedProtocols(env, _pickIdsNow, String(pkg.question || ""), pkg);
+            _pickedIds = _picked.ids;
+          }
+          // Paper search starts now, under the picked topic when there is one.
+          // Its budget keeps the old 1.5s cap but never stretches the total
+          // pre-prompt wait past ~2.5s from pick start (400ms floor).
+          _cite2T0 = Date.now();
+          const _ps = cite2PaperSources(pkg);
+          const _rec0 = _picked.records && _picked.records[0];
+          const _papersBudget = Math.max(400, Math.min(1500, PICK_TIMEOUT_MS - (_cite2T0 - _pickT0)));
+          _cite2PapersP = fetchEvidencePapers(env, _rec0 ? String(_rec0.title || "") : _ps.kbTopic, {
+            question: _ps.question, kbTopic: _rec0 ? String(_rec0.title || "") : _ps.kbTopic,
+            aliases: _rec0 ? (_rec0.aliases || []).slice(0, 6) : _ps.aliases,
+            gen: (_rec0 || _ps.kbTopic) ? undefined : gen, limit: 6, budgetMs: _papersBudget, raceFirst: true,
+            kv: usageKv(env), minYear: last10YearMinYear()
+          }).catch(() => []);
+          const _papers = await Promise.race([
+            _cite2PapersP,
+            new Promise((res) => setTimeout(() => res(null), _papersBudget + 50))
+          ]);
           _cite2PapersMs = Date.now() - _cite2T0;
+          // Loosely matched notes stay behind the picked protocols; a grounding
+          // page the picked protocol shows to be another topic is left out -
+          // from the cite sources and from the prompt's reference notes alike
+          // (renderGroundedPrompt below reads the same pkg.grounding).
+          if (_picked.records && _picked.records.length) {
+            pkg.grounding = filterGroundingForPicked(pkg.grounding, _picked.records);
+          }
           const _kb = extractCiteKbSources(pkg).slice(0, 8);
-          const _paperSrc = ((_papers || []).filter((c) => c && String(c.abstract || "").trim())).slice(0, Math.max(0, 12 - _kb.length)).map((c) => ({
+          const _paperSrc = ((_papers || []).filter((c) => c && String(c.abstract || "").trim())).slice(0, Math.max(0, 12 - _kb.length - _picked.sources.length)).map((c) => ({
             title: String(c.title || "PubMed reference").slice(0, 200),
             text: String(c.abstract).trim().slice(0, ABSTRACT_MAX)
           }));
           // Monographs for drugs in the question / matched protocol or treatment
-          // (Job M point 1): numbered sources the answer can cite, after the KB
-          // blocks and before the papers.
-          const _monoSrc = await cite2MonoSources(env, pkg).catch(() => []);
-          _cite2Sources = _kb.concat(_monoSrc, _paperSrc);
+          // (Job M point 1, Job P: also the picked protocol's drugs): numbered
+          // sources the answer can cite, after the KB blocks and before papers.
+          let _monoPkg = pkg;
+          if (_rec0 && !(pkg.protocol && pkg.protocol.id)) {
+            try {
+              const _pf = await loadProtocolById(env, _rec0.id);
+              _monoPkg = Object.assign({}, pkg, {
+                protocol: {
+                  title: String(_rec0.title || ""),
+                  summary: String((_pf && _pf.summary) || _rec0.summary || ""),
+                  lines: (_rec0.aliases || []).join("\n"),
+                  drugs: _pf && Array.isArray(_pf.drugs) ? _pf.drugs.map((d) => ({ name: d && d.name })) : []
+                }
+              });
+            } catch (e) { _monoPkg = pkg; }
+          }
+          const _monoSrc = await cite2MonoSources(env, _monoPkg).catch(() => []);
+          _cite2Sources = _picked.sources.concat(_kb, _monoSrc, _paperSrc);
           _cite2Block = buildCite2SourcesBlock(_cite2Sources);
           if (_cite2Sources.length) pkg.sources = _cite2Sources.map((s, i) => ({ n: i + 1, title: s.title }));
         }

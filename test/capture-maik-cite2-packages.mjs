@@ -14,7 +14,9 @@
  * Saves each /explain request body to test/maik-eval/packages/<nn>-<slug>.json
  * plus summary.json. No paid or live AI calls.
  *
- * USAGE: node test/capture-maik-cite2-packages.mjs
+ * USAGE: node test/capture-maik-cite2-packages.mjs [--set unseen]
+ * --set unseen captures the unseen-questions set (Job P) into
+ * test/maik-eval/packages-unseen/ instead of the default set.
  */
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -23,9 +25,13 @@ import { createRequire } from "node:module";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
-const OUT = join(repo, "test/maik-eval/packages");
+const _setIdx = process.argv.indexOf("--set");
+const SET = _setIdx >= 0 && process.argv[_setIdx + 1] === "unseen" ? "unseen" : "default";
+const OUT = join(repo, SET === "unseen" ? "test/maik-eval/packages-unseen" : "test/maik-eval/packages");
 
-const QUESTIONS = [
+const UNSEEN_QUESTIONS = [["dengue", "dengue with warning signs fluid management"], ["gout", "acute gout in a patient with CKD stage 4"], ["hf", "starting treatment in HFrEF, which drugs first"], ["snake", "saanp ne kaata hai, ASV kab aur kitna dena hai"], ["croup", "croup in a 2 year old, dexamethasone dose"], ["warfarin", "INR 9 on warfarin, no bleeding, what to do"], ["tb", "new pulmonary TB adult regimen and duration"], ["sah", "how to diagnose subarachnoid haemorrhage"], ["anaphylaxis", "anaphylaxis adrenaline dose adult and child"], ["htn-preg", "BP 170/112 at 34 weeks, what to give"], ["statin", "statin for a 55 year old diabetic, which intensity"], ["hypothyroid", "levothyroxine start dose in elderly with angina"]];
+
+const QUESTIONS = SET === "unseen" ? UNSEEN_QUESTIONS : [
   ["mecfs", "ME/CFS management"],
   ["dka", "DKA fluids insulin potassium"],
   ["asthma", "acute severe asthma first hour"],
@@ -157,4 +163,4 @@ for (const [slug, question] of QUESTIONS) {
   console.log(`OK ${file} | matched=${s.matched.map((m) => m.diseaseId).join(",") || "NONE"} | treatment=${s.hasTreatment} protocol=${s.hasProtocol}(${s.protocolTitle}) | sections=${s.matched.flatMap((m) => m.sections).join(",")}`);
 }
 writeFileSync(join(OUT, "summary.json"), JSON.stringify(summary, null, 1));
-console.log(`\nCaptured ${summary.filter((s) => !s.error).length}/${QUESTIONS.length} packages in test/maik-eval/packages/`);
+console.log(`\nCaptured ${summary.filter((s) => !s.error).length}/${QUESTIONS.length} packages in ${SET === "unseen" ? "test/maik-eval/packages-unseen/" : "test/maik-eval/packages/"}`);

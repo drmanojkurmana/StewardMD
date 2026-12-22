@@ -104,7 +104,11 @@ async function callCite({ pkg, answer, question, topic, judgeReply, cite2 }) {
       return new Response(JSON.stringify({ resultList: { result: [] } }));
     }
     if (u.includes("api.runware.ai")) {
-      const user = JSON.parse(init.body).messages[1].content;
+      const msgs = JSON.parse(init.body).messages;
+      if (msgs[0] && String(msgs[0].content || "").includes("You match a doctor's question")) {
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ p: [] }) }, finish_reason: "stop" }] }));
+      }
+      const user = msgs[1].content;
       calls.push(user);
       const content = judgeReply(calls.length, user);
       return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) }, finish_reason: "stop" }] }));

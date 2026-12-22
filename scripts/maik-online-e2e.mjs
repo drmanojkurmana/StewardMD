@@ -13,7 +13,10 @@
  * Full results to test/maik-eval/e2e-results.json.
  *
  * USAGE: RUNWARE_API_KEY=... node scripts/maik-online-e2e.mjs --yes-spend --max-usd 2
- *        [--only dka,asthma] [--out path] [--repeat 5]
+ *        [--only dka,asthma] [--out path] [--repeat 5] [--set unseen]
+ * --set unseen replays test/maik-eval/packages-unseen/ (Job P) instead of the
+ * default set, writing e2e-results-unseen.json unless --out is given. Totals
+ * report "general" lines apart from the sourced total, plus the overall %.
  * --repeat N re-checks the SAME answer N times and prints the sourced-count
  * spread (Job M point 4: one answer must not score 2, 5 and 7 of 13).
  */
@@ -36,7 +39,8 @@ if (!apiKey) {
 }
 const REPEAT = Math.max(1, Math.min(10, Math.floor(Number(flagVal("--repeat"))) || 1));
 const only = (flagVal("--only") || "").split(",").map((s) => s.trim()).filter(Boolean);
-const outPath = flagVal("--out") || join(root, "test/maik-eval/e2e-results.json");
+const SET = flagVal("--set") === "unseen" ? "unseen" : "default";
+const outPath = flagVal("--out") || join(root, SET === "unseen" ? "test/maik-eval/e2e-results-unseen.json" : "test/maik-eval/e2e-results.json");
 
 const { onRequest } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url).href);
 const { estCostInr } = await import(new URL("../functions/_ai_usage.js", import.meta.url).href);
@@ -46,10 +50,10 @@ const EXPLAIN_MODEL = process.env.MAIK_E2E_MODEL || JUDGE_MODEL;
 const estTok = (s) => Math.ceil(String(s || "").length / 4);
 const toUsd = (inr) => inr / 96;
 
-const pkgDir = join(root, "test/maik-eval/packages");
+const pkgDir = join(root, SET === "unseen" ? "test/maik-eval/packages-unseen" : "test/maik-eval/packages");
 let files = readdirSync(pkgDir).filter((f) => /^\d+-/.test(f)).sort();
 if (only.length) files = files.filter((f) => only.some((o) => f.includes(o)));
-if (!files.length) { console.log("No saved packages found in test/maik-eval/packages/. Capture first: node test/capture-maik-cite2-packages.mjs"); process.exit(1); }
+if (!files.length) { console.log("No saved packages found in " + (SET === "unseen" ? "test/maik-eval/packages-unseen/" : "test/maik-eval/packages/") + ". Capture first: node test/capture-maik-cite2-packages.mjs" + (SET === "unseen" ? " --set unseen" : "")); process.exit(1); }
 console.log(`Replaying ${files.length} packages, cap $${maxUsd}, concurrency 4 (key from environment).`);
 
 async function post(path, body) {
@@ -76,11 +80,11 @@ async function postStreamExplain(body) {
     let j;
     try { j = await r.json(); } catch { j = { bad: r.status }; }
     const ms = Date.now() - t0;
-    return { text: j && j.text ? String(j.text) : "", firstWordMs: ms, fullAnswerMs: ms, st: r.status };
+    return { text: j && j.text ? String(j.text) : "", firstWordMs: ms, fullAnswerMs: ms, st: r.status, pickedProtocols: j && Array.isArray(j.pickedProtocols) ? j.pickedProtocols : undefined };
   }
   const reader = r.body.getReader();
   const dec = new TextDecoder();
-  let buf = "", text = "", firstWordMs = null, doneTimings = null, lastDeltaAt = null;
+  let buf = "", text = "", firstWordMs = null, doneTimings = null, lastDeltaAt = null, donePickedProtocols = undefined;
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -98,10 +102,11 @@ async function postStreamExplain(body) {
         text += ev.delta;
       }
       if (ev && ev.done && ev.timings && typeof ev.timings === "object") doneTimings = ev.timings;
+      if (ev && ev.done && Array.isArray(ev.pickedProtocols)) donePickedProtocols = ev.pickedProtocols;
     }
   }
   const fullAnswerMs = Date.now() - t0;
-  return { text, firstWordMs: firstWordMs == null ? fullAnswerMs : firstWordMs, fullAnswerMs, st: r.status, doneTimings, lastDeltaAt: lastDeltaAt ? lastDeltaAt - t0 : null };
+  return { text, firstWordMs: firstWordMs == null ? fullAnswerMs : firstWordMs, fullAnswerMs, st: r.status, doneTimings, lastDeltaAt: lastDeltaAt ? lastDeltaAt - t0 : null, pickedProtocols: donePickedProtocols };
 }
 
 async function runOne(file) {
@@ -115,7 +120,7 @@ async function runOne(file) {
   const g0 = Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
   // --repeat: check the SAME answer REPEAT times; the sourced-count spread is
   // the determinism signal (Job M point 4). Default 1 keeps the old behaviour.
-  const citeBody = { answer: a.text, question: q, topic: g0 ? String(g0.name || g0.diseaseId || q) : q, package: pkg, cite2: 1 };
+  const citeBody = { answer: a.text, question: q, topic: g0 ? String(g0.name || g0.diseaseId || q) : q, package: pkg, cite2: 1, pickedProtocols: a.pickedProtocols };
   let c = null;
   let firstNumbersMs = null;
   const repeatSourced = [];
@@ -148,6 +153,7 @@ async function runOne(file) {
     repeats: repeatSourced,
     repeatSpread: repeatSourced.length ? Math.max(...repeatSourced) - Math.min(...repeatSourced) : 0,
     partial: sents.filter((s) => s.status === "partial").length,
+    general: sents.filter((s) => s.status === "general").length,
     conflict: sents.filter((s) => s.status === "conflict").length,
     warn: sents.filter((s) => s.warn).length,
     papers: proofSources.filter((s) => s.pmid).length,
@@ -182,14 +188,17 @@ async function worker(id) {
     results[i] = r;
     if (r.costUsd) spentUsd += r.costUsd;
     if (r.err) console.log(`\n## ${r.q} | ERR ${r.err}`);
-    else console.log(`\n## ${r.q} | ${r.diseaseId || "no-match"} | ${r.statements} statements: sourced ${r.sourced} (partial ${r.partial}) conflict ${r.conflict} warn ${r.warn}${REPEAT > 1 ? ` | repeat sourced [${(r.repeats || []).join(", ")}] spread ${r.repeatSpread}` : ""} | papers ${r.papers} refs ${r.refs} | firstWord ${r.firstWordMs}ms fullAnswer ${r.fullAnswerMs}ms firstNumbers ${r.firstNumbersMs == null ? "?" : r.firstNumbersMs + "ms"} (bar 3000) sources ${r.sourcesMs == null ? "?" : r.sourcesMs + "ms"} papers ${r.papersMs == null ? "?" : r.papersMs + "ms"} doseMono ${r.doseMonoMs == null ? "?" : r.doseMonoMs + "ms"} firstCheck ${r.firstCheckMs == null ? "?" : r.firstCheckMs + "ms"} secondCheck ${r.secondCheckMs == null ? "?" : r.secondCheckMs + "ms"} check ${r.checkMs}ms (judge ${r.judgeMs == null ? "?" : r.judgeMs + "ms"})${r.numbersAfterLastWordMs != null ? ` numbersAfterLastWord ${r.numbersAfterLastWordMs}ms (bar 3000)` : ""}${r.conflicts && r.conflicts.length ? " | CONTRADICTION: " + r.conflicts.map((x) => x.message).join(" ") : ""} | est $${r.costUsd} (running $${spentUsd.toFixed(4)} / cap $${maxUsd})`);
+    else console.log(`\n## ${r.q} | ${r.diseaseId || "no-match"} | ${r.statements} statements: sourced ${r.sourced} (partial ${r.partial}) general ${r.general || 0} conflict ${r.conflict} warn ${r.warn}${REPEAT > 1 ? ` | repeat sourced [${(r.repeats || []).join(", ")}] spread ${r.repeatSpread}` : ""} | papers ${r.papers} refs ${r.refs} | firstWord ${r.firstWordMs}ms fullAnswer ${r.fullAnswerMs}ms firstNumbers ${r.firstNumbersMs == null ? "?" : r.firstNumbersMs + "ms"} (bar 3000) sources ${r.sourcesMs == null ? "?" : r.sourcesMs + "ms"} papers ${r.papersMs == null ? "?" : r.papersMs + "ms"} doseMono ${r.doseMonoMs == null ? "?" : r.doseMonoMs + "ms"} firstCheck ${r.firstCheckMs == null ? "?" : r.firstCheckMs + "ms"} secondCheck ${r.secondCheckMs == null ? "?" : r.secondCheckMs + "ms"} check ${r.checkMs}ms (judge ${r.judgeMs == null ? "?" : r.judgeMs + "ms"})${r.numbersAfterLastWordMs != null ? ` numbersAfterLastWord ${r.numbersAfterLastWordMs}ms (bar 3000)` : ""}${r.conflicts && r.conflicts.length ? " | CONTRADICTION: " + r.conflicts.map((x) => x.message).join(" ") : ""} | est $${r.costUsd} (running $${spentUsd.toFixed(4)} / cap $${maxUsd})`);
   }
 }
 await Promise.all([0, 1, 2, 3].map(worker));
 const done = results.filter(Boolean);
 const skipped = files.filter((f, i) => !results[i]);
-const _tot = done.filter((r) => !r.err).reduce((acc, r) => ({ statements: acc.statements + r.statements, sourced: acc.sourced + r.sourced, warn: acc.warn + r.warn, conflict: acc.conflict + r.conflict }), { statements: 0, sourced: 0, warn: 0, conflict: 0 });
-if (_tot.statements) console.log(`Totals: ${_tot.sourced}/${_tot.statements} statements sourced (${Math.round((_tot.sourced / _tot.statements) * 100)}%), warn ${_tot.warn}, conflict ${_tot.conflict}. Bar: 95% sourced, no wrong citation, no contradiction.`);
+const _tot = done.filter((r) => !r.err).reduce((acc, r) => ({ statements: acc.statements + r.statements, sourced: acc.sourced + r.sourced, general: acc.general + (r.general || 0), warn: acc.warn + r.warn, conflict: acc.conflict + r.conflict }), { statements: 0, sourced: 0, general: 0, warn: 0, conflict: 0 });
+// "General" lines (the deliberate Not-in-our-sources section) report apart
+// from the sourced total; the overall percent covers every statement, and
+// the excluding-general percent shows the sourced rate on checked lines.
+if (_tot.statements) console.log(`Totals: ${_tot.sourced}/${_tot.statements} statements sourced (${Math.round((_tot.sourced / _tot.statements) * 100)}% overall${_tot.general ? `; ${_tot.statements - _tot.general ? Math.round((_tot.sourced / (_tot.statements - _tot.general)) * 100) : 0}% excluding general lines` : ""}), general ${_tot.general} apart, warn ${_tot.warn}, conflict ${_tot.conflict}. Bar: 95% sourced, no wrong citation, no contradiction.`);
 console.log(`\nDone: ${done.length} run, ${skipped.length} not launched (cap). Estimated spend $${spentUsd.toFixed(4)} USD.`);
 if (skipped.length) console.log("Not launched:", skipped.join(", "));
 writeFileSync(outPath, JSON.stringify(done, null, 1));
