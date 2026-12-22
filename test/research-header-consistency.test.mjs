@@ -28,3 +28,11 @@ test("hdrfix2: topic wizard puts the step label above the bar and Why this matte
   assert.match(idx, /research-screen-topic\.js\?v=scip5-[^"]*-hdrfix2[^"]*"/);
   assert.match(idx, /research\.js\?v=rmd32-[^"]*-hdrfix2[^"]*"/);
 });
+
+test("every ResearchMD colour name has a dark value, so no text goes dark on dark", () => {
+  const block = rj.slice(rj.indexOf('"body.dark #researchMD, body.v3-dark #researchMD {"'), rj.indexOf('"#researchMD * { box-sizing'));
+  const light = rj.slice(rj.indexOf('"#researchMD {"'), rj.indexOf("position: fixed;"));
+  for (const m of light.matchAll(/(--rmd-(?!s\d|r-|f:|mono|acc-grad|logo-a)[a-z-]+): ([^;]+);/g)) {
+    assert.ok(/^var\(--rmd-/.test(m[2]) || block.includes(m[1] + ":"), m[1] + " needs a dark value");
+  }
+});
