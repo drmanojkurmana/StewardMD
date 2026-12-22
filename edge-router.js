@@ -284,8 +284,11 @@
   // Bedside names the calculator titles do not carry, or carry ambiguously ("Duke" is also the treadmill score).
   var NAMED_ALIAS = [[/^duke\s+criteria\b/i, "duke_endocarditis"], [/^timi\b.*\b(ua|nstemi|unstable)\b/i, "timi_nstemi"], [/^timi\b.*\bstemi\b/i, "timistemi"],
     [/^maintenance\s+fluids?\b/i, "holliday"], [/^tidal\s+volume\b/i, "pbw_ardsnet"], [/^grace\b/i, "grace_acs"], [/^padua\b/i, "padua"], [/^bsa\b/i, "bsa"],
-    [/^(?:renal|kidney)\s+(?:clearance|function)\b.*\b(?:wt|weight|kg)\b/i, "crcl"], [/^(?:steroid|corticosteroid)\s+(?:conversion|equivalen\w*)\b/i, "steroid_conv"]];
-  var DRUG_INPUT = /drug|nsaid|antiplatelet|anticoag|warfarin|medication|aspirin|oestrogen|estrogen|hormone|steroid/i;
+    [/^(?:renal|kidney)\s+(?:clearance|function)\b.*\b(?:wt|weight|kg)\b/i, "crcl"], [/^(?:steroid|corticosteroid)\s+(?:conversion|equivalen\w*)\b/i, "steroid_conv"],
+    // Everyday names (phone run 2026-12-23): "PF ratio PaO2 80 FiO2 0.5", "A-a gradient room air", "prednisolone equivalent of hydrocortisone 100 mg".
+    [/^(?:smoking\s+)?pack[\s-]*years?\b/i, "pack_years"], [/^(?:p\s*\/?\s*f|pao2\s*\/\s*fio2)\s+ratio\b/i, "pf_ratio"], [/^a\s*[-\u2013]?\s*a\s+(?:o2\s+|oxygen\s+)?gradient\b/i, "aa_gradient"],
+    [/^(?:hydrocortisone|prednis\w+|methylpred\w*|dexa\w*|betamethasone|cortisone|triamcinolone)\s+equivalen\w*\b/i, "steroid_conv"]];
+  var DRUG_INPUT = /drug|glucocorticoid|nsaid|antiplatelet|anticoag|warfarin|medication|aspirin|oestrogen|estrogen|hormone|steroid/i;
   var NAME_GENERIC = { score: 1, scale: 1, criteria: 1, rule: 1, risk: 1, index: 1, calculator: 1, the: 1, of: 1, for: 1, and: 1 };
   function nameWords(t) { return lower(t).replace(/[\u2080-\u2089]/g, function (c) { return String(c.charCodeAt(0) - 0x2080); }).split(/[^a-z0-9]+/).filter(function (w) { return w && !NAME_GENERIC[w]; }); }
   function covers(title, typed) {

@@ -93,3 +93,15 @@ test("an adult dose by weight with no illness opens the dose calculator (phone r
 test("open the ICU module / page opens ICU & Ward (phone run 2026-12-23)", () => {
   for (const q of ["Open the ICU module", "open icu page", "open my icu", "ICU"]) assert.equal(globalThis.SMD_EDGE.toolAsk(q), "icu", q);
 });
+
+test("phone run 2026-12-23: calculators read their own phrasing, never a title word", () => {
+  const cases = [["Pack years: 20 cigarettes a day for 30 years", "pack_years", 30], ["pack years 1 pack a day for 20 years", "pack_years", 20],
+    ["Parkland 60 kg 20% burns first 8 hours", "parkland", 4800], ["Calculate PF ratio PaO2 80 on FiO2 0.5", "pf_ratio", 160],
+    ["PF ratio pao2 70 fio2 40%", "pf_ratio", 175], ["Revised trauma score GCS 13 SBP 85 RR 30", "rts", 6.817],
+    ["Bishop score: 3 cm, 50%, station -1, soft, mid", "bishop", 8], ["Prednisolone equivalent of hydrocortisone 100 mg", "steroid_conv", 25]];
+  for (const [q, id, v] of cases) { const r = R(q); assert.equal(r && r.id, id, q); assert.equal(val(r), v, q); }
+  const aa = R("A-a gradient room air sea level PaO2 60 PaCO2 40"); assert.equal(aa.id, "aa_gradient"); assert.equal(val(aa), 40);
+  assert.equal(R("HAS-BLED: 70 year old, uncontrolled hypertension, on aspirin, labile INR").prefill.prefill.drugs, true);
+  const py = globalThis.SMD_CALC_PREFILL.forText("pack_years", "Pack years: smoker", { calc: globalThis.MEDCALC.get("pack_years") });
+  assert.ok(!py || py.prefill.years === undefined, "title word never fills Years");
+});
