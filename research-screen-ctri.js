@@ -122,7 +122,7 @@
     injectCss();
     var h = [];
     var inputStyle = "width:100%; padding:8px 10px; background:var(--rmd-fill); border:1px solid var(--rmd-line); color:var(--rmd-ink); border-radius:10px; min-height:44px; box-sizing:border-box;";
-    var copyBoxStyle = "background:var(--rmd-bg,#faf8f4); border:1px solid var(--rmd-line,#e5ddce); color:var(--rmd-ink,#111c44); padding:10px 12px; border-radius:10px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;";
+    var copyBoxStyle = "background:var(--rmd-bg); border:1px solid var(--rmd-line); color:var(--rmd-ink); padding:10px 12px; border-radius:10px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;";
 
     h.push('<div class="rmd-p2-screen rmd-' + KEY + '-screen">');
 
@@ -177,7 +177,7 @@
 
     // Save button and message area
     h.push('<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">');
-    h.push('<span style="font-size:12px; color:var(--rmd-mut,#5a647a);">Format: CTRI/YYYY/MM/XXXXXX</span>');
+    h.push('<span style="font-size:12px; color:var(--rmd-mut);">Format: CTRI/YYYY/MM/XXXXXX</span>');
     h.push('<button type="button" class="rmd-btn rmd-btn-primary" data-rmd="ctri-save">Save CTRI registration</button>');
     h.push('</div>');
 
@@ -189,14 +189,14 @@
       var sentence = "This trial is registered with the Clinical Trials Registry - India (CTRI), number " + currentNum + ".";
       var dataSharing = "[Edit to match your actual ICMJE data sharing plan: state whether de-identified individual participant data will be shared, which data and documents will be shared, when access starts and ends, and how researchers can request access - or state that individual participant data will not be shared.]";
 
-      h.push('<div class="rmd-ctri-manuscript-block" style="margin-top:24px; padding-top:16px; border-top:1px solid var(--rmd-line,#e5ddce);">');
-      h.push('<h4 style="margin:0 0 8px 0; color:var(--rmd-acc,#1b41bf);">Manuscript Registration Sentence</h4>');
+      h.push('<div class="rmd-ctri-manuscript-block" style="margin-top:24px; padding-top:16px; border-top:1px solid var(--rmd-line);">');
+      h.push('<h4 style="margin:0 0 8px 0; color:var(--rmd-acc);">Manuscript Registration Sentence</h4>');
       h.push('<div style="' + copyBoxStyle + '">');
       h.push('<span id="rmd-ctri-reg-text" style="font-size:13px;">' + esc(sentence) + '</span>');
       h.push(SMD.iconBtn ? SMD.iconBtn("copy", "Copy registration sentence", 'data-rmd="copy-reg-sentence" style="margin-left:12px;"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-reg-sentence" style="margin-left:12px; flex-shrink:0;">Copy</button>');
       h.push('</div>');
 
-      h.push('<h4 style="margin:0 0 8px 0; color:var(--rmd-acc,#1b41bf);">Data Sharing Statement Template (confirm your actual plan)</h4>');
+      h.push('<h4 style="margin:0 0 8px 0; color:var(--rmd-acc);">Data Sharing Statement Template (confirm your actual plan)</h4>');
       h.push('<div style="' + copyBoxStyle + '">');
       h.push('<span id="rmd-ctri-ds-text" style="font-size:13px;">' + esc(dataSharing) + '</span>');
       h.push(SMD.iconBtn ? SMD.iconBtn("copy", "Copy data sharing statement", 'data-rmd="copy-ds-sentence" style="margin-left:12px;"', "") : '<button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="copy-ds-sentence" style="margin-left:12px; flex-shrink:0;">Copy</button>');

@@ -5119,7 +5119,7 @@
         h += '<div class="rmd-card rmd-format-check-card" style="margin-top:14px;" data-rmd="format-check-card">';
         h += '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">';
         h += '<h3 style="margin:0;">Journal format check (is it ready for ' + esc(formatJournalName) + '?)</h3>';
-        h += '<span class="rmd-badge rmd-badge-pill">' + checks.length + ' checks</span>';
+        h += '<span class="rmd-badge rmd-badge-pill" style="white-space:nowrap;">' + checks.length + ' checks</span>';
         h += '</div>';
         h += '<p class="rmd-muted" style="margin:4px 0 0;font-size:13px;">Deterministic checks against author guidelines, limits, and declarations. No tokens spent.</p>';
 
