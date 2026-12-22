@@ -113,3 +113,429 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   BATCH 4 — Calculators (#mcOverlay.mc-v2, window.MEDCALC.openList/open)
+   Measurement only: spacing / radius / type / touch. No colour, background,
+   shadow or backdrop. Append AFTER batch 1+2 (and batch 3) in best-smdui.css.
+   Runtime-injected incumbent: calculators.js injectCSS() appends #mc-styles
+   to <head> on first open, AFTER best-smdui.css, at triple-ID specificity
+   Q = html body #mcOverlay#mcOverlay#mcOverlay.mc-v2 with !important on most
+   measurement rules. Mirror it: quadruple-ID + !important below wins on
+   specificity within the same importance tier.
+   Scope is v2 only (default; smd_calc_v2 !== "0"). Legacy v1 list/panel
+   (.mc-card-head/.mc-inputs/.mc-res-box) is untouched — see report.
+   .mc-switch visual 46x28 kept: redesign-system.css already extends its
+   hit area (.mc-switch::before inset:-11px -3px, ~52x50px).
+   ===================================================================== */
+
+/* ---- Hub header: 16px margin, 48px back target, title 22/28 ---- */
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-top.mc-top2{
+  padding:calc(var(--smd-space-8) + env(safe-area-inset-top,0px)) var(--smd-margin-screen) var(--smd-space-8) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-top2 .mc-back{
+  height:var(--smd-touch) !important; min-height:var(--smd-touch);
+  gap:var(--smd-space-4) !important;
+  padding:0 var(--smd-space-8) !important;
+  font-size:15px !important; line-height:20px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-top2 .mc-title{
+  gap:var(--smd-space-8) !important;
+  margin:var(--smd-space-8) 0 0 !important;
+  font-size:22px !important; line-height:28px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-top2 .mc-title .mc-count{
+  font-size:13px !important; line-height:18px !important;
+}
+
+/* ---- Search + category rail: 48px field/chips, radius 12 / pill ---- */
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-pin{
+  padding:var(--smd-space-8) var(--smd-margin-screen) 0 !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-sbox{
+  height:var(--smd-touch);
+  gap:var(--smd-space-8);
+  margin:var(--smd-space-8) 0 var(--smd-space-12);
+  padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-control);
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-sbox .mc-search{
+  height:var(--smd-touch) !important;
+  padding:0 var(--smd-space-8) 0 0 !important;
+  font-size:16px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-pin .mc-cats{
+  margin:0 calc(-1 * var(--smd-margin-screen)) !important;
+  padding:0 var(--smd-margin-screen) var(--smd-space-12) !important;
+  gap:var(--smd-chip-gap) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-cats .mc-cat{
+  height:var(--smd-touch) !important; min-height:var(--smd-touch) !important;
+  padding:0 var(--smd-space-16) !important;
+  border-radius:var(--smd-radius-pill) !important;
+  font-size:13px !important; line-height:18px !important;
+}
+
+/* ---- Hub list: 16px margin, heading air 24/8, group radius 16, 56px rows ---- */
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-list{
+  padding:0 var(--smd-margin-screen) var(--smd-space-24) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-grp-h{
+  padding:var(--smd-space-24) 0 var(--smd-space-8) !important;
+  font-size:12px !important; line-height:16px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-grid,
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-grid.mc-group{
+  border-radius:var(--smd-radius-card) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-card.mc-row{ min-height:56px; }
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-row-main{
+  gap:var(--smd-space-12) !important;
+  padding:var(--smd-space-12) !important;
+  min-height:56px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-ic.mc-mono{
+  width:var(--smd-touch) !important; height:40px !important;
+  border-radius:var(--smd-radius-inner) !important;
+  font-size:13px !important; line-height:18px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-ic.mc-mono.mc-mono4{
+  font-size:12px !important; line-height:16px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-card-t{
+  font-size:16px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-card-d{
+  margin-top:var(--smd-space-4);
+  font-size:13px !important; line-height:18px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-row .mc-chev{ width:24px !important; }
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-row .mc-star{
+  width:var(--smd-touch); height:var(--smd-touch);
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-empty{
+  padding:var(--smd-space-32) var(--smd-margin-screen);
+  font-size:15px; line-height:22px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-empty-t{
+  margin-bottom:var(--smd-space-8);
+  font-size:17px; line-height:22px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 #mcInteractionsBtn{
+  min-height:var(--smd-touch);
+  margin-top:var(--smd-space-16) !important;
+  padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner);
+  font-size:15px; line-height:20px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-disc{
+  margin-top:var(--smd-space-16) !important;
+  margin-bottom:var(--smd-space-24) !important;
+  padding:var(--smd-card-pad-compact);
+  border-radius:var(--smd-radius-inner);
+  font-size:12px; line-height:16px;
+}
+
+/* ---- Calculator view head: 48px targets, title 22/28, desc 15/22 ---- */
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-cv-head{
+  gap:var(--smd-space-8);
+  padding:calc(var(--smd-space-8) + env(safe-area-inset-top,0px)) var(--smd-margin-screen) 0 !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-cv-back{
+  min-height:var(--smd-touch);
+  gap:var(--smd-space-4);
+  padding:0 var(--smd-space-8) !important;
+  font-size:15px !important; line-height:20px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-cv-star{
+  width:var(--smd-touch); height:var(--smd-touch);
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-cv-title{
+  padding:var(--smd-space-8) var(--smd-margin-screen) 0 !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-cv-title h2{
+  font-size:22px !important; line-height:28px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-cv-title p{
+  margin-top:var(--smd-space-8) !important;
+  font-size:15px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-action-row{
+  gap:var(--smd-grid-gutter) !important;
+  padding:var(--smd-space-16) var(--smd-margin-screen) 0 !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-fill-link,
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-maik-btn{
+  min-height:var(--smd-touch);
+  gap:var(--smd-space-8) !important;
+  padding:0 var(--smd-space-12) !important;
+  border-radius:var(--smd-radius-inner);
+  font-size:15px; line-height:20px;
+}
+
+/* ---- Form: card radius 16, 56px rows, 48px inputs at 16px type ---- */
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-form{
+  margin:var(--smd-space-16) var(--smd-margin-screen) 0 !important;
+  border-radius:var(--smd-radius-card) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-frow{
+  min-height:56px !important;
+  gap:var(--smd-space-12) !important;
+  padding:var(--smd-space-8) var(--smd-space-16) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-frow + .mc-frow::before{ left:var(--smd-space-16); }
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-flbl{
+  font-size:15px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-fval{ gap:var(--smd-space-4); }
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-numwrap{
+  gap:var(--smd-space-4) !important;
+  padding:0 !important;
+  border-radius:var(--smd-radius-inner);
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-num{
+  width:80px !important;
+  min-height:var(--smd-touch);
+  padding:var(--smd-space-8) 0 !important;
+  font-size:16px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-suffix{
+  font-size:13px !important; line-height:18px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-seg{
+  gap:var(--smd-space-4);
+  padding:var(--smd-space-4) !important;
+  border-radius:var(--smd-radius-inner) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-seg-btn{
+  min-height:var(--smd-touch) !important;
+  padding:0 var(--smd-space-16) !important;
+  border-radius:var(--smd-radius-inner) !important;
+  font-size:13px !important; line-height:18px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-select{
+  min-height:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-control);
+  font-size:16px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-src{
+  font-size:12px; line-height:16px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-ipssr-field{
+  padding:var(--smd-card-pad);
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-ipssr-label{
+  margin:0 0 var(--smd-space-8);
+  font-size:15px; line-height:22px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-ipssr-options{
+  border-radius:var(--smd-radius-inner);
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-ipssr-option{
+  min-height:var(--smd-touch);
+  gap:var(--smd-space-12);
+  padding:var(--smd-space-12) var(--smd-space-16);
+  font-size:15px; line-height:22px;
+}
+
+/* ---- Calculate / reset: 48px pills ---- */
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-calc-btn{
+  min-height:var(--smd-touch);
+  margin:var(--smd-space-16) var(--smd-margin-screen) 0;
+  width:calc(100% - 32px);
+  padding:0 var(--smd-space-20);
+  border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-reset-btn{
+  min-height:var(--smd-touch) !important;
+  margin:var(--smd-space-16) auto 0 !important;
+  padding:0 var(--smd-space-20) !important;
+  border-radius:var(--smd-radius-pill) !important;
+  font-size:15px !important; line-height:20px !important;
+}
+
+/* ---- Auto-fill bar ---- */
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-panel .mc-af{
+  margin:var(--smd-space-12) var(--smd-margin-screen) 0;
+  padding:var(--smd-space-8);
+  border-radius:var(--smd-radius-inner);
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-btn{
+  min-height:var(--smd-touch);
+  padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  font-size:15px; line-height:20px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-search{
+  height:var(--smd-touch);
+  padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-control);
+  font-size:16px; line-height:22px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-list{
+  gap:var(--smd-space-8); margin-top:var(--smd-space-8);
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-pt{
+  min-height:56px; gap:var(--smd-space-8);
+  padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  font-size:15px; line-height:22px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-open,
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-photo{
+  min-height:var(--smd-touch);
+  margin-top:var(--smd-space-8);
+  padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:18px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-note{ font-size:13px; line-height:18px; }
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-msg,
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-af-empty{
+  padding:var(--smd-space-8) var(--smd-space-4);
+  font-size:13px; line-height:18px;
+}
+
+/* ---- Score panel: 16px margin, type on scale, 48px actions ---- */
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-bar{
+  padding:var(--smd-space-16) var(--smd-margin-screen) calc(var(--smd-space-16) + env(safe-area-inset-bottom,0px)) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-lbl{
+  font-size:12px !important; line-height:16px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-num{ gap:var(--smd-space-12); }
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-num b{
+  font-size:28px !important; line-height:34px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-num small{
+  font-size:13px; line-height:18px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-todo{
+  font-size:17px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-err{
+  font-size:15px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-scale{
+  height:var(--smd-space-8) !important;
+  margin:var(--smd-space-16) 0 var(--smd-space-8) !important;
+  border-radius:var(--smd-radius-pill) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-scale-lab{
+  font-size:12px !important; line-height:16px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-verdict{
+  margin-top:var(--smd-space-8) !important;
+  font-size:15px !important; line-height:22px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-how-pill{
+  min-height:var(--smd-touch);
+  gap:var(--smd-space-4);
+  margin-top:var(--smd-space-12);
+  padding:0 var(--smd-space-16);
+  border-radius:var(--smd-radius-pill);
+  font-size:13px; line-height:18px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-detail{
+  padding:0 var(--smd-margin-screen) var(--smd-space-16) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-interp{
+  font-size:15px; line-height:22px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-bd{ margin-top:var(--smd-space-12); }
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-bd-row{
+  grid-template-columns:1fr auto var(--smd-touch);
+  gap:var(--smd-space-12);
+  padding:var(--smd-space-8) 0;
+  font-size:13px; line-height:18px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-how-h{
+  margin:var(--smd-space-8) 0;
+  font-size:13px; line-height:18px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-how-h2{ margin-top:var(--smd-space-16); }
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-st{
+  gap:var(--smd-space-4);
+  padding:var(--smd-space-8) 0;
+  font-size:13px; line-height:18px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-how-sum{
+  margin-top:var(--smd-space-12);
+  font-size:15px; line-height:22px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-actions{
+  gap:var(--smd-space-12) !important; margin-top:var(--smd-space-12) !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-copy-btn{
+  min-height:var(--smd-touch) !important;
+  gap:var(--smd-space-8);
+  padding:0 var(--smd-space-16) !important;
+  border-radius:var(--smd-radius-inner) !important;
+  font-size:15px !important; line-height:20px !important;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score-src{
+  margin-top:var(--smd-space-8) !important;
+  font-size:12px; line-height:16px;
+}
+html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-warn{
+  margin-top:var(--smd-space-8);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:18px;
+}
+
+/* ---- Narrow phone: numeric field keeps its 64px floor ---- */
+@media (max-width:360px){
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-num{ width:64px !important; }
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-select{ max-width:144px; }
+}
+
+/* ---- Tablet: keep the centred 720px column (incumbent >=700px);
+        quadruple-ID above would otherwise flatten it to 16px ---- */
+@media (min-width:700px){
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-top.mc-top2,
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-pin,
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 #mcList{
+    padding-left:max(var(--smd-margin-screen),calc((100vw - 720px)/2)) !important;
+    padding-right:max(var(--smd-margin-screen),calc((100vw - 720px)/2)) !important;
+  }
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-pin .mc-cats{
+    margin:0 !important; padding-left:0 !important; padding-right:0 !important;
+  }
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-calcview{
+    padding-left:max(0px,calc((100vw - 720px)/2)) !important;
+    padding-right:max(0px,calc((100vw - 720px)/2)) !important;
+  }
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2 .mc-score{
+    left:max(0px,calc((100vw - 720px)/2)) !important;
+    right:max(0px,calc((100vw - 720px)/2)) !important;
+    border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0 !important;
+  }
+}
+
+/* ---- iPad landscape split (incumbent >=1000px): list 400px + calc right.
+        Mirrored at quadruple-ID so the >=700px rules above do not break it. ---- */
+@media (min-width:1000px){
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2.mc-split .mc-top2,
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2.mc-split .mc-pin,
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2.mc-split .mc-body{
+    width:400px !important; max-width:400px !important;
+  }
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2.mc-split .mc-top.mc-top2,
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2.mc-split .mc-pin,
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2.mc-split #mcList{
+    padding-left:var(--smd-space-16) !important;
+    padding-right:var(--smd-space-16) !important;
+  }
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2.mc-split .mc-calcview{
+    left:400px !important;
+    padding-left:max(0px,calc((100vw - 400px - 720px)/2)) !important;
+    padding-right:max(0px,calc((100vw - 400px - 720px)/2)) !important;
+  }
+  html body #mcOverlay#mcOverlay#mcOverlay#mcOverlay.mc-v2.mc-split .mc-score{
+    left:calc(400px + max(0px,calc((100vw - 400px - 720px)/2))) !important;
+    right:max(0px,calc((100vw - 400px - 720px)/2)) !important;
+  }
+}
