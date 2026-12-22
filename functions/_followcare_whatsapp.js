@@ -30,10 +30,10 @@ export const META_API_VERSION = "v26.0";
  * shortcut: English only, add a language per template when the hi/te texts are clinically reviewed. */
 export const WA_TEMPLATES = {
   otp: { name: "stewardmd_otp", auth: true, existing: true, eg: ["123456"] },   // already Active in WhatsApp Manager; script skips it
-  q_registered: { name: "smd_q_registered", text: "You are in the queue at {{1}}. Your token: {{2}}. Track your turn live: {{3}} We will message you when it is nearly time.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
+  q_registered: { name: "smd_q_registered", text: "You are in the queue at {{1}}. Your OPD queue number: {{2}}. Track your turn live: {{3}} We will message you when it is nearly time.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
   q_ahead5: { name: "smd_q_ahead5", text: "Your turn at {{1}} is getting closer. Patients ahead of you: {{2}}. Please start heading over. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "4", "https://stewardmd.in/queue?t=sample"] },
   q_ahead2: { name: "smd_q_ahead2", text: "It is almost your turn at {{1}}. Patients ahead of you: {{2}}. Please be ready near the OPD. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "1", "https://stewardmd.in/queue?t=sample"] },
-  q_next: { name: "smd_q_next", text: "You are next at {{1}}. Your token: {{2}}. Please proceed to the OPD now. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
+  q_next: { name: "smd_q_next", text: "You are next at {{1}}. Your OPD queue number: {{2}}. Please proceed to the OPD now. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
   q_delayed: { name: "smd_q_delayed", text: "The doctor is running a little behind at {{1}}. Updated estimate for your turn: {{2}}. Live status: {{3}} Thank you for waiting.", eg: ["Cardiology OPD", "11:40 am", "https://stewardmd.in/queue?t=sample"] },
   q_complete: { name: "smd_q_complete", text: "Your consultation at {{1}} is complete. Thank you for your visit.", eg: ["Cardiology OPD"] },
   q_timeline: { name: "smd_q_timeline", text: "Your visit summary from {{1}} is ready. View it here: {{2}} This private link is valid for 7 days.", eg: ["Dr. Rao", "https://stewardmd.in/visit?t=sample"] },
