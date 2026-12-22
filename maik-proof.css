@@ -325,6 +325,46 @@ body.v3-dark .maik-proof-sheet{
   font:600 14.5px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   color:var(--mp-ink);
 }
+.maik-proof-card-htx{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.maik-proof-card-sub{
+  font:500 12.5px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--mp-mut);
+  overflow-wrap:anywhere;
+}
+.maik-proof-ext{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin-top:4px;
+  padding:0 2px;
+  border-radius:6px;
+  color:var(--mp-teal);
+  font:600 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  text-decoration:none;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+@media (hover:hover) and (pointer:fine){
+  .maik-proof-ext:hover{
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+}
+.maik-proof-ext:active{
+  opacity:.72;
+}
+.maik-proof-ext:focus-visible{
+  outline:2px solid var(--mp-teal);
+  outline-offset:2px;
+}
 .maik-proof-passages{
   display:flex;
   flex-direction:column;

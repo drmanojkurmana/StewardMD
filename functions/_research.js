@@ -24,6 +24,8 @@ export function normalizeResearchQuery(q) {
 // TTL is applied by the handler (~7 days). A cache HIT must NOT burn a daily evidence-review slot.
 export const RESEARCH_CACHE_PREFIX = "maik:research:v1:";
 export function researchCacheKey(hash) { return RESEARCH_CACHE_PREFIX + String(hash == null ? "" : hash); }
+export const RESEARCH_EVPROOF_CACHE_PREFIX = "maik:research:v2p:";
+export function researchEvProofCacheKey(hash) { return RESEARCH_EVPROOF_CACHE_PREFIX + String(hash == null ? "" : hash); }
 
 // The handler calls the daily-cap gate (gateAndCount) ONLY when this returns true — i.e. a genuine
 // cache MISS that will hit the LLM. A cache hit returns cachedHit=true, so no slot is consumed.
@@ -81,6 +83,21 @@ export function sourceOnTopic(title, keywords) {
   for (var i = 0; i < (keywords || []).length; i++) {
     var w = keywords[i];
     if (w && w.length >= 5 && t.indexOf(w) >= 0) return true;
+  }
+  return false;
+}
+
+export function sourceOnTopicText(text, keywords) {
+  const t = String(text || "").toLowerCase();
+  for (var i = 0; i < (keywords || []).length; i++) {
+    var w = String(keywords[i] || "").toLowerCase();
+    if (!w) continue;
+    if (w.length >= 5) {
+      if (t.indexOf(w) >= 0) return true;
+    } else if (w.length >= 2) {
+      const re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+      if (re.test(t)) return true;
+    }
   }
   return false;
 }

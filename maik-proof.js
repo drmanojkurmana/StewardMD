@@ -36,6 +36,21 @@
     });
   }
 
+  function safeHttpUrl(u) {
+    var s = String(u == null ? "" : u).trim();
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function openExternal(url) {
+    var safe = safeHttpUrl(url);
+    if (!safe) return;
+    try {
+      var P = root.Capacitor && root.Capacitor.Plugins;
+      if (P && P.Browser && P.Browser.open) { P.Browser.open({ url: safe }); return; }
+    } catch (e) {}
+    try { if (root.open) root.open(safe, "_blank", "noopener"); } catch (e) {}
+  }
+
   function formatSection(sec) {
     var s = String(sec || "").trim();
     if (!s) return "";
@@ -339,7 +354,13 @@
           page: rawP[p].page ? String(rawP[p].page).slice(0, 30) : undefined
         });
       }
-      cleanSrcs.push({ id: Number(s.id) || (i + 1), title: String(s.title || "Reference"), passages: ps });
+      var entry = { id: Number(s.id) || (i + 1), title: String(s.title || "Reference"), passages: ps };
+      var safeU = safeHttpUrl(s.url);
+      if (safeU) entry.url = safeU;
+      if (s.pmid) entry.pmid = String(s.pmid).slice(0, 40);
+      if (s.site) entry.site = String(s.site).slice(0, 120);
+      if (s.year) entry.year = String(s.year).slice(0, 10);
+      cleanSrcs.push(entry);
     }
     return {
       sentences: sents.map(function (x) {
@@ -702,6 +723,15 @@
       if (showAll && _activeBubble) {
         ev.preventDefault();
         openSheet(_activeBubble, null, null);
+        return;
+      }
+      var ext = ev.target && ev.target.closest ? ev.target.closest("[data-proof-ext]") : null;
+      if (ext) {
+        var P = root.Capacitor && root.Capacitor.Plugins;
+        if (P && P.Browser && P.Browser.open) {
+          ev.preventDefault();
+          openExternal(ext.getAttribute("data-proof-ext"));
+        }
       }
     });
     return { scrim: scrim, sheet: sheet };
@@ -811,13 +841,28 @@
         }
       }
 
+      var cardUrl = safeHttpUrl(src.url);
+      var subParts = [];
+      if (src.site) subParts.push(String(src.site));
+      if (src.year) subParts.push(String(src.year));
+      var hdBody = subParts.length
+        ? '<div class="maik-proof-card-htx">' +
+            '<span class="maik-proof-card-title">' + escH(src.title) + '</span>' +
+            '<div class="maik-proof-card-sub">' + escH(subParts.join(" · ")) + '</div>' +
+          '</div>'
+        : '<span class="maik-proof-card-title">' + escH(src.title) + '</span>';
+      var extLink = cardUrl
+        ? '<a class="maik-proof-ext" href="' + escH(cardUrl) + '" target="_blank" rel="noopener noreferrer" data-proof-ext="' + escH(cardUrl) + '">Open on PubMed</a>'
+        : '';
+
       html.push(
         '<section class="maik-proof-card' + (isFocused ? ' is-focus' : '') + '" data-proof-src-id="' + escH(src.id) + '">' +
           '<header class="maik-proof-card-hd">' +
             '<span class="maik-proof-num">' + escH(src.id) + '</span>' +
-            '<span class="maik-proof-card-title">' + escH(src.title) + '</span>' +
+            hdBody +
           '</header>' +
           '<div class="maik-proof-passages">' + pHtml.join("") + '</div>' +
+          extLink +
         '</section>'
       );
     }

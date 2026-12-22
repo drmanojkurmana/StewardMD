@@ -8148,7 +8148,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             try { if (r.usage && r.usage.limit) localStorage.setItem("smd_maik_research_use", JSON.stringify({ d: new Date().toDateString(), used: r.usage.used || 0, limit: r.usage.limit })); } catch (e) {}
             if (r.usage && r.usage.limit) { meta = ' <span style="opacity:.7">· ' + (r.usage.used || 0) + ' of ' + r.usage.limit + ' today' + (r.cached ? ', cached' : '') + '</span>'; }
             else if (r.cached) { meta = ' <span style="opacity:.7">· cached</span>'; }
-            targetBub.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK Evidence Review</span><span style="opacity:.7">· trusted literature, verify independently</span>' + meta + '</div>' + bd + srcHTML;
+            var _evP = window.SMD_MAIK_PROOF;
+            var _evReady = !!(Array.isArray(r.sentences) && r.sentences.length && Array.isArray(r.proofSources) && r.proofSources.length && _evP && _evP.stripInlineCites && _evP.buildPayload && _evP.renderSourcesControl && _evP.annotate);
+            var _evBd = bd, _evSrc = srcHTML;
+            if (_evReady) {
+              var _evStripped = _evP.stripInlineCites(String(r.text));
+              _evBd = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_evStripped) : maikEscH(_evStripped);
+              var _evPayload = _evP.buildPayload(r, null, null);
+              _evSrc = (_evPayload && _evPayload.sources && _evPayload.sources.length) ? _evP.renderSourcesControl(_evPayload) : "";
+            }
+            targetBub.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK Evidence Review</span><span style="opacity:.7">· trusted literature, verify independently</span>' + meta + '</div>' + _evBd + _evSrc;
+            if (_evReady) { try { _evP.annotate(targetBub, r.sentences); } catch (e) {} }
           }
           try { if (maikV2()) _maikTopic = { topic: maikCanonTopic(q), question: q, depth: _depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; maikRememberTurn(q, r.text); } catch (e) {}
         } else if (_np) {

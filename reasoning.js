@@ -7672,6 +7672,7 @@
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       var q = String(question || "").slice(0, 500); if (!q) return Promise.resolve({ error: "no-question" });
       var payload = { question: q }; if (mode) payload.mode = String(mode);
+      if (mode === "evidence-review" && window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.evOn && SMD_MAIK_PROOF_FLAGS.evOn()) payload.evproof = 1;
       // Recent conversation turns so a short follow-up ("which is better?", "one answer") stays on the
       // topic under discussion instead of re-searching the vague follow-up text.
       if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && (t.q || t.question)) || "").slice(0, 300), a: String((t && (t.a || t.answer)) || "").slice(0, 300) }; });

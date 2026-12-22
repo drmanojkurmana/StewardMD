@@ -25,6 +25,12 @@
       def: true,
       query: "maikproof",
       desc: "Sentence-level source citations, unsupported markers, and passage source sheet on MaiK answers. Default ON."
+    },
+    smd_maik_evproof: {
+      type: "bool",
+      def: false,
+      query: "maikev",
+      desc: "Evidence Review abstract grounding, source sheet citations, and PubMed links. Default OFF."
     }
   };
 
@@ -49,9 +55,10 @@
   function bool(key) { return raw(key) === "1"; }
   function set(key, val) { try { LS && LS.setItem(key, val ? "1" : "0"); } catch (e) {} }
   function on() { return bool("smd_maik_proof"); }
+  function evOn() { return bool("smd_maik_evproof"); }
   function defs() { return DEFS; }
 
-  var API = { bool: bool, set: set, on: on, defs: defs, _version: 1 };
+  var API = { bool: bool, set: set, on: on, evOn: evOn, defs: defs, _version: 1 };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   G.SMD_MAIK_PROOF_FLAGS = API;
 })(typeof window !== "undefined" ? window : globalThis);

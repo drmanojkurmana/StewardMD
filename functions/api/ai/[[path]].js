@@ -40,6 +40,7 @@ import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, im
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, stripFollowups } from "../../_maik_proof.js";
+import { fetchEvidencePapers, splitPassages, evidenceProof } from "../../_maik_evidence.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -136,7 +137,7 @@ import { getCredits, dailyCostCap, costCapOn, inrToMt, MT_PER_INR, tokenPackList
 import { warmBillingCfg } from "../../_billingcfg.js";
 import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
-import { normalizeResearchQuery, researchCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, researchTopic } from "../../_research.js";
+import { normalizeResearchQuery, researchCacheKey, researchEvProofCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, sourceOnTopicText, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
 import { requireAppCheck } from "../../_appcheck.js";
 import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail, hasAnonymousBearer } from "../../_fbauth.js";
@@ -2707,6 +2708,7 @@ export async function onRequest(context) {
       // user via the existing usage/KV machinery; a KV cache hit does NOT burn a daily slot.
       if (body.mode === "evidence-review") {
         const store = usageKv(env);
+        const evProofOn = body.evproof === 1 && env.MAIK_EVPROOF !== "0";
         const ERE_MAX = Math.max(256, Math.min(1800, Number(env.MAIK_EVIDENCE_MAX_OUTPUT) || 1300));
         // Recent conversation turns (client sends up to 4) so a short follow-up keeps its context.
         const history = Array.isArray(body.history) ? body.history.slice(-4) : [];
@@ -2714,16 +2716,17 @@ export async function onRequest(context) {
         // is vague ("which is better?", "one answer") — the most recent prior turn's topic.
         const topicStr = body.topic ? searchQ
           : stripIdentifiers(researchTopic(searchQ, history.map(function (t) { return { q: stripIdentifiers((t && (t.q || t.question)) || "") }; })));
-        // (1) Response cache: normalize -> sha256hex -> maik:research:v1:<hash>. HIT = free, slot-free.
-        // Keyed on the question AND the resolved topic so an identical vague follow-up in a DIFFERENT
-        // conversation (different prior topic) does not collide on a stale cached answer.
-        const cacheKey = researchCacheKey(await sha256hex(normalizeResearchQuery(q) + "|" + normalizeResearchQuery(topicStr)));
+        // (1) Response cache: normalize -> sha256hex -> maik:research:v1:<hash> (or v2p when evproof). HIT = free, slot-free.
+        const cacheHash = await sha256hex(normalizeResearchQuery(q) + "|" + normalizeResearchQuery(topicStr));
+        const cacheKey = evProofOn ? researchEvProofCacheKey(cacheHash) : researchCacheKey(cacheHash);
         if (store) {
           let hit = null; try { hit = await store.get(cacheKey, "json"); } catch (e) {}
           if (hit && hit.text) {
             let used = 0, limit = 2;
             try { const mq = await checkModuleQuota(env, store, "research", usageKeyFor(await identify(request, env)), Date.now()); used = mq.used || 0; limit = mq.limit != null ? mq.limit : 2; } catch (e) {}
-            return json({ text: hit.text, mode: "evidence-review", sources: hit.sources || [], cached: true, usage: { module: "research", used: used, limit: limit } });
+            const cachedOut = { text: hit.text, mode: "evidence-review", sources: hit.sources || [], cached: true, usage: { module: "research", used: used, limit: limit } };
+            if (evProofOn) { cachedOut.sentences = hit.sentences || []; cachedOut.proofSources = hit.proofSources || []; }
+            return json(cachedOut);
           }
         }
         // (2) Global cost breaker / rate / token headroom (existing machinery wraps the call).
@@ -2744,25 +2747,52 @@ export async function onRequest(context) {
         }
         // (4) Retrieve trusted citations (PubMed guideline / systematic review / meta-analysis), then
         // synthesize with numbered [n] grounding. Zero sources -> synthesize from established medicine.
-        let cites = [];
-        try { cites = await pubmedGuidelines(env, topicStr, RESEARCH_PUBTYPE_FILTER); } catch (e) { cites = []; }
-        // Relevance guard: never present off-topic papers as "the evidence". PubMed's automatic term
-        // mapping can still surface loosely-matched reviews; drop any whose title shares no specific
-        // keyword with the (context-resolved) topic, so the model synthesizes from established medicine.
         const _kw = researchKeywords(topicStr);
-        cites = cites.filter(function (c) { return sourceOnTopic(c.title, _kw); });
+        let cites = [];
+        if (evProofOn) {
+          try { cites = await fetchEvidencePapers(env, topicStr, { limit: 6, ptypeFilter: RESEARCH_PUBTYPE_FILTER }); }
+          catch (e) {
+            try { cites = (await pubmedGuidelines(env, topicStr, RESEARCH_PUBTYPE_FILTER)).map(function (c) { return Object.assign({}, c, { abstract: "" }); }); }
+            catch (e2) { cites = []; }
+          }
+          cites = cites.filter(function (c) { return sourceOnTopicText((c.title || "") + " " + (c.abstract || ""), _kw); });
+        } else {
+          try { cites = await pubmedGuidelines(env, topicStr, RESEARCH_PUBTYPE_FILTER); } catch (e) { cites = []; }
+          cites = cites.filter(function (c) { return sourceOnTopic(c.title, _kw); });
+        }
         const sources = cites.map(function (c, i) { return { n: i + 1, title: c.title + (c.year ? " (" + c.year + ")" : ""), url: c.url, site: c.journal || "PubMed", year: c.year, pmid: c.pmid, pubtype: c.pubtype }; });
         let srcBlock = "";
-        if (sources.length) srcBlock = "\n\n" + untrustedBlock("SOURCES (cite inline as [n]; use ONLY these numbers)", sources.map(function (s) { return s.n + ". " + s.title + (s.pubtype ? " [" + s.pubtype + "]" : "") + (s.site ? " - " + s.site : ""); }).join("\n"));
+        if (sources.length) {
+          const srcLines = evProofOn
+            ? cites.map(function (c, i) {
+              const abs = String(c.abstract || "").trim().slice(0, 1800);
+              const head = (i + 1) + ". " + c.title + (c.pubtype ? " [" + c.pubtype + "]" : "") + " - " + (c.journal || "PubMed") + (c.year ? " (" + c.year + ")" : "");
+              return abs ? head + "\nAbstract: " + abs : head;
+            }).join("\n\n")
+            : sources.map(function (s) { return s.n + ". " + s.title + (s.pubtype ? " [" + s.pubtype + "]" : "") + (s.site ? " - " + s.site : ""); }).join("\n");
+          srcBlock = "\n\n" + untrustedBlock("SOURCES (cite inline as [n]; use ONLY these numbers)", srcLines);
+        }
         let histBlock = "";
         if (history.length) histBlock = "\n\n=== RECENT CONVERSATION (context; the new question may be a short follow-up that refers to it) ===\n" + history.map(function (t) { var s = ""; if (t && t.q) s += "Clinician: " + clip(t.q, 300); if (t && t.a) s += (s ? "\n" : "") + "MaiK: " + clip(t.a, 300); return s; }).filter(Boolean).join("\n");
         const userText = (histBlock + "\n\n=== CLINICIAN QUESTION ===\n" + q + srcBlock).replace(/^\n+/, "");
-        const prompt = EVIDENCE_REVIEW_SYS + "\n\n" + userText;   // metering only; the system part travels as systemInstruction
+        const sysText = evProofOn
+          ? EVIDENCE_REVIEW_SYS + "\nCite [n] after a claim only when that source's abstract states it; leave general medical knowledge uncited; never cite a source that has no abstract."
+          : EVIDENCE_REVIEW_SYS;
+        const prompt = sysText + "\n\n" + userText;   // metering only; the system part travels as systemInstruction
         const inTok = estTokens(prompt.length);
         let text;
-        try { text = await gen([{ text: userText }], ERE_MAX, { temperature: 0.2, system: EVIDENCE_REVIEW_SYS }); }
+        try { text = await gen([{ text: userText }], ERE_MAX, { temperature: 0.2, system: sysText }); }
         catch (e) { try { console.warn("[ai] evidence-review-failed", String(e && e.message || e).slice(0, 200)); } catch (_e) {} try { await recordUsage(gate, { inTok: inTok, outTok: 0, status: "failed" }); } catch (x) {} return json({ error: "research-failed", mode: "evidence-review" }, 502); }
         try { await recordUsage(gate, { ...tokens(prompt.length, text), status: "success" }); } catch (e) {}
+        if (evProofOn) {
+          const evSources = cites.map(function (c, i) {
+            const abs = String(c.abstract || "").trim().slice(0, 1800);
+            return { n: i + 1, title: c.title, url: c.url, site: c.journal || "PubMed", year: c.year, pmid: c.pmid, pubtype: c.pubtype, passages: abs ? splitPassages(abs) : [] };
+          });
+          const proof = evidenceProof(text, evSources);
+          if (store && text) { try { await store.put(cacheKey, JSON.stringify({ text: text, sources: sources, sentences: proof.sentences, proofSources: proof.proofSources, ts: Date.now() }), { expirationTtl: 7 * 24 * 60 * 60 }); } catch (e) {} }
+          return json({ text: text, mode: "evidence-review", sources: sources, sentences: proof.sentences, proofSources: proof.proofSources, cached: false, usage: { module: "research", used: usedNow, limit: capNow } });
+        }
         // (5) Cache the synthesized answer (~7-day TTL) so a repeat is free AND slot-free.
         if (store && text) { try { await store.put(cacheKey, JSON.stringify({ text: text, sources: sources, ts: Date.now() }), { expirationTtl: 7 * 24 * 60 * 60 }); } catch (e) {} }
         return json({ text: text, mode: "evidence-review", sources: sources, cached: false, usage: { module: "research", used: usedNow, limit: capNow } });
