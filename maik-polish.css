@@ -121,7 +121,7 @@ html body #maikSheet.maik-polished .maik-grab{display:none}
 html body #maikSheet.maik-polished .maik-hd{padding:8px 12px 0;padding-top:max(8px,env(safe-area-inset-top))}
 html body #maikSheet.maik-polished .maik-disc{padding:6px 16px}
 html body #maikSheet.maik-polished .maik-body{min-height:0;min-width:0;padding-bottom:40px}
-html body #maikSheet.maik-polished .maik-cmp{flex:0 0 auto;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+html body #maikSheet.maik-polished .maik-cmp{flex:0 0 auto;padding:0 12px max(8px,env(safe-area-inset-bottom))}
 /* Composer (owner, 2026-09-26: "the button UI doesnt look well aligned in symmetry in ask maik text
    box"). Row 1 is the text; row 2 is one line of controls: dictate, research, image and answer length
    on the left, the model chip and Send on the right. Every control is 44px tall and fully round, the
