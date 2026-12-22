@@ -81,7 +81,8 @@
     kardiox: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab",
     kxlearn: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab learn quiz",
     thorex: "chest xray cxr radiograph", sknx: "skin derm lesion rash dermatology",
-    clinix: "learning students clinical skills viva osce", surgx: "surgery surgical notes procedures protocols",
+    clinix: "learning students clinical skills viva osce practice exam", ophthalmos: "ophthalmos ophthalmology eye ophthal", tokos: "tokos obgyn obg obstetrics gynaecology gynecology",
+    narke: "narke anaesthesia anesthesia anaesthetica ventilator lab airway", endolab: "endovision endoscopy scope", prep: "prepnucleus mcq neet pg exam practice", surgx: "surgery surgical notes procedures protocols",
     pglog: "logbook nmc pg residents e-logbook", followcare: "follow up discharge recovery",
     maitri: "maitri patient companion", queue: "opd queue token clinic outpatient",
     oncohome: "oncology cancer oncqis chemo", oncotree: "oncology tree staging",
@@ -104,7 +105,7 @@
     { act: "recent", tt: "Recent", sub: "Last 5 cases", kw: "recent history" },
     { act: "theme", tt: "Appearance", sub: "Theme and dark mode", kw: "dark mode light theme colour appearance" },
     { act: "about", tt: "About StewardMD", sub: "Version and licence", kw: "about version" },
-    { act: "drugs", tt: "Drugs database", sub: "Generics, brands, prices", kw: "drug database brands prices" },
+    { act: "drugs", tt: "Drugs database", sub: "Generics, brands, prices", kw: "drug database drug index drug list brands prices" },
     { act: "adultref", tt: "Adult normal values", sub: "Lab reference ranges with sources", kw: "normal values normal range reference range reference ranges lab laboratory adult electrolytes sodium potassium chloride bicarbonate calcium magnesium phosphate creatinine urea bun uric acid lft bilirubin alt ast alp ggt albumin cbc haemoglobin hemoglobin platelets wbc inr pt aptt glucose hba1c lipids cholesterol triglycerides tsh thyroid troponin bnp abg lactate urine ferritin iron crp esr" },
     { act: "alltools", tt: "All tools", sub: "Every tool in one list, open any of them", kw: "all tools list open every tool" },
     { act: "customizetools", tt: "Customize home tools", sub: "Show, hide, reorder tiles", kw: "customize tiles reorder home" }

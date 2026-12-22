@@ -243,20 +243,22 @@
         { components: { eye: +m[1], verbal: +m[2], motor: +m[3] } });
       mark(m.index, m.index + m[0].length);
     }
-    // Compact age+sex "72F", "65m", "72 yo M", and "72 year old".
-    re = /\b(\d{1,3})\s?\/?\s?(m|f)\b(?![a-z\/])/g;
+    // Compact age+sex "72F", "65m", "18yr m", "44 male", and "72 year old".
+    re = /\b(\d{1,3})\s?(?:yrs?|yo|years?)?\s?\/?\s?(m|f|male|female)\b(?![a-z\/])/g;
     while ((m = re.exec(low))) {
       if (isTaken(m.index)) continue;
       var a = parseFloat(m[1]);
       var before = low.slice(Math.max(0, m.index - 14), m.index);
       if (/\b(temp|temperature|t)\s*$/.test(before)) continue;           // "temp 101f" is a temperature
       if (/\d\s*$/.test(before) || /[.\d]$/.test(before)) continue;
+      if (/\b(hr|rr|pr|pulse|sbp|dbp|bp|spo2|sats?|wt|weight|ht|height|qtc?|na|k|cr|creat\w*|urea|bun|hb|plt|gcs|map|temp)\s*[:=]?\s*$/.test(before)) continue;   // "hr 90 male": 90 belongs to the label
       if (/^\d{1,3}\s?m\b/.test(m[0]) && /^\s*(?:in|of|from)\b/.test(low.slice(m.index + m[0].length))) continue;
+      if (/^\s*(?:patients?|pts|cases|children|babies|residents|doctors|nurses|students)\b/.test(low.slice(m.index + m[0].length))) continue;   // "4 male patients" is a count
       if (a >= 93 && a <= 113 && m[2] === "f") { rejected.push({ field: "age_years", raw: m[0], reason: "could be temperature in °F" }); continue; }
       if (!within("age_years", a)) continue;
       var ctxA = contextOf(clauseAt(clauses, m.index));
       rec("age_years", a, "years", m.index, m.index + m[1].length, ctxA);
-      rec("sex", m[2] === "m" ? "male" : "female", "", m.index + m[0].length - 1, m.index + m[0].length, ctxA);
+      rec("sex", m[2].charAt(0) === "m" ? "male" : "female", "", m.index + m[0].length - m[2].length, m.index + m[0].length, ctxA);
       mark(m.index, m.index + m[0].length);
     }
     re = /\b(\d{1,3})\s*(?:-|\s)?(?:years?|yrs?|yr|y)\s*(?:-|\s)?old\b/g;

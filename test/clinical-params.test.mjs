@@ -158,3 +158,10 @@ test("Hinglish and Tenglish time words: the old value is past, the current one i
   assert.equal(t.usable.sbp.value, 100); assert.equal(t.usable.dbp.value, 70);
   assert.equal(P.parse("creatinine 1.6 undi").usable.scr_mg_dl.value, 1.6);
 });
+test("age and sex written as \"44 male\" or \"18yr m\" are read; a count of people is not an age (phone run 2026-12-23)", () => {
+  const u = (q) => P.parse(q).usable;
+  assert.equal(u("Cockcroft-Gault for 44 male 72 kg").age_years.value, 44); assert.equal(u("Cockcroft-Gault for 44 male 72 kg").sex.value, "male");
+  assert.equal(u("crcl 18yr m 60kg cr 1.0").age_years.value, 18); assert.equal(u("crcl 18yr m 60kg cr 1.0").sex.value, "male");
+  assert.equal(u("4 male patients").age_years, undefined);
+  assert.equal(u("temp 104f").age_years, undefined);
+});
