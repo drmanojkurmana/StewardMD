@@ -4,6 +4,11 @@
  * were replaced by the second-pass judge in functions/_maik_judge.js.
  */
 import { isOfficialLabelRefs } from "./_maik_monographs.js";
+import FreeCheck from "../kb/ai/maik-freecheck.js";
+import FreeCheckData from "../kb/ai/maik-freecheck-data.js";
+
+if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
+const CITE_APP_INDEX = (FreeCheck && FreeCheck.buildAppIndex) ? FreeCheck.buildAppIndex(FreeCheckData) : { lex: null };
 const CITE_RE = /\[\s*\d+(?:\s*[,;&]\s*\d+)*\s*\]/g;
 const FOLLOWUP_LINE_RE = /@@\s*FOLLOWUP:\s*([\s\S]*?)(?:@@|$)/gi;
 const CLOSING_LINE_NORM = "this is an evidence summary, not a substitute for clinical judgment.";
@@ -108,7 +113,60 @@ function isFragmentUnit(plain) {
   return words.length <= 6 && words.length >= 2 && /\d/.test(plain) && !CLAIM_VERB_RE.test(plain);
 }
 
-export function splitCited(md) {
+/* Not statements (Job R point 8): bare headline lines with no clinical
+ * content, and lines that only restate the patient's own data from the
+ * question, are neither counted nor marked. A line holding a dose, a drug
+ * instruction or a threshold always stays counted. */
+const THRESHOLD_RE = /(?:>=|<=|>|<|≥|≤|above|below|at least|at most|more than|less than)\s*\d|\bto\s+\d+(?:\.\d+)?\s*(?:g\/l|mg\/dl|mmol\/l|%|mmhg|bpm)\b|\btarget\b[^.]{0,24}\d/i;
+function citeDrugCanons(t) {
+  const out = new Set();
+  try {
+    if (FreeCheck && FreeCheck.extractFacts) {
+      const fc = FreeCheck.extractFacts(String(t || ""), CITE_APP_INDEX.lex);
+      (fc.drugs || []).forEach((d) => { if (d && d.canon) out.add(String(d.canon).toLowerCase()); });
+    }
+  } catch (e) {}
+  return out;
+}
+function hasDrugInstruction(plain) {
+  return CLAIM_VERB_RE.test(plain) && citeDrugCanons(plain).size > 0;
+}
+function isBareHeadline(plain) {
+  if (!plain || /[\d]/.test(plain) || textHasDose(plain) || THRESHOLD_RE.test(plain)) return false;
+  if (citeDrugCanons(plain).size) return false;
+  const words = plain.split(/\s+/).filter(Boolean);
+  if (words.length > 10) return false;
+  if (/\btime-critical\b[^.]*\bemergency\b/i.test(plain) && words.length <= 8) return true;
+  if (/^treat\b[^.]*\b(emergency|urgently|immediately)\b/i.test(plain) && words.length <= 8) return true;
+  if (/^(?:use|using)\s+a\b[^.]*\balternative\b/i.test(plain)) return true;
+  if (/^(?:escalate|refer|admit|transfer|seek)\b[^.]*\b(immediately|urgently|senior help)\b/i.test(plain) && words.length <= 10) return true;
+  return false;
+}
+function isPatientRestatement(plain, questionWords) {
+  if (!questionWords || !questionWords.size) return false;
+  // Exceptions stay counted: a threshold (comparator or target) or a drug
+  // instruction. A bare figure restated from the question is not one.
+  if (THRESHOLD_RE.test(plain)) return false;
+  if (citeDrugCanons(plain).size && /\b(?:give|start|stop|avoid|use|begin|continue|hold|withhold|prescribe|administer)\b/i.test(plain)) return false;
+  const words = String(plain || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter((w) => w.length >= 3);
+  if (words.length < 3) return false;
+  if (!/\d/.test(plain) && !/\b(patient|he|she|they)\b/i.test(plain)) return false;
+  let hits = 0;
+  const seen = new Set();
+  words.forEach((w) => { if (!seen.has(w) && questionWords.has(w)) { seen.add(w); hits++; } });
+  const distinct = seen.size + words.filter((w) => !questionWords.has(w)).length;
+  return distinct > 0 && hits >= 3 && (hits / Math.max(1, hits + words.filter((w) => !questionWords.has(w)).length)) >= 0.7;
+}
+export function isNotStatement(plain, question) {
+  if (isBareHeadline(plain)) return true;
+  if (question) {
+    const qw = new Set(String(question || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter(Boolean));
+    if (isPatientRestatement(plain, qw)) return true;
+  }
+  return false;
+}
+
+export function splitCited(md, opts) {
   const cleaned = String(md == null ? "" : md)
     .replace(/\r/g, "")
     .replace(FOLLOWUP_LINE_RE, "")
@@ -216,6 +274,9 @@ export function splitCited(md) {
       // claim, not a sign-off, and stays counted.
       if (/\?\s*$/.test(plain) && !textHasDose(plain) &&
           /^(?:do you|would you|shall i|should i|can i|could i|may i|are you|want\b|is there anything)\b/i.test(plain)) continue;
+      // Not statements (Job R point 8): bare headlines and lines restating
+      // only the patient's own data from the question (opts.question).
+      if (isNotStatement(plain, opts && opts.question)) continue;
       const unit = { text: plain, cites, kind: "sentence" };
       if (currentSection) unit.section = currentSection;
       if (isFragmentUnit(plain)) {

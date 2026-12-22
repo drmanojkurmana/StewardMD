@@ -45,6 +45,7 @@ import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts,
 import { buildJudge, readJudge, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
+import { kbTableSourcesForExplain, kbTableSourcesForCheck } from "../../_maik_kb_tables.js";
 import { pickProtocols, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
 import { loadInteractionRules, interactionSourcesFor, namedMembersOfMentionedClasses } from "../../_maik_interactions.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
@@ -1550,7 +1551,7 @@ function extractCiteKbSources(pkg, opts) {
 
 // cite2 /explain sources: numbered KB blocks (full text incl. management/workup passages
 // and stewardship) followed by papers already in hand. Rule text rides in the system prompt.
-export const CITE2_RULE = "SOURCES: write the answer from SOURCES only, put [n] after every statement a source above supports. Anything essential the sources lack goes at the end under ### Not in our sources, at most 4 short lines, no doses; if there is nothing, leave that section out. When sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. ONE VALUE PER THRESHOLD: give one value for each threshold (dose, rate, cut-off or limit) in an answer; when SOURCES differ, use the named guideline's value, name that guideline, and mention the other value once only. For potassium in DKA use 5.5 mmol/L (JBDS) as the withhold limit. EMERGENCY TOPICS: always include a ### Danger signs section FIRST, before ### Answer, even when it is short.";
+export const CITE2_RULE = "SOURCES: write the answer from SOURCES only, put [n] after every statement a source above supports. Anything essential the sources lack goes at the end under ### Not in our sources, at most 4 short lines, no doses; if there is nothing, leave that section out. When sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. When our protocol and a Knowledge Base table disagree, follow the protocol. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. ONE VALUE PER THRESHOLD: give one value for each threshold (dose, rate, cut-off or limit) in an answer; when SOURCES differ, use the named guideline's value, name that guideline, and mention the other value once only. For potassium in DKA use 5.5 mmol/L (JBDS) as the withhold limit. EMERGENCY TOPICS: always include a ### Danger signs section FIRST, before ### Answer, even when it is short.";
 
 // The dose rule rides at the END of the prompt, next to the repeated question (Job K step 4):
 // it is the last thing the model reads before answering. One good and one bad example.
@@ -1689,7 +1690,7 @@ async function resolvePickedProtocols(env, idsIn, question, pkg) {
 // Readable references (Job L point 5): at most 3 passages per source, no repeats and no
 // overlapping blocks, most-used passages and references first. Evidence strength carries
 // the guideline name/year a KB passage itself states (point 6).
-function buildCiteResult(units, judgeSources, verdicts, opts) {
+export function buildCiteResult(units, judgeSources, verdicts, opts) {
   const readable = !!(opts && opts.readable);
   const oldToNew = new Map();
   const proofSources = [];
@@ -1778,13 +1779,16 @@ function buildCiteResult(units, judgeSources, verdicts, opts) {
         const psg = extractQuotePassage(src.text, c.quote || v.quote);
         const target = proofSources[newId - 1];
         if (!psg || !target) return;
+        // Job R point 7: an unapproved KB topic's passage carries the disease
+        // reader's pending-review wording on the sheet.
+        const shownPsg = src.pendingNote ? psg + " " + src.pendingNote : psg;
         const counts = passageCounts.get(newId);
         const pKey = normJudgeText(psg).slice(0, 200);
         if (counts && counts.has(pKey)) { counts.set(pKey, counts.get(pKey) + 1); return; }
         if (!readable) {
           if (target.passages.length >= 6) return;
           if (counts) counts.set(pKey, 1);
-          target.passages.push({ text: psg, _key: pKey });
+          target.passages.push({ text: shownPsg, _key: pKey });
           return;
         }
         const shown = shownSentenceKeys.get(newId);
@@ -1792,7 +1796,7 @@ function buildCiteResult(units, judgeSources, verdicts, opts) {
         if (shown && keys.length && keys.some((k) => shown.has(k))) return; // overlapping block: already shown
         if (counts) counts.set(pKey, 1);
         if (shown) keys.forEach((k) => shown.add(k));
-        target.passages.push({ text: psg, _key: pKey });
+        target.passages.push({ text: shownPsg, _key: pKey });
       });
       newIds.forEach((id) => supportCounts.set(id, (supportCounts.get(id) || 0) + 1));
       const isConflict = v.status === "conflict";
@@ -2259,7 +2263,7 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
 async function runCite2JobN(env, a) {
   const t0 = Date.now();
   const stage = a.body.stage === "first" ? "first" : (a.body.stage === "second" ? "second" : "final");
-  const tm = { sourcesMs: 0, papersMs: 0, doseMonoMs: 0, firstCheckMs: 0, secondCheckMs: 0, judgeMs: 0, totalMs: 0 };
+  const tm = { sourcesMs: 0, papersMs: 0, doseMonoMs: 0, kbTableMs: 0, firstCheckMs: 0, secondCheckMs: 0, judgeMs: 0, totalMs: 0 };
   const _srcT0 = Date.now();
   // Job P point 3: the app echoes the ids /explain picked, so the check uses
   // the same sources with no second pick. Missing ids: pick once here (the
@@ -2306,7 +2310,25 @@ async function runCite2JobN(env, a) {
   const _dmT0 = Date.now();
   const pre = await cite2Prelookup(env, a.cpkg, a.units, { rawQ: a.rawQ, cleanTopic: a.cleanTopic, pubmedTopic: a.pubmedTopic }, kbSources);
   tm.doseMonoMs = Date.now() - _dmT0;
-  const ownSources = _picked.sources.concat(kbSources, pre.extras).slice(0, 20);
+  // Knowledge Base tables (Job R point 5): every usable row of the loaded
+  // topics, after the protocol and before loosely matched notes, so both
+  // check steps can pick the closest row per statement.
+  const _tblT0 = Date.now();
+  let _tableCheckSrc = [];
+  let _tableRest = [];
+  try {
+    const _tArgs = { grounding: _kbCpkg.grounding, pickedRecords: _picked.records, question: String(a.cpkg.question || a.rawQ || "") };
+    const _all = await kbTableSourcesForCheck(env, _tArgs);
+    const _tKey = (s) => s.topicId + "|" + s.citeId;
+    // The answer's [n] follow /explain's order: keep the groups it saw in the
+    // same places (now with every row), and put the groups it never saw last.
+    const _seen = await kbTableSourcesForExplain(env, _tArgs);
+    _tableCheckSrc = _seen.map((s) => _all.find((x) => _tKey(x) === _tKey(s)) || s);
+    const _seenKeys = new Set(_seen.map(_tKey));
+    _tableRest = _all.filter((s) => !_seenKeys.has(_tKey(s)));
+  } catch (e) { _tableCheckSrc = []; _tableRest = []; }
+  tm.kbTableMs = Date.now() - _tblT0;
+  const ownSources = _picked.sources.concat(_tableCheckSrc, kbSources, pre.extras, _tableRest).slice(0, 32);
   const fp = await sha256hex(citeSourceFingerprint(ownSources));
   let verdicts = null;
   const st = (stage === "second" && a.body.citeState && a.body.citeState.fp === fp && Array.isArray(a.body.citeState.verdicts) && a.body.citeState.verdicts.length === a.units.length)
@@ -3327,7 +3349,11 @@ export async function onRequest(context) {
             } catch (e) { _monoPkg = pkg; }
           }
           const _monoSrc = await cite2MonoSources(env, _monoPkg).catch(() => []);
-          _cite2Sources = _picked.sources.concat(_kb, _monoSrc, _paperSrc);
+          // Knowledge Base table rows (Job R point 4): after the protocol,
+          // before loosely matched notes; best-fitting rows, 3,000 chars max.
+          let _tableSrc = [];
+          try { _tableSrc = await kbTableSourcesForExplain(env, { grounding: pkg.grounding, pickedRecords: _picked.records, question: String(pkg.question || "") }); } catch (e) { _tableSrc = []; }
+          _cite2Sources = _picked.sources.concat(_tableSrc, _kb, _monoSrc, _paperSrc);
           _cite2Block = buildCite2SourcesBlock(_cite2Sources);
           if (_cite2Sources.length) pkg.sources = _cite2Sources.map((s, i) => ({ n: i + 1, title: s.title }));
         }
@@ -3597,7 +3623,7 @@ export async function onRequest(context) {
         const gate = await checkQuota(env, request, "router");
         if (!gate.ok) return json({ ok: false });
 
-        const units = splitCited(answer).slice(0, CITE_MAX_SENTENCES);
+        const units = splitCited(answer, { question: rawQ }).slice(0, CITE_MAX_SENTENCES);
         if (!units.length) return json({ ok: true, sentences: [], proofSources: [], strength: null });
 
         const kbSources = extractCiteKbSources(cpkg);

@@ -465,13 +465,19 @@ export function selectJudgeSources(sources, sentences, maxN) {
     numberTokens(t).forEach((w) => sNums.add(w));
     closestTokens(t).forEach((w) => sTok.add(w));
   });
-  const scored = srcs.map((s, i) => {
-    const t = textOf(s);
+  const scoreText = (t) => {
     let score = 0;
     drugCanons(t).forEach((d) => { if (sDrugs.has(d)) score += 10; });
     measureSet(t).forEach((w) => { if (sMeas.has(w)) score += 4; });
     numberTokens(t).forEach((w) => { if (sNums.has(w)) score += 3; });
     closestTokens(t).forEach((w) => { if (sTok.has(w)) score += 1; });
+    return score;
+  };
+  const scored = srcs.map((s, i) => {
+    // A table source is scored by its best single row: scored over all rows,
+    // a long table outranks a better protocol just by its size.
+    const score = (s && s.kbTable && Array.isArray(s.fullParts) && s.fullParts.length)
+      ? Math.max(...s.fullParts.map(scoreText)) : scoreText(textOf(s));
     return { i, score, key: judgeSourceKey(s), cited: cited.has(i) };
   });
   const byRank = (a, b) => (b.score - a.score) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0) || (a.i - b.i);
