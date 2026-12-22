@@ -113,3 +113,413 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   BATCH 5 — Drugs / interactions (#dbOverlay list+detail+drawer,
+   #miOverlay interaction checker)
+   Measurement only: spacing / radius / type / touch. No colour,
+   background, shadow or backdrop. Runtime-injected styles (api.js
+   smd-db-styles, medlist.js, drugs.js fallback) load after this file,
+   so every rule is scoped html body #id#id; !important only where the
+   incumbent #dbOverlay top-bar rules already use it.
+   COUPLING: .db-hero margin-top:-14px + searching sticky top:-14px are
+   left untouched (vertical pair). Only hero side margins move, in
+   lock-step with .db-body side padding (16 phone / 24 at 600-819px);
+   >=820px incumbent wide layout (hero -12px in 12px side panel) kept.
+   Hero display title (44px serif) kept as a display exception.
+   ===================================================================== */
+
+/* ---- Drugs list body + hero: one 16px margin, aligned edges ---- */
+@media (max-width:819px){
+  html body #dbOverlay#dbOverlay .db-body{
+    padding-left:var(--smd-margin-screen); padding-right:var(--smd-margin-screen);
+    padding-bottom:calc(var(--smd-space-40) + env(safe-area-inset-bottom,0px));
+  }
+  html body #dbOverlay#dbOverlay .db-hero{
+    margin-left:calc(-1 * var(--smd-margin-screen));
+    margin-right:calc(-1 * var(--smd-margin-screen));
+    padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8))
+            var(--smd-margin-screen) var(--smd-space-16);
+  }
+}
+html body #dbOverlay#dbOverlay .db-hero-top{ gap:var(--smd-space-12); }
+html body #dbOverlay#dbOverlay .db-hero-x{
+  width:var(--smd-touch); height:var(--smd-touch); border-radius:var(--smd-radius-pill);
+}
+html body #dbOverlay#dbOverlay .db-lede{
+  margin:var(--smd-space-8) 0 var(--smd-space-16); font-size:15px; line-height:22px;
+}
+
+/* ---- Hero search: input 48 / r12 / 16px type (no iOS focus zoom) ---- */
+html body #dbOverlay#dbOverlay .db-hero-search{ gap:var(--smd-space-8); }
+html body #dbOverlay#dbOverlay .db-hero-search .db-search{
+  height:var(--smd-touch); border-radius:var(--smd-radius-control);
+  padding-left:var(--smd-space-48); padding-right:var(--smd-space-48);
+  font-size:16px; line-height:22px;
+}
+html body #dbOverlay#dbOverlay .db-search{
+  min-height:var(--smd-touch); border-radius:var(--smd-radius-control);
+  padding:0 var(--smd-space-12) 0 var(--smd-space-48);
+  font-size:16px; line-height:22px;
+}
+html body #dbOverlay#dbOverlay .db-search-cancel{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-8);
+  font-size:15px; line-height:20px;
+}
+
+/* ---- Stats / note / browse tabs / A-Z: gaps and radii on scale ---- */
+html body #dbOverlay#dbOverlay .db-stats{
+  gap:var(--smd-grid-gutter); margin:var(--smd-space-16) 0 0;
+}
+html body #dbOverlay#dbOverlay .db-stats div{
+  padding:var(--smd-card-pad-compact); border-radius:var(--smd-radius-card);
+}
+html body #dbOverlay#dbOverlay .db-stats b,
+html body #dbOverlay#dbOverlay .db-stats .db-stat-main b{ font-size:22px; line-height:28px; }
+html body #dbOverlay#dbOverlay .db-stats span{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #dbOverlay#dbOverlay .db-note{
+  gap:var(--smd-space-8); margin:var(--smd-space-12) 0 0;
+  font-size:12px; line-height:16px;
+}
+html body #dbOverlay#dbOverlay .db-liv2 .db-btabs{
+  margin:var(--smd-space-16) 0 var(--smd-space-12);
+  padding:var(--smd-space-4); gap:var(--smd-space-4);
+  border-radius:var(--smd-radius-pill);
+}
+html body #dbOverlay#dbOverlay .db-liv2 .db-btab{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:15px; line-height:20px;
+}
+html body #dbOverlay#dbOverlay .db-liv2 .db-sec-l{
+  margin:var(--smd-space-24) 0 var(--smd-space-8); font-size:12px; line-height:16px;
+}
+html body #dbOverlay#dbOverlay .db-liv2 .db-az{
+  gap:var(--smd-space-8); padding:var(--smd-space-4) 0 var(--smd-space-12);
+}
+html body #dbOverlay#dbOverlay .db-liv2 .db-azb{
+  min-width:var(--smd-touch); height:var(--smd-touch); border-radius:var(--smd-radius-pill);
+}
+
+/* ---- Drug rows / cards: 12px stack, 16px radius, type on scale ---- */
+html body #dbOverlay#dbOverlay .db-comp{
+  padding:var(--smd-space-12) var(--smd-space-16);
+  margin-bottom:var(--smd-card-gap); border-radius:var(--smd-radius-card);
+}
+html body #dbOverlay#dbOverlay .db-results.db-browsing .db-comp{
+  padding:var(--smd-space-12) var(--smd-space-16); margin-bottom:0; border-radius:0;
+}
+html body #dbOverlay#dbOverlay .db-results.db-browsing :not(.db-comp)+.db-comp{
+  border-radius:var(--smd-radius-card) var(--smd-radius-card) 0 0;
+}
+html body #dbOverlay#dbOverlay .db-results.db-browsing .db-comp:not(:has(+.db-comp)){
+  border-radius:0 0 var(--smd-radius-card) var(--smd-radius-card);
+  margin-bottom:var(--smd-card-gap);
+}
+html body #dbOverlay#dbOverlay .db-comp-ic{
+  width:40px; height:40px; border-radius:var(--smd-radius-inner);
+}
+html body #dbOverlay#dbOverlay .db-comp-name{ font-size:16px; line-height:22px; }
+html body #dbOverlay#dbOverlay .db-comp-sub{ font-size:13px; line-height:18px; }
+html body #dbOverlay#dbOverlay .db-empty{ padding:var(--smd-space-32) var(--smd-space-16); }
+html body #dbOverlay#dbOverlay .db-msec{
+  margin-bottom:var(--smd-card-gap); border-radius:var(--smd-radius-inner);
+}
+html body #dbOverlay#dbOverlay .db-msec-h{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:var(--smd-space-12) var(--smd-space-16); font-size:13px; line-height:16px;
+}
+
+/* ---- Detail top bar: incumbent is !important, mirrored only here.
+        Float body top clears the 48px floating buttons (8+48+8). ---- */
+html body #dbOverlay#dbOverlay .db-top{
+  gap:0 var(--smd-space-8) !important;
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8))
+          var(--smd-margin-screen) var(--smd-space-8) !important;
+}
+html body #dbOverlay#dbOverlay .db-back{
+  height:var(--smd-touch) !important; min-width:var(--smd-touch);
+  padding:0 var(--smd-space-8) !important; gap:var(--smd-space-4) !important;
+  border-radius:var(--smd-radius-inner) !important;
+  font-size:15px !important; line-height:20px !important;
+}
+html body #dbOverlay#dbOverlay .db-title{ font-size:17px !important; line-height:22px !important; }
+html body #dbOverlay#dbOverlay .db-brandbtn{
+  height:var(--smd-touch) !important; padding:0 var(--smd-space-16) !important;
+  gap:var(--smd-space-8) !important; border-radius:var(--smd-radius-pill) !important;
+  font-size:15px !important; line-height:20px !important;
+}
+html body #dbOverlay#dbOverlay.db-float .db-top{
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8))
+          var(--smd-margin-screen) var(--smd-space-8) !important;
+}
+html body #dbOverlay#dbOverlay.db-float .db-back{
+  width:var(--smd-touch); height:var(--smd-touch) !important; padding:0 !important;
+  border-radius:var(--smd-radius-pill) !important;
+}
+html body #dbOverlay#dbOverlay.db-float .db-brandbtn{
+  height:var(--smd-touch) !important; padding:0 var(--smd-space-16) !important;
+  border-radius:var(--smd-radius-pill) !important;
+}
+html body #dbOverlay#dbOverlay.db-float .db-body{
+  padding-top:calc(env(safe-area-inset-top,0px) + var(--smd-space-64)) !important;
+}
+html body #dbOverlay#dbOverlay.db-float.db-hub .db-body{
+  padding-top:var(--smd-space-8) !important; /* hub hero owns the top; was 6px */
+}
+
+/* ---- Brands drawer: 48px rows/buttons, compact card pad, type scale ---- */
+html body #dbOverlay#dbOverlay #dbDrawer .db-brand-list{ gap:var(--smd-card-gap); }
+html body #dbOverlay#dbOverlay #dbDrawer .db-brand{
+  gap:var(--smd-space-12); padding:var(--smd-card-pad-compact);
+  border-radius:var(--smd-radius-inner);
+}
+html body #dbOverlay#dbOverlay #dbDrawer .db-brand-name{ font-size:15px; line-height:20px; }
+html body #dbOverlay#dbOverlay #dbDrawer .db-brand-mfr{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #dbOverlay#dbOverlay #dbDrawer .db-brand-meta{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #dbOverlay#dbOverlay #dbDrawer .db-brand-price{ font-size:15px; line-height:20px; }
+html body #dbOverlay#dbOverlay #dbDrawer .db-disc{
+  padding:var(--smd-space-2) var(--smd-space-8); margin-left:var(--smd-space-4);
+  border-radius:var(--smd-radius-pill); font-size:11px; line-height:16px;
+}
+html body #dbOverlay#dbOverlay #dbDrawer .db-sort-menu{
+  top:calc(100% + var(--smd-space-8)); padding:var(--smd-space-4);
+  border-radius:var(--smd-radius-inner);
+}
+html body #dbOverlay#dbOverlay #dbDrawer .db-sort{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12); gap:var(--smd-space-8);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body #dbOverlay#dbOverlay #dbDrawer .db-more{
+  min-height:var(--smd-touch); margin-top:var(--smd-space-12);
+  padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-pill); font-size:15px; line-height:20px;
+}
+
+/* =====================================================================
+   Interactions (#miOverlay, medlist.js workspace)
+   ===================================================================== */
+html body #miOverlay#miOverlay .ddi-head{
+  gap:var(--smd-space-12);
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8))
+          var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #miOverlay#miOverlay .ddi-back{
+  width:var(--smd-touch); height:var(--smd-touch); border-radius:var(--smd-radius-inner);
+}
+html body #miOverlay#miOverlay .ddi-head-title{ font-size:17px; line-height:22px; }
+html body #miOverlay#miOverlay .ddi-head-sub{
+  margin-top:var(--smd-space-2); font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ddi-patient{
+  min-height:36px; padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ddi-advisory{
+  padding:var(--smd-space-8) var(--smd-margin-screen) 0;
+  font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-work{
+  padding:var(--smd-space-16) var(--smd-margin-screen) var(--smd-space-24);
+  gap:var(--smd-section-gap);
+}
+@media (min-width:900px){
+  html body #miOverlay#miOverlay .ml-work{
+    padding:var(--smd-space-24) var(--smd-margin-screen) var(--smd-space-32);
+    gap:var(--smd-section-gap);
+  }
+}
+
+/* ---- Empty / action cards / ward card ---- */
+html body #miOverlay#miOverlay .ml-empty-head{ margin:0 0 var(--smd-space-16); }
+html body #miOverlay#miOverlay .ml-empty-title{ font-size:22px; line-height:28px; }
+html body #miOverlay#miOverlay .ml-empty-sub{
+  margin-top:var(--smd-space-8); font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-action-grid{ gap:var(--smd-grid-gutter); }
+html body #miOverlay#miOverlay .ml-action-card{
+  gap:var(--smd-space-4); padding:var(--smd-card-pad-compact);
+  border-radius:var(--smd-radius-inner);
+}
+html body #miOverlay#miOverlay .ml-action-t{ font-size:15px; line-height:20px; }
+html body #miOverlay#miOverlay .ml-action-d{ font-size:12px; line-height:16px; }
+html body #miOverlay#miOverlay .ml-action-grid-compact{ gap:var(--smd-space-8); }
+html body #miOverlay#miOverlay .ml-action-grid-compact .ml-action-card{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:var(--smd-space-8) var(--smd-space-12); border-radius:var(--smd-radius-pill);
+}
+html body #miOverlay#miOverlay .ml-ward-card{
+  margin-top:var(--smd-card-gap); padding:var(--smd-card-pad);
+  gap:var(--smd-space-12); border-radius:var(--smd-radius-card);
+}
+html body #miOverlay#miOverlay .ml-ward-t{ font-size:15px; line-height:20px; }
+html body #miOverlay#miOverlay .ml-ward-d{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-ward-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-16);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-ward-hint{
+  margin-top:var(--smd-space-8); font-size:12px; line-height:16px;
+}
+
+/* ---- Med list rows: aligned to margin, 48px icon targets ---- */
+html body #miOverlay#miOverlay .ml-list-head{ margin:0 0 var(--smd-space-16); gap:var(--smd-space-8); }
+html body #miOverlay#miOverlay .ml-list-count{ font-size:22px; line-height:28px; }
+html body #miOverlay#miOverlay .ml-list-updated{ font-size:12px; line-height:16px; }
+html body #miOverlay#miOverlay .ml-list-actions{ gap:var(--smd-space-8); margin:0 0 var(--smd-space-16); }
+html body #miOverlay#miOverlay .ml-mini-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-row{
+  gap:var(--smd-space-12); padding:var(--smd-space-12) 0; min-height:56px;
+}
+html body #miOverlay#miOverlay .ml-row-title{ font-size:16px; line-height:22px; }
+html body #miOverlay#miOverlay .ml-row-line{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-row-badges{ gap:var(--smd-space-8); margin-top:var(--smd-space-8); }
+html body #miOverlay#miOverlay .ml-source-badge,
+html body #miOverlay#miOverlay .ml-conf-badge{
+  padding:var(--smd-space-2) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:11px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-row-acts{ gap:var(--smd-space-8); }
+html body #miOverlay#miOverlay .ml-icon-btn{
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  border-radius:var(--smd-radius-inner);
+}
+html body #miOverlay#miOverlay .ml-undo-row{
+  gap:var(--smd-space-12); padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-undo-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-8); font-size:13px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-row-group-header{ padding:var(--smd-space-12) 0 var(--smd-space-4); }
+html body #miOverlay#miOverlay .ml-row-group-sublist{ padding-bottom:var(--smd-space-8); }
+html body #miOverlay#miOverlay .ml-sub-row{ gap:var(--smd-space-12); padding:var(--smd-space-8) 0; }
+html body #miOverlay#miOverlay .ml-sub-row-title{ font-size:13px; line-height:18px; }
+
+/* ---- Aside / footer CTA ---- */
+html body #miOverlay#miOverlay .ml-aside-card{
+  padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+}
+html body #miOverlay#miOverlay .ml-aside-title{
+  margin-bottom:var(--smd-space-8); font-size:13px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-review-chip{ padding:var(--smd-space-8) 0; font-size:13px; line-height:18px; }
+html body #miOverlay#miOverlay .ml-aside-note{
+  margin-top:var(--smd-space-16); font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-footer{
+  padding:var(--smd-space-12) var(--smd-margin-screen)
+          calc(var(--smd-space-16) + env(safe-area-inset-bottom,0px));
+}
+html body #miOverlay#miOverlay .ml-check-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-20);
+  border-radius:var(--smd-radius-pill); font-size:15px; line-height:20px;
+}
+html body #miOverlay#miOverlay .ml-footer-hint{
+  margin-top:var(--smd-space-8); font-size:12px; line-height:16px;
+}
+
+/* ---- Sheets / search / dose form: inputs 48 / r12 / 16px ---- */
+html body #miOverlay#miOverlay .ml-sheet{ border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0; }
+html body #miOverlay#miOverlay .ml-sheet-grip{ margin:var(--smd-space-8) auto var(--smd-space-4); }
+html body #miOverlay#miOverlay .ml-sheet-head{
+  gap:var(--smd-space-12); padding:var(--smd-space-16) var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #miOverlay#miOverlay .ml-sheet-title{ font-size:17px; line-height:22px; }
+html body #miOverlay#miOverlay .ml-sheet-sub{
+  margin-top:var(--smd-space-2); font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-sheet-close{
+  width:var(--smd-touch); height:var(--smd-touch); border-radius:var(--smd-radius-inner);
+}
+html body #miOverlay#miOverlay .ml-sheet-body{
+  padding:var(--smd-space-8) var(--smd-margin-screen) var(--smd-space-16);
+}
+html body #miOverlay#miOverlay .ml-searchbar{
+  padding:var(--smd-space-8) var(--smd-margin-screen) var(--smd-space-12);
+}
+html body #miOverlay#miOverlay .ml-search-input,
+html body #miOverlay#miOverlay .ml-input{
+  height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+html body #miOverlay#miOverlay .ml-search-field .ml-search-input{ padding-right:var(--smd-space-48); }
+html body #miOverlay#miOverlay .ml-search-clear{
+  right:0; width:var(--smd-touch); height:var(--smd-touch); border-radius:var(--smd-radius-pill);
+}
+html body #miOverlay#miOverlay .ml-textarea{
+  padding:var(--smd-space-12); border-radius:var(--smd-radius-control);
+  font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-search-label{
+  margin:var(--smd-space-16) 0 var(--smd-space-8); font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-search-hint{
+  margin:var(--smd-space-8) 0 0; font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-sheet-foot{
+  gap:var(--smd-space-12);
+  padding:var(--smd-space-12) var(--smd-margin-screen)
+          calc(var(--smd-space-16) + env(safe-area-inset-bottom,0px));
+}
+html body #miOverlay#miOverlay .ml-sheet-cancel{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-20);
+  border-radius:var(--smd-radius-pill); font-size:15px; line-height:20px;
+}
+html body #miOverlay#miOverlay .ml-index-results{ gap:var(--smd-card-gap); }
+html body #miOverlay#miOverlay .ml-index-result{
+  gap:var(--smd-space-12); min-height:56px;
+  padding:var(--smd-space-12) var(--smd-space-16); border-radius:var(--smd-radius-inner);
+}
+html body #miOverlay#miOverlay .ml-index-generic{ font-size:16px; line-height:22px; }
+html body #miOverlay#miOverlay .ml-index-meta{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-index-brands{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-index-add{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-16);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-state{
+  padding:var(--smd-space-24) var(--smd-space-16); font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-dose-grid{ gap:var(--smd-grid-gutter); margin-top:var(--smd-space-8); }
+html body #miOverlay#miOverlay .ml-field{ gap:var(--smd-space-8); }
+html body #miOverlay#miOverlay .ml-field-label{ font-size:12px; line-height:16px; }
+html body #miOverlay#miOverlay .ml-chip-row{ gap:var(--smd-space-8); }
+html body #miOverlay#miOverlay .ml-chip{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-paste-ex{
+  margin-top:var(--smd-space-8); padding:var(--smd-card-pad-compact);
+  border-radius:var(--smd-radius-inner); font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .ml-paste-list{ gap:var(--smd-card-gap); margin-top:var(--smd-space-12); }
+html body #miOverlay#miOverlay .ml-paste-item{
+  gap:var(--smd-space-12); min-height:56px;
+  padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body #miOverlay#miOverlay .ml-paste-item-sub{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body #miOverlay#miOverlay .mlr-filters{ margin:var(--smd-space-16) 0 var(--smd-space-24); }
+html body #miOverlay#miOverlay .mlr-filter-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
