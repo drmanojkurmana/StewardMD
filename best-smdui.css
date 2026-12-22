@@ -113,3 +113,193 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   P13 — OncoTree (window.SMD_ONCOTREE.open, #smdOncoTree.ot-overlay)
+   Measurement only. No colour/theme/function change.
+   Flag smd_onco_navigator def:true (?qoncotree=). Picker + pathway
+   step/card surfaces only; flowchart canvas geometry (.ot-nav-*,
+   .ot-gnode, edges/zoom) excluded — it is a graph, not a stack.
+   !important mirrors incumbent !important only (.ot-disease family,
+   .ot-superpower-modal, .ot-superpowers-bar .ot-btn in oncotree.css).
+   ===================================================================== */
+
+/* ---- Shell / header: 16px margin, 48px icon targets ---- */
+html body #smdOncoTree#smdOncoTree .ot-header{
+  gap:var(--smd-space-8);
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8))
+          var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #smdOncoTree#smdOncoTree .ot-hbtn{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch); padding:0;
+}
+html body #smdOncoTree#smdOncoTree .ot-h-actions{ gap:var(--smd-space-8); }
+html body #smdOncoTree#smdOncoTree .ot-hname{ font-size:17px; line-height:22px; }
+html body #smdOncoTree#smdOncoTree .ot-hkicker{ font-size:12px; line-height:16px; }
+html body #smdOncoTree#smdOncoTree .ot-scroll{
+  padding:var(--smd-space-16) var(--smd-margin-screen)
+          calc(env(safe-area-inset-bottom,0px) + var(--smd-space-32));
+}
+html body #smdOncoTree#smdOncoTree .ot-scroll.ot-scroll-nav{ padding:0; } /* canvas mode untouched */
+html body #smdOncoTree#smdOncoTree .ot-disclaimer{
+  padding:var(--smd-space-8) var(--smd-margin-screen)
+          calc(var(--smd-space-8) + env(safe-area-inset-bottom,0px));
+  font-size:12px; line-height:16px;
+}
+
+/* ---- Disease picker: heading air, 48px search, equal tab pills ---- */
+html body #smdOncoTree#smdOncoTree .ot-picker-hd{ margin-bottom:var(--smd-space-12); }
+html body #smdOncoTree#smdOncoTree .ot-picker-topline{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-8); }
+html body #smdOncoTree#smdOncoTree .ot-picker-badge{
+  gap:var(--smd-space-4); padding:var(--smd-space-4) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body #smdOncoTree#smdOncoTree .ot-picker-h{ margin:0 0 var(--smd-space-8); font-size:28px; line-height:34px; }
+html body #smdOncoTree#smdOncoTree .ot-picker-sub{
+  margin:0 0 var(--smd-space-12); font-size:15px; line-height:22px;
+}
+html body #smdOncoTree#smdOncoTree .ot-picker-controls{
+  padding:var(--smd-space-4) 0 var(--smd-space-12); margin-bottom:var(--smd-space-8);
+}
+html body #smdOncoTree#smdOncoTree .ot-search-box{
+  height:var(--smd-touch); padding:0 var(--smd-space-12); gap:var(--smd-space-8);
+  border-radius:var(--smd-radius-control);
+}
+html body #smdOncoTree#smdOncoTree .ot-search-box input{ font-size:16px; line-height:22px; }
+html body #smdOncoTree#smdOncoTree .ot-search-clear{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch); padding:0;
+}
+html body #smdOncoTree#smdOncoTree .ot-picker-tabs{
+  gap:var(--smd-chip-gap); padding-top:var(--smd-space-8);
+}
+html body #smdOncoTree#smdOncoTree .ot-tab-chip{
+  gap:var(--smd-space-4); min-height:var(--smd-touch);
+  padding:0 var(--smd-space-12); border-radius:var(--smd-radius-pill);
+  font-size:13px; line-height:16px;
+}
+html body #smdOncoTree#smdOncoTree .ot-disease-list{ gap:var(--smd-card-gap); }
+html body #smdOncoTree#smdOncoTree .ot-disease{
+  min-height:72px !important; padding:var(--smd-card-pad) !important;
+  border-radius:var(--smd-radius-card) !important; gap:var(--smd-space-12) !important;
+}
+html body #smdOncoTree#smdOncoTree .ot-disease-ic{
+  height:48px !important; border-radius:var(--smd-radius-inner) !important;
+}
+html body #smdOncoTree#smdOncoTree .ot-disease-t b{ font-size:16px !important; line-height:22px; }
+html body #smdOncoTree#smdOncoTree .ot-disease-t span{
+  margin-top:var(--smd-space-4) !important; font-size:13px !important; line-height:18px;
+}
+html body #smdOncoTree#smdOncoTree .ot-disease-title-row{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-4); }
+html body #smdOncoTree#smdOncoTree .ot-card-pill{
+  padding:var(--smd-space-4) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body #smdOncoTree#smdOncoTree .ot-empty-search{ padding:var(--smd-space-32) var(--smd-space-16); }
+html body #smdOncoTree#smdOncoTree .ot-empty-t{ margin-bottom:var(--smd-space-4); font-size:15px; line-height:20px; }
+html body #smdOncoTree#smdOncoTree .ot-empty-sub{
+  margin:0 auto var(--smd-space-16); font-size:13px; line-height:18px;
+}
+
+/* ---- Pathway step / options / protocol cards ---- */
+html body #smdOncoTree#smdOncoTree .ot-rail{ gap:var(--smd-chip-gap); margin-bottom:var(--smd-space-12); }
+html body #smdOncoTree#smdOncoTree .ot-rail-chip{
+  gap:var(--smd-space-4); min-height:var(--smd-touch);
+  padding:0 var(--smd-space-12); border-radius:var(--smd-radius-pill);
+  font-size:13px; line-height:16px;
+}
+html body #smdOncoTree#smdOncoTree .ot-step{
+  padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+}
+html body #smdOncoTree#smdOncoTree .ot-step-head{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-8); }
+html body #smdOncoTree#smdOncoTree .ot-step-sec{ font-size:12px; line-height:16px; }
+html body #smdOncoTree#smdOncoTree .ot-cat{ gap:var(--smd-space-4); font-size:12px; line-height:16px; }
+html body #smdOncoTree#smdOncoTree .ot-step-title{ margin:var(--smd-space-4) 0 var(--smd-space-8); font-size:22px; line-height:28px; }
+html body #smdOncoTree#smdOncoTree .ot-step-desc{
+  margin:0 0 var(--smd-space-12); font-size:15px; line-height:22px;
+}
+html body #smdOncoTree#smdOncoTree .ot-opts{ gap:var(--smd-space-8); }
+html body #smdOncoTree#smdOncoTree .ot-opt{
+  gap:var(--smd-space-8); min-height:56px;
+  padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:15px; line-height:22px;
+}
+html body #smdOncoTree#smdOncoTree .ot-pills{ gap:var(--smd-space-4); margin-top:var(--smd-space-4); }
+html body #smdOncoTree#smdOncoTree .ot-pill{
+  padding:var(--smd-space-4) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body #smdOncoTree#smdOncoTree .ot-card{
+  padding:var(--smd-card-pad); margin-bottom:var(--smd-card-gap);
+  border-radius:var(--smd-radius-card);
+}
+html body #smdOncoTree#smdOncoTree .ot-card-top{ gap:var(--smd-space-8); }
+html body #smdOncoTree#smdOncoTree .ot-card-name{ font-size:16px; line-height:22px; }
+html body #smdOncoTree#smdOncoTree .ot-card-ctx{
+  margin-top:var(--smd-space-4); gap:var(--smd-space-8); font-size:13px; line-height:18px;
+}
+html body #smdOncoTree#smdOncoTree .ot-card-ver{ margin-top:var(--smd-space-4); font-size:12px; line-height:16px; }
+html body #smdOncoTree#smdOncoTree .ot-card-verify{
+  gap:var(--smd-space-8); margin-top:var(--smd-space-8);
+  padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body #smdOncoTree#smdOncoTree .ot-card-actions{ gap:var(--smd-space-8); margin-top:var(--smd-space-12); }
+html body #smdOncoTree#smdOncoTree .ot-btn{
+  gap:var(--smd-space-8); min-height:var(--smd-touch);
+  padding:0 var(--smd-space-16); border-radius:var(--smd-radius-control);
+  font-size:15px; line-height:20px;
+}
+html body #smdOncoTree#smdOncoTree .ot-btn.lg{ min-height:var(--smd-touch); font-size:15px; line-height:20px; }
+html body #smdOncoTree#smdOncoTree .ot-btn.sm{
+  min-height:var(--smd-touch); margin-top:var(--smd-space-8);
+  padding:0 var(--smd-space-12); font-size:13px; line-height:18px;
+}
+html body #smdOncoTree#smdOncoTree .ot-notice{
+  gap:var(--smd-space-12); padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+}
+html body #smdOncoTree#smdOncoTree .ot-notice p{
+  margin:0 0 var(--smd-space-8); font-size:13px; line-height:18px;
+}
+html body #smdOncoTree#smdOncoTree .ot-loading,
+html body #smdOncoTree#smdOncoTree .ot-error,
+html body #smdOncoTree#smdOncoTree .ot-empty{
+  gap:var(--smd-space-8); padding:var(--smd-space-32) var(--smd-space-16);
+}
+html body #smdOncoTree#smdOncoTree .ot-loading-skel{ padding:var(--smd-space-16); }
+
+/* ---- Sheets / modal / superpowers bar ---- */
+html body #smdOncoTree#smdOncoTree .ot-fn-sheet{
+  padding:var(--smd-space-8) var(--smd-margin-screen)
+          calc(var(--smd-space-16) + env(safe-area-inset-bottom,0px));
+  border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0;
+}
+html body #smdOncoTree#smdOncoTree .ot-fn-x{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch); padding:0;
+}
+html body #smdOncoTree#smdOncoTree .ot-sum-sheet .ot-sum-pre{
+  padding:var(--smd-space-12); margin:var(--smd-space-8) 0 var(--smd-space-4);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body #smdOncoTree#smdOncoTree .ot-sum-sheet .ot-detail-actions{ padding-top:var(--smd-space-8); }
+html body #smdOncoTree#smdOncoTree .ot-superpower-modal{
+  border-radius:var(--smd-radius-sheet) !important;
+}
+html body #smdOncoTree#smdOncoTree .ot-superpowers-bar .ot-btn{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:0 var(--smd-space-12); border-radius:var(--smd-radius-control) !important;
+  font-size:13px; line-height:18px;
+}
+html body #smdOncoTree#smdOncoTree .ot-flow-proto-actions .ot-btn{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:0 var(--smd-space-12); border-radius:var(--smd-radius-control);
+  font-size:13px; line-height:18px;
+}
+/* Calculator fields (Calvert sheet): 48px inputs, 16px type (iOS zoom) */
+html body #smdOncoTree#smdOncoTree .ot-calc-f input,
+html body #smdOncoTree#smdOncoTree .ot-calc-f select{
+  height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
