@@ -222,7 +222,7 @@ try {
   sid = (await call('Target.attachToTarget', { targetId: created.result.targetId, flatten: true })).result.sessionId;
   await call('Page.enable');
   await call('Runtime.enable');
-  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("stewardmd_account",JSON.stringify({type:"tester",name:"Dr Test Tablet"}));localStorage.removeItem("smd_settings_v2");localStorage.removeItem("smd_settings_split")}catch(e){}` });
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem("smd_onboarding_tour","0");localStorage.setItem("smd_ob2_pre_done","1");localStorage.setItem("smd_ob2_returning","1");localStorage.setItem("smd_consent","1");localStorage.setItem("smd_sso","0");localStorage.setItem("smd_applock_method","none");localStorage.setItem("stewardmd_account",JSON.stringify({type:"google",name:"Dr Test Tablet",email:"qa@example.test"}));localStorage.removeItem("smd_settings_v2");localStorage.removeItem("smd_settings_split")}catch(e){}` });
 
   /* ---------- iPad ---------- */
   for (const size of TABLETS) {

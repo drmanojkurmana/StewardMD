@@ -40,14 +40,13 @@ const ALLOWED_ORIGINS = [
   // The native apps run at https://localhost (capacitor.config iosScheme/androidScheme "https").
   "https://localhost", "capacitor://localhost", "ionic://localhost", "http://localhost",
 ];
-const DEV_ORIGIN_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const TTL = { search: 300, suggest: 600, comp: 600, drug: 86400, list: 86400 };
 // Bump to invalidate all edge/Worker-cached responses after a response-shape change.
-const CACHE_VERSION = "12";
+const CACHE_VERSION = "13";
 
 function corsHeaders(origin) {
   let allow = "https://stewardmd.in";
-  if (origin && (ALLOWED_ORIGINS.includes(origin) || DEV_ORIGIN_RE.test(origin))) allow = origin;
+  if (origin && ALLOWED_ORIGINS.includes(origin)) allow = origin;
   return {
     "Access-Control-Allow-Origin": allow,
     "Access-Control-Allow-Methods": "GET,OPTIONS",
@@ -373,6 +372,39 @@ async function lookupPublicDrugMeta(env, composition, explicitForm) {
   return { ceilingPrice, cdsco };
 }
 
+// US Medicaid price rows for one composition. With a strength: exact generic + strength, in the forms its
+// Indian brands use. Without one (bare molecule): every US strength and form, each labelled. Never a near match.
+async function lookupUsPrice(env, composition, explicitForm) {
+  const base = parseStewardComposition(composition, "");
+  if (!base.normGeneric) return null;
+  const bare = !/\(\s*[^)]*\d/.test(composition);
+  if (!bare && !base.normStrength) return null;
+  try {
+    const { results } = await env.DB.prepare(
+      `SELECT norm_strength, norm_form, salt_name, kind, brand, price, fill_units, fill_paid, year, source_url
+         FROM drug_us_price
+        WHERE (norm_generic = ?1 OR salt_name = ?1)${bare ? "" : " AND norm_strength = ?2"}
+        ORDER BY rx DESC LIMIT 200`
+    ).bind(...(bare ? [base.normGeneric] : [base.normGeneric, base.normStrength])).all();
+    let rows = results || [];
+    if (!bare && rows.length) {
+      const { results: formRows } = explicitForm ? { results: [{ form: explicitForm }] } : await env.DB.prepare(
+        `SELECT DISTINCT form, pack FROM drugs WHERE composition = ?1 LIMIT 500`).bind(composition).all();
+      const forms = new Set(candidateFormsFromBrandRows(formRows));
+      rows = rows.filter((r) => forms.has(r.norm_form));
+    }
+    if (!rows.length) return null;
+    return {
+      year: rows[0].year, source: rows[0].source_url,
+      rows: rows.map((r) => ({ strength: r.norm_strength, form: r.norm_form, name: r.salt_name, kind: r.kind,
+        brand: r.brand, price: r.price, fillUnits: r.fill_units, fillPaid: r.fill_paid })),
+    };
+  } catch (err) {
+    if (!tableMissing(err)) throw err;
+    return null;
+  }
+}
+
 // /composition -> shared clinical info + sortable brand list
 async function handleComposition(url, env) {
   const name = (url.searchParams.get("name") || "").trim();
@@ -421,6 +453,8 @@ async function handleComposition(url, env) {
       total: total ? total.n : brands.length, brands,
     };
     if (pub.ceilingPrice) body.ceilingPrice = pub.ceilingPrice;
+    const usPrice = await lookupUsPrice(env, name, explicitForm);
+    if (usPrice) body.usPrice = usPrice;
     if (pub.cdsco) body.cdsco = pub.cdsco;
     return json(body, { ttl: TTL.comp });
   } catch (err) {

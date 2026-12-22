@@ -258,6 +258,8 @@ export async function onRequest(context) {
       if (!rl.ok) return json({ error: "rate_limited" }, 429, request);
       const ct = request.headers.get("content-type") || "";
       const len = parseInt(request.headers.get("content-length") || "0", 10) || null;
+      // No declared length = no size cap on what reaches R2, so refuse it.
+      if (!len) return json({ ok: false, error: "length_required" }, 411, request);
       const res = await FCC.uploadPhoto(env, url.searchParams.get("t") || "", url.searchParams.get("commId") || "", ct, len, request.body);
       return json(res, res.ok ? 200 : (res.error === "link_expired" ? 410 : (res.error === "media_not_configured" ? 503 : 400)), request);
     }
@@ -502,7 +504,7 @@ export async function onRequest(context) {
         try {
           const ep = await FC.getEpisode(env, r.episodeId);
           const body = I18n.t("fc.msg.welcome", (ep && ep.lang) || b.lang || "en", { link: r.link });
-          const send = await sendPatientMessage(env, ep, body, { link: r.link });
+          const send = await sendPatientMessage(env, ep, body, { link: r.link, wa: { key: "fc_welcome", slots: [r.link] } });
           r.delivered = (send && send.ok) ? "sent" : (send && send.skipped ? "not_configured" : "failed");
           r.channel = String(env.FOLLOWCARE_MSG_CHANNEL || "sms").toLowerCase();
         } catch (e) { r.delivered = "failed"; }
@@ -577,6 +579,7 @@ export async function onRequest(context) {
       const h = new Headers(corsHeaders(request));
       h.set("Content-Type", obj.contentType || "application/octet-stream");
       h.set("Cache-Control", "private, no-store");
+      h.set("X-Content-Type-Options", "nosniff");
       return new Response(obj.body, { status: 200, headers: h });
     }
     if (request.method === "GET" && seg === "export") {

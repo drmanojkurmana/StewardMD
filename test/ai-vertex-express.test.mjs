@@ -7,7 +7,7 @@ import { onRequest } from "../functions/api/ai/[[path]].js";
 
 const pkg = { reasoning: { differential: [{ id: "CAP", name: "CAP", class: "infective", confidence: 82, supporting: ["Fever"], contradictory: [], missing: [] }] }, grounding: [{ diseaseId: "CAP", name: "CAP", knowledge: [{ section: "harrison.pearl", text: "x", source: { ref: "Harrison 22e" } }], provenance: ["Harrison 22e"], drugRefs: [] }], retrieved: [], treatment: null, refs: {}, patientCase: { age: 60, sex: "M" } };
 const explain = (obj) => new Request("https://stewardmd.in/api/ai/explain", { method: "POST", headers: { "Content-Type": "application/json", Origin: "https://stewardmd.in" }, body: JSON.stringify(obj) });
-const health = () => new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in" } });
+const health = () => new Request("https://stewardmd.in/api/ai/health", { headers: { Origin: "https://stewardmd.in", "X-Admin-Token": "adm" } });
 
 let calls;
 const realFetch = globalThis.fetch;
@@ -52,10 +52,10 @@ test("Vertex failure falls over to the Gemini key", async () => {
 test("health names the mode and the fallback; the default provider order is Vertex then Developer", async () => {
   stub();
   try {
-    const h = await (await onRequest({ request: health(), env: ENV, params: { path: ["health"] } })).json();
+    const h = await (await onRequest({ request: health(), env: { ...ENV, UPDATES_ADMIN_TOKEN: "adm" }, params: { path: ["health"] } })).json();
     assert.equal(h.provider, "vertex"); assert.equal(h.fallback_provider, "developer");
     assert.equal(h.vertex_status, h.vertex_last_success ? "healthy" : "configured");   // healthy only after a real success (T51) assert.equal(h.authentication, "API key (Vertex express mode)"); assert.equal(h.vertex_mode, "api-key (express mode)"); assert.equal(h.fallback_available, true);
-    const g = await (await onRequest({ request: health(), env: { GEMINI_API_KEY: "dev-key" }, params: { path: ["health"] } })).json();
+    const g = await (await onRequest({ request: health(), env: { GEMINI_API_KEY: "dev-key", UPDATES_ADMIN_TOKEN: "adm" }, params: { path: ["health"] } })).json();
     assert.equal(g.vertex_status, "unavailable"); assert.equal(g.vertex_mode, null);
   } finally { globalThis.fetch = realFetch; }
 });

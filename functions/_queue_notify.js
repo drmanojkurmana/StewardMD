@@ -91,13 +91,18 @@ export function smsSpec(event, session, ticket, link, nowMs, clinicPhone) {
   if (event === "ahead2") return { key: "checkin_alert", slots: ["Patient", dr, at, eta, link] };
   return null;
 }
+// The approved Meta template for a queue event (functions/_followcare_whatsapp.js WA_TEMPLATES). PURE.
+export function waSpec(event, dept, token, ahead, eta, link) {
+  var mid = { registered: token || "see the live page", next: token || "see the live page", ahead5: ahead, ahead2: ahead, delayed: eta || "see the live page" };
+  return { key: "q_" + event, slots: event === "complete" ? [dept] : [dept, mid[event], link] };
+}
 // "11.40am" and "27.9.2026": the shapes the approved DLT samples used.
 export function smsTime(ms) { return clockTime(ms).replace(":", ".").replace(/\s+/g, ""); }
 export function smsDate(ms) {
   try { return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Asia/Kolkata" }).replace(/\//g, "."); } catch (e) { return ""; }
 }
-async function send(env, toE164, body, link, sms) {
-  var payload = { toE164: toE164, body: body, vars: { link: link, text: body } };
+async function send(env, toE164, body, link, sms, wa) {
+  var payload = { toE164: toE164, body: body, vars: { link: link, text: body }, wa: wa };
   // WhatsApp first (when configured); if that send fails or the patient isn't on WhatsApp, fall back to an
   // SMS from the event's DLT template (2Factor), when it has one. Otherwise SMS is the primary channel.
   if (queueChannel(env) === "whatsapp" && waConfigured(env)) {
@@ -148,7 +153,7 @@ export async function notifyTimeline(env, session, ticket, url, clinicPhone) {
   var doctor = session.doctorName || "your doctor";
   var body = "Your visit summary from " + doctor + " is ready. View it here (private link, valid 7 days): " + url;
   var res;
-  try { res = await send(env, mobile, body, url, smsSpec("timeline", session, ticket, url, Date.now(), clinicPhone)); } catch (e) { res = { ok: false, reason: "exception" }; }
+  try { res = await send(env, mobile, body, url, smsSpec("timeline", session, ticket, url, Date.now(), clinicPhone), { key: "q_timeline", slots: [doctor, url] }); } catch (e) { res = { ok: false, reason: "exception" }; }
   await auditNotify(env, session, ticket, "timeline", res, mask(mobile));
   return res;
 }
@@ -160,7 +165,7 @@ export async function notifyTeleLink(env, session, ticket, body, url) {
   if (!mobile) return { skipped: true, reason: "no_phone" };
   if (!(await chargeVisit(env, session, ticket))) return { skipped: true, reason: "quota-exhausted" };
   var res;
-  try { res = await send(env, mobile, body, url); } catch (e) { res = { ok: false, reason: "exception" }; }
+  try { res = await send(env, mobile, body, url, null, { key: "q_tele", slots: [url] }); } catch (e) { res = { ok: false, reason: "exception" }; }
   await auditNotify(env, session, ticket, "tele_link", res, mask(mobile));
   return res;
 }
@@ -182,12 +187,11 @@ export async function notifyTicket(env, session, ticket, event, vars) {
   var res;
   try {
     var link = await linkUrl(env, ticket);
-    var body = I18n.t("queue.msg." + event, ticket.lang || "en", {
-      dept: ticket.department || session.department || "the clinic", doctor: session.doctorName || "", link: link,
-      ahead: vars.ahead != null ? vars.ahead : Math.max(0, (ticket.position || 1) - 1), eta: vars.eta || ""
-    });
+    var dept = ticket.department || session.department || "the clinic";
+    var ahead = vars.ahead != null ? vars.ahead : Math.max(0, (ticket.position || 1) - 1);
+    var body = I18n.t("queue.msg." + event, ticket.lang || "en", { dept: dept, doctor: session.doctorName || "", link: link, ahead: ahead, eta: vars.eta || "" });
     if (ticket.token && (event === "registered" || event === "next")) body = I18n.t("queue.msg.token", ticket.lang || "en", { token: ticket.token }) + " " + body;
-    res = await send(env, mobile, body, link, smsSpec(event, session, ticket, link, Date.now()));
+    res = await send(env, mobile, body, link, smsSpec(event, session, ticket, link, Date.now()), waSpec(event, dept, ticket.token, ahead, vars.eta, link));
   } catch (e) { res = { ok: false, reason: "exception" }; }
   // Mark the tier attempted (we had a number) so it never re-fires; audit masked. Best-effort writes.
   var patch = { updatedAt: Date.now() };

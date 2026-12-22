@@ -108,13 +108,14 @@
       "#researchMD .rmd-iec-screen .rmd-card-head h3 { margin: 0; font: 700 15px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-iec-screen .rmd-compact-banner { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; font: 500 13px/1.35 var(--rmd-f); }",
       "#researchMD .rmd-iec-screen .rmd-how { margin-top: 6px; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-iec-screen .rmd-how summary { cursor: pointer; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
+      "#researchMD .rmd-iec-screen .rmd-how summary { cursor: pointer; min-height: 44px; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
       "#researchMD .rmd-iec-screen .rmd-how summary::-webkit-details-marker { display: none; }",
       "#researchMD .rmd-iec-screen .rmd-how p { margin: 5px 0 0; color: var(--rmd-mut); }",
       "#researchMD .rmd-iec-screen .rmd-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }",
       "#researchMD .rmd-iec-screen .rmd-field { margin: 0; }",
       "#researchMD .rmd-iec-screen .rmd-field label { display: block; margin: 0 0 4px; font: 600 12.5px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-iec-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }",
+      "#researchMD .rmd-iec-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }",
+      "#researchMD #rmdIecRefAlert:empty { display: none; }",
       "@media (max-width: 359px) { #researchMD .rmd-iec-row2 { grid-template-columns: 1fr; } }",
       "#researchMD .rmd-iec-packet { list-style: none; margin: 6px 0 0; padding: 0; }",
       "#researchMD .rmd-iec-packet li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rmd-line); min-height: 44px; }",
@@ -124,7 +125,7 @@
       "#researchMD .rmd-iec-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rmd-line); }",
       "#researchMD .rmd-iec-savestatus { font: 500 12.5px var(--rmd-f); color: var(--rmd-mut); margin: 0; }",
       /* Shared base only forces 44px targets at iPad width and skips date inputs; scope phone fixes here. */
-      "#researchMD .rmd-iec-screen .rmd-btn, #researchMD .rmd-iec-screen label.rmd-btn { min-height: 40px; border-radius: 999px; }",
+      "#researchMD .rmd-iec-screen .rmd-btn, #researchMD .rmd-iec-screen label.rmd-btn { min-height: 44px; border-radius: 999px; }",
       "#researchMD .rmd-iec-screen input[type=text], #researchMD .rmd-iec-screen input[type=date], #researchMD .rmd-iec-screen select { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border-radius: 10px; }",
       "#researchMD .rmd-iec-screen input[type=date] { display: block; max-width: 100%; min-width: 0; -webkit-appearance: none; appearance: none; border: 1px solid var(--rmd-line); padding: 9px 10px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }"
     ].join("\n");
@@ -183,18 +184,19 @@
     }
     var hasRef = !!(st.rec.reference && st.rec.reference.replace(/^\s+|\s+$/g, ""));
     var hasDate = !!(st.rec.date && st.rec.date.replace(/^\s+|\s+$/g, ""));
-    /* Main junk-ref / status-mismatch alerts take priority over the
-     * compact banner states below. */
+    /* A status mismatch replaces the banner. A junk reference is flagged once,
+     * beside the field (#rmdIecRefAlert). */
     var alert = ethicsAlertsHtml(st.rec);
-    if (alert && alert.indexOf("data-rmd-iec-") >= 0) return alert;
+    if (alert && alert.indexOf("data-rmd-iec-mismatch") >= 0) return alert;
     if (st.mode !== "report" && !cleared()) {
       return '<div class="rmd-banner rmd-banner-warn rmd-compact-banner" role="status">Not approved yet. Prepare your packet now, and enter patient data only after ethics approval or a waiver.' + howHtml + '</div>';
     }
-    if (cleared() && (!hasRef || !hasDate)) {
-      return '<div class="rmd-banner rmd-banner-warn rmd-compact-banner" role="status">Enter the committee\'s approval or waiver letter reference number and date below. Journals require both at submission.' + howHtml + '</div>';
+    var isJunkRef = checkJunkIecRef(String(st.rec.reference || "").trim());
+    if (cleared() && !isJunkRef && hasRef && hasDate) {
+      return '<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="status">Ethics clearance recorded. Keep the signed letter; journals ask for this reference number at submission.' + howHtml + '</div>';
     }
     if (cleared()) {
-      return '<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="status">Ethics clearance recorded. Keep the signed letter; journals ask for this reference number at submission.' + howHtml + '</div>';
+      return '<div class="rmd-banner rmd-banner-warn rmd-compact-banner" role="status">Enter the committee\'s approval or waiver letter reference number and date below. Journals require both at submission.' + howHtml + '</div>';
     }
     return '<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="note">Case report: confirm with your ethics committee or HOD if a permission or waiver letter is needed.' + howHtml + '</div>';
   }
@@ -229,7 +231,7 @@
     h.push('<div class="rmd-iec-row2">');
     h.push('<div class="rmd-field"><label for="rmdIecRef">Approval or permission reference</label>');
     h.push('<input type="text" id="rmdIecRef" data-rmd-iec-field="reference" value="' + esc(st.rec.reference) + '" autocomplete="off" placeholder="Letter number from the committee">' +
-      '<div id="rmdIecRefAlert">' + (isJunkRef ? '<p class="rmd-banner rmd-banner-warn" role="status" style="margin:6px 0 0"><strong>Check this reference:</strong> Looks like a placeholder. Enter the real committee letter number (e.g. IEC/INST/2026/014) or leave blank.</p>' : "") + '</div></div>');
+      '<div id="rmdIecRefAlert">' + (isJunkRef ? '<p class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1" style="margin:6px 0 0"><strong>Check this reference:</strong> Looks like a placeholder. Enter the real committee letter number (e.g. IEC/INST/2026/014) or leave blank.</p>' : "") + '</div></div>');
     h.push('<div class="rmd-field"><label for="rmdIecDate">Date on the letter</label>');
     h.push('<input type="date" id="rmdIecDate" data-rmd-iec-field="date" value="' + esc(st.rec.date) + '"></div>');
     h.push('</div>');
@@ -290,7 +292,9 @@
         var field = this.getAttribute("data-rmd-iec-field");
         st.rec[field] = this.value;
         st.saved = false;
-        if (field === "status" || field === "reference") {
+        /* Redraw on status only: a redraw while the reference field is losing
+         * focus removes it mid-event and throws. */
+        if (field === "status") {
           save();
           draw();
         } else {
@@ -308,7 +312,7 @@
           var junkNow = checkJunkIecRef(String(st.rec.reference || "").trim());
           var refAlertEl = c.querySelector("#rmdIecRefAlert");
           if (refAlertEl) {
-            refAlertEl.innerHTML = junkNow ? '<p class="rmd-banner rmd-banner-warn" role="status" style="margin:6px 0 0"><strong>Check this reference:</strong> Looks like a placeholder. Enter the real committee letter number (e.g. IEC/INST/2026/014) or leave blank.</p>' : "";
+            refAlertEl.innerHTML = junkNow ? '<p class="rmd-banner rmd-banner-warn" role="status" data-rmd-iec-junk="1" style="margin:6px 0 0"><strong>Check this reference:</strong> Looks like a placeholder. Enter the real committee letter number (e.g. IEC/INST/2026/014) or leave blank.</p>' : "";
           }
           save();
         };

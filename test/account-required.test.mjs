@@ -8,12 +8,13 @@ const ctx = { window: {} }; ctx.window.window = ctx.window; vm.runInNewContext(s
 const P = ctx.window.SMD_ACCOUNT_REQUIRED._pure;
 
 test("real accounts count as signed in", () => {
-  for (const t of ["google", "email", "apple", "tester"]) assert.equal(P.isSignedInAccount({ type: t }), true, t);
+  for (const t of ["google", "email", "apple"]) assert.equal(P.isSignedInAccount({ type: t }), true, t);
   assert.equal(P.isSignedInAccount({ email: "a@b.in" }), true);
 });
 test("guest and empty never count as signed in", () => {
   assert.equal(P.isSignedInAccount({ type: "guest", expiresAt: Date.now() + 1e6 }), false);
   assert.equal(P.isSignedInAccount({ type: "guest", email: "x@y.in" }), false);
+  assert.equal(P.isSignedInAccount({ type: "tester", name: "Tester" }), false, "a session left by the removed tester login");
   assert.equal(P.isSignedInAccount(null), false);
   assert.equal(P.isSignedInAccount({}), false);
   assert.equal(P.isGuestAccount({ type: "guest" }), true);

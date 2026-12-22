@@ -66,6 +66,11 @@ export async function onRequest(context) {
   let body = {};
   try { body = await request.json(); } catch (_) { body = {}; }
 
+  /* Per-address limits come BEFORE the hospital lookup, so guessing hospital ids is limited too. */
+  const ipRl = await ipHit(env, request, "portal", 120, 60000);
+  const redeemIpRl = sub === "redeem" ? await ipHit(env, request, "portal-redeem", 20, 600000) : { allowed: true };
+  if (!ipRl.allowed || !redeemIpRl.allowed) return json({ ok: false, error: "rate_limited", detail: "Too many attempts. Wait a few minutes and try again." }, 429, request);
+
   const orgId = str(body.orgId);
   if (!orgId) return json({ ok: false, error: "org_required" }, 400, request);
 
@@ -82,10 +87,8 @@ export async function onRequest(context) {
 
   /* SEC-11/SEC-15: an unauthenticated door that takes a secret. Per address across the portal, and
    * per grant and per address on redeem, so neither a spray nor a burst at one grant gets far. */
-  const ipRl = await ipHit(env, request, "portal", 120, 60000);
   const grantRl = sub === "redeem" && str(body.grantId) ? await rateHit({ kv: env && (env.WSQ_RL_KV || env.MAIK_KV) }, { key: `portal:redeem:${orgId}:${str(body.grantId)}`, limit: 10, windowMs: 600000 }) : { allowed: true };
-  const redeemIpRl = sub === "redeem" ? await ipHit(env, request, "portal-redeem", 20, 600000) : { allowed: true };
-  if (!ipRl.allowed || !grantRl.allowed || !redeemIpRl.allowed) return json({ ok: false, error: "rate_limited", detail: "Too many attempts. Wait a few minutes and try again." }, 429, request);
+  if (!grantRl.allowed) return json({ ok: false, error: "rate_limited", detail: "Too many attempts. Wait a few minutes and try again." }, 429, request);
 
   if (sub === "redeem") {
     const r = await redeemCode(request, env, { ...deps, grantId: body.grantId, code: body.code });

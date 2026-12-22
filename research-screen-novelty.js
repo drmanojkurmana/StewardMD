@@ -80,7 +80,7 @@
 
   function isNetworkErr(err) {
     if (!err) return false;
-    return err.code === "network" || err.status === 0 || /network|failed to fetch|offline|econnrefused|timeout/i.test(String(err.message || ""));
+    return err.code === "network" || err.status === 0 || /^Type/.test(String(err.name || "")) || /network|offline|timeout/i.test(String(err.message || ""));
   }
 
   function normaliseSearchError(err) {
@@ -107,7 +107,7 @@
       "#researchMD .rmd-novelty-screen .rmd-card-head h3 { margin: 0; font: 700 15px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-novelty-screen .rmd-compact-banner { margin: 0 0 10px; padding: 9px 12px; border-radius: 10px; font: 500 13px/1.35 var(--rmd-f); }",
       "#researchMD .rmd-novelty-screen .rmd-how { margin-top: 5px; font: 400 12.5px/1.4 var(--rmd-f); color: var(--rmd-ink); }",
-      "#researchMD .rmd-novelty-screen .rmd-how summary { cursor: pointer; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
+      "#researchMD .rmd-novelty-screen .rmd-how summary { cursor: pointer; min-height: 44px; font-weight: 600; color: var(--rmd-acc); list-style: none; display: inline-flex; align-items: center; gap: 4px; }",
       "#researchMD .rmd-novelty-screen .rmd-how summary::-webkit-details-marker { display: none; }",
       "#researchMD .rmd-novelty-screen .rmd-how p { margin: 4px 0 0; color: var(--rmd-mut); }",
       "#researchMD .rmd-nv-result { padding: 10px 0; border-top: 1px solid var(--rmd-line); }",
@@ -118,7 +118,7 @@
       "#researchMD .rmd-nv-abstract-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-nv-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }",
       "#researchMD .rmd-nv-added { font: 600 12.5px var(--rmd-f); color: var(--rmd-acc); }",
-      "#researchMD .rmd-novelty-screen .rmd-btn, #researchMD .rmd-novelty-screen label.rmd-btn { min-height: 40px; border-radius: 999px; }",
+      "#researchMD .rmd-novelty-screen .rmd-btn, #researchMD .rmd-novelty-screen label.rmd-btn { min-height: 44px; border-radius: 999px; }",
       "#researchMD .rmd-novelty-screen .rmd-btn:focus-visible { outline: 2px solid var(--rmd-acc, #1b41bf); outline-offset: 2px; }",
       "#researchMD .rmd-novelty-screen input[type=text], #researchMD .rmd-novelty-screen select, #researchMD .rmd-novelty-screen textarea { min-height: 44px; width: 100%; box-sizing: border-box; border-radius: 10px; }"
     ].join("\n");

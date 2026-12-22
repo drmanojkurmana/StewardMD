@@ -10,6 +10,7 @@
 import { fsGet } from "./_fbfirestore.js";
 import { usageKv } from "./_usage.js";
 import { ownerEmails } from "./_adminauth.js";
+import { verifiedEmailOf } from "./_fbauth.js";
 import { uidHash } from "./_prep-arena.js";
 import { istDay, weekStart, randomCode, collegeKey, cleanText } from "./_prep-social.js";
 
@@ -28,7 +29,7 @@ export function cohortEnabled(env) {
 }
 
 export function isOwnerClaims(env, claims) {
-  const email = claims && typeof claims.email === "string" ? claims.email.trim().toLowerCase() : "";
+  const email = verifiedEmailOf(claims);
   return !!email && ownerEmails(env).indexOf(email) >= 0;
 }
 

@@ -112,7 +112,7 @@ export async function deliverOtp(env, deps, { mobile, otp, facilityName } = {}) 
   const who = facilityName || env.ABDM_FACILITY_NAME || "your hospital";
   const body = otp + " is your one time password to link your health records with " + who +
     ". It expires in 10 minutes. Do not share it.";
-  const payload = { toE164: mobile, body, vars: { otp: String(otp), text: body }, template: env.ABDM_OTP_TEMPLATE };
+  const payload = { toE164: mobile, body, vars: { otp: String(otp), text: body }, wa: { key: "otp", slots: [String(otp)] }, template: env.ABDM_OTP_TEMPLATE };
 
   const send = deps && deps.send;                       // test seam: a recorder instead of a live provider
   const wantsWa = String(env.FOLLOWCARE_MSG_CHANNEL || "sms").toLowerCase() === "whatsapp";

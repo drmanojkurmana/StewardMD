@@ -1396,6 +1396,8 @@ export async function onRequest(context) {
     }
   } catch (e) {}
 
+  // Provider and model names are for the admin console only (same rule as /health).
+  if (seg === "status" && !(await aiAdminAuthed(request, env, new URL(request.url)))) return json({ enabled: enabled });
   if (seg === "status") return json({ enabled: enabled, provider: providerOrder(env)[0], vertex: PROVIDERS.vertex.available(env), developer: PROVIDERS.developer.available(env), runware: PROVIDERS.runware.available(env), model: modelId(env) });
 
   // Admin diagnostics (aggregate usage; no PHI). Gated by UPDATES_ADMIN_TOKEN.
@@ -1785,6 +1787,8 @@ export async function onRequest(context) {
   }
 
   if (seg === "health") {
+    // Providers, models and auth mode are for the admin console only; the app's warm-up ping needs none of it.
+    if (!(await aiAdminAuthed(request, env, new URL(request.url)))) return json({ enabled: enabled });
     const order = providerOrder(env);
     const vAvail = PROVIDERS.vertex.available(env), dAvail = PROVIDERS.developer.available(env);
     const fb = order[1] || null;

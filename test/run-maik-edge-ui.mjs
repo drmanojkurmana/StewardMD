@@ -84,10 +84,14 @@ try {
   // ── calculator with values: rules layer, no model call, prefilled ──
   const callsBefore = await ev(`return window.__engineCalls;`);
   await send("crcl 72F 58kg cr 1.4");
-  ok(await ev(`var e=document.getElementById("mc_crcl_scr"); return e && e.value;`) === "1.4", "every value was given: the calculator opens by itself, filled in");
+  // Owner 2026-12-20: MaiK asks before it opens anything; the doctor's tap opens it, filled in.
+  ok(/Shall I open it/.test(String(await lastAi())) && !(await ev(`var e=document.getElementById("mc_crcl_scr"); return !!(e && e.offsetParent);`)), "every value was given: MaiK asks before opening the calculator");
+  await ev(`var b=document.querySelectorAll("#maikBody .maik-tool[data-maik-calc]"); b[b.length-1].click(); return 1;`); await sleep(500);
+  ok(await ev(`var e=document.getElementById("mc_crcl_scr"); return e && e.value;`) === "1.4", "the doctor's tap opens it, filled in");
   await ev(`MEDCALC.close && MEDCALC.close(); return 1;`); await openMaik();   // the chat empties on close and comes back with its card
   const calcCard = String(await lastAi());
   ok(/maik-calc-pf/.test(calcCard) && /33 mL\/min/.test(calcCard), "a calculator request is answered by the rules layer with prefill (CrCl 33)");
+  ok(/Shall I open it/.test(calcCard), "the ask line is kept in the saved thread after MaiK reopens");
   ok(await ev(`return window.__engineCalls;`) === callsBefore, "and the model was not called for it");
   ok(!/maik-edge-sib/.test(calcCard), "CrCl has no confusable sibling: no version row");
 
@@ -147,10 +151,10 @@ try {
   const e0 = await countEdge();
   await ev(`__MAIK_TEST.setTopic({ topic: "warfarin INR target", ts: Date.now() }); var q=document.getElementById("maikQ"); q.value="antibiogram kholo"; q.dispatchEvent(new Event("input",{bubbles:true})); document.getElementById("maikSend").click(); return 1;`);
   await sleep(1200);
-  // "kholo" is an open verb: since 2026-10-04 an exact tool name with one opens the tool (MaiK steps
-  // aside) and the thread keeps "Opened Antibiogram" with the open button.
+  // "kholo" is an open verb: the follow-up logic must not swallow it. Since 2026-12-20 (owner) MaiK asks first:
+  // "Shall I open Antibiogram?" with the open button, instead of opening by itself.
   await openMaik();
-  ok(await countEdge() > e0 && /data-maik-tool="antibiogram"/.test(String(await lastAi())) && /Opened/.test(String(await lastAi())), "with a topic live, an exact tool name with an open verb still reaches the tool (" + String(await lastAi()).replace(/<[^>]+>/g, " ").slice(0, 120) + ")");
+  ok(await countEdge() > e0 && /data-maik-tool="antibiogram"/.test(String(await lastAi())) && /Shall I open/.test(String(await lastAi())), "with a topic live, an exact tool name with an open verb still reaches the tool card, which asks first (" + String(await lastAi()).replace(/<[^>]+>/g, " ").slice(0, 120) + ")");
 
   // ── every option the router can offer draws a card that opens (iPhone 2026-10-04: FunctionGemma picked
   //    "Normal values" (neo:ref) for "what should an adult potassium normally be?", no card, MaiK answered) ──
@@ -208,6 +212,36 @@ try {
     if (!(await sheetOn())) await openMaik();
     ok(await cards() > k1, kind + ": the skip was one-shot, the same ask draws the card again");
   }
+
+  // ── Meaning picker (owner 2026-12-20): with no model engine, EmbeddingGemma picks a misspelt name and MaiK asks first.
+  //    A trigram stub stands in for the on-device embedder (SMD_EDGE_EMBED). ──
+  await ev(`SMD_EDGE.setEngine(null); window.SMD_EDGE_EMBED = function (t) { var v = []; for (var i = 0; i < 256; i++) v.push(0); var s = " " + String(t).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    for (var j = 0; j + 3 <= s.length; j++) { var h = 0; for (var k = j; k < j + 3; k++) h = (h * 31 + s.charCodeAt(k)) % 256; v[h]++; } var n = Math.sqrt(v.reduce(function (a, x) { return a + x * x; }, 0)) || 1; return Promise.resolve(v.map(function (x) { return x / n; })); }; return 1;`);
+  await openMaik();
+  const aiP0 = await ev(`return window.__aiCalls;`);
+  await send("glasgow coma scle", 2500);
+  if (!(await sheetOn())) await openMaik();
+  const gcsCard = String(await lastAi());
+  ok(/data-maik-calc="gcs"/.test(gcsCard) && /Shall I open it/.test(gcsCard) && /Answer here/.test(gcsCard), "a misspelt calculator name gets the Glasgow Coma Scale card, asking first");
+  ok(await ev(`return window.__aiCalls;`) === aiP0, "no cloud call for it");
+  await send("how to treat sepsis in adults", 2500);
+  ok(!/Shall I open/.test(String(await lastAi())), "a clinical question is answered, never turned into a card");
+  // A stuck embedder (pack still loading, MaiK busy) must not swallow the message: it goes on to MaiK.
+  await ev(`window.SMD_EDGE_EMBED = function () { return new Promise(function () {}); }; return 1;`);
+  const aiS0 = await ev(`return document.querySelectorAll("#maikBody .maik-b.ai").length;`);
+  await send("glasgow coma scle", 4000);
+  ok(await ev(`return document.querySelectorAll("#maikBody .maik-b.ai").length;`) > aiS0 && !/Shall I open/.test(String(await lastAi())), "a stuck embedder times out and the question still gets an answer");
+  await ev(`delete window.SMD_EDGE_EMBED; return 1;`);
+
+  // PrepNucleus: "10 mcqs on lymphoma" asks first; Start closes MaiK and opens the bank on the topic.
+  await ev(`window.__prepOpen = null; window.__prepWas = window.PREP; window.PREP = Object.assign({}, window.PREP || {}, { open: function (o) { window.__prepOpen = o; return true; } }); localStorage.setItem("smd_prep","1"); return 1;`);
+  await send("10 mcqs on lymphoma", 1500);
+  const mcqCard = String(await lastAi());
+  ok(/Shall I start/.test(mcqCard) && /data-maik-tool="__mcq"/.test(mcqCard) && (await ev(`return window.__prepOpen;`)) === null, "a quiz request asks before starting PrepNucleus");
+  await ev(`var b=document.querySelectorAll("#maikBody [data-maik-tool=__mcq]"); b[b.length-1].click(); return 1;`); await sleep(700);
+  const po = await ev(`return JSON.stringify(window.__prepOpen);`);
+  ok(/lymphoma/.test(String(po)) && /"n":10/.test(String(po)), "Start opens the bank on that topic (" + po + ")");
+  await ev(`window.PREP = window.__prepWas; localStorage.removeItem("smd_prep"); return 1;`);
 
   await ev(`localStorage.removeItem("smd_edge"); return 1;`);
 

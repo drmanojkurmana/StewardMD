@@ -21,7 +21,7 @@ android {
         // build carrying the prescription QR verifier + native scanner (and the minSdk 24 -> 26 move).
         // 14 -> 15 for the Capacitor 8.4.3 security build (GHSA-rvm3-566m-v7fv).
         // 18 -> 19 (release 9) for the build carrying the MaiK book's Rust search (libmaik_book.so).
-        versionCode 19
+        versionCode 20
         versionName "9"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

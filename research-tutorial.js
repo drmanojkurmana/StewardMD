@@ -781,6 +781,7 @@
   /* ---- 3. Seamless Sandbox API Wrapper for Tutorial Projects ------------- */
 
   var apiWrapped = false;
+  SMD.installTutorialApi = installApiWrapper;
   function installApiWrapper() {
     if (apiWrapped || !SMD.api) return;
     var origReq = SMD.api.request;

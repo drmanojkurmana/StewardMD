@@ -229,16 +229,15 @@ body.dark .am-top .am-info-btn, body.v3-dark .am-top .am-info-btn, body.dark .am
 .am-sheet-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 6px; font-size: 17px; }
 .am-sheet-b { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0 16px 20px; }
 .am-sheet-b .am-grp { margin-top: 14px; }
-.am-infop { position: absolute; z-index: 7; right: calc(env(safe-area-inset-right, 0px) + 16px); top: calc(env(safe-area-inset-top, 0px) + 64px); width: min(340px, calc(100% - 24px));
-  max-height: calc(100% - 80px); overflow-y: auto; background: var(--am-s1); color: var(--am-ink); border: 1px solid var(--am-line); border-radius: 16px; padding: 14px 16px;
-  font-size: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, .3); }
-.am-infop p { margin: 8px 0; color: var(--am-soft); }
-.am-infop .am-credit { font-size: 12px; color: var(--am-mute); }
-.am-infop .am-btn { margin-top: 6px; width: 100%; }
+.am-infop { position: absolute; inset: 0; z-index: 7; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .35); }
+.am-info-card { max-height: calc(100% - env(safe-area-inset-top, 0px) - 24px); color: var(--am-ink); font-size: 14px; }
+.am-done { border: 0; background: none; color: var(--am-acc); font-size: 17px; font-weight: 600; min-height: 44px; padding: 0 4px; margin-right: -4px; }
+.am-info-b p { margin: 8px 0; color: var(--am-soft); }
+.am-info-b .am-credit { font-size: 12px; color: var(--am-mute); }
 
 /* ---------------- iPad and wide screens: panel on the right */
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  .am-root.viewer .am-viewer { display: grid; grid-template-columns: minmax(0, 1fr) 400px; }
+  .am-root.viewer .am-viewer { display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) 400px; }   /* one row the height of the screen: a long panel scrolls inside it and never makes the 3D view taller than the screen */
   .am-stage-wrap { position: relative; }
   .am-panel { position: relative; height: auto; transform: none; border-radius: 0; box-shadow: none; border-top: 0; border-left: 1px solid var(--am-line); padding-top: env(safe-area-inset-top, 0px); padding-left: 0; }
   .am-grab { display: none; }
@@ -248,6 +247,8 @@ body.dark .am-top .am-info-btn, body.v3-dark .am-top .am-info-btn, body.dark .am
   .am-hud { right: 12px; bottom: 10px; }
   .am-meters { width: 280px; }
 }
+/* Test me: the effort bars go and the sheet drops from Full to Half (testLayout), so the model is there to tap on */
+.am-root.testing .am-hud { display: none; }
 @media (prefers-reduced-motion: reduce) { .am-root * { transition: none !important; } }
 
 .am-refs{margin:6px 0 10px;padding-left:20px}.am-refs li{margin:4px 0}

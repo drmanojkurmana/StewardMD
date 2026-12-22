@@ -166,7 +166,6 @@ test("2) Missing/bad/expired/smd_appcheck_off App Check is rejected fail-closed 
     ["account delete POST", (h, q = "") => accountDeleteReq({ request: new Request("https://stewardmd.in/api/account/delete" + q, { method: "POST", headers: h, body: JSON.stringify({ confirm: "DELETE" }) }), env })],
     ["account device GET", (h, q = "") => accountDeviceReq({ request: new Request("https://stewardmd.in/api/account/device" + q, { headers: h }), env })],
     ["nmc-search GET", (h, q = "") => nmcSearchReq({ request: new Request("https://stewardmd.in/api/nmc-search?q=sharma" + (q ? "&" + q.slice(1) : ""), { headers: h }), env })],
-    ["queue orgs GET", (h, q = "") => queueReq({ request: new Request("https://stewardmd.in/api/queue/orgs" + q, { headers: h }), env })],
     ["ai explain POST", (h, q = "") => aiReq({ request: new Request("https://stewardmd.in/api/ai/explain" + q, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, h), body: "{}" }), env, params: { path: ["explain"] }, waitUntil: () => {} })],
     ["prep explain POST", (h, q = "") => prepExplainPost({ request: new Request("https://stewardmd.in/api/prep/explain" + q, { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, h), body: "{}" }), env, waitUntil: () => {} })],
     ["prep session POST", (h, q = "") => prepSessionPost({ request: new Request("https://stewardmd.in/api/prep/session" + q, { method: "POST", headers: Object.assign({ Origin: "https://stewardmd.in", "Content-Type": "application/json" }, h), body: "{}" }), env })],
@@ -328,6 +327,22 @@ test("9) env.APPCHECK_EMERGENCY_OFF=1 disables App Check ONLY and NEVER bypasses
   assert.equal(rNone.status, 401, "emergency App Check kill-switch must NEVER let unauthenticated request through");
   const rReal = await accountDeviceReq({ request: new Request("https://stewardmd.in/api/account/device", { headers: { Authorization: "Bearer " + realTok } }), env });
   assert.equal(rReal.status, 200, "emergency App Check kill-switch allows real authenticated user without App Check");
+});
+
+test("10) queue: a browser with a verified sign-in passes without App Check; nobody else does", async () => {
+  resetAppCheckJwksCache();
+  const env = makeEnv(), realTok = await mintFb(), anonTok = await mintFb({ firebase: { sign_in_provider: "anonymous" } });
+  const call = (path, headers = {}, method = "GET") => queueReq({ request: new Request("https://stewardmd.in/api/queue/" + path, { method, headers, body: method === "POST" ? "{}" : undefined }), env });
+  const gated = async (r) => r.status === 403 && (await r.clone().json()).error === "appcheck_required";
+  assert.equal(await gated(await call("orgs", { Authorization: "Bearer " + realTok })), false, "verified account");
+  assert.equal(await gated(await call("orgs")), true, "no credential");
+  assert.equal(await gated(await call("orgs", { Authorization: "Bearer " + anonTok })), true, "anonymous");
+  assert.equal(await gated(await call("orgs", { "X-Staff-Token": "forged.token" })), true, "forged staff token");
+  assert.equal(await gated(await call("timeline")), true, "a signed-link route without its token");
+  // Routes with their own proof reach their own checks.
+  for (const [path, method] of [["auth/pin", "POST"], ["auth/email", "POST"], ["payment-callback/x", "POST"], ["ward/document-file?t=bad", "GET"], ["portal?t=bad", "GET"], ["display?t=bad", "GET"], ["vaccines", "GET"]]) {
+    assert.equal(await gated(await call(path, {}, method)), false, path);
+  }
 });
 
 test.after(() => { globalThis.fetch = realFetch; });

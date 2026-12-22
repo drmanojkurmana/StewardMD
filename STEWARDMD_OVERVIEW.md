@@ -14,7 +14,7 @@ Every distinct feature area found in the codebase, what a clinician does with it
 
 | Module | What a clinician does with it | Key files |
 |---|---|---|
-| **Core app shell / auth** | Signs in (Google, Apple, email+OTP, guest, tester login), gets a doctor-verification check (NMC/State register cross-check), gets a universal `SMD-XXXXXX` StewardMD ID | `index.html`, `app.js`, `home.js`, `native-auth.js`, `email-auth.js`, `verify.js`, `steward-id*.js`, `app-check-init.js`, `id-token.js` |
+| **Core app shell / auth** | Signs in (Google, Apple, email+OTP, guest), gets a doctor-verification check (NMC/State register cross-check), gets a universal `SMD-XXXXXX` StewardMD ID | `index.html`, `app.js`, `home.js`, `native-auth.js`, `email-auth.js`, `verify.js`, `steward-id*.js`, `app-check-init.js`, `id-token.js` |
 | **Clinical calculators** | Runs any of 420 named bedside scores/calculators (MELD, SOFA, CHA₂DS₂-VASc, etc.) | `calculators.js`, `calc-links.js` |
 | **Drug interaction checker** | Checks a patient's med list against 330 interaction rules over ~1,452 drugs | `interactions.js`, `interaction-rules.js` |
 | **Scan-Meds / Drug Index** | Looks up a drug/brand, scans a prescription photo, browses formulary A–Z or by class, works offline (downloaded SQLite DB) | `medlist.js`, `offline-db.js`, `api.js`, `kb/ai/drug-fuzzy.js`, Cloudflare Worker `worker/src/` |

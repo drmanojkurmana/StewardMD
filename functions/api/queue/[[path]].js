@@ -251,6 +251,7 @@ import { legalView, validateStateConfig, stateConfigFor } from "../../_wardsynq/
 import { controlledSet, isControlledDrug, regimeOf, quarantineRefusal, estimateRefusal } from "../../_wardsynq/controlled-drugs.js";
 import { imagingStudies } from "../../_wardsynq/imaging-viewer.js";
 import { imagingSeries, imagingInstance } from "../../_wardsynq/dicom-viewer.js";
+import { imagingAiResults, imagingAiReport } from "../../_wardsynq/imaging-ai.js";
 import { protocolContext, recordProtocol } from "../../_wardsynq/radiology-protocol.js";
 import { imagingWorklist } from "../../_wardsynq/dicom.js";
 /* TASK 8: the governed AI layer over the clinical record. Distinct from the MaiK product routes
@@ -1045,6 +1046,18 @@ async function documentStorageProbe(env) {
   return result;
 }
 
+/* Routes that run before staff authentication because each carries its own proof (PIN or password with lockouts, a
+ * signed link or ticket token, a gateway signature, a connector key) or serves only public data. Their callers are
+ * browsers, patients and other servers, none of which can attest. Keep this in step with the routes above resolveActor. */
+function queueSelfProved(method, seg, sub, url) {
+  const t = !!url.searchParams.get("t");
+  if (method === "POST") return (seg === "auth" && (sub === "pin" || sub === "email" || sub === "mfa"))
+    || seg === "payment-callback" || seg === "nhcx-callback" || seg === "lab-connector" || (seg === "tele" && sub === "room");
+  if (method !== "GET") return false;
+  return (seg === "ward" && sub === "document-file") || seg === "portal" || (seg === "tele" && sub === "wait") || seg === "lab-connector"
+    || ((seg === "timeline" || seg === "live" || seg === "display") && t) || seg === "branding" || seg === "vaccines";
+}
+
 export async function onRequest(context) {
   const __t0 = Date.now();
   const { request, env } = context;
@@ -1091,9 +1104,11 @@ export async function onRequest(context) {
   const _trustedOps = tokenMatch(_adminTok, env.UPDATES_ADMIN_TOKEN)
     || tokenMatch(_adminTok, env.VERIFY_ADMIN_TOKEN)
     || !!(await cfAccessEmail(request, env));
-  if (!_trustedOps) {
+  if (!_trustedOps && !queueSelfProved(method, seg, sub, url)) {
+    /* A browser (WardSynQ) cannot produce an App Check token, so a caller this router can already name passes: a verified
+     * non-anonymous account or a live staff session. No credential, or an anonymous one, is still refused. */
     const acErr = await requireAppCheck(request, env);
-    if (acErr) {
+    if (acErr && !(await resolveActor(request, env).catch(() => null))) {
       const h = new Headers(acErr.headers);
       const cors = corsHeaders(request);
       Object.keys(cors).forEach((k) => h.set(k, cors[k]));
@@ -2159,6 +2174,9 @@ export async function onRequest(context) {
         /* The in-app viewer (dicom-viewer.js): the study's series and each image, proxied from the hospital's
          * archive. Looking at a study is reading the chart, so it is the same bar as the link above. */
         "imaging-series": CAPS.EMR_VIEW, "imaging-instance": CAPS.EMR_VIEW,
+        /* PACS-AI model results (imaging-ai.js): reading the AI draft is reading the chart;
+         * filing it as the preliminary report is the reporter's act, like report-imaging. */
+        "imaging-ai-results": CAPS.EMR_VIEW, "imaging-ai-report": CAPS.LAB_RESULT,
         /* TASK 8. ASKING reads the chart and writes no clinical content, so it is emr.view - the same
          * capability that reads the record it summarises, and no wider. REVIEWING is emr.treat:
          * accepting a drafted note puts an unsigned note on the chart, which is a clinical act, and
@@ -4586,6 +4604,15 @@ export async function onRequest(context) {
         const r = await imagingInstance(request, env, { ...deps, studyId: url.searchParams.get("studyId") || "", seriesUid: url.searchParams.get("seriesUid") || "", sopUid: url.searchParams.get("sopUid") || "" });
         if (!r.ok) return json(r, r.status || 502, request);
         return new Response(r.bytes, { status: 200, headers: Object.assign({ "Content-Type": r.contentType, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" }, corsHeaders(request)) });
+      }
+      if (sub === "imaging-ai-results" && method === "GET") {
+        const r = await imagingAiResults(request, env, { ...deps, studyId: url.searchParams.get("studyId") || "" });
+        return json(r, r.ok ? 200 : (r.status || 502), request);
+      }
+      if (sub === "imaging-ai-report" && method === "POST") {
+        const r = await imagingAiReport(request, env, { ...deps, studyId: body.studyId, serviceRequestId: body.serviceRequestId,
+          formFCheck: (sr, modality, texts) => formFGate(deps, sr, modality, texts) });
+        return json(r, r.ok ? 200 : (r.status || 502), request);
       }
       if (sub === "report-imaging" && method === "POST") {
         const r = await reportImaging(request, env, { ...deps, serviceRequestId: body.serviceRequestId, findings: body.findings, impression: body.impression, status: body.status, modality: body.modality, critical: !!body.critical, reportedAt: body.reportedAt, idempotencyKey: body.idempotencyKey || null,

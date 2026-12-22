@@ -18,7 +18,7 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   `SMD_LOADER.during`), `endolab-model.js` (routes, steering, loops, sphincters, comfort, landmarks, cases, scoring;
   pure, node-testable), `endolab-render.js` (Canvas 2D endoscopic view: lumen rings, folds, rugae, vessels, residue,
   blood, retroflexion, lesions by class; also `drawOverlay` for the 3D view), `endolab-gl.js` (the 3D view, raw WebGL 1,
-  no libraries), `endolab.js` (screens: hub, run, debrief, quick classify), `endolab.css`.
+  no libraries), `endolab-gl-1.js` (the same view before `edl72`, for rollback), `endolab.js` (screens: hub, run, debrief, quick classify), `endolab.css`.
   All root files, so `scripts/build-www.sh` copies them with no change. Cache token `edl2` in the loader and index.html.
 - **3D view (`endolab-gl.js`):** a tube mesh rebuilt every frame (about 6,400 vertices, about 3 ms in node) at fixed
   places along the route, placed with `ringCentre` and `ringRadius` so it lands where `project()` says (the tap test is
@@ -205,6 +205,34 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   cut-outs of the module's own sprite (no `mix-blend-mode: screen`, which hid the colon on white). Icons are Material
   Symbols (`icon()`), not ▶ ✓ ›. Check: `test/run-endovision-ui.mjs` (workflow `endovision-ui.yml`, phone + iPad, light +
   dark, contrast, pictures, overflow; before pictures from main printed into the log).
+
+## 3D models rebuilt (`edl72`, 2026-12-22)
+
+Owner asked for an audit of the 3D models (average 4.5/10), then for the best they can be. `endolab-gl.js` was rewritten; the
+engine from before is `endolab-gl-1.js` (`ENDOLAB_GL1`). **Rollback:** `localStorage.smd_endolab_models = "0"`; "Earlier look"
+and `smd_endolab_real = "0"` use it too. Git tag `recovery/endolab-pre-models3d`. Remove the old file once the owner approves.
+
+- **No model files.** Every shape is built in code, because the wall moves (breathing, air, peristalsis) and lesions move with it.
+- **Growths (`growth()`, `shape()`):** polyps (all seven Paris types), ulcers, the papilla and the ileocaecal valve are each ONE
+  surface that starts on the wall, wears the wall's colour and normal at its rim, and rises or sinks from there. The wall behind is
+  cut away. Shapes are built once per lesion and cached. A new lesion type needs a profile, not new drawing code.
+- **Same polyp in both views:** over real video, `view.overlay()` draws only the growth on clear glass, lit to match the frame
+  (`matchLight`, `toneAt`), and `endolab-live.js` adds its contact shadow. If it cannot draw, the painted polyp returns.
+- **Colour is measured:** one colour per region fitted to real frames by `scripts/endolab-tissue-fit.py`. Change `TISSUE` from that
+  script, not by eye.
+- **Real tissue on every wall:** `wall-colon`, `wall-gastric`, `wall-squamous`, `wall-duodenum` (.jpg) are surface detail quilted from the
+  credited HyperKvasir pictures by `scripts/endolab-wall-tiles.py`, used at two scales. The first version had drawn detail only, and a
+  blind review scored it below the old view for realism ("plastic, no vessels"). Do not go back to drawn mucosa.
+- **Light:** worked out for a fisheye lens (`WIDE`), falling off steeply, with a real exposure meter (`exposure()`): it meters the
+  scene, holds the mean brightness of real frames of that region (`aim()`), and guards the highlights.
+- **Wet glints and creases** come from two pattern tiles made in code at start (`makeTiles`, about 35 ms on the owner's Mac).
+- **Larynx:** a plate across the pharynx (`buildLarynx`). Its outer edge is the wall's own ring and its inner edge the ring of the
+  tube behind it. Keep both, or a black gap opens as the scope comes near.
+- **Checks:** `test/endolab.test.mjs` (hidden steps in the wall, rims on the wall, distinct Paris outlines, `smoothstep` edges in order,
+  rollback) and `node test/run-endolab-models.mjs <folder> [old]` for the real screens.
+- **Los Angeles C** was drawn as separate streaks (that is grade B) in both the 3D and 2D views. It is now joined across folds, and a
+  test holds all four grades to the definition.
+- **Not done:** no phone test (speed, heat, older Android), no gastroenterologist's review. The draft mark stays.
 
 ## Therapy lab (edl66)
 
