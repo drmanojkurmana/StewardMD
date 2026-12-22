@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(import.meta.dirname, "..");
 const rj = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
 const tj = fs.readFileSync(path.join(ROOT, "research-screen-topic.js"), "utf8");
 const idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");

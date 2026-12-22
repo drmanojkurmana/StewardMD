@@ -80,7 +80,7 @@
 
   function isNetworkErr(err) {
     if (!err) return false;
-    return err.code === "network" || err.status === 0 || /network|failed to fetch|offline|econnrefused|timeout/i.test(String(err.message || ""));
+    return err.code === "network" || err.status === 0 || err.name === "TypeError" || /network|offline|timeout/i.test(String(err.message || ""));
   }
 
   function normaliseSearchError(err) {
@@ -118,7 +118,7 @@
       "#researchMD .rmd-nv-abstract-clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }",
       "#researchMD .rmd-nv-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }",
       "#researchMD .rmd-nv-added { font: 600 12.5px var(--rmd-f); color: var(--rmd-acc); }",
-      "#researchMD .rmd-novelty-screen .rmd-btn, #researchMD .rmd-novelty-screen label.rmd-btn { min-height: 40px; border-radius: 999px; }",
+      "#researchMD .rmd-novelty-screen .rmd-btn, #researchMD .rmd-novelty-screen label.rmd-btn { min-height: 44px; border-radius: 999px; }",
       "#researchMD .rmd-novelty-screen .rmd-btn:focus-visible { outline: 2px solid var(--rmd-acc, #1b41bf); outline-offset: 2px; }",
       "#researchMD .rmd-novelty-screen input[type=text], #researchMD .rmd-novelty-screen select, #researchMD .rmd-novelty-screen textarea { min-height: 44px; width: 100%; box-sizing: border-box; border-radius: 10px; }"
     ].join("\n");

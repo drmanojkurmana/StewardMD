@@ -101,7 +101,7 @@
       "@media (max-width: 767px) { #researchMD .rmd-img-stage { max-height: none; overflow: visible; } }",
       "#researchMD .rmd-img-canvas { display: block; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; max-width: 100%; height: auto; }",
       "#researchMD .rmd-img-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }",
-      "#researchMD .rmd-img-tool { min-height: 40px; min-width: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 600 13px var(--rmd-f); cursor: pointer; }",
+      "#researchMD .rmd-img-tool { min-height: 44px; min-width: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 600 13px var(--rmd-f); cursor: pointer; }",
       "#researchMD .rmd-img-tool-active { border-color: var(--rmd-acc); background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
       "#researchMD .rmd-img-check { list-style: none; margin: 6px 0 0; padding: 0; }",
       "#researchMD .rmd-img-check li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rmd-line); min-height: 40px; }",
@@ -115,7 +115,7 @@
       "#researchMD .rmd-img-thumbname { font: 600 12.5px/1.3 var(--rmd-f); color: var(--rmd-ink); word-break: break-word; }",
       "#researchMD .rmd-img-thumbmeta { font: 400 11.5px var(--rmd-f); color: var(--rmd-mut); margin-top: 2px; }",
       "#researchMD .rmd-img-thumbactions { display: flex; gap: 6px; margin-top: 6px; }",
-      "#researchMD .rmd-images-screen .rmd-btn, #researchMD .rmd-images-screen label.rmd-btn { min-height: 40px; border-radius: 999px; }",
+      "#researchMD .rmd-images-screen .rmd-btn, #researchMD .rmd-images-screen label.rmd-btn { min-height: 44px; border-radius: 999px; }",
       "#researchMD .rmd-images-screen input[type=text], #researchMD .rmd-images-screen select, #researchMD .rmd-images-screen textarea { min-height: 44px; width: 100%; box-sizing: border-box; border-radius: 10px; }"
     ].join("\n");
     D.head.appendChild(s);

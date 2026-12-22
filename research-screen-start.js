@@ -669,7 +669,7 @@
       "#researchMD .rmd-plan-topbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; background: var(--rmd-panel); border: 1px solid var(--rmd-line); border-radius: var(--rmd-r-card, 16px); padding: 10px 14px; }",
       "#researchMD .rmd-plan-topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }",
       "#researchMD .rmd-plan-topbar-title { font: 700 15px/1.25 var(--rmd-f); color: var(--rmd-ink); margin: 0; }",
-      "#researchMD .rmd-plan-save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; height: 40px; padding: 0 14px; white-space: nowrap; }",
+      "#researchMD .rmd-plan-save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; height: 44px; padding: 0 14px; white-space: nowrap; }",
       "#researchMD .rmd-plan-warn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 8px 0; padding: 8px 10px; }",
       "#researchMD .rmd-plan-warn-row details { flex: 1 1 170px; min-width: 0; font-size: 12.5px; line-height: 1.35; }",
       "#researchMD .rmd-plan-warn-row summary { cursor: pointer; font-weight: 600; color: var(--rmd-ink); }",
@@ -825,7 +825,7 @@
     if (st.ssUsingExamples) {
       h.push('    <div class="rmd-banner rmd-banner-warn rmd-plan-warn-row" role="status" id="rmdSsExampleBanner" data-rmd-ss-example-banner="1">');
       h.push('      <details><summary>Example starting values shown (tap to read)</summary><p>Not your study data. Replace and confirm every number using a similar published study or your pilot before saving.</p></details>');
-      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="ss-confirm-examples" style="min-height:36px;white-space:nowrap;">Confirm values</button>');
+      h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="ss-confirm-examples" style="min-height:44px;white-space:nowrap;">Confirm values</button>');
       h.push('    </div>');
     }
 

@@ -337,7 +337,7 @@
       "#researchMD .rmd-casefile-screen .rmd-how summary::-webkit-details-marker { display: none; }",
       "#researchMD .rmd-casefile-screen .rmd-how p { margin: 4px 0 0; color: var(--rmd-mut); }",
       "#researchMD .rmd-cf-patients { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }",
-      "#researchMD .rmd-cf-patient { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 600 13.5px var(--rmd-f); cursor: pointer; }",
+      "#researchMD .rmd-cf-patient { min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rmd-line); background: var(--rmd-panel); color: var(--rmd-ink); font: 600 13.5px var(--rmd-f); cursor: pointer; }",
       "#researchMD .rmd-cf-patient-active { border-color: var(--rmd-acc); background: var(--rmd-acc-soft); color: var(--rmd-acc); }",
       "#researchMD .rmd-cf-timeline { list-style: none; margin: 8px 0 0; padding: 0; }",
       "#researchMD .rmd-cf-tl-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--rmd-line); }",
@@ -350,7 +350,7 @@
       "#researchMD .rmd-cf-invremove { grid-column: 1 / -1; justify-self: start; }",
       "#researchMD .rmd-cf-savestatus { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); margin: 6px 0 0; }",
       /* Shared base only forces 44px targets at iPad width and skips date inputs; scope phone fixes here. */
-      "#researchMD .rmd-casefile-screen .rmd-btn, #researchMD .rmd-casefile-screen label.rmd-btn { min-height: 40px; border-radius: 999px; }",
+      "#researchMD .rmd-casefile-screen .rmd-btn, #researchMD .rmd-casefile-screen label.rmd-btn { min-height: 44px; border-radius: 999px; }",
       "#researchMD .rmd-casefile-screen input[type=text], #researchMD .rmd-casefile-screen input[type=number], #researchMD .rmd-casefile-screen input[type=date], #researchMD .rmd-casefile-screen select, #researchMD .rmd-casefile-screen textarea { min-height: 44px; width: 100%; box-sizing: border-box; border-radius: 10px; }",
       "#researchMD .rmd-casefile-screen input[type=date] { border: 1px solid var(--rmd-line); padding: 9px 10px; font: 400 14px var(--rmd-f); color: var(--rmd-ink); background: var(--rmd-panel); }",
       "@media (min-width: 900px) {",

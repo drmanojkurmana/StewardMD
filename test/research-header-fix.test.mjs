@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(import.meta.dirname, "..");
 const rj = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
 
 test("hdrfix1: back button cannot be squashed by the global search-button tagger", () => {

@@ -1759,6 +1759,7 @@
       st.iecStatus = null;
       st.iecRef = "";
       st.mcEntry = null;
+      st.pubConsent = null;
       st.prereqsChecked = false;
     }
     st.projectId = newPid;
@@ -1808,7 +1809,8 @@
       var pStudies = SMD.api ? SMD.api.request("GET", base + "/studies?limit=100").catch(function () { return null; }) : Promise.resolve(null);
       var pIec = readStoreRec(activeProjectId(), mpid, "iec", "iec");
       var pMc = readStoreRec(activeProjectId(), mpid, "masterchart", "chart");
-      return Promise.all([pMan, pVers, pRuns, pStudies, pIec, pMc]);
+      var pConsent = readStoreRec(activeProjectId(), mpid, "pubconsent", "confirmed");
+      return Promise.all([pMan, pVers, pRuns, pStudies, pIec, pMc, pConsent]);
     }).then(function (res) {
       if (!res || mySeq !== seq) { clearMyLoadTimer(); return; }
       clearMyLoadTimer();
@@ -1822,12 +1824,19 @@
       st.iecStatus = String((iecRes && iecRes.status) || "none").toLowerCase();
       st.iecRef = String((iecRes && iecRes.reference) || "").replace(/^\s+|\s+$/g, "");
       st.mcEntry = mcRes || readLocalMasterChartEntry(activeProjectId(), mpid) || null;
+      st.pubConsent = (res && res[6]) || null;
       st.prereqsChecked = true;
       st.serverRuns[st.projectId] = (runsRes && runsRes.runs) || [];
       st.serverStudies[st.projectId] = (studiesRes && studiesRes.studies) || [];
       if (manRes && manRes.manuscript) {
         manuscriptMissing[mpid] = false;
         st.manuscript = manRes.manuscript;
+        /* Case reports list saved sections only, so offer the unwritten ones too. */
+        if (isCaseProject(proj) && !isDemoProject(proj)) {
+          var tplSecs = defaultManuscript(st.projectId).sections;
+          for (var tsi = 0; tsi < tplSecs.length; tsi++) if (!findSectionById(tplSecs[tsi].id)) st.manuscript.sections.push(tplSecs[tsi]);
+          st.manuscript.sections = sortSections(st.manuscript.sections);
+        }
         var localHydrate = localManuscript(st.projectId);
         var srvWords = wordCount((st.manuscript.sections || []).map(function (sx) { return (sx && sx.text) || ""; }).join(" "));
         var locWords = localHydrate && Array.isArray(localHydrate.sections)
@@ -4260,6 +4269,15 @@
     var exact = findSectionById(id);
     if (exact) return exact;
     if (!st.manuscript || !st.manuscript.sections) return null;
+    /* The list shows every standard section, saved or not. Falling back to the
+     * first saved one here made "Abstract" open, and overwrite, Results. */
+    var tpl = defaultManuscript(st.projectId).sections;
+    for (var i = 0; i < tpl.length; i++) {
+      if (tpl[i].id !== id) continue;
+      var fresh = { id: tpl[i].id, heading: tpl[i].heading, level: 1, text: "" };
+      st.manuscript.sections = sortSections(st.manuscript.sections.concat([fresh]));
+      return fresh;
+    }
     return st.manuscript.sections[0] || null;
   }
 
@@ -6134,10 +6152,11 @@
     var footerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
       '<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="9026"/></w:tabs><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="CBD5E1"/></w:pBdr></w:pPr>' +
-      '<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">Created using </w:t></w:r>' +
+      /* Journals get a page number only, no product line. */
+      (extras.submissionMode ? "" : '<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">Created using </w:t></w:r>' +
       '<w:r><w:rPr><w:b/><w:sz w:val="16"/><w:color w:val="1E40AF"/></w:rPr><w:t>ResearchMD</w:t></w:r>' +
       '<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">  |  Powered by </w:t></w:r>' +
-      '<w:r><w:rPr><w:b/><w:sz w:val="16"/><w:color w:val="045B43"/></w:rPr><w:t>StewardMD</w:t></w:r>' +
+      '<w:r><w:rPr><w:b/><w:sz w:val="16"/><w:color w:val="045B43"/></w:rPr><w:t>StewardMD</w:t></w:r>') +
       '<w:r><w:tab/></w:r>' +
       '<w:r><w:rPr><w:sz w:val="16"/><w:color w:val="64748B"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r>' +
       '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>' +
@@ -7990,7 +8009,40 @@
     return String(cand || (activeProj && (activeProj.studyType || activeProj.study_type)) || "Original Research");
   }
 
-  function evaluateSubmissionReadiness(man, proj, submissionMode) {
+  function readSubmissionDetails(proj) {
+    var ids = [proj && proj.serverId, proj && proj.id], i, d;
+    for (i = 0; i < ids.length; i++) {
+      if (!ids[i]) continue;
+      try { d = JSON.parse(localStorage.getItem("smd_rmd_subpack_v1_" + ids[i]) || "null"); } catch (e) { d = null; }
+      if (d && typeof d === "object") return d;
+    }
+    return {};
+  }
+
+  /* Ethics, Consent, Master chart, Run and Submit answers count once: the final
+   * gate reads them here instead of asking the doctor to type them again. */
+  function withStudyRecords(man, proj, records) {
+    var rec = records || { iec: { status: st.iecStatus, reference: st.iecRef }, consent: st.pubConsent, chart: st.mcEntry };
+    var out = extendPlain(man || {}, {});
+    var d = readSubmissionDetails(proj);
+    var iecSt = String((rec.iec && rec.iec.status) || "none").toLowerCase();
+    var iecRef = String((rec.iec && rec.iec.reference) || "").trim();
+    var rows = rec.chart && !rec.chart.sample && Array.isArray(rec.chart.rows) ? rec.chart.rows : [];
+    var run = latestRun() || (rec.runs && rec.runs[0]) || (st.serverRuns[st.projectId] || [])[0] || null;
+    var sha = SMD.phase1 && SMD.phase1.getSha256;
+    if (d.authors) out.authors = String(d.authors).split(/[,;\n]/).map(function (a) { return a.trim(); }).filter(Boolean);
+    if (d.affiliations) out.affiliations = d.affiliations;
+    if (d.corresponding) out.correspondingEmail = d.corresponding;
+    if (iecSt === "waiver") out.iecWaiver = true;
+    if (iecSt === "approved" && iecRef && !(SMD.isJunkIecRef && SMD.isJunkIecRef(iecRef))) out.iecReference = iecRef;
+    if ((rec.consent && rec.consent.date) || d.consent === "obtained") out.consentObtained = true;
+    if (d.consent === "waived" || d.consent === "none") out.consentNotNeeded = true;
+    if (!out.datasetHash && sha && rows.length) out.datasetHash = sha(JSON.stringify(rows));
+    if (!out.datasetHash && sha && run && run.result) out.datasetHash = sha(JSON.stringify(run.result));
+    return out;
+  }
+
+  function evaluateSubmissionReadiness(man, proj, submissionMode, records) {
     var pObjGate = proj || (SMD.store && typeof SMD.store.getProject === "function" ? SMD.store.getProject(st.projectId) : (SMD.store && typeof SMD.store.getActiveProject === "function" ? SMD.store.getActiveProject() : null)) || {};
     var prereqBlock = manuscriptStudyDataBlock(pObjGate);
     if (!SMD.gates || typeof SMD.gates.evaluateManuscript !== "function") {
@@ -8006,6 +8058,10 @@
     var acMod = acadMod();
     var manPid = (pObj && (pObj.id || pObj.serverId)) || st.projectId || "";
     var acMeta = (acMod && typeof acMod.readMeta === "function") ? acMod.readMeta(manPid) : null;
+    if (!isDemo) {
+      mObj = withStudyRecords(mObj, pObj, records);
+      if (mObj.iecReference) acMeta = extendPlain(acMeta || {}, { approvalNo: mObj.iecReference });
+    }
     var isThesisMode = readThesisMode(manPid) === true || !!(mObj && mObj._fromThesis) || /thesis/i.test(String(pObj.studyType || pObj.study_type || ""));
     var activeOpt = getActiveDraftOption();
     var artType = resolveSafeArticleType(mObj, null, pObj, activeOpt);
@@ -8110,16 +8166,18 @@
       },
       academicMeta: acMeta || {},
       isThesisMode: isThesisMode,
-      requireEthicsCheck: !isDemo && !mObj.iecWaiver,
-      requireConsentCheck: !isDemo && !isSr && (!mObj.iecWaiver || isCase),
-      requireDatasetTraceability: !isDemo,
+      requireEthicsCheck: !isDemo && !isSr && !mObj.iecWaiver && !(isCase && !isCaseSeriesProject(pObj)),
+      requireConsentCheck: !isDemo && !isSr && (isCase || (!mObj.iecWaiver && !mObj.consentNotNeeded)),
+      /* A single case report has no dataset to trace. */
+      requireDatasetTraceability: !isDemo && !(isCase && !isCaseSeriesProject(pObj)),
       datasetHash: mObj.datasetHash || "",
       datasetStats: mObj.datasetStats || null,
       identifierVerificationLog: mObj.identifierVerificationLog,
       requireIdentifierVerification: !isDemo && isSr,
       prosperoId: mObj.prosperoId || "",
       prosperoVerificationLog: mObj.prosperoVerificationLog,
-      requireProsperoVerification: !isDemo && isSr,
+      /* Registration can honestly be absent; it is checked only when an ID is claimed. */
+      requireProsperoVerification: !isDemo && isSr && !!mObj.prosperoId,
       expectedAuthors: authTxt,
       requireSearchExportIntegrity: !isDemo && isSr,
       sentinelIdentifiers: mObj.sentinelIdentifiers || (mObj.srSearchLog && mObj.srSearchLog.sentinelIdentifiers) || null,
@@ -8136,7 +8194,9 @@
       screeningRecords: mObj.screeningRecords,
       screeningProvenance: mObj.screeningProvenance || null,
       sentinelLock: mObj.sentinelLock || null,
-      requirePrismaRecordDerivation: !isDemo && isSr,
+      /* Reviews done in the app get PRISMA counts from the server's stored records
+       * (Submit checks them); this gate is for evidence files attached by hand. */
+      requirePrismaRecordDerivation: !isDemo && isSr && !!(mObj.searchExports || mObj.screeningRecords),
       consentObtained: mObj.consentObtained === true ? true : (mObj.consentObtained === false ? false : undefined),
       iecWaiver: !!mObj.iecWaiver,
       resultsObj: resultsObj
@@ -8817,6 +8877,89 @@
     };
   }
 
+  /* Runs fn as if this project were open here, then puts the screen state back,
+   * so Submit can use these checks without touching an open draft. */
+  function withSubmitState(man, proj, records, fn) {
+    var r = records || {};
+    var next = {
+      projectId: proj.id, manuscript: man, iecStatus: String((r.iec && r.iec.status) || "none").toLowerCase(),
+      iecRef: String((r.iec && r.iec.reference) || "").trim(), mcEntry: r.chart || null, pubConsent: r.consent || null, prereqsChecked: true
+    };
+    var prev = {}, k;
+    for (k in next) { prev[k] = st[k]; st[k] = next[k]; }
+    if (r.runs && r.runs.length) st.serverRuns[proj.id] = r.runs;
+    try { return fn(); } finally { for (k in prev) st[k] = prev[k]; }
+  }
+
+  function evaluateForSubmit(man, proj, records) {
+    return withSubmitState(man, proj, records, function () { return evaluateSubmissionReadiness(man, proj, true, records); });
+  }
+
+  /* Core parts every paper of this kind must have, in plain words. */
+  function missingPaperParts(man, proj) {
+    var need = isCaseProject(proj) ? [["abstract", "Abstract"], ["introduction", "Introduction"], ["casePresentation", "Case Presentation"], ["discussion", "Discussion"]]
+      : [["abstract", "Abstract"], ["introduction", "Introduction"], ["methods", "Methods"], ["results", "Results"], ["discussion", "Discussion"]];
+    var secs = (man && man.sections) || [], out = [], i, j, hit;
+    for (i = 0; i < need.length; i++) {
+      hit = false;
+      for (j = 0; j < secs.length; j++) {
+        if ((secs[j].id === need[i][0] || String(secs[j].heading || "").toLowerCase() === need[i][1].toLowerCase()) && String(secs[j].text || "").trim()) hit = true;
+      }
+      if (!hit) out.push(need[i][1]);
+    }
+    if (!((man && man.references) || []).length) out.push("References");
+    return out;
+  }
+
+  /* One ZIP a doctor can upload from. Every statement is the author's own text. */
+  function buildSubmissionZip(man, proj, records, opts) {
+    var d = opts.details || {};
+    var full = withSubmitState(man, proj, records, function () { return withStudyRecords(man, proj, records); });
+    var font = SMD.pdfDoc && typeof SMD.pdfDoc.ensureKannadaFontBytes === "function" ? SMD.pdfDoc.ensureKannadaFontBytes().catch(function () { return null; }) : Promise.resolve(null);
+    return Promise.all([collectDocxExtras(full, proj), font]).then(function (got) {
+      return withSubmitState(full, proj, records, function () {
+        var stop = evaluateSubmissionReadiness(full, proj, true, records);
+        if (!stop.ok) throw new Error(stop.red[0].message);
+        if (findUnresolvedTokens(full).length) throw new Error("Some results in the manuscript are not filled in yet. Open Manuscript and fix them first.");
+        var SUB = G.SMD_RESEARCH_SUBMISSION;
+        var isCase = isCaseProject(proj);
+        var review = isSrProjectForPo(proj);
+        var consentText = isCase ? "Written consent for publication was obtained from the patient or a legal representative."
+          : (d.consent === "obtained" ? "Written informed consent was obtained from participants."
+            : (d.consent === "waived" ? "The ethics committee waived participant consent." : (d.consent === "none" ? "No participant consent was needed because the records or responses were anonymous." : "")));
+        var ethics = extendPlain(opts.ethics || {}, consentText ? { consent: consentText } : {});
+        if (review) ethics = "This review used published reports only. No patients were contacted and no individual patient records were used.";
+        else if (ethics.notRequired) ethics = [ethics.reason, consentText].filter(Boolean).join(" ");
+        else if (!ethics.number && isCase) ethics = consentText;
+        var decl = SUB.declarations({ funding: d.funding, conflicts: d.conflicts, ethics: ethics, dataAvailability: d.dataAvailability, aiUse: d.aiUse });
+        var hasDecl = (full.sections || []).some(function (x) { return /declaration|funding|competing|conflict/i.test(String(x.id) + " " + String(x.heading)) && String(x.text || "").trim(); });
+        if (!hasDecl) full = extendPlain(full, { sections: (full.sections || []).concat([{ id: "declarations", heading: "Declarations", level: 1, text: "Author contributions: " + d.credit + "\n" + decl.text }]) });
+        var reg = records.registration && (records.registration.ctriNumber || records.registration.number);
+        var title = effectiveManTitle(full) || full.title || proj.title;
+        var letter = SUB.coverLetter({
+          title: title, journal: opts.journal, date: new Date().toISOString().slice(0, 10), editor: "Editor-in-Chief",
+          studyType: proj.studyType || "", registration: reg || "", authors: d.authors, corresponding: d.corresponding, declarations: decl.text
+        });
+        var plain = { submissionMode: true, suppressDisclosure: true, academicStyle: { suppressDisclosure: true } };
+        var enc = new G.TextEncoder();
+        function doc(name, heading, text) { return { name: name, data: buildDocxBytes({ title: heading, sections: [{ id: "body", heading: "", text: text }] }, plain) }; }
+        var extras = applyThesisInstitutionalExtras(full, proj, extendPlain(got[0] || {}, { submissionMode: true, suppressDisclosure: true }));
+        extras.academicStyle = extendPlain(extras.academicStyle || {}, { suppressDisclosure: true });
+        var files = [
+          { name: "1-manuscript.docx", data: buildDocxBytes(full, extras) },
+          { name: "2-manuscript.pdf", data: buildPdfBytesFromManuscript(full, extendPlain(extras, { forPdf: true })) },
+          doc("3-title-page.docx", "Title page", ["Title: " + title, "Authors: " + d.authors, "Affiliations: " + d.affiliations, "Corresponding author: " + d.corresponding, "Study type: " + (proj.studyType || ""), "Author contributions: " + d.credit].join("\n\n")),
+          doc("4-cover-letter.docx", "Cover letter", letter.body.replace(/\n/g, "\n\n")),
+          doc("5-statements.docx", "Statements", decl.text.replace(/\n/g, "\n\n"))
+        ];
+        if (opts.checklistCsv) files.push({ name: "6-reporting-checklist.csv", data: enc.encode("\ufeff" + opts.checklistCsv) });
+        var list = files.map(function (f) { return f.name; }).join("\n");
+        files.push({ name: "READ-ME-FIRST.txt", data: enc.encode("Journal: " + opts.journal + "\n\nUpload these files on the journal's website. ResearchMD has not sent them anywhere.\n\n" + list + "\n\nRead every file once before you upload it.\n") });
+        return { filename: SMD.p2.fileSlug(title, "manuscript") + "-submission-package.zip", bytes: zipStore(files), files: files };
+      });
+    });
+  }
+
   function exportSubmissionPackage(container) {
     var store = SMD.store;
     var proj = store ? (typeof store.getProject === "function" ? store.getProject(st.projectId) : (typeof store.getActiveProject === "function" ? store.getActiveProject() : null)) : null;
@@ -8828,26 +8971,9 @@
       render(container);
       return Promise.resolve(false);
     }
-    var knP = (SMD.pdfDoc && typeof SMD.pdfDoc.ensureKannadaFontBytes === "function")
-      ? SMD.pdfDoc.ensureKannadaFontBytes().catch(function () { return null; })
-      : Promise.resolve(null);
-    return Promise.all([collectDocxExtras(man, proj), knP]).then(function (pair) {
-      var pkg = buildSubmissionPackageData(man, proj, pair[0] || {});
-      SMD.screens.manuscript._lastPackage = pkg;
-      var bundleJson = JSON.stringify({
-        coverLetter: pkg.coverLetter,
-        declarations: pkg.declarations,
-        checklistSummary: pkg.checklistSummary,
-        reproducibilitySupplement: pkg.reproducibilitySupplement,
-        datasetHash: pkg.datasetHash
-      }, null, 2);
-      SMD.p2.downloadBytes(pkg.filenamePrefix + "-submission.pdf", pkg.submissionPdfBytes, "application/pdf", man.title);
-      SMD.p2.downloadBytes(pkg.filenamePrefix + "-submission-package.json", new G.TextEncoder().encode(bundleJson), "application/json", man.title);
-      st.exportNotice = "Exported Clean Submission Package (unbranded Submission PDF, Cover Letter, Declarations, Checklist, and SHA-256 Reproducibility Supplement).";
-      st.exportNoticeKind = "info";
-      render(container);
-      return pkg;
-    });
+    /* Submit holds the statements, checklist and the ZIP, so there is one package. */
+    if (SMD.navigate) SMD.navigate("ready", {});
+    return Promise.resolve(true);
   }
 
   function computeManuscriptPreflight(man) {
@@ -11012,6 +11138,15 @@
         }
         acSaveMod.writeMeta(qPid, acCur);
       }
+      /* The same three answers feed Submit, so they are typed once. */
+      var subPid = curProj && (curProj.serverId || curProj.id);
+      if (subPid) {
+        var subD = readSubmissionDetails(curProj);
+        if (authEl && authEl.value.trim()) subD.authors = authEl.value.trim();
+        if (affEl && affEl.value.trim()) subD.affiliations = affEl.value.trim();
+        if (emailEl && emailEl.value.trim()) subD.corresponding = emailEl.value.trim();
+        try { localStorage.setItem("smd_rmd_subpack_v1_" + subPid, JSON.stringify(subD)); } catch (eSub) {}
+      }
       saveLocalManuscript(activeProjectId() || st.projectId, manObj);
       return manObj;
     }
@@ -12233,6 +12368,9 @@
     buildSubmissionPackageData: buildSubmissionPackageData,
     exportSubmissionPackage: exportSubmissionPackage,
     _evaluateSubmissionReadiness: evaluateSubmissionReadiness,
+    _evaluateForSubmit: evaluateForSubmit,
+    _buildSubmissionZip: buildSubmissionZip,
+    _missingPaperParts: missingPaperParts,
     _manuscriptStudyDataBlock: manuscriptStudyDataBlock,
     _saveLocalManuscript: saveLocalManuscript,
     _reRender: function () { if (lastContainer) render(lastContainer); },

@@ -112,7 +112,7 @@
       "#researchMD .rmd-ctri-screen .rmd-how p { margin: 5px 0 0; color: var(--rmd-mut); }",
       "#researchMD .rmd-ctri-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }",
       "@media (max-width: 359px) { #researchMD .rmd-ctri-row2 { grid-template-columns: 1fr; } }",
-      "#researchMD .rmd-ctri-screen .rmd-btn { min-height: 40px; border-radius: 999px; }",
+      "#researchMD .rmd-ctri-screen .rmd-btn { min-height: 44px; border-radius: 999px; }",
       "#researchMD .rmd-ctri-screen input, #researchMD .rmd-ctri-screen select { min-height: 44px; width: 100%; box-sizing: border-box; border-radius: 10px; }"
     ].join("\n");
     D.head.appendChild(s);
