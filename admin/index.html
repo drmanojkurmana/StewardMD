@@ -632,10 +632,19 @@
 
       <div class="pane" id="pane-audit" data-need-auth>
         <div class="card"><b>Screenshot &amp; Recording Guard</b><button class="ghost" id="capReload" style="float:right">Refresh</button>
-          <p class="hint">App-wide screen-recording ban &amp; screenshot limit (20/day). Turn OFF temporarily during debugging; turns back ON immediately with no app rebuild.</p>
+          <p class="hint">Screen-recording ban &amp; daily screenshot allowance: <b>20/day in PrepNucleus, 10/day in other modules</b>. Turn OFF temporarily during debugging; turns back ON immediately with no app rebuild.</p>
           <div style="display:flex;align-items:center;gap:10px;margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
             <b id="capBanState" style="flex:1">Ban: checking…</b>
             <button class="ghost" id="capBanToggle" disabled>…</button>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 14px">
+            <b>Give a user screenshot permission</b>
+            <p class="hint" style="margin:4px 0 8px">Grant one doctor unlimited screenshots, or custom daily limits. Applies on their next app open / refresh. Leave a limit blank to keep the default (PrepNucleus 20, other 10).</p>
+            <label for="capPermEmail">User email</label><input id="capPermEmail" type="email" placeholder="doctor@example.com">
+            <div class="chk" style="margin:8px 0"><input id="capPermUnlimited" type="checkbox"><label for="capPermUnlimited">Unlimited screenshots</label></div>
+            <div class="row"><div><label for="capPermPrep">PrepNucleus / day</label><input id="capPermPrep" type="number" min="0" step="1" placeholder="20"></div><div><label for="capPermOther">Other modules / day</label><input id="capPermOther" type="number" min="0" step="1" placeholder="10"></div></div>
+            <button class="ghost" id="capPermGrant" style="margin-top:10px">Give permission</button>
+            <div class="msg" id="capPermMsg"></div><div id="capPermList"></div>
           </div>
           <label for="capDay">Date (UTC)</label><input id="capDay" type="date" style="max-width:200px">
           <div class="msg" id="capMsg"></div><div id="capList"></div>
@@ -1670,16 +1679,18 @@
       if(typeof x.d.banEnabled==="boolean"){ capBanEnabled=x.d.banEnabled; capRenderSwitch(); }
       var users=Array.isArray(x.d.users)?x.d.users:[];
       var flagged=Number(x.d.flaggedCount||0);
-      say("capMsg",flagged?"err":"",""+users.length+" user(s) on "+day+" · "+flagged+" flagged (>20 screenshots or recording).");
+      say("capMsg",flagged?"err":"",""+users.length+" user(s) on "+day+" · "+flagged+" flagged (over PrepNucleus 20/day or other-module 10/day allowance, or recording).");
       el.innerHTML=users.length?users.map(function(u){
         var badge=u.flagged?'<span class="hi" style="margin-left:8px">FLAGGED</span>':'';
-        return '<div class="item"><div class="title">'+esc(u.email||u.name||u.uid)+badge+'</div><div class="body">Screenshots: <b>'+esc(u.screenshots)+'</b> / '+esc(x.d.limit||20)+' · Recording attempts: <b>'+esc(u.recordings)+'</b></div><div class="meta">'+esc(u.uid)+' · Last: '+esc(u.lastAt?new Date(u.lastAt).toLocaleString():"—")+'</div></div>';
+        var perm=u.permission?(u.permission.unlimited?' · <b>Permission: unlimited</b>':' · <b>Permission: Prep '+(u.permission.prepLimit==null?20:u.permission.prepLimit)+'/day, other '+(u.permission.otherLimit==null?10:u.permission.otherLimit)+'/day</b>'):'';
+        var give=u.email?'<button class="ghost" data-capgive="'+esc(u.email)+'" style="float:right;padding:6px 10px">Give permission</button>':'';
+        return '<div class="item">'+give+'<div class="title">'+esc(u.email||u.name||u.uid)+badge+'</div><div class="body">PrepNucleus screenshots: <b>'+esc(u.screenshotsPrep||0)+'</b> / 20 · Other modules: <b>'+esc(u.screenshotsOther||0)+'</b> / 10 · Recording attempts: <b>'+esc(u.recordings)+'</b>'+perm+'</div><div class="meta">'+esc(u.uid)+' · Last: '+esc(u.lastAt?new Date(u.lastAt).toLocaleString():"—")+'</div></div>';
       }).join(""):'<p class="hint">No screenshot or recording events recorded for '+esc(day)+'.</p>';
     }).catch(function(){ say("capMsg","err","Could not load screenshot counts."); });
   }
   if($("capBanToggle"))$("capBanToggle").onclick=function(){
     var next=!capBanEnabled;
-    var msg=next?"Turn ON the app-wide screen-recording ban and 20/day screenshot limit?":"Turn OFF the screen-recording ban for debugging? Remember to turn it back ON when done.";
+    var msg=next?"Turn ON the screen-recording ban and screenshot allowance (PrepNucleus 20/day, other modules 10/day)?":"Turn OFF the screen-recording ban for debugging? Remember to turn it back ON when done.";
     if(!confirm(msg))return;
     $("capBanToggle").disabled=true;
     api("/api/capture-event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"set_ban",enabled:next})}).then(function(x){
@@ -1687,9 +1698,46 @@
       else { $("capBanToggle").disabled=false; say("capMsg","err","Could not update switch: "+(x.d&&x.d.error||x.s)); }
     }).catch(function(){ $("capBanToggle").disabled=false; say("capMsg","err","Sign in as owner first."); });
   };
-  if($("capReload"))$("capReload").onclick=capLoad;
+  if($("capReload"))$("capReload").onclick=function(){capLoad();capPermLoad();};
+  function capPermLoad(){
+    var el=$("capPermList"); if(!el)return;
+    api("/api/capture-event?mode=permissions").then(function(x){
+      if(x.s!==200){ el.innerHTML='<p class="hint">Could not load permissions.</p>'; return; }
+      var ps=Array.isArray(x.d.permissions)?x.d.permissions:[];
+      el.innerHTML=ps.length?ps.map(function(u){
+        var what=u.unlimited?"Unlimited screenshots":("PrepNucleus "+(u.prepLimit==null?20:u.prepLimit)+"/day · Other "+(u.otherLimit==null?10:u.otherLimit)+"/day");
+        return '<div class="item"><button class="ghost" data-caprevoke="'+esc(u.id)+'" style="float:right;padding:6px 10px">Revoke</button><div class="title">'+esc(u.email||u.uid||u.id)+'</div><div class="body">'+esc(what)+'</div><div class="meta">Granted '+(u.updatedAt?esc(new Date(u.updatedAt).toLocaleString()):"—")+'</div></div>';
+      }).join(""):'<p class="hint">No user has extra screenshot permission yet.</p>';
+      el.querySelectorAll("[data-caprevoke]").forEach(function(b){ b.onclick=function(){
+        if(!confirm("Revoke screenshot permission for "+b.getAttribute("data-caprevoke")+"? They return to PrepNucleus 20/day, other modules 10/day."))return;
+        api("/api/capture-event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"remove_permission",email:b.getAttribute("data-caprevoke")})}).then(function(y){
+          say("capPermMsg",y.s===200?"ok":"err",y.s===200?"Permission revoked.":"Could not revoke: "+(y.d&&y.d.error||y.s)); capPermLoad(); capLoad();
+        });
+      };});
+    }).catch(function(){ el.innerHTML='<p class="hint">Could not load permissions.</p>'; });
+  }
+  if($("capPermGrant"))$("capPermGrant").onclick=function(){
+    var email=($("capPermEmail").value||"").trim();
+    if(!email){ say("capPermMsg","err","Enter the user's email first."); return; }
+    var body={action:"set_permission",email:email,unlimited:$("capPermUnlimited").checked,
+      prepLimit:$("capPermPrep").value===""?null:Number($("capPermPrep").value),
+      otherLimit:$("capPermOther").value===""?null:Number($("capPermOther").value)};
+    $("capPermGrant").disabled=true;
+    api("/api/capture-event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(x){
+      $("capPermGrant").disabled=false;
+      if(x.s===200&&x.d.ok){ say("capPermMsg","ok","Permission given to "+email+". It applies on their next app open."); capPermLoad(); capLoad(); }
+      else say("capPermMsg","err","Could not give permission: "+(x.d&&x.d.error||x.s));
+    }).catch(function(){ $("capPermGrant").disabled=false; say("capPermMsg","err","Sign in as owner first."); });
+  };
+  document.addEventListener("click",function(e){
+    var b=e.target&&e.target.closest?e.target.closest("[data-capgive]"):null;
+    if(!b)return;
+    $("capPermEmail").value=b.getAttribute("data-capgive");
+    $("capPermEmail").scrollIntoView({behavior:"smooth",block:"center"});
+    $("capPermEmail").focus();
+  });
   if($("capDay"))$("capDay").onchange=capLoad;
-  function auditLoad(){capLoad();var seq=++auditSeq;auditRows=[];$("auditList").textContent="";say("auditMsg","","Loading activity…");api("/api/ai/admin/audit").then(function(x){if(seq!==auditSeq||!(auth&&auth.currentUser))return;if(x.s!==200){say("auditMsg","err",forbid(x));return;}auditRows=Array.isArray(x.d.audit)?x.d.audit:[];auditRender();say("auditMsg","","Showing "+auditRows.length+" recorded changes.");}).catch(function(){if(seq===auditSeq)say("auditMsg","err","Activity could not be loaded. Try Refresh.");});}
+  function auditLoad(){capLoad();capPermLoad();var seq=++auditSeq;auditRows=[];$("auditList").textContent="";say("auditMsg","","Loading activity…");api("/api/ai/admin/audit").then(function(x){if(seq!==auditSeq||!(auth&&auth.currentUser))return;if(x.s!==200){say("auditMsg","err",forbid(x));return;}auditRows=Array.isArray(x.d.audit)?x.d.audit:[];auditRender();say("auditMsg","","Showing "+auditRows.length+" recorded changes.");}).catch(function(){if(seq===auditSeq)say("auditMsg","err","Activity could not be loaded. Try Refresh.");});}
   $("auditReload").onclick=auditLoad;$("auditFilter").oninput=auditRender;
   function cfgSyncFields(){try{var c=JSON.parse($("cfgJson").value);$("cfgMaintenance").checked=!!(c.maintenance&&c.maintenance.on);$("cfgMaintenanceMessage").value=c.maintenance&&c.maintenance.message||"";$("cfgMinimumBuild").value=c.minBuild==null?"":c.minBuild;$("cfgUpgradeUrl").value=c.upgradeUrl||"";}catch(e){}}
   function cfgFieldsToJson(){try{var c=JSON.parse($("cfgJson").value);if(!c||Array.isArray(c)||typeof c!=="object")throw new Error("object required");c.maintenance={on:$("cfgMaintenance").checked,message:$("cfgMaintenanceMessage").value};c.minBuild=$("cfgMinimumBuild").value===""?0:Number($("cfgMinimumBuild").value);c.upgradeUrl=$("cfgUpgradeUrl").value;$("cfgJson").value=JSON.stringify(c,null,2);say("cfgMsg","","Unsaved changes. Review and save to apply.");}catch(e){say("cfgMsg","err","Fix the advanced JSON before changing these controls.");cfgSyncFields();}}
