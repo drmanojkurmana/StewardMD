@@ -2,7 +2,9 @@
  *   node scripts/wa-templates.mjs                 print what would be submitted (no network)
  *   node scripts/wa-templates.mjs --status        list each template's review status
  *   node scripts/wa-templates.mjs --submit        submit the ones Meta does not have yet
- * Needs META_WA_TOKEN (whatsapp_business_management) and WABA_ID (WhatsApp Business account id) in the environment. */
+ * Needs META_WA_TOKEN (whatsapp_business_management) and WABA_ID (WhatsApp Business account id) in the environment.
+ * Templates marked existing (smd_otp, already APPROVED) are never resubmitted. smd_staff_ambulance was
+ * deleted in Meta for carrying patient data; the generic case-reference version here is safe to resubmit. */
 import { WA_TEMPLATES, META_API_VERSION } from "../functions/_followcare_whatsapp.js";
 
 export function templateBody(t) {
@@ -29,6 +31,7 @@ async function main(mode) {
   const have = {};
   for (const t of (await call(`${url}?fields=name,status,language,rejected_reason&limit=200`)).data) if (t.language === "en") have[t.name] = t;
   for (const t of all) {
+    if (t.existing && mode === "--submit") { console.log(t.name, "already in Meta, skipped"); continue; }
     const h = have[t.name];
     if (h || mode === "--status") { console.log(t.name, h ? h.status : "NOT SUBMITTED", h && h.status === "REJECTED" ? h.rejected_reason : ""); continue; }
     try { console.log(t.name, "submitted:", (await call(url, { method: "POST", body: JSON.stringify(templateBody(t)) })).status); }

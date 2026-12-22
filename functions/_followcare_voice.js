@@ -274,11 +274,11 @@ export async function notifyAmbulance(env, ep, settings, info) {
     + "Case: " + ep.episodeId + "\n"
     + "Time: " + new Date(now).toISOString();
   // WhatsApp, and the SMS that backs it up, carry no patient details (owner 2026-12-22: PHI).
-  const at = new Date(now).toISOString(), hospital = ep.hospitalId || "not recorded";
+  const at = new Date(now).toISOString();
   const body = amb.method === "whatsapp"
-    ? "AMBULANCE REQUESTED - StewardMD FollowCare\nHospital: " + hospital + "\nCase: " + ep.episodeId + "\nTime: " + at + "\nPlease contact the hospital now for the patient details and respond."
+    ? "AMBULANCE REQUESTED - StewardMD FollowCare\nCase: " + ep.episodeId + "\nTime: " + at + "\nPlease open FollowCare now for the details and respond."
     : full;
-  const res = await sendToNumber(env, amb.phone, body, amb.method, { key: "staff_ambulance", slots: [hospital, ep.episodeId, at] });
+  const res = await sendToNumber(env, amb.phone, body, amb.method, { key: "staff_ambulance", slots: [ep.episodeId, at] });
   await audit(env, { hospitalId: ep.hospitalId, episodeId: ep.episodeId, actor: "voice", action: "ambulance_requested", meta: { delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed"), method: amb.method } });
   return { ok: !!res.ok, delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed") };
 }

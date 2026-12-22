@@ -162,7 +162,7 @@ test("ambulance alert by WhatsApp: no patient name, phone or problem, in the mes
   const r = await V.notifyAmbulance({ ...ENV, WA_ON: "1" }, await getEpisode(ENV, "ep_wa"), { ambulance: { enabled: true, phone: "918888888888", method: "whatsapp" } }, { problem: "breathing difficulty", nowMs: NOW });
   assert.equal(r.ok, true, "WhatsApp refused, SMS took over");
   assert.equal(waCalls.length, 1); assert.equal(smsCalls.length, 1);
-  assert.deepEqual(waCalls[0].wa, { key: "staff_ambulance", slots: ["H1", "ep_wa", new Date(NOW).toISOString()] });
+  assert.deepEqual(waCalls[0].wa, { key: "staff_ambulance", slots: ["ep_wa", new Date(NOW).toISOString()] });
   assert.doesNotMatch(JSON.stringify([waCalls, smsCalls]), /Ravi|9876543210|breathing/);
 });
 
