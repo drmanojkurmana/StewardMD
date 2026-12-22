@@ -260,7 +260,7 @@
       mark(m.index, m.index + m[0].length);
     }
     // Compact age+sex "72F", "65m", "18yr m", "44 male", and "72 year old".
-    re = /\b(\d{1,3})\s?(?:yrs?|yo|years?)?\s?\/?\s?(m|f|male|female)\b(?![a-z\/])/g;
+    re = /\b(\d{1,3})\s?(?:yrs?|yo|years?)?\s?\/?\s?(m|f|male|female|man|woman)\b(?![a-z\/])/g;
     while ((m = re.exec(low))) {
       if (isTaken(m.index)) continue;
       var a = parseFloat(m[1]);
@@ -355,7 +355,9 @@
     // 5. Usable values: present + current, one distinct value per field, else ambiguous.
     var usable = {}, ambiguous = [], seen = {};
     records.forEach(function (r) {
-      var ok = (r.assertion === "present" && r.time_context === "current") || (r.assertion === "absent" && typeof r.value === "boolean");
+      // Age and sex do not go stale: "66 year old man, prior stroke" is still 66 and male (iPhone 2026-12-23).
+      var ok = (r.assertion === "present" && r.time_context === "current") || (r.assertion === "absent" && typeof r.value === "boolean") ||
+        (r.assertion === "historical" && (r.field === "age_years" || r.field === "sex") && !FIRST_PERSON_READING.test(low));
       if (!ok) return;
       if (!seen[r.field]) { seen[r.field] = r; return; }
       if (String(seen[r.field].value) !== String(r.value)) seen[r.field] = "AMBIGUOUS";

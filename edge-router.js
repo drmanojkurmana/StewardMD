@@ -315,7 +315,9 @@
     if (/^(patient|pt|pts|my|this|a|an|the|for|in|on)$/i.test(words[0] || "")) return null;   // a case, not a named calculator
     // The rest must read as findings: a value, a "Name:" label, or a word of the calculator's own inputs.
     var inputs = lower(JSON.stringify(c.inputs || [])), rest = lower(words.slice(used).join(" ") + " " + lead.slice(head.length));
-    if (/^\s*\d+(?:\.\d+)?\b/.test(rest) && (rest.match(/\d+(?:\.\d+)?/g) || []).length === 1) return null;   // "gcs 8 intubate?": the score is given
+    // "gcs 8 intubate?": the score is given. "cha2ds2-vasc 66 man heart failure" is an age plus findings.
+    var findingWords = /\b(?:m|f|male|female|man|woman|yo|yrs?|years?)\b/.test(rest) || rest.split(/[^a-z]+/).some(function (w) { return w.length >= 4 && inputs.indexOf(w) > -1; });
+    if (/^\s*\d+(?:\.\d+)?\b/.test(rest) && (rest.match(/\d+(?:\.\d+)?/g) || []).length === 1 && !findingWords) return null;
     if (!label && rest.trim() && !/\d/.test(rest) && !rest.split(/[^a-z]+/).some(function (w) { return w.length >= 4 && inputs.indexOf(w) > -1; })) return null;
     // "on aspirin" is a HAS-BLED finding; a drug next to any other calculator is a dosing question.
     try { if (G.SMD_DRUGLINK && G.SMD_DRUGLINK.drugsIn(s).length && !DRUG_INPUT.test(JSON.stringify(c.inputs || []))) return null; } catch (e) {}
