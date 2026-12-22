@@ -1701,7 +1701,7 @@
     summaryChip(chips, "duplicate", "Duplicate", (res.duplicates || []).length);
     panel.appendChild(chips);
     panel.appendChild(el("div", { cls: "ml-aside-note",
-      text: "Interaction check is medication-based. Patient-specific kidney function, QTc and electrolytes have not been assessed." }));
+      text: (window.SMD_DRUGS_SAFETY ? SMD_DRUGS_SAFETY.coverageText(SMD_DRUGS_SAFETY.coverage(window.INTERACTION_RULES)) + " " : "") + "Patient context not yet assessed here: kidney function, pregnancy, age, QTc, electrolytes and bleeding risk can change the answer." }));
     if (cov.datasetVersion) panel.appendChild(el("div", { cls: "mlr-dataset-note",
       text: "Interaction dataset " + cov.datasetVersion }));
     main.appendChild(panel);
