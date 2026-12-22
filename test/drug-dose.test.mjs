@@ -155,3 +155,12 @@ test("phone run 2026-12-23: age groups never mix, and a named illness the label 
   assert.doesNotMatch(adult.text, /100 mg\/kg/, "adult card drops child-only rows");
   assert.equal(await D.answer("Ceftriaxone dose meningitis adult", d2), null, "adult card has no meningitis row: the grounded answer runs");
 });
+
+test("child dose: a label's 'Pediatric Use' paragraph is not a dose (iPhone 2026-12-23, ondansetron)", async () => {
+  const gold = JSON.stringify({ dosage: [{ c: "Chemotherapy-induced nausea", d: "8 mg PO 30 min before chemo", r: "Adult" }] });
+  const deps = (ped) => ({ MEDAPI: { searchCompositions: async () => ({ results: [{ composition: "Ondansetron" }] }),
+    structured: async () => ({ found: true, data: { gold, ped_dose: ped } }) } });
+  assert.equal(await D.answer("Ondansetron dose child 18 kg", deps("Pediatric Use The safety and effectiveness of ondansetron have been established in pediatric patients 4 years and older")), null);
+  const r = await D.answer("Ondansetron dose child 18 kg", deps("0.15 mg/kg IV, max 4 mg"));
+  assert.match(r.text, /0\.15 mg\/kg/);
+});
