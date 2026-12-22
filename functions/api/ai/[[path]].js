@@ -40,10 +40,10 @@ import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, im
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
 import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from "../../_maik_proof.js";
-import { fetchEvidencePapers, ABSTRACT_MAX } from "../../_maik_evidence.js";
-import { splitCited, evidenceStrength, answerStrength } from "../../_maik_cite.js";
-import { buildJudge, readJudge, extractQuotePassage, claimNeedsWarn } from "../../_maik_judge.js";
-import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf } from "../../_maik_dose_sources.js";
+import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear } from "../../_maik_evidence.js";
+import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, createDangerFirstFilter } from "../../_maik_cite.js";
+import { buildJudge, readJudge, extractQuotePassage, claimNeedsWarn, pickClosestPassages, passageSentenceKeys, normJudgeText } from "../../_maik_judge.js";
+import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -561,10 +561,17 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
   let didFtFallback = false;
   // lim.filter ({push, flush}, e.g. metaTalkStream): rewrites the text on its way out; `full` is what was sent.
   const filt = lim && lim.filter;
-  function send(controller, t) { if (t) { full += t; controller.enqueue(enc.encode("data: " + JSON.stringify({ delta: t }) + "\n\n")); } }
+  function send(controller, t) {
+    if (!t) return;
+    full += t;
+    controller.enqueue(enc.encode("data: " + JSON.stringify({ delta: t }) + "\n\n"));
+    // Job L point 8: let the caller watch emitted text grow so per-section checking
+    // can start while later sections are still streaming (cite2 live path only).
+    if (lim && typeof lim.onSent === "function") { try { lim.onSent(t, full); } catch (e) {} }
+  }
   /* One exit for every ending — upstream done, idle stall, or total deadline. Always emits a done
    * event and closes, so the client settles deterministically and never waits on a dead socket. */
-  function finish(controller, reason) {
+  async function finish(controller, reason) {
     if (closed) return;
     closed = true;
     if (filt) { try { send(controller, filt.flush()); } catch (e) {} }   // the held-back last line
@@ -581,7 +588,11 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (reason) _tm.endedBy = reason;
     const sMeta = { model: activeModel, firstTokMs: firstTokMs, totalMs: totalMs, fallbackReason: fallbackReason };
     let _extraDone = null;
-    if (!reason && lim && typeof lim.onBeforeDone === "function") {
+    if (!reason && lim && typeof lim.onBeforeDoneAsync === "function") {
+      // Job L point 8: cite2 live checking finishes its last part here, before the
+      // done event, so source numbers ride the done event itself.
+      try { _extraDone = await lim.onBeforeDoneAsync(full, sMeta); } catch (e) {}
+    } else if (!reason && lim && typeof lim.onBeforeDone === "function") {
       try { _extraDone = lim.onBeforeDone(full, sMeta); } catch (e) {}
     }
     const _doneEvt = Object.assign(reason ? { done: true, stalled: true, _t: _tm } : { done: true, _t: _tm }, (_extraDone && typeof _extraDone === "object") ? _extraDone : {});
@@ -627,12 +638,12 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
                 }
               } catch (e) {}
             }
-            finish(controller, Date.now() >= DEADLINE ? "total" : "idle");
+            await finish(controller, Date.now() >= DEADLINE ? "total" : "idle");
             return;
           }
           const { value, done } = raced;
           if (done) {
-            finish(controller, null);
+            await finish(controller, null);
             return;
           }
           buf += dec.decode(value, { stream: true });
@@ -647,7 +658,7 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
         }
       } catch (e) {
         try { reader.cancel(); } catch (e2) {}
-        finish(controller, "error");
+        await finish(controller, "error");
       }
     },
     cancel() { try { reader.cancel(); } catch (e) {} }
@@ -1379,16 +1390,17 @@ function extractCiteKbSources(pkg) {
   if (!pkg || typeof pkg !== "object") return [];
   const byTitle = new Map();
   const order = [];
-  function pushBlock(title, text, kind) {
+  function pushBlock(title, text, kind, ref) {
     const clean = String(text || "").replace(/\s+/g, " ").trim();
     if (clean.length < 8) return;
     const t = String(title || "StewardMD Knowledge Base").trim() || "StewardMD Knowledge Base";
     let entry = byTitle.get(t);
     if (!entry) {
-      entry = { title: t, url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: kind || "kb", _parts: [], _seen: new Set() };
+      entry = { title: t, url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: kind || "kb", _parts: [], _seen: new Set(), _refs: [] };
       byTitle.set(t, entry);
       order.push(entry);
     }
+    if (ref && String(ref).trim() && entry._refs.indexOf(String(ref).trim()) < 0) entry._refs.push(String(ref).trim().slice(0, 160));
     const key = clean.slice(0, 120).toLowerCase();
     if (entry._seen.has(key)) return;
     entry._seen.add(key);
@@ -1405,12 +1417,12 @@ function extractCiteKbSources(pkg) {
       // Distinct refs stay distinct blocks (cleanCiteTitle), but the two raw names doctors
       // saw in the sheet map to their neutral sourceTitle names (Job K step 6); a protocol
       // keeps the protocol's own title.
-      if (p.section === "protocol" && pkg.protocol && pkg.protocol.title) pushBlock(String(pkg.protocol.title).slice(0, 140), p.text, "protocol");
+      if (p.section === "protocol" && pkg.protocol && pkg.protocol.title) pushBlock(String(pkg.protocol.title).slice(0, 140), p.text, "protocol", p.ref);
       else {
         let _t = cleanCiteTitle(src.title, p.ref);
         if (/harrison/i.test(p.ref || "") || /harrison/i.test(_t)) _t = "Standard internal-medicine reference";
         else if (/drug\s*index/i.test(_t)) _t = "StewardMD Drug Index";
-        pushBlock(_t, p.text, "kb");
+        pushBlock(_t, p.text, "kb", p.ref);
       }
     }
   }
@@ -1419,7 +1431,10 @@ function extractCiteKbSources(pkg) {
   // its own block under its own title, so the checker can verify dose figures against them.
   if (pkg.protocol && (pkg.protocol.lines || pkg.protocol.linesText)) {
     const _pl = Array.isArray(pkg.protocol.lines) ? pkg.protocol.lines : String(pkg.protocol.linesText || "").split("\n");
-    const _pt = _pl.map((x) => String(x || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
+    // Separate package items keep their borders when joined (Job L point 5): a line
+    // with no terminator gets one so items do not run together into one block.
+    const _pt = _pl.map((x) => String(x || "").replace(/\s+/g, " ").trim()).filter(Boolean)
+      .map((x) => (/[.!?]$/.test(x) ? x : x + ".")).join(" ");
     if (_pt.length >= 8) pushBlock(String(pkg.protocol.title || "StewardMD clinical protocol").slice(0, 140), _pt, "protocol");
   }
 
@@ -1482,13 +1497,14 @@ function extractCiteKbSources(pkg) {
     pubtype: "",
     pubTypes: [],
     kind: e.kind,
+    refs: (e._refs || []).slice(0, 6),
     text: e._parts.join(" ").slice(0, CITE_SOURCE_MAX)
   })).filter((e) => e.text.length >= 8);
 }
 
 // cite2 /explain sources: numbered KB blocks (full text incl. management/workup passages
 // and stewardship) followed by papers already in hand. Rule text rides in the system prompt.
-export const CITE2_RULE = "SOURCES: put [n] after each claim a source above supports; leave general knowledge unmarked; when sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part.";
+export const CITE2_RULE = "SOURCES: put [n] after each claim a source above supports; leave general knowledge unmarked; when sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. ONE VALUE PER THRESHOLD: give one value for each threshold (dose, rate, cut-off or limit) in an answer; when SOURCES differ, use the named guideline's value, name that guideline, and mention the other value once only. For potassium in DKA use 5.5 mmol/L (JBDS) as the withhold limit. EMERGENCY TOPICS: always include a ### Danger signs section FIRST, before ### Answer, even when it is short.";
 
 // The dose rule rides at the END of the prompt, next to the repeated question (Job K step 4):
 // it is the last thing the model reads before answering. One good and one bad example.
@@ -1496,7 +1512,7 @@ export function buildCite2DoseTail(question, opts) {
   const q = String(question || "").slice(0, 500);
   const unlimited = !!(opts && opts.unlimited);
   return "\n\n=== CLINICIAN QUESTION ===\n" + q +
-    "\nDOSE RULE for this answer: write a dose, rate or threshold (a number with a unit, a target or a cut-off) ONLY when a numbered source above states that figure for that drug or measure, and cite it [n]. Good: \"Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily [n]\" when SOURCES state it. Bad: \"Apixaban 10 mg twice daily\" when no source states it; instead name the drug with no number at all: \"Apixaban, dose: check local protocol\". State each dose once. " +
+    "\nDOSE RULE for this answer: write a dose, rate or threshold (a number with a unit, a target or a cut-off) ONLY when a numbered source above states that figure for that drug or measure, and cite it [n]. Good: \"Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily [n]\" when SOURCES state it. Bad: \"Apixaban 10 mg twice daily\" when no source states it; instead name the drug with no number at all: \"Apixaban, dose: check local protocol\". State each dose once. One value per threshold: when sources differ use the named guideline's value, name it, and mention the other once only (DKA potassium: 5.5 mmol/L, JBDS). " +
     (unlimited
       ? "No statement limit for this answer: Detailed was chosen."
       : "Limit the whole answer to 20 statements at most (each bullet or sentence counts as one), unless Detailed was chosen.");
@@ -1525,7 +1541,9 @@ function pkgAliases(g) {
 function cite2PaperSources(pkg) {
   const g = pkg && Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
   return {
-    kbTopic: g ? String(g.diseaseId || g.name || "") : "",
+    // Search by the matched topic's NAME plus its aliases (Job L point 7); the
+    // diseaseId slug stays available to the resolver as a fallback phrase.
+    kbTopic: g ? String(g.name || g.diseaseId || "") : "",
     aliases: pkgAliases(g),
     question: String((pkg && pkg.question) || "")
   };
@@ -1533,11 +1551,18 @@ function cite2PaperSources(pkg) {
 
 // Assemble judge reply into renumbered 1..n proofSources with excerpted passages only.
 // A sentence may carry up to 3 checked sources; "partial" counts as supported (shown cited).
-function buildCiteResult(units, judgeSources, verdicts) {
+// Readable references (Job L point 5): at most 3 passages per source, no repeats and no
+// overlapping blocks, most-used passages and references first. Evidence strength carries
+// the guideline name/year a KB passage itself states (point 6).
+function buildCiteResult(units, judgeSources, verdicts, opts) {
+  const readable = !!(opts && opts.readable);
   const oldToNew = new Map();
   const proofSources = [];
-  const strengthSources = [];
+  const strengthByNewId = new Map();
   const seenPassages = new Map();
+  const passageCounts = new Map();
+  const shownSentenceKeys = new Map();
+  const supportCounts = new Map();
 
   function ensureId(oldId) {
     let newId = oldToNew.get(oldId);
@@ -1545,8 +1570,17 @@ function buildCiteResult(units, judgeSources, verdicts) {
     const src = judgeSources[oldId - 1];
     newId = proofSources.length + 1;
     oldToNew.set(oldId, newId);
-    const st = evidenceStrength(src);
-    const cleanStrength = st ? st.label : (src.kind === "kb" && isGenericCiteTitle(src.title) ? "StewardMD Knowledge Base" : "");
+    const strengthSrc = {
+      id: newId,
+      title: src.title,
+      pubtype: src.pubtype || "",
+      pubTypes: Array.isArray(src.pubTypes) ? src.pubTypes : [],
+      kind: src.kind || "",
+      refs: readable ? (src.refs || src.ref || "") : "",
+      text: readable ? String(src.text || "").slice(0, 3000) : ""
+    };
+    const st = evidenceStrength(strengthSrc);
+    const cleanStrength = st ? (st.detail ? st.label + " · " + st.detail : st.label) : (src.kind === "kb" && isGenericCiteTitle(src.title) ? "StewardMD Knowledge Base" : "");
     proofSources.push({
       id: newId,
       title: src.title,
@@ -1557,13 +1591,11 @@ function buildCiteResult(units, judgeSources, verdicts) {
       strength: cleanStrength,
       passages: []
     });
-    strengthSources.push({
-      id: newId,
-      title: src.title,
-      pubtype: src.pubtype || "",
-      pubTypes: Array.isArray(src.pubTypes) ? src.pubTypes : []
-    });
+    strengthByNewId.set(newId, strengthSrc);
     seenPassages.set(newId, new Set());
+    passageCounts.set(newId, new Map());
+    shownSentenceKeys.set(newId, new Set());
+    supportCounts.set(newId, 0);
     return newId;
   }
 
@@ -1581,12 +1613,24 @@ function buildCiteResult(units, judgeSources, verdicts) {
         if (newIds.indexOf(newId) < 0) newIds.push(newId);
         const psg = extractQuotePassage(src.text, c.quote || v.quote);
         const target = proofSources[newId - 1];
-        const seenSet = seenPassages.get(newId);
-        if (psg && target && seenSet && !seenSet.has(psg) && target.passages.length < 6) {
-          seenSet.add(psg);
-          target.passages.push({ text: psg });
+        if (!psg || !target) return;
+        const counts = passageCounts.get(newId);
+        const pKey = normJudgeText(psg).slice(0, 200);
+        if (counts && counts.has(pKey)) { counts.set(pKey, counts.get(pKey) + 1); return; }
+        if (!readable) {
+          if (target.passages.length >= 6) return;
+          if (counts) counts.set(pKey, 1);
+          target.passages.push({ text: psg, _key: pKey });
+          return;
         }
+        const shown = shownSentenceKeys.get(newId);
+        const keys = passageSentenceKeys(psg);
+        if (shown && keys.length && keys.some((k) => shown.has(k))) return; // overlapping block: already shown
+        if (counts) counts.set(pKey, 1);
+        if (shown) keys.forEach((k) => shown.add(k));
+        target.passages.push({ text: psg, _key: pKey });
       });
+      newIds.forEach((id) => supportCounts.set(id, (supportCounts.get(id) || 0) + 1));
       const isConflict = v.status === "conflict";
       return {
         text: u.text,
@@ -1605,8 +1649,37 @@ function buildCiteResult(units, judgeSources, verdicts) {
     };
   });
 
+  // Most-used first (cite2 readable references): passages by use count (cap 3 per
+  // source), then references by supporting sentences, renumbered 1..n with sentence
+  // source ids remapped. Flag-off keeps the old first-use order and 6-passage cap.
+  if (!readable) {
+    proofSources.forEach((ps) => { ps.passages = ps.passages.map((p) => ({ text: p.text })); });
+    const strengthSources0 = proofSources.map((ps) => strengthByNewId.get(ps.id)).filter(Boolean);
+    return { sentences, proofSources, strength: answerStrength({ sentences, sources: strengthSources0 }) };
+  }
+  proofSources.forEach((ps) => {
+    const counts = passageCounts.get(ps.id) || new Map();
+    ps.passages = ps.passages
+      .map((p, idx) => ({ p, idx, n: counts.get(p._key) || 1 }))
+      .sort((a, b) => (b.n - a.n) || (a.idx - b.idx))
+      .slice(0, 3)
+      .map((x) => ({ text: x.p.text }));
+  });
+  const ordered = proofSources
+    .map((ps, idx) => ({ ps, idx, n: supportCounts.get(ps.id) || 0 }))
+    .sort((a, b) => (b.n - a.n) || (a.idx - b.idx));
+  const remap = new Map();
+  const strengthSources = [];
+  const finalSources = ordered.map((x, i) => {
+    remap.set(x.ps.id, i + 1);
+    const st = strengthByNewId.get(x.ps.id);
+    if (st) { st.id = i + 1; strengthSources.push(st); }
+    x.ps.id = i + 1;
+    return x.ps;
+  });
+  sentences.forEach((s) => { s.sources = (s.sources || []).map((id) => remap.get(id)).filter(Boolean); });
   const strength = answerStrength({ sentences, sources: strengthSources });
-  return { sentences, proofSources, strength };
+  return { sentences, proofSources: finalSources, strength };
 }
 
 // Run the second-pass citation judge via Runware (Luna, temp 0, JSON, reasoning none) or gen fallback.
@@ -1615,11 +1688,23 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
   opts = opts || {};
   const sents = Array.isArray(sentTexts) ? sentTexts : [];
   if (sents.length > 8) {
-    const mid = Math.ceil(sents.length / 2);
-    const halves = [sents.slice(0, mid), sents.slice(mid)];
-    const outs = await Promise.all(halves.map((h) => runCiteJudge(env, sources, h, opts)));
-    if (!outs[0] || !outs[0].ok || !outs[1] || !outs[1].ok) return { ok: false };
-    return { ok: true, verdicts: outs[0].verdicts.concat(outs[1].verdicts) };
+    // Parts run in parallel (Job L point 8): consecutive statements from the same
+    // streamed section form one part, capped at 8 statements per judge call.
+    const parts = [];
+    let part = [], partSection = null;
+    sents.forEach((s) => {
+      const sec = (s && typeof s === "object" && s.section) || "";
+      if (part.length && (part.length >= 8 || (sec && partSection && sec !== partSection))) { parts.push(part); part = []; partSection = null; }
+      part.push(s);
+      if (!partSection) partSection = sec;
+    });
+    if (part.length) parts.push(part);
+    const outs = await Promise.all(parts.map(async (h) => {
+      const first = await runCiteJudge(env, sources, h, opts);
+      return first && first.ok ? first : runCiteJudge(env, sources, h, opts);   // one retry: a single bad part must not drop the whole check
+    }));
+    if (outs.some((o) => !o || !o.ok)) return { ok: false };
+    return { ok: true, verdicts: outs.reduce((acc, o) => acc.concat(o.verdicts), []) };
   }
   const judge = buildJudge(sources, sentTexts);
   const useRunware = providerOrder(env)[0] === "runware" && runwareAvailable(env);
@@ -1673,6 +1758,94 @@ async function runCiteJudge(env, sources, sentTexts, opts) {
   if (!String(replyText || "").trim()) return { ok: false };
   const verdicts = readJudge(replyText, sources, sentTexts);
   return { ok: true, verdicts };
+}
+
+// Job L point 4 refinement, shared by /cite and the cite2 live-stream done path:
+// 1) repeats inherit their source (free); 2) uncited dose/drug statements are looked
+// up in the owned dose corpus (drug AND condition); 3) only still-marked statements
+// are re-judged once, each against its 3 closest passages. Never throws.
+async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, ctx) {
+  let allJudgeSources = judgeSources;
+  let verdicts = verdictsIn;
+  try {
+    verdicts = inheritRepeatSources(units, verdicts);
+    const needIdx = [];
+    units.forEach((u, i) => {
+      const v = verdicts[i];
+      if ((!v || v.status === "uncited") && claimNeedsWarn(u.checkText || u.text)) {
+        const drugs = drugCanonsOf(u.checkText || u.text);
+        if (drugs.length) needIdx.push(i);
+      }
+    });
+    if (needIdx.length) {
+      const terms = conditionTermsOf(cpkg, ctx.rawQ, ctx.cleanTopic || ctx.pubmedTopic, needIdx.flatMap((i) => drugCanonsOf(units[i].checkText || units[i].text)));
+      const claims = needIdx.map((i) => ({ text: units[i].checkText || units[i].text, drugs: drugCanonsOf(units[i].checkText || units[i].text), terms }));
+      const corpus = await loadOwnedDoseCorpus(cpkg, { env });
+      const groups = findDoseLines(claims, corpus, { perDrug: 6 });
+      const seenSrc = new Set(judgeSources.map((s) => String(s.text || "").toLowerCase().slice(0, 120)));
+      const extras = [];
+      groups.forEach((g) => {
+        const text = g.lines.join(" ").slice(0, 3000);
+        if (!text || seenSrc.has(text.toLowerCase().slice(0, 120))) return;
+        extras.push({ title: g.title, url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: g.kind === "protocol" ? "protocol" : "kb", refs: [], text });
+      });
+      if (extras.length) allJudgeSources = judgeSources.concat(extras);
+    }
+    const markedIdx = [];
+    units.forEach((u, i) => {
+      const v = verdicts[i];
+      if ((!v || v.status === "uncited") && claimNeedsWarn(u.checkText || u.text)) markedIdx.push(i);
+    });
+    if (markedIdx.length) {
+      const unionSources = [];
+      const unionByKey = new Map();
+      const picksByMarked = [];
+      const subUnits = markedIdx.map((i) => {
+        const picks = pickClosestPassages(allJudgeSources, units[i].checkText || units[i].text, 3);
+        const unionIdxs = [];
+        picks.forEach((pk) => {
+          const key = pk.source + "|" + normJudgeText(pk.passage).slice(0, 160);
+          let ui = unionByKey.get(key);
+          if (!ui) {
+            const poolSrc = allJudgeSources[pk.source - 1] || {};
+            unionSources.push({
+              title: poolSrc.title || "", url: poolSrc.url || "", pmid: poolSrc.pmid || "",
+              site: poolSrc.site || "", year: poolSrc.year || "", pubtype: poolSrc.pubtype || "",
+              pubTypes: Array.isArray(poolSrc.pubTypes) ? poolSrc.pubTypes : [],
+              kind: poolSrc.kind || "", refs: poolSrc.refs || poolSrc.ref || "",
+              text: pk.passage
+            });
+            ui = unionSources.length;
+            unionByKey.set(key, ui);
+          }
+          unionIdxs.push(ui);
+        });
+        picksByMarked.push(picks);
+        return Object.assign({}, units[i], { cites: unionIdxs, checkCites: unionIdxs });
+      });
+      if (unionSources.length) {
+        const sub = await runCiteJudge(env, unionSources, subUnits, { gate: ctx.gate, gen: ctx.gen, meta: ctx.meta, tokens: ctx.tokens, recordUsage: ctx.recordUsage });
+        if (sub && sub.ok) {
+          sub.verdicts.forEach((v, k) => {
+            if (!v || v.status === "uncited") return;
+            const pool = (Array.isArray(v.sources) && v.sources.length) ? v.sources : (v.source >= 1 ? [{ source: v.source, quote: v.quote, status: v.status }] : []);
+            const translated = [];
+            pool.forEach((c) => {
+              const picks = picksByMarked[k] || [];
+              const claimed = subUnits[k].checkCites || [];
+              const pos = claimed.indexOf(c.source);
+              const pick = pos >= 0 ? picks[pos] : null;
+              if (pick) translated.push({ source: pick.source, quote: c.quote || "", status: c.status || v.status });
+            });
+            if (translated.length) {
+              verdicts[markedIdx[k]] = { status: v.status, source: translated[0].source, quote: translated[0].quote || "", sources: translated.slice(0, 3) };
+            }
+          });
+        }
+      }
+    }
+  } catch (e) {}
+  return { verdicts, allJudgeSources };
 }
 
 export async function onRequest(context) {
@@ -2506,13 +2679,14 @@ export async function onRequest(context) {
         }
         // cite2: paper fetch starts NOW so the 1.5s cap runs alongside rerank/connect/render;
         // whatever is ready by the prompt build joins the numbered SOURCES, the rest is dropped.
-        let _cite2PapersP = null, _cite2T0 = 0, _cite2Block = "", _cite2Sources = [];
+        let _cite2PapersP = null, _cite2T0 = 0, _cite2Block = "", _cite2Sources = [], _cite2PapersMs = 0;
         if (cite2On && !_imgs.count) {
           _cite2T0 = Date.now();
           const _ps = cite2PaperSources(pkg);
           _cite2PapersP = fetchEvidencePapers(env, _ps.kbTopic, {
             question: _ps.question, kbTopic: _ps.kbTopic, aliases: _ps.aliases,
-            gen: _ps.kbTopic ? undefined : gen, limit: 6, budgetMs: 1500, raceFirst: true
+            gen: _ps.kbTopic ? undefined : gen, limit: 6, budgetMs: 1500, raceFirst: true,
+            kv: usageKv(env), minYear: last10YearMinYear()
           }).catch(() => []);
         }
         // Deterministic, zero-cost lexical re-rank of retrieved evidence before building the prompt.
@@ -2534,6 +2708,7 @@ export async function onRequest(context) {
           const _papers = _wait > 0
             ? await Promise.race([_cite2PapersP, new Promise((res) => setTimeout(() => res(null), _wait))])
             : null;
+          _cite2PapersMs = Date.now() - _cite2T0;
           const _kb = extractCiteKbSources(pkg).slice(0, 8);
           const _paperSrc = ((_papers || []).filter((c) => c && String(c.abstract || "").trim())).slice(0, Math.max(0, 12 - _kb.length)).map((c) => ({
             title: String(c.title || "PubMed reference").slice(0, 200),
@@ -2618,7 +2793,95 @@ export async function onRequest(context) {
           const _streamUsedModel = (_gm && _gm.model) || _streamReqModel || modelId(env);
           const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
           const _canFtFallback = !!(_medFirstTokLimitMs > 0 && _gm && _gm.provider === "runware" && _effFallbackModel);
-          if (up) return withCors(request, streamGeminiToSSE(up, function (full, usage, sMeta) {
+          if (up) {
+            // Job L points 3+8 (cite2 live stream ONLY): Danger signs first via a
+            // section-holding filter, and citation checking starts per completed
+            // section while later sections still stream; the done event then carries
+            // the judge proof (cite2Proof) so the client need not post /cite again.
+            const _gNameLive0 = Array.isArray(pkg.grounding) && pkg.grounding[0] ? String(pkg.grounding[0].name || pkg.grounding[0].diseaseId || "") : "";
+            const _liveCiteOn = cite2On && !_isTier2 && Array.isArray(_cite2Sources) && _cite2Sources.length > 0;
+            const _lj = { queued: [], promises: [], judged: [], secQueued: 0, started: 0, failed: false, lastWordAt: 0, t0: Date.now() };
+            function _ljFlushPart() {
+              if (!_lj.queued.length) return;
+              const part = _lj.queued; _lj.queued = [];
+              _lj.started++;
+              const p = runCiteJudge(env, _cite2Sources, part, { gate, gen, meta: _gm, tokens, recordUsage }).then((out) => {
+                if (out && out.ok) out.verdicts.forEach((v, k) => { if (part[k]) _lj.judged.push({ unit: part[k], verdict: v }); });
+                else _lj.failed = true;
+              }).catch(() => { _lj.failed = true; });
+              _lj.promises.push(p);
+            }
+            const _metaFilt = metaTalkStream({ stripFollowup: !wantFollowups });
+            const _dangerFilt = _liveCiteOn ? createDangerFirstFilter({ emergency: isEmergencyTopic(String(pkg.question || "") + " " + _gNameLive0) }) : null;
+            const _lim = {
+              filter: _dangerFilt ? { push: (t) => _dangerFilt.push(_metaFilt.push(t)), flush: () => { const m = _metaFilt.flush(); return _dangerFilt.push(m) + _dangerFilt.flush(); } } : _metaFilt,
+              idleMs: streamIdleMs(env),
+              totalMs: streamTotalMs(env),
+              model: _streamUsedModel,
+              fallbackModel: _effFallbackModel,
+              firstTokenMs: _canFtFallback ? _medFirstTokLimitMs : 0,
+              onFirstTokenTimeout: _canFtFallback ? async function () {
+                return await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, {
+                  system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true,
+                  model: _effFallbackModel, providers: ["vertex", "developer"], noTier: true, meta: _gm,
+                });
+              } : null,
+              preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm,
+              pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms },
+              onBeforeDone: function (full, sMeta) {
+                const _sTierInfo = _buildTierInfo((sMeta && sMeta.model) || _streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
+                const outDone = Object.assign({}, buildExplainExtras(wantFollowups ? full : stripFollowups(full)).sseExtra, Object.assign({}, _sTierInfo ? { tierInfo: _sTierInfo } : {}, (_sTierInfo && _sTierInfo.note) ? { tierNote: _sTierInfo.note } : {}));
+                return Object.keys(outDone).length ? outDone : null;
+              },
+            };
+            if (_liveCiteOn) {
+              _lim.onSent = function (t, full) {
+                _lj.lastWordAt = Date.now();
+                try {
+                  const secs = splitAnswerSections(full);
+                  const complete = secs.length > 1 ? secs.length - 1 : 0;
+                  while (_lj.secQueued < complete) {
+                    const sec = secs[_lj.secQueued]; _lj.secQueued++;
+                    splitCited(sec.text).slice(0, CITE_MAX_SENTENCES).forEach((u) => _lj.queued.push(u));
+                    if (_lj.queued.length >= 6) _ljFlushPart();
+                  }
+                } catch (e) {}
+              };
+              _lim.onBeforeDoneAsync = async function (full, sMeta) {
+                try {
+                  await Promise.all(_lj.promises);
+                  if (_lj.failed) return null;
+                  const units = splitCited(full).slice(0, CITE_MAX_SENTENCES);
+                  if (!units.length) return null;
+                  const verdicts = units.map(() => ({ status: "uncited", source: 0, quote: "", sources: [] }));
+                  let ptr = 0; const unmatched = [];
+                  units.forEach((u, i) => {
+                    let found = -1;
+                    for (let j = ptr; j < _lj.judged.length; j++) {
+                      const ju = _lj.judged[j].unit;
+                      if (ju.text === u.text && (ju.checkText || "") === (u.checkText || "")) { found = j; break; }
+                    }
+                    if (found >= 0) { verdicts[i] = _lj.judged[found].verdict; ptr = found + 1; } else unmatched.push(i);
+                  });
+                  let finalParts = _lj.started;
+                  if (unmatched.length) {
+                    finalParts++;
+                    const sub = await runCiteJudge(env, _cite2Sources, unmatched.map((i) => units[i]), { gate, gen, meta: _gm, tokens, recordUsage });
+                    if (!sub || !sub.ok) return null;
+                    sub.verdicts.forEach((v, k) => { verdicts[unmatched[k]] = v; });
+                  }
+                  const _g0 = Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
+                  const _topicLive = String((_g0 && (_g0.name || _g0.diseaseId)) || pkg.question || "").replace(/\b\d+(?:\.\d+)?\b/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+                  const refined = await refineCite2Verdicts(env, pkg, units, verdicts, _cite2Sources, { gate, gen, meta: _gm, tokens, recordUsage, rawQ: String(pkg.question || ""), cleanTopic: _topicLive, pubmedTopic: _topicLive });
+                  const built = buildCiteResult(units, refined.allJudgeSources, refined.verdicts, { readable: true });
+                  const _sTierInfo2 = _buildTierInfo((sMeta && sMeta.model) || _streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
+                  const extras = buildExplainExtras(wantFollowups ? full : stripFollowups(full)).sseExtra;
+                  return Object.assign({}, extras, { cite2Proof: true, sentences: built.sentences, proofSources: built.proofSources, strength: built.strength, conflicts: detectThresholdConflicts(units), timings: { papersMs: _cite2PapersMs || 0, judgeMs: Date.now() - _lj.t0, lastWordToNumbersMs: Date.now() - (_lj.lastWordAt || Date.now()), parts: finalParts } }, _sTierInfo2 ? { tierInfo: _sTierInfo2 } : {}, (_sTierInfo2 && _sTierInfo2.note) ? { tierNote: _sTierInfo2.note } : {});
+                } catch (e) { return null; }
+              };
+              delete _lim.onBeforeDone;
+            }
+            return withCors(request, streamGeminiToSSE(up, function (full, usage, sMeta) {
             const _finalModel = (sMeta && sMeta.model) || _streamUsedModel;
             const _sTok = usageTokens({ usage: usage }, sysA.length + grounded.length, full);
             const _sHigh = !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2);
@@ -2639,27 +2902,8 @@ export async function onRequest(context) {
             // already been handed to the client by the time the last token lands (same pattern as the
             // router cache write below, which is why that one has always worked and this one did not).
             if (_ckey && full) { try { context.waitUntil(putCachedAnswer(usageKv(env), _ckey, { text: wantFollowups ? full : stripFollowups(full) }, env)); } catch (e) {} }
-          }, _tUp, {
-            filter: metaTalkStream({ stripFollowup: !wantFollowups }),
-            idleMs: streamIdleMs(env),
-            totalMs: streamTotalMs(env),
-            model: _streamUsedModel,
-            fallbackModel: _effFallbackModel,
-            firstTokenMs: _canFtFallback ? _medFirstTokLimitMs : 0,
-            onFirstTokenTimeout: _canFtFallback ? async function () {
-              return await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, {
-                system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true,
-                model: _effFallbackModel, providers: ["vertex", "developer"], noTier: true, meta: _gm,
-              });
-            } : null,
-            preMs: _tUp - _mark.t0, headMs: _mark.t0 - _reqT0, hm: _hm,
-            pm: { gate: _mark.gate, rerank: _mark.rerank, connect: _mark.connect, prompt: _mark.prompt, cfg: _mark.cfg, qms: _mark.qms },
-            onBeforeDone: function (full, sMeta) {
-              const _sTierInfo = _buildTierInfo((sMeta && sMeta.model) || _streamUsedModel, !!(full && _tierRes && _tierRes.actual === "high" && !_isTier2));
-              const outDone = Object.assign({}, buildExplainExtras(wantFollowups ? full : stripFollowups(full)).sseExtra, Object.assign({}, _sTierInfo ? { tierInfo: _sTierInfo } : {}, (_sTierInfo && _sTierInfo.note) ? { tierNote: _sTierInfo.note } : {}));
-              return Object.keys(outDone).length ? outDone : null;
-            },
-          }));
+          }, _tUp, _lim));
+          }
         }
         let text;
         // Non-stream path (native, or a stream that failed to open): use the SAME full system prompt +
@@ -2714,6 +2958,14 @@ export async function onRequest(context) {
         if (_tier === 2 && body && body.priorLead) text = dropRepeatedLead(text, String(body.priorLead).slice(0, 4000));
         text = scrubMetaTalk(text);   // never "the passage you sent is irrelevant" (2026-09-26); before the cache write
         if (!wantFollowups) text = stripFollowups(text);
+        // Job L point 3 (cite2 only): an emergency topic's Danger signs section is
+        // always present and first, before Answer. Tier-2 detail keeps its shape.
+        if (cite2On && text && !(body && body.tier === 2)) {
+          try {
+            const _gName = Array.isArray(pkg.grounding) && pkg.grounding[0] ? String(pkg.grounding[0].name || pkg.grounding[0].diseaseId || "") : "";
+            text = ensureDangerSignsFirst(text, { emergency: isEmergencyTopic(String(pkg.question || "") + " " + _gName) });
+          } catch (e) {}
+        }
         const _usedModel = (_gm && _gm.model) || _nsReqModel || modelId(env);
         const _totalMs = Date.now() - _t0;
         const _firstTokMs = (_gm && typeof _gm.firstTokMs === "number") ? _gm.firstTokMs : null;
@@ -2789,6 +3041,9 @@ export async function onRequest(context) {
         const rawTopic = String(body.topic || "").slice(0, 200);
         if (firewallBlock(rawQ) || firewallBlock(rawTopic)) return json({ ok: false });
         const cpkg = (body.package && typeof body.package === "object") ? body.package : {};
+        const cite2On = body.cite2 === 1 && String(env.MAIK_CITE2 || "") !== "0";
+        const _citeT0 = Date.now();
+        let _papersMs = 0, _judgeT0 = 0;
 
         // Same rate/budget gate as /explain without counting a question against the doctor's cap.
         const gate = await checkQuota(env, request, "router");
@@ -2806,17 +3061,23 @@ export async function onRequest(context) {
 
         let papers = [];
         if (pubmedTopic || cleanQ) {
+          const _papersT0 = Date.now();
           try {
             const _g0 = Array.isArray(cpkg.grounding) ? cpkg.grounding[0] : null;
+            // Papers arriving after writing still reach the checker here (Job L point 7):
+            // topic NAME plus aliases, guidelines then recent meta-analyses, KV topic cache.
             papers = await fetchEvidencePapers(env, pubmedTopic, {
               question: cleanQ,
-              kbTopic: _g0 ? String(_g0.diseaseId || _g0.name || pubmedTopic) : "",
+              kbTopic: _g0 ? String(_g0.name || _g0.diseaseId || pubmedTopic) : "",
               aliases: pkgAliases(_g0),
               gen: _g0 ? undefined : gen,
               limit: 6,
-              budgetMs: 5000
+              budgetMs: 5000,
+              kv: cite2On ? usageKv(env) : null,
+              minYear: cite2On ? last10YearMinYear() : undefined
             });
           } catch (e) { papers = []; }
+          _papersMs = Date.now() - _papersT0;
         }
         const paperSources = (Array.isArray(papers) ? papers : []).map((c) => {
           const abs = String((c && c.abstract) || "").trim().slice(0, CITE_SOURCE_MAX);
@@ -2858,58 +3119,37 @@ export async function onRequest(context) {
             cacheKey = "maik:cite:v1:" + (await sha256hex(answer.trim() + "|" + stableIds));
             const hit = await store.get(cacheKey, "json");
             if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
-              return json({ ok: true, sentences: hit.sentences, proofSources: hit.proofSources || [], strength: hit.strength || null });
+              const hitPayload = { ok: true, sentences: hit.sentences, proofSources: hit.proofSources || [], strength: hit.strength || null };
+              if (cite2On) {
+                hitPayload.conflicts = Array.isArray(hit.conflicts) ? hit.conflicts : detectThresholdConflicts(units);
+                hitPayload.timings = { papersMs: _papersMs, judgeMs: 0, totalMs: Date.now() - _citeT0 };
+              }
+              return json(hitPayload);
             }
           } catch (e) { cacheKey = null; }
         }
 
+        _judgeT0 = Date.now();
         const jOut = await runCiteJudge(env, judgeSources, units, {
           gate, gen, meta: _gm, tokens, recordUsage
         });
         if (!jOut || !jOut.ok) return json({ ok: false });
 
-        // Job K step 2 (cite2 only): a dose/threshold/named-drug statement still uncited after
-        // the first pass is looked up in what we own (all protocol + drug-index lines naming
-        // that drug AND that condition, at most 6 lines per drug, free-text, no model call).
-        // Found lines join the judge as extra sources and only those sentences are re-judged.
-        // The model's sentence is never deleted or rewritten either way.
+        // Job K step 2 + Job L point 4 (cite2 only), shared with the live done path.
         let allJudgeSources = judgeSources;
         let verdicts = jOut.verdicts;
-        const doseLookupOn = body.cite2 === 1 && String(env.MAIK_CITE2 || "") !== "0";
-        if (doseLookupOn) {
-          try {
-            const needIdx = [];
-            units.forEach((u, i) => {
-              const v = verdicts[i];
-              if ((!v || v.status === "uncited") && claimNeedsWarn(u.checkText || u.text)) {
-                const drugs = drugCanonsOf(u.checkText || u.text);
-                if (drugs.length) needIdx.push(i);
-              }
-            });
-            if (needIdx.length) {
-              const terms = conditionTermsOf(cpkg, rawQ, cleanTopic || pubmedTopic, needIdx.flatMap((i) => drugCanonsOf(units[i].checkText || units[i].text)));
-              const claims = needIdx.map((i) => ({ text: units[i].checkText || units[i].text, drugs: drugCanonsOf(units[i].checkText || units[i].text), terms }));
-              const corpus = await loadOwnedDoseCorpus(cpkg);
-              const groups = findDoseLines(claims, corpus, { perDrug: 6 });
-              const seenSrc = new Set(judgeSources.map((s) => String(s.text || "").toLowerCase().slice(0, 120)));
-              const extras = [];
-              groups.forEach((g) => {
-                const text = g.lines.join(" ").slice(0, 3000);
-                if (!text || seenSrc.has(text.toLowerCase().slice(0, 120))) return;
-                extras.push({ title: g.title, url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: g.kind === "protocol" ? "protocol" : "kb", text });
-              });
-              if (extras.length) {
-                allJudgeSources = judgeSources.concat(extras);
-                const subUnits = needIdx.map((i) => units[i]);
-                const sub = await runCiteJudge(env, allJudgeSources, subUnits, { gate, gen, meta: _gm, tokens, recordUsage });
-                if (sub && sub.ok) sub.verdicts.forEach((v, k) => { verdicts[needIdx[k]] = v; });
-              }
-            }
-          } catch (e) {}
+        if (cite2On) {
+          const refined = await refineCite2Verdicts(env, cpkg, units, verdicts, judgeSources, { gate, gen, meta: _gm, tokens, recordUsage, rawQ, cleanTopic, pubmedTopic });
+          verdicts = refined.verdicts;
+          allJudgeSources = refined.allJudgeSources;
         }
 
-        const result = buildCiteResult(units, allJudgeSources, verdicts);
+        const result = buildCiteResult(units, allJudgeSources, verdicts, { readable: cite2On });
         const payload = { ok: true, sentences: result.sentences, proofSources: result.proofSources, strength: result.strength };
+        if (cite2On) {
+          payload.conflicts = detectThresholdConflicts(units);
+          payload.timings = { papersMs: _papersMs, judgeMs: Date.now() - _judgeT0, totalMs: Date.now() - _citeT0 };
+        }
         if (store && canCache && cacheKey) {
           _later(store.put(cacheKey, JSON.stringify(payload), { expirationTtl: CITE_CACHE_TTL }));
         }

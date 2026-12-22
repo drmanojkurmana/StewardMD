@@ -108,6 +108,7 @@ export function splitCited(md) {
   const out = [];
   let inFence = false;
   let tableHeaders = null;
+  let currentSection = null;
   let pendingLead = null; // dropped lead-in line ("... criteria:") awaiting its fragments
 
   for (let li = 0; li < lines.length; li++) {
@@ -134,7 +135,19 @@ export function splitCited(md) {
       continue;
     }
     tableHeaders = null;
-    if (/^#{1,6}\s+/.test(trimmed) || /^(?:\*\*|__)?Assumed:(?:\*\*|__)?\s/i.test(trimmed) || /^[-*_]{3,}$/.test(trimmed)) continue;
+    if (/^#{1,6}\s+/.test(trimmed)) {
+      // Tag units with the clinical section they belong to (judge parts, Job L point 8).
+      // Only the five known sections tag, so plain headings keep the unit shape unchanged.
+      const hm = /^#{1,6}\s+(.+?)\s*$/.exec(trimmed);
+      const hn = hm ? hm[1].replace(/\*\*|__/g, "").replace(/:\s*$/, "").trim().toLowerCase() : "";
+      if (/^danger\s+signs?$/.test(hn)) currentSection = "Danger signs";
+      else if (/^(?:direct\s+)?answer$/.test(hn)) currentSection = "Answer";
+      else if (/^check\s+first$/.test(hn)) currentSection = "Check first";
+      else if (/^(?:(?:next|management)\s+)?steps$/.test(hn)) currentSection = "Steps";
+      else if (/^(?:do\s+not(?:\s+do)?|avoid)$/.test(hn)) currentSection = "Do not";
+      continue;
+    }
+    if (/^(?:\*\*|__)?Assumed:(?:\*\*|__)?\s/i.test(trimmed) || /^[-*_]{3,}$/.test(trimmed)) continue;
 
     const mBullet = /^(\s*(?:[-*•]|\d+[.)])\s+)/.exec(line);
     const body = (mBullet ? line.slice(mBullet[1].length) : line).replace(/^#+\s*/, "").trim();
@@ -181,6 +194,7 @@ export function splitCited(md) {
       const plain = stripInlineMarkdown(noCites);
       if (!plain || !/[a-z0-9]{2,}/i.test(plain) || isClosingLine(plain) || isHeadingOrLabelOnly(s, plain)) continue;
       const unit = { text: plain, cites, kind: "sentence" };
+      if (currentSection) unit.section = currentSection;
       if (isFragmentUnit(plain)) {
         const rawPrev = out.length && out[out.length - 1].kind === "sentence" ? out[out.length - 1] : null;
         // Join only to a lead-in unit (ends ":") or to a fragment already joined to one;
@@ -201,10 +215,39 @@ export function splitCited(md) {
   return out;
 }
 
+// Guideline bodies named CAPITALS-only in a KB/protocol passage or its own reference list
+// (Job L point 6): "NICE", "JBDS", "ADA"... A lowercase "nice" never counts. The year rides
+// along only when the text or the record's refs actually state it; nothing is invented.
+const GUIDELINE_BODIES = ["NICE", "JBDS", "ADA", "ESC", "GINA", "WHO", "FOGSI", "ICMR", "SSC", "IDSA", "ATS", "KDIGO", "AHA", "ACC", "GOLD", "AASLD", "BTS", "SIGN", "CDC", "USPSTF", "RCOG", "ACOG", "AAP", "SCCM", "ESICM", "CHEST", "ASH", "ISTH", "ASCO", "ESMO", "EASL", "AGA", "ACG", "EULAR", "ACR", "KDOQI", "NTEP", "NVBDCP", "MOHFW", "ERC", "ILCOR"];
+const GUIDELINE_BODY_RE = new RegExp("\\b(" + GUIDELINE_BODIES.join("|") + ")\\b");
+const GUIDELINE_YEAR_AFTER_RE = new RegExp("\\b(" + GUIDELINE_BODIES.join("|") + ")\\b[^.;]{0,40}?\\b((?:19|20)\\d{2})\\b");
+const GUIDELINE_YEAR_BEFORE_RE = new RegExp("\\b((?:19|20)\\d{2})\\b[^.;]{0,30}?\\b(" + GUIDELINE_BODIES.join("|") + ")\\b");
+function guidelineDetailInText(text) {
+  const t = String(text || "");
+  if (!t) return null;
+  let m = GUIDELINE_YEAR_AFTER_RE.exec(t);
+  if (m) return m[1] + " " + m[2];
+  m = GUIDELINE_YEAR_BEFORE_RE.exec(t);
+  if (m) return m[2] + " " + m[1];
+  const ssc = /\bSurviving Sepsis Campaign\b([^.;]{0,40}?)\b((?:19|20)\d{2})\b/.exec(t);
+  if (ssc) return "SSC " + ssc[2];
+  if (/\bSurviving Sepsis Campaign\b/.test(t)) return "SSC";
+  m = GUIDELINE_BODY_RE.exec(t);
+  return m ? m[1] : null;
+}
+function sourceRefTexts(source) {
+  const out = [];
+  const push = (v) => { if (Array.isArray(v)) v.forEach(push); else if (v && String(v).trim()) out.push(String(v)); };
+  push(source.refs); push(source.ref); push(source.refList);
+  if (Array.isArray(source.passages)) source.passages.forEach((p) => { if (p) { push(p.ref); push(p.text); } });
+  return out;
+}
+
 export function evidenceStrength(source) {
   if (!source || typeof source !== "object") return null;
   const title = String(source.title || "");
-  if (/\bstewardmd\b/i.test(title)) return { level: null, label: "StewardMD Knowledge Base" };
+  const isStewardTitle = /\bstewardmd\b/i.test(title);
+  const isKbLike = isStewardTitle || source.kind === "kb" || source.kind === "protocol" || /^(?:stewardmd|clinical reference|standard internal)/i.test(title.trim());
   const ptList = []
     .concat(Array.isArray(source.pubTypes) ? source.pubTypes : (source.pubTypes ? [source.pubTypes] : []))
     .concat(Array.isArray(source.pubtype) ? source.pubtype : (source.pubtype ? [source.pubtype] : []));
@@ -218,6 +261,14 @@ export function evidenceStrength(source) {
     if (/\bcase reports?\b/i.test(ptJoined)) return { level: 5, label: "Case report" };
   }
   if (GUIDELINE_ACRONYMS.test(title) || GUIDELINE_PHRASE_RE.test(title)) return { level: 1, label: "Guideline" };
+  // A KB/protocol passage (or the record's own ref list) naming its guideline counts as
+  // Guideline with that name/year, instead of the generic KB label (Job L point 6).
+  if (isKbLike) {
+    const hay = sourceRefTexts(source).concat([String(source.text || "")]).join(" ");
+    const detail = guidelineDetailInText(hay);
+    if (detail) return { level: 1, label: "Guideline", detail };
+  }
+  if (isStewardTitle) return { level: null, label: "StewardMD Knowledge Base" };
   if (/\breview\b/i.test(ptJoined)) return { level: 4, label: "Review" };
   return null;
 }
@@ -246,4 +297,241 @@ export function answerStrength(result) {
     if (rank < bestRank) { bestRank = rank; bestLabel = st.label; }
   });
   return bestLabel ? { label: bestLabel, counts } : null;
+}
+
+/* ---------- Job L point 2: same measure + same action + two limits = contradiction ---------- */
+const THRESHOLD_MEASURES = [
+  { key: "potassium", display: "potassium", re: /\bpotassium\b|\bk\s*(?:\+|⁺|\+)?(?=\s*(?:>|<|above|below|over|under|more|less|≥|≤))/i },
+  { key: "sodium", display: "sodium", re: /\bsodium\b/i },
+  { key: "glucose", display: "glucose", re: /\bglucose\b|blood sugar/i },
+  { key: "bicarbonate", display: "bicarbonate", re: /\bbicarbonate\b|\bhco3\b/i },
+  { key: "ph", display: "pH", re: /\bph\b/i },
+  { key: "creatinine", display: "creatinine", re: /\bcreatinine\b/i },
+  { key: "calcium", display: "calcium", re: /\bcalcium\b/i },
+  { key: "magnesium", display: "magnesium", re: /\bmagnesium\b/i },
+  { key: "phosphate", display: "phosphate", re: /\bphosphate\b/i },
+  { key: "lactate", display: "lactate", re: /\blactate\b/i },
+  { key: "ketones", display: "ketones", re: /\bketones?\b|beta-hydroxybutyrate|\bbohb\b/i },
+  { key: "haemoglobin", display: "haemoglobin", re: /\bhaemoglobin\b|\bhemoglobin\b|\bhb\b/i }
+];
+const COMPARATOR_RE = /\s*(>=|<=|>|<|≥|≤|above|below|over|under|more\s+than|less\s+than|at\s+least|at\s+most)\s*(\d+(?:\.\d+)?)/i;
+function comparatorDir(cmp) {
+  const c = String(cmp || "").toLowerCase();
+  if (c === ">" || c === ">=" || c === "≥" || c === "above" || c === "over" || c === "more than" || c === "at least") return "above";
+  return "below";
+}
+const ACTION_WITHHOLD_RE = /\b(?:withhold|withholding|hold|holding|omit|avoid|defer|delay|suspend|pause|do\s+not|don't|never)\b/i;
+const ACTION_GIVE_RE = /\b(give|giving|replace|replacement|replenish|add|adding|start|starting|infuse|supplement|administer)\b/i;
+// The action of a clause is its earliest action word, so "Replace once K <5.5; withhold
+// if K >5.5" reads as give/below and withhold/above, never a false clash between the two.
+function clauseAction(clause, measureKey) {
+  const c = String(clause || "");
+  const w = ACTION_WITHHOLD_RE.exec(c);
+  let wPos = w ? w.index : -1;
+  const noMeasure = new RegExp("\\bno\\s+(?:more\\s+)?(?:" + measureKey + "|replacement)\\b", "i");
+  const nm = noMeasure.exec(c);
+  if (nm && (wPos < 0 || nm.index < wPos)) wPos = nm.index;
+  const g = ACTION_GIVE_RE.exec(c);
+  const gPos = g ? g.index : -1;
+  if (wPos < 0 && gPos < 0) return null;
+  if (gPos < 0 || (wPos >= 0 && wPos < gPos)) return "withhold";
+  // Keep the give verb itself as the sub-action: "replace once K <5.5" and
+  // "give 10-20 mmol/h if K <3.5" are complementary bands, not two limits for one act.
+  const verb = String(g[1]).toLowerCase();
+  return verb.startsWith("giv") ? "give" : (verb.startsWith("replac") || verb === "replacement" ? "replace" : verb.startsWith("add") ? "add" : verb.startsWith("start") ? "start" : verb.startsWith("infus") ? "infuse" : "give");
+}
+function clausesOf(text) {
+  // Protect decimal points (5.5) from the sentence splitter, restore after.
+  const protectedText = String(text || "").replace(/(\d)\.(\d)/g, "$1<DEC>$2");
+  return protectedText.split(/[;.\n]+/).map((s) => s.trim().split("<DEC>").join(".")).filter(Boolean);
+}
+// Free check: same measure, same action, same direction, two different limits in one answer.
+export function detectThresholdConflicts(units) {
+  const texts = (Array.isArray(units) ? units : []).map((u) => (typeof u === "string" ? u : String((u && (u.checkText || u.text)) || "")));
+  const groups = new Map();
+  const order = [];
+  texts.forEach((text) => {
+    clausesOf(text).forEach((clause) => {
+      for (let m = 0; m < THRESHOLD_MEASURES.length; m++) {
+        const meas = THRESHOLD_MEASURES[m];
+        const mm = meas.re.exec(clause);
+        if (!mm) continue;
+        const rest = clause.slice(mm.index + mm[0].length);
+        const cm = COMPARATOR_RE.exec(rest.slice(0, 40));
+        if (!cm) continue;
+        const action = clauseAction(clause, meas.key === "potassium" ? "potassium" : meas.key);
+        if (!action) continue;
+        const dir = comparatorDir(cm[1]);
+        const value = parseFloat(cm[2]);
+        const key = meas.key + "|" + action + "|" + dir;
+        let grp = groups.get(key);
+        if (!grp) { grp = { measure: meas.display, action, dir, values: [] }; groups.set(key, grp); order.push(grp); }
+        if (grp.values.indexOf(value) < 0) grp.values.push(value);
+        break; // one measure per clause: the first named wins
+      }
+    });
+  });
+  return order.filter((g) => g.values.length > 1).map((g) => ({
+    measure: g.measure,
+    action: g.action,
+    direction: g.dir,
+    values: g.values,
+    message: "Two different limits are given for " + g.measure + ". Check your local protocol."
+  }));
+}
+
+/* ---------- Job L point 3: Danger signs present and first for emergency topics ---------- */
+const EMERGENCY_TOPIC_RE = /\b(?:dka|diabetic ketoacidosis|anaphylaxis|myocardial infarction|heart attack|acute coronary|stemi|nstemi|stroke|sepsis|septic shock|status epilepticus|seizure|asthma|pulmonary embolism|eclampsia|pre-eclampsia|preeclampsia|haemorrhage|hemorrhage|bleeding|shock|cardiac arrest|respiratory failure|meningitis|encephalitis|acute abdomen|perforation|obstructed|ectopic|malaria|snakebite|poisoning|overdose|trauma|head injury|burns?|hyperkalaemia|hyperkalemia|hypokalaemia|hypokalemia|hyponatraemia|hypocalcaemia|acute kidney injury|aki|gi bleed|upper gi|lower gi|variceal|intracranial|subarachnoid|aortic dissection|tension pneumothorax|flail|crush|compartment|necrotising|necrotizing|cellulitis.*severe|toxic shock|meningococcal|rabies|tetanus)\b/i;
+export function isEmergencyTopic(text) {
+  return EMERGENCY_TOPIC_RE.test(String(text || ""));
+}
+const DANGER_INSERT = "### Danger signs\n- Escalate urgently and seek senior help immediately; do not leave the patient unattended while help is arranged.";
+// Move an existing Danger signs section to the front (right after any Assumed line), or,
+// for an emergency topic with none, insert one there. Non-emergency text with a Danger
+// section still gets it moved first: the prompt order already puts it before Answer.
+export function ensureDangerSignsFirst(md, opts) {
+  const emergency = !!(opts && opts.emergency);
+  const src = String(md == null ? "" : md);
+  if (!src.trim()) return src;
+  const lines = src.split("\n");
+  let dangerStart = -1, dangerEnd = -1, answerStart = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (dangerStart < 0 && /^#{1,6}\s+danger\s+signs?\s*:?\s*$/i.test(t)) dangerStart = i;
+    else if (dangerStart >= 0 && dangerEnd < 0 && /^#{1,6}\s+/.test(t)) dangerEnd = i;
+    if (answerStart < 0 && /^#{1,6}\s+(?:direct\s+)?answer\s*:?\s*$/i.test(t)) answerStart = i;
+  }
+  if (dangerStart < 0) {
+    if (!emergency) return src;
+    const block = DANGER_INSERT.split("\n");
+    let at = 0;
+    for (let i = 0; i < lines.length; i++) {
+      if (/^(?:\*\*|__)?Assumed:(?:\*\*|__)?\s/i.test(lines[i].trim())) { at = i + 1; break; }
+    }
+    const out = lines.slice(0, at).concat(at && lines[at] && lines[at].trim() ? [""] : [], block, [""], lines.slice(at));
+    return out.join("\n");
+  }
+  if (dangerEnd < 0) dangerEnd = lines.length;
+  // Already first among sections (only an Assumed line / blanks before it)?
+  let firstSection = -1;
+  for (let i = 0; i < lines.length; i++) { if (/^#{1,6}\s+/.test(lines[i].trim())) { firstSection = i; break; } }
+  if (firstSection === dangerStart) return src;
+  const dangerBlock = lines.slice(dangerStart, dangerEnd);
+  const rest = lines.slice(0, dangerStart).concat(lines.slice(dangerEnd));
+  let at = 0;
+  for (let i = 0; i < rest.length; i++) {
+    if (/^(?:\*\*|__)?Assumed:(?:\*\*|__)?\s/i.test(rest[i].trim())) { at = i + 1; break; }
+  }
+  const head = rest.slice(0, at);
+  const tail = rest.slice(at);
+  const joiner = head.length && tail.length && tail[0].trim() ? [""] : [];
+  return head.concat(joiner, dangerBlock, tail.length && tail[0].trim() ? [""] : [], tail).join("\n");
+}
+
+/* ---------- Job L follow-up: section splitting + danger-first streaming filter ---------- */
+function sectionKindOfHeading(line) {
+  const m = /^#{1,6}\s+(.+?)\s*$/.exec(String(line || "").trim());
+  if (!m) return null;
+  const hn = m[1].replace(/\*\*|__/g, "").replace(/:\s*$/, "").trim().toLowerCase();
+  if (/^danger\s+signs?$/.test(hn)) return "danger";
+  if (/^(?:direct\s+)?answer$/.test(hn)) return "answer";
+  if (/^check\s+first$/.test(hn)) return "check";
+  if (/^(?:(?:next|management)\s+)?steps$/.test(hn)) return "steps";
+  if (/^(?:do\s+not(?:\s+do)?|avoid)$/.test(hn)) return "donot";
+  return "other";
+}
+// Split an answer into preamble + heading sections, each keeping its heading line.
+export function splitAnswerSections(md) {
+  const lines = String(md == null ? "" : md).replace(/\r/g, "").split("\n");
+  const secs = [{ kind: "preamble", heading: "", text: "" }];
+  let cur = secs[0];
+  const buf = [];
+  const flush = () => { cur.text = buf.join("\n"); };
+  for (let i = 0; i < lines.length; i++) {
+    const kind = sectionKindOfHeading(lines[i]);
+    if (kind) {
+      flush();
+      cur = { kind, heading: lines[i].trim(), text: "" };
+      secs.push(cur);
+      buf.length = 0;
+      buf.push(lines[i]);
+    } else buf.push(lines[i]);
+  }
+  flush();
+  return secs;
+}
+function parsePendingSections(text) {
+  return splitAnswerSections(text).map((s) => ({ kind: s.kind, heading: s.heading, lines: s.text.split("\n") }));
+}
+// Streaming filter (composed AFTER metaTalkStream): holds each section until the next
+// heading arrives (one-section delay), swaps a late Danger signs section ahead of a
+// held Answer, and inserts the generic Danger block before Answer for emergency topics
+// once a later section proves none is coming. flush() reorders the remainder as a whole.
+export function createDangerFirstFilter(opts) {
+  const emergency = !!(opts && opts.emergency);
+  let pending = "";
+  let preambleDone = false;
+  let dangerHandled = false;
+  function secText(s) { return s.lines.join("\n"); }
+  function drain(isFlush) {
+    let out = "";
+    for (;;) {
+      const secs = parsePendingSections(pending);
+      if (!secs.length || secs[0].kind !== "preamble") break;
+      const preamble = secs[0];
+      const rest = secs.slice(1);
+      if (!isFlush && rest.length === 0) break;
+      if (!preambleDone) {
+        out += secText(preamble);
+        preambleDone = true;
+        pending = rest.map(secText).join("\n");
+        continue;
+      }
+      // Complete sections: all but the last (which may still grow), or all at flush.
+      const complete = isFlush ? rest : rest.slice(0, -1);
+      if (!complete.length) break;
+      const remaining = isFlush ? [] : rest.slice(complete.length);
+      if (isFlush) {
+        const joined = complete.map(secText).join("\n");
+        out += ensureDangerSignsFirst(joined, { emergency: emergency && !dangerHandled });
+        dangerHandled = true;
+        pending = "";
+        break;
+      }
+      const dangerIdx = complete.findIndex((s) => s.kind === "danger");
+      let emitList = null;
+      if (dangerIdx >= 0) {
+        emitList = [complete[dangerIdx]].concat(complete.filter((s, i) => i !== dangerIdx));
+        dangerHandled = true;
+      } else if (emergency && !dangerHandled) {
+        const hasAnswer = complete.some((s) => s.kind === "answer");
+        if (hasAnswer && complete.length >= 2) {
+          emitList = [];
+          complete.forEach((s) => {
+            if (s.kind === "answer") emitList.push({ kind: "danger", heading: "### Danger signs", lines: DANGER_INSERT.split("\n") });
+            emitList.push(s);
+          });
+          dangerHandled = true;
+        } else break; // hold Answer: Danger may still be the next section
+      } else {
+        emitList = complete;
+      }
+      if (!emitList) break;
+      out += emitList.map(secText).join("\n");
+      pending = remaining.map(secText).join("\n");
+      if (!complete.length) break;
+    }
+    return out;
+  }
+  return {
+    push(delta) {
+      pending += String(delta || "");
+      return drain(false);
+    },
+    flush() {
+      const out = drain(true);
+      pending = "";
+      return out;
+    }
+  };
 }

@@ -219,14 +219,133 @@ async function nodeCorpus() {
   return (_nodeCorpus = out);
 }
 
+/* ---------- Job L point 4: a repeat takes the source of the statement it repeats ---------- */
+const REPEAT_MEASURES = ["potassium", "sodium", "calcium", "magnesium", "glucose", "creatinine", "lactate", "bicarbonate", "chloride", "urea", "phosphate", "insulin", "fluid", "fluids"];
+function repeatNumTokens(text) {
+  const out = new Set();
+  const re = /(\d+(?:\.\d+)?)\s*(mg|mcg|µg|ug|g|kg|ml|l|units?|iu|mmol|meq|%|bpm|mmhg|hours?|hrs?|mins?|minutes?)?\b/gi;
+  let m;
+  while ((m = re.exec(String(text || "")))) {
+    let unit = String(m[2] || "").toLowerCase();
+    if (unit === "hours" || unit === "hrs") unit = "h";
+    if (unit === "minutes" || unit === "mins") unit = "min";
+    if (unit === "units") unit = "unit";
+    out.add(m[1] + "|" + unit);
+  }
+  return out;
+}
+function repeatAction(text) {
+  const s = String(text || "");
+  const w = /\b(?:withhold|hold|avoid|omit|defer|do\s+not|don't|never)\b/i.exec(s);
+  const g = /\b(?:give|replace|start|add|infuse|administer|supplement)\b/i.exec(s);
+  if (w && (!g || w.index < g.index)) return "withhold";
+  if (g) return "give";
+  return "";
+}
+function isRepeatOf(uText, vText) {
+  const uDrugs = drugCanonsOf(uText), vDrugs = new Set(drugCanonsOf(vText));
+  const sharedDrug = uDrugs.some((d) => vDrugs.has(d));
+  const uNorm = " " + norm(uText) + " ", vNorm = " " + norm(vText) + " ";
+  const sharedMeasure = REPEAT_MEASURES.some((w) => uNorm.indexOf(" " + w + " ") >= 0 && vNorm.indexOf(" " + w + " ") >= 0);
+  if (!sharedDrug && !sharedMeasure) return false;
+  const uNums = [...repeatNumTokens(uText)].sort().join(","), vNums = [...repeatNumTokens(vText)].sort().join(",");
+  if (uNums !== vNums) return false;
+  if (repeatAction(uText) !== repeatAction(vText)) return false;
+  const uWords = new Set(tokens(uText).filter((w) => w.length >= 4 && !STOP.has(w)));
+  const vWords = new Set(tokens(vText));
+  let shared = 0;
+  uWords.forEach((w) => { if (vWords.has(w)) shared++; });
+  return shared >= 2;
+}
+// A statement that repeats an already-cited one (same drug or measure, same numbers,
+// same direction) takes that statement's sources. Free, no model call.
+export function inheritRepeatSources(units, verdicts) {
+  const us = Array.isArray(units) ? units : [];
+  const vs = Array.isArray(verdicts) ? verdicts.slice() : [];
+  us.forEach((u, i) => {
+    const v = vs[i];
+    if (v && v.status && v.status !== "uncited") return;
+    const uText = (u && (u.checkText || u.text)) || "";
+    if (!uText) return;
+    for (let j = 0; j < i; j++) {
+      const pv = vs[j];
+      if (!pv || (pv.status !== "cited" && pv.status !== "partial")) continue;
+      const pool = (Array.isArray(pv.sources) && pv.sources.length) ? pv.sources : (pv.source >= 1 ? [{ source: pv.source, quote: pv.quote }] : []);
+      if (!pool.length) continue;
+      const vText = (us[j] && (us[j].checkText || us[j].text)) || "";
+      if (isRepeatOf(uText, vText)) {
+        vs[i] = { status: "cited", source: pool[0].source, quote: pool[0].quote || "", sources: pool.slice(0, 3) };
+        return;
+      }
+    }
+  });
+  return vs;
+}
+
+/* ---------- Job L point 1: built dose corpus (kb/dist/dose-corpus.json) ----------
+ * One compact grouped file built by scripts/build-dose-corpus.mjs from the same
+ * protocol + treatment JSON. Workers load it via env.ASSETS.fetch (as _prep-kb.js
+ * loads KB files) and keep it in memory per isolate; Node reads the same built
+ * file. When neither is available the caller falls back to package lines. */
+function expandBuiltCorpus(data) {
+  const out = [];
+  if (!data || typeof data !== "object") return out;
+  if (Array.isArray(data.groups)) {
+    data.groups.forEach((g) => {
+      if (!g) return;
+      (Array.isArray(g.lines) ? g.lines : []).forEach((line) => {
+        out.push({ title: g.t || "", kind: g.k || "kb", searchText: g.s || "", line: String(line || "") });
+      });
+    });
+  } else if (Array.isArray(data.entries)) {
+    data.entries.forEach((e) => { if (e) out.push({ title: e[0] || "", kind: e[1] || "kb", searchText: e[2] || "", line: String(e[3] || "") }); });
+  }
+  return out.filter((e) => e.line);
+}
+let _builtPromise = null, _builtKey = null, _builtValue = null, _builtKeySet = false;
+export async function loadDoseCorpusFromAssets(env) {
+  const cacheKey = (env && env.ASSETS) || null;
+  if (_builtKeySet && _builtKey === cacheKey) {
+    if (_builtValue) return _builtValue;
+    if (_builtPromise) return _builtPromise;
+  }
+  _builtKey = cacheKey; _builtKeySet = true; _builtValue = null;
+  const p = (async () => {
+    try {
+      if (env && env.ASSETS && typeof env.ASSETS.fetch === "function") {
+        const res = await env.ASSETS.fetch(new Request("https://stewardmd.in/kb/dist/dose-corpus.json", { method: "GET" }));
+        if (!res || !res.ok) return null;
+        return expandBuiltCorpus(await res.json());
+      }
+      if (typeof process !== "undefined" && process.versions && process.versions.node) {
+        const fs = await import("node:fs/promises");
+        const raw = await fs.readFile(new URL("../kb/dist/dose-corpus.json", import.meta.url), "utf8");
+        return expandBuiltCorpus(JSON.parse(raw));
+      }
+    } catch (e) { return null; }
+    return null;
+  })();
+  _builtPromise = p;
+  const v = await p;
+  if (v && v.length) { _builtValue = v; return v; }
+  _builtPromise = null; _builtValue = null;
+  return null;
+}
+
 /* The owned corpus for one /cite call: package lines first (the matched protocol, in hand),
- * then, where the filesystem exists, every protocol + treatment line. Deduped by line text. */
+ * then the built dose corpus (ASSETS in Workers, the same file in Node). Deduped by line text.
+ * With an ASSETS binding that fails, package lines alone are the fallback. */
 export async function loadOwnedDoseCorpus(pkg, opts) {
   opts = opts || {};
   if (Array.isArray(opts.corpus)) return opts.corpus;
   const own = corpusFromPackage(pkg);
   let all = own;
-  try { all = own.concat(await nodeCorpus()); } catch (e) {}
+  let built = null;
+  try { built = await loadDoseCorpusFromAssets(opts.env || null); } catch (e) {}
+  if (built) all = own.concat(built);
+  else if (!(opts.env && opts.env.ASSETS)) {
+    try { all = own.concat(await nodeCorpus()); } catch (e) {}
+  }
   const seen = new Set(), out = [];
   all.forEach((e) => {
     const k = String(e.line || "").toLowerCase().slice(0, 160);

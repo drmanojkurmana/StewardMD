@@ -9003,7 +9003,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _hasProofSents = !_cite2On && _proofOn && r && Array.isArray(r.sentences) && r.sentences.length > 0;
       var _mdRender = (_hasProofSents || _cite2On) ? SMD_MAIK_PROOF.stripInlineCites(md) : md;
       var _rmdBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
-      var rendered = _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(_mdRender, _rmdBase) : _rmdBase(_mdRender);
+      var rendered = _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(_mdRender, _rmdBase, _cite2On ? { dangerFirst: true } : undefined) : _rmdBase(_mdRender);
       /* The model stopped before finishing (the server retried once and it was still cut). Say so rather
        * than leave a sentence or a table stopping mid-line (owner, 2026-10-10). */
       if (r && r.cutShort) rendered += '<div class="maik-cutshort" style="margin-top:8px;font-size:12.5px;opacity:.75">This answer was cut short. Tap Regenerate for the full answer.</div>';
@@ -9048,7 +9048,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         think.insertBefore(lzb, think.querySelector(".maik-detail") || null);
       } else if (_concise) {
         // Concise bottom line first + a "Know more →" reveal for the detail (UpToDate-style).
-        var _rmd = function (x) { var sx = (_hasProofSents || _cite2On) ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(sx, _rmdBase) : _rmdBase(sx); };
+        var _rmd = function (x) { var sx = (_hasProofSents || _cite2On) ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(sx, _rmdBase, _cite2On ? { dangerFirst: true } : undefined) : _rmdBase(sx); };
         think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var kmb = document.createElement("button"); kmb.className = "maik-know"; kmb.textContent = "Know more →";
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
@@ -9061,16 +9061,25 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           _maikCiteJobs[_ctok] = _cstate;
           try { think.setAttribute("data-cite-tok", _ctok); } catch (e) {}
           var _cTopic = _maikKbName || topicLabel || "";
-          SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg }).then(function (cr) {
+          var _applyCite2 = function (cr) {
             delete _maikCiteJobs[_ctok];
             if (!SMD_MAIK_PROOF.shouldApplyCite2Reply(_cstate, _maikConvId, false)) return;
             var lb = document.getElementById("maikBody");
             var tgt = (lb && lb.querySelector('[data-cite-tok="' + _ctok + '"]')) || think;
             if (!tgt || !tgt.getAttribute || tgt.getAttribute("data-cite-tok") !== _ctok) return;
             var pend = tgt.querySelector(".maik-cite-pending");
-            if (cr && cr.ok === true && Array.isArray(cr.sentences)) {
+            if (cr && (cr.ok === true || cr.cite2Proof) && Array.isArray(cr.sentences)) {
               try { SMD_MAIK_PROOF.annotate(tgt, cr.sentences, 0, 0, { cite2: true }); } catch (e) {}
-              var cp = SMD_MAIK_PROOF.buildPayload({ sentences: cr.sentences, proofSources: cr.proofSources, strength: cr.strength, cite2: true }, pkg, srcArr);
+              var cp = SMD_MAIK_PROOF.buildPayload({ sentences: cr.sentences, proofSources: cr.proofSources, strength: cr.strength, cite2: true, conflicts: cr.conflicts }, pkg, srcArr);
+              // Job L point 2: two different limits for one measure/action — banner at the top.
+              if (cr.conflicts && cr.conflicts.length && !tgt.querySelector(".maik-proof-contradiction")) {
+                var contraHTML = SMD_MAIK_PROOF.renderContradictionHTML(cr.conflicts);
+                if (contraHTML) {
+                  var secsEl = tgt.querySelector(".maik-secs");
+                  if (secsEl && secsEl.parentNode) secsEl.parentNode.insertAdjacentHTML("beforebegin", contraHTML);
+                  else tgt.insertAdjacentHTML("afterbegin", contraHTML);
+                }
+              }
               var newSrcHTML = (cp && cp.sources && cp.sources.length) ? SMD_MAIK_PROOF.renderSourcesControl(cp) : "";
               var bestHTML = SMD_MAIK_PROOF.renderBestEvidenceHTML(cr.strength);
               if (bestHTML) {
@@ -9103,7 +9112,14 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
               if (lbSave) { _maikBodyHTML = lbSave.innerHTML; maikSaveThread(_maikBodyHTML); }
               if (!active && cacheKey && tgt.innerHTML) _maikCache[cacheKey] = tgt.innerHTML;
             } catch (e) {}
-          });
+          };
+          // Job L point 8: a cite2 live stream already judged per section and rode
+          // the done event (r.cite2Proof) — apply it directly, no second /cite post.
+          if (r && r.cite2Proof && Array.isArray(r.sentences) && r.sentences.length) {
+            _applyCite2(r);
+          } else {
+            SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg }).then(_applyCite2);
+          }
         })();
       }
       if (r && r.ask) think.insertAdjacentHTML("beforeend", '<div class="maik-refine maik-ask"><div class="maik-refine-lbl">Still want MaiK to write an answer?</div><div class="maik-followups">' +

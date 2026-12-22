@@ -83,12 +83,31 @@ function epmcFilter(pubmedFilter) {
   const list = terms.length ? terms : ["Practice Guideline", "Guideline", "Systematic Review", "Meta-Analysis", "Randomized Controlled Trial", "Review"];
   return "(" + list.map((t) => 'PUB_TYPE:"' + t + '"').join(" OR ") + ")";
 }
-export function buildEvidenceQuery(resolved, ptypeFilter) {
+export function buildEvidenceQuery(resolved, ptypeFilter, minYear) {
   const filt = ptypeFilter || DEFAULT_FILTER;
-  const tail = ' AND English[lang] AND ("2013"[dp] : "3000"[dp]) NOT ("Retracted Publication"[pt] OR "Published Erratum"[pt])';
+  const fromYear = Math.max(1900, Math.min(2100, Number(minYear) || 2013));
+  const tail = ' AND English[lang] AND ("' + fromYear + '"[dp] : "3000"[dp]) NOT ("Retracted Publication"[pt] OR "Published Erratum"[pt])';
   const pm = (wf) => phraseGroup(resolved.phrases, true) + (wf && resolved.focus ? ' AND "' + resolved.focus + '"[tiab]' : "") + " AND " + filt + tail;
-  const em = (wf) => phraseGroup(resolved.phrases, false) + (wf && resolved.focus ? ' AND TITLE_ABS:"' + resolved.focus + '"' : "") + " AND " + epmcFilter(filt) + " AND LANG:eng AND PUB_YEAR:[2013 TO 3000]";
+  const em = (wf) => phraseGroup(resolved.phrases, false) + (wf && resolved.focus ? ' AND TITLE_ABS:"' + resolved.focus + '"' : "") + " AND " + epmcFilter(filt) + " AND LANG:eng AND PUB_YEAR:[" + fromYear + " TO 3000]";
   return { pubmed: pm(true), pubmedNoFocus: pm(false), epmc: em(true), epmcNoFocus: em(false) };
+}
+// Last-10-years window for the cite2 paper preference (guidelines first, then
+// meta-analyses from the last 10 years; the ranking already orders by type).
+export function last10YearMinYear(now) {
+  return (now ? new Date(now).getUTCFullYear() : new Date().getUTCFullYear()) - 10;
+}
+function papersCacheKey(material) {
+  let h = 0x811c9dc5;
+  const s = String(material || "");
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return "maik:papers:v1:" + h.toString(16).padStart(8, "0");
+}
+export function paperMetaOnly(papers) {
+  return (Array.isArray(papers) ? papers : []).map((p) => ({
+    title: String(p.title || ""), journal: String(p.journal || ""), year: String(p.year || ""),
+    pubtype: String(p.pubtype || ""), pubTypes: normalizePubTypes(p.pubTypes || []),
+    url: String(p.url || ""), pmid: String(p.pmid || ""), doi: String(p.doi || "")
+  }));
 }
 export function pubTypeTier(pubTypes) {
   const pts = Array.isArray(pubTypes) ? pubTypes : [pubTypes]; let best = 0;
@@ -160,8 +179,39 @@ export async function fetchEvidencePapers(env, topic, opts) {
   const deadline = Date.now() + budgetMs, remainingMs = () => Math.max(0, deadline - Date.now());
   const resolved = await resolveEvidenceQuery(env, topic, opts);
   if (!resolved.phrases.length) return [];
-  const queries = buildEvidenceQuery(resolved, opts.ptypeFilter), cred = ncbiParams(env), fetchCap = Math.min(20, Math.max(limit * 2, 12));
-  const epmcPromise = opts.disableEuropePmc ? Promise.resolve([]) : (async () => {
+  const queries = buildEvidenceQuery(resolved, opts.ptypeFilter, opts.minYear), cred = ncbiParams(env), fetchCap = Math.min(20, Math.max(limit * 2, 12));
+  // Per-topic KV cache (Job L point 7, cite2 callers pass opts.kv): the search RESULT
+  // (titles, ids, links, publication types only — never abstracts) is kept 7 days in
+  // the existing KV. Abstracts stay only in the 24h edge cache (cf cacheTtl on the
+  // NCBI/Europe PMC fetches) and are re-fetched by PMID on a KV hit.
+  const kv = (opts.kv && typeof opts.kv.get === "function") ? opts.kv : null;
+  const kvKey = kv ? papersCacheKey(resolved.phrases.join("|") + "#" + (resolved.focus || "") + "#" + (opts.ptypeFilter || "") + "#" + (Number(opts.minYear) || 2013) + "#" + limit) : null;
+  let kvHit = null;
+  if (kv) {
+    try {
+      const got = await kv.get(kvKey, "json");
+      const parsed = typeof got === "string" ? JSON.parse(got) : got;
+      if (parsed && Array.isArray(parsed.papers) && parsed.papers.length) kvHit = parsed.papers;
+    } catch (e) { kvHit = null; }
+  }
+  const pmState = { succeeded: 0, lastError: null, efetchError: null, timedOut: false, _kvHit: !!kvHit };
+  let kvPapers = null;
+  if (kvHit) {
+    kvPapers = kvHit.map((m) => Object.assign({}, m, { abstract: "" }));
+    const pmids = kvPapers.filter((p) => p.pmid).map((p) => String(p.pmid));
+    if (pmids.length && remainingMs() > 20) {
+      try {
+        const xml = await ncbiRead(EUTILS + "efetch.fcgi?db=pubmed&retmode=xml&rettype=abstract&id=" + pmids.join(",") + cred, "application/xml", env, (r) => r.text(), remainingMs());
+        const byId = new Map(); (parsePubmedXml(xml) || []).forEach((r) => { if (r.pmid) byId.set(String(r.pmid), r); });
+        kvPapers.forEach((p) => {
+          const r = byId.get(String(p.pmid || ""));
+          if (r) { p.abstract = r.abstract || ""; if (!p.journal) p.journal = r.journal || ""; if (!p.year && r.ts) p.year = String(new Date(r.ts).getUTCFullYear()); }
+        });
+        pmState.succeeded = 1;
+      } catch (e) { if (e && e.name === "AbortError") pmState.timedOut = true; }
+    }
+  }
+  const epmcPromise = (kvPapers || opts.disableEuropePmc) ? Promise.resolve([]) : (async () => {
     let out = await epmcSearch(queries.epmc, limit, remainingMs());
     if (out.length < 3 && resolved.focus && remainingMs() > 50) { const retry = await epmcSearch(queries.epmcNoFocus, limit, remainingMs()); if (retry.length > out.length) out = retry; }
     return out;
@@ -171,8 +221,7 @@ export async function fetchEvidencePapers(env, topic, opts) {
   // (unchanged). raceFirst callers (cite2 /explain, 1.5s budget) take whichever source
   // answers first with papers; the /cite checker call keeps the full merge, so papers
   // that arrive later still reach it.
-  const pmState = { succeeded: 0, lastError: null, efetchError: null, timedOut: false };
-  const pubmedPromise = (async () => {
+  const pubmedPromise = kvPapers ? Promise.resolve(kvPapers) : (async () => {
     const pmQueries = [queries.pubmed]; if (resolved.focus) pmQueries.push(queries.pubmedNoFocus);
     const sr = await pubmedSearch(pmQueries, env, cred, fetchCap, remainingMs);
     pmState.succeeded = sr.succeeded; pmState.lastError = sr.lastError;
@@ -245,7 +294,14 @@ export async function fetchEvidencePapers(env, topic, opts) {
     if (!timedOut && succeeded === 0 && lastError && !epmcPapers.length) throw lastError;
     return [];
   }
-  return ranked.slice(0, limit).map((x) => ({ title: x.paper.title, journal: x.paper.journal, year: x.paper.year, pubtype: x.paper.pubtype, pubTypes: x.paper.pubTypes, url: x.paper.url, pmid: x.paper.pmid, abstract: x.paper.abstract }));
+  const out = ranked.slice(0, limit).map((x) => ({ title: x.paper.title, journal: x.paper.journal, year: x.paper.year, pubtype: x.paper.pubtype, pubTypes: x.paper.pubTypes, url: x.paper.url, pmid: x.paper.pmid, abstract: x.paper.abstract }));
+  if (kv && !kvHit && out.length) {
+    try {
+      const put = kv.put(kvKey, JSON.stringify({ papers: paperMetaOnly(out) }), { expirationTtl: 7 * 24 * 60 * 60 });
+      if (put && typeof put.catch === "function") put.catch(() => {});
+    } catch (e) {}
+  }
+  return out;
 }
 function splitIntoSentences(text) {
   const out = []; let start = 0;

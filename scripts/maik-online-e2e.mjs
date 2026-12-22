@@ -6,7 +6,8 @@
  *   - runs 4 questions at a time; stops launching when estimated spend passes the cap
  *   - cost is an ESTIMATE (chars/4 tokens x functions/_ai_usage.js rates, INR/96 = USD)
  * Prints per question: statements, sourced, partial, conflict, warn, papers,
- * write ms, check ms, cost. Full results to test/maik-eval/e2e-results.json.
+ * timings per stage (first word, full answer, papers, check), cost.
+ * Full results to test/maik-eval/e2e-results.json.
  *
  * USAGE: RUNWARE_API_KEY=... node scripts/maik-online-e2e.mjs --yes-spend --max-usd 2
  *        [--only dka,asthma] [--out path]
@@ -56,21 +57,63 @@ async function post(path, body) {
   return { j, ms: Date.now() - t, st: r.status };
 }
 
+// Streamed explain with per-stage timings: firstWordMs = time to the first delta
+// chunk, fullAnswerMs = time to the last chunk. Falls back to the JSON post timing
+// when the response carries no readable stream body.
+async function postStreamExplain(body) {
+  const t0 = Date.now();
+  const r = await onRequest({
+    request: new Request("https://stewardmd.in/api/ai/explain?stream=1", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "text/event-stream" }, body: JSON.stringify(body) }),
+    env, params: { path: ["explain"] }, waitUntil: () => {}
+  });
+  if (!r.body || typeof r.body.getReader !== "function") {
+    let j;
+    try { j = await r.json(); } catch { j = { bad: r.status }; }
+    const ms = Date.now() - t0;
+    return { text: j && j.text ? String(j.text) : "", firstWordMs: ms, fullAnswerMs: ms, st: r.status };
+  }
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "", text = "", firstWordMs = null, doneTimings = null, lastDeltaAt = null;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let nl;
+    while ((nl = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, nl).trim();
+      buf = buf.slice(nl + 1);
+      if (!line.startsWith("data:")) continue;
+      let ev;
+      try { ev = JSON.parse(line.slice(5).trim()); } catch { continue; }
+      if (ev && typeof ev.delta === "string" && ev.delta) {
+        if (firstWordMs == null) firstWordMs = Date.now() - t0;
+        lastDeltaAt = Date.now();
+        text += ev.delta;
+      }
+      if (ev && ev.done && ev.timings && typeof ev.timings === "object") doneTimings = ev.timings;
+    }
+  }
+  const fullAnswerMs = Date.now() - t0;
+  return { text, firstWordMs: firstWordMs == null ? fullAnswerMs : firstWordMs, fullAnswerMs, st: r.status, doneTimings, lastDeltaAt: lastDeltaAt ? lastDeltaAt - t0 : null };
+}
+
 async function runOne(file) {
   const saved = JSON.parse(readFileSync(join(pkgDir, file), "utf8"));
   const pkg = saved.package || saved;
   const q = String(pkg.question || file);
   // Replay like the lead run: full single-call answer (no lazy tier), cite2 on.
   const explainBody = { package: pkg, depth: "concise", cite2: 1 };
-  const a = await post("explain", explainBody);
-  if (!a.j.text) return { file, q, err: "explain " + a.st + " " + JSON.stringify(a.j).slice(0, 160) };
+  const a = await postStreamExplain(explainBody);
+  if (!a.text) return { file, q, err: "explain " + a.st + " (no text streamed)" };
   const g0 = Array.isArray(pkg.grounding) ? pkg.grounding[0] : null;
-  const c = await post("cite", { answer: a.j.text, question: q, topic: g0 ? String(g0.name || g0.diseaseId || q) : q, package: pkg });
+  const c = await post("cite", { answer: a.text, question: q, topic: g0 ? String(g0.name || g0.diseaseId || q) : q, package: pkg });
   const sents = (c.j && c.j.sentences) || [];
   const proofSources = (c.j && c.j.proofSources) || [];
   const costInr =
-    estCostInr(env, EXPLAIN_MODEL, estTok(JSON.stringify(explainBody)), estTok(a.j.text)) +
-    estCostInr(env, JUDGE_MODEL, estTok(a.j.text) + estTok(JSON.stringify(pkg)), estTok(sents.map((s) => s.text).join(" ")) + 200 * Math.max(1, Math.ceil(sents.length / 8)));
+    estCostInr(env, EXPLAIN_MODEL, estTok(JSON.stringify(explainBody)), estTok(a.text)) +
+    estCostInr(env, JUDGE_MODEL, estTok(a.text) + estTok(JSON.stringify(pkg)), estTok(sents.map((s) => s.text).join(" ")) + 200 * Math.max(1, Math.ceil(sents.length / 8)));
+  const timings = (c.j && c.j.timings) || {};
   return {
     file, q,
     diseaseId: g0 ? g0.diseaseId : null,
@@ -81,10 +124,15 @@ async function runOne(file) {
     warn: sents.filter((s) => s.warn).length,
     papers: proofSources.filter((s) => s.pmid).length,
     refs: proofSources.length,
-    writeMs: a.ms, checkMs: c.ms,
+    firstWordMs: a.firstWordMs, fullAnswerMs: a.fullAnswerMs,
+    numbersAfterLastWordMs: a.doneTimings && typeof a.doneTimings.lastWordToNumbersMs === "number" ? a.doneTimings.lastWordToNumbersMs : null,
+    papersMs: typeof timings.papersMs === "number" ? timings.papersMs : null,
+    judgeMs: typeof timings.judgeMs === "number" ? timings.judgeMs : null,
+    writeMs: a.fullAnswerMs, checkMs: typeof timings.totalMs === "number" ? timings.totalMs : c.ms,
+    conflicts: (c.j && c.j.conflicts) || [],
     costUsd: Math.round(toUsd(costInr) * 10000) / 10000,
     citeOk: !!(c.j && c.j.ok),
-    text: a.j.text,
+    text: a.text,
     sentences: sents,
     proofSources
   };
@@ -101,12 +149,14 @@ async function worker(id) {
     results[i] = r;
     if (r.costUsd) spentUsd += r.costUsd;
     if (r.err) console.log(`\n## ${r.q} | ERR ${r.err}`);
-    else console.log(`\n## ${r.q} | ${r.diseaseId || "no-match"} | ${r.statements} statements: sourced ${r.sourced} (partial ${r.partial}) conflict ${r.conflict} warn ${r.warn} | papers ${r.papers} refs ${r.refs} | write ${r.writeMs}ms check ${r.checkMs}ms | est $${r.costUsd} (running $${spentUsd.toFixed(4)} / cap $${maxUsd})`);
+    else console.log(`\n## ${r.q} | ${r.diseaseId || "no-match"} | ${r.statements} statements: sourced ${r.sourced} (partial ${r.partial}) conflict ${r.conflict} warn ${r.warn} | papers ${r.papers} refs ${r.refs} | firstWord ${r.firstWordMs}ms fullAnswer ${r.fullAnswerMs}ms papers ${r.papersMs == null ? "?" : r.papersMs + "ms"} check ${r.checkMs}ms (judge ${r.judgeMs == null ? "?" : r.judgeMs + "ms"})${r.numbersAfterLastWordMs != null ? ` numbersAfterLastWord ${r.numbersAfterLastWordMs}ms (bar 3000)` : ""}${r.conflicts && r.conflicts.length ? " | CONTRADICTION: " + r.conflicts.map((x) => x.message).join(" ") : ""} | est $${r.costUsd} (running $${spentUsd.toFixed(4)} / cap $${maxUsd})`);
   }
 }
 await Promise.all([0, 1, 2, 3].map(worker));
 const done = results.filter(Boolean);
 const skipped = files.filter((f, i) => !results[i]);
+const _tot = done.filter((r) => !r.err).reduce((acc, r) => ({ statements: acc.statements + r.statements, sourced: acc.sourced + r.sourced, warn: acc.warn + r.warn, conflict: acc.conflict + r.conflict }), { statements: 0, sourced: 0, warn: 0, conflict: 0 });
+if (_tot.statements) console.log(`Totals: ${_tot.sourced}/${_tot.statements} statements sourced (${Math.round((_tot.sourced / _tot.statements) * 100)}%), warn ${_tot.warn}, conflict ${_tot.conflict}. Bar: 95% sourced, no wrong citation, no contradiction.`);
 console.log(`\nDone: ${done.length} run, ${skipped.length} not launched (cap). Estimated spend $${spentUsd.toFixed(4)} USD.`);
 if (skipped.length) console.log("Not launched:", skipped.join(", "));
 writeFileSync(outPath, JSON.stringify(done, null, 1));

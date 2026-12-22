@@ -404,7 +404,7 @@
       var s = srcs[i];
       if (!s) continue;
       var ps = [];
-      var rawP = Array.isArray(s.passages) ? s.passages.slice(0, 6) : [];
+      var rawP = Array.isArray(s.passages) ? s.passages.slice(0, (r && r.cite2) ? 3 : 6) : [];
       for (var p = 0; p < rawP.length; p++) {
         if (!rawP[p] || !rawP[p].text) continue;
         ps.push({
@@ -443,17 +443,50 @@
       };
     }
     if (r && r.cite2) out.cite2 = true;
+    if (r && Array.isArray(r.conflicts) && r.conflicts.length) {
+      out.conflicts = r.conflicts.filter(function (c) { return c && c.message; }).map(function (c) {
+        return { measure: String(c.measure || "").slice(0, 40), message: String(c.message).slice(0, 160) };
+      });
+    }
     return out;
   }
 
+  var STRENGTH_ORDER = ["Guideline", "Meta-analysis", "Systematic review", "Randomised trial", "Observational study", "Review", "Case report"];
   function renderBestEvidenceHTML(strength) {
     if (!strength || !strength.label || strength.label === "StewardMD Knowledge Base") return "";
     if (/\b(?:GRADE|proven)\b/i.test(strength.label)) return "";
     var text = "Best evidence: " + String(strength.label);
+    if (strength.counts && typeof strength.counts === "object") {
+      var parts = [];
+      for (var oi = 0; oi < STRENGTH_ORDER.length; oi++) {
+        var k = STRENGTH_ORDER[oi];
+        if (Object.prototype.hasOwnProperty.call(strength.counts, k)) parts.push(k + " (" + strength.counts[k] + ")");
+      }
+      for (var ck in strength.counts) {
+        if (!Object.prototype.hasOwnProperty.call(strength.counts, ck)) continue;
+        if (STRENGTH_ORDER.indexOf(ck) >= 0 || /\b(?:GRADE|proven)\b/i.test(ck)) continue;
+        parts.push(ck + " (" + strength.counts[ck] + ")");
+      }
+      if (parts.length) text = "Best evidence: " + parts.join(", ");
+    }
     return '<div class="maik-proof-grade maik-proof-strength is-high" role="note" aria-label="' + escH(text) + '">' +
       '<span class="maik-proof-grade-dot" aria-hidden="true"></span>' +
       '<span class="maik-proof-grade-tx">' + escH(text) + '</span>' +
     '</div>';
+  }
+
+  // Job L point 2: the free threshold check found two different limits for one
+  // measure and action in this answer. Shown at the top of the answer.
+  function renderContradictionHTML(conflicts) {
+    var list = (Array.isArray(conflicts) ? conflicts : []).filter(function (c) { return c && c.message; });
+    if (!list.length) return "";
+    return list.map(function (c) {
+      var text = String(c.message);
+      return '<div class="maik-proof-grade maik-proof-contradiction is-mid" role="alert">' +
+        '<span class="maik-proof-grade-dot" aria-hidden="true"></span>' +
+        '<span class="maik-proof-grade-tx">' + escH(text) + '</span>' +
+      '</div>';
+    }).join("");
   }
 
   function renderCitePendingHTML() {
@@ -598,7 +631,7 @@
     return !t || /^(?:none(?:\s+(?:identified|reported|present|expected|applicable))?|no\s+(?:immediate\s+)?(?:danger\s+signs|red\s+flags)(?:\s+(?:identified|present))?|n\/a|not\s+applicable)\.?$/.test(t);
   }
 
-  function parseClinicalStructure(md) {
+  function parseClinicalStructure(md, opts) {
     var raw = String(md == null ? "" : md).replace(/\r/g, "");
     var lines = raw.split("\n");
     var inFence = false;
@@ -650,6 +683,17 @@
       cleanSections.push({ kind: sec.kind, title: sec.title, md: bodyMd });
     }
 
+    // Job L point 3 (cite2 answers only, opts.dangerFirst): Danger signs leads the
+    // sections, before Answer, whatever order the model emitted.
+    if (opts && opts.dangerFirst) {
+      for (var di = 0; di < cleanSections.length; di++) {
+        if (cleanSections[di].kind === "danger" && di > 0) {
+          cleanSections.unshift(cleanSections.splice(di, 1)[0]);
+          break;
+        }
+      }
+    }
+
     var introMd = introLines.join("\n").trim();
     // Points before the first heading get a sheet too; the opening paragraph stays above it. Small talk and short answers stay plain.
     var open = /^([^\n]+)\n+([\s\S]+)$/.exec(introMd), listFirst = /^\s*(?:[-*\u2022]|\d+[.)])\s/.test(introMd), rest = listFirst ? introMd : open ? open[2] : "";
@@ -686,9 +730,9 @@
     return '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
   }
 
-  function renderStructuredHTML(md, renderMdFn) {
+  function renderStructuredHTML(md, renderMdFn, opts) {
     var fn = typeof renderMdFn === "function" ? renderMdFn : function (x) { return "<p>" + escH(x) + "</p>"; };
-    var parsed = parseClinicalStructure(md);
+    var parsed = parseClinicalStructure(md, opts);
     if (!parsed.hasStructure) return fn(md);
 
     var out = [];
@@ -1077,6 +1121,7 @@
     renderStructuredHTML: renderStructuredHTML,
     updateCoverageBadge: updateCoverageBadge,
     renderBestEvidenceHTML: renderBestEvidenceHTML,
+    renderContradictionHTML: renderContradictionHTML,
     renderCitePendingHTML: renderCitePendingHTML,
     createCiteNodes: createCiteNodes,
     shouldRunCite2: shouldRunCite2,

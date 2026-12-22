@@ -51,7 +51,7 @@ export function buildJudge(sources, sentences) {
   return {
     system: JUDGE_SYSTEM,
     user,
-    maxTokens: 200 + 90 * sents.length
+    maxTokens: 400 + 260 * sents.length   // up to 3 quoted sources each; a cut reply loses every verdict in the part
   };
 }
 
@@ -282,7 +282,45 @@ function windowAroundPiece(src, pieceNorm) {
   return slice.slice(0, MAX_PASSAGE_CHARS);
 }
 
+// Source items: sentences, then run-together list entries split at their borders
+// ("Drug: dose; Drug2: dose" from joined package lines becomes separate items).
+export function splitSourceItems(sourceText) {
+  const src = String(sourceText || "").replace(/\s+/g, " ").trim();
+  if (!src) return [];
+  const out = [];
+  splitSourceSentences(src).forEach((sent) => {
+    const parts = sent.split(/\s*;\s+|\s*•\s+/).map((p) => p.trim()).filter(Boolean);
+    if (parts.length <= 1) { out.push(sent); return; }
+    let buf = "";
+    parts.forEach((p) => {
+      if (buf && p.length < 12) { buf += "; " + p; return; }
+      if (buf) out.push(buf);
+      buf = p;
+    });
+    if (buf) out.push(buf);
+  });
+  return out;
+}
+
+export function passageSentenceKeys(text) {
+  return splitSourceSentences(String(text || "")).map(normJudgeText).filter((s) => s.length >= 20);
+}
+
+function trimToTwoSentences(text, pieceNorm) {
+  const sents = splitSourceSentences(String(text || ""));
+  if (sents.length <= 2) return String(text || "").trim().slice(0, MAX_PASSAGE_CHARS);
+  const norms = sents.map(normJudgeText);
+  let hit = norms.findIndex((s) => pieceNorm && s.includes(pieceNorm));
+  if (hit < 0) hit = 0;
+  if (hit + 1 < sents.length && pieceNorm && (norms[hit] + " " + norms[hit + 1]).includes(pieceNorm) && !norms[hit].includes(pieceNorm)) {
+    return (sents[hit] + " " + sents[hit + 1]).slice(0, MAX_PASSAGE_CHARS);
+  }
+  return sents[hit].slice(0, MAX_PASSAGE_CHARS);
+}
+
 // Extract the quoted words with the sentence around them, never the whole abstract.
+// One passage = the sentence (or list item) holding the quote, at most 2 sentences
+// (Job L point 5). Ellipsis quotes join at most the first two piece-holding items.
 export function extractQuotePassage(sourceText, quote) {
   const src = String(sourceText || "").replace(/\s+/g, " ").trim();
   const qRaw = String(quote || "").trim();
@@ -292,44 +330,95 @@ export function extractQuotePassage(sourceText, quote) {
     .filter((p) => p.length >= 8);
   if (!pieces.length) return "";
 
-  const sents = splitSourceSentences(src);
-  const normSents = sents.map(normJudgeText);
-  const pickedIdx = [];
+  const items = splitSourceItems(src);
+  const normItems = items.map(normJudgeText);
+  const picked = [];
   let cursor = 0;
-
-  for (let i = 0; i < pieces.length; i++) {
+  for (let i = 0; i < pieces.length && picked.length < 2; i++) {
     const piece = pieces[i];
     let hit = -1;
-    for (let s = cursor; s < normSents.length; s++) {
-      if (normSents[s].includes(piece)) { hit = s; break; }
+    for (let s = cursor; s < normItems.length; s++) {
+      if (normItems[s].includes(piece)) { hit = s; break; }
     }
     if (hit < 0) {
-      // Piece may cross a sentence boundary.
-      for (let s = cursor; s < normSents.length - 1; s++) {
-        if ((normSents[s] + " " + normSents[s + 1]).includes(piece)) {
-          if (!pickedIdx.includes(s)) pickedIdx.push(s);
-          if (!pickedIdx.includes(s + 1)) pickedIdx.push(s + 1);
+      for (let s = cursor; s < normItems.length - 1; s++) {
+        if ((normItems[s] + " " + normItems[s + 1]).includes(piece)) {
+          if (!picked.includes(s)) picked.push(s);
+          if (!picked.includes(s + 1)) picked.push(s + 1);
           hit = s + 1;
           break;
         }
       }
     }
     if (hit >= 0) {
-      if (!pickedIdx.includes(hit)) pickedIdx.push(hit);
+      if (!picked.includes(hit)) picked.push(hit);
       cursor = hit;
-    } else {
-      return windowAroundPiece(src, piece);
+    } else if (!picked.length) {
+      return trimToTwoSentences(windowAroundPiece(src, piece), piece);
     }
   }
-
+  if (!picked.length) return trimToTwoSentences(windowAroundPiece(src, pieces[0]), pieces[0]);
+  picked.sort((a, b) => a - b);
   let out = "";
-  for (let i = 0; i < pickedIdx.length; i++) {
-    const sep = i === 0 ? "" : (pickedIdx[i] === pickedIdx[i - 1] + 1 ? " " : " ... ");
-    out += sep + sents[pickedIdx[i]];
+  for (let i = 0; i < picked.length && i < 2; i++) {
+    const sep = i === 0 ? "" : (picked[i] === picked[i - 1] + 1 ? " " : " ... ");
+    out += sep + items[picked[i]];
   }
-  out = out.trim();
-  if (out.length <= MAX_PASSAGE_CHARS) return out;
-  return windowAroundPiece(src, pieces[0]);
+  out = out.trim().replace(/\s*;\s*$/, "");
+  if (out.length > MAX_PASSAGE_CHARS) return trimToTwoSentences(out, pieces[0]);
+  return out;
+}
+
+const CLOSEST_STOP = new Set(("about above after again against also among another before being below between both could during each either every first found from further given have having here however include into itself large likely many might more most much must neither never next none only other others over patient patients should since some such than that their them then there these they this those through thus under until used using usually very well were what when where which while with within without would your dose doses daily days week weeks month months year years clinical consider recommended recommend treatment therapy management").split(" "));
+function closestTokens(t) {
+  const out = new Set();
+  String(t || "").toLowerCase().replace(/[^a-z0-9.]+/g, " ").split(/\s+/).forEach((w) => {
+    const stem = w.length > 4 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w;
+    if (stem.length >= 4 && !CLOSEST_STOP.has(stem) && !/^\d+$/.test(stem)) out.add(stem);
+  });
+  return out;
+}
+function numberTokens(t) {
+  const out = new Set();
+  const re = /\d+(?:\.\d+)?/g;
+  let m;
+  while ((m = re.exec(String(t || "")))) out.add(m[0]);
+  return out;
+}
+// The 3 passages closest to one statement (Job L point 4): shared drugs, shared
+// numbers, then shared clinical words. Sources are 1-based positions in `sources`.
+export function pickClosestPassages(sources, unitText, n) {
+  const limit = Math.max(1, Math.min(3, Number(n) || 3));
+  const text = String(unitText || "");
+  const uTok = closestTokens(text), uNum = numberTokens(text), uDrug = drugCanons(text);
+  const srcs = Array.isArray(sources) ? sources : [];
+  const cands = [];
+  srcs.forEach((s, si) => {
+    const items = splitSourceItems(textOf(s));
+    const seen = new Set();
+    items.forEach((item, ii) => {
+      const nk = normJudgeText(item).slice(0, 120);
+      if (!item || seen.has(nk)) return;
+      seen.add(nk);
+      let score = 0;
+      const iTok = closestTokens(item);
+      uTok.forEach((w) => { if (iTok.has(w)) score += 1; });
+      const iNum = numberTokens(item);
+      uNum.forEach((w) => { if (iNum.has(w)) score += 3; });
+      const iDrug = drugCanons(item);
+      uDrug.forEach((d) => { if (iDrug.has(d)) score += 4; });
+      cands.push({ source: si + 1, passage: item, score, si, ii });
+    });
+  });
+  cands.sort((a, b) => (b.score - a.score) || (a.si - b.si) || (a.ii - b.ii));
+  const out = [], seenPassage = new Set();
+  for (let i = 0; i < cands.length && out.length < limit; i++) {
+    const key = normJudgeText(cands[i].passage).slice(0, 160);
+    if (seenPassage.has(key)) continue;
+    seenPassage.add(key);
+    out.push({ source: cands[i].source, passage: cands[i].passage });
+  }
+  return out;
 }
 
 // True when an uncited sentence states a dose, a clinical number, or directs giving/stopping a named drug.
