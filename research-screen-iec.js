@@ -115,6 +115,7 @@
       "#researchMD .rmd-iec-screen .rmd-field { margin: 0; }",
       "#researchMD .rmd-iec-screen .rmd-field label { display: block; margin: 0 0 4px; font: 600 12.5px/1.3 var(--rmd-f); color: var(--rmd-ink); }",
       "#researchMD .rmd-iec-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }",
+      "#researchMD #rmdIecRefAlert:empty { display: none; }",
       "@media (max-width: 359px) { #researchMD .rmd-iec-row2 { grid-template-columns: 1fr; } }",
       "#researchMD .rmd-iec-packet { list-style: none; margin: 6px 0 0; padding: 0; }",
       "#researchMD .rmd-iec-packet li { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rmd-line); min-height: 44px; }",
