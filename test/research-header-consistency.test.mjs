@@ -25,6 +25,6 @@ test("hdrfix2: topic wizard puts the step label above the bar and Why this matte
   assert.ok(field.indexOf("rmd-topic-stepno") < field.indexOf("progressHtml()"));
   assert.match(tj, /\.rmd-topic-helprow \{ display: flex; flex-direction: column; align-items: flex-start;/);
   assert.match(tj, /\.rmd-topic-actions \.rmd-btn-subtle \{ background: var\(--rmd-acc-soft\); color: var\(--rmd-acc\); \}/);
-  assert.match(idx, /research-screen-topic\.js\?v=scip5-[^"]*-hdrfix2"/);
-  assert.match(idx, /research\.js\?v=rmd32-[^"]*-hdrfix2"/);
+  assert.match(idx, /research-screen-topic\.js\?v=scip5-[^"]*-hdrfix2[^"]*"/);
+  assert.match(idx, /research\.js\?v=rmd32-[^"]*-hdrfix2[^"]*"/);
 });
