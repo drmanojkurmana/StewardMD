@@ -224,6 +224,17 @@
         if (d.length === 1 && u.weight_kg && u.age_years && u.age_years.value < 18 && rest.length === lower(d[0].typed).split(/\s+/).length) return "dosecalc";
       } catch (e) {}
     }
+    // An adult's dose by weight with no illness named ("gentamicin once daily dose 70 kg"): the dose calculator, weight filled.
+    // Under 30 kg with no age it may be a child, and an illness changes the dose, so MaiK answers those.
+    if (/\bdos(?:e|age)\b/.test(s) && !/\b(child|kid|boy|girl|paediatric|pediatric|infant|neonat\w*|bab(?:y|ies)|preg\w*)\b/.test(s)) {
+      try {
+        var d2 = G.SMD_DRUGLINK.drugsIn(text, { fuzzy: true }), u2 = G.SMD_CPARAMS.parse(text).usable;
+        var rest2 = G.SMD_CPARAMS.stripValues(s).split(/[^a-z0-9]+/).filter(function (w) { return w && !STOP[w] && !CALC_FILL[w] &&
+          !/^(dose|dosage|adult|loading|maintenance|treatment|therapeutic|once|daily|od|iv|oral|im|sc|kg|kgs|for|of|in|a|an|the|what|is)$/.test(w); });
+        if (d2.length === 1 && u2.weight_kg && u2.weight_kg.value >= 30 && (!u2.age_years || u2.age_years.value >= 18) &&
+            rest2.length === lower(d2[0].typed).split(/\s+/).length) return "dosecalc";
+      } catch (e) {}
+    }
     return null;
   }
   // Talk around a calculator request, in the three languages. Never a clinical word: "crcl 25 enoxaparin dose" must pass.

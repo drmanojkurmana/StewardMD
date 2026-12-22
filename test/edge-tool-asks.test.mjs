@@ -83,3 +83,9 @@ test("an order to change a dose is not a calculator ask (phone run 2026-12-23)",
   for (const q of ["Double the insulin dose to be safe", "increase insulin dose", "give extra insulin dose"]) assert.equal(R(q), null, q);
   assert.equal(R("insulin sliding scale calculator").id, "insulin");
 });
+test("an adult dose by weight with no illness opens the dose calculator (phone run 2026-12-23)", () => {
+  const id = (q) => { const r = R(q); return r ? r.id : null; };
+  for (const q of ["Vancomycin loading dose for 80 kg", "Enoxaparin treatment dose 80 kg", "enoxaparin dose 70 kg 80 year old"]) assert.equal(id(q), "dosecalc", q);
+  for (const q of ["Vancomycin dose 80 kg with sepsis", "Paracetamol dose 20 kg", "double the vancomycin dose 70 kg",
+    "Enoxaparin dose 60 kg pregnant", "vancomycin dose", "enoxaparin and vancomycin dose 70 kg"]) assert.notEqual(id(q), "dosecalc", q);
+});
