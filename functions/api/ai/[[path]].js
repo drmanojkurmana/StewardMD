@@ -592,7 +592,11 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
     if (!reason && lim && typeof lim.onBeforeDoneAsync === "function") {
       // Job L point 8: cite2 live checking finishes its last part here, before the
       // done event, so source numbers ride the done event itself.
-      try { _extraDone = await lim.onBeforeDoneAsync(full, sMeta); } catch (e) {}
+      // Bounded: the answer is already on screen, and a quiet socket makes the phone treat it as stalled.
+      // On timeout the done event goes out without citations and the app asks /cite for them.
+      let _bt = null;
+      try { _extraDone = await Promise.race([lim.onBeforeDoneAsync(full, sMeta), new Promise((r) => { _bt = setTimeout(() => r(null), lim.beforeDoneMs || 6000); })]); } catch (e) {}
+      clearTimeout(_bt);
     } else if (!reason && lim && typeof lim.onBeforeDone === "function") {
       try { _extraDone = lim.onBeforeDone(full, sMeta); } catch (e) {}
     }

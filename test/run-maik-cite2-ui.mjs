@@ -266,7 +266,7 @@ try {
   ok(citedState.unsup === 0 && !citedState.hasOldWording, "old 'not in the cited references' wording completely gone");
   ok(!citedState.hasHeadingFlag, "heading 'Symptom-Directed Therapy:' is not marked");
   ok(citedState.pending === 0, "Checking references replaced");
-  ok(citedState.strength === "Best evidence: Guideline" && !citedState.hasGrade, `strength badge rendered (${citedState.strength})`);
+  ok(citedState.strength === "Best evidence: Guideline (1)" && !citedState.hasGrade, `strength badge rendered (${citedState.strength})`);
   ok(citedState.trigH >= 44 - 0.1, `reference trigger >= 44px (${citedState.trigH}px)`);
   ok(!citedState.overflow, "no horizontal overflow after citing at 390px");
 
