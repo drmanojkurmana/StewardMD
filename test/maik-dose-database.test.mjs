@@ -60,3 +60,17 @@ test("a dose whose drug is named in the sentence before is looked up too", async
   const s = await L.dbDoses("Allopurinol is the first-line agent. Start before chemotherapy. The usual adult dose is 300 mg four times daily.", { question: "tumour lysis syndrome", history: [] });
   assert.match(s, /\*\*Allopurinol\*\*: /);
 });
+
+test("a dose question that names no illness shows the database rows, not 'no dose listed for this illness'", async () => {
+  const s = await L.dbDoses("Furosemide 900 mg IV stat.", { question: "furosemide loading dose for 80 kg", history: [] });
+  assert.doesNotMatch(s, /no dose listed for this illness/);
+  assert.match(s, /\*\*Furosemide\*\*: /);
+});
+
+test("app section names are taken out of the question before the model sees it (iPhone 2026-12-23)", () => {
+  assert.equal(L.appClean("PrepNucleus quiz on pharmacology"), "quiz on pharmacology");
+  assert.equal(L.appClean("PrepNucleus: microbiology high yield on dengue"), "microbiology high yield on dengue");
+  assert.equal(L.appClean("ask MaiK about dengue"), "ask about dengue");
+  assert.equal(L.appClean("dengue fever management"), "dengue fever management");
+  assert.equal(L.appClean("PrepNucleus"), "PrepNucleus");
+});

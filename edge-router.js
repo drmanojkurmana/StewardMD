@@ -46,7 +46,7 @@
   // The navigation words that ask for a page (English, Hinglish, Tenglish); a KB option is exact only with one.
   var KB_NAV_RE = /\b(open|show|page|screen|khol|kholo|dikhao|teruvu|chupinchu)\b/;
   var GENERIC = { calculator: 1, calc: 1, score: 1, scores: 1, index: 1, criteria: 1, tool: 1 };
-  function norm(s) { return lower(s).replace(/[^a-z0-9]+/g, " ").trim(); }
+  function norm(s) { s = lower(s); if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return s.replace(/[^a-z0-9]+/g, " ").trim(); }   // "Ophthalmós" == "ophthalmos"
   // "don't open the ICU", "stop metformin": never act on a negated or stop request.
   // Hinglish "mat kholo" / "nahi chahiye" and Tenglish "vaddu" / "teravaddu": a bare "nahi" is not one
   // ("fever nahi utar raha"), only "nahi chahiye" (do not want) and "mat" before a verb.
@@ -61,7 +61,7 @@
   var MCQ_NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, hundred: 100 };
   var MCQ_NUM = "(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|hundred)";
   var MCQ_Q = "(?:mcqs?|questions?|qs|qns?|ques)";
-  var MCQ_CUE = new RegExp("\\b(?:mcqs?|quiz(?:zes)?|q\\s*bank|question\\s+bank|prep\\s*nucleus)\\b|\\b(?:quiz|test)\\s+me\\b|\\b(?:mock|timed|practice|practise|grand)\\s+(?:tests?|exams?|papers?)\\b|\\b" +
+  var MCQ_CUE = new RegExp("\\b(?:mcqs?|quiz(?:zes)?|q\\s*bank|question\\s+bank|prep\\s*nucleus|pyqs?|previous\\s+years?\\s+(?:questions?|qs|papers?|mcqs?)|spot\\s+(?:diagnosis\\s+)?questions?)\\b|\\b(?:quiz|test)\\s+me\\b|\\b(?:mock|timed|practice|practise|grand)\\s+(?:tests?|exams?|papers?)\\b|\\b" +
     MCQ_NUM + "\\s*-?\\s*(?:[a-z]+\\s+){0,2}" + MCQ_Q + "\\b|\\b(?:practi[cs]e|revise|solve|attempt|give\\s+me|ask\\s+me)\\s+(?:some\\s+|a\\s+few\\s+|few\\s+|more\\s+)?(?:[a-z]+\\s+){0,3}" + MCQ_Q + "\\b", "i");
   var MCQ_MISTAKES = /\b(?:my\s+(?:mistakes|wrong\s+answers|wrong\s+ones|missed\s+questions|incorrect\s+answers)|(?:practi[cs]e|revise|redo|repeat)\s+(?:the\s+)?(?:mistakes|wrong\s+answers|missed\s+questions)|questions\s+i\s+(?:got\s+wrong|missed|got\s+incorrect))\b/i;
   var MCQ_NOT = /\b(?:explain|which\s+of\s+the\s+following|this\s+(?:mcq|question)|correct\s+option|answer\s+(?:to|for|of)\s+this)\b|\bquestions?\s+(?:to\s+ask|for\s+the\s+patient|in\s+(?:the\s+)?history)\b|\bhistory\s+taking\b/i;
@@ -71,7 +71,7 @@
     timed: 1, mock: 1, grand: 1, practice: 1, practise: 1, revise: 1, revision: 1, solve: 1, attempt: 1, redo: 1, repeat: 1, review: 1, start: 1, begin: 1, take: 1,
     create: 1, make: 1, generate: 1, frame: 1, prepare: 1, write: 1, build: 1, hard: 1, easy: 1, difficult: 1, tough: 1, good: 1, "this": 1, that: 1, it: 1, same: 1, above: 1, topic: 1, topics: 1, based: 1,
     give: 1, ask: 1, show: 1, open: 1, me: 1, my: 1, i: 1, some: 1, few: 1, more: 1, please: 1, pls: 1, now: 1, lets: 1, let: 1, us: 1, do: 1, set: 1, mode: 1, session: 1,
-    mistakes: 1, mistake: 1, wrong: 1, answers: 1, ones: 1, missed: 1, incorrect: 1, got: 1, prep: 1, nucleus: 1, prepnucleus: 1, bank: 1, qbank: 1, q: 1,
+    pyq: 1, pyqs: 1, previous: 1, year: 1, years: 1, spot: 1, mistakes: 1, mistake: 1, wrong: 1, answers: 1, ones: 1, missed: 1, incorrect: 1, got: 1, prep: 1, nucleus: 1, prepnucleus: 1, bank: 1, qbank: 1, q: 1,
     neet: 1, pg: 1, ss: 1, inicet: 1, "ini-cet": 1, usmle: 1, fmge: 1, step: 1, can: 1, you: 1, want: 1, need: 1, would: 1, like: 1, to: 1,
     ke: 1, ki: 1, ka: 1, par: 1, pe: 1, pr: 1, dijiye: 1, karo: 1, karao: 1, chahiye: 1, mujhe: 1, pai: 1, meeda: 1, ivvu: 1, ivvandi: 1, cheyyi: 1 };
   var MCQ_EDGE = { on: 1, about: 1, of: 1, in: 1, for: 1, the: 1, a: 1, an: 1, from: 1, and: 1, with: 1, regarding: 1, covering: 1, topic: 1, chapter: 1 };
@@ -80,7 +80,7 @@
     if (!s || s.length > 160 || MCQ_NOT.test(s)) return null;
     var mistakes = MCQ_MISTAKES.test(s);
     if (!mistakes && !MCQ_CUE.test(s)) return null;
-    var low = lower(s).replace(/[^a-z0-9\s'-]/g, " ").replace(/'/g, "").replace(/\s+/g, " ").trim();
+    var low = lower(s).replace(/[^a-z0-9\s'-]/g, " ").replace(/'/g, "").replace(/\bspot diagnosis\b/g, "spot").replace(/\s+/g, " ").trim();
     if (low.split(" ").length > 16) return null;
     var n = null, nm = new RegExp("\\b" + MCQ_NUM + "\\s*-?\\s*(?:[a-z]+\\s+){0,2}" + MCQ_Q + "\\b").exec(low) || new RegExp("\\b(?:test|quiz|mock)\\s+of\\s+" + MCQ_NUM + "\\b").exec(low);
     if (nm) { var v = MCQ_NUMW[nm[1]] || parseInt(nm[1], 10); if (v >= 1 && v <= 200) n = v; }
@@ -205,6 +205,8 @@
   function toolAsk(text) {
     var s = lower(text).replace(/[?.!]+\s*$/, "").trim(), n = s.split(/\s+/).length;
     if (!s || n > 14 || DOSE_RE.test(s) || NEGATION.test(s)) return null;
+    // "double the insulin dose to be safe": an order to change a dose is a safety question for MaiK, not a calculator.
+    if (/\b(double|triple|halve|increase|decrease|reduce|raise|max(?:imum|imise|imize)?|overdose|extra|more)\b/.test(s) && /\bdos(?:e|es|age)\b/.test(s)) return null;
     if (/\binsulin\b|\bsliding scale\b/.test(s) && !/\b(dka|hhs|ketoacid\w*|hyperkal\w*|potassium|side effects?|types?\s+of|mechanism|storage|which|why|when)\b/.test(s) &&
         /\bsliding scale\b|\bcalculat\w*|\bhow (?:much|many)\b|\binsulin dose\b|\bdose of insulin\b|\bcorrection dose\b/.test(s)) return "insulin";
     if (n <= 9 && /\bantibiogram\b/.test(s) && content(s).some(function (w) { return w !== "antibiogram" && !NAV[w]; })) return "antibiogram";   // the bare name is matched below
@@ -222,12 +224,24 @@
         if (d.length === 1 && u.weight_kg && u.age_years && u.age_years.value < 18 && rest.length === lower(d[0].typed).split(/\s+/).length) return "dosecalc";
       } catch (e) {}
     }
+    // An adult's dose by weight with no illness named ("gentamicin once daily dose 70 kg"): the dose calculator, weight filled.
+    // Under 30 kg with no age it may be a child, and an illness changes the dose, so MaiK answers those.
+    if (/\bdos(?:e|age)\b/.test(s) && !/\b(child|kid|boy|girl|paediatric|pediatric|infant|neonat\w*|bab(?:y|ies)|preg\w*)\b/.test(s)) {
+      try {
+        var d2 = G.SMD_DRUGLINK.drugsIn(text, { fuzzy: true }), u2 = G.SMD_CPARAMS.parse(text).usable;
+        var rest2 = G.SMD_CPARAMS.stripValues(s).split(/[^a-z0-9]+/).filter(function (w) { return w && !STOP[w] && !CALC_FILL[w] &&
+          !/^(dose|dosage|adult|loading|maintenance|treatment|therapeutic|once|daily|od|iv|oral|im|sc|kg|kgs|for|of|in|a|an|the|what|is)$/.test(w); });
+        if (d2.length === 1 && u2.weight_kg && u2.weight_kg.value >= 30 && (!u2.age_years || u2.age_years.value >= 18) &&
+            rest2.length === lower(d2[0].typed).split(/\s+/).length) return "dosecalc";
+      } catch (e) {}
+    }
     return null;
   }
   // Talk around a calculator request, in the three languages. Never a clinical word: "crcl 25 enoxaparin dose" must pass.
   var CALC_FILL = { his: 1, her: 1, he: 1, she: 1, him: 1, they: 1, their: 1, are: 1, has: 1, have: 1, had: 1, patient: 1, pt: 1, patients: 1, tell: 1, give: 1, whats: 1, s: 1,
     value: 1, compute: 1, estimate: 1, male: 1, female: 1, man: 1, woman: 1, lady: 1, gentleman: 1, year: 1, years: 1, yr: 1, yrs: 1, yo: 1, old: 1, age: 1, aged: 1,
-    tall: 1, weight: 1, height: 1, using: 1, formula: 1, calculator: 1, score: 1, how: 1, much: 1, bp: 1, kya: 1, hai: 1, kitna: 1, batao: 1, bata: 1, entha: 1, cheppu: 1, cheppandi: 1, kindly: 1 };
+    tall: 1, weight: 1, height: 1, using: 1, formula: 1, calculator: 1, score: 1, how: 1, much: 1, bp: 1, kya: 1, hai: 1, kitna: 1, batao: 1, bata: 1, entha: 1, cheppu: 1, cheppandi: 1, kindly: 1,
+    new: 1, recent: 1, onset: 1 };   // "new confusion": only qualifies a finding the calculator already read
   // What doctors type for a calculator whose title shares its words with others.
   var CALC_ALIAS = { "crcl": "crcl", "cr cl": "crcl", "creatinine clearance": "crcl", "creat clearance": "crcl", "cockcroft gault": "crcl", "egfr": "ckdepi", "gfr": "ckdepi", "ckd epi": "ckdepi",
     "qtc": "qtc", "corrected qt": "qtc", "corrected sodium": "corr_na", "corrected na": "corr_na", "bsa": "bsa", "body surface area": "bsa", "osmolality": "osm", "serum osmolality": "osm",
@@ -260,6 +274,48 @@
     var c = M.get(id); return c ? { kind: "calculator", id: id, title: c.title, exact: true, note: note } : null;
   }
 
+  /* "GCS: eyes open to pain, inappropriate words", "qSOFA RR 24 SBP 95", "Child-Pugh: bilirubin 2.5 ...": the message
+   * STARTS with one calculator's own name and the rest is the patient's findings. That calculator opens, filled where
+   * the values can be read (phone run 2026-12-23: these went to the model, which wrote its own score). A drug, a dose
+   * or a treatment question anywhere in it means the doctor asked something else, so MaiK answers. */
+  var NAMED_ELSE = /\b(dos(?:e|es|ing|age)|treat\w*|manag\w*|antibiotic\w*|drugs?|therapy|next|why|should|interpret\w*|explain|mean(?:s|ing)?|then)\b/i;
+  // Bedside names the calculator titles do not carry, or carry ambiguously ("Duke" is also the treadmill score).
+  var NAMED_ALIAS = [[/^duke\s+criteria\b/i, "duke_endocarditis"], [/^timi\b.*\b(ua|nstemi|unstable)\b/i, "timi_nstemi"], [/^timi\b.*\bstemi\b/i, "timistemi"],
+    [/^maintenance\s+fluids?\b/i, "holliday"], [/^tidal\s+volume\b/i, "pbw_ardsnet"], [/^grace\b/i, "grace_acs"], [/^padua\b/i, "padua"], [/^bsa\b/i, "bsa"],
+    [/^(?:renal|kidney)\s+(?:clearance|function)\b.*\b(?:wt|weight|kg)\b/i, "crcl"], [/^(?:steroid|corticosteroid)\s+(?:conversion|equivalen\w*)\b/i, "steroid_conv"]];
+  var DRUG_INPUT = /drug|nsaid|antiplatelet|anticoag|warfarin|medication|aspirin|oestrogen|estrogen|hormone|steroid/i;
+  var NAME_GENERIC = { score: 1, scale: 1, criteria: 1, rule: 1, risk: 1, index: 1, calculator: 1, the: 1, of: 1, for: 1, and: 1 };
+  function nameWords(t) { return lower(t).replace(/[\u2080-\u2089]/g, function (c) { return String(c.charCodeAt(0) - 0x2080); }).split(/[^a-z0-9]+/).filter(function (w) { return w && !NAME_GENERIC[w]; }); }
+  function covers(title, typed) {
+    var need = nameWords(String(title).replace(/\s*[(\u2014:\u00b7\/].*$/, "")), have = nameWords(typed);
+    return need.length > 0 && need.every(function (w) { return have.indexOf(w) > -1; });
+  }
+  function calcNamedAsk(text) {
+    var M = G.MEDCALC, s = String(text || "").trim();
+    if (!M || !M.find || !M.get || s.length > 260 || NAMED_ELSE.test(s)) return null;
+    var lead = s.replace(/^(?:please\s+)?(?:calculate|calc|compute|estimate|work out|find|check|tell me|what is|whats|what's)\s+(?:the\s+)?/i, "");
+    var colon = lead.indexOf(":"), label = colon > 0 && colon < 45, head = (label ? lead.slice(0, colon) : lead).trim();
+    var words = head.split(/[\s,;]+/).filter(Boolean), id = null, used = 0, i, n;
+    for (i = 0; i < NAMED_ALIAS.length && !id; i++) if (NAMED_ALIAS[i][0].test(lead)) { id = NAMED_ALIAS[i][1]; used = words.length; }
+    function fnd(t) { try { return M.find(t); } catch (e) { return null; } }
+    for (n = Math.min(5, words.length); n >= 1 && !id; n--) {
+      var cand = words.slice(0, n).join(" ");
+      if (!/[a-z]{2,}/i.test(cand)) continue;
+      var hit = fnd(cand);
+      if (!hit || !M.get(hit.id)) continue;
+      // Not exact: still the name when typed as a "Name:" label, or when it covers every word of the calculator's name.
+      if (hit.exact || (label && n === words.length) || covers(M.get(hit.id).title, cand)) { id = hit.id; used = n; }
+    }
+    var c = id && M.get(id); if (!c) return null;
+    if (/^(patient|pt|pts|my|this|a|an|the|for|in|on)$/i.test(words[0] || "")) return null;   // a case, not a named calculator
+    // The rest must read as findings: a value, a "Name:" label, or a word of the calculator's own inputs.
+    var inputs = lower(JSON.stringify(c.inputs || [])), rest = lower(words.slice(used).join(" ") + " " + lead.slice(head.length));
+    if (/^\s*\d+(?:\.\d+)?\b/.test(rest) && (rest.match(/\d+(?:\.\d+)?/g) || []).length === 1) return null;   // "gcs 8 intubate?": the score is given
+    if (!label && rest.trim() && !/\d/.test(rest) && !rest.split(/[^a-z]+/).some(function (w) { return w.length >= 4 && inputs.indexOf(w) > -1; })) return null;
+    // "on aspirin" is a HAS-BLED finding; a drug next to any other calculator is a dosing question.
+    try { if (G.SMD_DRUGLINK && G.SMD_DRUGLINK.drugsIn(s).length && !DRUG_INPUT.test(JSON.stringify(c.inputs || []))) return null; } catch (e) {}
+    return { kind: "calculator", id: id, title: c.title, exact: true };
+  }
   function candidates(text, _retry) {
     var out = [], seen = {}, q = String(text || "");
     var P = G.SMD_CPARAMS, M = G.MEDCALC, S = G.SMD_SEARCH;
@@ -271,6 +327,7 @@
 
     if (!_retry) {
       var ca = null; try { ca = calcAsk(q); } catch (e) { ca = null; }
+      if (!ca) { try { ca = calcNamedAsk(q); } catch (e) { ca = null; } }
       if (ca) return [ca];
       var ta = toolAsk(q), ti = null;
       if (ta && S && S.providers) S.providers().forEach(function (p) { try { if (p.cat === "tools" && p.items) p.items().forEach(function (it) { if (it.id === ta) ti = it; }); } catch (e) {} });
@@ -528,10 +585,27 @@
   function layer0(cands) { var c = cands && cands[0]; return !!(c && (CODE_KIND[c.kind] || c.exact)); }
   // Layer 0 alone, synchronous: an exact name or an explicit ICD request, else null. MaiK calls this BEFORE
   // its follow-up logic, so "antibiogram kholo" opens the tool even while an earlier topic is live.
+  /* "Open drug index", "open the HAS-BLED calculator", "open Tokos OBGYN": an open request whose every word is the top
+   * tool's or calculator's own name or keyword opens it, with no exact title needed (phone run 2026-12-23). */
+  var OPEN_LEAD = /^\s*(?:please\s+)?(?:open|show(?:\s+me)?|launch|go\s+to|take\s+me\s+to)\s+(?:up\s+)?(?:the\s+|my\s+)?/i;
+  var OPEN_FILL = { calculator: 1, calc: 1, module: 1, app: 1, page: 1, screen: 1, section: 1, tool: 1, score: 1 };
+  function kwOf(c) {
+    var S = G.SMD_SEARCH, kw = "";
+    if (c.kind !== "tool" || !S || !S.providers) return kw;
+    S.providers().forEach(function (p) { try { if (p.cat === "tools" && p.items) p.items().forEach(function (it) { if (it.id === c.id) kw += " " + (it.kw || ""); }); } catch (e) {} });
+    return kw;
+  }
+  function openAsk(text, cands) {
+    var c = cands && cands[0];
+    if (!c || (c.kind !== "tool" && c.kind !== "calculator") || !OPEN_LEAD.test(text)) return false;
+    var rest = norm(String(text).replace(OPEN_LEAD, "")).split(" ").filter(function (w) { return w && !STOP[w] && !OPEN_FILL[w]; });
+    var hay = " " + norm(c.title + " " + kwOf(c)) + " ";
+    return rest.length > 0 && rest.every(function (w) { return hay.indexOf(" " + w + " ") > -1; });
+  }
   function rules(text) {
     if (!flagOn() || guarded(text)) return null;
     var cands; try { cands = candidates(text); } catch (e) { return null; }
-    if (!layer0(cands)) return null;
+    if (!layer0(cands) && !openAsk(text, cands)) return null;
     stats.requests++; stats.rules++;
     return resultFor(cands[0], text, "rules", null);
   }
