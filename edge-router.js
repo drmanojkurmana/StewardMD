@@ -61,7 +61,7 @@
   var MCQ_NUMW = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, hundred: 100 };
   var MCQ_NUM = "(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten|fifteen|twenty|thirty|forty|fifty|hundred)";
   var MCQ_Q = "(?:mcqs?|questions?|qs|qns?|ques)";
-  var MCQ_CUE = new RegExp("\\b(?:mcqs?|quiz(?:zes)?|q\\s*bank|question\\s+bank|prep\\s*nucleus)\\b|\\b(?:quiz|test)\\s+me\\b|\\b(?:mock|timed|practice|practise|grand)\\s+(?:tests?|exams?|papers?)\\b|\\b" +
+  var MCQ_CUE = new RegExp("\\b(?:mcqs?|quiz(?:zes)?|q\\s*bank|question\\s+bank|prep\\s*nucleus|pyqs?|previous\\s+years?\\s+(?:questions?|qs|papers?|mcqs?)|spot\\s+(?:diagnosis\\s+)?questions?)\\b|\\b(?:quiz|test)\\s+me\\b|\\b(?:mock|timed|practice|practise|grand)\\s+(?:tests?|exams?|papers?)\\b|\\b" +
     MCQ_NUM + "\\s*-?\\s*(?:[a-z]+\\s+){0,2}" + MCQ_Q + "\\b|\\b(?:practi[cs]e|revise|solve|attempt|give\\s+me|ask\\s+me)\\s+(?:some\\s+|a\\s+few\\s+|few\\s+|more\\s+)?(?:[a-z]+\\s+){0,3}" + MCQ_Q + "\\b", "i");
   var MCQ_MISTAKES = /\b(?:my\s+(?:mistakes|wrong\s+answers|wrong\s+ones|missed\s+questions|incorrect\s+answers)|(?:practi[cs]e|revise|redo|repeat)\s+(?:the\s+)?(?:mistakes|wrong\s+answers|missed\s+questions)|questions\s+i\s+(?:got\s+wrong|missed|got\s+incorrect))\b/i;
   var MCQ_NOT = /\b(?:explain|which\s+of\s+the\s+following|this\s+(?:mcq|question)|correct\s+option|answer\s+(?:to|for|of)\s+this)\b|\bquestions?\s+(?:to\s+ask|for\s+the\s+patient|in\s+(?:the\s+)?history)\b|\bhistory\s+taking\b/i;
@@ -71,7 +71,7 @@
     timed: 1, mock: 1, grand: 1, practice: 1, practise: 1, revise: 1, revision: 1, solve: 1, attempt: 1, redo: 1, repeat: 1, review: 1, start: 1, begin: 1, take: 1,
     create: 1, make: 1, generate: 1, frame: 1, prepare: 1, write: 1, build: 1, hard: 1, easy: 1, difficult: 1, tough: 1, good: 1, "this": 1, that: 1, it: 1, same: 1, above: 1, topic: 1, topics: 1, based: 1,
     give: 1, ask: 1, show: 1, open: 1, me: 1, my: 1, i: 1, some: 1, few: 1, more: 1, please: 1, pls: 1, now: 1, lets: 1, let: 1, us: 1, do: 1, set: 1, mode: 1, session: 1,
-    mistakes: 1, mistake: 1, wrong: 1, answers: 1, ones: 1, missed: 1, incorrect: 1, got: 1, prep: 1, nucleus: 1, prepnucleus: 1, bank: 1, qbank: 1, q: 1,
+    pyq: 1, pyqs: 1, previous: 1, year: 1, years: 1, spot: 1, mistakes: 1, mistake: 1, wrong: 1, answers: 1, ones: 1, missed: 1, incorrect: 1, got: 1, prep: 1, nucleus: 1, prepnucleus: 1, bank: 1, qbank: 1, q: 1,
     neet: 1, pg: 1, ss: 1, inicet: 1, "ini-cet": 1, usmle: 1, fmge: 1, step: 1, can: 1, you: 1, want: 1, need: 1, would: 1, like: 1, to: 1,
     ke: 1, ki: 1, ka: 1, par: 1, pe: 1, pr: 1, dijiye: 1, karo: 1, karao: 1, chahiye: 1, mujhe: 1, pai: 1, meeda: 1, ivvu: 1, ivvandi: 1, cheyyi: 1 };
   var MCQ_EDGE = { on: 1, about: 1, of: 1, in: 1, for: 1, the: 1, a: 1, an: 1, from: 1, and: 1, with: 1, regarding: 1, covering: 1, topic: 1, chapter: 1 };
@@ -80,7 +80,7 @@
     if (!s || s.length > 160 || MCQ_NOT.test(s)) return null;
     var mistakes = MCQ_MISTAKES.test(s);
     if (!mistakes && !MCQ_CUE.test(s)) return null;
-    var low = lower(s).replace(/[^a-z0-9\s'-]/g, " ").replace(/'/g, "").replace(/\s+/g, " ").trim();
+    var low = lower(s).replace(/[^a-z0-9\s'-]/g, " ").replace(/'/g, "").replace(/\bspot diagnosis\b/g, "spot").replace(/\s+/g, " ").trim();
     if (low.split(" ").length > 16) return null;
     var n = null, nm = new RegExp("\\b" + MCQ_NUM + "\\s*-?\\s*(?:[a-z]+\\s+){0,2}" + MCQ_Q + "\\b").exec(low) || new RegExp("\\b(?:test|quiz|mock)\\s+of\\s+" + MCQ_NUM + "\\b").exec(low);
     if (nm) { var v = MCQ_NUMW[nm[1]] || parseInt(nm[1], 10); if (v >= 1 && v <= 200) n = v; }
