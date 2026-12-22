@@ -19,7 +19,8 @@ import { RUNWARE_CHAT_URL, chatBody, runwareKey, runwareModel } from "./_runware
 
 export const PICK_TIMEOUT_MS = 2500;
 export const PICK_CACHE_TTL_S = 30 * 86400;
-export const PICK_MODEL = "openai:gpt@6-luna";
+// Measured 2026-12-23: Luna's median was 2.6 s, so 12 of 16 picks missed the cap; this one took 1.0 s, none late.
+export const PICK_MODEL = "deepseek:v4.1@flash-1214";
 
 export const PICK_SYSTEM =
   "You match a doctor's question to clinical protocols. Questions may be short, misspelt or in Hinglish. Pick the 1 or 2 protocols that would hold the answer: the exact condition, age group and setting. Give the Indian and the international version together when both exist. If none fits, return an empty list. Never pick a merely related topic. Reply JSON only: {\"p\":[numbers]}" +
