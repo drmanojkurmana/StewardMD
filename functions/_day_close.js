@@ -89,7 +89,7 @@ export async function sendDayClose(env, org, report, settings, how, nowMs) {
   const body = dayCloseText(report, org.name || "");
   let res;
   if (!waConfigured(env)) res = { ok: false, reason: "whatsapp_not_configured" };
-  else { try { res = await sendWhatsApp(env, { toE164: settings.mobile, body, vars: { text: body }, wa: { key: "day_close", slots: [body] } }); } catch (e) { res = { ok: false, reason: "exception" }; } }
+  else { try { res = await sendWhatsApp(env, { toE164: settings.mobile, body, vars: { text: body }, wa: { key: "day_close", slots: [(report && report.date) || "today"] }   // date only: no counts or collections on WhatsApp }); } catch (e) { res = { ok: false, reason: "exception" }; } }
   const ok = !!(res && res.ok), reason = ok ? "" : String((res && (res.reason || res.detail || res.status)) || "failed").slice(0, 80);
   if (how === "scheduled") { try { await fsCommit(env, [wUpdate(env, recordPath(org.id, report.date), { status: ok ? "sent" : "failed", reason, at: nowMs })]); } catch (e) {} }
   try { await writeOrgAudit(env, { hospitalId: org.id, ticketId: "", actor: how === "scheduled" ? "system:day-close" : "owner:day-close", action: "day_close:" + (ok ? "sent" : "failed"), meta: JSON.stringify({ how, to: maskMobile(settings.mobile), date: report.date, reason }), ts: nowMs }); } catch (e) {}

@@ -23,14 +23,17 @@ export const META_API_VERSION = "v26.0";
 
 /* Our templates on Meta, by the exact registered name, wording and slot order. scripts/wa-templates.mjs submits this
  * table for approval, so a wording change here needs a new submission. `eg` is the sample Meta's reviewer sees.
- * No patient name in any patient message (owner 2026-09-27: PHI). A text may not start or end with a slot.
+ * No patient data in any WhatsApp message (owner 2026-09-27 / 2026-12-22: no name, phone, diagnosis, symptom,
+ * amounts or billing figures; staff alerts carry only a case reference, details stay in the app). Links are the
+ * existing sealed/short-lived tokens (queue ticket, 7-day visit summary, today-only tele, FollowCare check-in).
+ * A text may not start or end with a slot.
  * shortcut: English only, add a language per template when the hi/te texts are clinically reviewed. */
 export const WA_TEMPLATES = {
-  otp: { name: "smd_otp", auth: true, eg: ["123456"] },
-  q_registered: { name: "smd_q_registered", text: "You are in the queue at {{1}}. Your OPD queue number: {{2}}. Track your turn live: {{3}} We will message you when it is nearly time.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
+  otp: { name: "stewardmd_otp", auth: true, existing: true, eg: ["123456"] },   // already Active in WhatsApp Manager; script skips it
+  q_registered: { name: "smd_q_registered", text: "You are in the queue at {{1}}. Your token: {{2}}. Track your turn live: {{3}} We will message you when it is nearly time.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
   q_ahead5: { name: "smd_q_ahead5", text: "Your turn at {{1}} is getting closer. Patients ahead of you: {{2}}. Please start heading over. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "4", "https://stewardmd.in/queue?t=sample"] },
   q_ahead2: { name: "smd_q_ahead2", text: "It is almost your turn at {{1}}. Patients ahead of you: {{2}}. Please be ready near the OPD. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "1", "https://stewardmd.in/queue?t=sample"] },
-  q_next: { name: "smd_q_next", text: "You are next at {{1}}. Your OPD queue number: {{2}}. Please proceed to the OPD now. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
+  q_next: { name: "smd_q_next", text: "You are next at {{1}}. Your token: {{2}}. Please proceed to the OPD now. Live status: {{3}} Thank you.", eg: ["Cardiology OPD", "A12", "https://stewardmd.in/queue?t=sample"] },
   q_delayed: { name: "smd_q_delayed", text: "The doctor is running a little behind at {{1}}. Updated estimate for your turn: {{2}}. Live status: {{3}} Thank you for waiting.", eg: ["Cardiology OPD", "11:40 am", "https://stewardmd.in/queue?t=sample"] },
   q_complete: { name: "smd_q_complete", text: "Your consultation at {{1}} is complete. Thank you for your visit.", eg: ["Cardiology OPD"] },
   q_timeline: { name: "smd_q_timeline", text: "Your visit summary from {{1}} is ready. View it here: {{2}} This private link is valid for 7 days.", eg: ["Dr. Rao", "https://stewardmd.in/visit?t=sample"] },
@@ -44,8 +47,8 @@ export const WA_TEMPLATES = {
   fc_recap: { name: "smd_fc_recap", text: "Thank you for your recovery check-in today. Your care team has your update. Please take your medicines and rest well.", eg: [] },
   fc_recap_watch: { name: "smd_fc_recap_watch", text: "Thank you for your recovery check-in. Your care team has your update and will follow up. If you feel worse, please contact your doctor or hospital.", eg: [] },
   staff_alert: { name: "smd_staff_alert", text: "URGENT, StewardMD FollowCare. A patient reported a possible danger sign on their recovery call. Case: {{1}}. Time: {{2}}. Please review it now in FollowCare.", eg: ["ep-1042", "2026-12-22T10:15:00Z"] },
-  staff_ambulance: { name: "smd_staff_ambulance", text: "AMBULANCE REQUESTED, StewardMD FollowCare. Patient: {{1}}. Hospital: {{2}}. Discharged: {{3}}. Reported: {{4}}. Case: {{5}}. Time: {{6}}. Please respond now.", eg: ["Sample Patient (919800000000)", "City Hospital", "2026-12-20", "Breathlessness", "ep-1042", "2026-12-22T10:15:00Z"] },
-  day_close: { name: "smd_day_close", text: "Your OPD day close report from StewardMD: {{1}} Open StewardMD for the full report.", eg: ["City Hospital, day close 2026-12-22. Patients seen: 42 of 45 registered. Collected: Rs 21,000 net from 40 bills."] },
+  staff_ambulance: { name: "smd_staff_ambulance", text: "AMBULANCE REQUESTED, StewardMD FollowCare. Case: {{1}}. Time: {{2}}. Please open FollowCare now for the details and respond.", eg: ["ep-1042", "2026-12-22T10:15:00Z"] },
+  day_close: { name: "smd_day_close", text: "Your OPD day close report for {{1}} is ready in StewardMD. Open the app to view it.", eg: ["2026-12-22"] },
 };
 
 export function waProvider(env) { return String((env && env.FOLLOWCARE_WA_PROVIDER) || "").toLowerCase().trim(); }

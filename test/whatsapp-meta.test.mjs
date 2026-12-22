@@ -31,7 +31,7 @@ test("a sign-in code goes as the authentication template, with the code in the b
   assert.equal(calls[0].init.headers.Authorization, "Bearer test-token");
   const b = meta(calls)[0];
   assert.equal(b.to, "919876543210");
-  assert.deepEqual(b.template, { name: "smd_otp", language: { code: "en" }, components: [
+  assert.deepEqual(b.template, { name: "stewardmd_otp", language: { code: "en" }, components: [
     { type: "body", parameters: [{ type: "text", text: "123456" }] },
     { type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: "123456" }] }] });
 });
@@ -67,6 +67,15 @@ test("FollowCare: a WhatsApp refusal with no SMS set up reports WhatsApp's failu
   const { r, calls } = await withFetch(() => [400, REFUSED],
     () => sendPatientMessage({ ...ENV, FOLLOWCARE_MSG_CHANNEL: "whatsapp" }, { episodeId: "e", hospitalId: "h", _phi: {} }, "x", { phone: "919876543210", link: "https://l", wa: { key: "fc_checkin", slots: ["https://l"] } }));
   assert.equal(r.ok, false); assert.equal(r.reason, "PROVIDER_REFUSED"); assert.equal(meta(calls).length, 1);
+});
+
+test("no template carries patient data, and the OTP template is the one already Active in Meta", () => {
+  assert.equal(WA_TEMPLATES.otp.name, "stewardmd_otp");
+  assert.equal(WA_TEMPLATES.otp.existing, true);
+  assert.equal(WA_TEMPLATES.staff_ambulance.eg.length, 2);   // case reference + time only
+  assert.equal(WA_TEMPLATES.day_close.eg.length, 1);          // date only, no counts/collections
+  const all = JSON.stringify(WA_TEMPLATES);
+  for (const phi of ["Breathlessness", "Sample Patient", "919800000000", "Rs 21,000", "Collected:"]) assert.ok(!all.includes(phi), phi);
 });
 
 test("the table obeys Meta's template rules", () => {

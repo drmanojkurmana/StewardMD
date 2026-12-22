@@ -277,8 +277,8 @@ rate limits use `CASES_KV` / `GHIS_KV` / `MAIK_KV` (first present). Collections 
 `FOLLOWCARE_WA_PROVIDER=meta` + the `META_WA_TOKEN` secret (permanent system-user token) send every WhatsApp message (sign-in
 codes, OPD queue, FollowCare, day close, ABDM codes) from "StewardMD by MaiKnowledge". Meta accepts approved templates only:
 the list, wording and phone number id are in `functions/_followcare_whatsapp.js` (`WA_TEMPLATES`).
-- Submit or check templates: `META_WA_TOKEN=... WABA_ID=1051213788064161 node scripts/wa-templates.mjs --submit` (or `--status`).
+- Submit or check templates: `META_WA_TOKEN=... WABA_ID=... node scripts/wa-templates.mjs --submit` (or `--status`).
 - Delete `FOLLOWCARE_WA_URL` and `FOLLOWCARE_WA_BODY` before adding the token: Pages allows 128 bindings.
 - Until a template is approved its message fails and goes by SMS where an SMS template exists.
 - Templates are English only. "Sent" means Meta accepted it; delivery webhooks are not read.
-- Do not write "token" in a queue template: Meta rejected it as INCORRECT_CATEGORY (2026-12-22); "OPD queue number" went to review.
+- Sign-in/ABDM codes use `stewardmd_otp`, already Active in WhatsApp Manager (Authentication, copy-code, en); `scripts/wa-templates.mjs --submit` skips it and submits the 19 `smd_*` utility templates. No patient data on WhatsApp: staff ambulance/day-close templates carry only a case reference / date, details stay in the app.

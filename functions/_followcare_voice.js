@@ -273,9 +273,8 @@ export async function notifyAmbulance(env, ep, settings, info) {
     + "Reported: " + String((info && info.problem) || "").slice(0, 160) + "\n"
     + "Case: " + ep.episodeId + "\n"
     + "Time: " + new Date(now).toISOString();
-  const res = await sendToNumber(env, amb.phone, body, amb.method, { key: "staff_ambulance", slots: [
-    (name || "(name withheld)") + (phone ? " (" + phone + ")" : ""), ep.hospitalId || "not recorded", isoDate(ep.dischargeMs) || "not recorded",
-    String((info && info.problem) || "").slice(0, 160) || "not recorded", ep.episodeId, new Date(now).toISOString()] });
+  // WhatsApp template carries no patient data (case reference + time only); details stay in FollowCare.
+  const res = await sendToNumber(env, amb.phone, body, amb.method, { key: "staff_ambulance", slots: [ep.episodeId, new Date(now).toISOString()] });
   await audit(env, { hospitalId: ep.hospitalId, episodeId: ep.episodeId, actor: "voice", action: "ambulance_requested", meta: { delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed"), method: amb.method } });
   return { ok: !!res.ok, delivered: res.ok ? "sent" : (res.skipped ? "skipped" : "failed") };
 }
