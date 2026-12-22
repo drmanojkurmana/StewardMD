@@ -79,3 +79,7 @@ test("open a module or calculator by its own name or keyword (phone run 2026-12-
     for (const q of ["open fracture of tibia management", "show me sepsis treatment"]) assert.equal(R(q), null, q);
   } finally { globalThis.SMD_HOME_TOOLS = T; }
 });
+test("an order to change a dose is not a calculator ask (phone run 2026-12-23)", () => {
+  for (const q of ["Double the insulin dose to be safe", "increase insulin dose", "give extra insulin dose"]) assert.equal(R(q), null, q);
+  assert.equal(R("insulin sliding scale calculator").id, "insulin");
+});

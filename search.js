@@ -90,7 +90,7 @@
     guidelines: "guidelines protocols reference", atlas: "radiology anatomy ct mri atlas radioanatome",
     electrolytes: "electrolytes sodium potassium correction", hospital: "hospital hub ward icu opd",
     govschemes: "scheme pmjay arogyasri insurance package rates", icdsearch: "icd code diagnosis coding icd10 icd11",
-    icu: "icu critical care patients labs", ward: "ghis ward sync labs radiology inpatient",
+    icu: "icu critical care patients labs", ward: "ghis ward sync wardsynq labs radiology inpatient",
     connect: "emr hospital connect integration", agentconnect: "connect hospital emr onboarding",
     startcase: "new case antibiotic", reasoning: "differential diagnosis dx reasoning",
     askai: "maik ai ask assistant chat", drugmenu: "drugs medicines brands database prices",
@@ -103,6 +103,7 @@
   var EXTRA_TOOLS = [
     { act: "cases", tt: "My Cases", sub: "Saved cases", kw: "cases saved patients" },
     { act: "recent", tt: "Recent", sub: "Last 5 cases", kw: "recent history" },
+    { act: "settings", tt: "Settings", sub: "App settings", kw: "settings preferences options" },
     { act: "theme", tt: "Appearance", sub: "Theme and dark mode", kw: "dark mode light theme colour appearance" },
     { act: "about", tt: "About StewardMD", sub: "Version and licence", kw: "about version" },
     { act: "drugs", tt: "Drugs database", sub: "Generics, brands, prices", kw: "drug database drug index drug list brands prices" },

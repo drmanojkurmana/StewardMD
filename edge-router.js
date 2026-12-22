@@ -205,6 +205,8 @@
   function toolAsk(text) {
     var s = lower(text).replace(/[?.!]+\s*$/, "").trim(), n = s.split(/\s+/).length;
     if (!s || n > 14 || DOSE_RE.test(s) || NEGATION.test(s)) return null;
+    // "double the insulin dose to be safe": an order to change a dose is a safety question for MaiK, not a calculator.
+    if (/\b(double|triple|halve|increase|decrease|reduce|raise|max(?:imum|imise|imize)?|overdose|extra|more)\b/.test(s) && /\bdos(?:e|es|age)\b/.test(s)) return null;
     if (/\binsulin\b|\bsliding scale\b/.test(s) && !/\b(dka|hhs|ketoacid\w*|hyperkal\w*|potassium|side effects?|types?\s+of|mechanism|storage|which|why|when)\b/.test(s) &&
         /\bsliding scale\b|\bcalculat\w*|\bhow (?:much|many)\b|\binsulin dose\b|\bdose of insulin\b|\bcorrection dose\b/.test(s)) return "insulin";
     if (n <= 9 && /\bantibiogram\b/.test(s) && content(s).some(function (w) { return w !== "antibiogram" && !NAV[w]; })) return "antibiogram";   // the bare name is matched below
