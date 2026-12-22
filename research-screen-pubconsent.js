@@ -1442,7 +1442,7 @@
 
   function isNetworkErr(err) {
     if (!err) return false;
-    return err.code === "network" || err.status === 0 || err.name === "TypeError" || /network|offline|timeout/i.test(String(err.message || ""));
+    return err.code === "network" || err.status === 0 || /^Type/.test(String(err.name || "")) || /network|offline|timeout/i.test(String(err.message || ""));
   }
 
   function friendlyConsentError(err, fallback) {

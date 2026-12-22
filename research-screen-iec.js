@@ -190,11 +190,12 @@
     if (st.mode !== "report" && !cleared()) {
       return '<div class="rmd-banner rmd-banner-warn rmd-compact-banner" role="status">Not approved yet. Prepare your packet now, and enter patient data only after ethics approval or a waiver.' + howHtml + '</div>';
     }
-    if (cleared() && (!hasRef || !hasDate)) {
-      return '<div class="rmd-banner rmd-banner-warn rmd-compact-banner" role="status">Enter the committee\'s approval or waiver letter reference number and date below. Journals require both at submission.' + howHtml + '</div>';
+    var isJunkRef = checkJunkIecRef(String(st.rec.reference || "").trim());
+    if (cleared() && !isJunkRef && hasRef && hasDate) {
+      return '<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="status">Ethics clearance recorded. Keep the signed letter; journals ask for this reference number at submission.' + howHtml + '</div>';
     }
     if (cleared()) {
-      return '<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="status">Ethics clearance recorded. Keep the signed letter; journals ask for this reference number at submission.' + howHtml + '</div>';
+      return '<div class="rmd-banner rmd-banner-warn rmd-compact-banner" role="status">Enter the committee\'s approval or waiver letter reference number and date below. Journals require both at submission.' + howHtml + '</div>';
     }
     return '<div class="rmd-banner rmd-banner-info rmd-compact-banner" role="note">Case report: confirm with your ethics committee or HOD if a permission or waiver letter is needed.' + howHtml + '</div>';
   }

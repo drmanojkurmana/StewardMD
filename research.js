@@ -5050,7 +5050,7 @@
       h += '</ul>';
       h += '<p class="rmd-help-eg">ResearchMD prepares your files. You upload them on the journal site.</p>';
       if (allDone) {
-        h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
+        h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="pack">Open the submission pack</button>';
       } else {
         var nextLabel = firstMissing === "iec" ? "Record ethics approval"
           : (firstMissing === "ctri" ? "Record CTRI registration"
@@ -5276,6 +5276,11 @@
       if (btn) {
         btn.onclick = function () {
           var dest = this.getAttribute("data-rmd-ready");
+          if (dest === "pack") {
+            var zipBtn = container.querySelector('[data-rmd="sp-zip"]');
+            if (zipBtn) { zipBtn.scrollIntoView({ block: "center" }); zipBtn.focus(); }
+            return;
+          }
           if (dest !== "details") { navigate(dest, {}); return; }
           var gap = container.querySelector('[data-rmd-sp-gap="1"] input, [data-rmd-sp-gap="1"] select, [data-rmd-sp-gap="1"] textarea');
           if (gap) { gap.scrollIntoView({ block: "center" }); gap.focus(); }

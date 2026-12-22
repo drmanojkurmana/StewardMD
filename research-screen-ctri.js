@@ -121,7 +121,7 @@
   function renderContent(container, proj, pid, stepNo, stepCount, nextLabel, saved, altPid) {
     injectCss();
     var h = [];
-    var inputStyle = "width:100%; padding:8px 10px; background:var(--rmd-panel,#fffdf9); border:1px solid var(--rmd-line,#e5ddce); color:var(--rmd-ink,#111c44); border-radius:10px; min-height:44px; box-sizing:border-box;";
+    var inputStyle = "width:100%; padding:8px 10px; background:var(--rmd-fill); border:1px solid var(--rmd-line); color:var(--rmd-ink); border-radius:10px; min-height:44px; box-sizing:border-box;";
     var copyBoxStyle = "background:var(--rmd-bg,#faf8f4); border:1px solid var(--rmd-line,#e5ddce); color:var(--rmd-ink,#111c44); padding:10px 12px; border-radius:10px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;";
 
     h.push('<div class="rmd-p2-screen rmd-' + KEY + '-screen">');

@@ -25,19 +25,14 @@ test("v111 item 2: Submit readiness checks order Ethics -> CTRI -> SR PRISMA -> 
   assert.match(src, /firstMissing === "iec" \? "Record ethics approval"/);
   assert.match(src, /firstMissing === "checklist" \? "Finish the checklist"/);
   assert.match(src, /"Get the manuscript approved"/);
-  assert.match(src, /Approval alone will not unlock submission or downloads until ethics and checklist gates are Done\./);
+  assert.match(src, /The final files unlock when every line says Done\./);
 });
 
-test("v111 item 3: Submission package form inputs and download/export buttons are locked while Not ready with plain reason", () => {
+test("v111 item 3: author details stay open; only the final files wait for the readiness list", () => {
   const src = read("research.js");
-  assert.match(src, /var spDis = allDone \? '' : ' disabled';/);
   assert.match(src, /data-rmd-sp-locked="' \+ \(allDone \? '0' : '1'\) \+ '"/);
-  assert.match(src, /data-rmd-sp-badge="locked"/);
-  assert.match(src, /data-rmd-sp-lock-banner="1"/);
-  assert.match(src, /Submission package is locked until ready to submit\./);
-  assert.match(src, /Downloads are locked until all readiness checks above are Done\./);
-  // Every handler guards against firing while !allDone
-  assert.match(src, /spSaveBtn\.onclick = function \(\) \{\s*if \(!allDone\) return;/);
+  assert.match(src, /Fill these in any time; they save as you type\./);
+  assert.match(src, /if \(allDone\) h \+= '  <button[^']*data-rmd="sp-zip"/);
   assert.match(src, /spCovBtn\.onclick = function \(\) \{\s*if \(!allDone\) return;/);
   assert.match(src, /spTitleBtn\.onclick = function \(\) \{\s*if \(!allDone\) return;/);
   assert.match(src, /spGoMan\.onclick = function \(\) \{ if \(!allDone\) return;/);

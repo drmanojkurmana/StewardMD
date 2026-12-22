@@ -60,8 +60,8 @@ test("v122: owner fixed spacing scale, 4-col equal pill grid, slim step banner, 
 
 test("v122: Ethics consolidates warnings into ONE compact banner + collapsible How? before form", () => {
   const iec = read("research-screen-iec.js");
-  assert.match(iec, /class="rmd-iec-how"/);
-  assert.match(iec, /<summary>How\?\s*\(ICMR 2017/);
+  assert.match(iec, /class="rmd-how"/);
+  assert.match(iec, /<summary>How\?<\/summary>/);
   assert.doesNotMatch(iec, /The committee has not approved this study yet\./);
   assert.match(iec, /Approval needed:/);
 });
