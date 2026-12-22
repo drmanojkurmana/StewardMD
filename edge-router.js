@@ -93,7 +93,9 @@
     while (words.length && MCQ_EDGE[words[0]]) words.shift();
     while (words.length && MCQ_EDGE[words[words.length - 1]]) words.pop();
     if (words.length > 6) return null;   // a sentence, not a topic: a quiz request names its topic briefly
-    return { n: n, topic: words.length ? words.join(" ") : null, mode: mistakes ? "mistakes" : MCQ_EXAM.test(low) ? "exam" : "study" };
+    var r = { n: n, topic: words.length ? words.join(" ") : null, mode: mistakes ? "mistakes" : MCQ_EXAM.test(low) ? "exam" : "study" };
+    if (!mistakes && /\b(?:pyqs?|previous\s+years?)\b/.test(low)) r.pyq = true;   // previous-year questions: the PYQ bank, not a fresh set
+    return r;
   }
   function prepOn() { try { var PL = G.PREP_LOADER; return !!(PL && PL.enabled && PL.enabled()); } catch (e) { return false; } }
   function mcqAsk(text) { return prepOn() ? mcqParse(text) : null; }
@@ -108,7 +110,7 @@
     if (!a || a.kind !== "start_mcq" || !prepOn()) return false;
     var P = G.PREP;
     if (!P || typeof P.open !== "function") return false;
-    try { return P.open({ query: a.topic || null, n: a.n || null, mode: a.mode || "study" }) !== false; } catch (e) { return false; }
+    try { return P.open(a.pyq ? { query: a.topic || null, n: a.n || null, mode: a.mode || "study", pyq: true } : { query: a.topic || null, n: a.n || null, mode: a.mode || "study" }) !== false; } catch (e) { return false; }
   }
   // A clinical order ("continue metformin", "titrate ketorolac", "oxaliplatin 1 tab od") is never a
   // navigation request: Edge passes, no card and no model. An order verb counts only with a drug named
