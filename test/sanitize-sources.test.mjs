@@ -68,3 +68,16 @@ test("a file that would stop parsing is kept as-is and reported", () => {
   assert.equal(r.read("broken.js"), bad);
   assert.match(r.out, /KEPT broken\.js/);
 });
+
+test("PDF writers and CSS selectors survive: every PDF the app builds still points at its pages", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const writers = ["research-figure-export.js", "research-thesis-auto.js", "prep-timetable.js", "research-pdf-doc.js"];
+  const files = Object.fromEntries(writers.map((f) => [f, readFileSync(join(root, f), "utf8")]));
+  files["css.js"] = 'var c = ".w[data-src=sanford] .top{color:#047857}", t = "See Harrison 22e p.302 for more";';
+  const r = run(files);
+  const catalogs = (s) => (s.match(/\/Type \/Catalog \/Pages \d+ 0 R/g) || []).length;
+  for (const f of writers) assert.equal(catalogs(r.read(f)), catalogs(files[f]), f);
+  assert.ok(catalogs(files["research-figure-export.js"]) && catalogs(files["prep-timetable.js"]), "the fixture still has PDF code in it");
+  assert.match(r.read("css.js"), /sanford\] \.top\{/);
+  assert.doesNotMatch(r.read("css.js"), /Harrison 22e/, "citations are still removed");
+});
