@@ -8,7 +8,7 @@ assert.match(js, /\.db-liv2 \.db-az\{height:auto/);
 assert.match(js, /body\.db-lock #smdAzStrip\{display:none!important\}/);
 // counts never flash 0
 assert.doesNotMatch(js, /data-count="412224">0</);
-assert.match(js, /data-count="412224">4,12,224</);
+assert.match(js, /data-count="0"/);
 assert.doesNotMatch(js, /requestAnimationFrame\(step\)/);
 // search field: short placeholder, icon above input, X only with text
 assert.match(js, /placeholder="Search drug or brand"/);

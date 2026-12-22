@@ -2431,8 +2431,9 @@ window.openExternal = function (u) {
      JPEG quality is only a bytes lever. pdfParts() reads a PDF's text layer instead of OCR-ing a rasterised
      page, which is both far cheaper and more accurate on numbers. Loads BEFORE the modules that use it. -->
 <script defer src="/img-compress.js?v=imgc1-fu36"></script>
-<script src="/drug-mono-plus.js?v=monoplus2-drgcompact1" defer></script>
-<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2-brands2-monoplus1-hap1-allb1-pick1-mphead1-dsh1-label1-drgliv6-drgaz1-drgcompact1-usprice1" defer></script>
+<script src="/drugs-safety.js?v=drg10v3" defer></script>
+<script src="/drug-mono-plus.js?v=monoplus2-drgcompact1-drg10v3" defer></script>
+<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2-brands2-monoplus1-hap1-allb1-pick1-mphead1-dsh1-label1-drgliv6-drgaz1-drgcompact1-usprice1-drg10v3" defer></script>
 <!-- Offline drug database (native + Pro only; no-op on web). Loads after api.js so it can
      route MEDAPI drug searches to the local SQLite copy when offline. -->
 <script src="/fflate.min.js" defer></script>
@@ -2494,7 +2495,7 @@ window.openExternal = function (u) {
 <script src="/specialty-kits-flags.js?v=kitsf3" defer></script>
 <script>/* smd_lazy_boot: Specialty Kits */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("specialty_kits",["/specialty-kits.js?v=kits12.ddc941a931"]);</script>
 <!-- Dose calculator (dose-calc.js): flag smd_dose_calc, DEFAULT ON (owner 2026-09-28); "0" hides it. Rules: data/dose-rules.json.gz (scripts/build-dose-rules.mjs). vault/modules/Dose Calculator.md -->
-<script>/* smd_lazy_boot: Dose & Renal Calculator */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("dose_calc",["/renal-dose.js?v=rd2-pick1-dsh1","/dose-calc.js?v=dc6-v4-bc5-dr2-hap1-dose1-label2"]);</script>
+<script>/* smd_lazy_boot: Dose & Renal Calculator */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("dose_calc",["/renal-dose.js?v=rd2-pick1-dsh1-drg10v3","/dose-calc.js?v=dc6-v4-bc5-dr2-hap1-dose1-label2"]);</script>
 <!-- ResearchMD (Phase 1.2): flag smd_research, DEFAULT ON (owner 2026-11-24); "0" turns it off. vault/modules/ResearchMD.md -->
 <script>/* FASTUP 1.2: ResearchMD loads on first open when smd_fastup_lazy is on; otherwise these are written back as the same defer tags here (fastup-lazy.js). */(window.SMD_LAZY?SMD_LAZY.block:function(n,s){for(var i=0;i<s.length;i++)document.write('<script src="'+s[i]+'" defer><\/script>');})("research",[
 "/research-contracts.js?v=ra1-scir2-1",
