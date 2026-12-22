@@ -196,7 +196,7 @@ export async function phoneStart(who, body, deps) {
   return { ok: true, sent: true, channel: d.channel, fellBack: !!d.fellBack, ttl: TTL, to: maskPhone(phone), left: sendsLeft(s2) };
 }
 
-// deps: { store, bind?(phone) -> { ok } | { ok:false, error }, onVerified(phone) }
+// deps: { store, bind?(phone) -> { ok } | { ok:false, error }, onVerified(phone), tooMany?(rec) }
 // bind runs after the code matches and BEFORE onVerified (claim + lifecycle stamp, best-effort):
 // a refusal there means the number was taken by another live account since phone-start.
 export async function phoneVerify(who, body, deps) {
@@ -208,6 +208,8 @@ export async function phoneVerify(who, body, deps) {
   if (!rec) return { ok: false, error: "expired", status: 400 };
   if (rec.exp && nowS() > rec.exp) { try { await store.delete(key); } catch (e) {} return { ok: false, error: "expired", status: 400 }; }
   if ((rec.tries || 0) >= MAX_TRIES) { try { await store.delete(key); } catch (e) {} return { ok: false, error: "locked", status: 429 }; }
+  // An exact guess count (the caller's atomic counter): rec.tries alone is a stale read under a burst.
+  if (deps.tooMany && (await deps.tooMany(rec))) { try { await store.delete(key); } catch (e) {} return { ok: false, error: "locked", status: 429 }; }
   if (String(rec.code) !== code) {
     rec.tries = (rec.tries || 0) + 1;
     // The MAX_TRIES-th wrong guess burns the code at once (no "0 tries left" limbo).
