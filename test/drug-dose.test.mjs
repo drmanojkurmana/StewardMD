@@ -139,3 +139,19 @@ test("VACCINE RESOLUTION: Rabies Vaccine and Tetanus Toxoid resolve and match on
   assert.ok(goldRabies.dosage.length >= 3);
 });
 
+
+test("phone run 2026-12-23: age groups never mix, and a named illness the label lacks steps aside", async () => {
+  const gold = (rows) => ({ found: true, data: { gold: JSON.stringify({ dosage: rows }) } });
+  const S = {
+    ondansetron: gold([{ c: "Highly emetogenic chemotherapy", d: "Single 24 mg dose", r: "Adult", t: "30 minutes before chemotherapy" },
+                       { c: "Radiotherapy", d: "8 mg three times daily", r: "Adult" }]),
+    ceftriaxone: gold([{ c: "Most adult infections", d: "1-2 g once daily", r: "IV/IM" },
+                       { c: "Pediatric meningitis", d: "Initial 100 mg/kg (max 4 g)", r: "IV/IM" }])
+  };
+  const d2 = { MEDAPI: { ...MEDAPI, searchCompositions: async (q) => ({ results: Object.keys(S).filter((k) => k.startsWith(String(q).toLowerCase())).map((k) => ({ composition: k[0].toUpperCase() + k.slice(1) })) }), structured: async (n) => S[n.toLowerCase()] || { found: false } }, DrugFuzzy: Fuzzy };
+  assert.equal(await D.answer("Ondansetron dose child 18 kg", d2), null, "no child row: never show adult chemo doses under a Paediatric title");
+  const adult = await D.answer("Ceftriaxone dose", d2);
+  assert.match(adult.text, /1-2 g once daily/);
+  assert.doesNotMatch(adult.text, /100 mg\/kg/, "adult card drops child-only rows");
+  assert.equal(await D.answer("Ceftriaxone dose meningitis adult", d2), null, "adult card has no meningitis row: the grounded answer runs");
+});
