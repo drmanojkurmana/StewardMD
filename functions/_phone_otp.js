@@ -105,7 +105,7 @@ async function viaSms(env, phone, code, name) {
 }
 async function viaWhatsApp(env, phone, code, name) {
   if (!waConfigured(env)) return { ok: false, skipped: true, reason: "not_configured" };
-  return sendWhatsApp(whatsappEnv(env), { toE164: phone, body: otpText(code), vars: { name: name || "Doctor", link: code, text: otpText(code) } });
+  return sendWhatsApp(whatsappEnv(env), { toE164: phone, body: otpText(code), vars: { name: name || "Doctor", link: code, text: otpText(code) }, wa: { key: "otp", slots: [code] } });
 }
 
 // -> { ok, channel: "whatsapp"|"sms"|null, fellBack?, reason? }. Never throws.

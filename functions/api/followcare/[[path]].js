@@ -504,7 +504,7 @@ export async function onRequest(context) {
         try {
           const ep = await FC.getEpisode(env, r.episodeId);
           const body = I18n.t("fc.msg.welcome", (ep && ep.lang) || b.lang || "en", { link: r.link });
-          const send = await sendPatientMessage(env, ep, body, { link: r.link });
+          const send = await sendPatientMessage(env, ep, body, { link: r.link, wa: { key: "fc_welcome", slots: [r.link] } });
           r.delivered = (send && send.ok) ? "sent" : (send && send.skipped ? "not_configured" : "failed");
           r.channel = String(env.FOLLOWCARE_MSG_CHANNEL || "sms").toLowerCase();
         } catch (e) { r.delivered = "failed"; }
