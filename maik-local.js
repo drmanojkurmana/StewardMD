@@ -2692,6 +2692,7 @@
    * dose now opens with the stored dose of each drug it doses: the rows for the illness being discussed, else the drug's usual dose, named so. */
   var DB_HEAD = "## Doses from the StewardMD Drug Database";
   var DOSE_PLAIN = /^(?:with|from|what|when|which|dose|dosing|dosage|drug|drugs|adult|adults|acute|severe|chronic|mild|moderate|hours?|minutes?|days?|weeks?|months?|years?|sudden|onset|disease|syndrome|infection|treatment|treat|management|manage|first|line|initial|therapy|patient|also|give|this|that|have|does|should|medicine)$/;
+  var DOSE_ONLY = /^(?:loading|maintena|load|bolus|infusio|once|daily|twice|iv|im|sc|oral|po|kg|kgs|mg|mcg|crcl|egfr|gfr|renal|kidney|clearan|maximum|max|stat|rate|start|startin|usual|standar|elderly|weight|weighin|tablet|tablets|injecti)$/;
   function doseWords(s) { return Object.keys(wordSet(s)).filter(function (w) { return !DOSE_PLAIN.test(w); }).map(function (w) { return w.slice(0, 7); }); }
   function doseHits(s, words) { s = String(s || "").toLowerCase(); return words.filter(function (w) { return s.indexOf(w) >= 0; }).length; }
   function dbDoseLine(n, words, child, find) {
@@ -2701,8 +2702,12 @@
       .sort(function (a, b) { return b.h - a.h || a.i - b.i; }).slice(0, 2).map(function (o) { return o.x.ctx + (o.x.rt ? " (" + o.x.rt + ")" : "") + ": " + o.x.d + (o.x.t && o.x.d.indexOf(o.x.t) < 0 ? ", " + o.x.t : ""); });
     if (md && doseHits(md.dose, words)) own = [md.dose.replace(/\.\s*$/, "")];
     if (own.length) return say + own.join("; ") + ".";
+    // "Vancomycin loading dose for 80 kg" names no illness: the database's own rows, labelled, not "no dose listed for this illness".
+    var drugW = String(n.n + " " + n.g).toLowerCase();
+    var illness = words.some(function (w) { return !/^\d/.test(w) && drugW.indexOf(w) < 0 && !DOSE_ONLY.test(w); });
+    if (!illness && rows.length && !md) return say + rows.slice(0, 2).map(function (x) { return x.ctx + (x.rt ? " (" + x.rt + ")" : "") + ": " + x.d + (x.t && x.d.indexOf(x.t) < 0 ? ", " + x.t : ""); }).join("; ") + ".";
     var usual = child ? "" : (md && md.dose) || (dr && dr.q) || "";
-    if (usual) return say + "no dose listed for this illness. Adult dose on file: " + usual.replace(/\.\s*$/, "") + ".";
+    if (usual) return say + (illness ? "no dose listed for this illness. Adult dose on file: " : "usual adult dose on file: ") + usual.replace(/\.\s*$/, "") + ".";
     return say + (child ? "no child dose in the offline list. " : "not in the offline list. ") + "Open the Drug Database before giving it.";
   }
   /** Resolves the section, or "" when the text doses no drug the app knows. Never rejects. */
@@ -3354,7 +3359,14 @@
     if (/\b(?:MRP|(?:current|latest|market) price|price (?:of|in|for)|approval status|(?:CDSCO|DCGI|FDA) approv\w*)\b/i.test(q) && (/\b(?:MRP|price|CDSCO|DCGI)\b/i.test(q) || !/approvedby|approvalstatus|fdaapprov/.test(pages))) return "The Knowledge Base does not hold prices or current approval status, so MaiK cannot answer this offline." + ask;
     return "";
   }
+  // App section names are not medical terms: "PrepNucleus quiz on pharmacology" came back as "PrepNucleus is an NSAID" (iPhone 2026-12-23).
+  var APP_WORDS = /\b(?:prep ?nucleus|stewardmd|steward md|maik|wardsynq|clinix|ophthalm[oó]s|tok[oó]s|anaesthetica|radioanatome)\b\s*:?\s*/gi;
+  function appClean(q) { var c = String(q || "").replace(APP_WORDS, " ").replace(/\s+/g, " ").trim(); return c || String(q || ""); }
   function answer(pkg, opts, onDelta) {
+    if (pkg && typeof pkg.question === "string") {
+      var cq = appClean(pkg.question);
+      if (cq !== pkg.question) { var cp = {}; for (var k in pkg) cp[k] = pkg[k]; cp.question = cq; pkg = cp; }
+    }
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
     return drugSafety(pkg, opts).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
@@ -5779,7 +5791,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, collapseRepeats: collapseRepeats, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, trimToQuestion: trimToQuestion, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dbDoses: dbDoses, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dbDoses: dbDoses, appClean: appClean, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),

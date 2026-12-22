@@ -160,3 +160,14 @@ test("making words and pronouns are never the topic; an exam name after \"for\" 
   prepFlag = true;
   for (const [q, topic] of [["create 10 mcqs", null], ["create mcqs on this", null], ["make 5 hard mcqs on sepsis", "sepsis"], ["breast cancer mcqs for neet ss", "breast cancer"], ["generate 20 mcq on dka", "dka"]]) assert.equal(E.mcqParse(q).topic, topic, q);
 });
+
+test("previous year questions and spot diagnosis questions start a practice set (phone run 2026-12-23)", () => {
+  const r1 = globalThis.SMD_EDGE.rules("Previous year question on tetralogy of Fallot");
+  assert.equal(r1 && r1.kind, "start_mcq"); assert.match(r1.id, /tetralogy of fallot/);
+  const r2 = globalThis.SMD_EDGE.rules("Spot diagnosis questions dermatology");
+  assert.equal(r2 && r2.kind, "start_mcq"); assert.match(r2.id, /dermatology/);
+  assert.equal(globalThis.SMD_EDGE.rules("pyqs on thyroid").kind, "start_mcq");
+  for (const q of ["previous year he had an MI, now chest pain", "spot the diagnosis: fever and rash"]) {
+    const r = globalThis.SMD_EDGE.rules(q); assert.notEqual(r && r.kind, "start_mcq", q);
+  }
+});

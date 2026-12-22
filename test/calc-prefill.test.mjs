@@ -56,3 +56,38 @@ test("past, family and ambiguous values never prefill", () => {
 test("nothing usable: forText returns null", () => {
   assert.equal(pf("crcl", "crcl"), null);
 });
+test("checkbox and option words: scores from findings (phone run 2026-12-23)", () => {
+  const val = (id, q) => { const r = pf(id, q); return r ? M.run(id, r.prefill).value : undefined; };
+  assert.equal(val("gcs", "GCS: eyes open to pain, inappropriate words, withdraws from pain"), 9);
+  assert.equal(val("gcs", "GCS eyes spontaneous, oriented, obeys"), 15);
+  assert.equal(val("gcs", "GCS no eye opening, no verbal, extensor posturing"), 4);
+  assert.equal(val("childpugh", "Child-Pugh: bilirubin 2.5, albumin 3.0, INR 1.8, mild ascites, no encephalopathy"), 9);
+  assert.equal(val("centor", "Centor: 35 yo, fever, exudate, tender nodes, no cough"), 4);
+  assert.equal(val("wells_pe", "Wells PE: HR 110, previous DVT"), 3);
+  assert.equal(val("wells_pe", "Wells PE: signs of DVT, PE most likely, HR 105"), 7.5);
+});
+test("checkbox words never tick what was denied, hedged or family history", () => {
+  const p = (id, q) => (pf(id, q) || { prefill: {} }).prefill;
+  const w = p("wells_pe", "Wells PE: no signs of DVT, HR 90, family history of malignancy, possible haemoptysis");
+  assert.equal(w.dvt, false); assert.equal(w.hr, false); assert.equal(w.malig, undefined); assert.equal(w.hemo, undefined);
+  const c = p("centor", "Centor: cough present, no fever, 50 years");
+  assert.equal(c.cough, false); assert.equal(c.fever, false);
+  const g = p("gcs", "GCS 8 after the fall");
+  assert.equal(g.e, undefined); assert.equal(g.vrb, undefined); assert.equal(g.m, undefined);
+  const perc = p("perc", "PERC: haemoptysis yesterday, on oestrogen pill");
+  assert.equal(perc.hemo, false); assert.equal(perc.estrogen, false);
+});
+
+test("APGAR, ABCD2 and Glasgow-Blatchford fill from bedside words and bands (phone run 2026-12-23)", () => {
+  const score = (id, q) => M.get(id).compute(pf(id, q).prefill).v;
+  assert.equal(score("apgar", "APGAR HR 110 weak cry some flexion grimace acrocyanosis"), 6);
+  assert.equal(score("apgar", "apgar baby blue all over, HR 80, no response, limp, apnoeic"), 1);
+  assert.equal(score("abcd2", "ABCD2 score: 65 years, BP 150/95, unilateral weakness, 70 minutes, diabetic"), 7);
+  assert.equal(score("gbs", "Glasgow-Blatchford urea 10 Hb 11 man SBP 105 HR 105 melaena"), 10);
+  const g = pf("gbs", "GBS urea 45 mg/dl hb 9 female sbp 95 syncope").prefill;
+  assert.equal(g.bun, "2"); assert.equal(g.hb, "6");
+  // Hb 11 with no sex: men and women score differently, so it is left for the doctor.
+  assert.equal(pf("gbs", "gbs hb 11 sbp 120").prefill.hb, undefined);
+  // Urea with no unit above 40 may be mg/dL: not read.
+  assert.equal(pf("gbs", "gbs urea 45 hb 14 male").prefill.bun, undefined);
+});

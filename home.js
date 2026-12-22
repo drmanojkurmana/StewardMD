@@ -1156,6 +1156,8 @@
     // The WardSynQ inpatient ward (window.WARD, ward.js). Distinct from `ward` above, which is the
     // older Ward Sync / GHIS import screen - this is the native admission-to-discharge record.
     wardsynq: function () { if (window.WARD && WARD.open) WARD.open(); else toast("Inpatient ward loading…"); },
+    // So MaiK's "open settings" has an action to call (the More sheet owns the screen).
+    settings: function () { if (window.SMD_moreAct) SMD_moreAct("settings"); },
     // Onco Home: clinician-facing oncology reference workbench (search + tool grid over the
     // existing MEDCALC/KB/drugs — not the patient treatment-plan engine). Flag-gated inside SMD_ONCOHOME.open().
     atlas: function () { modHold("ATLAS"); if (window.ATLAS && ATLAS.open) ATLAS.open(); else toast("RadioAnatome loading…"); },
