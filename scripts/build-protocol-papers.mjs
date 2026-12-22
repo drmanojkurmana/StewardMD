@@ -57,11 +57,13 @@ async function ncbiText(url) {
 
 function phrasesFor(proto) {
   const seen = new Set(), out = [];
-  [proto.title].concat(Array.isArray(proto.aliases) ? proto.aliases : []).forEach((p) => {
+  // "Malaria: uncomplicated and severe (India)" is never written like that in a title; "Malaria" is.
+  [String(proto.title || "").split(/[:(]/)[0], proto.title].concat(Array.isArray(proto.aliases) ? proto.aliases : []).forEach((p) => {
     const c = cleanPhrase(p, 8);
-    if (c && !seen.has(c)) { seen.add(c); out.push(c); }
+    // Titles mostly use American spelling: hypoglycaemia is hypoglycemia, diarrhoea is diarrhea.
+    [c, c.replace(/ae/g, "e").replace(/oe/g, "e")].forEach((v) => { if (v && !seen.has(v)) { seen.add(v); out.push(v); } });
   });
-  return usableNames(out).slice(0, 4);
+  return usableNames(out).slice(0, 6);
 }
 
 function primaryPubType(pubTypes) {
