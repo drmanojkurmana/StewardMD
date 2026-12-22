@@ -15,7 +15,7 @@
   --smd-grid-gutter:12px; --smd-chip-gap:8px; --smd-section-gap:24px;
   --smd-touch:48px;
   --smd-radius-card:16px; --smd-radius-inner:12px; --smd-radius-sheet:24px;
-  --smd-radius-pill:999px;
+  --smd-radius-pill:999px; --smd-radius-control:12px;
 }
 @media (min-width:600px){ :root{ --smd-margin-screen:24px; } }
 
@@ -113,3 +113,94 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   BATCH 2 — Onboarding / auth (account gate, email sheet, ob2 flow)
+   Measurement only. No colour/theme/function change.
+   ===================================================================== */
+
+/* ---- Account gate: 16px margins, card pad 16, equal 48px pill buttons ---- */
+html body #accountGate#accountGate{
+  padding:calc(env(safe-area-inset-top,0px) + 24px) var(--smd-margin-screen)
+          calc(env(safe-area-inset-bottom,0px) + 24px);
+}
+html body #accountGate#accountGate .account-title{
+  margin-top:var(--smd-space-12); font-size:22px; line-height:28px;
+}
+html body #accountGate#accountGate .account-subtitle{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body #accountGate#accountGate .account-card{
+  margin-top:var(--smd-space-24); padding:var(--smd-space-16);
+  gap:var(--smd-space-12); border-radius:var(--smd-radius-card);
+}
+html body #accountGate#accountGate .account-google-btn,
+html body #accountGate#accountGate .account-email-btn,
+html body #accountGate#accountGate .account-guest-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-20);
+  gap:var(--smd-space-8); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #accountGate#accountGate .account-email-btn{
+  margin-top:var(--smd-space-12) !important; padding:0 var(--smd-space-20) !important;
+  gap:var(--smd-space-8) !important; border-radius:var(--smd-radius-pill) !important;
+  font-size:15px !important; line-height:20px !important;
+}
+html body #accountGate#accountGate .account-fineprint{
+  margin-top:var(--smd-space-16); font-size:12px; line-height:16px;
+}
+
+/* ---- Email auth sheet: radius 24, pad 16, 48px inputs/buttons, 16px input
+        type (below 16 = iOS focus zoom) ---- */
+html body .smdea.smdea .smdea-card{
+  padding:var(--smd-space-16); border-radius:var(--smd-radius-sheet); /* incumbent system layer forces 16px, on-scale */
+}
+html body .smdea.smdea .smdea-h{ margin:0 0 var(--smd-space-4); font-size:22px; line-height:28px; }
+html body .smdea.smdea .smdea-sub{ margin-bottom:var(--smd-space-16); font-size:13px; line-height:18px; }
+html body .smdea.smdea .smdea-lbl{
+  margin:var(--smd-space-16) 0 var(--smd-space-8); font-size:12px; line-height:16px;
+}
+html body .smdea.smdea .smdea-in{
+  height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+html body .smdea.smdea .smdea-btn{
+  min-height:var(--smd-touch); margin-top:var(--smd-space-16);
+  border-radius:var(--smd-radius-pill); font-size:15px; line-height:20px;
+}
+html body .smdea.smdea .smdea-ghost{ min-height:var(--smd-touch); margin-top:var(--smd-space-8); }
+html body .smdea.smdea .smdea-link{
+  display:inline-flex; align-items:center; min-height:var(--smd-touch);
+  padding:0 var(--smd-space-8); font-size:13px; line-height:18px;
+}
+html body .smdea.smdea .smdea-err,
+html body .smdea.smdea .smdea-opt{
+  padding:var(--smd-space-8) var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:13px; line-height:18px;
+}
+html body .smdea.smdea .smdea-opt{ min-height:var(--smd-touch); }
+
+/* ---- ob2 flow: 48px targets, heading air 24/8, card radius 16 ---- */
+html body #ob2Root#ob2Root .ob2-body{ padding:var(--smd-space-8) var(--smd-margin-screen) var(--smd-space-24); }
+html body #ob2Root#ob2Root .ob2-over{ margin:var(--smd-space-4) 0 var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #ob2Root#ob2Root .ob2-h{ margin:0 0 var(--smd-space-8); }
+html body #ob2Root#ob2Root .ob2-sub{ margin-bottom:var(--smd-space-16); font-size:15px; line-height:22px; }
+html body #ob2Root#ob2Root .ob2-nav,
+html body #ob2Root#ob2Root .ob2-tbtn,
+html body #ob2Root#ob2Root .ob2-tonal,
+html body #ob2Root#ob2Root .ob2-link{ min-height:var(--smd-touch); }
+html body #ob2Root#ob2Root .ob2-tbtn{ padding:0 var(--smd-space-8); }
+html body #ob2Root#ob2Root .ob2-btn{
+  min-height:var(--smd-touch); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #ob2Root#ob2Root .ob2-chip{ padding:var(--smd-space-12) var(--smd-space-16); border-radius:var(--smd-radius-card); }
+html body #ob2Root#ob2Root .ob2-card{ margin-top:var(--smd-space-12); border-radius:var(--smd-radius-card); }
+html body #ob2Root#ob2Root .ob2-foot{ padding:var(--smd-space-12) var(--smd-margin-screen) var(--smd-space-16); }
+html body #ob2Root#ob2Root .ob2-ref-in,
+html body #ob2Root#ob2Root .ob2-sheet input,
+html body #ob2Root#ob2Root .ob2-sel{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px;
+}
+html body #smdOb2Pre#smdOb2Pre button{ height:var(--smd-touch); border-radius:var(--smd-radius-pill); }
