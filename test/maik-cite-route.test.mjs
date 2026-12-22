@@ -174,9 +174,10 @@ test("POST /api/ai/cite merges KB + stewardship + overlay + PubMed, renumbers 1.
   assert.equal(data.sentences[4].status, "uncited");
   assert.equal(data.sentences[4].warn, false);
 
-  // Renumbered 1..n in order of first use, with KB real ref names preserved.
+  // Renumbered 1..n in order of first use, with KB real ref names preserved; a Harrison ref
+  // shows its neutral sourceTitle name (Job K step 6), other named refs stay as they are.
   assert.deepEqual(data.proofSources.map((s) => s.id), [1, 2, 3, 4]);
-  assert.equal(data.proofSources[0].title, "Harrison 22e");
+  assert.equal(data.proofSources[0].title, "Standard internal-medicine reference");
   assert.equal(data.proofSources[1].title, "Hospital Antibiogram Stewardship");
   assert.equal(data.proofSources[2].title, "Local Ward Overlay");
   assert.equal(data.proofSources[3].title, "Surviving Sepsis Campaign guideline");

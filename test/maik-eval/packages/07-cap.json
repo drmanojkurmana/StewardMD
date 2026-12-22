@@ -478,7 +478,29 @@
   "protocol": {
    "id": "community-acquired-pneumonia",
    "title": "Community-acquired pneumonia (adult)",
-   "summary": "Stratify by CURB-65 and IDSA/ATS criteria; outpatients get co-amoxiclav (plus a macrolide or doxycycline if comorbid), inpatients ceftriaxone plus a macrolide or doxycycline, with anti-pseudomonal or MRSA cover only for specific risks. Avoid empirical fluoroquinolones in India (TB), and stop at 5 days (outpatient) or about 7 days (inpatient) once stable."
+   "summary": "Stratify by CURB-65 and IDSA/ATS criteria; outpatients get co-amoxiclav (plus a macrolide or doxycycline if comorbid), inpatients ceftriaxone plus a macrolide or doxycycline, with anti-pseudomonal or MRSA cover only for specific risks. Avoid empirical fluoroquinolones in India (TB), and stop at 5 days (outpatient) or about 7 days (inpatient) once stable.",
+   "lines": [
+    "Amoxicillin-clavulanate: 625 mg orally three times daily or 1 g twice daily; 1.2 g IV every 8 hours. ICMR preferred outpatient agent. Reduce dose if eGFR below 30 mL/min.",
+    "Cefuroxime / cefpodoxime: Cefuroxime 500 mg orally twice daily (1.5 g IV twice daily); cefpodoxime 200 mg orally twice daily. Outpatient alternatives.",
+    "Azithromycin: 500 mg orally or IV once daily. Atypical cover in combination; check QTc.",
+    "Clarithromycin: 500 mg orally twice daily. Alternative macrolide; drug interactions.",
+    "Doxycycline: 100 mg orally twice daily. Alternative to macrolide in combination; also covers scrub typhus and leptospirosis. Avoid in pregnancy.",
+    "Ceftriaxone: 2 g IV once daily (IDSA/ATS range 1 to 2 g daily). Ward and ICU backbone. Cefotaxime 2 g IV every 8 hours is an alternative.",
+    "Piperacillin-tazobactam: 4.5 g IV every 6 hours (IDSA/ATS; ICMR lists every 8 hours). Only with Pseudomonas risk. Renal adjustment.",
+    "Meropenem: 1 g IV every 8 hours. Pseudomonas or ESBL risk with septic shock. Renal adjustment.",
+    "Vancomycin / teicoplanin: Vancomycin 15 mg/kg IV every 12 hours adjusted to levels; teicoplanin 400 mg IV every 12 hours for 3 doses, then 400 mg once daily. MRSA risk only; stop if cultures negative at 48 hours.",
+    "Oseltamivir: 75 mg orally twice daily for 5 days. Influenza outbreak or positive test. 30 mg twice daily if CrCl 31 to 60 mL/min.",
+    "Acute lower respiratory symptoms (cough, dyspnoea, pleuritic pain) for under 1 week, a systemic feature (temperature above 37.7 C, rigors or severe malaise), new focal chest signs, and a new shadow on chest X-ray with no other cause (ICMR).",
+    "CURB-65, 1 point each: Confusion; Urea above 7 mmol/L (blood urea above 42 mg/dL); Respiratory rate 30/min or more; Blood pressure systolic below 90 or diastolic 60 mmHg or less; age 65 or more. Score 0 to 1: usually home; 2: hospital; 3 to 5: severe, assess for ICU (especially 4 to 5).",
+    "Severe CAP (IDSA/ATS): 1 major criterion (septic shock needing vasopressors, or respiratory failure needing mechanical ventilation) or 3 or more minor criteria.",
+    "IDSA/ATS minor criteria: respiratory rate 30/min or more, PaO2/FiO2 250 or less, multilobar infiltrates, confusion, BUN 20 mg/dL or more (urea about 43 mg/dL), WBC below 4000/microL, platelets below 100,000/microL, temperature below 36 C, hypotension needing aggressive fluids.",
+    "No comorbidity: amoxicillin-clavulanate (preferred in India because pneumococcal macrolide resistance is 25 to 30%); alternatives cefuroxime or cefpodoxime. Doxycycline or macrolide monotherapy is not recommended by ICMR.",
+    "Severe CAP (not influenza): systemic corticosteroid is suggested, ideally within 24 hours (ATS 2025); hydrocortisone 200 mg/day IV was the regimen studied. Do not give steroids for non-severe CAP.",
+    "Clinical stability: temperature 37.8 C or less, heart rate 100/min or less, respiratory rate 24/min or less, systolic BP 90 mmHg or more, SpO2 90% or more on air, normal mentation, eating.",
+    "Switch IV to oral once improving and able to swallow. Inpatient total about 7 days (ICMR); severe CAP 5 days or more (ATS 2025). Discharge when afebrile, eating and haemodynamically stable for 48 hours.",
+    "ICU or HDU for any major IDSA/ATS criterion, 3 or more minor criteria, or CURB-65 of 4 to 5.",
+    "Pleural effusion: aspirate under ultrasound; pH 7.2 or less or frank pus needs a chest drain (see pleural infection protocol)."
+   ]
   }
  },
  "depth": "concise",

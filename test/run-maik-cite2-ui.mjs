@@ -258,11 +258,11 @@ try {
     const unsup = b.querySelectorAll('.maik-unsup').length;
     const pending = b.querySelectorAll('.maik-cite-pending').length;
     const ansHtml = b.querySelector('.maik-sec--answer .maik-sec-body')?.innerHTML || '';
-    return { cites, flags, trigH, strength, unsup, pending, ansHtml, hasOldWording: /not in the cited references/i.test(raw), hasHeadingFlag: /Symptom-Directed Therapy:\s*(Check source|Source disagrees)/i.test(raw), hasGrade: /\b(?:GRADE|proven)\b/i.test(strength), overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+    return { cites, flags, trigH, strength, unsup, pending, ansHtml, hasOldWording: /not in the cited references/i.test(raw), hasHeadingFlag: /Symptom-Directed Therapy:\s*(No source found|Source disagrees)/i.test(raw), hasGrade: /\b(?:GRADE|proven)\b/i.test(strength), overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth };
   })()`);
   console.log("DIAG ansHtml:", citedState.ansHtml);
   ok(citedState.cites.length >= 2, `superscript citations rendered (${citedState.cites.join(",")})`);
-  ok(citedState.flags.some((f) => f.text === "Check source") && citedState.flags.some((f) => f.text === "Source disagrees"), "amber Check source and Source disagrees markers rendered");
+  ok(citedState.flags.some((f) => f.text === "No source found. Check before use.") && citedState.flags.some((f) => f.text === "Source disagrees"), "amber No-source-found and Source disagrees markers rendered");
   ok(citedState.unsup === 0 && !citedState.hasOldWording, "old 'not in the cited references' wording completely gone");
   ok(!citedState.hasHeadingFlag, "heading 'Symptom-Directed Therapy:' is not marked");
   ok(citedState.pending === 0, "Checking references replaced");

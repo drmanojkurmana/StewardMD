@@ -224,7 +224,24 @@
   "protocol": {
    "id": "urinary-tract-infection",
    "title": "Urinary tract infection (adult): cystitis, pyelonephritis, complicated and catheter UTI",
-   "summary": "Treat afebrile cystitis with nitrofurantoin or fosfomycin. For complicated UTI (fever, flank pain, systemic signs) culture first, choose empirical therapy by sepsis status, prior cultures and local resistance, switch to oral when improving and stop at 7 days in most. Do not treat asymptomatic bacteriuria."
+   "summary": "Treat afebrile cystitis with nitrofurantoin or fosfomycin. For complicated UTI (fever, flank pain, systemic signs) culture first, choose empirical therapy by sepsis status, prior cultures and local resistance, switch to oral when improving and stop at 7 days in most. Do not treat asymptomatic bacteriuria.",
+   "lines": [
+    "Nitrofurantoin: 100 mg orally twice daily for 5 days (macrocrystal or modified-release). Cystitis only. Avoid at low eGFR and near term in pregnancy.",
+    "Fosfomycin trometamol: 3 g orally as a single dose. Cystitis only.",
+    "Co-trimoxazole (trimethoprim-sulfamethoxazole): 160/800 mg orally twice daily: 3 days for cystitis, 7 days for complicated UTI. Only if susceptible. Monitor potassium and creatinine.",
+    "Ceftriaxone: 1 to 2 g IV once daily. Complicated UTI without ESBL risk.",
+    "Piperacillin-tazobactam: 4.5 g IV every 6 to 8 hours. ICMR first line for pyelonephritis; reduce in renal impairment.",
+    "Ertapenem: 1 g IV once daily. ESBL risk without septic shock; no Pseudomonas or Acinetobacter cover.",
+    "Meropenem: 1 g IV every 8 hours. Septic shock or known ESBL; renal adjustment.",
+    "Amikacin: 15 mg/kg IV once daily. ICMR alternative; monitor levels, renal function and hearing; keep courses short.",
+    "Ciprofloxacin: 500 to 750 mg orally twice daily, or 400 mg IV every 12 hours. Only when susceptible; 5 to 7 day course for complicated UTI.",
+    "First line (ICMR 2022, IDSA): nitrofurantoin 100 mg orally twice daily for 5 days, or fosfomycin trometamol 3 g orally as a single dose.",
+    "Co-trimoxazole 160/800 mg twice daily for 3 days only if the isolate is susceptible or local E. coli resistance is below 20%; resistance in India is usually higher.",
+    "Sepsis: within 1 hour give a third or fourth generation cephalosporin, piperacillin-tazobactam, a carbapenem or a fluoroquinolone, chosen by prior urine cultures, recent fluoroquinolone use and the local antibiogram (at least 90% susceptible in septic shock, 80% in sepsis).",
+    "Switch to oral when improving, afebrile, able to swallow and an active agent exists: ciprofloxacin 500 to 750 mg twice daily, levofloxacin 750 mg daily, co-trimoxazole 160/800 mg twice daily, or by susceptibility amoxicillin-clavulanate 875/125 mg every 8 to 12 hours, cefpodoxime 200 to 400 mg every 12 hours or cefuroxime 500 mg every 12 hours.",
+    "Individualise (often 10 to 14 days) for abscess, unrelieved obstruction, slow response or severe immunocompromise. Suspected prostatitis: IDSA suggests 10 to 14 days; ICMR advises at least 21 days for acute prostatitis.",
+    "CKD: adjust all doses to eGFR. Avoid nitrofurantoin below eGFR 30 mL/min/1.73 m2 (UK BNF: avoid below 45 except short courses for resistant organisms)."
+   ]
   }
  },
  "depth": "concise",

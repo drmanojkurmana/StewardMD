@@ -69,7 +69,14 @@
   function cite2KbTitle(title, ref) {
     var r = String(ref || "").trim().replace(/\s*·.*$/, "").replace(/\.\s*$/, "").trim();
     var t = String(title || "").trim();
+    // A specific ref (a guideline name) still wins over a generic title. The two raw names
+    // map to their neutral sourceTitle labels instead of reaching the sheet as-is.
+    if (r && /harrison/i.test(r)) return "Standard internal-medicine reference";
+    if (r && /^stewardmd drug index(?:\s*\/\s*protocol)?$/i.test(r)) return "StewardMD Drug Index";
     if (r && !isGenericSourceTitle(r)) return r;
+    // Known neutral names (sourceTitle output server-side) are display titles, not generic
+    // placeholders: they show as themselves instead of collapsing to the Knowledge Base label.
+    if (/^(?:standard internal[\s-]medicine reference|stewardmd drug index|stewardmd management protocol|stewardmd knowledge base)$/i.test(t)) return t;
     if (t && !isGenericSourceTitle(t)) return t;
     return "StewardMD Knowledge Base";
   }
@@ -317,7 +324,7 @@
         var wn = doc.createElement("span");
         wn.className = "maik-cite-flag is-warn";
         wn.setAttribute("data-proof-sent", String(sentIdx));
-        wn.textContent = "Check source";
+        wn.textContent = "No source found. Check before use.";
         nodes.push(wn);
       }
     } else if (!sentObj.supported) {
@@ -744,9 +751,19 @@
   }
 
   function renderSourcesControl(payload) {
-    if (!payload || !payload.sources || !payload.sources.length) return "";
-    var n = payload.sources.length;
-    var label = n + " reference" + (n > 1 ? "s" : "") + " · View passages";
+    if (!payload) return "";
+    var warnN = 0;
+    if (Array.isArray(payload.sentences)) {
+      for (var wi = 0; wi < payload.sentences.length; wi++) {
+        var w = payload.sentences[wi];
+        if (w && w.warn && !w.supported && w.status !== "conflict") warnN++;
+      }
+    }
+    if ((!payload.sources || !payload.sources.length) && !warnN) return "";
+    var n = payload.sources ? payload.sources.length : 0;
+    var label = n
+      ? n + " reference" + (n > 1 ? "s" : "") + " · View passages"
+      : warnN + " without a source · View passages";
     return '<div class="maik-src maik-proof-src">' +
       '<button type="button" class="maik-src-trigger" data-proof-open="1">' +
         bookIconSVG() +
@@ -915,12 +932,28 @@
     for (var j = 0; j < sents.length; j++) if (sents[j] && sents[j].supported) supportedSents.push(sents[j]);
 
     var listEl = els.sheet.querySelector("#maikProofList");
+
+    // Statements with a dose but no source after the owned-line lookup lead the sheet
+    // (Job K step 3). The model's sentence is shown as written, never rewritten.
+    var warnSents = [];
+    for (var w = 0; w < sents.length; w++) {
+      var ws = sents[w];
+      if (ws && ws.warn && !ws.supported && ws.status !== "conflict") warnSents.push(ws);
+    }
+    var warnHtml = "";
+    if (warnSents.length) {
+      var wItems = warnSents.map(function (x) { return '<li class="maik-proof-nosrc-item">' + escH(x.text) + '</li>'; }).join("");
+      warnHtml = '<section class="maik-proof-nosrc" role="note" aria-label="No source found. Check before use.">' +
+        '<div class="maik-proof-nosrc-hd">No source found. Check before use.</div>' +
+        '<ul class="maik-proof-nosrc-list">' + wItems + '</ul></section>';
+    }
+
     if (!srcs.length) {
-      listEl.innerHTML = '<div class="maik-proof-empty">No cited reference passages were attached to this answer.</div>';
+      listEl.innerHTML = warnHtml + '<div class="maik-proof-empty">No cited reference passages were attached to this answer.</div>';
       return;
     }
 
-    var html = [];
+    var html = warnHtml ? [warnHtml] : [];
     for (var s = 0; s < srcs.length; s++) {
       var src = srcs[s];
       var isFocused = focusSourceId != null && Number(src.id) === Number(focusSourceId);

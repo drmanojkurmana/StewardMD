@@ -920,8 +920,16 @@
             var _head = String((_outPkg.topicMatch && _outPkg.topicMatch.grounded) || "").toLowerCase().split(/[:,]/)[0];
             var _protoOk = function (p) {
               var toks = String(p.title || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter(function (w) { return w.length >= 6 && !GENERIC_TOPIC[w]; });
-              if (!toks.length) return true;
-              return toks.some(function (w) { return _qLow.indexOf(w) >= 0 || _head.indexOf(w) >= 0; });
+              if (toks.some(function (w) { return _qLow.indexOf(w) >= 0 || _head.indexOf(w) >= 0; })) return true;
+              // An alias PHRASE named whole in the question or grounded head also counts
+              // ("pulmonary embolism"); loose alias tokens must not ("febrile status
+              // epilepticus" must not pass a plain status-epilepticus question).
+              var _aliasOk = (p.aliases || []).some(function (a) {
+                var aph = String(a || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+                return aph.length >= 6 && (_qLow.indexOf(aph) >= 0 || _head.indexOf(aph) >= 0);
+              });
+              if (_aliasOk) return true;
+              return !toks.length;
             };
             var _pr = null;
             for (var _vi = 0; _vi < 2 && !_pr; _vi++) {
@@ -935,7 +943,31 @@
                 else _dead[_pick.id] = 1;
               }
             }
-            if (_pr && _pr.summary) _outPkg.protocol = { id: _pr.id, title: _pr.title, summary: String(_pr.summary).slice(0, 700) };
+            if (_pr && _pr.summary) {
+              _outPkg.protocol = { id: _pr.id, title: _pr.title, summary: String(_pr.summary).slice(0, 700) };
+              // Job K step 1: the index entry carries only the summary; the dose regimen lives
+              // in the protocol file's drug rows and section items. Fetch it (same URL pattern
+              // maik-local withProtocol uses) and attach its dose lines so they reach prompt
+              // and checker. Cite2 only: this whole block already runs flag-on only.
+              try {
+                var _presp = await fetch("/kb/clinical-protocols/" + _pr.id + ".json");
+                if (_presp && _presp.ok) {
+                  var _pfull = await _presp.json();
+                  var _plines = [];
+                  var _pushLine = function (t) {
+                    t = String(t || "").replace(/\s+/g, " ").trim();
+                    if (t.length < 8) return;
+                    var _joined = _plines.join(" ").length;
+                    if (_plines.length >= 48 || _joined + t.length > 4500) return;
+                    _plines.push(t);
+                  };
+                  (_pfull.drugs || []).forEach(function (d) { if (d && d.name) _pushLine(d.name + ": " + (d.dose || "") + (d.notes ? ". " + d.notes : "")); });
+                  var _doseRe = /\d+(?:\.\d+)?\s*(?:mg|mcg|gm?|g|ml|iu|units?|mmol|meq|mmhg|%|bpm|\/kg|\/min)|\b(?:above|below|at least|or more|or less)\b|\u2265|\u2264/i;
+                  (_pfull.sections || []).forEach(function (s) { (s.items || []).forEach(function (it) { if (_doseRe.test(String(it || ""))) _pushLine(it); }); });
+                  if (_plines.length) _outPkg.protocol.lines = _plines;
+                }
+              } catch (e) {}
+            }
           }
         } catch (e) {}
       }

@@ -90,6 +90,14 @@ function formatTableRow(headers, cells) {
   return { text: parts.join("; "), cites };
 }
 
+// A short list item with a figure but no verb ("Age >=80 years") is a fragment of the
+// lead-in line above it, not a claim of its own: it is checked joined to that lead-in
+// (checkText/checkCites) while `text` stays the fragment itself for on-page matching.
+function isFragmentUnit(plain) {
+  const words = String(plain || "").split(/\s+/).filter(Boolean);
+  return words.length <= 6 && words.length >= 2 && /\d/.test(plain) && !CLAIM_VERB_RE.test(plain);
+}
+
 export function splitCited(md) {
   const cleaned = String(md == null ? "" : md)
     .replace(/\r/g, "")
@@ -100,13 +108,14 @@ export function splitCited(md) {
   const out = [];
   let inFence = false;
   let tableHeaders = null;
+  let pendingLead = null; // dropped lead-in line ("... criteria:") awaiting its fragments
 
   for (let li = 0; li < lines.length; li++) {
     const line = lines[li];
     const trimmed = line.trim();
     if (/^```/.test(trimmed)) { inFence = !inFence; tableHeaders = null; continue; }
     if (inFence) continue;
-    if (!trimmed) { tableHeaders = null; continue; }
+    if (!trimmed) { tableHeaders = null; pendingLead = null; continue; }
 
     if (/^\s*\|.*\|\s*$/.test(line)) {
       const cells = splitTableCells(line);
@@ -132,7 +141,14 @@ export function splitCited(md) {
     if (!body) continue;
 
     const fullPlain = stripInlineMarkdown(body.replace(CITE_RE, " ").replace(/\s+/g, " ").trim());
-    if (isHeadingOrLabelOnly(body, fullPlain)) continue;
+    if (isHeadingOrLabelOnly(body, fullPlain)) {
+      // A dropped lead-in that carries a figure heads the short list under it: remember it
+      // so the fragments below are checked joined to it instead of alone.
+      if (/:$/.test(fullPlain) && /\d/.test(fullPlain)) {
+        pendingLead = { text: fullPlain.replace(/:$/, "").trim(), cites: extractCiteIds(body) };
+      }
+      continue;
+    }
 
     const parts = [];
     let start = 0;
@@ -164,7 +180,22 @@ export function splitCited(md) {
       const noCites = s.replace(CITE_RE, " ").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
       const plain = stripInlineMarkdown(noCites);
       if (!plain || !/[a-z0-9]{2,}/i.test(plain) || isClosingLine(plain) || isHeadingOrLabelOnly(s, plain)) continue;
-      out.push({ text: plain, cites, kind: "sentence" });
+      const unit = { text: plain, cites, kind: "sentence" };
+      if (isFragmentUnit(plain)) {
+        const rawPrev = out.length && out[out.length - 1].kind === "sentence" ? out[out.length - 1] : null;
+        // Join only to a lead-in unit (ends ":") or to a fragment already joined to one;
+        // a fragment after an ordinary sentence stays its own unit.
+        const prev = rawPrev && (rawPrev.checkText || /:$/.test(rawPrev.text)) ? rawPrev : null;
+        const leadText = prev ? (prev.checkText || prev.text) : (pendingLead && pendingLead.text);
+        if (leadText) {
+          unit.checkText = leadText + " " + plain;
+          const leadCites = prev ? (prev.checkCites || prev.cites) : pendingLead.cites;
+          unit.checkCites = [...new Set([].concat(leadCites || [], cites))];
+        }
+      } else {
+        pendingLead = null;
+      }
+      out.push(unit);
     }
   }
   return out;

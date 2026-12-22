@@ -39,10 +39,11 @@ import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolve
 import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, imageLimitMessage } from "../../_maik_images.js";
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
-import { buildSentenceProof, collectSources, stripFollowups } from "../../_maik_proof.js";
+import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from "../../_maik_proof.js";
 import { fetchEvidencePapers, ABSTRACT_MAX } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength } from "../../_maik_cite.js";
 import { buildJudge, readJudge, extractQuotePassage, claimNeedsWarn } from "../../_maik_judge.js";
+import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf } from "../../_maik_dose_sources.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
@@ -1122,9 +1123,14 @@ export function renderGroundedPrompt(pkg, maxChars) {
   }
   // The matching StewardMD clinical protocol (2026-10-02): a curated management summary for a treatment
   // question (sepsis bundle, MgSO4 regimen, ORS plan B), which the disease notes often lack.
-  if (pkg.protocol && pkg.protocol.summary) {
+  if (pkg.protocol && (pkg.protocol.summary || pkg.protocol.lines || pkg.protocol.linesText)) {
     L.push("\n=== STEWARDMD CLINICAL PROTOCOL: " + clip(pkg.protocol.title || "", 100) + " ===");
-    L.push(clip(pkg.protocol.summary, 700));
+    if (pkg.protocol.summary) L.push(clip(pkg.protocol.summary, 700));
+    // Cite2 only (the client attaches lines only while smd_maik_cite2 is on): the protocol's
+    // own dose lines, which the 700-char summary never carried (PE apixaban regimen).
+    const _plines = Array.isArray(pkg.protocol.lines) ? pkg.protocol.lines : String(pkg.protocol.linesText || "").split("\n");
+    const _ptext = _plines.map((x) => String(x || "").replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+    if (_ptext) L.push("Protocol dose lines:\n" + clip(_ptext, 2500));
   }
   L = S.refs;
   const rf = pkg.refs || {};
@@ -1396,8 +1402,25 @@ function extractCiteKbSources(pkg) {
     for (let j = 0; j < src.passages.length; j++) {
       const p = src.passages[j];
       if (!p || !p.text) continue;
-      pushBlock(cleanCiteTitle(src.title, p.ref), p.text, "kb");
+      // Distinct refs stay distinct blocks (cleanCiteTitle), but the two raw names doctors
+      // saw in the sheet map to their neutral sourceTitle names (Job K step 6); a protocol
+      // keeps the protocol's own title.
+      if (p.section === "protocol" && pkg.protocol && pkg.protocol.title) pushBlock(String(pkg.protocol.title).slice(0, 140), p.text, "protocol");
+      else {
+        let _t = cleanCiteTitle(src.title, p.ref);
+        if (/harrison/i.test(p.ref || "") || /harrison/i.test(_t)) _t = "Standard internal-medicine reference";
+        else if (/drug\s*index/i.test(_t)) _t = "StewardMD Drug Index";
+        pushBlock(_t, p.text, "kb");
+      }
     }
+  }
+
+  // The matched protocol's dose lines (cite2 packages carry them; see renderGroundedPrompt):
+  // its own block under its own title, so the checker can verify dose figures against them.
+  if (pkg.protocol && (pkg.protocol.lines || pkg.protocol.linesText)) {
+    const _pl = Array.isArray(pkg.protocol.lines) ? pkg.protocol.lines : String(pkg.protocol.linesText || "").split("\n");
+    const _pt = _pl.map((x) => String(x || "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
+    if (_pt.length >= 8) pushBlock(String(pkg.protocol.title || "StewardMD clinical protocol").slice(0, 140), _pt, "protocol");
   }
 
   // Antibiotic stewardship notes (matches FreeCheck.extractPackageSources).
@@ -1434,7 +1457,7 @@ function extractCiteKbSources(pkg) {
     const addDosing = (reg) => {
       if (!reg || !Array.isArray(reg.dosing) || !reg.dosing.length) return;
       const lines = reg.dosing.slice(0, 8).map(doseLine).filter(Boolean);
-      if (lines.length) pushBlock(cleanCiteTitle(reg.source || "StewardMD Drug Index / protocol", ""), lines.join("; "), "kb");
+      if (lines.length) pushBlock(sourceTitle(reg.source || "StewardMD Drug Index / protocol", "management.treatment"), lines.join("; "), "kb");
     };
     addDosing(trt.default);
     (trt.alternatives || []).slice(0, 4).forEach(addDosing);
@@ -1465,7 +1488,19 @@ function extractCiteKbSources(pkg) {
 
 // cite2 /explain sources: numbered KB blocks (full text incl. management/workup passages
 // and stewardship) followed by papers already in hand. Rule text rides in the system prompt.
-export const CITE2_RULE = "SOURCES: put [n] after each claim a source above supports; leave general knowledge unmarked; when sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. DOSES: write a dose, rate or threshold (a number with a unit, a target or a cut-off) only when a numbered source above states that figure for that drug or measure, and cite it [n]. If no source states the figure, name the drug or action with no number at all and tell the doctor to check the local protocol for the exact figure. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. LENGTH: about 20 statements at most in all (each bullet or sentence counts as one), unless Detailed was chosen.";
+export const CITE2_RULE = "SOURCES: put [n] after each claim a source above supports; leave general knowledge unmarked; when sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part.";
+
+// The dose rule rides at the END of the prompt, next to the repeated question (Job K step 4):
+// it is the last thing the model reads before answering. One good and one bad example.
+export function buildCite2DoseTail(question, opts) {
+  const q = String(question || "").slice(0, 500);
+  const unlimited = !!(opts && opts.unlimited);
+  return "\n\n=== CLINICIAN QUESTION ===\n" + q +
+    "\nDOSE RULE for this answer: write a dose, rate or threshold (a number with a unit, a target or a cut-off) ONLY when a numbered source above states that figure for that drug or measure, and cite it [n]. Good: \"Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily [n]\" when SOURCES state it. Bad: \"Apixaban 10 mg twice daily\" when no source states it; instead name the drug with no number at all: \"Apixaban, dose: check local protocol\". State each dose once. " +
+    (unlimited
+      ? "No statement limit for this answer: Detailed was chosen."
+      : "Limit the whole answer to 20 statements at most (each bullet or sentence counts as one), unless Detailed was chosen.");
+}
 
 export function buildCite2SourcesBlock(sources) {
   const list = (Array.isArray(sources) ? sources : []).filter((s) => s && s.text);
@@ -1566,7 +1601,7 @@ function buildCiteResult(units, judgeSources, verdicts) {
       sources: [],
       supported: false,
       status: "uncited",
-      warn: claimNeedsWarn(u.text)
+      warn: claimNeedsWarn(u.checkText || u.text)
     };
   });
 
@@ -2553,6 +2588,7 @@ export async function onRequest(context) {
           }
         } catch (e) {}
         if (cite2On && _cite2Block) { grounded += _cite2Block; sysA += "\n\n" + CITE2_RULE; }
+        if (cite2On) grounded += buildCite2DoseTail(pkg.question, { unlimited: body.depth === "detailed" || body.tier === 2 });
         // Phase 2 — opt-in streaming (client sends ?stream=1 + Accept: text/event-stream). If the
         // provider can't stream we fall straight through to the unchanged JSON path below, so the
         // answer never fails to arrive.
@@ -2818,7 +2854,7 @@ export async function onRequest(context) {
         let cacheKey = null;
         if (store && canCache) {
           try {
-            const stableIds = judgeSources.map((s) => s.pmid ? ("pmid:" + s.pmid) : (s.url ? ("url:" + s.url) : ("kb:" + s.title + ":" + s.text.slice(0, 60)))).sort().join(",");
+            const stableIds = judgeSources.map((s) => s.pmid ? ("pmid:" + s.pmid) : (s.url ? ("url:" + s.url) : ("kb:" + s.title + ":" + s.text.slice(0, 60)))).sort().join(",") + (body.cite2 === 1 ? "|doseSrc1" : "");
             cacheKey = "maik:cite:v1:" + (await sha256hex(answer.trim() + "|" + stableIds));
             const hit = await store.get(cacheKey, "json");
             if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
@@ -2832,7 +2868,47 @@ export async function onRequest(context) {
         });
         if (!jOut || !jOut.ok) return json({ ok: false });
 
-        const result = buildCiteResult(units, judgeSources, jOut.verdicts);
+        // Job K step 2 (cite2 only): a dose/threshold/named-drug statement still uncited after
+        // the first pass is looked up in what we own (all protocol + drug-index lines naming
+        // that drug AND that condition, at most 6 lines per drug, free-text, no model call).
+        // Found lines join the judge as extra sources and only those sentences are re-judged.
+        // The model's sentence is never deleted or rewritten either way.
+        let allJudgeSources = judgeSources;
+        let verdicts = jOut.verdicts;
+        const doseLookupOn = body.cite2 === 1 && String(env.MAIK_CITE2 || "") !== "0";
+        if (doseLookupOn) {
+          try {
+            const needIdx = [];
+            units.forEach((u, i) => {
+              const v = verdicts[i];
+              if ((!v || v.status === "uncited") && claimNeedsWarn(u.checkText || u.text)) {
+                const drugs = drugCanonsOf(u.checkText || u.text);
+                if (drugs.length) needIdx.push(i);
+              }
+            });
+            if (needIdx.length) {
+              const terms = conditionTermsOf(cpkg, rawQ, cleanTopic || pubmedTopic, needIdx.flatMap((i) => drugCanonsOf(units[i].checkText || units[i].text)));
+              const claims = needIdx.map((i) => ({ text: units[i].checkText || units[i].text, drugs: drugCanonsOf(units[i].checkText || units[i].text), terms }));
+              const corpus = await loadOwnedDoseCorpus(cpkg);
+              const groups = findDoseLines(claims, corpus, { perDrug: 6 });
+              const seenSrc = new Set(judgeSources.map((s) => String(s.text || "").toLowerCase().slice(0, 120)));
+              const extras = [];
+              groups.forEach((g) => {
+                const text = g.lines.join(" ").slice(0, 3000);
+                if (!text || seenSrc.has(text.toLowerCase().slice(0, 120))) return;
+                extras.push({ title: g.title, url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: g.kind === "protocol" ? "protocol" : "kb", text });
+              });
+              if (extras.length) {
+                allJudgeSources = judgeSources.concat(extras);
+                const subUnits = needIdx.map((i) => units[i]);
+                const sub = await runCiteJudge(env, allJudgeSources, subUnits, { gate, gen, meta: _gm, tokens, recordUsage });
+                if (sub && sub.ok) sub.verdicts.forEach((v, k) => { verdicts[needIdx[k]] = v; });
+              }
+            }
+          } catch (e) {}
+        }
+
+        const result = buildCiteResult(units, allJudgeSources, verdicts);
         const payload = { ok: true, sentences: result.sentences, proofSources: result.proofSources, strength: result.strength };
         if (store && canCache && cacheKey) {
           _later(store.put(cacheKey, JSON.stringify(payload), { expirationTtl: CITE_CACHE_TTL }));

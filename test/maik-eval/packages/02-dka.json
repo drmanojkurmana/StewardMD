@@ -231,7 +231,31 @@
   "protocol": {
    "id": "diabetic-ketoacidosis",
    "title": "Diabetic ketoacidosis (adult)",
-   "summary": "Confirm DKA by glucose or known diabetes, ketones and acidosis; give crystalloid, check potassium before insulin, start fixed-rate IV insulin 0.1 units/kg/h, add dextrose when glucose falls below 250 mg/dL (13.9 mmol/L) and continue insulin until ketoacidosis resolves."
+   "summary": "Confirm DKA by glucose or known diabetes, ketones and acidosis; give crystalloid, check potassium before insulin, start fixed-rate IV insulin 0.1 units/kg/h, add dextrose when glucose falls below 250 mg/dL (13.9 mmol/L) and continue insulin until ketoacidosis resolves.",
+   "lines": [
+    "0.9% sodium chloride or Ringer lactate: 500 to 1000 mL/h IV for the first 2 to 4 hours, then guided by hydration, sodium and urine output. 250 mL boluses with reassessment in older adults, heart failure and dialysis patients.",
+    "Regular (soluble) insulin, IV fixed-rate infusion: 0.1 units/kg/h IV; reduce to 0.05 units/kg/h when glucose is below 250 mg/dL (13.9 mmol/L). Optional 0.1 units/kg IV or IM bolus if the infusion is delayed. JBDS suggests specialist advice above 15 units/h.",
+    "Rapid-acting insulin analogue, SC (mild or moderate DKA): 0.1 units/kg SC bolus, then 0.1 units/kg every hour or 0.2 units/kg every 2 hours. When glucose is below 250 mg/dL: 0.05 units/kg every hour or 0.1 units/kg every 2 hours. Not for severe DKA.",
+    "Potassium chloride: K 3.5 to 5.0 mmol/L: 20 to 30 mmol per litre of IV fluid. K below 3.5 mmol/L: 10 to 20 mmol/h IV with insulin held. No potassium if K is above 5.0 mmol/L. Never as an IV push.",
+    "Dextrose 5% or 10%: Run alongside saline once glucose is below 250 mg/dL (13.9 mmol/L); from the start in euglycaemic DKA. JBDS uses 10% glucose at 125 mL/h. Target glucose 150 to 200 mg/dL until resolution.",
+    "Sodium bicarbonate 8.4%: Only if pH below 7.0: 100 mmol (100 mL) in 400 mL sterile water, repeated every 2 hours until pH is above 7.0. Can worsen hypokalaemia.",
+    "Potassium phosphate: 20 to 30 mmol added to replacement fluids. Only if phosphate below 1.0 mmol/L with muscle weakness or cardiorespiratory compromise.",
+    "Basal insulin analogue (glargine): 0.15 to 0.3 units/kg SC once daily, can start during the IV infusion. Give at least 1 to 2 hours before stopping IV insulin.",
+    "Diagnosis needs all three (2024 consensus): glucose 200 mg/dL (11.1 mmol/L) or more OR known diabetes; blood beta-hydroxybutyrate (BOHB) 3.0 mmol/L or more OR urine ketones 2+ or more; venous pH below 7.3 and/or bicarbonate below 18 mmol/L.",
+    "Mild: pH above 7.25 to 7.30 or bicarbonate 15 to 18 mmol/L, alert. Moderate: pH 7.0 to 7.25 or bicarbonate 10 to below 15, alert or drowsy. Severe: pH below 7.0, bicarbonate below 10, BOHB above 6.0 mmol/L, stupor or coma.",
+    "Euglycaemic DKA (about 10%): glucose below 200 mg/dL (11.1 mmol/L) with ketoacidosis. Causes: SGLT2 inhibitors (most cases), pregnancy, poor intake, alcohol, liver failure. Check ketones in any unwell patient on an SGLT2 inhibitor even if glucose is normal.",
+    "Urine nitroprusside ketones miss BOHB and lag: they underestimate severity early and overestimate it during recovery. Anion gap above 12 mmol/L supports DKA where blood ketones are unavailable.",
+    "Fluids: 0.9% saline or balanced crystalloid (Ringer lactate) at 500 to 1000 mL/h for the first 2 to 4 hours (about 1 L/h if severely hypovolaemic). Aim to replace about half the deficit in 8 to 12 hours and the rest over 24 to 48 hours. Balanced crystalloids may resolve DKA faster.",
+    "Check potassium BEFORE insulin. K below 3.5 mmol/L: hold insulin and give KCl 10 to 20 mmol/h IV until K is above 3.5 (faster rates need central access and cardiac monitoring).",
+    "K 3.5 to 5.0 mmol/L: add KCl 20 to 30 mmol to each litre of fluid to keep K 4 to 5 mmol/L. K above 5.0: give no potassium, start insulin, recheck K in 2 hours. Never give potassium as an IV push.",
+    "Moderate or severe DKA: fixed-rate IV infusion of regular (soluble) insulin 0.1 units/kg/h (50 units in 50 mL 0.9% saline = 1 unit/mL). If IV access or the infusion is delayed, give 0.1 units/kg IV or IM once.",
+    "Continue the patient's usual SC basal insulin during the infusion; in others, a low dose of basal analogue (0.15 to 0.3 units/kg SC) can be started alongside to shorten infusion time and prevent rebound.",
+    "When glucose falls below 250 mg/dL (13.9 mmol/L): add 5% or 10% dextrose alongside the saline and reduce insulin to 0.05 units/kg/h. Keep glucose 150 to 200 mg/dL (8.3 to 11.1 mmol/L) and continue insulin until DKA resolves.",
+    "Euglycaemic DKA (glucose below 200 mg/dL): start 5% or 10% dextrose with the saline at the same time as the insulin infusion.",
+    "Uncomplicated mild or moderate DKA can be treated with SC rapid-acting analogue (lispro, aspart, glulisine) in ED or step-down care: 0.1 units/kg SC bolus, then 0.1 units/kg every hour or 0.2 units/kg every 2 hours. Not for severe DKA, HHS or shock.",
+    "SC regimen when glucose falls below 250 mg/dL: reduce to 0.05 units/kg every hour or 0.1 units/kg every 2 hours, with dextrose-containing fluid.",
+    "Resolution: plasma ketones below 0.6 mmol/L AND venous pH 7.3 or above OR bicarbonate 18 mmol/L or above; ideally glucose below 200 mg/dL (11.1 mmol/L)."
+   ]
   }
  },
  "depth": "concise",

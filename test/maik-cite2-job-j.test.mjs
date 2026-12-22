@@ -7,7 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const { onRequest, CITE2_RULE } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
+const { onRequest, CITE2_RULE, buildCite2DoseTail } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
 const { cleanPhrase, fetchEvidencePapers } = await import(new URL("../functions/_maik_evidence.js", import.meta.url));
 const { readJudge, isRealConflict } = await import(new URL("../functions/_maik_judge.js", import.meta.url));
 
@@ -105,13 +105,15 @@ test("papers: 24h edge cache headers, raceFirst returns the fast source, default
   inits.forEach((init) => assert.equal(init.cf && init.cf.cacheTtl, 86400, "every paper fetch carries the 24h edge cache"));
 });
 
-test("cite2 prompt rule: sourced doses only, no repeats, about 20 statements unless Detailed", () => {
-  assert.ok(CITE2_RULE.includes("only when a numbered source above states that figure"), "dose figures need a numbered source");
-  assert.ok(CITE2_RULE.includes("check the local protocol"), "unsourced figure -> name drug, defer to local protocol");
-  assert.ok(CITE2_RULE.includes("NO REPEATS"), "no-repeat instruction");
+test("cite2 prompt rule: sourced doses only (END-of-prompt tail, Job K), no repeats, about 20 statements unless Detailed", () => {
+  const tail = buildCite2DoseTail("apixaban dose in AF", {});
+  assert.ok(tail.includes("ONLY when a numbered source above states that figure"), "dose figures need a numbered source");
+  assert.ok(tail.includes("dose: check local protocol"), "unsourced figure -> name drug, defer to local protocol");
+  assert.ok(tail.includes("Good:") && tail.includes("Bad:"), "one good and one bad example");
+  assert.ok(tail.includes("20 statements at most"), "statement cap");
+  assert.ok(tail.includes("unless Detailed was chosen"), "cap lifts for Detailed");
+  assert.ok(CITE2_RULE.includes("NO REPEATS"), "no-repeat instruction stays in the system rule");
   assert.ok(CITE2_RULE.includes("must not restate a step already given"), "detail must not repeat the short part");
-  assert.ok(CITE2_RULE.includes("about 20 statements at most"), "statement cap");
-  assert.ok(CITE2_RULE.includes("unless Detailed was chosen"), "cap lifts for Detailed");
   assert.ok(CITE2_RULE.includes("never invent a dose"), "original dose rule retained");
 });
 

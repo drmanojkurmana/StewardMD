@@ -23,7 +23,8 @@ const DRUG_DIRECTIVE_RE = /\b(?:give|start|begin|initiate|administer|infuse|pres
 const MAX_PASSAGE_CHARS = 600;
 
 function textOf(x) {
-  return typeof x === "string" ? x : String((x && x.text) || "");
+  // A fragment unit carries checkText: itself joined to the lead-in line above it (Job K step 5).
+  return typeof x === "string" ? x : String((x && (x.checkText || x.text)) || "");
 }
 
 function stripFenceTokens(s) {
@@ -39,7 +40,7 @@ export function buildJudge(sources, sentences) {
   const sents = Array.isArray(sentences) ? sentences : [];
   const srcLines = srcs.map((s, i) => `[${i + 1}] ${stripFenceTokens(textOf(s))}`).join("\n");
   const sentLines = sents.map((s, i) => {
-    const cites = Array.isArray(s && s.cites) ? s.cites.filter((n) => Number.isInteger(Number(n)) && Number(n) >= 1 && Number(n) <= srcs.length) : [];
+    const cites = Array.isArray(s && (s.checkCites || s.cites)) ? (s.checkCites || s.cites).filter((n) => Number.isInteger(Number(n)) && Number(n) >= 1 && Number(n) <= srcs.length) : [];
     return `${i + 1}. ${stripFenceTokens(textOf(s))}` + (cites.length ? " [" + cites.slice(0, 3).join("][") + "]" : "");
   }).join("\n");
   const user =

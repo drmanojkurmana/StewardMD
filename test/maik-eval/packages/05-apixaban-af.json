@@ -327,7 +327,26 @@
   "protocol": {
    "id": "atrial-fibrillation",
    "title": "Atrial fibrillation: rapid ventricular rate, rhythm control and anticoagulation",
-   "summary": "Cardiovert immediately if unstable; otherwise control rate (initial target below 110/min) with a beta-blocker, diltiazem or verapamil (LVEF above 40%) or digoxin, delay cardioversion beyond 24 hours unless anticoagulated for 3 weeks or TOE-cleared, and anticoagulate with a DOAC when CHA2DS2-VA is 2 or more."
+   "summary": "Cardiovert immediately if unstable; otherwise control rate (initial target below 110/min) with a beta-blocker, diltiazem or verapamil (LVEF above 40%) or digoxin, delay cardioversion beyond 24 hours unless anticoagulated for 3 weeks or TOE-cleared, and anticoagulate with a DOAC when CHA2DS2-VA is 2 or more.",
+   "lines": [
+    "Metoprolol: 2.5 to 5 mg IV bolus over 2 minutes, repeat up to 4 doses; oral metoprolol tartrate 25 to 100 mg twice daily. Avoid in decompensated HF, severe asthma, hypotension.",
+    "Esmolol: 500 mcg/kg IV over 1 minute, then 50 to 300 mcg/kg/min infusion. Short-acting; useful in critically ill or peri-operative patients.",
+    "Diltiazem: 0.25 mg/kg IV over 5 minutes, then 5 to 15 mg/h infusion; oral 60 mg three times daily up to 360 mg/day (modified release once daily). Only if LVEF above 40%. Hypotension.",
+    "Verapamil: 2.5 to 10 mg IV over 5 minutes; oral 40 mg twice daily up to 480 mg/day. Only if LVEF above 40%. Interacts with dabigatran and digoxin.",
+    "Digoxin: 0.5 mg IV bolus, total 0.75 to 1.5 mg over 24 hours in divided doses; oral maintenance 62.5 to 250 mcg once daily. Reduce in CKD and elderly. Slow onset; useful in HF and low BP.",
+    "Amiodarone: 300 mg IV in 250 mL 5% glucose over 30 to 60 minutes, then 900 to 1200 mg IV over 24 hours (central line preferred); oral 200 mg three times daily for about 4 weeks then 200 mg daily. Rate or rhythm control in HF or haemodynamic instability. Can cardiovert, so consider stroke risk. Thyroid, liver, lung toxicity long term.",
+    "Apixaban: 5 mg orally twice daily; 2.5 mg twice daily if 2 of: age 80 or older, weight 60 kg or less, serum creatinine 1.5 mg/dL (133 micromol/L) or more. Avoid if CrCl below 15 mL/min.",
+    "Rivaroxaban: 20 mg orally once daily with the evening meal; 15 mg once daily if CrCl 15 to 49 mL/min. Must be taken with food.",
+    "Dabigatran: 150 mg orally twice daily; 110 mg twice daily if age 80 or older or taking verapamil (consider if 75 to 80, CrCl 30 to 50, gastritis or high bleeding risk). Contraindicated if CrCl below 30 mL/min.",
+    "Edoxaban: 60 mg orally once daily; 30 mg once daily if CrCl 15 to 50 mL/min, weight 60 kg or less, or strong P-gp inhibitor (ciclosporin, dronedarone, erythromycin, ketoconazole). Avoid if CrCl below 15 mL/min.",
+    "Stable with rapid rate: treat the trigger, then rate control. Initial target resting heart rate below 110/min (lenient), tighter if symptoms persist.",
+    "LVEF above 40%: beta-blocker, diltiazem or verapamil, or digoxin. LVEF 40% or less or decompensated HF: beta-blocker and/or digoxin; avoid diltiazem and verapamil.",
+    "Start anticoagulation early (LMWH or DOAC) in patients being considered for cardioversion or with CHA2DS2-VA of 2 or more, unless contraindicated.",
+    "Safety first: if AF has lasted over 24 hours (or duration is unknown), do not cardiovert without at least 3 weeks of therapeutic anticoagulation or a TOE that excludes left atrial thrombus.",
+    "Continue anticoagulation for at least 4 weeks after cardioversion, and long term according to CHA2DS2-VA, whatever the rhythm outcome.",
+    "Score 2 or more: oral anticoagulation recommended. Score 1: anticoagulation should be considered. Score 0: no anticoagulation. ACC/AHA 2023 uses CHA2DS2-VASc (anticoagulate at 2 or more in men and 3 or more in women).",
+    "CKD: dabigatran is contraindicated if CrCl is below 30 mL/min; avoid DOACs below 15 mL/min or on dialysis except under specialist advice."
+   ]
   }
  },
  "depth": "concise",

@@ -49,7 +49,16 @@ globalThis.localStorage = {
   removeItem: (k) => lsMap.delete(k)
 };
 try { globalThis.location = { search: "?maikcite=1" }; } catch {}
-globalThis.fetch = async () => { throw new Error("network stubbed (capture)"); };
+// Network stubbed, except the app's own shipped protocol files, served from disk so the
+// cite2 protocol attach can fetch the matched protocol's dose lines exactly as on the phone.
+globalThis.fetch = async (url) => {
+  const u = String(url || "");
+  if (u.includes("/kb/clinical-protocols/")) {
+    const clean = u.split("?")[0].replace(/^\//, "");
+    return new Response(readFileSync(join(repo, clean), "utf8"), { status: 200, headers: { "Content-Type": "application/json" } });
+  }
+  throw new Error("network stubbed (capture)");
+};
 globalThis.document = {
   querySelector: () => null,
   createElement: () => ({ setAttribute() {} }),
@@ -105,6 +114,9 @@ function summariseBody(body) {
     } : null,
     hasProtocol: !!(pkg.protocol && pkg.protocol.summary),
     protocolTitle: (pkg.protocol && pkg.protocol.title) || "",
+    protocolId: (pkg.protocol && pkg.protocol.id) || "",
+    protocolLineCount: pkg.protocol && Array.isArray(pkg.protocol.lines) ? pkg.protocol.lines.length : 0,
+    protocolLines: pkg.protocol && Array.isArray(pkg.protocol.lines) ? pkg.protocol.lines.slice(0, 6) : [],
     refsDrug: (pkg.refs && pkg.refs.drug) || [],
     refsStewardship: pkg.refs && Array.isArray(pkg.refs.stewardship) ? pkg.refs.stewardship.length : 0,
     retrievedCount: Array.isArray(pkg.retrieved) ? pkg.retrieved.length : 0,

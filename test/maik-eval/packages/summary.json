@@ -49,6 +49,9 @@
   "treatmentDefault": null,
   "hasProtocol": false,
   "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
   "refsDrug": [],
   "refsStewardship": 0,
   "retrievedCount": 0,
@@ -148,6 +151,16 @@
   },
   "hasProtocol": true,
   "protocolTitle": "Diabetic ketoacidosis (adult)",
+  "protocolId": "diabetic-ketoacidosis",
+  "protocolLineCount": 22,
+  "protocolLines": [
+   "0.9% sodium chloride or Ringer lactate: 500 to 1000 mL/h IV for the first 2 to 4 hours, then guided by hydration, sodium and urine output. 250 mL boluses with reassessment in older adults, heart failure and dialysis patients.",
+   "Regular (soluble) insulin, IV fixed-rate infusion: 0.1 units/kg/h IV; reduce to 0.05 units/kg/h when glucose is below 250 mg/dL (13.9 mmol/L). Optional 0.1 units/kg IV or IM bolus if the infusion is delayed. JBDS suggests specialist advice above 15 units/h.",
+   "Rapid-acting insulin analogue, SC (mild or moderate DKA): 0.1 units/kg SC bolus, then 0.1 units/kg every hour or 0.2 units/kg every 2 hours. When glucose is below 250 mg/dL: 0.05 units/kg every hour or 0.1 units/kg every 2 hours. Not for severe DKA.",
+   "Potassium chloride: K 3.5 to 5.0 mmol/L: 20 to 30 mmol per litre of IV fluid. K below 3.5 mmol/L: 10 to 20 mmol/h IV with insulin held. No potassium if K is above 5.0 mmol/L. Never as an IV push.",
+   "Dextrose 5% or 10%: Run alongside saline once glucose is below 250 mg/dL (13.9 mmol/L); from the start in euglycaemic DKA. JBDS uses 10% glucose at 125 mL/h. Target glucose 150 to 200 mg/dL until resolution.",
+   "Sodium bicarbonate 8.4%: Only if pH below 7.0: 100 mmol (100 mL) in 400 mL sterile water, repeated every 2 hours until pH is above 7.0. Can worsen hypokalaemia."
+  ],
   "refsDrug": [
    "sodium chloride 0.9%",
    "insulin (regular / soluble)",
@@ -268,6 +281,16 @@
   },
   "hasProtocol": true,
   "protocolTitle": "Acute asthma exacerbation (adult)",
+  "protocolId": "acute-asthma-adult",
+  "protocolLineCount": 21,
+  "protocolLines": [
+   "Salbutamol: pMDI 100 mcg/puff with spacer: 4 puffs (mild), 4 to 6 puffs (moderate), 6 to 10 puffs (severe), up to 3 times 20 to 30 minutes apart in the first hour; or nebulised 2.5 mg (moderate) to 5 mg (severe). Continuous nebulisation 5 to 10 mg/hour for poor responders (SIGN 158). Monitor potassium, heart rate and lactate.",
+   "Ipratropium bromide: 4 puffs (20 mcg/puff) by pMDI and spacer, or 0.25 mg nebulised with each salbutamol dose in the first hour; 0.5 mg nebulised every 4 to 6 hours in severe attacks (SIGN 158). Moderate, severe or life-threatening attacks; little benefit after the first 1 to 2 hours in most patients.",
+   "Budesonide-formoterol 160/4.5 mcg: 2 inhalations for a mild attack; at discharge 2 inhalations twice daily plus 1 as needed (MART Step 4). Seek care if more than 12 inhalations are needed in 24 hours.",
+   "Prednisolone: 40 to 50 mg orally once daily for 5 to 7 days. Give within 1 hour of arrival; no taper needed if on ICS.",
+   "Hydrocortisone: 100 mg IV every 6 hours. Only if oral route not possible (vomiting, too breathless, ventilated). GINA uses 200 mg/day in divided doses.",
+   "Magnesium sulfate: 2 g IV over 20 minutes, single dose (SIGN 158: 1.2 to 2 g). Severe attack not responding to initial treatment. Repeat doses not assessed; risk of hypermagnesaemia."
+  ],
   "refsDrug": [
    "salbutamol",
    "ipratropium bromide",
@@ -371,6 +394,16 @@
   },
   "hasProtocol": true,
   "protocolTitle": "Acute pulmonary embolism: risk stratification and treatment",
+  "protocolId": "pulmonary-embolism",
+  "protocolLineCount": 20,
+  "protocolLines": [
+   "Alteplase (rtPA): 100 mg IV over 2 hours; accelerated regimen 0.6 mg/kg over 15 minutes (maximum 50 mg) in cardiac arrest or imminent arrest. UFH infusion may continue during alteplase; check aPTT after the infusion. Reduced-dose regimens are not guideline standard; specialist decision only.",
+   "Streptokinase: 250 000 IU IV over 30 minutes, then 100 000 IU/h for 12 to 24 hours; accelerated regimen 1.5 million IU over 2 hours. Stop UFH during the infusion. Hypotension, allergy; do not repeat after previous exposure.",
+   "Urokinase: 4400 IU/kg IV over 10 minutes, then 4400 IU/kg/h for 12 to 24 hours; accelerated regimen 3 million IU over 2 hours. Stop UFH during the infusion.",
+   "Unfractionated heparin (UFH): 80 IU/kg IV bolus, then 18 IU/kg/h infusion, adjusted to aPTT 1.5 to 2.5 times control. High-risk PE, planned reperfusion, CrCl below 30 mL/min.",
+   "Enoxaparin: 1 mg/kg SC every 12 hours (or 1.5 mg/kg once daily). CrCl below 30 mL/min: 1 mg/kg once daily or use UFH. Anti-Xa monitoring in pregnancy, extreme weight or renal impairment.",
+   "Apixaban: 10 mg orally twice daily for 7 days, then 5 mg twice daily; extended phase after 6 months 2.5 mg twice daily. Can be started without parenteral lead-in."
+  ],
   "refsDrug": [
    "apixaban",
    "rivaroxaban",
@@ -476,6 +509,16 @@
   },
   "hasProtocol": true,
   "protocolTitle": "Atrial fibrillation: rapid ventricular rate, rhythm control and anticoagulation",
+  "protocolId": "atrial-fibrillation",
+  "protocolLineCount": 17,
+  "protocolLines": [
+   "Metoprolol: 2.5 to 5 mg IV bolus over 2 minutes, repeat up to 4 doses; oral metoprolol tartrate 25 to 100 mg twice daily. Avoid in decompensated HF, severe asthma, hypotension.",
+   "Esmolol: 500 mcg/kg IV over 1 minute, then 50 to 300 mcg/kg/min infusion. Short-acting; useful in critically ill or peri-operative patients.",
+   "Diltiazem: 0.25 mg/kg IV over 5 minutes, then 5 to 15 mg/h infusion; oral 60 mg three times daily up to 360 mg/day (modified release once daily). Only if LVEF above 40%. Hypotension.",
+   "Verapamil: 2.5 to 10 mg IV over 5 minutes; oral 40 mg twice daily up to 480 mg/day. Only if LVEF above 40%. Interacts with dabigatran and digoxin.",
+   "Digoxin: 0.5 mg IV bolus, total 0.75 to 1.5 mg over 24 hours in divided doses; oral maintenance 62.5 to 250 mcg once daily. Reduce in CKD and elderly. Slow onset; useful in HF and low BP.",
+   "Amiodarone: 300 mg IV in 250 mL 5% glucose over 30 to 60 minutes, then 900 to 1200 mg IV over 24 hours (central line preferred); oral 200 mg three times daily for about 4 weeks then 200 mg daily. Rate or rhythm control in HF or haemodynamic instability. Can cardiovert, so consider stroke risk. Thyroid, liver, lung toxicity long term."
+  ],
   "refsDrug": [
    "metoprolol",
    "diltiazem",
@@ -542,6 +585,16 @@
   "treatmentDefault": null,
   "hasProtocol": true,
   "protocolTitle": "Acromegaly",
+  "protocolId": "acromegaly",
+  "protocolLineCount": 11,
+  "protocolLines": [
+   "Octreotide LAR (1st-line medical, specialist): 20 mg deep IM (gluteal) every 28 days, titrate to 10 to 30 mg (max 40 mg) q28d based on IGF-1/GH (monitor for gallstones and mild hyperglycaemia).",
+   "Lanreotide Autogel (1st-line medical, specialist): 90 mg deep SC every 28 days, titrate 60 to 120 mg q28d.",
+   "Pegvisomant (2nd-line / refractory): 10 to 30 mg SC daily (monitor IGF-1 ONLY, GH rises; check LFTs).",
+   "Cabergoline (adjunct for mild residual IGF-1 elevation): 0.5 to 1 mg PO twice weekly.",
+   "Child dose (gigantism): Transsphenoidal surgery + pediatric endocrinology-guided octreotide LAR/pegvisomant.",
+   "Kidney disease: No routine adjustment for octreotide/lanreotide/pegvisomant; monitor closely in dialysis."
+  ],
   "refsDrug": [],
   "refsStewardship": 0,
   "retrievedCount": 4,
@@ -626,6 +679,16 @@
   },
   "hasProtocol": true,
   "protocolTitle": "Community-acquired pneumonia (adult)",
+  "protocolId": "community-acquired-pneumonia",
+  "protocolLineCount": 20,
+  "protocolLines": [
+   "Amoxicillin-clavulanate: 625 mg orally three times daily or 1 g twice daily; 1.2 g IV every 8 hours. ICMR preferred outpatient agent. Reduce dose if eGFR below 30 mL/min.",
+   "Cefuroxime / cefpodoxime: Cefuroxime 500 mg orally twice daily (1.5 g IV twice daily); cefpodoxime 200 mg orally twice daily. Outpatient alternatives.",
+   "Azithromycin: 500 mg orally or IV once daily. Atypical cover in combination; check QTc.",
+   "Clarithromycin: 500 mg orally twice daily. Alternative macrolide; drug interactions.",
+   "Doxycycline: 100 mg orally twice daily. Alternative to macrolide in combination; also covers scrub typhus and leptospirosis. Avoid in pregnancy.",
+   "Ceftriaxone: 2 g IV once daily (IDSA/ATS range 1 to 2 g daily). Ward and ICU backbone. Cefotaxime 2 g IV every 8 hours is an alternative."
+  ],
   "refsDrug": [
    "amoxicillin",
    "azithromycin",
@@ -747,6 +810,16 @@
   },
   "hasProtocol": true,
   "protocolTitle": "Hyperkalaemia: acute management (adult)",
+  "protocolId": "hyperkalaemia",
+  "protocolLineCount": 22,
+  "protocolLines": [
+   "Calcium gluconate 10%: 30 mL IV over 10 minutes. For ECG changes; repeat if changes persist. 10 mL contains 2.2 mmol calcium.",
+   "Calcium chloride 10%: 10 mL IV over 5 minutes (bolus in cardiac arrest). Preferred in arrest or peri-arrest; irritant, use a large or central vein.",
+   "Soluble insulin with glucose: 10 units soluble insulin IV with 25 g glucose over 5 to 15 minutes. Then 10% glucose 50 mL/h for 5 hours if pre-treatment glucose is below 126 mg/dL (7.0 mmol/L). Monitor glucose for 6 hours.",
+   "Salbutamol: 10 to 20 mg nebulised. Adjunct only; 10 mg in ischaemic heart disease.",
+   "Sodium zirconium cyclosilicate (SZC): 10 g orally three times daily for up to 72 hours. Maintenance 5 g once daily, titrated between 10 g daily and 5 g on alternate days. May cause oedema and hypokalaemia.",
+   "Patiromer: 8.4 g orally once daily. Maximum 25.2 g daily. Separate other oral drugs by 3 hours; can cause hypomagnesaemia and constipation."
+  ],
   "refsDrug": [
    "calcium gluconate 10%",
    "insulin (regular / soluble)",
@@ -819,6 +892,16 @@
   "treatmentDefault": null,
   "hasProtocol": true,
   "protocolTitle": "Convulsive status epilepticus",
+  "protocolId": "status-epilepticus",
+  "protocolLineCount": 25,
+  "protocolLines": [
+   "Lorazepam: 0.1 mg/kg IV (max 4 mg per dose), may repeat once after 5 to 10 minutes. First line in hospital. Store refrigerated.",
+   "Midazolam (first line, no IV access): IM 10 mg if over 40 kg, 5 mg if 13 to 40 kg, single dose; buccal 10 mg in adults (children by age band). Level A equivalent to IV lorazepam (IM route).",
+   "Diazepam: IV 0.15 to 0.2 mg/kg (max 10 mg per dose), may repeat once; rectal 0.2 to 0.5 mg/kg (max 20 mg). Widely available alternative.",
+   "Levetiracetam: 60 mg/kg IV over 10 minutes (max 4500 mg), single dose. Second line. Adjust maintenance dose in renal impairment.",
+   "Fosphenytoin or phenytoin: Fosphenytoin 20 mg PE/kg IV (max 1500 mg PE) at up to 150 mg PE/min; phenytoin 20 mg/kg IV at no more than 50 mg/min (children 1 mg/kg/min). Cardiac monitoring: hypotension, arrhythmia. Phenytoin extravasation injury.",
+   "Sodium valproate: 40 mg/kg IV over 10 minutes (max 3000 mg), single dose. Avoid in liver or mitochondrial disease, under 2 years, pregnancy and women of childbearing potential."
+  ],
   "refsDrug": [],
   "refsStewardship": 0,
   "retrievedCount": 8,
@@ -881,6 +964,16 @@
   "treatmentDefault": null,
   "hasProtocol": true,
   "protocolTitle": "Pre-eclampsia, severe hypertension in pregnancy and eclampsia (India, FOGSI)",
+  "protocolId": "pre-eclampsia-eclampsia-india",
+  "protocolLineCount": 23,
+  "protocolLines": [
+   "Magnesium sulphate (Pritchard): Loading 4 g IV (20% solution, 1 g/min) plus 5 g deep IM (50%) into each buttock; maintenance 5 g IM into alternate buttocks 4-hourly. Maintenance only if knee jerks present, RR 16/min or more, urine 30 mL/h or more (above 100 mL in 4 hours). Continue 24 hours after delivery or last fit.",
+   "Magnesium sulphate (Zuspan): 4 g IV loading, then 1 g/h IV infusion. 5 g in 500 mL RL at 100 mL/h by pump.",
+   "Calcium gluconate 10%: 10 mL slow IV over 10 minutes. Magnesium toxicity; keep at the bedside during magnesium therapy; ECG monitoring.",
+   "Nifedipine: Severe: 10 to 30 mg orally, repeat in 30 to 45 minutes, maximum 120 mg. Maintenance: slow-release 20 to 120 mg/day in 2 to 3 doses. Swallow whole; never sublingual, bitten or crushed.",
+   "Labetalol: Severe: 10 to 20 mg IV, then 20 to 80 mg every 20 to 30 minutes, maximum 300 mg (or 1 to 2 mg/min infusion). Maintenance: 200 to 1200 mg/day orally in 2 doses. Avoid in asthma, heart failure, bradycardia. Diabetes: caution (FOGSI lists it as a contraindication; NICE and AHA/ACC do not).",
+   "Hydralazine: 5 mg IV or IM, then 5 to 10 mg every 20 to 40 minutes; infusion 0.5 to 10 mg/h. Switch drug if no response after 20 mg IV or 30 mg IM."
+  ],
   "refsDrug": [],
   "refsStewardship": 0,
   "retrievedCount": 8,
@@ -968,6 +1061,16 @@
   },
   "hasProtocol": true,
   "protocolTitle": "Sepsis and septic shock: initial management",
+  "protocolId": "sepsis-septic-shock",
+  "protocolLineCount": 20,
+  "protocolLines": [
+   "Balanced crystalloid (Ringer lactate): At least 30 mL/kg IV within the first 3 hours for hypotension or lactate 4 mmol/L or more. Give in boluses of 250 to 500 mL with reassessment after each. BMI above 30: use adjusted or ideal body weight.",
+   "Noradrenaline (norepinephrine): Start 0.05 to 0.1 mcg/kg/min IV, titrate to MAP 65 mmHg. First-line vasopressor.",
+   "Vasopressin: 0.03 units/min IV fixed rate. Add when noradrenaline is 0.25 to 0.5 mcg/kg/min.",
+   "Hydrocortisone: 50 mg IV every 6 hours (200 mg/day). Septic shock with ongoing vasopressor need of 0.25 mcg/kg/min or more for 4 hours.",
+   "Dobutamine: 2.5 to 20 mcg/kg/min IV. Myocardial dysfunction with persistent hypoperfusion.",
+   "Sepsis: life-threatening organ dysfunction caused by a dysregulated host response to infection (acute SOFA score rise of 2 or more points)."
+  ],
   "refsDrug": [
    "piperacillin-tazobactam or meropenem",
    "vancomycin or linezolid",
@@ -1036,6 +1139,16 @@
   "treatmentDefault": null,
   "hasProtocol": true,
   "protocolTitle": "Urinary tract infection (adult): cystitis, pyelonephritis, complicated and catheter UTI",
+  "protocolId": "urinary-tract-infection",
+  "protocolLineCount": 15,
+  "protocolLines": [
+   "Nitrofurantoin: 100 mg orally twice daily for 5 days (macrocrystal or modified-release). Cystitis only. Avoid at low eGFR and near term in pregnancy.",
+   "Fosfomycin trometamol: 3 g orally as a single dose. Cystitis only.",
+   "Co-trimoxazole (trimethoprim-sulfamethoxazole): 160/800 mg orally twice daily: 3 days for cystitis, 7 days for complicated UTI. Only if susceptible. Monitor potassium and creatinine.",
+   "Ceftriaxone: 1 to 2 g IV once daily. Complicated UTI without ESBL risk.",
+   "Piperacillin-tazobactam: 4.5 g IV every 6 to 8 hours. ICMR first line for pyelonephritis; reduce in renal impairment.",
+   "Ertapenem: 1 g IV once daily. ESBL risk without septic shock; no Pseudomonas or Acinetobacter cover."
+  ],
   "refsDrug": [],
   "refsStewardship": 0,
   "retrievedCount": 0,

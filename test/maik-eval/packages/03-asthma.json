@@ -298,7 +298,30 @@
   "protocol": {
    "id": "acute-asthma-adult",
    "title": "Acute asthma exacerbation (adult)",
-   "summary": "Grade severity by speech, respiratory rate, SpO2 and PEF; give inhaled salbutamol (with ipratropium if moderate or severe), oxygen only if SpO2 is below 92% (target 92 to 95%), prednisolone 40 to 50 mg within 1 hour, IV magnesium for poor responders, and discharge on ICS-containing treatment with review in 2 to 7 days."
+   "summary": "Grade severity by speech, respiratory rate, SpO2 and PEF; give inhaled salbutamol (with ipratropium if moderate or severe), oxygen only if SpO2 is below 92% (target 92 to 95%), prednisolone 40 to 50 mg within 1 hour, IV magnesium for poor responders, and discharge on ICS-containing treatment with review in 2 to 7 days.",
+   "lines": [
+    "Salbutamol: pMDI 100 mcg/puff with spacer: 4 puffs (mild), 4 to 6 puffs (moderate), 6 to 10 puffs (severe), up to 3 times 20 to 30 minutes apart in the first hour; or nebulised 2.5 mg (moderate) to 5 mg (severe). Continuous nebulisation 5 to 10 mg/hour for poor responders (SIGN 158). Monitor potassium, heart rate and lactate.",
+    "Ipratropium bromide: 4 puffs (20 mcg/puff) by pMDI and spacer, or 0.25 mg nebulised with each salbutamol dose in the first hour; 0.5 mg nebulised every 4 to 6 hours in severe attacks (SIGN 158). Moderate, severe or life-threatening attacks; little benefit after the first 1 to 2 hours in most patients.",
+    "Budesonide-formoterol 160/4.5 mcg: 2 inhalations for a mild attack; at discharge 2 inhalations twice daily plus 1 as needed (MART Step 4). Seek care if more than 12 inhalations are needed in 24 hours.",
+    "Prednisolone: 40 to 50 mg orally once daily for 5 to 7 days. Give within 1 hour of arrival; no taper needed if on ICS.",
+    "Hydrocortisone: 100 mg IV every 6 hours. Only if oral route not possible (vomiting, too breathless, ventilated). GINA uses 200 mg/day in divided doses.",
+    "Magnesium sulfate: 2 g IV over 20 minutes, single dose (SIGN 158: 1.2 to 2 g). Severe attack not responding to initial treatment. Repeat doses not assessed; risk of hypermagnesaemia.",
+    "Aminophylline: 5 mg/kg IV over 20 minutes, then 0.5 to 0.7 mg/kg/hour. Not routine. Senior decision only; omit loading dose if on oral theophylline; check levels daily.",
+    "Mild: talks in sentences, can lie down, no or mild accessory muscle use, SpO2 on air 94% or more, PEF or FEV1 above 70% of best or predicted.",
+    "Moderate: talks in phrases, prefers sitting, accessory muscle use, reduced air entry, SpO2 on air 92% or more, PEF or FEV1 50 to 70%.",
+    "Severe (any one): unable to speak, drink or lie down; SpO2 on air below 92%; respiratory rate above 30/min; quiet chest; PEF or FEV1 below 50%. SIGN 158 also uses heart rate 110/min or more and respiratory rate 25/min or more.",
+    "Life-threatening: drowsiness, confusion, cyanosis, exhaustion, poor respiratory effort, silent chest, hypotension or arrhythmia, PEF below 33%, PaO2 below 8 kPa (60 mmHg) or a 'normal' PaCO2 of 4.6 to 6.0 kPa. A raised PaCO2 means near-fatal asthma.",
+    "Oxygen only if SpO2 is below 92%, titrated to 92 to 95% and no higher than 96% (GINA 2026). SIGN 158 targets 94 to 98%. Never withhold oxygen because an oximeter is unavailable.",
+    "Mild: salbutamol 4 puffs (100 mcg/puff) by pMDI and spacer, or budesonide-formoterol 160/4.5 mcg 2 inhalations. Review, and repeat once after 30 to 60 minutes only if needed.",
+    "Moderate: salbutamol 4 to 6 puffs plus ipratropium 4 puffs (20 mcg/puff) by pMDI and spacer, or nebulised salbutamol 2.5 mg plus ipratropium 0.25 mg. Repeat up to 3 times, 20 to 30 minutes apart, if needed.",
+    "Severe: salbutamol 6 to 10 puffs plus ipratropium 4 puffs by pMDI and spacer, or nebulised salbutamol 5 mg plus ipratropium 0.25 mg, up to 3 times 20 to 30 minutes apart. Life-threatening: oxygen-driven nebulised salbutamol and ipratropium, IV access, call ICU or anaesthesia.",
+    "Systemic corticosteroid within 1 hour for all but the mildest attacks: prednisolone 40 to 50 mg orally once daily. If vomiting, unable to swallow or ventilated: hydrocortisone 100 mg IV every 6 hours (SIGN 158; GINA uses 200 mg/day in divided doses).",
+    "Arterial blood gas if SpO2 is below 92%, PEF below 50%, any life-threatening feature, or poor response. PaO2 below 60 mmHg (8 kPa) with a normal or raised PaCO2 (especially above 45 mmHg, 6 kPa) indicates respiratory failure.",
+    "IV magnesium sulfate 2 g over 20 minutes, single dose, for a severe attack not responding to initial bronchodilators (persistent hypoxaemia or PEF below 50%). SIGN 158 gives 1.2 to 2 g with senior review. Nebulised magnesium is not recommended.",
+    "Further salbutamol as needed at 15 to 30 minute intervals, or continuous nebulisation 5 to 10 mg/hour for poor responders (SIGN 158). Continue nebulised ipratropium 0.5 mg every 4 to 6 hours in severe or life-threatening asthma.",
+    "IV aminophylline is not recommended routinely. SIGN 158 allows it after senior consultation in near-fatal or life-threatening asthma with poor response: 5 mg/kg over 20 minutes (omit the load if already on oral theophylline), then 0.5 to 0.7 mg/kg/hour with daily levels.",
+    "Reassess symptoms, respiratory rate, SpO2, air entry and PEF after the first bronchodilator dose, at 1 hour, then at least hourly."
+   ]
   }
  },
  "depth": "concise",
