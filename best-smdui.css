@@ -113,3 +113,163 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   BEST SMDUI — P10 OPD / EMR (append to best-smdui.css; tokens there)
+   Measurement only: spacing / radius / type / touch. No colour,
+   background, shadow or backdrop.
+   Two surfaces:
+   1. EMR workspace #smdOpdEmr (opd-emr.css, loaded BEFORE best-smdui.css;
+      selectors are "#smdOpdEmr .oe-…" so html #smdOpdEmr#smdOpdEmr wins
+      on specificity; no !important needed — opd-emr.css has exactly one,
+      on .oe-onco-drug padding-left, untouched here).
+   2. OPD console dashboard .dz-* (opd-dashboard.css; single-class
+      selectors, doubled class wins). Desktop console: card padding
+      steps to 20px ≥700px, phone keeps 16px. Its print block untouched.
+   Deliberately NOT touched: ≥700px .oe-canvas centring padding
+   (max(28px, (100vw−960px)/2) — a deliberate wide-screen measure),
+   KPI numeric sizes, table column widths.
+   ===================================================================== */
+
+/* ---- EMR top bar + tabs: 16px margin, 48px tab targets ---- */
+html #smdOpdEmr#smdOpdEmr .oe-top{
+  gap:var(--smd-space-12);
+  padding:calc(var(--smd-space-8) + env(safe-area-inset-top,0px)) var(--smd-margin-screen) var(--smd-space-8);
+}
+html #smdOpdEmr#smdOpdEmr .oe-brand{ gap:var(--smd-space-8); font-size:22px; line-height:28px; }
+html #smdOpdEmr#smdOpdEmr .oe-tabs{ gap:var(--smd-space-8); padding:var(--smd-space-8) var(--smd-margin-screen) 0; }
+html #smdOpdEmr#smdOpdEmr .oe-tab{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  gap:var(--smd-space-8); font-size:13px; line-height:16px;
+}
+
+/* ---- EMR canvas stack: 16px margin / 12px card gap on phone ---- */
+@media (max-width:699px){
+  html #smdOpdEmr#smdOpdEmr .oe-canvas{
+    padding:var(--smd-space-16) var(--smd-margin-screen) calc(var(--smd-space-24) + env(safe-area-inset-bottom,0px));
+    gap:var(--smd-card-gap);
+  }
+}
+html #smdOpdEmr#smdOpdEmr .oe-phead{
+  gap:var(--smd-space-12); padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+}
+html #smdOpdEmr#smdOpdEmr .oe-prow{ gap:var(--smd-space-12); }
+html #smdOpdEmr#smdOpdEmr .oe-h3{
+  /* 12px canvas gap + 12px margin = 24px heading air above, 8 below */
+  margin:var(--smd-space-12) 0 0; gap:var(--smd-space-8);
+  font-size:17px; line-height:22px;
+}
+html #smdOpdEmr#smdOpdEmr .oe-row{
+  min-height:56px; gap:var(--smd-space-12); padding:var(--smd-space-12) var(--smd-space-16);
+}
+html #smdOpdEmr#smdOpdEmr .oe-row-ic{ border-radius:var(--smd-radius-inner); }
+html #smdOpdEmr#smdOpdEmr .oe-tag{ padding:var(--smd-space-4) var(--smd-space-8); font-size:12px; line-height:16px; }
+
+/* ---- EMR search / form: inputs 48 / r12 / 16px, label gap 8 ---- */
+html #smdOpdEmr#smdOpdEmr .oe-search-wrap{
+  gap:var(--smd-space-8); padding:0 var(--smd-space-12); border-radius:var(--smd-radius-control);
+}
+html #smdOpdEmr#smdOpdEmr .oe-search{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) 0;
+  font-size:16px; line-height:22px;
+}
+html #smdOpdEmr#smdOpdEmr .oe-result{
+  min-height:56px; gap:var(--smd-space-12); padding:var(--smd-space-12) var(--smd-space-16);
+}
+html #smdOpdEmr#smdOpdEmr .oe-field{ gap:var(--smd-space-8); font-size:13px; line-height:16px; }
+html #smdOpdEmr#smdOpdEmr .oe-inp{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+html #smdOpdEmr#smdOpdEmr .oe-toggle{
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-16);
+  gap:var(--smd-space-8); font-size:13px; line-height:16px;
+}
+html #smdOpdEmr#smdOpdEmr .oe-checks{ gap:var(--smd-space-8) var(--smd-space-16); }
+html #smdOpdEmr#smdOpdEmr .oe-yn-opts{ gap:var(--smd-space-12); }
+
+/* ---- EMR buttons / accordion / save bar ---- */
+html #smdOpdEmr#smdOpdEmr .oe-btn{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) var(--smd-space-20);
+  gap:var(--smd-space-8); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html #smdOpdEmr#smdOpdEmr .oe-acc-h{
+  min-height:56px; gap:var(--smd-space-12); padding:var(--smd-space-16);
+  font-size:15px; line-height:20px;
+}
+html #smdOpdEmr#smdOpdEmr .oe-acc-body{
+  padding:var(--smd-space-16); gap:var(--smd-space-12);
+}
+html #smdOpdEmr#smdOpdEmr .oe-note{ border-radius:var(--smd-radius-inner); }
+html #smdOpdEmr#smdOpdEmr .oe-savebar{
+  gap:var(--smd-space-8) var(--smd-space-12); padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-card);
+}
+html #smdOpdEmr#smdOpdEmr .oe-savebar .oe-btn{ padding:var(--smd-space-12) var(--smd-space-16); }
+html #smdOpdEmr#smdOpdEmr .oe-lab-tbl,
+html #smdOpdEmr#smdOpdEmr .oe-rep-text,
+html #smdOpdEmr#smdOpdEmr .oe-onco-scroll{ border-radius:var(--smd-radius-card); }
+html #smdOpdEmr#smdOpdEmr .oe-lab-hd,
+html #smdOpdEmr#smdOpdEmr .oe-rep-meta{ padding:var(--smd-space-12) var(--smd-space-16); }
+html #smdOpdEmr#smdOpdEmr .oe-lab-row{ padding:var(--smd-space-12) var(--smd-space-16); }
+html #smdOpdEmr#smdOpdEmr .oe-lab-report{ padding:var(--smd-space-12) var(--smd-space-16) var(--smd-space-16); }
+
+/* =====================================================================
+   OPD console dashboard (.dz-*, opd-dashboard.css)
+   ===================================================================== */
+html body .dz-top.dz-top{ gap:var(--smd-space-12); margin:0 0 var(--smd-space-16); }
+html body .dz-title.dz-title h1{ font-size:22px; line-height:28px; }
+html body .dz-title.dz-title > span{ margin-top:var(--smd-space-4); font-size:13px; line-height:18px; }
+html body .dz-live.dz-live{ font-size:12px; line-height:16px; }
+html body .dz-search.dz-search{
+  height:var(--smd-touch); min-height:var(--smd-touch);
+  gap:var(--smd-space-8); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:13px; line-height:18px;
+}
+html body .dz-iconbtn.dz-iconbtn{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  border-radius:var(--smd-radius-inner);
+}
+html body .dz-new.dz-new{
+  height:var(--smd-touch); min-height:var(--smd-touch);
+  gap:var(--smd-space-8); padding:0 var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:16px;
+}
+html body .dz-card.dz-card{ padding:var(--smd-card-pad); border-radius:var(--smd-radius-card); }
+@media (min-width:700px){
+  html body .dz-card.dz-card{ padding:var(--smd-space-20); }
+}
+html body .dz-ch.dz-ch{ gap:var(--smd-space-12); margin-bottom:var(--smd-space-12); }
+html body .dz-ch.dz-ch p{ margin:var(--smd-space-4) 0 0; font-size:13px; line-height:18px; }
+html body .dz-kpis.dz-kpis{ padding:var(--smd-space-16) 0; margin-bottom:var(--smd-space-16); }
+html body .dz-kpi.dz-kpi{ gap:var(--smd-space-4); padding:0 var(--smd-space-16); }
+html body .dz-kpi-top.dz-kpi-top{ gap:var(--smd-space-8); }
+html body .dz-kpi-top.dz-kpi-top h3{ font-size:13px; line-height:18px; }
+html body .dz-kpi-s.dz-kpi-s,
+html body .dz-delta.dz-delta{ font-size:12px; line-height:16px; }
+html body .dz-kpi-note.dz-kpi-note{
+  margin:var(--smd-space-12) var(--smd-space-16) 0; padding-top:var(--smd-space-8);
+}
+html body .dz-alert.dz-alert{
+  gap:var(--smd-space-8); padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner);
+}
+html body .dz-filters.dz-filters{ gap:var(--smd-space-8); }
+html body .dz-filters.dz-filters button{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body .dz-table.dz-table td{ padding:var(--smd-space-12); }
+html body .dz-pt.dz-pt{ gap:var(--smd-space-12); }
+html body .dz-chip.dz-chip{
+  padding:var(--smd-space-4) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body .dz-side.dz-side .dz-nav{
+  gap:var(--smd-space-12); min-height:var(--smd-touch);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body .dz-brand.dz-brand{ gap:var(--smd-space-8); padding:var(--smd-space-4) var(--smd-space-12) var(--smd-space-16); }
+html body .dz-brand.dz-brand b{ font-size:15px; line-height:20px; }
