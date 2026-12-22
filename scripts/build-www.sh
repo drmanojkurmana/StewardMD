@@ -28,6 +28,7 @@ done
 # Multi-hospital core (window.SMD_HOSPITALS, loaded by index.html before
 # connect-agent-boot.js). The *.js loop above already copies it; this explicit
 # guard keeps the native bundle complete even if that loop ever gains excludes.
+[ -f drugs-safety.js ] && cp drugs-safety.js "$WWW/"
 [ -f hospital-registry.js ] && cp hospital-registry.js "$WWW/"
 [ -f research-ondevice-checkpoint.js ] && cp research-ondevice-checkpoint.js "$WWW/"
 [ -f research-ondevice-jobs.js ] && cp research-ondevice-jobs.js "$WWW/"
