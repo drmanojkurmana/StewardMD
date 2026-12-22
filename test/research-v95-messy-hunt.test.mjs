@@ -55,7 +55,7 @@ test("v95 IEC junk reference check catches TBD/PENDING/XYZ-123/trailing-0000 con
   const reM = src.match(/var JUNK_IEC_RE = .*?;/);
   const fnM = src.match(/function checkJunkIecRef[\s\S]*?\n  \}/);
   assert.ok(reM && fnM, "checkJunkIecRef missing in research-screen-iec.js");
-  assert.ok(src.includes('field === "status" || field === "reference"'), "IEC reference change must re-draw warning live");
+  assert.ok(/getAttribute\("data-rmd-iec-field"\) === "reference"\) \{\s*els\[i\]\.oninput/.test(src), "IEC reference change must re-draw warning live");
   assert.ok(src.includes("cleared() && !isJunkRef"), "IEC screen must hide Keep-the-letter copy when ref is junk");
   const manSrc = fs.readFileSync(path.join(ROOT, "research-screen-manuscript.js"), "utf8");
   const rjSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");

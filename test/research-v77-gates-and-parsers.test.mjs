@@ -55,7 +55,7 @@ test("v79 parseCsv skips multiple consecutive merged banner rows + blank row and
 
 test("v77 Submit screen blocks junk IEC ref (Aaaaaaa) and blank-when-approved, and unblocks on valid ref", () => {
   const resSrc = fs.readFileSync(path.join(ROOT, "research.js"), "utf8");
-  assert.match(resSrc, /var iecJunkRef = !!iecRef/);
+  assert.match(resSrc, /var iecJunkRef = !proj\.tutorial && !!iecRef/);
   assert.match(resSrc, /var iecBlankWhenApproved = \(iecStatus === "approved" && !iecRef\)/);
   assert.match(resSrc, /var iecCleared = \(iecStatus === "approved" \|\| iecStatus === "waiver"\) && !iecJunkRef && !iecBlankWhenApproved/);
 });

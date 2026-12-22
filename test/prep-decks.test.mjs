@@ -306,3 +306,26 @@ test("imported module: syncs to a second phone with autoSync, a fixed answer key
   assert.equal(A.DK.where(id), "phone");
   assert.equal((await A.DK.listDecks()).length, 1, "never off a phone");
 });
+
+test("H-2: with a server secret new backups use a second key, old backups still open, and uid + salt alone do not", async () => {
+  const env = { PREP_ARENA_DB: d1() }, old = "gen_" + "8".repeat(12), neu = "gen_" + "9".repeat(12);
+  const A = phone({ env, idb: fakeIndexedDB() });
+  await makeDeck(A.DK, old);
+  await settle(200);
+  assert.equal((await (await call(env, "GET", "tok-a")).json()).pepper, undefined, "off without the secret");
+  env.PREP_DECK_KEY_SECRET = "s".repeat(40);
+  const P = (await (await call(env, "GET", "tok-a")).json()).pepper;
+  assert.equal(Buffer.from(P, "base64").length, 32);
+  assert.notEqual((await (await call(env, "GET", "tok-b")).json()).pepper, P, "each user has their own");
+  const A2 = phone({ env, idb: fakeIndexedDB(), files: new Map() });
+  assert.equal(J(await A2.DK.restore()).account, 1, "the old backup still opens");
+  await makeDeck(A2.DK, neu);
+  await settle(200);
+  const flag = (id) => env.PREP_ARENA_DB.db.prepare("SELECT blob FROM prep_decks WHERE id = ?").get(id).blob[0];
+  assert.ok(flag(old) <= 2 && flag(neu) >= 3, "new blobs are version 2");
+  const B = phone({ env, idb: fakeIndexedDB(), files: new Map() });
+  assert.equal(J(await B.DK.restore()).account, 2, "both restore on a new phone");
+  delete env.PREP_DECK_KEY_SECRET;
+  const C = phone({ env, idb: fakeIndexedDB(), files: new Map() });
+  assert.equal(J(await C.DK.restore()).account, 1, "without the pepper the version 2 blob does not open");
+});

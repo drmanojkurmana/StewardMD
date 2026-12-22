@@ -37,6 +37,8 @@ export async function ownerOK(request, env) {
   const claims = await verifiedClaimsFor(request, env);   // memoised per request (T52)
   if (claims) {
     const email = verifiedEmailOf(claims) || "";   // an unverified address proves nothing (SEC-01)
+    // The owner claim is set only with the service account (scripts/set-owner-claims.mjs).
+    if (claims.owner === true) return true;
     // Owner access also refuses the old emailVerified claim that names no address.
     const proven = claims.email_verified === true || !!claims.emailVerifiedFor;
     if (email && proven && ownerEmails(env).indexOf(email) > -1) return true;

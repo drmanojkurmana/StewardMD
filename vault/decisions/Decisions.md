@@ -5,6 +5,24 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-22 · ResearchMD: one readiness list, one submission package
+- **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
+  package (one ZIP). The old JSON package button opens Submit. The answers on Submit replace older declarations inside the
+  packaged paper. Real projects never get a made-up manuscript number, DOI or statement; tutorials get no package.
+- **Why.** Two readiness systems disagreed, so a beginner could never reach a package (Sim B). Case reports, reviews and
+  theses had gates they could not pass.
+- **Also.** A repeat reference is stored and flagged as a duplicate, not skipped, so PRISMA counts are true.
+- **Trade-off.** Payments, pilots (0 of 3) and the clinical and statistician sign-off are still open.
+- **Status.** PR #3207. Proof: `test/run-research-atoz-ui.mjs <kind>` for 11 study types. See [[ResearchMD]].
+
+## 2026-12-22 · EndoVision 3D: shapes stay in code, one surface per lesion, measured colour
+- **Decision.** The 3D engine (`endolab-gl.js`) was rewritten: each lesion is one surface grown out of the wall, tissue colours are
+  fitted to real frames, and the same 3D polyp is drawn over the real video. No Blender, Sculta or FLiTo files ship.
+- **Why.** The audit averaged 4.5/10: polyps were spheres on discs, and Is and Isp looked alike in the quiz. The wall moves every
+  frame, so a fixed model file would not stay on it. FLiTo's model licence also bars product use (research only).
+- **Trade-off.** The old engine ships beside it (about 108 KB) until the owner approves. Rollback: `smd_endolab_models = "0"`.
+- **Status.** Merged and sent by OTA on the owner's word, 2026-12-22. No phone test and no clinical review yet. See [[Endoscopy Lab]].
+
 ## 2026-12-19 · One sign-in for every module (SMD_SSO)
 - **Decision.** The live Firebase session is the only meaning of "signed in". `smd-sso.js` waits for Firebase to restore
   it after launch, hands every module its token (`SMD_SSO.token()`), and brings back the ONE sign-in sheet when it is
@@ -13482,3 +13500,11 @@ hosts only. Push subscriptions must be `https`.
 
 **Why.** The server gate (`requireAppCheck`) is fail-closed but most callers never sent the header. Server switch if
 attestation fails in the field: `APPCHECK_EMERGENCY_OFF=1` (auth, anonymous rejection and limits stay).
+
+## 2026-12-22 · Queue accepts a named caller where App Check cannot exist
+
+**Decision.** The queue gate passes a verified non-anonymous account or live staff session, and the routes that carry
+their own proof (`queueSelfProved`). Deck backups get a second key when `PREP_DECK_KEY_SECRET` is set (never rotate it).
+`ownerOK` also accepts an `owner` custom claim (`scripts/set-owner-claims.mjs`).
+
+**Why.** WardSynQ browsers, patients and gateways cannot attest; anonymous and credential-less calls stay refused.

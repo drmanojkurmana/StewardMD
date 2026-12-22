@@ -647,6 +647,9 @@
   }
 
   SMD.api = { request: apiRequest, upload: apiUpload };
+  /* A tutorial reopened after the app was closed needs its practice server too,
+   * not only one launched in this session. research-tutorial.js loads first. */
+  if (typeof SMD.installTutorialApi === "function") SMD.installTutorialApi();
 
   /* Shared Phase 2 screen helpers (one escaping helper above, one date
    * formatter, one error banner, one download path). */
@@ -1819,11 +1822,14 @@
     s.textContent = [
       "/* ResearchMD Shell & Overlay */",
       "#researchMD {",
-      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 — gradient theme restored same-to-same from 2026-12-14 per owner 2026-12-21 */",
+      "  /* Owner palette 2026-11-24: Deep Navy #111C44, Dark Ocean #002B4C, Cobalt #2457FF, Pale Sky #D8E3FF, Ice #C0EBFF, Cream #F8F1E4, Sand #B7AD9E, Summer Orange #F59E71 - gradient theme restored same-to-same from 2026-12-14 per owner 2026-12-21 */",
       "  --rmd-bg: #f8f1e4;",
       "  --rmd-panel: #fffdf9;",
       "  --rmd-ink: #111c44;",
-      "  --rmd-body: #111c44;",
+      "  --rmd-body: var(--rmd-ink);",
+      "  --rmd-card: var(--rmd-panel);",
+      "  --rmd-surface: var(--rmd-panel);",
+      "  --rmd-muted: var(--rmd-mut);",
       "  --rmd-mut: #475069;",
       "  --rmd-line: #e5ddce;",
       "  --rmd-acc: #1b41bf;",
@@ -1878,6 +1884,8 @@
       "  --rmd-acc: #8aa6ff;",
       "  --rmd-acc-soft: #1b2a66;",
       "  --rmd-acc-dark: #5c7fff;",
+      "  --rmd-ok: #5fd08a;",
+      "  --rmd-ok-soft: #12351f;",
       "  --rmd-warn: #f59e71;",
       "  --rmd-warn-soft: #3a2418;",
       "  --rmd-bad: #ff7b6e;",
@@ -2583,6 +2591,12 @@
       "#researchMD .rmd-format-check-detail { font: 400 12.5px var(--rmd-f); color: var(--rmd-mut); line-height: 1.4; }",
       "#researchMD .rmd-ready-screen { padding-bottom: max(124px, calc(96px + env(safe-area-inset-bottom, 0px))); scroll-padding-bottom: 124px; }",
       "#researchMD .rmd-ready-screen .rmd-field-hint, #researchMD .rmd-ready-screen #rmdSpPreview { scroll-margin-bottom: 124px; }",
+      "#researchMD .rmd-ready-screen .rmd-btn { min-height: 44px; }",
+      "#researchMD .rmd-ready-screen .rmd-sp-zip { width: 100%; margin: 8px 0; }",
+      "#researchMD .rmd-ready-screen textarea { width: 100%; box-sizing: border-box; resize: vertical; }",
+      "#researchMD .rmd-ready-screen .rmd-sp-use { width: 100%; margin-top: 6px; text-align: left; white-space: normal; font-weight: 500; line-height: 1.35; }",
+      "#researchMD .rmd-sp-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 500 14px/1.35 var(--rmd-f); color: var(--rmd-ink); cursor: pointer; }",
+      "#researchMD .rmd-sp-check input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; accent-color: var(--rmd-acc); }",
       "#researchMD .rmd-shell-footer { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; padding: 6px 12px max(24px, env(safe-area-inset-bottom, 0px)); margin-top: auto; border-top: 1px solid var(--rmd-line); flex: 0 0 auto; }",
       "#researchMD .rmd-footer-feedback { background: none; border: none; padding: 4px 8px; min-height: 28px; font: 500 11px/1.2 var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }",
       "#researchMD .rmd-footer-conditions { background: none; border: none; padding: 4px 8px; min-height: 28px; font: 400 11px/1.2 var(--rmd-f); color: var(--rmd-mut); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }",
@@ -2687,6 +2701,14 @@
       "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 8px; }",
       "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { font-size: 12.5px; padding: 0 8px; }",
       "}",
+      "@media (max-width: 345px) {",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) { gap: 6px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab { font-size: 12px; padding: 0 3px; gap: 3px; }",
+      "  #researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab .rmd-tab-ico { width: 14px; height: 14px; flex-basis: 14px; }",
+      "}",
+      "#researchMD a:not([class]) { color: var(--rmd-acc); }",
+      "#researchMD .rmd-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }",
+      "#researchMD #rmdTopicEntryErr:empty { display: none; }",
       "#researchMD .rmd-step-how { text-decoration: none; font-weight: 600; }",
       "body.dark #researchMD, body.v3-dark #researchMD { --rmd-tonal-bg: var(--rmd-panel); --rmd-tonal-bd: var(--rmd-line); }",
       "body.dark #researchMD .rmd-nav-back, body.v3-dark #researchMD .rmd-nav-back { color: #a9bcff; }",
@@ -3690,7 +3712,7 @@
     "thesis-draft": {
       name: "Shape the draft",
       do: "Ask MaiK to map your thesis chapters to IMRaD and shorten to the word limit, or write it yourself. Every number is checked against your thesis.",
-      eg: "Tap a number to see where it came from, like page 54, Table 7.",
+      eg: "Tap a number to see where it came from, like Table 7 in the paper.",
       gloss: "New words: IMRaD (Introduction, Methods, Results and Discussion, the standard shape of a journal article).",
       action: { label: "Next: pick the tables", fallback: "thesis-tables" }
     },
@@ -4042,7 +4064,7 @@
     }
     if (t.indexOf("master chart") >= 0 || t.indexOf("masterchart") >= 0 ||
         t.indexOf("cross-sectional") >= 0 || t.indexOf("cross sectional") >= 0) {
-      return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
+      return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
     }
     /* Topic discovery is a short detour before a study type exists. Reopening
      * the placeholder project resumes the finder; Start this thesis changes
@@ -4051,7 +4073,7 @@
     if (t.indexOf("gap") >= 0) return ["gap"];
     if (t.indexOf("thesis") >= 0) return ["thesis", "thesis-type", "thesis-journal", "thesis-draft", "thesis-tables", "thesis-refs", "manuscript", "checklist", "ready"];
     if (t.indexOf("observational") >= 0 || t.indexOf("cohort") >= 0 || t.indexOf("survey") >= 0 || t.indexOf("diagnostic") >= 0) {
-      return ["plan", "protocol", "masterchart", "manuscript", "checklist", "ready"];
+      return ["plan", "protocol", "iec", "masterchart", "manuscript", "checklist", "ready"];
     }
     return ["studies", "protocol", "search", "screening", "conflicts", "prisma", "pdf", "extract", "rob", "data", "run", "grade", "manuscript", "checklist", "ready"];
   }
@@ -4654,6 +4676,75 @@
     return null;
   }
 
+  /* Statements are never pre-filled: "suggest" is offered and the author taps it. */
+  function submitFieldsFor(isReview, isCaseProj) {
+    var f = [
+      { id: "authors", key: "authors", label: "Authors (in submission order, separated by commas)", gap: "authors", ph: "e.g. A Sharma, R Nair" },
+      { id: "affil", key: "affiliations", label: "Department and institution (affiliations)", gap: "institution", ph: "e.g. Department of General Medicine, Government Medical College" },
+      { id: "corr", key: "corresponding", label: "Corresponding author email", gap: "email", ph: "name@hospital.edu", type: "email" },
+      { id: "credit", key: "credit", label: "Author contributions (CRediT roles)", gap: "author contributions", ph: "e.g. AS: study design, writing. RN: data collection, supervision." },
+      { id: "funding", key: "funding", label: "Funding statement", gap: "funding", suggest: "This work received no external funding." },
+      { id: "coi", key: "conflicts", label: "Competing interests (ICMJE)", gap: "competing interests", suggest: "The authors declare no competing interests." },
+      { id: "data", key: "dataAvailability", label: "Data availability statement", gap: "data availability", suggest: "De-identified data are available from the corresponding author on reasonable request." },
+      { id: "ai", key: "aiUse", label: "AI use statement", gap: "AI use", suggest: "The authors used StewardMD ResearchMD (MaiK) to help draft and organise this manuscript. The authors reviewed all content and take responsibility for it." }
+    ];
+    if (!isReview && !isCaseProj) f.push({ id: "consent", key: "consent", label: "Participant consent", gap: "participant consent", options: [["", "Choose one"], ["obtained", "Written informed consent was obtained"], ["waived", "The ethics committee waived consent"], ["none", "Anonymous records or survey, no consent needed"]] });
+    f.push({ id: "agreed", key: "allAgreed", label: "All authors approved this version, and no other journal is considering it.", gap: "author agreement", check: true });
+    return f;
+  }
+
+  function readSubmitDetails(key) {
+    var d = null, k;
+    try { d = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+    if (!d || typeof d !== "object") return {};
+    /* Older versions stored "[Author: ...]" prompts as if they were answers. */
+    for (k in d) if (Object.prototype.hasOwnProperty.call(d, k) && /^\s*\[Author:/i.test(String(d[k]))) d[k] = "";
+    return d;
+  }
+
+  function submitDetailGaps(d, fields) {
+    var out = [];
+    for (var i = 0; i < fields.length; i++) {
+      var v = String(d[fields[i].key] || "").replace(/^\s+|\s+$/g, "");
+      if (!v || (fields[i].type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))) out.push(fields[i].gap);
+    }
+    return out;
+  }
+
+  function submitFieldsHtml(fields, d) {
+    var h = "";
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i], id = "rmd_sp_" + f.id, v = String(d[f.key] || "");
+      var gap = submitDetailGaps(d, [f]).length ? "1" : "0";
+      if (f.check) {
+        h += '<label class="rmd-sp-check" data-rmd-sp-gap="' + gap + '"><input type="checkbox" id="' + id + '"' + (v ? " checked" : "") + '><span>' + esc(f.label) + '</span></label>';
+        continue;
+      }
+      h += '<div class="rmd-field" data-rmd-sp-gap="' + gap + '"><label for="' + id + '">' + esc(f.label) + '</label>';
+      if (f.options) {
+        h += '<select id="' + id + '">';
+        for (var o = 0; o < f.options.length; o++) h += '<option value="' + f.options[o][0] + '"' + (v === f.options[o][0] ? " selected" : "") + '>' + esc(f.options[o][1]) + '</option>';
+        h += '</select>';
+      } else if (f.suggest) {
+        h += '<textarea id="' + id + '" rows="2">' + esc(v) + '</textarea>';
+        if (!v) h += '<button type="button" class="rmd-btn rmd-btn-subtle rmd-sp-use" data-rmd-sp-use="' + f.id + '" data-rmd-sp-text="' + esc(f.suggest) + '">If true, use: ' + esc(f.suggest) + '</button>';
+      } else {
+        h += '<input id="' + id + '" type="' + (f.type || "text") + '"' + (f.type === "email" ? ' autocapitalize="none" autocorrect="off" inputmode="email"' : "") + ' placeholder="' + esc(f.ph || "") + '" value="' + esc(v) + '">';
+      }
+      h += '</div>';
+    }
+    return h;
+  }
+
+  /* Earlier versions made up a manuscript number and DOI for real projects. */
+  function withoutInventedIds(rec) {
+    var out = {}, k;
+    for (k in rec) if (Object.prototype.hasOwnProperty.call(rec, k)) out[k] = rec[k];
+    if (!out.subIdTyped && /^MS-2026-(\d{5}|RMD)$/.test(String(out.subId || ""))) out.subId = "";
+    if (/^10\.1000\/rmd\./.test(String(out.doi || ""))) out.doi = "";
+    return out;
+  }
+
   function renderReady(container) {
     var startScreen = currentScreen;
     var store = SMD.store;
@@ -4751,13 +4842,26 @@
             return G.RMDStore.get(proj.serverId, "ctri", "registration").catch(function () { return null; });
           }).catch(function () { return null; })
         : Promise.resolve(null);
+      function readPhoneRec(kind, id) {
+        if (!G.RMDStore || typeof G.RMDStore.get !== "function") return Promise.resolve(null);
+        return G.RMDStore.get(proj.id, kind, id).then(function (rec) {
+          if (rec || !proj.serverId || proj.serverId === proj.id) return rec || null;
+          return G.RMDStore.get(proj.serverId, kind, id).catch(function () { return null; });
+        }).catch(function () { return null; });
+      }
       var reqs = [
         SMD.api.request("GET", base + "/checklist-snapshot").catch(softFail),
         SMD.api.request("GET", "/v1/checklists/" + gid).catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals").catch(function () { return null; }),
         SMD.api.request("GET", "/v1/journals?catalogue=1").catch(function () { return null; }),
         readIecRec,
-        readCtriRec
+        readCtriRec,
+        readPhoneRec("masterchart", "chart"),
+        /* Server view of patient consent, unresolved numbers and citations. */
+        manRes && manRes.manuscript
+          ? SMD.api.request("GET", base + "/manuscript/gates").catch(function (e) { return { failed: true, code: (e && e.code) || "" }; })
+          : Promise.resolve(null),
+        SMD.api.request("GET", base + "/runs?limit=50").catch(function () { return null; })
       ];
       if (manRes && manRes.manuscript) {
         reqs.push(SMD.api.request("GET", base + "/format-check?journal=" + encodeURIComponent(targetJournal)).catch(function () { return null; }));
@@ -4779,7 +4883,10 @@
       var journalsCat = res[3] || null;
       var iecRec = res[4] || null;
       var ctriRec = res[5] || null;
-      var formatCheck = res[6] || null;
+      var chartRec = res[6] || null;
+      var serverGates = res[7] || null;
+      var savedRuns = (res[8] && res[8].runs) || [];
+      var formatCheck = res[9] || null;
       var mergedById = {};
       var mergedList = [];
       var catArr = (journalsCat && Array.isArray(journalsCat.journals)) ? journalsCat.journals : [];
@@ -4851,7 +4958,8 @@
       var checklistAllFilled = !!(counts && counts.missing === 0 && counts.partial === 0);
       var iecStatus = String((iecRec && iecRec.status) || "none").toLowerCase();
       var iecRef = String((iecRec && iecRec.reference) || "").replace(/^\s+|\s+$/g, "");
-      var iecJunkRef = !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
+      /* The worked example uses an obviously fake practice number on purpose. */
+      var iecJunkRef = !proj.tutorial && !!iecRef && (SMD.isJunkIecRef ? SMD.isJunkIecRef(iecRef) : (/(.)\1{4,}/.test(iecRef) || /^(.)\1{2,}$/i.test(iecRef) || /^(?:(?:test|demo|sample|example|placeholder|none|nil|na|n\/a|tbd|pending|unknown|later|temp|dummy|fake|todo|asdf|qwerty|xxx+|0+|12345|123456|abcde)(?:[\s_\/-].*)?|(?:xyz|abc)[\s_-]*\d*)$/i.test(iecRef) || /[\/_\s-]0{3,}$/.test(iecRef) || iecRef.length < 4));
       var iecBlankWhenApproved = (iecStatus === "approved" && !iecRef);
       var iecCleared = (iecStatus === "approved" || iecStatus === "waiver") && !iecJunkRef && !iecBlankWhenApproved;
       var iecMismatch = (iecStatus === "none" && iecRef.length > 0);
@@ -4892,6 +5000,54 @@
       if (isReview) items.push({ done: flowDone, yes: "The study flow counts are filled in.", no: "The study flow counts are still empty.", screen: "prisma" });
       items.push({ done: checklistDone, yes: "The reporting checklist is complete.", no: (!fcChecklistFail && checklistAllFilled && !checklistApproved ? "All reporting checklist items are filled. Tap Approve on the Checklist tab." : "Some reporting checklist items are still missing."), screen: "checklist" });
       items.push({ done: approved, yes: "The manuscript is approved by a clinician.", no: "The manuscript still needs clinician approval.", screen: "manuscript" });
+      var subPackKey = "smd_rmd_subpack_v1_" + (proj.serverId || proj.id);
+      var subPack = readSubmitDetails(subPackKey);
+      var isCaseProj = typeKey === "case-report" || typeKey === "case-series";
+      var submitFields = submitFieldsFor(isReview, isCaseProj);
+      var manScreen = SMD.screens && SMD.screens.manuscript;
+      var paperRecords = {
+        iec: iecRec, chart: chartRec, runs: savedRuns, registration: ctriRec,
+        consent: isCaseProj && serverGates && serverGates.code !== "publication_consent_required" && !serverGates.failed ? { date: "server" } : null
+      };
+      if (!proj.tutorial) {
+        if (isCaseProj) {
+          var consentOk = !!paperRecords.consent;
+          items.splice(needsIecGate ? 1 : 0, 0, {
+            done: consentOk,
+            yes: "Patient consent for publication is confirmed.",
+            no: !man ? "Patient consent is checked after the manuscript is saved." : (serverGates && serverGates.failed && serverGates.code !== "publication_consent_required"
+              ? "Could not check patient consent. Check your connection, then reopen Submit."
+              : "Patient consent for publication is not confirmed yet."),
+            screen: man ? "pubconsent" : "manuscript"
+          });
+        }
+        var detailGaps = submitDetailGaps(subPack, submitFields);
+        items.push({
+          done: !detailGaps.length,
+          yes: "Author details and statements are filled in.",
+          no: "Still to fill in below: " + detailGaps.join(", ") + ".",
+          screen: "details"
+        });
+        /* The same strict check the manuscript screen runs, with every answer
+         * already given on other steps. Repeats of the rows above are left out. */
+        if (man) {
+          var paperRes = manScreen && typeof manScreen._evaluateForSubmit === "function" ? manScreen._evaluateForSubmit(man, proj, paperRecords) : null;
+          var paperRed = [];
+          var seenAbove = /^(missing_ethics_approval|study_ethics_or_data_missing|missing_patient_consent|missing_real_authors|missing_affiliations|missing_corresponding_email)$/;
+          var paperAll = (paperRes && paperRes.red) || [];
+          for (var pri = 0; pri < paperAll.length; pri++) if (!seenAbove.test(String(paperAll[pri].code || ""))) paperRed.push(paperAll[pri]);
+          var numbersBad = serverGates && serverGates.gatesPassed === false;
+          var partsMissing = manScreen && typeof manScreen._missingPaperParts === "function" ? manScreen._missingPaperParts(man, proj) : [];
+          items.push({
+            done: !!paperRes && !partsMissing.length && !paperRed.length && !numbersBad && !(serverGates && serverGates.failed && serverGates.code !== "publication_consent_required"),
+            yes: "The paper check passed: numbers, citations and wording agree.",
+            no: partsMissing.length ? ("The paper still needs: " + partsMissing.join(", ") + ".") : paperRed.length ? ("Paper check: " + paperRed[0].message + (paperRed.length > 1 ? " (" + (paperRed.length - 1) + " more in Manuscript)" : ""))
+              : (numbersBad ? "Paper check: some numbers or citations in the manuscript are not linked to your data or references."
+                : "The paper check could not finish. Reopen Submit to try again."),
+            screen: "manuscript"
+          });
+        }
+      }
       var allDone = true;
       var missingCount = 0;
       var firstMissing = "";
@@ -4911,15 +5067,17 @@
       h += '</ul>';
       h += '<p class="rmd-help-eg">ResearchMD prepares your files. You upload them on the journal site.</p>';
       if (allDone) {
-        h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="manuscript">Open the submission pack</button>';
+        h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="pack">Open the submission pack</button>';
       } else {
         var nextLabel = firstMissing === "iec" ? "Record ethics approval"
           : (firstMissing === "ctri" ? "Record CTRI registration"
           : (firstMissing === "prisma" ? "Fill in the study counts"
+          : (firstMissing === "pubconsent" ? "Confirm patient consent"
+          : (firstMissing === "details" ? "Fill in author details"
           : (firstMissing === "checklist" ? "Finish the checklist"
-          : "Get the manuscript approved")));
+          : (approved ? "Open the manuscript" : "Get the manuscript approved"))))));
         h += '<button type="button" class="rmd-btn rmd-btn-primary" data-rmd-ready="' + esc(firstMissing) + '">' + esc(nextLabel) + '</button>';
-        h += '<p class="rmd-field-hint" style="margin:6px 0 0;">Complete items in order above. Approval alone will not unlock submission or downloads until ethics and checklist gates are Done.</p>';
+        h += '<p class="rmd-field-hint" style="margin:6px 0 0;">You can do these in any order. The final files unlock when every line says Done.</p>';
       }
       h += '</div>';
 
@@ -4977,7 +5135,7 @@
         h += '<div class="rmd-card rmd-format-check-card" style="margin-top:14px;" data-rmd="format-check-card">';
         h += '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">';
         h += '<h3 style="margin:0;">Journal format check (is it ready for ' + esc(formatJournalName) + '?)</h3>';
-        h += '<span class="rmd-badge rmd-badge-pill">' + checks.length + ' checks</span>';
+        h += '<span class="rmd-badge rmd-badge-pill" style="white-space:nowrap;">' + checks.length + ' checks</span>';
         h += '</div>';
         h += '<p class="rmd-muted" style="margin:4px 0 0;font-size:13px;">Deterministic checks against author guidelines, limits, and declarations. No tokens spent.</p>';
 
@@ -5016,6 +5174,7 @@
 
       /* Submission & Publication milestone card (real projects & tutorials) */
       var pubRec = (SMD.tutorial && SMD.tutorial.getPubStatus) ? SMD.tutorial.getPubStatus(proj.id) : null;
+      if (pubRec && !proj.tutorial) pubRec = withoutInventedIds(pubRec);
       var pubStage = (pubRec && pubRec.status) || "draft";
       var catJournals = (journalsRes && Array.isArray(journalsRes.journals)) ? journalsRes.journals : [];
       var isCaseType = (readyStudyKey === "case-report" || readyStudyKey === "case-series");
@@ -5039,44 +5198,26 @@
       }
       var selJournal = (pubRec && pubRec.journal) || (selectedJObj && selectedJObj.name) || targetJournalName || (formatCheck && formatCheck.journalName) || journalTitle(targetJournal);
 
-      /* Submission Pack card: Title page, Cover letter, ICMJE/COI, CRediT, AI-use, Data availability */
-      var subPackKey = "smd_rmd_subpack_v1_" + (proj.serverId || proj.id);
-      var subPack = { authors: "", affiliations: "", corresponding: "", funding: "[Author: insert funding source or state no external funding received.]", conflicts: "[Author: declare any competing interests or state none declared.]", credit: "", dataAvailability: "All de-identified clinical data supporting this work are included in the manuscript.", aiUse: "StewardMD ResearchMD (MaiK) assisted with drafting structure from de-identified notes; all clinical details and conclusions were verified by the authors." };
-      try {
-        var savedSub = JSON.parse(localStorage.getItem(subPackKey) || "null");
-        if (savedSub && typeof savedSub === "object") {
-          for (var spk in savedSub) if (Object.prototype.hasOwnProperty.call(savedSub, spk) && savedSub[spk] != null) subPack[spk] = String(savedSub[spk]);
-        }
-      } catch (e) {}
-
+      /* Submission package: author details stay editable; only the final files wait. */
       var spDis = allDone ? '' : ' disabled';
       h += '<div class="rmd-card" style="margin-top:14px;" data-rmd="submission-pack-card" data-rmd-sp-locked="' + (allDone ? '0' : '1') + '">';
-      h += '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">';
-      h += '    <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
-      if (!allDone) h += '    <span class="rmd-badge rmd-badge-pill" data-rmd-sp-badge="locked">Locked</span>';
-      h += '  </div>';
-      if (!allDone) {
-        h += '  <div class="rmd-banner rmd-banner-warn" role="status" data-rmd-sp-lock-banner="1" style="margin:8px 0;"><span><strong>Submission package is locked until ready to submit.</strong> Complete the ' + missingCount + ' missing ' + (missingCount === 1 ? 'item' : 'items') + ' above first (' + esc(nextLabel) + '). Editing and file downloads unlock once every gate shows Done.</span></div>';
-      } else {
-        h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">Fill your author and declaration details once, then download the Title page, Cover letter, ICMJE/COI, CRediT, and AI-use statements alongside your Word file and checklist.</p>';
-      }
-      h += '  <div class="rmd-field"><label for="rmd_sp_authors">Authors (in submission order)</label><input id="rmd_sp_authors" type="text" placeholder="e.g. Dr A. Sharma, Dr R. Nair" value="' + esc(subPack.authors) + '"' + spDis + '></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_affil">Department and institution (affiliations)</label><input id="rmd_sp_affil" type="text" placeholder="e.g. Department of General Medicine, Government Medical College" value="' + esc(subPack.affiliations) + '"' + spDis + '></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_corr">Corresponding author email</label><input id="rmd_sp_corr" type="email" placeholder="e.g. author@hospital.edu" value="' + esc(subPack.corresponding) + '"' + spDis + '></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_credit">Author contributions (CRediT roles)</label><input id="rmd_sp_credit" type="text" placeholder="e.g. Conceptualization, Data curation, Writing - original draft, Supervision" value="' + esc(subPack.credit) + '"' + spDis + '></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_funding">Funding statement</label><input id="rmd_sp_funding" type="text" value="' + esc(subPack.funding) + '"' + spDis + '></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_coi">Competing interests / ICMJE COI statement</label><input id="rmd_sp_coi" type="text" value="' + esc(subPack.conflicts) + '"' + spDis + '></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_data">Data availability statement</label><input id="rmd_sp_data" type="text" value="' + esc(subPack.dataAvailability) + '"' + spDis + '></div>';
-      h += '  <div class="rmd-field"><label for="rmd_sp_ai">AI-use disclosure statement</label><input id="rmd_sp_ai" type="text" value="' + esc(subPack.aiUse) + '"' + spDis + '></div>';
+      h += '  <h3 style="margin:0;">Submission package (files journals ask for)</h3>';
+      h += '  <p class="rmd-muted" style="margin:4px 0 8px;font-size:13px;">' + (proj.tutorial
+        ? 'This is a practice project, so there is no package to send. In your own project, one ZIP file with every document appears here.'
+        : allDone
+        ? 'Everything is ready. Download one ZIP file with your paper, title page, cover letter, statements and checklist.'
+        : 'Fill these in any time; they save as you type. The files unlock when the list above is all Done.') + '</p>';
+      h += submitFieldsHtml(submitFields, subPack);
+      if (allDone && !proj.tutorial) h += '  <button type="button" class="rmd-btn rmd-btn-primary rmd-sp-zip" data-rmd="sp-zip">Download submission package (.zip)</button>';
       h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">';
-      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save"' + spDis + '>Save details</button>';
-      h += '    <button type="button" class="rmd-btn ' + (allDone ? 'rmd-btn-primary' : 'rmd-btn-subtle') + '" data-rmd="sp-cover-dl"' + spDis + '>Download Cover Letter (.txt)</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-save">Save details</button>';
+      h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-cover-dl"' + spDis + '>Download Cover Letter (.txt)</button>';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-title-dl"' + spDis + '>Download Title Page &amp; COI (.txt)</button>';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-man"' + spDis + '>Word file (.docx)</button>';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-pdf"' + spDis + '>PDF file (.pdf)</button>';
       h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="sp-go-chk"' + spDis + '>Checklist (.csv)</button>';
       h += '  </div>';
-      h += '  <div id="rmdSpPreview" class="rmd-muted" style="margin-top:8px;font-size:12.5px;">' + (allDone ? '' : 'Downloads are locked until all readiness checks above are Done.') + '</div>';
+      h += '  <div id="rmdSpPreview" role="status" aria-live="polite" class="rmd-muted" style="margin-top:8px;font-size:12.5px;">' + (allDone ? '' : 'Files unlock when every line in the list above says Done.') + '</div>';
       h += '</div>';
 
       h += '<div class="rmd-card rmd-pub-card" data-rmd="submission-tracker">';
@@ -5085,18 +5226,23 @@
       h += '    <span class="rmd-badge ' + (pubStage === "published" ? "rmd-badge-soft" : "rmd-badge-pill") + '">' + (pubStage === "published" ? "Published" : (pubStage === "submitted" ? "Submitted · Under Review" : (allDone ? "Ready to Submit" : "Draft"))) + '</span>';
       h += '  </div>';
       if (pubStage === "published") {
-        h += '  <div class="rmd-banner rmd-banner-info" style="margin-top:10px;" role="status"><strong>Published in ' + esc(selJournal) + '!</strong> DOI: ' + esc(pubRec.doi || "10.1000/rmd.2026") + '</div>';
+        h += '  <div class="rmd-banner rmd-banner-info" style="margin-top:10px;" role="status"><strong>Published in ' + esc(selJournal) + '.</strong> DOI: ' + esc(pubRec.doi || (proj.tutorial ? "10.1000/rmd.2026" : "not recorded yet")) + '</div>';
         h += '  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">';
         h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="celebrate-again">View Publication Celebration</button>';
         h += '    <button type="button" class="rmd-btn rmd-btn-subtle" data-rmd="to-start-own">Start my own real paper</button>';
         h += '  </div>';
       } else if (pubStage === "submitted") {
-        h += '  <p class="rmd-muted" style="margin-top:8px;">Submitted to <strong>' + esc(selJournal) + '</strong> (Ref: ' + esc(pubRec.subId || "MS-2026-RMD") + '). Waiting for peer review decision.</p>';
+        h += '  <p class="rmd-muted" style="margin-top:8px;">Submitted to <strong>' + esc(selJournal) + '</strong>. ' + (proj.tutorial ? 'Practice reference: ' + esc(pubRec.subId || "MS-2026-RMD") : 'Manuscript number: ' + esc(pubRec.subId || "not recorded")) + '. Waiting for the journal\'s decision.</p>';
+        if (!proj.tutorial) {
+          h += '  <div class="rmd-field"><label for="rmd_pub_subid">Manuscript number from the journal</label><input id="rmd_pub_subid" type="text" autocomplete="off" value="' + esc(pubRec.subId || "") + '"></div>';
+          h += '  <div class="rmd-field"><label for="rmd_pub_doi">DOI, once the journal gives you one</label><input id="rmd_pub_doi" type="text" autocomplete="off" autocapitalize="none" placeholder="10." value="' + esc(pubRec.doi || "") + '"></div>';
+          h += '  <p id="rmdPubMsg" class="rmd-field-hint" role="status" aria-live="polite" style="margin:0;"></p>';
+        }
         h += '  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">';
-        h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="publish-paper">' + (proj.tutorial ? "Simulate Peer Review Acceptance &amp; Publish" : "Record Acceptance &amp; Celebrate Publication") + '</button>';
+        h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="publish-paper">' + (proj.tutorial ? "Simulate Peer Review Acceptance &amp; Publish" : "The journal accepted it") + '</button>';
         h += '  </div>';
       } else {
-        h += '  <p class="rmd-muted" style="margin-top:6px;">Confirm your target journal and submit your verified manuscript pack.</p>';
+        h += '  <p class="rmd-muted" style="margin-top:6px;">' + (proj.tutorial ? 'Confirm your target journal and submit your verified manuscript pack.' : 'Choose your journal, then upload the package on its website. ResearchMD does not send anything to the journal.') + '</p>';
         h += '  <div class="rmd-field" style="margin-top:8px;">';
         h += '    <label for="rmd_sub_journal">Target Journal</label>';
         h += '    <select id="rmd_sub_journal">';
@@ -5137,8 +5283,8 @@
         }
         h += '  </div>';
         h += '  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">';
-        h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="submit-paper"' + (!allDone ? ' disabled' : '') + '>Confirm &amp; Submit Paper</button>';
-        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">' + (needsIecGate ? 'Complete approval, ethics, and checklist items above to unlock submit.' : 'Complete approval and checklist items above to unlock submit.') + '</span>';
+        h += '    <button type="button" class="rmd-btn rmd-btn-primary" data-rmd="submit-paper"' + (!allDone ? ' disabled' : '') + '>' + (proj.tutorial ? 'Confirm &amp; Submit Paper' : 'I uploaded it to the journal') + '</button>';
+        if (!allDone) h += '<span class="rmd-field-hint" style="margin:0;">Unlocks when every line in the list above says Done.</span>';
         h += '  </div>';
       }
       h += '</div>';
@@ -5147,7 +5293,18 @@
       container.innerHTML = h;
       var btn = container.querySelector("[data-rmd-ready]");
       if (btn) {
-        btn.onclick = function () { navigate(this.getAttribute("data-rmd-ready"), {}); };
+        btn.onclick = function () {
+          var dest = this.getAttribute("data-rmd-ready");
+          if (dest === "pack") {
+            var zipBtn = container.querySelector('[data-rmd="sp-zip"]');
+            if (!zipBtn) zipBtn = container.querySelector('[data-rmd="submit-paper"]');
+            if (zipBtn) { zipBtn.scrollIntoView({ block: "center" }); zipBtn.focus(); }
+            return;
+          }
+          if (dest !== "details") { navigate(dest, {}); return; }
+          var gap = container.querySelector('[data-rmd-sp-gap="1"] input, [data-rmd-sp-gap="1"] select, [data-rmd-sp-gap="1"] textarea');
+          if (gap) { gap.scrollIntoView({ block: "center" }); gap.focus(); }
+        };
       }
       var jSelEl = container.querySelector("#rmd_sub_journal");
       if (jSelEl) {
@@ -5161,19 +5318,47 @@
         };
       }
       function readSubPackInputs() {
-        var g = function (id) { var el = container.querySelector("#" + id); return el ? String(el.value || "").replace(/^\s+|\s+$/g, "") : ""; };
-        var d = {
-          authors: g("rmd_sp_authors"),
-          affiliations: g("rmd_sp_affil"),
-          corresponding: g("rmd_sp_corr"),
-          credit: g("rmd_sp_credit"),
-          funding: g("rmd_sp_funding"),
-          conflicts: g("rmd_sp_coi"),
-          dataAvailability: g("rmd_sp_data"),
-          aiUse: g("rmd_sp_ai")
+        for (var fi = 0; fi < submitFields.length; fi++) {
+          var fEl = container.querySelector("#rmd_sp_" + submitFields[fi].id);
+          if (fEl) subPack[submitFields[fi].key] = fEl.type === "checkbox" ? (fEl.checked ? "yes" : "") : String(fEl.value || "").replace(/^\s+|\s+$/g, "");
+        }
+        try { localStorage.setItem(subPackKey, JSON.stringify(subPack)); } catch (e) {}
+        return subPack;
+      }
+      function say(msg) { var pv = container.querySelector("#rmdSpPreview"); if (pv) pv.textContent = msg; }
+      var spCard = container.querySelector('[data-rmd="submission-pack-card"]');
+      if (spCard) {
+        spCard.addEventListener("input", readSubPackInputs);
+        spCard.addEventListener("click", function (ev) {
+          var sug = ev.target && ev.target.closest ? ev.target.closest("[data-rmd-sp-use]") : null;
+          if (!sug) return;
+          var into = container.querySelector("#rmd_sp_" + sug.getAttribute("data-rmd-sp-use"));
+          if (!into) return;
+          into.value = sug.getAttribute("data-rmd-sp-text");
+          readSubPackInputs();
+          into.focus();
+        });
+      }
+      var spZip = container.querySelector('[data-rmd="sp-zip"]');
+      if (spZip) {
+        spZip.onclick = function () {
+          var d = readSubPackInputs();
+          if (submitDetailGaps(d, submitFields).length) { renderReady(container); return; }
+          spZip.disabled = true;
+          say("Preparing your files...");
+          var csv = "";
+          try { csv = localStorage.getItem("smd_rmd_checklist_csv_v1_" + (proj.serverId || proj.id)) || ""; } catch (eCsv) {}
+          if (!csv) csv = (G.SMD_RESEARCH_CHECKLIST && checklist && snap) ? G.SMD_RESEARCH_CHECKLIST.toCsv(G.SMD_RESEARCH_CHECKLIST.fill(checklist, snap)) : "";
+          manScreen._buildSubmissionZip(man, proj, paperRecords, { details: d, journal: selJournal, checklistCsv: csv, ethics: buildCoverEthicsArg(iecRec, iecStatus, iecRef) }).then(function (pkg) {
+            return SMD.p2.downloadBytes(pkg.filename, pkg.bytes, "application/zip", pkg.filename);
+          }).then(function (res) {
+            spZip.disabled = false;
+            say(res && res.cancelled ? "Not saved yet. Tap the button again to save the ZIP." : "Package ready. Upload the files on the journal's website.");
+          }, function (e) {
+            spZip.disabled = false;
+            say(friendlyError(e).message);
+          });
         };
-        try { localStorage.setItem(subPackKey, JSON.stringify(d)); } catch (e) {}
-        return d;
       }
       function dlTextFile(filename, content) {
         try {
@@ -5184,10 +5369,8 @@
       var spSaveBtn = container.querySelector('[data-rmd="sp-save"]');
       if (spSaveBtn) {
         spSaveBtn.onclick = function () {
-          if (!allDone) return;
           readSubPackInputs();
-          var pv = container.querySelector("#rmdSpPreview");
-          if (pv) pv.textContent = "Submission details saved on this device.";
+          renderReady(container);
         };
       }
       var spCovBtn = container.querySelector('[data-rmd="sp-cover-dl"]');
@@ -5263,6 +5446,13 @@
       var spGoChk = container.querySelector('[data-rmd="sp-go-chk"]');
       if (spGoChk) spGoChk.onclick = function () { if (!allDone) return; navigate("checklist", {}); };
 
+      var subIdEl = container.querySelector("#rmd_pub_subid");
+      if (subIdEl) subIdEl.onchange = function () {
+        var cur = SMD.tutorial.getPubStatus(proj.id) || {};
+        cur.subId = String(this.value || "").replace(/^\s+|\s+$/g, "");
+        cur.subIdTyped = true;
+        SMD.tutorial.setPubStatus(proj.id, cur);
+      };
       var subBtn = container.querySelector('[data-rmd="submit-paper"]');
       if (subBtn) {
         subBtn.onclick = function () {
@@ -5271,7 +5461,7 @@
           var rec = {
             status: "submitted",
             journal: jName,
-            subId: "MS-2026-" + String(Date.now()).slice(-5),
+            subId: proj.tutorial ? "MS-2026-" + String(Date.now()).slice(-5) : "",
             submittedAt: Date.now()
           };
           if (SMD.tutorial && SMD.tutorial.setPubStatus) SMD.tutorial.setPubStatus(proj.id, rec);
@@ -5281,15 +5471,24 @@
       var pubBtn = container.querySelector('[data-rmd="publish-paper"]');
       if (pubBtn) {
         pubBtn.onclick = function () {
+          var idEl = container.querySelector("#rmd_pub_subid");
+          var doiEl = container.querySelector("#rmd_pub_doi");
+          var realDoi = doiEl ? String(doiEl.value || "").replace(/^\s+|\s+$/g, "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "") : "";
+          if (realDoi && !/^10\.\d{4,9}\/\S+$/.test(realDoi)) {
+            var pm = container.querySelector("#rmdPubMsg");
+            if (pm) pm.textContent = "Check the DOI. It starts with 10. and has a slash, for example 10.1136/bmj.n71. Leave it blank if you do not have one yet.";
+            return;
+          }
           var curRec = (SMD.tutorial && SMD.tutorial.getPubStatus && SMD.tutorial.getPubStatus(proj.id)) || {};
           var keySlug = proj.tutorialKey || studyKey(proj) || "study";
           var nextRec = {
             status: "published",
             journal: curRec.journal || selJournal || "JAMA",
-            subId: curRec.subId || ("MS-2026-" + String(Date.now()).slice(-5)),
+            subId: proj.tutorial ? (curRec.subId || ("MS-2026-" + String(Date.now()).slice(-5))) : (idEl ? String(idEl.value || "").replace(/^\s+|\s+$/g, "") : ""),
+            subIdTyped: !proj.tutorial,
             submittedAt: curRec.submittedAt || Date.now(),
             publishedAt: Date.now(),
-            doi: "10.1000/rmd." + keySlug + ".2026"
+            doi: proj.tutorial ? "10.1000/rmd." + keySlug + ".2026" : realDoi
           };
           if (SMD.tutorial && SMD.tutorial.setPubStatus) SMD.tutorial.setPubStatus(proj.id, nextRec);
           renderReady(container);
@@ -5337,6 +5536,11 @@
       }
       });
     }).catch(function (err) {
+      /* The real reason stays on screen; the slow-network card must not replace it. */
+      if (readyDone) return;
+      readyDone = true;
+      clearTimeout(readyTimer);
+      if (currentScreen !== startScreen) return;
       container.innerHTML = '<div class="rmd-p2-screen">' + errHtml(err) + '</div>';
     });
   }

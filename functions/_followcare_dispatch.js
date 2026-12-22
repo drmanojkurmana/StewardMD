@@ -69,7 +69,8 @@ export async function sendCheckinLink(env, ep, kind) {
   if (!phone) return { ok: false, reason: "no_phone" };
   const link = await linkFor(env, ep);
   const body = messageBody("", link, ep.lang || "en", kind || "send");
-  return sendPatientMessage(env, ep, body, { link: link, phone: phone, dltKey: kind === "reminder_med" ? "care_plan" : "post_visit" });
+  return sendPatientMessage(env, ep, body, { link: link, phone: phone, dltKey: kind === "reminder_med" ? "care_plan" : "post_visit",
+    wa: { key: kind === "reminder_med" ? "fc_medicine" : kind === "reminder_appt" ? "fc_appointment" : "fc_checkin", slots: [link] } });
 }
 // The DLT slots FollowCare has no field for: the doctor (their profile name) and the clinic with its own
 // call-back phone: the OPD clinic the episode's hospital ID names (an SMD code or org id), else the one OPD
@@ -93,19 +94,21 @@ export async function sendPatientMessage(env, ep, body, opts) {
   let phone = opts.phone || "";
   if (!phone) { const recEnc = ep.isMinor ? ep._phi.guardianEnc : ep._phi.phoneEnc; try { phone = await decPHI(env, recEnc); } catch (e) {} }
   if (!phone) return { ok: false, reason: "no_phone" };
-  const payload = { toE164: phone, body: body, vars: { var1: "Patient", var2: opts.link || "", name: "Patient", link: opts.link || "", text: body } };
+  const payload = { toE164: phone, body: body, vars: { var1: "Patient", var2: opts.link || "", name: "Patient", link: opts.link || "", text: body }, wa: opts.wa };
   // Channel: WhatsApp when selected + configured, else SMS. Both fail SAFE (skipped) when unconfigured.
   // SMS on 2Factor goes only as an approved DLT template (Post-Visit Check-in by default, Care Plan when
   // opts.dltKey says so); with no link it is that template's no-link twin. Other SMS providers keep sendSms.
   const channel = String(env.FOLLOWCARE_MSG_CHANNEL || "sms").toLowerCase();
   let res, ch;
   if (channel === "whatsapp" && waConfigured(env)) { res = await sendWhatsApp(env, payload); ch = "whatsapp"; }
+  // SMS when it is the channel, and as the backup when WhatsApp refused the message.
+  if (res && res.ok) { /* sent */ }
   else if (dltConfigured(env)) {
     const c = await smsContext(env, ep, opts);
-    res = await sendDlt(env, phone, opts.dltKey || "post_visit", ["Patient", c.doctor, c.place, c.phone, opts.link || ""]);
-    ch = "sms";
+    const sms = await sendDlt(env, phone, opts.dltKey || "post_visit", ["Patient", c.doctor, c.place, c.phone, opts.link || ""]);
+    if (!res || sms.ok) { res = sms; ch = "sms"; }   // both failed: keep WhatsApp's reason, the channel that was asked for
   }
-  else { res = await sendSms(env, payload); ch = "sms"; }
+  else if (!res) { res = await sendSms(env, payload); ch = "sms"; }
   await recordDelivery(env, {
     episodeId: ep.episodeId, hospitalId: ep.hospitalId, channel: ch,
     toMasked: maskPhone(phone), status: res.ok ? "sent" : (res.skipped ? "skipped" : "failed"),

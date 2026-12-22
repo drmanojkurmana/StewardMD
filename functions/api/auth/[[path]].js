@@ -25,7 +25,7 @@ import { markPhoneVerified, checkPhoneAvailable, bindPhone } from "../../_lifecy
 import { clearBudgetCache } from "../../_aibudget.js";
 import { fsGet, fsCommit, wUpdate } from "../../_fbfirestore.js";
 import { tokenMatch } from "../../_adminauth.js";
-import { hitLimit, clientIp } from "../../_ratelimit.js";
+import { strictLimit, atomicCount, atomicRelease, clientIp } from "../../_ratelimit.js";
 
 async function otpHash(email, code) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("reset-otp:" + email + ":" + code));
@@ -41,8 +41,10 @@ const MAX_TRIES = 5;
  * thousands of guesses a day. These are KV fixed windows (fail-open, not atomic): a ceiling, not a lock. */
 export const CODES_PER_DAY = 10;       // per target address
 export const RESET_IP_PER_10MIN = 20;  // per caller IP, request and verify each
-async function codeCapHit(store, bucket, id) { return !(await hitLimit(store, bucket, id, CODES_PER_DAY, 86400)).ok; }
-async function ipCapHit(store, request, bucket) { return !(await hitLimit(store, bucket, clientIp(request) || "unknown", RESET_IP_PER_10MIN, 600)).ok; }
+async function codeCapHit(env, store, bucket, id) { return !(await strictLimit(env, store, bucket, id, CODES_PER_DAY, 86400)).ok; }
+/* Guesses at one code, counted atomically: rec.tries alone is a stale KV read under a burst. A new code, a new count. */
+async function tooManyGuesses(env, id, rec) { const n = await atomicCount(env, "guess:" + id + ":" + (rec.sentAt || rec.exp), TTL); return n !== null && n > MAX_TRIES; }
+async function ipCapHit(env, store, request, bucket) { return !(await strictLimit(env, store, bucket, clientIp(request) || "unknown", RESET_IP_PER_10MIN, 600)).ok; }
 
 function kv(env) { return env.CASES_KV || env.GHIS_KV || null; }
 function otpKey(uid) { return "otp:email:" + uid; }
@@ -154,11 +156,11 @@ async function handle(context) {
   // "Hide My Email" account whose token email is a proxy OR literally empty — i.e. BEFORE the
   // `no-email-on-account` gate below (which is what those users are trying to route around).
   if (action === "anchor-start") {
-    var r = await anchorStart(who, await request.json().catch(() => ({})), store, (o) => emailOtp(env, o));
+    var r = await anchorStart(who, await request.json().catch(() => ({})), store, (o) => emailOtp(env, o), env);
     return json(r, r.status || 200);
   }
   if (action === "anchor-verify") {
-    var r2 = await anchorVerify(who, await request.json().catch(() => ({})), store, () => mergeUserClaims(env, who.uid, { anchorVerified: true }));
+    var r2 = await anchorVerify(who, await request.json().catch(() => ({})), store, () => mergeUserClaims(env, who.uid, { anchorVerified: true }), env);
     return json(r2, r2.status || 200);
   }
 
@@ -173,8 +175,11 @@ async function handle(context) {
     var pr = action === "phone-start"
       ? await phoneStart(who, pb, { store: store, defaultCc: env.FOLLOWCARE_DEFAULT_CC,
           checkOwner: function (phone) { return checkPhoneAvailable(env, who.uid, phone); },
+          count: function (key, windowSec) { return atomicCount(env, key, windowSec); },
+          release: function (key) { return atomicRelease(env, key); },
           deliver: function (phone, code, name, channel) { return deliverOtp(env, { phone: phone, code: code, name: name, channel: channel }); } })
       : await phoneVerify(who, pb, { store: store,
+          tooMany: function (rec) { return tooManyGuesses(env, "phone:" + who.uid, rec); },
           bind: function (phone) { return bindPhone(env, who.uid, phone); },
           onVerified: async function (phone) {
           // phoneVerifiedAt starts the free Pro week for a phone-verified account (_entitlement.js
@@ -217,7 +222,7 @@ async function handle(context) {
     if (existing && existing.sentAt && (now() - existing.sentAt) < RESEND_THROTTLE) {
       return json({ ok: false, error: "too-soon", retryAfter: RESEND_THROTTLE - (now() - existing.sentAt) }, 429);
     }
-    if (await codeCapHit(store, "otp-email", who.email)) return json({ ok: false, error: "daily-cap" }, 429);
+    if (await codeCapHit(env, store, "otp-email", who.email)) return json({ ok: false, error: "daily-cap" }, 429);
     var code = gen6();
     var rec = { code: code, email: who.email, exp: now() + TTL, tries: 0, sentAt: now() };
     try { await store.put(otpKey(who.uid), JSON.stringify(rec), { expirationTtl: TTL }); } catch (e) { return json({ ok: false, error: "store-failed" }, 500); }
@@ -241,6 +246,7 @@ async function handle(context) {
     if (!rec) return json({ ok: false, error: "expired" }, 400);
     if (rec.exp && now() > rec.exp) { try { await store.delete(otpKey(who.uid)); } catch (e) {} return json({ ok: false, error: "expired" }, 400); }
     if ((rec.tries || 0) >= MAX_TRIES) { try { await store.delete(otpKey(who.uid)); } catch (e) {} return json({ ok: false, error: "locked" }, 429); }
+    if (await tooManyGuesses(env, "otp:" + who.uid, rec)) return json({ ok: false, error: "locked" }, 429);
     if (!tokenMatch(String(rec.code || ""), code)) {
       rec.tries = (rec.tries || 0) + 1;
       try { await store.put(otpKey(who.uid), JSON.stringify(rec), { expirationTtl: Math.max(1, (rec.exp || now()) - now()) }); } catch (e) {}
@@ -263,7 +269,7 @@ async function handle(context) {
 export function anchorKey(uid) { return "anchor:email:" + uid; }
 
 // deps: (who, body, store, sendCode) — sendCode(env-bound) = (o)=>emailOtp(env,o)
-export async function anchorStart(who, body, store, sendCode) {
+export async function anchorStart(who, body, store, sendCode, env) {
   var email = String((body && body.email) || "").trim().toLowerCase();
   if (!validEmail(email)) return { ok: false, error: "bad-email", status: 400 };
   var existing = null;
@@ -271,7 +277,7 @@ export async function anchorStart(who, body, store, sendCode) {
   if (existing && existing.sentAt && (now() - existing.sentAt) < RESEND_THROTTLE) {
     return { ok: false, error: "too-soon", retryAfter: RESEND_THROTTLE - (now() - existing.sentAt), status: 429 };
   }
-  if ((await codeCapHit(store, "anchor-uid", who.uid)) || (await codeCapHit(store, "anchor-to", email))) return { ok: false, error: "daily-cap", status: 429 };
+  if ((await codeCapHit(env, store, "anchor-uid", who.uid)) || (await codeCapHit(env, store, "anchor-to", email))) return { ok: false, error: "daily-cap", status: 429 };
   var code = gen6();
   var rec = { code: code, email: email, exp: now() + TTL, tries: 0, sentAt: now() };
   try { await store.put(anchorKey(who.uid), JSON.stringify(rec), { expirationTtl: TTL }); } catch (e) { return { ok: false, error: "store-failed", status: 500 }; }
@@ -280,7 +286,7 @@ export async function anchorStart(who, body, store, sendCode) {
   return { ok: true, sent: true, ttl: TTL, to: email.replace(/^(.).*(@.*)$/, "$1***$2") };
 }
 
-export async function anchorVerify(who, body, store, setClaim) {
+export async function anchorVerify(who, body, store, setClaim, env) {
   var email = String((body && body.email) || "").trim().toLowerCase();
   var code = String((body && body.code) || "").replace(/\D/g, "");
   if (!validEmail(email)) return { ok: false, error: "bad-email", status: 400 };
@@ -290,6 +296,7 @@ export async function anchorVerify(who, body, store, setClaim) {
   if (!rec) return { ok: false, error: "expired", status: 400 };
   if (rec.exp && now() > rec.exp) { try { await store.delete(key); } catch (e) {} return { ok: false, error: "expired", status: 400 }; }
   if ((rec.tries || 0) >= MAX_TRIES) { try { await store.delete(key); } catch (e) {} return { ok: false, error: "locked", status: 429 }; }
+  if (await tooManyGuesses(env, "anchor:" + who.uid, rec)) return { ok: false, error: "locked", status: 429 };
   if (String(rec.email) !== email || String(rec.code) !== code) {
     rec.tries = (rec.tries || 0) + 1;
     try { await store.put(key, JSON.stringify(rec), { expirationTtl: Math.max(1, (rec.exp || now()) - now()) }); } catch (e) {}
@@ -312,12 +319,12 @@ async function resetRequest(request, env, store) {
    * that still send "temp" get the code email instead. */
   if (!validEmail(email)) return json({ ok: false, error: "bad-email" }, 400);
   var generic = json({ ok: true, sent: true });
-  if (await ipCapHit(store, request, "reset-req-ip")) return json({ ok: false, error: "rate_limited" }, 429);
+  if (await ipCapHit(env, store, request, "reset-req-ip")) return json({ ok: false, error: "rate_limited" }, 429);
 
   var rlKey = "reset:rl:" + email;
   try { var rl = await store.get(rlKey, "json"); if (rl && rl.at && (now() - rl.at) < RESET_THROTTLE) return generic; } catch (e) {}
 
-  if (await codeCapHit(store, "reset-to", email)) return generic;
+  if (await codeCapHit(env, store, "reset-to", email)) return generic;
 
   var uid = null;
   try { var found = await lookupUidByEmail(env, email); uid = found && found.uid; } catch (e) {}  // returns {uid,email,name}
@@ -333,7 +340,7 @@ async function resetRequest(request, env, store) {
 
 // Redeem a reset code + set the user's chosen new password.
 async function resetVerify(request, env, store) {
-  if (await ipCapHit(store, request, "reset-verify-ip")) return json({ ok: false, error: "rate_limited" }, 429);
+  if (await ipCapHit(env, store, request, "reset-verify-ip")) return json({ ok: false, error: "rate_limited" }, 429);
   var body = {}; try { body = await request.json(); } catch (e) {}
   var email = String((body && body.email) || "").trim().toLowerCase();
   var code = String((body && body.code) || "").replace(/\D/g, "");
@@ -346,6 +353,7 @@ async function resetVerify(request, env, store) {
   if (!rec) return json({ ok: false, error: "expired" }, 400);
   if (rec.exp && now() > rec.exp) { try { await store.delete(key); } catch (e) {} return json({ ok: false, error: "expired" }, 400); }
   if ((rec.tries || 0) >= MAX_TRIES) { try { await store.delete(key); } catch (e) {} return json({ ok: false, error: "locked" }, 429); }
+  if (await tooManyGuesses(env, "reset:" + email, rec)) return json({ ok: false, error: "locked" }, 429);
   var okCode = rec.codeHash
     ? tokenMatch(await otpHash(email, code), String(rec.codeHash))
     : tokenMatch(String(rec.code || ""), code);

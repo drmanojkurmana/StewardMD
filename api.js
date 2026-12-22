@@ -699,7 +699,7 @@
         MEDAPI.composition(top.composition, st.sort, st.tier, PAGE, 0, st.bq).then(function (vd) {
           if (seq && seq !== st.compSeq) return;
           if (vd && vd.brands && vd.brands.length) {
-            st.info = { composition: name, "class": vd["class"] || compClass(name, ""), action_class: vd.action_class, habit_forming: vd.habit_forming, ceilingPrice: vd.ceilingPrice };
+            st.info = { composition: name, "class": vd["class"] || compClass(name, ""), action_class: vd.action_class, habit_forming: vd.habit_forming, ceilingPrice: vd.ceilingPrice, usPrice: vd.usPrice };
             st.total = vd.total || vd.brands.length;
             st.brands = sortBrands(vd.brands, st.sort);
             renderDetail();
@@ -898,6 +898,69 @@
     if (!rows.length) return "";
     return '<div class="db-dw-nppa" id="dbDwNppa" role="region" aria-label="NPPA ceiling price"><div class="db-dw-nppa-h">NPPA ceiling price</div>' + rows.join("") + '</div>';
   }
+  /* ---- India / US price switch (flag smd_us_price, DEFAULT ON since 2026-12-22; "0" or ?usprice=0 hides it) ---- */
+  function usPriceOn() {
+    try { if (/[?&]usprice=0\b/.test(location.search)) return false; return localStorage.getItem("smd_us_price") !== "0"; } catch (e) { return true; }
+  }
+  function priceRegion() { try { return localStorage.getItem("smd_price_region") === "us" ? "us" : "in"; } catch (e) { return "in"; } }
+  var FLAG_IN = '<svg class="db-flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#ff9933" d="M0 0h24v5.33H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/><path fill="#138808" d="M0 10.67h24V16H0z"/><circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" stroke-width=".7"/></svg>';
+  var FLAG_US = '<svg class="db-flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#fff" d="M0 0h24v16H0z"/><path stroke="#b22234" stroke-width="1.23" d="M0 .62h24M0 3.08h24M0 5.54h24M0 8h24M0 10.46h24M0 12.92h24M0 15.38h24"/><path fill="#3c3b6e" d="M0 0h10.4v8.6H0z"/><path stroke="#fff" stroke-width=".9" stroke-dasharray=".9 1.3" d="M1.2 1.8h8.4M1.2 4.3h8.4M1.2 6.8h8.4"/></svg>';
+  function usd(v) { var n = Number(v); return "$" + (n < 0.01 ? n.toFixed(4) : n.toFixed(2)); }
+  // A combination prints each strength beside its own drug: the row order is alphabetical, the title's may not be.
+  function usRowLabel(r, showName) {
+    var names = String(r.name || "").split(" + "), st1 = String(r.strength || "").split(" + "), out;
+    if (names.length > 1 && names.length === st1.length) out = names.map(function (n, i) { return n + " " + fmtStrengthTag(st1[i]); }).join(" + ");
+    else out = (showName || names.length > 1 ? r.name + " " : "") + fmtStrengthTag(r.strength);
+    out += " " + r.form;
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+  function usPriceHTML(up) {
+    var rows = ((up && up.rows) || []).filter(function (r) { return r && isFinite(Number(r.price)) && Number(r.price) > 0; });
+    if (!rows.length) return '<p class="db-us-none">No US price found for this drug. US prices cover tablets and capsules only.</p>';
+    var names = {}, nNames = 0;
+    rows.forEach(function (r) { if (!names[r.name]) { names[r.name] = 1; nNames++; } });
+    rows = rows.slice().sort(function (a, b) {
+      return strengthNum(a.strength) - strengthNum(b.strength) || String(a.form).localeCompare(String(b.form)) ||
+        (a.kind === b.kind ? 0 : a.kind === "generic" ? -1 : 1) || String(a.brand).localeCompare(String(b.brand));
+    });
+    var li = rows.map(function (r, i) {
+      var unit = /capsule/.test(r.form) ? "capsule" : "tablet";
+      return '<li' + (i >= 6 ? ' class="db-us-x" hidden' : '') + '><span class="db-us-l"><b>' + esc(r.kind === "brand" ? r.brand : "Generic") + '</b><span>' + esc(usRowLabel(r, nNames > 1)) + '</span></span>' +
+        '<span class="db-us-p"><b>' + esc(usd(r.price)) + '</b><span>per ' + unit + '</span></span></li>';
+    }).join("");
+    return '<ul class="db-us-list">' + li + '</ul>' +
+      (rows.length > 6 ? '<button type="button" class="db-us-more">Show all ' + rows.length + ' US prices</button>' : '') +
+      '<p class="db-us-note">Average paid by US Medicaid in ' + esc(up.year) + ', including the pharmacy fee and before rebates. This is not what a patient pays, and Indian MRP is per pack, so do not compare the two directly.</p>';
+  }
+  // Brands drawer only. Prescribing (pick mode) never gets the switch: it must hand back an Indian brand.
+  function priceSwitchHTML(d, indiaHTML) {
+    if (!usPriceOn() || pickCb) return indiaHTML;
+    var us = priceRegion() === "us";
+    function btn(k, flag, label) {
+      return '<button type="button" class="db-reg" data-region="' + k + '" aria-pressed="' + ((k === "us") === us) + '">' + flag + '<span>' + label + '</span></button>';
+    }
+    return '<div class="db-price" id="dbPrice"><div class="db-regs" role="group" aria-label="Show prices for">' + btn("in", FLAG_IN, "India") + btn("us", FLAG_US, "US") + '</div>' +
+      '<div id="dbPriceIn"' + (us ? ' hidden' : '') + '>' + indiaHTML + '</div>' +
+      '<div id="dbPriceUs"' + (us ? '' : ' hidden') + '>' + usPriceHTML(d.usPrice) + '</div></div>';
+  }
+  function wirePriceSwitch(host) {
+    var box = host.querySelector("#dbPrice"); if (!box) return;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest(".db-reg");
+      if (b) {
+        var k = b.getAttribute("data-region");
+        try { localStorage.setItem("smd_price_region", k); } catch (x) {}
+        box.querySelectorAll(".db-reg").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        box.querySelector("#dbPriceIn").hidden = k !== "in";
+        box.querySelector("#dbPriceUs").hidden = k !== "us";
+      } else if (e.target.closest(".db-us-more")) {
+        var xs = box.querySelectorAll(".db-us-x");
+        xs.forEach(function (x) { x.hidden = false; });
+        e.target.closest(".db-us-more").remove();
+        xs[0].tabIndex = -1; xs[0].focus();
+      }
+    });
+  }
   function hasInlineStrength(comp) {
     return /\([^)]*\d/.test(String(comp || ""));
   }
@@ -1074,7 +1137,7 @@
     }
     // brands (all filters + sorts preserved) -> right-side slide-in drawer
     var dw = root.querySelector("#dbDwBody");
-    dw.innerHTML =
+    dw.innerHTML = priceSwitchHTML(d,
       '<div class="db-dwsearch">' + dbIco("search", "db-dwsearch-ic") + '<input id="dbBrandQ" class="db-dwsearch-i" type="text" placeholder="Search brands by name…" autocomplete="off" value="' + esc(st.bq) + '"></div>' +
       '<div class="db-filters" role="group" aria-label="Filter brands by manufacturer tier"><span class="db-filt-l">Show</span>' + tierBtn("all", "All") + tierBtn("branded", "Top branded") + tierBtn("generic", "Top generic") + '</div>' +
       nppaDrawerHTML(d.ceilingPrice) +
@@ -1093,7 +1156,8 @@
       '</div>' +
       (pickCb ? '<div class="db-pick-hint">Tap a brand to use it in your prescription</div>' : '') +
       '<div id="dbBrands" class="db-brand-list">' + brandsBody + '</div>' +
-      '<div id="dbMore"></div>';
+      '<div id="dbMore"></div>');
+    wirePriceSwitch(dw);
     var bqi = dw.querySelector("#dbBrandQ");
     if (bqi) {
       bqi.addEventListener("keydown", function (e) { e.stopPropagation(); });
@@ -1665,6 +1729,17 @@
       ".db-sev{color:#1f2d34}.db-sev .db-b li,.db-sev li{color:#1f2d34}",
       ".db-hf{font:600 12px var(--sans,system-ui);color:var(--slate,#555);margin:0 2px 10px}",
       ".db-nppa{font:600 12px/1.45 var(--sans,system-ui);color:var(--slate,#555);margin:0 2px 10px}",
+      ".db-price>[hidden],.db-us-list [hidden]{display:none}",
+      ".db-regs{display:flex;gap:8px;margin-bottom:10px}",
+      ".db-reg{min-height:47px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:10px;border:1px solid var(--line,#d7dee3);background:transparent;color:var(--slate,#2d4356);font:600 13px/1 var(--sans,system-ui);cursor:pointer;touch-action:manipulation;transition:transform 120ms cubic-bezier(.23,1,.32,1)}",
+      ".db-reg:active{transform:scale(.97)}.db-reg:focus-visible,.db-us-more:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
+      ".db-reg[aria-pressed=true]{border-color:var(--teal,#0e6e63);box-shadow:inset 0 0 0 1px var(--teal,#0e6e63);color:var(--ink,#1a1a1a)}",
+      ".db-flag{width:24px;height:16px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.35)}",
+      ".db-us-list{list-style:none;margin:0;padding:0}.db-us-list li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line,#e5e5e0)}.db-us-list li:first-child{border-top:0;padding-top:2px}.db-us-list li:focus{outline:none}",
+      ".db-us-l,.db-us-p{display:flex;flex-direction:column;gap:2px;font:500 12.5px/1.4 var(--sans,system-ui);color:var(--slate,#555);min-width:0}.db-us-l b,.db-us-p b{font-weight:700;font-size:14px;color:var(--ink,#1a1a1a);overflow-wrap:anywhere}.db-us-p{text-align:right;flex:none;font-variant-numeric:tabular-nums}",
+      ".db-us-more{min-height:47px;padding:0;border:0;background:none;color:var(--teal,#0e6e63);font:700 13px var(--sans,system-ui);cursor:pointer}",
+      ".db-us-note,.db-us-none{margin:6px 0 0;font:500 12px/1.5 var(--sans,system-ui);color:var(--slate,#555)}",
+      "@media(prefers-reduced-motion:reduce){.db-reg{transition:none}.db-reg:active{transform:none}}",
       ".db-nppa b{color:var(--teal,#0a9396);font-weight:800}",
       ".db-nppa-d{font-weight:500;color:var(--slate-soft,#888)}",
       ".db-brandbtn{display:inline-flex;align-items:center;gap:6px;background:var(--teal,#0a9396);color:#fff;border:none;border-radius:10px;height:34px;padding:0 13px;font:700 12.5px var(--sans,system-ui);cursor:pointer;animation:dbGlow 1.8s ease-in-out infinite;flex:0 1 auto;min-width:0;overflow:hidden}",
@@ -1922,6 +1997,6 @@
   // opts.onPick(brand): pick mode. Tapping a brand returns it and closes the Drugs screen (BugCompass Start war).
   function openBrands(name, opts) { pickCb = (opts && typeof opts.onPick === "function") ? opts.onPick : null; dwOpen = true; openComposition(name); }
   var MEDDB = { openList: openList, openComposition: openComposition, openBrands: openBrands, close: close,
-    _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass, nppaCeilingHTML: nppaCeilingHTML, nppaDrawerHTML: nppaDrawerHTML, sortBrands: sortBrands } };   // test seam (node --test)
+    _clinical: { clinicalKey: clinicalKey, goldFor: goldFor, compClass: compClass, nppaCeilingHTML: nppaCeilingHTML, nppaDrawerHTML: nppaDrawerHTML, usPriceHTML: usPriceHTML, sortBrands: sortBrands } };   // test seam (node --test)
   window.MEDDB = MEDDB;
 })();

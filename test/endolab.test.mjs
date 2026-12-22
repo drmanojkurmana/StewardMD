@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab-gl.js', 'endolab-video.js', 'endolab.js', 'endolab-loader.js'];
+const FILES = ['endolab-model.js', 'endolab-render.js', 'endolab-gl.js', 'endolab-gl-1.js', 'endolab-video.js', 'endolab.js', 'endolab-loader.js'];
 
 function loadModel() {
   const w = {}; w.window = w;
@@ -232,8 +232,8 @@ test('3D view: the mesh is sound along every route, in retroflexion and for ever
   const check = (st, t, label, force) => {
     const sc = GL.buildScene(st, t, { force: !!force }), B = sc.buf;
     assert.ok(B.nv > 50 && B.ni > 50, label + ' builds a mesh');
-    for (let k = 0; k < B.nv * F; k++) assert.ok(Number.isFinite(B.v[k]), label + ' finite vertex data');
-    for (let k = 0; k < B.ni; k++) assert.ok(B.i[k] < B.nv, label + ' index in range');
+    let bad = 0; for (let k = 0; k < B.nv * F; k++) if (!Number.isFinite(B.v[k])) bad++; assert.equal(bad, 0, label + ' finite vertex data');
+    for (let k = 0; k < B.ni; k++) if (B.i[k] >= B.nv) bad++; assert.equal(bad, 0, label + ' index in range');
     assert.ok(sc.decals.length <= GL.NDEC, label + ' decals fit the shader');
     return sc;
   };
@@ -307,14 +307,14 @@ test('real look: flag, real mucosa tiles with credits, camera pass, saliva on th
   for (const f of GL.TEXF) {
     const b = readFileSync(new URL('../assets/endolab/' + f, import.meta.url));
     assert.ok(b[0] === 0xff && b[1] === 0xd8, f + ' is a JPEG');
-    assert.ok(b.length < 90 * 1024, f + ' is under 90 KB (' + b.length + ')');
+    assert.ok(b.length < (/^wall-/.test(f) ? 90 : 130) * 1024, f + ' is small (' + b.length + ')');   // og-280 is the throat picture the real view already ships
   }
   const cr = read('assets/endolab/CREDITS.md');
   assert.ok(/HyperKvasir/.test(cr) && /CC BY 4\.0/.test(cr) && /osf\.io\/mh9sj/.test(cr), 'credits name the dataset, licence and link');
   assert.ok(/assets\/endolab/.test(read('scripts/build-www.sh')), 'build-www copies the tiles');
   // The tiles wrap a whole number of times round the tube (no seam where th wraps).
   for (const m of GL.FS.match(/th\*\((\d+\.\d+)\/TAU\)/g)) assert.ok(/\((\d+)\.0\//.test(m), 'whole repeats: ' + m);
-  assert.ok(/uReal/.test(GL.FS) && /uniform sampler2D uS/.test(GL.PFS), 'real shading and the camera pass are in');
+  assert.ok(/uniform sampler2D uPA, uPB, uT0, uT1, uT2/.test(GL.FS) && /uniform sampler2D uS/.test(GL.PFS), 'tissue shading and the camera pass are in');
   // Saliva is placed with project(), so it sits on the wall and moves with the view.
   const r = read('endolab-render.js');
   assert.ok(/function drawSaliva[\s\S]*?M\.project\(st, cl\.at/.test(r), 'saliva is fixed to the wall');
@@ -463,7 +463,7 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   assert.ok(st.bleedFilm < 0.01, 'a wash clears the run');
   for (let i = 0; i < 40; i++) M.step(st, {}, 0.05);
   assert.ok(st.bleedFilm > 0.3 && st.bleedFilm < 0.6, 'blood creeps back ' + st.bleedFilm);
-  assert.ok(/B\.x>6\.5\){/.test(GL.FS) && /wBl=max/.test(GL.FS), 'the run and fresh blood are shaded on the wall');
+  assert.ok(/B\.x>6\.5&&B\.x<7\.5\){/.test(GL.FS) && /wBl=max/.test(GL.FS), 'the run and fresh blood are shaded on the wall');
   // The 2D layer over the 3D view no longer draws the flat jet; the 2D fallback still does.
   const r = read('endolab-render.js'), ov = r.slice(r.indexOf('function drawOverlay('), r.indexOf('function drawMarks('));
   assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
@@ -562,7 +562,7 @@ test('living wall: forward path, motion fields, air, steering and quiet motion s
 test('throat: no painted glottis decal (it read as a cartoon on the phone); less glare on the pharynx', () => {
   const st = M.newState('ogd-photo', 2); st.s = 10.2; centreTip(st);
   assert.equal(GL.buildScene(st, 0).decals.filter((d) => d.kind === 4 && d.cls === 1).length, 0, 'no glottis decal');
-  assert.ok(/\(1\.0-dry\)\*\(1\.0-0\.9\*step\(s,15\.8\)\)/.test(GL.FS), 'fewer wet glints on the pharynx');
+  assert.ok(/1\.0-0\.9\*\(1\.0-smoothstep\(14\.5,16\.5,s\)\)/.test(GL.FS), 'fewer wet glints on the pharynx');
 });
 
 test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near edge, no seam, villi and folds', () => {
@@ -573,8 +573,10 @@ test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near
   let far = null, near = null;
   for (let k = 0; k < B.nv; k++) { const o = k * F; if (B.v[o + 16] !== 5) continue; const y = -B.v[o + 1] / B.v[o + 2], z = B.v[o + 2]; if (!far || z > far.z) far = { y, z }; if (!near || z < near.z) near = { y, z }; }
   assert.ok(far.y < -0.2 && near.y < -1, 'shaft from the cardia to the top edge ' + far.y.toFixed(2) + ' ' + near.y.toFixed(2));
-  assert.ok(/41 \+ dc \* 9, th, 2\.1/.test(read('endolab-gl.js')), 'the retroflexed wall is textured round the view, with no seam');
-  assert.ok(/vn\(p\*60\.0\)/.test(GL.FS), 'duodenal villi have a fine grain');
+  // No seam: where the wall grid closes on itself the first and last points are the same, in place and in texture.
+  let cols = 1; while (Math.hypot(B.v[cols * F] - B.v[0], B.v[cols * F + 1] - B.v[1], B.v[cols * F + 2] - B.v[2]) < 1e-6 || Math.abs(B.v[(cols + 40 * 0) * F + 6] - B.v[6]) < 1e-6 && cols < 200) cols++;
+  assert.ok(cols >= 120, 'one row of the retroflexed wall is ' + cols);
+  for (const r of [10, 30, 50]) for (let k = 0; k < 10; k++) assert.ok(Math.abs(B.v[r * 121 * F + k] - B.v[(r * 121 + 120) * F + k]) < 1e-5, 'row ' + r + ' closes');
   // Circular folds of D2 stand out but stay off the nearest rings (no blown-out wall at the rim).
   const d = M.newState('ogd-photo', 1); d.s = 69.5;
   const at = (s) => { let lo = 9; for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(d, s, j / 64 * Math.PI * 2, 0).m); return lo; };
@@ -586,16 +588,28 @@ test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near
 test('disease look: ragged erosions with pale slough, adenoma surface pattern, a close oesophagitis still', () => {
   const fs = GL.FS;
   assert.ok(/sqrt\(max\(0\.05,1\.0-0\.85\*u\*u\)\)/.test(fs), 'erosions taper to points (flame shapes, not bars)');
-  assert.ok(/vec3\(0\.94,0\.91,0\.85\)/.test(fs) && !/vec3\(0\.90,0\.86,0\.70\)/.test(fs), 'whitish slough, not saturated yellow');
-  assert.ok(/gy=vessel\(p\*4\.5,0\.1\)/.test(fs), 'polyps carry a gyriform pit and vessel pattern');
+  // Width of each Paris shape at its base, its narrowest neck and its head, in lesion radii: the three raised types must not look alike.
+  const outline = (cls) => {
+    const g = GL.polypShape(cls, 12, 5), w = [];
+    for (let r = 0; r < g.nr; r++) { let far = 0, h = 0; for (let c = 0; c < g.nc; c++) { const k = (r * g.nc + c) * 3; h += g.p[k + 2] / g.nc; } let cx = 0, cy = 0; for (let c = 0; c < g.nc - 1; c++) { const k = (r * g.nc + c) * 3; cx += g.p[k] / (g.nc - 1); cy += g.p[k + 1] / (g.nc - 1); } for (let c = 0; c < g.nc; c++) { const k = (r * g.nc + c) * 3; far += Math.hypot(g.p[k] - cx, g.p[k + 1] - cy) / g.nc; } w.push([h, far]); }
+    const top = Math.max(...w.map((x) => x[0])), mid = w.filter((x) => x[0] > top * 0.08 && x[0] < top * 0.6), head = Math.max(...w.filter((x) => x[0] > top * 0.55).map((x) => x[1]));
+    return { top, neck: Math.min(...mid.map((x) => x[1])), head, low: Math.min(...w.map((x) => x[0])) };
+  };
+  const o = Object.fromEntries(['Is', 'Isp', 'Ip', 'IIa', 'IIb', 'IIc', 'III'].map((c) => [c, outline(c)]));
+  assert.ok(o.Ip.neck < 0.5 * o.Ip.head && o.Ip.top > 2, 'Ip: a head on a long thin stalk ' + JSON.stringify(o.Ip));
+  assert.ok(o.Isp.neck < 0.8 * o.Isp.head && o.Isp.neck > 1.5 * o.Ip.neck && o.Isp.top < 0.8 * o.Ip.top, 'Isp: a short broad neck ' + JSON.stringify(o.Isp));
+  assert.ok(o.Is.neck > o.Is.head && o.Is.top < 0.6 * o.Isp.top, 'Is: widest at its base, no neck ' + JSON.stringify(o.Is));
+  assert.ok(o.IIa.top > 0.12 && o.IIa.top < 0.4 && o.IIb.top < 0.06, 'IIa is a low plate, IIb is level');
+  assert.ok(o.IIc.low < -0.03 && o.IIc.low > -0.15 && o.III.low < -0.2, 'IIc is a shallow dip, III a deep crater');
   // The LA still sits 1.5 cm above the breaks, close enough to see them as a real photo does.
   for (const g of ['A', 'B', 'C', 'D']) { const st = R.drillState(Object.assign(M.drillQuestion(5, 'la'), { cls: g })); assert.ok(Math.abs(st.s - (M.esophAt(g) - 1.5)) < 1e-9, g); }
 });
 
 test('colon real look: fine vessel tree, deeper haustra kept off the near rings, no glitter', () => {
-  const fs = GL.FS;
-  assert.ok(/vessel\(p\*2\.3,0\.011\)/.test(fs), 'finer, denser colon vessels in the real look');
-  assert.ok(/\(1\.0-wCo\)\*\(1\.0-dry\)/.test(fs) && /0\.95\*wCo\*uReal/.test(fs), 'no droplet or wet-film glitter on colonic mucosa');
+  // Blind review, 2026-12-22: without real tissue detail the walls read as plastic. Every wall takes its tile at two scales.
+  assert.deepEqual([...GL.TEXF], ['wall-squamous.jpg', 'wall-gastric.jpg', 'wall-duodenum.jpg', 'wall-colon.jpg', 'og-280.jpg']);
+  assert.ok(/tis=q0\*wSq\+g0\*wGa\+d0\*wDu/.test(GL.FS) && /if\(!obj\) alb\*=mix\(vec3\(1\.0\),det/.test(GL.FS), 'real tissue on every wall, and not on tools or blood');
+  const cr = read('assets/endolab/CREDITS.md'); for (const f of ['wall-colon', 'wall-gastric', 'wall-squamous', 'wall-duodenum']) assert.ok(cr.includes(f), f + ' is credited');
   const st = M.newState('colon-screen', 3); st.s = 30; st.air = 0.5;
   let lo = 9; for (let s = 31; s < 36; s += 0.05) for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(st, s, j / 64 * Math.PI * 2, 0).m);
   assert.ok(lo < 0.7, 'haustral folds narrow the lumen ' + lo);
@@ -613,10 +627,7 @@ test('stomach real look: tortuous rugae with shaded valleys, full tile detail, b
   assert.ok(open > 1.3 && ratio < 0.75 && val > 0.5, 'a cavity with rugae and recorded valleys ' + open + ' ' + ratio + ' ' + val);
   const B = GL.buildScene(st, 0).buf; let vy = 0; for (let k = 0; k < B.nv; k++) vy = Math.max(vy, B.v[k * GL.FLOATS + 15]);
   assert.ok(vy > 0.3, 'valley depth reaches the shader (aMat.y) on the upper GI route');
-  const fs = GL.FS;
-  assert.ok(/vMat\.y>0\.02 && wCo>0\.5/.test(fs), 'colon residue no longer reads the gastric valley channel');
-  assert.ok(/tGa\/max\(texture2D\(uGaA,uvG,5\.0\)/.test(fs), 'gastric tile keeps its full local detail at the calibrated colour');
-  assert.ok(/wGa\*2\.6\)\*uReal\*smoothstep\(0\.55,0\.8,vn\(vec3\(p\.x\*3\.0/.test(fs) && /grad\*\(0\.4-0\.32\*wGa\*uReal\)/.test(fs), 'coarse wet relief for blob highlights; specular ignores the fine tile relief (no sparkle)');
+  assert.ok(/uColon>0\.5 && vMat\.y>0\.02/.test(GL.FS), 'colon residue does not read the gastric valley channel');
   assert.ok(GL.buildScene(Object.assign(M.newState('ogd-photo', 4), { s: 44 }), 0).foam.length >= 1, 'froth on the gastric body is drawn');
 });
 
@@ -1392,4 +1403,59 @@ test('blood begins beneath the lifting specimen and persists across the stage ch
   M.therapyStep(q,'separate');
   assert.equal(q.phase,'clear');
   assert.equal(q.flow,initial);
+});
+
+test('3D models: the wall has no hidden steps, lesions join it, and every shape is closed over', () => {
+  // A jump in the wall between two points a hundredth of a millimetre apart shows as a torn edge.
+  for (const [c, a, b] of [['colon-screen', 3, 91.9], ['ogd-photo', 14, 77]]) for (let s = a; s < b; s += 0.05) {
+    const st = M.newState(c, 3); st.air = 0.6; st.s = s - 3;
+    for (let j = 0; j < 8; j++) { const th = j / 8 * Math.PI * 2, d = Math.abs(GL.wallAt(st, s, th, 1).m - GL.wallAt(st, s + 1e-4, th, 1).m); assert.ok(d < 0.01, c + ' steps by ' + d.toFixed(3) + ' at ' + s.toFixed(2)); }
+  }
+  // The rim of a growth lies on the wall and wears the wall's colour: no lesion weight there.
+  for (const cls of ['Is', 'Isp', 'Ip', 'IIa', 'IIb', 'IIc', 'III']) {
+    const g = GL.polypShape(cls, 10, 3);
+    for (let c = 0; c < g.nc; c++) { assert.ok(Math.abs(g.p[c * 3 + 2]) < 0.02, cls + ' rim is on the wall'); assert.ok(g.s[c * 6 + 4] < 0.02, cls + ' rim is wall-coloured'); }
+    const last = (g.nr - 1) * g.nc; for (let c = 1; c < g.nc; c++) assert.ok(Math.abs(g.p[(last + c) * 3] - g.p[last * 3]) < 1e-6, cls + ' closes over the top');
+  }
+  // GLSL leaves smoothstep undefined when its edges run backwards; some phones then draw nothing.
+  for (const m of GL.FS.matchAll(/smoothstep\((-?[\d.]+),(-?[\d.]+),/g)) assert.ok(+m[1] < +m[2], 'edges in order: ' + m[0]);
+});
+
+test('3D models over video: only the polyp is built, on a plain tube, lit like the frame', () => {
+  const st = M.newState('colon-polyps', 3), f = { id: 'p', kind: 'polyp', scheme: 'paris', cls: 'Isp', at: 47, clock: 6, sizeMm: 10, hidden: false };
+  st.findings = [f, Object.assign({}, f, { id: 'q', at: 48 })]; st.s = 45; centreTip(st);
+  const F = GL.FLOATS, one = GL.buildScene(st, 0, { force: true, only: f }), g = GL.polypShape('Isp', 10, 329);
+  assert.equal(one.buf.nv, g.nr * g.nc, 'one growth and no wall');
+  assert.equal(one.decals.length, 0);
+  assert.ok(GL.buildScene(st, 0, { force: true }).buf.nv > one.buf.nv * 3, 'the next full frame has its wall back');
+  assert.ok(GL.wallAt(st, 47.6, 1, 0).crest >= 0 && F === 26);
+  const dim = GL.matchLight([0.3, 0.12, 0.1]), lit = GL.matchLight([0.9, 0.5, 0.36]);
+  assert.ok(lit.e > dim.e * 3 && dim.e > 0, 'a brighter frame lights it more');
+  const v = read('endolab-video.js');
+  assert.ok(/if \(!done\) LV\.draw\(/.test(v), 'the painted polyp stays as the fallback');
+});
+
+test('3D models: the engine from before stays one switch away', () => {
+  const ui = read('endolab.js'), L = read('endolab-loader.js');
+  assert.ok(L.indexOf('"endolab-gl.js"') < L.indexOf('"endolab-gl-1.js"') && L.indexOf('"endolab-gl-1.js"') < L.indexOf('"endolab.js"'), 'both engines load before the screens');
+  const src = ui.slice(ui.indexOf('  function engine() {'), ui.indexOf('  function startGL() {'));
+  const pick = (store, real, look) => vm.runInNewContext('(function(G, lookV1){' + src + '; return engine(); })')({ ENDOLAB_GL: { id: 'new', realOn: () => real }, ENDOLAB_GL1: { id: 'old' }, localStorage: { getItem: (k) => (k in store ? store[k] : null) } }, () => look).id;
+  assert.equal(pick({}, true, false), 'new'); assert.equal(pick({ smd_endolab_models: '0' }, true, false), 'old');
+  assert.equal(pick({}, true, true), 'old', 'Earlier look'); assert.equal(pick({}, false, false), 'old', 'plain look');
+  const w = { ENDOLAB_MODEL: M }; w.window = w; vm.runInNewContext(read('endolab-gl-1.js'), { window: w, Math, JSON, Float32Array, Uint16Array });
+  assert.ok(w.ENDOLAB_GL1 && !w.ENDOLAB_GL && w.ENDOLAB_GL1.buildScene(M.newState('colon-screen', 1), 0).buf.nv > 1000, 'the old engine still draws, under its own name');
+});
+
+test('Los Angeles grades drawn as defined: A and B separate breaks, C joined under three quarters round, D at least three quarters', () => {
+  const read3d = (g) => GL.buildScene(R.drillState({ scheme: 'la', kind: 'esoph', cls: g, clock: 5, seed: 9, sizeMm: 6 }), 0, { force: true }).decals.filter((d) => d.kind === 1).map((d) => [d.th, Math.abs(d.hw) * 0.8, 2 * (d.hl - 0.12)]);
+  const src = read('endolab-render.js'), body = src.slice(src.indexOf('function drawEsoph'), src.indexOf('var top = 38.9;'));
+  const read2d = (g) => vm.runInNewContext('(function(ctx,st,f){' + body.slice(body.indexOf('{') + 1) + ' return streaks; })')(null, null, { cls: g }).map((k) => [(5 + k.c) / 12 * Math.PI * 2, k.w / 12 * Math.PI * 2, k.l]);
+  for (const [name, get] of [['3D', read3d], ['2D', read2d]]) for (const g of ['A', 'B', 'C', 'D']) {
+    const b = get(g), on = Array.from({ length: 720 }, (_, i) => b.some(([th, hw]) => Math.abs(((i / 720 * Math.PI * 2 - th + Math.PI * 9) % (Math.PI * 2)) - Math.PI) <= hw));
+    const runs = on.filter((x, i) => x && !on[(i + 719) % 720]).length, share = on.filter(Boolean).length / 720, longest = Math.max(...b.map((x) => x[2]));
+    if (g === 'A') assert.ok(runs >= 2 && longest <= 0.5 + 1e-9, name + ' A: separate, none over 5 mm');
+    if (g === 'B') assert.ok(runs >= 2 && longest > 0.5, name + ' B: separate, at least one over 5 mm');
+    if (g === 'C') assert.ok(runs === 1 && share > 0.25 && share < 0.75, name + ' C: one joined break, ' + share.toFixed(2) + ' of the way round');
+    if (g === 'D') assert.ok(runs <= 1 && share >= 0.75, name + ' D: ' + share.toFixed(2) + ' of the way round');
+  }
 });

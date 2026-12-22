@@ -708,7 +708,7 @@
 
   function isIdColumnName(name) {
     var s = String(name || "").replace(/^\s+|\s+$/g, "");
-    if (/^(?:patient_?id|ptnt[\s_-]*id|pat[\s_-]*id|pt[\s_-]*id|subject_?id|study_?id|case_?id|record_?id|mrn|uhid|op_?no|ip_?no|id)$/i.test(s)) return true;
+    if (/^(?:(?:patient|ptnt|pat|pt|subject|participant|study|case|record)[\s._-]*id|(?:patient|subject|participant|study)[\s._-]*(?:no|num|number|code)\.?|mrn|uhid|op[\s._-]*no\.?|ip[\s._-]*no\.?|id)$/i.test(s)) return true;
     return /(?:रोगी[\s_-]*आईडी|मरीज[\s_-]*आईडी|रोगी[\s_-]*संख्या|पंजीयन)/.test(s);
   }
 
@@ -2381,13 +2381,16 @@
         if (groups[gi2] !== outcomeCol && groups[gi2] !== timeCol) { groupCol = groups[gi2]; break; }
       }
     }
+    /* A value measured at follow-up cannot predict the outcome of that follow-up. */
+    var laterPat = /\b\d+\s*(?:d|days?|w|wks?|weeks?|m|mo|months?|y|yrs?|years?)\b|\bfollow[ -]?up\b|\bend ?line\b|\bfinal\b|\bat discharge\b/i;
+    function isLater(col) { return !mc.isDiagnostic && laterPat.test(String(col + " " + humanColumnLabel(col)).replace(/_/g, " ")); }
     var predictors = [];
     if (groupCol && (mc.types[groupCol] === "numeric" || mc.types[groupCol] === "binary" || mc.types[groupCol] === "categorical")) {
       predictors.push(groupCol);
     }
     for (var pi = 0; pi < cols.length && predictors.length < 6; pi++) {
       var pc = cols[pi];
-      if (pc === outcomeCol || pc === timeCol || predictors.indexOf(pc) >= 0) continue;
+      if (pc === outcomeCol || pc === timeCol || predictors.indexOf(pc) >= 0 || isLater(pc)) continue;
       var pt = mc.types[pc];
       if (pt !== "numeric" && pt !== "binary" && pt !== "categorical") continue;
       var pInf = mc.infer[pc] || {};
@@ -2397,7 +2400,7 @@
     var rocTests = [];
     for (var ri = 0; ri < nums.length && rocTests.length < 4; ri++) {
       var rc = nums[ri];
-      if (rc === outcomeCol || rc === timeCol) continue;
+      if (rc === outcomeCol || rc === timeCol || isLater(rc)) continue;
       var uniqNums = {};
       var vals = colValues(rc);
       var countUniq = 0;
@@ -2411,7 +2414,11 @@
       }
       if (countUniq >= 5) rocTests.push(rc);
     }
-    var table1Group = outcomeCol && (groups.indexOf(outcomeCol) >= 0) ? outcomeCol : (groupCol || "");
+    /* Table 1 compares the study groups. Case-control and test-accuracy studies
+     * are grouped by the outcome itself. */
+    var armPat = /\b(arms?|groups?|treat\w*|drug|expos\w*|intervention|allocation|cohort)\b/i;
+    var hasArms = !mc.isCaseControl && !mc.isDiagnostic && groupCol && armPat.test(String(groupCol + " " + humanColumnLabel(groupCol)).replace(/_/g, " "));
+    var table1Group = hasArms ? groupCol : (outcomeCol && (groups.indexOf(outcomeCol) >= 0) ? outcomeCol : (groupCol || ""));
     var modelKind = (timeCol && outcomeCol && outcomeIsBinary) ? "survival"
       : (outcomeCol && outcomeIsBinary ? "logistic" : (outcomeCol ? "linear" : "describe"));
     return {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(import.meta.dirname, "..");
 
 function read(file) {
   return fs.readFileSync(path.join(ROOT, file), "utf8");
@@ -40,10 +40,10 @@ test("v122: Submit bottom helper text and footer keep safe-area clearance above 
 test("v122: cache-bust tokens bumped on index.html and sw.js", () => {
   const idx = read("index.html");
   const sw = read("sw.js");
-  assert.match(idx, /research-screen-manuscript\.js\?v=[^"]*-v122fix1"/);
+  assert.match(idx, /research-screen-manuscript\.js\?v=[^"]*-v122fix1[^"]*"/);
   assert.match(idx, /research\.js\?v=[^"]*-v122fix1-v122fix2-hdrfix1[^"]*"/);
-  assert.match(idx, /research-screen-iec\.js\?v=[^"]*-v122fix2"/);
-  assert.match(idx, /research-screen-start\.js\?v=[^"]*-v122fix2"/);
+  assert.match(idx, /research-screen-iec\.js\?v=[^"]*-v122fix2[^"]*"/);
+  assert.match(idx, /research-screen-start\.js\?v=[^"]*-v122fix2[^"]*"/);
   assert.match(sw, /var CACHE = "[^"]*-hdrfix1[^"]*";/);
 });
 
@@ -60,8 +60,8 @@ test("v122: owner fixed spacing scale, 4-col equal pill grid, slim step banner, 
 
 test("v122: Ethics consolidates warnings into ONE compact banner + collapsible How? before form", () => {
   const iec = read("research-screen-iec.js");
-  assert.match(iec, /class="rmd-iec-how"/);
-  assert.match(iec, /<summary>How\?\s*\(ICMR 2017/);
+  assert.match(iec, /class="rmd-how"/);
+  assert.match(iec, /<summary>How\?<\/summary>/);
   assert.doesNotMatch(iec, /The committee has not approved this study yet\./);
   assert.match(iec, /Approval needed:/);
 });

@@ -306,7 +306,7 @@
   function unmirror(id) { var F = fs(); if (!F || !F.deleteFile) return Promise.resolve(); return F.deleteFile({ path: DIR + "/" + id + ".json", directory: "DATA" }).then(null, function () {}); }
 
   /* ---------- account backup: /api/prep/decks, AES-GCM under HKDF(uid, server salt) ---------- */
-  var INFO = "prepnucleus-decks-v1", keyP = null, keyUid = null;
+  var INFO = "prepnucleus-decks-v1", INFO2 = "prepnucleus-decks-v2", keyP = null, keyFor = null;
   function user() { try { return (G.SMD_AUTH && G.SMD_AUTH.currentUser) || null; } catch (e) { return null; } }
   function apiUrl(id) { return (G.SMD_API_BASE || "") + (G.SMD_PREP_DECKS_API || "/api/prep/decks") + (id ? "/" + id : ""); }
   function req(u, method, id, body, extra) {
@@ -321,16 +321,22 @@
   function b64enc(u) { var s = ""; for (var i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }
   function b64dec(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function pipe(bytes, stream) { return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
-  function aad(flag) { var a = enc8(INFO), o = new Uint8Array(a.length + 1); o.set(a); o[a.length] = flag; return o; }
-  // The list (and the salt) for this user; the key is derived once per uid.
+  function aad(flag) { var a = enc8(flag > 2 ? INFO2 : INFO), o = new Uint8Array(a.length + 1); o.set(a); o[a.length] = flag; return o; }
+  function hkdf(ikm, salt, info) {
+    return crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: b64dec(salt), info: enc8(info) }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  // The list (and the salt) for this user; the keys are derived once per uid.
   function listing(u) {
     return req(u, "GET").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (j) {
       if (!j || typeof j.salt !== "string") throw new Error("bad-response");
-      if (keyUid !== u.uid || !keyP) {
-        keyUid = u.uid;
-        keyP = crypto.subtle.importKey("raw", enc8(String(u.uid)), "HKDF", false, ["deriveKey"]).then(function (base) {
-          return crypto.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: b64dec(j.salt), info: enc8(INFO) }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-        });
+      // v1 = HKDF(uid). v2 adds the server's pepper; both are kept so old backups still open.
+      var want = u.uid + "|" + (j.pepper || "");
+      if (keyFor !== want || !keyP) {
+        keyFor = want;
+        keyP = Promise.all([hkdf(enc8(String(u.uid)), j.salt, INFO), j.pepper ? hkdf(enc8(j.pepper + "|" + u.uid), j.salt, INFO2) : null])
+          .then(function (k) { return { v1: k[0], v2: k[1] }; });
       }
       return keyP.then(function (key) { return dropDeleted(j.deleted).then(function () { return { key: key, decks: j.decks || [] }; }); });
     });
@@ -351,19 +357,20 @@
     }, Promise.resolve()).then(function () { writeLS(DEL_KEY, del); if (gone) notify(); return gone; });
   }
   function seal(key, obj) {
-    var raw = enc8(JSON.stringify(obj)), gz = typeof CompressionStream === "function", flag = gz ? 1 : 2;
+    var raw = enc8(JSON.stringify(obj)), gz = typeof CompressionStream === "function", flag = (gz ? 1 : 2) + (key.v2 ? 2 : 0);
     return (gz ? pipe(raw, new CompressionStream("gzip")) : Promise.resolve(raw)).then(function (pt) {
       var iv = crypto.getRandomValues(new Uint8Array(12));
-      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: aad(flag) }, key, pt).then(function (ct) {
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: aad(flag) }, key.v2 || key.v1, pt).then(function (ct) {
         var out = new Uint8Array(13 + ct.byteLength); out[0] = flag; out.set(iv, 1); out.set(new Uint8Array(ct), 13); return b64enc(out);
       });
     });
   }
   function unseal(key, text) {
     var blob = b64dec(text), flag = blob[0];
-    if ((flag !== 1 && flag !== 2) || blob.length < 29) return Promise.reject(new Error("bad-blob"));
-    return crypto.subtle.decrypt({ name: "AES-GCM", iv: blob.subarray(1, 13), additionalData: aad(flag) }, key, blob.subarray(13)).then(function (pt) {
-      return flag === 1 ? pipe(new Uint8Array(pt), new DecompressionStream("gzip")) : new Uint8Array(pt);
+    var k = flag > 2 ? key.v2 : key.v1;
+    if (!(flag >= 1 && flag <= 4) || !k || blob.length < 29) return Promise.reject(new Error("bad-blob"));
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: blob.subarray(1, 13), additionalData: aad(flag) }, k, blob.subarray(13)).then(function (pt) {
+      return flag % 2 === 1 ? pipe(new Uint8Array(pt), new DecompressionStream("gzip")) : new Uint8Array(pt);
     }).then(function (b) { return JSON.parse(new TextDecoder().decode(b)); });
   }
   function scrubFn() { var S = G.PREP_SRC; return S && S.prepScrub ? S.prepScrub : null; }
