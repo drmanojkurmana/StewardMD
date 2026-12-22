@@ -17,6 +17,14 @@ test("owner access needs a proof that names the address", async () => {
   assert.equal(await ownerOK(req, {}), true);
 });
 
+test("an owner claim set by the service account is enough; its absence is not", async () => {
+  const req = new Request("https://x/");
+  CLAIMS = { email: "someone@example.com", email_verified: true, owner: true };
+  assert.equal(await ownerOK(req, {}), true);
+  CLAIMS = { email: "someone@example.com", email_verified: true, owner: "true" };
+  assert.equal(await ownerOK(req, {}), false);
+});
+
 test("the drug API reflects only listed origins", () => {
   const src = readFileSync(new URL("../worker/src/index.js", import.meta.url), "utf8");
   assert.doesNotMatch(src, /DEV_ORIGIN_RE/);

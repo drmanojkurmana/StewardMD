@@ -34,6 +34,15 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const b64 = (u) => { let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 const unb64 = (s) => { try { return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); } catch (e) { return null; } };
 const bytes = (x) => (x == null ? null : x instanceof Uint8Array ? x : new Uint8Array(x));
+/* Second key ingredient (H-2). Off until PREP_DECK_KEY_SECRET (32+ characters) exists: then the signed-in student gets
+ * HMAC(secret, uid) with the list, so a copy of the database plus a uid no longer opens a blob. Never rotate or remove
+ * the secret once set: blobs sealed with it open only with it. Older app builds cannot read the new blobs. */
+async function deckPepper(env, uid) {
+  const secret = String((env && env.PREP_DECK_KEY_SECRET) || "");
+  if (secret.length < 32) return null;
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64(new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("prep-decks|" + uid))));
+}
 async function rowKey(uid) {
   const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("prep-decks|" + uid)));
   return Array.from(d, (b) => b.toString(16).padStart(2, "0")).join("");
@@ -52,7 +61,8 @@ export async function handle(request, env, path, now = Date.now()) {
     const k = await db.prepare("SELECT salt FROM prep_deck_keys WHERE uh = ?").bind(uh).first();
     await db.prepare("DELETE FROM prep_decks WHERE uh = ? AND gone = 2 AND updated_at < ?").bind(uh, now - TOMB_MS).run();
     const r = ((await db.prepare("SELECT id, size, updated_at, gone FROM prep_decks WHERE uh = ? AND gone != 1 ORDER BY updated_at DESC").bind(uh).all()).results) || [];
-    return json({ salt: b64(bytes(k.salt)), decks: r.filter((x) => !x.gone).map((x) => ({ id: x.id, size: x.size, at: x.updated_at })),
+    const pepper = await deckPepper(env, claims.sub);
+    return json({ salt: b64(bytes(k.salt)), ...(pepper ? { pepper } : {}), decks: r.filter((x) => !x.gone).map((x) => ({ id: x.id, size: x.size, at: x.updated_at })),
       deleted: r.filter((x) => x.gone === 2).map((x) => ({ id: x.id, at: x.updated_at })) });
   }
   if (!path) return json({ error: "method-not-allowed" }, 405);
