@@ -251,6 +251,7 @@ import { legalView, validateStateConfig, stateConfigFor } from "../../_wardsynq/
 import { controlledSet, isControlledDrug, regimeOf, quarantineRefusal, estimateRefusal } from "../../_wardsynq/controlled-drugs.js";
 import { imagingStudies } from "../../_wardsynq/imaging-viewer.js";
 import { imagingSeries, imagingInstance } from "../../_wardsynq/dicom-viewer.js";
+import { imagingAiResults, imagingAiReport } from "../../_wardsynq/imaging-ai.js";
 import { protocolContext, recordProtocol } from "../../_wardsynq/radiology-protocol.js";
 import { imagingWorklist } from "../../_wardsynq/dicom.js";
 /* TASK 8: the governed AI layer over the clinical record. Distinct from the MaiK product routes
@@ -2173,6 +2174,9 @@ export async function onRequest(context) {
         /* The in-app viewer (dicom-viewer.js): the study's series and each image, proxied from the hospital's
          * archive. Looking at a study is reading the chart, so it is the same bar as the link above. */
         "imaging-series": CAPS.EMR_VIEW, "imaging-instance": CAPS.EMR_VIEW,
+        /* PACS-AI model results (imaging-ai.js): reading the AI draft is reading the chart;
+         * filing it as the preliminary report is the reporter's act, like report-imaging. */
+        "imaging-ai-results": CAPS.EMR_VIEW, "imaging-ai-report": CAPS.LAB_RESULT,
         /* TASK 8. ASKING reads the chart and writes no clinical content, so it is emr.view - the same
          * capability that reads the record it summarises, and no wider. REVIEWING is emr.treat:
          * accepting a drafted note puts an unsigned note on the chart, which is a clinical act, and
@@ -4600,6 +4604,15 @@ export async function onRequest(context) {
         const r = await imagingInstance(request, env, { ...deps, studyId: url.searchParams.get("studyId") || "", seriesUid: url.searchParams.get("seriesUid") || "", sopUid: url.searchParams.get("sopUid") || "" });
         if (!r.ok) return json(r, r.status || 502, request);
         return new Response(r.bytes, { status: 200, headers: Object.assign({ "Content-Type": r.contentType, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" }, corsHeaders(request)) });
+      }
+      if (sub === "imaging-ai-results" && method === "GET") {
+        const r = await imagingAiResults(request, env, { ...deps, studyId: url.searchParams.get("studyId") || "" });
+        return json(r, r.ok ? 200 : (r.status || 502), request);
+      }
+      if (sub === "imaging-ai-report" && method === "POST") {
+        const r = await imagingAiReport(request, env, { ...deps, studyId: body.studyId, serviceRequestId: body.serviceRequestId,
+          formFCheck: (sr, modality, texts) => formFGate(deps, sr, modality, texts) });
+        return json(r, r.ok ? 200 : (r.status || 502), request);
       }
       if (sub === "report-imaging" && method === "POST") {
         const r = await reportImaging(request, env, { ...deps, serviceRequestId: body.serviceRequestId, findings: body.findings, impression: body.impression, status: body.status, modality: body.modality, critical: !!body.critical, reportedAt: body.reportedAt, idempotencyKey: body.idempotencyKey || null,
