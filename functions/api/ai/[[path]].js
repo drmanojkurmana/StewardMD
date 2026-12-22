@@ -3193,8 +3193,9 @@ export async function onRequest(context) {
         if (cite2On && _pickP) {
           // Bounded by the pick's own 2.5s call cap, anchored at pick start:
           // a slow pick never holds the answer beyond it (plus fast local loads).
-          // The app already sent a protocol: write at once, and use the pick only if it is here (a cached one is).
-          const _pickWait = (pkg.protocol && pkg.protocol.summary) ? 150 : Math.max(0, PICK_TIMEOUT_MS - (Date.now() - _pickT0));
+          // Always wait for the pick: the app's own match can be wrong ("sodium 112 with seizure" sent the
+          // epilepsy protocol, and the answer then left out the saline dose).
+          const _pickWait = Math.max(0, PICK_TIMEOUT_MS - (Date.now() - _pickT0));
           const _pickIdsNow = _pickWait > 0
             ? await Promise.race([_pickP, new Promise((res) => setTimeout(() => res(null), _pickWait))])
             : null;

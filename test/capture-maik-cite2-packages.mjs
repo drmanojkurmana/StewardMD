@@ -14,7 +14,7 @@
  * Saves each /explain request body to test/maik-eval/packages/<nn>-<slug>.json
  * plus summary.json. No paid or live AI calls.
  *
- * USAGE: node test/capture-maik-cite2-packages.mjs [--set unseen]
+ * USAGE: node test/capture-maik-cite2-packages.mjs [--set unseen|fresh]
  * --set unseen captures the unseen-questions set (Job P) into
  * test/maik-eval/packages-unseen/ instead of the default set.
  */
@@ -26,12 +26,14 @@ import { createRequire } from "node:module";
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
 const _setIdx = process.argv.indexOf("--set");
-const SET = _setIdx >= 0 && process.argv[_setIdx + 1] === "unseen" ? "unseen" : "default";
-const OUT = join(repo, SET === "unseen" ? "test/maik-eval/packages-unseen" : "test/maik-eval/packages");
+const SET = _setIdx >= 0 && ["unseen", "fresh"].includes(process.argv[_setIdx + 1]) ? process.argv[_setIdx + 1] : "default";
+const OUT = join(repo, SET === "default" ? "test/maik-eval/packages" : "test/maik-eval/packages-" + SET);
 
 const UNSEEN_QUESTIONS = [["dengue", "dengue with warning signs fluid management"], ["gout", "acute gout in a patient with CKD stage 4"], ["hf", "starting treatment in HFrEF, which drugs first"], ["snake", "saanp ne kaata hai, ASV kab aur kitna dena hai"], ["croup", "croup in a 2 year old, dexamethasone dose"], ["warfarin", "INR 9 on warfarin, no bleeding, what to do"], ["tb", "new pulmonary TB adult regimen and duration"], ["sah", "how to diagnose subarachnoid haemorrhage"], ["anaphylaxis", "anaphylaxis adrenaline dose adult and child"], ["htn-preg", "BP 170/112 at 34 weeks, what to give"], ["statin", "statin for a 55 year old diabetic, which intensity"], ["hypothyroid", "levothyroxine start dose in elderly with angina"]];
 
-const QUESTIONS = SET === "unseen" ? UNSEEN_QUESTIONS : [
+// Run once, never tuned on: the honest score (2026-12-23).
+const FRESH_QUESTIONS = [["bronchiolitis", "6 month old bronchiolitis, oxygen kab dena hai"], ["cellulitis", "cellulitis leg, outpatient antibiotic and days"], ["aki", "creatinine 1 to 3.2 in two days, how to approach"], ["vertigo", "sudden vertigo with hearing normal, how to tell stroke from neuritis"], ["pph", "pph after normal delivery, drugs in order with dose"], ["malaria", "falciparum malaria, pregnant second trimester"], ["stroke", "stroke 3 hours, BP 200/110, thrombolysis possible?"], ["neutropenia", "febrile neutropenia first antibiotic"], ["opioid", "morphine overdose naloxone dose"], ["scabies", "scabies in whole family, khujli bahut hai"], ["hyponatremia", "sodium 112 with seizure"], ["depression", "starting an SSRI in a 70 year old on aspirin"]];
+const QUESTIONS = SET === "fresh" ? FRESH_QUESTIONS : SET === "unseen" ? UNSEEN_QUESTIONS : [
   ["mecfs", "ME/CFS management"],
   ["dka", "DKA fluids insulin potassium"],
   ["asthma", "acute severe asthma first hour"],
@@ -163,4 +165,4 @@ for (const [slug, question] of QUESTIONS) {
   console.log(`OK ${file} | matched=${s.matched.map((m) => m.diseaseId).join(",") || "NONE"} | treatment=${s.hasTreatment} protocol=${s.hasProtocol}(${s.protocolTitle}) | sections=${s.matched.flatMap((m) => m.sections).join(",")}`);
 }
 writeFileSync(join(OUT, "summary.json"), JSON.stringify(summary, null, 1));
-console.log(`\nCaptured ${summary.filter((s) => !s.error).length}/${QUESTIONS.length} packages in ${SET === "unseen" ? "test/maik-eval/packages-unseen/" : "test/maik-eval/packages/"}`);
+console.log(`\nCaptured ${summary.filter((s) => !s.error).length}/${QUESTIONS.length} packages in ${OUT}`);

@@ -13,7 +13,7 @@
  * Full results to test/maik-eval/e2e-results.json.
  *
  * USAGE: RUNWARE_API_KEY=... node scripts/maik-online-e2e.mjs --yes-spend --max-usd 2
- *        [--only dka,asthma] [--out path] [--repeat 5] [--set unseen]
+ *        [--only dka,asthma] [--out path] [--repeat 5] [--set unseen|fresh]
  * --set unseen replays test/maik-eval/packages-unseen/ (Job P) instead of the
  * default set, writing e2e-results-unseen.json unless --out is given. Totals
  * report "general" lines apart from the sourced total, plus the overall %.
@@ -39,8 +39,8 @@ if (!apiKey) {
 }
 const REPEAT = Math.max(1, Math.min(10, Math.floor(Number(flagVal("--repeat"))) || 1));
 const only = (flagVal("--only") || "").split(",").map((s) => s.trim()).filter(Boolean);
-const SET = flagVal("--set") === "unseen" ? "unseen" : "default";
-const outPath = flagVal("--out") || join(root, SET === "unseen" ? "test/maik-eval/e2e-results-unseen.json" : "test/maik-eval/e2e-results.json");
+const SET = ["unseen", "fresh"].includes(flagVal("--set")) ? flagVal("--set") : "default";
+const outPath = flagVal("--out") || join(root, SET === "default" ? "test/maik-eval/e2e-results.json" : "test/maik-eval/e2e-results-" + SET + ".json");
 
 const { onRequest } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url).href);
 const { estCostInr } = await import(new URL("../functions/_ai_usage.js", import.meta.url).href);
@@ -50,10 +50,10 @@ const EXPLAIN_MODEL = process.env.MAIK_E2E_MODEL || JUDGE_MODEL;
 const estTok = (s) => Math.ceil(String(s || "").length / 4);
 const toUsd = (inr) => inr / 96;
 
-const pkgDir = join(root, SET === "unseen" ? "test/maik-eval/packages-unseen" : "test/maik-eval/packages");
+const pkgDir = join(root, SET === "default" ? "test/maik-eval/packages" : "test/maik-eval/packages-" + SET);
 let files = readdirSync(pkgDir).filter((f) => /^\d+-/.test(f)).sort();
 if (only.length) files = files.filter((f) => only.some((o) => f.includes(o)));
-if (!files.length) { console.log("No saved packages found in " + (SET === "unseen" ? "test/maik-eval/packages-unseen/" : "test/maik-eval/packages/") + ". Capture first: node test/capture-maik-cite2-packages.mjs" + (SET === "unseen" ? " --set unseen" : "")); process.exit(1); }
+if (!files.length) { console.log("No saved packages found in " + pkgDir + ". Capture first: node test/capture-maik-cite2-packages.mjs" + (SET === "unseen" ? " --set unseen" : "")); process.exit(1); }
 console.log(`Replaying ${files.length} packages, cap $${maxUsd}, concurrency 4 (key from environment).`);
 
 async function post(path, body) {
