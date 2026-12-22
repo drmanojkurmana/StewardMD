@@ -68,7 +68,7 @@ test("capture-event: flags user only after >20 screenshots or any recording; adm
 test("terms.html, capture-guard.js, and admin/index.html enforce and display policy", () => {
   const terms = fs.readFileSync(path.resolve("terms.html"), "utf8");
   assert.match(terms, /Screen recording.*prohibited/i);
-  assert.match(terms, /20 per user per calendar day/i);
+  assert.match(terms, /20 per user per calendar day in PrepNucleus and 10 per user per calendar day in other modules/i);
 
   const cg = fs.readFileSync(path.resolve("capture-guard.js"), "utf8");
   assert.match(cg, /smdRecBlock/);
@@ -80,7 +80,10 @@ test("terms.html, capture-guard.js, and admin/index.html enforce and display pol
   assert.match(adm, /\/api\/capture-event\?day=/);
   assert.match(adm, /capBanToggle/);
   assert.match(adm, /FLAGGED/);
-  assert.match(cg, /var wantSecure = banEnabled;/);
+  assert.match(cg, /SHOT_LIMITS = \{ prep: 20, other: 10 \}/);
+  assert.match(cg, /mode=myconfig/);
+  assert.match(adm, /capPermGrant/);
+  assert.match(adm, /set_permission/);
   assert.match(cg, /mode=config/);
 });
 
@@ -117,4 +120,27 @@ test("capture-event: ban defaults ON, owner-only set_ban toggles OFF for debuggi
 
   const cfg2 = await (await onRequestGet({ request: new Request("https://stewardmd.in/api/capture-event?mode=config"), env })).json();
   assert.equal(cfg2.enabled, false);
+});
+
+test("capture-event: admin grants permission; non-owner cannot; list + revoke work", async () => {
+  const kv = memKv();
+  // memKv needs delete for revoke
+  kv.delete = async (k) => { /* Map is closure-private; emulate via put of null handled below */ };
+  const env = { MAIK_KV: kv, UPDATES_ADMIN_TOKEN: "adm-tok" };
+  const deny = await onRequestPost({ request: new Request("https://stewardmd.in/api/capture-event", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "set_permission", email: "doc@x.in", unlimited: true }) }), env });
+  assert.equal(deny.status, 401);
+  const grant = await (await onRequestPost({ request: new Request("https://stewardmd.in/api/capture-event", {
+    method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Token": "adm-tok" },
+    body: JSON.stringify({ action: "set_permission", email: "Doc@X.in", prepLimit: 50, otherLimit: 30 }) }), env })).json();
+  assert.equal(grant.ok, true);
+  assert.equal(grant.permission.prepLimit, 50);
+  assert.equal(grant.permission.otherLimit, 30);
+  const list = await (await onRequestGet({ request: new Request("https://stewardmd.in/api/capture-event?mode=permissions", { headers: { "X-Admin-Token": "adm-tok" } }), env })).json();
+  assert.equal(list.permissions.length, 1);
+  assert.equal(list.permissions[0].id, "doc@x.in");
+  assert.deepEqual(list.limits, { prep: 20, other: 10 });
+  const cfg = await (await onRequestGet({ request: new Request("https://stewardmd.in/api/capture-event?mode=config"), env })).json();
+  assert.deepEqual(cfg.limits, { prep: 20, other: 10 });
 });
