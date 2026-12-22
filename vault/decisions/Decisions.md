@@ -5,6 +5,16 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-22 · ResearchMD: one readiness list, one submission package
+- **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
+  package (one ZIP). The old JSON package button opens Submit. The answers on Submit replace older declarations inside the
+  packaged paper. Real projects never get a made-up manuscript number, DOI or statement; tutorials get no package.
+- **Why.** Two readiness systems disagreed, so a beginner could never reach a package (Sim B). Case reports, reviews and
+  theses had gates they could not pass.
+- **Also.** A repeat reference is stored and flagged as a duplicate, not skipped, so PRISMA counts are true.
+- **Trade-off.** Payments, pilots (0 of 3) and the clinical and statistician sign-off are still open.
+- **Status.** PR #3207. Proof: `test/run-research-atoz-ui.mjs <kind>` for 11 study types. See [[ResearchMD]].
+
 ## 2026-12-19 · One sign-in for every module (SMD_SSO)
 - **Decision.** The live Firebase session is the only meaning of "signed in". `smd-sso.js` waits for Firebase to restore
   it after launch, hands every module its token (`SMD_SSO.token()`), and brings back the ONE sign-in sheet when it is

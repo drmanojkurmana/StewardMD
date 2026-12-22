@@ -297,11 +297,27 @@ try {
   await r.sleep(1500);
   ok(/Manuscript number: not recorded/.test(await body()), "no manuscript number is made up", (await body()).slice(-500));
   ok(!/MS-2026|10\.1000\/rmd/.test(await body()), "no DOI is made up");
+
+  // Phase 1 U2: from the first step, the Next (or Fix) button is always there and ends at Submit.
+  const step = () => r.ev("(function(){var b=document.querySelector('#rmdStepBanner');if(!b)return null;var t=b.querySelector('.rmd-step-text').innerText,m=/Step (\\d+) of (\\d+)/.exec(t),n=b.querySelector('.rmd-step-next');return m?{at:+m[1],of:+m[2],next:n?n.innerText:'',to:n?n.getAttribute('data-help-fallback'):''}:null})()");
+  await r.go(await r.ev("SMD_RESEARCH.journeyFor(SMD_RESEARCH.store.getActiveProject())[0]"));
+  await r.until("!!document.querySelector('#rmdStepBanner')");
+  const trail = [];
+  for (let s = await step(); s && trail.length < 25; s = await step()) {
+    trail.push(s.at + "/" + s.of + " " + s.next);
+    if (s.at === s.of || !s.to) break;
+    await r.go(s.to);
+  }
+  const last = (trail[trail.length - 1] || "").split(" ")[0].split("/");
+  ok(trail.length > 3 && last[0] === last[1] && trail.length === +last[1] && trail.slice(0, -1).every((t) => / (Next|Fix): /.test(t)), "the Next button leads from the first step to the last", trail.join(" | "));
 } catch (e) {
   ok(false, "walk finished", e.stack.slice(0, 500));
 }
 await r.shot("last");
 ok(!r.pageErrors.length, "no script errors", r.pageErrors[0]);
+// Phase 1 U4: no phone number, Aadhaar-shaped number or master chart row in any request.
+const leak = r.api.find((a) => /(^|[^\d.])([6-9]\d{9}|\d{12})(?![\d.])/.test(a.req) || /\bP\d{1,2}"?\s*,\s*"?\d{2}\b/.test(a.req));
+ok(!leak, "no patient row or phone number left the phone", leak ? leak.method + " " + leak.path + " " + leak.req.slice(0, 300) : "");
 const five = r.api.filter((a) => a.status >= 500);
 ok(!five.length, "no server failures", five.length ? five[0].path + " " + five[0].res.slice(0, 300) : "");
 r.close();
