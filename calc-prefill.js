@@ -109,19 +109,103 @@
     return null;
   }
 
+
+  /* Words in the question that name a checkbox or an option. A box is ticked only when every key word
+   * of its label is typed and not negated ("no cough" unticks it); an option is picked only when it is
+   * the single match. Anything else stays "not stated" (rule S6). */
+  var SOFT = /^(?:clinical|history|active|prior|weeks?|the|and|with|for|from|of|is|in|to|on|or|a|an|any|recent|known|count|score|level|response|diagnosis|reflex|irritability|tone|muscle)$/;
+  var SYN = { rif: "rlq", rlq: "rlq", migratory: "migra", haemoptysis: "hemop", hemoptysis: "hemop", vomiting: "vomit", nausea: "nause" };
+  function stem(w) { w = w.toLowerCase(); return SYN[w] || (w.length > 5 ? w.slice(0, 5) : w); }
+  function wordsOf(t) { var r = [], re = /[a-z0-9]+/gi, m; while ((m = re.exec(t))) r.push({ w: m[0], s: stem(m[0]), at: m.index, seg: (t.slice(0, m.index).match(/[,;:\n]|\.\s/g) || []).length }); return r; }
+  function keysOf(label) {
+    var clean = String(label).replace(/\([^)]*\)/g, " ").replace(/[<>≥≤]\s*[\d.]+\s*\S*/g, " ");
+    return wordsOf(clean).filter(function (x) { return !SOFT.test(x.w.toLowerCase()) && !/^\d/.test(x.w) && (x.w.length >= 4 || /^[A-Z]{2,4}$/.test(x.w)); }).map(function (x) { return x.s; });
+  }
+  // Every key found in the text (each text word used once); returns the earliest position or -1.
+  // All keys must come from one comma-separated phrase ("RIF tenderness, rebound" is two findings).
+  function findKeys(keys, tw, used) {
+    if (!keys.length) return -1;
+    var segs = {}; tw.forEach(function (x) { segs[x.seg] = 1; });
+    for (var sg in segs) {
+      var first = Infinity, mine = [], ok = true;
+      for (var i = 0; i < keys.length && ok; i++) {
+        var hit = -1; for (var j = 0; j < tw.length; j++) if (String(tw[j].seg) === sg && !used[j] && mine.indexOf(j) < 0 && tw[j].s === keys[i]) { hit = j; break; }
+        if (hit < 0) ok = false; else { mine.push(hit); first = Math.min(first, tw[hit].at); }
+      }
+      if (ok) { mine.forEach(function (j) { used[j] = 1; }); return first; }
+    }
+    return -1;
+  }
+  var THRESH = [[/\b(?:heart rate|pulse|hr)\b/i, "hr"], [/\b(?:fever|temp\w*)\b/i, "temp_c"], [/\b(?:resp\w*|rr)\b/i, "rr"], [/\b(?:spo|sao|sats?\b|saturation)/i, "spo2"], [/\bage\b/i, "age_years"], [/\b(?:systolic|sbp)\b/i, "sbp"]];
+  function threshold(label, plain) {
+    var m = /([<>≥≤])\s*(\d+(?:\.\d+)?)/.exec(label); if (!m) return undefined;
+    for (var i = 0; i < THRESH.length; i++) if (THRESH[i][0].test(label)) {
+      var v = plain[THRESH[i][1]]; if (v == null) return undefined; var n = parseFloat(m[2]);
+      return m[1] === ">" ? v > n : m[1] === "<" ? v < n : m[1] === "≥" ? v >= n : v <= n;
+    }
+    return undefined;
+  }
+  function rangeHit(t, v) {
+    t = String(t).replace(/\([^)]*\)/g, "").replace(/−/g, "-"); var m;
+    if ((m = /^\s*(?:<|under|below)\s*(\d+(?:\.\d+)?)/.exec(t))) return v < +m[1];
+    if ((m = /^\s*(?:≤)\s*(\d+(?:\.\d+)?)/.exec(t))) return v <= +m[1];
+    if ((m = /^\s*(?:>|over|above)\s*(\d+(?:\.\d+)?)/.exec(t))) return v > +m[1];
+    if ((m = /^\s*(?:≥)\s*(\d+(?:\.\d+)?)/.exec(t))) return v >= +m[1];
+    if ((m = /^\s*(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)/.exec(t))) return v >= +m[1] && v <= +m[2];
+    return null;
+  }
+  // true = stated, false = denied right before ("no haemoptysis", "denies cough"), undefined = hedged or family history.
+  function statedAt(text, pos) {
+    var seg = text.slice(0, pos).split(/[,;.\n]/).pop().toLowerCase();
+    if (/\b(?:no|not|denies|denied|without|nil|negative for|absent)\b(?:\s+\w+){0,2}\s*$/.test(seg)) return false;
+    if (/\b(?:family history|fh|maybe|possible|suspected|\?|rule out|r\/o)\b/.test(seg)) return undefined;
+    var P = root && root.SMD_CPARAMS, c = P && P.contextAt ? P.contextAt(text, pos) : null;
+    if (c && (c.assertion === "hypothetical" || c.assertion === "family")) return undefined;
+    return true;
+  }
+  var GENERIC = /^(?:mild|moderate|severe|none|normal|absent|present|medium|slow|good|abnormal|no)$/i;
   function build(calc, parsed) {
     var out = { prefill: {}, used: [], notStated: [], skipped: [] };
     if (!calc || !calc.inputs || !parsed || !parsed.usable) return out;
     var u = parsed.usable, plain = {};
     for (var k in u) if (Object.prototype.hasOwnProperty.call(u, k)) plain[k] = u[k].value;
     var rules = CHECK_RULES[calc.id] || null;
+    var P0 = root && root.SMD_CPARAMS, text = parsed.text || "", low = text.toLowerCase(), tw = wordsOf(text), used = {}, pickUsed = null;
 
+    // Checkbox words: full matches first, most specific label first, then a partial pass (main noun + half the keys).
+    var wordHits = {};
+    if (P0 && text) {
+      var cks = calc.inputs.filter(function (i) { return i.type === "check" && !(rules && rules[i.id]) && threshold(i.label || "", plain) === undefined; })
+        .map(function (i) { return { inp: i, keys: keysOf(i.label || i.id) }; }).sort(function (a, b) { return b.keys.length - a.keys.length; });
+      [false, true].forEach(function (partial) {
+        cks.forEach(function (c) {
+          if (wordHits[c.inp.id] !== undefined || !c.keys.length) return;
+          var ks = c.keys, pos = -1;
+          if (!partial) pos = findKeys(ks, tw, used);
+          else {
+            var need = Math.ceil(ks.length / 2), last = ks[ks.length - 1], segs = {};
+            tw.forEach(function (x) { segs[x.seg] = 1; });
+            for (var sg in segs) {
+              var inSeg = tw.filter(function (x, j) { return String(x.seg) === sg && !used[j]; }).map(function (x) { return x.s; });
+              var got = ks.filter(function (k) { return inSeg.indexOf(k) >= 0; });
+              if (got.length >= need && (got.indexOf(last) >= 0 || got.indexOf(ks[0]) >= 0)) { pos = findKeys(got, tw, used); if (pos >= 0) break; }
+            }
+          }
+          if (pos < 0) return;
+          var r = statedAt(text, pos);
+          if (r !== undefined && /^(?:absence of|no)\s/i.test(c.inp.label || "")) r = !r;
+          if (r !== undefined) wordHits[c.inp.id] = r;
+        });
+      });
+    }
     calc.inputs.forEach(function (inp) {
       var label = String(inp.label || inp.id).replace(/\s*\(.*$/, "");
       // checkbox thresholds
       if (inp.type === "check") {
         var rule = rules && rules[inp.id];
         var res = rule ? rule(plain) : undefined;
+        if (res === undefined) res = threshold(inp.label || "", plain);
+        if (res === undefined && wordHits[inp.id] !== undefined) res = wordHits[inp.id];
         if (res === undefined) { out.notStated.push(label); return; }
         out.prefill[inp.id] = !!res;
         out.used.push({ inputId: inp.id, label: label, field: "rule:" + calc.id + "." + inp.id, value: !!res, source_text: sourcesFor(calc.id, inp.id, u) });
@@ -139,6 +223,44 @@
         if (!opt) { out.skipped.push({ inputId: inp.id, reason: "no matching option" }); return; }
         out.prefill[inp.id] = opt.v;
         out.used.push({ inputId: inp.id, label: label, field: "sex", value: opt.t || opt.v, source_text: u.sex.source_text });
+        return;
+      }
+      if (inp.type === "select" && inp.opts && inp.opts.length) {
+        var pick = null, many = false, f0 = (inp.lab && BY_LAB[inp.lab]) || BY_ID[String(inp.id).toLowerCase()];
+        if (f0 && u[f0]) inp.opts.forEach(function (o) { if (rangeHit(o.t, u[f0].value) === true) { if (pick) many = true; pick = o; } });
+        if (!pick && P0 && text) {
+          var head = (keysOf(label)[0]) || "";
+          inp.opts.forEach(function (o) {
+            var t = String(o.t).replace(/\([^)]*\)/g, " ").split(/[\/:]/)[0].trim(); if (!t || /\d/.test(t)) return;
+            var ks = keysOf(t); if (!ks.length) ks = wordsOf(t).map(function (x) { return x.s; });
+            if (ks.length === 1 && GENERIC.test(t)) {
+              if (/^(none|absent|no response)$/i.test(t)) {
+                var lw = wordsOf(label).map(function (x) { return x.w.toLowerCase().slice(0, 4); }).filter(function (w) { return w.length >= 3; });
+                if (lw.length && new RegExp("\\bno\\s+(?:" + lw.join("|") + ")").test(low)) { if (pick) many = true; pick = o; }
+                return;
+              }
+              ks = ks.concat(head ? [head] : []); if (!head) return;
+            }
+            var probe = {}; for (var q in used) probe[q] = used[q];
+            var at = findKeys(ks, tw, probe);
+            if (at >= 0 && statedAt(text, at) === true) { if (pick) many = true; pick = o; pickUsed = probe; }
+          });
+        }
+        if (!pick && !many && P0 && text) {
+          // "obeys" for "Obeys commands": the option's distinctive first word, if exactly one option has it.
+          inp.opts.forEach(function (o) {
+            var t = String(o.t).replace(/\([^)]*\)/g, " ").split(/[\/:]/)[0].trim(), w0 = wordsOf(t)[0];
+            if (!w0 || w0.w.length < 5 || GENERIC.test(w0.w) || /\d/.test(t)) return;
+            var probe = {}; for (var q in used) probe[q] = used[q];
+            var at = findKeys([w0.s], tw, probe);
+            if (at >= 0 && statedAt(text, at) === true) { if (pick) many = true; pick = o; pickUsed = probe; }
+          });
+        }
+        if (pick && !many) {
+          if (pickUsed) { used = pickUsed; pickUsed = null; }
+          out.prefill[inp.id] = pick.v;
+          out.used.push({ inputId: inp.id, label: label, field: "words", value: pick.t, source_text: "" });
+        } else out.notStated.push(label);
         return;
       }
       if (inp.type !== "number") { out.notStated.push(label); return; }

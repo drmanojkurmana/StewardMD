@@ -56,3 +56,24 @@ test("past, family and ambiguous values never prefill", () => {
 test("nothing usable: forText returns null", () => {
   assert.equal(pf("crcl", "crcl"), null);
 });
+test("checkbox and option words: scores from findings (phone run 2026-12-23)", () => {
+  const val = (id, q) => { const r = pf(id, q); return r ? M.run(id, r.prefill).value : undefined; };
+  assert.equal(val("gcs", "GCS: eyes open to pain, inappropriate words, withdraws from pain"), 9);
+  assert.equal(val("gcs", "GCS eyes spontaneous, oriented, obeys"), 15);
+  assert.equal(val("gcs", "GCS no eye opening, no verbal, extensor posturing"), 4);
+  assert.equal(val("childpugh", "Child-Pugh: bilirubin 2.5, albumin 3.0, INR 1.8, mild ascites, no encephalopathy"), 9);
+  assert.equal(val("centor", "Centor: 35 yo, fever, exudate, tender nodes, no cough"), 4);
+  assert.equal(val("wells_pe", "Wells PE: HR 110, previous DVT"), 3);
+  assert.equal(val("wells_pe", "Wells PE: signs of DVT, PE most likely, HR 105"), 7.5);
+});
+test("checkbox words never tick what was denied, hedged or family history", () => {
+  const p = (id, q) => (pf(id, q) || { prefill: {} }).prefill;
+  const w = p("wells_pe", "Wells PE: no signs of DVT, HR 90, family history of malignancy, possible haemoptysis");
+  assert.equal(w.dvt, false); assert.equal(w.hr, false); assert.equal(w.malig, undefined); assert.equal(w.hemo, undefined);
+  const c = p("centor", "Centor: cough present, no fever, 50 years");
+  assert.equal(c.cough, false); assert.equal(c.fever, false);
+  const g = p("gcs", "GCS 8 after the fall");
+  assert.equal(g.e, undefined); assert.equal(g.vrb, undefined); assert.equal(g.m, undefined);
+  const perc = p("perc", "PERC: haemoptysis yesterday, on oestrogen pill");
+  assert.equal(perc.hemo, false); assert.equal(perc.estrogen, false);
+});
