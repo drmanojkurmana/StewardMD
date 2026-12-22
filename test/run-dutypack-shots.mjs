@@ -116,6 +116,10 @@ try {
   };
   const created = await call('Target.createTarget', { url: 'about:blank' });
   sid = (await call('Target.attachToTarget', { targetId: created.result.targetId, flatten: true })).result.sessionId;
+  // The phone's PrepNucleus question packs come from the live server and fail there ("Cross-origin requests from
+  // foreign origins are not allowed"). Block them here so the before pictures show what he saw.
+  await call('Network.enable');
+  await call('Network.setBlockedURLs', { urls: ['*/api/prep/*', '*stewardmd.in/api/*', '*stewardmd.pages.dev/api/*'] });
 
   for (const size of SIZES) {
     await call('Emulation.setDeviceMetricsOverride', { width: size.w, height: size.h, deviceScaleFactor: 1, mobile: true });

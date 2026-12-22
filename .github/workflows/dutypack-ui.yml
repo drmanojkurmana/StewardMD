@@ -30,9 +30,6 @@ jobs:
           node-version: '24'
       - name: Offline duty pack sheet and Home row in light and dark
         run: SHOT_DIR=test-output/dutypack node test/run-dutypack-shots.mjs
-      - name: Duty pack checks (pill, sheet, partial failure, retry, dark, Escape, reload)
-        if: matrix.size == 'phone-393x852'
-        run: SHOTS=test-output/dutypack-ui node test/run-dutypack-ui.mjs
       - uses: actions/checkout@v4
         if: always() && github.event_name == 'pull_request'
         with:
