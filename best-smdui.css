@@ -113,3 +113,159 @@ html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
   height:var(--smd-touch); min-height:var(--smd-touch);
   gap:var(--smd-space-4);
 }
+
+/* =====================================================================
+   BEST SMDUI — P9 ICU / ward (append to best-smdui.css; tokens defined there)
+   Measurement only: spacing / radius / type / touch. No colour, background,
+   shadow or backdrop. ICU incumbent styling is injected at runtime by
+   icu.js injectCSS() into <style id="icu-css"> (appended to <head>, i.e.
+   AFTER best-smdui.css), with mostly single-class selectors — so every
+   rule here is scoped html #icuRoot#icuRoot … (or .icu-modal.icu-modal,
+   the modal lives on <body> outside #icuRoot) to win on specificity
+   alone. No !important: injectCSS() uses none for these properties
+   (its 46px tap floor is plain min-height/min-width).
+   Ward surface (#smdWard, ward.css) is included: same module family.
+   Deliberately NOT touched: vital/lab numeric sizes (clinical glance
+   values), FAB bottom stacking offsets, --r/--r-sm/--r-xs token values
+   (changing them would restyle every instrument surface at once).
+   ===================================================================== */
+
+/* ---- ICU header: 16px margin, 8px rhythm, 48px close target ---- */
+html #icuRoot#icuRoot .icu-hd{ padding:calc(var(--smd-space-8) + env(safe-area-inset-top,0px)) var(--smd-margin-screen) var(--smd-space-8); }
+html #icuRoot#icuRoot .icu-hd-top{ gap:var(--smd-space-8); }
+html #icuRoot#icuRoot .icu-hd-name{ font-size:17px; line-height:22px; }
+html #icuRoot#icuRoot .icu-x{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  border-radius:var(--smd-radius-inner);
+}
+html #icuRoot#icuRoot .icu-edit{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:16px;
+}
+html #icuRoot#icuRoot .icu-hd-meta{
+  gap:var(--smd-space-4) var(--smd-space-12); margin-top:var(--smd-space-4);
+  font-size:13px; line-height:18px;
+}
+html #icuRoot#icuRoot .icu-hd-actions{ gap:var(--smd-space-8); margin-top:var(--smd-space-8); }
+
+/* ---- Chips / buttons: 48px targets, 8px gaps, radius 12 ----
+   (incumbent chips are deliberately square-shouldered, not lozenges —
+   kept; only the radius step 8→12 and the touch floor change) */
+html #icuRoot#icuRoot .icu-chip{
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-12);
+  gap:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+  font-size:13px; line-height:16px;
+}
+html #icuRoot#icuRoot .icu-btn,
+html .icu-modal.icu-modal .icu-btn{
+  min-height:var(--smd-touch); padding:var(--smd-space-12) var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:15px; line-height:20px;
+}
+html #icuRoot#icuRoot .icu-adddata{
+  min-height:var(--smd-touch); padding:var(--smd-space-16);
+  border-radius:var(--smd-radius-inner); font-size:15px; line-height:20px;
+}
+
+/* ---- Scroll stack: 16px screen margin, 12px card gap ---- */
+html #icuRoot#icuRoot .icu-scroll{
+  padding:var(--smd-space-12) var(--smd-margin-screen) calc(96px + env(safe-area-inset-bottom,0px));
+}
+html #icuRoot#icuRoot .icu-wrap{ gap:var(--smd-card-gap); }
+html #icuRoot#icuRoot .icu-sec-lbl,
+html .icu-modal.icu-modal .icu-sec-lbl{
+  margin:var(--smd-space-12) 0 var(--smd-space-8); gap:var(--smd-space-8);
+  font-size:16px; line-height:22px;
+}
+html #icuRoot#icuRoot .icu-card{ border-radius:var(--smd-radius-card); }
+html #icuRoot#icuRoot.icu-v2 .icu-v2-collab .icu-card{ padding:var(--smd-card-pad); }
+html #icuRoot#icuRoot .icu-card h3{ font-size:16px; line-height:22px; }
+html #icuRoot#icuRoot .icu-empty{ padding:var(--smd-space-24) var(--smd-space-16); }
+html #icuRoot#icuRoot .icu-grid2{ gap:var(--smd-grid-gutter); }
+
+/* ---- v2 chrome: banner / tabs / presence on the 16px margin ---- */
+html #icuRoot#icuRoot .icu-v2-banner{
+  padding:calc(var(--smd-space-8) + env(safe-area-inset-top,0px)) var(--smd-margin-screen) var(--smd-space-12);
+}
+html #icuRoot#icuRoot .icu-v2-banner-nm{ font-size:17px; line-height:22px; }
+html #icuRoot#icuRoot .icu-v2-banner-meta{ margin-top:var(--smd-space-4); font-size:12px; line-height:16px; }
+html #icuRoot#icuRoot .icu-v2-back,
+html #icuRoot#icuRoot.icu-v2 .icu-v2-handover{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  border-radius:var(--smd-radius-inner);
+}
+html #icuRoot#icuRoot .icu-v2-banner-vitals{ gap:var(--smd-space-8); margin-top:var(--smd-space-12); }
+html #icuRoot#icuRoot .icu-v2-mv{ padding:var(--smd-space-8) var(--smd-space-4); border-radius:var(--smd-radius-inner); }
+html #icuRoot#icuRoot .icu-v2-presence{ gap:var(--smd-space-8); padding:var(--smd-space-8) var(--smd-margin-screen); }
+html #icuRoot#icuRoot .icu-v2-tabwrap{ padding:var(--smd-space-8) var(--smd-margin-screen); }
+html #icuRoot#icuRoot .icu-v2-tabs{ gap:var(--smd-space-4); padding:var(--smd-space-4); border-radius:var(--smd-radius-inner); }
+html #icuRoot#icuRoot .icu-v2-tab{
+  min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-16);
+  border-radius:8px; /* concentric: 12 container − 4 padding */
+  font-size:13px; line-height:16px;
+}
+html #icuRoot#icuRoot.icu-v2 .icu-subnav{ gap:var(--smd-space-8); margin:0 0 var(--smd-space-12); }
+
+/* ---- FAB stack: align to the 16px margin (bottom offsets untouched) ---- */
+html #icuRoot#icuRoot #icuSnap,
+html #icuRoot#icuRoot #icuWatch,
+html #icuRoot#icuRoot #icuKitFab{ right:var(--smd-margin-screen); }
+html #icuRoot#icuRoot #icuWatch,
+html #icuRoot#icuRoot #icuKitFab{ min-height:var(--smd-touch); padding:0 var(--smd-space-16); }
+
+/* ---- Modal sheet + form: sheet radius 24, inputs 48 / r12 / 16px ---- */
+html .icu-modal.icu-modal .icu-sheet{
+  border-radius:var(--smd-radius-sheet) var(--smd-radius-sheet) 0 0;
+  padding:var(--smd-space-16) var(--smd-margin-screen) calc(var(--smd-space-16) + env(safe-area-inset-bottom,0px));
+}
+html .icu-modal.icu-modal .icu-sheet h3{
+  margin:0 0 var(--smd-space-12); font-size:17px; line-height:22px;
+}
+html #icuRoot#icuRoot .icu-fld,
+html .icu-modal.icu-modal .icu-fld{ gap:var(--smd-space-8); }
+html #icuRoot#icuRoot .icu-fld label,
+html .icu-modal.icu-modal .icu-fld label{ font-size:13px; line-height:16px; }
+html #icuRoot#icuRoot .icu-fld input,
+html #icuRoot#icuRoot .icu-fld select,
+html .icu-modal.icu-modal .icu-fld input,
+html .icu-modal.icu-modal .icu-fld select{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+html .icu-modal.icu-modal .icu-img-btns{ margin-top:var(--smd-space-12); gap:var(--smd-space-8); }
+html .icu-modal.icu-modal button{ min-height:var(--smd-touch); min-width:var(--smd-touch); }
+
+/* ---- Ward (#smdWard, ward.css): same tokens, screen only (print rules
+        in ward.css must keep winning on paper) ---- */
+@media screen{
+  html #smdWard#smdWard .w-top{
+    gap:var(--smd-space-12);
+    padding:calc(var(--smd-space-8) + env(safe-area-inset-top,0px)) var(--smd-margin-screen) var(--smd-space-8);
+  }
+  html #smdWard#smdWard .w-card{ padding:var(--smd-card-pad); border-radius:var(--smd-radius-card); }
+  html #smdWard#smdWard .w-btn{
+    min-height:var(--smd-touch); padding:var(--smd-space-12) var(--smd-space-20);
+    gap:var(--smd-space-8); font-size:15px; line-height:20px;
+  }
+  html #smdWard#smdWard .w-btn.tiny{
+    min-height:var(--smd-touch); padding:var(--smd-space-8) var(--smd-space-16);
+    font-size:13px; line-height:16px;
+  }
+  html #smdWard#smdWard .w-grid{ gap:var(--smd-grid-gutter); }
+  html #smdWard#smdWard .w-bed{ min-height:56px; gap:var(--smd-space-12); padding:var(--smd-space-12) 0; }
+  html #smdWard#smdWard .w-bed-no{
+    flex-basis:var(--smd-touch); height:var(--smd-touch);
+    border-radius:var(--smd-radius-inner); font-size:15px; line-height:20px;
+  }
+  html #smdWard#smdWard .w-bed-b b{ font-size:15px; line-height:20px; }
+  html #smdWard#smdWard .w-bed-b small{ font-size:13px; line-height:18px; }
+  html #smdWard#smdWard .w-st{ padding:var(--smd-space-4) var(--smd-space-8); font-size:12px; line-height:16px; }
+  html #smdWard#smdWard .w-filter input,
+  html #smdWard#smdWard .w-f input,
+  html #smdWard#smdWard .w-fluid select,
+  html #smdWard#smdWard .w-fluid input{
+    min-height:var(--smd-touch); padding:var(--smd-space-12);
+    border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+  }
+}
