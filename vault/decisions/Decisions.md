@@ -13482,3 +13482,11 @@ hosts only. Push subscriptions must be `https`.
 
 **Why.** The server gate (`requireAppCheck`) is fail-closed but most callers never sent the header. Server switch if
 attestation fails in the field: `APPCHECK_EMERGENCY_OFF=1` (auth, anonymous rejection and limits stay).
+
+## 2026-12-22 · Queue accepts a named caller where App Check cannot exist
+
+**Decision.** The queue gate passes a verified non-anonymous account or live staff session, and the routes that carry
+their own proof (`queueSelfProved`). Deck backups get a second key when `PREP_DECK_KEY_SECRET` is set (never rotate it).
+`ownerOK` also accepts an `owner` custom claim (`scripts/set-owner-claims.mjs`).
+
+**Why.** WardSynQ browsers, patients and gateways cannot attest; anonymous and credential-less calls stay refused.

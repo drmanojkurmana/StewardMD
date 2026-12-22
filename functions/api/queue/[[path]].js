@@ -1045,6 +1045,18 @@ async function documentStorageProbe(env) {
   return result;
 }
 
+/* Routes that run before staff authentication because each carries its own proof (PIN or password with lockouts, a
+ * signed link or ticket token, a gateway signature, a connector key) or serves only public data. Their callers are
+ * browsers, patients and other servers, none of which can attest. Keep this in step with the routes above resolveActor. */
+function queueSelfProved(method, seg, sub, url) {
+  const t = !!url.searchParams.get("t");
+  if (method === "POST") return (seg === "auth" && (sub === "pin" || sub === "email" || sub === "mfa"))
+    || seg === "payment-callback" || seg === "nhcx-callback" || seg === "lab-connector" || (seg === "tele" && sub === "room");
+  if (method !== "GET") return false;
+  return (seg === "ward" && sub === "document-file") || seg === "portal" || (seg === "tele" && sub === "wait") || seg === "lab-connector"
+    || ((seg === "timeline" || seg === "live" || seg === "display") && t) || seg === "branding" || seg === "vaccines";
+}
+
 export async function onRequest(context) {
   const __t0 = Date.now();
   const { request, env } = context;
@@ -1091,9 +1103,11 @@ export async function onRequest(context) {
   const _trustedOps = tokenMatch(_adminTok, env.UPDATES_ADMIN_TOKEN)
     || tokenMatch(_adminTok, env.VERIFY_ADMIN_TOKEN)
     || !!(await cfAccessEmail(request, env));
-  if (!_trustedOps) {
+  if (!_trustedOps && !queueSelfProved(method, seg, sub, url)) {
+    /* A browser (WardSynQ) cannot produce an App Check token, so a caller this router can already name passes: a verified
+     * non-anonymous account or a live staff session. No credential, or an anonymous one, is still refused. */
     const acErr = await requireAppCheck(request, env);
-    if (acErr) {
+    if (acErr && !(await resolveActor(request, env).catch(() => null))) {
       const h = new Headers(acErr.headers);
       const cors = corsHeaders(request);
       Object.keys(cors).forEach((k) => h.set(k, cors[k]));
