@@ -247,10 +247,16 @@
      When WebGL works (and smd_endolab3d is not "0"), the wall is drawn in 3D on #edlGL by ENDOLAB_GL and the 2D canvas
      on top carries only the overlay (bleeding, wash, bubbles, frame, marks). Taps still read #edlCanvas, which is the
      same size and in the same place, so the tap test is unchanged. Without WebGL the 2D drawing is used as before. */
+  // The 3D engine in use: the current models, or the ones before December 2026 (smd_endolab_models "0", Earlier look, plain look).
+  function engine() {
+    var g = G.ENDOLAB_GL, old = G.ENDOLAB_GL1;
+    try { if (g && old && (lookV1() || !g.realOn() || G.localStorage.getItem("smd_endolab_models") === "0")) return old; } catch (e) {}
+    return g;
+  }
   function startGL() {
     dropGL();
     var gc = $("edlGL"), stage = $("edlStage");
-    var GLM = G.ENDOLAB_GL;
+    var GLM = engine();
     if (gc && GLM && GLM.enabled()) { try { st.gl = GLM.create(gc); } catch (e) { st.gl = null; } }
     if (!st.gl) { if (gc && gc.parentNode) gc.parentNode.removeChild(gc); return; }
     if (stage) stage.classList.add("edl-3d");
@@ -275,6 +281,7 @@
     var VID = G.ENDOLAB_VIDEO, gcv = $("edlGL");
     s.medium = "2D simulation";
     if (VID && VID.active(s)) {
+      if (VID.models) VID.models(st.gl);   // the 3D view lends its polyps to the video wall
       if (gcv) gcv.style.visibility = "hidden";
       try { R.draw(ctx, s, { now: t, marks: opts.marks, force: !!opts.force, base: VID.base(s) }); return; } catch (e) {}
     }
@@ -801,7 +808,7 @@
       if (pulse || loaded !== st.gl.texReady()) { loaded = st.gl.texReady(); draw(); }
       if (pulse || now()-start<4000) timer = G.setTimeout(refresh,pulse?50:250);
     }
-    var GL = G.ENDOLAB_GL, stage = $("edlStage"), panel = $("evMotion");
+    var GL = engine(), stage = $("edlStage"), panel = $("evMotion");
     var control = "scope", drag = null, frame = 0, held = null, last = 0, viewTime = 3.2;
     function stopCamera() {
       if (moving) {
@@ -1005,7 +1012,7 @@
     function refresh() {
       if (st.view !== "snare" || !st.gl || bench.state !== s) return;
       if (loaded !== st.gl.texReady()) { loaded = st.gl.texReady(); draw(); }
-      if (loaded < G.ENDOLAB_GL.TEXF.length && now() - started < 5000) G.setTimeout(refresh, 150);
+      if (loaded < engine().TEXF.length && now() - started < 5000) G.setTimeout(refresh, 150);
     }
     refresh();
     var sliders = root().querySelectorAll("[data-axis]");

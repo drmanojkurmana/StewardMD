@@ -5,6 +5,14 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-22 · EndoVision 3D: shapes stay in code, one surface per lesion, measured colour
+- **Decision.** The 3D engine (`endolab-gl.js`) was rewritten: each lesion is one surface grown out of the wall, tissue colours are
+  fitted to real frames, and the same 3D polyp is drawn over the real video. No Blender, Sculta or FLiTo files ship.
+- **Why.** The audit averaged 4.5/10: polyps were spheres on discs, and Is and Isp looked alike in the quiz. The wall moves every
+  frame, so a fixed model file would not stay on it. FLiTo's model licence also bars product use (research only).
+- **Trade-off.** The old engine ships beside it (about 108 KB) until the owner approves. Rollback: `smd_endolab_models = "0"`.
+- **Status.** Merged and sent by OTA on the owner's word, 2026-12-22. No phone test and no clinical review yet. See [[Endoscopy Lab]].
+
 ## 2026-12-19 · One sign-in for every module (SMD_SSO)
 - **Decision.** The live Firebase session is the only meaning of "signed in". `smd-sso.js` waits for Firebase to restore
   it after launch, hands every module its token (`SMD_SSO.token()`), and brings back the ONE sign-in sheet when it is

@@ -307,6 +307,21 @@
     return { id: best.id, x: p.x, y: p.y, r: M.findingRadius(st, best, p), ox: p.x - c.x, oy: p.y - c.y, kind: PARIS[best.cls], seed: best.at % 7,
       lit: Math.max(0.3, Math.min(1, 1.15 / (1 + Math.pow(p.z / 4.5, 2)))) * (1 - 0.6 * hid) };
   }
+  /* The 3D view's own polyp drawn over the frame: the same model in both views. gl3: the running 3D view, or null. */
+  var gl3 = null, tones = {};
+  function models(v) { gl3 = v && v.overlay ? v : null; }
+  // Mean colour of a frame round a point (fx, fy, 0 to 1), from an 8 x 8 copy made once per picture.
+  function toneAt(im, fx, fy) {
+    var t = tones[im.src];
+    if (!t) {
+      try { var c = G.document.createElement("canvas"); c.width = c.height = 8; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, 8, 8); t = x.getImageData(0, 0, 8, 8).data; } catch (e) { t = []; }
+      tones[im.src] = t;
+    }
+    if (!t.length) return null;
+    var X = Math.max(0, Math.min(6.999, fx * 8 - 0.5)), Y = Math.max(0, Math.min(6.999, fy * 8 - 0.5)), i = Math.floor(X), j = Math.floor(Y), u = X - i, v = Y - j, o = [0, 0, 0];
+    for (var k = 0; k < 3; k++) { var q = function (a, b) { return t[((j + b) * 8 + i + a) * 4 + k] / 255; }; o[k] = (q(0, 0) * (1 - u) + q(1, 0) * u) * (1 - v) + (q(0, 1) * (1 - u) + q(1, 1) * u) * v; }
+    return o;
+  }
   function drawLive(ctx, st, cx, cy, R) {
     st.wallId = null;
     var LV = G.ENDOLAB_LIVE; if (!LV || !LV.ready()) return false;
@@ -329,9 +344,17 @@
     var fw = b && fl ? fl.f[sp.i] : null, f = sp.f;
     // At a cut the picture being left behind is the one that grows; in the colon that is the later frame in the list.
     if (b && !fw && rc.rev) { var sw = a; a = b; b = sw; sw = A; A = B; B = sw; f = 1 - f; }
-    var le = wallLesion(st);
-    var ok = LV.draw(ctx, { lesion: le, a: a, b: b, flow: fw, n: fl ? fl.n : 0, f: f, cA: mid(A), cB: mid(B), L: [(sp.px - cx) / R, (sp.py - cy) / R],
+    var le = wallLesion(st), own = null, over = le && gl3 && le.kind;
+    if (over) for (var n = 0; n < st.findings.length; n++) if (st.findings[n].id === le.id) own = st.findings[n];
+    var ok = LV.draw(ctx, { lesion: le, flat: !!own, a: a, b: b, flow: fw, n: fl ? fl.n : 0, f: f, cA: mid(A), cB: mid(B), L: [(sp.px - cx) / R, (sp.py - cy) / R],
       S: A.up ? sp.Sd / R : 2.35, tq: M.twist(st), zoom: 0.16, life: lf, air: st.air, t: q ? 0 : t }, cx, cy, R);
+    if (ok && own) {
+      // Where the polyp lies on the picture: from the lumen outwards, turned back into the frame.
+      var S = A.up ? sp.Sd / R : 2.35, tq = M.twist(st), ex = (le.x - (sp.px - cx) / R) / S, ey = (le.y - (sp.py - cy) / R) / S, cA = mid(A);
+      var rgb = toneAt(a, cA[0] + ex * Math.cos(tq) + ey * Math.sin(tq), cA[1] - ex * Math.sin(tq) + ey * Math.cos(tq)) || [0.55, 0.3, 0.24], m = Math.sqrt(le.ox * le.ox + le.oy * le.oy), brk = 0.35 + 0.65 * Math.min(1, m), dark = 1 - 0.6 * M.obscured(st, own.at);
+      var done = false; try { done = gl3.overlay(ctx, st, own, [rgb[0] * dark, rgb[1] * dark, rgb[2] * dark], [-lf.bx * brk, -lf.by * brk]); } catch (e) { gl3 = null; }
+      if (!done) LV.draw(ctx, { lesion: le, a: a, b: b, flow: fw, n: fl ? fl.n : 0, f: f, cA: mid(A), cB: mid(B), L: [(sp.px - cx) / R, (sp.py - cy) / R], S: S, tq: tq, zoom: 0.16, life: lf, air: st.air, t: q ? 0 : t }, cx, cy, R);
+    }
     if (ok && le) st.wallId = le.id;
     return ok;
   }
@@ -460,7 +483,7 @@
     };
   }
 
-  var API = { on: on, show: function (v) { hidden = !v; }, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, retroIdx: retroIdx, lesionFor: lesionFor, lesionPoint: lesionPoint,
+  var API = { models: models, toneAt: toneAt, on: on, show: function (v) { hidden = !v; }, load: load, active: active, base: base, landmarks: landmarks, idxAt: idxAt, retroIdx: retroIdx, lesionFor: lesionFor, lesionPoint: lesionPoint,
     use: function (d, route) { if (route === "lx") LX = d; else if (/-flow$/.test(route || "")) useFlow(D[route.slice(0, -5)], d); else D[route || "colon"] = d; } };
   G.ENDOLAB_VIDEO = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
