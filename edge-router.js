@@ -214,7 +214,7 @@
     if (n <= 9 && /\bantibiogram\b/.test(s) && content(s).some(function (w) { return w !== "antibiogram" && !NAV[w]; })) return "antibiogram";   // the bare name is matched below
     if (/\b(sensitiv\w*|suscept\w*|resistan\w*)\b/.test(s) && /\blocal\b|\b(?:my|our|this)\s+(?:hospital|icu|ward|centre|center)\b/.test(s)) return "antibiogram";
     if (/^(?:please\s+)?(?:check|open|show)?\s*(?:me\s+)?(?:the\s+)?(?:drug[\s-]*(?:drug\s+)?)?interactions?(?:\s+(?:checker|check))?$/.test(s)) return "interactions";
-    if (/^(?:open|show|go to|take me to)?\s*(?:me\s+)?(?:the\s+)?icu$/.test(s)) return "icu";
+    if (/^(?:open|show|go to|take me to)?\s*(?:me\s+)?(?:the\s+|my\s+)?icu(?:\s+(?:module|page|screen|section|app|dashboard|tab))?$/.test(s)) return "icu";   // "open the ICU module" (phone run 2026-12-23)
     if (/^(?:open|show)?\s*(?:me\s+)?(?:the\s+)?growth charts?$/.test(s)) return "neo:growth";
     if (n <= 8 && /^(?:what(?:'s| is| are)\s+)?(?:the\s+)?normal\s+[a-z0-9 ]+\s+(?:range|values?|levels?)$/.test(s) &&
         !/\b(pregnan\w*|neonat\w*|newborns?|infants?|bab(?:y|ies)|child(?:ren)?|preterm)\b/.test(s)) return "adultref";

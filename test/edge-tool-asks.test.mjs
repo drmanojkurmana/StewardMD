@@ -89,3 +89,7 @@ test("an adult dose by weight with no illness opens the dose calculator (phone r
   for (const q of ["Vancomycin dose 80 kg with sepsis", "Paracetamol dose 20 kg", "double the vancomycin dose 70 kg",
     "Enoxaparin dose 60 kg pregnant", "vancomycin dose", "enoxaparin and vancomycin dose 70 kg"]) assert.notEqual(id(q), "dosecalc", q);
 });
+
+test("open the ICU module / page opens ICU & Ward (phone run 2026-12-23)", () => {
+  for (const q of ["Open the ICU module", "open icu page", "open my icu", "ICU"]) assert.equal(globalThis.SMD_EDGE.toolAsk(q), "icu", q);
+});
