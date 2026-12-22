@@ -639,11 +639,20 @@ test("import: records added, re-import flagged not dropped, dedup idempotent, gr
   assert.ok(groups.groups[0].memberIds.includes(groups.groups[0].canonicalRecordId));
 
   const countBefore = env.RESEARCH_DB._db.prepare("SELECT COUNT(*) AS n FROM research_records WHERE project_id=?").get(p.id).n;
-  const again = await importCsv(env, p.id, rows, "projects/" + p.id + "/imports/again.csv");
+  const again = await importCsv(env, p.id, rows); // same file, so same content-hash key
   assert.equal(again.recordsAdded, 0, "re-import never duplicates rows");
   assert.equal(again.duplicatesFlagged, 3);
   const countAfter = env.RESEARCH_DB._db.prepare("SELECT COUNT(*) AS n FROM research_records WHERE project_id=?").get(p.id).n;
   assert.equal(countAfter, countBefore, "nothing is deleted or added");
+
+  /* A second database that overlaps: PRISMA reports 2 more identified, 1 more duplicate. */
+  const before = (await call(env, "GET", "v1/projects/" + p.id + "/prisma", "tok-alice")).prisma;
+  const second = await importCsv(env, p.id, [["Beta study", "Brown B", 2021, "10.1000/beta"], ["Gamma study", "Green G", 2022, "10.1000/gamma"]], "projects/" + p.id + "/imports/second-db.csv");
+  assert.equal(second.recordsAdded, 2);
+  assert.equal(second.duplicatesFlagged, 1);
+  const after = (await call(env, "GET", "v1/projects/" + p.id + "/prisma", "tok-alice")).prisma;
+  assert.equal(after.recordsIdentified, before.recordsIdentified + 2);
+  assert.equal(after.recordsDuplicatesRemoved, before.recordsDuplicatesRemoved + 1);
 
   assert.equal((await call(env, "POST", "v1/projects/" + p.id + "/dedup:run", "tok-alice",
     { searchRunIds: ["srch_missing"] })).error.code, "search_not_found");

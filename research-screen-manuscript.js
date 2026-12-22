@@ -4287,7 +4287,7 @@
     var state = store ? store.getState() : null;
     var runs = (state && state.runs && state.runs[st.projectId]) || [];
     for (var i = 0; i < runs.length; i++) {
-      if (runs[i].id === runId) return runs[i];
+      if (runs[i].id === runId || (runs[i].serverId && runs[i].serverId === runId)) return runs[i];
     }
     var server = st.serverRuns[st.projectId] || [];
     for (var j = 0; j < server.length; j++) {
@@ -5244,6 +5244,15 @@
 
   /* ---------- Actions ---------- */
 
+  /* A run has a temporary id until the server saves it. The server checks the
+   * paper, so its own id must be the one written in the text. */
+  function withServerRunIds(text) {
+    return String(text == null ? "" : text).replace(/\{\{run:([^.}]+)\./g, function (all, id) {
+      var run = findRun(id);
+      return run && run.serverId ? "{{run:" + run.serverId + "." : all;
+    });
+  }
+
   function saveCurrentSection(container) {
     if (!st.manuscript || st.manuscript.status === "locked") return;
     var editor = container.querySelector("#rmdSectionEditor");
@@ -5252,7 +5261,7 @@
     var sec = getSection(st.selectedSectionId);
     if (!sec) return;
 
-    var newText = serializeEditor(editor);
+    var newText = withServerRunIds(serializeEditor(editor));
     sec.text = newText;
     st.saveNotice = "Saving...";
     render(container);
@@ -8062,7 +8071,10 @@
       mObj = withStudyRecords(mObj, pObj, records);
       if (mObj.iecReference) acMeta = extendPlain(acMeta || {}, { approvalNo: mObj.iecReference });
     }
-    var isThesisMode = readThesisMode(manPid) === true || !!(mObj && mObj._fromThesis) || /thesis/i.test(String(pObj.studyType || pObj.study_type || ""));
+    /* A thesis turned into a paper is judged as a paper: no thesis length,
+     * plagiarism form or uploaded sheet is needed. */
+    var toArticle = /thesis to journal/i.test(String(pObj.studyType || pObj.study_type || ""));
+    var isThesisMode = !toArticle && (readThesisMode(manPid) === true || !!(mObj && mObj._fromThesis) || /thesis/i.test(String(pObj.studyType || pObj.study_type || "")));
     var activeOpt = getActiveDraftOption();
     var artType = resolveSafeArticleType(mObj, null, pObj, activeOpt);
 
@@ -8169,7 +8181,7 @@
       requireEthicsCheck: !isDemo && !isSr && !mObj.iecWaiver && !(isCase && !isCaseSeriesProject(pObj)),
       requireConsentCheck: !isDemo && !isSr && (isCase || (!mObj.iecWaiver && !mObj.consentNotNeeded)),
       /* A single case report has no dataset to trace. */
-      requireDatasetTraceability: !isDemo && !(isCase && !isCaseSeriesProject(pObj)),
+      requireDatasetTraceability: !isDemo && !toArticle && !(isCase && !isCaseSeriesProject(pObj)),
       datasetHash: mObj.datasetHash || "",
       datasetStats: mObj.datasetStats || null,
       identifierVerificationLog: mObj.identifierVerificationLog,
@@ -10248,6 +10260,7 @@
         h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="phone-edit-toggle">' + (st.phoneEditMode ? 'Done editing' : 'Edit text') + '</button>');
         if (st.phoneEditMode) {
           h.push('      <button type="button" class="rmd-btn rmd-btn-primary rmd-btn-sm" data-rmd="section-save">Save</button>');
+          h.push('      <button type="button" class="rmd-btn rmd-btn-subtle rmd-btn-sm" data-rmd="insert-result">Insert a result</button>');
         }
         if (curSec && wordCount(secText) > 0) {
           h.push('      <button type="button" class="rmd-btn ' + (curSecApproved ? 'rmd-btn-subtle' : 'rmd-btn-primary') + ' rmd-btn-sm" data-rmd-approve-sec="' + esc(curSec.id) + '"' + (manGateBlock.blocked ? ' disabled aria-disabled="true"' : '') + '>' + (manGateBlock.blocked ? 'Approve locked' : (curSecApproved ? 'Approved section' : 'Approve section')) + '</button>');

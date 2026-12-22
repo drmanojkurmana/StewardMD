@@ -7,7 +7,9 @@ import { startRig, unzip } from "./research-atoz-lib.mjs";
 
 const kind = process.argv[2] || "cohort";
 const CASE = kind === "case" || kind === "case-series";
+const REVIEW = kind === "sr";
 const TITLES = {
+  sr: "Vaccine against placebo in adults: a systematic review and meta-analysis",
   case: "Raised liver enzymes after a herbal remedy: a case report",
   "case-series": "Raised liver enzymes after a herbal remedy: a case series of five patients",
   "case-control": "Poor sleep and high blood pressure: a case-control study",
@@ -37,7 +39,7 @@ function sheet() {
 }
 
 const fail = [];
-const ok = (pass, label, extra = "") => { console.log((pass ? "PASS " : "FAIL ") + kind + ": " + label + (pass || !extra ? "" : " :: " + extra)); if (!pass) fail.push(label); };
+const ok = (pass, label, extra = "") => { console.log((pass ? "PASS " : "FAIL ") + kind + ": " + label + (pass || !extra ? "" : " :: " + String(extra).replace(/\s+/g, " "))); if (!pass) fail.push(label); };
 const did = (why, label) => ok(!why, label, why);
 const sentences = (list, n) => Array.from({ length: n }, (_, i) => list[i % list.length]).join(" ");
 
@@ -113,6 +115,60 @@ async function approvePaper() {
   await r.sleep(900);
 }
 
+// Five trials, seven file entries (two repeats). Pooled by hand below.
+const TRIALS = [[12, 100, 20, 100], [8, 90, 15, 92], [30, 250, 41, 248], [5, 60, 11, 61], [22, 180, 30, 176]];
+function pooledRR() {
+  // DerSimonian-Laird on log RR, written out separately from the app's engine.
+  const y = TRIALS.map(([a, n1, c, n2]) => Math.log(a / n1 / (c / n2)));
+  const v = TRIALS.map(([a, n1, c, n2]) => 1 / a - 1 / n1 + 1 / c - 1 / n2);
+  const sum = (f) => y.reduce((t, _, i) => t + f(i), 0);
+  const W = sum((i) => 1 / v[i]), m = sum((i) => y[i] / v[i]) / W, Q = sum((i) => (y[i] - m) ** 2 / v[i]);
+  const tau = Math.max(0, (Q - (y.length - 1)) / (W - sum((i) => 1 / v[i] ** 2) / W));
+  const Wr = sum((i) => 1 / (v[i] + tau)), mr = sum((i) => y[i] / (v[i] + tau)) / Wr, se = Math.sqrt(1 / Wr);
+  return [mr, mr - 1.959964 * se, mr + 1.959964 * se].map((x) => Math.exp(x).toFixed(2));
+}
+async function review() {
+  const ris = (n) => Array.from({ length: n }, (_, i) => `TY  - JOUR\nTI  - Trial ${i + 1} of vaccine against placebo in adults\nAU  - Smith${i + 1}, A\nPY  - ${2001 + i}\nJO  - Test Journal\nDO  - 10.5555/trial.${i + 1}\nAB  - A randomised trial of vaccine against placebo, report ${i + 1}.\nER  - \n`).join("\n");
+  await r.go("protocol");
+  did(await r.tap('[data-rmd="proto-create"]'), "starts a protocol");
+  await r.type("#rmd_proto_pop", "Adults"); await r.type("#rmd_proto_int", "Vaccine"); await r.type("#rmd_proto_cmp", "Placebo"); await r.type("#rmd_proto_out", "Infection");
+  await r.type('[data-rmd-list="eligibility"]', "Randomised trials in adults"); await r.type("#rmd_proto_primary", "Infection by the end of follow-up");
+  did(await r.tap('[data-rmd="proto-save"]'), "saves the protocol"); await r.sleep(1200);
+  await r.go("search");
+  await r.upload('input[type="file"]', [{ name: "pubmed export.ris", data: ris(5) + "\n" + ris(2) }]); await r.sleep(400);
+  did(await r.tap('[data-rmd="import-run"]'), "imports the reference file"); await r.sleep(2000);
+  await r.go("screening"); await r.sleep(600);
+  ok(/A randomised trial of vaccine/.test(await body()), "abstracts are shown for screening");
+  for (let i = 0; i < 5; i++) { await r.tap('[data-rmd-vote="include"]'); await r.sleep(600); }
+  await r.tap('[data-rmd-stage="full_text"]'); await r.sleep(1200);
+  for (let i = 0; i < 5; i++) { await r.tap('[data-rmd-vote="include"]'); await r.sleep(600); }
+  await r.go("prisma"); await r.sleep(800);
+  const p = (await body()).replace(/\s+/g, " ");
+  ok(/duplicates 2 /.test(p) && /\(title and abstract\) 5 /.test(p) && /Studies included in review 5/.test(p), "PRISMA counts match the file: 7 found, 2 repeats, 5 included", p.slice(0, 700));
+  for (let i = 0; i < TRIALS.length; i++) {
+    const [a, n1, c, n2] = TRIALS[i];
+    await r.go("studies"); await r.tap('[data-rmd="add-study"]');
+    await r.type("#rmd_st_label", "Smith" + (i + 1) + " " + (2001 + i));
+    for (const [id, v] of [["events1", a], ["n1", n1], ["events2", c], ["n2", n2]]) await r.type("#rmd_st_" + id, String(v));
+    await r.type("#rmd_st_citation", `Smith${i + 1} A. Trial ${i + 1} of vaccine. Test Journal. ${2001 + i}.`); await r.type("#rmd_st_page", String(10 + i));
+    await r.type("#rmd_st_quote", `${a} of ${n1} and ${c} of ${n2} had an infection.`); await r.set("#rmd_st_verified", true);
+    did(await r.tap('[data-rmd="save-study"]'), "adds trial " + (i + 1)); await r.sleep(700);
+  }
+  await r.go("run"); await r.sleep(500);
+  did(await r.tap('[data-rmd="calculate"]'), "pools the trials"); await r.sleep(1800); await r.shot("run");
+  const t = await body();
+  for (const x of pooledRR()) ok(t.includes(x), "the pooled result matches my own calculation: " + x, t.slice(0, 900));
+  // Results come from the "Insert a result" button, not from typed numbers.
+  await writeSection("results", "Five trials were pooled. The pooled risk ratio was ");
+  for (const field of ["estimate", "ciLower", "ciUpper", "i2"]) {
+    if (field !== "estimate") { await r.tap("#rmdSectionEditor"); await r.cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "End", code: "End", windowsVirtualKeyCode: 35, commands: ["moveToEndOfDocument"] }); await r.cdp("Input.insertText", { text: field === "ciLower" ? " (95% CI " : field === "ciUpper" ? " to " : "). I2 was " }); }
+    did(await r.tap('[data-rmd="insert-result"]'), "opens Insert a result"); 
+    did(await r.tap(`[data-rmd-insert-field="${field}"]`), "inserts " + field);
+  }
+  did(await r.tap('[data-rmd="section-save"]'), "saves the pooled Results"); await r.sleep(900);
+  await r.shot("results");
+}
+
 const openSubmit = async () => { await r.go("ready"); await r.until("!!document.querySelector('[data-rmd-ready-heading]')"); await r.sleep(300); };
 
 try {
@@ -123,14 +179,14 @@ try {
   did(await r.tap('[data-rmd="start-create"]'), "creates the project");
   ok(await r.until("(SMD_RESEARCH.store.getActiveProject()||{}).title===" + JSON.stringify(TITLES[kind]) + "&&!!SMD_RESEARCH.store.getActiveProject().serverId"), "project is saved on the server");
   const steps = await r.ev("SMD_RESEARCH.journeyFor(SMD_RESEARCH.store.getActiveProject())");
-  ok(steps.includes("iec"), "the steps include Ethics", steps.join(","));
+  ok(steps.includes("iec") === !REVIEW, "the steps include Ethics only when patients are studied", steps.join(","));
 
   // Wrong order first: Submit before anything exists must guide, not crash.
   await openSubmit();
   ok(/Not ready yet/.test(await body()), "Submit opened too early says what is missing");
   did(await r.type("#rmd_sp_authors", "A Sharma, R Nair"), "author names can be typed before the study is ready");
 
-  await ethics();
+  if (!REVIEW) await ethics();
   const data = sheet();
   if (CASE) {
     await r.go("casefile"); await r.sleep(500);
@@ -148,6 +204,7 @@ try {
     did(await r.tap('[data-rmd="ctri-save"]'), "saves the trial registration");
   }
   if (steps.includes("masterchart")) await chart(data);
+  if (REVIEW) await review();
 
   const intro = sentences(["This problem is common in our hospital.", "Earlier reports are few and mostly small.", "Doctors here need local figures to plan care.", "We therefore looked at our own patients."], 20);
   const disc = sentences(["Our figures are from one hospital.", "The number of patients was small, so the intervals are wide.", "Other differences between patients may explain part of the finding.", "The result may not apply to other hospitals.", "A larger study is needed."], 35);
@@ -160,13 +217,13 @@ try {
     await writeSection("conclusion", "Ask about herbal remedies when liver enzymes are raised.");
   } else {
     const before = (await state()).find((s) => s[0] === "results");
-    await writeSection("abstract", "Background: Local figures are few. Methods: We studied 60 patients at one hospital. Results: Table 1 compares the groups. Conclusion: A larger study is needed.");
+    await writeSection("abstract", REVIEW ? "Background: The vaccine's effect is uncertain. Methods: We pooled randomised trials. Results: Five trials were included. Conclusion: The vaccine may lower infection." : "Background: Local figures are few. Methods: We studied 60 patients at one hospital. Results: Table 1 compares the groups. Conclusion: A larger study is needed.");
     await writeSection("introduction", intro + " Our objective was to compare the groups.");
-    await writeSection("methods", sentences(["We studied patients at one teaching hospital between January and June.", "We included adults who gave written consent and left out patients with missing records.", "Trained staff collected each value from the hospital record.", "We used logistic regression with age and group.", "Missing values were left out of each analysis.", "Sixty patients were enough to describe the groups."], 40));
+    await writeSection("methods", sentences([REVIEW ? "We searched PubMed and included randomised trials in adults." : "We studied patients at one teaching hospital between January and June.", REVIEW ? "One reviewer screened every title, abstract and full paper." : "We included adults who gave written consent and left out patients with missing records.", REVIEW ? "We recorded events and totals from each paper with the page number." : "Trained staff collected each value from the hospital record.", REVIEW ? "We pooled risk ratios with a random effects model." : "We used logistic regression with age and group.", "Missing values were left out of each analysis.", REVIEW ? "We measured disagreement between trials with I2." : "Sixty patients were enough to describe the groups."], 40));
     await writeSection("discussion", disc);
     const after = (await state()).find((s) => s[0] === "results");
     ok(!!before && after[1] === before[1], "typing other sections never changes the computed Results");
-    for (const cell of expectedCells(data.rows)) ok(after[1].includes(cell), "Results has the recounted figure " + cell, after[1].slice(0, 700));
+    if (!REVIEW) for (const cell of expectedCells(data.rows)) ok(after[1].includes(cell), "Results has the recounted figure " + cell, after[1].slice(0, 700));
   }
 
   await r.go("manuscript"); await r.sleep(400);
@@ -201,7 +258,8 @@ try {
   await r.tap('[data-rmd="sp-save"]');
   const readyNow = await r.until("/Ready to submit/.test((document.querySelector('[data-rmd-ready-heading]')||{}).innerText||'')", 8000);
   await r.shot("submit-ready");
-  ok(readyNow, "Submit says Ready", (await body()).slice(0, 900));
+  if (!readyNow) console.log("STATE", JSON.stringify((await state()).filter((x) => x[0] === "results")).slice(0, 600));
+  ok(readyNow, "Submit says Ready", (await body()).slice(0, 700) + " GATES " + ((r.api.filter((a) => /manuscript.gates/.test(a.path)).pop() || {}).res || "").slice(0, 700));
 
   did(await r.tap('[data-rmd="sp-zip"]'), "downloads the package");
   const got = await r.download(25000);
@@ -217,8 +275,8 @@ try {
     const bad = all.match(/\[Author|\[Department|\[Email|\{\{run|\[@|MS-2026|10\.1000\/rmd|undefined|\[object|Powered by|Status: |SUBMISSION BLOCKED|SHA-256/i);
     ok(!bad, "no placeholders, invented numbers or app wording in the files", bad ? bad[0] + " in " + all.slice(Math.max(0, bad.index - 60), bad.index + 60) : "");
     ok(/A Sharma/.test(docs["1-manuscript.docx"]) && /A Sharma/.test(docs["3-title-page.docx"]) && /asharma@example\.org/.test(docs["4-cover-letter.docx"]), "the doctor's own names are used");
-    ok(/IEC\/GMCH\/2026\/118/.test(docs["5-statements.docx"]), "the ethics number is in the statements", docs["5-statements.docx"].slice(0, 400));
-    if (!CASE) for (const cell of expectedCells(data.rows)) ok(docs["1-manuscript.docx"].includes(cell), "the Word file has the recounted figure " + cell);
+    ok((REVIEW ? /published reports only/ : /IEC\/GMCH\/2026\/118/).test(docs["5-statements.docx"]), "the ethics line in the statements is the real one", docs["5-statements.docx"].slice(0, 400));
+    if (!CASE) for (const cell of REVIEW ? pooledRR() : expectedCells(data.rows)) ok(docs["1-manuscript.docx"].includes(cell), "the Word file has the recounted figure " + cell);
     if (kind === "trial") ok(/CTRI\/2026\/03\/012345/.test(docs["4-cover-letter.docx"]), "the trial number is in the cover letter");
     ok(files["2-manuscript.pdf"].subarray(0, 5).toString() === "%PDF-", "the PDF opens as a PDF");
   }
