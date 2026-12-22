@@ -376,11 +376,11 @@
       nCtx: 4096,
       nPredict: 512,
       files: [{
-        // Safety round (owner yes 2026-12-21): same phone file name so the retrain path replaces it in place; old weights stay on R2 at the old key for rollback.
+        // Round 3 (owner yes 2026-12-22): same phone file name so the retrain path replaces it in place. Rollback: safety round at clinical-kompact-v1-safety-Q4_K_M.gguf (sha a455e875...).
         name: "clinical-kompact-v1-Q4_K_M.gguf",
-        url: R2 + "/clinical-kompact-v1-safety-Q4_K_M.gguf",
+        url: R2 + "/clinical-kompact-v1-safety3-Q4_K_M.gguf",
         bytes: 2489894048,   // exact
-        sha256: "a455e875f98c6e85bff1f6f38c2aea8b16d4f92f16befd35613fa093dc2fb14e"
+        sha256: "eec0688494851e1e16cb40df384eb3fb31912964d83c00fa3eceb3c116384a97"
       }],
       vision: MEDGEMMA_VISION
     },
