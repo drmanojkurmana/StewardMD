@@ -127,6 +127,11 @@ test("lab-value vignettes reach their protocol; ordinary values and children do 
   assert.equal(L.labProtocolId("potassium 7.1 on the gas"), "hyperkalaemia");
   assert.equal(L.labProtocolId("k 4.2 this morning, what now"), "");
   assert.equal(L.labProtocolId("pt with SOB, BNP high, pedal edema, Rx?"), "acute-heart-failure");
+  // A paracetamol overdose is named by the tablets, not only by the word "overdose" (Mac run 2026-12-23).
+  assert.equal(L.labProtocolId("28F took 30 paracetamol tablets 4 hours ago"), "paracetamol-overdose");
+  assert.equal(L.labProtocolId("paracetamol overdose"), "paracetamol-overdose");
+  assert.equal(L.labProtocolId("dose of paracetamol for fever"), "");
+  assert.equal(L.labProtocolId("paracetamol 500 mg 2 tablets"), "");
   assert.equal(L.labProtocolId("BNP high, what does it mean"), "", "a BNP alone is not a heart failure vignette");
   const k = L.curatedPassages(noRouter("k 6.8 with peaked T, what now"), PROTOS);
   assert.match(k[0].heading, /^StewardMD Protocol > Hyperkalaemia/);
