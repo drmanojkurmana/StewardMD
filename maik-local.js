@@ -3540,7 +3540,9 @@
   }
   function answerChecked(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
-      var none = r && r.error === EMPTY_ANSWER, own = r && r.text && r.text.indexOf(GENERAL_HEAD) === 0;
+      // A hot phone cannot run the model, but the matching protocol page needs none: show it instead of "too hot" (iPhone 2026-12-24, dengue).
+      var hot = r && r.error === TOO_HOT;
+      var none = r && (r.error === EMPTY_ANSWER || hot), own = r && r.text && r.text.indexOf(GENERAL_HEAD) === 0;
       if (opts && (opts.mode || opts.systemOverride)) none = own = false;
       if (r && r.text) r.text = dropYes(dropStops(dropInvented(dropNoDrug(r.text, pkg), pkg)), pkg);
       // A supported answer can still run the other way ("third bolus" with the haematocrit falling): a line that matches strongly goes above it.
@@ -3553,7 +3555,7 @@
         return say || !none || !act ? say : protocolSays(pkg, 0, true);   // "mastitis penicillin allergy": the checks emptied the answer and the doctor got an error (Mac replay 2026-12-19)
       }).then(function (say) {
         if (say && whole) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
-        if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
+        if (none && say) return { text: (hot ? "The phone is too hot for MaiK to write an answer, so this is the StewardMD page.\n\n" : "") + say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
         // The protocol is on screen for this patient: doses from memory go. It gave "prazosin 2 to 4 mg IV" for intermediate syndrome (2026-12-19).
         // It stands alone: the model wrote "continue 10 L non-rebreather" under a target of 88 to 92%, and "second bolus" under "transfuse" (Mac replay 2026-12-19).
