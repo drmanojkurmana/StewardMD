@@ -1568,7 +1568,7 @@ export const CITE2_RULE = "SOURCES: write the answer from SOURCES only, put [n] 
 // Job U point 3 (cite2 only): the age-group dose sentence rides at the end of the dose rule.
 export const CITE2_AGE_DOSE_RULE = "Give the dose for this patient's age group. Never give a child's mg/kg dose to an adult; if the source has only a child's dose, say the adult dose is not in our sources.";
 // Job U point 4 (cite2 only): think before writing, short, at the end of the prompt's dose block.
-export const CITE2_THINK_RULE = "Before writing, settle silently: what exactly is asked, including abbreviations (Mg, Ca, K, crea, suxa); which facts about this patient change the usual advice; whether any source line excludes the usual treatment here. The first line must answer the question directly and must not be contradicted by anything below it. Do not state the opposite of a danger you list.";
+export const CITE2_THINK_RULE = "Before writing, settle silently: what exactly is asked, including abbreviations (Mg, Ca, K, crea, suxa); which facts about this patient change the usual advice; whether any source line excludes the usual treatment here; whether the findings point to a more dangerous diagnosis or an established complication than the one asked about. If they do, name it in the first line and give its treatment dose, not the preventive or milder-disease dose; if the sources do not hold that treatment, say so plainly and do not substitute the regimen of a related condition. The first line must answer the question directly and must not be contradicted by anything below it. Do not state the opposite of a danger you list.";
 // Job V point 4 (cite2 only): the picked protocol's dose beats a monograph's general dose.
 export const CITE2_PROTOCOL_DOSE_RULE = "When the protocol gives a dose, route or duration for this condition, use that one, never a general dose from a drug monograph.";
 // Job W point 5 (cite2 only): one prohibition per Do not line, at the end of the prompt.
@@ -3718,6 +3718,9 @@ export async function onRequest(context) {
               const _retryOpts = (_gm && _gm.fallbackReason && _gm.model)
                 ? Object.assign({}, _nsGenOpts, { model: _gm.model, preferRunware: false, firstTokenMs: undefined, temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) })
                 : Object.assign({}, _nsGenOpts, { temperature: Math.max(hasDx ? 0.25 : 0.45, 0.7) });
+              // The thinking writer can spend its whole budget on hidden thinking and return no text,
+              // twice (seen live on a croup question 2026-12-23): the retry writes without thinking.
+              if (_writerActive && _fa.moreTokens) { _retryOpts.reasoning = undefined; _retryOpts.thinking = undefined; }
               const t2 = await gen([{ text: grounded }].concat(_imgs.parts), _fa.moreTokens ? Math.min(nsCap * 2, 8192) : nsCap, _retryOpts);
               const best = betterAttempt(_first, { text: t2, finish: (_gm && _gm.finishReason) || "" });
               text = best.text; _finish = best.finish;

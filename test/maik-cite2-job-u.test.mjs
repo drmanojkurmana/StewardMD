@@ -240,7 +240,7 @@ test("U3 gate decides by line words, section title, or population — never the 
 test("U3 dose tail + think rule: age sentence and think-before-writing ride at the end of the cite2 dose tail", () => {
   const tail = buildCite2DoseTail("amoxicillin dose?", {});
   assert.ok(tail.includes(CITE2_AGE_DOSE_RULE));
-  assert.ok(tail.includes("Before writing, settle silently: what exactly is asked, including abbreviations (Mg, Ca, K, crea, suxa); which facts about this patient change the usual advice; whether any source line excludes the usual treatment here. The first line must answer the question directly and must not be contradicted by anything below it. Do not state the opposite of a danger you list."));
+  assert.ok(tail.includes(CITE2_THINK_RULE) && CITE2_THINK_RULE.includes("more dangerous diagnosis") && CITE2_THINK_RULE.includes("not the preventive"), "think rule verbatim, with the real-diagnosis clause");
   assert.ok(tail.trim().endsWith(CITE2_DONOT_RULE), "Job W do-not rule is the prompt-tail end, after the think rule");
   const block = buildCite2SourcesBlock([{ title: "Acute otitis media", population: "Children", text: "amoxicillin line" }, { title: "Paper", text: "abstract" }]);
   assert.ok(block.includes("[1] Acute otitis media (Population: Children): amoxicillin line"), block.slice(0, 200));
@@ -443,4 +443,31 @@ test("U3 integration /cite: pregnant adult citing the AOM amoxicillin mg/kg/day 
   }, b.fetchImpl);
   assert.equal(r2.data.ok, true, JSON.stringify(r2.data).slice(0, 300));
   assert.notEqual(r2.data.sentences[0].warn, true, "child patient: plain citation, no warn");
+});
+
+test("thinking that eats the whole budget: the retry writes without thinking, so the answer is never blank", async () => {
+  const a = makeFetch({ pickP: [] });
+  const writers = [];
+  const spy = async (u, o) => {
+    if (String(u).includes("chat/completions") && o && o.body) {
+      const b = JSON.parse(o.body);
+      if (b.model === "deepseek:v4.1@flash-1214" && !b.response_format) {
+        writers.push(b);
+        const thinking = b.reasoning_effort !== "none";
+        const text = thinking ? "" : "### Answer\nGive dexamethasone 0.6 mg/kg orally as a single dose and nebulised adrenaline for stridor at rest.";
+        const finish = thinking ? "length" : "stop";
+        if (b.stream) {
+          const f = (x) => "data: " + JSON.stringify(x) + "\n\n";
+          return new Response(f({ choices: [{ delta: { content: text } }] }) + f({ choices: [{ delta: {}, finish_reason: finish }] }) + "data: [DONE]\n\n", { status: 200, headers: { "content-type": "text/event-stream" } });
+        }
+        return new Response(JSON.stringify({ choices: [{ message: { content: text }, finish_reason: finish }] }), { status: 200, headers: { "content-type": "application/json" } });
+      }
+    }
+    return a.fetchImpl(u, o);
+  };
+  const r = await callApi("explain", { package: { question: DOSE_Q, grounding: [] }, cite2: 1 }, spy);
+  assert.equal(r.status, 200, JSON.stringify(r.data).slice(0, 300));
+  assert.ok(String(r.data.text || "").includes("dexamethasone 0.6 mg/kg"), "answer is not blank: " + JSON.stringify(r.data).slice(0, 200));
+  assert.equal(writers[0].reasoning_effort, "low");
+  assert.equal(writers[writers.length - 1].reasoning_effort, "none", "last attempt does not think");
 });

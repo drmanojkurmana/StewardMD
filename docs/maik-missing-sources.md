@@ -23,3 +23,6 @@ writes the missing passages later.
 | Acromegaly: pasireotide LAR hyperglycaemia | "What glucose monitoring does pasireotide LAR need?" | Endocrine Society acromegaly guideline |
 | Acromegaly: impulse-control disorder monitoring | "What behavioural monitoring do dopamine-agonist therapy patients need?" | Endocrine Society acromegaly guideline |
 | DOAC bleeding: andexanet alfa dosing | "What is the andexanet alfa dose when it is available?" | FDA/DailyMed apixaban and rivaroxaban labels |
+| Necrotising (malignant) otitis externa | "Diabetic, severe night ear pain, granulations, facial droop: which IV antibiotic?" | AAO-HNS acute otitis externa guideline |
+| Hyperemesis: treatment dose when Wernicke signs are present | "Vomiting 12 days, confused, nystagmus: thiamine dose?" | RCOG Green-top 69; NICE CG100 |
+| Neonatal meningitis: first empirical regimen in a jaundiced neonate | "22 days old, bulging fontanelle, bilirubin 9.8: which antibiotics?" | NICE NG240 and NG195 |
