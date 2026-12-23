@@ -1,6 +1,4 @@
-/* test/voice-hindi-route.test.mjs — Hindi specialist route (flag smd_voice_hi_model, DEFAULT OFF).
- * The Hindi weights are NOT published yet, so nothing may route to them until the flag is flipped,
- * and the Settings dashboard must not offer a download for a file that does not exist.
+/* test/voice-hindi-route.test.mjs - Hindi goes to its own model on every tier; smd_voice_hi_model = "0" goes back.
  * node --test test/voice-hindi-route.test.mjs
  */
 import { test } from "node:test";
@@ -17,29 +15,29 @@ function load(store) {
 }
 const HI = "hindi-small-q8_0";
 
-test("DEFAULT OFF: Hindi keeps routing to the multilingual Whisper", () => {
+test("switched off: Hindi goes back to the multilingual Whisper", () => {
   for (const tier of ["base", "pro", "ultimate"]) {
-    assert.notEqual(load({ smd_voice_tier: tier }).pickModel("hi"), HI, tier);
+    assert.notEqual(load({ smd_voice_tier: tier, smd_voice_hi_model: "0" }).pickModel("hi"), HI, tier);
   }
-  assert.equal(load({ smd_voice_tiers: "0" }).pickModel("hi"), "small-q8_0", "tiers off too");
+  assert.equal(load({ smd_voice_tiers: "0", smd_voice_hi_model: "0" }).pickModel("hi"), "small-q8_0", "tiers off too");
 });
 
-test("flag on: Hindi routes to the Hindi specialist on every tier, and with tiers off", () => {
+test("Hindi routes to the Hindi specialist on every tier, and with tiers off", () => {
   for (const tier of ["base", "pro", "ultimate"]) {
-    assert.equal(load({ smd_voice_tier: tier, smd_voice_hi_model: "1" }).pickModel("hi"), HI, tier);
+    assert.equal(load({ smd_voice_tier: tier }).pickModel("hi"), HI, tier);
   }
-  assert.equal(load({ smd_voice_tiers: "0", smd_voice_hi_model: "1" }).pickModel("hi"), HI);
+  assert.equal(load({ smd_voice_tiers: "0" }).pickModel("hi"), HI);
 });
 
 test("the Hindi route never steals Telugu, English or the undetected Auto chunk", () => {
-  const V = load({ smd_voice_hi_model: "1" });
+  const V = load();
   assert.equal(V.pickModel("te"), "telugu-small-q8_0");
   assert.equal(V.pickModel("auto"), "telugu-small-q8_0");
-  assert.equal(V.pickModel("en"), "small-med1-q8_0");
+  assert.equal(V.pickModel("en"), "small-med2-q8_0");
 });
 
 test("branded label only — no engine, quant or upstream author names leak to the user", () => {
-  assert.equal(load({ smd_voice_hi_model: "1" }).modelCode(HI), "SV-Hindi");
+  assert.equal(load().modelCode(HI), "SV-Hindi");
   // The user-facing card label/tag live in MODEL_META; read the entry straight out of the source.
   const meta = SRC.split("\n").find((l) => l.includes('"' + HI + '":') && l.includes("label:"));
   assert.ok(meta, "MODEL_META carries an entry for the Hindi model");
@@ -52,18 +50,16 @@ test("branded label only — no engine, quant or upstream author names leak to t
   }
 });
 
-test("the download dashboard hides the Hindi model until the flag is on (the file is not hosted)", () => {
+test("the download dashboard offers the Hindi model unless it is switched off", () => {
   for (const tier of ["base", "pro", "ultimate"]) {
-    assert.ok(!load({ smd_voice_tier: tier }).tierModels(tier).includes(HI), tier + " off");
-    assert.ok(load({ smd_voice_tier: tier, smd_voice_hi_model: "1" }).tierModels(tier).includes(HI), tier + " on");
+    assert.ok(!load({ smd_voice_tier: tier, smd_voice_hi_model: "0" }).tierModels(tier).includes(HI), tier + " off");
+    assert.ok(load({ smd_voice_tier: tier }).tierModels(tier).includes(HI), tier + " on");
   }
 });
 
-test("FAILS CLOSED: the model entry ships no sha256, so no download can be attempted", () => {
+test("the Hindi file is pinned, and one without a checksum is still refused", () => {
   const BRIDGE = readFileSync(new URL("../native-bridge.js", import.meta.url), "utf8");
   const entry = BRIDGE.split("\n").find((l) => l.includes('"' + HI + '":'));
-  assert.ok(entry, "native-bridge.js carries a WHISPER_MODELS entry for the Hindi model");
-  assert.match(entry, /sha256:\s*""/, "sha256 is empty until the real file is published");
-  assert.ok(!/sha256:\s*"[0-9a-f]{64}"/.test(entry), "no invented hash");
+  assert.match(entry, /sha256: "[0-9a-f]{64}", bytes: 265840880, windowPad: 160/);
   assert.match(BRIDGE, /whisper-model-unpublished/, "downloadWhisperModel refuses an unpinned model");
 });

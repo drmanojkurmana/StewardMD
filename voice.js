@@ -102,19 +102,15 @@
     if (tierManual()) { try { return localStorage.getItem("smd_voice_tier") === "ultimate" ? "ultimate" : "base"; } catch (e) { return "base"; } }
     return autoTier();
   }
-  // Hindi specialist route — smd_voice_hi_model, DEFAULT OFF. The Hindi fine-tuned weights are NOT
-  // published yet (native-bridge WHISPER_MODELS carries the key with an empty sha256, which fails
-  // closed), so nothing may route to them until the file is hosted and the SHA pinned. Flipping this
-  // on before that just makes Hindi fall back to the multilingual model the native layer already
-  // prefers when a requested model is missing.
+  // Hindi with English medical words, on every tier. smd_voice_hi_model = "0" goes back to the multilingual model.
   var HI_MODEL = "hindi-small-q8_0";
-  function hiModelOn() { try { return localStorage.getItem("smd_voice_hi_model") === "1"; } catch (e) { return false; } }
+  function hiModelOn() { try { return localStorage.getItem("smd_voice_hi_model") !== "0"; } catch (e) { return true; } }
   // The multilingual weights — the only model safe to decode with language "auto" (the single-language
   // specialists misdetect and emit invalid UTF-8). Used by the Auto first-chunk language probe.
   var PROBE_MODEL = "small-q8_0";
-  // English only: the models trained on Indian medical speech. Hindi, Auto and the language probe keep the
+  // English only: the models trained on Indian medical speech. Auto and the language probe keep the
   // multilingual files. smd_voice_en_med = "0" goes back to the previous English models.
-  var EN_MED = "small-med1-q8_0", EN_MED_BIG = "large-v3-turbo-med1-q5_0";
+  var EN_MED = "small-med2-q8_0", EN_MED_BIG = "large-v3-turbo-med1-q5_0";
   function enMedOn() { try { return localStorage.getItem("smd_voice_en_med") !== "0"; } catch (e) { return true; } }
   function whisperModel(lang) {
     // Hindi specialist (flag-gated, every tier): mirrors the Telugu route. Placed FIRST so it wins
@@ -163,7 +159,7 @@
   function modelShown(k) { return (k !== HI_MODEL || hiModelOn()) && ((k !== EN_MED && k !== EN_MED_BIG) || enMedOn()); }
   // User-facing branding ONLY — never expose the underlying engine/quant names.
   var MODEL_META = {
-    "small-med1-q8_0":     { label: "StewardVoice · Medical English", tag: "EN, Indian medical speech", mb: 252 },
+    "small-med2-q8_0":     { label: "StewardVoice · Medical English", tag: "EN, Indian medical speech", mb: 252 },
     "large-v3-turbo-med1-q5_0": { label: "StewardVoice · Medical English Ultra", tag: "EN, Indian medical speech", mb: 547 },
     "small-q8_0":          { label: "StewardVoice · Multilingual", tag: "EN · HI · TE", mb: 252 },
     "telugu-small-q8_0":   { label: "StewardVoice · Telugu", tag: "తెలుగు specialist", mb: 252 },
@@ -176,7 +172,7 @@
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "small-med1-q8_0": "SV-Med", "large-v3-turbo-med1-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
+  var MODEL_CODE = { "small-med2-q8_0": "SV-Med", "large-v3-turbo-med1-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed

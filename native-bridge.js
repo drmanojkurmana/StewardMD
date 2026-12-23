@@ -55,7 +55,7 @@
     "large-v3-turbo-q5_0": { label: "Whisper Large V3 Turbo", file: "ggml-large-v3-turbo-q5_0.bin", sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes: 574041195 },
     // English only, trained on Indian medical speech (vault/modules/MaiK Scribe.md). windowPad: trained for the short window.
     // standIn: used while this file is not on the phone yet.
-    "small-med1-q8_0": { label: "Whisper Small · Medical English", onlyLanguage: "en", file: "ggml-small-med1-q8_0.bin", sha256: "7da8c83e6a87260279940a35a9f507fabb9040ba71e1094e4a31bf2203505288", bytes: 264464624, windowPad: 160 },
+    "small-med2-q8_0": { label: "Whisper Small · Medical English", onlyLanguage: "en", file: "ggml-small-med2-q8_0.bin", sha256: "acd2651f370be395d275c8f1d45679fb9b132761b0b858e9bfad4f6df8d041a2", bytes: 264464624, windowPad: 160 },
     "large-v3-turbo-med1-q5_0": { label: "Whisper Turbo · Medical English", onlyLanguage: "en", file: "ggml-large-v3-turbo-med1-q5_0.bin", sha256: "3e922bc70cb86bc7d195480c8bf9f5dca8285029aa66a8e56c8265270ccdfb94", bytes: 574041195, windowPad: 160, standIn: "large-v3-turbo-q5_0" },
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
@@ -64,14 +64,8 @@
       // Trained further, with the text limit raised (scripts/raise-whisper-text-limit.py): the first file stopped
       // writing after 220 pieces, about 8 s of Telugu. A phone still holding that file is offered an update.
       oldBytes: 264464607 },
-    // Hindi specialist route (voice.js flag smd_voice_hi_model, DEFAULT OFF). Mirrors the Telugu
-    // route: a Hindi fine-tuned Whisper small, converted to ggml + INT8 (q8_0).
-    // TODO(unpublished): the file is NOT hosted yet and its sha256/bytes are UNKNOWN. They are left
-    // empty ON PURPOSE - an empty sha256 is rejected by BOTH native plugins (iOS `!sha.isEmpty`,
-    // Android `sha.isEmpty()`) and by downloadWhisperModel() below, so this entry FAILS CLOSED:
-    // nothing can download or install it. Publish the file, then fill in the real sha256 + bytes
-    // (see scripts/host-whisper-models.sh) before the flag is flipped on.
-    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-q8_0.bin", sha256: "", bytes: 0, unpublished: true }
+    // Hindi with English medical words, trained on both (vault/modules/MaiK Scribe.md). voice.js flag smd_voice_hi_model.
+    "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-mix1-q8_0.bin", sha256: "90aed9ac03560bfe3d7b24efb76f46ecd2b291499f88b114709055de2eb639df", bytes: 265840880, windowPad: 160, standIn: "large-v3-turbo-q5_0" }
   };
   function whisperOutdated(key, r) { var m = WHISPER_MODELS[key]; return !!(m && m.oldBytes && r && r.installed && r.bytes === m.oldBytes); }
 

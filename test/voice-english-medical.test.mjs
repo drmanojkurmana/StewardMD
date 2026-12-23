@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const VOICE = readFileSync(new URL("../voice.js", import.meta.url), "utf8"), NB = readFileSync(new URL("../native-bridge.js", import.meta.url), "utf8");
-const SMALL = "small-med1-q8_0", BIG = "large-v3-turbo-med1-q5_0";
+const SMALL = "small-med2-q8_0", BIG = "large-v3-turbo-med1-q5_0";
 function voice(store, platform) {
   const s = Object.assign({ smd_voice_tier_mode: "manual", smd_voice_tier: "base" }, store);
   const win = { localStorage: { getItem: (k) => (k in s ? s[k] : null), setItem: (k, v) => (s[k] = v) }, navigator: { language: "en" }, SMD_NATIVE: {}, Capacitor: { getPlatform: () => platform || "ios" } };
@@ -56,4 +56,7 @@ test("until the new file is on the phone, the model already there is used, at it
   a = await start(BIG, ["small-q8_0"]); assert.equal(a.model, "small-q8_0"); assert.equal(a.windowPad, undefined);
   assert.equal(await start(BIG, []), "download " + BIG);
   a = await start(BIG, [BIG]); assert.equal(a.model, BIG); assert.equal(a.windowPad, 160);
+  const HI = "hindi-small-q8_0";
+  a = await start(HI, ["small-q8_0"]); assert.equal(a.model, "small-q8_0"); assert.equal(a.windowPad, undefined);
+  a = await start(HI, [HI]); assert.equal(a.model, HI); assert.equal(a.windowPad, 160);
 });

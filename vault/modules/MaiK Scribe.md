@@ -94,10 +94,15 @@ Whisper only; consultation audio never leaves the phone.
   can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
   phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
   Used by the two medical English models below. Test: `test/whisper-short-window.test.mjs`.
-- **Medical English models (2026-12-23):** English only routes to `small-med1-q8_0` (Android, smaller iPhones) or
-  `large-v3-turbo-med1-q5_0` (iPhones with 7 GB or more). Hindi, Auto and the probe keep the multilingual files. Until the
+- **Medical English models (2026-12-23):** English only routes to `small-med2-q8_0` (Android, smaller iPhones) or
+  `large-v3-turbo-med1-q5_0` (iPhones with 7 GB or more). Auto and the probe keep the multilingual files. Until the
   new file is on the phone, `standIn` / `small-q8_0` is used. Off switch: `smd_voice_en_med` = "0". Mac exam, medical wrong
   words: small 9.4% to 6.5% (iPhone), 10.9% to 6.8% (Android); Turbo 5.0%. Test: `test/voice-english-medical.test.mjs`.
+  2026-12-24: small is now `med2`, level with `med1` (6.6%, 6.7%) but writes nothing on 12 of 12 silent clips (needs PR 3245's native build).
+- **Hindi model (2026-12-24):** `hindi-small-q8_0` = `ggml-hindi-small-mix1-q8_0.bin`, trained on Hindi mixed with English medical
+  words. Every tier; English words come out in English letters. Off switch: `smd_voice_hi_model` = "0". Mac, Android settings, 320 real
+  clinic clips scored by sound: wrong words 75.2% to 22.6%, numbers found 49 to 297 of 369. It wrote English that was not said in 3 of 320.
+  Test: `test/voice-hindi-route.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
