@@ -10,6 +10,8 @@
  *   - the 3D arm loads (80 bones, 50 muscles), really draws on the canvas, and the movement plays;
  *   - Learn, Card and Test me render readable text; a Test me answer is marked;
  *   - supinator shows C6 as the main root with C5 and sometimes C7 (owner's answer);
+ *   - dark and light viewer (am15): every control readable in both, also with the app's no-blur pass on, and the nearby
+ *     muscles clearly different from the background;
  *   - no credit line printed unless the i button is tapped; no "Gemini"; no em-dash in the module's own text.
  *
  * Usage:
@@ -178,6 +180,42 @@ const DRAWN = `new Promise((res) => requestAnimationFrame(() => { try {
   res(out); } catch (e) { res(String(e)); } }))`;
 const T = `window.ANATOMOTION._test`;
 
+/* Buttons, labels, effort bars and movement box of the 3D view: text or icon colour against its own surface over the stage. */
+const CONTROLS = `(() => {
+  const parse = (c) => { const m = c.match(/[\\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m[3] == null ? 1 : m[3] }; };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const over = (t, b) => ({ r: t.r * t.a + b.r * (1 - t.a), g: t.g * t.a + b.g * (1 - t.a), b: t.b * t.a + b.b * (1 - t.a), a: 1 });
+  const stage = parse(getComputedStyle(document.getElementById('amStage')).backgroundColor), bad = []; let n = 0;
+  const check = (el, box, need) => { if (!el || !box) return; n++; const bg = over(parse(getComputedStyle(box).backgroundColor), stage), fg = over(parse(getComputedStyle(el).color), bg);
+    const a = lum(fg), b = lum(bg), r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); if (r < need) bad.push((box.getAttribute('aria-label') || el.textContent).trim().slice(0, 24) + ' ' + r.toFixed(2)); };
+  document.querySelectorAll('.am-root.on .am-vtop button').forEach((b) => check(b, b, 4.5));
+  document.querySelectorAll('.am-root.on .am-lab').forEach((b) => check(b.querySelector('span'), b, 4.5));
+  document.querySelectorAll('.am-root.on .am-meter > span').forEach((b) => check(b, b.closest('.am-meters'), 4.5));
+  document.querySelectorAll('.am-root.on .am-angle span, .am-root.on .am-angle b').forEach((b) => check(b, b.closest('.am-angle'), 4.5));
+  ['amName', 'amRegion'].forEach((id) => check(document.getElementById(id), document.getElementById('amStage'), 4.5));
+  return { n, bad };
+})()`;
+/* How far the nearby muscles stand off the bare background (mean RGB distance, 0 to 441), where no bone is behind them:
+   the same frame drawn with them, without them, and empty. The old 16% look gave about 16 on light and 75 on dark. */
+const MUSCLES_SEEN = `new Promise((res) => requestAnimationFrame(() => { try {
+  const T = window.ANATOMOTION._test, E = T.engine, c = document.querySelector('.am-root.on .am-canvas'), w = 150, h = Math.round(150 * c.height / c.width);
+  const k = document.createElement('canvas'); k.width = w; k.height = h; const g = k.getContext('2d', { willReadFrequently: true });
+  const grab = () => { T.renderNow(); g.clearRect(0, 0, w, h); g.drawImage(c, 0, 0, w, h); return g.getImageData(0, 0, w, h).data; };
+  const near = Object.values(E.muscles).filter((m) => m.visible && m.userData.id !== T.S.sel);
+  const all = grab(); near.forEach((m) => { m.visible = false; }); const none = grab();
+  E.rig.visible = false; const orbs = E.orbs.map((o) => o.visible); E.orbs.forEach((o) => { o.visible = false; }); const empty = grab();
+  E.rig.visible = true; near.forEach((m) => { m.visible = true; }); E.orbs.forEach((o, i) => { o.visible = orbs[i]; });
+  const d = (p, q, i) => Math.hypot(p[i] - q[i], p[i + 1] - q[i + 1], p[i + 2] - q[i + 2]);
+  let sum = 0, n = 0; for (let i = 0; i < all.length; i += 4) { if (d(none, empty, i) < 3 && d(all, empty, i) > 3) { sum += d(all, empty, i); n++; } }
+  res({ n, off: n ? Math.round(sum / n) : 0, blank: !empty[3] });
+} catch (e) { res(String(e)); } }))`;
+async function viewerMode(want) {
+  if (await ev(`window.ANATOMOTION._test.S.bg !== ${JSON.stringify(want)}`)) await click('.am-root.on .am-vtop [data-am="bg"]');
+  await sleep(700);
+  // buttons ease from one mode's colour to the other; software WebGL draws about one frame a second, so wait for them to land
+  await until(`document.getAnimations().every((a) => !(a instanceof CSSTransition) || a.playState !== 'running' || !/color/.test(a.transitionProperty))`, 12000);
+}
+
 async function openModule() {
   await ev(`(window.ANATOMOTION.isOpen() && window.ANATOMOTION.close(), 1)`);
   await sleep(200);
@@ -278,6 +316,29 @@ try {
       // hold the top of the movement for a still picture
       await ev(`(() => { const k = document.getElementById('amK'); k.value = 100; k.dispatchEvent(new Event('input', { bubbles: true })); return 1; })()`); await sleep(3000);
       await shot(`${tag}-biceps-contracted`);
+
+      /* Dark and light viewer: controls, sheet and nearby muscles, whatever the app's own theme */
+      if (!dark) {
+        await pickMuscle('coracobrachialis', 2200);
+        await ev(`(() => { const k = document.getElementById('amK'); k.value = 25; k.dispatchEvent(new Event('input', { bubbles: true })); return 1; })()`); await sleep(2500);
+        for (const mode of ['white', 'dark']) {
+          await viewerMode(mode);
+          const ct = await ev(CONTROLS);
+          ok(ct.n >= 12 && ct.bad.length === 0, `${tag}: ${mode} viewer: ${ct.n} buttons, labels and boxes readable (${ct.bad.join(' | ')})`);
+          const pb = await ev(CONTRAST('.am-root.on .am-panel'));
+          ok(pb.length === 0, `${tag}: ${mode} viewer: sheet readable (${pb.slice(0, 5).join(' | ')})`);
+          let seen = null; for (let t = 0; t < 4 && !(seen && seen.n > 40 && !seen.blank); t++) seen = await ev(MUSCLES_SEEN);
+          ok(seen && seen.n > 40 && seen.off >= 90, `${tag}: ${mode} viewer: nearby muscles stand off the background (${JSON.stringify(seen)})`);
+          await shot(`${tag}-${mode}-viewer`);
+          await click('.am-root.on .am-vtop [data-am="list"]'); await sleep(400);
+          const ls = await ev(`({ y: document.getElementById('amRoot').scrollTop, on: (() => { const r = document.querySelector('.am-sheet .am-row.on').getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; })() })`);
+          ok(ls.y === 0 && ls.on, `${tag}: ${mode} viewer: the muscle list opens on this muscle and the screen stays put (${JSON.stringify(ls)})`);
+          const lb = await ev(CONTRAST('.am-root.on .am-sheet'));
+          ok(lb.length === 0, `${tag}: ${mode} viewer: muscle list readable (${lb.slice(0, 5).join(' | ')})`);
+          await click('.am-root.on [data-am="sheetclose"]'); await sleep(200);
+        }
+        await pickMuscle('biceps_brachii', 1200);
+      }
 
       /* Card */
       await click('.am-root.on .am-seg [data-tab="card"]'); await sleep(700);
@@ -436,6 +497,25 @@ try {
       ok(await ev(`window.ANATOMOTION.isOpen() && !document.querySelector('.am-root').classList.contains('viewer')`), `${tag}: back from the 3D view returns to the module home`);
       await ev(`(window.ANATOMOTION.back(), 1)`); await sleep(300);
       ok(await ev(`!window.ANATOMOTION.isOpen() && getComputedStyle(document.querySelector('.am-root')).display === 'none'`), `${tag}: back again closes AnatoMotion`);
+    }
+
+    /* The app's no-blur pass (Android, low memory, Reduce Transparency; fastup-blur.js) rewrites glass surfaces with !important:
+       it must not pin the viewer's controls to one mode's colour (owner's pictures, 2026-12-24) */
+    if (size.full && !BEFORE) {
+      await ev(`(localStorage.setItem('smd_fastup_blur_all', '1'), 1)`);
+      await boot(size); await setTheme(false);
+      await openModule();
+      await click('.am-root.on .am-row[data-id="coracobrachialis"]');
+      const up = await until(`${T}.engine && ${T}.engine.built && document.getElementById('amLoading').hidden`, 90000);
+      ok(up && await until(`!!(window.SMD_NOBLUR && SMD_NOBLUR.stats.rules > 0)`, 15000), `${size.name}: no-blur pass on, 3D arm loaded`);
+      await sleep(2500);
+      for (const mode of ['white', 'dark']) {
+        await viewerMode(mode);
+        const ct = await ev(CONTROLS);
+        ok(ct.n >= 12 && ct.bad.length === 0, `${size.name}: no-blur pass, ${mode} viewer: ${ct.n} buttons, labels and boxes readable (${ct.bad.join(' | ')})`);
+        await shot(`${size.name}-noblur-${mode}-viewer`);
+      }
+      await ev(`(localStorage.removeItem('smd_fastup_blur_all'), window.ANATOMOTION.close(), 1)`);
     }
   }
 } catch (e) {

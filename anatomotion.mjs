@@ -403,7 +403,7 @@ function viewerHtml() {
       '<div class="am-vtop">' +
         '<button class="am-back dark" data-am="back" aria-label="Back">‹</button>' +
         '<span class="am-vhd"><span class="am-vttl" id="amName">AnatoMotion</span><span class="am-vsub" id="amRegion"></span></span>' +
-        '<button class="am-icon am-bgbtn" data-am="bg" aria-pressed="' + (S.bg === 'white') + '" aria-label="White or dark black background">' + ico(S.bg === 'white' ? 'light_mode' : 'dark_mode') + '</button>' +
+        '<button class="am-icon am-bgbtn" data-am="bg" aria-pressed="' + (S.bg === 'white') + '" aria-label="Light mode">' + ico(S.bg === 'white' ? 'light_mode' : 'dark_mode') + '</button>' +
         '<button class="am-icon" data-am="list" aria-label="All muscles">' + ico('format_list_bulleted') + '</button>' +
         '<button class="am-icon" data-am="reset" aria-label="Reset view">' + ico('center_focus_strong') + '</button>' +
         '<button class="am-icon" data-am="info" aria-label="About this model">' + ico('info') + '</button>' +
@@ -546,8 +546,7 @@ function makeEngine() {
     g.fillStyle = gr; g.fillRect(0, 0, 64, 512);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
-  const bgDark = bgTex([[0, '#0d1220'], [.55, '#070a12'], [1, '#030407']]);
-  const bgWhite = bgTex([[0, '#ffffff'], [.55, '#f2f4f8'], [1, '#e2e7f0']]);
+  const bgDark = bgTex(LOOKS.dark.bg), bgWhite = bgTex(LOOKS.white.bg);
   scene.background = S.bg === 'white' ? bgWhite : bgDark;
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -560,20 +559,25 @@ function makeEngine() {
   controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
   controls.minDistance = 0.12; controls.maxDistance = 3.4; controls.rotateSpeed = 0.7;
 
-  const key = new THREE.DirectionalLight(0xfff0e0, 2.4); key.position.set(-1.2, 2.2, 2.0); scene.add(key);
-  const fill = new THREE.DirectionalLight(0x8fa8ff, 0.45); fill.position.set(1.5, 0.6, 1.2); scene.add(fill);
-  const rim = new THREE.DirectionalLight(0x6fa8ff, 3.2); rim.position.set(0.6, 1.4, -2.2); scene.add(rim);
-  const rim2 = new THREE.DirectionalLight(0xff9a7a, 1.1); rim2.position.set(-2.0, 0.2, -1.4); scene.add(rim2);
-  scene.add(new THREE.HemisphereLight(0x3a4a70, 0x120808, 0.35));
+  // the lamps turn with the view, so a back or a sole is lit as well as the front (am15)
+  const lamps = new THREE.Group(); scene.add(lamps);
+  const key = new THREE.DirectionalLight(0xfff0e0, 2.4); key.position.set(-1.2, 2.2, 2.0); lamps.add(key);
+  const fill = new THREE.DirectionalLight(0x8fa8ff, 0.45); fill.position.set(1.5, 0.6, 1.2); lamps.add(fill);
+  const rim = new THREE.DirectionalLight(0x9cc0ff, 1.3); rim.position.set(0.6, 1.4, -2.2); lamps.add(rim);
+  const rim2 = new THREE.DirectionalLight(0xff9a7a, 1.1); rim2.position.set(-2.0, 0.2, -1.4); lamps.add(rim2);
+  const hemi = new THREE.HemisphereLight(0x9fb0d0, 0x4a3a3a, 1); scene.add(hemi);
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 1.15)); // gentler: strong bloom + pulsing glow read as screen blinking
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.32, 0.5, 1.15); composer.addPass(bloom); // gentler: strong bloom + pulsing glow read as screen blinking
   composer.addPass(new OutputPass());
 
-  const E = { stage, renderer, scene, camera, controls, composer, clock: new THREE.Clock(), U: { uTime: { value: 0 }, uGlow: { value: 1 } },
+  const E = { stage, renderer, scene, camera, controls, composer, clock: new THREE.Clock(), U: { uTime: { value: 0 }, uGlow: { value: 1 },
+      uGhost: { value: new THREE.Vector4(0.5, 0.95, 0.13, 1.5) }, uSelLift: { value: 1 }, uWarm: { value: 0 }, uMask: { value: null }, uRes: { value: new THREE.Vector2(1, 1) } },
+    mask: new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }), maskMat: new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }),
     bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], rig: new THREE.Group(), camGoal: null, raf: 0, dirtyPose: true, lost: false,
-    bgDark, bgWhite, lights: { key, fill, rim, rim2 }, boneMats: null, w: 0, h: 0 };
+    bgDark, bgWhite, lights: { key, fill, rim, rim2, hemi }, lamps, bloom, boneMats: null, w: 0, h: 0 };
+  E.U.uMask.value = E.mask.texture;
   scene.add(E.rig);
   applyBg(E);
   renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); E.lost = true; setLoading('The 3D view was paused by the phone. Close and open AnatoMotion again.'); });
@@ -596,9 +600,24 @@ function resize(E) {
   const w = E.stage.clientWidth, h = E.stage.clientHeight;
   if (!w || !h || (w === E.w && h === E.h)) return; // setSize clears the drawing buffer: a same-size resize blinked the stage
   E.w = w; E.h = h;
-  E.renderer.setSize(w, h, false); E.composer.setSize(w, h); E.camera.aspect = w / h;
+  E.renderer.setSize(w, h, false); E.composer.setSize(w, h);
+  E.renderer.getDrawingBufferSize(E.U.uRes.value); E.mask.setSize(Math.ceil(E.U.uRes.value.x / 6), Math.ceil(E.U.uRes.value.y / 6));
+  E.camera.aspect = w / h;
   applyViewOffset(E);
 }
+
+/* ---------- look per mode (am15, owner 2026-12-24: muscles clear in dark and light, not too dark, not too light)
+   Nearby muscles are see-through: `face` is how solid they are looking straight on, `edge` at the outline, so each one reads
+   as its own shape while the bones still show through. Over the chosen muscle (and the arteries, when on) they open to
+   `win`, so a deep muscle is never buried. `lift` brightens or deepens their colour for the background.
+   Colours go through ACES tone mapping, so the background stops are not the colours seen on screen. */
+const LOOKS = {
+  dark: { bg: [[0, '#39404f'], [.5, '#2a303c'], [1, '#1b1f28']], bgK: 1, key: 2.2, fill: 0.7, rim: 1.3, rim2: 0.8, hemi: 1.1, sky: 0x9fb0d0, ground: 0x4a3a3a, env: 0.42, exp: 1.0, bloom: true,
+    bone: 0xd8cab2, boneCtx: 0xaea28e, face: 0.54, edge: 0.95, win: 0.12, lift: 1.12, selLift: 1.5, nerve: 0xf6c94a, nerveE: 0x8a5d00, nerveOff: 0.34, warm: 0.35 },
+  white: { bg: [[0, '#ffffff'], [.55, '#f6f8fb'], [1, '#e9edf4']], bgK: 1.25, key: 2.0, fill: 0.6, rim: 0.9, rim2: 0.4, hemi: 0.7, sky: 0xffffff, ground: 0x8a7a72, env: 0.5, exp: 1.0, bloom: false,
+    bone: 0xd2c09c, boneCtx: 0xb3a283, face: 0.82, edge: 1.0, win: 0.12, lift: 1.0, selLift: 1.2, nerve: 0xd99a00, nerveE: 0x5c3b00, nerveOff: 0.5, warm: 1 }
+};
+const lookNow = () => LOOKS[S.bg === 'white' ? 'white' : 'dark'];
 
 /* ---------- materials */
 const PN = `
@@ -633,21 +652,29 @@ function muscleMat(E, colour) {
   m.userData.uAct = { value: 0 }; m.userData.uBulge = { value: 0 }; m.userData.uSel = { value: 0 };
   m.onBeforeCompile = sh => {
     sh.uniforms.uTime = E.U.uTime; sh.uniforms.uAct = m.userData.uAct; sh.uniforms.uBulge = m.userData.uBulge; sh.uniforms.uSel = m.userData.uSel;
+    sh.uniforms.uGhost = E.U.uGhost; sh.uniforms.uSelLift = E.U.uSelLift; sh.uniforms.uWarm = E.U.uWarm; sh.uniforms.uMask = E.U.uMask; sh.uniforms.uRes = E.U.uRes;
     sh.vertexShader = 'attribute vec4 aFib;\nvarying vec4 vFib;\nuniform float uBulge;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvFib = aFib;\ntransformed += objectNormal * aFib.w * uBulge;');
-    sh.fragmentShader = 'uniform float uTime; uniform float uAct; uniform float uSel;\nvarying vec4 vFib;\n' + PN + sh.fragmentShader
+    sh.fragmentShader = 'uniform float uTime; uniform float uAct; uniform float uSel;\nuniform vec4 uGhost; uniform float uWarm; uniform float uSelLift; uniform sampler2D uMask; uniform vec2 uRes;\nvarying vec4 vFib;\n' + PN + sh.fragmentShader
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         float ang = atan(vFib.y, vFib.x);
         float belly = vFib.w;
         float f1 = ang*46.0 + 5.0*sin(vFib.z*8.0); float f2 = ang*118.0 + vFib.z*31.0;
         float aa1 = 1.0 - smoothstep(0.4, 1.2, fwidth(f1)); float aa2 = 1.0 - smoothstep(0.4, 1.2, fwidth(f2));
         float h = (0.6*sin(f1)*aa1 + 0.35*sin(f2)*aa2) * (0.25 + 0.75*belly);
-        vec2 dH = vec2(dFdx(h), dFdy(h)) * 0.06 * uSel;
-        normal = pnArb(-vViewPosition, normal, dH, faceDirection);`)
+        vec2 dH = vec2(dFdx(h), dFdy(h)) * 0.06 * mix(0.45, 1.0, uSel);
+        normal = pnArb(-vViewPosition, normal, dH, faceDirection);
+        diffuseColor.rgb *= mix(uGhost.w, uSelLift, uSel);
+        diffuseColor.rgb = mix(mix(vec3(dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15))), diffuseColor.rgb, 0.82) * mix(vec3(1.0), vec3(1.0, 0.66, 0.60), uWarm), diffuseColor.rgb, uSel);   // nearby muscles a little quieter than the chosen one
+        if (uSel < 0.5) {
+          float fr = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 1.6);
+          float open = smoothstep(0.08, 0.7, texture2D(uMask, gl_FragCoord.xy / uRes).r);
+          diffuseColor.a = mix(mix(uGhost.x, uGhost.y, fr), mix(uGhost.z, uGhost.z * 2.2, fr), open) * opacity;
+        }`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         float wave = 0.65 + 0.35*sin(uTime*9.0 - vFib.z*14.0);
         totalEmissiveRadiance += vec3(0.85,0.05,0.04) * uAct * belly * wave * 0.55 * uSel;`);
   };
-  m.customProgramCacheKey = () => 'am-muscle';
+  m.customProgramCacheKey = () => 'am-muscle2';
   return m;
 }
 
@@ -708,7 +735,7 @@ function build(E) {
   for (let s = 0; s < nseg; s++) { E.segW.push(new THREE.Matrix4()); E.segBones.push([]); }
   E.skBones = M.segs.map(() => { const b = new THREE.Bone(); b.matrixAutoUpdate = false; return b; });
   E.skeleton = new THREE.Skeleton(E.skBones, M.segs.map(() => new THREE.Matrix4()));
-  const bm = boneMat(E, false), cm = boneMat(E, true); E.boneMats = { bm, cm }; applyBg(E);
+  const bm = boneMat(E, false), cm = boneMat(E, true); E.boneMats = { bm, cm };
   M.bones.forEach((e, i) => {
     const g = geom(e); g.setAttribute('aAtt', new THREE.BufferAttribute(new Float32Array(e.n * 2), 2));
     const mesh = new THREE.Mesh(g, e.ctx ? cm : bm);
@@ -760,6 +787,7 @@ function build(E) {
   E.joints = M.joints;
   E.jointBySeg = M.segs.map(() => []);
   Object.keys(M.joints).forEach(k => { const j = M.joints[k]; E.jointBySeg[j.seg].push(k); });
+  applyBg(E);
 }
 
 // Take the limb on screen apart so another limb's pack can be built in the same renderer (lights, camera and the
@@ -830,21 +858,22 @@ function applyLook(E) {
   const sel = S.sel, test = !!S.test;
   for (const id in E.muscles) {
     const m = E.muscles[id], mat = m.material, on = id === sel;
-    const op = on ? 1 : (S.ctx ? (test ? 0.1 : 0.16) : 0);
+    const op = on ? 1 : (S.ctx ? (test ? 0.42 : 1) : 0);         // scales LOOKS face / edge
     m.visible = op > 0;
-    const tr = op < 1;
+    const tr = !on;
+    m.layers.mask = on ? 3 : 1;                               // layer 1: drawn into the mask that opens the muscles in front
     if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
     mat.opacity = op; mat.depthWrite = true; m.renderOrder = tr ? 3 : 0; // depthWrite on context muscles stops transparent-sort flicker between overlapping muscles
     mat.userData.uSel.value = on ? 1 : 0;
     if (!on) { mat.userData.uAct.value = 0; mat.userData.uBulge.value = 0; }
   }
-  if (E.art) E.art.visible = S.artery;
+  if (E.art) { E.art.visible = S.artery; E.art.layers.mask = 3; }
   const lit = litNerves(E, FM[sel]);
   for (const n of E.nerves) {
     const on = lit.has(n.userData.key), mat = n.material, tr = true;
     n.userData.on = on; n.visible = S.nerve && (on || (S.ctx && !test));
     if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
-    mat.opacity = on ? 0.96 : 0.22; mat.depthWrite = false; mat.depthTest = !on; n.renderOrder = on ? 9 : 3; mat.emissiveIntensity = on ? 0.6 : 0.15;
+    mat.opacity = on ? 0.96 : lookNow().nerveOff; mat.depthWrite = false; mat.depthTest = !on; n.renderOrder = on ? 9 : 3; mat.emissiveIntensity = on ? 0.6 : 0.15;
   }
   setGlow(E);
 }
@@ -930,17 +959,45 @@ function fitView(E, instant) {
   else E.camGoal = { t: v.t, p: v.p, k: 0 };
 }
 
-/* ---------- stage background: white or dark black (stage only, panel keeps app theme) */
-function applyBg(E) {
+/* ---------- dark or light viewer: the 3D look, and every control on the screen (am15: the sheet and its buttons too) */
+function applyMode() {
   const white = S.bg === 'white';
-  if (E.scene) E.scene.background = white ? E.bgWhite : E.bgDark;
-  if (E.stage) E.stage.classList.toggle('am-stage-light', white);
-  if (E.lights) { E.lights.rim.intensity = white ? 1.1 : 3.2; E.lights.rim2.intensity = white ? 0.4 : 1.1; E.lights.key.intensity = white ? 2.0 : 2.4; }
-  if (E.scene) E.scene.environmentIntensity = white ? 0.55 : 0.38;
-  if (E.renderer) E.renderer.toneMappingExposure = white ? 1.0 : 1.05;
-  if (E.boneMats) { E.boneMats.bm.color.set(white ? 0xd6c5a2 : 0xe9dcc6); E.boneMats.cm.color.set(white ? 0xa8977a : 0xb9ad98); }
-  if (root) root.querySelectorAll('[data-am="bg"]').forEach(b => { b.setAttribute('aria-pressed', String(white)); const i = b.querySelector('.am-ic'); if (i) i.textContent = white ? 'light_mode' : 'dark_mode'; });
+  if (!root) return;
+  root.classList.toggle('am-m-light', white); root.classList.toggle('am-m-dark', !white);
+  const st = $('amStage'); if (st) st.classList.toggle('am-stage-light', white);
+  root.querySelectorAll('[data-am="bg"]').forEach(b => { b.setAttribute('aria-pressed', String(white)); const i = b.querySelector('.am-ic'); if (i) i.textContent = white ? 'light_mode' : 'dark_mode'; });
+  statusBar();
 }
+// Phone status bar: light text over the dark viewer, dark text over the light one; anywhere else the app's own theme.
+function statusBar() {
+  try {
+    if (!S.open || S.view !== 'viewer') { if (G.SMD_THEME_REVEAL && G.SMD_THEME_REVEAL.syncSystemUI) G.SMD_THEME_REVEAL.syncSystemUI(); return; }
+    const SB = G.Capacitor && G.Capacitor.Plugins && G.Capacitor.Plugins.StatusBar, white = S.bg === 'white';
+    if (SB && SB.setStyle) SB.setStyle({ style: white ? 'LIGHT' : 'DARK' });          // Capacitor "DARK" = light text
+    if (SB && SB.setBackgroundColor) { const p = SB.setBackgroundColor({ color: white ? '#eceff4' : '#1c202a' }); if (p && p.catch) p.catch(() => {}); }
+  } catch (e) {}
+}
+function applyBg(E) {
+  const white = S.bg === 'white', K = lookNow();
+  if (E.scene) { E.scene.background = white ? E.bgWhite : E.bgDark; E.scene.backgroundIntensity = K.bgK; E.scene.environmentIntensity = K.env; }
+  if (E.stage) E.stage.classList.toggle('am-stage-light', white);
+  if (E.lights) { const L = E.lights; L.key.intensity = K.key; L.fill.intensity = K.fill; L.rim.intensity = K.rim; L.rim2.intensity = K.rim2; L.hemi.intensity = K.hemi; L.hemi.color.set(K.sky); L.hemi.groundColor.set(K.ground); }
+  if (E.renderer) E.renderer.toneMappingExposure = K.exp;
+  if (E.bloom) E.bloom.enabled = K.bloom;                    // a glow only shows on dark; on light it would just grey the picture
+  if (E.boneMats) { E.boneMats.bm.color.set(K.bone); E.boneMats.cm.color.set(K.boneCtx); }
+  if (E.U) { E.U.uWarm.value = K.warm; E.U.uGhost.value.set(K.face, K.edge, K.win, K.lift); E.U.uSelLift.value = K.selLift; }
+  (E.nerves || []).forEach(n => { n.material.color.set(K.nerve); n.material.emissive.set(K.nerveE); if (!n.userData.on) n.material.opacity = K.nerveOff; });
+  (E.orbs || []).forEach(o => { o.material.blending = white ? THREE.NormalBlending : THREE.AdditiveBlending; });
+  applyMode();
+}
+// Silhouette of the chosen muscle (and the arteries) at low resolution: nearby muscles open over it.
+function drawMask(E) {
+  const R = E.renderer, sc = E.scene, bg = sc.background;
+  sc.background = null; sc.overrideMaterial = E.maskMat; E.camera.layers.set(1);
+  R.setRenderTarget(E.mask); R.setClearColor(0x000000, 1); R.clear(); R.render(sc, E.camera); R.setRenderTarget(null);
+  E.camera.layers.set(0); sc.overrideMaterial = null; sc.background = bg;
+}
+function draw(E) { if (S.ctx) drawMask(E); E.composer.render(); }
 
 /* ---------- labels */
 function labelEls(E) {
@@ -1069,8 +1126,9 @@ function loop() {
   E.controls.update();
   if (E.panHome) { const off = E.controls.target.clone().sub(E.panHome), d = off.length();
     if (d > E.panMax) { E.controls.target.copy(E.panHome).add(off.multiplyScalar(E.panMax / d)); } }
+  _v.copy(E.camera.position).sub(E.controls.target); E.lamps.rotation.y = Math.atan2(_v.x, _v.z) + 0.67;   // 0 at the usual front view
   updateLabels(E);
-  E.composer.render();
+  draw(E);
 }
 function start() { if (eng && !eng.raf) { eng.clock.getDelta(); eng.raf = G.requestAnimationFrame(loop); } }
 
@@ -1284,7 +1342,8 @@ function sheetHtml() {
 function openSheet(on) {
   const s = $('amSheet'); if (!s) return;
   S.sheet = on; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on));
-  if (on) { s.innerHTML = sheetHtml(); const r = s.querySelector('.am-row.on'); if (r) r.scrollIntoView({ block: 'center' }); }
+  if (on) { s.innerHTML = sheetHtml(); const r = s.querySelector('.am-row.on'); const b = s.querySelector('.am-sheet-b');
+    if (r && b) b.scrollTop += r.getBoundingClientRect().top - b.getBoundingClientRect().top - (b.clientHeight - r.offsetHeight) / 2; }   // scroll the list only: scrollIntoView also pushed the whole screen up
 }
 
 /* ---------------------------------------------------------------- info */
@@ -1330,6 +1389,7 @@ function openViewer(id) {
   root.classList.add('viewer');
   const v = $('amViewer');
   if (!v.firstChild) v.innerHTML = viewerHtml();
+  applyMode();
   wireSheet();
   S.sel = id; S.tab = 'learn';
   const f = FM[id]; S.move = f ? movesFor(f)[0] || null : null; S.t = 0; S.k = 0; S.playing = !reduced() && !!S.move;
@@ -1385,7 +1445,7 @@ function openViewer(id) {
   p.catch(() => {});
 }
 function showHomeView() {
-  S.view = 'home'; root.classList.remove('viewer');
+  S.view = 'home'; root.classList.remove('viewer'); statusBar();
   if (S.test) endTest();
   openSheet(false);
   paintHome();
@@ -1409,7 +1469,7 @@ function onClick(e) {
     case 'list': openSheet(true); break;
     case 'sheetclose': openSheet(false); break;
     case 'reset': if (eng) fitView(eng, false); break;
-    case 'bg': S.bg = S.bg === 'white' ? 'dark' : 'white'; try { G.localStorage.setItem('smd_am_bg', S.bg); } catch (e) {} if (eng) applyBg(eng); else if (root) root.querySelectorAll('[data-am="bg"]').forEach(x => x.setAttribute('aria-pressed', String(S.bg === 'white'))); break;
+    case 'bg': S.bg = S.bg === 'white' ? 'dark' : 'white'; try { G.localStorage.setItem('smd_am_bg', S.bg); } catch (e) {} if (eng) applyBg(eng); else applyMode(); break;
     case 'play': S.playing = !S.playing; renderPanel(); break;
     case 'move': S.move = id; S.t = 0; S.k = 0; S.playing = true; renderPanel(); if (eng) fitView(eng, false); break;
     case 'tog': S[id] = !S[id]; if (eng && eng.built) applyLook(eng); b.setAttribute('aria-pressed', String(S[id])); if (id === 'nerve') renderPanel(); break;
@@ -1464,6 +1524,7 @@ function close() {
   S.open = false;
   root.classList.remove('on');
   document.body.classList.remove('am-lock');
+  statusBar();
   if (eng && eng.raf) { G.cancelAnimationFrame(eng.raf); eng.raf = 0; }
   // Opened from Home: Home was hidden, so bring it back (see SMD_showHome in home.js). From RadioAnatome: it is still open underneath.
   if (S.from === 'home') { try { if (G.SMD_showHome) G.SMD_showHome(); } catch (e) {} }
@@ -1472,7 +1533,7 @@ function close() {
 
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
-  _test: { S, renderTest, renderNow() { if (eng && eng.built) eng.composer.render(); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg, DETENTS, sheetSnap, sheetRubber, setDetent, detent: () => detentIdx,
+  _test: { S, renderTest, renderNow() { if (eng && eng.built) draw(eng); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg, DETENTS, sheetSnap, sheetRubber, setDetent, detent: () => detentIdx,
     attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),

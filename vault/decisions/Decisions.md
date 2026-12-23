@@ -13514,3 +13514,12 @@ their own proof (`queueSelfProved`). Deck backups get a second key when `PREP_DE
 **Decision.** Added AnatoScale (`anatoscale-loader.js`, `anatoscale.mjs`, `anatoscale.css`, `atlas-pipeline/anatoscale_pack.mjs`, `atlas/anatoscale/`) behind `smd_anatoscale` (default ON; `?anatoscale=0` disables). Uses a separate `.atlas-as-card` catalog card, dedicated `anatoscale-v1` cache, and renders credits only on `#asInfo`. Does not alter `atlas/modules.json` or `atlas/3d/`.
 
 **Why.** Bridges whole-body anatomy (including 201 named muscles via `_MID`), regional dissections linked to RadioAnatome CT/MRI slices, and 16 molecular drug targets and organelles in a single lazy-loaded viewer without increasing boot payload or touching existing 3D assets.
+
+## 2026-12-24 · AnatoMotion viewer: one dark or light mode for the whole screen
+
+**Decision.** The viewer's sun / moon button now drives the sheet, buttons and labels as well as the 3D stage (before, the
+sheet kept the app's theme). Nearby muscles are drawn much more solid and open over the chosen muscle. After 2 s idle only
+the boxes behind the labels melt away; the words stay readable.
+
+**Why.** Owner, with two phone pictures: muscles not clearly visible, buttons not right for dark or light, "not too dark or
+not too light keeping same premiumness".
