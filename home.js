@@ -7579,7 +7579,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         cardEls.forEach(function (el, i) { el.addEventListener("click", function () { qEl.value = qs[i]; send(); }); });
       } else {
         if (cardEls[0]) cardEls[0].addEventListener("click", function () { close(); try { openDxChooser(); } catch (e) {} });
-        if (cardEls[1]) cardEls[1].addEventListener("click", function () { qEl.value = "How to treat organophosphate poisoning?"; try { qEl.focus(); } catch (e) {} });
+        if (cardEls[1]) cardEls[1].addEventListener("click", function () { qEl.value = "How to treat organophosphate poisoning?"; try { qEl.focus(); try { maikSyncMorph(); } catch (e2) {} } catch (e) {} });
         if (cardEls[2]) cardEls[2].addEventListener("click", function () { close(); setTimeout(function () { try { if (window.MEDDB && MEDDB.openList) MEDDB.openList(); else if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else if (typeof toast === "function") toast("Loading…"); } catch (e) {} }, 60); });
       }
       body.scrollTop = 0;
@@ -7630,6 +7630,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var afterGreet = n
         .replace(/^(hi+|hey+|hello|helo|yo|hiya|sup|namaste|hai|greetings|good (morning|afternoon|evening|night))\b/i, "")
         .replace(/^\s*(there|doc|doctor|team|everyone|all|maik|sir|ma'?am|maam|dude|bro|man|buddy)\b/i, "")
+        .replace(/\b(how (are|r) (you|u)( (doing|today|keeping))?|how'?s it going|how do you do|what'?s up|whats up|hope (you'?re|you are) (well|good|fine))\b/gi, " ")
         .replace(/[\s,!.?]+/g, " ").trim();
       var greetOnly = afterGreet.split(" ").filter(function (w) { return w.length >= 2 && MAIK_CASUAL.indexOf(w) < 0; }).length === 0;
       /* A GREETING IS ROUTED BY WHO PAYS FOR IT.
@@ -7646,12 +7647,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
        * The replies are deliberately ONE short line. The old version was a scripted paragraph listing
        * everything MaiK could do, which is what made it read as a bot rather than an assistant.
        */
-      if (byeHit || (casualHit && isShort && greetOnly)) {
+      if (byeHit || (casualHit && toks.length <= 8 && greetOnly)) {
         // On-device used to be exempted ("free and offline: let it answer in its own voice"). Owner
         // transcripts 2026-09-19: MaiK Lite took 7 to 9 s to say hello, wrapped in the clinical
         // disclaimer and answer chips, and MAiK Cortex answered "Hi" with a leaked training template
         // ("##Instruction: ... ##Options:"). A greeting is never worth a model call on any engine.
         if (byeHit) return { kind: "casual", reply: "Goodbye." };
+        if (/\bhow (are|r) (you|u)\b|how'?s it going/.test(n)) return { kind: "casual", reply: "I\u2019m well, thanks. What would you like to look at?" };
         return { kind: "casual", reply: "Hello. What would you like to look at?" };
       }
       // Complaint about MaiK's OWN last answer/behaviour, not a new clinical question. Owner report
@@ -9163,7 +9165,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var row = think.querySelector(".maik-refuse-chips");
       chips.forEach(function (c) {
         var b = document.createElement("button"); b.className = "maik-chip"; b.type = "button"; b.textContent = c[0];
-        b.addEventListener("click", function () { try { qEl.value = c[1]; qEl.focus(); if (qEl.setSelectionRange) { var L = qEl.value.length; qEl.setSelectionRange(L, L); } } catch (e) {} });
+        b.addEventListener("click", function () { try { qEl.value = c[1]; qEl.focus(); try { maikSyncMorph(); } catch (e2) {} if (qEl.setSelectionRange) { var L = qEl.value.length; qEl.setSelectionRange(L, L); } } catch (e) {} });
         row.appendChild(b);
       });
       try { scroll(); } catch (e) {}
@@ -9698,7 +9700,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                 try { var _old = host.closest(".maik-b") || host; _old.remove(); } catch (e) {}
                 runClinical(question, retrieval, depth, active, topicLabel);
               }));
-              acts.appendChild(act("Edit", function () { try { qEl.value = userQ; qEl.focus(); qEl.setSelectionRange(qEl.value.length, qEl.value.length); } catch (e) {} }));
+              acts.appendChild(act("Edit", function () { try { qEl.value = userQ; qEl.focus(); try { maikSyncMorph(); } catch (e2) {} qEl.setSelectionRange(qEl.value.length, qEl.value.length); } catch (e) {} }));
               var svB = document.createElement("button"); svB.type = "button"; svB.className = "maik-fb-b maik-act"; maikActIcon(svB, "Save");
               svB.addEventListener("click", function () { maikSaveAnswerUI(host, userQ, topicLabel, svB); });
               acts.appendChild(svB);
@@ -10205,7 +10207,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }
       if (route.kind === "help") {
         var h = bubble("ai", '<div class="maik-welcome"><b>Ask Maik</b> is StewardMD’s clinical knowledge assistant. I can:<br>• answer general clinical & drug questions (grounded in StewardMD’s knowledge base)<br>• point you to the calculators and drug reference<br>• add commentary once you’ve run a patient assessment.<br><br>To assess a patient, start <b>Dx My Patient</b> or <b>Clinical Reasoning</b> and enter the findings.</div>');
-        [["Ask a clinical question", function () { qEl.value = "How do we treat DKA?"; try { qEl.focus(); } catch (e) {} }], ["Start Dx My Patient", function () { close(); try { openDxChooser(); } catch (e) {} }]].forEach(function (c) { var b = document.createElement("button"); b.className = "maik-chip"; b.style.margin = "8px 6px 0 0"; b.textContent = c[0]; b.addEventListener("click", c[1]); h.appendChild(b); }); scroll(); return;
+        [["Ask a clinical question", function () { qEl.value = "How do we treat DKA?"; try { qEl.focus(); try { maikSyncMorph(); } catch (e2) {} } catch (e) {} }], ["Start Dx My Patient", function () { close(); try { openDxChooser(); } catch (e) {} }]].forEach(function (c) { var b = document.createElement("button"); b.className = "maik-chip"; b.style.margin = "8px 6px 0 0"; b.textContent = c[0]; b.addEventListener("click", c[1]); h.appendChild(b); }); scroll(); return;
       }
       if (route.kind === "patient") {
         q = maikStripIds(q);   // a hospital ID never reaches the model (the old redirect kept these messages on the phone)
@@ -10305,7 +10307,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             try { (host.closest(".maik-b") || host).remove(); } catch (e) {}   // replace, never stack
             runClinical(q, q, "concise", maikActiveCase(), maikV2() ? maikCanonTopic(q) : q);
           } else if (label === "Edit") {
-            try { qEl.value = q; qEl.focus(); qEl.setSelectionRange(q.length, q.length); } catch (e) {}
+            try { qEl.value = q; qEl.focus(); try { maikSyncMorph(); } catch (e2) {} qEl.setSelectionRange(q.length, q.length); } catch (e) {}
           } else if (label === "Save") {
             maikSaveAnswerUI(host, q, "", b); return;
           } else if (label === "Yes" || label === "No") {
@@ -11202,7 +11204,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var uok = function () { try { toast("Copied"); } catch (e) {} };
           try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(utxt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} uok(); }, uok); else uok(); } catch (e) { uok(); }
         } else {
-          try { qEl.value = utxt; qEl.focus(); qEl.setSelectionRange(utxt.length, utxt.length); } catch (e) {}
+          try { qEl.value = utxt; qEl.focus(); try { maikSyncMorph(); } catch (e2) {} qEl.setSelectionRange(utxt.length, utxt.length); } catch (e) {}
         }
         return;
       }
@@ -11997,7 +11999,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function openScribeDialog() {
       if (!(window.SMD_VOICE && SMD_VOICE.openDialog)) { toast("Voice intake is still loading…"); return; }
       try { qEl.blur(); } catch (e) {}
-      SMD_VOICE.openDialog({ target: "text", onText: function (t) { if (!t) return; var base = (qEl.value || "").trim(); qEl.value = (base ? base + " " : "") + t; autosizeQ(); refreshExtract(); try { qEl.focus(); } catch (e) {} } });
+      SMD_VOICE.openDialog({ target: "text", onText: function (t) { if (!t) return; var base = (qEl.value || "").trim(); qEl.value = (base ? base + " " : "") + t; autosizeQ(); refreshExtract(); try { maikSyncMorph(); } catch (e2) {} try { qEl.focus(); } catch (e) {} } });
     }
     if (micBtn) {
       micBtn.addEventListener("click", function () { if (longPressed) { longPressed = false; return; } scTap(); });
@@ -12182,6 +12184,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) {}
     }
     qEl.addEventListener("input", function () { autosizeQ(); refreshExtract(); maikSyncMorph(); maikBuddyCue("typing"); });
+    // Programmatic fills (edit, chips, paste through the iOS menu) skip "input" on some paths: resync on focus, paste and change too.
+    ["focus", "paste", "change", "keyup"].forEach(function (evn) { qEl.addEventListener(evn, function () { setTimeout(function () { try { maikSyncMorph(); } catch (e) {} }, 0); }); });
     maikSyncMorph();
     maikWireModelEffort();
     qEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); send(); } });
@@ -12203,7 +12207,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var res = m.getAttribute("data-maik-tmode") === "research";
       setResearchMode(res);
       // Research is seeded with the topic; the clinician can add what to review before sending.
-      if (res && !qEl.value.trim()) { qEl.value = _maikPin.name; try { autosizeQ(); } catch (e) {} }
+      if (res && !qEl.value.trim()) { qEl.value = _maikPin.name; try { autosizeQ(); maikSyncMorph(); } catch (e) {} }
       try { qEl.focus(); } catch (e) {}
     });
     if (opts && opts.topic && opts.topic.name) {

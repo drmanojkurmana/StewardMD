@@ -77,6 +77,13 @@ ok("greeting reply is one short line", hi.reply.length < 60 && hi.reply.split("\
 ok("greeting reply does not recite a capability list", !/calculator|drug information|patient assessment/i.test(hi.reply));
 ok("sign-off is its own reply", maikRoute("bye", false).reply === "Goodbye.");
 
+// Owner phone 2026-12-23: "Hello Maik how are you doing" got a depression overview.
+setEngine("local");
+[["Hello Maik how are you doing"], ["hi how are you"], ["hey maik, how's it going?"], ["good morning doctor how are you today"]]
+  .forEach(([q]) => ok(kind(q) === "casual", "greeting + how-are-you is casual: " + JSON.stringify(q) + " -> " + kind(q)));
+ok("how-are-you gets a reply to the question", /well/.test(maikRoute("hello maik how are you doing", false).reply));
+ok("how are you + clinical still clinical", kind("hi how are you, dose of amoxicillin for otitis") === "clinical");
+
 // A greeting WITH a real question still gets answered on every engine - the original bug.
 ["cloud", "rag", "local"].forEach((e) => {
   setEngine(e);
@@ -93,7 +100,7 @@ setEngine("cloud");
 ok(kind("rx of uti") === "clinical", "CONTROL 'rx of uti' still clinical");
 
 // source guard
-ok(/var greetOnly =/.test(home) && /casualHit && isShort && greetOnly/.test(home), "maikRoute still gates on greetOnly (not the old keyword allow-list)");
+ok(/var greetOnly =/.test(home) && /casualHit && toks.length <= 8 && greetOnly/.test(home), "maikRoute still gates on greetOnly (not the old keyword allow-list)");
 ok(!home.includes("Hello. I can help with clinical knowledge"), "the scripted greeting is gone from home.js");
 ok(!/var MAIK_ACK =/.test(home), "MAIK_ACK is dead code once the ack reply is gone");
 
