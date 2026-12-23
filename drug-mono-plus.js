@@ -21,6 +21,7 @@
   }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function emph(v, sec) { return (typeof window !== "undefined" && window.SMD_DRUGS_SAFETY && SMD_DRUGS_SAFETY.emphasise) ? SMD_DRUGS_SAFETY.emphasise(v, sec) : esc(v); }
   // Label text is verbatim and can hold en/em dashes; anything this module renders must not.
   function nd(s) { return String(s == null ? "" : s).replace(/\s*[\u2013\u2014]\s*/g, " - "); }
   function arr(a) { return Array.isArray(a) ? a : []; }
@@ -104,7 +105,7 @@
     return '<div class="gd-sec mp-sec mp-boxed" data-sec="boxed" role="note"><div class="gd-h">Boxed warning<span class="gd-q">Read first</span></div><ul class="mp-bx">' +
       L.map(function (x) {
         var i = x.indexOf(": ");
-        return '<li>' + (i > 0 && i < 60 ? '<b>' + esc(x.slice(0, i)) + '</b>' + esc(x.slice(i)) : esc(x)) + '</li>';
+        return '<li>' + (i > 0 && i < 60 ? '<b>' + esc(x.slice(0, i)) + '</b>' + emph(x.slice(i), "boxed_warning") : emph(x, "boxed_warning")) + '</li>';
       }).join("") + '</ul></div>';
   }
 
@@ -174,7 +175,7 @@
     return sec("screen", "Before the first dose", "Check first", '<ul class="mp-scr">' + S.map(function (s) {
       return '<li><span class="mp-box" aria-hidden="true"></span><div class="mp-scr-b"><div class="mp-scr-t">' + esc(nd(s.t)) +
         (s.tag ? ' <span class="mp-tag">' + esc(nd(s.tag)) + '</span>' : '') + '</div>' +
-        (s.w ? '<div class="mp-scr-w">' + esc(nd(s.w)) + '</div>' : '') + '</div></li>';
+        (s.w ? '<div class="mp-scr-w">' + emph(nd(s.w), "screening") + '</div>' : '') + '</div></li>';
     }).join("") + '</ul>');
   }
 
@@ -187,10 +188,10 @@
     if (I.title || I.total) h += '<div class="mp-inf-h">' + (I.title ? '<b>' + esc(nd(I.title)) + '</b>' : '') + (I.total ? '<span class="mp-inf-tot">' + esc(nd(I.total)) + '</span>' : '') + '</div>';
     if (steps.length) h += '<ol class="mp-inf">' + steps.map(function (s, i) {
       return '<li><span class="mp-dot">' + (i + 1) + '</span><div class="mp-inf-b"><div class="mp-inf-at">' + esc(nd(s.at)) + '</div>' +
-        (s.rate ? '<div class="mp-inf-rate">' + esc(nd(s.rate)) + '</div>' : '') +
-        (s.act ? '<div class="mp-inf-act">' + esc(nd(s.act)) + '</div>' : '') + '</div></li>';
+        (s.rate ? '<div class="mp-inf-rate">' + emph(nd(s.rate), "infusion") + '</div>' : '') +
+        (s.act ? '<div class="mp-inf-act">' + emph(nd(s.act), "infusion") + '</div>' : '') + '</div></li>';
     }).join("") + '</ol>';
-    if (arr(I.notes).length) h += '<ul class="gd-b mp-inf-n">' + arr(I.notes).map(function (n) { return '<li>' + esc(nd(n)) + '</li>'; }).join("") + '</ul>';
+    if (arr(I.notes).length) h += '<ul class="gd-b mp-inf-n">' + arr(I.notes).map(function (n) { return '<li>' + emph(nd(n), "infusion") + '</li>'; }).join("") + '</ul>';
     return sec("infusion", "Infusion steps", "Rate by step", h);
   }
 
@@ -215,7 +216,7 @@
     h += '<tr><th class="mp-lc-s">Test</th>' + cols.map(function (x) { return '<th>' + esc(nd(x)) + '</th>'; }).join("") + '</tr></thead><tbody>';
     rows.forEach(function (r) {
       var at = arr(r.at);
-      h += '<tr><th class="mp-lc-s" scope="row"><div>' + esc(nd(r.lab)) + '</div>' + (r.note ? '<div class="mp-lc-n">' + esc(nd(r.note)) + '</div>' : '') + '</th>' +
+      h += '<tr><th class="mp-lc-s" scope="row"><div>' + esc(nd(r.lab)) + '</div>' + (r.note ? '<div class="mp-lc-n">' + emph(nd(r.note), "monitoring") + '</div>' : '') + '</th>' +
         cols.map(function (x, i) { return at.indexOf(i) >= 0 ? '<td class="mp-on" data-col="' + i + '"><span class="mp-lcd" aria-label="due"></span></td>' : '<td data-col="' + i + '"></td>'; }).join("") + '</tr>';
     });
     h += '</tbody></table></div>';
@@ -228,7 +229,7 @@
     if (!on() || !g || !g.verify) return "";
     var U = arr(g.verify.unchecked).filter(Boolean);
     if (!U.length) return "";
-    return sec("verify", "Not checked against the label", "Verify locally", '<ul class="gd-b">' + U.map(function (u) { return '<li>' + esc(nd(u)) + '</li>'; }).join("") + '</ul>', "mp-verify");
+    return sec("verify", "Not checked against the label", "Verify locally", '<ul class="gd-b">' + U.map(function (u) { return '<li>' + emph(nd(u), "warnings") + '</li>'; }).join("") + '</ul>', "mp-verify");
   }
 
   /* ---- jump bar + folding ---- */

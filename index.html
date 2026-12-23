@@ -123,6 +123,8 @@ try{var _sq=location.search||"";var _sv=!/[?&]splashv2=0\b/.test(_sq)&&(/[?&]spl
      html[data-appearance] before paint so glass surfaces don't flash. ICU/GHIS never touched. -->
 <link rel="stylesheet" href="/appearance.css?v=appx6-flatsquare-kbglass1-rd1-km1-notile1-brands2-read1-uia2-solidsheet1-glassb1">
 <link rel="stylesheet" href="/graphite-dark.css?v=black4-emerald1">
+<!-- BEST SMDUI measurement layer: spacing/radius/type/touch tokens + Home/nav batch 1. See BEST-SMDUI.md. -->
+<link rel="stylesheet" href="/best-smdui.css?v=bestsmdui1">
 <!-- Horizontal-slide lock: a device sub-pixel / vw / safe-area overflow was letting full-screen
      overlays scroll sideways, dragging the page and exposing the dark scrim on the right. Lock the
      horizontal axis on the app's scroll surfaces (vertical scroll kept). Nested horizontal scrollers
@@ -293,10 +295,9 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
    white at launch, light mode included). */
 #smdBootSplash{position:fixed;inset:0;z-index:2147483000;background:#08302b}
 #smdBootSplash>*{visibility:hidden}
-/* Owner 2026-12-07 ("logo showing up on screen immediately on click"): on the phone the launch screen and a native
-   logo view already show the finished mark at this exact spot, so the splash starts from it (every logo animation
-   at its end state) instead of drawing it again. smd_launch_logo = "0" brings the stroke draw back. */
-#smdBootSplash.sbs-held .sbs-logo-stage,#smdBootSplash.sbs-held .sbs-logo-stage *,#smdBootSplash.sbs-held .sbs-logo-stage *::after{animation-delay:-30s!important}
+/* Owner 2026-12-23: EMPTY screen first, logo forms from nothing. Held (native handoff) hides
+   everything - never the finished mark, never formation drawn over a formed logo. */
+#smdBootSplash.sbs-held>*{visibility:hidden}
 /* Live formation restart: held only covers the native handoff first paint. At handoff the
    full intro drops held and restarts the logo animations so the strokes actually draw. */
 #smdBootSplash.sbs-restart .sbs-logo-stage,#smdBootSplash.sbs-restart .sbs-logo-stage *,#smdBootSplash.sbs-restart .sbs-logo-stage *::after{animation:none!important}</style>
@@ -316,6 +317,10 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
       <img class="sbs-logo" src="/logo.png" alt="StewardMD logo" width="107" height="107">
       <span class="sbs-mark" aria-hidden="true"></span>
       <span class="sbs-reflection" aria-hidden="true"></span>
+      <svg class="sbs-form" aria-hidden="true" focusable="false" viewBox="275 275 440 440"><defs>
+
+
+<mask id="sbsfm1" maskUnits="userSpaceOnUse" x="275" y="275" width="440" height="440"><rect x="275" y="275" width="440" height="440" fill="#000"/><path class="sbs-mpath sbs-m1" pathLength="100" d="M544,380 C536.7,373.8 510.7,351.8 500,343 C489.3,334.2 487.5,331.3 480,327 C472.5,322.7 464.2,318.5 455,317 C445.8,315.5 436.7,315.8 425,318 C413.3,320.2 396.7,322.2 385,330 C373.3,337.8 361.5,351.7 355,365 C348.5,378.3 346.5,396.7 346,410 C345.5,423.3 347.7,434.2 352,445 C356.3,455.8 362.0,463.8 372,475 C382.0,486.2 405.3,505.8 412,512"/></mask><mask id="sbsfm2" maskUnits="userSpaceOnUse" x="275" y="275" width="440" height="440"><rect x="275" y="275" width="440" height="440" fill="#000"/><path class="sbs-mpath sbs-m2" pathLength="100" d="M315,572 C323.3,573.0 350.8,578.8 365,578 C379.2,577.2 387.5,574.3 400,567 C412.5,559.7 426.7,545.2 440,534 C453.3,522.8 466.7,511.2 480,500 C493.3,488.8 506.7,478.0 520,467 C533.3,456.0 546.7,441.7 560,434 C573.3,426.3 587.5,422.0 600,421 C612.5,420.0 623.0,424.3 635,428 C647.0,431.7 665.8,440.5 672,443"/></mask><mask id="sbsfm3" maskUnits="userSpaceOnUse" x="275" y="275" width="440" height="440"><rect x="275" y="275" width="440" height="440" fill="#000"/><path class="sbs-mpath sbs-m3" pathLength="100" d="M568,488 C575.3,495.0 600.0,518.0 612,530 C624.0,542.0 632.7,549.2 640,560 C647.3,570.8 654.0,582.0 656,595 C658.0,608.0 656.0,625.5 652,638 C648.0,650.5 643.2,661.7 632,670 C620.8,678.3 600.3,685.5 585,688 C569.7,690.5 553.3,690.8 540,685 C526.7,679.2 515.8,664.2 505,653 C494.2,641.8 482.2,626.3 475,618 C467.8,609.7 461.2,609.7 462,603 C462.8,596.3 472.0,585.5 480,578 C488.0,570.5 501.3,564.3 510,558 C518.7,551.7 528.3,543.0 532,540"/></mask></defs><path class="sbs-fill sbs-f1" mask="url(#sbsfm1)" d="M426,300 L449,300 L450,301 L462,302 L465,304 L477,307 L479,309 L493,315 L507,326 L553,373 L553,375 L545,380 L532,391 L527,391 L485,348 L473,340 L455,333 L449,333 L448,332 L420,333 L413,335 L408,338 L405,338 L391,347 L375,363 L368,375 L364,388 L362,391 L362,396 L361,397 L361,419 L366,436 L375,452 L422,499 L414,507 L410,509 L408,512 L400,518 L398,517 L352,472 L343,459 L336,444 L332,429 L332,424 L331,423 L331,392 L336,372 L342,359 L344,357 L344,355 L351,344 L353,343 L354,340 L365,328 L368,327 L375,320 L377,320 L380,317 L392,310 L408,304 L411,304 L414,302 L425,301 Z"/><path class="sbs-fill sbs-f2" mask="url(#sbsfm2)" d="M595,406 L610,406 L611,407 L624,408 L646,416 L657,423 L674,439 L668,444 L665,445 L664,447 L660,449 L651,457 L634,444 L617,437 L593,436 L592,437 L587,437 L574,442 L563,449 L505,499 L499,504 L497,504 L496,506 L469,529 L458,537 L454,542 L443,550 L416,574 L402,584 L386,591 L371,594 L357,594 L356,593 L349,593 L340,591 L328,586 L314,576 L315,574 L319,572 L329,563 L338,557 L341,557 L343,559 L355,564 L373,564 L384,560 L394,553 L402,545 L405,544 L408,540 L418,533 L437,516 L441,514 L445,509 L448,508 L482,478 L485,477 L486,475 L491,472 L527,440 L530,439 L532,436 L553,419 L555,419 L565,413 L577,409 L594,407 Z"/><path class="sbs-fill sbs-f3" mask="url(#sbsfm3)" d="M582,478 L654,549 L661,559 L669,577 L674,597 L674,621 L672,631 L664,653 L656,667 L654,668 L646,679 L633,690 L617,700 L614,700 L610,703 L599,705 L595,707 L574,709 L573,708 L558,707 L542,702 L529,695 L527,695 L513,685 L434,606 L434,604 L436,602 L443,597 L463,578 L469,574 L473,569 L476,568 L478,565 L497,550 L513,535 L518,534 L534,550 L535,553 L510,576 L505,579 L502,583 L499,584 L493,591 L481,600 L478,603 L478,606 L534,662 L542,668 L554,674 L569,677 L585,677 L603,672 L616,664 L632,647 L640,631 L643,616 L642,595 L638,582 L627,565 L587,525 L582,522 L560,500 L559,498 L581,479 Z"/></svg>
       <svg class="sbs-logo-trace" viewBox="0 0 368 368" aria-hidden="true" focusable="false">
         <path pathLength="1" style="--sbs-trace-duration:.468s;--sbs-trace-delay:0s" d="M143 53 Q143 53 145.4 53.45 L156.6 55.55 Q159 56 161.25 57.05 L171.75 61.95 Q174 63 179.4 68.25 L204.6 92.75 Q210 98 210 98.45 L210 100.55 Q210 101 208.05 102.5 L198.95 109.5 Q197 111 196.4 111 L193.6 111 Q193 111 188.95 106.8 L170.05 87.2 Q166 83 163.45 81.8 L151.55 76.2 Q149 75 145.85 75 L131.15 75 Q128 75 125.6 76.05 L114.4 80.95 Q112 82 110.2 83.8 L101.8 92.2 Q100 94 99.25 95.5 L95.75 102.5 Q95 104 94.7 104.9 L93.3 109.1 Q93 110 93 113.15 L93 127.85 Q93 131 94.5 133.85 L101.5 147.15 Q103 150 107.05 153.9 L125.95 172.1 Q130 176 127.75 177.95 L117.25 187.05 Q115 189 109.9 183.9 L86.1 160.1 Q81 155 79.65 151.1 L73.35 132.9 Q72 129 72.15 125.55 L72.85 109.45 Q73 106 74.2 103 L79.8 89 Q81 86 83.7 83 L96.3 69 Q99 66 102.45 64.35 L118.55 56.65 Q122 55 125.15 54.7 L139.85 53.3 Q143 53 143 53 Z"></path>
         <path pathLength="1" style="--sbs-trace-duration:.468s;--sbs-trace-delay:.468s" d="M186 171 Q186 171 176.85 178.95 L134.15 216.05 Q125 224 122.75 225.35 L112.25 231.65 Q110 233 108.05 233.45 L98.95 235.55 Q97 236 95.05 235.85 L85.95 235.15 Q84 235 82.5 234.55 L75.5 232.45 Q74 232 72.2 230.8 L63.8 225.2 Q62 224 62 223.7 L62 222.3 Q62 222 64.25 220.35 L74.75 212.65 Q77 211 78.35 211.6 L84.65 214.4 Q86 215 89 214.7 L103 213.3 Q106 213 122.05 199.65 L196.95 137.35 Q213 124 216.3 123.1 L231.7 118.9 Q235 118 238.15 118.3 L252.85 119.7 Q256 120 258.7 121.35 L271.3 127.65 Q274 129 275.5 130.35 L282.5 136.65 Q284 138 284 138.45 L284 140.55 Q284 141 282.05 142.5 L272.95 149.5 Q271 151 270.55 151 L268.45 151 Q268 151 266.65 149.8 L260.35 144.2 Q259 143 257.5 142.4 L250.5 139.6 Q249 139 246.15 139 L232.85 139 Q230 139 227.9 140.05 L218.1 144.95 Q216 146 211.5 149.75 L190.5 167.25 Q186 171 186 171 Z"></path>
@@ -462,12 +467,37 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
   @keyframes sbsQuietFocus{0%{filter:blur(1.6px);transform:scale(.96);opacity:0}38%{filter:blur(.6px);transform:scale(.985);opacity:.55}62%,100%{filter:blur(0);transform:scale(1);opacity:1}}
   @keyframes sbsQuietReflection{0%,22%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
   @keyframes sbsSignatureFillDark{0%,12%{background:#9bb5ae;opacity:0}60%{opacity:1}100%{background:#4b9e8d;opacity:1}}
+
+  /* Preview formation (owner 2026-12-23): the logo itself forms - exact filled strokes
+     revealed along their centerlines, slowed 35%. No existing logo underneath, no outline glow. */
+  #smdBootSplash .sbs-logo,#smdBootSplash .sbs-mark,#smdBootSplash .sbs-logo-trace,#smdBootSplash .sbs-reflection{display:none!important}
+  #smdBootSplash .sbs-form{position:absolute;inset:0;width:100%;height:100%;color:#0e6e63;overflow:visible}
+  #smdBootSplash.sbs-dark .sbs-form{color:#fff;filter:drop-shadow(0 0 10px rgba(79,214,194,.45))}
+  #smdBootSplash .sbs-fill{fill:currentColor}
+  #smdBootSplash .sbs-mpath{fill:none;stroke:#fff;stroke-width:64;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:sbsFormDraw .46s cubic-bezier(.4,0,.2,1) forwards;animation-play-state:paused}
+  #smdBootSplash .sbs-m2{animation-delay:.46s}
+  #smdBootSplash .sbs-m3{animation-duration:.61s;animation-delay:.91s}
+  #smdBootSplash.sbs-visible .sbs-mpath{animation-play-state:running}
+  @keyframes sbsFormDraw{to{stroke-dashoffset:0}}
+  #smdBootSplash .sbs-word{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.11s both;animation-play-state:paused}
+  #smdBootSplash .sbs-tag{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.42s both;animation-play-state:paused}
+  #smdBootSplash.sbs-visible .sbs-word,#smdBootSplash.sbs-visible .sbs-tag{animation-play-state:running}
+  #smdBootSplash.sbs-held>*{visibility:hidden}
+  /* Nothing else on screen until the logo has formed: bar and foot rise after it. */
+  #smdBootSplash .sbs-bar{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.62s both;animation-play-state:paused}
+  #smdBootSplash .sbs-foot{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.78s both;animation-play-state:paused}
+  #smdBootSplash.sbs-visible .sbs-bar,#smdBootSplash.sbs-visible .sbs-foot{animation-play-state:running}
+  @keyframes sbsWordRise{0%{opacity:0;transform:translateY(10px);filter:blur(4px)}100%{opacity:1;transform:none;filter:blur(0)}}
   @media (prefers-reduced-motion:reduce){
     #smdBootSplash .sbs-bar>span{animation-duration:2.2s}
     #smdBootSplash:not(.sbs-dark) .sbs-logo,#smdBootSplash .sbs-mark{animation:none;opacity:1}
     #smdBootSplash.sbs-dark .sbs-mark{animation:none;background:#fff}
     #smdBootSplash .sbs-logo-trace{display:none;animation:none;filter:none}
     #smdBootSplash .sbs-reflection{display:none}
+    #smdBootSplash .sbs-form{display:none}
+    #smdBootSplash .sbs-mark{display:block!important}
+    #smdBootSplash .sbs-word,#smdBootSplash .sbs-tag,#smdBootSplash .sbs-bar,#smdBootSplash .sbs-foot{animation:none;opacity:1}
+    #smdBootSplash.sbs-held>*{visibility:visible}
   }
   /* ── v2 (html.smd-splash-v2) · Direction C: gradient depth, glass cards, bold type ──
      THE BOOT SPLASH IS A SEQUENCE OF TWO PASSIVE SCREENS (no button, no hold; the boot script
@@ -640,17 +670,18 @@ try{requestAnimationFrame(function(){requestAnimationFrame(function(){window.__s
   /* Owner 2026-12-05 ("blank screen gives bad impression"): lift the native launch surface the moment this splash
      has painted. Waiting for native-bridge.js (deferred, runs only after the whole page and every script before it
      has parsed) left about 1.3 s of plain white on the phone. native-bridge sees __smdNativeHandoff and skips. */
-  else{try{var P=C.Plugins||{},SS=P.SplashScreen;window.__smdSplashShownAt=Date.now();s.classList.add("sbs-visible");
+  else{try{var P=C.Plugins||{},SS=P.SplashScreen;
+    /* Empty screen first (owner 2026-12-23): drop the native launch logo and the held
+       (empty) state and restart formation BEFORE sbs-visible starts any animation, so
+       no formed-logo frame ever paints and nothing draws over a formed logo. */
     if(SS&&SS.hide)SS.hide();else if(C.nativePromise)C.nativePromise("SplashScreen","hide",{});
     window.__smdNativeHandoff=1;
-    /* the native launch logo view over the web view goes now: this splash shows the same mark at the same spot */
     try{if(P.SmdDevice&&P.SmdDevice.launchLogo){var rl=P.SmdDevice.launchLogo({up:false});if(rl&&rl.catch)rl.catch(function(){});}}catch(e){}
-    /* Full intro (first open / signed-in welcome): now that the splash has painted and the
-       native logo is gone, restart the formation from zero. Fast opens keep the finished mark. */
     if(!s.classList.contains("sbs-fast")&&s.classList.contains("sbs-held")){
       s.classList.add("sbs-restart");void s.offsetWidth;
       s.classList.remove("sbs-held");s.classList.remove("sbs-restart");
     }
+    window.__smdSplashShownAt=Date.now();s.classList.add("sbs-visible");
     /* the stroke ticks belong to the stroke draw: none when the splash starts from the finished mark */
     if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[632,"light"],[1264,"medium"],[1607,"heavy"],[1701,"heavy"],[2106,"success"]].forEach(function(b){
       setTimeout(function(){try{if(document.hidden)return;var H=window.SMD_HAPTICS;if(H&&H[b[1]])return H[b[1]]();var Hp=(C.Plugins||{}).Haptics;if(!Hp)return;
@@ -2395,7 +2426,7 @@ window.openExternal = function (u) {
      through it. Kill switch: localStorage smd_dyn_notify=0. -->
 <script src="/dynamic-notify.js?v=dyn3-unzoom1-dsh1" defer></script>
 <script src="/toast.js?v=gold363-rm1-pf13-op1-dyn1-gest1" defer></script>
-<script src="/capture-guard.js?v=cg2" defer></script>
+<script src="/capture-guard.js?v=cg3" defer></script>
 <script src="/native-auth.js?v=gold363-dsh1" defer></script>
 <!-- OTA update client (window.SMD_OTA) — Phase 2. Native-only; wires the dormant "Software
      update" row in Settings (home.js) + a proactive banner. Inert (no-op) until the owner adds
@@ -2425,14 +2456,15 @@ window.openExternal = function (u) {
 <script src="/emoji-icons.js?v=ne10-quoteref1-noloc1" defer></script>
 <!-- Dose router: a "dose of X" question is answered from the drug database (MEDAPI), never by a
      model. Loads before maik-engine.js, which short-circuits to it; falls open to the normal answer. -->
-<script defer src="/kb/ai/drug-dose.js?v=dose2-audA-phfix1-ckphone1"></script>
+<script defer src="/kb/ai/drug-dose.js?v=dose2-audA-phfix1-ckphone1-agegrp1-peduse1"></script>
 <!-- ONE image/PDF compressor for every vision path (Scan-Meds, ICU snapshot, ABG, SknX, PDF reports).
      Vision tokens scale with pixel DIMENSIONS, not file bytes, so the long-edge cap is the token lever and
      JPEG quality is only a bytes lever. pdfParts() reads a PDF's text layer instead of OCR-ing a rasterised
      page, which is both far cheaper and more accurate on numbers. Loads BEFORE the modules that use it. -->
 <script defer src="/img-compress.js?v=imgc1-fu36"></script>
-<script src="/drug-mono-plus.js?v=monoplus2-drgcompact1" defer></script>
-<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2-brands2-monoplus1-hap1-allb1-pick1-mphead1-dsh1-label1-drgliv6-drgaz1-drgcompact1-usprice1" defer></script>
+<script src="/drugs-safety.js?v=drg10v3" defer></script>
+<script src="/drug-mono-plus.js?v=monoplus2-drgcompact1-drg10v3" defer></script>
+<script src="/api.js?v=ddiaudit20260925-monofit1-fr2-gold1-nodraft1-dosecalc1-lbl1-fig1-ipad1-dbclean3-dbhead4-imgs1-empty3-nppa1-nppalist1-lb2-brands2-monoplus1-hap1-allb1-pick1-mphead1-dsh1-label1-drgliv6-drgaz1-drgcompact1-usprice1-drg10v3" defer></script>
 <!-- Offline drug database (native + Pro only; no-op on web). Loads after api.js so it can
      route MEDAPI drug searches to the local SQLite copy when offline. -->
 <script src="/fflate.min.js" defer></script>
@@ -2494,7 +2526,7 @@ window.openExternal = function (u) {
 <script src="/specialty-kits-flags.js?v=kitsf3" defer></script>
 <script>/* smd_lazy_boot: Specialty Kits */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("specialty_kits",["/specialty-kits.js?v=kits12.ddc941a931"]);</script>
 <!-- Dose calculator (dose-calc.js): flag smd_dose_calc, DEFAULT ON (owner 2026-09-28); "0" hides it. Rules: data/dose-rules.json.gz (scripts/build-dose-rules.mjs). vault/modules/Dose Calculator.md -->
-<script>/* smd_lazy_boot: Dose & Renal Calculator */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("dose_calc",["/renal-dose.js?v=rd2-pick1-dsh1","/dose-calc.js?v=dc6-v4-bc5-dr2-hap1-dose1-label2"]);</script>
+<script>/* smd_lazy_boot: Dose & Renal Calculator */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("dose_calc",["/renal-dose.js?v=rd2-pick1-dsh1-drg10v3","/dose-calc.js?v=dc6-v4-bc5-dr2-hap1-dose1-label2"]);</script>
 <!-- ResearchMD (Phase 1.2): flag smd_research, DEFAULT ON (owner 2026-11-24); "0" turns it off. vault/modules/ResearchMD.md -->
 <script>/* FASTUP 1.2: ResearchMD loads on first open when smd_fastup_lazy is on; otherwise these are written back as the same defer tags here (fastup-lazy.js). */(window.SMD_LAZY?SMD_LAZY.block:function(n,s){for(var i=0;i<s.length;i++)document.write('<script src="'+s[i]+'" defer><\/script>');})("research",[
 "/research-contracts.js?v=ra1-scir2-1",
@@ -2631,7 +2663,7 @@ window.openExternal = function (u) {
 <!-- MaiK AI mark: the icon on every "Ask MaiK" entry (one SVG in assets/maik-ai-mark.svg). Before home.js. -->
 <script src="/maik-ai-mark.js?v=mkai7" defer></script>
 <script src="/maik-cards.js?v=card3-adds1-how1-kid1-ref1-also1-urgent2-type1-mkpic1-hepb2-soft1"></script>
-<script src="/maik-local.js?v=hardlocal3-opdcols1-cont2-tworags1-raglink1-raghybrid1-thread1-webretry1-fu2-scribe18-c4-perf1-nerdrugs2-len1-mem1-bal1-audOff-nopass1-litemeta1-literet1-literx1-mlx1-convo1002-liteproto1-litedrug1-ntb1-tools1-eng1-liteval1-fgwarm1-adultref1-bookvec1-noedgemodel1-native1-one1-single1-clinicalmlx1-noner1-diag1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-diag2-mlxslow1-twopart1-npattr1-heat1-mc2-heat2-cards-how1-run1-trim1-mix2-loop1-dosedb1-chatproto3-short1-safe6-emerg5-label2-pg4-ns1-rustpdf1-near2-spick1-ccb1-rrf1-safe1st1-keepgguf1-dose1" defer></script>
+<script src="/maik-local.js?v=hardlocal3-opdcols1-cont2-tworags1-raglink1-raghybrid1-thread1-webretry1-fu2-scribe18-c4-perf1-nerdrugs2-len1-mem1-bal1-audOff-nopass1-litemeta1-literet1-literx1-mlx1-convo1002-liteproto1-litedrug1-ntb1-tools1-eng1-liteval1-fgwarm1-adultref1-bookvec1-noedgemodel1-native1-one1-single1-clinicalmlx1-noner1-diag1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-diag2-mlxslow1-twopart1-npattr1-heat1-mc2-heat2-cards-how1-run1-trim1-mix2-loop1-dosedb1-chatproto3-short1-safe6-emerg5-label2-pg4-ns1-rustpdf1-near2-spick1-ccb1-rrf1-safe1st1-keepgguf1-dbrows1-appclean1-clues1223-dose1" defer></script>
 <script src="/maik-upload-guard.js?v=uploadguard1" defer></script>
 <!-- On-phone semantic search (window.SMD_EMBED_LOCAL): EmbeddingGemma disease vectors through
      the prep-bank API plus IndexedDB cache, read lazily by steward-ai.browser.js (only when the
@@ -2652,7 +2684,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Electrolyte correction */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("electrolytes",["/electrolytes.js?v=bug808-nodupe-focus1-fr1-worksheet1-carepath1-nodraft1-ipad2-dsh1-dose1"]);</script>
 <script src="/caseshare.js?v=gold363-hap1-dsh1" defer></script>
 <script src="/abdm.js?v=abdm1" defer></script>
-<!-- lazy loaded: hospitals-in --><script src="/connect-source.js?v=cs3docs" defer></script><script src="/connect-patient.js?v=cp4-pm1-dsh1-lazyparity1" defer></script><script src="/hospital-registry.js?v=hr1" defer></script><script src="/institutions-in.js?v=inst2" defer></script><script src="/connect-agent-boot.js?v=cab42" defer></script><script src="/queue-flags.js?v=q5-all-on-imm1-q2a" defer></script><script src="/govschemes-flags.js?v=gs2-defaulton" defer></script><link rel="stylesheet" href="/maik-atmosphere.css?v=6-gradientfull-fr1-mkbg1-dim1-ocean1-a11y1"><script src="/maik-atmosphere.js?v=2-energy1-mkbg1-pwr1-th1" defer></script><script src="/maik-motion.js?v=mk360r2" defer></script><script src="/maik-companion.js?v=mk360r2-maikfix1" defer></script><script src="/thinking-orbs.js?v=3-gradientorb-pal1-ocean1-pwr1-detach1" defer></script><script src="/tool-groups.js?v=tg3-hometabs1-cme1-paywallcut2-edl1-evn1-am1" defer></script><script src="/home-greetings.js?v=greet1" defer></script><script src="/maik-store.js?v=mks1" defer></script><script src="/maik-backup.js?v=mkbk3" defer></script><script src="/dutypack-flags.js?v=dp1-on1" defer></script><script src="/dutypack-core.js?v=dp2-clinfix1-monoplus1-dsh1-dose1-label2" defer></script><script src="/dutypack-engine.js?v=dp1-ios1-dsh1-sso1" defer></script><script src="/referral-flags.js?v=ref1-on1" defer></script><script src="/referral.js?v=ref1-hap1" defer></script><script src="/maik-proof-flags.js?v=mkproof1-evproof1-cite2" defer></script><script src="/maik-proof.js?v=mkproof4-sheets1-evproof1-cite2-cite2b1-dose1-jobl1-jobm1-jobq1-jobw1" defer></script><script src="/home.js?v=mk360r2-alerts5b-greet1-surgx1-hardlocal3-hint10s-connecthosp1-kbguard1-hosptile1-mkpolish1-mkactions1-mkcomposer1-hospitalglass1-maikglass2-thinkingorbs1-nofocusbox1-assumecheck1-clinix1-figs1-chiptopic1-cont2-audit1-calcroute1-ui2-researchchip1-betatiles1-raghybrid1-pdf1-kbchip1-kbexists1-kbopen1-thread1-chip1-hap1-fu2-us1-c4-v11facts1-whoanswers1-perf1-agentperm1-darksphere1-opdbilling1-wsqbilling1-druglink1-ci1-stop1-len1-lenscope1-mem1-stopweb1-me1-nodash1-audA-audB-onedir-kbprev1-energy1-buddy2-kits3-fr1-kxon1-flagrel925-mtretail1-mkclose1-ptcard1-roles1-pfopen1-roleios1-hub1-phonehub1-pfdraw1-helpcentre1-phoneok1-qa16-stream1-corrupt1-live1-knife1-ox2-alltools1-dosecalc1-dosecalc2-toolicons1-bl2-tokos3-neo1-neo2-convo1002-cost1002-pf1-pm1-mail1-edge4-fa1-edgeon1-edgefirst1-edgeneo1-kbnav1-maikedge1-conv5-askany1-adultref1-emptyreply1-pfsrv1-prep2-nrk1-nrkon1-prepndg1-settings1005-mkai1-mkw1-maikmark1-stopall1-pnscale1-quota1-usagepro1-cutshort1-usage2-pfsave2-snd1-dd1-errwhy1-toolgroups1-menus1-tablet5-liq1-krd1-calm1-anest1-onc2-ipad2-hometabs2-seg1-facts1-fontlbl1-hold2-homefix1-bannermd1-homefit2-home10b-gender1-ns2-acctdel1-mkroll1-hdr1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-rmdon1-micseg1-scin1-diag1-md1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-ob2pin1-fu5-ll1-mkidb1-ref1-digest2-cme1-freecheck1-paywallcut2-aitiers1-mkproof4-noeffbar1-cblogo1-hospaddroute1-a11y1-p1calc1-lb2-brands2-rdf1-edl1-rdf2-nosel1-and2-rdf6-rdfleg1-ldkinds1-sv2a-erp1-alerts6-evn2-uia2-dsh1-m1-how1-img1-dosecard1-mcq2-am1-mkpic1-ask1-ward1-label2-tools1-sso1-strm1-sheetui3-mkattach1-mkresearch2-mktlines1-mkresglass1-rustpdf1-askfirst1-locimg1-kbcardask1-evproof1-cite2-jobl2-jobn1-jobp1_pick1" defer></script><link rel="stylesheet" href="/today-history.css?v=th22-a11y1-noshine1"><script src="/today-history.js?v=th22-flat1" defer></script><link rel="stylesheet" href="/dutypack-ui.css?v=dp2-row1"><script src="/dutypack-ui.js?v=dp2-hap1" defer></script><script src="/role-features.js?v=roles3-roleios1" defer></script><script src="/profile-setup.js?v=pfs5-kbsheet1-savefix1-roles1-srvsave1-patch1-gender1-ns2-sf1-ob2v1-ref1" defer></script><script src="/phone-verify.js?v=phv6-hw-roles1-phonehub1-phoneok1-claimfresh1-honest1-hap1" defer></script><script src="/bug-report.js?v=bug4-realtime-honest1-nophi1-ipad1-a11y1" defer></script><script src="/syndromes-motion.js?v=synmo5-norip1" defer></script><script src="/dialog-motion.js?v=dm5-ipad1-own1-ns2-pop1" defer></script>
+<!-- lazy loaded: hospitals-in --><script src="/connect-source.js?v=cs3docs" defer></script><script src="/connect-patient.js?v=cp4-pm1-dsh1-lazyparity1" defer></script><script src="/hospital-registry.js?v=hr1" defer></script><script src="/institutions-in.js?v=inst2" defer></script><script src="/connect-agent-boot.js?v=cab42" defer></script><script src="/queue-flags.js?v=q5-all-on-imm1-q2a" defer></script><script src="/govschemes-flags.js?v=gs2-defaulton" defer></script><link rel="stylesheet" href="/maik-atmosphere.css?v=6-gradientfull-fr1-mkbg1-dim1-ocean1-a11y1"><script src="/maik-atmosphere.js?v=2-energy1-mkbg1-pwr1-th1" defer></script><script src="/maik-motion.js?v=mk360r2" defer></script><script src="/maik-companion.js?v=mk360r2-maikfix1" defer></script><script src="/thinking-orbs.js?v=3-gradientorb-pal1-ocean1-pwr1-detach1" defer></script><script src="/tool-groups.js?v=tg3-hometabs1-cme1-paywallcut2-edl1-evn1-am1" defer></script><script src="/home-greetings.js?v=greet1" defer></script><script src="/maik-store.js?v=mks1" defer></script><script src="/maik-backup.js?v=mkbk3" defer></script><script src="/dutypack-flags.js?v=dp1-on1" defer></script><script src="/dutypack-core.js?v=dp2-clinfix1-monoplus1-dsh1-dose1-label2" defer></script><script src="/dutypack-engine.js?v=dp1-ios1-dsh1-sso1" defer></script><script src="/referral-flags.js?v=ref1-on1" defer></script><script src="/referral.js?v=ref1-hap1" defer></script><script src="/maik-proof-flags.js?v=mkproof1-evproof1-cite2" defer></script><script src="/maik-proof.js?v=mkproof4-sheets1-evproof1-cite2-cite2b1-dose1-jobl1-jobm1-jobq1-jobw1" defer></script><script src="/home.js?v=mk360r2-alerts5b-greet1-surgx1-hardlocal3-hint10s-connecthosp1-kbguard1-hosptile1-mkpolish1-mkactions1-mkcomposer1-hospitalglass1-maikglass2-thinkingorbs1-nofocusbox1-assumecheck1-clinix1-figs1-chiptopic1-cont2-audit1-calcroute1-ui2-researchchip1-betatiles1-raghybrid1-pdf1-kbchip1-kbexists1-kbopen1-thread1-chip1-hap1-fu2-us1-c4-v11facts1-whoanswers1-perf1-agentperm1-darksphere1-opdbilling1-wsqbilling1-druglink1-ci1-stop1-len1-lenscope1-mem1-stopweb1-me1-nodash1-audA-audB-onedir-kbprev1-energy1-buddy2-kits3-fr1-kxon1-flagrel925-mtretail1-mkclose1-ptcard1-roles1-pfopen1-roleios1-hub1-phonehub1-pfdraw1-helpcentre1-phoneok1-qa16-stream1-corrupt1-live1-knife1-ox2-alltools1-dosecalc1-dosecalc2-toolicons1-bl2-tokos3-neo1-neo2-convo1002-cost1002-pf1-pm1-mail1-edge4-fa1-edgeon1-edgefirst1-edgeneo1-kbnav1-maikedge1-conv5-askany1-adultref1-emptyreply1-pfsrv1-prep2-nrk1-nrkon1-prepndg1-settings1005-mkai1-mkw1-maikmark1-stopall1-pnscale1-quota1-usagepro1-cutshort1-usage2-pfsave2-snd1-dd1-errwhy1-toolgroups1-menus1-tablet5-liq1-krd1-calm1-anest1-onc2-ipad2-hometabs2-seg1-facts1-fontlbl1-hold2-homefix1-bannermd1-homefit2-home10b-gender1-ns2-acctdel1-mkroll1-hdr1-otaui1-otazip1-sbtheme1-exspin1-expill1-hico1-rmdon1-micseg1-scin1-diag1-md1-webpolish1-neopulse1-npfix1-npfix2-phfix1-phfix2-phfix3-ob2pin1-fu5-ll1-mkidb1-ref1-digest2-cme1-freecheck1-paywallcut2-aitiers1-mkproof4-noeffbar1-cblogo1-hospaddroute1-a11y1-p1calc1-lb2-brands2-rdf1-edl1-rdf2-nosel1-and2-rdf6-rdfleg1-ldkinds1-sv2a-erp1-alerts6-evn2-uia2-dsh1-m1-how1-img1-dosecard1-mcq2-am1-mkpic1-ask1-ward1-label2-tools1-sso1-strm1-sheetui3-mkattach1-mkresearch2-mktlines1-mkresglass1-rustpdf1-askfirst1-locimg1-kbcardask1-opensettings1-calcdrug1-savedopen1-evproof1-cite2-jobl2-jobn1-jobp1_pick1" defer></script><link rel="stylesheet" href="/today-history.css?v=th22-a11y1-noshine1"><script src="/today-history.js?v=th22-flat1" defer></script><link rel="stylesheet" href="/dutypack-ui.css?v=dp2-row1"><script src="/dutypack-ui.js?v=dp2-hap1" defer></script><script src="/role-features.js?v=roles3-roleios1" defer></script><script src="/profile-setup.js?v=pfs5-kbsheet1-savefix1-roles1-srvsave1-patch1-gender1-ns2-sf1-ob2v1-ref1" defer></script><script src="/phone-verify.js?v=phv6-hw-roles1-phonehub1-phoneok1-claimfresh1-honest1-hap1" defer></script><script src="/bug-report.js?v=bug4-realtime-honest1-nophi1-ipad1-a11y1" defer></script><script src="/syndromes-motion.js?v=synmo5-norip1" defer></script><script src="/dialog-motion.js?v=dm5-ipad1-own1-ns2-pop1" defer></script>
 <!-- Lean sidebar redesign (Tools / Reference & Help / Settings / Advanced / Experimental). Additive; wraps
      SB.open and rebuilds #sbMenu, superseding home.js's legacy reorganizer (which stands down
      via window.SMD_SBR). Must load AFTER home.js. -->
@@ -2679,7 +2711,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Govt Schemes */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("govschemes",["/govschemes.js?v=gs4-catsearch-ipad1-r2a"]);</script>
 <script>/* smd_lazy_boot: ICD Search */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("icd",["/icd.js?v=hardlocal3-us1-conv5-ipad1-r2a-off1"]);</script>
 <link rel="stylesheet" href="/search.css?v=us2-ipad1-seg1-grouped1">
-<script src="/search.js?v=us2-nodash1-kbproto2-kits1-alltools1-neo1-pf1-adultref1-mkai1-mkw1-krd1-problem1-seg1-grouped1-fu2-kbw1-paywallcut2-usearchkb1-lb2" defer></script>
+<script src="/search.js?v=us2-nodash1-kbproto2-kits1-alltools1-neo1-pf1-adultref1-mkai1-mkw1-krd1-problem1-seg1-grouped1-fu2-kbw1-paywallcut2-usearchkb1-lb2-opennames1" defer></script>
 <script src="/asp-region.js?v=gold363-abg7-r4-fu1" defer></script>
 <script src="/swipe-back.js?v=gold482-edgeback-gestnav1-wsqp1-energy1-pip1-tokos2-pf14-prep1-nrk1-krd1-gest2-swg1-home2-hvp1-held1-hit1-nofab1-fu1-hap1-edl1-cxb1-erp1-uia1-am1" defer></script>
 <!-- Premium motion layer (iOS-like). Each is generic, additive and has its own kill switch
@@ -2893,11 +2925,11 @@ window.openExternal = function (u) {
 
 
 
-<script src="/clinical-params.js?v=cparams3" defer></script>
-<script src="/calc-prefill.js?v=cpf2" defer></script>
+<script src="/clinical-params.js?v=cparams8" defer></script>
+<script src="/calc-prefill.js?v=cpf7" defer></script>
 <script src="/edge-schemas.js?v=schemas1-dsh1" defer></script>
 <script src="/edge-runtime.js?v=edge3" defer></script>
-<script src="/edge-router.js?v=edge19-kbnav1-conv5-adultref1-dose1-neg2-mcq1-noedgemodel1-lb2-mcq2-tools1-pick1" defer></script>
+<script src="/edge-router.js?v=edge19-kbnav1-conv5-adultref1-dose1-neg2-mcq1-noedgemodel1-lb2-mcq2-tools1-pick1-curbnew1-named1-adultdose1-pyq1-pyqbank1-icumod1-calcnames1-protonav1-namedage1" defer></script>
 <!-- lazyflags1: flag registries load at boot so Home, All tools and Settings read the same flags with lazy loading on --><script src="/insulin-flags.js?v=ins17" defer></script>
 <script>/* FASTUP 1.2: Insulin calculator scripts, at boot or, with smd_fastup_lazy on, on first open (fastup-lazy.js) */(window.SMD_LAZY?SMD_LAZY.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("insulin",["/insulin-engine.js?v=ins18-gatefl1-ins10v2","/insulin-safety.js?v=ins15","/insulin-db.js?v=ins11","/insulin-convert.js?v=ins11","/insulin-ask.js?v=ins16-ins10v2","/insulin.js?v=ins19-gatefl1-ins10v2"]);</script>
 <!-- FollowCare AI · post-discharge recovery follow-up (additive, flag-gated smd_followcare, DEFAULT OFF;
@@ -3301,7 +3333,7 @@ window.openExternal = function (u) {
      Flag smd_prep, default ON ("0" or ?prep=0 turns it off). -->
 <script src="/prep-startup.js?v=pnstart5-hap1-skip1-ld1" defer></script>
 <script src="/prep-cohort-flags.js?v=pncoh1-on1" defer></script>
-<script src="/prep-loader.js?v=prep283" defer></script>
+<script src="/prep-loader.js?v=prep284" defer></script>
 <script src="/smd-speak.js?v=speak2-natural1" defer></script>
 <!-- Anaesthetica (Anaesthesia, code id narke): only the loader at boot; the engine and its files load on first open (narke-loader.js) -->
 <script src="/narke-loader.js?v=nrk22-lnliv1" defer></script>

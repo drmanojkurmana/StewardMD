@@ -995,3 +995,11 @@ test("the page's kidney answer for a bisphosphonate keeps the Drug Database warn
   const asth = L.keepOthers({ text: "**Check first: StewardMD drug safety**\n- **Propranolol in asthma:** avoid.", bad: ["propranolol"], dosed: [], only: null }, head);
   assert.match(asth.text, /Propranolol in asthma/);
 });
+test("findings alone find the page: organophosphate, variceal bleed, pneumonia, dengue (iPhone 2026-12-23)", () => {
+  assert.equal(chat("Farmer unconscious, pinpoint pupils, frothing")[0], "organophosphate-poisoning");
+  assert.equal(chat("55M alcoholic, vomiting blood, BP 80/50")[0], "acute-variceal-bleeding");
+  assert.equal(chat("Elderly man, fever, cough, confusion, RR 32, urea high")[0], "community-acquired-pneumonia");
+  assert.equal(chat("30F with fever, joint pain, rash after mosquito bite, platelets 40000")[0].replace("-international", ""), "dengue");
+  assert.notEqual(chat("heroin user found unconscious pinpoint pupils")[0], "organophosphate-poisoning");
+  assert.notEqual(chat("on heparin platelets 40000 fever")[0].replace("-international", ""), "dengue");
+});

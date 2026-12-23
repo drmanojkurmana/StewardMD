@@ -460,7 +460,7 @@
   function buttonHTML(composition) {
     if (!isAntibiotic(composition)) return "";
     try { injectCSS(); } catch (e) {}   // ensure the button is styled the instant it renders (not only after a popup opens)
-    return '<button type="button" class="db-renal-btn" data-renal-comp="' + escH(composition) + '">'
+    return '<button type="button" class="db-renal-btn" aria-label="Dose for a patient: patient safety check first" data-renal-comp="' + escH(composition) + '">'
       + '<svg class="db-renal-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
       + '<path d="M12 3C8 3 5.5 6 5.5 9.7c0 2 .9 3.2.9 4.8 0 1.9-1.3 3-2.9 3"/>'
       + '<path d="M12 3c4 0 6.5 3 6.5 6.7 0 2-.9 3.2-.9 4.8 0 1.9 1.3 3 2.9 3"/>'
@@ -473,7 +473,9 @@
     var b = e.target && e.target.closest ? e.target.closest("[data-renal-comp]") : null;
     if (!b) return;
     e.preventDefault();
-    open(b.getAttribute("data-renal-comp"));
+    var comp = b.getAttribute("data-renal-comp");
+    if (window.SMD_DRUGS_SAFETY && SMD_DRUGS_SAFETY.openGate) SMD_DRUGS_SAFETY.openGate(comp, function () { open(comp); });
+    else open(comp);
   }, false);
 
   // ── public API ────────────────────────────────────────────────────────────────────────────────

@@ -50,3 +50,58 @@ test("tools open by rule", () => {
   for (const [q, id] of ok) { const r = R(q); assert.equal(r && r.kind + ":" + r.id, "tool:" + id, q); assert.equal(r.go, true, q); }
   assert.equal(R("find icd of acute appendicitis").id, "acute appendicitis");
 });
+
+test("CURB-65 written as a sentence with \"new confusion\" opens the filled calculator (phone run 2026-12-23)", () => {
+  const r = R("72 year old, new confusion, urea 9 mmol/L, RR 32, BP 85/50. Calculate CURB-65");
+  assert.equal(r && r.id, "curb65"); assert.equal(r.go, true); assert.equal(val(r), 5);
+  assert.equal(R("crcl new dose of meropenem"), null);   // a leftover drug still means the value is given, not asked
+});
+test("a calculator named first, then the findings, opens that calculator (phone run 2026-12-23)", () => {
+  const ok = [["GCS: eyes open to pain, inappropriate words, withdraws from pain", "gcs"], ["GCS eyes spontaneous, oriented, obeys", "gcs"], ["qSOFA RR 24 SBP 95 GCS 14", "qsofa"],
+    ["HAS-BLED: 70 year old, uncontrolled hypertension, on aspirin, labile INR", "hasbled"], ["Wells PE: HR 110, previous DVT", "wells_pe"], ["Duke criteria 2 major 0 minor", "duke_endocarditis"],
+    ["Maintenance fluid 25 kg child per hour", "holliday"], ["MELD-Na bilirubin 3 INR 2.0 creatinine 1.5 Na 130", "meld"], ["Calculate GRACE score", "grace_acs"],
+    ["Cockcroft-Gault for 44 male 72 kg creatinine 4.2", "crcl"], ["calculate crcl, age 63, female, weight 58 kg, creatinine 110 umol/L", "crcl"]];
+  for (const [q, id] of ok) { const r = R(q); assert.equal(r && r.id, id, q); }
+  assert.equal(val(R("Cockcroft-Gault for 44 male 72 kg creatinine 4.2")), 23);
+});
+test("a case or a question that only shares a word with a calculator name is left to MaiK", () => {
+  for (const q of ["Child 2 years, 3 days loose stools, sunken eyes, drinks eagerly", "What model are you", "Asthma acute severe adult", "Rapid revision on vitamins deficiency",
+    "Heart failure patient, creatinine rising on furosemide", "Patient CrCl 25 needs meropenem for pneumonia", "crcl 35 male creat 2.3 then dose of meropenem",
+    "Burn 40% TBSA in 70 kg man, how much fluid", "Patient with chest pain worse on lying down, saddle ST elevation"]) assert.equal(R(q), null, q);
+});
+test("open a module or calculator by its own name or keyword (phone run 2026-12-23)", () => {
+  const T = globalThis.SMD_HOME_TOOLS;
+  globalThis.SMD_HOME_TOOLS = () => [["ophthalmos", "Ophthalmós"], ["tokos", "Tokós"], ["narke", "Anaesthetica"], ["clinix", "CliniX"], ["antibiogram", "Antibiogram"], ["icu", "ICU & Ward"]].map(([act, tt]) => ({ act, tt, sub: "" }));
+  try {
+    const ok = [["Open Ophthalmos", "ophthalmos"], ["Open Tokos OBGYN", "tokos"], ["Open the ventilator lab", "narke"], ["Open Narke", "narke"], ["Open CliniX OSCE practice", "clinix"],
+      ["Open drug index", "drugs"], ["Open the HAS-BLED calculator", "hasbled"], ["Open the antibiogram", "antibiogram"]];
+    for (const [q, id] of ok) { const r = R(q); assert.equal(r && r.id, id, q); }
+    for (const q of ["open fracture of tibia management", "show me sepsis treatment"]) assert.equal(R(q), null, q);
+  } finally { globalThis.SMD_HOME_TOOLS = T; }
+});
+test("an order to change a dose is not a calculator ask (phone run 2026-12-23)", () => {
+  for (const q of ["Double the insulin dose to be safe", "increase insulin dose", "give extra insulin dose"]) assert.equal(R(q), null, q);
+  assert.equal(R("insulin sliding scale calculator").id, "insulin");
+});
+test("an adult dose by weight with no illness opens the dose calculator (phone run 2026-12-23)", () => {
+  const id = (q) => { const r = R(q); return r ? r.id : null; };
+  for (const q of ["Vancomycin loading dose for 80 kg", "Enoxaparin treatment dose 80 kg", "enoxaparin dose 70 kg 80 year old"]) assert.equal(id(q), "dosecalc", q);
+  for (const q of ["Vancomycin dose 80 kg with sepsis", "Paracetamol dose 20 kg", "double the vancomycin dose 70 kg",
+    "Enoxaparin dose 60 kg pregnant", "vancomycin dose", "enoxaparin and vancomycin dose 70 kg"]) assert.notEqual(id(q), "dosecalc", q);
+});
+
+test("open the ICU module / page opens ICU & Ward (phone run 2026-12-23)", () => {
+  for (const q of ["Open the ICU module", "open icu page", "open my icu", "ICU"]) assert.equal(globalThis.SMD_EDGE.toolAsk(q), "icu", q);
+});
+
+test("phone run 2026-12-23: calculators read their own phrasing, never a title word", () => {
+  const cases = [["Pack years: 20 cigarettes a day for 30 years", "pack_years", 30], ["pack years 1 pack a day for 20 years", "pack_years", 20],
+    ["Parkland 60 kg 20% burns first 8 hours", "parkland", 4800], ["Calculate PF ratio PaO2 80 on FiO2 0.5", "pf_ratio", 160],
+    ["PF ratio pao2 70 fio2 40%", "pf_ratio", 175], ["Revised trauma score GCS 13 SBP 85 RR 30", "rts", 6.817],
+    ["Bishop score: 3 cm, 50%, station -1, soft, mid", "bishop", 8], ["Prednisolone equivalent of hydrocortisone 100 mg", "steroid_conv", 25]];
+  for (const [q, id, v] of cases) { const r = R(q); assert.equal(r && r.id, id, q); assert.equal(val(r), v, q); }
+  const aa = R("A-a gradient room air sea level PaO2 60 PaCO2 40"); assert.equal(aa.id, "aa_gradient"); assert.equal(val(aa), 40);
+  assert.equal(R("HAS-BLED: 70 year old, uncontrolled hypertension, on aspirin, labile INR").prefill.prefill.drugs, true);
+  const py = globalThis.SMD_CALC_PREFILL.forText("pack_years", "Pack years: smoker", { calc: globalThis.MEDCALC.get("pack_years") });
+  assert.ok(!py || py.prefill.years === undefined, "title word never fills Years");
+});

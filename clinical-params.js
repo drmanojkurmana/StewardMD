@@ -32,10 +32,10 @@
   var FIELDS = {
     age_years:   { labels: ["age", "aged"], units: ["yo", "y/o", "yr", "yrs", "year", "years"], bounds: [0, 120], unit: "years" },
     weight_kg:   { labels: ["wt", "weight", "weighs", "weighing"], units: ["kg", "kgs", "kilo", "kilos", "kilogram", "kilograms"], bounds: [0.3, 350], unit: "kg" },
-    height_cm:   { labels: ["ht", "height"], units: ["cm", "cms"], bounds: [30, 250], unit: "cm" },
+    height_cm:   { labels: ["ht", "height"], units: ["cm", "cms", "m", "metre", "meter", "metres", "meters"], bounds: [30, 250], unit: "cm" },
     scr_mg_dl:   { labels: ["cr", "scr", "s.cr", "creat", "creatinine", "s.creat", "serum creatinine"], units: ["mg/dl"], bounds: [0.1, 25], unit: "mg/dL" },
-    urea_mmol_l: { labels: ["urea"], units: [], bounds: [0.5, 100], unit: "mmol/L" },
-    bun_mg_dl:   { labels: ["bun"], units: [], bounds: [1, 300], unit: "mg/dL" },
+    urea_mmol_l: { labels: ["urea"], units: ["mmol/l", "mg/dl"], bounds: [0.5, 100], unit: "mmol/L" },
+    bun_mg_dl:   { labels: ["bun"], units: ["mg/dl"], bounds: [1, 300], unit: "mg/dL" },
     sodium:      { labels: ["na", "sodium", "s.na"], units: ["meq/l", "mmol/l"], bounds: [90, 200], unit: "mmol/L" },
     potassium:   { labels: ["k", "potassium", "s.k"], units: ["meq/l"], bounds: [1, 10], unit: "mmol/L" },
     chloride:    { labels: ["cl", "chloride"], units: [], bounds: [50, 150], unit: "mmol/L" },
@@ -174,6 +174,15 @@
       if (/mmol/.test(unitWord || "") || /\bmmol\b/.test(ctxText)) return { value: Math.round(v * 18), unit: "mg/dL", converted: "mmol/L" };
       if (v < 35) return { reason: "glucose below 35 without a unit (mmol/L?)" };
     }
+    // Indian labs report urea in mg/dL (urea 45); 1 mmol/L = 6.006 mg/dL.
+    if (field === "urea_mmol_l") {
+      if (/mg/.test(unitWord || "")) return { value: round(v / 6.006, 1), unit: "mmol/L", converted: "mg/dL" };
+      if (v > 40) return { reason: "urea above 40 without a unit (mg/dL?)" };
+    }
+    if (field === "height_cm" && /^(?:m|metres?|meters?)$/.test(unitWord || "")) {
+      if (v >= 0.3 && v < 2.6) return { value: Math.round(v * 100), unit: "cm", converted: "m" };
+      return { reason: "height in metres out of range" };
+    }
     if (field === "temp_c") {
       var u = unitWord || "";
       if (/f/.test(u) || (!/c/.test(u) && v >= 90 && v <= 113)) return { value: round((v - 32) * 5 / 9, 1), unit: "°C", converted: "°F" };
@@ -235,6 +244,13 @@
       }
       mark(at0, m.index + m[0].length);
     }
+    // A lone systolic: "sbp 80", "systolic 95 mmhg".
+    re = /\b(?:sbp|systolic(?: bp| blood pressure)?)\s*(?:is|of|was|=|:)?\s*(\d{2,3})\b(?!\s*\/)/g;
+    while ((m = re.exec(low))) {
+      if (isTaken(m.index) || records.some(function (r) { return r.field === "sbp"; })) continue;
+      var s3 = parseFloat(m[1]);
+      if (within("sbp", s3)) { rec("sbp", s3, "mmHg", m.index, m.index + m[0].length, contextOf(clauseAt(clauses, m.index))); mark(m.index, m.index + m[0].length); }
+    }
     // GCS components "E2V3M5" / "e2 v3 m5".
     re = /\be\s*([1-4])\s*v\s*([1-5])\s*m\s*([1-6])\b/g;
     while ((m = re.exec(low))) {
@@ -243,20 +259,22 @@
         { components: { eye: +m[1], verbal: +m[2], motor: +m[3] } });
       mark(m.index, m.index + m[0].length);
     }
-    // Compact age+sex "72F", "65m", "72 yo M", and "72 year old".
-    re = /\b(\d{1,3})\s?\/?\s?(m|f)\b(?![a-z\/])/g;
+    // Compact age+sex "72F", "65m", "18yr m", "44 male", and "72 year old".
+    re = /\b(\d{1,3})\s?(?:yrs?|yo|years?)?\s?\/?\s?(m|f|male|female|man|woman)\b(?![a-z\/])/g;
     while ((m = re.exec(low))) {
       if (isTaken(m.index)) continue;
       var a = parseFloat(m[1]);
       var before = low.slice(Math.max(0, m.index - 14), m.index);
       if (/\b(temp|temperature|t)\s*$/.test(before)) continue;           // "temp 101f" is a temperature
       if (/\d\s*$/.test(before) || /[.\d]$/.test(before)) continue;
+      if (/\b(hr|rr|pr|pulse|sbp|dbp|bp|spo2|sats?|wt|weight|ht|height|qtc?|na|k|cr|creat\w*|urea|bun|hb|plt|gcs|map|temp)\s*[:=]?\s*$/.test(before)) continue;   // "hr 90 male": 90 belongs to the label
       if (/^\d{1,3}\s?m\b/.test(m[0]) && /^\s*(?:in|of|from)\b/.test(low.slice(m.index + m[0].length))) continue;
+      if (/^\s*(?:patients?|pts|cases|children|babies|residents|doctors|nurses|students)\b/.test(low.slice(m.index + m[0].length))) continue;   // "4 male patients" is a count
       if (a >= 93 && a <= 113 && m[2] === "f") { rejected.push({ field: "age_years", raw: m[0], reason: "could be temperature in °F" }); continue; }
       if (!within("age_years", a)) continue;
       var ctxA = contextOf(clauseAt(clauses, m.index));
       rec("age_years", a, "years", m.index, m.index + m[1].length, ctxA);
-      rec("sex", m[2] === "m" ? "male" : "female", "", m.index + m[0].length - 1, m.index + m[0].length, ctxA);
+      rec("sex", m[2].charAt(0) === "m" ? "male" : "female", "", m.index + m[0].length - m[2].length, m.index + m[0].length, ctxA);
       mark(m.index, m.index + m[0].length);
     }
     re = /\b(\d{1,3})\s*(?:-|\s)?(?:years?|yrs?|yr|y)\s*(?:-|\s)?old\b/g;
@@ -297,6 +315,8 @@
       if (!at) at = alternativeOf(i);
       if (!at) continue;
       var field = at.field, ctxN = contextOf(clauseAt(clauses, t.start));
+      // "smoked for 30 years", "since 5 years", "10 years ago": a duration, not the age.
+      if (field === "age_years" && !at.labelTok && (/\b(?:for|since|over|past|last|about|nearly|almost)\s*$/.test(low.slice(Math.max(0, t.start - 9), t.start)) || /^\s*(?:years?|yrs?)\s+(?:ago|back|of|duration)\b/.test(low.slice(t.end)))) continue;
       if (field === "sbp" || field === "dbp") continue;
       var unitWord = at.unitTok ? at.unitTok.s : (i + 1 < tok.length && tok[i + 1].num === null ? tok[i + 1].s : "");
       var c = canon(field, t.num, unitWord, clauseAt(clauses, t.start).text);
@@ -335,7 +355,9 @@
     // 5. Usable values: present + current, one distinct value per field, else ambiguous.
     var usable = {}, ambiguous = [], seen = {};
     records.forEach(function (r) {
-      var ok = (r.assertion === "present" && r.time_context === "current") || (r.assertion === "absent" && typeof r.value === "boolean");
+      // Age and sex do not go stale: "66 year old man, prior stroke" is still 66 and male (iPhone 2026-12-23).
+      var ok = (r.assertion === "present" && r.time_context === "current") || (r.assertion === "absent" && typeof r.value === "boolean") ||
+        (r.assertion === "historical" && (r.field === "age_years" || r.field === "sex") && !FIRST_PERSON_READING.test(low));
       if (!ok) return;
       if (!seen[r.field]) { seen[r.field] = r; return; }
       if (String(seen[r.field].value) !== String(r.value)) seen[r.field] = "AMBIGUOUS";

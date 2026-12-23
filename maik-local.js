@@ -1953,7 +1953,7 @@
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
     ["subarachnoid-haemorrhage", /\bthunder\s?clap\b|\bworst (?:ever )?headache\b|\bheadache\b[^.?]{0,40}\bworst (?:ever|(?:of|in) (?:his |her |my |the )?life)\b/i, /\b(?:no|not|without|never) (?:a |the )?(?:thunder|worst)/i],
     ["giant-cell-arteritis", /^(?=[\s\S]*\b(?:headache|esr|vision|visual)\b)(?=[\s\S]*(?:\bscalp (?:is )?tender|\bjaw (?:pain|claudication|ache)[^.?]{0,15}(?:chew|eat|claud)|\bjaw claudication))/i, /\b(?:no|without) (?:scalp|jaw)/i],
-    ["acute-variceal-bleeding", /^(?=[\s\S]*\b(?:cirrho\w*|varic\w*|portal hypertension|d?cld)\b)(?=[\s\S]*\b(?:vomit\w* (?:of |up )?(?:fresh )?blood|blood vomit\w*|ha?ematemesis|mela?ena|gi bleed\w*|variceal bleed\w*))/i, /\b(?:no|without|never) (?:vomit\w* blood|ha?ematemesis|mela?ena|gi bleed\w*|bleed\w*)/i],
+    ["acute-variceal-bleeding", /^(?=[\s\S]*\b(?:cirrho\w*|varic\w*|portal hypertension|d?cld|alcoholics?|alcohol (?:use|abuse|dependen\w*|excess)|chronic (?:alcohol\w*|drinker)|heavy drinker)\b)(?=[\s\S]*\b(?:vomit\w* (?:of |up )?(?:fresh )?blood|blood vomit\w*|ha?ematemesis|mela?ena|gi bleed\w*|variceal bleed\w*))/i, /\b(?:no|without|never) (?:vomit\w* blood|ha?ematemesis|mela?ena|gi bleed\w*|bleed\w*)/i],
     ["hepatic-encephalopathy", /^(?=[\s\S]*\b(?:cirrho\w*|liver (?:failure|disease)|d?cld)\b)(?=[\s\S]*\b(?:drows\w*|confus\w*|flapping|asterixis|disorient\w*|altered sensorium|sleepy)\b)/i, /\b(?:no|not|without) (?:drows\w*|confus\w*|flap\w*|asterixis|altered)/i],
     ["acute-liver-failure", /^(?=[\s\S]*\bjaundice)(?=[\s\S]*\b(?:drows\w*|confus\w*|flapping|asterixis|altered sensorium|encephalopath\w*)\b)/i, /\b(?:no|not|without) (?:drows\w*|confus\w*|flap\w*|altered|jaundice)|\b(?:fever|chills|rigors|newborn|neonat\w*|days? old|cirrho\w*|chronic liver)\b/i],
     ["anticoagulant-associated-bleeding", /^(?=[\s\S]*\b(?:warfarin|acitrom|acenocoumarol|apixaban|rivaroxaban|dabigatran)\b)(?=[\s\S]*\b(?:black stools?|mela?ena|ha?ematemesis|ha?ematuria|vomit\w* (?:of )?(?:fresh )?blood|blood in (?:urine|stools?)|(?:gi|brain|gum|nose|intracranial) bleed\w*)\b)/i, /\b(?:no|not|without|never) (?:any |active )?(?:black|mela?ena|ha?emat\w*|vomit\w*|blood|bleed\w*|gi|gum|nose)|\b(?:ago|back|last (?:week|month|year)|restart|resume|h\/o|history|risk)\b/i],
@@ -2033,7 +2033,12 @@
     ["asthma-long-term-management", /^(?=[\s\S]*\basthma\w*\b)(?=[\s\S]*\b(?:step (?:up|down)|controller|preventer|every day|daily|most days|(?:times|nights?|twice|once) (?:a|per) (?:week|month))\b)/i, /\b(?:spo2|speak\w*|silent chest|accessory|exacerbat\w*|attack|acute|neb\w*|now|pregnan\w*)\b/i],
     ["acute-migraine", /^(?=[\s\S]*\b(?:throbbing|pulsating|one[- ]sided?|unilateral|half) ?(?:throbbing |pulsating )?(?:headache|head ache|head pain)\b)(?=[\s\S]*\b(?:vomit\w*|nausea|light|photophob\w*|aura|zig ?zag)\b)/i, /\b(?:prevent\w*|prophyla\w*|(?:times|days|attacks) (?:a|per|every) (?:week|month)|fever|neck|worst|thunder\w*|sudden\w*|jaw|scalp|weak\w*|eyeball|haloes?|pupil|pregnan\w*)\b/i],
     ["copd-stable-management", /^(?=[\s\S]*\bfev1 ?\/ ?fvc\b\D{0,8}(?:0?\.[3-6]\d*|[3-6]\d ?%?)(?!\d))(?=[\s\S]*\b(?:inhaler|treat\w*|drug|first|start|medicine)\b)/i, /\b(?:asthma|spo2 ?[6-8]\d|ph ?7|exacerbat\w*|worse|drows\w*)\b/i],
-    ["chronic-coronary-syndrome", /\b(?:angina on|known (?:stable )?angina|stable angina|(?:chest (?:pain|tightness)|angina)[^.?]{0,40}\b(?:relieved (?:by|with|on) rest|goes (?:away )?(?:on|with) rest))\b/i, /\b(?:unstable|at rest|rest pain|trop\w*|ecg|st|acute|sudden\w*|crescendo|worsening|today|since (?:morning|last night|\d+ ?(?:min\w*|hrs?|hours?))|sweat\w*|nstemi|stemi)\b/i]
+    ["chronic-coronary-syndrome", /\b(?:angina on|known (?:stable )?angina|stable angina|(?:chest (?:pain|tightness)|angina)[^.?]{0,40}\b(?:relieved (?:by|with|on) rest|goes (?:away )?(?:on|with) rest))\b/i, /\b(?:unstable|at rest|rest pain|trop\w*|ecg|st|acute|sudden\w*|crescendo|worsening|today|since (?:morning|last night|\d+ ?(?:min\w*|hrs?|hours?))|sweat\w*|nstemi|stemi)\b/i],
+    // Missed on the iPhone 2026-12-23: "farmer unconscious, pinpoint pupils, frothing" got naloxone; fever, cough, confusion and raised urea got no page;
+    // fever with platelets 40000 got no page. An alcoholic vomiting blood is treated as a variceal bleed until endoscopy (above).
+    ["organophosphate-poisoning", /^(?=[\s\S]*\b(?:pin ?-?point|constricted|miotic|small) pupils?\b|[\s\S]*\bmiosis\b)(?=[\s\S]*\b(?:froth\w*|salivat\w*|secretions|drool\w*|fasciculat\w*|lacrimat\w*|bronchorr\w*|farmer|pesticide|insecticide|sweating|diarrh\w*)\b)/i, /\b(?:opioids?|opiates?|heroin|smack|morphine|tramadol|fentanyl|codeine|pethidine|methadone|injects?|iv drug)\b/i],
+    ["community-acquired-pneumonia", /^(?=[\s\S]*\b(?:fever\w*|febrile|pyrexi\w*)\b)(?=[\s\S]*\bcough\w*\b)(?=[\s\S]*(?:\bconfus\w*|\bdisorient\w*|\burea\b|\b(?:rr|resp\w* rate)\D{0,6}(?:3\d|4\d)\b|\bcrep\w*|\bconsolidat\w*|\bbronchial breath\w*))/i, /\b(?:child|baby|infant|toddler|newborn|\d{1,2} ?(?:months?|mo)\b|covid|tb|tubercul\w*|hiv)\b/i],
+    ["dengue", /^(?=[\s\S]*\b(?:fever\w*|febrile)\b)(?=[\s\S]*(?:\b(?:platelets?|plt)\b\D{0,10}(?:[1-9]\d?,?\d{3}|[1-9]\d?(?:\.\d)? ?(?:k|lakh|thousand))\b|\b(?:low|falling|dropping) platelets?\b|\bthrombocytopeni\w*))/i, /\b(?:hepa?rin|enoxaparin|chemo\w*|leuk\w*|itp|pregnan\w*|weeks? pregnant|malaria\w*|falciparum|vivax|scrub|eschar|lepto\w*)\b/i],
   ];
   var LOW_SUGAR_SIGNS = /\b(?:shak(?:ing|y)|trembl\w*|tremors?|sweat\w*|sweting|drows\w*|confus\w*|unconscious|unresponsive|fitting|seiz\w*)\b/i, SUGAR_DRUG = /\b(?:insulin|glargine|glimepiride|gliclazide|glibenclamide|glipizide|sulfonylurea)\b/i;
   var KNOWN = /\b(?:k\/?c\/?o|known case of|h\/o|history of)\b[^.,;]{0,40}/ig;   // background illness, not what is being asked
@@ -2697,7 +2702,15 @@
    * dose now opens with the stored dose of each drug it doses: the rows for the illness being discussed, else the drug's usual dose, named so. */
   var DB_HEAD = "## Doses from the StewardMD Drug Database";
   var DOSE_PLAIN = /^(?:with|from|what|when|which|dose|dosing|dosage|drug|drugs|adult|adults|acute|severe|chronic|mild|moderate|hours?|minutes?|days?|weeks?|months?|years?|sudden|onset|disease|syndrome|infection|treatment|treat|management|manage|first|line|initial|therapy|patient|also|give|this|that|have|does|should|medicine)$/;
-  function doseWords(s) { return Object.keys(wordSet(s)).filter(function (w) { return !DOSE_PLAIN.test(w); }).map(function (w) { return w.slice(0, 7); }); }
+  var DOSE_ONLY = /^(?:loading|maintena|load|bolus|infusio|once|daily|twice|iv|im|sc|oral|po|kg|kgs|mg|mcg|crcl|egfr|gfr|renal|kidney|clearan|maximum|max|stat|rate|start|startin|usual|standar|elderly|weight|weighin|tablet|tablets|injecti)$/;
+  // "diabetic ketoacidosis" asked, "DKA: 0.1 U/kg/h" on file: the line said "no dose listed for this illness" (iPhone 2026-12-23).
+  var DOSE_ABBR = [["dka", /\bdiabetic keto-?acidosis\b/i], ["hhs", /\bhyperosmolar hyperglyc\w*\b/i], ["acs", /\bacute coronary syndrome\b/i], ["copd", /\bchronic obstructive\b/i],
+    ["uti", /\burinary tract infection\b/i], ["aki", /\bacute kidney injury\b/i], ["ckd", /\bchronic kidney disease\b/i], ["cap", /\bcommunity[- ]acquired pneumonia\b/i], ["stemi", /\bst[- ]elevation (?:mi|myocardial)\w*/i]];
+  function doseWords(s) {
+    var w = Object.keys(wordSet(s)).filter(function (w) { return !DOSE_PLAIN.test(w); }).map(function (w) { return w.slice(0, 7); });
+    DOSE_ABBR.forEach(function (a) { if (a[1].test(s) || new RegExp("\\b" + a[0] + "\\b", "i").test(s)) { if (w.indexOf(a[0]) < 0) w.push(a[0]); String(a[1].source).replace(/\\b|\\w\*|\[[^\]]*\]|\?:|[()?*-]/g, " ").split(/\s+/).forEach(function (x) { x = x.toLowerCase().slice(0, 7); if (x.length > 3 && w.indexOf(x) < 0 && !DOSE_PLAIN.test(x)) w.push(x); }); } });
+    return w;
+  }
   function doseHits(s, words) { s = String(s || "").toLowerCase(); return words.filter(function (w) { return s.indexOf(w) >= 0; }).length; }
   function dbDoseLine(n, words, child, find) {
     var dr = find ? find(n.g) : null, md = child ? null : formularyEntry(n.g), say = "- **" + n.n + "**: ";
@@ -2706,8 +2719,12 @@
       .sort(function (a, b) { return b.h - a.h || a.i - b.i; }).slice(0, 2).map(function (o) { return o.x.ctx + (o.x.rt ? " (" + o.x.rt + ")" : "") + ": " + o.x.d + (o.x.t && o.x.d.indexOf(o.x.t) < 0 ? ", " + o.x.t : ""); });
     if (md && doseHits(md.dose, words)) own = [md.dose.replace(/\.\s*$/, "")];
     if (own.length) return say + own.join("; ") + ".";
+    // "Vancomycin loading dose for 80 kg" names no illness: the database's own rows, labelled, not "no dose listed for this illness".
+    var drugW = String(n.n + " " + n.g).toLowerCase();
+    var illness = words.some(function (w) { return !/^\d/.test(w) && drugW.indexOf(w) < 0 && !DOSE_ONLY.test(w); });
+    if (!illness && rows.length && !md) return say + rows.slice(0, 2).map(function (x) { return x.ctx + (x.rt ? " (" + x.rt + ")" : "") + ": " + x.d + (x.t && x.d.indexOf(x.t) < 0 ? ", " + x.t : ""); }).join("; ") + ".";
     var usual = child ? "" : (md && md.dose) || (dr && dr.q) || "";
-    if (usual) return say + "no dose listed for this illness. Adult dose on file: " + usual.replace(/\.\s*$/, "") + ".";
+    if (usual) return say + (illness ? "no dose listed for this illness. Adult dose on file: " : "usual adult dose on file: ") + usual.replace(/\.\s*$/, "") + ".";
     return say + (child ? "no child dose in the offline list. " : "not in the offline list. ") + "Open the Drug Database before giving it.";
   }
   /** Resolves the section, or "" when the text doses no drug the app knows. Never rejects. */
@@ -3359,7 +3376,14 @@
     if (/\b(?:MRP|(?:current|latest|market) price|price (?:of|in|for)|approval status|(?:CDSCO|DCGI|FDA) approv\w*)\b/i.test(q) && (/\b(?:MRP|price|CDSCO|DCGI)\b/i.test(q) || !/approvedby|approvalstatus|fdaapprov/.test(pages))) return "The Knowledge Base does not hold prices or current approval status, so MaiK cannot answer this offline." + ask;
     return "";
   }
+  // App section names are not medical terms: "PrepNucleus quiz on pharmacology" came back as "PrepNucleus is an NSAID" (iPhone 2026-12-23).
+  var APP_WORDS = /\b(?:prep ?nucleus|stewardmd|steward md|maik|wardsynq|clinix|ophthalm[oó]s|tok[oó]s|anaesthetica|radioanatome)\b\s*:?\s*/gi;
+  function appClean(q) { var c = String(q || "").replace(APP_WORDS, " ").replace(/\s+/g, " ").trim(); return c || String(q || ""); }
   function answer(pkg, opts, onDelta) {
+    if (pkg && typeof pkg.question === "string") {
+      var cq = appClean(pkg.question);
+      if (cq !== pkg.question) { var cp = {}; for (var k in pkg) cp[k] = pkg[k]; cp.question = cq; pkg = cp; }
+    }
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
     return drugSafety(pkg, opts).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
@@ -5784,7 +5808,7 @@
     SYSTEM: SYSTEM, systemFor: systemFor, finishCut: finishCut, isLooping: isLooping, collapseRepeats: collapseRepeats, cutRunaway: cutRunaway, cleanPassage: cleanPassage, cutAt: cutAt, promptText: promptText, trimToQuestion: trimToQuestion, DEFAULT_PACK: DEFAULT_PACK, emphasize: emphasize,
     // local task layer (2026-09-11)
     TUTOR_SYS: TUTOR_SYS, SURG_SYS: SURG_SYS, MODE_SYS: MODE_SYS,
-    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dbDoses: dbDoses, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
+    estTokens: estTokens, splitWindows: splitWindows, windowBudget: windowBudget, numbersIn: numbersIn, canonNum: canonNum, dropUnsupportedNumbers: dropUnsupportedNumbers, stripIndic: stripIndic, mergeText: mergeText, dropAttribution: dropAttribution, dbDoses: dbDoses, appClean: appClean, dropOpener: dropOpener, breakUp: breakUp, dropHalfLine: dropHalfLine, outlineFor: outlineFor, gemma4Turns: gemma4Turns, noteHeat: noteHeat, heatLevel: heatLevel, stripDoseLines: stripDoseLines, searchQuestion: searchQuestion,
     queueState: queueState, setJobTimeoutMs: setJobTimeoutMs,
     summarize: tracked(summarize), assess: tracked(assess), scribeFill: tracked(scribeFill), scribeReset: scribeReset,
     noteStructure: tracked(noteStructure), icdRank: tracked(icdRank), reasoningExtract: tracked(reasoningExtract),
