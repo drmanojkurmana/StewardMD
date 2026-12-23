@@ -3036,7 +3036,9 @@
     { now: /\bpregnan\w*|\bprimi\b|\bmorning sickness\b/i, and: /\b(?:vomit\w*|nause\w*|morning sickness)\b/i, all: /\b(?:drugs?|medicines?|tablets?|safe|treat\w*|rx|anti-?emetics?|what (?:to|now)|which|dose)\b/i, not: /\b(?:(?:2[1-9]|3\d|4[0-2]) ?(?:wks?|weeks?)|[6-9](?:th)? ?months?|third trimester|fever|headache|pain|bp|jaundice|diarrh\w*|loose|chemo\w*|migraine|dka|ketones?|confus\w*|blurr\w*|bleed\w*|blood|haematemesis|hematemesis|dehydrat\w*|anything down|(?:can'?t|cannot|unable to) (?:keep|eat|drink|tolerate)|burning|att|tb|overdose|side effects?|breast ?feed\w*)\b/i,
       say: "**First line in early pregnancy: doxylamine with pyridoxine. Keep metoclopramide and ondansetron for when a first-line drug is not enough.**", from: [["hyperemesis-gravidarum", /^doxylamine with pyridoxine/i], ["hyperemesis-gravidarum", /^promethazine/i], ["hyperemesis-gravidarum", /^prochlorperazine/i], ["hyperemesis-gravidarum", /^metoclopramide \(/i], ["hyperemesis-gravidarum", /^ondansetron \(/i], ["hyperemesis-gravidarum", /^cannot keep down tablets/i]] },
     { kid: "only", now: /\b(?:paracetamol|pcm|acetaminophen|crocin|calpol)\b/i, all: /\b(?:dos(?:e|es|age)|how much|mg|ml)\b/i, not: /\b(?:took|taken|swallowed|ingested|consumed|overdos\w*|poison\w*|toxic\w*|iv|infusion|suppositor\w*|liver|hepat\w*|jaundice|newborn|neonat\w*|days?[- ]old|weeks?[- ]old|\d+ ?(?:wks?|weeks?)|[12] ?months?|mg ?\/ ?kg|malnourish\w*|sam)\b/i,
-      say: "**Work it out by weight, and check the strength on the bottle.**", from: [["fever-in-under-5s", /^paracetamol: 15 mg\/kg/i]] },
+      say: "**Work it out by weight, and check the strength on the bottle.**", from: [["fever-in-under-5s", /^paracetamol: 15 mg\/kg/i]],
+      // "Paracetamol dose for 15 kg child" got the mg/kg rule and no number (iPhone 2026-12-24). Figures are the page's: 15 mg/kg, max 1 g a dose, 60 mg/kg in 24 hours.
+      kg: { mg: 15, max: 1000, day: 60, n: 4 } },
     { now: /\b(?:hypogly\w*|(?:low|blood) sugar|sugar|rbs|grbs|cbg|glucose)\b/i, and: /\b(?:drows\w*|unconscious|unresponsive|seiz\w*|fits?|fitting|coma\w*|not (?:responding|arousable))\b/i, all: /\b(?:hypogly\w*|(?:low|blood) sugar|sugar|rbs|grbs|cbg|glucose)(?:\s*(?:is|of|=|:|low))*\s*(?:[1-6]\d)(?![\d.%])|\bhypogly\w*/i, not: /\b(?:\d{3} ?mg\/dl|go(?:ing)? home|after (?:iv )?(?:dextrose|glucose)|prevent\w*|discharge|went up|now (?:awake|alert|conscious))\b/i,
       say: "**Nothing by mouth until fully awake: give IV glucose now, or IM glucagon if there is no vein.**", from: [["hypoglycaemia", /^IV glucose over about 15/i], ["hypoglycaemia", /^no IV access/i], ["hypoglycaemia", /^recheck glucose after 10 minutes/i], ["hypoglycaemia", /^if still nil by mouth/i], ["hypoglycaemia", /^sulfonylurea or long-acting insulin hypoglycaemia can recur/i], ["hypoglycaemia", /^recurrent hypoglycaemia despite dextrose/i]] },
     { now: /\bburn(?:s|t)?\b/i, all: /\b(?:fluids?|parkland|ringer|\brl\b|resuscitat\w*|first 8)\b/i, not: /\b(?:[1-9]|1\d) ?(?:%|percent)|\b(?:electric\w*|voltage|urine|urination|micturition|chest|stomach|acid|drank|swallow\w*|inhal\w*)\b/i,
@@ -3218,7 +3220,13 @@
         var hit = ""; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (!hit && y[1].test(t)) hit = t; }); });
         ((d && d.drugs) || []).forEach(function (x) { var t = x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); if (!hit && y[1].test(t)) hit = t; }); return hit;
       });
-    })).then(function (L1) { return L1.every(Boolean) ? f.say + "\n" + L1.map(function (t) { return "- " + t; }).join("\n") + "\n\nReference: StewardMD Knowledge Base." : ""; });
+    })).then(function (L1) { return L1.every(Boolean) ? f.say + byKg(f.kg, q) + "\n" + L1.map(function (t) { return "- " + t; }).join("\n") + "\n\nReference: StewardMD Knowledge Base." : ""; });
+  }
+  function byKg(k, q) {
+    var w = k && /(\d+(?:\.\d+)?)\s*kgs?\b/i.exec(String(q).replace(/mg\s*\/\s*kg/ig, " "));
+    if (!w || !(+w[1] > 0 && +w[1] < 40)) return "";
+    var one = Math.min(Math.round(k.mg * w[1]), k.max), day = Math.min(Math.round(k.day * w[1]), k.n * k.max);
+    return "\n**For " + w[1] + " kg: " + one + " mg a dose, at most " + k.n + " doses and " + day + " mg in 24 hours.**";
   }
   /* "90 mg/kg/day in 2 doses, 10.5 kg, 400 mg per 5 mL": the sum is done here. The doctor's own dose is used as typed, not judged. */
   function syrupAnswer(q) {
