@@ -1,0 +1,268 @@
+{
+  "id": "en3-bppv",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAO-HNSF 2017 BPPV guideline: Dix-Hallpike, supine roll, Epley, Semont, Gufoni, barbecue roll, no post-manoeuvre restrictions, no routine suppressants",
+      "Prochlorperazine 12.5 mg IM once / 5 to 10 mg PO TID 1 to 2 days and ondansetron 4 mg IV/PO single dose from kb/clinical-protocols/bppv-vertigo.json",
+      "Nystagmus rules V1 to V16 from docs/otos/rules-vertigo.md"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "BPPV: diagnosis and repositioning",
+    "hi": "BPPV: पहचान और रिपोज़िशनिंग"
+  },
+  "idea": {
+    "en": "[[en3-bppv]] causes brief spinning spells under 1 minute triggered by rolling in bed or looking up, with no hearing loss. Confirm posterior canal BPPV on the Dix-Hallpike test and treat it immediately with the Epley manoeuvre rather than pills or scans.",
+    "hi": "[[en3-bppv]] में बिना बहरेपन के करवट बदलने या ऊपर देखने पर 1 मिनट से कम के चक्कर आते हैं। डिक्स-हॉलपाइक टेस्ट से पोस्टीरियर कैनाल BPPV की पुष्टि करें और गोलियों या स्कैन के बजाय तुरंत एप्ली मैन्यूवर से इलाज करें।"
+  },
+  "see": {
+    "img": "learn/media/en3-bppv.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Realistic model of the left inner ear seen from the side. The coiled cochlea is in front. Three semicircular canals loop behind it. Loose pale crystals lie in the lowest part of the posterior canal.",
+      "hi": "बाएँ अंदरूनी कान का बगल से यथार्थवादी मॉडल। आगे कुंडलित कॉक्लिया है। पीछे तीन अर्धवृत्ताकार नलियाँ हैं। पोस्टीरियर कैनाल के सबसे निचले भाग में हल्के रंग के ढीले कण पड़े हैं।"
+    },
+    "caption": {
+      "en": "Left labyrinth, seen from the side. Loose otoconia settle in the lowest part of the posterior canal, near its ampulla. Head movement shifts them and stirs the fluid.",
+      "hi": "बाईं लैबिरिंथ, बगल से। ढीले ओटोकोनिया (otoconia) पोस्टीरियर कैनाल के सबसे निचले भाग में, उसके एम्पुला के पास जमते हैं। सिर हिलने पर वे खिसकते हैं और द्रव को हिलाते हैं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.728,
+        "y": 0.783,
+        "label": {
+          "en": "Loose otoconia",
+          "hi": "ढीले ओटोकोनिया"
+        },
+        "note": {
+          "en": "Crystals from the utricle, now free in the posterior canal. This is the common form of BPPV.",
+          "hi": "यूट्रिकल से आए कण, अब पोस्टीरियर कैनाल में मुक्त। यह BPPV का आम रूप है।"
+        }
+      },
+      {
+        "x": 0.584,
+        "y": 0.738,
+        "label": {
+          "en": "Posterior canal ampulla",
+          "hi": "पोस्टीरियर कैनाल का एम्पुला"
+        },
+        "note": {
+          "en": "Holds the cupula. It bends when the debris moves away from it, and the eyes beat.",
+          "hi": "इसमें कपुला होता है। कण दूर जाने पर यह मुड़ता है और आँखें बीट करती हैं।"
+        }
+      },
+      {
+        "x": 0.654,
+        "y": 0.52,
+        "label": {
+          "en": "Horizontal canal",
+          "hi": "हॉरिज़ॉन्टल कैनाल"
+        },
+        "note": {
+          "en": "Debris here gives vertigo on rolling over in bed. Test it with the supine roll.",
+          "hi": "यहाँ कण होने पर बिस्तर में करवट लेने पर चक्कर आता है। इसे सुपाइन रोल से जाँचें।"
+        }
+      },
+      {
+        "x": 0.597,
+        "y": 0.127,
+        "label": {
+          "en": "Anterior canal",
+          "hi": "एंटीरियर कैनाल"
+        },
+        "note": {
+          "en": "The highest canal, so debris rarely stays in it.",
+          "hi": "सबसे ऊपर की कैनाल, इसलिए इसमें कण कम ही रुकते हैं।"
+        }
+      },
+      {
+        "x": 0.253,
+        "y": 0.625,
+        "label": {
+          "en": "Cochlea",
+          "hi": "कॉक्लिया"
+        },
+        "note": {
+          "en": "The hearing organ. It is not affected, so hearing is normal in BPPV.",
+          "hi": "सुनने का अंग। यह प्रभावित नहीं होता, इसलिए BPPV में सुनना सामान्य रहता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "BPPV happens when loose calcium carbonate otoconia dislodge from the utricle into a semicircular canal. Always describe nystagmus from the patient's point of view (fast phase).",
+        "hi": "यूट्रिकल से कैल्शियम कार्बोनेट के क्रिस्टल (otoconia) अर्धवृत्ताकार नलिका में चले जाने से BPPV होता है। निस्टैगमस की दिशा हमेशा मरीज़ के दृष्टिकोण (फ़ास्ट फ़ेज़) से बताएँ।"
+      },
+      {
+        "en": "Posterior canal canalithiasis (85 to 95%) is diagnosed by the Dix-Hallpike test: head turned 45 degrees to the tested side, lowered supine with 20 to 30 degrees neck extension. A positive test gives brief latency (1 to 20 seconds), upbeating torsional nystagmus toward the lower (affected) ear, fading under 60 seconds, reversing on sitting up and fatiguing on repeat testing.",
+        "hi": "पोस्टीरियर कैनाल कैनालिथियासिस (85 से 95%) की पुष्टि डिक्स-हॉलपाइक से होती है: 1 से 20 सेकंड की देरी के बाद निचले (प्रभावित) कान की ओर घूमता हुआ ऊपर की तरफ निस्टैगमस, जो 60 सेकंड में थम जाए और उठने पर उल्टा हो सकता है।"
+      },
+      {
+        "en": "If the history fits BPPV but Dix-Hallpike is negative or shows horizontal nystagmus, do the supine roll test (head flexed 30 degrees, turned 90 degrees each side). When horizontal nystagmus beats toward the ground (geotropic), the affected ear is the side with stronger nystagmus; when it beats away from the ground (apogeotropic), the affected ear is the side with weaker nystagmus.",
+        "hi": "लक्षण BPPV जैसे हों लेकिन डिक्स-हॉलपाइक नेगेटिव हो या आड़ा निस्टैगमस दिखे तो सुपाइन रोल टेस्ट करें (सिर 30 डिग्री मोड़कर दोनों ओर 90 डिग्री घुमाएँ)। जब निस्टैगमस ज़मीन की ओर (geotropic) हो तो तेज़ निस्टैगमस वाला कान प्रभावित है; जब छत की ओर (apogeotropic) हो तो धीमे निस्टैगमस वाला कान प्रभावित है।"
+      },
+      {
+        "en": "Treat posterior canal BPPV immediately with the Epley manoeuvre (or Semont if neck extension is limited): right Dix-Hallpike -> turn head 90 degrees left -> roll onto left side with nose 45 degrees down toward the floor -> sit upright. Hold each position 30 to 60 seconds. Treat horizontal canal BPPV with the Gufoni manoeuvre or barbecue (Lempert) roll.",
+        "hi": "पोस्टीरियर कैनाल BPPV का तुरंत एप्ली मैन्यूवर से इलाज करें (दाएँ के लिए: दायाँ डिक्स-हॉलपाइक -> सिर 90 डिग्री बाएँ -> बाईं करवट और नाक फर्श की ओर 45 डिग्री नीचे -> धीरे बैठ जाएँ; हर चरण 30 से 60 सेकंड)। हॉरिज़ॉन्टल कैनाल में गुफ़ोनी या बार्बेक्यू रोल करते हैं।"
+      },
+      {
+        "en": "Do NOT order brain imaging or vestibular lab tests when diagnostic criteria are met with no atypical features. Watch for central positional red flags: immediate onset (0 second latency), pure downbeat nystagmus, persistent (>1 minute) non-fatiguing nystagmus, severe vomiting out of proportion, or any neurological sign.",
+        "hi": "लक्षण और टेस्ट सामान्य हों तो मस्तिष्क स्कैन या विशेष संतुलन जाँच न कराएँ। सेंट्रल खतरे के संकेत पहचानें: बिना देरी तुरंत शुरुआत, शुद्ध नीचे धड़कता निस्टैगमस, 1 मिनट से अधिक लगातार रहने वाला निस्टैगमस, अत्यधिक उल्टी या कोई न्यूरोलॉजिकल कमी।"
+      },
+      {
+        "en": "Do NOT impose upright sleeping, cervical collars or lying restrictions after repositioning. Do NOT routinely prescribe antihistamines (cinnarizine, meclizine) or benzodiazepines, because they do not clear otoconia, delay recovery and increase falls.",
+        "hi": "मैन्यूवर के बाद सीधे सोने, कॉलर पहनने या करवट पर प्रतिबंध न लगाएँ। सिनारिज़ीन, मेक्लिज़ीन या बेंजोडायज़ेपाइन जैसी दवाएँ नियमित रूप से न दें क्योंकि वे क्रिस्टल नहीं निकालतीं और गिरने का जोखिम बढ़ाती हैं।"
+      },
+      {
+        "en": "For severe nausea around the manoeuvre only, the reviewed protocol allows a short antiemetic: prochlorperazine 12.5 mg deep IM once (or 5 to 10 mg PO up to three times daily for 1 to 2 days only), or ondansetron 4 mg IV/PO single dose. Check cervical spine stability before forceful neck extension and review within 1 month.",
+        "hi": "केवल मैन्यूवर के आसपास तेज़ मतली के लिए प्रोटोकॉल अनुसार प्रोक्लोरपेराज़ीन 12.5 mg IM एक बार (या 5 से 10 mg PO दिन में 3 बार, केवल 1 से 2 दिन) या ओन्डैनसेट्रॉन 4 mg IV/PO एक खुराक दें। गर्दन की गंभीर बीमारी हो तो सावधानी बरतें और 1 महीने में दोबारा जाँचें।"
+      }
+    ],
+    "analogy": {
+      "en": "BPPV is like a tiny pebble rolling inside a curved glass hoop: no pill dissolves the pebble, so you gently tip the hoop until it drops back out.",
+      "hi": "BPPV मुड़े हुए काँच के छल्ले में फँसे छोटे कंकड़ जैसा है: कोई गोली उसे नहीं घुलाती, इसलिए सिर को सही क्रम में घुमाकर उसे बाहर निकालते हैं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Upbeating torsional nystagmus toward the downward ear starting after a brief delay and fading inside 60 seconds confirms posterior canal BPPV.",
+      "hi": "थोड़ी देरी से शुरू होकर 60 सेकंड में थम जाने वाला, निचले कान की ओर घूमता ऊपर धड़कता निस्टैगमस पोस्टीरियर कैनाल BPPV है।"
+    },
+    {
+      "en": "Pure downbeating positional nystagmus with no latency or >1 minute duration is central until proved otherwise.",
+      "hi": "बिना देरी के या 1 मिनट से अधिक चलने वाला शुद्ध नीचे धड़कता निस्टैगमस उल्टा साबित होने तक सेंट्रल कारण है।"
+    },
+    {
+      "en": "BPPV is a common, reversible cause of falls in older adults; check Dix-Hallpike in unexplained positional dizziness.",
+      "hi": "बुज़ुर्गों में गिरने का यह आम व ठीक होने योग्य कारण है; अनजाने चक्कर में डिक्स-हॉलपाइक जरूर जाँचें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Warn the patient before starting Dix-Hallpike that spinning will be brief and ask them to keep their eyes open.",
+      "hi": "डिक्स-हॉलपाइक से पहले मरीज़ को बता दें कि चक्कर कुछ ही सेकंड रहेगा और आँखें खुली रखें।"
+    },
+    {
+      "en": "Ask about neck instability, rheumatoid arthritis or recent trauma before doing neck extension, and arrange fall precautions after the manoeuvre.",
+      "hi": "गर्दन पीछे झुकाने से पहले रीढ़ की समस्या या हाल की चोट पूछें, और मैन्यूवर के बाद गिरने से बचाव का ध्यान रखें।"
+    },
+    {
+      "en": "Do not apply HINTS to brief positional vertigo; HINTS is only for continuous acute vestibular syndrome.",
+      "hi": "कुछ सेकंड के पोज़िशनल चक्कर पर HINTS टेस्ट न लगाएँ; यह केवल लगातार रहने वाले एक्यूट वेस्टिबुलर सिंड्रोम के लिए है।"
+    }
+  ],
+  "remember": {
+    "en": "Brief spinning under 1 minute with no hearing loss: Dix-Hallpike confirms, Epley cures. Skip routine scans, suppressants and post-manoeuvre neck collars.",
+    "hi": "बिना बहरेपन के 1 मिनट से कम के चक्कर: डिक्स-हॉलपाइक से पुष्टि, एप्ली से इलाज। सामान्य स्कैन, लंबी दवाइयाँ और कॉलर प्रतिबंध छोड़ें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 52-year-old woman gets 30-second spinning spells when rolling right in bed. Right Dix-Hallpike triggers upbeating nystagmus twisting toward her right ear after 4 seconds, lasting 25 seconds. What is the best treatment?",
+        "hi": "52 वर्षीय महिला को बिस्तर में दाईं करवट लेने पर 30 सेकंड के चक्कर आते हैं। दायाँ डिक्स-हॉलपाइक करने पर 4 सेकंड बाद दाएँ कान की ओर घूमता ऊपर धड़कता निस्टैगमस 25 सेकंड रहता है। सबसे अच्छा इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "Prescribe cinnarizine for four weeks",
+          "hi": "चार सप्ताह के लिए सिनारिज़ीन दें"
+        },
+        {
+          "en": "Perform the right Epley manoeuvre now",
+          "hi": "अभी दायाँ एप्ली मैन्यूवर करें"
+        },
+        {
+          "en": "Order urgent plain CT scan of head",
+          "hi": "सिर का तुरंत सामान्य CT कराएँ"
+        },
+        {
+          "en": "Advise sleeping upright for one week",
+          "hi": "एक सप्ताह बैठकर सोने की सलाह दें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Right posterior canal BPPV is treated immediately with the right Epley manoeuvre (single-session success around 80%). Routine cinnarizine (the nearest wrong medical option) does not move otoconia, delays compensation and raises fall risk.",
+        "hi": "दाएँ पोस्टीरियर कैनाल BPPV का सीधा इलाज दायाँ एप्ली मैन्यूवर है (एक सत्र में लगभग 80% सफलता)। सिनारिज़ीन (निकटतम गलत विकल्प) क्रिस्टल नहीं निकालती और गिरने का खतरा बढ़ाती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which positional nystagmus feature should raise immediate suspicion for a central (brainstem or cerebellar) lesion instead of BPPV?",
+        "hi": "कौन-सा निस्टैगमस संकेत BPPV के बजाय तुरंत सेंट्रल (ब्रेनस्टेम या सेरेबेलर) खराबी की आशंका पैदा करता है?"
+      },
+      "o": [
+        {
+          "en": "Five-second delay before spinning starts",
+          "hi": "चक्कर शुरू होने से पहले 5 सेकंड की देरी"
+        },
+        {
+          "en": "Fades completely inside thirty seconds",
+          "hi": "तीस सेकंड के भीतर पूरा थम जाना"
+        },
+        {
+          "en": "Pure downbeat nystagmus with no latency",
+          "hi": "बिना देरी शुद्ध नीचे धड़कता निस्टैगमस"
+        },
+        {
+          "en": "Weaker response on repeating the test",
+          "hi": "दोहराने पर निस्टैगमस का कमज़ोर होना"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Pure downbeating positional nystagmus with no latency suggests cerebellar nodulus/uvula or brainstem disease rather than typical BPPV and warrants MRI. A 5-second delay (the nearest wrong option) is classic for benign canalithiasis.",
+        "hi": "बिना देरी के शुद्ध नीचे धड़कता निस्टैगमस BPPV के बजाय सेरेबेलम या ब्रेनस्टेम के रोग की आशंका देता है और MRI माँगता है। 5 सेकंड की देरी (निकटतम गलत विकल्प) सामान्य BPPV की विशेषता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "After a successful right Epley manoeuvre, what post-manoeuvre advice matches current guidelines?",
+        "hi": "सफल दाएँ एप्ली मैन्यूवर के बाद वर्तमान दिशानिर्देशों के अनुसार क्या सलाह सही है?"
+      },
+      "o": [
+        {
+          "en": "Wear a firm neck collar for three days",
+          "hi": "तीन दिन तक सख्त नेक कॉलर पहनें"
+        },
+        {
+          "en": "Sleep propped upright for forty-eight hours",
+          "hi": "अड़तालीस घंटे तक बैठकर सोएँ"
+        },
+        {
+          "en": "Avoid turning the head for two weeks",
+          "hi": "दो सप्ताह तक सिर बिल्कुल न घुमाएँ"
+        },
+        {
+          "en": "No postural restrictions are needed",
+          "hi": "किसी आसन प्रतिबंध की ज़रूरत नहीं है"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Guidelines strongly recommend against upright sleeping, cervical collars or lying restrictions after repositioning because they add discomfort with no proven benefit. Sleeping propped upright (the nearest wrong old teaching) is no longer advised.",
+        "hi": "दिशानिर्देश सीधे सोने, कॉलर या करवट प्रतिबंधों के विरुद्ध स्पष्ट सलाह देते हैं क्योंकि इनसे कोई अतिरिक्त लाभ नहीं मिलता। बैठकर सोना (निकटतम पुरानी गलत सलाह) अब नहीं कहा जाता।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "vertigo-vestibular"
+  },
+  "glossary": [
+    "en3-bppv"
+  ],
+  "sources": [
+    "AAO-HNSF. Clinical practice guideline: benign paroxysmal positional vertigo (update) (2017). https://doi.org/10.1177/0194599816689667",
+    "von Brevern M, et al. Benign paroxysmal positional vertigo: diagnostic criteria (Barany Society / ICVD), J Vestib Res (2015). https://doi.org/10.3233/VES-150553",
+    "StewardMD reviewed protocol kb/clinical-protocols/bppv-vertigo.json (compiled 2026-09-25).",
+    "StewardMD Otos rules docs/otos/rules-vertigo.md (rules V1 to V16)."
+  ]
+}

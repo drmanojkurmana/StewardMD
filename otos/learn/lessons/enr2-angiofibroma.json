@@ -1,0 +1,235 @@
+{
+  "id": "enr2-angiofibroma",
+  "unit": "enr2",
+  "level": "resident",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Radkowski staging (IA, IB, IIA, IIB, IIC, IIIA, IIIB) for JNA",
+      "Holman-Miller sign (anterior bowing of posterior wall of maxillary sinus on CT)",
+      "Preoperative embolisation timing (typically 24 to 48 hours before surgical excision) and strict no-biopsy rule"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Juvenile nasopharyngeal angiofibroma (JNA)",
+    "hi": "जुवेनाइल नेज़ोफ़ेरिंजियल एंजियोफ़ाइब्रोमा (JNA)"
+  },
+  "idea": {
+    "en": "Think JNA in any adolescent male with recurrent unilateral epistaxis and nasal blockage. Diagnose with contrast CT and MRI ([[enr2-holman-miller]]), never biopsy in clinic, embolise feeders, then excise surgically.",
+    "hi": "बार-बार एक तरफ़ नकसीर और बंद नाक वाले हर किशोर लड़के में JNA सोचें। कॉन्ट्रास्ट CT और MRI ([[enr2-holman-miller]]) से निदान करें, क्लिनिक में बायोप्सी कभी न करें, सप्लाई बंद (एम्बोलाइज़) कर सर्जरी से निकालें।"
+  },
+  "see": {
+    "img": "learn/media/enr2-angiofibroma.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Lateral external carotid angiogram showing carotid supply rising to the internal maxillary and sphenopalatine feeder artery and lighting up a dense vascular tumour blush in the nasopharynx.",
+      "hi": "लैटरल एक्सटर्नल कैरोटिड एंजियोग्राम जिसमें कैरोटिड सप्लाई, इंटरनल मैक्सिलरी और स्फीनोपैलेटाइन फ़ीडर धमनी तथा नेज़ोफ़ेरिंग्स में घना ट्यूमर ब्लश दिख रहा है।"
+    },
+    "caption": {
+      "en": "Lateral angiogram showing the dense vascular blush of a nasopharyngeal angiofibroma fed mainly by the internal maxillary artery.",
+      "hi": "लैटरल एंजियोग्राम जिसमें मुख्य रूप से इंटरनल मैक्सिलरी धमनी से पोषित एंजियोफ़ाइब्रोमा का घना ट्यूमर ब्लश दिखता है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.72,
+        "y": 0.37,
+        "label": {
+          "en": "Dense tumour blush",
+          "hi": "घना ट्यूमर ब्लश"
+        },
+        "note": {
+          "en": "Thin-walled blood spaces lack smooth muscle, so they cannot constrict after biopsy and bleed torrentially.",
+          "hi": "पतली दीवार वाली वाहिकाओं में स्मूथ मसल नहीं होती, इसलिए बायोप्सी के बाद वे सिकुड़ नहीं पातीं और भीषण खून बहता है।"
+        }
+      },
+      {
+        "x": 0.6,
+        "y": 0.41,
+        "label": {
+          "en": "Feeder artery (internal maxillary)",
+          "hi": "फ़ीडर धमनी (इंटरनल मैक्सिलरी)"
+        },
+        "note": {
+          "en": "Primary feeding vessel; check also for ascending pharyngeal and internal carotid contributors before embolisation.",
+          "hi": "मुख्य पोषक धमनी; एम्बोलाइज़ेशन से पहले असेंडिंग फ़ेरिंजियल और इंटरनल कैरोटिड शाखाएँ भी जाँचें।"
+        }
+      },
+      {
+        "x": 0.47,
+        "y": 0.85,
+        "label": {
+          "en": "External carotid supply",
+          "hi": "एक्सटर्नल कैरोटिड सप्लाई"
+        },
+        "note": {
+          "en": "Selective catheter embolisation reduces intraoperative blood loss; avoid reckless ligation of the main trunk beforehand.",
+          "hi": "चयनित एम्बोलाइज़ेशन सर्जरी में ख़ून बहना घटाता है; पहले मुख्य कैरोटिड बाँधने से बचें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "JNA is a rare, benign yet locally aggressive vascular tumour arising near the sphenopalatine foramen (posterolateral nasal wall) almost exclusively in adolescent males.",
+        "hi": "JNA लगभग केवल किशोर लड़कों में स्फीनोपैलेटाइन फ़ोरैमेन के पास होने वाला सौम्य पर स्थानीय रूप से आक्रामक संवहनी ट्यूमर है।"
+      },
+      {
+        "en": "Classic presentation is progressive unilateral nasal obstruction with recurrent unprovoked epistaxis. Later growth causes cheek fullness (frog face), proptosis, serous otitis media or cranial nerve palsy.",
+        "hi": "मुख्य लक्षण एक तरफ़ बढ़ती बंद नाक और बार-बार बिना कारण नकसीर हैं। बाद में गाल फूलना, आँख बाहर आना, कान में द्रव या नसों की कमज़ोरी हो सकती है।"
+      },
+      {
+        "en": "Never perform an office biopsy. JNA vascular channels lack a muscular coat, so biopsy triggers life-threatening haemorrhage.",
+        "hi": "क्लिनिक में बायोप्सी कभी न करें। इसकी रक्त वाहिकाओं में मांसपेशी की परत नहीं होती, जिससे जानलेवा रक्तस्राव होता है।"
+      },
+      {
+        "en": "Diagnose using contrast-enhanced CT (bone remodelling, widened sphenopalatine foramen and [[enr2-holman-miller]]) plus MRI (intense enhancement with flow voids giving a salt-and-pepper pattern, mapping dural and cavernous sinus spread).",
+        "hi": "कॉन्ट्रास्ट CT (चौड़ा स्फीनोपैलेटाइन फ़ोरैमेन, हड्डी का खिसकना और [[enr2-holman-miller]]) और MRI (तेज़ एन्हांसमेंट, सॉल्ट-एंड-पेपर फ़्लो वॉइड्स और ड्यूरा/कैवर्नस फैलाव) से निदान करें।"
+      },
+      {
+        "en": "Apply Radkowski staging: IA nose/nasopharynx only; IB into sinuses; IIA minimal medial pterygomaxillary fossa; IIB fills pterygomaxillary fossa (with [[enr2-holman-miller]]) or erodes orbit; IIC extends to infratemporal fossa/cheek or posterior to pterygoid plates; IIIA skull base erosion with minimal intracranial spread; IIIB extensive intracranial or cavernous sinus involvement.",
+        "hi": "रैडकोव्स्की स्टेजिंग: IA केवल नाक/नेज़ोफ़ेरिंग्स; IB साइनस में; IIA टेरीगोमैक्सिलरी फ़ॉसा का थोड़ा भाग; IIB पूरा फ़ॉसा या आँख की हड्डी; IIC इन्फ्राटेम्पोरल फ़ॉसा/गाल या टेरीगॉइड प्लेट के पीछे; IIIA खोपड़ी आधार व कम इंट्राक्रेनियल फैलाव; IIIB व्यापक इंट्राक्रेनियल/कैवर्नस फैलाव।"
+      },
+      {
+        "en": "Selective angiography and preoperative embolisation (typically 24 to 48 hours pre-op) target internal maxillary and external carotid feeders, cutting blood loss sharply. Check bilateral ICA feeders too, which carry stroke/blindness risk if embolised.",
+        "hi": "चयनित एंजियोग्राफ़ी और सर्जरी से 24 से 48 घंटे पहले एम्बोलाइज़ेशन से ख़ून बहना बहुत घटता है। दोनों इंटरनल कैरोटिड फ़ीडर भी देखें क्योंकि उनके एम्बोलाइज़ेशन में स्ट्रोक या अंधेपन का ख़तरा होता है।"
+      },
+      {
+        "en": "Complete surgical excision is the standard cure: endoscopic resection for Radkowski I to II (and selected IIIA), with open or combined approaches for massive lateral/intracranial disease. Follow with serial MRI to catch residual or recurrent disease, especially around the vidian canal and basisphenoid.",
+        "hi": "पूर्ण सर्जिकल निकालना मानक इलाज है: स्टेज I से II (और कुछ IIIA) के लिए एंडोस्कोपिक, तथा बहुत बड़े या इंट्राक्रेनियल रोग में ओपन/संयुक्त मार्ग। वीडियन कैनाल और बेसिसफीनॉइड में दोबारा बढ़ने को पकड़ने के लिए MRI फ़ॉलो-अप रखें।"
+      }
+    ],
+    "analogy": {
+      "en": "Embolising JNA before resection is shutting off the water mains 24 hours before repairing a burst basement pipe; biopsying it first is knocking a hole in the pipe while the main is wide open.",
+      "hi": "सर्जरी से पहले एम्बोलाइज़ेशन पाइप ठीक करने से पहले मुख्य पानी बंद करने जैसा है; पहले बायोप्सी करना चालू पाइप में छेद कर देना है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Smooth reddish-blue lobulated mass behind the middle turbinate in a teenage boy: stop the scope, do not touch with biopsy forceps.",
+      "hi": "किशोर लड़के में मिडिल टर्बिनेट के पीछे चिकना लाल-नीला द्रव्यमान दिखे तो बायोप्सी फ़ॉरसेप्स से न छुएँ।"
+    },
+    {
+      "en": "Remember to inspect the vidian canal and pterygoid base on post-op imaging because missed tumour hides there.",
+      "hi": "सर्जरी के बाद की इमेजिंग में वीडियन कैनाल और टेरीगॉइड आधार ज़रूर देखें, बचा ट्यूमर अक्सर वहीं छिपता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Trace the sphenopalatine foramen, pterygopalatine fossa and posterior maxillary wall on a normal axial CT so you can spot bowing immediately.",
+      "hi": "सामान्य एक्सियल CT पर स्फीनोपैलेटाइन फ़ोरैमेन, टेरीगोपैलेटाइन फ़ॉसा और मैक्सिलरी की पिछली दीवार पहचानें ताकि आगे मुड़ना तुरंत पकड़ सकें।"
+    },
+    {
+      "en": "Write out Radkowski stages IA through IIIB on a single card and pair each with endoscopic vs open planning.",
+      "hi": "एक कार्ड पर रैडकोव्स्की स्टेज IA से IIIB लिखें और हर एक के सामने एंडोस्कोपिक बनाम ओपन योजना जोड़ें।"
+    }
+  ],
+  "remember": {
+    "en": "Adolescent male + unilateral epistaxis + smooth nasopharyngeal mass = JNA until imaged. Contrast CT/MRI (Holman-Miller sign), NO clinic biopsy, pre-op embolisation, then excision.",
+    "hi": "किशोर लड़का + एक तरफ़ नकसीर + चिकना नेज़ोफ़ेरिंजियल द्रव्यमान = JNA। कॉन्ट्रास्ट CT/MRI (होलमैन-मिलर साइन), बायोप्सी बिल्कुल नहीं, एम्बोलाइज़ेशन, फिर सर्जरी।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "What is the Holman-Miller sign on axial CT in juvenile nasopharyngeal angiofibroma?",
+        "hi": "JNA में एक्सियल CT पर होलमैन-मिलर साइन क्या होता है?"
+      },
+      "o": [
+        {
+          "en": "Calcified central sinus ball",
+          "hi": "साइनस के बीच कैल्सीफ़ाइड गोला"
+        },
+        {
+          "en": "Bowed posterior maxillary wall",
+          "hi": "आगे मुड़ी मैक्सिलरी पिछली दीवार"
+        },
+        {
+          "en": "Double ring around a disc",
+          "hi": "चपटी वस्तु के चारों ओर दोहरा घेरा"
+        },
+        {
+          "en": "Thumbprint epiglottis shadow",
+          "hi": "अँगूठे जैसी एपिग्लॉटिस छाया"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Expansion in the pterygopalatine fossa bows the posterior wall of the maxillary sinus forward (Holman-Miller sign). A calcified central ball instead suggests a fungal ball.",
+        "hi": "टेरीगोपैलेटाइन फ़ॉसा में विस्तार से मैक्सिलरी साइनस की पिछली दीवार आगे मुड़ जाती है। बीच में कैल्सीफ़ाइड गोला फ़ंगल बॉल दिखाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which Radkowski stage describes full occupation of the pterygomaxillary fossa with orbital bone erosion?",
+        "hi": "कौन सी रैडकोव्स्की स्टेज टेरीगोमैक्सिलरी फ़ॉसा के पूर्ण भराव और आँख की हड्डी के क्षरण को बताती है?"
+      },
+      "o": [
+        {
+          "en": "Radkowski stage IB",
+          "hi": "रैडकोव्स्की स्टेज IB"
+        },
+        {
+          "en": "Radkowski stage IIA",
+          "hi": "रैडकोव्स्की स्टेज IIA"
+        },
+        {
+          "en": "Radkowski stage IIB",
+          "hi": "रैडकोव्स्की स्टेज IIB"
+        },
+        {
+          "en": "Radkowski stage IIIA",
+          "hi": "रैडकोव्स्की स्टेज IIIA"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Stage IIB fills the pterygomaxillary fossa and may erode the orbit. Stage IIA involves only a minimal medial portion, while IIIA indicates skull base erosion with intracranial extension.",
+        "hi": "स्टेज IIB में टेरीगोमैक्सिलरी फ़ॉसा पूरा भरता है और आँख की हड्डी घिस सकती है। IIA में केवल थोड़ा भीतरी हिस्सा और IIIA में इंट्राक्रेनियल फैलाव होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "What is the most important contraindication during initial workup of a suspected JNA?",
+        "hi": "संदिग्ध JNA की शुरुआती जाँच में सबसे बड़ी मनाही क्या है?"
+      },
+      "o": [
+        {
+          "en": "Contrast-enhanced sinus CT",
+          "hi": "कॉन्ट्रास्ट साइनस CT कराना"
+        },
+        {
+          "en": "Outpatient tissue biopsy",
+          "hi": "आउटपेशेंट ऊतक बायोप्सी करना"
+        },
+        {
+          "en": "Gadolinium-enhanced MRI",
+          "hi": "गैडोलिनियम MRI कराना"
+        },
+        {
+          "en": "Preoperative angiography",
+          "hi": "सर्जरी से पहले एंजियोग्राफ़ी"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Biopsy in clinic can cause catastrophic bleeding because JNA vessels lack smooth muscle. Contrast CT and MRI are mandatory before any intervention.",
+        "hi": "क्लिनिक में बायोप्सी जानलेवा खून बहा सकती है क्योंकि JNA वाहिकाओं में स्मूथ मसल नहीं होती। हस्तक्षेप से पहले कॉन्ट्रास्ट CT और MRI अनिवार्य हैं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "epistaxis-nasopharynx"
+  },
+  "glossary": [
+    "enr2-holman-miller"
+  ],
+  "sources": [
+    "Radkowski D, McGill T, Healy GB, Ohlms L, Jones DT. Angiofibroma: changes in staging and treatment. Arch Otolaryngol Head Neck Surg 1996;122(2):122-129.",
+    "StewardMD protocol kb/clinical-protocols/epistaxis.json and docs/otos/rules-scope.md (S6).",
+    "Scott-Brown's Otorhinolaryngology, 8th edition: Juvenile nasopharyngeal angiofibroma."
+  ]
+}

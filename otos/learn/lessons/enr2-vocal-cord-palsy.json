@@ -1,0 +1,251 @@
+{
+  "id": "enr2-vocal-cord-palsy",
+  "unit": "enr2",
+  "level": "resident",
+  "minutes": 8,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Left RLN longer thoracic course under aortic arch makes left palsy more common than right",
+      "Resting vocal fold positions: paramedian ~1 to 1.5 mm, intermediate (cadaveric) ~3.5 mm (docs/otos/rules-scope.md S10)",
+      "Hoarseness persistent beyond 4 weeks (or earlier with red flags) warrants laryngoscopy (AAO-HNSF 2018)"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Vocal cord palsy: unilateral, bilateral and high vagal",
+    "hi": "वोकल कॉर्ड पक्षाघात: एकतरफ़ा, दोतरफ़ा और हाई वेगल"
+  },
+  "idea": {
+    "en": "Unilateral recurrent laryngeal nerve palsy leaves a breathy voice with a safe airway ([[enr2-paramedian]] fold). Bilateral abductor palsy keeps a surprisingly good voice while narrowing the airway to a dangerous chink.",
+    "hi": "एकतरफ़ा रिकरेंट लैरिंजियल नर्व पक्षाघात में आवाज़ धीमी-साँस भरी पर वायुमार्ग सुरक्षित रहता है ([[enr2-paramedian]] स्थिति)। दोतरफ़ा एबडक्टर पक्षाघात में आवाज़ काफ़ी ठीक रहती है पर वायुमार्ग ख़तरनाक रूप से सिकुड़ जाता है।"
+  },
+  "see": {
+    "img": "learn/media/enr2-vocal-cord-palsy.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Endoscopic view of the larynx in bilateral abductor vocal fold paralysis showing both true vocal folds lying close together near the midline with only a narrow glottic airway chink between them.",
+      "hi": "दोतरफ़ा एबडक्टर वोकल कॉर्ड पक्षाघात का एंडोस्कोपिक दृश्य जिसमें दोनों स्वर रज्जु मध्य रेखा के बेहद करीब टिके हैं और उनके बीच केवल पतली सांस की दरार बची है।"
+    },
+    "caption": {
+      "en": "Bilateral recurrent laryngeal nerve palsy: both vocal folds rest close to midline, leaving a narrow airway chink.",
+      "hi": "दोतरफ़ा रिकरेंट लैरिंजियल नर्व पक्षाघात: दोनों स्वर रज्जु मध्य रेखा के करीब हैं और वायुमार्ग बहुत संकरा है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.44,
+        "y": 0.43,
+        "label": {
+          "en": "Paramedian vocal fold",
+          "hi": "पैरामीडियन स्वर रज्जु"
+        },
+        "note": {
+          "en": "Both folds lie near midline and fail to abduct on deep inspiration, narrowing breathing space.",
+          "hi": "दोनों रज्जु मध्य रेखा के पास टिकी हैं और गहरी साँस में बाहर नहीं खुलतीं।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.53,
+        "label": {
+          "en": "Narrow glottic chink",
+          "hi": "संकरी ग्लॉटिक दरार"
+        },
+        "note": {
+          "en": "Even slight mucosal oedema from a mild viral infection can precipitate acute inspiratory stridor.",
+          "hi": "हल्के वायरल जुकाम की मामूली सूजन भी अचानक तेज़ स्ट्राइडर पैदा कर सकती है।"
+        }
+      },
+      {
+        "x": 0.36,
+        "y": 0.46,
+        "label": {
+          "en": "Ventricular fold (false cord)",
+          "hi": "वेंट्रिकुलर फ़ोल्ड (फ़ॉल्स कॉर्ड)"
+        },
+        "note": {
+          "en": "Sits lateral to the true fold; compensatory squeezing here creates strained supraglottic voice.",
+          "hi": "सच्ची रज्जु के बाहर स्थित; इसके अधिक दबाव से तनावभरी आवाज़ निकलती है।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.82,
+        "label": {
+          "en": "Posterior arytenoid region",
+          "hi": "पोस्टीरियर एरिटिनॉइड क्षेत्र"
+        },
+        "note": {
+          "en": "Inspect for cricoarytenoid joint fixation or posterior commissure scarring before calling a lesion neurogenic.",
+          "hi": "पक्षाघात घोषित करने से पहले क्रिकोएरिटिनॉइड जोड़ की जकड़न या पीछे के निशान ज़रूर देखें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "The recurrent laryngeal nerve (RLN) supplies every intrinsic laryngeal muscle except the cricothyroid. The posterior cricoarytenoid is the sole abductor that opens the airway.",
+        "hi": "रिकरेंट लैरिंजियल नर्व (RLN) क्रिकोथायरॉइड को छोड़कर सभी आंतरिक स्वरयंत्र मांसपेशियों को नियंत्रित करती है। पोस्टीरियर क्रिकोएरिटिनॉइड एकमात्र खोलने वाली (abductor) मांसपेशी है।"
+      },
+      {
+        "en": "The left RLN loops beneath the aortic arch and has a longer intrathoracic course than the right (which loops beneath the subclavian artery). Consequently, left-sided palsy is more common.",
+        "hi": "बाईं RLN एऑर्टिक आर्च के नीचे से घूमती है और दाईं (सबक्लेवियन धमनी) से लंबी होती है, इसलिए बाईं ओर का पक्षाघात अधिक आम है।"
+      },
+      {
+        "en": "Compare palsy patterns: unilateral RLN palsy rests in the [[enr2-paramedian]] position (breathy voice, safe airway); bilateral RLN palsy holds both folds near midline (fair voice, dangerous inspiratory stridor); combined RLN plus SLN (high vagal) palsy rests in the intermediate (cadaveric, about 3.5 mm) position with severe dysphonia and aspiration.",
+        "hi": "पक्षाघात रूप पहचानें: एकतरफ़ा RLN में [[enr2-paramedian]] स्थिति (साँस भरी आवाज़, सुरक्षित रास्ता); दोतरफ़ा RLN में दोनों रज्जु बीच में (ठीक आवाज़, ख़तरनाक स्ट्राइडर); हाई वेगल (RLN+SLN) में कैडेवरिक (~3.5 mm) स्थिति के साथ भारी आवाज़ खराबी व एस्पिरेशन।"
+      },
+      {
+        "en": "Isolated superior laryngeal nerve (SLN) palsy impairs the cricothyroid muscle. Resting cords may look normal, so ask for a low-to-high pitch glide: the affected cord appears shorter and lax, and the posterior commissure rotates towards the paralysed side.",
+        "hi": "अकेले SLN पक्षाघात में क्रिकोथायरॉइड कमज़ोर होता है। सामान्य साँस में सब ठीक दिख सकता है, पर पिच बढ़ाने पर प्रभावित रज्जु छोटी-ढीली और पिछला हिस्सा पक्षाघात वाली तरफ़ मुड़ता दिखता है।"
+      },
+      {
+        "en": "Always separate nerve palsy from mechanical fixation (cricoarytenoid joint arthritis, intubation trauma or tumour invasion) using history, imaging and laryngeal EMG or direct palpation when needed.",
+        "hi": "हमेशा नस के पक्षाघात को जोड़ की जकड़न (गठिया, इंट्यूबेशन चोट या ट्यूमर) से इतिहास, इमेजिंग और ज़रूरत पर लैरिंगियल EMG या जांच से अलग करें।"
+      },
+      {
+        "en": "Investigate unexplained unilateral vocal fold palsy with contrast-enhanced CT from the skull base down to the mid-chest (covering the entire vagus and RLN path, including lung apex and mediastinum; neck to aortic arch on the left). Rule out malignancy before calling it idiopathic.",
+        "hi": "बिना कारण एकतरफ़ा पक्षाघात में खोपड़ी के आधार से छाती (एऑर्टिक आर्च/फेफड़े के शीर्ष) तक कॉन्ट्रास्ट CT कराएँ। कैंसर बाहर करने से पहले इसे इडियोपैथिक न कहें।"
+      },
+      {
+        "en": "Management follows symptoms and chance of recovery: voice therapy and temporary injection medialisation while awaiting recovery (6 to 12 months); permanent medialisation thyroplasty (type I) for chronic unilateral glottic gap; tracheostomy, posterior cordotomy or arytenoidectomy for symptomatic bilateral abductor palsy.",
+        "hi": "इलाज लक्षणों पर निर्भर है: ठीक होने के इंतज़ार में (6 से 12 महीने) वॉइस थेरेपी व अस्थायी इंजेक्शन; स्थायी एकतरफ़ा कमज़ोरी में थायरॉप्लास्टी (टाइप I); दोतरफ़ा रुकावट में ट्रेकियोस्टोमी, पोस्टीरियर कॉर्डोटॉमी या एरिटिनॉइडेक्टॉमी।"
+      }
+    ],
+    "analogy": {
+      "en": "Think of two swinging doors with only one opener spring per side: break both openers and the doors still touch well for sound (voice), but leave almost no doorway for air to enter.",
+      "hi": "दो झूलते दरवाज़ों की तरह सोचिए: दोनों खोलने वाले स्प्रिंग टूट जाएँ तो आवाज़ के लिए वे जुड़ जाते हैं, पर हवा निकलने की जगह बेहद कम बचती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Always alternate quiet sniff and sustained phonation during endoscopy so subtle vocal fold lag does not hide.",
+      "hi": "एंडोस्कोपी में बारी-बारी से गहरी साँस और 'ई' ध्वनि बुलवाएँ ताकि हल्की सुस्ती भी पकड़ी जाए।"
+    },
+    {
+      "en": "Hoarseness lasting more than 4 weeks (or earlier with smoking, dysphagia, stridor, haemoptysis or a neck lump) requires prompt laryngoscopy.",
+      "hi": "4 हफ़्ते से ज़्यादा बैठकी आवाज़ (या धूम्रपान, निगलने में कठिनाई, स्ट्राइडर, खून या गाँठ हो तो और जल्दी) पर तुरंत लैरिंगोस्कोपी कराएँ।"
+    },
+    {
+      "en": "In bilateral abductor palsy, treat any acute stridor as an airway emergency; do not send the patient home with a near-normal voice.",
+      "hi": "दोतरफ़ा पक्षाघात में आवाज़ ठीक लगे तब भी स्ट्राइडर को वायुमार्ग आपात स्थिति मानें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Trace the right and left vagus and RLN pathways from the brainstem down into the chest on a surgical anatomy atlas or CT scan.",
+      "hi": "सर्जरी एटलस या CT पर ब्रेनस्टेम से छाती तक दाईं और बाईं वेगस व RLN का पूरा मार्ग ट्रेस करें।"
+    },
+    {
+      "en": "Check a recent outpatient vocal fold palsy workup to verify the CT extended all the way below the aortic arch.",
+      "hi": "हाल ही के किसी पक्षाघात मरीज़ के CT को देखकर पक्का करें कि स्कैन एऑर्टिक आर्च के नीचे तक लिया गया था।"
+    }
+  ],
+  "remember": {
+    "en": "Unilateral RLN palsy = breathy voice, safe airway (scan skull base to chest). Bilateral abductor palsy = good voice, stridor risk (airway emergency). High vagal = cadaveric cord and aspiration.",
+    "hi": "एकतरफ़ा RLN = साँस भरी आवाज़, सुरक्षित रास्ता (सिर आधार से छाती CT)। दोतरफ़ा RLN = ठीक आवाज़, स्ट्राइडर ख़तरा। हाई वेगल = कैडेवरिक स्थिति और एस्पिरेशन।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which imaging range is required to evaluate an unexplained unilateral left vocal fold palsy?",
+        "hi": "बिना कारण एकतरफ़ा बाएँ स्वर रज्जु पक्षाघात की जाँच में कहाँ से कहाँ तक का CT ज़रूरी है?"
+      },
+      "o": [
+        {
+          "en": "Paranasal sinuses and orbits",
+          "hi": "पैरानेज़ल साइनस और आँखें"
+        },
+        {
+          "en": "Skull base down to mid-chest",
+          "hi": "खोपड़ी आधार से छाती मध्य तक"
+        },
+        {
+          "en": "Cervical spine X-ray only",
+          "hi": "केवल गर्दन की रीढ़ का एक्स-रे"
+        },
+        {
+          "en": "Isolated thyroid ultrasound",
+          "hi": "केवल थायरॉइड अल्ट्रासाउंड"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Contrast CT from skull base to aortic arch/mid-chest images the entire vagus and left RLN course. Thyroid ultrasound alone misses mediastinal and lung apex tumours.",
+        "hi": "खोपड़ी के आधार से एऑर्टिक आर्च और छाती मध्य तक कॉन्ट्रास्ट CT पूरा वेगस और RLN मार्ग दिखाता है। केवल थायरॉइड अल्ट्रासाउंड से छाती के ट्यूमर छूट जाते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which pattern best describes bilateral abductor (RLN) vocal fold paralysis?",
+        "hi": "दोतरफ़ा एबडक्टर (RLN) वोकल कॉर्ड पक्षाघात का सबसे सही रूप क्या है?"
+      },
+      "o": [
+        {
+          "en": "Absent voice and wide airway",
+          "hi": "गई आवाज़ और चौड़ा वायुमार्ग"
+        },
+        {
+          "en": "Fair voice and narrow airway",
+          "hi": "ठीक आवाज़ और संकरा वायुमार्ग"
+        },
+        {
+          "en": "Whispered voice and no cough",
+          "hi": "फुसफुसाहट और खाँसी न आना"
+        },
+        {
+          "en": "Normal sniff and brisk closure",
+          "hi": "सामान्य साँस और तेज़ जुड़ाव"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Both folds lie near midline, preserving phonation fairly well while narrowing the airway dangerously and causing stridor. Wide airway is wrong because the sole abductor fails.",
+        "hi": "दोनों रज्जु मध्य रेखा के करीब होने से आवाज़ ठीक रहती है पर वायुमार्ग संकरा होकर स्ट्राइडर करता है। चौड़ा रास्ता ग़लत है क्योंकि खोलने वाली मांसपेशी बंद है।"
+      }
+    },
+    {
+      "q": {
+        "en": "During phonation of an ascending pitch glide, what suggests an isolated unilateral SLN palsy?",
+        "hi": "पिच ऊपर ले जाते समय कौन सा चिह्न अकेले एकतरफ़ा SLN पक्षाघात दिखाता है?"
+      },
+      "o": [
+        {
+          "en": "Total airway loss at rest",
+          "hi": "आराम में पूरी साँस रुकना"
+        },
+        {
+          "en": "Oblique glottis and bowing",
+          "hi": "तिरछा ग्लॉटिस और ढीलापन"
+        },
+        {
+          "en": "Diffuse white plaque growth",
+          "hi": "सफ़ेद धब्बे की मोटी परत"
+        },
+        {
+          "en": "Symmetric bilateral nodules",
+          "hi": "दोनों ओर समान गोल गाँठें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Unopposed action of the intact cricothyroid tilts the glottis obliquely and makes the affected fold look shorter and lax. Bilateral nodules indicate voice strain rather than nerve palsy.",
+        "hi": "दूसरी तरफ़ की सही क्रिकोथायरॉइड मांसपेशी ग्लॉटिस को तिरछा खींचती है जिससे प्रभावित रज्जु छोटी-ढीली दिखती है। दोनों तरफ़ की गाँठें आवाज़ के खिंचाव का संकेत हैं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "larynx-voice"
+  },
+  "glossary": [
+    "enr2-paramedian"
+  ],
+  "sources": [
+    "Stachler RJ, Francis DO, Schwartz SR, et al. AAO-HNSF Clinical Practice Guideline: Hoarseness (Dysphonia) Update. Otolaryngol Head Neck Surg 2018;158(1 suppl):S1-S42 (https://pubmed.ncbi.nlm.nih.gov/29494321/).",
+    "Otos endoscopy rules (docs/otos/rules-scope.md, S10, S11, S12 and S23).",
+    "Scott-Brown's Otorhinolaryngology, 8th edition: Vocal fold paralysis."
+  ]
+}

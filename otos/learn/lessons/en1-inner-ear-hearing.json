@@ -1,0 +1,255 @@
+{
+  "id": "en1-inner-ear-hearing",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Endocochlear potential about +80 mV, resting hair-cell potential about -45 to -60 mV (giving ~125 to 140 mV driving force)",
+      "Inner hair cell count (~3500) and outer hair cell count (~12000), ~95% type I afferent innervation to inner hair cells",
+      "Tonotopic map: high frequencies at basal turn, low frequencies at apex (20 Hz to 20 kHz human range)"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Inner ear: how the cochlea turns movement into signals",
+    "hi": "भीतरी कान: कॉक्लिया हलचल को तंत्रिका संकेत में कैसे बदलता है"
+  },
+  "idea": {
+    "en": "Sound waves shake cochlear fluid and bend hair-cell stereocilia bathed in potassium-rich [[en1-endolymph]]. Inner hair cells send hearing to the brain; outer hair cells amplify quiet sound.",
+    "hi": "ध्वनि तरंगें कॉक्लिया के द्रव को हिलाकर पोटैशियम-युक्त [[en1-endolymph]] में डूबे stereocilia को मोड़ती हैं। अंदरूनी हेयर सेल दिमाग़ को संकेत भेजती हैं और बाहरी हेयर सेल धीमी आवाज़ को बढ़ाती हैं।"
+  },
+  "see": {
+    "img": "learn/media/en1-inner-ear-hearing.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Cross-section of the organ of Corti showing the basilar membrane, inner hair cell, three rows of outer hair cells, overlying tectorial membrane and an inset of bent stereocilia admitting potassium ions.",
+      "hi": "organ of Corti का चित्र जिसमें basilar membrane, अंदरूनी हेयर सेल, बाहरी हेयर सेल की तीन पंक्तियाँ, tectorial membrane और मुड़े हुए stereocilia से पोटैशियम प्रवेश का इनसेट दिख रहा है।"
+    },
+    "caption": {
+      "en": "Inside the scala media, shearing between the basilar and tectorial membranes bends stereocilia and triggers depolarisation.",
+      "hi": "scala media के अंदर basilar और tectorial झिल्लियों की फिसलन stereocilia को मोड़कर कोशिका को सक्रिय करती है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.35,
+        "y": 0.26,
+        "label": {
+          "en": "Tectorial membrane",
+          "hi": "टेक्टोरियल मेम्ब्रेन (tectorial membrane)"
+        },
+        "note": {
+          "en": "Acellular gel roof above the organ of Corti. Outer hair-cell stereocilia anchor into it, creating shearing force as the floor moves.",
+          "hi": "organ of Corti के ऊपर अकोशिकीय जेल की छत। बाहरी हेयर सेल के stereocilia इसमें टिके होते हैं जिससे झिल्ली हिलने पर कतरन बल लगता है।"
+        }
+      },
+      {
+        "x": 0.29,
+        "y": 0.52,
+        "label": {
+          "en": "Inner hair cell",
+          "hi": "अंदरूनी हेयर सेल (inner hair cell)"
+        },
+        "note": {
+          "en": "Single row (~3500 cells) receiving ~95% of afferent auditory nerve fibres. These are the true sensory receptors for hearing.",
+          "hi": "एक पंक्ति (~3500 कोशिकाएँ) जिन पर ~95% श्रवण नस तंतु आते हैं। यही सुनने के मुख्य संवेदी रिसेप्टर हैं।"
+        }
+      },
+      {
+        "x": 0.53,
+        "y": 0.55,
+        "label": {
+          "en": "Outer hair cells",
+          "hi": "बाहरी हेयर सेल (outer hair cells)"
+        },
+        "note": {
+          "en": "Three rows (~12000 cells) that lengthen and shorten rapidly (cochlear amplifier), sharpening tuning and sensitivity. Lost early in noise trauma.",
+          "hi": "तीन पंक्तियाँ (~12000 कोशिकाएँ) जो तेज़ी से सिकुड़-फैल कर (cochlear amplifier) धीमी आवाज़ बढ़ाती हैं। तेज़ शोर से यही पहले नष्ट होती हैं।"
+        }
+      },
+      {
+        "x": 0.44,
+        "y": 0.71,
+        "label": {
+          "en": "Basilar membrane",
+          "hi": "बेसिलर मेम्ब्रेन (basilar membrane)"
+        },
+        "note": {
+          "en": "Narrow and stiff at the base (high frequencies) and wide and floppy at the apex (low frequencies), creating the tonotopic map.",
+          "hi": "आधार पर पतली और सख़्त (उच्च आवृत्ति) तथा शिखर पर चौड़ी और लचीली (निम्न आवृत्ति), जिससे आवृत्ति का नक्शा बनता है।"
+        }
+      },
+      {
+        "x": 0.82,
+        "y": 0.25,
+        "label": {
+          "en": "Stereocilia and K+ entry",
+          "hi": "Stereocilia और K+ प्रवेश"
+        },
+        "note": {
+          "en": "Tip links pull mechanically gated channels open when deflected toward the tallest cilium, letting K+ rush in from endolymph.",
+          "hi": "सबसे लंबे बाल की ओर मुड़ने पर tip link चैनल खोल देते हैं, जिससे endolymph से K+ अंदर आता है और कोशिका सक्रिय होती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "The cochlea has three fluid chambers coiled for about 2.5 to 2.75 turns. Scala vestibuli and scala tympani hold low-potassium perilymph (like CSF) and meet at the apex (helicotrema); scala media holds potassium-rich [[en1-endolymph]].",
+        "hi": "कॉक्लिया में लगभग 2.5 से 2.75 चक्कर वाली तीन द्रव कक्ष होती हैं। Scala vestibuli और scala tympani में कम-पोटैशियम perilymph होता है जो शिखर (helicotrema) पर मिलती हैं; scala media में पोटैशियम-युक्त [[en1-endolymph]] होता है।"
+      },
+      {
+        "en": "The stapes footplate pushes inward at the oval window, starting a travelling wave along the basilar membrane. The round window bulges outward in opposite phase because cochlear fluid is incompressible.",
+        "hi": "Stapes footplate oval window को अंदर धकेलता है जिससे basilar membrane पर लहर चलती है। द्रव दबाया नहीं जा सकता, इसलिए round window बाहर की ओर विपरीत दिशा में उभरती है।"
+      },
+      {
+        "en": "Tonotopic tuning maps pitch to place: high frequencies (near 20 kHz) peak at the stiff basal turn near the oval window, while low frequencies (near 20 Hz) peak at the wide floppy apex.",
+        "hi": "टोनोटॉपिक व्यवस्था (tonotopic map) आवृत्ति को जगह से जोड़ती है: उच्च आवृत्ति (लगभग 20 kHz) सख़्त आधार पर, जबकि निम्न आवृत्ति (लगभग 20 Hz) चौड़े लचीले शिखर पर अधिकतम कंपन करती है।"
+      },
+      {
+        "en": "The stria vascularis on the lateral wall pumps potassium into scala media, creating an endocochlear potential of about +80 mV. Against a negative hair-cell interior, this yields a strong electrical driving force.",
+        "hi": "बाहरी दीवार पर स्थित stria vascularis पोटैशियम को scala media में पम्प कर लगभग +80 mV विभव बनाती है। ऋणात्मक हेयर सेल के भीतर इससे तेज़ विद्युत खिंचाव तैयार होता है।"
+      },
+      {
+        "en": "Unlike most neurones, depolarisation uses potassium influx (not sodium). Bending stereocilia toward the tallest row opens tip-link channels; K+ enters, depolarises the cell, opens voltage-gated calcium channels and releases glutamate onto CN VIII fibres.",
+        "hi": "अधिकतर न्यूरॉन के विपरीत यहाँ सक्रियण सोडियम नहीं बल्कि पोटैशियम के अंदर आने से होता है। सबसे लंबे stereocilium की ओर मुड़ने पर चैनल खुलते हैं, K+ अंदर जाता है, कैल्शियम चैनल खुलते हैं और CN VIII पर glutamate निकलता है।"
+      },
+      {
+        "en": "Inner and outer hair cells split the job. Outer hair cells act as a motile amplifier using prestin, giving fine frequency resolution and quiet-sound detection; inner hair cells pass nearly all acoustic information to the brain.",
+        "hi": "अंदरूनी और बाहरी हेयर सेल का काम बँटा है। बाहरी हेयर सेल prestin की मदद से आवाज़ को बढ़ाती और स्पष्ट करती हैं; अंदरूनी हेयर सेल लगभग सारी श्रवण सूचना दिमाग़ तक भेजती हैं।"
+      }
+    ],
+    "analogy": {
+      "en": "Picture a piano rolled into a snail shell: short stiff strings at the base play high notes, long loose strings at the apex play low notes, and the outer hair cells are the active microphone amplifier sitting underneath.",
+      "hi": "एक पियानो की कल्पना करें जो शंख की तरह लिपटा हो: आधार पर छोटे सख़्त तार ऊँचे सुर और शिखर पर लंबे ढीले तार धीमे/निचले सुर बजाते हैं, जबकि बाहरी हेयर सेल नीचे लगा सक्रिय एम्पलीफायर हैं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Noise-induced hearing loss damages basal outer hair cells first, producing the classic sensorineural dip at 4000 Hz.",
+      "hi": "शोर से होने वाली सुनवाई की कमी (noise-induced hearing loss) पहले आधार की बाहरी हेयर सेल को नुकसान पहुँचाती है, जिससे 4000 Hz पर dip आता है।"
+    },
+    {
+      "en": "Loss of outer hair cells abolishes otoacoustic emissions and flattens sensitivity by 40 to 50 dB, while inner hair cell or nerve damage impairs speech clarity out of proportion to pure tones.",
+      "hi": "बाहरी हेयर सेल नष्ट होने पर otoacoustic emissions ग़ायब हो जाते हैं और 40 से 50 dB की कमी आती है, जबकि अंदरूनी हेयर सेल या नस की खराबी से आवाज़ सुनने के बावजूद शब्द समझने में अधिक परेशानी होती है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Sketch the three cochlear chambers (vestibuli, media, tympani) with their fluid potassium levels and mark high vs low frequency ends.",
+      "hi": "तीनों कॉक्लियर कक्ष (vestibuli, media, tympani), उनके पोटैशियम स्तर तथा उच्च व निम्न आवृत्ति वाले सिरे एक कागज़ पर बनाएँ।"
+    },
+    {
+      "en": "Match three common clinical disorders (noise exposure, presbycusis, Meniere disease) to which turn of the cochlea fails first.",
+      "hi": "तीन आम बीमारियों (शोर, उम्र से बहरापन/presbycusis, Meniere रोग) को कॉक्लिया के उस हिस्से से जोड़ें जहाँ असर पहले पड़ता है।"
+    }
+  ],
+  "remember": {
+    "en": "High pitch at the stiff base, low pitch at the wide apex; K+ from +80 mV endolymph depolarises hair cells; inner hair cells hear, outer hair cells amplify.",
+    "hi": "ऊँची आवृत्ति सख़्त आधार पर, निचली आवृत्ति चौड़े शिखर पर; +80 mV endolymph का K+ हेयर सेल सक्रिय करता है; अंदरूनी सुनती हैं, बाहरी बढ़ाती हैं।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which ion enters hair-cell stereocilia to trigger depolarisation inside the cochlea?",
+        "hi": "कॉक्लिया में हेयर सेल को सक्रिय (depolarise) करने के लिए stereocilia में कौन-सा आयन प्रवेश करता है?"
+      },
+      "o": [
+        {
+          "en": "Sodium from perilymph",
+          "hi": "Perilymph से सोडियम"
+        },
+        {
+          "en": "Potassium from endolymph",
+          "hi": "Endolymph से पोटैशियम"
+        },
+        {
+          "en": "Chloride from endolymph",
+          "hi": "Endolymph से क्लोराइड"
+        },
+        {
+          "en": "Calcium from perilymph",
+          "hi": "Perilymph से कैल्शियम"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Stereocilia are bathed in potassium-rich endolymph maintained at about +80 mV, so opening tip-link channels drives K+ inward. Sodium drives typical axonal action potentials, not hair-cell apical transduction.",
+        "hi": "Stereocilia पोटैशियम-युक्त endolymph (+80 mV) में डूबे होते हैं, इसलिए चैनल खुलते ही K+ अंदर जाता है। सोडियम सामान्य नर्व फाइबर के लिए है, हेयर सेल के ऊपरी सिरे के लिए नहीं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which part of the basilar membrane responds maximally to a 4000 Hz pure tone?",
+        "hi": "4000 Hz की शुद्ध ध्वनि पर basilar membrane का कौन-सा भाग सबसे अधिक कंपन करता है?"
+      },
+      "o": [
+        {
+          "en": "The wide apical turn",
+          "hi": "चौड़ा शिखर (apex)"
+        },
+        {
+          "en": "The stiff basal turn",
+          "hi": "सख़्त आधार (basal turn)"
+        },
+        {
+          "en": "The helicotrema opening",
+          "hi": "Helicotrema का मुँह"
+        },
+        {
+          "en": "The scala tympani floor",
+          "hi": "Scala tympani का तल"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "High-frequency tones peak near the narrow, stiff basal turn close to the oval window. The wide, floppy apex is tuned to low-frequency tones.",
+        "hi": "उच्च आवृत्ति की ध्वनियाँ oval window के पास पतले सख़्त आधार पर अधिकतम कंपन करती हैं। चौड़ा लचीला शिखर निम्न आवृत्तियों के लिए होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "What is the primary role of the outer hair cells in normal hearing?",
+        "hi": "सामान्य सुनवाई में बाहरी हेयर सेल (outer hair cells) का मुख्य काम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Carry 95% of nerve signals",
+          "hi": "95% तंत्रिका संकेत भेजना"
+        },
+        {
+          "en": "Secrete potassium into fluid",
+          "hi": "द्रव में पोटैशियम छोड़ना"
+        },
+        {
+          "en": "Amplify and sharpen soft sound",
+          "hi": "धीमी आवाज़ बढ़ाना व स्पष्ट करना"
+        },
+        {
+          "en": "Form the round window seal",
+          "hi": "Round window की सील बनाना"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Outer hair cells act as a motile cochlear amplifier that boosts sensitivity and sharpens frequency tuning. Carrying roughly 95% of afferent fibres is the role of inner hair cells, not outer hair cells.",
+        "hi": "बाहरी हेयर सेल सक्रिय एम्पलीफायर बनकर सुनवाई की संवेदनशीलता और स्पष्टता बढ़ाती हैं। लगभग 95% श्रवण नस तंतुओं से संकेत भेजना अंदरूनी हेयर सेल का काम है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "snhl-implant"
+  },
+  "glossary": [
+    "en1-endolymph"
+  ],
+  "sources": [
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (physiology of hearing).",
+    "Watkinson JC, Clarke RW. Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (cochlear physiology).",
+    "Flint PW, et al. Cummings Otolaryngology: Head and Neck Surgery, 7th edition (cochlear mechanics and hair-cell transduction)."
+  ]
+}

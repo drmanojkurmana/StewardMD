@@ -1,0 +1,263 @@
+{
+  "id": "enr1-cochlear-implant",
+  "unit": "enr1",
+  "level": "resident",
+  "minutes": 8,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "NICE TA566 (March 2019): unaided thresholds >=80 dB HL at 2+ frequencies among 0.5, 1, 2, 3, 4 kHz bilaterally; adults phoneme score <50% (adequate benefit = 50% or greater on AB word test at 70 dBA)",
+      "Bacterial meningitis deafness requires urgent CI assessment due to risk of labyrinthitis ossificans",
+      "Mandatory pneumococcal vaccination per local national guidelines for CI recipients",
+      "MRI compatibility varies by device magnet generation (do not state blanket safe/unsafe)"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Cochlear implants: candidacy, imaging and surgery",
+    "hi": "कॉक्लियर इम्प्लांट: पात्रता, इमेजिंग और सर्जरी"
+  },
+  "idea": {
+    "en": "A cochlear implant bypasses damaged hair cells and stimulates spiral ganglion neurones directly via an electrode array in the scala tympani, inserted through the [[enr1-facial-recess]].",
+    "hi": "कॉक्लियर इम्प्लांट ख़राब हेयर सेल को छोड़कर [[enr1-facial-recess]] के रास्ते scala tympani में रखे इलेक्ट्रोड से सीधे spiral ganglion न्यूरॉन्स को उत्तेजित करता है।"
+  },
+  "see": {
+    "diagram": "diagrams/enr1-cochlear-implant.svg",
+    "w": 480,
+    "h": 300,
+    "alt": {
+      "en": "Anatomical cross-section of the temporal bone without text showing a cochlear implant receiver-stimulator seated under the scalp in a mastoid well, the insulated electrode lead traversing the triangular facial recess while sparing the yellow vertical facial nerve (CN VII), entering the single coiled cochlea at the round window and curving cleanly inside the dark scala tympani spiral with teal electrode contacts adjacent to the central yellow spiral ganglion.",
+      "hi": "टेम्पोरल बोन का बिना पाठ का क्रॉस-सेक्शन: त्वचा के नीचे मैस्टॉइड गड्ढे में receiver-stimulator, पीली CN VII को बचाते हुए facial recess से गुज़रती इलेक्ट्रोड तार, जो round window से प्रवेश करके अकेली घुमावदार कॉक्लिया के scala tympani में teal कॉन्टैक्ट्स के साथ spiral ganglion के चारों ओर लिपटी है।"
+    },
+    "caption": {
+      "en": "Cochlear implant pathway through the facial recess into the round window and scala tympani of a single anatomically normal cochlea, stimulating the spiral ganglion directly.",
+      "hi": "Facial recess और round window के रास्ते अकेली सामान्य कॉक्लिया के scala tympani में डाला गया कोक्लियर इम्प्लांट इलेक्ट्रोड, जो सीधे spiral ganglion को उत्तेजित करता है।"
+    },
+    "hotspots": [
+      {
+        "x": 0.221,
+        "y": 0.28,
+        "label": {
+          "en": "Receiver-stimulator",
+          "hi": "रिसीवर-स्टिमुलेटर"
+        },
+        "note": {
+          "en": "Seated in a drilled subperiosteal well behind the mastoid; receives coded RF signals from the external processor.",
+          "hi": "मैस्टॉइड के पीछे बनी हड्डी की सतह में रखा जाता है और बाहरी प्रोसेसर से RF संकेत लेता है।"
+        }
+      },
+      {
+        "x": 0.604,
+        "y": 0.58,
+        "label": {
+          "en": "Round window entry",
+          "hi": "Round window प्रवेश"
+        },
+        "note": {
+          "en": "Preferred atraumatic portal into the basal turn of the scala tympani to preserve residual hearing and cochlear structures.",
+          "hi": "बची हुई सुनने की शक्ति और कॉक्लिया की संरचना बचाने के लिए scala tympani में प्रवेश का सुरक्षित मार्ग।"
+        }
+      },
+      {
+        "x": 0.725,
+        "y": 0.347,
+        "label": {
+          "en": "Electrode array (scala tympani)",
+          "hi": "इलेक्ट्रोड ऐरे (scala tympani)"
+        },
+        "note": {
+          "en": "Coils smoothly inside the outer scala tympani turn with tonotopic contacts (high frequencies at base, low toward apex).",
+          "hi": "कॉक्लिया के scala tympani में सहजता से लिपटा रहता है (आधार पर उच्च आवृत्ति, शीर्ष पर निम्न आवृत्ति)।"
+        }
+      },
+      {
+        "x": 0.704,
+        "y": 0.5,
+        "label": {
+          "en": "Spiral ganglion",
+          "hi": "Spiral ganglion"
+        },
+        "note": {
+          "en": "Direct electrical stimulation of these first-order auditory neurones bypasses damaged organ of Corti hair cells.",
+          "hi": "ख़राब हेयर सेल्स को छोड़कर सीधे इन श्रवण न्यूरॉन्स को विद्युत उत्तेजना देता है।"
+        }
+      },
+      {
+        "x": 0.488,
+        "y": 0.633,
+        "label": {
+          "en": "Preserved facial nerve (CN VII)",
+          "hi": "सुरक्षित फ़ेशियल नर्व (CN VII)"
+        },
+        "note": {
+          "en": "Vertical mastoid segment forms the medial/posterior wall of the facial recess; intra-op nerve monitoring protects it.",
+          "hi": "यह facial recess की भीतरी दीवार बनाती है; सर्जरी में नर्व मॉनिटरिंग इसे सुरक्षित रखती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Two halves work together: the external behind-the-ear processor (microphone, speech processor, transmitter coil) converts sound to coded radio signals, and the internal receiver-stimulator delivers electrical pulses to spiral ganglion fibres in the scala tympani.",
+        "hi": "इम्प्लांट के दो हिस्से हैं: बाहरी प्रोसेसर (माइक, प्रोसेसर, कॉइल) ध्वनि को रेडियो संकेत में बदलता है, और अंदरूनी रिसीवर-स्टिमुलेटर scala tympani में spiral ganglion को विद्युत स्पंद देता है।"
+      },
+      {
+        "en": "Know benchmark candidacy criteria (NICE TA566, 2019): severe-to-profound bilateral loss with unaided thresholds >= 80 dB HL at 2 or more frequencies (500, 1000, 2000, 3000, 4000 Hz) plus inadequate benefit from optimal hearing aids (in adults, failure to achieve >= 50% phoneme score on Arthur Boothroyd word test at 70 dBA).",
+        "hi": "NICE TA566 (2019) मानदंड: दोनों कानों में 500, 1000, 2000, 3000, 4000 Hz में से 2 या अधिक पर >= 80 dB HL हानि, साथ ही बेहतर हियरिंग एड से पर्याप्त लाभ न मिलना (वयस्क में Arthur Boothroyd शब्द परीक्षण पर 50% या उससे कम स्कोर)।"
+      },
+      {
+        "en": "NICE TA566 recommends simultaneous bilateral implants for eligible children, and unilateral implantation for adults (bilateral if registered blind). Prelingual children need early intervention before critical language windows close; Indian programmes follow ADIP/institutional guidelines.",
+        "hi": "NICE TA566 बच्चों में दोनों कानों में साथ (bilateral) और वयस्कों में एकतरफ़ा (नेत्रहीन होने पर दोनों) इम्प्लांट की सलाह देता है। बोलने से पहले बधिर बच्चों में भाषा विकास की अवधि निकलने से पहले सर्जरी ज़रूरी है।"
+      },
+      {
+        "en": "Treat post-bacterial meningitis deafness as an urgent priority: cochlear fibrosis and labyrinthitis ossificans can obliterate the scala tympani within weeks, making electrode insertion impossible if delayed.",
+        "hi": "बैक्टीरियल मेनिन्जाइटिस के बाद बहरेपन को तुरंत प्राथमिकता दें: कुछ हफ़्तों में labyrinthitis ossificans से scala tympani भर सकती है और इलेक्ट्रोड डालना असंभव हो सकता है।"
+      },
+      {
+        "en": "Pre-operative imaging uses BOTH HRCT temporal bone (mastoid pneumatisation, facial nerve course, high jugular bulb, cochlear patency, ossification) and MRI (fluid inside cochlear turns on T2/FIESTA/CISS and presence of the cochlear nerve inside the internal auditory canal).",
+        "hi": "सर्जरी से पहले HRCT (मैस्टॉइड, फ़ेशियल नर्व, jugular bulb, हड्डी जमना) और MRI (कॉक्लिया में द्रव व IAC में श्रवण नस की मौजूदगी) दोनों अनिवार्य हैं।"
+      },
+      {
+        "en": "Standard surgical route: cortical mastoidectomy -> posterior tympanotomy through the [[enr1-facial-recess]] -> identify round window niche -> soft atraumatic round window (or cochleostomy) insertion -> intraoperative neural response telemetry (NRT/ECAP) -> secure receiver-stimulator.",
+        "hi": "मुख्य सर्जरी क्रम: cortical mastoidectomy -> [[enr1-facial-recess]] के रास्ते posterior tympanotomy -> round window पहचानना -> कोमल रूप से इलेक्ट्रोड डालना -> सर्जरी के दौरान NRT/ECAP जाँच -> रिसीवर को स्थिर करना।"
+      },
+      {
+        "en": "Ensure age-appropriate pneumococcal vaccination to reduce meningitis risk, counsel that device switch-on happens weeks later followed by prolonged auditory-verbal rehabilitation, and check device-specific MRI magnet rules before any future scan.",
+        "hi": "मेनिन्जाइटिस का जोखिम घटाने के लिए उपयुक्त pneumococcal टीकाकरण सुनिश्चित करें, मरीज़ को बताएँ कि स्विच-ऑन कुछ हफ़्तों बाद होता है और लंबा auditory-verbal अभ्यास ज़रूरी है, तथा भविष्य के MRI के लिए डिवाइस के नियम जाँचें।"
+      }
+    ],
+    "analogy": {
+      "en": "A hearing aid is a louder megaphone for ears whose hair cells still respond. A cochlear implant replaces the broken microphone entirely and plugs electrical signals straight into the nerve cable.",
+      "hi": "हियरिंग एड उन कानों के लिए तेज़ लाउडस्पीकर है जिनकी हेयर सेल काम करती हैं। कॉक्लियर इम्प्लांट टूटे माइक को बदलकर विद्युत संकेत सीधे तंत्रिका तार में भेजता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Always check the cochlear nerve directly on oblique sagittal T2 MRI of the IAC: an intact vestibulocochlear complex on axial images can hide cochlear nerve aplasia or severe hypoplasia.",
+      "hi": "IAC के oblique sagittal T2 MRI पर श्रवण नस की सीधी जाँच करें: सामान्य axial तस्वीर में भी cochlear nerve aplasia छिप सकता है।"
+    },
+    {
+      "en": "A sudden fall in hearing aid benefit or rapid loss of speech clarity in a post-meningitis patient warrants urgent referral, not routine watchful waiting.",
+      "hi": "मेनिन्जाइटिस के बाद अचानक बहरापन होने पर इंतज़ार नहीं, तुरंत कॉक्लियर इम्प्लांट टीम को रेफ़र करें।"
+    },
+    {
+      "en": "An active middle-ear infection (CSOM or acute AOM) must be cleared or made safe before elective implantation to prevent meningitis and device extrusion.",
+      "hi": "मेनिन्जाइटिस और डिवाइस बाहर आने का ख़तरा रोकने के लिए इम्प्लांट से पहले मध्य कान का सक्रिय संक्रमण ठीक करना ज़रूरी है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Outline a complete pre-op checklist for a 2-year-old candidate covering audiology (ABR/OAE/aided thresholds), HRCT + MRI, vaccination and family counselling.",
+      "hi": "2 साल के बच्चे के लिए ऑडियोलॉजी (ABR/OAE), HRCT + MRI, टीकाकरण और परिवार की काउंसलिंग सहित पूरी प्री-ऑप चेकलिस्ट तैयार करें।"
+    },
+    {
+      "en": "Review one postoperative Stenvers radiograph or CT confirming full intracochlear array coiling without tip fold-over.",
+      "hi": "सर्जरी के बाद एक Stenvers X-ray या CT देखकर पुष्टि करें कि इलेक्ट्रोड ऐरे बिना मुड़े पूरी तरह कॉक्लिया के अंदर है।"
+    }
+  ],
+  "remember": {
+    "en": "CI requires an intact cochlear nerve on MRI and patent cochlea. NICE TA566: >= 80 dB HL at 2+ frequencies bilaterally with poor aided benefit. Post-meningitis deafness is an urgent referral.",
+    "hi": "CI के लिए MRI पर स्वस्थ श्रवण नस और खुली कॉक्लिया अनिवार्य है। NICE TA566: दोनों कानों में >= 80 dB HL (2+ आवृत्ति)। मेनिन्जाइटिस बाद बहरापन तुरंत रेफ़र करें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Under NICE TA566 (2019), what unaided threshold defines severe-to-profound deafness eligible for cochlear implant assessment?",
+        "hi": "NICE TA566 (2019) के अनुसार कॉक्लियर इम्प्लांट मूल्यांकन के लिए कौन-सा unaided थ्रेशोल्ड आवश्यक है?"
+      },
+      "o": [
+        {
+          "en": "65 dB HL at 1 frequency",
+          "hi": "1 आवृत्ति पर 65 dB HL"
+        },
+        {
+          "en": "80 dB HL at 2+ frequencies",
+          "hi": "2+ आवृत्ति पर >= 80 dB HL"
+        },
+        {
+          "en": "90 dB HL at 4 frequencies",
+          "hi": "4 आवृत्ति पर 90 dB HL"
+        },
+        {
+          "en": "100 dB HL in one ear only",
+          "hi": "केवल एक कान में 100 dB HL"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "NICE TA566 lowered the older 90 dB threshold (TA166) to >= 80 dB HL at 2 or more frequencies from 500 to 4000 Hz bilaterally, without acoustic hearing aids. The 90 dB criterion is outdated.",
+        "hi": "NICE TA566 ने पुरानी 90 dB सीमा बदलकर 500 से 4000 Hz में से 2 या अधिक आवृत्तियों पर दोनों कानों में >= 80 dB HL तय की है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Why should a patient deafened by bacterial meningitis be referred urgently for cochlear implant assessment?",
+        "hi": "बैक्टीरियल मेनिन्जाइटिस से बधिर हुए मरीज़ को तुरंत कॉक्लियर इम्प्लांट मूल्यांकन के लिए क्यों भेजना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Nerve fibres regenerate fast",
+          "hi": "तंत्रिका तंतु जल्दी जुड़ जाते हैं"
+        },
+        {
+          "en": "Risk of labyrinthitis ossificans",
+          "hi": "Labyrinthitis ossificans का ख़तरा"
+        },
+        {
+          "en": "Avoids need for imaging tests",
+          "hi": "इमेजिंग की ज़रूरत टल जाती है"
+        },
+        {
+          "en": "Prevents all middle-ear fluid",
+          "hi": "मध्य कान का द्रव रुकता है"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Bacterial meningitis can rapidly cause cochlear fibrosis and new bone growth (labyrinthitis ossificans), closing the scala tympani lumen and blocking electrode insertion. Early MRI detects fibrosis before ossification finishes.",
+        "hi": "मेनिन्जाइटिस के बाद कॉक्लिया में तेज़ी से फ़ाइब्रोसिस और हड्डी जमना (labyrinthitis ossificans) शुरू होकर scala tympani बंद कर सकता है। जल्दी MRI से इसे समय पर पकड़ा जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which MRI finding is an absolute contraindication to placing a standard cochlear implant on that side?",
+        "hi": "किस MRI निष्कर्ष पर उस कान में सामान्य कॉक्लियर इम्प्लांट नहीं लगाया जा सकता?"
+      },
+      "o": [
+        {
+          "en": "Mastoid air-cell fluid only",
+          "hi": "केवल मैस्टॉइड में द्रव होना"
+        },
+        {
+          "en": "Mild mucosal ear thickening",
+          "hi": "मध्य कान की हल्की सूजन"
+        },
+        {
+          "en": "Absent ipsilateral cochlear nerve",
+          "hi": "उस ओर श्रवण नस की अनुपस्थिति"
+        },
+        {
+          "en": "Slightly narrow bony canal",
+          "hi": "हल्की सँकरी बाहरी हड्डी नली"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "A cochlear implant electrically stimulates the auditory nerve; without a cochlear nerve (aplasia), it cannot transmit sound to the brainstem (auditory brainstem implant is considered instead). Mild mastoid fluid is common and not an absolute contraindication.",
+        "hi": "इम्प्लांट श्रवण नस को उत्तेजित करता है; नस न होने पर संकेत ब्रेनस्टेम तक नहीं जा सकता। मैस्टॉइड में हल्का द्रव आम बात है और निषेध नहीं है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "snhl-implant"
+  },
+  "glossary": [
+    "enr1-facial-recess"
+  ],
+  "sources": [
+    "NICE Technology Appraisal TA566. Cochlear implants for children and adults with severe to profound deafness (March 2019, https://www.nice.org.uk/guidance/ta566).",
+    "Watkinson JC, Clarke RW. Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (cochlear implantation).",
+    "Flint PW, et al. Cummings Otolaryngology: Head and Neck Surgery, 7th edition (cochlear implant candidacy and surgical approach)."
+  ]
+}
