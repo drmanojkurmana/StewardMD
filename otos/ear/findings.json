@@ -1,0 +1,1144 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "landmarks": [
+  {
+   "id": "umbo",
+   "label": { "en": "Umbo", "hi": "अम्बो (Umbo)" },
+   "clockR": null,
+   "r": 0,
+   "note": {
+    "en": "Central depressed tip of the malleus handle; apex of the cone of light starts here.",
+    "hi": "मैलियस हैंडल (malleus handle) का बीच का दबा हुआ सिरा। प्रकाश शंकु (cone of light) का शीर्ष यहीं से शुरू होता है।"
+   }
+  },
+  {
+   "id": "malleus_handle",
+   "label": { "en": "Handle of malleus", "hi": "मैलियस का हैंडल (Handle of malleus)" },
+   "clockR": 1,
+   "r": 0.32,
+   "note": {
+    "en": "Pale bar running downwards and backwards from the lateral process at 1 o'clock to the umbo on the right ear (11 o'clock on the left).",
+    "hi": "दाएं कान में 1 बजे की दिशा में लैटरल प्रोसेस (lateral process) से नीचे और पीछे अम्बो की ओर जाती हुई हल्की सफेद रेखा (बाएं कान में 11 बजे की ओर)।"
+   }
+  },
+  {
+   "id": "malleus_lateral_process",
+   "label": { "en": "Lateral process of malleus", "hi": "मैलियस का लैटरल प्रोसेस (Lateral process of malleus)" },
+   "clockR": 1,
+   "r": 0.62,
+   "note": {
+    "en": "Small bright white bony knob at the top of the handle; the most reliable landmark in a diseased drum.",
+    "hi": "हैंडल के ऊपरी सिरे पर छोटा चमकदार सफेद हड्डी का उभार। रोगग्रस्त पर्दे (tympanic membrane) में यह सबसे भरोसेमंद पहचान चिह्न है।"
+   }
+  },
+  {
+   "id": "pars_flaccida",
+   "label": { "en": "Pars flaccida", "hi": "पार्स फ्लैसीडा (Pars flaccida)" },
+   "clockR": 12,
+   "r": 0.85,
+   "note": {
+    "en": "Small slack triangular area above the malleolar folds lacking the middle fibrous layer; usual site of attic retraction and cholesteatoma.",
+    "hi": "मैलियोलर फोल्ड्स के ऊपर का छोटा ढीला तिकोना हिस्सा, जिसमें बीच की रेशेदार परत (fibrous layer) नहीं होती। एटिक रिट्रैक्शन और कोलेस्टीटोमा (cholesteatoma) यहीं होते हैं।"
+   }
+  },
+  {
+   "id": "anterior_malleolar_fold",
+   "label": { "en": "Anterior malleolar fold", "hi": "एंटीरियर मैलियोलर फोल्ड (Anterior malleolar fold)" },
+   "clockR": 2,
+   "r": 0.8,
+   "note": {
+    "en": "Fine pale ridge from the lateral process anteriorly towards the annulus, marking the lower border of the pars flaccida.",
+    "hi": "लैटरल प्रोसेस से आगे की ओर एन्यूलस (annulus) तक जाने वाली पतली हल्की रेखा, जो पार्स फ्लैसीडा की निचली सीमा बनाती है।"
+   }
+  },
+  {
+   "id": "posterior_malleolar_fold",
+   "label": { "en": "Posterior malleolar fold", "hi": "पोस्टीरियर मैलियोलर फोल्ड (Posterior malleolar fold)" },
+   "clockR": 11,
+   "r": 0.82,
+   "note": {
+    "en": "Fine ridge running backwards from the lateral process towards the posterosuperior annulus.",
+    "hi": "लैटरल प्रोसेस से पीछे की ओर पोस्टीरोसुपीरियर एन्यूलस तक जाने वाली पतली रेखा।"
+   }
+  },
+  {
+   "id": "cone_of_light",
+   "label": { "en": "Cone of light", "hi": "प्रकाश शंकु (Cone of light)" },
+   "clockR": 5,
+   "r": 0.45,
+   "note": {
+    "en": "Triangular reflection in the anteroinferior quadrant pointing to 5 o'clock on the right ear and 7 o'clock on the left.",
+    "hi": "एंटीरोइन्फीरियर क्वाड्रेंट (anteroinferior quadrant) में तिकोनी चमक। दाएं कान में 5 बजे और बाएं कान में 7 बजे की ओर होती है।"
+   }
+  },
+  {
+   "id": "incus_stapes",
+   "label": { "en": "Long process of incus and stapes", "hi": "इनकस की लंबी भुजा और स्टेपीज (Incus and stapes)" },
+   "clockR": 10.2,
+   "r": 0.58,
+   "note": {
+    "en": "Faintly visible through a healthy translucent drum in the posterosuperior quadrant.",
+    "hi": "स्वस्थ पारदर्शी पर्दे के पीछे पोस्टीरोसुपीरियर क्वाड्रेंट (posterosuperior quadrant) में हल्की सी दिखाई देने वाली अस्थिकाएं (ossicles)।"
+   }
+  },
+  {
+   "id": "annulus",
+   "label": { "en": "Tympanic annulus", "hi": "टिम्पेनिक एन्यूलस (Tympanic annulus)" },
+   "clockR": 6,
+   "r": 1,
+   "note": {
+    "en": "Thickened white fibrocartilaginous rim anchoring the pars tensa; breached in a marginal perforation.",
+    "hi": "पार्स टेन्सा (pars tensa) को थामे रखने वाला मोटा सफेद रेशेदार घेरा। मार्जिनल छेद (marginal perforation) में यह टूट जाता है।"
+   }
+  },
+  {
+   "id": "quadrant_as",
+   "label": { "en": "Anterosuperior quadrant", "hi": "एंटीरोसुपीरियर क्वाड्रेंट (Anterosuperior quadrant)" },
+   "clockR": 1.5,
+   "r": 0.65,
+   "note": {
+    "en": "Upper-front quadrant (12 to 3 o'clock on the right ear); the Eustachian tube opening lies deep to it.",
+    "hi": "ऊपर और आगे का हिस्सा (दाएं कान में 12 से 3 बजे)। इसके ठीक भीतर यूस्टेशियन ट्यूब (Eustachian tube) का मुंह होता है।"
+   }
+  },
+  {
+   "id": "quadrant_ai",
+   "label": { "en": "Anteroinferior quadrant", "hi": "एंटीरोइन्फीरियर क्वाड्रेंट (Anteroinferior quadrant)" },
+   "clockR": 4.5,
+   "r": 0.65,
+   "note": {
+    "en": "Lower-front quadrant (3 to 6 o'clock on the right ear); holds the cone of light.",
+    "hi": "नीचे और आगे का हिस्सा (दाएं कान में 3 से 6 बजे)। प्रकाश शंकु इसी में होता है।"
+   }
+  },
+  {
+   "id": "quadrant_pi",
+   "label": { "en": "Posteroinferior quadrant", "hi": "पोस्टीरोइन्फीरियर क्वाड्रेंट (Posteroinferior quadrant)" },
+   "clockR": 7.5,
+   "r": 0.65,
+   "note": {
+    "en": "Lower-back quadrant (6 to 9 o'clock on the right ear); safe common site for grommet insertion.",
+    "hi": "नीचे और पीछे का हिस्सा (दाएं कान में 6 से 9 बजे)। ग्रोमेट (grommet) लगाने की सुरक्षित जगह।"
+   }
+  },
+  {
+   "id": "quadrant_ps",
+   "label": { "en": "Posterosuperior quadrant", "hi": "पोस्टीरोसुपीरियर क्वाड्रेंट (Posterosuperior quadrant)" },
+   "clockR": 10.5,
+   "r": 0.65,
+   "note": {
+    "en": "Upper-back quadrant (9 to 12 o'clock on the right ear); overlies the incus, stapes and round window niche.",
+    "hi": "ऊपर और पीछे का हिस्सा (दाएं कान में 9 से 12 बजे)। इसके नीचे इनकस, स्टेपीज और राउंड विंडो निश (round window niche) स्थित हैं।"
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "normal",
+   "level": "core",
+   "label": { "en": "Normal tympanic membrane", "hi": "सामान्य कान का पर्दा (Normal tympanic membrane)" },
+   "group": "normal",
+   "draw": {
+    "colour": "#c9c4bc",
+    "translucency": 0.85,
+    "bulge": 0,
+    "lightReflex": "normal",
+    "vessels": 0.08,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "normal",
+   "story": {
+    "en": "Routine check of an asymptomatic adult ear with normal hearing.",
+    "hi": "बिना किसी लक्षण और सामान्य सुनने वाले वयस्क की नियमित कान जांच।"
+   },
+   "look": {
+    "en": "Pearly grey, translucent, slightly concave drum with a crisp cone of light at 5 o'clock (right), sharp malleus handle and lateral process, intact white annulus, and faint incus behind the posterosuperior quadrant.",
+    "hi": "मोती जैसा स्लेटी, पारदर्शी और हल्का धंसा हुआ पर्दा। दाएं कान में 5 बजे साफ प्रकाश शंकु (cone of light), स्पष्ट मैलियस हैंडल और लैटरल प्रोसेस, पूरा सफेद एन्यूलस और पीछे हल्का दिखता इनकस।"
+   },
+   "why": {
+    "en": "An air-filled middle ear at equal pressure keeps the three-layer drum thin, translucent and mobile.",
+    "hi": "मध्य कान में समान दबाव वाली हवा होने से तीन परतों वाला पर्दा पतला, पारदर्शी और लचीला रहता है।"
+   },
+   "confusedWith": ["ome_amber", "schwartze_sign", "tympanosclerosis"],
+   "next": {
+    "en": "Reassure the patient and document normal landmarks and mobility.",
+    "hi": "मरीज को आश्वस्त करें और सामान्य चिह्न व गतिशीलता (mobility) दर्ज करें।"
+   },
+   "sources": [
+    { "org": "StatPearls", "title": "Anatomy, Head and Neck, Ear Tympanic Membrane", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK448117/" }
+   ]
+  },
+  {
+   "id": "aom_bulging",
+   "level": "core",
+   "label": { "en": "Acute otitis media (bulging drum)", "hi": "एक्यूट ओटाइटिस मीडिया (Acute otitis media)" },
+   "group": "middle-ear",
+   "draw": {
+    "colour": "#d9644a",
+    "translucency": 0.05,
+    "bulge": 0.85,
+    "lightReflex": "absent",
+    "vessels": 0.95,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Child with 2 days of severe ear pain, fever and tugging at the right ear after a cold.",
+    "hi": "जुकाम के बाद 2 दिन से कान में तेज दर्द, बुखार और दायां कान खींचता हुआ बच्चा।"
+   },
+   "look": {
+    "en": "Cloudy red-yellow drum bulging sharply outwards towards you; lost cone of light, engorged vessels, and obscured or foreshortened malleus handle.",
+    "hi": "धुंधला लाल-पीला पर्दा आपकी तरफ तेजी से उभरा हुआ (bulging)। प्रकाश शंकु गायब, नसें फूली हुई और मैलियस हैंडल छिपा या छोटा दिखता है।"
+   },
+   "why": {
+    "en": "Infected purulent fluid under positive pressure in the middle ear stretches the drum outwards and stops it vibrating.",
+    "hi": "मध्य कान में दबाव के साथ भरा संक्रमित मवाद पर्दे को बाहर की ओर धकेलता है और उसकी गति रोक देता है।"
+   },
+   "confusedWith": ["ome_amber", "myringitis_bullosa", "otitis_externa"],
+   "next": {
+    "en": "Give regular analgesia and decide immediate versus delayed antibiotics by age, severity and guideline criteria. Check for mastoid tenderness or neck stiffness.",
+    "hi": "नियमित दर्द निवारक दें और उम्र व गंभीरता के अनुसार तुरंत या प्रतीक्षा के साथ एंटीबायोटिक (antibiotics) का निर्णय लें। मैस्टॉइड (mastoid) पर दर्द या गर्दन में अकड़न जांचें।"
+   },
+   "sources": [
+    { "org": "AAP", "title": "Clinical Practice Guideline: Diagnosis and Management of Acute Otitis Media", "year": 2013, "url": "https://pubmed.ncbi.nlm.nih.gov/23439909/" },
+    { "org": "NICE", "title": "NG91: Otitis media (acute): antimicrobial prescribing", "year": 2022, "url": "https://www.nice.org.uk/guidance/ng91" }
+   ]
+  },
+  {
+   "id": "ome_amber",
+   "level": "core",
+   "label": { "en": "Otitis media with effusion (amber drum)", "hi": "ओटाइटिस मीडिया विद इफ्यूजन (Otitis media with effusion)" },
+   "group": "middle-ear",
+   "draw": {
+    "colour": "#c49a45",
+    "translucency": 0.45,
+    "bulge": -0.25,
+    "lightReflex": "distorted",
+    "vessels": 0.3,
+    "fluidLevel": true,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "reduced",
+   "story": {
+    "en": "Child with painless muffled hearing and turning up the television volume for 6 weeks; no fever.",
+    "hi": "6 हफ्ते से बिना दर्द कम सुनाई देना और टीवी की आवाज तेज करना; बुखार नहीं।"
+   },
+   "look": {
+    "en": "Dull amber-yellow semi-opaque drum, mildly retracted with a curved horizontal fluid meniscus, distorted light reflex and prominent malleus handle.",
+    "hi": "फीका अंबर-पीला अर्ध-अपारदर्शी पर्दा, हल्का अंदर धंसा हुआ, तरल की सीधी या मुड़ी हुई सतह (fluid level), बिगड़ा प्रकाश शंकु और उभरा मैलियस हैंडल।"
+   },
+   "why": {
+    "en": "Eustachian tube dysfunction creates negative middle-ear pressure and pulls sterile serous fluid into the cavity without acute infection.",
+    "hi": "यूस्टेशियन ट्यूब की खराबी से मध्य कान में नकारात्मक दबाव बनता है और बिना संक्रमण के पतला तरल जमा हो जाता है।"
+   },
+   "confusedWith": ["aom_bulging", "ome_bubbles", "glue_ear"],
+   "next": {
+    "en": "Confirm reduced mobility by pneumatic otoscopy or tympanometry. Avoid antibiotics. Monitor hearing and refer if persistent beyond 3 months; in an adult with unilateral effusion, inspect the nasopharynx.",
+    "hi": "न्यूमेटिक ओटोस्कोपी (pneumatic otoscopy) या टिम्पेनोमेट्री से कम गति की पुष्टि करें। एंटीबायोटिक न दें। 3 महीने से ज्यादा बने रहने पर रेफर करें; वयस्क में एकतरफा तरल हो तो नेजोफेरिंक्स (nasopharynx) की जांच जरूरी है।"
+   },
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Otitis Media with Effusion (Update)", "year": 2016, "url": "https://doi.org/10.1177/0194599815623467" }
+   ]
+  },
+  {
+   "id": "ome_bubbles",
+   "level": "core",
+   "label": { "en": "Middle-ear air bubbles (resolving effusion)", "hi": "मध्य कान में हवा के बुलबुले (Air-fluid bubbles)" },
+   "group": "middle-ear",
+   "draw": {
+    "colour": "#b8a06a",
+    "translucency": 0.65,
+    "bulge": -0.1,
+    "lightReflex": "distorted",
+    "vessels": 0.18,
+    "fluidLevel": true,
+    "bubbles": true,
+    "perforation": null,
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "reduced",
+   "story": {
+    "en": "Patient recovering from a recent upper respiratory infection who hears popping and mild fullness.",
+    "hi": "हाल ही में जुकाम से ठीक हुआ मरीज, जिसे कान में फूटने जैसी आवाज और हल्का भारीपन महसूस होता है।"
+   },
+   "look": {
+    "en": "Semi-translucent amber-grey drum with distinct glistening circular air bubbles trapped behind the pars tensa along a fluid line.",
+    "hi": "अर्ध-पारदर्शी अंबर-स्लेटी पर्दे के पीछे तरल रेखा के साथ साफ गोल चमकते हवा के बुलबुले।"
+   },
+   "why": {
+    "en": "As the Eustachian tube begins to reopen, air re-enters a middle ear still holding thin serous fluid.",
+    "hi": "जब यूस्टेशियन ट्यूब फिर से खुलने लगती है तो पतले तरल से भरे मध्य कान में हवा प्रवेश करने लगती है।"
+   },
+   "confusedWith": ["ome_amber", "normal", "glue_ear"],
+   "next": {
+    "en": "No antibiotics are needed. Observe and recheck ear fullness and hearing in 6 to 12 weeks.",
+    "hi": "एंटीबायोटिक की जरूरत नहीं है। निगरानी रखें और 6 से 12 हफ्ते में कान और सुनने की जांच दोहराएं।"
+   },
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Otitis Media with Effusion (Update)", "year": 2016, "url": "https://doi.org/10.1177/0194599815623467" }
+   ]
+  },
+  {
+   "id": "glue_ear",
+   "level": "core",
+   "label": { "en": "Glue ear (thick mucoid effusion)", "hi": "ग्लू ईयर (Glue ear)" },
+   "group": "middle-ear",
+   "draw": {
+    "colour": "#8b9396",
+    "translucency": 0.15,
+    "bulge": -0.35,
+    "lightReflex": "absent",
+    "vessels": 0.25,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "5-year-old with persistent hearing difficulty, school inattention and speech delay over several months.",
+    "hi": "कई महीनों से कम सुनाई देने, स्कूल में ध्यान न लगने और बोलने में देरी से आया 5 साल का बच्चा।"
+   },
+   "look": {
+    "en": "Opaque dull grey-blue thick retracted drum with no visible fluid line or bubbles, absent light reflex and a very prominent white lateral process.",
+    "hi": "अपारदर्शी फीका स्लेटी-नीला मोटा और अंदर धंसा पर्दा। कोई तरल रेखा या बुलबुला नहीं, प्रकाश शंकु गायब और लैटरल प्रोसेस बहुत उभरा हुआ।"
+   },
+   "why": {
+    "en": "Long-standing poor middle-ear ventilation replaces thin fluid with thick viscous mucus that immobilises the drum.",
+    "hi": "लंबे समय तक हवा न पहुंचने से पतला तरल गाढ़े चिपचिपे मवाद जैसे बलगम (mucus) में बदल जाता है और पर्दा रुक जाता है।"
+   },
+   "confusedWith": ["ome_amber", "adhesive_otitis", "haemotympanum"],
+   "next": {
+    "en": "Perform age-appropriate audiometry and tympanometry; refer to ENT if bilateral hearing loss or speech delay persists after watchful waiting.",
+    "hi": "उम्र के अनुसार ऑडियोमेट्री (audiometry) और टिम्पेनोमेट्री करें। दोनों कानों में कम सुनाई देना या बोलने में देरी बनी रहे तो ईएनटी (ENT) को रेफर करें।"
+   },
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Otitis Media with Effusion (Update)", "year": 2016, "url": "https://doi.org/10.1177/0194599815623467" }
+   ]
+  },
+  {
+   "id": "central_perf_small",
+   "level": "core",
+   "label": { "en": "Small central perforation", "hi": "छोटा सेंट्रल छेद (Small central perforation)" },
+   "group": "drum",
+   "draw": {
+    "colour": "#bfb8ae",
+    "translucency": 0.65,
+    "bulge": 0,
+    "lightReflex": "distorted",
+    "vessels": 0.2,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": { "clockR": 4.5, "r": 0.45, "size": 0.25, "edge": "central" },
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "reduced",
+   "story": {
+    "en": "Young adult with recurrent painless non-foul mucoid ear discharge when water enters the ear.",
+    "hi": "पानी जाने पर बार-बार बिना दर्द और बिना बदबू वाला मवाद बहने की समस्या वाला युवा।"
+   },
+   "look": {
+    "en": "Sharp oval defect within the pars tensa completely surrounded by residual drum and an intact white annulus; pink middle-ear mucosa shows through.",
+    "hi": "पार्स टेन्सा के बीच में साफ अंडाकार छेद, जिसके चारों ओर बचा हुआ पर्दा और पूरा सफेद एन्यूलस मौजूद है। अंदर गुलाबी मध्य कान की झिल्ली दिखती है।"
+   },
+   "why": {
+    "en": "Mucosal chronic suppurative otitis media leaves a safe central defect sparing the bony ring and annulus.",
+    "hi": "म्यूकोसल क्रोनिक सपूरेटिव ओटाइटिस मीडिया (CSOM) में हड्डी और एन्यूलस सुरक्षित रहते हैं और बीच में छेद रह जाता है।"
+   },
+   "confusedWith": ["traumatic_perf", "central_perf_subtotal", "marginal_perf"],
+   "next": {
+    "en": "Advise strict dry-ear care. For active discharge, perform dry aural toilet and give topical non-ototoxic fluoroquinolone drops (never aminoglycosides). Refer for tympanoplasty once dry.",
+    "hi": "कान को सूखा रखने की सख्त सलाह दें। रिसाव हो तो सूखी सफाई (dry aural toilet) करके नॉन-ओटोटॉक्सिक फ्लोरोक्विनोलोन (fluoroquinolone) ड्रॉप्स दें (एमिनोग्लाइकोसाइड कभी नहीं)। सूख जाने पर टिम्पेनोप्लास्टी के लिए रेफर करें।"
+   },
+   "sources": [
+    { "org": "Cochrane", "title": "Topical antibiotics for chronic suppurative otitis media", "year": 2020, "url": "https://doi.org/10.1002/14651858.cd013051.pub2" },
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/chronic-suppurative-otitis-media.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "central_perf_subtotal",
+   "level": "core",
+   "label": { "en": "Subtotal central perforation", "hi": "सबटोटल सेंट्रल छेद (Subtotal central perforation)" },
+   "group": "drum",
+   "draw": {
+    "colour": "#b5a99c",
+    "translucency": 0.5,
+    "bulge": 0,
+    "lightReflex": "absent",
+    "vessels": 0.25,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": { "clockR": 6, "r": 0.1, "size": 0.78, "edge": "central" },
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Adult with long-standing conductive hearing loss and episodic painless discharge since childhood.",
+    "hi": "बचपन से रुक-रुक कर बिना दर्द कान बहने और लंबे समय से कम सुनाई देने वाला वयस्क।"
+   },
+   "look": {
+    "en": "Large kidney-shaped defect sparing only a thin crescent rim of drum and intact annulus; the malleus handle and pale promontory are clearly exposed.",
+    "hi": "गुर्दे के आकार का बहुत बड़ा छेद, जिसमें केवल पतली बाहरी किनारी और एन्यूलस बचा है। मैलियस हैंडल और अंदर की हल्की प्रोमोन्टरी (promontory) साफ दिखते हैं।"
+   },
+   "why": {
+    "en": "Repeated or long-standing mucosal middle-ear infection destroys most of the pars tensa while sparing the fibrous annulus.",
+    "hi": "बार-बार या लंबे समय तक चले संक्रमण से पार्स टेन्सा का बड़ा हिस्सा नष्ट हो जाता है, पर एन्यूलस बचा रहता है।"
+   },
+   "confusedWith": ["marginal_perf", "central_perf_small", "adhesive_otitis"],
+   "next": {
+    "en": "Dry aural toilet and topical fluoroquinolone drops if wet, dry-ear precautions, pure-tone audiometry and ENT referral for tympanoplasty.",
+    "hi": "रिसाव होने पर सूखी सफाई और फ्लोरोक्विनोलोन ड्रॉप्स दें। कान सूखा रखें, ऑडियोमेट्री कराएं और टिम्पेनोप्लास्टी के लिए ईएनटी को रेफर करें।"
+   },
+   "sources": [
+    { "org": "Cochrane", "title": "Topical antibiotics for chronic suppurative otitis media", "year": 2020, "url": "https://doi.org/10.1002/14651858.cd013051.pub2" },
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/chronic-suppurative-otitis-media.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "attic_cholesteatoma",
+   "level": "core",
+   "label": { "en": "Attic retraction with cholesteatoma", "hi": "एटिक रिट्रैक्शन और कोलेस्टीटोमा (Attic cholesteatoma)" },
+   "group": "middle-ear",
+   "draw": {
+    "colour": "#a89d92",
+    "translucency": 0.3,
+    "bulge": -0.45,
+    "lightReflex": "absent",
+    "vessels": 0.45,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": { "clockR": 12, "r": 0.86, "size": 0.34, "edge": "attic" },
+    "plaque": null,
+    "mass": { "kind": "keratin", "clockR": 12, "r": 0.85, "size": 0.3, "colour": "#f2efe6" },
+    "canal": "debris"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Adult with scant foul-smelling ear discharge and slowly worsening hearing loss; occasional mild vertigo.",
+    "hi": "थोड़ा लेकिन बदबूदार कान का रिसाव और धीरे-धीरे बढ़ता बहरापन; कभी-कभी हल्का चक्कर।"
+   },
+   "look": {
+    "en": "Deep pocket or bony scutum defect in the pars flaccida (12 o'clock) packed with pearly white or waxy yellow keratin scales and scanty crusting.",
+    "hi": "12 बजे की दिशा में पार्स फ्लैसीडा में गहरा गड्ढा या हड्डी का कटाव, जिसमें मोती जैसी सफेद या मोमी पीली केराटिन परतें (keratin scales) और सूखी पपड़ी भरी है।"
+   },
+   "why": {
+    "en": "Negative middle-ear pressure draws squamous epithelium lacking a fibrous layer into the attic, where trapped keratin erodes bone and risks intracranial spread.",
+    "hi": "नकारात्मक दबाव से रेशेदार परत रहित त्वचा एटिक (attic) में खिंच जाती है। जमा केराटिन हड्डी गलाता है और मस्तिष्क तक जटिलता फैला सकता है।"
+   },
+   "confusedWith": ["wax", "marginal_perf", "granulation_polyp"],
+   "next": {
+    "en": "Prompt ENT referral for microsuction, high-resolution CT temporal bone and surgery (mastoidectomy). Screen immediately for fever, severe headache, vertigo, facial palsy or mastoid swelling.",
+    "hi": "माइक्रोसक्शन, HRCT टेम्पोरल बोन और सर्जरी के लिए तुरंत ईएनटी को रेफर करें। बुखार, तेज सिरदर्द, चक्कर, चेहरे की कमजोरी या मैस्टॉइड सूजन की तुरंत जांच करें।"
+   },
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/chronic-suppurative-otitis-media.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "marginal_perf",
+   "level": "core",
+   "label": { "en": "Marginal perforation", "hi": "मार्जिनल छेद (Marginal perforation)" },
+   "group": "drum",
+   "draw": {
+    "colour": "#a89d92",
+    "translucency": 0.4,
+    "bulge": -0.2,
+    "lightReflex": "absent",
+    "vessels": 0.4,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": { "clockR": 10, "r": 0.85, "size": 0.38, "edge": "marginal" },
+    "plaque": null,
+    "mass": null,
+    "canal": "debris"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Patient with foul-smelling ear discharge and conductive hearing loss not clearing on repeated ear drops.",
+    "hi": "बार-बार कान की ड्रॉप्स से ठीक न होने वाला बदबूदार रिसाव और कम सुनाई देना।"
+   },
+   "look": {
+    "en": "Posterosuperior defect extending all the way to the rim so the fibrous annulus is lost at 9 to 11 o'clock on the right ear.",
+    "hi": "पोस्टीरोसुपीरियर हिस्से में किनारे तक पहुंचा छेद। दाएं कान में 9 से 11 बजे पर रेशेदार एन्यूलस पूरी तरह टूट चुका है।"
+   },
+   "why": {
+    "en": "Because no drum rim blocks the bony edge, canal skin can migrate inward over the ossicles and form a cholesteatoma.",
+    "hi": "किनारे पर एन्यूलस न रहने से कान की नली की त्वचा अंदर अस्थिकाओं पर बढ़कर कोलेस्टीटोमा बना सकती है।"
+   },
+   "confusedWith": ["central_perf_small", "attic_cholesteatoma", "central_perf_subtotal"],
+   "next": {
+    "en": "Treat as unsafe disease: dry-ear advice, audiometry and prompt ENT referral with HRCT temporal bone planning. Watch for intratemporal or intracranial red flags.",
+    "hi": "इसे असुरक्षित रोग (unsafe CSOM) मानें। कान सूखा रखें, ऑडियोमेट्री कराएं और HRCT व सर्जरी हेतु तुरंत ईएनटी को रेफर करें। गंभीर खतरों के संकेत देखें।"
+   },
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/chronic-suppurative-otitis-media.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "adhesive_otitis",
+   "level": "intermediate",
+   "label": { "en": "Adhesive otitis media", "hi": "एडहेसिव ओटाइटिस मीडिया (Adhesive otitis media)" },
+   "group": "middle-ear",
+   "draw": {
+    "colour": "#a8a298",
+    "translucency": 0.72,
+    "bulge": -0.9,
+    "lightReflex": "absent",
+    "vessels": 0.28,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Adult with long history of childhood ear effusions and progressive hearing loss without active discharge.",
+    "hi": "बचपन से बार-बार कान में तरल की समस्या और बिना रिसाव के धीरे-धीरे बढ़ता बहरापन।"
+   },
+   "look": {
+    "en": "Thin, atrophic drum collapsed tightly onto the promontory and draped visibly around the incudostapedial joint; malleus handle appears foreshortened and sharply prominent.",
+    "hi": "पतला कमजोर पर्दा अंदर प्रोमोन्टरी पर चिपका हुआ और इनकस-स्टेपीज जोड़ पर लिपटा दिखता है। मैलियस हैंडल छोटा और बहुत उभरा हुआ लगता है।"
+   },
+   "why": {
+    "en": "Years of severe negative middle-ear pressure thin and collapse the pars tensa until it adheres to medial wall structures.",
+    "hi": "सालों तक नकारात्मक दबाव रहने से पार्स टेन्सा पतला होकर अंदर की हड्डी और अस्थिकाओं से चिपक जाता है।"
+   },
+   "confusedWith": ["central_perf_subtotal", "glue_ear", "attic_cholesteatoma"],
+   "next": {
+    "en": "Check audiometry and refer to ENT to monitor for pocket progression or cholesteatoma and discuss hearing rehabilitation.",
+    "hi": "ऑडियोमेट्री कराएं और गड्ढे बढ़ने या कोलेस्टीटोमा की निगरानी तथा सुनने के सुधार हेतु ईएनटी को रेफर करें।"
+   },
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Otitis Media with Effusion (Update)", "year": 2016, "url": "https://doi.org/10.1177/0194599815623467" }
+   ]
+  },
+  {
+   "id": "tympanosclerosis",
+   "level": "core",
+   "label": { "en": "Tympanosclerosis", "hi": "टिम्पेनोस्क्लेरोसिस (Tympanosclerosis)" },
+   "group": "drum",
+   "draw": {
+    "colour": "#c4bfb7",
+    "translucency": 0.72,
+    "bulge": 0,
+    "lightReflex": "normal",
+    "vessels": 0.1,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": { "clockR": 7.5, "r": 0.55, "size": 0.42, "colour": "#f5f4f0" },
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "normal",
+   "story": {
+    "en": "Adult with history of childhood grommets or repeated ear infections; discovered incidentally during check-up.",
+    "hi": "बचपन में ग्रोमेट या बार-बार कान के संक्रमण का इतिहास; सामान्य जांच में अचानक मिला।"
+   },
+   "look": {
+    "en": "Well-defined chalky white crescent or horseshoe plaque inside an intact pars tensa; surrounding drum and light reflex may remain normal.",
+    "hi": "साबुत पार्स टेन्सा के अंदर साफ सीमा वाला चाक जैसा सफेद अर्धचंद्र या घोड़े की नाल जैसा धब्बा। आसपास का पर्दा सामान्य रह सकता है।"
+   },
+   "why": {
+    "en": "Healing after past middle-ear inflammation or grommet insertion deposits hyalinised collagen and calcium in the middle fibrous layer.",
+    "hi": "पुराने संक्रमण या ग्रोमेट के बाद ठीक होते समय पर्दे की बीच की परत में कैल्शियम (calcium) जमा हो जाता है।"
+   },
+   "confusedWith": ["attic_cholesteatoma", "normal", "otomycosis_candida"],
+   "next": {
+    "en": "Usually benign and needs no treatment if hearing is normal; refer only if conductive hearing loss suggests ossicular fixation.",
+    "hi": "सुनना सामान्य हो तो यह हानिरहित है और इलाज की जरूरत नहीं। बहरापन हो तो अस्थिका जकड़न जांचने हेतु रेफर करें।"
+   },
+   "sources": [
+    { "org": "StatPearls", "title": "Anatomy, Head and Neck, Ear Tympanic Membrane", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK448117/" }
+   ]
+  },
+  {
+   "id": "haemotympanum",
+   "level": "core",
+   "label": { "en": "Haemotympanum", "hi": "हीमोटिम्पेनम (Haemotympanum)" },
+   "group": "trauma",
+   "draw": {
+    "colour": "#3b2338",
+    "translucency": 0.05,
+    "bulge": 0.15,
+    "lightReflex": "absent",
+    "vessels": 0.2,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Patient seen after head injury or sudden flight descent with muffled hearing and ear fullness.",
+    "hi": "सिर में चोट या हवाई यात्रा में दबाव बदलने के बाद कम सुनाई देना और कान बंद लगना।"
+   },
+   "look": {
+    "en": "Uniform dark blue-black or deep plum-red opaque intact drum with absent light reflex and no clear middle-ear landmarks behind it.",
+    "hi": "एक जैसा गहरा नीला-काला या जामुनी-लाल अपारदर्शी साबुत पर्दा। प्रकाश शंकु गायब और अंदर के चिह्न नहीं दिखते।"
+   },
+   "why": {
+    "en": "Blood collects inside the middle-ear cavity behind an intact drum after temporal bone trauma, barotrauma or bleeding tendency.",
+    "hi": "चोट, दबाव में बदलाव या खून बहने की बीमारी से साबुत पर्दे के पीछे मध्य कान में खून भर जाता है।"
+   },
+   "confusedWith": ["glomus_tympanicum", "glue_ear", "aom_bulging"],
+   "next": {
+    "en": "After head injury, assess urgently for basal skull fracture (Battle sign, raccoon eyes, CSF otorrhoea, facial palsy) and arrange trauma CT. Do not syringe or pack blindly.",
+    "hi": "सिर की चोट के बाद खोपड़ी के आधार के फ्रैक्चर (basal skull fracture) के संकेत देखें और CT कराएं। कान में पानी या सिरिंज बिल्कुल न डालें।"
+   },
+   "sources": [
+    { "org": "StatPearls", "title": "Anatomy, Head and Neck, Ear Tympanic Membrane", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK448117/" }
+   ]
+  },
+  {
+   "id": "traumatic_perf",
+   "level": "core",
+   "label": { "en": "Traumatic perforation", "hi": "चोट से पर्दे का फटना (Traumatic perforation)" },
+   "group": "trauma",
+   "draw": {
+    "colour": "#c7beb3",
+    "translucency": 0.78,
+    "bulge": 0,
+    "lightReflex": "distorted",
+    "vessels": 0.48,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": { "clockR": 4, "r": 0.42, "size": 0.3, "edge": "central" },
+    "plaque": null,
+    "mass": null,
+    "canal": "debris"
+   },
+   "mobility": "reduced",
+   "story": {
+    "en": "Sudden sharp ear pain, small bleed and hearing drop straight after a slap to the ear or cotton-bud slip.",
+    "hi": "कान पर थप्पड़ लगने या कॉटन बड फिसलने के तुरंत बाद तेज दर्द, हल्का खून और कम सुनाई देना।"
+   },
+   "look": {
+    "en": "Ragged slit-like or triangular tear in an otherwise healthy grey pars tensa with sharp irregular edges and dried blood around the margin.",
+    "hi": "बाकी स्वस्थ स्लेटी पार्स टेन्सा में कटा हुआ या तिकोना छेद, जिसके किनारे तेज व अनियमित हों और आसपास सूखा खून लगा हो।"
+   },
+   "why": {
+    "en": "Sudden air pressure spike or direct object impact tears the taut pars tensa, typically in the anteroinferior quadrant.",
+    "hi": "हवा के अचानक तेज झटके या किसी वस्तु के लगने से तना हुआ पर्दा अक्सर एंटीरोइन्फीरियर हिस्से में फट जाता है।"
+   },
+   "confusedWith": ["central_perf_small", "haemotympanum", "aom_bulging"],
+   "next": {
+    "en": "Keep the ear strictly dry and avoid routine ear drops or syringing. Check facial nerve, vertigo and hearing (refer promptly if vertigo, severe sensorineural loss or persistent defect beyond 4 to 8 weeks).",
+    "hi": "कान पूरी तरह सूखा रखें; बिना जरूरत ड्रॉप्स या सिरिंज न डालें। चेहरे की नस, चक्कर और सुनने की जांच करें। चक्कर हो या 4 से 8 हफ्ते में न भरे तो रेफर करें।"
+   },
+   "sources": [
+    { "org": "StatPearls", "title": "Anatomy, Head and Neck, Ear Tympanic Membrane", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK448117/" }
+   ]
+  },
+  {
+   "id": "grommet_in_place",
+   "level": "core",
+   "label": { "en": "Grommet in place", "hi": "लगा हुआ ग्रोमेट (Grommet in place)" },
+   "group": "drum",
+   "draw": {
+    "colour": "#c4bfb6",
+    "translucency": 0.78,
+    "bulge": 0,
+    "lightReflex": "normal",
+    "vessels": 0.14,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "grommet", "clockR": 4.5, "r": 0.55, "size": 0.22, "colour": "#2e7ab8" },
+    "canal": "clear"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Follow-up visit 3 months after ventilation tube insertion for persistent glue ear.",
+    "hi": "ग्लू ईयर के लिए वेंटिलेशन ट्यूब (ventilation tube) लगाने के 3 महीने बाद की फॉलो-अप जांच।"
+   },
+   "look": {
+    "en": "Small blue or white flanged tube seated neatly through the anteroinferior or posteroinferior drum with a dark open central lumen and healthy surrounding drum.",
+    "hi": "एंटीरोइन्फीरियर या पोस्टीरोइन्फीरियर हिस्से में साफ तौर पर बैठी छोटी नीली या सफेद ट्यूब, जिसका बीच का छेद खुला (patent) और आसपास का पर्दा स्वस्थ है।"
+   },
+   "why": {
+    "en": "The tube bypasses a poorly functioning Eustachian tube to ventilate the middle ear until it extrudes naturally.",
+    "hi": "यह ट्यूब कमजोर यूस्टेशियन ट्यूब का काम संभालकर मध्य कान में हवा पहुंचाती है और बाद में अपने आप बाहर निकल आती है।"
+   },
+   "confusedWith": ["central_perf_small", "foreign_body", "tympanosclerosis"],
+   "next": {
+    "en": "Reassure if clean and patent. For discharge through a grommet, use topical non-ototoxic fluoroquinolone drops (never aminoglycosides) and ENT review if persistent.",
+    "hi": "साफ और खुला हो तो आश्वस्त करें। रिसाव होने पर नॉन-ओटोटॉक्सिक फ्लोरोक्विनोलोन ड्रॉप्स दें (एमिनोग्लाइकोसाइड कभी नहीं)।"
+   },
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Otitis Media with Effusion (Update)", "year": 2016, "url": "https://doi.org/10.1177/0194599815623467" },
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/otitis-externa-and-ear-wax.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "myringitis_bullosa",
+   "level": "intermediate",
+   "label": { "en": "Bullous myringitis", "hi": "बुलस मायरिंजाइटिस (Bullous myringitis)" },
+   "group": "drum",
+   "draw": {
+    "colour": "#cc5a4a",
+    "translucency": 0.25,
+    "bulge": 0.35,
+    "lightReflex": "absent",
+    "vessels": 0.85,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "bulla", "clockR": 7, "r": 0.48, "size": 0.36, "colour": "#e0b7b0" },
+    "canal": "clear"
+   },
+   "mobility": "reduced",
+   "story": {
+    "en": "Young adult with sudden severe throbbing ear pain after a viral cold; little or no discharge.",
+    "hi": "वायरल जुकाम के बाद अचानक बहुत तेज धड़कता कान दर्द; रिसाव बहुत कम या नहीं।"
+   },
+   "look": {
+    "en": "Intact inflamed drum showing one or more tense, glistening clear or blood-tinged blisters sitting on the outer surface of the pars tensa.",
+    "hi": "लाल सूजे हुए साबुत पर्दे की बाहरी सतह पर एक या अधिक तने हुए चमकदार साफ या खून से रंगे छाले (bullae)।"
+   },
+   "why": {
+    "en": "Viral or bacterial inflammation separates the outer squamous layer from the fibrous layer, forming painful intra-epithelial blisters.",
+    "hi": "वायरल या बैक्टीरियल सूजन से पर्दे की सबसे बाहरी परत रेशेदार परत से अलग होकर दर्दनाक छाले बनाती है।"
+   },
+   "confusedWith": ["aom_bulging", "herpes_zoster_oticus", "otitis_externa"],
+   "next": {
+    "en": "Give strong oral analgesia and treat underlying AOM if middle-ear effusion is present. Do not routinely pop intact bullae in primary care.",
+    "hi": "तेज दर्द निवारक दें और मध्य कान में संक्रमण हो तो उसका इलाज करें। छालों को प्राथमिक स्तर पर न फोड़ें।"
+   },
+   "sources": [
+    { "org": "AAP", "title": "Clinical Practice Guideline: Diagnosis and Management of Acute Otitis Media", "year": 2013, "url": "https://pubmed.ncbi.nlm.nih.gov/23439909/" }
+   ]
+  },
+  {
+   "id": "wax",
+   "level": "core",
+   "label": { "en": "Impacted ear wax (cerumen)", "hi": "जमा हुआ कान का मैल (Impacted ear wax)" },
+   "group": "canal",
+   "draw": {
+    "colour": "#7a4e26",
+    "translucency": 0,
+    "bulge": 0,
+    "lightReflex": "absent",
+    "vessels": 0,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "wax", "clockR": 6, "r": 0.2, "size": 0.78, "colour": "#6e431f" },
+    "canal": "wax"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Patient with blocked feeling and sudden dull hearing after showering or using cotton buds.",
+    "hi": "नहाने या कॉटन बड इस्तेमाल करने के बाद अचानक कान बंद लगना और कम सुनाई देना।"
+   },
+   "look": {
+    "en": "Golden-brown to dark black plug sitting in the canal and obscuring part or all of the tympanic membrane; surrounding skin is normal and non-tender.",
+    "hi": "नली में फंसा सुनहरा-भूरा या गहरा काला मैल जो पर्दे को आंशिक या पूरी तरह ढक देता है। आसपास की त्वचा सामान्य और बिना दर्द होती है।"
+   },
+   "why": {
+    "en": "Cerumen secreted by the outer cartilaginous canal glands collects and swells with water or gets pushed deeper past the isthmus.",
+    "hi": "बाहरी नली से निकलने वाला मैल पानी से फूलकर या कॉटन बड से अंदर धकेलने पर रास्ता बंद कर देता है।"
+   },
+   "confusedWith": ["foreign_body", "otomycosis_aspergillus", "attic_cholesteatoma"],
+   "next": {
+    "en": "Remove only if symptomatic or blocking view of the drum: soften with cerumenolytic drops, then microsuction. Avoid irrigation if drum perforation, prior ear surgery or diabetes is present.",
+    "hi": "लक्षण हों या पर्दा देखना जरूरी हो तभी हटाएं। पहले मुलायम करने वाली ड्रॉप्स और फिर माइक्रोसक्शन करें। छेद, पुरानी सर्जरी या डायबिटीज में पानी से सिंचाई (irrigation) न करें।"
+   },
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline (Update): Earwax (Cerumen Impaction)", "year": 2017, "url": "https://pubmed.ncbi.nlm.nih.gov/28045632/" },
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/otitis-externa-and-ear-wax.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "otitis_externa",
+   "level": "core",
+   "label": { "en": "Acute otitis externa", "hi": "एक्यूट ओटाइटिस एक्सटर्ना (Acute otitis externa)" },
+   "group": "canal",
+   "draw": {
+    "colour": "#c46b5c",
+    "translucency": 0.35,
+    "bulge": 0,
+    "lightReflex": "absent",
+    "vessels": 0.65,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": null,
+    "canal": "swollen"
+   },
+   "mobility": "normal",
+   "story": {
+    "en": "Adult with rapid-onset intense ear pain, itch and scant discharge after swimming; marked pain when pressing the tragus.",
+    "hi": "तैरने के बाद तेजी से शुरू हुआ तेज कान दर्द, खुजली और थोड़ा रिसाव; ट्रैगस (tragus) दबाने पर बहुत दर्द।"
+   },
+   "look": {
+    "en": "Diffusely red, swollen and narrowed external canal lined with moist white debris; the drum may look normal or partly hidden behind the swelling.",
+    "hi": "पूरी तरह लाल, सूजी और संकरी बाहरी नली जिसमें गीला सफेद मलबा है। सूजन के पीछे पर्दा सामान्य या आंशिक रूप से छिपा हो सकता है।"
+   },
+   "why": {
+    "en": "Water exposure or minor skin trauma disrupts the protective cerumen barrier and lets Pseudomonas or Staphylococcus infect the canal skin.",
+    "hi": "पानी या हल्की खरोंच से मैल की सुरक्षा परत हट जाती है और नली की त्वचा में संक्रमण हो जाता है।"
+   },
+   "confusedWith": ["aom_bulging", "otomycosis_candida", "granulation_polyp"],
+   "next": {
+    "en": "Give effective analgesia, gentle aural toilet and topical antibiotic-steroid drops (fluoroquinolone only if drum is perforated or unseen). Screen elderly or diabetic patients urgently for necrotising otitis externa.",
+    "hi": "दर्द निवारक, हल्की सफाई और टोपिकल ड्रॉप्स दें (पर्दा न दिखे या छेद हो तो केवल फ्लोरोक्विनोलोन)। बुजुर्ग या डायबिटीज मरीज में नेक्रोटाइजिंग ओटाइटिस एक्सटर्ना (NOE) के खतरे जांचें।"
+   },
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Acute Otitis Externa", "year": 2014, "url": "https://pubmed.ncbi.nlm.nih.gov/24492208/" },
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/otitis-externa-and-ear-wax.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "otomycosis_aspergillus",
+   "level": "core",
+   "label": { "en": "Otomycosis (Aspergillus niger)", "hi": "ओटोमाइकोसिस: एस्परजिलस (Otomycosis: Aspergillus)" },
+   "group": "canal",
+   "draw": {
+    "colour": "#a39a8e",
+    "translucency": 0.1,
+    "bulge": 0,
+    "lightReflex": "absent",
+    "vessels": 0.3,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "fungus_black", "clockR": 6, "r": 0.15, "size": 0.72, "colour": "#2b2b2b" },
+    "canal": "fungal"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Intense deep itching and blocked ear in humid weather after prolonged antibiotic ear drops.",
+    "hi": "नमी वाले मौसम में या लंबे समय तक एंटीबायोटिक ड्रॉप्स लेने के बाद तेज खुजली और कान बंद लगना।"
+   },
+   "look": {
+    "en": "Moist white cottony fungal mat dotted with black spores inside the canal, often described as resembling wet newspaper.",
+    "hi": "कान की नली में काले बिंदुओं (spores) से भरी गीली सफेद रुई जैसी फफूंदी, जो गीले अखबार जैसी दिखती है।"
+   },
+   "why": {
+    "en": "Heat, humidity and antibacterial drops clear normal flora and allow Aspergillus niger to overgrow across the canal skin.",
+    "hi": "गर्मी, नमी और एंटीबायोटिक ड्रॉप्स से सामान्य जीवाणु हट जाते हैं और फफूंदी (fungus) तेजी से बढ़ जाती है।"
+   },
+   "confusedWith": ["wax", "otomycosis_candida", "otitis_externa"],
+   "next": {
+    "en": "Perform thorough dry aural toilet or microsuction and treat with topical clotrimazole 1% drops. Keep the ear dry and inspect the drum once clear.",
+    "hi": "पूरी तरह सूखी सफाई या माइक्रोसक्शन करें और क्लोट्रिमाजोल 1% (clotrimazole 1%) ड्रॉप्स दें। कान सूखा रखें और साफ होने पर पर्दा देखें।"
+   },
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/otitis-externa-and-ear-wax.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "otomycosis_candida",
+   "level": "core",
+   "label": { "en": "Otomycosis (Candida)", "hi": "ओटोमाइकोसिस: कैंडिडा (Otomycosis: Candida)" },
+   "group": "canal",
+   "draw": {
+    "colour": "#d9d4cb",
+    "translucency": 0.15,
+    "bulge": 0,
+    "lightReflex": "absent",
+    "vessels": 0.45,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": { "clockR": 3, "r": 0.4, "size": 0.6, "colour": "#f0ece1" },
+    "mass": null,
+    "canal": "fungal"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Persistent itchy ear with mild soreness and thick white discharge not improving on antibiotic drops.",
+    "hi": "एंटीबायोटिक ड्रॉप्स से ठीक न होने वाली लगातार खुजली, हल्का दर्द और गाढ़ा सफेद रिसाव।"
+   },
+   "look": {
+    "en": "Thick creamy white cheesy plaques clinging to moist reddened canal skin without the black spore dots seen in Aspergillus.",
+    "hi": "गीली लाल नली की त्वचा से चिपके गाढ़े क्रीमी सफेद चकत्ते। इनमें काले बिंदु नहीं होते।"
+   },
+   "why": {
+    "en": "Moisture and disrupted canal flora promote yeast overgrowth, especially after antibiotic or steroid drops.",
+    "hi": "नमी और बिगड़े वातावरण में यीस्ट (yeast) तेजी से बढ़ती है, खासकर एंटीबायोटिक या स्टेरॉयड ड्रॉप्स के बाद।"
+   },
+   "confusedWith": ["otomycosis_aspergillus", "otitis_externa", "tympanosclerosis"],
+   "next": {
+    "en": "Clean thoroughly by dry mopping or microsuction, stop antibiotic-only drops and give topical clotrimazole 1% drops.",
+    "hi": "सूखी सफाई या माइक्रोसक्शन करें, एंटीबायोटिक ड्रॉप्स बंद करें और क्लोट्रिमाजोल 1% ड्रॉप्स दें।"
+   },
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/otitis-externa-and-ear-wax.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "foreign_body",
+   "level": "core",
+   "label": { "en": "External canal foreign body", "hi": "बाहरी कान में फंसी वस्तु (Foreign body)" },
+   "group": "canal",
+   "draw": {
+    "colour": "#94908b",
+    "translucency": 0,
+    "bulge": 0,
+    "lightReflex": "absent",
+    "vessels": 0.1,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "bead", "clockR": 3, "r": 0.25, "size": 0.65, "colour": "#3b6e8f" },
+    "canal": "foreign-body"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Young child brought in after inserting a bead or seed, or adult with sudden buzzing from an insect.",
+    "hi": "कान में मोती या दाना डाल लेने वाला बच्चा, या अचानक कीड़ा घुस जाने से भिनभिनाहट वाला वयस्क।"
+   },
+   "look": {
+    "en": "Discrete rounded object, seed, cotton tip or shiny metallic disc lodged in the canal obscuring the drum.",
+    "hi": "कान की नली में फंसा गोल मोती, दाना, रुई का टुकड़ा या चमकदार गोल चकती, जो पर्दे को ढक रही है।"
+   },
+   "why": {
+    "en": "Objects commonly lodge at the narrow cartilaginous-bony isthmus and cause pain if pushed against the sensitive bony canal skin.",
+    "hi": "वस्तुएं अक्सर नली के संकरे हिस्से (isthmus) में फंस जाती हैं और अंदर धकेलने पर हड्डी की त्वचा में तेज दर्द करती हैं।"
+   },
+   "confusedWith": ["wax", "grommet_in_place", "granulation_polyp"],
+   "next": {
+    "en": "Rule out a button battery first (emergency removal without drops). Kill live insects with mineral oil before removal if drum is intact. Refer difficult, deep or uncooperative cases to ENT for safe microscopy removal.",
+    "hi": "सबसे पहले बटन बैटरी (button battery) की आशंका दूर करें (तुरंत आपातकालीन निष्कासन, कोई ड्रॉप नहीं)। कीड़ा जिंदा हो और पर्दा साबुत हो तो तेल डालकर शांत करें। गहरे या मुश्किल मामलों में ईएनटी को रेफर करें।"
+   },
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: surgx/protocols/ent-foreign-body.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "exostoses",
+   "level": "intermediate",
+   "label": { "en": "External canal exostoses", "hi": "बाहरी नली का एक्सोस्टोसिस (Exostoses)" },
+   "group": "canal",
+   "draw": {
+    "colour": "#cfc8be",
+    "translucency": 0.78,
+    "bulge": 0,
+    "lightReflex": "normal",
+    "vessels": 0.08,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "exostosis", "clockR": 9, "r": 0.82, "size": 0.45, "colour": "#dfd8ce" },
+    "canal": "exostoses"
+   },
+   "mobility": "normal",
+   "story": {
+    "en": "Long-term cold-water swimmer with repeated trapped water, wax and recurrent outer ear infections.",
+    "hi": "लंबे समय से ठंडे पानी में तैरने वाला व्यक्ति जिसे बार-बार पानी रुकने, मैल और संक्रमण की शिकायत है।"
+   },
+   "look": {
+    "en": "Multiple smooth, pale, hard broad-based bony bulges arising from the deep bony canal walls (usually bilateral), narrowing the view of a normal drum.",
+    "hi": "गहरी हड्डी की नली की दीवारों से निकले कई चिकने, हल्के सफेद और चौड़े आधार वाले हड्डी के उभार (आमतौर पर दोनों कानों में), जो सामान्य पर्दे का रास्ता संकरा करते हैं।"
+   },
+   "why": {
+    "en": "Repeated cold-water exposure stimulates benign periosteal new bone growth along the deep tympanic bone.",
+    "hi": "बार-बार ठंडे पानी के संपर्क से हड्डी की बाहरी परत (periosteum) अतिरिक्त हड्डी बनाने लगती है।"
+   },
+   "confusedWith": ["otitis_externa", "foreign_body", "wax"],
+   "next": {
+    "en": "Advise ear plugs during cold-water swimming and safe microsuction for trapped wax. Refer to ENT only if severe narrowing causes recurrent infection or hearing loss.",
+    "hi": "ठंडे पानी में तैरते समय ईयर प्लग की सलाह दें और मैल के लिए माइक्रोसक्शन कराएं। गंभीर संकरापन या बार-बार संक्रमण हो तो ईएनटी को रेफर करें।"
+   },
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline (Update): Earwax (Cerumen Impaction)", "year": 2017, "url": "https://pubmed.ncbi.nlm.nih.gov/28045632/" }
+   ]
+  },
+  {
+   "id": "glomus_tympanicum",
+   "level": "advanced",
+   "label": { "en": "Glomus tympanicum", "hi": "ग्लोमस टिम्पेनिकम (Glomus tympanicum)" },
+   "group": "tumour",
+   "draw": {
+    "colour": "#c4b9b0",
+    "translucency": 0.72,
+    "bulge": 0.2,
+    "lightReflex": "distorted",
+    "vessels": 0.35,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "vascular", "clockR": 5.5, "r": 0.55, "size": 0.52, "colour": "#b52832" },
+    "canal": "clear"
+   },
+   "mobility": "reduced",
+   "story": {
+    "en": "Middle-aged woman with unilateral pulse-synchronous tinnitus and slowly progressive conductive hearing loss.",
+    "hi": "एक कान में दिल की धड़कन के साथ बजने वाली आवाज (pulsatile tinnitus) और धीरे-धीरे बढ़ता बहरापन।"
+   },
+   "look": {
+    "en": "Smooth, deep red or bluish vascular mass visible behind an intact lower tympanic membrane (rising sun appearance); blanches under positive pneumatic pressure (Brown sign).",
+    "hi": "साबुत निचले पर्दे के पीछे चमकता गहरा लाल या नीलापन लिए संवहनी (vascular) गोला, जो उगते सूरज जैसा दिखता है। हवा का दबाव देने पर यह सफेद पड़ जाता है (Brown sign)।"
+   },
+   "why": {
+    "en": "Benign but richly vascular paraganglioma growing on the cochlear promontory behind an intact eardrum.",
+    "hi": "साबुत पर्दे के पीछे प्रोमोन्टरी पर बनने वाला एक सौम्य लेकिन बहुत अधिक खून की नसों वाला ट्यूमर।"
+   },
+   "confusedWith": ["haemotympanum", "schwartze_sign", "aom_bulging"],
+   "next": {
+    "en": "Never perform clinic biopsy or myringotomy because of severe bleeding risk. Refer urgently to ENT for audiometry and high-resolution CT/MRI imaging.",
+    "hi": "तेज रक्तस्राव के खतरे के कारण क्लिनिक में बायोप्सी (biopsy) या चीरा कभी न लगाएं। ऑडियोमेट्री और CT/MRI के लिए तुरंत ईएनटी को रेफर करें।"
+   },
+   "sources": [
+    { "org": "StatPearls", "title": "Anatomy, Head and Neck, Ear Tympanic Membrane", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK448117/" }
+   ]
+  },
+  {
+   "id": "granulation_polyp",
+   "level": "intermediate",
+   "label": { "en": "Aural granulation or polyp", "hi": "ओरल ग्रेन्युलेशन या पॉलिप (Aural granulation or polyp)" },
+   "group": "tumour",
+   "draw": {
+    "colour": "#ad9c92",
+    "translucency": 0.1,
+    "bulge": 0.25,
+    "lightReflex": "absent",
+    "vessels": 0.72,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "polyp", "clockR": 9.5, "r": 0.4, "size": 0.52, "colour": "#d4595e" },
+    "canal": "debris"
+   },
+   "mobility": "absent",
+   "story": {
+    "en": "Patient with chronic foul or blood-stained ear discharge; elderly diabetic if presenting with deep nocturnal pain.",
+    "hi": "लंबे समय से बदबूदार या खून मिला कान का रिसाव; बुजुर्ग या डायबिटीज मरीज में रात को तेज गहरा दर्द।"
+   },
+   "look": {
+    "en": "Fleshy pink-red soft friable mass protruding from the drum margin or deep canal floor and obscuring underlying landmarks.",
+    "hi": "पर्दे के किनारे या गहरी नली से बाहर उभरा नरम गुलाबी-लाल मांस जैसा गोला, जो आसानी से खून दे सकता है और अंदर के चिह्न छिपा देता है।"
+   },
+   "why": {
+    "en": "Chronic inflammation from cholesteatoma, retained foreign body, necrotising otitis externa or canal neoplasm triggers exuberant granulation tissue.",
+    "hi": "कोलेस्टीटोमा, फंसी वस्तु, गंभीर बाहरी संक्रमण या कैंसर की लगातार जलन से अतिरिक्त मांसल ऊतक (granulation) बन जाता है।"
+   },
+   "confusedWith": ["attic_cholesteatoma", "otitis_externa", "glomus_tympanicum"],
+   "next": {
+    "en": "Do not blindly avulse in clinic. Refer promptly to ENT for microscopy and histology. Treat elderly diabetics with severe pain and canal-floor granulation urgently as suspected necrotising otitis externa.",
+    "hi": "क्लिनिक में इसे बिना जांच न तोड़ें। माइक्रोस्कोपी और बायोप्सी के लिए तुरंत ईएनटी को रेफर करें। बुजुर्ग डायबिटीज मरीज में तेज दर्द हो तो आपातकालीन NOE मानें।"
+   },
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/otitis-externa-and-ear-wax.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "schwartze_sign",
+   "level": "advanced",
+   "label": { "en": "Schwartze sign (active otosclerosis)", "hi": "श्वार्ट्ज साइन (Schwartze sign)" },
+   "group": "middle-ear",
+   "draw": {
+    "colour": "#cbc4bc",
+    "translucency": 0.86,
+    "bulge": 0,
+    "lightReflex": "normal",
+    "vessels": 0.14,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": { "clockR": 4.2, "r": 0.35, "size": 0.38, "colour": "#e68e96" },
+    "mass": null,
+    "canal": "clear"
+   },
+   "mobility": "normal",
+   "story": {
+    "en": "Young adult with slowly progressive bilateral conductive hearing loss and tinnitus; normal intact drum.",
+    "hi": "युवा वयस्क जिसमें दोनों कानों में धीरे-धीरे बढ़ता बहरापन और कान बजना है, पर पर्दा बिल्कुल साबुत है।"
+   },
+   "look": {
+    "en": "Subtle flamingo-pink vascular blush glowing through a normal translucent intact drum over the cochlear promontory.",
+    "hi": "साबुत पारदर्शी पर्दे के पीछे प्रोमोन्टरी पर हल्की गुलाबी (flamingo-pink) लालिमा की झलक।"
+   },
+   "why": {
+    "en": "Increased blood flow inside an active spongy focus of otosclerosis over the promontory shines faintly through the healthy drum.",
+    "hi": "सक्रिय ओटोस्क्लेरोसिस (otosclerosis) के दौरान प्रोमोन्टरी की हड्डी में बढ़े खून के बहाव से यह गुलाबी झलक दिखती है।"
+   },
+   "confusedWith": ["glomus_tympanicum", "normal", "aom_bulging"],
+   "next": {
+    "en": "Arrange pure-tone audiometry (look for conductive gap) and tympanometry; refer to ENT for diagnosis and management options.",
+    "hi": "ऑडियोमेट्री और टिम्पेनोमेट्री कराएं तथा आगे की जांच व इलाज के लिए ईएनटी को रेफर करें।"
+   },
+   "sources": [
+    { "org": "StatPearls", "title": "Anatomy, Head and Neck, Ear Tympanic Membrane", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK448117/" }
+   ]
+  },
+  {
+   "id": "herpes_zoster_oticus",
+   "level": "intermediate",
+   "label": { "en": "Herpes zoster oticus (Ramsay Hunt)", "hi": "हर्पीज जोस्टर ओटिकस (Herpes zoster oticus)" },
+   "group": "canal",
+   "draw": {
+    "colour": "#c79a94",
+    "translucency": 0.65,
+    "bulge": 0,
+    "lightReflex": "distorted",
+    "vessels": 0.48,
+    "fluidLevel": false,
+    "bubbles": false,
+    "perforation": null,
+    "plaque": null,
+    "mass": { "kind": "vesicles", "clockR": 6.5, "r": 0.88, "size": 0.34, "colour": "#e6b89c" },
+    "canal": "swollen"
+   },
+   "mobility": "normal",
+   "story": {
+    "en": "Severe burning ear pain followed by grouped blisters in the ear bowl and sudden one-sided facial droop.",
+    "hi": "कान में तेज जलन और दर्द के बाद कान की कटोरी में छोटे छालों के गुच्छे और अचानक चेहरे के एक तरफ की कमजोरी।"
+   },
+   "look": {
+    "en": "Clusters of tiny clear or crusted vesicles on an erythematous base in the conchal bowl and outer canal; the drum may look normal or mildly injected.",
+    "hi": "कान की कटोरी (concha) और बाहरी नली की लाल त्वचा पर छोटे साफ या पपड़ीदार छालों के गुच्छे। पर्दा सामान्य या हल्का लाल हो सकता है।"
+   },
+   "why": {
+    "en": "Reactivation of varicella-zoster virus in the geniculate ganglion inflames the facial nerve (CN VII) and neighbouring CN VIII.",
+    "hi": "जेनीकुलेट गैंग्लियन (geniculate ganglion) में छिपे वैरीसेला-जोस्टर वायरस के दोबारा सक्रिय होने से चेहरे की नस प्रभावित होती है।"
+   },
+   "confusedWith": ["otitis_externa", "myringitis_bullosa", "aom_bulging"],
+   "next": {
+    "en": "Always examine facial nerve function, hearing and eye closure. Refer urgently for early antiviral and corticosteroid therapy plus eye-lubrication protection.",
+    "hi": "चेहरे की नस, सुनने और आंख बंद होने की तुरंत जांच करें। जल्दी एंटीवायरल, स्टेरॉयड इलाज और आंख की सुरक्षा के लिए तुरंत रेफर करें।"
+   },
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: surgx/protocols/ent-sudden-hearing-loss-facial-palsy.json", "year": 2026 }
+   ]
+  }
+ ]
+}

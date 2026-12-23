@@ -1,0 +1,1290 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "routes": [
+  {
+   "id": "nose-floor",
+   "title": {
+    "en": "First pass: nasal floor, inferior meatus and nasopharynx",
+    "hi": "पहला पास: नाक का फर्श, इन्फीरियर मीटस और नेजोफेरिंक्स (Nasal floor and nasopharynx)"
+   },
+   "steps": [
+    {
+     "id": "nf_vestibule",
+     "label": { "en": "Nasal vestibule and valve", "hi": "नेजल वेस्टिब्यूल और वाल्व (Nasal vestibule)" },
+     "order": 1,
+     "where": { "en": "Entry of right nostril", "hi": "दाएं नथुने का प्रवेश द्वार" },
+     "note": {
+      "en": "Check hairs, skin integrity and internal nasal valve angle before advancing.",
+      "hi": "आगे बढ़ने से पहले बाल, त्वचा और आंतरिक वाल्व का कोण देखें।"
+     }
+    },
+    {
+     "id": "nf_littles",
+     "label": { "en": "Little's area (Kiesselbach plexus)", "hi": "लिटिल एरिया (Little's area)" },
+     "order": 2,
+     "where": { "en": "Anteroinferior septum", "hi": "सेप्टम का आगे और निचला हिस्सा" },
+     "note": {
+      "en": "Look for prominent vessels, crusts or active anterior bleeding points.",
+      "hi": "उभरी हुई नसें, पपड़ी या आगे से बहते खून का बिंदु जांचें।"
+     }
+    },
+    {
+     "id": "nf_inf_meatus",
+     "label": { "en": "Inferior turbinate and inferior meatus", "hi": "इन्फीरियर टर्बिनेट और मीटस (Inferior meatus)" },
+     "order": 3,
+     "where": { "en": "Lateral wall along the nasal floor", "hi": "नाक के फर्श के किनारे बाहरी दीवार पर" },
+     "note": {
+      "en": "Assess mucosal size and colour. The nasolacrimal duct opening (Hasner valve) lies anteriorly under the inferior turbinate.",
+      "hi": "झिल्ली का आकार और रंग देखें। आंसू नली का मुंह (Hasner valve) इन्फीरियर टर्बिनेट के आगे और नीचे खुलता है।"
+     }
+    },
+    {
+     "id": "nf_post_septum",
+     "label": { "en": "Posterior septum and Woodruff's area", "hi": "पीछे का सेप्टम और वुडरफ एरिया (Woodruff's area)" },
+     "order": 4,
+     "where": { "en": "Posterior floor near choana", "hi": "पिछले नाक के रास्ते (choana) के पास" },
+     "note": {
+      "en": "Watch for posterior septal deviation, spurs or posterior bleeding vessels below the tail of the inferior turbinate.",
+      "hi": "पीछे के सेप्टम का टेढ़ापन, स्पर या इन्फीरियर टर्बिनेट के पीछे खून की नसें देखें।"
+     }
+    },
+    {
+     "id": "nf_eustachian",
+     "label": { "en": "Eustachian tube opening and torus tubarius", "hi": "यूस्टेशियन ट्यूब मुंह और टोरस ट्यूबेरियस (Torus tubarius)" },
+     "order": 5,
+     "where": { "en": "Lateral wall of nasopharynx", "hi": "नेजोफेरिंक्स की बाहरी दीवार" },
+     "note": {
+      "en": "Observe the cushion curving above and behind the tubal opening; watch for oedema or discharge.",
+      "hi": "ट्यूब के मुंह के ऊपर और पीछे मुड़े उभार पर सूजन या रिसाव जांचें।"
+     }
+    },
+    {
+     "id": "nf_rosenmuller",
+     "label": { "en": "Fossa of Rosenmuller", "hi": "फोसा ऑफ रोसेनमुलर (Fossa of Rosenmuller)" },
+     "order": 6,
+     "where": { "en": "Recess behind torus tubarius", "hi": "टोरस ट्यूबेरियस के ठीक पीछे की जगह" },
+     "note": {
+      "en": "Always inspect both sides carefully to exclude asymmetry or nasopharyngeal mass.",
+      "hi": "दोनों तरफ अच्छे से देखकर किसी असामान्यता या गांठ को जांचें।"
+     }
+    },
+    {
+     "id": "nf_adenoid",
+     "label": { "en": "Adenoid pad", "hi": "एडिनॉइड (Adenoid pad)" },
+     "order": 7,
+     "where": { "en": "Posterosuperior roof of nasopharynx", "hi": "नेजोफेरिंक्स की ऊपरी पिछली छत" },
+     "note": {
+      "en": "Prominent in children and regresses in adults. Note degree of choanal airway narrowing.",
+      "hi": "बच्चों में बड़ा होता है और वयस्कों में छोटा हो जाता है। यह कितना रास्ता बंद कर रहा है, देखें।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nose-upper",
+   "title": {
+    "en": "Second pass: sphenoethmoidal recess and superior meatus",
+    "hi": "दूसरा पास: स्फीनोएथमॉइडल रिसेस और सुपीरियर मीटस (Sphenoethmoidal recess)"
+   },
+   "steps": [
+    {
+     "id": "nu_mid_turb_medial",
+     "label": { "en": "Medial face of middle turbinate", "hi": "मिडिल टर्बिनेट की अंदरूनी सतह (Middle turbinate)" },
+     "order": 1,
+     "where": { "en": "Between septum and middle turbinate", "hi": "सेप्टम और मिडिल टर्बिनेट के बीच" },
+     "note": {
+      "en": "Guide gently without touching the sensitive upper septum; stop if the space is too tight.",
+      "hi": "ऊपरी सेप्टम को छूए बिना धीरे से आगे बढ़ें; जगह संकरी हो तो जोर न लगाएं।"
+     }
+    },
+    {
+     "id": "nu_sup_turb",
+     "label": { "en": "Superior turbinate and superior meatus", "hi": "सुपीरियर टर्बिनेट और मीटस (Superior meatus)" },
+     "order": 2,
+     "where": { "en": "Posterosuperior to middle turbinate", "hi": "मिडिल टर्बिनेट के पीछे और ऊपर" },
+     "note": {
+      "en": "Check drainage track of the posterior ethmoid air cells for pus or polyps.",
+      "hi": "पीछे के एथमॉइड साइनस के निकास रास्ते में मवाद या पॉलिप देखें।"
+     }
+    },
+    {
+     "id": "nu_ser",
+     "label": { "en": "Sphenoethmoidal recess", "hi": "स्फीनोएथमॉइडल रिसेस (Sphenoethmoidal recess)" },
+     "order": 3,
+     "where": { "en": "Posteromedial to superior turbinate", "hi": "सुपीरियर टर्बिनेट के पीछे और बीच की ओर" },
+     "note": {
+      "en": "Look for purulent streaks, crusts or polypoid tissue suggesting sphenoid or posterior ethmoid disease.",
+      "hi": "मवाद की धार, पपड़ी या सूजी झिल्ली देखें जो स्फीनॉइड रोग का संकेत हो सकती है।"
+     }
+    },
+    {
+     "id": "nu_sphenoid",
+     "label": { "en": "Sphenoid sinus ostium", "hi": "स्फीनॉइड साइनस ओस्टियम (Sphenoid ostium)" },
+     "order": 4,
+     "where": { "en": "Anterior face of sphenoid above choanal arch", "hi": "चोअनल आर्च के ऊपर स्फीनॉइड की अगली दीवार पर" },
+     "note": {
+      "en": "Note patency, discharge or mass obscuring the opening.",
+      "hi": "छेद खुला है या उसमें रिसाव/गांठ है, दर्ज करें।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nose-middle",
+   "title": {
+    "en": "Third pass: middle meatus and ostiomeatal complex",
+    "hi": "तीसरा पास: मिडिल मीटस और ऑस्टियोमीटल कॉम्प्लेक्स (Middle meatus)"
+   },
+   "steps": [
+    {
+     "id": "nm_axilla",
+     "label": { "en": "Axilla of middle turbinate", "hi": "मिडिल टर्बिनेट का एक्सिला (Axilla)" },
+     "order": 1,
+     "where": { "en": "Anterior attachment on lateral wall", "hi": "बाहरी दीवार पर अगला जुड़ाव" },
+     "note": {
+      "en": "Anchor point before rolling the scope gently under the middle turbinate.",
+      "hi": "मिडिल टर्बिनेट के नीचे धीरे से देखने से पहले यह मुख्य पहचान चिह्न है।"
+     }
+    },
+    {
+     "id": "nm_uncinate",
+     "label": { "en": "Uncinate process", "hi": "अनसीनेट प्रोसेस (Uncinate process)" },
+     "order": 2,
+     "where": { "en": "Anterior lateral wall of middle meatus", "hi": "मिडिल मीटस की आगे की बाहरी दीवार" },
+     "note": {
+      "en": "Thin sickle-shaped ridge shielding the maxillary sinus drainage path.",
+      "hi": "दरांती जैसी पतली हड्डी की परत जो मैक्सिलरी साइनस के रास्ते को ढकती है।"
+     }
+    },
+    {
+     "id": "nm_hiatus",
+     "label": { "en": "Hiatus semilunaris", "hi": "हायटस सेमिल्यूनारिस (Hiatus semilunaris)" },
+     "order": 3,
+     "where": { "en": "Crescent cleft behind uncinate process", "hi": "अनसीनेट प्रोसेस के ठीक पीछे अर्धचंद्र दरार" },
+     "note": {
+      "en": "High-yield spot for mucopus streaming down from the frontal, anterior ethmoid or maxillary sinus.",
+      "hi": "फ्रंटल, एथमॉइड या मैक्सिलरी साइनस से आने वाले मवाद की जांच के लिए सबसे अहम जगह।"
+     }
+    },
+    {
+     "id": "nm_bulla",
+     "label": { "en": "Ethmoid bulla", "hi": "एथमॉइड बुल्ला (Ethmoid bulla)" },
+     "order": 4,
+     "where": { "en": "Rounded bulge behind hiatus semilunaris", "hi": "हायटस सेमिल्यूनारिस के पीछे गोल उभार" },
+     "note": {
+      "en": "Look carefully for oedema, polyps or unilateral fleshy papillary mass.",
+      "hi": "सूजन, पॉलिप या एकतरफा खुरदरी मांसल गांठ के लिए ध्यान से देखें।"
+     }
+    }
+   ]
+  },
+  {
+   "id": "larynx",
+   "title": {
+    "en": "Flexible nasendoscopy to the larynx (clinic view)",
+    "hi": "लैरिंक्स की फ्लेक्सिबल जांच (Flexible laryngoscopy)"
+   },
+   "steps": [
+    {
+     "id": "lx_palate",
+     "label": { "en": "Pass over soft palate", "hi": "सॉफ्ट पैलेट के ऊपर से प्रवेश (Soft palate)" },
+     "order": 1,
+     "where": { "en": "Posterior nasopharynx into oropharynx", "hi": "नेजोफेरिंक्स से ओरोफेरिंक्स की ओर" },
+     "note": {
+      "en": "Ask the patient to breathe calmly through the nose so the soft palate drops and opens the view downward.",
+      "hi": "मरीज से नाक से आराम से सांस लेने को कहें ताकि सॉफ्ट पैलेट नीचे रहे और रास्ता दिखे।"
+     }
+    },
+    {
+     "id": "lx_base_tongue",
+     "label": { "en": "Base of tongue and valleculae", "hi": "जीभ का आधार और वैलीकुला (Valleculae)" },
+     "order": 2,
+     "where": { "en": "Above anterior surface of epiglottis", "hi": "एपिग्लोटिस की अगली सतह के ऊपर" },
+     "note": {
+      "en": "Keep tip centred in airspace without touching mucosa. Check for lingual tonsil tissue or cysts.",
+      "hi": "स्कोप का सिरा हवा में बीच में रखें। जीभ के आधार पर गांठ या सिस्ट देखें।"
+     }
+    },
+    {
+     "id": "lx_epiglottis",
+     "label": { "en": "Epiglottis and aryepiglottic folds", "hi": "एपिग्लोटिस और एरीएपिग्लोटिक फोल्ड (Epiglottis)" },
+     "order": 3,
+     "where": { "en": "Supraglottic inlet (park tip here)", "hi": "सुप्राग्लोटिस का ऊपरी सिरा (स्कोप यहीं रोकें)" },
+     "note": {
+      "en": "Hold the scope tip slightly above the epiglottis (safe distance). Inspect shape, colour and swelling.",
+      "hi": "स्कोप को एपिग्लोटिस से थोड़ी दूरी पर ऊपर रोकें। आकार, रंग और सूजन जांचें।"
+     }
+    },
+    {
+     "id": "lx_pyriform",
+     "label": { "en": "Pyriform fossae and posterior wall", "hi": "पायरीफॉर्म फोसा (Pyriform fossae)" },
+     "order": 4,
+     "where": { "en": "Lateral to each aryepiglottic fold", "hi": "दोनों एरीएपिग्लोटिक फोल्ड के बाहर की तरफ" },
+     "note": {
+      "en": "Check both recesses for pooling of saliva (aspiration or obstruction sign) and masses.",
+      "hi": "दोनों तरफ लार जमा होना या कोई गांठ देखना जरूरी है।"
+     }
+    },
+    {
+     "id": "lx_glottis_rest",
+     "label": { "en": "True vocal folds at rest (breathing)", "hi": "सांस लेते समय वोकल कॉर्ड्स (Breathing view)" },
+     "order": 5,
+     "where": { "en": "Clinic view: patient's right is on viewer's left, anterior is top", "hi": "क्लिनिक दृश्य: मरीज का दायां स्क्रीन के बाईं ओर, आगे का हिस्सा ऊपर" },
+     "note": {
+      "en": "Ask for quiet breathing and a deep sniff to confirm wide symmetrical abduction.",
+      "hi": "शांत सांस और गहरी सांस (sniff) में देखें कि दोनों कॉर्ड्स बराबर खुल रही हैं।"
+     }
+    },
+    {
+     "id": "lx_glottis_phon",
+     "label": { "en": "Phonation and pitch glide", "hi": "आवाज निकालते समय जांच (Phonation and pitch glide)" },
+     "order": 6,
+     "where": { "en": "Sustained 'ee' and low-to-high glide", "hi": "लगातार 'ई' और नीची से ऊंची आवाज" },
+     "note": {
+      "en": "Assess closure gap, mucosal lesions, alternating sniff-'ee' lag and posterior commissure rotation.",
+      "hi": "बंद होने में गैप, गांठ, देर से हिलना और पिछले हिस्से का घूमना जांचें।"
+     }
+    }
+   ]
+  }
+ ],
+ "nose": [
+  {
+   "id": "normal_nose",
+   "level": "core",
+   "label": { "en": "Normal nasal cavity and nasopharynx", "hi": "सामान्य नाक और नेजोफेरिंक्स (Normal nose)" },
+   "draw": { "septum": 0, "lesion": null },
+   "story": {
+    "en": "Asymptomatic screening endoscopy with clear nasal breathing on both sides.",
+    "hi": "दोनों नाक से साफ सांस लेने वाले मरीज की सामान्य जांच।"
+   },
+   "look": {
+    "en": "Straight midline septum, healthy pink moist turbinates, clear middle meatus with no pus or polyps, and symmetric fossae of Rosenmuller.",
+    "hi": "सीधा बीच का सेप्टम, स्वस्थ गुलाबी नम टर्बिनेट, साफ मिडिल मीटस और दोनों तरफ बराबर फोसा ऑफ रोसेनमुलर।"
+   },
+   "why": {
+    "en": "Healthy ciliated respiratory mucosa clears mucus continuously through patent sinus ostia.",
+    "hi": "स्वस्थ झिल्ली और खुले साइनस रास्ते बलगम को लगातार साफ रखते हैं।"
+   },
+   "confusedWith": ["inferior_turbinate_hypertrophy", "deviated_septum"],
+   "next": {
+    "en": "Document clear passes on both sides and reassure the patient.",
+    "hi": "दोनों तरफ साफ रास्ता दर्ज करें और मरीज को आश्वस्त करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Nasal Physiology", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK541065/" }
+   ]
+  },
+  {
+   "id": "deviated_septum",
+   "level": "core",
+   "label": { "en": "Deviated nasal septum", "hi": "टेढ़ा नेजल सेप्टम (Deviated nasal septum)" },
+   "draw": { "septum": 0.65, "lesion": null },
+   "story": {
+    "en": "Adult with long-standing unilateral nasal blockage, worse on one side and sometimes after old nasal trauma.",
+    "hi": "लंबे समय से एक तरफ नाक बंद रहने की शिकायत, कभी पुरानी चोट के बाद।"
+   },
+   "look": {
+    "en": "Smooth bowing of the cartilaginous or bony septum towards one lateral wall, narrowing that nasal passage.",
+    "hi": "कार्टिलेज या हड्डी का सेप्टम एक तरफ मुड़कर उस तरफ के सांस के रास्ते को संकरा करता है।"
+   },
+   "why": {
+    "en": "Developmental asymmetry or trauma shifts the septal frame off the midline and disrupts airflow.",
+    "hi": "जन्मजात असमानता या चोट से सेप्टम बीच की रेखा से हट जाता है और हवा का रास्ता रोकता है।"
+   },
+   "confusedWith": ["septal_spur", "septal_haematoma", "inferior_turbinate_hypertrophy"],
+   "next": {
+    "en": "Check whether symptoms match the narrowed side. Start conservative care if mild; refer to ENT for septoplasty consideration if persistent obstructive symptoms remain.",
+    "hi": "लक्षण संकरी तरफ से मेल खाते हैं या नहीं देखें। हल्के लक्षणों में दवा दें; ज्यादा रुकावट हो तो सेप्टोप्लास्टी हेतु ईएनटी को रेफर करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Nasal Physiology", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK541065/" }
+   ]
+  },
+  {
+   "id": "septal_spur",
+   "level": "core",
+   "label": { "en": "Septal spur", "hi": "सेप्टल स्पर (Septal spur)" },
+   "draw": {
+    "septum": 0.35,
+    "lesion": { "kind": "spur", "side": "R", "at": "middle", "size": 0.42, "colour": "#e6b8b3" }
+   },
+   "story": {
+    "en": "Unilateral nasal obstruction with occasional dry crusting or facial contact headache.",
+    "hi": "एकतरफा नाक बंद, कभी पपड़ी या चेहरे के एक हिस्से में हल्का सिरदर्द।"
+   },
+   "look": {
+    "en": "Sharp ridge or spike jutting laterally from the septum, sometimes pressing against the inferior or middle turbinate.",
+    "hi": "सेप्टम से बाहरी दीवार की तरफ निकली नुकीली हड्डी की नोक, जो कभी टर्बिनेट को छू सकती है।"
+   },
+   "why": {
+    "en": "Unequal growth or past injury along the junction of the septal cartilage and vomer/ethmoid bone creates a bony projection.",
+    "hi": "कार्टिलेज और हड्डी के जोड़ पर असमान बढ़त या चोट से यह नुकीला उभार बनता है।"
+   },
+   "confusedWith": ["deviated_septum", "inferior_turbinate_hypertrophy"],
+   "next": {
+    "en": "Avoid forcing the endoscope past the spur to prevent bleeding. Treat conservatively first or refer for septoplasty if symptomatic.",
+    "hi": "खून से बचने के लिए स्कोप को स्पर के पास जबरदस्ती आगे न बढ़ाएं। पहले सामान्य इलाज और जरूरत पर ईएनटी रेफर करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Nasal Physiology", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK541065/" }
+   ]
+  },
+  {
+   "id": "inferior_turbinate_hypertrophy",
+   "level": "core",
+   "label": { "en": "Inferior turbinate hypertrophy", "hi": "इन्फीरियर टर्बिनेट हाइपरट्रॉफी (Inferior turbinate hypertrophy)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "turbinate", "side": "both", "at": "anterior", "size": 0.6, "colour": "#cf8f99" }
+   },
+   "story": {
+    "en": "Chronic alternating nasal blockage with sneezing and watery discharge in a patient with allergic rhinitis.",
+    "hi": "एलर्जी (allergic rhinitis) वाले मरीज में बारी-बारी से नाक बंद होना, छींकें और पानी जैसा रिसाव।"
+   },
+   "look": {
+    "en": "Smooth boggy pale-lilac or pink enlarged inferior turbinates filling the lower passage; usually shrink after topical decongestant.",
+    "hi": "चिकने, सूजे हुए हल्के गुलाबी-बैंगनी बढ़े इन्फीरियर टर्बिनेट, जो डीकंजेस्टेंट स्प्रे के बाद सिकुड़ जाते हैं।"
+   },
+   "why": {
+    "en": "Chronic allergic or non-allergic inflammation engorges venous sinusoids inside the inferior turbinate mucosa.",
+    "hi": "लगातार एलर्जी या सूजन से टर्बिनेट की नसों में खून भरकर सूजन आ जाती है।"
+   },
+   "confusedWith": ["nasal_polyps", "deviated_septum", "normal_nose"],
+   "next": {
+    "en": "Start regular intranasal corticosteroid spray and saline rinses. Differentiate from polyps (polyps are insensitive to touch, pale-grey and do not shrink with decongestant).",
+    "hi": "नियमित नेजल स्टेरॉयड स्प्रे और नमक पानी से सफाई दें। पॉलिप से अलग पहचानें (पॉलिप स्पर्श पर दर्द रहित और स्लेटी होते हैं)।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Chronic Rhinosinusitis / Nasal Polyps", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK499999/" }
+   ]
+  },
+  {
+   "id": "nasal_polyps",
+   "level": "core",
+   "label": { "en": "Bilateral ethmoidal nasal polyps", "hi": "दोनों तरफ नाक के पॉलिप (Bilateral nasal polyps)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "polyps", "side": "both", "at": "middle", "size": 0.68, "colour": "#d9d4c7" }
+   },
+   "story": {
+    "en": "Adult with progressive bilateral nasal blockage, reduced smell and thick mucus; often history of asthma or aspirin sensitivity.",
+    "hi": "दोनों नाक में धीरे-धीरे बढ़ती रुकावट, सूंघने की शक्ति कम होना और गाढ़ा बलगम; अक्सर अस्थमा के साथ।"
+   },
+   "look": {
+    "en": "Multiple smooth, glistening, pale grey-yellow grape-like mobile sacs hanging from the middle meatus on both sides; insensitive to gentle probing.",
+    "hi": "दोनों तरफ मिडिल मीटस से लटकती कई चिकनी, चमकदार हल्की स्लेटी-पीली अंगूर जैसी थैलियां; छूने पर दर्द नहीं होता।"
+   },
+   "why": {
+    "en": "Chronic eosinophilic inflammation of the ethmoid mucosa draws in oedema fluid and forms benign pedunculated mucosal sacs.",
+    "hi": "लंबे समय की एलर्जिक सूजन से एथमॉइड झिल्ली में पानी भरकर सौम्य पॉलिप बन जाते हैं।"
+   },
+   "confusedWith": ["inferior_turbinate_hypertrophy", "antrochoanal_polyp", "inverted_papilloma"],
+   "next": {
+    "en": "Start intranasal corticosteroids and saline douching; refer to ENT. Unilateral polyps must always be evaluated to rule out tumour.",
+    "hi": "नेजल स्टेरॉयड स्प्रे और सेलाइन धुलाई शुरू कर ईएनटी को रेफर करें। एकतरफा पॉलिप में हमेशा ट्यूमर की जांच कराएं।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Chronic Rhinosinusitis / Nasal Polyps", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK499999/" }
+   ]
+  },
+  {
+   "id": "antrochoanal_polyp",
+   "level": "intermediate",
+   "label": { "en": "Antrochoanal polyp", "hi": "एंट्रोकोअनल पॉलिप (Antrochoanal polyp)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "ac_polyp", "side": "R", "at": "posterior", "size": 0.72, "colour": "#d5d1c8" }
+   },
+   "story": {
+    "en": "Child or young adult with progressive unilateral nasal blockage, worse on expiration, and muffled voice.",
+    "hi": "बच्चे या युवा में एक तरफ की नाक धीरे-धीरे बंद होना (सांस छोड़ने पर ज्यादा) और आवाज में भारीपन।"
+   },
+   "look": {
+    "en": "Single smooth pale glistening polyp emerging from the middle meatus and extending backwards through the choana into the nasopharynx.",
+    "hi": "मिडिल मीटस से निकलकर पीछे नेजोफेरिंक्स की तरफ लटकता एकल चिकना हल्का स्लेटी पॉलिप।"
+   },
+   "why": {
+    "en": "A solitary inflamed polyp originating inside the maxillary antrum grows out through its ostium towards the larger posterior choanal space.",
+    "hi": "मैक्सिलरी साइनस के अंदर से बना एक अकेला पॉलिप बाहर निकलकर पीछे के चौड़े रास्ते में बढ़ जाता है।"
+   },
+   "confusedWith": ["nasal_polyps", "juvenile_angiofibroma", "inverted_papilloma"],
+   "next": {
+    "en": "Refer to ENT for CT paranasal sinuses and complete endoscopic surgical removal. Do not mistake for a vascular nasopharyngeal mass.",
+    "hi": "CT साइनस और एंडोस्कोपिक सर्जरी हेतु ईएनटी को रेफर करें। इसे संवहनी ट्यूमर (angiofibroma) से अलग पहचानना जरूरी है।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Chronic Rhinosinusitis / Nasal Polyps", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK499999/" }
+   ]
+  },
+  {
+   "id": "pus_middle_meatus",
+   "level": "core",
+   "label": { "en": "Pus in the middle meatus", "hi": "मिडिल मीटस में मवाद (Pus in middle meatus)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "pus", "side": "R", "at": "middle", "size": 0.45, "colour": "#e6d173" }
+   },
+   "story": {
+    "en": "Patient with 10 days of thick nasal discharge, facial pressure and fever worsening after an initial cold.",
+    "hi": "जुकाम के बाद 10 दिन से गाढ़ा रिसाव, चेहरे पर दबाव और दोबारा बढ़ता बुखार।"
+   },
+   "look": {
+    "en": "Thick yellow-green mucopurulent streak draining down the hiatus semilunaris from under the middle turbinate over erythematous oedematous mucosa.",
+    "hi": "लाल सूजी झिल्ली पर मिडिल टर्बिनेट के नीचे हायटस सेमिल्यूनारिस से बहती गाढ़ी पीली-हरी मवाद की धार।"
+   },
+   "why": {
+    "en": "The middle meatus receives drainage from the frontal, anterior ethmoid and maxillary sinuses, so ostiomeatal obstruction traps infected secretions.",
+    "hi": "फ्रंटल, एथमॉइड और मैक्सिलरी साइनस का निकास मिडिल मीटस में होता है; रुकावट होने पर मवाद यहीं दिखता है।"
+   },
+   "confusedWith": ["normal_nose", "nasal_polyps", "inverted_papilloma"],
+   "next": {
+    "en": "Assess for orbital or intracranial red flags (proptosis, diplopia, severe headache, altered sensorium). Follow local acute rhinosinusitis protocol.",
+    "hi": "आंख या मस्तिष्क की जटिलता (आंख बाहर आना, दोहरा दिखना, तेज सिरदर्द) तुरंत जांचें। स्थानीय साइनस प्रोटोकॉल अपनाएं।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Chronic Rhinosinusitis / Nasal Polyps", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK499999/" },
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/acute-rhinosinusitis.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "littles_area_bleed",
+   "level": "core",
+   "label": { "en": "Little's area bleed", "hi": "लिटिल एरिया से रक्तस्राव (Little's area bleed)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "bleed", "side": "R", "at": "anterior", "size": 0.35, "colour": "#c41e2e" }
+   },
+   "story": {
+    "en": "Patient with spontaneous anterior nosebleed from one nostril after dry air or nose picking.",
+    "hi": "सूखी हवा या नाक में उंगली करने के बाद एक नथुने से अचानक खून बहना।"
+   },
+   "look": {
+    "en": "Active ooze, raw crusted spot or prominent fragile arterial plexus on the anteroinferior septum just inside the nostril.",
+    "hi": "नथुने के ठीक भीतर आगे के निचले सेप्टम पर सक्रिय खून का रिसाव, पपड़ी या उभरी नाजुक नसें।"
+   },
+   "why": {
+    "en": "Four arterial branches meet superficially under fragile mucosa in Kiesselbach's plexus, making it vulnerable to drying and minor trauma.",
+    "hi": "कीसेलबैक प्लेक्सस (Kiesselbach's plexus) में चार धमनियों का जाल पतली झिल्ली के ठीक नीचे होने से आसानी से फट जाता है।"
+   },
+   "confusedWith": ["septal_perforation", "juvenile_angiofibroma", "septal_haematoma"],
+   "next": {
+    "en": "Sit upright leaning forward and pinch the soft lower nose continuously for 10 to 15 minutes. After clot clearance and topical anaesthetic/vasoconstrictor, cauterise ONE side only or use packing if persistent.",
+    "hi": "सीधा बैठाकर आगे झुकाएं और नाक के नरम निचले हिस्से को 10 से 15 मिनट लगातार दबाएं। रुकने न पर केवल एक तरफ कॉटरी (cautery) या पैकिंग करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Epistaxis", "year": 2020, "url": "https://pubmed.ncbi.nlm.nih.gov/31910111/" },
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/epistaxis.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "septal_haematoma",
+   "level": "core",
+   "label": { "en": "Septal haematoma", "hi": "सेप्टल हीमेटोमा (Septal haematoma)" },
+   "draw": {
+    "septum": 0.15,
+    "lesion": { "kind": "haematoma", "side": "both", "at": "anterior", "size": 0.78, "colour": "#7a2033" }
+   },
+   "story": {
+    "en": "Complete bilateral nasal blockage and aching nose 24 hours after blunt facial trauma or nasal fracture.",
+    "hi": "चेहरे या नाक पर चोट के 24 घंटे बाद दोनों नाक पूरी तरह बंद होना और दर्द।"
+   },
+   "look": {
+    "en": "Smooth, tense, boggy cherry-red or violaceous swelling bulging bilaterally from the anterior septum; feels soft and fluctuant on gentle probe (never force scope).",
+    "hi": "आगे के सेप्टम से दोनों तरफ उभरी हुई चिकनी, तनी, गहरी लाल या बैंगनी नरम सूजन।"
+   },
+   "why": {
+    "en": "Blood collects between the septal cartilage and its perichondrium, cutting off blood supply and risking necrosis, abscess and saddle-nose deformity.",
+    "hi": "सेप्टम कार्टिलेज और उसकी झिल्ली के बीच खून भरने से रक्त संचार रुक जाता है और सड़न या नाक धंसने (saddle nose) का खतरा होता है।"
+   },
+   "confusedWith": ["deviated_septum", "inferior_turbinate_hypertrophy", "littles_area_bleed"],
+   "next": {
+    "en": "Surgical emergency: refer immediately to ENT for incision, drainage and bilateral anterior nasal packing.",
+    "hi": "आपातकालीन स्थिति: तुरंत चीरा लगाकर खून निकालने और पैकिंग हेतु ईएनटी को रेफर करें।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/epistaxis.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "septal_perforation",
+   "level": "intermediate",
+   "label": { "en": "Septal perforation", "hi": "सेप्टल छेद (Septal perforation)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "perforation", "side": "both", "at": "anterior", "size": 0.45, "colour": "#2e2022" }
+   },
+   "story": {
+    "en": "Patient with crusting, recurrent minor bleeds and an audible whistle when breathing through the nose.",
+    "hi": "नाक में पपड़ी, हल्का खून आना और सांस लेते समय सीटी जैसी आवाज आना।"
+   },
+   "look": {
+    "en": "Direct through-and-through hole in the anterior nasal septum letting you see straight into the opposite nasal cavity; edges may be crusted.",
+    "hi": "आगे के सेप्टम में आर-पार छेद, जिससे दूसरी तरफ का नथुना साफ दिखता है; किनारों पर पपड़ी हो सकती है।"
+   },
+   "why": {
+    "en": "Loss of bilateral perichondrial blood supply from prior surgery, bilateral cautery, trauma, intranasal drugs or vasculitis causes cartilage breakdown.",
+    "hi": "सर्जरी, दोनों तरफ एक साथ कॉटरी, चोट, नशीले पदार्थों या वास्कुलाइटिस से कार्टिलेज नष्ट होकर छेद बना देती है।"
+   },
+   "confusedWith": ["littles_area_bleed", "deviated_septum"],
+   "next": {
+    "en": "Advise humidification, saline spray and nasal ointment. Take a careful drug, trauma and systemic history; refer to ENT for assessment and biopsy of irregular edges if cause is unclear.",
+    "hi": "नमी, सेलाइन स्प्रे और मरहम की सलाह दें। कारण स्पष्ट न हो तो बायोप्सी और जांच के लिए ईएनटी को रेफर करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Epistaxis", "year": 2020, "url": "https://pubmed.ncbi.nlm.nih.gov/31910111/" }
+   ]
+  },
+  {
+   "id": "inverted_papilloma",
+   "level": "advanced",
+   "label": { "en": "Inverted papilloma", "hi": "इनवर्टेड पैपिलोमा (Inverted papilloma)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "papilloma", "side": "R", "at": "middle", "size": 0.65, "colour": "#d4888f" }
+   },
+   "story": {
+    "en": "Middle-aged adult with progressive strictly unilateral nasal blockage, discharge and occasional epistaxis.",
+    "hi": "अधेड़ उम्र के मरीज में एक ही तरफ लगातार बढ़ती नाक की रुकावट, रिसाव और कभी-कभी खून।"
+   },
+   "look": {
+    "en": "Firm, fleshy pink-tan unilateral mass arising from the lateral nasal wall or middle meatus with a pebbled, mulberry-like papillary surface.",
+    "hi": "बाहरी दीवार या मिडिल मीटस से निकली ठोस, गुलाबी एकतरफा गांठ, जिसकी सतह शहतूत जैसी खुरदरी (papillary) होती है।"
+   },
+   "why": {
+    "en": "Benign locally aggressive sinonasal neoplasm that erodes adjacent bone, recurs if incompletely excised and carries risk of malignant transformation.",
+    "hi": "सौम्य लेकिन स्थानीय रूप से आक्रामक ट्यूमर, जो हड्डी को काट सकता है, दोबारा हो सकता है और कैंसर में बदल सकता है।"
+   },
+   "confusedWith": ["nasal_polyps", "antrochoanal_polyp", "nasopharyngeal_carcinoma"],
+   "next": {
+    "en": "Refer urgently to ENT for contrast CT/MRI and controlled endoscopic biopsy to exclude squamous cell carcinoma.",
+    "hi": "CT/MRI और नियंत्रित एंडोस्कोपिक बायोप्सी के लिए तुरंत ईएनटी को रेफर करें ताकि कैंसर की जांच हो सके।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "StatPearls", "title": "Chronic Rhinosinusitis / Nasal Polyps", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK499999/" }
+   ]
+  },
+  {
+   "id": "juvenile_angiofibroma",
+   "level": "advanced",
+   "label": { "en": "Juvenile nasopharyngeal angiofibroma", "hi": "जुवेनाइल एंजियोफाइब्रोमा (Juvenile angiofibroma)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "angiofibroma", "side": "R", "at": "nasopharynx", "size": 0.78, "colour": "#9e2a3b" }
+   },
+   "story": {
+    "en": "Adolescent male with recurrent heavy unilateral spontaneous nosebleeds and progressive nasal obstruction.",
+    "hi": "किशोर लड़के में बार-बार एक तरफ से अचानक तेज नाक से खून और बढ़ती रुकावट।"
+   },
+   "look": {
+    "en": "Smooth, lobulated, firm red-purple vascular mass filling the posterior nasal cavity and nasopharynx near the sphenopalatine foramen.",
+    "hi": "पिछली नाक और नेजोफेरिंक्स में भरा चिकना, गहरा लाल-बैंगनी, खून की नसों से भरपूर गोला।"
+   },
+   "why": {
+    "en": "Highly vascular benign tumour whose thin-walled vessels lack smooth muscle and therefore cannot constrict to stop bleeding.",
+    "hi": "अत्यधिक संवहनी ट्यूमर, जिसकी पतली नसों में सिकुड़ने वाली मांसपेशी नहीं होती, जिससे भयानक रक्तस्राव होता है।"
+   },
+   "confusedWith": ["antrochoanal_polyp", "adenoid_hypertrophy", "nasopharyngeal_carcinoma"],
+   "next": {
+    "en": "NEVER biopsy in clinic. Refer urgently to ENT for contrast CT/MRI and pre-operative embolisation planning.",
+    "hi": "क्लिनिक में बायोप्सी बिल्कुल न करें। CT/MRI और ऑपरेशन पूर्व एम्बोलाइजेशन (embolisation) योजना के लिए तुरंत ईएनटी को रेफर करें।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/epistaxis.json", "year": 2026 },
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Epistaxis", "year": 2020, "url": "https://pubmed.ncbi.nlm.nih.gov/31910111/" }
+   ]
+  },
+  {
+   "id": "nasopharyngeal_carcinoma",
+   "level": "advanced",
+   "label": { "en": "Nasopharyngeal carcinoma", "hi": "नेजोफेरिंजियल कार्सिनोमा (Nasopharyngeal carcinoma)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "npc_mass", "side": "R", "at": "nasopharynx", "size": 0.62, "colour": "#b86b6e" }
+   },
+   "story": {
+    "en": "Adult with painless neck lump, unilateral blocked ear (effusion) and occasional blood-stained nasal mucus.",
+    "hi": "वयस्क में बिना दर्द गर्दन की गांठ, एक कान का बंद होना (तरल) और कभी खून मिला कफ।"
+   },
+   "look": {
+    "en": "Asymmetric irregular, ulcerated or exophytic fleshy fullness obliterating the fossa of Rosenmuller behind the torus tubarius.",
+    "hi": "टोरस ट्यूबेरियस के पीछे फोसा ऑफ रोसेनमुलर को भरता हुआ असमान, खुरदरा या छालेदार मांसल उभार।"
+   },
+   "why": {
+    "en": "Malignancy arising in the pharyngeal recess blocks the Eustachian tube early and spreads readily to upper cervical lymph nodes.",
+    "hi": "इस हिस्से का कैंसर जल्दी ही यूस्टेशियन ट्यूब बंद कर देता है और गर्दन की लसीका ग्रंथियों (lymph nodes) में फैलता है।"
+   },
+   "confusedWith": ["adenoid_hypertrophy", "juvenile_angiofibroma", "antrochoanal_polyp"],
+   "next": {
+    "en": "Urgent ENT oncology referral for guided biopsy, MRI/CT staging and full cranial nerve exam. Always scope the nasopharynx in an adult with unilateral middle-ear effusion.",
+    "hi": "बायोप्सी, MRI/CT स्टेजिंग और क्रेनियल नर्व जांच के लिए तुरंत ईएनटी को रेफर करें। वयस्क में एकतरफा कान के तरल में नेजोफेरिंक्स जरूर देखें।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: kb/clinical-protocols/epistaxis.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "adenoid_hypertrophy",
+   "level": "core",
+   "label": { "en": "Adenoid hypertrophy", "hi": "एडिनॉइड हाइपरट्रॉफी (Adenoid hypertrophy)" },
+   "draw": {
+    "septum": 0,
+    "lesion": { "kind": "adenoid", "side": "both", "at": "nasopharynx", "size": 0.68, "colour": "#e0a0a6" }
+   },
+   "story": {
+    "en": "Child with mouth breathing, snoring, nasal speech and recurrent middle-ear effusions.",
+    "hi": "मुंह से सांस लेना, खर्राटे, नाक से बोलना और बार-बार कान में तरल की समस्या वाला बच्चा।"
+   },
+   "look": {
+    "en": "Symmetric lobulated pink lymphoid pad descending from the posterosuperior nasopharyngeal roof with vertical grooves, narrowing the posterior choanae.",
+    "hi": "नेजोफेरिंक्स की ऊपरी पिछली छत से लटकता दोनों तरफ बराबर गुलाबी ऊतक (lymphoid tissue) जो पिछले रास्ते को संकरा करता है।"
+   },
+   "why": {
+    "en": "Physiological or infection-driven enlargement of nasopharyngeal lymphoid tissue narrows the airway and blocks Eustachian tube drainage.",
+    "hi": "संक्रमण या स्वाभाविक वृद्धि से यह ऊतक बड़ा होकर सांस और यूस्टेशियन ट्यूब दोनों का रास्ता रोकता है।"
+   },
+   "confusedWith": ["nasopharyngeal_carcinoma", "juvenile_angiofibroma", "antrochoanal_polyp"],
+   "next": {
+    "en": "Assess sleep-disordered breathing and hearing. Consider intranasal steroid trial or ENT referral for adenoidectomy; suspicious asymmetric adult tissue needs biopsy.",
+    "hi": "नींद में सांस की दिक्कत और सुनने की जांच करें। स्टेरॉयड स्प्रे या सर्जरी पर विचार करें। वयस्क में असमान दिखे तो बायोप्सी कराएं।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Otitis Media with Effusion (Update)", "year": 2016, "url": "https://doi.org/10.1177/0194599815623467" }
+   ]
+  }
+ ],
+ "larynx": [
+  {
+   "id": "normal_larynx",
+   "level": "core",
+   "label": { "en": "Normal larynx (breathing and phonation)", "hi": "सामान्य लैरिंक्स (Normal larynx)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "none",
+    "mucosalWave": "normal",
+    "lesion": null,
+    "redness": 0.08,
+    "oedema": 0
+   },
+   "voice": { "en": "Clear, steady voice with effortless pitch change.", "hi": "साफ, स्थिर आवाज और आसानी से बदलता सुर।" },
+   "story": {
+    "en": "Routine flexible laryngoscopy showing symmetrical airway opening and crisp glottic closure.",
+    "hi": "सामान्य जांच जिसमें सांस लेते समय दोनों कॉर्ड्स बराबर खुलती हैं और बोलते समय पूरी बंद होती हैं।"
+   },
+   "look": {
+    "en": "Smooth pearly-white straight true vocal folds. Wide symmetric V-shape on breathing; complete midline closure with normal mucosal wave on sustained 'ee'. (Clinic view: patient's right is on viewer's left.)",
+    "hi": "चिकनी मोती जैसी सफेद सीधी कॉर्ड्स। सांस लेते समय चौड़ा V आकार; 'ई' कहने पर बीच में पूरा बंद होना और सामान्य लहर (mucosal wave)। (क्लिनिक दृश्य: मरीज का दायां स्क्रीन के बाएं ओर।)"
+   },
+   "why": {
+    "en": "Intact vagal branches and pliable superficial lamina propria allow free abduction for breathing and smooth vibration for voice.",
+    "hi": "स्वस्थ नसें और लचीली झिल्ली सांस के लिए पूरा खुलना और आवाज के लिए सामान्य कंपन संभव बनाती हैं।"
+   },
+   "confusedWith": ["sln_palsy", "acute_laryngitis"],
+   "next": {
+    "en": "Reassure the patient and document normal bilateral movement and mucosal health.",
+    "hi": "दोनों तरफ सामान्य गति दर्ज करें और मरीज को आश्वस्त करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Functional Voice Disorders", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK545233/" }
+   ]
+  },
+  {
+   "id": "left_rln_palsy",
+   "level": "core",
+   "label": { "en": "Left recurrent laryngeal nerve palsy", "hi": "बाईं रिकरेंट लेरिंजियल नस पक्षाघात (Left RLN palsy)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "paramedian", "phon": "fixed" },
+    "gap": "incomplete",
+    "mucosalWave": "normal",
+    "lesion": null,
+    "redness": 0.1,
+    "oedema": 0
+   },
+   "voice": { "en": "Breathy, weak, hoarse voice; weak cough; vocal fatigue.", "hi": "हवा भरी कमजोर भारी आवाज और कमजोर खांसी।" },
+   "story": {
+    "en": "Adult with sudden hoarseness after thoracic or thyroid surgery, or persistent unexplained dysphonia in a smoker.",
+    "hi": "छाती या थायरॉयड सर्जरी के बाद अचानक आवाज बैठना, या धूम्रपान करने वाले में बिना कारण लंबी खराश।"
+   },
+   "look": {
+    "en": "Patient's LEFT cord (viewer's right in clinic view) stays fixed in the paramedian position during breathing and phonation; right cord moves normally to compensate.",
+    "hi": "मरीज की बाईं कॉर्ड (क्लिनिक स्क्रीन पर दाईं ओर) सांस और बोलने में पैरामीडियन (paramedian) स्थिति में रुकी रहती है; दाईं कॉर्ड सामान्य हिलती है।"
+   },
+   "why": {
+    "en": "The left RLN loops beneath the aortic arch (longer intrathoracic course), making it prone to chest, neck and mediastinal injury; intact SLN keeps the cord near midline.",
+    "hi": "बाईं नस छाती में एओर्टिक आर्च के नीचे लंबा रास्ता तय करती है, इसलिए ज्यादा चोटग्रस्त होती है।"
+   },
+   "confusedWith": ["right_rln_palsy", "sln_palsy", "bilateral_abductor_palsy"],
+   "next": {
+    "en": "Image the entire course of the left vagus and RLN from skull base to aortic arch (CT neck and chest) if cause is unknown. Refer to ENT and speech therapy; check swallow safety.",
+    "hi": "कारण अज्ञात हो तो खोपड़ी के आधार से छाती तक CT कराएं। ईएनटी व स्पीच थेरेपी को रेफर करें और निगलने की सुरक्षा जांचें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "right_rln_palsy",
+   "level": "core",
+   "label": { "en": "Right recurrent laryngeal nerve palsy", "hi": "दाईं रिकरेंट लेरिंजियल नस पक्षाघात (Right RLN palsy)" },
+   "draw": {
+    "cordR": { "rest": "paramedian", "phon": "fixed" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "incomplete",
+    "mucosalWave": "normal",
+    "lesion": null,
+    "redness": 0.1,
+    "oedema": 0
+   },
+   "voice": { "en": "Breathy, weak voice with reduced loudness and coughing on liquids.", "hi": "कमजोर हवादार आवाज और पानी पीने पर खांसी आना।" },
+   "story": {
+    "en": "Hoarseness beginning after right-sided thyroid, neck or subclavian procedure, or apical lung pathology.",
+    "hi": "दाईं तरफ की थायरॉयड या गर्दन की सर्जरी के बाद आवाज बैठना।"
+   },
+   "look": {
+    "en": "Patient's RIGHT cord (viewer's left in clinic view) remains fixed paramedian while the left cord abducts and adducts normally.",
+    "hi": "मरीज की दाईं कॉर्ड (क्लिनिक स्क्रीन पर बाईं ओर) पैरामीडियन स्थिति में रुकी रहती है; बाईं कॉर्ड सामान्य काम करती है।"
+   },
+   "why": {
+    "en": "Loss of right RLN paralyses all right intrinsic muscles except cricothyroid, leaving the cord near midline with lost abduction.",
+    "hi": "दाईं RLN खराब होने से क्राइकोथायरॉयड को छोड़कर सभी मांसपेशियां रुक जाती हैं।"
+   },
+   "confusedWith": ["left_rln_palsy", "sln_palsy", "bilateral_abductor_palsy"],
+   "next": {
+    "en": "If no known surgical cause, arrange CT neck and upper chest (skull base to right subclavian artery). Refer to ENT and speech therapy; assess aspiration risk.",
+    "hi": "सर्जरी का इतिहास न हो तो गर्दन व ऊपरी छाती का CT कराएं। ईएनटी रेफर करें और निगलने में खतरे की जांच करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "bilateral_abductor_palsy",
+   "level": "core",
+   "label": { "en": "Bilateral abductor palsy", "hi": "दोनों तरफ एब्डक्टर पक्षाघात (Bilateral abductor palsy)" },
+   "draw": {
+    "cordR": { "rest": "paramedian", "phon": "fixed" },
+    "cordL": { "rest": "paramedian", "phon": "fixed" },
+    "gap": "posterior",
+    "mucosalWave": "normal",
+    "lesion": null,
+    "redness": 0.12,
+    "oedema": 0
+   },
+   "voice": { "en": "Often surprisingly near-normal voice, but loud inspiratory stridor.", "hi": "आवाज अक्सर लगभग सामान्य रहती है, लेकिन सांस अंदर लेते समय तेज घरघराहट (stridor) होती है।" },
+   "story": {
+    "en": "Patient after total thyroidectomy with worsening breathlessness and noisy inspiration, especially during a mild cold.",
+    "hi": "पूरी थायरॉयड सर्जरी के बाद बढ़ती सांस फूलना और सांस अंदर लेते समय तेज आवाज।"
+   },
+   "look": {
+    "en": "Both true vocal folds lie fixed near the midline (median or paramedian) with only a tiny narrow slit between them during inspiration.",
+    "hi": "दोनों कॉर्ड्स बीच की रेखा के बहुत पास रुकी रहती हैं और सांस लेने में केवल बहुत संकरा रास्ता बचता है।"
+   },
+   "why": {
+    "en": "Injury to both RLNs paralyses both posterior cricoarytenoid abductors while intact cricothyroids pull both cords close to midline.",
+    "hi": "दोनों RLN खराब होने से कॉर्ड्स को खोलने वाली मांसपेशियां रुक जाती हैं और सांस का रास्ता बहुत संकरा हो जाता है।"
+   },
+   "confusedWith": ["left_rln_palsy", "right_rln_palsy", "supraglottitis"],
+   "next": {
+    "en": "Airway emergency risk: keep upright with oxygen, call senior ENT and anaesthesia immediately, avoid sedation and plan controlled airway security (intubation/tracheostomy).",
+    "hi": "आपातकालीन खतरा: सीधा बैठाएं, ऑक्सीजन दें और तुरंत वरिष्ठ ईएनटी व एनेस्थीसिया टीम को बुलाएं। बेहोश करने वाली दवा न दें।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: surgx/protocols/ent-stridor-airway.json", "year": 2026 },
+    { "org": "DAS", "title": "Awake Tracheal Intubation Guidelines", "year": 2020, "url": "https://pubmed.ncbi.nlm.nih.gov/31729018/" }
+   ]
+  },
+  {
+   "id": "sln_palsy",
+   "level": "advanced",
+   "label": { "en": "Superior laryngeal nerve palsy", "hi": "सुपीरियर लेरिंजियल नस पक्षाघात (SLN palsy)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "incomplete",
+    "mucosalWave": "reduced",
+    "lesion": null,
+    "redness": 0.08,
+    "oedema": 0
+   },
+   "voice": { "en": "Loss of high pitch, weak projection and vocal fatigue (often subtle in conversation).", "hi": "ऊंचा सुर न निकलना, आवाज की ताकत कम होना और जल्दी थकना।" },
+   "story": {
+    "en": "Singer or teacher after thyroidectomy who can speak normally but can no longer reach high notes.",
+    "hi": "थायरॉयड सर्जरी के बाद सामान्य बोल सकने वाला गायक या शिक्षक, जो ऊंचे सुर नहीं लगा पाता।"
+   },
+   "look": {
+    "en": "Subtle at rest; during a low-to-high pitch glide, the affected cord looks slightly shorter and lower with bowing, creating an oblique glottis with the posterior commissure rotated towards the paralysed side.",
+    "hi": "आराम में लगभग सामान्य; ऊंची आवाज करने पर कमजोर कॉर्ड थोड़ी छोटी व ढीली दिखती है और पिछला हिस्सा प्रभावित तरफ घूम जाता है।"
+   },
+   "why": {
+    "en": "External branch SLN injury paralyses the cricothyroid muscle so it cannot tense and lengthen the affected fold; the intact opposite muscle pulls asymmetrically.",
+    "hi": "SLN चोट से क्राइकोथायरॉयड मांसपेशी कॉर्ड को खींचकर तान नहीं पाती, जिससे दूसरी तरफ की मांसपेशी ग्लोटिस को तिरछा कर देती है।"
+   },
+   "confusedWith": ["normal_larynx", "left_rln_palsy", "right_rln_palsy"],
+   "next": {
+    "en": "Confirm with pitch-glide exam and videostroboscopy; refer to ENT and specialist voice therapy.",
+    "hi": "पिच ग्लाइड और स्ट्रोबोस्कोपी से पुष्टि करें तथा ईएनटी व वॉयस थेरेपी को रेफर करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "vocal_nodules",
+   "level": "core",
+   "label": { "en": "Vocal fold nodules", "hi": "वोकल कॉर्ड नोड्यूल (Vocal fold nodules)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "hourglass",
+    "mucosalWave": "reduced",
+    "lesion": { "kind": "nodules", "side": "both", "at": "junction-ant-mid", "size": 0.28, "colour": "#ede8df" },
+    "redness": 0.14,
+    "oedema": 0.15
+   },
+   "voice": { "en": "Raspy, breathy voice worse at the end of a long speaking day; pitch breaks.", "hi": "ज्यादा बोलने के बाद दिन के अंत में फटी व हवादार आवाज।" },
+   "story": {
+    "en": "School teacher, singer or call-centre worker with months of fluctuating hoarseness after heavy voice use.",
+    "hi": "शिक्षक, गायक या लगातार बोलने वाले व्यक्ति में कई महीनों से उतार-चढ़ाव वाली खराश।"
+   },
+   "look": {
+    "en": "Small, bilateral, symmetric pale-white smooth bumps exactly at the junction of the anterior third and posterior two-thirds of both folds, leaving an hourglass gap on phonation.",
+    "hi": "दोनों कॉर्ड्स पर आगे के एक-तिहाई और पीछे के दो-तिहाई जोड़ पर बराबर छोटी सफेद गांठें, जो बोलते समय रेतघड़ी जैसा गैप (hourglass gap) छोड़ती हैं।"
+   },
+   "why": {
+    "en": "Repeated collision force at the midpoint of the membranous vocal fold causes localised benign callus thickening.",
+    "hi": "कॉर्ड के बीच के हिस्से में बार-बार टकराव से त्वचा जैसी मोटी गांठ बन जाती है।"
+   },
+   "confusedWith": ["vocal_polyp", "vocal_cyst", "reinke_oedema"],
+   "next": {
+    "en": "First-line treatment is voice therapy, hydration and reducing phonotrauma; surgery is rarely required if therapy is followed.",
+    "hi": "पहला इलाज वॉयस थेरेपी, पर्याप्त पानी और आवाज का आराम है। सर्जरी की जरूरत बहुत कम पड़ती है।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "vocal_polyp",
+   "level": "core",
+   "label": { "en": "Vocal fold polyp", "hi": "वोकल कॉर्ड पॉलिप (Vocal fold polyp)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "hourglass",
+    "mucosalWave": "reduced",
+    "lesion": { "kind": "polyp", "side": "R", "at": "junction-ant-mid", "size": 0.42, "colour": "#d97378" },
+    "redness": 0.22,
+    "oedema": 0.2
+   },
+   "voice": { "en": "Persistent hoarse, breathy or diplophonic voice often after a single shout.",
+   "hi": "तेज चिल्लाने या जोर लगाने के बाद लगातार भारी या दोहरी (diplophonic) आवाज।" },
+   "story": {
+    "en": "Coach or parent whose hoarseness began abruptly after shouting at a match and has persisted for months.",
+    "hi": "तेज चिल्लाने के तुरंत बाद शुरू हुई खराश जो महीनों से ठीक नहीं हुई।"
+   },
+   "look": {
+    "en": "Solitary unilateral smooth translucent or dark-red haemorrhagic swelling on the free edge near the anterior-middle junction, sometimes floppy between folds.",
+    "hi": "कॉर्ड के किनारे पर आगे-मध्य जोड़ के पास एक अकेली चिकनी पारदर्शी या गहरी लाल गांठ।"
+   },
+   "why": {
+    "en": "Acute high-pressure phonotrauma ruptures superficial capillaries and leads to focal fluid or blood-filled mucosal swelling.",
+    "hi": "अचानक जोर से बोलने पर छोटी नस फट जाती है और तरल या खून भरकर पॉलिप बन जाता है।"
+   },
+   "confusedWith": ["vocal_nodules", "vocal_cyst", "glottic_carcinoma"],
+   "next": {
+    "en": "Refer to ENT for stroboscopy and voice therapy; persistent symptomatic polyps commonly require microlaryngoscopic excision.",
+    "hi": "स्ट्रोबोस्कोपी और वॉयस थेरेपी के लिए ईएनटी को रेफर करें। न ठीक होने पर माइक्रोलैरिंजियल सर्जरी की जा सकती है।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "reinke_oedema",
+   "level": "core",
+   "label": { "en": "Reinke oedema", "hi": "रींके इडीमा (Reinke oedema)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "none",
+    "mucosalWave": "normal",
+    "lesion": { "kind": "diffuse_oedema", "side": "both", "at": "middle", "size": 0.58, "colour": "#e6d8cc" },
+    "redness": 0.18,
+    "oedema": 0.9
+   },
+   "voice": { "en": "Deep, husky, gravelly low-pitched voice.", "hi": "बहुत गहरी, भारी और खुरदरी नीची आवाज।" },
+   "story": {
+    "en": "Long-term heavy smoker with slowly deepening gravelly voice over years.",
+    "hi": "लंबे समय से धूम्रपान करने वाले व्यक्ति की सालों में धीरे-धीरे भारी और गहरी हुई आवाज।"
+   },
+   "look": {
+    "en": "Diffuse, bilateral, pale translucent gelatinous ballooning along the full length of both membranous vocal folds, wobbling during breathing.",
+    "hi": "दोनों कॉर्ड्स की पूरी लंबाई में फैली हल्की पारदर्शी जेली जैसी सूजन जो सांस लेते समय हिलती दिखती है।"
+   },
+   "why": {
+    "en": "Chronic irritation from tobacco smoke, reflux and voice strain fills the superficial lamina propria (Reinke space) with watery fluid.",
+    "hi": "तंबाकू के धुएं, एसिड रिफ्लक्स और आवाज पर जोर से कॉर्ड की ऊपरी परत में पानी भर जाता है।"
+   },
+   "confusedWith": ["vocal_nodules", "acute_laryngitis", "vocal_polyp"],
+   "next": {
+    "en": "Strongly advise smoking cessation and reflux/voice care; severe bulky oedema risking airway narrowing or unimproved voice requires ENT review.",
+    "hi": "धूम्रपान बंद करने की सख्त सलाह दें और रिफ्लक्स का इलाज करें। गंभीर सूजन या सांस की दिक्कत पर ईएनटी को रेफर करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "vocal_cyst",
+   "level": "intermediate",
+   "label": { "en": "Intracordal vocal fold cyst", "hi": "वोकल कॉर्ड सिस्ट (Vocal fold cyst)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "hourglass",
+    "mucosalWave": "absent",
+    "lesion": { "kind": "cyst", "side": "L", "at": "junction-ant-mid", "size": 0.32, "colour": "#f2ebc2" },
+    "redness": 0.12,
+    "oedema": 0.1
+   },
+   "voice": { "en": "Persistent hoarseness and pitch loss that does not settle with voice rest alone.", "hi": "लगातार भारी आवाज जो केवल आराम से ठीक नहीं होती।" },
+   "story": {
+    "en": "Patient diagnosed previously with 'nodules' whose voice failed to improve after 8 weeks of speech therapy.",
+    "hi": "पहले नोड्यूल बताए गए मरीज जिसकी आवाज 8 हफ्ते वॉयस थेरेपी के बाद भी नहीं सुधरी।"
+   },
+   "look": {
+    "en": "Smooth yellowish-white rounded submucosal fullness inside one fold with an absent or sharply reduced mucosal wave directly over the lesion on stroboscopy.",
+    "hi": "एक कॉर्ड के अंदर चिकना पीला-सफेद गोल उभार। स्ट्रोबोस्कोपी में इसके ठीक ऊपर की लहर रुक या बहुत कम हो जाती है।"
+   },
+   "why": {
+    "en": "Blocked mucous gland or trapped epithelial cells form a tethered fluid-filled sac below the mucosal cover.",
+    "hi": "बंद ग्रंथि या फंसी कोशिकाएं झिल्ली के नीचे तरल भरी थैली (cyst) बनाती हैं, जो कंपन को रोकती है।"
+   },
+   "confusedWith": ["vocal_nodules", "vocal_polyp"],
+   "next": {
+    "en": "Refer to ENT voice specialist for videostroboscopy; definitive care is careful microlaryngoscopic enucleation followed by voice therapy.",
+    "hi": "वीडियोस्ट्रोबोस्कोपी और आगे की सर्जरी हेतु ईएनटी आवाज विशेषज्ञ को रेफर करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Functional Voice Disorders", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK545233/" }
+   ]
+  },
+  {
+   "id": "contact_granuloma",
+   "level": "intermediate",
+   "label": { "en": "Posterior contact granuloma", "hi": "पोस्टीरियर कॉन्टैक्ट ग्रेन्युलोमा (Contact granuloma)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "none",
+    "mucosalWave": "normal",
+    "lesion": { "kind": "granuloma", "side": "R", "at": "posterior", "size": 0.4, "colour": "#cf6767" },
+    "redness": 0.35,
+    "oedema": 0.25
+   },
+   "voice": { "en": "Low throat ache, frequent throat clearing and mild huskiness.", "hi": "गले में हल्का दर्द, बार-बार गला साफ करना और हल्की खराश।" },
+   "story": {
+    "en": "Patient with chronic reflux and throat clearing, or persistent sore voice weeks after endotracheal intubation.",
+    "hi": "लंबे समय से एसिडिटी वाले मरीज या सांस की नली (intubation) लगने के हफ्तों बाद गले में चुभन और आवाज बदलाव।"
+   },
+   "look": {
+    "en": "Smooth pink-red or pale fleshy bilobed mass anchored posteriorly over the vocal process of the arytenoid; membranous folds remain clear.",
+    "hi": "पिछले हिस्से में एरिटिनॉइड के ऊपर गुलाबी-लाल मांसल उभार; आगे की कॉर्ड्स साफ रहती हैं।"
+   },
+   "why": {
+    "en": "Direct trauma from an intubation tube or forceful arytenoid slamming combined with acid reflux prevents mucosal healing.",
+    "hi": "ट्यूब की चोट या बार-बार जोर से टकराने और एसिड की जलन से पिछला हिस्सा भर नहीं पाता।"
+   },
+   "confusedWith": ["glottic_carcinoma", "lpr_reflux", "papillomatosis"],
+   "next": {
+    "en": "Start reflux control and voice therapy first (high recurrence after simple excision). Biopsy only if atypical or unresponsive to exclude neoplasm.",
+    "hi": "पहले एसिड नियंत्रण और वॉयस थेरेपी शुरू करें। असामान्य या ठीक न होने पर कैंसर जांचने हेतु बायोप्सी करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "papillomatosis",
+   "level": "advanced",
+   "label": { "en": "Recurrent respiratory papillomatosis", "hi": "रेकरेंट रेस्पिरेटरी पैपिलोमैटोसिस (Papillomatosis)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "incomplete",
+    "mucosalWave": "reduced",
+    "lesion": { "kind": "papilloma", "side": "both", "at": "anterior", "size": 0.56, "colour": "#e6b8b8" },
+    "redness": 0.25,
+    "oedema": 0.2
+   },
+   "voice": { "en": "Progressive hoarseness, weak cry in children, and risk of stridor.", "hi": "बच्चों में कमजोर रोना, बढ़ती खराश और सांस में घरघराहट का खतरा।" },
+   "story": {
+    "en": "Child or young adult with steadily worsening hoarseness and exertional noisy breathing.",
+    "hi": "बच्चे या युवा में लगातार बढ़ती खराश और चलने-फिरने पर सांस में आवाज।"
+   },
+   "look": {
+    "en": "Multiple pale-pink warty grape-like or cauliflower clusters studded with tiny red capillary dots across the vocal folds and anterior commissure.",
+    "hi": "कॉर्ड्स और अगले जोड़ पर लाल बारीक बिंदुओं से भरी गुलाबी अंगूर या फूलगोभी जैसी कई मस्सेदार गांठें।"
+   },
+   "why": {
+    "en": "Human papillomavirus (commonly types 6 and 11) causes recurrent benign epithelial growths that can narrow the airway.",
+    "hi": "वायरस (HPV) से बार-बार उगने वाली मस्से जैसी गांठें सांस के रास्ते को संकरा कर सकती हैं।"
+   },
+   "confusedWith": ["glottic_carcinoma", "leukoplakia", "vocal_polyp"],
+   "next": {
+    "en": "Refer promptly to ENT for airway assessment, tissue diagnosis and controlled microsurgical debulking. Urgent airway review if stridor is present.",
+    "hi": "वायुमार्ग जांच, बायोप्सी और सर्जरी हेतु तुरंत ईएनटी को रेफर करें। घरघराहट हो तो आपातकालीन जांच करें।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "leukoplakia",
+   "level": "core",
+   "label": { "en": "Vocal fold leukoplakia", "hi": "वोकल कॉर्ड ल्यूकोप्लाकिया (Vocal fold leukoplakia)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "incomplete",
+    "mucosalWave": "reduced",
+    "lesion": { "kind": "plaque", "side": "R", "at": "middle", "size": 0.45, "colour": "#f2efe9" },
+    "redness": 0.25,
+    "oedema": 0.1
+   },
+   "voice": { "en": "Persistent rough hoarseness not clearing after 4 weeks.", "hi": "4 हफ्ते से ज्यादा समय से बनी खुरदरी भारी आवाज।" },
+   "story": {
+    "en": "Older smoker with 6 weeks of painless progressive hoarseness and no recent infection.",
+    "hi": "धूम्रपान करने वाले बुजुर्ग में बिना दर्द और बिना जुकाम के 6 हफ्ते से बढ़ती खराश।"
+   },
+   "look": {
+    "en": "Adherent flat or raised chalk-white keratin plaque sitting on the superior or free edge of the true vocal fold; surrounding cord may still move.",
+    "hi": "कॉर्ड की ऊपरी या मुक्त सतह पर चिपका हुआ सफेद चकता। बाकी कॉर्ड अभी हिल सकती है।"
+   },
+   "why": {
+    "en": "Chronic tobacco or reflux injury induces abnormal keratinisation ranging from benign keratosis to high-grade dysplasia or early carcinoma.",
+    "hi": "तंबाकू या जलन से झिल्ली में असामान्य सफेदी आती है जो शुरुआती कैंसर (dysplasia) हो सकती है।"
+   },
+   "confusedWith": ["glottic_carcinoma", "vocal_nodules", "acute_laryngitis"],
+   "next": {
+    "en": "Urgent ENT referral for stroboscopy and microlaryngoscopy with biopsy (cannot exclude malignancy by eye alone). Advise stopping tobacco and alcohol.",
+    "hi": "बायोप्सी के लिए तुरंत ईएनटी को रेफर करें क्योंकि केवल देखकर कैंसर को बाहर नहीं किया जा सकता। तंबाकू व शराब बंद करने की सलाह दें।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "glottic_carcinoma",
+   "level": "core",
+   "label": { "en": "Glottic carcinoma", "hi": "ग्लोटिक कार्सिनोमा (Glottic carcinoma)" },
+   "draw": {
+    "cordR": { "rest": "paramedian", "phon": "fixed" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "incomplete",
+    "mucosalWave": "absent",
+    "lesion": { "kind": "mass", "side": "R", "at": "anterior", "size": 0.62, "colour": "#bf5459" },
+    "redness": 0.55,
+    "oedema": 0.35
+   },
+   "voice": { "en": "Persistent worsening hoarseness; later dysphagia, pain or stridor.", "hi": "लगातार बढ़ती भारी आवाज; बाद में निगलने में दर्द या सांस की दिक्कत।" },
+   "story": {
+    "en": "Heavy smoker with 8 weeks of persistent hoarseness, occasional blood-streaked sputum and earache.",
+    "hi": "धूम्रपान करने वाले मरीज में 8 हफ्ते से लगातार खराश, कभी खून मिला बलगम और कान में दर्द।"
+   },
+   "look": {
+    "en": "Irregular, exophytic or ulcerated rough friable mass involving the true vocal fold with absent mucosal wave and often reduced or fixed cord mobility.",
+    "hi": "कॉर्ड पर अनियमित, खुरदरी या छालेदार मांसल गांठ, जिस पर कंपन लहर गायब है और कॉर्ड की गति कम या रुक गई है।"
+   },
+   "why": {
+    "en": "Squamous cell carcinoma invades the vocal ligament and thyroarytenoid muscle, stiffening and fixing the affected fold.",
+    "hi": "कैंसर अंदर की परत और मांसपेशी में घुसकर कॉर्ड को कड़ा और स्थिर (fixed) कर देता है।"
+   },
+   "confusedWith": ["leukoplakia", "papillomatosis", "contact_granuloma"],
+   "next": {
+    "en": "Urgent cancer-pathway ENT referral for direct laryngoscopy, biopsy and CT neck/chest staging. Check for stridor or airway compromise.",
+    "hi": "तुरंत कैंसर-जांच मार्ग से ईएनटी को रेफर करें (बायोप्सी और CT स्टेजिंग)। सांस में घरघराहट जरूर जांचें।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "acute_laryngitis",
+   "level": "core",
+   "label": { "en": "Acute laryngitis", "hi": "एक्यूट लैरिंजाइटिस (Acute laryngitis)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "none",
+    "mucosalWave": "reduced",
+    "lesion": null,
+    "redness": 0.8,
+    "oedema": 0.45
+   },
+   "voice": { "en": "Sudden hoarse, strained or whispered voice lasting under 2 weeks.", "hi": "अचानक भारी, फंसी हुई या फुसफुसाती आवाज जो 2 हफ्ते से कम रहे।" },
+   "story": {
+    "en": "Adult with sore throat, runny nose and hoarseness starting 4 days ago during a viral cold.",
+    "hi": "वायरल जुकाम और गले की खराश के साथ 4 दिन से बैठी हुई आवाज।"
+   },
+   "look": {
+    "en": "Diffusely erythematous, mildly swollen symmetrical vocal folds with sticky clear mucus strands; normal bilateral mobility and no discrete mass.",
+    "hi": "दोनों कॉर्ड्स एक जैसी लाल और हल्की सूजी हुई, ऊपर हल्का चिपचिपा कफ। दोनों की गति सामान्य और कोई गांठ नहीं।"
+   },
+   "why": {
+    "en": "Viral mucosal inflammation thickens the vibrating edges and increases mass, lowering pitch and dampening the mucosal wave.",
+    "hi": "वायरल सूजन से कॉर्ड्स के किनारे भारी हो जाते हैं और आवाज बैठ जाती है।"
+   },
+   "confusedWith": ["lpr_reflux", "reinke_oedema", "leukoplakia"],
+   "next": {
+    "en": "Advise voice rest (avoid shouting and prolonged whispering), steam/hydration and analgesia. Antibiotics are not indicated for routine viral laryngitis; review if hoarseness lasts beyond 4 weeks.",
+    "hi": "आवाज को आराम दें (चिल्लाने व फुसफुसाने से बचें), पानी व भाप लें। साधारण वायरल केस में एंटीबायोटिक नहीं दें। 4 हफ्ते से ज्यादा रहे तो दोबारा जांचें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StatPearls", "title": "Acute Laryngitis", "year": 2023, "url": "https://www.ncbi.nlm.nih.gov/books/NBK557611/" },
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "lpr_reflux",
+   "level": "core",
+   "label": { "en": "Laryngopharyngeal reflux changes", "hi": "रिफ्लक्स से गले के बदलाव (LPR changes)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "none",
+    "mucosalWave": "normal",
+    "lesion": null,
+    "redness": 0.48,
+    "oedema": 0.42
+   },
+   "voice": { "en": "Intermittent morning huskiness, frequent throat clearing and sensation of lump in throat.", "hi": "सुबह भारी आवाज, बार-बार गला साफ करना और गले में गांठ का एहसास।" },
+   "story": {
+    "en": "Adult with chronic cough, throat clearing and post-nasal drip sensation without classic heartburn.",
+    "hi": "बिना सीने की जलन के लंबे समय से खांसी, गला साफ करना और गले में बलगम अटकने जैसा लगना।"
+   },
+   "look": {
+    "en": "Posterior commissure thickening (cobblestoning/pachydermia), erythema over both arytenoids and mild postcricoid oedema; anterior true cords remain smooth.",
+    "hi": "पिछले हिस्से में लालिमा, मोटाई (cobblestoning) और एरिटिनॉइड पर हल्की सूजन। आगे की कॉर्ड्स चिकनी रहती हैं।"
+   },
+   "why": {
+    "en": "Stomach acid and pepsin reaching the posterior larynx irritate the delicate mucosa where protection is weakest.",
+    "hi": "पेट का एसिड और पेप्सिन लैरिंक्स के पिछले नाजुक हिस्से को जलाकर सूजन पैदा करते हैं।"
+   },
+   "confusedWith": ["acute_laryngitis", "contact_granuloma", "normal_larynx"],
+   "next": {
+    "en": "Do not diagnose from appearance alone (findings are non-specific). Trial lifestyle measures (avoid late meals, caffeine and lying flat soon after eating) and exclude red flags before empiric therapy.",
+    "hi": "केवल देखने से निदान न करें। जीवनशैली सुधारें (देर रात खाना व तुरंत लेटना रोकें) और गंभीर कारणों को बाहर करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "AAO-HNSF", "title": "Clinical Practice Guideline: Hoarseness (Dysphonia) (Update)", "year": 2018, "url": "https://pubmed.ncbi.nlm.nih.gov/29494321/" }
+   ]
+  },
+  {
+   "id": "laryngomalacia",
+   "level": "intermediate",
+   "label": { "en": "Laryngomalacia", "hi": "लैरिंजोमलेशिया (Laryngomalacia)" },
+   "draw": {
+    "cordR": { "rest": "abducted", "phon": "adducts" },
+    "cordL": { "rest": "abducted", "phon": "adducts" },
+    "gap": "none",
+    "mucosalWave": "normal",
+    "lesion": { "kind": "omega_collapse", "side": "both", "at": "posterior", "size": 0.65, "colour": "#e3a6a6" },
+    "redness": 0.14,
+    "oedema": 0.35
+   },
+   "voice": { "en": "Normal cry with high-pitched inspiratory stridor worse when feeding, crying or supine.", "hi": "सामान्य रोना, लेकिन दूध पीते, रोते या सीधे लेटने पर सांस अंदर लेते समय तेज आवाज।" },
+   "story": {
+    "en": "6-week-old infant with soft inspiratory stridor starting at 2 weeks of age, thriving and feeding steadily.",
+    "hi": "2 हफ्ते की उम्र से हल्की सांस की आवाज वाला 6 हफ्ते का शिशु जो ठीक से दूध पी रहा है और बढ़ रहा है।"
+   },
+   "look": {
+    "en": "Omega-shaped curled epiglottis, short aryepiglottic folds and redundant arytenoid tissue collapsing inwards over the glottic inlet during inspiration.",
+    "hi": "ओमेगा (Omega) आकार का मुड़ा हुआ एपिग्लोटिस और ढीला ऊतक जो सांस अंदर लेते समय glottis के ऊपर झुक जाता है।"
+   },
+   "why": {
+    "en": "Immature neuromuscular tone in the infant supraglottis allows flexible tissue to be sucked inward on negative inspiratory pressure.",
+    "hi": "शिशु के ऊपरी लैरिंक्स की कम परिपक्वता से नरम ऊतक सांस खींचते समय अंदर की ओर मुड़ जाता है।"
+   },
+   "confusedWith": ["bilateral_abductor_palsy", "papillomatosis", "supraglottitis"],
+   "next": {
+    "en": "Most mild cases resolve spontaneously by 12 to 24 months. Check weight gain, feeding and oxygen saturation; refer urgently to paediatric ENT for apnoea, cyanosis, failure to thrive or severe retractions.",
+    "hi": "हल्के मामले 12 से 24 महीने में अपने आप ठीक होते हैं। वजन बढ़ना और ऑक्सीजन जांचें; सांस रुकने, नीला पड़ने या वजन न बढ़ने पर तुरंत बाल ईएनटी को रेफर करें।"
+   },
+   "redFlag": false,
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: surgx/protocols/ent-stridor-airway.json", "year": 2026 }
+   ]
+  },
+  {
+   "id": "supraglottitis",
+   "level": "core",
+   "label": { "en": "Acute supraglottitis (epiglottitis)", "hi": "एक्यूट सुप्राग्लोटाइटिस / एपिग्लोटाइटिस (Supraglottitis)" },
+   "draw": {
+    "cordR": { "rest": "paramedian", "phon": "adducts" },
+    "cordL": { "rest": "paramedian", "phon": "adducts" },
+    "gap": "posterior",
+    "mucosalWave": "normal",
+    "lesion": { "kind": "swollen_epiglottis", "side": "both", "at": "anterior", "size": 0.9, "colour": "#bf2229" },
+    "redness": 0.95,
+    "oedema": 0.95
+   },
+   "voice": { "en": "Muffled 'hot potato' voice with drooling, severe odynophagia and inspiratory stridor.", "hi": "दबी हुई आवाज, लार टपकना, निगलने में असहनीय दर्द और सांस में घरघराहट।" },
+   "story": {
+    "en": "Rapidly worsening severe sore throat over hours with fever, drooling, muffled voice and leaning forward (tripod posture).",
+    "hi": "कुछ ही घंटों में तेजी से बढ़ता तेज गला दर्द, बुखार, मुंह से लार गिरना और आगे झुककर बैठना।"
+   },
+   "look": {
+    "en": "Do NOT scope in clinic. Under controlled airway-team view only: diffusely swollen cherry-red epiglottis and tense oedematous aryepiglottic folds hiding the glottis.",
+    "hi": "क्लिनिक में स्कोप बिल्कुल न डालें। केवल सुरक्षित एयरवे टीम की मौजूदगी में: चेरी जैसा लाल फूला हुआ एपिग्लोटिस जो वोकल कॉर्ड्स को ढक लेता है।"
+   },
+   "why": {
+    "en": "Acute bacterial swelling of the loose supraglottic tissues can cause instant laryngospasm and total airway closure if agitated or touched.",
+    "hi": "सुप्राग्लोटिस की तेज सूजन को छूने या घबराने पर तुरंत गला बंद (laryngospasm) होकर जानलेवा स्थिति बन सकती है।"
+   },
+   "confusedWith": ["bilateral_abductor_palsy", "acute_laryngitis", "laryngomalacia"],
+   "next": {
+    "en": "DO NOT scope in clinic or use a tongue depressor. Keep upright and calm with oxygen; call senior ENT and senior anaesthesia immediately to secure the airway in theatre/resuscitation bay.",
+    "hi": "क्लिनिक में स्कोप या टंग डिप्रेशर बिल्कुल न लगाएं। सीधा व शांत बैठाकर ऑक्सीजन दें और तुरंत वरिष्ठ ईएनटी व एनेस्थीसिया टीम को बुलाएं।"
+   },
+   "redFlag": true,
+   "sources": [
+    { "org": "StewardMD", "title": "Local protocol: surgx/protocols/ent-stridor-airway.json", "year": 2026 },
+    { "org": "DAS", "title": "Awake Tracheal Intubation Guidelines", "year": 2020, "url": "https://pubmed.ncbi.nlm.nih.gov/31729018/" },
+    { "org": "DAS", "title": "Unanticipated Difficult Intubation Guidelines", "year": 2015, "url": "https://pubmed.ncbi.nlm.nih.gov/26556848/" }
+   ]
+  }
+ ]
+}

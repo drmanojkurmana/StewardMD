@@ -1,0 +1,187 @@
+{
+  "id": "stridor", "kind": "drill", "level": "resident", "review": "ai_drafted", "timeLimitSec": 540,
+  "title": { "en": "Stridor and supraglottitis drill", "hi": "स्ट्राइडर (stridor) और सुप्राग्लॉटाइटिस (supraglottitis) ड्रिल" },
+  "scenario": {
+    "en": "A 54-year-old man arrives in the emergency department with 8 hours of severe sore throat, painful swallowing, muffled voice and fever 38.6 C. He sits upright leaning forward and drools saliva. Quick inspection shows a normal oropharynx. Inspiratory stridor is audible at rest. HR 122/min, RR 28/min, SpO2 94% on air. Teaching scenario, not a real patient.",
+    "hi": "54 वर्षीय पुरुष 8 घंटे से गंभीर गले दर्द, निगलने में तकलीफ़, बदली हुई भारी आवाज़ (muffled voice) और 38.6 C बुखार के साथ इमरजेंसी में आया है। वह आगे झुककर बैठा है और लार टपक रही है। सामान्य मुँह की जाँच में गला साफ दिखता है। आराम में भी साँस लेते समय स्ट्राइडर (stridor) आ रहा है। HR 122/min, RR 28/min, SpO2 94% हवा पर। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    { "label": "StewardMD Clinical Protocols: Croup (laryngotracheobronchitis)", "path": "kb/clinical-protocols/croup.json" },
+    { "label": "Difficult Airway Society 2015 guidelines for unanticipated difficult intubation in adults", "url": "https://pubmed.ncbi.nlm.nih.gov/26556848/" },
+    { "label": "Difficult Airway Society 2020 guidelines for awake tracheal intubation (ATI) in adults", "url": "https://pubmed.ncbi.nlm.nih.gov/31729018/" },
+    { "label": "Cochrane 2023: Glucocorticoids for croup in children", "url": "https://pubmed.ncbi.nlm.nih.gov/36626194/" },
+    { "label": "Cochrane 2013: Nebulized epinephrine for croup in children", "url": "https://pubmed.ncbi.nlm.nih.gov/24114291/" },
+    { "label": "Royal Children's Hospital Melbourne CPG: Croup (2024)", "url": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis" },
+    { "label": "StewardMD SURGx protocol: Stridor and the emergency airway (surgx/protocols/ent-stridor-airway.json)", "document": true }
+  ],
+  "stages": [
+    {
+      "id": "recognise", "src": 6, "timeSec": 30,
+      "vitals": { "hr": 122, "rr": 28, "spo2": 94 },
+      "prompt": {
+        "en": "Severe throat pain out of keeping with a normal oropharynx, drooling and stridor at rest. First step?",
+        "hi": "सामान्य दिखते गले की तुलना में गंभीर दर्द, लार टपकना और आराम में स्ट्राइडर। पहला कदम?"
+      },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "assess",
+          "text": { "en": "Suspect adult supraglottitis; call senior ENT and anaesthetics now, keep upright on oxygen.", "hi": "वयस्क सुप्राग्लॉटाइटिस (supraglottitis) मानकर तुरंत सीनियर ENT व एनेस्थेटिस्ट बुलाएँ, सीधा बैठाकर ऑक्सीजन दें।" },
+          "feedback": { "en": "Drooling, muffled voice and disproportionate pain point to supraglottitis. Do not wait for falling SpO2, which is a late sign.", "hi": "लार टपकना, भारी आवाज़ और असमान दर्द सुप्राग्लॉटाइटिस दर्शाते हैं। SpO2 गिरने का इंतज़ार न करें, यह देर का संकेत है।" } },
+        { "id": "b", "correct": false, "next": "agitated",
+          "text": { "en": "Press the tongue firmly with a spatula and send him flat for a lateral neck X-ray.", "hi": "स्पैटुला से जीभ ज़ोर से दबाएँ और लेटरल नेक X-ray के लिए लिटाकर भेज दें।" },
+          "feedback": { "en": "Airway manipulation and supine positioning can precipitate sudden complete obstruction. Never send a stridulous patient unaccompanied.", "hi": "गले में छेड़छाड़ और लिटाने से श्वास नली अचानक पूरी बंद हो सकती है। स्ट्राइडर वाले मरीज़ को अकेला स्कैन/X-ray के लिए न भेजें।" } },
+        { "id": "c", "correct": false, "next": "agitated",
+          "text": { "en": "Prescribe oral antibiotics and observe quietly in the waiting area for two hours.", "hi": "खाने की एंटीबायोटिक देकर दो घंटे वेटिंग एरिया में आराम से निगरानी करें।" },
+          "feedback": { "en": "He cannot safely swallow and has stridor at rest. He needs resuscitation-bay care and senior airway review immediately.", "hi": "वह सुरक्षित निगल नहीं सकता और आराम में स्ट्राइडर है। उसे तुरंत रिससिटेशन क्षेत्र और सीनियर एयरवे टीम चाहिए।" } }
+      ]
+    },
+    {
+      "id": "agitated", "src": 6, "timeSec": 30,
+      "vitals": { "hr": 134, "rr": 34, "spo2": 88 },
+      "prompt": {
+        "en": "He panics during positioning and SpO2 falls to 88% with louder stridor. How do you recover?",
+        "hi": "स्थिति बदलने से वह घबरा गया और तेज़ स्ट्राइडर के साथ SpO2 88% हो गया। अब कैसे संभालेंगे?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "assess",
+          "text": { "en": "Give IV midazolam to settle his agitation so he can tolerate lying flat calmly.", "hi": "उसकी घबराहट शांत करने के लिए IV midazolam दें ताकि वह सीधा लेट सके।" },
+          "feedback": { "en": "Sedation abolishes muscle tone and respiratory drive in a critically narrowed airway.", "hi": "बेहोशी की दवा सिकुड़े हुए एयरवे में मांसपेशियों का सहारा और साँस की गति खत्म कर देती है।" } },
+        { "id": "b", "correct": true, "next": "assess",
+          "text": { "en": "Sit him upright, stop stimulation, apply high-flow oxygen and summon the airway team.", "hi": "उसे सीधा बैठाएँ, हर उत्तेजना रोकें, हाई-फ़्लो ऑक्सीजन दें और तुरंत एयरवे टीम बुलाएँ।" },
+          "feedback": { "en": "Correct recovery. Upright posture, calm handling and immediate senior help protect the remaining lumen.", "hi": "सही सुधार। सीधा बैठना, शांत वातावरण और तुरंत सीनियर मदद बचे हुए एयरवे को बचाते हैं।" } },
+        { "id": "c", "correct": false, "next": "assess",
+          "text": { "en": "Complete the neck radiograph quickly so the team can see the epiglottis size first.", "hi": "पहले एपिग्लॉटिस का आकार देखने के लिए गर्दन का X-ray जल्दी पूरा करवा लें।" },
+          "feedback": { "en": "Imaging never takes priority over a failing airway. Keep him in the resuscitation bay.", "hi": "बिगड़ते एयरवे से पहले जाँच कभी नहीं आती। उसे रिससिटेशन क्षेत्र में ही रखें।" } }
+      ]
+    },
+    {
+      "id": "assess", "src": 6, "timeSec": 35,
+      "vitals": { "hr": 124, "rr": 30, "spo2": 93 },
+      "prompt": {
+        "en": "The stridor is inspiratory. With the airway team ready beside him, how do you confirm the level?",
+        "hi": "स्ट्राइडर साँस लेते समय (inspiratory) है। एयरवे टीम पास रहते स्तर कैसे पक्का करेंगे?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "drugs",
+          "text": { "en": "Perform an urgent contrast CT neck first before any visualisation of the larynx.", "hi": "लैरिंक्स देखने से पहले तुरंत कंट्रास्ट CT गर्दन करवाएँ।" },
+          "feedback": { "en": "CT requires lying flat and risks complete obstruction if the airway is not secured first.", "hi": "CT में लिटाना पड़ता है, जिससे असुरक्षित एयरवे अचानक पूरी तरह बंद हो सकता है।" } },
+        { "id": "b", "correct": false, "next": "drugs",
+          "text": { "en": "Use a rigid laryngoscope under light ward sedation to inspect the epiglottis quickly.", "hi": "वार्ड में हल्की बेहोशी देकर रिजिड लैरिंगोस्कोप से जल्दी एपिग्लॉटिस देख लें।" },
+          "feedback": { "en": "Rigid laryngoscopy with sedation outside theatre can trigger spasm and loss of the airway.", "hi": "थिएटर के बाहर बेहोशी में रिजिड लैरिंगोस्कोपी स्पाज़्म और एयरवे बंद होने का खतरा बढ़ाती है।" } },
+        { "id": "c", "correct": true, "next": "drugs",
+          "text": { "en": "Cautious ENT flexible nasendoscopy at the bedside; inspiratory stridor indicates supraglottic level.", "hi": "एयरवे टीम के साथ ENT द्वारा सावधान फ़्लेक्सिबल नेज़ेंडोस्कोपी; inspiratory स्ट्राइडर सुप्राग्लॉटिक स्तर दर्शाता है।" },
+          "feedback": { "en": "Inspiratory stridor points to supraglottic or glottic narrowing (biphasic: subglottic/upper trachea; expiratory: lower airway).", "hi": "Inspiratory स्ट्राइडर सुप्राग्लॉटिक या ग्लॉटिक रुकावट बताता है (biphasic: सबग्लॉटिक/ऊपरी श्वास नली; expiratory: निचली श्वास नली)।" } }
+      ]
+    },
+    {
+      "id": "drugs", "src": 6, "timeSec": 40,
+      "vitals": { "hr": 120, "rr": 28, "spo2": 94 },
+      "prompt": {
+        "en": "Nasendoscopy confirms an erythematous swollen epiglottis and aryepiglottic folds. Medical therapy?",
+        "hi": "नेज़ेंडोस्कोपी में लाल सूजा हुआ एपिग्लॉटिस और एरीएपिग्लॉटिक फ़ोल्ड दिखते हैं। कौन सी दवाएँ?"
+      },
+      "options": [
+        { "id": "a", "correct": true, "next": "secure",
+          "text": { "en": "High-flow oxygen, IV ceftriaxone 2 g daily and IV dexamethasone per local protocol.", "hi": "हाई-फ़्लो ऑक्सीजन, IV ceftriaxone 2 g प्रतिदिन और लोकल प्रोटोकॉल अनुसार IV dexamethasone दें।" },
+          "feedback": { "en": "Third-generation cephalosporin covers Hib and streptococci; dexamethasone helps reduce mucosal oedema alongside airway monitoring.", "hi": "तीसरी पीढ़ी की सेफ़ालोस्पोरिन Hib व स्ट्रेप्टोकोकस को कवर करती है; dexamethasone सूजन घटाने में सहायक है पर एयरवे निगरानी ज़रूरी है।" } },
+        { "id": "b", "correct": false, "next": "secure",
+          "text": { "en": "Oral phenoxymethylpenicillin alone because the inflammation is mainly bacterial.", "hi": "केवल खाने की phenoxymethylpenicillin दें क्योंकि सूजन मुख्यतः बैक्टीरियल है।" },
+          "feedback": { "en": "He cannot safely swallow and penicillin alone misses beta-lactamase-producing Haemophilus species.", "hi": "वह सुरक्षित निगल नहीं सकता और केवल पेनिसिलिन beta-lactamase बनाने वाले Haemophilus को कवर नहीं करती।" } },
+        { "id": "c", "correct": false, "next": "secure",
+          "text": { "en": "Nebulised salbutamol and inhaled budesonide, then reassess in four hours on the ward.", "hi": "Salbutamol नेब्युलाइज़ेशन और budesonide दें, फिर चार घंटे बाद वार्ड में देखें।" },
+          "feedback": { "en": "Bronchodilators do not relieve supraglottic oedema, and ward observation risks an unattended arrest.", "hi": "ब्रॉन्कोडाइलेटर सुप्राग्लॉटिक सूजन नहीं घटाते और वार्ड में छोड़ने से अचानक अरेस्ट का जोखिम है।" } }
+      ]
+    },
+    {
+      "id": "secure", "src": 2, "timeSec": 45,
+      "vitals": { "hr": 136, "rr": 18, "spo2": 90 },
+      "prompt": {
+        "en": "Thirty minutes later he looks exhausted and his stridor has become much quieter. Best action?",
+        "hi": "30 मिनट बाद वह थका हुआ दिखता है और उसका स्ट्राइडर काफी धीमा हो गया है। सही कदम?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "fona",
+          "text": { "en": "Reassure the team that quieter stridor means the dexamethasone has started working.", "hi": "टीम को निश्चिंत करें कि धीमा स्ट्राइडर मतलब dexamethasone ने असर शुरू कर दिया है।" },
+          "feedback": { "en": "Quieter stridor with exhaustion and falling respiratory rate means tiring and impending closure, never improvement.", "hi": "थकान और घटती श्वास दर के साथ धीमा स्ट्राइडर सुधार नहीं, बल्कि एयरवे पूरी तरह बंद होने से पहले का खतरा है।" } },
+        { "id": "b", "correct": false, "next": "fona",
+          "text": { "en": "Give another dose of adrenaline and transfer him to ICU for overnight observation only.", "hi": "एक और adrenaline दें और केवल रात भर निगरानी के लिए ICU भेज दें।" },
+          "feedback": { "en": "An exhausted, drowsy patient needs definitive airway control now, not observation alone.", "hi": "थके हुए मरीज़ को केवल निगरानी नहीं, तुरंत सुरक्षित एयरवे चाहिए।" } },
+        { "id": "c", "correct": true, "critical": true, "next": "fona",
+          "text": { "en": "Secure the airway in theatre awake with ENT scrubbed and the neck marked beforehand.", "hi": "थिएटर में गर्दन पर निशान लगाकर, ENT सर्जन को तैयार रखकर जागती अवस्था में (awake) एयरवे सुरक्षित करें।" },
+          "feedback": { "en": "Awake tracheal intubation or awake tracheostomy under local anaesthesia keeps spontaneous breathing while the surgical backup stands ready.", "hi": "जागती अवस्था में इंट्यूबेशन या लोकल में ट्रेकियोस्टॉमी से स्वतः श्वास बनी रहती है और सर्जिकल बैकअप तैयार रहता है।" } }
+      ]
+    },
+    {
+      "id": "fona", "src": 1, "timeSec": 45,
+      "vitals": { "hr": 144, "spo2": 68 },
+      "prompt": {
+        "en": "The airway closes completely: cannot intubate, cannot oxygenate (CICO), SpO2 68%. Next step?",
+        "hi": "एयरवे पूरी तरह बंद हो गया: इंट्यूबेशन और ऑक्सीजनेशन दोनों असंभव (CICO), SpO2 68%। अगला कदम?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "childcontrast",
+          "text": { "en": "Give one more minute for repeated direct laryngoscopy with a smaller endotracheal tube.", "hi": "छोटी ट्यूब से एक मिनट और डायरेक्ट लैरिंगोस्कोपी की कोशिश जारी रखें।" },
+          "feedback": { "en": "Delay in declaring CICO causes hypoxic arrest. Repeated attempts worsen oedema and bleeding.", "hi": "CICO घोषित करने में देरी से हाइपोक्सिक अरेस्ट होता है। बार-बार प्रयास सूजन और खून बढ़ाते हैं।" } },
+        { "id": "b", "correct": true, "critical": true, "next": "childcontrast",
+          "text": { "en": "Declare CICO aloud and perform scalpel, bougie and 6.0 mm tube cricothyroidotomy now.", "hi": "ज़ोर से CICO घोषित करें और अभी स्कैल्पल, बूजी व 6.0 mm कफ़ ट्यूब से क्रिकोथायरॉइडोटॉमी करें।" },
+          "feedback": { "en": "DAS 2015 recommends scalpel cricothyroidotomy through the cricothyroid membrane (stab, twist, bougie, 6.0 mm cuffed tube), confirmed with waveform capnography.", "hi": "DAS 2015 क्रिकोथायरॉइड मेम्ब्रेन से स्कैल्पल क्रिकोथायरॉइडोटॉमी (stab, twist, bougie, 6.0 mm cuffed tube) और कैपनोग्राफ़ी पुष्टि की सलाह देता है।" } },
+        { "id": "c", "correct": false, "next": "childcontrast",
+          "text": { "en": "Pause and wait for a portable ultrasound to map the tracheal rings before incising.", "hi": "चीरा लगाने से पहले पोर्टेबल अल्ट्रासाउंड से ट्रेकियल रिंग देखने के लिए रुकें।" },
+          "feedback": { "en": "With SpO2 68% and CICO, immediate scalpel front-of-neck access takes precedence over ultrasound.", "hi": "SpO2 68% और CICO में अल्ट्रासाउंड का इंतज़ार नहीं, तुरंत फ्रंट-ऑफ़-नेक एक्सेस ज़रूरी है।" } }
+      ]
+    },
+    {
+      "id": "childcontrast", "src": 6, "timeSec": 45,
+      "prompt": {
+        "en": "Teaching point. A toxic 3-year-old arrives drooling in tripod posture with no barky cough. Action?",
+        "hi": "सीखने का बिंदु। एक गंभीर बीमार (toxic) 3 वर्षीय बच्चा ट्राइपॉड स्थिति में लार टपका रहा है, बार्किंग खाँसी नहीं है। क्या करें?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "croup",
+          "text": { "en": "Restrain the child briefly to check the throat with a spatula and take blood cultures.", "hi": "बच्चे को थोड़ा पकड़कर स्पैटुला से गला देखें और ब्लड कल्चर का सैंपल ले लें।" },
+          "feedback": { "en": "Upsetting or examining the throat in suspected paediatric epiglottitis can close the airway instantly.", "hi": "संदिग्ध बाल एपिग्लॉटाइटिस में बच्चे को परेशान करने या गला देखने से एयरवे तुरंत बंद हो सकता है।" } },
+        { "id": "b", "correct": true, "critical": true, "next": "croup",
+          "text": { "en": "Keep calm on the parent's lap, avoid throat exams and call paediatric ENT and anaesthesia.", "hi": "बच्चे को माता-पिता की गोद में शांत रखें, गले की जाँच न करें और तुरंत पीडियाट्रिक ENT व एनेस्थीसिया बुलाएँ।" },
+          "feedback": { "en": "A toxic drooling child without a barking cough is epiglottitis until proven otherwise. No throat exam, cannulae or scans until senior airway help takes over.", "hi": "बार्किंग खाँसी के बिना लार टपकाता बीमार बच्चा एपिग्लॉटाइटिस है। सीनियर एयरवे टीम आने तक गले की जाँच, कैनुला या स्कैन न करें।" } },
+        { "id": "c", "correct": false, "next": "croup",
+          "text": { "en": "Give oral prednisolone 1 mg/kg and discharge with steam inhalation advice for home.", "hi": "खाने की prednisolone 1 mg/kg दें और घर पर भाप लेने की सलाह देकर भेज दें।" },
+          "feedback": { "en": "Steaming has no proven benefit, and this child does not fit viral croup. This is a life-threatening emergency.", "hi": "भाप का कोई प्रमाणित लाभ नहीं और यह वायरल क्रूप नहीं है। यह जानलेवा आपात स्थिति है।" } }
+      ]
+    },
+    {
+      "id": "croup", "src": 5, "timeSec": 40,
+      "prompt": {
+        "en": "Teaching point. A non-toxic 2-year-old has barking cough and intermittent stridor at rest. Drug?",
+        "hi": "सीखने का बिंदु। एक स्थिर (non-toxic) 2 वर्षीय बच्चे को बार्किंग खाँसी और आराम में रुक-रुक कर स्ट्राइडर है। कौन सी दवा?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "afteradrenaline",
+          "text": { "en": "Routine oral antibiotics for 7 days plus codeine syrup to suppress the barking cough.", "hi": "बार्किंग खाँसी रोकने के लिए 7 दिन की एंटीबायोटिक और codeine सिरप दें।" },
+          "feedback": { "en": "Antibiotics have no role in viral croup, and codeine risks respiratory depression and sedation.", "hi": "वायरल क्रूप में एंटीबायोटिक की भूमिका नहीं है और codeine श्वसन को दबा सकती है।" } },
+        { "id": "b", "correct": false, "next": "afteradrenaline",
+          "text": { "en": "Humidified cool mist alone, holding back steroids unless cyanosis or exhaustion develops.", "hi": "केवल ठंडी नम हवा दें और सायनोसिस या थकान आने तक स्टेरॉइड न दें।" },
+          "feedback": { "en": "Humidified air has no proven benefit. Steroids help all croup severities with stridor.", "hi": "नम हवा का प्रमाणित लाभ नहीं है। स्ट्राइडर वाले हर क्रूप में स्टेरॉइड फ़ायदेमंद हैं।" } },
+        { "id": "c", "correct": true, "next": "afteradrenaline",
+          "text": { "en": "Single oral dexamethasone 0.15 mg/kg (or prednisolone 1 mg/kg); add adrenaline if severe.", "hi": "एक बार खाने की dexamethasone 0.15 mg/kg (या prednisolone 1 mg/kg); गंभीर हो तो नेब्युलाइज़्ड adrenaline जोड़ें।" },
+          "feedback": { "en": "Severe croup uses nebulised adrenaline 5 mL of 1:1000 (BNFC: 0.4 mL/kg, max 5 mL) plus dexamethasone 0.6 mg/kg (max 12 mg).", "hi": "गंभीर क्रूप में नेब्युलाइज़्ड adrenaline 5 mL (1:1000; BNFC: 0.4 mL/kg, max 5 mL) और dexamethasone 0.6 mg/kg (max 12 mg) देते हैं।" } }
+      ]
+    },
+    {
+      "id": "afteradrenaline", "src": 0, "timeSec": 40,
+      "prompt": {
+        "en": "A child with severe croup improves quickly after nebulised adrenaline. What is the safe plan?",
+        "hi": "गंभीर क्रूप वाला बच्चा नेब्युलाइज़्ड adrenaline के बाद जल्दी सुधर जाता है। सुरक्षित योजना क्या है?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "end",
+          "text": { "en": "Discharge immediately from triage because stridor has resolved and breathing feels easy.", "hi": "स्ट्राइडर रुकने और साँस आसान होने पर ट्रायज से तुरंत छुट्टी दे दें।" },
+          "feedback": { "en": "Adrenaline wears off within hours and stridor can rebound sharply. Never discharge on adrenaline effect alone.", "hi": "Adrenaline का असर कुछ घंटों में खत्म हो जाता है और स्ट्राइडर फिर से लौट सकता है। इसके असर पर तुरंत छुट्टी न दें।" } },
+        { "id": "b", "correct": true, "next": "end",
+          "text": { "en": "Observe for at least 3 hours after the last dose (longer overnight or with risk factors).", "hi": "आखिरी खुराक के बाद कम से कम 3 घंटे निगरानी रखें (रात में या जोखिम होने पर और ज़्यादा)।" },
+          "feedback": { "en": "Discharge only when there is no stridor at rest at least 3 hours after adrenaline, with clear return advice.", "hi": "adrenaline के कम से कम 3 घंटे बाद आराम में कोई स्ट्राइडर न रहने पर ही स्पष्ट वापसी सलाह के साथ छुट्टी दें।" } },
+        { "id": "c", "correct": false, "next": "end",
+          "text": { "en": "Give a home nebuliser prescription for adrenaline so parents can repeat it if stridor returns.", "hi": "स्ट्राइडर लौटने पर घर पर दोहराने के लिए adrenaline नेब्युलाइज़र लिखकर भेज दें।" },
+          "feedback": { "en": "Returning stridor at rest after adrenaline needs urgent hospital reassessment, not unsupervised home dosing.", "hi": "adrenaline के बाद आराम में स्ट्राइडर लौटे तो घर पर दवा नहीं, तुरंत अस्पताल में जाँच ज़रूरी है।" } }
+      ]
+    }
+  ]
+}

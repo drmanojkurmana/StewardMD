@@ -1196,6 +1196,9 @@
       if (window.PREP && PREP.open) PREP.open(opts); else toast("PrepNucleus loading…");
     },
     // Narkē (Anaesthesia), the same kill-switch rule as Tokós.
+    otos: function () {
+      if (window.OTOS && OTOS.open) OTOS.open(); else toast("Otós loading…");
+    },
     narke: function () {
       var t = HOME_TOOLS.filter(function (x) { return x.act === "narke"; })[0];
       if (!t || !homeToolEligible(t)) return;
@@ -2367,6 +2370,10 @@
       eligible: function () { try { var q = (location.search.match(/[?&]prep=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_prep") !== "0"; } catch (e) { return true; } } },
     // Narkē (narke.js on the specialty engine, loaded on first open by narke-loader.js): Anaesthesia learning. ON for all
     // (owner 2026-10-06); kill switch smd_narke="0" or ?narke=0. Content stays "draft" until an anaesthesiologist approves it.
+    // Otós (otos.js on the specialty engine, loaded on first open by otos-loader.js): Ear, Nose and Throat. ON for all
+    // (owner 2026-12-24); kill switch smd_otos="0" or ?otos=0.
+    { act: "otos", ic: "hearing", tt: "Otós", sub: "Ear, nose and throat labs",
+      eligible: function () { try { var q = (location.search.match(/[?&]otos=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_otos") !== "0"; } catch (e) { return true; } } },
     { act: "narke", ic: "masks", tt: "Anaesthetica", sub: "Learn anaesthesia",
       eligible: function () { try { var q = (location.search.match(/[?&]narke=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_narke") !== "0"; } catch (e) { return true; } } },
     { act: "electrolytes", ic: "science", tt: "Electrolytes", sub: "Correct sodium, potassium", defOn: false },

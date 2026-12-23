@@ -1,0 +1,2440 @@
+{
+  "v": 1,
+  "review": "ai_drafted",
+  "cases": [
+    {
+      "id": "v-01",
+      "level": "mbbs",
+      "age": 61,
+      "sex": "F",
+      "story": {
+        "en": "A 61-year-old woman reports brief spinning lasting 20 to 30 seconds each morning when she rolls onto her right side in bed. Between episodes she feels steady. Right Dix-Hallpike provokes vertigo after a 4 s delay with upbeating torsional nystagmus (upper pole towards her right ear) that stops after 35 s and reverses on sitting up. Left Dix-Hallpike is negative.",
+        "hi": "एक 61 वर्षीय महिला को हर सुबह बिस्तर में दाईं करवट पलटने पर 20 से 30 सेकंड के लिए चक्कर आते हैं। बीच के समय में वह स्थिर रहती है। दाएं डिक्स-हॉलपाइक परीक्षण (Dix-Hallpike test) में 4 सेकंड की देरी के बाद ऊपर की ओर और ऊपरी ध्रुव दाएं कान की ओर घूमता निस्टैगमस (nystagmus) आता है, जो 35 सेकंड में रुक जाता है और बैठने पर उलट जाता है। बायां डिक्स-हॉलपाइक नकारात्मक है।"
+      },
+      "condition": "pc-canal",
+      "side": "R",
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal hearing bilaterally; no tinnitus or aural fullness.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है; कोई टिनिटस (tinnitus) या कान में भारीपन नहीं है।"
+      },
+      "neuro": {
+        "en": "Alert, normal speech, intact cranial nerves, normal gait, no limb ataxia.",
+        "hi": "सचेत, बोली सामान्य, कपाल तंत्रिकाएं (cranial nerves) सामान्य, चाल सामान्य और हाथ-पैरों में एटैक्सिया (ataxia) नहीं है।"
+      },
+      "rightTests": [
+        "dixhallpike"
+      ],
+      "hintsValid": false,
+      "dx": "pc-canal-R",
+      "options": [
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Right posterior canal BPPV (canalithiasis)",
+            "hi": "दाईं पोस्टीरियर कैनाल बीपीपीवी, कैनालिथियासिस (right posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "pc-canal-L",
+          "label": {
+            "en": "Left posterior canal BPPV (canalithiasis)",
+            "hi": "बाईं पोस्टीरियर कैनाल बीपीपीवी, कैनालिथियासिस (left posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "hc-geo-R",
+          "label": {
+            "en": "Right horizontal canal BPPV (geotropic)",
+            "hi": "दाईं हॉरिजॉन्टल कैनाल बीपीपीवी, जियोट्रोपिक (right horizontal canal BPPV)"
+          }
+        },
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Right vestibular neuritis",
+            "hi": "दायां वेस्टिबुलर न्यूराइटिस (right vestibular neuritis)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "epley-R",
+          "label": {
+            "en": "Perform right Epley repositioning manoeuvre without post-manoeuvre restrictions",
+            "hi": "बिना किसी बाद की पाबंदियों के दाईं एप्ली प्रक्रिया (right Epley manoeuvre) करें"
+          },
+          "correct": true,
+          "why": {
+            "en": "First-line treatment clears free-floating otoconia from the right posterior canal; upright sleeping and collars add no benefit.",
+            "hi": "यह पहला और प्रभावी उपचार है जो दाईं पोस्टीरियर नलिका से कणों को निकालता है; सीधा सोने या कॉलर पहनने से कोई लाभ नहीं होता।"
+          }
+        },
+        {
+          "id": "cinnarizine",
+          "label": {
+            "en": "Prescribe oral cinnarizine for 2 weeks instead of a manoeuvre",
+            "hi": "प्रक्रिया के बजाय 2 सप्ताह के लिए सिनैरिज़ीन (cinnarizine) दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Vestibular suppressants do not reposition otoconia, impair compensation, and increase fall risk.",
+            "hi": "चक्कर दबाने की दवाएं कणों को नहीं हटातीं, संतुलन सुधारने की प्रक्रिया धीमी करती हैं और गिरने का खतरा बढ़ाती हैं।"
+          }
+        },
+        {
+          "id": "mri",
+          "label": {
+            "en": "Order urgent brain MRI before treating",
+            "hi": "उपचार से पहले तुरंत मस्तिष्क का एमआरआई (MRI brain) कराएं"
+          },
+          "correct": false,
+          "why": {
+            "en": "Imaging is unnecessary when positional criteria are classic and no red flags exist.",
+            "hi": "जब स्थितिज चक्कर के लक्षण सामान्य हों और कोई खतरे का संकेत न हो तो इमेजिंग की जरूरत नहीं है।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Upbeating torsional nystagmus with the upper pole beating towards the lower (right) ear after a short latency, lasting under 60 s and reversing on sitting up, confirms right posterior canal canalithiasis.",
+        "hi": "थोड़ी देरी के बाद नीचे वाले (दाएं) कान की ओर घूमता और ऊपर धड़कता निस्टैगमस, जो 60 सेकंड से कम रहता है और बैठने पर उलट जाता है, दाईं पोस्टीरियर कैनाल कैनालिथियासिस की पुष्टि करता है।"
+      },
+      "whyNot": {
+        "pc-canal-L": {
+          "en": "Left posterior canal BPPV is provoked on the left Dix-Hallpike with upper-pole torsion towards the left ear.",
+          "hi": "बाईं पोस्टीरियर कैनाल बीपीपीवी बाएं डिक्स-हॉलपाइक में बाएं कान की ओर घूर्णन दिखाता है।"
+        },
+        "hc-geo-R": {
+          "en": "Horizontal canal BPPV produces horizontal nystagmus on the supine roll test, not vertical-torsional nystagmus on Dix-Hallpike.",
+          "hi": "हॉरिजॉन्टल कैनाल बीपीपीवी सुपाइन रोल में क्षैतिज निस्टैगमस देता है, डिक्स-हॉलपाइक में ऊपर की ओर घूमता निस्टैगमस नहीं।"
+        },
+        "neuritis-R": {
+          "en": "Vestibular neuritis causes continuous vertigo lasting days with spontaneous unidirectional nystagmus.",
+          "hi": "वेस्टिबुलर न्यूराइटिस में लगातार कई दिनों तक चक्कर और स्वतः एकदिशीय निस्टैगमस होता है।"
+        }
+      },
+      "pearl": {
+        "en": "Do not impose upright sleeping or cervical collars after the Epley manoeuvre; educate on recurrence and falls.",
+        "hi": "एप्ली प्रक्रिया के बाद सीधा सोने या गर्दन पर कॉलर पहनने की पाबंदी न लगाएं; दोबारा होने और गिरने के जोखिम के बारे में बताएं।"
+      },
+      "sources": [
+        "AAO-HNSF BPPV Guideline 2017, https://doi.org/10.1177/0194599816689667",
+        "von Brevern et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150553",
+        "kb/clinical-protocols/bppv-vertigo.json"
+      ]
+    },
+    {
+      "id": "v-02",
+      "level": "mbbs",
+      "age": 48,
+      "sex": "M",
+      "story": {
+        "en": "A 48-year-old shopkeeper experiences 25 s of room-spinning vertigo whenever he tips his head up to reach high shelves or turns left in bed. Left Dix-Hallpike triggers vertigo after 3 s with upbeating nystagmus and upper-pole torsion towards his left ear, fading within 40 s. Right Dix-Hallpike is negative.",
+        "hi": "एक 48 वर्षीय दुकानदार को ऊंची अलमारी से सामान लेने के लिए सिर ऊपर उठाने या बिस्तर में बाईं करवट पलटने पर 25 सेकंड तक चक्कर आते हैं। बाएं डिक्स-हॉलपाइक परीक्षण (Dix-Hallpike test) में 3 सेकंड बाद ऊपर की ओर और बाएं कान की ओर घूमता निस्टैगमस आता है, जो 40 सेकंड में शांत हो जाता है। दायां डिक्स-हॉलपाइक नकारात्मक है।"
+      },
+      "condition": "pc-canal",
+      "side": "L",
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Normal cranial nerves, coordination, and gait.",
+        "hi": "कपाल तंत्रिकाएं, समन्वय और चाल सामान्य हैं।"
+      },
+      "rightTests": [
+        "dixhallpike"
+      ],
+      "hintsValid": false,
+      "dx": "pc-canal-L",
+      "options": [
+        {
+          "id": "pc-canal-L",
+          "label": {
+            "en": "Left posterior canal BPPV (canalithiasis)",
+            "hi": "बाईं पोस्टीरियर कैनाल बीपीपीवी, कैनालिथियासिस (left posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Right posterior canal BPPV (canalithiasis)",
+            "hi": "दाईं पोस्टीरियर कैनाल बीपीपीवी, कैनालिथियासिस (right posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "ac-canal-L",
+          "label": {
+            "en": "Left anterior canal BPPV",
+            "hi": "बाईं एंटीरियर कैनाल बीपीपीवी (left anterior canal BPPV)"
+          }
+        },
+        {
+          "id": "vestibular-migraine",
+          "label": {
+            "en": "Vestibular migraine",
+            "hi": "वेस्टिबुलर माइग्रेन (vestibular migraine)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "epley-L",
+          "label": {
+            "en": "Perform left Epley manoeuvre (or left Semont manoeuvre)",
+            "hi": "बाईं एप्ली या बाईं सेमोंट प्रक्रिया (left Epley or Semont manoeuvre) करें"
+          },
+          "correct": true,
+          "why": {
+            "en": "Both Epley and Semont manoeuvres are recommended first-line repositioning options for posterior canal BPPV.",
+            "hi": "पोस्टीरियर कैनाल बीपीपीवी के लिए एप्ली और सेमोंट दोनों ही प्रभावी प्राथमिक उपचार हैं।"
+          }
+        },
+        {
+          "id": "hints",
+          "label": {
+            "en": "Perform HINTS exam to exclude stroke",
+            "hi": "स्ट्रोक जांचने के लिए हिंट्स परीक्षण (HINTS exam) करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "HINTS is only valid in continuous acute vertigo with spontaneous nystagmus, not brief positional vertigo.",
+            "hi": "हिंट्स परीक्षण केवल स्वतः निस्टैगमस के साथ लगातार चक्कर में मान्य होता है, क्षणिक स्थितिज चक्कर में नहीं।"
+          }
+        },
+        {
+          "id": "betahistine",
+          "label": {
+            "en": "Start betahistine 16 mg TID for 3 months",
+            "hi": "3 महीने के लिए बीटाहिस्टीन (betahistine) 16 mg दिन में तीन बार शुरू करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Betahistine is not indicated for routine BPPV treatment.",
+            "hi": "बीपीपीवी के सामान्य उपचार में बीटाहिस्टीन की सलाह नहीं दी जाती।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Positive left Dix-Hallpike with brief latency, finite duration under 60 s, and upbeating torsional nystagmus beating towards the left ear confirms left posterior canal canalithiasis.",
+        "hi": "बाएं डिक्स-हॉलपाइक में थोड़ी देरी, 60 सेकंड से कम अवधि और बाएं कान की ओर घूमता व ऊपर धड़कता निस्टैगमस बाईं पोस्टीरियर कैनाल कैनालिथियासिस को दर्शाता है।"
+      },
+      "whyNot": {
+        "pc-canal-R": {
+          "en": "Right Dix-Hallpike is negative.",
+          "hi": "दायां डिक्स-हॉलपाइक नकारात्मक है।"
+        },
+        "ac-canal-L": {
+          "en": "Anterior canal BPPV beats downwards, not upwards.",
+          "hi": "एंटीरियर कैनाल बीपीपीवी में निस्टैगमस नीचे की ओर धड़कता है, ऊपर नहीं।"
+        },
+        "vestibular-migraine": {
+          "en": "No migraine history, photophobia, or prolonged spontaneous attacks are present.",
+          "hi": "माइग्रेन का इतिहास, फोटोफोबिया या लंबे दौरे मौजूद नहीं हैं।"
+        }
+      },
+      "pearl": {
+        "en": "Reassess within 1 month after repositioning to confirm symptoms have cleared.",
+        "hi": "लक्षण ठीक होने की पुष्टि के लिए प्रक्रिया के 1 महीने के भीतर दोबारा जांच करें।"
+      },
+      "sources": [
+        "AAO-HNSF BPPV Guideline 2017, https://doi.org/10.1177/0194599816689667",
+        "kb/clinical-protocols/bppv-vertigo.json"
+      ]
+    },
+    {
+      "id": "v-03",
+      "level": "mbbs",
+      "age": 54,
+      "sex": "F",
+      "story": {
+        "en": "A 54-year-old woman wakes with sharp spinning lasting under a minute whenever she turns her head to either side in bed. Both Dix-Hallpike tests show only mild horizontal flicks without torsion. On the supine roll test, turning right triggers strong horizontal nystagmus beating towards her right ear (35 s); turning left triggers weaker horizontal nystagmus beating towards her left ear (25 s).",
+        "hi": "एक 54 वर्षीय महिला को बिस्तर में किसी भी ओर सिर घुमाने पर 1 मिनट से कम का तेज चक्कर आता है। दोनों डिक्स-हॉलपाइक परीक्षणों में बिना घूर्णन के हल्के क्षैतिज झटके दिखते हैं। सुपाइन रोल परीक्षण (supine roll test) में दाईं ओर घुमाने पर दाएं कान की ओर तेज क्षैतिज निस्टैगमस (35 सेकंड) और बाईं ओर घुमाने पर बाएं कान की ओर हल्का क्षैतिज निस्टैगमस (25 सेकंड) आता है।"
+      },
+      "condition": "hc-geo",
+      "side": "R",
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Normal neurological examination and steady gait between episodes.",
+        "hi": "न्यूरोलॉजिकल जांच सामान्य है और दौरों के बीच चाल स्थिर है।"
+      },
+      "rightTests": [
+        "dixhallpike",
+        "roll"
+      ],
+      "hintsValid": false,
+      "dx": "hc-geo-R",
+      "options": [
+        {
+          "id": "hc-geo-R",
+          "label": {
+            "en": "Right horizontal canal BPPV (geotropic)",
+            "hi": "दाईं हॉरिजॉन्टल कैनाल बीपीपीवी, जियोट्रोपिक (right horizontal canal BPPV)"
+          }
+        },
+        {
+          "id": "hc-geo-L",
+          "label": {
+            "en": "Left horizontal canal BPPV (geotropic)",
+            "hi": "बाईं हॉरिजॉन्टल कैनाल बीपीपीवी, जियोट्रोपिक (left horizontal canal BPPV)"
+          }
+        },
+        {
+          "id": "hc-apo-R",
+          "label": {
+            "en": "Right horizontal canal BPPV (apogeotropic)",
+            "hi": "दाईं हॉरिजॉन्टल कैनाल बीपीपीवी, एपोजियोट्रोपिक (apogeotropic)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Right posterior canal BPPV",
+            "hi": "दाईं पोस्टीरियर कैनाल बीपीपीवी (right posterior canal BPPV)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "gufoni-geo-R",
+          "label": {
+            "en": "Geotropic Gufoni manoeuvre (lie on unaffected left side, then turn nose 45 degrees down)",
+            "hi": "जियोट्रोपिक गुफोनी प्रक्रिया (स्वस्थ बाईं करवट लेटें, फिर नाक 45 डिग्री नीचे घुमाएं)"
+          },
+          "correct": true,
+          "why": {
+            "en": "For right geotropic HC-BPPV, lay the patient on the healthy left side and rotate the nose downwards for 120 s (barbecue roll is an equal alternative).",
+            "hi": "दाईं जियोट्रोपिक एचसी-बीपीपीवी (HC-BPPV) के लिए मरीज को स्वस्थ बाईं करवट लिटाकर नाक 120 सेकंड के लिए नीचे घुमाई जाती है।"
+          }
+        },
+        {
+          "id": "epley-R",
+          "label": {
+            "en": "Right Epley manoeuvre",
+            "hi": "दाईं एप्ली प्रक्रिया (right Epley manoeuvre)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Epley treats the posterior canal and does not clear horizontal canal debris effectively.",
+            "hi": "एप्ली प्रक्रिया पोस्टीरियर कैनाल के लिए होती है, हॉरिजॉन्टल कैनाल के कणों के लिए नहीं।"
+          }
+        },
+        {
+          "id": "gufoni-geo-L",
+          "label": {
+            "en": "Geotropic Gufoni manoeuvre (lie on right side, nose down)",
+            "hi": "जियोट्रोपिक गुफोनी प्रक्रिया (दाईं करवट लेटें, नाक नीचे)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Lying on the affected right side with nose down treats left-sided geotropic BPPV and can worsen right-sided canalithiasis.",
+            "hi": "प्रभावित दाईं करवट लेटकर नाक नीचे करना बाईं ओर के बीपीपीवी का उपचार है।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Nystagmus beats towards the ground (geotropic) on both sides and lasts under 60 s. In geotropic horizontal canal BPPV, the affected ear is the side with the stronger response (right).",
+        "hi": "दोनों तरफ निस्टैगमस जमीन की ओर (जियोट्रोपिक) धड़कता है और 60 सेकंड से कम रहता है। जियोट्रोपिक प्रकार में जिस ओर निस्टैगमस तेज हो, वही कान प्रभावित होता है (दायां)।"
+      },
+      "whyNot": {
+        "hc-geo-L": {
+          "en": "Left roll provoked weaker nystagmus, pointing away from the left ear as the culprit.",
+          "hi": "बाएं रोल में निस्टैगमस हल्का था।"
+        },
+        "hc-apo-R": {
+          "en": "Apogeotropic nystagmus beats away from the ground and usually persists over 60 s.",
+          "hi": "एपोजियोट्रोपिक निस्टैगमस जमीन से दूर (छत की ओर) धड़कता है और प्रायः 60 सेकंड से अधिक रहता है।"
+        },
+        "pc-canal-R": {
+          "en": "Posterior canal BPPV produces torsional upbeating nystagmus on Dix-Hallpike.",
+          "hi": "पोस्टीरियर कैनाल बीपीपीवी डिक्स-हॉलपाइक में ऊपर की ओर घूमता निस्टैगमस दिखाता है।"
+        }
+      },
+      "pearl": {
+        "en": "Always run a supine roll test when the story sounds like BPPV but Dix-Hallpike is negative or shows horizontal nystagmus.",
+        "hi": "जब इतिहास बीपीपीवी जैसा लगे लेकिन डिक्स-हॉलपाइक नकारात्मक हो या क्षैतिज निस्टैगमस दिखाए, तो हमेशा सुपाइन रोल परीक्षण करें।"
+      },
+      "sources": [
+        "AAO-HNSF BPPV Guideline 2017, https://doi.org/10.1177/0194599816689667",
+        "von Brevern et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150553"
+      ]
+    },
+    {
+      "id": "v-04",
+      "level": "mbbs",
+      "age": 34,
+      "sex": "M",
+      "story": {
+        "en": "A 34-year-old engineer develops sudden continuous spinning vertigo with nausea and vomiting 1 week after a viral cold. It has lasted 18 hours without let-up. Exam shows spontaneous horizontal-torsional nystagmus beating towards his left ear, stronger on left gaze, weaker but still left-beating on right gaze, suppressed with fixation. Head impulse to the right shows an overt catch-up saccade; left is normal. Test of skew is negative.",
+        "hi": "एक 34 वर्षीय इंजीनियर को वायरल जुकाम के 1 सप्ताह बाद अचानक लगातार तेज चक्कर, जी मिचलाना और उल्टी शुरू हो गई। यह 18 घंटे से बिना रुके जारी है। जांच में बाएं कान की ओर धड़कता स्वतः क्षैतिज-घूर्णन निस्टैगमस दिखता है, जो बाएं देखने पर तेज और दाएं देखने पर हल्का पर बाईं ओर ही रहता है। दाईं ओर हेड इम्पल्स (head impulse) में करेक्टिव सैकेड (corrective saccade) मिलता है और बाईं ओर सामान्य है। टेस्ट ऑफ स्क्यू (test of skew) नकारात्मक है।"
+      },
+      "condition": "neuritis",
+      "side": "R",
+      "timing": "acute-continuous",
+      "hearing": {
+        "en": "Normal finger-rub hearing and normal 512 Hz Weber/Rinne tests; no tinnitus.",
+        "hi": "दोनों कानों में फिंगर-रब और 512 Hz वेबर/रिने (Weber/Rinne) परीक्षण सामान्य; टिनिटस नहीं है।"
+      },
+      "neuro": {
+        "en": "Normal cranial nerves, normal limb coordination; can stand and walk unaided with mild veering to the right.",
+        "hi": "कपाल तंत्रिकाएं और हाथ-पैर का समन्वय सामान्य है; हल्का दाईं ओर झुकते हुए बिना सहारे खड़ा और चल सकता है।"
+      },
+      "rightTests": [
+        "hints",
+        "caloric"
+      ],
+      "hintsValid": true,
+      "dx": "neuritis-R",
+      "options": [
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Right vestibular neuritis (acute unilateral vestibulopathy)",
+            "hi": "दायां वेस्टिबुलर न्यूराइटिस (right vestibular neuritis)"
+          }
+        },
+        {
+          "id": "neuritis-L",
+          "label": {
+            "en": "Left vestibular neuritis",
+            "hi": "बायां वेस्टिबुलर न्यूराइटिस (left vestibular neuritis)"
+          }
+        },
+        {
+          "id": "central-pica",
+          "label": {
+            "en": "Posterior inferior cerebellar artery (PICA) stroke",
+            "hi": "पीआईसीए स्ट्रोक (PICA stroke)"
+          }
+        },
+        {
+          "id": "labyrinthitis-R",
+          "label": {
+            "en": "Right labyrinthitis",
+            "hi": "दायां लैबिरिंथाइटिस (right labyrinthitis)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "steroid-short-supp",
+          "label": {
+            "en": "Antiemetic/suppressant max 2 to 3 days (e.g. prochlorperazine 5 to 10 mg PO q8h), prednisolone 60 mg OD x 5 d then taper 10 mg/day over 5 d, early vestibular rehab",
+            "hi": "अधिकतम 2 से 3 दिन उल्टी/चक्कर रोधी दवा (जैसे प्रोक्लोरपेराजिन 5 से 10 mg q8h), प्रेडनिसोलोन 60 mg रोज 5 दिन फिर 5 दिन में धीरे कम करें, और जल्दी वेस्टिबुलर पुनर्वास"
+          },
+          "correct": true,
+          "why": {
+            "en": "Matches acute unilateral vestibulopathy management: brief symptom control only, early corticosteroid taper within 72 h, and early mobilisation.",
+            "hi": "कम समय तक लक्षण नियंत्रण, 72 घंटे के भीतर स्टेरॉयड कोर्स और जल्दी व्यायाम से संतुलन सबसे अच्छा लौटता है।"
+          }
+        },
+        {
+          "id": "long-supp",
+          "label": {
+            "en": "Prescribe prochlorperazine for 4 weeks until dizziness fully clears",
+            "hi": "चक्कर पूरी तरह जाने तक 4 सप्ताह प्रोक्लोरपेराजिन (prochlorperazine) दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Prolonged vestibular suppressants blunt central compensation and prolong imbalance.",
+            "hi": "लंबे समय तक चक्कर दबाने की दवाएं मस्तिष्क के अनुकूलन (compensation) को रोक देती हैं।"
+          }
+        },
+        {
+          "id": "epley-R",
+          "label": {
+            "en": "Perform right Epley manoeuvre",
+            "hi": "दाईं एप्ली प्रक्रिया (right Epley manoeuvre) करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Epley treats BPPV, not acute continuous vestibular neuritis.",
+            "hi": "एप्ली प्रक्रिया बीपीपीवी के लिए होती है, वेस्टिबुलर न्यूराइटिस के लिए नहीं।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Acute continuous vertigo with unidirectional left-beating nystagmus obeying Alexander law, abnormal right head impulse (corrective saccade), negative skew, normal hearing, and preserved gait points to right vestibular neuritis.",
+        "hi": "लगातार चक्कर, अलेक्जेंडर नियम (Alexander law) मानने वाला बाईं ओर का एकदिशीय निस्टैगमस, दाईं ओर करेक्टिव सैकेड, सामान्य स्क्यू, सामान्य श्रवण और चलने की क्षमता दाएं वेस्टिबुलर न्यूराइटिस की पुष्टि करते हैं।"
+      },
+      "whyNot": {
+        "neuritis-L": {
+          "en": "In left neuritis, the head impulse is abnormal to the left and spontaneous nystagmus beats to the right.",
+          "hi": "बाएं न्यूराइटिस में बाईं ओर हेड इम्पल्स असामान्य होता है और निस्टैगमस दाईं ओर धड़कता है।"
+        },
+        "central-pica": {
+          "en": "PICA stroke typically shows a normal head impulse test, direction-changing nystagmus, skew deviation, or severe truncal ataxia.",
+          "hi": "पीआईसीए स्ट्रोक में प्रायः हेड इम्पल्स सामान्य होता है, निस्टैगमस दिशा बदलता है और स्क्यू या गंभीर असंतुलन मिलता है।"
+        },
+        "labyrinthitis-R": {
+          "en": "Labyrinthitis includes acute unilateral hearing loss, which is absent here.",
+          "hi": "लैबिरिंथाइटिस में एक कान में अचानक बहरापन होता है, जो यहां नहीं है।"
+        }
+      },
+      "pearl": {
+        "en": "Limit vestibular suppressants to 2 to 3 days maximum in vestibular neuritis so central compensation proceeds.",
+        "hi": "वेस्टिबुलर न्यूराइटिस में चक्कर दबाने की दवाएं अधिकतम 2 से 3 दिन तक ही सीमित रखें ताकि मस्तिष्क संतुलन वापस सीख सके।"
+      },
+      "sources": [
+        "Strupp et al., J Vestib Res 2022, https://pmc.ncbi.nlm.nih.gov/articles/PMC9661346/",
+        "kb/clinical-protocols/acute-vertigo-and-vestibular-neuritis.json"
+      ]
+    },
+    {
+      "id": "v-05",
+      "level": "mbbs",
+      "age": 29,
+      "sex": "F",
+      "story": {
+        "en": "A 29-year-old woman presents with 24 hours of continuous spinning vertigo and vomiting. There is spontaneous horizontal-torsional nystagmus beating towards her right ear, stronger on right gaze and weaker but still right-beating on left gaze. Head impulse to the left produces a clear corrective saccade; right is normal. Test of skew is negative.",
+        "hi": "एक 29 वर्षीय महिला 24 घंटे से लगातार चक्कर और उल्टी के साथ आई है। दाएं कान की ओर धड़कता स्वतः क्षैतिज-घूर्णन निस्टैगमस है, जो दाएं देखने पर तेज और बाएं देखने पर हल्का पर दाईं ओर ही रहता है। बाईं ओर हेड इम्पल्स में स्पष्ट करेक्टिव सैकेड है और दाईं ओर सामान्य है। टेस्ट ऑफ स्क्यू नकारात्मक है।"
+      },
+      "condition": "neuritis",
+      "side": "L",
+      "timing": "acute-continuous",
+      "hearing": {
+        "en": "Normal hearing bilaterally; no tinnitus.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है; टिनिटस नहीं है।"
+      },
+      "neuro": {
+        "en": "No focal deficits; walks cautiously without support, drifting slightly left.",
+        "hi": "कोई फोकल न्यूरोलॉजिकल कमी नहीं है; हल्का बाईं ओर झुकते हुए बिना सहारे सावधानी से चलती है।"
+      },
+      "rightTests": [
+        "hints",
+        "caloric"
+      ],
+      "hintsValid": true,
+      "dx": "neuritis-L",
+      "options": [
+        {
+          "id": "neuritis-L",
+          "label": {
+            "en": "Left vestibular neuritis",
+            "hi": "बायां वेस्टिबुलर न्यूराइटिस (left vestibular neuritis)"
+          }
+        },
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Right vestibular neuritis",
+            "hi": "दायां वेस्टिबुलर न्यूराइटिस (right vestibular neuritis)"
+          }
+        },
+        {
+          "id": "central-aica",
+          "label": {
+            "en": "Left AICA stroke",
+            "hi": "बायां एआईसीए स्ट्रोक (left AICA stroke)"
+          }
+        },
+        {
+          "id": "meniere-L",
+          "label": {
+            "en": "Left Meniere disease",
+            "hi": "बायां मेनियर रोग (left Meniere disease)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "vn-bundle",
+          "label": {
+            "en": "Ondansetron 4 to 8 mg q8h (max 2 to 3 days), prednisolone 60 mg OD x 5 d then taper, early vestibular rehabilitation",
+            "hi": "ऑन्डेनसेट्रॉन (ondansetron) 4 से 8 mg q8h (अधिकतम 2 से 3 दिन), प्रेडनिसोलोन 60 mg रोज 5 दिन फिर धीरे कम करें, और जल्दी वेस्टिबुलर पुनर्वास"
+          },
+          "correct": true,
+          "why": {
+            "en": "Short-term antiemetics, early corticosteroid taper within 72 h, and early rehabilitation speed recovery in peripheral neuritis.",
+            "hi": "अल्पकालिक उल्टी रोधी दवा, 72 घंटे में स्टेरॉयड और जल्दी पुनर्वास से तेजी से सुधार होता है।"
+          }
+        },
+        {
+          "id": "acyclovir",
+          "label": {
+            "en": "Start oral acyclovir for 10 days",
+            "hi": "10 दिन के लिए ओरल एसाइक्लोविर (acyclovir) शुरू करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Routine antivirals are not recommended for uncomplicated vestibular neuritis.",
+            "hi": "सामान्य वेस्टिबुलर न्यूराइटिस में एंटीवायरल दवाओं की सिफारिश नहीं है।"
+          }
+        },
+        {
+          "id": "ct-head",
+          "label": {
+            "en": "Order non-contrast CT head to rule out stroke",
+            "hi": "स्ट्रोक हटाने के लिए सादा सीटी हेड (non-contrast CT) कराएं"
+          },
+          "correct": false,
+          "why": {
+            "en": "Non-contrast CT misses most posterior fossa strokes and is unnecessary when HINTS plus and gait are clearly peripheral in a low-risk young adult.",
+            "hi": "सादा सीटी अधिकतर पोस्टीरियर फोसा स्ट्रोक छोड़ देता है और स्पष्ट पेरिफेरल हिंट्स प्लस वाले कम जोखिम के युवा मरीज में अनावश्यक है।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Spontaneous nystagmus beats away from the damaged ear (right-beating indicates left lesion), matching the corrective saccade on the left head impulse. Normal skew, normal hearing, and preserved walking support left vestibular neuritis.",
+        "hi": "स्वतः निस्टैगमस प्रभावित कान से दूर (दाईं ओर) धड़कता है, जो बाएं हेड इम्पल्स के करेक्टिव सैकेड से मेल खाता है। सामान्य स्क्यू, सामान्य श्रवण और चलने की क्षमता बाएं वेस्टिबुलर न्यूराइटिस को दर्शाते हैं।"
+      },
+      "whyNot": {
+        "neuritis-R": {
+          "en": "Right neuritis produces left-beating nystagmus and an abnormal right head impulse.",
+          "hi": "दाएं न्यूराइटिस में बाईं ओर निस्टैगमस और दाईं ओर असामान्य हेड इम्पल्स होता है।"
+        },
+        "central-aica": {
+          "en": "AICA stroke typically adds acute hearing loss, skew deviation, direction-changing nystagmus, or focal brainstem signs.",
+          "hi": "एआईसीए स्ट्रोक में प्रायः अचानक बहरापन, स्क्यू, दिशा बदलने वाला निस्टैगमस या ब्रेनस्टेम के लक्षण होते हैं।"
+        },
+        "meniere-L": {
+          "en": "Meniere episodes last 20 min to 12 h with fluctuating low-frequency hearing loss, tinnitus, and fullness.",
+          "hi": "मेनियर रोग के दौरे 20 मिनट से 12 घंटे के होते हैं और इनमें सुनने में उतार-चढ़ाव, टिनिटस और भारीपन होता है।"
+        }
+      },
+      "pearl": {
+        "en": "The fast phase of vestibular neuritis beats towards the healthy ear; the abnormal head impulse occurs when turning towards the damaged ear.",
+        "hi": "वेस्टिबुलर न्यूराइटिस में निस्टैगमस स्वस्थ कान की ओर धड़कता है; असामान्य हेड इम्पल्स प्रभावित कान की ओर घुमाने पर दिखता है।"
+      },
+      "sources": [
+        "Strupp et al., J Vestib Res 2022, https://pmc.ncbi.nlm.nih.gov/articles/PMC9661346/",
+        "kb/clinical-protocols/acute-vertigo-and-vestibular-neuritis.json"
+      ]
+    },
+    {
+      "id": "v-06",
+      "level": "mbbs",
+      "age": 67,
+      "sex": "M",
+      "story": {
+        "en": "A 67-year-old man with hypertension and diabetes wakes with sudden continuous vertigo, nausea, and inability to sit upright without falling sideways. On exam, spontaneous nystagmus beats right in primary gaze and reverses to left on leftward gaze. Head impulse test is normal bilaterally with no catch-up saccade. Alternate cover test shows a small vertical skew deviation.",
+        "hi": "उच्च रक्तचाप और मधुमेह से पीड़ित 67 वर्षीय पुरुष को अचानक लगातार चक्कर, जी मिचलाना और बिना सहारे बैठ न पाने की समस्या होती है। जांच में सीधी नजर में निस्टैगमस दाईं ओर धड़कता है और बाईं ओर देखने पर बाईं ओर पलट जाता है। हेड इम्पल्स परीक्षण दोनों ओर सामान्य है (कोई करेक्टिव सैकेड नहीं)। अल्टरनेट कवर परीक्षण (alternate cover test) में ऊर्ध्वाधर स्क्यू विचलन (vertical skew deviation) दिखता है।"
+      },
+      "condition": "central-pica",
+      "side": "R",
+      "timing": "acute-continuous",
+      "hearing": {
+        "en": "Hearing intact bilaterally on finger-rub testing.",
+        "hi": "फिंगर-रब परीक्षण में दोनों कानों की सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Severe truncal ataxia (cannot sit or stand unaided); no limb weakness; speech slightly slurred.",
+        "hi": "गंभीर ट्रंकल एटैक्सिया (बिना सहारे बैठ या खड़ा नहीं हो सकता); हाथ-पैर में कमजोरी नहीं; बोली हल्की लड़खड़ाती है।"
+      },
+      "rightTests": [
+        "hints"
+      ],
+      "hintsValid": true,
+      "dx": "central-pica-R",
+      "options": [
+        {
+          "id": "central-pica-R",
+          "label": {
+            "en": "Right PICA territory cerebellar/brainstem stroke",
+            "hi": "दायां पीआईसीए स्ट्रोक (right PICA stroke)"
+          }
+        },
+        {
+          "id": "neuritis-L",
+          "label": {
+            "en": "Left vestibular neuritis",
+            "hi": "बायां वेस्टिबुलर न्यूराइटिस (left vestibular neuritis)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Right posterior canal BPPV",
+            "hi": "दाईं पोस्टीरियर कैनाल बीपीपीवी (right posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "meniere-R",
+          "label": {
+            "en": "Right Meniere disease",
+            "hi": "दायां मेनियर रोग (right Meniere disease)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "stroke-pathway",
+          "label": {
+            "en": "Activate emergency stroke pathway with urgent brain MRI-DWI (and vascular imaging)",
+            "hi": "आपातकालीन स्ट्रोक प्रोटोकॉल सक्रिय करें और तुरंत मस्तिष्क का एमआरआई-डीडब्ल्यूआई (MRI-DWI) व वाहिका जांच कराएं"
+          },
+          "correct": true,
+          "why": {
+            "en": "Normal bilateral HIT, direction-changing nystagmus, skew deviation, and inability to sit unaided are classic central stroke signs.",
+            "hi": "सामान्य हेड इम्पल्स, दिशा बदलने वाला निस्टैगमस, स्क्यू विचलन और बैठने में असमर्थता स्पष्ट स्ट्रोक के संकेत हैं।"
+          }
+        },
+        {
+          "id": "discharge-ct",
+          "label": {
+            "en": "Discharge home with prochlorperazine if non-contrast CT head is normal",
+            "hi": "सादा सीटी हेड सामान्य आने पर प्रोक्लोरपेराजिन देकर घर भेज दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Non-contrast CT misses more than half of early posterior fossa infarcts and cannot exclude stroke.",
+            "hi": "सादा सीटी आधे से अधिक प्रारंभिक पोस्टीरियर फोसा स्ट्रोक छोड़ देता है।"
+          }
+        },
+        {
+          "id": "epley-R",
+          "label": {
+            "en": "Treat with right Epley manoeuvre",
+            "hi": "दाईं एप्ली प्रक्रिया करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Dangerous delay in an acute stroke; repositioning does not treat central infarction.",
+            "hi": "तीव्र स्ट्रोक में यह खतरनाक देरी है।"
+          }
+        }
+      ],
+      "danger": true,
+      "why": {
+        "en": "All three INFARCT central HINTS signs are present: normal head impulse in continuous AVS, direction-changing gaze-evoked nystagmus, and skew deviation, plus severe truncal ataxia.",
+        "hi": "इसमें तीनों केंद्रीय हिंट्स संकेत मौजूद हैं: लगातार चक्कर में सामान्य हेड इम्पल्स, दिशा बदलने वाला निस्टैगमस और स्क्यू विचलन, साथ में गंभीर ट्रंकल एटैक्सिया।"
+      },
+      "whyNot": {
+        "neuritis-L": {
+          "en": "Vestibular neuritis gives an abnormal head impulse, unidirectional nystagmus, and no skew deviation.",
+          "hi": "वेस्टिबुलर न्यूराइटिस में असामान्य हेड इम्पल्स, एकदिशीय निस्टैगमस और सामान्य स्क्यू होता है।"
+        },
+        "pc-canal-R": {
+          "en": "BPPV causes brief positional attacks under 60 s, never continuous vertigo with inability to sit.",
+          "hi": "बीपीपीवी में 60 सेकंड से कम के स्थितिज दौरे होते हैं, लगातार चक्कर या बैठने में असमर्थता नहीं।"
+        },
+        "meniere-R": {
+          "en": "Meniere disease causes episodic vertigo with fluctuating low-frequency hearing loss and tinnitus.",
+          "hi": "मेनियर रोग में सुनने में उतार-चढ़ाव और टिनिटस के साथ बीच-बीच में दौरे पड़ते हैं।"
+        }
+      },
+      "pearl": {
+        "en": "In acute continuous vertigo with spontaneous nystagmus, a NORMAL head impulse test is a red flag for posterior circulation stroke.",
+        "hi": "स्वतः निस्टैगमस के साथ लगातार तीव्र चक्कर में सामान्य हेड इम्पल्स परीक्षण स्ट्रोक का गंभीर चेतावनी संकेत है।"
+      },
+      "sources": [
+        "Kattah et al., Stroke 2009, https://pubmed.ncbi.nlm.nih.gov/19762709/",
+        "Edlow et al., GRACE-3, Acad Emerg Med 2023, https://doi.org/10.1111/acem.14728"
+      ]
+    },
+    {
+      "id": "v-07",
+      "level": "mbbs",
+      "age": 44,
+      "sex": "F",
+      "story": {
+        "en": "A 44-year-old teacher has had four spontaneous episodes over 6 months of severe spinning vertigo lasting 2 to 4 hours, with nausea and sweating. Each attack is preceded by roaring noise and a blocked sensation in her left ear. She is well between episodes except for mild difficulty hearing low-pitched voices on the left. Pure-tone audiometry shows fluctuating left low-frequency sensorineural hearing loss.",
+        "hi": "एक 44 वर्षीय शिक्षिका को 6 महीने में 4 बार अचानक 2 से 4 घंटे तक चलने वाले तेज चक्कर, जी मिचलाने और पसीने के दौरे पड़े हैं। हर दौरे से पहले बाएं कान में गूंजने जैसी आवाज और भारीपन होता है। बीच के समय में वह ठीक रहती है, सिवाय बाएं कान से कम आवृत्ति की आवाज सुनने में हल्की परेशानी के। प्योर-टोन ऑडियोमेट्री (pure-tone audiometry) में बाईं ओर उतार-चढ़ाव वाला लो-फ्रीक्वेंसी संवेदी बहरापन (low-frequency SNHL) मिलता है।"
+      },
+      "condition": "meniere",
+      "side": "L",
+      "timing": "spontaneous-episodic",
+      "hearing": {
+        "en": "Fluctuating left low-frequency SNHL on audiometry with roaring tinnitus and aural fullness.",
+        "hi": "ऑडियोमेट्री पर बाईं ओर उतार-चढ़ाव वाला लो-फ्रीक्वेंसी एसएनएचएल (SNHL), गूंजता टिनिटस और कान में भारीपन।"
+      },
+      "neuro": {
+        "en": "Normal cranial nerves, normal gait between attacks, no focal signs.",
+        "hi": "कपाल तंत्रिकाएं सामान्य, दौरों के बीच चाल सामान्य और कोई फोकल कमी नहीं।"
+      },
+      "rightTests": [
+        "audiometry",
+        "mri-iac"
+      ],
+      "hintsValid": false,
+      "dx": "meniere-L",
+      "options": [
+        {
+          "id": "meniere-L",
+          "label": {
+            "en": "Left Meniere disease",
+            "hi": "बायां मेनियर रोग (left Meniere disease)"
+          }
+        },
+        {
+          "id": "vestibular-migraine",
+          "label": {
+            "en": "Vestibular migraine",
+            "hi": "वेस्टिबुलर माइग्रेन (vestibular migraine)"
+          }
+        },
+        {
+          "id": "pc-canal-L",
+          "label": {
+            "en": "Left posterior canal BPPV",
+            "hi": "बाईं पोस्टीरियर कैनाल बीपीपीवी (left posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "neuritis-L",
+          "label": {
+            "en": "Left vestibular neuritis",
+            "hi": "बायां वेस्टिबुलर न्यूराइटिस (left vestibular neuritis)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "diet-betahistine",
+          "label": {
+            "en": "Low-sodium diet (1,500 to 2,000 mg/day), betahistine 16 mg PO TID for prophylaxis, short-term antiemetic <=72 h for attacks, MRI IAC once",
+            "hi": "कम नमक का आहार (1,500 से 2,000 mg/दिन), रोकथाम हेतु बीटाहिस्टीन 16 mg दिन में तीन बार, दौरे में अधिकतम 72 घंटे उल्टी रोधी दवा और एक बार एमआरआई आईएसी (MRI IAC)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Standard management combines dietary sodium restriction, prophylaxis when frequent, brief attack relief, and MRI IAC to exclude vestibular schwannoma.",
+            "hi": "कम नमक आहार, नियमित रोकथाम दवा, दौरों में सीमित उपचार और वेस्टिबुलर श्वानोमा हटाने के लिए एमआरआई आईएसी आवश्यक है।"
+          }
+        },
+        {
+          "id": "chronic-cinnarizine",
+          "label": {
+            "en": "Daily cinnarizine 50 mg TID indefinitely",
+            "hi": "लगातार अनिश्चित काल तक सिनैरिज़ीन 50 mg दिन में तीन बार"
+          },
+          "correct": false,
+          "why": {
+            "en": "Long-term suppressants impair compensation and cause parkinsonism and falls in older adults.",
+            "hi": "लंबे समय तक सिनैरिज़ीन लेने से संतुलन बिगड़ता है और पार्किंसनिज्म व गिरने का खतरा बढ़ता है।"
+          }
+        },
+        {
+          "id": "epley-L",
+          "label": {
+            "en": "Left Epley manoeuvre",
+            "hi": "बाईं एप्ली प्रक्रिया"
+          },
+          "correct": false,
+          "why": {
+            "en": "Spontaneous hours-long vertigo with fluctuating hearing loss is endolymphatic hydrops, not BPPV.",
+            "hi": "सुनने में उतार-चढ़ाव के साथ घंटों के दौरे बीपीपीवी नहीं हैं।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Recurrent spontaneous vertigo lasting 20 min to 12 h with audiometrically proven fluctuating low-frequency SNHL, roaring tinnitus, and ipsilateral fullness fulfils definite Meniere disease criteria.",
+        "hi": "20 मिनट से 12 घंटे तक के बार-बार स्वतः चक्कर के दौरे, ऑडियोमेट्री पर लो-फ्रीक्वेंसी एसएनएचएल, टिनिटस और कान में भारीपन मेनियर रोग के निश्चित मानदंड पूरे करते हैं।"
+      },
+      "whyNot": {
+        "vestibular-migraine": {
+          "en": "Vestibular migraine lacks progressive fluctuating low-frequency SNHL and usually includes headache or photophobia.",
+          "hi": "वेस्टिबुलर माइग्रेन में लो-फ्रीक्वेंसी एसएनएचएल का उतार-चढ़ाव नहीं होता और सिरदर्द या फोटोफोबिया रहता है।"
+        },
+        "pc-canal-L": {
+          "en": "BPPV attacks are head-motion triggered and last under 60 s without hearing loss.",
+          "hi": "बीपीपीवी के दौरे सिर हिलाने से 60 सेकंड से कम के लिए होते हैं और बहरापन नहीं होता।"
+        },
+        "neuritis-L": {
+          "en": "Neuritis causes one prolonged episode lasting days with normal hearing.",
+          "hi": "न्यूराइटिस में सामान्य श्रवण के साथ एक लंबा दौरा होता है जो कई दिन चलता है।"
+        }
+      },
+      "pearl": {
+        "en": "Always obtain MRI internal auditory canals at least once in suspected Meniere disease to exclude vestibular schwannoma.",
+        "hi": "मेनियर रोग के संदेह में वेस्टिबुलर श्वानोमा (vestibular schwannoma) को हटाने के लिए कम से कम एक बार एमआरआई आईएसी जरूर कराएं।"
+      },
+      "sources": [
+        "Lopez-Escamez et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150549",
+        "AAO-HNS Meniere Guideline 2020, https://doi.org/10.1177/0194599820909438",
+        "kb/clinical-protocols/meniere-disease.json"
+      ]
+    },
+    {
+      "id": "v-08",
+      "level": "mbbs",
+      "age": 32,
+      "sex": "F",
+      "story": {
+        "en": "A 32-year-old woman reports six episodes over 1 year of moderate-to-severe spinning and rocking lasting 3 to 6 hours. During most attacks she develops bright zig-zag lines in her vision, light sensitivity, and a throbbing unilateral headache. Between episodes she feels completely normal.",
+        "hi": "एक 32 वर्षीय महिला को 1 साल में 6 बार मध्यम से तेज चक्कर और झूलने जैसी अनुभूति के 3 से 6 घंटे लंबे दौरे पड़े हैं। अधिकतर दौरों के दौरान उसे आंखों के आगे चमकती टेढ़ी-मेढ़ी रेखाएं, तेज रोशनी से परेशानी और एक तरफ धड़कने वाला सिरदर्द होता है। बीच में वह बिल्कुल सामान्य रहती है।"
+      },
+      "condition": "vestibular-migraine",
+      "side": null,
+      "timing": "spontaneous-episodic",
+      "hearing": {
+        "en": "Normal hearing bilaterally; no roaring tinnitus or progressive loss.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है; कोई गूंजता टिनिटस या बढ़ता बहरापन नहीं।"
+      },
+      "neuro": {
+        "en": "Normal neurological examination and normal audiogram between attacks.",
+        "hi": "दौरों के बीच न्यूरोलॉजिकल जांच और ऑडियोग्राम सामान्य हैं।"
+      },
+      "rightTests": [
+        "audiometry"
+      ],
+      "hintsValid": false,
+      "dx": "vestibular-migraine",
+      "options": [
+        {
+          "id": "vestibular-migraine",
+          "label": {
+            "en": "Vestibular migraine",
+            "hi": "वेस्टिबुलर माइग्रेन (vestibular migraine)"
+          }
+        },
+        {
+          "id": "meniere",
+          "label": {
+            "en": "Meniere disease",
+            "hi": "मेनियर रोग (Meniere disease)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Posterior canal BPPV",
+            "hi": "पोस्टीरियर कैनाल बीपीपीवी (posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "tia",
+          "label": {
+            "en": "Vertebrobasilar TIA",
+            "hi": "वर्टिब्रोबैसिलर टीआईए (vertebrobasilar TIA)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "migraine-mgmt",
+          "label": {
+            "en": "Migraine trigger management, acute attack symptomatic relief, and consider migraine prophylaxis if frequent",
+            "hi": "माइग्रेन ट्रिगर से बचाव, दौरे में लक्षणों का उपचार और बार-बार दौरे होने पर रोकथाम की दवा पर विचार"
+          },
+          "correct": true,
+          "why": {
+            "en": "Addressing sleep, caffeine, dehydration, and migraine prophylaxis reduces both headache and vertigo episodes.",
+            "hi": "नींद, कैफीन, पानी की कमी पर ध्यान देने और माइग्रेन रोकथाम से सिरदर्द व चक्कर दोनों घटते हैं।"
+          }
+        },
+        {
+          "id": "gentamicin",
+          "label": {
+            "en": "Intratympanic gentamicin injection",
+            "hi": "इंट्राटिम्पेनिक जेंटामाइसिन इंजेक्शन (intratympanic gentamicin)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Destructive inner-ear therapy is contraindicated in vestibular migraine and risks permanent hearing loss.",
+            "hi": "यह वेस्टिबुलर माइग्रेन में वर्जित है और स्थायी बहरेपन का खतरा देता है।"
+          }
+        },
+        {
+          "id": "epley",
+          "label": {
+            "en": "Weekly Epley manoeuvre",
+            "hi": "साप्ताहिक एप्ली प्रक्रिया"
+          },
+          "correct": false,
+          "why": {
+            "en": "Canalith repositioning does not treat migrainous vertigo.",
+            "hi": "एप्ली प्रक्रिया माइग्रेन के चक्कर का इलाज नहीं करती।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Five or more moderate-to-severe vestibular episodes lasting 5 minutes to 72 hours, migraine history, and visual aura, photophobia, or headache during at least 50% of attacks meet vestibular migraine criteria.",
+        "hi": "5 मिनट से 72 घंटे के 5 या अधिक चक्कर के दौरे, माइग्रेन का इतिहास और आधे से अधिक दौरों में विजुअल ऑरा, फोटोफोबिया या सिरदर्द वेस्टिबुलर माइग्रेन की पुष्टि करते हैं।"
+      },
+      "whyNot": {
+        "meniere": {
+          "en": "No fluctuating low-frequency hearing loss, roaring tinnitus, or aural fullness.",
+          "hi": "सुनने में उतार-चढ़ाव, गूंजता टिनिटस या कान में भारीपन नहीं है।"
+        },
+        "pc-canal-R": {
+          "en": "Episodes are spontaneous and last hours rather than seconds after head turns.",
+          "hi": "दौरे स्वतः होते हैं और सेकंड के बजाय घंटों चलते हैं।"
+        },
+        "tia": {
+          "en": "Stereotyped migraine visual aura and photophobia in a young woman over 1 year without vascular deficits favour migraine.",
+          "hi": "एक वर्ष से बार-बार विजुअल ऑरा और फोटोफोबिया के साथ दौरे युवा महिला में माइग्रेन की ओर संकेत करते हैं।"
+        }
+      },
+      "pearl": {
+        "en": "Migraine features do not have to occur with every vertigo attack; 50% of attacks is enough for the diagnostic threshold.",
+        "hi": "निदान के लिए हर चक्कर के दौरे में सिरदर्द होना जरूरी नहीं है; कम से कम 50% दौरों में माइग्रेन लक्षण पर्याप्त होते हैं।"
+      },
+      "sources": [
+        "Lempert et al., J Vestib Res 2022, https://pmc.ncbi.nlm.nih.gov/articles/PMC9123861/"
+      ]
+    },
+    {
+      "id": "v-09",
+      "level": "mbbs",
+      "age": 72,
+      "sex": "M",
+      "story": {
+        "en": "A 72-year-old man complains of feeling faint, dim-visioned, and unsteady for 15 to 20 seconds when he gets up quickly from sitting or lying down, starting 2 weeks after his blood pressure tablets were doubled. Nothing spins. Supine BP is 142/84 mmHg; standing BP at 2 minutes is 108/68 mmHg. Positional tests and head impulse test are completely normal.",
+        "hi": "एक 72 वर्षीय पुरुष को रक्तचाप की दवा दोगुनी होने के 2 सप्ताह बाद से बैठने या लेटने से तेजी से खड़े होने पर 15 से 20 सेकंड के लिए आंखों के आगे अंधेरा, चक्कर जैसा हल्कापन और असंतुलन महसूस होता है। कुछ घूमता नहीं है। लेटने पर बीपी (BP) 142/84 mmHg और खड़े होने के 2 मिनट बाद 108/68 mmHg है। स्थितिज और हेड इम्पल्स परीक्षण सामान्य हैं।"
+      },
+      "condition": "none",
+      "side": null,
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal age-appropriate hearing; no tinnitus.",
+        "hi": "उम्र के अनुसार सामान्य श्रवण; टिनिटस नहीं है।"
+      },
+      "neuro": {
+        "en": "No nystagmus in any gaze or position; normal cranial nerves and strength.",
+        "hi": "किसी भी दिशा या स्थिति में निस्टैगमस नहीं है; कपाल तंत्रिकाएं और ताकत सामान्य हैं।"
+      },
+      "rightTests": [
+        "orthostatic-bp"
+      ],
+      "hintsValid": false,
+      "dx": "orthostatic-hypotension",
+      "options": [
+        {
+          "id": "orthostatic-hypotension",
+          "label": {
+            "en": "Orthostatic hypotension (non-vestibular)",
+            "hi": "ऑर्थोस्टैटिक हाइपोटेंशन, गैर-वेस्टिबुलर (orthostatic hypotension)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Posterior canal BPPV",
+            "hi": "पोस्टीरियर कैनाल बीपीपीवी (posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "bilateral-vestibulopathy",
+          "label": {
+            "en": "Bilateral vestibulopathy",
+            "hi": "द्विपक्षीय वेस्टिबुलोपैथी (bilateral vestibulopathy)"
+          }
+        },
+        {
+          "id": "central-pica",
+          "label": {
+            "en": "Posterior circulation stroke",
+            "hi": "पोस्टीरियर सर्कुलेशन स्ट्रोक (posterior circulation stroke)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "review-meds",
+          "label": {
+            "en": "Review and reduce offending antihypertensive/diuretic dose, advise slow postural rises, hydration, and check CBC/ECG",
+            "hi": "जिम्मेदार बीपी दवा की खुराक की समीक्षा कर कम करें, धीरे उठने व पर्याप्त पानी की सलाह दें और सीबीसी/ईसीजी (CBC/ECG) जांचें"
+          },
+          "correct": true,
+          "why": {
+            "en": "Systolic drop of 34 mmHg on standing after dose escalation explains presyncope; correcting the cause prevents falls.",
+            "hi": "खुराक बढ़ने के बाद खड़े होने पर सिस्टोलिक बीपी में 34 mmHg की गिरावट इसका कारण है; इसे सुधारने से गिरने से बचाव होता है।"
+          }
+        },
+        {
+          "id": "epley",
+          "label": {
+            "en": "Perform bilateral Epley manoeuvres",
+            "hi": "दोनों ओर एप्ली प्रक्रिया करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Positional tests are negative and there is no vestibular spinning.",
+            "hi": "स्थितिज परीक्षण नकारात्मक हैं और घूमने वाला चक्कर नहीं है।"
+          }
+        },
+        {
+          "id": "cinnarizine",
+          "label": {
+            "en": "Start cinnarizine 25 mg TID",
+            "hi": "सिनैरिज़ीन 25 mg दिन में तीन बार शुरू करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Vestibular suppressants worsen orthostatic falls in older adults and do not treat hypotension.",
+            "hi": "चक्कर दबाने की दवाएं बुजुर्गों में गिरने का खतरा और बढ़ाती हैं।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "A standing BP drop >=20 mmHg systolic or >=10 mmHg diastolic within 3 minutes, reproducing presyncope without spinning or nystagmus, confirms orthostatic hypotension rather than a vestibular disorder.",
+        "hi": "खड़े होने के 3 मिनट के भीतर सिस्टोलिक बीपी में 20 mmHg या अधिक की गिरावट, बिना घूमने और निस्टैगमस के, ऑर्थोस्टैटिक हाइपोटेंशन को सिद्ध करती है।"
+      },
+      "whyNot": {
+        "pc-canal-R": {
+          "en": "BPPV causes spinning with positional nystagmus on lying back, not dim vision on standing with a BP drop.",
+          "hi": "बीपीपीवी लेटने पर घूमने और निस्टैगमस के साथ होता है।"
+        },
+        "bilateral-vestibulopathy": {
+          "en": "Bilateral vestibulopathy shows bilateral corrective saccades on HIT and oscillopsia during walking.",
+          "hi": "द्विपक्षीय वेस्टिबुलोपैथी में दोनों ओर हेड इम्पल्स असामान्य होता है।"
+        },
+        "central-pica": {
+          "en": "No acute continuous vertigo, nystagmus, skew, or neurological deficit is present.",
+          "hi": "लगातार चक्कर, निस्टैगमस, स्क्यू या कोई न्यूरोलॉजिकल कमी नहीं है।"
+        }
+      },
+      "pearl": {
+        "en": "Not every \"dizzy on getting up\" patient has BPPV. Always check lying and standing BP before labelling dizziness vestibular.",
+        "hi": "उठने पर चक्कर आने वाला हर मरीज बीपीपीवी नहीं होता। हमेशा लेटे और खड़े बीपी की जांच करें।"
+      },
+      "sources": [
+        "Freeman et al., Clin Auton Res 2011 (Orthostatic hypotension consensus)",
+        "Edlow et al., GRACE-3, Acad Emerg Med 2023, https://doi.org/10.1111/acem.14728"
+      ]
+    },
+    {
+      "id": "v-10",
+      "level": "mbbs",
+      "age": 28,
+      "sex": "M",
+      "story": {
+        "en": "A 28-year-old healthy non-smoker presents 1 day after a viral upper respiratory illness with sudden continuous spinning vertigo, nausea, and muffled hearing plus ringing in his right ear. Exam shows unidirectional left-beating horizontal-torsional nystagmus obeying Alexander law, abnormal right head impulse (corrective saccade), negative skew, and normal gait with mild rightward veering. 512 Hz Weber lateralises to the left ear; Rinne is positive bilaterally.",
+        "hi": "एक 28 वर्षीय स्वस्थ धूम्रपान न करने वाले युवक को वायरल जुकाम के 1 दिन बाद अचानक लगातार चक्कर, जी मिचलाना और दाएं कान में कम सुनाई देना व सीटी बजना शुरू हुआ है। जांच में अलेक्जेंडर नियम मानने वाला बाईं ओर का एकदिशीय निस्टैगमस, दाईं ओर असामान्य हेड इम्पल्स, नकारात्मक स्क्यू और हल्के दाएं झुकाव के साथ सामान्य चाल है। 512 Hz वेबर बाएं कान की ओर जाता है और रिने दोनों ओर सकारात्मक है।"
+      },
+      "condition": "labyrinthitis",
+      "side": "R",
+      "timing": "acute-continuous",
+      "hearing": {
+        "en": "New right-sided sensorineural hearing loss (Weber to left, Rinne positive bilaterally) with tinnitus.",
+        "hi": "दाएं कान में नया संवेदी बहरापन (वेबर बाएं, रिने दोनों ओर सकारात्मक) और टिनिटस।"
+      },
+      "neuro": {
+        "en": "Normal facial nerve, sensation, speech, and limb coordination; MRI-DWI brain ordered because of new hearing loss was normal.",
+        "hi": "चेहरे की तंत्रिका, संवेदना, बोली और हाथ-पैर समन्वय सामान्य; नए बहरेपन के कारण कराया गया एमआरआई-डीडब्ल्यूआई सामान्य रहा।"
+      },
+      "rightTests": [
+        "hints",
+        "audiometry",
+        "mri-iac"
+      ],
+      "hintsValid": true,
+      "dx": "labyrinthitis-R",
+      "options": [
+        {
+          "id": "labyrinthitis-R",
+          "label": {
+            "en": "Right acute labyrinthitis (with sudden SNHL)",
+            "hi": "दायां एक्यूट लैबिरिंथाइटिस, अचानक एसएनएचएल सहित (right labyrinthitis)"
+          }
+        },
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Right vestibular neuritis",
+            "hi": "दायां वेस्टिबुलर न्यूराइटिस (right vestibular neuritis)"
+          }
+        },
+        {
+          "id": "central-aica-R",
+          "label": {
+            "en": "Right AICA stroke",
+            "hi": "दायां एआईसीए स्ट्रोक (right AICA stroke)"
+          }
+        },
+        {
+          "id": "meniere-R",
+          "label": {
+            "en": "Right Meniere disease",
+            "hi": "दायां मेनियर रोग (right Meniere disease)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "ssnhl-steroid",
+          "label": {
+            "en": "Exclude AICA stroke first, then start prednisolone 1 mg/kg/day (max 60 mg/day) x 10 to 14 d with taper + urgent ENT audiometry/MRI IAC + antiemetic <=3 d",
+            "hi": "पहले एआईसीए स्ट्रोक हटाएं, फिर प्रेडनिसोलोन 1 mg/kg/दिन (अधिकतम 60 mg) 10 से 14 दिन और धीरे कम करें, तुरंत ईएनटी ऑडियोमेट्री/एमआरआई आईएसी और अधिकतम 3 दिन उल्टी रोधी दवा"
+          },
+          "correct": true,
+          "why": {
+            "en": "Acute unilateral SNHL requires urgent high-dose steroid therapy within 14 days (ideally within 72 h) plus stroke exclusion and MRI IAC.",
+            "hi": "अचानक एकतरफा संवेदी बहरेपन में 14 दिन के भीतर (बेहतर 72 घंटे में) उच्च खुराक स्टेरॉयड, स्ट्रोक जांच और एमआरआई आईएसी जरूरी है।"
+          }
+        },
+        {
+          "id": "decongestant",
+          "label": {
+            "en": "Treat as Eustachian tube blockage with nasal decongestants and review in 3 weeks",
+            "hi": "यूस्टेशियन ट्यूब रुकावट मानकर नेजल डिकंजेस्टेंट दें और 3 सप्ताह बाद बुलाएं"
+          },
+          "correct": false,
+          "why": {
+            "en": "Weber to the good ear proves sensorineural loss, not conductive; waiting 3 weeks misses the steroid window.",
+            "hi": "वेबर का स्वस्थ कान की ओर जाना संवेदी बहरापन दर्शाता है; 3 सप्ताह रुकने से स्टेरॉयड का समय निकल जाता है।"
+          }
+        },
+        {
+          "id": "routine-abx",
+          "label": {
+            "en": "Prescribe oral amoxicillin and acyclovir",
+            "hi": "ओरल एमोक्सिसिलिन और एसाइक्लोविर दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Routine empiric antibiotics and antivirals are not beneficial in non-suppurative viral labyrinthitis or idiopathic SSNHL.",
+            "hi": "बिना मवाद वाले लैबिरिंथाइटिस या अज्ञातहेतुक बहरेपन में नियमित एंटीबायोटिक और एंटीवायरल से लाभ नहीं मिलता।"
+          }
+        }
+      ],
+      "danger": true,
+      "why": {
+        "en": "Continuous vertigo with peripheral vestibular signs plus new acute unilateral SNHL fits right labyrinthitis, once AICA stroke is ruled out by careful exam and neuroimaging.",
+        "hi": "लगातार चक्कर, पेरिफेरल वेस्टिबुलर चिह्नों और दाएं कान में नए संवेदी बहरेपन का संयोजन (एआईसीए स्ट्रोक हटने के बाद) दाएं लैबिरिंथाइटिस को दर्शाता है।"
+      },
+      "whyNot": {
+        "neuritis-R": {
+          "en": "Vestibular neuritis spares hearing completely.",
+          "hi": "वेस्टिबुलर न्यूराइटिस में सुनने की क्षमता पूरी तरह सामान्य रहती है।"
+        },
+        "central-aica-R": {
+          "en": "Must always be excluded first, but this young low-risk patient has no skew, no direction-changing nystagmus, no brainstem signs, and normal MRI-DWI.",
+          "hi": "इसे हमेशा पहले हटाना होता है, पर इस कम जोखिम के युवा मरीज में स्क्यू, दिशा बदलने वाला निस्टैगमस या ब्रेनस्टेम चिह्न नहीं हैं।"
+        },
+        "meniere-R": {
+          "en": "Meniere disease causes recurrent episodic attacks lasting hours, not a first continuous viral-onset episode.",
+          "hi": "मेनियर रोग में बार-बार कुछ घंटों के दौरे होते हैं।"
+        }
+      },
+      "pearl": {
+        "en": "Never assume acute vertigo with hearing loss is benign labyrinthitis without HINTS plus screening and considering AICA stroke.",
+        "hi": "चक्कर के साथ अचानक बहरेपन को हिंट्स प्लस जांच और एआईसीए स्ट्रोक का ध्यान किए बिना कभी सामान्य लैबिरिंथाइटिस न मानें।"
+      },
+      "sources": [
+        "AAO-HNS Sudden Hearing Loss Guideline 2019, https://doi.org/10.1177/0194599819859885",
+        "kb/clinical-protocols/sudden-hearing-loss.json",
+        "kb/clinical-protocols/acute-vertigo-and-vestibular-neuritis.json"
+      ]
+    },
+    {
+      "id": "v-11",
+      "level": "mbbs",
+      "age": 76,
+      "sex": "F",
+      "story": {
+        "en": "A 76-year-old woman had a fall getting out of bed last week and has been taking oral cinnarizine twice daily for 6 weeks for \"dizziness\". She describes brief spinning lasting 30 s whenever she lies down or turns right in bed. Right Dix-Hallpike triggers upbeating torsional nystagmus (upper pole towards her right ear) after 5 s latency, fading at 40 s.",
+        "hi": "एक 76 वर्षीय महिला पिछले सप्ताह बिस्तर से उठते समय गिर गई थी और 6 सप्ताह से चक्कर के लिए दिन में दो बार सिनैरिज़ीन (cinnarizine) ले रही है। वह लेटने या दाईं करवट पलटने पर 30 सेकंड के चक्कर बताती है। दाएं डिक्स-हॉलपाइक में 5 सेकंड की देरी के बाद दाएं कान की ओर घूमता और ऊपर धड़कता निस्टैगमस आता है जो 40 सेकंड में शांत हो जाता है।"
+      },
+      "condition": "pc-canal",
+      "side": "R",
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Symmetric mild presbycusis; no tinnitus.",
+        "hi": "दोनों कानों में उम्र संबंधी हल्की सुनने की कमी; टिनिटस नहीं।"
+      },
+      "neuro": {
+        "en": "No focal neurological signs; slow cautious gait using a walking stick.",
+        "hi": "कोई फोकल न्यूरोलॉजिकल कमी नहीं; छड़ी के सहारे धीमी सावधान चाल।"
+      },
+      "rightTests": [
+        "dixhallpike"
+      ],
+      "hintsValid": false,
+      "dx": "pc-canal-R",
+      "options": [
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Right posterior canal BPPV (reversible fall risk)",
+            "hi": "दाईं पोस्टीरियर कैनाल बीपीपीवी (right posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "orthostatic-hypotension",
+          "label": {
+            "en": "Orthostatic hypotension",
+            "hi": "ऑर्थोस्टैटिक हाइपोटेंशन (orthostatic hypotension)"
+          }
+        },
+        {
+          "id": "central-positional",
+          "label": {
+            "en": "Central positional nystagmus",
+            "hi": "केंद्रीय स्थितिज निस्टैगमस (central positional nystagmus)"
+          }
+        },
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Chronic right vestibular neuritis",
+            "hi": "पुराना दायां वेस्टिबुलर न्यूराइटिस (chronic vestibular neuritis)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "stop-cinn-epley",
+          "label": {
+            "en": "Stop routine cinnarizine, perform right Epley manoeuvre, assess home fall safety",
+            "hi": "नियमित सिनैरिज़ीन बंद करें, दाईं एप्ली प्रक्रिया करें और घर में गिरने से बचाव की समीक्षा करें"
+          },
+          "correct": true,
+          "why": {
+            "en": "Untreated BPPV plus sedating cinnarizine increases fall risk in older adults; repositioning resolves the root cause.",
+            "hi": "बिना इलाज का बीपीपीवी और नींद लाने वाली सिनैरिज़ीन बुजुर्गों में गिरने का खतरा बढ़ाती है; एप्ली प्रक्रिया मूल कारण ठीक करती है।"
+          }
+        },
+        {
+          "id": "increase-cinn",
+          "label": {
+            "en": "Increase cinnarizine to three times daily",
+            "hi": "सिनैरिज़ीन की खुराक दिन में तीन बार कर दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Worsens sedation, drug-induced parkinsonism, and fall risk.",
+            "hi": "इससे सुस्ती, पार्किंसनिज्म और गिरने का जोखिम और बढ़ता है।"
+          }
+        },
+        {
+          "id": "collar",
+          "label": {
+            "en": "Fit a soft cervical collar after Epley",
+            "hi": "एप्ली के बाद नरम सर्वाइकल कॉलर पहनाएं"
+          },
+          "correct": false,
+          "why": {
+            "en": "Postural restrictions and collars are not recommended after repositioning.",
+            "hi": "प्रक्रिया के बाद कॉलर पहनने की सलाह नहीं दी जाती।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Classic right Dix-Hallpike confirms right posterior canal BPPV, a common reversible cause of falls in older adults worsened by unnecessary vestibular suppressants.",
+        "hi": "सामान्य दायां डिक्स-हॉलपाइक दाईं पोस्टीरियर कैनाल बीपीपीवी की पुष्टि करता है, जो बुजुर्गों में गिरने का इलाज योग्य कारण है।"
+      },
+      "whyNot": {
+        "orthostatic-hypotension": {
+          "en": "The trigger is lying down/rolling in bed with classic torsional upbeating nystagmus.",
+          "hi": "लक्षण लेटने व पलटने से और स्पष्ट घूर्णन निस्टैगमस के साथ आते हैं।"
+        },
+        "central-positional": {
+          "en": "Presence of latency, finite duration under 60 s, and upbeating torsional vector fit peripheral BPPV.",
+          "hi": "देरी, 60 सेकंड से कम अवधि और ऊपर घूमने वाला निस्टैगमस पेरिफेरल बीपीपीवी दर्शाते हैं।"
+        },
+        "neuritis-R": {
+          "en": "Neuritis does not present with brief triggered spinning and normal inter-episode gaze.",
+          "hi": "न्यूराइटिस क्षणिक स्थितिज चक्कर के रूप में नहीं आता।"
+        }
+      },
+      "pearl": {
+        "en": "Always perform Dix-Hallpike in older adults with unexplained falls and stop unnecessary chronic cinnarizine or prochlorperazine.",
+        "hi": "अस्पष्ट कारण से गिरने वाले बुजुर्गों में डिक्स-हॉलपाइक जरूर करें और अनावश्यक सिनैरिज़ीन या प्रोक्लोरपेराजिन बंद करें।"
+      },
+      "sources": [
+        "AAO-HNSF BPPV Guideline 2017, https://doi.org/10.1177/0194599816689667",
+        "kb/clinical-protocols/bppv-vertigo.json"
+      ]
+    },
+    {
+      "id": "v-12",
+      "level": "mbbs",
+      "age": 59,
+      "sex": "M",
+      "story": {
+        "en": "A 59-year-old smoker presents 10 hours after sudden continuous vertigo, vomiting, and imbalance. A non-contrast CT head ordered at triage is normal. On exam, spontaneous left-beating nystagmus in primary gaze switches to right-beating on rightward gaze. Head impulse test is normal bilaterally. He cannot walk unassisted.",
+        "hi": "एक 59 वर्षीय धूम्रपान करने वाला पुरुष अचानक लगातार चक्कर, उल्टी और असंतुलन के 10 घंटे बाद आया है। ट्रायएज पर कराया गया सादा सीटी हेड सामान्य है। जांच में सीधी नजर में बाईं ओर धड़कता निस्टैगमस दाईं ओर देखने पर दाईं ओर पलट जाता है। हेड इम्पल्स परीक्षण दोनों ओर सामान्य है। वह बिना सहारे चल नहीं पाता।"
+      },
+      "condition": "central-pica",
+      "side": "L",
+      "timing": "acute-continuous",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Truncal ataxia requiring two people to stand; no obvious limb weakness.",
+        "hi": "गंभीर ट्रंकल एटैक्सिया, खड़े होने के लिए दो लोगों के सहारे की जरूरत; हाथ-पैर में स्पष्ट कमजोरी नहीं।"
+      },
+      "rightTests": [
+        "hints"
+      ],
+      "hintsValid": true,
+      "dx": "central-pica-L",
+      "options": [
+        {
+          "id": "central-pica-L",
+          "label": {
+            "en": "Left PICA territory posterior circulation stroke",
+            "hi": "बायां पीआईसीए स्ट्रोक (left PICA stroke)"
+          }
+        },
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Right vestibular neuritis",
+            "hi": "दायां वेस्टिबुलर न्यूराइटिस (right vestibular neuritis)"
+          }
+        },
+        {
+          "id": "hc-geo-L",
+          "label": {
+            "en": "Left horizontal canal BPPV",
+            "hi": "बाईं हॉरिजॉन्टल कैनाल बीपीपीवी (left horizontal canal BPPV)"
+          }
+        },
+        {
+          "id": "vestibular-migraine",
+          "label": {
+            "en": "Vestibular migraine",
+            "hi": "वेस्टिबुलर माइग्रेन (vestibular migraine)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "urgent-mri-stroke",
+          "label": {
+            "en": "Admit under stroke pathway and obtain MRI brain with DWI (repeat after 48 h if early scan is negative)",
+            "hi": "स्ट्रोक प्रोटोकॉल में भर्ती करें और एमआरआई-डीडब्ल्यूआई (MRI-DWI) कराएं (प्रारंभिक स्कैन नकारात्मक रहे तो 48 घंटे बाद दोहराएं)"
+          },
+          "correct": true,
+          "why": {
+            "en": "Early CT misses most posterior fossa strokes and early MRI-DWI (12 to 48 h) still misses roughly 12 to 20%; central HINTS overrides negative early imaging.",
+            "hi": "सादा सीटी अधिकांश स्ट्रोक छोड़ता है और 12 से 48 घंटे के भीतर एमआरआई भी 12 से 20% मामलों में नकारात्मक आ सकता है।"
+          }
+        },
+        {
+          "id": "reassure-ct",
+          "label": {
+            "en": "Reassure stroke is excluded by the normal CT head and discharge with dimenhydrinate",
+            "hi": "सादा सीटी सामान्य है कहकर स्ट्रोक से इनकार करें और डाइमेनहाइड्रिनेट देकर भेज दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Ruling out cerebellar stroke with a normal non-contrast CT is a dangerous error.",
+            "hi": "सामान्य सादे सीटी से सेरिबेलर स्ट्रोक को खारिज करना गंभीर भूल है।"
+          }
+        },
+        {
+          "id": "home-rehab",
+          "label": {
+            "en": "Refer for outpatient vestibular exercises next week",
+            "hi": "अगले सप्ताह ओपीडी में वेस्टिबुलर व्यायाम के लिए भेजें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Acute cerebellar infarction can swell and compress the fourth ventricle/brainstem, causing rapid deterioration.",
+            "hi": "तीव्र सेरिबेलर स्ट्रोक में सूजन से ब्रेनस्टेम पर दबाव बढ़ सकता है।"
+          }
+        }
+      ],
+      "danger": true,
+      "why": {
+        "en": "Normal bilateral head impulse in continuous AVS, direction-changing gaze-evoked nystagmus, and severe truncal ataxia indicate posterior circulation stroke despite a normal CT head.",
+        "hi": "लगातार चक्कर में सामान्य हेड इम्पल्स, दिशा बदलने वाला निस्टैगमस और गंभीर ट्रंकल एटैक्सिया सामान्य सीटी के बावजूद स्ट्रोक दर्शाते हैं।"
+      },
+      "whyNot": {
+        "neuritis-R": {
+          "en": "Neuritis causes an abnormal right head impulse and strictly unidirectional nystagmus.",
+          "hi": "न्यूराइटिस में असामान्य हेड इम्पल्स और एकदिशीय निस्टैगमस होता है।"
+        },
+        "hc-geo-L": {
+          "en": "BPPV does not cause continuous vertigo or inability to stand.",
+          "hi": "बीपीपीवी लगातार चक्कर या खड़े होने में असमर्थता पैदा नहीं करता।"
+        },
+        "vestibular-migraine": {
+          "en": "First presentation in a 59-year-old smoker with central HINTS and inability to walk is stroke until proven otherwise.",
+          "hi": "59 वर्षीय धूम्रपान करने वाले में पहली बार केंद्रीय हिंट्स और चलने में असमर्थता स्ट्रोक है।"
+        }
+      },
+      "pearl": {
+        "en": "MRI-DWI performed within 12 to 48 h misses about 12 to 20% of small posterior fossa strokes. When HINTS is central, treat as stroke and repeat MRI after 48 h if initially negative.",
+        "hi": "12 से 48 घंटे के भीतर किया गया एमआरआई-डीडब्ल्यूआई लगभग 12 से 20% छोटे स्ट्रोक छोड़ सकता है; हिंट्स केंद्रीय होने पर स्ट्रोक मानकर इलाज करें और 48 घंटे बाद स्कैन दोहराएं।"
+      },
+      "sources": [
+        "Kattah et al., Stroke 2009, https://pubmed.ncbi.nlm.nih.gov/19762709/",
+        "Edlow et al., GRACE-3, Acad Emerg Med 2023, https://doi.org/10.1111/acem.14728"
+      ]
+    },
+    {
+      "id": "v-13",
+      "level": "resident",
+      "age": 51,
+      "sex": "M",
+      "story": {
+        "en": "A 51-year-old man has brief spinning attacks lasting 40 s on rolling in bed. Dix-Hallpike tests are negative. Supine roll test shows geotropic horizontal nystagmus on both sides: strong left-beating nystagmus (38 s) on left roll, milder right-beating nystagmus (25 s) on right roll.",
+        "hi": "एक 51 वर्षीय पुरुष को बिस्तर में करवट बदलने पर 40 सेकंड के चक्कर आते हैं। डिक्स-हॉलपाइक परीक्षण नकारात्मक हैं। सुपाइन रोल परीक्षण में दोनों ओर जियोट्रोपिक क्षैतिज निस्टैगमस मिलता है: बाएं रोल पर तेज बाईं ओर धड़कने वाला निस्टैगमस (38 सेकंड) और दाएं रोल पर हल्का दाईं ओर धड़कने वाला (25 सेकंड)।"
+      },
+      "condition": "hc-geo",
+      "side": "L",
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Normal neurological examination and gait.",
+        "hi": "न्यूरोलॉजिकल जांच और चाल सामान्य हैं।"
+      },
+      "rightTests": [
+        "roll"
+      ],
+      "hintsValid": false,
+      "dx": "hc-geo-L",
+      "options": [
+        {
+          "id": "hc-geo-L",
+          "label": {
+            "en": "Left horizontal canal BPPV (geotropic)",
+            "hi": "बाईं हॉरिजॉन्टल कैनाल बीपीपीवी, जियोट्रोपिक (left hc-geo)"
+          }
+        },
+        {
+          "id": "hc-geo-R",
+          "label": {
+            "en": "Right horizontal canal BPPV (geotropic)",
+            "hi": "दाईं हॉरिजॉन्टल कैनाल बीपीपीवी, जियोट्रोपिक (right hc-geo)"
+          }
+        },
+        {
+          "id": "hc-apo-L",
+          "label": {
+            "en": "Left horizontal canal BPPV (apogeotropic)",
+            "hi": "बाईं हॉरिजॉन्टल कैनाल बीपीपीवी, एपोजियोट्रोपिक (left hc-apo)"
+          }
+        },
+        {
+          "id": "hc-apo-R",
+          "label": {
+            "en": "Right horizontal canal BPPV (apogeotropic)",
+            "hi": "दाईं हॉरिजॉन्टल कैनाल बीपीपीवी, एपोजियोट्रोपिक (right hc-apo)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "gufoni-geo-L",
+          "label": {
+            "en": "Left geotropic Gufoni manoeuvre (lie on unaffected right side, turn nose 45 degrees down) or left barbecue roll",
+            "hi": "बाईं जियोट्रोपिक गुफोनी प्रक्रिया (स्वस्थ दाईं करवट लेटें, नाक 45 डिग्री नीचे) या बायां बारबेक्यू रोल"
+          },
+          "correct": true,
+          "why": {
+            "en": "Moving away from the stronger left side into right side-lying with nose down drives debris out into the utricle.",
+            "hi": "स्वस्थ दाईं करवट लेटकर नाक नीचे घुमाने से कण बाईं नलिका से यूट्रिकल में निकल जाते हैं।"
+          }
+        },
+        {
+          "id": "gufoni-apo-L",
+          "label": {
+            "en": "Apogeotropic Gufoni (lie on left side, nose 45 degrees up)",
+            "hi": "एपोजियोट्रोपिक गुफोनी (बाईं करवट लेटें, नाक 45 डिग्री ऊपर)"
+          },
+          "correct": false,
+          "why": {
+            "en": "That nose-up variant targets apogeotropic cupulolithiasis, not geotropic canalithiasis.",
+            "hi": "नाक ऊपर वाला प्रकार एपोजियोट्रोपिक प्रकार के लिए होता है।"
+          }
+        },
+        {
+          "id": "bbq-R",
+          "label": {
+            "en": "Right barbecue roll (start right ear down, turn through left)",
+            "hi": "दायां बारबेक्यू रोल (दाएं से शुरू कर बाईं ओर घूमना)"
+          },
+          "correct": false,
+          "why": {
+            "en": "Wrong side; barbecue roll starts on the affected left side and rolls away towards the right.",
+            "hi": "यह गलत दिशा है; बारबेक्यू रोल प्रभावित बाएं कान से शुरू होकर दाईं ओर घूमता है।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Geotropic horizontal nystagmus lasting under 60 s that is stronger on the left roll identifies left horizontal canal canalithiasis.",
+        "hi": "बाएं रोल पर अधिक तेज जियोट्रोपिक क्षैतिज निस्टैगमस बाईं हॉरिजॉन्टल कैनाल कैनालिथियासिस की पहचान करता है।"
+      },
+      "whyNot": {
+        "hc-geo-R": {
+          "en": "Right roll produced weaker nystagmus.",
+          "hi": "दाएं रोल पर निस्टैगमस हल्का था।"
+        },
+        "hc-apo-L": {
+          "en": "Apogeotropic nystagmus beats away from the ground and persists >60 s.",
+          "hi": "एपोजियोट्रोपिक निस्टैगमस छत की ओर धड़कता है और 60 सेकंड से अधिक रहता है।"
+        },
+        "hc-apo-R": {
+          "en": "Direction is geotropic, not apogeotropic.",
+          "hi": "निस्टैगमस जमीन की ओर (जियोट्रोपिक) है, छत की ओर नहीं।"
+        }
+      },
+      "pearl": {
+        "en": "Memory aid for horizontal canal BPPV: Geotropic = Greater side affected; Apogeotropic = Away/Absent/Ailing weaker side.",
+        "hi": "क्षैतिज नलिका बीपीपीवी के लिए सूत्र: जियोट्रोपिक में तेज निस्टैगमस वाला कान प्रभावित; एपोजियोट्रोपिक में हल्के निस्टैगमस वाला कान प्रभावित।"
+      },
+      "sources": [
+        "von Brevern et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150553",
+        "AAO-HNSF BPPV Guideline 2017, https://doi.org/10.1177/0194599816689667"
+      ]
+    },
+    {
+      "id": "v-14",
+      "level": "resident",
+      "age": 57,
+      "sex": "F",
+      "story": {
+        "en": "A 57-year-old woman reports positional vertigo on turning in bed. On supine roll testing, nystagmus starts with almost no latency and persists beyond 90 s, beating AWAY from the ground on both sides: weaker left-beating on right roll, stronger right-beating on left roll. On the seated bow-and-lean test, bowing produces left-beating nystagmus and leaning produces right-beating nystagmus.",
+        "hi": "एक 57 वर्षीय महिला को बिस्तर में पलटने पर स्थितिज चक्कर आते हैं। सुपाइन रोल परीक्षण में बिना देरी के निस्टैगमस शुरू होता है और 90 सेकंड से अधिक जारी रहता है, जो दोनों तरफ जमीन से दूर (छत की ओर) धड़कता है: दाएं रोल पर हल्का बाईं ओर धड़कने वाला और बाएं रोल पर तेज दाईं ओर धड़कने वाला। बैठकर बो-एंड-लीन परीक्षण (bow-and-lean test) में आगे झुकने पर बाईं ओर और पीछे झुकने पर दाईं ओर निस्टैगमस आता है।"
+      },
+      "condition": "hc-apo",
+      "side": "R",
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "No central signs, no skew, normal head impulse bilaterally, no vomiting out of proportion.",
+        "hi": "कोई केंद्रीय चिह्न नहीं, स्क्यू नहीं, हेड इम्पल्स दोनों ओर सामान्य।"
+      },
+      "rightTests": [
+        "roll"
+      ],
+      "hintsValid": false,
+      "dx": "hc-apo-R",
+      "options": [
+        {
+          "id": "hc-apo-R",
+          "label": {
+            "en": "Right horizontal canal BPPV (apogeotropic)",
+            "hi": "दाईं हॉरिजॉन्टल कैनाल बीपीपीवी, एपोजियोट्रोपिक (right hc-apo)"
+          }
+        },
+        {
+          "id": "hc-apo-L",
+          "label": {
+            "en": "Left horizontal canal BPPV (apogeotropic)",
+            "hi": "बाईं हॉरिजॉन्टल कैनाल बीपीपीवी, एपोजियोट्रोपिक (left hc-apo)"
+          }
+        },
+        {
+          "id": "hc-geo-L",
+          "label": {
+            "en": "Left horizontal canal BPPV (geotropic)",
+            "hi": "बाईं हॉरिजॉन्टल कैनाल बीपीपीवी, जियोट्रोपिक (left hc-geo)"
+          }
+        },
+        {
+          "id": "central-positional",
+          "label": {
+            "en": "Central positional nystagmus",
+            "hi": "केंद्रीय स्थितिज निस्टैगमस (central positional nystagmus)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "gufoni-apo-R",
+          "label": {
+            "en": "Apogeotropic Gufoni manoeuvre onto affected right side with nose turned 45 degrees UP, then re-test roll",
+            "hi": "प्रभावित दाईं करवट लेटकर नाक 45 डिग्री ऊपर घुमाने वाली एपोजियोट्रोपिक गुफोनी प्रक्रिया करें और रोल दोबारा जांचें"
+          },
+          "correct": true,
+          "why": {
+            "en": "In right apogeotropic HC-BPPV, rapid side-lying onto the affected right ear followed by 45 degree upward head turn frees debris from the cupula, often converting to geotropic BPPV.",
+            "hi": "दाएं एपोजियोट्रोपिक प्रकार में प्रभावित दाईं करवट लेटकर नाक ऊपर घुमाने से कण कुपुला से अलग हो जाते हैं और प्रायः जियोट्रोपिक में बदल जाते हैं।"
+          }
+        },
+        {
+          "id": "gufoni-geo-L",
+          "label": {
+            "en": "Geotropic Gufoni onto right side with nose down",
+            "hi": "दाईं करवट लेटकर नाक नीचे करने वाली जियोट्रोपिक गुफोनी"
+          },
+          "correct": false,
+          "why": {
+            "en": "Incorrect variant and direction for apogeotropic right HC-BPPV.",
+            "hi": "यह एपोजियोट्रोपिक दाईं एचसी-बीपीपीवी के लिए गलत तरीका है।"
+          }
+        },
+        {
+          "id": "epley-R",
+          "label": {
+            "en": "Right Epley manoeuvre",
+            "hi": "दाईं एप्ली प्रक्रिया"
+          },
+          "correct": false,
+          "why": {
+            "en": "Does not address horizontal canal cupulolithiasis.",
+            "hi": "यह हॉरिजॉन्टल कैनाल कुपुलोलिथियासिस का उपचार नहीं है।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Persistent apogeotropic horizontal nystagmus (>60 s, minimal latency) weaker on the right roll, plus leaning nystagmus beating towards the right ear, confirms right apogeotropic horizontal canal BPPV.",
+        "hi": "90 सेकंड से अधिक रहने वाला एपोजियोट्रोपिक निस्टैगमस जो दाएं रोल पर हल्का है, और पीछे झुकने (lean) पर दाईं ओर धड़कना, दाईं एपोजियोट्रोपिक एचसी-बीपीपीवी की पुष्टि करता है।"
+      },
+      "whyNot": {
+        "hc-apo-L": {
+          "en": "In apogeotropic HC-BPPV the affected side is the WEAKER roll side (right), not the stronger side (left).",
+          "hi": "एपोजियोट्रोपिक प्रकार में प्रभावित कान हल्के निस्टैगमस वाला (दायां) होता है, तेज वाला नहीं।"
+        },
+        "hc-geo-L": {
+          "en": "Nystagmus beats away from the ground (apogeotropic), not towards it.",
+          "hi": "निस्टैगमस जमीन से दूर (छत की ओर) है।"
+        },
+        "central-positional": {
+          "en": "Pure horizontal apogeotropic direction-changing roll nystagmus with clear bow-and-lean lateralisation and no central signs fits HC-BPPV, though refractory cases warrant MRI.",
+          "hi": "स्पष्ट बो-एंड-लीन पार्श्वीकरण और बिना केंद्रीय चिह्नों के यह एचसी-बीपीपीवी से मेल खाता है।"
+        }
+      },
+      "pearl": {
+        "en": "Always repeat the supine roll test after apogeotropic Gufoni: conversion to geotropic nystagmus means follow up with geotropic Gufoni or barbecue roll.",
+        "hi": "एपोजियोट्रोपिक गुफोनी के बाद सुपाइन रोल दोबारा करें: यदि जियोट्रोपिक में बदल जाए तो जियोट्रोपिक गुफोनी या बारबेक्यू रोल से पूरा करें।"
+      },
+      "sources": [
+        "von Brevern et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150553",
+        "Choung et al., Laryngoscope 2006, https://pubmed.ncbi.nlm.nih.gov/16954984/",
+        "Kim et al., Neurology 2012, https://pubmed.ncbi.nlm.nih.gov/22592363/"
+      ]
+    },
+    {
+      "id": "v-15",
+      "level": "resident",
+      "age": 46,
+      "sex": "F",
+      "story": {
+        "en": "A 46-year-old woman reports brief 30 s spinning triggered by bending down and lying flat. On left Dix-Hallpike (right ear up), after a 4 s latency, she develops prominent downbeating nystagmus with a subtle torsional beat (upper pole towards her right ear), resolving in 30 s. Right Dix-Hallpike shows milder downbeating nystagmus with the same rightward upper-pole torsion.",
+        "hi": "एक 46 वर्षीय महिला को झुकने या सीधा लेटने पर 30 सेकंड के चक्कर आते हैं। बाएं डिक्स-हॉलपाइक (दायां कान ऊपर) में 4 सेकंड की देरी के बाद नीचे की ओर धड़कता निस्टैगमस दिखता है, जिसका ऊपरी ध्रुव हल्के से दाएं कान की ओर घूमता है और 30 सेकंड में शांत हो जाता है। दाएं डिक्स-हॉलपाइक में उसी दाएं घूर्णन के साथ हल्का नीचे धड़कता निस्टैगमस मिलता है।"
+      },
+      "condition": "ac-canal",
+      "side": "R",
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Normal cranial nerves, no gaze-evoked nystagmus, no skew, normal gait; MRI posterior fossa normal (performed because positional downbeat nystagmus warrants careful exclusion of central disease).",
+        "hi": "कपाल तंत्रिकाएं, चाल और स्क्यू सामान्य; स्थितिज डाउनबीट निस्टैगमस के कारण कराया गया एमआरआई सामान्य रहा।"
+      },
+      "rightTests": [
+        "dixhallpike",
+        "mri-iac"
+      ],
+      "hintsValid": false,
+      "dx": "ac-canal-R",
+      "options": [
+        {
+          "id": "ac-canal-R",
+          "label": {
+            "en": "Right anterior canal BPPV (canalithiasis)",
+            "hi": "दाईं एंटीरियर कैनाल बीपीपीवी (right anterior canal BPPV)"
+          }
+        },
+        {
+          "id": "ac-canal-L",
+          "label": {
+            "en": "Left anterior canal BPPV",
+            "hi": "बाईं एंटीरियर कैनाल बीपीपीवी (left anterior canal BPPV)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Right posterior canal BPPV",
+            "hi": "दाईं पोस्टीरियर कैनाल बीपीपीवी (right posterior canal BPPV)"
+          }
+        },
+        {
+          "id": "central-positional",
+          "label": {
+            "en": "Central positional downbeat nystagmus",
+            "hi": "केंद्रीय स्थितिज डाउनबीट निस्टैगमस (central positional downbeat)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "specialist-reposition",
+          "label": {
+            "en": "Targeted anterior-canal repositioning (deep head-hanging / Yacovino manoeuvre) with close follow-up and MRI if atypical or refractory",
+            "hi": "एंटीरियर कैनाल रीपोजिशनिंग (डीप हेड-हैंगिंग / याकोविनो प्रक्रिया) करें और असामान्य या ठीक न होने पर एमआरआई कराएं"
+          },
+          "correct": true,
+          "why": {
+            "en": "Anterior canal BPPV is rare (<3%) and requires deep head-hanging repositioning while maintaining low threshold to exclude central downbeat causes.",
+            "hi": "एंटीरियर कैनाल बीपीपीवी दुर्लभ (<3%) है और इसमें केंद्रीय डाउनबीट कारण हटाने के प्रति सतर्कता रखते हुए विशेष रीपोजिशनिंग की जाती है।"
+          }
+        },
+        {
+          "id": "epley-R",
+          "label": {
+            "en": "Standard right Epley manoeuvre",
+            "hi": "सामान्य दाईं एप्ली प्रक्रिया"
+          },
+          "correct": false,
+          "why": {
+            "en": "Standard right Epley targets the right posterior canal rather than the right anterior canal.",
+            "hi": "सामान्य दाईं एप्ली दाईं पोस्टीरियर नलिका के लिए होती है।"
+          }
+        },
+        {
+          "id": "reassure-no-mri",
+          "label": {
+            "en": "Ignore downbeat direction and discharge without follow-up",
+            "hi": "डाउनबीट दिशा को अनदेखा कर बिना फॉलो-अप घर भेज दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Positional downbeat nystagmus is more often central than peripheral; close follow-up is essential.",
+            "hi": "स्थितिज डाउनबीट निस्टैगमस अक्सर केंद्रीय कारण से होता है, इसलिए फॉलो-अप जरूरी है।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Right anterior canal shares the RALP plane with the left posterior canal, so it is excited most strongly during left Dix-Hallpike (right ear up), producing transient downbeating nystagmus with upper-pole torsion towards the affected right ear.",
+        "hi": "दाईं एंटीरियर नलिका बाईं पोस्टीरियर नलिका के साथ RALP तल साझा करती है, इसलिए यह बाएं डिक्स-हॉलपाइक में अधिक उत्तेजित होती है और प्रभावित दाएं कान की ओर घूर्णन के साथ नीचे धड़कता निस्टैगमस देती है।"
+      },
+      "whyNot": {
+        "ac-canal-L": {
+          "en": "Left anterior canal BPPV beats stronger on right Dix-Hallpike with upper-pole torsion towards the left ear.",
+          "hi": "बाईं एंटीरियर कैनाल बीपीपीवी दाएं डिक्स-हॉलपाइक में बाएं कान की ओर घूर्णन देता है।"
+        },
+        "pc-canal-R": {
+          "en": "Posterior canal BPPV is upbeating, not downbeating.",
+          "hi": "पोस्टीरियर कैनाल बीपीपीवी में निस्टैगमस ऊपर की ओर होता है।"
+        },
+        "central-positional": {
+          "en": "Central positional downbeat nystagmus lacks latency, torsion, and resolution within 60 s, and MRI here is normal.",
+          "hi": "केंद्रीय डाउनबीट निस्टैगमस में देरी व घूर्णन नहीं होता और वह लगातार रहता है।"
+        }
+      },
+      "pearl": {
+        "en": "Treat positional downbeat nystagmus as central until classic BPPV latency, torsion, finite duration, and normal MRI/neurological exam confirm rare anterior canal BPPV.",
+        "hi": "स्थितिज डाउनबीट निस्टैगमस को तब तक केंद्रीय मानकर परखें जब तक देरी, घूर्णन, सीमित अवधि और सामान्य जांच एंटीरियर कैनाल बीपीपीवी की पुष्टि न करें।"
+      },
+      "sources": [
+        "von Brevern et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150553"
+      ]
+    },
+    {
+      "id": "v-16",
+      "level": "resident",
+      "age": 63,
+      "sex": "M",
+      "story": {
+        "en": "A 63-year-old man complains of spinning every time he lies back on the right side for the past 3 weeks. On right Dix-Hallpike, vertigo and upbeating torsional nystagmus (upper pole towards his right ear) begin after 1 s latency and persist continuously for 90 s until he is brought upright, when it reverses weakly.",
+        "hi": "एक 63 वर्षीय पुरुष को पिछले 3 सप्ताह से दाईं ओर लेटने पर हर बार चक्कर आते हैं। दाएं डिक्स-हॉलपाइक में 1 सेकंड की देरी से ऊपर की ओर और दाएं कान की ओर घूमता निस्टैगमस शुरू होता है जो 90 सेकंड तक लगातार चलता रहता है और सीधा बैठाने पर हल्के से उलट जाता है।"
+      },
+      "condition": "pc-cupula",
+      "side": "R",
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Normal cranial nerves, normal gaze, negative skew, normal head impulse bilaterally, normal gait.",
+        "hi": "कपाल तंत्रिकाएं, नजर, स्क्यू, हेड इम्पल्स और चाल सामान्य हैं।"
+      },
+      "rightTests": [
+        "dixhallpike"
+      ],
+      "hintsValid": false,
+      "dx": "pc-cupula-R",
+      "options": [
+        {
+          "id": "pc-cupula-R",
+          "label": {
+            "en": "Right posterior canal cupulolithiasis",
+            "hi": "दाईं पोस्टीरियर कैनाल कुपुलोलिथियासिस (right pc-cupula)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Right posterior canal canalithiasis",
+            "hi": "दाईं पोस्टीरियर कैनाल कैनालिथियासिस (right pc-canal)"
+          }
+        },
+        {
+          "id": "hc-apo-R",
+          "label": {
+            "en": "Right horizontal canal apogeotropic BPPV",
+            "hi": "दाईं हॉरिजॉन्टल कैनाल एपोजियोट्रोपिक बीपीपीवी (right hc-apo)"
+          }
+        },
+        {
+          "id": "central-positional",
+          "label": {
+            "en": "Central positional nystagmus",
+            "hi": "केंद्रीय स्थितिज निस्टैगमस (central positional nystagmus)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "semont-R",
+          "label": {
+            "en": "Right Semont (liberatory) manoeuvre to detach adherent debris from cupula; re-test for conversion or resolution",
+            "hi": "कुपुला से चिपके कणों को छुड़ाने के लिए दाईं सेमोंट प्रक्रिया (right Semont manoeuvre) करें और दोबारा जांचें"
+          },
+          "correct": true,
+          "why": {
+            "en": "High-acceleration liberatory manoeuvres like Semont are designed to detach heavy otoconia adhered to the posterior canal cupula.",
+            "hi": "सेमोंट जैसी तेज प्रक्रियाएं कुपुला से चिपके कणों को छुड़ाने में मदद करती हैं।"
+          }
+        },
+        {
+          "id": "long-supp",
+          "label": {
+            "en": "Treat with daily meclizine for 1 month",
+            "hi": "1 महीने तक रोज मेक्लिजीन (meclizine) दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Vestibular suppressants do not detach cupular otoconia and impair balance.",
+            "hi": "चक्कर दबाने की दवाएं कुपुला से कण नहीं हटातीं।"
+          }
+        },
+        {
+          "id": "gufoni-apo-R",
+          "label": {
+            "en": "Apogeotropic Gufoni manoeuvre",
+            "hi": "एपोजियोट्रोपिक गुफोनी प्रक्रिया"
+          },
+          "correct": false,
+          "why": {
+            "en": "Gufoni targets the horizontal canal, not the posterior canal.",
+            "hi": "गुफोनी हॉरिजॉन्टल कैनाल के लिए होती है, पोस्टीरियर कैनाल के लिए नहीं।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Upbeating torsional nystagmus directed towards the lower right ear with brief/minimal latency and duration >60 s meets diagnostic criteria for posterior canal cupulolithiasis.",
+        "hi": "नीचे दाएं कान की ओर घूमता और ऊपर धड़कता निस्टैगमस, कम या नगण्य देरी और 60 सेकंड से अधिक अवधि पोस्टीरियर कैनाल कुपुलोलिथियासिस को सिद्ध करते हैं।"
+      },
+      "whyNot": {
+        "pc-canal-R": {
+          "en": "Canalithiasis resolves within 60 s and has a clear crescendo-decrescendo envelope.",
+          "hi": "कैनालिथियासिस 60 सेकंड के भीतर शांत हो जाता है।"
+        },
+        "hc-apo-R": {
+          "en": "Horizontal canal BPPV produces horizontal nystagmus on supine roll, not torsional upbeating nystagmus on Dix-Hallpike.",
+          "hi": "हॉरिजॉन्टल कैनाल बीपीपीवी सुपाइन रोल में क्षैतिज निस्टैगमस देता है।"
+        },
+        "central-positional": {
+          "en": "Because persistent positional nystagmus can mimic central disease, verify normal neuro exam and lack of pure vertical/downbeat vector; consider MRI if refractory.",
+          "hi": "असामान्य या ठीक न होने पर एमआरआई पर विचार करें, पर दिशा और घूर्णन स्पष्ट रूप से दाईं पोस्टीरियर नलिका के हैं।"
+        }
+      },
+      "pearl": {
+        "en": "Duration separates posterior canal canalithiasis (<60 s) from cupulolithiasis (>60 s); refractory cases still deserve MRI to exclude central mimics.",
+        "hi": "अवधि कैनालिथियासिस (<60 सेकंड) को कुपुलोलिथियासिस (>60 सेकंड) से अलग करती है; ठीक न होने पर केंद्रीय कारण हटाने को एमआरआई कराएं।"
+      },
+      "sources": [
+        "von Brevern et al., J Vestib Res 2015, https://doi.org/10.3233/VES-150553",
+        "AAO-HNSF BPPV Guideline 2017, https://doi.org/10.1177/0194599816689667"
+      ]
+    },
+    {
+      "id": "v-17",
+      "level": "resident",
+      "age": 64,
+      "sex": "M",
+      "story": {
+        "en": "A 64-year-old man with diabetes and atrial fibrillation develops sudden continuous vertigo, vomiting, and acute hearing loss in his right ear. Head impulse to the right shows an overt corrective saccade; left is normal. Primary-gaze nystagmus beats left, BUT switches to right-beating on rightward gaze. Alternate cover test shows a clear vertical skew deviation.",
+        "hi": "मधुमेह और एट्रियल फिब्रिलेशन (atrial fibrillation) से पीड़ित 64 वर्षीय पुरुष को अचानक लगातार चक्कर, उल्टी और दाएं कान में तेज बहरापन शुरू हुआ। दाईं ओर हेड इम्पल्स में स्पष्ट करेक्टिव सैकेड है और बाईं ओर सामान्य है। सीधी नजर में निस्टैगमस बाईं ओर धड़कता है, लेकिन दाईं ओर देखने पर दाईं ओर पलट जाता है। अल्टरनेट कवर परीक्षण में स्पष्ट ऊर्ध्वाधर स्क्यू विचलन है।"
+      },
+      "condition": "central-aica",
+      "side": "R",
+      "timing": "acute-continuous",
+      "hearing": {
+        "en": "Acute new right sensorineural hearing loss on finger rub and 512 Hz Weber (lateralises left).",
+        "hi": "फिंगर-रब और 512 Hz वेबर (बाएं कान की ओर) पर दाएं कान में अचानक नया संवेदी बहरापन।"
+      },
+      "neuro": {
+        "en": "Mild right facial numbness and right finger-nose dysmetria; cannot walk without assistance.",
+        "hi": "चेहरे के दाईं ओर हल्का सुन्नपन और दाएं हाथ में डिसमेट्रिया (dysmetria); बिना सहारे नहीं चल सकता।"
+      },
+      "rightTests": [
+        "hints",
+        "audiometry"
+      ],
+      "hintsValid": true,
+      "dx": "central-aica-R",
+      "options": [
+        {
+          "id": "central-aica-R",
+          "label": {
+            "en": "Right AICA territory stroke (with labyrinthine artery ischaemia)",
+            "hi": "दायां एआईसीए स्ट्रोक (right AICA stroke)"
+          }
+        },
+        {
+          "id": "labyrinthitis-R",
+          "label": {
+            "en": "Right viral labyrinthitis",
+            "hi": "दायां वायरल लैबिरिंथाइटिस (right viral labyrinthitis)"
+          }
+        },
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Right vestibular neuritis",
+            "hi": "दायां वेस्टिबुलर न्यूराइटिस (right vestibular neuritis)"
+          }
+        },
+        {
+          "id": "meniere-R",
+          "label": {
+            "en": "Right Meniere disease",
+            "hi": "दायां मेनियर रोग (right Meniere disease)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "stroke-code",
+          "label": {
+            "en": "Activate emergency stroke pathway immediately (urgent MRI-DWI/MRA and acute stroke care)",
+            "hi": "तुरंत आपातकालीन स्ट्रोक प्रोटोकॉल सक्रिय करें (तत्काल एमआरआई-डीडब्ल्यूआई/एमआरए व स्ट्रोक उपचार)"
+          },
+          "correct": true,
+          "why": {
+            "en": "AICA stroke damages the labyrinthine artery (mimicking peripheral HIT and hearing loss) alongside the lateral pons/cerebellum; skew and direction-changing GEN unmask the stroke.",
+            "hi": "एआईसीए स्ट्रोक लैबिरिंथिन धमनी को प्रभावित कर पेरिफेरल जैसा हेड इम्पल्स और बहरापन दे सकता है; स्क्यू और दिशा बदलता निस्टैगमस स्ट्रोक को उजागर करते हैं।"
+          }
+        },
+        {
+          "id": "ent-opd",
+          "label": {
+            "en": "Start oral prednisolone and book routine ENT audiometry next week as viral labyrinthitis",
+            "hi": "वायरल लैबिरिंथाइटिस मानकर ओरल प्रेडनिसोलोन दें और अगले सप्ताह ईएनटी में भेजें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Misses a life-threatening brainstem/cerebellar infarct with skew, direction-changing nystagmus, and focal deficits.",
+            "hi": "इससे जानलेवा ब्रेनस्टेम/सेरिबेलर स्ट्रोक छूट जाएगा।"
+          }
+        },
+        {
+          "id": "normal-ct-discharge",
+          "label": {
+            "en": "Discharge if non-contrast CT head is clear",
+            "hi": "सादा सीटी हेड सामान्य हो तो छुट्टी दे दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "CT has very low sensitivity for acute brainstem/AICA infarction.",
+            "hi": "एआईसीए स्ट्रोक के लिए सादे सीटी की संवेदनशीलता बहुत कम होती है।"
+          }
+        }
+      ],
+      "danger": true,
+      "why": {
+        "en": "Classic HINTS plus trap: an AICA infarct involves the internal auditory artery, causing BOTH ipsilateral abnormal HIT and acute hearing loss. Direction-changing GEN, skew deviation, facial numbness, and dysmetria expose the central stroke.",
+        "hi": "एआईसीए स्ट्रोक में आंतरिक श्रवण धमनी (labyrinthine artery) बंद होने से उसी ओर असामान्य हेड इम्पल्स और अचानक बहरापन दोनों मिलते हैं। दिशा बदलता निस्टैगमस, स्क्यू, चेहरे का सुन्नपन और डिसमेट्रिया स्ट्रोक साबित करते हैं।"
+      },
+      "whyNot": {
+        "labyrinthitis-R": {
+          "en": "Labyrinthitis cannot explain direction-changing GEN, skew deviation, facial numbness, or limb dysmetria.",
+          "hi": "लैबिरिंथाइटिस से दिशा बदलता निस्टैगमस, स्क्यू या चेहरे का सुन्नपन नहीं होता।"
+        },
+        "neuritis-R": {
+          "en": "Neuritis spares hearing and has no central signs.",
+          "hi": "न्यूराइटिस में सुनना सामान्य रहता है और केंद्रीय चिह्न नहीं होते।"
+        },
+        "meniere-R": {
+          "en": "Acute continuous vertigo with stroke signs in atrial fibrillation is not Meniere disease.",
+          "hi": "एट्रियल फिब्रिलेशन में केंद्रीय संकेतों के साथ लगातार चक्कर मेनियर रोग नहीं है।"
+        }
+      },
+      "pearl": {
+        "en": "An abnormal head impulse does NOT rule out stroke: AICA infarction produces a false-positive peripheral HIT. Always check ALL of HINTS plus.",
+        "hi": "असामान्य हेड इम्पल्स स्ट्रोक को खारिज नहीं करता: एआईसीए स्ट्रोक में भी करेक्टिव सैकेड मिल सकता है। हमेशा पूरा हिंट्स प्लस जांचें।"
+      },
+      "sources": [
+        "Newman-Toker et al., Acad Emerg Med 2013, https://pubmed.ncbi.nlm.nih.gov/24127701/",
+        "Kattah et al., Stroke 2009, https://pubmed.ncbi.nlm.nih.gov/19762709/",
+        "Edlow et al., GRACE-3, Acad Emerg Med 2023, https://doi.org/10.1111/acem.14728"
+      ]
+    },
+    {
+      "id": "v-18",
+      "level": "resident",
+      "age": 42,
+      "sex": "F",
+      "story": {
+        "en": "A 42-year-old woman presents with positional dizziness and severe repeated vomiting whenever she lies back, persisting despite two well-performed Epley manoeuvres elsewhere. Both Dix-Hallpike tests and both supine roll tests immediately (0 s latency) trigger PURE vertical downbeating nystagmus with no torsional component that persists >2 minutes without fatiguing. Mild bidirectional gaze-evoked nystagmus is present laterally.",
+        "hi": "एक 42 वर्षीय महिला को लेटने पर स्थितिज चक्कर और बार-बार तेज उल्टी हो रही है, जो दो बार सही तरीके से एप्ली प्रक्रिया करने पर भी ठीक नहीं हुई। दोनों डिक्स-हॉलपाइक और दोनों सुपाइन रोल परीक्षणों में बिना किसी देरी के (0 सेकंड) शुद्ध नीचे की ओर धड़कता (pure downbeat) निस्टैगमस बिना घूर्णन के आता है और बिना थके 2 मिनट से अधिक चलता रहता है। दोनों ओर बाहर देखने पर हल्का दिशा बदलने वाला निस्टैगमस मिलता है।"
+      },
+      "condition": "central-positional",
+      "side": null,
+      "timing": "triggered-seconds",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Mild tandem gait instability and bilateral gaze-evoked horizontal nystagmus.",
+        "hi": "टैंडेम चाल में हल्का असंतुलन और दोनों ओर गेज-इवोक्ड क्षैतिज निस्टैगमस।"
+      },
+      "rightTests": [
+        "dixhallpike",
+        "roll",
+        "mri-iac"
+      ],
+      "hintsValid": false,
+      "dx": "central-positional",
+      "options": [
+        {
+          "id": "central-positional",
+          "label": {
+            "en": "Central positional nystagmus (posterior fossa lesion)",
+            "hi": "केंद्रीय स्थितिज निस्टैगमस (central positional nystagmus)"
+          }
+        },
+        {
+          "id": "ac-canal-R",
+          "label": {
+            "en": "Anterior canal BPPV",
+            "hi": "एंटीरियर कैनाल बीपीपीवी (anterior canal BPPV)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Refractory posterior canal BPPV",
+            "hi": "ठीक न होने वाला पोस्टीरियर कैनाल बीपीपीवी (refractory pc-canal)"
+          }
+        },
+        {
+          "id": "hc-apo-R",
+          "label": {
+            "en": "Apogeotropic horizontal canal BPPV",
+            "hi": "एपोजियोट्रोपिक हॉरिजॉन्टल कैनाल बीपीपीवी (hc-apo)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "urgent-mri-fossa",
+          "label": {
+            "en": "Urgent MRI brain with contrast focusing on posterior fossa/cerebellum and neurology/neurosurgery referral",
+            "hi": "पोस्टीरियर फोसा/सेरिबेलम पर केंद्रित तत्काल कॉन्ट्रास्ट एमआरआई मस्तिष्क और न्यूरोलॉजी/न्यूरोसर्जरी रेफरल"
+          },
+          "correct": true,
+          "why": {
+            "en": "Immediate pure downbeat persistent positional nystagmus with disproportionate vomiting, GEN, and failed repositioning strongly points to a midline cerebellar/fourth ventricle lesion.",
+            "hi": "बिना देरी के लगातार शुद्ध डाउनबीट निस्टैगमस, तेज उल्टी और असफल रीपोजिशनिंग सेरिबेलम या चौथे वेंट्रिकल के घाव की ओर संकेत करते हैं।"
+          }
+        },
+        {
+          "id": "repeat-epley",
+          "label": {
+            "en": "Perform a third Epley manoeuvre and give ondansetron at home",
+            "hi": "तीसरी बार एप्ली प्रक्रिया करें और घर के लिए ऑन्डेनसेट्रॉन दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Repeats ineffective therapy and delays imaging of a structural posterior fossa lesion.",
+            "hi": "यह बेअसर उपचार दोहराकर गंभीर संरचनात्मक बीमारी के निदान में देरी करता है।"
+          }
+        },
+        {
+          "id": "yacovino",
+          "label": {
+            "en": "Reassure as benign anterior canal BPPV and review in 1 month",
+            "hi": "सामान्य एंटीरियर कैनाल बीपीपीवी मानकर 1 महीने बाद बुलाएं"
+          },
+          "correct": false,
+          "why": {
+            "en": "Missing zero latency, pure vertical vector, persistence, vomiting, and GEN risks missing tumour, Chiari, or demyelination.",
+            "hi": "शून्य देरी, शुद्ध ऊर्ध्वाधर दिशा, उल्टी और गेज-इवोक्ड निस्टैगमस को नजरअंदाज करना खतरनाक है।"
+          }
+        }
+      ],
+      "danger": true,
+      "why": {
+        "en": "Five central positional red flags are present: zero latency, pure vertical downbeat vector without torsion, persistent non-fatiguing duration, prominent vomiting, and failure to respond to repositioning alongside gaze-evoked nystagmus.",
+        "hi": "इसमें पांच केंद्रीय संकेत मौजूद हैं: शून्य देरी, बिना घूर्णन शुद्ध डाउनबीट दिशा, न थकने वाली लंबी अवधि, अत्यधिक उल्टी और एप्ली की विफलता।"
+      },
+      "whyNot": {
+        "ac-canal-R": {
+          "en": "Anterior canal BPPV has brief latency, subtle ipsilateral torsion, finite duration (<60 s), and no GEN.",
+          "hi": "एंटीरियर कैनाल बीपीपीवी में देरी, हल्का घूर्णन और 60 सेकंड से कम की अवधि होती है।"
+        },
+        "pc-canal-R": {
+          "en": "Posterior canal BPPV is upbeating with torsion towards the lower ear.",
+          "hi": "पोस्टीरियर कैनाल बीपीपीवी ऊपर धड़कता है और नीचे वाले कान की ओर घूमता है।"
+        },
+        "hc-apo-R": {
+          "en": "Horizontal canal BPPV is horizontal, not pure vertical downbeat.",
+          "hi": "हॉरिजॉन्टल कैनाल बीपीपीवी क्षैतिज होता है।"
+        }
+      },
+      "pearl": {
+        "en": "Immediate, pure downbeat, non-fatiguing positional nystagmus with disproportionate vomiting demands urgent posterior fossa MRI.",
+        "hi": "तुरंत शुरू होने वाला, शुद्ध डाउनबीट, लगातार रहने वाला निस्टैगमस और तेज उल्टी तत्काल पोस्टीरियर फोसा एमआरआई की मांग करते हैं।"
+      },
+      "sources": [
+        "Macdonald et al., Front Neurol 2017, https://doi.org/10.3389/fneur.2017.00141",
+        "Lemos & Strupp, J Neurol 2022, https://pubmed.ncbi.nlm.nih.gov/35147760/"
+      ]
+    },
+    {
+      "id": "v-19",
+      "level": "resident",
+      "age": 69,
+      "sex": "M",
+      "story": {
+        "en": "A 69-year-old man with hypertension and hyperlipidaemia presents 2 hours after a sudden 20-minute episode of spontaneous spinning vertigo with brief double vision. He is now completely asymptomatic. Bedside exam shows NO spontaneous or gaze-evoked nystagmus, normal bilateral head impulse test, negative skew, and normal gait.",
+        "hi": "उच्च रक्तचाप और बढ़े कोलेस्ट्रॉल वाला 69 वर्षीय पुरुष 20 मिनट तक अचानक चक्कर और दोहरा दिखने के दौरे के 2 घंटे बाद आया है। अभी वह पूरी तरह सामान्य है। जांच में कोई स्वतः या गेज-इवोक्ड निस्टैगमस नहीं है, हेड इम्पल्स दोनों ओर सामान्य है, स्क्यू नकारात्मक है और चाल सामान्य है।"
+      },
+      "condition": "none",
+      "side": null,
+      "timing": "spontaneous-episodic",
+      "hearing": {
+        "en": "Normal hearing bilaterally.",
+        "hi": "दोनों कानों में सुनने की क्षमता सामान्य है।"
+      },
+      "neuro": {
+        "en": "Fully resolved; no current focal deficits or nystagmus. BP 162/94 mmHg.",
+        "hi": "लक्षण पूरी तरह शांत; वर्तमान में कोई फोकल कमी या निस्टैगमस नहीं। बीपी 162/94 mmHg।"
+      },
+      "rightTests": [
+        "mri-iac",
+        "tia-workup"
+      ],
+      "hintsValid": false,
+      "dx": "resolved-tia",
+      "options": [
+        {
+          "id": "resolved-tia",
+          "label": {
+            "en": "Resolved posterior circulation TIA (HINTS NOT valid)",
+            "hi": "शांत हो चुका पोस्टीरियर सर्कुलेशन टीआईए, हिंट्स अमान्य (resolved TIA)"
+          }
+        },
+        {
+          "id": "vestibular-migraine",
+          "label": {
+            "en": "First episode of vestibular migraine",
+            "hi": "वेस्टिबुलर माइग्रेन का पहला दौरा (vestibular migraine)"
+          }
+        },
+        {
+          "id": "meniere",
+          "label": {
+            "en": "Meniere disease",
+            "hi": "मेनियर रोग (Meniere disease)"
+          }
+        },
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Mild resolving vestibular neuritis",
+            "hi": "हल्का वेस्टिबुलर न्यूराइटिस (resolving vestibular neuritis)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "tia-bundle",
+          "label": {
+            "en": "Give aspirin 300 mg PO immediately (if no contraindication), arrange same-day MRI-DWI + head/neck MRA or CTA, ECG, and assess ABCD2 for 21-day DAPT",
+            "hi": "तुरंत एस्पिरिन 300 mg दें (यदि वर्जित न हो), उसी दिन एमआरआई-डीडब्ल्यूआई + एमआरए/सीटीए, ईसीजी कराएं और एबीसीडी2 (ABCD2) के आधार पर 21 दिन के डीएपीटी (DAPT) का आकलन करें"
+          },
+          "correct": true,
+          "why": {
+            "en": "Front-loaded 90-day stroke risk demands immediate antiplatelet loading and same-day brain and vessel imaging.",
+            "hi": "टीआईए के बाद शुरुआती 2 दिनों में स्ट्रोक का जोखिम सबसे अधिक होता है; तुरंत एस्पिरिन और उसी दिन मस्तिष्क व वाहिका जांच जरूरी है।"
+          }
+        },
+        {
+          "id": "hints-reassure",
+          "label": {
+            "en": "Reassure using normal head impulse test and discharge without imaging",
+            "hi": "हेड इम्पल्स सामान्य होने पर आश्वस्त कर बिना जांच घर भेज दें"
+          },
+          "correct": false,
+          "why": {
+            "en": "HINTS is INVALID once vertigo and nystagmus have resolved; a normal HIT is expected in both resolved TIA and healthy people.",
+            "hi": "लक्षण और निस्टैगमस शांत होने के बाद हिंट्स अमान्य हो जाता है; सामान्य हेड इम्पल्स से टीआईए नहीं टलता।"
+          }
+        },
+        {
+          "id": "betahistine",
+          "label": {
+            "en": "Start betahistine 16 mg TID and review in 1 month",
+            "hi": "बीटाहिस्टीन 16 mg दिन में तीन बार शुरू कर 1 महीने बाद बुलाएं"
+          },
+          "correct": false,
+          "why": {
+            "en": "Delays urgent secondary stroke prevention in a high-risk vascular patient.",
+            "hi": "इससे उच्च जोखिम वाले मरीज में स्ट्रोक रोकथाम में गंभीर देरी होती है।"
+          }
+        }
+      ],
+      "danger": true,
+      "why": {
+        "en": "Spontaneous episodic vertigo with transient diplopia and vascular risk factors that has completely resolved is posterior circulation TIA until proven otherwise. Because there is no ongoing vertigo or nystagmus, HINTS cannot be applied.",
+        "hi": "दोहरा दिखना, संवहनी जोखिम कारक और स्वतः चक्कर का शांत हुआ दौरा टीआईए है। लगातार चक्कर व निस्टैगमस न होने के कारण यहां हिंट्स लागू नहीं होता।"
+      },
+      "whyNot": {
+        "vestibular-migraine": {
+          "en": "First episode at age 69 with diplopia and hypertension warrants TIA evaluation, never a default migraine label.",
+          "hi": "69 वर्ष की उम्र में दोहरे दिखने के साथ पहला दौरा पहले टीआईए मानकर जांचना जरूरी है।"
+        },
+        "meniere": {
+          "en": "No hearing loss, tinnitus, or aural fullness; diplopia points to the brainstem.",
+          "hi": "बहरापन या टिनिटस नहीं है; दोहरा दिखना ब्रेनस्टेम की ओर संकेत करता है।"
+        },
+        "neuritis-R": {
+          "en": "Neuritis lasts days with continuous spontaneous nystagmus and abnormal HIT.",
+          "hi": "न्यूराइटिस कई दिन चलता है और उसमें स्वतः निस्टैगमस व असामान्य हेड इम्पल्स होता है।"
+        }
+      },
+      "pearl": {
+        "en": "Never apply HINTS to resolved vertigo or patients without spontaneous nystagmus. A \"normal HINTS\" in an asymptomatic patient is meaningless.",
+        "hi": "शांत हो चुके चक्कर या बिना स्वतः निस्टैगमस वाले मरीज पर हिंट्स कभी लागू न करें।"
+      },
+      "sources": [
+        "Edlow et al., GRACE-3, Acad Emerg Med 2023, https://doi.org/10.1111/acem.14728",
+        "kb/clinical-protocols/transient-ischaemic-attack.json"
+      ]
+    },
+    {
+      "id": "v-20",
+      "level": "resident",
+      "age": 58,
+      "sex": "M",
+      "story": {
+        "en": "A 58-year-old man recovering from severe sepsis treated with 14 days of intravenous gentamicin notices worsening unsteadiness while walking on uneven ground and in dim light. He complains that street signs bounce up and down whenever he walks. There is no spinning at rest. Exam shows NO spontaneous nystagmus, bilateral overt corrective saccades on BOTH right and left head impulse tests, and a 4-line drop in dynamic visual acuity during head shaking.",
+        "hi": "गंभीर सेप्सिस में 14 दिन नस के रास्ते जेंटामाइसिन (gentamicin) लेने के बाद एक 58 वर्षीय पुरुष को ऊबड़-खाबड़ जमीन और कम रोशनी में चलने पर बढ़ता असंतुलन महसूस हो रहा है। चलते समय उसे सड़क के बोर्ड हिलते-उछलते (oscillopsia) दिखते हैं। आराम में कोई चक्कर नहीं है। जांच में कोई स्वतः निस्टैगमस नहीं है, दाईं और बाईं दोनों ओर हेड इम्पल्स में करेक्टिव सैकेड है और सिर हिलाते हुए दृष्टि तीक्ष्णता 4 लाइन गिर जाती है।"
+      },
+      "condition": "none",
+      "side": null,
+      "timing": "spontaneous-episodic",
+      "hearing": {
+        "en": "Mild bilateral high-frequency sensorineural hearing loss.",
+        "hi": "दोनों कानों में हल्का हाई-फ्रीक्वेंसी संवेदी बहरापन।"
+      },
+      "neuro": {
+        "en": "No focal weakness or cerebellar dysmetria; positive Romberg on foam pad with eyes closed.",
+        "hi": "कोई फोकल कमजोरी या सेरिबेलर कमी नहीं; आंखें बंद कर फोम पैड पर रोमबर्ग सकारात्मक।"
+      },
+      "rightTests": [
+        "impulse",
+        "caloric"
+      ],
+      "hintsValid": false,
+      "dx": "bilateral-vestibulopathy",
+      "options": [
+        {
+          "id": "bilateral-vestibulopathy",
+          "label": {
+            "en": "Bilateral vestibulopathy (gentamicin ototoxicity)",
+            "hi": "द्विपक्षीय वेस्टिबुलोपैथी, जेंटामाइसिन ओटोटॉक्सिसिटी (bilateral vestibulopathy)"
+          }
+        },
+        {
+          "id": "neuritis-R",
+          "label": {
+            "en": "Right vestibular neuritis",
+            "hi": "दायां वेस्टिबुलर न्यूराइटिस (right vestibular neuritis)"
+          }
+        },
+        {
+          "id": "central-pica",
+          "label": {
+            "en": "Cerebellar stroke",
+            "hi": "सेरिबेलर स्ट्रोक (cerebellar stroke)"
+          }
+        },
+        {
+          "id": "pc-canal-R",
+          "label": {
+            "en": "Bilateral posterior canal BPPV",
+            "hi": "द्विपक्षीय पोस्टीरियर कैनाल बीपीपीवी (bilateral pc-canal)"
+          }
+        }
+      ],
+      "treat": [
+        {
+          "id": "rehab-stop-oto",
+          "label": {
+            "en": "Avoid further aminoglycosides/ototoxic drugs, avoid vestibular suppressants, start intensive vestibular rehabilitation and fall precautions",
+            "hi": "आगे अमिनोग्लाइकोसाइड/ओटोटॉक्सिक दवाओं और चक्कर दबाने की दवाओं से बचें, गहन वेस्टिबुलर पुनर्वास व गिरने से बचाव शुरू करें"
+          },
+          "correct": true,
+          "why": {
+            "en": "Substitutive vestibular rehabilitation (visual and proprioceptive cues) and lighting/fall safety are the mainstays; suppressants worsen imbalance.",
+            "hi": "दृश्य और संतुलन आधारित वेस्टिबुलर पुनर्वास तथा पर्याप्त रोशनी ही मुख्य उपचार हैं; चक्कर दबाने की दवाएं स्थिति बिगाड़ती हैं।"
+          }
+        },
+        {
+          "id": "long-cinnarizine",
+          "label": {
+            "en": "Start cinnarizine 50 mg TID for oscillopsia",
+            "hi": "ऑसिलोप्सिया के लिए सिनैरिज़ीन 50 mg दिन में तीन बार शुरू करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Vestibular suppressants impair residual balance and increase fall risk dramatically.",
+            "hi": "ये दवाएं बचे हुए संतुलन को और खराब कर गिरने का खतरा बढ़ाती हैं।"
+          }
+        },
+        {
+          "id": "epley-both",
+          "label": {
+            "en": "Perform bilateral Epley manoeuvres",
+            "hi": "दोनों ओर एप्ली प्रक्रिया करें"
+          },
+          "correct": false,
+          "why": {
+            "en": "Bilateral VOR loss from ototoxicity is not BPPV.",
+            "hi": "ओटोटॉक्सिसिटी से हुई द्विपक्षीय वीओआर हानि बीपीपीवी नहीं है।"
+          }
+        }
+      ],
+      "danger": false,
+      "why": {
+        "en": "Movement-induced oscillopsia, imbalance worse in the dark, bilateral corrective saccades on HIT, and dynamic visual acuity drop after prolonged gentamicin confirm bilateral vestibulopathy.",
+        "hi": "चलते समय दृश्य उछलना (oscillopsia), अंधेरे में बढ़ता असंतुलन, दोनों ओर असामान्य हेड इम्पल्स और जेंटामाइसिन का इतिहास द्विपक्षीय वेस्टिबुलोपैथी की पुष्टि करते हैं।"
+      },
+      "whyNot": {
+        "neuritis-R": {
+          "en": "Neuritis is unilateral with spontaneous nystagmus at rest.",
+          "hi": "न्यूराइटिस एकतरफा होता है और आराम में भी स्वतः निस्टैगमस होता है।"
+        },
+        "central-pica": {
+          "en": "No acute onset, no spontaneous/gaze-evoked nystagmus, and HIT is bilaterally abnormal rather than normal.",
+          "hi": "कोई अचानक शुरुआत या केंद्रीय निस्टैगमस नहीं है और हेड इम्पल्स दोनों ओर असामान्य है।"
+        },
+        "pc-canal-R": {
+          "en": "BPPV causes brief positional spinning without oscillopsia or abnormal HIT.",
+          "hi": "बीपीपीवी क्षणिक स्थितिज चक्कर देता है, ऑसिलोप्सिया या असामान्य हेड इम्पल्स नहीं।"
+        }
+      },
+      "pearl": {
+        "en": "Bilateral vestibulopathy has NO spontaneous nystagmus because both sides are lost equally; look for bilateral catch-up saccades on HIT and oscillopsia.",
+        "hi": "द्विपक्षीय वेस्टिबुलोपैथी में दोनों ओर बराबर नुकसान होने से स्वतः निस्टैगमस नहीं होता; दोनों ओर हेड इम्पल्स में करेक्टिव सैकेड और ऑसिलोप्सिया देखें।"
+      },
+      "sources": [
+        "Strupp et al., J Vestib Res 2017, https://pubmed.ncbi.nlm.nih.gov/29074790/"
+      ]
+    }
+  ]
+}
