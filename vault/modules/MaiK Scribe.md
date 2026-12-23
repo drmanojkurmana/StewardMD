@@ -94,6 +94,10 @@ Whisper only; consultation audio never leaves the phone.
   can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
   phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
   No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
+- **Drug-name fixer, words that are not one drug (2026-12-23):** `drugs.js` lists classes, diseases and tests beside the brands so
+  search finds them. `scribe-drugfix.js` replaces an exact hit without any other check, so "PCV 38%" became a vaccine and "beta
+  blocker" became Metoprolol. Such words are now in its STOP list. Adding one to `drugs.js`? Add it there too.
+  Test: `test/scribe-drugfix-not-drugs.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
