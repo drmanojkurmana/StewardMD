@@ -22,3 +22,8 @@ test("the named option fixes a wrong letter; unclear answers stay as they are", 
   for (const t of ["F) Vitamin D", "D) Vitamin K", "A) Vitamin", "B", "Key points\nVitamin D is needed"]) assert.equal(M.fixLetter(t, o), t);
   assert.equal(M.fixLetter("anything", null), "anything");
 });
+
+test("a flattened MCQ is laid out one option per line before it reaches the model", () => {
+  const q = "Which vitamin? A) Vitamin A B) Vitamin C C) Vitamin D Answer with the option letter first.";
+  assert.equal(M.layout(q, M.options(q)), "Which vitamin?\nA) Vitamin A\nB) Vitamin C\nC) Vitamin D\nAnswer with the option letter first.");
+});

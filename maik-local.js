@@ -3387,6 +3387,12 @@
     hits.forEach(function (h, i) { o[h.k] = q.slice(h.at, i + 1 < hits.length ? hits[i + 1].from : q.length).split(/\s*\n|\s+(?:Answer with|Reply with)\b/)[0].trim(); });
     return o;
   }
+  function mcqLayout(q, o) {
+    q = String(q || ""); var keys = Object.keys(o), m = q.match(/(?:^|\s)\(?A[).]\s+/);
+    if (!m) return q;
+    var stem = q.slice(0, m.index).trim(), lastOpt = o[keys[keys.length - 1]], lastAt = q.lastIndexOf(lastOpt), tail = lastAt >= 0 ? q.slice(lastAt + lastOpt.length).trim() : "";
+    return stem + "\n" + keys.map(function (k) { return k + ") " + o[k]; }).join("\n") + (tail ? "\n" + tail : "");
+  }
   function optKey(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
   /* "D, Vitamin D." when Vitamin D is option F: the named option wins over the letter, only when exactly one option is named. */
   function fixLetter(text, opts) {
@@ -3414,7 +3420,9 @@
     }
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
     var mo = !(opts && (opts.mode || opts.systemOverride)) && mcqOptions(pkg && pkg.question);
-    if (mo) { var mopts = {}, mk; for (mk in (opts || {})) mopts[mk] = opts[mk]; mopts._noCard = true; }
+    if (mo) { var mopts = {}, mk; for (mk in (opts || {})) mopts[mk] = opts[mk]; mopts._noCard = true; mopts.mode = "exam-mcq"; mopts._ungrounded = true; }
+    // One option per line: flattened options ("A) x B) y") scored 45% against 55% laid out (Mac, 85 bank MCQs).
+    if (mo) { var mq = mcqLayout(pkg.question, mo); if (mq !== pkg.question) { var mp = {}, mpk; for (mpk in pkg) mp[mpk] = pkg[mpk]; mp.question = mq; pkg = mp; } }
     if (mo) return answerOnce(pkg, mopts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
     return drugSafety(pkg, opts).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
@@ -3756,7 +3764,7 @@
                 // A PERSONA mode (clinix-tutor, surgx-mentor): the cloud picks its prompt from
                 // opts.mode server-side; the local engine used to ignore mode and teach a student
                 // like a reference page. Text path only: an image question keeps the image prompts.
-                : (!images.length && opts && opts.mode && MODE_SYS[opts.mode]) ? MODE_SYS[opts.mode]
+                : (!images.length && modeSys(opts)) ? MODE_SYS[opts.mode]
                 // A greeting with no image: answer it as a greeting, not as a clinical question.
                 : (!images.length && isGreeting(pkg && pkg.question)) ? SYSTEM_GREET
                 // A pack can carry its own system prompt (registry-driven, like noThink).
@@ -3783,7 +3791,7 @@
         // token budget follows the words so a short answer cannot ramble and a detailed one is never
         // cut; images, persona modes (their own "two to five sentences"), greetings and overrides keep
         // their own prompts untouched.
-        if (!images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && !isGreeting(pkg && pkg.question)) {
+        if (!images.length && !(opts && (opts.systemOverride || modeSys(opts))) && !isGreeting(pkg && pkg.question)) {
           var depth = opts && opts.depth;
           if (heatLevel() >= 1) depth = "brief";   // hot phone: fewer tokens is the only lever JS has
           // About me: the doctor's saved preferences (home.js maikMeLine). Stable across a thread, so it
@@ -3958,7 +3966,7 @@
         if (!grounding && opts && opts._regen) text += "\n\n" + NOT_CHECKED;
         // A dose from memory is never shown as if it were checked. On the phone with the book switched off: "magnesium sulfate 4 g IV" for
         // asthma (the usual dose is 2 g), and no warning (2026-12-16).
-        else if (!grounding && !images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
+        else if (!grounding && !images.length && !(opts && (opts.systemOverride || modeSys(opts))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
           if (ragEligible(packId)) {   // book on, nothing found: same rule as the own-knowledge part of a checked answer, no unchecked dose on screen
             var _free = stripDoseLines(text);
             text = _free.text ? GENERAL_HEAD + "\n\n" + _free.text + "\n\n" + DOSE_OPEN : DOSE_LEFT_OUT;
@@ -3966,7 +3974,7 @@
         }
         // The book was linked but did not hold the fact (no-coverage re-ask, or a value question whose
         // value the book never states): the model answered from its own knowledge, so say so.
-        else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
+        else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || modeSys(opts))) &&
                  ((opts && opts._ungrounded) || VALUE_Q.test(String((pkg && pkg.question) || "")))) text += "\n\n" + NOT_CHECKED;
         if (!quotedPassage) text = emphasize(tidyAnswer(text));
         if (hotStop) text += "\n\n" + HOT_NOTE;
@@ -5167,7 +5175,9 @@
     "- Doses and regimens are the clinician's responsibility: name the drug class and principle, and point to the local protocol for numbers.\n" +
     "- Never give advice about a real, identifiable patient; this is teaching and decision support, not care.\n" +
     "- Do not mention the AI provider, model or any internal detail.";
-  var MODE_SYS = { "clinix-tutor": TUTOR_SYS, "surgx-mentor": SURG_SYS };
+  /* "exam-mcq" sends no system prompt: on 85 phone bank MCQs the bare model scored 55%, the chat prompt 44%, the full chat path 27% (Mac, 2026-12-23). */
+  var MODE_SYS = { "clinix-tutor": TUTOR_SYS, "surgx-mentor": SURG_SYS, "exam-mcq": "" };
+  function modeSys(opts) { return !!(opts && opts.mode && Object.prototype.hasOwnProperty.call(MODE_SYS, opts.mode)); }
 
   /* ── shared guards (deterministic, no model) ── */
   var INDIC_RE = /[ऀ-ॿঀ-৿਀-੿઀-૿଀-୿஀-௿ఀ-౿ಀ-೿ഀ-ൿ]/;
@@ -5863,7 +5873,7 @@
     engine: function () { return _engine; }, engineFor: engineFor,
     lastDiag: lastDiag, formatDiag: formatDiag
   };
-  API._mcq = { options: mcqOptions, fixLetter: fixLetter };
+  API._mcq = { options: mcqOptions, fixLetter: fixLetter, layout: mcqLayout };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   API.warmBook = warmBook;
   if (typeof API.answer === "function") {
