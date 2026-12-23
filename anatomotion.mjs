@@ -615,7 +615,7 @@ const LOOKS = {
   dark: { bg: [[0, '#39404f'], [.5, '#2a303c'], [1, '#1b1f28']], bgK: 1, key: 2.2, fill: 0.7, rim: 1.3, rim2: 0.8, hemi: 1.1, sky: 0x9fb0d0, ground: 0x4a3a3a, env: 0.42, exp: 1.0, bloom: true,
     bone: 0xd8cab2, boneCtx: 0xaea28e, face: 0.54, edge: 0.95, win: 0.12, lift: 1.12, selLift: 1.5, nerve: 0xf6c94a, nerveE: 0x8a5d00, nerveOff: 0.34, warm: 0.35 },
   white: { bg: [[0, '#ffffff'], [.55, '#f6f8fb'], [1, '#e9edf4']], bgK: 1.25, key: 2.0, fill: 0.6, rim: 0.9, rim2: 0.4, hemi: 0.7, sky: 0xffffff, ground: 0x8a7a72, env: 0.5, exp: 1.0, bloom: false,
-    bone: 0xd2c09c, boneCtx: 0xb3a283, face: 0.82, edge: 1.0, win: 0.12, lift: 1.0, selLift: 1.2, nerve: 0xd99a00, nerveE: 0x5c3b00, nerveOff: 0.5, warm: 1 }
+    bone: 0xd2c09c, boneCtx: 0xb3a283, face: 0.77, edge: 1.0, win: 0.12, lift: 1.0, selLift: 1.2, nerve: 0xd99a00, nerveE: 0x5c3b00, nerveOff: 0.5, warm: 1 }
 };
 const lookNow = () => LOOKS[S.bg === 'white' ? 'white' : 'dark'];
 
