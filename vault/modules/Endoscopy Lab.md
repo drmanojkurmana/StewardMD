@@ -130,8 +130,10 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   (`rc-flow.json`), 46 cuts. Source frames 20905-21085 are kept out: they show a possible real polyp the case does not list.
   Polyps are raised out of the wall in the `endolab-live.js` shader (`lesion()`, one at a time, the nearest);
   `st.wallId` names it so `drawFindings` does not draw it again. Without WebGL the drawn polyps come back.
-- **Real view is on for every new case (`edl60`):** the button hides it for the current case only and saves nothing. The
-  kill switch is now `smd_endolab_video` = `"off"`; a `"0"` saved by the older button is ignored on purpose.
+- **Cases open in the 3D models (`edl73`, 2026-12-23):** the owner could not find the new models, because Real view was on
+  for every case (`edl60`) and hid them behind a button labelled "Frames". The button now says "Real view" and is remembered
+  (`smd_endolab_view` = `"real"`). Without WebGL, and in the quiz and Earlier look, the real frames show. The kill switch
+  for frames is still `smd_endolab_video` = `"off"`.
 - **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
   from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;
   dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS

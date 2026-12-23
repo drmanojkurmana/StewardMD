@@ -3,7 +3,7 @@
    centres in assets/endolab/rc.json). Insertion depth picks the frame through each segment's frame range; the frame is
    moved so its own lumen sits where the model's lumen is, turned with the twist and grown as the scope goes in, and
    cross-faded into the next. Landmarks, polyps, taps and scoring stay with the model and the 2D renderer.
-   Kill switch: localStorage smd_endolab_video = "off". The Real view button hides it for the current case only (show()). */
+   Kill switch: localStorage smd_endolab_video = "off". endolab.js shows or hides it with show(): cases open in 3D, the Real view button switches. */
 (function (G) {
   "use strict";
   var M = G.ENDOLAB_MODEL;
