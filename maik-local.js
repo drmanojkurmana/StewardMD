@@ -1956,6 +1956,11 @@
     ["meningitis-in-children", /^(?=[\s\S]*\b(?:fever\w*|febrile)\b)(?=[\s\S]*\bbulging (?:anterior )?fontanell?e?\b)/i, null],
     ["acute-bacterial-meningitis", /^(?=[\s\S]*\b(?:fever\w*|febrile)\b)(?=[\s\S]*\b(?:neck stiff\w*|stiff neck|nuchal rigidity|kernig\w*|brudzinski\w*|(?:petechial|purpuric|non[- ]?blanching) rash)\b)/i, /\b(?:hiv|cd4|tb|tubercul\w*|crypto\w*|dengue|platelets?)\b/i],
     ["neonatal-jaundice", /^(?=[\s\S]*\b(?:neonat\w*|newborn|new born|day \d+ of life|\d+[- ]?days?[- ]old)\b)(?=[\s\S]*\b(?:yellow\w*|jaundic\w*|icter\w*|bilirubin)\b)/i, null],
+    // Named or plainly described emergencies that got no page, or the wrong one, on the Mac run (2026-12-23): "DKA patient, glucose 450" opened inpatient hyperglycaemia.
+    ["diabetic-ketoacidosis", /\b(?:dka|diabetic keto\w*)\b/i, /\b(?:hhs|hyperosmolar|sick[- ]day|prevent\w*)\b/i],
+    ["snakebite-envenomation", /\b(?:snake ?bites?|snake ?bit\w*|bitten by (?:a |the )?snake|(?:cobra|krait|viper)\w* (?:bite|bit\w*))\b/i, null],
+    ["burns-initial-management", /\btbsa\b|\bburns?\b[^.?]{0,40}(?:\b\d{1,2} ?%|\bfluid\w*|\bparkland\b)/i, /\b(?:eye|eyes|chemical eye|sun ?burn\w*)\b/i],
+    ["deep-vein-thrombosis", /^(?=[\s\S]*\bcalf\b[^.?]{0,20}\b(?:swell\w*|swollen|pain\w*|tender\w*))(?=[\s\S]*\b(?:post[- ]?op\w*|after (?:surgery|operation)|immobil\w*|bed ?ridden|long[- ]?(?:haul )?flight|cancer|ocps?)\b)/i, /\b(?:cellulitis|baker\w*|cramp\w*|prophyla\w*)\b/i],
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
     ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:hepa?rin|heprin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
