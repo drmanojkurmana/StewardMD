@@ -370,12 +370,9 @@
         },
         {
           "parameter": "Intubation criteria",
-          "unit": "mm Hg",
           "cells": [
             {
-              "text": "PaCO2 >60 or falling consciousness",
-              "op": ">",
-              "value": 60
+              "text": "Exhaustion, falling consciousness, worsening hypoxia, or a rising PaCO2 despite full treatment (do not wait for a cut-off)"
             },
             {
               "text": "Or no improvement after 1 h of NIPPV"
@@ -583,7 +580,7 @@
           "parameter": "Intubation and ventilation",
           "cells": [
             {
-              "text": "PaCO2 >60 mm Hg, falling consciousness, NIV failure"
+              "text": "Exhaustion, falling consciousness, worsening hypoxia, or a rising PaCO2 despite full treatment (do not wait for a cut-off), NIV failure"
             },
             {
               "text": "Tidal volume 6 to 8 mL/kg, low rate, permissive hypercapnia"
