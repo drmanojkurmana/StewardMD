@@ -357,7 +357,7 @@
       if (!content(term).length) term = "";
       if (term) add({ kind: "icd", id: term, title: "ICD-10 codes for " + term, exact: true });
     }
-    var hit = null, ranked = null, exactTool = null, calcItems = [], toolItems = [], calcNamed = false;
+    var hit = null, ranked = null, exactTool = null, calcItems = [], toolItems = [], calcNamed = false, namedCalcs = [];
     try { hit = M && M.find ? (M.find(bare) || (pw.length ? M.find(pw.join(" ")) : null)) : null; } catch (e) {}
     // An exact title goes first; a near title competes in the ranked list below an own name.
     if (hit && hit.exact) add({ kind: "calculator", id: hit.id, title: hit.title, exact: true });
@@ -396,10 +396,13 @@
         var c = M.get(it.id), names = [it.id.replace(/_/g, " "), String(it.title || "").replace(/\s*\(.*$/, "")].concat((c && c.kw) || []);
         if (!names.some(function (k) { return phrases.indexOf(norm(k)) > -1; })) return;
         calcNamed = true;   // the request IS a calculator's own name ("disseminated intravascular coagulation")
+        if (/\bcalc(?:ulator)?s?\b/.test(pw.join(" ")) && pw.length > 1) namedCalcs.push(it);
         var x = null; ranked.forEach(function (r) { if (r.kind === "calculator" && r.it.id === it.id) x = r; });
         if (!x) { x = { kind: "calculator", it: it, s: 0 }; ranked.push(x); }
         x.s += 2;
       });
+      // "Open the Wells DVT calculator": a calculator's own name plus the word calculator is that calculator (iPhone 2026-12-23).
+      if (namedCalcs.length === 1) add({ kind: "calculator", id: namedCalcs[0].id, title: namedCalcs[0].title, exact: true });
       if (hit && !hit.exact) {
         var hx = null; ranked.forEach(function (r) { if (r.kind === "calculator" && r.it.id === hit.id) hx = r; });
         if (!hx) { hx = { kind: "calculator", it: { id: hit.id, title: hit.title }, s: 0 }; ranked.push(hx); }
