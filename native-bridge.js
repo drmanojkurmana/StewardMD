@@ -56,7 +56,10 @@
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
     // sha256/bytes stay PENDING (feature flag-gated OFF) until that conversion + upload is done.
-    "telugu-small-q8_0": { label: "Whisper Small · Telugu", onlyLanguage: "te", file: "ggml-telugu-small-q8_0.bin", sha256: "355cef20a0d433ca6ffae35d414c817e0aeecfce21b934d68203efee1e72dcba", bytes: 264464607 },
+    "telugu-small-q8_0": { label: "Whisper Small · Telugu", onlyLanguage: "te", file: "ggml-telugu-small-long-q8_0.bin", sha256: "92a6c8c77f30d3a56a3fa7fcd106d5a73863e151b0d3000ebef060fd06c2b55f", bytes: 265840880,
+      // Trained further, with the text limit raised (scripts/raise-whisper-text-limit.py): the first file stopped
+      // writing after 220 pieces, about 8 s of Telugu. A phone still holding that file is offered an update.
+      oldBytes: 264464607 },
     // Hindi specialist route (voice.js flag smd_voice_hi_model, DEFAULT OFF). Mirrors the Telugu
     // route: a Hindi fine-tuned Whisper small, converted to ggml + INT8 (q8_0).
     // TODO(unpublished): the file is NOT hosted yet and its sha256/bytes are UNKNOWN. They are left
@@ -66,6 +69,7 @@
     // (see scripts/host-whisper-models.sh) before the flag is flipped on.
     "hindi-small-q8_0": { label: "Whisper Small · Hindi", onlyLanguage: "hi", file: "ggml-hindi-small-q8_0.bin", sha256: "", bytes: 0, unpublished: true }
   };
+  function whisperOutdated(key, r) { var m = WHISPER_MODELS[key]; return !!(m && m.oldBytes && r && r.installed && r.bytes === m.oldBytes); }
 
   // ---- Native helpers (native-only; stay UNDEFINED on web because this file
   // early-returns above). Callers gate on window.SMD_IS_NATIVE / window.SMD_NATIVE
@@ -855,7 +859,7 @@
       if (!(W && W.isModelInstalled)) return Promise.resolve({ installed: false, bytes: 0 });
       var keys = model ? [model] : Object.keys(WHISPER_MODELS);
       return Promise.all(keys.map(function (k) { return W.isModelInstalled({ model: k }).catch(function () { return { installed: false, bytes: 0 }; }); }))
-        .then(function (rs) { var any = false, bytes = 0; rs.forEach(function (r) { if (r && r.installed) { any = true; bytes += (r.bytes || 0); } }); return { installed: any, bytes: bytes }; });
+        .then(function (rs) { var any = false, bytes = 0, update = false; rs.forEach(function (r, i) { if (r && r.installed) { any = true; bytes += (r.bytes || 0); if (whisperOutdated(keys[i], r)) update = true; } }); return { installed: any, bytes: bytes, update: update }; });
     },
     // Delete the given Clinical model, or ALL known models (no arg) to fully free the storage.
     // Re-downloads automatically on next Clinical use.
@@ -879,8 +883,12 @@
       if (opts.onProgress) { try { sub = W.addListener("whisperDownloadProgress", function (d) { opts.onProgress(Number(d && d.progress) || 0); }); } catch (e) {} }
       function cleanup() { try { if (sub) { if (sub.remove) sub.remove(); else if (sub.then) sub.then(function (h) { try { h && h.remove && h.remove(); } catch (e) {} }); } } catch (e) {} }
       return W.isModelInstalled({ model: model }).then(function (r) {
-        if (r && r.installed) { cleanup(); return { installed: true, bytes: r.bytes || 0 }; }
-        return W.downloadModel({ model: model, url: WHISPER_MODEL_HOST + "/" + m.file, sha256: m.sha256 })
+        var old = whisperOutdated(model, r);
+        if (r && r.installed && !old) { cleanup(); return { installed: true, bytes: r.bytes || 0 }; }
+        // The plugin keeps any file it already has, so an outdated one must go first. Never while offline.
+        if (old && navigator.onLine === false) throw { code: "model-download-failed" };
+        return (old ? W.deleteModel({ model: model }) : Promise.resolve())
+          .then(function () { return W.downloadModel({ model: model, url: WHISPER_MODEL_HOST + "/" + m.file, sha256: m.sha256 }); })
           .then(function () { cleanup(); return { installed: true }; });
       }).catch(function (e) { cleanup(); throw new Error((e && e.code) || "model-download-failed"); });
     },
