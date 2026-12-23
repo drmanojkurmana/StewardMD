@@ -153,6 +153,13 @@ test("lab-value vignettes reach their protocol; ordinary values and children do 
   assert.equal(L.labProtocolId("chemical burn to the eye"), "chemical-eye-injury");
   assert.equal(L.labProtocolId("lime splashed in child's eye"), "chemical-eye-injury");
   assert.equal(L.labProtocolId("acid reflux and red eye"), "");
+  assert.equal(L.labProtocolId("Dengue warning signs and fluids"), "dengue");
+  assert.equal(L.labProtocolId("dengue vaccine schedule"), "");
+  assert.equal(L.labProtocolId("Anti snake venom dose"), "snakebite-envenomation");
+  assert.equal(L.labProtocolId("Asthma acute severe adult"), "acute-asthma-adult");
+  assert.equal(L.labProtocolId("acute severe asthma in a 6 year old"), "");
+  assert.equal(L.labProtocolId("Heparin bolus for 75 kg PE"), "pulmonary-embolism");
+  assert.equal(L.labProtocolId("heparin for DVT prophylaxis after hip surgery"), "");
   assert.equal(L.labProtocolId("Post op day 2 patient, calf swelling, fever"), "deep-vein-thrombosis");
   assert.equal(L.labProtocolId("calf cramps at night"), "");
   assert.equal(L.labProtocolId("BNP high, what does it mean"), "", "a BNP alone is not a heart failure vignette");

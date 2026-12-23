@@ -1962,6 +1962,11 @@
     ["chemical-eye-injury", /^(?=[\s\S]*\b(?:eyes?|ocular|cornea\w*)\b)(?=[\s\S]*\b(?:chemical\w*|acid\w*|alkali\w*|lime|chuna|cement|bleach|caustic|lye|splash\w*)\b)/i, /\b(?:drops?|eye ?drops?|glaucoma|reflux|uric|folic|valpro\w*|tranexamic)\b/i],
     ["burns-initial-management", /\btbsa\b|\bburns?\b[^.?]{0,40}(?:\b\d{1,2} ?%|\bfluid\w*|\bparkland\b)/i, /\b(?:eye|eyes|chemical eye|sun ?burn\w*)\b/i],
     ["deep-vein-thrombosis", /^(?=[\s\S]*\bcalf\b[^.?]{0,20}\b(?:swell\w*|swollen|pain\w*|tender\w*))(?=[\s\S]*\b(?:post[- ]?op\w*|after (?:surgery|operation)|immobil\w*|bed ?ridden|long[- ]?(?:haul )?flight|cancer|ocps?)\b)/i, /\b(?:cellulitis|baker\w*|cramp\w*|prophyla\w*)\b/i],
+    // Named topics the iPhone 300 run (2026-12-23) answered from memory or with a bare drug list.
+    ["dengue", /\bdengue\b/i, /\bvaccin\w*|\bdengvaxia\b|\bqdenga\b/i],
+    ["snakebite-envenomation", /\b(?:anti[- ]?snake ?venom|asv)\b/i, null],
+    ["acute-asthma-adult", /\b(?:acute severe|life[- ]threatening|near[- ]fatal|status) asthma\w*|\basthma\w* (?:acute severe|life[- ]threatening)\b/i, /\b(?:child\w*|paed\w*|ped\w*|kids?|infants?|toddlers?|\d{1,2} ?(?:y|yr|yrs|years?)[- ]?old)\b/i],
+    ["pulmonary-embolism", /^(?=[\s\S]*\b(?:pe|pulmonary embol\w*)\b)(?=[\s\S]*\b(?:hepa?rin|ufh|lmwh|enoxaparin|thromboly\w*|alteplase|tenecteplase|anticoag\w*|doac|apixaban|rivaroxaban)\b)/i, /\b(?:prophyla\w*|prevent\w*|physical (?:exam|examination)|pe teacher)\b/i],
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
     ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:hepa?rin|heprin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
