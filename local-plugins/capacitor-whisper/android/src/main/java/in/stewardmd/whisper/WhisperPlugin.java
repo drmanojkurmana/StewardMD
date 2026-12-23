@@ -160,7 +160,7 @@ public class WhisperPlugin extends Plugin {
         }
         lastLanguage = call.getString("language", "auto");
         lastPrompt = call.getString("initialPrompt", "");
-        engine.start(installed.path);
+        engine.start(installed.path, call.getInt("windowPad", 0));
         call.resolve(new JSObject().put("ok", true));
     }
 

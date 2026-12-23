@@ -86,6 +86,14 @@ final class WhisperEngine {
     // the samples already handed to earlier flushes, so chunk N's first sample is at
     // sampleOrigin + consumedSamples / 16000. Both are guarded by sampleLock.
     private var wantTiming = false
+
+    /// > 0 only for a model trained for it: listen to the speech plus this many 20 ms steps instead of
+    /// a full 30 s. An untrained model repeats itself or drops words with a short window.
+    private var windowPad = 0
+    /// whisper.cpp reads its audio memory in blocks of 256 steps, so round up. 1500 steps = 30 s.
+    static func shortWindow(samples: Int, pad: Int) -> Int32 {
+        pad > 0 ? Int32(min(1500, (samples / 320 + pad + 255) / 256 * 256)) : 0   // 0 = whisper's full window
+    }
     private var allowBluetooth = false
     private var preferredInputUID: String?
     private var sampleOrigin: Double = -1
@@ -130,12 +138,13 @@ final class WhisperEngine {
     /// headsets) be the input. Off by default because hands-free Bluetooth lowers playback quality
     /// for the whole phone while it is active. `preferredInputUID` picks one of `audioInputs()`.
     func start(modelPath: String, silenceEndpointMs: Int = 0, allowBluetooth: Bool = false,
-               preferredInputUID: String? = nil, timing: Bool = false) {
+               preferredInputUID: String? = nil, timing: Bool = false, windowPad: Int = 0) {
         guard !recording else { return }                       // duplicate-start guard
         cancelled = false
         self.allowBluetooth = allowBluetooth
         self.preferredInputUID = (preferredInputUID?.isEmpty ?? true) ? nil : preferredInputUID
         self.wantTiming = timing
+        self.windowPad = windowPad
         self.silenceEndpointMs = max(0, silenceEndpointMs)
         vadSawSpeech = false; vadFired = false; vadNoiseFloor = 0
         vadCalibSamples = 0; vadCalibEnergy = 0; vadPeak = 0
@@ -441,6 +450,7 @@ final class WhisperEngine {
         params.translate = false
         params.no_context = true                 // one-shot dictation, don't carry prior context
         params.suppress_blank = true
+        params.audio_ctx = WhisperEngine.shortWindow(samples: audio.count, pad: windowPad)
         params.n_threads = Int32(max(1, min(6, ProcessInfo.processInfo.activeProcessorCount - 1)))
 
         // `language` / `initial_prompt` are `const char *` that must stay valid across whisper_full.

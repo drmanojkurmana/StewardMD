@@ -36,8 +36,11 @@ await p.evaluate(() => { const s = document.querySelector("#evCase"); s.value = 
 await p.waitForFunction(() => window.ENDOLAB._st.run, null, { timeout: 15000 });
 await p.waitForTimeout(800); await p.evaluate(() => { const e = [...document.querySelectorAll("button")].find((x) => /Begin procedure/.test(x.textContent)); if (e) e.click(); }); await p.waitForTimeout(3000);
 await p.evaluate(() => { const M = ENDOLAB_MODEL, t = ENDOLAB._st.run.s, f = t.findings.find((x) => !x.hidden) || t.findings[0]; f.hidden = false; f.cls = "Ip"; f.sizeMm = 12; t.s = f.at - 2.1; t.maxS = Math.max(t.maxS, t.s); for (let i = 0; i < 20; i++) { const q = M.project(t, f.at, f.clock, 0.85); if (q) M.setTip(t, t.tipX + q.x * 0.15, t.tipY + q.y * 0.15); } });
-await p.waitForTimeout(1500); await shot("run-real"); await check("run-real");
-await p.evaluate(() => ENDOLAB_VIDEO.show(false)); await shot("run-3d"); await check("run-3d"); await p.evaluate(() => ENDOLAB_VIDEO.show(true));
+const medium = () => p.evaluate(() => ENDOLAB._st.run.s.medium), want = async (n, re) => { const m = await medium(); console.log(n.padEnd(16), m); if (!re.test(m)) fails.push(n + " shows " + m); };
+await p.waitForTimeout(1500); await shot("run-3d"); await check("run-3d"); await want("opens in 3D", /^3D/);
+await act("realview"); await shot("run-real"); await check("run-real"); await want("Real view", /Video/);
+await p.evaluate(() => ENDOLAB.close()); await p.evaluate(() => ENDOLAB.open()); await p.waitForSelector("#evCase", { state: "attached" });
+await act("simulate"); await p.waitForTimeout(1500); await want("remembered", /Video|clip|AI/); await act("realview"); await p.waitForTimeout(500); await want("back to 3D", /^3D/);
 await p.evaluate(() => { ENDOLAB.close(); ENDOLAB.open(); }); await p.waitForSelector('[data-act="therapy"]', { state: "attached" });
 await act("therapy"); await p.waitForTimeout(2500); await shot("therapy"); await check("therapy-1");
 await p.evaluate(() => { const e = document.querySelector('[data-axis="x"], #evWork input[type=range]'); if (e) { e.value = 4.6; e.dispatchEvent(new Event("input", { bubbles: true })); } });
