@@ -97,9 +97,16 @@
         (chosen == null || !(ok || on) ? "" : '<span class="ol-tag">' + (ok ? ico("check") + h("answer") : h("yourAnswer")) + "</span>") + "</span>" + (note ? '<span class="ol-opt-n">' + esc(I.t(note)) + "</span>" : "") + "</button>";
     }).join("") + "</div>";
   }
+  // A reference is "text, url", {label, url} or {org, title, year, url}.
+  function refOf(x) {
+    if (typeof x === "string") { var m = /^(.*?),?\s*(https?:\/\/\S+)$/.exec(x); return m && m[1] ? { label: m[1], url: m[2] } : { label: x }; }
+    if (x.label) return x;
+    var t = x.title || "";
+    return { label: (x.org && t.indexOf(x.org) !== 0 ? x.org + ": " : "") + t + (x.year && t.indexOf(x.year) < 0 ? ", " + x.year : ""), url: x.url };
+  }
   function sources(list) {
     if (!list || !list.length) return "";
-    return '<details class="ol-src"><summary>' + h("src") + "</summary><ul>" + list.map(function (x) { return "<li>" + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.label) + "</a>" : esc(x.label)) + "</li>"; }).join("") + "</ul></details>";
+    return '<details class="ol-src"><summary>' + h("src") + "</summary><ul>" + list.map(refOf).map(function (x) { return "<li>" + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.label) + "</a>" : esc(x.label)) + "</li>"; }).join("") + "</ul></details>";
   }
   function notes(rows) { return '<dl class="ol-notes">' + rows.filter(function (r) { return r[1]; }).map(function (r) { return "<dt>" + h(r[0]) + "</dt><dd>" + esc(I.t(r[1])) + "</dd>"; }).join("") + "</dl>"; }
   function seg(act, items, cur, label) {

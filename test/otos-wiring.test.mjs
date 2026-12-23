@@ -87,3 +87,13 @@ test("app files are ES5 and dash-free, and the module stays inside its file and 
   assert.ok(n <= 260, n + " files");
   assert.ok(b < 14e6, b + " bytes");
 });
+test("every reference in the labs and drills reads as text, never a file name", () => {
+  const src = read("otos-labs.js"), at = src.indexOf("  function refOf("), refOf = new Function(src.slice(at, src.indexOf("  function sources(", at)) + "return refOf;")();
+  let n = 0;
+  const walk = (o, k) => {
+    if (Array.isArray(o)) { if (k === "sources") for (const x of o) { const r = refOf(x); n++; assert.ok(r.label && r.label.length > 8 && !/undefined|https?:/.test(r.label), JSON.stringify(x)); assert.ok(!/\.(json|md)\b|\bkb\/|docs\//.test(r.label), r.label); } o.forEach((x) => walk(x)); }
+    else if (o && typeof o === "object") for (const [a, b] of Object.entries(o)) walk(b, a);
+  };
+  for (const f of ["otos/hearing/cases.json", "otos/vertigo/cases.json", "otos/vertigo/manoeuvres.json", "otos/ear/findings.json", "otos/scope/content.json", ...readdirSync("otos/drill").map((x) => "otos/drill/" + x)]) walk(JSON.parse(read(f)));
+  assert.ok(n > 150, n + " references checked");
+});
