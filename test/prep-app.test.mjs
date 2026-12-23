@@ -578,3 +578,10 @@ test("findModule on the real list: common chat topics land on their own module (
   assert.equal(title("cardiology"), "subject medicine", "a section named outright opens its subject");
   assert.match(String(title("heart failure")), /^medicine: Heart failure/);
 });
+
+test("findModule: generic words (examination, findings, spectrum) never pick the module alone (iPhone 2026-12-23)", () => {
+  const subs = [{ id: "medicine", name: { en: "Medicine" }, sections: [{ id: "s1", name: { en: "Neurology" }, modules: [{ id: "neuro-exam", name: { en: "Neurological examination" } }] },
+    { id: "s2", name: { en: "Electrolytes" }, modules: [{ id: "k", name: { en: "Potassium disorders and hyperkalaemia" } }] }] }];
+  assert.deepEqual(P.findModule(subs, "ecg findings in hyperkalaemia"), { subject: "medicine", module: "k" });
+  assert.equal(P.findModule(subs, "abdominal examination"), null);
+});

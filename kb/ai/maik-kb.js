@@ -84,9 +84,12 @@
     hfref: "heart failure with reduced ejection fraction", hfpef: "heart failure with preserved ejection fraction", hfmref: "heart failure",
     adhf: "acute decompensated heart failure", ckd5: "chronic kidney disease", asthma: "asthma"
   };
+  var WORDLIKE = /^(?:all|he|ms)$/;
   function expandAbbrev(q) {
     return String(q || "").replace(/[A-Za-z][A-Za-z0-9]{1,6}/g, function (w) {
       var lw = w.toLowerCase();
+      // "Stop all medicines" was searched as acute lymphoblastic leukaemia (iPhone 2026-12-23): short forms that are also English words expand only in capitals.
+      if (WORDLIKE.test(lw) && w !== w.toUpperCase()) return w;
       return (ABBREV[lw] && /^[a-z0-9]+$/.test(lw)) ? ABBREV[lw] : w;
     });
   }

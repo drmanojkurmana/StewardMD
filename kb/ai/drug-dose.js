@@ -124,6 +124,8 @@
   // best-vs-second, so a tie stays unresolved and the model answers instead.
   var FUZZ = { maxDist: 3, ratio: 0.34 };
 
+  // Plain "colistin" means the IV drug; the prefix match alone picked the oral sulphate's gut dose (iPhone 2026-12-23).
+  var PREFER = { colistin: "colistimethate sodium" };
   function pick(name, cands, fuzzy) {
     var q = norm(name), i;
     for (i = 0; i < cands.length; i++) if (norm(cands[i]) === q) return { name: cands[i], corrected: false };
@@ -158,6 +160,8 @@
   function resolve(name, deps) {
     var M = deps.MEDAPI, fuzzy = deps.DrugFuzzy;
     if (!M || !M.searchCompositions) return Promise.resolve(null);
+    var pref = PREFER[norm(name)];
+    if (pref) name = pref;
     return searchComps(M, name).then(function (rows) {
       var hit = pick(name, bases(rows), fuzzy);
       if (hit) { hit.viaBrand = false; return hit; }
