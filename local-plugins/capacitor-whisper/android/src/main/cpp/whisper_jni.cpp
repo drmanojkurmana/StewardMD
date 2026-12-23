@@ -72,7 +72,6 @@ Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
     // whisper.cpp decodes a block again, up to 5 times, when the text looks repetitive. Normal Telugu often looks
     // so to it: 51-86 s for a 8-12 s block on a Pixel 9. So: a less sensitive check, and one retry at most.
     // Not zero retries: on noise it then writes long made-up text.
-    p.entropy_thold    = 1.8f;   // whisper.cpp default 2.4
     p.temperature_inc  = 0.6f;   // 0, then 0.6
     // windowPad > 0 only for a model trained for it: listen to the speech plus that many 20 ms steps.
     // Rounded up because whisper.cpp reads its audio memory in blocks of 256; 1500 steps = 30 s.
@@ -80,6 +79,8 @@ Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
     bool detect = (lang == nullptr || lang[0] == '\0' || std::string(lang) == "auto");
     p.language        = detect ? "auto" : lang;
     p.detect_language = detect;
+    // Hindi needs the stricter check, or a phrase said over and over gets through; Telugu would then take twice as long.
+    p.entropy_thold   = std::string(p.language) == "hi" ? 2.1f : 1.8f;  // whisper.cpp default 2.4
     if (prompt != nullptr && prompt[0] != '\0') p.initial_prompt = prompt;
 
     LOGI("fullTranscribe: begin samples=%d threads=%d beam=%d lang=%s", n, (int) nThreads, (int) beamSize, p.language);

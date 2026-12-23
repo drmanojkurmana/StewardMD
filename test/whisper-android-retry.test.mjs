@@ -7,7 +7,7 @@ test("Android retries a block once at most", () => {
   const src = readFileSync(new URL("../local-plugins/capacitor-whisper/android/src/main/cpp/whisper_jni.cpp", import.meta.url), "utf8");
   const set = /p\.temperature_inc\s*=\s*([\d.]+)f;/.exec(src);
   assert.ok(set && set.index < src.indexOf("whisper_full(ctx, p"), "set before the decode starts");
-  assert.match(src, /p\.entropy_thold\s*=\s*1\.8f;/, "normal Telugu must not look like runaway text");
+  assert.match(src, /p\.entropy_thold\s*=\s*std::string\(p\.language\) == "hi" \? 2\.1f : 1\.8f;/, "normal Telugu must not look like runaway text; a Hindi loop must");
   assert.ok(+set[1] > 0.5 && +set[1] <= 1, "temperatures 0 and one more: whisper.cpp steps up to 1.0");
 });
 
