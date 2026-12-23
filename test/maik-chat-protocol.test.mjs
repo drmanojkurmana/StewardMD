@@ -1007,3 +1007,10 @@ test("findings alone find the page: organophosphate, variceal bleed, pneumonia, 
 test("pericarditis wording without 'on' or 'when' still finds the page (iPhone 2026-12-24)", () => {
   for (const q of ["Chest pain worse lying flat better sitting forward", "chest pain worse lying down, better leaning forward", "chest pain better on sitting up"]) assert.deepEqual(chat(q), ["acute-pericarditis"], q);
 });
+
+test("HIV with headache and a low CD4, and a likely pelvic infection, find their pages (scenario set 2026-12-24)", () => {
+  assert.deepEqual(chat("HIV patient with headache and fever, CD4 80"), ["cryptococcal-meningitis"]);
+  assert.deepEqual(chat("18F with lower abdominal pain, fever, vaginal discharge"), ["sexually-transmitted-infections"]);
+  for (const q of ["HIV patient with headache, CD4 650", "HIV, CD4 80, headache, hemiparesis, ring enhancing lesion"]) assert.notDeepEqual(chat(q), ["cryptococcal-meningitis"], q);
+  for (const q of ["18F lower abdominal pain, vaginal discharge, UPT positive", "8 yr girl lower abdominal pain, vaginal discharge", "day 5 after delivery, lower abdominal pain, foul discharge, fever"]) assert.notDeepEqual(chat(q), ["sexually-transmitted-infections"], q);
+});
