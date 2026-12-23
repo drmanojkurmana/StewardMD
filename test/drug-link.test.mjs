@@ -65,3 +65,15 @@ test("British/Indian spellings (from api.js CLIN_SYN) are recognised", () => {
 test("drug CLASSES are not highlighted as one drug (no single monograph to open)", () => {
   for (const q of ["start a steroid", "add a statin", "avoid NSAIDs", "give an antiemetic", "beta blocker"]) assert.deepEqual(names(q), [], q);
 });
+
+test("an overdose question skips the monograph card (iPhone 2026-12-23)", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync(new URL("../home.js", import.meta.url), "utf8");
+  const m = src.match(/if \((\/\\b\(overdose[^\n]*?\/i)\.test\(q\)\) _mgmtQ = true;/);
+  assert.ok(m, "overdose skip rule present");
+  const re = eval(m[1]);
+  assert.ok(re.test("28F took 30 paracetamol tablets 4 hours ago"));
+  assert.ok(re.test("paracetamol overdose"));
+  assert.ok(!re.test("paracetamol"));
+  assert.ok(!re.test("side effects of amiodarone"));
+});

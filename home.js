@@ -10029,6 +10029,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // A dose question too: it is answered from the Drugs Database at once ("dose of pcm"), so asking
       // first only cost a tap in an emergency ("anaphylaxis adult adrenaline dose and route").
       var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle|dose|dosing|doses|loading|bolus|route|how much)\b/i.test(q);
+      // An overdose is poisoning care, not a monograph ("28F took 30 paracetamol tablets 4 hours ago", iPhone 2026-12-23).
+      if (/\b(overdose|overdosed|poison\w*|ingest\w*|toxicity|swallow\w*|consumed|took|taken|tablets|pills)\b/i.test(q)) _mgmtQ = true;
       if (!_researchMode && !_sentThumb) q = maikMcqReply(q);
       // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph; so does a named
       // calculator with a drug finding ("HAS-BLED ... on aspirin", "prednisolone equivalent of hydrocortisone 100 mg").
