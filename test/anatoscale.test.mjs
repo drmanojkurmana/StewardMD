@@ -1,0 +1,196 @@
+// AnatoScale integrity and pure parser unit tests.
+// Run: node --test test/anatoscale.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { createHash } from "node:crypto";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  parseNodeName,
+  parseGlb,
+  decodeMolMesh,
+  mitoOffsetFor,
+  buildSearchIndex,
+  validateManifest
+} from "../anatoscale.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const AS_DIR = join(ROOT, "atlas", "anatoscale");
+const manifest = JSON.parse(readFileSync(join(AS_DIR, "manifest.json"), "utf8"));
+const CREDIT_ANATOMY = "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan";
+
+function sha256(buf) {
+  return createHash("sha256").update(buf).digest("hex");
+}
+
+function loadPack(entry) {
+  const rel = entry.url.replace(/^\/atlas\/anatoscale\//, "");
+  const p = join(AS_DIR, rel);
+  assert.ok(existsSync(p), `Missing pack file: ${rel}`);
+  const gz = readFileSync(p);
+  assert.equal(gz.length, entry.gzBytes, `gzBytes mismatch for ${entry.id}`);
+  assert.equal(sha256(gz), entry.sha256, `sha256 mismatch for ${entry.id}`);
+  const raw = gunzipSync(gz);
+  assert.equal(raw.length, entry.rawBytes, `rawBytes mismatch for ${entry.id}`);
+  return raw;
+}
+
+test("manifest schema and 201 muscle names", () => {
+  assert.deepEqual(validateManifest(manifest), []);
+  assert.equal(manifest.muscleNames.length, 201);
+  assert.ok(manifest.muscleNames.every((n) => typeof n === "string" && n.trim().length > 0));
+});
+
+test("all 27 packs exist with matching SHA-256 and raw/gz sizes", () => {
+  const all = [...manifest.wholeBody, ...manifest.organs, ...manifest.molecules];
+  assert.equal(all.length, 27);
+  for (const entry of all) {
+    loadPack(entry);
+  }
+});
+
+test("all organ ctLinks resolve to real atlas modules, structures, and slices", () => {
+  for (const organ of manifest.organs) {
+    assert.ok(Array.isArray(organ.ctLinks) && organ.ctLinks.length > 0, `organ ${organ.id} has ctLinks`);
+    for (const link of organ.ctLinks) {
+      const p = join(ROOT, "atlas", link.module, "atlas.json");
+      assert.ok(existsSync(p), `Missing atlas.json for ${link.module}`);
+      const atlas = JSON.parse(readFileSync(p, "utf8"));
+      assert.ok(atlas.structures[link.sid], `Missing structure ${link.sid} in ${link.module}`);
+      const slice = atlas.slices.find((s) => s.i === link.slice);
+      assert.ok(slice, `Missing slice ${link.slice} in ${link.module}`);
+      assert.ok((slice.pins || []).some((pin) => pin.s === link.sid), `Slice ${link.slice} in ${link.module} does not pin ${link.sid}`);
+    }
+  }
+});
+
+test("GLB parser decodes body, brain, heart, muscles (_MID 0..200), and organ", () => {
+  const targetIds = [
+    ["wholeBody", "body"],
+    ["organs", "brain"],
+    ["organs", "heart"],
+    ["wholeBody", "muscles"],
+    ["organs", "organ"]
+  ];
+
+  for (const [group, id] of targetIds) {
+    const entry = manifest[group].find((x) => x.id === id);
+    assert.ok(entry, `Found ${id}`);
+    const raw = loadPack(entry);
+    const parsed = parseGlb(raw);
+    assert.ok(parsed.nodes.length > 0, `${id} has nodes`);
+
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const node of parsed.nodes) {
+      assert.ok(node.positions.length > 0 && node.positions.length % 3 === 0, `${id}/${node.name} positions`);
+      for (let i = 0; i < node.positions.length; i++) {
+        assert.ok(Number.isFinite(node.positions[i]), `${id}/${node.name} finite position`);
+      }
+      for (let i = 1; i < node.positions.length; i += 3) {
+        if (node.positions[i] < minY) minY = node.positions[i];
+        if (node.positions[i] > maxY) maxY = node.positions[i];
+      }
+      if (id === "muscles") {
+        assert.ok(node.mid && node.mid.length === node.positions.length / 3, "muscles has _MID attribute");
+        let minM = Infinity;
+        let maxM = -Infinity;
+        for (let i = 0; i < node.mid.length; i++) {
+          const v = node.mid[i];
+          if (v < minM) minM = v;
+          if (v > maxM) maxM = v;
+        }
+        assert.ok(minM >= 0 && maxM <= 200, `_MID range valid: ${minM}..${maxM}`);
+      }
+    }
+    assert.ok(maxY > minY, `${id} has vertical extent`);
+  }
+});
+
+test("node name parser maps clinical labels and FMA IDs", () => {
+  const r1 = parseNodeName("rul|R|FMA7333");
+  assert.equal(r1.key, "rul");
+  assert.equal(r1.side, "R");
+  assert.equal(r1.fma, "FMA7333");
+  assert.equal(r1.label, "Right upper lobe");
+
+  const r2 = parseNodeName("coronaryArteries|M|FMA3802");
+  assert.equal(r2.label, "Coronary arteries");
+  assert.equal(r2.fma, "FMA3802");
+});
+
+test("molecule decoder handles all 16 JSON files including special variants", () => {
+  assert.equal(manifest.molecules.length, 16);
+  for (const entry of manifest.molecules) {
+    const raw = loadPack(entry);
+    const data = JSON.parse(raw.toString("utf8"));
+
+    if (entry.id === "gabapentin") {
+      assert.ok(Array.isArray(data.cut) && data.cut.length === 3);
+      assert.ok(Array.isArray(data.whole) && data.whole.length === 3);
+      for (const part of data.cut) {
+        const d = decodeMolMesh(part);
+        assert.ok(d.positions.length > 0 && d.indices.length > 0);
+      }
+    } else if (entry.id === "oct1") {
+      assert.ok(data.inward && data.outward && data.inwardCut && data.outwardCut);
+      assert.ok(decodeMolMesh(data.outwardCut).triCount > 0);
+      assert.ok(decodeMolMesh(data.inwardCut).triCount > 0);
+    } else if (entry.id === "mito") {
+      const keys = Object.keys(data.proteins);
+      assert.equal(keys.length, 8);
+      for (const k of keys) {
+        const d = decodeMolMesh(data.proteins[k]);
+        assert.ok(d.triCount > 0);
+      }
+      assert.deepEqual(mitoOffsetFor("c1"), [-16, 0, 0]);
+      assert.deepEqual(mitoOffsetFor("cytc"), [-13.15, -6.2, -2.23]);
+      assert.deepEqual(mitoOffsetFor("c2"), [8, 0, 0]);
+      assert.deepEqual(mitoOffsetFor("f1"), [22, 0, 0]);
+    } else if (entry.id === "nucleosome-1kx5") {
+      const keys = Object.keys(data.atoms);
+      assert.deepEqual(keys.sort(), ["dna", "h2a", "h2b", "h3", "h4", "tails"]);
+      let totalAtoms = 0;
+      for (const k of keys) {
+        assert.equal(data.atoms[k].length % 4, 0);
+        totalAtoms += data.atoms[k].length / 4;
+      }
+      assert.equal(totalAtoms, 13607);
+    } else {
+      assert.ok(data.whole, `${entry.id} has whole`);
+      const d = decodeMolMesh(data.cut || data.whole);
+      assert.ok(d.triCount > 0);
+      for (let i = 0; i < d.positions.length; i++) {
+        assert.ok(Number.isFinite(d.positions[i]), `${entry.id} finite vertex`);
+      }
+    }
+  }
+});
+
+test("unified search index covers organs, parts, 201 muscles, and 16 molecules", () => {
+  const idx = buildSearchIndex(manifest);
+  assert.equal(idx.filter((x) => x.kind === "Organ").length, 6);
+  assert.equal(idx.filter((x) => x.kind === "Muscle").length, 201);
+  assert.equal(idx.filter((x) => x.kind === "Molecule" || x.kind === "Organelle").length, 16);
+  assert.ok(idx.some((x) => x.subtitle.includes("FMA")));
+});
+
+test("verbatim credits appear in manifest, runtime, and provenance doc", () => {
+  assert.equal(manifest.credits.anatomy, CREDIT_ANATOMY);
+  const mjs = readFileSync(join(ROOT, "anatoscale.mjs"), "utf8");
+  const prov = readFileSync(join(ROOT, "ANATOSCALE_PROVENANCE.md"), "utf8");
+  assert.ok(mjs.includes(CREDIT_ANATOMY), "anatoscale.mjs contains verbatim credit");
+  assert.ok(prov.includes(CREDIT_ANATOMY), "ANATOSCALE_PROVENANCE.md contains verbatim credit");
+});
+
+test("zero em-dashes and zero emojis in user-facing AnatoScale files", () => {
+  const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  for (const rel of ["anatoscale-loader.js", "anatoscale.mjs", "anatoscale.css", "atlas/anatoscale/manifest.json"]) {
+    const text = readFileSync(join(ROOT, rel), "utf8");
+    assert.ok(!text.includes("\u2014"), `${rel} must not contain em-dash`);
+    assert.ok(!emojiRe.test(text), `${rel} must not contain emoji`);
+  }
+});
