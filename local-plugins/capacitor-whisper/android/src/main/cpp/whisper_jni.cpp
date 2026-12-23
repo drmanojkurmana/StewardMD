@@ -79,7 +79,7 @@ Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
     bool detect = (lang == nullptr || lang[0] == '\0' || std::string(lang) == "auto");
     p.language        = detect ? "auto" : lang;
     p.detect_language = detect;
-    // Hindi needs the stricter check, or a phrase said over and over gets through; Telugu would then take twice as long.
+    // Hindi needs the stricter check, or a phrase said over and over gets through. It only slows Telugu down.
     p.entropy_thold   = std::string(p.language) == "hi" ? 2.1f : 1.8f;  // whisper.cpp default 2.4
     if (prompt != nullptr && prompt[0] != '\0') p.initial_prompt = prompt;
 
