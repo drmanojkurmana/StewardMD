@@ -11,6 +11,8 @@ name: OTA — stage build
 on:
   push:
     branches: [main]
+  # A merge push can arrive without starting any workflow (OTA 1140, 2026-12-24); this lets someone stage main by hand.
+  workflow_dispatch:
 
 concurrency:
   group: ota-stage
