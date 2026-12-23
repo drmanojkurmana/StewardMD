@@ -373,4 +373,12 @@ test("flag off: no pick, no fields, no gate text (byte-identical behaviour)", as
   assert.ok(!calls.explain.join("\n").includes("give no dose for that drug"), "writer rule is cite2-only");
 });
 
-
+test("a condition matches the words before the colon in a protocol title, never an ambiguous one", async () => {
+  const P = await import("../functions/_maik_protocol_pick.js");
+  const index = await P.loadProtocolIndex({}, {});
+  // The picker's real reply for the malnourished child with diarrhoea.
+  const ids = P.orderPickedWithConditions(["paediatric-dehydration-diarrhoea", "paediatric-dehydration-diarrhoea-india"], ["severe acute malnutrition", "acute diarrhoea with dehydration"], index);
+  assert.equal(ids[0], "severe-acute-malnutrition");
+  const two = [{ id: "a", title: "Asthma: attack", aliases: [] }, { id: "b", title: "Asthma: long-term care", aliases: [] }];
+  assert.equal(P.conditionProtocolId("asthma", two), null);
+});
