@@ -35,7 +35,7 @@
 // | "developer"). Model via env.GEMINI_MODEL (default MODEL_HARD_DEFAULT, gemini-3.1-flash-lite; a retiring
 // model named there is ignored, see envModel in _ai_usage.js).
 import { runwareAvailable, runwareKey, runwareGenerate, runwareStreamFetch, runwareToGemini, runwareModel, needsNative, RUNWARE_DEFAULT_MODEL, RUNWARE_DEEPSEEK_MODEL } from "../../_runware.js";
-import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs } from "../../_maik_tiers.js";
+import { effortTiersOn, isPayingSubscriber, getHighUsage, recordHighUse, resolveExplainTier, tierModel, mediumFirstTokenMs, cite2Writer } from "../../_maik_tiers.js";
 import { parseQuestionImages, imageDailyLimit, getImageUsage, recordImageUse, imageLimitMessage } from "../../_maik_images.js";
 import { validateBytes, decodeBase64Strict, wrapAttachedText, ATTACH_REJECT, ATTACH_GUARD_LINE } from "../../_maik_upload.js";
 import MaiKScope from "../../../kb/ai/maik-scope.js"; // shared clinician-only Intent Firewall (CJS UMD, default import)
@@ -43,7 +43,7 @@ import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from 
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear, loadProtocolPapersIndex, protocolPaperEntries, fetchPapersByPmids, cleanPhrase } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
 import { buildJudge, readJudge, judgeRowsOf, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
-import { patientModifiers, patientFitLines, loadExtraProtocolSource, buildPatientFitTail } from "../../_maik_patient_fit.js";
+import { patientModifiers, patientFitLines, loadExtraProtocolSource, buildPatientFitTail, applyChildDoseGate } from "../../_maik_patient_fit.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
 import { kbTableSourcesForExplain, kbTableSourcesForCheck } from "../../_maik_kb_tables.js";
@@ -155,7 +155,7 @@ import { getFeedback, getFeedbackAgg, clearFeedback } from "../../_maik_feedback
 import { getRemoteConfig, setRemoteConfig } from "../../_remoteconfig.js";
 import { lookupUidByEmail, getUserRecord, setUserDisabled, mergeUserClaims } from "../../_fbadmin.js";
 import { getAnalytics } from "../../_analytics.js";
-import { sseFrames, sseFrameText, sseFrameUsage } from "../../_sse_parse.js";
+import { sseFrames, sseFrameText, sseFrameReasoning, sseFrameUsage } from "../../_sse_parse.js";
 import { listTickets as listSupportTickets, getTicket as getSupportTicket, addMessage as addSupportMessage, shotKey as supportShotKey, shotResponse as supportShotResponse, markSeenBySupport } from "../../_support.js";
 import { logEvent as logSupportEvent, eventsSince as supportEventsSince, headSeq as supportHeadSeq, waitEvents as supportWaitEvents, recentMsgs as supportRecentMsgs, mergeMsgs as supportMergeMsgs, mergeIndex as supportMergeIndex } from "../../_support_live.js";
 import { sendNativeToAll } from "../../_nativepush.js";
@@ -462,7 +462,9 @@ const vertexProvider = {
  *      parseCandidates, finish-reason handling and usage metering are unchanged. Off unless
  *      RUNWARE_API_KEY is set. ---- */
 function runwareOpts(env, maxTokens, o) {
-  return { model: modelFor(env, o), system: o.system, temperature: o.temperature, maxTokens: maxTokens || 1024, json: !!(o.json || o.schema) };
+  // reasoning/thinking ride only when a caller set them (cite2 writer); absent, the Runware
+  // transport applies its env default exactly as before.
+  return { model: modelFor(env, o), system: o.system, temperature: o.temperature, maxTokens: maxTokens || 1024, json: !!(o.json || o.schema), reasoning: o.reasoning, thinking: o.thinking };
 }
 const runwareProvider = {
   name: "runware",
@@ -559,7 +561,7 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
   const _t0 = typeof tStart === "number" ? tStart : Date.now();
   const IDLE = (lim && lim.idleMs) || 12000;          // max gap BETWEEN chunks
   let DEADLINE = _t0 + ((lim && lim.totalMs) || 60000);   // max life of the whole stream
-  let _tHdr = Date.now(), _tFirst = 0;
+  let _tHdr = Date.now(), _tFirst = 0, _tLife = 0;   // _tLife: first life sign, content or hidden reasoning (Job U)
   let buf = "", full = "", closed = false, usage = null;   // usage: Gemini's usageMetadata, carried by the LAST chunk
   let activeModel = (lim && lim.model) || "";
   let fallbackReason = null;
@@ -611,7 +613,7 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
         while (full.length === sentBefore) {
           // Race the read against the smaller of (idle budget, remaining total life), or firstTokenMs
           // before the first token arrives when a MEDIUM speed-guard fallback is configured.
-          const hasFtGuard = !_tFirst && !didFtFallback && lim && lim.firstTokenMs > 0 && typeof lim.onFirstTokenTimeout === "function";
+          const hasFtGuard = !_tLife && !didFtFallback && lim && lim.firstTokenMs > 0 && typeof lim.onFirstTokenTimeout === "function";
           const ftDeadline = hasFtGuard ? (_t0 + lim.firstTokenMs) : Infinity;
           const budget = hasFtGuard
             ? Math.max(1, Math.min(ftDeadline - Date.now(), DEADLINE - Date.now()))
@@ -653,7 +655,8 @@ function streamGeminiToSSE(upstream, onText, tStart, lim) {
           for (const frame of frames) {
             const txt = sseFrameText(frame);
             const fu = sseFrameUsage(frame); if (fu) usage = fu;
-            if (txt) { if (!_tFirst) _tFirst = Date.now(); send(controller, filt ? filt.push(txt) : txt); }
+            if (txt) { if (!_tFirst) _tFirst = Date.now(); if (!_tLife) _tLife = _tFirst; send(controller, filt ? filt.push(txt) : txt); }
+            else if (!_tLife && sseFrameReasoning(frame)) _tLife = Date.now();   // hidden reasoning: life sign, never sent
           }
         }
       } catch (e) {
@@ -1560,6 +1563,11 @@ function extractCiteKbSources(pkg, opts) {
 // and stewardship) followed by papers already in hand. Rule text rides in the system prompt.
 export const CITE2_RULE = "SOURCES: write the answer from SOURCES only, put [n] after every statement a source above supports. Anything essential the sources lack goes at the end under ### Not in our sources, at most 4 short lines, no doses; if there is nothing, leave that section out. When sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. When our protocol and a Knowledge Base table disagree, follow the protocol. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. ONE VALUE PER THRESHOLD: give one value for each threshold (dose, rate, cut-off or limit) in an answer; when SOURCES differ, use the named guideline's value, name that guideline, and mention the other value once only. For potassium in DKA use 5.5 mmol/L (JBDS) as the withhold limit. EMERGENCY TOPICS: always include a ### Danger signs section FIRST, before ### Answer, even when it is short. A source line starting MISTAKE TO AVOID names an error: write it only as a warning, never as an instruction.";
 
+// Job U point 3 (cite2 only): the age-group dose sentence rides at the end of the dose rule.
+export const CITE2_AGE_DOSE_RULE = "Give the dose for this patient's age group. Never give a child's mg/kg dose to an adult; if the source has only a child's dose, say the adult dose is not in our sources.";
+// Job U point 4 (cite2 only): think before writing, short, at the end of the prompt's dose block.
+export const CITE2_THINK_RULE = "Before writing, settle silently: what exactly is asked, including abbreviations (Mg, Ca, K, crea, suxa); which facts about this patient change the usual advice; whether any source line excludes the usual treatment here. The first line must answer the question directly and must not be contradicted by anything below it. Do not state the opposite of a danger you list.";
+
 // The dose rule rides at the END of the prompt, next to the repeated question (Job K step 4):
 // it is the last thing the model reads before answering. One good and one bad example.
 export function buildCite2DoseTail(question, opts) {
@@ -1568,8 +1576,9 @@ export function buildCite2DoseTail(question, opts) {
   return "\n\n=== CLINICIAN QUESTION ===\n" + q +
     "\nDOSE RULE for this answer: write a dose, rate or threshold (a number with a unit, a target or a cut-off) ONLY when a numbered source above states that figure for that drug or measure, and cite it [n]. Good: \"Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily [n]\" when SOURCES state it. Bad: \"Apixaban 10 mg twice daily\" when no source states it; instead name the drug with no number at all: \"Apixaban, dose: check local protocol\". State each dose once. One value per threshold: when sources differ use the named guideline's value, name it, and mention the other once only (DKA potassium: 5.5 mmol/L, JBDS). " +
     (unlimited
-      ? "No statement limit for this answer: Detailed was chosen."
-      : "Limit the whole answer to 20 statements at most (each bullet or sentence counts as one), unless Detailed was chosen.");
+      ? "No statement limit for this answer: Detailed was chosen. "
+      : "Limit the whole answer to 20 statements at most (each bullet or sentence counts as one), unless Detailed was chosen. ") +
+    CITE2_AGE_DOSE_RULE + " " + CITE2_THINK_RULE;
 }
 
 export function buildCite2SourcesBlock(sources) {
@@ -1594,7 +1603,8 @@ export function buildCite2SourcesBlock(sources) {
     lens[i] += add;
     budget -= add;
   }
-  const lines = list.map((s, i) => "[" + (i + 1) + "] " + String(s.title || "Source").slice(0, 140) + ": " + full[i].slice(0, lens[i]));
+  // Job U point 3: a picked protocol shows its population after its title.
+  const lines = list.map((s, i) => "[" + (i + 1) + "] " + String(s.title || "Source").slice(0, 140) + (s.population ? " (Population: " + String(s.population).slice(0, 60) + ")" : "") + ": " + full[i].slice(0, lens[i]));
   return "\n\n=== SOURCES (numbered; cite inline as [n]) ===\n" + lines.join("\n\n");
 }
 
@@ -1812,7 +1822,8 @@ export function buildCiteResult(units, judgeSources, verdicts, opts) {
         sources: newIds,
         supported: !isConflict,
         status: v.status,
-        warn: isConflict
+        // Job U child-dose gate: a cited line can carry warn without losing its citation.
+        warn: isConflict || v.warn === true
       };
     }
     return {
@@ -2259,6 +2270,9 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
     }
     // Job N point 3: no cited/partial line keeps a dose its quotes do not carry.
     verdicts = applyDoseCoverageGate(units, verdicts, allJudgeSources);
+    // Job U point 3 (cite2 only; this refine path never runs flag-off): a child's
+    // mg/kg dose cited for an adult patient keeps its citation but gains warn.
+    verdicts = applyChildDoseGate(units, verdicts, allJudgeSources, { question: ctx.rawQ || "", patientCase: cpkg && cpkg.patientCase });
   } catch (e) {}
   return { verdicts, allJudgeSources };
 }
@@ -2384,6 +2398,7 @@ async function runCite2JobN(env, a) {
   }
   verdicts = inheritRepeatSources(a.units, verdicts);
   verdicts = applyDoseCoverageGate(a.units, verdicts, ownSources);
+  verdicts = applyChildDoseGate(a.units, verdicts, ownSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
   if (stage === "first") {
     const built = buildCiteResult(a.units, ownSources, verdicts, { readable: true });
     tm.judgeMs = tm.firstCheckMs;
@@ -3191,6 +3206,12 @@ export async function onRequest(context) {
         const wantStream = (new URL(request.url).searchParams.get("stream") === "1") && (((request.headers.get("Accept")) || "").indexOf("text/event-stream") >= 0);
         const proofOn = String((env && env.MAIK_PROOF) || "") !== "0";
         const cite2On = !!(body && body.cite2 === 1) && String(env.MAIK_CITE2 || "") !== "0" && !isTutor;
+        // Job U point 1 (cite2 only): the writer for this answer. Null = the present path,
+        // byte-identical: low tier, tiers off, image questions, a refused reasoning value.
+        const _writer = (cite2On && !_imgs.count && _tierRes) ? cite2Writer(env, _tierRes.actual, true) : null;
+        let _genModel = ((_writer && _writer.model) || _effModel || undefined);
+        let _genReasoning = _writer ? _writer.reasoning : undefined;
+        let _writerActive = !!_writer;
         const wantFollowups = proofOn && !isTutor && !!(body && body.proof === 1) && !(body && body.tier === 2);
         const liveStream = ["1", "true", "on", "yes"].indexOf(String(env.MAIK_LIVE_STREAM || "").toLowerCase()) >= 0
           || new URL(request.url).searchParams.get("livestream") === "1";
@@ -3388,10 +3409,14 @@ export async function onRequest(context) {
           } catch (e) { _extraSrcE = null; }
           _cite2Sources = _picked.sources.concat(_extraSrcE ? [_extraSrcE] : [], _tableSrc, _kb, _monoSrc, _paperSrc);
           try {
-            if (_fitMods.length) {
-              const _numbered = _cite2Sources.map((s, i) => Object.assign({}, s, { n: i + 1 }));
-              _patientFitTail = buildPatientFitTail(_fitMods, patientFitLines(_fitMods, _numbered.filter((s) => !s.pmid), { question: String(pkg.question || "") }));
-            }
+            const _numbered = _cite2Sources.map((s, i) => Object.assign({}, s, { n: i + 1 }));
+            const _conds = [];
+            (Array.isArray(pkg.grounding) ? pkg.grounding : []).forEach((g) => {
+              if (g && g.name) _conds.push(String(g.name));
+              if (g && g.diseaseId) _conds.push(String(g.diseaseId).replace(/_/g, " "));
+              (g && Array.isArray(g.aliases) ? g.aliases : []).forEach((a) => _conds.push(String(a || "")));
+            });
+            _patientFitTail = buildPatientFitTail(_fitMods, patientFitLines(_fitMods, _numbered.filter((s) => !s.pmid), { question: String(pkg.question || ""), conditions: _conds }));
           } catch (e) { _patientFitTail = ""; }
           _cite2Block = buildCite2SourcesBlock(_cite2Sources);
           if (_cite2Sources.length) pkg.sources = _cite2Sources.map((s, i) => ({ n: i + 1, title: s.title }));
@@ -3466,8 +3491,8 @@ export async function onRequest(context) {
         if (wantStream && liveStream && !_imgs.count) {   // image questions take the whole-answer path below
           let up = null;
           const _tUp = Date.now();   // when we ISSUE the upstream request — the baseline for firstTokMs
-          const _streamReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
-          try { up = await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, { system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true, model: _streamReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined, meta: _gm }); } catch (e) { up = null; _mark.streamErr = String((e && e.message) || e).slice(0, 120); }
+          const _streamReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_genModel || undefined);
+          try { up = await geminiStreamUpstream(env, [{ text: grounded }], MAX_OUT, { system: sysA, temperature: hasDx ? 0.25 : 0.45, maik: true, model: _streamReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined, reasoning: _genReasoning, thinking: _genReasoning ? true : undefined, meta: _gm }); } catch (e) { up = null; _mark.streamErr = String((e && e.message) || e).slice(0, 120); if (_writerActive) { _writerActive = false; _genModel = _effModel || undefined; _genReasoning = undefined; } }
           _at("streamOpen"); _mark.liveStream = !!up;
           const _streamUsedModel = (_gm && _gm.model) || _streamReqModel || modelId(env);
           const _isTier2 = !!(body && body.tier === 2 && body.priorLead);
@@ -3541,10 +3566,19 @@ export async function onRequest(context) {
         // 3.3s of pure generation for a 68-token, "keep it short" answer with a 901-token prompt -
         // the model tier, not the output cap, was the real cost; the answer already finished at
         // STOP well under the 2560-token cap). isTutor takes precedence over complex-based tiering.
-        const _nsReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_effModel || undefined);
-        const _nsGenOpts = { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: _nsReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined };
+        let _nsReqModel = isTutor ? envModel(env.CLINIX_TUTOR_MODEL, CHEAP_MODEL) : (_genModel || undefined);
+        let _nsGenOpts = { system: nsSys, temperature: hasDx ? 0.25 : 0.45, maik: true, complex: looksComplex(pkg && pkg.question), model: _nsReqModel, fallbackModel: _effFallbackModel, preferRunware: _effPreferRunware, firstTokenMs: _medFirstTokLimitMs || undefined, noTier: _effortOn ? true : undefined, reasoning: _genReasoning, thinking: _genReasoning ? true : undefined };
         try { text = await gen([{ text: grounded }].concat(_imgs.parts), nsCap, _nsGenOpts); }
-        catch (e) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, model: _nsReqModel || modelId(env), status: "failed" })); throw e; }
+        catch (e) {
+          // Job U point 1: a refused reasoning value or writer model error falls back ONCE
+          // to the present path (present model, no explicit reasoning, no token bump).
+          if (!_writerActive) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, model: _nsReqModel || modelId(env), status: "failed" })); throw e; }
+          _writerActive = false;
+          _nsReqModel = _effModel || undefined;
+          _nsGenOpts = Object.assign({}, _nsGenOpts, { model: _nsReqModel, reasoning: undefined, thinking: undefined, preferRunware: _effPreferRunware });
+          try { text = await gen([{ text: grounded }].concat(_imgs.parts), nsCap, _nsGenOpts); }
+          catch (e2) { _later(recordUsage(gate, { inTok: estTokens(nsSys.length + grounded.length), outTok: 0, model: _nsReqModel || modelId(env), status: "failed" })); throw e2; }
+        }
         /* WHY THE MODEL STOPPED (owner, 2026-10-10: an answer ended mid table header, twice). Anything but STOP
          * is a cut answer that used to be served as if whole. One more attempt, on a different sample (which
          * avoids RECITATION and a filter that tripped once) and, for MAX_TOKENS, with double the budget; the

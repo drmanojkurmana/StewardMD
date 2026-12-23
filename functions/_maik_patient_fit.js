@@ -7,7 +7,7 @@
  */
 
 import { protocolFullParts, protocolRecord, loadProtocolIndex, pickedProtocolSources } from "./_maik_protocol_pick.js";
-import { splitSourceItems } from "./_maik_judge.js";
+import { splitSourceItems, extractQuotePassage } from "./_maik_judge.js";
 
 const KIND_ORDER = ["pregnancy", "breastfeeding", "child", "older_adult", "renal", "liver", "copd", "asthma", "heart_failure", "shock", "anticoagulant", "allergy", "immunosuppression", "g6pd"];
 const KIND_LABEL = {
@@ -234,6 +234,86 @@ function fitBoost(line, kinds) {
   return boost;
 }
 
+/* ---------- Job U point 2: exception lines between two picked protocols ----------
+ * Real error, three times: for ANCA vasculitis with haemoptysis the writer used
+ * "bronchial artery embolisation as first-line definitive control" from the
+ * massive-haemoptysis protocol, although that protocol holds the line "Diffuse
+ * alveolar haemorrhage (for example ANCA vasculitis or anti-GBM disease): ...
+ * embolisation does not treat it". When two or more protocols are in the sources,
+ * a line of one that names ANOTHER picked protocol's condition (its title or
+ * usable aliases, whole words, the usableNames length rule) or a condition
+ * stated in the question is an exception line: it joins the THIS PATIENT lines.
+ * Same usable-name rule as usableNames in _maik_evidence.js: names longer than
+ * 4 characters win; only when none is longer do the short ones count. */
+function usableNameList(names) {
+  const list = (names || []).map((n) => String(n || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  const long = list.filter((n) => n.length > 4);
+  return long.length ? long : list;
+}
+function normPhrase(s) {
+  return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function phraseInNorm(phrase, normLine) {
+  const p = normPhrase(phrase);
+  if (!p) return false;
+  return (" " + normLine + " ").indexOf(" " + p + " ") >= 0;
+}
+function isProtocolRecord(rec) {
+  return !!(rec && (rec.protocolId || rec.id || rec.kind === "protocol"));
+}
+function recordConditionNames(rec) {
+  return usableNameList([rec && rec.title].concat(rec && Array.isArray(rec.aliases) ? rec.aliases : []));
+}
+/* Condition phrases stated in the question itself: 2-3 word runs over the
+ * question's words, plus any caller-supplied conditions (the matched topic's
+ * name/aliases passed from /explain). Whole-word matching does the rest. */
+export function questionConditionPhrases(question, extra) {
+  const out = new Set();
+  usableNameList(Array.isArray(extra) ? extra : []).forEach((p) => { const n = normPhrase(p); if (n) out.add(n); });
+  // Condition-like runs only: every word at least 4 letters and none a framing
+  // word, so "first line" or "with haemoptysis" never reads as a condition.
+  const FRAME_STOP = new Set(["first", "second", "third", "line", "control", "treatment", "manage", "management", "therapy"]);
+  const raw = String(question || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter(Boolean);
+  for (let i = 0; i < raw.length; i++) {
+    for (let len = 2; len <= 3 && i + len <= raw.length; len++) {
+      const run = raw.slice(i, i + len);
+      if (!run.every((w) => w.length >= 4 && !/^\d+$/.test(w) && !TOPIC_STOP.has(w) && !FRAME_STOP.has(w))) continue;
+      const ph = run.join(" ");
+      if (ph.length >= 8) out.add(ph);
+    }
+  }
+  return [...out];
+}
+function exceptionCandidates(records, opts) {
+  const list = Array.isArray(records) ? records : [];
+  const protos = [];
+  list.forEach((rec, ri) => { if (isProtocolRecord(rec)) protos.push({ rec, ri, names: recordConditionNames(rec) }); });
+  if (protos.length < 2) return [];
+  const qPhrases = questionConditionPhrases(opts.question || "", opts.conditions);
+  const toks = questionTopicTokens(opts.question || "");
+  const cands = [];
+  protos.forEach(({ rec, ri }) => {
+    const others = protos.filter((p) => p.ri !== ri).flatMap((p) => p.names);
+    recordLines(rec).forEach((line, ord) => {
+      const nl = normPhrase(line);
+      const otherHit = others.some((nm) => phraseInNorm(nm, nl));
+      const qHit = !otherHit && qPhrases.length > 0 && qPhrases.some((ph) => phraseInNorm(ph, nl));
+      if (otherHit || qHit) cands.push({ line, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: (otherHit ? 40 : 20) + topicHits(line, toks) + fitBoost(line, []), rec: ri, ord });
+    });
+  });
+  return cands;
+}
+/* The exception lines alone (same ranking inputs as patientFitLines). */
+export function exceptionLines(records, opts) {
+  const o = opts || {};
+  const cap = o.cap > 0 ? o.cap : 1500;
+  const toks = questionTopicTokens(o.question || "");
+  const cands = exceptionCandidates(records, o);
+  const seen = new Set();
+  const deduped = cands.filter((c) => { const k = c.line.toLowerCase().slice(0, 120); if (seen.has(k)) return false; seen.add(k); return true; });
+  return rankLines(deduped, toks, cap).map((c) => ({ line: c.line, title: c.title, n: c.n }));
+}
+
 function rankLines(cands, toks, cap) {
   const ranked = cands.sort((a, b) => (b.score - a.score) || (a.rec - b.rec) || (a.ord - b.ord));
   const out = [];
@@ -251,7 +331,11 @@ function rankLines(cands, toks, cap) {
 export function patientFitLines(modifiers, records, opts) {
   opts = opts || {};
   const mods = Array.isArray(modifiers) ? modifiers : [];
-  if (!mods.length || !Array.isArray(records) || !records.length) return [];
+  if (!Array.isArray(records) || !records.length) return [];
+  // Job U: with two or more picked protocols, exception lines join the fit lines
+  // in the same ranked, capped pool — and they work with no modifier at all.
+  const exc = exceptionCandidates(records, opts);
+  if (!mods.length && !exc.length) return [];
   const cap = opts.cap > 0 ? opts.cap : 1500;
   const toks = questionTopicTokens(opts.question || "");
   const kinds = mods.map((m) => m.kind);
@@ -273,6 +357,7 @@ export function patientFitLines(modifiers, records, opts) {
       if (hit) cands.push({ line, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: score + topicHits(line, toks) + fitBoost(line, kinds), rec: ri, ord });
     });
   });
+  for (const c of exc) cands.push(c);
   const seen = new Set();
   const deduped = cands.filter((c) => { const k = c.line.toLowerCase().slice(0, 120); if (seen.has(k)) return false; seen.add(k); return true; });
   return rankLines(deduped, toks, cap).map((c) => ({ line: c.line, title: c.title, n: c.n }));
@@ -358,9 +443,92 @@ const PATIENT_FIT_RULE = "The first line of the answer must already fit this pat
 
 export function buildPatientFitTail(modifiers, fitLines) {
   const mods = Array.isArray(modifiers) ? modifiers : [];
-  if (!mods.length) return "";
-  const who = mods.map((m) => m.label + (m.detail ? " (" + m.detail + ")" : "")).join(", ");
   const lines = (Array.isArray(fitLines) ? fitLines : []).filter((f) => f && f.line)
     .map((f) => (f.n != null ? "[" + f.n + "] " : "") + f.line).join(" ");
+  if (!mods.length) {
+    // Job U: exception lines with no patient modifier ride under THIS CASE.
+    if (!lines) return "";
+    return "\nTHIS CASE: These source lines name a condition picked or stated here. A line about the same decision overrides the general rule; ignore a line about another drug or condition: " + lines + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
+  }
+  const who = mods.map((m) => m.label + (m.detail ? " (" + m.detail + ")" : "")).join(", ");
   return "\nTHIS PATIENT: " + who + ". These source lines mention this kind of patient. A line about the same decision overrides the general rule; ignore a line about another drug or condition:" + (lines ? " " + lines : "") + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
+}
+
+/* ---------- Job U point 3: child doses for adults (/cite gate) ----------
+ * Real error: a pregnant adult was given "ceftriaxone 50-75 mg/kg/day" and
+ * "amoxicillin 80-90 mg/kg/day" from a protocol for children. When the patient
+ * is an adult and a cited mg/kg/day (or mg/kg/dose) dose comes from a source
+ * line, section or protocol population that is about children only, the verdict
+ * gains warn:true — the existing check-before-use mark — instead of a plain
+ * citation. True adult mg/kg doses (amphotericin 3-5 mg/kg, heparin units/kg)
+ * are untouched: the decision is by the words around the dose, never the unit. */
+const CHILD_WORD_RE = /\b(?:child(?:ren)?|paediatric|pediatric|infant\w*|neonat\w*|baby|babies|toddler\w*|adolescen\w*)\b/i;
+const ADULT_WORD_RE = /\b(?:adult\w*)\b/i;
+function childrenOnly(text) {
+  const t = String(text || "");
+  return CHILD_WORD_RE.test(t) && !ADULT_WORD_RE.test(t);
+}
+const ADULT_STATED_RE = /\b(?:adults?|women|woman|men|male|female|ladies|gentleman)\b/i;
+export function patientIsAdult(question, patientCase) {
+  const mods = patientModifiers(question, patientCase);
+  if (mods.some((m) => m.kind === "child")) return false;
+  if (mods.some((m) => m.kind === "pregnancy")) return true;
+  const parts = [String(question || "")].concat(flattenCase(patientCase));
+  const text = parts.join(". ").toLowerCase().replace(/’/g, "'");
+  const age = ageFrom(text);
+  if (age != null && age >= 18) return true;
+  // No child modifier and the question itself states an adult.
+  if (!mods.some((m) => m.kind === "child") && ADULT_STATED_RE.test(text)) return true;
+  return false;
+}
+const MGKG_DAYDOSE_RE = /\d+(?:\.\d+)?(?:\s*(?:[-–—]|to)\s*\d+(?:\.\d+)?)?\s*mg\s*\/\s*kg\s*\/\s*(?:day|dose)\b/i;
+function sectionTitleForQuote(source, quote) {
+  const titles = source && Array.isArray(source.partSections) ? source.partSections : [];
+  const parts = source && Array.isArray(source.fullParts) ? source.fullParts : null;
+  if (!titles.length || !parts) return "";
+  const q = String(quote || "").trim().toLowerCase();
+  if (!q) return "";
+  for (let i = 0; i < parts.length && i < titles.length; i++) {
+    const p = String(parts[i] || "").toLowerCase();
+    if (p.indexOf(q) >= 0 || q.indexOf(p.slice(0, 60)) >= 0) return String(titles[i] || "");
+  }
+  // Fall back to the dose-bearing part: the part carrying the same mg/kg figure.
+  const m = /\d+(?:\.\d+)?(?:\s*(?:[-–—]|to)\s*\d+(?:\.\d+)?)?\s*mg\s*\/\s*kg/.exec(q);
+  if (m) {
+    for (let i = 0; i < parts.length && i < titles.length; i++) {
+      if (String(parts[i] || "").toLowerCase().indexOf(m[0].replace(/\s+/g, " ")) >= 0) return String(titles[i] || "");
+    }
+  }
+  return "";
+}
+function citedFromChildrenOnlySource(c, sources) {
+  const src = sources[c.source - 1];
+  if (!src) return false;
+  const quote = String(c.quote || "");
+  const passage = quote ? String(extractQuotePassage(String(src.text || ""), quote) || quote) : "";
+  if (passage && childrenOnly(passage)) return true;
+  if (quote && childrenOnly(quote)) return true;
+  const section = sectionTitleForQuote(src, quote);
+  if (section && childrenOnly(section)) return true;
+  if (src.population && childrenOnly(String(src.population))) return true;
+  return false;
+}
+/* units/verdicts/sources as in applyDoseCoverageGate; opts {question, patientCase}.
+ * Returns a new verdicts array; only cited/partial verdicts can gain warn. */
+export function applyChildDoseGate(units, verdicts, sources, opts) {
+  const o = opts || {};
+  const vs = Array.isArray(verdicts) ? verdicts.slice() : [];
+  if (!patientIsAdult(o.question || "", o.patientCase)) return vs;
+  const srcs = Array.isArray(sources) ? sources : [];
+  (Array.isArray(units) ? units : []).forEach((u, i) => {
+    const v = vs[i];
+    if (!v || (v.status !== "cited" && v.status !== "partial")) return;
+    const text = (u && (u.checkText || u.text)) || "";
+    if (!MGKG_DAYDOSE_RE.test(String(text))) return;
+    const pool = (Array.isArray(v.sources) && v.sources.length) ? v.sources : (v.source >= 1 ? [{ source: v.source, quote: v.quote }] : []);
+    if (pool.some((c) => c && c.source >= 1 && citedFromChildrenOnlySource(c, srcs))) {
+      vs[i] = Object.assign({}, v, { warn: true });
+    }
+  });
+  return vs;
 }

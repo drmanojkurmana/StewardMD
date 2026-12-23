@@ -420,15 +420,22 @@ export async function labelCarriedProtocolLines(env, pkg, opts) {
 
 /* Every section item and drug row is one whole part, in file order. */
 export function protocolFullParts(proto) {
+  return protocolPartsWithSections(proto).map((p) => p.text);
+}
+
+/* The same parts with each part's section title alongside (Job U: the /cite
+ * child-dose gate decides by the words of the line, its section title or the
+ * protocol population). Summary and drug rows carry "" as their title. */
+export function protocolPartsWithSections(proto) {
   const parts = [];
   if (!proto || typeof proto !== "object") return parts;
-  if (proto.summary) parts.push("Summary: " + String(proto.summary).replace(/\s+/g, " ").trim());
+  if (proto.summary) parts.push({ text: "Summary: " + String(proto.summary).replace(/\s+/g, " ").trim(), title: "" });
   if (Array.isArray(proto.sections)) {
     proto.sections.forEach((s) => {
       if (!s || !Array.isArray(s.items)) return;
       s.items.forEach((it) => {
         const t = String(it || "").replace(/\s+/g, " ").trim();
-        if (t.length >= 8) parts.push(labelSectionItem(s.title || "", t));
+        if (t.length >= 8) parts.push({ text: labelSectionItem(s.title || "", t), title: String(s.title || "") });
       });
     });
   }
@@ -437,7 +444,7 @@ export function protocolFullParts(proto) {
       if (!d || !d.name) return;
       const t = [String(d.name), d.dose ? ": " + String(d.dose) : "", d.notes ? " " + String(d.notes) : ""]
         .join("").replace(/\s+/g, " ").trim();
-      if (t.length >= 8) parts.push(t);
+      if (t.length >= 8) parts.push({ text: t, title: "" });
     });
   }
   return parts;
@@ -510,14 +517,21 @@ export async function pickedProtocolSources(env, ids, question, opts) {
     if (!proto) continue;
     const text = protocolSourceText(proto, question, { cap: i === 0 ? 6000 : 3000 });
     if (text.length < 8) continue;
+    const rec = protocolRecord(index, id);
+    const partsWithSections = protocolPartsWithSections(proto);
     out.push({
       title: String(proto.title || id).slice(0, 140),
       url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [],
       kind: "protocol",
       protocolId: id,
       refs: [],
+      // Job U: population (shown after the title in the source block; the /cite
+      // child-dose gate reads it) and aliases (the exception lines read them).
+      population: String((rec && rec.population) || proto.population || ""),
+      aliases: ((rec && Array.isArray(rec.aliases) && rec.aliases.length) ? rec.aliases : (Array.isArray(proto.aliases) ? proto.aliases : [])).map((a) => String(a || "")).filter(Boolean),
       // Job Q point 1: every line of the file, for the second check's closest picks.
-      fullParts: protocolFullParts(proto),
+      fullParts: partsWithSections.map((p) => p.text),
+      partSections: partsWithSections.map((p) => p.title),
       // Job Q point 2: the protocol's own guideline sources for the sheet.
       guidelines: protocolGuidelines(proto),
       text
