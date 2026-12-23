@@ -285,6 +285,13 @@ if [ -d atlas ]; then
     mkdir -p "$WWW/atlas/3d"
     cp atlas/3d/manifest.json atlas/3d/index.json "$WWW/atlas/3d/" 2>/dev/null || true
   fi
+  if [ -d atlas/anatoscale ]; then
+    mkdir -p "$WWW/atlas/anatoscale"
+    cp atlas/anatoscale/manifest.json "$WWW/atlas/anatoscale/" 2>/dev/null || true
+    if [ "${SMD_REMOTE_MEDIA:-}" != "1" ]; then
+      for f in atlas/anatoscale/*.bin.gz; do [ -f "$f" ] && cp "$f" "$WWW/atlas/anatoscale/"; done
+    fi
+  fi
 fi
 # Ophthalmós: ship tracks.json + decks/*.json (JSON only, no images -- the 6,241 WebP
 # fundus/OCT images stay off Pages, same reasoning as atlas above; images load from

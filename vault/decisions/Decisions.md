@@ -13519,3 +13519,9 @@ agree with each other, and need no patient photographs (no eardrum image set has
 
 **Rule.** A camera cannot mirror. The larynx is drawn front-down for the flexible scope, front-up for the mirror view.
 See [[Otós]].
+
+## 2026-12-23 · AnatoScale multi-scale 3D viewer inside RadioAnatome
+
+**Decision.** Added AnatoScale (`anatoscale-loader.js`, `anatoscale.mjs`, `anatoscale.css`, `atlas-pipeline/anatoscale_pack.mjs`, `atlas/anatoscale/`) behind `smd_anatoscale` (default ON; `?anatoscale=0` disables). Uses a separate `.atlas-as-card` catalog card, dedicated `anatoscale-v1` cache, and renders credits only on `#asInfo`. Does not alter `atlas/modules.json` or `atlas/3d/`.
+
+**Why.** Bridges whole-body anatomy (including 201 named muscles via `_MID`), regional dissections linked to RadioAnatome CT/MRI slices, and 16 molecular drug targets and organelles in a single lazy-loaded viewer without increasing boot payload or touching existing 3D assets.
