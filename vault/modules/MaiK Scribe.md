@@ -84,6 +84,10 @@ Whisper only; consultation audio never leaves the phone.
     machine, keyed per visit — `episodeId`/`visitId`/`ticketId`/mrn fallback chain), `askScribeConsent`,
     localStorage key `smd_scribe_consent_visits`; `recordingBanner` (sticky, every tab, not just
     Assessment's orb) with its own elapsed timer (`#oeRecTimer`, ticked by the existing `tickElapsed`).
+- **Telugu text limit (2026-12-23):** whisper.cpp stops at `n_text_ctx/2 - 4` pieces per block (220), about 8 s of Telugu.
+  `scripts/raise-whisper-text-limit.py` stores 896 instead of 448 in the model file, so no engine change is needed.
+  Realistic 15 s blocks: 56.4% to 38.4% wrong words. Do not give this file a long starting word list.
+  Upload the file BEFORE shipping the pin. Test: `test/whisper-telugu-update.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
