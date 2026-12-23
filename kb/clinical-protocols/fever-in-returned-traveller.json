@@ -60,10 +60,10 @@
       "title": "Malaria",
       "items": [
         "Falciparum malaria is a medical emergency. Severe features: impaired consciousness, prostration, seizures, haemoglobin below 7 g/dL, acute kidney injury, pulmonary oedema or ARDS, shock, acidosis, jaundice, bleeding or DIC, hypoglycaemia, or parasitaemia 5% or more.",
-        "Severe malaria (any species): artesunate 2.4 mg/kg IV at 0, 12 and 24 hours, then oral follow-on treatment once parasitaemia is 1% or less and oral intake is possible; manage in HDU or ICU (see Malaria protocol).",
+        "Severe malaria (any species): artesunate 2.4 mg/kg IV at 0, 12 and 24 hours, then once daily until parasitaemia is 1% or less and oral intake is possible (maximum 7 days), then a full oral follow-on course; manage in HDU or ICU (see Malaria protocol).",
         "Uncomplicated falciparum: admit. Artemether-lumefantrine 4 tablets (20/120 mg each) per dose with fatty food: first dose, second dose 8 hours later, then twice daily. CDC (August 2026) extended the course from 3 to 5 days (10 doses) for P. falciparum; check local guidance.",
         "Alternative for uncomplicated falciparum: atovaquone-proguanil 4 adult tablets (250/100 mg each) once daily for 3 days with fatty food.",
-        "Vivax or ovale: chloroquine 600 mg base, then 300 mg base at 6, 24 and 48 hours (or an artemisinin combination), then primaquine 30 mg base daily for 14 days or tafenoquine 300 mg single dose once G6PD activity is confirmed normal.",
+        "Vivax or ovale: chloroquine 600 mg base, then 300 mg base at 6, 24 and 48 hours (or an artemisinin combination), then primaquine 30 mg base daily for 14 days or tafenoquine 300 mg single dose only with chloroquine and only after quantitative G6PD testing confirms activity above 70% of normal.",
         "Presumptive antimalarial treatment without a test is rarely justified; reserve it for a severely ill patient from an endemic area when testing cannot be done promptly."
       ]
     },
@@ -115,7 +115,7 @@
   "drugs": [
     {
       "name": "Artesunate",
-      "dose": "2.4 mg/kg IV at 0, 12 and 24 hours",
+      "dose": "2.4 mg/kg IV at 0, 12 and 24 hours, then once daily until parasitaemia is 1% or less and oral intake is possible",
       "notes": "Severe malaria of any species; complete with a full oral course once parasitaemia is 1% or less."
     },
     {
@@ -249,7 +249,7 @@
         ],
         [
           "Pharmacotherapy",
-          "Artesunate: 2.4 mg/kg IV at 0, 12 and 24 hours",
+          "Artesunate: 2.4 mg/kg IV at 0, 12 and 24 hours, then once daily until parasitaemia is 1% or less and oral intake is possible",
           "First-line disease modifying agent"
         ],
         [
