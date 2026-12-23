@@ -266,7 +266,7 @@ body.am-lock { overflow: hidden; }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   .am-root.viewer .am-viewer { display: grid; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) 400px; }   /* one row the height of the screen: a long panel scrolls inside it and never makes the 3D view taller than the screen */
   .am-stage-wrap { position: relative; }
-  .am-panel { position: relative; height: auto; transform: none; border-radius: 0; box-shadow: none; border-top: 0; border-left: 1px solid var(--am-line); padding-top: env(safe-area-inset-top, 0px); padding-left: 0; }
+  .am-panel { position: relative; height: auto; transform: none !important; /* the phone sheet's inline translate pushed the side panel half way down */ border-radius: 0; box-shadow: none; border-top: 0; border-left: 1px solid var(--am-line); padding-top: calc(env(safe-area-inset-top, 0px) + 12px); padding-left: 0; }
   .am-grab { display: none; }
   .am-panel .am-body { overflow-y: auto; }
   .am-vtop { padding-right: 12px; }

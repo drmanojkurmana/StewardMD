@@ -312,6 +312,7 @@ try {
       ok(bad.length === 0, `${tag}: Learn text readable (${bad.slice(0, 5).join(' | ')})`);
       wide = await ev(WIDE('.am-root.on .am-viewer'));
       ok(wide.length === 0, `${tag}: the viewer fits the screen (${wide.join(',')})`);
+      if (size.width >= 900 && size.width >= size.height) { const pt = await ev(`document.getElementById('amPanel').getBoundingClientRect().top`); ok(Math.abs(pt) < 1, `${tag}: the side panel starts at the top of the screen (${pt})`); }
       await shot(`${tag}-biceps-learn`);
       // hold the top of the movement for a still picture
       await ev(`(() => { const k = document.getElementById('amK'); k.value = 100; k.dispatchEvent(new Event('input', { bubbles: true })); return 1; })()`); await sleep(3000);
