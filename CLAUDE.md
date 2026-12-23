@@ -1,99 +1,106 @@
 # StewardMD — Claude Code guide
 
-Clinician-only medical decision-support app. **Mobile-only** (Capacitor 8: iOS + Android render the
-local `www/` bundle; only `stewardmd.in/api/*` is called). Buildless PWA — ES5 IIFEs, `?v=goldNNN`
-cache-bust tokens, `scripts/build-www.sh` assembles `www/`, `sw.js` is stale-while-revalidate.
+Clinician-only medical decision-support app, mobile only: Capacitor 8 (iOS + Android render the
+local `www/` bundle; only `stewardmd.in/api/*` is called). Buildless, ES5 IIFEs, `?v=goldNNN`
+cache-bust tokens, `scripts/build-www.sh` assembles `www/`, `sw.js` stale-while-revalidate.
+`stewardmd.in` is API/deploy host and marketing only. Say "the app" or "the phone", not web app:
+there is no web product or web users. A headless browser is only a test harness for the bundle.
+If a fix works in the repo but the owner cannot see it, suspect the `www/` bundle
+(`build-www.sh` must copy every file the app reads), native rebuild, or OTA first.
 
-## It is a MOBILE APP. Never call it a web app.
-StewardMD ships ONLY as the iOS and Android app (Capacitor renders the local `www/` bundle). There is no web
-product, no web users and no web version to test on. Never write, say or suggest "web app", "web version",
-"on the web", "open it in a browser" or "hard refresh" as how the owner uses or checks the product.
-`stewardmd.in` is only the API and deploy host. A headless browser is a test harness for the bundle, nothing more.
-When a fix works in the repo but the owner cannot see it, the first suspects are the `www/` bundle (`scripts/build-www.sh`
-must copy every file the app reads) and the native rebuild or OTA, never the web. Say "the app" or "the phone".
+## How to work (goal, why, done)
 
-## Read this before working on a module
-The architecture/knowledge lives in the Obsidian vault at **`vault/`** (git-tracked, 404'd from the web):
-- **Before touching a module**, read `vault/modules/<Module>.md` — it lists the module's flag + default,
-  key files, dependencies, status, and known gotchas. Start from `vault/Home.md`.
-- **Log architectural decisions** (and check you're not re-litigating one) in `vault/decisions/Decisions.md`.
-- Pending/deferred work is in `vault/Roadmap.md`; infra (Cloudflare/Firebase/signing) in `vault/Infra.md`.
-- **Verify specifics against the code** — treat vault notes (and memory) as a map, not ground truth;
-  a file name / flag may have changed. If you find drift, fix the note.
+- Start from the owner's goal and why it matters; choose the route yourself. Keep a prescribed
+  step only where order matters for safety (backup before migration, flag before risky change).
+- Define "done" as 3-5 checkable points before starting, then check the finished work against
+  that list once at the end and report against it. No per-step double-check or reviewer ritual.
+- If output feels shallow, raise effort (`/effort high`, `xhigh` for hard problems) instead of
+  adding more rules or emphasis.
+- Use sub-agents only for genuinely parallel work across 5+ sources or independent modules;
+  otherwise do it directly.
+- Respect a stated time/token budget by pacing to it; if none is stated, finish the job properly
+  without gold-plating. A budget too small to do the job safely gets flagged, not obeyed blindly.
+- Report plainly: what changed, what was verified and how, what is still pending or blocked.
+  "Done" means verified where the owner will use it (phone/simulator screen, live endpoint),
+  not merely built, pushed, or version-bumped.
 
-## Non-negotiable conventions
-- **Test before you build.** Unit tests AND, for UI/logic, a real headless-browser test (see
-  `test/run-abx-ui.mjs` / the CDP harness) before claiming a fix works. Run the unit suite as
-  `npm test`, or spell the flags out:
-  `node --test --experimental-test-module-mocks --experimental-sqlite test/*.test.mjs`.
-  **Bare `node --test test/*.test.mjs` is NOT the suite** - 143 files call `mock.module()`, which
-  without `--experimental-test-module-mocks` throws "mock.module is not a function" and fails the
-  FILE rather than an assertion. That reads as ~200 broken tests across `wardsynq-*` and `opd-*`
-  and sends you hunting a bug that is not there. CI runs the flagged form (`.github/workflows/ci.yml`).
-- **Reversible changes.** Big/risky changes go behind a feature **flag** + a git recovery point
-  (tag/branch); made permanent only after the owner approves.
-- **No em-dash** in app-facing text (MaiK AI *output* is exempt).
-- **Never commit secrets or PHI.** Keys live in gitignored files outside the repo. No PHI in
-  URLs/SMS/logs. FollowCare must never change prescriptions, diagnose definitively, or stop meds.
-- **Don't sweep up other sessions' work** — stage files explicitly; another session may be editing the repo.
+## Owner gates (safety, keep as-is)
 
-## Native build gotcha (iOS)
-The Needle plugin (and its fetch-needle / make-xcframework steps) was removed on 2026-11-22; a native
-build no longer needs any gitignored engine binaries.
+- Shipping to phones (OTA/store), deleting data or files, paying or spending beyond an approved
+  cap, and merging to `main` need the owner's explicit yes for that step. Approvals and
+  permission checks stay; never route around them.
+- Never commit secrets or PHI. Keys live in gitignored files outside the repo. No PHI in
+  URLs/SMS/logs. Security fixes keep rate limiters and existing functions; the API answers the
+  app only, and nothing beyond public stewardmd.in content leaks.
+- FollowCare never changes prescriptions, diagnoses definitively, or stops meds.
+- Never train on exam or frozen evaluation sets.
+- ResearchMD: a non-researcher doctor using only it must reach real publication without
+  embarrassment or misconduct. Never invent ethics/authors/consent or other user-only facts;
+  numbers are regenerated from data, not edited to agree; refuse export when required facts are
+  missing. Guardrails guide the user to fix the input, not only block.
+- UI: polish the existing design, no AI-slop. Symmetrical, aligned, compact, form first, one
+  collapsible warning. Small icon/symbol action buttons; navigation tabs icon + text (floating
+  capsule tabs icons-only with accessible labels). Never show raw errors/codes to users: plain
+  message + next step (offline = "Check your connection" + Retry). ResearchMD keeps its original
+  blue/cream gradient theme; the app gradient is never flattened or removed. UI claims need
+  screenshot proof from the actual screen.
+- No em-dash in app-facing text (MaiK AI output exempt). Stage files explicitly; parallel
+  sessions edit this repo, so do not sweep up other sessions' work.
+- Big/risky changes go behind a feature flag + git recovery point (tag/branch) until the owner
+  approves making them permanent.
 
-`xcodebuild -derivedDataPath` products land in a flat OR ECID-subfolder path. Always
-`find ios/DerivedData -name App.app`, verify the built `public/index.html` `?v=` token + a code marker
-BEFORE installing, then `devicectl uninstall` before install (drops the stale service worker).
+## Before touching a module
 
-**INSTALLING WIPES APP DATA.** Every `devicectl device install app` creates a NEW container
-(`/private/var/containers/Bundle/Application/<new-uuid>/`), so everything device-local is destroyed:
-the GHIS session, the Firebase sign-in, and **SURGX notes — which are encrypted device-local and
-have no server copy** (`vault/modules/SURGX.md`). Get the whole flow staged, THEN test; a reinstall
-mid-test costs you the setup. Cost this session: a linked note, twice.
+Architecture knowledge lives in `vault/` (git-tracked, 404'd from the web): read
+`vault/modules/<Module>.md` (flag + default, key files, dependencies, status, gotchas), start
+from `vault/Home.md`, log decisions in `vault/decisions/Decisions.md` instead of re-litigating
+them, deferred work in `vault/Roadmap.md`, infra in `vault/Infra.md`. Vault notes and memory
+are a map, not ground truth: verify specifics against the code and fix drift you find.
 
-**Verify the RUNNING bundle, not the install message.** `devicectl` reported "App installed" twice
-while the phone kept running the previous bundle; only the third took. After installing, read the
-`?v=` token out of the live WebView (below) rather than trusting the CLI.
+## Verification
 
-**No `.xcworkspace`** — this is Capacitor SPM, not CocoaPods. Build the `App` scheme of
-`ios/App/App.xcodeproj`; `-workspace ios/App/App.xcworkspace` fails with "does not exist".
-`xcode-select` points at CommandLineTools (no iOS SDK), so pass the real Xcode per-command:
-`export DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer"` (Xcode 27.1 on the owner's
-Mac as of 2026-10-29; it was `~/Downloads/Xcode-beta.app` (27.2 beta) on 2026-09-27 and `/Applications/Xcode-beta 2.app`
-before that, so check with `ls -d ~/Downloads/Xcode*.app /Applications/Xcode*.app` if the path fails) —
-don't `xcode-select -s` (needs sudo, changes it for every other worktree/session).
+Done for a fix means: unit suite passes (`npm test`, i.e.
+`node --test --experimental-test-module-mocks --experimental-sqlite test/*.test.mjs`; bare
+`node --test` fails files on `mock.module` and fakes ~200 broken tests), plus a real
+headless-browser harness run for UI/logic (`test/run-abx-ui.mjs` / CDP harness). Check once at
+the end against the done list; re-check only what a failure points at.
 
-**Plugin symbols are NOT in `App.app/App`.** Xcode 16+ Debug builds put the code in
-`App.app/App.debug.dylib`. Grepping the main binary shows zero `CapacitorUpdater`/`WatchBridge` and
-looks exactly like the plugin-dropped regression in `vault/modules/…` — check the dylib instead.
+## Native build gotchas (iOS)
+
+- Needle plugin removed 2026-11-22; native builds need no gitignored engine binaries.
+- `xcodebuild -derivedDataPath` products land flat or in an ECID subfolder: `find ios/DerivedData
+  -name App.app`, verify built `public/index.html` `?v=` token + a code marker before installing,
+  then `devicectl uninstall` before install (drops stale service worker).
+- Installing wipes app data: each install creates a new container, destroying device-local
+  GHIS session, Firebase sign-in, and SURGX notes (encrypted device-local, no server copy,
+  `vault/modules/SURGX.md`). Stage the whole flow first; a mid-test reinstall costs the setup.
+  Owner yes required before any install that wipes data.
+- Verify the running bundle, not the install message: read the `?v=` token from the live
+  WebView after installing.
+- No `.xcworkspace`: Capacitor SPM. Build `App` scheme of `ios/App/App.xcodeproj`. Pass
+  `export DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer"` per command (check
+  `ls -d ~/Downloads/Xcode*.app /Applications/Xcode*.app` if it fails); do not `xcode-select -s`.
+- Plugin symbols live in `App.app/App.debug.dylib` (Xcode 16+ Debug), not `App.app/App`.
 
 ## Debugging the iOS WebView (no CDP)
-Android exposes the WebView over the Chrome DevTools Protocol; **iOS does not**. Use
-`ios_webkit_debug_proxy` (note underscores — `brew list` shows the binary as
-`ios_webkit_debug_proxy`, not the hyphenated formula name; reusable client: `test/ios-webkit-cdp.mjs`):
-`ios_webkit_debug_proxy -c null:9221,:9222-9250`, then `curl localhost:9222/json` for the page's ws URL.
 
-- **USB only.** A Wi-Fi-paired iPhone installs fine but the proxy fails with "Could not connect to
-  lockdownd". `idevice_id -l` must list it (`-n` = network-only, not enough).
-- **Device must be UNLOCKED**, with Auto-Lock off and the app foregrounded. A locked phone fails the
-  launch with `FBSOpenApplicationServiceErrorDomain error 1` and stops exposing the WebView entirely.
-- **iOS 26/27 rejects plain CDP.** Bare `Runtime.evaluate` returns `"'Runtime' domain was not found"`:
-  modern WebKit is multi-target, so wrap every command in `Target.sendMessageToTarget({targetId,
-  message})` and unwrap replies from `Target.dispatchMessageFromTarget`. The `targetId` only arrives
-  in `Target.targetCreated`, which fires on a FRESH page — relaunch the app before each attach.
-- **`awaitPromise` is ignored**, so async expressions come back as `[object Object]`. Assign the
-  result to `window.__x` and poll for it instead.
+Use `ios_webkit_debug_proxy` (underscores; client `test/ios-webkit-cdp.mjs`):
+`ios_webkit_debug_proxy -c null:9221,:9222-9250`, then `curl localhost:9222/json`.
+USB only (`idevice_id -l` must list it), device unlocked with Auto-Lock off and app foregrounded.
+iOS 26/27 rejects plain CDP: wrap commands in `Target.sendMessageToTarget({targetId, message})`,
+unwrap `Target.dispatchMessageFromTarget`; `targetId` arrives in `Target.targetCreated` on a
+fresh page, so relaunch before each attach. `awaitPromise` is ignored: assign to `window.__x`
+and poll.
 
 ## Deploy
-Push to `main` → Cloudflare Pages auto-deploys (repo root static + `functions/`). Worker
-`stewardmd-api` deploys via `wrangler deploy`. Server (`functions/`) changes are live on push; client
-changes reach the native app only after `build-www` → `cap sync` → native rebuild + reinstall.
 
-Detailed, session-spanning facts are in the user's auto-loaded memory (`MEMORY.md`).
+Push to `main` auto-deploys Cloudflare Pages (repo root + `functions/`); Worker `stewardmd-api`
+via `wrangler deploy`. Server changes are live on push; client changes reach phones only after
+`build-www` then `cap sync` then native rebuild/reinstall or OTA. Session-spanning facts are in
+the owner's auto-loaded memory (`MEMORY.md`).
 
-## Output style (token efficiency)
-- Thorough in reasoning, concise in output. Short sentences, no filler, no preamble/pleasantries.
-- Tool first, result first. No explanation unless asked.
-- Skip files over 100KB unless required.
-- No sycophantic openers or closing fluff, no emojis, no em-dashes (or replacement hyphens) outside code.
-- Do not guess APIs, versions, flags, commit SHAs, or package names. Verify by reading code or docs before asserting.
+## Output style
+
+Concise, result first, short sentences, no filler or pleasantries, no emojis, no em-dashes
+outside code. Skip files over 100KB unless required. Do not guess APIs, versions, flags, commit
+SHAs, or package names; verify in code or docs before asserting.
