@@ -1,0 +1,255 @@
+{
+  "id": "en4-nose-sinus-tumours",
+  "unit": "en4",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Inverted papilloma malignant transformation rate (5 to 15%; Re et al. 2017 ~9% cited in PMC7193386) and cerebriform pattern on MRI",
+      "Ohngren's line (medial canthus to angle of mandible) prognostic split for maxillary sinus carcinoma",
+      "Short MBBS summary of JNA and NPC without duplicating enr2-angiofibroma or en6-nasopharyngeal-cancer"
+    ]
+  },
+  "competencies": ["EN4.31", "EN4.33"],
+  "title": {
+    "en": "Tumours of the nose, sinuses and nasopharynx",
+    "hi": "नाक, साइनस और नासाग्रसनी के ट्यूमर"
+  },
+  "idea": {
+    "en": "Treat any unilateral fleshy nasal mass in an adult as a tumour until histology proves otherwise. [[en4-inverted-papilloma]] shows folded cerebriform stripes on MRI and recurs unless its bony attachment is fully excised; sinus carcinoma destroys bone, and an adolescent male with epistaxis and nasal block means juvenile angiofibroma, never clinic biopsy.",
+    "hi": "वयस्क में एकतरफ़ा मांसल नाक की गाँठ को हिस्टोलॉजी से साफ़ होने तक ट्यूमर मानें। [[en4-inverted-papilloma]] MRI पर मुड़ी सेरिब्रिफ़ॉर्म धारियाँ दिखाता है और हड्डी लगाव पूरी तरह न हटने पर लौट आता है; साइनस कार्सिनोमा हड्डी गलाता है, और नकसीर व बंद नाक वाला किशोर लड़का जुवेनाइल एंजियोफ़ाइब्रोमा है, जिसकी क्लीनिक बायोप्सी कभी नहीं होती।"
+  },
+  "see": {
+    "img": "learn/media/en4-nose-sinus-tumours.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Coronal T2 MRI of the paranasal sinuses showing an inverted papilloma with folded cerebriform stripes filling the patient's right nasal cavity and maxillary sinus, bright trapped fluid laterally, a dark bony attachment site on the lateral nasal wall and a clear black left maxillary sinus.",
+      "hi": "साइनस का कोरोनल T2 MRI जिसमें मरीज़ की दाईं नाक गुहा और मैक्सिलरी साइनस में मुड़ी सेरिब्रिफ़ॉर्म धारियों वाला इनवर्टेड पैपिलोमा, बाहर की ओर चमकीला फँसा द्रव, बग़ल की दीवार पर गहरा लगाव स्थान और दूसरी ओर साफ़ काला बायाँ मैक्सिलरी साइनस दिख रहा है।"
+    },
+    "caption": {
+      "en": "Coronal T2 MRI: the folded cerebriform pattern separates inverted papilloma from bright trapped sinus fluid. Complete excision must include the bony attachment.",
+      "hi": "कोरोनल T2 MRI: मुड़ा सेरिब्रिफ़ॉर्म पैटर्न इनवर्टेड पैपिलोमा को चमकीले फँसे स्राव से अलग करता है। पूर्ण निष्कासन में हड्डी का लगाव भी हटाना ज़रूरी है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.35,
+        "y": 0.5,
+        "label": {
+          "en": "Cerebriform tumour",
+          "hi": "सेरिब्रिफ़ॉर्म ट्यूमर"
+        },
+        "note": {
+          "en": "Alternating dark and bright folded stripes reflect inverted papilloma architecture. Loss of this pattern with necrosis warns of carcinoma.",
+          "hi": "गहरी व हल्की मुड़ी धारियाँ इनवर्टेड पैपिलोमा की बनावट दर्शाती हैं। परिगलन के साथ यह पैटर्न मिटना कार्सिनोमा की चेतावनी है।"
+        }
+      },
+      {
+        "x": 0.26,
+        "y": 0.68,
+        "label": {
+          "en": "Trapped secretions",
+          "hi": "फँसा हुआ स्राव"
+        },
+        "note": {
+          "en": "Uniformly bright T2 fluid pools behind the obstructed ostium. Do not overestimate tumour extent by counting fluid as mass.",
+          "hi": "बंद छिद्र के पीछे एकसमान चमकीला T2 द्रव जमा है। इस द्रव को ट्यूमर का फैलाव समझकर गलती न करें।"
+        }
+      },
+      {
+        "x": 0.4,
+        "y": 0.63,
+        "label": {
+          "en": "Bony attachment site",
+          "hi": "हड्डी का लगाव स्थान"
+        },
+        "note": {
+          "en": "CT often reveals focal hyperostosis here; surgeons drill or resect this base to stop recurrence.",
+          "hi": "CT में यहाँ प्रायः केंद्रित हड्डी मोटापा (hyperostosis) दिखता है; पुनरावृत्ति रोकने हेतु सर्जन इस आधार को ड्रिल या निकालते हैं।"
+        }
+      },
+      {
+        "x": 0.7,
+        "y": 0.56,
+        "label": {
+          "en": "Clear opposite sinus",
+          "hi": "साफ़ दूसरी ओर का साइनस"
+        },
+        "note": {
+          "en": "A normally aerated black left maxillary sinus highlights the strictly unilateral nature of the lesion.",
+          "hi": "सामान्य हवा से भरा काला बायाँ मैक्सिलरी साइनस इस रोग की पूरी तरह एकतरफ़ा प्रकृति दिखाता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Sinonasal tumours are uncommon but often mimic chronic sinusitis early. Benign lesions include inverted papilloma, osteoma, haemangioma and juvenile nasopharyngeal angiofibroma; malignant tumours are mostly squamous cell carcinoma, followed by adenocarcinoma (linked with hardwood dust in the ethmoid sinus), olfactory neuroblastoma, lymphoma and mucosal melanoma.",
+        "hi": "नाक व साइनस के ट्यूमर कम आम हैं पर शुरुआत में क्रोनिक साइनोसाइटिस जैसे लगते हैं। सौम्य गाँठों में इनवर्टेड पैपिलोमा, ऑस्टियोमा, हीमांजियोमा और जुवेनाइल नेज़ोफ़ेरिंजियल एंजियोफ़ाइब्रोमा हैं; घातक में मुख्यतः स्क्वैमस सेल कार्सिनोमा है, इसके बाद एडिनोकार्सिनोमा (लकड़ी की धूल से एथमॉइड साइनस में), ओल्फ़ैक्टरी न्यूरोब्लास्टोमा, लिंफोमा और मेलेनोमा।"
+      },
+      {
+        "en": "Inverted papilloma is the commonest benign epithelial sinonasal tumour, usually on the lateral nasal wall and middle meatus of middle-aged men. Endoscopy shows a unilateral fleshy, lobulated, papillary mass that bleeds easily, unlike smooth pale bilateral ethmoidal polyps. It grows inward into the stroma rather than outward.",
+        "hi": "इनवर्टेड पैपिलोमा सबसे आम सौम्य उपकला (epithelial) साइनोनेज़ल ट्यूमर है, प्रायः मध्यम आयु पुरुषों में बग़ल की दीवार व मिडिल मीएटस पर। एंडोस्कोपी में एकतरफ़ा मांसल, उभरी सतह वाली गाँठ दिखती है जो छूने पर आसानी से ख़ून बहाती है। यह बाहर बढ़ने के बजाय झिल्ली के भीतर मुड़कर बढ़ती है।"
+      },
+      {
+        "en": "On MRI, inverted papilloma shows a convoluted cerebriform pattern separating it from bright trapped secretions on T2; CT often shows focal hyperostosis at its bony attachment. Watch for malignant change to squamous cell carcinoma in about 5 to 15% of cases (roughly 9% overall in pooled reviews): bone destruction, necrosis and loss of cerebriform stripes are warning signs.",
+        "hi": "MRI पर इनवर्टेड पैपिलोमा में मुड़ा सेरिब्रिफ़ॉर्म पैटर्न दिखता है जो इसे चमकीले फँसे स्राव से अलग करता है; CT में लगाव बिंदु पर केंद्रित हाइपरऑस्टोसिस दिखता है। लगभग 5 से 15% मामलों (समीक्षाओं में औसत ~9%) में स्क्वैमस सेल कार्सिनोमा में बदलाव होता है: हड्डी गलना, परिगलन और सेरिब्रिफ़ॉर्म धारियों का मिटना खतरे के संकेत हैं।"
+      },
+      {
+        "en": "Simple snaring or clinic polypectomy leaves the root behind and guarantees recurrence. Definitive treatment is complete surgical excision including drilling or resection of the bony attachment (usually endoscopic), sending all tissue for histology, plus long-term endoscopic surveillance for recurrence or metachronous carcinoma.",
+        "hi": "क्लीनिक में अधूरा काटना जड़ को अंदर छोड़ देता है और गाँठ दोबारा उग आती है। सही इलाज है हड्डी के लगाव को ड्रिल या निकालते हुए पूर्ण निष्कासन (प्रायः एंडोस्कोपिक), पूरा ऊतक हिस्टोलॉजी हेतु भेजना और पुनरावृत्ति या देर से कैंसर देखने हेतु लंबा एंडोस्कोपिक फ़ॉलोअप।"
+      },
+      {
+        "en": "Sinonasal carcinoma presents late when it breaches sinus walls: cheek swelling or numbness, loose upper teeth, palatal bulge, proptosis, diplopia, epiphora and neck nodes. Classic Ohngren's line (medial canthus to angle of mandible) splits maxillary tumours into anteroinferior (better prognosis) and posterosuperior (worse prognosis, nearer orbit and skull base).",
+        "hi": "साइनस कार्सिनोमा देर से सामने आता है जब यह दीवारें तोड़ दे: गाल की सूजन या सुन्नपन, ऊपरी दाँत ढीले होना, तालु में उभार, आँख बाहर आना, दोहरी दृष्टि, आँसू बहना और गर्दन की गाँठें। क्लासिक ओहंग्रेन रेखा (आँख के भीतरी कोने से जबड़े के कोण तक) मैक्सिलरी ट्यूमर को आगे-नीचे (बेहतर परिणाम) और पीछे-ऊपर (खराब परिणाम) हिस्सों में बाँटती है।"
+      },
+      {
+        "en": "Evaluate suspected malignancy with CT (bone destruction), contrast MRI (orbit, dura, perineural spread) and biopsy after imaging. Multidisciplinary treatment combines endoscopic or open surgical resection with radiotherapy and chemotherapy according to stage, histology and resectability; ask about smoking and wood or leather dust exposure.",
+        "hi": "संदिग्ध कैंसर में CT (हड्डी गलना), कॉन्ट्रास्ट MRI (आँख की कक्षा, ड्यूरा, नस फैलाव) और इमेजिंग के बाद बायोप्सी कराएँ। बहुविषयक इलाज चरण, हिस्टोलॉजी और निकालने योग्यता के आधार पर सर्जरी, रेडियोथेरेपी व कीमोथेरेपी जोड़ता है; धूम्रपान व लकड़ी/चमड़े की धूल का संपर्क अवश्य पूछें।"
+      },
+      {
+        "en": "Nasopharyngeal carcinoma (detailed in its dedicated lesson) hides in the fossa of Rosenmuller behind the Eustachian tube, presenting with painless upper neck nodes or adult unilateral middle-ear effusion, and is cured primarily with radiotherapy or chemoradiotherapy rather than upfront surgery.",
+        "hi": "नासाग्रसनी कार्सिनोमा (अलग पाठ में विस्तृत) यूस्टेशियन ट्यूब के पीछे फ़ॉसा ऑफ़ रोज़नमुलर में छिपता है, दर्दरहित ऊपरी गर्दन गाँठ या वयस्क एकतरफ़ा ग्लू ईयर के रूप में दिखता है, और इसका मुख्य इलाज सर्जरी नहीं, रेडियोथेरेपी या कीमोरेडियोथेरेपी है।"
+      },
+      {
+        "en": "Juvenile nasopharyngeal angiofibroma (MBBS summary; staging covered in the resident lesson): rare benign vascular tumour of adolescent males arising near the sphenopalatine foramen, causing unilateral nasal blockage and recurrent epistaxis. Contrast CT/MRI shows an intensely enhancing mass widening the sphenopalatine foramen. Never biopsy in clinic; manage with pre-operative embolisation followed by surgical excision.",
+        "hi": "जुवेनाइल नेज़ोफ़ेरिंजियल एंजियोफ़ाइब्रोमा (MBBS सार; स्टेजिंग रेज़िडेंट पाठ में): किशोर लड़कों में स्फ़ीनोपैलेटाइन छिद्र के पास से उठने वाला सौम्य संवहनी ट्यूमर जो एकतरफ़ा बंद नाक व बार-बार नकसीर देता है। कॉन्ट्रास्ट CT/MRI चौड़े स्फ़ीनोपैलेटाइन छिद्र के साथ तेज़ चमकती गाँठ दिखाते हैं। क्लीनिक में बायोप्सी कभी न करें; सर्जरी से पहले एम्बोलाइज़ेशन कर पूरा निकालें।"
+      }
+    ],
+    "analogy": {
+      "en": "Inverted papilloma grows like a weed with a deep stone-anchored root: trimming the folded leaves above ground leaves it to grow back, so the surgeon has to clear the exact patch of bone where it anchors.",
+      "hi": "इनवर्टेड पैपिलोमा गहरी जड़ वाली घास जैसा है: ऊपर के मुड़े पत्ते काटने से वह फिर उग आता है, इसलिए सर्जन को ठीक उस हड्डी की सतह को साफ़ करना होता है जहाँ इसकी जड़ टिकी है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Treat every adult unilateral polypoid fleshy mass as possible inverted papilloma or malignancy; image and inspect before removing.",
+      "hi": "वयस्क में हर एकतरफ़ा मांसल पॉलिप जैसी गाँठ को संभावित इनवर्टेड पैपिलोमा या कैंसर मानें; हटाने से पहले इमेजिंग और जाँच करें।"
+    },
+    {
+      "en": "On CT, contrast focal hyperostosis (inverted papilloma attachment) against destructive bone loss with necrosis (sinonasal carcinoma).",
+      "hi": "CT पर केंद्रित हड्डी मोटापे (इनवर्टेड पैपिलोमा लगाव) की तुलना परिगलन सहित हड्डी गलने (साइनस कार्सिनोमा) से करें।"
+    },
+    {
+      "en": "Check age and sex first when a smooth vascular posterior nasal mass bleeds repeatedly: adolescent male means no office biopsy.",
+      "hi": "बार-बार ख़ून बहाने वाली चिकनी संवहनी गाँठ में पहले उम्र व लिंग देखें: किशोर लड़का होने पर क्लीनिक बायोप्सी मना है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Trace the cerebriform tumour, bright trapped secretions and dark attachment site on a coronal T2 MRI example from radiology teaching files.",
+      "hi": "रेडियोलॉजी उदाहरण के कोरोनल T2 MRI पर सेरिब्रिफ़ॉर्म ट्यूमर, चमकीला फँसा स्राव और गहरा लगाव स्थान पहचानें।"
+    },
+    {
+      "en": "List five warning signs that push a unilateral blocked nose straight to endoscopy and CT/MRI before any biopsy.",
+      "hi": "वे पाँच चेतावनी संकेत लिखें जिनसे एकतरफ़ा बंद नाक सीधे एंडोस्कोपी और बायोप्सी से पहले CT/MRI की ओर जाती है।"
+    }
+  ],
+  "remember": {
+    "en": "Unilateral adult nasal mass = endoscopy, CT/MRI, then biopsy. Inverted papilloma (cerebriform MRI, 5 to 15% SCC risk) needs full attachment excision; carcinoma needs multidisciplinary care; JNA (adolescent male) is never biopsied in clinic.",
+    "hi": "वयस्क एकतरफ़ा नाक गाँठ = एंडोस्कोपी, CT/MRI, फिर बायोप्सी। इनवर्टेड पैपिलोमा (सेरिब्रिफ़ॉर्म MRI, 5 से 15% कैंसर जोखिम) में पूर्ण लगाव निष्कासन करें; कार्सिनोमा का बहुविषयक इलाज हो; किशोर लड़के में JNA की क्लीनिक बायोप्सी कभी न करें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 52-year-old man has a unilateral fleshy lateral-wall mass. T2 MRI shows folded alternating dark and bright stripes beside uniformly bright trapped fluid. Which diagnosis fits best?",
+        "hi": "52 वर्षीय पुरुष में एकतरफ़ा मांसल गाँठ है। T2 MRI में एकसमान चमकीले फँसे द्रव के बग़ल में मुड़ी गहरी-हल्की धारियाँ दिखती हैं। कौन-सा निदान सही है?"
+      },
+      "o": [
+        {
+          "en": "Ethmoidal inflammatory polyp",
+          "hi": "एथमॉइडल सूजन वाला पॉलिप"
+        },
+        {
+          "en": "Sinonasal inverted papilloma",
+          "hi": "साइनोनेज़ल इनवर्टेड पैपिलोमा"
+        },
+        {
+          "en": "Juvenile nasal angiofibroma",
+          "hi": "जुवेनाइल नेज़ल एंजियोफ़ाइब्रोमा"
+        },
+        {
+          "en": "Simple maxillary mucous cyst",
+          "hi": "साधारण मैक्सिलरी श्लेष्मा सिस्ट"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "The convoluted cerebriform pattern of folded alternating stripes on T2 MRI is characteristic of sinonasal inverted papilloma, clearly distinguishable from bright trapped fluid. Inflammatory polyps (nearest wrong unilateral/polypoid mimic) lack this cerebriform architecture and are usually bilateral.",
+        "hi": "T2 MRI पर मुड़ी गहरी-हल्की धारियों का सेरिब्रिफ़ॉर्म पैटर्न इनवर्टेड पैपिलोमा की पहचान है, जो चमकीले फँसे स्राव से साफ़ अलग दिखता है। सूजन वाले पॉलिप (निकटतम गलत विकल्प) में यह पैटर्न नहीं होता और वे प्रायः दोनों ओर होते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 58-year-old heavy smoker has left nasal blockage, proptosis, loose upper molars and cheek numbness. CT shows maxillary bone destruction. What is the likeliest diagnosis?",
+        "hi": "58 वर्षीय अधिक धूम्रपान करने वाले व्यक्ति को बाईं नाक बंद, आँख बाहर आना, ऊपरी दाढ़ ढीली होना और गाल सुन्नपन है। CT में मैक्सिलरी हड्डी गली है। सबसे संभावित निदान क्या है?"
+      },
+      "o": [
+        {
+          "en": "Antrochoanal benign polyp",
+          "hi": "सौम्य एंट्रोकोएनाल पॉलिप"
+        },
+        {
+          "en": "Inverted papilloma alone",
+          "hi": "केवल इनवर्टेड पैपिलोमा"
+        },
+        {
+          "en": "Sinonasal carcinoma (SCC)",
+          "hi": "साइनस कार्सिनोमा (SCC)"
+        },
+        {
+          "en": "Chronic fungal ball alone",
+          "hi": "केवल पुरानी फ़ंगल बॉल"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Proptosis, loose upper teeth, cheek numbness and destructive bone erosion signify sinonasal malignancy (commonly SCC, or adenocarcinoma with wood-dust exposure). Benign inverted papilloma (nearest wrong mass option) remodels bone and shows focal hyperostosis rather than frank destructive invasion.",
+        "hi": "आँख बाहर आना, ढीले दाँत, गाल सुन्नपन और हड्डी गलना साइनस कैंसर (प्रायः SCC या लकड़ी की धूल से एडिनोकार्सिनोमा) दर्शाते हैं। सौम्य इनवर्टेड पैपिलोमा (निकटतम गलत विकल्प) हड्डी गलाने के बजाय पुनर्निर्माण व केंद्रित मोटापा दिखाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 15-year-old boy has recurrent unprovoked right epistaxis and progressive blockage with a smooth reddish posterior nasal mass. What is the safe next step?",
+        "hi": "15 वर्षीय लड़के को बार-बार बिना कारण दाईं नकसीर, बढ़ती बंद नाक और पीछे चिकनी लाल गाँठ है। सुरक्षित अगला कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Punch biopsy in the clinic",
+          "hi": "क्लीनिक में पंच बायोप्सी करें"
+        },
+        {
+          "en": "Contrast CT and MRI first",
+          "hi": "पहले कॉन्ट्रास्ट CT व MRI करें"
+        },
+        {
+          "en": "Blind snare removal today",
+          "hi": "बिना देखे स्नेयर से निकालें"
+        },
+        {
+          "en": "Silver nitrate cautery alone",
+          "hi": "केवल सिल्वर नाइट्रेट कॉटरी करें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "This classic adolescent male triad is juvenile nasopharyngeal angiofibroma until imaging proves otherwise. Contrast CT and MRI stage the lesion safely; clinic punch biopsy (nearest wrong diagnostic step) risks catastrophic haemorrhage.",
+        "hi": "किशोर लड़के में यह क्लासिक त्रय इमेजिंग से बाहर होने तक जुवेनाइल नेज़ोफ़ेरिंजियल एंजियोफ़ाइब्रोमा है। कॉन्ट्रास्ट CT और MRI सुरक्षित स्टेजिंग करते हैं; क्लीनिक पंच बायोप्सी (निकटतम गलत कदम) से भीषण जानलेवा ख़ून बह सकता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "head-neck"
+  },
+  "glossary": [
+    "en4-inverted-papilloma"
+  ],
+  "sources": [
+    "Long C, Jabarin B, Harvey A, et al. Clinical evidence based review and systematic scientific review in the identification of malignant transformation of inverted papilloma. J Otolaryngol Head Neck Surg 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7193386/",
+    "Squamous Cell Carcinoma Arising from Sinonasal Inverted Papilloma. AJNR 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7357654/",
+    "Two Cases of Frontal Sinus Inverted Papilloma Treated With a Combined Bifrontal Craniotomy and Endonasal Endoscopic Approach. J Rhinol 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC11524349/"
+  ]
+}

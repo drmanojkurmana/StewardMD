@@ -1,0 +1,256 @@
+{
+  "id": "en4-granulomatous",
+  "unit": "en4",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Rhinosporidium seeberi taxonomy (aquatic mesomycetozoan protist, NOT a true fungus; cannot be reliably cultured; surgical excision + base cautery)",
+      "Rhinoscleroma (Klebsiella pneumoniae subsp. rhinoscleromatis, 3 stages, Mikulicz cells and Russell bodies)",
+      "TB (cartilaginous septum / lupus vulgaris) vs syphilis (bony septum / palate) vs leprosy vs GPA (PR3/c-ANCA) vs sarcoidosis"
+    ]
+  },
+  "competencies": ["EN4.34"],
+  "title": {
+    "en": "Granulomatous disease of the nose",
+    "hi": "नाक के ग्रैनुलोमैटस रोग"
+  },
+  "idea": {
+    "en": "Chronic crusting, septal perforation, saddle nose or friable masses that outlast antibiotics need endoscopy, biopsy, cultures and systemic testing. Watch the classic trap in [[en4-rhinosporidiosis]]: a strawberry polyp packed with sporangia caused by an aquatic protist, not a true fungus. Rhinoscleroma, tuberculosis, leprosy, syphilis, GPA and sarcoidosis each leave distinct clues.",
+    "hi": "एंटीबायोटिक के बाद भी बनी रहने वाली पुरानी पपड़ी, सेप्टम में छेद, सैडल नोज़ या भुरभुरी गाँठ में एंडोस्कोपी, बायोप्सी, कल्चर और प्रणालीगत जाँच ज़रूरी है। [[en4-rhinosporidiosis]] का आम जाल पहचानें: स्पोरांजिया से भरी स्ट्रॉबेरी पॉलिप जो एक जलीय प्रोटिस्ट (protist) से होती है, असली कवक से नहीं। राइनोस्क्लेरोमा, TB, कुष्ठ, सिफ़िलिस, GPA और सारकॉइडोसिस हर एक के अपने संकेत हैं।"
+  },
+  "see": {
+    "img": "learn/media/en4-granulomatous.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Nasal endoscopy showing a red friable strawberry-like rhinosporidiosis polyp studded with tiny white dots attached to the nasal septum, paired with a circular histology inset showing thick-walled sporangia filled with endospores.",
+      "hi": "नेज़ल एंडोस्कोपी जिसमें नाक के सेप्टम से चिपकी सफ़ेद बिंदुओं वाली लाल भुरभुरी स्ट्रॉबेरी जैसी राइनोस्पोरिडियोसिस पॉलिप है, साथ में गोल हिस्टोलॉजी इनसेट में एंडोस्पोर से भरे मोटी दीवार के स्पोरांजिया दिख रहे हैं।"
+    },
+    "caption": {
+      "en": "White dots on the vascular strawberry polyp are maturing sporangia beneath the mucosa. Histology confirms rhinosporidiosis.",
+      "hi": "लाल स्ट्रॉबेरी पॉलिप पर सफ़ेद बिंदु झिल्ली के नीचे पकते स्पोरांजिया हैं। हिस्टोलॉजी राइनोस्पोरिडियोसिस की पुष्टि करती है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.46,
+        "y": 0.54,
+        "label": {
+          "en": "Strawberry polyp",
+          "hi": "स्ट्रॉबेरी पॉलिप"
+        },
+        "note": {
+          "en": "Red, vascular, friable polyp studded with white-yellow sporangial dots; bleeds easily and mimics a simple polyp or tumour.",
+          "hi": "सफ़ेद-पीले स्पोरांजिया बिंदुओं से भरी लाल, संवहनी व भुरभुरी पॉलिप; आसानी से ख़ून बहाती है और साधारण पॉलिप या ट्यूमर जैसी दिखती है।"
+        }
+      },
+      {
+        "x": 0.56,
+        "y": 0.48,
+        "label": {
+          "en": "Septal attachment",
+          "hi": "सेप्टम से लगाव"
+        },
+        "note": {
+          "en": "Commonly attaches to the septum, inferior turbinate or nasopharynx after bathing in stagnant pond water.",
+          "hi": "रुके हुए तालाब के पानी में नहाने के बाद यह अक्सर सेप्टम, इंफीरियर टर्बिनेट या नासाग्रसनी पर लगती है।"
+        }
+      },
+      {
+        "x": 0.78,
+        "y": 0.72,
+        "label": {
+          "en": "Sporangia (histology)",
+          "hi": "स्पोरांजिया (हिस्टोलॉजी)"
+        },
+        "note": {
+          "en": "Thick-walled sporangia packed with endospores confirm Rhinosporidium seeberi, an aquatic mesomycetozoan protist, not a true fungus.",
+          "hi": "एंडोस्पोर से भरे मोटी दीवार के स्पोरांजिया Rhinosporidium seeberi की पुष्टि करते हैं, जो एक जलीय प्रोटिस्ट है, असली कवक नहीं।"
+        }
+      },
+      {
+        "x": 0.33,
+        "y": 0.68,
+        "label": {
+          "en": "Ipsilateral nasal cavity",
+          "hi": "उसी ओर की नाक गुहा"
+        },
+        "note": {
+          "en": "Inspect the whole cavity and nasopharynx endoscopically so the stalk base can be excised completely and cauterised.",
+          "hi": "पूरी गुहा और नासाग्रसनी को एंडोस्कोप से देखें ताकि डंठल के आधार को पूरी तरह निकालकर कॉटरी की जा सके।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Suspect a granulomatous nasal disorder when crusting, foul discharge, bleeding, septal perforation, saddle nose or a friable mass lasts months and ignores repeated antibiotics. Every case needs endoscopy, deep biopsy (histology plus microbiology), systemic blood/urine checks and chest imaging.",
+        "hi": "जब पपड़ी, बदबूदार स्राव, नकसीर, सेप्टम में छेद, सैडल नोज़ या भुरभुरी गाँठ महीनों रहे और बार-बार एंटीबायोटिक से न सुधरे, तो ग्रैनुलोमैटस रोग सोचें। हर मामले में एंडोस्कोपी, गहरी बायोप्सी (हिस्टोलॉजी व सूक्ष्मजीव जाँच), प्रणालीगत ख़ून/मूत्र जाँच और छाती की इमेजिंग ज़रूरी है।"
+      },
+      {
+        "en": "Rhinosporidiosis is endemic in parts of India and Sri Lanka and follows bathing in stagnant ponds. Common exam trap: Rhinosporidium seeberi was historically called a fungus, but it is an aquatic protist (Mesomycetozoea), not a true granuloma-forming fungus. It cannot be reliably cultured on standard media.",
+        "hi": "राइनोस्पोरिडियोसिस भारत और श्रीलंका के कई हिस्सों में स्थानिक है और रुके तालाबों में नहाने से जुड़ा है। आम परीक्षा जाल: Rhinosporidium seeberi को पहले कवक कहा जाता था, पर यह एक जलीय प्रोटिस्ट (Mesomycetozoea) है, असली ग्रैनुलोमा बनाने वाला कवक नहीं। यह सामान्य मीडिया पर भरोसे से नहीं उगता।"
+      },
+      {
+        "en": "Rhinosporidiosis forms a painless, red, friable strawberry-like polyp dotted with tiny white maturing sporangia. Biopsy shows large thick-walled sporangia packed with endospores. Treat by complete surgical excision with electrocautery of the base (adjunctive dapsone may help limit recurrence); antifungals do not cure it.",
+        "hi": "राइनोस्पोरिडियोसिस सफ़ेद पकते स्पोरांजिया बिंदुओं से जड़ी दर्दरहित लाल भुरभुरी स्ट्रॉबेरी जैसी पॉलिप बनाता है। बायोप्सी में एंडोस्पोर से भरे बड़े मोटी दीवार स्पोरांजिया मिलते हैं। इलाज आधार की इलेक्ट्रोकॉटरी के साथ पूर्ण निष्कासन है (पुनरावृत्ति घटाने हेतु सहायक डैप्सोन दे सकते हैं); एंटीफ़ंगल इसे ठीक नहीं करते।"
+      },
+      {
+        "en": "Rhinoscleroma is caused by Klebsiella pneumoniae subsp. rhinoscleromatis (Gram-negative bacillus). It progresses through three stages: catarrhal/atrophic (foul crusts), granulomatous/proliferative (painless rubbery nodules, woody Hebra nose) and fibrotic/cicatricial (airway stenosis). Histology shows foamy Mikulicz cells containing bacilli and Russell bodies inside plasma cells; treat with prolonged targeted antibiotics (such as fluoroquinolones or tetracyclines) plus surgery for stenosis.",
+        "hi": "राइनोस्क्लेरोमा Klebsiella pneumoniae subsp. rhinoscleromatis जीवाणु से होता है। इसके 3 चरण हैं: कैटरल/एट्रॉफ़िक (बदबूदार पपड़ी), ग्रैनुलोमैटस (दर्दरहित गाँठें, कठोर Hebra नोज़) और फ़ाइब्रोटिक (वायुमार्ग संकरापन)। हिस्टोलॉजी में जीवाणु वाली झागदार मिकुलिज़ कोशिकाएँ (Mikulicz cells) और प्लाज़्मा कोशिकाओं में रसल बॉडीज़ मिलती हैं; इलाज लंबी लक्षित एंटीबायोटिक और संकरेपन हेतु सर्जरी है।"
+      },
+      {
+        "en": "Nasal tuberculosis (including lupus vulgaris on the ala and vestibule) classically ulcerates the cartilaginous septum and shows caseating granulomas with AFB/CBNAAT positivity. Leprosy causes chronic crusting, epistaxis, septal perforation and saddle nose with thickened peripheral nerves (ulnar, great auricular) and sensory loss; confirm with slit-skin smear. Tertiary syphilis gumma classically destroys the bony septum and hard palate; test treponemal serology.",
+        "hi": "नाक की TB (आला व प्रवेशिका पर ल्यूपस वल्गैरिस समेत) मुख्यतः कार्टिलेज वाले सेप्टम को गलाती है और AFB/CBNAAT सहित चीज़ी (caseating) ग्रैनुलोमा दिखाती है। कुष्ठ में पपड़ी, नकसीर, सेप्टम छेद, सैडल नोज़ के साथ मोटी तंत्रिकाएँ (अल्नर, ग्रेट ऑरिकुलर) और संवेदना हानि मिलती है; स्लिट-स्किन स्मीयर से पुष्टि करें। तृतीयक सिफ़िलिस का गम्मा हड्डी वाले सेप्टम व कठोर तालु को गलाता है; ट्रेपोनेमल सीरोलॉजी कराएँ।"
+      },
+      {
+        "en": "Granulomatosis with polyangiitis (GPA, formerly Wegener's) causes crusting, epistaxis, septal perforation, saddle nose, subglottic stenosis and serous otitis media. Always screen for pulmonary (haemoptysis, nodules) and renal disease (haematuria, rising creatinine). c-ANCA (anti-PR3) is strongly supportive; nasal biopsy alone often shows only non-specific inflammation, so integrate serology, imaging and biopsy.",
+        "hi": "ग्रैनुलोमैटोसिस विद पॉलीएंजाइटिस (GPA) पपड़ी, नकसीर, सेप्टम छेद, सैडल नोज़, सबग्लॉटिक संकरापन और मध्य कान द्रव करता है। फेफड़े (ख़ून खाँसी, गाँठें) और गुर्दे (मूत्र में ख़ून, बढ़ता क्रिएटिनिन) की जाँच अनिवार्य है। c-ANCA (anti-PR3) मज़बूत समर्थन देता है; केवल नाक बायोप्सी में अक्सर अविशिष्ट सूजन ही मिलती है, इसलिए सीरोलॉजी, इमेजिंग और बायोप्सी जोड़कर निदान करें।"
+      },
+      {
+        "en": "Nasal sarcoidosis shows boggy, violaceous mucosa and nodules with crusting, often paired with bilateral hilar lymphadenopathy, uveitis, skin plaques or hypercalcaemia. Non-caseating granulomas support sarcoidosis only after tuberculosis, fungi and foreign-body reactions are excluded.",
+        "hi": "नाक सारकॉइडोसिस में बैंगनी फूली झिल्ली, गाँठें व पपड़ी दिखती हैं, अक्सर छाती की हाइलर ग्रंथियों, यूवाइटिस, त्वचा धब्बों या बढ़े कैल्शियम के साथ। बिना चीज़ी (non-caseating) ग्रैनुलोमा केवल तब सारकॉइड का समर्थन करते हैं जब TB, कवक और विदेशी वस्तु बाहर कर दिए जाएँ।"
+      },
+      {
+        "en": "Follow a safe workup sequence: endoscopy with photos, biopsy for histology plus AFB, bacterial and fungal culture, syphilis serology, ANCA, urine dipstick and creatinine, chest imaging and sinus CT. Never repeat blind cautery or polypectomy without sending tissue.",
+        "hi": "सुरक्षित जाँच क्रम रखें: फ़ोटो सहित एंडोस्कोपी, हिस्टोलॉजी व AFB/जीवाणु/कवक कल्चर हेतु बायोप्सी, सिफ़िलिस सीरोलॉजी, ANCA, मूत्र डिपस्टिक व क्रिएटिनिन, छाती इमेजिंग और साइनस CT। ऊतक भेजे बिना बार-बार अंधी कॉटरी या पॉलिपेक्टॉमी कभी न करें।"
+      }
+    ],
+    "analogy": {
+      "en": "Chronic crusting nasal granulomas are a lineup of look-alikes wearing the same crusted coat: only biopsy, microbiology and blood/urine screens tell which one is standing in front of you.",
+      "hi": "पपड़ी वाले क्रोनिक ग्रैनुलोमा एक ही कोट पहने हमशक्लों की क़तार जैसे हैं: केवल बायोप्सी, सूक्ष्मजीव जाँच और ख़ून/मूत्र परीक्षण ही बताते हैं कि सामने असली कारण कौन-सा है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "White pinhead dots across a red, bleeding nasal polyp in a pond bather point directly to rhinosporidiosis.",
+      "hi": "तालाब में नहाने वाले व्यक्ति की लाल, ख़ून बहने वाली पॉलिप पर सफ़ेद बिंदु सीधे राइनोस्पोरिडियोसिस दिखाते हैं।"
+    },
+    {
+      "en": "Check great auricular and ulnar nerves plus light touch whenever a crusting saddle nose presents in an endemic area.",
+      "hi": "स्थानिक क्षेत्रों में पपड़ी वाली सैडल नोज़ दिखे तो ग्रेट ऑरिकुलर व अल्नर तंत्रिकाएँ और हल्का स्पर्श ज़रूर जाँचें।"
+    },
+    {
+      "en": "Perform urine dipstick and serum creatinine in every patient with nasal crusting, epistaxis and septal perforation to catch silent GPA nephritis.",
+      "hi": "पपड़ी, नकसीर और सेप्टम छेद वाले हर मरीज़ में शांत GPA गुर्दा रोग पकड़ने हेतु मूत्र डिपस्टिक और क्रिएटिनिन कराएँ।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Build a one-page table comparing rhinosporidiosis, rhinoscleroma, TB, leprosy, syphilis, GPA and sarcoidosis by key nasal clue, diagnostic test and first-line care.",
+      "hi": "एक पृष्ठ की तालिका बनाएँ जिसमें राइनोस्पोरिडियोसिस, राइनोस्क्लेरोमा, TB, कुष्ठ, सिफ़िलिस, GPA और सारकॉइडोसिस के मुख्य संकेत, जाँच और प्रथम इलाज हों।"
+    },
+    {
+      "en": "Practise asking about pond bathing, nerve symptoms, cough, haematuria and skin lesions during a chronic crusting nose clerking.",
+      "hi": "पुरानी पपड़ी वाली नाक की क्लर्किंग में तालाब स्नान, नस लक्षण, खाँसी, पेशाब में ख़ून और त्वचा चकत्तों के बारे में पूछने का अभ्यास करें।"
+    }
+  ],
+  "remember": {
+    "en": "Strawberry polyp with sporangia is rhinosporidiosis (aquatic protist, NOT a true fungus; excise and cauterise base). Mikulicz cells mean rhinoscleroma; TB affects cartilaginous septum, syphilis bony septum; crusting perforation with haemoptysis or haematuria means GPA.",
+    "hi": "स्पोरांजिया वाली स्ट्रॉबेरी पॉलिप राइनोस्पोरिडियोसिस है (जलीय प्रोटिस्ट, असली कवक नहीं; निकालकर आधार कॉटरी करें)। मिकुलिज़ कोशिकाएँ राइनोस्क्लेरोमा हैं; TB कार्टिलेज और सिफ़िलिस हड्डी वाला सेप्टम गलाता है; पपड़ी छेद के साथ ख़ून खाँसी या मूत्र ख़ून GPA है।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A farmer who bathes in stagnant ponds has a red, friable nasal polyp studded with white dots. Biopsy shows thick-walled sporangia with endospores. Which organism and main treatment fit?",
+        "hi": "रुके तालाब में नहाने वाले किसान की लाल भुरभुरी पॉलिप पर सफ़ेद बिंदु हैं। बायोप्सी में एंडोस्पोर वाले मोटी दीवार स्पोरांजिया मिलते हैं। कौन-सा जीव और मुख्य इलाज सही है?"
+      },
+      "o": [
+        {
+          "en": "True fungus; oral voriconazole",
+          "hi": "असली कवक; मौखिक वोरिकोनाज़ोल"
+        },
+        {
+          "en": "Aquatic protist; excise and cautery",
+          "hi": "जलीय प्रोटिस्ट; निकालना व कॉटरी"
+        },
+        {
+          "en": "Klebsiella bacterium; ciprofloxacin",
+          "hi": "क्लेब्सिएला जीवाणु; सिप्रोफ़्लॉक्सासिन"
+        },
+        {
+          "en": "Mycobacterium; multi-drug regimen",
+          "hi": "माइकोबैक्टीरियम; बहु-दवा उपचार"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Rhinosporidium seeberi is an aquatic mesomycetozoan protist (not a true fungus), treated by complete surgical excision with base cautery (adjunctive dapsone may help reduce recurrence). Calling it a true fungus needing voriconazole (nearest wrong trap option) fails clinically.",
+        "hi": "Rhinosporidium seeberi एक जलीय प्रोटिस्ट है (असली कवक नहीं), जिसका मुख्य इलाज आधार कॉटरी सहित पूर्ण निष्कासन है (पुनरावृत्ति घटाने हेतु सहायक डैप्सोन)। इसे असली कवक मानकर वोरिकोनाज़ोल देना (निकटतम गलत जाल विकल्प) असर नहीं करता।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 42-year-old man has crusting epistaxis, septal perforation, saddle nose, haemoptysis and rising creatinine. Which test best supports the likely diagnosis?",
+        "hi": "42 वर्षीय पुरुष को पपड़ीदार नकसीर, सेप्टम छेद, सैडल नोज़, ख़ून खाँसी और बढ़ता क्रिएटिनिन है। कौन-सी जाँच संभावित निदान का सबसे अच्छा समर्थन करती है?"
+      },
+      "o": [
+        {
+          "en": "Serum c-ANCA (anti-PR3) test",
+          "hi": "सीरम c-ANCA (anti-PR3) जाँच"
+        },
+        {
+          "en": "Serum total IgE allergy panel",
+          "hi": "सीरम कुल IgE एलर्जी पैनल"
+        },
+        {
+          "en": "Surface swab for Klebsiella",
+          "hi": "क्लेब्सिएला हेतु सतही स्वैब"
+        },
+        {
+          "en": "Skin-prick environmental test",
+          "hi": "पर्यावरण स्किन-प्रिक परीक्षण"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Upper-airway destruction with lung haemorrhage and kidney failure strongly suggests granulomatosis with polyangiitis (GPA), where c-ANCA (anti-PR3) supports diagnosis alongside imaging and biopsy. A surface swab for Klebsiella (nearest wrong infective option) misses systemic vasculitis.",
+        "hi": "ऊपरी वायुमार्ग गलन के साथ फेफड़े व गुर्दा भागीदारी GPA दर्शाती है, जिसमें c-ANCA (anti-PR3) जाँच निदान का समर्थन करती है। क्लेब्सिएला स्वैब (निकटतम गलत संक्रामक विकल्प) प्रणालीगत वैस्कुलाइटिस चूक जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Biopsy of a firm, woody nasal mass with chronic stenosis shows large foamy macrophages packed with bacilli and plasma-cell Russell bodies. What is the diagnosis?",
+        "hi": "पुराने संकरेपन वाली कठोर, लकड़ी जैसी नाक गाँठ की बायोप्सी में जीवाणु भरे झागदार मैक्रोफ़ेज और रसल बॉडीज़ मिलती हैं। निदान क्या है?"
+      },
+      "o": [
+        {
+          "en": "Nasal rhinosporidiosis polyp",
+          "hi": "नाक का राइनोस्पोरिडियोसिस पॉलिप"
+        },
+        {
+          "en": "Primary nasal tuberculosis",
+          "hi": "प्राथमिक नाक तपेदिक (TB)"
+        },
+        {
+          "en": "Upper-airway rhinoscleroma",
+          "hi": "ऊपरी वायुमार्ग राइनोस्क्लेरोमा"
+        },
+        {
+          "en": "Sarcoidosis of nasal mucosa",
+          "hi": "नाक झिल्ली का सारकॉइडोसिस"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Foamy Mikulicz cells containing Klebsiella bacilli alongside Russell bodies in plasma cells are pathognomonic for rhinoscleroma. Nasal tuberculosis (nearest wrong granulomatous mimic) shows caseating granulomas and acid-fast bacilli rather than foamy Mikulicz cells.",
+        "hi": "जीवाणु भरे झागदार मिकुलिज़ सेल्स और रसल बॉडीज़ राइनोस्क्लेरोमा की विशिष्ट पहचान हैं। नाक तपेदिक (निकटतम गलत विकल्प) में चीज़ी ग्रैनुलोमा और AFB मिलते हैं, मिकुलिज़ कोशिकाएँ नहीं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "nose-septum"
+  },
+  "glossary": [
+    "en4-rhinosporidiosis"
+  ],
+  "sources": [
+    "Krishnamoorthi S. Rhinosporidiosis. Tropical Parasitology 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12105775/",
+    "Nasal rhinosporidiosis with atypical presentation. J Pharm Bioallied Sci 2015. https://pmc.ncbi.nlm.nih.gov/articles/PMC4439715/",
+    "Granulomatosis with Polyangiitis. StatPearls (NCBI Bookshelf). https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+    "Comparative effectiveness of levofloxacin versus third-generation cephalosporins in upper respiratory tract scleroma. Sci Rep (2026). https://pmc.ncbi.nlm.nih.gov/articles/PMC13493878/"
+  ]
+}

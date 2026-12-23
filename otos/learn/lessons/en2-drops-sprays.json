@@ -1,0 +1,241 @@
+{
+  "id": "en2-drops-sprays",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 5,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Topical ear drop doses from kb/clinical-protocols/otitis-externa-and-ear-wax.json and chronic-suppurative-otitis-media.json",
+      "Mometasone intranasal spray dosing from kb/clinical-protocols/acute-rhinosinusitis.json",
+      "Ear wick insertion (Pope wick, never sutured) for severely oedematous ear canal"
+    ]
+  },
+  "competencies": [
+    "EN2.11"
+  ],
+  "title": {
+    "en": "Putting medicine in the ear, nose and throat correctly",
+    "hi": "दवा कान, नाक और गले में सही ढंग से डालना"
+  },
+  "idea": {
+    "en": "Topical ENT treatments often fail because of poor delivery, not weak drugs. Warm ear drops and pump the tragus, aim nasal sprays laterally away from the septum, and hold throat gargles briefly before spitting them out.",
+    "hi": "स्थानीय ENT दवाएँ अक्सर कमजोर दवा से नहीं बल्कि गलत तरीके से डालने के कारण विफल होती हैं। कान की बूँदें हल्की गर्म कर ट्रैगस पंप करें, नेज़ल स्प्रे सेप्टम से दूर बाहर की ओर साधें, और गरारा थोड़ी देर गले में रोककर थूक दें।"
+  },
+  "see": {
+    "diagram": "diagrams/en2-drops-sprays.svg",
+    "w": 960,
+    "h": 600,
+    "alt": {
+      "en": "Three-panel diagram without text. Left panel shows a side-lying ear facing upward with a dropper bottle hovering above the canal releasing drops and a horizontal arrow at the tragus indicating gentle pumping. Centre panel shows a coronal nose view with the spray nozzle angled outward toward the lateral wall turbinates away from the midline septum. Right panel shows a head tilted backward holding a pale-teal pool of gargle fluid in the posterior oropharynx above the closed epiglottis, with a cup below.",
+      "hi": "बिना पाठ का तीन-पैनल चित्र। बाएँ पैनल में ऊपर मुँह किए कान के ऊपर ड्रॉपर से बूँदें गिर रही हैं और ट्रैगस पर पंप का तीर है। बीच के पैनल में नाक का नोज़ल सेप्टम से दूर बाहरी दीवार के टर्बिनेट की ओर झुका है। दाएँ पैनल में सिर पीछे झुकाकर गरारे का पानी गले के पिछले भाग में एपिग्लॉटिस के ऊपर रोका गया है और नीचे कप है।"
+    },
+    "caption": {
+      "en": "Correct topical delivery: warmed ear drops with tragus pumping, nasal spray aimed laterally away from the septum, and gargle held over the posterior throat before spitting.",
+      "hi": "सही स्थानीय तकनीक: ट्रैगस पंप के साथ गुनगुनी कान बूँदें, सेप्टम से दूर बाहर की ओर नेज़ल स्प्रे, और थूकने से पहले गले में रोका हुआ गरारा।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.176,
+        "y": 0.53,
+        "label": {
+          "en": "Ear drops and tragus pump",
+          "hi": "कान की बूँदें और ट्रैगस पंप"
+        },
+        "note": {
+          "en": "Warm the bottle in your hand, pull the pinna gently (up-back at 3 years or older; down-back under 3), fill the canal without touching skin with the tip, then press the tragus to displace air bubbles.",
+          "hi": "बोतल हाथ में गर्म करें, पिन्ना खींचें (3 वर्ष व ऊपर ऊपर-पीछे; 3 से कम नीचे-पीछे), टिप त्वचा से छुए बिना बूँदें डालें, फिर ट्रैगस दबाकर हवा निकालें।"
+        }
+      },
+      {
+        "x": 0.556,
+        "y": 0.483,
+        "label": {
+          "en": "Outward nasal spray aim",
+          "hi": "बाहर की ओर नेज़ल स्प्रे"
+        },
+        "note": {
+          "en": "Angle the nozzle toward the outer wall (same-side ear or outer eye corner) away from the midline septum, which prevents crusting, bleeding and perforation.",
+          "hi": "नोज़ल को सेप्टम से दूर उसी तरफ के कान या आँख के बाहरी कोने की ओर रखें; इससे पपड़ी, नकसीर और छेद से बचाव होता है।"
+        }
+      },
+      {
+        "x": 0.828,
+        "y": 0.458,
+        "label": {
+          "en": "Held throat gargle",
+          "hi": "गले में रोका हुआ गरारा"
+        },
+        "note": {
+          "en": "Tilt the head back and agitate warm fluid over the tonsils and posterior pharyngeal wall for several seconds, then spit it out.",
+          "hi": "सिर पीछे झुकाकर गुनगुने पानी को कुछ सेकंड टॉन्सिल व गले की पिछली दीवार पर रखें और फिर थूक दें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Ear drops (otic instillation): warm the bottle in your palm for 1 to 2 minutes first, because cold drops trigger caloric vertigo and nausea. Clean visible pus or debris gently by dry mopping before instilling. Have the patient lie with the affected ear up, straighten the canal (up and back at 3 years or older; down and back under 3), instil the dose along the canal wall without touching the skin, pump the tragus gently 3 to 5 times, and stay lying for 3 to 5 minutes.",
+        "hi": "कान की बूँदें: बोतल को पहले 1 से 2 मिनट हथेली में गर्म करें, क्योंकि ठंडी बूँदें चक्कर और मतली लाती हैं। मवाद या मैल पहले धीरे साफ़ करें। प्रभावित कान ऊपर रखकर लिटाएँ, नली सीधी करें (3 वर्ष व ऊपर ऊपर-पीछे; 3 से कम नीचे-पीछे), टिप त्वचा से छुए बिना नली दीवार के साथ बूँदें डालें, ट्रैगस को 3 से 5 बार दबाएँ और 3 से 5 मिनट लेटे रहें।"
+      },
+      {
+        "en": "If acute otitis externa swells the ear canal shut, drops cannot pass by themselves: gently insert a compressed ear wick (Pope wick) so the drops soak through to the canal skin. Review in 2 to 3 days: the wick falls out or is removed as the swelling settles.",
+        "hi": "यदि एक्यूट ओटाइटिस एक्सटर्ना में नली सूजकर बंद हो जाए, तो बूँदें अंदर नहीं पहुँचतीं: दवा को त्वचा तक पहुँचाने हेतु हल्के से एक ईयर विक (Pope wick) रखें। 2 से 3 दिन में दोबारा देखें: सूजन घटने पर विक अपने आप निकल जाती है या निकाल दी जाती है।"
+      },
+      {
+        "en": "Always check drum integrity before choosing ear drops. If the tympanic membrane is perforated, has a grommet or cannot be seen, avoid aminoglycosides (gentamicin, neomycin) because they can damage the cochlea. Use non-ototoxic fluoroquinolone drops instead: ciprofloxacin 0.3% (4 to 5 drops twice daily for 7 days in AOE, or 5 drops twice daily for 10 to 14 days in mucosal CSOM) or ofloxacin 0.3% (10 drops twice daily in adults, 5 drops under 12 years).",
+        "hi": "बूँदें चुनने से पहले पर्दा अवश्य जाँचें। पर्दा फटा हो, ग्रोमेट लगा हो या न दिखे तो अमिनोग्लाइकोसाइड (जेंटामाइसिन, नियोमाइसिन) बिल्कुल न दें। इनकी जगह सुरक्षित फ़्लोरोक्विनोलोन बूँदें दें: सिप्रोफ़्लॉक्सासिन 0.3% (AOE में 4 से 5 बूँदें दिन में दो बार 7 दिन; CSOM में 5 बूँदें 10 से 14 दिन) या ओफ़्लॉक्सासिन 0.3% (वयस्क में 10 बूँदें, 12 वर्ष से कम में 5 बूँदें)।"
+      },
+      {
+        "en": "Nasal spray technique: ask the patient to blow the nose gently, shake and prime a new bottle, tilt the head slightly forward (looking down at the toes) and insert the nozzle inside the nostril. Aim laterally away from the septum toward the same-side ear or outer corner of the eye (using the opposite hand for each nostril makes outward aim automatic).",
+        "hi": "नेज़ल स्प्रे तकनीक: पहले हल्के से नाक साफ़ करें, बोतल हिलाएँ व नई हो तो प्राइम करें, सिर हल्का आगे झुकाएँ (पैर के अँगूठों की ओर देखें) और नोज़ल नथुने में रखें। इसे सेप्टम से दूर उसी पक्ष के कान या आँख के बाहरी कोने की ओर साधें (उल्टे हाथ से स्प्रे करने पर निशाना अपने आप बाहर जाता है)।"
+      },
+      {
+        "en": "Spray while sniffing gently, never snorting hard, and breathe out through the mouth. A hard sniff pulls the medicine straight down the throat, wasting it on the palate. Avoid aiming intranasal steroids onto the septum, which causes crusting, epistaxis and rarely septal perforation.",
+        "hi": "स्प्रे करते समय हल्की साँस अंदर लें, ज़ोर से न सूँघें और मुँह से साँस छोड़ें। तेज़ सूँघने से दवा सीधे गले में चली जाती है। इंट्रानेज़ल स्टेरॉयड को सेप्टम पर कभी न मारें; इससे पपड़ी, नकसीर और दुर्लभ स्थिति में सेप्टम में छेद हो सकता है।"
+      },
+      {
+        "en": "Warn patients not to use topical nasal decongestant sprays (such as xylometazoline or oxymetazoline) continuously for more than 3 to 5 days, because rebound congestion (rhinitis medicamentosa) develops quickly. Keep saline sprays or rinses separate as safe daily moisturisers.",
+        "hi": "मरीज़ों को सावधान करें कि डीकॉन्जेस्टेंट नेज़ल स्प्रे (जैसे xylometazoline या oxymetazoline) लगातार 3 से 5 दिन से अधिक न लें, वरना नाक दोबारा बंद होने लगती है (rhinitis medicamentosa)। दैनिक नमी के लिए सलाइन स्प्रे या धुलाई सुरक्षित हैं।"
+      },
+      {
+        "en": "Throat gargles and sprays: for a warm saline gargle, tilt the head back, vibrate the fluid over the tonsils and posterior pharynx for 15 to 30 seconds, then spit it out rather than swallowing. Always demonstrate the technique once in clinic and watch the patient repeat it (teach-back) before handing over the prescription.",
+        "hi": "गला गरारा व स्प्रे: गुनगुने खारे पानी के गरारे के लिए सिर पीछे झुकाएँ, 15 से 30 सेकंड पानी को टॉन्सिल व गले की पिछली दीवार पर घुमाएँ और फिर थूक दें; निगलें नहीं। पर्चा देने से पहले क्लिनिक में एक बार करके दिखाएँ और मरीज़ से दोहरवा कर जाँचें।"
+      }
+    ],
+    "analogy": {
+      "en": "Think of delivery like watering a plant: pour gently at the soil, aim away from the fragile stem and let it soak in rather than splashing straight past.",
+      "hi": "दवा डालने को पौधे को पानी देने जैसा समझें: नाज़ुक तने पर नहीं, जड़ तक धीरे से पहुँचाएँ और भीतर सोखने का समय दें।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Always warm ear drops in your hand first; cold drops trigger sudden vertigo.",
+      "hi": "कान की बूँदें हमेशा पहले हाथ में गर्म करें; ठंडी बूँदें अचानक चक्कर लाती हैं।"
+    },
+    {
+      "en": "Using the opposite hand for each nostril naturally aims the nasal spray away from the septum toward the turbinates.",
+      "hi": "उल्टे हाथ से स्प्रे करने पर नोज़ल अपने आप सेप्टम से दूर टर्बिनेट की ओर जाता है।"
+    },
+    {
+      "en": "Never instil aminoglycoside drops if the eardrum is perforated, has a grommet or cannot be seen.",
+      "hi": "पर्दा फटा हो, ग्रोमेट लगा हो या न दिखे तो अमिनोग्लाइकोसाइड बूँदें कभी न डालें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Demonstrate contralateral-hand nasal spray aim (head slightly down, gentle sniff) with a placebo trainer or mock bottle and watch one patient repeat it.",
+      "hi": "उल्टे हाथ से नेज़ल स्प्रे (सिर हल्का नीचे, धीरे साँस लेना) का अभ्यास दिखाएँ और एक मरीज़ से दोहरवाएँ।"
+    },
+    {
+      "en": "Practise explaining ear-drop instillation including warming, pinna traction, tragus pumping and 3 to 5 minutes lying sideways.",
+      "hi": "बोतल गर्म करना, पिन्ना खींचना, ट्रैगस पंप और 3 से 5 मिनट करवट लेटने सहित कान की बूँदें डालने के निर्देश दोहराएँ।"
+    }
+  ],
+  "remember": {
+    "en": "Warm drops + pump tragus (fluoroquinolones only if drum open/unseen; Pope wick if swollen shut); opposite-hand outward nasal spray + gentle sniff (decongestants max 3 to 5 days); gargle 15 to 30 seconds and spit.",
+    "hi": "गुनगुनी बूँदें + ट्रैगस पंप (फटे/अनदेखे पर्दे पर केवल फ़्लोरोक्विनोलोन; बंद नली में पोप विक); उल्टे हाथ से बाहर की ओर नेज़ल स्प्रे (डीकॉन्जेस्टेंट अधिकतम 3 से 5 दिन); गरारा 15 से 30 सेकंड कर थूक दें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A patient with acute otitis externa has severe canal swelling so the eardrum cannot be seen. Which step safely delivers topical drops?",
+        "hi": "एक्यूट ओटाइटिस एक्सटर्ना के मरीज़ में नली इतनी सूजी है कि पर्दा नहीं दिख रहा। दवा सुरक्षित रूप से पहुँचाने हेतु कौन-सा कदम सही है?"
+      },
+      "o": [
+        {
+          "en": "Pack the canal with dry ribbon gauze",
+          "hi": "नली में सूखी रिबन गॉज़ भर दें"
+        },
+        {
+          "en": "Insert Pope wick; use quinolone drops",
+          "hi": "पोप विक रखें; फ़्लोरोक्विनोलोन बूँदें दें"
+        },
+        {
+          "en": "Give cold gentamicin drops directly",
+          "hi": "सीधे ठंडी जेंटामाइसिन बूँदें डालें"
+        },
+        {
+          "en": "Syringe with warm water before drops",
+          "hi": "बूँदों से पहले गर्म पानी से धोएँ"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "When severe oedema closes the canal, gently inserting a compressed Pope wick draws drops to the skin, and non-ototoxic fluoroquinolone drops protect the inner ear when the drum cannot be seen. Cold gentamicin drops (the nearest wrong drop option) risk both caloric vertigo and ototoxicity across an unseen perforation.",
+        "hi": "नली सूजकर बंद होने पर हल्के से पोप विक रखना दवा को भीतर पहुँचाता है, और न दिखने वाले पर्दे पर सुरक्षित फ़्लोरोक्विनोलोन बूँदें भीतरी कान बचाती हैं। ठंडी जेंटामाइसिन (निकटतम गलत विकल्प) चक्कर और ओटोटॉक्सिसिटी दोनों कर सकती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which hand position and breathing instruction best prevent septal bleeding during daily intranasal corticosteroid spray use?",
+        "hi": "दैनिक इंट्रानेज़ल स्टेरॉयड स्प्रे लेते समय सेप्टम से खून बहने से रोकने हेतु कौन-सा तरीका सबसे अच्छा है?"
+      },
+      "o": [
+        {
+          "en": "Tilt back, aim midline, snort firmly",
+          "hi": "सिर पीछे करें, बीच में तेज़ सूँघें"
+        },
+        {
+          "en": "Opposite hand, aim outward, sniff gently",
+          "hi": "उल्टा हाथ, बाहर साधें, धीरे सूँघें"
+        },
+        {
+          "en": "Same hand, aim inward, hold breath",
+          "hi": "वही हाथ, अंदर साधें, साँस रोकें"
+        },
+        {
+          "en": "Tilt forward, aim at septum, exhale",
+          "hi": "आगे झुकें, सेप्टम पर स्प्रे कर छोड़ें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Holding the bottle in the opposite hand aims the nozzle naturally away from the midline septum toward the lateral turbinates, and a gentle sniff keeps medication on the nasal mucosa. Aiming midline and snorting firmly (the nearest wrong spray habit) causes septal epistaxis and sends the drug down the throat.",
+        "hi": "उल्टे हाथ से स्प्रे करने पर नोज़ल सेप्टम से दूर टर्बिनेट की ओर जाता है और धीरे सूँघने से दवा नाक में ही रहती है। बीच में तेज़ सूँघना (निकटतम गलत आदत) नकसीर करता है और दवा गले में भेज देता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Why should a patient warm an ear-drop bottle in their palm before instilling drops?",
+        "hi": "कान की बूँदें डालने से पहले बोतल को हथेली में हल्का गर्म करने की सलाह क्यों दी जाती है?"
+      },
+      "o": [
+        {
+          "en": "To kill bacteria inside the bottle",
+          "hi": "बोतल के अंदर के जीवाणु मारने हेतु"
+        },
+        {
+          "en": "To dissolve ear wax instantaneously",
+          "hi": "कान का मैल तुरंत घोलने के लिए"
+        },
+        {
+          "en": "To prevent cold-induced caloric vertigo",
+          "hi": "ठंड से होने वाले चक्कर रोकने हेतु"
+        },
+        {
+          "en": "To increase systemic drug absorption",
+          "hi": "खून में दवा का अवशोषण बढ़ाने हेतु"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Cold fluid entering the ear canal sets up convection currents in the lateral semicircular canal, triggering acute caloric vertigo and nausea. Dissolving wax instantaneously (the nearest wrong ear-specific reason) does not happen from body warming.",
+        "hi": "ठंडा द्रव कान में जाकर लेटरल सेमीसर्कुलर कैनाल में संवहन पैदा कर अचानक चक्कर व उल्टी लाता है। हथेली की गर्माहट से मैल तुरंत घुलना (निकटतम गलत विकल्प) सही नहीं है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "external-ear"
+  },
+  "glossary": [
+    "en2-effusion"
+  ],
+  "sources": [
+    "Rosenfeld RM et al. Clinical Practice Guideline: Acute Otitis Externa Executive Summary. Otolaryngol Head Neck Surg (2014). https://pubmed.ncbi.nlm.nih.gov/24492208/",
+    "Brennan-Jones CG et al. Topical antibiotics for chronic suppurative otitis media. Cochrane Database Syst Rev (2020). https://pubmed.ncbi.nlm.nih.gov/31896168/",
+    "StatPearls: Otoscopy (2025). https://www.ncbi.nlm.nih.gov/books/NBK556090/"
+  ]
+}

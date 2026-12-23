@@ -1,0 +1,253 @@
+{
+  "id": "en1-investigations",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "HRCT temporal bone vs non-EPI DWI MRI indications for cholesteatoma and skull-base tumours",
+      "Ultrasound-guided FNAC as first-line tissue test for persistent adult neck mass per AAO-HNSF 2017 guideline"
+    ]
+  },
+  "competencies": [
+    "EN2.6"
+  ],
+  "title": {
+    "en": "Choosing ENT investigations: X-ray, CT, MRI, swab, FNAC and biopsy",
+    "hi": "ENT जाँचें चुनना: X-ray, CT, MRI, स्वाब, FNAC और बायोप्सी"
+  },
+  "idea": {
+    "en": "Order the investigation that answers a specific clinical question. Imaging maps bone and soft tissue extent, a swab identifies the organism before antibiotics mask it, and [[en1-fnac]] or biopsy gives the tissue diagnosis.",
+    "hi": "वही जाँच चुनें जो आपके ठोस नैदानिक प्रश्न का उत्तर दे। इमेजिंग हड्डी व नरम ऊतक का विस्तार बताती है, स्वाब एंटीबायोटिक से पहले जीवाणु पहचानता है, और [[en1-fnac]] या बायोप्सी ऊतक निदान देती है।"
+  },
+  "see": {
+    "img": "learn/media/en1-investigations.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Coronal CT of the paranasal sinuses showing an opacified right maxillary sinus on the viewer's left, a soft-tissue polyp mass filling the left nasal cavity, blocked ostiomeatal complex and both orbits situated above the sinuses.",
+      "hi": "पैरानेज़ल साइनस का कोरोनल CT जिसमें दर्शक के बाईं ओर भरा हुआ दायाँ मैक्सिलरी साइनस, बाईं नाक गुहा में पॉलीप द्रव्यमान, अवरुद्ध ओस्टियोमिएटल कॉम्प्लेक्स और ऊपर दोनों ऑर्बिट (आँख के गड्ढे) दिख रहे हैं।"
+    },
+    "caption": {
+      "en": "Non-contrast coronal sinus CT shows bony anatomy and opacification clearly, acting as the road map for chronic rhinosinusitis surgery rather than a routine test for acute colds.",
+      "hi": "बिना कॉन्ट्रास्ट कोरोनल साइनस CT हड्डी की बनावट व भरावट साफ़ दिखाता है; यह क्रॉनिक राइनोसाइनसाइटिस सर्जरी का नक्शा है, सामान्य जुकाम की जाँच नहीं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.3,
+        "y": 0.55,
+        "label": {
+          "en": "Opacified maxillary sinus",
+          "hi": "भरा हुआ मैक्सिलरी साइनस"
+        },
+        "note": {
+          "en": "Soft-tissue attenuation replaces black aerated sinus space. Unilateral opacification in an adult warrants endoscopic and sometimes MRI assessment to exclude tumour or fungus.",
+          "hi": "हवा की काली जगह को नरम ऊतक की सफेदी भर देती है। वयस्क में एकतरफ़ा भरावट में ट्यूमर या फ़ंगस खारिज करने हेतु एंडोस्कोपी व ज़रूरत पड़ने पर MRI करें।"
+        }
+      },
+      {
+        "x": 0.42,
+        "y": 0.52,
+        "label": {
+          "en": "Ostiomeatal complex",
+          "hi": "ओस्टियोमिएटल कॉम्प्लेक्स"
+        },
+        "note": {
+          "en": "Shared drainage gateway of the frontal, anterior ethmoid and maxillary sinuses; non-contrast coronal CT defines this key surgical landmark.",
+          "hi": "फ्रंटल, एंटीरियर एथमॉइड और मैक्सिलरी साइनस का साझा निकास द्वार; कोरोनल CT इस मुख्य सर्जरी चिह्न को स्पष्ट करता है।"
+        }
+      },
+      {
+        "x": 0.56,
+        "y": 0.55,
+        "label": {
+          "en": "Nasal polyp mass",
+          "hi": "नेज़ल पॉलीप द्रव्यमान"
+        },
+        "note": {
+          "en": "Polypoidal tissue inside the left nasal cavity. Always inspect endoscopically for unilateral papillary lesions before assuming simple inflammatory polyps.",
+          "hi": "बाईं नाक गुहा में पॉलीप जैसा ऊतक। साधारण पॉलीप मानने से पहले एकतरफ़ा घाव को एंडोस्कोपी से अवश्य देखें।"
+        }
+      },
+      {
+        "x": 0.31,
+        "y": 0.3,
+        "label": {
+          "en": "Orbit",
+          "hi": "ऑर्बिट (आँख का गड्ढा)"
+        },
+        "note": {
+          "en": "Separated from ethmoid cells only by the paper-thin lamina papyracea. Orbital oedema, proptosis or diplopia makes urgent contrast imaging mandatory.",
+          "hi": "पतली लैमिना पेपायरेसिया इसे एथमॉइड कोशिकाओं से अलग करती है। आँख पर सूजन, उभार या दोहरा दिखने पर तुरंत कॉन्ट्रास्ट इमेजिंग अनिवार्य है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Plain X-rays have a very narrow role in modern ENT. A soft-tissue lateral neck film can show adenoid pad hypertrophy or a radio-opaque foreign body, and a chest X-ray helps stage head-and-neck cancer, but plain sinus X-rays (Waters or Caldwell views) cannot reliably diagnose or guide treatment for sinusitis.",
+        "hi": "आधुनिक ENT में सादे X-ray की भूमिका बहुत सीमित है। गर्दन की पार्श्व फ़िल्म एडिनॉइड का आकार या रेडियो-ओपेक बाहरी वस्तु दिखा सकती है और चेस्ट X-ray कैंसर स्टेजिंग में उपयोगी है, पर सादे साइनस X-ray (Waters/Caldwell) से साइनसाइटिस का भरोसेमंद निदान नहीं होता।"
+      },
+      {
+        "en": "Do not order any imaging for uncomplicated acute rhinosinusitis. Reserve contrast-enhanced CT of the sinuses, orbits and brain for suspected orbital or intracranial complications, and order thin-cut non-contrast sinus CT (coronal and axial) as a pre-operative road map in chronic rhinosinusitis.",
+        "hi": "बिना जटिलता के एक्यूट राइनोसाइनसाइटिस में कोई इमेजिंग न कराएँ। आँख या मस्तिष्क जटिलता की आशंका होने पर ही कॉन्ट्रास्ट CT कराएँ, और क्रॉनिक राइनोसाइनसाइटिस की सर्जरी से पहले बिना कॉन्ट्रास्ट पतले-कट वाला साइनस CT नक्शे के रूप में लें।"
+      },
+      {
+        "en": "Match CT versus MRI to tissue type. CT excels for fine bony detail: temporal bone HRCT for cholesteatoma, ossicular erosion or mastoiditis, and sinus CT for osteomeatal variants. MRI with contrast excels for soft tissue: nasopharyngeal carcinoma, vestibular schwannoma, perineural spread, intracranial extension and non-EPI DWI MRI for residual cholesteatoma.",
+        "hi": "ऊतक के प्रकार से CT या MRI चुनें। CT बारीक हड्डी दिखाने में श्रेष्ठ है: कोलेस्टियाटोमा, अस्थिका क्षरण या मैस्टॉइडाइटिस हेतु टेम्पोरल बोन HRCT और साइनस संरचना हेतु साइनस CT। कॉन्ट्रास्ट MRI नरम ऊतक में श्रेष्ठ है: नेज़ोफ़ैरिंजियल कैंसर, वेस्टिबुलर श्वानोमा, नसों के सहारे फैलाव, मस्तिष्क विस्तार और बचे कोलेस्टियाटोमा हेतु नॉन-EPI DWI MRI।"
+      },
+      {
+        "en": "For a persistent adult neck lump (lasting 2 weeks or more, or suspicious features), ultrasound is often the quickest first scan to separate cystic from solid masses and guide sampling. Contrast CT of the neck and chest stages mucosal malignancy and deep neck abscesses.",
+        "hi": "वयस्क में लगातार गर्दन की गाँठ (2 सप्ताह से अधिक या संदिग्ध लक्षण) होने पर सिस्ट और ठोस गाँठ में अंतर करने व सुई को सही दिशा देने हेतु अल्ट्रासाउंड उपयोगी है। कॉन्ट्रास्ट CT गर्दन गहरे मवाद (abscess) और कैंसर की स्टेजिंग में काम आता है।"
+      },
+      {
+        "en": "Collect a swab for microscopy, culture and sensitivity BEFORE starting antibiotics whenever discharge is present and culture is indicated (refractory otitis externa, CSOM failing 2 weeks of topical fluoroquinolone, suspected necrotising otitis externa or pus aspirated from an abscess). Label the exact site and side clearly.",
+        "hi": "जब स्राव हो और कल्चर ज़रूरी हो (ठीक न होता ओटाइटिस एक्सटर्ना, 2 सप्ताह फ़्लोरोक्विनोलोन बूँदों के बाद भी बहता CSOM, संदिग्ध नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना या निकाला गया मवाद) तो एंटीबायोटिक शुरू करने से पहले स्वाब लें। अनुरोध पत्र पर सही जगह और पक्ष साफ़ लिखें।"
+      },
+      {
+        "en": "Perform [[en1-fnac]] (ideally ultrasound-guided) as the first tissue test for most persistent neck nodes, thyroid nodules and salivary gland swellings. It preserves tissue planes and avoids scarring or tumour seeding from premature open biopsy.",
+        "hi": "अधिकतर स्थायी गर्दन की ग्रंथियों, थायरॉयड गाँठों और लार ग्रंथि की सूजन में [[en1-fnac]] (संभव हो तो अल्ट्रासाउंड-निर्देशित) पहली ऊतक जाँच है। यह समय से पहले खुली बायोप्सी से होने वाले निशान और ट्यूमर फैलाव से बचाती है।"
+      },
+      {
+        "en": "Tissue biopsy provides full histological architecture and is mandatory for suspected mucosal cancer (oral, laryngeal, pharyngeal). Never perform an open excisional biopsy of a suspicious neck node before ENT examination and primary-site search, and never biopsy a vascular mass (glomus tympanicum or suspected juvenile nasopharyngeal angiofibroma) in clinic.",
+        "hi": "ऊतक बायोप्सी पूरी हिस्टोलॉजिकल बनावट देती है और मुँह, लैरिंक्स या ग्रसनी के संदिग्ध कैंसर में अनिवार्य है। ENT जाँच व प्राथमिक स्रोत खोजे बिना गर्दन की संदिग्ध गाँठ की खुली बायोप्सी न करें, और क्लिनिक में रक्तवाहिनी गाँठ (ग्लोमस टिम्पैनिकम या संदिग्ध जुवेनाइल नेज़ोफ़ैरिंजियल एंजियोफाइब्रोमा) की बायोप्सी कभी न लें।"
+      }
+    ],
+    "analogy": {
+      "en": "Think of investigations as three questions: where is it (CT for bone, MRI for soft tissue), what grows in it (swab before drops), and what cells make it up (FNAC before open knife).",
+      "hi": "जाँचों को तीन प्रश्न समझें: यह कहाँ है (हड्डी के लिए CT, नरम ऊतक के लिए MRI), इसमें क्या उग रहा है (बूँदों से पहले स्वाब), और यह किन कोशिकाओं से बनी है (खुली सर्जरी से पहले FNAC)।"
+    }
+  },
+  "spot": [
+    {
+      "en": "No routine X-ray or CT for uncomplicated acute rhinosinusitis; image only for red flags or surgical mapping.",
+      "hi": "सामान्य एक्यूट राइनोसाइनसाइटिस में सादा X-ray या CT न कराएँ; इमेजिंग केवल चेतावनी लक्षणों या सर्जरी नक्शे के लिए रखें।"
+    },
+    {
+      "en": "CT sees bone (temporal bone, sinuses); MRI sees soft tissue (brain, skull base, nasopharynx, nerve sheath).",
+      "hi": "CT हड्डी दिखाता है (टेम्पोरल बोन, साइनस); MRI नरम ऊतक दिखाता है (मस्तिष्क, स्कल बेस, नेज़ोफ़ैरिंक्स, नस आवरण)।"
+    },
+    {
+      "en": "Neck lump gets FNAC before open excision, and vascular masses (glomus, angiofibroma) are imaged before any biopsy.",
+      "hi": "गर्दन की गाँठ में खुली बायोप्सी से पहले FNAC करें, और रक्तवाहिनी गाँठ (ग्लोमस, एंजियोफाइब्रोमा) की बायोप्सी से पहले इमेजिंग कराएँ।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Write a concise imaging request for a patient with suspected mastoiditis naming the clinical question (erosion of the bony septa between air cells, abscess, intracranial spread) and the side.",
+      "hi": "संदिग्ध मैस्टॉइडाइटिस वाले मरीज़ के लिए एक संक्षिप्त इमेजिंग अनुरोध लिखें जिसमें नैदानिक प्रश्न (हड्डी क्षरण, मवाद, मस्तिष्क फैलाव) और पक्ष दर्ज हों।"
+    },
+    {
+      "en": "Compare the first test you would order for three cases: persistent thyroid nodule, acute viral sinusitis, and unilateral adult nasopharyngeal mass.",
+      "hi": "तीन मामलों की पहली जाँच की तुलना करें: स्थायी थायरॉयड गाँठ, तीव्र वायरल साइनसाइटिस और वयस्क में एकतरफ़ा नेज़ोफ़ैरिंजियल गाँठ।"
+    }
+  ],
+  "remember": {
+    "en": "Skip scans in uncomplicated acute sinusitis, use CT for bone and MRI for soft tissue, swab before drops, and prefer ultrasound-guided FNAC over premature open neck biopsy.",
+    "hi": "सामान्य एक्यूट साइनसाइटिस में स्कैन टालें, हड्डी हेतु CT व नरम ऊतक हेतु MRI लें, बूँदों से पहले स्वाब लें और समयपूर्व खुली बायोप्सी के बजाय अल्ट्रासाउंड-निर्देशित FNAC चुनें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A healthy 32-year-old has 6 days of nasal congestion, facial pressure and yellow rhinorrhoea with normal vision and no severe headache. What is the best imaging choice?",
+        "hi": "एक स्वस्थ 32 वर्षीय मरीज़ को 6 दिन से नाक बंद, चेहरे पर दबाव और पीला स्राव है; दृष्टि सामान्य है और तेज़ सिरदर्द नहीं। कौन-सी इमेजिंग सबसे उपयुक्त है?"
+      },
+      "o": [
+        {
+          "en": "No imaging needed; manage clinically",
+          "hi": "कोई इमेजिंग नहीं; नैदानिक इलाज करें"
+        },
+        {
+          "en": "Plain Waters and Caldwell X-ray views",
+          "hi": "सादे Waters और Caldwell X-ray दृश्य"
+        },
+        {
+          "en": "Non-contrast coronal CT of sinuses",
+          "hi": "साइनस का बिना कॉन्ट्रास्ट कोरोनल CT"
+        },
+        {
+          "en": "Urgent contrast MRI brain and orbits",
+          "hi": "मस्तिष्क और ऑर्बिट का तुरंत कॉन्ट्रास्ट MRI"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "This is uncomplicated acute rhinosinusitis, which is a clinical diagnosis requiring no imaging. Plain sinus X-rays (the nearest wrong traditional choice) have poor accuracy and do not change management, while CT and MRI are reserved for complications or pre-operative mapping.",
+        "hi": "यह बिना जटिलता का एक्यूट राइनोसाइनसाइटिस है, जिसका निदान नैदानिक रूप से होता है और इमेजिंग नहीं लगती। सादे साइनस X-ray (निकटतम गलत पारंपरिक विकल्प) कम सटीक होते हैं और इलाज नहीं बदलते।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 55-year-old smoker has a firm, painless 3 cm level II neck node present for 5 weeks. After ENT examination, which is the safest first tissue test?",
+        "hi": "धूम्रपान करने वाले 55 वर्षीय पुरुष को 5 सप्ताह से गर्दन के स्तर II में 3 cm की सख़्त, बिना दर्द वाली गाँठ है। ENT जाँच के बाद सबसे सुरक्षित पहली ऊतक जाँच क्या है?"
+      },
+      "o": [
+        {
+          "en": "Immediate open excisional biopsy",
+          "hi": "तुरंत खुली एक्सिज़नल बायोप्सी"
+        },
+        {
+          "en": "Ultrasound-guided fine needle cytology",
+          "hi": "अल्ट्रासाउंड-निर्देशित FNAC जाँच"
+        },
+        {
+          "en": "Trial of two weeks oral antibiotics",
+          "hi": "दो सप्ताह मौखिक एंटीबायोटिक आज़माना"
+        },
+        {
+          "en": "Plain lateral soft-tissue neck X-ray",
+          "hi": "गर्दन का सादा पार्श्व सॉफ्ट-टिशू X-ray"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Fine needle aspiration cytology (ideally ultrasound-guided) provides rapid tissue diagnosis while preserving surgical planes. Premature open excisional biopsy (the nearest wrong tissue test) risks scarring, altered lymphatics and seeding of metastatic carcinoma.",
+        "hi": "अल्ट्रासाउंड-निर्देशित FNAC ऊतक की परतें सुरक्षित रखते हुए तेज़ी से कोशिका निदान देती है। समयपूर्व खुली बायोप्सी (निकटतम गलत ऊतक विकल्प) निशान व कैंसर फैलाव का जोखिम बढ़ाती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which imaging study best evaluates skull-base invasion and perineural spread from a nasopharyngeal tumour?",
+        "hi": "नेज़ोफ़ैरिंजियल ट्यूमर से स्कल बेस आक्रमण और नसों के सहारे फैलाव देखने के लिए कौन-सी जाँच सबसे अच्छी है?"
+      },
+      "o": [
+        {
+          "en": "Submentovertical plain skull radiograph",
+          "hi": "सादा सबमेंटोवर्टिकल स्कल X-ray"
+        },
+        {
+          "en": "High-resolution ultrasound of the neck",
+          "hi": "गर्दन का हाई-रिज़ॉल्यूशन अल्ट्रासाउंड"
+        },
+        {
+          "en": "Non-contrast CT of paranasal sinuses",
+          "hi": "पैरानेज़ल साइनस का बिना कॉन्ट्रास्ट CT"
+        },
+        {
+          "en": "Contrast-enhanced MRI of skull base",
+          "hi": "स्कल बेस का कॉन्ट्रास्ट-एन्हांस्ड MRI"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Contrast-enhanced MRI gives superior soft-tissue, bone-marrow and perineural resolution for nasopharyngeal malignancy and intracranial extension. Non-contrast sinus CT (the nearest wrong cross-sectional option) defines cortical bone better than soft-tissue or nerve spread.",
+        "hi": "कॉन्ट्रास्ट MRI नेज़ोफ़ैरिंजियल कैंसर में नरम ऊतक, मज्जा और नसों के सहारे फैलाव को सबसे स्पष्ट दिखाता है। बिना कॉन्ट्रास्ट CT (निकटतम गलत विकल्प) हड्डी बेहतर दिखाता है, नरम ऊतक विस्तार नहीं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "sinuses"
+  },
+  "glossary": [
+    "en1-fnac"
+  ],
+  "sources": [
+    "Hagiwara M et al. ACR Appropriateness Criteria Sinonasal Disease: 2021 Update. J Am Coll Radiol (2022). https://pubmed.ncbi.nlm.nih.gov/35550800/",
+    "Aulino JM et al. ACR Appropriateness Criteria Neck Mass-Adenopathy. J Am Coll Radiol (2019). https://pubmed.ncbi.nlm.nih.gov/31054741/",
+    "Pynnonen MA et al. Clinical Practice Guideline: Evaluation of the Neck Mass in Adults Executive Summary. Otolaryngol Head Neck Surg (2017). https://pubmed.ncbi.nlm.nih.gov/28891424/",
+    "StatPearls: Fine Needle Aspiration (2022). https://www.ncbi.nlm.nih.gov/books/NBK557486/"
+  ]
+}

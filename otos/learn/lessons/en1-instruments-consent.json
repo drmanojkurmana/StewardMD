@@ -1,0 +1,262 @@
+{
+  "id": "en1-instruments-consent",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Core theatre instrument names by ENT operation (nose, ear, throat) aligned with NMC CBME 2024 EN2.7 and EN2.9",
+      "Operation-specific consent risks (e.g. tonsillectomy secondary bleed, septoplasty perforation/saddle nose, ear surgery facial palsy/SNHL/taste, tracheostomy tube displacement) against hospital consent forms"
+    ]
+  },
+  "competencies": [
+    "EN2.7",
+    "EN2.9"
+  ],
+  "title": {
+    "en": "Common ENT operations: instruments and consent",
+    "hi": "आम ENT ऑपरेशन: यंत्र और सहमति"
+  },
+  "idea": {
+    "en": "Every common ENT operation relies on a recognisable set of instruments and a specific consent conversation covering diagnosis, plain-language steps, alternatives (including no surgery) and material risks. A signature without understanding is never valid informed consent.",
+    "hi": "हर आम ENT ऑपरेशन में एक विशिष्ट यंत्र-समूह और स्पष्ट सहमति संवाद शामिल होता है जिसमें निदान, सरल शब्दों में प्रक्रिया, विकल्प (सर्जरी न करना सहित) और मुख्य जोखिम बताए जाते हैं। बिना समझ के किया गया हस्ताक्षर वैध सहमति नहीं है।"
+  },
+  "see": {
+    "diagram": "diagrams/en1-instruments-consent.svg",
+    "w": 960,
+    "h": 600,
+    "alt": {
+      "en": "Six core ENT instruments arranged left to right on a dark surgical tray without text: Thudichum nasal speculum, tapered aural speculum, angled suction cannula with thumb port, flat wooden tongue depressor, bayonet myringotomy knife and bayonet-angled nasal dressing forceps.",
+      "hi": "गहरे सर्जिकल ट्रे पर बाएँ से दाएँ बिना पाठ रखे छह मुख्य ENT यंत्र: थ्यूडिचम नेज़ल स्पेकुलम, शंक्वाकार ऑरल स्पेकुलम, थंब-पोर्ट वाली मुड़ी सक्शन कैनुला, लकड़ी का टंग डिप्रेसर, बैयोनेट मायरिंगोटॉमी चाकू और मुड़ी हुई नेज़ल ड्रेसिंग चिमटी।"
+    },
+    "caption": {
+      "en": "Core outpatient and theatre tray: nasal speculum, aural speculum, Zoellner suction cannula, tongue depressor, myringotomy knife and Tilley dressing forceps.",
+      "hi": "मुख्य बाह्य-रोगी व थिएटर ट्रे: नेज़ल स्पेकुलम, ऑरल स्पेकुलम, ज़ोलनर सक्शन कैनुला, टंग डिप्रेसर, मायरिंगोटॉमी चाकू और टिली ड्रेसिंग चिमटी।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.144,
+        "y": 0.48,
+        "label": {
+          "en": "Thudichum nasal speculum",
+          "hi": "थ्यूडिचम नेज़ल स्पेकुलम"
+        },
+        "note": {
+          "en": "Spring-loaded two-blade speculum used in anterior rhinoscopy, packing and septal surgery. Open gently without compressing the septum.",
+          "hi": "एंटीरियर राइनोस्कोपी, पैकिंग व सेप्टल सर्जरी में प्रयुक्त दो-ब्लेड स्पेकुलम। सेप्टम दबाए बिना धीरे खोलें।"
+        }
+      },
+      {
+        "x": 0.288,
+        "y": 0.5,
+        "label": {
+          "en": "Aural speculum",
+          "hi": "ऑरल स्पेकुलम"
+        },
+        "note": {
+          "en": "Tapered funnel paired with the ear microscope for wax removal, myringotomy and grommet insertion. Choose the widest comfortable size.",
+          "hi": "मैल सफाई, मायरिंगोटॉमी व ग्रोमेट डालने में माइक्रोस्कोप के साथ प्रयुक्त फनल। आरामदायक सबसे बड़ा आकार चुनें।"
+        }
+      },
+      {
+        "x": 0.425,
+        "y": 0.45,
+        "label": {
+          "en": "Suction cannula (Zoellner)",
+          "hi": "सक्शन कैनुला (ज़ोलनर)"
+        },
+        "note": {
+          "en": "Angled suction with a finger control hole keeps the ear canal and middle ear dry without obscuring the microscope view.",
+          "hi": "उँगली नियंत्रण छेद वाली मुड़ी नली जो माइक्रोस्कोप का दृश्य बाधित किए बिना कान की नली साफ़ रखती है।"
+        }
+      },
+      {
+        "x": 0.571,
+        "y": 0.5,
+        "label": {
+          "en": "Tongue depressor",
+          "hi": "टंग डिप्रेसर"
+        },
+        "note": {
+          "en": "Flattens the anterior two-thirds of the tongue for throat inspection; in tonsillectomy theatre a Boyle-Davis mouth gag provides continuous retraction.",
+          "hi": "गला देखने हेतु जीभ के अगले दो-तिहाई हिस्से को दबाता है; टॉन्सिलेक्टॉमी थिएटर में बॉयल-डेविस माउथ गैग लगातार जगह खुली रखता है।"
+        }
+      },
+      {
+        "x": 0.71,
+        "y": 0.52,
+        "label": {
+          "en": "Myringotomy knife",
+          "hi": "मायरिंगोटॉमी चाकू"
+        },
+        "note": {
+          "en": "Fine bayonet-angled blade for a controlled incision in the anteroinferior or posteroinferior drum quadrant, away from the ossicles.",
+          "hi": "अस्थिकाओं से दूर आगे-नीचे या पीछे-नीचे चौथाई हिस्से में नियंत्रित चीरे हेतु बारीक मुड़ा हुआ ब्लेड।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Nose trays by operation: Septoplasty uses a Killian nasal speculum, Freer elevator, Ballenger swivel knife (or straight scissors) and Tilley forceps. FESS uses rigid 0-degree and 30-degree endoscopes, microdebrider, Blakesley through-cutting forceps and sickle knife. Closed nasal bone reduction uses Walsham forceps (nasal bones), Asch forceps (septum) and an external splint.",
+        "hi": "नाक ऑपरेशन की ट्रे: सेप्टोप्लास्टी में किलियन (Killian) स्पेकुलम, फ़्रीयर एलिवेटर, बैलेंजर नाइफ़/कैंची व टिली चिमटी। FESS में कठोर 0 व 30 डिग्री एंडोस्कोप, माइक्रोडब्राइडर, ब्लेकस्ली थ्रू-कटिंग चिमटी व सिकल नाइफ़। नाक की हड्डी सीधी करने में वाल्शम चिमटी (हड्डी), ऐश चिमटी (सेप्टम) व बाहरी स्प्लिंट लगते हैं।"
+      },
+      {
+        "en": "Ear trays by operation: Myringotomy uses aural speculum, Zoellner suction, myringotomy knife and grommet forceps. Tympanoplasty adds a Rosen needle, sickle knife, flap elevator, alligator forceps and graft-handling instruments. Mastoidectomy adds a self-retaining retractor (Mollison), high-speed otologic drill with cutting and diamond burrs and irrigation-suction.",
+        "hi": "कान ऑपरेशन की ट्रे: मायरिंगोटॉमी में ऑरल स्पेकुलम, ज़ोलनर सक्शन, मायरिंगोटॉमी चाकू व ग्रोमेट चिमटी। टिम्पैनोप्लास्टी में रोज़ेन नीडल, सिकल नाइफ़, फ़्लैप एलिवेटर व एलीगेटर चिमटी जुड़ते हैं। मैस्टॉइडेक्टॉमी में मोलिसन रिट्रैक्टर, कटिंग व डायमंड बर वाली ड्रिल और सिंचाई-सक्शन लगते हैं।"
+      },
+      {
+        "en": "Throat and airway trays: Adenotonsillectomy uses a Boyle-Davis mouth gag with Draffin bipods, Negus tonsil forceps, pillar retractor, snare or bipolar diathermy and St Clair Thomson adenoid curette. Airway/oesophageal foreign-body removal uses rigid laryngoscope, bronchoscope or oesophagoscope with optical grasping forceps. Tracheostomy uses scalpel, tracheal hook, cricoid hook, Trousseau dilator and cuffed tracheostomy tube with obturator.",
+        "hi": "गला व वायुमार्ग ट्रे: एडिनोटॉन्सिलेक्टॉमी में बॉयल-डेविस माउथ गैग, ड्राफ़िन बाइपॉड, नेगस चिमटी, स्नेयर या बाइपोलर और एडिनॉइड क्यूरेट। बाहरी वस्तु निकालने में कठोर लैरिंजोस्कोप, ब्रोंकोस्कोप या ईसोफ़ैगोस्कोप व ऑप्टिकल चिमटी। ट्रैकियोस्टॉमी में स्केलपल, ट्रैकियल हुक, क्रिकॉइड हुक, ट्रूसो डाइलेटर व ऑब्ट्यूरेटर सहित ट्यूब लगते हैं।"
+      },
+      {
+        "en": "Informed consent is a structured conversation with a patient (or parent/guardian for a minor) who has capacity, before sedation. Cover four pillars: diagnosis and purpose, plain-language steps and expected recovery, reasonable alternatives (including observation or non-surgical care), and material risks plus common side effects. Verify understanding with teach-back.",
+        "hi": "सूचित सहमति (informed consent) बेहोशी की दवा से पहले सक्षम मरीज़ (या नाबालिग हेतु अभिभावक) से की जाने वाली संरचित बातचीत है। चार स्तंभ बताएँ: निदान व उद्देश्य, सरल शब्दों में प्रक्रिया व सुधार, विकल्प (निगरानी या बिना सर्जरी इलाज सहित), और मुख्य जोखिम व आम दुष्प्रभाव। मरीज़ से दोहराने को कहकर समझ की पुष्टि करें।"
+      },
+      {
+        "en": "Know key material risks to name: Ear surgery (myringotomy: tube extrusion, otorrhoea, persistent perforation; tympanoplasty/mastoidectomy: graft failure, hearing loss or dead ear, tinnitus, dizziness, taste disturbance from chorda tympani, facial nerve weakness). Nose surgery (septoplasty/FESS: bleeding, infection, septal perforation, saddle nose, adhesion; FESS specifically: orbital haematoma, diplopia, CSF leak).",
+        "hi": "मुख्य जोखिम जिन्हें नाम लेकर बताना ज़रूरी है: कान सर्जरी (मायरिंगोटॉमी: ट्यूब निकलना, स्राव, स्थायी छिद्र; टिम्पैनोप्लास्टी/मैस्टॉइडेक्टॉमी: ग्राफ़्ट विफलता, बहरापन, टिनिटस, चक्कर, स्वाद बदलाव, चेहरे की कमज़ोरी)। नाक सर्जरी (सेप्टोप्लास्टी/FESS: रक्तस्राव, संक्रमण, सेप्टल छेद, सैडल नोज़; FESS में विशेषकर आँख में हीमेटोमा, दोहरा दिखना, CSF रिसाव)।"
+      },
+      {
+        "en": "Throat and airway consent risks: Adenotonsillectomy (pain, primary or secondary bleeding up to 2 weeks, tooth or lip injury, infection, temporary voice change); rigid endoscopy/foreign body removal (dental injury, mucosal tear, perforation, bleeding, airway compromise); tracheostomy (bleeding, pneumothorax, tube blockage or accidental decannulation, infection, tracheal stenosis, altered speech).",
+        "hi": "गला व वायुमार्ग जोखिम: एडिनोटॉन्सिलेक्टॉमी (दर्द, पहले या 2 सप्ताह के भीतर बाद का रक्तस्राव, दाँत/होंठ चोट, संक्रमण, अस्थायी आवाज़ बदलाव); कठोर एंडोस्कोपी/बाहरी वस्तु (दाँत चोट, म्यूकोसा फटना, छेद, रक्तस्राव, साँस की रुकावट); ट्रैकियोस्टॉमी (रक्तस्राव, न्यूमोथोरैक्स, ट्यूब जाम होना या निकल जाना, संक्रमण, श्वासनली संकरा होना, बोलने में बदलाव)।"
+      },
+      {
+        "en": "Complete the pre-operative safety check: verify correct patient, correct procedure and mark the correct side/site (especially right vs left ear or nostril), check allergies, bleeding disorders, anticoagulants, previous anaesthetic reactions and fasting status, and run the WHO Surgical Safety Checklist before induction.",
+        "hi": "ऑपरेशन से पहले सुरक्षा जाँच पूरी करें: सही मरीज़, सही प्रक्रिया और सही पक्ष पर निशान (खासकर दायाँ बनाम बायाँ कान या नथुना), एलर्जी, खून बहने के विकार, एंटीकोऐगुलेंट, पिछली बेहोशी समस्या व उपवास समय देखें, और बेहोश करने से पहले WHO सर्जिकल सुरक्षा जाँच सूची पूरी करें।"
+      }
+    ],
+    "analogy": {
+      "en": "Treat consent like a pilot's pre-flight brief: naming the route, the alternate landing options and the weather risks before take-off matters far more than handing over a clipboard.",
+      "hi": "सहमति को उड़ान से पहले पायलट की ब्रीफिंग समझें: केवल कागज़ पर दस्तखत लेने के बजाय रास्ता, वैकल्पिक विकल्प और जोखिम पहले साफ़ बताना अधिक ज़रूरी है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Mark the exact side (right or left ear) on the patient and consent form before any anaesthetic is given.",
+      "hi": "एनेस्थीसिया देने से पहले मरीज़ और सहमति फ़ॉर्म दोनों पर सही पक्ष (दायाँ या बायाँ कान) स्पष्ट चिह्नित करें।"
+    },
+    {
+      "en": "Always state the option of doing nothing (watchful waiting) alongside medical and surgical alternatives.",
+      "hi": "दवा और सर्जरी के विकल्पों के साथ कुछ न करने (निगरानी) का विकल्प हमेशा स्पष्ट बताएँ।"
+    },
+    {
+      "en": "Ask the patient to repeat the purpose and main risks in their own words (teach-back) before signing.",
+      "hi": "हस्ताक्षर से पहले मरीज़ से अपने शब्दों में उद्देश्य और मुख्य जोखिम दोहराने को कहें (teach-back)।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Pick up and name one instrument each from the nose (Walsham or Killian), ear (myringotomy knife or Rosen needle) and throat (Boyle-Davis gag or adenoid curette) trays during your posting.",
+      "hi": "अपनी पोस्टिंग के दौरान नाक (वाल्शम या किलियन), कान (मायरिंगोटॉमी चाकू या रोज़ेन नीडल) और गला (बॉयल-डेविस गैग या एडिनॉइड क्यूरेट) ट्रे से एक-एक यंत्र पहचानें।"
+    },
+    {
+      "en": "Practise a two-minute simulated consent conversation for tonsillectomy or tympanoplasty covering diagnosis, alternatives, bleeding/hearing/nerve risks and recovery.",
+      "hi": "टॉन्सिलेक्टॉमी या टिम्पैनोप्लास्टी हेतु दो मिनट का अभ्यास सहमति संवाद करें जिसमें निदान, विकल्प, रक्तस्राव/बहरापन/नस जोखिम और सुधार शामिल हों।"
+    }
+  ],
+  "remember": {
+    "en": "Know each operation's core instruments, mark the side before theatre, and build informed consent on capacity, plain-language steps, alternatives and material risks verified by teach-back.",
+    "hi": "हर ऑपरेशन के मुख्य यंत्र पहचानें, थिएटर से पहले पक्ष चिह्नित करें, और सहमति को क्षमता, सरल विवरण, विकल्प व मुख्य जोखिमों की दोहराव-पुष्टि (teach-back) पर आधारित रखें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which pair of instruments belongs specifically to closed nasal bone reduction for a displaced nasal fracture?",
+        "hi": "खिसके हुए नाक के फ़्रैक्चर की बंद रिडक्शन सर्जरी में कौन से यंत्र विशेष रूप से उपयोग होते हैं?"
+      },
+      "o": [
+        {
+          "en": "Walsham and Asch reduction forceps",
+          "hi": "वाल्शम और ऐश रिडक्शन चिमटी"
+        },
+        {
+          "en": "Boyle-Davis gag and Draffin bipods",
+          "hi": "बॉयल-डेविस गैग और ड्राफ़िन बाइपॉड"
+        },
+        {
+          "en": "Mollison retractor and diamond burr",
+          "hi": "मोलिसन रिट्रैक्टर और डायमंड बर"
+        },
+        {
+          "en": "Rosen needle and grommet forceps",
+          "hi": "रोज़ेन नीडल और ग्रोमेट चिमटी"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Walsham forceps disimpact and straighten the nasal bones, while Asch forceps straighten the fractured nasal septum. Boyle-Davis gag (the nearest wrong throat-tray pair) is used for tonsillectomy, Mollison retractor and burrs for mastoidectomy, and Rosen needle for tympanoplasty.",
+        "hi": "वाल्शम चिमटी नाक की हड्डी सीधी करती है और ऐश चिमटी टेढ़े सेप्टम को सीधा करती है। बॉयल-डेविस गैग (निकटतम गलत विकल्प) टॉन्सिलेक्टॉमी में, मोलिसन व बर मैस्टॉइडेक्टॉमी में और रोज़ेन नीडल टिम्पैनोप्लास्टी में लगते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Before elective functional endoscopic sinus surgery (FESS), which procedure-specific material risks must be discussed during consent?",
+        "hi": "चयनित FESS साइनस सर्जरी से पहले सहमति बातचीत में किन विशेष मुख्य जोखिमों पर चर्चा अनिवार्य है?"
+      },
+      "o": [
+        {
+          "en": "Facial nerve palsy and altered taste",
+          "hi": "फ़ेशियल नर्व कमज़ोरी व स्वाद बदलाव"
+        },
+        {
+          "en": "Orbital injury, bleeding and CSF leak",
+          "hi": "ऑर्बिटल चोट, रक्तस्राव व CSF रिसाव"
+        },
+        {
+          "en": "Pneumothorax and tracheal stenosis",
+          "hi": "न्यूमोथोरैक्स व श्वासनली संकरा होना"
+        },
+        {
+          "en": "Secondary bleed and persistent throat pain",
+          "hi": "बाद का रक्तस्राव व लगातार गला दर्द"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "The ethmoid and sphenoid sinuses lie directly beside the orbit and skull base, so bleeding, orbital injury (including diplopia or vision loss) and CSF leak are essential FESS consent risks. Facial nerve palsy and altered taste (the nearest wrong surgical risk set) belong to ear surgery, not sinus surgery.",
+        "hi": "एथमॉइड और स्फेनॉइड साइनस आँख के गड्ढे और स्कल बेस के ठीक पास हैं, इसलिए रक्तस्राव, ऑर्बिटल चोट व CSF रिसाव मुख्य FESS जोखिम हैं। फ़ेशियल नर्व कमज़ोरी व स्वाद बदलाव (निकटतम गलत विकल्प) कान सर्जरी के जोखिम हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient signs a septoplasty consent form but cannot state why the operation is being done or any major risk. What should you do next?",
+        "hi": "एक मरीज़ सेप्टोप्लास्टी सहमति फ़ॉर्म पर हस्ताक्षर कर देता है पर ऑपरेशन का उद्देश्य या कोई बड़ा जोखिम नहीं बता पाता। अगला कदम क्या होगा?"
+      },
+      "o": [
+        {
+          "en": "Proceed because the signature is valid",
+          "hi": "हस्ताक्षर वैध मानकर आगे बढ़ जाएँ"
+        },
+        {
+          "en": "Ask the theatre nurse to countersign it",
+          "hi": "थिएटर नर्स से प्रति-हस्ताक्षर कराएँ"
+        },
+        {
+          "en": "Pause and re-explain in plain language",
+          "hi": "रुकें और सरल भाषा में फिर समझाएँ"
+        },
+        {
+          "en": "Wait until after sedation to clarify",
+          "hi": "बेहोशी के बाद स्पष्ट करने का इंतज़ार करें"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Valid informed consent requires capacity, understanding and voluntariness; a signature alone does not satisfy this. Pause, explain plainly (with an interpreter if needed) and verify understanding before proceeding. Asking a nurse to countersign (the nearest wrong admin option) does not fix missing understanding.",
+        "hi": "वैध सहमति के लिए क्षमता, समझ और स्वेच्छा आवश्यक है; केवल हस्ताक्षर पर्याप्त नहीं। रुककर सरल शब्दों में फिर समझाएँ (ज़रूरत हो तो दुभाषिए के साथ) और पुष्टि करें। नर्स से प्रति-हस्ताक्षर (निकटतम गलत विकल्प) समझ की कमी पूरी नहीं करता।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "middle-ear"
+  },
+  "glossary": [],
+  "sources": [
+    "StatPearls: Informed Consent (2024). https://www.ncbi.nlm.nih.gov/books/NBK430827/",
+    "World Health Organization: Safe Surgery and Surgical Safety Checklist (2009). https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery"
+  ]
+}

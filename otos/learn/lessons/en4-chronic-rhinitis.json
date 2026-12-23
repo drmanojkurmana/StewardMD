@@ -1,0 +1,252 @@
+{
+  "id": "en4-chronic-rhinitis",
+  "unit": "en4",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Vasomotor (non-allergic) rhinitis triggers, negative IgE testing, intranasal ipratropium for watery rhinorrhoea and refractory options",
+      "Rhinitis medicamentosa decongestant limit (3 to 5 days max, matching en4-rhinitis lesson)",
+      "Primary atrophic rhinitis (Klebsiella ozaenae, merciful anosmia, no intranasal steroids, alkaline irrigation, modified Young's operation)"
+    ]
+  },
+  "competencies": ["EN4.25", "EN4.26"],
+  "title": {
+    "en": "Vasomotor, chronic and atrophic rhinitis",
+    "hi": "वासोमोटर, क्रोनिक और एट्रॉफ़िक राइनाइटिस"
+  },
+  "idea": {
+    "en": "Not every persistent blocked or runny nose is allergic rhinitis. Vasomotor rhinitis reacts to physical triggers without IgE allergy, rhinitis medicamentosa follows prolonged decongestant sprays, and atrophic rhinitis leaves a wide, crusted, foul-smelling cavity that needs irrigation rather than steroid sprays.",
+    "hi": "हर लगातार बंद या बहती नाक एलर्जिक राइनाइटिस नहीं होती। वासोमोटर राइनाइटिस बिना IgE एलर्जी के भौतिक ट्रिगर्स से भड़कता है, राइनाइटिस मेडिकामेंटोसा लंबे डीकन्जेस्टेंट स्प्रे से होता है, और एट्रॉफ़िक राइनाइटिस में चौड़ी पपड़ीदार बदबूदार गुहा मिलती है जिसका इलाज स्टेरॉयड नहीं, सिंचाई है।"
+  },
+  "see": {
+    "img": "learn/media/en4-chronic-rhinitis.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Sagittal anatomical illustration of atrophic rhinitis showing shrunken pale middle and inferior turbinates, thick greenish-yellow foul crusts coating the mucosa and an abnormally roomy nasal cavity.",
+      "hi": "एट्रॉफ़िक राइनाइटिस का सैजिटल चित्र जिसमें सिकुड़े हल्के मिडिल व इंफीरियर टर्बिनेट, झिल्ली पर चिपकी मोटी हरी-पीली बदबूदार पपड़ी और असामान्य रूप से चौड़ी नाक गुहा दिख रही है।"
+    },
+    "caption": {
+      "en": "Atrophic rhinitis produces shrunken turbinates, a cavernous cavity and thick green crusts. Patients still feel blocked because airflow receptors fail.",
+      "hi": "एट्रॉफ़िक राइनाइटिस में टर्बिनेट सिकुड़ जाते हैं, गुहा बहुत चौड़ी हो जाती है और हरी पपड़ी जम जाती है। हवा महसूस करने वाले रिसेप्टर नष्ट होने से मरीज़ फिर भी नाक बंद महसूस करता है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.45,
+        "y": 0.47,
+        "label": {
+          "en": "Atrophic middle turbinate",
+          "hi": "सिकुड़ा मिडिल टर्बिनेट"
+        },
+        "note": {
+          "en": "Shrinking mucosa and turbinate bone destroy warming and humidifying function, driving chronic dryness and crust formation.",
+          "hi": "झिल्ली व हड्डी सिकुड़ने से नाक की नमी व गर्माहट बनाने की क्षमता चली जाती है, जिससे सूखापन व पपड़ी बनती है।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.66,
+        "label": {
+          "en": "Atrophic inferior turbinate",
+          "hi": "सिकुड़ा इंफीरियर टर्बिनेट"
+        },
+        "note": {
+          "en": "Classically pale and thinned compared with the pink or bluish swollen turbinates of allergic rhinitis.",
+          "hi": "एलर्जिक राइनाइटिस के फूले नीले-हल्के टर्बिनेट के विपरीत यह पतला और हल्के रंग का हो जाता है।"
+        }
+      },
+      {
+        "x": 0.31,
+        "y": 0.58,
+        "label": {
+          "en": "Green foul crusts",
+          "hi": "हरी बदबूदार पपड़ी"
+        },
+        "note": {
+          "en": "Dried secretions colonised by bacteria such as Klebsiella ozaenae cause offensive odour (ozaena) and bleed when picked.",
+          "hi": "सूखे स्राव में Klebsiella ozaenae जैसे जीवाणु बसने से तेज़ बदबू (ozaena) आती है और खुरचने पर ख़ून निकलता है।"
+        }
+      },
+      {
+        "x": 0.4,
+        "y": 0.59,
+        "label": {
+          "en": "Roomy nasal cavity",
+          "hi": "चौड़ी नाक गुहा"
+        },
+        "note": {
+          "en": "Despite this cavernous airway, patients report paradoxical nasal obstruction because sensory airflow cues are lost.",
+          "hi": "इतने चौड़े रास्ते के बावजूद मरीज़ को नाक बंद लगती है क्योंकि हवा के बहाव को महसूस करने वाले संकेत ख़त्म हो जाते हैं।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Allergic rhinitis (covered in the previous lesson) shows itch, sneezing bursts and IgE sensitisation. Acute infectious rhinitis is usually viral and resolves within 7 to 10 days with supportive care; chronic rhinitis persists for weeks to months and calls for matching the subtype before repeating antibiotics.",
+        "hi": "एलर्जिक राइनाइटिस (पिछले पाठ में विस्तृत) में खुजली, छींकें और IgE संवेदनशीलता मिलती है। एक्यूट संक्रामक राइनाइटिस प्रायः वायरल होता है और 7 से 10 दिन में सहायक देखभाल से ठीक हो जाता है; क्रोनिक राइनाइटिस हफ़्तों से महीनों चलता है और बार-बार एंटीबायोटिक देने से पहले प्रकार पहचानना ज़रूरी है।"
+      },
+      {
+        "en": "Vasomotor (idiopathic non-allergic) rhinitis accounts for most non-allergic cases. It reflects autonomic imbalance and sensory hyper-reactivity triggered by cold air, temperature or humidity shifts, strong perfumes, smoke, spicy food or alcohol. Patients have bilateral congestion and watery rhinorrhoea without intense itch, and allergy skin or IgE tests are negative.",
+        "hi": "वासोमोटर (अज्ञात गैर-एलर्जिक) राइनाइटिस अधिकतर गैर-एलर्जिक मामले बनाता है। यह ठंडी हवा, मौसम/नमी बदलाव, तेज़ इत्र, धुआँ, मसालेदार भोजन या शराब से स्वायत्त तंत्रिका अतिसक्रियता के कारण होता है। इसमें खुजली के बिना दोनों ओर बंद नाक व पानी जैसा स्राव होता है और एलर्जी जाँच ऋणात्मक रहती है।"
+      },
+      {
+        "en": "Manage vasomotor rhinitis with trigger avoidance and saline irrigation first, then intranasal corticosteroid or intranasal antihistamine (azelastine). Add intranasal ipratropium bromide when profuse watery rhinorrhoea dominates. Oral antihistamines help little; specialist options for refractory disease include intranasal capsaicin or posterior nasal nerve ablation.",
+        "hi": "वासोमोटर राइनाइटिस में पहले ट्रिगर बचाव और सेलाइन सिंचाई करें, फिर इंट्रानेज़ल स्टेरॉयड या नेज़ल एंटीहिस्टामाइन (एज़ेलास्टाइन) दें। अधिक पानी जैसे स्राव में नेज़ल आइप्रेट्रोपियम ब्रोमाइड जोड़ें। खाने वाली एंटीहिस्टामाइन कम असर करती हैं; जिद्दी मामलों में विशेषज्ञ कैप्साइसिन या पोस्टीरियर नेज़ल नर्व एब्लेशन विचारते हैं।"
+      },
+      {
+        "en": "Other chronic rhinitis causes include occupational dust and fumes, tobacco smoke, hormonal shifts (pregnancy rhinitis, hypothyroidism) and drug-induced rhinitis. Always ask specifically how long a patient has used topical decongestant sprays (xylometazoline or oxymetazoline).",
+        "hi": "अन्य क्रोनिक राइनाइटिस कारणों में कार्यस्थल की धूल-धुआँ, धूम्रपान, हार्मोन बदलाव (गर्भावस्था राइनाइटिस, हाइपोथायरॉइडिज़्म) और दवाएँ शामिल हैं। हर मरीज़ से स्पष्ट पूछें कि वे टॉपिकल डीकन्जेस्टेंट स्प्रे (ज़ाइलोमेटाज़ोलिन या ऑक्सीमेटाज़ोलिन) कितने समय से डाल रहे हैं।"
+      },
+      {
+        "en": "Rhinitis medicamentosa is rebound mucosal swelling caused by topical decongestant use beyond 3 to 5 days. Stop the spray, bridge withdrawal with saline irrigation and an intranasal corticosteroid, and warn the patient that blockage may briefly worsen for 1 to 2 weeks before clearing.",
+        "hi": "राइनाइटिस मेडिकामेंटोसा 3 से 5 दिन से अधिक टॉपिकल डीकन्जेस्टेंट उपयोग से होने वाली रिबाउंड सूजन है। स्प्रे बंद करें, सेलाइन सिंचाई और इंट्रानेज़ल स्टेरॉयड से सहारा दें, और समझाएँ कि सुधार से पहले 1 से 2 हफ़्ते रुकावट अस्थायी रूप से बढ़ सकती है।"
+      },
+      {
+        "en": "Atrophic rhinitis causes progressive wasting of mucosa, glands and turbinate bone, replacing ciliated epithelium with squamous epithelium. Primary disease (often young adults in warmer climates) is linked with Klebsiella ozaenae colonisation. Secondary disease follows excessive turbinate surgery, trauma, radiation or granulomatous infection (such as syphilis, TB or leprosy).",
+        "hi": "एट्रॉफ़िक राइनाइटिस में झिल्ली, ग्रंथियाँ और टर्बिनेट हड्डी धीरे-धीरे सिकुड़ जाती हैं और सिलिया वाली झिल्ली स्क्वैमस झिल्ली में बदल जाती है। प्राथमिक रोग (अक्सर गर्म क्षेत्रों में युवा वयस्क) Klebsiella ozaenae से जुड़ा होता है। द्वितीयक रोग अत्यधिक टर्बिनेट सर्जरी, चोट, विकिरण या ग्रैनुलोमैटस संक्रमण (सिफ़िलिस, TB, कुष्ठ) के बाद होता है।"
+      },
+      {
+        "en": "Classic triad of atrophic rhinitis: roomy nasal cavity, thick greenish-yellow foul crusts and anosmia. Because patients lose their sense of smell, they do not notice the putrid odour (ozaena) that others smell, called merciful anosmia. Paradoxical nasal blockage and crust-related bleeding are common. Obtain bacterial culture and check syphilis serology or biopsy when secondary or unilateral disease is suspected.",
+        "hi": "एट्रॉफ़िक राइनाइटिस का क्लासिक त्रय: चौड़ी गुहा, मोटी हरी-पीली बदबूदार पपड़ी और गंध न आना। गंध खोने के कारण मरीज़ स्वयं उस तेज़ बदबू (ozaena) को महसूस नहीं करता जिसे दूसरे सूँघ लेते हैं; इसे मर्सीफ़ुल एनोस्मिया (merciful anosmia) कहते हैं। विरोधाभासी बंद नाक और पपड़ी हटने पर ख़ून आम है। कल्चर कराएँ और द्वितीयक या एकतरफ़ा संदेह होने पर सिफ़िलिस सीरोलॉजी व बायोप्सी लें।"
+      },
+      {
+        "en": "There is no definitive medical cure for atrophic rhinitis; care focuses on keeping the nose clean and moist: daily warm alkaline or saline nasal douching, gentle crust removal, moisturising drops and room humidification. Avoid intranasal steroids and decongestants because they worsen dryness and atrophy. Use culture-guided antibiotics for secondary bacterial flares; modified Young's operation (partial vestibular closure to halt drying airflow) is reserved for severe refractory cases.",
+        "hi": "एट्रॉफ़िक राइनाइटिस का स्थायी दवा इलाज नहीं है; प्रबंधन नाक साफ़ व नम रखने पर आधारित है: रोज़ाना हल्की गर्म क्षारीय या सेलाइन धुलाई, कोमलता से पपड़ी हटाना, नमी वाली बूँदें और कमरे में नमी। इंट्रानेज़ल स्टेरॉयड व डीकन्जेस्टेंट से बचें क्योंकि ये सूखापन बढ़ाते हैं। द्वितीयक संक्रमण में कल्चर आधारित एंटीबायोटिक दें; गंभीर जिद्दी मामलों में मॉडिफ़ाइड यंग ऑपरेशन (सूखी हवा रोकने हेतु नथुने आंशिक बंद करना) किया जाता है।"
+      }
+    ],
+    "analogy": {
+      "en": "Vasomotor rhinitis is a hair-trigger sprinkler set off by steam or perfume, while atrophic rhinitis is dry cracked soil whose moisture layer has washed away: one needs calmer triggers, the other needs regular irrigation.",
+      "hi": "वासोमोटर राइनाइटिस भाप या इत्र से तुरंत चालू होने वाला स्प्रिंकलर है, जबकि एट्रॉफ़िक राइनाइटिस सूखी फटी मिट्टी है जिसकी नमी ख़त्म हो गई: एक को शांत ट्रिगर चाहिए, दूसरे को नियमित सिंचाई।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Always ask chronic-rhinitis patients for the exact brand and duration of nose drops; weeks of decongestant spray explain rebound congestion.",
+      "hi": "क्रोनिक राइनाइटिस के हर मरीज़ से नाक की बूँद का नाम और अवधि पूछें; हफ़्तों से चल रहा डीकन्जेस्टेंट स्प्रे रिबाउंड बंद नाक समझा देता है।"
+    },
+    {
+      "en": "Clear watery drip provoked within minutes by cold air, spicy food or perfume with negative allergy tests points to vasomotor rhinitis.",
+      "hi": "ठंडी हवा, मसालेदार खाने या इत्र से मिनटों में पानी जैसा स्राव और ऋणात्मक एलर्जी जाँच वासोमोटर राइनाइटिस दर्शाती है।"
+    },
+    {
+      "en": "A wide pale cavity lined by foul green crusts in a patient who cannot smell the odour points strongly to atrophic rhinitis.",
+      "hi": "जिस मरीज़ को बदबू न आए उसकी चौड़ी हल्की नाक में हरी बदबूदार पपड़ी दिखे तो एट्रॉफ़िक राइनाइटिस सोचें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Ask a consenting patient with non-allergic rhinitis to keep a 2-week diary of triggers (cold air, fumes, foods) and symptom timing.",
+      "hi": "सहमति वाले गैर-एलर्जिक राइनाइटिस मरीज़ को 2 हफ़्ते की डायरी रखने को कहें जिसमें ट्रिगर (ठंडी हवा, धुआँ, भोजन) और लक्षण दर्ज हों।"
+    },
+    {
+      "en": "Practise explaining gentle daily saline irrigation (without forceful crust picking) to a patient with atrophic rhinitis.",
+      "hi": "एट्रॉफ़िक राइनाइटिस के मरीज़ को ज़ोर से पपड़ी नोचे बिना रोज़ाना हल्की सेलाइन सिंचाई समझाने का अभ्यास करें।"
+    }
+  ],
+  "remember": {
+    "en": "Trigger-driven watery block with negative IgE is vasomotor rhinitis (use saline, INCS or ipratropium); rebound after >3 to 5 days of decongestant is medicamentosa; wide nose with foul green crusts and merciful anosmia is atrophic rhinitis (irrigate, avoid steroids).",
+    "hi": "ऋणात्मक IgE के साथ ट्रिगर चलित पानी जैसा स्राव वासोमोटर राइनाइटिस है (सेलाइन, नेज़ल स्टेरॉयड या आइप्रेट्रोपियम); 3 से 5 दिन बाद डीकन्जेस्टेंट से रिबाउंड मेडिकामेंटोसा है; चौड़ी गुहा, हरी पपड़ी और मर्सीफ़ुल एनोस्मिया एट्रॉफ़िक राइनाइटिस है (सिंचाई करें, स्टेरॉयड न दें)।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 29-year-old woman gets bilateral watery rhinorrhoea and blockage minutes after cold air or strong perfume, without itching. Skin-prick tests are negative. What is the diagnosis?",
+        "hi": "29 वर्षीय महिला को ठंडी हवा या तेज़ इत्र के कुछ मिनटों बाद बिना खुजली दोनों तरफ़ पानी जैसा स्राव और बंद नाक होती है। स्किन-प्रिक जाँच ऋणात्मक है। निदान क्या है?"
+      },
+      "o": [
+        {
+          "en": "Persistent allergic rhinitis",
+          "hi": "लगातार एलर्जिक राइनाइटिस"
+        },
+        {
+          "en": "Primary atrophic rhinitis",
+          "hi": "प्राथमिक एट्रॉफ़िक राइनाइटिस"
+        },
+        {
+          "en": "Vasomotor (idiopathic) rhinitis",
+          "hi": "वासोमोटर (इडियोपैथिक) राइनाइटिस"
+        },
+        {
+          "en": "Rhinitis medicamentosa rebound",
+          "hi": "राइनाइटिस मेडिकामेंटोसा रिबाउंड"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Physical and irritant triggers causing watery rhinorrhoea and congestion without itching or IgE sensitisation define vasomotor rhinitis. Persistent allergic rhinitis (nearest wrong bilateral watery option) typically includes itching, sneezing bursts and positive skin-prick or specific IgE testing.",
+        "hi": "खुजली या IgE संवेदनशीलता के बिना भौतिक ट्रिगर से पानी जैसा स्राव व अवरोध वासोमोटर राइनाइटिस की पहचान है। एलर्जिक राइनाइटिस (निकटतम गलत विकल्प) में खुजली, छींकें और धनात्मक स्किन-प्रिक या IgE जाँच मिलती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 34-year-old man has used xylometazoline spray daily for 3 months and now feels worse blockage whenever it wears off. Best management?",
+        "hi": "34 वर्षीय पुरुष 3 महीने से रोज़ाना ज़ाइलोमेटाज़ोलिन स्प्रे डाल रहा है और असर उतरने पर नाक और ज़्यादा बंद होती है। सही प्रबंधन क्या है?"
+      },
+      "o": [
+        {
+          "en": "Double spray dose twice daily",
+          "hi": "स्प्रे की ख़ुराक दिन में दो बार दुगुनी"
+        },
+        {
+          "en": "Stop spray; saline and INCS bridge",
+          "hi": "स्प्रे रोकें; सेलाइन व नेज़ल स्टेरॉयड दें"
+        },
+        {
+          "en": "Oral amoxicillin for 14 days",
+          "hi": "14 दिन मौखिक एमोक्सिसिलिन दें"
+        },
+        {
+          "en": "Perform modified Young procedure",
+          "hi": "मॉडिफ़ाइड यंग ऑपरेशन तुरंत करें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "This is rhinitis medicamentosa from topical decongestant overuse beyond 3 to 5 days. Stop the spray and bridge withdrawal with saline irrigation and an intranasal corticosteroid. Escalating the decongestant (nearest wrong spray choice) worsens rebound mucosal swelling.",
+        "hi": "यह 3 से 5 दिन से अधिक डीकन्जेस्टेंट उपयोग से हुआ राइनाइटिस मेडिकामेंटोसा है। स्प्रे बंद कर सेलाइन सिंचाई व नेज़ल स्टेरॉयड से सहारा दें। स्प्रे की ख़ुराक बढ़ाना (निकटतम गलत विकल्प) रिबाउंड सूजन को और बिगाड़ता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A young woman feels her nose is blocked yet rhinoscopy shows wide cavities, shrunken pale turbinates and thick green foul crusts. Which treatment should be avoided?",
+        "hi": "युवती को नाक बंद लगती है पर राइनोस्कोपी में चौड़ी गुहा, सिकुड़े हल्के टर्बिनेट और हरी बदबूदार पपड़ी दिखती है। किस इलाज से बचना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Daily warm alkaline saline douching",
+          "hi": "रोज़ाना गर्म क्षारीय सेलाइन धुलाई"
+        },
+        {
+          "en": "Regular room-air humidification",
+          "hi": "नियमित कमरे की हवा में नमी रखना"
+        },
+        {
+          "en": "Long-term intranasal steroid spray",
+          "hi": "लंबे समय का नेज़ल स्टेरॉयड स्प्रे"
+        },
+        {
+          "en": "Culture-guided flare antibiotics",
+          "hi": "कल्चर आधारित संक्रमण एंटीबायोटिक"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "This is atrophic rhinitis. Intranasal corticosteroids (and decongestants) worsen mucosal dryness and atrophy and must be avoided. Alkaline saline douching (nearest contrasting nasal therapy) is the mainstay of symptom relief.",
+        "hi": "यह एट्रॉफ़िक राइनाइटिस है। नेज़ल स्टेरॉयड (और डीकन्जेस्टेंट) सूखापन व झिल्ली क्षरण बढ़ाते हैं, इसलिए इनसे बचना चाहिए। क्षारीय सेलाइन धुलाई (निकटतम विपरीत विकल्प) लक्षण आराम का मुख्य आधार है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "nose-septum"
+  },
+  "glossary": [],
+  "sources": [
+    "Aldawas G, Bhat IN. Vasomotor Rhinitis: Current Concepts and Emerging Therapies. Cureus 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12570286/",
+    "Numminen J. Atrophic rhinitis and ozaena. EBM Guidelines, Duodecim (2023, updated 2024). https://www.ebm-guidelines.com/dtk/ebmaz/avaa?p_artikkeli=ebm00862"
+  ]
+}

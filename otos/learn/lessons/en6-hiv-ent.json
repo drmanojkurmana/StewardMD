@@ -1,0 +1,250 @@
+{
+  "id": "en6-hiv-ent",
+  "unit": "en6",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Oral candidiasis scrapes off leaving an erythematous base; oral hairy leukoplakia (EBV-driven, lateral tongue) does not scrape off and is not premalignant",
+      "CD4 threshold <200 cells/mm3 marks severe immunosuppression and markedly increases opportunistic oral/ENT lesions (candidiasis, necrotising periodontal disease, Kaposi sarcoma, lymphomas)",
+      "Persistent or asymmetric cervical lymphadenopathy in HIV requires tissue biopsy to exclude TB lymphadenitis and lymphoma rather than assuming reactive HIV lymphadenopathy",
+      "Opt-out/consent-based HIV testing and prompt antiretroviral therapy (ART) referral; never manage recurrent oral thrush alone without investigating underlying cause"
+    ]
+  },
+  "competencies": ["EN4.46"],
+  "title": {
+    "en": "HIV in the ear, nose and throat",
+    "hi": "कान, नाक और गले में HIV के लक्षण"
+  },
+  "idea": {
+    "en": "HIV shows up in ENT as patterns of low immunity rather than one single sign: oral thrush that wipes off, lateral-tongue hairy leukoplakia that does not, stubborn sinus or ear infection, and neck nodes that need biopsy to rule out TB or lymphoma.",
+    "hi": "HIV में ENT का कोई एक निश्चित निशान नहीं होता, बल्कि कम प्रतिरक्षा के पैटर्न दिखते हैं: पुछ जाने वाला मुँह का छाला (thrush), न पुछने वाला हेयरी ल्यूकोप्लाकिया, बार-बार होने वाले साइनस व कान संक्रमण, और गर्दन की गाँठें जिनमें TB या लिम्फ़ोमा बाहर करने के लिए बायोप्सी ज़रूरी है।"
+  },
+  "see": {
+    "img": "learn/media/en6-hiv-ent.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Clinical illustration of an open mouth showing creamy white pseudomembranous candidiasis plaques on the tongue dorsum, a wiped patch revealing a raw erythematous bleeding base, a 10% KOH / PAS microscopy inset showing Candida pseudohyphae, and a note listing inhaled corticosteroids, broad-spectrum antibiotics, diabetes mellitus and HIV among predispositions.",
+      "hi": "खुले मुँह का चित्र जिसमें जीभ पर मलाई जैसे सफ़ेद कैंडिडियासिस प्लाक, पोंछे गए हिस्से में लाल सतह, कोने में 10% KOH/PAS माइक्रोस्कोपी जिसमें कैंडिडा स्यूडोहाइफ़ी दिख रहे हैं, और कारणों की सूची में स्टेरॉइड, एंटीबायोटिक, मधुमेह व HIV लिखे हैं।"
+    },
+    "caption": {
+      "en": "Pseudomembranous oral candidiasis: wipes off to a red base. In an adult without a local trigger, look for systemic immunosuppression including HIV.",
+      "hi": "स्यूडोमेम्ब्रेनस ओरल कैंडिडियासिस: पोंछने पर लाल सतह दिखती है। बिना स्थानीय कारण वाले वयस्क में HIV सहित कम प्रतिरक्षा का कारण खोजें।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.45,
+        "y": 0.33,
+        "label": {
+          "en": "Creamy pseudomembranous plaques",
+          "hi": "मलाई जैसे सफ़ेद प्लाक (candidiasis)"
+        },
+        "note": {
+          "en": "Soft white-yellow plaques of oral candidiasis, the commonest oral manifestation of HIV and falling CD4 counts.",
+          "hi": "ओरल कैंडिडियासिस के नरम सफ़ेद-पीले प्लाक, जो HIV और घटते CD4 स्तर का सबसे आम मुँह का संकेत है।"
+        }
+      },
+      {
+        "x": 0.41,
+        "y": 0.46,
+        "label": {
+          "en": "Erythematous base after wiping",
+          "hi": "पोंछने पर लाल सतह (wipe-off test)"
+        },
+        "note": {
+          "en": "Gauze easily lifts thrush off to leave a raw red bleeding base. Ordinary leukoplakia and hairy leukoplakia will not wipe off.",
+          "hi": "गॉज़ से पोंछने पर थ्रश हट जाता है और लाल सतह निकल आती है। साधारण ल्यूकोप्लाकिया और हेयरी ल्यूकोप्लाकिया पोंछने से नहीं हटते।"
+        }
+      },
+      {
+        "x": 0.81,
+        "y": 0.32,
+        "label": {
+          "en": "Candida pseudohyphae",
+          "hi": "कैंडिडा स्यूडोहाइफ़ी (microscopy)"
+        },
+        "note": {
+          "en": "10% KOH mount or culture confirms fungal infection when lesions look atypical or do not clear on standard antifungal therapy.",
+          "hi": "लक्षण असामान्य हों या मानक दवा से आराम न मिले तो KOH स्मीयर या कल्चर से फंगल संक्रमण पक्का करें।"
+        }
+      },
+      {
+        "x": 0.52,
+        "y": 0.6,
+        "label": {
+          "en": "Tongue and oral cavity check",
+          "hi": "पूरे मुँह व जीभ की जाँच"
+        },
+        "note": {
+          "en": "Always check the lateral tongue borders, palate, gingiva and lip corners for hairy leukoplakia, Kaposi sarcoma and necrotising gum disease.",
+          "hi": "हेयरी ल्यूकोप्लाकिया, कापोसी सार्कोमा और मसूड़ों के संक्रमण के लिए जीभ के किनारे, तालु, मसूड़े और मुँह के कोने ज़रूर देखें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "HIV weakens cell-mediated immunity, so ENT findings mirror the falling CD4+ T-cell count (severe risk rises sharply below 200 cells/mm3). Oral lesions can be the first clue before HIV is diagnosed and often improve once antiretroviral therapy (ART) restores immunity.",
+        "hi": "HIV कोशिका-आधारित प्रतिरक्षा (CD4 कोशिकाएँ) कमज़ोर करता है, और 200 cells/mm3 से नीचे अवसरवादी संक्रमण तेज़ी से बढ़ते हैं। कई बार मुँह के लक्षण ही HIV निदान से पहले पहला संकेत होते हैं और एंटीरेट्रोवायरल दवा (ART) शुरू होने पर सुधर जाते हैं।"
+      },
+      {
+        "en": "Oral candidiasis (thrush) is the commonest oral sign: creamy white plaques that wipe off to leave a raw red base, plus angular cheilitis or painful erythematous patches. Always check local causes first (inhaled steroids without rinsing, recent broad-spectrum antibiotics, dentures), then diabetes and HIV.",
+        "hi": "ओरल कैंडिडियासिस (thrush) सबसे आम मुँह का संकेत है: मलाई जैसे सफ़ेद प्लाक जो पोंछने पर लाल सतह छोड़ते हैं, साथ में मुँह के कोनों में दरार या लाल दर्दनाक धब्बे। पहले स्थानीय कारण (इनहेल्ड स्टेरॉइड, एंटीबायोटिक, डेंचर) और फिर मधुमेह व HIV जाँचें।"
+      },
+      {
+        "en": "[[en6-oral-hairy-leukoplakia]] is a painless corrugated white patch on the lateral tongue border caused by Epstein-Barr virus reactivation in immunosuppression. Unlike thrush it does not wipe off, and unlike ordinary leukoplakia it is not premalignant; it is a marker of low immunity (and rarely signals ART failure).",
+        "hi": "[[en6-oral-hairy-leukoplakia]] जीभ के किनारे पर बिना दर्द वाला लहरदार सफ़ेद धब्बा है, जो कम प्रतिरक्षा में एपस्टीन-बार वायरस (EBV) के सक्रिय होने से होता है। यह थ्रश की तरह पोंछने से नहीं हटता और साधारण ल्यूकोप्लाकिया की तरह कैंसर-पूर्व भी नहीं है; यह कमज़ोर प्रतिरक्षा का संकेत है।"
+      },
+      {
+        "en": "Recognise other oral and pharyngeal patterns: painful bleeding necrotising ulcerative gingivitis or periodontitis, linear gingival erythema, severe recurrent aphthous ulcers, herpes or HPV warts, and violaceous (purple) Kaposi sarcoma plaques or non-Hodgkin lymphoma lumps on the palate or gums. Biopsy any persistent mass or atypical ulcer.",
+        "hi": "अन्य मुँह-गले के संकेत भी जानें: तेज़ दर्द और खून वाले मसूड़ों का नेक्रोटाइज़िंग संक्रमण, लीनियर जिंजिवल एरिथिमा, बार-बार बड़े ऐफ़्थस छाले, हर्पीज़/HPV घाव और तालु या मसूड़े पर बैंगनी कापोसी सार्कोमा या लिम्फ़ोमा गाँठ। हर असामान्य गाँठ या छाले की बायोप्सी करें।"
+      },
+      {
+        "en": "In the nose and sinuses, HIV increases recurrent acute and chronic bacterial rhinosinusitis and, in severe immunosuppression, invasive fungal sinusitis (severe facial pain, dark nasal crusts, orbital signs). Bilateral benign parotid enlargement (lymphoepithelial cysts) can also appear.",
+        "hi": "नाक व साइनस में बार-बार बैक्टीरियल साइनोसाइटिस और बहुत कम CD4 स्तर पर ख़तरनाक फंगल साइनोसाइटिस (तेज़ चेहरे का दर्द, काली पपड़ी, आँख पर असर) का ख़तरा बढ़ता है। कुछ मरीज़ों में दोनों ओर पैरोटिड ग्रंथि सूजकर सिस्ट बनाती है।"
+      },
+      {
+        "en": "In the ear, patients see more recurrent otitis media, otitis externa (including necrotising otitis externa in severe immunosuppression) and sensorineural hearing loss from HIV itself, opportunistic CNS infection or ototoxic drugs. Work up sudden hearing loss, vertigo or facial palsy urgently rather than blaming HIV automatically.",
+        "hi": "कान में बार-बार मध्य और बाहरी कान का संक्रमण, और HIV, अवसरवादी संक्रमण या दवाओं के दुष्प्रभाव से सेंसोरिन्यूरल बहरापन दिखता है। अचानक बहरापन, चक्कर या चेहरे के पक्षाघात की सामान्य की तरह तुरंत जाँच करें।"
+      },
+      {
+        "en": "Persistent generalised lymphadenopathy is common in HIV, but enlarging, hard, asymmetric or painful neck nodes must never be assumed reactive: perform ultrasound/FNA or biopsy to exclude tuberculosis lymphadenitis (especially common in India) and lymphoma. Treat local infection, offer confidential consent-based HIV testing, and refer promptly for CD4/viral-load staging and ART.",
+        "hi": "HIV में गर्दन की कई गाँठें आम हैं, लेकिन बढ़ती, सख़्त या एकतरफ़ा गाँठों को कभी सामान्य न मानें: TB (भारत में बेहद आम) और लिम्फ़ोमा बाहर करने के लिए FNA या बायोप्सी कराएँ। स्थानीय इलाज के साथ सहमति से गोपनीय HIV जाँच कराएँ और CD4 स्टेजिंग व ART के लिए तुरंत रेफ़र करें।"
+      }
+    ],
+    "analogy": {
+      "en": "The mouth and neck act like an early dashboard warning for immunity. When thrush returns without steroids or antibiotics, hairy leukoplakia lines the tongue, or neck nodes enlarge, the warning light is telling you to check the CD4 battery.",
+      "hi": "मुँह और गर्दन प्रतिरक्षा के डैशबोर्ड जैसा संकेत देते हैं। बिना स्टेरॉइड या एंटीबायोटिक के बार-बार थ्रश होना, जीभ पर हेयरी ल्यूकोप्लाकिया या बढ़ती गाँठें CD4 स्तर कम होने की चेतावनी हैं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Unexplained oral thrush in a healthy-looking young adult (no steroid inhaler, no antibiotics, normal blood sugar) is a strong trigger to offer HIV testing with consent.",
+      "hi": "बिना स्टेरॉइड इनहेलर, एंटीबायोटिक या मधुमेह के युवा वयस्क में ओरल थ्रश दिखे तो सहमति से HIV जाँच ज़रूर सुझाएँ।"
+    },
+    {
+      "en": "A corrugated white patch along the side of the tongue that resists wiping is oral hairy leukoplakia (EBV marker), not thrush and not carcinoma.",
+      "hi": "जीभ के किनारे पर पोंछने से न हटने वाला लहरदार सफ़ेद धब्बा ओरल हेयरी ल्यूकोप्लाकिया है, थ्रश या कैंसर नहीं।"
+    },
+    {
+      "en": "A dark purple nodule on the hard palate in an immunocompromised patient is Kaposi sarcoma or lymphoma until biopsied.",
+      "hi": "कम प्रतिरक्षा वाले व्यक्ति के कठोर तालु पर बैंगनी गाँठ बायोप्सी तक कापोसी सार्कोमा या लिम्फ़ोमा मानी जाती है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Always test suspicious white tongue plaques gently with gauze before labelling them leukoplakia or prescribing antifungals.",
+      "hi": "किसी सफ़ेद धब्बे को ल्यूकोप्लाकिया कहने या दवा देने से पहले हमेशा गॉज़ से हल्के से पोंछकर जाँचें।"
+    },
+    {
+      "en": "Examine bilateral parotid glands, neck nodes, nasal mucosa and ears alongside the mouth in every patient with known or suspected HIV.",
+      "hi": "ज्ञात या संदिग्ध HIV मरीज़ में मुँह के साथ पैरोटिड ग्रंथि, गर्दन की गाँठें, नाक की झिल्ली और कान भी जाँचें।"
+    }
+  ],
+  "remember": {
+    "en": "Thrush wipes off (Candida); hairy leukoplakia does not (EBV, not premalignant); both signal immunosuppression. Biopsy enlarging neck nodes in HIV to exclude TB and lymphoma, and refer early for ART.",
+    "hi": "थ्रश पोंछने से हटता है (Candida); हेयरी ल्यूकोप्लाकिया नहीं हटता (EBV, कैंसर-पूर्व नहीं); दोनों कम प्रतिरक्षा बताते हैं। बढ़ती गर्दन की गाँठों में TB व लिम्फ़ोमा के लिए बायोप्सी करें और ART के लिए तुरंत भेजें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 31-year-old man has creamy white plaques on his tongue that wipe off easily with gauze, leaving a raw red bleeding surface. He takes no inhalers or antibiotics. Most appropriate next step?",
+        "hi": "31 वर्षीय व्यक्ति की जीभ पर मलाई जैसे सफ़ेद प्लाक हैं जो गॉज़ से आसानी से पोंछने पर लाल सतह छोड़ते हैं। वह कोई इनहेलर या एंटीबायोटिक नहीं लेता। अगला सबसे सही कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Excisional tongue biopsy",
+          "hi": "जीभ की एक्सीजनल बायोप्सी"
+        },
+        {
+          "en": "Check diabetes and offer HIV test",
+          "hi": "मधुमेह व सहमति से HIV जाँच"
+        },
+        {
+          "en": "Oral steroid course for 1 week",
+          "hi": "1 सप्ताह की ओरल स्टेरॉइड"
+        },
+        {
+          "en": "Observe alone for 6 months",
+          "hi": "6 महीने बिना इलाज निगरानी"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Scrapable white plaques with a raw red base are oral candidiasis; without local triggers like inhaled steroids or antibiotics, check for systemic causes including diabetes mellitus and consent-based HIV testing alongside antifungal therapy. Oral steroids (a harmful option) worsen fungal infection.",
+        "hi": "पोंछने पर लाल सतह छोड़ने वाले सफ़ेद प्लाक ओरल कैंडिडियासिस हैं; बिना स्थानीय कारण के इसमें दवा के साथ मधुमेह व सहमति से HIV जाँच करनी चाहिए। स्टेरॉइड देने से फंगल संक्रमण और बढ़ता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which statement correctly distinguishes oral hairy leukoplakia from oral candidiasis and ordinary leukoplakia?",
+        "hi": "ओरल हेयरी ल्यूकोप्लाकिया को कैंडिडियासिस और साधारण ल्यूकोप्लाकिया से कौन-सा कथन सही अलग करता है?"
+      },
+      "o": [
+        {
+          "en": "It wipes off leaving a red base",
+          "hi": "यह पोंछने पर लाल तल छोड़ता है"
+        },
+        {
+          "en": "It is EBV-driven and not malignant",
+          "hi": "यह EBV से होता है, कैंसर-पूर्व नहीं"
+        },
+        {
+          "en": "It transforms faster than erythroplakia",
+          "hi": "एरिथ्रोप्लाकिया से तेज़ कैंसर बनता है"
+        },
+        {
+          "en": "It causes sudden airway stridor",
+          "hi": "यह अचानक स्ट्राइडर पैदा करता है"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Oral hairy leukoplakia on the lateral tongue border is caused by Epstein-Barr virus reactivation in immunosuppression, cannot be scraped off and is not premalignant. Wiping off to a red base (the closest distractor) describes pseudomembranous candidiasis.",
+        "hi": "ओरल हेयरी ल्यूकोप्लाकिया जीभ के किनारे पर EBV से बनता है, पोंछने से नहीं हटता और कैंसर-पूर्व नहीं होता। पोंछने पर लाल सतह छोड़ना कैंडिडियासिस की पहचान है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient living with HIV develops an enlarging, firm, asymmetric 3 cm cervical lymph node despite stable ART. What should you do?",
+        "hi": "HIV से ग्रस्त मरीज़ में ART चलने के बावजूद गर्दन में 3 cm की सख़्त, एकतरफ़ा गाँठ बढ़ रही है। आपको क्या करना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Reassure as reactive HIV node",
+          "hi": "सामान्य HIV गाँठ मानकर छोड़ें"
+        },
+        {
+          "en": "Stop ART for 4 weeks first",
+          "hi": "पहले 4 सप्ताह ART बंद करें"
+        },
+        {
+          "en": "Investigate with FNA or biopsy",
+          "hi": "FNA या बायोप्सी से जाँच करें"
+        },
+        {
+          "en": "Repeat warm salt gargles",
+          "hi": "गर्म नमक पानी के गरारे कराएँ"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Enlarging, firm or asymmetric neck nodes in HIV must be sampled (FNA/biopsy and microbiology) to exclude tuberculosis lymphadenitis and lymphoma. Assuming simple reactive HIV lymphadenopathy (the nearest clinical error) delays treatable life-threatening diagnoses.",
+        "hi": "HIV में बढ़ती, सख़्त या एकतरफ़ा गाँठ को TB या लिम्फ़ोमा बाहर करने के लिए FNA/बायोप्सी की ज़रूरत होती है। इसे सामान्य मानने से गंभीर बीमारी देर से पकड़ी जाती है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "oral-pharynx"
+  },
+  "glossary": ["en6-oral-hairy-leukoplakia"],
+  "sources": [
+    "Iacovou E, Vlastarakos PV, Papacharalampous G, et al. Diagnosis and treatment of HIV-associated manifestations in otolaryngology. Infect Dis Rep 2012. https://pubmed.ncbi.nlm.nih.gov/24470939/",
+    "McKinney R, Coddington N. Oral Candidiasis. StatPearls (2026). https://pubmed.ncbi.nlm.nih.gov/31424866/",
+    "Rathee M, Jain P. Oral Hairy Leukoplakia. StatPearls (2023). https://pubmed.ncbi.nlm.nih.gov/32119478/"
+  ]
+}

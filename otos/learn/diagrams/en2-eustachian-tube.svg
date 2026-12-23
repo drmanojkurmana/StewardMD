@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a191f"/><stop offset="100%" stop-color="#071318"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e5bda0"/><stop offset="100%" stop-color="#c39172"/></linearGradient>
+<linearGradient id="mucosa" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a8565d"/><stop offset="100%" stop-color="#7c363e"/></linearGradient>
+<linearGradient id="bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d5cab7"/><stop offset="100%" stop-color="#b4a791"/></linearGradient>
+<linearGradient id="tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#42CDB5"/><stop offset="100%" stop-color="#2c9e8a"/></linearGradient>
+</defs>
+<rect x="4" y="4" width="952" height="592" rx="16" fill="url(#bg)" stroke="#1b343d" stroke-width="2"/>
+
+<!-- Head sagittal outline facing left -->
+<path d="M270 72 C175 72 135 140 135 215 L128 248 L100 318 C92 340 108 358 134 358 L142 380 C138 398 152 406 160 416 C148 430 156 446 170 452 C164 492 184 522 232 522 L288 522 L288 552 L442 552 L442 480 C442 435 456 420 510 420 L558 420 C680 420 792 355 820 262 C844 176 774 86 640 74 Z" fill="url(#skin)" stroke="#8c6248" stroke-width="2.5"/>
+
+<!-- Cranial vault cutout (dark subtle background inside skull) -->
+<path d="M180 185 C180 118 250 96 420 98 C590 100 725 135 760 220 C765 256 712 288 640 288 L568 288 L568 228 C520 202 365 202 250 224 L182 224 Z" fill="#13252c" stroke="#2c4852" stroke-width="2"/>
+
+<!-- Nasal cavity -->
+<path d="M142 332 L148 254 C198 226 300 226 380 246 L388 338 L142 338 Z" fill="#6b2f35" stroke="#9e5a60" stroke-width="2"/>
+<!-- Turbinates (superior, middle, inferior) -->
+<path d="M222 254 Q282 246 346 258 Q282 268 222 262 Z" fill="#b45a62"/>
+<path d="M196 282 Q274 268 356 284 Q274 300 196 292 Z" fill="#c2636b"/>
+<path d="M174 316 Q262 300 364 318 Q262 334 174 326 Z" fill="#cc6b73"/>
+
+<!-- Hard & soft palate -->
+<path d="M150 342 L344 342 Q390 344 404 388 L384 396 Q364 358 336 356 L154 356 Z" fill="url(#bone)" stroke="#857865" stroke-width="1.8"/>
+
+<!-- Oral cavity & tongue below palate -->
+<path d="M168 370 L330 370 Q352 388 354 432 L212 436 Q168 418 168 370 Z" fill="#823941"/>
+<path d="M178 402 Q256 382 328 408 L328 432 L182 432 Z" fill="#d9858d"/>
+
+<!-- Nasopharynx & pharynx vertical column -->
+<path d="M380 246 Q430 232 454 274 L454 548 L398 548 L398 370 Q396 344 380 338 Z" fill="url(#mucosa)" stroke="#5c242a" stroke-width="2"/>
+
+<!-- Adenoid tissue pad on posterosuperior nasopharynx -->
+<path d="M402 244 Q444 242 452 282 Q428 286 402 272 Z" fill="#d9858d" stroke="#853b42" stroke-width="1.5"/>
+
+<!-- Torus tubarius & nasopharyngeal orifice -->
+<ellipse cx="394" cy="306" rx="18" ry="22" fill="#d9949a" stroke="#78343a" stroke-width="2"/>
+<ellipse cx="392" cy="306" rx="8" ry="12" fill="#0d1d23"/>
+
+<!-- Middle ear cavity (temporal bone region) -->
+<rect x="652" y="210" width="96" height="122" rx="34" fill="#182e36" stroke="#d5cab7" stroke-width="7"/>
+<!-- Inner ear cochlea spiral (medial/superior-left hint) -->
+<path d="M622 214 C622 194 646 194 646 212 C646 226 632 226 632 214 C632 206 640 206 640 214" stroke="#e6dcc9" stroke-width="5" fill="none"/>
+
+<!-- Eustachian tube sloping UPWARD and BACKWARD from nasopharynx to middle ear -->
+<!-- Cartilaginous medial two-thirds (wider) -->
+<path d="M394 294 L574 260 L574 282 L396 318 Z" fill="url(#tube)" stroke="#0d1d23" stroke-width="2.5"/>
+<!-- Bony lateral one-third (narrower isthmus -> middle ear) -->
+<path d="M572 262 L660 250 L660 270 L572 280 Z" fill="#d5cab7" stroke="#0d1d23" stroke-width="2"/>
+<path d="M396 306 L660 260" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.7"/>
+
+<!-- Ossicles inside middle ear -->
+<path d="M726 244 L710 272" stroke="#f0ebe0" stroke-width="6"/>
+<circle cx="712" cy="242" r="7" fill="#f0ebe0"/>
+<path d="M708 246 L688 262 L680 246" stroke="#e6dcc9" stroke-width="5" fill="none"/>
+<path d="M686 258 L668 258" stroke="#d8cfc0" stroke-width="4"/>
+
+<!-- Tympanic membrane on lateral side of middle ear -->
+<ellipse cx="732" cy="272" rx="10" ry="44" transform="rotate(14 732 272)" fill="#e0d8c8" stroke="#42CDB5" stroke-width="2.8"/>
+
+<!-- External auditory canal running out laterally -->
+<path d="M740 240 L812 246 L808 292 L736 302 Z" fill="#3b2626" stroke="#8c6248" stroke-width="2"/>
+
+<!-- Bidirectional pressure equalisation arrows above tube -->
+<path d="M448 228 L612 200" stroke="#42CDB5" stroke-width="2.5" stroke-dasharray="7 6"/>
+<path d="M458 218 L448 228 L460 234" stroke="#42CDB5" stroke-width="2.5"/>
+<path d="M602 194 L612 200 L604 210" stroke="#42CDB5" stroke-width="2.5"/>
+
+<!-- Child horizontal angle reference (subtle dashed baseline showing shallower slope) -->
+<path d="M402 328 L636 328" stroke="#8ea0b2" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.55"/>
+</svg>

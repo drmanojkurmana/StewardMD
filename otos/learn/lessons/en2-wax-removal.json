@@ -1,0 +1,268 @@
+{
+  "id": "en2-wax-removal",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "NICE NG98 section 1.2 (2018, updated Oct 2023): advises against manual syringing in adults and supports electronic irrigation, microsuction or manual probe removal with pre-treatment wax softeners for up to 5 days",
+      "AAO-HNSF 2017 cerumen impaction guideline: irrigation contraindications include known or suspected perforation, tympanostomy tubes, prior ear surgery, active otitis externa, canal stenosis/radiation and caution with diabetes, anticoagulation or an only hearing ear",
+      "Softening drops for 3 to 5 days (olive oil, mineral oil, sodium bicarbonate or paradichlorobenzene) and irrigation contraindications agree with kb/clinical-protocols/otitis-externa-and-ear-wax.json",
+      "Pinna pull direction by age (up and back at 3 years and over, down and back under 3 years) per docs/otos/rules-ear.md rule E4; note some UK texts use 1 year as the cut-off"
+    ]
+  },
+  "competencies": [
+    "EN4.9"
+  ],
+  "title": {
+    "en": "Removing ear wax safely",
+    "hi": "कान का मैल सुरक्षित तरीके से निकालना"
+  },
+  "idea": {
+    "en": "Most [[en2-cerumen]] migrates outwards naturally and should be left alone. Remove it only when it causes symptoms or blocks your view of the drum, soften it for 3 to 5 days first, and avoid water irrigation whenever the drum may not be intact.",
+    "hi": "कान का अधिकतर मैल ([[en2-cerumen]]) अपने आप बाहर निकल जाता है, इसलिए उसे छेड़ना ज़रूरी नहीं। इसे तभी निकालें जब तकलीफ़ हो या पर्दा साफ़ न दिखे। पहले 3 से 5 दिन बूँदों से नरम करें, और पर्दे में छेद का ज़रा भी शक हो तो पानी से धुलाई (ear irrigation) बिल्कुल न करें।"
+  },
+  "see": {
+    "diagram": "diagrams/en2-wax-removal.svg",
+    "w": 960,
+    "h": 600,
+    "alt": {
+      "en": "Flat anatomical cross-section without text showing ear irrigation: the pinna is pulled up and back, the irrigator nozzle tip sits inside the upper outer ear canal opening without sealing it, a teal water jet runs strictly inside the canal along the superior wall over and behind an impacted brown wax plug, and the outflow returns along the canal floor out of the same opening directly into a kidney tray.",
+      "hi": "बिना पाठ का कान का क्रॉस-सेक्शन चित्र: पिन्ना (pinna) ऊपर और पीछे खिंचा है, इरिगेटर की नोक नली को बंद किए बिना ऊपरी खुले हिस्से में रखी है, पानी की धार नली के भीतर ऊपरी दीवार से होती हुई मैल के प्लग के पीछे जाती है और फिर निचली दीवार से लौटकर उसी मुँह से नीचे रखी किडनी ट्रे में गिरती है।"
+    },
+    "caption": {
+      "en": "Safe irrigation flow: pinna pulled straight, nozzle tip unsealed at the opening, jet along the superior wall behind the plug, and outflow exiting freely into a kidney tray without hitting the drum.",
+      "hi": "सुरक्षित धुलाई की दिशा: सीधा खिंचा पिन्ना, खुले मुँह पर रखी नोक, ऊपरी दीवार से मैल के पीछे जाती धार और बिना पर्दे पर सीधी चोट मारे किडनी ट्रे में लौटता पानी।"
+    },
+    "hotspots": [
+      {
+        "x": 0.21,
+        "y": 0.24,
+        "label": {
+          "en": "Pinna pulled straight",
+          "hi": "सीधा खिंचा पिन्ना"
+        },
+        "note": {
+          "en": "Pull up and back in adults and children aged 3 years and over; pull down and back under 3 years. This straightens the outer cartilaginous canal.",
+          "hi": "वयस्कों और 3 वर्ष या अधिक के बच्चों में पिन्ना को ऊपर और पीछे खींचें; 3 वर्ष से कम के बच्चों में नीचे और पीछे। इससे बाहरी उपास्थि वाली नली सीधी हो जाती है।"
+        }
+      },
+      {
+        "x": 0.44,
+        "y": 0.39,
+        "label": {
+          "en": "Jet along superior canal wall",
+          "hi": "ऊपरी दीवार के साथ पानी की धार"
+        },
+        "note": {
+          "en": "Keep the nozzle tip in the outer opening without sealing the canal. Direct body-temperature water along the roof so it slips behind the plug.",
+          "hi": "नोक को बाहरी मुँह पर रखें ताकि नली बंद न हो। शरीर के तापमान जितना गुनगुना पानी ऊपरी दीवार के साथ भेजें ताकि वह प्लग के पीछे पहुँच सके।"
+        }
+      },
+      {
+        "x": 0.58,
+        "y": 0.47,
+        "label": {
+          "en": "Impacted wax plug",
+          "hi": "अटका हुआ मैल का प्लग"
+        },
+        "note": {
+          "en": "Hard wax should be softened for 3 to 5 days with cerumenolytic drops before irrigation so gentle flow loosens it cleanly.",
+          "hi": "सख़्त मैल को धुलाई से पहले 3 से 5 दिन मैल नरम करने वाली बूँदों (cerumenolytic drops) से भिगोएँ ताकि हल्की धार से ही वह बाहर आ जाए।"
+        }
+      },
+      {
+        "x": 0.79,
+        "y": 0.46,
+        "label": {
+          "en": "Tympanic membrane",
+          "hi": "कान का पर्दा (tympanic membrane)"
+        },
+        "note": {
+          "en": "Never aim the jet straight at the drum. If a perforation, grommet or previous ear surgery is present or possible, use microsuction instead.",
+          "hi": "धार सीधे पर्दे पर कभी न डालें। यदि पर्दा फटा हो, ग्रोमेट लगा हो या पहले कान की सर्जरी हुई हो, तो पानी की बजाय माइक्रोसक्शन (microsuction) करें।"
+        }
+      },
+      {
+        "x": 0.16,
+        "y": 0.85,
+        "label": {
+          "en": "Kidney tray",
+          "hi": "किडनी ट्रे"
+        },
+        "note": {
+          "en": "Tuck the tray under the ear with a towel over the shoulder. Water and wax flakes must drain freely out of the canal opening.",
+          "hi": "कंधे पर तौलिया डालकर ट्रे को कान के नीचे टिकाएँ। पानी और मैल के टुकड़े नली के मुँह से खुलकर बाहर बहने चाहिए।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Cerumen protects the canal skin and clears itself laterally (canal length and basic external ear infections are covered in the external ear lesson). Offer removal only when wax causes hearing loss, fullness, earache, itch, tinnitus or reflex cough, or when it prevents examining the drum or taking a hearing-aid impression.",
+        "hi": "सेरुमेन कान की त्वचा को सुरक्षित रखता है और अपने आप बाहर खिसकता रहता है (नली की लंबाई और बाहरी संक्रमण पिछले पाठ में बताए गए हैं)। मैल तभी निकालें जब उससे सुनाई कम पड़े, भारीपन, दर्द, खुजली, टिनिटस या खाँसी हो, या वह पर्दे की जाँच अथवा हियरिंग एड के नाप में रुकावट डाले।"
+      },
+      {
+        "en": "Advise patients never to insert cotton buds, hairpins or ear candles. Cotton buds push soft wax deeper against the drum, traumatise canal skin and cause impaction; ear candles have no proven benefit and can burn the canal or drip hot wax inside.",
+        "hi": "मरीज़ को कॉटन बड, हेयरपिन या ईयर कैंडल इस्तेमाल करने से मना करें। कॉटन बड मैल को और अंदर पर्दे की तरफ़ धकेल देते हैं और त्वचा छील सकते हैं; ईयर कैंडल से कोई लाभ नहीं है और ये नली जला सकती हैं।"
+      },
+      {
+        "en": "Soften impacted wax for 3 to 5 days before attempting removal using olive oil, mineral oil, sodium bicarbonate or paradichlorobenzene drops (water or saline can also soften wax). Warm the bottle in the hand, keep the treated ear facing upwards for about 5 minutes and press the tragus gently.",
+        "hi": "मैल निकालने से पहले 3 से 5 दिन तक जैतून का तेल, मिनरल ऑयल, सोडियम बाइकार्बोनेट या पैराडाइक्लोरोबेंजीन की बूँदों से उसे नरम करें। बोतल को हाथ में हल्का गुनगुना करें, बूँदें डालकर कान को लगभग 5 मिनट ऊपर रखें और ट्रैगस को हल्के से दबाएँ।"
+      },
+      {
+        "en": "Screen for irrigation contraindications before adding water: a known or possible drum perforation, a grommet, previous ear surgery (such as mastoidectomy or tympanoplasty), active otitis externa or purulent discharge, prior temporal bone radiation, a hygroscopic foreign body, and diabetes or immune suppression (risk of necrotising otitis externa). Avoid irrigation in an only hearing ear too, and use extra caution with anticoagulants during manual removal.",
+        "hi": "पानी से धुलाई करने से पहले ये रुकावटें ज़रूर जाँचें: पर्दे में छेद का पता होना या आशंका, ग्रोमेट, पहले हुई कान की सर्जरी (जैसे मैस्टॉइडेक्टॉमी या टिम्पैनोप्लास्टी), चालू ओटाइटिस एक्सटर्ना या मवाद, टेम्पोरल बोन पर रेडिएशन, फूलने वाली बाहरी वस्तु, तथा मधुमेह या कम प्रतिरक्षा (नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना का ख़तरा)। केवल एक सुनने वाले कान में भी धुलाई से बचें।"
+      },
+      {
+        "en": "Choose the safest device: NICE NG98 advises an electronic irrigator and not a manual syringe for adults, while manual syringing is still taught in India. Seat the patient with a towel and kidney tray under the ear, pull the pinna up and back at 3 years and over (down and back under 3 years), and place the tip inside the outer opening without sealing the canal.",
+        "hi": "सही उपकरण चुनें: NICE NG98 वयस्कों में मैनुअल सिरिंज की बजाय इलेक्ट्रॉनिक इरिगेटर की सलाह देता है, जबकि भारत में मैनुअल सिरिंजिंग अभी भी सिखाई जाती है। मरीज़ को बिठाकर कान के नीचे तौलिया और किडनी ट्रे रखें, 3 वर्ष या अधिक में पिन्ना ऊपर-पीछे (3 वर्ष से कम में नीचे-पीछे) खींचें और नोक को नली बंद किए बिना बाहरी मुँह में रखें।"
+      },
+      {
+        "en": "Run gentle, steady water at body temperature (about 37 degrees C) along the superior canal wall so it slips behind the plug and flushes it outwards along the floor. If vertigo or pain starts, stop at once, look at the drum for a tear and check the water temperature before any thought of restarting.",
+        "hi": "शरीर के तापमान (लगभग 37 डिग्री C) वाला पानी हल्की, स्थिर धार में ऊपरी दीवार के साथ भेजें ताकि वह प्लग के पीछे से घूमकर उसे निचली दीवार के रास्ते बाहर निकाले। अगर चक्कर या दर्द शुरू हो जाए तो तुरंत रुकें, पर्दा देखकर जाँचें कि कहीं छेद या फटन तो नहीं हुई, और फिर से शुरू करने से पहले पानी का तापमान दोबारा परखें।"
+      },
+      {
+        "en": "When irrigation is unsafe or unsuccessful after softening, use microsuction under direct vision (no water required) or cautious manual removal with a Jobson-Horne probe or wax hook under clear visualisation only. Blind probing packs wax deeper and can tear the drum. After removal, inspect and document the drum, advise keeping the ear dry for a few days and review promptly for pain, bleeding, discharge or worse hearing.",
+        "hi": "जहाँ पानी से धुलाई असुरक्षित हो या नरम करने के बाद भी मैल न निकले, वहाँ सीधी दृष्टि में बिना पानी वाला माइक्रोसक्शन (microsuction) करें, या साफ दिखने पर ही जॉबसन-हॉर्न प्रोब अथवा वैक्स हुक से सावधानी से निकालें। बिना देखे औज़ार अंदर डालने से पर्दा फट सकता है। बाद में पर्दे की जाँच कर नोट करें, कुछ दिन कान सूखा रखने को कहें, और दर्द, खून, स्राव या बहरापन बढ़ने पर तुरंत दिखाने को बोलें।"
+      }
+    ],
+    "analogy": {
+      "en": "Picture a cork resting in a narrow pipe: aim gentle water along the top wall so pressure builds behind the cork and floats it out; push straight into its face and you wedge it tighter.",
+      "hi": "मैल के प्लग को पाइप में अटकी कॉर्क की तरह समझें: पानी ऊपरी दीवार के सहारे भेजने पर दबाव कॉर्क के पीछे बनता है और वह बाहर निकल आती है; सीधे उस पर धार मारने से वह और भीतर फँस जाती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Sudden ear pain after cotton bud use usually means soft wax was driven onto the sensitive bony canal skin or tympanic membrane.",
+      "hi": "कॉटन बड के बाद अचानक कान दर्द का आम कारण यह होता है कि मैल संवेदनशील अंदरूनी त्वचा या पर्दे पर धकिया दिया गया है।"
+    },
+    {
+      "en": "Acute spinning vertigo during irrigation points to water that is too cold or too hot stimulating the labyrinth, though you must always inspect the drum for perforation before restarting.",
+      "hi": "धुलाई के बीच तेज़ चक्कर आना बताता है कि पानी ज़्यादा ठंडा या गर्म होने से संतुलन अंग उत्तेजित हो गया है, लेकिन दोबारा कोशिश से पहले पर्दे की जाँच ज़रूरी है।"
+    },
+    {
+      "en": "If hard wax fails to shift after softening and gentle irrigation, stop and arrange microsuction rather than forcing repeated high-pressure jets.",
+      "hi": "नरम करने और हल्की धुलाई के बाद भी सख़्त मैल न हिले तो बार-बार ज़ोर से पानी न मारें, बल्कि माइक्रोसक्शन के लिए रेफ़र करें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Run a written safety checklist before every irrigation: drum perforation, grommet, prior ear surgery, infection, diabetes, only hearing ear and water temperature.",
+      "hi": "हर धुलाई से पहले इन 7 चीज़ों की जाँच करें: पर्दे का छेद, ग्रोमेट, पुरानी सर्जरी, संक्रमण, मधुमेह, केवल एक सुनने वाला कान और पानी का तापमान।"
+    },
+    {
+      "en": "Practise pinna traction by age, unsealed nozzle placement and superior-wall aiming on a simulated ear model before supervised patient care.",
+      "hi": "मरीज़ पर करने से पहले मॉडल पर उम्र के अनुसार पिन्ना खींचना, बिना नली बंद किए नोक रखना और ऊपरी दीवार पर धार साधने का अभ्यास करें।"
+    },
+    {
+      "en": "Always re-examine and record the tympanic membrane after wax removal and explain warning signs (pain, discharge, dizziness or hearing drop).",
+      "hi": "मैल निकलने के बाद पर्दा दोबारा देखकर दर्ज करें और दर्द, मवाद, चक्कर या कम सुनाई देने जैसे चेतावनी लक्षण मरीज़ को समझाएँ।"
+    }
+  ],
+  "remember": {
+    "en": "Remove ear wax only when symptomatic: soften 3 to 5 days, screen out perforation, surgery, infection and diabetes, aim body-temperature water along the superior wall behind the plug, and stop at once if pain or vertigo starts.",
+    "hi": "मैल तभी निकालें जब तकलीफ़ हो: 3 से 5 दिन नरम करें, छेद, सर्जरी, संक्रमण व मधुमेह को बाहर करें, गुनगुना पानी ऊपरी दीवार से प्लग के पीछे भेजें, और दर्द या चक्कर शुरू होते ही तुरंत रुक जाएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "During ear irrigation, where should you aim the stream of body-temperature water?",
+        "hi": "कान की धुलाई के दौरान गुनगुने पानी की धार किस दिशा में भेजनी चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Directly at the centre of the wax plug",
+          "hi": "सीधे मैल के प्लग के बिल्कुल बीच में"
+        },
+        {
+          "en": "Firmly into a tightly sealed canal mouth",
+          "hi": "नली का मुँह कसकर बंद करके सीधे भीतर"
+        },
+        {
+          "en": "Along the superior wall behind the plug",
+          "hi": "ऊपरी दीवार के साथ मैल के प्लग के पीछे"
+        },
+        {
+          "en": "Straight downwards onto the bony floor",
+          "hi": "नीचे हड्डी वाले फर्श पर सीधी धार से"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Aiming along the superior canal wall lets water slip behind the plug and push it out along the floor while outflow stays open. Aiming directly at the centre of the plug (the nearest wrong option) drives wax deeper against the drum.",
+        "hi": "ऊपरी दीवार के साथ पानी भेजने से धार प्लग के पीछे जाकर उसे बाहर धकेलती है और वापसी का रास्ता खुला रहता है। सीधे प्लग के बीच में मारना (सबसे निकट गलत विकल्प) मैल को पर्दे पर और गहरा दबा देता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 56-year-old man with diabetes and a prior tympanoplasty has symptomatic hard ear wax. Which removal plan is safest?",
+        "hi": "मधुमेह से पीड़ित 56 वर्षीय पुरुष, जिसकी पहले टिम्पैनोप्लास्टी हो चुकी है, को सख़्त मैल से तकलीफ़ है। सबसे सुरक्षित तरीका क्या है?"
+      },
+      "o": [
+        {
+          "en": "Softening drops followed by microsuction",
+          "hi": "नरम करने वाली बूँदों के बाद माइक्रोसक्शन"
+        },
+        {
+          "en": "Electronic irrigation at body temperature",
+          "hi": "शरीर तापमान पर इलेक्ट्रॉनिक पानी की धुलाई"
+        },
+        {
+          "en": "Gentle manual syringing with sterile saline",
+          "hi": "स्टराइल सलाइन से हल्की मैनुअल सिरिंजिंग"
+        },
+        {
+          "en": "Blind scooping using a metal wax hook",
+          "hi": "धातु के वैक्स हुक से बिना देखे निकालना"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Prior ear surgery and diabetes contraindicate water irrigation because of perforation risk and necrotising otitis externa, so soften the wax and remove it by microsuction under vision. Electronic irrigation at body temperature (the nearest wrong option) still puts water into a surgical ear.",
+        "hi": "पुरानी कान की सर्जरी और मधुमेह में पानी से धुलाई सुरक्षित नहीं होती क्योंकि छेद और नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना का ख़तरा रहता है। इसलिए बूँदों से नरम कर दृष्टि में माइक्रोसक्शन करें। गुनगुने पानी से इलेक्ट्रॉनिक धुलाई (निकटतम गलत विकल्प) भी सर्जरी वाले कान में पानी भेजती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Halfway through ear irrigation, a patient develops sudden spinning vertigo and nausea. What should you do immediately?",
+        "hi": "इयर इरिगेशन के बीच में मरीज़ को अचानक चक्कर और मतली आने लगती है। तुरंत क्या करना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Finish flushing quickly to clear the plug",
+          "hi": "प्लग हटाने के लिए धुलाई तेज़ी से पूरी करें"
+        },
+        {
+          "en": "Insert a dry cotton bud to absorb water",
+          "hi": "पानी सोखने के लिए सूखा कॉटन बड लगाएँ"
+        },
+        {
+          "en": "Add cold water to calm the inner ear",
+          "hi": "अंदरूनी कान शांत करने को ठंडा पानी डालें"
+        },
+        {
+          "en": "Stop, check the drum and water temperature",
+          "hi": "तुरंत रुकें, पर्दा और पानी का तापमान जाँचें"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Sudden vertigo during irrigation usually reflects caloric stimulation from water away from body temperature, or middle-ear entry through a tear. Stop at once, inspect the drum for perforation and check the water temperature before considering any further attempt. Continuing to flush quickly (the nearest wrong option) risks worsening labyrinthine distress or enlarging a tear.",
+        "hi": "धुलाई के बीच अचानक चक्कर आमतौर पर ज़्यादा ठंडे या गर्म पानी की उत्तेजना या पर्दा फटने से पानी अंदर जाने के कारण होते हैं। तुरंत रुकें, पर्दे में छेद जाँचें और पानी का तापमान परखें। धुलाई तेज़ी से जारी रखना (निकटतम गलत विकल्प) चक्कर या चोट को बढ़ा सकता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "external-ear"
+  },
+  "glossary": [
+    "en2-cerumen"
+  ],
+  "sources": [
+    "Schwartz SR, Magit AE, Rosenfeld RM, et al. Clinical Practice Guideline (Update): Earwax (Cerumen Impaction). Otolaryngology Head and Neck Surgery. 2017;156(1_suppl):S1-S29. https://pubmed.ncbi.nlm.nih.gov/28045591/",
+    "National Institute for Health and Care Excellence. Hearing loss in adults: assessment and management. NICE guideline NG98 (published 2018, updated October 2023), section 1.2 Removing earwax. https://www.nice.org.uk/guidance/ng98/chapter/recommendations"
+  ]
+}

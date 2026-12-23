@@ -1,0 +1,254 @@
+{
+  "id": "en3-tinnitus",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "NICE NG155 (2020) imaging pathways for unilateral non-pulsatile vs synchronous and non-synchronous pulsatile tinnitus",
+      "NICE NG155 hearing aid criteria (offer if loss affects communication, consider if coexisting loss, do not offer if normal hearing)",
+      "NICE NG155 stepped-care CBT pathway (digital, group CBT/MBCT/ACT, individual CBT)"
+    ]
+  },
+  "competencies": ["EN4.19"],
+  "title": {
+    "en": "Tinnitus: assessment and treatment",
+    "hi": "टिनिटस: जाँच और इलाज"
+  },
+  "idea": {
+    "en": "[[en3-tinnitus]] is the perception of ringing, buzzing or whooshing without an external sound source. Most cases stem from cochlear hearing loss and are benign, but pulsatile, persistent unilateral or neurology-linked tinnitus needs imaging. Treat reversible causes, fit hearing aids when hearing is reduced, and offer counselling, sound enrichment or cognitive behavioural therapy for distress.",
+    "hi": "[[en3-tinnitus]] बिना किसी बाहरी आवाज़ के कान में घंटी, भनभनाहट या सनसनाहट सुनना है। अधिकतर मामले कॉक्लियर बहरेपन से जुड़े और सौम्य होते हैं, लेकिन धड़कन जैसी, लगातार एकतरफ़ा या तंत्रिका लक्षणों वाली टिनिटस में इमेजिंग चाहिए। ठीक होने वाले कारण का इलाज करें, सुनवाई कम होने पर हियरिंग एड दें, और परेशानी होने पर काउंसलिंग, साउंड एनरिचमेंट या कॉग्निटिव बिहेवियरल थेरेपी (cognitive behavioural therapy) का सहारा लें।"
+  },
+  "see": {
+    "diagram": "diagrams/en3-tinnitus.svg",
+    "w": 480,
+    "h": 360,
+    "alt": {
+      "en": "Side-profile head diagram without text showing the pinna, ear canal and eardrum, the coiled inner-ear cochlea in teal, teal sound arcs radiating behind the head to represent subjective ringing, and a coral neck vessel with pulse rings beside a pulse waveform to represent pulsatile tinnitus.",
+      "hi": "बिना पाठ का बगल से सिर का चित्र जिसमें कान, नली और पर्दा, हरे-नीले रंग में अंदरूनी कॉक्लिया, सिर के पीछे फैलती ध्वनि तरंगें (व्यक्तिपरक घंटी), और गर्दन में धड़कती रक्त वाहिका व पल्स तरंग (धड़कन वाली टिनिटस) दिख रही हैं।"
+    },
+    "caption": {
+      "en": "Ask whether tinnitus is one-sided, pulse-synchronous or paired with hearing or nerve signs; those answers decide imaging.",
+      "hi": "पूछें कि टिनिटस एकतरफ़ा है, नाड़ी की ताल पर चलती है, या सुनने व तंत्रिका संकेतों के साथ है; यही तय करता है कि इमेजिंग होगी या नहीं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.43,
+        "y": 0.49,
+        "label": {
+          "en": "Ear canal and eardrum",
+          "hi": "कान की नली और पर्दा"
+        },
+        "note": {
+          "en": "Otoscopy is normal in most tinnitus, but it still rules out wax, otitis media, effusion and a middle-ear vascular mass.",
+          "hi": "अधिकतर मामलों में ओटोस्कोपी सामान्य होती है, पर इससे मैल, संक्रमण, मध्य कान में द्रव और संवहनी गाँठ (vascular mass) बाहर हो जाते हैं।"
+        }
+      },
+      {
+        "x": 0.36,
+        "y": 0.47,
+        "label": {
+          "en": "Cochlea",
+          "hi": "कॉक्लिया (cochlea)"
+        },
+        "note": {
+          "en": "Continuous high-pitched ringing usually reflects outer hair-cell loss from noise or age; low roaring fits Meniere disease.",
+          "hi": "लगातार तीखी घंटी प्रायः शोर या उम्र से आउटर हेयर सेल की क्षति दिखाती है; धीमी गूँज मेनियर रोग से मेल खाती है।"
+        }
+      },
+      {
+        "x": 0.78,
+        "y": 0.46,
+        "label": {
+          "en": "Perceived sound",
+          "hi": "महसूस होती ध्वनि"
+        },
+        "note": {
+          "en": "Subjective tinnitus is heard by the patient alone. Measure how much it disrupts sleep, mood and concentration rather than loudness.",
+          "hi": "सब्जेक्टिव टिनिटस केवल मरीज़ को सुनाई देती है। इसकी तेज़ी से अधिक यह पूछें कि यह नींद, मूड और ध्यान को कितना प्रभावित करती है।"
+        }
+      },
+      {
+        "x": 0.43,
+        "y": 0.66,
+        "label": {
+          "en": "Vascular pulse source",
+          "hi": "धड़कन वाला रक्त वाहिका स्रोत"
+        },
+        "note": {
+          "en": "Whooshing timed to the heartbeat suggests a vascular lesion (such as venous hum, glomus tumour or carotid stenosis) and needs imaging.",
+          "hi": "दिल की धड़कन के साथ चलने वाली सनसनाहट संवहनी कारण (जैसे वीनस हम, ग्लोमस ट्यूमर या कैरोटिड संकरापन) दर्शाती है और इसमें इमेजिंग ज़रूरी है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Take a structured history: side (one or both), pitch and quality, constant or intermittent, synchronous with the pulse or not, hearing change, vertigo, noise exposure, ototoxic drugs and head injury. Ask specifically how tinnitus affects sleep, anxiety, concentration and daily work.",
+        "hi": "क्रमबद्ध इतिहास लें: एक या दोनों कान, पिच व आवाज़ का प्रकार, लगातार या रुक-रुक कर, नाड़ी की ताल के साथ या अलग, सुनने में बदलाव, चक्कर, शोर संपर्क, ओटोटॉक्सिक दवाएँ (ototoxic drugs) और सिर की चोट। यह ज़रूर पूछें कि यह नींद, चिंता, ध्यान और काम को कितना रोकती है।"
+      },
+      {
+        "en": "Examine both ears with otoscopy, check cranial nerves, measure blood pressure and perform 512 Hz tuning fork tests. In pulsatile tinnitus, listen over the neck, temple and mastoid with a stethoscope for a bruit and press lightly on the internal jugular vein to see if a venous hum softens.",
+        "hi": "दोनों कान ओटोस्कोप से देखें, कपाल तंत्रिकाएँ (cranial nerves) और ब्लड प्रेशर जाँचें तथा 512 Hz ट्यूनिंग फ़ॉर्क करें। धड़कन वाली टिनिटस में स्टेथोस्कोप से गर्दन, कनपटी और मैस्टॉइड पर ब्रूट (bruit) सुनें और जुगुलर नस पर हल्का दबाव देकर देखें कि आवाज़ धीमी होती है या नहीं।"
+      },
+      {
+        "en": "Arrange pure-tone audiometry for persistent or unilateral tinnitus. Screen for red flags that need urgent ENT or neurology review: sudden sensorineural hearing loss, rapid vertigo, focal neurological deficit, severe psychological distress or acute suicidal thoughts.",
+        "hi": "लगातार या एकतरफ़ा टिनिटस में प्योर-टोन ऑडियोमेट्री कराएँ। तुरंत ENT या न्यूरोलॉजी रेफ़रल के खतरे के संकेत देखें: अचानक संवेदी-तंत्रिकीय बहरापन, तेज़ चक्कर, फ़ोकल तंत्रिका कमी, गंभीर मानसिक तनाव या आत्महत्या के विचार।"
+      },
+      {
+        "en": "Order imaging by pattern. For persistent unilateral or asymmetric non-pulsatile tinnitus, consider MRI of the internal auditory meati (IAM) to exclude vestibular schwannoma even without other signs; use contrast CT if MRI is contraindicated. Offer imaging for all pulsatile tinnitus: MRA or MRI head, neck and temporal bone for pulse-synchronous sound with a normal exam, contrast CT temporal bone first if a middle-ear bone or glomus mass is suspected, and MRI head for non-synchronous clicking (such as palatal myoclonus).",
+        "hi": "पैटर्न के अनुसार इमेजिंग चुनें। लगातार एकतरफ़ा या असमान गैर-धड़कन वाली टिनिटस में अन्य संकेत न होने पर भी वेस्टिबुलर श्वानोमा देखने हेतु इंटरनल ऑडिटरी मीएटस (IAM) का MRI सोचें; MRI संभव न हो तो कॉन्ट्रास्ट CT लें। हर धड़कन वाली टिनिटस में इमेजिंग दें: सामान्य जाँच और नाड़ी-ताल वाली आवाज़ में MRA/MRI सिर-गर्दन, मध्य कान या ग्लोमस गाँठ के संदेह में पहले कॉन्ट्रास्ट CT टेम्पोरल बोन, और गैर-ताल वाली क्लिक (जैसे पैलेटल मायोक्लोनस) में सिर का MRI।"
+      },
+      {
+        "en": "Treat reversible causes before labelling tinnitus idiopathic: clear impacted wax, treat middle-ear effusion or otitis media, review ototoxic drugs (high-dose salicylates, aminoglycosides, loop diuretics, cisplatin), and check for anaemia, thyroid disease or raised blood pressure in pulsatile cases.",
+        "hi": "टिनिटस को अज्ञात कारण बताने से पहले ठीक होने वाले कारण निपटाएँ: फँसा मैल निकालें, मध्य कान का द्रव या संक्रमण ठीक करें, ओटोटॉक्सिक दवाओं की समीक्षा करें (अधिक ख़ुराक सैलिसिलेट, अमिनोग्लाइकोसाइड, लूप डाइयुरेटिक, सिसप्लाटिन), और धड़कन वाले मामलों में एनीमिया, थायरॉयड व ब्लड प्रेशर जाँचें।"
+      },
+      {
+        "en": "Follow guidance on hearing aids: offer amplification when tinnitus accompanies hearing loss that affects communication, consider it when coexisting loss does not yet disrupt speech, and do not offer hearing aids when hearing thresholds are normal. Pair aids with soft background sound enrichment, especially at bedtime, to avoid complete silence.",
+        "hi": "हियरिंग एड के लिए स्पष्ट नियम अपनाएँ: जब सुनवाई की कमी बातचीत प्रभावित करे तो हियरिंग एड दें, बातचीत ठीक रहने पर भी सह-मौजूद कमी में विचार करें, लेकिन सामान्य सुनवाई होने पर हियरिंग एड न दें। रात में पूरी शांति से बचने के लिए हल्की पृष्ठभूमि आवाज़ (sound enrichment) जोड़ें।"
+      },
+      {
+        "en": "Give clear tinnitus support and reassurance: explain that brain filtering can adapt over time (habituation) and that tinnitus alone does not mean impending deafness. For persistent distress affecting sleep or mood despite support, offer stepped psychological therapy: digital tinnitus-related cognitive behavioural therapy (CBT) first, then group CBT, mindfulness-based CBT or acceptance and commitment therapy, and individual CBT.",
+        "hi": "स्पष्ट परामर्श और आश्वासन दें: समझाएँ कि मस्तिष्क समय के साथ इस आवाज़ को नज़रअंदाज़ करना सीखता है (habituation) और केवल टिनिटस का अर्थ बढ़ता बहरापन नहीं है। परामर्श के बाद भी नींद या मूड बिगड़े तो चरणबद्ध मनोचिकित्सा दें: पहले डिजिटल CBT, फिर ग्रुप CBT, माइंडफ़ुलनेस-आधारित CBT या ACT, और अंत में व्यक्तिगत CBT।"
+      },
+      {
+        "en": "Do not prescribe routine drugs solely to silence tinnitus. Antidepressants, anticonvulsants, betahistine, ginkgo biloba and herbal supplements show no reliable benefit for ordinary tinnitus. Treat comorbid anxiety, depression or insomnia separately when clinically indicated.",
+        "hi": "केवल टिनिटस की आवाज़ रोकने के लिए नियमित दवाएँ न लिखें। एंटीडिप्रेसेंट, एंटीकंवुल्सेंट, बीटाहिस्टीन, जिन्को बिलोबा या हर्बल सप्लीमेंट साधारण टिनिटस में भरोसेमंद लाभ नहीं देते। चिंता, अवसाद या अनिद्रा का इलाज उनके अपने चिकित्सकीय आधार पर अलग से करें।"
+      }
+    ],
+    "analogy": {
+      "en": "Tinnitus is like a refrigerator hum at night: when the room goes dead silent the brain locks onto it, so turning on a soft fan lowers the contrast until it fades into the background.",
+      "hi": "टिनिटस रात में फ़्रिज की हल्की गुनगुनाहट जैसी है: कमरे में पूरी शांति होते ही दिमाग़ उस पर अटक जाता है, इसलिए हल्का पंखा चलाने से उसका अंतर कम हो जाता है और वह पृष्ठभूमि में खो जाती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Ask the patient to tap in time with the noise while you palpate the radial pulse. A match defines pulse-synchronous pulsatile tinnitus.",
+      "hi": "नाड़ी पकड़ते समय मरीज़ से आवाज़ की ताल पर हाथ थपथपाने को कहें। ताल मिलने का अर्थ नाड़ी-ताल वाली धड़कन टिनिटस है।"
+    },
+    {
+      "en": "Unilateral tinnitus with asymmetric sensorineural hearing loss needs MRI of the internal auditory canals even when otoscopy looks normal.",
+      "hi": "सामान्य ओटोस्कोपी होने पर भी असमान संवेदी-तंत्रिकीय बहरेपन के साथ एकतरफ़ा टिनिटस में इंटरनल ऑडिटरी कैनाल का MRI चाहिए।"
+    },
+    {
+      "en": "Ask what tinnitus stops the patient from doing (sleeping, reading, talking). Distress, not volume, drives how intensively you treat.",
+      "hi": "पूछें कि टिनिटस मरीज़ को क्या करने से रोक रही है (सोना, पढ़ना, बातचीत)। इलाज की तीव्रता आवाज़ की तेज़ी नहीं, परेशानी तय करती है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Take a focused tinnitus history from a consenting patient, documenting laterality, pulse synchrony, drug list, hearing loss and impact on sleep.",
+      "hi": "सहमति वाले मरीज़ से टिनिटस का इतिहास लें और पक्ष, नाड़ी से ताल, दवा सूची, सुनवाई की कमी तथा नींद पर असर दर्ज करें।"
+    },
+    {
+      "en": "Practise explaining hearing aids, bedside sound enrichment and why routine tablets are avoided to a patient worried about ringing.",
+      "hi": "घंटी से परेशान मरीज़ को हियरिंग एड, रात में हल्की पृष्ठभूमि आवाज़ और नियमित दवाएँ न देने का कारण समझाने का अभ्यास करें।"
+    }
+  ],
+  "remember": {
+    "en": "Imaging is guided by red flags (pulsatile, persistent unilateral, asymmetric loss or neurology). For ordinary tinnitus, treat the cause, offer hearing aids if hearing is reduced, and manage distress with counselling, sound enrichment and CBT rather than routine drugs.",
+    "hi": "चेतावनी संकेत (धड़कन वाली, लगातार एकतरफ़ा, असमान कमी या तंत्रिका लक्षण) इमेजिंग तय करते हैं। साधारण टिनिटस में कारण सुधारें, बहरापन होने पर हियरिंग एड दें, और दवाओं के बजाय काउंसलिंग, साउंड एनरिचमेंट व CBT से परेशानी घटाएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 58-year-old woman has 8 months of left-sided non-pulsatile ringing and left sensorineural thresholds 20 dB worse than the right. What is the best next step?",
+        "hi": "58 वर्षीय महिला को 8 महीने से बाईं ओर बिना धड़कन की घंटी है और बाएँ कान की संवेदी-तंत्रिकीय सीमा दाएँ से 20 dB खराब है। अगला सही कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Oral betahistine for three months",
+          "hi": "तीन महीने मौखिक बीटाहिस्टीन दें"
+        },
+        {
+          "en": "MRI of the internal auditory canals",
+          "hi": "इंटरनल ऑडिटरी कैनाल का MRI"
+        },
+        {
+          "en": "Bedside sound enrichment and review",
+          "hi": "रात में साउंड एनरिचमेंट और समीक्षा"
+        },
+        {
+          "en": "Plain mastoid radiograph both sides",
+          "hi": "दोनों ओर का सादा मैस्टॉइड एक्स-रे"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Persistent unilateral tinnitus with asymmetric sensorineural hearing loss is a red flag for vestibular schwannoma, so MRI of the internal auditory canals is indicated. Sound enrichment (the nearest wrong option) helps benign bothersome tinnitus but delays tumour detection when asymmetry exists.",
+        "hi": "असमान संवेदी-तंत्रिकीय बहरेपन के साथ लगातार एकतरफ़ा टिनिटस वेस्टिबुलर श्वानोमा का संकेत है, इसलिए इंटरनल ऑडिटरी कैनाल का MRI ज़रूरी है। साउंड एनरिचमेंट (निकटतम गलत विकल्प) सौम्य टिनिटस में सहायक है, पर असमानता होने पर ट्यूमर की पहचान देर से करेगा।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 46-year-old man hears a right-sided whooshing sound beating exactly in time with his radial pulse. Otoscopy is normal. What is the right management?",
+        "hi": "46 वर्षीय पुरुष को दाईं ओर अपनी नाड़ी की ताल पर चलती सनसनाहट सुनाई देती है। ओटोस्कोपी सामान्य है। सही प्रबंधन क्या है?"
+      },
+      "o": [
+        {
+          "en": "Offer head, neck and vessel imaging",
+          "hi": "सिर, गर्दन और वाहिका इमेजिंग दें"
+        },
+        {
+          "en": "Reassure and repeat hearing test later",
+          "hi": "आश्वासन दें और बाद में जाँच दोहराएँ"
+        },
+        {
+          "en": "Start ginkgo biloba and low-salt diet",
+          "hi": "जिन्को बिलोबा और कम नमक आहार दें"
+        },
+        {
+          "en": "Fit a right-sided hearing aid trial",
+          "hi": "दाईं ओर हियरिंग एड परीक्षण करें"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Pulse-synchronous pulsatile tinnitus warrants imaging (MRA or MRI of head, neck and temporal bone, or contrast CT) to exclude vascular lesions, glomus tumour or intracranial hypertension. A hearing aid (nearest wrong option) neither investigates nor treats an underlying vascular cause.",
+        "hi": "नाड़ी-ताल वाली धड़कन टिनिटस में संवहनी विकार, ग्लोमस ट्यूमर या बढ़े अंतःकपाल दबाव को देखने हेतु इमेजिंग (MRA/MRI या कॉन्ट्रास्ट CT) ज़रूरी है। हियरिंग एड (निकटतम गलत विकल्प) संवहनी कारण की जाँच या इलाज नहीं करता।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 66-year-old man has bilateral high-pitched tinnitus disrupting sleep and moderate bilateral hearing loss affecting conversation. Which plan fits guidelines best?",
+        "hi": "66 वर्षीय पुरुष को नींद बिगाड़ने वाली दोनों कानों की तीखी टिनिटस और बातचीत प्रभावित करने वाला मध्यम बहरापन है। दिशानिर्देश के अनुसार सही योजना क्या है?"
+      },
+      "o": [
+        {
+          "en": "Oral antidepressant to stop the ringing",
+          "hi": "घंटी रोकने हेतु एंटीडिप्रेसेंट दवा दें"
+        },
+        {
+          "en": "Ginkgo extract plus strict quiet nights",
+          "hi": "जिन्को अर्क और रात में पूर्ण शांति रखें"
+        },
+        {
+          "en": "Hearing aids, sound enrichment and CBT",
+          "hi": "हियरिंग एड, साउंड एनरिचमेंट और CBT"
+        },
+        {
+          "en": "Oral betahistine with low-dose steroid",
+          "hi": "बीटाहिस्टीन और कम ख़ुराक स्टेरॉयड दें"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Hearing aids are offered when tinnitus occurs with hearing loss affecting communication; soft sound enrichment and CBT reduce sleep disruption and distress. Oral betahistine or antidepressants (nearest wrong drug choices) do not reliably reduce ordinary tinnitus.",
+        "hi": "बातचीत प्रभावित करने वाले बहरेपन के साथ टिनिटस होने पर हियरिंग एड दिए जाते हैं; हल्का साउंड एनरिचमेंट और CBT नींद व परेशानी सुधारते हैं। बीटाहिस्टीन या एंटीडिप्रेसेंट (निकटतम गलत दवा विकल्प) साधारण टिनिटस को भरोसेमंद ढंग से नहीं घटाते।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "inner-ear"
+  },
+  "glossary": [
+    "en3-tinnitus"
+  ],
+  "sources": [
+    "NICE Guideline NG155. Tinnitus: assessment and management (2020). https://www.nice.org.uk/guidance/ng155",
+    "Tunkel DE, Bauer CA, Sun GH, et al. Clinical Practice Guideline: Tinnitus (AAO-HNSF). Otolaryngol Head Neck Surg 2014. https://pubmed.ncbi.nlm.nih.gov/25273878/"
+  ]
+}

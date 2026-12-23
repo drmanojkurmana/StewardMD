@@ -1,0 +1,265 @@
+{
+  "id": "en5-dysphagia",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "NICE NG12 (section 1.2.1): urgent direct access upper GI endoscopy (within 2 weeks) for dysphagia at any age",
+      "Solids-only progressive pattern vs solids-and-liquids from onset (motility) vs intermittent solids (ring/web)",
+      "FEES and videofluoroscopic swallow study (VFSS) indications for suspected oropharyngeal dysphagia and silent aspiration",
+      "Bedside water-swallow screening caveats (wet voice, cough, choking; silent aspiration may be missed without instrumental assessment)"
+    ]
+  },
+  "competencies": ["EN4.37"],
+  "title": {
+    "en": "Difficulty swallowing: finding the cause",
+    "hi": "निगलने में कठिनाई (dysphagia): कारण की पहचान"
+  },
+  "idea": {
+    "en": "Ask when food gets stuck. Trouble starting the swallow points to the mouth or throat (oropharyngeal); food sticking a few seconds later behind the breastbone points to the oesophagus. Any unexplained dysphagia at any age needs an urgent scope.",
+    "hi": "पूछें कि खाना कब अटकता है। निगलना शुरू करने में दिक्कत हो तो समस्या मुँह या गले (oropharyngeal) में है; कुछ सेकंड बाद छाती के पीछे अटके तो कारण ग्रासनली (oesophagus) में है। किसी भी उम्र में अज्ञात dysphagia के लिए तुरंत एंडोस्कोपी ज़रूरी है।"
+  },
+  "see": {
+    "diagram": "diagrams/en5-dysphagia.svg",
+    "w": 960,
+    "h": 540,
+    "alt": {
+      "en": "Two-panel sagittal diagram comparing oropharyngeal transfer dysphagia on the left (bolus in the mouth with arrows showing nasal regurgitation above the soft palate and aspiration into the trachea) with oesophageal transit dysphagia on the right (a focal narrowing holding a solid bolus while liquid passes, beside a dilated oesophagus with retained fluid above a tight lower sphincter).",
+      "hi": "दो भागों का चित्र: बाईं ओर मुँह और गले की (oropharyngeal) निगलने की कठिनाई जिसमें खाना नाक की ओर लौटता और श्वासनली में जाता दिखता है; दाईं ओर ग्रासनली (oesophageal) की कठिनाई जिसमें एक ओर सँकरापन ठोस खाना रोकता है और तरल गुज़र जाता है, और दूसरी ओर फैली नली में नीचे का कसा स्फ़िंक्टर खाना व तरल रोक देता है।"
+    },
+    "caption": {
+      "en": "Transfer failure (left) causes choking, nasal leak and aspiration within a second; transit failure (right) sticks lower down as narrowing or poor motility.",
+      "hi": "बाईं ओर transfer विफलता में निगलते ही घुटन, नाक से रिसाव और एस्पिरेशन होता है; दाईं ओर transit विफलता में खाना नीचे सँकरेपन या कमज़ोर गति से अटकता है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.2,
+        "y": 0.46,
+        "label": {
+          "en": "Oral bolus control",
+          "hi": "मुँह में भोजन पर नियंत्रण (oral phase)"
+        },
+        "note": {
+          "en": "The tongue forms and pushes the bolus back. Drooling, food pocketing in the cheek or difficulty chewing points to an oral-phase problem.",
+          "hi": "जीभ भोजन का गोला (bolus) बनाकर पीछे धकेलती है। लार टपकना, गाल में खाना जमा रहना या चबाने में दिक्कत ओरल फ़ेज़ की कमज़ोरी बताती है।"
+        }
+      },
+      {
+        "x": 0.25,
+        "y": 0.69,
+        "label": {
+          "en": "Airway aspiration path",
+          "hi": "श्वसन मार्ग में एस्पिरेशन (aspiration)"
+        },
+        "note": {
+          "en": "Food or liquid dropping past the vocal folds into the trachea causes coughing, a wet gurgly voice and recurrent chest infections.",
+          "hi": "स्वर रज्जुओं के नीचे श्वासनली में खाना या पानी जाने से खाँसी, गीली आवाज़ और बार-बार निमोनिया होता है।"
+        }
+      },
+      {
+        "x": 0.3,
+        "y": 0.6,
+        "label": {
+          "en": "Cricopharyngeal sphincter",
+          "hi": "क्रिकोफ़ैरिंजियल स्फ़िंक्टर (upper sphincter)"
+        },
+        "note": {
+          "en": "The upper oesophageal sphincter must relax during swallowing. Failure or incoordination causes high sticking, choking and pouch formation.",
+          "hi": "निगलते समय ऊपरी स्फ़िंक्टर को ढीला होना चाहिए। ऐसा न हो तो खाना गले के ऊपर अटकता है और पाउच बन सकता है।"
+        }
+      },
+      {
+        "x": 0.64,
+        "y": 0.53,
+        "label": {
+          "en": "Mechanical narrowing",
+          "hi": "यांत्रिक सँकरापन (stricture or tumour)"
+        },
+        "note": {
+          "en": "Solids stick first and get steadily worse while liquids still pass for longer. Think stricture, ring, web or carcinoma.",
+          "hi": "पहले ठोस खाना अटकता है और दिक्कत लगातार बढ़ती है जबकि तरल देर तक उतरता रहता है। इसमें स्ट्रिक्चर, रिंग, वेब या कैंसर सोचें।"
+        }
+      },
+      {
+        "x": 0.85,
+        "y": 0.76,
+        "label": {
+          "en": "Non-relaxing lower sphincter",
+          "hi": "न खुलने वाला निचला स्फ़िंक्टर (achalasia)"
+        },
+        "note": {
+          "en": "In achalasia, both solids and liquids stick from the start and retained fluid regurgitates at night.",
+          "hi": "अकेलेज़िया में शुरुआत से ही ठोस और तरल दोनों अटकते हैं, और रुका हुआ भोजन रात में वापस मुँह में आ जाता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Dysphagia means true difficulty moving food or drink from mouth to stomach. Separate it early from odynophagia (painful swallowing) and globus (a painless lump feeling in the throat between meals that eases when eating).",
+        "hi": "डिस्फ़ेजिया (dysphagia) का मतलब खाना या पानी मुँह से पेट तक ले जाने में असली रुकावट है। इसे ओडिनोफ़ेजिया (निगलने में दर्द) और ग्लोबस (खाने के बीच गले में बिना दर्द गाँठ का एहसास, जो खाते समय घटता है) से अलग पहचानें।"
+      },
+      {
+        "en": "Timing splits the cause in half. Oropharyngeal (transfer) dysphagia strikes within about 1 second of starting a swallow: difficulty initiating the swallow, coughing, choking, drooling or nasal regurgitation. Patients often point to the neck.",
+        "hi": "समय से कारण तुरंत बँट जाता है। ओरोफ़ैरिंजियल (transfer) डिस्फ़ेजिया निगलना शुरू करने के लगभग 1 सेकंड के भीतर होता है: शुरुआत में कठिनाई, खाँसी, घुटन, लार टपकना या नाक से पानी लौटना। मरीज़ अक्सर गर्दन की ओर इशारा करता है।"
+      },
+      {
+        "en": "Oropharyngeal causes are mainly neurological (stroke, Parkinson disease, motor neurone disease, myasthenia gravis, bulbar palsy) or structural (head and neck cancer, pharyngeal pouch, radiotherapy fibrosis, cervical osteophytes). Note that patients with lower oesophageal lesions sometimes point to the neck too, so timing matters more than the finger.",
+        "hi": "इसके मुख्य कारण न्यूरोलॉजिकल (स्ट्रोक, पार्किंसंस रोग, मोटर न्यूरॉन रोग, मायस्थेनिया ग्रेविस) या संरचनात्मक (सिर-गर्दन का कैंसर, फ़ैरिंजियल पाउच, रेडियोथेरेपी से कड़ापन) होते हैं। निचली ग्रासनली की रुकावट वाला मरीज़ भी कई बार गले की ओर इशारा करता है, इसलिए जगह से ज़्यादा समय मायने रखता है।"
+      },
+      {
+        "en": "Oesophageal (transit) dysphagia happens several seconds after the swallow leaves the throat, usually felt behind the sternum. Progressive difficulty with solids only points to mechanical narrowing (peptic or corrosive stricture, carcinoma, extrinsic compression). Intermittent solid sticking points to a Schatzki ring or web.",
+        "hi": "ग्रासनली (transit) डिस्फ़ेजिया निगलने के कुछ सेकंड बाद छाती के पीछे महसूस होता है। केवल ठोस खाने में लगातार बढ़ती रुकावट यांत्रिक सँकरापन (स्ट्रिक्चर, कैंसर या बाहर से दबाव) दिखाती है। ठोस खाना कभी-कभार अचानक अटके तो रिंग या वेब सोचें।"
+      },
+      {
+        "en": "Difficulty with both solids and liquids from the outset suggests a motility disorder such as achalasia, diffuse oesophageal spasm or scleroderma, rather than a simple lumen stricture.",
+        "hi": "यदि शुरुआत से ही ठोस और तरल दोनों में रुकावट हो तो साधारण सँकरेपन के बजाय गति की गड़बड़ी (motility disorder) जैसे अकेलेज़िया, इसोफ़ेजियल स्पैज़्म या स्क्लेरोडर्मा संभावित है।"
+      },
+      {
+        "en": "Check for [[en5-aspiration]] at every bedside review: coughing on thin liquids, a wet gurgly voice after swallowing, recurrent pneumonia and unexplained weight loss. Silent aspiration causes chest infection with no cough at all, especially after stroke.",
+        "hi": "हर जाँच में [[en5-aspiration]] के संकेत देखें: पतले तरल पर खाँसी, पानी के बाद गीली गुड़गुड़ाती आवाज़, बार-बार निमोनिया और वज़न घटना। साइलेंट एस्पिरेशन में बिना खाँसी के भी खाना फेफड़ों में जाकर संक्रमण कर सकता है, खासकर स्ट्रोक के बाद।"
+      },
+      {
+        "en": "Dysphagia at any age is an urgent red flag: arrange direct-access upper GI endoscopy (within 2 weeks under cancer referral guidance), and check sooner for weight loss, anaemia, haematemesis, persistent vomiting, hoarseness, neck mass or smoking and alcohol risk. Treat stridor or drooling of saliva as a same-day airway emergency.",
+        "hi": "किसी भी उम्र में डिस्फ़ेजिया गंभीर चेतावनी है: कैंसर रेफ़रल नियम के अनुसार 2 सप्ताह के भीतर ऊपरी GI एंडोस्कोपी कराएँ। वज़न घटने, खून की कमी, खून की उल्टी, लगातार उल्टी, बैठी आवाज़, गर्दन की गाँठ या तंबाकू-शराब की आदत हो तो और तेज़ी से जाँच करें। स्ट्राइडर या लार न निगल पाने को उसी दिन की वायुमार्ग आपात स्थिति मानें।"
+      },
+      {
+        "en": "Match the test to the level: inspect the mouth, tongue, palate, cranial nerves and neck, then arrange flexible nasendoscopy with swallow testing (FEES) or videofluoroscopy (VFSS) for throat-level swallowing, and upper GI endoscopy (or barium swallow if a pharyngeal pouch is suspected first) for the oesophagus. Individual conditions are covered in the next lesson on oesophageal disease.",
+        "hi": "जाँच स्तर के अनुसार चुनें: मुँह, जीभ, तालु, कपाल तंत्रिकाएँ और गर्दन देखें; फिर गले की समस्या के लिए FEES या वीडियोफ़्लोरोस्कोपी (VFSS) और ग्रासनली के लिए एंडोस्कोपी (यदि पाउच का शक हो तो पहले बेरियम स्वॉलो) कराएँ। ग्रासनली की अलग-अलग बीमारियाँ अगले पाठ में दी गई हैं।"
+      }
+    ],
+    "analogy": {
+      "en": "Swallowing is like posting a letter. Trouble getting it through the slot is oropharyngeal dysphagia; the letter jamming halfway down the chute is oesophageal dysphagia.",
+      "hi": "निगलना चिट्ठी डालने जैसा है। खाँचे में ही अटक जाना ओरोफ़ैरिंजियल डिस्फ़ेजिया है; और आगे नली के बीच फँस जाना ग्रासनली डिस्फ़ेजिया है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Coughing on water within a second, plus milk or tea coming out of the nose, indicates an oropharyngeal swallow problem until proven otherwise.",
+      "hi": "पानी पीते ही 1 सेकंड में खाँसी और नाक से चाय या दूध निकलना ओरोफ़ैरिंजियल डिस्फ़ेजिया है।"
+    },
+    {
+      "en": "Food sticking behind the sternum seconds after swallowing, progressing from solids to soft food to liquids, suggests a narrowing lesion such as carcinoma or stricture.",
+      "hi": "निगलने के कुछ सेकंड बाद छाती के पीछे अटकना, जो ठोस से नरम खाने और फिर तरल तक बढ़े, कैंसर या स्ट्रिक्चर जैसे सँकरेपन का संकेत है।"
+    },
+    {
+      "en": "A wet, gurgly voice right after a sip of water warns of laryngeal pooling and aspiration risk, even if the patient does not cough.",
+      "hi": "पानी के एक घूँट के बाद गीली, गुड़गुड़ाती आवाज़ लैरिंक्स पर तरल जमा होने और एस्पिरेशन के ख़तरे की चेतावनी है, भले खाँसी न आए।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Record five facts in every dysphagia history: onset and progression, solids versus liquids, immediate versus delayed sticking, cough or nasal regurgitation, and weight loss.",
+      "hi": "हर डिस्फ़ेजिया के इतिहास में पाँच बातें ज़रूर दर्ज करें: शुरुआत व बढ़ोतरी, ठोस बनाम तरल, तुरंत बनाम देर से अटकना, खाँसी या नाक से रिसाव, और वज़न घटना।"
+    },
+    {
+      "en": "Observe a calm patient swallow one teaspoon of water (if alert and upright) and listen to their voice straight afterwards before asking for specialist swallow tests.",
+      "hi": "अगर मरीज़ पूरी तरह होश में और सीधा बैठा हो, तो विशेषज्ञ जाँच से पहले 1 चम्मच पानी पिलाकर तुरंत उसकी आवाज़ सुनें।"
+    }
+  ],
+  "remember": {
+    "en": "Immediate cough or nasal leak = oropharyngeal transfer; delayed chest sticking = oesophageal transit; solids-only progressive = narrowing; solids and liquids from onset = motility; unexplained dysphagia at any age = urgent endoscopy.",
+    "hi": "तुरंत खाँसी या नाक से रिसाव = ओरोफ़ैरिंजियल; देर से छाती में अटकना = ग्रासनली; केवल ठोस और बढ़ता = सँकरापन; शुरू से ठोस और तरल दोनों = गति विकार; किसी भी उम्र में अज्ञात डिस्फ़ेजिया = तुरंत एंडोस्कोपी।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 66-year-old man recovering from a stroke coughs within a second of sipping water and sometimes has tea trickle from his nose. Where is the swallowing failure?",
+        "hi": "स्ट्रोक से उबर रहे 66 वर्षीय व्यक्ति को पानी पीते ही 1 सेकंड में खाँसी आती है और कभी-कभी चाय नाक से निकलती है। समस्या कहाँ है?"
+      },
+      "o": [
+        {
+          "en": "Oropharyngeal transfer phase",
+          "hi": "ओरोफ़ैरिंजियल ट्रांसफ़र चरण"
+        },
+        {
+          "en": "Oesophageal peristalsis phase",
+          "hi": "ग्रासनली पेरिस्टाल्सिस चरण"
+        },
+        {
+          "en": "Lower oesophageal sphincter",
+          "hi": "निचला ग्रासनली स्फ़िंक्टर"
+        },
+        {
+          "en": "Benign globus sensation",
+          "hi": "साधारण ग्लोबस एहसास"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Immediate coughing and nasal regurgitation after stroke define oropharyngeal transfer failure with aspiration risk. Lower oesophageal sphincter failure (such as achalasia, the nearest swallowing-phase distractor) causes delayed chest sticking and regurgitation hours later, not immediate nasal leakage.",
+        "hi": "स्ट्रोक के बाद निगलते ही खाँसी और नाक से रिसाव ओरोफ़ैरिंजियल ट्रांसफ़र विफलता और एस्पिरेशन का संकेत है। निचले स्फ़िंक्टर की गड़बड़ी (अकेलेज़िया) में अटकना देर से छाती में होता है और उल्टी घंटों बाद आती है, तुरंत नाक से नहीं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 62-year-old smoker reports 3 months of solids sticking behind the breastbone, gradually worsening to soft food, with 6 kg weight loss. Which cause fits this pattern best?",
+        "hi": "62 वर्षीय धूम्रपान करने वाले को 3 महीने से ठोस खाना छाती के पीछे अटकता है, अब नरम खाना भी मुश्किल है और 6 kg वज़न घटा है। सबसे संभावित कारण कौन-सा है?"
+      },
+      "o": [
+        {
+          "en": "Diffuse oesophageal spasm",
+          "hi": "डिफ़्यूज़ इसोफ़ेजियल स्पैज़्म"
+        },
+        {
+          "en": "Progressive mechanical narrowing",
+          "hi": "बढ़ता हुआ यांत्रिक सँकरापन"
+        },
+        {
+          "en": "Intermittent Schatzki ring",
+          "hi": "बीच-बीच में अटकने वाली रिंग"
+        },
+        {
+          "en": "Functional throat globus",
+          "hi": "गले का सामान्य ग्लोबस"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Steadily worsening dysphagia starting with solids, accompanied by weight loss in an older smoker, classically reflects a progressive mechanical obstruction such as carcinoma and requires urgent endoscopy. Diffuse spasm (the closest oesophageal distractor) fluctuates and affects both solids and liquids with chest pain rather than steady progression.",
+        "hi": "बुज़ुर्ग धूम्रपान करने वाले में ठोस से शुरू होकर लगातार बढ़ती रुकावट और वज़न घटना कैंसर जैसे यांत्रिक सँकरेपन का प्रमुख लक्षण है; इसमें तुरंत एंडोस्कोपी चाहिए। इसोफ़ेजियल स्पैज़्म में लक्षण घटते-बढ़ते हैं और ठोस व तरल दोनों प्रभावित होते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "According to suspected cancer referral guidance, what is the right action for a 52-year-old woman with 4 weeks of new unexplained dysphagia and a normal neck exam?",
+        "hi": "संदिग्ध कैंसर रेफ़रल दिशानिर्देश के अनुसार, 52 वर्षीय महिला में 4 सप्ताह से नए अज्ञात डिस्फ़ेजिया और सामान्य गर्दन जाँच पर सही कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Proton pump inhibitor for 8 weeks",
+          "hi": "8 सप्ताह तक एसिड की दवा"
+        },
+        {
+          "en": "Routine clinic review in 3 months",
+          "hi": "3 महीने बाद सामान्य जाँच"
+        },
+        {
+          "en": "Urgent upper GI endoscopy in 2 weeks",
+          "hi": "2 सप्ताह में तुरंत एंडोस्कोपी"
+        },
+        {
+          "en": "Reassurance and soft diet advice",
+          "hi": "आश्वासन और नरम आहार की सलाह"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Unexplained dysphagia at any age qualifies for urgent direct-access upper GI endoscopy within 2 weeks to exclude malignancy. An empirical proton pump inhibitor trial (the nearest wrong step) delays cancer diagnosis.",
+        "hi": "किसी भी उम्र में अज्ञात डिस्फ़ेजिया के लिए कैंसर ख़ारिज करने हेतु 2 सप्ताह में तुरंत ऊपरी GI एंडोस्कोपी कराई जाती है। बिना जाँच एसिड की दवा देना निदान में देरी करता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "oral-pharynx"
+  },
+  "glossary": ["en5-aspiration"],
+  "sources": [
+    "Azer SA, Kanugula AK. Dysphagia. StatPearls (2023). https://pubmed.ncbi.nlm.nih.gov/32644600/",
+    "National Institute for Health and Care Excellence (NICE). Suspected cancer: recognition and referral, NG12 (section 1.2.1 Dysphagia). https://www.nice.org.uk/guidance/ng12"
+  ]
+}

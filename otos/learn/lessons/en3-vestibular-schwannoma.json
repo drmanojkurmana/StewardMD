@@ -1,0 +1,262 @@
+{
+  "id": "en3-vestibular-schwannoma",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "EANO 2020 guideline (Goldbrunner et al., PMID 31504802): contrast MRI gold standard, surveillance vs SRS vs surgery, no routine drug therapy except bevacizumab in progressive NF2",
+      "Koos grades I to IV and surgical approaches (retrosigmoid, middle fossa, translabyrinthine)",
+      "Histology: Antoni A/B regions and Verocay bodies"
+    ]
+  },
+  "competencies": ["EN4.12"],
+  "title": {
+    "en": "Acoustic neuroma (vestibular schwannoma)",
+    "hi": "एकॉस्टिक न्यूरोमा (वेस्टिबुलर श्वानोमा)"
+  },
+  "idea": {
+    "en": "A [[en3-schwannoma]] is a benign, slow-growing Schwann cell tumour of the vestibular division of cranial nerve VIII inside the internal auditory canal. Suspect it in unilateral tinnitus with asymmetric sensorineural hearing loss, confirm with contrast MRI, and match observation, radiosurgery or surgery to size and hearing.",
+    "hi": "[[en3-schwannoma]] इंटरनल ऑडिटरी कैनाल में आठवीं कपाल तंत्रिका (CN VIII) के वेस्टिबुलर भाग की श्वान कोशिकाओं का सौम्य, धीरे बढ़ने वाला ट्यूमर है। असमान संवेदी-तंत्रिकीय बहरेपन के साथ एकतरफ़ा टिनिटस होने पर इसका संदेह करें, कॉन्ट्रास्ट MRI से पुष्टि करें, और आकार व सुनवाई के अनुसार निगरानी, रेडियोसर्जरी या सर्जरी चुनें।"
+  },
+  "see": {
+    "img": "learn/media/en3-vestibular-schwannoma.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Close-up axial illustration of the right petrous bone and pons seen from above. A pale cream-yellow lobulated vestibular schwannoma fills and widens the internal auditory canal and bulges as a rounded mass into the pale-blue cerebellopontine angle cistern, touching the pons and cerebellum. A single slender facial nerve runs along the anterior edge of the canal toward bone anterior to the single coiled cochlea and three semicircular canals.",
+      "hi": "ऊपर से देखा गया दाईं पेट्रस हड्डी (petrous bone) और पोंस (pons) का निकट अक्षीय चित्र। हल्के पीले-क्रीम रंग का लोबयुक्त वेस्टिबुलर श्वानोमा (vestibular schwannoma) इंटरनल ऑडिटरी कैनाल (internal auditory canal) को भरकर चौड़ा करता है और गोल पिंड के रूप में नीले सेरेबेलोपोंटाइन कोण (cerebellopontine angle) में उभरकर पोंस व सेरिबेलम (cerebellum) को छूता है। एक पतली फ़ेशियल नर्व (facial nerve) नली के आगे से एकल कॉक्लिया (cochlea) और तीन अर्धवृत्ताकार नलियों (semicircular canals) के पास से गुज़रती है।"
+    },
+    "caption": {
+      "en": "Axial view of the right petrous bone from above: the tumour widens the internal auditory canal and bulges into the cerebellopontine angle, touching the pons and cerebellum.",
+      "hi": "ऊपर से दाईं पेट्रस हड्डी का अक्षीय दृश्य: ट्यूमर इंटरनल ऑडिटरी कैनाल को चौड़ा करता है और सेरेबेलोपोंटाइन कोण में उभरकर पोंस व सेरिबेलम को छूता है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.36,
+        "y": 0.49,
+        "label": {
+          "en": "Vestibular schwannoma",
+          "hi": "वेस्टिबुलर श्वानोमा (vestibular schwannoma)"
+        },
+        "note": {
+          "en": "Benign lobulated Schwann cell mass bulging out of the canal to touch the pons and cerebellum.",
+          "hi": "नली से बाहर उभरकर पोंस और सेरिबेलम को छूता श्वान कोशिकाओं का सौम्य लोबयुक्त ट्यूमर।"
+        }
+      },
+      {
+        "x": 0.52,
+        "y": 0.49,
+        "label": {
+          "en": "Internal auditory canal",
+          "hi": "इंटरनल ऑडिटरी कैनाल (IAC)"
+        },
+        "note": {
+          "en": "The tumour fills and flares the bony canal running medially from the inner ear to the brainstem side.",
+          "hi": "ट्यूमर भीतरी कान से ब्रेनस्टेम की ओर जाने वाली हड्डी की नली को भरकर चौड़ा कर देता है।"
+        }
+      },
+      {
+        "x": 0.53,
+        "y": 0.38,
+        "label": {
+          "en": "Facial nerve (CN VII)",
+          "hi": "फ़ेशियल नर्व (CN VII)"
+        },
+        "note": {
+          "en": "Lies anteriorly along the upper edge of the canal and tumour; preserving it is a main surgical goal.",
+          "hi": "नली और ट्यूमर के आगे वाले किनारे पर चलती है; सर्जरी में इसे बचाना मुख्य लक्ष्य होता है।"
+        }
+      },
+      {
+        "x": 0.44,
+        "y": 0.66,
+        "label": {
+          "en": "Cerebellopontine angle",
+          "hi": "सेरेबेलोपोंटाइन कोण (CPA)"
+        },
+        "note": {
+          "en": "CSF cistern between the petrous bone, pons and cerebellum where larger tumours cause mass effect.",
+          "hi": "पेट्रस हड्डी, पोंस और सेरिबेलम के बीच CSF गुहा, जहाँ बड़े ट्यूमर दबाव डालते हैं।"
+        }
+      },
+      {
+        "x": 0.73,
+        "y": 0.41,
+        "label": {
+          "en": "Cochlea",
+          "hi": "कॉक्लिया (cochlea)"
+        },
+        "note": {
+          "en": "Single spiral organ of about 2.5 turns sitting anterior and lateral to the end of the internal auditory canal.",
+          "hi": "इंटरनल ऑडिटरी कैनाल के सिरे से आगे व बाहर स्थित लगभग 2.5 चक्कर वाली एकल सर्पिलाकार संरचना।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Vestibular schwannoma (traditionally acoustic neuroma) is a benign nerve-sheath tumour of the vestibular nerve, arising near the porus acusticus in middle-aged adults. Most cases are sporadic and unilateral; bilateral vestibular schwannomas point to neurofibromatosis type 2 (NF2) and require genetic referral.",
+        "hi": "वेस्टिबुलर श्वानोमा (पुराना नाम एकॉस्टिक न्यूरोमा) मध्यम आयु के वयस्कों में पोरस एकॉस्टिकस के पास वेस्टिबुलर तंत्रिका की झिल्ली से बनने वाला सौम्य ट्यूमर है। अधिकतर मामले एकतरफ़ा और अकेले होते हैं; दोनों कानों में ट्यूमर न्यूरोफाइब्रोमैटोसिस प्रकार 2 (NF2) दर्शाता है और आनुवंशिक रेफ़रल माँगता है।"
+      },
+      {
+        "en": "Early symptoms are cochlear rather than vestibular: progressive unilateral sensorineural hearing loss, unilateral high-pitched tinnitus and occasional sudden deafness. Balance complaints are usually mild unsteadiness rather than acute spinning because slow growth lets the brain compensate.",
+        "hi": "शुरुआती लक्षण चक्कर से पहले सुनवाई के होते हैं: धीरे-धीरे बढ़ता एकतरफ़ा संवेदी-तंत्रिकीय बहरापन, एकतरफ़ा तीखी टिनिटस और कभी अचानक बहरापन। धीमी वृद्धि से मस्तिष्क तालमेल बैठा लेता है, इसलिए संतुलन की दिक्कत प्रायः हल्की अस्थिरता के रूप में दिखती है।"
+      },
+      {
+        "en": "Audiometry shows retrocochlear features (covered under sensorineural loss): asymmetric SNHL, disproportionately poor speech discrimination, PI-PB rollover and abnormal acoustic reflex decay. Never rely on a normal otoscopy or tuning fork alone to exclude it.",
+        "hi": "ऑडियोमेट्री में रेट्रोकॉक्लियर संकेत मिलते हैं (संवेदी-तंत्रिकीय बहरेपन वाले पाठ में विस्तृत): असमान SNHL, बहुत खराब शब्द समझ, रोलओवर और असामान्य एकाउस्टिक रिफ़्लेक्स डिके। केवल सामान्य ओटोस्कोपी या ट्यूनिंग फ़ॉर्क से इसे बाहर न करें।"
+      },
+      {
+        "en": "Late signs mark a large cerebellopontine angle (CPA) mass: absent corneal reflex or facial numbness (CN V), facial weakness (CN VII, though surprisingly late), cerebellar ataxia, headache and hydrocephalus. Tumour size is commonly graded by Koos grade I (intracanalicular), II (extends into CPA cistern), III (touches brainstem) and IV (compresses brainstem or fourth ventricle).",
+        "hi": "देर के संकेत बड़े सेरेबेलोपोंटाइन कोण (CPA) ट्यूमर को दिखाते हैं: कॉर्नियल रिफ़्लेक्स का जाना या चेहरे में सुन्नपन (CN V), चेहरे की कमज़ोरी (CN VII, अक्सर देर से), चाल अस्थिरता, सिरदर्द और हाइड्रोसिफ़ेलस। आकार सामान्यतः Koos ग्रेड I (केवल नली में), II (CPA तक), III (ब्रेनस्टेम को छूता) और IV (ब्रेनस्टेम या चौथे वेंट्रिकल को दबाता) से आँका जाता है।"
+      },
+      {
+        "en": "Contrast-enhanced (gadolinium) MRI of the internal auditory canals and CPA is the diagnostic gold standard. It shows an enhancing mass widening the canal (ice-cream-cone shape); routine biopsy is unnecessary when imaging is classic. CT may show bony canal widening but misses small intracanalicular lesions.",
+        "hi": "इंटरनल ऑडिटरी कैनाल और CPA का गैडोलिनियम कॉन्ट्रास्ट MRI निदान का स्वर्ण मानक है। इसमें नली को चौड़ा करता चमकता आइसक्रीम-कोन जैसा पिंड दिखता है; स्पष्ट इमेजिंग होने पर बायोप्सी की ज़रूरत नहीं होती। CT हड्डी चौड़ाई दिखा सकता है पर छोटे नली के भीतर ट्यूमर चूक जाता है।"
+      },
+      {
+        "en": "Management is multidisciplinary (neurotology, neurosurgery, radiation oncology) and guided by tumour size, growth, hearing, age and preference. Active surveillance (wait-and-scan with serial MRI) is first choice for small, minimally symptomatic or stable tumours. Stereotactic radiosurgery (or fractionated radiotherapy for larger lesions) aims to halt growth in small-to-medium growing tumours without removing the mass.",
+        "hi": "प्रबंधन बहुविषयक टीम (न्यूरोटोलॉजी, न्यूरोसर्जरी, रेडिएशन ऑन्कोलॉजी) आकार, वृद्धि, सुनवाई, उम्र और पसंद से तय करती है। छोटे, कम लक्षण वाले या स्थिर ट्यूमर में क्रमिक MRI से सक्रिय निगरानी (wait-and-scan) पहली पसंद है। छोटे से मध्यम बढ़ते ट्यूमर में स्टीरियोटैक्टिक रेडियोसर्जरी (या बड़े में खंडित रेडियोथेरेपी) बिना पिंड निकाले वृद्धि रोकने का लक्ष्य रखती है।"
+      },
+      {
+        "en": "Microsurgical resection is required for large tumours causing brainstem compression, hydrocephalus or marked mass effect. Retrosigmoid and middle-fossa approaches aim to preserve serviceable hearing; the translabyrinthine approach sacrifices hearing for wide access without cerebellar retraction. Subtotal resection leaving a thin capsule cuff protects the facial nerve when tightly adherent, and routine drugs have no role except bevacizumab in selected progressive NF2 cases.",
+        "hi": "ब्रेनस्टेम दबाव, हाइड्रोसिफ़ेलस या बड़े द्रव्यमान प्रभाव वाले ट्यूमर में माइक्रोसर्जरी ज़रूरी है। रेट्रोसिग्मॉइड और मिडिल-फ़ोसा मार्ग उपयोगी सुनवाई बचाने का लक्ष्य रखते हैं; ट्रांसलैबिरिंथाइन मार्ग सुनवाई छोड़कर चौड़ी पहुँच देता है। चिपकी होने पर फ़ेशियल नर्व बचाने हेतु पतला कैप्सूल हिस्सा छोड़ा जा सकता है। साधारण मामलों में दवाओं का कोई रोल नहीं है; केवल चयनित बढ़ते NF2 में बेवासिज़ुमैब विचारा जाता है।"
+      }
+    ],
+    "analogy": {
+      "en": "A vestibular schwannoma sits like an ice-cream cone pushed outward from a narrow funnel: the cone widens the canal, the scoop leans into the brain cistern, and the facial nerve lies stretched across the wrapper.",
+      "hi": "वेस्टिबुलर श्वानोमा संकरी कीप से बाहर निकले आइसक्रीम-कोन जैसा है: कोन नली को चौड़ा करता है, स्कूप मस्तिष्क कुंड में बढ़ता है, और फ़ेशियल नर्व रैपर पर खिंची रहती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Look at word recognition scores alongside pure tones: disproportionately poor speech understanding on one side flags retrocochlear disease.",
+      "hi": "प्योर-टोन के साथ शब्द समझ स्कोर देखें: एकतरफ़ा बहुत खराब शब्द पहचान रेट्रोकॉक्लियर रोग का संकेत है।"
+    },
+    {
+      "en": "Check the corneal reflex (CN V) and facial movement (CN VII) in any patient with asymmetric SNHL and unsteadiness.",
+      "hi": "असमान SNHL और अस्थिरता वाले हर मरीज़ में कॉर्नियल रिफ़्लेक्स (CN V) और चेहरे की गति (CN VII) ज़रूर जाँचें।"
+    },
+    {
+      "en": "Ask about family history of bilateral hearing loss, cataracts or meningiomas to catch NF2 early.",
+      "hi": "NF2 को जल्दी पकड़ने के लिए दोनों कानों में बहरापन, मोतियाबिंद या मेनिंजियोमा का पारिवारिक इतिहास पूछें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Sketch Koos grades I to IV from a radiology textbook example and write next to each whether surveillance, radiosurgery or surgery fits best.",
+      "hi": "रेडियोलॉजी उदाहरण से Koos ग्रेड I से IV का रेखाचित्र बनाएँ और हर एक के सामने निगरानी, रेडियोसर्जरी या सर्जरी की उपयुक्तता लिखें।"
+    },
+    {
+      "en": "Practise explaining the three main consent risks of vestibular schwannoma surgery: permanent hearing loss, facial weakness and CSF leak.",
+      "hi": "वेस्टिबुलर श्वानोमा सर्जरी के तीन मुख्य सहमति जोखिम समझाने का अभ्यास करें: स्थायी बहरापन, चेहरे की कमज़ोरी और CSF रिसाव।"
+    }
+  ],
+  "remember": {
+    "en": "Unilateral tinnitus with asymmetric SNHL means gadolinium MRI of the internal auditory canals. Small stable tumours are watched; growing ones get radiosurgery or microsurgery; bilateral tumours indicate NF2.",
+    "hi": "असमान SNHL के साथ एकतरफ़ा टिनिटस का अर्थ गैडोलिनियम MRI IAC है। छोटे स्थिर ट्यूमर निगरानी में रहते हैं; बढ़ते ट्यूमर में रेडियोसर्जरी या सर्जरी होती है; दोनों ओर ट्यूमर NF2 दर्शाता है।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 45-year-old man has 1 year of right tinnitus and right sensorineural thresholds 25 dB worse than the left. Which investigation is the gold standard?",
+        "hi": "45 वर्षीय पुरुष को 1 वर्ष से दाईं ओर टिनिटस है और दायाँ संवेदी-तंत्रिकीय बहरापन बाएँ से 25 dB अधिक है। स्वर्ण मानक जाँच कौन-सी है?"
+      },
+      "o": [
+        {
+          "en": "High-resolution temporal bone CT",
+          "hi": "हाई-रिज़ॉल्यूशन टेम्पोरल बोन CT"
+        },
+        {
+          "en": "Gadolinium MRI of auditory canals",
+          "hi": "ऑडिटरी कैनाल का गैडोलिनियम MRI"
+        },
+        {
+          "en": "Repeat audiometry after 12 months",
+          "hi": "12 महीने बाद ऑडियोमेट्री दोहराना"
+        },
+        {
+          "en": "Bithermal caloric balance testing",
+          "hi": "बाइथर्मल कैलोरिक संतुलन परीक्षण"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Contrast-enhanced MRI of the internal auditory canals and CPA is the gold standard and detects small intracanalicular tumours reliably. Temporal bone CT (the nearest wrong imaging option) shows late canal flaring but misses small soft-tissue lesions.",
+        "hi": "इंटरनल ऑडिटरी कैनाल और CPA का कॉन्ट्रास्ट MRI स्वर्ण मानक है और छोटे नली के भीतर ट्यूमर स्पष्ट दिखाता है। टेम्पोरल बोन CT (निकटतम गलत इमेजिंग विकल्प) केवल देर से नली चौड़ी होना दिखाता है, छोटे ट्यूमर चूक जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 62-year-old has an 8 mm intracanalicular vestibular schwannoma that has not grown over 1 year, with serviceable hearing. What is usual management?",
+        "hi": "62 वर्षीय व्यक्ति में 8 mm का नली के भीतर वेस्टिबुलर श्वानोमा है जो 1 साल में नहीं बढ़ा है और सुनवाई उपयोगी है। सामान्य प्रबंधन क्या है?"
+      },
+      "o": [
+        {
+          "en": "Active surveillance with serial MRI",
+          "hi": "क्रमिक MRI के साथ सक्रिय निगरानी"
+        },
+        {
+          "en": "Urgent translabyrinthine resection",
+          "hi": "तुरंत ट्रांसलैबिरिंथाइन सर्जरी करें"
+        },
+        {
+          "en": "Stereotactic radiosurgery straight away",
+          "hi": "तुरंत स्टीरियोटैक्टिक रेडियोसर्जरी"
+        },
+        {
+          "en": "First-line oral bevacizumab therapy",
+          "hi": "पहली पसंद मौखिक बेवासिज़ुमैब दवा"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Wait-and-scan surveillance with serial MRI is first choice for small, stable, minimally symptomatic tumours because many stay quiescent for years. Stereotactic radiosurgery (nearest wrong active option) is usually reserved for documented growth or patient preference over observation.",
+        "hi": "छोटे, स्थिर व कम लक्षण वाले ट्यूमर में क्रमिक MRI के साथ निगरानी पहली पसंद है क्योंकि कई वर्षों तक नहीं बढ़ते। स्टीरियोटैक्टिक रेडियोसर्जरी (निकटतम गलत सक्रिय विकल्प) प्रायः बढ़ती हुई गाँठ या मरीज़ की पसंद पर दी जाती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 24-year-old has bilateral vestibular schwannomas on MRI. Which underlying condition should you evaluate for?",
+        "hi": "24 वर्षीय व्यक्ति के MRI में दोनों ओर वेस्टिबुलर श्वानोमा हैं। किस अंतर्निहित रोग की जाँच होनी चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Meniere disease endolymphatic hydrops",
+          "hi": "मेनियर रोग एंडोलिम्फ़ेटिक हाइड्रोप्स"
+        },
+        {
+          "en": "Bilateral cochlear otosclerosis",
+          "hi": "दोनों ओर कॉक्लियर ओटोस्क्लेरोसिस"
+        },
+        {
+          "en": "Neurofibromatosis type 2 (NF2)",
+          "hi": "न्यूरोफाइब्रोमैटोसिस प्रकार 2 (NF2)"
+        },
+        {
+          "en": "Long-standing noise-induced loss",
+          "hi": "लंबे समय का शोर जनित बहरापन"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Bilateral vestibular schwannomas are the hallmark of neurofibromatosis type 2 (NF2) and warrant specialist genetics and multidisciplinary care. Meniere disease (nearest wrong bilateral inner-ear option) causes fluctuating low-frequency hearing loss and vertigo, not enhancing CPA tumours.",
+        "hi": "दोनों ओर वेस्टिबुलर श्वानोमा न्यूरोफाइब्रोमैटोसिस प्रकार 2 (NF2) की पहचान है और आनुवंशिक व बहुविषयक देखभाल चाहिए। मेनियर रोग (निकटतम गलत विकल्प) घटता-बढ़ता कम-आवृत्ति बहरापन व चक्कर देता है, चमकते CPA ट्यूमर नहीं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "inner-ear"
+  },
+  "glossary": [
+    "en3-schwannoma"
+  ],
+  "sources": [
+    "Goldbrunner R, Weller M, Regis J, et al. EANO guideline on the diagnosis and treatment of vestibular schwannoma. Neuro Oncol 2020;22(1):31-45. https://pubmed.ncbi.nlm.nih.gov/31504802/",
+    "BMJ Best Practice. Vestibular schwannoma: symptoms, diagnosis and treatment. https://bestpractice.bmj.com/topics/en-gb/731"
+  ]
+}

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a191f"/><stop offset="100%" stop-color="#071318"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f232a"/><stop offset="100%" stop-color="#0b1b21"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e5bda0"/><stop offset="100%" stop-color="#c39172"/></linearGradient>
+<linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#35a996"/><stop offset="50%" stop-color="#4fd9c2"/><stop offset="100%" stop-color="#288071"/></linearGradient>
+</defs>
+<rect x="4" y="4" width="952" height="592" rx="16" fill="url(#bg)" stroke="#1b343d" stroke-width="2"/>
+<!-- Three panel frames -->
+<rect x="24" y="34" width="290" height="532" rx="12" fill="url(#panel)" stroke="#1e3a44" stroke-width="1.5"/>
+<rect x="335" y="34" width="290" height="532" rx="12" fill="url(#panel)" stroke="#1e3a44" stroke-width="1.5"/>
+<rect x="646" y="34" width="290" height="532" rx="12" fill="url(#panel)" stroke="#1e3a44" stroke-width="1.5"/>
+
+<!-- PANEL 1: Ear drops (head tilted side, ear facing UP, warmed dropper hovering above) -->
+<!-- Horizontal side-lying head & neck silhouette -->
+<path d="M58 430 L58 366 C58 296 108 264 172 264 C236 264 282 296 282 366 L282 430 Z" fill="url(#skin)" stroke="#8c6248" stroke-width="2.5"/>
+<!-- Pinna & ear canal facing upward -->
+<path d="M126 320 C114 294 142 276 176 280 C212 284 226 310 212 338 C196 364 152 366 132 346" fill="#d9a88a" stroke="#8c6248" stroke-width="2.5"/>
+<ellipse cx="168" cy="318" rx="22" ry="18" fill="#5e2d2e" stroke="#8c6248" stroke-width="2"/>
+<!-- Canal going down toward drum inside head -->
+<path d="M150 322 L152 406 L186 406 L186 322" fill="#462022"/>
+<!-- Tympanic membrane at bottom of canal -->
+<ellipse cx="169" cy="408" rx="19" ry="6" fill="#dfd9cc" stroke="#42CDB5" stroke-width="2"/>
+<!-- Dropper bottle hovering cleanly above canal -->
+<rect x="148" y="106" width="42" height="72" rx="10" fill="url(#bottle)" stroke="#0d1d23" stroke-width="2"/>
+<path d="M161 178 L177 178 L172 222 L166 222 Z" fill="#dce6ed" stroke="#5b6f7d" stroke-width="1.5"/>
+<!-- Falling ear drops -->
+<path d="M169 240 C169 240 160 256 160 262 C160 267 164 271 169 271 C174 271 178 267 178 262 C178 256 169 240 169 240 Z" fill="#42CDB5"/>
+<circle cx="169" cy="296" r="6" fill="#42CDB5" opacity="0.85"/>
+<!-- Gentle tragus pumping arrow -->
+<path d="M222 334 L256 334" stroke="#42CDB5" stroke-width="2.5"/>
+<path d="M230 326 L220 334 L230 342" stroke="#42CDB5" stroke-width="2.5"/>
+<!-- Fluid pool arrow reaching drum -->
+<path d="M169 348 L169 392" stroke="#42CDB5" stroke-width="2.2" stroke-dasharray="4 5"/>
+
+<!-- PANEL 2: Nasal spray (coronal cross-section, OUTWARD aim away from septum) -->
+<!-- Nose outer contour -->
+<path d="M388 370 C388 268 430 168 480 168 C530 168 572 268 572 370 Z" fill="url(#skin)" stroke="#8c6248" stroke-width="2.5"/>
+<!-- Both nasal cavities dark interior -->
+<path d="M408 352 C410 278 442 206 472 206 L472 352 Z" fill="#4f2023"/>
+<path d="M552 352 C550 278 518 206 488 206 L488 352 Z" fill="#4f2023"/>
+<!-- Central midline septum -->
+<rect x="472" y="196" width="16" height="164" rx="4" fill="#d98e92" stroke="#78343a" stroke-width="2"/>
+<!-- Lateral wall turbinates (right cavity = viewer's left, left cavity = viewer's right) -->
+<path d="M408 264 Q444 268 440 296 Q436 320 408 320 Z" fill="#c2636b"/>
+<path d="M552 264 Q516 268 520 296 Q524 320 552 320 Z" fill="#c2636b"/>
+<!-- Spray bottle entering viewer's right nostril, angled OUTWARD to lateral wall -->
+<g transform="rotate(24 522 390)">
+<rect x="502" y="390" width="44" height="92" rx="10" fill="url(#bottle)" stroke="#0d1d23" stroke-width="2"/>
+<path d="M510 390 L538 390 L530 330 L518 330 Z" fill="#dce6ed" stroke="#5b6f7d" stroke-width="1.5"/>
+</g>
+<!-- Outward spray mist fan onto turbinates (away from septum) -->
+<path d="M538 324 L548 266" stroke="#42CDB5" stroke-width="2.5" stroke-dasharray="4 4"/>
+<path d="M538 324 L526 270" stroke="#42CDB5" stroke-width="2.5" stroke-dasharray="4 4"/>
+<path d="M538 324 L560 282" stroke="#42CDB5" stroke-width="2.5" stroke-dasharray="4 4"/>
+<circle cx="539" cy="272" r="4" fill="#42CDB5" opacity="0.85"/>
+<circle cx="527" cy="284" r="3.5" fill="#42CDB5" opacity="0.75"/>
+<circle cx="550" cy="288" r="3.5" fill="#42CDB5" opacity="0.75"/>
+<!-- Subtle X/bar on midline septum showing avoid septal aim -->
+<line x1="480" y1="226" x2="480" y2="334" stroke="#f0a098" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.8"/>
+
+<!-- PANEL 3: Throat gargle (head tilted back, held over tonsil/posterior tongue) -->
+<!-- Sagittal head tilted backward ~28 degrees -->
+<path d="M726 112 C780 96 844 128 852 212 L846 312 L846 408 L762 408 L762 340 C742 332 726 306 726 286 L702 278 C686 270 688 248 708 238 L694 210 C676 196 688 176 708 174 L696 144 C692 126 708 116 726 112 Z" fill="url(#skin)" stroke="#8c6248" stroke-width="2.5"/>
+<!-- Oral cavity and oropharynx sloping backward -->
+<path d="M708 244 L792 218 Q824 226 824 282 L824 388 L792 388 L792 288 Q752 292 718 274 Z" fill="#6b2f35" stroke="#9e5a60" stroke-width="1.5"/>
+<!-- Epiglottis closed barrier protecting lower airway -->
+<path d="M786 332 Q806 312 818 336" stroke="#e5bda0" stroke-width="5" fill="none"/>
+<!-- Pooled gargle fluid held cleanly in posterior oropharynx above epiglottis -->
+<path d="M770 250 Q796 240 822 252 L822 298 Q806 310 788 302 Q774 288 770 250 Z" fill="#42CDB5" opacity="0.82"/>
+<!-- Bubbles/swirl marks showing active gargle contact -->
+<circle cx="792" cy="266" r="4" fill="#e6faf6" opacity="0.85"/>
+<circle cx="808" cy="276" r="5" fill="#e6faf6" opacity="0.85"/>
+<circle cx="796" cy="288" r="3" fill="#e6faf6" opacity="0.85"/>
+<!-- Small gargle cup below -->
+<path d="M744 452 L840 452 L826 528 L758 528 Z" fill="url(#bottle)" stroke="#0d1d23" stroke-width="2"/>
+<ellipse cx="792" cy="452" rx="48" ry="10" fill="#bceee5" stroke="#0d1d23" stroke-width="1.5"/>
+<path d="M792 434 L792 414" stroke="#42CDB5" stroke-width="2.2" stroke-dasharray="4 4"/>
+</svg>
