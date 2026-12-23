@@ -3376,11 +3376,16 @@
   function appClean(q) { var c = String(q || "").replace(APP_WORDS, " ").replace(/\s+/g, " ").trim(); return c || String(q || ""); }
   /* An exam MCQ with its options gets the model's answer alone: a dose list, a drug-safety card or a protocol page went on top of
    * "In DIC following are seen except A) ... D)" and left no letter (iPhone bank run 2026-12-23). */
-  var MCQ_OPT = /^\s*\(?([A-J])[).]\s+(\S.*)$/;
+  /* The question arrives with its line breaks flattened (appClean), so options are read in one pass: letters must run A, B, C in order,
+   * which keeps "B. P. 120/80" from counting. */
   function mcqOptions(q) {
-    var o = {}, n = 0;
-    String(q || "").split("\n").forEach(function (ln) { var m = ln.match(MCQ_OPT); if (m && !o[m[1]]) { o[m[1]] = m[2].trim(); n++; } });
-    return n >= 2 && o.A && o.B ? o : null;
+    var re = /(?:^|\s)\(?([A-J])[).]\s+/g, m, hits = [];
+    q = String(q || "");
+    while ((m = re.exec(q))) { if (m[1].charCodeAt(0) - 65 === hits.length) hits.push({ k: m[1], at: m.index + m[0].length, from: m.index }); }
+    if (hits.length < 2) return null;
+    var o = {};
+    hits.forEach(function (h, i) { o[h.k] = q.slice(h.at, i + 1 < hits.length ? hits[i + 1].from : q.length).split(/\s*\n|\s+(?:Answer with|Reply with)\b/)[0].trim(); });
+    return o;
   }
   function optKey(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
   /* "D, Vitamin D." when Vitamin D is option F: the named option wins over the letter, only when exactly one option is named. */
@@ -3409,7 +3414,8 @@
     }
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
     var mo = !(opts && (opts.mode || opts.systemOverride)) && mcqOptions(pkg && pkg.question);
-    if (mo) return answerOnce(pkg, opts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
+    if (mo) { var mopts = {}, mk; for (mk in (opts || {})) mopts[mk] = opts[mk]; mopts._noCard = true; }
+    if (mo) return answerOnce(pkg, mopts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
     return drugSafety(pkg, opts).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;

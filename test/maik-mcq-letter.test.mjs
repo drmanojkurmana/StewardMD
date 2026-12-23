@@ -6,14 +6,17 @@ globalThis.window = globalThis; globalThis.localStorage = { getItem: () => null,
 globalThis.document = globalThis.document || { addEventListener() {}, createElement: () => ({ style: {} }), querySelector: () => null };
 const M = createRequire(import.meta.url)("../maik-local.js")._mcq;
 
-test("options are read only from a real A) B) list", () => {
+test("options are read only from a real A) B) list, also after the app flattens line breaks", () => {
+  const flat = "In DIC except\nA) Fibrinogen decreased\nB) Thrombocytopenia\nC) Normal APTT\nAnswer with the option letter first.".replace(/\s+/g, " ");
+  assert.deepEqual(M.options(flat), { A: "Fibrinogen decreased", B: "Thrombocytopenia", C: "Normal APTT" });
+  assert.equal(M.options("BP 120/80 B. P. normal"), null);
   assert.deepEqual(M.options("In DIC except\nA) Fibrinogen decreased\nB) Thrombocytopenia\nC) Normal APTT"), { A: "Fibrinogen decreased", B: "Thrombocytopenia", C: "Normal APTT" });
   assert.equal(M.options("what is a) thing and b) other"), null);
   assert.equal(M.options("dose of paracetamol"), null);
 });
 
 test("the named option fixes a wrong letter; unclear answers stay as they are", () => {
-  const o = M.options("Which vitamin?\nA) Vitamin A\nB) Vitamin C\nD) Vitamin K\nF) Vitamin D");
+  const o = { A: "Vitamin A", B: "Vitamin C", D: "Vitamin K", F: "Vitamin D" };
   assert.equal(M.fixLetter("D, Vitamin D.\n\nwhy", o), "F, Vitamin D.\n\nwhy");
   assert.equal(M.fixLetter("From MaiK's own knowledge\n\nNot in the StewardMD Knowledge Base.\n\nD) Vitamin D\nx", o).split("\n")[4], "F) Vitamin D");
   for (const t of ["F) Vitamin D", "D) Vitamin K", "A) Vitamin", "B", "Key points\nVitamin D is needed"]) assert.equal(M.fixLetter(t, o), t);
