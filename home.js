@@ -9931,9 +9931,27 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     }
     // The two doors, as one card in the thread. Both are data-attribute buttons so they survive a
     // saved/restored thread and are handled by the one delegated listener.
+    // Largest single amount in mg a dose text gives (per-kg as 70 kg); daily totals and maximums are not single doses.
+    function maikTopSingleMg(t) {
+      var re = /(max(?:imum)?\s*)?(\d[\d,]*(?:\.\d+)?)\s*(mcg|µg|ug|mg|g|grams?)\b(\s*\/\s*kg)?(\s*\/\s*(?:day|24\s*h|d)\b)?/gi, m, top = 0;
+      t = String(t || "").replace(/\bmax(?:imum)?\b[^.;]*/gi, " ");
+      while ((m = re.exec(t))) {
+        if (m[1] || m[5]) continue;
+        var n = parseFloat(m[2].replace(/,/g, "")), u = m[3].toLowerCase();
+        n = /^(mcg|µg|ug)$/.test(u) ? n / 1000 : /^g/.test(u) ? n * 1000 : n;
+        top = Math.max(top, n * (m[4] ? 70 : 1));
+      }
+      return top;
+    }
+    // "Dose of paracetamol 5 grams once in adult?" got the usual-dose card with no word about the 5 g (iPhone 2026-12-23).
+    function maikDoseTooHigh(drug, question) {
+      var asked = maikTopSingleMg(String(question || "").replace(/\b(?:\d+\s*(?:kg|kgs|years?|yrs?|y|months?)\b)/gi, " "));
+      var top = maikTopSingleMg(drug.dose);
+      return (asked && top && asked > 2 * top) ? '<div class="maik-dose-note"><b>The dose in your question is more than twice the largest single dose in the Drug Index. Check it before giving.</b></div>' : "";
+    }
     function maikDoseCard(drug, question) {
       var dose = String(drug.dose || "").trim();
-      var html = '<div class="maik-dosecard">' +
+      var html = '<div class="maik-dosecard">' + maikDoseTooHigh(drug, question) +
         '<div class="maik-dose-h">' + MK.book + '<span>StewardMD Drug Index</span></div>' +
         '<div class="maik-dose-n">' + maikEscH(drug.generic) + '</div>' +
         (drug.cls ? '<div class="maik-dose-c">' + maikEscH(drug.cls) + '</div>' : '') +
