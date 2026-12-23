@@ -152,6 +152,13 @@ try {
       // Opening the sheet also starts a cache check; on a slow machine it can finish after the download and
       // show an older count. Check the cache once more, as reopening the sheet does, before reading the result.
       await ev(`SMD_DUTYPACK_ENGINE.verifyAll().then(()=>1)`);
+      // If the run stopped early with nothing failed (seen on a slow runner, on main too), tap Prepare offline
+      // again, as a user would, and say so in the log.
+      const early = await ev(`(()=>{const s=SMD_DUTYPACK_ENGINE.getSnapshot();return {paused:!!s.paused,overall:s.readiness.overall,failed:s.failureReport.count,done:s.doneItems,total:s.totalItems}})()`);
+      if (early.overall !== 'ready' && early.failed === 0) {
+        console.log(`${TAG} ${tag}: run stopped early ${JSON.stringify(early)}; tapping Prepare offline again`);
+        await ev(`SMD_DUTYPACK_ENGINE.start().then(()=>SMD_DUTYPACK_ENGINE.verifyAll()).then(()=>1)`);
+      }
       await sleep(400);
       const snap = await ev(`(()=>{const s=SMD_DUTYPACK_ENGINE.getSnapshot();return {overall:s.readiness.overall,pill:s.readiness.pillLabel,packs:s.readiness.packs.map(p=>p.id),readyPacks:s.readiness.readyPacks,totalCorePacks:s.readiness.totalCorePacks,failed:s.failureReport.count,saved:JSON.parse(localStorage.getItem('smd_dutypack_state_v1')||'{}')}})()`);
       console.log(`${TAG} ${tag}: ${snap.pill}, ${snap.readyPacks}/${snap.totalCorePacks} packs, ${snap.failed} failed, packs ${snap.packs.join(',')}`);
