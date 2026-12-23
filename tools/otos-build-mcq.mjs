@@ -98,7 +98,7 @@ export function build(rows) {
     id: r.id, cop: r.cop, ct: r.choice_type,
     q: cleanText(r.question), o: [r.opa, r.opb, r.opc, r.opd].map(cleanText), exp: cleanText(r.exp), topic: cleanText(r.topic_name),
   }));
-  const rep = buildRepair(pre.flatMap((r) => [r.q, ...r.o, r.exp, r.topic]));
+  const rep = buildRepair(pre.flatMap((r) => [r.q, ...r.o, r.exp, r.topic]), { keep: ["ca"] }); // "Ca" is carcinoma here, not a damaged "Cart"
   st.repairWords = rep.fix.size;
   let repaired = 0;
   const fixText = (t) => { const u = rep.apply(t); if (u !== t) repaired++; return u; };

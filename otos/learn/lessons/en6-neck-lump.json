@@ -1,0 +1,263 @@
+{
+  "id": "en6-neck-lump",
+  "unit": "en6",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAO-HNSF 2017 Neck Mass in Adults (Pynnonen et al., PMID 28891425): treat persistent adult neck mass (>=2 weeks) as malignant until proved otherwise; contrast CT neck initial imaging (ultrasound for suspected thyroid); FNA first-line tissue sampling, avoid upfront open biopsy",
+      "NICE NG12: urgent 2-week referral for unexplained neck lump aged 45 and over",
+      "Midline vs lateral differential (thyroglossal duct cyst moves with tongue protrusion; branchial cyst along anterior border of SCM)"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Evaluating a neck lump and lymph node levels",
+    "hi": "गर्दन की गाँठ का मूल्यांकन और लिम्फ़ नोड स्तर"
+  },
+  "idea": {
+    "en": "A persistent neck lump in an adult is cancer until proved otherwise. Map its location to [[neck-levels]], examine the entire upper aerodigestive tract, order the right imaging and use fine-needle aspiration (FNA) before considering an open biopsy.",
+    "hi": "वयस्क में लंबे समय तक बनी रहने वाली गर्दन की गाँठ को उल्टा साबित होने तक कैंसर मानें। इसका स्थान [[neck-levels]] में दर्ज करें, पूरे ऊपरी वायु-पाचन मार्ग की जाँच करें, सही इमेजिंग कराएँ और ओपन बायोप्सी से पहले फ़ाइन-नीडल एस्पिरेशन (FNA) करें।"
+  },
+  "see": {
+    "img": "learn/media/en6-neck-lump.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Anterior-lateral anatomical view of the neck displaying cervical lymph node levels IA through VII in green along the submental, submandibular, internal jugular, posterior triangle, central and superior mediastinal regions, with the sternocleidomastoid muscle, internal jugular vein and spinal accessory nerve labelled.",
+      "hi": "गर्दन का सामने-बग़ल से शारीरिक चित्र जिसमें सर्वाइकल लिम्फ़ नोड स्तर IA से VII हरे रंग में सबमेंटल, सबमैंडिबुलर, इंटरनल जुगुलर, पोस्टीरियर ट्रायंगल, सेंट्रल और सुपीरियर मीडियास्टिनल क्षेत्रों में दिख रहे हैं, साथ में स्टर्नोक्लीडोमैस्टॉइड, इंटरनल जुगुलर वेन और स्पाइनल एक्सेसरी तंत्रिका हैं।"
+    },
+    "caption": {
+      "en": "Cervical lymph node levels IA to VII with key surgical landmarks: sternocleidomastoid, internal jugular vein and spinal accessory nerve (CN XI).",
+      "hi": "सर्वाइकल लिम्फ़ नोड स्तर IA से VII और मुख्य सर्जिकल निशान: स्टर्नोक्लीडोमैस्टॉइड, इंटरनल जुगुलर वेन और स्पाइनल एक्सेसरी तंत्रिका (CN XI)।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.48,
+        "y": 0.23,
+        "label": {
+          "en": "Level IB (submandibular)",
+          "hi": "स्तर IB (सबमैंडिबुलर)"
+        },
+        "note": {
+          "en": "Drains the oral cavity, anterior tongue, lips and submandibular gland. Oral cancers commonly metastasise here first.",
+          "hi": "ओरल कैविटी, आगे की जीभ, होंठ और सबमैंडिबुलर ग्रंथि से ड्रेनेज। मुँह के कैंसर अक्सर पहले यहीं फैलते हैं।"
+        }
+      },
+      {
+        "x": 0.45,
+        "y": 0.35,
+        "label": {
+          "en": "Level II (upper jugular)",
+          "hi": "स्तर II (ऊपरी जुगुलर)"
+        },
+        "note": {
+          "en": "Drains the oropharynx, nasopharynx, tonsil, tongue base and supraglottis. Common site for HPV-positive nodal metastasis and second branchial cleft cyst.",
+          "hi": "ओरोफ़ैरिंक्स, नैसोफ़ैरिंक्स, टॉन्सिल, जीभ का पिछला हिस्सा और सुप्राग्लॉटिस से ड्रेनेज। HPV-पॉज़िटिव मेटास्टेसिस और ब्रैंकियल सिस्ट की आम जगह।"
+        }
+      },
+      {
+        "x": 0.48,
+        "y": 0.5,
+        "label": {
+          "en": "Internal jugular vein",
+          "hi": "इंटरनल जुगुलर वेन (IJV)"
+        },
+        "note": {
+          "en": "Levels II, III and IV lie along the internal jugular chain. Modified radical neck dissection can preserve IJV, SCM and CN XI.",
+          "hi": "स्तर II, III और IV इंटरनल जुगुलर श्रृंखला के साथ स्थित हैं। मॉडिफ़ाइड रैडिकल नेक डिसेक्शन में IJV, SCM और CN XI को बचाया जा सकता है।"
+        }
+      },
+      {
+        "x": 0.64,
+        "y": 0.52,
+        "label": {
+          "en": "Spinal accessory nerve (CN XI)",
+          "hi": "स्पाइनल एक्सेसरी तंत्रिका (CN XI)"
+        },
+        "note": {
+          "en": "Exits behind SCM and crosses Level V to trapezius. Injury causes shoulder droop and weak arm abduction.",
+          "hi": "SCM के पीछे निकलकर स्तर V से होते हुए ट्रेपीज़ियस तक जाती है। चोट से कंधा झुकना और हाथ ऊपर उठाने में कमज़ोरी होती है।"
+        }
+      },
+      {
+        "x": 0.4,
+        "y": 0.68,
+        "label": {
+          "en": "Level VI (central)",
+          "hi": "स्तर VI (सेंट्रल)"
+        },
+        "note": {
+          "en": "Pretracheal and paratracheal nodes draining the thyroid gland, glottis and subglottis.",
+          "hi": "थायरॉइड ग्रंथि, ग्लॉटिस और सबग्लॉटिस से ड्रेन करने वाले प्रीट्रेकियल और पैराट्रेकियल नोड।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Age guides likelihood: in children most neck lumps are reactive/inflammatory or congenital cysts; in adults a non-resolving lump present for 2 weeks or more carries a high risk of head and neck squamous carcinoma, lymphoma, thyroid or salivary malignancy.",
+        "hi": "उम्र जोखिम बताती है: बच्चों में अधिकतर गाँठें संक्रमण या जन्मजात सिस्ट होती हैं; वयस्कों में 2 सप्ताह या अधिक समय से बनी गाँठ में कैंसर (स्क्वैमस कार्सिनोमा, लिम्फ़ोमा, थायरॉइड या लार ग्रंथि कैंसर) का ख़तरा अधिक होता है।"
+      },
+      {
+        "en": "Midline versus lateral location narrows the diagnosis fast. Midline: thyroglossal duct cyst (moves UP on swallowing AND tongue protrusion; treated by Sistrunk operation removing the central hyoid), thyroid nodule (moves on swallowing only) or dermoid cyst. Lateral: lymph nodes, branchial cleft cyst (anterior border of SCM), carotid body tumour or salivary mass.",
+        "hi": "मध्य रेखा बनाम पार्श्व स्थान निदान तेज़ करता है। मध्य रेखा: थायरोग्लॉसल डक्ट सिस्ट (निगलने और जीभ बाहर निकालने दोनों पर ऊपर हिलती है; Sistrunk सर्जरी में बीच की हायॉइड हड्डी भी निकालते हैं), थायरॉइड गाँठ (केवल निगलने पर हिलती है) या डर्मॉइड सिस्ट। पार्श्व: लिम्फ़ नोड, ब्रैंकियल सिस्ट (SCM के आगे के किनारे पर), कैरोटिड बॉडी ट्यूमर या लार ग्रंथि की गाँठ।"
+      },
+      {
+        "en": "Always map nodes to [[neck-levels]] to predict the primary site: Level I points to oral cavity; Level II to oropharynx, nasopharynx or supraglottis; Level V to nasopharynx or scalp; Level VI to thyroid or subglottis; left supraclavicular (Virchow's node) to abdominal or thoracic malignancy.",
+        "hi": "प्राथमिक कैंसर अनुमान लगाने के लिए नोड्स को [[neck-levels]] से जोड़ें: स्तर I = मुँह; स्तर II = ओरोफ़ैरिंक्स, नैसोफ़ैरिंक्स या सुप्राग्लॉटिस; स्तर V = नैसोफ़ैरिंक्स या सिर की त्वचा; स्तर VI = थायरॉइड या सबग्लॉटिस; बायाँ सुप्राक्लेविकुलर (Virchow's node) = पेट या छाती का कैंसर।"
+      },
+      {
+        "en": "Red flags requiring urgent evaluation (2-week suspected cancer pathway if unexplained and aged 45 or over): duration over 2 weeks, size over 1.5 cm, firm or fixed texture, skin ulceration, hoarseness, dysphagia, unilateral ear pain, smoking or alcohol history, and B symptoms (fever, night sweats, weight loss).",
+        "hi": "चेतावनी लक्षण (45 वर्ष या अधिक में अज्ञात गाँठ पर 2 सप्ताह का रेफ़रल): 2 सप्ताह से अधिक अवधि, 1.5 cm से बड़ा आकार, सख़्त या चिपकी हुई गाँठ, त्वचा पर घाव, बैठी आवाज़, निगलने में कठिनाई, एकतरफ़ा कान दर्द, धूम्रपान/शराब इतिहास, और B लक्षण (बुखार, रात को पसीना, वज़न घटना)।"
+      },
+      {
+        "en": "Order the right first test: contrast-enhanced CT of the neck for most non-pulsatile, non-thyroid adult neck masses; ultrasound first when a thyroid origin is suspected. Do NOT give blind repeated courses of antibiotics without signs of bacterial infection.",
+        "hi": "सही पहली जाँच चुनें: अधिकतर नॉन-पल्सेटाइल, नॉन-थायरॉइड वयस्क गाँठों के लिए गर्दन का कॉन्ट्रास्ट CT; थायरॉइड की आशंका हो तो पहले अल्ट्रासाउंड। बैक्टीरियल संक्रमण के स्पष्ट लक्षणों के बिना बार-बार एंटीबायोटिक न दें।"
+      },
+      {
+        "en": "Use fine-needle aspiration (FNA), ideally ultrasound-guided, as the first-line tissue test when imaging does not show a clearly benign lesion. Avoid upfront open surgical biopsy or excision before excluding squamous carcinoma, because opening the neck can seed tumour cells and complicate later neck dissection.",
+        "hi": "इमेजिंग में स्पष्ट सौम्य कारण न मिले तो फ़ाइन-नीडल एस्पिरेशन (FNA), बेहतर हो अल्ट्रासाउंड-गाइडेड, पहली ऊतक जाँच है। स्क्वैमस कार्सिनोमा ख़ारिज किए बिना सीधी ओपन बायोप्सी न करें, क्योंकि इससे कैंसर फैल सकता है और बाद का नेक डिसेक्शन कठिन होता है।"
+      },
+      {
+        "en": "Always look for a hidden primary before treating a metastatic node: perform complete oral, pharyngeal and laryngeal examination including flexible nasendoscopy.",
+        "hi": "मेटास्टैटिक नोड का इलाज करने से पहले हमेशा छिपे हुए प्राथमिक कैंसर को खोजें: फ़्लेक्सिबल नैसेंडोस्कोपी सहित पूरे मुँह, ग्रसनी और लैरिंक्स की जाँच करें।"
+      }
+    ],
+    "analogy": {
+      "en": "Lymph nodes are the mailboxes for each district of the head and neck. Reading the level tells you which street to search for the primary problem.",
+      "hi": "लिम्फ़ नोड्स सिर और गर्दन के हर मोहल्ले के डाकखाने जैसे हैं। स्तर देखकर पता चल जाता है कि असली समस्या किस गली में खोजनी है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A cystic-feeling lateral neck lump in an adult over 40 is cystic metastatic squamous carcinoma (often HPV-positive oropharyngeal) until proved otherwise, not a harmless branchial cyst.",
+      "hi": "40 से अधिक उम्र के वयस्क में गर्दन के किनारे की सिस्ट जैसी गाँठ को उल्टा साबित होने तक सिस्टिक मेटास्टैटिक कैंसर मानें, साधारण ब्रैंकियल सिस्ट नहीं।"
+    },
+    {
+      "en": "Never excise a midline thyroglossal cyst without first confirming a normal functioning thyroid gland is present in the neck.",
+      "hi": "गर्दन में सामान्य थायरॉइड ग्रंथि की मौजूदगी पक्की किए बिना मध्य रेखा की थायरोग्लॉसल सिस्ट कभी न निकालें।"
+    },
+    {
+      "en": "A pulsatile mass at the carotid bifurcation (carotid body tumour) moves side-to-side but not up-and-down; never perform FNA or open biopsy on it.",
+      "hi": "कैरोटिड बाइफ़र्केशन पर धड़कने वाली गाँठ (carotid body tumour) दाएँ-बाएँ हिलती है पर ऊपर-नीचे नहीं; इस पर FNA या ओपन बायोप्सी कभी न करें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Draw levels I to VI on a patient's neck during a bedside exam and name one primary drainage site for each level.",
+      "hi": "बेडसाइड जाँच के दौरान किसी मरीज़ की गर्दन पर स्तर I से VI का स्थान पहचानें और प्रत्येक के लिए एक प्राथमिक ड्रेनेज क्षेत्र बताएँ।"
+    },
+    {
+      "en": "Always ask a patient with a midline lump to swallow water and stick out their tongue while you watch movement.",
+      "hi": "मध्य रेखा की गाँठ वाले हर मरीज़ को पानी निगलने और जीभ बाहर निकालने को कहकर गाँठ की गति देखें।"
+    }
+  ],
+  "remember": {
+    "en": "Adult neck lump for 2 weeks or more = cancer until proved otherwise; map to Levels I to VII; contrast CT (US for thyroid) and FNA first; avoid upfront open biopsy.",
+    "hi": "वयस्क में 2 सप्ताह या अधिक की गर्दन गाँठ = उल्टा साबित होने तक कैंसर; स्तर I से VII में दर्ज करें; पहले कॉन्ट्रास्ट CT (थायरॉइड में अल्ट्रासाउंड) और FNA; सीधी ओपन बायोप्सी से बचें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 55-year-old smoker has a firm, painless, non-tender 2.5 cm mass in Level II for 4 weeks. What is the best next tissue investigation?",
+        "hi": "55 वर्षीय धूम्रपान करने वाले में स्तर II में 4 सप्ताह से सख़्त, दर्दरहित 2.5 cm गाँठ है। अगली सबसे अच्छी ऊतक जाँच क्या है?"
+      },
+      "o": [
+        {
+          "en": "Excisional open biopsy now",
+          "hi": "अभी सीधी ओपन बायोप्सी"
+        },
+        {
+          "en": "Ultrasound-guided FNA test",
+          "hi": "अल्ट्रासाउंड-गाइडेड FNA जाँच"
+        },
+        {
+          "en": "Incisional wedge biopsy",
+          "hi": "इंसीजनल वेज बायोप्सी"
+        },
+        {
+          "en": "Empirical antibiotic trial",
+          "hi": "दो सप्ताह एंटीबायोटिक ट्रायल"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "FNA (ideally ultrasound-guided) provides safe, accurate diagnosis without violating fascial planes or seeding squamous carcinoma. Upfront open excisional or incisional biopsy can worsen staging and complicate subsequent neck dissection.",
+        "hi": "अल्ट्रासाउंड-गाइडेड FNA बिना फ़ैशियल परत खोले और कैंसर फैलाए सुरक्षित निदान देता है। सीधी ओपन बायोप्सी स्टेजिंग बिगाड़ती है और आगे की सर्जरी कठिन करती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which midline neck swelling rises upwards both on swallowing and on sticking out the tongue?",
+        "hi": "मध्य रेखा की कौन-सी सूजन निगलने और जीभ बाहर निकालने, दोनों पर ऊपर उठती है?"
+      },
+      "o": [
+        {
+          "en": "Thyroglossal duct cyst",
+          "hi": "थायरोग्लॉसल डक्ट सिस्ट"
+        },
+        {
+          "en": "Benign thyroid adenoma",
+          "hi": "सौम्य थायरॉइड एडेनोमा"
+        },
+        {
+          "en": "Branchial cleft cyst",
+          "hi": "ब्रैंकियल क्लेफ़्ट सिस्ट"
+        },
+        {
+          "en": "Midline dermoid cyst",
+          "hi": "मध्य रेखा डर्मॉइड सिस्ट"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "A thyroglossal duct cyst attaches to the hyoid and foramen caecum, so it moves up with tongue protrusion as well as swallowing. A thyroid adenoma moves up only with swallowing.",
+        "hi": "थायरोग्लॉसल डक्ट सिस्ट हायॉइड और फ़ोरामेन सीकम से जुड़ी होती है, इसलिए निगलने और जीभ निकालने दोनों पर उठती है। थायरॉइड गाँठ केवल निगलने पर उठती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Injury to which nerve during Level V dissection causes shoulder droop and weak arm abduction above 90 degrees?",
+        "hi": "स्तर V डिसेक्शन के दौरान किस तंत्रिका की चोट से कंधा झुकता है और हाथ 90 डिग्री से ऊपर उठाने में कमज़ोरी होती है?"
+      },
+      "o": [
+        {
+          "en": "Spinal accessory nerve",
+          "hi": "स्पाइनल एक्सेसरी तंत्रिका"
+        },
+        {
+          "en": "Marginal mandibular branch",
+          "hi": "मार्जिनल मैंडिबुलर शाखा"
+        },
+        {
+          "en": "Hypoglossal motor nerve",
+          "hi": "हाइपोग्लॉसल मोटर तंत्रिका"
+        },
+        {
+          "en": "Recurrent laryngeal nerve",
+          "hi": "रिकरेंट लैरिंजियल तंत्रिका"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "The spinal accessory nerve (CN XI) crosses Level V to supply the trapezius muscle. Injury to the marginal mandibular branch causes drooping of the lower lip corner, not shoulder weakness.",
+        "hi": "स्पाइनल एक्सेसरी तंत्रिका (CN XI) स्तर V पार कर ट्रेपीज़ियस को चलाती है। मार्जिनल मैंडिबुलर शाखा की चोट से निचले होंठ का कोना झुकता है, कंधा नहीं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "head-neck-tumours"
+  },
+  "glossary": [
+    "neck-levels"
+  ],
+  "sources": [
+    "Pynnonen MA, Gillespie MB, Roman B, et al. AAO-HNSF Clinical Practice Guideline: Evaluation of the Neck Mass in Adults. Otolaryngol Head Neck Surg 2017;157(2_suppl):S1-S30 (PMID: 28891425; https://pubmed.ncbi.nlm.nih.gov/28891425/).",
+    "NICE NG12: Suspected cancer: recognition and referral (https://www.nice.org.uk/guidance/ng12).",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (Elsevier), Neck Masses and Neck Dissection."
+  ]
+}

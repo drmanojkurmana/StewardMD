@@ -1,0 +1,106 @@
+{
+  "v": 1,
+  "unit": "enr1",
+  "items": [
+    {
+      "id": "enr1-masking",
+      "file": "../diagrams/enr1-masking.svg",
+      "w": 480,
+      "h": 300,
+      "kind": "diagram",
+      "topic": "enr1",
+      "alt": {
+        "en": "A graph without text dividing masking level into three shaded vertical bands. In the left amber band the threshold slopes downward as noise rises (undermasking). In the middle teal band bounded by dashed lines, three bold dots lie flat at the same level (plateau). In the right coral band the threshold slopes downward again (overmasking). A blue double-headed bar underneath extends rightward across the coral boundary to represent wider headroom with insert earphones.",
+        "hi": "बिना पाठ का ग्राफ़ जो मास्किंग स्तर को तीन खड़ी पट्टियों में बाँटता है। बाईं amber पट्टी में शोर बढ़ने पर थ्रेशोल्ड नीचे गिरता है (undermasking), बीच की teal पट्टी में तीन बिंदु एक सीध में रहते हैं (plateau), और दाईं coral पट्टी में थ्रेशोल्ड फिर गिरता है (overmasking)। नीचे नीली पट्टी insert ईयरफ़ोन से बढ़ने वाली सुरक्षित सीमा दिखाती है।"
+      },
+      "caption": {
+        "en": "Hood masking plateau curve showing undermasking, safe three-step plateau, overmasking and the wider window gained with insert earphones.",
+        "hi": "Hood मास्किंग प्लैटो वक्र: undermasking, तीन कदम का सुरक्षित प्लैटो, overmasking और insert ईयरफ़ोन से बढ़ी सुरक्षित सीमा।"
+      },
+      "route": "original",
+      "author": "StewardMD (MAIKNOWLEDGE LLP)",
+      "source": "Original diagram drawn for StewardMD Otos (lesson enr1-masking)",
+      "licence": "Original, MAIKNOWLEDGE LLP"
+    },
+    {
+      "id": "enr1-reflex-oae-abr",
+      "file": "enr1-reflex-oae-abr.webp",
+      "w": 960,
+      "h": 717,
+      "kind": "illustration",
+      "topic": "enr1",
+      "alt": {
+        "en": "A sleeping infant with scalp recording electrodes connected to a cutaway view of the cochlea, eighth cranial nerve and midbrain, paired with a plotted auditory brainstem response waveform labelling waves I through VI over 0 to 10 milliseconds.",
+        "hi": "सोता हुआ शिशु जिसके सिर पर रिकॉर्डिंग इलेक्ट्रोड लगे हैं, साथ में कॉक्लिया, आठवीं नस और मिडब्रेन का चित्र तथा 0 से 10 मिलीसेकंड पर वेव I से VI तक का ABR ग्राफ़ दिख रहा है।"
+      },
+      "caption": {
+        "en": "Auditory brainstem response (ABR / BERA) recording setup and waves I through VI.",
+        "hi": "ऑडिटरी ब्रेनस्टेम रिस्पॉन्स (ABR / BERA) रिकॉर्डिंग सेटअप और वेव I से VI।"
+      },
+      "route": "original",
+      "author": "StewardMD (MAIKNOWLEDGE LLP)",
+      "source": "StewardMD original illustration (ent-hearing-tests-gen1.webp)",
+      "licence": "Original, MAIKNOWLEDGE LLP"
+    },
+    {
+      "id": "enr1-cochlear-implant",
+      "file": "enr1-cochlear-implant.webp",
+      "w": 960,
+      "h": 717,
+      "kind": "illustration",
+      "topic": "enr1",
+      "alt": {
+        "en": "Cutaway of the temporal bone showing the internal receiver-stimulator seated behind the ear, its electrode array passing through the cochlea's scala tympani near the spiral ganglion, and the intact facial nerve coursing safely alongside.",
+        "hi": "टेम्पोरल बोन का चित्र जिसमें कान के पीछे internal receiver-stimulator, कॉक्लिया के scala tympani में coiled electrode array, spiral ganglion और पास से सुरक्षित गुज़रती facial nerve दिख रही है।"
+      },
+      "caption": {
+        "en": "Internal cochlear implant components and electrode placement in the scala tympani.",
+        "hi": "कॉक्लियर इम्प्लांट के अंदरूनी हिस्से और scala tympani में इलेक्ट्रोड की स्थिति।"
+      },
+      "route": "original",
+      "author": "StewardMD (MAIKNOWLEDGE LLP)",
+      "source": "StewardMD original illustration (ent-hearing-rehab-gen1.webp)",
+      "licence": "Original, MAIKNOWLEDGE LLP"
+    },
+    {
+      "id": "enr1-canal-variants-bppv",
+      "file": "enr1-canal-variants-bppv.webp",
+      "w": 960,
+      "h": 717,
+      "kind": "illustration",
+      "topic": "enr1",
+      "alt": {
+        "en": "Composite diagram showing calcium carbonate otoconia migrating from the utricle into the posterior semicircular canal, the Dix-Hallpike diagnostic test with an inset noting upbeating torsional nystagmus, and the four-step Epley repositioning manoeuvre.",
+        "hi": "संयुक्त चित्र जिसमें utricle से posterior semicircular canal में otoconia का जाना, Dix-Hallpike जाँच और upbeating torsional nystagmus का इनसेट, तथा चार कदम का Epley repositioning manoeuvre दिख रहा है।"
+      },
+      "caption": {
+        "en": "Posterior canal BPPV canalithiasis, Dix-Hallpike test and Epley repositioning sequence.",
+        "hi": "पोस्टीरियर कैनाल BPPV canalithiasis, Dix-Hallpike जाँच और चार कदम का Epley manoeuvre।"
+      },
+      "route": "original",
+      "author": "StewardMD (MAIKNOWLEDGE LLP)",
+      "source": "StewardMD original illustration (benign-paroxysmal-positional-vertigo-fig1.webp)",
+      "licence": "Original, MAIKNOWLEDGE LLP"
+    },
+    {
+      "id": "enr1-mastoid-surgery",
+      "file": "enr1-mastoid-surgery.webp",
+      "w": 960,
+      "h": 717,
+      "kind": "illustration",
+      "topic": "enr1",
+      "alt": {
+        "en": "Paired axial and coronal temporal bone CT views showing mastoid air cells and ossicular erosion on the axial slice, and attic soft-tissue opacification with scutum erosion on the coronal slice.",
+        "hi": "टेम्पोरल बोन की axial और coronal CT छवियाँ: axial में mastoid air cells और ossicular erosion, तथा coronal में attic soft tissue और scutum erosion दिख रहा है।"
+      },
+      "caption": {
+        "en": "Axial and coronal temporal bone CT demonstrating key landmarks assessed before mastoid surgery.",
+        "hi": "मैस्टॉइड सर्जरी से पहले देखे जाने वाले मुख्य चिह्नों की axial और coronal टेम्पोरल बोन CT।"
+      },
+      "route": "original",
+      "author": "StewardMD (MAIKNOWLEDGE LLP)",
+      "source": "StewardMD original illustration (cholesteatoma-fig2.webp)",
+      "licence": "Original, MAIKNOWLEDGE LLP"
+    }
+  ]
+}

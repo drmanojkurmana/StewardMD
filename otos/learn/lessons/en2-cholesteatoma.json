@@ -1,0 +1,247 @@
+{
+  "id": "en2-cholesteatoma",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "HRCT temporal bone role and non-EPI DWI MRI for residual/recurrent cholesteatoma detection",
+      "Sade retraction grade criteria referenced in docs/otos/rules-ear.md verify list",
+      "Surgical eradication (canal wall-up vs canal wall-down mastoidectomy) and no curative role for drops alone"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Cholesteatoma (unsafe CSOM)",
+    "hi": "कोलेस्टियाटोमा (असुरक्षित CSOM)"
+  },
+  "idea": {
+    "en": "[[en2-cholesteatoma]] is not a tumour and not simple infection: it is trapped, growing skin inside the middle ear that destroys bone. Scant, foul-smelling discharge with an attic or marginal pocket means surgery, because ear drops alone never cure it.",
+    "hi": "[[en2-cholesteatoma]] न ट्यूमर है न साधारण संक्रमण: यह मध्य कान में फँसी हुई बढ़ने वाली त्वचा है जो हड्डी को गला देती है। एटिक या मार्जिनल पॉकेट के साथ थोड़ा बदबूदार स्राव सर्जरी का संकेत है, क्योंकि केवल बूँदें इसे कभी ठीक नहीं करतीं।"
+  },
+  "see": {
+    "img": "learn/media/en2-cholesteatoma.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Coronal ear illustration showing a pearly keratinising squamous sac in the attic eroding the scutum and ossicles above the tympanic membrane.",
+      "hi": "कान के कोरोनल चित्र में एटिक में मोती जैसी केराटिन थैली, स्कुटम का क्षरण और अस्थिकाओं का विनाश दिखाया गया है।"
+    },
+    "caption": {
+      "en": "Attic cholesteatoma sac eroding the scutum and destroying the ossicular chain above the pars tensa.",
+      "hi": "पार्स टेन्सा के ऊपर स्कुटम और अस्थिकाओं को नष्ट करता हुआ एटिक कोलेस्टियाटोमा।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.43,
+        "y": 0.36,
+        "label": {
+          "en": "Keratinising squamous sac",
+          "hi": "केराटिन से भरी त्वचा थैली"
+        },
+        "note": {
+          "en": "Layered pearly white keratin collects inside a self-expanding sac lined by squamous epithelium. Trapped debris fuels chronic infection and foul odour.",
+          "hi": "स्क्वैमस उपकला की थैली में सफेद मोती जैसा केराटिन जमा होता रहता है। फँसा मैल बार-बार संक्रमण और बदबू पैदा करता है।"
+        }
+      },
+      {
+        "x": 0.54,
+        "y": 0.36,
+        "label": {
+          "en": "Scutum erosion",
+          "hi": "स्कुटम का क्षरण"
+        },
+        "note": {
+          "en": "Blunting or erosion of the sharp outer attic wall (scutum) is an early HRCT temporal bone hallmark of attic cholesteatoma.",
+          "hi": "एटिक की बाहरी तेज़ हड्डी (scutum) का भोथरा होना या गल जाना HRCT टेम्पोरल बोन पर प्रारंभिक पहचान है।"
+        }
+      },
+      {
+        "x": 0.55,
+        "y": 0.5,
+        "label": {
+          "en": "Ossicular destruction",
+          "hi": "अस्थिकाओं का विनाश"
+        },
+        "note": {
+          "en": "The long process of the incus erodes most often because of its fragile blood supply, causing progressive conductive hearing loss.",
+          "hi": "नाज़ुक रक्त आपूर्ति के कारण इनकस (incus) का लंबा सिरा सबसे पहले गलता है, जिससे चालकीय बहरापन बढ़ता जाता है।"
+        }
+      },
+      {
+        "x": 0.52,
+        "y": 0.62,
+        "label": {
+          "en": "Tympanic membrane",
+          "hi": "कान का पर्दा"
+        },
+        "note": {
+          "en": "The lower pars tensa can look almost normal while disease destroys bone silently inside the attic above it.",
+          "hi": "निचला पार्स टेन्सा लगभग सामान्य दिख सकता है जबकि ऊपर एटिक में हड्डी चुपचाप गल रही होती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Acquired cholesteatoma arises most often from a retraction pocket in the pars flaccida (attic), which lacks the middle fibrous layer of the drum, or in the posterosuperior marginal pars tensa. Long-standing Eustachian tube dysfunction pulls the weak pocket inward until self-cleaning fails and keratin builds up.",
+        "hi": "अर्जित (acquired) कोलेस्टियाटोमा अधिकतर pars flaccida (एटिक) में बनता है क्योंकि वहाँ बीच की रेशेदार परत नहीं होती, या पिछले-ऊपरी मार्जिनल हिस्से में। लंबे समय की यूस्टेशियन ट्यूब खराबी से पॉकेट अंदर खिंचती है और केराटिन जमा होने लगता है।"
+      },
+      {
+        "en": "Congenital cholesteatoma is much rarer: a pearly white mass behind an intact, normal tympanic membrane in a young child with no prior otitis media or ear surgery.",
+        "hi": "जन्मजात (congenital) कोलेस्टियाटोमा दुर्लभ है: यह छोटे बच्चे में बिना पुराने संक्रमण या सर्जरी के साबुत सामान्य पर्दे के पीछे सफेद मोती जैसी गाँठ के रूप में दिखता है।"
+      },
+      {
+        "en": "It erodes bone by pressure necrosis and inflammatory enzymes (collagenases) produced in the surrounding granulation tissue. Structures at risk include the ossicles (incus first), lateral semicircular canal (fistula and vertigo), facial nerve canal, tegmen tympani (dura and temporal lobe) and sigmoid sinus.",
+        "hi": "यह दबाव और आसपास के दानेदार ऊतक से निकलने वाले एंजाइमों से हड्डी गलाता है। खतरे में रहने वाले अंग हैं: अस्थिकाएँ (पहले इनकस), लेटरल सेमीसर्कुलर कैनाल (फ़िस्टुला और चक्कर), फ़ेशियल नर्व कैनाल, टेगमेन टिम्पैनी (ड्यूरा व टेम्पोरल लोब) और सिग्मॉइड साइनस।"
+      },
+      {
+        "en": "Typical bedside presentation is painless, scant, persistently foul-smelling discharge with slowly worsening hearing loss. An aural polyp or granulation tissue in the attic can hide the keratin sac behind it.",
+        "hi": "सामान्य लक्षण है बिना दर्द का, थोड़ा लेकिन लगातार बदबूदार स्राव और धीरे-धीरे बढ़ता बहरापन। एटिक में मांस जैसा पॉलिप या दानेदार ऊतक के पीछे केराटिन थैली छिपी हो सकती है।"
+      },
+      {
+        "en": "Investigate with oto-microscopy, pure-tone audiometry and high-resolution CT (HRCT) of the temporal bone to map scutum erosion, ossicular loss, tegmen or canal dehiscence and mastoid spread before surgery. Non-EPI diffusion-weighted MRI (DWI) detects hidden residual or recurrent cholesteatoma after surgery.",
+        "hi": "जाँच में ऑटो-माइक्रोस्कोपी, प्योर-टोन ऑडियोमेट्री और HRCT टेम्पोरल बोन कराते हैं ताकि स्कुटम क्षरण, अस्थिका हानि, टेगमेन या कैनाल की दरार और मैस्टॉइड फैलाव दिखे। सर्जरी के बाद बचे या लौटे कोलेस्टियाटोमा को नॉन-EPI DWI MRI से पकड़ते हैं।"
+      },
+      {
+        "en": "Definitive treatment is surgical eradication (mastoidectomy with tympanoplasty: canal wall-up or canal wall-down) to produce a safe, dry ear first and reconstruct hearing second. Topical ciprofloxacin drops and gentle cleaning only control surface infection while waiting for surgery.",
+        "hi": "स्थायी इलाज केवल सर्जरी से पूरा हटाना है (कैनाल वॉल-अप या कैनाल वॉल-डाउन मैस्टॉइडक्टॉमी और टिम्पैनोप्लास्टी), जिसका पहला लक्ष्य सुरक्षित सूखा कान और दूसरा सुनने में सुधार है। सर्जरी की प्रतीक्षा के दौरान सिप्रोफ़्लॉक्सासिन बूँदें केवल सतही संक्रमण कम करती हैं।"
+      }
+    ],
+    "analogy": {
+      "en": "A cholesteatoma is like a wet snowdrift trapped inside a wooden roof attic: spraying paint outside hides the rot while the beams silently give way.",
+      "hi": "कोलेस्टियाटोमा छत के बंद कमरे में जमी सीलन जैसी है: बाहर से पेंट करने से सड़न छिप जाती है, पर अंदर की बीम धीरे-धीरे खोखली होती रहती हैं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Scant, foul-smelling ear discharge that keeps returning after antibiotic drops points strongly to cholesteatoma.",
+      "hi": "बूँदों के बाद भी बार-बार लौटने वाला थोड़ा और बदबूदार स्राव कोलेस्टियाटोमा का मजबूत संकेत है।"
+    },
+    {
+      "en": "White waxy or pearly keratin flakes sitting in the attic (12 o'clock) or posterosuperior margin confirm unsafe squamous disease.",
+      "hi": "एटिक (12 बजे) या पिछले-ऊपरी किनारे पर मोती जैसे सफेद केराटिन के टुकड़े असुरक्षित स्क्वैमस रोग की पुष्टि करते हैं।"
+    },
+    {
+      "en": "Vertigo triggered by pressing the tragus or blowing the nose (positive fistula sign) warns of erosion into the lateral semicircular canal.",
+      "hi": "ट्रैगस दबाने या नाक झटकने पर चक्कर आना (पॉज़िटिव फ़िस्टुला साइन) लेटरल सेमीसर्कुलर कैनाल के कटने की चेतावनी है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Look carefully at the pars flaccida above the lateral process of the malleus in every patient with chronic ear discharge.",
+      "hi": "पुराने कान के स्राव वाले हर मरीज़ में मैलियस के लेटरल प्रोसेस के ठीक ऊपर pars flaccida को ध्यान से देखें।"
+    },
+    {
+      "en": "Refer promptly to ENT for surgery and never prescribe repeated courses of ear drops for foul attic discharge.",
+      "hi": "बदबूदार एटिक स्राव के लिए बार-बार बूँदें न लिखें; सर्जरी के लिए तुरंत ENT विशेषज्ञ को भेजें।"
+    }
+  ],
+  "remember": {
+    "en": "Cholesteatoma is trapped skin that erodes bone: scant foul discharge with attic keratin flakes needs CT mapping and surgical removal, never drops alone.",
+    "hi": "कोलेस्टियाटोमा हड्डी गलाने वाली फँसी त्वचा है: थोड़ा बदबूदार स्राव और एटिक में सफेद केराटिन मिलने पर CT मैपिंग और सर्जरी ज़रूरी है, केवल बूँदें नहीं।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 19-year-old student has scant, foul-smelling left ear discharge for 2 years despite repeated ear drops. Otoscopy shows white flakes in an attic pocket. What is the definitive treatment?",
+        "hi": "19 वर्षीय छात्र को बार-बार बूँदों के बावजूद 2 वर्ष से बाएँ कान से थोड़ा बदबूदार स्राव है। ओटोस्कोपी में एटिक पॉकेट में सफेद पपड़ी दिखी। स्थायी इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "Switch to topical gentamicin ear drops",
+          "hi": "जेंटामाइसिन ईयर ड्रॉप्स शुरू करना"
+        },
+        {
+          "en": "Six weeks of oral amoxicillin-clavulanate",
+          "hi": "छह सप्ताह मौखिक एमॉक्सिसिलिन-क्लावुलानेट"
+        },
+        {
+          "en": "Weekly warm-water ear canal syringing",
+          "hi": "हर सप्ताह गुनगुने पानी से कान धोना"
+        },
+        {
+          "en": "Surgical eradication by mastoidectomy",
+          "hi": "मैस्टॉइडक्टॉमी द्वारा सर्जिकल निष्कासन"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Attic keratin flakes with foul discharge indicate cholesteatoma, which erodes bone and can only be cured by surgical removal (mastoidectomy with tympanoplasty). Long oral antibiotics (the nearest wrong medical option) cannot clear trapped squamous epithelium.",
+        "hi": "एटिक में केराटिन और बदबूदार स्राव कोलेस्टियाटोमा बताते हैं, जिसे केवल सर्जरी (मैस्टॉइडक्टॉमी व टिम्पैनोप्लास्टी) से ठीक किया जा सकता है। लंबी मौखिक एंटीबायोटिक (निकटतम गलत विकल्प) फँसी त्वचा को नहीं हटा सकती।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which imaging test is best to detect hidden residual or recurrent cholesteatoma after previous ear surgery?",
+        "hi": "पिछली कान की सर्जरी के बाद छिपे हुए बचे या लौटे कोलेस्टियाटोमा का पता लगाने के लिए कौन-सी जाँच सबसे बेहतर है?"
+      },
+      "o": [
+        {
+          "en": "Non-EPI diffusion-weighted MRI scan",
+          "hi": "नॉन-EPI डिफ़्यूज़न-वेटेड MRI स्कैन"
+        },
+        {
+          "en": "Plain X-ray of both mastoids (Law view)",
+          "hi": "दोनों मैस्टॉइड का सामान्य X-रे (Law व्यू)"
+        },
+        {
+          "en": "Contrast-enhanced ultrasound of the neck",
+          "hi": "गर्दन का कॉन्ट्रास्ट अल्ट्रासाउंड"
+        },
+        {
+          "en": "Routine unenhanced plain CT of brain",
+          "hi": "बिना कॉन्ट्रास्ट मस्तिष्क का सामान्य CT"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Cholesteatoma restricts diffusion and shines brightly on non-EPI diffusion-weighted MRI, separating it from harmless scar tissue or fluid. Plain brain CT (the nearest wrong option) cannot distinguish soft tissue scar from cholesteatoma inside a surgical cavity.",
+        "hi": "कोलेस्टियाटोमा नॉन-EPI DWI MRI पर चमकता है, जिससे वह सामान्य निशान या द्रव से अलग पहचान लिया जाता है। मस्तिष्क का सामान्य CT (निकटतम गलत विकल्प) सर्जरी कैविटी में निशान और कोलेस्टियाटोमा में फर्क नहीं कर पाता।"
+      }
+    },
+    {
+      "q": {
+        "en": "Why is the pars flaccida (attic) the commonest site for acquired cholesteatoma?",
+        "hi": "अर्जित कोलेस्टियाटोमा के लिए pars flaccida (एटिक) सबसे आम जगह क्यों है?"
+      },
+      "o": [
+        {
+          "en": "It sits directly on the oval window",
+          "hi": "यह सीधे ओवल विंडो पर स्थित होता है"
+        },
+        {
+          "en": "It lacks the middle fibrous layer",
+          "hi": "इसमें मध्य रेशेदार परत नहीं होती"
+        },
+        {
+          "en": "It contains large ceruminous glands",
+          "hi": "इसमें बड़ी सेरुमेन ग्रंथियाँ होती हैं"
+        },
+        {
+          "en": "It lies anterior to the cone of light",
+          "hi": "यह लाइट रिफ़्लेक्स के आगे होता है"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Pars flaccida has only two layers and lacks the strong middle fibrous lamina propria, so negative pressure easily pulls it inward into a retraction pocket. Sitting over the oval window (the nearest wrong anatomy option) is false; the oval window lies deep to the posterosuperior pars tensa.",
+        "hi": "pars flaccida में केवल दो परतें होती हैं और मजबूत बीच की रेशेदार परत नहीं होती, इसलिए ऋणात्मक दबाव इसे आसानी से अंदर खींच लेता है। ओवल विंडो पर स्थित होना (निकटतम गलत विकल्प) सही नहीं है; वह पिछले-ऊपरी pars tensa के गहराई में होती है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "middle-ear-infection"
+  },
+  "glossary": [
+    "en2-cholesteatoma"
+  ],
+  "sources": [
+    "StewardMD reviewed protocol kb/clinical-protocols/chronic-suppurative-otitis-media.json (compiled 2026-12-19).",
+    "StewardMD Otos rules docs/otos/rules-ear.md (rules E10, E13, E21, E27).",
+    "ENT UK / NICE clinical reference principles on cholesteatoma and temporal bone HRCT / non-EPI DWI MRI (see Verify for specific NICE/UK document URL)."
+  ]
+}

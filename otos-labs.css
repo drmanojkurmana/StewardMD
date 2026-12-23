@@ -1,0 +1,154 @@
+/* Otós labs: the hub list, the shared case and answer parts, and the four instruments. Phone first; from 760 px the
+   instrument and its controls sit side by side. Depth is surface steps and hairlines, no shadows. */
+.ots-root .ol-wrap { max-width: 1080px; margin: 0 auto; padding: 4px 16px 8px; }
+.ots-root .ol-lede { font-size: 16px; line-height: 1.5; margin: 4px 0 0; max-width: 58ch; color: var(--sp-mut); text-wrap: pretty; }
+.ots-root .ol-p { font-size: 15px; line-height: 1.55; margin: 12px 0 0; max-width: 64ch; }
+.ots-root .ol-empty { padding: 40px 0; text-align: center; color: var(--sp-mut); }
+.ots-root .ol-empty p { margin: 0 0 16px; }
+
+/* hub */
+.ots-root .ol-labs, .ots-root .ol-cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.ots-root .ol-labs { gap: 12px; margin-top: 20px; }
+.ots-root .ol-lab { width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; border: 0; border-radius: 16px; background: var(--sp-s1); padding: 12px 12px 12px 12px;
+  transition: transform 140ms var(--ot-ease), background-color 160ms ease; }
+.ots-root .ol-lab:active { transform: scale(0.985); background: var(--sp-s2); }
+.ots-root .ol-thumb { flex: 0 0 88px; width: 88px; height: 88px; border-radius: 50%; background: var(--ot-plate); overflow: hidden; display: block; }
+.ots-root .ol-thumb svg { display: block; width: 100%; height: 100%; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ots-root .ol-lab-b { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ots-root .ol-lab-b > b { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+.ots-root .ol-lab-b > span { font-size: 14px; line-height: 1.4; color: var(--sp-mut); text-wrap: pretty; }
+.ots-root .ol-lab-b > .ol-n { font-size: 13px; color: var(--sp-text); font-variant-numeric: tabular-nums; }
+.ots-root .ol-more { margin-top: 20px; }
+.ots-root .th-g { stroke: #28444c; stroke-width: 1; } .ots-root .th-r { stroke: #ff8078; } .ots-root .th-l { stroke: #74b4ff; }
+
+/* cases */
+.ots-root .ol-cases li + li .ol-case { border-top: 1px solid var(--sp-s2); }
+.ots-root .ol-case { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 8px 4px; text-align: left; border: 0; background: transparent; transition: background-color 160ms ease; }
+.ots-root .ol-case:active { background: var(--sp-s1); }
+.ots-root .ol-num { flex: 0 0 32px; font-size: 15px; color: var(--sp-mut); text-align: center; font-variant-numeric: tabular-nums; }
+.ots-root .ol-case-b { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ots-root .ol-case-b b { font-size: 16px; font-weight: 600; line-height: 1.3; } .ots-root .ol-case-b > span { font-size: 13px; color: var(--sp-mut); }
+.ots-root .ol-mark { color: var(--sp-ok); display: inline-flex; } .ots-root .ol-mark.no { color: var(--sp-mut); }
+
+/* steps, answers */
+.ots-root .ol-seg { display: flex; width: 100%; overflow-x: auto; scrollbar-width: none; }
+.ots-root .ol-seg::-webkit-scrollbar { display: none; }
+.ots-root .ol-seg button { flex: 1 0 auto; padding: 0 10px; white-space: nowrap; }
+.ots-root .oh-set .ol-seg { flex: 1 1 100%; }
+.ots-root .ol-story { font-size: 18px; line-height: 1.55; margin: 20px 0 0; max-width: 60ch; text-wrap: pretty; }
+.ots-root .ol-pair { margin: 12px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ots-root .ol-pair dt { font-size: 13px; font-weight: 650; margin-bottom: 4px; } .ots-root .ol-pair dd { margin: 0; font-size: 15px; line-height: 1.5; }
+.ots-root .ear-R dt, .ots-root .ear-R > .sp-h2 { color: var(--ot-r); } .ots-root .ear-L dt, .ots-root .ear-L > .sp-h2 { color: var(--ot-l); }
+.ots-root .oh-nums dt { color: var(--sp-mut) !important; }
+.ots-root .ol-go { margin-top: 24px; }
+.ots-root .ol-q { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; margin: 24px 0 12px; text-wrap: balance; }
+.ots-root .ol-opts { display: grid; gap: 8px; }
+.ots-root .ol-opt { width: 100%; min-height: 56px; padding: 14px 16px; border: 1px solid var(--sp-line); border-radius: 14px; background: transparent; text-align: left; display: flex; flex-direction: column; gap: 6px;
+  transition: transform 140ms var(--ot-ease), border-color 160ms ease, background-color 160ms ease; }
+.ots-root .ol-opt:not([aria-disabled]):active { transform: scale(0.985); background: var(--sp-s1); }
+.ots-root .ol-opt-h { font-size: 16px; font-weight: 600; line-height: 1.35; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.ots-root .ol-opt-n { font-size: 14px; line-height: 1.5; color: var(--sp-mut); }
+.ots-root .ol-opt[aria-disabled] { cursor: default; } .ots-root .ol-opt.ok { border-color: var(--sp-ok); } .ots-root .ol-opt.ok .ol-opt-n { color: var(--sp-text); }
+.ots-root .ol-opt.no { border-color: var(--sp-bad); }
+.ots-root .ol-tag { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--sp-ok); } .ots-root .no .ol-tag { color: var(--sp-bad); }
+.ots-root .ol-tag .smd-ico { width: 16px; height: 16px; }
+.ots-root .ol-notes { margin: 24px 0 0; } .ots-root .ol-notes dt { font-size: 13px; font-weight: 650; color: var(--sp-mut); margin: 16px 0 4px; }
+.ots-root .ol-notes dd { margin: 0; font-size: 16px; line-height: 1.55; max-width: 64ch; }
+.ots-root .ol-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; } .ots-root .ol-btns .sp-btn { flex: 1 1 160px; }
+.ots-root .ol-src { margin-top: 20px; font-size: 13px; color: var(--sp-mut); } .ots-root .ol-src summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.ots-root .ol-src ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; line-height: 1.45; } .ots-root .ol-src a { color: var(--sp-link); overflow-wrap: anywhere; }
+
+/* ---------------- Hearing ---------------- */
+.ots-root .oh-head { position: relative; max-width: 340px; margin: 16px auto 0; }
+.ots-root .oh-head svg { display: block; width: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ots-root .hd-s { fill: var(--sp-s1); stroke: var(--sp-mut); stroke-width: 2; } .ots-root .hd-e { fill: var(--sp-s1); stroke: var(--sp-mut); stroke-width: 2; } .ots-root .hd-h { fill: var(--sp-s3); } .ots-root .hd-l { stroke: var(--sp-mut); stroke-width: 2; }
+.ots-root .oh-spot { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 0; background: none; display: grid; place-items: center; }
+.ots-root .oh-spot span { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--sp-acc); background: var(--sp-bg); transition: background-color 160ms ease, transform 140ms var(--ot-ease); }
+.ots-root .oh-spot.on span { background: var(--sp-acc); } .ots-root .oh-spot:active span { transform: scale(0.9); }
+.ots-root .oh-side { position: absolute; bottom: 24px; font-size: 13px; font-weight: 650; } .ots-root .oh-side.r { left: 0; color: var(--ot-r); } .ots-root .oh-side.l { right: 0; color: var(--ot-l); }
+.ots-root .oh-res { min-height: 72px; margin: 8px 0 0; text-align: center; font-size: 16px; line-height: 1.5; text-wrap: balance; } .ots-root .oh-res b { font-weight: 650; }
+.ots-root .oh-paper { background: var(--ot-paper); border: 1px solid var(--sp-line); border-radius: 14px; padding: 8px; }
+.ots-root .ha-chart { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ots-root .ha-chart text, .ots-root .oh-climb text { fill: var(--sp-mut); stroke: none; font-size: 11px; font-variant-numeric: tabular-nums; }
+.ots-root .ha-g { stroke: var(--ot-grid); stroke-width: 1; } .ots-root .ha-g.z { stroke: var(--ot-grid2); }
+.ots-root .ha-R { stroke: var(--ot-r); stroke-width: 2.2; } .ots-root .ha-L { stroke: var(--ot-l); stroke-width: 2.2; }
+.ots-root .ha-line { stroke-width: 1.8; fill: none; } .ots-root .ha-line.bc { stroke-dasharray: 5 5; } .ots-root .ha-cur { stroke: var(--sp-acc); stroke-width: 1.5; }
+.ots-root .oh-lab { margin-top: 12px; display: grid; gap: 12px; }
+.ots-root .oh-two { display: flex; flex-wrap: wrap; gap: 8px; } .ots-root .oh-two .ol-seg { flex: 1 1 140px; width: auto; }
+.ots-root .oh-freq { display: flex; gap: 4px; margin-top: 8px; } .ots-root .oh-freq button { flex: 1 1 0; min-width: 0; min-height: 44px; border: 1px solid var(--sp-line); border-radius: 10px; background: transparent; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ots-root .oh-freq button[aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); font-weight: 650; }
+.ots-root .oh-tone { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; margin-top: 12px; }
+.ots-root .oh-dial { display: flex; align-items: center; justify-content: space-between; gap: 4px; background: var(--sp-s1); border-radius: 14px; padding: 4px; }
+.ots-root .oh-dial output { font-size: 13px; color: var(--sp-mut); white-space: nowrap; } .ots-root .oh-dial output b { font-size: 24px; font-weight: 650; color: var(--sp-text); letter-spacing: -0.02em; }
+.ots-root .oh-dial.sm output b { font-size: 16px; }
+.ots-root .oh-step { width: 48px; height: 48px; border: 0; border-radius: 10px; background: var(--sp-s3); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; transition: transform 140ms var(--ot-ease); }
+.ots-root .oh-step:active { transform: scale(0.95); } .ots-root .oh-step[disabled] { opacity: .45; cursor: default; }
+.ots-root .oh-play { min-height: 56px; }
+.ots-root .oh-lamp { grid-column: 1 / -1; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sp-mut); min-height: 24px; }
+.ots-root .oh-lamp i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--sp-mut); } .ots-root .oh-lamp.on { color: var(--sp-text); font-weight: 600; } .ots-root .oh-lamp.on i { background: var(--sp-acc); border-color: var(--sp-acc); }
+.ots-root .oh-lamp.off { color: var(--sp-text); }
+.ots-root .oh-noise { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 14px; } .ots-root .oh-noise .oh-dial { min-width: 188px; }
+.ots-root .oh-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .ots-root .oh-acts .sp-btn { flex: 1 1 140px; min-height: 48px; font-size: 15px; padding: 0 12px; }
+.ots-root .oh-hint { margin: 16px 0; padding: 12px 16px; border-radius: 14px; background: var(--sp-s1); font-size: 15px; line-height: 1.5; } .ots-root .oh-hint p { margin: 0 0 4px; }
+.ots-root .oh-climb { margin: 12px 0; background: var(--ot-paper); border: 1px solid var(--sp-line); border-radius: 14px; padding: 12px; } .ots-root .oh-climb figcaption { font-size: 13px; font-weight: 650; color: var(--sp-mut); }
+.ots-root .oh-climb svg { display: block; width: 100%; max-width: 460px; fill: none; } .ots-root .cl-pl { fill: var(--sp-acc-soft); } .ots-root .oh-climb p { margin: 8px 0 12px; font-size: 15px; line-height: 1.5; }
+.ots-root .oh-set { margin-top: 16px; align-items: center; }
+.ots-root .oh-toggle { min-height: 48px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--sp-line); background: transparent; font-size: 15px; } .ots-root .oh-toggle[aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); }
+.ots-root .oh-tymps { display: grid; gap: 8px; }
+.ots-root .oh-tymp > .sp-h2 { margin-top: 20px; }
+.ots-root .oh-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; margin: 8px 0 12px; } .ots-root .oh-nums dt { font-size: 12px; } .ots-root .oh-nums dd { margin: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ots-root .oh-types { display: flex; gap: 8px; } .ots-root .oh-types button { flex: 1 1 0; min-height: 44px; border: 1px solid var(--sp-line); border-radius: 10px; background: transparent; font-size: 15px; font-weight: 600; }
+.ots-root .oh-types .ok { border-color: var(--sp-ok); color: var(--sp-ok); } .ots-root .oh-types .no { border-color: var(--sp-bad); color: var(--sp-bad); } .ots-root .oh-typ { font-size: 14px; color: var(--sp-mut); margin: 8px 0 0; }
+@media (min-width: 760px) {
+  .ots-root .ol-wrap { padding: 8px 24px 16px; }
+  .ots-root .ol-labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ots-root .oh-lab { grid-template-columns: minmax(0, 6fr) minmax(300px, 5fr); align-items: start; gap: 20px; }
+  .ots-root .oh-tymps, .ots-root .ol-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .ots-root .oh-after .oh-paper { max-width: 520px; }
+  .ots-root .ol-go { width: auto; min-width: 280px; }
+}
+@media (hover: hover) and (pointer: fine) { .ots-root .ol-lab:hover, .ots-root .ol-opt:not([aria-disabled]):hover { background: var(--sp-s2); } .ots-root .ol-case:hover { background: var(--sp-s1); } }
+@media (prefers-reduced-motion: reduce) { .ots-root .ol-lab, .ots-root .ol-opt, .ots-root .oh-step, .ots-root .oh-spot span { transition-property: background-color, border-color; } }
+
+/* ---------------- shared lines ---------------- */
+.ots-root .ol-warn { margin: 12px 0 0; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--sp-warn); font-size: 15px; line-height: 1.5; }
+.ots-root .ov-w { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--sp-mut); }
+.ots-root .ov-end { margin: 12px 0 0; font-size: 16px; font-weight: 600; line-height: 1.45; } .ots-root .ov-end.ok { color: var(--sp-ok); } .ots-root .ov-end.no { color: var(--sp-warn); }
+.ots-root .ov-man { margin-top: 12px; }
+
+/* ---------------- Vertigo ---------------- */
+.ots-root .ov-lab, .ots-root .os-lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
+.ots-root .ov-see { display: grid; gap: 8px; }
+.ots-root .ov-eyes { position: relative; border-radius: 16px; overflow: hidden; background: #c08a6a; aspect-ratio: 5 / 2; } .ots-root .ov-pt { border-radius: 16px; overflow: hidden; background: var(--sp-s1); aspect-ratio: 5 / 3; } .ots-root .ov-pt.big { aspect-ratio: 3 / 2; }
+.ots-root .ov-eyes canvas, .ots-root .ov-pt canvas { display: block; width: 100%; height: 100%; }
+.ots-root .ov-r, .ots-root .ov-l, .ots-root .ov-clock { position: absolute; bottom: 8px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(8, 18, 22, .72); border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.ots-root .ov-r { left: 8px; } .ots-root .ov-l { right: 8px; } .ots-root .ov-clock { left: 50%; bottom: auto; top: 8px; transform: translateX(-50%); } .ots-root .ov-clock:empty { display: none; }
+.ots-root .ov-say { min-height: 76px; display: flex; flex-direction: column; justify-content: center; } .ots-root .ov-say p { margin: 0; font-size: 16px; line-height: 1.5; } .ots-root .ov-say .ol-warn { margin-top: 8px; font-size: 14px; } .ots-root .ov-say .sp-btn { align-self: start; }
+.ots-root .ov-ctl .sp-h2 { margin: 12px 0 8px; }
+.ots-root .ov-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ots-root .ov-chips button { min-height: 48px; padding: 4px 12px; border: 1px solid var(--sp-line); border-radius: 12px; background: transparent; font-size: 14px; font-weight: 550; line-height: 1.25; text-align: left; transition: background-color 160ms ease, border-color 160ms ease; }
+.ots-root .ov-chips button.seen { color: var(--sp-mut); } .ots-root .ov-chips button[aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); color: var(--sp-text); }
+.ots-root .ov-gog { margin-top: 12px; }
+.ots-root .ov-sides { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; font-size: 14px; }
+.ots-root .ov-step { min-height: 132px; margin-top: 16px; } .ots-root .ov-step > p:first-child { margin: 0; font-size: 16px; line-height: 1.5; } .ots-root .ov-step > .ov-w:first-child { font-size: 15px; }
+.ots-root .ov-canal { margin: 12px 0 16px; } .ots-root .ov-canal svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; fill: none; stroke-linecap: round; } .ots-root .ov-canal figcaption { font-size: 13px; color: var(--sp-mut); text-align: center; margin-top: 4px; }
+.ots-root .cv-o { stroke: var(--sp-s3); stroke-width: 24; } .ots-root .cv-i { stroke: var(--sp-s1); stroke-width: 18; } .ots-root .cv-c { stroke: var(--sp-warn); stroke-width: 4; } .ots-root .cv-d circle { fill: var(--sp-text); } .ots-root .cv-g { stroke: var(--sp-mut); stroke-width: 2; stroke-dasharray: 3 5; } .ots-root .cv-gd { fill: var(--sp-mut); } .ots-root .ov-canal text { fill: var(--sp-mut); font-size: 11px; }
+
+/* ---------------- the round scope view (Ear, Scope) ---------------- */
+.ots-root .ol-plate { position: relative; width: min(100%, 440px, 54vh); aspect-ratio: 1; margin: 0 auto; border-radius: 50%; background: var(--ot-plate); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.ots-root .ol-plate:active { cursor: grabbing; } .ots-root .ol-plate:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 3px; }
+.ots-root .ol-plate canvas { position: absolute; inset: 3.2%; width: 93.6%; height: 93.6%; border-radius: 50%; display: block; }
+.ots-root .ol-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .ots-root .ol-ring path { stroke: #5c7a80; stroke-width: .7; } .ots-root .ol-ring .h { stroke: #d5e4e3; stroke-width: 1.3; }
+.ots-root .ol-dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 3px solid #42cdb5; background: rgba(4, 20, 18, .35); pointer-events: none; } .ots-root .ol-dot[hidden] { display: none; } .ots-root .ol-dot.no { border-color: #ffce6b; }
+.ots-root .ol-plate.none::after { content: attr(data-msg); position: absolute; inset: 0; display: grid; place-items: center; padding: 20%; text-align: center; color: #d5e4e3; font-size: 15px; }
+.ots-root .ol-depth { display: flex; align-items: center; gap: 12px; max-width: 440px; margin: 12px auto 0; font-size: 14px; color: var(--sp-mut); } .ots-root .ol-depth input { flex: 1; min-width: 0; height: 44px; accent-color: var(--sp-acc); }
+.ots-root .os-modes { display: flex; gap: 8px; max-width: 440px; margin: 4px auto 0; } .ots-root .os-modes .ol-seg { flex: 1; } .ots-root .os-modes .oh-toggle { white-space: nowrap; }
+.ots-root .os-story { font-size: 16px; margin: 0; } .ots-root .os-msg { min-height: 24px; margin: 12px 0; font-size: 15px; line-height: 1.5; }
+.ots-root .os-h { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; margin: 32px 0 4px; } .ots-root .os-h + .sp-h2 { margin-top: 8px; } .ots-root .os-n { margin: 0; font-size: 13px; color: var(--sp-mut); font-variant-numeric: tabular-nums; } .ots-root .os-q { margin: 4px 0 0; }
+.ots-root .os-as { margin-top: 24px; font-size: 14px; color: var(--sp-mut); display: grid; gap: 8px; } .ots-root .os-as .ov-w { margin: 0; }
+@media (min-width: 760px) {
+  .ots-root .ov-lab, .ots-root .os-lab { grid-template-columns: minmax(0, 6fr) minmax(300px, 5fr); gap: 28px; align-items: start; }
+  .ots-root .ov-see, .ots-root .os-see { position: sticky; top: 8px; }
+  .ots-root .ol-plate { width: min(100%, 520px, 66vh); }
+}
+@media (min-width: 760px) and (max-height: 560px) { .ots-root .ol-plate { width: min(100%, 78vh); } }

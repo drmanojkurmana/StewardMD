@@ -47,34 +47,37 @@ Note: Operators may perform middle meatus before sphenoethmoidal recess; both or
 **S6. Biopsy warning in the nose and nasopharynx.** Never biopsy a suspected juvenile nasopharyngeal angiofibroma (vascular smooth red-purple lobulated mass in the posterior nose or nasopharynx of an adolescent male with unilateral block and recurrent epistaxis) in clinic or theatre without imaging and embolisation planning; biopsy risks catastrophic haemorrhage. Suspect inverted papilloma for any unilateral polypoid fleshy mass with a papillary surface on the lateral nasal wall.
 *Sources:* `kb/clinical-protocols/epistaxis.json`; Dhingra & Dhingra 8e (see Verify).
 
-## Laryngeal orientation: flexible, 70-degree rigid and mirror views
+## Laryngeal orientation: mirror, flexible camera, rigid 70-degree and theatre views
 
-**S7. Clinic screen orientation (standard ENT video convention).** For an examiner standing or sitting in front of an upright patient:
-- **Indirect laryngeal mirror:**
+**S7. Why a camera cannot match the indirect mirror view.** Set axes on a sitting patient: +x to the patient's LEFT, +y UP (head), +z ANTERIOR (towards the examiner). A physical **mirror** applies one reflection (determinant -1), reversing front/back relative to the viewer's vertical axis while keeping left/right unreversed across the mirror plane. A **camera or optical lens system without a mirror flip** is a proper 3D rotation (determinant +1): it can rotate the image in-plane, not reflect it. Therefore, an unmirrored camera looking down at the glottis **cannot** place both the anterior commissure at the top (12 o'clock) and the patient's right cord on the viewer's left at the same time.
+
+- **Indirect laryngeal mirror (examiner in front of a sitting patient; 1 reflection, mirrored = true):**
   - Anterior (epiglottis, anterior commissure) = **TOP (12 o'clock)**.
   - Posterior (arytenoids, interarytenoid area) = **BOTTOM (6 o'clock)**.
   - Patient's **RIGHT** vocal fold = **VIEWER'S LEFT**.
   - Patient's **LEFT** vocal fold = **VIEWER'S RIGHT**.
-- **Flexible transnasal nasendoscopy (clinic video monitor, camera upright):**
-  - Anterior commissure = **TOP (12 o'clock)**.
-  - Posterior (arytenoids) = **BOTTOM (6 o'clock)**.
+- **Flexible transnasal nasendoscopy (examiner in front of a sitting patient, camera upright, tip flexed 90 degrees down; no mirror, mirrored = false):**
+  - Entering the nose looking posteriorly, camera "up" points to the ceiling and camera "right" points to the patient's left. Pitching the tip down 90 degrees turns the lens inferiorly onto the glottis: camera "up" now points **posteriorly** (arytenoids), and camera "right" still points to the **patient's left**.
+  - Posterior (arytenoids, interarytenoid area) = **TOP (12 o'clock)**.
+  - Anterior (epiglottis, anterior commissure) = **BOTTOM (6 o'clock)**.
   - Patient's **RIGHT** vocal fold = **VIEWER'S LEFT**.
   - Patient's **LEFT** vocal fold = **VIEWER'S RIGHT**.
-  - Matches axial CT and the mirror view.
-- **Rigid 70-degree transoral laryngoscopy (clinic video monitor, camera locked upright):**
-  - Anterior commissure = **TOP (12 o'clock)**.
-  - Posterior (arytenoids) = **BOTTOM (6 o'clock)**.
-  - Patient's **RIGHT** vocal fold = **VIEWER'S LEFT**.
-  - Patient's **LEFT** vocal fold = **VIEWER'S RIGHT**.
-  - Rolling the shaft or camera rotates left/right immediately on screen, so lock the camera horizon vertically before judging side.
+  - Note: Rolling the scope or camera 180 degrees rotates the image to match the **theatre view** (anterior TOP, patient's RIGHT on viewer's RIGHT). An office video processor can display mirror layout (anterior TOP, patient's RIGHT on viewer's LEFT) **only** if software applies a deliberate horizontal or vertical mirror flip.
+- **Rigid 70-degree transoral laryngoscopy (sitting patient):**
+  - Orientation depends on the scope's internal prism/lens design and whether the video processor flips the image. An unmirrored side-viewing telescope with the camera upright matches the **flexible camera view** (anterior BOTTOM, patient's RIGHT on viewer's LEFT). A scope with a single-reflection prism or software flip matches the **mirror view** (anterior TOP, patient's RIGHT on viewer's LEFT). Always confirm left/right and anterior/posterior against landmarks (anterior commissure V-apex vs separate posterior arytenoids) and lock the camera horizon before judging side.
+*Sources:* University of Iowa Head and Neck Protocols, Transcutaneous Injection Laryngoplasty (anterior commissure at bottom on transnasal laryngoscope orientation); Laryngopedia (right vocal fold on left of screen, anterior commissure at bottom); MSD Manuals, Flexible Laryngoscopy (epiglottis at bottom, arytenoids at top); `otos-models/scope.js` (`VIEWS`).
 
-**S8. Operating room contrast (do not confuse with clinic).** During direct laryngoscopy or microlaryngoscopy with a **supine** patient viewed from the **head end** (surgeon behind the patient's head looking down the airway):
+**S8. Operating room contrast (direct laryngoscopy / microlaryngoscopy).** With a **supine** patient viewed directly from the **head end** (surgeon behind the patient's head looking down the airway; no mirror, mirrored = false):
 - Anterior commissure = **TOP (12 o'clock)** (towards ceiling/blade).
 - Posterior (arytenoids) = **BOTTOM (6 o'clock)**.
-- Patient's **RIGHT** vocal fold = **VIEWER'S RIGHT** (exact horizontal flip relative to standard clinic video!).
-Some bronchoscopy setups also invert top/bottom (anterior at 6 o'clock). Always confirm orientation against the patient's left/right before documenting the side of a lesion or palsy.
+- Patient's **RIGHT** vocal fold = **VIEWER'S RIGHT**.
+- Patient's **LEFT** vocal fold = **VIEWER'S LEFT**.
+Compared with the **mirror view**, theatre is a horizontal flip (right/left swapped). Compared with the **unmirrored flexible camera view**, theatre is a **180-degree rotation** (both top/bottom and left/right swapped, which preserves handedness). Always confirm orientation against the patient's left/right before documenting the side of a lesion or palsy.
 
-**S9. `otos/scope/content.json` coordinate rule.** All larynx diagrams and `cordR` / `cordL` fields refer to the **PATIENT'S anatomical right and left**. Under the clinic view (S7), draw `cordR` on the **viewer's left** and `cordL` on the **viewer's right**, with the anterior commissure at the **top**.
+**S9. `otos/scope/content.json` coordinate rule.** All larynx diagrams and `cordR` / `cordL` fields refer to the **PATIENT'S anatomical right and left** (positive `r` = patient's right, positive `a` = anterior, in `otos-models/scope.js`). Screen mapping by view:
+- `mirror` (`{ x: -1, y: 1 }`, mirrored = true): `cordR` on **viewer's left**, anterior at **top**.
+- `camera` (`{ x: -1, y: -1 }`, mirrored = false): `cordR` on **viewer's left**, anterior at **bottom**.
+- `theatre` (`{ x: 1, y: 1 }`, mirrored = false): `cordR` on **viewer's right**, anterior at **top**.
 
 ## Vocal fold positions and nerve palsies
 

@@ -9,7 +9,7 @@
   var V = "oto1";
   var CSS = ["specialty.css", "otos.css", "otos-labs.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
-    "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "otos.js", "otos-labs.js", "otos-hearing.js", "otos-vertigo.js", "otos-gl.js", "otos-ear.js", "otos-scope.js"];
+    "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "otos.js", "otos-labs.js", "otos-hearing.js", "otos-vertigo.js", "otos-ear.js", "otos-scope.js"];
   var BASE = G.SMD_OTOS_BASE || "/otos/";
   var loading = null;
 
