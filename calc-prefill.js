@@ -275,7 +275,9 @@
     var wordHits = {};
     if (P0 && text) {
       var cks = calc.inputs.filter(function (i) { return i.type === "check" && !(rules && rules[i.id]) && threshold(i.label || "", plain) === undefined; })
-        .map(function (i) { return { inp: i, keys: keysOf(i.label || i.id) }; }).sort(function (a, b) { return b.keys.length - a.keys.length; });
+        // "Congestive heart failure / LV dysfunction": each part is its own name ("heart failure", "prior stroke").
+        .reduce(function (acc, i) { var lab = String(i.label || i.id), parts = lab.indexOf(" / ") > 0 ? lab.split(" / ") : [lab];
+          parts.forEach(function (pt) { acc.push({ inp: i, keys: keysOf(pt) }); }); return acc; }, []).sort(function (a, b) { return b.keys.length - a.keys.length; });
       [false, true].forEach(function (partial) {
         cks.forEach(function (c) {
           if (wordHits[c.inp.id] !== undefined || !c.keys.length) return;

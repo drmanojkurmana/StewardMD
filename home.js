@@ -10122,6 +10122,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // straight back to the card.
       // Images attached for MaiK Cloud: the question is about the pictures, so no Edge card, calculator or casual reply.
       // On-device images too (owner 2026-12-22: a Kompact photo question was caught by Edge/casual routes and never reached the model).
+      // "Open my saved answers" got a colonoscopy answer (iPhone 2026-12-23): it is MaiK's own Saved answers panel.
+      if (/^(?:please\s+)?(?:open|show|see|view|go to)\s+(?:me\s+)?(?:my\s+|the\s+)?saved(?:\s+(?:answers?|responses?|items))?\s*[?.!]?$/i.test(q)) {
+        try { maikOpenSide(); maikSavedShow(true); bubble("ai", "Your saved answers are open."); return; } catch (e) {}
+      }
       var _cloudImgQ = false; try { var _IMq = window.__MAIK_IMAGES; _cloudImgQ = !!(_IMq && ((_IMq.cloudPending && _IMq.cloudPending().length) || (_IMq.attached && _IMq.attached().length))); } catch (e) {}
       var _skipEdge = _maikSkipEdge || !!fromDrugAsk || _cloudImgQ; _maikSkipEdge = false; _maikSkipCalc = false;
       if (!_skipEdge && window.SMD_EDGE && SMD_EDGE.rules) {

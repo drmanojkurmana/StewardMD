@@ -206,7 +206,7 @@
       var kidRow = function (r) { return KID.test((r.c || "") + " " + (r.r || "") + " " + (r.t || "")) || (!adultRow(r) && KID.test(r.d || "")); };
       if (section === "ped") {
         rows = rows.filter(kidRow);
-        if (!rows.length) return s && s.ped_dose ? [String(s.ped_dose)] : [];
+        if (!rows.length) return s && hasDose(s.ped_dose) ? [String(s.ped_dose)] : [];
       } else if (section === "adult") {
         var grown = rows.filter(function (r) { return adultRow(r) || !kidRow(r); });
         if (grown.length) rows = grown;
@@ -227,9 +227,11 @@
     }
     if (!s) return [];
     var keys = section === "ped" ? ["ped_dose"] : (PLAIN[section] || PLAIN.adult);
-    for (i = 0; i < keys.length; i++) if (s[keys[i]]) { out.push(String(s[keys[i]])); break; }
+    for (i = 0; i < keys.length; i++) if (s[keys[i]] && (section !== "ped" || hasDose(s[keys[i]]))) { out.push(String(s[keys[i]])); break; }
     return out;
   }
+  // A label's "Pediatric Use" paragraph ("safety and effectiveness ... established") is not a dose (iPhone 2026-12-23, ondansetron).
+  function hasDose(t) { return /\d\s*(?:mg|mcg|microgram|µg|g|units?|iu|ml)\b/i.test(String(t || "")); }
 
   var FOOT = "Source: StewardMD Drugs Database (official label). Verify against your local formulary.";
 

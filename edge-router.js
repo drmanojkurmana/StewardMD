@@ -315,7 +315,9 @@
     if (/^(patient|pt|pts|my|this|a|an|the|for|in|on)$/i.test(words[0] || "")) return null;   // a case, not a named calculator
     // The rest must read as findings: a value, a "Name:" label, or a word of the calculator's own inputs.
     var inputs = lower(JSON.stringify(c.inputs || [])), rest = lower(words.slice(used).join(" ") + " " + lead.slice(head.length));
-    if (/^\s*\d+(?:\.\d+)?\b/.test(rest) && (rest.match(/\d+(?:\.\d+)?/g) || []).length === 1) return null;   // "gcs 8 intubate?": the score is given
+    // "gcs 8 intubate?": the score is given. "cha2ds2-vasc 66 man heart failure" is an age plus findings.
+    var findingWords = /\b(?:m|f|male|female|man|woman|yo|yrs?|years?)\b/.test(rest) || rest.split(/[^a-z]+/).some(function (w) { return w.length >= 4 && inputs.indexOf(w) > -1; });
+    if (/^\s*\d+(?:\.\d+)?\b/.test(rest) && (rest.match(/\d+(?:\.\d+)?/g) || []).length === 1 && !findingWords) return null;
     if (!label && rest.trim() && !/\d/.test(rest) && !rest.split(/[^a-z]+/).some(function (w) { return w.length >= 4 && inputs.indexOf(w) > -1; })) return null;
     // "on aspirin" is a HAS-BLED finding; a drug next to any other calculator is a dosing question.
     try { if (G.SMD_DRUGLINK && G.SMD_DRUGLINK.drugsIn(s).length && !DRUG_INPUT.test(JSON.stringify(c.inputs || []))) return null; } catch (e) {}
@@ -451,8 +453,13 @@
       var rest = pw.filter(function (w) { return !NAV[w]; }).join(" "), kbEx = false, group = null;
       // A name that is also a calculator's own name ("dic") is one name, two things: never exact.
       if (rest && !calcNamed && KB && KB.resolveTarget && (KB_NAV_RE.test(norm(q)) || norm(q) === rest)) {
+        // "Open the sepsis protocol", "open the Knowledge Base page on DKA", "snake bite protocol": the page words around the name are not the name (iPhone 2026-12-23).
+        rest = rest.replace(/^(?:(?:stewardmd|knowledge|base|kb|protocols?|guidelines?|notes?)\s+)+/, "").replace(/(?:\s+(?:protocols?|guidelines?|pathway|notes?|kb))+$/, "") || rest;
         var t2 = KB.resolveTarget(rest, { question: rest, grounding: [], topicMatch: { matched: false } });
-        var own = !!(t2 && t2.match === "exact" && KB._diseasePhrase && KB._diseasePhrase(rest) === rest);
+        var joined = false;
+        if (!(t2 && t2.confident) && /^\w+ \w+$/.test(rest)) { var t3 = KB.resolveTarget(rest.replace(" ", ""), { question: rest, grounding: [], topicMatch: { matched: false } }); if (t3 && t3.confident) { t2 = t3; rest = rest.replace(" ", ""); joined = true; } }
+        var dp = t2 && KB._diseasePhrase ? KB._diseasePhrase(rest) : "";
+        var own = !!(t2 && (t2.match === "exact" || joined && t2.match === "canonical") && (dp === rest || /^[a-z0-9]+$/.test(rest) && norm(dp) === norm(t2.name)));
         var alias = !!(t2 && KB._alias && Object.prototype.hasOwnProperty.call(KB._alias, rest) && norm(KB._alias[rest]) === norm(t2.name));
         if (t2 && t2.confident && (own || alias)) { t = t2; kbEx = true; }
         // An umbrella term with no page of its own ("pneumonia": CAP, HAP, VAP...): one card listing the
