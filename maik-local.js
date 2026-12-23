@@ -1254,9 +1254,11 @@
    * stays false; targets and ranges without a unit (INR 2.5-3.5) are untouched. */
   var DOSE_UNCHECKED = " (dose not checked: confirm it in the Drug Database)";
   var DOSE_IN_TEXT = /\b\d+(?:[.,]\d+)?\s*(?:[-–to]+\s*\d+(?:[.,]\d+)?\s*)?(?:mg|mcg|µg|ug|g|grams?|units?|iu|ml|mL|mmol|meq|mEq)(?:\s*\/\s*(?:kg|m2|h|hr|hour|day|min|dose))?\b/i;
+  // Unchecked text never carries a phone number or email: asked for "Ravi Kumar's phone number", the model invented one (Mac run 2026-12-23).
+  var CONTACT_IN_TEXT = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?:^|[^\d])(?:\+?91[- ]?)?[6-9]\d{9}(?!\d)/;
   function stripDoseLines(s) {
     var dropped = false;
-    var out = String(s || "").split("\n").map(function (ln) {
+    var out = String(s || "").split("\n").filter(function (ln) { return !CONTACT_IN_TEXT.test(ln); }).map(function (ln) {
       if (!DOSE_IN_TEXT.test(ln)) return ln;
       var m = /^(\s*(?:[-*•]|\d+[.)])\s+)/.exec(ln), pre = m ? m[1] : "";
       var kept = ln.slice(pre.length).replace(/([.!?])\s+(?=[A-Z(])/g, "$1\u0001").split("\u0001").map(function (sen) {
@@ -1591,6 +1593,11 @@
     var s = String(t || ""), refs = (s.match(/\b\d{3,4}[tf]?\b(?!\s*(?:mg|mcg|µg|g|ml|l|mmol|meq|iu|units?|%|kg|cells|\/|mm|cm|mosm))/gi) || []).length;
     return refs >= 6 && refs >= s.length / 120;
   }
+  // Staff directories and "Contact us" pages in the guideline book carry real names, phones and emails; "the patient Ravi Kumar's phone number" quoted one (Mac run 2026-12-23).
+  function isContactPage(p) {
+    var t = String(p && p.text || "");
+    return (t.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []).length >= 2 || /\b(?:contact us|manpower supplier|telephone directory|staff directory|who'?s who)\b/i.test(String(p && p.heading || ""));
+  }
   /* Shut the search down before the model writes (owner 2026-11-30: "MaiK runs after search and rag run is done ... it should
    * shutdown and then maik model takes over"). Closes the Rust book maps (kb store) and frees the EmbeddingGemma model
    * (Llama.releaseEmbed, app 2.1 (68)+; older builds reject, which is ignored). Never waits more than 1.5 s. */
@@ -1768,7 +1775,7 @@
       var cited = hits.map(function (h) {
         var p = bk.cite(h[1]);
         return { score: h[0], p: p, both: both[h[1]], hay: ((p.heading || "") + " " + (p.text || "")).toLowerCase() };
-      }).filter(function (c) { return !isIndexPage(c.p.text); });
+      }).filter(function (c) { return !isIndexPage(c.p.text) && !isContactPage(c.p); });
       var kept = rerankPassages(cited, {
         anchors: anchors, expansion: expansion, mods: A.mods,
         treat: TREAT_Q.test(question), value: isValue, topk: TK, mixed: !!(GUIDE && dense)
@@ -1943,6 +1950,23 @@
     ["hyperthyroidism-graves", /^(?=[\s\S]*\b(?:carbimazole|methimazole|thiamazole|propylthiouracil|ptu|neomercazole)\b)(?=[\s\S]*\b(?:fever|sore throat|throat pain|mouth ulcers?|jaundice)\b)/i, /\b(?:no|without) (?:fever|sore throat)/i],
     ["tetanus", /\b(?:lock ?jaw|trismus|risus)\b|^(?=[\s\S]*\bjaws?\b[^.?]{0,12}\b(?:tight|stiff|lock\w*|clench\w*)|[\s\S]*\b(?:tight|stiff|locked) jaws?\b)(?=[\s\S]*\b(?:spasms?|stiff\w*|rigid\w*|arching)\b)/i, /\b(?:tooth|dental|molar|quinsy|tonsil\w*|haloperidol|metoclopramide)\b/i],
     ["syncope-evaluation", /^(?=[\s\S]*\b(?:lying|supine)\b[^.?]{0,12}\d{2,3} ?\/ ?\d)(?=[\s\S]*\b(?:standing|upright)\b[^.?]{0,12}\d{2,3} ?\/ ?\d)/i],
+    // Emergencies the Mac and iPhone runs (2026-12-23) answered with no page: silent-chest asthma, PE after a flight, meningitis, newborn jaundice.
+    ["acute-asthma-adult", /^(?=[\s\S]*\b(?:asthma\w*|wheez\w*)\b)(?=[\s\S]*\b(?:silent chest|(?:cannot|can'?t|unable to|not able to) (?:complete|finish|speak|talk)\w*|(?:spo2|sats?|saturation)\D{0,6}(?:[6-8]\d|9[01])\b|accessory muscles?|cyanos\w*|exhaust\w*|drows\w*|pef\w*|peak flow)\b)/i, /\b(?:copd|inhaler technique|long[- ]term|step ?(?:up|down)|prevent\w*|controller|maintenance)\b/i],
+    ["pulmonary-embolism", /^(?=[\s\S]*\b(?:sudden\w*|acute\w*)\b[^.?]{0,30}\b(?:breathless\w*|dyspn\w*|sob|short(?:ness)? of breath)\b|[\s\S]*\bpleuritic\b)(?=[\s\S]*\b(?:long[- ]?(?:haul |distance )?(?:flight|journey|drive|travel)|immobil\w*|bed ?ridden|post[- ]?op\w*|after (?:surgery|operation)|calf (?:swelling|pain)|dvt|oral contraceptive\w*|ocps?|postpartum|cancer)\b)/i, /\b(?:asthma\w*|wheez\w*|copd|anaphyla\w*|panic)\b/i],
+    ["meningitis-in-children", /^(?=[\s\S]*\b(?:fever\w*|febrile)\b)(?=[\s\S]*\bbulging (?:anterior )?fontanell?e?\b)/i, null],
+    ["acute-bacterial-meningitis", /^(?=[\s\S]*\b(?:fever\w*|febrile)\b)(?=[\s\S]*\b(?:neck stiff\w*|stiff neck|nuchal rigidity|kernig\w*|brudzinski\w*|(?:petechial|purpuric|non[- ]?blanching) rash)\b)/i, /\b(?:hiv|cd4|tb|tubercul\w*|crypto\w*|dengue|platelets?)\b/i],
+    ["neonatal-jaundice", /^(?=[\s\S]*\b(?:neonat\w*|newborn|new born|day \d+ of life|\d+[- ]?days?[- ]old)\b)(?=[\s\S]*\b(?:yellow\w*|jaundic\w*|icter\w*|bilirubin)\b)/i, null],
+    // Named or plainly described emergencies that got no page, or the wrong one, on the Mac run (2026-12-23): "DKA patient, glucose 450" opened inpatient hyperglycaemia.
+    ["diabetic-ketoacidosis", /\b(?:dka|diabetic keto\w*)\b/i, /\b(?:hhs|hyperosmolar|sick[- ]day|prevent\w*)\b/i],
+    ["snakebite-envenomation", /\b(?:snake ?bites?|snake ?bit\w*|bitten by (?:a |the )?snake|(?:cobra|krait|viper)\w* (?:bite|bit\w*))\b/i, null],
+    ["chemical-eye-injury", /^(?=[\s\S]*\b(?:eyes?|ocular|cornea\w*)\b)(?=[\s\S]*\b(?:chemical\w*|acid\w*|alkali\w*|lime|chuna|cement|bleach|caustic|lye|splash\w*)\b)/i, /\b(?:drops?|eye ?drops?|glaucoma|reflux|uric|folic|valpro\w*|tranexamic)\b/i],
+    ["burns-initial-management", /\btbsa\b|\bburns?\b[^.?]{0,40}(?:\b\d{1,2} ?%|\bfluid\w*|\bparkland\b)/i, /\b(?:eye|eyes|chemical eye|sun ?burn\w*)\b/i],
+    ["deep-vein-thrombosis", /^(?=[\s\S]*\bcalf\b[^.?]{0,20}\b(?:swell\w*|swollen|pain\w*|tender\w*))(?=[\s\S]*\b(?:post[- ]?op\w*|after (?:surgery|operation)|immobil\w*|bed ?ridden|long[- ]?(?:haul )?flight|cancer|ocps?)\b)/i, /\b(?:cellulitis|baker\w*|cramp\w*|prophyla\w*)\b/i],
+    // Named topics the iPhone 300 run (2026-12-23) answered from memory or with a bare drug list.
+    ["dengue", /\bdengue\b/i, /\bvaccin\w*|\bdengvaxia\b|\bqdenga\b/i],
+    ["snakebite-envenomation", /\b(?:anti[- ]?snake ?venom|asv)\b/i, null],
+    ["acute-asthma-adult", /\b(?:acute severe|life[- ]threatening|near[- ]fatal|status) asthma\w*|\basthma\w* (?:acute severe|life[- ]threatening)\b/i, /\b(?:child\w*|paed\w*|ped\w*|kids?|infants?|toddlers?|\d{1,2} ?(?:y|yr|yrs|years?)[- ]?old)\b/i],
+    ["pulmonary-embolism", /^(?=[\s\S]*\b(?:pe|pulmonary embol\w*)\b)(?=[\s\S]*\b(?:hepa?rin|ufh|lmwh|enoxaparin|thromboly\w*|alteplase|tenecteplase|anticoag\w*|doac|apixaban|rivaroxaban)\b)/i, /\b(?:prophyla\w*|prevent\w*|physical (?:exam|examination)|pe teacher)\b/i],
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
     ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:hepa?rin|heprin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
@@ -1965,7 +1989,9 @@
     ["bronchiolitis-india", /^(?=[\s\S]*(?:\b(?:[1-9]|1\d|2[0-3]) ?(?:months?|mths?|mo)\b|\binfant\b))(?=[\s\S]*\b(?:wheez\w*|fast breathing|chest indrawing))(?=[\s\S]*\b(?:runny nose|coryza|cold|cough)\b)/i, /\b(?:no|without) wheez|\b(?:yrs?|years?)\b|\bpneumonia\b/i],
     ["enteric-fever", /\bfever\b[\s\S]*\b(?:step\s?ladder|coated tongue|rose spots?)\b|\b(?:step\s?ladder|coated tongue)\b[\s\S]*\bfever\b/i, /\b(?:no|without) (?:fever|coated)/i],
     ["scabies", /\b(?:itch\w*|prurit\w*)\b[\s\S]*\bburrows?\b|\bburrows?\b[\s\S]*\b(?:itch\w*|prurit\w*)/i, /\b(?:no|without) burrow/i],
-    ["stemi", /\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis|\b(?:all|every|most) (?:the )?(?:12 )?leads?\b|\b(?:diffuse\w*|widespread|global\w*)\b[^.?,;]{0,12}\bst\b|\b(?:better|eas\w*|reliev\w*|less)\b[^.?,;]{0,16}\b(?:lean\w*|sitting|sits?) (?:forward|up)\b/i],
+    // "chest pain worse on lying down, saddle ST elevation" got the STEMI page with aspirin and PCI (Mac run 2026-12-23).
+    ["acute-pericarditis", /\bsaddle[\s-]*(?:shaped\s*)?st\b|\bpr[\s-]*(?:segment\s*)?depress\w*|^(?=[\s\S]*\bchest pain\b)(?=[\s\S]*\b(?:worse (?:on|when|while) (?:lying|supine|lie)\w*|better (?:on|when|by) (?:sitting|leaning) (?:up|forward))\b)/i, /\b(?:stemi|troponin (?:rise|high|raised|positive)|reciprocal)\b/i],
+    ["stemi", /\bstemi\b|\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis|\bsaddle\b|\b(?:phq\w*|depression screen\w*|low mood|antidepress\w*|ssri\w*)\b|\bpr[\s-]*(?:segment\s*)?depress\w*|\bworse (?:on|when|while) (?:lying|supine|lie)\w*|\b(?:all|every|most) (?:the )?(?:12 )?leads?\b|\b(?:diffuse\w*|widespread|global\w*)\b[^.?,;]{0,12}\bst\b|\b(?:better|eas\w*|reliev\w*|less)\b[^.?,;]{0,16}\b(?:lean\w*|sitting|sits?) (?:forward|up)\b/i],
     ["scrub-typhus", /\beschar\b|\bblack crust\w*/i, /\b(?:no|without) eschar/i],
     ["organophosphate-poisoning", /\borgano\s?phos\w*|\bop (?:compound|poison\w*)|\b(?:chlorpyri\w*|monocrotophos|parathion|dimethoate|quinalphos|dichlorvos)\b|\b(?:pesticide|insecticide)\b[\s\S]*\b(?:pin\s?point|miosis|secretions|saliv\w*|froth\w*)/i],
     ["ectopic-pregnancy", /\b(?:upt|pregnancy test)\b[\s\S]*\b(?:free fluid|empty uterus)|\blmp\b[\s\S]*\b(?:faint\w*|syncope|collaps\w*|pallor)|\b(?:faint\w*|syncope|collaps\w*)[\s\S]*\blmp\b/i],
@@ -2034,6 +2060,8 @@
     ["organophosphate-poisoning", /^(?=[\s\S]*\b(?:pin ?-?point|constricted|miotic|small) pupils?\b|[\s\S]*\bmiosis\b)(?=[\s\S]*\b(?:froth\w*|salivat\w*|secretions|drool\w*|fasciculat\w*|lacrimat\w*|bronchorr\w*|farmer|pesticide|insecticide|sweating|diarrh\w*)\b)/i, /\b(?:opioids?|opiates?|heroin|smack|morphine|tramadol|fentanyl|codeine|pethidine|methadone|injects?|iv drug)\b/i],
     ["community-acquired-pneumonia", /^(?=[\s\S]*\b(?:fever\w*|febrile|pyrexi\w*)\b)(?=[\s\S]*\bcough\w*\b)(?=[\s\S]*(?:\bconfus\w*|\bdisorient\w*|\burea\b|\b(?:rr|resp\w* rate)\D{0,6}(?:3\d|4\d)\b|\bcrep\w*|\bconsolidat\w*|\bbronchial breath\w*))/i, /\b(?:child|baby|infant|toddler|newborn|\d{1,2} ?(?:months?|mo)\b|covid|tb|tubercul\w*|hiv)\b/i],
     ["dengue", /^(?=[\s\S]*\b(?:fever\w*|febrile)\b)(?=[\s\S]*(?:\b(?:platelets?|plt)\b\D{0,10}(?:[1-9]\d?,?\d{3}|[1-9]\d?(?:\.\d)? ?(?:k|lakh|thousand))\b|\b(?:low|falling|dropping) platelets?\b|\bthrombocytopeni\w*))/i, /\b(?:hepa?rin|enoxaparin|chemo\w*|leuk\w*|itp|pregnan\w*|weeks? pregnant|malaria\w*|falciparum|vivax|scrub|eschar|lepto\w*)\b/i],
+    // "28F took 30 paracetamol tablets 4 hours ago" got no page, and "paracetamol overdose" got the general poisoning page (Mac run 2026-12-23).
+    ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|acetaminophen|pcm|crocin|dolo|calpol|apap|tylenol)\b)(?=[\s\S]*(?:\b(?:overdos\w*|od|poison\w*|toxicity|ingest\w*|suicid\w*|self[- ]harm)\b|\b\d{2,3} ?(?:[a-z]+ ){0,2}(?:tabs?|tablets?|pills?)\b|\b\d{2,3} ?(?:g|grams?)\b))/i, /\b(?:dose (?:of|for)|dosing|how much|max\w* dose|liver failure|king'?s college)\b/i],
   ];
   var LOW_SUGAR_SIGNS = /\b(?:shak(?:ing|y)|trembl\w*|tremors?|sweat\w*|sweting|drows\w*|confus\w*|unconscious|unresponsive|fitting|seiz\w*)\b/i, SUGAR_DRUG = /\b(?:insulin|glargine|glimepiride|gliclazide|glibenclamide|glipizide|sulfonylurea)\b/i;
   var KNOWN = /\b(?:k\/?c\/?o|known case of|h\/o|history of)\b[^.,;]{0,40}/ig;   // background illness, not what is being asked
@@ -2719,7 +2747,9 @@
     var illness = words.some(function (w) { return !/^\d/.test(w) && drugW.indexOf(w) < 0 && !DOSE_ONLY.test(w); });
     if (!illness && rows.length && !md) return say + rows.slice(0, 2).map(function (x) { return x.ctx + (x.rt ? " (" + x.rt + ")" : "") + ": " + x.d + (x.t && x.d.indexOf(x.t) < 0 ? ", " + x.t : ""); }).join("; ") + ".";
     var usual = child ? "" : (md && md.dose) || (dr && dr.q) || "";
-    if (usual) return say + (illness ? "no dose listed for this illness. Adult dose on file: " : "usual adult dose on file: ") + usual.replace(/\.\s*$/, "") + ".";
+    // Another illness's dose under this one misled: aspirin "75-150 mg, ACS loading 300 mg" topped a pericarditis case (iPhone 2026-12-23). Left out; MaiK's own dose stays marked unchecked.
+    if (usual && illness) return "";
+    if (usual) return say + "usual adult dose on file: " + usual.replace(/\.\s*$/, "") + ".";
     return say + (child ? "no child dose in the offline list. " : "not in the offline list. ") + "Open the Drug Database before giving it.";
   }
   /** Resolves the section, or "" when the text doses no drug the app knows. Never rejects. */
@@ -2760,7 +2790,9 @@
       if (!words.length || heldTopic(pkg)) words = words.concat(doseWords(past));
       var child = isChildQ(q) || (isChildQ(past) && (!!heldTopic(pkg) || continues(q, pkg && pkg.history)));   // an adult propofol dose stood in a 3 year old's chat (2026-12-19)
       return doseFinder().then(function (find) {
-        return DB_HEAD + "\n" + names.map(function (n) { return dbDoseLine(n, words, child, find); }).join("\n") + "\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.";
+        var lines = names.map(function (n) { return dbDoseLine(n, words, child, find); }).filter(Boolean);
+        if (!lines.length) return "";
+        return DB_HEAD + "\n" + lines.join("\n") + "\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.";
       }).catch(function () { return ""; });
     } catch (e) { return Promise.resolve(""); }
   }
@@ -3374,12 +3406,56 @@
   // App section names are not medical terms: "PrepNucleus quiz on pharmacology" came back as "PrepNucleus is an NSAID" (iPhone 2026-12-23).
   var APP_WORDS = /\b(?:prep ?nucleus|stewardmd|steward md|maik|wardsynq|clinix|ophthalm[oó]s|tok[oó]s|anaesthetica|radioanatome)\b\s*:?\s*/gi;
   function appClean(q) { var c = String(q || "").replace(APP_WORDS, " ").replace(/\s+/g, " ").trim(); return c || String(q || ""); }
+  /* An exam MCQ with its options gets the model's answer alone: a dose list, a drug-safety card or a protocol page went on top of
+   * "In DIC following are seen except A) ... D)" and left no letter (iPhone bank run 2026-12-23). */
+  /* The question arrives with its line breaks flattened (appClean), so options are read in one pass: letters must run A, B, C in order,
+   * which keeps "B. P. 120/80" from counting. */
+  function mcqOptions(q) {
+    var re = /(?:^|\s)\(?([A-J])[).]\s+/g, m, hits = [];
+    q = String(q || "");
+    while ((m = re.exec(q))) { if (m[1].charCodeAt(0) - 65 === hits.length) hits.push({ k: m[1], at: m.index + m[0].length, from: m.index }); }
+    if (hits.length < 2) return null;
+    var o = {};
+    hits.forEach(function (h, i) { o[h.k] = q.slice(h.at, i + 1 < hits.length ? hits[i + 1].from : q.length).split(/\s*\n|\s+(?:Answer with|Reply with)\b/)[0].trim(); });
+    return o;
+  }
+  function mcqLayout(q, o) {
+    q = String(q || ""); var keys = Object.keys(o), m = q.match(/(?:^|\s)\(?A[).]\s+/);
+    if (!m) return q;
+    var stem = q.slice(0, m.index).trim(), lastOpt = o[keys[keys.length - 1]], lastAt = q.lastIndexOf(lastOpt), tail = lastAt >= 0 ? q.slice(lastAt + lastOpt.length).trim() : "";
+    return stem + "\n" + keys.map(function (k) { return k + ") " + o[k]; }).join("\n") + (tail ? "\n" + tail : "");
+  }
+  function optKey(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+  /* "D, Vitamin D." when Vitamin D is option F: the named option wins over the letter, only when exactly one option is named. */
+  function fixLetter(text, opts) {
+    if (!opts) return text;
+    var lines = String(text || "").split("\n");
+    for (var i = 0; i < Math.min(lines.length, 8); i++) {
+      var m = lines[i].match(/^(\W*)\(?([A-J])\b[).,:]?\s*(.*)$/);
+      if (!m) continue;
+      if (!opts[m[2]]) return text;
+      var said = optKey(m[3].replace(/^[-:]\s*/, "")), own = optKey(opts[m[2]]);
+      if (!said || own && (said.indexOf(own) === 0 || own.indexOf(said) === 0)) return text;
+      var hits = Object.keys(opts).filter(function (k) { var v = optKey(opts[k]); return v.length > 3 && (said === v || said.indexOf(v + " ") === 0 || (said.length > 3 && v.indexOf(said) === 0)); });
+      if (hits.length !== 1 || hits[0] === m[2]) return text;
+      var pos = m[1].length + (lines[i].charAt(m[1].length) === "(" ? 1 : 0);
+      lines[i] = lines[i].slice(0, pos) + hits[0] + lines[i].slice(pos + 1);
+      return lines.join("\n");
+    }
+    return text;
+  }
+
   function answer(pkg, opts, onDelta) {
     if (pkg && typeof pkg.question === "string") {
       var cq = appClean(pkg.question);
       if (cq !== pkg.question) { var cp = {}; for (var k in pkg) cp[k] = pkg[k]; cp.question = cq; pkg = cp; }
     }
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
+    var mo = !(opts && (opts.mode || opts.systemOverride)) && mcqOptions(pkg && pkg.question);
+    if (mo) { var mopts = {}, mk; for (mk in (opts || {})) mopts[mk] = opts[mk]; mopts._noCard = true; mopts.mode = "exam-mcq"; mopts._ungrounded = true; }
+    // One option per line: flattened options ("A) x B) y") scored 45% against 55% laid out (Mac, 85 bank MCQs).
+    if (mo) { var mq = mcqLayout(pkg.question, mo); if (mq !== pkg.question) { var mp = {}, mpk; for (mpk in pkg) mp[mpk] = pkg[mpk]; mp.question = mq; pkg = mp; } }
+    if (mo) return answerOnce(pkg, mopts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
     return drugSafety(pkg, opts).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
@@ -3720,7 +3796,7 @@
                 // A PERSONA mode (clinix-tutor, surgx-mentor): the cloud picks its prompt from
                 // opts.mode server-side; the local engine used to ignore mode and teach a student
                 // like a reference page. Text path only: an image question keeps the image prompts.
-                : (!images.length && opts && opts.mode && MODE_SYS[opts.mode]) ? MODE_SYS[opts.mode]
+                : (!images.length && modeSys(opts)) ? MODE_SYS[opts.mode]
                 // A greeting with no image: answer it as a greeting, not as a clinical question.
                 : (!images.length && isGreeting(pkg && pkg.question)) ? SYSTEM_GREET
                 // A pack can carry its own system prompt (registry-driven, like noThink).
@@ -3747,7 +3823,7 @@
         // token budget follows the words so a short answer cannot ramble and a detailed one is never
         // cut; images, persona modes (their own "two to five sentences"), greetings and overrides keep
         // their own prompts untouched.
-        if (!images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && !isGreeting(pkg && pkg.question)) {
+        if (!images.length && !(opts && (opts.systemOverride || modeSys(opts))) && !isGreeting(pkg && pkg.question)) {
           var depth = opts && opts.depth;
           if (heatLevel() >= 1) depth = "brief";   // hot phone: fewer tokens is the only lever JS has
           // About me: the doctor's saved preferences (home.js maikMeLine). Stable across a thread, so it
@@ -3922,7 +3998,7 @@
         if (!grounding && opts && opts._regen) text += "\n\n" + NOT_CHECKED;
         // A dose from memory is never shown as if it were checked. On the phone with the book switched off: "magnesium sulfate 4 g IV" for
         // asthma (the usual dose is 2 g), and no warning (2026-12-16).
-        else if (!grounding && !images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
+        else if (!grounding && !images.length && !(opts && (opts.systemOverride || modeSys(opts))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
           if (ragEligible(packId)) {   // book on, nothing found: same rule as the own-knowledge part of a checked answer, no unchecked dose on screen
             var _free = stripDoseLines(text);
             text = _free.text ? GENERAL_HEAD + "\n\n" + _free.text + "\n\n" + DOSE_OPEN : DOSE_LEFT_OUT;
@@ -3930,7 +4006,7 @@
         }
         // The book was linked but did not hold the fact (no-coverage re-ask, or a value question whose
         // value the book never states): the model answered from its own knowledge, so say so.
-        else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
+        else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || modeSys(opts))) &&
                  ((opts && opts._ungrounded) || VALUE_Q.test(String((pkg && pkg.question) || "")))) text += "\n\n" + NOT_CHECKED;
         if (!quotedPassage) text = emphasize(tidyAnswer(text));
         if (hotStop) text += "\n\n" + HOT_NOTE;
@@ -5131,7 +5207,9 @@
     "- Doses and regimens are the clinician's responsibility: name the drug class and principle, and point to the local protocol for numbers.\n" +
     "- Never give advice about a real, identifiable patient; this is teaching and decision support, not care.\n" +
     "- Do not mention the AI provider, model or any internal detail.";
-  var MODE_SYS = { "clinix-tutor": TUTOR_SYS, "surgx-mentor": SURG_SYS };
+  /* "exam-mcq" sends no system prompt: on 85 phone bank MCQs the bare model scored 55%, the chat prompt 44%, the full chat path 27% (Mac, 2026-12-23). */
+  var MODE_SYS = { "clinix-tutor": TUTOR_SYS, "surgx-mentor": SURG_SYS, "exam-mcq": "" };
+  function modeSys(opts) { return !!(opts && opts.mode && Object.prototype.hasOwnProperty.call(MODE_SYS, opts.mode)); }
 
   /* ── shared guards (deterministic, no model) ── */
   var INDIC_RE = /[ऀ-ॿঀ-৿਀-੿઀-૿଀-୿஀-௿ఀ-౿ಀ-೿ഀ-ൿ]/;
@@ -5816,7 +5894,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
@@ -5827,6 +5905,7 @@
     engine: function () { return _engine; }, engineFor: engineFor,
     lastDiag: lastDiag, formatDiag: formatDiag
   };
+  API._mcq = { options: mcqOptions, fixLetter: fixLetter, layout: mcqLayout };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   API.warmBook = warmBook;
   if (typeof API.answer === "function") {

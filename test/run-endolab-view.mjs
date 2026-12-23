@@ -8,6 +8,7 @@ mkdirSync(out, { recursive: true });
 const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const p = await b.newPage({ viewport: { width: 390, height: 844 } }), errs = [];
 p.on("pageerror", e => errs.push(e.message));
+await p.addInitScript(() => localStorage.setItem("smd_endolab_view", "real"));   // cases open in 3D otherwise
 await p.goto("http://localhost:8995/index.html?endolab=1");
 await p.addStyleTag({ content: "#ob2Root,#smdFlowStage,#intro,.splash{display:none!important}" });
 await p.waitForFunction(() => window.ENDOLAB && window.ENDOLAB.open, null, { timeout: 20000 });

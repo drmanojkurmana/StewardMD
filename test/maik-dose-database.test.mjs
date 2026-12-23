@@ -32,9 +32,9 @@ test("the database's status epilepticus dose, not the anxiety dose, sits beside 
   assert.match(s, /MaiK wrote below are not checked/);
 });
 
-test("an illness the database has no row for says so", async () => {
+test("an illness the database has no row for leaves that drug out, never another illness's dose (iPhone 2026-12-23)", async () => {
   const s = await L.dbDoses("Furosemide 900 mg IV stat.", { question: "treatment of gout", history: [] });
-  assert.match(s, /\*\*Furosemide\*\*: no dose listed for this illness\. Adult dose on file: /);
+  assert.doesNotMatch(s, /Furosemide|no dose listed/);
 });
 
 test("an adult dose is never given as a child's", async () => {
@@ -57,7 +57,7 @@ test("the dose calculator is fetched when it has not been opened yet", async () 
 });
 
 test("a dose whose drug is named in the sentence before is looked up too", async () => {
-  const s = await L.dbDoses("Allopurinol is the first-line agent. Start before chemotherapy. The usual adult dose is 300 mg four times daily.", { question: "tumour lysis syndrome", history: [] });
+  const s = await L.dbDoses("Allopurinol is the first-line agent. Start before chemotherapy. The usual adult dose is 300 mg four times daily.", { question: "allopurinol dose", history: [] });
   assert.match(s, /\*\*Allopurinol\*\*: /);
 });
 
