@@ -105,9 +105,10 @@ async function shot(name) {
 
 try {
   let version;
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 300; i++) { // up to 60 s: slow runners start Chrome late
     try { version = await (await fetch(`http://localhost:${CDP}/json/version`)).json(); break; } catch { await sleep(200); }
   }
+  if (!version) throw new Error('Chrome did not start within 60 s');
   ws = new WebSocket(version.webSocketDebuggerUrl);
   await new Promise((r) => { ws.onopen = r; });
   ws.onmessage = (e) => {
