@@ -2719,7 +2719,9 @@
     var illness = words.some(function (w) { return !/^\d/.test(w) && drugW.indexOf(w) < 0 && !DOSE_ONLY.test(w); });
     if (!illness && rows.length && !md) return say + rows.slice(0, 2).map(function (x) { return x.ctx + (x.rt ? " (" + x.rt + ")" : "") + ": " + x.d + (x.t && x.d.indexOf(x.t) < 0 ? ", " + x.t : ""); }).join("; ") + ".";
     var usual = child ? "" : (md && md.dose) || (dr && dr.q) || "";
-    if (usual) return say + (illness ? "no dose listed for this illness. Adult dose on file: " : "usual adult dose on file: ") + usual.replace(/\.\s*$/, "") + ".";
+    // Another illness's dose under this one misled: aspirin "75-150 mg, ACS loading 300 mg" topped a pericarditis case (iPhone 2026-12-23). Left out; MaiK's own dose stays marked unchecked.
+    if (usual && illness) return "";
+    if (usual) return say + "usual adult dose on file: " + usual.replace(/\.\s*$/, "") + ".";
     return say + (child ? "no child dose in the offline list. " : "not in the offline list. ") + "Open the Drug Database before giving it.";
   }
   /** Resolves the section, or "" when the text doses no drug the app knows. Never rejects. */
@@ -2760,7 +2762,9 @@
       if (!words.length || heldTopic(pkg)) words = words.concat(doseWords(past));
       var child = isChildQ(q) || (isChildQ(past) && (!!heldTopic(pkg) || continues(q, pkg && pkg.history)));   // an adult propofol dose stood in a 3 year old's chat (2026-12-19)
       return doseFinder().then(function (find) {
-        return DB_HEAD + "\n" + names.map(function (n) { return dbDoseLine(n, words, child, find); }).join("\n") + "\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.";
+        var lines = names.map(function (n) { return dbDoseLine(n, words, child, find); }).filter(Boolean);
+        if (!lines.length) return "";
+        return DB_HEAD + "\n" + lines.join("\n") + "\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.";
       }).catch(function () { return ""; });
     } catch (e) { return Promise.resolve(""); }
   }
