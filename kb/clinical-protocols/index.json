@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "81f9a2fbe101",
- "count": 456,
+ "version": "91f4b24f186f",
+ "count": 459,
  "subjects": [
   {
    "key": "emergency",
@@ -16,7 +16,7 @@
   {
    "key": "cardiology",
    "label": "Cardiology",
-   "count": 28
+   "count": 29
   },
   {
    "key": "respiratory",
@@ -76,7 +76,7 @@
   {
    "key": "paediatrics",
    "label": "Paediatrics and Neonatology",
-   "count": 49
+   "count": 51
   },
   {
    "key": "surgery-trauma",
@@ -103,7 +103,7 @@
   {
    "key": "international",
    "label": "International",
-   "count": 414
+   "count": 417
   },
   {
    "key": "india",
@@ -470,6 +470,28 @@
    "summary": "Rule out pneumonia first by checking vital signs and lung auscultation, reassure the patient that acute bronchitis is >90% viral and lasts 2 to 3 weeks, and avoid routine antibiotics.",
    "sources": [
     "CHEST 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "acute-chest-pain-assessment",
+   "title": "Acute chest pain: first assessment",
+   "subject": "cardiology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "approach to acute chest pain",
+    "acute chest pain",
+    "chest pain assessment",
+    "suspected acute coronary syndrome",
+    "undifferentiated chest pain",
+    "chest pain diabetic"
+   ],
+   "summary": "Every adult with acute chest pain gets a 12-lead ECG within 10 minutes and a high-sensitivity troponin. ST elevation: STEMI pathway. Suspected acute coronary syndrome: aspirin 300 mg unless allergic. Look for aortic dissection, pulmonary embolism and tension pneumothorax. Diabetes, older age and women often present atypically or without pain.",
+   "sources": [
+    "NICE 2016",
+    "ESC 2023"
    ],
    "status": "ai_drafted"
   },
@@ -2246,6 +2268,27 @@
    "summary": "Beta-blocker and Calcium Channel Blocker (CCB) overdoses cause catastrophic refractory cardiogenic/vasoplegic shock and bradycardia (especially Verapamil, Diltiazem, and Propranolol!); start IV fluids, IV Atropine, and IV Calcium immediately.",
    "sources": [
     "Crit Care Med 2017"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "bilious-vomiting-infant",
+   "title": "Bilious (green) vomiting in an infant",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "bilious vomiting infant",
+    "green vomit baby",
+    "bilious vomiting neonate",
+    "malrotation",
+    "midgut volvulus",
+    "infant green vomiting"
+   ],
+   "summary": "Green (bilious) vomiting in a baby is a surgical emergency: treat as malrotation with midgut volvulus until proven otherwise. Stop feeds, pass a nasogastric tube on free drainage, start IV fluids, and call the paediatric surgeon now. An upper GI contrast study confirms the diagnosis; a shocked baby with a tense abdomen goes straight to theatre.",
+   "sources": [
+    "Royal Children's Hospital Melbourne 2023"
    ],
    "status": "ai_drafted"
   },
@@ -5774,6 +5817,27 @@
     "Society for Endocrinology 2016",
     "Society for Endocrinology 2019",
     "Kent and Medway NHS (formulary) 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "hypoglycaemia-child",
+   "title": "Hypoglycaemia in children",
+   "subject": "paediatrics",
+   "population": "Children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "hypoglycaemia in children",
+    "low blood sugar child",
+    "paediatric hypoglycaemia",
+    "dextrose for hypoglycaemia child",
+    "hypoglycemia pediatric",
+    "glucagon child dose"
+   ],
+   "summary": "Treat glucose below 70 mg/dL (3.9 mmol/L) in diabetes, or below 54 mg/dL (3.0 mmol/L) in any child. Awake: 0.3 g/kg glucose by mouth. Drowsy, fitting or vomiting: 10% dextrose 2 mL/kg IV, or IM glucagon if no vein. Recheck in 15 minutes. Without diabetes, take a critical blood sample first if it does not delay treatment.",
+   "sources": [
+    "ISPAD 2022"
    ],
    "status": "ai_drafted"
   },

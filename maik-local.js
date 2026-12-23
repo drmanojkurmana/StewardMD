@@ -1967,6 +1967,9 @@
     ["snakebite-envenomation", /\b(?:anti[- ]?snake ?venom|asv)\b/i, null],
     ["acute-asthma-adult", /\b(?:acute severe|life[- ]threatening|near[- ]fatal|status) asthma\w*|\basthma\w* (?:acute severe|life[- ]threatening)\b/i, /\b(?:child\w*|paed\w*|ped\w*|kids?|infants?|toddlers?|\d{1,2} ?(?:y|yr|yrs|years?)[- ]?old)\b/i],
     ["pulmonary-embolism", /^(?=[\s\S]*\b(?:pe|pulmonary embol\w*)\b)(?=[\s\S]*\b(?:hepa?rin|ufh|lmwh|enoxaparin|thromboly\w*|alteplase|tenecteplase|anticoag\w*|doac|apixaban|rivaroxaban)\b)/i, /\b(?:prophyla\w*|prevent\w*|physical (?:exam|examination)|pe teacher)\b/i],
+    // Draft pages 2026-12-23 (owner sign-off pending): children's hypoglycaemia and infant bilious vomiting.
+    ["hypoglycaemia-child", /^(?=[\s\S]*\b(?:hypo ?glyc\w*|hypos?\b|low (?:blood )?(?:sugar|glucose)|dextrose|glucagon)\b)(?=[\s\S]*\b(?:child\w*|paed\w*|ped\w*|kids?|toddlers?|boy|girl|\d{1,2} ?kg (?:child|boy|girl|kid)|(?:[1-9]|1[0-5]) ?(?:years?|yrs?|y)[- ]?old)\b)/i, /\b(?:neonat\w*|newborns?|days? old|preterm)\b/i],
+    ["bilious-vomiting-infant", /^(?=[\s\S]*\b(?:bilious|green (?:vomit\w*|aspirates?)|bile[- ]stained vomit\w*)\b)(?=[\s\S]*\b(?:bab(?:y|ies)|infants?|neonat\w*|newborns?|\d{1,2} ?(?:days?|weeks?|wks?|months?)[- ]?old)\b)/i, null],
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
     ["heparin-induced-thrombocytopenia", /^(?=[\s\S]*\b(?:hepa?rin|heprin|enoxaparin|lmwh|ufh)\b)(?=[\s\S]*\b(?:platelets?|plt)\b[^.?]{0,20}\b(?:fell|fall\w*|drop\w*|down)\b)/i],
     // The ward's words for illnesses we hold a protocol for: these four got a blank, a headache definition or a page on anxiety (Mac replay 2026-12-19).
@@ -2062,6 +2065,8 @@
     ["dengue", /^(?=[\s\S]*\b(?:fever\w*|febrile)\b)(?=[\s\S]*(?:\b(?:platelets?|plt)\b\D{0,10}(?:[1-9]\d?,?\d{3}|[1-9]\d?(?:\.\d)? ?(?:k|lakh|thousand))\b|\b(?:low|falling|dropping) platelets?\b|\bthrombocytopeni\w*))/i, /\b(?:hepa?rin|enoxaparin|chemo\w*|leuk\w*|itp|pregnan\w*|weeks? pregnant|malaria\w*|falciparum|vivax|scrub|eschar|lepto\w*)\b/i],
     // "28F took 30 paracetamol tablets 4 hours ago" got no page, and "paracetamol overdose" got the general poisoning page (Mac run 2026-12-23).
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|acetaminophen|pcm|crocin|dolo|calpol|apap|tylenol)\b)(?=[\s\S]*(?:\b(?:overdos\w*|od|poison\w*|toxicity|ingest\w*|suicid\w*|self[- ]harm)\b|\b\d{2,3} ?(?:[a-z]+ ){0,2}(?:tabs?|tablets?|pills?)\b|\b\d{2,3} ?(?:g|grams?)\b))/i, /\b(?:dose (?:of|for)|dosing|how much|max\w* dose|liver failure|king'?s college)\b/i],
+    ["acute-aortic-syndrome", /\baortic dissection\b|\b(?:tearing|ripping)\b[^.?]{0,40}\b(?:pain|chest|back)\b|\b(?:chest|back) pain\b[^.?]{0,40}\b(?:tearing|ripping)\b|\bpulse (?:deficit|difference)\b|\b(?:bp|blood pressure) difference between (?:the )?arms\b/i, /\baortic (?:stenosis|regurg\w*|valve)\b/i],
+    ["acute-chest-pain-assessment", /\bchest (?:pain|discomfort|tightness|heaviness|pressure)\b/i, /\b(?:child\w*|paed\w*|trauma|stab\w*|rib fracture\w*|costochondr\w*|herpes|zoster|shingles)\b/i],
   ];
   var LOW_SUGAR_SIGNS = /\b(?:shak(?:ing|y)|trembl\w*|tremors?|sweat\w*|sweting|drows\w*|confus\w*|unconscious|unresponsive|fitting|seiz\w*)\b/i, SUGAR_DRUG = /\b(?:insulin|glargine|glimepiride|gliclazide|glibenclamide|glipizide|sulfonylurea)\b/i;
   var KNOWN = /\b(?:k\/?c\/?o|known case of|h\/o|history of)\b[^.,;]{0,40}/ig;   // background illness, not what is being asked

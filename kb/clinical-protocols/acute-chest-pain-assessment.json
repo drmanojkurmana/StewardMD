@@ -1,0 +1,81 @@
+{
+  "id": "acute-chest-pain-assessment",
+  "title": "Acute chest pain: first assessment",
+  "subject": "cardiology",
+  "population": "Adults",
+  "basis": "international",
+  "setting": "Emergency department",
+  "aliases": [
+    "approach to acute chest pain",
+    "acute chest pain",
+    "chest pain assessment",
+    "suspected acute coronary syndrome",
+    "undifferentiated chest pain",
+    "chest pain diabetic"
+  ],
+  "summary": "Every adult with acute chest pain gets a 12-lead ECG within 10 minutes and a high-sensitivity troponin. ST elevation: STEMI pathway. Suspected acute coronary syndrome: aspirin 300 mg unless allergic. Look for aortic dissection, pulmonary embolism and tension pneumothorax. Diabetes, older age and women often present atypically or without pain.",
+  "sections": [
+    {
+      "kind": "immediate",
+      "title": "First 10 minutes",
+      "items": [
+        "ABCDE, oxygen only if SpO2 below 90 to 94%, IV access, cardiac monitor.",
+        "12-lead ECG within 10 minutes; repeat if pain continues or changes.",
+        "ST elevation or new LBBB with ischaemic symptoms: STEMI pathway (reperfusion).",
+        "Aspirin 300 mg chewed if ACS is suspected and there is no allergy or suspicion of dissection."
+      ]
+    },
+    {
+      "kind": "recognise",
+      "title": "Do not miss",
+      "items": [
+        "Aortic dissection: tearing pain to the back, pulse or BP difference between arms, new murmur. Do not give antiplatelets or anticoagulants.",
+        "Pulmonary embolism: breathlessness, tachycardia, risk factors.",
+        "Tension pneumothorax, pericarditis with tamponade, oesophageal rupture after vomiting."
+      ]
+    },
+    {
+      "kind": "investigations",
+      "title": "Investigations",
+      "items": [
+        "High-sensitivity troponin at arrival and again at 1 to 3 hours per the local assay pathway.",
+        "Chest X-ray, electrolytes, glucose, renal function.",
+        "Risk score (for example HEART) to guide discharge only after ECG and troponin are known."
+      ]
+    },
+    {
+      "kind": "pitfalls",
+      "title": "Pitfalls",
+      "items": [
+        "A normal first ECG or troponin does not exclude ACS.",
+        "Diabetes: chest pain may be mild or absent; breathlessness, sweating or low BP can be the only signs.",
+        "Never discharge chest pain without an ECG and troponin."
+      ]
+    }
+  ],
+  "drugs": [
+    {
+      "name": "Aspirin",
+      "dose": "300 mg chewed once",
+      "notes": "If ACS suspected; not if allergic or dissection suspected."
+    }
+  ],
+  "sources": [
+    {
+      "org": "NICE",
+      "title": "CG95 Recent-onset chest pain of suspected cardiac origin: assessment and diagnosis",
+      "year": 2016,
+      "url": "https://www.nice.org.uk/guidance/cg95"
+    },
+    {
+      "org": "ESC",
+      "title": "2023 ESC Guidelines for the management of acute coronary syndromes",
+      "year": 2023,
+      "url": "https://doi.org/10.1093/eurheartj/ehad191"
+    }
+  ],
+  "review": {
+    "status": "ai_drafted",
+    "compiled": "2026-12-23"
+  }
+}
