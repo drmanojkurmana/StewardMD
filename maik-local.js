@@ -2566,7 +2566,9 @@
       if (!now.length || (all.length < 2 && !kid && !tight.length)) return Promise.resolve(null);
       return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null]).then(function (x) {
         // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
-        var may = PROPOSE_Q.test(q) || /\b(?:ok|okay|fine|safe|together|along with|combine|wrote|written|prescribed|advised|added|started|giving)\b/i.test(q);
+        var may = PROPOSE_Q.test(q) || /\b(?:ok|okay|fine|safe|together|along with|combine|wrote|written|prescribed|advised|added|started|giving)\b/i.test(q)
+          // "VT on warfarin, amiodarone dose": the dose alone hid a major interaction with a drug the patient is taking (phone model on the Mac, 2026-12-24).
+          || DOSE_FOR.test(q) && /\b(?:on|taking|takes)\b/i.test(q);
         var lines = [], bad = [], dosed = [], seen = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
         tight.forEach(function (n) { bad.push(n.g); lines.push("- **" + n.n + " in asthma:** avoid" + (/^(?:aten|meto|biso|nebi)/i.test(n.g) ? " unless there is no alternative, and then only with specialist advice. Even a cardioselective beta-blocker can cause bronchospasm." : ". It blocks the airway beta receptors and can cause severe bronchospasm.")); });
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }

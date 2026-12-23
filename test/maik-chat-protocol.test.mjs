@@ -308,6 +308,8 @@ test("the drugs named in the chat are checked by rule, and the answer below may 
   const war = await safe("pt on warfarin, can i give metronidazole for dental abscess");
   assert.match(war.text, /major interaction/); assert.match(war.text, /INR/); assert.deepEqual(war.bad, []);
   for (const q of ["60M post MI on aspirin, clopidogrel, atorvastatin, ramipril. next step?", "paracetamol dose for fever", "ibuprofen for this patient, no ckd, eGFR 95"]) assert.equal(await safe(q), null, q);
+  assert.match((await safe("VT on warfarin, amiodarone dose")).text, /amiodarone[^\n]*major interaction|warfarin[^\n]*amiodarone[^\n]*major interaction/i);
+  for (const q of ["STEMI aspirin and clopidogrel dose", "on oxygen, salbutamol dose", "septic shock on noradrenaline, hydrocortisone dose"]) assert.equal(await safe(q), null, q);
   assert.equal(L.dropFlagged("- **Diclofenac** 50 mg twice daily\n- Avoid diclofenac; it raises lithium\n- The combination is appropriate\n- The regimen is safe in CKD stage 3b and does not require adjustment\n- Check creatinine", ["diclofenac"]), "- Avoid diclofenac; it raises lithium\n- Check creatinine");
 });
 test("a remembered dose far above the Drug Database is not shown, per kg and second drug half included", () => {
