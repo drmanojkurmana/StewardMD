@@ -284,9 +284,43 @@
     }
   }
 
+  // Job W: safety-flagged line. Text carries no em dash.
+  function safetyWhy(sentObj) {
+    var w = sentObj && sentObj.safety && sentObj.safety.why ? String(sentObj.safety.why) : "";
+    return w.replace(/[\u2014\u2013]/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;])/g, "$1").trim();
+  }
+  function safetyText(sentObj) {
+    var w = safetyWhy(sentObj);
+    return w ? "Do not rely on this line: " + w : "";
+  }
+
   function createCiteNodes(doc, sentIdx, sentObj, isCite2) {
     var nodes = [];
     var isPartial = sentObj.status === "partial";
+    var safetyTx = safetyText(sentObj);
+    if (safetyTx) {
+      // Citation kept when present; the warning style carries the safety text.
+      if (sentObj.sources && sentObj.sources.length && sentObj.status !== "conflict") {
+        for (var si = 0; si < sentObj.sources.length; si++) {
+          var ssup = doc.createElement("sup");
+          ssup.className = "maik-cite maik-proof-cite" + (si > 0 ? " is-cont" : "");
+          ssup.setAttribute("data-cite", String(sentObj.sources[si]));
+          ssup.setAttribute("data-proof-sent", String(sentIdx));
+          ssup.setAttribute("role", "button");
+          ssup.setAttribute("tabindex", "0");
+          ssup.setAttribute("aria-label", "Show reference " + sentObj.sources[si]);
+          ssup.textContent = String(sentObj.sources[si]);
+          nodes.push(ssup);
+        }
+      }
+      var sf = doc.createElement("span");
+      sf.className = "maik-cite-flag is-warn is-safety";
+      sf.setAttribute("data-proof-sent", String(sentIdx));
+      sf.setAttribute("aria-label", safetyTx);
+      sf.textContent = safetyTx;
+      nodes.push(sf);
+      return nodes;
+    }
     if ((sentObj.supported || isPartial) && sentObj.sources && sentObj.sources.length) {
       for (var i = 0; i < sentObj.sources.length; i++) {
         var n = sentObj.sources[i];
@@ -376,6 +410,24 @@
         if (nodes.length) insertAtCharOffset(el, endPos, nodes);
       }
     }
+    // Job W: a flagged first line also shows the warning once at top of answer.
+    if (!idxOffset && sentences[0] && safetyText(sentences[0])) {
+      var topTx = safetyText(sentences[0]);
+      var existingTop = rootEl.querySelector(".maik-proof-safety-top");
+      if (existingTop) {
+        existingTop.textContent = topTx;
+        existingTop.setAttribute("aria-label", topTx);
+      } else {
+        var topEl = doc.createElement("div");
+        topEl.className = "maik-proof-grade is-low maik-proof-safety-top";
+        topEl.setAttribute("role", "alert");
+        topEl.setAttribute("aria-label", topTx);
+        topEl.textContent = topTx;
+        var secsEl = rootEl.querySelector(".maik-secs");
+        if (secsEl && secsEl.parentNode) secsEl.parentNode.insertBefore(topEl, secsEl);
+        else rootEl.insertBefore(topEl, rootEl.firstChild);
+      }
+    }
     return cursor;
   }
 
@@ -455,6 +507,14 @@
         };
         if (x && x.status) row.status = String(x.status);
         if (x && typeof x.warn === "boolean") row.warn = x.warn;
+        if (x && x.safety && x.safety.why) {
+          row.safety = {
+            kind: String(x.safety.kind || "").slice(0, 24),
+            why: String(x.safety.why).replace(/[\u2014\u2013]/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;])/g, "$1").trim().slice(0, 160),
+            clashText: String(x.safety.clashText || "").replace(/\s+/g, " ").trim().slice(0, 400)
+          };
+          if (!row.safety.why) delete row.safety;
+        }
         return row;
       }),
       sources: cleanSrcs
@@ -512,6 +572,16 @@
     }).join("");
   }
 
+  // Job W: top-of-answer warning when the first line is safety-flagged.
+  function renderSafetyTopHTML(sentences) {
+    if (!Array.isArray(sentences) || !sentences[0]) return "";
+    var tx = safetyText(sentences[0]);
+    if (!tx) return "";
+    return '<div class="maik-proof-grade is-low maik-proof-safety-top" role="alert" aria-label="' + escH(tx) + '">' +
+      '<span class="maik-proof-grade-tx">' + escH(tx) + '</span>' +
+    '</div>';
+  }
+
   function renderCitePendingHTML() {
     return '<div class="maik-src maik-proof-src maik-cite-pending" role="status" aria-live="polite">' +
       '<span class="maik-cite-pending-tx">Checking references</span>' +
@@ -542,7 +612,7 @@
       var sn = sentences[i];
       if (sn && sn.status === "general" && !sn.warn) continue;
       total++;
-      if (sn && sn.supported) supported++;
+      if (sn && sn.supported && !sn.safety) supported++;
     }
     if (!total) return null;
     var pct = Math.round((supported / total) * 100);
@@ -972,7 +1042,7 @@
     for (var i = 0; i < sents.length; i++) {
       if (sents[i] && sents[i].status === "general" && !sents[i].warn) continue;
       countedTotal++;
-      if (sents[i] && sents[i].supported) supCount++;
+      if (sents[i] && sents[i].supported && !sents[i].safety) supCount++;
     }
     var isCite2 = !!(payload && payload.cite2);
     var metaText;
@@ -1014,16 +1084,36 @@
     }
 
     var supportedSents = [];
-    for (var j = 0; j < sents.length; j++) if (sents[j] && sents[j].supported) supportedSents.push(sents[j]);
+    for (var j = 0; j < sents.length; j++) if (sents[j] && sents[j].supported && !sents[j].safety) supportedSents.push(sents[j]);
 
     var listEl = els.sheet.querySelector("#maikProofList");
+
+    // Job W: safety-flagged lines lead the sheet, each with its clashing line under it.
+    var safetySents = [];
+    for (var sf2 = 0; sf2 < sents.length; sf2++) {
+      if (sents[sf2] && sents[sf2].safety && safetyText(sents[sf2])) safetySents.push(sents[sf2]);
+    }
+    var safetyHtml = "";
+    if (safetySents.length) {
+      var sItems = safetySents.map(function (x) {
+        var clash = x.safety && x.safety.clashText ? String(x.safety.clashText) : "";
+        return '<li class="maik-proof-nosrc-item maik-proof-safety-item">' +
+          '<div>' + escH(x.text) + '</div>' +
+          '<div class="maik-proof-safety-why">' + escH(safetyText(x)) + '</div>' +
+          (clash ? '<div class="maik-proof-safety-clash">Clashes with: ' + escH(clash) + '</div>' : '') +
+        '</li>';
+      }).join("");
+      safetyHtml = '<section class="maik-proof-nosrc maik-proof-safety" role="note" aria-label="Do not rely on these lines">' +
+        '<div class="maik-proof-nosrc-hd">Do not rely on these lines</div>' +
+        '<ul class="maik-proof-nosrc-list">' + sItems + '</ul></section>';
+    }
 
     // Statements with a dose but no source after the owned-line lookup lead the sheet
     // (Job K step 3). The model's sentence is shown as written, never rewritten.
     var warnSents = [];
     for (var w = 0; w < sents.length; w++) {
       var ws = sents[w];
-      if (ws && ws.warn && !ws.supported && ws.status !== "conflict") warnSents.push(ws);
+      if (ws && ws.warn && !ws.supported && ws.status !== "conflict" && !ws.safety) warnSents.push(ws);
     }
     var warnHtml = "";
     if (warnSents.length) {
@@ -1032,13 +1122,14 @@
         '<div class="maik-proof-nosrc-hd">No source found. Check before use.</div>' +
         '<ul class="maik-proof-nosrc-list">' + wItems + '</ul></section>';
     }
+    var leadHtml = safetyHtml + warnHtml;
 
     if (!srcs.length) {
-      listEl.innerHTML = warnHtml + '<div class="maik-proof-empty">No cited reference passages were attached to this answer.</div>';
+      listEl.innerHTML = leadHtml + '<div class="maik-proof-empty">No cited reference passages were attached to this answer.</div>';
       return;
     }
 
-    var html = warnHtml ? [warnHtml] : [];
+    var html = leadHtml ? [leadHtml] : [];
     for (var s = 0; s < srcs.length; s++) {
       var src = srcs[s];
       var isFocused = focusSourceId != null && Number(src.id) === Number(focusSourceId);
@@ -1190,6 +1281,8 @@
     updateCoverageBadge: updateCoverageBadge,
     renderBestEvidenceHTML: renderBestEvidenceHTML,
     renderContradictionHTML: renderContradictionHTML,
+    renderSafetyTopHTML: renderSafetyTopHTML,
+    safetyText: safetyText,
     renderCitePendingHTML: renderCitePendingHTML,
     createCiteNodes: createCiteNodes,
     shouldRunCite2: shouldRunCite2,

@@ -44,6 +44,7 @@ import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear, loadProtocolPaper
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
 import { buildJudge, readJudge, judgeRowsOf, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
 import { patientModifiers, patientFitLines, exceptionLines, loadExtraProtocolSource, buildPatientFitTail, applyChildDoseGate } from "../../_maik_patient_fit.js";
+import { safetyReadOn, safetyReadForAnswer, applySafetyFlags, verifySafetyFlags } from "../../_maik_safety_read.js";
 import { protocolGivesDoseForDrug, protocolDosedDrugNames, carriedProtocolSource, stripDosingFromText, filterMonoFactsForProtocolDose, applyProtocolDoseGate, DOSING_FILTERED_PLACEHOLDER } from "../../_maik_protocol_dose.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
@@ -1570,6 +1571,8 @@ export const CITE2_AGE_DOSE_RULE = "Give the dose for this patient's age group. 
 export const CITE2_THINK_RULE = "Before writing, settle silently: what exactly is asked, including abbreviations (Mg, Ca, K, crea, suxa); which facts about this patient change the usual advice; whether any source line excludes the usual treatment here. The first line must answer the question directly and must not be contradicted by anything below it. Do not state the opposite of a danger you list.";
 // Job V point 4 (cite2 only): the picked protocol's dose beats a monograph's general dose.
 export const CITE2_PROTOCOL_DOSE_RULE = "When the protocol gives a dose, route or duration for this condition, use that one, never a general dose from a drug monograph.";
+// Job W point 5 (cite2 only): one prohibition per Do not line, at the end of the prompt.
+export const CITE2_DONOT_RULE = "In the Do not list, write each line as one plain prohibition, never two instructions in one line.";
 
 // The dose rule rides at the END of the prompt, next to the repeated question (Job K step 4):
 // it is the last thing the model reads before answering. One good and one bad example.
@@ -1582,7 +1585,7 @@ export function buildCite2DoseTail(question, opts) {
     (unlimited
       ? "No statement limit for this answer: Detailed was chosen. "
       : "Limit the whole answer to 20 statements at most (each bullet or sentence counts as one), unless Detailed was chosen. ") +
-    CITE2_AGE_DOSE_RULE + " " + CITE2_THINK_RULE;
+    CITE2_AGE_DOSE_RULE + " " + CITE2_THINK_RULE + " " + CITE2_DONOT_RULE;
 }
 
 export function buildCite2SourcesBlock(sources) {
@@ -2423,6 +2426,25 @@ async function runCite2JobN(env, a) {
   } catch (e) { _extraSrc = null; }
   const ownSources = _picked.sources.concat(_extraSrc ? [_extraSrc] : [], _tableCheckSrc, kbSources, pre.extras, _tableRest).slice(0, 32);
   const fp = await sha256hex(citeSourceFingerprint(ownSources));
+  // Job W (cite2 only): the final safety read starts NOW, beside the first
+  // check, so it adds no waiting beyond the slower of the two. Kill switch
+  // MAIK_SAFETY_READ="0" skips it entirely (byte-identical flag-off path).
+  const _safetyOn = safetyReadOn(env);
+  const _safetyT0 = Date.now();
+  let _modsS = [], _fitS = [];
+  if (_safetyOn) {
+    try {
+      _modsS = patientModifiers(a.rawQ, a.cpkg && a.cpkg.patientCase);
+      const _carriedS = carriedProtocolSource(a.cpkg);
+      const _recsS = _picked.sources.concat(_carriedS ? [_carriedS] : [], _extraSrc ? [_extraSrc] : []);
+      _fitS = _recsS.length ? patientFitLines(_modsS, _recsS, { question: a.rawQ }).map((f) => f && f.line).filter(Boolean) : [];
+    } catch (e) { _modsS = []; _fitS = []; }
+  }
+  const _reuseSafety = !!(_safetyOn && stage !== "first" && a.body.citeState && a.body.citeState.fp === fp && a.body.citeState.safetyOk === true && Array.isArray(a.body.citeState.safety));
+  const _safetyP = (_safetyOn && !_reuseSafety)
+    ? safetyReadForAnswer(env, { question: a.rawQ, patientCase: a.cpkg && a.cpkg.patientCase, answer: a.answer, pickedProtocols: _picked.ids }, { gate: a.gate, gen: a.gen, recordUsage: a.recordUsage, _units: a.units, _modifiers: _modsS, _fitLines: _fitS })
+        .catch(() => ({ flags: [], failed: true, off: false }))
+    : null;
   let verdicts = null;
   const st = (stage === "second" && a.body.citeState && a.body.citeState.fp === fp && Array.isArray(a.body.citeState.verdicts) && a.body.citeState.verdicts.length === a.units.length)
     ? a.body.citeState.verdicts : null;
@@ -2459,16 +2481,34 @@ async function runCite2JobN(env, a) {
   verdicts = applyChildDoseGate(a.units, verdicts, ownSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
   // Job V point 3 (cite2 only): protocol dose wins over a monograph-only dose.
   verdicts = applyProtocolDoseGate(a.units, verdicts, ownSources, { pickedProtocolIds: _picked.ids || [], pickedTitles: (_picked.records || []).map((r) => r && r.title).filter(Boolean), carriedId: a.cpkg && a.cpkg.protocol && a.cpkg.protocol.id, carriedTitle: a.cpkg && a.cpkg.protocol && a.cpkg.protocol.title });
+  // Job W: resolve the safety read beside the first check. Stage "second"
+  // reuses the flags stage "first" carried in citeState (re-verified);
+  // a read that missed stage "first" (failed or absent) returns here.
+  let _safetyResult = null;
+  if (_safetyOn) {
+    const _stSafety = (stage !== "first" && a.body.citeState && a.body.citeState.fp === fp && a.body.citeState.safetyOk === true && Array.isArray(a.body.citeState.safety))
+      ? a.body.citeState.safety : null;
+    _safetyResult = _stSafety
+      ? { flags: verifySafetyFlags(_stSafety, a.units, { fitLines: _fitS, question: a.rawQ }), failed: false }
+      : await _safetyP;
+    tm.safetyMs = Date.now() - _safetyT0;
+  }
+  const _safetyRows = (_safetyResult && !_safetyResult.failed)
+    ? (_safetyResult.flags || []).map((f) => ({ i: f.i, o: f.o, q: f.q, oq: f.oq, k: f.kind, w: f.why, clashText: f.clashText }))
+    : [];
   if (stage === "first") {
     const built = buildCiteResult(a.units, ownSources, verdicts, { readable: true });
+    if (_safetyResult && !_safetyResult.failed) applySafetyFlags(built.sentences, _safetyResult.flags);
     tm.judgeMs = tm.firstCheckMs;
     tm.totalMs = Date.now() - t0;
     return {
       ok: true, stage: "first", partial: true, complete: false,
       sentences: built.sentences, proofSources: built.proofSources, strength: built.strength,
       conflicts: detectThresholdConflicts(a.units), timings: tm,
+      ...((_safetyResult && _safetyResult.failed) ? { safetyRead: "failed" } : {}),
       citeState: {
         v: 1, fp,
+        ...(_safetyOn ? { safety: _safetyRows, safetyOk: !!(_safetyResult && !_safetyResult.failed) } : {}),
         verdicts: verdicts.map((v) => {
           const pool = (Array.isArray(v.sources) && v.sources.length) ? v.sources : (v.source >= 1 ? [{ source: v.source, quote: v.quote, status: v.status }] : []);
           return { status: v.status, source: v.source || 0, quote: v.quote || "", sources: pool.map((c) => ({ source: c.source, quote: c.quote || "", status: c.status || v.status })) };
@@ -2503,11 +2543,13 @@ async function runCite2JobN(env, a) {
   let cacheKey = null;
   if (store && !hasDx && !hasPt && cacheEligibleCtx(a.cpkg)) {
     try {
-      cacheKey = "maik:cite:v2jobn:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",")));
+      cacheKey = "maik:cite:v2jobn:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",") + (_safetyOn ? "|safetyW1" : "")));
       const hit = await store.get(cacheKey, "json");
       if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
         tm.firstCheckMs = 0; tm.secondCheckMs = 0; tm.judgeMs = 0; tm.totalMs = Date.now() - t0;
-        return { ok: true, stage: "final", complete: true, sentences: hit.sentences, proofSources: hit.proofSources || [], strength: hit.strength || null, conflicts: Array.isArray(hit.conflicts) ? hit.conflicts : detectThresholdConflicts(a.units), timings: tm };
+        const hitPayload = { ok: true, stage: "final", complete: true, sentences: hit.sentences, proofSources: hit.proofSources || [], strength: hit.strength || null, conflicts: Array.isArray(hit.conflicts) ? hit.conflicts : detectThresholdConflicts(a.units), timings: tm };
+        if (hit.safetyRead === "failed") hitPayload.safetyRead = "failed";
+        return hitPayload;
       }
     } catch (e) { cacheKey = null; }
   }
@@ -2515,9 +2557,11 @@ async function runCite2JobN(env, a) {
   const refined = await refineCite2Verdicts(env, a.cpkg, a.units, verdicts, allSources, { gate: a.gate, gen: a.gen, meta: a.meta, tokens: a.tokens, recordUsage: a.recordUsage, rawQ: a.rawQ, cleanTopic: a.cleanTopic, pubmedTopic: a.pubmedTopic, preloaded: true, paperIdxs, secondChunk: 6, protocolSources: _picked.sources, pickedProtocolIds: _picked.ids || [], pickedTitles: (_picked.records || []).map((r) => r && r.title).filter(Boolean) });
   tm.secondCheckMs = Date.now() - _s0;
   const built = buildCiteResult(a.units, refined.allJudgeSources, refined.verdicts, { readable: true });
+  if (_safetyResult && !_safetyResult.failed) applySafetyFlags(built.sentences, _safetyResult.flags);
   tm.judgeMs = tm.firstCheckMs + tm.secondCheckMs;
   tm.totalMs = Date.now() - t0;
   const payload = { ok: true, stage: "final", complete: true, sentences: built.sentences, proofSources: built.proofSources, strength: built.strength, conflicts: detectThresholdConflicts(a.units), timings: tm };
+  if (_safetyResult && _safetyResult.failed) payload.safetyRead = "failed";
   if (store && cacheKey) a.later(store.put(cacheKey, JSON.stringify(payload), { expirationTtl: CITE_CACHE_TTL }));
   return payload;
 }

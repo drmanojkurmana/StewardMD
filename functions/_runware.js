@@ -89,6 +89,8 @@ export function chatBody(model, parts, o) {
   }
   if (o.thinking === true && b.reasoning_effort && b.reasoning_effort !== "none") {
     b.max_completion_tokens = (b.max_completion_tokens || 1024) + REASONING_TOKEN_BUMP;
+    // OpenAI models refuse any temperature but the default while they reason (400, live-checked 2026-12-23).
+    if (String(model || "").indexOf("openai:") === 0) delete b.temperature;
   }
   if (o.json) b.response_format = { type: "json_object" };
   if (o.stream) { b.stream = true; b.stream_options = { include_usage: true }; }

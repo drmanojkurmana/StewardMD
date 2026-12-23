@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = fileURLToPath(new URL("../", import.meta.url));
-const { onRequest, buildCite2DoseTail, buildCite2SourcesBlock, CITE2_AGE_DOSE_RULE, CITE2_THINK_RULE } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
+const { onRequest, buildCite2DoseTail, buildCite2SourcesBlock, CITE2_AGE_DOSE_RULE, CITE2_THINK_RULE, CITE2_DONOT_RULE } = await import(new URL("../functions/api/ai/[[path]].js", import.meta.url));
 const fit = await import(new URL("../functions/_maik_patient_fit.js", import.meta.url));
 const tiers = await import(new URL("../functions/_maik_tiers.js", import.meta.url));
 const rw = await import(new URL("../functions/_runware.js", import.meta.url));
@@ -241,7 +241,7 @@ test("U3 dose tail + think rule: age sentence and think-before-writing ride at t
   const tail = buildCite2DoseTail("amoxicillin dose?", {});
   assert.ok(tail.includes(CITE2_AGE_DOSE_RULE));
   assert.ok(tail.includes("Before writing, settle silently: what exactly is asked, including abbreviations (Mg, Ca, K, crea, suxa); which facts about this patient change the usual advice; whether any source line excludes the usual treatment here. The first line must answer the question directly and must not be contradicted by anything below it. Do not state the opposite of a danger you list."));
-  assert.ok(tail.trim().endsWith(CITE2_THINK_RULE), "think rule is the prompt-tail end");
+  assert.ok(tail.trim().endsWith(CITE2_DONOT_RULE), "Job W do-not rule is the prompt-tail end, after the think rule");
   const block = buildCite2SourcesBlock([{ title: "Acute otitis media", population: "Children", text: "amoxicillin line" }, { title: "Paper", text: "abstract" }]);
   assert.ok(block.includes("[1] Acute otitis media (Population: Children): amoxicillin line"), block.slice(0, 200));
   assert.ok(block.includes("[2] Paper: abstract"), "no population, no suffix");

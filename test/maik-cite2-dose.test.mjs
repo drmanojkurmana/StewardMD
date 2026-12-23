@@ -108,6 +108,10 @@ async function callCite({ pkg, answer, question, topic, judgeReply, cite2 }) {
       if (msgs[0] && String(msgs[0].content || "").includes("You match a doctor's question")) {
         return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ p: [] }) }, finish_reason: "stop" }] }));
       }
+      if (msgs[0] && String(msgs[0].content || "").includes("final safety read")) {
+        // Job W safety read: not a judge call; empty flags, never counted here.
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ r: [] }) }, finish_reason: "stop" }] }));
+      }
       const user = msgs[1].content;
       calls.push(user);
       const content = judgeReply(calls.length, user);

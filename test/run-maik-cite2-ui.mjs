@@ -76,7 +76,12 @@ const STUB_CITE = {
       sources: [2],
       supported: true,
       status: "cited",
-      warn: false
+      warn: true,
+      safety: {
+        kind: "contradiction",
+        why: "It recommends what the answer above rules out",
+        clashText: "Management is focused on symptom relief and improving quality of life through pacing."
+      }
     },
     {
       text: "Graded Exercise: Offer graded exercise therapy as a cure for all patients.",
@@ -267,6 +272,7 @@ try {
   console.log("DIAG ansHtml:", citedState.ansHtml);
   ok(citedState.cites.length >= 2, `superscript citations rendered (${citedState.cites.join(",")})`);
   ok(citedState.flags.some((f) => f.text === "No source found. Check before use.") && citedState.flags.some((f) => f.text === "Source disagrees"), "amber No-source-found and Source disagrees markers rendered");
+  ok(citedState.flags.some((f) => f.text === "Do not rely on this line: It recommends what the answer above rules out"), "Job W safety flag rendered with why text");
   ok(citedState.unsup === 0 && !citedState.hasOldWording, "old 'not in the cited references' wording completely gone");
   ok(!citedState.hasHeadingFlag, "heading 'Symptom-Directed Therapy:' is not marked");
   ok(citedState.pending === 0, "Checking references replaced");
@@ -301,13 +307,28 @@ try {
     };
   })()`);
   ok(sheetState.open, "reference sheet opened");
-  ok(sheetState.meta === "2 references, 3 of 6 statements referenced", `sheet meta exact (${sheetState.meta})`);
+  ok(sheetState.meta === "2 references, 2 of 6 statements referenced", `sheet meta exact, safety line not counted as referenced (${sheetState.meta})`);
   ok(sheetState.counts.includes("Guideline: 1"), `sheet counts rendered (${sheetState.counts})`);
   ok(sheetState.badge === "Guideline", `strength badge in sheet (${sheetState.badge})`);
   ok(sheetState.linkText === "Open on PubMed" && sheetState.linkH >= 44 - 0.1, `Open on PubMed link >= 44px (${sheetState.linkH}px)`);
   ok(sheetState.hasHarrison && sheetState.hasNice && !sheetState.hasClinRef, "real KB ref name shown, no bare 'Clinical reference'");
   ok(sheetState.basedOn && sheetState.basedOn.text.includes("Based on:") && sheetState.basedOn.text.includes("NICE") && sheetState.basedOn.count === 1 && sheetState.basedOn.href.startsWith("https://") && sheetState.basedOn.h >= 44 - 0.1, `Based-on guideline link https-only, >=44px (${JSON.stringify(sheetState.basedOn)})`);
   ok(!sheetState.overflow, "reference sheet has no horizontal overflow at 390px");
+  const safetySheet = await ev(`(() => {
+    const s = document.getElementById('maikProofSheet');
+    const sec = s.querySelector('.maik-proof-safety');
+    const topHtml = SMD_MAIK_PROOF.renderSafetyTopHTML([{ safety: { why: 'First line — clash here' } }]);
+    return {
+      hasSafety: !!sec,
+      secText: sec ? sec.textContent : '',
+      safetyFirst: sec ? (s.textContent.indexOf('Do not rely on these lines') < s.textContent.indexOf('Harrison 22e')) : false,
+      topHasText: topHtml.includes('Do not rely on this line:') && !topHtml.includes('—'),
+      topEmpty: SMD_MAIK_PROOF.renderSafetyTopHTML([{ text: 'plain line' }]) === ''
+    };
+  })()`);
+  ok(safetySheet.hasSafety && safetySheet.secText.includes("Do not rely on this line: It recommends what the answer above rules out") && safetySheet.secText.includes("Clashes with: Management is focused on symptom relief"), "Job W sheet: flagged line first with clashing line under it");
+  ok(safetySheet.safetyFirst, "Job W sheet: safety section before reference cards");
+  ok(safetySheet.topHasText && safetySheet.topEmpty, "Job W top banner text for a flagged first line, no em dash");
 
   await shot("dark-sheet");
   await setTheme("light");
