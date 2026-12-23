@@ -1,0 +1,253 @@
+{
+  "id": "en6-nasopharyngeal-cancer",
+  "unit": "en6",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Commonest site: fossa of Rosenmuller; commonest presentation: painless upper cervical (Levels II and V) lymphadenopathy",
+      "Adult unilateral middle-ear effusion requires nasopharyngeal endoscopy (docs/otos/rules-scope.md S3)",
+      "Trotter's triad: ipsilateral conductive hearing loss, V3 trigeminal neuralgia/pain, ipsilateral soft palate immobility",
+      "Primary treatment: radiotherapy for early disease (stage I) and concurrent chemoradiotherapy for locoregionally advanced disease, NOT upfront neck dissection or primary resection"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Nasopharyngeal carcinoma",
+    "hi": "नैसोफ़ैरिंजियल कार्सिनोमा (nasopharyngeal carcinoma)"
+  },
+  "idea": {
+    "en": "Nasopharyngeal carcinoma hides in the [[fossa-rosenmuller]] and often presents first as a painless neck lump or unilateral glue ear in an adult. Radiotherapy (with chemotherapy in advanced stages) is the main cure, not upfront surgery.",
+    "hi": "नैसोफ़ैरिंजियल कार्सिनोमा [[fossa-rosenmuller]] में छिपा रहता है और अक्सर पहले दर्दरहित गर्दन की गाँठ या वयस्क में एकतरफ़ा ग्लू ईयर के रूप में दिखता है। इसका मुख्य इलाज रेडियोथेरेपी (उन्नत चरण में कीमोथेरेपी के साथ) है, शुरुआती सर्जरी नहीं।"
+  },
+  "see": {
+    "img": "learn/media/en6-nasopharyngeal-cancer.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Coronal and axial contrast-enhanced MRI scans of the head and neck showing a large enhancing central nasopharyngeal carcinoma invading upward into the skull base and spreading to bilateral necrotic cervical lymph nodes.",
+      "hi": "सिर और गर्दन के कोरोनल और एक्सियल कॉन्ट्रास्ट MRI स्कैन जिनमें एक बड़ा चमकता नैसोफ़ैरिंजियल कार्सिनोमा खोपड़ी के आधार में फैलता और दोनों ओर के गर्दन के लिम्फ़ नोड्स में जाता दिख रहा है।"
+    },
+    "caption": {
+      "en": "Contrast MRI demonstrating the primary nasopharyngeal tumour, upward skull base invasion and bilateral metastatic cervical lymph nodes.",
+      "hi": "कॉन्ट्रास्ट MRI में प्राथमिक नैसोफ़ैरिंजियल ट्यूमर, ऊपर खोपड़ी के आधार में आक्रमण और दोनों ओर मेटास्टैटिक सर्वाइकल लिम्फ़ नोड्स।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.28,
+        "y": 0.45,
+        "label": {
+          "en": "Primary mass (coronal)",
+          "hi": "प्राथमिक गाँठ (कोरोनल)"
+        },
+        "note": {
+          "en": "Fills the nasopharynx and arises typically from the fossa of Rosenmuller behind the Eustachian tube cushion.",
+          "hi": "नैसोफ़ैरिंक्स को भर रही है; आमतौर पर यूस्टेशियन ट्यूब के पीछे फ़ॉसा ऑफ़ रोज़नमुलर से निकलती है।"
+        }
+      },
+      {
+        "x": 0.28,
+        "y": 0.3,
+        "label": {
+          "en": "Skull base invasion",
+          "hi": "खोपड़ी के आधार में फैलाव"
+        },
+        "note": {
+          "en": "MRI is preferred over CT for soft tissue and skull base spread, including cavernous sinus and cranial nerves (especially CN VI, V and III).",
+          "hi": "मुलायम ऊतक, खोपड़ी के आधार, कैवर्नस साइनस और कपाल तंत्रिकाओं (विशेषकर CN VI, V और III) के फैलाव के लिए MRI बेहतर है।"
+        }
+      },
+      {
+        "x": 0.7,
+        "y": 0.56,
+        "label": {
+          "en": "Primary mass (axial)",
+          "hi": "प्राथमिक गाँठ (एक्सियल)"
+        },
+        "note": {
+          "en": "Axial view shows asymmetric fullness occluding the Eustachian tube orifice and extending posterolaterally.",
+          "hi": "एक्सियल दृश्य में असममित उभार यूस्टेशियन ट्यूब के मुँह को बंद कर रहा है और पीछे-बग़ल की ओर फैल रहा है।"
+        }
+      },
+      {
+        "x": 0.2,
+        "y": 0.65,
+        "label": {
+          "en": "Metastatic neck nodes",
+          "hi": "मेटास्टैटिक गर्दन नोड"
+        },
+        "note": {
+          "en": "Often bilateral upper jugular (Level II) and posterior triangle (Level V) nodes, frequently the very first complaint.",
+          "hi": "अक्सर दोनों ओर ऊपरी जुगुलर (स्तर II) और पोस्टीरियर ट्रायंगल (स्तर V) नोड्स, जो प्रायः पहला लक्षण होते हैं।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Risk factors differ from other head and neck cancers: Epstein-Barr virus (EBV) drives the common non-keratinising (WHO type III, undifferentiated) subtype, alongside genetic susceptibility (higher in southern China, Southeast Asia and northeast India) and salted or preserved foods rich in nitrosamines.",
+        "hi": "इसके जोखिम कारक अन्य सिर-गर्दन कैंसर से अलग हैं: एपस्टीन-बार वायरस (EBV) सबसे आम नॉन-केरेटिनाइज़िंग (WHO टाइप III, अनडिफ़रेंशिएटेड) प्रकार का कारण बनता है, साथ में आनुवंशिक प्रवृत्ति (दक्षिणी चीन, दक्षिण-पूर्व एशिया और पूर्वोत्तर भारत में अधिक) और नमकीन/संरक्षित खाद्य पदार्थ (नाइट्रोसामाइन)।"
+      },
+      {
+        "en": "It arises most often in the [[fossa-rosenmuller]] (pharyngeal recess posterosuperior to the Eustachian tube cushion). Because the space is wide and silent, the tumour grows undetected before blocking nearby structures.",
+        "hi": "यह प्रायः [[fossa-rosenmuller]] (यूस्टेशियन ट्यूब के पीछे-ऊपर का स्थान) में बनता है। यह जगह चौड़ी और शांत होने के कारण आसपास की संरचनाओं को दबाने से पहले ट्यूमर चुपचाप बढ़ता रहता है।"
+      },
+      {
+        "en": "Four classic clinical presentations: painless upper cervical lymphadenopathy (Levels II and V, commonest first sign), unilateral otologic symptoms (Eustachian tube block causing middle-ear effusion), nasal symptoms (blockage, blood-stained mucus), and cranial nerve palsies (CN VI causing diplopia is commonest in cavernous sinus spread).",
+        "hi": "चार प्रमुख लक्षण: दर्दरहित ऊपरी गर्दन के लिम्फ़ नोड्स (स्तर II व V, सबसे आम पहला संकेत), एकतरफ़ा कान के लक्षण (यूस्टेशियन ट्यूब बंद होने से मध्य कान में तरल), नाक के लक्षण (रुकावट, खून मिला बलगम), और कपाल तंत्रिका पक्षाघात (कैवर्नस साइनस फैलाव में CN VI से दोहरी दृष्टि सबसे आम)।"
+      },
+      {
+        "en": "Recognise [[trotter-triad]] (lateral wall invasion): ipsilateral conductive hearing loss (middle-ear effusion), trigeminal pain or numbness in the mandibular division (V3 via foramen ovale), and ipsilateral soft palate immobility.",
+        "hi": "[[trotter-triad]] (पार्श्व दीवार में फैलाव) पहचानें: एकतरफ़ा कंडक्टिव बहरापन (मध्य कान में तरल), ट्राइजेमिनल दर्द या जबड़े के हिस्से (V3) में सुन्नपन, और उसी ओर कोमल तालु का न हिलना।"
+      },
+      {
+        "en": "Any adult presenting with unexplained unilateral middle-ear effusion needs nasopharyngeal endoscopy to inspect both fossae of Rosenmuller and rule out nasopharyngeal carcinoma.",
+        "hi": "अज्ञात एकतरफ़ा मध्य कान तरल (glue ear) वाले हर वयस्क में दोनों फ़ॉसा ऑफ़ रोज़नमुलर देखने और नैसोफ़ैरिंजियल कार्सिनोमा ख़ारिज करने के लिए नैसोफ़ैरिंजियल एंडोस्कोपी ज़रूरी है।"
+      },
+      {
+        "en": "Confirm the diagnosis with endoscopic nasopharyngeal biopsy (after excluding vascular angiofibroma in an adolescent male). Use contrast MRI of skull base and neck to map local and nodal spread, plus plasma EBV DNA where available and PET-CT or CT chest/abdomen/pelvis for distant metastases.",
+        "hi": "एंडोस्कोपिक बायोप्सी से निदान की पुष्टि करें (किशोर लड़के में पहले एंजियोफ़ाइब्रोमा ख़ारिज करें)। स्थानीय व नोड फैलाव के लिए खोपड़ी आधार व गर्दन का कॉन्ट्रास्ट MRI, जहाँ उपलब्ध हो प्लाज़्मा EBV DNA, और दूर के फैलाव के लिए PET-CT या छाती-पेट CT कराएँ।"
+      },
+      {
+        "en": "Undifferentiated nasopharyngeal carcinoma is highly radiosensitive. Primary treatment is definitive intensity-modulated radiotherapy (IMRT) for stage I, and concurrent cisplatin-based chemoradiotherapy for locoregionally advanced disease; surgery is reserved for persistent or recurrent neck or local disease.",
+        "hi": "अनडिफ़रेंशिएटेड नैसोफ़ैरिंजियल कार्सिनोमा रेडियोथेरेपी के प्रति बहुत संवेदनशील होता है। स्टेज I में अकेली IMRT रेडियोथेरेपी और उन्नत रोग में सिस्प्लैटिन-आधारित कीमोरेडियोथेरेपी मुख्य इलाज है; सर्जरी केवल बचे हुए या लौटे हुए रोग के लिए होती है।"
+      }
+    ],
+    "analogy": {
+      "en": "The nasopharynx sits right under the skull's basement floor. A quiet leak there first shows up as dampness in the ear next door (glue ear) or packages stacking up in the hallway (neck nodes).",
+      "hi": "नैसोफ़ैरिंक्स खोपड़ी के ठीक नीचे का तहखाना है। वहाँ की खामोश बीमारी पहले बग़ल के कान में पानी (ग्लू ईयर) या गर्दन के नोड्स की सूजन बनकर दिखती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Persistent unilateral glue ear in an adult is nasopharyngeal carcinoma until endoscopy clears the fossa of Rosenmuller.",
+      "hi": "वयस्क में लगातार एकतरफ़ा ग्लू ईयर तब तक नैसोफ़ैरिंजियल कार्सिनोमा माना जाता है जब तक एंडोस्कोपी फ़ॉसा ऑफ़ रोज़नमुलर को साफ़ न बताए।"
+    },
+    {
+      "en": "A patient with neck nodes and double vision looking sideways (CN VI palsy) needs skull-base MRI aimed at the nasopharynx and cavernous sinus.",
+      "hi": "गर्दन की गाँठों और बग़ल में देखते समय दोहरी दृष्टि (CN VI पैरालिसिस) वाले मरीज़ में नैसोफ़ैरिंक्स व कैवर्नस साइनस का MRI कराएँ।"
+    },
+    {
+      "en": "Never rush to excise a Level II or V neck node before scoping the nasopharynx; nasopharyngeal carcinoma is treated with chemoradiotherapy, not upfront surgery.",
+      "hi": "नैसोफ़ैरिंक्स की एंडोस्कोपी से पहले स्तर II या V नोड निकालने की जल्दबाज़ी न करें; इसका इलाज कीमोरेडियोथेरेपी है, शुरुआती सर्जरी नहीं।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "In every adult diagnosed with unilateral otitis media with effusion, document that nasopharyngeal endoscopy has been arranged or completed.",
+      "hi": "एकतरफ़ा ग्लू ईयर वाले हर वयस्क के नोट में लिखें कि नैसोफ़ैरिंजियल एंडोस्कोपी कराई जा चुकी है या तय की गई है।"
+    },
+    {
+      "en": "Check cranial nerves III, IV, V and VI alongside neck nodes in any patient with unexplained epistaxis and ear fullness.",
+      "hi": "अज्ञात नकसीर और कान भरने वाले हर मरीज़ में गर्दन के नोड्स के साथ कपाल तंत्रिकाएँ III, IV, V और VI भी जाँचें।"
+    }
+  ],
+  "remember": {
+    "en": "Fossa of Rosenmuller + EBV = nasopharyngeal carcinoma; adult unilateral glue ear needs nasopharyngeal endoscopy; Trotter's triad = CHL + V3 pain + palatal palsy; treat primarily with IMRT or chemoradiotherapy.",
+    "hi": "फ़ॉसा ऑफ़ रोज़नमुलर + EBV = नैसोफ़ैरिंजियल कार्सिनोमा; वयस्क में एकतरफ़ा ग्लू ईयर = एंडोस्कोपी; ट्रॉटर त्रय = कंडक्टिव बहरापन + V3 दर्द + तालु पक्षाघात; मुख्य इलाज रेडियोथेरेपी/कीमोरेडियोथेरेपी।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "What is the commonest first presenting sign of nasopharyngeal carcinoma?",
+        "hi": "नैसोफ़ैरिंजियल कार्सिनोमा का सबसे आम पहला लक्षण क्या होता है?"
+      },
+      "o": [
+        {
+          "en": "Painless upper neck node",
+          "hi": "दर्दरहित ऊपरी गर्दन गाँठ"
+        },
+        {
+          "en": "Acute inspiratory stridor",
+          "hi": "तीव्र अंदर आती स्ट्राइडर"
+        },
+        {
+          "en": "Severe hoarse voice loss",
+          "hi": "गंभीर आवाज़ बैठ जाना"
+        },
+        {
+          "en": "Bilateral purulent ear pus",
+          "hi": "दोनों कानों से मवाद बहना"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "A painless upper cervical node (Levels II and V) is the commonest presenting sign because the primary mass grows quietly in the fossa of Rosenmuller. Hoarseness and stridor point to laryngeal disease, not the nasopharynx.",
+        "hi": "फ़ॉसा ऑफ़ रोज़नमुलर में प्राथमिक गाँठ चुपचाप बढ़ने से दर्दरहित ऊपरी गर्दन नोड (स्तर II व V) सबसे आम पहला लक्षण है। बैठी आवाज़ और स्ट्राइडर लैरिंक्स के रोग दर्शाते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which three features make up Trotter's triad?",
+        "hi": "ट्रॉटर त्रय (Trotter's triad) में कौन-से तीन लक्षण शामिल हैं?"
+      },
+      "o": [
+        {
+          "en": "Vertigo, tinnitus and deafness",
+          "hi": "चक्कर, टिनिटस और बहरापन"
+        },
+        {
+          "en": "Deafness, V3 pain, palate palsy",
+          "hi": "बहरापन, V3 दर्द, तालु पक्षाघात"
+        },
+        {
+          "en": "Fever, stridor and drooling",
+          "hi": "बुखार, स्ट्राइडर और लार टपकना"
+        },
+        {
+          "en": "Trismus, fever and ear pus",
+          "hi": "ट्रिस्मस, बुखार और कान मवाद"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Trotter's triad consists of ipsilateral conductive deafness (Eustachian tube block), V3 trigeminal pain/neuralgia and ipsilateral soft palate immobility. Vertigo, tinnitus and deafness describe Meniere's disease.",
+        "hi": "ट्रॉटर त्रय में एकतरफ़ा कंडक्टिव बहरापन, V3 ट्राइजेमिनल दर्द और एकतरफ़ा कोमल तालु पक्षाघात होते हैं। चक्कर, टिनिटस और बहरापन मेनिएर रोग के लक्षण हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "What is the primary curative treatment for locoregionally advanced undifferentiated nasopharyngeal carcinoma?",
+        "hi": "स्थानीय रूप से उन्नत अनडिफ़रेंशिएटेड नैसोफ़ैरिंजियल कार्सिनोमा का मुख्य उपचारात्मक इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "Radical neck dissection alone",
+          "hi": "केवल रैडिकल नेक डिसेक्शन"
+        },
+        {
+          "en": "Open surgical resection first",
+          "hi": "पहले ओपन सर्जिकल रिसेक्शन"
+        },
+        {
+          "en": "Concurrent chemoradiotherapy",
+          "hi": "साथ-साथ कीमोरेडियोथेरेपी"
+        },
+        {
+          "en": "Palliative steroid tablets only",
+          "hi": "केवल स्टेरॉइड की गोलियाँ"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Undifferentiated nasopharyngeal carcinoma is highly radiosensitive and sits against critical skull-base structures, making concurrent cisplatin chemoradiotherapy the standard primary cure. Surgery is reserved for persistent or recurrent disease.",
+        "hi": "यह कैंसर रेडियोथेरेपी के प्रति बहुत संवेदनशील होता है और खोपड़ी के आधार के पास होता है, इसलिए कीमोरेडियोथेरेपी मानक मुख्य इलाज है। सर्जरी केवल बचे या लौटे हुए रोग में होती है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "epistaxis-nasopharynx"
+  },
+  "glossary": [
+    "fossa-rosenmuller",
+    "trotter-triad"
+  ],
+  "sources": [
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (Elsevier), Tumours of Nasopharynx.",
+    "Watkinson JC, Clarke RW (eds). Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (CRC Press), Nasopharyngeal Carcinoma.",
+    "StewardMD endoscopy rules docs/otos/rules-scope.md (S3)."
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "en5-tracheostomy",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Standard surgical tracheostomy site: 2nd to 3rd tracheal rings (avoiding 1st ring to reduce subglottic stenosis risk)",
+      "Emergency cricothyrotomy uses the cricothyroid membrane (DAS 2015 scalpel, bougie and tube technique)",
+      "NTSP 2012 tracheostomy emergency algorithm (oxygen to face AND stoma, remove speaking valve/cap and inner tube, pass suction catheter, deflate cuff, remove tube; laryngectomy patients have NO upper airway connection)"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Tracheostomy, cricothyrotomy and tube emergencies",
+    "hi": "ट्रेकियोस्टॉमी, क्रिकोथायरॉटॉमी और ट्यूब आपातकाल"
+  },
+  "idea": {
+    "en": "Elective tracheostomy enters below the first tracheal ring, whereas emergency front-of-neck access uses the [[cricothyroid-membrane]]. In a distressed neck breather, assume the tube is blocked or displaced and check the bedhead sign.",
+    "hi": "नियोजित ट्रेकियोस्टॉमी पहले ट्रेकियल छल्ले के नीचे की जाती है, जबकि आपातकालीन फ्रंट-ऑफ़-नेक एयरवे [[cricothyroid-membrane]] से बनाते हैं। तक़लीफ़ में गर्दन से साँस लेने वाले मरीज़ में ट्यूब को बंद या खिसका हुआ मानें और बेडहेड साइन देखें।"
+  },
+  "see": {
+    "img": "learn/media/en5-tracheostomy.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Side-by-side illustration of a cuffed tracheostomy tube with its pilot balloon on the left, and a fenestrated tracheostomy tube with a removable inner cannula on the right.",
+      "hi": "बाएँ पायलट बैलून वाली कफ़्ड ट्रेकियोस्टॉमी ट्यूब और दाएँ निकलने वाले इनर कैनुला वाली फ़ेनेस्ट्रेटेड ट्रेकियोस्टॉमी ट्यूब का बग़ल-बग़ल चित्र।"
+    },
+    "caption": {
+      "en": "Comparing a cuffed tracheostomy tube (seals the airway for ventilation) with a fenestrated tube (permits airflow to the larynx for speech) and removable inner cannula.",
+      "hi": "कफ़्ड ट्रेकियोस्टॉमी ट्यूब (वेंटिलेशन के लिए सील) और फ़ेनेस्ट्रेटेड ट्यूब (बोलने के लिए लैरिंक्स तक हवा का मार्ग) तथा इनर कैनुला की तुलना।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.19,
+        "y": 0.72,
+        "label": {
+          "en": "Tracheostomy cuff",
+          "hi": "ट्रेकियोस्टॉमी कफ़ (cuff)"
+        },
+        "note": {
+          "en": "Seals the trachea for positive-pressure ventilation and reduces aspiration. Never place a speaking valve or cap while the cuff is inflated.",
+          "hi": "पॉज़िटिव-प्रेशर वेंटिलेशन के लिए ट्रेकिया सील करता है और एस्पिरेशन घटाता है। कफ़ फुला हो तो स्पीकिंग वाल्व या कैप कभी न लगाएँ।"
+        }
+      },
+      {
+        "x": 0.37,
+        "y": 0.8,
+        "label": {
+          "en": "Pilot balloon",
+          "hi": "पायलट बैलून (pilot balloon)"
+        },
+        "note": {
+          "en": "Shows whether the cuff is inflated. Deflate the cuff during an emergency if removing the inner tube and suctioning fail to restore airflow.",
+          "hi": "बताता है कि कफ़ फुला है या नहीं। आपातकाल में इनर कैनुला हटाने व सक्शन से सुधार न हो तो कफ़ खाली करें।"
+        }
+      },
+      {
+        "x": 0.64,
+        "y": 0.41,
+        "label": {
+          "en": "Fenestration window",
+          "hi": "फ़ेनेस्ट्रेशन छिद्र (fenestration)"
+        },
+        "note": {
+          "en": "Allows exhaled air upward past the vocal folds for speech when the cuff is deflated and a speaking valve is fitted.",
+          "hi": "कफ़ खाली होने और स्पीकिंग वाल्व लगे होने पर हवा को बोलने के लिए ऊपर स्वर रज्जुओं की ओर जाने देता है।"
+        }
+      },
+      {
+        "x": 0.79,
+        "y": 0.54,
+        "label": {
+          "en": "Inner cannula",
+          "hi": "इनर कैनुला (inner cannula)"
+        },
+        "note": {
+          "en": "Removable sleeve for rapid cleaning. Taking it out immediately clears secretions blocking the inner lumen without displacing the outer tube.",
+          "hi": "जल्दी सफ़ाई के लिए निकलने वाली भीतरी नली। इसे निकालते ही अंदर जमा बलगम तुरंत साफ़ हो जाता है और बाहरी ट्यूब नहीं खिसकती।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Main indications for tracheostomy: bypassing upper airway obstruction, prolonged mechanical ventilation (reducing laryngeal injury), airway protection with heavy secretions or poor swallow, and as part of major head and neck surgery.",
+        "hi": "ट्रेकियोस्टॉमी के मुख्य कारण: ऊपरी वायुमार्ग रुकावट को बायपास करना, लंबा वेंटिलेटर (लैरिंक्स की चोट घटाने के लिए), अधिक बलगम या कमज़ोर निगलने पर सुरक्षा, और बड़ी सिर-गर्दन सर्जरी का हिस्सा।"
+      },
+      {
+        "en": "Surgical tracheostomy opens the trachea between the 2nd and 3rd (sometimes 3rd and 4th) rings, avoiding the 1st ring to lower the risk of subglottic stenosis. In a cannot-intubate, cannot-oxygenate emergency, perform front-of-neck access through the [[cricothyroid-membrane]] using the scalpel, bougie and tube technique.",
+        "hi": "सर्जरी वाली ट्रेकियोस्टॉमी दूसरे और तीसरे (कभी तीसरे व चौथे) छल्ले के बीच करते हैं; पहले छल्ले से बचते हैं ताकि सबग्लॉटिक स्टेनोसिस न हो। 'कैनॉट इंट्यूबेट, कैनॉट ऑक्सीजनेट' आपातकाल में स्केलपेल, बूजी और ट्यूब तकनीक से [[cricothyroid-membrane]] से रास्ता बनाएँ।"
+      },
+      {
+        "en": "Check the bedhead sign first: a tracheostomy patient still has a patent connection from mouth to lungs; a laryngectomy patient has NO connection between mouth or nose and the lungs and can ONLY be oxygenated through the neck stoma.",
+        "hi": "सबसे पहले बेडहेड साइन देखें: ट्रेकियोस्टॉमी मरीज़ में मुँह से फेफड़ों का रास्ता जुड़ा रहता है; लैरिंजेक्टॉमी मरीज़ में मुँह/नाक से फेफड़ों का कोई संबंध नहीं होता और ऑक्सीजन केवल गर्दन के स्टोमा से ही दी जा सकती है।"
+      },
+      {
+        "en": "In a tracheostomy emergency, assume the tube is blocked or displaced until proved otherwise. Apply high-flow oxygen to BOTH the face and the tracheostomy, call senior help, and attach waveform capnography as soon as possible.",
+        "hi": "ट्रेकियोस्टॉमी आपातकाल में ट्यूब को बंद या खिसका हुआ मानें। चेहरे और ट्रेकियोस्टॉमी दोनों पर हाई-फ़्लो ऑक्सीजन दें, वरिष्ठ मदद बुलाएँ और तुरंत वेवफ़ॉर्म कैपनोग्राफ़ी जोड़ें।"
+      },
+      {
+        "en": "Follow the stepwise tube check: remove any speaking valve or cap, remove the inner cannula, and pass a suction catheter gently to confirm patency.",
+        "hi": "क्रमबद्ध जाँच करें: कोई भी स्पीकिंग वाल्व या कैप हटाएँ, इनर कैनुला निकालें, और मार्ग खुला है या नहीं यह देखने के लिए सक्शन कैथेटर धीरे से डालें।"
+      },
+      {
+        "en": "If the suction catheter will not pass and the patient is not improving, deflate the cuff. If still not improving, remove the tracheostomy tube and oxygenate through the upper airway (stoma covered) or directly over the stoma.",
+        "hi": "यदि सक्शन कैथेटर न जाए और सुधार न हो, तो कफ़ खाली करें। फिर भी सुधार न हो तो ट्रेकियोस्टॉमी ट्यूब हटा दें और मुँह (स्टोमा ढककर) या सीधे स्टोमा से ऑक्सीजन दें।"
+      },
+      {
+        "en": "Routine care prevents crises: keep spare tubes (same size and one size smaller), suction, scissors and emergency signage at the bedside; humidify inspired air so thick mucus crusts do not plug the tube; watch for surgical emphysema, bleeding or tracheo-innominate fistula (pulsation or sentinel bleed in a low tube).",
+        "hi": "नियमित देखभाल संकट रोकती है: बिस्तर के पास अतिरिक्त ट्यूब (उसी साइज़ और एक छोटी), सक्शन, कैंची और आपातकालीन साइन रखें; हवा में नमी रखें ताकि सूखा बलगम ट्यूब न बंद करे; सर्जिकल एम्फ़ाइज़ीमा, रक्तस्राव या ट्रेकियो-इनॉमिनेट फ़िस्टुला (निचली ट्यूब में धड़कन या चेतावनी रक्तस्राव) पर नज़र रखें।"
+      }
+    ],
+    "analogy": {
+      "en": "The inner cannula is like a replaceable filter inside a water pipe. When flow drops, pulling the inner sleeve clears the clog in two seconds without ripping out the whole pipe.",
+      "hi": "इनर कैनुला पाइप के भीतर लगे बदलने योग्य फ़िल्टर जैसा है। बहाव कम हो तो पूरा पाइप निकाले बिना दो सेकंड में भीतर की नली निकालकर रुकावट खुल जाती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A flat capnography trace on a tracheostomy means no ventilation through that tube (blocked, displaced into the neck tissues or disconnected), even if the chest looked like it moved.",
+      "hi": "ट्रेकियोस्टॉमी पर सपाट कैपनोग्राफ़ी रेखा का अर्थ है कि उस ट्यूब से वेंटिलेशन नहीं हो रहा (बंद, गर्दन के ऊतकों में खिसकी हुई या अलग), भले छाती हिलती दिखी हो।"
+    },
+    {
+      "en": "Never cap or put a speaking valve on a tracheostomy tube while the cuff is inflated; the patient cannot exhale past the cuff and can suffocate quickly.",
+      "hi": "कफ़ फुला रहते समय ट्रेकियोस्टॉमी पर कैप या स्पीकिंग वाल्व कभी न लगाएँ; मरीज़ साँस बाहर नहीं छोड़ पाएगा और तुरंत दम घुट सकता है।"
+    },
+    {
+      "en": "Fresh bright blood or a pulsating tracheostomy tube positioned low in the neck warns of tracheo-innominate artery fistula: call senior ENT and vascular/cardiothoracic help immediately.",
+      "hi": "निचली ट्रेकियोस्टॉमी ट्यूब में ताज़ा चमकीला खून या धड़कन ट्रेकियो-इनॉमिनेट धमनी फ़िस्टुला की चेतावनी है: तुरंत वरिष्ठ ENT और वैस्कुलर/कार्डियोथोरेसिक टीम बुलाएँ।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Check the bedhead sign and emergency box of every tracheostomy patient you review on rounds: verify tube size, cuffed vs uncuffed and spare tubes.",
+      "hi": "राउंड पर देखे गए हर ट्रेकियोस्टॉमी मरीज़ का बेडहेड साइन और आपातकालीन बॉक्स जाँचें: ट्यूब का साइज़, कफ़्ड या अनकफ़्ड और अतिरिक्त ट्यूब की पुष्टि करें।"
+    },
+    {
+      "en": "Trace the National Tracheostomy Safety Project steps aloud once with a ward nurse before your night shift.",
+      "hi": "नाइट ड्यूटी से पहले वार्ड नर्स के साथ एक बार ट्रेकियोस्टॉमी आपातकालीन क्रम ज़ोर से दोहरा लें।"
+    }
+  ],
+  "remember": {
+    "en": "Elective tracheostomy = 2nd to 3rd rings; emergency front-of-neck = cricothyroid membrane. In distress: oxygen to face and stoma, remove cap/valve and inner tube, suction, deflate cuff, then remove tube if needed.",
+    "hi": "नियोजित ट्रेकियोस्टॉमी = दूसरा से तीसरा छल्ला; आपातकालीन रास्ता = क्रिकोथायरॉइड झिल्ली। संकट में: चेहरे व स्टोमा पर ऑक्सीजन, कैप/वाल्व और इनर कैनुला हटाएँ, सक्शन, कफ़ खाली करें, ज़रूरत हो तो ट्यूब हटाएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A patient with a cuffed tracheostomy suddenly becomes hypoxic and noisy. What is the first check on the tube after applying high-flow oxygen to face and stoma?",
+        "hi": "कफ़्ड ट्रेकियोस्टॉमी वाले मरीज़ में अचानक ऑक्सीजन घटती है और आवाज़ आने लगती है। चेहरे व स्टोमा पर ऑक्सीजन लगाने के बाद ट्यूब पर पहली जाँच क्या है?"
+      },
+      "o": [
+        {
+          "en": "Push the tube in deeper",
+          "hi": "ट्यूब को और भीतर धकेलें"
+        },
+        {
+          "en": "Remove cap and inner tube",
+          "hi": "कैप और इनर कैनुला हटाएँ"
+        },
+        {
+          "en": "Order an urgent neck CT",
+          "hi": "तुरंत गर्दन का CT कराएँ"
+        },
+        {
+          "en": "Inflate the cuff further",
+          "hi": "कफ़ को और अधिक फुलाएँ"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Removing any speaking valve or cap and taking out the inner cannula clears most mucus plugs instantly and safely, before passing a suction catheter. Inflating the cuff or pushing the tube deeper risks worsening a displaced or blocked airway.",
+        "hi": "स्पीकिंग वाल्व/कैप और इनर कैनुला हटाना अधिकतर बलगम की रुकावट तुरंत और सुरक्षित रूप से साफ़ कर देता है। कफ़ फुलाना या ट्यूब धकेलना समस्या को और बिगाड़ सकता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which patient can ONLY be oxygenated through the neck stoma and NEVER via the mouth or nose?",
+        "hi": "किस मरीज़ को केवल गर्दन के स्टोमा से ही ऑक्सीजन दी जा सकती है, मुँह या नाक से कभी नहीं?"
+      },
+      "o": [
+        {
+          "en": "Cuffed surgical tracheostomy",
+          "hi": "कफ़्ड सर्जिकल ट्रेकियोस्टॉमी"
+        },
+        {
+          "en": "Fenestrated tracheostomy tube",
+          "hi": "फ़ेनेस्ट्रेटेड ट्रेकियोस्टॉमी ट्यूब"
+        },
+        {
+          "en": "Total laryngectomy patient",
+          "hi": "टोटल लैरिंजेक्टॉमी मरीज़"
+        },
+        {
+          "en": "Emergency cricothyrotomy case",
+          "hi": "आपातकालीन क्रिकोथायरॉटॉमी मरीज़"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "In total laryngectomy the trachea is brought out permanently to the skin with zero connection to the mouth or nose. A tracheostomy patient still has an upper airway above the stoma.",
+        "hi": "टोटल लैरिंजेक्टॉमी में ट्रेकिया को स्थायी रूप से त्वचा पर जोड़ा जाता है और मुँह/नाक से कोई संबंध नहीं रहता। ट्रेकियोस्टॉमी में स्टोमा के ऊपर वायुमार्ग मौजूद रहता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "At which level is a standard elective surgical tracheostomy created?",
+        "hi": "मानक नियोजित सर्जिकल ट्रेकियोस्टॉमी किस स्तर पर बनाई जाती है?"
+      },
+      "o": [
+        {
+          "en": "Through the thyroid cartilage",
+          "hi": "थायरॉइड कार्टिलेज के बीच से"
+        },
+        {
+          "en": "At the cricothyroid membrane",
+          "hi": "क्रिकोथायरॉइड झिल्ली पर"
+        },
+        {
+          "en": "Between rings 2 and 3",
+          "hi": "छल्ला 2 और 3 के बीच"
+        },
+        {
+          "en": "At the first tracheal ring",
+          "hi": "पहले ट्रेकियल छल्ले पर"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Entering between the 2nd and 3rd tracheal rings protects the cricoid and first ring, lowering subglottic stenosis risk. The cricothyroid membrane is used for emergency front-of-neck access, not routine elective tracheostomy.",
+        "hi": "दूसरे और तीसरे छल्ले के बीच प्रवेश करने से क्रिकॉइड और पहला छल्ला सुरक्षित रहते हैं और सबग्लॉटिक स्टेनोसिस का जोखिम घटता है। क्रिकोथायरॉइड झिल्ली आपातकालीन मार्ग के लिए होती है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "airway-tracheostomy"
+  },
+  "glossary": [
+    "cricothyroid-membrane"
+  ],
+  "sources": [
+    "McGrath BA, Bates L, Atkinson D, Moore JA; National Tracheostomy Safety Project. Multidisciplinary guidelines for the management of tracheostomy and laryngectomy airway emergencies. Anaesthesia 2012;67(9):1025-1041 (https://pubmed.ncbi.nlm.nih.gov/22731935/).",
+    "Frerk C, Mitchell VS, McNarry AF, et al. Difficult Airway Society 2015 guidelines for management of unanticipated difficult intubation in adults (https://pubmed.ncbi.nlm.nih.gov/26556848/).",
+    "StewardMD protocol surgx/protocols/ent-stridor-airway.json."
+  ]
+}

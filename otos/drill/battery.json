@@ -1,0 +1,164 @@
+{
+  "id": "battery", "kind": "drill", "level": "mbbs", "review": "ai_drafted", "timeLimitSec": 480,
+  "title": { "en": "Button battery emergency drill", "hi": "बटन बैटरी (button battery) आपात ड्रिल" },
+  "scenario": {
+    "en": "A 2-year-old girl weighing 12 kg is brought to the emergency department 1 hour after her older sibling saw her swallow a shiny flat battery from a remote control. She is alert, mildly drooling, and can swallow small sips without choking. Teaching scenario, not a real patient.",
+    "hi": "12 kg की 2 वर्षीय बच्ची को इमरजेंसी में लाया गया है; 1 घंटे पहले उसके बड़े भाई ने उसे रिमोट की चमकदार चपटी बैटरी निगलते देखा था। वह होश में है, हल्की लार टपक रही है और बिना खाँसे छोटे घूँट निगल पा रही है। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    { "label": "National Capital Poison Center (NCPC): Button battery ingestion triage and treatment guideline", "url": "https://www.poison.org/battery/guideline" },
+    { "label": "Mubarak A, et al. ESPGHAN position paper: button battery ingestion in childhood. J Pediatr Gastroenterol Nutr 2021", "url": "https://pubmed.ncbi.nlm.nih.gov/33555169/" },
+    { "label": "Kramer RE, et al. NASPGHAN Endoscopy Committee: Management of ingested foreign bodies in children. J Pediatr Gastroenterol Nutr 2015", "url": "https://pubmed.ncbi.nlm.nih.gov/25611037/" },
+    { "label": "Birk M, et al. ESGE Clinical Guideline: Removal of foreign bodies in the upper GI tract in adults. Endoscopy 2016", "url": "https://pubmed.ncbi.nlm.nih.gov/26862844/" },
+    { "label": "StewardMD SURGX protocol: Airway and oesophageal foreign body", "document": true }
+  ],
+  "stages": [
+    {
+      "id": "recognise", "src": 0, "timeSec": 30,
+      "vitals": { "hr": 116, "rr": 24, "spo2": 99 },
+      "prompt": {
+        "en": "A 2-year-old swallowed a remote-control disc battery 1 hour ago. What is your first action?",
+        "hi": "2 वर्षीय बच्ची ने 1 घंटे पहले रिमोट की बटन बैटरी निगली है। आपका पहला कदम क्या है?"
+      },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "xray",
+          "text": { "en": "Treat as an emergency: alert ENT/GI and anaesthesia, and get immediate neck-to-abdomen X-ray.", "hi": "आपातकाल मानें: ENT/GI व एनेस्थीसिया को सूचित करें और तुरंत गर्दन से पेट तक X-ray कराएँ।" },
+          "feedback": { "en": "Oesophageal button batteries cause severe alkaline necrosis within 2 hours. Confirm location immediately without waiting for fasting.", "hi": "ग्रासनली में फँसी बटन बैटरी 2 घंटे के भीतर गंभीर रासायनिक जलन करती है। खाली पेट का इंतज़ार किए बिना तुरंत स्थान पक्का करें।" } },
+        { "id": "b", "correct": false, "next": "observe",
+          "text": { "en": "Observe her quietly for 4 hours to wait for fasting before ordering any radiograph.", "hi": "कोई भी X-ray कराने से पहले खाली पेट होने के लिए 4 घंटे शांत निगरानी रखें।" },
+          "feedback": { "en": "Waiting 4 hours allows full-thickness oesophageal burn and possible perforation.", "hi": "4 घंटे इंतज़ार करने से ग्रासनली की पूरी दीवार जल सकती है और छेद हो सकता है।" } },
+        { "id": "c", "correct": false, "next": "observe",
+          "text": { "en": "Give syrup of ipecac or gently induce vomiting to recover the battery quickly at triage.", "hi": "बैटरी जल्दी निकालने के लिए ट्रायज में उल्टी करवाएँ।" },
+          "feedback": { "en": "Never induce vomiting; it risks aspiration, oesophageal trauma and battery impaction in the airway.", "hi": "कभी उल्टी न करवाएँ; इससे एस्पिरेशन, ग्रासनली में चोट और बैटरी के श्वास नली में फँसने का खतरा है।" } }
+      ]
+    },
+    {
+      "id": "observe", "src": 1, "timeSec": 30,
+      "vitals": { "hr": 128, "rr": 26, "spo2": 98 },
+      "prompt": {
+        "en": "Delaying care risks mucosal liquefaction within 2 hours. How do you immediately correct course?",
+        "hi": "देरी से 2 घंटे में म्यूकोसा गलने का खतरा है। अब तुरंत सही कदम क्या होगा?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "xray",
+          "text": { "en": "Wait until the morning endoscopy list because she is comfortable and oxygenating well.", "hi": "वह आराम से है और SpO2 ठीक है, इसलिए सुबह की एंडोस्कोपी सूची का इंतज़ार करें।" },
+          "feedback": { "en": "Symptoms correlate poorly with burn depth. An oesophageal battery is an immediate emergency at any hour.", "hi": "लक्षण जलन की गहराई नहीं बताते। ग्रासनली की बैटरी हर समय तत्काल आपातकाल है।" } },
+        { "id": "b", "correct": true, "next": "xray",
+          "text": { "en": "Obtain immediate AP and lateral neck/chest X-rays and activate the urgent endoscopy team.", "hi": "तुरंत AP और लेटरल गर्दन/छाती X-ray कराएँ और आपात एंडोस्कोपी टीम बुलाएँ।" },
+          "feedback": { "en": "Correct recovery. Immediate imaging distinguishes a battery from a coin and locates it precisely.", "hi": "सही सुधार। तुरंत X-ray सिक्के और बैटरी में अंतर करता है और सही स्थान बताता है।" } },
+        { "id": "c", "correct": false, "next": "xray",
+          "text": { "en": "Give a laxative by mouth and advise parents to check her stool over the next week.", "hi": "खाने की जुलाब की दवा दें और माता-पिता से अगले हफ्ते मल जाँचने कहें।" },
+          "feedback": { "en": "Never assume a disc object passed to the stomach without imaging. Oesophageal impaction can be fatal.", "hi": "X-ray के बिना कभी न मानें कि बैटरी पेट में चली गई। ग्रासनली में फँसने से मृत्यु हो सकती है।" } }
+      ]
+    },
+    {
+      "id": "xray", "src": 0, "timeSec": 35,
+      "prompt": {
+        "en": "AP chest film shows a 20 mm round disc with a double ring (halo); lateral shows a step-off. Meaning?",
+        "hi": "AP छाती X-ray में 20 mm गोल आकृति पर डबल रिंग (halo) और लेटरल में step-off दिखता है। इसका अर्थ?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "mitigate",
+          "text": { "en": "Smooth coin in the oesophagus that can safely be watched for 24 hours to pass naturally.", "hi": "ग्रासनली में चिकना सिक्का है, जिसे अपने आप उतरने के लिए 24 घंटे देख सकते हैं।" },
+          "feedback": { "en": "Coins have a uniform edge. A double-ring halo and lateral step-off mean a button battery, never a coin.", "hi": "सिक्के का किनारा एक समान होता है। डबल रिंग और step-off बटन बैटरी दर्शाते हैं, सिक्का नहीं।" } },
+        { "id": "b", "correct": false, "next": "mitigate",
+          "text": { "en": "Harmless disc in the trachea that requires outpatient follow-up chest film next week.", "hi": "श्वास नली में हानिरहित वस्तु है, जिसके लिए अगले हफ्ते OPD में X-ray कराएँ।" },
+          "feedback": { "en": "Both oesophageal batteries and tracheal foreign bodies are emergencies needing immediate intervention.", "hi": "ग्रासनली की बैटरी और श्वास नली की बाहरी वस्तु दोनों तत्काल आपातकाल हैं।" } },
+        { "id": "c", "correct": true, "critical": true, "next": "mitigate",
+          "text": { "en": "Button battery in the oesophagus; hydroxide forms at the negative pole and burns rapidly.", "hi": "ग्रासनली में बटन बैटरी है; नेगेटिव पोल पर hydroxide बनकर ऊतक को तेज़ी से जलाता है।" },
+          "feedback": { "en": "The narrow side is the negative pole, which predicts the direction of deepest burn (e.g. towards the aorta or trachea).", "hi": "पतली सतह नेगेटिव पोल होती है, जो सबसे गहरी जलन की दिशा (जैसे महाधमनी या श्वास नली की ओर) बताती है।" } }
+      ]
+    },
+    {
+      "id": "mitigate", "src": 0, "timeSec": 40,
+      "prompt": {
+        "en": "Ingestion was 1 hour ago, she is 2 years old, can swallow, with no perforation signs. Interim step?",
+        "hi": "निगलने के 1 घंटे हुए हैं, उम्र 2 वर्ष है, निगल पा रही है और छेद का संकेत नहीं है। हटाने से पहले क्या दें?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "infant",
+          "text": { "en": "Give vinegar or lemon juice by mouth to neutralise the alkaline hydroxide burn directly.", "hi": "क्षारीय जलन को सीधे निष्क्रिय करने के लिए मुँह से सिरका या नींबू का रस दें।" },
+          "feedback": { "en": "Do not give vinegar or citrus juice; current Poison Center guidance recommends honey or sucralfate instead.", "hi": "सिरका या नींबू का रस न दें; वर्तमान गाइडलाइन केवल शहद (honey) या sucralfate की सलाह देती है।" } },
+        { "id": "b", "correct": true, "next": "infant",
+          "text": { "en": "Honey 10 mL every 10 min (max 6) en route or sucralfate 1 g in hospital, without delay.", "hi": "अस्पताल लाते समय शहद 10 mL हर 10 मिनट (अधिकतम 6) या अस्पताल में sucralfate 1 g दें, पर देरी न हो।" },
+          "feedback": { "en": "Within 12 hours of ingestion, honey (age 12 months or older) or sucralfate (10 mL every 10 min, up to 3 doses) coats the battery and lowers pH rise. Never delay endoscopy.", "hi": "12 घंटे के भीतर, शहद (12 महीने या अधिक उम्र में) या sucralfate (10 mL हर 10 मिनट, अधिकतम 3 खुराक) बैटरी पर परत बनाकर जलन घटाता है। इससे एंडोस्कोपी में देर न हो।" } },
+        { "id": "c", "correct": false, "next": "infant",
+          "text": { "en": "Give milk and soft bread to push the battery gently downwards from the oesophagus to stomach.", "hi": "बैटरी को ग्रासनली से पेट में नीचे धकेलने के लिए दूध और नरम ब्रेड दें।" },
+          "feedback": { "en": "Food does not safely dislodge an impacted battery and increases aspiration risk during urgent anaesthesia.", "hi": "खाने से बैटरी सुरक्षित नहीं उतरती और आपात एनेस्थीसिया में एस्पिरेशन का खतरा बढ़ता है।" } }
+      ]
+    },
+    {
+      "id": "infant", "src": 0, "timeSec": 35,
+      "prompt": {
+        "en": "Teaching point. If the patient were 8 months old instead of 2 years, what changes for mitigation?",
+        "hi": "सीखने का बिंदु। यदि मरीज़ 2 वर्ष के बजाय 8 महीने का होता, तो शुरुआती सुरक्षा उपाय में क्या बदलता?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "removal",
+          "text": { "en": "Give half-dose honey (5 mL every 10 min) so the battery stays coated before endoscopy.", "hi": "एंडोस्कोपी से पहले बैटरी को ढकने के लिए आधी खुराक शहद (5 mL हर 10 मिनट) दें।" },
+          "feedback": { "en": "Any amount of honey is unsafe under 12 months because of Clostridium botulinum spores.", "hi": "12 महीने से कम उम्र में किसी भी मात्रा में शहद बोटुलिज़्म के खतरे के कारण असुरक्षित है।" } },
+        { "id": "b", "correct": false, "next": "removal",
+          "text": { "en": "Substitute plain water every 10 minutes to wash hydroxide off the negative battery pole.", "hi": "नेगेटिव पोल से hydroxide धोने के लिए हर 10 मिनट पर सादा पानी पिलाएँ।" },
+          "feedback": { "en": "Water increases electrical conduction and fills the stomach without neutralising hydroxide injury.", "hi": "पानी विद्युत चालकता बढ़ाता है और जलन रोके बिना पेट भर देता है।" } },
+        { "id": "c", "correct": true, "next": "removal",
+          "text": { "en": "Do not give honey under 12 months (botulism risk); use hospital sucralfate if eligible.", "hi": "12 महीने से छोटे शिशु को शहद कभी न दें (बोटुलिज़्म जोखिम); पात्र होने पर अस्पताल में sucralfate दें।" },
+          "feedback": { "en": "Honey is contraindicated below 12 months. Keep ready for immediate removal; sucralfate may be given in hospital within 12 hours if no perforation.", "hi": "12 महीने से कम उम्र में शहद वर्जित है। तुरंत हटाने की तैयारी रखें; छेद न होने पर 12 घंटे के भीतर sucralfate दिया जा सकता है।" } }
+      ]
+    },
+    {
+      "id": "removal", "src": 1, "timeSec": 40,
+      "prompt": {
+        "en": "The battery sits in the upper oesophagus. When must endoscopic removal occur?",
+        "hi": "बैटरी ऊपरी ग्रासनली में फँसी है। एंडोस्कोपी से इसे कब तक निकालना चाहिए?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "nasal",
+          "text": { "en": "Within 24 hours, following full 6-hour solid and 2-hour clear-fluid fasting rules first.", "hi": "पहले 6 घंटे ठोस व 2 घंटे तरल उपवास नियम पूरा कर 24 घंटे के भीतर निकालें।" },
+          "feedback": { "en": "ESPGHAN and NCPC advise immediate removal without waiting for routine nil-by-mouth intervals.", "hi": "ESPGHAN और NCPC सामान्य उपवास समय का इंतज़ार किए बिना तत्काल निकालने की सलाह देते हैं।" } },
+        { "id": "b", "correct": true, "critical": true, "next": "nasal",
+          "text": { "en": "Immediately, ideally within 2 hours of ingestion, without waiting for standard fasting.", "hi": "तुरंत, आदर्शतः निगलने के 2 घंटे के भीतर, सामान्य उपवास समय का इंतज़ार किए बिना।" },
+          "feedback": { "en": "Rapid sequence intubation protects the airway during immediate extraction. Document burn grade and negative-pole orientation for follow-up imaging.", "hi": "तत्काल निकालने के दौरान RSI एयरवे बचाता है। बाद की निगरानी के लिए जलन की गहराई और नेगेटिव पोल की दिशा दर्ज करें।" } },
+        { "id": "c", "correct": false, "next": "nasal",
+          "text": { "en": "Repeat the X-ray in 6 hours to check if the battery moved down into the stomach alone.", "hi": "बैटरी अपने आप पेट में गई या नहीं, देखने के लिए 6 घंटे बाद दोबारा X-ray करें।" },
+          "feedback": { "en": "Six hours of oesophageal contact causes catastrophic liquefactive necrosis and fistula risk.", "hi": "ग्रासनली में 6 घंटे रुकने से गंभीर गलन और फ़िस्टुला का खतरा हो जाता है।" } }
+      ]
+    },
+    {
+      "id": "nasal", "src": 4, "timeSec": 40,
+      "prompt": {
+        "en": "Teaching point. A 3-year-old has foul unilateral nasal discharge and a disc battery inside. Action?",
+        "hi": "सीखने का बिंदु। 3 वर्षीय बच्चे की एक नाक से बदबूदार स्राव है और अंदर बटन बैटरी दिखती है। क्या करें?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "aftercare",
+          "text": { "en": "Flush the nostril gently with saline drops first to loosen secretions before clinic review.", "hi": "क्लीनिक में दिखाने से पहले स्राव ढीला करने के लिए नाक में सेलाइन बूँदें डालकर फ्लश करें।" },
+          "feedback": { "en": "Do not irrigate or put saline/water drops while the battery is in situ; liquid conducts current and does not neutralise alkaline burn, and irrigation can push it into the airway.", "hi": "बैटरी अंदर रहते सेलाइन या पानी की बूँदें न डालें; तरल करंट बढ़ाता है और धक्का देकर बैटरी को श्वास नली में भेज सकता है।" } },
+        { "id": "b", "correct": false, "next": "aftercare",
+          "text": { "en": "Give oral antibiotics for a week and book routine outpatient extraction once swelling settles.", "hi": "एक हफ्ते खाने की एंटीबायोटिक दें और सूजन घटने पर सामान्य OPD में निकालें।" },
+          "feedback": { "en": "Nasal button batteries destroy mucosa and septal cartilage within hours, causing septal perforation.", "hi": "नाक की बटन बैटरी घंटों में झिल्ली और सेप्टल कार्टिलेज नष्ट कर सेप्टम में छेद (septal perforation) कर देती है।" } },
+        { "id": "c", "correct": true, "critical": true, "next": "aftercare",
+          "text": { "en": "Arrange urgent removal immediately; never instil saline or water drops while it sits inside.", "hi": "तुरंत आपात रूप से बाहर निकलवाएँ; बैटरी अंदर रहते कभी सेलाइन या पानी की बूँदें न डालें।" },
+          "feedback": { "en": "Endoscopic or direct visual extraction immediately (often under GA in young children) protects the septum; saline wash is performed only after removal.", "hi": "तुरंत देखकर या एंडोस्कोपी से (छोटे बच्चों में अक्सर GA में) निकालें; सेलाइन से सफाई केवल बैटरी निकलने के बाद की जाती है।" } }
+      ]
+    },
+    {
+      "id": "aftercare", "src": 1, "timeSec": 40,
+      "vitals": { "hr": 146, "bp": "88/52", "spo2": 96 },
+      "prompt": {
+        "en": "Three weeks after oesophageal battery removal, the child vomits bright red blood once. Action?",
+        "hi": "ग्रासनली से बैटरी निकलने के 3 हफ्ते बाद बच्चा एक बार ताज़ा लाल खून उल्टी करता है। क्या करें?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "end",
+          "text": { "en": "Discharge after a normal repeat haemoglobin if the child stops vomiting for four hours.", "hi": "चार घंटे उल्टी न होने और सामान्य हीमोग्लोबिन आने पर घर भेज दें।" },
+          "feedback": { "en": "A sentinel bleed after battery injury heralds catastrophic exsanguination within hours. Never discharge.", "hi": "बैटरी चोट के बाद छोटा शुरुआती खून बड़े जानलेवा रक्तस्राव की चेतावनी है। कभी छुट्टी न दें।" } },
+        { "id": "b", "correct": false, "next": "end",
+          "text": { "en": "Start IV pantoprazole for presumed gastritis and book routine outpatient endoscopy next week.", "hi": "गैस्ट्राइटिस मानकर IV pantoprazole दें और अगले हफ्ते सामान्य एंडोस्कोपी तय करें।" },
+          "feedback": { "en": "Delayed bleeding weeks after oesophageal battery removal is not simple gastritis until a vascular fistula is excluded.", "hi": "बैटरी निकलने के हफ्तों बाद खून आना साधारण गैस्ट्राइटिस नहीं, संभावित रक्तवाहिका फ़िस्टुला है।" } },
+        { "id": "c", "correct": true, "critical": true, "next": "end",
+          "text": { "en": "Suspect aorto-oesophageal fistula: activate massive bleed protocol and cardiothoracic team now.", "hi": "aorto-oesophageal fistula का संदेह करें: मैसिव ब्लीड प्रोटोकॉल और कार्डियोथोरेसिक टीम तुरंत बुलाएँ।" },
+          "feedback": { "en": "Late erosion causes aorto-oesophageal fistula, tracheo-oesophageal fistula or stricture days to weeks later. Treat any haematemesis as an immediate surgical emergency.", "hi": "देर से हुई गलन दिनों या हफ्तों बाद महाधमनी या श्वास नली से फ़िस्टुला व सिकुड़न करती है। किसी भी खून की उल्टी को तत्काल सर्जिकल आपातकाल मानें।" } }
+      ]
+    }
+  ]
+}
