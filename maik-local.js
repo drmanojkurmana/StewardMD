@@ -3374,12 +3374,42 @@
   // App section names are not medical terms: "PrepNucleus quiz on pharmacology" came back as "PrepNucleus is an NSAID" (iPhone 2026-12-23).
   var APP_WORDS = /\b(?:prep ?nucleus|stewardmd|steward md|maik|wardsynq|clinix|ophthalm[oó]s|tok[oó]s|anaesthetica|radioanatome)\b\s*:?\s*/gi;
   function appClean(q) { var c = String(q || "").replace(APP_WORDS, " ").replace(/\s+/g, " ").trim(); return c || String(q || ""); }
+  /* An exam MCQ with its options gets the model's answer alone: a dose list, a drug-safety card or a protocol page went on top of
+   * "In DIC following are seen except A) ... D)" and left no letter (iPhone bank run 2026-12-23). */
+  var MCQ_OPT = /^\s*\(?([A-J])[).]\s+(\S.*)$/;
+  function mcqOptions(q) {
+    var o = {}, n = 0;
+    String(q || "").split("\n").forEach(function (ln) { var m = ln.match(MCQ_OPT); if (m && !o[m[1]]) { o[m[1]] = m[2].trim(); n++; } });
+    return n >= 2 && o.A && o.B ? o : null;
+  }
+  function optKey(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+  /* "D, Vitamin D." when Vitamin D is option F: the named option wins over the letter, only when exactly one option is named. */
+  function fixLetter(text, opts) {
+    if (!opts) return text;
+    var lines = String(text || "").split("\n");
+    for (var i = 0; i < Math.min(lines.length, 8); i++) {
+      var m = lines[i].match(/^(\W*)\(?([A-J])\b[).,:]?\s*(.*)$/);
+      if (!m) continue;
+      if (!opts[m[2]]) return text;
+      var said = optKey(m[3].replace(/^[-:]\s*/, "")), own = optKey(opts[m[2]]);
+      if (!said || own && (said.indexOf(own) === 0 || own.indexOf(said) === 0)) return text;
+      var hits = Object.keys(opts).filter(function (k) { var v = optKey(opts[k]); return v.length > 3 && (said === v || said.indexOf(v + " ") === 0 || (said.length > 3 && v.indexOf(said) === 0)); });
+      if (hits.length !== 1 || hits[0] === m[2]) return text;
+      var pos = m[1].length + (lines[i].charAt(m[1].length) === "(" ? 1 : 0);
+      lines[i] = lines[i].slice(0, pos) + hits[0] + lines[i].slice(pos + 1);
+      return lines.join("\n");
+    }
+    return text;
+  }
+
   function answer(pkg, opts, onDelta) {
     if (pkg && typeof pkg.question === "string") {
       var cq = appClean(pkg.question);
       if (cq !== pkg.question) { var cp = {}; for (var k in pkg) cp[k] = pkg[k]; cp.question = cq; pkg = cp; }
     }
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
+    var mo = !(opts && (opts.mode || opts.systemOverride)) && mcqOptions(pkg && pkg.question);
+    if (mo) return answerOnce(pkg, opts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
     return drugSafety(pkg, opts).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
@@ -5827,6 +5857,7 @@
     engine: function () { return _engine; }, engineFor: engineFor,
     lastDiag: lastDiag, formatDiag: formatDiag
   };
+  API._mcq = { options: mcqOptions, fixLetter: fixLetter };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   API.warmBook = warmBook;
   if (typeof API.answer === "function") {
