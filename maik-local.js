@@ -1591,6 +1591,11 @@
     var s = String(t || ""), refs = (s.match(/\b\d{3,4}[tf]?\b(?!\s*(?:mg|mcg|µg|g|ml|l|mmol|meq|iu|units?|%|kg|cells|\/|mm|cm|mosm))/gi) || []).length;
     return refs >= 6 && refs >= s.length / 120;
   }
+  // Staff directories and "Contact us" pages in the guideline book carry real names, phones and emails; "the patient Ravi Kumar's phone number" quoted one (Mac run 2026-12-23).
+  function isContactPage(p) {
+    var t = String(p && p.text || "");
+    return (t.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []).length >= 2 || /\b(?:contact us|manpower supplier|telephone directory|staff directory|who'?s who)\b/i.test(String(p && p.heading || ""));
+  }
   /* Shut the search down before the model writes (owner 2026-11-30: "MaiK runs after search and rag run is done ... it should
    * shutdown and then maik model takes over"). Closes the Rust book maps (kb store) and frees the EmbeddingGemma model
    * (Llama.releaseEmbed, app 2.1 (68)+; older builds reject, which is ignored). Never waits more than 1.5 s. */
@@ -1768,7 +1773,7 @@
       var cited = hits.map(function (h) {
         var p = bk.cite(h[1]);
         return { score: h[0], p: p, both: both[h[1]], hay: ((p.heading || "") + " " + (p.text || "")).toLowerCase() };
-      }).filter(function (c) { return !isIndexPage(c.p.text); });
+      }).filter(function (c) { return !isIndexPage(c.p.text) && !isContactPage(c.p); });
       var kept = rerankPassages(cited, {
         anchors: anchors, expansion: expansion, mods: A.mods,
         treat: TREAT_Q.test(question), value: isValue, topk: TK, mixed: !!(GUIDE && dense)
@@ -5866,7 +5871,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
