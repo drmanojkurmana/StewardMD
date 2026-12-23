@@ -4562,10 +4562,7 @@
     var ticket = ++_refineSeq;
     _lastRefinedTranscript = transcript;
     var p = scribeSendPrep(transcript), pl = _deltaPrep(p, isFinal);
-    if (isFinal) scribeDrugSuggest(transcript).then(function (list) {
-      if (!list || transcript !== st.scribeDrugFixSrc) return;   // nothing to look in, or a newer transcript is on screen
-      st.scribeDrugHints = list; paint();
-    });
+    if (isFinal) showDrugHints(transcript);
     if (!pl.delta) _lastFullRefined = transcript;          // this send reads the whole transcript
     if (pl.delta && !pl.text.trim()) { _unsendScribeSec(); finishProcessing(); return; }
     return G.SMD_AI.extract(pl.text, "opd-scribe", p.opts).then(function (r) {
@@ -4958,6 +4955,12 @@
         }
       });
     }).catch(function () {});
+  }
+  function showDrugHints(src) {
+    scribeDrugSuggest(src).then(function (list) {
+      if (!list || src !== st.scribeDrugFixSrc) return;   // nothing to look in, or a newer transcript is on screen
+      st.scribeDrugHints = list; paint();
+    });
   }
   // PURE: put each name the doctor picked where the word was heard. Whole words only. Exposed for tests.
   function _drugPickText(text, picked) {
