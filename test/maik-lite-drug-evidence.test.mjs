@@ -132,6 +132,14 @@ test("lab-value vignettes reach their protocol; ordinary values and children do 
   assert.equal(L.labProtocolId("paracetamol overdose"), "paracetamol-overdose");
   assert.equal(L.labProtocolId("dose of paracetamol for fever"), "");
   assert.equal(L.labProtocolId("paracetamol 500 mg 2 tablets"), "");
+  // Emergencies that got no page on the Mac and iPhone runs (2026-12-23).
+  assert.equal(L.labProtocolId("25M asthmatic, cannot complete sentences, silent chest"), "acute-asthma-adult");
+  assert.equal(L.labProtocolId("45M sudden breathlessness after long flight, HR 120, SpO2 88"), "pulmonary-embolism");
+  assert.equal(L.labProtocolId("Young man with fever, neck stiffness, petechial rash"), "acute-bacterial-meningitis");
+  assert.equal(L.labProtocolId("HIV patient fever neck stiffness CD4 80"), "");
+  assert.equal(L.labProtocolId("8 month old with fever and bulging fontanelle"), "meningitis-in-children");
+  assert.equal(L.labProtocolId("Neonate day 3 yellow up to soles"), "neonatal-jaundice");
+  assert.equal(L.labProtocolId("tb pt on att day 20 jaundice alt 400"), "");
   assert.equal(L.labProtocolId("BNP high, what does it mean"), "", "a BNP alone is not a heart failure vignette");
   const k = L.curatedPassages(noRouter("k 6.8 with peaked T, what now"), PROTOS);
   assert.match(k[0].heading, /^StewardMD Protocol > Hyperkalaemia/);
