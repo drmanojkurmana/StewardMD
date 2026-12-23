@@ -776,6 +776,8 @@
         if (opts.timing) sargs.timing = true;
         if (opts.allowBluetooth) sargs.allowBluetooth = true;
         if (opts.inputUID) sargs.inputUID = String(opts.inputUID);
+        // Only a model TRAINED for it (WHISPER_MODELS[..].windowPad): listen just past the speech, not a full 30 s.
+        if (m.windowPad > 0) sargs.windowPad = m.windowPad;
         W.startTranscribe(sargs)
           .catch(function (e) { try { console.info("[SV-native] startTranscribe FAIL " + ((e && e.code) || e)); } catch (e2) {} fail((e && e.code) || "recording-failure"); });
       }

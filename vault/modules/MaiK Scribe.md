@@ -84,6 +84,10 @@ Whisper only; consultation audio never leaves the phone.
     machine, keyed per visit — `episodeId`/`visitId`/`ticketId`/mrn fallback chain), `askScribeConsent`,
     localStorage key `smd_scribe_consent_visits`; `recordingBanner` (sticky, every tab, not just
     Assessment's orb) with its own elapsed timer (`#oeRecTimer`, ticked by the existing `tickElapsed`).
+- **Short listening window (plugin, 2026-12-23):** Whisper listens to 30 s even for a 5 s sentence. A model TRAINED for it
+  can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
+  phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
+  No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script

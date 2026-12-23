@@ -4,6 +4,7 @@
 // WhisperNative.kt (an `object`, so each native method receives the singleton `jobject`). The
 // decoding config mirrors the iOS WhisperEngine (beam search, no timestamps, no_context,
 // suppress_blank) so Android and iOS transcribe identically. Audio never leaves this process.
+#include <algorithm>
 #include <jni.h>
 #include <string>
 #include <vector>
@@ -40,7 +41,7 @@ Java_in_stewardmd_whisper_WhisperNative_freeContext(
 JNIEXPORT jstring JNICALL
 Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
         JNIEnv* env, jobject /*thiz*/, jlong ctxHandle, jfloatArray samples,
-        jstring language, jstring initialPrompt, jint nThreads, jint beamSize) {
+        jstring language, jstring initialPrompt, jint nThreads, jint beamSize, jint windowPad) {
     auto* ctx = reinterpret_cast<whisper_context*>(ctxHandle);
     if (ctx == nullptr) return nullptr;
 
@@ -68,6 +69,9 @@ Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
     p.translate        = false;
     p.no_context       = true;   // one-shot dictation, don't carry prior context
     p.suppress_blank   = true;
+    // windowPad > 0 only for a model trained for it: listen to the speech plus that many 20 ms steps.
+    // Rounded up because whisper.cpp reads its audio memory in blocks of 256; 1500 steps = 30 s.
+    if (windowPad > 0) p.audio_ctx = std::min(1500, ((int) n / 320 + (int) windowPad + 255) / 256 * 256);
     bool detect = (lang == nullptr || lang[0] == '\0' || std::string(lang) == "auto");
     p.language        = detect ? "auto" : lang;
     p.detect_language = detect;
