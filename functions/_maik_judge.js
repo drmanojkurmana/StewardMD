@@ -15,6 +15,7 @@ export const JUDGE_SYSTEM = `You check citations in a clinical answer. You get n
 - "contradicted": that source gives a different dose, number, route or duration for the same thing, or the opposite advice or direction. Name the SAME drug or measure in both the sentence and your quote, and make sure a number, route or direction actually differs; if the quote is about something else, choose "not_stated" instead.
 - "not_stated": anything else. A source that only lists or describes something does not support an instruction to do something about it. If any part of the claim is missing from the source and it is not a partial case above, choose this.
 Work out the direction before you answer. If unsure between supported and another, do not choose supported.
+A passage starting "MISTAKE TO AVOID" says what must NOT be done. It supports only a statement that warns against that action, and it is "contradicted" for a statement that recommends it.
 Reply with JSON only: {"r":[{"i":1,"s":<source number or 0>,"q":"<shortest exact copied text from that source that proves the verdict, or empty>","v":"supported|partial|contradicted|not_stated"}]}`;
 
 const ABBR_END_RE = /\b(?:e\.g|i\.e|vs|etc|approx|dr|mr|mrs|no|ca|fig|st|prof|al|sp|spp|dept|ref)$/i;
@@ -178,6 +179,41 @@ function divalentUnitClash(a, b) {
   return (meq.test(a) && !mmol.test(a) && mmol.test(b) && !meq.test(b)) || (mmol.test(a) && !meq.test(a) && meq.test(b) && !mmol.test(b));
 }
 
+/* ---------- Job T: a MISTAKE TO AVOID passage can never support advice ----------
+ * The judge prompt says a MISTAKE passage supports only a warning and conflicts
+ * with a recommendation; this code gate does not trust the model to obey. When
+ * the quoted passage lies in a MISTAKE line and the sentence holds no warning
+ * word, that source cannot support the sentence: the next source is tried, and
+ * with no other support the sentence is a conflict on that source. */
+// Only words that forbid an action. "Delayed", "risk" or "without" also occur in
+// sentences that recommend the mistake ("Stop dextrose ... severe delayed hypoglycaemia").
+const WARNING_WORD_RE = /\b(?:avoid(?:ed|ing|s)?|do\s+not|don't|never|must\s+not|should\s+not|cannot|can't|not\s+(?:be|to|recommended|advised|stop|give|use|start|delay|rely|rule)|(?:does|is|are)\s+not|pitfalls?|mistakes?|errors?|rather\s+than|instead\s+of|beware)\b/i;
+export function hasWarningWord(text) {
+  return WARNING_WORD_RE.test(String(text || "").replace(/’/g, "'"));
+}
+const MISTAKE_NORM_PREFIX = "mistake to avoid:";
+export function quoteLiesInMistakeLine(quote, source) {
+  const q = normJudgeText(quote);
+  if (!q) return false;
+  let items = [];
+  if (source && typeof source === "object" && Array.isArray(source.fullParts) && source.fullParts.length) {
+    items = source.fullParts.map((p) => String(p || "").replace(/\s+/g, " ").trim()).filter(Boolean);
+  } else {
+    items = splitSourceItems(typeof source === "string" ? source : textOf(source));
+  }
+  for (let i = 0; i < items.length; i++) {
+    const itemNorm = normJudgeText(items[i]);
+    const pre = itemNorm.indexOf(MISTAKE_NORM_PREFIX);
+    if (pre < 0) continue;
+    const qi = itemNorm.indexOf(q);
+    if (qi >= pre) return true;
+    // An ellipsis quote: any long piece inside this mistake item counts.
+    const pieces = q.split(/\.{3,}/).map((p) => p.trim()).filter((p) => p.length >= 8);
+    if (pieces.length > 1 && pieces.some((p) => { const pi = itemNorm.indexOf(p); return pi >= pre; })) return true;
+  }
+  return false;
+}
+
 export function readJudge(replyText, sources, sentences) {
   const srcs = Array.isArray(sources) ? sources : [];
   const sents = Array.isArray(sentences) ? sentences : [];
@@ -187,8 +223,9 @@ export function readJudge(replyText, sources, sentences) {
     if (!rows) return uncited;
     const mine = rows.filter((y) => y && Number(y.i) === i + 1);
     const checked = [];
+    const blocked = [];
     const seenSrc = new Set();
-    for (let k = 0; k < mine.length && checked.length < 3; k++) {
+    for (let k = 0; k < mine.length && (checked.length + blocked.length) < 3; k++) {
       const x = mine[k];
       const sIdx = Number(x.s);
       if (!Number.isInteger(sIdx) || sIdx < 1 || sIdx > srcs.length || seenSrc.has(sIdx)) continue;
@@ -196,14 +233,27 @@ export function readJudge(replyText, sources, sentences) {
       if (v !== "supported" && v !== "partial" && v !== "contradicted") continue;
       const quote = String(x.q || "").trim();
       if (!quoteInSource(quote, textOf(srcs[sIdx - 1]))) continue;
+      // Job T code gate: a quote inside a MISTAKE line cannot support a sentence
+      // with no warning word, whatever the judge said. Park it as a conflict.
+      const inMistake = quoteLiesInMistakeLine(quote, srcs[sIdx - 1]);
+      if ((v === "supported" || v === "partial") && inMistake && !hasWarningWord(textOf(sent))) {
+        seenSrc.add(sIdx);
+        blocked.push({ source: sIdx, quote, status: "contradicted" });
+        continue;
+      }
       if (v !== "contradicted" && divalentUnitClash(textOf(sent), quote)) continue;
       // No false "Source disagrees": a contradicted row only counts when it is a real
       // same-drug/measure disagreement (number, route or direction differs).
-      if (v === "contradicted" && !isRealConflict(textOf(sent), quote)) continue;
+      // A MISTAKE quote against a recommending sentence is one by construction.
+      if (v === "contradicted" && !isRealConflict(textOf(sent), quote) && !(inMistake && !hasWarningWord(textOf(sent)))) continue;
       seenSrc.add(sIdx);
       checked.push({ source: sIdx, quote, status: v });
     }
-    if (!checked.length) return uncited;
+    if (!checked.length) {
+      // The judge called it supported, the gate refused: the sentence may word the
+      // safe action another way, so claim neither support nor disagreement.
+      return uncited;
+    }
     // "Partly" may stand on a dose line only when every dose and its drug is in the proof.
     if (!checked.some((c) => c.status !== "partial") && claimNeedsWarn(textOf(sent)) &&
         applyDoseCoverageGate([{ text: textOf(sent) }], [{ status: "partial", source: checked[0].source, quote: checked[0].quote, sources: checked }], srcs)[0].status === "uncited") return uncited;

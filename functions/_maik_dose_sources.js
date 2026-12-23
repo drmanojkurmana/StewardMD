@@ -12,6 +12,7 @@
  */
 import FreeCheck from "../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../kb/ai/maik-freecheck-data.js";
+import { labelSectionItem, labelCarriedProtocolLines } from "./_maik_protocol_pick.js";
 
 if (FreeCheck && FreeCheck.setDefaultData && FreeCheckData) FreeCheck.setDefaultData(FreeCheckData);
 const APP_INDEX = (FreeCheck && FreeCheck.buildAppIndex) ? FreeCheck.buildAppIndex(FreeCheckData) : { lex: null };
@@ -194,8 +195,10 @@ async function nodeCorpus() {
       const searchText = [d.title, d.id.replace(/-/g, " "), (d.aliases || []).join(" "), d.subject || ""].join(" ");
       (d.sections || []).forEach((s) => {
         (s.items || []).forEach((item) => {
-          const line = String(item || "").replace(/\s+/g, " ").trim();
-          if (line.length >= 12) out.push({ title: d.title || d.id, kind: "protocol", searchText, line });
+          const raw = String(item || "").replace(/\s+/g, " ").trim();
+          // Job T: mistake/caution items carry their label into the corpus.
+          const line = labelSectionItem(s.title || "", raw);
+          if (raw.length >= 12) out.push({ title: d.title || d.id, kind: "protocol", searchText, line });
         });
       });
       (d.drugs || []).forEach((x) => {
@@ -348,7 +351,17 @@ export async function loadDoseCorpusFromAssets(env) {
 export async function loadOwnedDoseCorpus(pkg, opts) {
   opts = opts || {};
   if (Array.isArray(opts.corpus)) return opts.corpus;
-  const own = corpusFromPackage(pkg);
+  // Job T: carried protocol lines lose their headings; relabel them from the
+  // record named by pkg.protocol.id before they enter the corpus (cite2 only:
+  // every caller of this loader is a cite2 path).
+  let pkgOwn = pkg;
+  try {
+    if (pkg && pkg.protocol && (pkg.protocol.lines || pkg.protocol.linesText) && pkg.protocol.id) {
+      pkgOwn = Object.assign({}, pkg, { protocol: Object.assign({}, pkg.protocol) });
+      await labelCarriedProtocolLines(opts.env || null, pkgOwn);
+    }
+  } catch (e) { pkgOwn = pkg; }
+  const own = corpusFromPackage(pkgOwn);
   let all = own;
   let built = null;
   try { built = await loadDoseCorpusFromAssets(opts.env || null); } catch (e) {}

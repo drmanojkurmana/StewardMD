@@ -7,6 +7,7 @@
  * whose cite is not in the topic's citations list is never used. Callers gate
  * every use on cite2 (smd_maik_cite2), so with the flag off nothing here runs. */
 import { sourceTitle } from "./_maik_proof.js";
+import { sectionKind } from "./_maik_protocol_pick.js";
 
 export const KB_TABLE_EXPLAIN_CAP = 3000;
 // The disease reader's pending-review wording (kb-v2-loader.js NOTE), reused
@@ -84,7 +85,9 @@ export function tableRowLines(rec) {
       const unit = cleanDisplayMarks(row.unit || "");
       const head = title + ": " + rowName + (unit ? " (" + unit + ")" : "");
       const body = cells.map((c) => (c.col ? c.col + ": " + c.v : c.v)).join("; ");
-      out.push({ text: oneSentence(head + ": " + body), citeId: cit.id, label: cit.label, url: cit.url, kind: "table" });
+      const _line = oneSentence(head + ": " + body);
+      // Job T: a table titled as a mistake list names the error, never advice.
+      out.push({ text: sectionKind(title) === "mistake" ? "MISTAKE TO AVOID: " + _line : _line, citeId: cit.id, label: cit.label, url: cit.url, kind: "table" });
     });
   });
   return out;
@@ -140,7 +143,9 @@ export function flowchartLines(rec) {
         if (branches.length) body += " (" + branches.join(", then ") + ")";
         body += ", " + nodeText.charAt(0).toLowerCase() + nodeText.slice(1);
       }
-      out.push({ text: oneSentence(title + ": " + body), citeId: cit.id, label: cit.label, url: cit.url, kind: "flow" });
+      const _line = oneSentence(title + ": " + body);
+      // Job T: a flowchart titled as a mistake list names the error, never advice.
+      out.push({ text: sectionKind(title) === "mistake" ? "MISTAKE TO AVOID: " + _line : _line, citeId: cit.id, label: cit.label, url: cit.url, kind: "flow" });
     });
   });
   return out;

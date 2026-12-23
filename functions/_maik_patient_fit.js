@@ -213,6 +213,27 @@ function topicHits(line, toks) {
   return n;
 }
 
+/* Job T point 5: a line that STARTS with the modifier or its state (first 40
+ * chars, "Unstable with a negative CTA: ...", "Pregnancy: avoid fluconazole")
+ * outranks lines mentioning it later; MISTAKE lines rank below direct
+ * instructions however well they match. */
+function startsWithModifier(line, kinds) {
+  const head = String(line || "").slice(0, 40);
+  return (kinds || []).some((kind) => {
+    const re = FIT_TERMS[kind];
+    return re && re.test(head);
+  });
+}
+function isMistakeLine(line) {
+  return /^mistake\s+to\s+avoid\s*:/i.test(String(line || "").trim());
+}
+function fitBoost(line, kinds) {
+  let boost = 0;
+  if (startsWithModifier(line, kinds)) boost += 25;
+  if (isMistakeLine(line)) boost -= 30;
+  return boost;
+}
+
 function rankLines(cands, toks, cap) {
   const ranked = cands.sort((a, b) => (b.score - a.score) || (a.rec - b.rec) || (a.ord - b.ord));
   const out = [];
@@ -249,7 +270,7 @@ export function patientFitLines(modifiers, records, opts) {
           if (th > 0) { score += th; hit = true; }
         }
       }
-      if (hit) cands.push({ line, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: score + topicHits(line, toks), rec: ri, ord });
+      if (hit) cands.push({ line, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: score + topicHits(line, toks) + fitBoost(line, kinds), rec: ri, ord });
     });
   });
   const seen = new Set();
@@ -263,7 +284,12 @@ export function extraProtocolLines(modifiers, lines, question) {
   if (!list.length) return [];
   const toks = questionTopicTokens(question || "");
   if (!toks.size) return [];
-  const cands = list.map((line, ord) => ({ line, ord, rec: 0, score: topicHits(line, toks) })).filter((c) => c.score > 0);
+  // Extra-protocol lines rank by topic share alone, with MISTAKE lines demoted
+  // below direct instructions; the start-of-line boost is patientFitLines only
+  // (it otherwise crowds the topic line out of the 600-char cap).
+  const cands = list.map((line, ord) => ({ line, ord, rec: 0, th: topicHits(line, toks) }))
+    .filter((c) => c.th > 0)
+    .map((c) => ({ line: c.line, ord: c.ord, rec: 0, score: c.th - (isMistakeLine(c.line) ? 30 : 0) }));
   return rankLines(cands, toks, 600).map((c) => c.line);
 }
 

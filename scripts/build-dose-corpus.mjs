@@ -17,6 +17,7 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
+import { labelSectionItem } from "../functions/_maik_protocol_pick.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -39,8 +40,10 @@ export async function buildDoseCorpus(rootDir) {
     const title = d.title || d.id;
     (d.sections || []).forEach((s) => {
       (s.items || []).forEach((item) => {
-        const line = String(item || "").replace(/\s+/g, " ").trim();
-        if (line.length >= 12) entries.push({ title, kind: "protocol", searchText, line });
+        const raw = String(item || "").replace(/\s+/g, " ").trim();
+        // Job T: mistake/caution items carry their label into the corpus.
+        const line = labelSectionItem(s.title || "", raw);
+        if (raw.length >= 12) entries.push({ title, kind: "protocol", searchText, line });
       });
     });
     (d.drugs || []).forEach((x) => {

@@ -47,7 +47,7 @@ import { patientModifiers, patientFitLines, loadExtraProtocolSource, buildPatien
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
 import { kbTableSourcesForExplain, kbTableSourcesForCheck } from "../../_maik_kb_tables.js";
-import { pickProtocols, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
+import { pickProtocols, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, labelMistakeText, labelCarriedProtocolLines, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
 import { loadInteractionRules, interactionSourcesFor, namedMembersOfMentionedClasses } from "../../_maik_interactions.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
@@ -1036,7 +1036,10 @@ function trimHistoryHead(t, over) {
 const PROMPT_ORDER = ["q", "engine", "kb", "treat", "refs", "sources", "doctor", "history", "earlier", "close"];
 const PROMPT_TRIM = ["earlier", "history", "doctor", "refs", "kb", "engine", "treat", "sources"];
 const STEWARD_Q = /antibiot|antimicrob|\bcover|coverage|de-?escalat|narrow|empiric|culture|resistan|stewardship|step ?down|iv to oral|switch|duration|how long|which drug|first.?line|choice of|mrsa|esbl|pseudomonas|carbapenem/i;
-export function renderGroundedPrompt(pkg, maxChars) {
+export function renderGroundedPrompt(pkg, maxChars, opts) {
+  // Job T (cite2 only, opts.mistakeLabels): pitfall-section chunks are labelled
+  // MISTAKE TO AVOID before they reach the model; flag-off rendering is unchanged.
+  const _mistakeLabels = !!(opts && opts.mistakeLabels);
   const S = { q: [], doctor: [], history: [], earlier: [], engine: [], kb: [], treat: [], refs: [], close: [], sources: [] };
   let L = S.q;
   const r = pkg.reasoning || {}, pc = pkg.patientCase || {};
@@ -1102,12 +1105,12 @@ export function renderGroundedPrompt(pkg, maxChars) {
   L.push("\n=== YOUR REFERENCE NOTES (private StewardMD Knowledge Base notes; the clinician cannot see them. Prefer them where they fit the question; silently skip any that do not) ===");
   (pkg.grounding || []).forEach((g) => {
     var emitted = [];
-    (g.knowledge || []).forEach((c) => { if (_fresh(c.text)) emitted.push("   [" + c.section + "] " + clip(c.text, 300) + (c.source && c.source.ref ? " (" + c.source.ref + (c.source.page ? ", " + clip(c.source.page, 60) : "") + ")" : "")); });
+    (g.knowledge || []).forEach((c) => { if (_fresh(c.text)) emitted.push("   [" + c.section + "] " + clip(_mistakeLabels ? labelMistakeText(c.text, c.section) : c.text, 300) + (c.source && c.source.ref ? " (" + c.source.ref + (c.source.page ? ", " + clip(c.source.page, 60) : "") + ")" : "")); });
     if (emitted.length) { L.push("• " + g.name + " (" + g.diseaseId + "):"); emitted.forEach((e) => L.push(e)); }
   });
   if ((pkg.retrieved || []).length) {
     // Chunks arrive already re-ranked by lexicalRank() in the explain handler, so emit in the given order.
-    var _rlines = (pkg.retrieved || []).filter((c) => _fresh(c.text)).slice(0, 5).map((c) => "   [" + c.section + "] " + c.diseaseId + ": " + clip(c.text, 240) + (c.source && c.source.ref ? " (" + c.source.ref + ")" : ""));
+    var _rlines = (pkg.retrieved || []).filter((c) => _fresh(c.text)).slice(0, 5).map((c) => "   [" + c.section + "] " + c.diseaseId + ": " + clip(_mistakeLabels ? labelMistakeText(c.text, c.section) : c.text, 240) + (c.source && c.source.ref ? " (" + c.source.ref + ")" : ""));
     if (_rlines.length) { L.push("\nMore notes (most relevant first):"); _rlines.forEach((e) => L.push(e)); }
   }
   if (L.length === 1) L.length = 0;
@@ -1463,12 +1466,15 @@ function extractCiteKbSources(pkg, opts) {
       // Distinct refs stay distinct blocks (cleanCiteTitle), but the two raw names doctors
       // saw in the sheet map to their neutral sourceTitle names (Job K step 6); a protocol
       // keeps the protocol's own title.
-      if (p.section === "protocol" && pkg.protocol && pkg.protocol.title) pushBlock(String(pkg.protocol.title).slice(0, 140), p.text, "protocol", p.ref);
+      // Job T (cite2 only, opts.mistakeLabels): a pitfall-section passage names
+      // the mistake; it reaches the checker labelled, never bare.
+      const _ptext = (opts && opts.mistakeLabels) ? labelMistakeText(p.text, p.section) : p.text;
+      if (p.section === "protocol" && pkg.protocol && pkg.protocol.title) pushBlock(String(pkg.protocol.title).slice(0, 140), _ptext, "protocol", p.ref);
       else {
         let _t = cleanCiteTitle(src.title, p.ref);
         if (/harrison/i.test(p.ref || "") || /harrison/i.test(_t)) _t = "Standard internal-medicine reference";
         else if (/drug\s*index/i.test(_t)) _t = "StewardMD Drug Index";
-        pushBlock(_t, p.text, "kb", p.ref);
+        pushBlock(_t, _ptext, "kb", p.ref);
       }
     }
   }
@@ -1552,7 +1558,7 @@ function extractCiteKbSources(pkg, opts) {
 
 // cite2 /explain sources: numbered KB blocks (full text incl. management/workup passages
 // and stewardship) followed by papers already in hand. Rule text rides in the system prompt.
-export const CITE2_RULE = "SOURCES: write the answer from SOURCES only, put [n] after every statement a source above supports. Anything essential the sources lack goes at the end under ### Not in our sources, at most 4 short lines, no doses; if there is nothing, leave that section out. When sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. When our protocol and a Knowledge Base table disagree, follow the protocol. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. ONE VALUE PER THRESHOLD: give one value for each threshold (dose, rate, cut-off or limit) in an answer; when SOURCES differ, use the named guideline's value, name that guideline, and mention the other value once only. For potassium in DKA use 5.5 mmol/L (JBDS) as the withhold limit. EMERGENCY TOPICS: always include a ### Danger signs section FIRST, before ### Answer, even when it is short.";
+export const CITE2_RULE = "SOURCES: write the answer from SOURCES only, put [n] after every statement a source above supports. Anything essential the sources lack goes at the end under ### Not in our sources, at most 4 short lines, no doses; if there is nothing, leave that section out. When sources disagree say so and give the current guideline's position, NICE where it covers the point; never invent a dose. When our protocol and a Knowledge Base table disagree, follow the protocol. NO REPEATS: state each step once; the detail after @@MORE@@ adds new content only and must not restate a step already given in the short part. ONE VALUE PER THRESHOLD: give one value for each threshold (dose, rate, cut-off or limit) in an answer; when SOURCES differ, use the named guideline's value, name that guideline, and mention the other value once only. For potassium in DKA use 5.5 mmol/L (JBDS) as the withhold limit. EMERGENCY TOPICS: always include a ### Danger signs section FIRST, before ### Answer, even when it is short. A source line starting MISTAKE TO AVOID names an error: write it only as a warning, never as an instruction.";
 
 // The dose rule rides at the END of the prompt, next to the repeated question (Job K step 4):
 // it is the last thing the model reads before answering. One good and one bad example.
@@ -2282,7 +2288,8 @@ async function runCite2JobN(env, a) {
   const _kbCpkg = _picked.records && _picked.records.length
     ? Object.assign({}, a.cpkg, { grounding: filterGroundingForPicked(a.cpkg.grounding, _picked.records) })
     : a.cpkg;
-  const kbSources = extractCiteKbSources(_kbCpkg, { hintTexts: a.units.map((u) => u.checkText || u.text) });
+  try { await labelCarriedProtocolLines(env, a.cpkg); } catch (e) {}
+  const kbSources = extractCiteKbSources(_kbCpkg, { hintTexts: a.units.map((u) => u.checkText || u.text), mistakeLabels: true });
   tm.sourcesMs = Date.now() - _srcT0;
   let papersP = null;
   const papersT0 = Date.now();
@@ -3340,7 +3347,8 @@ export async function onRequest(context) {
           if (_picked.records && _picked.records.length) {
             pkg.grounding = filterGroundingForPicked(pkg.grounding, _picked.records);
           }
-          const _kb = extractCiteKbSources(pkg).slice(0, 8);
+          try { await labelCarriedProtocolLines(env, pkg); } catch (e) {}
+          const _kb = extractCiteKbSources(pkg, { mistakeLabels: true }).slice(0, 8);
           const _paperSrc = ((_papers || []).filter((c) => c && String(c.abstract || "").trim())).slice(0, Math.max(0, 12 - _kb.length - _picked.sources.length)).map((c) => ({
             title: String(c.title || "PubMed reference").slice(0, 200),
             text: String(c.abstract).trim().slice(0, ABSTRACT_MAX)
@@ -3388,7 +3396,7 @@ export async function onRequest(context) {
           _cite2Block = buildCite2SourcesBlock(_cite2Sources);
           if (_cite2Sources.length) pkg.sources = _cite2Sources.map((s, i) => ({ n: i + 1, title: s.title }));
         }
-        let grounded = renderGroundedPrompt(pkg, MAX_IN_CHARS);
+        let grounded = renderGroundedPrompt(pkg, MAX_IN_CHARS, { mistakeLabels: cite2On });
         _at("prompt");
         // MaiK Brain (Part 2): if the client sent a RANKED evidence bundle, synthesize from it
         // (StewardMD-first, deduped) and adapt tone to the inferred audience. Backward-compatible:
@@ -3415,7 +3423,7 @@ export async function onRequest(context) {
           if (_claims.length) {
             const ebLines = _claims.slice(0, 20).map((c, i) => (i + 1) + ". [" + (c.tier ? "tier " + c.tier : "kb") + "] " + String(c.text || "").slice(0, 320)).join("\n");
             grounded = ("RANKED REFERENCE NOTES (private, like the notes below; StewardMD-validated first, then national → international guidelines). Synthesize ONE coherent answer from the items that fit the question and silently skip the rest; do not copy any item verbatim; merge overlapping points; if items conflict, state the clinical disagreement and the higher-authority position:\n" + ebLines + "\n\n");
-            grounded = grounded + renderGroundedPrompt(pkg, Math.max(2000, MAX_IN_CHARS - grounded.length));   // the package keeps its own budget (T35)
+            grounded = grounded + renderGroundedPrompt(pkg, Math.max(2000, MAX_IN_CHARS - grounded.length), { mistakeLabels: cite2On });   // the package keeps its own budget (T35)
           }
           // Lazy two-call generation (client flag smd_maik_lazy). tier 1 = bottom line ONLY (cheap,
           // fast); tier 2 = the depth, fetched only if the clinician taps "Know more". Inert unless the

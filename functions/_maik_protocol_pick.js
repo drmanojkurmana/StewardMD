@@ -322,6 +322,102 @@ function partScore(text, qt) {
   return score;
 }
 
+/* ---------- mistake/caution section labels (Job T) ----------
+ * A pitfall/mistake section states the ERROR itself, so its items must never
+ * reach the model or the checker bare: a pure mistake list becomes
+ * "MISTAKE TO AVOID: <item>", a caution heading (or a mixed title such as
+ * "Complications and pitfalls") becomes "<section title>: <item>". The item
+ * text itself is never altered. Classifier shared by every cite2 path. */
+export function sectionKind(title) {
+  const t = String(title || "").replace(/\s+/g, " ").trim();
+  if (!t) return null;
+  const low = t.toLowerCase();
+  if (/^(common\s+)?(pitfalls?|mistakes?(?:\s+to\s+avoid)?|things\s+to\s+avoid|errors?\s+to\s+avoid)$/.test(low)) return "mistake";
+  // Chunk section ids made only of pitfall words, e.g. "harrison.pitfall".
+  if (/^[\w.\s-]+$/.test(low) && low.split(/[.\s_-]+/).every((w) => !w || ["harrison", "pitfall", "pitfalls", "mistake", "mistakes", "common", "to", "avoid", "things"].includes(w)) && /\b(?:pitfall|mistake)s?\b/.test(low)) return "mistake";
+  // Mixed pitfall/mistake title: title-prefix form, never the bare item.
+  if (/\b(?:pitfall|mistake)s?\b/.test(low)) return "caution";
+  if (/\bdo\s+not\s+offer\b/.test(low)) return "caution";
+  if (/contraindicat/.test(low)) return "caution";
+  if (/category\s*4\b/.test(low)) return "caution";
+  if (/\bdrugs?\s+to\s+avoid\b/.test(low)) return "caution";
+  if (/never\s+vaccinated/.test(low)) return "caution";
+  if (/\bcautions?\b/.test(low)) return "caution";
+  if (/\bnot\s+recommended\b/.test(low)) return "caution";
+  return null;
+}
+
+/* One section item with its label; item text verbatim, idempotent. */
+export function labelSectionItem(title, item) {
+  const t = String(item || "").replace(/\s+/g, " ").trim();
+  if (!t) return t;
+  const kind = sectionKind(title);
+  if (kind === "mistake") {
+    return /^mistake\s+to\s+avoid\s*:/i.test(t) ? t : "MISTAKE TO AVOID: " + t;
+  }
+  if (kind === "caution") {
+    const head = String(title || "").replace(/\s+/g, " ").trim();
+    if (!head || t.toLowerCase().indexOf(head.toLowerCase() + ":") === 0) return t;
+    return head + ": " + t;
+  }
+  return t;
+}
+
+/* Grounding/algorithm chunk text: a pitfall section or a "Pitfall avoidance:"
+ * lead-in names the error, so it carries the MISTAKE label. Text verbatim. */
+export function labelMistakeText(text, section) {
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  if (!t || /^mistake\s+to\s+avoid\s*:/i.test(t)) return t;
+  if (sectionKind(section) === "mistake" || /^pitfall\s+avoidance\s*:/i.test(t)) return "MISTAKE TO AVOID: " + t;
+  return t;
+}
+
+function normLineKey(s) {
+  return String(s || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/, "");
+}
+
+/* Carried protocol lines arrive with no headings (pkg.protocol.lines): match
+ * each back to its section item in the protocol record (by protocol id, in
+ * labelCarriedProtocolLines) and label it the same way. Unmatched lines pass
+ * through unchanged; already-labelled lines stay as they are. */
+export function labelProtocolLines(lines, proto) {
+  const list = Array.isArray(lines) ? lines : [];
+  if (!proto || typeof proto !== "object" || !Array.isArray(proto.sections)) return list.map((x) => String(x || "").replace(/\s+/g, " ").trim());
+  const byItem = new Map();
+  proto.sections.forEach((s) => {
+    if (!s || !Array.isArray(s.items)) return;
+    s.items.forEach((it) => {
+      const raw = String(it || "").replace(/\s+/g, " ").trim();
+      if (!raw) return;
+      const labelled = labelSectionItem(s.title || "", raw);
+      const key = normLineKey(raw);
+      const prev = byItem.get(key);
+      // A labelled form wins over a bare duplicate of the same item text.
+      if (prev === undefined || (prev === raw && labelled !== raw)) byItem.set(key, labelled);
+    });
+  });
+  return list.map((x) => {
+    const t = String(x || "").replace(/\s+/g, " ").trim();
+    if (!t) return t;
+    if (/^mistake\s+to\s+avoid\s*:/i.test(t)) return t;
+    return byItem.get(normLineKey(t)) || t;
+  });
+}
+
+/* Relabel pkg.protocol.lines/linesText in place from the record named by
+ * pkg.protocol.id. Cite2 callers only, so flag-off packages stay untouched. */
+export async function labelCarriedProtocolLines(env, pkg, opts) {
+  try {
+    const p = pkg && pkg.protocol;
+    if (!p || !(p.lines || p.linesText) || !p.id) return pkg;
+    const proto = await loadProtocolById(env, String(p.id), opts || {});
+    if (!proto) return pkg;
+    if (Array.isArray(p.lines)) p.lines = labelProtocolLines(p.lines, proto);
+    if (typeof p.linesText === "string") p.linesText = labelProtocolLines(p.linesText.split("\n"), proto).join("\n");
+    return pkg;
+  } catch (e) { return pkg; }
+}
+
 /* Every section item and drug row is one whole part, in file order. */
 export function protocolFullParts(proto) {
   const parts = [];
@@ -332,7 +428,7 @@ export function protocolFullParts(proto) {
       if (!s || !Array.isArray(s.items)) return;
       s.items.forEach((it) => {
         const t = String(it || "").replace(/\s+/g, " ").trim();
-        if (t.length >= 8) parts.push(t);
+        if (t.length >= 8) parts.push(labelSectionItem(s.title || "", t));
       });
     });
   }
