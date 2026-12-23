@@ -89,6 +89,7 @@ import { listVersions, createVersion, getManuscript, putSection, putReferences, 
 import { suggestPubmedCitations } from "./_citations.js";
 import { listChecklists, getChecklist, checklistSnapshot, getManual, putManual } from "./_checklists.js";
 import { findStudies, autoAddStudies } from "./_auto_studies.js";
+import { fetchPdf, listPdfCache, scibotDoiSearch } from "./_pdf_fetch.js";
 import { aiDraft } from "./_ai_draft.js";
 import { paperCard, explainPaperCard } from "./_paper_card.js";
 import { formatCheck } from "./_format_check.js";
@@ -2510,6 +2511,20 @@ export async function onRequest({ request, env, params }) {
   if (autoAddRoute && request.method === "POST") {
     let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid study payload", requestId); }
     return autoAddStudies(p3Ctx, autoAddRoute[1], body);
+  }
+  const pdfFetchRoute = path.match(/^\/v1\/projects\/([^/]+)\/papers\/fetch-pdf$/);
+  if (pdfFetchRoute && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid PDF payload", requestId); }
+    return fetchPdf(p3Ctx, pdfFetchRoute[1], body);
+  }
+  const pdfCacheRoute = path.match(/^\/v1\/projects\/([^/]+)\/pdf-cache$/);
+  if (pdfCacheRoute && request.method === "GET") {
+    return listPdfCache(p3Ctx, pdfCacheRoute[1]);
+  }
+  const doiSearchRoute = path.match(/^\/v1\/projects\/([^/]+)\/papers\/doi-search$/);
+  if (doiSearchRoute && request.method === "POST") {
+    let body; try { body = await bodyJson(request); } catch { return err(400, "invalid_body", "Invalid search payload", requestId); }
+    return scibotDoiSearch(p3Ctx, doiSearchRoute[1], body);
   }
   const aiDraftRoute = path.match(/^\/v1\/projects\/([^/]+)\/ai-draft$/);
   if (aiDraftRoute && request.method === "POST") {
