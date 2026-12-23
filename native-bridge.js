@@ -56,8 +56,8 @@
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
     // sha256/bytes stay PENDING (feature flag-gated OFF) until that conversion + upload is done.
-    "telugu-small-q8_0": { label: "Whisper Small · Telugu", onlyLanguage: "te", file: "ggml-telugu-small-long-q8_0.bin", sha256: "4c23c797c94823c5e93efcd159daaf718dbc174fe2452dea9a645883323e3bf9", bytes: 265840863,
-      // Same weights with the text limit raised (scripts/raise-whisper-text-limit.py): the first file stopped
+    "telugu-small-q8_0": { label: "Whisper Small · Telugu", onlyLanguage: "te", file: "ggml-telugu-small-long-q8_0.bin", sha256: "92a6c8c77f30d3a56a3fa7fcd106d5a73863e151b0d3000ebef060fd06c2b55f", bytes: 265840880,
+      // Trained further, with the text limit raised (scripts/raise-whisper-text-limit.py): the first file stopped
       // writing after 220 pieces, about 8 s of Telugu. A phone still holding that file is offered an update.
       oldBytes: 264464607 },
     // Hindi specialist route (voice.js flag smd_voice_hi_model, DEFAULT OFF). Mirrors the Telugu
@@ -780,6 +780,8 @@
         if (opts.timing) sargs.timing = true;
         if (opts.allowBluetooth) sargs.allowBluetooth = true;
         if (opts.inputUID) sargs.inputUID = String(opts.inputUID);
+        // Only a model TRAINED for it (WHISPER_MODELS[..].windowPad): listen just past the speech, not a full 30 s.
+        if (m.windowPad > 0) sargs.windowPad = m.windowPad;
         W.startTranscribe(sargs)
           .catch(function (e) { try { console.info("[SV-native] startTranscribe FAIL " + ((e && e.code) || e)); } catch (e2) {} fail((e && e.code) || "recording-failure"); });
       }

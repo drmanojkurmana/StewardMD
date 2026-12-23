@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const SRC = readFileSync(new URL("../native-bridge.js", import.meta.url), "utf8");
-const TE = "telugu-small-q8_0", OLD = 264464607, NEW = 265840863;
+const TE = "telugu-small-q8_0", OLD = 264464607, NEW = 265840880;
 
 function phone(files, online = true) {
   const calls = [];
