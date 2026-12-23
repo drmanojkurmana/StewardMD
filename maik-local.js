@@ -3262,6 +3262,20 @@
       if (n > best) { best = n; hit = []; }
       if (n === best) hit.push(x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""));
     });
+    // "1st-line (5 min): Lorazepam 0.1 mg/kg ... OR Midazolam ...": the label names no drug. The whole line is shown, so its age limits and alternatives stay in view.
+    if (!hit.length && want.length) {
+      var kid = isChildQ(q) || CHILD_W.test(d.title);
+      ((d && d.drugs) || []).forEach(function (x) {
+        var t = foldSp(x.dose + (x.notes ? ". " + x.notes : "")).replace(/sulph/g, "sulf"), skip = kid ? /\badult/i : /\bchild(?:ren)? dose|\bpaediatric dose/i;
+        if (gens(x.name).length || /kidney|renal|liver|hepatic|pregnan|lactat|allerg/i.test(x.name) || skip.test(x.name)) return;
+        var got = want.filter(function (g) { return new RegExp("\\b" + foldSp(g).split(" ")[0] + "\\b[^.;,]{0,14}\\d").test(t); });
+        if (got.length || want.some(function (g) { return new RegExp("\\b(?:avoid|never|not|hold|stop)\\b[^.;)]{0,25}\\b" + foldSp(g).split(" ")[0]).test(t); })) hit.push(x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""));
+        seen = seen.concat(got);
+      });
+      if (!seen.length) return [];
+      // "Neonatal meningitis ceftriaxone dose": the newborn line says to avoid it, so it leads.
+      if (/\b(?:neonat\w*|newborn)\b/i.test(q)) hit = hit.filter(function (t) { return /^neonat/i.test(t); }).concat(hit.filter(function (t) { return !/^neonat/i.test(t); }));
+    }
     // Every drug in the question must be one of these lines: "on warfarin, amiodarone dose" also needs the interaction, which a dose line does not give.
     if (!want.every(function (g) { return seen.indexOf(g) >= 0; })) return [];
     if (isChildQ(q) && !CHILD_W.test(d.title) && !hit.every(function (t) { return /\/kg\b|\bchild|\binfant|\bneonat/i.test(t); })) return [];

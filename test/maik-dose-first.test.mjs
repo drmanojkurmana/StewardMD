@@ -41,3 +41,11 @@ test("another drug's dose is never shown", async () => {
 test("a standard dose is not offered where it may not fit", async () => {
   for (const q of ["enoxaparin dose DVT renal failure", "SVT adenosine failed, next dose", "septic shock noradrenaline 5 mcg dose ok?", "hyperkalaemia salbutamol dose in pregnancy", "VT on warfarin, amiodarone dose"]) assert.equal(await ask(q), "", q);
 });
+test("a grouped line is shown whole, with any line that says to avoid the drug", async () => {
+  assert.ok((await ask("status epilepticus child 10 kg lorazepam dose")).split("\n")[1].startsWith(line("status-epilepticus-in-children", "1st-line")));
+  const m = await ask("bacterial meningitis ceftriaxone dose child 12 kg");
+  assert.ok(m.includes(line("meningitis-in-children", "Empiric")), m);
+  assert.match(m, /avoid ceftriaxone in neonates/);
+  assert.doesNotMatch(m, /Adult dose reference/);
+  assert.match((await ask("neonatal meningitis ceftriaxone dose")).split("\n")[1], /avoid ceftriaxone in neonates/);
+});
