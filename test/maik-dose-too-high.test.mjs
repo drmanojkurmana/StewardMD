@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 
 const src = fs.readFileSync(new URL("../home.js", import.meta.url), "utf8");
-const body = src.slice(src.indexOf("function maikTopSingleMg"), src.indexOf("function maikDoseCard("));
+const body = src.slice(src.indexOf("function maikTopSingleMg"), src.indexOf("var dose = String(drug.dose"));
 const { tooHigh } = new Function(body + "; return { tooHigh: maikDoseTooHigh };")();
 const pcm = { dose: "650 mg–1 g PO/IV every 6 h. Max 4 g/day (3 g if hepatic risk, low weight or frail). IV, 50 kg or more: 1 g every 6 h or 650 mg every 4 h. IV, under 50 kg: 15 mg/kg every 6 h or 12.5 mg/kg every 4 h, max 75 mg/kg/day." };
 
