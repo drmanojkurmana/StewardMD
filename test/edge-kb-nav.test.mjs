@@ -52,3 +52,10 @@ test("'protocol', 'guideline' and 'Knowledge Base page on' around the name still
   }
   for (const q of ["pneumonia antibiotics dose", "what is dengue", "fever"]) assert.equal(E.rules(q), null, q);
 });
+
+test("a calculator's own name plus the word calculator opens that calculator, not the disease page (iPhone 2026-12-23)", () => {
+  if (!globalThis.MEDCALC) return;   // loadKB without the calculators: covered by the browser check
+  const r = E.rules("Open the Wells DVT calculator");
+  assert.equal(r && r.kind, "calculator"); assert.equal(r.id, "wells_dvt");
+  assert.equal(E.rules("open dvt calculator"), null);
+});

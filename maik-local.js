@@ -2719,7 +2719,9 @@
     var illness = words.some(function (w) { return !/^\d/.test(w) && drugW.indexOf(w) < 0 && !DOSE_ONLY.test(w); });
     if (!illness && rows.length && !md) return say + rows.slice(0, 2).map(function (x) { return x.ctx + (x.rt ? " (" + x.rt + ")" : "") + ": " + x.d + (x.t && x.d.indexOf(x.t) < 0 ? ", " + x.t : ""); }).join("; ") + ".";
     var usual = child ? "" : (md && md.dose) || (dr && dr.q) || "";
-    if (usual) return say + (illness ? "no dose listed for this illness. Adult dose on file: " : "usual adult dose on file: ") + usual.replace(/\.\s*$/, "") + ".";
+    // Another illness's dose under this one misled: aspirin "75-150 mg, ACS loading 300 mg" topped a pericarditis case (iPhone 2026-12-23). Left out; MaiK's own dose stays marked unchecked.
+    if (usual && illness) return "";
+    if (usual) return say + "usual adult dose on file: " + usual.replace(/\.\s*$/, "") + ".";
     return say + (child ? "no child dose in the offline list. " : "not in the offline list. ") + "Open the Drug Database before giving it.";
   }
   /** Resolves the section, or "" when the text doses no drug the app knows. Never rejects. */
@@ -2760,7 +2762,9 @@
       if (!words.length || heldTopic(pkg)) words = words.concat(doseWords(past));
       var child = isChildQ(q) || (isChildQ(past) && (!!heldTopic(pkg) || continues(q, pkg && pkg.history)));   // an adult propofol dose stood in a 3 year old's chat (2026-12-19)
       return doseFinder().then(function (find) {
-        return DB_HEAD + "\n" + names.map(function (n) { return dbDoseLine(n, words, child, find); }).join("\n") + "\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.";
+        var lines = names.map(function (n) { return dbDoseLine(n, words, child, find); }).filter(Boolean);
+        if (!lines.length) return "";
+        return DB_HEAD + "\n" + lines.join("\n") + "\n\nThe doses MaiK wrote below are not checked. Tap a drug name to confirm its dose in the Drug Database before giving it.";
       }).catch(function () { return ""; });
     } catch (e) { return Promise.resolve(""); }
   }
@@ -3374,12 +3378,56 @@
   // App section names are not medical terms: "PrepNucleus quiz on pharmacology" came back as "PrepNucleus is an NSAID" (iPhone 2026-12-23).
   var APP_WORDS = /\b(?:prep ?nucleus|stewardmd|steward md|maik|wardsynq|clinix|ophthalm[oó]s|tok[oó]s|anaesthetica|radioanatome)\b\s*:?\s*/gi;
   function appClean(q) { var c = String(q || "").replace(APP_WORDS, " ").replace(/\s+/g, " ").trim(); return c || String(q || ""); }
+  /* An exam MCQ with its options gets the model's answer alone: a dose list, a drug-safety card or a protocol page went on top of
+   * "In DIC following are seen except A) ... D)" and left no letter (iPhone bank run 2026-12-23). */
+  /* The question arrives with its line breaks flattened (appClean), so options are read in one pass: letters must run A, B, C in order,
+   * which keeps "B. P. 120/80" from counting. */
+  function mcqOptions(q) {
+    var re = /(?:^|\s)\(?([A-J])[).]\s+/g, m, hits = [];
+    q = String(q || "");
+    while ((m = re.exec(q))) { if (m[1].charCodeAt(0) - 65 === hits.length) hits.push({ k: m[1], at: m.index + m[0].length, from: m.index }); }
+    if (hits.length < 2) return null;
+    var o = {};
+    hits.forEach(function (h, i) { o[h.k] = q.slice(h.at, i + 1 < hits.length ? hits[i + 1].from : q.length).split(/\s*\n|\s+(?:Answer with|Reply with)\b/)[0].trim(); });
+    return o;
+  }
+  function mcqLayout(q, o) {
+    q = String(q || ""); var keys = Object.keys(o), m = q.match(/(?:^|\s)\(?A[).]\s+/);
+    if (!m) return q;
+    var stem = q.slice(0, m.index).trim(), lastOpt = o[keys[keys.length - 1]], lastAt = q.lastIndexOf(lastOpt), tail = lastAt >= 0 ? q.slice(lastAt + lastOpt.length).trim() : "";
+    return stem + "\n" + keys.map(function (k) { return k + ") " + o[k]; }).join("\n") + (tail ? "\n" + tail : "");
+  }
+  function optKey(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+  /* "D, Vitamin D." when Vitamin D is option F: the named option wins over the letter, only when exactly one option is named. */
+  function fixLetter(text, opts) {
+    if (!opts) return text;
+    var lines = String(text || "").split("\n");
+    for (var i = 0; i < Math.min(lines.length, 8); i++) {
+      var m = lines[i].match(/^(\W*)\(?([A-J])\b[).,:]?\s*(.*)$/);
+      if (!m) continue;
+      if (!opts[m[2]]) return text;
+      var said = optKey(m[3].replace(/^[-:]\s*/, "")), own = optKey(opts[m[2]]);
+      if (!said || own && (said.indexOf(own) === 0 || own.indexOf(said) === 0)) return text;
+      var hits = Object.keys(opts).filter(function (k) { var v = optKey(opts[k]); return v.length > 3 && (said === v || said.indexOf(v + " ") === 0 || (said.length > 3 && v.indexOf(said) === 0)); });
+      if (hits.length !== 1 || hits[0] === m[2]) return text;
+      var pos = m[1].length + (lines[i].charAt(m[1].length) === "(" ? 1 : 0);
+      lines[i] = lines[i].slice(0, pos) + hits[0] + lines[i].slice(pos + 1);
+      return lines.join("\n");
+    }
+    return text;
+  }
+
   function answer(pkg, opts, onDelta) {
     if (pkg && typeof pkg.question === "string") {
       var cq = appClean(pkg.question);
       if (cq !== pkg.question) { var cp = {}; for (var k in pkg) cp[k] = pkg[k]; cp.question = cq; pkg = cp; }
     }
     if (opts && opts._noCard) return answerBody(pkg, opts, onDelta);   // the second pass of one answer: the top line is already on it
+    var mo = !(opts && (opts.mode || opts.systemOverride)) && mcqOptions(pkg && pkg.question);
+    if (mo) { var mopts = {}, mk; for (mk in (opts || {})) mopts[mk] = opts[mk]; mopts._noCard = true; mopts.mode = "exam-mcq"; mopts._ungrounded = true; }
+    // One option per line: flattened options ("A) x B) y") scored 45% against 55% laid out (Mac, 85 bank MCQs).
+    if (mo) { var mq = mcqLayout(pkg.question, mo); if (mq !== pkg.question) { var mp = {}, mpk; for (mpk in pkg) mp[mpk] = pkg[mpk]; mp.question = mq; pkg = mp; } }
+    if (mo) return answerOnce(pkg, mopts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
     return drugSafety(pkg, opts).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
@@ -3720,7 +3768,7 @@
                 // A PERSONA mode (clinix-tutor, surgx-mentor): the cloud picks its prompt from
                 // opts.mode server-side; the local engine used to ignore mode and teach a student
                 // like a reference page. Text path only: an image question keeps the image prompts.
-                : (!images.length && opts && opts.mode && MODE_SYS[opts.mode]) ? MODE_SYS[opts.mode]
+                : (!images.length && modeSys(opts)) ? MODE_SYS[opts.mode]
                 // A greeting with no image: answer it as a greeting, not as a clinical question.
                 : (!images.length && isGreeting(pkg && pkg.question)) ? SYSTEM_GREET
                 // A pack can carry its own system prompt (registry-driven, like noThink).
@@ -3747,7 +3795,7 @@
         // token budget follows the words so a short answer cannot ramble and a detailed one is never
         // cut; images, persona modes (their own "two to five sentences"), greetings and overrides keep
         // their own prompts untouched.
-        if (!images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && !isGreeting(pkg && pkg.question)) {
+        if (!images.length && !(opts && (opts.systemOverride || modeSys(opts))) && !isGreeting(pkg && pkg.question)) {
           var depth = opts && opts.depth;
           if (heatLevel() >= 1) depth = "brief";   // hot phone: fewer tokens is the only lever JS has
           // About me: the doctor's saved preferences (home.js maikMeLine). Stable across a thread, so it
@@ -3922,7 +3970,7 @@
         if (!grounding && opts && opts._regen) text += "\n\n" + NOT_CHECKED;
         // A dose from memory is never shown as if it were checked. On the phone with the book switched off: "magnesium sulfate 4 g IV" for
         // asthma (the usual dose is 2 g), and no warning (2026-12-16).
-        else if (!grounding && !images.length && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
+        else if (!grounding && !images.length && !(opts && (opts.systemOverride || modeSys(opts))) && DOSE_FIG.test(text) && !VALUE_Q.test(String((pkg && pkg.question) || ""))) {   // a normal range is not a dose
           if (ragEligible(packId)) {   // book on, nothing found: same rule as the own-knowledge part of a checked answer, no unchecked dose on screen
             var _free = stripDoseLines(text);
             text = _free.text ? GENERAL_HEAD + "\n\n" + _free.text + "\n\n" + DOSE_OPEN : DOSE_LEFT_OUT;
@@ -3930,7 +3978,7 @@
         }
         // The book was linked but did not hold the fact (no-coverage re-ask, or a value question whose
         // value the book never states): the model answered from its own knowledge, so say so.
-        else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || (opts.mode && MODE_SYS[opts.mode]))) &&
+        else if (!grounding && !images.length && ragEligible(packId) && !(opts && (opts.systemOverride || modeSys(opts))) &&
                  ((opts && opts._ungrounded) || VALUE_Q.test(String((pkg && pkg.question) || "")))) text += "\n\n" + NOT_CHECKED;
         if (!quotedPassage) text = emphasize(tidyAnswer(text));
         if (hotStop) text += "\n\n" + HOT_NOTE;
@@ -5131,7 +5179,9 @@
     "- Doses and regimens are the clinician's responsibility: name the drug class and principle, and point to the local protocol for numbers.\n" +
     "- Never give advice about a real, identifiable patient; this is teaching and decision support, not care.\n" +
     "- Do not mention the AI provider, model or any internal detail.";
-  var MODE_SYS = { "clinix-tutor": TUTOR_SYS, "surgx-mentor": SURG_SYS };
+  /* "exam-mcq" sends no system prompt: on 85 phone bank MCQs the bare model scored 55%, the chat prompt 44%, the full chat path 27% (Mac, 2026-12-23). */
+  var MODE_SYS = { "clinix-tutor": TUTOR_SYS, "surgx-mentor": SURG_SYS, "exam-mcq": "" };
+  function modeSys(opts) { return !!(opts && opts.mode && Object.prototype.hasOwnProperty.call(MODE_SYS, opts.mode)); }
 
   /* ── shared guards (deterministic, no model) ── */
   var INDIC_RE = /[ऀ-ॿঀ-৿਀-੿઀-૿଀-୿஀-௿ఀ-౿ಀ-೿ഀ-ൿ]/;
@@ -5827,6 +5877,7 @@
     engine: function () { return _engine; }, engineFor: engineFor,
     lastDiag: lastDiag, formatDiag: formatDiag
   };
+  API._mcq = { options: mcqOptions, fixLetter: fixLetter, layout: mcqLayout };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   API.warmBook = warmBook;
   if (typeof API.answer === "function") {

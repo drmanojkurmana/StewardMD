@@ -164,3 +164,12 @@ test("child dose: a label's 'Pediatric Use' paragraph is not a dose (iPhone 2026
   const r = await D.answer("Ondansetron dose child 18 kg", deps("0.15 mg/kg IV, max 4 mg"));
   assert.match(r.text, /0\.15 mg\/kg/);
 });
+
+test("plain 'colistin' means the IV drug, not the oral sulphate (iPhone 2026-12-23)", async () => {
+  const names = ["Colistin Sulphate", "Colistimethate Sodium"];
+  const deps = { MEDAPI: {
+    searchCompositions: async (q) => ({ results: names.filter((n) => n.toLowerCase().startsWith(String(q).toLowerCase())).map((n) => ({ composition: n })) }),
+    structured: async (n) => ({ found: true, data: { gold: JSON.stringify({ dosage: [{ c: n === "Colistin Sulphate" ? "Bowel sterilization" : "Systemic gram-negative infection", d: "dose", r: "Adult" }] }) } }) } };
+  assert.match((await D.answer("Colistin dose", deps)).text, /Colistimethate/);
+  assert.match((await D.answer("Colistin sulphate dose", deps)).text, /Colistin Sulphate/);
+});

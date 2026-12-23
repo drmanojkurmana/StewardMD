@@ -426,7 +426,7 @@
     cml: "chronic myeloid leukaemia", ra: "rheumatoid arthritis", ca: "cancer", obg: "obstetrics gynaecology", ent: "ent", ortho: "orthopaedics", pharma: "pharmacology", gynae: "gynaecology", peds: "paediatrics",
     hypertension: "systemic hypertension", "rheumatic fever": "valvular rheumatic heart", "rheumatic heart disease": "valvular rheumatic heart", appendicitis: "appendix", preeclampsia: "hypertensive pregnancy", "pre eclampsia": "hypertensive pregnancy", eclampsia: "hypertensive pregnancy",
     hypokalemia: "potassium", hyperkalemia: "potassium", hyponatremia: "sodium", hypernatremia: "sodium", hypocalcemia: "calcium", hypercalcemia: "calcium" };
-  var FM_WEAK = /^(?:acut|chroni|diseas|disorder|syndrom|manageme|treatmen|medic|clinic|drug|approac|patien|diagnos|basic|advance|disease|general|and|the|with|for|from)/;
+  var FM_WEAK = /^(?:acut|chroni|diseas|disorder|syndrom|manageme|treatmen|medic|clinic|drug|approac|patien|diagnos|basic|advance|disease|general|and|the|with|for|from|examinat|spectru|finding|question|feature|sign|overview|review|types?)/
   var FM_BASIC = /^(?:anatomy|physiology|biochemistry|pathology|pharmacology|microbiology|community-medicine|forensic-medicine)$/;
   function fmNorm(t) { return String(t || "").toLowerCase().replace(/ae|\u00e6/g, "e").replace(/oe|\u0153/g, "e").replace(/tumour/g, "tumor").replace(/[^a-z0-9]+/g, " ").trim(); }
   function fmWords(q) {
@@ -463,7 +463,7 @@
       if (r.t.indexOf(" " + q[0]) === 0) sc += 1;               // the title opens with the topic
       sc += 1 / r.t.split(" ").length;                           // and says little else
       if (FM_BASIC.test(r.s) && !named) sc -= 1.5;
-      if (sc > bestS) { bestS = sc; best = { subject: r.s, module: r.m }; }
+      if (sc > bestS) { bestS = sc; best = Object.defineProperties({ subject: r.s, module: r.m }, { hits: { value: hit }, missing: { value: strong.length - known.length } }); }
     });
     return best;
   }
@@ -1821,7 +1821,10 @@
   function openQuery(opts) {
     var s = load(), hit = findModule(subjectsOf(s.exam), opts.query), all = [];
     // Outside the exam's own subjects when nothing there matches, or when a whole subject is named ("medical oncology").
-    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module && !any.sec)) hit = any; }
+    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module && !any.sec)) hit = any;
+      // A weak match in the exam's own courses loses to a fuller one elsewhere: on NEET-SS "biostatistics sensitivity" opened
+      // Gynaecological Oncology and "abdominal examination" a neurology module (iPhone 2026-12-23).
+      else if (any && any.module && hit.module && (any.hits > hit.hits || (any.hits === hit.hits && hit.missing > any.missing))) hit = any; }
     st.stack = [renderHome];
     if (!hit) { push(renderHome); return toast("No module matches \u201c" + String(opts.query).slice(0, 60) + "\u201d. Pick one from the list."); }
     if (!hit.module) return push(function () { renderSubject(hit.subject); });   // a whole subject: its module list
