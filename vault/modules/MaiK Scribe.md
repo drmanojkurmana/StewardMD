@@ -400,3 +400,8 @@ spent only on success. Charged seconds = max(client `durationMs`, audio bytes / 
 floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhausted`, which
 `reasoning.js` keeps distinct from the Pro-upsell 402 and `voice.js` / `opd-emr.js` explain in one
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
+- **Brand names for misheard medicines (2026-12-24):** `scribe-drugsuggest.js`, shown as "Check these drug names" after Stop. A word is
+  looked at only when it is not ordinary English (`data/scribe/ordinary-words.json`, words from the app's own text), not a known
+  medicine, and the text around it is prescribing. Names come from the drug database already downloaded to the phone
+  (`SMD_OFFLINEDB.query`); without that download nothing is shown. Suggest only: a pick changes the text sent for drafting, never the
+  recording. Off with `smd_scribe_clinical` = "off". Tests: `test/scribe-drugsuggest.test.mjs`, `test/opd-emr-scribe-clinical.test.mjs`.

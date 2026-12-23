@@ -2218,6 +2218,7 @@
     if (cmd === "scribe-review-edit") return scribeReviewEdit(arg);
     if (cmd === "scribe-review-acceptall") return scribeReviewAcceptAll();
     if (cmd === "scribe-drugfix-undo") return scribeDrugFixUndo(arg);
+    if (cmd === "scribe-drug-pick") return scribeDrugPick(arg);
     if (cmd === "scribe-rx-pad") return scribeRxToPad();
     if (cmd === "scribe-icd") return scribeIcdAccept(arg);
     if (cmd === "scribe-speaker") return scribeSpeakerFix(arg);
@@ -4561,6 +4562,10 @@
     var ticket = ++_refineSeq;
     _lastRefinedTranscript = transcript;
     var p = scribeSendPrep(transcript), pl = _deltaPrep(p, isFinal);
+    if (isFinal) scribeDrugSuggest(transcript).then(function (list) {
+      if (!list || transcript !== st.scribeDrugFixSrc) return;   // nothing to look in, or a newer transcript is on screen
+      st.scribeDrugHints = list; paint();
+    });
     if (!pl.delta) _lastFullRefined = transcript;          // this send reads the whole transcript
     if (pl.delta && !pl.text.trim()) { _unsendScribeSec(); finishProcessing(); return; }
     return G.SMD_AI.extract(pl.text, "opd-scribe", p.opts).then(function (r) {
@@ -4951,11 +4956,41 @@
             return rows;
           });
         }
-      }).then(function (list) {
-        if (src !== (st.scribeDrugFixSrc || src)) return;      // a newer transcript is already on screen
-        st.scribeDrugHints = list; paint();
       });
     }).catch(function () {});
+  }
+  // PURE: put each name the doctor picked where the word was heard. Whole words only. Exposed for tests.
+  function _drugPickText(text, picked) {
+    return Object.keys(picked || {}).reduce(function (t, from) {
+      if (picked[from] === from || !/^[A-Za-z][A-Za-z'-]*$/.test(from)) return t;
+      return t.replace(new RegExp("(^|[^A-Za-z'-])" + from + "(?![A-Za-z'-])", "gi"), function (m, before) { return before + picked[from]; });
+    }, String(text == null ? "" : text));
+  }
+  // arg "row:option" picks a name, "row:keep" leaves the word as heard, "row:undo" takes the choice back.
+  function scribeDrugPick(arg) {
+    var a = String(arg).split(":"), h = (st.scribeDrugHints || [])[+a[0]]; if (!h) return;
+    var P = st.scribeDrugPicked = st.scribeDrugPicked || {}, was = P[h.from];
+    if (a[1] === "undo") delete P[h.from]; else P[h.from] = a[1] === "keep" ? h.from : h.options[+a[1]];
+    var changed = (was || h.from) !== (P[h.from] || h.from), src = st.scribeDrugFixSrc || _lastFullTranscript || st.voiceTranscript || "";
+    if (!changed || !src) { paint(); return; }
+    _lastRefinedTranscript = ""; _lastFullRefined = "";
+    _finishPending = true; st.voiceProcessing = true; paint(); doRefine(src);
+  }
+  function drugHintPanel(st) {
+    var P = st.scribeDrugPicked || {}, done = {};
+    (st.scribeDrugFixes || []).forEach(function (c) { if (c) done[String(c.from).toLowerCase()] = 1; });
+    var rows = (st.scribeDrugHints || []).map(function (h, i) {
+      if (done[String(h.from).toLowerCase()]) return "";
+      var p = P[h.from], word = esc(h.from);
+      if (p) return '<div class="oe-ai-row"><div class="oe-ai-main"><div class="oe-ai-label">' + (p === h.from ? word : word + " " + ms("arrow_forward") + " " + esc(p)) + '</div><div class="oe-ai-why">' +
+        (p === h.from ? "Kept as heard." : "You chose this name.") + '</div></div><button type="button" class="oe-dh-opt" data-oe-act="scribe-drug-pick:' + i + ':undo" aria-label="Change ' + word + '">Change</button></div>';
+      return '<div class="oe-ai-row oe-dh-row"><div class="oe-ai-main"><div class="oe-ai-label">Heard "' + word + '"</div><div class="oe-dh-opts" role="group" aria-label="Names that sound like ' + word + '">' +
+        h.options.map(function (o, j) { return '<button type="button" class="oe-dh-opt" data-oe-act="scribe-drug-pick:' + i + ":" + j + '">' + esc(o) + "</button>"; }).join("") +
+        '<button type="button" class="oe-dh-opt keep" data-oe-act="scribe-drug-pick:' + i + ':keep">Keep as heard</button></div></div></div>';
+    }).join("");
+    if (!rows) return "";
+    return '<section class="oe-ai-panel oe-scx"><h3 class="oe-h3">' + ms("medication") + "Check these drug names</h3>" + rows +
+      '<div class="oe-ai-disc">' + ms("info") + "<span>These words are not in the drug list. The names only sound similar, and the right one may be missing. MaiK re-drafts the note when you choose.</span></div></section>";
   }
   // Toggle one correction off (or back on) and re-draft the note from the same transcript, so Undo
   // actually changes the draft rather than only the label. Doctor-initiated, so failures speak up.
@@ -5256,6 +5291,7 @@
         out.text = _drugFixText(transcript, st.scribeDrugFixes, st.scribeDrugFixUndone);
       } catch (e) { st.scribeDrugFixes = []; }
     }
+    out.text = _drugPickText(out.text, st.scribeDrugPicked);
     if (G.SMD_SCRIBETPL && G.SMD_SCRIBETPL.get) {
       var sp = _specialtyPrompt(G.SMD_SCRIBETPL.get(scribeSpecialtyId()));
       if (sp) out.opts.specialtyPrompt = sp;        // SMD_AI.extract merges an options OBJECT into the body as-is
@@ -5266,7 +5302,7 @@
   // All the clinical panels in one slot, safety first (it is the one a doctor must not scroll past).
   function scribeClinicalPanels(st) {
     if (!scribeClinicalOn()) return "";
-    return safetyPanel(st) + scribeRxPanel(st) + scribeIcdPanel(st) + drugFixPanel(st);
+    return safetyPanel(st) + scribeRxPanel(st) + scribeIcdPanel(st) + drugHintPanel(st) + drugFixPanel(st);
   }
 
   // ---- Item 15: correction feedback log (localStorage, capped ring buffer, NO transcript/audio/PHI) --
@@ -5614,6 +5650,6 @@
   // support/debug screen) can read or wipe it without reaching into OPDEMR internals.
   G.SMD_SCRIBE_FEEDBACK = { list: scribeFeedbackRead, clear: function () { scribeFeedbackWrite([]); } };
 
-  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink };
-  if (typeof module !== "undefined" && module.exports) module.exports = { kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _inferHistory: _inferHistory, _voiceCoerce: voiceCoerce, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink };
+  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugPickText: _drugPickText, _drugSuggest: scribeDrugSuggest, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink };
+  if (typeof module !== "undefined" && module.exports) module.exports = { kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugPickText: _drugPickText, _drugSuggest: scribeDrugSuggest, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _inferHistory: _inferHistory, _voiceCoerce: voiceCoerce, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink };
 })();

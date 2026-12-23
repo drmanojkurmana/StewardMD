@@ -450,3 +450,38 @@ test("no emoji, no em dash anywhere in the new app-facing strings", () => {
   assert.ok(!NO_EMOJI.test(html), "emoji found");
   assert.ok(!NO_EMDASH.test(html), "em dash found");
 });
+
+// ================= brand names suggested for a misheard medicine ======================
+const HINTS = [{ from: "Wollinie", index: 6, options: ["Volini", "Valine", "Warline"] }];
+test("drug hints: every option is a button of equal weight, with a way to keep the word", () => {
+  const html = load()._render(assessState({ scribeDrugHints: HINTS }));
+  assert.match(html, /Check these drug names/); assert.match(html, /Heard "Wollinie"/);
+  for (const k of ["0:0", "0:1", "0:2", "0:keep"]) assert.ok(html.includes('data-oe-act="scribe-drug-pick:' + k + '"'), k);
+  assert.ok(!NO_EMDASH.test(html.slice(html.indexOf("Check these drug names"), html.indexOf("when you choose"))));
+});
+test("drug hints: a choice is shown with a way back, and a word already corrected is not asked about", () => {
+  const picked = load()._render(assessState({ scribeDrugHints: HINTS, scribeDrugPicked: { Wollinie: "Volini" } }));
+  assert.match(picked, /You chose this name/); assert.match(picked, /scribe-drug-pick:0:undo/); assert.ok(!picked.includes("scribe-drug-pick:0:1"));
+  assert.match(load()._render(assessState({ scribeDrugHints: HINTS, scribeDrugPicked: { Wollinie: "Wollinie" } })), /Kept as heard/);
+  assert.ok(!load()._render(assessState({ scribeDrugHints: HINTS, scribeDrugFixes: [{ from: "wollinie", to: "X", index: 0 }] })).includes("Check these drug names"));
+  assert.ok(!off()._render(assessState({ scribeDrugHints: HINTS })).includes("Check these drug names"), "off with the clinical flag");
+});
+test("drug hints: only whole words change, everywhere they were said, and keeping changes nothing", () => {
+  const f = load()._drugPickText;
+  assert.equal(f("Apply Wollinie, then wollinie gel. Wollinies stay.", { Wollinie: "Volini" }), "Apply Volini, then Volini gel. Wollinies stay.");
+  assert.equal(f("Apply Wollinie", { Wollinie: "Wollinie" }), "Apply Wollinie");
+  assert.equal(f("Apply Wollinie", undefined), "Apply Wollinie");
+  assert.equal(f("Take Xy", { "Xy": "$& $1" }), "Take $& $1", "a name is text, never a pattern");
+});
+test("drug hints: found through the drug database on the phone, and silent without it", async () => {
+  const words = JSON.parse(readFileSync(new URL("../data/scribe/ordinary-words.json", import.meta.url), "utf8")), asked = [];
+  const db = { installed: () => true, query: async (sql, vals) => { asked.push(vals); return [{ w: "Volini", n: 9, st: 0, fm: 1 }, { w: "Valine", n: 1, st: 0, fm: 0 }]; } };
+  const extra = { SMD_SCRIBEDRUGSUGGEST: require("../scribe-drugsuggest.js"), SMD_CONTENT: { fetchJSON: async (u) => (u === "/data/scribe/ordinary-words.json" ? words : null) }, MEDDRUGS: { _list: [{ generic: "Metformin", brands: ["Glycomet"] }] } };
+  const text = "Apply Wollinie gel twice daily and take Glycomet tablet, bilirubin is normal";
+  const out = await load(null, { ...extra, SMD_OFFLINEDB: db })._drugSuggest(text);
+  assert.deepEqual(out.map((h) => [h.from, h.options[0]]), [["Wollinie", "Volini"]]);
+  assert.equal(asked.length, 1, "one word is looked up; known medicines and ordinary words are not");
+  assert.ok(!JSON.stringify(asked).includes("Wollinie"), "the word itself is not even in the query");
+  assert.equal(await load(null, { ...extra, SMD_OFFLINEDB: { installed: () => false } })._drugSuggest(text), undefined);
+  assert.equal(await load(null, { ...extra, SMD_OFFLINEDB: { ...db, query: async () => { throw new Error("locked"); } } })._drugSuggest(text), undefined, "a database error shows nothing");
+});
