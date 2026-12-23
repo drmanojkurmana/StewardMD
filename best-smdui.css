@@ -483,3 +483,1022 @@ html body #sknxRoot#sknxRoot .sknx-refer{
   gap:var(--smd-space-8); margin-bottom:var(--smd-space-12);
   padding:var(--smd-space-12); border-radius:var(--smd-radius-card);
 }
+
+/* =====================================================================
+   P14 — FollowCare (window.FollowCare.open, JS-injected #fc-style)
+   Measurement only. No colour/theme/function change.
+   HARD SCOPE: every rule under .fc-ov .fc-sheet.fcui2 (the live shell;
+   fcui2 flag def:true). The injected sheet is appended to <head> at
+   first open, so specificity — not order — must win. !important mirrors
+   incumbent !important only (.fc-cc, .fc-q-actions .fc-btn,
+   .fc-q-settings, .mai-hero, dark .fc-row radius, .fc-maitri-actions).
+   Inline style="" spacing in followcare.js markup cannot be reached
+   from here — flagged for parent, not faked.
+   ===================================================================== */
+
+/* ---- Header: 48px close target, title on scale, 16px margin ---- */
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-hd{
+  grid-template-columns:var(--smd-touch) minmax(0,1fr) var(--smd-touch);
+  gap:var(--smd-space-8);
+  padding:calc(var(--smd-space-8) + env(safe-area-inset-top,0px))
+          var(--smd-margin-screen) var(--smd-space-8);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-hd-title b{ font-size:17px; line-height:22px; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-hd-title small{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-hd .fc-x{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch); padding:0;
+}
+
+/* ---- Body: one 16px margin (was 20/18/24), section rhythm 24/8 ---- */
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-bd{
+  padding:var(--smd-space-16) var(--smd-margin-screen)
+          calc(var(--smd-space-24) + env(safe-area-inset-bottom,0px));
+}
+@media (min-width:700px){
+  html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-bd{
+    padding-left:max(var(--smd-space-24),env(safe-area-inset-left,0px),calc((100vw - 960px)/2));
+    padding-right:max(var(--smd-space-24),env(safe-area-inset-right,0px),calc((100vw - 960px)/2));
+  }
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-sect{
+  margin:var(--smd-space-24) 0 var(--smd-space-8); padding:0;
+  font-size:15px; line-height:20px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-empty{
+  padding:var(--smd-space-32) var(--smd-space-16);
+  font-size:15px; line-height:22px;
+}
+
+/* ---- Dashboard intro / metrics / summary pills ---- */
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-q-intro{ margin:var(--smd-space-4) 0 var(--smd-space-16); }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-q-eyebrow{
+  margin-bottom:var(--smd-space-8); font-size:12px; line-height:16px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-q-intro h2{ font-size:28px; line-height:34px; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-q-intro p{
+  margin:var(--smd-space-8) 0 0; font-size:15px; line-height:22px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-q-metrics{
+  gap:var(--smd-grid-gutter); margin-bottom:var(--smd-card-gap);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-cc{
+  padding:var(--smd-space-12) !important; border-radius:var(--smd-radius-card) !important;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-cc-n{ font-size:22px; line-height:28px; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-cc-l{
+  margin-top:var(--smd-space-4); font-size:12px; line-height:16px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-sum{
+  gap:var(--smd-chip-gap); margin:var(--smd-space-12) 0 var(--smd-space-4);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-pill{
+  padding:var(--smd-space-4) var(--smd-space-12);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-q-actions{
+  gap:var(--smd-grid-gutter); margin:var(--smd-space-12) 0 var(--smd-space-4);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-q-actions .fc-btn{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:0 var(--smd-space-12) !important; line-height:20px !important;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-q-settings{
+  min-height:var(--smd-touch); margin:var(--smd-space-8) 0 0 !important;
+}
+
+/* ---- Buttons / rows / action grid ---- */
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-16);
+  border-radius:var(--smd-radius-control); font-size:15px; line-height:20px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-row{ min-height:56px; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-row .fc-badge{
+  width:40px; height:40px; flex:0 0 40px; margin-left:0;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-row .fc-meta{ padding:var(--smd-space-12); }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-row .fc-meta .fc-t{
+  gap:var(--smd-space-8); font-size:15px; line-height:20px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-row .fc-meta .fc-s{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-status{
+  padding:var(--smd-space-4) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-actgrid{ gap:var(--smd-grid-gutter); }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-act{
+  gap:var(--smd-space-8); min-height:88px;
+  padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-act .fc-al{ font-size:15px; line-height:20px; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-act .fc-soon{
+  padding:var(--smd-space-4) var(--smd-space-8);
+  border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px;
+}
+
+/* ---- Forms (enroll/settings): label 8, field gap 16, inputs 48/r12 ---- */
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-field{ margin-bottom:var(--smd-space-16); }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-field label{
+  margin-bottom:var(--smd-space-8); font-size:13px; line-height:16px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-field input:not([type=checkbox]):not([type=radio]),
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-field select,
+html body .fc-ov.fc-ov .fc-sheet.fcui2 input:not([type=checkbox]):not([type=radio]),
+html body .fc-ov.fc-ov .fc-sheet.fcui2 select{
+  height:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0 var(--smd-space-12); border-radius:var(--smd-radius-control);
+  font-size:16px; line-height:22px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-ta,
+html body .fc-ov.fc-ov .fc-sheet.fcui2 textarea{
+  padding:var(--smd-space-12); border-radius:var(--smd-radius-control);
+  font-size:16px; line-height:22px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-err{
+  margin-top:var(--smd-space-4); font-size:13px; line-height:18px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-chk{
+  gap:var(--smd-space-8); min-height:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-4); font-size:15px; line-height:22px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-tmpl{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  margin:0 var(--smd-space-8) var(--smd-space-8) 0;
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:18px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-link{
+  padding:var(--smd-space-12); margin-top:var(--smd-space-12);
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-ai-draft{
+  padding:var(--smd-space-8) var(--smd-space-12); margin:var(--smd-space-8) 0;
+  border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px;
+}
+
+/* ---- Timeline / messages / hero ---- */
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-tl{ padding-left:var(--smd-space-4); margin:var(--smd-space-8) 0 0; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-tl .fc-ev{
+  padding:var(--smd-space-12) var(--smd-space-12) var(--smd-space-12) var(--smd-space-24);
+  margin-bottom:var(--smd-space-8); border-radius:var(--smd-radius-inner);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-tl .fc-ev .fc-d{ font-size:15px; line-height:20px; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-tl .fc-ev .fc-r{ font-size:13px; line-height:18px; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-cm{
+  padding:var(--smd-space-12); margin-bottom:var(--smd-space-8);
+  border-radius:var(--smd-radius-inner);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-cm .fc-cm-h{
+  gap:var(--smd-space-8); font-size:13px; line-height:18px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-cm .fc-cm-b{
+  margin-top:var(--smd-space-4); font-size:15px; line-height:22px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-cm .fc-cm-st{ font-size:12px; line-height:16px; }
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-hero2{
+  gap:var(--smd-space-16); margin:var(--smd-space-8) 0 var(--smd-space-16);
+  padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .mai-hero{
+  margin:0 0 var(--smd-space-16); padding:var(--smd-space-16) !important;
+  border-radius:var(--smd-radius-sheet) !important;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-maitri-actions{
+  gap:var(--smd-grid-gutter); margin-top:var(--smd-space-12);
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-maitri-actions .fc-btn{
+  min-height:var(--smd-touch);
+  padding:0 var(--smd-space-8) !important;
+  font-size:13px !important; line-height:18px !important;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-maitri-status{
+  gap:var(--smd-space-8); padding:var(--smd-space-12);
+  margin-bottom:var(--smd-space-16); border-radius:var(--smd-radius-card);
+  font-size:13px; line-height:18px;
+}
+html body .fc-ov.fc-ov .fc-sheet.fcui2 .fc-maitri-section{
+  gap:var(--smd-space-8); margin:var(--smd-space-24) 0 var(--smd-space-8);
+  font-size:15px; line-height:20px;
+}
+
+/* BEST SMDUI P15 — CliniX (#clinixRoot, .cx-*/.cxh-*/.cxhs-*).
+   Measurement only: spacing/radius/type/touch. No colour/background/shadow.
+   Audit (clinix.css+clinix-habit.css+clinix-sounds.css, 1404 rules):
+   351 off-scale spacing values (pad14 x74, pad10 x39, gap10 x32, mar14 x22),
+   32 off-family radii, fractional type 13.5/12.5/14.5/11.5, back/close 40px,
+   chips/mode 40px, prac chips 38px. --cx-r/--cx-r-ctl already 16/12.
+   Grouped .cx-pn rows keep radius 0 (group card owns the corner). */
+html body #clinixRoot#clinixRoot{ --cx-r:var(--smd-radius-card); --cx-r-ctl:var(--smd-radius-inner); }
+html body #clinixRoot#clinixRoot .cx-scroll{ padding-bottom:calc(var(--smd-space-32) + env(safe-area-inset-bottom,0px)); }
+
+/* Header: 16 margin, 48 targets, title 17/22 sub 13/18 */
+html body #clinixRoot#clinixRoot .cx-head{
+  gap:var(--smd-space-12);
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8)) var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #clinixRoot#clinixRoot .cx-back,
+html body #clinixRoot#clinixRoot .cx-close{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  border-radius:var(--smd-radius-inner);
+}
+html body #clinixRoot#clinixRoot .cx-head-title{ font-size:17px; line-height:22px; }
+html body #clinixRoot#clinixRoot .cx-head-sub{ margin-top:var(--smd-space-2); font-size:13px; line-height:18px; }
+
+/* Sections: margin 16, heading air 24/8, section type on scale */
+html body #clinixRoot#clinixRoot .cx-sec{ padding:var(--smd-section-gap) var(--smd-margin-screen) 0; }
+html body #clinixRoot#clinixRoot .cx-sec-h{ margin:var(--smd-section-gap) var(--smd-margin-screen) var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #clinixRoot#clinixRoot .cx-sec .cx-sec-h{ margin:0 0 var(--smd-space-8); }
+html body #clinixRoot#clinixRoot.cx-pn .cx-sec-h{ font-size:22px; line-height:28px; margin:var(--smd-section-gap) var(--smd-margin-screen) var(--smd-space-8); }
+html body #clinixRoot#clinixRoot.cx-pn .cx-sec .cx-sec-h{ margin:0 0 var(--smd-space-8); }
+html body #clinixRoot#clinixRoot .cx-station .cx-sec-h{ margin:var(--smd-section-gap) 0 var(--smd-space-8); }
+
+/* Rows: list row 56, side pad 16, icon gap 12, type 15/13 */
+html body #clinixRoot#clinixRoot .cx-rows{ gap:var(--smd-card-gap); }
+html body #clinixRoot#clinixRoot .cx-rows--pad{ padding:var(--smd-space-12) var(--smd-margin-screen) 0; }
+html body #clinixRoot#clinixRoot .cx-row{
+  min-height:56px; gap:var(--smd-space-12);
+  padding:var(--smd-space-12) var(--smd-card-pad);
+  border-radius:var(--smd-radius-card); font-size:15px; line-height:22px;
+}
+html body #clinixRoot#clinixRoot.cx-pn .cx-rows{ gap:0; border-radius:var(--smd-radius-card); }
+html body #clinixRoot#clinixRoot.cx-pn .cx-row{ min-height:56px; padding:var(--smd-space-8) var(--smd-card-pad); gap:var(--smd-space-12); border-radius:0; }
+html body #clinixRoot#clinixRoot .cx-row-t{ font-size:15px; line-height:22px; }
+html body #clinixRoot#clinixRoot .cx-row-s{ font-size:13px; line-height:18px; }
+html body #clinixRoot#clinixRoot .cx-row-meta{ font-size:12px; line-height:16px; }
+html body #clinixRoot#clinixRoot.cx-pn .cx-row-ic{ width:40px; height:40px; border-radius:var(--smd-radius-inner); }
+
+/* Cards / callouts: pad 16, radius 16 (inner 12), card gap 12 */
+html body #clinixRoot#clinixRoot .cx-body{ font-size:15px; line-height:22px; margin:0 0 var(--smd-space-12); }
+html body #clinixRoot#clinixRoot .cx-body--em,
+html body #clinixRoot#clinixRoot .cx-fb,
+html body #clinixRoot#clinixRoot .cx-card-diag{
+  margin:var(--smd-card-gap) 0; padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+}
+html body #clinixRoot#clinixRoot .cx-notice,
+html body #clinixRoot#clinixRoot .cx-task{
+  gap:var(--smd-space-8); margin:var(--smd-card-gap) var(--smd-margin-screen) 0;
+  padding:var(--smd-card-pad); border-radius:var(--smd-radius-card);
+  font-size:13px; line-height:18px;
+}
+html body #clinixRoot#clinixRoot .cx-score{ margin:var(--smd-space-16) var(--smd-margin-screen) 0; padding:var(--smd-space-24); border-radius:var(--smd-radius-card); }
+html body #clinixRoot#clinixRoot .cx-result{ margin-top:var(--smd-space-16); padding:var(--smd-card-pad); border-radius:var(--smd-radius-card); }
+html body #clinixRoot#clinixRoot .cx-media{ margin:0 0 var(--smd-space-12); border-radius:var(--smd-radius-card); }
+html body #clinixRoot#clinixRoot .cx-tablewrap{ margin:var(--smd-space-4) 0 var(--smd-space-12); border-radius:var(--smd-radius-inner); }
+html body #clinixRoot#clinixRoot .cx-table{ font-size:13px; line-height:18px; }
+html body #clinixRoot#clinixRoot .cx-table th,
+html body #clinixRoot#clinixRoot .cx-table td{ padding:var(--smd-space-8) var(--smd-space-12); }
+
+/* Buttons/chips/inputs: 48 hit, pill chips, input 48/r12, 16px input type */
+html body #clinixRoot#clinixRoot .cx-btn{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-20);
+  border-radius:var(--smd-radius-pill); font-size:15px; line-height:20px;
+}
+html body #clinixRoot#clinixRoot .cx-chips{ gap:var(--smd-chip-gap); padding:var(--smd-space-8) 0 var(--smd-space-4); }
+html body #clinixRoot#clinixRoot .cx-chip,
+html body #clinixRoot#clinixRoot .cx-chips-toggle,
+html body #clinixRoot#clinixRoot .cx-mode-btn,
+html body #clinixRoot#clinixRoot .cx-exam-mode-tab,
+html body #clinixRoot#clinixRoot .cx-prac-filter-chip,
+html body #clinixRoot#clinixRoot .cxh-chip,
+html body #clinixRoot#clinixRoot .cxhs-chip{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-12);
+  gap:var(--smd-space-4); border-radius:var(--smd-radius-pill);
+  font-size:13px; line-height:16px;
+}
+html body #clinixRoot#clinixRoot .cxhs-seg button{ min-height:var(--smd-touch); border-radius:var(--smd-radius-pill); }
+html body #clinixRoot#clinixRoot .cx-input{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+html body #clinixRoot#clinixRoot .cx-voice-btn,
+html body #clinixRoot#clinixRoot .cx-prac-arrow-btn{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+}
+html body #clinixRoot#clinixRoot .cx-prac-back-list-btn,
+html body #clinixRoot#clinixRoot .cx-prac-viva-toggle,
+html body #clinixRoot#clinixRoot .cx-prac-nav-btn,
+html body #clinixRoot#clinixRoot .cx-prac-grade-btn,
+html body #clinixRoot#clinixRoot .cx-redraw-btn{ min-height:var(--smd-touch); }
+
+/* Empty/loading state: margin 16, type on scale */
+html body #clinixRoot#clinixRoot .cx-state{ padding:var(--smd-space-48) var(--smd-margin-screen); gap:var(--smd-space-8); }
+html body #clinixRoot#clinixRoot .cx-state-title{ font-size:17px; line-height:22px; }
+html body #clinixRoot#clinixRoot .cx-state-msg{ font-size:13px; line-height:18px; }
+html body #clinixRoot#clinixRoot .cx-state .cx-btn{ margin-top:var(--smd-space-12); }
+
+/* BEST SMDUI P16 — SurgX (#surgxRoot, .sgx-*). Measurement only.
+   Audit (surgx.css, 489 rules): 165 off-scale spacing values
+   (pad14 x20, pad10/15/11/18/13, gap7/14/10), 28 off-family radii
+   (20 x10, 10 x5, 9/7/8/14/28), blanket button/chip/tab min-height 38,
+   sec/row/opt/btn 46, hbtn/hero-close 40, secbtn 40. Type mostly on scale.
+   Grouped .sgx-secs/.sgx-notesec rows keep radius 0; note fields stay
+   borderless (radius 0) by design — only their spacing is normalised. */
+html body #surgxRoot#surgxRoot{ --sgx-r:var(--smd-radius-card); --sgx-r-ctl:var(--smd-radius-inner); }
+html body #surgxRoot#surgxRoot .sgx-scroll{ padding-bottom:calc(var(--smd-space-32) + env(safe-area-inset-bottom,0px)); }
+
+/* Header/tabs: 16 margin, 48 targets */
+html body #surgxRoot#surgxRoot .sgx-head{
+  gap:var(--smd-space-8);
+  padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-8)) var(--smd-margin-screen) var(--smd-space-8);
+}
+html body #surgxRoot#surgxRoot .sgx-hbtn,
+html body #surgxRoot#surgxRoot .sgx-hero-close{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+}
+html body #surgxRoot#surgxRoot .sgx-tabs{ gap:var(--smd-space-16); padding:0 var(--smd-margin-screen); }
+html body #surgxRoot#surgxRoot .sgx-tab{ min-height:var(--smd-touch); padding:var(--smd-space-12) 0; font-size:15px; line-height:20px; }
+
+/* Hero: margin 16, on-scale air (mark size is brand, untouched) */
+html body #surgxRoot#surgxRoot .sgx-hero{ padding:calc(env(safe-area-inset-top,0px) + var(--smd-space-64)) var(--smd-margin-screen) var(--smd-space-8); }
+html body #surgxRoot#surgxRoot .sgx-hero-tag{ margin-top:var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #surgxRoot#surgxRoot .sgx-hero-note{ margin-top:var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #surgxRoot#surgxRoot .sgx-hero-eyebrow{ margin-top:var(--smd-space-12); }
+
+/* Sections/cards/rows: card pad 16, radius 16, gap 12, row 56 */
+html body #surgxRoot#surgxRoot .sgx-seclabel{ margin:var(--smd-section-gap) var(--smd-space-4) var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #surgxRoot#surgxRoot .sgx-hero + .sgx-wrap .sgx-seclabel{ margin:var(--smd-section-gap) var(--smd-space-4) var(--smd-space-8); }
+html body #surgxRoot#surgxRoot .sgx-sec,
+html body #surgxRoot#surgxRoot .sgx-card{
+  gap:var(--smd-space-12); padding:var(--smd-card-pad);
+  margin-bottom:var(--smd-card-gap); border-radius:var(--smd-radius-card);
+}
+html body #surgxRoot#surgxRoot .sgx-card h4{ margin:0 0 var(--smd-space-8); font-size:16px; line-height:22px; }
+html body #surgxRoot#surgxRoot .sgx-row,
+html body #surgxRoot#surgxRoot .sgx-opt{
+  min-height:56px; gap:var(--smd-space-12);
+  padding:var(--smd-space-12) var(--smd-card-pad);
+  margin-bottom:var(--smd-card-gap); border-radius:var(--smd-radius-card);
+  font-size:15px; line-height:22px;
+}
+html body #surgxRoot#surgxRoot .sgx-secs{ border-radius:var(--smd-radius-card); }
+html body #surgxRoot#surgxRoot .sgx-secs .sgx-sec{ min-height:56px; margin:0; padding:var(--smd-space-12) var(--smd-card-pad); gap:var(--smd-space-12); border-radius:0; }
+html body #surgxRoot#surgxRoot .sgx-sec .ico{ width:40px; height:40px; border-radius:var(--smd-radius-inner); }
+html body #surgxRoot#surgxRoot .sgx-headline{ padding:var(--smd-card-pad); margin-bottom:var(--smd-card-gap); border-radius:var(--smd-radius-card); }
+html body #surgxRoot#surgxRoot .sgx-empty{ padding:var(--smd-card-pad); margin-bottom:var(--smd-space-8); border-radius:var(--smd-radius-inner); font-size:13px; line-height:18px; }
+
+/* Buttons/chips: 48 hit, pill, chip gap 8 */
+html body #surgxRoot#surgxRoot button,
+html body #surgxRoot#surgxRoot .sgx-chip{ min-height:var(--smd-touch); }
+html body #surgxRoot#surgxRoot .sgx-btn{
+  min-height:var(--smd-touch); gap:var(--smd-space-8);
+  padding:0 var(--smd-space-20); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+html body #surgxRoot#surgxRoot .sgx-btnrow{ gap:var(--smd-space-8); margin-top:var(--smd-space-12); }
+html body #surgxRoot#surgxRoot .sgx-chips{ gap:var(--smd-chip-gap); }
+html body #surgxRoot#surgxRoot .sgx-chip{ padding:0 var(--smd-space-12); border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px; }
+html body #surgxRoot#surgxRoot .sgx-choice .sgx-chip,
+html body #surgxRoot#surgxRoot .sgx-spec .sgx-chip{ min-height:var(--smd-touch); border-radius:var(--smd-radius-inner); }
+html body #surgxRoot#surgxRoot .sgx-secnav{ gap:var(--smd-space-8); padding:var(--smd-space-12) var(--smd-margin-screen); }
+html body #surgxRoot#surgxRoot .sgx-secbtn{ min-height:var(--smd-touch); gap:var(--smd-space-8); padding:0 var(--smd-space-12) 0 var(--smd-space-8); border-radius:var(--smd-radius-pill); }
+html body #surgxRoot#surgxRoot .sgx-sticky .sgx-btn,
+html body #surgxRoot#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn,
+html body #surgxRoot#surgxRoot .sgx-previewcard .sgx-btn{ min-height:var(--smd-touch); padding:0 var(--smd-space-20); font-size:15px; line-height:20px; }
+
+/* Forms: field gap 16, label gap 8, input 48/r12/16px type */
+html body #surgxRoot#surgxRoot .sgx-fld{ margin-bottom:var(--smd-space-16); }
+html body #surgxRoot#surgxRoot .sgx-fld label{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-8); font-size:13px; line-height:16px; }
+html body #surgxRoot#surgxRoot .sgx-fld .help{ margin:var(--smd-space-4) 0; font-size:13px; line-height:18px; }
+html body #surgxRoot#surgxRoot .sgx-fld input,
+html body #surgxRoot#surgxRoot .sgx-fld textarea{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+/* Note editor: grouped card radius 16 (was 20), fields pad 16, borderless kept */
+html body #surgxRoot#surgxRoot .sgx-notewrap .sgx-card{ border-radius:var(--smd-radius-card); }
+html body #surgxRoot#surgxRoot .sgx-notesec .sgx-fld{ padding:var(--smd-space-12) var(--smd-card-pad); }
+html body #surgxRoot#surgxRoot .sgx-notesec .sgx-fld:first-of-type{ border-radius:var(--smd-radius-card) var(--smd-radius-card) 0 0; }
+html body #surgxRoot#surgxRoot .sgx-notesec .sgx-fld:last-of-type{ border-radius:0 0 var(--smd-radius-card) var(--smd-radius-card); }
+html body #surgxRoot#surgxRoot .sgx-notesec .sgx-fld:only-of-type{ border-radius:var(--smd-radius-card); }
+html body #surgxRoot#surgxRoot .sgx-notewrap .sgx-chip{ min-height:var(--smd-touch); padding:0 var(--smd-space-16); }
+html body #surgxRoot#surgxRoot .sgx-state .sgx-btn{ margin-top:var(--smd-space-16); }
+
+/* BEST SMDUI P17 — Settings/More (#sbrSettings .sv2-*/.sbr-* + #sbMenu drawer).
+   Measurement only. Audit (settings-ui.css+settings-v2.css 671 rules +
+   sidebar-redesign.js injectCSS 213 rules): known 131 off-scale spacing /
+   37 radii; recount 181+52 spacing values, 38+13 radii, 458 !important
+   decls in the two sheets — mirrored below ONLY where incumbent is
+   !important (sv2-apple card radius 26, iPad pane wrap padding).
+   Default look is sv2-apple (smd_settings_look!=classic): card r26,
+   row pad 10px 20px 10px 18px, group margin 34, gh/foot inset 20.
+   Switch/avatar/tile glyphs keep visual size; row 56 carries the hit. */
+html body #sbrSettings#sbrSettings.sv2 .sv2-nav{ height:56px; padding:0 var(--smd-space-64); }
+html body #sbrSettings#sbrSettings.sv2 .sv2-nav-t{ font-size:17px; line-height:22px; }
+html body #sbrSettings#sbrSettings.sv2 .sbr-round-back{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+}
+html body #sbrSettings#sbrSettings.sv2 .sv2-search{
+  padding:0 max(var(--smd-margin-screen),env(safe-area-inset-right,0px)) var(--smd-space-8)
+          max(var(--smd-margin-screen),env(safe-area-inset-left,0px));
+}
+html body #sbrSettings#sbrSettings.sv2 .sv2-search input{
+  height:var(--smd-touch); padding:0 var(--smd-space-12) 0 var(--smd-space-40);
+  border-radius:var(--smd-radius-pill); font-size:16px; line-height:22px;
+}
+html body #sbrSettings#sbrSettings.sv2 .sv2-body{
+  padding:var(--smd-space-8) max(var(--smd-margin-screen),env(safe-area-inset-right,0px))
+          calc(var(--smd-space-32) + env(safe-area-inset-bottom,0px))
+          max(var(--smd-margin-screen),env(safe-area-inset-left,0px));
+}
+html body #sbrSettings#sbrSettings.sv2 .sv2-group{ margin:0 0 var(--smd-section-gap); }
+html body #sbrSettings#sbrSettings.sv2 .sv2-gh{ padding:0 var(--smd-card-pad) var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-card{ border-radius:var(--smd-radius-card); }
+html body #sbrSettings#sbrSettings.sv2.sv2-apple .sv2-card{ border-radius:var(--smd-radius-card) !important; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-foot{ margin:var(--smd-space-8) var(--smd-card-pad) 0; font-size:13px; line-height:18px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-row,
+html body #sbrSettings#sbrSettings.sv2 .sv2-card .sbr-tg{
+  min-height:56px; gap:var(--smd-space-12);
+  padding:var(--smd-space-8) var(--smd-card-pad); border-radius:0;
+  font-size:15px; line-height:22px;
+}
+html body #sbrSettings#sbrSettings.sv2 .sv2-title,
+html body #sbrSettings#sbrSettings.sv2 .sv2-card .sbr-tg-t{ font-size:15px; line-height:22px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-sub,
+html body #sbrSettings#sbrSettings.sv2 .sv2-card .sbr-tg-s{ margin-top:var(--smd-space-2); font-size:13px; line-height:18px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-val{ font-size:15px; line-height:22px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-tile{ width:32px; height:32px; border-radius:var(--smd-radius-inner); }
+html body #sbrSettings#sbrSettings.sv2 .sv2-badge{ padding:var(--smd-space-4) var(--smd-space-8); border-radius:var(--smd-radius-pill); font-size:12px; line-height:16px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-profile{ min-height:72px; gap:var(--smd-space-12); padding:var(--smd-space-12) var(--smd-card-pad); }
+html body #sbrSettings#sbrSettings.sv2 .sv2-pname{ font-size:17px; line-height:22px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-pmail{ margin-top:var(--smd-space-2); font-size:13px; line-height:18px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-empty{ margin:var(--smd-section-gap) var(--smd-margin-screen); font-size:15px; line-height:22px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-large{ margin:0 0 var(--smd-space-12); padding:0; font-size:28px; line-height:34px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-hero .sv2-card{ padding:var(--smd-card-pad); }
+html body #sbrSettings#sbrSettings.sv2 .sv2-hero-t{ margin:var(--smd-space-16) 0 var(--smd-space-8); font-size:22px; line-height:28px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-hero-d{ font-size:15px; line-height:22px; }
+/* Confirm sheet: radius 16 family, 48+ actions */
+html body #sbrSettings#sbrSettings.sv2 .sv2-cf{
+  padding:0 max(var(--smd-margin-screen),env(safe-area-inset-right,0px))
+          calc(var(--smd-space-12) + env(safe-area-inset-bottom,0px))
+          max(var(--smd-margin-screen),env(safe-area-inset-left,0px));
+}
+html body #sbrSettings#sbrSettings.sv2 .sv2-cf-box,
+html body #sbrSettings#sbrSettings.sv2 .sv2-cf-cancel{ border-radius:var(--smd-radius-card); }
+html body #sbrSettings#sbrSettings.sv2 .sv2-cf-msg{ padding:var(--smd-card-pad); }
+html body #sbrSettings#sbrSettings.sv2 .sv2-cf-msg p{ margin:var(--smd-space-8) 0 0; font-size:13px; line-height:18px; }
+html body #sbrSettings#sbrSettings.sv2 .sv2-cf-off{ border-radius:0 0 var(--smd-radius-card) var(--smd-radius-card); }
+html body #sbrSettings#sbrSettings.sv2 .sv2-cf-cancel{ margin-top:var(--smd-space-8); }
+/* iPad split pane: incumbent padding !important -> mirror */
+html body #hvSheet#hvSheet.sbr-pushed.sv2-inpane .hv-sheet-wrap{
+  padding-left:var(--smd-space-24) !important; padding-right:var(--smd-space-24) !important;
+}
+html body .sv2-inpane.sv2-inpane .sv2-pane-back{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+}
+
+/* More drawer (#sbMenu, sidebar injectCSS): row 56, margin 16 */
+html body #sbMenu#sbMenu[data-sbr] .sbr-sec{ margin:var(--smd-section-gap) var(--smd-margin-screen) var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #sbMenu#sbMenu[data-sbr] .sbr-row{
+  min-height:56px; gap:var(--smd-space-12);
+  padding:var(--smd-space-8) var(--smd-margin-screen);
+  font-size:15px; line-height:22px;
+}
+html body #sbMenu#sbMenu[data-sbr] .sbr-card{ margin:0 var(--smd-margin-screen) var(--smd-card-gap); padding:var(--smd-card-pad); border-radius:var(--smd-radius-card); }
+html body .sbr-xa-btn{ min-height:var(--smd-touch); padding:0 var(--smd-space-16); border-radius:var(--smd-radius-pill); font-size:15px; line-height:20px; }
+
+/* BEST SMDUI P18 — Admin, owner-only (AI Control Center .aic-*,
+   support/mail .sup-*, hospital requests .hadm-row; all inside #hvSheet).
+   Measurement only. Audit (home.js injected #aic-css/#sup-css, 72 rules,
+   0 !important): 24 off-scale spacing values (9px margins/padding,
+   7x13 chip, 10px gaps/inputs), 9 off-family radii (6/8/9/10),
+   chips ~30px tall, inputs ~36px, .aic-btn pad12, user rows pad 9x6,
+   type 9/10/11px labels. Inline styles in home.js (hadm-row pad 11x2,
+   approve/decline pad8 r9, aic-btns gap6) cannot be beaten without
+   !important — flagged for parent, NOT mirrored here (no incumbent
+   !important to mirror); fix at source in the admin PR. */
+html body #hvSheet#hvSheet .aic,
+html body #hvSheet#hvSheet .sup{ padding:var(--smd-space-4) 0 var(--smd-space-12); }
+html body #hvSheet#hvSheet .aic-sec{ margin:0 0 var(--smd-section-gap); }
+html body #hvSheet#hvSheet .aic-h,
+html body #hvSheet#hvSheet .sup-h{ margin:0 0 var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #hvSheet#hvSheet .aic-model{ margin-bottom:var(--smd-space-8); font-size:16px; line-height:22px; }
+html body #hvSheet#hvSheet .aic-badge,
+html body #hvSheet#hvSheet .sup-badge{ padding:var(--smd-space-2) var(--smd-space-8); border-radius:var(--smd-radius-pill); font-size:11px; line-height:16px; }
+html body #hvSheet#hvSheet .aic-mut{ font-size:12px; line-height:16px; }
+html body #hvSheet#hvSheet .aic-note{ margin-top:var(--smd-space-8); font-size:12px; line-height:16px; }
+html body #hvSheet#hvSheet .aic-alert{ margin-top:var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #hvSheet#hvSheet .aic-audit{ padding:var(--smd-space-8) 0; font-size:12px; line-height:16px; }
+html body #hvSheet#hvSheet .aic-load,
+html body #hvSheet#hvSheet .aic-err{ padding:var(--smd-space-24) var(--smd-space-8); font-size:13px; line-height:18px; }
+
+/* Chips/buttons: 48 hit, pill, gap 8 */
+html body #hvSheet#hvSheet .aic-btns{ gap:var(--smd-chip-gap); }
+html body #hvSheet#hvSheet .aic-chip{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-16);
+  border-radius:var(--smd-radius-pill); font-size:13px; line-height:16px;
+}
+html body #hvSheet#hvSheet .aic-btn,
+html body #hvSheet#hvSheet .sup-btn{
+  min-height:var(--smd-touch); margin-top:var(--smd-space-8);
+  padding:0 var(--smd-space-20); border-radius:var(--smd-radius-pill);
+  font-size:15px; line-height:20px;
+}
+
+/* Stats/rows: card pad 12 compact, radius 12 inner, row 56 */
+html body #hvSheet#hvSheet .aic-stats{ gap:var(--smd-card-gap); margin:0 0 var(--smd-space-12); }
+html body #hvSheet#hvSheet .aic-stats .c{ padding:var(--smd-space-12) var(--smd-space-8); border-radius:var(--smd-radius-inner); }
+html body #hvSheet#hvSheet .aic-stats .n{ font-size:17px; line-height:22px; }
+html body #hvSheet#hvSheet .aic-stats .l{ margin-top:var(--smd-space-2); font-size:11px; line-height:16px; }
+html body #hvSheet#hvSheet .aic-row{ margin:0 0 var(--smd-space-12); }
+html body #hvSheet#hvSheet .aic-bar{ height:8px; border-radius:var(--smd-radius-pill); }
+html body #hvSheet#hvSheet .aic-bar>span{ border-radius:var(--smd-radius-pill); }
+html body #hvSheet#hvSheet .aic-qrow{ gap:var(--smd-space-12); margin:0 0 var(--smd-space-8); min-height:var(--smd-touch); }
+html body #hvSheet#hvSheet .aic-limits{ gap:var(--smd-space-8); }
+html body #hvSheet#hvSheet .aic-lim{ min-height:var(--smd-touch); gap:var(--smd-space-12); font-size:13px; line-height:18px; }
+html body #hvSheet#hvSheet .aic-user,
+html body #hvSheet#hvSheet .sup-item{ min-height:56px; padding:var(--smd-space-8) var(--smd-space-4); }
+html body #hvSheet#hvSheet .aic-user-em,
+html body #hvSheet#hvSheet .sup-subj{ font-size:15px; line-height:22px; }
+html body #hvSheet#hvSheet .aic-user-meta,
+html body #hvSheet#hvSheet .sup-snip{ margin-top:var(--smd-space-2); font-size:12px; line-height:16px; }
+html body #hvSheet#hvSheet .sup-item-top{ gap:var(--smd-space-8); margin-bottom:var(--smd-space-4); }
+html body #hvSheet#hvSheet .sup-note{ padding:var(--smd-space-12) var(--smd-space-4); font-size:13px; line-height:18px; }
+html body #hvSheet#hvSheet .sup-out{ margin-top:var(--smd-space-8); font-size:13px; line-height:18px; }
+html body #hvSheet#hvSheet .sup-warn{ padding:var(--smd-space-8) var(--smd-space-12); margin-bottom:var(--smd-space-12); border-radius:var(--smd-radius-inner); font-size:12px; line-height:16px; }
+
+/* Inputs: 48, radius 12, 16px type (iOS zoom), field gap 16 */
+html body #hvSheet#hvSheet .aic-input,
+html body #hvSheet#hvSheet .sup-in,
+html body #hvSheet#hvSheet .sup-ta{
+  min-height:var(--smd-touch); padding:var(--smd-space-12);
+  margin-bottom:var(--smd-space-16); border-radius:var(--smd-radius-control);
+  font-size:16px; line-height:22px;
+}
+html body #hvSheet#hvSheet .aic-qrow input,
+html body #hvSheet#hvSheet .aic-lim input{
+  min-height:var(--smd-touch); padding:0 var(--smd-space-8);
+  border-radius:var(--smd-radius-control); font-size:16px; line-height:22px;
+}
+html body #hvSheet#hvSheet .sup-back{ min-height:var(--smd-touch); padding:0 var(--smd-space-8); font-size:13px; line-height:18px; }
+
+/* =====================================================================
+   BEST SMDUI — P19 LONG TAIL (combined section, measurement only)
+   Margin 16 / pad 16 / gap 12 / touch 48 / radii 12·16·24·999 / type scale.
+   No colour, background, shadow, backdrop, or function change.
+   Tokens come from batch 1 (:root in best-smdui.css); fallbacks keep this
+   section correct if assembled standalone. Never targets #researchMD.
+   Grouped ONLY where shells genuinely share classes (verified in code):
+     A. Specialty engine .sp-root  — Tokós (#smdTokos.tok-root) +
+        Anaesthetica/Narkē (#smdNarke.nrk-root), specialty.css/shell.
+     B. Kit sheet shell :is(#smdKit,#smdDocs,#smdReview,#smdShare) .kit-*
+        — Specialty Kits + Documents + Review + Colleagues
+        (specialty-kits.css owns the shell; clinical-docs.css adds .dl-/.rv-).
+     C. Universal search .us-* (search.css, window.openSearch).
+     D. ICD .icd-* (icd.css) — same overlay shape as Govt Schemes .gs-*.
+     E. Logbook/CME parallel prefixes #pglogRoot .pgl-* / #cmeRoot .cme-*
+        (sibling screens files; grouped selector-by-selector).
+     F. Ophthalmós .oph-* (own prefix, sp-pattern clone — grouped here,
+        NOT merged into .sp-root selectors).
+     G. Notifications #ntfOverlay .mu-* (home.js openNotifications).
+     H. Paywall #proPay (pro-paywall.js) — INLINE styles in JS, so only
+        id-targeted !important measurement overrides can reach it; treat
+        as provisional until inline styles move to a stylesheet.
+   Deliberately NOT in this section (see LONGTAIL.md): atlas (.atlas-*/
+   .a3d-* canvas stage), endolab (.edl-*/.ev-* sim stage), dictate
+   (mic → MaiK), clinic/billing (separate page + staff auth), cases
+   (app.js shell), colleagues content (login-gated; shell is in B).
+   ===================================================================== */
+
+/* ---- A. Specialty engine (Tokós + Anaesthetica) ---- */
+html .sp-root .sp-pad{ padding-left:var(--smd-margin-screen,16px); padding-right:var(--smd-margin-screen,16px); }
+html .sp-root .sp-top{
+  gap:var(--smd-space-8,8px);
+  padding:calc(var(--smd-space-8,8px) + env(safe-area-inset-top,0px)) var(--smd-space-12,12px) var(--smd-space-8,8px);
+  min-height:calc(56px + env(safe-area-inset-top,0px));
+}
+html .sp-root .sp-back, html .sp-root .sp-icon{
+  width:var(--smd-touch,48px); height:var(--smd-touch,48px);
+  min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
+}
+html .sp-root .sp-title b{ font-size:17px; line-height:22px; }
+html .sp-root .sp-title span{ font-size:13px; line-height:18px; }
+html .sp-root .sp-lang{ min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px); border-radius:var(--smd-radius-pill,999px); font-size:13px; line-height:16px; }
+html .sp-root .sp-btn{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-20,20px);
+  border-radius:var(--smd-radius-pill,999px); font-size:15px; line-height:20px;
+}
+html .sp-root .sp-maik{ min-height:var(--smd-touch,48px); margin-top:var(--smd-space-12,12px); padding:0 var(--smd-space-16,16px); font-size:15px; line-height:20px; }
+html .sp-root .sp-link{ min-height:var(--smd-touch,48px); padding:var(--smd-space-12,12px) 0; font-size:15px; line-height:20px; }
+html .sp-root .sp-seg{ gap:var(--smd-space-4,4px); padding:var(--smd-space-4,4px); border-radius:var(--smd-radius-inner,12px); }
+html .sp-root .sp-seg button{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px);
+  border-radius:var(--smd-space-8,8px); font-size:13px; line-height:16px;
+}
+html .sp-root .sp-h2{ margin:var(--smd-section-gap,24px) 0 var(--smd-space-8,8px); font-size:13px; line-height:18px; }
+html .sp-root .sp-h3{ margin:var(--smd-space-16,16px) 0 var(--smd-space-8,8px); font-size:17px; line-height:22px; }
+html .sp-root .sp-small, html .sp-root .sp-note{ font-size:13px; line-height:18px; }
+html .sp-root .sp-note{ margin-top:var(--smd-section-gap,24px); }
+html .sp-root .sp-lede{ margin:var(--smd-space-4,4px) 0 var(--smd-space-8,8px); font-size:15px; line-height:22px; }
+html .sp-root .sp-row{ min-height:56px; gap:var(--smd-space-12,12px); padding:var(--smd-space-8,8px) 0; }
+html .sp-root .sp-row-b{ gap:var(--smd-space-2,2px); }
+html .sp-root .sp-row-b > b{ font-size:16px; line-height:22px; }
+html .sp-root .sp-row-b > span:not(.sp-small){ font-size:13px; line-height:18px; }
+html .sp-root .sp-tile{ width:var(--smd-touch,48px); height:var(--smd-touch,48px); border-radius:var(--smd-radius-inner,12px); }
+html .sp-root .sp-draft{ margin:var(--smd-section-gap,24px) var(--smd-margin-screen,16px) 0; font-size:12px; line-height:16px; }
+
+/* ---- B. Kit sheet shell (Specialty Kits / Documents / Review / Colleagues) ---- */
+html :is(#smdKit,#smdKitHost,#smdDocs,#smdReview,#smdShare) .kit-sheet-top{
+  gap:var(--smd-space-8,8px);
+  padding:calc(var(--smd-space-8,8px) + env(safe-area-inset-top,0px)) var(--smd-space-12,12px) var(--smd-space-8,8px);
+  min-height:calc(56px + env(safe-area-inset-top,0px));
+}
+html :is(#smdKit,#smdKitHost,#smdDocs,#smdReview,#smdShare) .kit-sheet-top h1{ font-size:17px; line-height:22px; }
+html :is(#smdKit,#smdKitHost,#smdDocs,#smdReview,#smdShare) .kit-x{
+  width:var(--smd-touch,48px); height:var(--smd-touch,48px);
+  min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
+  border-radius:var(--smd-radius-inner,12px);
+}
+html :is(#smdKit,#smdKitHost,#smdDocs,#smdReview,#smdShare) .kit-sheet-body{
+  padding:var(--smd-space-12,12px) var(--smd-margin-screen,16px) calc(var(--smd-space-32,32px) + env(safe-area-inset-bottom,0px));
+}
+html .kit{ gap:var(--smd-card-gap,12px); }
+html .kit .kit-chips{ gap:var(--smd-chip-gap,8px); padding:var(--smd-space-4,4px) 0; }
+html .kit .kit-chip{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px); gap:var(--smd-space-4,4px);
+  border-radius:var(--smd-radius-pill,999px); font-size:13px; line-height:16px;
+}
+html .kit .kit-head{ gap:var(--smd-space-12,12px); }
+html .kit .kit-kicker{ font-size:12px; line-height:16px; }
+html .kit .kit-head h2{ margin:var(--smd-space-2,2px) 0 0; font-size:22px; line-height:28px; }
+html .kit .kit-link, html .kit .kit-mine{ min-height:var(--smd-touch,48px); font-size:13px; line-height:18px; }
+html .kit .kit-status{
+  gap:var(--smd-space-8,8px); padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-card,16px); font-size:13px; line-height:18px;
+}
+html .kit .kit-card{
+  gap:var(--smd-space-12,12px); padding:var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-card,16px);
+}
+html .kit .kit-card h3{ gap:var(--smd-space-8,8px); font-size:16px; line-height:22px; }
+html .kit .kit-grid, html #smdDocs .dl-types{ gap:var(--smd-grid-gutter,12px); }
+html .kit .kit-field{ gap:var(--smd-space-8,8px); }
+html .kit .kit-empty{ gap:var(--smd-space-8,8px); padding:var(--smd-space-32,32px) var(--smd-space-12,12px); font-size:15px; line-height:22px; }
+html :is(#smdKit,#smdDocs,#smdReview,#smdShare) :is(.kit-seg,.kit-pill,.kit-add,.kit-clear,.kit-inp,.kit-hbtn){
+  min-height:var(--smd-touch,48px);
+}
+html :is(#smdKit,#smdDocs,#smdReview,#smdShare) .kit-inp{
+  padding:0 var(--smd-space-12,12px); border-radius:var(--smd-radius-control,12px);
+  font-size:15px; line-height:22px;
+}
+html #smdDocs .dl-type{
+  gap:var(--smd-space-8,8px); padding:var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-card,16px); font-size:15px; line-height:20px;
+}
+html :is(#smdDocs,#smdReview,#smdShare) .dl-h{ font-size:22px; line-height:28px; }
+html :is(#smdReview,#smdShare) .rv-list{ gap:var(--smd-card-gap,12px); }
+html :is(#smdReview,#smdShare) .rv-row{
+  gap:var(--smd-space-4,4px); min-height:56px;
+  padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-card,16px);
+}
+html :is(#smdReview,#smdShare) .rv-t{ font-size:15px; line-height:20px; }
+html :is(#smdReview,#smdShare) .rv-s{ font-size:13px; line-height:18px; }
+html :is(#smdReview,#smdShare) .rv-pill{
+  margin:var(--smd-space-2,2px) var(--smd-space-8,8px) 0 0;
+  padding:var(--smd-space-2,2px) var(--smd-space-8,8px);
+  border-radius:var(--smd-radius-pill,999px); font-size:12px; line-height:16px;
+}
+html #smdShare .sh-post{
+  margin:var(--smd-space-8,8px) 0; padding:var(--smd-space-12,12px);
+  border-radius:var(--smd-radius-inner,12px); font-size:15px; line-height:22px;
+}
+
+/* ---- C. Universal search ---- */
+html .us-head{
+  gap:var(--smd-space-4,4px);
+  padding:var(--smd-space-8,8px) var(--smd-space-12,12px) var(--smd-space-4,4px) var(--smd-space-4,4px);
+}
+html .us-back, html .us-clear{
+  width:var(--smd-touch,48px); height:var(--smd-touch,48px);
+  min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
+  border-radius:var(--smd-radius-pill,999px);
+}
+html .us-field{
+  height:var(--smd-touch,48px); gap:var(--smd-space-8,8px);
+  padding:0 0 0 var(--smd-space-16,16px); border-radius:var(--smd-radius-pill,999px);
+}
+html .us-input{ font-size:16px; line-height:22px; }
+html .us-chips{
+  gap:var(--smd-space-4,4px); margin:var(--smd-space-8,8px) var(--smd-margin-screen,16px) var(--smd-space-12,12px);
+  padding:var(--smd-space-4,4px); border-radius:var(--smd-radius-pill,999px);
+}
+html .us-chip{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px);
+  border-radius:var(--smd-radius-pill,999px); font-size:13px; line-height:16px;
+}
+html .us-body{
+  padding:var(--smd-space-4,4px) var(--smd-margin-screen,16px) calc(var(--smd-section-gap,24px) + env(safe-area-inset-bottom,0px));
+}
+html .us-sec{ margin-top:var(--smd-space-16,16px); }
+html .us-sec-h{ gap:var(--smd-space-8,8px); padding:0 0 var(--smd-space-8,8px); font-size:12px; line-height:16px; }
+html .us-link{ min-height:var(--smd-touch,48px); padding:0 var(--smd-space-8,8px); font-size:13px; line-height:18px; }
+html .us-row{
+  gap:var(--smd-space-12,12px); min-height:56px;
+  padding:var(--smd-space-8,8px) var(--smd-space-12,12px);
+  margin-bottom:var(--smd-space-8,8px); border-radius:var(--smd-radius-inner,12px);
+}
+html .us-row-ico{ width:40px; height:40px; border-radius:var(--smd-radius-inner,12px); }
+html .us-row-txt{ gap:var(--smd-space-2,2px); }
+html .us-row-t{ font-size:15px; line-height:20px; }
+html .us-row-s{ font-size:13px; line-height:18px; }
+html .us-more{ min-height:var(--smd-touch,48px); border-radius:var(--smd-radius-inner,12px); font-size:15px; line-height:20px; }
+html .us-skel i{ height:56px; margin-bottom:var(--smd-space-8,8px); border-radius:var(--smd-radius-inner,12px); }
+
+/* ---- D. ICD search (+ Govt Schemes, same overlay shape) ---- */
+html .icd-top, html .gs-top{
+  gap:var(--smd-space-12,12px);
+  padding:calc(var(--smd-space-12,12px) + env(safe-area-inset-top,0px)) var(--smd-margin-screen,16px) var(--smd-space-12,12px);
+  min-height:calc(56px + env(safe-area-inset-top,0px));
+}
+html .icd-back{
+  height:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
+  padding:0 var(--smd-space-16,16px); border-radius:var(--smd-radius-pill,999px);
+  font-size:13px; line-height:16px;
+}
+html .icd-title{ font-size:17px; line-height:22px; }
+html .icd-body, html .gs-body{
+  padding:var(--smd-space-16,16px) var(--smd-margin-screen,16px) calc(var(--smd-space-40,40px) + env(safe-area-inset-bottom,0px));
+}
+html .icd-searchbar, html .gs-searchbar{ margin-bottom:var(--smd-space-12,12px); }
+html .icd-search, html .gs-search{
+  min-height:var(--smd-touch,48px);
+  padding:var(--smd-space-12,12px) var(--smd-space-16,16px) var(--smd-space-12,12px) var(--smd-space-40,40px);
+  border-radius:var(--smd-radius-control,12px); font-size:15px; line-height:22px;
+}
+html .icd-row2, html .gs-tabs{ gap:var(--smd-space-8,8px); margin-bottom:var(--smd-space-12,12px); }
+html .icd-sys, html .gs-tab{
+  min-height:var(--smd-touch,48px); border-radius:var(--smd-radius-inner,12px);
+  font-size:13px; line-height:16px;
+}
+html .icd-hint, html .icd-empty, html .icd-err{
+  padding:var(--smd-section-gap,24px) var(--smd-space-12,12px);
+  font-size:13px; line-height:18px;
+}
+html .icd-offline{
+  gap:var(--smd-space-12,12px); margin:0 0 var(--smd-space-12,12px);
+  padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-inner,12px);
+}
+html .icd-offline-retry, html .gs-more{
+  min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
+  padding:0 var(--smd-space-16,16px); border-radius:var(--smd-radius-pill,999px);
+  font-size:13px; line-height:16px;
+}
+html .icd-card{
+  min-height:56px; padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  margin-bottom:var(--smd-card-gap,12px); border-radius:var(--smd-radius-card,16px);
+}
+html .icd-card-code{ gap:var(--smd-space-8,8px); margin-bottom:var(--smd-space-4,4px); font-size:12px; line-height:16px; }
+html .icd-card-name{ font-size:15px; line-height:20px; }
+html .icd-card-ch{ margin-top:var(--smd-space-4,4px); font-size:12px; line-height:16px; }
+html .icd-dname{ font-size:22px; line-height:28px; }
+html .icd-src{
+  padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-inner,12px); font-size:13px; line-height:18px;
+}
+html .icd-pick-btn{
+  min-height:var(--smd-touch,48px); gap:var(--smd-space-8,8px);
+  padding:0 var(--smd-space-16,16px); border-radius:var(--smd-radius-pill,999px);
+  font-size:13px; line-height:16px;
+}
+
+/* ---- E. NMC eLOGBook + CME Credits (parallel prefixes) ---- */
+html #pglogRoot .pgl-head, html #cmeRoot .cme-head{
+  gap:var(--smd-space-8,8px);
+  padding:calc(var(--smd-space-8,8px) + env(safe-area-inset-top,0px)) var(--smd-space-12,12px) var(--smd-space-8,8px);
+  min-height:calc(56px + env(safe-area-inset-top,0px));
+}
+html #pglogRoot .pgl-hbtn, html #cmeRoot .cme-hbtn{
+  width:var(--smd-touch,48px); height:var(--smd-touch,48px);
+  min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
+  border-radius:var(--smd-radius-inner,12px);
+}
+html #pglogRoot .pgl-htitle, html #cmeRoot .cme-htitle{ font-size:17px; line-height:22px; }
+html #pglogRoot .pgl-hsub, html #cmeRoot .cme-hsub{ font-size:13px; line-height:18px; }
+html #pglogRoot .pgl-wrap, html #cmeRoot .cme-wrap{
+  padding:var(--smd-space-12,12px) var(--smd-margin-screen,16px) calc(var(--smd-space-32,32px) + env(safe-area-inset-bottom,0px));
+}
+html #pglogRoot .pgl-card, html #cmeRoot .cme-card, html #cmeRoot .cme-entry{
+  padding:var(--smd-card-pad,16px); margin-bottom:var(--smd-card-gap,12px);
+  border-radius:var(--smd-radius-card,16px);
+}
+html #pglogRoot .pgl-row, html #cmeRoot .cme-cat-row, html #cmeRoot .cme-council-item{
+  min-height:56px; gap:var(--smd-space-12,12px);
+  padding:var(--smd-space-8,8px) var(--smd-space-12,12px);
+  border-radius:var(--smd-radius-inner,12px);
+}
+html #pglogRoot .pgl-row-t, html #cmeRoot .cme-entry-title{ font-size:15px; line-height:20px; }
+html #pglogRoot .pgl-row-s, html #cmeRoot .cme-entry-meta{ font-size:13px; line-height:18px; }
+html #pglogRoot .pgl-sec-title, html #cmeRoot .cme-sec-t{
+  margin:var(--smd-section-gap,24px) 0 var(--smd-space-8,8px);
+  font-size:17px; line-height:22px;
+}
+html #pglogRoot .pgl-btn, html #cmeRoot .cme-btn{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-20,20px);
+  border-radius:var(--smd-radius-pill,999px); font-size:15px; line-height:20px;
+}
+html #pglogRoot .pgl-btnrow, html #cmeRoot .cme-actions, html #cmeRoot .cme-form-actions{
+  gap:var(--smd-space-8,8px); margin-top:var(--smd-space-12,12px);
+}
+html #pglogRoot .pgl-chips, html #pglogRoot .pgl-filters, html #pglogRoot .pgl-datechips{
+  gap:var(--smd-chip-gap,8px); padding:var(--smd-space-4,4px) 0;
+}
+html #pglogRoot .pgl-chip, html #cmeRoot .cme-chip{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px);
+  border-radius:var(--smd-radius-pill,999px); font-size:13px; line-height:16px;
+}
+html #pglogRoot .pgl-field, html #cmeRoot .cme-field{ gap:var(--smd-space-8,8px); margin-bottom:var(--smd-space-16,16px); }
+html #cmeRoot .cme-label{ font-size:13px; line-height:16px; }
+html #cmeRoot .cme-input, html #cmeRoot .cme-select, html #cmeRoot .cme-textarea,
+html #pglogRoot .pgl-field :is(input,select,textarea){
+  min-height:var(--smd-touch,48px); padding:var(--smd-space-12,12px);
+  border-radius:var(--smd-radius-control,12px); font-size:15px; line-height:22px;
+}
+html #pglogRoot .pgl-banner, html #cmeRoot .cme-alert, html #cmeRoot .cme-status{
+  gap:var(--smd-space-8,8px); padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  margin-bottom:var(--smd-card-gap,12px); border-radius:var(--smd-radius-card,16px);
+  font-size:13px; line-height:18px;
+}
+html #pglogRoot .pgl-state, html #cmeRoot .cme-empty{
+  padding:var(--smd-space-32,32px) var(--smd-space-12,12px);
+  font-size:15px; line-height:22px;
+}
+html #cmeRoot .cme-empty-t{ font-size:17px; line-height:22px; }
+html #cmeRoot .cme-empty-p{ font-size:13px; line-height:18px; }
+html #pglogRoot .pgl-actionbar{
+  gap:var(--smd-space-8,8px);
+  padding:var(--smd-space-12,12px) var(--smd-margin-screen,16px) calc(var(--smd-space-12,12px) + env(safe-area-inset-bottom,0px));
+}
+
+/* ---- F. Ophthalmós (own prefix; stage/canvas untouched) ---- */
+html .oph-overlay .oph-pad{ padding-left:var(--smd-margin-screen,16px); padding-right:var(--smd-margin-screen,16px); }
+html .oph-overlay .oph-top{
+  gap:var(--smd-space-8,8px);
+  padding:calc(var(--smd-space-8,8px) + env(safe-area-inset-top,0px)) var(--smd-space-12,12px) var(--smd-space-8,8px);
+  min-height:calc(56px + env(safe-area-inset-top,0px));
+}
+html .oph-overlay .oph-btn{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-20,20px);
+  border-radius:var(--smd-radius-pill,999px); font-size:15px; line-height:20px;
+}
+html .oph-overlay .oph-seg{ gap:var(--smd-space-4,4px); padding:var(--smd-space-4,4px); border-radius:var(--smd-radius-inner,12px); }
+html .oph-overlay .oph-seg button{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px);
+  border-radius:var(--smd-space-8,8px); font-size:13px; line-height:16px;
+}
+html .oph-overlay .oph-clinic{ min-height:56px; gap:var(--smd-space-12,12px); padding:var(--smd-space-8,8px) 0; }
+html .oph-overlay .oph-clinics{ gap:var(--smd-space-4,4px); }
+html .oph-overlay .oph-tile{ width:var(--smd-touch,48px); height:var(--smd-touch,48px); border-radius:var(--smd-radius-inner,12px); }
+html .oph-overlay .oph-today{ padding:var(--smd-card-pad,16px); border-radius:var(--smd-radius-card,16px); }
+html .oph-overlay .oph-card{
+  gap:var(--smd-space-12,12px); margin:0 var(--smd-margin-screen,16px) var(--smd-space-8,8px);
+  padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-card,16px);
+}
+html .oph-overlay .oph-panel{ padding:var(--smd-space-16,16px) var(--smd-margin-screen,16px); }
+html .oph-overlay .oph-q{ margin:0 0 var(--smd-space-12,12px); font-size:15px; line-height:22px; }
+html .oph-overlay .oph-answers{ gap:var(--smd-space-8,8px); }
+html .oph-overlay .oph-ans{
+  min-height:56px; padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-inner,12px); font-size:15px; line-height:20px;
+}
+html .oph-overlay .oph-foot{
+  padding:var(--smd-space-8,8px) var(--smd-margin-screen,16px) calc(var(--smd-space-12,12px) + env(safe-area-inset-bottom,0px));
+}
+html .oph-overlay .oph-actions{ gap:var(--smd-space-12,12px); margin-top:var(--smd-section-gap,24px); }
+html .oph-overlay .oph-small, html .oph-overlay .oph-note{ font-size:13px; line-height:18px; }
+html .oph-overlay .oph-note{ margin-top:var(--smd-section-gap,24px); }
+
+/* ---- G. Notifications / medical updates ---- */
+html #ntfOverlay .mu-bar{
+  gap:var(--smd-space-8,8px);
+  padding:calc(var(--smd-space-8,8px) + env(safe-area-inset-top,0px)) var(--smd-space-12,12px) var(--smd-space-8,8px);
+  min-height:calc(56px + env(safe-area-inset-top,0px));
+}
+html #ntfOverlay .mu-icbtn{
+  width:var(--smd-touch,48px); height:var(--smd-touch,48px);
+  min-width:var(--smd-touch,48px); min-height:var(--smd-touch,48px);
+  border-radius:var(--smd-radius-inner,12px);
+}
+html #ntfOverlay .mu-bar-t{ font-size:17px; line-height:22px; }
+html #ntfOverlay .mu-scroll{
+  padding:var(--smd-space-12,12px) var(--smd-margin-screen,16px) calc(var(--smd-space-32,32px) + env(safe-area-inset-bottom,0px));
+}
+html #ntfOverlay .mu-chips, html #ntfOverlay .mu-filters{ gap:var(--smd-chip-gap,8px); padding:var(--smd-space-4,4px) 0 var(--smd-space-12,12px); }
+html #ntfOverlay .mu-chip{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-16,16px);
+  border-radius:var(--smd-radius-pill,999px); font-size:13px; line-height:16px;
+}
+html #ntfOverlay .mu-sec{ margin-top:var(--smd-section-gap,24px); }
+html #ntfOverlay .mu-sech{ margin:0 0 var(--smd-space-8,8px); font-size:17px; line-height:22px; }
+html #ntfOverlay .mu-group{ gap:var(--smd-card-gap,12px); }
+html #ntfOverlay .mu-row{
+  min-height:56px; gap:var(--smd-space-12,12px);
+  padding:var(--smd-space-12,12px) var(--smd-card-pad,16px);
+  margin-bottom:var(--smd-card-gap,12px); border-radius:var(--smd-radius-card,16px);
+}
+html #ntfOverlay .mu-title{ font-size:16px; line-height:22px; }
+html #ntfOverlay .mu-lead{ font-size:15px; line-height:22px; }
+html #ntfOverlay .mu-kind, html #ntfOverlay .mu-when, html #ntfOverlay .mu-src{
+  font-size:12px; line-height:16px;
+}
+html #ntfOverlay .mu-empty{
+  padding:var(--smd-space-32,32px) var(--smd-space-12,12px);
+  font-size:15px; line-height:22px;
+}
+html #ntfOverlay .mu-retry, html #ntfOverlay .mu-pbtn{
+  min-height:var(--smd-touch,48px); padding:0 var(--smd-space-20,20px);
+  border-radius:var(--smd-radius-pill,999px); font-size:15px; line-height:20px;
+}
+html #ntfOverlay .mu-digest{
+  gap:var(--smd-space-8,8px); padding:var(--smd-card-pad,16px);
+  border-radius:var(--smd-radius-card,16px);
+}
+
+/* ---- H. Paywall (inline styles in pro-paywall.js — !important required) ---- */
+html #proPay #ppHero{ padding:var(--smd-space-12,12px) var(--smd-margin-screen,16px) var(--smd-space-40,40px) !important; }
+html #proPay #ppBenefits{ padding:0 var(--smd-margin-screen,16px) !important; gap:var(--smd-space-8,8px) !important; }
+html #proPay #ppTier{
+  margin:var(--smd-space-16,16px) var(--smd-margin-screen,16px) 0 !important;
+  padding:var(--smd-space-16,16px) 0 0 !important;
+}
+html #proPay #ppPrep{
+  margin:var(--smd-space-4,4px) var(--smd-margin-screen,16px) var(--smd-space-12,12px) !important;
+  padding:var(--smd-card-pad,16px) !important; border-radius:var(--smd-radius-card,16px) !important;
+}
+html #proPay #pp-code{
+  min-height:var(--smd-touch,48px) !important;
+  padding:var(--smd-space-12,12px) !important;
+  border-radius:var(--smd-radius-control,12px) !important;
+  font-size:15px !important; line-height:20px !important;
+}
+html #proPay #ppSubNote{
+  margin:var(--smd-space-12,12px) var(--smd-margin-screen,16px) 0 !important;
+  padding:var(--smd-space-12,12px) var(--smd-card-pad,16px) !important;
+  border-radius:var(--smd-radius-inner,12px) !important;
+  font-size:13px !important; line-height:18px !important;
+}
+html #proPay button{ min-height:var(--smd-touch,48px); }
+
+
+/* =====================================================================
+   DEFAULT BACKGROUND — lively mesh gradient (owner 2026-12-23)
+   Owner liked the Ask MaiK background (soft mesh: peach top-left,
+   lavender/periwinkle top-right, mint bottom-centre, cream base) and
+   ordered it as the DEFAULT app background, livelier, same look.
+   - Applies only to the default appearance (liquid / unset). Frosted,
+     tinted3d and blend appearances are kept untouched as options;
+     choosing one in Settings wins over this layer.
+   - Light mode only: body.dark / body.v3-dark keep pure black.
+   - ResearchMD never targeted: its blue/cream theme stays frozen.
+   - Drift: one fixed pseudo-element, transform-only, 42s alternate;
+     prefers-reduced-motion turns it off. No layout/paint churn.
+   ===================================================================== */
+html[data-appearance="liquid"] body:not(.dark):not(.v3-dark),
+html:not([data-appearance]) body:not(.dark):not(.v3-dark){
+  --smd-mesh:
+    radial-gradient(560px 560px at 8% 2%, rgba(255,183,140,.62), transparent 62%),
+    radial-gradient(540px 540px at 96% 6%, rgba(166,168,232,.60), transparent 62%),
+    radial-gradient(520px 520px at 50% 104%, rgba(140,232,196,.55), transparent 64%),
+    radial-gradient(420px 420px at 88% 78%, rgba(255,205,170,.38), transparent 62%),
+    radial-gradient(400px 400px at 4% 72%, rgba(170,220,255,.36), transparent 62%),
+    linear-gradient(180deg,#fdf6ec 0%,#fbf7f1 46%,#f4f8f2 100%);
+  background:#fbf7f1;
+}
+html[data-appearance="liquid"] body:not(.dark):not(.v3-dark)::before,
+html:not([data-appearance]) body:not(.dark):not(.v3-dark)::before{
+  content:""; position:fixed; inset:-12%; z-index:0; pointer-events:none;
+  background:var(--smd-mesh);
+  animation:smdMeshDrift 42s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes smdMeshDrift{
+  0%{ transform:translate3d(-1.6%,-1.2%,0) scale(1); }
+  50%{ transform:translate3d(1.4%,1%,0) scale(1.05); }
+  100%{ transform:translate3d(-.6%,1.8%,0) scale(1.02); }
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-appearance="liquid"] body::before,
+  html:not([data-appearance]) body::before{ animation:none !important; }
+}
+/* Module roots that paint their own opaque/orb background in the default
+   appearance get the same mesh (static layer; drift lives on body::before
+   behind translucent surfaces). ResearchMD / ICU / GHIS excluded. */
+html[data-appearance="liquid"] body:not(.dark):not(.v3-dark) :is(
+  #homeV2.rnav, #mdOverlay, #dbOverlay, #miOverlay, #abgOverlay, #mcOverlay,
+  #smdPrep, #clinixRoot, #surgxRoot, #smdOncoTree, #kardioxRoot, #thorexRoot,
+  #fundxRoot, #sknxRoot, #smdOpdEmr, #ntfOverlay, #myCasesPanel
+):not(#_){
+  background:var(--smd-mesh) !important;
+}
+html[data-appearance="liquid"] body:not(.dark):not(.v3-dark) #homeV2.rnav::before{
+  background:var(--smd-mesh) !important;
+}
