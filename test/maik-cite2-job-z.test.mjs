@@ -309,3 +309,16 @@ test("Z integration /cite: 800 mg/day warns for the oliguric patient, not for no
   assert.equal(r3.data.ok, true, JSON.stringify(r3.data).slice(0, 300));
   assert.ok(!(r3.data.sentences[0].warnReason || "").includes("check creatinine clearance"), "flag off: no Job Z gate reason");
 });
+
+test("an affected relative or a pending G6PD test is kept as not known, never as the diagnosis", async () => {
+  const F = await import("../functions/_maik_patient_fit.js");
+  const g = (q) => F.patientModifiers(q, {}).find((m) => m.kind === "g6pd");
+  const unknown = g("19m day 2 chemo for Burkitt lymphoma. brother known G6PD def, patient screen pending. rasburicase stat?");
+  assert.match(unknown.detail, /not known/);
+  assert.match(F.buildPatientFitTail([unknown], []), /Never open with a plain yes/);
+  assert.match(g("28f vivax, G6PD report awaited, start primaquine?").detail, /not known/);
+  const known = g("24m vivax, known G6PD deficiency, primaquine?");
+  assert.equal(known.detail || "", "");
+  assert.doesNotMatch(F.buildPatientFitTail([known], []), /Never open with a plain yes/);
+  assert.equal(g("58m chest pain"), undefined);
+});

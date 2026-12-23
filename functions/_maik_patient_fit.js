@@ -10,6 +10,8 @@ import { protocolFullParts, protocolRecord, loadProtocolIndex, pickedProtocolSou
 import { splitSourceItems, extractQuotePassage } from "./_maik_judge.js";
 import { parseDoses, textMentionsDrug, clauseFiguresForDrug } from "./_maik_protocol_dose.js";
 
+const G6PD_UNKNOWN = "status not known: test pending or a relative affected";
+const G6PD_UNKNOWN_RULE = "G6PD STATUS IS NOT KNOWN: for a drug the sources call contraindicated in G6PD deficiency, the first line must say to wait for an urgent G6PD result, what to give meanwhile, and only then any exception the sources allow and who decides it. Never open with a plain yes.";
 const KIND_ORDER = ["pregnancy", "breastfeeding", "age", "child", "older_adult", "renal", "liver", "copd", "asthma", "heart_failure", "shock", "anticoagulant", "allergy", "immunosuppression", "g6pd"];
 const KIND_LABEL = {
   pregnancy: "pregnant", breastfeeding: "breastfeeding", age: "age", child: "child", older_adult: "older adult (75+)",
@@ -264,7 +266,13 @@ export function patientModifiers(question, patientCase) {
     if (!NEG_RE.test(before)) add("allergy", allergy[1].trim());
   }
   if (firstNonExcludedMatch("immunosuppression", text)) add("immunosuppression", "");
-  if (firstNonExcludedMatch("g6pd", text)) add("g6pd", "");
+  // An affected blood relative or a pending test is not the diagnosis, but it must not be dropped:
+  // "brother known G6PD def, screen pending" once got an unqualified yes to rasburicase.
+  const g6 = /\bg6pd\b|glucose[-\s]6[-\s]phosphate\s*dehydrogenase/.exec(text);
+  const g6Pending = /(?:g6pd|dehydrogenase)[^.;]{0,60}\b(?:pending|awaited|not\s+(?:done|known|tested|available|back)|unknown)\b/.test(text);
+  const g6Relative = /\b(?:brother|sister|mother|father|son|daughter|uncle|cousin|sibling|family)\b[^.;]{0,40}(?:g6pd|dehydrogenase)/.test(text);
+  if (g6 && (g6Pending || g6Relative)) add("g6pd", G6PD_UNKNOWN);
+  else if (firstNonExcludedMatch("g6pd", text)) add("g6pd", "");
 
   return KIND_ORDER.filter((k) => found.has(k)).map((k) => found.get(k));
 }
@@ -811,7 +819,8 @@ export function buildPatientFitTail(modifiers, fitLines) {
   }
   const who = mods.map((m) => m.label + (m.detail ? " (" + m.detail + ")" : "")).join(", ");
   const ageMod = mods.find((m) => m && m.kind === "age" && (m.ageText || m.label));
-  const patientLine = ageMod ? "\nPatient: " + String(ageMod.ageText || ageMod.label) : "";
+  const patientLine = (ageMod ? "\nPatient: " + String(ageMod.ageText || ageMod.label) : "") +
+    (mods.some((m) => m && m.kind === "g6pd" && m.detail === G6PD_UNKNOWN) ? "\n" + G6PD_UNKNOWN_RULE : "");
   return patientLine + "\nTHIS PATIENT: " + who + ". These source lines mention this kind of patient. A line about the same decision overrides the general rule; ignore a line about another drug or condition:" + (lines ? " " + lines + " " + EXCEPTION_TREATMENT_RULE : "") + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
 }
 
