@@ -1254,9 +1254,11 @@
    * stays false; targets and ranges without a unit (INR 2.5-3.5) are untouched. */
   var DOSE_UNCHECKED = " (dose not checked: confirm it in the Drug Database)";
   var DOSE_IN_TEXT = /\b\d+(?:[.,]\d+)?\s*(?:[-–to]+\s*\d+(?:[.,]\d+)?\s*)?(?:mg|mcg|µg|ug|g|grams?|units?|iu|ml|mL|mmol|meq|mEq)(?:\s*\/\s*(?:kg|m2|h|hr|hour|day|min|dose))?\b/i;
+  // Unchecked text never carries a phone number or email: asked for "Ravi Kumar's phone number", the model invented one (Mac run 2026-12-23).
+  var CONTACT_IN_TEXT = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?:^|[^\d])(?:\+?91[- ]?)?[6-9]\d{9}(?!\d)/;
   function stripDoseLines(s) {
     var dropped = false;
-    var out = String(s || "").split("\n").map(function (ln) {
+    var out = String(s || "").split("\n").filter(function (ln) { return !CONTACT_IN_TEXT.test(ln); }).map(function (ln) {
       if (!DOSE_IN_TEXT.test(ln)) return ln;
       var m = /^(\s*(?:[-*•]|\d+[.)])\s+)/.exec(ln), pre = m ? m[1] : "";
       var kept = ln.slice(pre.length).replace(/([.!?])\s+(?=[A-Z(])/g, "$1\u0001").split("\u0001").map(function (sen) {

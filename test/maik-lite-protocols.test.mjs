@@ -79,4 +79,6 @@ test("back-of-book index rows are not evidence", () => {
   assert.equal(L.isContactPage({ heading: "PMSSY", text: "Shri A, SSO, 24013350, a.k@gov.in; Shri B, DDO, 24013351, b.t@nic.in" }), true);
   assert.equal(L.isContactPage({ heading: "National Health Mission India: Contact US", text: "Nirman Bhawan, New Delhi" }), true);
   assert.equal(L.isContactPage({ heading: "Septic shock", text: "Give 30 mL/kg crystalloid; report cases to idsp@nic.in." }), false);
+  const st = L.stripDoseLines("- Role: DR-TB coordinator\n- **Contact Number:** 9840012345\n- Email: ravi.k@gov.in\n- Call 108 for an ambulance");
+  assert.ok(!/9840012345|@gov/.test(st.text) && /coordinator/.test(st.text) && /108/.test(st.text), st.text);
 });
