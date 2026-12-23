@@ -490,11 +490,13 @@ test('throat: the coach asks for both pyriform fossae first, then the opening; p
   const b = M.newState('ogd-photo', 1); b.hand = null; b.s = 10; assert.doesNotMatch(M.coach(b), /fossa/);
 });
 
-test('Real view is on for every case; the button hides it for that case only', () => {
+test('cases open in the 3D models; Real view is remembered; no 3D means real frames', () => {
   const w = { ENDOLAB_MODEL: M, localStorage: { getItem: () => '0' } }; vm.runInNewContext(read('endolab-video.js'), { window: w, Math, JSON });
-  const V = w.ENDOLAB_VIDEO; assert.equal(V.on(), true, 'an old saved "off" from the button no longer counts');
-  V.show(false); assert.equal(V.on(), false); V.show(true); assert.equal(V.on(), true);
-  assert.ok(/ENDOLAB_VIDEO\.show\(true\);\s+st\.run = /.test(read('endolab.js')), 'a new case turns it on');
+  const V = w.ENDOLAB_VIDEO; V.show(false); assert.equal(V.on(), false); V.show(true); assert.equal(V.on(), true);
+  const src = read('endolab.js');
+  assert.match(src, /startGL\(\);\s+if \(G\.ENDOLAB_VIDEO\) G\.ENDOLAB_VIDEO\.show\(!st\.gl \|\| realFirst\(\)\);/);
+  assert.match(src, /setItem\("smd_endolab_view", real \? "real" : "3d"\)/);
+  assert.match(src, /function dropGL\(\) \{\s+if \(!st\.gl\) return;\s+if \(G\.ENDOLAB_VIDEO\) G\.ENDOLAB_VIDEO\.show\(true\)/);
 });
 
 test('colon frames: every segment travels, with measured motion and frames on disk', () => {
