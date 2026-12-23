@@ -7,7 +7,7 @@
  * whose cite is not in the topic's citations list is never used. Callers gate
  * every use on cite2 (smd_maik_cite2), so with the flag off nothing here runs. */
 import { sourceTitle } from "./_maik_proof.js";
-import { sectionKind } from "./_maik_protocol_pick.js";
+import { sectionKind, normConditionName, conditionNameVariants } from "./_maik_protocol_pick.js";
 
 export const KB_TABLE_EXPLAIN_CAP = 3000;
 // The disease reader's pending-review wording (kb-v2-loader.js NOTE), reused
@@ -278,8 +278,47 @@ function wholeWordIn(name, text) {
 }
 const ID_RE = /^[A-Za-z0-9_-]+$/;
 
+/* Bare states and generic words name no topic (Job X point 2): "Pregnancy"
+ * once matched a nephrostomy page through a stray alias, so a condition
+ * that is only a generic word matches nothing, alias or not. Folded forms
+ * (see normConditionName) are listed folded. */
+const CONDITION_GENERIC = new Set(("pregnancy pregnant sepsis shock pain fever diabetes hypertension infection injury inflammation bleeding hemorrhage dehydration obesity malnutrition insomnia anxiety depression diarrhea vomiting cough headache swelling fatigue weakness anemia constipation edema jaundice").split(" "));
+
+/* Resolve model-named conditions to topic ids by whole normalised equality
+ * (Job X point 2): a topic NAME matches before any alias, an alias shared
+ * by two or more topics matches nothing, and a leading acute/chronic drops
+ * only as a second try. Condition order is kept; duplicates collapse. */
+export function resolveConditionTopicIds(conditions, index) {
+  const list = Array.isArray(index) ? index : [];
+  if (!list.length || !Array.isArray(conditions) || !conditions.length) return [];
+  const byName = new Map(), byAlias = new Map();
+  const push = (m, k, id) => { const a = m.get(k) || []; if (!a.includes(id)) a.push(id); m.set(k, a); };
+  list.forEach((t) => {
+    if (!t || !t.id) return;
+    const nn = normConditionName(t.name);
+    if (nn) push(byName, nn, t.id);
+    (Array.isArray(t.aliases) ? t.aliases : []).forEach((a) => { const na = normConditionName(a); if (na) push(byAlias, na, t.id); });
+  });
+  const out = [], seen = new Set();
+  conditions.forEach((c) => {
+    if (typeof c !== "string") return;
+    const variants = conditionNameVariants(c);
+    if (!variants.length || variants.some((v) => CONDITION_GENERIC.has(v))) return;
+    let id = null;
+    for (const v of variants) {
+      const names = byName.get(v) || [];
+      if (names.length) { id = names[0]; break; }
+      const aliases = byAlias.get(v) || [];
+      if (aliases.length === 1) { id = aliases[0]; break; }
+    }
+    if (id && !seen.has(String(id).toLowerCase())) { seen.add(String(id).toLowerCase()); out.push(id); }
+  });
+  return out;
+}
+
 /* The matched disease pages first (the caller already applied the mismatch
- * filter), then pages whose usable name or alias stands whole in a picked
+ * filter), then pages resolved from the model's likely conditions (Job X),
+ * then pages whose usable name or alias stands whole in a picked
  * protocol's title or aliases, longest match first. At most 3 topics. */
 export function resolveKbTableTopicIds(args) {
   const grounding = Array.isArray(args && args.grounding) ? args.grounding : [];
@@ -302,6 +341,16 @@ export function resolveKbTableTopicIds(args) {
       const hit = index.find((t) => normWords(t.name) === normWords(g.name));
       if (hit) add(hit.id);
     });
+  }
+  if (out.length < 3) {
+    // Job X point 3: resolved condition topic ids (or raw condition names
+    // resolved here against the index) sit after the matched pages and
+    // before anything found through a protocol.
+    let cIds = [];
+    if (Array.isArray(args && args.conditionIds)) cIds = args.conditionIds;
+    else if (Array.isArray(args && args.conditionTopicIds)) cIds = args.conditionTopicIds;
+    if (!cIds.length && Array.isArray(args && args.conditions) && index.length) cIds = resolveConditionTopicIds(args.conditions, index);
+    cIds.forEach((id) => { if (out.length < 3) add(id); });
   }
   if (out.length < 3 && picked.length && index.length) {
     const cands = [];
@@ -417,7 +466,7 @@ export function selectKbTableLines(topics, question, cap) {
 
 async function loadResolvedTopics(env, args, opts) {
   const index = Array.isArray(opts && opts.index) ? normIndex(opts.index) : await loadKbTableIndex(env, opts);
-  const ids = resolveKbTableTopicIds({ grounding: args && args.grounding, pickedRecords: args && args.pickedRecords, index });
+  const ids = resolveKbTableTopicIds({ grounding: args && args.grounding, pickedRecords: args && args.pickedRecords, index, conditionIds: args && args.conditionIds, conditionTopicIds: args && args.conditionTopicIds, conditions: args && args.conditions });
   const topics = [];
   await Promise.all(ids.map(async (id) => {
     try {

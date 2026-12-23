@@ -48,8 +48,8 @@ import { safetyReadOn, safetyReadForAnswer, applySafetyFlags, verifySafetyFlags 
 import { protocolGivesDoseForDrug, protocolDosedDrugNames, carriedProtocolSource, stripDosingFromText, filterMonoFactsForProtocolDose, applyProtocolDoseGate, DOSING_FILTERED_PLACEHOLDER } from "../../_maik_protocol_dose.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
-import { kbTableSourcesForExplain, kbTableSourcesForCheck } from "../../_maik_kb_tables.js";
-import { pickProtocols, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, labelMistakeText, labelCarriedProtocolLines, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
+import { kbTableSourcesForExplain, kbTableSourcesForCheck, loadKbTableIndex, resolveConditionTopicIds } from "../../_maik_kb_tables.js";
+import { pickProtocolsAndConditions, protocolIdsForConditions, validateConditionNames, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, labelMistakeText, labelCarriedProtocolLines, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
 import { loadInteractionRules, interactionSourcesFor, namedMembersOfMentionedClasses } from "../../_maik_interactions.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
@@ -1754,6 +1754,34 @@ async function resolvePickedProtocols(env, idsIn, question, pkg) {
   return out;
 }
 
+// Job X point 2: a likely-condition name equal to a protocol title/alias
+// resolves to that protocol, after the picks (at most 3 in all). Cite2 only.
+async function appendConditionProtocols(env, picked, conditions, question) {
+  try {
+    if (!picked || !Array.isArray(conditions) || !conditions.length) return picked;
+    let index = [];
+    try { index = await loadProtocolIndex(env); } catch (e) { index = []; }
+    const extras = protocolIdsForConditions(conditions, index, picked.ids || []);
+    if (!extras.length) return picked;
+    const records = extras.map((id) => protocolRecord(index, id)).filter(Boolean);
+    const sources = await pickedProtocolSources(env, extras, question, { index }).catch(() => []);
+    picked.ids = (picked.ids || []).concat(extras).slice(0, 3);
+    picked.records = (picked.records || []).concat(records).slice(0, 3);
+    picked.sources = (picked.sources || []).concat(sources);
+  } catch (e) {}
+  return picked;
+}
+
+// Job X points 2-3: condition names -> Knowledge Base topic ids, resolved
+// server-side against the index (both steps pass the ids in). Cite2 only.
+async function conditionTopicIdsFor(env, conditions) {
+  try {
+    if (!Array.isArray(conditions) || !conditions.length) return [];
+    const index = await loadKbTableIndex(env).catch(() => []);
+    return resolveConditionTopicIds(conditions, index);
+  } catch (e) { return []; }
+}
+
 // Assemble judge reply into renumbered 1..n proofSources with excerpted passages only.
 // A sentence may carry up to 3 checked sources; "partial" counts as supported (shown cited).
 // Readable references (Job L point 5): at most 3 passages per source, no repeats and no
@@ -2352,10 +2380,25 @@ async function runCite2JobN(env, a) {
   // KV pick cache makes stage "second" deterministic). Ids are validated
   // against the index inside resolvePickedProtocols.
   let _picked = { ids: [], records: [], sources: [] };
+  let _condsNow = [];
   try {
     let _idsNow = Array.isArray(a.body.pickedProtocols) ? a.body.pickedProtocols : [];
-    if (!_idsNow.length) _idsNow = await pickProtocols(env, a.rawQ, { kv: usageKv(env) }).catch(() => []);
+    _condsNow = validateConditionNames(a.body.pickedConditions);
+    // Job X point 4: the check gets the SAME likely conditions /explain used,
+    // derived server-side (no client change needed): an echoed pickedConditions
+    // wins when present; otherwise the pick runs here again, served by the KV
+    // pick cache when the question was cacheable and by the same temp-0 call
+    // when it held identifiers (never cached). Echoed ids are validated
+    // against the protocol index inside resolvePickedProtocols.
+    if (!_condsNow.length || !_idsNow.length) {
+      const _pc = await pickProtocolsAndConditions(env, a.rawQ, { kv: usageKv(env) }).catch(() => null);
+      if (_pc) {
+        if (!_idsNow.length && Array.isArray(_pc.ids)) _idsNow = _pc.ids;
+        if (!_condsNow.length) _condsNow = validateConditionNames(_pc.conditions);
+      }
+    }
     if (_idsNow.length) _picked = await resolvePickedProtocols(env, _idsNow, a.rawQ, a.cpkg);
+    if (_condsNow.length) _picked = await appendConditionProtocols(env, _picked, _condsNow, a.rawQ);
   } catch (e) {}
   const _kbCpkg = _picked.records && _picked.records.length
     ? Object.assign({}, a.cpkg, { grounding: filterGroundingForPicked(a.cpkg.grounding, _picked.records) })
@@ -2403,7 +2446,7 @@ async function runCite2JobN(env, a) {
   let _tableCheckSrc = [];
   let _tableRest = [];
   try {
-    const _tArgs = { grounding: _kbCpkg.grounding, pickedRecords: _picked.records, question: String(a.cpkg.question || a.rawQ || "") };
+    const _tArgs = { grounding: _kbCpkg.grounding, pickedRecords: _picked.records, question: String(a.cpkg.question || a.rawQ || ""), conditionIds: await conditionTopicIdsFor(env, _condsNow).catch(() => []), conditions: _condsNow };
     const _all = await kbTableSourcesForCheck(env, _tArgs);
     const _tKey = (s) => s.topicId + "|" + s.citeId;
     // The answer's [n] follow /explain's order: keep the groups it saw in the
@@ -3357,13 +3400,14 @@ export async function onRequest(context) {
         }
         const _freeCheckOn = String(env.MAIK_FREECHECK || "") !== "0";
         let _pickedIds = [];   // Job P: picked protocol ids ride the reply to /cite
+        let _pickedConditions = [];   // Job X: likely conditions ride too (search aid only, never shown)
         function buildExplainExtras(ansText) {
           const fc = _freeCheckOn ? freeCheckAnswer(ansText, pkg) : null;
           const unsupported = (fc && fc.checked) ? fc.unsupported : [];
           const pr = (proofOn && ansText) ? buildSentenceProof(ansText, pkg) : null;
           const proofFields = pr ? Object.assign({ sentences: pr.sentences, proofSources: pr.sources }, (wantFollowups && pr.followups && pr.followups.length) ? { followups: pr.followups } : {}) : {};
-          const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {});
-          const jsonExtra = Object.assign({ unsupported }, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {});
+          const sseExtra = Object.assign({}, unsupported.length ? { unsupported } : {}, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {}, _pickedConditions.length ? { pickedConditions: _pickedConditions.slice() } : {});
+          const jsonExtra = Object.assign({ unsupported }, proofFields, _pickedIds.length ? { pickedProtocols: _pickedIds.slice() } : {}, _pickedConditions.length ? { pickedConditions: _pickedConditions.slice() } : {});
           return { sseExtra, jsonExtra };
         }
         /* BOUND THE GATE (2026-08-24). Measured on production: Gemini's first token is 2.0-4.2s, but
@@ -3411,7 +3455,7 @@ export async function onRequest(context) {
         let _pickP = null, _pickT0 = 0, _picked = { ids: [], records: [], sources: [] };
         if (cite2On && !_imgs.count) {
           _pickT0 = Date.now();
-          _pickP = pickProtocols(env, String(pkg.question || ""), { kv: usageKv(env) }).catch(() => []);
+          _pickP = pickProtocolsAndConditions(env, String(pkg.question || ""), { kv: usageKv(env) }).catch(() => ({ ids: [], conditions: [] }));
         }
         // Deterministic, zero-cost lexical re-rank of retrieved evidence before building the prompt.
         const _didRerank = false;
@@ -3436,8 +3480,11 @@ export async function onRequest(context) {
           const _pickIdsNow = _pickWait > 0
             ? await Promise.race([_pickP, new Promise((res) => setTimeout(() => res(null), _pickWait))])
             : null;
-          if (Array.isArray(_pickIdsNow) && _pickIdsNow.length) {
-            _picked = await resolvePickedProtocols(env, _pickIdsNow, String(pkg.question || ""), pkg);
+          const _pcNow = (_pickIdsNow && typeof _pickIdsNow === "object") ? _pickIdsNow : null;
+          if (_pcNow && ((_pcNow.ids && _pcNow.ids.length) || (_pcNow.conditions && _pcNow.conditions.length))) {
+            _pickedConditions = validateConditionNames(_pcNow.conditions);
+            if (_pcNow.ids && _pcNow.ids.length) _picked = await resolvePickedProtocols(env, _pcNow.ids, String(pkg.question || ""), pkg);
+            if (_pickedConditions.length) _picked = await appendConditionProtocols(env, _picked, _pickedConditions, String(pkg.question || ""));
             _pickedIds = _picked.ids;
           }
           // Paper search starts now, under the picked topic when there is one.
@@ -3503,7 +3550,7 @@ export async function onRequest(context) {
           // Knowledge Base table rows (Job R point 4): after the protocol,
           // before loosely matched notes; best-fitting rows, 3,000 chars max.
           let _tableSrc = [];
-          try { _tableSrc = await kbTableSourcesForExplain(env, { grounding: pkg.grounding, pickedRecords: _picked.records, question: String(pkg.question || "") }); } catch (e) { _tableSrc = []; }
+          try { _tableSrc = await kbTableSourcesForExplain(env, { grounding: pkg.grounding, pickedRecords: _picked.records, question: String(pkg.question || ""), conditionIds: await conditionTopicIdsFor(env, _pickedConditions).catch(() => []), conditions: _pickedConditions }); } catch (e) { _tableSrc = []; }
           _tableSrc = jobVFilterTableSources(_tableSrc, _dosedNamesE);
           const _kbFiltered = jobVFilterKbSources(_kb, _dosedNamesE);
           // Job S (cite2 only): patient-fit modifiers, the modifier disease's

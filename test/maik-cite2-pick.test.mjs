@@ -164,7 +164,7 @@ test("pick cache: same normalised question hits KV once; key holds no question t
   assert.equal(f2.calls.pickCount, 0, "second identical question served from KV");
   assert.equal(store.size, 1);
   const key = [...store.keys()][0];
-  assert.ok(key.startsWith("maik:pick2:"));
+  assert.ok(key.startsWith("maik:pick3:"), "Job X bumped the pick cache prefix (stored shape gained conditions)");
   assert.ok(!key.toLowerCase().includes("saanp") && !key.toLowerCase().includes("kaata"), "cache key is a hash, no question text");
   const f3 = makeFetch({ pickP: [SNAKE_NUM] });
   await pick.pickProtocols(env, "bed 1234567 saanp ne kaata hai ASV kab dena hai", { fetchImpl: f3.fetchImpl, kv });
@@ -222,7 +222,7 @@ test("explain cite2: a statin pick leaves the mismatched eye page out of the sou
   assert.ok(!calls.explain.join("\n").includes("RETINAL_SENTINEL"), "mismatched eye page left out of the full prompt (reference notes too)");
 });
 
-test("cite cite2: carried picked ids are used with no second pick, ahead of the notes", async () => {
+test("cite cite2: carried picked ids are used ahead of the notes (Job X derivation adds no conditions here)", async () => {
   const { fetchImpl, calls } = makeFetch({
     judge(parsed) {
       return parsed.sentences.map((s) => {
@@ -237,7 +237,7 @@ test("cite cite2: carried picked ids are used with no second pick, ahead of the 
     cite2: 1, pickedProtocols: ["snakebite-envenomation"]
   }, fetchImpl);
   assert.equal(r.data.ok, true);
-  assert.equal(calls.pickCount, 0, "no second pick when ids are carried");
+  assert.equal(calls.pickCount, 1, "Job X: /cite derives the same conditions server-side once (KV-served in prod); the stub answers no conditions, so carried ids stand");
   const judgeText = calls.judge.map((c) => c.userText).join("\n");
   assert.ok(judgeText.includes("Antisnake venom") || judgeText.includes("ASV"), "picked protocol text in checker sources (judge prompt carries source text, not titles)");
   assert.ok(judgeText.includes("10 vials"), "ASV dose lines reach the checker");
