@@ -27,3 +27,12 @@ test("a flattened MCQ is laid out one option per line before it reaches the mode
   const q = "Which vitamin? A) Vitamin A B) Vitamin C C) Vitamin D Answer with the option letter first.";
   assert.equal(M.layout(q, M.options(q)), "Which vitamin?\nA) Vitamin A\nB) Vitamin C\nC) Vitamin D\nAnswer with the option letter first.");
 });
+
+test("short forms that are English words expand only in capitals (iPhone 2026-12-23)", async () => {
+  globalThis.window = globalThis;
+  await import("../kb/ai/maik-kb.js");
+  const K = globalThis.MaiKKB;
+  assert.equal(K.expandAbbrev("Stop all medicines in this elderly patient"), "Stop all medicines in this elderly patient");
+  assert.match(K.expandAbbrev("ALL induction regimen"), /acute lymphoblastic leukemia/);
+  assert.match(K.expandAbbrev("He has fever"), /^He has fever$/);
+});
