@@ -262,8 +262,11 @@
     if (stage) stage.classList.add("edl-3d");
     gc.addEventListener("webglcontextlost", function (e) { try { e.preventDefault(); } catch (x) {} if ($("edlGL") === gc) dropGL(); });
   }
+  // Cases open in the 3D models; "Real view" shows the real frames, and the choice is remembered (smd_endolab_view "real").
+  function realFirst() { try { return lookV1() || G.localStorage.getItem("smd_endolab_view") === "real"; } catch (e) { return false; } }
   function dropGL() {
     if (!st.gl) return;
+    if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.show(true);   // no 3D: the real frames, never the flat drawing
     try { st.gl.dispose(); } catch (e) {}
     st.gl = null;
     var stage = $("edlStage"); if (stage) stage.classList.remove("edl-3d");
@@ -388,7 +391,6 @@
     var s = M.newState(id, seed);
     if (stillMotion()) s.hand = null;   // reduced motion: no hand tremor
     st.view = "run";
-    if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.show(true);
     st.run = { c: c, s: s, input: { push: 0, twist: 0, air: false, suction: false, wash: false }, keys: {}, msgN: 0, msgUntil: 0, msg: "", flash: 0, last: 0, coached: st.store.mode !== "exam", hudT: 0 };
     var ogd = c.route === "ogd";
     if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.load((G.ENDOLAB_LOADER && G.ENDOLAB_LOADER.V) || "", c.route);
@@ -427,7 +429,7 @@
           '<button class="edl-btn" data-act="nbi" id="edlNbi" aria-pressed="false">' + icon("filter_b_and_w") + "<span>Sim NBI</span></button>"
         : '<button class="edl-btn" data-act="position" id="edlPos">' + icon("airline_seat_flat") + "<span>Left</span></button>" +
           '<button class="edl-btn" data-act="pressure">' + icon("back_hand") + "<span>Pressure</span></button>") +
-      (G.ENDOLAB_VIDEO ? '<button class="edl-btn" data-act="realview" id="edlReal" aria-pressed="true">' + icon("videocam") + "<span>Frames</span></button>" : "") +
+      (G.ENDOLAB_VIDEO ? '<button class="edl-btn" data-act="realview" id="edlReal" aria-pressed="false">' + icon("videocam") + "<span>Real view</span></button>" : "") +
       (photosOn() ? '<button class="edl-btn" data-act="realpic" aria-label="Photo atlas">' + icon("image") + "<span>Atlas</span></button>" : "") +
       '<button class="edl-btn edl-photo" data-act="photo" aria-label="Capture photo">' + icon("photo_camera") + "<span>Capture</span></button>" +
       "</div></div></div>" +
@@ -436,6 +438,7 @@
     wireRun();
     st.onLeave = unwireRun;
     startGL();
+    if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.show(!st.gl || realFirst());
     sizeCanvas();
     st.run.last = now();
     showBrief();
@@ -1063,6 +1066,7 @@
       "</div></div>";
     paint(html);
     startGL();
+    if (G.ENDOLAB_VIDEO) G.ENDOLAB_VIDEO.show(true);   // the quiz keeps its real pictures
     sizeCanvas();
     var t0 = now(), still = R.drillState(q);
     (function tick() {
@@ -1138,8 +1142,13 @@
     if (act === "finish") return finish();
     if (act === "photo") return photo();
     if (act === "centre" && r) { M.setTip(r.s, 0, 0); return; }
-    // Real view on: real endoscopy frames where the lab has them; off: the 3D view, until the next case starts.
-    if (act === "realview") { G.ENDOLAB_VIDEO.show(!G.ENDOLAB_VIDEO.on()); return; }
+    // Real view on: real endoscopy frames where the lab has them; off: the 3D models. Kept for the next case.
+    if (act === "realview") {
+      if (!st.gl) { toastRun("3D is not available on this phone"); return; }
+      var real = !G.ENDOLAB_VIDEO.on(); G.ENDOLAB_VIDEO.show(real);
+      try { G.localStorage.setItem("smd_endolab_view", real ? "real" : "3d"); } catch (e) {}
+      return;
+    }
     if (act === "retro" && r) { M.toggleRetro(r.s); return; }
     if (act === "nbi" && r) { r.s.light = r.s.light === "nbi" ? "white" : "nbi"; toastRun(r.s.light === "nbi" ? "Simulated colour filter only. Do not use for optical diagnosis." : "White light"); return; }
     if (act === "realpic" && r) { openPhoto(photoKey(r.s), 0); return; }
