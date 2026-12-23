@@ -150,7 +150,9 @@ test("lab-value vignettes reach their protocol; ordinary values and children do 
   assert.equal(L.labProtocolId("HHS vs DKA difference in elderly"), "");
   assert.equal(L.labProtocolId("20M bitten by snake 1 hour ago, bleeding gums"), "snakebite-envenomation");
   assert.equal(L.labProtocolId("Burn 40% TBSA in 70 kg man, how much fluid"), "burns-initial-management");
-  assert.equal(L.labProtocolId("chemical burn to the eye"), "");
+  assert.equal(L.labProtocolId("chemical burn to the eye"), "chemical-eye-injury");
+  assert.equal(L.labProtocolId("lime splashed in child's eye"), "chemical-eye-injury");
+  assert.equal(L.labProtocolId("acid reflux and red eye"), "");
   assert.equal(L.labProtocolId("Post op day 2 patient, calf swelling, fever"), "deep-vein-thrombosis");
   assert.equal(L.labProtocolId("calf cramps at night"), "");
   assert.equal(L.labProtocolId("BNP high, what does it mean"), "", "a BNP alone is not a heart failure vignette");

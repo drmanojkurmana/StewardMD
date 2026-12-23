@@ -1959,6 +1959,7 @@
     // Named or plainly described emergencies that got no page, or the wrong one, on the Mac run (2026-12-23): "DKA patient, glucose 450" opened inpatient hyperglycaemia.
     ["diabetic-ketoacidosis", /\b(?:dka|diabetic keto\w*)\b/i, /\b(?:hhs|hyperosmolar|sick[- ]day|prevent\w*)\b/i],
     ["snakebite-envenomation", /\b(?:snake ?bites?|snake ?bit\w*|bitten by (?:a |the )?snake|(?:cobra|krait|viper)\w* (?:bite|bit\w*))\b/i, null],
+    ["chemical-eye-injury", /^(?=[\s\S]*\b(?:eyes?|ocular|cornea\w*)\b)(?=[\s\S]*\b(?:chemical\w*|acid\w*|alkali\w*|lime|chuna|cement|bleach|caustic|lye|splash\w*)\b)/i, /\b(?:drops?|eye ?drops?|glaucoma|reflux|uric|folic|valpro\w*|tranexamic)\b/i],
     ["burns-initial-management", /\btbsa\b|\bburns?\b[^.?]{0,40}(?:\b\d{1,2} ?%|\bfluid\w*|\bparkland\b)/i, /\b(?:eye|eyes|chemical eye|sun ?burn\w*)\b/i],
     ["deep-vein-thrombosis", /^(?=[\s\S]*\bcalf\b[^.?]{0,20}\b(?:swell\w*|swollen|pain\w*|tender\w*))(?=[\s\S]*\b(?:post[- ]?op\w*|after (?:surgery|operation)|immobil\w*|bed ?ridden|long[- ]?(?:haul )?flight|cancer|ocps?)\b)/i, /\b(?:cellulitis|baker\w*|cramp\w*|prophyla\w*)\b/i],
     ["paracetamol-overdose", /^(?=[\s\S]*\b(?:paracetamol|pcm|acetaminophen|crocin|dolo)\b)(?=[\s\S]*\b(?:took|taken|ate|consumed|swallowed|ingested|overdos\w*)\b)(?=[\s\S]*\b(?:[1-9]\d|\d{3}) ?(?:tabs?|tablets?|pills?)\b)/i, /\b(?:per day|daily|a day|each day|weeks?|months?)\b/i],
