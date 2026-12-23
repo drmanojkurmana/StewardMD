@@ -21,76 +21,77 @@
     "hi": "साइनस का संक्रमण कागज़ जैसी पतली हड्डी पार कर आँख या दिमाग़ में फैल सकता है। आँख के संकेतों के लिए [[en4-chandler]] देखें, माथे की सूजन (Pott's puffy tumour) पहचानें, और आँख, दिमाग़ या काली पपड़ी वाले ख़तरनाक संकेत उसी दिन रेफ़र करें।"
   },
   "see": {
-    "diagram": "diagrams/en4-sinusitis-complications.svg",
-    "w": 480,
-    "h": 300,
+    "img": "learn/media/en4-sinusitis-complications.webp",
+    "w": 960,
+    "h": 720,
     "alt": {
-      "en": "Two-panel sinusitis complications diagram without text. Left sagittal head shows a completely opacified frontal sinus eroding anteriorly to form forehead subperiosteal swelling (Pott's puffy tumour) and posteriorly into an epidural abscess against the frontal lobe. Right coronal view shows opacified left ethmoid cells breaching the amber lamina papyracea to form a subperiosteal orbital abscess pushing the left globe laterally, compared with the aerated right side.",
-      "hi": "बिना पाठ का दो-पैनल साइनसाइटिस जटिलताओं का चित्र। बाईं ओर सैजिटल सिर में पूरी तरह भरा frontal sinus आगे की दीवार तोड़कर माथे की सूजन (Pott's puffy tumour) और पीछे की दीवार तोड़कर epidural abscess बनाता है। दाईं ओर कोरोनल दृश्य में भरे बाएँ ethmoid सेल lamina papyracea के पार subperiosteal orbital abscess बनाकर बाईं आँख को बाहर धकेलते हैं।"
+      "en": "Midline sagittal cutaway of the forehead and face facing right showing a pus-filled frontal sinus with an air-fluid level, anterior subperiosteal swelling over the frontal bone raising the forehead skin (Pott's puffy tumour), a biconvex extradural collection behind the posterior sinus table indenting the dura over the frontal lobe, and normal nasal turbinates and sphenoid sinus below.",
+      "hi": "दाईं ओर मुख किए माथे और चेहरे का मध्य सैजिटल दृश्य (midline sagittal cutaway): मवाद से भरा frontal sinus जिसमें हवा-द्रव स्तर (air-fluid level) है, माथे की हड्डी के आगे सूजन (Pott's puffy tumour), पिछली दीवार के पीछे biconvex extradural जमाव जो dura को दबाता है, और नीचे सामान्य nasal turbinates व sphenoid sinus।"
     },
     "caption": {
-      "en": "Frontal sinusitis complications (Pott's puffy tumour and epidural abscess) alongside a coronal view of ethmoiditis with lamina papyracea breach and subperiosteal orbital abscess.",
-      "hi": "Frontal साइनसाइटिस की जटिलताएँ (Pott's puffy tumour व epidural abscess) और कोरोनल दृश्य में ethmoiditis से lamina papyracea के पार subperiosteal orbital abscess।"
+      "en": "Complicated frontal sinusitis in sagittal section: pus filling the frontal sinus, anterior forehead swelling (Pott's puffy tumour) and an extradural collection behind the posterior wall.",
+      "hi": "जटिल frontal sinusitis का सैजिटल दृश्य: मवाद से भरा frontal sinus, माथे की बाहरी सूजन (Pott's puffy tumour) और पिछली दीवार के पीछे extradural जमाव।"
     },
+    "credit": "Original, MAIKNOWLEDGE LLP",
     "hotspots": [
       {
-        "x": 0.163,
-        "y": 0.36,
+        "x": 0.57,
+        "y": 0.37,
         "label": {
-          "en": "Opacified frontal sinus",
-          "hi": "भरा हुआ frontal sinus"
+          "en": "Frontal sinus pus",
+          "hi": "Frontal sinus में मवाद"
         },
         "note": {
-          "en": "Completely filled with pus rather than air. Infection can breach either the anterior or posterior bony table.",
-          "hi": "हवा की जगह पूरी तरह मवाद से भरा। संक्रमण आगे या पीछे की हड्डी की दीवार तोड़ सकता है।"
+          "en": "Trapped purulent fluid with thickened inflamed mucosa inside the frontal sinus can spread both anteriorly and posteriorly through bone or valveless veins.",
+          "hi": "Frontal sinus में फँसा मवाद और सूजी हुई झिल्ली हड्डी या बिना वाल्व वाली नसों के रास्ते आगे और पीछे दोनों ओर फैल सकती है।"
         }
       },
       {
-        "x": 0.1,
-        "y": 0.333,
+        "x": 0.68,
+        "y": 0.31,
         "label": {
-          "en": "Forehead swelling (Pott's puffy)",
-          "hi": "माथे की सूजन (Pott's puffy)"
+          "en": "Pott's puffy tumour",
+          "hi": "Pott's puffy tumour"
         },
         "note": {
-          "en": "Subperiosteal abscess from frontal bone osteomyelitis. High risk of coexisting silent intracranial spread.",
-          "hi": "Frontal हड्डी के osteomyelitis से बना फोड़ा; इसके साथ भीतर मस्तिष्क में फैलाव का गंभीर खतरा रहता है।"
+          "en": "A boggy forehead swelling caused by a subperiosteal abscess and frontal bone osteomyelitis over the anterior sinus wall. It is a warning sign for intracranial spread.",
+          "hi": "आगे की दीवार के बाहर subperiosteal फोड़े और हड्डी के संक्रमण (osteomyelitis) से बनी माथे की नरम सूजन। यह दिमाग़ में फैलाव का गंभीर संकेत है।"
         }
       },
       {
-        "x": 0.21,
+        "x": 0.46,
         "y": 0.34,
         "label": {
-          "en": "Posterior table & epidural abscess",
-          "hi": "पिछली दीवार व epidural abscess"
+          "en": "Extradural collection",
+          "hi": "Extradural जमाव"
         },
         "note": {
-          "en": "Breach through the posterior wall lets infection enter the epidural space or frontal lobe; needs urgent contrast CT/MRI.",
-          "hi": "पिछली दीवार टूटने पर मवाद epidural space में पहुँच सकता है; तुरंत कंट्रास्ट CT/MRI ज़रूरी है।"
+          "en": "A biconvex epidural abscess behind the posterior table of the frontal sinus compresses the dura and frontal lobe. Needs urgent contrast imaging and neurosurgical/ENT input.",
+          "hi": "Frontal sinus की पिछली दीवार के पीछे biconvex epidural फोड़ा जो dura और frontal lobe को दबाता है। इसके लिए तुरंत contrast स्कैन व ENT/neurosurgery सलाह ज़रूरी है।"
         }
       },
       {
-        "x": 0.829,
-        "y": 0.447,
+        "x": 0.33,
+        "y": 0.34,
         "label": {
-          "en": "Subperiosteal orbital abscess",
-          "hi": "Subperiosteal orbital abscess"
+          "en": "Frontal lobe",
+          "hi": "Frontal lobe"
         },
         "note": {
-          "en": "Chandler stage III collection lateral to the paper-thin lamina papyracea displacing the globe laterally (proptosis).",
-          "hi": "कागज़ जैसी पतली lamina papyracea के बाहर Chandler स्टेज III मवाद का जमाव, जो आँख को बाहर धकेलता है।"
+          "en": "Lies directly behind the thin posterior wall and dura. Spread across the dura risks subdural empyema, meningitis or brain abscess.",
+          "hi": "पतली पिछली दीवार और dura के ठीक पीछे स्थित मस्तिष्क भाग। इसके पार संक्रमण फैलने से subdural empyema, meningitis या brain abscess का जोखिम रहता है।"
         }
       },
       {
-        "x": 0.892,
-        "y": 0.453,
+        "x": 0.42,
+        "y": 0.63,
         "label": {
-          "en": "Displaced globe",
-          "hi": "खिसकी हुई आँख"
+          "en": "Sphenoid sinus",
+          "hi": "Sphenoid sinus"
         },
         "note": {
-          "en": "Monitor visual acuity, colour vision, pupils and eye movements urgently; any drop signals an orbital emergency.",
-          "hi": "दृष्टि, रंग पहचान, पुतली और आँख की गति तुरंत जाँचें; कोई भी कमी आपात स्थिति है।"
+          "en": "Sits posteriorly at the skull base below the sella turcica and provides a clear midline landmark on sagittal views.",
+          "hi": "Sella turcica के नीचे skull base पर स्थित पीछे वाला sinus, जो सैजिटल दृश्य में स्पष्ट दिशा दिखाता है।"
         }
       }
     ]

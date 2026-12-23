@@ -21,76 +21,77 @@
     "hi": "STOP-Bang से स्क्रीनिंग करें, लेकिन पुष्टि पॉलीसोम्नोग्राफ़ी या होम स्लीप टेस्ट से कर [[enr2-ahi]] नापें। वयस्कों में CPAP या APAP पहला इलाज है; बड़े टॉन्सिल-एडिनॉइड वाले बच्चों में एडिनोटॉन्सिल्लेक्टॉमी मुख्य है।"
   },
   "see": {
-    "diagram": "diagrams/enr2-sleep-apnoea.svg",
-    "w": 480,
-    "h": 300,
+    "img": "learn/media/enr2-sleep-apnoea.webp",
+    "w": 960,
+    "h": 720,
     "alt": {
-      "en": "Two-panel obstructive sleep apnoea diagram without text. Left open-mouth view shows bilateral enlarged hypertrophic palatine tonsils nearly touching in the midline, a compressed midline uvula above and a dark narrowed oropharyngeal airway slot strictly below the uvula. Right sagittal view shows upper-airway collapse as the soft palate and tongue base fall back toward the posterior pharyngeal wall, with an enlarged adenoid pad superiorly.",
-      "hi": "बिना पाठ का दो-पैनल ऑब्सट्रक्टिव स्लीप एप्निया चित्र। बाईं ओर खुले मुँह में दोनों बढ़े हुए पैलेटाइन टॉन्सिल लगभग एक-दूसरे को छू रहे हैं, ऊपर दबा हुआ युवला और ठीक उसके नीचे संकरी काली वायुमार्ग दरार है। दाईं ओर सैजिटल दृश्य में नरम तालु और जीभ का पिछला हिस्सा पीछे की दीवार से सटकर वायुमार्ग को बंद कर रहे हैं।"
+      "en": "Midline sagittal cutaway of a supine adult head and neck resting on a contoured pillow with the face pointing upward, showing the open nasal cavity above, the soft palate drooping posteriorly toward the pharyngeal wall to severely narrow the retropalatal airway, the tongue base falling back to narrow the retroglossal airway, the epiglottis below, and the open larynx and trachea continuing toward the chest.",
+      "hi": "तकिए पर चित्त (supine) लेटे वयस्क के सिर और गर्दन का सैजिटल दृश्य (sagittal cutaway): ऊपर खुली नाक की नली, पीछे लटकता नरम तालु (soft palate) जो retropalatal रास्ते को बहुत संकरा करता है, पीछे खिसका जीभ का आधार (tongue base) जो retroglossal रास्ता दबाता है, नीचे epiglottis और आगे खुला स्वरयंत्र (larynx) व श्वासनली (trachea)।"
     },
     "caption": {
-      "en": "Grade 4 hypertrophic tonsils narrowing the oropharyngeal airway (left) and sagittal retropalatal plus retroglossal collapse during sleep (right).",
-      "hi": "ओरोफ़ैरिंजियल वायुमार्ग को संकरा करते ग्रेड 4 बढ़े हुए टॉन्सिल (बाएँ) और नींद के दौरान retropalatal तथा retroglossal संकुचन (दाएँ)।"
+      "en": "Supine sagittal upper airway showing gravitational posterior shift of the soft palate and tongue base, causing severe retropalatal and retroglossal narrowing.",
+      "hi": "चित्त (supine) अवस्था में गुरुत्वाकर्षण से नरम तालु और जीभ के आधार का पीछे खिसकना, जिससे retropalatal व retroglossal वायुमार्ग गंभीर रूप से संकरा हो जाता है।"
     },
+    "credit": "Original, MAIKNOWLEDGE LLP",
     "hotspots": [
       {
-        "x": 0.175,
-        "y": 0.5,
+        "x": 0.44,
+        "y": 0.3,
         "label": {
-          "en": "Hypertrophic right tonsil",
-          "hi": "बढ़ा हुआ दायाँ टॉन्सिल"
+          "en": "Nasal cavity",
+          "hi": "नाक की नली (Nasal cavity)"
         },
         "note": {
-          "en": "Grade 3 to 4 tonsils occupy over half the oropharyngeal width (Brodsky scale). Adenotonsillectomy is first-line in children.",
-          "hi": "ग्रेड 3 से 4 टॉन्सिल आधे से अधिक गले की चौड़ाई घेर लेते हैं। बच्चों में adenotonsillectomy प्रथम उपचार है।"
+          "en": "Airway remains patent anteriorly through the nasal passages, though septal deviation or turbinate hypertrophy increases upstream resistance.",
+          "hi": "नाक का मार्ग खुला रहता है, पर टेढ़ा septum या सूजे turbinates आगे के वायुमार्ग में रुकावट बढ़ा सकते हैं।"
         }
       },
       {
-        "x": 0.333,
-        "y": 0.5,
+        "x": 0.53,
+        "y": 0.49,
         "label": {
-          "en": "Hypertrophic left tonsil",
-          "hi": "बढ़ा हुआ बायाँ टॉन्सिल"
+          "en": "Soft palate",
+          "hi": "नरम तालु (Soft palate)"
         },
         "note": {
-          "en": "Kissing bilateral tonsils markedly raise airway resistance when pharyngeal dilator tone drops during sleep.",
-          "hi": "नींद में मांसपेशियाँ ढीली पड़ने पर आपस में सटते टॉन्सिल हवा का प्रतिरोध बहुत बढ़ा देते हैं।"
+          "en": "Droops backward during sleep toward the posterior pharyngeal wall, narrowing the retropalatal airway to a thin slit.",
+          "hi": "नींद में पीछे की दीवार की ओर गिरकर retropalatal वायुमार्ग को बहुत पतली दरार तक संकरा कर देता है।"
         }
       },
       {
-        "x": 0.254,
-        "y": 0.447,
+        "x": 0.61,
+        "y": 0.48,
         "label": {
-          "en": "Uvula",
-          "hi": "युवला (Uvula)"
+          "en": "Tongue base",
+          "hi": "जीभ का आधार (Tongue base)"
         },
         "note": {
-          "en": "Sits above the narrowed airway slot between the tonsillar poles; long redundant tissue contributes to snoring.",
-          "hi": "टॉन्सिल के बीच संकरे वायुमार्ग के ठीक ऊपर स्थित; इसका लंबा या सूजा होना खर्राटों में योगदान देता है।"
+          "en": "Loss of pharyngeal muscle tone lets the tongue base fall back, narrowing the retroglossal airway behind it.",
+          "hi": "मांसपेशियों का तनाव घटने से जीभ का पिछला हिस्सा पीछे खिसककर retroglossal जगह को संकरा करता है।"
         }
       },
       {
-        "x": 0.254,
-        "y": 0.567,
+        "x": 0.6,
+        "y": 0.54,
         "label": {
-          "en": "Narrowed oropharyngeal airway",
-          "hi": "संकरा ओरोफ़ैरिंजियल वायुमार्ग"
+          "en": "Posterior pharyngeal wall",
+          "hi": "पिछली ग्रसनी दीवार"
         },
         "note": {
-          "en": "Minimal residual lumen between kissing tonsils below the uvula.",
-          "hi": "युवला के नीचे सटते टॉन्सिल के बीच बचा हुआ संकरा मार्ग।"
+          "en": "Rigid wall backed by the cervical vertebrae. The collapsing soft palate and tongue base meet against it during apnoeic episodes.",
+          "hi": "गर्दन की हड्डियों से टिकी स्थिर दीवार। Apnoea के दौरान नरम तालु और जीभ का आधार इसी से सटकर वायुमार्ग रोकते हैं।"
         }
       },
       {
-        "x": 0.796,
-        "y": 0.533,
+        "x": 0.67,
+        "y": 0.51,
         "label": {
-          "en": "Retropalatal collapse",
-          "hi": "Retropalatal संकुचन"
+          "en": "Epiglottis",
+          "hi": "Epiglottis"
         },
         "note": {
-          "en": "Soft palate falls posteriorly against the pharyngeal wall (amber arrow), while the tongue base narrows the retroglossal space below (red arrow).",
-          "hi": "नरम तालु पीछे दीवार से सट जाता है (पीला निशान) और नीचे जीभ का आधार retroglossal जगह को संकरा करता है (लाल निशान)।"
+          "en": "Sits immediately below the tongue base and guards the laryngeal inlet leading to the trachea.",
+          "hi": "जीभ के आधार के ठीक नीचे स्थित पत्ता-नुमा भाग, जो श्वासनली (trachea) के प्रवेश की रक्षा करता है।"
         }
       }
     ]

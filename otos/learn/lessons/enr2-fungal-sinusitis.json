@@ -21,77 +21,65 @@
     "hi": "एक नियम फ़ंगल साइनस रोग बाँटता है: क्या फफूँद झिल्ली, हड्डी या नसों में घुस रही है? फ़ंगल बॉल और [[enr2-afrs]] नॉन-इनवेसिव हैं; एक्यूट इनवेसिव म्यूकरमाइकोसिस आपात स्थिति है जिसमें डीब्राइडमेंट और हाई-डोज़ लाइपोसोमल एम्फ़ोटेरिसिन B चाहिए।"
   },
   "see": {
-    "diagram": "diagrams/enr2-fungal-sinusitis.svg",
-    "w": 480,
-    "h": 300,
+    "img": "learn/media/enr2-fungal-sinusitis.webp",
+    "w": 960,
+    "h": 720,
     "alt": {
-      "en": "Three side-by-side coronal sinus schematics comparing fungal ball (thick bony maxillary wall with central calcified sphere), allergic fungal rhinosinusitis (expanding polyps with double-density mucin and bowed orbital wall) and acute invasive fungal sinusitis (black necrotic turbinate and red arrows breaching the orbit, cribriform plate and palate).",
-      "hi": "तीन कोरोनल साइनस चित्र: बाएँ फ़ंगल बॉल (मोटी मैक्सिलरी दीवार व बीच में कैल्सीफ़ाइड गोला), बीच में एलर्जिक फ़ंगल साइनोसाइटिस (फैलते पॉलिप्स व डबल-डेंसिटी म्यूसिन), और दाएँ एक्यूट इनवेसिव रोग (काला नेक्रोटिक ऊतक व आँख, क्रिब्रिफ़ॉर्म प्लेट और तालु में जाते लाल तीर)।"
+      "en": "Coronal cutaway of the face and paranasal sinuses showing a normal air-filled right maxillary sinus (viewer's left) and a dense mottled brown-tan fungal ball filling the left maxillary sinus (viewer's right) with intact bony walls, a straight midline nasal septum, symmetrical turbinates, clear ethmoid air cells and intact orbital floors.",
+      "hi": "चेहरे और साइनस का कोरोनल दृश्य (coronal cutaway): दाईं ओर (चित्र में बाएँ) सामान्य खाली हवा-भरा maxillary sinus, बाईं ओर (चित्र में दाएँ) घना भूरा-मटमैला fungal ball जिसकी हड्डी की दीवारें सुरक्षित हैं, सीधा बीच का nasal septum, सामान्य turbinates, साफ ethmoid कोशिकाएँ और सुरक्षित आँख के निचले हिस्से (orbital floors)।"
     },
     "caption": {
-      "en": "Three patterns of fungal rhinosinusitis: fungal ball (left), AFRS (centre) and acute invasive mucormycosis (right).",
-      "hi": "फ़ंगल राइनोसाइनोसाइटिस के तीन रूप: फ़ंगल बॉल (बाएँ), AFRS (बीच में) और एक्यूट इनवेसिव म्यूकरमाइकोसिस (दाएँ)।"
+      "en": "Unilateral maxillary sinus fungal ball (mycetoma) on the left side (viewer's right) with intact surrounding bone, contrasted with the normal air-filled right maxillary sinus.",
+      "hi": "बाईं ओर (चित्र में दाएँ) एकतरफ़ा maxillary sinus fungal ball (माइसीटोमा) और सुरक्षित हड्डी की दीवारें, सामने दाईं ओर सामान्य खाली sinus की तुलना में।"
     },
-    "credit": "Original diagram, Otos (MAIKNOWLEDGE LLP)",
+    "credit": "Original, MAIKNOWLEDGE LLP",
     "hotspots": [
       {
-        "x": 0.244,
-        "y": 0.523,
+        "x": 0.68,
+        "y": 0.59,
         "label": {
           "en": "Fungal ball (mycetoma)",
-          "hi": "फ़ंगल बॉल (माइसीटोमा)"
+          "hi": "Fungal ball (माइसीटोमा)"
         },
         "note": {
-          "en": "Unilateral tangled hyphae (often Aspergillus) inside a single sinus with thickened sclerotic bone; treat with endoscopic removal alone.",
-          "hi": "एक साइनस में मोटी हड्डी के साथ उलझे फ़ंगल हाइफ़े (अक्सर एस्पर्जिलस); केवल एंडोस्कोपिक सफ़ाई काफ़ी है।"
+          "en": "Non-invasive, unilateral tangled mass of fungal hyphae (most often Aspergillus) inside a single sinus. Treated by complete endoscopic evacuation without systemic antifungals in immunocompetent hosts.",
+          "hi": "एक साइनस में उलझे हुए फ़ंगल हाइफ़े (अक्सर Aspergillus) का गैर-आक्रामक गोला। सामान्य रोग-प्रतिरोधक मरीज़ में केवल endoscopic सफ़ाई से उपचार होता है।"
         }
       },
       {
-        "x": 0.523,
-        "y": 0.457,
+        "x": 0.31,
+        "y": 0.6,
         "label": {
-          "en": "AFRS expanding polyps",
-          "hi": "AFRS के फैलते पॉलिप्स"
+          "en": "Normal maxillary sinus",
+          "hi": "सामान्य maxillary sinus"
         },
         "note": {
-          "en": "Pressure remodels and bows thin orbital or skull base bone without invading tissue.",
-          "hi": "दबाव से आँख या खोपड़ी आधार की पतली हड्डी बिना आक्रमण के मुड़ जाती है।"
+          "en": "Healthy opposite sinus stays aerated and clear, lined only by thin mucosa. Fungal balls are typically unilateral.",
+          "hi": "दूसरी ओर का स्वस्थ साइनस हवा से भरा व साफ रहता है। Fungal ball अधिकतर एक ही तरफ़ होता है।"
         }
       },
       {
-        "x": 0.567,
-        "y": 0.533,
+        "x": 0.5,
+        "y": 0.56,
         "label": {
-          "en": "Hyperdense allergic mucin",
-          "hi": "हाइपरडेंस एलर्जिक म्यूसिन"
+          "en": "Nasal septum",
+          "hi": "नाक का सेप्टम (Nasal septum)"
         },
         "note": {
-          "en": "Heavy metals and calcium inside peanut-butter-like mucin give a double-density sign on CT.",
-          "hi": "गाढ़े म्यूसिन में कैल्शियम और भारी धातुएँ CT पर डबल-डेंसिटी चिह्न बनाती हैं।"
+          "en": "Divides the two nasal cavities symmetrically. Septal deviation does not define a fungal ball, which remains confined to its sinus.",
+          "hi": "दोनों नाक के मार्गों को बाँटता है। Fungal ball अपने साइनस के भीतर ही सीमित रहता है।"
         }
       },
       {
-        "x": 0.842,
-        "y": 0.473,
+        "x": 0.66,
+        "y": 0.475,
         "label": {
-          "en": "Necrotic eschar",
-          "hi": "नेक्रोटिक काली पपड़ी"
+          "en": "Intact orbital floor",
+          "hi": "सुरक्षित orbital floor"
         },
         "note": {
-          "en": "Angioinvasion thromboses vessels, turning turbinates or palate pale, anaesthetic and then black.",
-          "hi": "वाहिकाओं में थक्के जमने से टर्बिनेट या तालु सुन्न, पीला और फिर काला हो जाता है।"
-        }
-      },
-      {
-        "x": 0.858,
-        "y": 0.333,
-        "label": {
-          "en": "Orbit and brain invasion",
-          "hi": "आँख और दिमाग़ में आक्रमण"
-        },
-        "note": {
-          "en": "Rapid spread across bone into the orbit, cavernous sinus and frontal lobe carries high mortality without urgent surgery.",
-          "hi": "हड्डी पार कर आँख, कैवर्नस साइनस और दिमाग़ में तेज़ फैलाव तुरंत सर्जरी न होने पर घातक होता है।"
+          "en": "Bone between the sinus and the orbit remains unbreached, unlike acute invasive fungal rhinosinusitis which destroys bone and invades vessels.",
+          "hi": "आँख और साइनस के बीच की हड्डी सुरक्षित रहती है, जबकि acute invasive fungal रोग में हड्डी टूटती है और वाहिकाओं पर आक्रमण होता है।"
         }
       }
     ]
