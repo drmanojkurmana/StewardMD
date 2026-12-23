@@ -2290,7 +2290,7 @@
     if (!confirmed("Clear this VoiceNote (transcript + translation)? EMR fields you've already accepted are kept.")) return;
     st.voiceTranscript = ""; st.voiceTranscriptEn = ""; st.scribeSuggestions = null; st.scribeStats = null; st.dictatedInv = []; st._notesSavedText = "";
     st.scribeFilledFields = []; st.scribeGround = null; st.scribeOfflineDraft = false; st.scribeReview = {};
-    st.scribeDrugFixes = []; st.scribeDrugFixUndone = {}; st.scribeDrugFixSrc = ""; st.scribeRx = null; st.scribeSafety = null; st.scribeIcd = null; st.scribeSpeakerFix = {};
+    st.scribeDrugFixes = []; st.scribeDrugFixUndone = {}; st.scribeDrugFixSrc = ""; st.scribeDrugHints = []; st.scribeDrugPicked = {}; st.scribeRx = null; st.scribeSafety = null; st.scribeIcd = null; st.scribeSpeakerFix = {};
     st.scribeDraft = null;                                   // and the delta refine starts from zero again
     try { _lastFullTranscript = ""; _priorTranscript = ""; _lastRefinedTranscript = ""; _lastFullRefined = ""; _sentUpTo = 0; _sentCovered = ""; } catch (e) {}
     st.notesView = "raw";
@@ -4915,6 +4915,47 @@
     return (corrections || []).filter(Boolean).map(function (c) {
       return { from: String(c.from), to: String(c.to), confidence: c.confidence, undone: !!u[c.from + ">" + c.to] };
     });
+  }
+  // Brand names that sound like a word MaiK heard but does not know (scribe-drugsuggest.js). Read from the drug database on
+  // this phone; without that download there is nothing to look in and nothing is shown. Never applied without a tap.
+  var _drugWords = null;
+  function drugWords() {
+    if (!_drugWords) {
+      var url = "/data/scribe/ordinary-words.json";
+      _drugWords = (G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON ? G.SMD_CONTENT.fetchJSON(url, { optional: true })
+        : G.fetch(url).then(function (r) { return r.ok ? r.json() : null; })).then(function (t) {
+          if (!t) { _drugWords = null; return null; }
+          var o = Object.create(null); String(t).split(" ").forEach(function (w) { o[w] = 1; }); return o;
+        }, function () { _drugWords = null; return null; });
+    }
+    return _drugWords;
+  }
+  function scribeDrugSuggest(src) {
+    var S = G.SMD_SCRIBEDRUGSUGGEST, DB = G.SMD_OFFLINEDB;
+    if (!(scribeClinicalOn() && S && src && DB && DB.installed && DB.installed() && DB.query)) return Promise.resolve();
+    return drugWords().then(function (words) {
+      if (!words) return;
+      var gen = Object.create(null), extra = [];
+      ((G.MEDDRUGS && G.MEDDRUGS._list) || []).forEach(function (d) {
+        [d.generic].concat(d.brands || []).forEach(function (n) { var m = /^[A-Za-z]{4,}/.exec(String(n || "")), k = m && S.key(m[0]); if (k && !gen[k]) { gen[k] = 1; extra.push(m[0]); } });
+      });
+      return S.suggest(src, {
+        isKnown: function (k) { return !!(words[k] || words[k.replace(/s$/, "")] || gen[k]); },
+        lookup: function (letters, s) {
+          var q = S.lookupQuery(letters, s);
+          return DB.query(q.sql, q.vals).then(function (raw) {
+            var rows = S.rowsFrom(raw, function (k) { return gen[k]; }), have = {}, k0 = S.key(s.word);
+            rows.forEach(function (r) { have[S.key(r.name)] = r; });
+            if (have[k0] && have[k0].n >= 8) return [];        // a brand many makers sell: heard correctly
+            extra.forEach(function (n) { var k = S.key(n); if (!have[k] && letters.indexOf(k.charAt(0)) >= 0) rows.push({ name: n, n: 0, generic: true }); });
+            return rows;
+          });
+        }
+      }).then(function (list) {
+        if (src !== (st.scribeDrugFixSrc || src)) return;      // a newer transcript is already on screen
+        st.scribeDrugHints = list; paint();
+      });
+    }).catch(function () {});
   }
   // Toggle one correction off (or back on) and re-draft the note from the same transcript, so Undo
   // actually changes the draft rather than only the label. Doctor-initiated, so failures speak up.

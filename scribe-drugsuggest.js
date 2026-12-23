@@ -74,14 +74,35 @@
     return list.reduce(function (p, s) {
       return p.then(function (out) {
         return opts.lookup(firstLetters(s.word), s).then(function (rows) {
-          var o = rank(s.word, rows); if (o.length) out.push({ from: s.word, index: s.index, options: o });
+          var o = rank(s.word, rows);
+          // A word that is itself a brand was most likely heard right: asking about it is mostly noise.
+          if (o.length && key(o[0]) !== key(s.word)) out.push({ from: s.word, index: s.index, options: o });
           return out;
         });
       });
     }, Promise.resolve([]));
   }
 
-  var API = { suggest: suggest, suspects: suspects, rank: rank, sound: sound, firstLetters: firstLetters, key: key };
+  // One read of the phone's drug database per word: brands grouped by first word, for the letters this sound can start with.
+  function lookupQuery(letters, suspect) {
+    var like = [], where = [], len = key(suspect.word).length;
+    function any(col, list) { if (!list.length) return "0"; return "MAX(" + list.map(function (v) { like.push("%" + v + "%"); return col + " LIKE ?"; }).join(" OR ") + ")"; }
+    var st = any("brand", (suspect.strengths || []).slice(0, 4)), fm = any("form", (suspect.forms || []).slice(0, 4));
+    var vals = String(letters).split("").map(function (c) { where.push("brand LIKE ?"); return c + "%"; });
+    return { sql: "SELECT substr(brand,1,instr(brand||' ',' ')-1) AS w, COUNT(*) AS n, " + st + " AS st, " + fm + " AS fm FROM drugs WHERE " + where.join(" OR ") + " GROUP BY lower(w) HAVING length(w) BETWEEN ? AND ?", vals: like.concat(vals, [Math.max(4, len - 3), len + 4]) };
+  }
+  // "Telwake-CT" and "Telwake" are one name.
+  function rowsFrom(raw, isGeneric) {
+    var by = {}, out = [];
+    (raw || []).forEach(function (r) {
+      var m = /^[A-Za-z]{4,}/.exec(String(r.w || "")); if (!m) return;
+      var k = key(m[0]), e = by[k]; if (!e) { e = by[k] = { name: m[0], n: 0, st: false, fm: false, generic: !!isGeneric(k) }; out.push(e); }
+      e.n += +r.n || 0; if (+r.st) e.st = true; if (+r.fm) e.fm = true;
+    });
+    return out;
+  }
+
+  var API = { lookupQuery: lookupQuery, rowsFrom: rowsFrom, suggest: suggest, suspects: suspects, rank: rank, sound: sound, firstLetters: firstLetters, key: key };
   if (root) root.SMD_SCRIBEDRUGSUGGEST = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : null);
