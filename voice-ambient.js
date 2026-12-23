@@ -150,6 +150,10 @@
     var refineEveryChunks = state.refineEveryChunks;
     var chunkN = state.chunkN;
     if (!refineEveryChunks || refineEveryChunks <= 0 || !chunkN || chunkN <= 0) return false;
+    // prevN given: windows can be shorter than a full chunk, so fire when the count crosses a multiple.
+    if (typeof state.prevN === "number") {
+      return Math.floor((chunkN + 1e-6) / refineEveryChunks) > Math.floor((state.prevN + 1e-6) / refineEveryChunks);
+    }
     return chunkN % refineEveryChunks === 0;
   }
 
@@ -165,6 +169,15 @@
   // nobody wrote (or a typo) can never flip a default in either direction.
   function flagOn(key) { try { var v = root && root.localStorage && root.localStorage.getItem(key); return v === "1" || v === "on" || v === "true"; } catch (e) { return false; } }
   function flagOff(key) { try { var v = root && root.localStorage && root.localStorage.getItem(key); return v === "0" || v === "off" || v === "false"; } catch (e) { return false; } }
+
+  // TELUGU WINDOW (flag smd_scribe_te_window, DEFAULT ON, "0" = off). The Telugu specialist needs many
+  // tokens per word, so a dense 11-15 s window hits whisper's text limit and its last words are lost.
+  // A shorter window for that model only; every other model keeps the caller's chunkMs.
+  var TE_WINDOW_MS = 10000;
+  function windowMs(model, engine, chunkMs) {
+    if (engine !== "clinical" || !/^telugu-/.test(String(model || "")) || flagOff("smd_scribe_te_window")) return chunkMs;
+    return Math.min(chunkMs, TE_WINDOW_MS);
+  }
 
   // CONTINUOUS CAPTURE gate (smd_voice_continuous, DEFAULT OFF). True only when the flag is on AND
   // this build's capture session actually exposes a native flush — i.e. a plugin binary that ships
@@ -217,6 +230,7 @@
     var refineEveryChunks = opts.refineEveryChunks;
     var onRefine = opts.onRefine;
     // rolling-capture state (Task 5) — see armChunk() below
+    var winMs = chunkMs, prevN = 0;   // this window's length; chunkN before it was counted
     var fullTranscript = "", chunkN = 0, chunkTimer = null, fbTimer = null, curSession = null, stopping = false;
     var chunkStarted = false, sawDownload = false;   // per-chunk: gate the window timer on real recording
     // Rolling capture starts on clinical (on-device Whisper). If Whisper is unavailable on this
@@ -310,6 +324,7 @@
       probing = !!(probeEnabled && !probeDone && !opts.model && engine === "clinical" &&
                    reqLang === "auto" && detectedLang === null && root.SMD_VOICE.probeModel);
       if (probing) { routedModel = root.SMD_VOICE.probeModel(); decodeLang = "auto"; }
+      winMs = probing ? chunkMs : windowMs(routedModel, engine, chunkMs);
       // Tell the caller which on-device model this chunk will use (for the "which model" chip).
       try {
         if (opts.onModel && engine === "clinical" && root.SMD_VOICE.pickModel) {
@@ -354,7 +369,7 @@
       chunkStarted = true;
       if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; }
       if (chunkTimer) clearTimeout(chunkTimer);
-      chunkTimer = setTimeout(closeChunk, probing ? probeMs : chunkMs);
+      chunkTimer = setTimeout(closeChunk, probing ? probeMs : winMs);
     }
     function closeChunk() {
       chunkTimer = null; if (fbTimer) { clearTimeout(fbTimer); fbTimer = null; }
@@ -420,7 +435,7 @@
       errStreak = 0; clinicalErrs = 0; silenceStreak = 0;   // a good window means the current engine works
       // Auto mode: adapt the model for the next chunk to THIS chunk's detected language.
       if ((opts.language || "auto") === "auto") { var d = detectScript(chunkText); if (d) setDetectedLang(d); }
-      chunkN++;
+      prevN = chunkN; chunkN += winMs / chunkMs;         // counted in full chunks, so short windows do not redraft the note more often
       fullTranscript = accumulate(fullTranscript, chunkText);
     }
     function onChunkFinal(chunkText) {
@@ -449,7 +464,7 @@
       // draft first, and only then let the pause take effect. Ordering is the whole fix.
       var pauseFlush = pausing; if (pauseFlush) pausing = false;
       tick(fullTranscript, stopping);
-      if (onRefine && !paused && needsRefine({ chunkN: chunkN, refineEveryChunks: refineEveryChunks, final: stopping || pauseFlush })) {
+      if (onRefine && !paused && needsRefine({ chunkN: chunkN, prevN: prevN, refineEveryChunks: refineEveryChunks, final: stopping || pauseFlush })) {
         try { onRefine(fullTranscript); } catch (e) {}
       }
       if (pauseFlush) paused = true;                     // now the mic stays down until resume()
@@ -466,7 +481,7 @@
       if (chunkTimer) { clearTimeout(chunkTimer); chunkTimer = null; }
       foldChunk(chunkText);
       tick(fullTranscript, false);
-      if (onRefine && needsRefine({ chunkN: chunkN, refineEveryChunks: refineEveryChunks, final: false })) {
+      if (onRefine && needsRefine({ chunkN: chunkN, prevN: prevN, refineEveryChunks: refineEveryChunks, final: false })) {
         try { onRefine(fullTranscript); } catch (e) {}
       }
       chunkStarted = false; startChunkTimer();           // next window on the SAME open mic
@@ -518,7 +533,7 @@
   // Any scribe session still listening. Stopped ones are dropped on each call.
   function live() { _live = _live.filter(function (c) { return c.live(); }); return _live.length > 0; }
 
-  var API = { start: start, live: live, reduce: reduce, splitReported: splitReported, needsLLM: needsLLM, accumulate: accumulate, needsRefine: needsRefine, detectScript: detectScript, isSilence: isSilence, useFlush: useFlush, probeRoute: probeRoute, _version: "1.0" };
+  var API = { start: start, live: live, reduce: reduce, splitReported: splitReported, needsLLM: needsLLM, accumulate: accumulate, needsRefine: needsRefine, detectScript: detectScript, isSilence: isSilence, useFlush: useFlush, windowMs: windowMs, probeRoute: probeRoute, _version: "1.0" };
   if (root) root.SMD_AMBIENT = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : null);

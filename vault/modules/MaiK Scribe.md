@@ -27,6 +27,9 @@ Whisper only; consultation audio never leaves the phone.
   "en"/"auto" -> the device's; before 2026-10-02 it was always `navigator.language`), and the OPD field
   strip names the engine. **With the kill switch "0":** "Fast · on-device STT" / engine "On-device" is a claim the
   OS recognizers do not guarantee (they may send audio to Apple/Google). See [[Flags]], [[StewardMD Edge]].
+- `smd_scribe_te_window` - DEFAULT ON, localStorage only ("0" = off). `voice-ambient.js windowMs()` gives
+  the Telugu specialist 10 s windows instead of 15 s (whisper text limit cuts dense Telugu). Test:
+  `test/voice-ambient-telugu-window.test.mjs` (2026-12-23).
 - `smd_scribe_reported_gate` — DEFAULT ON, localStorage only ("0" = off). `voice-ambient.js reduce()`
   pulls out clauses that report a reading ("my BP was 150/90", "sugar at home was 300", "BP was 80/50
   before fluids") and merges them as speaker "patient", so they never fill objective vitals. Plain
@@ -84,7 +87,7 @@ Whisper only; consultation audio never leaves the phone.
     machine, keyed per visit — `episodeId`/`visitId`/`ticketId`/mrn fallback chain), `askScribeConsent`,
     localStorage key `smd_scribe_consent_visits`; `recordingBanner` (sticky, every tab, not just
     Assessment's orb) with its own elapsed timer (`#oeRecTimer`, ticked by the existing `tickElapsed`).
-- `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
+- `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks (10s on the Telugu model), `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
   from EMR fields, keeps `out.en` intact for the VoiceNote).
