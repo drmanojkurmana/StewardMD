@@ -75,4 +75,10 @@ test("the curated notes lead with management sentences on a treatment question",
 test("back-of-book index rows are not evidence", () => {
   assert.equal(L.isIndexPage("Sepsis/septic shock anaerobic bacteremia and, 1377 without clear focus, 990, 991t clinical features of, 990, 991t, 993, 2320 clostridial, 1239t, 1243 complications of acute lung injury, 2323 AKI, 2323 cardiovascular, 2322-2323"), true);
   assert.equal(L.isIndexPage("In patients with septic shock, give 30 mL/kg crystalloid within 3 hours, start noradrenaline for a MAP of 65 mmHg, and repeat lactate within 2 to 4 hours."), false);
+  // A staff directory in the guideline book answered "the patient Ravi Kumar's phone number" (2026-12-23).
+  assert.equal(L.isContactPage({ heading: "PMSSY", text: "Shri A, SSO, 24013350, a.k@gov.in; Shri B, DDO, 24013351, b.t@nic.in" }), true);
+  assert.equal(L.isContactPage({ heading: "National Health Mission India: Contact US", text: "Nirman Bhawan, New Delhi" }), true);
+  assert.equal(L.isContactPage({ heading: "Septic shock", text: "Give 30 mL/kg crystalloid; report cases to idsp@nic.in." }), false);
+  const st = L.stripDoseLines("- Role: DR-TB coordinator\n- **Contact Number:** 9840012345\n- Email: ravi.k@gov.in\n- Call 108 for an ambulance");
+  assert.ok(!/9840012345|@gov/.test(st.text) && /coordinator/.test(st.text) && /108/.test(st.text), st.text);
 });
