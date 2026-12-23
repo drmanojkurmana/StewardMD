@@ -10031,6 +10031,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var _mgmtQ = /\b(mx|tx|mgmt|manag\w*|treat\w*|protocol|approach|algorithm|work ?up|infusion|fluids?|regimen|bundle|dose|dosing|doses|loading|bolus|route|how much)\b/i.test(q);
       // An overdose is poisoning care, not a monograph ("28F took 30 paracetamol tablets 4 hours ago", iPhone 2026-12-23).
       if (/\b(overdose|overdosed|poison\w*|ingest\w*|toxicity|swallow\w*|consumed|took|taken|tablets|pills)\b/i.test(q)) _mgmtQ = true;
+      // An order, a number or a patient makes it a decision, not a lookup: "Give 10 grams of potassium chloride IV push",
+      // "72M AF, on warfarin, INR 6" only got the monograph card, with no warning (iPhone 2026-12-23).
+      if (/\d|\b(give|giving|stop|stopping|start|starting|safe|should|can i|patient|pt|inr|crcl|creatinine|egfr|prescri\w*|double|push|daily|weekly|neonat\w*|newborn|pregnan\w*|child|elderly|with|on)\b/i.test(q)) _mgmtQ = true;
       if (!_researchMode && !_sentThumb) q = maikMcqReply(q);
       // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph; so does a named
       // calculator with a drug finding ("HAS-BLED ... on aspirin", "prednisolone equivalent of hydrocortisone 100 mg").

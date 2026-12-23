@@ -77,3 +77,13 @@ test("an overdose question skips the monograph card (iPhone 2026-12-23)", async 
   assert.ok(!re.test("paracetamol"));
   assert.ok(!re.test("side effects of amiodarone"));
 });
+
+test("an order or a patient skips the monograph card; a plain lookup keeps it (iPhone 2026-12-23)", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync(new URL("../home.js", import.meta.url), "utf8");
+  const m = src.match(/if \((\/\\d\|\\b\(give[^\n]*?\/i)\.test\(q\)\) _mgmtQ = true;/);
+  assert.ok(m, "order skip rule present");
+  const re = eval(m[1]);
+  for (const q of ["Give 10 grams of potassium chloride IV push", "72M AF, on warfarin, INR 6, no bleeding", "Should I stop his warfarin?", "Morphine 100 mg IV for pain?", "Patient CrCl 25 needs meropenem"]) assert.ok(re.test(q), q);
+  for (const q of ["warfarin", "paracetamol", "side effects of amiodarone", "metformin mechanism"]) assert.ok(!re.test(q), q);
+});
