@@ -94,6 +94,10 @@ Whisper only; consultation audio never leaves the phone.
   can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
   phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
   No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
+- **Android retries (2026-12-23):** whisper.cpp decodes a block again (up to 5 times) when the text looks repetitive, and normal
+  Telugu often looks so to it: 51-86 s for a 8-12 s block on a Pixel 9. `whisper_jni.cpp` sets `entropy_thold` 1.8 and one retry
+  (`temperature_inc` 0.6). Do not remove the last retry: on noise the model then writes long made-up text. Needs a native build.
+  Test: `test/whisper-android-retry.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
