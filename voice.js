@@ -1082,8 +1082,9 @@
       N.whisperModelInstalled(key).then(function (r) {
         var ok = r && r.installed;
         // "Not downloaded" in quiet grey: it is a choice, not an error (owner 2026-12-16: red "Not installed" on every card read as broken).
-        st.textContent = ok ? "Installed" : "Not downloaded"; st.className = "smdv-st " + (ok ? "ok" : "no");
-        dl.style.display = ok ? "none" : ""; del.style.display = ok ? "" : "none";
+        var upd = ok && r.update;   // works as it is, but a better file is out
+        st.textContent = upd ? "Update available" : ok ? "Installed" : "Not downloaded"; st.className = "smdv-st " + (ok ? "ok" : "no");
+        dl.setAttribute("aria-label", upd ? "Update" : "Download"); dl.style.display = ok && !upd ? "none" : ""; del.style.display = ok ? "" : "none";
         prog.style.display = "none"; el.classList.toggle("installed", !!ok);
       }).catch(function () { st.textContent = "Status unavailable"; });
     }
