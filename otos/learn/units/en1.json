@@ -1,0 +1,68 @@
+{
+  "id": "en1",
+  "title": {
+    "en": "Ear: how it works and how we test it",
+    "hi": "कान: यह कैसे काम करता है और हम इसकी जाँच कैसे करते हैं"
+  },
+  "level": "mbbs",
+  "lessons": [
+    "en1-external-middle-ear",
+    "en1-inner-ear-hearing",
+    "en1-balance",
+    "en1-tuning-forks",
+    "en1-audiogram",
+    "en1-tympanogram"
+  ],
+  "glossary": {
+    "en1-abg": {
+      "term": {
+        "en": "air-bone gap (ABG)",
+        "hi": "एयर-बोन गैप (air-bone gap, ABG)"
+      },
+      "def": {
+        "en": "Air-conduction threshold minus bone-conduction threshold at the same frequency, in dB. A gap of 15 dB or more at one frequency, or 10 dB or more across three frequencies, points to conductive disease in the outer or middle ear.",
+        "hi": "एक ही आवृत्ति पर एयर कंडक्शन (air conduction) थ्रेशोल्ड घटा बोन कंडक्शन (bone conduction) थ्रेशोल्ड, dB में। एक आवृत्ति पर 15 dB या ज़्यादा, या तीन आवृत्तियों पर 10 dB या ज़्यादा का अंतर बाहरी या मध्य कान की कंडक्टिव (conductive) बीमारी दिखाता है।"
+      }
+    },
+    "en1-pta": {
+      "term": {
+        "en": "pure-tone average (PTA)",
+        "hi": "प्योर-टोन एवरेज (pure-tone average, PTA)"
+      },
+      "def": {
+        "en": "The arithmetic mean of air-conduction thresholds in one ear. WHO 2021 grades hearing loss on PTA4 (500, 1000, 2000 and 4000 Hz) in the better ear; PTA3 uses 500, 1000 and 2000 Hz.",
+        "hi": "एक कान के एयर कंडक्शन थ्रेशोल्ड का औसत। WHO 2021 बेहतर कान के PTA4 (500, 1000, 2000 और 4000 Hz) से सुनवाई की कमी तय करता है; PTA3 में 500, 1000 और 2000 Hz लेते हैं।"
+      }
+    },
+    "en1-endolymph": {
+      "term": {
+        "en": "endolymph",
+        "hi": "एंडोलिम्फ (endolymph)"
+      },
+      "def": {
+        "en": "Potassium-rich fluid filling the membranous labyrinth (scala media, semicircular canals, utricle and saccule). The stria vascularis maintains it at about +80 mV so hair cells depolarise when stereocilia bend.",
+        "hi": "पोटैशियम से भरपूर द्रव जो झिल्लीदार लेबरिंथ (scala media, अर्धवृत्ताकार नलिकाएँ, utricle और saccule) को भरता है। Stria vascularis इसे लगभग +80 mV पर रखती है जिससे stereocilia मुड़ने पर हेयर सेल सक्रिय होते हैं।"
+      }
+    },
+    "en1-compliance": {
+      "term": {
+        "en": "static admittance (compliance)",
+        "hi": "स्टैटिक एडमिटेंस (static admittance / compliance)"
+      },
+      "def": {
+        "en": "How easily acoustic energy flows across the eardrum and middle ear at peak pressure, measured in mL (mmho) with a 226 Hz probe tone. Adult normal range is roughly 0.3 to 1.6 mL.",
+        "hi": "पीक दबाव पर कान के पर्दे और मध्य कान से ध्वनि ऊर्जा कितनी आसानी से गुज़रती है, इसे 226 Hz प्रोब टोन से mL (mmho) में नापते हैं। वयस्क सामान्य सीमा लगभग 0.3 से 1.6 mL है।"
+      }
+    },
+    "en1-transformer": {
+      "term": {
+        "en": "middle-ear transformer",
+        "hi": "मध्य कान ट्रांसफॉर्मर (middle-ear transformer)"
+      },
+      "def": {
+        "en": "The combined area ratio (large eardrum to small stapes footplate) and ossicular lever ratio that overcomes the air-to-fluid impedance mismatch, recovering about 25 to 27 dB of acoustic energy.",
+        "hi": "बड़े कान के पर्दे और छोटे stapes footplate का क्षेत्रफल अनुपात तथा अस्थिकाओं का लीवर अनुपात मिलकर हवा से द्रव की प्रतिरोध बाधा (impedance mismatch) पार करते हैं और लगभग 25 से 27 dB ऊर्जा बचाते हैं।"
+      }
+    }
+  }
+}

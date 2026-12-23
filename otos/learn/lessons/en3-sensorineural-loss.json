@@ -1,0 +1,262 @@
+{
+  "id": "en3-sensorineural-loss",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "WHO 2021 better-ear PTA4 grades from docs/otos/rules-hearing.md rule H5",
+      "NIHL 4000 Hz notch with 8000 Hz recovery, presbycusis, ANSD (OAE present, ABR absent) and rollover index >=0.45 from docs/otos/rules-hearing.md rules H22, H23, H27, H28",
+      "Common ototoxic drug list (aminoglycosides, cisplatin, loop diuretics, salicylates, quinine)"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Sensorineural hearing loss",
+    "hi": "संवेदी-तंत्रिकीय बहरापन (SNHL)"
+  },
+  "idea": {
+    "en": "Sensorineural hearing loss (SNHL) arises in the cochlea or auditory nerve, so air and bone conduction drop together with no [[en3-abg]]. Match the audiogram shape to the cause (presbycusis, noise, ototoxicity) and always order MRI when loss is asymmetric.",
+    "hi": "संवेदी-तंत्रिकीय बहरापन (SNHL) कॉक्लिया या श्रवण तंत्रिका (auditory nerve) की खराबी से होता है, इसलिए बिना [[en3-abg]] के एयर और बोन कंडक्शन दोनों गिरते हैं। ऑडियोमेट्री के आकार को कारण से मिलाएँ (उम्र, शोर, दवाइयाँ) और असमान बहरापन हो तो हमेशा MRI कराएँ।"
+  },
+  "see": {
+    "img": "learn/media/en3-sensorineural-loss.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Cross-section of the organ of Corti showing the basilar membrane, inner and outer hair cells under the tectorial membrane, and an inset of bent stereocilia admitting potassium ions.",
+      "hi": "ऑर्गन ऑफ़ कॉर्टी का चित्र जिसमें बेसिलर मेम्ब्रेन, टेक्टोरियल मेम्ब्रेन के नीचे इनर और आउटर हेयर सेल्स, और मुड़े स्टीरियोसीलिया में पोटेशियम प्रवेश का इनसेट है।"
+    },
+    "caption": {
+      "en": "Organ of Corti: outer hair cells are most vulnerable to noise, ageing and ototoxic drugs.",
+      "hi": "ऑर्गन ऑफ़ कॉर्टी: शोर, बढ़ती उम्र और ओटोटॉक्सिक दवाओं से सबसे पहले आउटर हेयर सेल्स खराब होती हैं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.42,
+        "y": 0.25,
+        "label": {
+          "en": "Tectorial membrane",
+          "hi": "टेक्टोरियल मेम्ब्रेन"
+        },
+        "note": {
+          "en": "Shearing motion against the hair-cell stereocilia during sound vibration triggers mechanotransduction.",
+          "hi": "ध्वनि के कंपन में इसके घर्षण से हेयर सेल्स के स्टीरियोसीलिया मुड़ते हैं और ध्वनि संकेत बनता है।"
+        }
+      },
+      {
+        "x": 0.29,
+        "y": 0.52,
+        "label": {
+          "en": "Inner hair cell",
+          "hi": "इनर हेयर सेल"
+        },
+        "note": {
+          "en": "Primary sensory receptor sending the vast majority of afferent nerve signals to the brain. Loss here causes severe speech distortion.",
+          "hi": "मुख्य संवेदी कोशिका जो अधिकतर तंत्रिका संकेत मस्तिष्क तक भेजती है। इसकी क्षति से शब्दों की समझ बहुत गिरती है।"
+        }
+      },
+      {
+        "x": 0.52,
+        "y": 0.54,
+        "label": {
+          "en": "Outer hair cells",
+          "hi": "आउटर हेयर सेल्स"
+        },
+        "note": {
+          "en": "Cochlear amplifier that boosts soft sounds and generates otoacoustic emissions (OAEs). Damaged first by noise and aminoglycosides.",
+          "hi": "ये हल्की आवाज़ को बढ़ाती हैं और ओटोएकाउस्टिक एमिशन (OAE) बनाती हैं। शोर और अमिनोग्लाइकोसाइड सबसे पहले इन्हें नुकसान पहुँचाते हैं।"
+        }
+      },
+      {
+        "x": 0.44,
+        "y": 0.68,
+        "label": {
+          "en": "Basilar membrane",
+          "hi": "बेसिलर मेम्ब्रेन"
+        },
+        "note": {
+          "en": "Tonotopically tuned: high frequencies peak near the stiff base, low frequencies near the flexible apex.",
+          "hi": "आवृत्ति अनुसार बँटी झिल्ली: ऊँची आवृत्तियाँ आधार (base) पर और नीची आवृत्तियाँ शीर्ष (apex) पर महसूस होती हैं।"
+        }
+      },
+      {
+        "x": 0.8,
+        "y": 0.28,
+        "label": {
+          "en": "Stereocilia potassium influx",
+          "hi": "स्टीरियोसीलिया में पोटेशियम प्रवेश"
+        },
+        "note": {
+          "en": "Tip-link tension opens potassium channels from endolymph into the hair cell, depolarising it to trigger auditory nerve firing.",
+          "hi": "टिप-लिंक खिंचने से एंडोलिम्फ़ से पोटेशियम कोशिका में जाता है, जिससे तंत्रिका में विद्युत संकेत उत्पन्न होता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "In SNHL, otoscopy is normal, 512 Hz Rinne is positive (AC > BC), Weber lateralises to the better ear in unilateral loss, and absolute bone conduction (ABC) is reduced. Remember the dead-ear trap: a false-negative Rinne occurs when sound crosses the skull to the healthy ear, so always check Weber.",
+        "hi": "SNHL में ओटोस्कोपी सामान्य, 512 Hz रिने पॉज़िटिव (AC > BC), एकतरफ़ा बहरेपन में वेबर अच्छे कान की ओर और ABC घटा हुआ मिलता है। डेड-ईयर में खोपड़ी से आवाज़ अच्छे कान में जाने के कारण झूठा रिने नेगेटिव हो सकता है, इसलिए हमेशा वेबर देखें।"
+      },
+      {
+        "en": "Grade hearing severity by the WHO 2021 scale using better-ear 4-frequency pure-tone average (PTA4: 500, 1000, 2000 and 4000 Hz): normal <20 dB HL, mild 20 to <35, moderate 35 to <50, moderately severe 50 to <65, severe 65 to <80, profound 80 to <95 and complete >=95 dB HL.",
+        "hi": "WHO 2021 पैमाने से बेहतर कान के PTA4 (500, 1000, 2000 और 4000 Hz का औसत) पर गंभीरता आँकें: सामान्य <20 dB HL, हल्का 20 से <35, मध्यम 35 से <50, मध्यम-गंभीर 50 से <65, गंभीर 65 से <80, अति गंभीर 80 से <95 और पूर्ण बहरापन >=95 dB HL।"
+      },
+      {
+        "en": "Presbycusis (age-related loss) produces a bilateral, symmetrical, slowly sloping high-frequency SNHL (2000, 4000 and 8000 Hz first) with normal type A tympanometry. Offer hearing aids early because untreated loss worsens social isolation.",
+        "hi": "प्रेसबाइक्यूसिस (उम्र से जुड़ा बहरापन) में दोनों कानों में समान, धीरे-धीरे गिरता उच्च आवृत्ति SNHL (पहले 2000, 4000, 8000 Hz) और टाइप A टिम्पैनोग्राम मिलता है। सामाजिक अलगाव रोकने के लिए जल्दी हियरिंग एड सुझाएँ।"
+      },
+      {
+        "en": "Noise-induced hearing loss (NIHL) produces a bilateral notch deepest between 3000 and 6000 Hz (classically 4000 Hz) with recovery at 8000 Hz. Prevention with hearing protection is the main intervention because outer hair-cell loss is permanent.",
+        "hi": "शोर जनित बहरापन (NIHL) में 3000 से 6000 Hz के बीच (विशेषकर 4000 Hz पर) गहरी गिरावट और 8000 Hz पर सुधार दिखता है। आउटर हेयर सेल की क्षति स्थायी होती है, इसलिए कान की सुरक्षा मुख्य बचाव है।"
+      },
+      {
+        "en": "Ototoxic drugs include aminoglycosides (gentamicin, streptomycin, amikacin; also vestibular toxicity), cisplatin, high-dose loop diuretics, salicylates and quinine (the last two often reversible). Monitor high-frequency audiometry and stop or switch offending drugs where safe.",
+        "hi": "ओटोटॉक्सिक दवाओं में अमिनोग्लाइकोसाइड (जेंटामाइसिन, स्ट्रेप्टोमाइसिन, अमिकासिन), सिसप्लाटिन, हाई-डोज़ लूप डाइयुरेटिक्स, सैलिसिलेट्स और कुनैन शामिल हैं (अंतिम दो अक्सर ठीक हो जाती हैं)। जहाँ सुरक्षित हो, दवा रोकें या बदलें।"
+      },
+      {
+        "en": "Separate cochlear from retrocochlear (neural) loss: mild-to-moderate cochlear loss shows loudness recruitment and matching speech scores, whereas retrocochlear lesions (vestibular schwannoma) show disproportionately poor speech discrimination, PI-PB rollover index >=0.45 and abnormal acoustic reflex decay. Order MRI internal auditory canals (IAC) for asymmetric SNHL or unilateral tinnitus.",
+        "hi": "कॉक्लियर और रेट्रोकॉक्लियर (तंत्रिकीय) बहरेपन में फर्क करें: कॉक्लियर में लाउडनेस रिक्रूटमेंट और अनुरूप शब्द समझ होती है, जबकि रेट्रोकॉक्लियर (वेस्टिबुलर श्वानोमा) में शब्द पहचान बहुत खराब, रोलओवर इंडेक्स >=0.45 और रिफ़्लेक्स डिके मिलता है। असमान SNHL या एकतरफ़ा टिनिटस में MRI IAC कराएँ।"
+      },
+      {
+        "en": "In auditory neuropathy spectrum disorder (ANSD), outer hair cells work normally (OAEs present, cochlear microphonic present) but the inner hair cell synapse or nerve is desynchronised (ABR absent or severely abnormal, poor speech understanding in noise). Severe-to-profound bilateral SNHL unresponsive to hearing aids is assessed for cochlear implantation.",
+        "hi": "ऑडिटरी न्यूरोपैथी (ANSD) में आउटर हेयर सेल्स ठीक रहती हैं (OAE मौजूद) लेकिन तंत्रिका में तालमेल बिगड़ता है (ABR अनुपस्थित, शोर में शब्द समझ खराब)। हियरिंग एड से लाभ न होने वाले अति गंभीर दोनों कानों के SNHL में कॉक्लियर इम्प्लांट का मूल्यांकन करें।"
+      }
+    ],
+    "analogy": {
+      "en": "If conductive loss turns down the volume knob before the microphone, sensorineural loss damages the microphone membrane or the cable to the speaker, making speech unclear as well as quiet.",
+      "hi": "चालकीय बहरापन माइक से पहले आवाज़ धीमी करने जैसा है, जबकि संवेदी-तंत्रिकीय बहरापन माइक की झिल्ली या तार खराब होने जैसा है, जिससे आवाज़ धीमी होने के साथ अस्पष्ट भी हो जाती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Bilateral 4000 Hz dip with recovery at 8000 Hz and no air-bone gap points directly to noise-induced hearing loss.",
+      "hi": "बिना एयर-बोन गैप के दोनों कानों में 4000 Hz पर गड्ढा और 8000 Hz पर सुधार शोर जनित बहरापन दर्शाता है।"
+    },
+    {
+      "en": "Disproportionately poor speech discrimination compared with pure-tone thresholds warns of retrocochlear disease (vestibular schwannoma or ANSD).",
+      "hi": "प्योर-टोन थ्रेशोल्ड की तुलना में शब्द पहचान का बहुत कम होना रेट्रोकॉक्लियर रोग (श्वानोमा या ANSD) की चेतावनी है।"
+    },
+    {
+      "en": "Present OAEs paired with an absent ABR in an infant or adult flags auditory neuropathy spectrum disorder.",
+      "hi": "मौजूद OAE के साथ अनुपस्थित ABR ऑडिटरी न्यूरोपैथी स्पेक्ट्रम डिसऑर्डर (ANSD) का स्पष्ट संकेत है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Always review medications (aminoglycosides, cisplatin, loop diuretics, salicylates) and occupational noise exposure in every SNHL history.",
+      "hi": "SNHL के हर मरीज़ से दवाइयों (अमिनोग्लाइकोसाइड, सिसप्लाटिन, लूप डाइयुरेटिक, सैलिसिलेट) और कार्यस्थल के शोर के बारे में अवश्य पूछें।"
+    },
+    {
+      "en": "Screen newborns and infants with high-risk factors using OAE and ABR rather than waiting for speech delay.",
+      "hi": "बोलने में देरी का इंतज़ार किए बिना जोखिम वाले नवजात और शिशुओं की OAE व ABR जाँच कराएँ।"
+    }
+  ],
+  "remember": {
+    "en": "SNHL shows Rinne positive, Weber to the better ear and no air-bone gap. Look for the 4 kHz noise notch, stop ototoxic drugs, check OAE plus ABR for ANSD and order MRI IAC for asymmetric loss.",
+    "hi": "SNHL में रिने पॉज़िटिव, वेबर अच्छे कान की ओर और एयर-बोन गैप नहीं होता। 4 kHz शोर नॉच देखें, ओटोटॉक्सिक दवा रोकें, ANSD हेतु OAE और ABR देखें, और असमान बहरेपन में MRI IAC कराएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 45-year-old factory worker has bilateral high-pitched tinnitus. His audiogram shows equal air and bone thresholds with a sharp drop at 4000 Hz and recovery at 8000 Hz. What is the diagnosis?",
+        "hi": "45 वर्षीय कारखाना कर्मी को दोनों कानों में तेज़ टिनिटस है। ऑडियोमेट्री में एयर व बोन थ्रेशोल्ड बराबर हैं, 4000 Hz पर गहरी गिरावट और 8000 Hz पर सुधार है। निदान क्या है?"
+      },
+      "o": [
+        {
+          "en": "Classic otosclerosis with Carhart notch",
+          "hi": "कारहार्ट नॉच वाला ओटोस्क्लेरोसिस"
+        },
+        {
+          "en": "Early unilateral Meniere hydrops pattern",
+          "hi": "प्रारंभिक एकतरफ़ा मेनियर हाइड्रोप्स"
+        },
+        {
+          "en": "Noise-induced sensorineural hearing loss",
+          "hi": "शोर जनित संवेदी-तंत्रिकीय बहरापन"
+        },
+        {
+          "en": "Age-related high-frequency presbycusis",
+          "hi": "उम्र जनित प्रेसबाइक्यूसिस पैटर्न"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Equal AC and BC thresholds confirm SNHL, and a notch deepest around 4000 Hz with recovery at 8000 Hz is the classic noise-induced pattern. Presbycusis (the nearest wrong SNHL option) slopes steadily downwards through 8000 Hz without recovery.",
+        "hi": "AC और BC का बराबर होना SNHL बताता है, तथा 4000 Hz पर गिरावट व 8000 Hz पर सुधार शोर जनित बहरेपन की पहचान है। प्रेसबाइक्यूसिस (निकटतम गलत विकल्प) 8000 Hz तक लगातार नीचे गिरता जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A newborn fails screening ABR bilaterally, yet otoacoustic emissions (OAEs) are clearly present in both ears. What condition does this indicate?",
+        "hi": "एक नवजात में दोनों कानों की ABR जाँच अनुपस्थित है, लेकिन OAE दोनों कानों में स्पष्ट मौजूद हैं। यह कौन-सी स्थिति दर्शाता है?"
+      },
+      "o": [
+        {
+          "en": "Bilateral congenital middle-ear effusion",
+          "hi": "दोनों कानों में जन्मजात ग्लू ईयर"
+        },
+        {
+          "en": "Outer hair-cell aminoglycoside toxicity",
+          "hi": "अमिनोग्लाइकोसाइड से हेयर-सेल क्षति"
+        },
+        {
+          "en": "Bilateral congenital stapes fixation",
+          "hi": "दोनों कानों में जन्मजात स्टेपीज़ जाम"
+        },
+        {
+          "en": "Auditory neuropathy spectrum disorder",
+          "hi": "ऑडिटरी न्यूरोपैथी स्पेक्ट्रम डिसऑर्डर"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Present OAEs prove outer hair cells are working, while an absent ABR marks neural desynchrony at the inner hair-cell synapse or CN VIII (ANSD). Aminoglycoside toxicity (the nearest wrong cochlear option) damages outer hair cells and abolishes OAEs.",
+        "hi": "मौजूद OAE सिद्ध करते हैं कि आउटर हेयर सेल्स ठीक हैं, जबकि अनुपस्थित ABR इनर हेयर सेल सिनैप्स या CN VIII की गड़बड़ी (ANSD) दर्शाता है। अमिनोग्लाइकोसाइड विषाक्तता (निकटतम गलत विकल्प) आउटर हेयर सेल्स नष्ट कर OAE खत्म कर देती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 56-year-old man has progressive right-sided SNHL for 2 years, poor speech scores out of proportion to pure tones and abnormal acoustic reflex decay. What is the key investigation?",
+        "hi": "56 वर्षीय पुरुष में 2 वर्ष से दाएँ कान का बढ़ता SNHL, प्योर-टोन की तुलना में बहुत खराब शब्द पहचान और असामान्य रिफ़्लेक्स डिके है। मुख्य जाँच क्या है?"
+      },
+      "o": [
+        {
+          "en": "Contrast MRI of internal auditory canals",
+          "hi": "इंटरनल ऑडिटरी कैनाल का कॉन्ट्रास्ट MRI"
+        },
+        {
+          "en": "Repeat 512 Hz tuning fork exam next year",
+          "hi": "अगले वर्ष 512 Hz ट्यूनिंग फ़ॉर्क दोहराना"
+        },
+        {
+          "en": "Pure-tone screening with earplugs only",
+          "hi": "केवल ईयरप्लग के साथ प्योर-टोन जाँच"
+        },
+        {
+          "en": "Routine plain X-ray of both mastoids",
+          "hi": "दोनों मैस्टॉइड का सामान्य X-रे"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Asymmetric SNHL, disproportionately poor speech discrimination and reflex decay suggest a retrocochlear lesion such as vestibular schwannoma, which requires MRI of the internal auditory canals. Plain mastoid X-ray (the nearest wrong imaging option) cannot image the cerebellopontine angle.",
+        "hi": "असमान SNHL, खराब शब्द पहचान और रिफ़्लेक्स डिके वेस्टिबुलर श्वानोमा जैसे रेट्रोकॉक्लियर ट्यूमर की आशंका देते हैं, जिसके लिए MRI IAC ज़रूरी है। मैस्टॉइड X-रे (निकटतम गलत विकल्प) सेरेबेलोपोन्टाइन एंगल नहीं दिखा सकता।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "snhl-implant"
+  },
+  "glossary": [
+    "en3-abg"
+  ],
+  "sources": [
+    "WHO. World Report on Hearing (2021). https://www.who.int/publications/i/item/world-report-on-hearing",
+    "StewardMD Otos rules docs/otos/rules-hearing.md (rules H5, H7, H9 to H12, H22, H23, H27, H28)."
+  ]
+}

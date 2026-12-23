@@ -1,0 +1,266 @@
+{
+  "id": "en2-om-complications",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Intracranial/complicated CSOM IV antibiotic doses (ceftriaxone 2 g IV q12h, cefepime/ceftazidime/meropenem, metronidazole 500 mg IV q8h) from kb/clinical-protocols/chronic-suppurative-otitis-media.json",
+      "Named signs: Griesinger sign (lateral sinus thrombosis), Gradenigo triad (petrous apicitis), Bezold abscess",
+      "Commonest intracranial complication of otitis media (meningitis vs brain abscess) across age groups"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Complications of otitis media",
+    "hi": "ओटाइटिस मीडिया की जटिलताएँ"
+  },
+  "idea": {
+    "en": "Middle-ear infection sits millimetres from the facial nerve, inner ear, venous sinuses and brain. Any discharging ear with fever, deep headache, vertigo, facial palsy, mastoid swelling or altered sensorium is an emergency needing urgent contrast imaging, IV antibiotics and ENT drainage.",
+    "hi": "मध्य कान का संक्रमण फ़ेशियल नर्व, आंतरिक कान, शिरा साइनस और मस्तिष्क से कुछ मिलीमीटर दूर होता है। बहते कान के साथ बुखार, तेज़ सिरदर्द, चक्कर, चेहरे की कमज़ोरी, मैस्टॉइड सूजन या बेहोशी आने पर तुरंत कॉन्ट्रास्ट इमेजिंग, IV एंटीबायोटिक और ENT ड्रेनेज ज़रूरी है।"
+  },
+  "see": {
+    "img": "learn/media/en2-om-complications.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Temporal bone and brain cutaway showing tympanic perforation, acute mastoiditis, facial nerve involvement, sigmoid sinus thrombosis and temporal lobe abscess.",
+      "hi": "टेम्पोरल बोन और मस्तिष्क का चित्र जिसमें पर्दे का छिद्र, एक्यूट मैस्टॉइडाइटिस, फ़ेशियल नर्व, सिग्मॉइड साइनस थ्रॉम्बोसिस और टेम्पोरल लोब एब्सेस हैं।"
+    },
+    "caption": {
+      "en": "Pathways of spread from middle ear and mastoid to the facial nerve, sigmoid sinus and temporal lobe.",
+      "hi": "मध्य कान और मैस्टॉइड से फ़ेशियल नर्व, सिग्मॉइड साइनस और टेम्पोरल लोब तक संक्रमण के फैलाव के मार्ग।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.52,
+        "y": 0.31,
+        "label": {
+          "en": "Temporal lobe abscess",
+          "hi": "टेम्पोरल लोब एब्सेस"
+        },
+        "note": {
+          "en": "Erosion through the thin roof (tegmen tympani) spreads infection upward to the middle fossa, causing temporal lobe abscess or meningitis.",
+          "hi": "पतली छत (tegmen tympani) गलने पर संक्रमण ऊपर मिडिल फ़ोसा में फैलकर टेम्पोरल लोब एब्सेस या मेनिन्जाइटिस कराता है।"
+        }
+      },
+      {
+        "x": 0.68,
+        "y": 0.47,
+        "label": {
+          "en": "Sigmoid sinus thrombosis",
+          "hi": "सिग्मॉइड साइनस थ्रॉम्बोसिस"
+        },
+        "note": {
+          "en": "Posterior spread clots the venous sinus, causing 'picket-fence' swinging fevers, headache and pitting oedema behind the mastoid (Griesinger sign).",
+          "hi": "पीछे की ओर फैलाव से शिरा साइनस में थक्का बनता है, जिससे तेज़ उतरता-चढ़ता बुखार ('पिकेट-फ़ेंस' फ़ीवर), सिरदर्द और मैस्टॉइड के पीछे सूजन (Griesinger sign) होती है।"
+        }
+      },
+      {
+        "x": 0.61,
+        "y": 0.54,
+        "label": {
+          "en": "Facial nerve",
+          "hi": "फ़ेशियल नर्व"
+        },
+        "note": {
+          "en": "Acute otitis media (via a dehiscent canal) or cholesteatoma (via bone erosion) causes ipsilateral lower motor neurone facial palsy.",
+          "hi": "एक्यूट ओटाइटिस मीडिया या कोलेस्टियाटोमा से उसी तरफ की लोअर मोटर न्यूरॉन फ़ेशियल नर्व कमज़ोरी होती है।"
+        }
+      },
+      {
+        "x": 0.69,
+        "y": 0.64,
+        "label": {
+          "en": "Acute mastoiditis",
+          "hi": "एक्यूट मैस्टॉइडाइटिस"
+        },
+        "note": {
+          "en": "Pus destroys mastoid air-cell septa (coalescent mastoiditis), producing postauricular swelling and tenderness that pushes the pinna downward and forward.",
+          "hi": "मवाद मैस्टॉइड की दीवारों को गलाकर कान के पीछे लाल सूजन और दर्द पैदा करता है, जिससे पिन्ना नीचे और आगे झुक जाता है।"
+        }
+      },
+      {
+        "x": 0.42,
+        "y": 0.56,
+        "label": {
+          "en": "Tympanic perforation",
+          "hi": "पर्दे में छिद्र"
+        },
+        "note": {
+          "en": "Acute or chronic middle-ear infection behind a perforated drum is the primary source; inspect the attic and posterosuperior margin carefully.",
+          "hi": "फटे पर्दे के पीछे तीव्र या पुराना संक्रमण मुख्य स्रोत होता है; एटिक और पिछले-ऊपरी किनारे को ध्यान से देखें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Group complications into intratemporal (inside the temporal bone) and intracranial (inside the skull). Acute mastoiditis is the commonest intratemporal complication, especially in children.",
+        "hi": "जटिलताओं को दो समूहों में बाँटें: इंट्राटेम्पोरल (टेम्पोरल बोन के अंदर) और इंट्राक्रैनियल (खोपड़ी के अंदर)। खासकर बच्चों में एक्यूट मैस्टॉइडाइटिस सबसे आम इंट्राटेम्पोरल जटिलता है।"
+      },
+      {
+        "en": "Acute coalescent mastoiditis presents with fever, worsening pain after initial improvement, postauricular erythema/swelling, mastoid tenderness, sagging of the posterosuperior canal wall and a pinna pushed downward and forward.",
+        "hi": "एक्यूट कोलेसेंट मैस्टॉइडाइटिस में बुखार, दोबारा बढ़ता दर्द, कान के पीछे लाली व सूजन, मैस्टॉइड पर दर्द, नली की पिछली-ऊपरी दीवार का झुकना और पिन्ना का नीचे व आगे धँसना दिखता है।"
+      },
+      {
+        "en": "Subperiosteal abscess variants depend on where pus breaks out: behind the ear (postauricular, commonest), deep to sternocleidomastoid in the neck (Bezold abscess), beneath the temporalis muscle near the zygomatic root (Luc abscess), or along the posterior belly of the digastric muscle toward the occipital and posterior neck region (Citelli abscess).",
+        "hi": "सबपेरियोस्टियल एब्सेस वहाँ बनता है जहाँ मवाद बाहर निकलता है: कान के पीछे (सबसे आम), गर्दन में स्टर्नोक्लीडोमैस्टॉइड के नीचे (Bezold एब्सेस), ज़ाइगोमा के पास टेम्पोरैलिस पेशी के नीचे (Luc एब्सेस), या डाइगैस्ट्रिक पेशी के पिछले हिस्से के सहारे सिर के पिछले व गर्दन के ऊपरी भाग में (Citelli एब्सेस)।"
+      },
+      {
+        "en": "Other intratemporal emergencies: facial nerve palsy (CN VII), labyrinthitis (severe vertigo plus sensorineural hearing loss), and petrous apicitis causing Gradenigo triad (persistent ear discharge, deep retro-orbital trigeminal pain and CN VI abducens palsy with diplopia).",
+        "hi": "अन्य इंट्राटेम्पोरल आपातकाल: फ़ेशियल नर्व पक्षाघात (CN VII), लैबिरिंथाइटिस (तेज़ चक्कर और संवेदी-तंत्रिकीय बहरापन) और पेट्रस एपिसाइटिस जिसमें Gradenigo ट्रायड (लगातार कान बहना, आँख के पीछे गहरा दर्द और CN VI पक्षाघात से दोहरा दिखना) मिलता है।"
+      },
+      {
+        "en": "Intracranial complications include meningitis (most common overall), extradural or subdural abscess, brain abscess (temporal lobe or cerebellum) and lateral (sigmoid) sinus thrombophlebitis. Look for headache, vomiting, drowsiness, neck stiffness, papilloedema, seizures or picket-fence fever.",
+        "hi": "इंट्राक्रैनियल जटिलताओं में मेनिन्जाइटिस (कुल सबसे आम), एक्स्ट्राड्यूरल/सबड्यूरल एब्सेस, मस्तिष्क एब्सेस (टेम्पोरल लोब या सेरेबेलम) और सिग्मॉइड साइनस थ्रॉम्बोफ़्लेबाइटिस शामिल हैं। सिरदर्द, उल्टी, उनींदापन, गर्दन में जकड़न, दौरे या तेज़ उतरता-चढ़ता बुखार देखें।"
+      },
+      {
+        "en": "Diagnose immediately with blood tests (CBC, CRP, blood cultures), ear swab and contrast-enhanced CT of the brain and temporal bones (or MRI with MR venography for sinus thrombosis and brain abscess). Never perform a lumbar puncture before imaging when raised intracranial pressure or abscess is possible.",
+        "hi": "तुरंत खून की जाँच (CBC, CRP, ब्लड कल्चर), कान स्वैब और मस्तिष्क व टेम्पोरल बोन का कॉन्ट्रास्ट CT (या साइनस थ्रॉम्बोसिस व एब्सेस हेतु MRI/MRV) कराएँ। एब्सेस या बढ़े इंट्राक्रैनियल दबाव की आशंका में इमेजिंग से पहले लम्बर पंचर कभी न करें।"
+      },
+      {
+        "en": "Admit at once for high-dose IV antibiotics covering anaerobes and Gram-negatives. From the reviewed protocol: ceftriaxone 2 g IV q12h (or cefepime 2 g IV q8h, ceftazidime 2 g IV q8h or meropenem 2 g IV q8h for Pseudomonas) plus metronidazole 500 mg IV q8h (omit metronidazole with meropenem). Combine medical care with ENT surgical drainage (myringotomy, cortical or modified radical mastoidectomy) and neurosurgical drainage of brain abscess.",
+        "hi": "तुरंत भर्ती कर एनएरोब व ग्राम-नेगेटिव जीवाणुओं के विरुद्ध हाई-डोज़ IV एंटीबायोटिक दें। समीक्षा किए प्रोटोकॉल अनुसार: सेफ़्ट्रियाक्सोन 2 g IV हर 12 घंटे (या Pseudomonas होने पर सेफ़ेपाइम 2 g / सेफ़्टाज़िडिम 2 g / मेरोपेनेम 2 g IV हर 8 घंटे) और मेट्रोनिडाज़ोल 500 mg IV हर 8 घंटे (मेरोपेनेम के साथ मेट्रोनिडाज़ोल न दें)। साथ में ENT सर्जिकल ड्रेनेज (मायरिंगोटॉमी/मैस्टॉइडक्टॉमी) और ज़रूरत पड़ने पर न्यूरोसर्जिकल ड्रेनेज कराएँ।"
+      }
+    ],
+    "analogy": {
+      "en": "The temporal bone is a thin honeycomb separating dirty air spaces from the brain and major veins. Once pus melts the honeycomb walls, infection runs downhill in hours.",
+      "hi": "टेम्पोरल बोन एक पतला छत्ता है जो संक्रमित हवा की कोठरियों को मस्तिष्क और बड़ी शिराओं से अलग रखता है। मवाद दीवारें गलाते ही संक्रमण कुछ घंटों में फैल सकता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Postauricular swelling that pushes the pinna downward and forward with mastoid tenderness means acute mastoiditis.",
+      "hi": "मैस्टॉइड पर दर्द के साथ कान के पीछे सूजन, जो पिन्ना को नीचे और आगे धकेले, एक्यूट मैस्टॉइडाइटिस है।"
+    },
+    {
+      "en": "Pitting oedema over the posterior mastoid emissary vein (Griesinger sign) with swinging fever warns of sigmoid sinus thrombosis.",
+      "hi": "तेज़ उतरते-चढ़ते बुखार के साथ मैस्टॉइड के पिछले हिस्से पर सूजन (Griesinger sign) सिग्मॉइड साइनस थ्रॉम्बोसिस की चेतावनी है।"
+    },
+    {
+      "en": "Ear discharge plus deep retro-orbital pain plus lateral gaze palsy (diplopia) is Gradenigo syndrome (petrous apicitis).",
+      "hi": "कान बहना, आँख के पीछे तेज़ दर्द और आँख बाहर न घुमा पाना (दोहरा दिखना) Gradenigo सिंड्रोम (पेट्रस एपिसाइटिस) है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Check cranial nerves VI and VII, postauricular sulcus, neck sternocleidomastoid border, nystagmus and meningism in every unwell ear patient.",
+      "hi": "हर अस्वस्थ कान के मरीज़ में कपाल तंत्रिका VI व VII, कान के पीछे की खाँच, गर्दन, निस्टैगमस और गर्दन की जकड़न जाँचें।"
+    },
+    {
+      "en": "Draw blood cultures before the first IV antibiotic dose, but never delay urgent antibiotics waiting for imaging.",
+      "hi": "पहली IV एंटीबायोटिक से पहले ब्लड कल्चर लें, पर इमेजिंग के इंतज़ार में दवा देने में देर कभी न करें।"
+    }
+  ],
+  "remember": {
+    "en": "Pain, fever, headache, vertigo, facial palsy or postauricular swelling in a discharging ear is an emergency: contrast CT or MRI before any lumbar puncture, immediate IV broad-spectrum antibiotics and urgent ENT surgery.",
+    "hi": "बहते कान में दर्द, बुखार, सिरदर्द, चक्कर, चेहरे की कमज़ोरी या कान के पीछे सूजन आपातकाल है: लम्बर पंचर से पहले कॉन्ट्रास्ट CT/MRI, तुरंत IV एंटीबायोटिक और ENT सर्जरी कराएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 6-year-old boy with right AOM 10 days ago returns with fever, right mastoid tenderness, swelling behind the ear and a pinna pushed downward and forward. What is the diagnosis?",
+        "hi": "10 दिन पहले दाएँ AOM से ग्रस्त 6 वर्षीय बच्चे को बुखार, मैस्टॉइड पर दर्द, कान के पीछे सूजन और पिन्ना नीचे-आगे धँसा है। निदान क्या है?"
+      },
+      "o": [
+        {
+          "en": "Simple acute diffuse otitis externa",
+          "hi": "साधारण एक्यूट ओटाइटिस एक्सटर्ना"
+        },
+        {
+          "en": "Benign postauricular lymph node",
+          "hi": "कान के पीछे सामान्य लिम्फ़ नोड"
+        },
+        {
+          "en": "Uncomplicated glue ear effusion",
+          "hi": "साधारण ग्लू ईयर इफ़्यूज़न"
+        },
+        {
+          "en": "Acute mastoiditis needing admission",
+          "hi": "भर्ती योग्य एक्यूट मैस्टॉइडाइटिस"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Postauricular swelling displacing the pinna downward and forward with mastoid tenderness is classic acute mastoiditis, needing admission, IV antibiotics, CT if intracranial risk and ENT drainage. A postauricular lymph node (the nearest wrong option) moves freely and does not push the pinna outward or sit over tender bone.",
+        "hi": "मैस्टॉइड पर दर्द और पिन्ना को नीचे-आगे धकेलती सूजन एक्यूट मैस्टॉइडाइटिस है, जिसमें भर्ती, IV एंटीबायोटिक और ड्रेनेज चाहिए। साधारण लिम्फ़ नोड (निकटतम गलत विकल्प) हिलने योग्य होता है और पिन्ना को धकेलता नहीं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A man with chronic foul-smelling ear discharge develops deep pain behind the eye on the same side and double vision when looking laterally. Which syndrome is this?",
+        "hi": "पुराने बदबूदार कान स्राव वाले पुरुष को उसी तरफ आँख के पीछे गहरा दर्द और बाहर देखने पर दोहरा दिखता है। यह कौन-सा सिंड्रोम है?"
+      },
+      "o": [
+        {
+          "en": "Gradenigo syndrome (petrous apicitis)",
+          "hi": "ग्रेडेनिगो सिंड्रोम (पेट्रस एपिसाइटिस)"
+        },
+        {
+          "en": "Ramsay Hunt viral zoster syndrome",
+          "hi": "रैमसे हंट वायरल ज़ोस्टर सिंड्रोम"
+        },
+        {
+          "en": "Frey gustatory sweating syndrome",
+          "hi": "फ्रे गस्टेटरी स्वेटिंग सिंड्रोम"
+        },
+        {
+          "en": "Trotter nasopharyngeal triad",
+          "hi": "ट्रॉटर नेज़ोफ़ैरिंजियल ट्रायड"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Otorrhoea, deep retro-orbital pain (CN V irritation) and lateral rectus palsy (CN VI) form Gradenigo triad from petrous apicitis. Ramsay Hunt syndrome (the nearest wrong ear-nerve option) causes ear vesicles and CN VII palsy, not CN VI diplopia.",
+        "hi": "कान बहना, आँख के पीछे गहरा दर्द (CN V) और बाहर देखने में पक्षाघात (CN VI) पेट्रस एपिसाइटिस का ग्रेडेनिगो ट्रायड है। रैमसे हंट (निकटतम गलत विकल्प) में छाले और CN VII कमज़ोरी होती है, CN VI नहीं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient with unsafe CSOM arrives drowsy with severe headache, vomiting and high fever. What must happen before considering a lumbar puncture?",
+        "hi": "असुरक्षित CSOM का मरीज़ उनींदापन, तेज़ सिरदर्द, उल्टी और तेज़ बुखार के साथ आया है। लम्बर पंचर सोचने से पहले क्या अनिवार्य है?"
+      },
+      "o": [
+        {
+          "en": "Pure-tone audiometry in sound booth",
+          "hi": "साउंड बूथ में प्योर-टोन ऑडियोमेट्री"
+        },
+        {
+          "en": "Urgent contrast CT or MRI of the brain",
+          "hi": "मस्तिष्क का तुरंत कॉन्ट्रास्ट CT या MRI"
+        },
+        {
+          "en": "Topical ciprofloxacin ear drops first",
+          "hi": "पहले सिप्रोफ़्लॉक्सासिन ईयर ड्रॉप्स"
+        },
+        {
+          "en": "Caloric irrigation test of both ears",
+          "hi": "दोनों कानों का कैलोरिक इरिगेशन टेस्ट"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Drowsiness, headache and vomiting in unsafe CSOM strongly raise concern for a temporal lobe or cerebellar abscess. Performing a lumbar puncture before contrast CT or MRI risks fatal brain herniation. Topical drops (the nearest wrong ear-specific option) do nothing for intracranial sepsis.",
+        "hi": "असुरक्षित CSOM में उनींदापन, सिरदर्द और उल्टी मस्तिष्क एब्सेस का खतरा दिखाते हैं, जहाँ इमेजिंग से पहले लम्बर पंचर घातक हर्नियेशन करा सकता है। ईयर ड्रॉप्स (निकटतम गलत विकल्प) मस्तिष्क के संक्रमण पर असर नहीं करतीं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "om-complications"
+  },
+  "glossary": [
+    "en2-csom",
+    "en2-cholesteatoma"
+  ],
+  "sources": [
+    "StewardMD reviewed protocol kb/clinical-protocols/chronic-suppurative-otitis-media.json (compiled 2026-12-19).",
+    "NICE NG91. Otitis media (acute): antimicrobial prescribing (2018/2022). https://www.nice.org.uk/guidance/ng91",
+    "Standard ENT clinical references (Dhingra 8e; Scott-Brown 8e; verify exact chapter citations for Griesinger sign and Bezold abscess).",
+    "Rout MR, et al. Citelli's abscess following otitis media: a case report (Indian J Otolaryngol Head Neck Surg, https://pubmed.ncbi.nlm.nih.gov/28589110/).",
+    "Luc's abscess clinical features and management systematic review (Auris Nasus Larynx 2020, https://pubmed.ncbi.nlm.nih.gov/31812444/)."
+  ]
+}

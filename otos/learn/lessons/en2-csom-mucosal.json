@@ -1,0 +1,264 @@
+{
+  "id": "en2-csom-mucosal",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Cochrane 2020 topical fluoroquinolones superior to oral antibiotics in CSOM",
+      "Ciprofloxacin 0.3% and ofloxacin 0.3% dosing from kb/clinical-protocols/chronic-suppurative-otitis-media.json",
+      "Dry ear interval >=3 months before elective tympanoplasty/myringoplasty"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "CSOM: mucosal (safe) disease",
+    "hi": "CSOM: म्यूकोसल (सेफ़) प्रकार"
+  },
+  "idea": {
+    "en": "Mucosal [[en2-csom]] causes painless, non-foul discharge through a central perforation with an intact annulus. Clean the canal dry first, treat active discharge with topical ciprofloxacin drops (never aminoglycosides), and close the dry drum electively. Always look for [[en2-cholesteatoma]] before calling an ear safe.",
+    "hi": "म्यूकोसल [[en2-csom]] में साबुत एनुलस वाले केंद्रीय छिद्र से बिना दर्द और बिना बदबू का स्राव होता है। पहले नली को सूखा साफ करें, फिर सुरक्षित सिप्रोफ़्लॉक्सासिन बूँदें दें (अमिनोग्लाइकोसाइड कभी नहीं), और कान सूखने पर सर्जरी से पर्दा बंद करें। कान को सुरक्षित मानने से पहले हमेशा [[en2-cholesteatoma]] जाँचें।"
+  },
+  "see": {
+    "img": "learn/media/en2-csom-mucosal.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Side-by-side comparison of tubotympanic mucosal CSOM with a central perforation and intact annulus against atticoantral CSOM with attic cholesteatoma and bone erosion.",
+      "hi": "ट्युबोटिम्पैनिक म्यूकोसल CSOM (केंद्रीय छिद्र और साबुत एनुलस) और एटिकोएंट्रल CSOM (एटिक कोलेस्टियाटोमा और हड्डी का क्षरण) की तुलना।"
+    },
+    "caption": {
+      "en": "Tubotympanic (mucosal) CSOM with central perforation versus atticoantral (squamous) CSOM with attic cholesteatoma.",
+      "hi": "केंद्रीय छिद्र वाला ट्युबोटिम्पैनिक (म्यूकोसल) CSOM बनाम एटिक कोलेस्टियाटोमा वाला एटिकोएंट्रल (स्क्वैमस) CSOM।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.21,
+        "y": 0.47,
+        "label": {
+          "en": "Central perforation",
+          "hi": "केंद्रीय छिद्र"
+        },
+        "note": {
+          "en": "Sits inside the pars tensa with a rim of drum all around it. Risk of bone erosion is low compared with attic or marginal disease.",
+          "hi": "यह पार्स टेन्सा के अंदर होता है और चारों तरफ पर्दे का किनारा बचा रहता है। इसमें हड्डी गलने का जोखिम कम होता है।"
+        }
+      },
+      {
+        "x": 0.25,
+        "y": 0.55,
+        "label": {
+          "en": "Intact annulus",
+          "hi": "साबुत एनुलस"
+        },
+        "note": {
+          "en": "The white fibrocartilaginous ring stays unbroken. If the perforation reaches and erodes the annulus, treat it as marginal (unsafe).",
+          "hi": "सफेद रेशेदार छल्ला (annulus) साबुत रहता है। यदि छिद्र छल्ले को छूकर उसे काट दे तो वह मार्जिनल (असुरक्षित) कहलाता है।"
+        }
+      },
+      {
+        "x": 0.17,
+        "y": 0.62,
+        "label": {
+          "en": "Non-foul mucopurulent discharge",
+          "hi": "बिना बदबू का स्राव"
+        },
+        "note": {
+          "en": "Often profuse and triggered by colds or water entry. Mop dry before putting in fluoroquinolone drops.",
+          "hi": "यह अक्सर अधिक मात्रा में होता है और जुकाम या पानी जाने से बढ़ता है। बूँदें डालने से पहले इसे सूखा साफ करें।"
+        }
+      },
+      {
+        "x": 0.71,
+        "y": 0.24,
+        "label": {
+          "en": "Unsafe attic retraction",
+          "hi": "असुरक्षित एटिक रिट्रैक्शन"
+        },
+        "note": {
+          "en": "White pearly keratin debris at the attic or posterosuperior margin marks cholesteatoma, which needs surgery rather than repeated drops.",
+          "hi": "एटिक या पिछले-ऊपरी किनारे पर मोती जैसा सफेद केराटिन कोलेस्टियाटोमा दर्शाता है, जिसके लिए बार-बार बूँदें नहीं बल्कि सर्जरी चाहिए।"
+        }
+      },
+      {
+        "x": 0.81,
+        "y": 0.59,
+        "label": {
+          "en": "Labyrinth and facial nerve risk",
+          "hi": "लैबिरिंथ और फ़ेशियल नर्व जोखिम"
+        },
+        "note": {
+          "en": "Bone erosion in squamous CSOM threatens the lateral semicircular canal, facial nerve and dura above the tegmen.",
+          "hi": "स्क्वैमस CSOM में हड्डी गलने से लेटरल सेमीसर्कुलर कैनाल, फ़ेशियल नर्व और ऊपर की ड्यूरा को खतरा होता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Chronic suppurative otitis media is persistent or recurrent painless discharge through a perforated tympanic membrane lasting at least 2 weeks (WHO) to 3 months, with conductive hearing loss.",
+        "hi": "क्रॉनिक सपुराटिव ओटाइटिस मीडिया में छिद्रित पर्दे से कम से कम 2 सप्ताह (WHO) से 3 महीने तक लगातार या बार-बार बिना दर्द का स्राव और चालकीय बहरापन होता है।"
+      },
+      {
+        "en": "Separate mucosal (tubotympanic, 'safe') from squamous (atticoantral, 'unsafe') disease on otoscopy. Mucosal disease has a central perforation with an intact annulus, mucopurulent non-foul discharge and no keratin debris.",
+        "hi": "ओटोस्कोपी पर म्यूकोसल ('सेफ़') को स्क्वैमस ('असुरक्षित') से अलग करें। म्यूकोसल में साबुत एनुलस के साथ केंद्रीय छिद्र, बिना बदबू का स्राव और कोई केराटिन मैल नहीं होता।"
+      },
+      {
+        "en": "Even a 'safe' ear can develop complications if untreated, so always screen for red flags: deep ear pain, headache, fever, vertigo, facial palsy, mastoid swelling or meningism.",
+        "hi": "इलाज न होने पर 'सेफ़' कान में भी जटिलता हो सकती है, इसलिए हमेशा खतरे के संकेत जाँचें: गहरा कान दर्द, सिरदर्द, बुखार, चक्कर, चेहरे की कमज़ोरी, मैस्टॉइड सूजन या गर्दन में जकड़न।"
+      },
+      {
+        "en": "First step in clinic is meticulous dry aural toilet (cotton-wool wick mopping or microsuction). Drops poured on top of pus cannot reach the middle-ear mucosa.",
+        "hi": "क्लिनिक में पहला कदम पूरी ड्राई ऑरल टॉयलेट (रुई की बत्ती से सुखाना या माइक्रोसक्शन) है। मवाद के ऊपर डाली बूँदें मध्य कान तक नहीं पहुँचतीं।"
+      },
+      {
+        "en": "First-line medicine for active mucosal CSOM is topical non-ototoxic fluoroquinolone drops: ciprofloxacin 0.3% 5 drops twice daily for 10 to 14 days (pump the tragus gently after instilling), or ofloxacin 0.3% 5 to 10 drops twice daily for 14 days (5 drops under 12 years). Topical fluoroquinolones outperform oral antibiotics.",
+        "hi": "सक्रिय म्यूकोसल CSOM में पहली पसंद सुरक्षित फ़्लोरोक्विनोलोन बूँदें हैं: सिप्रोफ़्लॉक्सासिन 0.3% की 5 बूँदें दिन में दो बार 10 से 14 दिन (डालकर ट्रैगस हल्के से दबाएँ), या ओफ़्लॉक्सासिन 0.3% की 5 से 10 बूँदें दिन में दो बार 14 दिन (12 वर्ष से कम में 5 बूँदें)। ये मौखिक एंटीबायोटिक से बेहतर काम करती हैं।"
+      },
+      {
+        "en": "Never give aminoglycoside ear drops (gentamicin, neomycin, tobramycin) through a perforated eardrum because they risk permanent sensorineural hearing loss. Avoid routine oral antibiotics unless there is systemic illness, cellulitis or culture-proven refractory infection.",
+        "hi": "फटे पर्दे में अमिनोग्लाइकोसाइड बूँदें (जेंटामाइसिन, नियोमाइसिन, टोब्रामाइसिन) कभी न दें क्योंकि वे स्थायी संवेदी-तंत्रिकीय बहरापन कर सकती हैं। बुखार, सेल्युलाइटिस या कल्चर-सिद्ध कठिन संक्रमण के बिना मौखिक एंटीबायोटिक न दें।"
+      },
+      {
+        "en": "Advise strict dry-ear precautions (cotton ball with petroleum jelly while bathing, no swimming, no cotton buds). Take a swab for culture if discharge persists beyond 2 weeks of drops, obtain pure-tone audiometry, and refer for elective myringoplasty or tympanoplasty once the ear has been dry for at least 3 months.",
+        "hi": "कान सूखा रखने के सख्त निर्देश दें (नहाते समय पेट्रोलियम जेली लगी रुई, तैरना बंद, कॉटन बड नहीं)। 2 सप्ताह बूँदों के बाद भी स्राव न रुके तो कल्चर स्वैब लें, प्योर-टोन ऑडियोमेट्री कराएँ और कान कम से कम 3 महीने सूखा रहने पर मायरींगोप्लास्टी/टिम्पैनोप्लास्टी के लिए भेजें।"
+      }
+    ],
+    "analogy": {
+      "en": "Putting ear drops into a canal full of pus is like painting a wet muddy wall: wipe it dry first so the treatment can reach the surface.",
+      "hi": "मवाद से भरी नली में बूँदें डालना गीली कीचड़ वाली दीवार पर पेंट करने जैसा है: पहले सुखाकर साफ करें ताकि दवा सतह तक पहुँचे।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A central kidney-shaped or round perforation sparing the fibrous annulus with pale pink middle-ear mucosa fits mucosal CSOM.",
+      "hi": "एनुलस को बचाता हुआ केंद्रीय गोल या किडनी आकार का छिद्र और अंदर गुलाबी म्यूकोसा म्यूकोसल CSOM बताता है।"
+    },
+    {
+      "en": "A large air-bone gap on tuning forks (Rinne negative, Weber to the worse ear) matches conductive loss from perforation and ossicular damping.",
+      "hi": "ट्यूनिंग फ़ॉर्क पर रिने नेगेटिव और वेबर खराब कान की ओर आना छिद्र के कारण चालकीय बहरापन दर्शाता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Demonstrate dry cotton-wick mopping and tragus pumping clearly before sending the patient home with ciprofloxacin drops.",
+      "hi": "मरीज़ को सिप्रोफ़्लॉक्सासिन बूँदें देने से पहले ड्राई मॉपिंग और ट्रैगस पंपिंग करके दिखाएँ।"
+    },
+    {
+      "en": "Always examine the attic (pars flaccida) and posterosuperior margin so you do not miss hidden cholesteatoma.",
+      "hi": "छिपे हुए कोलेस्टियाटोमा से बचने के लिए हमेशा एटिक (pars flaccida) और पिछले-ऊपरी किनारे की जाँच करें।"
+    },
+    {
+      "en": "Check speech development in children with bilateral CSOM and refer early for audiometry and ENT care.",
+      "hi": "दोनों कानों में CSOM वाले बच्चों की भाषा प्रगति जाँचें और जल्दी ऑडियोमेट्री व ENT परामर्श के लिए भेजें।"
+    }
+  ],
+  "remember": {
+    "en": "Central perforation and non-foul discharge mean mucosal CSOM: dry aural toilet plus topical ciprofloxacin 0.3%, keep the ear dry, never use aminoglycosides, and repair once dry for 3 months.",
+    "hi": "केंद्रीय छिद्र और बिना बदबू का स्राव म्यूकोसल CSOM है: ड्राई ऑरल टॉयलेट और सिप्रोफ़्लॉक्सासिन 0.3% बूँदें दें, कान सूखा रखें, अमिनोग्लाइकोसाइड न दें और 3 महीने सूखे रहने पर मरम्मत कराएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 22-year-old woman has painless, non-foul discharge from the right ear for 3 months through a central perforation with an intact annulus. What is the best initial treatment?",
+        "hi": "22 वर्षीय महिला को साबुत एनुलस वाले केंद्रीय छिद्र से 3 महीने से बिना दर्द व बिना बदबू का स्राव है। सबसे सही प्रारंभिक इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "Dry aural toilet and gentamicin 0.3% drops",
+          "hi": "ड्राई ऑरल टॉयलेट और जेंटामाइसिन 0.3% ड्रॉप्स"
+        },
+        {
+          "en": "Oral amoxicillin alone for fourteen days",
+          "hi": "चौदह दिन केवल मौखिक एमॉक्सिसिलिन"
+        },
+        {
+          "en": "Dry aural toilet and ciprofloxacin 0.3% drops",
+          "hi": "ड्राई ऑरल टॉयलेट और सिप्रोफ़्लॉक्सासिन 0.3% ड्रॉप्स"
+        },
+        {
+          "en": "Immediate emergency cortical mastoidectomy",
+          "hi": "तुरंत आपातकालीन कॉर्टिकल मैस्टॉइडक्टॉमी"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Dry aural toilet followed by topical ciprofloxacin 0.3% (non-ototoxic fluoroquinolone) is first-line and outperforms oral antibiotics. Gentamicin drops (the nearest wrong option) risk permanent ototoxicity across a perforation.",
+        "hi": "ड्राई ऑरल टॉयलेट के बाद सिप्रोफ़्लॉक्सासिन 0.3% बूँदें पहली पसंद हैं और मौखिक एंटीबायोटिक से बेहतर काम करती हैं। जेंटामाइसिन बूँदें (निकटतम गलत विकल्प) छेद से आंतरिक कान में जाकर स्थायी बहरापन कर सकती हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which finding tells you a discharging ear is unsafe (squamous) rather than mucosal CSOM?",
+        "hi": "कौन-सा लक्षण बताता है कि बहता हुआ कान म्यूकोसल CSOM नहीं बल्कि असुरक्षित (स्क्वैमस) है?"
+      },
+      "o": [
+        {
+          "en": "Central perforation with intact annulus",
+          "hi": "साबुत एनुलस के साथ केंद्रीय छिद्र"
+        },
+        {
+          "en": "Profuse mucoid discharge after a cold",
+          "hi": "जुकाम के बाद अधिक पतला स्राव"
+        },
+        {
+          "en": "Pale pink mucosa seen inside the drum",
+          "hi": "छेद के भीतर गुलाबी म्यूकोसा दिखना"
+        },
+        {
+          "en": "Attic perforation with foul white debris",
+          "hi": "बदबूदार सफेद मैल के साथ एटिक छिद्र"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "An attic or marginal perforation with foul-smelling white keratin debris marks cholesteatoma (unsafe CSOM) that erodes bone. Central perforation with intact annulus (the nearest wrong distractor) defines mucosal CSOM.",
+        "hi": "बदबूदार सफेद केराटिन मैल के साथ एटिक या मार्जिनल छिद्र कोलेस्टियाटोमा (असुरक्षित CSOM) दर्शाता है जो हड्डी गलाता है। साबुत एनुलस वाला केंद्रीय छिद्र (निकटतम गलत विकल्प) म्यूकोसल प्रकार की पहचान है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient with mucosal CSOM asks when elective tympanoplasty can be planned after stopping ear discharge. What is the usual rule?",
+        "hi": "म्यूकोसल CSOM का मरीज़ पूछता है कि स्राव रुकने के बाद टिम्पैनोप्लास्टी कब हो सकती है। सामान्य नियम क्या है?"
+      },
+      "o": [
+        {
+          "en": "After the ear stays dry for 3 months",
+          "hi": "कान 3 महीने सूखा रहने के बाद"
+        },
+        {
+          "en": "Two days after finishing ear drops",
+          "hi": "ईयर ड्रॉप्स खत्म होने के दो दिन बाद"
+        },
+        {
+          "en": "Only after five years with no cold",
+          "hi": "पाँच वर्ष तक जुकाम न होने पर"
+        },
+        {
+          "en": "While profuse pus is still draining",
+          "hi": "मवाद बहते रहने के दौरान ही"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Elective tympanoplasty or myringoplasty is usually planned once the ear has remained dry for at least 3 months to improve graft take. Operating two days after drops (the nearest wrong option) risks graft failure from active inflammation.",
+        "hi": "ग्राफ़्ट की सफलता बढ़ाने के लिए टिम्पैनोप्लास्टी सामान्यतः कान के कम से कम 3 महीने सूखा रहने के बाद की जाती है। बूँदें बंद होने के दो दिन बाद सर्जरी (निकटतम गलत विकल्प) से ग्राफ़्ट विफल हो सकता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "middle-ear-infection"
+  },
+  "glossary": [
+    "en2-csom",
+    "en2-cholesteatoma"
+  ],
+  "sources": [
+    "Cochrane Database Syst Rev. Topical antibiotics for chronic suppurative otitis media (2020). https://doi.org/10.1002/14651858.cd013051.pub2",
+    "StewardMD reviewed protocol kb/clinical-protocols/chronic-suppurative-otitis-media.json (compiled 2026-12-19).",
+    "StewardMD Otos rules docs/otos/rules-ear.md (rules E13, E20)."
+  ]
+}

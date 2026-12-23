@@ -1,0 +1,259 @@
+{
+  "id": "en1-audiogram",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 8,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "WHO 2021 better-ear PTA4 grades: <20 normal, 20 to <35 mild, 35 to <50 moderate, 50 to <65 moderately severe, 65 to <80 severe, 80 to <95 profound, >=95 complete",
+      "ISO/ASHA symbols: right AC O / triangle, left AC X / square; right BC < / [, left BC > / ] (note BSA 2018 uses unspecific triangle for unmasked BC)",
+      "Modified Hughson-Westlake down 10 up 5 rule"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Reading a pure-tone audiogram",
+    "hi": "प्योर-टोन ऑडियोग्राम पढ़ना"
+  },
+  "idea": {
+    "en": "Plot frequency across and hearing level downwards. Look at bone conduction first (cochlear reserve), then the [[en1-abg]] (conductive component), then calculate [[en1-pta]] to grade severity.",
+    "hi": "आवृत्ति क्षैतिज और श्रवण स्तर नीचे की ओर बढ़ता है। पहले बोन कंडक्शन (कॉक्लिया की स्थिति) देखें, फिर [[en1-abg]] (कंडक्टिव हिस्सा), और फिर गंभीरता के लिए [[en1-pta]] निकालें।"
+  },
+  "see": {
+    "diagram": "diagrams/en1-audiogram.svg",
+    "w": 480,
+    "h": 300,
+    "alt": {
+      "en": "A pure-tone audiogram without text showing a right-ear conductive hearing loss. Dashed red unmasked bone-conduction symbols (<) lie near 5 to 10 dB HL with a 25 dB dip at 2000 Hz (Carhart notch). Solid red air-conduction circles (O) sit near 45 to 55 dB HL. An amber vertical double arrow marks the 50 dB air-bone gap at 500 Hz. A compact key on the right shows red O, <, [ and blue X, >.",
+      "hi": "बिना पाठ का प्योर-टोन ऑडियोग्राम जो दाएँ कान की कंडक्टिव हानि दिखाता है। बिंदीदार लाल unmasked बोन-कंडक्शन चिह्न (<) 5 से 10 dB HL पर हैं और 2000 Hz पर 25 dB का dip (Carhart notch) है। ठोस लाल एयर-कंडक्शन गोले (O) 45 से 55 dB HL पर हैं। 500 Hz पर पीला तीर 50 dB एयर-बोन गैप दिखाता है और दाईं ओर लाल O, <, [ तथा नीले X, > की कुंजी है।"
+    },
+    "caption": {
+      "en": "Right-ear conductive loss with a Carhart notch at 2000 Hz. ISO/ASHA symbols shown in key: red O (right AC), red < (right unmasked BC), red [ (right masked BC), blue X (left AC), blue > (left unmasked BC).",
+      "hi": "दाएँ कान की कंडक्टिव हानि और 2000 Hz पर Carhart notch। कुंजी में ISO/ASHA चिह्न: लाल O (दायाँ AC), लाल < (दायाँ unmasked BC), लाल [ (दायाँ masked BC), नीला X (बायाँ AC), नीला > (बायाँ unmasked BC)।"
+    },
+    "hotspots": [
+      {
+        "x": 0.346,
+        "y": 0.177,
+        "label": {
+          "en": "Unmasked BC (<)",
+          "hi": "Unmasked BC (<)"
+        },
+        "note": {
+          "en": "Dashed red curve using standard < symbols for right unmasked bone conduction (5 dB HL at 500 Hz), testing cochlear reserve directly.",
+          "hi": "दाएँ unmasked बोन कंडक्शन के लिए मानक < चिह्नों वाली बिंदीदार लाल रेखा (500 Hz पर 5 dB HL), जो सीधे कॉक्लिया की स्थिति दिखाती है।"
+        }
+      },
+      {
+        "x": 0.346,
+        "y": 0.327,
+        "label": {
+          "en": "Air-bone gap",
+          "hi": "एयर-बोन गैप"
+        },
+        "note": {
+          "en": "AC minus BC at 500 Hz is 50 dB (55 minus 5 dB), proving a significant conductive block in the outer or middle ear.",
+          "hi": "500 Hz पर AC घटा BC = 50 dB (55 घटा 5 dB), जो बाहरी या मध्य कान की रुकावट साबित करता है।"
+        }
+      },
+      {
+        "x": 0.346,
+        "y": 0.477,
+        "label": {
+          "en": "Air-conduction curve (O)",
+          "hi": "एयर कंडक्शन रेखा (O)"
+        },
+        "note": {
+          "en": "Solid red line with O symbols for the right ear (55 dB HL at 500 Hz; blue X is used for left AC).",
+          "hi": "दाएँ कान के लिए O चिह्नों वाली ठोस लाल रेखा (500 Hz पर 55 dB HL; बाएँ के लिए नीला X)।"
+        }
+      },
+      {
+        "x": 0.538,
+        "y": 0.297,
+        "label": {
+          "en": "Carhart notch (2000 Hz)",
+          "hi": "Carhart notch (2000 Hz)"
+        },
+        "note": {
+          "en": "Mechanical BC dip sharpest at 2000 Hz (25 dB HL here) seen in otosclerosis. It improves after successful stapes surgery.",
+          "hi": "Otosclerosis में 2000 Hz पर दिखने वाला यांत्रिक BC dip (यहाँ 25 dB HL)। सफल stapes सर्जरी के बाद यह सुधर जाता है।"
+        }
+      },
+      {
+        "x": 0.898,
+        "y": 0.4,
+        "label": {
+          "en": "Symbol key (ISO/ASHA)",
+          "hi": "चिह्न कुंजी (ISO/ASHA)"
+        },
+        "note": {
+          "en": "From top: right AC unmasked (O), right BC unmasked (<), right BC masked ([), left AC unmasked (X), left BC unmasked (>).",
+          "hi": "ऊपर से: दायाँ AC unmasked (O), दायाँ BC unmasked (<), दायाँ BC masked ([), बायाँ AC unmasked (X), बायाँ BC unmasked (>)।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Axes follow one global rule: frequency runs left to right on a log scale (AC: 250 to 8000 Hz; BC: 250 to 4000 Hz), and threshold in dB HL worsens downwards (-10 at the top to 120 dB at the bottom). One octave equals 20 dB.",
+        "hi": "अक्ष का एक ही नियम है: आवृत्ति बाएँ से दाएँ (AC: 250 से 8000 Hz; BC: 250 से 4000 Hz), और dB HL नीचे की ओर खराब होता है (ऊपर -10 से नीचे 120 dB)। एक ऑक्टेव = 20 dB।"
+      },
+      {
+        "en": "Learn ISO/ASHA symbols: right ear is red (AC O unmasked, triangle masked; BC < unmasked, [ masked) and left ear is blue (AC X unmasked, square masked; BC > unmasked, ] masked). Solid line joins AC; broken line joins BC.",
+        "hi": "ISO/ASHA चिह्न याद रखें: दायाँ कान लाल (AC O, masked त्रिभुज; BC <, masked [) और बायाँ कान नीला (AC X, masked वर्ग; BC >, masked ])। AC को ठोस और BC को बिंदीदार रेखा जोड़ती है।"
+      },
+      {
+        "en": "Thresholds are found by the modified Hughson-Westlake method: down 10 dB after a response, up 5 dB after no response. Threshold is the lowest level heard on at least half of ascending runs (minimum 2 of 2, 2 of 3 or 2 of 4).",
+        "hi": "थ्रेशोल्ड modified Hughson-Westlake तरीके से निकालते हैं: सुनने पर 10 dB घटाएँ, न सुनने पर 5 dB बढ़ाएँ। जिस सबसे कम स्तर पर कम से कम आधे आरोही (ascending) प्रयास सुने जाएँ, वही थ्रेशोल्ड है।"
+      },
+      {
+        "en": "Classify the type per ear: Normal (AC < 20 dB HL, no gap), Conductive (BC normal, AC elevated, [[en1-abg]] >= 15 dB), Sensorineural (both BC and AC elevated, gap < 15 dB) and Mixed (BC elevated plus gap >= 15 dB).",
+        "hi": "हर कान का प्रकार अलग देखें: सामान्य (AC < 20 dB HL), कंडक्टिव (BC सामान्य, AC बढ़ा, [[en1-abg]] >= 15 dB), सेंसोरीन्यूरल (BC व AC दोनों बढ़े, गैप < 15 dB) और मिश्रित (BC बढ़ा + गैप >= 15 dB)।"
+      },
+      {
+        "en": "Compute WHO 2021 severity using better-ear PTA4 (mean AC at 500, 1000, 2000 and 4000 Hz): normal < 20, mild 20 to < 35, moderate 35 to < 50, moderately severe 50 to < 65, severe 65 to < 80, profound 80 to < 95, complete >= 95 dB HL.",
+        "hi": "बेहतर कान के PTA4 (500, 1000, 2000 और 4000 Hz का औसत) से WHO 2021 गंभीरता तय करें: सामान्य < 20, हल्का 20 से < 35, मध्यम 35 से < 50, मध्यम-गंभीर 50 से < 65, गंभीर 65 से < 80, अत्यधिक 80 से < 95 और पूर्ण >= 95 dB HL।"
+      },
+      {
+        "en": "Recognise four classic shapes: 4000 Hz notch with recovery at 8000 Hz (noise-induced loss), bilateral sloping high-frequency loss (presbycusis), unilateral fluctuating low-frequency SNHL (Meniere disease), and 2000 Hz BC dip with wide ABG (Carhart notch in otosclerosis).",
+        "hi": "चार प्रमुख आकृतियाँ पहचानें: 4000 Hz पर dip और 8000 Hz पर वापसी (शोर से हानि), दोनों ओर ऊँची आवृत्तियों में ढलान (presbycusis), एकतरफ़ा बदलती निचली आवृत्ति SNHL (Meniere), और चौड़े गैप के साथ 2000 Hz पर BC dip (Carhart notch)।"
+      }
+    ],
+    "analogy": {
+      "en": "Reading an audiogram is like reading two rainfall lines on a map: the dashed BC line shows how well the inner engine works, and the gap down to the solid AC line shows how much gets blocked on the way in.",
+      "hi": "ऑडियोग्राम पढ़ना दो रेखाओं की तुलना है: बिंदीदार BC रेखा दिखाती है कि अंदरूनी इंजन कितना सही है, और वहाँ से ठोस AC रेखा तक की दूरी बताती है कि रास्ते में कितनी रुकावट है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Always check the symbol key and whether masking was used before trusting any large asymmetry or air-bone gap.",
+      "hi": "किसी बड़े अंतर या एयर-बोन गैप पर भरोसा करने से पहले हमेशा चिह्न-तालिका और यह जाँचें कि मास्किंग हुई है या नहीं।"
+    },
+    {
+      "en": "Sudden sensorineural hearing loss is defined as >= 30 dB loss across 3 consecutive frequencies within 72 hours: treat it as an ENT emergency.",
+      "hi": "72 घंटे में लगातार 3 आवृत्तियों पर >= 30 dB की सेंसोरीन्यूरल कमी अचानक बहरापन (SSNHL) है: इसे तुरंत ENT इमरजेंसी मानें।"
+    },
+    {
+      "en": "Never connect a 'no response' symbol (symbol with downward arrow) to the next line on the graph.",
+      "hi": "'No response' चिह्न (नीचे तीर वाला चिह्न) को कभी भी अगली बिंदु से रेखा द्वारा न जोड़ें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Calculate PTA4 and label the WHO 2021 grade for three real clinic audiograms, remembering to state whether you used PTA4 or PTA3.",
+      "hi": "क्लिनिक के तीन असली ऑडियोग्राम पर PTA4 और WHO 2021 ग्रेड निकालें और स्पष्ट लिखें कि आपने PTA4 लिया या PTA3।"
+    },
+    {
+      "en": "Compare a noise-induced notch (4000 Hz, recovery at 8000 Hz) with a Carhart notch (2000 Hz on BC only) side by side.",
+      "hi": "शोर वाला notch (4000 Hz, 8000 Hz पर वापसी) और Carhart notch (केवल BC पर 2000 Hz) को साथ रखकर तुलना करें।"
+    }
+  ],
+  "remember": {
+    "en": "Down 10, up 5 finds threshold. Red O right, blue X left. WHO 2021 uses better-ear PTA4 (normal < 20 dB HL); check BC first, then the air-bone gap.",
+    "hi": "10 घटाएँ, 5 बढ़ाएँ से थ्रेशोल्ड मिलता है। लाल O दायाँ, नीला X बायाँ। WHO 2021 बेहतर कान का PTA4 लेता है (सामान्य < 20 dB HL); पहले BC देखें, फिर एयर-बोन गैप।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A patient's better-ear AC thresholds are 40, 45, 50 and 45 dB HL at 500, 1000, 2000 and 4000 Hz. What is the WHO 2021 grade?",
+        "hi": "मरीज़ के बेहतर कान में 500, 1000, 2000 और 4000 Hz पर AC थ्रेशोल्ड 40, 45, 50 और 45 dB HL हैं। WHO 2021 ग्रेड क्या है?"
+      },
+      "o": [
+        {
+          "en": "Mild (20 to < 35 dB HL)",
+          "hi": "हल्का (20 से < 35 dB HL)"
+        },
+        {
+          "en": "Moderate (35 to < 50 dB HL)",
+          "hi": "मध्यम (35 से < 50 dB HL)"
+        },
+        {
+          "en": "Moderately severe (50 to < 65)",
+          "hi": "मध्यम-गंभीर (50 से < 65)"
+        },
+        {
+          "en": "Severe (65 to < 80 dB HL)",
+          "hi": "गंभीर (65 से < 80 dB HL)"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "PTA4 is (40 + 45 + 50 + 45) / 4 = 45 dB HL, which sits inside WHO 2021 moderate (35 to < 50 dB HL). Moderately severe starts at 50 dB HL, not 45 dB HL.",
+        "hi": "PTA4 = (40 + 45 + 50 + 45) / 4 = 45 dB HL, जो WHO 2021 मध्यम (35 से < 50 dB HL) श्रेणी में आता है। मध्यम-गंभीर 50 dB HL से शुरू होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "During pure-tone testing, how do you change intensity after a patient responds to a tone?",
+        "hi": "प्योर-टोन ऑडियोमेट्री में मरीज़ के आवाज़ सुनने के बाद ध्वनि की तीव्रता कैसे बदलते हैं?"
+      },
+      "o": [
+        {
+          "en": "Drop by 10 dB each time",
+          "hi": "हर बार 10 dB घटाते हैं"
+        },
+        {
+          "en": "Raise by 5 dB each time",
+          "hi": "हर बार 5 dB बढ़ाते हैं"
+        },
+        {
+          "en": "Drop by 5 dB each time",
+          "hi": "हर बार 5 dB घटाते हैं"
+        },
+        {
+          "en": "Switch straight to 4000 Hz",
+          "hi": "सीधे 4000 Hz पर जाते हैं"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Modified Hughson-Westlake uses 'down 10, up 5': drop 10 dB after a response until unheard, then climb in 5 dB steps to pinpoint threshold. Raising by 5 dB is done only after no response.",
+        "hi": "Modified Hughson-Westlake में नियम '10 घटाएँ, 5 बढ़ाएँ' है: सुनने पर 10 dB घटाएँ और न सुनने पर 5 dB बढ़ाएँ।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which audiogram pattern points most strongly to noise-induced hearing loss?",
+        "hi": "ऑडियोग्राम का कौन-सा पैटर्न सबसे मज़बूती से शोर से हुई सुनवाई की कमी (NIHL) दिखाता है?"
+      },
+      "o": [
+        {
+          "en": "Low-frequency rising SNHL",
+          "hi": "निचली आवृत्ति में बढ़ती SNHL"
+        },
+        {
+          "en": "BC dip at 2000 Hz with ABG",
+          "hi": "ABG के साथ 2000 Hz BC dip"
+        },
+        {
+          "en": "SNHL notch at 4000 Hz recovering",
+          "hi": "4000 Hz पर SNHL dip व वापसी"
+        },
+        {
+          "en": "Flat bilateral conductive gap",
+          "hi": "दोनों ओर सपाट कंडक्टिव गैप"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "NIHL produces a sensorineural notch sharpest near 4000 Hz with recovery at 8000 Hz. A 2000 Hz BC dip with an air-bone gap is a Carhart notch in otosclerosis, not NIHL.",
+        "hi": "NIHL में 4000 Hz पर गहरा सेंसोरीन्यूरल dip और 8000 Hz पर वापसी दिखती है। एयर-बोन गैप के साथ 2000 Hz BC dip otosclerosis का Carhart notch है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "hearing-tests"
+  },
+  "glossary": [
+    "en1-abg",
+    "en1-pta"
+  ],
+  "sources": [
+    "British Society of Audiology. Recommended Procedure: Pure-tone air-conduction and bone-conduction threshold audiometry with and without masking (August 2018, https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf).",
+    "World Health Organization. World Report on Hearing (2021, https://www.who.int/publications/i/item/world-report-on-hearing).",
+    "AAO-HNS. Clinical Practice Guideline: Sudden Hearing Loss (Update, 2019, https://doi.org/10.1177/0194599819859885)."
+  ]
+}

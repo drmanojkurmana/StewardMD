@@ -51,6 +51,7 @@
     prep: { name: "PrepNucleus", plan: "pro" },
     narke: { name: "Anaesthetica", plan: "pro" },
     tokos: { name: "Tokos", plan: "pro" },
+    otos: { name: "Otós", plan: "free" },
     endolab: { name: "EndoVision", plan: "pro" },
     kardiox: { name: "KardiQ X", plan: "pro" },
     kxlearn: { name: "Learn ECG", plan: "pro" },

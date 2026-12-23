@@ -1,0 +1,239 @@
+{
+  "id": "en5-deep-neck",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Ludwig angina features (bilateral submandibular + sublingual cellulitis, woody floor of mouth, elevated tongue, odontogenic lower molar source below mylohyoid line) match surgx/protocols/ent-deep-neck-infection.json",
+      "Retropharyngeal space vs danger space (alar fascia to prevertebral fascia running to posterior mediastinum)",
+      "Lemierre syndrome (internal jugular vein thrombophlebitis + septic pulmonary emboli, typically Fusobacterium necrophorum) and descending necrotising mediastinitis"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Deep neck space infections",
+    "hi": "गहरी गर्दन के स्थानों का संक्रमण (deep neck space infections)"
+  },
+  "idea": {
+    "en": "Deep neck infections travel along fascial planes to compress the airway, erode major vessels or drop down the [[danger-space]] into the mediastinum. Secure the airway first, start IV broad-spectrum antibiotics, then image and drain pus.",
+    "hi": "गहरी गर्दन के संक्रमण फ़ैशियल परतों के सहारे फैलकर वायुमार्ग दबाते हैं, बड़ी नसों को नुकसान पहुँचाते हैं या [[danger-space]] से सीधे मीडियास्टिनम में उतर सकते हैं। पहले वायुमार्ग सुरक्षित करें, IV ब्रॉड-स्पेक्ट्रम एंटीबायोटिक दें, फिर इमेजिंग और मवाद निकास करें।"
+  },
+  "see": {
+    "img": "learn/media/en5-deep-neck.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Axial contrast-enhanced CT of the neck showing a large dark rim-enhancing retropharyngeal abscess pushing the airway forward and compressing the carotid sheath laterally.",
+      "hi": "गर्दन का एक्सियल कॉन्ट्रास्ट CT जिसमें एक बड़ा, किनारे से चमकता रेट्रोफ़ैरिंजियल एब्सेस दिख रहा है जो वायुमार्ग को आगे धकेल रहा है और कैरोटिड शीथ को बग़ल में दबा रहा है।"
+    },
+    "caption": {
+      "en": "Axial contrast CT showing a rim-enhancing retropharyngeal abscess narrowing the airway and displacing the pharyngeal wall anteriorly.",
+      "hi": "एक्सियल कॉन्ट्रास्ट CT में रिम-एनहांसिंग रेट्रोफ़ैरिंजियल एब्सेस, जो वायुमार्ग को सँकरा कर रहा है और ग्रसनी की दीवार को आगे धकेल रहा है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.45,
+        "y": 0.47,
+        "label": {
+          "en": "Retropharyngeal collection",
+          "hi": "रेट्रोफ़ैरिंजियल एब्सेस (collection)"
+        },
+        "note": {
+          "en": "Hypodense fluid pocket with an enhancing rim lying in front of the cervical vertebra. Often arises from suppurative lymph nodes in young children or trauma/fish bones in adults.",
+          "hi": "गर्दन की रीढ़ के आगे किनारे से चमकता तरल जमाव। छोटे बच्चों में लिम्फ़ नोड संक्रमण और वयस्कों में चोट या मछली के काँटे से अक्सर होता है।"
+        }
+      },
+      {
+        "x": 0.56,
+        "y": 0.33,
+        "label": {
+          "en": "Displaced pharyngeal wall",
+          "hi": "आगे धकेली गई ग्रसनी दीवार"
+        },
+        "note": {
+          "en": "Anterior bulging compresses the airway lumen, causing drooling, muffled voice and stridor.",
+          "hi": "आगे की ओर उभार वायुमार्ग को दबाता है, जिससे लार टपकना, दबी आवाज़ और स्ट्राइडर होते हैं।"
+        }
+      },
+      {
+        "x": 0.66,
+        "y": 0.49,
+        "label": {
+          "en": "Compressed carotid sheath",
+          "hi": "दबी हुई कैरोटिड शीथ (carotid sheath)"
+        },
+        "note": {
+          "en": "Infection near the carotid sheath risks internal jugular vein thrombosis (Lemierre syndrome) or fatal carotid erosion.",
+          "hi": "कैरोटिड शीथ के पास संक्रमण से इंटरनल जुगुलर वेन थ्रॉम्बोसिस (Lemierre syndrome) या कैरोटिड धमनी फटने का ख़तरा रहता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Three layers of deep cervical fascia wrap the neck into closed compartments (submandibular, sublingual, parapharyngeal, retropharyngeal and [[danger-space]]). Infection follows the path of least resistance along these planes.",
+        "hi": "गहरी सर्वाइकल फ़ैशिया की तीन परतें गर्दन को बंद स्थानों (सबमैंडिबुलर, सबलिंगुअल, पैराफ़ैरिंजियल, रेट्रोफ़ैरिंजियल और [[danger-space]]) में बाँटती हैं। संक्रमण इन्हीं परतों के सहारे सबसे कम रुकावट वाले रास्ते से फैलता है।"
+      },
+      {
+        "en": "Ludwig angina is a fast-spreading bilateral cellulitis of the submandibular and sublingual spaces, usually from infected lower molar teeth (roots below the mylohyoid line). It creates a firm, woody neck swelling, raises the floor of the mouth and shoves the tongue upward and back.",
+        "hi": "लुडविग एंजाइना (Ludwig angina) सबमैंडिबुलर और सबलिंगुअल स्थानों का तेज़ी से फैलने वाला दोनों ओर का सेल्यूलाइटिस है, जो प्रायः निचले दाढ़ (जिनकी जड़ें माइलोहायॉइड रेखा के नीचे हों) से शुरू होता है। इसमें गर्दन सख़्त सूजती है, मुँह का तल उठता है और जीभ ऊपर-पीछे धकेल दी जाती है।"
+      },
+      {
+        "en": "Parapharyngeal abscess gives fever, severe sore throat, trismus and medial pushing of the tonsil WITH external swelling behind the angle of the mandible. Trismus plus neck swelling means parapharyngeal abscess until imaged, not simple quinsy.",
+        "hi": "पैराफ़ैरिंजियल एब्सेस में बुखार, तेज़ गले का दर्द, ट्रिस्मस और टॉन्सिल के भीतर खिसकने के साथ जबड़े के कोण के पास बाहरी सूजन होती है। ट्रिस्मस के साथ बाहरी गर्दन की सूजन इमेजिंग तक पैराफ़ैरिंजियल एब्सेस मानी जाती है, साधारण क्विंसी नहीं।"
+      },
+      {
+        "en": "Retropharyngeal abscess affects young children (lymph nodes suppurating) or adults (penetrating injury, diabetes). Look for fever, neck stiffness or torticollis, drooling and dysphagia; infection crossing behind the alar fascia into the [[danger-space]] can descend straight into the posterior mediastinum.",
+        "hi": "रेट्रोफ़ैरिंजियल एब्सेस छोटे बच्चों (लिम्फ़ नोड में मवाद) या वयस्कों (चोट, मधुमेह) में होता है। बुखार, गर्दन की अकड़न या टेढ़ापन, लार टपकना और निगलने में कठिनाई देखें; एलार फ़ैशिया पार कर [[danger-space]] से संक्रमण सीधे पोस्टीरियर मीडियास्टिनम में उतर सकता है।"
+      },
+      {
+        "en": "Airway comes FIRST: keep the patient upright, call senior ENT and senior anaesthesia early, give NO sedation and do NOT lie a patient with airway signs flat in a CT scanner. In theatre, awake fibreoptic intubation or awake tracheostomy under local anaesthesia secures the airway.",
+        "hi": "वायुमार्ग सबसे पहले: मरीज़ को सीधा बैठा रखें, वरिष्ठ ENT और एनेस्थेटिस्ट को जल्दी बुलाएँ, कोई बेहोशी की दवा (sedation) न दें और एयरवे लक्षण वाले मरीज़ को CT स्कैनर में सीधा न लिटाएँ। थिएटर में अवेक फ़ाइबरऑप्टिक इंट्यूबेशन या लोकल एनेस्थीसिया में ट्रेकियोस्टॉमी से वायुमार्ग सुरक्षित करें।"
+      },
+      {
+        "en": "Start IV broad-spectrum antibiotics covering streptococci and anaerobes immediately (without waiting for CT), give fluids and sepsis care, and check blood sugar (diabetes worsens spread).",
+        "hi": "CT का इंतज़ार किए बिना तुरंत स्ट्रेप्टोकोकस और एनारोब को कवर करने वाले IV ब्रॉड-स्पेक्ट्रम एंटीबायोटिक शुरू करें, तरल व सेप्सिस देखभाल दें, और ब्लड शुगर जाँचें (मधुमेह फैलाव बढ़ाता है)।"
+      },
+      {
+        "en": "Once the airway is safe, contrast CT of the neck (and chest if mediastinitis is possible) maps collections. Drain abscesses surgically and extract any offending tooth. Watch for Lemierre syndrome (internal jugular vein thrombophlebitis with septic lung emboli) and descending necrotising mediastinitis.",
+        "hi": "वायुमार्ग सुरक्षित होने पर गर्दन का कॉन्ट्रास्ट CT (मीडियास्टिनाइटिस की आशंका हो तो छाती का भी) जमाव दिखाता है। मवाद की सर्जिकल निकासी करें और दोषी दाँत निकलवाएँ। Lemierre syndrome (इंटरनल जुगुलर वेन थ्रॉम्बोसिस और फेफड़ों में सेप्टिक एम्बोलस) तथा मीडियास्टिनाइटिस पर नज़र रखें।"
+      }
+    ],
+    "analogy": {
+      "en": "The neck's fascial planes work like vertical elevator shafts. Pus inside the danger space rides the shaft straight down behind the heart if nobody drains it early.",
+      "hi": "गर्दन की फ़ैशियल परतें सीधी लिफ़्ट की शाफ़्ट जैसी हैं। डेंजर स्पेस में भरा मवाद अगर समय पर न निकाला जाए तो सीधे दिल के पीछे मीडियास्टिनम में उतर जाता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Sending a patient with Ludwig angina and noisy breathing alone into a CT scanner supine can cause sudden fatal airway loss.",
+      "hi": "लुडविग एंजाइना और तेज़ साँस वाले मरीज़ को अकेले सीधा लिटाकर CT स्कैनर में भेजना अचानक जानलेवा वायुमार्ग रुकावट कर सकता है।"
+    },
+    {
+      "en": "Chest pain, dyspnoea or widened mediastinum alongside a neck infection signals descending necrotising mediastinitis requiring urgent cardiothoracic input.",
+      "hi": "गर्दन के संक्रमण के साथ सीने में दर्द, साँस फूलना या चौड़ा मीडियास्टिनम डिसेंडिंग नेक्रोटाइज़िंग मीडियास्टिनाइटिस का संकेत है जिसमें तुरंत कार्डियोथोरेसिक टीम चाहिए।"
+    },
+    {
+      "en": "Tender swelling along the sternocleidomastoid after a sore throat with fever and lung infiltrates suggests Lemierre syndrome.",
+      "hi": "गले के दर्द के बाद स्टर्नोक्लीडोमैस्टॉइड के साथ कोमल सूजन, बुखार और फेफड़ों में धब्बे Lemierre syndrome दर्शाते हैं।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Examine the lower molar teeth and floor of mouth in every patient admitted with a submandibular swelling.",
+      "hi": "सबमैंडिबुलर सूजन के साथ भर्ती हर मरीज़ में निचली दाढ़ और मुँह के तल की जाँच करें।"
+    },
+    {
+      "en": "Check degree of mouth opening (trismus) and record blood glucose in every suspected deep neck infection.",
+      "hi": "हर संदिग्ध गहरी गर्दन संक्रमण में मुँह खुलने की मात्रा (ट्रिस्मस) और ब्लड ग्लूकोज़ दर्ज करें।"
+    }
+  ],
+  "remember": {
+    "en": "Deep neck infection = airway first, no sedation, no lying flat in CT; start IV broad-spectrum antibiotics covering streptococci and anaerobes; check teeth and watch for mediastinitis and Lemierre syndrome.",
+    "hi": "गहरी गर्दन संक्रमण = वायुमार्ग पहले, कोई सेडेशन नहीं, CT में सीधा न लिटाएँ; स्ट्रेप्टोकोकस और एनारोब कवर करने वाले IV एंटीबायोटिक शुरू करें; दाँत जाँचें और मीडियास्टिनाइटिस व Lemierre पर नज़र रखें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "What is the commonest origin of Ludwig angina?",
+        "hi": "लुडविग एंजाइना (Ludwig angina) का सबसे आम स्रोत क्या है?"
+      },
+      "o": [
+        {
+          "en": "Infected lower molar teeth",
+          "hi": "संक्रमित निचले दाढ़ के दाँत"
+        },
+        {
+          "en": "Chronic maxillary sinusitis",
+          "hi": "पुरानी मैक्सिलरी साइनसाइटिस"
+        },
+        {
+          "en": "Acute otitis externa infection",
+          "hi": "एक्यूट ओटाइटिस एक्सटर्ना"
+        },
+        {
+          "en": "Infected thyroglossal cyst",
+          "hi": "संक्रमित थायरोग्लॉसल सिस्ट"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Most Ludwig angina starts from mandibular molar teeth whose roots sit below the mylohyoid line, draining straight into the submandibular space and across the midline. Upper maxillary infections usually spread towards the cheek or maxillary sinus.",
+        "hi": "अधिकतर लुडविग एंजाइना निचली दाढ़ से शुरू होता है जिनकी जड़ें माइलोहायॉइड रेखा के नीचे होकर सीधे सबमैंडिबुलर स्थान में खुलती हैं। ऊपरी मैक्सिलरी संक्रमण गाल या साइनस की ओर फैलते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which fascial plane runs from the skull base straight into the posterior mediastinum to the diaphragm?",
+        "hi": "कौन-सा फ़ैशियल स्थान खोपड़ी के आधार से सीधे पोस्टीरियर मीडियास्टिनम में डायाफ़्राम तक जाता है?"
+      },
+      "o": [
+        {
+          "en": "Sublingual floor space",
+          "hi": "सबलिंगुअल फ़्लोर स्थान"
+        },
+        {
+          "en": "Peritonsillar tissue space",
+          "hi": "पेरीटॉन्सिलर ऊतक स्थान"
+        },
+        {
+          "en": "Danger fascial space",
+          "hi": "डेंजर फ़ैशियल स्थान"
+        },
+        {
+          "en": "Superficial submental space",
+          "hi": "ऊपरी सबमेंटल स्थान"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "The danger space lies between the alar and prevertebral fasciae and reaches the diaphragm, allowing descending necrotising mediastinitis. The true retropharyngeal space usually stops around T1 to T6.",
+        "hi": "डेंजर स्पेस एलार और प्रीवर्टेब्रल फ़ैशिया के बीच डायाफ़्राम तक जाता है, जिससे मीडियास्टिनाइटिस हो सकता है। असली रेट्रोफ़ैरिंजियल स्पेस प्रायः T1 से T6 के आसपास रुक जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient with Ludwig angina sits upright with mild stridor and drooling. What is the safest next action?",
+        "hi": "लुडविग एंजाइना का मरीज़ हल्के स्ट्राइडर और लार टपकने के साथ सीधा बैठा है। अगला सबसे सुरक्षित कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Send supine for neck CT now",
+          "hi": "अभी सीधा लिटाकर CT भेजें"
+        },
+        {
+          "en": "Give IV sedation to calm him",
+          "hi": "शांत करने हेतु IV सेडेशन दें"
+        },
+        {
+          "en": "Call senior ENT and anaesthetist",
+          "hi": "वरिष्ठ ENT व एनेस्थेटिस्ट बुलाएँ"
+        },
+        {
+          "en": "Wait for blood culture results",
+          "hi": "ब्लड कल्चर रिपोर्ट का इंतज़ार"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Airway signs demand immediate senior ENT and anaesthesia involvement to plan an awake airway while starting IV antibiotics. Sedation or lying flat in CT can cause sudden loss of muscle tone and fatal obstruction.",
+        "hi": "एयरवे लक्षण होने पर IV एंटीबायोटिक के साथ तुरंत वरिष्ठ ENT और एनेस्थेटिस्ट बुलाकर सुरक्षित अवेक एयरवे की योजना बनानी होती है। सेडेशन या सीधा लिटाना अचानक वायुमार्ग बंद कर सकता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "head-neck-tumours"
+  },
+  "glossary": [
+    "danger-space"
+  ],
+  "sources": [
+    "StewardMD protocol surgx/protocols/ent-deep-neck-infection.json (NICE NG84, DAS ATI 2020).",
+    "Bridwell R, Gottlieb M, Koyfman A, Long B. Diagnosis and management of Ludwig's angina: an evidence-based review. Am J Emerg Med 2021;41:1-5 (https://pubmed.ncbi.nlm.nih.gov/33383265/).",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (Elsevier), Deep Neck Infections."
+  ]
+}
