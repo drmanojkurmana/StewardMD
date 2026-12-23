@@ -777,6 +777,12 @@
     return '<button class="atlas-am-card" data-atlas-act="anatomotion"><i aria-hidden="true"></i>' +
       '<span><b>AnatoMotion</b><span>Muscles in real 3D · contract them, see the bones move</span></span></button>';
   }
+  function anatoScale() { return !!(G.ANATOSCALE && G.ANATOSCALE.enabled && G.ANATOSCALE.enabled()); }
+  function anatoScaleCard() {
+    if (!anatoScale()) return "";
+    return '<button class="atlas-as-card" data-atlas-act="anatoscale"><i aria-hidden="true">AS</i>' +
+      '<span><b>AnatoScale</b><span>Whole body, organs, 201 muscles, and 16 molecular drug targets</span></span></button>';
+  }
   // Immersive CT (atlas3d.js, flag smd_atlas_imm) lives inside the 3D layer, so it needs both flags.
   function immersive() { return threeD() && !!(G.ATLAS3D.immEnabled && G.ATLAS3D.immEnabled()); }
 
@@ -821,7 +827,7 @@
         '<span class="atlas-hd"><span class="atlas-ttl">RadioAnatome</span></span>' +
         '<button class="atlas-info" data-atlas-act="info" aria-label="About this atlas">' + (ico("info") || "i") + "</button></div>" +
       '<div class="atlas-scroll">' + (mods.length ? searchBoxHtml() : "") +
-        '<div id="atlasBrowse">' + recentsHtml() + bookmarksHtml() + threeDCard() + anatoMotionCard() + chipRow() + body + "</div></div>" +
+        '<div id="atlasBrowse">' + recentsHtml() + bookmarksHtml() + threeDCard() + anatoMotionCard() + anatoScaleCard() + chipRow() + body + "</div></div>" +
       '<div class="atlas-foot">Educational reference only, not for diagnosis.</div>';
   }
 
@@ -1962,6 +1968,7 @@
     if (a === "cine") return toggleCine();
     if (a === "imm") { if (immersive()) G.ATLAS3D.openImmersive(); return; }
     if (a === "anatomotion") { if (anatoMotion()) G.ANATOMOTION.open({ from: "atlas" }); return; }
+    if (a === "anatoscale") { if (anatoScale()) G.ANATOSCALE.open({ from: "atlas" }); return; }
     if (a === "3d") {
       if (!threeD()) return;
       var canon = b.getAttribute("data-canon");
@@ -2585,6 +2592,7 @@
     if (!isOpen()) return false;
     // The 3D layer stacks above the atlas; unwind it first so swipe-back and Escape step
     // through its panels before touching the slice viewer underneath.
+    try { if (G.ANATOSCALE && G.ANATOSCALE.isOpen && G.ANATOSCALE.isOpen()) return G.ANATOSCALE.back(); } catch (e) {}
     try { if (G.ATLAS3D && G.ATLAS3D.isOpen && G.ATLAS3D.isOpen()) return G.ATLAS3D.back(); } catch (e) {}
     if ($("atlasInfo")) { dropOverlay("atlasInfo"); return true; }
     if ($("atlasGrid")) { dropOverlay("atlasGrid"); return true; }

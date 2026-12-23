@@ -1,0 +1,2442 @@
+{
+  "version": 1,
+  "credits": {
+    "anatomy": "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan",
+    "molecules": "Molecular coordinate sets built from wwPDB entries (CC0), cited per structure."
+  },
+  "muscleNames": [
+    "Extensor carpi ulnaris",
+    "Linea alba",
+    "External oblique",
+    "Sternohyoid",
+    "Omohyoid",
+    "Sternothyroid",
+    "Thyrohyoid",
+    "Latissimus dorsi",
+    "Pectoralis minor",
+    "Rectus abdominis",
+    "Rhomboid major",
+    "Rhomboid minor",
+    "Scalenus posterior",
+    "Scalenus medius",
+    "Scalenus anterior",
+    "Serratus anterior",
+    "Serratus posterior superior",
+    "Serratus posterior inferior",
+    "Sternocleidomastoid",
+    "Subclavius",
+    "Subscapularis",
+    "Internal oblique",
+    "External anal sphincter",
+    "Inguinal ligament",
+    "Iliacus",
+    "Obturator internus",
+    "Obturator externus",
+    "Gluteus maximus",
+    "Gluteus medius",
+    "Gluteus minimus",
+    "Gemellus superior",
+    "Gemellus inferior",
+    "Quadratus femoris",
+    "Piriformis",
+    "Psoas major",
+    "Transversus abdominis",
+    "Pyramidalis",
+    "Quadratus lumborum",
+    "Sartorius",
+    "Semitendinosus",
+    "Tensor fasciae latae",
+    "Semimembranosus",
+    "Pectineus",
+    "Adductor brevis",
+    "Adductor longus",
+    "Adductor magnus",
+    "Tibialis anterior",
+    "Extensor hallucis longus",
+    "Extensor digitorum longus",
+    "Fibularis tertius",
+    "Fibularis longus",
+    "Fibularis brevis",
+    "Soleus",
+    "Plantaris",
+    "Popliteus",
+    "Splenius cervicis",
+    "Splenius capitis",
+    "Iliocostalis lumborum",
+    "Iliocostalis thoracis",
+    "Iliocostalis cervicis",
+    "Longissimus thoracis",
+    "Longissimus capitis",
+    "Longissimus cervicis",
+    "Spinalis thoracis",
+    "Spinalis cervicis",
+    "Semispinalis thoracis",
+    "Semispinalis cervicis",
+    "Semispinalis capitis",
+    "Multifidus",
+    "Thoracic rotator",
+    "Lumbar rotator",
+    "Calcaneal tendon",
+    "Intermediate tendon",
+    "Rectus capitis posterior major",
+    "Rectus capitis posterior minor",
+    "Obliquus capitis superior",
+    "Obliquus capitis inferior",
+    "Levator scapulae",
+    "Supraspinatus",
+    "Infraspinatus",
+    "Teres major",
+    "Teres minor",
+    "Trapezius",
+    "Deltoid",
+    "Pectoralis major",
+    "Abductor pollicis brevis",
+    "Opponens pollicis",
+    "Abductor digiti minimi of hand",
+    "Flexor digiti minimi brevis of hand",
+    "Opponens digiti minimi of hand",
+    "Abductor hallucis",
+    "Flexor digitorum brevis",
+    "Abductor digiti minimi of foot",
+    "Flexor accessorius",
+    "Flexor digiti minimi brevis of foot",
+    "Fourth lumbrical of foot",
+    "Third lumbrical of foot",
+    "Coracobrachialis",
+    "Brachialis",
+    "Biceps brachii",
+    "Triceps brachii",
+    "Anconeus",
+    "First lumbrical of foot",
+    "Second lumbrical of foot",
+    "Third plantar interosseous of foot",
+    "Second plantar interosseous of foot",
+    "First plantar interosseous of foot",
+    "Pronator quadratus",
+    "Flexor carpi radialis",
+    "Palmaris longus",
+    "Flexor digitorum profundus",
+    "Flexor pollicis longus",
+    "Brachioradialis",
+    "Extensor carpi radialis longus",
+    "Extensor carpi radialis brevis",
+    "Extensor digitorum",
+    "Extensor digiti minimi",
+    "Supinator",
+    "Abductor pollicis longus",
+    "Extensor pollicis brevis",
+    "Extensor pollicis longus",
+    "Extensor indicis",
+    "Pronator teres",
+    "Flexor carpi ulnaris",
+    "Flexor digitorum superficialis",
+    "Rectus femoris",
+    "Vastus lateralis",
+    "Vastus medialis",
+    "Vastus intermedius",
+    "Flexor retinaculum of wrist",
+    "Lumbricals of hand",
+    "Palmar interossei of hand",
+    "Dorsal interossei of hand",
+    "Gracilis",
+    "Adductor minimus",
+    "Platysma",
+    "Stylohyoid",
+    "Pubococcygeus",
+    "Puborectalis",
+    "Iliococcygeus",
+    "Biceps femoris",
+    "Gastrocnemius",
+    "Flexor hallucis brevis",
+    "Adductor hallucis",
+    "Flexor pollicis brevis",
+    "Adductor pollicis",
+    "Longus colli",
+    "Digastric",
+    "Longus capitis",
+    "Rectus capitis anterior",
+    "Rectus capitis lateralis",
+    "Mylohyoid",
+    "Geniohyoid",
+    "Tendinous arch of levator ani",
+    "Coccygeus",
+    "Frontalis",
+    "Occipitalis",
+    "Temporoparietalis",
+    "Aponeurosis of epicranius",
+    "Orbicularis oculi",
+    "Corrugator supercilii",
+    "Levator labii superioris alaeque nasi",
+    "Levator labii superioris",
+    "Zygomaticus major",
+    "Zygomaticus minor",
+    "Depressor labii inferioris",
+    "Levator anguli oris",
+    "Mentalis",
+    "Depressor anguli oris",
+    "Buccinator",
+    "Risorius",
+    "Orbicularis oris",
+    "Masseter",
+    "Temporalis",
+    "Medial pterygoid",
+    "Lateral pterygoid",
+    "Extensor digitorum brevis",
+    "Extensor hallucis brevis",
+    "Nasalis",
+    "Depressor septi nasi",
+    "Procerus",
+    "Iliotibial tract",
+    "Flexor hallucis longus",
+    "Flexor digitorum longus",
+    "Tibialis posterior",
+    "Interspinales lumborum",
+    "Interspinales thoracis",
+    "Interspinales cervicis",
+    "Anterior cervical intertransversarii",
+    "Posterior cervical intertransversarii",
+    "Lateral lumbar intertransversarius",
+    "Levatores costarum longi",
+    "Levatores costarum breves",
+    "Dorsal interossei of foot",
+    "Medial lumbar intertransversarius",
+    "Cervical rotator",
+    "Opponens digiti minimi of foot",
+    "External intercostal",
+    "Internal intercostal",
+    "Innermost intercostal",
+    "Transversus thoracis"
+  ],
+  "wholeBody": [
+    {
+      "id": "body",
+      "title": "Body Core",
+      "url": "/atlas/anatoscale/glb-body.5da45d34.bin.gz",
+      "rawBytes": 10685804,
+      "gzBytes": 3796872,
+      "sha256": "5da45d343d613d2ef74d5d0e7784418c37699aeb20a0b3e10da1f5995ec424bf",
+      "nodeCount": 20,
+      "triCount": 478171,
+      "defaultVisible": true
+    },
+    {
+      "id": "body_extra",
+      "title": "Supplementary Structures",
+      "url": "/atlas/anatoscale/glb-body_extra.03ab5e30.bin.gz",
+      "rawBytes": 991216,
+      "gzBytes": 396844,
+      "sha256": "03ab5e303c23edeada9a5c6c3d57875af33bb9ccc6a6d9230e0192b0b167b716",
+      "nodeCount": 5,
+      "triCount": 49300,
+      "defaultVisible": true
+    },
+    {
+      "id": "vessels",
+      "title": "Vessels",
+      "url": "/atlas/anatoscale/glb-vessels.21209939.bin.gz",
+      "rawBytes": 940760,
+      "gzBytes": 360796,
+      "sha256": "21209939f7336e40334808f0c35513a7ff445ebe585fc9bd98b79af366756db0",
+      "nodeCount": 4,
+      "triCount": 46770,
+      "defaultVisible": false
+    },
+    {
+      "id": "muscles",
+      "title": "Named Muscles (201)",
+      "url": "/atlas/anatoscale/glb-muscles.502cabc3.bin.gz",
+      "rawBytes": 4686312,
+      "gzBytes": 1281965,
+      "sha256": "502cabc3aadda9783fff80da79dad9f7ba0fd3886d4bbd452e08dd67f2cf39f3",
+      "nodeCount": 1,
+      "triCount": 163528,
+      "defaultVisible": false
+    },
+    {
+      "id": "hair",
+      "title": "Hair and Brows",
+      "url": "/atlas/anatoscale/glb-hair.38e166d3.bin.gz",
+      "rawBytes": 403952,
+      "gzBytes": 153290,
+      "sha256": "38e166d360b8bfb457cc1b0ccb7d5fe8c4fc8291dd4b919901807e90477ec869",
+      "nodeCount": 2,
+      "triCount": 15500,
+      "defaultVisible": false
+    }
+  ],
+  "organs": [
+    {
+      "id": "brain",
+      "title": "Brain",
+      "subtitle": "Lobes, deep nuclei, ventricles, and brainstem",
+      "url": "/atlas/anatoscale/glb-brain.5724b6bb.bin.gz",
+      "rawBytes": 2863892,
+      "gzBytes": 1282168,
+      "sha256": "5724b6bb9d763ec9254df602ba56015f61d51608788a7752ebd1246bc406ad31",
+      "center": [
+        -0.066,
+        157.027,
+        8.493
+      ],
+      "nodeCount": 93,
+      "triCount": 147302,
+      "parts": [
+        {
+          "name": "parietal|L|BP49",
+          "key": "parietal",
+          "label": "Left parietal lobe",
+          "side": "L",
+          "fma": "BP49"
+        },
+        {
+          "name": "parietal|R|BP50",
+          "key": "parietal",
+          "label": "Right parietal lobe",
+          "side": "R",
+          "fma": "BP50"
+        },
+        {
+          "name": "frontal|M|BP51",
+          "key": "frontal",
+          "label": "Frontal lobe",
+          "side": "M",
+          "fma": "BP51"
+        },
+        {
+          "name": "eyes|L|FMA12513-L",
+          "key": "eyes",
+          "label": "Left eyes",
+          "side": "L",
+          "fma": "FMA12513-L"
+        },
+        {
+          "name": "eyes|R|FMA12513-R",
+          "key": "eyes",
+          "label": "Right eyes",
+          "side": "R",
+          "fma": "FMA12513-R"
+        },
+        {
+          "name": "pituitary|M|FMA13889",
+          "key": "pituitary",
+          "label": "Pituitary gland",
+          "side": "M",
+          "fma": "FMA13889"
+        },
+        {
+          "name": "thalamus|R|FMA258714",
+          "key": "thalamus",
+          "label": "Right thalamus",
+          "side": "R",
+          "fma": "FMA258714"
+        },
+        {
+          "name": "thalamus|L|FMA258716",
+          "key": "thalamus",
+          "label": "Left thalamus",
+          "side": "L",
+          "fma": "FMA258716"
+        },
+        {
+          "name": "choroid|R|FMA274027",
+          "key": "choroid",
+          "label": "Right choroid plexus",
+          "side": "R",
+          "fma": "FMA274027"
+        },
+        {
+          "name": "choroid|L|FMA274029",
+          "key": "choroid",
+          "label": "Left choroid plexus",
+          "side": "L",
+          "fma": "FMA274029"
+        },
+        {
+          "name": "vision|R|FMA50875",
+          "key": "vision",
+          "label": "Right visual pathway",
+          "side": "R",
+          "fma": "FMA50875"
+        },
+        {
+          "name": "vision|L|FMA50878",
+          "key": "vision",
+          "label": "Left visual pathway",
+          "side": "L",
+          "fma": "FMA50878"
+        },
+        {
+          "name": "ventricles|M|FMA61844",
+          "key": "ventricles",
+          "label": "Ventricular system",
+          "side": "M",
+          "fma": "FMA61844"
+        },
+        {
+          "name": "callosum|M|FMA61961",
+          "key": "callosum",
+          "label": "Corpus callosum",
+          "side": "M",
+          "fma": "FMA61961"
+        },
+        {
+          "name": "fornix|M|FMA61970",
+          "key": "fornix",
+          "label": "Fornix",
+          "side": "M",
+          "fma": "FMA61970"
+        },
+        {
+          "name": "midbrain|M|FMA61993nsn",
+          "key": "midbrain",
+          "label": "Midbrain",
+          "side": "M",
+          "fma": "FMA61993nsn"
+        },
+        {
+          "name": "medulla|M|FMA62004",
+          "key": "medulla",
+          "label": "Medulla oblongata",
+          "side": "M",
+          "fma": "FMA62004"
+        },
+        {
+          "name": "hypothalamus|M|FMA62008nsn",
+          "key": "hypothalamus",
+          "label": "Hypothalamus",
+          "side": "M",
+          "fma": "FMA62008nsn"
+        },
+        {
+          "name": "thalamus|M|FMA62032",
+          "key": "thalamus",
+          "label": "Thalamus",
+          "side": "M",
+          "fma": "FMA62032"
+        },
+        {
+          "name": "pineal|M|FMA62033",
+          "key": "pineal",
+          "label": "Pineal gland",
+          "side": "M",
+          "fma": "FMA62033"
+        },
+        {
+          "name": "vision|M|FMA62045",
+          "key": "vision",
+          "label": "Visual pathway",
+          "side": "M",
+          "fma": "FMA62045"
+        },
+        {
+          "name": "callosum|M|FMA62072",
+          "key": "callosum",
+          "label": "Corpus callosum",
+          "side": "M",
+          "fma": "FMA62072"
+        },
+        {
+          "name": "hypothalamus|M|FMA62327",
+          "key": "hypothalamus",
+          "label": "Hypothalamus",
+          "side": "M",
+          "fma": "FMA62327"
+        },
+        {
+          "name": "vision|R|FMA62382",
+          "key": "vision",
+          "label": "Right visual pathway",
+          "side": "R",
+          "fma": "FMA62382"
+        },
+        {
+          "name": "midbrain|M|FMA62394",
+          "key": "midbrain",
+          "label": "Midbrain",
+          "side": "M",
+          "fma": "FMA62394"
+        },
+        {
+          "name": "vision|L|FMA67936",
+          "key": "vision",
+          "label": "Left visual pathway",
+          "side": "L",
+          "fma": "FMA67936"
+        },
+        {
+          "name": "pons|M|FMA67943",
+          "key": "pons",
+          "label": "Pons",
+          "side": "M",
+          "fma": "FMA67943"
+        },
+        {
+          "name": "cerebellum|M|FMA67944",
+          "key": "cerebellum",
+          "label": "Cerebellum",
+          "side": "M",
+          "fma": "FMA67944"
+        },
+        {
+          "name": "frontal|R|FMA72653",
+          "key": "frontal",
+          "label": "Right frontal lobe",
+          "side": "R",
+          "fma": "FMA72653"
+        },
+        {
+          "name": "frontal|L|FMA72654",
+          "key": "frontal",
+          "label": "Left frontal lobe",
+          "side": "L",
+          "fma": "FMA72654"
+        },
+        {
+          "name": "frontal|R|FMA72655",
+          "key": "frontal",
+          "label": "Right frontal lobe",
+          "side": "R",
+          "fma": "FMA72655"
+        },
+        {
+          "name": "frontal|L|FMA72656",
+          "key": "frontal",
+          "label": "Left frontal lobe",
+          "side": "L",
+          "fma": "FMA72656"
+        },
+        {
+          "name": "motor|R|FMA72661",
+          "key": "motor",
+          "label": "Right motor cortex",
+          "side": "R",
+          "fma": "FMA72661"
+        },
+        {
+          "name": "motor|L|FMA72662",
+          "key": "motor",
+          "label": "Left motor cortex",
+          "side": "L",
+          "fma": "FMA72662"
+        },
+        {
+          "name": "sensory|R|FMA72665",
+          "key": "sensory",
+          "label": "Right somatosensory cortex",
+          "side": "R",
+          "fma": "FMA72665"
+        },
+        {
+          "name": "sensory|L|FMA72666",
+          "key": "sensory",
+          "label": "Left somatosensory cortex",
+          "side": "L",
+          "fma": "FMA72666"
+        },
+        {
+          "name": "parietal|R|FMA72667",
+          "key": "parietal",
+          "label": "Right parietal lobe",
+          "side": "R",
+          "fma": "FMA72667"
+        },
+        {
+          "name": "parietal|L|FMA72668",
+          "key": "parietal",
+          "label": "Left parietal lobe",
+          "side": "L",
+          "fma": "FMA72668"
+        },
+        {
+          "name": "parietal|R|FMA72669",
+          "key": "parietal",
+          "label": "Right parietal lobe",
+          "side": "R",
+          "fma": "FMA72669"
+        },
+        {
+          "name": "parietal|L|FMA72670",
+          "key": "parietal",
+          "label": "Left parietal lobe",
+          "side": "L",
+          "fma": "FMA72670"
+        },
+        {
+          "name": "temporal|R|FMA72685",
+          "key": "temporal",
+          "label": "Right temporal lobe",
+          "side": "R",
+          "fma": "FMA72685"
+        },
+        {
+          "name": "temporal|L|FMA72686",
+          "key": "temporal",
+          "label": "Left temporal lobe",
+          "side": "L",
+          "fma": "FMA72686"
+        },
+        {
+          "name": "temporal|R|FMA72687",
+          "key": "temporal",
+          "label": "Right temporal lobe",
+          "side": "R",
+          "fma": "FMA72687"
+        },
+        {
+          "name": "temporal|L|FMA72688",
+          "key": "temporal",
+          "label": "Left temporal lobe",
+          "side": "L",
+          "fma": "FMA72688"
+        },
+        {
+          "name": "temporal|R|FMA72689",
+          "key": "temporal",
+          "label": "Right temporal lobe",
+          "side": "R",
+          "fma": "FMA72689"
+        },
+        {
+          "name": "temporal|L|FMA72690",
+          "key": "temporal",
+          "label": "Left temporal lobe",
+          "side": "L",
+          "fma": "FMA72690"
+        },
+        {
+          "name": "insula|R|FMA72701",
+          "key": "insula",
+          "label": "Right insula",
+          "side": "R",
+          "fma": "FMA72701"
+        },
+        {
+          "name": "insula|L|FMA72702",
+          "key": "insula",
+          "label": "Left insula",
+          "side": "L",
+          "fma": "FMA72702"
+        },
+        {
+          "name": "temporal|R|FMA72705",
+          "key": "temporal",
+          "label": "Right temporal lobe",
+          "side": "R",
+          "fma": "FMA72705"
+        },
+        {
+          "name": "temporal|L|FMA72706",
+          "key": "temporal",
+          "label": "Left temporal lobe",
+          "side": "L",
+          "fma": "FMA72706"
+        },
+        {
+          "name": "hippocampus|R|FMA72713",
+          "key": "hippocampus",
+          "label": "Right hippocampus",
+          "side": "R",
+          "fma": "FMA72713"
+        },
+        {
+          "name": "hippocampus|L|FMA72714",
+          "key": "hippocampus",
+          "label": "Left hippocampus",
+          "side": "L",
+          "fma": "FMA72714"
+        },
+        {
+          "name": "cingulate|R|FMA72717",
+          "key": "cingulate",
+          "label": "Right cingulate gyrus",
+          "side": "R",
+          "fma": "FMA72717"
+        },
+        {
+          "name": "cingulate|L|FMA72718",
+          "key": "cingulate",
+          "label": "Left cingulate gyrus",
+          "side": "L",
+          "fma": "FMA72718"
+        },
+        {
+          "name": "temporal|R|FMA72800",
+          "key": "temporal",
+          "label": "Right temporal lobe",
+          "side": "R",
+          "fma": "FMA72800"
+        },
+        {
+          "name": "temporal|L|FMA72801",
+          "key": "temporal",
+          "label": "Left temporal lobe",
+          "side": "L",
+          "fma": "FMA72801"
+        },
+        {
+          "name": "temporal|R|FMA72804",
+          "key": "temporal",
+          "label": "Right temporal lobe",
+          "side": "R",
+          "fma": "FMA72804"
+        },
+        {
+          "name": "temporal|L|FMA72805",
+          "key": "temporal",
+          "label": "Left temporal lobe",
+          "side": "L",
+          "fma": "FMA72805"
+        },
+        {
+          "name": "basal|R|FMA72826",
+          "key": "basal",
+          "label": "Right basal ganglia",
+          "side": "R",
+          "fma": "FMA72826"
+        },
+        {
+          "name": "basal|L|FMA72827",
+          "key": "basal",
+          "label": "Left basal ganglia",
+          "side": "L",
+          "fma": "FMA72827"
+        },
+        {
+          "name": "basal|R|FMA72828",
+          "key": "basal",
+          "label": "Right basal ganglia",
+          "side": "R",
+          "fma": "FMA72828"
+        },
+        {
+          "name": "basal|L|FMA72829",
+          "key": "basal",
+          "label": "Left basal ganglia",
+          "side": "L",
+          "fma": "FMA72829"
+        },
+        {
+          "name": "basal|R|FMA72830",
+          "key": "basal",
+          "label": "Right basal ganglia",
+          "side": "R",
+          "fma": "FMA72830"
+        },
+        {
+          "name": "basal|L|FMA72831",
+          "key": "basal",
+          "label": "Left basal ganglia",
+          "side": "L",
+          "fma": "FMA72831"
+        },
+        {
+          "name": "amygdala|R|FMA72832",
+          "key": "amygdala",
+          "label": "Right amygdala",
+          "side": "R",
+          "fma": "FMA72832"
+        },
+        {
+          "name": "amygdala|L|FMA72833",
+          "key": "amygdala",
+          "label": "Left amygdala",
+          "side": "L",
+          "fma": "FMA72833"
+        },
+        {
+          "name": "fornix|R|FMA72924",
+          "key": "fornix",
+          "label": "Right fornix",
+          "side": "R",
+          "fma": "FMA72924"
+        },
+        {
+          "name": "fornix|L|FMA72925",
+          "key": "fornix",
+          "label": "Left fornix",
+          "side": "L",
+          "fma": "FMA72925"
+        },
+        {
+          "name": "occipital|R|FMA72975",
+          "key": "occipital",
+          "label": "Right occipital lobe",
+          "side": "R",
+          "fma": "FMA72975"
+        },
+        {
+          "name": "occipital|L|FMA72976",
+          "key": "occipital",
+          "label": "Left occipital lobe",
+          "side": "L",
+          "fma": "FMA72976"
+        },
+        {
+          "name": "insula|R|FMA72977",
+          "key": "insula",
+          "label": "Right insula",
+          "side": "R",
+          "fma": "FMA72977"
+        },
+        {
+          "name": "insula|L|FMA72978",
+          "key": "insula",
+          "label": "Left insula",
+          "side": "L",
+          "fma": "FMA72978"
+        },
+        {
+          "name": "thalamus|R|FMA73303",
+          "key": "thalamus",
+          "label": "Right thalamus",
+          "side": "R",
+          "fma": "FMA73303"
+        },
+        {
+          "name": "thalamus|L|FMA73304",
+          "key": "thalamus",
+          "label": "Left thalamus",
+          "side": "L",
+          "fma": "FMA73304"
+        },
+        {
+          "name": "thalamus|R|FMA73309",
+          "key": "thalamus",
+          "label": "Right thalamus",
+          "side": "R",
+          "fma": "FMA73309"
+        },
+        {
+          "name": "thalamus|L|FMA73310",
+          "key": "thalamus",
+          "label": "Left thalamus",
+          "side": "L",
+          "fma": "FMA73310"
+        },
+        {
+          "name": "midbrain|R|FMA73422",
+          "key": "midbrain",
+          "label": "Right midbrain",
+          "side": "R",
+          "fma": "FMA73422"
+        },
+        {
+          "name": "midbrain|L|FMA73423",
+          "key": "midbrain",
+          "label": "Left midbrain",
+          "side": "L",
+          "fma": "FMA73423"
+        },
+        {
+          "name": "midbrain|R|FMA73434",
+          "key": "midbrain",
+          "label": "Right midbrain",
+          "side": "R",
+          "fma": "FMA73434"
+        },
+        {
+          "name": "midbrain|L|FMA73435",
+          "key": "midbrain",
+          "label": "Left midbrain",
+          "side": "L",
+          "fma": "FMA73435"
+        },
+        {
+          "name": "midbrain|R|FMA73461",
+          "key": "midbrain",
+          "label": "Right midbrain",
+          "side": "R",
+          "fma": "FMA73461"
+        },
+        {
+          "name": "midbrain|L|FMA73462",
+          "key": "midbrain",
+          "label": "Left midbrain",
+          "side": "L",
+          "fma": "FMA73462"
+        },
+        {
+          "name": "midbrain|R|FMA73463",
+          "key": "midbrain",
+          "label": "Right midbrain",
+          "side": "R",
+          "fma": "FMA73463"
+        },
+        {
+          "name": "midbrain|L|FMA73464",
+          "key": "midbrain",
+          "label": "Left midbrain",
+          "side": "L",
+          "fma": "FMA73464"
+        },
+        {
+          "name": "hypothalamus|M|FMA74877",
+          "key": "hypothalamus",
+          "label": "Hypothalamus",
+          "side": "M",
+          "fma": "FMA74877"
+        },
+        {
+          "name": "ventricles|R|FMA78449",
+          "key": "ventricles",
+          "label": "Right ventricular system",
+          "side": "R",
+          "fma": "FMA78449"
+        },
+        {
+          "name": "ventricles|L|FMA78450",
+          "key": "ventricles",
+          "label": "Left ventricular system",
+          "side": "L",
+          "fma": "FMA78450"
+        },
+        {
+          "name": "ventricles|M|FMA78454",
+          "key": "ventricles",
+          "label": "Ventricular system",
+          "side": "M",
+          "fma": "FMA78454"
+        },
+        {
+          "name": "ventricles|M|FMA78467",
+          "key": "ventricles",
+          "label": "Ventricular system",
+          "side": "M",
+          "fma": "FMA78467"
+        },
+        {
+          "name": "ventricles|M|FMA78469",
+          "key": "ventricles",
+          "label": "Ventricular system",
+          "side": "M",
+          "fma": "FMA78469"
+        },
+        {
+          "name": "cord|M|FMA78497",
+          "key": "cord",
+          "label": "Spinal cord",
+          "side": "M",
+          "fma": "FMA78497"
+        },
+        {
+          "name": "callosum|M|FMA86464",
+          "key": "callosum",
+          "label": "Corpus callosum",
+          "side": "M",
+          "fma": "FMA86464"
+        },
+        {
+          "name": "skull|M|FMA46565",
+          "key": "skull",
+          "label": "Skull",
+          "side": "M",
+          "fma": "FMA46565"
+        }
+      ],
+      "molecules": [
+        "sertraline",
+        "gabapentin",
+        "levothyroxine"
+      ],
+      "ctLinks": [
+        {
+          "module": "mri-brain-axial",
+          "sid": "hippocampus",
+          "slice": 24,
+          "label": "Hippocampus (MRI Axial)"
+        },
+        {
+          "module": "mri-brain-axial",
+          "sid": "thalamus",
+          "slice": 19,
+          "label": "Thalamus (MRI Axial)"
+        },
+        {
+          "module": "mri-brain-axial",
+          "sid": "lateral-ventricle",
+          "slice": 16,
+          "label": "Lateral ventricle (MRI Axial)"
+        },
+        {
+          "module": "mri-brain-axial",
+          "sid": "cerebellar-cortex",
+          "slice": 26,
+          "label": "Cerebellar cortex (MRI Axial)"
+        },
+        {
+          "module": "mri-brain-axial",
+          "sid": "brainstem",
+          "slice": 25,
+          "label": "Brainstem (MRI Axial)"
+        }
+      ]
+    },
+    {
+      "id": "heart",
+      "title": "Heart",
+      "subtitle": "Chambers, valves, great vessels, and coronary tree",
+      "url": "/atlas/anatoscale/glb-heart.16b2570d.bin.gz",
+      "rawBytes": 2947496,
+      "gzBytes": 1249888,
+      "sha256": "16b2570d259e952cc1eb804c6672958a2ab7106c2e92051b135112c09dda5c60",
+      "center": [
+        2.138,
+        123.259,
+        12.603
+      ],
+      "nodeCount": 33,
+      "triCount": 143691,
+      "parts": [
+        {
+          "name": "ivc|R|FMA10951",
+          "key": "ivc",
+          "label": "Right inferior vena cava",
+          "side": "R",
+          "fma": "FMA10951"
+        },
+        {
+          "name": "aorta|L|FMA3736",
+          "key": "aorta",
+          "label": "Left aorta",
+          "side": "L",
+          "fma": "FMA3736"
+        },
+        {
+          "name": "aorta|L|FMA3768",
+          "key": "aorta",
+          "label": "Left aorta",
+          "side": "L",
+          "fma": "FMA3768"
+        },
+        {
+          "name": "aorta|L|FMA3784",
+          "key": "aorta",
+          "label": "Left aorta",
+          "side": "L",
+          "fma": "FMA3784"
+        },
+        {
+          "name": "coronaryArteries|M|FMA3802",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA3802"
+        },
+        {
+          "name": "coronaryArteries|M|FMA3818",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA3818"
+        },
+        {
+          "name": "coronaryArteries|M|FMA3840nsn",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA3840nsn"
+        },
+        {
+          "name": "coronaryArteries|M|FMA3862nsn",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA3862nsn"
+        },
+        {
+          "name": "coronaryArteries|M|FMA3895",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA3895"
+        },
+        {
+          "name": "coronaryArteries|M|FMA4685",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA4685"
+        },
+        {
+          "name": "cardiacVeins|M|FMA4706",
+          "key": "cardiacVeins",
+          "label": "Cardiac veins",
+          "side": "M",
+          "fma": "FMA4706"
+        },
+        {
+          "name": "cardiacVeins|M|FMA4707",
+          "key": "cardiacVeins",
+          "label": "Cardiac veins",
+          "side": "M",
+          "fma": "FMA4707"
+        },
+        {
+          "name": "cardiacVeins|M|FMA4713",
+          "key": "cardiacVeins",
+          "label": "Cardiac veins",
+          "side": "M",
+          "fma": "FMA4713"
+        },
+        {
+          "name": "svc|R|FMA4720",
+          "key": "svc",
+          "label": "Right superior vena cava",
+          "side": "R",
+          "fma": "FMA4720"
+        },
+        {
+          "name": "pulmonaryArtery|R|FMA66326",
+          "key": "pulmonaryArtery",
+          "label": "Right pulmonary artery",
+          "side": "R",
+          "fma": "FMA66326"
+        },
+        {
+          "name": "pulmonaryVeins|L|FMA66643",
+          "key": "pulmonaryVeins",
+          "label": "Left pulmonary veins",
+          "side": "L",
+          "fma": "FMA66643"
+        },
+        {
+          "name": "cardiacVeins|M|FMA71567",
+          "key": "cardiacVeins",
+          "label": "Cardiac veins",
+          "side": "M",
+          "fma": "FMA71567"
+        },
+        {
+          "name": "coronaryArteries|M|FMA71669",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA71669"
+        },
+        {
+          "name": "coronaryArteries|M|FMA71670",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA71670"
+        },
+        {
+          "name": "tricuspid|R|FMA7234",
+          "key": "tricuspid",
+          "label": "Right tricuspid valve",
+          "side": "R",
+          "fma": "FMA7234"
+        },
+        {
+          "name": "mitral|L|FMA7235",
+          "key": "mitral",
+          "label": "Left mitral valve",
+          "side": "L",
+          "fma": "FMA7235"
+        },
+        {
+          "name": "pulmonary|R|FMA7246",
+          "key": "pulmonary",
+          "label": "Right pulmonary valve",
+          "side": "R",
+          "fma": "FMA7246"
+        },
+        {
+          "name": "papillary|R|FMA7260",
+          "key": "papillary",
+          "label": "Right papillary muscles",
+          "side": "R",
+          "fma": "FMA7260"
+        },
+        {
+          "name": "papillary|R|FMA7261",
+          "key": "papillary",
+          "label": "Right papillary muscles",
+          "side": "R",
+          "fma": "FMA7261"
+        },
+        {
+          "name": "papillary|R|FMA7262",
+          "key": "papillary",
+          "label": "Right papillary muscles",
+          "side": "R",
+          "fma": "FMA7262"
+        },
+        {
+          "name": "papillary|L|FMA7266",
+          "key": "papillary",
+          "label": "Left papillary muscles",
+          "side": "L",
+          "fma": "FMA7266"
+        },
+        {
+          "name": "cardiacVeins|M|FMA76751",
+          "key": "cardiacVeins",
+          "label": "Cardiac veins",
+          "side": "M",
+          "fma": "FMA76751"
+        },
+        {
+          "name": "coronaryArteries|M|FMA76994",
+          "key": "coronaryArteries",
+          "label": "Coronary arteries",
+          "side": "M",
+          "fma": "FMA76994"
+        },
+        {
+          "name": "papillary|L|FMA9352nsn",
+          "key": "papillary",
+          "label": "Left papillary muscles",
+          "side": "L",
+          "fma": "FMA9352nsn"
+        },
+        {
+          "name": "ra|R|FMA7274-ra",
+          "key": "ra",
+          "label": "Right atrium",
+          "side": "R",
+          "fma": "FMA7274-ra"
+        },
+        {
+          "name": "la|L|FMA7274-la",
+          "key": "la",
+          "label": "Left atrium",
+          "side": "L",
+          "fma": "FMA7274-la"
+        },
+        {
+          "name": "rv|R|FMA7274-rv",
+          "key": "rv",
+          "label": "Right ventricle",
+          "side": "R",
+          "fma": "FMA7274-rv"
+        },
+        {
+          "name": "lv|L|FMA7274-lv",
+          "key": "lv",
+          "label": "Left ventricle",
+          "side": "L",
+          "fma": "FMA7274-lv"
+        }
+      ],
+      "molecules": [
+        "amlodipine",
+        "lisinopril",
+        "tamsulosin",
+        "apixaban",
+        "warfarin"
+      ],
+      "ctLinks": [
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "heart",
+          "slice": 1,
+          "label": "Heart (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "aorta",
+          "slice": 1,
+          "label": "Aorta (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "inferior-vena-cava",
+          "slice": 1,
+          "label": "Inferior vena cava (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-body-axial",
+          "sid": "heart",
+          "slice": 39,
+          "label": "Heart (Whole-body CT Axial)"
+        }
+      ]
+    },
+    {
+      "id": "lungs",
+      "title": "Lungs",
+      "subtitle": "Lobes, airways, diaphragm, and thoracic cage",
+      "url": "/atlas/anatoscale/glb-lungs.c9c79334.bin.gz",
+      "rawBytes": 2829072,
+      "gzBytes": 1241755,
+      "sha256": "c9c793346efeea4348bc0c6a24bbddfff13be52fc75014627c061f51c6e1249e",
+      "center": [
+        -0.097,
+        120.659,
+        9.823
+      ],
+      "nodeCount": 54,
+      "triCount": 147534,
+      "parts": [
+        {
+          "name": "diaphragm|M|FMA13295",
+          "key": "diaphragm",
+          "label": "Diaphragm",
+          "side": "M",
+          "fma": "FMA13295"
+        },
+        {
+          "name": "larynx|M|FMA55099",
+          "key": "larynx",
+          "label": "Larynx",
+          "side": "M",
+          "fma": "FMA55099"
+        },
+        {
+          "name": "pulmonaryArteries|M|FMA66326",
+          "key": "pulmonaryArteries",
+          "label": "Pulmonary arteries",
+          "side": "M",
+          "fma": "FMA66326"
+        },
+        {
+          "name": "pulmonaryVeins|M|FMA66643",
+          "key": "pulmonaryVeins",
+          "label": "Pulmonary veins",
+          "side": "M",
+          "fma": "FMA66643"
+        },
+        {
+          "name": "heart|M|FMA7274",
+          "key": "heart",
+          "label": "Heart",
+          "side": "M",
+          "fma": "FMA7274"
+        },
+        {
+          "name": "rul|R|FMA7333",
+          "key": "rul",
+          "label": "Right upper lobe",
+          "side": "R",
+          "fma": "FMA7333"
+        },
+        {
+          "name": "rll|R|FMA7337",
+          "key": "rll",
+          "label": "Right lower lobe",
+          "side": "R",
+          "fma": "FMA7337"
+        },
+        {
+          "name": "lul|L|FMA7370",
+          "key": "lul",
+          "label": "Left upper lobe",
+          "side": "L",
+          "fma": "FMA7370"
+        },
+        {
+          "name": "lll|L|FMA7371",
+          "key": "lll",
+          "label": "Left lower lobe",
+          "side": "L",
+          "fma": "FMA7371"
+        },
+        {
+          "name": "rml|R|FMA7383",
+          "key": "rml",
+          "label": "Right middle lobe",
+          "side": "R",
+          "fma": "FMA7383"
+        },
+        {
+          "name": "trachea|M|FMA7394",
+          "key": "trachea",
+          "label": "Trachea",
+          "side": "M",
+          "fma": "FMA7394"
+        },
+        {
+          "name": "bronchi|L|FMA7409-L",
+          "key": "bronchi",
+          "label": "Left main bronchi",
+          "side": "L",
+          "fma": "FMA7409-L"
+        },
+        {
+          "name": "bronchi|R|FMA7409-R",
+          "key": "bronchi",
+          "label": "Right main bronchi",
+          "side": "R",
+          "fma": "FMA7409-R"
+        },
+        {
+          "name": "sternum|M|FMA7486",
+          "key": "sternum",
+          "label": "Sternum",
+          "side": "M",
+          "fma": "FMA7486"
+        },
+        {
+          "name": "sternum|M|FMA7487",
+          "key": "sternum",
+          "label": "Sternum",
+          "side": "M",
+          "fma": "FMA7487"
+        },
+        {
+          "name": "sternum|M|FMA7488",
+          "key": "sternum",
+          "label": "Sternum",
+          "side": "M",
+          "fma": "FMA7488"
+        },
+        {
+          "name": "ribs|R|FMA7857",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA7857"
+        },
+        {
+          "name": "ribs|R|FMA7875",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA7875"
+        },
+        {
+          "name": "ribs|R|FMA7882",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA7882"
+        },
+        {
+          "name": "ribs|R|FMA7886",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA7886"
+        },
+        {
+          "name": "ribs|R|FMA7909",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA7909"
+        },
+        {
+          "name": "ribs|R|FMA7913",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA7913"
+        },
+        {
+          "name": "ribs|R|FMA7957",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA7957"
+        },
+        {
+          "name": "ribs|R|FMA7976",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA7976"
+        },
+        {
+          "name": "ribs|L|FMA7987",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA7987"
+        },
+        {
+          "name": "ribs|L|FMA8005",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8005"
+        },
+        {
+          "name": "ribs|L|FMA8012",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8012"
+        },
+        {
+          "name": "ribs|L|FMA8031",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8031"
+        },
+        {
+          "name": "ribs|L|FMA8039",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8039"
+        },
+        {
+          "name": "ribs|L|FMA8058",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8058"
+        },
+        {
+          "name": "ribs|R|FMA8066",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8066"
+        },
+        {
+          "name": "ribs|R|FMA8070",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8070"
+        },
+        {
+          "name": "ribs|L|FMA8093",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8093"
+        },
+        {
+          "name": "ribs|L|FMA8112",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8112"
+        },
+        {
+          "name": "ribs|L|FMA8148",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8148"
+        },
+        {
+          "name": "ribs|L|FMA8167",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8167"
+        },
+        {
+          "name": "ribs|R|FMA8175",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8175"
+        },
+        {
+          "name": "ribs|R|FMA8194",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8194"
+        },
+        {
+          "name": "ribs|L|FMA8202",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8202"
+        },
+        {
+          "name": "ribs|L|FMA8221",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8221"
+        },
+        {
+          "name": "ribs|R|FMA8229",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8229"
+        },
+        {
+          "name": "ribs|R|FMA8248",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8248"
+        },
+        {
+          "name": "ribs|L|FMA8256",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8256"
+        },
+        {
+          "name": "ribs|L|FMA8275",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8275"
+        },
+        {
+          "name": "ribs|R|FMA8283",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8283"
+        },
+        {
+          "name": "ribs|L|FMA8310",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8310"
+        },
+        {
+          "name": "ribs|R|FMA8364",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8364"
+        },
+        {
+          "name": "ribs|L|FMA8391",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8391"
+        },
+        {
+          "name": "ribs|R|FMA8445",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8445"
+        },
+        {
+          "name": "ribs|L|FMA8472",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8472"
+        },
+        {
+          "name": "ribs|R|FMA8531",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8531"
+        },
+        {
+          "name": "ribs|L|FMA8532",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8532"
+        },
+        {
+          "name": "ribs|R|FMA8533",
+          "key": "ribs",
+          "label": "Right ribs",
+          "side": "R",
+          "fma": "FMA8533"
+        },
+        {
+          "name": "ribs|L|FMA8534",
+          "key": "ribs",
+          "label": "Left ribs",
+          "side": "L",
+          "fma": "FMA8534"
+        }
+      ],
+      "molecules": [
+        "albuterol",
+        "ibuprofen"
+      ],
+      "ctLinks": [
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "lower-lobe-right",
+          "slice": 1,
+          "label": "Right lower lobe (Torso CT)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "middle-lobe-right",
+          "slice": 1,
+          "label": "Right middle lobe (Torso CT)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "lower-lobe-left",
+          "slice": 1,
+          "label": "Left lower lobe (Torso CT)"
+        },
+        {
+          "module": "ct-thorax-axial",
+          "sid": "lung",
+          "slice": 3,
+          "label": "Lung (Thorax CT Axial)"
+        }
+      ]
+    },
+    {
+      "id": "liver",
+      "title": "Liver",
+      "subtitle": "Hepatic lobes, biliary tree, and portal inflow",
+      "url": "/atlas/anatoscale/glb-liver.a97d9821.bin.gz",
+      "rawBytes": 1078168,
+      "gzBytes": 437172,
+      "sha256": "a97d9821fc0ee10b1ec1d5939d5b2437ba83b32f9eba08a70eaa72890fd7bb6d",
+      "center": [
+        -4.472,
+        113.149,
+        13.055
+      ],
+      "nodeCount": 10,
+      "triCount": 53230,
+      "parts": [
+        {
+          "name": "ivc|M|FMA10951",
+          "key": "ivc",
+          "label": "Inferior vena cava",
+          "side": "M",
+          "fma": "FMA10951"
+        },
+        {
+          "name": "gutVeins|M|FMA14331",
+          "key": "gutVeins",
+          "label": "Portal venous system",
+          "side": "M",
+          "fma": "FMA14331"
+        },
+        {
+          "name": "gutVeins|M|FMA14332",
+          "key": "gutVeins",
+          "label": "Portal venous system",
+          "side": "M",
+          "fma": "FMA14332"
+        },
+        {
+          "name": "hepaticArtery|M|FMA14771",
+          "key": "hepaticArtery",
+          "label": "Hepatic artery",
+          "side": "M",
+          "fma": "FMA14771"
+        },
+        {
+          "name": "stomach|M|FMA7148",
+          "key": "stomach",
+          "label": "Stomach",
+          "side": "M",
+          "fma": "FMA7148"
+        },
+        {
+          "name": "pancreas|M|FMA7198nsn",
+          "key": "pancreas",
+          "label": "Pancreas",
+          "side": "M",
+          "fma": "FMA7198nsn"
+        },
+        {
+          "name": "gallbladder|M|FMA7202",
+          "key": "gallbladder",
+          "label": "Gallbladder",
+          "side": "M",
+          "fma": "FMA7202"
+        },
+        {
+          "name": "duodenum|M|FMA7206",
+          "key": "duodenum",
+          "label": "Duodenum",
+          "side": "M",
+          "fma": "FMA7206"
+        },
+        {
+          "name": "rightLobe|R|FMA7197-rightLobe",
+          "key": "rightLobe",
+          "label": "Right lobe of liver",
+          "side": "R",
+          "fma": "FMA7197-rightLobe"
+        },
+        {
+          "name": "leftLobe|L|FMA7197-leftLobe",
+          "key": "leftLobe",
+          "label": "Left lobe of liver",
+          "side": "L",
+          "fma": "FMA7197-leftLobe"
+        }
+      ],
+      "molecules": [
+        "statin",
+        "metformin",
+        "oct1",
+        "warfarin"
+      ],
+      "ctLinks": [
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "liver",
+          "slice": 3,
+          "label": "Liver (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "gallbladder",
+          "slice": 12,
+          "label": "Gallbladder (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "portal-vein",
+          "slice": 8,
+          "label": "Portal vein (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "pancreas",
+          "slice": 8,
+          "label": "Pancreas (Torso CT Axial)"
+        }
+      ]
+    },
+    {
+      "id": "gut",
+      "title": "GI Tract",
+      "subtitle": "Esophagus, stomach, bowel segments, and accessory organs",
+      "url": "/atlas/anatoscale/glb-gut.6bf4f157.bin.gz",
+      "rawBytes": 2185396,
+      "gzBytes": 935450,
+      "sha256": "6bf4f157101446128faf579baffc86c465d4a28364d5d660ebeee96161151ac4",
+      "center": [
+        1.057,
+        98.549,
+        13.96
+      ],
+      "nodeCount": 14,
+      "triCount": 108542,
+      "parts": [
+        {
+          "name": "veins|M|FMA14331",
+          "key": "veins",
+          "label": "Portal and mesenteric veins",
+          "side": "M",
+          "fma": "FMA14331"
+        },
+        {
+          "name": "veins|M|FMA14332",
+          "key": "veins",
+          "label": "Portal and mesenteric veins",
+          "side": "M",
+          "fma": "FMA14332"
+        },
+        {
+          "name": "appendix|M|FMA14542",
+          "key": "appendix",
+          "label": "Appendix",
+          "side": "M",
+          "fma": "FMA14542"
+        },
+        {
+          "name": "colon|M|FMA14543nsn",
+          "key": "colon",
+          "label": "Colon",
+          "side": "M",
+          "fma": "FMA14543nsn"
+        },
+        {
+          "name": "rectum|M|FMA14544",
+          "key": "rectum",
+          "label": "Rectum",
+          "side": "M",
+          "fma": "FMA14544"
+        },
+        {
+          "name": "esophagus|M|FMA7131",
+          "key": "esophagus",
+          "label": "Esophagus",
+          "side": "M",
+          "fma": "FMA7131"
+        },
+        {
+          "name": "stomach|M|FMA7148",
+          "key": "stomach",
+          "label": "Stomach",
+          "side": "M",
+          "fma": "FMA7148"
+        },
+        {
+          "name": "spleen|M|FMA7196",
+          "key": "spleen",
+          "label": "Spleen",
+          "side": "M",
+          "fma": "FMA7196"
+        },
+        {
+          "name": "liver|M|FMA7197",
+          "key": "liver",
+          "label": "Liver",
+          "side": "M",
+          "fma": "FMA7197"
+        },
+        {
+          "name": "pancreas|M|FMA7198nsn",
+          "key": "pancreas",
+          "label": "Pancreas",
+          "side": "M",
+          "fma": "FMA7198nsn"
+        },
+        {
+          "name": "gallbladder|M|FMA7202",
+          "key": "gallbladder",
+          "label": "Gallbladder",
+          "side": "M",
+          "fma": "FMA7202"
+        },
+        {
+          "name": "duodenum|M|FMA7206",
+          "key": "duodenum",
+          "label": "Duodenum",
+          "side": "M",
+          "fma": "FMA7206"
+        },
+        {
+          "name": "jejunum|M|FMA7207",
+          "key": "jejunum",
+          "label": "Jejunum",
+          "side": "M",
+          "fma": "FMA7207"
+        },
+        {
+          "name": "ileum|M|FMA7208",
+          "key": "ileum",
+          "label": "Ileum",
+          "side": "M",
+          "fma": "FMA7208"
+        }
+      ],
+      "molecules": [
+        "ibuprofen",
+        "methotrexate",
+        "oct1"
+      ],
+      "ctLinks": [
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "duodenum",
+          "slice": 11,
+          "label": "Duodenum (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "small-bowel",
+          "slice": 10,
+          "label": "Small bowel (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "colon",
+          "slice": 8,
+          "label": "Colon (Torso CT Axial)"
+        },
+        {
+          "module": "ct-abdomen-axial",
+          "sid": "colon",
+          "slice": 1,
+          "label": "Colon (Abdomen CT Axial)"
+        }
+      ]
+    },
+    {
+      "id": "organ",
+      "title": "Viscera Block",
+      "subtitle": "Centered upper abdominal organs and major vessels",
+      "url": "/atlas/anatoscale/glb-organ.76f76f68.bin.gz",
+      "rawBytes": 1774300,
+      "gzBytes": 742240,
+      "sha256": "76f76f68b3a3480a7308000025182e4649e7fb49e31a94daa73c27b83d71bfc4",
+      "center": [
+        -0.63,
+        105.97,
+        13.3
+      ],
+      "nodeCount": 10,
+      "triCount": 88302,
+      "parts": [
+        {
+          "name": "pancreas",
+          "key": "pancreas",
+          "label": "Pancreas",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "duodenum",
+          "key": "duodenum",
+          "label": "Duodenum",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "liver",
+          "key": "liver",
+          "label": "Liver",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "gallbladder",
+          "key": "gallbladder",
+          "label": "Gallbladder",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "stomach",
+          "key": "stomach",
+          "label": "Stomach",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "spleen",
+          "key": "spleen",
+          "label": "Spleen",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "kidneys",
+          "key": "kidneys",
+          "label": "Kidneys",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "aorta",
+          "key": "aorta",
+          "label": "Aorta",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "ivc",
+          "key": "ivc",
+          "label": "Inferior vena cava",
+          "side": "",
+          "fma": ""
+        },
+        {
+          "name": "portal",
+          "key": "portal",
+          "label": "Portal vein",
+          "side": "",
+          "fma": ""
+        }
+      ],
+      "molecules": [
+        "statin",
+        "metformin",
+        "oct1",
+        "apixaban"
+      ],
+      "ctLinks": [
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "liver",
+          "slice": 3,
+          "label": "Liver (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "kidney",
+          "slice": 9,
+          "label": "Kidney (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "pancreas",
+          "slice": 8,
+          "label": "Pancreas (Torso CT Axial)"
+        },
+        {
+          "module": "ct-live-torso-axial",
+          "sid": "aorta",
+          "slice": 1,
+          "label": "Aorta (Torso CT Axial)"
+        }
+      ]
+    }
+  ],
+  "molecules": [
+    {
+      "id": "albuterol",
+      "title": "Albuterol (Salbutamol)",
+      "target": "Beta-2 adrenergic receptor",
+      "drugClass": "Short-acting beta-2 agonist",
+      "category": "Lungs",
+      "organs": [
+        "lungs"
+      ],
+      "source": "PDB 7DHI (human beta-2 adrenergic receptor with salbutamol and the Gs protein). Nanobody left out.",
+      "url": "/atlas/anatoscale/mol-albuterol.b515aec9.bin.gz",
+      "rawBytes": 344022,
+      "gzBytes": 168890,
+      "sha256": "b515aec96b5589d5ecb3b8dfe30f1fdbdd9364d7caa63fb87d094edeb259313a",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "drug"
+      ],
+      "summary": "Binds the orthosteric pocket of the beta-2 adrenergic receptor to stabilize Gs protein coupling, raising cyclic AMP and relaxing bronchial smooth muscle."
+    },
+    {
+      "id": "amlodipine",
+      "title": "Amlodipine",
+      "target": "L-type voltage-gated calcium channel (Cav1.1)",
+      "drugClass": "Dihydropyridine calcium channel blocker",
+      "category": "Heart & Vessels",
+      "organs": [
+        "heart"
+      ],
+      "source": "PDB 7JPX: rabbit Cav1.1 alpha-1S with amlodipine (6UB), cryo-EM 2.9 A. Chain A only.",
+      "url": "/atlas/anatoscale/mol-amlodipine.f0ad2967.bin.gz",
+      "rawBytes": 459405,
+      "gzBytes": 228694,
+      "sha256": "f0ad296747164b31e8609890d7fb7f4ab69ddbf31465cdf755f434b294289f2f",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "drug"
+      ],
+      "summary": "Sits inside the transmembrane pore wall adjacent to the calcium selectivity filter, reducing vascular smooth muscle calcium influx and lowering arterial tone."
+    },
+    {
+      "id": "apixaban",
+      "title": "Apixaban",
+      "target": "Coagulation factor Xa",
+      "drugClass": "Direct factor Xa inhibitor",
+      "category": "Heart & Vessels",
+      "organs": [
+        "heart",
+        "liver"
+      ],
+      "source": "PDB 2P16 (human factor Xa with apixaban). Heavy chain A and light chain L.",
+      "url": "/atlas/anatoscale/mol-apixaban.917c3091.bin.gz",
+      "rawBytes": 165580,
+      "gzBytes": 82212,
+      "sha256": "917c3091eecdd7c4968655fbf81885e887cc46a44a9981bb81d95f631e05419d",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": false,
+      "ligands": [
+        "drug"
+      ],
+      "summary": "Occupies the active site of both free and clot-bound factor Xa near the catalytic triad, preventing conversion of prothrombin to thrombin."
+    },
+    {
+      "id": "gabapentin",
+      "title": "Gabapentin",
+      "target": "Cav1.2 alpha-2-delta-1 subunit",
+      "drugClass": "Gabapentinoid",
+      "category": "Brain",
+      "organs": [
+        "brain"
+      ],
+      "source": "PDB 8FD7: human Cav1.2 alpha-1C (K), beta-3 (C), alpha-2-delta-1 (D) with gabapentin (GBN), cryo-EM 3.1 A.",
+      "url": "/atlas/anatoscale/mol-gabapentin.1bf8bb31.bin.gz",
+      "rawBytes": 799467,
+      "gzBytes": 421729,
+      "sha256": "1bf8bb31ee22ea13f7aabd8eb5939ff2fadd7b50759e03229e40ac6796e5b1f8",
+      "variant": "multisubunit",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "drug"
+      ],
+      "summary": "Targets the alpha-2-delta-1 auxiliary subunit of voltage-gated calcium channels rather than the pore subunit, reducing excitatory neurotransmitter release."
+    },
+    {
+      "id": "ibuprofen",
+      "title": "Ibuprofen",
+      "target": "Cyclooxygenase-2 (COX-2)",
+      "drugClass": "Nonsteroidal anti-inflammatory drug",
+      "category": "Systemic",
+      "organs": [
+        "lungs",
+        "gut"
+      ],
+      "source": "PDB 4PH9 (mouse COX-2 with ibuprofen) and 3HS5 (with arachidonic acid), chains A and B.",
+      "url": "/atlas/anatoscale/mol-ibuprofen.da2c2701.bin.gz",
+      "rawBytes": 386550,
+      "gzBytes": 196475,
+      "sha256": "da2c27012e73df13fadee9afdc7e4093cbfb0ffaa15308f8e5a0f313453fbd2f",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "drug",
+        "aa",
+        "heme"
+      ],
+      "summary": "Competes with arachidonic acid inside the hydrophobic COX-2 channel above the heme cofactor, lowering inflammatory prostaglandin synthesis."
+    },
+    {
+      "id": "levothyroxine",
+      "title": "Levothyroxine (T4)",
+      "target": "Thyroid hormone receptor beta",
+      "drugClass": "Synthetic thyroid hormone",
+      "category": "Systemic",
+      "organs": [
+        "brain",
+        "heart"
+      ],
+      "source": "PDB 1XZX (human TR beta with T3) and 1Y0X (with T4), superposed by C-alpha.",
+      "url": "/atlas/anatoscale/mol-levothyroxine.b5b3f27e.bin.gz",
+      "rawBytes": 151852,
+      "gzBytes": 73771,
+      "sha256": "b5b3f27e4f5216ba982b4d4584914358f04e0c5ee75c5cb9815b84088991972e",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": false,
+      "ligands": [
+        "t3",
+        "t4"
+      ],
+      "summary": "Shown superposed with active T3 inside the nuclear receptor ligand-binding pocket. T4 carries an extra iodine atom and acts mainly as a prohormone converted to T3."
+    },
+    {
+      "id": "lisinopril",
+      "title": "Lisinopril",
+      "target": "Angiotensin-converting enzyme (ACE)",
+      "drugClass": "ACE inhibitor",
+      "category": "Heart & Vessels",
+      "organs": [
+        "heart"
+      ],
+      "source": "PDB 1O86: human testis ACE (the same as the C-domain of the ACE on blood-vessel walls) with lisinopril.",
+      "url": "/atlas/anatoscale/mol-lisinopril.c2c5138e.bin.gz",
+      "rawBytes": 263421,
+      "gzBytes": 132308,
+      "sha256": "c2c5138e923ba0d5837e4f56732625a47480be69a44909f7aa0c3be96b067739",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": false,
+      "ligands": [
+        "lis"
+      ],
+      "summary": "Coordinates the catalytic zinc ion inside the ACE active cleft, blocking cleavage of angiotensin I to vasoconstrictor angiotensin II."
+    },
+    {
+      "id": "metformin",
+      "title": "Metformin",
+      "target": "Mitochondrial complex I",
+      "drugClass": "Biguanide",
+      "category": "Liver",
+      "organs": [
+        "liver"
+      ],
+      "source": "PDB 8ZSL: pig complex I (from the respirasome) with metformin and CoQ10.",
+      "url": "/atlas/anatoscale/mol-metformin.49a55490.bin.gz",
+      "rawBytes": 1182041,
+      "gzBytes": 602347,
+      "sha256": "49a55490e3474c83e6397db30d725856c37e55148417d2eaa14e78f736cd66e8",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "met",
+        "coq",
+        "fmn"
+      ],
+      "summary": "Binds the quinone channel region of complex I near the iron-sulfur clusters, mildly reducing oxidative phosphorylation and activating AMPK signaling."
+    },
+    {
+      "id": "methotrexate",
+      "title": "Methotrexate",
+      "target": "Dihydrofolate reductase (DHFR)",
+      "drugClass": "Antifolate",
+      "category": "Systemic",
+      "organs": [
+        "gut",
+        "liver"
+      ],
+      "source": "PDB 1U72 (human DHFR with methotrexate and NADPH) and 4M6K (with folate), chain A.",
+      "url": "/atlas/anatoscale/mol-methotrexate.f0e5bffd.bin.gz",
+      "rawBytes": 186820,
+      "gzBytes": 86176,
+      "sha256": "f0e5bffd620a6ed1c5208959d94fe12e3b3f6470975d80952319ea606f90fe18",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": false,
+      "ligands": [
+        "drug",
+        "nadph",
+        "fol"
+      ],
+      "summary": "Mimics dihydrofolate alongside the NADPH cofactor in the DHFR pocket with far higher affinity, halting tetrahydrofolate regeneration and DNA synthesis."
+    },
+    {
+      "id": "mito",
+      "title": "Mitochondrial OXPHOS",
+      "target": "Respiratory complexes I to V",
+      "drugClass": "Organelle assembly",
+      "category": "Organelles",
+      "organs": [
+        "heart",
+        "liver"
+      ],
+      "source": "PDB 5XTH (human respirasome), 8GS8 (human Complex II), 8H9S (human ATP synthase), 3ZCF (human cytochrome c); OPM orientations for 8GS8 and 8H9S.",
+      "url": "/atlas/anatoscale/mol-mito.85531dae.bin.gz",
+      "rawBytes": 929087,
+      "gzBytes": 563271,
+      "sha256": "85531dae74143f9274fc339c1d7c50beb1160b7ebfb49293fd3c163431d0d3aa",
+      "variant": "mito",
+      "hasCut": false,
+      "hasMembrane": false,
+      "ligands": [],
+      "summary": "Assembles the human respirasome (complexes I, III, and IV), cytochrome c, complex II, and ATP synthase (F1, rotor, and stator) separated side by side for inspection."
+    },
+    {
+      "id": "nucleosome-1kx5",
+      "title": "Nucleosome (1KX5)",
+      "target": "Histone octamer and DNA",
+      "drugClass": "Chromatin core particle",
+      "category": "Organelles",
+      "organs": [
+        "brain",
+        "liver"
+      ],
+      "source": "PDB 1KX5 (Davey et al. 2002, 1.9 Å nucleosome core particle)",
+      "url": "/atlas/anatoscale/mol-nucleosome-1kx5.b7515636.bin.gz",
+      "rawBytes": 288549,
+      "gzBytes": 101743,
+      "sha256": "b7515636bb09dff967295d8ffe68e17e4f42ad37bed1cbe8a7ebe171f5c21467",
+      "variant": "nucleosome",
+      "hasCut": false,
+      "hasMembrane": false,
+      "ligands": [],
+      "summary": "Shows 147 base pairs of DNA wrapped around histones H3, H4, H2A, and H2B with flexible histone tails that carry epigenetic marks."
+    },
+    {
+      "id": "oct1",
+      "title": "OCT1 Transporter",
+      "target": "Organic cation transporter 1 (SLC22A1)",
+      "drugClass": "Hepatic uptake transporter",
+      "category": "Liver",
+      "organs": [
+        "liver",
+        "gut"
+      ],
+      "source": "PDB 8SC4 (human OCT1 with metformin, open to the cell) and 8JTS (open to the blood), superposed by C-alpha.",
+      "url": "/atlas/anatoscale/mol-oct1.5929058d.bin.gz",
+      "rawBytes": 612631,
+      "gzBytes": 298713,
+      "sha256": "5929058dc096224314d7a1ef5454a224e6736d9cab3b507740174581a99f4717",
+      "variant": "dualstate",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "metIn",
+        "metOut"
+      ],
+      "summary": "Alternates between blood-facing (outward-open) and hepatocyte-facing (inward-open) states to carry metformin and other organic cations into liver cells."
+    },
+    {
+      "id": "sertraline",
+      "title": "Sertraline",
+      "target": "Serotonin transporter (SERT)",
+      "drugClass": "Selective serotonin reuptake inhibitor",
+      "category": "Brain",
+      "organs": [
+        "brain"
+      ],
+      "source": "PDB 6AWO (human SERT with sertraline) and 7LIA (with serotonin), superposed by C-alpha. Chain A only.",
+      "url": "/atlas/anatoscale/mol-sertraline.cbc1b366.bin.gz",
+      "rawBytes": 271897,
+      "gzBytes": 135305,
+      "sha256": "cbc1b366fe58abd2663a8e23a91512f94ed0f68c7a7b1dee207c1cf56f509616",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "drug",
+        "sero"
+      ],
+      "summary": "Locks SERT in an outward-open state alongside bound sodium and chloride ions, blocking reuptake of synaptic serotonin."
+    },
+    {
+      "id": "statin",
+      "title": "Atorvastatin",
+      "target": "HMG-CoA reductase",
+      "drugClass": "HMG-CoA reductase inhibitor",
+      "category": "Liver",
+      "organs": [
+        "liver"
+      ],
+      "source": "PDB 1HWK (human HMG-CoA reductase with atorvastatin) and 1DQA (with HMG, CoA and NADP+), superposed by C-alpha.",
+      "url": "/atlas/anatoscale/mol-statin.fc1313bb.bin.gz",
+      "rawBytes": 587404,
+      "gzBytes": 301081,
+      "sha256": "fc1313bb7f3325095d3d13d3973d203f33dadf42bfa6d11021df32bc02bee54e",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": false,
+      "ligands": [
+        "statin",
+        "hmg",
+        "coa",
+        "nadp"
+      ],
+      "summary": "Occupies the HMG-binding site of the hepatic enzyme with higher affinity than the natural substrate, reducing endogenous cholesterol synthesis."
+    },
+    {
+      "id": "tamsulosin",
+      "title": "Tamsulosin",
+      "target": "Alpha-1A adrenergic receptor",
+      "drugClass": "Selective alpha-1A blocker",
+      "category": "Heart & Vessels",
+      "organs": [
+        "heart"
+      ],
+      "source": "PDB 7YMJ (human alpha1A-AR with tamsulosin) and 7YMH (with noradrenaline), receptor chain A only.",
+      "url": "/atlas/anatoscale/mol-tamsulosin.fd73bbd7.bin.gz",
+      "rawBytes": 217686,
+      "gzBytes": 104799,
+      "sha256": "fd73bbd723716d2ccee6830101c166685fa4380e9ac3ca1349ae2ccf1ca1dbe8",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "drug",
+        "na"
+      ],
+      "summary": "Blocks the orthosteric pocket shared with noradrenaline in alpha-1A adrenergic receptors, relaxing prostatic and smooth muscle tone."
+    },
+    {
+      "id": "warfarin",
+      "title": "Warfarin",
+      "target": "Vitamin K epoxide reductase (VKOR)",
+      "drugClass": "Vitamin K antagonist",
+      "category": "Heart & Vessels",
+      "organs": [
+        "heart",
+        "liver"
+      ],
+      "source": "PDB 6WV3 (human VKOR with warfarin) and 6WV5 (with a vitamin K1 adduct), VKOR residues 1-155 only.",
+      "url": "/atlas/anatoscale/mol-warfarin.bcab0df7.bin.gz",
+      "rawBytes": 139470,
+      "gzBytes": 64984,
+      "sha256": "bcab0df763005a883568601b9f66bd969d4d3aac1bd7314488f9e137c651a417",
+      "variant": "standard",
+      "hasCut": true,
+      "hasMembrane": true,
+      "ligands": [
+        "drug",
+        "vitk"
+      ],
+      "summary": "Replaces the vitamin K1 substrate inside the transmembrane VKOR pocket, preventing recycling needed for gamma-carboxylation of clotting factors II, VII, IX, and X."
+    }
+  ]
+}
