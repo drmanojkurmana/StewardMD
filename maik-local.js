@@ -1990,8 +1990,8 @@
     ["enteric-fever", /\bfever\b[\s\S]*\b(?:step\s?ladder|coated tongue|rose spots?)\b|\b(?:step\s?ladder|coated tongue)\b[\s\S]*\bfever\b/i, /\b(?:no|without) (?:fever|coated)/i],
     ["scabies", /\b(?:itch\w*|prurit\w*)\b[\s\S]*\bburrows?\b|\bburrows?\b[\s\S]*\b(?:itch\w*|prurit\w*)/i, /\b(?:no|without) burrow/i],
     // "chest pain worse on lying down, saddle ST elevation" got the STEMI page with aspirin and PCI (Mac run 2026-12-23).
-    ["acute-pericarditis", /\bsaddle[\s-]*(?:shaped\s*)?st\b|\bpr[\s-]*(?:segment\s*)?depress\w*|^(?=[\s\S]*\bchest pain\b)(?=[\s\S]*\b(?:worse (?:on|when|while) (?:lying|supine|lie)\w*|better (?:on|when|by) (?:sitting|leaning) (?:up|forward))\b)/i, /\b(?:stemi|troponin (?:rise|high|raised|positive)|reciprocal)\b/i],
-    ["stemi", /\bstemi\b|\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis|\bsaddle\b|\b(?:phq\w*|depression screen\w*|low mood|antidepress\w*|ssri\w*)\b|\bpr[\s-]*(?:segment\s*)?depress\w*|\bworse (?:on|when|while) (?:lying|supine|lie)\w*|\b(?:all|every|most) (?:the )?(?:12 )?leads?\b|\b(?:diffuse\w*|widespread|global\w*)\b[^.?,;]{0,12}\bst\b|\b(?:better|eas\w*|reliev\w*|less)\b[^.?,;]{0,16}\b(?:lean\w*|sitting|sits?) (?:forward|up)\b/i],
+    ["acute-pericarditis", /\bsaddle[\s-]*(?:shaped\s*)?st\b|\bpr[\s-]*(?:segment\s*)?depress\w*|^(?=[\s\S]*\bchest pain\b)(?=[\s\S]*\b(?:worse (?:(?:on|when|while) )?(?:lying|supine|lie)\w*|better (?:(?:on|when|by|with) )?(?:sitting|leaning|sits?) (?:up|forward))\b)/i, /\b(?:stemi|troponin (?:rise|high|raised|positive)|reciprocal)\b/i],
+    ["stemi", /\bstemi\b|\bst[\s-]*(?:segment\s*)?(?:elev\w*|rais\w*|up\b)/i, /\b(?:no|without|non)[\s-]+st\b|pericarditis|\bsaddle\b|\b(?:phq\w*|depression screen\w*|low mood|antidepress\w*|ssri\w*)\b|\bpr[\s-]*(?:segment\s*)?depress\w*|\bworse (?:(?:on|when|while) )?(?:lying|supine|lie)\w*|\b(?:all|every|most) (?:the )?(?:12 )?leads?\b|\b(?:diffuse\w*|widespread|global\w*)\b[^.?,;]{0,12}\bst\b|\b(?:better|eas\w*|reliev\w*|less)\b[^.?,;]{0,16}\b(?:lean\w*|sitting|sits?) (?:forward|up)\b/i],
     ["scrub-typhus", /\beschar\b|\bblack crust\w*/i, /\b(?:no|without) eschar/i],
     ["organophosphate-poisoning", /\borgano\s?phos\w*|\bop (?:compound|poison\w*)|\b(?:chlorpyri\w*|monocrotophos|parathion|dimethoate|quinalphos|dichlorvos)\b|\b(?:pesticide|insecticide)\b[\s\S]*\b(?:pin\s?point|miosis|secretions|saliv\w*|froth\w*)/i],
     ["ectopic-pregnancy", /\b(?:upt|pregnancy test)\b[\s\S]*\b(?:free fluid|empty uterus)|\blmp\b[\s\S]*\b(?:faint\w*|syncope|collaps\w*|pallor)|\b(?:faint\w*|syncope|collaps\w*)[\s\S]*\blmp\b/i],
@@ -3035,8 +3035,13 @@
       say: "**One tablet a day is enough (50 to 100 mg of elemental iron). Continue for about 3 months after the haemoglobin is normal.**", from: [["iron-deficiency-anaemia", /^one tablet a day/i], ["iron-deficiency-anaemia", /^if side effects occur/i], ["iron-deficiency-anaemia", /^check hb at 2 to 4 weeks/i], ["iron-deficiency-anaemia", /^continue for about 3 months/i], ["iron-deficiency-anaemia", /^use iv iron if oral iron/i]] },
     { now: /\bpregnan\w*|\bprimi\b|\bmorning sickness\b/i, and: /\b(?:vomit\w*|nause\w*|morning sickness)\b/i, all: /\b(?:drugs?|medicines?|tablets?|safe|treat\w*|rx|anti-?emetics?|what (?:to|now)|which|dose)\b/i, not: /\b(?:(?:2[1-9]|3\d|4[0-2]) ?(?:wks?|weeks?)|[6-9](?:th)? ?months?|third trimester|fever|headache|pain|bp|jaundice|diarrh\w*|loose|chemo\w*|migraine|dka|ketones?|confus\w*|blurr\w*|bleed\w*|blood|haematemesis|hematemesis|dehydrat\w*|anything down|(?:can'?t|cannot|unable to) (?:keep|eat|drink|tolerate)|burning|att|tb|overdose|side effects?|breast ?feed\w*)\b/i,
       say: "**First line in early pregnancy: doxylamine with pyridoxine. Keep metoclopramide and ondansetron for when a first-line drug is not enough.**", from: [["hyperemesis-gravidarum", /^doxylamine with pyridoxine/i], ["hyperemesis-gravidarum", /^promethazine/i], ["hyperemesis-gravidarum", /^prochlorperazine/i], ["hyperemesis-gravidarum", /^metoclopramide \(/i], ["hyperemesis-gravidarum", /^ondansetron \(/i], ["hyperemesis-gravidarum", /^cannot keep down tablets/i]] },
+    // "Eclampsia magnesium sulphate dose" opened on seizure first aid with the grams further down (iPhone 2026-12-24).
+    { now: /\b(?:magnesium|mgso4|mg ?so4)\b/i, and: /\b(?:eclamp\w*|pre-?eclamp\w*|pih|hellp)\b/i, all: /\b(?:dos(?:e|es|age)|how much|regimen|pritchard|zuspan|loading|maintenance)\b/i, not: /\b(?:toxic\w*|overdose|level|reflex\w*|antidote|calcium|asthma|torsade\w*|neuroprotect\w*|preterm)\b/i,
+      say: "**Magnesium sulphate: loading 4 g IV over 5 to 15 minutes, then maintenance by the Pritchard (IM) or Zuspan (IV) regimen for 24 hours after birth or the last seizure.**", from: [["pre-eclampsia-eclampsia", /^Magnesium sulphate \(Pritchard\): /], ["pre-eclampsia-eclampsia", /^Magnesium sulphate \(Zuspan\): /], ["pre-eclampsia-eclampsia", /^Recurrent seizure while on magnesium/], ["pre-eclampsia-eclampsia", /^Antidote: keep calcium gluconate/]] },
     { kid: "only", now: /\b(?:paracetamol|pcm|acetaminophen|crocin|calpol)\b/i, all: /\b(?:dos(?:e|es|age)|how much|mg|ml)\b/i, not: /\b(?:took|taken|swallowed|ingested|consumed|overdos\w*|poison\w*|toxic\w*|iv|infusion|suppositor\w*|liver|hepat\w*|jaundice|newborn|neonat\w*|days?[- ]old|weeks?[- ]old|\d+ ?(?:wks?|weeks?)|[12] ?months?|mg ?\/ ?kg|malnourish\w*|sam)\b/i,
-      say: "**Work it out by weight, and check the strength on the bottle.**", from: [["fever-in-under-5s", /^paracetamol: 15 mg\/kg/i]] },
+      say: "**Work it out by weight, and check the strength on the bottle.**", from: [["fever-in-under-5s", /^paracetamol: 15 mg\/kg/i]],
+      // "Paracetamol dose for 15 kg child" got the mg/kg rule and no number (iPhone 2026-12-24). Figures are the page's: 15 mg/kg, max 1 g a dose, 60 mg/kg in 24 hours.
+      kg: { mg: 15, max: 1000, day: 60, n: 4 } },
     { now: /\b(?:hypogly\w*|(?:low|blood) sugar|sugar|rbs|grbs|cbg|glucose)\b/i, and: /\b(?:drows\w*|unconscious|unresponsive|seiz\w*|fits?|fitting|coma\w*|not (?:responding|arousable))\b/i, all: /\b(?:hypogly\w*|(?:low|blood) sugar|sugar|rbs|grbs|cbg|glucose)(?:\s*(?:is|of|=|:|low))*\s*(?:[1-6]\d)(?![\d.%])|\bhypogly\w*/i, not: /\b(?:\d{3} ?mg\/dl|go(?:ing)? home|after (?:iv )?(?:dextrose|glucose)|prevent\w*|discharge|went up|now (?:awake|alert|conscious))\b/i,
       say: "**Nothing by mouth until fully awake: give IV glucose now, or IM glucagon if there is no vein.**", from: [["hypoglycaemia", /^IV glucose over about 15/i], ["hypoglycaemia", /^no IV access/i], ["hypoglycaemia", /^recheck glucose after 10 minutes/i], ["hypoglycaemia", /^if still nil by mouth/i], ["hypoglycaemia", /^sulfonylurea or long-acting insulin hypoglycaemia can recur/i], ["hypoglycaemia", /^recurrent hypoglycaemia despite dextrose/i]] },
     { now: /\bburn(?:s|t)?\b/i, all: /\b(?:fluids?|parkland|ringer|\brl\b|resuscitat\w*|first 8)\b/i, not: /\b(?:[1-9]|1\d) ?(?:%|percent)|\b(?:electric\w*|voltage|urine|urination|micturition|chest|stomach|acid|drank|swallow\w*|inhal\w*)\b/i,
@@ -3218,7 +3223,13 @@
         var hit = ""; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { if (!hit && y[1].test(t)) hit = t; }); });
         ((d && d.drugs) || []).forEach(function (x) { var t = x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); if (!hit && y[1].test(t)) hit = t; }); return hit;
       });
-    })).then(function (L1) { return L1.every(Boolean) ? f.say + "\n" + L1.map(function (t) { return "- " + t; }).join("\n") + "\n\nReference: StewardMD Knowledge Base." : ""; });
+    })).then(function (L1) { return L1.every(Boolean) ? f.say + byKg(f.kg, q) + "\n" + L1.map(function (t) { return "- " + t; }).join("\n") + "\n\nReference: StewardMD Knowledge Base." : ""; });
+  }
+  function byKg(k, q) {
+    var w = k && /(\d+(?:\.\d+)?)\s*kgs?\b/i.exec(String(q).replace(/mg\s*\/\s*kg/ig, " "));
+    if (!w || !(+w[1] > 0 && +w[1] < 40)) return "";
+    var one = Math.min(Math.round(k.mg * w[1]), k.max), day = Math.min(Math.round(k.day * w[1]), k.n * k.max);
+    return "\n**For " + w[1] + " kg: " + one + " mg a dose, at most " + k.n + " doses and " + day + " mg in 24 hours.**";
   }
   /* "90 mg/kg/day in 2 doses, 10.5 kg, 400 mg per 5 mL": the sum is done here. The doctor's own dose is used as typed, not judged. */
   function syrupAnswer(q) {
@@ -3540,7 +3551,9 @@
   }
   function answerChecked(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
-      var none = r && r.error === EMPTY_ANSWER, own = r && r.text && r.text.indexOf(GENERAL_HEAD) === 0;
+      // A hot phone cannot run the model, but the matching protocol page needs none: show it instead of "too hot" (iPhone 2026-12-24, dengue).
+      var hot = r && r.error === TOO_HOT;
+      var none = r && (r.error === EMPTY_ANSWER || hot), own = r && r.text && r.text.indexOf(GENERAL_HEAD) === 0;
       if (opts && (opts.mode || opts.systemOverride)) none = own = false;
       if (r && r.text) r.text = dropYes(dropStops(dropInvented(dropNoDrug(r.text, pkg), pkg)), pkg);
       // A supported answer can still run the other way ("third bolus" with the haematocrit falling): a line that matches strongly goes above it.
@@ -3553,7 +3566,7 @@
         return say || !none || !act ? say : protocolSays(pkg, 0, true);   // "mastitis penicillin allergy": the checks emptied the answer and the doctor got an error (Mac replay 2026-12-19)
       }).then(function (say) {
         if (say && whole) { r.text = say + "\n\nReference: StewardMD Knowledge Base."; return r; }
-        if (none && say) return { text: say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
+        if (none && say) return { text: (hot ? "The phone is too hot for MaiK to write an answer, so this is the StewardMD page.\n\n" : "") + say + "\n\nReference: StewardMD Knowledge Base.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (!r || !r.text) return r;
         // The protocol is on screen for this patient: doses from memory go. It gave "prazosin 2 to 4 mg IV" for intermediate syndrome (2026-12-19).
         // It stands alone: the model wrote "continue 10 L non-rebreather" under a target of 88 to 92%, and "second bolus" under "transfuse" (Mac replay 2026-12-19).

@@ -1003,3 +1003,7 @@ test("findings alone find the page: organophosphate, variceal bleed, pneumonia, 
   assert.notEqual(chat("heroin user found unconscious pinpoint pupils")[0], "organophosphate-poisoning");
   assert.notEqual(chat("on heparin platelets 40000 fever")[0].replace("-international", ""), "dengue");
 });
+
+test("pericarditis wording without 'on' or 'when' still finds the page (iPhone 2026-12-24)", () => {
+  for (const q of ["Chest pain worse lying flat better sitting forward", "chest pain worse lying down, better leaning forward", "chest pain better on sitting up"]) assert.deepEqual(chat(q), ["acute-pericarditis"], q);
+});
