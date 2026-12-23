@@ -3239,6 +3239,34 @@
     var day = d[1] * w[1], one = day / k, ml = one / (c[1] / 5), f = function (x) { return String(Math.round(x * 10) / 10); };
     return "**" + f(ml) + " mL per dose, " + k + " times a day.**\n- **Per day:** " + d[1] + " mg/kg x " + w[1] + " kg = " + f(day) + " mg\n- **Per dose:** " + f(day) + " / " + k + " = " + f(one) + " mg\n- **Volume:** " + f(one) + " mg at " + c[1] + " mg per 5 mL = " + f(ml) + " mL\n\nWorked out from the numbers you typed. Check the maximum dose and the strength on the bottle.";
   }
+  /* "Status epilepticus lorazepam dose" waited over a minute for the model, and "Eclampsia magnesium sulphate dose" opened on first aid (iPhone 2026-12-24).
+   * The page's own drug list has the dose. Silent when the question carries what a standard dose may not fit: kidney, liver, pregnancy, allergy, a drug already given. */
+  var DOSE_FOR = /\b(?:dos(?:e|es|age|ing)|how much|(?:infusion|drip) rate|regimen)\b/i;
+  var DOSE_NOT_PLAIN = /\b(?:renal|kidney|ckd|aki|dialysis|e?gfr|crcl|creatinine|liver|hepat\w*|cirrho\w*|pregnan\w*|trimester|breast ?feed\w*|lactat\w*|allerg\w*|after|already|failed|fails|failure|next|second|repeat\w*|not (?:respond\w*|working)|no response|despite|resistant|refractory|instead|alternative|missed|too much|overdos\w*|toxic\w*|side effects?|taper\w*|stop\w*|wean\w*|adjust\w*|safe|avoid|contra-?indicat\w*|obes\w*|\d+(?:\.\d+)? ?(?:mg|mcg|g|ml|units?))\b/i;
+  function doseLines(d, q) {
+    var words = function (t) { return foldSp(t).match(/[a-z]{3,}/g) || []; }, title = words(d && d.title), gens = function (t) {
+      return drugNames(String(t || "").replace(/sulphate/gi, "sulfate").replace(/\bfrusemide\b/gi, "furosemide").replace(/\blignocaine\b/gi, "lidocaine").replace(/\bnac\b/gi, "acetylcysteine").replace(/\bptu\b/gi, "propylthiouracil")
+        .replace(/\b(?:mgso4|magnesium)\b(?! ?sulfate)/gi, "magnesium sulfate")).map(function (x) { return x.g; });
+    };
+    // The illness may itself be "heart failure" or "paracetamol overdose": the page's own title words do not count against it.
+    var rest = String(q || "").replace(/[A-Za-z]+/g, function (w) { return title.indexOf(foldSp(w)) >= 0 ? " " : w; });
+    if (!DOSE_FOR.test(q) || DOSE_NOT_PLAIN.test(rest)) return [];
+    var want = gens(rest), asked = words(q), seen = [], best = 0, hit = [];
+    ((d && d.drugs) || []).forEach(function (x) {
+      // "Adjunctive steroid (>3 months, bacterial suspected)" is not an answer about ceftriaxone: a bracket counts only when it is one word.
+      var name = String(x.name).replace(/\([^)]*[^)A-Za-z][^)]*\)/g, " "), has = gens(name).filter(function (g) { return want.indexOf(g) >= 0; });
+      // Amoxicillin-clavulanate is not the dose of amoxicillin.
+      if (!has.length || (/[a-z] ?[-+] ?[a-z]|\bplus\b/i.test(name) && !gens(name).every(function (g) { return want.indexOf(g) >= 0; }))) return;
+      seen = seen.concat(has);
+      var n = words(name).filter(function (w) { return asked.indexOf(w) >= 0; }).length;
+      if (n > best) { best = n; hit = []; }
+      if (n === best) hit.push(x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""));
+    });
+    // Every drug in the question must be one of these lines: "on warfarin, amiodarone dose" also needs the interaction, which a dose line does not give.
+    if (!want.every(function (g) { return seen.indexOf(g) >= 0; })) return [];
+    if (isChildQ(q) && !CHILD_W.test(d.title) && !hit.every(function (t) { return /\/kg\b|\bchild|\binfant|\bneonat/i.test(t); })) return [];
+    return hit.length > 4 ? [] : hit;
+  }
   function decisiveTop(pkg, opts) {
     if (!ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || typeof fetch !== "function") return Promise.resolve("");
     var q = String(pkg && (pkg.asked || pkg.question) || "");
@@ -3255,6 +3283,8 @@
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         if (!d) return "";
         d = forPatient(d, pkg);
+        var dose = h.length ? [] : doseLines(d, q);
+        if (dose.length) return "**" + TOP_HEAD + ": " + p.title + "**\n" + dose.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
         var first = decisive(d, q), top = first.length ? first : bedside(pkg, { passages: [{ protocol: p.id }] }) ? (newIll(q) && !h.length || /\bsilent chest\b/i.test(q) ? nowLines(d, pkg) : ruleFor(d, q)) : [];
         if (!top.length && !first.length && PLACE_Q.test(q) && bedside(pkg, { passages: [{ protocol: p.id }] })) top = nowLines(d, pkg);
         // Facial palsy, "treatment": the plan said prednisolone and no line gave its dose (common questions, 2026-12-19).
