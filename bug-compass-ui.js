@@ -1451,11 +1451,7 @@
           '<div class="bc-finish-h">Finish them (cover the remaining bugs)</div>' +
           '<div class="bc-finish-list">' +
           b.finishThem.suggestions.map(function (sg) {
-            var sgTxt = formatFinishSuggestion(sg);
-            return '<button type="button" class="bc-finish-btn" data-bc="apply-finish" data-mode="' + esc(sg.mode) + '" data-add="' + esc(sg.addDrug) + '" data-rem="' + esc(sg.removeDrug || "") + '">' +
-              '<span>' + esc(sgTxt) + '</span>' +
-              '<span class="bc-finish-go">Apply</span>' +
-            '</button>';
+            return finishButtonHtml(sg, drugIds);
           }).join("") +
           '</div>' +
         '</div>';
@@ -1472,12 +1468,31 @@
 
   function formatFinishSuggestion(sg) {
     var safety = Safety();
-    var addTitle = plainDrugName(sg.addDrug);
-    var aw = safety.awareLabel(sg.aware || safety.getAware(sg.addDrug));
+    var addIds = (sg.addDrugs && sg.addDrugs.length) ? sg.addDrugs : [sg.addDrug];
+    var addTitle = addIds.map(plainDrugName).join(" + ");
+    var awSeen = {}, awParts = [];
+    addIds.forEach(function (id) {
+      var lbl = safety.awareLabel(safety.getAware(id));
+      if (lbl && !awSeen[lbl]) { awSeen[lbl] = 1; awParts.push(lbl); }
+    });
+    var aw = awParts.length ? " (" + awParts.join(" + ") + ")" : "";
+    var coverTxt = (sg.totalSurvivors === 1 && sg.killedCount === 1)
+      ? " — covers this bug"
+      : " to cover " + sg.killedCount + " of " + sg.totalSurvivors + " escaped bug" + (sg.totalSurvivors === 1 ? "" : "s");
     if (sg.mode === "swap" && sg.removeDrug) {
-      return "Swap " + plainDrugName(sg.removeDrug) + " for " + addTitle + " (" + aw + ") to kill " + sg.killedCount + " of " + sg.totalSurvivors + " escaped bugs";
+      return "Swap " + plainDrugName(sg.removeDrug) + " for " + addTitle + aw + coverTxt;
     }
-    return "Add " + addTitle + " (" + aw + ") to kill " + sg.killedCount + " of " + sg.totalSurvivors + " escaped bugs";
+    return "Add " + addTitle + aw + coverTxt;
+  }
+
+  function finishButtonHtml(sg, baseIds) {
+    var addIds = (sg.addDrugs && sg.addDrugs.length) ? sg.addDrugs : [sg.addDrug];
+    return '<button type="button" class="bc-finish-btn" data-bc="apply-finish" data-mode="' + esc(sg.mode) +
+      '" data-add="' + esc(addIds.join(",")) + '" data-rem="' + esc(sg.removeDrug || "") +
+      '" data-base="' + esc((baseIds || []).join(",")) + '">' +
+      '<span>' + esc(formatFinishSuggestion(sg)) + '</span>' +
+      '<span class="bc-finish-go">Apply</span>' +
+    '</button>';
   }
 
   function renderBattleTable(b) {
@@ -1885,6 +1900,31 @@
 
     if (u.unrefined) {
       h += '<div class="bc-banner bc-banner-warn"><span class="bc-banner-ic">' + ICONS.info + '</span><div>We don\'t know which kind yet, so we assume the toughest one across subtypes.</div></div>';
+    }
+
+    /* Owner 2026-12-23: "You told what escapes but what to add so they dont
+       escape you didnt tell." Answer that first, on this sheet — add, or swap
+       when adding on top cannot work (Pip-Taz vs CRE). */
+    if (u.status === "not_expected") {
+      var cover = eng.finishThem(drugIds, [{ id: targetId, must: true }], ctx);
+      h += '<div class="bc-sheet-sec bc-cover-sec"><h4>What to add so it doesn\'t escape</h4>';
+      if (cover.suggestions && cover.suggestions.length) {
+        var coverIntro = cover.mode === "swap"
+          ? (drugIds.length >= 3
+            ? "Swap one drug out instead of adding a fourth:"
+            : "Adding on top won't cover it. Swap one drug out instead:")
+          : "Add one of these:";
+        h += '<p class="bc-cover-intro">' + esc(coverIntro) + '</p>' +
+          '<div class="bc-finish-list">' +
+          cover.suggestions.map(function (sg) { return finishButtonHtml(sg, drugIds); }).join("") +
+          '</div>';
+        if (targetId === "cre" || targetId === "cre_mbl") {
+          h += '<p class="bc-cover-note">In India, ceftazidime-avibactam + aztreonam is usually given as two separate products.</p>';
+        }
+      } else {
+        h += '<p class="bc-cover-intro">No drug in this list reliably covers this bug as an add-on or a swap. A “Maybe” drug may still work if the lab says the bug is susceptible — check the bug guide.</p>';
+      }
+      h += '<p class="bc-cover-note">Expected cover only. Confirm the exact type, culture susceptibility, body site, dose and hospital policy before using it.</p></div>';
     }
 
     h += '<div class="bc-sheet-sec"><h4>Why this result</h4><ul>' +
@@ -3162,21 +3202,30 @@
 
     if (act === "apply-finish") {
       var mode = b.getAttribute("data-mode");
-      var addId = b.getAttribute("data-add");
+      var addIds = (b.getAttribute("data-add") || "").split(",").filter(Boolean);
       var remId = b.getAttribute("data-rem");
+      var baseIds = (b.getAttribute("data-base") || "").split(",").filter(Boolean);
+      var nextCart = baseIds.length ? baseIds.slice() : state.cart.slice();
       state.undoBanner = null;
       state.hazardsExpanded = false;
       if (mode === "swap" && remId) {
-        state.cart = state.cart.map(function (x) { return x === remId ? addId : x; });
-      } else if (addId && state.cart.indexOf(addId) === -1) {
-        state.cart.push(addId);
+        var remAt = nextCart.indexOf(remId);
+        nextCart = nextCart.filter(function (x) { return x !== remId; });
+        var fresh = addIds.filter(function (x) { return nextCart.indexOf(x) === -1; });
+        if (remAt === -1) remAt = nextCart.length;
+        nextCart = nextCart.slice(0, remAt).concat(fresh, nextCart.slice(remAt));
+      } else {
+        addIds.forEach(function (x) { if (nextCart.indexOf(x) === -1) nextCart.push(x); });
       }
+      state.cart = nextCart.slice(0, 4);
+      if (state.explainTarget) state.explainDrugs = state.cart.slice();
       saveCart();
       state.animPending = true;
       state.animPlayedKey = null;
       haptic("light");
       playSound("tick");
       api.render();
+      syncDialogs(api);
       return true;
     }
 
@@ -3866,6 +3915,8 @@
     ".bc-finish-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:600 13px/1.35 var(--f);text-align:left;cursor:pointer}",
     ".bc-finish-btn:active{background:var(--tls);border-color:var(--tl)}",
     ".bc-finish-go{color:var(--tl);flex:none}",
+    ".bc-cover-intro{margin:0 0 8px;font:500 13.5px/1.45 var(--f);color:var(--ink)}",
+    ".bc-cover-note{margin:8px 0 0;font:500 12px/1.45 var(--f);color:var(--mut)}",
     ".bc-handoff-row{display:flex}.bc-handoff-btn{width:100%}",
 
     /* Table view */
