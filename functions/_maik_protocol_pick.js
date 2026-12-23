@@ -131,16 +131,19 @@ export function buildProtocolListText(index) {
 }
 
 /* ---------- validation: only ids in the index survive ---------- */
-export function validatePickedIds(ids, index) {
+export function validatePickedIds(ids, index, opts) {
   const list = Array.isArray(index) ? index : [];
   const byId = new Map(list.map((p) => [p.id, p]));
+  // Job Y point 5: the app echoes the final (up to 3) picks back to /cite, so
+  // the echoed path passes {limit: 3}; the model's own pick stays capped at 2.
+  const limit = opts && opts.limit > 0 ? Math.floor(opts.limit) : 2;
   const out = [];
   for (const v of (Array.isArray(ids) ? ids : [])) {
     let id = null;
     if (typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= list.length) id = list[v - 1].id;
     else if (typeof v === "string" && byId.has(v)) id = v;
     if (id && out.indexOf(id) < 0) out.push(id);
-    if (out.length >= 2) break;
+    if (out.length >= limit) break;
   }
   return out;
 }
@@ -267,6 +270,20 @@ export function conditionNameVariants(s) {
   return out;
 }
 
+/* One condition name -> the protocol whose title or alias equals it (whole
+ * normalised equality, exact form first), or null. */
+export function conditionProtocolId(condition, index) {
+  const list = Array.isArray(index) ? index : [];
+  if (!list.length) return null;
+  for (const v of conditionNameVariants(condition)) {
+    const hit = list.find((p) => normConditionName(p.title) === v)
+      || list.find((p) => (Array.isArray(p.aliases) ? p.aliases : []).some((a) => normConditionName(a) === v))
+      || null;
+    if (hit) return hit.id;
+  }
+  return null;
+}
+
 /* A condition name that equals a protocol title or alias (whole normalised
  * equality, exact form first) resolves to that protocol, appended after the
  * model's picks. At most 3 protocols in all; picks keep their order. */
@@ -277,16 +294,37 @@ export function protocolIdsForConditions(conditions, index, existingIds) {
   const out = [];
   for (const c of (Array.isArray(conditions) ? conditions : [])) {
     if (have.size + out.length >= 3) break;
-    let hit = null;
-    for (const v of conditionNameVariants(c)) {
-      hit = list.find((p) => normConditionName(p.title) === v)
-        || list.find((p) => (Array.isArray(p.aliases) ? p.aliases : []).some((a) => normConditionName(a) === v))
-        || null;
-      if (hit) break;
-    }
-    if (hit && !have.has(hit.id)) { have.add(hit.id); out.push(hit.id); }
+    const id = conditionProtocolId(c, list);
+    if (id && !have.has(id)) { have.add(id); out.push(id); }
   }
   return out;
+}
+
+/* Job Y point 1: final pick order when likely conditions resolve to protocols.
+ * The protocol that equals the FIRST named condition goes first. A counterpart
+ * twin (its `counterpart` also picked, later in the list) is deferred behind
+ * every different protocol, so it never takes a place another protocol needs.
+ * At most 3 in all; with no condition resolving, the picks return unchanged. */
+export function orderPickedWithConditions(existingIds, conditions, index) {
+  const list = Array.isArray(index) ? index : [];
+  const existing = (Array.isArray(existingIds) ? existingIds : []).map((x) => String(x || "")).filter(Boolean);
+  const resolved = (Array.isArray(conditions) ? conditions : []).map((c) => conditionProtocolId(c, list));
+  if (!resolved.some(Boolean)) return existing.slice(0, 3);
+  const byId = new Map(list.map((p) => [p.id, p]));
+  const isDeferredTwin = (id, pos) => {
+    const rec = byId.get(id);
+    const cp = rec && rec.counterpart ? String(rec.counterpart) : "";
+    return !!(cp && existing.indexOf(cp) >= 0 && existing.indexOf(cp) < pos);
+  };
+  const main = [], deferred = [];
+  existing.forEach((id, i) => { (isDeferredTwin(id, i) ? deferred : main).push(id); });
+  const out = [];
+  const push = (id) => { if (id && out.indexOf(id) < 0) out.push(id); };
+  push(resolved[0]);
+  main.forEach(push);
+  resolved.forEach(push);
+  deferred.forEach(push);
+  return out.slice(0, 3);
 }
 
 /* The pick itself. opts: {fetchImpl, kv, timeoutMs, index, model}.
@@ -610,7 +648,7 @@ export async function pickedProtocolSources(env, ids, question, opts) {
   if (!index) {
     try { index = await loadProtocolIndex(env, opts); } catch (e) { index = []; }
   }
-  const valid = validatePickedIds(ids, index);
+  const valid = validatePickedIds(ids, index, { limit: opts.limit });
   const out = [];
   for (let i = 0; i < valid.length; i++) {
     const id = valid[i];

@@ -45,11 +45,11 @@ import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts,
 import { buildJudge, readJudge, judgeRowsOf, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
 import { patientModifiers, patientFitLines, exceptionLines, loadExtraProtocolSource, buildPatientFitTail, applyChildDoseGate } from "../../_maik_patient_fit.js";
 import { safetyReadOn, safetyReadForAnswer, applySafetyFlags, verifySafetyFlags } from "../../_maik_safety_read.js";
-import { protocolGivesDoseForDrug, protocolDosedDrugNames, carriedProtocolSource, stripDosingFromText, filterMonoFactsForProtocolDose, applyProtocolDoseGate, DOSING_FILTERED_PLACEHOLDER } from "../../_maik_protocol_dose.js";
+import { protocolGivesDoseForDrug, protocolDosedDrugNames, carriedProtocolSource, stripDosingFromText, filterMonoFactsForProtocolDose, applyProtocolDoseGate, applyNotCoveredDoseGate, DOSING_FILTERED_PLACEHOLDER } from "../../_maik_protocol_dose.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
 import { kbTableSourcesForExplain, kbTableSourcesForCheck, loadKbTableIndex, resolveConditionTopicIds } from "../../_maik_kb_tables.js";
-import { pickProtocolsAndConditions, protocolIdsForConditions, validateConditionNames, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, labelMistakeText, labelCarriedProtocolLines, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
+import { pickProtocolsAndConditions, protocolIdsForConditions, orderPickedWithConditions, validateConditionNames, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, labelMistakeText, labelCarriedProtocolLines, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
 import { loadInteractionRules, interactionSourcesFor, namedMembersOfMentionedClasses } from "../../_maik_interactions.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../../../kb/ai/maik-freecheck-data.js";
@@ -1571,6 +1571,8 @@ export const CITE2_AGE_DOSE_RULE = "Give the dose for this patient's age group. 
 export const CITE2_THINK_RULE = "Before writing, settle silently: what exactly is asked, including abbreviations (Mg, Ca, K, crea, suxa); which facts about this patient change the usual advice; whether any source line excludes the usual treatment here; whether the findings point to a more dangerous diagnosis or an established complication than the one asked about. If they do, name it in the first line and give its treatment dose, not the preventive or milder-disease dose; if the sources do not hold that treatment, say so plainly and do not substitute the regimen of a related condition. The first line must answer the question directly and must not be contradicted by anything below it. Do not state the opposite of a danger you list.";
 // Job V point 4 (cite2 only): the picked protocol's dose beats a monograph's general dose.
 export const CITE2_PROTOCOL_DOSE_RULE = "When the protocol gives a dose, route or duration for this condition, use that one, never a general dose from a drug monograph.";
+// Job Y point 4 (cite2 only): no dose for a drug whose safety here is not covered.
+export const CITE2_NOT_COVERED_RULE = "If our sources do not cover a drug's safety in this patient's state (for example breastfeeding or pregnancy), say so plainly and give no dose for that drug.";
 // Job W point 5 (cite2 only): one prohibition per Do not line, at the end of the prompt.
 export const CITE2_DONOT_RULE = "In the Do not list, write each line as one plain prohibition, never two instructions in one line.";
 
@@ -1581,7 +1583,7 @@ export function buildCite2DoseTail(question, opts) {
   const unlimited = !!(opts && opts.unlimited);
   return "\n\n=== CLINICIAN QUESTION ===\n" + q +
     "\nDOSE RULE for this answer: write a dose, rate or threshold (a number with a unit, a target or a cut-off) ONLY when a numbered source above states that figure for that drug or measure, and cite it [n]. Good: \"Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily [n]\" when SOURCES state it. Bad: \"Apixaban 10 mg twice daily\" when no source states it; instead name the drug with no number at all: \"Apixaban, dose: check local protocol\". State each dose once. One value per threshold: when sources differ use the named guideline's value, name it, and mention the other once only (DKA potassium: 5.5 mmol/L, JBDS). " +
-    CITE2_PROTOCOL_DOSE_RULE + " " +
+    CITE2_PROTOCOL_DOSE_RULE + " " + CITE2_NOT_COVERED_RULE + " " +
     (unlimited
       ? "No statement limit for this answer: Detailed was chosen. "
       : "Limit the whole answer to 20 statements at most (each bullet or sentence counts as one), unless Detailed was chosen. ") +
@@ -1632,7 +1634,14 @@ function pkgAliases(g) {
 
 // Job M point 1: drugs for monograph lookup in /explain — named in the question,
 // the matched protocol or the treatment, at most 6, in one fixed (sorted) order.
+// Job Y point 3: drugs named in the QUESTION (at most 4) always come first, so
+// a protocol's alphabetical crowd (adalimumab, apremilast, ...) can no longer
+// push a question-named drug such as methotrexate past the 6-name limit.
 export function explainMonoDrugNames(pkg) {
+  const questionDrugs = [];
+  try {
+    drugCanonsOf(String((pkg && pkg.question) || "")).forEach((d) => { if (questionDrugs.indexOf(d) < 0) questionDrugs.push(d); });
+  } catch (e) {}
   const found = new Set();
   const addText = (t) => { try { drugCanonsOf(String(t || "")).forEach((d) => found.add(d)); } catch (e) {} };
   addText(pkg && pkg.question);
@@ -1653,7 +1662,9 @@ export function explainMonoDrugNames(pkg) {
     addReg(trt.default);
     (Array.isArray(trt.alternatives) ? trt.alternatives : []).slice(0, 4).forEach(addReg);
   }
-  return [...found].sort().slice(0, 6);
+  const qTop = questionDrugs.slice(0, 4);
+  const rest = [...found].filter((d) => qTop.indexOf(d) < 0).sort();
+  return qTop.concat(rest).slice(0, 6);
 }
 
 // Monograph sources for /explain: the fields that fit the question (a dose
@@ -1662,17 +1673,59 @@ export function explainMonoDrugNames(pkg) {
 // protocol doses the drug, its general dosing/duration facts leave the text;
 // contraindications, interactions, renal/hepatic, pregnancy and monitoring
 // facts stay.
+// Job Y point 3: the monograph line for this patient's state, per modifier
+// kind. Field kinds take that field's fact; child/older age take the first
+// fact (contra/monitoring before dosage) whose text names that age group.
+const MONO_STATE_FIELDS = { pregnancy: ["preg"], breastfeeding: ["lact"], renal: ["renal"], liver: ["hepatic"] };
+const MONO_STATE_WORDS = {
+  child: /\b(?:child(?:ren)?|paediatric|pediatric|infant\w*|neonat\w*|baby|babies|toddler\w*|adolescen\w*)\b/i,
+  older_adult: /\b(?:elderly|geriatric|older\s+(?:adult|patient|people|person))\b/i
+};
+function monoStateFacts(mono, modifiers) {
+  const facts = (mono && Array.isArray(mono.facts)) ? mono.facts : [];
+  const out = [], seen = new Set();
+  const take = (f) => { const k = (f && f.f) + "|" + (f && f.t); if (f && f.t && !seen.has(k)) { seen.add(k); out.push({ f: f.f, t: f.t }); } };
+  (Array.isArray(modifiers) ? modifiers : []).forEach((m) => {
+    const want = MONO_STATE_FIELDS[m && m.kind];
+    if (want) { want.forEach((field) => { const f = facts.find((x) => String(x.f || "").split(".")[0].toLowerCase() === field); if (f) take(f); }); return; }
+    const re = MONO_STATE_WORDS[m && m.kind];
+    if (re) {
+      ["contra", "monitoring", "dosage", "admin", "hepatic", "renal"].forEach((field) => {
+        if (out.some((x) => String(x.f || "").split(".")[0].toLowerCase() === field && re.test(x.t))) return;
+        const f = facts.find((x) => String(x.f || "").split(".")[0].toLowerCase() === field && re.test(String(x.t || "")));
+        if (f) take(f);
+      });
+    }
+  });
+  return out;
+}
+
 export async function cite2MonoSources(env, pkg, opts) {
   const names = explainMonoDrugNames(pkg);
   if (!names.length) return [];
   const found = await findMonographs(env, names);
   const q = String((pkg && pkg.question) || "");
+  let modifiers = [];
+  try { modifiers = patientModifiers(q, pkg && pkg.patientCase); } catch (e) { modifiers = []; }
   const fields = fieldsForQuestion(q);
+  (modifiers || []).forEach((m) => (MONO_STATE_FIELDS[m.kind] || []).forEach((f) => { if (fields.indexOf(f) < 0) fields.push(f); }));
+  const qDrugsTop = [];
+  try { drugCanonsOf(q).forEach((d) => { if (qDrugsTop.indexOf(d) < 0) qDrugsTop.push(d); }); } catch (e) {}
+  const questionDrugSet = new Set(qDrugsTop.slice(0, 4).map((d) => String(d).toLowerCase()));
   const protoSources = (opts && Array.isArray(opts.protocolSources)) ? opts.protocolSources : null;
-  return found.map(({ mono }) => {
+  return found.map(({ query, mono }) => {
     let facts = selectMonoFacts(mono, q, { fields, cap: 14 });
     if (protoSources && protoSources.length) {
       facts = filterMonoFactsForProtocolDose(facts, protocolGivesDoseForDrug(protoSources, mono.name).gives);
+    }
+    // Job Y point 3: a drug named in the question keeps its state line even
+    // when its dosing facts were filtered out above; the state facts ride
+    // first so source-block truncation cannot cut them.
+    if (questionDrugSet.has(String(query || mono.name || "").toLowerCase())) {
+      const state = monoStateFacts(mono, modifiers);
+      if (state.length) {
+        facts = state.concat(facts.filter((f) => !state.some((s) => s.f === f.f && s.t === f.t)));
+      }
     }
     const text = monoSourceText(facts, mono.name).slice(0, 2400);
     return { title: monographTitle(mono.name), url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [], kind: "monograph", refs: mono.refs, text, drugName: mono.name };
@@ -1746,28 +1799,36 @@ async function resolvePickedProtocols(env, idsIn, question, pkg) {
     const carried = pkg && pkg.protocol && pkg.protocol.id ? String(pkg.protocol.id) : "";
     let index = [];
     try { index = await loadProtocolIndex(env); } catch (e) { index = []; }
-    out.ids = validatePickedIds(Array.isArray(idsIn) ? idsIn : [], index);
+    // Job Y point 5: echoed picks may hold 3 ids (the model's own pick is
+    // already capped at 2 upstream, so this only widens the echoed path).
+    out.ids = validatePickedIds(Array.isArray(idsIn) ? idsIn : [], index, { limit: 3 });
     out.records = out.ids.map((id) => protocolRecord(index, id)).filter(Boolean);
     const toLoad = out.ids.filter((id) => id !== carried);
-    if (toLoad.length) out.sources = await pickedProtocolSources(env, toLoad, question, { index });
+    if (toLoad.length) out.sources = await pickedProtocolSources(env, toLoad, question, { index, limit: 3 });
   } catch (e) {}
   return out;
 }
 
-// Job X point 2: a likely-condition name equal to a protocol title/alias
-// resolves to that protocol, after the picks (at most 3 in all). Cite2 only.
+// Job X point 2 + Job Y point 1: a likely-condition name equal to a protocol
+// title/alias resolves to that protocol. The protocol equalling the FIRST
+// named condition goes first; a counterpart twin is deferred behind every
+// different protocol. At most 3 in all; same order in /explain and /cite
+// (both call this). Cite2 only.
 async function appendConditionProtocols(env, picked, conditions, question) {
   try {
     if (!picked || !Array.isArray(conditions) || !conditions.length) return picked;
     let index = [];
     try { index = await loadProtocolIndex(env); } catch (e) { index = []; }
-    const extras = protocolIdsForConditions(conditions, index, picked.ids || []);
-    if (!extras.length) return picked;
-    const records = extras.map((id) => protocolRecord(index, id)).filter(Boolean);
-    const sources = await pickedProtocolSources(env, extras, question, { index }).catch(() => []);
-    picked.ids = (picked.ids || []).concat(extras).slice(0, 3);
-    picked.records = (picked.records || []).concat(records).slice(0, 3);
-    picked.sources = (picked.sources || []).concat(sources);
+    const finalIds = orderPickedWithConditions(picked.ids || [], conditions, index);
+    if (!finalIds.length || (finalIds.length === (picked.ids || []).length && finalIds.every((id, i) => id === picked.ids[i]))) return picked;
+    const had = new Set(picked.ids || []);
+    const toLoad = finalIds.filter((id) => !had.has(id));
+    const loaded = toLoad.length ? await pickedProtocolSources(env, toLoad, question, { index, limit: 3 }).catch(() => []) : [];
+    const srcById = new Map((picked.sources || []).map((s) => [String(s && s.protocolId), s]));
+    (loaded || []).forEach((s) => srcById.set(String(s && s.protocolId), s));
+    picked.ids = finalIds;
+    picked.records = finalIds.map((id) => protocolRecord(index, id)).filter(Boolean);
+    picked.sources = finalIds.map((id) => srcById.get(id)).filter(Boolean);
   } catch (e) {}
   return picked;
 }
@@ -1903,7 +1964,9 @@ export function buildCiteResult(units, judgeSources, verdicts, opts) {
         supported: !isConflict,
         status: v.status,
         // Job U child-dose gate: a cited line can carry warn without losing its citation.
-        warn: isConflict || v.warn === true
+        warn: isConflict || v.warn === true,
+        // Job Y point 4: the not-covered gate's reason line rides with the warning.
+        ...(v.warnReason ? { warnReason: String(v.warnReason).slice(0, 500) } : {})
       };
     }
     return {
@@ -2359,6 +2422,9 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
     // Job V point 3 (cite2 only): a dose only a monograph/other page supports,
     // against a different same-kind dose in the picked protocol, conflicts.
     verdicts = applyProtocolDoseGate(units, verdicts, allJudgeSources, { pickedProtocolIds: ctx.pickedProtocolIds || [], pickedTitles: ctx.pickedTitles || [], carriedId: cpkg && cpkg.protocol && cpkg.protocol.id, carriedTitle: cpkg && cpkg.protocol && cpkg.protocol.title });
+    // Job Y point 4 (cite2 only): a dose for a drug whose safety here is not
+    // covered (or whose loaded state line says not to use it) gains a warning.
+    verdicts = applyNotCoveredDoseGate(units, verdicts, allJudgeSources, { question: ctx.rawQ || "", patientCase: cpkg && cpkg.patientCase });
   } catch (e) {}
   return { verdicts, allJudgeSources };
 }
@@ -2480,12 +2546,12 @@ async function runCite2JobN(env, a) {
       _modsS = patientModifiers(a.rawQ, a.cpkg && a.cpkg.patientCase);
       const _carriedS = carriedProtocolSource(a.cpkg);
       const _recsS = _picked.sources.concat(_carriedS ? [_carriedS] : [], _extraSrc ? [_extraSrc] : []);
-      _fitS = _recsS.length ? patientFitLines(_modsS, _recsS, { question: a.rawQ }).map((f) => f && f.line).filter(Boolean) : [];
+      _fitS = _recsS.length ? patientFitLines(_modsS, _recsS, { question: a.rawQ, namedConditions: _condsNow }).map((f) => f && f.line).filter(Boolean) : [];
     } catch (e) { _modsS = []; _fitS = []; }
   }
   const _reuseSafety = !!(_safetyOn && stage !== "first" && a.body.citeState && a.body.citeState.fp === fp && a.body.citeState.safetyOk === true && Array.isArray(a.body.citeState.safety));
   const _safetyP = (_safetyOn && !_reuseSafety)
-    ? safetyReadForAnswer(env, { question: a.rawQ, patientCase: a.cpkg && a.cpkg.patientCase, answer: a.answer, pickedProtocols: _picked.ids }, { gate: a.gate, gen: a.gen, recordUsage: a.recordUsage, _units: a.units, _modifiers: _modsS, _fitLines: _fitS })
+    ? safetyReadForAnswer(env, { question: a.rawQ, patientCase: a.cpkg && a.cpkg.patientCase, answer: a.answer, pickedProtocols: _picked.ids, pickedConditions: _condsNow }, { gate: a.gate, gen: a.gen, recordUsage: a.recordUsage, _units: a.units, _modifiers: _modsS, _fitLines: _fitS })
         .catch(() => ({ flags: [], failed: true, off: false }))
     : null;
   let verdicts = null;
@@ -2524,6 +2590,8 @@ async function runCite2JobN(env, a) {
   verdicts = applyChildDoseGate(a.units, verdicts, ownSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
   // Job V point 3 (cite2 only): protocol dose wins over a monograph-only dose.
   verdicts = applyProtocolDoseGate(a.units, verdicts, ownSources, { pickedProtocolIds: _picked.ids || [], pickedTitles: (_picked.records || []).map((r) => r && r.title).filter(Boolean), carriedId: a.cpkg && a.cpkg.protocol && a.cpkg.protocol.id, carriedTitle: a.cpkg && a.cpkg.protocol && a.cpkg.protocol.title });
+  // Job Y point 4 (cite2 only): dose for a not-covered / do-not-use drug warns.
+  verdicts = applyNotCoveredDoseGate(a.units, verdicts, ownSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
   // Job W: resolve the safety read beside the first check. Stage "second"
   // reuses the flags stage "first" carried in citeState (re-verified);
   // a read that missed stage "first" (failed or absent) returns here.
@@ -3573,16 +3641,17 @@ export async function onRequest(context) {
               if (g && g.diseaseId) _conds.push(String(g.diseaseId).replace(/_/g, " "));
               (g && Array.isArray(g.aliases) ? g.aliases : []).forEach((a) => _conds.push(String(a || "")));
             });
-            _patientFitTail = buildPatientFitTail(_fitMods, patientFitLines(_fitMods, _numbered.filter((s) => !s.pmid), { question: String(pkg.question || ""), conditions: _conds }));
+            _patientFitTail = buildPatientFitTail(_fitMods, patientFitLines(_fitMods, _numbered.filter((s) => !s.pmid), { question: String(pkg.question || ""), conditions: _conds, namedConditions: _pickedConditions }));
             // Job V point 5: exception lines also ride FIRST in their own
             // protocol's source block (buildCite2SourcesBlock adds the prefix).
             try {
-              const _excLines = exceptionLines(_numbered.filter((s) => !s.pmid), { question: String(pkg.question || ""), conditions: _conds });
+              const _excLines = exceptionLines(_numbered.filter((s) => !s.pmid), { question: String(pkg.question || ""), conditions: _conds, namedConditions: _pickedConditions });
               _excLines.forEach((x) => {
                 const tgt = x.n != null ? _cite2Sources[x.n - 1] : null;
                 // Only a line that rules something out is an exception; a line that merely
-                // names both conditions keeps its place without the label.
-                if (tgt && /\b(?:does\s+not|do\s+not|not\s+(?:treat|recommended|indicated|effective|useful)|avoid|never|contraindicated|instead\s+of|rather\s+than|except)\b/i.test(x.line)) {
+                // names both conditions keeps its place without the label. Job Y point 2:
+                // a line naming a named condition is always marked, rule-out or not.
+                if (tgt && (x.named || /\b(?:does\s+not|do\s+not|not\s+(?:treat|recommended|indicated|effective|useful)|avoid|never|contraindicated|instead\s+of|rather\s+than|except)\b/i.test(x.line))) {
                   if (!Array.isArray(tgt.exceptionLines)) tgt.exceptionLines = [];
                   if (tgt.exceptionLines.indexOf(x.line) < 0) tgt.exceptionLines.push(x.line);
                 }

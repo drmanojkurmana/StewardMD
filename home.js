@@ -9153,10 +9153,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           if (r && r.cite2Proof && Array.isArray(r.sentences) && r.sentences.length) {
             _applyCite2(r);
           } else {
-            SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "first", pickedProtocols: (r && r.pickedProtocols) || undefined }).then(function (cr1) {
+            SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "first", pickedProtocols: (r && r.pickedProtocols) || undefined, pickedConditions: (r && r.pickedConditions) || undefined }).then(function (cr1) {
               if (cr1 && cr1.ok === true && cr1.partial === true && cr1.citeState && Array.isArray(cr1.sentences)) {
                 _paintCitePartial(cr1);
-                SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "second", citeState: cr1.citeState, pickedProtocols: (r && r.pickedProtocols) || undefined }).then(function (cr2) { _applyCite2(cr2, true); });
+                SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "second", citeState: cr1.citeState, pickedProtocols: (r && r.pickedProtocols) || undefined, pickedConditions: (r && r.pickedConditions) || undefined }).then(function (cr2) { _applyCite2(cr2, true); });
               } else {
                 _applyCite2(cr1);
               }

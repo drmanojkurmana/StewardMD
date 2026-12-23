@@ -20,6 +20,7 @@
 import { drugCanonsOf } from "./_maik_dose_sources.js";
 import { splitSourceItems } from "./_maik_judge.js";
 import { protocolPartsWithSections } from "./_maik_protocol_pick.js";
+import { patientModifiers } from "./_maik_patient_fit.js";
 import FreeCheck from "../kb/ai/maik-freecheck.js";
 import FreeCheckData from "../kb/ai/maik-freecheck-data.js";
 
@@ -587,6 +588,69 @@ export function applyProtocolDoseGate(units, verdicts, sources, opts) {
       vs[i] = { status: "conflict", source: conflictHit.idx, quote: conflictHit.line, sources: [{ source: conflictHit.idx, quote: conflictHit.line, status: "contradicted" }] };
     } else if (sameHit) {
       vs[i] = { status: "cited", source: sameHit.idx, quote: sameHit.line, sources: [{ source: sameHit.idx, quote: sameHit.line, status: "cited" }] };
+    }
+  });
+  return vs;
+}
+/* ---------- /cite gate (Job Y point 4) ----------
+ * A statement that gives a dose of a drug whose safety in this patient the
+ * answer itself says is not covered, or whose loaded lactation/pregnancy
+ * line says not to use it, keeps its citation but gains warn with that line
+ * as the reason. "Do not give X" sentences are never warned. */
+const NOT_COVERED_RE = /\b(?:do|does|did)\s+not\s+cover\b|\bnot\s+covered\s+by\b|\bno\s+(?:source|sources)\s+(?:covers?|states?|gives?|mention)\b|\bnot\s+in\s+our\s+sources?\b|\bsources?\s+(?:do|does)\s+not\s+(?:cover|state|say)\b|\bno\s+information\s+(?:on|about)\b|\bsafety\b[^.]{0,40}\bnot\s+(?:covered|stated)\b/i;
+const STATE_NOT_USE_RE = /\bnot\s+to\s+breastfeed\b|\bmust\s+not\b|\bcontraindicated\b|\bdo\s+not\s+use\b|\bnot\s+recommended\b|\bavoid\b|\binstruct\s+women\s+not\b/i;
+const PROHIBITION_RE = /\b(?:do\s+not|don't|must\s+not|never|avoid|withhold)\b[^.]{0,40}\b(?:give|use|offer|prescribe|administer|be\s+given)\b|\bnot\s+to\s+be\s+given\b|\bshould\s+not\s+be\s+given\b/i;
+function sourceDrugNames(src) {
+  const out = [];
+  const add = (n) => { const s = String(n || "").trim(); if (s && out.indexOf(s) < 0) out.push(s); };
+  if (src && src.drugName) add(src.drugName);
+  const title = String((src && src.title) || "");
+  const mt = /^(.+?)\s+monograph\b/i.exec(title);
+  if (mt) add(mt[1]);
+  try { drugCanonsOf(title).forEach(add); } catch (e) {}
+  return out;
+}
+export function applyNotCoveredDoseGate(units, verdicts, sources, opts) {
+  const o = opts || {};
+  const vs = Array.isArray(verdicts) ? verdicts.slice() : [];
+  const list = Array.isArray(units) ? units : [];
+  const flagged = new Map(); // canon lower -> reason line
+  const flag = (drug, reason) => {
+    const k = String(drug || "").toLowerCase().trim();
+    if (!k || flagged.has(k)) return;
+    flagged.set(k, String(reason || "").replace(/\s+/g, " ").trim().slice(0, 500));
+  };
+  list.forEach((u) => {
+    const text = (u && (u.checkText || u.text)) || "";
+    if (!NOT_COVERED_RE.test(text)) return;
+    try { drugCanonsOf(text).forEach((d) => flag(d, text)); } catch (e) {}
+  });
+  let mods = Array.isArray(o.modifiers) ? o.modifiers : null;
+  if (!mods) { try { mods = patientModifiers(o.question || "", o.patientCase); } catch (e) { mods = []; } }
+  const kinds = new Set((mods || []).map((m) => m && m.kind));
+  if (kinds.has("breastfeeding") || kinds.has("pregnancy")) {
+    (Array.isArray(sources) ? sources : []).forEach((src) => {
+      const drugs = sourceDrugNames(src);
+      if (!drugs.length) return;
+      splitSourceItems(String((src && src.text) || "")).forEach((item) => {
+        const low = item.toLowerCase();
+        const isLact = kinds.has("breastfeeding") && /\b(?:lact|breastfeed)/.test(low);
+        const isPreg = kinds.has("pregnancy") && /\b(?:preg|pregnan)/.test(low);
+        if ((!isLact && !isPreg) || !STATE_NOT_USE_RE.test(item)) return;
+        drugs.forEach((d) => flag(d, item));
+      });
+    });
+  }
+  if (!flagged.size) return vs;
+  list.forEach((u, i) => {
+    const v = vs[i];
+    if (!v || (v.status !== "cited" && v.status !== "partial")) return;
+    const text = (u && (u.checkText || u.text)) || "";
+    if (!text || PROHIBITION_RE.test(text)) return;
+    for (const [drug, reason] of flagged) {
+      if (!textMentionsDrug(text, drug)) continue;
+      const fig = statementDrugFigures(text, drug);
+      if (fig.doses.length) { vs[i] = Object.assign({}, v, { warn: true, warnReason: reason }); break; }
     }
   });
   return vs;

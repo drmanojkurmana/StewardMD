@@ -208,7 +208,7 @@ function withTimeout(promise, ms) {
   return Promise.race([promise, timeout]).finally(() => { if (timer) clearTimeout(timer); });
 }
 
-async function fitLinesFor(env, modifiers, pickedIds, question, recordsIn) {
+async function fitLinesFor(env, modifiers, pickedIds, question, recordsIn, namedConditions) {
   let records = Array.isArray(recordsIn) ? recordsIn.filter(Boolean) : [];
   if (!records.length && Array.isArray(pickedIds) && pickedIds.length) {
     try {
@@ -220,7 +220,7 @@ async function fitLinesFor(env, modifiers, pickedIds, question, recordsIn) {
     } catch (e) { records = []; }
   }
   if (!records.length) return [];
-  const lines = patientFitLines(modifiers, records, { question: String(question || "") });
+  const lines = patientFitLines(modifiers, records, { question: String(question || ""), namedConditions: Array.isArray(namedConditions) ? namedConditions : [] });
   return (lines || []).map((f) => fitLineText(f)).filter(Boolean);
 }
 
@@ -248,7 +248,7 @@ export async function safetyReadForAnswer(env, input, deps) {
   }
   let fitLines = Array.isArray(d._fitLines) ? d._fitLines.map(fitLineText).filter(Boolean) : null;
   if (!fitLines) {
-    try { fitLines = await fitLinesFor(env, modifiers, inp.pickedProtocols, question, d._records); }
+    try { fitLines = await fitLinesFor(env, modifiers, inp.pickedProtocols, question, d._records, inp.pickedConditions); }
     catch (e) { fitLines = []; }
   }
   const built = buildSafetyRead({ question, modifiers, fitLines, units });

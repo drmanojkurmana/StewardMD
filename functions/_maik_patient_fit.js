@@ -6,7 +6,7 @@
  * No clinical facts live here: every line quoted comes from our source files.
  */
 
-import { protocolFullParts, protocolRecord, loadProtocolIndex, pickedProtocolSources } from "./_maik_protocol_pick.js";
+import { protocolFullParts, protocolRecord, loadProtocolIndex, pickedProtocolSources, normConditionName, conditionNameVariants } from "./_maik_protocol_pick.js";
 import { splitSourceItems, extractQuotePassage } from "./_maik_judge.js";
 
 const KIND_ORDER = ["pregnancy", "breastfeeding", "child", "older_adult", "renal", "liver", "copd", "asthma", "heart_failure", "shock", "anticoagulant", "allergy", "immunosuppression", "g6pd"];
@@ -284,17 +284,65 @@ export function questionConditionPhrases(question, extra) {
   }
   return [...out];
 }
+/* Job Y point 2: folding for line matching keeps bracketed words (the
+ * exception "Severe starvation (for example anorexia nervosa): ..." names the
+ * condition inside brackets, which normConditionName would strip) and folds
+ * spelling the same way normConditionName does (haem/hem, ae/e, oe/e). */
+function foldLineForMatch(s) {
+  let t = String(s == null ? "" : s).toLowerCase();
+  t = t.replace(/haem/g, "hem").replace(/ae/g, "e").replace(/oe/g, "e");
+  t = t.replace(/[^a-z0-9]+/g, " ");
+  return t.replace(/\s+/g, " ").trim();
+}
+/* Folded phrases for the named conditions (opts.namedConditions) as seen
+ * from one record: each condition in its normConditionName variants, plus
+ * the title/aliases/variants of any OTHER record equalling that condition.
+ * A condition that IS this record's own topic is skipped for this record:
+ * its own lines naming its own condition are its main text, not exceptions,
+ * and would otherwise flood the pool ahead of another protocol's exception. */
+function recordMatchesCondition(rec, condition) {
+  const names = [rec && rec.title].concat(rec && Array.isArray(rec.aliases) ? rec.aliases : []);
+  const vars = conditionNameVariants(condition);
+  return names.some((nm) => { const nn = normConditionName(nm); return !!nn && vars.indexOf(nn) >= 0; });
+}
+function namedPhrasesForRecord(records, conditions, self) {
+  const list = Array.isArray(conditions) ? conditions : [];
+  if (!list.length || !self) return [];
+  const phrases = new Set();
+  const variantsOf = (name) => conditionNameVariants(name).forEach((v) => { if (v) phrases.add(v); });
+  list.forEach((c) => {
+    if (recordMatchesCondition(self, c)) return;
+    variantsOf(c);
+    (Array.isArray(records) ? records : []).forEach((other) => {
+      if (other === self || !isProtocolRecord(other)) return;
+      if (!recordMatchesCondition(other, c)) return;
+      [other && other.title].concat(other && Array.isArray(other.aliases) ? other.aliases : []).forEach(variantsOf);
+    });
+  });
+  return [...phrases].filter(Boolean);
+}
 function exceptionCandidates(records, opts) {
   const list = Array.isArray(records) ? records : [];
   const protos = [];
   list.forEach((rec, ri) => { if (isProtocolRecord(rec)) protos.push({ rec, ri, names: recordConditionNames(rec) }); });
-  if (protos.length < 2) return [];
+  // Job Y point 2: a line naming a named condition counts from ANY picked
+  // protocol, even a single one; the older between-protocols rule needs two.
+  const namedByRec = new Map(protos.map(({ rec }) => [rec, namedPhrasesForRecord(list, opts.namedConditions, rec)]));
+  if (protos.length < 2 && ![...namedByRec.values()].some((p) => p.length)) return [];
   const qPhrases = questionConditionPhrases(opts.question || "", opts.conditions);
   const toks = questionTopicTokens(opts.question || "");
   const cands = [];
   protos.forEach(({ rec, ri }) => {
-    const others = protos.filter((p) => p.ri !== ri).flatMap((p) => p.names);
+    const namedPhrases = namedByRec.get(rec) || [];
+    const others = protos.length >= 2 ? protos.filter((p) => p.ri !== ri).flatMap((p) => p.names) : [];
     recordLines(rec).forEach((line, ord) => {
+      const folded = namedPhrases.length ? foldLineForMatch(line) : "";
+      const namedHit = !!folded && namedPhrases.some((ph) => phraseInNorm(ph, folded));
+      if (namedHit) {
+        cands.push({ line, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: 100 + topicHits(line, toks) + fitBoost(line, []), rec: ri, ord, named: true });
+        return;
+      }
+      if (protos.length < 2) return;
       const nl = normPhrase(line);
       const otherHit = others.some((nm) => phraseInNorm(nm, nl));
       const qHit = !otherHit && qPhrases.length > 0 && qPhrases.some((ph) => phraseInNorm(ph, nl));
@@ -311,7 +359,7 @@ export function exceptionLines(records, opts) {
   const cands = exceptionCandidates(records, o);
   const seen = new Set();
   const deduped = cands.filter((c) => { const k = c.line.toLowerCase().slice(0, 120); if (seen.has(k)) return false; seen.add(k); return true; });
-  return rankLines(deduped, toks, cap).map((c) => ({ line: c.line, title: c.title, n: c.n }));
+  return rankLines(deduped, toks, cap).map((c) => ({ line: c.line, title: c.title, n: c.n, named: !!c.named }));
 }
 
 function rankLines(cands, toks, cap) {
@@ -360,7 +408,7 @@ export function patientFitLines(modifiers, records, opts) {
   for (const c of exc) cands.push(c);
   const seen = new Set();
   const deduped = cands.filter((c) => { const k = c.line.toLowerCase().slice(0, 120); if (seen.has(k)) return false; seen.add(k); return true; });
-  return rankLines(deduped, toks, cap).map((c) => ({ line: c.line, title: c.title, n: c.n }));
+  return rankLines(deduped, toks, cap).map((c) => ({ line: c.line, title: c.title, n: c.n, named: !!c.named }));
 }
 
 /* Lines of one extra protocol that share a topic with the question, cap 600. */
