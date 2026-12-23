@@ -13,7 +13,7 @@ import Capacitor
  *   isModelInstalled({ model })                         -> { installed, path?, bytes }
  *   downloadModel({ model, url, sha256 })               -> { path }        (+ whisperDownloadProgress events)
  *   deleteModel({ model })                              -> { ok }
- *   startTranscribe({ model, language?, initialPrompt?, silenceEndpointMs? }) -> { ok }  (+ whisperState)
+ *   startTranscribe({ model, language?, initialPrompt?, silenceEndpointMs?, windowPad? }) -> { ok }  (+ whisperState)
  *     silenceEndpointMs > 0 auto-stops the turn once the speaker goes quiet that long (MaiK Ask).
  *   stopTranscribe()                                    -> { ok }         (+ whisperFinal / whisperError)
  *   flushTranscribe()                                   -> { ok }         (+ whisperFlush)
@@ -151,7 +151,8 @@ public class WhisperPlugin: CAPPlugin, CAPBridgedPlugin {
         engine.start(modelPath: path, silenceEndpointMs: call.getInt("silenceEndpointMs") ?? 0,
                      allowBluetooth: call.getBool("allowBluetooth") ?? false,
                      preferredInputUID: call.getString("inputUID"),
-                     timing: call.getBool("timing") ?? false)
+                     timing: call.getBool("timing") ?? false,
+                     windowPad: call.getInt("windowPad") ?? 0)
         call.resolve(["ok": true])
     }
 
