@@ -140,6 +140,12 @@ test("lab-value vignettes reach their protocol; ordinary values and children do 
   assert.equal(L.labProtocolId("8 month old with fever and bulging fontanelle"), "meningitis-in-children");
   assert.equal(L.labProtocolId("Neonate day 3 yellow up to soles"), "neonatal-jaundice");
   assert.equal(L.labProtocolId("tb pt on att day 20 jaundice alt 400"), "");
+  assert.equal(L.labProtocolId("Patient with chest pain worse on lying down, saddle ST elevation"), "acute-pericarditis");
+  assert.equal(L.labProtocolId("chest pain better sitting forward, PR depression"), "acute-pericarditis");
+  assert.equal(L.labProtocolId("55M chest pain, ST elevation V1-V4"), "stemi");
+  assert.equal(L.labProtocolId("inferior STEMI with reciprocal depression"), "stemi");
+  assert.equal(L.labProtocolId("NSTEMI management"), "");
+  assert.equal(L.labProtocolId("post-STEMI depression screening"), "");
   assert.equal(L.labProtocolId("BNP high, what does it mean"), "", "a BNP alone is not a heart failure vignette");
   const k = L.curatedPassages(noRouter("k 6.8 with peaked T, what now"), PROTOS);
   assert.match(k[0].heading, /^StewardMD Protocol > Hyperkalaemia/);
