@@ -1,0 +1,255 @@
+{
+  "id": "en1-tympanogram",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Adult 226 Hz norms: ECV 0.9 to 2.0 mL, static admittance 0.3 to 1.6 mL, TPP -50 to +50 daPa (strict; up to -100 often accepted)",
+      "Child 226 Hz norms: ECV 0.4 to 1.0 mL toddlers / 0.6 to 1.4 mL school-age, static admittance 0.2 to 1.0 mL",
+      "Use 1000 Hz probe tone in infants under 6 months"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Tympanometry: reading Types A, As, Ad, B and C",
+    "hi": "टिम्पेनोमेट्री: टाइप A, As, Ad, B और C पढ़ना"
+  },
+  "idea": {
+    "en": "Tympanometry measures how easily the eardrum moves across changing ear-canal pressure. Combine peak pressure, [[en1-compliance]] and ear-canal volume (ECV) to diagnose middle-ear disease in seconds.",
+    "hi": "टिम्पेनोमेट्री बदलते दबाव पर कान के पर्दे की गतिशीलता नापती है। पीक दबाव, [[en1-compliance]] और ear-canal volume (ECV) को मिलाकर मध्य कान की समस्या कुछ सेकंड में पहचानें।"
+  },
+  "see": {
+    "diagram": "diagrams/en1-tympanogram.svg",
+    "w": 480,
+    "h": 300,
+    "alt": {
+      "en": "A grid chart without text plotting five coloured tympanogram curves across ear-canal pressure from negative left to positive right. A teal curve peaks moderately at zero, an amber curve has a shallow peak at zero, a blue curve has a tall steep peak at zero, a coral line stays flat near the bottom, and a purple curve peaks in the negative region on the left.",
+      "hi": "बिना पाठ का ग्रिड चार्ट जिसमें पाँच रंगीन टिम्पेनोग्राम वक्र हैं। Teal वक्र शून्य पर सामान्य शिखर, amber कम ऊँचा शिखर, blue बहुत ऊँचा शिखर, coral नीचे सपाट रेखा और purple बाईं ओर नकारात्मक दबाव पर शिखर दिखाता है।"
+    },
+    "caption": {
+      "en": "The five classic Jerger curves at 226 Hz: Type A (teal), As (amber), Ad (blue), B (coral) and C (purple).",
+      "hi": "226 Hz पर पाँच Jerger आकृतियाँ: टाइप A (teal), As (amber), Ad (blue), B (coral) और C (purple)।"
+    },
+    "credit": "Original diagram, Otos (MAIKNOWLEDGE LLP)",
+    "hotspots": [
+      {
+        "x": 0.567,
+        "y": 0.42,
+        "label": {
+          "en": "Type A (normal)",
+          "hi": "टाइप A (सामान्य)"
+        },
+        "note": {
+          "en": "Normal peak near 0 daPa and normal admittance (adult 0.3 to 1.6 mL). Seen in normal ears and sensorineural hearing loss.",
+          "hi": "0 daPa के पास सामान्य शिखर और सामान्य एडमिटेंस (वयस्क 0.3 से 1.6 mL)। सामान्य कान और SNHL दोनों में मिलता है।"
+        }
+      },
+      {
+        "x": 0.567,
+        "y": 0.673,
+        "label": {
+          "en": "Type As (shallow)",
+          "hi": "टाइप As (कम ऊँचा)"
+        },
+        "note": {
+          "en": "Peak pressure normal, low height (< 0.3 mL adult). Stiff system: otosclerosis, tympanosclerosis or malleus fixation.",
+          "hi": "सामान्य दबाव पर कम ऊँचाई (< 0.3 mL वयस्क)। सख़्त मध्य कान: otosclerosis, tympanosclerosis या malleus fixation।"
+        }
+      },
+      {
+        "x": 0.567,
+        "y": 0.16,
+        "label": {
+          "en": "Type Ad (deep)",
+          "hi": "टाइप Ad (बहुत ऊँचा)"
+        },
+        "note": {
+          "en": "Peak pressure normal, tall height (> 1.6 mL adult). Floppy system: ossicular discontinuity or thin monomeric scar.",
+          "hi": "सामान्य दबाव पर बहुत ऊँचाई (> 1.6 mL वयस्क)। ढीला मध्य कान: अस्थिका टूटना या पतला झिल्लीदार निशान।"
+        }
+      },
+      {
+        "x": 0.767,
+        "y": 0.793,
+        "label": {
+          "en": "Type B (flat)",
+          "hi": "टाइप B (सपाट)"
+        },
+        "note": {
+          "en": "No peak at all. ALWAYS read ECV next: normal ECV = glue ear/fluid; high ECV = perforation or patent grommet; low ECV = wax or probe on wall.",
+          "hi": "कोई शिखर नहीं। तुरंत ECV देखें: सामान्य ECV = glue ear/द्रव; उच्च ECV = छेद या खुला grommet; कम ECV = मैल या दीवार से सटा प्रोब।"
+        }
+      },
+      {
+        "x": 0.325,
+        "y": 0.433,
+        "label": {
+          "en": "Type C (negative peak)",
+          "hi": "टाइप C (नकारात्मक शिखर)"
+        },
+        "note": {
+          "en": "Normal peak height shifted left below -100 daPa (adults). Points to Eustachian tube dysfunction or early/resolving OME.",
+          "hi": "सामान्य ऊँचाई पर शिखर बाईं ओर -100 daPa से नीचे। Eustachian tube खराबी या शुरुआती/ठीक होता OME बताता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "A rubber probe seals the ear canal, plays a 226 Hz tone, sweeps pressure from +200 to -400 daPa and measures sound reflected back. The eardrum moves most freely when canal pressure equals middle-ear pressure.",
+        "hi": "रबर प्रोब नली को सील करके 226 Hz टोन देता है और दबाव +200 से -400 daPa तक बदलता है। जब नली का दबाव मध्य कान के बराबर होता है तो पर्दा सबसे अधिक हिलता है।"
+      },
+      {
+        "en": "In infants under 6 months, soft cartilaginous ear canals invalidate 226 Hz results. Always use a 1000 Hz probe tone in young infants.",
+        "hi": "6 महीने से छोटे शिशुओं में कोमल उपास्थि नली के कारण 226 Hz ग़लत नतीजा देता है। उनमें हमेशा 1000 Hz प्रोब टोन प्रयोग करें।"
+      },
+      {
+        "en": "Remember adult 226 Hz norms: ear-canal volume (ECV) 0.9 to 2.0 mL, [[en1-compliance]] 0.3 to 1.6 mL, and peak pressure -50 to +50 daPa (many clinics accept down to -100 daPa).",
+        "hi": "वयस्क 226 Hz सामान्य मान याद रखें: ECV 0.9 से 2.0 mL, [[en1-compliance]] 0.3 से 1.6 mL, और पीक दबाव -50 से +50 daPa (-100 daPa तक अक्सर स्वीकार्य)।"
+      },
+      {
+        "en": "Type A (normal bell) tells you the middle ear works mechanically. A patient with severe SNHL still has a Type A curve.",
+        "hi": "टाइप A बताता है कि मध्य कान यांत्रिक रूप से ठीक है। गंभीर सेंसोरीन्यूरल बहरेपन में भी टाइप A वक्र ही मिलता है।"
+      },
+      {
+        "en": "A Type B flat curve has three completely different causes, separated by ECV. Normal ECV points to effusion (OME) or haemotympanum; high ECV (> 2.0 mL adult) points to a perforation or patent grommet; low ECV (< 0.9 mL adult) points to wax or a probe pressed against the canal wall.",
+        "hi": "सपाट टाइप B के तीन बिल्कुल अलग कारण हैं जिन्हें ECV अलग करता है। सामान्य ECV = द्रव (OME) या haemotympanum; उच्च ECV (> 2.0 mL वयस्क) = छेद या खुला grommet; कम ECV (< 0.9 mL वयस्क) = मैल या दीवार से टकराता प्रोब।"
+      },
+      {
+        "en": "Read Type As (shallow: otosclerosis, fixation), Type Ad (hypermobile: ossicular break or monomeric scar) and Type C (negative peak: Eustachian tube dysfunction) alongside otoscopy and the audiogram.",
+        "hi": "टाइप As (कम ऊँचा: otosclerosis), टाइप Ad (बहुत ऊँचा: अस्थिका टूटना या पतला निशान) और टाइप C (नकारात्मक शिखर: Eustachian tube खराबी) को हमेशा ओटोस्कोपी और ऑडियोग्राम के साथ पढ़ें।"
+      }
+    ],
+    "analogy": {
+      "en": "Think of tapping a drum while matching the pressure inside and outside: when pressures balance, the drum rings loudest (the peak). If the room behind is full of water, it stays flat (Type B).",
+      "hi": "ढोल पर दोनों ओर बराबर दबाव हो तो वह सबसे साफ़ बजता है (शिखर)। अगर उसके पीछे पानी भरा हो तो आवाज़ सपाट हो जाती है (टाइप B)।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Never report 'Type B' alone: always write the ECV beside it so fluid is not confused with a perforation or blocked probe.",
+      "hi": "केवल 'टाइप B' कभी न लिखें: हमेशा साथ में ECV लिखें ताकि द्रव, छेद और बंद प्रोब अलग पहचाने जा सकें।"
+    },
+    {
+      "en": "A Type A tympanogram in a child with a large low-frequency conductive gap makes you consider a third-window lesion (SCDS) or congenital fixation rather than glue ear.",
+      "hi": "निचली आवृत्ति के कंडक्टिव गैप के साथ टाइप A वक्र मिले तो glue ear के बजाय third-window lesion (SCDS) या जन्मजात अस्थिका जकड़न सोचें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Match five clinic tympanograms to their otoscopy pictures (normal drum, OME, grommet, perforation, otosclerosis) before checking the report.",
+      "hi": "रिपोर्ट देखने से पहले क्लिनिक के पाँच टिम्पेनोग्राम को उनकी ओटोस्कोपी तस्वीरों से मिलाकर देखें।"
+    },
+    {
+      "en": "Practise explaining to a parent why a flat curve with normal ECV means fluid behind the drum, not a hole.",
+      "hi": "माता-पिता को सरल भाषा में समझाएँ कि सामान्य ECV के साथ सपाट वक्र का मतलब पर्दे के पीछे पानी है, छेद नहीं।"
+    }
+  ],
+  "remember": {
+    "en": "Type B + normal ECV = effusion; Type B + high ECV = perforation or patent grommet; Type B + low ECV = wax or probe on wall. Under 6 months, use 1000 Hz.",
+    "hi": "टाइप B + सामान्य ECV = द्रव (effusion); उच्च ECV = छेद या खुला grommet; कम ECV = मैल या बंद प्रोब। 6 महीने से कम उम्र में 1000 Hz प्रोब।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "An adult has a flat Type B tympanogram with an ear-canal volume of 3.4 mL. What is the most likely explanation?",
+        "hi": "एक वयस्क का टिम्पेनोग्राम सपाट टाइप B है और ECV 3.4 mL है। सबसे संभावित कारण क्या है?"
+      },
+      "o": [
+        {
+          "en": "Impacted ear wax in canal",
+          "hi": "नली में जमा हुआ मैल"
+        },
+        {
+          "en": "Middle-ear serous effusion",
+          "hi": "मध्य कान में भरा द्रव"
+        },
+        {
+          "en": "Tympanic perforation or grommet",
+          "hi": "पर्दे में छेद या खुला grommet"
+        },
+        {
+          "en": "Otosclerosis fixing the stapes",
+          "hi": "Otosclerosis से जकड़ा stapes"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "An ECV above 2.0 mL in an adult means the probe is measuring both the canal and the open middle-ear space through a perforation or patent grommet. Middle-ear effusion gives a flat curve with a normal ECV (0.9 to 2.0 mL), not a high volume.",
+        "hi": "वयस्क में 2.0 mL से अधिक ECV बताता है कि छेद या खुले grommet के कारण प्रोब मध्य कान की खाली जगह को भी नाप रहा है। द्रव में ECV सामान्य रहता है, बढ़ा हुआ नहीं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which probe-tone frequency should be used for tympanometry in a 3-month-old infant?",
+        "hi": "3 महीने के शिशु की टिम्पेनोमेट्री के लिए कौन-सी प्रोब टोन आवृत्ति इस्तेमाल करनी चाहिए?"
+      },
+      "o": [
+        {
+          "en": "226 Hz probe tone",
+          "hi": "226 Hz प्रोब टोन"
+        },
+        {
+          "en": "512 Hz probe tone",
+          "hi": "512 Hz प्रोब टोन"
+        },
+        {
+          "en": "1000 Hz probe tone",
+          "hi": "1000 Hz प्रोब टोन"
+        },
+        {
+          "en": "4000 Hz probe tone",
+          "hi": "4000 Hz प्रोब टोन"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Infants under 6 months have compliant cartilaginous ear canals that distort 226 Hz readings, so guidelines specify a 1000 Hz probe tone. Using 226 Hz here risks false normal curves over real fluid.",
+        "hi": "6 महीने से कम के शिशुओं की कोमल नली 226 Hz रीडिंग खराब कर देती है, इसलिए 1000 Hz प्रोब टोन जरूरी है। यहाँ 226 Hz से द्रव होते हुए भी झूठा सामान्य ग्राफ़ मिल सकता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "What tympanogram type classically matches ossicular chain discontinuity with an intact eardrum?",
+        "hi": "सही पर्दे के पीछे अस्थिका श्रृंखला टूटने (ossicular discontinuity) पर कौन-सा टिम्पेनोग्राम मिलता है?"
+      },
+      "o": [
+        {
+          "en": "Type As shallow peak",
+          "hi": "टाइप As कम ऊँचा शिखर"
+        },
+        {
+          "en": "Type Ad tall deep peak",
+          "hi": "टाइप Ad बहुत ऊँचा शिखर"
+        },
+        {
+          "en": "Type B with normal ECV",
+          "hi": "सामान्य ECV के साथ टाइप B"
+        },
+        {
+          "en": "Type C shifted negative",
+          "hi": "नकारात्मक ओर खिसका टाइप C"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "A disconnected ossicular chain removes stiffness, making the eardrum hypermobile and creating a tall Type Ad peak (> 1.6 mL in adults). Type As is the opposite: stiff fixation such as otosclerosis.",
+        "hi": "टूटी अस्थिका श्रृंखला से कठोरता ख़त्म हो जाती है, जिससे पर्दा अधिक हिलता है और बहुत ऊँचा टाइप Ad शिखर (> 1.6 mL वयस्क) मिलता है। टाइप As उलटा (जकड़न) दिखाता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "hearing-tests"
+  },
+  "glossary": [
+    "en1-compliance"
+  ],
+  "sources": [
+    "Jerger J. Clinical experience with impedance audiometry. Arch Otolaryngol 1970;92:311-324.",
+    "British Society of Audiology. Tympanometry and Acoustic Reflex Thresholds guidance portal (https://www.thebsa.org.uk/resources/).",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (impedance audiometry)."
+  ]
+}

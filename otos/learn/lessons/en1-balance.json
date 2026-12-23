@@ -1,0 +1,259 @@
+{
+  "id": "en1-balance",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Ewald's second law for horizontal canal (ampullopetal excites, ampullofugal inhibits) vs vertical canals (ampullofugal excites)",
+      "Utricle horizontal linear acceleration / tilt vs saccule vertical linear acceleration / gravity",
+      "VOR keeps retinal image stable during rapid head turns; horizontal canal caloric low-frequency range ~0.002 to 0.004 Hz"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Inner ear balance: canals, otoliths and eye reflexes",
+    "hi": "भीतरी कान का संतुलन: नलिकाएँ, otolith और नेत्र रिफ्लेक्स"
+  },
+  "idea": {
+    "en": "Three semicircular canals detect head rotation and two otolith organs detect gravity and linear acceleration. Together with vision and joint sense, they keep your gaze steady when you move.",
+    "hi": "तीन अर्धवृत्ताकार नलिकाएँ सिर का घूमना और दो otolith अंग गुरुत्वाकर्षण व सीधी गति महसूस करते हैं। दृष्टि और जोड़ों की समझ के साथ ये चलते समय नज़र स्थिर रखते हैं।"
+  },
+  "see": {
+    "img": "learn/media/en1-balance.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Cutaway of a semicircular canal ampulla showing endolymph flowing toward the gelatinous cupula, hair cells along the crista ampullaris and vestibular nerve fibres exiting below.",
+      "hi": "अर्धवृत्ताकार नलिका के ampulla का चित्र जिसमें endolymph का प्रवाह, gelatinous cupula, crista ampullaris की हेयर सेल और नीचे से निकलते वेस्टिबुलर नर्व फाइबर दिख रहे हैं।"
+    },
+    "caption": {
+      "en": "When the head turns, inertia lags the endolymph behind, bending the cupula and changing vestibular nerve firing.",
+      "hi": "सिर घूमते ही जड़त्व के कारण endolymph पीछे रह जाता है, जिससे cupula मुड़ता है और तंत्रिका संकेत बदलते हैं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.28,
+        "y": 0.62,
+        "label": {
+          "en": "Endolymph in canal lumen",
+          "hi": "नलिका में एंडोलिम्फ (endolymph)"
+        },
+        "note": {
+          "en": "Fluid lags behind sudden head rotation by inertia, creating relative flow opposite the direction of head turn.",
+          "hi": "अचानक सिर घूमने पर द्रव जड़त्व से पीछे रह जाता है, जिससे सिर के विपरीत दिशा में सापेक्ष प्रवाह बनता है।"
+        }
+      },
+      {
+        "x": 0.46,
+        "y": 0.69,
+        "label": {
+          "en": "Direction of flow",
+          "hi": "प्रवाह की दिशा"
+        },
+        "note": {
+          "en": "Flow toward the ampulla (ampullopetal) excites the horizontal canal; flow away (ampullofugal) excites the vertical canals.",
+          "hi": "Ampulla की ओर प्रवाह (ampullopetal) क्षैतिज नलिका को उत्तेजित करता है; दूर का प्रवाह (ampullofugal) खड़ी नलिकाओं को उत्तेजित करता है।"
+        }
+      },
+      {
+        "x": 0.67,
+        "y": 0.43,
+        "label": {
+          "en": "Cupula",
+          "hi": "क्युपुला (cupula)"
+        },
+        "note": {
+          "en": "Flexible gelatinous barrier sealing the ampulla. Normally has the same density as endolymph, so gravity alone does not move it.",
+          "hi": "Ampulla को सील करने वाली लचीली जेल झिल्ली। इसका घनत्व endolymph जितना ही होता है, इसलिए अकेले गुरुत्व इसे नहीं हिलाता।"
+        }
+      },
+      {
+        "x": 0.65,
+        "y": 0.63,
+        "label": {
+          "en": "Hair cells (crista)",
+          "hi": "हेयर सेल (crista ampullaris)"
+        },
+        "note": {
+          "en": "Each cell carries one tall kinocilium and many stereocilia. Bending toward the kinocilium depolarises the cell and raises firing rate.",
+          "hi": "हर कोशिका में एक लंबा kinocilium और कई stereocilia होते हैं। Kinocilium की ओर मुड़ने से तंत्रिका संकेत बढ़ते हैं।"
+        }
+      },
+      {
+        "x": 0.84,
+        "y": 0.82,
+        "label": {
+          "en": "Vestibular nerve fibres",
+          "hi": "वेस्टिबुलर नर्व तंतु"
+        },
+        "note": {
+          "en": "Carry resting baseline firing even when still. One side rises while the opposite side drops during any head turn.",
+          "hi": "स्थिर रहने पर भी इनमें नियमित संकेत चलते हैं। सिर घूमने पर एक कान में संकेत बढ़ते और दूसरे में घटते हैं।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Balance combines three inputs: the inner-ear vestibular apparatus, vision and proprioception from neck and limb joints. Losing one can be compensated; losing two leaves unsteadiness, especially in the dark.",
+        "hi": "संतुलन तीन स्रोतों से चलता है: भीतरी कान का वेस्टिबुलर तंत्र, दृष्टि और गर्दन व जोड़ों की स्थिति-बोध (proprioception)। एक खराब होने पर बाकी संभाल लेते हैं; दो गए तो अँधेरे में लड़खड़ाहट बढ़ती है।"
+      },
+      {
+        "en": "Three semicircular canals sit roughly at right angles: horizontal (lateral), posterior and superior (anterior). They work in push-pull pairs across the two ears (right/left horizontal, right anterior/left posterior, left anterior/right posterior).",
+        "hi": "तीन अर्धवृत्ताकार नलिकाएँ लगभग समकोण पर होती हैं: क्षैतिज (horizontal), पिछली (posterior) और ऊपरी (anterior)। ये दोनों कानों के बीच जोड़ों में काम करती हैं (RALP, LARP और दोनों horizontal)।"
+      },
+      {
+        "en": "Turning the head right pushes [[en1-endolymph]] toward the right ampulla and away from the left. Right horizontal nerve firing rises while left drops, telling the brainstem which way the head turned.",
+        "hi": "सिर दाएँ घुमाने पर [[en1-endolymph]] दाएँ ampulla की ओर और बाएँ से दूर बहता है। दाएँ कान के संकेत बढ़ते हैं और बाएँ के घटते हैं, जिससे दिमाग़ दिशा समझता है।"
+      },
+      {
+        "en": "The vestibulo-ocular reflex (VOR) moves the eyes at the exact speed of the head turn, in the opposite direction. That keeps vision sharp while walking or turning quickly.",
+        "hi": "वेस्टिबुलो-ऑक्युलर रिफ्लेक्स (VOR) सिर घूमने की ठीक उसी गति से आँखों को विपरीत दिशा में घुमाता है। इससे चलते या सिर मोड़ते समय तस्वीर स्थिर रहती है।"
+      },
+      {
+        "en": "The utricle and saccule (otolith organs) hold heavy calcium carbonate crystals (otoconia) over a gelatinous macula. The utricle senses horizontal acceleration (car braking); the saccule senses vertical acceleration (lift starting).",
+        "hi": "Utricle और saccule (otolith अंग) में भारी कैल्शियम कार्बोनेट कण (otoconia) होते हैं। Utricle क्षैतिज गति (गाड़ी का ब्रेक) और saccule खड़ी गति (लिफ़्ट चलना) महसूस करता है।"
+      },
+      {
+        "en": "Acute loss on one side mimics a continuous head turn toward the healthy ear. The eyes drift slowly toward the damaged ear, then snap back quickly toward the healthy ear (nystagmus named by its fast phase, from the patient's point of view).",
+        "hi": "एक कान का अचानक काम बंद होना दिमाग़ को स्वस्थ कान की ओर लगातार घूमने जैसा लगता है। आँखें धीरे-धीरे खराब कान की ओर जाती हैं और तेज़ी से स्वस्थ कान की ओर लौटती हैं (nystagmus का नाम तेज़ हिस्से से, मरीज़ के दृष्टिकोण से रखा जाता है)।"
+      }
+    ],
+    "analogy": {
+      "en": "A semicircular canal is like a cup of tea rotated quickly: the tea lags behind the mug. An otolith organ is like a weight on a jelly shelf that slides when the shelf accelerates or tilts.",
+      "hi": "अर्धवृत्ताकार नलिका एक घुमाए गए चाय के कप जैसी है: कप घूमता है पर चाय पीछे रह जाती है। Otolith अंग जेली पर रखे भार जैसा है जो झुकने या गति बदलने पर फिसलता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "In unilateral peripheral loss (for example right vestibular neuritis), spontaneous nystagmus beats away from the bad ear and grows stronger when looking toward the fast phase (Alexander's law), never reversing direction.",
+      "hi": "एकतरफ़ा बाहरी कान की बीमारी (जैसे दाएँ vestibular neuritis) में nystagmus खराब कान से दूर की ओर चलता है और तेज़ हिस्से की ओर देखने पर बढ़ता है (Alexander's law), पर दिशा कभी नहीं पलटता।"
+    },
+    {
+      "en": "Always name nystagmus by its fast phase from the patient's point of view, never clockwise or anticlockwise.",
+      "hi": "Nystagmus का नाम हमेशा मरीज़ के दृष्टिकोण से उसके तेज़ हिस्से (fast phase) की दिशा पर रखें, घड़ी की दिशा में नहीं।"
+    },
+    {
+      "en": "Patients with severe bilateral vestibulopathy report oscillopsia: the world appears to bounce whenever they walk or nod.",
+      "hi": "दोनों कानों के गंभीर वेस्टिबुलर नुकसान में oscillopsia होता है: चलते या सिर हिलाते समय सामने की दुनिया हिलती हुई दिखती है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Practise the bedside head impulse test on a colleague (with gentle, small 10 to 20 degree horizontal turns) while watching for catch-up saccades.",
+      "hi": "किसी साथी पर हल्के 10 से 20 डिग्री के क्षैतिज घुमाव से head impulse test का अभ्यास करें और catch-up saccade देखना सीखें।"
+    },
+    {
+      "en": "Write down COWS (cold opposite, warm same) beside a sketch of horizontal canal endolymph flow.",
+      "hi": "क्षैतिज नलिका में endolymph प्रवाह के चित्र के बगल में COWS (cold opposite, warm same) लिखकर अभ्यास करें।"
+    }
+  ],
+  "remember": {
+    "en": "Canals sense rotation, utricle senses horizontal linear motion, saccule senses vertical motion; VOR keeps gaze steady; peripheral nystagmus beats away from the damaged ear and never changes direction.",
+    "hi": "नलिकाएँ घूमना, utricle क्षैतिज सीधी गति और saccule खड़ी गति पहचानते हैं; VOR दृष्टि स्थिर रखता है; परिधीय nystagmus खराब कान से दूर जाता है और दिशा नहीं पलटता।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which vestibular structure mainly detects vertical linear acceleration, such as starting inside a lift?",
+        "hi": "लिफ़्ट शुरू होने जैसी खड़ी सीधी गति (vertical linear acceleration) को मुख्यतः कौन-सा अंग पहचानता है?"
+      },
+      "o": [
+        {
+          "en": "The horizontal semicircular canal",
+          "hi": "क्षैतिज अर्धवृत्ताकार नलिका"
+        },
+        {
+          "en": "The utricle macula",
+          "hi": "Utricle का macula"
+        },
+        {
+          "en": "The saccule macula",
+          "hi": "Saccule का macula"
+        },
+        {
+          "en": "The posterior canal ampulla",
+          "hi": "पोस्टीरियर नलिका का ampulla"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "The saccule macula sits vertically and responds to vertical linear acceleration and gravity. The utricle macula lies roughly horizontally and detects horizontal linear motion such as car braking.",
+        "hi": "Saccule का macula खड़ा स्थित होता है और ऊर्ध्वाधर सीधी गति व गुरुत्व को पकड़ता है। Utricle क्षैतिज गति (जैसे गाड़ी का ब्रेक) के लिए होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "During right vestibular neuritis, which way does the fast phase of spontaneous nystagmus beat from the patient's view?",
+        "hi": "दाएँ vestibular neuritis में मरीज़ के दृष्टिकोण से nystagmus का तेज़ हिस्सा (fast phase) किस ओर जाता है?"
+      },
+      "o": [
+        {
+          "en": "Toward the patient's right",
+          "hi": "मरीज़ के दाएँ ओर"
+        },
+        {
+          "en": "Toward the patient's left",
+          "hi": "मरीज़ के बाएँ ओर"
+        },
+        {
+          "en": "Purely straight downwards",
+          "hi": "सीधा नीचे की ओर"
+        },
+        {
+          "en": "Alternates with left and right gaze",
+          "hi": "देखने की दिशा के साथ बदलता है"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Loss of right resting tone mimics turning left, so the slow drift goes right (damaged side) and the corrective fast phase beats left (healthy side). Direction-changing gaze-evoked nystagmus signals a central lesion.",
+        "hi": "दायाँ संकेत घटने से आँखें धीरे दाएँ (खराब कान) जाती हैं और तेज़ वापसी बाएँ (स्वस्थ कान) होती है। दिशा बदलने वाला nystagmus केंद्रीय (central) खराबी का संकेत है।"
+      }
+    },
+    {
+      "q": {
+        "en": "In the horizontal semicircular canal, which endolymph flow excites the hair cells?",
+        "hi": "क्षैतिज अर्धवृत्ताकार नलिका में endolymph का कौन-सा प्रवाह हेयर सेल को उत्तेजित करता है?"
+      },
+      "o": [
+        {
+          "en": "Flow toward the ampulla",
+          "hi": "Ampulla की ओर प्रवाह"
+        },
+        {
+          "en": "Flow away from the ampulla",
+          "hi": "Ampulla से दूर प्रवाह"
+        },
+        {
+          "en": "Equal flow in both directions",
+          "hi": "दोनों दिशाओं में बराबर प्रवाह"
+        },
+        {
+          "en": "No flow during rapid turning",
+          "hi": "तेज़ घुमाव में प्रवाह न होना"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "By Ewald's second law, ampullopetal flow (toward the ampulla and utricle) excites the horizontal canal. Ampullofugal flow (away from the ampulla) excites the posterior and anterior vertical canals instead.",
+        "hi": "Ewald के दूसरे नियम के अनुसार क्षैतिज नलिका में ampulla की ओर प्रवाह (ampullopetal) उत्तेजना देता है। खड़ी नलिकाओं में इसके उलट ampulla से दूर प्रवाह उत्तेजना देता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "vertigo-vestibular"
+  },
+  "glossary": [
+    "en1-endolymph"
+  ],
+  "sources": [
+    "Eggers SDZ, et al. Classification of vestibular signs and examination techniques: nystagmus and nystagmus-like movements (Barany Society, J Vestib Res 2019, https://doi.org/10.3233/VES-190658).",
+    "Strupp M, et al. Acute unilateral vestibulopathy/vestibular neuritis diagnostic criteria (Barany Society, J Vestib Res 2022, https://pmc.ncbi.nlm.nih.gov/articles/PMC9661346/).",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (vestibular physiology)."
+  ]
+}

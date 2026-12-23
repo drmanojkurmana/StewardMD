@@ -48,6 +48,7 @@ local `www/` bundle, calling `stewardmd.in/api/*`). Buildless PWA (ES5 IIFEs, `?
 - [[Text Highlights]] - highlight and bold text while reading, in PrepNucleus Learn and the KB disease reader (flag `smd_hl`, default ON)
 - [[Ophthalmós]] — eye-imaging clinic trainer (OCT, disc, DR grading, ROP, case conference); flag
   `smd_ophthalmos` default ON (kill switch "0"): clinics, 3,035-question bank, notes, retinoscopy and neuro simulators, calculators; images on R2; content ai_drafted pending sign-off
+- [[Otós]]: Ear, Nose and Throat with Hearing, Vertigo, Ear and Scope labs; flag `smd_otos` default ON, free; content ai_drafted pending ENT review
 - [[Tokós]]: OBGYN CTG reading trainer (12 real CTU-UHB traces, FIGO checklist, calipers); flag `smd_tokos` default OFF; content ai_drafted pending obstetrician review
 - [[Endoscopy Lab]]: drawn OGD and colonoscopy simulator (steer, photo set, Forrest, LA, Paris, Boston); flag `smd_endolab` default ON; content ai_drafted
 - [[PrepNucleus]]: exam question bank (NEET-PG / INI-CET, NEET-SS, USMLE), about 1,750 modules, FSRS; flag `smd_prep` default OFF

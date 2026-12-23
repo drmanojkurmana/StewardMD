@@ -1,0 +1,252 @@
+{
+  "id": "en6-larynx-cancer",
+  "unit": "en6",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Laryngeal subsite lymphatics: glottis sparse, supraglottis rich bilateral levels II/III/IV, subglottis paratracheal/pretracheal level VI",
+      "Glottic T staging simplified: T1 limited to vocal folds with normal mobility, T2 extends to supraglottis/subglottis and/or impaired mobility, T3 fixed vocal fold (or pre-epiglottic/paraglottic/inner cortex thyroid cartilage invasion), T4a through outer cortex of thyroid cartilage or extralaryngeal tissue",
+      "NICE NG12 urgent 2-week suspected cancer referral for unexplained persistent hoarseness aged 45 and over"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Laryngeal carcinoma",
+    "hi": "लैरिंक्स का कैंसर (laryngeal carcinoma)"
+  },
+  "idea": {
+    "en": "Glottic cancer changes the voice early and rarely spreads to nodes early because the vocal folds have almost no lymphatics. Supraglottic cancer stays quiet longer and often presents with neck nodes or swallowing pain.",
+    "hi": "ग्लॉटिक कैंसर शुरू में ही आवाज़ बदल देता है और बहुत कम लिम्फ़ेटिक्स के कारण देर से नोड्स में फैलता है। सुप्राग्लॉटिक कैंसर लंबे समय तक शांत रहकर अक्सर गर्दन की गाँठ या निगलने में दर्द के साथ सामने आता है।"
+  },
+  "see": {
+    "img": "learn/media/en6-larynx-cancer.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Laryngoscopy view displaying an ulcerated white-and-red glottic squamous cell carcinoma on one vocal fold beside a smooth pale opposite true vocal fold, framed by the epiglottis and arytenoids, with a brief note summarising T1, T2 and T3 cord mobility.",
+      "hi": "लैरिंजोस्कोपी दृश्य जिसमें एक स्वर रज्जु पर छालेदार सफ़ेद-लाल ग्लॉटिक स्क्वैमस सेल कार्सिनोमा और दूसरी ओर चिकना सामान्य स्वर रज्जु दिख रहा है, चारों ओर एपिग्लॉटिस और एरीटेनॉइड हैं, और T1, T2 व T3 गतिशीलता का संक्षिप्त नोट है।"
+    },
+    "caption": {
+      "en": "Ulcerated glottic squamous cell carcinoma compared with a smooth contralateral true vocal fold; cord mobility separates T1 (normal), T2 (impaired) and T3 (fixed).",
+      "hi": "छालेदार ग्लॉटिक स्क्वैमस सेल कार्सिनोमा बनाम चिकना दूसरा स्वर रज्जु; गतिशीलता से T1 (सामान्य), T2 (कम) और T3 (स्थिर) तय होते हैं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.4,
+        "y": 0.5,
+        "label": {
+          "en": "Glottic carcinoma",
+          "hi": "ग्लॉटिक कार्सिनोमा (glottic carcinoma)"
+        },
+        "note": {
+          "en": "Irregular ulcerated friable mass on the vocal fold. Needs direct microlaryngoscopy and biopsy under general anaesthesia to confirm histology.",
+          "hi": "स्वर रज्जु पर खुरदरी, छालेदार गाँठ। हिस्टोलॉजी पुष्टि के लिए जनरल एनेस्थीसिया में डायरेक्ट माइक्रोलैरिंजोस्कोपी और बायोप्सी ज़रूरी है।"
+        }
+      },
+      {
+        "x": 0.59,
+        "y": 0.5,
+        "label": {
+          "en": "True vocal fold",
+          "hi": "सच्चा स्वर रज्जु (true vocal fold)"
+        },
+        "note": {
+          "en": "Smooth white vibrating edge with sparse lymphatic drainage, explaining early hoarseness and rare early nodal spread.",
+          "hi": "चिकना सफ़ेद कंपन वाला किनारा जहाँ लिम्फ़ेटिक्स बहुत कम हैं; इसलिए आवाज़ जल्दी बदलती है पर नोड फैलाव देर से होता है।"
+        }
+      },
+      {
+        "x": 0.47,
+        "y": 0.21,
+        "label": {
+          "en": "Epiglottis",
+          "hi": "एपिग्लॉटिस (epiglottis)"
+        },
+        "note": {
+          "en": "Part of the supraglottis, which has rich bilateral lymphatic drainage to Levels II, III and IV.",
+          "hi": "सुप्राग्लॉटिस का हिस्सा, जिसका दोनों ओर स्तर II, III और IV में समृद्ध लिम्फ़ैटिक ड्रेनेज होता है।"
+        }
+      },
+      {
+        "x": 0.62,
+        "y": 0.82,
+        "label": {
+          "en": "Arytenoid region",
+          "hi": "एरीटेनॉइड क्षेत्र (arytenoid)"
+        },
+        "note": {
+          "en": "Posterior laryngeal cartilages. Involvement or deep muscle invasion fixes the vocal fold, upstaging the tumour to at least T3.",
+          "hi": "पिछले लैरिंजियल कार्टिलेज। इनमें या गहरी मांसपेशी में फैलाव से रज्जु स्थिर (fixed) हो जाती है और स्टेज कम से कम T3 हो जाती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Tobacco smoking and heavy alcohol act synergistically to drive over 95% of laryngeal squamous cell carcinomas. Occupational asbestos or wood dust exposure and persistent reflux/dysplasia contribute less often.",
+        "hi": "तंबाकू धूम्रपान और भारी शराब मिलकर 95% से अधिक लैरिंजियल स्क्वैमस सेल कार्सिनोमा का कारण बनते हैं। कार्यस्थल की धूल/एस्बेस्टस और लगातार डिस्प्लेसिया कम आम कारण हैं।"
+      },
+      {
+        "en": "Presentation matches the subsite: glottic cancer (commonest) causes early persistent hoarseness and carries very low early nodal spread; supraglottic cancer presents later with muffled voice, dysphagia, unilateral ear pain or neck nodes (rich bilateral [[neck-levels]] II to IV); subglottic cancer (rarest) presents late with stridor and spreads to Level VI.",
+        "hi": "लक्षण भाग के अनुसार होते हैं: ग्लॉटिक (सबसे आम) शुरू में बैठी आवाज़ देता है और नोड फैलाव कम होता है; सुप्राग्लॉटिक देर से दबी आवाज़, निगलने में दर्द, कान दर्द या गर्दन के नोड (दोनों ओर [[neck-levels]] II से IV) देता है; सबग्लॉटिक (दुर्लभ) देर से स्ट्राइडर देता है और स्तर VI में फैलता है।"
+      },
+      {
+        "en": "Arrange an urgent 2-week suspected cancer referral for unexplained persistent hoarseness in anyone aged 45 or over, or earlier with stridor, dysphagia, haemoptysis or a neck lump. Stridor requires same-day hospital assessment, never a routine clinic wait.",
+        "hi": "45 वर्ष या अधिक उम्र में अज्ञात लगातार बैठी आवाज़ के लिए 2 सप्ताह के भीतर रेफ़रल भेजें; स्ट्राइडर, निगलने में कठिनाई, खून की खाँसी या गर्दन गाँठ पर पहले भेजें। स्ट्राइडर होने पर उसी दिन अस्पताल में दिखाएँ।"
+      },
+      {
+        "en": "Assessment combines flexible nasendoscopy (recording lesion site and vocal fold mobility), contrast CT of neck and chest (cartilage invasion, nodes, lung second primaries) and examination under anaesthesia with direct microlaryngoscopy and biopsy.",
+        "hi": "जाँच में फ़्लेक्सिबल नैसेंडोस्कोपी (घाव की जगह और रज्जु की गति दर्ज करना), गर्दन व छाती का कॉन्ट्रास्ट CT (कार्टिलेज आक्रमण, नोड और फेफड़े का दूसरा कैंसर देखने हेतु) और जनरल एनेस्थीसिया में माइक्रोलैरिंजोस्कोपी बायोप्सी शामिल हैं।"
+      },
+      {
+        "en": "Remember the core glottic T staging rule based on vocal fold mobility: T1 is confined to the vocal fold(s) with normal mobility; T2 extends to supraglottis or subglottis and/or has impaired mobility; T3 fixes the vocal fold (or invades paraglottic space or inner thyroid cartilage cortex); T4a invades through the outer thyroid cartilage cortex or outside the larynx.",
+        "hi": "ग्लॉटिक T स्टेजिंग का मुख्य नियम रज्जु की गति पर है: T1 = केवल स्वर रज्जु तक और सामान्य गति; T2 = सुप्राग्लॉटिस या सबग्लॉटिस तक फैलाव और/या कम गति; T3 = स्थिर (fixed) रज्जु (या पैराग्लॉटिक स्थान/भीतरी थायरॉइड कार्टिलेज आक्रमण); T4a = बाहरी थायरॉइड कार्टिलेज के पार या लैरिंक्स से बाहर फैलाव।"
+      },
+      {
+        "en": "Early disease (T1 to T2) achieves high cure rates with single-modality organ-preserving therapy: either transoral laser microsurgery OR definitive radiotherapy, avoiding unnecessary combined toxicity.",
+        "hi": "शुरुआती रोग (T1 से T2) में एक ही अंग-बचाने वाले इलाज से अच्छी ठीक होने की दर मिलती है: ट्रांसओरल लेज़र माइक्रोसर्जरी या रेडियोथेरेपी।"
+      },
+      {
+        "en": "Advanced disease (T3 to T4) requires multidisciplinary care: chemoradiotherapy can preserve the larynx in selected T3 cases, whereas T4a with cartilage destruction or a non-functional larynx usually needs total laryngectomy plus adjuvant (chemo)radiotherapy. After total laryngectomy, the patient is a permanent neck breather with no airway link to the mouth or nose.",
+        "hi": "उन्नत रोग (T3 से T4) में बहु-विषयक इलाज चाहिए: चुनिंदा T3 मामलों में कीमोरेडियोथेरेपी लैरिंक्स बचा सकती है, जबकि कार्टिलेज नष्ट करने वाले T4a या काम न करने वाले लैरिंक्स में टोटल लैरिंजेक्टॉमी और आगे रेडियो/कीमोरेडियोथेरेपी लगती है। टोटल लैरिंजेक्टॉमी के बाद मरीज़ स्थायी रूप से गर्दन के स्टोमा से साँस लेता है।"
+      }
+    ],
+    "analogy": {
+      "en": "The glottis works like a sealed plastic wrap around the vocal fold: it alerts you instantly when touched (hoarseness) and blocks tumour drainage into the neck early on.",
+      "hi": "ग्लॉटिस एक सीलबंद परत की तरह है: ज़रा-सी गाँठ होने पर आवाज़ तुरंत बदलकर चेतावनी देती है और शुरुआती दौर में गर्दन के नोड्स तक फैलाव को रोकती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A smoker presenting with bilateral Level II neck nodes and mild muffled voice may harbour a silent supraglottic cancer despite relatively late voice change.",
+      "hi": "दोनों ओर स्तर II नोड्स और हल्की दबी आवाज़ वाले धूम्रपान करने वाले में शांत सुप्राग्लॉटिक कैंसर छिपा हो सकता है।"
+    },
+    {
+      "en": "Never perform blind outpatient laryngeal biopsy in a patient with stridor; airway safety comes first and biopsy happens under controlled theatre conditions.",
+      "hi": "स्ट्राइडर वाले मरीज़ में क्लिनिक में बायोप्सी न करें; वायुमार्ग की सुरक्षा पहले है और बायोप्सी सुरक्षित ऑपरेशन थिएटर में होती है।"
+    },
+    {
+      "en": "Patients with laryngeal cancer have a notable risk of a synchronous second primary tumour in the lung, oesophagus or oral cavity.",
+      "hi": "लैरिंक्स कैंसर के मरीज़ों में फेफड़े, ग्रासनली या मुँह में एक साथ दूसरा प्राथमिक कैंसर होने का महत्वपूर्ण जोखिम रहता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "When reviewing a laryngoscopy report, record three items every time: subsite involved, vocal fold mobility (normal, impaired or fixed) and airway patency.",
+      "hi": "हर लैरिंजोस्कोपी रिपोर्ट में तीन चीज़ें दर्ज करें: प्रभावित भाग, स्वर रज्जु की गति (सामान्य, कम या स्थिर) और वायुमार्ग कितना खुला है।"
+    },
+    {
+      "en": "Ask whether a patient with a neck stoma has had a tracheostomy or a total laryngectomy before ever giving mask oxygen.",
+      "hi": "गर्दन के स्टोमा वाले मरीज़ को मास्क ऑक्सीजन देने से पहले हमेशा पता करें कि उसकी ट्रेकियोस्टॉमी हुई है या टोटल लैरिंजेक्टॉमी।"
+    }
+  ],
+  "remember": {
+    "en": "Glottic = early hoarseness, sparse lymphatics; supraglottic = rich bilateral Levels II to IV; fixed vocal fold = at least T3; early T1 to T2 uses single-modality laser or radiotherapy; T4a often needs total laryngectomy.",
+    "hi": "ग्लॉटिक = जल्दी बैठी आवाज़, कम लिम्फ़ेटिक्स; सुप्राग्लॉटिक = समृद्ध दोनों ओर स्तर II से IV; स्थिर रज्जु = कम से कम T3; T1 से T2 में लेज़र या रेडियोथेरेपी; T4a में अक्सर टोटल लैरिंजेक्टॉमी।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Why does early glottic carcinoma carry a much lower rate of cervical lymph node metastasis than supraglottic carcinoma?",
+        "hi": "शुरुआती ग्लॉटिक कार्सिनोमा में सुप्राग्लॉटिक कार्सिनोमा की तुलना में गर्दन के नोड फैलाव की दर बहुत कम क्यों होती है?"
+      },
+      "o": [
+        {
+          "en": "It has sparse lymphatic drainage",
+          "hi": "इसमें लिम्फ़ैटिक ड्रेनेज बहुत कम है"
+        },
+        {
+          "en": "It is usually benign histology",
+          "hi": "यह आमतौर पर सौम्य ऊतक होता है"
+        },
+        {
+          "en": "It grows only into the trachea",
+          "hi": "यह केवल श्वासनली में बढ़ता है"
+        },
+        {
+          "en": "It has no arterial blood supply",
+          "hi": "इसमें कोई धमनी रक्त सप्लाई नहीं"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "The true vocal folds have minimal lymphatic channels, so glottic cancers stay local longer while causing early hoarseness. Both subsites share squamous cell carcinoma histology.",
+        "hi": "सच्चे स्वर रज्जुओं में लिम्फ़ नलियाँ बहुत कम होती हैं, इसलिए ग्लॉटिक कैंसर लंबे समय तक वहीं सीमित रहता है। दोनों भागों में मुख्यतः स्क्वैमस सेल कार्सिनोमा ही होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A glottic squamous carcinoma fixes one vocal fold without eroding through the outer thyroid cartilage cortex. Which T category applies?",
+        "hi": "एक ग्लॉटिक स्क्वैमस कार्सिनोमा बाहरी थायरॉइड कार्टिलेज के पार गए बिना एक स्वर रज्जु को स्थिर कर देता है। कौन-सी T श्रेणी लागू होती है?"
+      },
+      "o": [
+        {
+          "en": "T1 glottic tumour",
+          "hi": "T1 ग्लॉटिक ट्यूमर"
+        },
+        {
+          "en": "T2 glottic tumour",
+          "hi": "T2 ग्लॉटिक ट्यूमर"
+        },
+        {
+          "en": "T3 glottic tumour",
+          "hi": "T3 ग्लॉटिक ट्यूमर"
+        },
+        {
+          "en": "T4 glottic tumour",
+          "hi": "T4 ग्लॉटिक ट्यूमर"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Fixation of the vocal fold defines T3 glottic disease (T2 covers impaired but not fixed mobility). T4a requires invasion through the outer cortex of the thyroid cartilage or into extralaryngeal tissues.",
+        "hi": "स्वर रज्जु का स्थिर (fixed) होना T3 ग्लॉटिक रोग दर्शाता है (T2 में गति कम होती है, पूरी तरह बंद नहीं)। T4a में बाहरी थायरॉइड कार्टिलेज या लैरिंक्स से बाहर फैलाव होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which imaging pair is used to stage laryngeal cancer and check for a synchronous chest primary?",
+        "hi": "लैरिंजियल कैंसर की स्टेजिंग और छाती में दूसरे प्राथमिक ट्यूमर की जाँच के लिए कौन-सी इमेजिंग जोड़ी उपयोग होती है?"
+      },
+      "o": [
+        {
+          "en": "Neck and chest contrast CT",
+          "hi": "गर्दन व छाती का कॉन्ट्रास्ट CT"
+        },
+        {
+          "en": "Plain skull and jaw X-rays",
+          "hi": "खोपड़ी और जबड़े का सादा एक्स-रे"
+        },
+        {
+          "en": "Barium swallow meal study",
+          "hi": "बेरियम स्वॉलो भोजन जाँच"
+        },
+        {
+          "en": "Thyroid ultrasound scan only",
+          "hi": "केवल थायरॉइड अल्ट्रासाउंड जाँच"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Contrast-enhanced CT of the neck and chest maps laryngeal cartilage, nodal levels and synchronous lung primaries or metastases. Ultrasound alone cannot assess cartilage invasion or deep thoracic nodes.",
+        "hi": "गर्दन और छाती का कॉन्ट्रास्ट CT कार्टिलेज, लिम्फ़ नोड स्तर और फेफड़ों में दूसरे कैंसर या मेटास्टेसिस को दिखाता है। केवल अल्ट्रासाउंड से कार्टिलेज या छाती की जाँच नहीं हो सकती।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "larynx-voice"
+  },
+  "glossary": [
+    "neck-levels"
+  ],
+  "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (https://www.nice.org.uk/guidance/ng12).",
+    "Amin MB, Edge S, Greene F, et al. AJCC Cancer Staging Manual, 8th edition (2017): Larynx chapter.",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (Elsevier), Carcinoma of Larynx.",
+    "Watkinson JC, Clarke RW (eds). Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (CRC Press), Laryngeal Tumours."
+  ]
+}

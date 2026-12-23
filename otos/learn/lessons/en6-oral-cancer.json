@@ -1,0 +1,240 @@
+{
+  "id": "en6-oral-cancer",
+  "unit": "en6",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "NICE NG12: unexplained oral ulcer lasting >3 weeks warrants urgent suspected cancer referral; red/red-and-white patches warrant urgent dental/specialist review",
+      "AJCC 8th edition oral cavity T staging DOI thresholds: T1 <=2 cm and DOI <=5 mm; T2 <=2 cm with DOI >5 to <=10 mm OR >2 to <=4 cm with DOI <=10 mm; T3 >2 to <=4 cm with DOI >10 mm OR >4 cm with DOI <=10 mm",
+      "Indian epidemiology context: tobacco (smoked and smokeless/gutkha), areca nut (betel quid), alcohol and oral submucous fibrosis"
+    ]
+  },
+  "competencies": [],
+  "title": {
+    "en": "Oral cavity cancer and premalignant lesions",
+    "hi": "मुँह का कैंसर (oral cancer) और कैंसर-पूर्व घाव"
+  },
+  "idea": {
+    "en": "Any unexplained oral ulcer lasting over 3 weeks needs biopsy to rule out squamous cell carcinoma. In India, tobacco and areca nut drive most cases, and [[doi]] is now built straight into oral cancer T staging.",
+    "hi": "3 सप्ताह से अधिक समय से बना अज्ञात मुँह का छाला स्क्वैमस सेल कार्सिनोमा ख़ारिज करने के लिए बायोप्सी माँगता है। भारत में तंबाकू और सुपारी इसके मुख्य कारण हैं, और अब [[doi]] सीधे इसकी T स्टेजिंग का हिस्सा है।"
+  },
+  "see": {
+    "img": "learn/media/en6-oral-cancer.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Clinical close-up of a protruded tongue showing a non-healing lateral tongue ulcer with a raised indurated margin and an adjacent fiery red erythroplakia patch.",
+      "hi": "बाहर निकली हुई जीभ का क्लोज़-अप चित्र जिसमें किनारे पर न भरने वाला छाला, उभरा और सख़्त किनारा, और उसके पास गहरा लाल एरिथ्रोप्लाकिया धब्बा दिख रहा है।"
+    },
+    "caption": {
+      "en": "Lateral tongue squamous cell carcinoma: non-healing ulcer persisting beyond 3 weeks, indurated everted edge and adjacent erythroplakia.",
+      "hi": "जीभ के किनारे का स्क्वैमस सेल कार्सिनोमा: 3 सप्ताह से न भरने वाला छाला, उभरा सख़्त किनारा और पास में एरिथ्रोप्लाकिया।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.48,
+        "y": 0.54,
+        "label": {
+          "en": "Non-healing ulcer",
+          "hi": "न भरने वाला छाला (non-healing ulcer)"
+        },
+        "note": {
+          "en": "Any unexplained oral ulcer lasting more than 3 weeks requires biopsy from the edge (including normal margin), avoiding dead necrotic centre.",
+          "hi": "3 सप्ताह से अधिक रहने वाले अज्ञात छाले की किनारे से बायोप्सी लें (सामान्य किनारे सहित); बीच के मरे ऊतक से बचें।"
+        }
+      },
+      {
+        "x": 0.58,
+        "y": 0.44,
+        "label": {
+          "en": "Indurated margin",
+          "hi": "सख़्त उभरा किनारा (indurated margin)"
+        },
+        "note": {
+          "en": "Feel with a gloved finger: hardness (induration) underneath the edge strongly predicts invasive squamous cell carcinoma.",
+          "hi": "दस्ताने पहनकर छूएँ: किनारे के नीचे कड़ापन (induration) आक्रामक स्क्वैमस सेल कार्सिनोमा का मजबूत संकेत है।"
+        }
+      },
+      {
+        "x": 0.67,
+        "y": 0.54,
+        "label": {
+          "en": "Erythroplakia patch",
+          "hi": "एरिथ्रोप्लाकिया धब्बा (erythroplakia)"
+        },
+        "note": {
+          "en": "Fiery red patch with much higher risk of severe dysplasia or carcinoma than plain homogeneous white leukoplakia.",
+          "hi": "गहरा लाल धब्बा, जिसमें साधारण सफ़ेद ल्यूकोप्लाकिया की तुलना में गंभीर डिस्प्लेसिया या कैंसर का जोखिम बहुत अधिक होता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Over 90% of oral cavity cancers are squamous cell carcinomas. In India, smokeless tobacco (gutkha, khaini), betel quid with areca nut, smoked tobacco and alcohol account for the majority of cases, making buccal mucosa and lateral tongue the leading sites.",
+        "hi": "मुँह के 90% से अधिक कैंसर स्क्वैमस सेल कार्सिनोमा होते हैं। भारत में धुआँरहित तंबाकू (गुटखा, खैनी), सुपारी वाला पान, धूम्रपान और शराब प्रमुख कारण हैं, इसलिए गाल की अंदरूनी झिल्ली (buccal mucosa) और जीभ का किनारा सबसे आम स्थान हैं।"
+      },
+      {
+        "en": "Know the premalignant red flags: leukoplakia (white patch that cannot be wiped off), [[erythroplakia]] (fiery red patch carrying much higher malignant risk), erythroleukoplakia (speckled red-and-white patch) and oral submucous fibrosis (fibrous bands causing progressive trismus, linked to areca nut).",
+        "hi": "कैंसर-पूर्व चेतावनी पहचानें: ल्यूकोप्लाकिया (न पुछने वाला सफ़ेद धब्बा), [[erythroplakia]] (गहरा लाल धब्बा, कैंसर का अधिक ख़तरा), एरिथ्रोल्यूकोप्लाकिया (लाल-सफ़ेद धब्बा) और ओरल सबम्यूकस फ़ाइब्रोसिस (सुपारी से जुड़ी रेशेदार पट्टियाँ जो जबड़ा जकड़ देती हैं)।"
+      },
+      {
+        "en": "Red flags needing urgent referral: an unexplained oral ulcer lasting more than 3 weeks, a red or red-and-white patch, a firm oral or lip lump, loosening of teeth without gum disease, numbness of the lip/chin, persistent earache with a normal ear, or a neck lump.",
+        "hi": "तुरंत रेफ़रल के लक्षण: 3 सप्ताह से अधिक रहने वाला अज्ञात छाला, लाल या लाल-सफ़ेद धब्बा, मुँह या होंठ की सख़्त गाँठ, बिना मसूड़े की बीमारी के दाँत ढीले होना, होंठ या ठोड़ी सुन्न होना, सामान्य कान के साथ कान दर्द, या गर्दन की गाँठ।"
+      },
+      {
+        "en": "Always palpate the lesion with a gloved finger for induration and fixation, and examine the entire oral cavity plus cervical lymph nodes (Levels I to III are the main first-echelon nodes for oral cavity cancer).",
+        "hi": "हमेशा दस्ताने पहनकर गाँठ का कड़ापन (induration) और जुड़ाव टटोलें, तथा पूरे मुँह के साथ गर्दन के लिम्फ़ नोड्स जाँचें (मुँह के कैंसर के लिए स्तर I से III मुख्य प्रथम नोड्स हैं)।"
+      },
+      {
+        "en": "Diagnose with an incisional or punch biopsy taken from the active margin (including a sliver of adjacent normal mucosa), avoiding central slough or necrosis. Stage with contrast CT or MRI (MRI helps soft tissue and tongue; CT assesses bone invasion) plus chest imaging.",
+        "hi": "निदान सक्रिय किनारे से ली गई इंसीजनल या पंच बायोप्सी (थोड़े सामान्य किनारे सहित) से करें; बीच के मरे ऊतक से बचें। स्टेजिंग के लिए कॉन्ट्रास्ट CT या MRI (जीभ और मुलायम ऊतक के लिए MRI, हड्डी के लिए CT) और छाती की इमेजिंग कराएँ।"
+      },
+      {
+        "en": "Modern oral cavity T staging combines surface size with [[doi]]: T1 is 2 cm or less AND DOI 5 mm or less; T2 is 2 cm or less with DOI over 5 to 10 mm, OR over 2 to 4 cm with DOI 10 mm or less; T3 is over 2 to 4 cm with DOI over 10 mm, OR over 4 cm with DOI 10 mm or less.",
+        "hi": "आधुनिक T स्टेजिंग में सतह का आकार और [[doi]] दोनों जोड़ते हैं: T1 = 2 cm या कम और DOI 5 mm या कम; T2 = 2 cm या कम के साथ DOI 5 से 10 mm, या 2 से 4 cm के साथ DOI 10 mm या कम; T3 = 2 से 4 cm के साथ DOI 10 mm से अधिक, या 4 cm से अधिक के साथ DOI 10 mm या कम।"
+      },
+      {
+        "en": "Primary treatment is usually surgery with clear margins (and neck dissection when nodal risk or clinical nodes exist), followed by adjuvant radiotherapy or chemoradiotherapy for adverse pathology such as close/positive margins or extranodal extension. Cessation of tobacco and areca nut reduces second primary tumours.",
+        "hi": "मुख्य इलाज आमतौर पर साफ़ किनारों के साथ सर्जरी (और जोखिम या नोड होने पर नेक डिसेक्शन) है; ख़तरनाक रिपोर्ट (तंग/पॉज़िटिव मार्जिन या एक्स्ट्रा-नोडल फैलाव) होने पर आगे रेडियोथेरेपी या कीमोरेडियोथेरेपी देते हैं। तंबाकू व सुपारी बंद करने से दूसरे प्राथमिक कैंसर का जोखिम घटता है।"
+      }
+    ],
+    "analogy": {
+      "en": "An oral cancer acts like an iceberg: the ulcer you see on the surface can look small while depth of invasion pushes silently downward toward muscle and neck lymphatics.",
+      "hi": "मुँह का कैंसर हिमशिला जैसा है: ऊपर दिखने वाला छाला छोटा लग सकता है जबकि गहराई (DOI) चुपचाप नीचे मांसपेशियों और गर्दन के लिम्फ़ नोड्स की ओर बढ़ती रहती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "An indurated lateral tongue ulcer with a normal ear drum and unilateral ear pain is oral carcinoma causing referred otalgia via the lingual and trigeminal nerves until biopsied.",
+      "hi": "सामान्य कान के पर्दे और एकतरफ़ा कान दर्द के साथ जीभ के किनारे का सख़्त छाला बायोप्सी तक जीभ का कैंसर (रेफ़र्ड ओटाल्जिया) माना जाता है।"
+    },
+    {
+      "en": "A bright white plaque that wipes off easily leaving a red base is usually oral candidiasis (thrush), not leukoplakia.",
+      "hi": "जो सफ़ेद परत आसानी से पोंछने पर हट जाए और नीचे लाल सतह दिखे, वह आमतौर पर कैंडिडियासिस (thrush) है, ल्यूकोप्लाकिया नहीं।"
+    },
+    {
+      "en": "Progressive inability to open the mouth with pale marble-like bands inside both cheeks points to oral submucous fibrosis; inspect closely for hidden malignancy.",
+      "hi": "दोनों गालों के अंदर सफ़ेद सख़्त पट्टियों के साथ धीरे-धीरे मुँह खुलना कम होना ओरल सबम्यूकस फ़ाइब्रोसिस दर्शाता है; छिपे कैंसर के लिए ध्यान से जाँचें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Perform a systematic 6-site oral exam on every adult tobacco user: lips, buccal mucosa, floor of mouth, ventral/lateral tongue, hard palate and retromolar trigone.",
+      "hi": "हर तंबाकू सेवन करने वाले वयस्क में मुँह के 6 स्थानों की क्रमबद्ध जाँच करें: होंठ, गाल की झिल्ली, मुँह का तल, जीभ का निचला/किनारा भाग, कठोर तालु और रेट्रोमोलर ट्राइगोन।"
+    },
+    {
+      "en": "Counsel patients explicitly that stopping gutkha, betel quid and smoking lowers both progression of premalignant patches and risk of a second cancer.",
+      "hi": "मरीज़ों को स्पष्ट समझाएँ कि गुटखा, सुपारी और धूम्रपान छोड़ने से कैंसर-पूर्व धब्बों का बढ़ना और दूसरे कैंसर का ख़तरा दोनों घटते हैं।"
+    }
+  ],
+  "remember": {
+    "en": "Oral ulcer over 3 weeks = biopsy from the active margin; erythroplakia carries higher cancer risk than leukoplakia; oral T staging combines size with DOI (5 mm and 10 mm cut-offs).",
+    "hi": "3 सप्ताह से अधिक का मुँह का छाला = सक्रिय किनारे से बायोप्सी; एरिथ्रोप्लाकिया में ल्यूकोप्लाकिया से अधिक ख़तरा; T स्टेजिंग में आकार और DOI (5 mm व 10 mm सीमा) दोनों होते हैं।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which oral mucosal patch carries the highest risk of severe dysplasia or invasive carcinoma?",
+        "hi": "मुँह की झिल्ली का कौन-सा धब्बा गंभीर डिस्प्लेसिया या कैंसर का सबसे अधिक जोखिम रखता है?"
+      },
+      "o": [
+        {
+          "en": "Homogeneous leukoplakia",
+          "hi": "एक जैसा सफ़ेद ल्यूकोप्लाकिया"
+        },
+        {
+          "en": "Fiery red erythroplakia",
+          "hi": "गहरा लाल एरिथ्रोप्लाकिया"
+        },
+        {
+          "en": "Scrapable white thrush",
+          "hi": "पुछ जाने वाला सफ़ेद थ्रश"
+        },
+        {
+          "en": "Simple aphthous ulcer",
+          "hi": "साधारण ऐफ़्थस छाला"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Erythroplakia carries the highest risk of severe dysplasia or carcinoma among premalignant lesions. Homogeneous leukoplakia carries lower (though real) risk, and thrush wipes away leaving a raw base.",
+        "hi": "कैंसर-पूर्व घावों में एरिथ्रोप्लाकिया में गंभीर डिस्प्लेसिया या कैंसर का सबसे ज़्यादा ख़तरा होता है। एक जैसे सफ़ेद ल्यूकोप्लाकिया में जोखिम कम होता है, और थ्रश पोंछने से हट जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A lateral tongue squamous carcinoma measures 1.8 cm across with a depth of invasion (DOI) of 7 mm. What is its T category?",
+        "hi": "जीभ के किनारे का स्क्वैमस कार्सिनोमा 1.8 cm चौड़ा है और आक्रमण की गहराई (DOI) 7 mm है। इसकी T श्रेणी क्या है?"
+      },
+      "o": [
+        {
+          "en": "T1 category lesion",
+          "hi": "T1 श्रेणी का घाव"
+        },
+        {
+          "en": "T2 category lesion",
+          "hi": "T2 श्रेणी का घाव"
+        },
+        {
+          "en": "T3 category lesion",
+          "hi": "T3 श्रेणी का घाव"
+        },
+        {
+          "en": "T4 category lesion",
+          "hi": "T4 श्रेणी का घाव"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "T1 requires BOTH size 2 cm or less AND DOI 5 mm or less. Because DOI is 7 mm (over 5 mm up to 10 mm), it is upstaged to T2; DOI over 10 mm would reach T3 for a larger tumour.",
+        "hi": "T1 के लिए आकार 2 cm या कम और DOI 5 mm या कम दोनों चाहिए। DOI 7 mm (5 से 10 mm) होने से यह T2 बन जाता है। 10 mm से अधिक DOI पर बड़ा ट्यूमर T3 होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Where should a punch biopsy be taken from a suspected ulcerated tongue carcinoma?",
+        "hi": "संदिग्ध छालेदार जीभ के कैंसर की पंच बायोप्सी कहाँ से लेनी चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Deep central necrotic floor",
+          "hi": "बीच के मरे हुए तल से"
+        },
+        {
+          "en": "Only intact distant mucosa",
+          "hi": "केवल दूर सामान्य झिल्ली से"
+        },
+        {
+          "en": "Active edge with margin",
+          "hi": "सामान्य किनारे सहित सक्रिय छोर से"
+        },
+        {
+          "en": "Surface slough using swab",
+          "hi": "स्वाब से केवल ऊपरी परत"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Biopsying the active edge including a small rim of normal mucosa allows the pathologist to assess true invasion. The necrotic centre often yields dead debris and a false-negative report.",
+        "hi": "सामान्य झिल्ली की हल्की पट्टी सहित सक्रिय किनारे की बायोप्सी से पैथोलॉजिस्ट सही आक्रमण देख पाता है। बीच के मरे ऊतक से गलत नेगेटिव रिपोर्ट आ सकती है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "oral-tonsil-pharynx"
+  },
+  "glossary": [
+    "doi",
+    "erythroplakia"
+  ],
+  "sources": [
+    "NICE NG12: Suspected cancer: recognition and referral (https://www.nice.org.uk/guidance/ng12).",
+    "Amin MB, Edge S, Greene F, et al. AJCC Cancer Staging Manual, 8th edition (2017, updated 2018): Oral Cavity chapter (DOI thresholds 5 mm and 10 mm).",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (Elsevier), Tumours of Oral Cavity."
+  ]
+}
