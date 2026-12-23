@@ -49,3 +49,9 @@ test("a grouped line is shown whole, with any line that says to avoid the drug",
   assert.doesNotMatch(m, /Adult dose reference/);
   assert.match((await ask("neonatal meningitis ceftriaxone dose")).split("\n")[1], /avoid ceftriaxone in neonates/);
 });
+test("a likely pelvic infection leads with the pregnancy test and PID treatment", async () => {
+  const t = await ask("18F with lower abdominal pain, fever, vaginal discharge");
+  assert.match(t, /^\*\*This may be pelvic inflammatory disease/);
+  assert.match(t, /PID outpatient/); assert.match(t, /PID inpatient/); assert.doesNotMatch(t, /Herxheimer/);
+  assert.doesNotMatch(await ask("18F lower abdominal pain, vaginal discharge, UPT positive"), /pelvic inflammatory disease \(PID\)\. Do a pregnancy/);
+});
