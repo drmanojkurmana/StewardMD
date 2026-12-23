@@ -91,3 +91,13 @@ test("APGAR, ABCD2 and Glasgow-Blatchford fill from bedside words and bands (pho
   // Urea with no unit above 40 may be mg/dL: not read.
   assert.equal(pf("gbs", "gbs urea 45 hb 14 male").prefill.bun, undefined);
 });
+
+test("CHA2DS2-VASc: 'heart failure', 'prior stroke' and '66 man' fill (iPhone 2026-12-23)", () => {
+  let r = pf("chadsvasc", "66 man heart failure prior stroke");
+  assert.deepEqual(r.prefill, { chf: true, age: 66, stroke: true, sex: "m" });
+  assert.equal(M.run("chadsvasc", r.prefill).value, 4);
+  r = pf("chadsvasc", "70 year old woman, no heart failure, TIA last year");
+  assert.equal(r.prefill.chf, false); assert.equal(r.prefill.stroke, true); assert.equal(r.prefill.age, 70);
+  // a past reading still does not count as now
+  assert.equal(globalThis.SMD_CPARAMS.parse("bp was 180/100 yesterday").usable.sbp, undefined);
+});

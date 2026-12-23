@@ -93,7 +93,9 @@
     while (words.length && MCQ_EDGE[words[0]]) words.shift();
     while (words.length && MCQ_EDGE[words[words.length - 1]]) words.pop();
     if (words.length > 6) return null;   // a sentence, not a topic: a quiz request names its topic briefly
-    return { n: n, topic: words.length ? words.join(" ") : null, mode: mistakes ? "mistakes" : MCQ_EXAM.test(low) ? "exam" : "study" };
+    var r = { n: n, topic: words.length ? words.join(" ") : null, mode: mistakes ? "mistakes" : MCQ_EXAM.test(low) ? "exam" : "study" };
+    if (!mistakes && /\b(?:pyqs?|previous\s+years?)\b/.test(low)) r.pyq = true;   // previous-year questions: the PYQ bank, not a fresh set
+    return r;
   }
   function prepOn() { try { var PL = G.PREP_LOADER; return !!(PL && PL.enabled && PL.enabled()); } catch (e) { return false; } }
   function mcqAsk(text) { return prepOn() ? mcqParse(text) : null; }
@@ -108,7 +110,7 @@
     if (!a || a.kind !== "start_mcq" || !prepOn()) return false;
     var P = G.PREP;
     if (!P || typeof P.open !== "function") return false;
-    try { return P.open({ query: a.topic || null, n: a.n || null, mode: a.mode || "study" }) !== false; } catch (e) { return false; }
+    try { return P.open(a.pyq ? { query: a.topic || null, n: a.n || null, mode: a.mode || "study", pyq: true } : { query: a.topic || null, n: a.n || null, mode: a.mode || "study" }) !== false; } catch (e) { return false; }
   }
   // A clinical order ("continue metformin", "titrate ketorolac", "oxaliplatin 1 tab od") is never a
   // navigation request: Edge passes, no card and no model. An order verb counts only with a drug named
@@ -212,7 +214,7 @@
     if (n <= 9 && /\bantibiogram\b/.test(s) && content(s).some(function (w) { return w !== "antibiogram" && !NAV[w]; })) return "antibiogram";   // the bare name is matched below
     if (/\b(sensitiv\w*|suscept\w*|resistan\w*)\b/.test(s) && /\blocal\b|\b(?:my|our|this)\s+(?:hospital|icu|ward|centre|center)\b/.test(s)) return "antibiogram";
     if (/^(?:please\s+)?(?:check|open|show)?\s*(?:me\s+)?(?:the\s+)?(?:drug[\s-]*(?:drug\s+)?)?interactions?(?:\s+(?:checker|check))?$/.test(s)) return "interactions";
-    if (/^(?:open|show|go to|take me to)?\s*(?:me\s+)?(?:the\s+)?icu$/.test(s)) return "icu";
+    if (/^(?:open|show|go to|take me to)?\s*(?:me\s+)?(?:the\s+|my\s+)?icu(?:\s+(?:module|page|screen|section|app|dashboard|tab))?$/.test(s)) return "icu";   // "open the ICU module" (phone run 2026-12-23)
     if (/^(?:open|show)?\s*(?:me\s+)?(?:the\s+)?growth charts?$/.test(s)) return "neo:growth";
     if (n <= 8 && /^(?:what(?:'s| is| are)\s+)?(?:the\s+)?normal\s+[a-z0-9 ]+\s+(?:range|values?|levels?)$/.test(s) &&
         !/\b(pregnan\w*|neonat\w*|newborns?|infants?|bab(?:y|ies)|child(?:ren)?|preterm)\b/.test(s)) return "adultref";
@@ -282,8 +284,11 @@
   // Bedside names the calculator titles do not carry, or carry ambiguously ("Duke" is also the treadmill score).
   var NAMED_ALIAS = [[/^duke\s+criteria\b/i, "duke_endocarditis"], [/^timi\b.*\b(ua|nstemi|unstable)\b/i, "timi_nstemi"], [/^timi\b.*\bstemi\b/i, "timistemi"],
     [/^maintenance\s+fluids?\b/i, "holliday"], [/^tidal\s+volume\b/i, "pbw_ardsnet"], [/^grace\b/i, "grace_acs"], [/^padua\b/i, "padua"], [/^bsa\b/i, "bsa"],
-    [/^(?:renal|kidney)\s+(?:clearance|function)\b.*\b(?:wt|weight|kg)\b/i, "crcl"], [/^(?:steroid|corticosteroid)\s+(?:conversion|equivalen\w*)\b/i, "steroid_conv"]];
-  var DRUG_INPUT = /drug|nsaid|antiplatelet|anticoag|warfarin|medication|aspirin|oestrogen|estrogen|hormone|steroid/i;
+    [/^(?:renal|kidney)\s+(?:clearance|function)\b.*\b(?:wt|weight|kg)\b/i, "crcl"], [/^(?:steroid|corticosteroid)\s+(?:conversion|equivalen\w*)\b/i, "steroid_conv"],
+    // Everyday names (phone run 2026-12-23): "PF ratio PaO2 80 FiO2 0.5", "A-a gradient room air", "prednisolone equivalent of hydrocortisone 100 mg".
+    [/^(?:smoking\s+)?pack[\s-]*years?\b/i, "pack_years"], [/^(?:p\s*\/?\s*f|pao2\s*\/\s*fio2)\s+ratio\b/i, "pf_ratio"], [/^a\s*[-\u2013]?\s*a\s+(?:o2\s+|oxygen\s+)?gradient\b/i, "aa_gradient"],
+    [/^(?:hydrocortisone|prednis\w+|methylpred\w*|dexa\w*|betamethasone|cortisone|triamcinolone)\s+equivalen\w*\b/i, "steroid_conv"]];
+  var DRUG_INPUT = /drug|glucocorticoid|nsaid|antiplatelet|anticoag|warfarin|medication|aspirin|oestrogen|estrogen|hormone|steroid/i;
   var NAME_GENERIC = { score: 1, scale: 1, criteria: 1, rule: 1, risk: 1, index: 1, calculator: 1, the: 1, of: 1, for: 1, and: 1 };
   function nameWords(t) { return lower(t).replace(/[\u2080-\u2089]/g, function (c) { return String(c.charCodeAt(0) - 0x2080); }).split(/[^a-z0-9]+/).filter(function (w) { return w && !NAME_GENERIC[w]; }); }
   function covers(title, typed) {
@@ -310,7 +315,9 @@
     if (/^(patient|pt|pts|my|this|a|an|the|for|in|on)$/i.test(words[0] || "")) return null;   // a case, not a named calculator
     // The rest must read as findings: a value, a "Name:" label, or a word of the calculator's own inputs.
     var inputs = lower(JSON.stringify(c.inputs || [])), rest = lower(words.slice(used).join(" ") + " " + lead.slice(head.length));
-    if (/^\s*\d+(?:\.\d+)?\b/.test(rest) && (rest.match(/\d+(?:\.\d+)?/g) || []).length === 1) return null;   // "gcs 8 intubate?": the score is given
+    // "gcs 8 intubate?": the score is given. "cha2ds2-vasc 66 man heart failure" is an age plus findings.
+    var findingWords = /\b(?:m|f|male|female|man|woman|yo|yrs?|years?)\b/.test(rest) || rest.split(/[^a-z]+/).some(function (w) { return w.length >= 4 && inputs.indexOf(w) > -1; });
+    if (/^\s*\d+(?:\.\d+)?\b/.test(rest) && (rest.match(/\d+(?:\.\d+)?/g) || []).length === 1 && !findingWords) return null;
     if (!label && rest.trim() && !/\d/.test(rest) && !rest.split(/[^a-z]+/).some(function (w) { return w.length >= 4 && inputs.indexOf(w) > -1; })) return null;
     // "on aspirin" is a HAS-BLED finding; a drug next to any other calculator is a dosing question.
     try { if (G.SMD_DRUGLINK && G.SMD_DRUGLINK.drugsIn(s).length && !DRUG_INPUT.test(JSON.stringify(c.inputs || []))) return null; } catch (e) {}
@@ -446,8 +453,13 @@
       var rest = pw.filter(function (w) { return !NAV[w]; }).join(" "), kbEx = false, group = null;
       // A name that is also a calculator's own name ("dic") is one name, two things: never exact.
       if (rest && !calcNamed && KB && KB.resolveTarget && (KB_NAV_RE.test(norm(q)) || norm(q) === rest)) {
+        // "Open the sepsis protocol", "open the Knowledge Base page on DKA", "snake bite protocol": the page words around the name are not the name (iPhone 2026-12-23).
+        rest = rest.replace(/^(?:(?:stewardmd|knowledge|base|kb|protocols?|guidelines?|notes?)\s+)+/, "").replace(/(?:\s+(?:protocols?|guidelines?|pathway|notes?|kb))+$/, "") || rest;
         var t2 = KB.resolveTarget(rest, { question: rest, grounding: [], topicMatch: { matched: false } });
-        var own = !!(t2 && t2.match === "exact" && KB._diseasePhrase && KB._diseasePhrase(rest) === rest);
+        var joined = false;
+        if (!(t2 && t2.confident) && /^\w+ \w+$/.test(rest)) { var t3 = KB.resolveTarget(rest.replace(" ", ""), { question: rest, grounding: [], topicMatch: { matched: false } }); if (t3 && t3.confident) { t2 = t3; rest = rest.replace(" ", ""); joined = true; } }
+        var dp = t2 && KB._diseasePhrase ? KB._diseasePhrase(rest) : "";
+        var own = !!(t2 && (t2.match === "exact" || joined && t2.match === "canonical") && (dp === rest || /^[a-z0-9]+$/.test(rest) && norm(dp) === norm(t2.name)));
         var alias = !!(t2 && KB._alias && Object.prototype.hasOwnProperty.call(KB._alias, rest) && norm(KB._alias[rest]) === norm(t2.name));
         if (t2 && t2.confident && (own || alias)) { t = t2; kbEx = true; }
         // An umbrella term with no page of its own ("pneumonia": CAP, HAP, VAP...): one card listing the

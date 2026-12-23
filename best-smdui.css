@@ -1,0 +1,115 @@
+/* BEST SMDUI — measurement layer (batch 1: tokens + Home/nav).
+   Distilled from Apple HIG, Material 3, Fluent 2, Carbon, Atlassian,
+   Ant Design + owner standards. See BEST-SMDUI.md in repo root.
+   Measurement only: spacing / radius / type / touch. No colour, background,
+   shadow or backdrop here — appearance/graphite own those. Never targets
+   #researchMD (theme frozen). Floating nav capsule stays icons-only
+   (owner decision 2026-12-23); accessible labels + 48px targets required. */
+:root{
+  --smd-space-0:0; --smd-space-2:2px; --smd-space-4:4px; --smd-space-6:6px;
+  --smd-space-8:8px; --smd-space-12:12px; --smd-space-16:16px;
+  --smd-space-20:20px; --smd-space-24:24px; --smd-space-32:32px;
+  --smd-space-40:40px; --smd-space-48:48px; --smd-space-64:64px;
+  --smd-margin-screen:16px;
+  --smd-card-pad:16px; --smd-card-pad-compact:12px; --smd-card-gap:12px;
+  --smd-grid-gutter:12px; --smd-chip-gap:8px; --smd-section-gap:24px;
+  --smd-touch:48px;
+  --smd-radius-card:16px; --smd-radius-inner:12px; --smd-radius-sheet:24px;
+  --smd-radius-pill:999px;
+}
+@media (min-width:600px){ :root{ --smd-margin-screen:24px; } }
+
+/* ---- Home stack: one margin, one gap ---- */
+html #homeV2#homeV2.rnav .rnav-stack{
+  padding:0 var(--smd-margin-screen) 128px;
+  gap:var(--smd-card-gap);
+}
+html #homeV2#homeV2.rnav .hrf-hero{ margin:-8px calc(-1 * var(--smd-margin-screen)) 0; }
+
+/* ---- Header: 48px targets ---- */
+html #homeV2#homeV2.rnav .hrf-head{ padding:0 var(--smd-space-8); min-height:var(--smd-touch); }
+html #homeV2#homeV2.rnav .hrf-head .rds-icon-btn{
+  width:var(--smd-touch); height:var(--smd-touch);
+  min-width:var(--smd-touch); min-height:var(--smd-touch);
+  padding:0; border-radius:var(--smd-radius-inner);
+}
+html #homeV2#homeV2.rnav .rnav-brand{ padding-left:var(--smd-space-4); gap:var(--smd-space-8); }
+
+/* ---- Greeting: aligned to the 16px margin, type on scale ---- */
+html #homeV2#homeV2.rnav .rnav-greet{ padding:var(--smd-space-16) var(--smd-margin-screen) 0; }
+html #homeV2#homeV2.rnav .hrf-date{ font-size:13px; line-height:18px; }
+html #homeV2#homeV2.rnav .hrf-greet{ margin-top:var(--smd-space-4); }
+html #homeV2#homeV2.rnav .hrf-greet-note{ margin-top:var(--smd-space-4); font-size:13px; line-height:18px; }
+html #homeV2#homeV2.rnav .hrf-rule{ margin:var(--smd-space-8) 0 0; border-radius:var(--smd-radius-pill); }
+
+/* ---- Quick actions / quick row: radius 16, padding/gap/type on scale ---- */
+html #homeV2#homeV2.rnav .hrf-qa,
+html #homeV2#homeV2.rnav .hrf-qrow{ border-radius:var(--smd-radius-card); overflow:hidden; }
+html #homeV2#homeV2.rnav .hrf-qa-btn,
+html #homeV2#homeV2.rnav .hrf-qc{ border-radius:0; }
+html #homeV2#homeV2.rnav .hrf-qa-btn,
+html #homeV2#homeV2.rnav .hrf-qc{
+  padding:var(--smd-space-12) var(--smd-space-4);
+  gap:var(--smd-space-8);
+  font-size:13px; line-height:16px;
+}
+html #homeV2#homeV2.rnav .hrf-qa-btn .hrf-ic,
+html #homeV2#homeV2.rnav .hrf-qc .hrf-ic{ width:24px; height:24px; }
+
+/* ---- Pro banner: card pad 16, radius 16, no fractional type ---- */
+html #homeV2#homeV2.rnav .hrf-banner{
+  margin-top:0; padding:var(--smd-card-pad);
+  border-radius:var(--smd-radius-card); gap:var(--smd-space-12);
+}
+html #homeV2#homeV2.rnav .hrf-banner-tag{ margin-top:var(--smd-space-4); font-size:12px; line-height:16px; }
+html #homeV2#homeV2.rnav .rnav-hero-p{ margin-top:var(--smd-space-4); font-size:13px; line-height:18px; }
+
+/* ---- Duty-pack pill: pill radius, type on scale ---- */
+html #homeV2#homeV2.rnav .dp-home-slot{ margin:0; }
+html #homeV2#homeV2.rnav .dp-pill{
+  min-height:var(--smd-touch);
+  padding:var(--smd-space-8) var(--smd-space-16);
+  border-radius:var(--smd-radius-pill);
+  font-size:13px; line-height:18px;
+}
+
+/* ---- Clinical Tools heading: 24 air above (12 stack gap + 12), 8 below ---- */
+html #homeV2#homeV2.rnav .rnav-tools-head{ margin:var(--smd-space-12) 0 0; gap:var(--smd-space-12); }
+html #homeV2#homeV2.rnav .rnav-tools-h{ font-size:22px; line-height:28px; }
+html #homeV2#homeV2.rnav .rnav-alltools{
+  min-height:var(--smd-touch);
+  padding:0 var(--smd-space-12); gap:var(--smd-space-8);
+  border-radius:var(--smd-radius-inner);
+  font-size:15px; line-height:20px;
+}
+
+/* ---- Filter pills: 48px hit, 8px gaps, equal heights ---- */
+html #homeV2#homeV2.rnav .hrf-pillsrow{ margin-bottom:var(--smd-space-8); }
+html #homeV2#homeV2.rnav .rnav-htabs{ gap:var(--smd-chip-gap); overflow-x:auto; scrollbar-width:none; }
+html #homeV2#homeV2.rnav .rnav-htabs::-webkit-scrollbar{ display:none; }
+html #homeV2#homeV2.rnav .rnav-htab{
+  flex:0 0 auto;
+  min-height:var(--smd-touch);
+  padding:0 var(--smd-space-12);
+  border-radius:var(--smd-radius-pill);
+  font-size:13px; line-height:16px;
+}
+
+/* ---- Tools grid: 12px gutters, equal tiles, type on scale ---- */
+html #homeV2#homeV2.rnav .rnav-grid{ gap:var(--smd-space-16) var(--smd-grid-gutter); }
+html #homeV2#homeV2.rnav .rnav-tile{ padding:var(--smd-space-8) var(--smd-space-4); border-radius:var(--smd-radius-card); }
+html #homeV2#homeV2.rnav .rnav-tile-tt{ margin-top:var(--smd-space-8); font-size:15px; line-height:20px; }
+html #homeV2#homeV2.rnav .rnav-tile-sub{ margin-top:var(--smd-space-4); font-size:12px; line-height:16px; }
+
+/* ---- Floating capsule nav: icons-only (owner 2026-12-23), 16px margins,
+        48px targets, 8px padding, 4px gaps ---- */
+html #homeV2#homeV2.rnav .hrf-tabbar{
+  width:min(calc(100% - 32px),440px);
+  bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 4px));
+  gap:var(--smd-space-4);
+  padding:var(--smd-space-8) !important;
+}
+html #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{
+  height:var(--smd-touch); min-height:var(--smd-touch);
+  gap:var(--smd-space-4);
+}

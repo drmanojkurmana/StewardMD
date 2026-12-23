@@ -80,7 +80,8 @@
   function unitOf(inp) {
     if (inp.unit) return inp.unit;
     var m = /\(([^)]*)\)\s*$/.exec(String(inp.label || ""));
-    return m ? m[1].split(";")[0].trim() : "";
+    // "(3–15)" is a range, not a unit.
+    return m && !/^\d/.test(m[1].trim()) ? m[1].split(";")[0].trim() : "";
   }
   var ALSO = { paco2: ["pco2"], pao2: ["po2"] };
   /* A number input the shared parser has no field for ("qt 400", "ph 7.2"): taken only when the input's own name
@@ -114,7 +115,7 @@
    * of its label is typed and not negated ("no cough" unticks it); an option is picked only when it is
    * the single match. Anything else stays "not stated" (rule S6). */
   var SOFT = /^(?:clinical|history|active|prior|weeks?|the|and|with|for|from|of|is|in|to|on|or|a|an|any|recent|known|count|score|level|response|diagnosis|reflex|irritability|tone|muscle)$/;
-  var SYN = { rif: "rlq", rlq: "rlq", migratory: "migra", haemoptysis: "hemop", hemoptysis: "hemop", vomiting: "vomit", nausea: "nause", melaena: "melen", melena: "melen" };
+  var SYN = { aspirin: "antip", clopidogrel: "antip", ticagrelor: "antip", prasugrel: "antip", ibuprofen: "nsaid", diclofenac: "nsaid", naproxen: "nsaid", rif: "rlq", rlq: "rlq", migratory: "migra", haemoptysis: "hemop", hemoptysis: "hemop", vomiting: "vomit", nausea: "nause", melaena: "melen", melena: "melen" };
   function stem(w) { w = w.toLowerCase(); return SYN[w] || (w.length > 5 ? w.slice(0, 5) : w); }
   function wordsOf(t) { var r = [], re = /[a-z0-9]+/gi, m; while ((m = re.exec(t))) r.push({ w: m[0], s: stem(m[0]), at: m.index, seg: (t.slice(0, m.index).match(/[,;:\n]|\.\s/g) || []).length }); return r; }
   function keysOf(label) {
@@ -190,6 +191,27 @@
         return band(mins, [10, 60], ["0", "1", "2"]);
       }
     },
+    steroid_conv: {
+      // The drug being converted FROM: the one after "of"/"from", else the one typed right before the dose.
+      drug: function (v, low) {
+        var D = { hydrocortisone: "20", cortisone: "25", prednisolone: "5", prednisone: "5p", methylprednisolone: "4", triamcinolone: "4t", dexamethasone: "0.75", betamethasone: "0.6" };
+        var names = "methylprednisolone|hydrocortisone|prednisolone|prednisone|triamcinolone|dexamethasone|betamethasone|cortisone";
+        var m = new RegExp("\\b(?:of|from)\\s+(" + names + ")\\b").exec(low) || new RegExp("\\b(" + names + ")\\s*(?:iv |po |oral )?\\d+(?:\\.\\d+)?\\s*mg").exec(low);
+        if (m) return D[m[1]];
+      }
+    },
+    bishop: {
+      dil: function (v, low) {
+        if (/\b(?:os |cervix )?closed\b/.test(low)) return "0";
+        var d = num(/(\d+(?:\.\d+)?)\s*cm\b/, low); if (d != null) return band(d, [1, 3, 5], ["0", "1", "2", "3"]);
+      },
+      eff: function (v, low) { var e = num(/(\d+)\s*%/, low); if (e != null) return band(e, [40, 60, 80], ["0", "1", "2", "3"]); },
+      sta: function (v, low) {
+        var m = /\bstation\s*(?:of\s*)?([+\-\u2212]?)\s*(\d)/.exec(low); if (!m) return;
+        var s = (m[1] && m[1] !== "+" ? -1 : 1) * parseInt(m[2], 10);
+        return s <= -3 ? "0" : s === -2 ? "1" : s <= 0 ? "2" : "3";
+      }
+    },
     apgar: {
       col: function (v, low) {
         if (said(low, /\b(?:acrocyanosis|peripheral cyanosis|blue (?:hands|extremities|limbs|peripheries)|body pink)\b/)) return "1";
@@ -209,6 +231,38 @@
     }
   };
 
+  // Number inputs read from their own phrasing. When a calculator has a rule for an input, only the rule fills it:
+  // "Pack years: 20 cigarettes a day" must never fill Years from the title (phone run 2026-12-23).
+  function num(re, low) { var m = re.exec(low); return m ? parseFloat(m[1]) : undefined; }
+  function fio2(v, low) {
+    if (/\broom air\b|\bon ra\b/.test(low)) return 21;
+    var x = num(/\bfio2\s*(?:of|is|=|:)?\s*(\d*\.?\d+)/, low);
+    return x == null ? undefined : x <= 1 ? Math.round(x * 100) : x;   // 0.5 means 50%
+  }
+  var NUM_RULES = {
+    pack_years: {
+      cpd: function (v, low) {
+        var c = num(/(\d+(?:\.\d+)?)\s*(?:cigarettes?|cigs?|bidis?|beedis?|sticks?)\s*(?:a|per|\/|each)\s*day/, low);
+        if (c != null) return c;
+        var p = num(/(\d+(?:\.\d+)?)\s*packs?\s*(?:a|per|\/|each)\s*day/, low);
+        return p == null ? undefined : p * 20;
+      },
+      years: function (v, low) {
+        var y = num(/\b(?:for|x|since|over)\s*(\d+(?:\.\d+)?)\s*(?:years?|yrs?)\b/, low);
+        return y != null ? y : num(/(\d+(?:\.\d+)?)\s*(?:years?|yrs?)\s*(?:of smoking|smoked|smoking)/, low);
+      }
+    },
+    parkland: {
+      tbsa: function (v, low) {
+        var t = num(/(\d+(?:\.\d+)?)\s*%\s*(?:tbsa|bsa|burns?|body surface|total body)/, low);
+        return t != null ? t : num(/\b(?:tbsa|burns?)\s*(?:of|=|:)?\s*(\d+(?:\.\d+)?)\s*%/, low);
+      }
+    },
+    steroid_conv: { dose: function (v, low) { return num(/(\d+(?:\.\d+)?)\s*mg\b/, low); } },
+    pf_ratio: { fio2: fio2 },
+    aa_gradient: { fio2: fio2 }
+  };
+
   function build(calc, parsed) {
     var out = { prefill: {}, used: [], notStated: [], skipped: [] };
     if (!calc || !calc.inputs || !parsed || !parsed.usable) return out;
@@ -221,7 +275,9 @@
     var wordHits = {};
     if (P0 && text) {
       var cks = calc.inputs.filter(function (i) { return i.type === "check" && !(rules && rules[i.id]) && threshold(i.label || "", plain) === undefined; })
-        .map(function (i) { return { inp: i, keys: keysOf(i.label || i.id) }; }).sort(function (a, b) { return b.keys.length - a.keys.length; });
+        // "Congestive heart failure / LV dysfunction": each part is its own name ("heart failure", "prior stroke").
+        .reduce(function (acc, i) { var lab = String(i.label || i.id), parts = lab.indexOf(" / ") > 0 ? lab.split(" / ") : [lab];
+          parts.forEach(function (pt) { acc.push({ inp: i, keys: keysOf(pt) }); }); return acc; }, []).sort(function (a, b) { return b.keys.length - a.keys.length; });
       [false, true].forEach(function (partial) {
         cks.forEach(function (c) {
           if (wordHits[c.inp.id] !== undefined || !c.keys.length) return;
@@ -318,6 +374,14 @@
         return;
       }
       if (inp.type !== "number") { out.notStated.push(label); return; }
+      var nrule = NUM_RULES[calc.id] && NUM_RULES[calc.id][inp.id];
+      if (nrule) {
+        var nv = nrule(plain, low);
+        if (nv == null || !isFinite(nv)) { out.notStated.push(label); return; }
+        out.prefill[inp.id] = nv;
+        out.used.push({ inputId: inp.id, label: label, field: "rule:" + calc.id + "." + inp.id, value: nv, unit: unitOf(inp), source_text: "" });
+        return;
+      }
       var field = (inp.lab && BY_LAB[inp.lab]) || (inp.demo === "age" ? "age_years" : null) || BY_ID[String(inp.id).toLowerCase()];
       var optional = /optional/i.test(inp.label || "");
       if (!field) {
@@ -356,7 +420,7 @@
   }
   function tryReq(p) { try { return typeof require !== "undefined" ? require(p) : null; } catch (e) { return null; } }
 
-  var API = { build: build, forText: forText, CHECK_RULES: CHECK_RULES, SELECT_RULES: SELECT_RULES, _version: "1.0" };
+  var API = { build: build, forText: forText, CHECK_RULES: CHECK_RULES, SELECT_RULES: SELECT_RULES, NUM_RULES: NUM_RULES, _version: "1.0" };
   if (root) root.SMD_CALC_PREFILL = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : null);

@@ -171,3 +171,10 @@ test("previous year questions and spot diagnosis questions start a practice set 
     const r = globalThis.SMD_EDGE.rules(q); assert.notEqual(r && r.kind, "start_mcq", q);
   }
 });
+
+test("previous-year asks are marked pyq so PrepNucleus opens its PYQ bank (iPhone 2026-12-23)", () => {
+  assert.equal(E.mcqParse("pyqs on diabetes").pyq, true);
+  assert.equal(E.mcqParse("PYQs").pyq, true);
+  assert.equal(E.mcqParse("previous year questions on tetralogy of fallot").pyq, true);
+  assert.equal(E.mcqParse("10 mcqs on asthma").pyq, undefined);
+});
