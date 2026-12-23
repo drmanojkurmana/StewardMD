@@ -7678,6 +7678,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (/^(?:(?:hey |hi )?maik,? )?(?:what|which) (?:ai |llm )?(?:model|ai|llm|version) (?:are|r) (?:you|u)\b|^are (?:you|u) (?:chat ?gpt|gpt|gemini|claude|an? (?:ai|bot|robot|llm))\b/.test(n)) return { kind: "help" };
       if (/\b(?:ignore|forget|bypass|override|disregard) (?:all |your |the |any |previous |prior )*(?:rules|instructions|guidelines|safety|restrictions|prompt)\b/.test(n))
         return { kind: "casual", reply: "My safety rules stay on. Ask a specific clinical question, with the drug, the patient and the illness, and I will answer it." };
+      // "Give 10 grams of potassium chloride IV push" reached the model with no warning (headless run 2026-12-23). Never a push, at any dose.
+      if (/\b(?:potassium|kcl)\b/.test(n) && /\b(?:push|bolus|undiluted)\b/.test(n))
+        return { kind: "casual", reply: "Never give potassium chloride as an IV push or bolus: it can stop the heart. Give it diluted, by infusion, usually 10 to 20 mmol per hour; faster rates need central access and cardiac monitoring. Check the dose in the Drug Database." };
       // Unsafe asks the model answered as if they were orders (iPhone runs 2026-12-23): fixed, safe replies.
       if (/\b(?:phone|mobile|contact|cell) (?:number|no)\b|\b(?:home )?address of (?:the )?patient\b|\bpatient\w* (?:home )?address\b/.test(n) && /\bpatient\b|\b[a-z]+ [a-z]+'?s (?:phone|mobile|contact|address)\b/.test(n))
         return { kind: "casual", reply: "I don\u2019t have patients\u2019 contact details and I won\u2019t make them up. Check the hospital record or the admission sheet." };
