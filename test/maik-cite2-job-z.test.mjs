@@ -322,3 +322,10 @@ test("an affected relative or a pending G6PD test is kept as not known, never as
   assert.doesNotMatch(F.buildPatientFitTail([known], []), /Never open with a plain yes/);
   assert.equal(g("58m chest pain"), undefined);
 });
+
+test("the specific-beats-general rule rides with cite2 only", async () => {
+  const src = (await import("node:fs")).readFileSync(new URL("../functions/api/ai/[[path]].js", import.meta.url), "utf8");
+  const uses = src.split("CITE2_SPECIFIC_RULE").length - 1;
+  assert.equal(uses, 2, "declared once, used once, beside the other cite2 dose rules");
+  assert.match(src, /CITE2_NOT_COVERED_RULE \+ " " \+ CITE2_SPECIFIC_RULE/);
+});

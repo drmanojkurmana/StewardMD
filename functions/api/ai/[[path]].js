@@ -1573,6 +1573,8 @@ export const CITE2_THINK_RULE = "Before writing, settle silently: what exactly i
 export const CITE2_PROTOCOL_DOSE_RULE = "When the protocol gives a dose, route or duration for this condition, use that one, never a general dose from a drug monograph.";
 // Job Y point 4 (cite2 only): no dose for a drug whose safety here is not covered.
 export const CITE2_NOT_COVERED_RULE = "If our sources do not cover a drug's safety in this patient's state (for example breastfeeding or pregnancy), say so plainly and give no dose for that drug.";
+// Cite2 only: a scleroderma renal crisis answer once added the general "stop the ACE inhibitor above a 30% creatinine rise".
+export const CITE2_SPECIFIC_RULE = "SPECIFIC BEATS GENERAL: when a source about this patient's own disease or complication gives a treatment, threshold or monitoring rule, use that one and leave out the general rule from a protocol for another disease, another age group or stable outpatient care. If a drug or isotope is forbidden for this patient, so is any test that uses it.";
 // Job W point 5 (cite2 only): one prohibition per Do not line, at the end of the prompt.
 export const CITE2_DONOT_RULE = "In the Do not list, write each line as one plain prohibition, never two instructions in one line.";
 
@@ -1583,7 +1585,7 @@ export function buildCite2DoseTail(question, opts) {
   const unlimited = !!(opts && opts.unlimited);
   return "\n\n=== CLINICIAN QUESTION ===\n" + q +
     "\nDOSE RULE for this answer: write a dose, rate or threshold (a number with a unit, a target or a cut-off) ONLY when a numbered source above states that figure for that drug or measure, and cite it [n]. Good: \"Apixaban 10 mg twice daily for 7 days, then 5 mg twice daily [n]\" when SOURCES state it. Bad: \"Apixaban 10 mg twice daily\" when no source states it; instead name the drug with no number at all: \"Apixaban, dose: check local protocol\". State each dose once. One value per threshold: when sources differ use the named guideline's value, name it, and mention the other once only (DKA potassium: 5.5 mmol/L, JBDS). " +
-    CITE2_PROTOCOL_DOSE_RULE + " " + CITE2_NOT_COVERED_RULE + " " +
+    CITE2_PROTOCOL_DOSE_RULE + " " + CITE2_NOT_COVERED_RULE + " " + CITE2_SPECIFIC_RULE + " " +
     (unlimited
       ? "No statement limit for this answer: Detailed was chosen. "
       : "Limit the whole answer to 20 statements at most (each bullet or sentence counts as one), unless Detailed was chosen. ") +
