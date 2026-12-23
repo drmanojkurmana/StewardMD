@@ -148,6 +148,9 @@ try {
       await until(`document.getElementById('dpSheet')?.classList.contains('on')`, 4000);
       await ev(`document.getElementById('dpPrimaryBtn').click();1`);
       ok(await until(`(()=>{const s=SMD_DUTYPACK_ENGINE.getSnapshot();return s.running===false && s.lastRunAt>1})()`, 90000), `${tag}: Prepare offline finished`);
+      // Opening the sheet also starts a cache check; on a slow machine it can finish after the download and
+      // show an older count. Check the cache once more, as reopening the sheet does, before reading the result.
+      await ev(`SMD_DUTYPACK_ENGINE.verifyAll().then(()=>1)`);
       await sleep(400);
       const snap = await ev(`(()=>{const s=SMD_DUTYPACK_ENGINE.getSnapshot();return {overall:s.readiness.overall,pill:s.readiness.pillLabel,packs:s.readiness.packs.map(p=>p.id),readyPacks:s.readiness.readyPacks,totalCorePacks:s.readiness.totalCorePacks,failed:s.failureReport.count,saved:JSON.parse(localStorage.getItem('smd_dutypack_state_v1')||'{}')}})()`);
       console.log(`${TAG} ${tag}: ${snap.pill}, ${snap.readyPacks}/${snap.totalCorePacks} packs, ${snap.failed} failed, packs ${snap.packs.join(',')}`);
