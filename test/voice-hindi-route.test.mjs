@@ -35,7 +35,7 @@ test("the Hindi route never steals Telugu, English or the undetected Auto chunk"
   const V = load({ smd_voice_hi_model: "1" });
   assert.equal(V.pickModel("te"), "telugu-small-q8_0");
   assert.equal(V.pickModel("auto"), "telugu-small-q8_0");
-  assert.equal(V.pickModel("en"), "small-q8_0");
+  assert.equal(V.pickModel("en"), "small-med1-q8_0");
 });
 
 test("branded label only — no engine, quant or upstream author names leak to the user", () => {

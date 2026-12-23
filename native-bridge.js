@@ -53,6 +53,10 @@
     "small-q8_0": { label: "Whisper Small", file: "ggml-small-q8_0.bin", sha256: "49c8fb02b65e6049d5fa6c04f81f53b867b5ec9540406812c643f177317f779f", bytes: 264464607 },
     // ULTIMATE(non-Telugu): Large-v3-Turbo Q5_0 (~547 MB) — best on-device English/Hindi (measured en 6.2% WER).
     "large-v3-turbo-q5_0": { label: "Whisper Large V3 Turbo", file: "ggml-large-v3-turbo-q5_0.bin", sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes: 574041195 },
+    // English only, trained on Indian medical speech (vault/modules/MaiK Scribe.md). windowPad: trained for the short window.
+    // standIn: used while this file is not on the phone yet.
+    "small-med1-q8_0": { label: "Whisper Small · Medical English", onlyLanguage: "en", file: "ggml-small-med1-q8_0.bin", sha256: "7da8c83e6a87260279940a35a9f507fabb9040ba71e1094e4a31bf2203505288", bytes: 264464624, windowPad: 160 },
+    "large-v3-turbo-med1-q5_0": { label: "Whisper Turbo · Medical English", onlyLanguage: "en", file: "ggml-large-v3-turbo-med1-q5_0.bin", sha256: "3e922bc70cb86bc7d195480c8bf9f5dca8285029aa66a8e56c8265270ccdfb94", bytes: 574041195, windowPad: 160, standIn: "large-v3-turbo-q5_0" },
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
     // sha256/bytes stay PENDING (feature flag-gated OFF) until that conversion + upload is done.
@@ -808,7 +812,10 @@
         // accurate, not required). Only download when no usable model is installed at all.
         var FB = "small-q8_0";
         if (!opts.requireModel && modelKey !== FB && WHISPER_MODELS[FB]) {
-          W.isModelInstalled({ model: FB }).then(function (fr) {
+          (m.standIn ? W.isModelInstalled({ model: m.standIn }) : Promise.resolve(null)).then(function (sr) {
+            if (sr && sr.installed) { FB = m.standIn; return sr; }
+            return W.isModelInstalled({ model: FB });
+          }).then(function (fr) {
             if (!current()) return;
             if (fr && fr.installed) {
               try { console.info("[SV-native] " + modelKey + " missing -> using installed " + FB); } catch (e) {}

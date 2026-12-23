@@ -112,6 +112,10 @@
   // The multilingual weights — the only model safe to decode with language "auto" (the single-language
   // specialists misdetect and emit invalid UTF-8). Used by the Auto first-chunk language probe.
   var PROBE_MODEL = "small-q8_0";
+  // English only: the models trained on Indian medical speech. Hindi, Auto and the language probe keep the
+  // multilingual files. smd_voice_en_med = "0" goes back to the previous English models.
+  var EN_MED = "small-med1-q8_0", EN_MED_BIG = "large-v3-turbo-med1-q5_0";
+  function enMedOn() { try { return localStorage.getItem("smd_voice_en_med") !== "0"; } catch (e) { return true; } }
   function whisperModel(lang) {
     // Hindi specialist (flag-gated, every tier): mirrors the Telugu route. Placed FIRST so it wins
     // over both the tiers-off and tiers-on en/hi branches below.
@@ -138,6 +142,7 @@
     // — decoding it with language "auto" produces invalid UTF-8 (the U+FFFD wall seen on device).
     // listen() below pins the decode language to "te" whenever this model is chosen.
     if (!lang || lang === "auto") return "telugu-small-q8_0";
+    if (lang === "en" && enMedOn()) return tier === "ultimate" && !isAndroidNative() ? EN_MED_BIG : EN_MED;
     // English / Hindi:
     // large-v3-turbo (~547MB) is Metal-fast on iOS but too slow on the Android CPU-only build, so
     // Android's Ultimate tier decodes en/hi on small-q8_0 too (still multilingual, ~252MB).
@@ -148,15 +153,18 @@
   // listed on every tier alongside the Telugu one, but tierModels() drops it while smd_voice_hi_model
   // is off — otherwise the dashboard would offer a download for a file that is not hosted yet.
   var TIER_MODELS = {
-    base: ["small-q8_0", "telugu-small-q8_0", HI_MODEL],   // BASE now carries the Telugu specialist too, so Telugu routes to it (dual-model)
-    pro: ["small-q8_0", "telugu-small-q8_0", HI_MODEL],
-    ultimate: ["large-v3-turbo-q5_0", "telugu-small-q8_0", HI_MODEL]
+    base: [EN_MED, "small-q8_0", "telugu-small-q8_0", HI_MODEL],   // BASE now carries the Telugu specialist too, so Telugu routes to it (dual-model)
+    pro: [EN_MED, "small-q8_0", "telugu-small-q8_0", HI_MODEL],
+    ultimate: [EN_MED_BIG, "large-v3-turbo-q5_0", "telugu-small-q8_0", HI_MODEL]
   };
   function tierModels(tier) {
-    return (TIER_MODELS[tier] || []).filter(function (k) { return k !== HI_MODEL || hiModelOn(); });
+    return (TIER_MODELS[tier] || []).filter(modelShown);
   }
+  function modelShown(k) { return (k !== HI_MODEL || hiModelOn()) && ((k !== EN_MED && k !== EN_MED_BIG) || enMedOn()); }
   // User-facing branding ONLY — never expose the underlying engine/quant names.
   var MODEL_META = {
+    "small-med1-q8_0":     { label: "StewardVoice · Medical English", tag: "EN, Indian medical speech", mb: 252 },
+    "large-v3-turbo-med1-q5_0": { label: "StewardVoice · Medical English Ultra", tag: "EN, Indian medical speech", mb: 547 },
     "small-q8_0":          { label: "StewardVoice · Multilingual", tag: "EN · HI · TE", mb: 252 },
     "telugu-small-q8_0":   { label: "StewardVoice · Telugu", tag: "తెలుగు specialist", mb: 252 },
     "large-v3-turbo-q5_0": { label: "StewardVoice · Ultra", tag: "EN · HI, highest accuracy", mb: 547 },
@@ -168,7 +176,7 @@
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
+  var MODEL_CODE = { "small-med1-q8_0": "SV-Med", "large-v3-turbo-med1-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed
@@ -538,7 +546,8 @@
     var inst = {};                            // model key -> installed (filled in below)
     var dlNote = "";                          // the quiet "getting the voice model ready" line
 
-    function enModelKeys() { var k = whisperModel("en"); return k === PROBE_MODEL ? [k] : [k, PROBE_MODEL]; }
+    // The routed model, or one that can stand in while it downloads.
+    function enModelKeys() { return [whisperModel("en"), "large-v3-turbo-q5_0", PROBE_MODEL].filter(function (k, i, a) { return a.indexOf(k) === i; }); }
     function readyFor(lang) {
       // The native side falls back to an installed multilingual model when the routed one is missing,
       // so English is ready when either is on the device.
@@ -1125,10 +1134,10 @@
     var VOICE_GROUPS = [
       { key: "everyday", title: "Everyday dictation",
         note: "The default for ward rounds and clinic notes.",
-        keys: ["small-q8_0"] },
+        keys: [EN_MED, "small-q8_0"] },
       { key: "accuracy", title: "Highest accuracy",
         note: "Bigger download, best on difficult audio and accents.",
-        keys: ["large-v3-turbo-q5_0"] },
+        keys: [EN_MED_BIG, "large-v3-turbo-q5_0"] },
       { key: "language", title: "Language specialist",
         note: "Loaded alongside the main model when you dictate in this language.",
         keys: ["telugu-small-q8_0"] },
@@ -1148,7 +1157,7 @@
       // (the Hindi specialist behind smd_voice_hi_model), so the settings screen can never offer a
       // download that would fail closed. Same reason `shown()` filters the group and Other lists.
       var activeKeys = tierModels(tier);
-      function shown(k) { return k !== HI_MODEL || hiModelOn(); }
+      var shown = modelShown;
       var placed = {}, blocks = VOICE_GROUPS.map(function (g) {
         var keys = g.keys.filter(function (k) { return MODEL_META[k] && shown(k); });
         keys.forEach(function (k) { placed[k] = 1; });
@@ -1176,7 +1185,8 @@
           '</summary>' + body + '</details>';
       }).join("");
 
-      footEl.innerHTML = '<span class="smdv-ms-hint">Downloads once over Wi-Fi.</span><button class="smdv-ms-off" data-smdv-ms-off>Turn off</button>';
+      footEl.innerHTML = '<span class="smdv-ms-hint">Downloads once over Wi-Fi.</span><button class="smdv-ms-off" data-smdv-ms-off>Turn off</button>' +
+        '<div class="smdv-ms-note">Voice training credits: Whisper by OpenAI; Telugu model by vasista22; recordings from Eka Care, Mozilla Common Voice, Fareez OSCE, and PriMock57, AI4Bharat NPTEL and the IndicVoices, Kathbath and ReSpin sets (CC BY 4.0).</div>';
       // Status is fetched for EVERY listed model, not just the active tier's, so a collapsed group
       // already shows "Installed" when the clinician opens it.
       blocks.forEach(function (b) { b.keys.forEach(refreshStatus); });

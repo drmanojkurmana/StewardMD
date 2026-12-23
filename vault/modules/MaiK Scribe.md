@@ -93,7 +93,11 @@ Whisper only; consultation audio never leaves the phone.
 - **Short listening window (plugin, 2026-12-23):** Whisper listens to 30 s even for a 5 s sentence. A model TRAINED for it
   can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
   phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
-  No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
+  Used by the two medical English models below. Test: `test/whisper-short-window.test.mjs`.
+- **Medical English models (2026-12-23):** English only routes to `small-med1-q8_0` (Android, smaller iPhones) or
+  `large-v3-turbo-med1-q5_0` (iPhones with 7 GB or more). Hindi, Auto and the probe keep the multilingual files. Until the
+  new file is on the phone, `standIn` / `small-q8_0` is used. Off switch: `smd_voice_en_med` = "0". Mac exam, medical wrong
+  words: small 9.4% to 6.5% (iPhone), 10.9% to 6.8% (Android); Turbo 5.0%. Test: `test/voice-english-medical.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
