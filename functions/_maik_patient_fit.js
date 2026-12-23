@@ -441,6 +441,10 @@ export async function loadExtraProtocolSource(env, modifiers, pickedIds, questio
 
 const PATIENT_FIT_RULE = "The first line of the answer must already fit this patient. If the general first choice does not suit them, say what to give instead. In shock or active major bleeding, resuscitate by haemodynamics and do not wait for a haemoglobin result; otherwise keep transfusion restrictive. Never offer an alternative drug that is unsuitable for this patient. If the sources do not say what is right for this patient, say so.";
 
+/* Job V point 5: an exception line excludes a treatment for this case; the
+ * writer must not offer it even conditionally, and must say briefly that it
+ * does not treat this condition. */
+export const EXCEPTION_TREATMENT_RULE = "A treatment that an exception line excludes here must not be offered, not even conditionally; say briefly that it does not treat this condition.";
 export function buildPatientFitTail(modifiers, fitLines) {
   const mods = Array.isArray(modifiers) ? modifiers : [];
   const lines = (Array.isArray(fitLines) ? fitLines : []).filter((f) => f && f.line)
@@ -448,10 +452,10 @@ export function buildPatientFitTail(modifiers, fitLines) {
   if (!mods.length) {
     // Job U: exception lines with no patient modifier ride under THIS CASE.
     if (!lines) return "";
-    return "\nTHIS CASE: These source lines name a condition picked or stated here. A line about the same decision overrides the general rule; ignore a line about another drug or condition: " + lines + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
+    return "\nTHIS CASE: These source lines name a condition picked or stated here. A line about the same decision overrides the general rule; ignore a line about another drug or condition: " + lines + " " + EXCEPTION_TREATMENT_RULE + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
   }
   const who = mods.map((m) => m.label + (m.detail ? " (" + m.detail + ")" : "")).join(", ");
-  return "\nTHIS PATIENT: " + who + ". These source lines mention this kind of patient. A line about the same decision overrides the general rule; ignore a line about another drug or condition:" + (lines ? " " + lines : "") + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
+  return "\nTHIS PATIENT: " + who + ". These source lines mention this kind of patient. A line about the same decision overrides the general rule; ignore a line about another drug or condition:" + (lines ? " " + lines + " " + EXCEPTION_TREATMENT_RULE : "") + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
 }
 
 /* ---------- Job U point 3: child doses for adults (/cite gate) ----------
