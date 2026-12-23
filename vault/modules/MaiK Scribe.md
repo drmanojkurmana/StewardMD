@@ -87,6 +87,12 @@ Whisper only; consultation audio never leaves the phone.
     machine, keyed per visit — `episodeId`/`visitId`/`ticketId`/mrn fallback chain), `askScribeConsent`,
     localStorage key `smd_scribe_consent_visits`; `recordingBanner` (sticky, every tab, not just
     Assessment's orb) with its own elapsed timer (`#oeRecTimer`, ticked by the existing `tickElapsed`).
+- **Telugu text limit (2026-12-23):** whisper.cpp stops at `n_text_ctx/2 - 4` pieces per block (220), about 8 s of Telugu.
+  `scripts/raise-whisper-text-limit.py` stores 896 instead of 448 in the model file, so no engine change is needed.
+  Weights: half vasista22/whisper-telugu-small, half that model trained further on Telugu speech (CC BY 4.0 sets from
+  `astaxmjyorewa/indic-asr-ccby`: indicvoices, kathbath, respin). Realistic 15 s blocks: 56.4% to 27.6% wrong words;
+  FLEURS single sentences 38.4% to 23.4% (iPhone settings). Do not give this file a long starting word list.
+  Upload the file BEFORE shipping the pin. Test: `test/whisper-telugu-update.test.mjs`.
 - **Short listening window (plugin, 2026-12-23):** Whisper listens to 30 s even for a 5 s sentence. A model TRAINED for it
   can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
   phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
