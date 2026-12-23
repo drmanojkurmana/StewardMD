@@ -15,7 +15,7 @@
     loading: T("Loading", "लोड हो रहा है"), loadErr: T("This lab did not load. Check your connection and try again.", "यह लैब लोड नहीं हुई। अपना कनेक्शन जाँचें और फिर कोशिश करें।"), retry: T("Try again", "फिर कोशिश करें"),
     backLabs: T("Back to Labs", "लैब पर वापस"), cases: T("Cases", "केस"), mbbs: T("MBBS", "MBBS"), resident: T("Resident", "Resident"),
     right: T("Right", "सही"), notRight: T("Not right", "सही नहीं"), done: T("Done", "हो गया"), again: T("Try again", "फिर से करें"), age: T("{a} years, {s}", "{a} वर्ष, {s}"), m: T("male", "पुरुष"), f: T("female", "महिला"), months: T("{a} months, {s}", "{a} महीने, {s}"),
-    yourAnswer: T("Your answer", "आपका उत्तर"), answer: T("Answer", "उत्तर"), next: T("Next case", "अगला केस"), allCases: T("All cases", "सभी केस"),
+    yourAnswer: T("Your answer", "आपका उत्तर"), answer: T("Answer", "उत्तर"), next: T("Next case", "अगला केस"), allCases: T("All cases", "सभी केस"), back: T("Back to the lab", "लैब पर वापस"),
     nextStep: T("What to do next", "आगे क्या करें"), remember: T("Remember", "याद रखें"), whyNot: T("Why not", "क्यों नहीं"), src: T("Sources", "स्रोत"), lesson: T("Read the lesson", "पाठ पढ़ें"), depth: T("Depth", "गहराई"), noView: T("The 3D view is not available on this device.", "इस डिवाइस पर 3D दृश्य उपलब्ध नहीं।"), look: T("What you see", "क्या दिखता है"), whyL: T("Why", "क्यों")
   };
   function s(k, v) { return I.t(typeof k === "string" ? STR[k] || T(k, k) : k).replace(/\{(\w)\}/g, function (m, x) { return v && v[x] != null ? v[x] : m; }); }
@@ -106,7 +106,11 @@
     return '<div class="sp-seg ol-seg" role="group" aria-label="' + esc(label) + '">' + items.map(function (x) { return '<button type="button" data-act="' + act + '" data-v="' + x[0] + '" aria-pressed="' + (x[0] === cur) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>";
   }
   function lessonBtn(id) { return host._learn && host._learn.meta && host._learn.meta(id) ? '<button type="button" class="sp-btn sec" data-act="ollesson" data-t="' + id + '">' + ico("book") + " " + h("lesson") + "</button>" : ""; }
-  A.ollesson = function (b) { var again = st.again, id = b.getAttribute("data-t"); I.setRet(function () { if (again) again(); else I.renderHub(); }, s("backLabs")); host._learn.open(id); };
+  A.ollesson = function (b) { // Opening a lesson clears the way back, and its file loads first, so the return to this lab is set once the lesson shows.
+    var again = st.again, id = b.getAttribute("data-t"), n = 0;
+    A.lesson({ getAttribute: function (k) { return k === "data-l" ? id : null; } });
+    (function ret() { if (st.view === "lesson-load" && n++ < 200) return G.setTimeout(ret, 50); if (/^lesson/.test(st.view) && again) I.setRet(function () { again(); }, s("back")); })();
+  };
   function nextOf(cases, id) { var i, p = cases.map(function (c) { return c.id; }).indexOf(id); for (i = p + 1; i < cases.length; i++) return cases[i]; return null; }
   function reduced() { try { return G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
 

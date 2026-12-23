@@ -16,6 +16,7 @@ ok(h.errors.length === 0 && !/undefined|NaN/.test(await text()), "masking every 
 await tap("[data-act=ohtab][data-v=tymp]"); await tap("[data-act=ohtype][data-k=L][data-v=B]"); ok(/Type B\./.test(await text()), "the tympanogram type is checked"); await shot("h-tymp");
 await tap("[data-act=ohtab][data-v=ans]"); await tap('[data-act=ohans][data-o="mixed-hearing-loss"]'); ok(/match the ear's true hearing/.test(await text()), "the answer shows the true audiogram and the learner's score"); await shot("h-answer");
 await ev(`document.querySelector("#smdOtos .oh-after").scrollIntoView(); return 1;`); await shot("h-after");
+await tap("[data-act=ollesson]"); ok(await until(`return /^lesson/.test(OTOS._st.view) && OTOS._st.view!=="lesson-load";`), "Read the lesson opens it"); await h.sleep(200); await shot("h-lesson"); await ev(`OTOS.back(); return 1;`); ok(await until(`return OTOS._st.view==="ohc";`, 4000), "and back returns to the lab");
 await ev(`OTOS.back(); return 1;`); ok(await until(`return !!document.querySelector("#smdOtos .ol-mark.ok");`), "back shows the solved case in the list");
 await h.ev(`OTOS.back(); return 1;`); ok(/1 of 24 cases right/.test(await text()), "the hub counts it");
 // narrow phone, Hindi, light, tablet: nothing wider than the screen

@@ -93,7 +93,7 @@
     emergency: ["icu", "kardiox"], "general-surgery": ["surgx", "staging"], orthopaedics: ["surgx", "atlas", "anatomotion"],
     cardiology: ["kardiox", "kxlearn"], pulmonology: ["thorex"], dermatology: ["sknx"], "cancer-screening": ["oncotree", "staging"],
     "diabetes-endocrine": ["insulin", "electrolytes"], "nephrology-urology": ["electrolytes", "dosecalc"], neurology: ["atlas"],
-    "community-medicine": ["govschemes"], "gastro-hepatology": ["endolab"]
+    "community-medicine": ["govschemes"], "gastro-hepatology": ["endolab"], ent: ["otos", "surgx"]
   };
   var MAX_STARTER = 8, MAX_RECENT = 4, RECENT_KEY = "smd_tools_recent";
 
@@ -191,7 +191,7 @@
     { id: "orthopaedics", tt: "Orthopaedics", kits: ["orthopaedics"], acts: ["surgx", "atlas"] },
     { id: "neurology", tt: "Neurology", kits: ["neurology"], acts: ["atlas"] },
     { id: "community", tt: "Community medicine", kits: ["community-medicine"], acts: ["govschemes", "followcare"] },
-    { id: "ent", tt: "ENT", kits: ["ent"], acts: ["atlas"] },
+    { id: "ent", tt: "ENT", kits: ["ent"], acts: ["otos", "surgx", "atlas"] },
     { id: "psychiatry", tt: "Psychiatry", kits: ["psychiatry"], acts: ["docs"] },
     { id: "dental", tt: "Dental", kits: ["dental"], acts: ["atlas"] },
     { id: "palliative", tt: "Palliative care", kits: ["palliative"], acts: ["followcare", "maitri", "docs"] },

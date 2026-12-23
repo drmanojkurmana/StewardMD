@@ -21,8 +21,8 @@ ok(await until(`return /Ear: how it works/.test(document.getElementById("smdOtos
 await sleep(500);
 await shot("a-learn");
 ok(await ev(`return document.querySelectorAll("#smdOtos .sp-pro").length;`) === 0, "no Pro badge on Learn");
-await ev(`OTOS._learn.open("enr1-masking"); return 1;`);
-ok(await until(`return /mask/i.test(document.getElementById("smdOtos").innerText);`), "a Resident lesson opens");
+await ev(`OTOS._internal.ACTIONS.lesson({getAttribute:function(){return "enr1-masking"}}); return 1;`);
+ok(await until(`return /^lesson/.test(OTOS._st.view) && OTOS._st.view!=="lesson-load";`), "a Resident lesson opens");
 await sleep(600);
 await shot("a-lesson");
 await ev(`for(var i=0;i<4&&OTOS.isOpen();i++) OTOS.back(); OTOS.open(); return 1;`);
