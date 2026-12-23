@@ -110,7 +110,7 @@
   var PROBE_MODEL = "small-q8_0";
   // English only: the models trained on Indian medical speech. Auto and the language probe keep the
   // multilingual files. smd_voice_en_med = "0" goes back to the previous English models.
-  var EN_MED = "small-med2-q8_0", EN_MED_BIG = "large-v3-turbo-med1-q5_0";
+  var EN_MED = "small-med2-q8_0", EN_MED_BIG = "large-v3-turbo-med2-q5_0";
   function enMedOn() { try { return localStorage.getItem("smd_voice_en_med") !== "0"; } catch (e) { return true; } }
   function whisperModel(lang) {
     // Hindi specialist (flag-gated, every tier): mirrors the Telugu route. Placed FIRST so it wins
@@ -160,7 +160,7 @@
   // User-facing branding ONLY — never expose the underlying engine/quant names.
   var MODEL_META = {
     "small-med2-q8_0":     { label: "StewardVoice · Medical English", tag: "EN, Indian medical speech", mb: 252 },
-    "large-v3-turbo-med1-q5_0": { label: "StewardVoice · Medical English Ultra", tag: "EN, Indian medical speech", mb: 547 },
+    "large-v3-turbo-med2-q5_0": { label: "StewardVoice · Medical English Ultra", tag: "EN, Indian medical speech", mb: 547 },
     "small-q8_0":          { label: "StewardVoice · Multilingual", tag: "EN · HI · TE", mb: 252 },
     "telugu-small-q8_0":   { label: "StewardVoice · Telugu", tag: "తెలుగు specialist", mb: 252 },
     "large-v3-turbo-q5_0": { label: "StewardVoice · Ultra", tag: "EN · HI, highest accuracy", mb: 547 },
@@ -172,7 +172,7 @@
     "small.en-q5_1":       { label: "StewardVoice · English", tag: "EN", mb: 181 }
   };
   // Short branded code for the diagnostic line (still hides the real engine).
-  var MODEL_CODE = { "small-med2-q8_0": "SV-Med", "large-v3-turbo-med1-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
+  var MODEL_CODE = { "small-med2-q8_0": "SV-Med", "large-v3-turbo-med2-q5_0": "SV-Med-Ultra", "small-q8_0": "SV-Multi", "telugu-small-q8_0": "SV-Telugu", "large-v3-turbo-q5_0": "SV-Ultra", "small.en-q5_1": "SV-EN", "tiny-q5_1": "SV-Tiny", "hindi-small-q8_0": "SV-Hindi" };
 
   // Whisper `initial_prompt` — primes the decoder for Indian-English CLINICAL dictation so accented
   // English + drug/organism/lab terms are recognised. Built by REUSE: a high-yield medical seed

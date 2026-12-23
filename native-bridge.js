@@ -56,7 +56,7 @@
     // English only, trained on Indian medical speech (vault/modules/MaiK Scribe.md). windowPad: trained for the short window.
     // standIn: used while this file is not on the phone yet.
     "small-med2-q8_0": { label: "Whisper Small · Medical English", onlyLanguage: "en", file: "ggml-small-med2-q8_0.bin", sha256: "acd2651f370be395d275c8f1d45679fb9b132761b0b858e9bfad4f6df8d041a2", bytes: 264464624, windowPad: 160 },
-    "large-v3-turbo-med1-q5_0": { label: "Whisper Turbo · Medical English", onlyLanguage: "en", file: "ggml-large-v3-turbo-med1-q5_0.bin", sha256: "3e922bc70cb86bc7d195480c8bf9f5dca8285029aa66a8e56c8265270ccdfb94", bytes: 574041195, windowPad: 160, standIn: "large-v3-turbo-q5_0" },
+    "large-v3-turbo-med2-q5_0": { label: "Whisper Turbo · Medical English", onlyLanguage: "en", file: "ggml-large-v3-turbo-med2-q5_0.bin", sha256: "7428b139d5d3437da4acd8851f9ceffb9292ca6fcf4a7d8337ca3eab446b18a5", bytes: 574041195, windowPad: 160, standIn: "large-v3-turbo-q5_0" },
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
     // sha256/bytes stay PENDING (feature flag-gated OFF) until that conversion + upload is done.

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const VOICE = readFileSync(new URL("../voice.js", import.meta.url), "utf8"), NB = readFileSync(new URL("../native-bridge.js", import.meta.url), "utf8");
-const SMALL = "small-med2-q8_0", BIG = "large-v3-turbo-med1-q5_0";
+const SMALL = "small-med2-q8_0", BIG = "large-v3-turbo-med2-q5_0";
 function voice(store, platform) {
   const s = Object.assign({ smd_voice_tier_mode: "manual", smd_voice_tier: "base" }, store);
   const win = { localStorage: { getItem: (k) => (k in s ? s[k] : null), setItem: (k, v) => (s[k] = v) }, navigator: { language: "en" }, SMD_NATIVE: {}, Capacitor: { getPlatform: () => platform || "ios" } };
