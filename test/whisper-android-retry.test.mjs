@@ -16,3 +16,10 @@ test("only short-window models may answer with nothing, on both phones", () => {
   assert.match(read("android/src/main/cpp/whisper_jni.cpp"), /p\.suppress_blank\s*=\s*windowPad <= 0;/);
   assert.match(read("ios/Sources/WhisperPlugin/WhisperEngine.swift"), /params\.suppress_blank = windowPad <= 0/);
 });
+
+test("the iPhone retries a Telugu, Tamil or Kannada block once at most, and leaves English and Hindi alone", () => {
+  const src = readFileSync(new URL("../local-plugins/capacitor-whisper/ios/Sources/WhisperPlugin/WhisperEngine.swift", import.meta.url), "utf8");
+  const i = src.indexOf('if ["te", "ta", "kn"].contains(language) { params.entropy_thold = 1.8; params.temperature_inc = 0.6 }');
+  assert.ok(i > 0 && i < src.indexOf("whisper_full(liveCtx, params"), "set before the decode starts");
+  assert.equal(src.split("entropy_thold").length, 2);
+});
