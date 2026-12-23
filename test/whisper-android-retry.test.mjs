@@ -10,3 +10,9 @@ test("Android retries a block once at most", () => {
   assert.match(src, /p\.entropy_thold\s*=\s*1\.8f;/, "normal Telugu must not look like runaway text");
   assert.ok(+set[1] > 0.5 && +set[1] <= 1, "temperatures 0 and one more: whisper.cpp steps up to 1.0");
 });
+
+test("only short-window models may answer with nothing, on both phones", () => {
+  const read = (f) => readFileSync(new URL("../local-plugins/capacitor-whisper/" + f, import.meta.url), "utf8");
+  assert.match(read("android/src/main/cpp/whisper_jni.cpp"), /p\.suppress_blank\s*=\s*windowPad <= 0;/);
+  assert.match(read("ios/Sources/WhisperPlugin/WhisperEngine.swift"), /params\.suppress_blank = windowPad <= 0/);
+});

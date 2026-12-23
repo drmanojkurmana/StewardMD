@@ -449,7 +449,7 @@ final class WhisperEngine {
         params.no_timestamps = !wantTiming
         params.translate = false
         params.no_context = true                 // one-shot dictation, don't carry prior context
-        params.suppress_blank = true
+        params.suppress_blank = windowPad <= 0  // a model trained for the short window may answer with nothing; others only do worse
         params.audio_ctx = WhisperEngine.shortWindow(samples: audio.count, pad: windowPad)
         params.n_threads = Int32(max(1, min(6, ProcessInfo.processInfo.activeProcessorCount - 1)))
 

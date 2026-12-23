@@ -68,7 +68,7 @@ Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
     p.no_timestamps    = true;
     p.translate        = false;
     p.no_context       = true;   // one-shot dictation, don't carry prior context
-    p.suppress_blank   = true;
+    p.suppress_blank   = windowPad <= 0;  // a model trained for the short window may answer with nothing; others only do worse
     // whisper.cpp decodes a block again, up to 5 times, when the text looks repetitive. Normal Telugu often looks
     // so to it: 51-86 s for a 8-12 s block on a Pixel 9. So: a less sensitive check, and one retry at most.
     // Not zero retries: on noise it then writes long made-up text.
