@@ -45,6 +45,8 @@ public class WhisperEngine {
 
     private long ctx = 0L;
     private String loadedModelPath = null;
+    // > 0 only for a model trained for it: listen just past the speech, not a full 30 s (whisper_jni.cpp).
+    private volatile int windowPad = 0;
 
     private Thread recordThread;
     private AudioRecord audioRecord;
@@ -85,6 +87,7 @@ public class WhisperEngine {
     public synchronized String transcribeFile(String modelPath, String wavPath, String language, String initialPrompt) throws Exception {
         if (!WhisperNative.isAvailable()) throw new IllegalStateException("unsupported-architecture");
         if (!loadModel(modelPath) || ctx == 0L) throw new IllegalStateException("model-load-failed");
+        windowPad = 0;
         float[] audio = readWav16kMono(wavPath);
         if (audio.length < 3200) return "";   // < ~0.2 s
         int nThreads = Math.max(1, Math.min(4, Runtime.getRuntime().availableProcessors() - 1));
@@ -104,10 +107,10 @@ public class WhisperEngine {
     private String transcribeWithFallback(float[] audio, String language, String initialPrompt, int nThreads) {
         String want = (language == null || language.isEmpty()) ? "auto" : language;
         String prompt = initialPrompt == null ? "" : initialPrompt;
-        String text = WhisperNative.fullTranscribe(ctx, audio, want, prompt, nThreads, 5);
+        String text = WhisperNative.fullTranscribe(ctx, audio, want, prompt, nThreads, 5, windowPad);
         if (!isBlank(text) || !"auto".equals(want) || !hasEnergy(audio)) return text == null ? "" : text;
         for (String fb : FALLBACK_LANGS) {
-            String alt = WhisperNative.fullTranscribe(ctx, audio, fb, prompt, nThreads, 5);
+            String alt = WhisperNative.fullTranscribe(ctx, audio, fb, prompt, nThreads, 5, windowPad);
             if (!isBlank(alt)) { Log.i(TAG, "auto->" + fb + " fallback recovered a transcript"); return alt; }
         }
         return text == null ? "" : text;
@@ -164,7 +167,8 @@ public class WhisperEngine {
     // MARK: - Capture
 
     /** Begin recording. {@code modelPath} must already be installed & verified. */
-    public void start(String modelPath) {
+    public void start(String modelPath, int windowPad) {
+        this.windowPad = windowPad;
         Log.i(TAG, "start() model=" + modelPath + " nativeAvailable=" + WhisperNative.isAvailable());
         if (recording.get()) return; // duplicate-start guard
         cancelled.set(false);
