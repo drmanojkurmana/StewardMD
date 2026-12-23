@@ -948,10 +948,11 @@
   var PATIENT_Q = /\b\d{1,3} ?(?:y|yrs?|years?|m|f|male|female|months?|kg)\b|\b(?:pt|patient|he|she|his|him|her|bp|hr|rr|spo2|rbs|grbs|gcs|abg|ph|upt|usg|ecg)\b/i;
   // These words only come from a patient in front of the doctor, even with no age, sex or reading typed.
   var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis|acute-variceal-bleeding|hepatic-encephalopathy|bells-palsy|adrenal-crisis|cauda-equina-syndrome|nste-acs|spontaneous-pneumothorax|malaria|deep-vein-thrombosis|acute-bacterial-meningitis|acute-ischaemic-stroke|acute-urinary-retention|paracetamol-overdose|scabies|migraine-prevention|upper-gi-bleeding-nonvariceal|acne-vulgaris|dyslipidaemia-management-india|lactational-mastitis|painful-diabetic-neuropathy)$/;
-  function newIll(q) { return NEW_ILL.test(q) || (PRESENTS.test(labProtocolId(q)) && !DOSE_ASK_Q.test(q)); }
+  function presents(q) { return PRESENTS.test(labProtocolId(q)) || !!bedsideClue(q, isChildQ(q)); }   // a listed emergency opens the page's own steps, not an "Overview"
+  function newIll(q) { return NEW_ILL.test(q) || (presents(q) && !DOSE_ASK_Q.test(q)); }
   function bedside(pkg, g) {
     var h = (pkg && pkg.history) || [], q = String(pkg && pkg.question || "");
-    return !!(g && g.passages && g.passages.some(function (x) { return x.protocol; })) && (PATIENT_Q.test(q) || isChildQ(q) || PRESENTS.test(labProtocolId(q)) || (h.length > 0 && continues(q, h) && PATIENT_Q.test(String(h[h.length - 1].q || ""))));
+    return !!(g && g.passages && g.passages.some(function (x) { return x.protocol; })) && (PATIENT_Q.test(q) || isChildQ(q) || presents(q) || (h.length > 0 && continues(q, h) && PATIENT_Q.test(String(h[h.length - 1].q || ""))));
   }
   var BEDSIDE_ASK = "\n\nThis is one patient, being treated now. First line: the direct answer for this patient, in one sentence (what to do or give next, or yes or no with the reason). Then 2 to 5 short bullet points, each a different action, the most urgent first, each starting with its key term in **bold**. Use the protocol lines above, with their doses. Do not define the illness. Do not repeat a point.";
   var ACT_Q = /\b(?:wh?at|wt|wht|which|wch) (?:to|2|first|next|nxt|now|drug|dose|iv|vent|abx|antibiotic|injections?|tablets?|inhalers?|medicines?)\b|\b(?:giv|give|drugs?|dose|dosage|rx|mx|start|stat|imm\w*|next|nxt|protocol|manage\w*|treat\w*|lys\w*|shd i|should i|can (?:i|we)|double)\b/i;
@@ -2218,6 +2219,7 @@
     // Joint pains moving from one to another after a sore throat is rheumatic fever, which has no protocol here.
     if (p && p.id === "acute-pharyngitis" && chain.some(function (t) { return /\b(?:joints?|knees?|arthritis|chorea|murmur)\b/i.test(t.replace(RULED_OUT, " ")); })) p = null;
     if (!p && chain.length === 1 && !child && OPD_BP.test(q) && BP_ASK.test(q) && !BP_ILL.test(q.replace(RULED_OUT, " ")) && !PREG_Q.test(q)) { p = byId("hypertension-management-india"); locked = true; }
+    for (i = 0; i < chain.length && !p; i++) { p = fits(byId(bedsideClue(chain[i], child))); if (p) locked = true; }
     for (i = 0; i < chain.length && !p; i++) if (_near[chain[i]]) { p = fits(byId(_near[chain[i]])); if (p) fromNear = true; }
     // Clear meaning winner beside a keyword pick becomes a second page instead of being ignored.
     if (window.SMD_MAIK_NEAR_OVERRIDE !== false && p && !locked && !fromNear) {
@@ -2393,6 +2395,34 @@
       if (s > bestS) { bestS = s; best = p; }
     });
     return bestS >= 2.5 ? best : null;
+  }
+  /* Emergencies typed as findings that reached no page (shorthand set, 2026-12-24: 20 of 45). Read only when nothing else matched, so it never
+   * overrides a page. Each needs findings that point one way; the look-alikes are ruled out. Clinical sign-off pending. a = adults only. */
+  var BEDSIDE = [
+    { id: "acute-aortic-syndrome", a: 1, all: [/\b(?:chest|back|interscapular)\b/, /\b(?:tearing|ripping)\b|\bbp (?:diff\w*|unequal|different)\b[^.?]{0,14}\barms?\b|\b(?:unequal|different) (?:bp|pulses?)\b/] },
+    { id: "acute-ischaemic-stroke", a: 1, all: [/\b(?:slur\w*|speech|aphasi\w*|(?:face|facial|mouth) (?:droop\w*|deviat\w*))\b/, /\b(?:right|left)\b[^.,;?]{0,14}\bweak\w*|\bweak\w*\b[^.,;?]{0,10}\b(?:right|left)\b/, /\b\d{1,3} ?(?:min\w*|hrs?|hours?|h)\b|\bsudden\w*\b/], not: /\b(?:recovered|resolved|normal now|bleed\w*|ha?emorrhag\w*|seiz\w*|fits?|fell|injur\w*|sugar|weeks?|months?|years? (?:back|ago))\b/ },
+    { id: "postpartum-haemorrhage", all: [/\b(?:after|post|following)[- ]?(?:the )?(?:delivery|birth|lscs|c-?section|ca?esarean|placenta)\b|\bpost ?partum\b|\bjust delivered\b/, /\bbleed\w*\b/, /\b(?:heavy|heavily|profuse|torrential|soak\w*|not stopping|uncontrolled)\b|\buterus (?:is )?(?:soft|boggy|flabby|atonic|relaxed|not contract\w*)\b/], not: /\b(?:weeks?|months?|lochia|before delivery)\b/ },
+    { id: "opioid-overdose", a: 1, all: [/\b(?:pin ?-?point|constricted) pupils?\b|\bpupils? (?:are )?pin ?-?point\b/, /\b(?:drows\w*|unconscious|unresponsive|coma\w*|gcs|not breathing|slow breathing|rr ?[4-9]\b|respiratory depression|tablets?|injected|needle)\b/], not: /\b(?:saliva\w*|sweat\w*|secretions?|drool\w*|lacrimat\w*|wheez\w*|fasciculat\w*|loose|diarrh\w*|farmer|pesticides?|insecticides?|organo\w*|spray\w*|weak\w*|hemi\w*|pontine|ha?emorrhag\w*|bp ?(?:1[89]|2\d)\d)\b/ },
+    { id: "kerosene-and-hydrocarbon-ingestion", all: [/\b(?:kerosene|kerosine|petrol|diesel|thinner|turpentine|mineral oil)\b/, /\b(?:drank|drunk|drink\w*|swallow\w*|ingest\w*|consum\w*|aspirat\w*)\b/], not: /\bburn\w*\b/ },
+    { id: "septic-arthritis", a: 1, all: [/\b(?:knee|ankle|hip|elbow|wrist|shoulder)\b/, /\bswoll?en\b|\bswelling\b/, /\bfever\b|\bfebrile\b/, /\b(?:can ?no?t|cant|can't|unable to|not able to) (?:move|walk|bend|bear)|\b(?:hot|warm|restricted)\b/], not: /\b(?:no fever|both|joints|knees|gout|uric|injur\w*|trauma|twist\w*|fell|fall|months?|years? pain|replacement|prosthe\w*|calf|cellulitis)\b/ },
+    { id: "testicular-torsion", all: [/\b(?:testis|testes|testic\w*|scrot\w*)\b/, /\bpain\w*\b/, /\bsudden\w*\b|\bacute\b|\b\d{1,2} ?(?:hrs?|hours?)\b/], not: /\b(?:painless|weeks?|months?|dysuria|burning|injur\w*|trauma|kick\w*|hydrocele|varicocele)\b/ },
+    { id: "acute-appendicitis", all: [/\bright (?:iliac fossa|lower (?:quadrant|abd\w*))\b|\brif\b|\brlq\b/, /\bpain\b/, /\b(?:vomit\w*|nausea|anorexia|fever|not eating)\b/], not: /\b(?:\d+ ?(?:yrs?|years?|y)?[ \/-]?f|female|woman|lady|girl|she|her|pregnan\w*|lmp|amenorrh\w*|upt|discharge|post[- ]?op\w*|pod|append[ie]c\w* (?:done|removed)|loin|colic|stones?|dysuria|ha?ematuria|weeks?|months?|mass)\b/ },
+    { id: "acute-angle-closure-glaucoma", a: 1, all: [/\bhalo(?:e?s)?\b/, /\beyes?\b/, /\b(?:pain\w*|red|vomit\w*|headache)\b/], not: /\b(?:painless|cataract|migraine|months?|years?)\b/ },
+    { id: "malaria", all: [/\bfever\b/, /\b(?:chills?|rigors?|shivering)\b/, /\b(?:every|each) (?:48|72) ?(?:hrs?|hours?)\b|\b(?:alternate|every (?:other|third|2nd|3rd)) days?\b|\btertian\b/], not: /\b(?:malaria (?:neg\w*|ruled out)|mp neg\w*|catheter|dialysis|line)\b/ },
+    { id: "pulmonary-tuberculosis", a: 1, all: [/\bcough\b/, /\b(?:[2-9]|1\d) ?(?:wks?|weeks?|months?)\b/, /\bnight sweats?\b|\bevening (?:rise|fever)\b/, /\b(?:weight|wt) ?loss\b|\blos(?:t|ing) weight\b|\bha?emoptysis\b/], not: /\b(?:on att|completed att|afb neg\w*|genexpert neg\w*|cbnaat neg\w*|lung (?:mass|cancer|ca))\b/ },
+    { id: "anaemia-in-pregnancy", all: [/\b(?:hb|ha?emoglobin)\D{0,6}(?:[3-9]|10)(?:\.\d+)?\b(?! ?%)/, /\bpregnan\w*\b|\bprimi\b|\bantenatal\b/], not: /\b(?:hba1c|bleed\w*|deliver\w*|post ?partum|sickle|thalass\w*|abruption|previa|ectopic|not pregnant|shock|platelets?)\b/ },
+    { id: "hanging-and-strangulation", all: [/\b(?:hanging|hanged|hung (?:himself|herself|self))\b/, /\b(?:brought|attempt\w*|found|gasping|rope|ligature|neck|unconscious|gcs|suicid\w*)\b/], not: /\b(?:drip|iv|bag|piles|ha?emorrhoid\w*|hernia|skin tag)\b/ },
+    { id: "acute-heart-failure", a: 1, all: [/\bpink(?:ish)? frothy\b|\bfrothy (?:pink )?sputum\b/], not: /\b(?:drown\w*|poison\w*|organo\w*|scorpion|altitude|pregnan\w*|post ?partum|transfus\w*)\b/ },
+    { id: "acute-urinary-retention", a: 1, all: [/\b(?:unable to|not able to|can ?no?t|cant|can't) (?:pass|void)\b[^.?]{0,10}\burine\b|\bnot pass(?:ed|ing) urine\b/, /\b(?:distended|palpable|full) bladder\b|\bbladder (?:is )?(?:distended|palpable|full)\b/], not: /\b(?:back ?(?:pain|ache)|legs?|weak\w*|numb\w*|saddle|deliver\w*|pregnan\w*|trauma|accident|fracture)\b/ },
+    { id: "trauma-primary-survey", all: [/\b(?:stab\w*|rta|accident|trauma|gun ?shot|fall|fell|crush\w*)\b/, /\bchest\b/, /\btrache\w* (?:shift\w*|deviat\w*)|\b(?:absent|reduced|no|decreased) (?:breath sounds?|air entry)\b/] },
+    { id: "abdominal-trauma", all: [/\b(?:rta|accident|blunt trauma|steering|run over|fell|fall|stab\w*|gun ?shot|kick\w*)\b/, /\babd\w*\b/, /\b(?:distended|distension|rigid\w*|guarding|tender\w*|bp ?[4-8]\d ?\/|free fluid|efast|fast (?:pos\w*|\+))\b/], not: /\bpregnan\w*\b/ },
+    { id: "sjs-ten", all: [/\b(?:blister\w*|peel\w*|skin (?:loss|slough\w*|detach\w*)|bullae)\b/, /\b(?:mucos\w*|lips?|oral|mouth|eyes?|genital\w*)\b/, /\b(?:carbamazepine|phenytoin|lamotrigine|phenobarb\w*|allopurinol|sulfa\w*|co-?trimoxazole|septran|nevirapine|nsaids?|(?:new|started) (?:drug|medicine|tablet)|drug (?:rash|reaction))\b/] },
+    { id: "self-harm-and-suicide-risk", all: [/\bsuicidal\b|\bwants? to (?:die|end (?:his|her) life|kill (?:him|her)self)\b/], not: /\b(?:tablets?|consum\w*|ingest\w*|poison\w*|overdos\w*|hanging|hanged|drank|swallow\w*|cut)\b/ }
+  ];
+  function bedsideClue(q, child) {
+    q = String(q || "").toLowerCase(); var said = q.replace(/\b(?:no|not|without|denies|nil)\b(?! (?:able|pass\w*|stopping|breath\w*|contract\w*|air|eating))[^.,;?]*/g, " ");
+    var hit = BEDSIDE.filter(function (b) { return !(b.a && child) && b.all.every(function (r) { return r.test(said); }) && !(b.not && b.not.test(q)); });
+    return hit.length === 1 ? hit[0].id : "";   // two pages fit: the words do not decide
   }
   /* DRUG EVIDENCE (2026-10-02). A drug question with no router disease ("paracetamol dose for a 12 kg
    * child", "tramadol on sertraline", "valproate in pregnancy") used to be answered from whatever the
