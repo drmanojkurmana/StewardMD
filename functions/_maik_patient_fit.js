@@ -8,10 +8,11 @@
 
 import { protocolFullParts, protocolRecord, loadProtocolIndex, pickedProtocolSources, normConditionName, conditionNameVariants } from "./_maik_protocol_pick.js";
 import { splitSourceItems, extractQuotePassage } from "./_maik_judge.js";
+import { parseDoses, textMentionsDrug, clauseFiguresForDrug } from "./_maik_protocol_dose.js";
 
-const KIND_ORDER = ["pregnancy", "breastfeeding", "child", "older_adult", "renal", "liver", "copd", "asthma", "heart_failure", "shock", "anticoagulant", "allergy", "immunosuppression", "g6pd"];
+const KIND_ORDER = ["pregnancy", "breastfeeding", "age", "child", "older_adult", "renal", "liver", "copd", "asthma", "heart_failure", "shock", "anticoagulant", "allergy", "immunosuppression", "g6pd"];
 const KIND_LABEL = {
-  pregnancy: "pregnant", breastfeeding: "breastfeeding", child: "child", older_adult: "older adult (75+)",
+  pregnancy: "pregnant", breastfeeding: "breastfeeding", age: "age", child: "child", older_adult: "older adult (75+)",
   renal: "renal impairment", liver: "liver disease", copd: "COPD/CO2 retention", asthma: "asthma",
   heart_failure: "heart failure", shock: "shock/instability", anticoagulant: "on anticoagulant/antiplatelet",
   allergy: "drug allergy", immunosuppression: "immunosuppression", g6pd: "G6PD deficiency"
@@ -24,7 +25,7 @@ const TERMS = {
   breastfeeding: ["breastfeed\\w*", "breast\\s*feeding", "lactating", "lactation"],
   child: ["child(?![-\\s]*(?:pugh|turcotte))\\w*", "paediatric", "pediatric", "infant\\w*", "neonat\\w*", "baby", "babies", "toddler\\w*", "adolescen\\w*"],
   older_adult: ["elderly", "geriatric", "older\\s*adult"],
-  renal: ["egfr", "crcl", "creatinine\\s*clearance", "chronic\\s*kidney\\s*disease", "\\bckd\\b", "renal\\s*(impairment|failure|insufficiency|dysfunction)", "kidney\\s*(failure|impairment)", "dialysis", "haemodialysis", "hemodialysis", "\\besrd\\b", "\\besrf\\b"],
+  renal: ["egfr", "crcl", "creatinine\\s*clearance", "chronic\\s*kidney\\s*disease", "\\bckd\\b", "acute\\s*kidney\\s*injury", "\\baki\\b", "renal\\s*(impairment|failure|insufficiency|dysfunction)", "kidney\\s*(failure|impairment)", "dialysis", "haemodialysis", "hemodialysis", "\\besrd\\b", "\\besrf\\b", "oliguria", "oliguric", "anuria", "anuric"],
   liver: ["cirrho\\w*", "liver\\s*(disease|failure|impairment|dysfunction)", "hepatic\\s*(impairment|failure|dysfunction)", "chronic\\s*liver", "child[-\\s]pugh"],
   copd: ["copd", "chronic\\s*obstructive\\s*pulmonary", "co2\\s*retention", "co2\\s*retainer", "hypercapni\\w*", "hypercarbi\\w*"],
   asthma: ["asthm\\w*"],
@@ -82,6 +83,107 @@ function bpFrom(text) {
   return { sys, hr, shockIndex: m ? Number(m[1]) : null };
 }
 
+/* ---------- Job Z point 1: age shorthand "<n>m" / "<n>f" ----------
+ * Doctors in India write 58m / 34f for years + sex. "<n>m" straight after the
+ * start or a comma is years UNLESS the question shows a small child (baby,
+ * infant, neonate, newborn, toddler, "month(s)", "mo", weight under 20 kg,
+ * feeding words such as breastfed). "<n>f" is never months; a lone m/f age of
+ * 0 to 36 with no such clue is years. A breastfeeding mother, a pregnancy, or
+ * a relative ("brother", "his son", "her 4m baby") never makes the patient a
+ * child: clues introduced by a relative possessive or noun do not count when
+ * the patient is anchored as an adult (pregnant, breastfeeding, an explicit
+ * adult age/shorthand, or an explicit years age). */
+function clauseBeforeText(text, idx) {
+  const cut = Math.max(text.lastIndexOf(".", idx), text.lastIndexOf(",", idx), text.lastIndexOf(";", idx), text.lastIndexOf("\n", idx));
+  return text.slice(cut + 1, idx);
+}
+function relativeIntroduced(text, idx, adultAnchor) {
+  const before = clauseBeforeText(text, idx);
+  if (adultAnchor && /\b(?:her|his|their)\s+(?:\d{1,3}\s*(?:m|mo|months?|mos?)?\s*)?$/.test(before)) return true;
+  if (/\b(?:wife|husband|brother|sister|son|daughter|partner|spouse|father)\b[^,;]{0,30}$/.test(before)) return true;
+  return false;
+}
+function smallChildClue(text, adultAnchor) {
+  let m;
+  const clueRe = /\b(?:baby|babies|infant\w*|neonat\w*|newborn|toddler\w*|breast[\s-]*fed|formula[\s-]*fed)\b/g;
+  while ((m = clueRe.exec(text))) { if (!relativeIntroduced(text, m.index, adultAnchor)) return true; }
+  const monthRe = /(\d{1,3})[\s-]*months?\b/g;
+  while ((m = monthRe.exec(text))) {
+    if (Number(m[1]) <= 36 && !relativeIntroduced(text, m.index, adultAnchor)) return true;
+  }
+  const wtRe = /(\d{1,3}(?:\.\d+)?)\s*kg\b/g;
+  while ((m = wtRe.exec(text))) {
+    if (Number(m[1]) < 20 && !relativeIntroduced(text, m.index, adultAnchor)) return true;
+  }
+  return false;
+}
+/* One reading for the whole pipeline: {shorthand, years, months, sex, text,
+ * adultAnchor}. text is the plain line for the writer ("19-year-old male",
+ * "11-month-old child"); shorthand is true only for the m/f/mo token. */
+export function patientAgeReading(question, patientCase) {
+  const parts = [String(question || "")].concat(flattenCase(patientCase));
+  const text = parts.join(". ").toLowerCase().replace(/’/g, "'");
+  const cand = /(?:^|[,;]\s*)(\d{1,3})\s*(mo|m|f)\b/.exec(text);
+  const candN = cand ? Number(cand[1]) : null;
+  const candSuf = cand ? cand[2] : null;
+  const pregHit = !!firstNonExcludedMatch("pregnancy", text);
+  const bfHit = !!firstNonExcludedMatch("breastfeeding", text);
+  const plainAge = ageFrom(text);
+  const adultAnchor = pregHit || bfHit || (candSuf === "f") || (candN != null && candSuf === "m" && candN >= 18) || (plainAge != null && plainAge >= 18);
+  let explicitMonths = null;
+  const mmRe = /(\d{1,3})[-\s]*months?[-\s]*old\b/g;
+  let m;
+  while ((m = mmRe.exec(text))) {
+    if (!relativeIntroduced(text, m.index, adultAnchor)) { explicitMonths = Number(m[1]); break; }
+  }
+  const out = { shorthand: false, years: null, months: null, sex: null, text: "", adultAnchor };
+  if (cand) {
+    out.shorthand = true;
+    if (candSuf === "mo") {
+      out.months = candN; out.sex = "m";
+      out.text = candN + "-month-old child";
+      return out;
+    }
+    if (candSuf === "f") {
+      out.years = candN; out.sex = "f";
+      out.text = candN + "-year-old female";
+      return out;
+    }
+    out.sex = "m";
+    if (explicitMonths != null) {
+      out.months = explicitMonths;
+      out.text = explicitMonths + "-month-old child";
+    } else if (smallChildClue(text, adultAnchor)) {
+      out.months = candN;
+      out.text = candN + "-month-old child";
+    } else {
+      out.years = candN;
+      out.text = candN + "-year-old male";
+    }
+    return out;
+  }
+  if (explicitMonths != null) {
+    out.months = explicitMonths;
+    out.text = explicitMonths + "-month-old child";
+  }
+  return out;
+}
+/* First child-word match that is about the patient: the shared negation and
+ * other-person exclusions, plus a relative's baby ("her 4m baby") when the
+ * patient is anchored as an adult. */
+function firstPatientChildMatch(text, adultAnchor) {
+  const re = termRe("child");
+  let m;
+  while ((m = re.exec(text))) {
+    const before = text.slice(Math.max(0, m.index - 60), m.index);
+    if (NEG_RE.test(before)) continue;
+    if (OTHER_RE.test(before) && !/\bpatient\b[^,;]{0,30}$/.test(before)) continue;
+    if (relativeIntroduced(text, m.index, adultAnchor)) continue;
+    return m;
+  }
+  return null;
+}
+
 function firstNonExcludedMatch(kind, text) {
   const re = termRe(kind);
   let m;
@@ -110,15 +212,21 @@ export function patientModifiers(question, patientCase) {
   }
   if (firstNonExcludedMatch("breastfeeding", text)) add("breastfeeding", "");
 
+  const reading = patientAgeReading(text);
   const age = ageFrom(text);
-  const months = monthsFrom(text);
+  const months = reading.months != null ? reading.months : null;
+  const yearsAge = reading.years != null ? reading.years : age;
   const weight = weightFrom(text);
-  const childWord = firstNonExcludedMatch("child", text);
-  if (childWord || (age != null && age < 18) || (months != null && months < 216) || (weight != null && weight < 40 && (childWord || age != null))) {
-    add("child", months != null ? months + " months old" : (age != null ? age + " years old" : (weight != null ? weight + " kg" : "")));
+  const childAnchor = reading.adultAnchor || found.has("pregnancy") || found.has("breastfeeding");
+  const childWord = firstPatientChildMatch(text, childAnchor);
+  if (childWord || (reading.months == null && yearsAge != null && yearsAge < 18) || (months != null && months < 216) || (weight != null && weight < 40 && (childWord || yearsAge != null))) {
+    add("child", months != null ? months + " months old" : (yearsAge != null ? yearsAge + " years old" : (weight != null ? weight + " kg" : "")));
   }
-  if ((age != null && age >= 75) || firstNonExcludedMatch("older_adult", text)) {
-    add("older_adult", age != null && age >= 75 ? age + " years old" : "");
+  if ((reading.months == null && yearsAge != null && yearsAge >= 75) || firstNonExcludedMatch("older_adult", text)) {
+    add("older_adult", yearsAge != null && yearsAge >= 75 ? yearsAge + " years old" : "");
+  }
+  if (reading.shorthand && !found.has("age")) {
+    found.set("age", { kind: "age", label: reading.text, detail: "", shorthand: true, ageText: reading.text, years: reading.years, months: reading.months, sex: reading.sex });
   }
 
   const renalHit = firstNonExcludedMatch("renal", text);
@@ -130,7 +238,7 @@ export function patientModifiers(question, patientCase) {
     if (impaired) add("renal", eg ? (text.slice(Math.max(0, eg.index), eg.index + 24).trim()) : "");
   }
   // Creatinine 2 mg/dL (177 micromol/L) or more, in either unit.
-  const cr = /\b(?:creatinine|creat|crea|scr)\s*(?:is|:|=|of)?\s*(\d{1,4}(?:\.\d+)?)/.exec(text);
+  const cr = /\b(?:creatinine|creat|crea|scr|cr)\s*(?:is|:|=|of)?\s*(\d{1,4}(?:\.\d+)?)/.exec(text);
   if (cr && !found.has("renal") && ((Number(cr[1]) >= 2 && Number(cr[1]) < 25) || Number(cr[1]) >= 177)) add("renal", cr[0]);
   if (firstNonExcludedMatch("liver", text)) add("liver", "");
   if (firstNonExcludedMatch("copd", text)) add("copd", /co2\s*ret|hypercapni/.test(text) && !/\bcopd\b/.test(text) ? "CO2 retention" : "");
@@ -177,7 +285,7 @@ const FIT_TERMS = {
   breastfeeding: /\b(?:breastfeed\w*|breast\s*feeding|lactating|lactation)\b/i,
   child: /\b(?:child(?![-\s]*(?:pugh|turcotte))\w*|paediatric|pediatric|infant\w*|neonat\w*|baby|babies|toddler\w*|adolescen\w*)\b/i,
   older_adult: /\b(?:elderly|geriatric|older\s*(?:adult|patient|people|person))\b/i,
-  renal: /\b(?:renal|kidney|egfr|creatinine\s*clearance|dialysis|ckd)\b/i,
+  renal: /\b(?:renal|kidney|egfr|crcl|creatinine\s*clearance|dialysis|ckd)\b/i,
   liver: /\b(?:liver|hepatic|cirrho\w*)\b/i,
   copd: /\b(?:copd|chronic\s*obstructive|hypercapni\w*|co2\s*retention)\b/i,
   asthma: /\b(?:asthm\w*)\b/i,
@@ -373,6 +481,181 @@ function rankLines(cands, toks, cap) {
   return out;
 }
 
+/* ---------- Job Z point 2: the protocol's own drug limits ----------
+ * A picked protocol's section line may give the general dose ("allopurinol
+ * up to 800 mg/day") while its drugs entry holds the limit for this patient
+ * ("100 to 200 mg once daily if CrCl below 20 mL/min"). When the section line
+ * doses a drug whose entry holds a kidney, liver, age or pregnancy limit
+ * that fits this patient, the limit clause rides right beside the dose line
+ * under THIS PATIENT, and /cite warns on a higher dose with no reduction
+ * mentioned. No clinical facts are invented: every clause is verbatim. */
+const LIMIT_KIND_RES = {
+  renal: /\b(?:renal|kidney|crcl|egfr|creatinine\s*clearance|dialysis|ckd)\b/i,
+  liver: /\b(?:hepatic|liver|cirrhosis|child[- ]pugh)\b/i,
+  pregnancy: /\bpregnan\w*\b/i,
+  breastfeeding: /\b(?:breastfeed\w*|breast\s*feeding|lactat\w*)\b/i,
+  child: /\b(?:child(?:ren)?|paediatric|pediatric|infant\w*|neonat\w*|baby|babies|toddler\w*|adolescen\w*)\b/i,
+  older_adult: /\b(?:elderly|geriatric|older\s+(?:adult|patient|people|person))\b/i
+};
+const LIMIT_KIND_ORDER = ["renal", "liver", "pregnancy", "breastfeeding", "child", "older_adult"];
+function splitLimitClauses(text) {
+  const prot = String(text || "").replace(/(\d)\.(\d)/g, "$1<DEC>$2");
+  return prot.split(/[;.]+/).map((s) => s.trim().split("<DEC>").join(".")).filter(Boolean);
+}
+function patientCrClValue(textLower) {
+  const t = String(textLower || "");
+  const m = /(?:crcl|creatinine\s*clearance)\D{0,12}(\d{1,3})/.exec(t) || /\begfr\D{0,12}(\d{1,3})/.exec(t);
+  return m ? Number(m[1]) : null;
+}
+function renalConditionOf(clause) {
+  const m = /(?:crcl|egfr|creatinine\s*clearance)\s*(below|less\s+than|under|above|greater\s+than|over|<=|>=|<|>|≤|≥)\s*(\d{1,3})/i.exec(String(clause || ""));
+  if (!m) return null;
+  const cmp = m[1].toLowerCase().replace(/\s+/g, " ");
+  const dir = (cmp === "above" || cmp === "greater than" || cmp === "over" || cmp === ">" || cmp === ">=" || cmp === "≥") ? "above" : "below";
+  let end = m.index + m[0].length;
+  const unitM = /^\s*(?:ml\s*\/?\s*(?:min|minute|hour|hr|s|sec)\b|ml\b|units?\b)/i.exec(String(clause || "").slice(end));
+  if (unitM) end += unitM[0].length;
+  return { dir, value: Number(m[2]), idx: m.index, end };
+}
+function conditionHolds(value, cond) {
+  return cond.dir === "below" ? value < cond.value : value > cond.value;
+}
+function drugEntriesOfRecord(rec) {
+  const out = [];
+  if (!rec || typeof rec !== "object") return out;
+  if (Array.isArray(rec.drugs) && rec.drugs.length) {
+    rec.drugs.forEach((d) => {
+      if (!d || !(d.name || d.drug)) return;
+      const name = String(d.name || d.drug).replace(/\s+/g, " ").trim();
+      const doseText = d.dose ? String(d.dose) : "";
+      const notesText = d.notes ? String(d.notes) : "";
+      const text = [name, doseText ? ": " + doseText : "", notesText ? " " + notesText : ""].join("").replace(/\s+/g, " ").trim();
+      if (name && text.length >= 8) out.push({ name, doseText, notesText, text });
+    });
+    return out;
+  }
+  if (Array.isArray(rec.fullParts) && Array.isArray(rec.partSections)) {
+    rec.fullParts.forEach((p, i) => {
+      if (String(rec.partSections[i] || "") !== "") return;
+      const text = String(p || "").replace(/\s+/g, " ").trim();
+      if (!text || /^summary:/i.test(text)) return;
+      const name = text.split(":")[0].trim();
+      if (!name || name.length > 60 || name.split(/\s+/).length > 6) return;
+      out.push({ name, doseText: text, notesText: "", text });
+    });
+  }
+  return out;
+}
+function drugLimitsOfRecord(rec, kindsSet, patientTextLower) {
+  const out = [];
+  if (!LIMIT_KIND_ORDER.some((k) => kindsSet.has(k))) return out;
+  const known = patientCrClValue(patientTextLower);
+  drugEntriesOfRecord(rec).forEach((entry) => {
+    const clauseTexts = [];
+    splitLimitClauses(entry.doseText).forEach((c) => clauseTexts.push(c));
+    if (entry.notesText) splitLimitClauses(entry.notesText).forEach((c) => clauseTexts.push(c));
+    for (const clause of clauseTexts) {
+      const doses = parseDoses(clause, {});
+      if (!doses.length) continue;
+      let kindHit = null;
+      for (const kind of LIMIT_KIND_ORDER) {
+        if (!kindsSet.has(kind)) continue;
+        if (LIMIT_KIND_RES[kind].test(clause)) { kindHit = kind; break; }
+        if (kind === "renal" && doses.some((d) => d.renal)) { kindHit = kind; break; }
+        if (kind === "child" && doses.some((d) => d.peds)) { kindHit = kind; break; }
+      }
+      if (!kindHit) continue;
+      const cond = kindHit === "renal" ? renalConditionOf(clause) : null;
+      if (cond && known != null && !conditionHolds(known, cond)) continue;
+      let displayClause = clause.trim();
+      if (cond) displayClause = clause.slice(0, cond.end).trim();
+      const dose = doses[0];
+      out.push({
+        drug: entry.name, kind: kindHit, clause: displayClause,
+        text: entry.name + ": " + displayClause,
+        dose: { lo: dose.lo, hi: dose.hi, fam: dose.fam, basis: dose.basis, freq: dose.freq != null ? dose.freq : null },
+        crclKnown: known != null, cond
+      });
+      break;
+    }
+  });
+  return out;
+}
+function patientTextLowerOf(opts) {
+  const o = opts || {};
+  return [String(o.question || "")].concat(flattenCase(o.patientCase)).join(". ").toLowerCase().replace(/’/g, "'");
+}
+export function protocolDrugLimits(modifiers, records, opts) {
+  const kindsSet = new Set((Array.isArray(modifiers) ? modifiers : []).map((m) => m && m.kind));
+  if (!LIMIT_KIND_ORDER.some((k) => kindsSet.has(k))) return [];
+  const patientText = patientTextLowerOf(opts || {});
+  const out = [], seen = new Set();
+  (Array.isArray(records) ? records : []).forEach((rec) => {
+    drugLimitsOfRecord(rec, kindsSet, patientText).forEach((lim) => {
+      const k = lim.drug.toLowerCase() + "|" + lim.clause.toLowerCase();
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push(lim);
+    });
+  });
+  return out;
+}
+function limitForLine(line, limits) {
+  const t = String(line || "");
+  if (!parseDoses(t, {}).length) return null;
+  for (const lim of limits) {
+    if (t.toLowerCase().indexOf(lim.clause.toLowerCase()) >= 0) continue;
+    if (!textMentionsDrug(t, lim.drug)) continue;
+    // The dose must belong to this drug (nearest drug named before it), so
+    // "Allopurinol intolerant: febuxostat 120 mg" never pairs allopurinol.
+    const hasFig = splitLimitClauses(t).some((cl) => {
+      try { return clauseFiguresForDrug(cl, lim.drug, {}).doses.length > 0; } catch (e) { return false; }
+    });
+    if (hasFig) return lim;
+  }
+  return null;
+}
+const REDUCTION_RE = /\b(?:reduc\w*|lower\w*|adjust\w*|decreas\w*|halv\w*)\b/i;
+/* /cite gate: a cited/partial statement giving a higher dose of a drug than
+ * its protocol limit for this patient, with no mention of reducing it, gains
+ * warn with the limit entry as the reason. When the patient's CrCl is not
+ * known the reason asks for it instead of claiming the limit applies. */
+export function applyProtocolDrugLimitGate(units, verdicts, sources, opts) {
+  const o = opts || {};
+  const vs = Array.isArray(verdicts) ? verdicts.slice() : [];
+  let mods = Array.isArray(o.modifiers) ? o.modifiers : null;
+  if (!mods) { try { mods = patientModifiers(o.question || "", o.patientCase); } catch (e) { mods = []; } }
+  const limits = protocolDrugLimits(mods, Array.isArray(sources) ? sources : [], o);
+  if (!limits.length) return vs;
+  (Array.isArray(units) ? units : []).forEach((u, i) => {
+    const v = vs[i];
+    if (!v || (v.status !== "cited" && v.status !== "partial")) return;
+    if (v.warnReason) return;
+    const text = String((u && (u.checkText || u.text)) || "");
+    if (!text || REDUCTION_RE.test(text)) return;
+    for (const lim of limits) {
+      if (!textMentionsDrug(text, lim.drug)) continue;
+      const figs = [];
+      splitLimitClauses(text).forEach((cl) => {
+        try { clauseFiguresForDrug(cl, lim.drug, {}).doses.forEach((d) => figs.push(d)); } catch (e) {}
+      });
+      const exceed = figs.some((d) => {
+        if (d.fam !== lim.dose.fam) return false;
+        if (/perkg/.test(String(d.basis || "")) || /perkg/.test(String(lim.dose.basis || ""))) return false;
+        const dHi = (d.freq != null && lim.dose.freq != null) ? d.hi * d.freq : d.hi;
+        const lHi = (d.freq != null && lim.dose.freq != null) ? lim.dose.hi * lim.dose.freq : lim.dose.hi;
+        return dHi > lHi + 1e-9;
+      });
+      if (!exceed) continue;
+      let reason = lim.text;
+      if (lim.kind === "renal" && !lim.crclKnown) reason = lim.text + "; check creatinine clearance first";
+      vs[i] = Object.assign({}, v, { warn: true, warnReason: String(reason).replace(/\s+/g, " ").trim().slice(0, 500) });
+      break;
+    }
+  });
+  return vs;
+}
+
 /* Every line mentioning a modifier, verbatim, best fit first, cap 1,500 chars.
  * records: [{title, protocolId?, n?, fullParts|sections|text}]. Returns
  * [{line, title, n}] where n is the record's own number when carried. */
@@ -389,9 +672,16 @@ export function patientFitLines(modifiers, records, opts) {
   const kinds = mods.map((m) => m.kind);
   const allergyDrug = (mods.find((m) => m.kind === "allergy") || {}).detail || "";
   const cands = [];
+  const kindsSet = new Set(kinds);
+  const patientText = patientTextLowerOf(opts);
   records.forEach((rec, ri) => {
     const head = String((rec && (rec.protocolId || "")) + " " + (rec && (rec.title || ""))).replace(/-/g, " ");
-    recordLines(rec).forEach((line, ord) => {
+    // Job Z point 2: this record's drug limits for this patient, computed once.
+    const recLimits = drugLimitsOfRecord(rec, kindsSet, patientText);
+    const drugTexts = new Set(drugEntriesOfRecord(rec).map((e) => e.text));
+    const hitOrds = new Set();
+    const lines = recordLines(rec);
+    lines.forEach((line, ord) => {
       let score = 0, hit = false;
       for (const kind of kinds) {
         const re = FIT_TERMS[kind];
@@ -402,8 +692,25 @@ export function patientFitLines(modifiers, records, opts) {
           if (th > 0) { score += th; hit = true; }
         }
       }
-      if (hit) cands.push({ line, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: score + topicHits(line, toks) + fitBoost(line, kinds), rec: ri, ord });
+      if (hit) {
+        hitOrds.add(ord);
+        let outLine = line, boost = 0;
+        if (recLimits.length && !drugTexts.has(line)) {
+          const lim = limitForLine(line, recLimits);
+          if (lim) { outLine = line + " " + lim.text; boost = 50; }
+        }
+        cands.push({ line: outLine, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: score + boost + topicHits(line, toks) + fitBoost(line, kinds), rec: ri, ord });
+      }
     });
+    // A dose line that mentions no modifier word still carries its limit.
+    if (recLimits.length) {
+      lines.forEach((line, ord) => {
+        if (hitOrds.has(ord) || drugTexts.has(line)) return;
+        const lim = limitForLine(line, recLimits);
+        if (!lim) return;
+        cands.push({ line: line + " " + lim.text, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: 60 + topicHits(line, toks), rec: ri, ord });
+      });
+    }
   });
   for (const c of exc) cands.push(c);
   const seen = new Set();
@@ -503,7 +810,9 @@ export function buildPatientFitTail(modifiers, fitLines) {
     return "\nTHIS CASE: These source lines name a condition picked or stated here. A line about the same decision overrides the general rule; ignore a line about another drug or condition: " + lines + " " + EXCEPTION_TREATMENT_RULE + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
   }
   const who = mods.map((m) => m.label + (m.detail ? " (" + m.detail + ")" : "")).join(", ");
-  return "\nTHIS PATIENT: " + who + ". These source lines mention this kind of patient. A line about the same decision overrides the general rule; ignore a line about another drug or condition:" + (lines ? " " + lines + " " + EXCEPTION_TREATMENT_RULE : "") + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
+  const ageMod = mods.find((m) => m && m.kind === "age" && (m.ageText || m.label));
+  const patientLine = ageMod ? "\nPatient: " + String(ageMod.ageText || ageMod.label) : "";
+  return patientLine + "\nTHIS PATIENT: " + who + ". These source lines mention this kind of patient. A line about the same decision overrides the general rule; ignore a line about another drug or condition:" + (lines ? " " + lines + " " + EXCEPTION_TREATMENT_RULE : "") + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
 }
 
 /* ---------- Job U point 3: child doses for adults (/cite gate) ----------
@@ -523,10 +832,15 @@ function childrenOnly(text) {
 const ADULT_STATED_RE = /\b(?:adults?|women|woman|men|male|female|ladies|gentleman)\b/i;
 export function patientIsAdult(question, patientCase) {
   const mods = patientModifiers(question, patientCase);
-  if (mods.some((m) => m.kind === "child")) return false;
-  if (mods.some((m) => m.kind === "pregnancy")) return true;
   const parts = [String(question || "")].concat(flattenCase(patientCase));
   const text = parts.join(". ").toLowerCase().replace(/’/g, "'");
+  // Job Z: the shorthand reading decides first ("19m ... chemo" is 19 years;
+  // "11m baby" and "18m child 10 kg" are months, never adults).
+  const reading = patientAgeReading(text);
+  if (reading.months != null) return false;
+  if (reading.shorthand && reading.years != null) return reading.years >= 18;
+  if (mods.some((m) => m.kind === "child")) return false;
+  if (mods.some((m) => m.kind === "pregnancy")) return true;
   const age = ageFrom(text);
   if (age != null && age >= 18) return true;
   // No child modifier and the question itself states an adult.

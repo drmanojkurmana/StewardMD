@@ -43,7 +43,7 @@ import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from 
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear, loadProtocolPapersIndex, protocolPaperEntries, fetchPapersByPmids, cleanPhrase } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
 import { buildJudge, readJudge, judgeRowsOf, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
-import { patientModifiers, patientFitLines, exceptionLines, loadExtraProtocolSource, buildPatientFitTail, applyChildDoseGate } from "../../_maik_patient_fit.js";
+import { patientModifiers, patientFitLines, exceptionLines, loadExtraProtocolSource, buildPatientFitTail, applyChildDoseGate, applyProtocolDrugLimitGate } from "../../_maik_patient_fit.js";
 import { safetyReadOn, safetyReadForAnswer, applySafetyFlags, verifySafetyFlags } from "../../_maik_safety_read.js";
 import { protocolGivesDoseForDrug, protocolDosedDrugNames, carriedProtocolSource, stripDosingFromText, filterMonoFactsForProtocolDose, applyProtocolDoseGate, applyNotCoveredDoseGate, DOSING_FILTERED_PLACEHOLDER } from "../../_maik_protocol_dose.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
@@ -2425,6 +2425,9 @@ async function refineCite2Verdicts(env, cpkg, units, verdictsIn, judgeSources, c
     // Job Y point 4 (cite2 only): a dose for a drug whose safety here is not
     // covered (or whose loaded state line says not to use it) gains a warning.
     verdicts = applyNotCoveredDoseGate(units, verdicts, allJudgeSources, { question: ctx.rawQ || "", patientCase: cpkg && cpkg.patientCase });
+    // Job Z point 2 (cite2 only): a dose above the picked protocol's own
+    // kidney/liver/age/pregnancy limit for this patient warns, entry as reason.
+    verdicts = applyProtocolDrugLimitGate(units, verdicts, allJudgeSources, { question: ctx.rawQ || "", patientCase: cpkg && cpkg.patientCase });
   } catch (e) {}
   return { verdicts, allJudgeSources };
 }
@@ -2592,6 +2595,9 @@ async function runCite2JobN(env, a) {
   verdicts = applyProtocolDoseGate(a.units, verdicts, ownSources, { pickedProtocolIds: _picked.ids || [], pickedTitles: (_picked.records || []).map((r) => r && r.title).filter(Boolean), carriedId: a.cpkg && a.cpkg.protocol && a.cpkg.protocol.id, carriedTitle: a.cpkg && a.cpkg.protocol && a.cpkg.protocol.title });
   // Job Y point 4 (cite2 only): dose for a not-covered / do-not-use drug warns.
   verdicts = applyNotCoveredDoseGate(a.units, verdicts, ownSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
+  // Job Z point 2 (cite2 only): dose above the picked protocol's own limit for
+  // this patient warns, with the limit entry as the reason.
+  verdicts = applyProtocolDrugLimitGate(a.units, verdicts, ownSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
   // Job W: resolve the safety read beside the first check. Stage "second"
   // reuses the flags stage "first" carried in citeState (re-verified);
   // a read that missed stage "first" (failed or absent) returns here.
