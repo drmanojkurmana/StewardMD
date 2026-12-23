@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f232a"/>
+      <stop offset="100%" stop-color="#0a181d"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5bfa4"/>
+      <stop offset="100%" stop-color="#c39274"/>
+    </linearGradient>
+    <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9dfc7"/>
+      <stop offset="100%" stop-color="#bfb092"/>
+    </linearGradient>
+    <linearGradient id="brain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfb8ae"/>
+      <stop offset="100%" stop-color="#b48378"/>
+    </linearGradient>
+    <radialGradient id="pus" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#f7e892"/>
+      <stop offset="65%" stop-color="#c4aa46"/>
+      <stop offset="100%" stop-color="#7c6821"/>
+    </radialGradient>
+    <radialGradient id="swelling" cx="40%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#d97706" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#991b1b" stop-opacity="0.68"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="468" height="288" rx="14" fill="url(#bg)" stroke="#1f3b44" stroke-width="2"/>
+  <line x1="234" y1="24" x2="234" y2="276" stroke="#1d353e" stroke-width="1.5" stroke-dasharray="4 5"/>
+
+  <!-- LEFT PANEL: Sagittal head showing Pott's puffy tumour + epidural abscess -->
+  <path d="M188 256 C206 202 210 108 176 64 C144 26 88 26 68 68 C60 88 60 108 60 120 L40 162 C38 170 46 174 56 174 L54 196 C58 206 54 222 68 232 C84 242 108 242 124 256 Z" fill="url(#skin)" stroke="#8c6248" stroke-width="2"/>
+
+  <!-- Forehead subperiosteal swelling (Pott's puffy tumour) -->
+  <path d="M62 72 C40 82 36 112 56 126 L66 116 L68 78 Z" fill="url(#swelling)" stroke="#dc2626" stroke-width="2"/>
+
+  <!-- Frontal skull vault -->
+  <path d="M174 248 C192 198 196 114 166 74 C140 42 96 42 78 76 C70 92 70 112 72 132 L84 134 C82 114 84 96 90 84 C106 54 140 54 158 82 C180 116 178 194 160 248 Z" fill="url(#bone)" stroke="#7c6c51" stroke-width="1.6"/>
+  <!-- Brain (frontal lobe) -->
+  <path d="M90 132 C84 102 90 66 126 60 C162 56 178 96 174 146 C154 150 118 144 90 132 Z" fill="url(#brain)" stroke="#845a51" stroke-width="1.5"/>
+
+  <!-- COMPLETELY OPACIFIED frontal sinus -->
+  <path d="M66 128 C66 104 72 82 84 82 C92 82 94 104 88 134 Z" fill="url(#pus)" stroke="#78631f" stroke-width="1.6"/>
+
+  <!-- Anterior & posterior table breaches -->
+  <path d="M68 100 L60 100" stroke="#ef4444" stroke-width="4.5"/>
+  <path d="M88 102 L97 102" stroke="#ef4444" stroke-width="4.5"/>
+  <!-- Epidural abscess pocket -->
+  <path d="M94 82 C108 86 112 108 98 124 L90 120 Z" fill="url(#pus)" stroke="#dc2626" stroke-width="1.8"/>
+
+  <!-- Natural curved nasal cavity & palate -->
+  <path d="M50 170 C74 148 112 146 134 162 C136 176 126 184 114 184 C94 182 72 184 54 188 Z" fill="#182f37" stroke="#6c5e48" stroke-width="1.4"/>
+  <!-- Hard palate separating nose and oral roof -->
+  <path d="M56 190 C78 188 104 188 126 188" stroke="#f3ebd8" stroke-width="4"/>
+  <!-- Sphenoid sinus (aerated) -->
+  <ellipse cx="144" cy="164" rx="11" ry="8" fill="#0d1e24" stroke="#6c5e48" stroke-width="1.3"/>
+
+  <!-- RIGHT PANEL: Curved coronal skull/orbit/ethmoid slice -->
+  <path d="M254 88 C258 48 300 34 355 34 C410 34 452 48 456 88 L452 214 C448 242 422 254 396 250 L314 250 C288 254 262 242 258 214 Z" fill="url(#bone)" stroke="#7c6c51" stroke-width="1.8"/>
+  <!-- Frontal lobe base superiorly -->
+  <path d="M262 86 C268 54 304 42 355 42 C406 42 442 54 448 86 C400 78 310 78 262 86 Z" fill="url(#brain)" stroke="#845a51" stroke-width="1.5"/>
+
+  <!-- Nasal cavity & midline septum -->
+  <path d="M332 108 H378 L382 224 C368 230 342 230 328 224 Z" fill="#132931" stroke="#6b5e49" stroke-width="1.6"/>
+  <line x1="355" y1="104" x2="355" y2="226" stroke="#c8bda5" stroke-width="3.5"/>
+
+  <!-- Normal RIGHT ethmoid & maxillary sinus (viewer left, aerated dark) -->
+  <g fill="#0c1d23" stroke="#6b5e49" stroke-width="1.4">
+    <ellipse cx="340" cy="112" rx="10" ry="10"/>
+    <ellipse cx="339" cy="136" rx="11" ry="10"/>
+    <path d="M280 176 C296 172 316 172 322 182 L318 224 C306 234 288 230 280 218 Z"/>
+  </g>
+  <!-- Normal RIGHT orbit & globe (viewer left) -->
+  <ellipse cx="295" cy="134" rx="28" ry="25" fill="#23373e" stroke="#6b5e49" stroke-width="1.8"/>
+  <circle cx="295" cy="134" r="14.5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="295" cy="134" r="6" fill="#334155"/>
+
+  <!-- OPACIFIED LEFT ethmoid cells (viewer right, solid purulent) -->
+  <g fill="url(#pus)" stroke="#78631f" stroke-width="1.4">
+    <ellipse cx="370" cy="112" rx="10" ry="10"/>
+    <ellipse cx="371" cy="136" rx="11" ry="10"/>
+  </g>
+  <!-- LEFT maxillary sinus with air-fluid level -->
+  <path d="M388 182 C394 172 414 172 430 176 L430 218 C422 230 404 234 392 224 Z" fill="#0c1d23" stroke="#6b5e49" stroke-width="1.5"/>
+  <path d="M390 202 H430 L430 218 C422 230 404 234 392 224 Z" fill="url(#pus)"/>
+
+  <!-- LEFT orbit with paper-thin LAMINA PAPYRACEA + SUBPERIOSTEAL ABSCESS pushing GLOBE laterally -->
+  <ellipse cx="417" cy="134" rx="29" ry="25" fill="#2c191b" stroke="#6b5e49" stroke-width="1.8"/>
+  <line x1="387" y1="108" x2="387" y2="158" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M388 112 C408 116 408 150 388 156 Z" fill="url(#pus)" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="428" cy="136" r="14.5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="428" cy="136" r="6" fill="#334155"/>
+  <path d="M405 134 H412 M412 134 l-4 -3 M412 134 l-4 3" stroke="#ef4444" stroke-width="2"/>
+
+  <!-- Hotspot anchors (no text) -->
+  <circle cx="78" cy="108" r="3.5" fill="#42cdb5" stroke="#0b1a20" stroke-width="1.3"/>
+  <circle cx="48" cy="100" r="3.5" fill="#f59e0b" stroke="#0b1a20" stroke-width="1.3"/>
+  <circle cx="101" cy="102" r="3.5" fill="#ef4444" stroke="#0b1a20" stroke-width="1.3"/>
+  <circle cx="398" cy="134" r="3.5" fill="#f59e0b" stroke="#0b1a20" stroke-width="1.3"/>
+  <circle cx="428" cy="136" r="3.5" fill="#38bdf8" stroke="#0b1a20" stroke-width="1.3"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f232a"/>
+      <stop offset="100%" stop-color="#0a181d"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d88a88"/>
+      <stop offset="100%" stop-color="#a8595b"/>
+    </linearGradient>
+    <radialGradient id="tonsil" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#e89a95"/>
+      <stop offset="65%" stop-color="#c46666"/>
+      <stop offset="100%" stop-color="#8f3d40"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5bfa4"/>
+      <stop offset="100%" stop-color="#bc8b6c"/>
+    </linearGradient>
+    <linearGradient id="air" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3a47"/>
+      <stop offset="100%" stop-color="#0b1a20"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="468" height="288" rx="14" fill="url(#bg)" stroke="#1f3b44" stroke-width="2"/>
+  <line x1="238" y1="24" x2="238" y2="276" stroke="#1d353e" stroke-width="1.5" stroke-dasharray="4 5"/>
+
+  <!-- LEFT PANEL: Open-mouth view with Grade 4 hypertrophic tonsils, uvula clearly visible above narrowed airway slot -->
+  <ellipse cx="122" cy="152" rx="94" ry="110" fill="url(#lip)" stroke="#7c3e42" stroke-width="2"/>
+  <ellipse cx="122" cy="152" rx="76" ry="90" fill="#461e23"/>
+  <path d="M62 84 Q122 52 182 84 L176 98 Q122 72 68 98 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M68 208 Q122 238 176 208 L180 220 Q122 252 64 220 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <path d="M52 134 C68 88 176 88 192 134 C170 116 146 116 134 128 L110 128 C98 116 74 116 52 134 Z" fill="#d07474" stroke="#8a3c40" stroke-width="1.6"/>
+  <path d="M54 196 C84 176 160 176 190 196 C172 222 72 222 54 196 Z" fill="#cb777b" stroke="#8a4248" stroke-width="1.5"/>
+
+  <!-- Hypertrophic RIGHT palatine tonsil (viewer left) -->
+  <path d="M52 128 C66 108 108 110 113 148 C116 178 96 194 64 186 C52 178 48 152 52 128 Z" fill="url(#tonsil)" stroke="#732e33" stroke-width="1.8"/>
+  <path d="M74 134 Q82 142 78 152 M92 142 Q98 154 90 164 M68 158 Q74 166 70 172" stroke="#7d3237" stroke-width="1.4" opacity="0.7"/>
+
+  <!-- Hypertrophic LEFT palatine tonsil (viewer right) -->
+  <path d="M192 128 C178 108 136 110 131 148 C128 178 148 194 180 186 C192 178 196 152 192 128 Z" fill="url(#tonsil)" stroke="#732e33" stroke-width="1.8"/>
+  <path d="M170 134 Q162 142 166 152 M152 142 Q146 154 154 164 M176 158 Q170 166 174 172" stroke="#7d3237" stroke-width="1.4" opacity="0.7"/>
+
+  <!-- Narrowed central oropharyngeal airway gap (strictly BELOW uvula tip, clean slot!) -->
+  <path d="M115 154 L129 154 L127 186 L117 186 Z" fill="#071318" stroke="#42cdb5" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+  <!-- Displaced/compressed uvula sitting clearly above airway gap -->
+  <path d="M112 114 C112 132 115 148 122 154 C129 148 132 132 132 114 Z" fill="#e58c8c" stroke="#7c353a" stroke-width="1.5"/>
+
+  <!-- RIGHT PANEL: Sagittal upper airway collapse -->
+  <path d="M430 264 C446 210 450 112 422 66 C394 26 334 30 310 68 L302 96 L278 134 C276 142 284 146 294 146 L292 166 C296 176 290 190 302 204 C312 214 330 218 334 234 L334 264 Z" fill="url(#skin)" stroke="#8b6248" stroke-width="2"/>
+  <path d="M312 104 C340 88 378 88 394 114 L394 264 L368 264 C372 232 374 202 368 182 C364 166 368 148 358 134 C344 126 322 126 306 124 Z" fill="url(#air)" stroke="#2c4f5c" stroke-width="1.4"/>
+  <path d="M366 94 C384 96 396 112 392 132 C376 126 364 112 366 94 Z" fill="#c47575" stroke="#7c3b3d" stroke-width="1.5"/>
+  <path d="M300 132 C318 130 334 130 346 130 L346 138 C332 138 318 138 302 140 Z" fill="#f3ebd8" stroke="#857458" stroke-width="1.3"/>
+  <path d="M344 132 C364 134 382 148 386 170 C380 174 374 168 368 158 C362 148 352 140 342 138 Z" fill="#e08384" stroke="#7c353a" stroke-width="1.5"/>
+  <path d="M300 156 C332 146 368 158 382 186 C388 202 380 218 362 214 C346 210 336 196 324 190 L298 186 Z" fill="#cb777b" stroke="#843c41" stroke-width="1.6"/>
+  <ellipse cx="304" cy="196" rx="8" ry="12" fill="#f3ebd8" stroke="#857458" stroke-width="1.4"/>
+  <path d="M372 152 H388" stroke="#f59e0b" stroke-width="2.6"/>
+  <path d="M370 194 H388" stroke="#ef4444" stroke-width="2.6"/>
+  <!-- Epiglottis leaf -->
+  <path d="M370 222 C376 206 386 204 384 228" stroke="#f3ebd8" stroke-width="4"/>
+
+  <!-- Hotspot anchors (no text) -->
+  <circle cx="84" cy="150" r="3.5" fill="#42cdb5" stroke="#0b1a20" stroke-width="1.3"/>
+  <circle cx="160" cy="150" r="3.5" fill="#42cdb5" stroke="#0b1a20" stroke-width="1.3"/>
+  <circle cx="122" cy="134" r="3.5" fill="#f59e0b" stroke="#0b1a20" stroke-width="1.3"/>
+  <circle cx="122" cy="170" r="3.5" fill="#38bdf8" stroke="#0b1a20" stroke-width="1.3"/>
+  <circle cx="382" cy="160" r="3.5" fill="#ef4444" stroke="#0b1a20" stroke-width="1.3"/>
+</svg>

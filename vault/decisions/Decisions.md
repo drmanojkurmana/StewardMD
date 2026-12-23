@@ -13508,3 +13508,14 @@ their own proof (`queueSelfProved`). Deck backups get a second key when `PREP_DE
 `ownerOK` also accepts an `owner` custom claim (`scripts/set-owner-claims.mjs`).
 
 **Why.** WardSynQ browsers, patients and gateways cannot attest; anonymous and credential-less calls stay refused.
+
+## 2026-12-24 · Otós (Ear, Nose and Throat) ships ON for all and free
+
+**Decision.** Otós is the fourth host on the specialty engine: Learn, Test and four labs (Hearing, Vertigo, Ear, Scope).
+ON for everyone and free at both levels while the app is in testing (owner). Content is ai_drafted with the draft mark on.
+
+**Why.** ENT had questions and lessons but nothing to practise on. The labs compute their findings from rules, so tests
+agree with each other, and need no patient photographs (no eardrum image set has a confirmed licence).
+
+**Rule.** A camera cannot mirror. The larynx is drawn front-down for the flexible scope, front-up for the mirror view.
+See [[Otós]].

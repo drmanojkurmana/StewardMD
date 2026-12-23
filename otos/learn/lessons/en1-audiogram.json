@@ -8,8 +8,7 @@
     "verify": [
       "WHO 2021 better-ear PTA4 grades: <20 normal, 20 to <35 mild, 35 to <50 moderate, 50 to <65 moderately severe, 65 to <80 severe, 80 to <95 profound, >=95 complete",
       "ISO/ASHA symbols: right AC O / triangle, left AC X / square; right BC < / [, left BC > / ] (note BSA 2018 uses unspecific triangle for unmasked BC)",
-      "Modified Hughson-Westlake down 10 up 5 rule",
-      "Image otosclerosis-fig2.webp shows [ labelled 'Bone Conduction (Unmasked)': verify caption clarification suffices or replace later with < symbol diagram"
+      "Modified Hughson-Westlake down 10 up 5 rule"
     ]
   },
   "competencies": [],
@@ -22,65 +21,76 @@
     "hi": "आवृत्ति क्षैतिज और श्रवण स्तर नीचे की ओर बढ़ता है। पहले बोन कंडक्शन (कॉक्लिया की स्थिति) देखें, फिर [[en1-abg]] (कंडक्टिव हिस्सा), और फिर गंभीरता के लिए [[en1-pta]] निकालें।"
   },
   "see": {
-    "img": "learn/media/en1-audiogram.webp",
-    "w": 960,
-    "h": 717,
+    "diagram": "diagrams/en1-audiogram.svg",
+    "w": 480,
+    "h": 300,
     "alt": {
-      "en": "A pure-tone audiogram plotting frequency from 125 to 8000 Hz against hearing level from 0 to 120 dB HL for the right ear. Red circles along the lower solid line show air conduction around 45 to 55 dB HL, a dashed red upper curve shows bone conduction with a dip at 2000 Hz (Carhart notch), and a vertical arrow marks the air-bone gap at 500 Hz.",
-      "hi": "दाएँ कान का प्योर-टोन ऑडियोग्राम जिसमें 125 से 8000 Hz आवृत्ति और 0 से 120 dB HL स्तर है। निचली ठोस लाल रेखा और गोले 45 से 55 dB HL पर एयर कंडक्शन दिखाते हैं, ऊपरी बिंदीदार लाल रेखा 2000 Hz पर dip (Carhart notch) के साथ बोन कंडक्शन दिखाती है और तीर 500 Hz पर एयर-बोन गैप दर्शाता है।"
+      "en": "A pure-tone audiogram without text showing a right-ear conductive hearing loss. Dashed red unmasked bone-conduction symbols (<) lie near 5 to 10 dB HL with a 25 dB dip at 2000 Hz (Carhart notch). Solid red air-conduction circles (O) sit near 45 to 55 dB HL. An amber vertical double arrow marks the 50 dB air-bone gap at 500 Hz. A compact key on the right shows red O, <, [ and blue X, >.",
+      "hi": "बिना पाठ का प्योर-टोन ऑडियोग्राम जो दाएँ कान की कंडक्टिव हानि दिखाता है। बिंदीदार लाल unmasked बोन-कंडक्शन चिह्न (<) 5 से 10 dB HL पर हैं और 2000 Hz पर 25 dB का dip (Carhart notch) है। ठोस लाल एयर-कंडक्शन गोले (O) 45 से 55 dB HL पर हैं। 500 Hz पर पीला तीर 50 dB एयर-बोन गैप दिखाता है और दाईं ओर लाल O, <, [ तथा नीले X, > की कुंजी है।"
     },
     "caption": {
-      "en": "Right-ear conductive loss with a Carhart notch at 2000 Hz. Note: on standard ISO/ASHA charts, < is unmasked right BC and [ is masked right BC.",
-      "hi": "दाएँ कान की कंडक्टिव हानि और 2000 Hz पर Carhart notch। नोट: मानक ISO/ASHA चार्ट पर < unmasked दायाँ BC और [ masked दायाँ BC होता है।"
+      "en": "Right-ear conductive loss with a Carhart notch at 2000 Hz. ISO/ASHA symbols shown in key: red O (right AC), red < (right unmasked BC), red [ (right masked BC), blue X (left AC), blue > (left unmasked BC).",
+      "hi": "दाएँ कान की कंडक्टिव हानि और 2000 Hz पर Carhart notch। कुंजी में ISO/ASHA चिह्न: लाल O (दायाँ AC), लाल < (दायाँ unmasked BC), लाल [ (दायाँ masked BC), नीला X (बायाँ AC), नीला > (बायाँ unmasked BC)।"
     },
-    "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.33,
-        "y": 0.22,
+        "x": 0.346,
+        "y": 0.177,
         "label": {
-          "en": "Bone-conduction curve",
-          "hi": "बोन कंडक्शन रेखा"
+          "en": "Unmasked BC (<)",
+          "hi": "Unmasked BC (<)"
         },
         "note": {
-          "en": "Dashed red line testing the cochlea directly (250 to 4000 Hz). Here it sits near 5 to 15 dB HL except at 2000 Hz, showing preserved cochlear reserve.",
-          "hi": "बिंदीदार लाल रेखा सीधे कॉक्लिया को जाँचती है (250 से 4000 Hz)। यहाँ 2000 Hz छोड़कर स्तर सामान्य के पास है।"
+          "en": "Dashed red curve using standard < symbols for right unmasked bone conduction (5 dB HL at 500 Hz), testing cochlear reserve directly.",
+          "hi": "दाएँ unmasked बोन कंडक्शन के लिए मानक < चिह्नों वाली बिंदीदार लाल रेखा (500 Hz पर 5 dB HL), जो सीधे कॉक्लिया की स्थिति दिखाती है।"
         }
       },
       {
-        "x": 0.34,
-        "y": 0.42,
+        "x": 0.346,
+        "y": 0.327,
         "label": {
           "en": "Air-bone gap",
           "hi": "एयर-बोन गैप"
         },
         "note": {
-          "en": "AC minus BC at 500 Hz is about 50 dB (55 minus 5 dB), proving a significant conductive block in the outer or middle ear.",
-          "hi": "500 Hz पर AC घटा BC लगभग 50 dB (55 घटा 5 dB) है, जो बाहरी या मध्य कान की रुकावट साबित करता है।"
+          "en": "AC minus BC at 500 Hz is 50 dB (55 minus 5 dB), proving a significant conductive block in the outer or middle ear.",
+          "hi": "500 Hz पर AC घटा BC = 50 dB (55 घटा 5 dB), जो बाहरी या मध्य कान की रुकावट साबित करता है।"
         }
       },
       {
-        "x": 0.33,
-        "y": 0.51,
+        "x": 0.346,
+        "y": 0.477,
         "label": {
-          "en": "Air-conduction curve",
-          "hi": "एयर कंडक्शन रेखा"
+          "en": "Air-conduction curve (O)",
+          "hi": "एयर कंडक्शन रेखा (O)"
         },
         "note": {
-          "en": "Solid red line with O symbols for the right ear (blue X for the left ear). Tests the entire pathway from outer canal to brain.",
-          "hi": "दाएँ कान के लिए O चिह्न वाली ठोस लाल रेखा (बाएँ के लिए नीला X)। यह बाहरी नली से दिमाग़ तक पूरा रास्ता जाँचती है।"
+          "en": "Solid red line with O symbols for the right ear (55 dB HL at 500 Hz; blue X is used for left AC).",
+          "hi": "दाएँ कान के लिए O चिह्नों वाली ठोस लाल रेखा (500 Hz पर 55 dB HL; बाएँ के लिए नीला X)।"
         }
       },
       {
-        "x": 0.5,
-        "y": 0.43,
+        "x": 0.538,
+        "y": 0.297,
         "label": {
           "en": "Carhart notch (2000 Hz)",
           "hi": "Carhart notch (2000 Hz)"
         },
         "note": {
-          "en": "Mechanical dip in BC sharpest at 2000 Hz (classically ~15 dB) seen in otosclerosis. It improves after successful stapes surgery.",
-          "hi": "Otosclerosis में 2000 Hz पर दिखने वाला यांत्रिक BC dip (आमतौर पर ~15 dB)। सफल stapes सर्जरी के बाद यह सुधर जाता है।"
+          "en": "Mechanical BC dip sharpest at 2000 Hz (25 dB HL here) seen in otosclerosis. It improves after successful stapes surgery.",
+          "hi": "Otosclerosis में 2000 Hz पर दिखने वाला यांत्रिक BC dip (यहाँ 25 dB HL)। सफल stapes सर्जरी के बाद यह सुधर जाता है।"
+        }
+      },
+      {
+        "x": 0.898,
+        "y": 0.4,
+        "label": {
+          "en": "Symbol key (ISO/ASHA)",
+          "hi": "चिह्न कुंजी (ISO/ASHA)"
+        },
+        "note": {
+          "en": "From top: right AC unmasked (O), right BC unmasked (<), right BC masked ([), left AC unmasked (X), left BC unmasked (>).",
+          "hi": "ऊपर से: दायाँ AC unmasked (O), दायाँ BC unmasked (<), दायाँ BC masked ([), बायाँ AC unmasked (X), बायाँ BC unmasked (>)।"
         }
       }
     ]

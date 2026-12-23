@@ -22,77 +22,76 @@
     "hi": "Epley, Semont, Gufoni या barbecue roll चुनने से पहले positional nystagmus की दिशा और अवधि से सटीक नलिका और क्रियाविधि (canalithiasis बनाम [[enr1-cupulolithiasis]]) तय करें।"
   },
   "see": {
-    "img": "learn/media/enr1-canal-variants-bppv.webp",
-    "w": 960,
-    "h": 717,
+    "diagram": "diagrams/enr1-canal-variants-bppv.svg",
+    "w": 480,
+    "h": 300,
     "alt": {
-      "en": "Composite diagram showing calcium carbonate otoconia migrating from the utricle into the posterior semicircular canal, the Dix-Hallpike diagnostic test with an inset noting upbeating torsional nystagmus, and the four-step Epley repositioning manoeuvre.",
-      "hi": "संयुक्त चित्र जिसमें utricle से posterior semicircular canal में otoconia का जाना, Dix-Hallpike जाँच और upbeating torsional nystagmus का इनसेट, तथा चार कदम का Epley repositioning manoeuvre दिख रहा है।"
+      "en": "Two-panel diagram without text. On the left, the utricle links to three colour-coded semicircular canals: posterior (amber, containing free otoconia), horizontal (teal, containing free otoconia) and anterior (violet). On the top right, two mini-tubes compare free-floating canalithiasis (amber) with cupulolithiasis adherent to the cupula (blue tube with red particles). Bottom right shows Epley step 3 with the nose angled 45 degrees downward toward the floor and a four-step barbecue roll ring for horizontal canal BPPV.",
+      "hi": "बिना पाठ का दो-पैनल चित्र। बाईं ओर utricle से जुड़ी तीन रंगीन अर्धवृत्ताकार नलियाँ: posterior (पीली, मुक्त कणों सहित), horizontal (teal, मुक्त कणों सहित) और anterior (बैंगनी)। ऊपर दाईं ओर canalithiasis (मुक्त कण) बनाम cupulolithiasis (कप्यूला से चिपके कण)। नीचे दाईं ओर Epley चरण 3 (नाक 45 डिग्री ज़मीन की ओर) और horizontal कैनाल के लिए barbecue roll रिंग।"
     },
     "caption": {
-      "en": "Posterior canal canalithiasis is the prototype (~85 to 95%); horizontal and anterior variants need distinct tests and manoeuvres.",
-      "hi": "पोस्टीरियर कैनाल canalithiasis सबसे आम है (~85 से 95%); horizontal और anterior प्रकारों में अलग जाँच व तरीके लगते हैं।"
+      "en": "Three semicircular canals (amber posterior, teal horizontal, violet anterior), canalithiasis versus cupulolithiasis, Epley step 3 downward face orientation and 360-degree barbecue roll.",
+      "hi": "तीन अर्धवृत्ताकार नलियाँ (पीली posterior, teal horizontal, बैंगनी anterior), canalithiasis बनाम cupulolithiasis, Epley चरण 3 में नाक की नीचे दिशा और 360 डिग्री barbecue roll।"
     },
-    "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.2,
-        "y": 0.3,
+        "x": 0.254,
+        "y": 0.52,
         "label": {
           "en": "Utricle (otoconia source)",
-          "hi": "Utricle (otoconia का स्रोत)"
+          "hi": "Utricle (कणों का स्रोत)"
         },
         "note": {
-          "en": "Calcium carbonate crystals detach from the utricle macula and enter any semicircular canal (posterior most often by gravity).",
-          "hi": "कैल्शियम कार्बोनेट कण utricle से अलग होकर किसी भी नलिका में गिर सकते हैं (गुरुत्व के कारण अधिकतर posterior नलिका में)।"
+          "en": "Source of displaced calcium carbonate otoconia; all repositioning manoeuvres return debris here.",
+          "hi": "छिटके हुए otoconia का स्रोत; हर पुनर्स्थापन प्रक्रिया इन्हें वापस यहीं लाती है।"
         }
       },
       {
-        "x": 0.4,
-        "y": 0.4,
+        "x": 0.358,
+        "y": 0.767,
         "label": {
-          "en": "Posterior canal canalithiasis",
-          "hi": "पोस्टीरियर नलिका canalithiasis"
+          "en": "Posterior canal (amber)",
+          "hi": "Posterior canal (पीली)"
         },
         "note": {
-          "en": "Free-floating debris gives brief latency (1 to 20 s), duration < 1 min and fatigable nystagmus. Attached debris (cupulolithiasis) persists > 1 min.",
-          "hi": "तैरते कण 1 से 20 सेकंड बाद शुरू होकर < 1 मिनट में थम जाते हैं। चिपके कण (cupulolithiasis) > 1 मिनट लगातार चलते हैं।"
+          "en": "85 to 90% of cases. Upbeat-torsional nystagmus on Dix-Hallpike; treat with Epley or Semont.",
+          "hi": "85 से 90% मामले। Dix-Hallpike पर upbeat-torsional निस्टागमस; उपचार Epley या Semont।"
         }
       },
       {
-        "x": 0.65,
-        "y": 0.3,
+        "x": 0.117,
+        "y": 0.56,
         "label": {
-          "en": "Dix-Hallpike test",
-          "hi": "Dix-Hallpike जाँच"
+          "en": "Horizontal canal (teal)",
+          "hi": "Horizontal canal (teal)"
         },
         "note": {
-          "en": "Turn head 45 deg to test side, lower supine with neck extended 20 deg. Observe 30 to 60 s. Negative DH with BPPV history needs a supine roll test.",
-          "hi": "सिर जाँच की ओर 45 डिग्री मोड़कर 20 डिग्री पीछे लटकाएँ और 30 से 60 सेकंड देखें। नकारात्मक आए तो supine roll जाँच करें।"
+          "en": "Tested with supine roll test. Geotropic or apogeotropic horizontal nystagmus; treat with barbecue roll or Gufoni.",
+          "hi": "Supine roll test से जाँच। Geotropic या apogeotropic निस्टागमस; उपचार barbecue roll या Gufoni।"
         }
       },
       {
-        "x": 0.88,
-        "y": 0.24,
+        "x": 0.823,
+        "y": 0.273,
         "label": {
-          "en": "Nystagmus read-out",
-          "hi": "Nystagmus पढ़ना"
+          "en": "Cupulolithiasis",
+          "hi": "Cupulolithiasis"
         },
         "note": {
-          "en": "Always name from the patient's view: PC-BPPV beats UP with upper pole torsion toward the lower/affected ear.",
-          "hi": "हमेशा मरीज़ के दृष्टिकोण से नाम रखें: PC-BPPV में ऊपर और आँख का ऊपरी सिरा निचले प्रभावित कान की ओर घूमता है।"
+          "en": "Otoconia adherent to the cupula cause persistent nystagmus (>= 60 s) without fatigue.",
+          "hi": "कप्यूला से चिपके कण लगातार (>= 60 सेकंड) बिना थके निस्टागमस पैदा करते हैं।"
         }
       },
       {
-        "x": 0.5,
-        "y": 0.78,
+        "x": 0.596,
+        "y": 0.64,
         "label": {
-          "en": "Four-step Epley strip",
-          "hi": "चार कदम का Epley"
+          "en": "Epley step 3 (45 deg down)",
+          "hi": "Epley चरण 3 (45 डिग्री नीचे)"
         },
         "note": {
-          "en": "Hold each position 30 to 60 s until nystagmus settles. Use Semont if neck rotation is limited; never enforce upright sleep afterwards.",
-          "hi": "हर स्थिति को 30 से 60 सेकंड रोकें। गर्दन घूमने में दिक्कत हो तो Semont करें; बाद में सीधे सोने की पाबंदी न लगाएँ।"
+          "en": "Patient rolls onto the shoulder with the nose angled 45 degrees downward toward the floor before sitting up.",
+          "hi": "बैठने से पहले मरीज़ कंधे पर करवट लेता है और नाक ज़मीन की ओर 45 डिग्री नीचे रहती है।"
         }
       }
     ]

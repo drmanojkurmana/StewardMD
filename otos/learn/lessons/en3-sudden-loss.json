@@ -21,77 +21,76 @@
     "hi": "[[en3-ssnhl]] एक ENT आपातकाल है जो अक्सर साधारण 'कान बंद' जैसा लगता है। तुरंत ओटोस्कोपी और 512 Hz ट्यूनिंग फ़ॉर्क जाँच करें, AICA स्ट्रोक खारिज करें, जल्दी कॉर्टिकॉस्टेरॉइड शुरू करें (14 दिन के भीतर, सर्वोत्तम 72 घंटे में) और हमेशा MRI IAC कराएँ।"
   },
   "see": {
-    "img": "learn/media/en3-sudden-loss.webp",
-    "w": 960,
-    "h": 717,
+    "diagram": "diagrams/en3-sudden-loss.svg",
+    "w": 480,
+    "h": 300,
     "alt": {
-      "en": "Illustration of a vestibular schwannoma filling the internal auditory canal and cerebellopontine angle beside the facial nerve, with a histology inset showing Verocay bodies.",
-      "hi": "इंटरनल ऑडिटरी कैनाल और सेरेबेलोपोन्टाइन एंगल में फ़ेशियल नर्व के पास वेस्टिबुलर श्वानोमा, साथ में वेरोके बॉडी दिखाता हिस्टोलॉजी इनसेट।"
+      "en": "Axial diagram of the temporal bone and cerebellopontine angle without text showing a normal cochlea and semicircular canals, a widened internal auditory canal filled with an ice-cream-cone vestibular schwannoma extending into the cerebellopontine angle against the pons and cerebellum, the blue facial nerve (CN VII) coursing distinctly anteriorly along the tumour capsule, yellow CN VIII entering the tumour and a red AICA loop near the porus acusticus.",
+      "hi": "बिना पाठ का टेम्पोरल बोन और cerebellopontine angle (CPA) का अक्षीय चित्र: सामान्य कॉक्लिया और अर्धवृत्ताकार नलियाँ, चौड़ा internal auditory canal (IAC) जिसमें आइसक्रीम-कोन आकार का vestibular schwannoma है, ट्यूमर के आगे से अलग निकलती नीली facial nerve (CN VII), पीली CN VIII और लाल AICA लूप।"
     },
     "caption": {
-      "en": "Every patient with confirmed SSNHL needs an MRI of the internal auditory canals to exclude vestibular schwannoma, even if hearing recovers with steroids.",
-      "hi": "स्टेरॉइड से सुनाई ठीक हो जाने के बाद भी, हर पुष्ट SSNHL मरीज़ में वेस्टिबुलर श्वानोमा खारिज करने हेतु MRI IAC अनिवार्य है।"
+      "en": "Vestibular schwannoma flaring the internal auditory canal into the cerebellopontine angle. CN VII (blue) is clearly displaced anteriorly along the tumour capsule; AICA (red) loops near the porus acusticus.",
+      "hi": "Internal auditory canal को चौड़ा कर CPA में बढ़ता vestibular schwannoma। CN VII (नीली) ट्यूमर के आगे से अलग होकर गुज़रती है और AICA (लाल) porus acusticus के पास घूमती है।"
     },
-    "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.43,
-        "y": 0.46,
+        "x": 0.567,
+        "y": 0.533,
         "label": {
           "en": "Vestibular schwannoma",
-          "hi": "वेस्टिबुलर श्वानोमा"
+          "hi": "Vestibular schwannoma"
         },
         "note": {
-          "en": "About 1 to 4% of SSNHL cases turn out to have a vestibular schwannoma. Do not skip MRI even if hearing recovers.",
-          "hi": "लगभग 1 से 4% SSNHL मामलों में वेस्टिबुलर श्वानोमा निकलता है। सुनना वापस आने पर भी MRI न छोड़ें।"
+          "en": "Classic ice-cream-cone shape extending from the widened IAC into the CPA cistern. Always exclude with MRI IAC in SSNHL.",
+          "hi": "चौड़े IAC से CPA सिस्टर्न तक आइसक्रीम-कोन आकार का ट्यूमर। SSNHL में MRI IAC से इसे हमेशा नकारें।"
         }
       },
       {
-        "x": 0.38,
-        "y": 0.41,
+        "x": 0.425,
+        "y": 0.467,
         "label": {
           "en": "Internal auditory canal",
-          "hi": "इंटरनल ऑडिटरी कैनाल"
+          "hi": "Internal auditory canal (IAC)"
         },
         "note": {
-          "en": "Contains CN VII, CN VIII and the labyrinthine artery (branch of AICA). Sudden loss with vertigo and central signs warns of AICA stroke.",
-          "hi": "यहाँ CN VII, CN VIII और लैबिरिंथाइन धमनी (AICA की शाखा) होती हैं। चक्कर व सेंट्रल संकेतों के साथ अचानक बहरापन AICA स्ट्रोक बताता है।"
+          "en": "Flared bony porus compared with the dashed normal width. Carries CN VII, cochlear nerve and vestibular nerves.",
+          "hi": "सामान्य बिंदीदार चौड़ाई की तुलना में चौड़ा हुआ हड्डी का मार्ग। इससे CN VII, कॉक्लियर और वेस्टिबुलर तंत्रिकाएँ गुज़रती हैं।"
         }
       },
       {
-        "x": 0.41,
-        "y": 0.5,
+        "x": 0.533,
+        "y": 0.367,
         "label": {
           "en": "Facial nerve (CN VII)",
           "hi": "फ़ेशियल नर्व (CN VII)"
         },
         "note": {
-          "en": "Runs alongside CN VIII. New facial weakness or numbness with sudden hearing loss points strongly to a structural lesion or brainstem stroke.",
-          "hi": "यह CN VIII के साथ चलती है। अचानक बहरेपन के साथ चेहरे की कमज़ोरी या सुन्नपन ट्यूमर या ब्रेनस्टेम स्ट्रोक दर्शाता है।"
+          "en": "Runs separately and anteriorly along the tumour capsule toward the pons; facial weakness is therefore a late sign.",
+          "hi": "ट्यूमर कैप्सूल के आगे से अलग होकर पोंस तक जाती है; इसलिए चेहरे की कमज़ोरी देर से दिखने वाला लक्षण है।"
         }
       },
       {
-        "x": 0.5,
-        "y": 0.56,
+        "x": 0.613,
+        "y": 0.653,
         "label": {
-          "en": "Cerebellopontine angle",
-          "hi": "सेरेबेलोपोन्टाइन एंगल"
+          "en": "AICA loop in CPA",
+          "hi": "CPA में AICA लूप"
         },
         "note": {
-          "en": "Space between pons, cerebellum and petrous temporal bone where schwannomas enlarge and compress adjacent cranial nerves.",
-          "hi": "पॉन्स, सेरेबेलम और टेम्पोरल बोन के बीच की जगह जहाँ श्वानोमा बढ़कर पास की तंत्रिकाओं को दबाता है।"
+          "en": "Anterior inferior cerebellar artery supplies the labyrinthine artery; occlusion causes combined stroke and acute deafness.",
+          "hi": "AICA से लैबिरिंथाइन धमनी निकलती है; इसके बंद होने पर स्ट्रोक और अचानक बहरापन एक साथ हो सकता है।"
         }
       },
       {
-        "x": 0.8,
-        "y": 0.36,
+        "x": 0.313,
+        "y": 0.407,
         "label": {
-          "en": "Verocay body (histology)",
-          "hi": "वेरोके बॉडी (हिस्टोलॉजी)"
+          "en": "Cochlea",
+          "hi": "कॉक्लिया (Cochlea)"
         },
         "note": {
-          "en": "Palisading spindle-cell nuclei around acellular eosinophilic zones in cellular Antoni A areas characterise benign schwannoma.",
-          "hi": "एंटोनी A क्षेत्र में समानांतर कोशिका केंद्रकों की कतार (वेरोके बॉडी) सौम्य श्वानोमा की पहचान है।"
+          "en": "Intact end-organ lying anteromedial to the vestibule; MRI rules out retrocochlear pathology beyond it.",
+          "hi": "वेस्टिब्यूल के आगे-भीतर सुरक्षित संवेदी अंग; MRI इसके पार की समस्या (retrocochlear) जाँचता है।"
         }
       }
     ]

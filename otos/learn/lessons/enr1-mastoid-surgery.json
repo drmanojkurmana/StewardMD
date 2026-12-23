@@ -22,65 +22,88 @@
     "hi": "सुरक्षित मैस्टॉइड सर्जरी एक निश्चित हड्डी के चिह्न से अगले तक जाती है: MacEwen's triangle -> antrum -> horizontal semicircular canal -> incus का short process -> facial nerve -> [[enr1-facial-recess]]।"
   },
   "see": {
-    "img": "learn/media/enr1-mastoid-surgery.webp",
-    "w": 960,
-    "h": 717,
+    "diagram": "diagrams/enr1-mastoid-surgery.svg",
+    "w": 480,
+    "h": 300,
     "alt": {
-      "en": "Paired axial and coronal temporal bone CT views showing mastoid air cells and ossicular erosion on the axial slice, and attic soft-tissue opacification with scutum erosion on the coronal slice.",
-      "hi": "टेम्पोरल बोन की axial और coronal CT छवियाँ: axial में mastoid air cells और ossicular erosion, तथा coronal में attic soft tissue और scutum erosion दिख रहा है।"
+      "en": "Surgical diagram of a right-ear cortical mastoidectomy and posterior tympanotomy without text. Boundaries shown are the purple middle fossa dural plate superiorly, the blue sigmoid sinus plate posteriorly and the intact external auditory canal wall anteriorly. Deep inside the antrum lie the ivory horizontal semicircular canal dome, the short process of the incus in the fossa incudis, the descending yellow facial nerve (CN VII), the blue chorda tympani and the teal triangular facial recess.",
+      "hi": "बिना पाठ का दाएँ कान की cortical mastoidectomy और posterior tympanotomy का शल्य चित्र: ऊपर बैंगनी middle fossa dural plate, पीछे नीला sigmoid sinus और आगे सुरक्षित बाहरी श्रवण नली की दीवार। भीतर horizontal semicircular canal का उभार, fossa incudis में incus की छोटी भुजा, नीचे आती पीली CN VII, नीली chorda tympani और हरा-नीला तिकोना facial recess।"
     },
     "caption": {
-      "en": "Pre-operative HRCT maps mastoid pneumatisation, scutum and ossicular erosion, tegmen integrity and facial canal anatomy.",
-      "hi": "सर्जरी से पहले HRCT मैस्टॉइड के वायु-कक्ष, scutum व अस्थिका क्षरण, tegmen और फ़ेशियल कैनाल की स्थिति दिखाती है।"
+      "en": "Right-ear cortical mastoidectomy landmarks: middle fossa dura, sigmoid sinus, horizontal semicircular canal, short process of incus, CN VII, chorda tympani and the triangular facial recess.",
+      "hi": "दाएँ कान की cortical mastoidectomy के निशान: middle fossa dura, sigmoid sinus, horizontal semicircular canal, incus की छोटी भुजा, CN VII, chorda tympani और तिकोना facial recess।"
     },
-    "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.16,
-        "y": 0.59,
+        "x": 0.5,
+        "y": 0.213,
         "label": {
-          "en": "Mastoid air cells (axial)",
-          "hi": "मैस्टॉइड एयर सेल (axial)"
+          "en": "Middle fossa dural plate",
+          "hi": "Middle fossa dural plate"
         },
         "note": {
-          "en": "Assess pneumatised vs sclerotic mastoid, position of the sigmoid sinus and any high-riding jugular bulb before drilling.",
-          "hi": "ड्रिलिंग से पहले देखें कि मैस्टॉइड हवा से भरा (pneumatised) है या सख़्त (sclerotic), साथ ही sigmoid sinus की स्थिति।"
+          "en": "Superior limit of the mastoidectomy (tegmen mastoideum). Follow it carefully to avoid CSF leak or brain injury.",
+          "hi": "Mastoidectomy की ऊपरी सीमा। CSF रिसाव या मस्तिष्क चोट से बचने के लिए इसे सावधानी से पहचानें।"
         }
       },
       {
-        "x": 0.29,
-        "y": 0.51,
+        "x": 0.775,
+        "y": 0.553,
         "label": {
-          "en": "Ossicular erosion (axial)",
-          "hi": "अस्थिका क्षरण (axial)"
+          "en": "Sigmoid sinus plate",
+          "hi": "Sigmoid sinus plate"
         },
         "note": {
-          "en": "The long process of the incus is eroded most commonly. Check the stapes superstructure and labyrinthine fistula risk.",
-          "hi": "सबसे अधिक incus का long process घिसता है। Stapes और लेबरिंथ फिस्टुला का ख़तरा भी साथ जाँचें।"
+          "en": "Posterior limit of dissection. Decompress or protect carefully to prevent torrential venous bleeding.",
+          "hi": "पीछे की सीमा। भारी रक्तस्राव रोकने के लिए इसकी रक्षा आवश्यक है।"
         }
       },
       {
-        "x": 0.67,
-        "y": 0.32,
+        "x": 0.558,
+        "y": 0.44,
         "label": {
-          "en": "Scutum erosion (coronal)",
-          "hi": "Scutum क्षरण (coronal)"
+          "en": "Horizontal semicircular canal",
+          "hi": "Horizontal semicircular canal"
         },
         "note": {
-          "en": "Blunting of the sharp lateral attic wall (scutum) is a hallmark of attic cholesteatoma on coronal HRCT.",
-          "hi": "Coronal HRCT पर नुकीले scutum का घिसना या कुंद होना attic cholesteatoma की मुख्य पहचान है।"
+          "en": "Smooth ivory-white dome inside the antrum. The second genu of CN VII lies just inferior and medial to it.",
+          "hi": "एंट्रम के भीतर चिकना हाथी-दाँत जैसा उभार। CN VII का दूसरा मोड़ इसके ठीक नीचे और भीतर होता है।"
         }
       },
       {
-        "x": 0.76,
-        "y": 0.35,
+        "x": 0.45,
+        "y": 0.373,
         "label": {
-          "en": "Attic soft tissue (coronal)",
-          "hi": "Attic soft tissue (coronal)"
+          "en": "Short process of incus",
+          "hi": "Incus की छोटी भुजा"
         },
         "note": {
-          "en": "Look directly above for tegmen tympani dehiscence and laterally/medially for lateral semicircular canal erosion.",
-          "hi": "ठीक ऊपर tegmen की अखंडता और पास में lateral semicircular canal के क्षरण की जाँच अवश्य करें।"
+          "en": "Sits in the fossa incudis and acts as a reliable pointer directly toward the second genu of CN VII.",
+          "hi": "Fossa incudis में टिकी होती है और सीधे CN VII के दूसरे मोड़ की दिशा दिखाती है।"
+        }
+      },
+      {
+        "x": 0.517,
+        "y": 0.6,
+        "label": {
+          "en": "Mastoid facial nerve (CN VII)",
+          "hi": "Mastoid फ़ेशियल नर्व (CN VII)"
+        },
+        "note": {
+          "en": "Forms the medial/posterior edge of the facial recess as it descends to the stylomastoid foramen.",
+          "hi": "Facial recess की भीतरी-पिछली सीमा बनाती हुई नीचे stylomastoid foramen की ओर जाती है।"
+        }
+      },
+      {
+        "x": 0.467,
+        "y": 0.533,
+        "label": {
+          "en": "Facial recess",
+          "hi": "Facial recess"
+        },
+        "note": {
+          "en": "Triangular window bounded by fossa incudis (above), CN VII (medial) and chorda tympani (lateral). Gives access to the round window.",
+          "hi": "ऊपर fossa incudis, भीतर CN VII और बाहर chorda tympani से घिरा तिकोना रास्ता, जो round window तक पहुँच देता है।"
         }
       }
     ]

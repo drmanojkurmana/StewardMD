@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f232a"/>
+      <stop offset="100%" stop-color="#0a181d"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecc7ac"/>
+      <stop offset="100%" stop-color="#c99575"/>
+    </linearGradient>
+    <linearGradient id="canal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dfd0b6"/>
+      <stop offset="100%" stop-color="#b49e7c"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="468" height="288" rx="14" fill="url(#bg)" stroke="#1f3b44" stroke-width="2"/>
+
+  <!-- TOP ROW DIVIDER -->
+  <line x1="208" y1="18" x2="208" y2="150" stroke="#1d353e" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <line x1="20" y1="158" x2="460" y2="158" stroke="#1d353e" stroke-width="1.5"/>
+
+  <!-- TOP-LEFT: Utricle + Posterior Semicircular Canal with free-floating otoconia -->
+  <ellipse cx="78" cy="84" rx="28" ry="20" fill="#234853" stroke="#9eb8bf" stroke-width="2.2"/>
+  <!-- Posterior semicircular canal arching up-right and curving down to ampulla -->
+  <path d="M104 76 C128 32 184 44 180 92 C176 136 122 146 98 108" stroke="url(#canal)" stroke-width="18"/>
+  <path d="M104 76 C128 32 184 44 180 92 C176 136 122 146 98 108" stroke="#152f38" stroke-width="11"/>
+  <!-- Anterior / horizontal canal subtle behind -->
+  <path d="M74 64 C52 24 108 18 118 54" stroke="#7c969e" stroke-width="8" opacity="0.45"/>
+  <!-- Otoconia crystals dislodged from utricle into dependent limb of posterior canal -->
+  <g fill="#fde68a" stroke="#b45309" stroke-width="0.6">
+    <circle cx="78" cy="82" r="2.6"/>
+    <circle cx="88" cy="88" r="2.2"/>
+    <circle cx="136" cy="124" r="3"/>
+    <circle cx="144" cy="126" r="2.8"/>
+    <circle cx="152" cy="123" r="3"/>
+    <circle cx="159" cy="119" r="2.5"/>
+    <circle cx="165" cy="114" r="2.2"/>
+  </g>
+  <!-- Movement arrow -->
+  <path d="M118 114 Q128 122 136 122" stroke="#42cdb5" stroke-width="2"/>
+
+  <!-- TOP-RIGHT: Dix-Hallpike diagnostic test (head turned 45 deg, extended 20-30 deg off table edge) -->
+  <!-- Exam table -->
+  <rect x="262" y="102" width="166" height="10" rx="4" fill="#334f5a" stroke="#64838d" stroke-width="1.4"/>
+  <rect x="292" y="112" width="10" height="32" fill="#243c45"/>
+  <rect x="386" y="112" width="10" height="32" fill="#243c45"/>
+  <!-- Supine patient torso + extended neck + hanging head turned 45 deg -->
+  <path d="M272 90 L376 90 L424 102" stroke="#38bdf8" stroke-width="14"/>
+  <circle cx="250" cy="108" r="16" fill="url(#skin)" stroke="#8c6248" stroke-width="1.8"/>
+  <!-- Nose pointing obliquely sideways/up indicating 45 deg turn -->
+  <path d="M242 96 L236 90 L246 92" fill="url(#skin)" stroke="#8c6248" stroke-width="1.2"/>
+  <!-- Extended angle arc -->
+  <path d="M262 102 Q256 124 238 116" stroke="#f59e0b" stroke-width="2" stroke-dasharray="3 2"/>
+  <!-- Classic upbeat-torsional nystagmus eye inset -->
+  <ellipse cx="424" cy="52" rx="28" ry="15" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <circle cx="424" cy="52" r="9.5" fill="#334155"/>
+  <circle cx="424" cy="52" r="4" fill="#071318"/>
+  <path d="M408 42 A20 20 0 0 1 428 32" stroke="#42cdb5" stroke-width="2.2"/>
+  <path d="M428 32 l-6 -2 M428 32 l-4 5" stroke="#42cdb5" stroke-width="2"/>
+
+  <!-- BOTTOM STRIP: EPLEY MANOEUVRE STEPS 1 -> 2 -> 3 -> 4 (STEP 3 CORRECTLY FACES 45 DEG DOWNWARD TOWARD FLOOR!) -->
+  <g transform="translate(18, 174)">
+    <!-- Step 1: Supine, head turned 45 deg toward affected ear (right), extended -->
+    <rect x="0" y="0" width="102" height="104" rx="10" fill="#132931" stroke="#284852" stroke-width="1.4"/>
+    <rect x="22" y="64" width="66" height="6" rx="3" fill="#496c78"/>
+    <line x1="32" y1="60" x2="78" y2="60" stroke="#38bdf8" stroke-width="10"/>
+    <circle cx="20" cy="68" r="10.5" fill="url(#skin)" stroke="#8c6248" stroke-width="1.4"/>
+    <!-- Nose pointing up-right/viewer -->
+    <circle cx="20" cy="62" r="2.2" fill="#8c6248"/>
+    <circle cx="14" cy="14" r="8" fill="#1f3b44"/>
+    <circle cx="14" cy="14" r="3" fill="#42cdb5"/>
+  </g>
+  <!-- Connector arrow 1->2 -->
+  <path d="M123 226 H132" stroke="#42cdb5" stroke-width="2.2"/>
+
+  <g transform="translate(135, 174)">
+    <!-- Step 2: Supine, head rotated 90 deg to opposite (unaffected) side, neck still extended -->
+    <rect x="0" y="0" width="102" height="104" rx="10" fill="#132931" stroke="#284852" stroke-width="1.4"/>
+    <rect x="22" y="64" width="66" height="6" rx="3" fill="#496c78"/>
+    <line x1="32" y1="60" x2="78" y2="60" stroke="#38bdf8" stroke-width="10"/>
+    <circle cx="20" cy="66" r="10.5" fill="url(#skin)" stroke="#8c6248" stroke-width="1.4"/>
+    <!-- Curved rotation arrow showing 90 deg turn away -->
+    <path d="M10 48 A16 16 0 0 1 32 48" stroke="#f59e0b" stroke-width="2"/>
+    <path d="M32 48 l-5 -3 M32 48 l-3 5" stroke="#f59e0b" stroke-width="1.8"/>
+    <circle cx="14" cy="14" r="8" fill="#1f3b44"/>
+    <circle cx="22" cy="14" r="2.4" fill="#42cdb5"/>
+    <circle cx="12" cy="14" r="2.4" fill="#42cdb5"/>
+  </g>
+  <path d="M240 226 H249" stroke="#42cdb5" stroke-width="2.2"/>
+
+  <g transform="translate(252, 174)">
+    <!-- Step 3: CRITICAL FIX — Patient rolled onto shoulder, FACE & NOSE ANGLED 45 DEG DOWNWARD TOWARD FLOOR! -->
+    <rect x="0" y="0" width="102" height="104" rx="10" fill="#14323b" stroke="#42cdb5" stroke-width="2"/>
+    <rect x="16" y="62" width="74" height="6" rx="3" fill="#496c78"/>
+    <!-- Torso rolled onto side (shoulder angled forward) -->
+    <path d="M34 56 Q56 48 80 58" stroke="#38bdf8" stroke-width="11"/>
+    <!-- Head angled 45 deg DOWNWARD facing the floor -->
+    <circle cx="22" cy="54" r="10.5" fill="url(#skin)" stroke="#8c6248" stroke-width="1.5"/>
+    <!-- Nose tip clearly pointing DOWN-LEFT (45 deg toward floor!) -->
+    <path d="M16 61 L11 69 L20 65 Z" fill="url(#skin)" stroke="#8c6248" stroke-width="1.2"/>
+    <!-- Bold downward gaze dashed ray toward floor! -->
+    <line x1="12" y1="68" x2="6" y2="86" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="3 2"/>
+    <path d="M6 86 l-2 -6 M6 86 l5 -3" stroke="#f59e0b" stroke-width="2"/>
+    <!-- Floor reference line -->
+    <line x1="4" y1="90" x2="96" y2="90" stroke="#64838d" stroke-width="1.2" opacity="0.6"/>
+    <circle cx="14" cy="14" r="8" fill="#1f3b44"/>
+    <circle cx="14" cy="14" r="3" fill="#f59e0b"/>
+  </g>
+  <path d="M357 226 H366" stroke="#42cdb5" stroke-width="2.2"/>
+
+  <g transform="translate(369, 174)">
+    <!-- Step 4: Assisted up to seated position, chin tilted slightly downward -->
+    <rect x="0" y="0" width="93" height="104" rx="10" fill="#132931" stroke="#284852" stroke-width="1.4"/>
+    <rect x="14" y="70" width="66" height="6" rx="3" fill="#496c78"/>
+    <!-- Seated legs & upright torso -->
+    <path d="M40 66 H68 V84" stroke="#38bdf8" stroke-width="9"/>
+    <path d="M40 66 V42" stroke="#38bdf8" stroke-width="10"/>
+    <circle cx="40" cy="28" r="10" fill="url(#skin)" stroke="#8c6248" stroke-width="1.4"/>
+    <!-- Chin tucked slightly down -->
+    <path d="M49 30 L54 37" stroke="#f59e0b" stroke-width="2"/>
+    <path d="M54 37 l-5 -1 M54 37 l-1 -5" stroke="#f59e0b" stroke-width="1.8"/>
+    <circle cx="14" cy="14" r="8" fill="#1f3b44"/>
+    <circle cx="14" cy="14" r="3" fill="#4ade80"/>
+  </g>
+</svg>

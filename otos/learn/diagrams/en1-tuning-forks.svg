@@ -1,39 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="6" y="6" width="468" height="288" rx="14" fill="#0d1d23" stroke="#1f3b44" stroke-width="2"/>
-  <line x1="164" y1="26" x2="164" y2="274" stroke="#1d353e" stroke-width="1.5" stroke-dasharray="4 5"/>
-  <line x1="316" y1="26" x2="316" y2="274" stroke="#1d353e" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f232a"/>
+      <stop offset="100%" stop-color="#0a181d"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ecc7ac"/>
+      <stop offset="100%" stop-color="#d29f7e"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5edf2"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#8ea0b2"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="468" height="288" rx="14" fill="url(#bg)" stroke="#1f3b44" stroke-width="2"/>
+  <line x1="164" y1="24" x2="164" y2="276" stroke="#1d353e" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <line x1="316" y1="24" x2="316" y2="276" stroke="#1d353e" stroke-width="1.5" stroke-dasharray="4 5"/>
 
   <g id="rinne-panel">
-    <path d="M90 100 C118 100 132 126 128 158 C124 186 112 204 94 206 C80 208 72 194 74 180 C76 164 82 152 80 136 C78 118 76 100 90 100 Z" fill="#e5bfa4" stroke="#a67c5e" stroke-width="2.5"/>
-    <path d="M94 120 C110 122 118 138 114 156 C110 172 100 184 90 184" stroke="#a67c5e" stroke-width="2"/>
-    <ellipse cx="90" cy="158" rx="8" ry="11" fill="#4f3326"/>
-    <path d="M40 120 V152 Q40 162 49 162 Q58 162 58 152 V120 M49 162 V190" stroke="#cbd5e1" stroke-width="4.5"/>
-    <circle cx="49" cy="191" r="4" fill="#94a3b8"/>
-    <path d="M64 134 Q72 146 64 158" stroke="#42cdb5" stroke-width="2.5"/>
-    <path d="M71 128 Q81 146 71 164" stroke="#42cdb5" stroke-width="2.5" opacity="0.75"/>
-    <g transform="translate(132 162) rotate(-78)">
-      <path d="M-8 -44 V-12 Q-8 -3 0 -3 Q8 -3 8 -12 V-44 M0 -3 V18" stroke="#e2e8f0" stroke-width="4"/>
-      <circle cx="0" cy="19" r="3.8" fill="#cbd5e1"/>
+    <!-- Pinna + mastoid zone (right edge around x=112) -->
+    <path d="M78 100 C104 100 116 126 112 158 C108 186 96 204 80 206 C67 208 60 194 62 180 C64 164 70 152 68 136 C66 118 65 100 78 100 Z" fill="url(#skin)" stroke="#9f7254" stroke-width="2.2"/>
+    <path d="M82 119 C96 122 103 138 99 156 C96 172 86 184 77 184" stroke="#9f7254" stroke-width="1.8"/>
+    <ellipse cx="77" cy="158" rx="7.5" ry="10.5" fill="#462b1f"/>
+    <!-- Subtle mastoid cortex patch behind pinna -->
+    <ellipse cx="111" cy="160" rx="4.5" ry="9" fill="#c99575" opacity="0.6"/>
+
+    <!-- Air conduction fork: tines vertical beside ear canal opening -->
+    <path d="M29 124 V152 Q29 161 37 161 Q45 161 45 152 V124 M37 161 V190" stroke="url(#metal)" stroke-width="4.2"/>
+    <circle cx="37" cy="191" r="3.8" fill="#94a3b8"/>
+    <path d="M51 136 Q59 148 51 160" stroke="#42cdb5" stroke-width="2.4"/>
+    <path d="M58 130 Q68 148 58 166" stroke="#42cdb5" stroke-width="2.2" opacity="0.72"/>
+
+    <!-- Bone conduction fork: STEM BASE pressed firmly against mastoid (x=114, y=160), TINES pointing AWAY (right) -->
+    <g transform="translate(128 158) rotate(86)">
+      <path d="M-7 -28 V-6 Q-7 2 0 2 Q7 2 7 -6 V-28 M0 2 V14" stroke="#e2e8f0" stroke-width="3.6"/>
+      <circle cx="0" cy="15" r="3.6" fill="#f59e0b" stroke="#cbd5e1" stroke-width="1.2"/>
     </g>
-    <path d="M122 142 Q114 156 120 170" stroke="#f59e0b" stroke-width="2.5"/>
-    <path d="M114 146 Q106 156 112 168" stroke="#f59e0b" stroke-width="2.5" opacity="0.75"/>
-    <rect x="26" y="238" width="118" height="10" rx="5" fill="#173038"/>
-    <rect x="26" y="238" width="56" height="10" rx="5" fill="#42cdb5"/>
-    <rect x="86" y="238" width="58" height="10" rx="5" fill="#f59e0b" opacity="0.85"/>
+    <!-- Vibration waves radiating from mastoid contact into skull bone -->
+    <path d="M107 148 Q101 160 107 172" stroke="#f59e0b" stroke-width="2.2"/>
+    <path d="M101 151 Q95 160 101 169" stroke="#f59e0b" stroke-width="1.9" opacity="0.7"/>
+
+    <!-- AC > BC comparison bar -->
+    <rect x="24" y="238" width="120" height="10" rx="5" fill="#173038"/>
+    <rect x="24" y="238" width="66" height="10" rx="5" fill="#42cdb5"/>
+    <rect x="94" y="238" width="50" height="10" rx="5" fill="#f59e0b" opacity="0.88"/>
+    <!-- Base contact indicator dot -->
+    <circle cx="113" cy="159" r="2.2" fill="#fde68a"/>
   </g>
 
   <g id="weber-panel">
-    <ellipse cx="240" cy="176" rx="46" ry="56" fill="#e5bfa4" stroke="#a67c5e" stroke-width="2.5"/>
-    <ellipse cx="192" cy="178" rx="9" ry="18" fill="#d9ad8f" stroke="#a67c5e" stroke-width="2"/>
-    <ellipse cx="288" cy="178" rx="9" ry="18" fill="#d9ad8f" stroke="#a67c5e" stroke-width="2"/>
-    <circle cx="222" cy="172" r="3.5" fill="#334155"/>
-    <circle cx="258" cy="172" r="3.5" fill="#334155"/>
-    <path d="M240 174 L236 192 Q240 196 244 192" stroke="#a67c5e" stroke-width="2"/>
-    <path d="M227 207 Q240 214 253 207" stroke="#a67c5e" stroke-width="2"/>
-    <path d="M231 54 V92 Q231 102 240 102 Q249 102 249 92 V54 M240 102 V136" stroke="#cbd5e1" stroke-width="4.5"/>
-    <circle cx="240" cy="137" r="4.5" fill="#94a3b8"/>
-    <path d="M226 144 Q212 154 202 168" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4"/>
-    <path d="M254 144 Q268 154 278 168" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <ellipse cx="240" cy="176" rx="46" ry="56" fill="url(#skin)" stroke="#9f7254" stroke-width="2.3"/>
+    <ellipse cx="192" cy="178" rx="9" ry="18" fill="#d9ad8f" stroke="#9f7254" stroke-width="2"/>
+    <ellipse cx="288" cy="178" rx="9" ry="18" fill="#d9ad8f" stroke="#9f7254" stroke-width="2"/>
+    <circle cx="222" cy="171" r="3.5" fill="#334155"/>
+    <circle cx="258" cy="171" r="3.5" fill="#334155"/>
+    <path d="M240 174 L236 192 Q240 196 244 192" stroke="#9f7254" stroke-width="2"/>
+    <path d="M227 207 Q240 214 253 207" stroke="#9f7254" stroke-width="2"/>
+    <!-- Weber fork: stem base directly on midline forehead (x=240, y=137), tines upward away from head -->
+    <path d="M231 54 V92 Q231 102 240 102 Q249 102 249 92 V54 M240 102 V136" stroke="url(#metal)" stroke-width="4.4"/>
+    <circle cx="240" cy="137" r="4.5" fill="#f59e0b" stroke="#cbd5e1" stroke-width="1.2"/>
+    <path d="M226 144 Q212 154 202 168" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="4 4"/>
+    <path d="M254 144 Q268 154 278 168" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="4 4"/>
     <path d="M214 142 Q204 150 198 162" stroke="#f59e0b" stroke-width="2" opacity="0.65"/>
     <path d="M266 142 Q276 150 282 162" stroke="#f59e0b" stroke-width="2" opacity="0.65"/>
     <path d="M222 252 H258" stroke="#f59e0b" stroke-width="4"/>
@@ -41,19 +69,28 @@
   </g>
 
   <g id="abc-panel">
-    <path d="M388 100 C416 100 430 126 426 158 C422 186 410 204 392 206 C378 208 370 194 372 180 C374 164 380 152 378 136 C376 118 374 100 388 100 Z" fill="#e5bfa4" stroke="#a67c5e" stroke-width="2.5"/>
-    <path d="M392 120 C408 122 416 138 412 156 C408 172 398 184 388 184" stroke="#a67c5e" stroke-width="2"/>
-    <ellipse cx="388" cy="158" rx="8" ry="11" fill="#4f3326"/>
-    <path d="M342 158 H378" stroke="#38bdf8" stroke-width="10"/>
-    <circle cx="380" cy="158" r="6" fill="#38bdf8"/>
-    <path d="M348 158 H366 M366 158 l-6 -5 M366 158 l-6 5" stroke="#0d1d23" stroke-width="2.2"/>
-    <g transform="translate(432 162) rotate(-78)">
-      <path d="M-8 -44 V-12 Q-8 -3 0 -3 Q8 -3 8 -12 V-44 M0 -3 V18" stroke="#e2e8f0" stroke-width="4"/>
-      <circle cx="0" cy="19" r="3.8" fill="#cbd5e1"/>
+    <!-- Pinna + mastoid zone (right edge around x=410) -->
+    <path d="M376 100 C402 100 414 126 410 158 C406 186 394 204 378 206 C365 208 358 194 360 180 C362 164 368 152 366 136 C364 118 363 100 376 100 Z" fill="url(#skin)" stroke="#9f7254" stroke-width="2.2"/>
+    <path d="M380 119 C394 122 401 138 397 156 C394 172 384 184 375 184" stroke="#9f7254" stroke-width="1.8"/>
+    <ellipse cx="375" cy="158" rx="7.5" ry="10.5" fill="#462b1f"/>
+    <ellipse cx="409" cy="160" rx="4.5" ry="9" fill="#c99575" opacity="0.6"/>
+
+    <!-- Tragal occlusion arrow -->
+    <path d="M332 158 H366" stroke="#38bdf8" stroke-width="9"/>
+    <circle cx="368" cy="158" r="5.5" fill="#38bdf8"/>
+    <path d="M338 158 H355 M355 158 l-6 -4.5 M355 158 l-6 4.5" stroke="#0d1d23" stroke-width="2.1"/>
+
+    <!-- Bone conduction fork: STEM BASE pressed firmly against mastoid (x=411, y=159), TINES pointing AWAY (right) -->
+    <g transform="translate(426 158) rotate(86)">
+      <path d="M-7 -28 V-6 Q-7 2 0 2 Q7 2 7 -6 V-28 M0 2 V14" stroke="#e2e8f0" stroke-width="3.6"/>
+      <circle cx="0" cy="15" r="3.6" fill="#a78bfa" stroke="#cbd5e1" stroke-width="1.2"/>
     </g>
-    <path d="M420 142 Q412 156 418 170" stroke="#a78bfa" stroke-width="2.5"/>
-    <path d="M412 146 Q404 156 410 168" stroke="#a78bfa" stroke-width="2.5" opacity="0.75"/>
-    <rect x="342" y="238" width="110" height="10" rx="5" fill="#173038"/>
-    <rect x="342" y="238" width="70" height="10" rx="5" fill="#a78bfa"/>
+    <path d="M405 148 Q399 160 405 172" stroke="#a78bfa" stroke-width="2.2"/>
+    <path d="M399 151 Q393 160 399 169" stroke="#a78bfa" stroke-width="1.9" opacity="0.7"/>
+    <circle cx="411" cy="159" r="2.2" fill="#ddd6fe"/>
+
+    <!-- Duration comparison bar -->
+    <rect x="336" y="238" width="118" height="10" rx="5" fill="#173038"/>
+    <rect x="336" y="238" width="76" height="10" rx="5" fill="#a78bfa"/>
   </g>
 </svg>

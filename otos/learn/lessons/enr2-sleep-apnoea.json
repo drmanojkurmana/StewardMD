@@ -21,65 +21,76 @@
     "hi": "STOP-Bang से स्क्रीनिंग करें, लेकिन पुष्टि पॉलीसोम्नोग्राफ़ी या होम स्लीप टेस्ट से कर [[enr2-ahi]] नापें। वयस्कों में CPAP या APAP पहला इलाज है; बड़े टॉन्सिल-एडिनॉइड वाले बच्चों में एडिनोटॉन्सिल्लेक्टॉमी मुख्य है।"
   },
   "see": {
-    "img": "learn/media/enr2-sleep-apnoea.webp",
-    "w": 960,
-    "h": 717,
+    "diagram": "diagrams/enr2-sleep-apnoea.svg",
+    "w": 480,
+    "h": 300,
     "alt": {
-      "en": "Open-mouth intraoral clinical view showing massively enlarged bilateral palatine tonsils nearly touching in the midline, displacing the uvula and severely narrowing the oropharyngeal airway.",
-      "hi": "खुले मुँह का क्लिनिकल दृश्य जिसमें दोनों ओर बहुत बड़े पैलेटाइन टॉन्सिल मध्य रेखा में लगभग मिल रहे हैं, युव्युला दबा है और गले का वायुमार्ग संकरा हो गया है।"
+      "en": "Two-panel obstructive sleep apnoea diagram without text. Left open-mouth view shows bilateral enlarged hypertrophic palatine tonsils nearly touching in the midline, a compressed midline uvula above and a dark narrowed oropharyngeal airway slot strictly below the uvula. Right sagittal view shows upper-airway collapse as the soft palate and tongue base fall back toward the posterior pharyngeal wall, with an enlarged adenoid pad superiorly.",
+      "hi": "बिना पाठ का दो-पैनल ऑब्सट्रक्टिव स्लीप एप्निया चित्र। बाईं ओर खुले मुँह में दोनों बढ़े हुए पैलेटाइन टॉन्सिल लगभग एक-दूसरे को छू रहे हैं, ऊपर दबा हुआ युवला और ठीक उसके नीचे संकरी काली वायुमार्ग दरार है। दाईं ओर सैजिटल दृश्य में नरम तालु और जीभ का पिछला हिस्सा पीछे की दीवार से सटकर वायुमार्ग को बंद कर रहे हैं।"
     },
     "caption": {
-      "en": "Grade 4 bilateral tonsillar hypertrophy narrowing the oropharyngeal inlet (common surgical target in paediatric OSA).",
-      "hi": "ग्रेड 4 दोतरफ़ा टॉन्सिल वृद्धि जो गले के रास्ते को सँकरा कर रही है (बच्चों के OSA में मुख्य सर्जिकल लक्ष्य)।"
+      "en": "Grade 4 hypertrophic tonsils narrowing the oropharyngeal airway (left) and sagittal retropalatal plus retroglossal collapse during sleep (right).",
+      "hi": "ओरोफ़ैरिंजियल वायुमार्ग को संकरा करते ग्रेड 4 बढ़े हुए टॉन्सिल (बाएँ) और नींद के दौरान retropalatal तथा retroglossal संकुचन (दाएँ)।"
     },
-    "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.35,
-        "y": 0.46,
+        "x": 0.175,
+        "y": 0.5,
         "label": {
           "en": "Hypertrophic right tonsil",
           "hi": "बढ़ा हुआ दायाँ टॉन्सिल"
         },
         "note": {
-          "en": "Brodsky grade 4 tonsils fill over 75% of the oropharyngeal width, raising sleep-disordered breathing risk.",
-          "hi": "ब्रोड्स्की ग्रेड 4 टॉन्सिल गले की चौड़ाई का 75% से ज़्यादा घेरते हैं।"
+          "en": "Grade 3 to 4 tonsils occupy over half the oropharyngeal width (Brodsky scale). Adenotonsillectomy is first-line in children.",
+          "hi": "ग्रेड 3 से 4 टॉन्सिल आधे से अधिक गले की चौड़ाई घेर लेते हैं। बच्चों में adenotonsillectomy प्रथम उपचार है।"
         }
       },
       {
-        "x": 0.65,
-        "y": 0.46,
+        "x": 0.333,
+        "y": 0.5,
         "label": {
           "en": "Hypertrophic left tonsil",
           "hi": "बढ़ा हुआ बायाँ टॉन्सिल"
         },
         "note": {
-          "en": "Assess symmetry too; marked unilateral enlargement requires ruling out malignancy in adults.",
-          "hi": "समानता भी जाँचें; वयस्क में एकतरफ़ा बड़ा टॉन्सिल कैंसर की जाँच माँगता है।"
+          "en": "Kissing bilateral tonsils markedly raise airway resistance when pharyngeal dilator tone drops during sleep.",
+          "hi": "नींद में मांसपेशियाँ ढीली पड़ने पर आपस में सटते टॉन्सिल हवा का प्रतिरोध बहुत बढ़ा देते हैं।"
         }
       },
       {
-        "x": 0.52,
-        "y": 0.55,
+        "x": 0.254,
+        "y": 0.447,
         "label": {
-          "en": "Displaced uvula",
-          "hi": "दबा हुआ युव्युला"
+          "en": "Uvula",
+          "hi": "युवला (Uvula)"
         },
         "note": {
-          "en": "Check soft palate length, Friedman tongue position and retrognathia alongside tonsil size.",
-          "hi": "टॉन्सिल के साथ सॉफ्ट पैलेट, जीभ की स्थिति और जबड़े के पीछे हटने की जाँच भी करें।"
+          "en": "Sits above the narrowed airway slot between the tonsillar poles; long redundant tissue contributes to snoring.",
+          "hi": "टॉन्सिल के बीच संकरे वायुमार्ग के ठीक ऊपर स्थित; इसका लंबा या सूजा होना खर्राटों में योगदान देता है।"
         }
       },
       {
-        "x": 0.5,
-        "y": 0.49,
+        "x": 0.254,
+        "y": 0.567,
         "label": {
           "en": "Narrowed oropharyngeal airway",
-          "hi": "संकरा ऑरोफ़ेरिंजियल मार्ग"
+          "hi": "संकरा ओरोफ़ैरिंजियल वायुमार्ग"
         },
         "note": {
-          "en": "During sleep, loss of dilator tone collapses this narrowed airway, causing desaturation and arousal.",
-          "hi": "नींद में मांसपेशियाँ ढीली होने पर यह संकरा रास्ता बंद होकर ऑक्सीजन गिराता है और नींद तोड़ता है।"
+          "en": "Minimal residual lumen between kissing tonsils below the uvula.",
+          "hi": "युवला के नीचे सटते टॉन्सिल के बीच बचा हुआ संकरा मार्ग।"
+        }
+      },
+      {
+        "x": 0.796,
+        "y": 0.533,
+        "label": {
+          "en": "Retropalatal collapse",
+          "hi": "Retropalatal संकुचन"
+        },
+        "note": {
+          "en": "Soft palate falls posteriorly against the pharyngeal wall (amber arrow), while the tongue base narrows the retroglossal space below (red arrow).",
+          "hi": "नरम तालु पीछे दीवार से सट जाता है (पीला निशान) और नीचे जीभ का आधार retroglossal जगह को संकरा करता है (लाल निशान)।"
         }
       }
     ]

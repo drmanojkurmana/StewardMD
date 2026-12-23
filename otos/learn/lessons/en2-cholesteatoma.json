@@ -21,65 +21,64 @@
     "hi": "[[en2-cholesteatoma]] न ट्यूमर है न साधारण संक्रमण: यह मध्य कान में फँसी हुई बढ़ने वाली त्वचा है जो हड्डी को गला देती है। एटिक या मार्जिनल पॉकेट के साथ थोड़ा बदबूदार स्राव सर्जरी का संकेत है, क्योंकि केवल बूँदें इसे कभी ठीक नहीं करतीं।"
   },
   "see": {
-    "img": "learn/media/en2-cholesteatoma.webp",
-    "w": 960,
-    "h": 720,
+    "diagram": "diagrams/en2-cholesteatoma.svg",
+    "w": 480,
+    "h": 300,
     "alt": {
-      "en": "Coronal ear illustration showing a pearly keratinising squamous sac in the attic eroding the scutum and ossicles above the tympanic membrane.",
-      "hi": "कान के कोरोनल चित्र में एटिक में मोती जैसी केराटिन थैली, स्कुटम का क्षरण और अस्थिकाओं का विनाश दिखाया गया है।"
+      "en": "Coronal cross-section of the ear without text showing an attic retraction pocket containing a pearly white concentric keratinising squamous sac, blunted erosion of the sharp scutum spur below an intact tegmen tympani roof, eroded malleus head and incus remnant with a gap before the stapes, an intact pearly grey pars tensa below and the inner ear labyrinth medially.",
+      "hi": "कान का कोरोनल क्रॉस-सेक्शन (बिना पाठ): एटिक रिट्रैक्शन पॉकेट में सफ़ेद परतदार केराटिन थैली, सुरक्षित tegmen tympani छत के नीचे नुकीले scutum का क्षरण, टूटी हुई ossicular श्रृंखला (malleus सिर और incus के बीच अंतराल), नीचे सुरक्षित pars tensa और भीतर कॉक्लिया।"
     },
     "caption": {
-      "en": "Attic cholesteatoma sac eroding the scutum and destroying the ossicular chain above the pars tensa.",
-      "hi": "पार्स टेन्सा के ऊपर स्कुटम और अस्थिकाओं को नष्ट करता हुआ एटिक कोलेस्टियाटोमा।"
+      "en": "Attic cholesteatoma arising from the pars flaccida, eroding the scutum (lateral attic wall) and ossicles while the pars tensa and tegmen tympani remain distinct.",
+      "hi": "pars flaccida से शुरू होने वाला एटिक कोलेस्टिएटॉमा, जो scutum (एटिक की बाहरी दीवार) और अस्थिकाओं को नष्ट करता है; pars tensa और tegmen tympani अलग और स्पष्ट हैं।"
     },
-    "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.43,
-        "y": 0.36,
+        "x": 0.51,
+        "y": 0.417,
         "label": {
           "en": "Keratinising squamous sac",
-          "hi": "केराटिन से भरी त्वचा थैली"
+          "hi": "केराटिनाइज़िंग स्क्वैमस थैली"
         },
         "note": {
-          "en": "Layered pearly white keratin collects inside a self-expanding sac lined by squamous epithelium. Trapped debris fuels chronic infection and foul odour.",
-          "hi": "स्क्वैमस उपकला की थैली में सफेद मोती जैसा केराटिन जमा होता रहता है। फँसा मैल बार-बार संक्रमण और बदबू पैदा करता है।"
+          "en": "Layered, pearly white keratin debris trapped inside an attic retraction pocket. Enzymatic and pressure bone erosion drives spread.",
+          "hi": "एटिक रिट्रैक्शन पॉकेट में फँसा सफ़ेद परतदार केराटिन मलबा। यह लगातार बढ़कर आसपास की हड्डी को गलाता है।"
         }
       },
       {
-        "x": 0.54,
-        "y": 0.36,
+        "x": 0.425,
+        "y": 0.453,
         "label": {
           "en": "Scutum erosion",
-          "hi": "स्कुटम का क्षरण"
+          "hi": "Scutum का क्षरण"
         },
         "note": {
-          "en": "Blunting or erosion of the sharp outer attic wall (scutum) is an early HRCT temporal bone hallmark of attic cholesteatoma.",
-          "hi": "एटिक की बाहरी तेज़ हड्डी (scutum) का भोथरा होना या गल जाना HRCT टेम्पोरल बोन पर प्रारंभिक पहचान है।"
+          "en": "The sharp lateral attic wall spur (dashed outline) lies just above the pars flaccida, well below the tegmen tympani roof. Blunting on coronal CT is a hallmark sign.",
+          "hi": "नुकीली बाहरी एटिक दीवार (scutum) pars flaccida के ठीक ऊपर और tegmen tympani से काफ़ी नीचे होती है। कोरोनल CT पर इसका भोथरा होना मुख्य निशान है।"
         }
       },
       {
-        "x": 0.55,
-        "y": 0.5,
+        "x": 0.613,
+        "y": 0.513,
         "label": {
           "en": "Ossicular destruction",
-          "hi": "अस्थिकाओं का विनाश"
+          "hi": "अस्थिका क्षरण"
         },
         "note": {
-          "en": "The long process of the incus erodes most often because of its fragile blood supply, causing progressive conductive hearing loss.",
-          "hi": "नाज़ुक रक्त आपूर्ति के कारण इनकस (incus) का लंबा सिरा सबसे पहले गलता है, जिससे चालकीय बहरापन बढ़ता जाता है।"
+          "en": "The long process of the incus is eroded first, breaking contact with the stapes and causing conductive hearing loss.",
+          "hi": "सबसे पहले incus की लंबी प्रक्रिया गलती है, जिससे stapes से संपर्क टूटता है और कंडक्टिव बहरापन होता है।"
         }
       },
       {
-        "x": 0.52,
-        "y": 0.62,
+        "x": 0.454,
+        "y": 0.613,
         "label": {
-          "en": "Tympanic membrane",
-          "hi": "कान का पर्दा"
+          "en": "Intact pars tensa",
+          "hi": "सुरक्षित pars tensa"
         },
         "note": {
-          "en": "The lower pars tensa can look almost normal while disease destroys bone silently inside the attic above it.",
-          "hi": "निचला पार्स टेन्सा लगभग सामान्य दिख सकता है जबकि ऊपर एटिक में हड्डी चुपचाप गल रही होती है।"
+          "en": "The lower tympanic membrane can look near-normal while destructive attic disease progresses silently above it.",
+          "hi": "ऊपर एटिक में गंभीर कोलेस्टिएटॉमा बढ़ने के बावजूद निचला पर्दा (pars tensa) सामान्य दिख सकता है।"
         }
       }
     ]

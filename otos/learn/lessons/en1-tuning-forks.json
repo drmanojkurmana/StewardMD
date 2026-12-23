@@ -26,37 +26,36 @@
     "w": 480,
     "h": 300,
     "alt": {
-      "en": "Three side-by-side panels without text. Left: side profile of an ear with a tuning fork in front of the meatus emitting teal waves and a second fork behind the pinna on the mastoid emitting amber waves. Centre: front view of a head with a tuning fork on the forehead emitting amber waves toward both ears. Right: side profile of an ear with a blue indicator pushing the tragus closed and a fork on the mastoid emitting purple waves.",
-      "hi": "बिना पाठ के तीन पैनल। बाएँ: कान के आगे से teal तरंगें और पीछे mastoid पर amber तरंगें देता ट्यूनिंग फ़ोर्क। बीच में: माथे के बीच में ट्यूनिंग फ़ोर्क से दोनों कानों की ओर जाती amber तरंगें। दाएँ: tragus को बंद करता नीला संकेत और mastoid पर purple तरंगें देता फ़ोर्क।"
+      "en": "Three-panel diagram without text showing Rinne test on the left (air-conduction tuning fork beside ear canal, bone-conduction fork with its stem base resting on the mastoid behind the pinna and tines pointing outward), Weber test in the middle (fork stem base on midline forehead) and absolute bone conduction test on the right (tragus occluded, fork stem base on mastoid with tines pointing outward).",
+      "hi": "तीन-पैनल का बिना पाठ वाला चित्र: बाईं ओर Rinne परीक्षण (कान की नली के पास एयर-कंडक्शन फोर्क, और मैस्टॉइड पर तने के सिरे वाला बोन-कंडक्शन फोर्क जिसके दोनों सिरे बाहर की ओर हैं), बीच में Weber (माथे के बीचोंबीच फोर्क का सिरा) और दाईं ओर ABC परीक्षण (ट्रैगस बंद और मैस्टॉइड पर फोर्क का सिरा, दोनों सिरे बाहर)।"
     },
     "caption": {
-      "en": "Bedside 512 Hz positions: Rinne (air vs bone), Weber (midline forehead) and absolute bone conduction (tragus occluded).",
-      "hi": "512 Hz फ़ोर्क की तीन स्थितियाँ: Rinne (हवा बनाम हड्डी), Weber (माथे के बीच) और ABC (tragus बंद करके)।"
+      "en": "Bedside 512 Hz tuning fork tests: for bone conduction in Rinne and ABC, press the stem base firmly on the mastoid cortex behind the pinna with the tines pointing away.",
+      "hi": "बेडसाइड 512 Hz ट्यूनिंग फोर्क परीक्षण: Rinne और ABC में बोन कंडक्शन के लिए फोर्क के तने के सिरे को pinna के पीछे मैस्टॉइड हड्डी पर दबाएँ और दोनों सिरे बाहर रखें।"
     },
-    "credit": "Original diagram, Otos (MAIKNOWLEDGE LLP)",
     "hotspots": [
       {
-        "x": 0.102,
-        "y": 0.48,
+        "x": 0.077,
+        "y": 0.493,
         "label": {
           "en": "Rinne: air conduction",
           "hi": "Rinne: एयर कंडक्शन"
         },
         "note": {
-          "en": "Hold vibrating tines 2 cm opposite the ear canal opening, aligned with the canal. Normally heard louder and longer than bone.",
-          "hi": "कंपते फ़ोर्क की छड़ें कान की नली के मुँह से 2 cm बाहर सीध में रखें। सामान्यतः यह हड्डी से तेज़ व ज़्यादा देर सुनाई देता है।"
+          "en": "Hold vibrating tines 2 cm outside the ear canal opening, parallel to the pinna, so sound travels through air.",
+          "hi": "कंपन करते सिरों को कान की नली से 2 cm बाहर pinna के समानांतर रखें।"
         }
       },
       {
-        "x": 0.246,
-        "y": 0.527,
+        "x": 0.235,
+        "y": 0.53,
         "label": {
           "en": "Rinne: bone conduction",
           "hi": "Rinne: बोन कंडक्शन"
         },
         "note": {
-          "en": "Press the base firmly on the mastoid cortex behind the pinna (avoid touching hair or pinna). Louder than air means Rinne negative.",
-          "hi": "फ़ोर्क का निचला सिरा pinna के पीछे mastoid हड्डी पर मज़बूती से टिकाएँ। हवा से तेज़ सुनाई दे तो Rinne negative होता है।"
+          "en": "Press the round stem base firmly against the mastoid cortex behind the pinna with the tines pointing away into space.",
+          "hi": "फोर्क के गोल तने के सिरे को pinna के पीछे मैस्टॉइड हड्डी पर मज़बूती से दबाएँ; दोनों सिरे बाहर की ओर रहें।"
         }
       },
       {
@@ -64,35 +63,35 @@
         "y": 0.457,
         "label": {
           "en": "Weber: midline forehead",
-          "hi": "Weber: माथे के बीच"
+          "hi": "Weber: माथे का मध्यभाग"
         },
         "note": {
-          "en": "Place base on the midline forehead, vertex or upper incisors. Normal is equal/central; shifts to worse ear in CHL, better ear in SNHL.",
-          "hi": "फ़ोर्क का निचला सिरा माथे के बीच, तालु या ऊपरी दाँतों पर रखें। सामान्य में बीच में; CHL में खराब कान, SNHL में बेहतर कान में।"
+          "en": "Place the stem base on the midline forehead (or vertex/incisors) and ask which ear hears the tone louder.",
+          "hi": "तने के सिरे को माथे के ठीक बीच रखें और पूछें कि आवाज़ किस कान में तेज़ सुनाई देती है।"
         }
       },
       {
-        "x": 0.767,
+        "x": 0.738,
         "y": 0.527,
         "label": {
           "en": "ABC: occlude tragus",
-          "hi": "ABC: tragus बंद करें"
+          "hi": "ABC: ट्रैगस बंद करें"
         },
         "note": {
-          "en": "Press the tragus gently inward to block room noise in both patient and examiner (assuming normal examiner hearing).",
-          "hi": "कमरे का शोर रोकने के लिए मरीज़ और परीक्षक दोनों अपने tragus को हल्के से अंदर दबाकर नली बंद करते हैं।"
+          "en": "Occlude the external auditory canal gently at the tragus to exclude ambient room noise during bone-conduction comparison.",
+          "hi": "बाहरी शोर रोकने के लिए ट्रैगस पर हल्का दबाव डालकर कान की नली बंद करें।"
         }
       },
       {
-        "x": 0.879,
-        "y": 0.527,
+        "x": 0.856,
+        "y": 0.53,
         "label": {
           "en": "ABC: compare duration",
           "hi": "ABC: समय की तुलना"
         },
         "note": {
-          "en": "When the patient stops hearing the mastoid fork, move it immediately to yours. Reduced ABC means sensorineural loss.",
-          "hi": "जैसे ही मरीज़ को सुनाई देना बंद हो, फ़ोर्क तुरंत अपने mastoid पर रखें। कम समय तक सुनना SNHL दर्शाता है।"
+          "en": "Rest the stem base firmly on the mastoid behind the pinna with tines pointing outward; compare patient duration with the examiner.",
+          "hi": "तने के सिरे को मैस्टॉइड पर दबाएँ (सिरे बाहर की ओर) और मरीज़ तथा परीक्षक के सुनने के समय की तुलना करें।"
         }
       }
     ]

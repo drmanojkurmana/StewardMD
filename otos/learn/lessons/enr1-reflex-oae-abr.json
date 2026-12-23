@@ -22,77 +22,76 @@
     "hi": "मरीज़ के जवाब के बिना ही मध्य कान, कॉक्लिया, CN VIII और ब्रेनस्टेम के बीच खराबी की ठीक जगह पहचानने के लिए अकॉस्टिक रिफ्लेक्स, [[enr1-oae]] और ABR को साथ पढ़ें।"
   },
   "see": {
-    "img": "learn/media/enr1-reflex-oae-abr.webp",
-    "w": 960,
-    "h": 717,
+    "diagram": "diagrams/enr1-reflex-oae-abr.svg",
+    "w": 480,
+    "h": 300,
     "alt": {
-      "en": "A sleeping infant with scalp recording electrodes connected to a cutaway view of the cochlea, eighth cranial nerve and midbrain, paired with a plotted auditory brainstem response waveform labelling waves I through VI over 0 to 10 milliseconds.",
-      "hi": "सोता हुआ शिशु जिसके सिर पर रिकॉर्डिंग इलेक्ट्रोड लगे हैं, साथ में कॉक्लिया, आठवीं नस और मिडब्रेन का चित्र तथा 0 से 10 मिलीसेकंड पर वेव I से VI तक का ABR ग्राफ़ दिख रहा है।"
+      "en": "Two-panel auditory brainstem response (ABR) diagram without text. Left panel shows a sagittal head with scalp electrodes and colour-coded brainstem generators: blue distal CN VIII leaving the cochlea (Wave I), amber pons (Wave III) and teal dorsal midbrain inferior colliculus (Wave V). Right panel shows a classic click ABR trace over 0 to 10 ms where Wave V (~5.5 ms) is the tallest, most prominent peak.",
+      "hi": "बिना पाठ का दो-पैनल ABR चित्र। बाईं ओर सैजिटल सिर में स्कैल्प इलेक्ट्रोड और रंगीन स्रोत: कॉक्लिया से निकलती नीली distal CN VIII (Wave I), पीला पोंस (Wave III) और हरा-नीला dorsal midbrain / inferior colliculus (Wave V)। दाईं ओर 0 से 10 ms का ABR वक्र जिसमें Wave V (~5.5 ms) सबसे ऊँचा और प्रमुख शिखर है।"
     },
     "caption": {
-      "en": "ABR (BERA) records synchronised neural firing from distal CN VIII (Wave I) to the midbrain (Wave V) within 10 ms.",
-      "hi": "ABR (BERA) 10 ms के अंदर आठवीं नस (वेव I) से मिडब्रेन (वेव V) तक के तंत्रिका संकेत रिकॉर्ड करता है।"
+      "en": "Auditory brainstem response generators and classic adult click waveform: Wave I from distal CN VIII (~1.5 ms), Wave III from pons (~3.5 ms) and tallest peak Wave V from dorsal midbrain (~5.5 ms).",
+      "hi": "ABR के स्रोत और वयस्क क्लिक वक्र: distal CN VIII से Wave I (~1.5 ms), पोंस से Wave III (~3.5 ms) और सबसे ऊँचा शिखर dorsal midbrain से Wave V (~5.5 ms)।"
     },
-    "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.22,
-        "y": 0.14,
+        "x": 0.238,
+        "y": 0.163,
         "label": {
           "en": "Scalp electrodes",
           "hi": "स्कैल्प इलेक्ट्रोड"
         },
         "note": {
-          "en": "Surface electrodes at vertex/high forehead, both mastoids/earlobes and ground record microvolt potentials while the patient sleeps.",
-          "hi": "सिर के ऊपरी भाग/माथे और दोनों mastoid या ईयरलोब पर लगे इलेक्ट्रोड नींद में माइक्रोवोल्ट संकेत पकड़ते हैं।"
+          "en": "Vertex (Cz), high forehead (Fz) and mastoid/earlobe electrodes record far-field synchronous neural potentials.",
+          "hi": "शीर्ष (Cz), माथे (Fz) और मैस्टॉइड इलेक्ट्रोड मस्तिष्क के विद्युत संकेतों को रिकॉर्ड करते हैं।"
         }
       },
       {
-        "x": 0.26,
-        "y": 0.45,
+        "x": 0.217,
+        "y": 0.62,
         "label": {
           "en": "Distal CN VIII (Wave I)",
-          "hi": "आठवीं नस (वेव I)"
+          "hi": "Distal CN VIII (Wave I)"
         },
         "note": {
-          "en": "Wave I arises from the distal acoustic nerve (~1.5 ms for high-intensity clicks). Delayed or absent in peripheral loss.",
-          "hi": "वेव I आठवीं नस के बाहरी हिस्से से बनती है (~1.5 ms)। बाहरी या कॉक्लियर हानि में देर से आती या ग़ायब होती है।"
+          "en": "Originates in the distal cochlear nerve exiting the cochlea, generating Wave I at ~1.5 ms.",
+          "hi": "कॉक्लिया से निकलती बाहरी श्रवण तंत्रिका से Wave I (~1.5 ms) उत्पन्न होती है।"
         }
       },
       {
-        "x": 0.28,
-        "y": 0.29,
+        "x": 0.223,
+        "y": 0.493,
         "label": {
-          "en": "Midbrain (Wave V)",
-          "hi": "मिडब्रेन (वेव V)"
+          "en": "Midbrain inferior colliculus (Wave V)",
+          "hi": "Midbrain inferior colliculus (Wave V)"
         },
         "note": {
-          "en": "Wave V arises from lateral lemniscus / inferior colliculus (~5.5 ms). Most robust peak, used for threshold estimation.",
-          "hi": "वेव V lateral lemniscus / inferior colliculus से बनती है (~5.5 ms)। सबसे स्थिर होने से थ्रेशोल्ड इसी से नापते हैं।"
+          "en": "Lateral lemniscus entering the dorsal midbrain inferior colliculus generates the robust Wave V peak.",
+          "hi": "Lateral lemniscus और dorsal midbrain से सबसे प्रमुख Wave V शिखर बनता है।"
         }
       },
       {
-        "x": 0.64,
-        "y": 0.32,
+        "x": 0.567,
+        "y": 0.433,
         "label": {
           "en": "Wave I peak (~1.5 ms)",
-          "hi": "वेव I शिखर (~1.5 ms)"
+          "hi": "Wave I शिखर (~1.5 ms)"
         },
         "note": {
-          "en": "Compare Wave I to Wave III (~2.0 ms) and Wave I to Wave V (~4.0 ms) to separate peripheral delay from retrocochlear slowing.",
-          "hi": "I से III (~2.0 ms) और I से V (~4.0 ms) अंतराल देखकर बाहरी देरी और retrocochlear धीमेपन को अलग करते हैं।"
+          "en": "Smaller peripheral peak; serves as the starting reference for calculating the I-V interpeak interval.",
+          "hi": "छोटा बाहरी शिखर; I-V अंतराल मापने के लिए शुरुआती बिंदु।"
         }
       },
       {
-        "x": 0.79,
-        "y": 0.43,
+        "x": 0.744,
+        "y": 0.227,
         "label": {
           "en": "Wave V peak (~5.5 ms)",
-          "hi": "वेव V शिखर (~5.5 ms)"
+          "hi": "Wave V शिखर (~5.5 ms)"
         },
         "note": {
-          "en": "A prolonged I to V interval or interaural Wave V delay raises suspicion for vestibular schwannoma or demyelination.",
-          "hi": "लंबा I से V अंतराल या दोनों कानों के वेव V में बड़ा अंतर vestibular schwannoma या demyelination की ओर इशारा करता है।"
+          "en": "Tallest and most reliable peak in adults. Delay (> 0.2 to 0.3 ms vs other ear) or prolonged I-V (> 4.4 ms) suggests retrocochlear pathology.",
+          "hi": "वयस्कों में सबसे ऊँचा और भरोसेमंद शिखर। इसमें देरी या लंबा I-V अंतराल (> 4.4 ms) retrocochlear बीमारी का संकेत देता है।"
         }
       }
     ]
