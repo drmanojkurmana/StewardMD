@@ -12,7 +12,7 @@
       "False negative Rinne occurs in severe unilateral SNHL (dead ear) and is caught by Weber lateralising to the better ear"
     ]
   },
-  "competencies": [],
+  "competencies": ["EN2.3"],
   "title": {
     "en": "Tuning fork tests: Rinne, Weber and ABC",
     "hi": "ट्यूनिंग फ़ोर्क जाँच: Rinne, Weber और ABC"
@@ -22,76 +22,65 @@
     "hi": "एक 512 Hz ट्यूनिंग फ़ोर्क बेडसाइड पर ही कंडक्टिव और सेंसोरीन्यूरल बहरापन अलग कर देता है। Rinne और Weber हमेशा साथ पढ़ें ताकि एकतरफ़ा बधिर कान में false negative Rinne न छूटे।"
   },
   "see": {
-    "diagram": "diagrams/en1-tuning-forks.svg",
-    "w": 480,
-    "h": 300,
+    "img": "learn/media/en1-tuning-forks.webp",
+    "w": 960,
+    "h": 720,
     "alt": {
-      "en": "Three-panel diagram without text showing Rinne test on the left (air-conduction tuning fork beside ear canal, bone-conduction fork with its stem base resting on the mastoid behind the pinna and tines pointing outward), Weber test in the middle (fork stem base on midline forehead) and absolute bone conduction test on the right (tragus occluded, fork stem base on mastoid with tines pointing outward).",
-      "hi": "तीन-पैनल का बिना पाठ वाला चित्र: बाईं ओर Rinne परीक्षण (कान की नली के पास एयर-कंडक्शन फोर्क, और मैस्टॉइड पर तने के सिरे वाला बोन-कंडक्शन फोर्क जिसके दोनों सिरे बाहर की ओर हैं), बीच में Weber (माथे के बीचोंबीच फोर्क का सिरा) और दाईं ओर ABC परीक्षण (ट्रैगस बंद और मैस्टॉइड पर फोर्क का सिरा, दोनों सिरे बाहर)।"
+      "en": "Side view illustration without text showing a calm adult wearing a grey shirt with an examiner's hand holding one steel tuning fork by its stem. The rounded stem base presses firmly on the mastoid bone behind the right ear and the two parallel tines point away to the left. The ear canal opening and forehead are clearly visible.",
+      "hi": "बिना पाठ का पार्श्व चित्र जिसमें सलेटी शर्ट पहने एक शांत वयस्क के दाएँ कान के पीछे मैस्टॉइड (mastoid) हड्डी पर परीक्षक का हाथ एक स्टील ट्यूनिंग फोर्क (tuning fork) के तने का गोल सिरा दबाए हुए है और दोनों समानांतर सिरे (tines) बाईं ओर बाहर की तरफ हैं। कान की नली का खुला भाग और माथा साफ़ दिख रहे हैं।"
     },
     "caption": {
-      "en": "Bedside 512 Hz tuning fork tests: for bone conduction in Rinne and ABC, press the stem base firmly on the mastoid cortex behind the pinna with the tines pointing away.",
-      "hi": "बेडसाइड 512 Hz ट्यूनिंग फोर्क परीक्षण: Rinne और ABC में बोन कंडक्शन के लिए फोर्क के तने के सिरे को pinna के पीछे मैस्टॉइड हड्डी पर दबाएँ और दोनों सिरे बाहर रखें।"
+      "en": "Bone conduction placement with a steel tuning fork: hold the stem away from the tines and press the stem base firmly on the mastoid bone behind the ear.",
+      "hi": "स्टील ट्यूनिंग फोर्क से बोन कंडक्शन (bone conduction) जाँच: तने को सिरों से दूर पकड़ें और गोल सिरे को कान के पीछे मैस्टॉइड हड्डी पर मज़बूती से दबाएँ।"
     },
+    "credit": "Original, MAIKNOWLEDGE LLP",
     "hotspots": [
       {
-        "x": 0.077,
-        "y": 0.493,
+        "x": 0.48,
+        "y": 0.545,
         "label": {
-          "en": "Rinne: air conduction",
-          "hi": "Rinne: एयर कंडक्शन"
+          "en": "Fork base on mastoid",
+          "hi": "मैस्टॉइड पर फोर्क का सिरा"
         },
         "note": {
-          "en": "Hold vibrating tines 2 cm outside the ear canal opening, parallel to the pinna, so sound travels through air.",
-          "hi": "कंपन करते सिरों को कान की नली से 2 cm बाहर pinna के समानांतर रखें।"
+          "en": "Press the rounded stem base firmly on the mastoid bone behind the ear for bone conduction in Rinne and ABC tests.",
+          "hi": "Rinne और ABC जाँच में बोन कंडक्शन के लिए तने का गोल सिरा कान के पीछे मैस्टॉइड हड्डी पर मज़बूती से दबाएँ।"
         }
       },
       {
-        "x": 0.235,
-        "y": 0.53,
+        "x": 0.21,
+        "y": 0.455,
         "label": {
-          "en": "Rinne: bone conduction",
-          "hi": "Rinne: बोन कंडक्शन"
+          "en": "Tines pointing away",
+          "hi": "बाहर की ओर सिरे (tines)"
         },
         "note": {
-          "en": "Press the round stem base firmly against the mastoid cortex behind the pinna with the tines pointing away into space.",
-          "hi": "फोर्क के गोल तने के सिरे को pinna के पीछे मैस्टॉइड हड्डी पर मज़बूती से दबाएँ; दोनों सिरे बाहर की ओर रहें।"
+          "en": "Keep the two vibrating tines clear of hair, ear and fingers so the sound does not damp early.",
+          "hi": "दोनों कंपन करते सिरों को बालों, कान और उँगलियों से दूर रखें ताकि आवाज़ जल्दी शांत न हो।"
         }
       },
       {
-        "x": 0.5,
-        "y": 0.457,
+        "x": 0.535,
+        "y": 0.505,
         "label": {
-          "en": "Weber: midline forehead",
-          "hi": "Weber: माथे का मध्यभाग"
+          "en": "Ear canal opening",
+          "hi": "कान की नली का मुँह"
         },
         "note": {
-          "en": "Place the stem base on the midline forehead (or vertex/incisors) and ask which ear hears the tone louder.",
-          "hi": "तने के सिरे को माथे के ठीक बीच रखें और पूछें कि आवाज़ किस कान में तेज़ सुनाई देती है।"
+          "en": "For air conduction in the Rinne test, hold the vibrating tines about 2 cm outside this opening, parallel to the pinna.",
+          "hi": "Rinne में एयर कंडक्शन (air conduction) के लिए कंपन करते सिरों को इस मुँह से लगभग 2 cm बाहर pinna के समानांतर रखें।"
         }
       },
       {
-        "x": 0.738,
-        "y": 0.527,
+        "x": 0.77,
+        "y": 0.27,
         "label": {
-          "en": "ABC: occlude tragus",
-          "hi": "ABC: ट्रैगस बंद करें"
+          "en": "Forehead (Weber site)",
+          "hi": "माथा (Weber स्थान)"
         },
         "note": {
-          "en": "Occlude the external auditory canal gently at the tragus to exclude ambient room noise during bone-conduction comparison.",
-          "hi": "बाहरी शोर रोकने के लिए ट्रैगस पर हल्का दबाव डालकर कान की नली बंद करें।"
-        }
-      },
-      {
-        "x": 0.856,
-        "y": 0.53,
-        "label": {
-          "en": "ABC: compare duration",
-          "hi": "ABC: समय की तुलना"
-        },
-        "note": {
-          "en": "Rest the stem base firmly on the mastoid behind the pinna with tines pointing outward; compare patient duration with the examiner.",
-          "hi": "तने के सिरे को मैस्टॉइड पर दबाएँ (सिरे बाहर की ओर) और मरीज़ तथा परीक्षक के सुनने के समय की तुलना करें।"
+          "en": "Place the stem base on the midline forehead (or vertex or upper incisors) and ask which ear hears the tone louder.",
+          "hi": "Weber जाँच में तने के सिरे को माथे के ठीक बीच रखें और पूछें कि आवाज़ किस कान में तेज़ सुनाई देती है।"
         }
       }
     ]
