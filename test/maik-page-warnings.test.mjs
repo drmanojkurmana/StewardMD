@@ -84,3 +84,27 @@ test("a pregnancy line is not shown to a man", () => {
   const d = JSON.parse(readFileSync(at("/kb/clinical-protocols/primary-aldosteronism.json"), "utf8")), q = "60 year old man with primary aldosteronism, eGFR 55. Can I give spironolactone?";
   assert.equal(L.warnLines(d, q, q).filter((x) => /pregnan/i.test(x)).length, 0);
 });
+test("an illness named in the question warns even when no page was opened for it", async () => {
+  assert.match(await ask("Phaeochromocytoma crisis, BP bohot high hai. Beta-blocker de dun pehle?"), /NEVER prescribe a beta-blocker/);
+  assert.match(await ask("A person with HIV on antiretroviral therapy has seizures. Can I use carbamazepine?"), /avoid carbamazepine/i);
+});
+test("no other page warns against a drug the illness's own page recommends", async () => {
+  for (const q of ["Can I give naloxone in Opioid overdose?", "Can I give diazepam in Alcohol withdrawal and delirium tremens?", "Can I give prednisolone in Immune thrombocytopenia?", "Can I give sodium bicarbonate in tricyclic antidepressant overdose?"])
+    assert.doesNotMatch(await ask(q), /warns about this/, q);
+});
+test("a pregnant patient on a blood pressure tablet opens the pregnancy page", () => {
+  const page = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(page("34F chronic HTN, now pregnant, currently on an ARB. Continue karun?"), "chronic-hypertension-in-pregnancy");
+  assert.notEqual(page("34F hypertension, not pregnant, start an ARB?"), "chronic-hypertension-in-pregnancy");
+});
+test("G6PD deficiency, pregnancy, low eGFR, tourniquet, child aspirin and stroke BP get the page's line first", async () => {
+  for (const [q, re] of [
+    ["G6PD deficient with vivax, primaquine 14 days de dun?", /do not give the daily primaquine course[\s\S]*0\.75 mg\/kg once weekly/], ["pregnant with vivax, primaquine?", /^\*\*No primaquine/],
+    ["pregnant with vivax and G6PD deficient, primaquine?", /^\*\*No primaquine/], ["68F with eGFR 22 on metformin 1 g BD, continue?", /^\*\*Stop metformin/], ["eGFR 38, metformin continue?", /^\*\*Halve the metformin/],
+    ["snake bite, tourniquet lagana hai?", /^\*\*No tourniquet/], ["child 6 years viral fever, aspirin chalega?", /^\*\*No aspirin/], ["ischaemic stroke BP 170/90 day 1, bring down to 120?", /^\*\*Do not lower it/],
+  ]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [
+    ["vivax malaria, G6PD normal, primaquine dose?", /do not give the daily/], ["child with Kawasaki disease and fever, aspirin?", /No aspirin/], ["ischaemic stroke BP 230/130, lower bp?", /Do not lower it/],
+    ["ischaemic stroke for thrombolysis, BP 190/110, reduce bp?", /Do not lower it/], ["eGFR 62, metformin continue?", /metformin(?::| dose)/i], ["snake bite, came with tourniquet, how to remove?", /^\*\*No tourniquet/], ["45M chest pain, aspirin de dun?", /No aspirin/],
+  ]) assert.doesNotMatch(await ask(q), re, q);
+});
