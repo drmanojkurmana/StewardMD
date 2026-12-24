@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [app, hearing, vertigo, ear, scope]
+        lab: [app, hearing, hearcheck, vertigo, ear, scope]
     env:
       CHROME: /usr/bin/google-chrome
       SHOTS: test-output/otos
@@ -28,7 +28,7 @@ jobs:
       - name: Otós in the real app (${{ matrix.lab }})
         run: |
           case "$LAB" in
-            app|hearing) node "test/run-otos-$LAB-ui.mjs" ;;
+            app|hearing|hearcheck) node "test/run-otos-$LAB-ui.mjs" ;;
             *) node test/run-otos-labs-ui.mjs ;;
           esac
       - uses: actions/upload-artifact@v4
