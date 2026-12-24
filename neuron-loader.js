@@ -6,7 +6,7 @@
    On for everyone (PUBLIC below, owner 2026-12-24). Kill switch: localStorage smd_neuron = "0" or ?neuron=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "nrn2";
+  var V = "nrn3";
   var CSS = ["specialty.css", "otos.css", "otos-labs.css", "neuron.css"]; // the shared lab parts are drawn by Otós styles; neuron.css sets the colours
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
     "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "neuron.js", "neuron-labs.js", "neuron-lesion-art.js", "neuron-lesion.js"];
