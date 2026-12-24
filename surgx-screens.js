@@ -793,7 +793,7 @@
       var g = [s.org, s.title].filter(Boolean).join(" — ");
       return g + (s.year ? " (" + s.year + ")" : "");
     }).filter(Boolean);
-    var status = r.verified ? "[Verified against reference]" : "[AI-drafted — to be verified]";
+    var status = r.verified ? "[Verified against reference]" : "[Draft — to be verified]";
     return '<div class="sgx-card"><h4>Reference</h4>' +
       '<div class="sgx-item"><span class="txt">' + ic("menu_book") + " " + esc(line) +
       (r.also ? '<span class="cite">Also: ' + esc(r.also) + "</span>" : "") +
