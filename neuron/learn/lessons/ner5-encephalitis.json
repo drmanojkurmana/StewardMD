@@ -1,0 +1,179 @@
+{
+ "id": "ner5-encephalitis",
+ "unit": "ner5",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Fever with altered behaviour or seizures for 24 hours or more points to encephalitis.",
+   "Start IV aciclovir early on suspicion; watch for autoimmune mimics and post-HSV relapse."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Encephalitis: viral and autoimmune",
+  "hi": "Encephalitis: viral और autoimmune"
+ },
+ "idea": {
+  "en": "Fever plus lasting change in mind, speech or seizures points to the brain parenchyma. Start antiviral cover early and think autoimmune if clues fit.",
+  "hi": "बुखार के साथ दिमाग, बोली या दौरे में टिकाऊ बदलाव दिमाग के अंदर की सूजन दर्शाता है। Antiviral जल्दी शुरू करें और लक्षण मिलें तो autoimmune भी सोचें।"
+ },
+ "see": {
+  "diagram": "diagrams/ner5-encephalitis.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Coronal brain section showing the medial temporal lobes, deep limbic region, and diagnostic markers for CSF PCR and EEG.",
+   "hi": "दिमाग का coronal काट: भीतरी temporal lobes, गहरा limbic क्षेत्र और CSF PCR व EEG के संकेत।"
+  },
+  "caption": {
+   "en": "Asymmetric temporal lobe change raises suspicion for HSV. Remember autoimmune relapse weeks later.",
+   "hi": "एक ओर ज़्यादा temporal lobe बदलाव HSV का शक जगाता है। कुछ हफ़्तों बाद autoimmune relapse भी याद रखें।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.71,
+    "y": 0.6,
+    "label": {
+     "en": "Medial temporal lobe",
+     "hi": "भीतरी temporal lobe"
+    },
+    "note": {
+     "en": "HSV targets the temporal and frontal lobes: confusion, aphasia, personality change and focal seizures.",
+     "hi": "HSV temporal और frontal lobes को पकड़ता है: भ्रम, aphasia, व्यवहार में बदलाव और focal दौरे।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.4,
+    "label": {
+     "en": "Deep nuclei and limbic",
+     "hi": "गहरे nuclei और limbic भाग"
+    },
+    "note": {
+     "en": "Thalami and basal ganglia point to Japanese encephalitis in endemic areas; movement disorders and psychosis suggest anti-NMDAR.",
+     "hi": "प्रभावित इलाकों में thalamus व basal ganglia Japanese encephalitis दिखाते हैं; असामान्य गति व psychosis anti-NMDAR दर्शाते हैं।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.8,
+    "label": {
+     "en": "CSF, MRI and EEG",
+     "hi": "CSF, MRI और EEG"
+    },
+    "note": {
+     "en": "Send CSF viral PCR and autoimmune panels when indicated. Very early HSV PCR can be falsely negative.",
+     "hi": "CSF viral PCR और ज़रूरत पर autoimmune जाँच भेजें। बहुत शुरुआत में HSV PCR गलत negative आ सकता है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Encephalitis inflames the brain itself, unlike pure meningitis. Look for altered mental status lasting 24 hours or more plus fever, new seizures, focal signs or CSF white cells. The 24 hours is for the formal definition. Do not wait for it before treating.",
+    "hi": "केवल meningitis के उलट encephalitis सीधे दिमाग के ऊतक की सूजन है। 24 घंटे या ज़्यादा समय से बदला हुआ होश, साथ में बुखार, नए दौरे, focal संकेत या CSF में white cells देखें। 24 घंटे की शर्त औपचारिक परिभाषा के लिए है। इलाज के लिए इसका इंतज़ार न करें।"
+   },
+   {
+    "en": "Start IV aciclovir by the unit protocol as soon as HSV encephalitis is suspected, even before MRI or CSF PCR returns. Delay worsens survival and memory.",
+    "hi": "HSV encephalitis का शक होते ही MRI या CSF PCR आने से पहले प्रोटोकॉल अनुसार IV aciclovir शुरू करें। देरी से जान और याददाश्त दोनों को ख़तरा होता है।"
+   },
+   {
+    "en": "In India always weigh regional causes alongside HSV: Japanese encephalitis, dengue, scrub typhus, cerebral malaria, rabies and TB meningoencephalitis. Test for malaria at once, and cover scrub typhus and malaria by the national protocol.",
+    "hi": "भारत में HSV के साथ क्षेत्रीय कारण भी देखें: Japanese encephalitis, dengue, scrub typhus, cerebral malaria, rabies और TB meningoencephalitis। Malaria की जाँच तुरंत करें, और राष्ट्रीय प्रोटोकॉल अनुसार scrub typhus और malaria का कवर दें।"
+   },
+   {
+    "en": "Think autoimmune encephalitis when subacute psychosis, memory loss, faciobrachial jerks, oral dyskinesia or refractory seizures occur, often with minimal fever.",
+    "hi": "हल्के या बिना बुखार के हफ़्तों में बढ़ने वाला psychosis, याददाश्त घटना, चेहरे-बाँह की झटकेदार हरकतें, मुँह की असामान्य गति या न रुकने वाले दौरे हों तो autoimmune encephalitis सोचें।"
+   }
+  ],
+  "analogy": {
+   "en": "Meningitis lights the wallpaper around the house. Encephalitis burns the wiring inside the rooms.",
+   "hi": "Meningitis घर के बाहर की दीवार पर आग है। Encephalitis अंदर के कमरों की तारों में लगी आग है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "If HSV PCR is negative in the first 72 hours but the picture still fits, do not stop treatment blindly. Discuss a repeat LP and MRI with neurology.",
+   "hi": "पहले 72 घंटे में HSV PCR negative आए पर लक्षण अब भी मिलें तो इलाज अचानक बंद न करें। दोहराए LP और MRI पर neurology से सलाह लें।"
+  },
+  {
+   "en": "Watch for a second wave of confusion, movement disorder or seizures weeks after treated HSV. That can be post-HSV autoimmune encephalitis.",
+   "hi": "HSV के इलाज के हफ़्तों बाद दोबारा भ्रम, असामान्य गति या दौरे आएँ तो post-HSV autoimmune encephalitis सोचें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Review the difference between typical bacterial, viral and tuberculous CSF patterns on the ward.",
+   "hi": "वार्ड में bacterial, viral और TB CSF रिपोर्ट के बीच के फ़र्क़ दोहराएँ।"
+  }
+ ],
+ "remember": {
+  "en": "Start IV aciclovir early for suspected HSV. Keep regional infections and autoimmune relapse on your list.",
+  "hi": "HSV के शक पर IV aciclovir जल्दी शुरू करें। क्षेत्रीय संक्रमण और autoimmune relapse को सूची में रखें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A 34-year-old has fever, word-finding difficulty and a focal seizure. MRI is booked for tomorrow. What should happen now?",
+    "hi": "34 साल के मरीज़ को बुखार, शब्द ढूँढने में दिक़्क़त और focal दौरा है। MRI कल का तय है। अभी क्या होना चाहिए?"
+   },
+   "o": [
+    {
+     "en": "Wait for MRI and HSV PCR before starting antivirals",
+     "hi": "Antiviral से पहले MRI और HSV PCR का इंतज़ार करें"
+    },
+    {
+     "en": "Start unit-protocol IV aciclovir (and antibacterial cover if meningitis is possible) now",
+     "hi": "अभी प्रोटोकॉल अनुसार IV aciclovir (और meningitis का शक हो तो antibacterial) शुरू करें"
+    },
+    {
+     "en": "Give an oral sedative and observe overnight",
+     "hi": "नींद की गोली देकर रात भर निगरानी रखें"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Outcome in HSV encephalitis depends on early IV aciclovir. Never wait for imaging or PCR.",
+    "hi": "HSV encephalitis का परिणाम जल्दी IV aciclovir देने पर निर्भर करता है। Scan या PCR का इंतज़ार न करें।"
+   }
+  },
+  {
+   "q": {
+    "en": "A young woman recovers from HSV encephalitis, then returns six weeks later with psychosis, seizures and lip-smacking movements. CSF PCR is negative. Likely cause?",
+    "hi": "युवती HSV encephalitis से ठीक होकर छह हफ़्ते बाद psychosis, दौरे और होंठ चबाने जैसी गति के साथ लौटती है। CSF PCR negative है। संभावित कारण?"
+   },
+   "o": [
+    {
+     "en": "Post-HSV autoimmune encephalitis",
+     "hi": "Post-HSV autoimmune encephalitis"
+    },
+    {
+     "en": "Simple migraine aura",
+     "hi": "सामान्य migraine aura"
+    },
+    {
+     "en": "Tension headache",
+     "hi": "Tension headache"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "A relapse with behavioural change, seizures and movement disorder after HSV is classic for post-HSV anti-NMDAR autoimmune encephalitis.",
+    "hi": "HSV के बाद व्यवहार बदलाव, दौरे और असामान्य गति के साथ वापसी post-HSV anti-NMDAR autoimmune encephalitis की पहचान है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "NHS: Encephalitis overview, https://www.nhs.uk/conditions/encephalitis/",
+  "ABN and BIA: Management of suspected viral encephalitis in adults (abstract), https://pubmed.ncbi.nlm.nih.gov/22120595/",
+  "Schein et al: Anti-NMDA receptor encephalitis after herpes simplex encephalitis (abstract), https://pubmed.ncbi.nlm.nih.gov/27826871/"
+ ]
+}

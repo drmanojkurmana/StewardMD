@@ -1,0 +1,177 @@
+{
+ "id": "ne3-artefacts",
+ "unit": "ne3",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Blinks, muscle, electrode pop, sweat and ECG are the commonest non-cerebral look-alikes."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Common EEG artefacts",
+  "hi": "आम EEG artefacts"
+ },
+ "idea": {
+  "en": "Most scary waves on a routine trace come from the eyes, jaw, skin or loose paste rather than the brain.",
+  "hi": "सामान्य trace पर डरावनी दिखने वाली ज़्यादातर तरंगें दिमाग के बजाय आँखों, जबड़े, त्वचा या ढीले paste से आती हैं।"
+ },
+ "see": {
+  "diagram": "diagrams/ne3-artefacts.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Head outline showing eye blink zone at Fp1-Fp2, muscle noise at the temporal edges, and one isolated electrode pop at F4.",
+   "hi": "सिर के खाके में Fp1-Fp2 पर blink, कनपटी पर muscle शोर और F4 पर अकेला electrode pop।"
+  },
+  "caption": {
+   "en": "Where a wave sits and whether it spreads to neighbours separates brain from noise.",
+   "hi": "तरंग कहाँ है और पड़ोस में फैलती है या नहीं, यही दिमाग और शोर को अलग करता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.5,
+    "y": 0.25,
+    "label": {
+     "en": "Eye blinks (Fp1, Fp2)",
+     "hi": "Eye blinks (Fp1, Fp2)"
+    },
+    "note": {
+     "en": "Positive cornea turns up under the forehead, creating symmetric downward dips that vanish posteriorly.",
+     "hi": "positive cornea माथे की ओर घूमकर आगे बराबर नीचे की तरंगें बनाती है जो पीछे तुरंत घट जाती हैं।"
+    }
+   },
+   {
+    "x": 0.225,
+    "y": 0.46,
+    "label": {
+     "en": "Muscle noise (temporal ring)",
+     "hi": "Muscle शोर (कनपटी का घेरा)"
+    },
+    "note": {
+     "en": "Jaw clenching paints dense spiky high-frequency bands over T3, F7, T4 and F8.",
+     "hi": "दाँत भींचने से T3, F7, T4 और F8 पर घनी काँटेदार तेज़ पट्टियाँ आती हैं।"
+    }
+   },
+   {
+    "x": 0.69,
+    "y": 0.45,
+    "label": {
+     "en": "Electrode pop (one contact)",
+     "hi": "Electrode pop (एक बिंदु)"
+    },
+    "note": {
+     "en": "Vertical jump and exponential drop strictly in one electrode with zero field nearby.",
+     "hi": "सिर्फ़ एक electrode में अचानक खड़ा उछाल और ढलवाँ वापसी, पड़ोस में कोई असर नहीं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Eye blinks produce large symmetric downward (positive) dips at Fp1 and Fp2 that drop sharply by F3 and F4.",
+    "hi": "eye blinks Fp1 और Fp2 पर बराबर बड़ी नीचे की तरंगें बनाती हैं जो F3 और F4 तक आते-आते घट जाती हैं।"
+   },
+   {
+    "en": "Scalp and jaw muscle contraction adds dense, jagged high-frequency noise over the outer ring while sparing the midline.",
+    "hi": "जबड़े की मांसपेशी बाहरी घेरे में घना काँटेदार तेज़ शोर जोड़ती है जबकि मध्य रेखा साफ़ रहती है।"
+   },
+   {
+    "en": "An electrode pop jumps sharply at one single contact with an exponential tail and zero physiological field.",
+    "hi": "electrode pop सिर्फ़ एक बिंदु पर बिना किसी पड़ोसी फैलाव के अचानक खड़ा उछाल बनाता है।"
+   },
+   {
+    "en": "Sweat causes slow baseline sway across several seconds, and ECG prints tiny narrow beats locked to the heart monitor.",
+    "hi": "पसीना कई सेकंड झूलती धीमी आधार रेखा बनाता है और ECG धड़कन के साथ जुड़े बारीक नुकीले निशान छोड़ता है।"
+   }
+  ],
+  "analogy": {
+   "en": "A loose microphone wire pops in one speaker only. Real music from the stage reaches the nearby speakers too.",
+   "hi": "ढीला तार केवल एक speaker में पटकी की आवाज़ करता है। मंच से आने वाला असली संगीत पास के speakers तक भी पहुँचता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Switch to the average montage when one electrode looks suspicious: a pop appears on a single line alone.",
+   "hi": "एक electrode पर शक होने पर average montage देखें: pop केवल एक ही लाइन में दिखेगा।"
+  },
+  {
+   "en": "Heavy muscle noise can hide real spikes underneath; ask the patient to relax the jaw before reading.",
+   "hi": "घना muscle शोर असली spikes को छुपा सकता है; पढ़ने से पहले जबड़ा ढीला करवाएँ।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open patients 3, 4 and 5 in the EEG Lab and flip between banana and average montage on patient 5.",
+   "hi": "EEG Lab में मरीज़ 3, 4 और 5 खोलें और मरीज़ 5 पर banana व average montage बदलकर देखें।"
+  }
+ ],
+ "remember": {
+  "en": "A real brain wave has a neighbour field. A single-contact jump is a pop.",
+  "hi": "असली दिमागी तरंग पड़ोस में फैलती है। अकेले बिंदु का उछाल pop है।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A sharp vertical jump followed by a slow decay appears only at F4, with nothing seen at Fp2, C4 or Fz. Most likely cause?",
+    "hi": "तीखा खड़ा उछाल और धीमा उतार सिर्फ़ F4 पर है, Fp2, C4 और Fz शांत हैं। सबसे संभावित कारण क्या है?"
+   },
+   "o": [
+    {
+     "en": "Right frontal focal seizure",
+     "hi": "दायाँ frontal focal दौरा"
+    },
+    {
+     "en": "Electrode pop artefact at F4",
+     "hi": "F4 पर electrode pop artefact"
+    },
+    {
+     "en": "Eye blink artefact",
+     "hi": "eye blink artefact"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Lack of any electrical field in neighbouring contacts marks a defective electrode contact.",
+    "hi": "पड़ोसी electrodes में किसी फैलाव का न होना ख़राब electrode संपर्क बताता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Why do eye blinks point downward in Fp1-F7 and Fp2-F8?",
+    "hi": "Fp1-F7 और Fp2-F8 में eye blinks नीचे क्यों जाती हैं?"
+   },
+   "o": [
+    {
+     "en": "The positively charged cornea moves up toward Fp1 and Fp2, and negative is drawn up",
+     "hi": "positive cornea Fp1 व Fp2 की ओर घूमती है, और negative ऊपर खींचा जाता है"
+    },
+    {
+     "en": "The retina moves forward during blinking",
+     "hi": "पलक झपकने पर retina आगे आ जाती है"
+    },
+    {
+     "en": "The ear electrodes lose contact",
+     "hi": "कान के electrodes का संपर्क टूट जाता है"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Because negative is plotted up, a positive voltage spike at Fp1 and Fp2 draws downward.",
+    "hi": "चूँकि negative ऊपर बनाया जाता है, Fp1 व Fp2 का positive उछाल नीचे दिखता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "eeg"
+ },
+ "glossary": [],
+ "sources": [
+  "Normal EEG Waveforms. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK539805/",
+  "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+ ]
+}

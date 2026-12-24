@@ -94,7 +94,7 @@
       return out;
     }
     if (host === "neuron") { // the check table (signs of every lesion) and the patients
-      if (M.lesion) add("lab-lesion", "Neûron: Lesion Lab", "Signs of each lesion, patients and teaching text, English and Hindi");
+      [["lesion", "Lesion Lab", "Signs of each lesion, patients and teaching text"], ["stroke", "Stroke Lab", "20 patients: NIHSS, CT reports, decisions and doses"], ["eeg", "EEG Lab", "24 records and teaching text"], ["nerve", "Nerve Lab", "16 studies, normal limits and teaching text"]].forEach(function (l) { if (M[l[0]]) add("lab-" + l[0], "Neûron: " + l[1], l[2] + ", English and Hindi"); });
       return out;
     }
     if (host !== "tokos") return out;
@@ -260,12 +260,13 @@
     var base = specBase(host), L = G[SPEC[host].loader];
     function soft(p) { return G.fetch(base + p).then(function (r) { return r.ok ? r.json() : null; }).then(null, function () { return null; }); }
     var code = L && L.load && (!L.enabled || L.enabled()) ? L.load().then(null, function () {}) : Promise.resolve();
-    var labs = host === "otos" ? ["hearing/cases.json", "vertigo/cases.json", "vertigo/manoeuvres.json", "ear/findings.json", "scope/content.json"].map(soft) : host === "neuron" ? ["lesion/cases.json"].map(soft) : [];
+    var labs = host === "otos" ? ["hearing/cases.json", "vertigo/cases.json", "vertigo/manoeuvres.json", "ear/findings.json", "scope/content.json"].map(soft) : host === "neuron" ? ["lesion/cases.json", "stroke/cases.json", "eeg/cases.json", "nerve/cases.json", "nerve/norms.json"].map(soft) : [];
     return Promise.all([code, soft("learn/index.json"), soft("decks/mcq/index.json"), soft("reviews.json")].concat(labs)).then(function (res) {
       S.specLearn[host] = res[1];
-      if (host === "neuron") S.neuronLabs = { lesion: [res[4]] };
+      if (host === "neuron") S.neuronLabs = { lesion: [res[4]], stroke: [res[5]], eeg: [res[6]], nerve: [res[7], res[8]] };
       else if (labs.length) S.otosLabs = { hearing: [res[4]], vertigo: [res[5], res[6]], ear: [res[7]], scope: [res[8]] };
-      return tokosMore({ learn: res[1], bank: res[2], models: G[SPEC[host].models], ledger: res[3] && res[3].items }, host);
+      return tokosMore({ learn: res[1], bank: res[2] && res[2].source === "prepnucleus" ? null : res[2], // PrepNucleus questions are reviewed there
+        models: G[SPEC[host].models], ledger: res[3] && res[3].items }, host);
     });
   }
   function loadItems(kind) {

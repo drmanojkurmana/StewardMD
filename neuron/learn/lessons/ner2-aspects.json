@@ -1,0 +1,174 @@
+{
+ "id": "ner2-aspects",
+ "unit": "ner2",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "10 MCA zones; subtract 1 per early change. Large core ASPECTS 3-5 qualifies up to 24 h if under 80 with no major swelling."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "ASPECTS and late-window imaging",
+  "hi": "ASPECTS और देर से आने पर imaging"
+ },
+ "idea": {
+  "en": "Start at 10 and subtract 1 for each early-change MCA zone. A low score no longer shuts the door automatically.",
+  "hi": "10 से शुरू कर हर प्रभावित MCA क्षेत्र के लिए 1 घटाएँ। कम स्कोर अब दरवाज़ा अपने आप बंद नहीं करता।"
+ },
+ "see": {
+  "diagram": "diagrams/ner2-aspects.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Two axial CT slices side by side showing the 10 ASPECTS zones: ganglionic level (C, L, IC, I, M1-M3) and supraganglionic level (M4-M6).",
+   "hi": "दो CT काट जिनमें 10 ASPECTS क्षेत्र दिखते हैं: निचला स्तर (C, L, IC, I, M1-M3) और ऊपरी स्तर (M4-M6)।"
+  },
+  "caption": {
+   "en": "Count 10 zones across two slices. Even ASPECTS 3 to 5 can qualify for thrombectomy under age 80 without major swelling.",
+   "hi": "दो काट पर 10 क्षेत्र गिनें। बिना बड़ी सूजन और 80 से कम उम्र में ASPECTS 3 से 5 भी योग्य हो सकते हैं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.303,
+    "y": 0.386,
+    "label": {
+     "en": "Deep nuclei",
+     "hi": "गहरे nuclei"
+    },
+    "note": {
+     "en": "C (caudate), L (lentiform), IC (internal capsule) and I (insula) at the basal ganglia slice.",
+     "hi": "C, L, IC और I निचले basal ganglia स्तर पर।"
+    }
+   },
+   {
+    "x": 0.4485,
+    "y": 0.47,
+    "label": {
+     "en": "M1 to M3",
+     "hi": "M1 से M3"
+    },
+    "note": {
+     "en": "Front, middle and back cortex at the ganglionic slice.",
+     "hi": "निचले स्तर का अगला, बीच का और पिछला cortex।"
+    }
+   },
+   {
+    "x": 0.934,
+    "y": 0.46,
+    "label": {
+     "en": "M4 to M6",
+     "hi": "M4 से M6"
+    },
+    "note": {
+     "en": "Front, middle and back cortex at the slice just above the basal ganglia.",
+     "hi": "ऊपरी स्तर के M4, M5 और M6 क्षेत्र।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "At the basal ganglia slice score 7 zones: caudate (C), lentiform (L), internal capsule (IC), insula (I) and cortex M1 to M3.",
+    "hi": "Basal ganglia काट पर 7 क्षेत्र गिनें: C, L, IC, I और cortex M1 से M3।"
+   },
+   {
+    "en": "At the slice just above score 3 cortical zones: M4 (anterior), M5 (lateral) and M6 (posterior). Total is 10; subtract 1 per affected zone.",
+    "hi": "ऊपरी काट पर 3 क्षेत्र गिनें: M4, M5 और M6। कुल 10 में से हर प्रभावित क्षेत्र के लिए 1 घटाएँ।"
+   },
+   {
+    "en": "Under updated advice, large core ASPECTS 3 to 5 still qualifies for thrombectomy up to 24 hours if age is under 80, mRS 0 to 1, NIHSS 6 or more and there is no major swelling.",
+    "hi": "नई सलाह के अनुसार 80 से कम उम्र, mRS 0 से 1, NIHSS 6 या ऊपर और बड़ी सूजन न होने पर 24 घंटे तक ASPECTS 3 से 5 भी thrombectomy योग्य हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "ASPECTS divides the MCA neighbourhood into ten plots. You count how many plots are already burnt so you know how many houses remain to save.",
+   "hi": "ASPECTS MCA क्षेत्र को दस हिस्सों में बाँटता है ताकि पता चले कितने अभी बचाए जा सकते हैं।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Compare both hemispheres on the same slice with a narrow stroke window so subtle blurring stands out.",
+   "hi": "हल्की धुँधलाहट पकड़ने के लिए narrow stroke window में दोनों ओर की तुलना करें।"
+  },
+  {
+   "en": "In wake-up stroke, DWI-FLAIR mismatch (bright DWI, normal FLAIR) identifies salvageable tissue within 9 hours of the sleep midpoint.",
+   "hi": "Wake-up स्ट्रोक में DWI-FLAIR mismatch नींद के मध्य से 9 घंटे तक बचने लायक ऊतक दिखाता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Check patient 12 (wake-up mismatch) and patient 18 (ASPECTS 4 large core).",
+   "hi": "मरीज़ 12 (wake-up mismatch) और मरीज़ 18 (ASPECTS 4) हल करें।"
+  }
+ ],
+ "remember": {
+  "en": "Start at 10, subtract 1 per MCA zone. ASPECTS 3 to 5 can still go to thrombectomy under age 80 without major swelling.",
+  "hi": "10 से शुरू कर 1 घटाएँ। 80 से कम उम्र और बिना बड़ी सूजन में ASPECTS 3 से 5 भी thrombectomy योग्य हैं।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A plain CT shows early loss in C, L, IC, I, M1 and M2. What is the ASPECTS?",
+    "hi": "CT पर C, L, IC, I, M1 और M2 प्रभावित हैं। ASPECTS कितना होगा?"
+   },
+   "o": [
+    {
+     "en": "6",
+     "hi": "6"
+    },
+    {
+     "en": "4",
+     "hi": "4"
+    },
+    {
+     "en": "2",
+     "hi": "2"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Six affected zones subtracted from 10 gives ASPECTS 4.",
+    "hi": "10 में से 6 क्षेत्र घटाने पर 4 आता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "On MRI in a wake-up stroke, what mismatch favours clot-drug treatment within 9 hours of the sleep midpoint?",
+    "hi": "Wake-up स्ट्रोक में नींद के मध्य से 9 घंटे तक कौन सा MRI mismatch दवा के पक्ष में है?"
+   },
+   "o": [
+    {
+     "en": "DWI positive, FLAIR normal",
+     "hi": "DWI सकारात्मक, FLAIR सामान्य"
+    },
+    {
+     "en": "Both DWI and FLAIR strongly bright",
+     "hi": "DWI और FLAIR दोनों तेज़ चमकदार"
+    },
+    {
+     "en": "Both completely normal with no deficit",
+     "hi": "दोनों सामान्य, कोई कमी नहीं"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Normal FLAIR paired with positive DWI points to recent onset with salvageable tissue.",
+    "hi": "सकारात्मक DWI और सामान्य FLAIR हाल की शुरुआत और बचने लायक ऊतक दिखाते हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "stroke"
+ },
+ "glossary": [],
+ "sources": [
+  "Barber PA et al. Validity and reliability of a quantitative CT score (ASPECTS). Lancet 2000, https://pubmed.ncbi.nlm.nih.gov/10801174/",
+  "Thomalla G et al. WAKE-UP Trial. NEJM 2018, https://pubmed.ncbi.nlm.nih.gov/29766770/",
+  "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. AHA/ASA, https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+ ]
+}
