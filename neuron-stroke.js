@@ -1,10 +1,10 @@
-/* Neûron Stroke Lab: score the NIHSS on a drawn patient, read a plain CT report, then treat against the clock. ES5.
+/* Neûron Stroke Lab: score the NIHSS on a 3D patient (neuron-patient.js; the drawing stands in without 3D), read a plain CT report, then treat against the clock. ES5.
    Open since the owner approved the lab on 2026-12-24. */
 (function (G) {
   "use strict";
-  var host = G.NEURON, L = host && host._labs, ART = G.NEURON_LESION_ART;
-  if (!L || !ART) return;
-  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h, REAL = G.SPECIALTY_REAL.create(host);
+  var host = G.NEURON, L = host && host._labs, ART = G.NEURON_LESION_ART, PT = G.NEURON_PATIENT;
+  if (!L || !ART || !PT) return;
+  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h, REAL = G.SPECIALTY_REAL.create(host), PS = PT.state;
   function M() { return G.NEURON_MODELS && G.NEURON_MODELS.stroke; }
   var S = {
     title: T("Stroke Lab", "स्ट्रोक लैब"), line: T("Score the NIHSS, read the CT, treat against the clock.", "NIHSS स्कोर करें, CT पढ़ें, समय के साथ इलाज करें।"),
@@ -174,19 +174,70 @@
   }
   function frames(list) { return '<div class="ns-frames n' + list.length + '">' + list.map(function (x) { return "<figure>" + x[1] + "<figcaption>" + esc(x[0]) + "</figcaption></figure>"; }).join("") + "</div>"; }
   var WHOLE = [0, -8, 320, 352], TOP = [0, -8, 320, 234], LOW = [0, 150, 320, 194], EYES = "92 78 136 78";
+  /* ---------- the 3D patient. The drawings above stand in for it ---------- */
+  var BED = { on: ["crown", "wrist", "foot", "toe3-3"], dir: [0.28, 1, 0], up: [-1, 0, 0], pad: 0.09 }, CLOSE = T("Face", "चेहरा"), ALL = T("Whole body", "पूरा शरीर"), RL = [S.R, S.Lf], live = null;
+  function fig(st, views, drawn, o) { var p = { who: PS.who(c), kind: "s" + U.idx, st: st, views: views }, k; for (k in o) p[k] = o[k]; live = p; return PT.box(p, drawn); }
+  function gazeOf(f) { // three looks, or three turns of the head in a coma: where the eyes stand, plus to the patient's right
+    var n = f.n, g;
+    g = n.gaze === 0 ? [1, 0, -1] : !c.gazeTo ? (n.gaze === 2 ? [0, 0, 0] : [0.5, 0, -0.5]) : n.gaze === 2 ? [1, 1, 1] : [1, 0.45, -0.4]; if (c.gazeTo === "L") g = n.gaze === 2 ? [-1, -1, -1] : n.gaze ? [0.4, -0.45, -1] : g;
+    var cap = f.coma ? [T("Head turned to {his} left", "सिर बाईं ओर"), T("Head straight", "सिर सीधा"), T("Head turned to {his} right", "सिर दाईं ओर")] : [T("Finger to {his} right", "उँगली दाएँ"), T("Straight ahead", "सामने"), T("Finger to {his} left", "उँगली बाएँ")]; if (f.mute && !f.coma) cap = [T("You stand on {his} right", "आप दाएँ खड़े"), T("At rest", "आराम में"), T("You stand on {his} left", "आप बाएँ खड़े")];
+    return { h: g, cap: cap.map(function (x) { return fill(x, f); }) };
+  }
+  var FACES = [T("Showing the teeth", "दाँत दिखाते हुए"), T("Raising the eyebrows", "भौंहें उठाते हुए")];
+  function hands() { return [[14, 20], [272, 20], [14, 178], [272, 178]].map(function (q) { return '<g transform="translate(' + q[0] + " " + q[1] + ')">' + P("ns-hand", "M8 62V38C2 36 2 28 8 28V6C8 0 15 0 15 6V24C16 24 17 24 18 24V4C18 -2 25 -2 25 4V26C32 26 34 30 34 36V46C34 54 30 58 30 62Z") + P("ns-fold", "M15 24V34M25 26V36M8 38C14 38 18 42 16 48") + "</g>"; }).join(""); }
   function picture(id, f) {
-    var n = f.n, name = I.t(M().ITEMS[U.idx].name), g, z, side = id.charAt(0) === "l" ? "L" : "R";
+    var name = I.t(M().ITEMS[U.idx].name), was = drawing(id, f), s0, s1, d, leg, k, g;
+    if (/arm$|leg$/.test(id)) {
+      leg = /leg$/.test(id); d = id.charAt(0) === "l" ? "L" : "R"; s0 = PS.lying(f); s1 = PS.lying(f);
+      k = PS.limb(f, id, L.reduced() ? (leg ? 5 : 10) : 0); s0.arms = k.arms; s0.legs = k.legs;
+      k = { out: { R: d === "R", L: d === "L" }, drop: { R: 0, L: 0 }, palm: "down" }; s1.pose = "supine"; if (leg) s1.legs = k; else s1.arms = k; // the camera holds the limb where it was let go and where it ends
+      return fig(s0, [{ cam: { on: leg ? ["upperleg01", "lowerleg01"].concat(f.amp === d ? ["foot" + opp(d), "wrist" + d] : ["foot" + d, "toe3-3" + d]) : ["crown", "wrist" + d, "finger3-3" + d, "upperarm01", "upperleg01"], dir: [0.55, 0.45, d === "R" ? 1 : -1], pad: 0.09, all: [s0, s1] }, label: name }], was.pic, { cls: "np-wide", prop: "couch" }) + was.after;
+    }
+    if (id === "loc") return fig(PS.lying(f, "rest", true), [{ cam: "face", bare: true, label: name + ", " + I.t(CLOSE), cap: I.t(CLOSE) }, { cam: BED, label: name + ", " + I.t(ALL), cap: I.t(ALL) }], was, { cls: "np-two", prop: "couch" });
+    if (id === "gaze") {
+      g = gazeOf(f); return fig(f.coma ? PS.full({ face: PS.sFace(f, "rest") }) : PS.sitting(f), g.h.map(function (x, i) {
+        var q = PS.sEyes(f, x); return { cam: f.coma ? "face" : "eyes", label: g.cap[i], cap: g.cap[i], before: function (P) { P.set(f.coma ? { eyes: q, face: { act: "rest", weak: PS.sFace(f).weak, lid: { R: 0, L: 0 } } } : { eyes: q }); if (f.coma) P.turn((1 - i) * 32); } };
+      }), was, { cls: f.coma ? "np-three" : "np-gaze" });
+    }
+    if (id === "face" && !f.coma) return fig(PS.sitting(f), ["teeth", "brows"].map(function (a, i) { var t = I.t(FACES[i]), q = PS.sFace(f, a); return { cam: "face", label: t, cap: t, before: function (P) { P.set({ face: q }); } }; }), was, { cls: "np-two" });
+    if (id === "ataxia" || id === "sens" || id === "ext") return fig(PS.lying(f), [{ cam: BED, label: name, rl: RL, over: marks(id, f) }], was, { cls: "np-bed", prop: "couch" });
+    if (id === "vis") return fig(PS.sitting(f), [{ cam: "face", label: name, rl: RL, html: '<svg class="ns-pat np-hands" viewBox="0 8 320 250" aria-hidden="true">' + hands() + "</svg>" }], was, { cls: "np-vis" });
+    return fig(PS.sitting(f, id === "dys" && !f.coma ? "ah" : "rest"), [{ cam: "face", label: name, rl: RL }], was, { cls: "np-small" });
+  }
+  // What the examiner does, drawn on the 3D body: dark lines with a pale edge, so they show on skin and on the sheet.
+  function marks(id, f) {
+    return function (g, w, hh, at, P) {
+      var u = w / 340, m = PT.mids(P), out = P.at("eyeR").sub(P.at("eyeL")).normalize();
+      function ink(path, wide) { ["rgba(255, 255, 255, .9)", "#1c1408"].forEach(function (x, i) { g.strokeStyle = x; g.lineWidth = (i ? wide : wide + 3) * u; g.lineCap = g.lineJoin = "round"; g.beginPath(); path(); g.stroke(); }); }
+      function ring(p, r) { var q = at(p); ink(function () { g.arc(q[0], q[1], r * u, 0, 7); }, 2.4); }
+      function line(a, b, off) { // off: swings to both sides on the way and runs past the end
+        var p = at(a), q = at(b), dx = q[0] - p[0], dy = q[1] - p[1], n = Math.sqrt(dx * dx + dy * dy) || 1, i, t, z; if (off) { dx *= 1.22; dy *= 1.22; }
+        ink(function () { g.moveTo(p[0], p[1]); for (i = 1; i <= 40; i++) { t = i / 40; z = off ? Math.sin(t * Math.PI * 5) * 11 * u * (0.4 + t) : 0; g.lineTo(p[0] + dx * t - dy / n * z, p[1] + dy * t + dx / n * z); } }, 2.4);
+        g.fillStyle = "#1c1408"; g.beginPath(); g.arc(p[0], p[1], 4.5 * u, 0, 7); g.fill();
+      }
+      ["R", "L"].forEach(function (d) {
+        var k = d === "R" ? 1 : -1, o = opp(d), off = d === f.side && f.n.ataxia, e = P.at("eye" + d), q;
+        if (id === "sens") { ring(e.clone().addScaledVector(m.crown, -0.055).addScaledVector(m.nose, 0.02).addScaledVector(out, k * 0.018), 4); ring(P.at("lowerarm01" + d).lerp(P.at("wrist" + d), 0.5), 7); ring(P.at("lowerleg01" + d).lerp(P.at("foot" + d), f.amp === d ? 0.12 : 0.45), 7); }
+        if (id === "ext") { ring(P.at("finger3-1" + d), 11); q = at(e.clone().addScaledVector(out, k * 0.07).addScaledVector(m.nose, -0.07)); [8, 15].forEach(function (r) { ink(function () { g.arc(q[0] - k * 2 * u, q[1], r * u, d === "R" ? 2.3 : -0.84, d === "R" ? 3.98 : 0.84); }, 2.4); }); }
+        if (id === "ataxia" && !f.coma) {
+          if (f.n[d === "R" ? "rarm" : "larm"] < 3) line(P.at("upperarm01" + d).addScaledVector(out, k * 0.24).addScaledVector(m.crown, -0.3).addScaledVector(m.nose, 0.2), m.eye.clone().addScaledVector(m.crown, -0.045).addScaledVector(m.nose, 0.06), off);
+          if (!f.amp && f.n[d === "R" ? "rleg" : "lleg"] < 3) line(P.at("lowerleg01" + o), P.at("foot" + o), off && f.n.ataxia === 2);
+        }
+      });
+    };
+  }
+  function drawing(id, f) {
+    var name = I.t(M().ITEMS[U.idx].name), g;
     if (id === "loc") return '<div class="ns-pic whole">' + body(f, { box: WHOLE, lids: f.p.lids, label: name }) + "</div>";
     if (/arm$|leg$/.test(id)) {
       var leg5 = /leg$/.test(id), end = leg5 ? 5 : 10, t0 = L.reduced() ? end : 0;
-      return '<div class="ns-pic">' + body(f, { box: leg5 ? LOW : TOP, limb: id, t: t0, lids: f.coma ? 0 : null, label: name }) + '</div><div class="ns-count"><span class="ns-secs" id="nsSec" data-end="' + end + '">' + h(S.sec, { a: t0, n: end }) + '</span><span class="ns-bar" aria-hidden="true"><i id="nsBar" style="transform:scaleX(' + t0 / end + ')"></i></span>' + (L.reduced() ? "" : '<button type="button" class="sp-btn sec" data-act="nsreplay">' + h(S.replay) + "</button>") + "</div>";
+      return { pic: '<div class="ns-pic">' + body(f, { box: leg5 ? LOW : TOP, limb: id, t: t0, lids: f.coma ? 0 : null, label: name }) + "</div>", after: '<div class="ns-count"><span class="ns-secs" id="nsSec" data-end="' + end + '">' + h(S.sec, { a: t0, n: end }) + '</span><span class="ns-bar" aria-hidden="true"><i id="nsBar" style="transform:scaleX(' + t0 / end + ')"></i></span>' + (L.reduced() ? "" : '<button type="button" class="sp-btn sec" data-act="nsreplay">' + h(S.replay) + "</button>") + "</div>" };
     }
     if (id === "gaze") {
-      g = n.gaze === 0 ? [1, 0, -1] : !c.gazeTo ? (n.gaze === 2 ? [0, 0, 0] : [0.5, 0, -0.5]) : n.gaze === 2 ? [1, 1, 1] : [1, 0.45, -0.4]; if (c.gazeTo === "L") g = n.gaze === 2 ? [-1, -1, -1] : n.gaze ? [0.4, -0.45, -1] : g;
-      var cap = f.coma ? [T("Head turned to {his} left", "सिर बाईं ओर"), T("Head straight", "सिर सीधा"), T("Head turned to {his} right", "सिर दाईं ओर")] : [T("Finger to {his} right", "उँगली दाएँ"), T("Straight ahead", "सामने"), T("Finger to {his} left", "उँगली बाएँ")]; if (f.mute && !f.coma) cap = [T("You stand on {his} right", "आप दाएँ खड़े"), T("At rest", "आराम में"), T("You stand on {his} left", "आप बाएँ खड़े")];
-      return frames(g.map(function (x, i) { var k = fill(cap[i], f); return [k, faceOf(f, { h: x, id: "g" + i, box: EYES, label: esc(k) })]; }));
+      g = gazeOf(f);
+      return frames(g.h.map(function (x, i) { var k = g.cap[i]; return [k, faceOf(f, { h: x, id: "g" + i, box: EYES, label: esc(k) })]; }));
     }
-    if (id === "face") { if (f.coma) return '<div class="ns-pic small">' + faceOf(f, { lids: 0, id: "f", label: esc(name) }) + "</div>"; var fc = [T("Showing the teeth", "दाँत दिखाते हुए"), T("Raising the eyebrows", "भौंहें उठाते हुए")]; return frames([[I.t(fc[0]), faceOf(f, { act: "teeth", h: restGaze(f), id: "t", label: esc(I.t(fc[0])) })], [I.t(fc[1]), faceOf(f, { act: "brows", h: restGaze(f), id: "w", label: esc(I.t(fc[1])) })]]); }
+    if (id === "face") { if (f.coma) return '<div class="ns-pic small">' + faceOf(f, { lids: 0, id: "f", label: esc(name) }) + "</div>"; var fc = FACES; return frames([[I.t(fc[0]), faceOf(f, { act: "teeth", h: restGaze(f), id: "t", label: esc(I.t(fc[0])) })], [I.t(fc[1]), faceOf(f, { act: "brows", h: restGaze(f), id: "w", label: esc(I.t(fc[1])) })]]); }
     if (id === "ataxia" || id === "sens" || id === "ext") {
       var over = "", m = function (d) { return d === "R" ? -1 : 1; };
       ["R", "L"].forEach(function (d) {
@@ -199,20 +250,20 @@
       return '<div class="ns-pic whole">' + body(f, { box: WHOLE, lids: f.coma ? 0 : null, over: over, label: name }) + "</div>";
     }
     if (id === "vis") {
-      z = ""; [[14, 20], [272, 20], [14, 178], [272, 178]].forEach(function (q) { z += '<g transform="translate(' + q[0] + " " + q[1] + ')">' + P("ns-hand", "M8 62V38C2 36 2 28 8 28V6C8 0 15 0 15 6V24C16 24 17 24 18 24V4C18 -2 25 -2 25 4V26C32 26 34 30 34 36V46C34 54 30 58 30 62Z") + P("ns-fold", "M15 24V34M25 26V36M8 38C14 38 18 42 16 48") + "</g>"; });
-      return '<div class="ns-pic"><svg class="ns-pat" viewBox="0 8 320 250" role="img" aria-label="' + esc(name) + '"><g class="nl-face" transform="translate(32 0) scale(.8)">' + faceOf(f, { h: restGaze(f), id: "v" }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + "</g>" + z + '<text class="ns-rl" x="28" y="142">' + h(S.rl) + '</text><text class="ns-rl" x="292" y="142">' + h(S.ll) + "</text></svg></div>";
+      return '<div class="ns-pic"><svg class="ns-pat" viewBox="0 8 320 250" role="img" aria-label="' + esc(name) + '"><g class="nl-face" transform="translate(32 0) scale(.8)">' + faceOf(f, { h: restGaze(f), id: "v" }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + "</g>" + hands() + '<text class="ns-rl" x="28" y="142">' + h(S.rl) + '</text><text class="ns-rl" x="292" y="142">' + h(S.ll) + "</text></svg></div>";
     }
     return '<div class="ns-pic small">' + faceOf(f, { lids: f.coma ? 0 : null, h: restGaze(f), act: id === "dys" && !f.coma ? "ah" : "rest", id: "p", label: esc(name) }) + "</div>";
   }
   function startAnim() {
     stopTick(); var id = M().ITEMS[U.idx].id; if (L.reduced() || !byId("nsSec")) return;
-    var f = facts(), end = +byId("nsSec").getAttribute("data-end"), t0 = Date.now(), last = -1;
+    var f = facts(), end = +byId("nsSec").getAttribute("data-end"), t = 0, was = Date.now(), last = -1;
     tickId = G.setInterval(function () {
-      var t = Math.min(end, (Date.now() - t0) / 1000), e = byId("nsArms"), g = byId("nsLegs"), l; if (!e || !byId("nsSec")) { stopTick(); return; }
-      l = limbSvg(f, id, t); if (end === 5) g.innerHTML = l.legs; else e.innerHTML = l.arms;
+      var now = Date.now(), e = byId("nsArms"), g = byId("nsLegs"), l; if (!e || !byId("nsSec")) { stopTick(); return; }
+      if (!G.document.hidden) t = Math.min(end, t + Math.min(0.25, (now - was) / 1000)); was = now; // the count waits while the app is in the background
+      if (live && live.live) PT.move(PS.limb(f, id, t)); else { l = limbSvg(f, id, t); if (end === 5) g.innerHTML = l.legs; else e.innerHTML = l.arms; }
       byId("nsBar").style.transform = "scaleX(" + t / end + ")"; if (Math.floor(t) !== last) { last = Math.floor(t); byId("nsSec").textContent = s(S.sec, { a: last, n: end }); }
       if (t >= end) stopTick();
-    }, 50);
+    }, 40);
   }
 
   /* ---------- screens ---------- */
@@ -289,9 +340,9 @@
   var HTML = { story: storyHtml, score: scoreHtml, result: resultHtml, ct: ctHtml, steps: stepHtml, dose: doseHtml, answer: answerHtml };
   function show(focus) {
     stopTick(); var key = [c.id, U.phase, U.idx, U.stepIdx].join(), sc = I.root().querySelector(".sp-scroll"), y = sc && key === shown ? sc.scrollTop : 0;
-    L.screen({ view: "nsc", title: s(S.patient, { n: D.indexOf(c) + 1 }), sub: L.who(c), again: function () { show(); }, focus: focus || (key === shown ? null : "[data-focus]"), backLabel: s("allCases"), back: toList, leave: stopTick, cls: "ns-wrap", html: HTML[U.phase]() + lines() });
+    L.screen({ view: "nsc", title: s(S.patient, { n: D.indexOf(c) + 1 }), sub: L.who(c), again: function () { show(); }, focus: focus || (key === shown ? null : "[data-focus]"), backLabel: s("allCases"), back: toList, leave: function () { stopTick(); PT.free(); }, cls: "ns-wrap", html: HTML[U.phase]() + lines() });
     shown = key; sc = I.root().querySelector(".sp-scroll"); if (sc) sc.scrollTop = y; // an answer keeps its place; a new step starts at the top
-    if (U.phase === "score") startAnim(); else if (U.phase === "steps") startClock();
+    if (U.phase === "score") { PT.mount(); startAnim(); } else PT.free(); if (U.phase === "score") return; if (U.phase === "steps") startClock();
   }
   function toList() { list('[data-act=nscase][data-t="' + c.id + '"]'); }
   function doseOpts(d) {
