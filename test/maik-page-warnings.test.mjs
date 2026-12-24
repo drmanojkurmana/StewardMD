@@ -151,3 +151,13 @@ test("30 fresh questions, 2026-12-24 evening: the dangerous ones get the page's 
     ["intubated asthma, midazolam infusion ok?", /Do not give sedatives/], ["viral pericarditis, ibuprofen ok?", /Not an NSAID/], ["watery diarrhoea adult, loperamide ok?", /toxic megacolon/], ["infant 3 weeks after vaccination, mild cough", /Admit now/], ["pregnant 20 weeks, carbimazole ok?", /Not carbimazole/],
   ]) assert.doesNotMatch(await ask(q), re, q);
 });
+test("every page line a rule quotes is still on the page", () => {
+  // A reworded page silently switches its rule off: the rule then says nothing (2026-12-24).
+  const F = L.FACTS, gone = [];
+  assert.ok(F.length > 50);
+  for (const f of F) for (const [id, re] of f.from) {
+    const d = JSON.parse(readFileSync(at("/kb/clinical-protocols/" + id + ".json"), "utf8")), lines = (d.sections || []).flatMap((x) => x.items || []).concat((d.drugs || []).map((x) => x.name + ": " + x.dose + (x.notes ? ". " + x.notes : "")));
+    if (!lines.some((t) => re.test(t))) gone.push(id + " " + re + " | " + String(f.say).slice(0, 80));
+  }
+  assert.deepEqual(gone, []);
+});
