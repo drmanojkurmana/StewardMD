@@ -21,34 +21,46 @@
     "hi": "[[en3-tinnitus]] बिना किसी बाहरी आवाज़ के कान में घंटी, भनभनाहट या सनसनाहट सुनना है। अधिकतर मामले कॉक्लियर बहरेपन से जुड़े और सौम्य होते हैं, लेकिन धड़कन जैसी, लगातार एकतरफ़ा या तंत्रिका लक्षणों वाली टिनिटस में इमेजिंग चाहिए। ठीक होने वाले कारण का इलाज करें, सुनवाई कम होने पर हियरिंग एड दें, और परेशानी होने पर काउंसलिंग, साउंड एनरिचमेंट या कॉग्निटिव बिहेवियरल थेरेपी (cognitive behavioural therapy) का सहारा लें।"
   },
   "see": {
-    "diagram": "diagrams/en3-tinnitus.svg",
-    "w": 480,
-    "h": 360,
+    "img": "learn/media/en3-tinnitus.webp",
+    "w": 960,
+    "h": 720,
     "alt": {
-      "en": "Side-profile head diagram without text showing the pinna, ear canal and eardrum, the coiled inner-ear cochlea in teal, teal sound arcs radiating behind the head to represent subjective ringing, and a coral neck vessel with pulse rings beside a pulse waveform to represent pulsatile tinnitus.",
-      "hi": "बिना पाठ का बगल से सिर का चित्र जिसमें कान, नली और पर्दा, हरे-नीले रंग में अंदरूनी कॉक्लिया, सिर के पीछे फैलती ध्वनि तरंगें (व्यक्तिपरक घंटी), और गर्दन में धड़कती रक्त वाहिका व पल्स तरंग (धड़कन वाली टिनिटस) दिख रही हैं।"
+      "en": "Realistic 3D coronal cutaway of a right ear without text on a dark slate-teal background, showing the outer ear canal, translucent pearly-grey eardrum, three middle-ear ossicles, three semicircular canals and one coiled cochlea of about 2.5 turns. Directly beneath the thin bony floor of the middle ear lie the blue jugular bulb on the left and the red internal carotid artery on the right.",
+      "hi": "गहरे स्लेट-टील पृष्ठभूमि पर बिना पाठ का दाएँ कान का यथार्थवादी 3D कोरोनल चित्र, जिसमें बाहरी कान की नली (ear canal), पारदर्शी कान का पर्दा (eardrum), 3 मध्य कान अस्थिकाएँ (ossicles), 3 अर्धवृत्ताकार नलियाँ (semicircular canals) और लगभग 2.5 घुमाव वाला 1 कॉक्लिया (cochlea) दिख रहे हैं। मध्य कान के पतले हड्डी के फर्श के ठीक नीचे बाईं ओर नीला जुगुलर बल्ब (jugular bulb) और दाईं ओर लाल इंटरनल कैरोटिड धमनी (internal carotid artery) स्थित हैं।"
     },
     "caption": {
-      "en": "Ask whether tinnitus is one-sided, pulse-synchronous or paired with hearing or nerve signs; those answers decide imaging.",
-      "hi": "पूछें कि टिनिटस एकतरफ़ा है, नाड़ी की ताल पर चलती है, या सुनने व तंत्रिका संकेतों के साथ है; यही तय करता है कि इमेजिंग होगी या नहीं।"
+      "en": "Right-ear cutaway showing the ear canal, eardrum, ossicles, inner ear and the jugular bulb and internal carotid artery running close under the middle-ear floor.",
+      "hi": "दाएँ कान का क्रॉस-सेक्शन: कान की नली, पर्दा, अस्थिकाएँ, भीतरी कान और मध्य कान के फर्श के ठीक नीचे स्थित जुगुलर बल्ब व इंटरनल कैरोटिड धमनी।"
     },
     "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.43,
-        "y": 0.49,
+        "x": 0.545,
+        "y": 0.535,
         "label": {
-          "en": "Ear canal and eardrum",
-          "hi": "कान की नली और पर्दा"
+          "en": "Eardrum (tympanic membrane)",
+          "hi": "कान का पर्दा (tympanic membrane)"
         },
         "note": {
-          "en": "Otoscopy is normal in most tinnitus, but it still rules out wax, otitis media, effusion and a middle-ear vascular mass.",
-          "hi": "अधिकतर मामलों में ओटोस्कोपी सामान्य होती है, पर इससे मैल, संक्रमण, मध्य कान में द्रव और संवहनी गाँठ (vascular mass) बाहर हो जाते हैं।"
+          "en": "Otoscopy is normal in most tinnitus, but it still rules out wax, otitis media, effusion and a middle-ear vascular mass behind the drum.",
+          "hi": "अधिकतर मामलों में ओटोस्कोपी सामान्य होती है, पर इससे मैल, संक्रमण, मध्य कान में द्रव और पर्दे के पीछे संवहनी गाँठ (vascular mass) बाहर हो जाते हैं।"
         }
       },
       {
-        "x": 0.36,
-        "y": 0.47,
+        "x": 0.585,
+        "y": 0.455,
+        "label": {
+          "en": "Ossicles",
+          "hi": "अस्थिकाएँ (ossicles)"
+        },
+        "note": {
+          "en": "The malleus, incus and stapes carry sound across the middle ear to the oval window. Conductive disease can unmask or worsen perceived ringing.",
+          "hi": "मैलियस, इंकस और स्टेपीज़ ध्वनि को मध्य कान के पार ओवल विंडो तक ले जाती हैं। कंडक्टिव रोग कान में बजती आवाज़ को बढ़ा सकता है।"
+        }
+      },
+      {
+        "x": 0.84,
+        "y": 0.475,
         "label": {
           "en": "Cochlea",
           "hi": "कॉक्लिया (cochlea)"
@@ -59,27 +71,27 @@
         }
       },
       {
-        "x": 0.78,
-        "y": 0.46,
+        "x": 0.535,
+        "y": 0.725,
         "label": {
-          "en": "Perceived sound",
-          "hi": "महसूस होती ध्वनि"
+          "en": "Jugular bulb",
+          "hi": "जुगुलर बल्ब (jugular bulb)"
         },
         "note": {
-          "en": "Subjective tinnitus is heard by the patient alone. Measure how much it disrupts sleep, mood and concentration rather than loudness.",
-          "hi": "सब्जेक्टिव टिनिटस केवल मरीज़ को सुनाई देती है। इसकी तेज़ी से अधिक यह पूछें कि यह नींद, मूड और ध्यान को कितना प्रभावित करती है।"
+          "en": "A high-riding or dehiscent jugular bulb beneath the middle-ear floor can cause pulse-synchronous venous tinnitus that softens with gentle jugular pressure.",
+          "hi": "मध्य कान के फर्श के नीचे ऊँचा या पतली हड्डी वाला जुगुलर बल्ब नाड़ी की ताल पर चलने वाली वीनस टिनिटस कर सकता है, जो हल्के जुगुलर दबाव से धीमी होती है।"
         }
       },
       {
-        "x": 0.43,
-        "y": 0.66,
+        "x": 0.625,
+        "y": 0.725,
         "label": {
-          "en": "Vascular pulse source",
-          "hi": "धड़कन वाला रक्त वाहिका स्रोत"
+          "en": "Internal carotid artery",
+          "hi": "इंटरनल कैरोटिड धमनी (internal carotid artery)"
         },
         "note": {
-          "en": "Whooshing timed to the heartbeat suggests a vascular lesion (such as venous hum, glomus tumour or carotid stenosis) and needs imaging.",
-          "hi": "दिल की धड़कन के साथ चलने वाली सनसनाहट संवहनी कारण (जैसे वीनस हम, ग्लोमस ट्यूमर या कैरोटिड संकरापन) दर्शाती है और इसमें इमेजिंग ज़रूरी है।"
+          "en": "Runs close beneath the anterior-medial middle-ear floor. Aberrant course, stenosis or glomus tumour causes pulsatile whooshing needing imaging.",
+          "hi": "यह मध्य कान के आगे-भीतरी फर्श के ठीक नीचे गुज़रती है। असामान्य मार्ग, संकरापन या ग्लोमस ट्यूमर से धड़कन जैसी आवाज़ आती है जिसमें इमेजिंग ज़रूरी है।"
         }
       }
     ]

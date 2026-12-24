@@ -22,77 +22,77 @@
     "hi": "पूछें कि खाना कब अटकता है। निगलना शुरू करने में दिक्कत हो तो समस्या मुँह या गले (oropharyngeal) में है; कुछ सेकंड बाद छाती के पीछे अटके तो कारण ग्रासनली (oesophagus) में है। किसी भी उम्र में अज्ञात dysphagia के लिए तुरंत एंडोस्कोपी ज़रूरी है।"
   },
   "see": {
-    "diagram": "diagrams/en5-dysphagia.svg",
+    "img": "learn/media/en5-dysphagia.webp",
     "w": 960,
-    "h": 540,
+    "h": 720,
     "alt": {
-      "en": "Two-panel sagittal diagram comparing oropharyngeal transfer dysphagia on the left (bolus in the mouth with arrows showing nasal regurgitation above the soft palate and aspiration into the trachea) with oesophageal transit dysphagia on the right (a focal narrowing holding a solid bolus while liquid passes, beside a dilated oesophagus with retained fluid above a tight lower sphincter).",
-      "hi": "दो भागों का चित्र: बाईं ओर मुँह और गले की (oropharyngeal) निगलने की कठिनाई जिसमें खाना नाक की ओर लौटता और श्वासनली में जाता दिखता है; दाईं ओर ग्रासनली (oesophageal) की कठिनाई जिसमें एक ओर सँकरापन ठोस खाना रोकता है और तरल गुज़र जाता है, और दूसरी ओर फैली नली में नीचे का कसा स्फ़िंक्टर खाना व तरल रोक देता है।"
+      "en": "Sagittal throat cutaway without text showing the tongue base on the left, a smooth golden-brown food bolus sliding down the back of the throat, the leaf-shaped epiglottis folded downward over the windpipe opening in front, the open oesophagus descending behind the trachea and the cervical spine at the back.",
+      "hi": "बिना पाठ का गले का पार्श्व क्रॉस-सेक्शन: बाईं ओर जीभ का आधार, गले के पीछे से नीचे फिसलता गोल भोजन का गोला (bolus), आगे श्वासनली के मुँह पर ढक्कन की तरह नीचे मुड़ा पत्ती जैसा epiglottis, उसके पीछे खुली ग्रासनली (oesophagus) और सबसे पीछे गर्दन की रीढ़।"
     },
     "caption": {
-      "en": "Transfer failure (left) causes choking, nasal leak and aspiration within a second; transit failure (right) sticks lower down as narrowing or poor motility.",
-      "hi": "बाईं ओर transfer विफलता में निगलते ही घुटन, नाक से रिसाव और एस्पिरेशन होता है; दाईं ओर transit विफलता में खाना नीचे सँकरेपन या कमज़ोर गति से अटकता है।"
+      "en": "Normal pharyngeal swallow: the epiglottis folds down over the windpipe in front while the food bolus slides into the open gullet behind it.",
+      "hi": "सामान्य निगलने की प्रक्रिया: आगे श्वासनली पर epiglottis ढक्कन की तरह नीचे मुड़ता है और भोजन पीछे की खुली ग्रासनली में उतरता है।"
     },
-    "credit": "StewardMD original",
+    "credit": "Original, MAIKNOWLEDGE LLP",
     "hotspots": [
       {
-        "x": 0.2,
-        "y": 0.46,
+        "x": 0.425,
+        "y": 0.39,
         "label": {
-          "en": "Oral bolus control",
-          "hi": "मुँह में भोजन पर नियंत्रण (oral phase)"
+          "en": "Tongue base",
+          "hi": "जीभ का आधार (tongue base)"
         },
         "note": {
-          "en": "The tongue forms and pushes the bolus back. Drooling, food pocketing in the cheek or difficulty chewing points to an oral-phase problem.",
-          "hi": "जीभ भोजन का गोला (bolus) बनाकर पीछे धकेलती है। लार टपकना, गाल में खाना जमा रहना या चबाने में दिक्कत ओरल फ़ेज़ की कमज़ोरी बताती है।"
+          "en": "Drives the bolus backward into the pharynx to start the swallow. Weakness causes difficulty initiating swallowing and residue.",
+          "hi": "निगलना शुरू करने के लिए भोजन को पीछे धकेलता है। कमज़ोरी होने पर निगलने की शुरुआत में दिक्कत होती है।"
         }
       },
       {
-        "x": 0.25,
-        "y": 0.69,
+        "x": 0.535,
+        "y": 0.4,
         "label": {
-          "en": "Airway aspiration path",
-          "hi": "श्वसन मार्ग में एस्पिरेशन (aspiration)"
+          "en": "Food bolus",
+          "hi": "भोजन का गोला (food bolus)"
         },
         "note": {
-          "en": "Food or liquid dropping past the vocal folds into the trachea causes coughing, a wet gurgly voice and recurrent chest infections.",
-          "hi": "स्वर रज्जुओं के नीचे श्वासनली में खाना या पानी जाने से खाँसी, गीली आवाज़ और बार-बार निमोनिया होता है।"
+          "en": "Moves rapidly down the posterior pharyngeal wall toward the oesophagus, away from the closed airway.",
+          "hi": "बंद श्वासनली से दूर रहकर गले की पिछली दीवार से तेज़ी से ग्रासनली की ओर बढ़ता है।"
         }
       },
       {
-        "x": 0.3,
-        "y": 0.6,
+        "x": 0.515,
+        "y": 0.525,
         "label": {
-          "en": "Cricopharyngeal sphincter",
-          "hi": "क्रिकोफ़ैरिंजियल स्फ़िंक्टर (upper sphincter)"
+          "en": "Epiglottis folded down",
+          "hi": "नीचे मुड़ा epiglottis"
         },
         "note": {
-          "en": "The upper oesophageal sphincter must relax during swallowing. Failure or incoordination causes high sticking, choking and pouch formation.",
-          "hi": "निगलते समय ऊपरी स्फ़िंक्टर को ढीला होना चाहिए। ऐसा न हो तो खाना गले के ऊपर अटकता है और पाउच बन सकता है।"
+          "en": "Acts as a lid over the laryngeal inlet during swallowing so food and drink stay out of the trachea.",
+          "hi": "निगलते समय श्वासनली के प्रवेश द्वार पर ढक्कन जैसा काम करके खाना और पानी भीतर जाने से रोकता है।"
         }
       },
       {
-        "x": 0.64,
-        "y": 0.53,
+        "x": 0.475,
+        "y": 0.74,
         "label": {
-          "en": "Mechanical narrowing",
-          "hi": "यांत्रिक सँकरापन (stricture or tumour)"
+          "en": "Windpipe (trachea)",
+          "hi": "श्वासनली (trachea)"
         },
         "note": {
-          "en": "Solids stick first and get steadily worse while liquids still pass for longer. Think stricture, ring, web or carcinoma.",
-          "hi": "पहले ठोस खाना अटकता है और दिक्कत लगातार बढ़ती है जबकि तरल देर तक उतरता रहता है। इसमें स्ट्रिक्चर, रिंग, वेब या कैंसर सोचें।"
+          "en": "Sits anteriorly with pale cartilage rings. Food dropping here causes coughing, wet voice or silent aspiration.",
+          "hi": "आगे की ओर उपास्थि के छल्लों वाली नली। इसमें भोजन जाने से खाँसी, गीली आवाज़ या silent aspiration होता है।"
         }
       },
       {
-        "x": 0.85,
-        "y": 0.76,
+        "x": 0.575,
+        "y": 0.72,
         "label": {
-          "en": "Non-relaxing lower sphincter",
-          "hi": "न खुलने वाला निचला स्फ़िंक्टर (achalasia)"
+          "en": "Open gullet (oesophagus)",
+          "hi": "खुली ग्रासनली (oesophagus)"
         },
         "note": {
-          "en": "In achalasia, both solids and liquids stick from the start and retained fluid regurgitates at night.",
-          "hi": "अकेलेज़िया में शुरुआत से ही ठोस और तरल दोनों अटकते हैं, और रुका हुआ भोजन रात में वापस मुँह में आ जाता है।"
+          "en": "Lies directly behind the trachea and in front of the cervical spine, carrying the bolus down to the stomach.",
+          "hi": "श्वासनली के ठीक पीछे और रीढ़ के आगे स्थित नली, जो भोजन को पेट तक ले जाती है।"
         }
       }
     ]
