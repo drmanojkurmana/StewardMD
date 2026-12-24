@@ -6,11 +6,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import { buildAll, buildTopics, topicKey, canonicalSystem, captionOf, commonsSrc, commonsTitle, kindOf, tidyCommonsCaption, writeIndex, parseAttribution, attributionOf, normLicence, licenceGaps, gapsReport } from "../tools/build-image-library.mjs";
 
 const require = createRequire(import.meta.url);
 const PURE = require("../image-library.js");
-const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 let DATA = null;
 function data() { if (!DATA) DATA = buildAll(); return DATA; }
@@ -458,9 +459,9 @@ test("builder: redrawn figures join the bank cleanly with no internal provenance
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "imglib-rf-"));
   const sizes = writeIndex(dir, d);
   const ix = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
-  assert.equal(ix.baseTotal + 7004, ix.total);
+  assert.equal(ix.baseTotal + 7004 + (ix.extraTotal || 0), ix.total);
   for (const s of ix.systems) {
-    assert.equal((s.baseCount || 0) + (s.redrawCount || 0), s.count);
+    assert.equal((s.baseCount || 0) + (s.redrawCount || 0) + (s.extraCount || 0), s.count);
     const baseItems = JSON.parse(fs.readFileSync(path.join(dir, s.slug + ".json"), "utf8")).items;
     assert.ok(baseItems.every((e) => !e.rf), "base file holds zero redrawn figures");
     if (s.redrawCount) {

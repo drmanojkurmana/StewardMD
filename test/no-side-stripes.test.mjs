@@ -6,8 +6,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIRS = ["", "medcore", "wardsynq", "clinix", "surgx", "tokos", "narke", "ophthalmos", "clinical-pathways", "atlas"];
 const SKIP_FILE = /(^|\/)(vendor-[^/]*|.*\.min\.js|capacitor\.config\.js)$/;
 const ALLOW_FILE = new Set(["mail.js"]);
