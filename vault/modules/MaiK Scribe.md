@@ -400,3 +400,7 @@ spent only on success. Charged seconds = max(client `durationMs`, audio bytes / 
 floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhausted`, which
 `reasoning.js` keeps distinct from the Pro-upsell 402 and `voice.js` / `opd-emr.js` explain in one
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
+- **English medical words in English letters (owner 2026-12-24):** `voice-med-english.js` turns "బ్లడ్" into "blood" and "ஹார்ட்டுக்கு"
+  into "heartக்கு" in finished on-device Telugu and Tamil speech (`dropGarbled` in `voice.js`). A list of medical words written by
+  hand, so everyday words stay. Training a model to do this made it less accurate; converting afterwards costs nothing. Off switch:
+  `smd_voice_med_english` = "0". Test: `test/voice-med-english.test.mjs`.
