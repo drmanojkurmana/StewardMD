@@ -1,4 +1,4 @@
-/* Neûron Stroke Lab in the real app. The lab is locked, so the test opens it by its own open(). It plays a left clot with a dose, a bleed, the
+/* Neûron Stroke Lab in the real app. It opens the lab from its card and plays a left clot with a dose, a bleed, the
    coma and the amputee case to the end, in English and Hindi, light and dark, at 320, 390 and 1024, and checks that nothing gives the answer away.
    USAGE: PORT=8991 CHROME_PORT=9491 [SHOTS=dir] node test/run-neuron-stroke-ui.mjs */
 import { readFileSync } from "node:fs";
@@ -10,7 +10,7 @@ const h = await start("neuron-stroke", [8991, 9491], { id: "smdNeuron", G: "NEUR
 ok(!/[\u2013\u2014]/.test(src), "no en or em dash in the code"); ok(!/=>|`|\b(let|const) [a-z]/i.test(src.replace(/"(\\.|[^"\\])*"/g, '""').replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, "")), "ES5 only");
 await h.size(390, 844); await h.app("?neuron=1"); await h.theme(true); if (!ok(await h.labs(), "Labs tab")) await h.end();
 await ev(`if(!document.querySelector('link[href*="neuron-stroke.css"]')){var l=document.createElement("link"); l.rel="stylesheet"; l.href="/neuron-stroke.css"; document.head.appendChild(l);} return 1;`);
-ok(/Opens after the stroke and bleed protocols are approved/.test(await text()), "the entry is locked, with its text"); await tap("[data-act=lab][data-t=stroke]"); ok(await ev(`return !!document.querySelector("#smdNeuron .ol-labs");`) === true, "tapping it does not open it");
+ok(!/Opens after/.test(await text()), "the entry is not locked"); await tap("[data-act=lab][data-t=stroke]"); ok(await until(`return document.querySelectorAll("#smdNeuron [data-act=nscase]").length===20;`), "its card opens the list of 20 patients");
 const bank = new Set(), lang = (hi) => ev(`NEURON.close(); var p=JSON.parse(localStorage.getItem("smd_neuron_prefs")||"{}"); p.lang="${hi ? "hi" : "en"}"; localStorage.setItem("smd_neuron_prefs",JSON.stringify(p)); return 1;`);
 const openLab = async () => { await h.labs(); await ev(`NEURON._labs.list.filter(function(l){return l.id==="stroke";})[0].open(); return 1;`); return until(`return document.querySelectorAll("#smdNeuron .ol-case").length===20;`); };
 const markup = () => ev(`return document.getElementById("smdNeuron").innerHTML;`), small = () => ev(`return [].filter.call(document.querySelectorAll("#smdNeuron .sp-scroll button"),function(b){var r=b.getBoundingClientRect(); return r.height<44||r.width<44;}).map(function(b){return b.className+" "+b.getBoundingClientRect().height;}).join();`);

@@ -1,6 +1,6 @@
 # Neûron handover note (24 December 2026, evening)
 
-For the next session. Treat this note as a record, not as permission: ask the owner before any merge, any phone update, and before unlocking the Stroke Lab. This repository is public, so the owner's plan and scan notes are not here.
+For the next session. Treat this note as a record, not as permission: ask the owner before any merge or phone update. This repository is public, so the owner's plan and scan notes are not here.
 
 ## What is built
 
@@ -8,7 +8,7 @@ For the next session. Treat this note as a record, not as permission: ask the ow
 |---|---|
 | Host, loader, Labs tab | `neuron.js`, `neuron-loader.js`, `neuron-labs.js` |
 | Lesion Lab (24 patients) | `neuron-lesion.js`, `neuron-lesion-art.js`, `neuron-models/lesion.js`, `neuron/lesion/` |
-| Stroke Lab (20 patients, locked) | `neuron-stroke.js`, `neuron-models/stroke.js`, `neuron/stroke/` |
+| Stroke Lab (20 patients) | `neuron-stroke.js`, `neuron-models/stroke.js`, `neuron/stroke/` |
 | EEG Lab (24 records) | `neuron-eeg.js`, `neuron-models/eeg.js`, `neuron/eeg/` |
 | Nerve Lab (16 studies) | `neuron-nerve.js`, `neuron-models/nerve.js`, `neuron/nerve/` (limits in `norms.json`) |
 | 44 lessons with pictures | `neuron/learn/` |
@@ -22,7 +22,7 @@ The median nerve at the wrist was corrected on 24 December 2026: the palm is spa
 
 ## Rules to keep
 
-1. Neûron is on for everyone (`PUBLIC` in `neuron-loader.js`, owner 2026-12-24). The Stroke Lab stays locked (`locked` in `neuron-stroke.js`) until the owner approves it.
+1. Neûron is on for everyone (`PUBLIC` in `neuron-loader.js`, owner 2026-12-24). The owner approved the Stroke Lab on 2026-12-24, so it is open. It keeps its draft label and practice lines.
 2. No patient scan, name or ID in this repository. Strokes use written CT reports until scans are approved and hosted elsewhere.
 3. Doses: only the lines the owner approved, all from `kb/clinical-protocols/acute-ischaemic-stroke.json` and `intracerebral-haemorrhage.json`. `test/neuron-wiring.test.mjs` lists them. Everything else names the drug without a dose.
 4. The labs never take a real patient's file, NIHSS practice is not certification, and brain death is never judged from a trace.
