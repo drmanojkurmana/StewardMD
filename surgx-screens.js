@@ -786,11 +786,19 @@
   function operativeRefCard(p) {
     var r = p.operativeReference;
     if (!r || !r.title) return "";
+    /* Owner 2026-12-25: full book name (never short form) + ALL guideline/source
+     * full names for this procedure + bracket status. */
     var line = r.title + (r.edition ? ", " + r.edition : "") + (r.chapter ? " — " + r.chapter : "");
-    return '<div class="sgx-card"><h4>Operative reference</h4>' +
+    var guides = (p.sources || []).map(function (s) {
+      var g = [s.org, s.title].filter(Boolean).join(" — ");
+      return g + (s.year ? " (" + s.year + ")" : "");
+    }).filter(Boolean);
+    var status = r.verified ? "[Verified against reference]" : "[AI-drafted — to be verified]";
+    return '<div class="sgx-card"><h4>Reference</h4>' +
       '<div class="sgx-item"><span class="txt">' + ic("menu_book") + " " + esc(line) +
       (r.also ? '<span class="cite">Also: ' + esc(r.also) + "</span>" : "") +
-      '<span class="cite">' + esc(r.provenance) + "</span>" +
+      (guides.length ? '<span class="cite">Guidelines: ' + esc(guides.join("; ")) + "</span>" : "") +
+      '<span class="cite">' + esc(status) + " " + esc(r.provenance) + "</span>" +
       "</span></div></div>";
   }
 
