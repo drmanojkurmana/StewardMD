@@ -2464,7 +2464,7 @@
     [/\b(?:seene|cha+ti|chhati) (?:me |mein )?dard\b/g, "chest pain"], [/\bpet (?:me |mein )?(?:right side|dahi\w*(?: taraf)?) (?:neeche )?dard\b/g, "right iliac fossa pain"], [/\bpet (?:me |mein )?dard\b/g, "abdominal pain"], [/\bdhu+n?dh?l[ai](?: dikh\w*)?(?: rah\w+)?\b/g, "blurred vision"],
     [/\bbukhaa?r\b/g, "fever"], [/\bjhatk[ae]\b|\bmirgi\b/g, "seizure"], [/\bda+st\b/g, "loose stools"], [/\bulti\w*\b/g, "vomiting"], [/\bdard\b/g, "pain"], [/\bkha+nsi\b/g, "cough"], [/\bbehosh\w*\b/g, "unconscious"], [/\bkhoo?n\b/g, "blood"], [/\bnaak (?:se )?/g, "nose "], [/\ba+nkhe?n?\b/g, "eye"], [/\bla+l\b/g, "red"],
     [/\bs[ou]+jan\b/g, "swelling"], [/\bpairo?n?(?: me| mein)?\b/g, "leg"], [/\bkamzori\b/g, "weakness"], [/\bachana?k\b/g, "sudden"], [/\bpasina\b/g, "sweating"], [/\bthanda\b/g, "cold"], [/\bchakkar\b/g, "vertigo"], [/\bpeel[ai]\b/g, "yellow"], [/\bbach?ch?[ae]\b/g, "child"],
-    [/\b(\d+) saal(?: k[aie])?\b/g, "$1 year old"], [/\b(\d+) mahin[ae](?: k[aie])?\b/g, "$1 month old"], [/\b(\d+) hafte\b/g, "$1 weeks"], [/\b(\d+) din\b/g, "$1 days"], [/\b(\d+) ghant[ae]\b/g, "$1 hours"], [/\bkitna\b/g, "how much"],
+    [/\b(\d+) saal(?: k[aie])?\b/g, "$1 year old"], [/\b(\d+) mahin[ae](?: k[aie])?\b/g, "$1 month old"], [/\b(\d+) hafte\b/g, "$1 weeks"], [/\b(\d+) din\b/g, "$1 days"], [/\b(\d+) ghant[ae]\b/g, "$1 hours"], [/\bkitn[aie](?: d[eoiu]\w*)?\b/g, "how much"], [/\b(?:ab )?kya kar\w*\b/g, "what to do now"], [/\bkya d[eoiu]\w*\b/g, "what to give"],
     [/\b(\w+) nahi+n?(?: hai| tha)?\b(?! (?:ja|kam|ruk|thee?k|pa|aa|khul|bol|uth|chal|ho)\w*)/g, "no $1"], [/\b(?:hai|raha|rahi|rahe|ho|ko|ne|me|mein|se|ka|ki|ke|aa|gaya|gayi|hui|hua)\b/g, " "]
   ];
   // Short words are fixed from this list only: a rule could turn "lightning strike" into "stroke".
@@ -2483,7 +2483,7 @@
   }
   function readAs(q, protos) {
     var t = String(q || "").toLowerCase(), hi = t.match(HINDI_WORD) || [];
-    if (hi.length >= 2) HINDI.forEach(function (x) { t = t.replace(x[0], x[1]); });   // one such word can be English ("pet", "sir", "din")
+    if (hi.length >= 2 || /\b(?:kitn[aie]|saa?np|bich?hu|bukhaa?r|behosh|pesha+b|pasina|khoo?n|s[ou]+jan|kha+nsi|jhatk[ae]|kutt[ae]|keetnashak|zeher)\b/.test(t)) HINDI.forEach(function (x) { t = t.replace(x[0], x[1]); });   // one such word can be English ("pet", "sir", "din")
     t = t.replace(/[a-z]{5,}/g, function (w) {
       if (Object.prototype.hasOwnProperty.call(MISSPELT, w)) return MISSPELT[w];
       if (w.length < 8 || isDrugName(w)) return w;
@@ -2496,10 +2496,15 @@
     }).replace(/\s+/g, " ").trim();
     return t === String(q || "").toLowerCase().replace(/\s+/g, " ").trim() ? "" : t;
   }
-  /* The question as the page search should read it: unchanged whenever its own words already reach a page. */
+  /* The question as the page search should read it: unchanged whenever its own words already reach a page. Earlier messages of the chat are read
+   * the same way, or "ASV kitna?" after "saanp ne kata" forgets the snake. */
   function readable(pkg, protos) {
-    var q = String(pkg && (pkg.asked || pkg.question) || ""), t, two;
-    if (!q || q.length > 300 || ((pkg && pkg.history) || []).length || !protos || !protos.length || chatProtocol(pkg, protos)) return pkg;
+    var q = String(pkg && (pkg.asked || pkg.question) || ""), h = (pkg && pkg.history) || [], t, two, moved = false;
+    if (!q || q.length > 300 || !protos || !protos.length || chatProtocol(pkg, protos)) return pkg;
+    if (h.length) {
+      two = h.map(function (x) { var r = x && x.q ? readable({ question: x.q, asked: x.q, history: [] }, protos) : null; if (!r || !r.typed) return x; moved = true; return Object.assign({}, x, { q: r.question }); });
+      if (moved) { pkg = Object.assign({}, pkg, { history: two }); if (chatProtocol(pkg, protos)) return pkg; }
+    }
     t = readAs(q, protos); if (!t) return pkg;
     two = Object.assign({}, pkg, { question: t, asked: t, typed: q });
     return chatProtocol(two, protos) ? two : pkg;

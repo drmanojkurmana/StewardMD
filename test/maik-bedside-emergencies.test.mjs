@@ -174,3 +174,10 @@ test("ordinary words are never rewritten, and nahi means no", () => {
 test("a Hinglish emergency opens the page's first steps", async () => {
   assert.match(await ask("saanp ne kata, aankh nahi khul rahi"), /antivenom \(ASV\)/);
 });
+test("a follow-up keeps the patient, a new subject does not", () => {
+  const next = (a, b) => (L.chatProtocol(L.readable({ question: b, asked: b, history: [{ q: a, a: "" }] }, P), P) || {}).id || "";
+  assert.equal(next("saanp ne kata, aankh nahi khul rahi", "ASV kitna?"), "snakebite-envenomation");
+  assert.equal(next("strok 2 hrs right side weak", "bp 200/110 ab kya kare"), "acute-ischaemic-stroke");
+  assert.equal(next("keetnashak pi liya, muh se jhaag, pasina", "atropine kitna de"), "organophosphate-poisoning");
+  assert.equal(next("saanp ne kata, aankh nahi khul rahi", "what is the dose of paracetamol for fever in adults"), "");
+});
