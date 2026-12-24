@@ -10,7 +10,7 @@
  *   - kb-loader.js: /kb/dist/kb.core.js?v=gold364-dsh1, kb.clinical.js?v=gold364-dsh1, kb.expanded.js?v=gold364-dsh1,
  *       /kb/dist/enrich/manifest.json?v=gold411-dsh1-s1 (or kb.enrichment.js?v=gold411-dsh1 + kb.enrichment.2.js?v=gold411-dsh1)
  *   - steward-ai.browser.js: /kb/dist/kb.rag.js?v=gold118-dsh1-dose1
- *   - kb-v2-loader.js: /kb/dist/v2/b00..b63.json?v=kbv25-dose1-asth1, /kb/dist/handouts/b00..b63.json?v=kbh1
+ *   - kb-v2-loader.js: /kb/dist/v2/b00..b63.json?v=kbv25-dose1-asth1-stroke26, /kb/dist/handouts/b00..b63.json?v=kbh1
  *   - kb-protocols.js: /kb/clinical-protocols/index.json?v=bd81955dcc91 (+ <id>.json?v=bd81955dcc91)
  *   - PrepNucleus is not part of the pack (removed 2026-12-23 on the owner's request)
  *   - maik-models.js: on-device GGUF/MLX packs (never auto-downloaded without explicit tap + Wi-Fi warning)
@@ -28,7 +28,7 @@
     kbEnrichVer: "gold411-dsh1",
     kbEnrichManifestVer: "gold411-dsh1-s1",
     kbRagVer: "gold118-dsh1-dose1",
-    kbV2Ver: "kbv25-dose1-asth1",
+    kbV2Ver: "kbv25-dose1-asth1-stroke26",
     kbV2Buckets: 64,
     handoutsVer: "kbh1",
     protocolsVer: "bd81955dcc91",

@@ -157,7 +157,7 @@ function makeHappyFixtures() {
 
   for (let b = 0; b < 64; b++) {
     const pad = (b < 10 ? "0" : "") + b;
-    routes.set(`/kb/dist/v2/b${pad}.json?v=kbv25-dose1-asth1`, { body: JSON.stringify({}), ct: "application/json" });
+    routes.set(`/kb/dist/v2/b${pad}.json?v=kbv25-dose1-asth1-stroke26`, { body: JSON.stringify({}), ct: "application/json" });
     routes.set(`/kb/dist/handouts/b${pad}.json?v=kbh1`, { body: JSON.stringify({}), ct: "application/json" });
   }
   return routes;
