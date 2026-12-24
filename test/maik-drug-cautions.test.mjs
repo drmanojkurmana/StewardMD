@@ -139,3 +139,15 @@ test("sixth 30 fresh questions, 2026-12-24: the page answers first", async () =>
   for (const q of ["hyperkalemia 6.2 normal ECG, repeat sample?", "K 6.1, ECG is normal, recheck?", "potassium 6.3 no ECG changes, repeat first?"]) assert.doesNotMatch(await ask(q), /Do not wait for a repeat sample/, q);
   for (const [q, re] of [["pneumonia CURB-65 score 1, home?", /CURB-65 of 3 or more is severe/], ["acute pulmonary edema BP 190/110, nitroglycerin?", /No nitrate/], ["narrow complex tachycardia, verapamil dose?", /^\*\*No verapamil/], ["back pain, ibuprofen ok?", /cirrhosis/], ["dog bite, vaccine schedule?", /suture it tight/]]) assert.doesNotMatch(await ask(q), re, q);
 });
+test("an interaction with a drug from earlier in the chat says so", async () => {
+  for (const f of ["/interaction-rules.js", "/interactions.js"]) new Function("window", readFileSync(at(f), "utf8"))(window);
+  const S = async (q, h) => ((await L.drugSafety({ question: q, asked: q, history: h.map((x) => ({ q: x, a: "" })) }, { pack: "maik-lite" })) || {}).text || "";
+  assert.match(await S("mechanical valve, dabigatran ok?", ["torsades on ECG, amiodarone push?"]), /Dabigatran \+ Amiodarone|Amiodarone \+ Dabigatran/);
+  assert.match(await S("mechanical valve, dabigatran ok?", ["torsades on ECG, amiodarone push?"]), /Amiodarone is from earlier in this chat\. Ignore this if it is another patient/);
+  assert.doesNotMatch(await S("on amiodarone, dabigatran ok?", []), /earlier in this chat/);
+});
+test("telithromycin in myasthenia gets the page's line", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  assert.match(await ask("myasthenia gravis, telithromycin ok?"), /^\*\*Avoid telithromycin, botulinum toxin/);
+  assert.doesNotMatch(await ask("telithromycin spectrum?"), /in myasthenia\.\*\*/);
+});

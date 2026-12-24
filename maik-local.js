@@ -2834,13 +2834,19 @@
         if (may || PROPOSES.test(q)) contraLines(alsoNamed(q, now, x[2]), q, before, x[2]).forEach(function (c) {
           lines.push("- **" + c.n.charAt(0).toUpperCase() + c.n.slice(1) + " is contraindicated in:** " + c.t.replace(/\.$/, "") + "."); cautious.push(c.g); contra.push(c); if (bad.indexOf(c.g) < 0) bad.push(c.g);
         });
+        // "Mechanical valve, dabigatran ok?" warned about amiodarone, asked about earlier in the chat for someone else (iPhone 2026-12-25).
+        // It may be the same patient, so the warning stays and says where the drug came from.
+        function earlier(ds) {
+          if (only) return "";
+          var o = ds.filter(function (g) { return !asked(g); }); return o.length ? " (" + o.map(function (g) { return g.charAt(0).toUpperCase() + g.slice(1); }).join(", ") + (o.length > 1 ? " are" : " is") + " from earlier in this chat. Ignore this if it is another patient.)" : "";
+        }
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
           if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
           // The same harm twice for one drug is a repeat; for a second drug asked about it is its own warning (telmisartan or HCTZ with lithium).
           if (seen.some(function (e) { return overlap(f.effect, e) >= 0.4; }) && f.drugs.filter(asked).every(function (g) { return named[g.toLowerCase()]; })) return;
           f.drugs.forEach(function (g) { named[g.toLowerCase()] = 1; }); seen.push(f.effect); if (f.severity === "contraindicated" || AVOID.test(f.action || "")) f.drugs.filter(asked).forEach(function (g) { if (bad.indexOf(g) < 0) bad.push(g); });
-          lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : ""));
+          lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : "") + earlier(f.drugs));
         });
         if (x[1]) now.slice(0, 3).forEach(function (n) {
           var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t) || /^no (?:dose|dosage) (?:adjustment|reduction)/i.test(t)) return;
@@ -2860,11 +2866,13 @@
     return Promise.all([drugSafety(p, {}), decisiveTop(p, {})]).then(function (r) { return !!(r[0] || r[1]); }).catch(function () { return false; });
   }
   var CHECKING = "Checking the Knowledge Base for more...";
+  /* Asking the model for a short answer here was tried and rejected: "clopidogrel should be continued" stood under its own warning (2026-12-25). */
+  function firm(s) { return !!(s && s.just && (s.cautious || []).length && s.cautious.every(function (g) { return s.bad.indexOf(g) >= 0; })); }
   /* Under "never give this drug", a description of the drug or of another illness only confuses: "nimesulide: never under 12" was followed by period pain (2026-12-24).
      The treatment part stays when it names a drug or says what to avoid. */
   function underWarning(text, s) {
     var left = dropFlagged(text, s.bad, s.dosed, s.only);
-    if (!s.just || /From the StewardMD protocol|the StewardMD page|Reference: StewardMD Knowledge Base/.test(left) || !(s.cautious || []).length || !s.cautious.every(function (g) { return s.bad.indexOf(g) >= 0; })) return left;
+    if (!s.just || /From the StewardMD protocol|the StewardMD page|Reference: StewardMD Knowledge Base/.test(left) || !firm(s)) return left;
     var no = /\b(?:avoid\w*|stop|contraindicat\w*|not recommended|do not|never|instead|alternativ\w*|withhold)\b/i, about = false, useful = false;
     left = left.split("\n").filter(function (ln) {
       var h = /^\W*(overview|clinical features?|diagnosis|follow[- ]?up|treatment|drug treatment|immediate steps|management)\b\W*$/i.exec(ln);
@@ -3374,6 +3382,8 @@
       say: "**No sublingual nifedipine: the fall in BP is unpredictable.**", from: [["hypertensive-emergency", /^do not give sublingual/i], ["hypertensive-emergency", /^rest in a quiet room/i], ["hypertensive-emergency", /^restart or intensify oral/i]] },
     // The model's own answers to these, read through the whole app, were wrong (2026-12-24): "Yes" to steroids before the biopsy, to injecting at the nerve, to steroids in mild pneumonia.
     // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
+    { now: /\b(?:telithromycin|botulinum|botox|penicillamine)\b/i, all: /\bmyasthen\w*/i,
+      say: "**Avoid telithromycin, botulinum toxin and D-penicillamine in myasthenia.**", from: [["myasthenic-crisis", /^avoid: telithromycin, botulinum toxin, d-penicillamine/i]] },
     // The sixth 30, 2026-12-24: CURB-65 of 3 was called moderate, a peritonsillar abscess got "sore throat: no antibiotic".
     { now: /\bcurb(?:[- ]?65)?\b\D{0,12}[3-5]\b/i, not: /\bcurb(?:[- ]?65)?\b\D{0,12}[0-2]\b/i,
       say: "**CURB-65 of 3 or more is severe: do not discharge. Admit, and assess for ICU.**", from: [["community-acquired-pneumonia", /^curb-65, 1 point each:.*3 to 5: severe, assess for icu/i]] },
