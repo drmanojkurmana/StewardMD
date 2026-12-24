@@ -90,9 +90,11 @@
   var I = host._internal, L = host._labs, T = L.T, h = L.h, esc = I.esc;
   var STR = {
     wait: T("Loading the patient", "मरीज़ लोड हो रहा है"), bad: T("The 3D patient did not load, so this is a drawing.", "3D मरीज़ लोड नहीं हुआ, इसलिए यह चित्र है।"), none: T("This phone cannot show the 3D patient, so this is a drawing.", "यह फ़ोन 3D मरीज़ नहीं दिखा सकता, इसलिए यह चित्र है।"),
-    badW: T("The 3D patient did not load. The words and numbers here are complete.", "3D मरीज़ लोड नहीं हुआ। यहाँ के शब्द और अंक पूरे हैं।"), noneW: T("This phone cannot show the 3D patient. The words and numbers here are complete.", "यह फ़ोन 3D मरीज़ नहीं दिखा सकता। यहाँ के शब्द और अंक पूरे हैं।")
+    badW: T("The 3D patient did not load. The words and numbers here are complete.", "3D मरीज़ लोड नहीं हुआ। यहाँ के शब्द और अंक पूरे हैं।"), noneW: T("This phone cannot show the 3D patient. The words and numbers here are complete.", "यह फ़ोन 3D मरीज़ नहीं दिखा सकता। यहाँ के शब्द और अंक पूरे हैं।"),
+    signin: T("Sign in to see the 3D patient. This is a drawing.", "3D मरीज़ देखने के लिए साइन इन करें। यह चित्र है।"), signinW: T("Sign in to see the 3D patient. The words and numbers here are complete.", "3D मरीज़ देखने के लिए साइन इन करें। यहाँ के शब्द और अंक पूरे हैं।"),
+    offline: T("You are offline, so this is a drawing. The 3D patient needs the internet the first time.", "आप ऑफ़लाइन हैं, इसलिए यह चित्र है। 3D मरीज़ को पहली बार इंटरनेट चाहिए।"), offlineW: T("You are offline. The 3D patient needs the internet the first time. The words and numbers here are complete.", "आप ऑफ़लाइन हैं। 3D मरीज़ को पहली बार इंटरनेट चाहिए। यहाँ के शब्द और अंक पूरे हैं।")
   };
-  var SLOW = 15000, mod = null, S3 = null, men = {}, next = null, cur = null, tok = 0, bad = 0, noGl = null, freeId = 0, slowId = 0, M = null, first = 0;
+  var SLOW = 15000, mod = null, S3 = null, men = {}, next = null, cur = null, tok = 0, bad = 0, why = "bad", noGl = null, freeId = 0, slowId = 0, M = null, first = 0;
 
   function gl() { // asked once, before three.js or a person is downloaded
     if (noGl == null) try { var c = D.createElement("canvas").getContext("webgl2"), x; noGl = !c; if (c && (x = c.getExtension("WEBGL_lose_context"))) x.loseContext(); } catch (e) { noGl = true; }
@@ -150,13 +152,13 @@
     cur = null; if (!el || !next) return;
     plan = cur = next; plan.el = el; plan.t = 0; plan.was = was && was.live && was.kind === plan.kind && was.who === plan.who ? was : null;
     if (!gl()) return flat("none");
-    if (Date.now() < bad) return flat("bad");
+    if (Date.now() < bad) return flat(why);
     var have = men[plan.who] && men[plan.who].P;
     if (have && !plan.skin) return go(have);
     if (!have && plan.onFlat) plan.onFlat(el);
     slowId = G.setTimeout(function () { if (my === tok) flat("bad"); }, SLOW); // a late patient still replaces the drawing
     person(plan.who).then(function (P) { return plan.skin ? P.setSkin(plan.skin, plan.colours).then(function () { return P; }) : P; }).then(function (P) { if (my === tok && el.isConnected) go(P); }).then(null, function (e) {
-      if (my !== tok) return; G.clearTimeout(slowId); bad = Date.now() + 20000; if (S3 && !Object.keys(men).length) drop(); flat("bad"); plan.err = String(e && e.message || e);
+      if (my !== tok) return; G.clearTimeout(slowId); bad = Date.now() + 20000; why = e && (e.why === "signin" || e.why === "offline") ? e.why : "bad"; if (S3 && !Object.keys(men).length) drop(); flat(why); plan.err = String(e && e.message || e);
     });
   }
   function free() { G.clearTimeout(freeId); tok++; cur = null; next = null; freeId = G.setTimeout(drop, 400); } // short wait: the next screen of the lab may need the same patient
