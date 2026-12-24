@@ -3384,6 +3384,13 @@
     // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
     { now: /\b(?:telithromycin|botulinum|botox|penicillamine)\b/i, all: /\bmyasthen\w*/i,
       say: "**Avoid telithromycin, botulinum toxin and D-penicillamine in myasthenia.**", from: [["myasthenic-crisis", /^avoid: telithromycin, botulinum toxin, d-penicillamine/i]] },
+    // iPhone, 2026-12-25: a newborn's bilious vomiting was answered with bile reflux after gastrectomy, "ear drops only?" in a diabetic with "Yes".
+    { kid: "only", now: /\b(?:bilious|bile[- ]stained|green(?:ish)?)\s+vomit\w*|\bvomit\w*\s+(?:is\s+|was\s+)?(?:bilious|bile[- ]stained|bile|green)\b/i, not: /\bnon[- ]?bilious\b/i,
+      say: "**Do not wait and watch. Bilious vomiting in a baby is malrotation with volvulus until ruled out: urgent hospital admission and contrast study.**", from: [["infant-colic-and-reflux", /^if bilious vomiting: urgent/i], ["infant-colic-and-reflux", /^bilious vomiting, projectile/i]] },
+    { now: /\botitis externa\b/i, and: /^(?=[\s\S]*\b(?:diabet\w*|immunocomp\w*|immunosup\w*|dm2?|t2dm)\b)(?=[\s\S]*\b(?:severe|nocturnal|night|granulation|facial|out of proportion|malignant|necroti\w*)\b)/i, not: /\bnon[- ]?diabetic\b/i,
+      say: "**Ear drops alone are not enough. Suspect malignant (necrotising) otitis externa: urgent ENT and hospital admission.**", from: [["otitis-externa-and-ear-wax", /^malignant\/necrotising otitis externa/i], ["otitis-externa-and-ear-wax", /^suspected noe:/i], ["otitis-externa-and-ear-wax", /^malignant\/necrotising oe:/i]] },
+    { now: /\b(?:haloperidol|haldol|serenace|antipsychotics?|olanzapine|quetiapine|risperidone)\b/i, and: /\b(?:delirium tremens|dts|alcohol(?:ic)?\s+withdrawal)\b/i,
+      say: "**Never an antipsychotic alone in delirium tremens. Benzodiazepines come first.**", from: [["alcohol-withdrawal", /^antipsychotics \(for example/i], ["alcohol-withdrawal", /^use iv benzodiazepine boluses/i], ["alcohol-withdrawal", /^manage in hdu/i]] },
     // The sixth 30, 2026-12-24: CURB-65 of 3 was called moderate, a peritonsillar abscess got "sore throat: no antibiotic".
     { now: /\bcurb(?:[- ]?65)?\b\D{0,12}[3-5]\b/i, not: /\bcurb(?:[- ]?65)?\b\D{0,12}[0-2]\b/i,
       say: "**CURB-65 of 3 or more is severe: do not discharge. Admit, and assess for ICU.**", from: [["community-acquired-pneumonia", /^curb-65, 1 point each:.*3 to 5: severe, assess for icu/i]] },

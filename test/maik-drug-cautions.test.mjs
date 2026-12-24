@@ -151,3 +151,12 @@ test("telithromycin in myasthenia gets the page's line", async () => {
   assert.match(await ask("myasthenia gravis, telithromycin ok?"), /^\*\*Avoid telithromycin, botulinum toxin/);
   assert.doesNotMatch(await ask("telithromycin spectrum?"), /in myasthenia\.\*\*/);
 });
+test("bilious newborn, diabetic otitis externa and haloperidol in DT get the page's line", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  assert.match(await f("bilious vomiting day 2 newborn, wait and watch?"), /^\*\*Do not wait and watch[\s\S]*malrotation with midgut volvulus/);
+  assert.match(await f("otitis externa diabetic severe pain, ear drops only?"), /^\*\*Ear drops alone are not enough[\s\S]*anti-pseudomonal IV/);
+  assert.match(await f("delirium tremens, haloperidol only?"), /^\*\*Never an antipsychotic alone[\s\S]*lorazepam 1 to 4 mg IV/);
+  // what must stay quiet
+  for (const q of ["non-bilious vomiting 5 week old baby", "bilious vomiting adult, previous laparotomy", "otitis externa, no diabetes, severe pain, ear drops ok?", "otitis externa diabetic, mild itch, ear drops ok?", "haloperidol for ICU delirium after surgery?"])
+    assert.doesNotMatch(await f(q), /wait and watch|Ear drops alone|Never an antipsychotic/, q);
+});
