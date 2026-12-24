@@ -155,8 +155,8 @@ export function studio() {
       const r = v.canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(r.width * d), h = Math.round(r.height * d); if (!w || !h) return;
       if (v.canvas.width !== w || v.canvas.height !== h) { v.canvas.width = w; v.canvas.height = h; } if (own.width !== w || own.height !== h) R.setSize(w, h, false);
       const c = v.aim(w / h); v.cam.position.copy(c.from); v.cam.up.copy(c.up || V(0, 1, 0)); v.cam.fov = c.fov; v.cam.aspect = w / h; v.cam.updateProjectionMatrix(); v.cam.lookAt(c.at);
-      key.position.copy(c.key); key.target.position.copy(c.at); fill.position.copy(c.fill || c.from); fill.target.position.copy(c.at); if (v.hide) v.hide(true); R.shadowMap.needsUpdate = true; R.render(scene, v.cam); if (v.hide) v.hide(false);
-      const g = v.canvas.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(own, 0, 0); if (v.over) v.over(g, w, h);
+      key.position.copy(c.key); key.target.position.copy(c.at); fill.position.copy(c.fill || c.from); fill.target.position.copy(c.at); if (v.before) v.before(c); if (v.hide) v.hide(true); R.shadowMap.needsUpdate = !v.scene; R.render(v.scene || scene, v.cam); if (v.hide) v.hide(false); // a view may bring its own scene
+      const g = v.canvas.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(own, 0, 0); if (v.over) v.over(g, w, h, v.cam);
     });
     if (more) G.draw();
   };
@@ -168,7 +168,7 @@ export function studio() {
 
 /* Otós Vertigo: the patient on the couch and the same patient's eyes. o: {who, couch, eyes: canvases, now(): eyes for this frame}. */
 export async function vertigoView(o) {
-  const P = await createPatient({ who: o.who }), G = studio(), bed = couch(), k = { side: 1, ear: null }; let now = null, blink = 2.5, base = null; G.patient = P; G.scene.add(P.root, bed);
+  const P = await createPatient({ who: o.who }), G = studio(), bed = couch(), k = { side: 1, ear: null }; let now = null, blink = 2.5, base = null, canal = null; G.patient = P; G.scene.add(P.root, bed);
   const mark = new THREE.Mesh(new THREE.SphereGeometry(0.013, 20, 14), new THREE.MeshStandardMaterial({ color: '#17b49a', emissive: '#0b6b5e', roughness: 0.4 })); mark.visible = false; P.bones.head.add(mark);
   const face = () => { const r = P.read(); return { mid: P.at('eyeR').add(P.at('eyeL')).multiplyScalar(0.5), nose: V(...r.nose), crown: V(...r.crown) }; };
   const couchCam = (a) => { const f = Math.max(1, 1.62 / a); return { from: V(0.62, 1.22, 2.72 * k.side).multiplyScalar(f), at: V(0.13, 0.27, 0), fov: 27, key: V(-0.9, 2.9, 2.2 * k.side), fill: V(2.6, 0.9, 1.6 * k.side) }; };
@@ -179,14 +179,20 @@ export async function vertigoView(o) {
   // The eyes come as seen on the SCREEN by someone facing the patient: x to the right, y down, both -1 to 1; rot clockwise.
   const toEye = (e) => ({ x: -(e.x || 0) * 34, y: -(e.y || 0) * 26, t: -(e.rot || 0) * 0.32 / D });
   G.tick = (t, dt) => {
-    const moving = P.tick(dt), live = o.now ? o.now() : null; if (moving || !base || !live) { P.turn(0); base = face(); }
+    if (canal) canal.tick(dt); const moving = P.tick(dt), live = o.now ? o.now() : null; if (moving || !base || !live) { P.turn(0); base = face(); }
     if (live) { P.set({ eyes: { R: toEye(live.R), L: toEye(live.L) } }); P.turn((live.head || 0) * 21); } else if (now) P.set({ eyes: {} });
     now = live; blink -= dt; if (!live && !o.still) { if (blink < -0.14) { P.blink(false); blink = 2.5 + Math.random() * 3; } else if (blink < 0) P.blink(true); } else if (blink < 0) { P.blink(false); blink = 2.5; }
     return moving || !!live || !o.still;
   };
   attach(o.couch, o.eyes);
+  // The inner ear beside the patient (otos-labyrinth.mjs), turning as his head turns. s: see canalView.set.
+  let asked = null, last = null;
+  const showCanal = (canvas, s, jump, m) => {
+    last = s; if (canal) { if (canal.view.canvas !== canvas) { canal.view.canvas = canvas; if (!G.views.includes(canal.view)) G.views.push(canal.view); } canal.set(s, jump); return Promise.resolve(true); }
+    asked = asked || import('./otos-labyrinth.mjs').then((x) => x.canalView(G, { canvas, read: P.read, side: () => k.side, ...m })); return asked.then((c) => { if (!c) return false; canal = c; if (c.view.canvas !== canvas && !c.view.canvas.isConnected) c.view.canvas = canvas; c.set(last, true); return true; });
+  };
   return {
-    attach, pose(s, instant) { P.set({ pose: s.body, head: { yaw: s.yaw, pitch: s.pitch }, sec: s.body === 'sitting' && s.yaw && !s.pitch ? 0.7 : 1.3 }, instant); base = null; G.draw(); },
+    attach, showCanal, canalState: () => canal && canal.state(), pose(s, instant) { P.set({ pose: s.body, head: { yaw: s.yaw, pitch: s.pitch }, sec: s.body === 'sitting' && s.yaw && !s.pitch ? 0.7 : 1.3 }, instant); base = null; G.draw(); },
     // The tested ear is marked, and the couch is seen from that side, so the left is the mirror of the right.
     ear(side) { k.ear = side; k.side = side === 'L' ? -1 : 1; if (side) { const f = face(), left = V(0, 0, 0).crossVectors(f.crown, f.nose).multiplyScalar(side === 'L' ? 1 : -1), p = P.at('eye' + side).addScaledVector(left, 0.05).addScaledVector(f.nose, -0.088).addScaledVector(f.crown, -0.052); mark.position.copy(P.bones.head.worldToLocal(p)); } G.draw(); },
     read: P.read, dispose: G.dispose, alive: () => !G.dead

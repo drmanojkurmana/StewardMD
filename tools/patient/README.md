@@ -5,6 +5,7 @@ of the same head, then projected back on to it. Dev only, nothing here ships.
 
 Order (Blender 5.3 with the MPFB 2.0.18 extension; W = a work folder with dl/*.zip unpacked into the MPFB user data, out/ and raw/):
 1. `build.py -- man|woman` makes out/<name>.blend  2. `look.py -- <name> <skin> <name>_l` sets materials and clothes
+The inner ear: `labyrinth.py -- raw/lab.glb preview.png` (plain Blender), then gltf-transform to patient/labyrinth.glb.
 3. `flat.py -- out/flat.png` renders the head for painting  4. `project.py -- painted.png flat.png tex.png` (on the _l file)
 5. `export.py -- raw/<name>.glb 2048 tex.png`  6. `gltf-transform meshopt raw/<name>.glb patient/<name>.glb --level medium`
 Preview any state: test/patient-preview.html?who=man&view=face&s={"pose":"sitting","face":{...}}

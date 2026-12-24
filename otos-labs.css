@@ -167,7 +167,7 @@
 .ots-root .ov-gog { margin-top: 12px; }
 .ots-root .ov-sides { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; font-size: 14px; }
 .ots-root .ov-step { min-height: 104px; margin: 4px 0 16px; } .ots-root .ov-step > p:first-child { margin: 0; font-size: 16px; line-height: 1.5; } .ots-root .ov-step > .ov-w:first-child { font-size: 15px; }
-.ots-root .ov-canal { margin: 12px 0 16px; } .ots-root .ov-canal svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; fill: none; stroke-linecap: round; } .ots-root .ov-canal figcaption { font-size: 13px; color: var(--sp-mut); text-align: center; margin-top: 4px; }
+.ots-root .ov-canal { margin: 12px 0 16px; } .ots-root .ov-canal canvas { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 16px; background: var(--sp-s1); opacity: 0; transition: opacity 260ms ease; } .ots-root .ov-canal.ready canvas { opacity: 1; } .ots-root .ov-canal svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; fill: none; stroke-linecap: round; } .ots-root .ov-canal figcaption { font-size: 13px; color: var(--sp-mut); text-align: center; margin-top: 4px; }
 .ots-root .cv-o { stroke: var(--sp-s3); stroke-width: 24; } .ots-root .cv-i { stroke: var(--sp-s1); stroke-width: 18; } .ots-root .cv-c { stroke: var(--sp-warn); stroke-width: 4; } .ots-root .cv-d circle { fill: var(--sp-text); } .ots-root .cv-g { stroke: var(--sp-mut); stroke-width: 2; stroke-dasharray: 3 5; } .ots-root .cv-gd { fill: var(--sp-mut); } .ots-root .ov-canal text { fill: var(--sp-mut); font-size: 11px; }
 
 /* ---------------- the round scope view (Ear, Scope) ---------------- */

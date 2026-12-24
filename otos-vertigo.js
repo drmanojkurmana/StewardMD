@@ -27,7 +27,7 @@
     hintsNo: T("HINTS does not apply here: it is only for continuous vertigo that is still present, with nystagmus.", "यहाँ HINTS लागू नहीं: यह केवल लगातार बने हुए वर्टिगो और निस्टैगमस में होता है।"),
     q: T("What is the diagnosis?", "निदान क्या है?"), q2: T("What do you do now?", "अब आप क्या करेंगे?"), firstTest: T("Most useful test here", "यहाँ सबसे उपयोगी जाँच"), danger: T("This one can be dangerous. Do not send the patient home without the next step.", "यह ख़तरनाक हो सकता है। अगले कदम के बिना मरीज़ को घर न भेजें।"), first: T("Answer the diagnosis first.", "पहले निदान का उत्तर दें।"),
     doIt: T("Do the {m}", "{m} करें"), manList: T("Manoeuvres", "मैन्यूवर"), side: T("Affected ear", "प्रभावित कान"), nextPos: T("Next position", "अगली स्थिति"), begin: T("Start", "शुरू करें"), restart: T("Start again", "फिर से शुरू करें"), hold: T("Hold {n} s", "{n} सेकंड रुकें"), step: T("Step {a} of {b}", "चरण {a}/{b}"),
-    watch: T("Watch for", "ध्यान दें"), caution: T("Take care", "सावधानी"), canal: T("Debris in the {c} canal, seen from the side", "{c} कैनाल में कण, बगल से"), post: T("posterior", "पोस्टीरियर"), hor: T("horizontal", "हॉरिज़ॉन्टल"), cup: T("cupula", "कपुला"), utr: T("way out", "निकास"), gravity: T("down", "नीचे"),
+    watch: T("Watch for", "ध्यान दें"), caution: T("Take care", "सावधानी"), canal: T("Debris in the {c} canal. The ear turns as the head turns.", "{c} कैनाल में कण। सिर के साथ कान भी घूमता है।"), post: T("posterior", "पोस्टीरियर"), hor: T("horizontal", "हॉरिज़ॉन्टल"), cup: T("cupula", "कपुला"), utr: T("way out", "निकास"), gravity: T("down", "नीचे"),
     cleared: T("The debris has left the canal.", "कण कैनाल से बाहर निकल गए।"), notCleared: T("The debris is still in the canal.", "कण अब भी कैनाल में हैं।"), moved: T("The debris has moved to the back arm. Now treat it as geotropic.", "कण पिछली भुजा में आ गए। अब इसका जियोट्रोपिक की तरह इलाज करें।"), wrong: T("Debris is in the {a} ear. Try the same steps on the wrong side and see.", "कण {a} कान में हैं। यही चरण ग़लत तरफ़ करके देखें।"),
     treatEar: T("Treating", "इलाज"), debrisEar: T("Debris in", "कण"), noView: T("The 3D view is not available on this device. The eyes and steps still work.", "इस डिवाइस पर 3D दृश्य उपलब्ध नहीं। आँखें और चरण फिर भी काम करते हैं।")
   };
@@ -70,7 +70,7 @@
     if (V) { V.attach(cv, ey); shown(); V.ear(side); V.pose(step, L.reduced()); return; }
     L.patient3d().then(function (m) { return want === job || want ? m.vertigoView({ who: w, couch: cv, eyes: ey, now: live, still: L.reduced() }) : null; }).then(function (v) {
       if (!v) return; if (!want || !cv.isConnected && !G.document.getElementById("ovPatient")) return v.dispose(); if (V) V.dispose();
-      V = v; V.who = w; V.attach(G.document.getElementById("ovPatient"), G.document.getElementById("ovEyes")); V.ear(want.side); if (from) { V.pose(from, true); V.pose(want.step, false); } else V.pose(want.step, true);
+      V = v; V.who = w; V.attach(G.document.getElementById("ovPatient"), G.document.getElementById("ovEyes")); V.ear(want.side); if (from) { V.pose(from, true); V.pose(want.step, false); } else V.pose(want.step, true); if (st.view === "ovm") canal(true);
       shown();
     }).then(null, function () { [cv, ey].forEach(function (x) { if (x && x.parentNode) x.parentNode.innerHTML = '<p class="ol-empty">' + h(S.noView) + "</p>"; }); if (U && U.test) { U.say = true; say(); } });
   }
@@ -155,30 +155,24 @@
       html: '<div class="ov-row">' + ids.map(function (x) { return '<button type="button" data-act="ovpick" data-v="' + x + '" aria-pressed="' + (x === P.id) + '">' + esc(name(x).replace(/ (manoeuvre|roll manoeuvre)/i, "")) + "</button>"; }).join("") + "</div>" +
         '<div class="ov-lab"><div class="ov-see"><div class="ov-pt big"><canvas id="ovPatient" aria-hidden="true"></canvas></div></div><div class="ov-ctl">' + '<div class="ov-step" role="status">' + (stp ? "<p>" + esc(I.t(stp.do)) + "</p>" + (stp.watch && I.t(stp.watch) ? '<p class="ov-w">' + h(S.watch) + ": " + esc(I.t(stp.watch)) + "</p>" : "") + '<p class="ov-w">' + h(S.hold, { n: stp.holdSec }) + "</p>" : '<p class="ov-w">' + h(S.caution) + ": " + esc(I.t(m.caution)) + "</p>") + (end && k ? '<p class="ov-end ' + (P.st.out ? "ok" : "no") + '">' + h(P.st.out ? S.cleared : P.id === "gufoni-apo" && P.st.a < 0 ? S.moved : S.notCleared) + "</p>" : "") + "</div>" +
         '<button type="button" class="sp-btn pri sp-wide" data-act="ovnext">' + h(end ? S.restart : P.i < 0 ? S.begin : S.nextPos) + "</button>" +
-        (k ? '<figure class="ov-canal">' + canalSvg() + "<figcaption>" + h(S.canal, { c: s(k === "p" ? S.post : S.hor) }) + "</figcaption></figure>" : "") +
+        (k ? '<figure class="ov-canal"><canvas id="ovCanal" role="img" aria-label="' + h(P.st.out ? S.cleared : S.notCleared) + '"></canvas><figcaption>' + h(S.canal, { c: s(k === "p" ? S.post : S.hor) }) + "</figcaption></figure>" : "") +
         '<div class="ov-sides"><span>' + h(S.treatEar) + "</span>" + L.seg("ovside", [["R", s(S.R)], ["L", s(S.L)]], P.side, s(S.treatEar)) + (k ? "<span>" + h(S.debrisEar) + "</span>" + L.seg("ovear", [["R", s(S.R)], ["L", s(S.L)]], P.ear, s(S.debrisEar)) : "") + "</div>" + L.sources(m.sources) + "</div></div>" });
-    patient(P.step, P.side);
+    patient(P.step, P.side); canal(P.i < 0 || L.reduced());
   }
-  function canalSvg() {
-    var m = M(), k = KINDS[P.id], ax = m.axis(k, P.ear), R = 62, cx = 110, cy = 88, g = m.gravity(P.step), mir = P.ear === "R" ? 1 : -1, pt = function (a, r) { var q = a * Math.PI / 180; return [cx + mir * Math.cos(q) * r, cy - Math.sin(q) * r]; };
-    var a0 = ax.cupula, a1 = ax.exit, d = [], i, a, dir = a1 > a0 ? 1 : -1; for (i = 0; i <= 40; i++) { a = a0 + (a1 - a0) * i / 40; d.push(pt(a, R).map(function (v) { return v.toFixed(1); }).join(" ")); }
-    var gu = g[0] * ax.u[0] + g[1] * ax.u[1] + g[2] * ax.u[2], gw = g[0] * ax.w[0] + g[1] * ax.w[1] + g[2] * ax.w[2], gn = Math.sqrt(gu * gu + gw * gw), c0 = pt(a0, R), e1 = pt(a1, R), o = P.st.out ? [cx + mir * (k === "p" ? -26 : -30), cy - (k === "p" ? 20 : -26)] : pt(P.st.a, R), out = "";
-    if (gn > 0.15) out = '<path class="cv-g" d="M' + cx + " " + cy + "l" + (mir * gu / gn * 30).toFixed(1) + " " + (-gw / gn * 30).toFixed(1) + '"/><circle class="cv-gd" cx="' + (cx + mir * gu / gn * 30).toFixed(1) + '" cy="' + (cy - gw / gn * 30).toFixed(1) + '" r="4"/>';
-    return '<svg viewBox="0 0 220 176" role="img" aria-label="' + h(P.st.out ? S.cleared : S.notCleared) + '"><path class="cv-o" d="M' + d.join("L") + '"/><path class="cv-i" d="M' + d.join("L") + '"/>' + out + '<path class="cv-c" d="M' + pt(a0, R - 10).join(" ") + "L" + pt(a0, R + 10).join(" ") + '"/><text x="' + (c0[0] + (c0[0] < cx ? -8 : 8)).toFixed(0) + '" y="' + (c0[1] + 18).toFixed(0) + '" text-anchor="' + (c0[0] < cx ? "end" : "start") + '">' + h(S.cup) + '</text><text x="' + (e1[0] + (e1[0] < cx ? -14 : 14)).toFixed(0) + '" y="' + (e1[1] - 4).toFixed(0) + '" text-anchor="' + (e1[0] < cx ? "end" : "start") + '">' + h(S.utr) + '</text><g class="cv-d" id="ovDeb" transform="translate(' + o[0].toFixed(1) + " " + o[1].toFixed(1) + ')"><circle r="4.4"/><circle cx="5" cy="2.6" r="3"/><circle cx="-4.4" cy="3" r="3.2"/><circle cx="1" cy="-4.6" r="2.6"/></g></svg>';
+  // The inner ear beside the patient: the debris lies where the model puts it, and the ear turns with the head.
+  function canal(jump) {
+    var cv = G.document.getElementById("ovCanal"), k = KINDS[P.id]; if (!cv || !k || !V) return;
+    V.showCanal(cv, { canal: k, ear: P.ear, a: P.st.a, out: P.st.out }, jump, { canals: M().CANALS, words: { cupula: s(S.cup), out: s(S.utr) } }).then(function (ok) { var f = cv.parentNode; if (ok && f) f.classList.add("ready"); }, function () { if (cv.parentNode) cv.parentNode.hidden = true; });
   }
   A.ovpick = function (b) { P.id = b.getAttribute("data-v"); reset(); manShow('[data-act=ovpick][data-v="' + P.id + '"]'); };
   A.ovside = function (b) { P.side = b.getAttribute("data-v"); reset(); manShow('[data-act=ovside][data-v="' + P.side + '"]'); };
   A.ovear = function (b) { P.ear = b.getAttribute("data-v"); reset(); manShow('[data-act=ovear][data-v="' + P.ear + '"]'); };
   A.ovnext = function () {
-    var steps = cur().steps[P.side], k = KINDS[P.id], from = P.st && { a: P.st.a, out: P.st.out }; if (P.i === steps.length - 1) { reset(); return manShow("[data-act=ovnext]"); }
+    var steps = cur().steps[P.side], k = KINDS[P.id]; if (P.i === steps.length - 1) { reset(); return manShow("[data-act=ovnext]"); }
     var prev = P.i >= 0 ? steps.slice(0, P.i + 2) : steps.slice(0, 1); P.i++; if (k) { var r = M().runSteps(k, P.ear, prev); P.st = { a: r.end, out: r.cleared }; }
-    var old = P.step; P.step = steps[P.i]; 
-    manShow("[data-act=ovnext]"); I.haptic("light"); if (!L.reduced()) glide(from, old);
+    P.step = steps[P.i]; 
+    manShow("[data-act=ovnext]"); I.haptic("light");
   };
-  // Slide the debris from where it was, so the eye can follow it.
-  function glide(from, old) { var el = G.document.getElementById("ovDeb"), k = KINDS[P.id]; if (!el || !from || from.out || !k) return; var a1 = P.st.out ? M().axis(k, P.ear).exit : P.st.a, end = el.getAttribute("transform"), t0 = Date.now(), mir = P.ear === "R" ? 1 : -1;
-    (function f() { if (!el.isConnected) return; var t = Math.min(1, (Date.now() - t0) / 1500), e = t * t * (3 - 2 * t), q = (from.a + (a1 - from.a) * e) * Math.PI / 180; if (t >= 1) { el.setAttribute("transform", end); return; } el.setAttribute("transform", "translate(" + (110 + mir * Math.cos(q) * 62).toFixed(1) + " " + (88 - Math.sin(q) * 62).toFixed(1) + ")"); G.requestAnimationFrame(f); })(); }
-
   host._vertigo = { view: function () { return V; }, eyes: function (t) { return eyesNow(t); } }; // for tests
   L.add({ id: "vertigo", title: S.title, line: S.line, count: 20, open: open,
     thumb: '<svg viewBox="0 0 72 72"><path d="M10 36c8-14 44-14 52 0-8 13-44 13-52 0z" fill="#e9e2da" stroke="none"/><circle cx="33" cy="35" r="11" fill="#5b3517"/><circle cx="33" cy="35" r="4.6" fill="#0a0605"/><path stroke="#42cdb5" d="M51 24a22 22 0 0 0-14-8m4-3-5 3 3 5M21 50a22 22 0 0 0 14 6"/></svg>' });
