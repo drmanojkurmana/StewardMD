@@ -383,7 +383,7 @@ export async function createPatient(o = {}) { // o: {who}
       // In MakeHuman's forearm rest frame, positive tw supinates (palm up) and negative tw pronates (palm down).
       const tw = palm === 'down' ? -80 : 108 - 188 * d;
       if (lying) {
-        const ang = (45 - 40 * d) * D, cy = -Math.cos(ang), cz = Math.sin(ang), x = -0.08 - 0.14 * d;
+        const ang = (45 - 45 * d) * D, cy = -Math.cos(ang), cz = Math.sin(ang), x = -0.08 - 0.14 * d;
         limb(j, s, { ua: [x, cy, cz], fa: [x + 0.04, cy - 0.04 * d, cz], ha: [x + 0.05, cy - 0.06 * d, cz], tw });
       } else {
         const y = 0.06 - 0.62 * d;
