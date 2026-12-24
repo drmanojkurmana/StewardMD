@@ -328,7 +328,7 @@
     "img": "learn/media/en1-microscope-endoscope.webp"
    },
    "test": {
-    "mcqTopic": "larynx"
+    "mcqTopic": "larynx-voice"
    },
    "verify": [
     "Topical nasal decongestant and lidocaine 4% maximum safe dose 4.5 mg/kg per docs/otos/rules-scope.md rule S1",
@@ -350,7 +350,7 @@
     "img": "learn/media/en1-investigations.webp"
    },
    "test": {
-    "mcqTopic": "sinuses"
+    "mcqTopic": "general"
    },
    "verify": [
     "HRCT temporal bone vs non-EPI DWI MRI indications for cholesteatoma and skull-base tumours",
@@ -371,7 +371,7 @@
     "diagram": "diagrams/en1-instruments-consent.svg"
    },
    "test": {
-    "mcqTopic": "middle-ear"
+    "mcqTopic": "general"
    },
    "verify": [
     "Core theatre instrument names by ENT operation (nose, ear, throat) aligned with NMC CBME 2024 EN2.7 and EN2.9",
@@ -412,7 +412,7 @@
     "hi": "कान का अधिकतर मैल ([[en2-cerumen]]) अपने आप बाहर निकल जाता है, इसलिए उसे छेड़ना ज़रूरी नहीं। इसे तभी निकालें जब तकलीफ़ हो या पर्दा साफ़ न दिखे। पहले 3 से 5 दिन बूँदों से नरम करें, और पर्दे में छेद का ज़रा भी शक हो तो पानी से धुलाई (ear irrigation) बिल्कुल न करें।"
    },
    "see": {
-    "diagram": "diagrams/en2-wax-removal.svg"
+    "img": "learn/media/en2-wax-removal.webp"
    },
    "test": {
     "mcqTopic": "external-ear"
@@ -438,7 +438,7 @@
     "img": "learn/media/en2-ear-pain-discharge.webp"
    },
    "test": {
-    "mcqTopic": "middle-ear"
+    "mcqTopic": "middle-ear-infection"
    },
    "verify": [
     "Five sensory nerve pathways of referred otalgia (CN V3, VII, IX, X, C2 to C3) per StatPearls NBK549830",
@@ -501,10 +501,10 @@
     "hi": "यूस्टेशियन ट्यूब मध्य कान को हवादार रखती है, स्राव निकालती है और दबाव व संक्रमण से बचाती है। खुलने में विफलता [[en2-eustachian-dysfunction]] या [[en2-barotrauma]] कराती है; खुला रह जाना पैटुलस ट्यूब (गूँजती साँस व आवाज़) कहलाता है।"
    },
    "see": {
-    "diagram": "diagrams/en2-eustachian-tube.svg"
+    "img": "learn/media/en2-eustachian-tube.webp"
    },
    "test": {
-    "mcqTopic": "middle-ear"
+    "mcqTopic": "middle-ear-infection"
    },
    "verify": [
     "Adult Eustachian tube length (~35 to 36 mm; 24 mm cartilaginous, 12 mm bony) and ~45-degree slope vs infant ~18 mm, ~10-degree slope",
@@ -613,7 +613,7 @@
     "img": "learn/media/en2-ear-operations.webp"
    },
    "test": {
-    "mcqTopic": "middle-ear"
+    "mcqTopic": "middle-ear-infection"
    },
    "verify": [
     "Safe myringotomy quadrants (anteroinferior or posteroinferior, avoiding posterosuperior ossicles) per StatPearls NBK565858",
@@ -789,7 +789,7 @@
     "diagram": "diagrams/en3-tinnitus.svg"
    },
    "test": {
-    "mcqTopic": "inner-ear"
+    "mcqTopic": "snhl-implant"
    },
    "verify": [
     "NICE NG155 (2020) imaging pathways for unilateral non-pulsatile vs synchronous and non-synchronous pulsatile tinnitus",
@@ -855,7 +855,7 @@
     "img": "learn/media/en3-vestibular-schwannoma.webp"
    },
    "test": {
-    "mcqTopic": "inner-ear"
+    "mcqTopic": "snhl-implant"
    },
    "verify": [
     "EANO 2020 guideline (Goldbrunner et al., PMID 31504802): contrast MRI gold standard, surveillance vs SRS vs surgery, no routine drug therapy except bevacizumab in progressive NF2",
@@ -921,7 +921,7 @@
     "img": "learn/media/en4-chronic-rhinitis.webp"
    },
    "test": {
-    "mcqTopic": "nose-septum"
+    "mcqTopic": "nose-sinuses"
    },
    "verify": [
     "Vasomotor (non-allergic) rhinitis triggers, negative IgE testing, intranasal ipratropium for watery rhinorrhoea and refractory options",
@@ -943,7 +943,7 @@
     "img": "learn/media/en4-nasal-obstruction.webp"
    },
    "test": {
-    "mcqTopic": "nose-septum"
+    "mcqTopic": "nose-sinuses"
    },
    "verify": [
     "Choanal atresia bedside 6 or 8 French catheter failure (~3 to 3.5 cm from alar rim) and CHARGE syndrome features",
@@ -1075,7 +1075,7 @@
     "img": "learn/media/en4-nose-sinus-tumours.webp"
    },
    "test": {
-    "mcqTopic": "head-neck"
+    "mcqTopic": "head-neck-tumours"
    },
    "verify": [
     "Inverted papilloma malignant transformation rate (5 to 15%; Re et al. 2017 ~9% cited in PMC7193386) and cerebriform pattern on MRI",
@@ -1097,7 +1097,7 @@
     "img": "learn/media/en4-granulomatous.webp"
    },
    "test": {
-    "mcqTopic": "nose-septum"
+    "mcqTopic": "nose-sinuses"
    },
    "verify": [
     "Rhinosporidium seeberi taxonomy (aquatic mesomycetozoan protist, NOT a true fungus; cannot be reliably cultured; surgical excision + base cautery)",
@@ -1141,7 +1141,7 @@
     "diagram": "diagrams/en5-dysphagia.svg"
    },
    "test": {
-    "mcqTopic": "oral-pharynx"
+    "mcqTopic": "oral-tonsil-pharynx"
    },
    "verify": [
     "NICE NG12 (section 1.2.1): urgent direct access upper GI endoscopy (within 2 weeks) for dysphagia at any age",
@@ -1164,7 +1164,7 @@
     "img": "learn/media/en5-oesophagus.webp"
    },
    "test": {
-    "mcqTopic": "oral-pharynx"
+    "mcqTopic": "oral-tonsil-pharynx"
    },
    "verify": [
     "ESGE 2016 and ESPGHAN 2021 button battery removal timing (emergency endoscopy ideally within 2 hours, latest 6 hours for complete obstruction/sharp object/battery in adults)",
@@ -1277,7 +1277,7 @@
     "img": "learn/media/en5-laryngitis-palsy.webp"
    },
    "test": {
-    "mcqTopic": "larynx"
+    "mcqTopic": "larynx-voice"
    },
    "verify": [
     "AAO-HNSF 2018 Hoarseness guideline: laryngoscopy within 4 weeks (earlier with red flags); avoid routine antibiotics, oral steroids or empirical PPIs before visualisation",
@@ -1366,7 +1366,7 @@
     "img": "learn/media/en6-early-cancer.webp"
    },
    "test": {
-    "mcqTopic": "head-neck"
+    "mcqTopic": "head-neck-tumours"
    },
    "verify": [
     "IARC Monograph 100E classifies areca nut (even without tobacco) and betel quid as Group 1 carcinogens; alcohol acts synergistically with tobacco",
@@ -1411,13 +1411,13 @@
     "diagram": "diagrams/en6-head-neck-trauma.svg"
    },
    "test": {
-    "mcqTopic": "head-neck"
+    "mcqTopic": "general"
    },
    "verify": [
     "Penetrating neck zones: Zone I clavicle/sternal notch to cricoid, Zone II cricoid to angle of mandible, Zone III angle of mandible to skull base; modern haemodynamically stable patients without hard signs receive multidetector CT angiography (no-zone approach)",
     "Schaefer-Fuhrman grades I to V for laryngotracheal trauma; avoid blind endotracheal intubation through a disrupted larynx",
     "Le Fort I, II, III all involve the pterygoid plates; mandible fracture signs including inferior alveolar nerve numbness",
-    "Temporal bone fractures: otic-capsule-sparing (~90 to 95%, CHL more common, delayed facial palsy ~6%) vs otic-capsule-violating (~5 to 10%, high SNHL and ~30 to 50% facial palsy risk); CSF leak confirmed by beta-2 transferrin"
+    "Temporal bone fractures: otic-capsule-sparing (~90 to 95%, CHL more common, facial palsy ~6%) vs otic-capsule-violating (~5 to 10%, high SNHL and ~30 to 50% facial palsy risk); CSF leak confirmed by beta-2 transferrin"
    ]
   },
   "en6-oral-cancer": {
@@ -1456,7 +1456,7 @@
     "img": "learn/media/en6-hiv-ent.webp"
    },
    "test": {
-    "mcqTopic": "oral-pharynx"
+    "mcqTopic": "oral-tonsil-pharynx"
    },
    "verify": [
     "Oral candidiasis scrapes off leaving an erythematous base; oral hairy leukoplakia (EBV-driven, lateral tongue) does not scrape off and is not premalignant",
@@ -1501,7 +1501,7 @@
     "img": "learn/media/en6-hypopharynx-cancer.webp"
    },
    "test": {
-    "mcqTopic": "head-neck"
+    "mcqTopic": "head-neck-tumours"
    },
    "verify": [
     "AJCC 8th edition hypopharynx T categories: T1 up to 2 cm and 1 subsite, T2 >2 to 4 cm or >1 subsite/adjacent site without hemilarynx fixation, T3 >4 cm or hemilarynx fixation or oesophageal mucosa extension, T4a thyroid/cricoid cartilage, hyoid, thyroid gland, oesophageal muscle or central soft tissue, T4b prevertebral fascia, carotid encasement or mediastinum",

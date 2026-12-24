@@ -86,7 +86,7 @@ export function coverage(root, lessonComp, host = "tokos") {
   const osce = {};
   const pack = join(root, H.pack);
   if (existsSync(pack)) for (const c of readFileSync(pack, "utf8").match(new RegExp('"' + H.code + '\\d+\\.\\d+"', "g")) || []) osce[c.slice(1, -1)] = 1;
-  const shipped = (it) => { const [k, id] = it.split(":"); return k === "clinic" ? existsSync(join(root, host + "/decks", id + ".json")) : existsSync(join(root, host + "-models", k + "-" + id + ".js")); };
+  const shipped = (it) => { const [k, id] = it.split(":"); return k === "lab" ? existsSync(join(root, host + "-" + id + ".js")) : k === "clinic" ? existsSync(join(root, host + "/decks", id + ".json")) : existsSync(join(root, host + "-models", k + "-" + id + ".js")); };
   const rows = all.map((code) => {
     const m = map[code] || {}, les = lessonComp[code] || [], items = (m.items || []).filter(shipped), os = osce[code] ? ["OSCE"] : [];
     return { code, lessons: les, items, osce: !!osce[code], units: m.units || [], covered: !!(les.length || items.length || os.length) };
