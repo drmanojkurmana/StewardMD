@@ -54,3 +54,15 @@ test("reading: WHO 2021 bands per ear, shapes, and the limits of air conduction"
   assert.equal(C.read(both(60, 10)).cross.length, 6); assert.equal(C.read(both(60, 10)).cross[0].ear, "R");
   const lim = C.read({ ...both(10, 10), "R:4000": null }, flat(70)).ears.R; assert.ok(lim.atLeast); assert.equal(lim.avg, (30 + 75) / 4);
 });
+test("a level heard less than half the time on the way up is not the threshold", () => {
+  const s = C.stair({ min: -10, max: 80, start: 40 }); let up = 0; // sure at 35, hears 30 on 1 climb in 3
+  while (!s.done) { const l = s.level, asc = s.up && s.any; C.answer(s, l >= 35 || (l === 30 && asc && ++up % 3 === 0)); }
+  assert.equal(s.result, 35);
+});
+test("a setup that cannot go loud enough is refused; 20 dB is a loss; not-heard points make no false shape; both ears can be warned about", () => {
+  assert.equal(C.calCheck(flat(-40)), "weak"); assert.equal(C.calCheck(flat(-60)), "ok");
+  const r20 = C.read(both(20, 20)); assert.equal(r20.ears.R.grade, "mild"); assert.equal(r20.loss, true);
+  const none = Object.fromEntries(C.F.flatMap((f) => [["R:" + f, null], ["L:" + f, null]]));
+  assert.equal(C.read(none, { ...flat(60), 4000: 80, 8000: 65 }).ears.R.shape, "flat"); assert.equal(C.read(none, { ...flat(75), 4000: 45, 8000: 45 }).ears.R.shape, "flat");
+  assert.deepEqual([...new Set(C.read(both({ ...flat(10), 500: 60 }, { ...flat(10), 4000: 60 })).cross.map((x) => x.ear))].sort(), ["L", "R"]);
+});

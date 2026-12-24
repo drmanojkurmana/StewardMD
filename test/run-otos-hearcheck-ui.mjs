@@ -22,7 +22,7 @@ await tap("[data-act=ocside]"); await h.sleep(400); ok(await ev(`return EAR.log[
 await tap("[data-act=ocwhere][data-v=both]"); ok(/Mono Audio/.test(await text()), "hearing it in both ears names Mono Audio"); await tap("[data-act=ocwhere][data-v=L]"); ok(/Swap the earbuds/.test(await text()), "swapped sides are caught");
 await tap("[data-act=ocwhere][data-v=R]"); await h.sleep(700); ok(await ev(`return EAR.log[EAR.log.length-1].e==="L";`), "then the left ear"); await tap("[data-act=ocwhere][data-v=L]"); await shot("c-give");
 // volume too high: the softest tone is still heard
-await listener(-40, {}, {}); await tap("[data-act=ocbegin]"); await shot("c-pad"); ok(await until(`return OTOS._st.view==="occd";`, 60000) && /5 presses up/.test(await text()), "a volume that is too high is refused, with a new count");
+await listener(-40, {}, {}); await tap("[data-act=ocbegin]"); await shot("c-pad"); ok(await until(`return OTOS._st.view==="occd";`, 60000) && /press volume up 5 times, use that count/.test(await text()), "a volume that is too high is refused, with a new count");
 // a normal-hearing listener sets zero
 await tap("[data-act=ocredo]"); ok(/press volume up 5 times/.test(await text()), "the new count is used"); await tap("[data-act=ocside]"); await tap("[data-act=ocwhere][data-v=R]"); await tap("[data-act=ocwhere][data-v=L]");
 await listener(0, {}, {}); await tap("[data-act=ocbegin]"); ok(await until(`return OTOS._st.view==="occd";`, 60000) && /Zero is set/.test(await text()), "a normal-hearing listener sets zero"); await shot("c-zero");

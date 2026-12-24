@@ -10,17 +10,18 @@
   var F = [1000, 2000, 4000, 8000, 500, 250];           // the order tones are given in (BSA 2018); 1000 Hz is repeated last
   var CAL = { min: -85, max: -25, start: -45 };         // dB below full scale while a listener with normal hearing sets zero
   var TOP = 80, PEAK = -3;                              // loudest level offered, dB HL and dB full scale
-  var MAX_TRIES = 30;
+  var MAX_TRIES = 30, REACH = 50;                         // the test must reach at least 50 dB HL at the speech tones
 
   /* One tone in one ear: down 10 dB after a response, up 5 dB after none. The threshold is the lowest level answered
-     twice on the way up. Until the first response the level climbs 20 dB at a time. */
-  function stair(o) { return { level: Math.max(o.min, Math.min(o.max, o.start)), min: o.min, max: o.max, up: false, any: false, hits: {}, n: 0, edge: 0, done: false, result: null, unsure: false }; }
+     twice and at least half the time on the way up (BSA 2018). Until the first response the level climbs 20 dB at a time. */
+  function stair(o) { return { level: Math.max(o.min, Math.min(o.max, o.start)), min: o.min, max: o.max, up: false, any: false, hits: {}, tries: {}, n: 0, edge: 0, done: false, result: null, unsure: false }; }
   function finish(s, level, unsure) { s.done = true; s.result = level; s.unsure = !!unsure; }
   function answer(s, heard) {
     if (s.done) return s;
     var l = s.level; s.n++;
+    if (s.up && s.any) s.tries[l] = (s.tries[l] || 0) + 1;
     if (heard) {
-      if (s.up && s.any) { s.hits[l] = (s.hits[l] || 0) + 1; if (s.hits[l] >= 2) { finish(s, l); return s; } }
+      if (s.up && s.any) { s.hits[l] = (s.hits[l] || 0) + 1; if (s.hits[l] >= 2 && s.hits[l] * 2 >= s.tries[l]) { finish(s, l); return s; } }
       s.any = true; s.up = false;
       if (l === s.min) { if (++s.edge >= 2) finish(s, l); } else { s.edge = 0; s.level = Math.max(s.min, l - 10); }
     } else {
@@ -72,6 +73,7 @@
     var v = F.map(function (f) { return p[f]; });
     if (v.some(function (x) { return x == null; })) return "quiet";      // not heard even at the top: volume too low
     if (v.some(function (x) { return x <= CAL.min + 5; })) return "loud"; // heard at the bottom: volume too high to measure
+    var m = limits(p); if ([500, 1000, 2000, 4000].some(function (f) { return m[f] < REACH; })) return "weak"; // heard, but no room left to go loud
     return "ok";
   }
   function zero(listeners) { var o = {}; F.forEach(function (f) { o[f] = listeners.reduce(function (n, p) { return n + p[f]; }, 0) / listeners.length; }); return o; }
@@ -88,10 +90,12 @@
       var four = [500, 1000, 2000, 4000].map(function (f) { return v(e, f); }); if (four.some(function (x) { return x === undefined; })) return;
       var avg = four.reduce(function (a, b) { return a + b; }, 0) / 4, atLeast = [500, 1000, 2000, 4000].some(function (f) { return points[e + ":" + f] === null; });
       var hi = v(e, 8000), low = (v(e, 500) + v(e, 1000)) / 2, shape = null, i;
-      if (LO.some(function (f) { return v(e, f) > 20; })) shape = "flat";
-      if (shape && v(e, 4000) >= 25 && v(e, 4000) - v(e, 1000) >= 15 && hi !== undefined && v(e, 4000) - hi >= 10) shape = "dip4";
-      else if (shape && ((hi === undefined ? v(e, 4000) : (v(e, 4000) + hi) / 2) - low) >= 15) shape = "high";
-      else if (shape && low - (v(e, 4000) + (hi === undefined ? v(e, 4000) : hi)) / 2 >= 15) shape = "low";
+      if (LO.some(function (f) { return v(e, f) >= 20; })) shape = "flat";
+      // "not heard" is only a lower bound, so a shape is named only where the comparison still holds.
+      function got(a) { return a.every(function (f) { return points[e + ":" + f] !== null; }); }
+      if (shape && got([1000, 8000]) && v(e, 4000) >= 25 && v(e, 4000) - v(e, 1000) >= 15 && hi !== undefined && v(e, 4000) - hi >= 10) shape = "dip4";
+      else if (shape && got([500, 1000]) && ((hi === undefined ? v(e, 4000) : (v(e, 4000) + hi) / 2) - low) >= 15) shape = "high";
+      else if (shape && got([4000, 8000]) && low - (v(e, 4000) + (hi === undefined ? v(e, 4000) : hi)) / 2 >= 15) shape = "low";
       for (i = 0; avg >= GR[i][0]; i++) {}
       out.ears[e] = { avg: avg, atLeast: atLeast, grade: GR[i][1], shape: shape };
       if (shape) out.loss = true;
