@@ -1,0 +1,592 @@
+{
+  "id": "status",
+  "kind": "drill",
+  "level": "mbbs",
+  "review": "ai_drafted",
+  "timeLimitSec": 420,
+  "title": {
+    "en": "Convulsive status epilepticus drill",
+    "hi": "Convulsive status epilepticus ड्रिल"
+  },
+  "scenario": {
+    "en": "A 32-year-old man is brought into the emergency bay actively shaking in all four limbs. His family says the convulsion began 6 minutes ago and has not stopped. He has known epilepsy and ran out of tablets last week. HR 126/min, BP 156/92 mmHg, RR 22/min, SpO2 93% on room air, Temp 37.2 C. Teaching scenario, not a real patient.",
+    "hi": "32 वर्षीय व्यक्ति को चारों हाथ-पैरों में लगातार झटकों के साथ इमरजेंसी में लाया गया है। परिवार बताता है कि दौरा 6 मिनट पहले शुरू हुआ और रुका नहीं है। उन्हें पहले से मिरगी है और पिछले हफ़्ते दवा ख़त्म हो गई थी। HR 126/min, BP 156/92 mmHg, RR 22/min, SpO2 93% हवा पर, Temp 37.2 C। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    {
+      "label": "StewardMD protocol: Convulsive status epilepticus",
+      "path": "kb/clinical-protocols/status-epilepticus.json"
+    },
+    {
+      "label": "Status Epilepticus. StatPearls, NCBI Bookshelf",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK430686/"
+    },
+    {
+      "label": "AES Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus (2016)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/"
+    },
+    {
+      "label": "ESETT Trial: Levetiracetam, Fosphenytoin, and Valproate for Status Epilepticus (NEJM 2019)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7098487/"
+    },
+    {
+      "label": "NICE NG217: Treating status epilepticus (2022)",
+      "url": "https://www.nice.org.uk/guidance/ng217/chapter/7-Treating-status-epilepticus-repeated-or-cluster-seizures-and-prolonged-seizures"
+    }
+  ],
+  "stages": [
+    {
+      "id": "triage",
+      "src": 0,
+      "timeSec": 30,
+      "vitals": {
+        "hr": 126,
+        "bp": "156/92",
+        "rr": 22,
+        "spo2": 93
+      },
+      "prompt": {
+        "en": "The seizure has lasted 6 minutes (0 to 5 minute window already passed). What is your immediate move?",
+        "hi": "दौरा 6 मिनट से जारी है। आपका तुरंत पहला कदम क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "delaywait",
+          "text": {
+            "en": "Wait another 10 minutes without drugs to see if it stops spontaneously.",
+            "hi": "बिना दवा दिए 10 मिनट और इंतज़ार करें कि दौरा खुद रुकता है या नहीं।"
+          },
+          "feedback": {
+            "en": "A convulsion lasting 5 minutes or more is status epilepticus. Waiting risks hypoxia, acidosis and lasting brain injury.",
+            "hi": "5 मिनट या उससे ज़्यादा चलने वाला दौरा status epilepticus है। रुकने से ऑक्सीजन कमी और दिमागी नुकसान का खतरा बढ़ता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "critical": true,
+          "next": "glucose",
+          "text": {
+            "en": "Call status, start the clock, give oxygen, protect airway, recovery position, IV access and check capillary glucose.",
+            "hi": "status घोषित करें, समय नोट करें, ऑक्सीजन दें, airway बचाएँ, IV लाइन लगाएँ और तुरंत शुगर जाँचें।"
+          },
+          "feedback": {
+            "en": "Start ABCs, monitoring (SpO2, ECG, BP), IV access and bedside glucose at once, putting nothing in the mouth.",
+            "hi": "तुरंत ABC, मॉनिटरिंग (SpO2, ECG, BP), IV लाइन और बेडसाइड शुगर करें; मुँह में कुछ न डालें।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "delaywait",
+          "text": {
+            "en": "Insert a padded wooden bite block and send him straight to CT before giving any care.",
+            "hi": "दाँतों के बीच लकड़ी का टुकड़ा लगाकर पहले सीधे CT के लिए भेज दें।"
+          },
+          "feedback": {
+            "en": "Never place objects in the mouth, and never move an actively convulsing patient to CT before stabilisation.",
+            "hi": "मुँह में कभी कुछ न डालें, और स्थिर किए बिना सक्रिय दौरे वाले मरीज़ को CT के लिए न भेजें।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delaywait",
+      "src": 0,
+      "timeSec": 25,
+      "vitals": {
+        "hr": 138,
+        "bp": "168/98",
+        "spo2": 86
+      },
+      "prompt": {
+        "en": "Five minutes later he is still shaking and SpO2 has fallen to 86%. What must happen right now?",
+        "hi": "पाँच मिनट बाद भी झटके जारी हैं और SpO2 गिरकर 86% हो गया है। अब तुरंत क्या करें?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "next": "firstline",
+          "text": {
+            "en": "Move to resus, high-flow oxygen, secure IV access, check bedside glucose and prepare first-line benzodiazepine.",
+            "hi": "रिसस में लें, तेज़ ऑक्सीजन दें, IV लाइन लगाएँ, शुगर जाँचें और तुरंत पहली लाइन की benzodiazepine तैयार करें।"
+          },
+          "feedback": {
+            "en": "Late, but right. Stabilisation and immediate first-line therapy must run together.",
+            "hi": "देर से, पर सही। स्थिर करना और पहली लाइन की दवा साथ-साथ चलनी चाहिए।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "firstline",
+          "text": {
+            "en": "Wait for formal laboratory electrolytes before starting any antiseizure drug.",
+            "hi": "लैब से electrolytes की रिपोर्ट आने तक दौरे की कोई दवा शुरू न करें।"
+          },
+          "feedback": {
+            "en": "Only bedside capillary glucose is checked before giving benzodiazepine; never delay treatment for full labs.",
+            "hi": "दवा से पहले केवल बेडसाइड शुगर देखें; पूरी लैब रिपोर्ट के लिए इलाज कभी न रोकें।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "firstline",
+          "text": {
+            "en": "Restrain all four limbs firmly against the rails until the jerking eases.",
+            "hi": "झटके थमने तक चारों हाथ-पैर बेड से कसकर बाँध दें।"
+          },
+          "feedback": {
+            "en": "Restraining a convulsing patient causes fractures and does not stop cerebral seizure activity.",
+            "hi": "दौरे में हाथ-पैर बाँधने से चोट लगती है और दिमागी दौरा नहीं रुकता।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glucose",
+      "src": 0,
+      "timeSec": 30,
+      "vitals": {
+        "hr": 128,
+        "bp": "154/90",
+        "spo2": 95
+      },
+      "prompt": {
+        "en": "Bedside glucose is normal and an IV line is now open at 6 minutes. Which blood checks go alongside first-line treatment?",
+        "hi": "6 मिनट पर शुगर सामान्य है और IV लाइन लग चुकी है। पहली दवा के साथ कौन सी जाँचें भेजेंगे?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "firstline",
+          "text": {
+            "en": "Send no blood tests because he already has a known history of epilepsy.",
+            "hi": "चूँकि मिरगी पहले से पता है, कोई ब्लड जाँच न भेजें।"
+          },
+          "feedback": {
+            "en": "Even known epilepsy patients can present in status due to low sodium, missed drugs, infection or toxins.",
+            "hi": "पुरानी मिरगी वाले मरीज़ों में भी कम sodium, छूटी दवा, संक्रमण या toxin से status हो सकता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "next": "firstline",
+          "text": {
+            "en": "Electrolytes (sodium, calcium, magnesium), renal and liver panel, CBC, blood gas and antiseizure drug levels.",
+            "hi": "electrolytes (sodium, calcium, magnesium), किडनी-लिवर जाँच, CBC, ब्लड गैस और पुरानी दवा का स्तर भेजें।"
+          },
+          "feedback": {
+            "en": "These hunt for reversible triggers without delaying the benzodiazepine. Remember thiamine if malnourished or alcohol use, and pregnancy test in women of childbearing age.",
+            "hi": "ये जाँचें दवा में देरी किए बिना कारण खोजने में मदद करती हैं। ज़रूरत होने पर thiamine और गर्भावस्था जाँच भी जोड़ें।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "firstline",
+          "text": {
+            "en": "Check only a fasting lipid profile and thyroid panel tomorrow morning.",
+            "hi": "केवल कल सुबह fasting lipid और thyroid जाँच कराएँ।"
+          },
+          "feedback": {
+            "en": "Acute triggers like hyponatraemia, hypocalcaemia, sepsis and drug withdrawal must be checked right now.",
+            "hi": "कम sodium, कम calcium, संक्रमण और दवा छूटना जैसे तुरंत कारण अभी देखने होते हैं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "firstline",
+      "src": 2,
+      "timeSec": 30,
+      "vitals": {
+        "hr": 130,
+        "bp": "158/92",
+        "spo2": 95
+      },
+      "prompt": {
+        "en": "He is still convulsing and is in the 5 to 20 minute stage. What is the right first-line drug?",
+        "hi": "झटके अब भी जारी हैं और वे 5 से 20 मिनट के चरण में हैं। सही पहली लाइन दवा क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "smallbzd",
+          "text": {
+            "en": "Give repeated tiny fractions of a benzodiazepine slowly over twenty minutes.",
+            "hi": "बीस मिनट में धीरे-धीरे benzodiazepine की बहुत छोटी-छोटी खुराकें दें।"
+          },
+          "feedback": {
+            "en": "Underdosing and delay are the commonest errors in status. Give the full weight-based protocol dose at once.",
+            "hi": "कम मात्रा और देरी सबसे आम गलतियाँ हैं। प्रोटोकॉल की पूरी खुराक एक साथ दें।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "critical": true,
+          "next": "repeat",
+          "text": {
+            "en": "IV lorazepam at the full unit protocol dose (or IM/buccal midazolam if IV access is lost).",
+            "hi": "यूनिट प्रोटोकॉल की पूरी खुराक में IV lorazepam (या IV न हो तो IM/buccal midazolam) दें।"
+          },
+          "feedback": {
+            "en": "Benzodiazepine is the first-line agent in the 5 to 20 minute window. IV diazepam is an acceptable alternative if lorazepam is unavailable.",
+            "hi": "5 से 20 मिनट के चरण में benzodiazepine पहली दवा है। lorazepam न हो तो IV diazepam या IM/buccal midazolam विकल्प हैं।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "smallbzd",
+          "text": {
+            "en": "Skip benzodiazepines completely and give oral tablets by nasogastric tube.",
+            "hi": "benzodiazepines छोड़कर नाक की ट्यूब से खाने की गोली दे दें।"
+          },
+          "feedback": {
+            "en": "Oral or tube tablets act far too slowly for active status and do not replace first-line parenteral benzodiazepines.",
+            "hi": "मुँह या ट्यूब की गोलियाँ बहुत धीमे काम करती हैं और पहली लाइन IV/IM benzodiazepine की जगह नहीं ले सकतीं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "smallbzd",
+      "src": 2,
+      "timeSec": 25,
+      "vitals": {
+        "hr": 134,
+        "bp": "160/94",
+        "rr": 10,
+        "spo2": 91
+      },
+      "prompt": {
+        "en": "The seizure continues and breathing is now shallow. He has still not had a full first-line dose. How do you get back on track?",
+        "hi": "दौरा जारी है और साँस हल्की पड़ गई है। पहली लाइन की पूरी खुराक अब तक नहीं मिली है। अब सही रास्ते पर कैसे लौटेंगे?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "next": "repeat",
+          "text": {
+            "en": "Support airway and breathing, give one full protocol dose of an IV or IM benzodiazepine now, and get a second-line IV drug ready.",
+            "hi": "airway व साँस सँभालें, अभी प्रोटोकॉल की एक पूरी IV या IM benzodiazepine खुराक दें, और दूसरी लाइन की IV दवा तैयार रखें।"
+          },
+          "feedback": {
+            "en": "He needs a proper first dose, with breathing supported. After that, one repeat at most, then move to a second-line IV drug.",
+            "hi": "उन्हें साँस के सहारे के साथ सही पहली खुराक चाहिए। इसके बाद अधिकतम एक बार दोहराएँ, फिर दूसरी लाइन की IV दवा पर जाएँ।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "secondline",
+          "text": {
+            "en": "Keep giving further benzodiazepine boluses every two minutes until shaking stops.",
+            "hi": "झटके रुकने तक हर दो मिनट पर और benzodiazepine देते रहें।"
+          },
+          "feedback": {
+            "en": "Never give more than two total benzodiazepine doses without moving to the next stage.",
+            "hi": "अगले चरण पर जाए बिना कभी दो से ज़्यादा कुल benzodiazepine खुराक न दें।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "repeat",
+          "text": {
+            "en": "Move him out of resus and wait for the seizure to settle.",
+            "hi": "उन्हें रिसस से हटाकर दौरा थमने का इंतज़ार करें।"
+          },
+          "feedback": {
+            "en": "The patient is still seizing with falling respiratory drive; stay in resus and escalate immediately.",
+            "hi": "मरीज़ में दौरा जारी है और साँस धीमी हो रही है; रिसस में रखकर तुरंत अगला कदम लें।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "src": 2,
+      "timeSec": 30,
+      "vitals": {
+        "hr": 132,
+        "bp": "156/90",
+        "spo2": 94
+      },
+      "prompt": {
+        "en": "It is about 15 minutes from onset. Several minutes after the first full benzodiazepine dose he is still shaking. Next step?",
+        "hi": "शुरुआत से लगभग 15 मिनट हुए हैं। पहली पूरी benzodiazepine खुराक के कई मिनट बाद भी झटके जारी हैं। अगला कदम?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "critical": true,
+          "next": "secondline",
+          "text": {
+            "en": "Give one repeat full protocol dose of benzodiazepine (maximum two total, counting any pre-hospital dose).",
+            "hi": "एक बार फिर प्रोटोकॉल की पूरी benzodiazepine खुराक दें (अस्पताल से पहले की गिनकर कुल अधिकतम दो)।"
+          },
+          "feedback": {
+            "en": "If the seizure persists 5 to 10 minutes after dose 1, give one repeat dose. Never exceed two benzodiazepine doses in total.",
+            "hi": "पहली खुराक के 5 से 10 मिनट बाद दौरा जारी रहे तो एक बार दोहराएँ। कुल दो खुराक से आगे न बढ़ें।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "secondline",
+          "text": {
+            "en": "Plan to give four consecutive benzodiazepine doses before considering anything else.",
+            "hi": "कोई दूसरी दवा सोचने से पहले लगातार चार benzodiazepine खुराक देने की योजना बनाएँ।"
+          },
+          "feedback": {
+            "en": "Extra benzodiazepine doses after the second raise respiratory depression risk with minimal added seizure control.",
+            "hi": "दूसरी खुराक के बाद और benzodiazepine देने से साँस रुकने का खतरा बढ़ता है और फायदा कम होता है।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "secondline",
+          "text": {
+            "en": "Stop monitoring SpO2 because the first drug has already been injected.",
+            "hi": "पहली दवा लग चुकी है इसलिए SpO2 मॉनिटरिंग बंद कर दें।"
+          },
+          "feedback": {
+            "en": "Continuous oxygen, pulse oximetry, BP and ECG monitoring remain vital during benzodiazepine therapy.",
+            "hi": "benzodiazepine देने के दौरान लगातार ऑक्सीजन, SpO2, BP और ECG निगरानी ज़रूरी है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "secondline",
+      "src": 3,
+      "timeSec": 35,
+      "vitals": {
+        "hr": 136,
+        "bp": "162/96",
+        "spo2": 93
+      },
+      "prompt": {
+        "en": "It is 22 minutes from onset (20 to 40 minute stage). Shaking persists after two benzodiazepine doses. Choose your next drug.",
+        "hi": "शुरुआत से 22 मिनट हुए हैं (20 से 40 मिनट चरण)। दो benzodiazepine खुराकों के बाद भी झटके जारी हैं। अगली दवा चुनें।"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "refractory",
+          "text": {
+            "en": "Give a third benzodiazepine dose and observe quietly until 45 minutes.",
+            "hi": "तीसरी benzodiazepine खुराक दें और 45 मिनट तक शांत इंतज़ार करें।"
+          },
+          "feedback": {
+            "en": "Repeating benzodiazepines a third time delays definitive second-line treatment and depresses breathing.",
+            "hi": "तीसरी बार benzodiazepine देने से सही दूसरी लाइन दवा में देरी होती है और साँस पर बुरा असर पड़ता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "refractory",
+          "text": {
+            "en": "Start oral carbamazepine down a feeding tube.",
+            "hi": "फीडिंग ट्यूब से खाने वाली carbamazepine शुरू करें।"
+          },
+          "feedback": {
+            "en": "Oral sodium-channel blockers act slowly and are inappropriate for established status epilepticus.",
+            "hi": "खाने वाली दवाएँ बहुत धीमे काम करती हैं और active status में उपयुक्त नहीं हैं।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": true,
+          "critical": true,
+          "next": "refractory",
+          "text": {
+            "en": "Give one second-line IV drug at protocol dose: levetiracetam, fosphenytoin/phenytoin, or valproate.",
+            "hi": "प्रोटोकॉल की खुराक में एक दूसरी लाइन IV दवा दें: levetiracetam, fosphenytoin/phenytoin, या valproate।"
+          },
+          "feedback": {
+            "en": "ESETT showed similar effectiveness across levetiracetam, fosphenytoin and valproate. Avoid valproate in pregnancy, liver or mitochondrial disease; monitor ECG and BP with phenytoin/fosphenytoin.",
+            "hi": "ESETT में ये तीनों दवाएँ लगभग बराबर असरदार मिलीं। गर्भावस्था, लिवर या mitochondrial रोग में valproate से बचें; phenytoin/fosphenytoin पर ECG व BP देखें।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "refractory",
+      "src": 4,
+      "timeSec": 35,
+      "vitals": {
+        "hr": 140,
+        "bp": "166/94",
+        "spo2": 91
+      },
+      "prompt": {
+        "en": "It is 42 minutes from onset (40+ minute stage). Convulsions still continue after the second-line IV drug. Next move?",
+        "hi": "शुरुआत से 42 मिनट हो गए हैं (40+ मिनट चरण)। दूसरी लाइन की IV दवा के बाद भी झटके जारी हैं। अगला कदम?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "critical": true,
+          "next": "ncse",
+          "text": {
+            "en": "Call ICU and anaesthesia for refractory status: intubate and start anaesthetic infusion with continuous EEG.",
+            "hi": "refractory status मानकर ICU व एनेस्थीसिया बुलाएँ: intubate करें और लगातार EEG के साथ एनेस्थीसिया infusion शुरू करें।"
+          },
+          "feedback": {
+            "en": "Refractory status requires ICU care, airway control and continuous anaesthetic infusion (midazolam, propofol or thiopental by protocol) guided by EEG.",
+            "hi": "refractory status में ICU देखभाल, airway सुरक्षा और EEG की निगरानी में लगातार एनेस्थीसिया infusion (प्रोटोकॉल अनुसार midazolam, propofol या thiopental) चाहिए।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "ncse",
+          "text": {
+            "en": "Transfer him to a general medical ward bed to sleep off the seizure.",
+            "hi": "दौरा उतरने के लिए सामान्य वार्ड बेड पर शिफ्ट कर दें।"
+          },
+          "feedback": {
+            "en": "Ongoing status past 40 minutes risks severe brain injury and respiratory failure; he needs ICU and intubation.",
+            "hi": "40 मिनट से आगे जारी status गंभीर दिमागी चोट और साँस बंद होने का खतरा देता है; उसे ICU चाहिए।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "ncse",
+          "text": {
+            "en": "Give a paralytic alone without anaesthetic infusion so the shaking stops.",
+            "hi": "झटके रोकने के लिए बिना एनेस्थीसिया infusion के केवल शरीर को सुन्न (paralytic) कर दें।"
+          },
+          "feedback": {
+            "en": "Paralysis hides limb movements while leaving the brain actively seizing; always pair intubation with true anaesthetic seizure control and EEG.",
+            "hi": "paralytic से केवल हाथ-पैर रुकते हैं, दिमागी दौरा चलता रहता है; हमेशा एनेस्थीसिया infusion और EEG साथ रखें।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ncse",
+      "src": 1,
+      "timeSec": 30,
+      "vitals": {
+        "hr": 112,
+        "bp": "124/76",
+        "spo2": 98
+      },
+      "prompt": {
+        "en": "All visible shaking has stopped, yet the patient stays deeply unresponsive beyond the expected wake-up window. What must you check?",
+        "hi": "सभी दिखने वाले झटके रुक गए हैं, फिर भी मरीज़ उम्मीद के समय बाद तक नहीं जाग रहा। क्या जाँच ज़रूरी है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "cause",
+          "text": {
+            "en": "Assume he is purely postictal and wait twenty-four hours without monitoring.",
+            "hi": "सिर्फ़ दौरे के बाद की नींद मानकर बिना निगरानी 24 घंटे इंतज़ार करें।"
+          },
+          "feedback": {
+            "en": "Missing silent electrographic seizures causes ongoing neuronal injury in a still patient.",
+            "hi": "शांत मरीज़ में छुपे हुए दिमागी दौरे न पकड़ने से मस्तिष्क को लगातार नुकसान पहुँचता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "critical": true,
+          "next": "cause",
+          "text": {
+            "en": "Urgent or continuous EEG to rule out non-convulsive status epilepticus.",
+            "hi": "non-convulsive status epilepticus खारिज करने के लिए तुरंत या लगातार EEG कराएँ।"
+          },
+          "feedback": {
+            "en": "When consciousness does not recover after convulsions stop, only EEG proves whether brain seizures have truly stopped.",
+            "hi": "झटके रुकने पर होश न लौटे तो केवल EEG साबित करता है कि दिमागी दौरा सच में बंद हुआ है या नहीं।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "cause",
+          "text": {
+            "en": "Extubate immediately without assessing airway protection or brain activity.",
+            "hi": "airway सुरक्षा या दिमागी गतिविधि देखे बिना तुरंत ट्यूब निकाल दें।"
+          },
+          "feedback": {
+            "en": "Never extubate a deeply unresponsive patient until airway reflexes and EEG are reviewed.",
+            "hi": "गहरे बेहोश मरीज़ की ट्यूब बिना airway जाँच और EEG देखे कभी न निकालें।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cause",
+      "src": 0,
+      "timeSec": 30,
+      "prompt": {
+        "en": "He is stabilised in ICU with continuous EEG and a maintenance antiseizure drug in place. What completes safe management?",
+        "hi": "मरीज़ लगातार EEG और maintenance दौरे की दवा के साथ ICU में स्थिर है। सुरक्षित इलाज कैसे पूरा करेंगे?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "end",
+          "text": {
+            "en": "Stop the anaesthetic infusion right away and hold all maintenance antiseizure drugs.",
+            "hi": "एनेस्थीसिया infusion तुरंत रोकें और सारी maintenance दौरे की दवाएँ बंद कर दें।"
+          },
+          "feedback": {
+            "en": "Stopping sedation without maintenance antiseizure cover invites immediate relapse into status.",
+            "hi": "maintenance दवा के बिना infusion रोकने से status तुरंत लौट सकता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "end",
+          "text": {
+            "en": "Skip brain imaging and infection screen completely because he ran out of tablets.",
+            "hi": "चूँकि उसकी दवा ख़त्म हुई थी, brain imaging और संक्रमण जाँच बिल्कुल न करें।"
+          },
+          "feedback": {
+            "en": "Missed tablets may coexist with a new CNS infection, stroke, neurocysticercosis, tuberculoma or metabolic problem.",
+            "hi": "दवा छूटने के साथ नया संक्रमण, स्ट्रोक, neurocysticercosis, tuberculoma या metabolic गड़बड़ी भी हो सकती है।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": true,
+          "next": "end",
+          "text": {
+            "en": "Keep maintenance antiseizure cover, obtain CT brain once stable, and screen for infection, metabolic or structural triggers.",
+            "hi": "maintenance दवा जारी रखें, स्थिर होने पर CT brain कराएँ, और संक्रमण, metabolic या संरचनात्मक कारण खोजकर इलाज करें।"
+          },
+          "feedback": {
+            "en": "Never wean anaesthetic infusion without maintenance antiseizure therapy on board, and always investigate reversible causes in parallel.",
+            "hi": "maintenance दवा के बिना कभी infusion कम न करें, और साथ-साथ कारण खोजकर उसका इलाज करें।"
+          }
+        }
+      ]
+    }
+  ]
+}

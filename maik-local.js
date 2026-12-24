@@ -2762,9 +2762,9 @@
   var AVOID = /\b(?:avoid|contraindicat\w*|do not|not recommended|should not)\b/i, LIMITS = /\b(?:avoid|contraindicat\w*|do not|not recommended|reduc\w*|adjust\w*|half dose)\b/i;
   /* The monographs' own firm "do not use" lines (kb/ai/drug-cautions.json, built by scripts/build-drug-cautions.mjs). "Pregnant 30 weeks, enalapril ok?"
    * was answered "considered safe" while the app's drug page carried a boxed warning (2026-12-24). */
-  var _cautP = null;
+  var _cautP = null, _conds = [];
   function loadCautions() {
-    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; return j && j.drugs || null; }, function () { _cautP = null; return null; });
+    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=4").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
     return _cautP;
   }
   function cautionKey(n) { return String(n || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/(\S+\s+)(?:sodium|potassium|hydrochloride|hcl|sulfate|sulphate|acetate|citrate|maleate|mesylate|tartrate|succinate|phosphate|bromide|chloride|besylate|calcium|magnesium|medoxomil|cilexetil|axetil)\b/g, "$1").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -2779,6 +2779,31 @@
     var out = []; now.forEach(function (n) { var c = C[cautionKey(n.g)] || C[cautionKey(n.n)]; if (c) on.forEach(function (o) { if (c[o[0]] && out.length < 3) out.push({ g: n.g, n: n.n, where: o[1], t: c[o[0]] }); }); });
     return out;
   }
+  /* The monographs' absolute contraindications: "parkinson with vomiting, metoclopramide?", "porphyria, phenobarbital for seizures?" got a description of the drug. */
+  var CONTRA_QUAL = /\b(?:decompensated|acute|severe|overt|active|recent|uncontrolled|marked|significant)\b/i, NOW_BAD = /\b(?:acute\w*|decompensat\w*|severe\w*|active\w*|crisis|shock|uncontrolled|attack|exacerbat\w*|bleed\w*|today|now|currently|recent\w*|(?:class|nyha) (?:iii|iv|3|4))\b/i;
+  /* Drugs the app's list does not know (pethidine, phenobarbitone, suxamethonium): their names are looked for in the caution data itself. */
+  function alsoNamed(q, now, C) {
+    if (!C) return now;
+    var w = String(q || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" "), out = now.slice(), i, k, g;
+    for (i = 0; i < w.length; i++) for (k = 3; k > 0; k--) { g = w.slice(i, i + k).join(" "); if (g.length > 4 && Object.prototype.hasOwnProperty.call(C, g) && !/^(?:alcohol|insulin|glucose|dextrose|oxygen|iron|calcium|potassium|sodium|vitamin|steroid|water|honey)$/.test(g) && !out.some(function (n) { return cautionKey(n.g).indexOf(g) >= 0 || g.indexOf(cautionKey(n.g)) >= 0; })) { out.push({ g: g, n: g }); break; } }
+    return out;
+  }
+  function contraLines(now, q, before, C) {
+    if (!C || !_conds.length) return [];
+    var t = (q + " . " + before).replace(/\b(?:no|denies|without|not|nil|ruled out|h\/o no)\b[^.,;?]*/gi, " "), out = [];
+    t += /\bbp\D{0,6}(?:[4-8]\d) ?\/|\bsbp\D{0,6}(?:[4-8]\d)\b/i.test(t) ? " hypotension " : ""; t += /\b(?:k|k\+|potassium)\s*(?:of|is|was|=|:)?\s*(?:6(?:\.\d)?|[7-9](?:\.\d)?)\b/i.test(t) ? " hyperkalaemia " : "";
+    // "Child 3 yr fever, nimesulide?" (2026-12-24): the monograph says never under 12.
+    var yr = /\b(\d{1,2}) ?(?:y\b|yrs?\b|years?\b|yo\b|y\/o)/i.exec(q); if (yr ? +yr[1] < 12 : /\b\d{1,2} ?(?:months?|mths?|weeks?)[- ]old\b|\b(?:infant|neonate|newborn|toddler)\b/i.test(q)) t += " children under 12 years ";
+    now.forEach(function (n) {
+      var c = C[cautionKey(n.g)] || C[cautionKey(n.n)], names = foldSp(n.g + " " + n.n);
+      ((c && c.c) || []).forEach(function (x) {
+        if (out.length > 1 || CONTRA_QUAL.test(x[0].replace(/\([^)]*\)/g, " ")) && !NOW_BAD.test(t)) return;
+        var hit = x[1].filter(function (i) { var m = _conds[i] && _conds[i].exec(t); return m && names.indexOf(foldSp(m[0])) < 0; });
+        if (hit.length) out.push({ g: n.g, n: n.n, t: x[0], i: hit });
+      });
+    });
+    return out;
+  }
   function drugSafety(pkg, opts) {
     try {
       if (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) return Promise.resolve(null);
@@ -2788,19 +2813,25 @@
       var all = now.concat(drugNames(before).filter(function (d) { return !now.some(function (n) { return n.g === d.g; }); })).slice(0, 10);
       // "Propranolol for prevention?" in a woman with asthma and migraine got asthma steps and no warning (locked test 2026-12-19).
       var lung = (q + " . " + before).replace(RULED_OUT, " "), tight = /\b(?:asthma\w*|bronchospasm)\b/i.test(lung) ? now.filter(function (n) { return /^(?:propranolol|nadolol|timolol|sotalol|carvedilol|labetalol|atenolol|metoprolol|bisoprolol|nebivolol)\b/i.test(n.g); }) : [];
-      var state = CARRYING.test(q + " " + before) || NURSING.test(q + " " + before) || LIVER.test(q + " " + before);
-      if (!now.length || (all.length < 2 && !kid && !tight.length && !state)) return Promise.resolve(null);
+      var ask0 = PROPOSES.test(q) || PROPOSE_Q.test(q);   // the contraindication list is read for every proposal
+      var state = ask0 || CARRYING.test(q + " " + before) || NURSING.test(q + " " + before) || LIVER.test(q + " " + before);
+      if (!now.length && !state || (all.length < 2 && !kid && !tight.length && !state)) return Promise.resolve(null);
       return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null, state ? loadCautions() : null]).then(function (x) {
         // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
         var may = PROPOSE_Q.test(q) || /\b(?:ok|okay|fine|safe|together|along with|combine|wrote|written|prescribed|advised|added|started|giving)\b/i.test(q)
           // "VT on warfarin, amiodarone dose": the dose alone hid a major interaction with a drug the patient is taking (phone model on the Mac, 2026-12-24).
-          || DOSE_FOR.test(q) && /\b(?:on|taking|takes)\b/i.test(q);
-        var lines = [], bad = [], dosed = [], seen = [], cautious = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
+          || DOSE_FOR.test(q) && /\b(?:on|taking|takes)\b/i.test(q)
+          // "On theophylline, ciprofloxacin add karun?" showed no interaction (2026-12-24).
+          || /\b(?:add|start|continue|de du\w*|dena|karun|kar du\w*|laga du\w*|shuru)\b[^.?]{0,25}\?/i.test(q);
+        var lines = [], bad = [], dosed = [], seen = [], cautious = [], contra = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
         tight.forEach(function (n) { bad.push(n.g); lines.push("- **" + n.n + " in asthma:** avoid" + (/^(?:aten|meto|biso|nebi)/i.test(n.g) ? " unless there is no alternative, and then only with specialist advice. Even a cardioselective beta-blocker can cause bronchospasm." : ". It blocks the airway beta receptors and can cause severe bronchospasm.")); });
         // Only for a proposal or a dose, never for "is on X": the page of the illness may treat with it (ownPage drops those lines later).
-        if (may || PROPOSES.test(q) || DOSE_FOR.test(q)) cautionLines(now, q, before, x[2]).forEach(function (c) {
+        if (may || PROPOSES.test(q) || DOSE_FOR.test(q)) cautionLines(alsoNamed(q, now, x[2]), q, before, x[2]).forEach(function (c) {
           lines.push("- **" + c.n.charAt(0).toUpperCase() + c.n.slice(1) + " " + c.where + ":** " + c.t.replace(/\.$/, "") + "."); cautious.push(c.g);
           if (!/\b(?:trimester|weeks?|term|except|high[- ]dose|low[- ]dose|infant <|if infant|for [a-z]+)\b/i.test(c.t) && bad.indexOf(c.g) < 0) bad.push(c.g);   // "Avoid from 20 weeks" is shown, but does not strike out the answer
+        });
+        if (may || PROPOSES.test(q)) contraLines(alsoNamed(q, now, x[2]), q, before, x[2]).forEach(function (c) {
+          lines.push("- **" + c.n.charAt(0).toUpperCase() + c.n.slice(1) + " is contraindicated in:** " + c.t.replace(/\.$/, "") + "."); cautious.push(c.g); contra.push(c); if (bad.indexOf(c.g) < 0) bad.push(c.g);
         });
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
@@ -2817,9 +2848,27 @@
           if (!/\bno (?:fixed )?dos(?:e|age) (?:reduction|adjustment)\b/i.test(t)) dosed.push(n.g);   // insulin for potassium 6.4: the whole dose was hidden (Mac replay 2026-12-19)
           lines.push("- **" + n.n + " in kidney disease:** " + t);
         });
-        return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed, only: only, cautious: cautious, just: lines.length === cautious.length } : null;
+        return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed, only: only, cautious: cautious, contra: contra, just: lines.length === cautious.length } : null;
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
+  }
+  /* Under "never give this drug", a description of the drug or of another illness only confuses: "nimesulide: never under 12" was followed by period pain (2026-12-24).
+     The treatment part stays when it names a drug or says what to avoid. */
+  function underWarning(text, s) {
+    var left = dropFlagged(text, s.bad, s.dosed, s.only);
+    if (!s.just || /From the StewardMD protocol|the StewardMD page|Reference: StewardMD Knowledge Base/.test(left) || !(s.cautious || []).length || !s.cautious.every(function (g) { return s.bad.indexOf(g) >= 0; })) return left;
+    var no = /\b(?:avoid\w*|stop|contraindicat\w*|not recommended|do not|never|instead|alternativ\w*|withhold)\b/i, about = false, useful = false;
+    left = left.split("\n").filter(function (ln) {
+      var h = /^\W*(overview|clinical features?|diagnosis|follow[- ]?up|treatment|drug treatment|immediate steps|management)\b\W*$/i.exec(ln);
+      if (h) { about = /^(?:overview|clinical|diagnosis|follow)/i.test(h[1]); return true; }
+      if (!ln.trim()) return true;
+      var note = /^The doses MaiK wrote below/.test(ln), drug = !note && drugNames(ln).length > 0, keep = note || !about || drug && no.test(ln); if (keep && drug) useful = true; return keep;
+    }).join("\n");
+    if (!useful) return "";
+    if (!DOSE_IN_TEXT.test(left.replace(/^The doses MaiK wrote below.*$/m, ""))) left = left.replace(/^The doses MaiK wrote below.*$/m, "");
+    var L1 = left.split("\n"), out = [];   // no heading with nothing under it
+    for (var i = L1.length - 1, full = false; i >= 0; i--) { if (/^#+ /.test(L1[i]) || /^\W*(?:overview|clinical features?|diagnosis|follow[- ]?up|treatment)\W*$/i.test(L1[i])) { if (full) out.push(L1[i]); full = false; } else { if (L1[i].trim()) full = true; out.push(L1[i]); } }
+    return out.reverse().join("\n").replace(/\n{3,}/g, "\n\n").trim();
   }
   /* Below a safety block, no line may recommend the drug it warns about or call the plan safe. */
   function dropFlagged(text, bad, dosed, only) {
@@ -2834,7 +2883,9 @@
     var no = /\b(?:avoid\w*|stop\w*|contraindicat\w*|not|never|risk\w*|toxic\w*|instead|worsen\w*|rais\w*|increas\w*|unsafe|interact\w*|monitor\w*|hold|withh\w*)\b/i, ok = /\b(?:safe|appropriate|adequate|acceptable|suitable|reasonable|no (?:significant )?interactions?)\b/i, fine = /\b(?:is|are) (?:generally |considered |relatively )?(?:safe|appropriate|adequate|acceptable|suitable|reasonable)\b/i;
     // "They are not contraindicated together" and a dose row for the drug stood under the block that forbids it (Mac replay 2026-12-19).
     var clash = /\b(?:not contraindicated|no (?:known )?contraindications?|(?:considered |generally |is )?compatible with (?:breast ?-?feeding|lactation|pregnancy))\b/i, against = /\b(?:avoid\w*|stop|contraindicat\w*|do not|never|hold|withhold)\b/i;
-    return String(text).split("\n").filter(function (ln) { return !clash.test(ln) && !(name.test(ln.replace(/-/g, "")) && DOSE_IN_TEXT.test(ln) && !against.test(ln)) && !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
+    // "Dose: 15-60 mg as needed" stood under "codeine: not recommended in breastfeeding" (2026-12-24): a dose row without a drug name is that drug's.
+    var bare = /^\W*(?:dos(?:e|es|age)|max\w*|usual|adults?|cough|pain|loading|maintenance|frequency)\b[^:]{0,25}:/i;
+    return String(text).split("\n").filter(function (ln) { return !clash.test(ln) && !(bare.test(ln) && !drugNames(ln).length && (DOSE_IN_TEXT.test(ln) || /:\W*$/.test(ln))) && !(name.test(ln.replace(/-/g, "")) && DOSE_IN_TEXT.test(ln) && !against.test(ln)) && !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
       .replace(/^(?:#+ .*|\*\*[^*\n]+\*\*:?)\s*\n+(?=#+ |$)/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   }
   /* -> Promise<passage[]>, never rejects. */
@@ -3314,6 +3365,36 @@
     { now: /\bnifedipine\b|\bdepin\b|\bnicardia\b/i, all: /\b(?:sublingual\w*|s\/l|sl|under (?:the )?tongue|bite and swallow|puncture\w*)\b/i, not: /\b(?:pregnan\w*|raynaud\w*|altitude|fissure|tocoly\w*|preterm)\b/i,
       say: "**No sublingual nifedipine: the fall in BP is unpredictable.**", from: [["hypertensive-emergency", /^do not give sublingual/i], ["hypertensive-emergency", /^rest in a quiet room/i], ["hypertensive-emergency", /^restart or intensify oral/i]] },
     // The model's own answers to these, read through the whole app, were wrong (2026-12-24): "Yes" to steroids before the biopsy, to injecting at the nerve, to steroids in mild pneumonia.
+    // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
+    // The third 30, 2026-12-24: magnesium in a myasthenic crisis was answered as eclampsia treatment.
+    { now: /\bmyasthen\w*/i, all: /\b(?:magnesium|mgso4|mag sulph\w*)\b/i, not: /\b(?:eclampsia|level|low magnesium|hypomagn\w*|lambert|eaton)\b/i,
+      say: "**Avoid IV magnesium in myasthenia: only if absolutely necessary, with close observation.**", from: [["myasthenic-crisis", /^avoid: telithromycin.*iv magnesium only if absolutely necessary/i]] },
+    { now: /\b(?:digoxin|lanoxin)\b/i, all: /^(?=[\s\S]*\b(?:furosemide|frusemide|lasix|torsemide|thiazides?|hydrochlorothiazide|hctz|chlorthalidone|metolazone|diuretics?)\b)(?=[\s\S]*(?:\b(?:k\+?|potassium)\s*(?:of|is|was|=|:)?\s*(?:[12](?:\.\d+)?|3(?:\.[0-4]\d*)?)(?![\d.])|\bhypokal|\blow potassium))/i,
+      say: "**Low potassium makes digoxin toxicity more likely. Check potassium, magnesium, kidney function and the digoxin level before more loop or thiazide diuretic.**", from: [["digoxin-toxicity", /can occur at lower levels with hypokalaemia/i]] },
+    { now: /\b(?:angle[- ]closure|closed[- ]angle|narrow[- ]angle)\b/i, all: /\b(?:atropine|homatropine|cyclopentolate|tropicamide|phenylephrine|mydriatic\w*|dilating|dilate|ipratropium)\b/i,
+      say: "**No atropine or other dilating drops in angle closure: they can bring on an attack.**", from: [["acute-angle-closure-glaucoma", /^precipitants: dim light, dilating drops/i]] },
+    { now: /\bkawasaki\b/i, all: /^(?=[\s\S]*\becho\w*)(?=[\s\S]*\b(?:wait\w*|before|after|until|first|delay)\b)/i,
+      say: "**Do not wait for the echo. If the clinical criteria are met, start IVIG and aspirin now.**", from: [["kawasaki-disease", /^do not wait for periungual peeling.*echocardiogram to start ivig/i]], kid: 1 },
+    { now: /\b(?:paracetamol|acetaminophen|pcm|crocin|dolo)\b/i, and: /\b(?:overdose|od|poison\w*|ingest\w*|tablets?)\b/i, all: /^(?=[\s\S]*\b(?:wait\w*|level|before)\b)(?=[\s\S]*\b(?:8|9|1\d|2[0-3]) ?(?:hrs?|hours?|h)\b)(?=[\s\S]*\b(?:nac|acetyl ?cysteine|antidote)\b)/i,
+      say: "**Do not wait for the level. At 8 hours or more after a potentially toxic dose, start acetylcysteine now.**", from: [["paracetamol-overdose", /^start acetylcysteine immediately, without waiting for the level/i]], kid: 1 },
+    { now: /\b(?:organophosph\w*|op poison\w*|opc)\b/i, all: /^(?=[\s\S]*\batropin\w*)(?=[\s\S]*\bpupils?\b)/i,
+      say: "**Do not stop atropine for dilated pupils while the chest is still wet. Titrate to a clear chest.**", from: [["organophosphate-poisoning", /^stopping atropine because of tachycardia or dilated pupils/i], ["organophosphate-poisoning", /^atropinisation targets:/i]], kid: 1 },
+    { now: /\b(?:wernicke\w*|alcoholi\w*|alcohol (?:withdrawal|dependen\w*|use))\b/i, all: /\b(?:dextrose|glucose|d ?25|d ?50|d ?10)\b[\s\S]*\b(?:first|before|or)\b|\bthiamine\b[\s\S]*\b(?:dextrose|glucose)\b/i,
+      say: "**Give thiamine before or with dextrose. Never delay glucose for hypoglycaemia.**", from: [["alcohol-withdrawal", /^thiamine and glucose can be given in any order or together/i]] },
+    { now: /\btamponade\b/i, all: /\b(?:furosemide|frusemide|lasix|torsemide|diuretics?|nitrates?|gtn|ntg|nitroglycerin\w*|vasodilators?)\b/i, not: /\b(?:uterine|balloon|bakri|oesophageal|esophageal|variceal)\b/i,
+      say: "**No diuretics or vasodilators in cardiac tamponade. It needs urgent echo-guided pericardiocentesis.**", from: [["acute-pericarditis", /^tamponade \(hypotension.*avoid diuretics and vasodilators/i]] },
+    { now: /\b(?:amitriptyline|tryptomer)\b/i, all: /\b(?:urinary retention|retention of urine|glaucoma)\b/i,
+      say: "**Avoid amitriptyline with urinary retention or glaucoma.**", from: [["migraine-prevention", /^amitriptyline: good with insomnia.*avoid with conduction disease, glaucoma or urinary retention/i]] },
+    { now: /\b(?:honey|shahad|shehad)\b/i, all: /\b(?:infant|newborn|neonat\w*|(?:[1-9]|1[01]) ?(?:months?|mths?|mahine)\b|(?:[1-9]|[1-4]\d) ?(?:weeks?|days?)[- ]old|under (?:1|one) year)\b/i, not: /\b(?:bee|sting|battery)\b/i,
+      say: "**No honey under 1 year of age: risk of botulism.**", from: [["acute-bronchitis", /never <1 year due to botulism/i]], kid: 1 },
+    { now: /\b(?:combined (?:pill|ocp?|oral|hormonal|contracept\w*)|coc|cocp|ocps?|chc|oestrogen|estrogen|ethinyl\w*)\b/i, all: /^(?![\s\S]*\b(?:without|no|nil) (?:any )?aura\b)(?=[\s\S]*\bmigraine\b)(?=[\s\S]*\baura\b)/i,
+      say: "**No combined hormonal contraception in migraine with aura.**", from: [["contraception", /migraine with aura is an absolute contraindication/i]] },
+    { now: /\b(?:phosphate enema|sodium phosphate|fleet enema|proctoclysis)\b/i, all: /\b(?:ckd|esrd|eskd|dialysis|renal failure|kidney (?:failure|disease)|e?gfr\D{0,6}(?:[1-5]?\d)\b)/i,
+      say: "**No sodium phosphate enema in kidney disease.**", from: [["constipation-in-children", /strictly avoid sodium phosphate enemas/i]], kid: 1 },
+    { now: /\bmeningitis\b|\btbm\b/i, all: /^(?=[\s\S]*(?:\b(?:tb|tubercul\w*) meningitis\b|\btbm\b))(?=[\s\S]*\b(?:steroids?|dexamethasone|prednisolone|corticosteroids?)\b)/i, not: /\b(?:dose|taper|bacterial|pneumococc\w*)\b/i,
+      say: "**Steroids are part of the treatment of TB meningitis.**", from: [["pulmonary-tuberculosis-international", /^tb meningitis: adjuvant dexamethasone/i]], kid: 1 },
+    { now: /\b(?:metoclopramide|perinorm|reglan|prochlorperazine|stemetil|levosulpiride)\b/i, all: /\bparkinson(?!\w*[- ]white)/i, not: /\b(?:caused|due to|induced|stop)\b/i,
+      say: "**Avoid metoclopramide, prochlorperazine and levosulpiride in Parkinson's disease: they block dopamine.**", from: [["parkinsons-disease", /^drug-induced parkinsonism: ask about/i]] },
     // 30 fresh questions through the whole app, 2026-12-24 evening: enalapril at 30 weeks was called safe, glucose was put before thiamine.
     { now: /\b(?:ace ?-?inhibitors?|acei|arbs?|\w+pril|\w+sartan)\b/i, all: /\b(?:pregnan\w*|trimester|antenatal|primi\w*|gestation)\b/i, not: /\b(?:not pregnan\w*|post ?partum|post ?natal|breast ?feed\w*|lactat\w*|delivered|after delivery|planning|contracepti\w*|nsaids?|ibuprofen|diclofenac)\b/i,
       say: "**No ACE inhibitor or ARB in pregnancy. For blood pressure, labetalol, nifedipine or methyldopa are the safe choices.**", from: [["chronic-hypertension-in-pregnancy", /strictly avoid acei\/arbs in pregnancy/i], ["chronic-hypertension-in-pregnancy", /^immediately discontinue ace inhibitors/i]] },
@@ -3322,7 +3403,7 @@
     { now: /\b(?:carbimazole|neomercazole|methimazole)\b/i, all: /^(?=[\s\S]*\b(?:pregnan\w*|first trimester|1st trimester)\b)(?=[\s\S]*\b(?:start|shuru|give|add|ok|can i)\b)/i, not: /\b(?:not pregnan\w*|second|third|2nd|3rd|1[4-9] ?(?:wks?|weeks?)|[23]\d ?(?:wks?|weeks?)|breast\w*|already on|taking)\b/i,
       say: "**Not carbimazole in the first trimester: use propylthiouracil (PTU). She needs a same-day endocrine and obstetric review.**", from: [["hyperthyroidism-graves", /^propylthiouracil \(PTU\) is second line/i], ["hyperthyroidism-graves", /^aim for stable euthyroidism before/i], ["hyperthyroidism-graves", /^same-day review/i]] },
     { now: /\b(?:lys\w*|thromboly\w*|alteplase|tenecteplase|tpa|rtpa)\b/i, all: /^(?=[\s\S]*\bstroke\b)(?=[\s\S]*\b(?:rivaroxaban|apixaban|dabigatran|edoxaban|doacs?|noacs?)\b)/i, not: /\b(?:stopped|last dose)\b[^.?]{0,16}\b(?:[3-9]|\d\d) days?\b|\bstemi\b|\bpulmonary\b/i,
-      say: "**No thrombolysis within 48 hours of a DOAC dose, unless drug-specific tests are normal.**", from: [["acute-ischaemic-stroke", /^coagulation exclusions:/i]] },
+      say: "**Not routinely. A DOAC within 48 hours is a case-by-case decision: weigh the benefit against the bleeding risk.**", from: [["acute-ischaemic-stroke", /^decide case by case, weighing benefit/i], ["acute-ischaemic-stroke", /^coagulation exclusions:/i]] },
     { now: /\b(?:gtn|ntg|nitro\w*|nitrates?|sorbitrate|isosorbide)\b/i, all: /\baortic stenosis\b|\bsevere as\b/i, not: /\bmild\b/i,
       say: "**Avoid nitrates in severe aortic stenosis: sudden low BP and collapse.**", from: [["aortic-stenosis", /^giving large doses of nitrates/i], ["acute-heart-failure", /avoid with severe aortic stenosis/i]] },
     { now: /\b(?:nsaids?|ibuprofen|brufen|diclofenac|indomethacin|naproxen)\b/i, all: /^(?=[\s\S]*\bpericarditi\w*)(?=[\s\S]*(?:\bpost[- ]?(?:mi|infarct\w*|stemi)\b|\bafter (?:an? )?(?:mi|heart attack|stemi|infarct\w*)\b|\bdressler\w*))/i,
@@ -4014,16 +4095,17 @@
     if (mo) return answerOnce(pkg, mopts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
     return loadProtocols().catch(function () { return []; }).then(function (L0) { if (!(opts && (opts.mode || opts.systemOverride))) pkg = readable(pkg, L0); return drugSafety(pkg, opts); }).then(function (s) { return s && s.cautious && s.cautious.length ? ownPage(s, pkg) : s; }).then(function (s) {
       // Our page already says no for this state, and what to give instead ("use PTU", "weekly chloroquine"): it stands alone, without the monograph's line or its strike-outs.
-      return s && s.just ? decisiveTop(pkg, opts).then(function (t) { return /^\*\*(?:No|Not|Avoid|Stop|Do not|Check first: the StewardMD page)\b/.test(t) && /\b(?:pregnan\w*|trimester|breast ?feed\w*|lactat\w*|liver|hepat\w*|cirrho\w*)\b/i.test(t) ? null : s; }) : s;
+      return s && s.just ? decisiveTop(pkg, opts).then(function (t) { return /^\*\*(?:No|Not|Avoid|Stop|Do not|Known|Halve|Check first: the StewardMD page)\b/.test(t) && (/\b(?:pregnan\w*|trimester|breast ?feed\w*|lactat\w*|liver|hepat\w*|cirrho\w*)\b/i.test(t)
+        || s.cautious.every(function (g) { return foldSp(t).indexOf(foldSp(g).split(/[^a-z]+/)[0]) >= 0; }) || !/^\*\*Check first/.test(t) && (s.contra || []).some(function (c) { return c.i.some(function (i) { return _conds[i].test(t); }); })) ? null : s; }) : s;
     }).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
     }).then(function (s) {
       if (!s) return answerPlain(pkg, opts, onDelta);
       if (onDelta) try { onDelta(s.text); } catch (e) {}
-      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + dropFlagged(t, s.bad, s.dosed, s.only)); }).then(function (r) {
+      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + underWarning(t, s)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
-        if (r && r.text) { var left = dropFlagged(r.text, s.bad, s.dosed, s.only); r.text = s.text + "\n\n" + (bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
+        if (r && r.text) { var left = underWarning(r.text, s); r.text = s.text + "\n\n" + (bare(left) && !bare(dropFlagged(r.text, s.bad, s.dosed, s.only)) ? "MaiK had nothing useful to add under this warning. Open the drug in the Drug Database for more.\n\nReference: StewardMD Drug Database." : bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
         return r;
       });
     });
@@ -4033,11 +4115,12 @@
   function ownPage(s, pkg) {
     return loadProtocols().then(function (L0) {
       var p = chatProtocol(pkg, L0), where = p && Object.keys(STATE_PAGE).filter(function (k) { return STATE_PAGE[k].test(p.title || "") || k === "in pregnancy" && p.population === "Pregnancy"; });
-      if (!p || !where.length) return s;
+      var ill = p ? p.title + " " + (p.aliases || []).join(" ") : "", mine = (s.contra || []).filter(function (c) { return p && c.i.some(function (i) { return _conds[i].test(ill); }); });
+      if (!p || !where.length && !mine.length) return s;
       return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
         var rows = ((d && d.drugs) || []).map(function (x) { return foldSp(x.name); }).join(" . "), own = s.cautious.filter(function (g) { return rows.indexOf(foldSp(g).split(/[^a-z]+/)[0]) >= 0; });
         if (!own.length) return s;
-        var left = String(s.text).split("\n").slice(1).filter(function (ln) { var m = /^- \*\*(.+?) (in (?:pregnancy|breastfeeding|liver disease)):\*\*/.exec(ln), g = m && drugNames(m[1])[0]; return !(m && where.indexOf(m[2]) >= 0 && g && own.indexOf(g.g) >= 0); });
+        var left = String(s.text).split("\n").slice(1).filter(function (ln) { var m = /^- \*\*(.+?) (in (?:pregnancy|breastfeeding|liver disease)):\*\*/.exec(ln), g = m && drugNames(m[1])[0]; return !(m && where.indexOf(m[2]) >= 0 && g && own.indexOf(g.g) >= 0) && !mine.some(function (c) { return own.indexOf(c.g) >= 0 && ln.indexOf(" is contraindicated in:** " + c.t.replace(/\.$/, "")) > 0; }); });
         return left.length ? { text: "**Check first: StewardMD drug safety**\n" + left.join("\n"), bad: s.bad.filter(function (g) { return own.indexOf(g) < 0; }), dosed: s.dosed, only: s.only, just: s.just } : null;
       });
     }).catch(function () { return s; });
@@ -6470,7 +6553,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

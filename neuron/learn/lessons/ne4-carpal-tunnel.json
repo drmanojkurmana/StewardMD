@@ -1,0 +1,173 @@
+{
+ "id": "ne4-carpal-tunnel",
+ "unit": "ne4",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Sensory slowing appears first in carpal tunnel; absent SNAP and small CMAP mean severe axonal loss."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Carpal tunnel on a trace",
+  "hi": "Trace पर carpal tunnel"
+ },
+ "idea": {
+  "en": "Median nerve slowing across the wrist with a normal ulnar nerve confirms carpal tunnel. Amplitudes tell how urgent it is.",
+  "hi": "सामान्य ulnar nerve के साथ कलाई पर median nerve का धीमापन carpal tunnel की पुष्टि करता है। Amplitude इसकी गंभीरता बताता है।"
+ },
+ "see": {
+  "diagram": "diagrams/ne4-carpal-tunnel.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Palm of a hand showing the median nerve compressed under the flexor retinaculum beside a spared ulnar nerve.",
+   "hi": "Flexor retinaculum के नीचे दबी median nerve और बची हुई ulnar nerve के साथ हथेली का दृश्य।"
+  },
+  "caption": {
+   "en": "Compare the median nerve directly against the ulnar nerve in the same hand. Only the median passes through the carpal tunnel.",
+   "hi": "उसी हाथ में median nerve की तुलना ulnar nerve से करें। Carpal tunnel से केवल median गुज़रती है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.435,
+    "y": 0.73,
+    "label": {
+     "en": "Carpal tunnel",
+     "hi": "Carpal tunnel"
+    },
+    "note": {
+     "en": "Tight roof compresses the median nerve, slowing sensory then motor fibres.",
+     "hi": "कसी छत median nerve को दबाती है, जिससे पहले sensory फिर motor fibres धीमे होते हैं।"
+    }
+   },
+   {
+    "x": 0.545,
+    "y": 0.28,
+    "label": {
+     "en": "Median digits",
+     "hi": "Median उँगलियाँ"
+    },
+    "note": {
+     "en": "Thumb, index, middle and radial ring finger tingle, especially at night.",
+     "hi": "अँगूठे, तर्जनी, मध्यमा और आधी अनामिका में रात को झुनझुनी।"
+    }
+   },
+   {
+    "x": 0.335,
+    "y": 0.6,
+    "label": {
+     "en": "Ulnar control",
+     "hi": "Ulnar तुलना"
+    },
+    "note": {
+     "en": "Travels outside the tunnel, so it stays normal in isolated CTS.",
+     "hi": "यह tunnel के बाहर से जाती है, इसलिए केवल CTS में सामान्य रहती है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Sensory fibres sit outside and react early to wrist pressure, so a prolonged median sensory peak latency shows up first.",
+    "hi": "Sensory fibres दबाव पर पहले असर दिखाते हैं, इसलिए पहले median sensory peak latency बढ़ती है।"
+   },
+   {
+    "en": "As compression worsens, the median motor distal latency stretches beyond 4.5 ms while forearm conduction stays normal.",
+    "hi": "दबाव बढ़ने पर median motor distal latency 4.5 ms से ऊपर चली जाती है, जबकि अग्रबाहु की speed सामान्य रहती है।"
+   },
+   {
+    "en": "In severe disease, axons die. The median SNAP disappears and the thenar CMAP shrinks, often just as night pain fades.",
+    "hi": "गंभीर बीमारी में axons मरते हैं। Median SNAP गायब हो जाता है और thenar CMAP छोटा हो जाता है, अक्सर तभी जब रात का दर्द कम होने लगता है।"
+   }
+  ],
+  "analogy": {
+   "en": "Like a garden hose pinched at the wrist: first the stream slows, then eventually the trickle stops.",
+   "hi": "जैसे कलाई पर पानी की पाइप दब जाए: पहले धार धीमी होती है, फिर धीरे-धीरे रुकने लगती है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Do not take fading pain as recovery when the base of the thumb looks flat. Check the amplitudes.",
+   "hi": "अँगूठे की जड़ चपटी होने पर दर्द कम होना ठीक होने का संकेत नहीं है। Amplitudes ज़रूर देखें।"
+  },
+  {
+   "en": "If both median and ulnar nerves are slow at the wrist, look for a generalised neuropathy or a cold hand.",
+   "hi": "अगर कलाई पर median और ulnar दोनों धीमी हों तो generalised neuropathy या ठंडे हाथ पर विचार करें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open patient n-02 (mild CTS) and patient n-03 (severe CTS) in Nerve Lab and compare the median SNAP and CMAP.",
+   "hi": "Nerve Lab में मरीज़ n-02 (हल्का CTS) और मरीज़ n-03 (गंभीर CTS) खोलें और दोनों के SNAP व CMAP की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "Long median latency, normal ulnar: carpal tunnel. Lost SNAP and small CMAP: severe axon loss.",
+  "hi": "लंबी median latency, सामान्य ulnar: carpal tunnel। गायब SNAP और छोटा CMAP: गंभीर axon loss।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Which nerve conduction finding usually appears FIRST in mild carpal tunnel syndrome?",
+    "hi": "हल्के carpal tunnel syndrome में सबसे पहले कौन सा बदलाव आता है?"
+   },
+   "o": [
+    {
+     "en": "Absent median motor CMAP",
+     "hi": "गायब median motor CMAP"
+    },
+    {
+     "en": "Slow forearm ulnar velocity",
+     "hi": "अग्रबाहु में धीमी ulnar speed"
+    },
+    {
+     "en": "Prolonged median sensory latency across the wrist",
+     "hi": "कलाई के पार बढ़ी हुई median sensory latency"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Sensory myelin suffers early under the flexor retinaculum before motor latencies prolong or amplitudes fall.",
+    "hi": "Flexor retinaculum के नीचे पहले sensory myelin प्रभावित होता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Why test the ulnar nerve in the same hand?",
+    "hi": "उसी हाथ में ulnar nerve क्यों जाँचते हैं?"
+   },
+   "o": [
+    {
+     "en": "As an internal control to rule out polyneuropathy or a cold hand",
+     "hi": "Polyneuropathy या ठंडे हाथ को अलग करने के लिए तुलना के रूप में"
+    },
+    {
+     "en": "Because the ulnar nerve runs inside the carpal tunnel",
+     "hi": "क्योंकि ulnar nerve carpal tunnel से गुज़रती है"
+    },
+    {
+     "en": "To test the C5 root",
+     "hi": "C5 root जाँचने के लिए"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The ulnar nerve bypasses the carpal tunnel, so a normal ulnar study proves the problem is focal at the median wrist.",
+    "hi": "Ulnar nerve carpal tunnel के बाहर रहती है, इसलिए सामान्य ulnar से स्थानीय median दबाव साबित होता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "nerve"
+ },
+ "glossary": [],
+ "sources": [
+  "Carpal Tunnel Syndrome. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+  "Chen S, et al. AANEM Normative Data Task Force. Muscle & Nerve 2016, https://pubmed.ncbi.nlm.nih.gov/27238640/"
+ ]
+}

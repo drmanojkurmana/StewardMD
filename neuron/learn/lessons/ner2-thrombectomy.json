@@ -1,0 +1,174 @@
+{
+ "id": "ner2-thrombectomy",
+ "unit": "ner2",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "<=6 h: NIHSS >=6, mRS 0-1, ASPECTS 3-10. 6-24 h: salvageable tissue (ASPECTS 3-5 only <80, no major swelling). Basilar <=24 h: NIHSS >=10, PC-ASPECTS >=6. Post-EVT BP not <140."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Mechanical thrombectomy: who goes and when",
+  "hi": "Mechanical thrombectomy: किसे और कब भेजें"
+ },
+ "idea": {
+  "en": "Anticoagulants and late arrival do not automatically block thrombectomy. Check the vessel, the clock and the core.",
+  "hi": "Anticoagulant और देरी अपने आप thrombectomy नहीं रोकते। नस, घड़ी और core देखें।"
+ },
+ "see": {
+  "diagram": "diagrams/ner2-thrombectomy.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Three-column decision table showing 0 to 6 h anterior LVO, 6 to 24 h anterior LVO and up to 24 h basilar occlusion.",
+   "hi": "तीन स्तंभ वाला निर्णय चित्र: 0 से 6 घंटे, 6 से 24 घंटे और 24 घंटे तक basilar।"
+  },
+  "caption": {
+   "en": "Keep BP at or below 180/105 after thrombectomy, and do not aim below 140 systolic.",
+   "hi": "Thrombectomy के बाद BP 180/105 से नीचे रखें, और ऊपर का 140 से नीचे न गिराएँ।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.175,
+    "y": 0.48,
+    "label": {
+     "en": "0 to 6 h",
+     "hi": "0 से 6 घंटे"
+    },
+    "note": {
+     "en": "NIHSS 6 or more, mRS 0 to 1, ASPECTS 3 to 10.",
+     "hi": "NIHSS 6 या ऊपर, mRS 0 से 1, ASPECTS 3 से 10।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.48,
+    "label": {
+     "en": "6 to 24 h",
+     "hi": "6 से 24 घंटे"
+    },
+    "note": {
+     "en": "Imaging must show salvageable tissue. ASPECTS 3 to 5 only if under 80 and no major swelling.",
+     "hi": "बचने लायक ऊतक दिखाने वाली imaging ज़रूरी। ASPECTS 3 से 5 केवल 80 से कम उम्र व बिना बड़ी सूजन में।"
+    }
+   },
+   {
+    "x": 0.825,
+    "y": 0.48,
+    "label": {
+     "en": "Basilar <=24 h",
+     "hi": "Basilar <=24 घंटे"
+    },
+    "note": {
+     "en": "NIHSS 10 or more and PC-ASPECTS 6 or more.",
+     "hi": "NIHSS 10 या ऊपर और PC-ASPECTS 6 या ऊपर।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "If a patient is eligible for both the clot drug and thrombectomy, give the clot drug and move straight to thrombectomy without waiting to see if they improve.",
+    "hi": "दोनों के योग्य होने पर थक्के की दवा दें और सुधार का इंतज़ार किए बिना सीधे thrombectomy पर भेजें।"
+   },
+   {
+    "en": "Warfarin with INR above 1.7 rules out the clot drug, and a DOAC within 48 hours makes it a case-by-case decision. Neither blocks mechanical thrombectomy.",
+    "hi": "Warfarin पर INR 1.7 से ऊपर हो तो थक्के की दवा मना है; 48 घंटे के अंदर DOAC लिया हो तो फैसला केस-दर-केस होता है। दोनों में से कोई thrombectomy नहीं रोकता।"
+   },
+   {
+    "en": "After successful reopening, dropping systolic BP below 140 mmHg is harmful. Keep BP at or below 180/105 for 24 hours.",
+    "hi": "सफलतापूर्वक खुलने के बाद ऊपर का BP 140 से नीचे लक्ष्य रखना नुकसानदेह है। 24 घंटे 180/105 से नीचे रखें।"
+   }
+  ],
+  "analogy": {
+   "en": "The clot drug softens the jam; thrombectomy physically pulls the cork out of the bottle.",
+   "hi": "थक्के की दवा जाम को नर्म करती है; thrombectomy कॉर्क को सीधे बाहर खींच लेती है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Never delay transfer to a thrombectomy hub for non-urgent tests.",
+   "hi": "गैर-ज़रूरी जाँचों के लिए thrombectomy केंद्र रेफ़र में देरी न करें।"
+  },
+  {
+   "en": "Remember the 6 to 24 h large-core rule applies only under age 80 with no major swelling.",
+   "hi": "6 से 24 घंटे का बड़ा core नियम केवल 80 से कम उम्र और बिना बड़ी सूजन पर लागू है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Compare patient 1 (early M1), patient 11 (warfarin M1), patient 14 (11 h mismatch) and patient 18 (ASPECTS 4).",
+   "hi": "मरीज़ 1, 11, 14 और 18 की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "Up to 6 h: NIHSS >=6, mRS 0-1, ASP 3-10. 6 to 24 h: mismatch. Basilar: <=24 h, NIHSS >=10, PC-ASP >=6. Post-EVT not <140.",
+  "hi": "6 घंटे तक: NIHSS >=6, mRS 0-1, ASP 3-10। 6 से 24 घंटे: mismatch। Basilar: <=24 घंटे, NIHSS >=10, PC-ASP >=6। खुलने के बाद <140 नहीं।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A 66-year-old on warfarin (INR 2.6), mRS 0, arrives 100 minutes after left M1 onset, NIHSS 18, ASPECTS 8. Best plan?",
+    "hi": "Warfarin (INR 2.6) वाले 66 वर्षीय मरीज़, mRS 0, बाईं M1 रुकावट के 100 मिनट बाद आए; NIHSS 18, ASPECTS 8। सही योजना?"
+   },
+   "o": [
+    {
+     "en": "No clot drug and no thrombectomy",
+     "hi": "न दवा, न thrombectomy"
+    },
+    {
+     "en": "No clot drug, straight to thrombectomy",
+     "hi": "थक्के की दवा नहीं, सीधे thrombectomy"
+    },
+    {
+     "en": "Give half-dose tenecteplase",
+     "hi": "आधी खुराक tenecteplase"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "INR above 1.7 rules out the clot drug, not thrombectomy.",
+    "hi": "INR 1.7 से ऊपर दवा रोकता है, thrombectomy नहीं।"
+   }
+  },
+  {
+   "q": {
+    "en": "After successful M1 thrombectomy, what systolic BP target should you avoid?",
+    "hi": "सफल M1 thrombectomy के बाद किस ऊपर के BP लक्ष्य से बचें?"
+   },
+   "o": [
+    {
+     "en": "155 mmHg",
+     "hi": "155 mmHg"
+    },
+    {
+     "en": "165 mmHg",
+     "hi": "165 mmHg"
+    },
+    {
+     "en": "Below 140 mmHg",
+     "hi": "140 mmHg से नीचे"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Targeting systolic BP below 140 mmHg after thrombectomy is harmful.",
+    "hi": "Thrombectomy के बाद 140 mmHg से नीचे का लक्ष्य नुकसानदेह है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "stroke"
+ },
+ "glossary": [],
+ "sources": [
+  "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. AHA/ASA, https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+  "Nogueira RG et al. DAWN Trial. NEJM 2018, https://pubmed.ncbi.nlm.nih.gov/29129157/",
+  "Albers GW et al. DEFUSE 3 Trial. NEJM 2018, https://pubmed.ncbi.nlm.nih.gov/29364767/"
+ ]
+}

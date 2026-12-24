@@ -22,6 +22,66 @@
    ]
   },
   {
+   "id": "ne2",
+   "title": {
+    "en": "Stroke: the first hours",
+    "hi": "स्ट्रोक: पहले घंटे"
+   },
+   "level": "mbbs",
+   "lessons": [
+    "ne2-time-is-brain",
+    "ne2-nihss",
+    "ne2-ct-first",
+    "ne2-clot-drug",
+    "ne2-bleed-first-hour"
+   ]
+  },
+  {
+   "id": "ne3",
+   "title": {
+    "en": "Seizures and EEG",
+    "hi": "दौरे और EEG"
+   },
+   "level": "mbbs",
+   "lessons": [
+    "ne3-seizure-or-not",
+    "ne3-what-eeg-shows",
+    "ne3-normal-eeg",
+    "ne3-artefacts",
+    "ne3-status-steps"
+   ]
+  },
+  {
+   "id": "ne4",
+   "title": {
+    "en": "Nerve and muscle",
+    "hi": "नर्व और मांसपेशी"
+   },
+   "level": "mbbs",
+   "lessons": [
+    "ne4-how-nerves-carry",
+    "ne4-axon-or-myelin",
+    "ne4-gbs-bedside",
+    "ne4-weak-by-evening",
+    "ne4-carpal-tunnel"
+   ]
+  },
+  {
+   "id": "ne5",
+   "title": {
+    "en": "Headache, infection, movement, memory and coma",
+    "hi": "सिरदर्द, संक्रमण, गति, स्मृति और कोमा"
+   },
+   "level": "mbbs",
+   "lessons": [
+    "ne5-red-flag-headache",
+    "ne5-meningitis-first-hour",
+    "ne5-parkinson-bedside",
+    "ne5-delirium-or-dementia",
+    "ne5-coma-first-look"
+   ]
+  },
+  {
    "id": "ner1",
    "title": {
     "en": "Finding the lesion: brainstem and plexus",
@@ -32,6 +92,58 @@
     "ner1-brainstem-rule",
     "ner1-gaze",
     "ner1-plexus-foot-drop"
+   ]
+  },
+  {
+   "id": "ner2",
+   "title": {
+    "en": "Stroke: harder decisions",
+    "hi": "स्ट्रोक: कठिन निर्णय"
+   },
+   "level": "resident",
+   "lessons": [
+    "ner2-aspects",
+    "ner2-thrombectomy",
+    "ner2-posterior"
+   ]
+  },
+  {
+   "id": "ner3",
+   "title": {
+    "en": "EEG on the ICU",
+    "hi": "ICU में EEG"
+   },
+   "level": "resident",
+   "lessons": [
+    "ner3-montages",
+    "ner3-periodic",
+    "ner3-icu-eeg"
+   ]
+  },
+  {
+   "id": "ner4",
+   "title": {
+    "en": "Reading nerve tests",
+    "hi": "Nerve जाँच पढ़ना"
+   },
+   "level": "resident",
+   "lessons": [
+    "ner4-conduction-block",
+    "ner4-rns",
+    "ner4-pitfalls"
+   ]
+  },
+  {
+   "id": "ner5",
+   "title": {
+    "en": "Harder presentations",
+    "hi": "कठिन प्रस्तुतियाँ"
+   },
+   "level": "resident",
+   "lessons": [
+    "ner5-encephalitis",
+    "ner5-hyperkinetic",
+    "ner5-rapid-dementia"
    ]
   }
  ],
@@ -216,6 +328,411 @@
     "Same root, different nerve: test both."
    ]
   },
+  "ne2-time-is-brain": {
+   "title": {
+    "en": "Time is brain: the first clock",
+    "hi": "समय ही दिमाग है: पहली घड़ी"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "The stroke clock starts at last known well. Check glucose before anything delays treatment.",
+    "hi": "स्ट्रोक की घड़ी अंतिम सामान्य समय से चलती है। किसी भी देरी से पहले शुगर जाँचें।"
+   },
+   "see": {
+    "diagram": "diagrams/ne2-time-is-brain.svg"
+   },
+   "test": {
+    "clinic": "stroke"
+   },
+   "verify": [
+    "Clock starts at last known well; capillary glucose is the one required test before the clot drug."
+   ]
+  },
+  "ne2-nihss": {
+   "title": {
+    "en": "Scoring NIHSS without blind spots",
+    "hi": "बिना चूक NIHSS गिनना"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "NIHSS tracks change over time and helps flag large clots. Remember what it misses: neglect, vision and balance.",
+    "hi": "NIHSS समय के साथ बदलाव मापता है और बड़े थक्के बताता है। यह neglect, दृष्टि और संतुलन कम पकड़ता है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne2-nihss.svg"
+   },
+   "test": {
+    "clinic": "stroke"
+   },
+   "verify": [
+    "Side is always the patient's own. Right-brain neglect and posterior signs score lower than left-brain aphasia."
+   ]
+  },
+  "ne2-ct-first": {
+   "title": {
+    "en": "Plain CT first: bleed or clot?",
+    "hi": "पहले सादा CT: खून या थक्का?"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Exam clues cannot separate a bleed from a clot. Do a plain CT immediately: white means blood, near-normal still allows a clot.",
+    "hi": "लक्षण अकेले खून और थक्के को अलग नहीं कर सकते। तुरंत सादा CT करें: सफ़ेद मतलब खून, लगभग सामान्य भी थक्का हो सकता है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne2-ct-first.svg"
+   },
+   "test": {
+    "clinic": "stroke"
+   },
+   "verify": [
+    "Plain CT excludes haemorrhage first; a normal CT never rules out an acute clot stroke."
+   ]
+  },
+  "ne2-clot-drug": {
+   "title": {
+    "en": "The clot drug: who gets it and what blocks it",
+    "hi": "थक्के की दवा: किसे दें, क्या रोकता है"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Give the clot drug for a disabling stroke inside 4.5 hours with no bleed and BP below 185/110. Know the hard stops and rescue steps.",
+    "hi": "बिना खून और BP 185/110 से नीचे 4.5 घंटे में गंभीर स्ट्रोक पर थक्के की दवा दें। पक्की मनाही और बचाव याद रखें।"
+   },
+   "see": {
+    "diagram": "diagrams/ne2-clot-drug.svg"
+   },
+   "test": {
+    "clinic": "stroke"
+   },
+   "verify": [
+    "Approved doses only: TNK 0.25 mg/kg max 25 mg; alteplase 0.9 mg/kg max 90 mg (10% bolus, rest 60 min); BP <185/110 before, <180/105 after; exclusions and bleeding/angioedema rescue."
+   ]
+  },
+  "ne2-bleed-first-hour": {
+   "title": {
+    "en": "Brain bleed: the first hour",
+    "hi": "दिमाग का रक्तस्राव: पहला घंटा"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Stop expansion early: secure the airway if needed, lower BP smoothly into range, reverse anticoagulants fast and call surgery when location demands it.",
+    "hi": "खून बढ़ना जल्दी रोकें: एयरवे सुरक्षित करें, BP धीरे सही सीमा में लाएँ, anticoagulant तुरंत उलटें और ज़रूरत पर सर्जरी बुलाएँ।"
+   },
+   "see": {
+    "diagram": "diagrams/ne2-bleed-first-hour.svg"
+   },
+   "test": {
+    "clinic": "stroke"
+   },
+   "verify": [
+    "SBP 140-220 -> target 130-140 in 30-60 min, never <130; >220 go slower; warfarin INR>=2 -> 4F-PCC + vitamin K 10 mg IV within 60 min; lobar 30-80 mL MIS 24-48 h; no routine seizure prophylaxis."
+   ]
+  },
+  "ne3-seizure-or-not": {
+   "title": {
+    "en": "Seizure, faint or mimic?",
+    "hi": "दौरा, बेहोशी या नकल?"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "A seizure is diagnosed by the eyewitness story first. The EEG helps classify it and never rules it out on its own.",
+    "hi": "दौरे की पहचान पहले चश्मदीद की कहानी से होती है। EEG उसका प्रकार बताने में मदद करता है और अकेले इसे खारिज नहीं करता।"
+   },
+   "see": {
+    "diagram": "diagrams/ne3-seizure-or-not.svg"
+   },
+   "test": {
+    "clinic": "eeg"
+   },
+   "verify": [
+    "History separates syncope, functional events and seizures; a normal interictal EEG never rules out epilepsy."
+   ]
+  },
+  "ne3-what-eeg-shows": {
+   "title": {
+    "en": "What an EEG actually records",
+    "hi": "EEG असल में क्या रिकॉर्ड करता है"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Scalp EEG measures the tiny voltage sum of millions of cortical neurons working together. It shows brain state and timing, rarely the exact cause.",
+    "hi": "scalp EEG लाखों cortical neurons के एक साथ काम करने का हल्का voltage जोड़ मापता है। यह दिमाग की स्थिति और समय बताता है, अक्सर सटीक कारण नहीं।"
+   },
+   "see": {
+    "diagram": "diagrams/ne3-what-eeg-shows.svg"
+   },
+   "test": {
+    "clinic": "eeg"
+   },
+   "verify": [
+    "Scalp EEG sums postsynaptic potentials from aligned cortical pyramidal neurons, not single action potentials."
+   ]
+  },
+  "ne3-normal-eeg": {
+   "title": {
+    "en": "Normal awake and asleep EEG",
+    "hi": "सामान्य जागते और सोते समय का EEG"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "You cannot spot abnormal waves until you know normal reactivity, sleep markers and hyperventilation build-up.",
+    "hi": "सामान्य reactivity, नींद के चिह्नों और hyperventilation build-up को जाने बिना आप असामान्य तरंगें नहीं पहचान सकते।"
+   },
+   "see": {
+    "diagram": "diagrams/ne3-normal-eeg.svg"
+   },
+   "test": {
+    "clinic": "eeg"
+   },
+   "verify": [
+    "Posterior dominant rhythm 8.5 to 12 Hz in adults; N2 markers are sleep spindles and K-complexes."
+   ]
+  },
+  "ne3-artefacts": {
+   "title": {
+    "en": "Common EEG artefacts",
+    "hi": "आम EEG artefacts"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Most scary waves on a routine trace come from the eyes, jaw, skin or loose paste rather than the brain.",
+    "hi": "सामान्य trace पर डरावनी दिखने वाली ज़्यादातर तरंगें दिमाग के बजाय आँखों, जबड़े, त्वचा या ढीले paste से आती हैं।"
+   },
+   "see": {
+    "diagram": "diagrams/ne3-artefacts.svg"
+   },
+   "test": {
+    "clinic": "eeg"
+   },
+   "verify": [
+    "Blinks, muscle, electrode pop, sweat and ECG are the commonest non-cerebral look-alikes."
+   ]
+  },
+  "ne3-status-steps": {
+   "title": {
+    "en": "Convulsive status epilepticus: the sequence",
+    "hi": "Convulsive status epilepticus: सही क्रम"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "A convulsion lasting five minutes or more is an emergency. Work to the clock: stabilise, benzodiazepine, second-line IV drug, then anaesthesia with EEG.",
+    "hi": "पाँच मिनट या उससे ज़्यादा चलने वाला दौरा आपात स्थिति है। घड़ी देखकर काम करें: स्थिर करें, benzodiazepine, दूसरी लाइन की IV दवा, फिर EEG के साथ एनेस्थीसिया।"
+   },
+   "see": {
+    "diagram": "diagrams/ne3-status-steps.svg"
+   },
+   "test": {
+    "clinic": "eeg"
+   },
+   "verify": [
+    "Stages follow AES 2016 and NICE NG217 timeline; no drug doses included per Neûron rule."
+   ]
+  },
+  "ne4-how-nerves-carry": {
+   "title": {
+    "en": "How nerves carry a signal",
+    "hi": "नर्व संकेत कैसे ले जाती है"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Wave height counts living fibres. Time and speed tell how well the myelin jacket works.",
+    "hi": "Wave की ऊँचाई जीवित fibres की गिनती बताती है। समय और speed बताते हैं कि myelin की परत कैसी है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne4-how-nerves-carry.svg"
+   },
+   "test": {
+    "clinic": "nerve"
+   },
+   "verify": [
+    "Amplitude counts living fibres; latency and speed reflect myelin and temperature."
+   ]
+  },
+  "ne4-axon-or-myelin": {
+   "title": {
+    "en": "Axon loss or myelin loss",
+    "hi": "Axon loss या myelin loss"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Small wave with normal speed means axonal loss. Slow wave with long latency means myelin loss.",
+    "hi": "सामान्य speed के साथ छोटी wave का मतलब axonal loss है। लंबी latency और धीमी speed का मतलब myelin loss है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne4-axon-or-myelin.svg"
+   },
+   "test": {
+    "clinic": "nerve"
+   },
+   "verify": [
+    "Axonal loss drops amplitude with near-normal speed; demyelination slows speed and prolongs latency."
+   ]
+  },
+  "ne4-gbs-bedside": {
+   "title": {
+    "en": "GBS at the bedside",
+    "hi": "बेडसाइड पर GBS"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Climbing symmetrical weakness with lost jerks is Guillain-Barré until proven otherwise. Watch breathing before oxygen drops.",
+    "hi": "तेज़ी से चढ़ती सममित कमज़ोरी और गायब jerk, गलत साबित होने तक Guillain-Barré है। ऑक्सीजन गिरने से पहले साँस पर नज़र रखें।"
+   },
+   "see": {
+    "diagram": "diagrams/ne4-gbs-bedside.svg"
+   },
+   "test": {
+    "clinic": "nerve"
+   },
+   "verify": [
+    "Ascending weakness with lost jerks: watch breathing early (20/30/40 rule); early NCS and CSF can be normal."
+   ]
+  },
+  "ne4-weak-by-evening": {
+   "title": {
+    "en": "Weak by evening",
+    "hi": "शाम तक कमज़ोरी"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Strength that fades with use and returns with rest points to the neuromuscular junction, especially when pupils and jerks stay normal.",
+    "hi": "काम के साथ घटती और आराम से लौटती ताकत neuromuscular junction की गड़बड़ी बताती है, ख़ासकर जब पुतलियाँ और jerk सामान्य हों।"
+   },
+   "see": {
+    "diagram": "diagrams/ne4-weak-by-evening.svg"
+   },
+   "test": {
+    "clinic": "nerve"
+   },
+   "verify": [
+    "Fatigable weakness that spares pupils and jerks points to postsynaptic neuromuscular junction disease."
+   ]
+  },
+  "ne4-carpal-tunnel": {
+   "title": {
+    "en": "Carpal tunnel on a trace",
+    "hi": "Trace पर carpal tunnel"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Median nerve slowing across the wrist with a normal ulnar nerve confirms carpal tunnel. Amplitudes tell how urgent it is.",
+    "hi": "सामान्य ulnar nerve के साथ कलाई पर median nerve का धीमापन carpal tunnel की पुष्टि करता है। Amplitude इसकी गंभीरता बताता है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne4-carpal-tunnel.svg"
+   },
+   "test": {
+    "clinic": "nerve"
+   },
+   "verify": [
+    "Sensory slowing appears first in carpal tunnel; absent SNAP and small CMAP mean severe axonal loss."
+   ]
+  },
+  "ne5-red-flag-headache": {
+   "title": {
+    "en": "Red flags in headache",
+    "hi": "सिरदर्द में ख़तरे के संकेत"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Most headaches are primary and benign. Ask five quick questions first so you do not miss the dangerous ones.",
+    "hi": "ज़्यादातर सिरदर्द सामान्य होते हैं। पहले पाँच तेज़ सवाल पूछें ताकि ख़तरनाक कारण न छूटें।"
+   },
+   "see": {
+    "diagram": "diagrams/ne5-red-flag-headache.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Thunderclap headache reaches peak within 5 minutes and needs urgent CT.",
+    "Fever, neck stiffness, new focal signs, papilloedema or new headache over 50 are red flags."
+   ]
+  },
+  "ne5-meningitis-first-hour": {
+   "title": {
+    "en": "Bacterial meningitis: the first hour",
+    "hi": "Bacterial meningitis: पहला घंटा"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Suspected bacterial meningitis is a race. Take blood cultures and start IV antibiotics within the first hour; never wait for CT or LP.",
+    "hi": "Bacterial meningitis के संदेह में समय बचाएँ। Blood culture लें और पहले घंटे में IV antibiotics शुरू करें; CT या LP का इंतज़ार न करें।"
+   },
+   "see": {
+    "diagram": "diagrams/ne5-meningitis-first-hour.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Take blood cultures and give IV antibiotics within 1 hour; never let CT or LP delay treatment.",
+    "CT before LP only for focal deficit, new seizures, GCS below 10 or falling fast, abnormal pupils, severe immunocompromise or papilloedema."
+   ]
+  },
+  "ne5-parkinson-bedside": {
+   "title": {
+    "en": "Parkinsonism at the bedside",
+    "hi": "बिस्तर के पास parkinsonism की पहचान"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "No slowness, no parkinsonism. Bradykinesia must be present before tremor or stiffness counts.",
+    "hi": "धीमापन नहीं तो parkinsonism नहीं। Bradykinesia मिले, तभी कंपन या अकड़न को गिनें।"
+   },
+   "see": {
+    "diagram": "diagrams/ne5-parkinson-bedside.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Bradykinesia is required for parkinsonism, plus rest tremor or rigidity.",
+    "Idiopathic PD starts asymmetrically and responds well to levodopa."
+   ]
+  },
+  "ne5-delirium-or-dementia": {
+   "title": {
+    "en": "Delirium or dementia?",
+    "hi": "Delirium या dementia?"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Delirium is a sudden medical emergency that swings over hours. Dementia builds slowly over months to years.",
+    "hi": "Delirium अचानक आने वाली आपात स्थिति है जो घंटों में बदलती रहती है। Dementia महीनों से सालों में धीरे-धीरे बढ़ता है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne5-delirium-or-dementia.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Delirium starts over hours to days with fluctuating attention; dementia progresses over months to years.",
+    "Always ask a family member or carer for the patient's baseline."
+   ]
+  },
+  "ne5-coma-first-look": {
+   "title": {
+    "en": "First look at a comatose patient",
+    "hi": "बेहोश (coma) मरीज़ पर पहली नज़र"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Protect the airway and check the blood glucose first. Then let GCS, pupils and limb response tell you whether the problem is structural or diffuse.",
+    "hi": "पहले airway और blood glucose देखें। फिर GCS, पुतलियाँ और हाथ-पैर की प्रतिक्रिया से पता करें कि समस्या एक जगह की है या पूरे दिमाग की।"
+   },
+   "see": {
+    "diagram": "diagrams/ne5-coma-first-look.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Always check airway, breathing, circulation and bedside glucose first.",
+    "Record GCS as E, V, M components, never only the total; check pupils for symmetry and light reflex."
+   ]
+  },
   "ner1-brainstem-rule": {
    "title": {
     "en": "Crossed signs place the brainstem",
@@ -274,6 +791,249 @@
    },
    "verify": [
     "Foot drop: test inversion and hip abduction. Weak means L5."
+   ]
+  },
+  "ner2-aspects": {
+   "title": {
+    "en": "ASPECTS and late-window imaging",
+    "hi": "ASPECTS और देर से आने पर imaging"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Start at 10 and subtract 1 for each early-change MCA zone. A low score no longer shuts the door automatically.",
+    "hi": "10 से शुरू कर हर प्रभावित MCA क्षेत्र के लिए 1 घटाएँ। कम स्कोर अब दरवाज़ा अपने आप बंद नहीं करता।"
+   },
+   "see": {
+    "diagram": "diagrams/ner2-aspects.svg"
+   },
+   "test": {
+    "clinic": "stroke"
+   },
+   "verify": [
+    "10 MCA zones; subtract 1 per early change. Large core ASPECTS 3-5 qualifies up to 24 h if under 80 with no major swelling."
+   ]
+  },
+  "ner2-thrombectomy": {
+   "title": {
+    "en": "Mechanical thrombectomy: who goes and when",
+    "hi": "Mechanical thrombectomy: किसे और कब भेजें"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Anticoagulants and late arrival do not automatically block thrombectomy. Check the vessel, the clock and the core.",
+    "hi": "Anticoagulant और देरी अपने आप thrombectomy नहीं रोकते। नस, घड़ी और core देखें।"
+   },
+   "see": {
+    "diagram": "diagrams/ner2-thrombectomy.svg"
+   },
+   "test": {
+    "clinic": "stroke"
+   },
+   "verify": [
+    "<=6 h: NIHSS >=6, mRS 0-1, ASPECTS 3-10. 6-24 h: salvageable tissue (ASPECTS 3-5 only <80, no major swelling). Basilar <=24 h: NIHSS >=10, PC-ASPECTS >=6. Post-EVT BP not <140."
+   ]
+  },
+  "ner2-posterior": {
+   "title": {
+    "en": "Posterior circulation traps",
+    "hi": "पिछले परिसंचरण के फंदे"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Vertigo with hoarseness, choking, ataxia or fluctuating drowsiness is a brainstem emergency until proven otherwise.",
+    "hi": "चक्कर के साथ बैठी आवाज़, खाँसी, ataxia या घटती-बढ़ती सजगता तब तक brainstem आपातकाल है जब तक नकार न दिया जाए।"
+   },
+   "see": {
+    "diagram": "diagrams/ner2-posterior.svg"
+   },
+   "test": {
+    "clinic": "stroke"
+   },
+   "verify": [
+    "Posterior strokes hide on NIHSS and plain CT. Basilar <=24 h with NIHSS >=10 and PC-ASPECTS >=6 qualifies for thrombectomy. Cerebellar bleeds or swelling need urgent neurosurgery."
+   ]
+  },
+  "ner3-montages": {
+   "title": {
+    "en": "Montages and phase reversal",
+    "hi": "Montages और phase reversal"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "A montage is a different camera angle on the same recording. Flip between bipolar and average views to prove both location and field.",
+    "hi": "montage एक ही रिकॉर्डिंग को देखने का अलग कोण है। जगह और फैलाव साबित करने के लिए bipolar व average दोनों देखें।"
+   },
+   "see": {
+    "diagram": "diagrams/ner3-montages.svg"
+   },
+   "test": {
+    "clinic": "eeg"
+   },
+   "verify": [
+    "Bipolar phase reversal locates the negative peak; referential/average montages show the true amplitude and field."
+   ]
+  },
+  "ner3-periodic": {
+   "title": {
+    "en": "Periodic discharges and the ICU continuum",
+    "hi": "Periodic discharges और ICU continuum"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "ACNS 2021 splits repeating patterns by where they sit (lateralised or generalised) and how fast or evolving they run.",
+    "hi": "ACNS 2021 दोहराते patterns को उनकी जगह (lateralised या generalised) और गति या बदलाव के आधार पर बाँटता है।"
+   },
+   "see": {
+    "diagram": "diagrams/ner3-periodic.svg"
+   },
+   "test": {
+    "clinic": "eeg"
+   },
+   "verify": [
+    "Uses facts of ACNS 2021 critical care terminology in original wording; cites Hirsch et al., PMID 33475321."
+   ]
+  },
+  "ner3-icu-eeg": {
+   "title": {
+    "en": "Reading EEG in the ICU",
+    "hi": "ICU में EEG पढ़ना"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "Never judge coma outcome from one snapshot. Check sedation, temperature and technical settings before calling suppression, burst suppression or alpha coma.",
+    "hi": "एक छोटे snapshot से कोमा का नतीजा कभी तय न करें। suppression, burst suppression या alpha coma कहने से पहले दवा, तापमान और सेटिंग्स जांचें।"
+   },
+   "see": {
+    "diagram": "diagrams/ner3-icu-eeg.svg"
+   },
+   "test": {
+    "clinic": "eeg"
+   },
+   "verify": [
+    "Covers NCSE, burst suppression, alpha coma, drug beta and ECI caveat (brain death is not judged from one trace)."
+   ]
+  },
+  "ner4-conduction-block": {
+   "title": {
+    "en": "Conduction block or dispersion",
+    "hi": "Conduction block या dispersion"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "A sharp proximal drop with a narrow wave is conduction block. A fall with a stretched, wide wave is temporal dispersion.",
+    "hi": "संकरी wave के साथ तेज़ proximal गिरावट conduction block है। चौड़ी फैली हुई wave के साथ गिरावट temporal dispersion है।"
+   },
+   "see": {
+    "diagram": "diagrams/ner4-conduction-block.svg"
+   },
+   "test": {
+    "clinic": "nerve"
+   },
+   "verify": [
+    "Conduction block drops proximal amplitude and area with little duration spread; dispersion widens duration."
+   ]
+  },
+  "ner4-rns": {
+   "title": {
+    "en": "Repetitive nerve stimulation",
+    "hi": "Repetitive nerve stimulation"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Low-frequency decrement shows a broken junction. Resting amplitude and post-exercise jump tell presynaptic from postsynaptic.",
+    "hi": "धीमी आवृत्ति पर decrement कमज़ोर junction दिखाता है। आराम का amplitude और कसरत के बाद उछाल presynaptic और postsynaptic को अलग करते हैं।"
+   },
+   "see": {
+    "diagram": "diagrams/ner4-rns.svg"
+   },
+   "test": {
+    "clinic": "nerve"
+   },
+   "verify": [
+    "Low-frequency decrement in MG and LEMS; very low resting CMAP with sharp post-exercise increment marks LEMS."
+   ]
+  },
+  "ner4-pitfalls": {
+   "title": {
+    "en": "Cold limbs and hidden wires",
+    "hi": "ठंडे हाथ और छिपे तार"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Before calling a nerve study abnormal, rule out a cold limb and anomalous forearm crossovers.",
+    "hi": "किसी nerve जाँच को खराब घोषित करने से पहले ठंडे अंग और सामान्य जन्मजात जोड़ को अलग करें।"
+   },
+   "see": {
+    "diagram": "diagrams/ner4-pitfalls.svg"
+   },
+   "test": {
+    "clinic": "nerve"
+   },
+   "verify": [
+    "Cold hands prolong latencies and enlarge/widen waves; Martin-Gruber causes median elbow>wrist and ulnar wrist>elbow."
+   ]
+  },
+  "ner5-encephalitis": {
+   "title": {
+    "en": "Encephalitis: viral and autoimmune",
+    "hi": "Encephalitis: viral और autoimmune"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Fever plus lasting change in mind, speech or seizures points to the brain parenchyma. Start antiviral cover early and think autoimmune if clues fit.",
+    "hi": "बुखार के साथ दिमाग, बोली या दौरे में टिकाऊ बदलाव दिमाग के अंदर की सूजन दर्शाता है। Antiviral जल्दी शुरू करें और लक्षण मिलें तो autoimmune भी सोचें।"
+   },
+   "see": {
+    "diagram": "diagrams/ner5-encephalitis.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Fever with altered behaviour or seizures for 24 hours or more points to encephalitis.",
+    "Start IV aciclovir early on suspicion; watch for autoimmune mimics and post-HSV relapse."
+   ]
+  },
+  "ner5-hyperkinetic": {
+   "title": {
+    "en": "Sorting hyperkinetic movements",
+    "hi": "ज़्यादा होने वाली असामान्य गतियों (hyperkinetic) की पहचान"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Name the movement you see before guessing the disease. Rhythm, speed, flow and suppressibility separate the five main types.",
+    "hi": "बीमारी का अंदाज़ा लगाने से पहले देखी गई गति का नाम तय करें। लय, रफ़्तार, प्रवाह और रोकने की क्षमता पाँच मुख्य प्रकार अलग करती है।"
+   },
+   "see": {
+    "diagram": "diagrams/ner5-hyperkinetic.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Classify hyperkinetic movement by phenomenology first: tremor, chorea, dystonia, myoclonus or tics.",
+    "Always check drugs, thyroid, glucose and Wilson disease in young patients."
+   ]
+  },
+  "ner5-rapid-dementia": {
+   "title": {
+    "en": "Rapidly progressive dementia",
+    "hi": "तेज़ी से बढ़ने वाला dementia"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Memory and thinking falling apart over weeks to months is a workup emergency. Rule out treatable autoimmune, infectious and metabolic mimics before calling it prion disease.",
+    "hi": "हफ़्तों से महीनों में याददाश्त और समझ गिरना गंभीर जाँच की स्थिति है। Prion बीमारी मानने से पहले ठीक हो सकने वाले autoimmune, संक्रमण और metabolic कारण खारिज करें।"
+   },
+   "see": {
+    "diagram": "diagrams/ner5-rapid-dementia.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Rapidly progressive dementia develops over weeks to months; always hunt reversible causes before diagnosing CJD.",
+    "Classic sporadic CJD combines rapid decline with myoclonus, cerebellar/visual, pyramidal/extrapyramidal signs or akinetic mutism."
    ]
   }
  }
