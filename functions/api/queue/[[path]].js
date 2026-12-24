@@ -6744,8 +6744,8 @@ export async function onRequest(context) {
         if (want && String(cb.confirm || "") !== PP.CONFIRM_TEXT) return json({ ok: false, error: "confirm_required", message: "Type the confirmation to publish: " + PP.CONFIRM_TEXT + " Nothing was saved." }, 422, request);
         if (want && !curPage.slug) return json({ ok: false, error: "slug_required", message: "Save a page address before publishing. Nothing was saved." }, 422, request);
         if (want === curPage.published) return json(Object.assign(view(curPage), { changed: [] }), 200, request);
-        const r = await ORG.savePublicPage(env, orgId, Object.assign({}, curPage, { published: want }), actor.id, want ? "org:public_page_publish" : "org:public_page_unpublish");
-        if (!r.ok) return json({ ok: false, error: r.error, message: "That page address is taken by another clinic. Nothing was saved." }, 409, request);
+        const r = await ORG.savePublicPage(env, orgId, Object.assign({}, curPage, { published: want }), actor.id, want ? "org:public_page_publish" : "org:public_page_unpublish", curPage);
+        if (!r.ok) return json({ ok: false, error: r.error, message: r.error === "conflict" ? "Someone else changed this page while you were editing. Close it, open it again and retry. Nothing was saved." : "That page address is taken by another clinic. Nothing was saved." }, 409, request);
         const back = PP.normalizePublicPage(r.org && r.org.publicPage);
         if (back.published !== want) return json({ ok: false, error: "not_saved", message: "The page did not read back as sent, so do not rely on it. Try again." }, 502, request);
         return json(Object.assign(view(back), { changed: ["published"] }), 200, request);
@@ -6754,8 +6754,8 @@ export async function onRequest(context) {
       if (!chk.ok) return json({ ok: false, error: "invalid_public_page", errors: chk.errors, message: "Nothing was saved. " + Object.values(chk.errors).join(" ") }, 422, request);
       const value = Object.assign({}, chk.value, { published: curPage.published });
       if (JSON.stringify(value) === JSON.stringify(curPage)) return json(Object.assign(view(curPage), { changed: [] }), 200, request);
-      const r = await ORG.savePublicPage(env, orgId, value, actor.id, "org:public_page");
-      if (!r.ok) return json({ ok: false, error: r.error, message: r.error === "slug_taken" ? "That page address is taken by another clinic. Nothing was saved." : "Nothing was saved." }, r.error === "slug_taken" ? 409 : 422, request);
+      const r = await ORG.savePublicPage(env, orgId, value, actor.id, "org:public_page", curPage);
+      if (!r.ok) return json({ ok: false, error: r.error, message: r.error === "slug_taken" ? "That page address is taken by another clinic. Nothing was saved." : r.error === "conflict" ? "Someone else changed this page while you were editing. Close it, open it again and retry. Nothing was saved." : "Nothing was saved." }, r.error === "slug_taken" || r.error === "conflict" ? 409 : 422, request);
       const back = PP.normalizePublicPage(r.org && r.org.publicPage);
       if (back.slug !== value.slug || back.name !== value.name) return json({ ok: false, error: "not_saved", message: "The page did not read back as sent, so do not rely on it. Try again." }, 502, request);
       return json(Object.assign(view(back), { changed: ["publicPage"] }), 200, request);

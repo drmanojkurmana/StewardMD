@@ -154,3 +154,13 @@ test("publishing switched off: nothing can be published and a published page is 
   assert.equal(waNumber("98765 43210"), "919876543210"); assert.equal(waNumber("+91 98765 43210"), "919876543210"); assert.equal(waNumber("098765 43210"), "919876543210");
   assert.ok(!renderPublicPage({ name: "A", phone: "0891 2345678" }).includes("wa.me"));
 });
+
+test("two admins saving different addresses at once: one wins, the other is told, no address is left orphaned", async () => {
+  H.seed();
+  await save("org-a", OWNER_A, Object.assign({}, PAGE, { slug: "old-clinic" }));
+  const r = await Promise.all(["clinic-one", "clinic-two"].map((slug) => save("org-a", OWNER_A, Object.assign({}, PAGE, { slug }))));
+  assert.deepEqual(r.map((x) => x.__status).sort(), [200, 409]);
+  const kept = [...docs.keys()].filter((k) => k.startsWith("q_public_slugs/"));
+  assert.equal(kept.length, 1, kept.join());
+  assert.equal(kept[0], "q_public_slugs/" + docs.get("q_orgs/org-a").fields.publicPage.slug);
+});

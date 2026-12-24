@@ -219,11 +219,17 @@ export async function publicSlugOwner(env, slug) {
   const d = await fsGet(env, "q_public_slugs/" + sanitize(slug));
   return d && d.fields && d.fields.orgId ? String(d.fields.orgId) : "";
 }
-export async function savePublicPage(env, orgId, value, actorId, action) {
+/* expected: the page the caller read. The commit is guarded by the org's read version, so two saves at once
+ * cannot each reserve an address (one would stay taken forever) or overwrite each other. */
+export async function savePublicPage(env, orgId, value, actorId, action, expected) {
   const cur = await getOrg(env, orgId); if (!cur) return { ok: false, error: "org_not_found" };
+  const doc = await fsGet(env, "q_orgs/" + sanitize(cur.id));
+  const page = (v) => JSON.stringify(M.org(Object.assign({}, cur, { publicPage: v })).publicPage);
+  if (!doc || page(doc.fields.publicPage) !== page(expected)) return { ok: false, error: "conflict" };
+  Object.assign(cur, M.org(Object.assign({ id: cur.id }, doc.fields)));
   const before = (cur.publicPage && cur.publicPage.slug) || "";
   const after = (value && value.slug) || "";
-  const writes = [wUpdate(env, "q_orgs/" + sanitize(orgId), M.org(Object.assign({}, cur, { publicPage: value })))];
+  const writes = [wUpdate(env, "q_orgs/" + sanitize(orgId), M.org(Object.assign({}, cur, { publicPage: value })), { updateTime: doc.updateTime })];
   if (after && after !== before) {
     const owner = await publicSlugOwner(env, after);
     if (owner && owner !== String(orgId)) return { ok: false, error: "slug_taken" };
@@ -243,8 +249,9 @@ export async function savePublicPage(env, orgId, value, actorId, action) {
   try {
     await appendOrgAudit(env, { ts: now(), hospitalId: String(orgId), ticketId: "", actor: String(actorId || ""), action: action || "org:public_page", meta: JSON.stringify({ slug: after, published: value && value.published === true }).slice(0, 200) }, writes);
   } catch (e) {
-    if (e && e.code === "precondition") return { ok: false, error: "slug_taken" };
-    throw e;
+    if (!e || e.code !== "precondition") throw e;
+    const owner = after ? await publicSlugOwner(env, after) : "";
+    return { ok: false, error: owner && owner !== String(orgId) ? "slug_taken" : "conflict" };
   }
   return { ok: true, org: await getOrg(env, orgId) };
 }
