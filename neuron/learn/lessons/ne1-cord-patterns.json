@@ -1,0 +1,187 @@
+{
+ "id": "ne1-cord-patterns",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Vibration kept with pain and power lost: the front of the cord."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Four patterns of a cord lesion",
+  "hi": "Cord लीज़न के चार नमूने"
+ },
+ "idea": {
+  "en": "A level on the trunk means the cord. What is lost and what is kept tells you which part of it.",
+  "hi": "धड़ पर level का मतलब cord है। क्या गया और क्या बचा, इससे पता चलता है कि कौन सा भाग।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-cord-patterns.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Four cross-sections of the cord with half, front, centre, and back and sides marked red.",
+   "hi": "Cord के चार काट: आधा, अगला, बीच, और पिछला व बगल का भाग लाल।"
+  },
+  "caption": {
+   "en": "Half, front, centre, back and sides. Each keeps something different.",
+   "hi": "आधा, आगे, बीच, पीछे और बगल। हर एक में कुछ अलग बचता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.25,
+    "y": 0.25,
+    "label": {
+     "en": "Half",
+     "hi": "आधा"
+    },
+    "note": {
+     "en": "Power and vibration lost on the same side, pain on the other.",
+     "hi": "उसी ओर ताकत और कंपन गए, दूसरी ओर दर्द।"
+    }
+   },
+   {
+    "x": 0.75,
+    "y": 0.25,
+    "label": {
+     "en": "Front",
+     "hi": "आगे"
+    },
+    "note": {
+     "en": "Power and pain lost on both sides. Vibration kept.",
+     "hi": "दोनों ओर ताकत और दर्द गए। कंपन बचा।"
+    }
+   },
+   {
+    "x": 0.25,
+    "y": 0.75,
+    "label": {
+     "en": "Centre",
+     "hi": "बीच"
+    },
+    "note": {
+     "en": "Pain lost over a band on both sides. Hands waste.",
+     "hi": "दोनों ओर एक पट्टी में दर्द गया। हाथ सूखते हैं।"
+    }
+   },
+   {
+    "x": 0.75,
+    "y": 0.75,
+    "label": {
+     "en": "Back and sides",
+     "hi": "पीछे और बगल"
+    },
+    "note": {
+     "en": "Vibration lost, legs stiff. Think of vitamin B12.",
+     "hi": "कंपन गया, पैर अकड़े। Vitamin B12 सोचें।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Draw the section in your head and ask three things: power, pain, vibration.",
+    "hi": "मन में काट बनाएँ और तीन बातें पूछें: ताकत, दर्द, कंपन।"
+   },
+   {
+    "en": "A complete lesion takes all three below one line, and the bladder too.",
+    "hi": "पूरा लीज़न एक रेखा के नीचे तीनों ले जाता है, और मूत्राशय भी।"
+   },
+   {
+    "en": "In the first days the legs may be floppy with no jerks and no plantar response. This is spinal shock. Stiffness and brisk jerks come later.",
+    "hi": "पहले दिनों में पैर ढीले हो सकते हैं, jerk और plantar जवाब नहीं। यह spinal shock है। अकड़न और तेज़ jerk बाद में आते हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "The cord is a cable with three kinds of wire. See which wires are dead and you know where the knife went in.",
+   "hi": "Cord तीन तरह के तारों वाली केबल है। देखें कौन से तार बंद हैं, तो पता चल जाएगा चाकू कहाँ लगा।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Floppy legs with a level on the trunk are a cord emergency, not Guillain-Barré syndrome.",
+   "hi": "धड़ पर level के साथ ढीले पैर cord की आपात स्थिति हैं, Guillain-Barré syndrome नहीं।"
+  },
+  {
+   "en": "The lesion can sit a few segments above the level you find. Image upwards from there.",
+   "hi": "लीज़न मिले हुए level से कुछ segment ऊपर हो सकता है। वहाँ से ऊपर की ओर imaging करें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Cut each of the five cord places and look only at the Feeling tab.",
+   "hi": "Cord की पाँचों जगहें काटें और केवल संवेदना टैब देखें।"
+  }
+ ],
+ "remember": {
+  "en": "Vibration kept with pain and power lost: the front of the cord.",
+  "hi": "कंपन बचा, दर्द और ताकत गए: cord का अगला भाग।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "After aortic surgery both legs are paralysed. Pain is lost and vibration is normal. Which part?",
+    "hi": "Aorta की सर्जरी के बाद दोनों पैर नहीं चलते। दर्द गया, कंपन सामान्य। कौन सा भाग?"
+   },
+   "o": [
+    {
+     "en": "Whole cord",
+     "hi": "पूरा cord"
+    },
+    {
+     "en": "Front of the cord",
+     "hi": "Cord का अगला भाग"
+    },
+    {
+     "en": "Back of the cord",
+     "hi": "Cord का पिछला भाग"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The anterior spinal artery feeds the front two thirds. The back columns have their own supply.",
+    "hi": "Anterior spinal artery अगले दो-तिहाई को खून देती है। पिछले columns की अपनी धमनियाँ हैं।"
+   }
+  },
+  {
+   "q": {
+    "en": "Brisk knee jerks, lost ankle jerks, upgoing toes and lost vibration. Which test first?",
+    "hi": "तेज़ घुटने के jerk, टखने के jerk नहीं, अँगूठे ऊपर और कंपन गया। पहला टेस्ट?"
+   },
+   "o": [
+    {
+     "en": "Vitamin B12",
+     "hi": "Vitamin B12"
+    },
+    {
+     "en": "Nerve biopsy",
+     "hi": "Nerve biopsy"
+    },
+    {
+     "en": "Carotid ultrasound",
+     "hi": "Carotid ultrasound"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Cord and nerve together point to vitamin B12 deficiency.",
+    "hi": "Cord और nerve दोनों साथ vitamin B12 की कमी की ओर इशारा करते हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Spinal Cord Injuries. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+  "Brown-Séquard Syndrome. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK538135/",
+  "Anterior Spinal Artery Syndrome. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560731/",
+  "Spinal Cord Subacute Combined Degeneration. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560728/"
+ ]
+}
