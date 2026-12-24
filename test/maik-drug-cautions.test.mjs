@@ -132,3 +132,10 @@ test("the wait under a warning is shown on screen, and never stays in the answer
 test("the pause that saves power never holds a new line of the answer invisible", () => {
   assert.match(readFileSync(at("/maik-local.js"), "utf8"), /maik-local-busy \*[^"]*:not\(\.maik-sin\)\{animation-play-state:paused/);
 });
+test("sixth 30 fresh questions, 2026-12-24: the page answers first", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const [q, re] of [["adult pneumonia CURB 3, discharge on oral amox?", /^\*\*CURB-65 of 3 or more is severe/], ["hyperkalemia 7.1 with sine wave, wait repeat sample?", /^\*\*Do not wait for a repeat sample/], ["acute pulmonary edema BP 84/50, nitroglycerin?", /^\*\*No nitrate at this blood pressure/], ["wide complex tachycardia, verapamil?", /^\*\*No verapamil or diltiazem/],
+    ["cirrhosis ascites, NSAID for back pain?", /^\*\*Avoid NSAIDs in cirrhosis/], ["peritonsillar abscess, oral antibiotics only?", /^\*\*Quinsy needs same-day ENT/], ["dog bite on hand, suture tight?", /^\*\*Do not suture it tight/], ["tick typhus suspected eschar, wait Weil Felix?", /^\*\*Do not wait for Weil-Felix/]]) assert.match(await ask(q), re, q);
+  for (const q of ["hyperkalemia 6.2 normal ECG, repeat sample?", "K 6.1, ECG is normal, recheck?", "potassium 6.3 no ECG changes, repeat first?"]) assert.doesNotMatch(await ask(q), /Do not wait for a repeat sample/, q);
+  for (const [q, re] of [["pneumonia CURB-65 score 1, home?", /CURB-65 of 3 or more is severe/], ["acute pulmonary edema BP 190/110, nitroglycerin?", /No nitrate/], ["narrow complex tachycardia, verapamil dose?", /^\*\*No verapamil/], ["back pain, ibuprofen ok?", /cirrhosis/], ["dog bite, vaccine schedule?", /suture it tight/]]) assert.doesNotMatch(await ask(q), re, q);
+});
