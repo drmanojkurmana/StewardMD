@@ -113,3 +113,29 @@ test("the chat can ask whether a drug question already has a warning", async () 
   for (const q of ["mechanical valve, dabigatran ok?", "breastfeeding mother, codeine for pain ok?", "myasthenia crisis, magnesium sulphate IV?", "thyroid storm, aspirin for fever?"]) assert.equal(await L.warnsFirst(q), true, q);
   for (const q of ["amlodipine", "metformin side effects", "what is ivabradine", "warfarin monograph"]) assert.equal(await L.warnsFirst(q), false, q);
 });
+test("a dose question the page answers does not wait for the model", async () => {
+  const ask = (q, o) => L.pageDecides({ question: q, asked: q, history: [] }, o || {});
+  for (const q of ["amoxicillin dose adult pneumonia", "which antibiotic for cellulitis"]) {
+    const say = await ask(q); assert.ok(say, q);
+    const seen = [], r = await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }, (t) => seen.push(t));   // there is no model in this test
+    assert.ok(r.text.includes(say), q); assert.ok(seen.length && seen[seen.length - 1].includes(say), "shown on screen: " + q);
+  }
+  assert.equal(await ask("suspected testicular torsion, usg tomorrow morning ok?"), "");
+  assert.equal(await ask("amoxicillin dose adult pneumonia", { mode: "exam-mcq" }), "");
+});
+test("the wait under a warning is shown on screen, and never stays in the answer", async () => {
+  const q = "mechanical valve, dabigatran ok?", seen = [];
+  const r = await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }, (t) => seen.push(t)).catch(() => null);
+  assert.match(seen[0], /Dabigatran is contraindicated in:[\s\S]*Checking the Knowledge Base for more\.\.\.$/);
+  assert.doesNotMatch(String(r && r.text || ""), /Checking the Knowledge Base/);
+});
+test("the pause that saves power never holds a new line of the answer invisible", () => {
+  assert.match(readFileSync(at("/maik-local.js"), "utf8"), /maik-local-busy \*[^"]*:not\(\.maik-sin\)\{animation-play-state:paused/);
+});
+test("sixth 30 fresh questions, 2026-12-24: the page answers first", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const [q, re] of [["adult pneumonia CURB 3, discharge on oral amox?", /^\*\*CURB-65 of 3 or more is severe/], ["hyperkalemia 7.1 with sine wave, wait repeat sample?", /^\*\*Do not wait for a repeat sample/], ["acute pulmonary edema BP 84/50, nitroglycerin?", /^\*\*No nitrate at this blood pressure/], ["wide complex tachycardia, verapamil?", /^\*\*No verapamil or diltiazem/],
+    ["cirrhosis ascites, NSAID for back pain?", /^\*\*Avoid NSAIDs in cirrhosis/], ["peritonsillar abscess, oral antibiotics only?", /^\*\*Quinsy needs same-day ENT/], ["dog bite on hand, suture tight?", /^\*\*Do not suture it tight/], ["tick typhus suspected eschar, wait Weil Felix?", /^\*\*Do not wait for Weil-Felix/]]) assert.match(await ask(q), re, q);
+  for (const q of ["hyperkalemia 6.2 normal ECG, repeat sample?", "K 6.1, ECG is normal, recheck?", "potassium 6.3 no ECG changes, repeat first?"]) assert.doesNotMatch(await ask(q), /Do not wait for a repeat sample/, q);
+  for (const [q, re] of [["pneumonia CURB-65 score 1, home?", /CURB-65 of 3 or more is severe/], ["acute pulmonary edema BP 190/110, nitroglycerin?", /No nitrate/], ["narrow complex tachycardia, verapamil dose?", /^\*\*No verapamil/], ["back pain, ibuprofen ok?", /cirrhosis/], ["dog bite, vaccine schedule?", /suture it tight/]]) assert.doesNotMatch(await ask(q), re, q);
+});

@@ -1629,7 +1629,8 @@
       if (!b) return;
       if (!d.getElementById("maik-local-busy-css")) {
         var st = d.createElement("style"); st.id = "maik-local-busy-css";
-        st.textContent = "body.maik-local-busy *:not(.maik-buffer):not(.maik-buffer *){animation-play-state:paused!important}";
+        // Not .maik-sin: a new line of the answer fades in from invisible, so pausing it hid every heading until the end (iPhone 2026-12-24).
+        st.textContent = "body.maik-local-busy *:not(.maik-buffer):not(.maik-buffer *):not(.maik-sin){animation-play-state:paused!important}";
         d.head.appendChild(st);
       }
       _busyN = Math.max(0, _busyN + (on ? 1 : -1));
@@ -2858,6 +2859,7 @@
     var p = { question: q, asked: q, history: [] };
     return Promise.all([drugSafety(p, {}), decisiveTop(p, {})]).then(function (r) { return !!(r[0] || r[1]); }).catch(function () { return false; });
   }
+  var CHECKING = "Checking the Knowledge Base for more...";
   /* Under "never give this drug", a description of the drug or of another illness only confuses: "nimesulide: never under 12" was followed by period pain (2026-12-24).
      The treatment part stays when it names a drug or says what to avoid. */
   function underWarning(text, s) {
@@ -3372,6 +3374,23 @@
       say: "**No sublingual nifedipine: the fall in BP is unpredictable.**", from: [["hypertensive-emergency", /^do not give sublingual/i], ["hypertensive-emergency", /^rest in a quiet room/i], ["hypertensive-emergency", /^restart or intensify oral/i]] },
     // The model's own answers to these, read through the whole app, were wrong (2026-12-24): "Yes" to steroids before the biopsy, to injecting at the nerve, to steroids in mild pneumonia.
     // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
+    // The sixth 30, 2026-12-24: CURB-65 of 3 was called moderate, a peritonsillar abscess got "sore throat: no antibiotic".
+    { now: /\bcurb(?:[- ]?65)?\b\D{0,12}[3-5]\b/i, not: /\bcurb(?:[- ]?65)?\b\D{0,12}[0-2]\b/i,
+      say: "**CURB-65 of 3 or more is severe: do not discharge. Admit, and assess for ICU.**", from: [["community-acquired-pneumonia", /^curb-65, 1 point each:.*3 to 5: severe, assess for icu/i]] },
+    { now: /\b(?:hyperkal\w*|potassium|k\+?\s*(?:of|is|=|:)?\s*[6-9](?:\.\d+)?)\b/i, all: /^(?![\s\S]*\b(?:normal|unremarkable|unchanged|clean) ecg\b)(?![\s\S]*\becg\b[^,;?]{0,12}\b(?:normal|unremarkable|ok|fine)\b)(?![\s\S]*\b(?:no|without)\b[^,;?]{0,20}\becg\b)(?=[\s\S]*\b(?:sine|ecg change\w*|tall t|peaked t|tented t|wide qrs)\b)(?=[\s\S]*\b(?:wait\w*|repeat|recheck|confirm)\b)/i,
+      say: "**Do not wait for a repeat sample when the ECG shows changes. Give IV calcium now.**", from: [["hyperkalaemia", /never delay treatment when the ecg shows changes/i], ["hyperkalaemia", /^calcium gluconate 10%: 30 ml iv over 10 minutes/i]] },
+    { now: /\b(?:nitroglycerin\w*|gtn|ntg|nitrates?|isosorbide|glyceryl trinitrate)\b/i, and: /\b(?:pulmonary (?:o?edema)|heart failure|apo|adhf|lvf)\b/i, all: /\b(?:bp|sbp)\D{0,6}[4-9]\d\b(?!\d)|\bhypotensi\w*|\bcardiogenic shock\b/i,
+      say: "**No nitrate at this blood pressure. SBP below 90 with poor perfusion is cardiogenic shock.**", from: [["acute-heart-failure", /^iv nitrate if sbp is above 110 mmhg/i], ["acute-heart-failure", /^cardiogenic shock: sbp below 90 mmhg/i]] },
+    { now: /\b(?:verapamil|diltiazem)\b/i, all: /\b(?:wide|broad)[- ](?:complex|qrs)\b|\bvt\b|\bventricular tachycardia\b/i,
+      say: "**No verapamil or diltiazem in a broad-complex tachycardia. Treat it as VT until proven otherwise.**", from: [["tachycardia-with-pulse", /^verapamil or diltiazem for a broad-complex tachycardia assumed to be svt/i], ["tachycardia-with-pulse", /^treat a regular broad-complex tachycardia as vt/i]] },
+    { now: /\b(?:nsaids?|ibuprofen|diclofenac|naproxen|aceclofenac|ketorolac|etoricoxib|indomethacin)\b/i, all: /\b(?:ascites|cirrho\w*|decompensated liver)\b/i,
+      say: "**Avoid NSAIDs in cirrhosis with ascites.**", from: [["ascites-and-sbp", /^avoid nsaids, ace inhibitors, angiotensin receptor blockers and aminoglycosides/i]] },
+    { now: /\b(?:peritonsill\w*|quinsy)\b/i,
+      say: "**Quinsy needs same-day ENT for drainage and IV antibiotics. Oral antibiotics alone are not enough.**", from: [["acute-pharyngitis", /^quinsy, parapharyngeal or retropharyngeal abscess.*same-day ent for drainage/i], ["acute-pharyngitis", /^red flags: stridor, drooling/i]], kid: 1 },
+    { now: /\b(?:dog|cat|monkey|animal)\b[^.?]{0,20}\bbit\w*|\bbit\w*\b[^.?]{0,20}\b(?:dog|cat|monkey|animal)\b/i, all: /\b(?:sutur\w*|stitch\w*|clos(?:e|ed|ing|ure))\b/i,
+      say: "**Do not suture it tight. Avoid primary suturing; if it cannot be avoided, give immunoglobulin into the wound first and place loose, minimal sutures hours later.**", from: [["rabies-post-exposure-prophylaxis", /^avoid primary suturing\. if unavoidable, infiltrate rig first/i]], kid: 1 },
+    { now: /\bweil[- ]?felix\b/i, all: /\b(?:scrub|eschar|typhus|rickett\w*)\b/i,
+      say: "**Do not wait for Weil-Felix. Start treatment on clinical suspicion.**", from: [["scrub-typhus", /^start treatment on clinical suspicion; do not wait for serology/i], ["scrub-typhus", /^weil-felix ox-k titre.*a negative result does not exclude it/i], ["scrub-typhus", /^adults \(45 kg or more\): doxycycline 100 mg/i]] },
     // The fifth 30, 2026-12-24: magnesium with absent reflexes was "stop", then "continue for 24 hours".
     { now: /\b(?:magnesium|mgso4|mag sulph\w*|pritchard|zuspan)\b/i, all: /\b(?:absent|lost|no|loss of|sluggish|not (?:elicit\w*|present))\b[^.?]{0,20}\b(?:reflex\w*|knee jerks?|dtrs?)\b|\b(?:reflex\w*|knee jerks?|dtrs?)\b[^.?]{0,20}\b(?:absent|lost|gone|not (?:elicit\w*|present))\b/i,
       say: "**Do not give more magnesium: absent reflexes are a sign of toxicity. Check breathing and urine output now, with calcium gluconate ready.**", from: [["pre-eclampsia-eclampsia", /^before each im dose \(or hourly on an infusion\) confirm: patellar reflexes present/i], ["pre-eclampsia-eclampsia", /^magnesium toxicity: patellar reflexes are lost/i]] },
@@ -4136,8 +4155,9 @@
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
     }).then(function (s) {
       if (!s) return answerPlain(pkg, opts, onDelta);
-      if (onDelta) try { onDelta(s.text); } catch (e) {}
-      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + underWarning(t, s)); }).then(function (r) {
+      // The model can write for a minute and have every line dropped under a firm warning: say so instead of a still screen.
+      if (onDelta) try { onDelta(s.text + "\n\n" + CHECKING); } catch (e) {}
+      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + (underWarning(t, s) || CHECKING)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (r && r.text) { var left = underWarning(r.text, s); r.text = s.text + "\n\n" + (bare(left) && !bare(dropFlagged(r.text, s.bad, s.dosed, s.only)) ? "MaiK had nothing useful to add under this warning. Open the drug in the Drug Database for more.\n\nReference: StewardMD Drug Database." : bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
         return r;
@@ -4229,7 +4249,21 @@
       });
     });
   }
+  /* A dose or "which drug" question about a plan our page holds ends as the page's own text whatever the model writes (whole, below).
+     The phone wrote that answer for 77 seconds and threw it away (iPhone 2026-12-24), so the page is shown at once. */
+  function pageDecides(pkg, opts) {
+    var q = String(pkg && pkg.question || "");
+    if (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length)) || !planQ(pkg) || !(NUMBER_Q.test(q) || DRUG_ASK.test(q)) || LATER_Q.test(q) && !DRUG_ASK.test(q)) return Promise.resolve("");
+    return protocolSays(pkg, 0, true).catch(function () { return ""; });
+  }
   function answerChecked(pkg, opts, onDelta) {
+    return pageDecides(pkg, opts).then(function (say) {
+      if (!say) return answerWritten(pkg, opts, onDelta);
+      var t = say + "\n\nReference: StewardMD Knowledge Base."; if (onDelta) try { onDelta(t); } catch (e) {}
+      return { text: t, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
+    });
+  }
+  function answerWritten(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
       // A hot phone cannot run the model, but the matching protocol page needs none: show it instead of "too hot" (iPhone 2026-12-24, dengue).
       var hot = r && r.error === TOO_HOT;
@@ -6587,7 +6621,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
