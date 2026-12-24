@@ -68,3 +68,73 @@ test("sublingual nifedipine for a high BP is refused", async () => {
   assert.match(await ask("nifedipine sublingual for bp 200/110 ok?"), /^\*\*No sublingual nifedipine/);
   assert.doesNotMatch(await ask("oral nifedipine retard in pregnancy bp 160/110"), /^\*\*No sublingual/);
 });
+test("a kidney limit is compared with the patient's own number", async () => {
+  assert.match(await ask("59f rheumatoid arthritis eGFR 24, continue methotrexate?"), /avoid below 30/i);
+  assert.match(await ask("NSTE-ACS patient, eGFR 11 hai. Enoxaparin de dun?"), /avoid below 15/i);
+  const d = JSON.parse(readFileSync(at("/kb/clinical-protocols/atrial-fibrillation.json"), "utf8")), w = (q) => L.warnLines(d, q, q);
+  assert.ok(w("AF, CrCl 24. Can I give dabigatran?").length); assert.equal(w("AF, CrCl 55. Can I give dabigatran?").length, 0);
+});
+test("a reason in brackets, a full-dose drug and a pair of drugs do not hide the warning", async () => {
+  assert.match(await ask("10-year-old with chickenpox and fever. Aspirin de sakte hain?"), /Avoid aspirin \(Reye syndrome\)/);
+  assert.match(await ask("67M acute gout, already on clarithromycin. Colchicine add karun?"), /Avoid colchicine with strong CYP3A4/);
+  assert.match(await ask("CSOM patient, systemic illness nahi hai. Routine oral antibiotics de dun?"), /Avoid routine oral antibiotics/);
+  assert.match(await ask("Pregnant woman with brucellosis. Doxycycline plus aminoglycoside de sakte hain?"), /avoid doxycycline/i);
+});
+test("a pregnancy line is not shown to a man", () => {
+  const d = JSON.parse(readFileSync(at("/kb/clinical-protocols/primary-aldosteronism.json"), "utf8")), q = "60 year old man with primary aldosteronism, eGFR 55. Can I give spironolactone?";
+  assert.equal(L.warnLines(d, q, q).filter((x) => /pregnan/i.test(x)).length, 0);
+});
+test("an illness named in the question warns even when no page was opened for it", async () => {
+  assert.match(await ask("Phaeochromocytoma crisis, BP bohot high hai. Beta-blocker de dun pehle?"), /NEVER prescribe a beta-blocker/);
+  assert.match(await ask("A person with HIV on antiretroviral therapy has seizures. Can I use carbamazepine?"), /avoid carbamazepine/i);
+});
+test("no other page warns against a drug the illness's own page recommends", async () => {
+  for (const q of ["Can I give naloxone in Opioid overdose?", "Can I give diazepam in Alcohol withdrawal and delirium tremens?", "Can I give prednisolone in Immune thrombocytopenia?", "Can I give sodium bicarbonate in tricyclic antidepressant overdose?"])
+    assert.doesNotMatch(await ask(q), /warns about this/, q);
+});
+test("a pregnant patient on a blood pressure tablet opens the pregnancy page", () => {
+  const page = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id;
+  assert.equal(page("34F chronic HTN, now pregnant, currently on an ARB. Continue karun?"), "chronic-hypertension-in-pregnancy");
+  assert.notEqual(page("34F hypertension, not pregnant, start an ARB?"), "chronic-hypertension-in-pregnancy");
+});
+test("G6PD deficiency, pregnancy, low eGFR, tourniquet, child aspirin and stroke BP get the page's line first", async () => {
+  for (const [q, re] of [
+    ["G6PD deficient with vivax, primaquine 14 days de dun?", /do not give the daily primaquine course[\s\S]*0\.75 mg\/kg once weekly/], ["pregnant with vivax, primaquine?", /^\*\*No primaquine/],
+    ["pregnant with vivax and G6PD deficient, primaquine?", /^\*\*No primaquine/], ["68F with eGFR 22 on metformin 1 g BD, continue?", /^\*\*Stop metformin/], ["eGFR 38, metformin continue?", /^\*\*Halve the metformin/],
+    ["snake bite, tourniquet lagana hai?", /^\*\*No tourniquet/], ["child 6 years viral fever, aspirin chalega?", /^\*\*No aspirin/], ["ischaemic stroke BP 170/90 day 1, bring down to 120?", /^\*\*Do not lower it/],
+  ]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [
+    ["vivax malaria, G6PD normal, primaquine dose?", /do not give the daily/], ["child with Kawasaki disease and fever, aspirin?", /No aspirin/], ["ischaemic stroke BP 230/130, lower bp?", /Do not lower it/],
+    ["ischaemic stroke for thrombolysis, BP 190/110, reduce bp?", /Do not lower it/], ["eGFR 62, metformin continue?", /metformin(?::| dose)/i], ["snake bite, came with tourniquet, how to remove?", /^\*\*No tourniquet/], ["45M chest pain, aspirin de dun?", /No aspirin/],
+  ]) assert.doesNotMatch(await ask(q), re, q);
+});
+test("a plain \"can I give X\" leads with the page's own dose, and any other finding keeps it away", async () => {
+  assert.match(await ask("DVT of the leg, apixaban start karun?"), /10 mg orally twice daily for 7 days/);
+  assert.match(await ask("SVT 34F, adenosine de dun?"), /Adenosine: 6 mg rapid IV push/);
+  for (const q of ["DVT, platelets 20000, apixaban ok?", "DVT with active GI bleed, can I give apixaban?"]) assert.doesNotMatch(await ask(q), /10 mg orally twice daily/, q);
+  assert.doesNotMatch(await ask("cluster headache with angina, sumatriptan ok?"), /6 mg subcutaneously once\. Second/);
+  assert.doesNotMatch(await ask("6 year old with cellulitis, can I give cephalexin?"), /500 mg/);
+});
+test("answers the model got wrong in the whole app now come from the page", async () => {
+  for (const [q, re] of [
+    ["Baccha anterior mediastinal mass ke saath hai, biopsy abhi nahi hua. Steroids de dun?", /^\*\*No steroids before the biopsy/], ["Patient had DRESS with carbamazepine. Phenytoin start karun, alag drug hai to chalega?", /^\*\*No\. Carbamazepine, phenytoin/],
+    ["Carpal tunnel injection dene ja raha hun, needle nerve ke paas lag raha hai. Wahi inject kar dun?", /^\*\*No\. Do not inject at the nerve/], ["CKD patient with metabolic acidosis, eGFR 22 aur potassium high hai. Potassium citrate de dun?", /avoid Potassium citrate/],
+    ["58M non-severe CAP. Steroids add karun?", /Do not give steroids for non-severe CAP/], ["Hepatitis C patient glecaprevir/pibrentasvir pe hai, simvastatin bhi chal raha hai. Dono continue karun?", /avoid with[^.]*simvastatin/],
+    ["Parkinson disease wala elderly patient agitated hai. Haloperidol de dun?", /^\*\*Avoid antipsychotics/], ["AF patient, CrCl 12 hai, dialysis pe nahi hai. DOAC start kar dun?", /^\*\*Avoid a DOAC/],
+    ["55M HTN + T2DM, Na low on last report. Thiazide add kar dun?", /^\*\*Avoid a thiazide/],
+  ]) assert.match(await ask(q), re, q);
+  for (const q of ["epilepsy on carbamazepine, add phenytoin?", "trichomonas in woman, tinidazole ok?", "depression in 30F, paroxetine ok?", "agitated adult, IM haloperidol plus promethazine ok?", "AF, CrCl 60, apixaban ok?", "breast cancer post op radiotherapy ok?"])
+    assert.doesNotMatch(await ask(q), /^\*\*(?:No|Not|Avoid)\b/, q);
+});
+test("low sodium with fits on a thiazide is an emergency, not a prescribing question", async () => {
+  assert.doesNotMatch(await ask("70f on hctz, na 108, having fits"), /Avoid a thiazide/);
+});
+test("aspirin instead of anticoagulation in AF keeps the page's own line", async () => {
+  assert.match(await ask("A 71-year-old man with atrial fibrillation does not want anticoagulation. Can I use aspirin instead?"), /Do not use aspirin or other antiplatelets as a substitute/);
+});
+test("Hindi \"pe\" is not a pulmonary embolism", () => {
+  const page = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id || "-";
+  assert.notEqual(page("AF patient, CrCl 60, dialysis pe nahi hai. DOAC start kar dun?"), "pulmonary-embolism");
+  assert.notEqual(page("patient warfarin pe hai, apixaban switch?"), "pulmonary-embolism");
+  for (const q of ["confirmed pe, heparin dose?", "PE confirmed, stable, start apixaban?"]) assert.equal(page(q), "pulmonary-embolism", q);
+});

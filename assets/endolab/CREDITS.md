@@ -96,4 +96,5 @@ The tissue colours of the 3D view are averages fitted to the REAL-Colon and Hype
 `atlas-ulcerative-colitis-grade-0-1`, `atlas-pylorus`, `atlas-retroflex-stomach`, `atlas-z-line`, `ph-zline` and `og-239` to
 `og-271` files the script lists). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Borgli et al. 2020, credited above.
 Changes: lighting and glints removed, patches cut and joined into seamless tiles, contrast raised. No AI was used.
-The 3D larynx wears `og-280.jpg`, the AI-made throat picture described above.
+The 3D larynx wears `og-280.jpg`, the AI-made throat picture described above. So do the lips of the closed upper sphincter.
+The 3D ulcers wear the AI-made duodenal bulb pictures described above (`lx-f-Ia-bulb-04.jpg`, `lx-f-Ib-bulb-04.jpg`, `lx-f-IIa-bulb-04.jpg`, `lx-f-IIb-bulb-04.jpg`, `lx-f-IIc-bulb-04.jpg`, `lx-f-III-bulb-04.jpg`), and the crater follows their outline.
