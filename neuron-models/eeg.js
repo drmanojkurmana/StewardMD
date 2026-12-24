@@ -60,7 +60,7 @@
     var pdr = bg.pdrHz || 0, alphaL = band(r, pdr - 0.35, pdr + 0.35, 5), alphaR = band(r, pdr - 0.35, pdr + 0.35, 5), wide = {};
     [["beta", 15, 25, 9], ["theta", 4.5, 7, 6], ["delta", 0.8, 3, 6]].forEach(function (b) { wide[b[0]] = { all: band(r, b[1], b[2], b[3]) }; EL.forEach(function (e) { wide[b[0]][e] = band(r, b[1], b[2], b[3]); }); });
     EL.forEach(function (e) {
-      var d = ch[e], p = POS[e], back = Math.max(0, Math.min(1, (0.25 - p[1]) / 1.1)), front = 0.6 + 0.4 * p[1], al = p[0] > 0 ? alphaR : alphaL, g = bg.gain || 1, k, t;
+      var d = ch[e], p = POS[e], back = Math.pow(Math.max(0, Math.min(1, (0.25 - p[1]) / 1.2)), 2), front = 0.6 + 0.4 * p[1], al = p[0] > 0 ? alphaR : alphaL, g = bg.gain || 1, k, t;
       function mix(name, uv) { return uv ? uv * (0.55 * wide[name].all(t) + 0.6 * wide[name][e](t)) : 0; }
       for (k = 0; k < n; k++) {
         t = k / FS;
@@ -90,7 +90,7 @@
       EL.forEach(function (e) { own[e] = band(r, c * 0.93, c * 1.07, 4); }); // part of the rhythm is local, as in life
       return paint(f, function (t, e) { return within(t) ? (0.8 * wob(t) + 0.5 * own[e](t)) * ease(t, dur, Math.min(2, dur / 4)) : 0; });
     }
-    if (type === "photic") return paint(function (e) { return POS[e][1] < -0.4 ? 1 : POS[e][1] < 0.1 ? 0.35 : 0.12; }, function (t) { return within(t) ? Math.sin(PI2 * (hz || 10) * t) * ease(t, dur, 0.2) : 0; });
+    if (type === "photic") return paint(function (e) { var y = POS[e][1]; return y < -0.9 ? 1 : y < -0.4 ? 0.4 : y < 0.1 ? 0.1 : 0.03; }, function (t) { return within(t) ? Math.sin(PI2 * (hz || 10) * t) * ease(t, dur, 0.2) : 0; });
     if (type === "flat") return;
     if (type === "burstsup") { // Bursts of mixed waves, each followed by gapSec of near silence.
       var gap = q.gapSec || 5, len = 1.5, mixA = band(r, 1, 3, 4), loc = {}; EL.forEach(function (e) { loc[e] = band(r, 5, 14, 7); });

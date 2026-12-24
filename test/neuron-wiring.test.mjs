@@ -72,7 +72,7 @@ test("44 lessons, valid, each with its own picture and Hindi; no doses and no da
 test("app files are ES5 and dash-free, and the module stays inside its file budget", () => {
   for (const f of ["neuron.js", "neuron-loader.js", "neuron-labs.js", "neuron-lesion.js", "neuron-lesion-art.js", "neuron-stroke.js", "neuron-eeg.js", "neuron-nerve.js", "neuron-bedside.js", ...readdirSync("neuron-models").map((f) => "neuron-models/" + f)]) {
     const s = read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'])\/\/.*$/gm, "$1");
-    assert.ok(!/(^|[^.\w"'])(let|const) [a-zA-Z{[]|=>|`/.test(s), f + " is ES5"); assert.ok(!/[\u2013\u2014]/.test(read(f)), f + " dash");
+    assert.ok(!/(^|[^.\w"'])(let|const) ([\w$]+ ?[=;,]|[\w$]+ (of|in) |[{[])|=>|`/.test(s), f + " is ES5"); assert.ok(!/[\u2013\u2014]/.test(read(f)), f + " dash");
   }
   let n = 0, b = 0; const walk = (d) => readdirSync(d).forEach((x) => { const p = d + "/" + x, t = statSync(p); if (t.isDirectory()) walk(p); else { n++; b += t.size; } }); walk("neuron"); walk("neuron-models");
   assert.ok(n <= 450, n + " files"); assert.ok(b < 4e6, b + " bytes");

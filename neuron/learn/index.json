@@ -645,7 +645,7 @@
     "clinic": "lesion"
    },
    "verify": [
-    "Thunderclap headache reaches peak within a minute and needs urgent CT.",
+    "Thunderclap headache reaches peak within 5 minutes and needs urgent CT.",
     "Fever, neck stiffness, new focal signs, papilloedema or new headache over 50 are red flags."
    ]
   },
@@ -667,7 +667,7 @@
    },
    "verify": [
     "Take blood cultures and give IV antibiotics within 1 hour; never let CT or LP delay treatment.",
-    "CT before LP only for focal deficit, new seizures, GCS below 10, severe immunocompromise or papilloedema."
+    "CT before LP only for focal deficit, new seizures, GCS below 10 or falling fast, abnormal pupils, severe immunocompromise or papilloedema."
    ]
   },
   "ne5-parkinson-bedside": {
@@ -678,7 +678,7 @@
    "minutes": 5,
    "idea": {
     "en": "No slowness, no parkinsonism. Bradykinesia must be present before tremor or stiffness counts.",
-    "hi": "धीमापन नहीं तो parkinsonism नहीं। कंपन या अकड़न से पहले bradykinesia होना ज़रूरी है।"
+    "hi": "धीमापन नहीं तो parkinsonism नहीं। Bradykinesia मिले, तभी कंपन या अकड़न को गिनें।"
    },
    "see": {
     "diagram": "diagrams/ne5-parkinson-bedside.svg"
@@ -720,7 +720,7 @@
    "minutes": 6,
    "idea": {
     "en": "Protect the airway and check the blood glucose first. Then let GCS, pupils and limb response tell you whether the problem is structural or diffuse.",
-    "hi": "पहले airway और blood glucose देखें। फिर GCS, पुतलियाँ और हाथ-पैर की प्रतिक्रिया से पता करें कि समस्या एक जगह की है या पूरे शरीर की।"
+    "hi": "पहले airway और blood glucose देखें। फिर GCS, पुतलियाँ और हाथ-पैर की प्रतिक्रिया से पता करें कि समस्या एक जगह की है या पूरे दिमाग की।"
    },
    "see": {
     "diagram": "diagrams/ne5-coma-first-look.svg"
@@ -981,7 +981,7 @@
    "minutes": 6,
    "idea": {
     "en": "Fever plus lasting change in mind, speech or seizures points to the brain parenchyma. Start antiviral cover early and think autoimmune if clues fit.",
-    "hi": "बुखार के साथ दिमाग, बोली या दौरे में टिकाऊ बदलाव दिमाग के अंदर की सूजन दर्शाता है। Antiviral शुरू करें और लक्षण मिलें तो autoimmune भी सोचें।"
+    "hi": "बुखार के साथ दिमाग, बोली या दौरे में टिकाऊ बदलाव दिमाग के अंदर की सूजन दर्शाता है। Antiviral जल्दी शुरू करें और लक्षण मिलें तो autoimmune भी सोचें।"
    },
    "see": {
     "diagram": "diagrams/ner5-encephalitis.svg"
