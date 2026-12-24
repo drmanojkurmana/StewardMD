@@ -27,7 +27,7 @@
     who: T("Choose someone aged 18 to 35 with no ear problems: you, an intern or a nurse. It takes about 3 minutes.", "18 से 35 वर्ष का कोई व्यक्ति चुनें जिसे कान की समस्या न हो: आप, इंटर्न या नर्स। लगभग 3 मिनट लगते हैं।"),
     ready: T("Get ready", "तैयारी"), r1: T("Go to the quietest room you have. Fan and AC off, door shut.", "सबसे शांत कमरे में जाएँ। पंखा और AC बंद, दरवाज़ा बंद।"),
     r2: T("Clean the earbuds. Put them in snugly, L in the left ear and R in the right.", "ईयरबड साफ़ करें। ठीक से लगाएँ, L बाएँ कान में और R दाएँ कान में।"),
-    r3: T("Turn off hearing aid, Transparency, Adaptive and EQ settings. Leave noise cancellation the same for every test.", "हियरिंग एड, Transparency, Adaptive और EQ सेटिंग बंद करें। नॉइज़ कैंसलेशन हर जाँच में एक जैसा रखें।"),
+    r3: T("Turn off anything that changes the sound. For AirPods: Hearing Aid, Adaptive, Transparency, Personalized Volume, Conversation Awareness and Headphone Accommodations. For others: EQ and ambient sound. Keep noise cancellation the same for every test.", "आवाज़ बदलने वाली हर सेटिंग बंद करें। AirPods में: Hearing Aid, Adaptive, Transparency, Personalized Volume, Conversation Awareness और Headphone Accommodations। बाकी में: EQ और ambient sound। नॉइज़ कैंसलेशन हर जाँच में एक जैसा रखें।"),
     r4: T("Set the volume by counting: press volume down until it is at zero, then press volume up 8 times.", "वॉल्यूम गिनकर सेट करें: वॉल्यूम कम करते हुए शून्य तक लाएँ, फिर वॉल्यूम बढ़ाने का बटन 8 बार दबाएँ।"),
     r4b: T("Use the same count every time. If the volume changes, the result is wrong.", "हर बार यही गिनती रखें। वॉल्यूम बदला तो नतीजा गलत होगा।"),
     r5: T("Turn on Do Not Disturb.", "Do Not Disturb चालू करें।"),
@@ -39,9 +39,11 @@
     give: T("Hand over the phone", "फ़ोन मरीज़ को दें"), say: T("Say this to the patient:", "मरीज़ से यह कहें:"), script: T("You will hear soft tones. Tap the big circle every time you hear one, even if it is very faint. If you hear nothing, wait.", "आपको धीमे टोन सुनाई देंगे। हर बार सुनते ही बड़े गोले पर टैप करें, चाहे बहुत धीमा हो। कुछ न सुनाई दे तो रुकें।"),
     begin: T("Begin", "शुरू करें"), beginCal: T("Begin with the listener", "व्यक्ति की जाँच शुरू करें"),
     tap: T("Tap when you hear a tone", "टोन सुनते ही टैप करें"), faint: T("Even a very faint one", "बहुत धीमा हो तब भी"), pause: T("Pause", "रोकें"), resume: T("Continue", "जारी रखें"), paused: T("Paused", "रुका हुआ है"), stop: T("Stop the test", "जाँच बंद करें"), stopQ: T("Stop now and lose this test?", "अभी बंद करें? यह जाँच मिट जाएगी।"), keep: T("Keep going", "जारी रखें"),
-    prog: T("{p}% done", "{p}% पूरा"), noAudio: T("The phone could not play sound. Close other audio apps and try again.", "फ़ोन आवाज़ नहीं बजा सका। दूसरे ऑडियो ऐप बंद करके फिर कोशिश करें।"),
-    quiet: T("Some tones were not heard. The volume is too low, the room is noisy, or this person's hearing is not normal. Set the volume to 10 presses up, use that count from now on, and repeat.", "कुछ टोन नहीं सुने गए। वॉल्यूम कम है, कमरे में शोर है, या इस व्यक्ति का सुनना सामान्य नहीं है। वॉल्यूम 10 बार बढ़ाकर सेट करें, आगे यही गिनती रखें और दोहराएँ।"),
-    loud: T("The softest tone was still heard, so the volume is too high. Set it to 5 presses up, use that count from now on, and repeat.", "सबसे धीमा टोन भी सुना गया, यानी वॉल्यूम ज़्यादा है। 5 बार बढ़ाकर सेट करें, आगे यही गिनती रखें और दोहराएँ।"),
+    prog: T("{p}% done", "{p}% पूरा"), noAudio: T("The sound stopped. Close calls, alarms and other audio apps, check the headphones, then continue.", "आवाज़ रुक गई। कॉल, अलार्म और दूसरे ऑडियो ऐप बंद करें, हेडफ़ोन जाँचें, फिर जारी रखें।"),
+    quiet: T("Some tones were not heard. The volume is too low, the room is noisy, or this person's hearing is not normal. Set the volume to {n} presses up, use that count from now on, and repeat.", "कुछ टोन नहीं सुने गए। वॉल्यूम कम है, कमरे में शोर है, या इस व्यक्ति का सुनना सामान्य नहीं है। वॉल्यूम {n} बार बढ़ाकर सेट करें, आगे यही गिनती रखें और दोहराएँ।"),
+    loud: T("The softest tone was still heard, so the volume is too high. Set it to {n} presses up, use that count from now on, and repeat.", "सबसे धीमा टोन भी सुना गया, यानी वॉल्यूम ज़्यादा है। {n} बार बढ़ाकर सेट करें, आगे यही गिनती रखें और दोहराएँ।"),
+    addNo: T("This person's quietest tones do not fit the volume in use, so they were not added. The zero you have is kept. Check the volume count, or choose someone else.", "इस व्यक्ति के सबसे धीमे टोन इस वॉल्यूम से मेल नहीं खाते, इसलिए इन्हें नहीं जोड़ा गया। पहले से सेट शून्य बना हुआ है। वॉल्यूम की गिनती जाँचें या किसी और को चुनें।"),
+    cannot: T("No volume worked with these headphones and this listener. Try another listener, a quieter room or other headphones.", "इन हेडफ़ोन और इस व्यक्ति के साथ कोई वॉल्यूम ठीक नहीं बैठा। दूसरा व्यक्ति, ज़्यादा शांत कमरा या दूसरे हेडफ़ोन आज़माएँ।"),
     badCal: T("The answers did not agree with each other, so zero was not set. Repeat in a quieter room.", "उत्तर आपस में मेल नहीं खाए, इसलिए शून्य सेट नहीं हुआ। ज़्यादा शांत कमरे में दोहराएँ।"), repeat: T("Repeat", "दोहराएँ"),
     zeroSet: T("Zero is set", "शून्य सेट हो गया"), zeroLine: T("You can test patients with these headphones on this phone. One or two more listeners make it more accurate.", "अब इस फ़ोन पर इन हेडफ़ोन से मरीज़ों की जाँच कर सकते हैं। एक-दो और लोग जोड़ने से यह ज़्यादा सटीक होगा।"), testNow: T("Test a patient now", "अब मरीज़ की जाँच करें"), count: T("Volume presses used", "वॉल्यूम कितनी बार बढ़ाया"),
     volN: T("Set the volume by counting: press volume down until it is at zero, then press volume up {n} times.", "वॉल्यूम गिनकर सेट करें: वॉल्यूम कम करते हुए शून्य तक लाएँ, फिर वॉल्यूम बढ़ाने का बटन {n} बार दबाएँ।"),
@@ -77,10 +79,13 @@
   function audio() {
     // "playback" also sounds with the iPhone's silent switch on. sound.js may set "ambient", so it is set before every tone.
     try { if (G.navigator.audioSession && G.navigator.audioSession.type !== "playback") G.navigator.audioSession.type = "playback"; } catch (e) {}
-    try { AC = AC || new (G.AudioContext || G.webkitAudioContext)(); if (AC.state !== "running") AC.resume(); } catch (e2) { AC = null; }
+    try { if (!AC) { AC = new (G.AudioContext || G.webkitAudioContext)(); AC.onstatechange = lost; } if (AC.state !== "running") AC.resume(); } catch (e2) { AC = null; }
     return AC;
   }
-  function closeAudio() { if (AC) try { AC.close(); } catch (e) {} AC = null; try { if (G.navigator.audioSession) G.navigator.audioSession.type = "auto"; } catch (e2) {} }
+  // A call, an alarm or Siri can stop the sound in the middle. No tone then counts as "not heard": the test pauses.
+  function sounding() { return !!AC && AC.state === "running"; }
+  function lost() { if (st.view === "oct" && X && X.run && !X.paused && W && !sounding()) { X.tell = "noAudio"; pause(); } }
+  function closeAudio() { if (AC) try { AC.onstatechange = null; AC.close(); } catch (e) {} AC = null; try { if (G.navigator.audioSession) G.navigator.audioSession.type = "auto"; } catch (e2) {} }
   // Three soft pulses in one ear (pulses are easier to tell from ringing in the ears). gain is linear, 0 to 0.71.
   var PULSE = 0.26, GAP = 0.16, LONG = 3 * PULSE + 2 * GAP;
   function tone(ear, f, gain) {
@@ -90,7 +95,7 @@
       o.frequency.value = f; g.gain.setValueAtTime(0, t);
       for (i = 0; i < 3; i++) { x = t + i * (PULSE + GAP); g.gain.setValueAtTime(0, x); g.gain.linearRampToValueAtTime(gain, x + 0.03); g.gain.setValueAtTime(gain, x + PULSE - 0.03); g.gain.linearRampToValueAtTime(0, x + PULSE); }
       o.connect(g); g.connect(m, 0, ear === "L" ? 0 : 1); m.connect(a.destination); o.start(t); o.stop(t + LONG + 0.05);
-      return a.state !== "closed";
+      return true;
     } catch (e) { return false; }
   }
 
@@ -125,7 +130,11 @@
     wrap("ocr", S.ready, (X.mode === "cal" ? '<p class="ol-lede">' + h(S.who) + "</p>" : "") + '<ol class="oc-steps">' + items.map(function (x) { return "<li><span>" + x + "</span></li>"; }).join("") + "</ol>" + btn("ocside", S.soundCheck, true), toHome, ready, focus);
   }
   A.ocside = function () { X.side = 0; X.err = null; side(); ping(); };
-  function ping() { var e = X.side === 0 ? "R" : "L"; if (!tone(e, 1000, X.zero ? C().gain(X.zero, 1000, 40) : 0.02)) { X.err = "noAudio"; side(); } }
+  // A new audio context starts a moment after it is asked to, so the tone waits for it.
+  function ping() {
+    var e = X.side === 0 ? "R" : "L", a = audio(), n = 0;
+    (function go() { if (st.view !== "ocd") return; if (a && a.state === "running" && tone(e, 1000, X.zero ? C().gain(X.zero, 1000, 40) : 0.02)) return; if (a && n++ < 20) return G.setTimeout(go, 100); X.err = "noAudio"; side(); })();
+  }
   function side(focus) {
     var o = [["L", S.L], ["R", S.R], ["both", S.both], ["none", S.nothing]];
     wrap("ocd", S.soundCheck, '<p class="ol-q">' + h(S.where) + '</p><div class="oc-side">' + o.map(function (x) { return '<button type="button" class="ol-opt" data-act="ocwhere" data-v="' + x[0] + '"><span class="ol-opt-h">' + h(x[1]) + "</span></button>"; }).join("") + "</div>" + '<p class="oc-err" role="status">' + (X.err ? h(S[X.err]) : "") + "</p>" + btn("ocping", S.replay) + (X.err === "eNone" && X.mode === "test" ? btn("ocskip", S.skip) : ""), function () { ready(); }, side, focus || "[data-act=ocping]");
@@ -166,9 +175,9 @@
   function present() {
     var t = C().next(X.run); if (!t) return over();
     var g = X.mode === "cal" ? Math.pow(10, t.level / 20) : C().gain(X.zero, t.f, t.level);
-    if (!t.silent && !tone(t.ear, t.f, g)) { halt(); X.tell = "noAudio"; return pause(); }
+    audio(); if (!sounding() || !t.silent && !tone(t.ear, t.f, g)) { halt(); X.tell = "noAudio"; return pause(); }
     W = { phase: "tone", at: Date.now() };
-    later(function () { got(false); }, (LONG * 1000 + 1500) / speed());
+    later(function () { if (sounding()) got(false); else { X.tell = "noAudio"; pause(); } }, (LONG * 1000 + 1500) / speed());
   }
   function got(heard) {
     W = null; X.row = 0; C().reply(X.run, heard);
@@ -184,7 +193,7 @@
   };
   function pause() { G.clearTimeout(tm); W = null; X.paused = true; pad(); }
   A.ocpause = function () { X.ask = false; pause(); };
-  A.ocresume = function () { X.paused = false; X.ask = false; X.tell = null; if (!audio()) return; pad(); gap(1500); };
+  A.ocresume = function () { X.paused = false; X.ask = false; X.tell = null; audio(); pad(); gap(1500); };
   A.ocstop = function () { home(); };
   D.addEventListener("visibilitychange", function () { if (D.visibilityState === "hidden" && st.view === "oct" && X && X.run && !X.paused) pause(); });
   try { G.navigator.mediaDevices.addEventListener("devicechange", function () { if (st.view === "oct" && X && X.run && !X.paused) pause(); }); } catch (e1) {}
@@ -193,12 +202,13 @@
     if (X.mode === "test") { X.pts = r.points; X.bad = c.reliable(r); return result(); }
     var p = {}; c.F.forEach(function (f) { p[f] = r.points["R:" + f]; });
     var k = c.calCheck(p); X.calErr = k !== "ok" ? k : c.reliable(r).length ? "badCal" : null;
-    if (X.calErr === "quiet") X.v = 10; if (X.calErr === "loud") X.v = 5;
+    // A new pair moves to another volume. An added listener never changes the volume or the zero already set.
+    if (X.calErr && X.calErr !== "badCal") { if (X.idx >= 0) X.calErr = "addNo"; else { var v = Math.max(2, Math.min(14, X.v + (X.calErr === "quiet" ? 3 : -3))); if (v === X.v) X.calErr = "cannot"; X.v = v; } }
     if (!X.calErr) { var a = saved(); if (X.idx >= 0 && a[X.idx] && a[X.idx].v === X.v) a[X.idx].z.push(p); else { if (X.idx >= 0) a.splice(X.idx, 1); a.unshift({ k: X.k, v: X.v, z: [p] }); X.idx = 0; } keepAll(a); }
     calDone();
   }
   function calDone(focus) {
-    wrap("occd", X.calErr ? S.repeat : S.zeroSet, '<p class="ol-lede">' + h(X.calErr ? S[X.calErr] : S.zeroLine) + "</p>" + (X.calErr ? btn("ocredo", S.repeat, true) : btn("octest", S.testNow, true, ' data-v="' + X.idx + '"') + btn("ocadd", S.addL, false, ' data-v="' + X.idx + '"')), toHome, calDone, focus);
+    wrap("occd", X.calErr ? S.repeat : S.zeroSet, '<p class="ol-lede">' + h(X.calErr ? S[X.calErr] : S.zeroLine, { n: X.v }) + "</p>" + (X.calErr ? btn("ocredo", S.repeat, true) : btn("octest", S.testNow, true, ' data-v="' + X.idx + '"') + btn("ocadd", S.addL, false, ' data-v="' + X.idx + '"')), toHome, calDone, focus);
   }
   A.ocredo = function () { ready(); };
 

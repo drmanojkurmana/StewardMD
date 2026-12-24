@@ -12,7 +12,9 @@
       "MBBS summary only for unilateral vs bilateral vocal fold palsy; detailed nerve positions, SLN glide and surgery are in resident lesson enr2-vocal-cord-palsy"
     ]
   },
-  "competencies": ["EN4.41"],
+  "competencies": [
+    "EN4.41"
+  ],
   "title": {
     "en": "Laryngitis and the paralysed vocal cord",
     "hi": "लैरिंजाइटिस (laryngitis) और पक्षाघातग्रस्त स्वर रज्जु"
@@ -24,20 +26,20 @@
   "see": {
     "img": "learn/media/en5-laryngitis-palsy.webp",
     "w": 960,
-    "h": 717,
+    "h": 720,
     "alt": {
-      "en": "Laryngoscopy view showing an immobile paramedian vocal fold with bowing on the viewer's left, a normal mobile vocal fold abducted on the viewer's right, pooled foamy secretions in the piriform sinus on the viewer's left, and fluid crossing the posterior glottis.",
-      "hi": "लैरिंजोस्कोपी दृश्य जिसमें बाईं ओर एक पतली, पैरामीडियन स्थिति में रुकी हुई स्वर रज्जु, दाईं ओर सामान्य हिलती हुई रज्जु, दर्शक की बाईं ओर पाइरीफ़ॉर्म फ़ॉसा में जमा झागदार लार और ग्लॉटिस के पार जाता तरल दिख रहा है।"
+      "en": "Laryngoscopy view while the patient breathes in, epiglottis at the top. The vocal fold on the viewer's left stays near the midline and is thin and bowed. The fold on the viewer's right is straight and swings open. Frothy saliva is pooled in the piriform sinus on the viewer's left.",
+      "hi": "साँस लेते समय लेरिंगोस्कोपी का दृश्य, ऊपर एपिग्लॉटिस। देखने वाले के बाईं ओर की स्वर रज्जु बीच के पास रुकी है, पतली और मुड़ी हुई है। दाईं ओर की रज्जु सीधी है और खुलती है। देखने वाले के बाईं ओर पाइरीफ़ॉर्म साइनस में झागदार लार जमा है।"
     },
     "caption": {
-      "en": "Immobile vocal fold with bowing, pooled piriform secretions and aspiration: inflamed folds still move, a paralysed fold does not.",
-      "hi": "रुकी और ढीली स्वर रज्जु, पाइरीफ़ॉर्म में जमा लार और एस्पिरेशन: सूजी रज्जु हिलती हैं, पक्षाघात वाली रज्जु नहीं।"
+      "en": "Breathing in with one paralysed vocal fold: only the healthy fold swings open. In laryngitis both folds are red but both still move.",
+      "hi": "एक पक्षाघात वाली स्वर रज्जु के साथ साँस लेना: केवल स्वस्थ रज्जु खुलती है। लैरिंजाइटिस में दोनों रज्जु लाल होती हैं, पर दोनों हिलती हैं।"
     },
     "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.43,
-        "y": 0.47,
+        "x": 0.437,
+        "y": 0.5,
         "label": {
           "en": "Paralysed paramedian fold",
           "hi": "रुकी हुई पैरामीडियन रज्जु (paralysed fold)"
@@ -48,7 +50,7 @@
         }
       },
       {
-        "x": 0.59,
+        "x": 0.615,
         "y": 0.47,
         "label": {
           "en": "Normal mobile fold",
@@ -60,8 +62,8 @@
         }
       },
       {
-        "x": 0.34,
-        "y": 0.66,
+        "x": 0.33,
+        "y": 0.73,
         "label": {
           "en": "Pooled piriform secretions",
           "hi": "पाइरीफ़ॉर्म फ़ॉसा में जमा लार (pooling)"
@@ -72,15 +74,15 @@
         }
       },
       {
-        "x": 0.51,
-        "y": 0.6,
+        "x": 0.525,
+        "y": 0.42,
         "label": {
-          "en": "Posterior glottic gap and aspiration",
-          "hi": "पिछला गैप व एस्पिरेशन (aspiration)"
+          "en": "Airway open to one side",
+          "hi": "एक ओर खुला वायुमार्ग"
         },
         "note": {
-          "en": "Incomplete closure allows thin liquids to enter the airway, increasing cough and chest-infection risk.",
-          "hi": "अधूरा जुड़ाव पतले तरल को श्वासनली में जाने देता है, जिससे खाँसी और निमोनिया का ख़तरा बढ़ता है।"
+          "en": "The gap is uneven because one fold does not move. When the patient speaks or swallows, the folds may not meet, so the voice is breathy and thin liquids can enter the airway.",
+          "hi": "एक रज्जु नहीं हिलती, इसलिए जगह असमान है। बोलते या निगलते समय रज्जु आपस में नहीं मिल पातीं, इसलिए आवाज़ हवादार होती है और पतले तरल वायुमार्ग में जा सकते हैं।"
         }
       }
     ]
@@ -241,7 +243,9 @@
   "test": {
     "mcqTopic": "larynx-voice"
   },
-  "glossary": ["en5-vocal-fold-palsy"],
+  "glossary": [
+    "en5-vocal-fold-palsy"
+  ],
   "sources": [
     "Stachler RJ, Francis DO, Schwartz SR, et al. AAO-HNSF Clinical Practice Guideline: Hoarseness (Dysphonia) (Update). Otolaryngol Head Neck Surg 2018. https://pubmed.ncbi.nlm.nih.gov/29494321/",
     "Aboul Hosn O, Sutton AE. Acute Laryngitis. StatPearls (2026). https://pubmed.ncbi.nlm.nih.gov/30521292/",

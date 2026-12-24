@@ -284,7 +284,7 @@ Pathway: sound in stimulus ear -> cochlea -> CN VIII -> cochlear nucleus -> supe
 ## Testing a real patient with a phone and headphones (otos-hearcheck.js)
 
 ### H34. Setting zero (biological calibration)
-- Phone and headphone loudness is not calibrated, so a listener aged 18 to 35 with normal hearing takes the test first, on the same phone, headphones and volume. Their threshold at each tone becomes 0 dB. Up to three listeners are averaged.
+- Phone and headphone loudness is not calibrated, so a listener aged 18 to 35 with normal hearing takes the test first, on the same phone, headphones and volume. Their threshold at each tone becomes 0 dB. Up to three listeners are averaged. Zero is measured in the listener's right ear and used for both sides, so a left and right earbud that differ in loudness add an error.
 - The volume is reproduced by counting button presses from zero. The app cannot read the volume, so a changed volume gives a wrong result.
 - **Source:** Masalski et al. 2014 (https://doi.org/10.2196/jmir.2798) and 2016 (https://doi.org/10.2196/jmir.4987).
 

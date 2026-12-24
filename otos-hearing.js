@@ -59,10 +59,12 @@
   var AC = null;
   function beep(f, ear, ms) {
     if (!U || !U.sound) return;
+    var v = Math.max(0.003, Math.min(0.12, 0.06 * Math.pow(10, ((U.guide && U.run && U.tab === "tones" ? U.run.level : U.level) - 60) / 40))); // louder and softer can be heard, not measured
+    try { if (G.navigator.audioSession) G.navigator.audioSession.type = "ambient"; } catch (e1) {} // mixes with the doctor's music
     try {
       AC = AC || new (G.AudioContext || G.webkitAudioContext)();
       var o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime, p = AC.createStereoPanner ? AC.createStereoPanner() : null;
-      o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.03); g.gain.setValueAtTime(0.06, t + ms / 1000 - 0.05); g.gain.linearRampToValueAtTime(0, t + ms / 1000);
+      o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.03); g.gain.setValueAtTime(v, t + ms / 1000 - 0.05); g.gain.linearRampToValueAtTime(0, t + ms / 1000);
       o.connect(g); if (p) { p.pan.value = ear === "R" ? 1 : -1; g.connect(p); p.connect(AC.destination); } else g.connect(AC.destination);
       o.start(t); o.stop(t + ms / 1000);
     } catch (e) {}
@@ -146,7 +148,7 @@
   A.ohcase = function (b) { start(b.getAttribute("data-t")); };
   function start(id) {
     c = D.filter(function (x) { return x.id === id; })[0]; if (!c) return list();
-    U = { tab: "story", ear: "R", route: "ac", f: 1000, level: 40, mask: null, phone: "supra", plot: {}, light: null, fork: null, climb: null, tymp: {}, chosen: null, sound: false, guide: true, run: null, skip: {} };
+    U = { tab: "story", ear: "R", route: "ac", f: 1000, level: 40, mask: null, phone: "supra", plot: {}, light: null, fork: null, climb: null, tymp: {}, chosen: null, sound: true, guide: true, run: null, skip: {} };
     show();
   }
   function show(focus) {

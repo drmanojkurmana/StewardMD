@@ -6,7 +6,7 @@ const h = await start("otos-hearcheck", [8975, 9475]); const { ok, ev, until, ta
 await h.size(390, 844); await h.app(); await h.theme(true);
 await ev(`localStorage.removeItem("smd_otos_phones"); window.SMD_OTOS_FAST=25;
   window.EAR={R:{},L:{},log:[],on:false};
-  window.AudioContext=window.webkitAudioContext=function(){ this.state="running"; this.currentTime=0; this.destination={}; this.resume=function(){}; this.close=function(){this.state="closed";};
+  window.AudioContext=window.webkitAudioContext=function(){ window.CTX=this; this.state="suspended"; this.currentTime=0; this.destination={}; this.resume=function(){ var c=this; if(!EAR.broken) setTimeout(function(){ c.state="running"; }, 30); }; this.close=function(){this.state="closed";};
     var self=this; this.createGain=function(){ var g={peak:0,to:null,ch:0,gain:{setValueAtTime:function(v){g.peak=Math.max(g.peak,v);},linearRampToValueAtTime:function(v){g.peak=Math.max(g.peak,v);}},connect:function(m,o,i){g.ch=i;}}; self.g=g; return g; };
     this.createChannelMerger=function(){ return {connect:function(){}}; };
     this.createStereoPanner=function(){ return {pan:{},connect:function(){}}; };
@@ -18,7 +18,7 @@ if (!ok(await h.labs(), "Otós opens on the Labs tab")) await h.end();
 ok(await ev(`return document.querySelector("#smdOtos .ol-lab").getAttribute("data-t")==="check";`), "testing a patient is the first row in Labs"); await shot("c-hub");
 await tap("[data-act=olcheck]"); ok(/within 24 hours/.test(await text()) && /screening test/.test(await text()), "warnings and limits are on the first screen"); await shot("c-home");
 await tap("[data-act=ocnew]"); await shot("c-kind"); await tap("[data-act=ockind][data-v=p1]"); ok(/press volume up 8 times/.test(await text()), "the volume is set by counting"); await shot("c-ready");
-await tap("[data-act=ocside]"); await h.sleep(60); ok(await ev(`return EAR.log[0].e==="R" && EAR.log[0].f===1000;`), "the first check tone is in the right ear"); await shot("c-side");
+await tap("[data-act=ocside]"); await h.sleep(400); ok(await ev(`return EAR.log[0].e==="R" && EAR.log[0].f===1000;`), "the first check tone is in the right ear"); await shot("c-side");
 await tap("[data-act=ocwhere][data-v=both]"); ok(/Mono Audio/.test(await text()), "hearing it in both ears names Mono Audio"); await tap("[data-act=ocwhere][data-v=L]"); ok(/Swap the earbuds/.test(await text()), "swapped sides are caught");
 await tap("[data-act=ocwhere][data-v=R]"); await h.sleep(700); ok(await ev(`return EAR.log[EAR.log.length-1].e==="L";`), "then the left ear"); await tap("[data-act=ocwhere][data-v=L]"); await shot("c-give");
 // volume too high: the softest tone is still heard
@@ -31,6 +31,10 @@ const loss = { 250: 10, 500: 10, 1000: 15, 2000: 30, 4000: 45, 8000: 45 };
 await tap("[data-act=octest]"); await tap("[data-act=ocside]"); await tap("[data-act=ocwhere][data-v=R]"); await tap("[data-act=ocwhere][data-v=L]"); await shot("c-better"); await tap("[data-act=ocbetter][data-v=L]");
 await listener(0, loss, {}); await tap("[data-act=ocbegin]"); await h.sleep(300);
 await tap("[data-act=ocpause]"); ok(/Paused/.test(await text()), "the test can be paused"); const n0 = await ev(`return EAR.log.length;`); await h.sleep(300); ok(await ev(`return EAR.log.length;`) === n0, "no tone plays while paused"); await shot("c-paused"); await tap("[data-act=ocresume]");
+await h.sleep(200); const before = await ev(`var r=OTOS._check.job().run; EAR.broken=true; CTX.state="interrupted"; if(CTX.onstatechange) CTX.onstatechange(); return JSON.stringify([r.i,r.cur.n,r.points]);`); await h.sleep(700);
+ok(/The sound stopped/.test(await text()) && before === await ev(`var r=OTOS._check.job().run; return JSON.stringify([r.i,r.cur.n,r.points]);`), "a call or alarm pauses the test and nothing is recorded as not heard");
+await tap("[data-act=ocresume]"); await h.sleep(300); ok(/The sound stopped/.test(await text()) && before === await ev(`var r=OTOS._check.job().run; return JSON.stringify([r.i,r.cur.n,r.points]);`), "continuing without sound pauses again");
+await ev(`EAR.broken=false; return 1;`); await tap("[data-act=ocresume]");
 ok(await until(`return OTOS._st.view==="oco";`, 90000), "the patient test ends by itself");
 const pts = await ev(`return JSON.stringify(OTOS._check.job().pts);`).then(JSON.parse);
 ok(Object.keys(loss).every((f) => Math.abs(pts["R:" + f] - loss[f]) <= 5 && Math.abs(pts["L:" + f]) <= 5), "every threshold is within 5 dB of the simulated patient " + JSON.stringify(pts));
@@ -38,6 +42,9 @@ ok(await ev(`return EAR.log.every(function(x){return x.db<=-2.9;});`), "no tone 
 const res = await text(); ok(/Worse for high tones/.test(res) && /Refer to ENT/.test(res) && /answers were steady/.test(res), "the result names the shape, the ear difference and how steady it was"); await shot("c-result");
 await ev(`document.querySelector("#smdOtos .oc-next").scrollIntoView(); return 1;`); await shot("c-next");
 ok(await ev(`return !/dB/.test(JSON.stringify(Object.keys(localStorage).map(function(k){return /otos/.test(k)&&/R:1000/.test(localStorage.getItem(k))?"dB":"";})));`), "the patient's result is not stored");
+// adding a listener who does not fit keeps the zero already set
+await ev(`OTOS.back(); return 1;`); const kept = await ev(`return localStorage.getItem("smd_otos_phones");`); await tap("[data-act=ocadd]"); await tap("[data-act=ocside]"); await h.sleep(200); await tap("[data-act=ocwhere][data-v=R]"); await tap("[data-act=ocwhere][data-v=L]"); await listener(60, {}, {}); await tap("[data-act=ocbegin]");
+ok(await until(`return OTOS._st.view==="occd";`, 60000) && /were not added/.test(await text()) && kept === await ev(`return localStorage.getItem("smd_otos_phones");`), "a listener who does not fit changes neither the volume nor the zero"); await ev(`OTOS.back(); return 1;`);
 // a patient who taps all the time
 await tap("[data-act=octest]"); await tap("[data-act=ocside]"); await tap("[data-act=ocwhere][data-v=R]"); await tap("[data-act=ocwhere][data-v=L]"); await tap("[data-act=ocbetter][data-v=R]"); await listener(0, {}, {});
 await ev(`window.TAPPER=setInterval(function(){var b=document.querySelector("#smdOtos .oc-pad"); if(b) b.click();}, 47); return 1;`); await tap("[data-act=ocbegin]"); ok(await until(`return /tap only when a tone is heard/.test(document.getElementById("smdOtos").innerText);`, 20000), "constant tapping pauses the test and says to explain again"); await ev(`clearInterval(TAPPER); return 1;`); await tap("[data-act=ocstop]");
