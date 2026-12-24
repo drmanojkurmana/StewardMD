@@ -20,6 +20,11 @@
   `node tools/tokos-learn-index.mjs otos/learn`. `otos/decks/mcq/`: built with `tools/otos-build-mcq.mjs`.
 
 ## The labs
+- **Test a patient** (`otos-hearcheck.js`, logic in `otos-models/hearcheck.js`): a real air-conduction screening test with any
+  headphones. Zero is set by a normal-hearing listener (localStorage `smd_otos_phones`); patient results are never stored. Off
+  switch for this test alone: `smd_otos_check="0"`. NOT validated against an audiometer yet. Rules H34 to H38. sound.js sets the
+  iOS audio session to "ambient" on every touch, so the test sets "playback" again before each tone.
+- **Tones tab** opens in the guided mode (one main button, same threshold search); "Set it myself" shows the full audiometer.
 - **Hearing:** one hidden ear state drives audiogram, Rinne, Weber and tympanogram. Masking noise follows the same air and
   bone paths as the tone, which is where the plateau, overmasking and the masking dilemma come from.
 - **Vertigo:** eye movements are worked out from canal physiology and compared row by row with an independently written table
