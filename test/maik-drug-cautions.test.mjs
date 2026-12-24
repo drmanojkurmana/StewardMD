@@ -123,3 +123,12 @@ test("a dose question the page answers does not wait for the model", async () =>
   assert.equal(await ask("suspected testicular torsion, usg tomorrow morning ok?"), "");
   assert.equal(await ask("amoxicillin dose adult pneumonia", { mode: "exam-mcq" }), "");
 });
+test("the wait under a warning is shown on screen, and never stays in the answer", async () => {
+  const q = "mechanical valve, dabigatran ok?", seen = [];
+  const r = await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }, (t) => seen.push(t)).catch(() => null);
+  assert.match(seen[0], /Dabigatran is contraindicated in:[\s\S]*Checking the Knowledge Base for more\.\.\.$/);
+  assert.doesNotMatch(String(r && r.text || ""), /Checking the Knowledge Base/);
+});
+test("the pause that saves power never holds a new line of the answer invisible", () => {
+  assert.match(readFileSync(at("/maik-local.js"), "utf8"), /maik-local-busy \*[^"]*:not\(\.maik-sin\)\{animation-play-state:paused/);
+});

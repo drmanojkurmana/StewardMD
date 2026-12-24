@@ -1629,7 +1629,8 @@
       if (!b) return;
       if (!d.getElementById("maik-local-busy-css")) {
         var st = d.createElement("style"); st.id = "maik-local-busy-css";
-        st.textContent = "body.maik-local-busy *:not(.maik-buffer):not(.maik-buffer *){animation-play-state:paused!important}";
+        // Not .maik-sin: a new line of the answer fades in from invisible, so pausing it hid every heading until the end (iPhone 2026-12-24).
+        st.textContent = "body.maik-local-busy *:not(.maik-buffer):not(.maik-buffer *):not(.maik-sin){animation-play-state:paused!important}";
         d.head.appendChild(st);
       }
       _busyN = Math.max(0, _busyN + (on ? 1 : -1));
@@ -2858,6 +2859,7 @@
     var p = { question: q, asked: q, history: [] };
     return Promise.all([drugSafety(p, {}), decisiveTop(p, {})]).then(function (r) { return !!(r[0] || r[1]); }).catch(function () { return false; });
   }
+  var CHECKING = "Checking the Knowledge Base for more...";
   /* Under "never give this drug", a description of the drug or of another illness only confuses: "nimesulide: never under 12" was followed by period pain (2026-12-24).
      The treatment part stays when it names a drug or says what to avoid. */
   function underWarning(text, s) {
@@ -4136,8 +4138,9 @@
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
     }).then(function (s) {
       if (!s) return answerPlain(pkg, opts, onDelta);
-      if (onDelta) try { onDelta(s.text); } catch (e) {}
-      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + underWarning(t, s)); }).then(function (r) {
+      // The model can write for a minute and have every line dropped under a firm warning: say so instead of a still screen.
+      if (onDelta) try { onDelta(s.text + "\n\n" + CHECKING); } catch (e) {}
+      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + (underWarning(t, s) || CHECKING)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (r && r.text) { var left = underWarning(r.text, s); r.text = s.text + "\n\n" + (bare(left) && !bare(dropFlagged(r.text, s.bad, s.dosed, s.only)) ? "MaiK had nothing useful to add under this warning. Open the drug in the Drug Database for more.\n\nReference: StewardMD Drug Database." : bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
         return r;
