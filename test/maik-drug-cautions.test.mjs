@@ -76,3 +76,13 @@ test("third 30 fresh questions, 2026-12-24: the page or the monograph answers fi
   assert.match(await safe("child 3 yr fever, nimesulide de dun?"), /Nimesulide is contraindicated in:\*\* Children under 12 years/);
   assert.doesNotMatch(await safe("child 14 yr fever, nimesulide?"), /under 12/);
 });
+test("under a firm warning only useful text stays", async () => {
+  const S = (q) => L.drugSafety({ question: q, asked: q, history: [] }, { pack: "maik-lite" });
+  const mao = await S("MAO inhibitor patient, pethidine de dun?");
+  assert.equal(L.underWarning("## Overview\nIt is not an MAO inhibitor. [1]\n## Clinical features\n- Pethidine does not cause tremor. [3]", mao), "");
+  const kid = await S("child 3 yr fever, nimesulide de dun?");
+  assert.equal(L.underWarning("## Treatment\n- NSAIDs are effective for dysmenorrhea. [1]\n## Follow-up\n- Re-evaluate", kid), "");
+  assert.match(L.underWarning("## Overview\nA fever.\n## Treatment\n- Paracetamol for the fever. [1]\n## Follow-up", kid), /^## Treatment\n- Paracetamol for the fever\. \[1\]$/);
+  const page = "**From the StewardMD protocol: Fever**\n- Keep the child cool.\n\nReference: StewardMD Knowledge Base.";
+  assert.equal(L.underWarning(page, kid), page);
+});

@@ -2852,6 +2852,24 @@
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
+  /* Under "never give this drug", a description of the drug or of another illness only confuses: "nimesulide: never under 12" was followed by period pain (2026-12-24).
+     The treatment part stays when it names a drug or says what to avoid. */
+  function underWarning(text, s) {
+    var left = dropFlagged(text, s.bad, s.dosed, s.only);
+    if (!s.just || /From the StewardMD protocol|the StewardMD page|Reference: StewardMD Knowledge Base/.test(left) || !(s.cautious || []).length || !s.cautious.every(function (g) { return s.bad.indexOf(g) >= 0; })) return left;
+    var no = /\b(?:avoid\w*|stop|contraindicat\w*|not recommended|do not|never|instead|alternativ\w*|withhold)\b/i, about = false, useful = false;
+    left = left.split("\n").filter(function (ln) {
+      var h = /^\W*(overview|clinical features?|diagnosis|follow[- ]?up|treatment|drug treatment|immediate steps|management)\b\W*$/i.exec(ln);
+      if (h) { about = /^(?:overview|clinical|diagnosis|follow)/i.test(h[1]); return true; }
+      if (!ln.trim()) return true;
+      var note = /^The doses MaiK wrote below/.test(ln), drug = !note && drugNames(ln).length > 0, keep = note || !about || drug && no.test(ln); if (keep && drug) useful = true; return keep;
+    }).join("\n");
+    if (!useful) return "";
+    if (!DOSE_IN_TEXT.test(left.replace(/^The doses MaiK wrote below.*$/m, ""))) left = left.replace(/^The doses MaiK wrote below.*$/m, "");
+    var L1 = left.split("\n"), out = [];   // no heading with nothing under it
+    for (var i = L1.length - 1, full = false; i >= 0; i--) { if (/^#+ /.test(L1[i]) || /^\W*(?:overview|clinical features?|diagnosis|follow[- ]?up|treatment)\W*$/i.test(L1[i])) { if (full) out.push(L1[i]); full = false; } else { if (L1[i].trim()) full = true; out.push(L1[i]); } }
+    return out.reverse().join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
   /* Below a safety block, no line may recommend the drug it warns about or call the plan safe. */
   function dropFlagged(text, bad, dosed, only) {
     // "egfr 24. continue?" on apixaban also listed dabigatran 150 mg, which that kidney function rules out: only the drug asked about keeps a dose.
@@ -4085,9 +4103,9 @@
     }).then(function (s) {
       if (!s) return answerPlain(pkg, opts, onDelta);
       if (onDelta) try { onDelta(s.text); } catch (e) {}
-      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + dropFlagged(t, s.bad, s.dosed, s.only)); }).then(function (r) {
+      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + underWarning(t, s)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
-        if (r && r.text) { var left = dropFlagged(r.text, s.bad, s.dosed, s.only); r.text = s.text + "\n\n" + (bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
+        if (r && r.text) { var left = underWarning(r.text, s); r.text = s.text + "\n\n" + (bare(left) && !bare(dropFlagged(r.text, s.bad, s.dosed, s.only)) ? "MaiK had nothing useful to add under this warning. Open the drug in the Drug Database for more.\n\nReference: StewardMD Drug Database." : bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
         return r;
       });
     });
@@ -6535,7 +6553,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
