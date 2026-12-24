@@ -24,6 +24,9 @@ export default {
     // WSQ_UPSTREAM is set only by a local `wrangler pages dev --binding` run against a local record
     // service (test/wardsynq-persistence-server.mjs); the deployed project has no such binding.
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) return forward(request, url, (env && env.WSQ_UPSTREAM) || UPSTREAM);
+    // /c/<slug> is the clinic's public page on stewardmd.in (functions/c/[slug].js): forward it too,
+    // or a clinic page address on this host would 404 against the static assets.
+    if (url.pathname.startsWith("/c/")) return forward(request, url, (env && env.WSQ_UPSTREAM) || UPSTREAM);
     return env.ASSETS.fetch(request);
   },
 };

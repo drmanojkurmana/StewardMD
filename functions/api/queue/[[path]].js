@@ -36,6 +36,7 @@ import { submitFormResponse, patientFormResponses, intakeResponses, reviewIntake
 import { vaccineCatalogue, buildImmunisation } from "../../_vaccines.js";
 import { notifyTimeline, notifyTeleLink } from "../../_queue_notify.js";
 import * as TELE from "../../_telehealth.js";
+import * as PP from "../../_public_page.js";
 import { msgRefusalIfOut } from "../../_quota.js";
 import { getEntitlement as msgEntitlement } from "../../_entitlements.js";
 import { importRoster, importFromSource } from "../../_queue_ghis.js";
@@ -6722,6 +6723,43 @@ export async function onRequest(context) {
       if (cur(saved) !== asked) return json({ ok: false, error: "not_saved", message: "The setting did not read back as sent, so do not rely on it. Try again." }, 502, request);
       return json({ ok: true, changed: ["freeReviewDays"], settings: { freeReviewDays: asked } }, 200, request);
     }
+    /* Public clinic page (functions/_public_page.js): only what the admin types for this page.
+     * staff.admin reads and saves the draft; publishing needs its own explicit confirmation.
+     * /org/update cannot change it (see the guard there). No booking in v1. */
+    if (seg === "org" && sub === "public-page") {
+      const isPublish = parts[2] === "publish";
+      const cb = method === "POST" ? await readBody(request) : {};
+      const orgId = url.searchParams.get("orgId") || cb.orgId || "";
+      const az = await ORG.authorizeOrg(env, actor, orgId, CAPS.STAFF_ADMIN);
+      if (!az.ok) return json(azRefusal(az), az.reason === "org_not_found" ? 404 : 403, request);
+      const o = await ORG.getOrg(env, orgId);
+      if (!o) return json({ ok: false, error: "org_not_found" }, 404, request);
+      const curPage = PP.normalizePublicPage(o.publicPage);
+      const view = (pg) => ({ ok: true, publicPage: pg, publicUrl: pg.slug ? PP.publicUrl(url.origin, pg.slug) : "" });
+      if (!isPublish && method === "GET") return json(view(curPage), 200, request);
+      if (method !== "POST") return json({ ok: false, error: "not_found" }, 404, request);
+      if (isPublish) {
+        const want = cb.published === true;
+        if (want && !PP.publishingOn(env)) return json({ ok: false, error: "publishing_off", message: "Public pages are not open yet. Your details are saved as a draft." }, 409, request);
+        if (want && String(cb.confirm || "") !== PP.CONFIRM_TEXT) return json({ ok: false, error: "confirm_required", message: "Type the confirmation to publish: " + PP.CONFIRM_TEXT + " Nothing was saved." }, 422, request);
+        if (want && !curPage.slug) return json({ ok: false, error: "slug_required", message: "Save a page address before publishing. Nothing was saved." }, 422, request);
+        if (want === curPage.published) return json(Object.assign(view(curPage), { changed: [] }), 200, request);
+        const r = await ORG.savePublicPage(env, orgId, Object.assign({}, curPage, { published: want }), actor.id, want ? "org:public_page_publish" : "org:public_page_unpublish");
+        if (!r.ok) return json({ ok: false, error: r.error, message: "That page address is taken by another clinic. Nothing was saved." }, 409, request);
+        const back = PP.normalizePublicPage(r.org && r.org.publicPage);
+        if (back.published !== want) return json({ ok: false, error: "not_saved", message: "The page did not read back as sent, so do not rely on it. Try again." }, 502, request);
+        return json(Object.assign(view(back), { changed: ["published"] }), 200, request);
+      }
+      const chk = PP.validatePublicPage(cb.publicPage || {});
+      if (!chk.ok) return json({ ok: false, error: "invalid_public_page", errors: chk.errors, message: "Nothing was saved. " + Object.values(chk.errors).join(" ") }, 422, request);
+      const value = Object.assign({}, chk.value, { published: curPage.published });
+      if (JSON.stringify(value) === JSON.stringify(curPage)) return json(Object.assign(view(curPage), { changed: [] }), 200, request);
+      const r = await ORG.savePublicPage(env, orgId, value, actor.id, "org:public_page");
+      if (!r.ok) return json({ ok: false, error: r.error, message: r.error === "slug_taken" ? "That page address is taken by another clinic. Nothing was saved." : "Nothing was saved." }, r.error === "slug_taken" ? 409 : 422, request);
+      const back = PP.normalizePublicPage(r.org && r.org.publicPage);
+      if (back.slug !== value.slug || back.name !== value.name) return json({ ok: false, error: "not_saved", message: "The page did not read back as sent, so do not rely on it. Try again." }, 502, request);
+      return json(Object.assign(view(back), { changed: ["publicPage"] }), 200, request);
+    }
     if (method === "GET" && (seg === "org" || seg === "rooms" || seg === "members" || seg === "wards" || seg === "beds")) {
       const orgId = url.searchParams.get("orgId") || "";
       const az = await ORG.authorizeOrg(env, actor, orgId, seg === "members" ? CAPS.STAFF_ADMIN : CAPS.QUEUE_VIEW);
@@ -7167,6 +7205,12 @@ export async function onRequest(context) {
           const curFrd = curOrg && curOrg.wardsynq && curOrg.wardsynq.freeReviewDays;
           if (wb.freeReviewDays !== curFrd) return json({ ok: false, error: "use_free_review_settings_route", message: "The free review window is changed in the price list (POST /org/free-review-settings), where it is checked and audited. Nothing was saved." }, 422, request);
           delete wb.freeReviewDays;
+        }
+        /* The public page is set only on POST /org/public-page (and published on its publish route). */
+        if (body.publicPage !== undefined) {
+          const curOrg2 = await ORG.getOrg(env, body.orgId);
+          if (JSON.stringify(PP.normalizePublicPage(body.publicPage)) !== JSON.stringify(PP.normalizePublicPage(curOrg2 && curOrg2.publicPage))) return json({ ok: false, error: "use_public_page_route", message: "The public page is changed under Branding > Public page (POST /org/public-page), where it is checked and audited. Nothing was saved." }, 422, request);
+          delete body.publicPage;
         }
         /* Owner decision 2026-09-15: level 2 tells the on-duty ward team by a named rule; only the rules built may be saved. */
         const wardRuleRefusal = level2WardRuleRefusal(body.wardsynq && body.wardsynq.criticalEscalation);

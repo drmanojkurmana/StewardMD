@@ -1098,7 +1098,22 @@
       '<button type="button" id="bpick" style="width:100%;margin-top:0;padding:13px;border:1px dashed var(--line);border-radius:10px;background:var(--card);color:var(--tl);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><span class="ms">add_photo_alternate</span>Choose logo image</button>'+
       '<div id="bfilename" style="font-size:12px;color:var(--mut);margin-top:8px;min-height:14px"></div>'+
       '<div class="err" id="berr"></div>'+
-      '<div class="row2"><button class="cancel" id="cx">Close</button><button class="btn" id="ok" style="margin:0">Save branding</button></div>');
+      '<div class="row2"><button class="cancel" id="cx">Close</button><button class="btn" id="ok" style="margin:0">Save branding</button></div>'+
+      '<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">'+
+      '<h3 style="margin:0 0 6px">Public page</h3>'+
+      '<p class="t" style="margin:0 0 12px">A simple page for your clinic with its address and doctors. Only what you type here is shown. There is no online booking on this page.</p>'+
+      '<label>Page address</label><div style="display:flex;align-items:center;gap:6px"><span style="color:var(--mut)">/c/</span><input id="ppSlug" placeholder="e.g. sunrise-clinic" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1"></div>'+
+      '<label style="margin-top:10px">Clinic name</label><input id="ppName" placeholder="Clinic name">'+
+      '<label style="margin-top:10px">About (up to 400 characters)</label><textarea id="ppAbout" maxlength="400" rows="3" style="width:100%"></textarea>'+
+      '<label style="margin-top:10px">Address</label><textarea id="ppAddress" rows="2" style="width:100%"></textarea>'+
+      '<label style="margin-top:10px">Map link (Google Maps, https)</label><input id="ppMap" placeholder="https://www.google.com/maps/...">'+
+      '<label style="margin-top:10px">Phone</label><input id="ppPhone" type="tel"><label style="margin-top:10px">WhatsApp</label><input id="ppWa" type="tel">'+
+      '<label style="margin-top:10px">Doctors (one per line: Name | Qualification | Speciality | Days | Hours)</label><textarea id="ppDocs" rows="4" style="width:100%" placeholder="Dr A Rao | MBBS | General Medicine | Mon to Sat | 9 AM to 1 PM"></textarea>'+
+      '<div class="err" id="ppErr"></div><div id="ppMsg" style="font-size:13px;color:var(--mut);min-height:16px"></div>'+
+      '<div class="row2"><button class="cancel" id="ppSave" type="button">Save public page</button><a class="btn" id="ppPreview" href="#" target="_blank" rel="noopener" style="margin:0;display:none;text-align:center">Open page</a></div>'+
+      '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-weight:400"><input type="checkbox" id="ppConfirm" style="width:20px;height:20px;flex:0 0 auto"> Anyone on the internet can see this page.</label>'+
+      '<div class="row2"><button class="cancel" id="ppPublish" type="button">Publish</button><button class="cancel" id="ppUnpublish" type="button">Unpublish</button></div>'+
+      '<div class="row2"><button class="cancel" id="ppPoster" type="button">Print QR poster</button></div>');
     sheet.querySelector("#cx").onclick=close;
     sheet.querySelector("#bpick").onclick=function(){ sheet.querySelector("#bfile").click(); };
     sheet.querySelector("#bfile").onchange=function(){ var sf=this.files[0]; sheet.querySelector("#bfilename").textContent=sf?("Selected: "+sf.name):""; };
@@ -1124,6 +1139,47 @@
           er.textContent="Could not reach the server."; btn.disabled=false; btn.textContent="Save branding";
         });
       }
+    };
+    wirePublicPage(sheet);
+  }
+  function wirePublicPage(sheet){
+    var q=function(id){return sheet.querySelector(id);};
+    var ppUrl=function(slug){ return location.origin+"/c/"+encodeURIComponent(slug||""); };
+    var live="";   // the published address; preview and poster work only for a page people can open
+    // Not loaded means blank fields: saving them would wipe the stored page.
+    var ready=function(on){ ["#ppSave","#ppPublish","#ppUnpublish","#ppPoster"].forEach(function(id){ q(id).disabled=!on; }); };
+    ready(false);
+    var fill=function(r){
+      if(!r||!r.ok){ q("#ppErr").textContent=(r&&r.message)||"Could not load the public page. Close and try again."; return; }
+      ready(true);
+      var p=r.publicPage||{}; live=p.published?(p.slug||""):"";
+      q("#ppSlug").value=p.slug||""; q("#ppName").value=p.name||""; q("#ppAbout").value=p.about||""; q("#ppAddress").value=p.address||"";
+      q("#ppMap").value=p.mapUrl||""; q("#ppPhone").value=p.phone||""; q("#ppWa").value=p.whatsapp||"";
+      q("#ppDocs").value=(p.doctors||[]).map(function(d){return [d.name,d.qualification,d.speciality,d.days,d.hours].join(" | ");}).join("\n");
+      var pv=q("#ppPreview"); if(live){ pv.href=ppUrl(live); pv.style.display=""; } else pv.style.display="none";
+      q("#ppMsg").textContent=p.published?"This page is live.":"This page is not published yet.";
+    };
+    api("org/public-page?orgId="+encodeURIComponent(st.orgId)).then(fill).catch(function(){ fill(null); });
+    var collect=function(){
+      var docs=q("#ppDocs").value.split("\n").map(function(l){return l.trim();}).filter(Boolean).map(function(l){ var a=l.split("|").map(function(x){return x.trim();}); return {name:a[0]||"",qualification:a[1]||"",speciality:a[2]||"",days:a[3]||"",hours:a[4]||""}; });
+      return {slug:q("#ppSlug").value.trim(),name:q("#ppName").value.trim(),about:q("#ppAbout").value,address:q("#ppAddress").value.trim(),mapUrl:q("#ppMap").value.trim(),phone:q("#ppPhone").value.trim(),whatsapp:q("#ppWa").value.trim(),doctors:docs};
+    };
+    q("#ppSave").onclick=function(){ q("#ppErr").textContent=""; api("org/public-page",{method:"POST",body:{orgId:st.orgId,publicPage:collect()}}).then(function(r){ if(!r||!r.ok){ q("#ppErr").textContent=(r&&r.message)||"Could not save the public page."; return; } fill(r); toast("Public page saved"); }).catch(function(){ q("#ppErr").textContent="Could not reach the server."; }); };
+    q("#ppPublish").onclick=function(){ q("#ppErr").textContent=""; if(!q("#ppConfirm").checked){ q("#ppErr").textContent="Tick the box to confirm: Anyone on the internet can see this page."; return; } api("org/public-page/publish",{method:"POST",body:{orgId:st.orgId,published:true,confirm:"Anyone on the internet can see this page."}}).then(function(r){ if(!r||!r.ok){ q("#ppErr").textContent=(r&&r.message)||"Could not publish."; return; } fill(r); toast("Public page published"); }).catch(function(){ q("#ppErr").textContent="Could not reach the server."; }); };
+    q("#ppUnpublish").onclick=function(){ q("#ppErr").textContent=""; api("org/public-page/publish",{method:"POST",body:{orgId:st.orgId,published:false}}).then(function(r){ if(!r||!r.ok){ q("#ppErr").textContent=(r&&r.message)||"Could not unpublish."; return; } fill(r); toast("Public page unpublished"); }).catch(function(){ q("#ppErr").textContent="Could not reach the server."; }); };
+    q("#ppPoster").onclick=function(){
+      var nm=q("#ppName").value.trim()||"Clinic", url=ppUrl(live);
+      if(!live){ q("#ppErr").textContent="Publish the page first, so the QR code opens it."; return; }
+      var draw=function(){
+        try{
+          var qr=qrcode(0,"M"); qr.addData(url); qr.make();
+          var w=window.open("","_blank"); if(!w){ q("#ppErr").textContent="Allow pop-ups to print the poster."; return; }
+          w.document.write("<!DOCTYPE html><html><head><title>Clinic page poster</title><style>@page{size:A4;margin:18mm}body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;text-align:center;color:#14202b}h1{font-size:30px;margin:24px 0 8px}p{font-size:16px}.addr{font-size:18px;word-break:break-all}</style></head><body><h1>"+esc(nm)+"</h1><p>Scan to see our clinic page</p><div>"+qr.createSvgTag(6,12)+"</div><p class='addr'>"+esc(url)+"</p><p>Timings can change. Call before you travel.</p></body></html>");
+          w.document.close(); w.focus(); w.print();
+        }catch(e){ q("#ppErr").textContent="Could not make the QR code."; }
+      };
+      if(typeof qrcode==="function") draw();
+      else { var sc=document.createElement("script"); sc.src="/vendor/qrcode-generator.js?v=qrgen1"; sc.onload=draw; sc.onerror=function(){ q("#ppErr").textContent="Could not load the QR maker."; }; document.head.appendChild(sc); }
     };
   }
   function uploadLogo(file,name){
