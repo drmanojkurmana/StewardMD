@@ -54,8 +54,24 @@ function loadDerm() {
   });
   return dermLoad;
 }
-function patchDerm(mat, useUv1, uni) {
+/* Skin lets light in: past the edge of the lit side red travels furthest, then green, then blue. The same wrap softens cotton a little. */
+function soften(mat, w) {
   mat.onBeforeCompile = (sh) => {
+    const chunk = THREE.ShaderChunk.lights_physical_pars_fragment, a = 'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );';
+    if (!chunk.includes(a)) return; // another three.js version: plain shading
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk.replace(a, `vec3 wr = vec3(${w.map((x) => x.toFixed(3)).join(', ')});
+      vec3 soft = saturate((vec3(dot(geometryNormal, directLight.direction)) + wr) / (1.0 + wr)); soft *= soft * (3.0 - 2.0 * soft) * 0.35 + 0.65;
+      reflectedLight.directDiffuse += soft * directLight.color * BRDF_Lambert( material.diffuseColor );`));
+  };
+}
+const looks = { // by part: MeshPhysicalMaterial settings
+  skin: (m) => { const k = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.52, specularIntensity: 0.55, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ffb59a'), bumpMap: m.map, bumpScale: 0.9 }); soften(k, [0.34, 0.12, 0.07]); return k; },
+  cloth: (m) => { const k = new THREE.MeshPhysicalMaterial({ map: m.map, color: m.map ? 0xffffff : m.color, roughness: 0.94, specularIntensity: 0.25, sheen: 0.55, sheenRoughness: 0.65, sheenColor: new THREE.Color('#dfeaec'), side: THREE.DoubleSide }); if (m.map) { k.bumpMap = m.map; k.bumpScale = 1.2; } soften(k, [0.12, 0.12, 0.12]); return k; }
+};
+function patchDerm(mat, useUv1, uni) {
+  const first = mat.onBeforeCompile;
+  mat.onBeforeCompile = (sh, R) => {
+    if (first) first.call(mat, sh, R);
     Object.assign(sh.uniforms, uni);
     sh.vertexShader = (useUv1 ? '#ifndef USE_UV1\nattribute vec2 uv1;\n#endif\n' : '') + 'varying vec2 vDermUv;\n' + sh.vertexShader.replace(
       '#include <uv_vertex>',
@@ -118,6 +134,18 @@ export async function createPatient(o = {}) { // o: {who}
       if (/lash|brow|hair/i.test(n.name + m.name)) { m.transparent = false; m.depthWrite = true; m.alphaTest = 0.35; m.side = THREE.DoubleSide; n.castShadow = !/lash|brow/.test(n.name); }
       else m.transparent = false;
       if (m.map) m.map.anisotropy = 4;
+      if (/^crop/.test(m.name)) {
+        const h = new THREE.MeshStandardMaterial({ color: 0x17120f, roughness: 0.62, envMapIntensity: 0.6 }); h.name = m.name; h.defines = { USE_UV: '', USE_UV1: '' }; n.castShadow = false; n.material = h;
+        h.onBeforeCompile = (sh) => {
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vCrop; varying vec2 vRoot;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvCrop = uv1; vRoot = uv;');
+          sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+            varying vec2 vCrop; varying vec2 vRoot; float rnd(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`).replace('#include <map_fragment>', `
+            vec2 g = vRoot * 520.0, c = floor(g); float len = rnd(c) * 0.75 + 0.25, off = length(fract(g) - 0.5 - (vec2(rnd(c + 7.0), rnd(c + 3.0)) - 0.5) * 0.4);
+            if (rnd(c + 11.0) > vCrop.y || vCrop.x > len * vCrop.y || off > 0.5 * (1.0 - 0.7 * vCrop.x / len)) discard;
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.32, 0.31), step(0.86, rnd(c + 5.0))) * (0.45 + 0.75 * vCrop.x);`);
+        };
+        h.customProgramCacheKey = () => 'smd-crop-1'; return;
+      }
       if (/eyes/.test(n.name) || /eyes/.test(m.name)) {
         const em = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.08, envMapIntensity: 0.35 });
         em.onBeforeCompile = (sh) => {
@@ -152,9 +180,9 @@ export async function createPatient(o = {}) { // o: {who}
         em.customProgramCacheKey = () => 'smd-eye-pupil-v1';
         n.material = em; n.castShadow = false;
       } else if (/^base$/i.test(n.name) || /body_m/i.test(m.name)) {
-        patchDerm(m, false, dermUni);
-      } else if (n.geometry.attributes.uv1 && /pants|shirt|legs|top/i.test(n.name + m.name)) {
-        patchDerm(m, true, dermUni);
+        n.material = looks.skin(m); n.material.name = m.name; patchDerm(n.material, false, dermUni);
+      } else if (/pants|shirt|legs|top/i.test(n.name + m.name)) {
+        n.material = looks.cloth(m); n.material.name = m.name; if (n.geometry.attributes.uv1) patchDerm(n.material, true, dermUni);
       }
     }
   });
@@ -167,6 +195,7 @@ export async function createPatient(o = {}) { // o: {who}
 
   const S = { pose: 'sitting', head: { yaw: 0, pitch: 0 }, face: {}, eyes: {}, arms: {}, legs: {}, hands: {}, feet: {}, amputee: null };
   let now = null, from = null, to = null, t = 1, dur = 1;
+  const CHEST = ['breastR', 'breastL'].filter((k) => bones[k]).map((k) => ({ b: bones[k], p: bones[k].position.clone(), d: V(0, 0, 1).applyQuaternion(rest[k].p.clone().invert()).divideScalar(bones[k].parent.getWorldScale(V()).x || 1) }));
   // Which way each limb bone points at rest, from its joint to the next one, in the patient's axes.
   body.updateMatrixWorld(true); const LIMB = { upperarm01: 'lowerarm01', lowerarm01: 'wrist', wrist: 'finger3-1', upperleg01: 'lowerleg01', lowerleg01: 'foot' }, dir0 = {};
   Object.keys(LIMB).forEach((k) => { dir0[k] = bones[LIMB[k] + 'R'].getWorldPosition(V()).sub(bones[k + 'R'].getWorldPosition(V())).normalize(); });
@@ -437,6 +466,8 @@ export async function createPatient(o = {}) { // o: {who}
     },
     tick(dt) { if (t >= 1) return false; t = Math.min(1, t + dt / dur); now = t >= 1 ? to : blend(from, to, ease(t)); apply(now); applyExtras(); return t < 1; },
     turn(deg) { const j = now.j.head || Q(); put('head', Q().setFromAxisAngle(V(0, 1, 0), deg * D).multiply(j)); }, // a quick turn on top of the pose, to the patient's left
+    // Quiet breathing, 14 a minute: the front of the chest rises about 4 mm (sec: room time).
+    breathe(sec) { const v = 0.5 - 0.5 * Math.cos(sec * 2 * Math.PI * 14 / 60); CHEST.forEach((c) => c.b.position.copy(c.p).addScaledVector(c.d, 0.004 * v)); },
     blink(on) { S.blink = on; face(S.face); },
     // The numbers as drawn: nose/crown, active face shapes, eye angles and pupil mm, hand/foot world positions and drop angles.
     read() {
@@ -485,9 +516,9 @@ export async function createPatient(o = {}) { // o: {who}
    plain canvas, so a couch view and a close-up of the eyes cost one 3D context. */
 export function studio() {
   const own = document.createElement('canvas'), R = new THREE.WebGLRenderer({ canvas: own, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
-  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.95; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
+  R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(R), env = pm.fromScene(new RoomEnvironment(), 0.04); scene.environment = env.texture; scene.environmentIntensity = 0.42; pm.dispose();
-  const key = new THREE.DirectionalLight(0xfff0e0, 2.1), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55), sc = key.shadow.camera; key.castShadow = true; key.shadow.mapSize.set(1024, 1024); sc.left = sc.bottom = -1.4; sc.right = sc.top = 1.4; sc.near = 0.5; sc.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
+  const key = new THREE.DirectionalLight(0xfff7f0, 2.0), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55), sc = key.shadow.camera; key.castShadow = true; key.shadow.mapSize.set(2048, 2048); sc.left = sc.bottom = -1.4; sc.right = sc.top = 1.4; sc.near = 0.5; sc.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
   const G = { scene, views: [], tick: null, dead: false }; let queued = 0, last = 0;
   const frame = (n) => {
     queued = 0; if (G.dead) return; G.views = G.views.filter((v) => v.canvas.isConnected); if (!G.views.length) return G.dispose();
@@ -512,18 +543,22 @@ export async function vertigoView(o) {
   const P = await createPatient({ who: o.who }), G = studio(), bed = couch(), k = { side: 1, ear: null }; let now = null, blink = 2.5, base = null, canal = null; G.patient = P; G.scene.add(P.root, bed);
   const mark = new THREE.Mesh(new THREE.SphereGeometry(0.013, 20, 14), new THREE.MeshStandardMaterial({ color: '#17b49a', emissive: '#0b6b5e', roughness: 0.4 })); mark.visible = false; P.bones.head.add(mark);
   const face = () => { const r = P.read(); return { mid: P.at('eyeR').add(P.at('eyeL')).multiplyScalar(0.5), nose: V(...r.nose), crown: V(...r.crown) }; };
+  // A blurred examination room behind the couch, cut to the shape of the screen, and the couch's soft shadow on the floor.
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.22 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.74; floor.receiveShadow = true; G.scene.add(floor);
+  let back = null; fileUrl('room', 'webp').then((u) => new THREE.TextureLoader().setCrossOrigin('anonymous').loadAsync(u)).then((x) => { x.colorSpace = THREE.SRGBColorSpace; back = x; if (G.dead) x.dispose(); else G.draw(); }, () => {}); // without it the plain background stays
+  const roomBehind = (c) => { G.scene.background = back; if (!back) return; const fit = c.aspect / (back.image.width / back.image.height), rx = Math.min(1, fit), ry = Math.min(1, 1 / fit); back.repeat.set(rx, ry); back.offset.set((1 - rx) / 2, (1 - ry) / 2); };
   const couchCam = (a) => { const f = Math.max(1, 1.62 / a); return { from: V(0.62, 1.22, 2.72 * k.side).multiplyScalar(f), at: V(0.13, 0.27, 0), fov: 27, key: V(-0.9, 2.9, 2.2 * k.side), fill: V(2.6, 0.9, 1.6 * k.side) }; };
   // The examiner looks straight at the face as it is held, so a quick turn of the head is seen as a turn.
   const eyeCam = (a) => { const f = base || face(), up = f.crown, at = f.mid.clone().addScaledVector(up, -0.003), left = V(0, 0, 0).crossVectors(up, f.nose), from = at.clone().addScaledVector(f.nose, 0.62); return { from, at, up, fov: 2 * Math.atan(0.064 / a / 0.62) / D, key: at.clone().addScaledVector(f.nose, 1.5).addScaledVector(up, 0.8).addScaledVector(left, -0.6), fill: from.clone().addScaledVector(left, 1.2) }; };
   const cover = (g, w, h) => { if (!now || !now.cover) return; const x = w * (now.cover === 'R' ? 0.25 : 0.75), r = Math.min(w * 0.17, h * 0.44); g.fillStyle = '#15191b'; g.beginPath(); g.arc(x, h * 0.44, r, 0, 7); g.fill(); g.fillRect(x - r * 0.1, h * 0.44 + r * 0.9, r * 0.2, h); };
-  const attach = (c, e) => { if (c) G.view(c, couchCam, { hide: (on) => { mark.visible = on && !!k.ear; } }); if (e) G.view(e, eyeCam, { hide: (on) => { bed.visible = !on; }, over: cover }); };
+  const attach = (c, e) => { if (c) { const v = G.view(c, couchCam, { before: () => roomBehind(v.cam), hide: (on) => { mark.visible = on && !!k.ear; if (!on) G.scene.background = null; } }); } if (e) G.view(e, eyeCam, { hide: (on) => { bed.visible = !on; }, over: cover }); };
   // The eyes come as seen on the SCREEN by someone facing the patient: x to the right, y down, both -1 to 1; rot clockwise.
   const toEye = (e) => ({ x: -(e.x || 0) * 34, y: -(e.y || 0) * 26, t: -(e.rot || 0) * 0.32 / D });
   G.tick = (t, dt) => {
     if (canal) canal.tick(dt); const moving = P.tick(dt), live = o.now ? o.now() : null; if (moving || !base || !live) { P.turn(0); base = face(); }
     if (live) { P.set({ eyes: { R: toEye(live.R), L: toEye(live.L) } }); P.turn((live.head || 0) * 21); } else if (now) P.set({ eyes: {} });
     now = live; blink -= dt; if (!live && !o.still) { if (blink < -0.14) { P.blink(false); blink = 2.5 + Math.random() * 3; } else if (blink < 0) P.blink(true); } else if (blink < 0) { P.blink(false); blink = 2.5; }
-    return moving || !!live || !o.still;
+    if (!o.still) P.breathe(t); return moving || !!live || !o.still;
   };
   attach(o.couch, o.eyes);
   // The inner ear beside the patient (otos-labyrinth.mjs), turning as his head turns. s: see canalView.set.
@@ -543,9 +578,9 @@ export async function vertigoView(o) {
 /* One canvas with the room light. view: {couch} */
 export function room(canvas, o = {}) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }), dark = o.dark;
-  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.95; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(o.fov || 28, 1, 0.05, 30), pm = new THREE.PMREMGenerator(R), env = pm.fromScene(new RoomEnvironment(), 0.04); scene.environment = env.texture; scene.environmentIntensity = 0.42; pm.dispose();
-  const key = new THREE.DirectionalLight(0xfff0e0, 2.1), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = key.shadow.camera.bottom = -1.4; key.shadow.camera.right = key.shadow.camera.top = 1.4; key.shadow.camera.near = 0.5; key.shadow.camera.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
+  const key = new THREE.DirectionalLight(0xfff7f0, 2.0), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = key.shadow.camera.bottom = -1.4; key.shadow.camera.right = key.shadow.camera.top = 1.4; key.shadow.camera.near = 0.5; key.shadow.camera.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
   const G = { R, scene, cam, key, fill, tick: null, dead: false }; let queued = 0, last = 0;
   const frame = (n) => { queued = 0; if (G.dead || !canvas.isConnected) return G.dispose(); const dt = Math.min(0.05, (n - last) / 1000 || 0.016); last = n; const more = G.tick ? G.tick(n / 1000, dt) : false; R.render(scene, cam); if (more) G.draw(); };
   G.draw = () => { if (!queued && !G.dead) queued = requestAnimationFrame(frame); };
