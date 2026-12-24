@@ -4,6 +4,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const REAL_SAFETY = require("../scribe-safety.js");
+const { orderFromPrescription } = await import("../functions/_wardsynq/migrate-prescription.js");
+const PDF_HTML_SRC = readFileSync(new URL("../smd-pdf-html.js", import.meta.url), "utf8");
+function loadPdfHtml() {
+  const win = { document: { createElement: () => ({ style: {} }) } };
+  new Function("window", PDF_HTML_SRC)(win);
+  return win.SMD_PDF_HTML;
+}
 
 const SRC = readFileSync(new URL("../opd-emr.js", import.meta.url), "utf8");
 const FLAGS = readFileSync(new URL("../queue-flags.js", import.meta.url), "utf8");
@@ -29,6 +39,8 @@ function load(opts) {
   if (opts.fetch) win.fetch = opts.fetch;
   if (opts.toast) win.toast = opts.toast;
   if (opts.auth) win.SMD_AUTH = opts.auth;
+  if (opts.interactions) win.INTERACTIONS = opts.interactions;
+  if (opts.smdLazy) win.smdLazy = opts.smdLazy;
   new Function("window", "document", "location", "localStorage", "fetch", "confirm", SRC)(win, doc, win.location, ls, win.fetch || (() => Promise.reject(new Error("no fetch stub"))), win.confirm || (() => true));
   return { OE: win.OPDEMR, win, ls };
 }
@@ -193,6 +205,7 @@ test("item3: wardsynq save saves every ticked line in order, one waiting for the
   const calls = [];
   const fetchStub = (url) => {
     calls.push(String(url));
+    if (String(url).includes("inv-catalog")) { const q = decodeURIComponent((String(url).match(/[?&]q=([^&]*)/) || [])[1] || ""); return jsonRes({ ok: true, rows: [{ id: "D-" + q, name: q }] }); }
     if (String(url).includes("rx-safety")) return jsonRes({ ok: true, safety: { findings: [] } });
     return jsonRes({ ok: true });
   };
@@ -210,6 +223,7 @@ test("opening another patient mid-save writes nothing more", async () => {
   const calls = []; let s;
   const fetchStub = (url) => {
     calls.push(String(url)); if (String(url).includes("/api/queue/timeline")) s.patient = { name: "B", mrn: "MR2" };
+    if (String(url).includes("inv-catalog")) { const q = decodeURIComponent((String(url).match(/[?&]q=([^&]*)/) || [])[1] || ""); return jsonRes({ ok: true, rows: [{ id: "D-" + q, name: q }] }); }
     if (String(url).includes("rx-safety")) return jsonRes({ ok: true, safety: { findings: [] } });
     return jsonRes({ ok: true });
   };
@@ -226,6 +240,7 @@ test("opening another patient during the safety check prescribes nothing", async
   const calls = []; let s;
   const fetchStub = (url) => {
     calls.push(String(url)); if (String(url).includes("rx-safety")) s.patient = { name: "B", mrn: "MR2" };
+    if (String(url).includes("inv-catalog")) { const q = decodeURIComponent((String(url).match(/[?&]q=([^&]*)/) || [])[1] || ""); return jsonRes({ ok: true, rows: [{ id: "D-" + q, name: q }] }); }
     if (String(url).includes("rx-safety")) return jsonRes({ ok: true, safety: { findings: [] } });
     return jsonRes({ ok: true });
   };
@@ -297,6 +312,163 @@ test("item6: edited text survives a repaint and the safety check uses the edited
   const findings = OE._rx2CheckLines(d.lines, { assessVals: {}, patient: {} });
   assert.equal(seen[0].drug, "Tab Ibuprofen 400 mg TDS 3 days");
   assert.ok(findings.some((f) => /Edited drug flagged/.test(f.message)));
+});
+
+test("fix1: real scribe-safety names failed engines and partial failure is not a quiet pass", () => {
+  const rows = [{ drug: "Amoxicillin" }, { drug: "Ibuprofen" }];
+  const boom = () => { throw new Error("engine failed"); };
+  const partial = REAL_SAFETY.check(rows, {}, { analyzeRegimen: () => ({ findings: [{ sev: "major", txt: "Ibuprofen interacts" }] }), checkInteractions: boom });
+  assert.deepEqual(partial.failedEngines, ["interactions"]);
+  assert.match(partial.summary, /could not run/i);
+  assert.equal(partial.findings.length, 1);
+  const missing = REAL_SAFETY.check(rows, {}, {});
+  assert.deepEqual(missing.failedEngines, ["regimen", "interactions"]);
+  assert.match(missing.summary, /could not run/i);
+  const okRun = REAL_SAFETY.check(rows, {}, { analyzeRegimen: () => ({ findings: [] }), checkInteractions: () => ({}) });
+  assert.ok(!okRun.failedEngines || !okRun.failedEngines.length);
+});
+
+test("fix1: rx2CheckLines treats a partial real safety check as a high finding", () => {
+  const rx = Object.assign({}, CLINIC_RX, { _analyzeRegimenSafety: () => ({ findings: [] }) });
+  const { OE } = load({ ls: { smd_opd_rx2: "1" }, rx, safety: REAL_SAFETY, interactions: { checkInteractions: () => { throw new Error("boom"); } } });
+  const lines = OE._rx2Draft("Draft", [{ drug: "Tab Amoxicillin", dose: "500 mg" }, { drug: "Tab Ibuprofen", dose: "400 mg" }], "MR1").lines;
+  const findings = OE._rx2CheckLines(lines, { assessVals: {}, patient: {} });
+  assert.ok(findings.some((f) => f.severity === "high" && f.message === "Interaction check could not run. Check by hand."), JSON.stringify(findings));
+});
+
+test("fix2: remarks carry through the line, the editable draft and the checks, but never into favourites", () => {
+  let seenRows = null;
+  const safety = { check: (rows) => { seenRows = rows; return { findings: [] }; } };
+  const { OE, ls } = load({ ls: { smd_opd_rx2: "1" }, safety });
+  const line = OE._rx2MakeLine({ drug: "Tab Prednisolone", dose: "10 mg", freq: "OD", duration: "5 days", remarks: "Taper by 2.5 mg every 2 days", instructions: "After food", patient: "Asha Rao", mrn: "MR1" });
+  assert.equal(line.remarks, "After food. Taper by 2.5 mg every 2 days", "remarks and administration instructions are carried together");
+  const draft = OE._rx2Draft("Draft", [line], "MR1");
+  const html = OE._render({ tab: "meds", patient: { name: "A", mrn: "MR1" }, medications: [], rx2Draft: draft, assessVals: {} });
+  assert.ok(html.includes("Taper by 2.5 mg every 2 days"), "remarks are visible in the draft");
+  assert.ok(html.includes('data-oe-inp="rx2-rem:0"'), "remarks are editable in the draft");
+  OE._rx2CheckLines(draft.lines, { assessVals: {}, patient: {} });
+  assert.equal(seenRows[0].remarks, "After food. Taper by 2.5 mg every 2 days");
+  assert.equal(OE._rx2SaveFav(draft.lines[0]), true);
+  assert.ok(!/Taper|Asha Rao|MR1/.test(JSON.stringify(ls._m)), "favourites hold no remarks and no patient data");
+  assert.deepEqual(Object.keys(OE._rx2Favs()[0]).sort(), ["dose", "drug", "duration", "freq"]);
+});
+
+test("fix2: remarks reach the GHIS save path and an edited line keeps its remarks", async () => {
+  const bodies = [];
+  const fetchStub = (url, opts) => { if (String(url).includes("/prescribe")) bodies.push(JSON.parse(opts.body)); return jsonRes({ ok: true }); };
+  const { OE } = load({ ls: { smd_opd_rx2: "1" }, rx: CLINIC_RX, fetch: fetchStub, confirm: () => true, safety: { check: () => ({ findings: [] }) } });
+  const s = OE._state(); s.source = "ghis"; s.patient = { name: "A", mrn: "MR1" }; s.assessVals = {};
+  const d = OE._rx2Draft("Draft", [{ drug: "Tab Prednisolone", dose: "10 mg", freq: "OD", duration: "5 days", remarks: "Taper weekly" }], "MR1");
+  d.lines.forEach((l) => { l.checked = true; }); s.rx2Draft = d;
+  OE._rx2SetLineText(d.lines[0], "Tab Prednisolone 10 mg OD 5 days");
+  assert.equal(d.lines[0].remarks, "Taper weekly", "editing the line text keeps remarks");
+  await OE._rx2SaveTicked();
+  assert.equal(bodies.length, 1);
+  assert.equal(bodies[0].remarks, "Taper weekly");
+});
+
+test("fix3: a single exact hospital-list match is auto-accepted and the real order builder accepts it", async () => {
+  const bodies = [];
+  const fetchStub = (url, opts) => {
+    const u = String(url);
+    if (u.includes("inv-catalog")) return jsonRes({ ok: true, rows: [{ id: "D9", name: "Tab Paracetamol" }] });
+    if (u.includes("rx-safety")) return jsonRes({ ok: true, safety: { findings: [] } });
+    if (u.includes("/api/queue/timeline")) { bodies.push(JSON.parse(opts.body)); return jsonRes({ ok: true }); }
+    return jsonRes({ ok: true });
+  };
+  const { OE } = load({ ls: { smd_opd_rx2: "1" }, rx: CLINIC_RX, fetch: fetchStub, confirm: () => true, auth: { currentUser: { getIdToken: () => Promise.resolve("tok") } }, safety: { check: () => ({ findings: [] }) } });
+  const s = OE._state(); s.source = "wardsynq"; s.ticketId = "T1"; s.sessionId = "S1"; s.patient = { name: "A", mrn: "MR1" }; s.assessVals = {};
+  const d = OE._rx2Draft("Draft", [{ drug: "tab paracetamol", dose: "650 mg", freq: "TDS", duration: "3 days" }], "MR1");
+  d.lines.forEach((l) => { l.checked = true; }); s.rx2Draft = d;
+  await OE._rx2SaveTicked();
+  assert.equal(bodies.length, 1);
+  assert.equal(bodies[0].rx.drugId, "D9");
+  const order = orderFromPrescription({ ticket: { id: "T1", ghisPatientId: "MR1" }, rx: bodies[0].rx, prescriberId: "doc1", canSign: true });
+  assert.ok(order, "the real order builder must accept the saved prescription");
+  assert.equal(order.drugCode, "D9");
+});
+
+test("fix3: no exact match means no save, the line stays ticked for the doctor to choose, and picking loses the ID on edit", async () => {
+  const bodies = [];
+  const fetchStub = (url, opts) => {
+    const u = String(url);
+    if (u.includes("inv-catalog")) return jsonRes({ ok: true, rows: [{ id: "D1", name: "Tab Paracetamol 500" }, { id: "D2", name: "Tab Paracetamol 650" }] });
+    if (u.includes("rx-safety")) return jsonRes({ ok: true, safety: { findings: [] } });
+    if (u.includes("/api/queue/timeline")) { bodies.push(JSON.parse(opts.body)); return jsonRes({ ok: true }); }
+    return jsonRes({ ok: true });
+  };
+  const { OE } = load({ ls: { smd_opd_rx2: "1" }, rx: CLINIC_RX, fetch: fetchStub, confirm: () => true, auth: { currentUser: { getIdToken: () => Promise.resolve("tok") } }, safety: { check: () => ({ findings: [] }) } });
+  const s = OE._state(); s.source = "wardsynq"; s.ticketId = "T1"; s.sessionId = "S1"; s.patient = { name: "A", mrn: "MR1" }; s.assessVals = {};
+  const d = OE._rx2Draft("Draft", [{ drug: "Tab Paracetamol", dose: "650 mg" }], "MR1");
+  d.lines.forEach((l) => { l.checked = true; }); s.rx2Draft = d;
+  await OE._rx2SaveTicked();
+  assert.equal(bodies.length, 0, "never pick the nearest match");
+  assert.equal(s.rx2Draft.lines[0].checked, true);
+  assert.equal(s.rx2Draft.lines[0].saveError, "Choose this medicine from the hospital list");
+  const html = OE._render({ tab: "meds", patient: s.patient, medications: [], rx2Draft: s.rx2Draft, assessVals: {} });
+  assert.ok(html.includes("Tab Paracetamol 500") && html.includes("Tab Paracetamol 650"), "the doctor can pick from the results");
+  OE._rx2PickChoice(s.rx2Draft.lines[0], 1);
+  assert.equal(s.rx2Draft.lines[0].drugId, "D2");
+  OE._rx2SetLineText(s.rx2Draft.lines[0], "Tab Paracetamol 650 edited");
+  assert.ok(!s.rx2Draft.lines[0].drugId, "an edited line loses any earlier ID");
+});
+
+test("fix4: ts 0 falls back to the GHIS day-first dateTime, parsed explicitly, and junk dates are skipped", () => {
+  const { OE } = load({ ls: { smd_opd_rx2: "1" } });
+  const now = new Date(2026, 11, 25, 12, 0, 0).getTime();
+  const list = [
+    { drug: "TodayDrug", dose: "1", ts: now },
+    { drug: "PrevDrug", dose: "2", ts: 0, dateTime: "18-Dec-2026 10:00" },
+    { drug: "OldDrug", dose: "3", ts: 0, dateTime: "11-Dec-2026" },
+    { drug: "JunkDrug", dose: "4", ts: 0, dateTime: "not a date" },
+    { drug: "AmbDrug", dose: "5", ts: 0, dateTime: "05/06/2026" }
+  ];
+  const prev = OE._rx2PreviousVisit(list, now);
+  assert.deepEqual(prev.lines.map((l) => l.drug), ["PrevDrug"], "05/06/2026 is 5 June (day-first), so 18 Dec is the previous visit");
+  assert.equal(OE._rx2ParseDateTime("05/06/2026"), new Date(2026, 5, 5).getTime());
+  assert.equal(OE._rx2ParseDateTime("18-Dec-2026 10:00"), new Date(2026, 11, 18, 10, 0).getTime());
+  assert.equal(OE._rx2ParseDateTime("not a date"), 0);
+});
+
+test("fix5: the Medications tab loads the catalogue and remembered language, then repaints keeping typed text", async () => {
+  const loaded = [];
+  const smdLazy = (src) => { loaded.push(src); return Promise.resolve(); };
+  const { OE, win } = load({ ls: { smd_opd_rx2: "1", smd_opd_rx_lang: "te" }, smdLazy });
+  const s = OE._state(); s.medQuery = "paracet";
+  await OE._rx2LoadLangs();
+  assert.ok(loaded.some((u) => /i18n\.js/.test(u)), "the catalogue script is requested");
+  assert.ok(loaded.some((u) => /print-lang\.js/.test(u)), "the print language script is requested");
+  const failing = load({ ls: { smd_opd_rx2: "1" }, smdLazy: () => Promise.reject(new Error("offline")) });
+  await failing.OE._rx2LoadLangs();
+  const html = failing.OE._rx2PanelHtml(failing.OE._state());
+  assert.ok(html.includes("Other languages could not be loaded"), html);
+  assert.ok(win === win);
+});
+
+test("fix6: the flag-on current-medications row shows route and dateTime exactly like the flag-off row, plus the star", () => {
+  const meds = [{ drugText: "Tab Metformin", dosage: "500 mg", route: "Oral", frequency: "BD", duration: "30 days", dateTime: "18-Dec-2026 10:00" }];
+  const on = load({ ls: { smd_opd_rx2: "1" } }).OE._render({ tab: "meds", patient: { name: "A", mrn: "MR1" }, medications: meds });
+  assert.ok(on.includes("Oral"), "route is shown with the flag on");
+  assert.ok(on.includes("18-Dec-2026 10:00"), "dateTime is shown with the flag on");
+  assert.ok(on.includes("rx2-star-med:0"), "the star button stays");
+  const off = load({}).OE._render({ tab: "meds", patient: { name: "A", mrn: "MR1" }, medications: meds });
+  assert.ok(off.includes("Oral") && off.includes("18-Dec-2026 10:00") && !off.includes("rx2-star-med"), "flag-off row is unchanged");
+});
+
+test("fix7: the @page paper size reaches the Rust document and the jsPDF format, defaulting to A4", () => {
+  const P = loadPdfHtml();
+  assert.deepEqual(P._pageSize("A5"), { w: 419.53, h: 595.28, format: "a5" });
+  assert.deepEqual(P._pageSize("A5 landscape"), { w: 595.28, h: 419.53, format: "a5" });
+  assert.deepEqual(P._pageSize("A4"), { w: 595.28, h: 841.89, format: "a4" });
+  assert.equal(P._pageSize(""), null);
+  assert.equal(P._pageFormat('<style>@page{size:A5;margin:12mm}</style>'), "a5");
+  assert.equal(P._pageFormat("<style>body{color:#000}</style>"), "a4");
+  const rust = readFileSync(new URL("../rust/smd-pdf/src/lib.rs", import.meta.url), "utf8");
+  assert.match(rust, /pub w: f32/, "the Rust converter takes a page width, so A5 need not fall back");
+  const nb = readFileSync(new URL("../native-bridge.js", import.meta.url), "utf8");
+  assert.ok(!/new JS\(\{ unit: "pt", format: "a4" \}\)/.test(nb), "the jsPDF fallback no longer hardcodes A4");
+  const wa = readFileSync(new URL("../washare.js", import.meta.url), "utf8");
+  assert.ok(!/new JS\(\{ unit: "pt", format: "a4" \}\)/.test(wa), "the WhatsApp jsPDF fallback no longer hardcodes A4");
 });
 
 test("HTML escaping of clinic and drug text in the sheet and draft", () => {

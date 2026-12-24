@@ -346,7 +346,7 @@
         action + "</div>";
     }
     var currentRows = (st.medications || []).map(medRow).join("");
-    if (rx2On() && (st.medications || []).length) currentRows = (st.medications || []).map(function (m, mi) { return '<div class="oe-row static"><span class="oe-row-b"><span class="oe-row-t">' + esc(m.drugText || m.drug || "Medication") + '</span><span class="oe-row-s">' + esc([m.dosage || m.dose, m.frequency, m.duration].filter(Boolean).join(" · ")) + '</span></span><button type="button" class="oe-btn" style="min-height:44px;min-width:44px" data-oe-act="rx2-star-med:' + mi + '" aria-label="Save this medicine as a favourite">' + ms("star") + "</button></div>"; }).join("");
+    if (rx2On() && (st.medications || []).length) currentRows = (st.medications || []).map(function (m, mi) { var d = [m.dosage || m.dose, m.route, m.frequency, m.duration].filter(Boolean).map(esc).join(" · "); return '<div class="oe-row static"><span class="oe-row-b"><span class="oe-row-t">' + esc(m.drugText || m.drug || "Medication") + '</span>' + (d ? '<span class="oe-row-s">' + d + "</span>" : "") + '</span>' + (m.dateTime ? '<span class="oe-when">' + esc(m.dateTime) + "</span>" : "") + '<button type="button" class="oe-btn" style="min-height:44px;min-width:44px" data-oe-act="rx2-star-med:' + mi + '" aria-label="Save this medicine as a favourite">' + ms("star") + "</button></div>"; }).join("");
     var current = section("pill", "Current medications", "", currentRows, "No current medications on record.");
     var waBtn = waShareOn() ? '<div style="margin-top:10px"><button type="button" class="oe-btn" data-oe-act="rx-share">' + ms("chat") + "Send prescription on WhatsApp</button></div>" : "";
     return searchBox("med", st.medQuery, "Search medications…") + '<div class="oe-searchout" id="oe-out-med">' + resultList("med", st.medResults) + searchStatus(st, "med") + "</div>" + draft + current + rx2PanelHtml(st) + waBtn + rxcButton();
@@ -2083,7 +2083,8 @@
     if (inp === "med-q") { st.medQuery = el.value; scheduleSearch("med"); return; }
     if (inp === "notes") { st.voiceTranscript = el.value; _lastFullTranscript = el.value; return; }   // doctor edits the clinical-notes transcript after Stop
     if (inp.indexOf("rx2-tick:") === 0) { var dt = rx2DraftForPatient(st.rx2Draft, (st.patient || {}).mrn); if (dt && dt.lines[+inp.slice(9)]) { dt.lines[+inp.slice(9)].checked = !!el.checked; paint(); } return; }
-    if (inp.indexOf("rx2-edit:") === 0) { var de = rx2DraftForPatient(st.rx2Draft, (st.patient || {}).mrn); if (de && de.lines[+inp.slice(9)]) { de.lines[+inp.slice(9)].text = el.value; de.lines[+inp.slice(9)].edited = true; } return; }
+    if (inp.indexOf("rx2-edit:") === 0) { var de = rx2DraftForPatient(st.rx2Draft, (st.patient || {}).mrn); if (de && de.lines[+inp.slice(9)]) rx2SetLineText(de.lines[+inp.slice(9)], el.value); return; }
+    if (inp.indexOf("rx2-rem:") === 0) { var dr2 = rx2DraftForPatient(st.rx2Draft, (st.patient || {}).mrn); if (dr2 && dr2.lines[+inp.slice(8)]) dr2.lines[+inp.slice(8)].remarks = el.value; return; }
     if (inp === "rx2-lang") { rx2Set("smd_opd_rx_lang", el.value || ""); rx2EnsurePrintLang(el.value || "", function () { paint(); }); return; }
     setField(inp, el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value);   // radios carry Y/N in value
   }
@@ -2240,6 +2241,7 @@
     if (cmd === "rx2-star") { var dl = rx2DraftForPatient(st.rx2Draft, (st.patient || {}).mrn); if (dl && rx2SaveFav(dl.lines[+arg])) { toast("Saved as a favourite for you on this device."); paint(); } return; }
     if (cmd === "rx2-star-row") { var rl = (_localStore && _localStore.listPrescriptions) ? _localStore.listPrescriptions(st.patient.mrn)[+arg] : null; if (rl && rx2SaveFav(rx2MakeLine(rl))) { toast("Saved as a favourite for you on this device."); paint(); } return; }
     if (cmd === "rx2-star-med") { var ml = (st.medications || [])[+arg]; if (ml && rx2SaveFav(rx2MakeLine(ml))) { toast("Saved as a favourite for you on this device."); paint(); } return; }
+    if (cmd === "rx2-choice") { var cp = String(arg).split(":"), dl2 = rx2DraftForPatient(st.rx2Draft, (st.patient || {}).mrn); if (dl2 && dl2.lines[+cp[0]]) { rx2PickChoice(dl2.lines[+cp[0]], +cp[1]); paint(); } return; }
     if (cmd === "rx2-save") return rx2SaveTicked();
     if (cmd === "rx2-discard") { st.rx2Draft = null; paint(); return; }
     if (cmd === "rx-rxchoice") return openRxChoice(st);
@@ -2363,7 +2365,7 @@
     if (st._protoInit) return; st._protoInit = true;
     try { if (st.protoBranch === "all" && kitsOn()) { var mk = G.SMD_KITS.kit(G.SMD_KITS.mySpecialty()); if (mk && mk.subject) st.protoBranch = mk.subject; } } catch (e) {}
   }
-  function switchTab(t) { if (t === "protocol") protoDefaultBranch(); st.tab = t; paint(); if (t === "assess") { if (!st.assessLoaded) loadAssessment(); maybeLoadOncoProtocols(); } if (t === "kit" && !st.assessLoaded && !st.assessLoading) loadAssessment(); if (t === "note") loadNoteTemplates(); if (t === "immun") loadVaccineCatalogue(); }
+  function switchTab(t) { if (t === "protocol") protoDefaultBranch(); st.tab = t; paint(); if (t === "meds" && rx2On()) rx2LoadLangs(); if (t === "assess") { if (!st.assessLoaded) loadAssessment(); maybeLoadOncoProtocols(); } if (t === "kit" && !st.assessLoaded && !st.assessLoading) loadAssessment(); if (t === "note") loadNoteTemplates(); if (t === "immun") loadVaccineCatalogue(); }
 
   // Tap a dose-matrix cell: build the drawer PURELY from the plan already in state - no fetch, no
   // write. drugId may itself contain ":" so re-join everything after the cycle number.
@@ -2955,7 +2957,19 @@
     return '<aside class="p-tr" lang="' + e2(lang) + '">' + (auth ? '<p class="p-tr-auth">' + e2(auth) + "</p>" : "") +
       (head ? "<h3>" + e2(head) + "</h3>" : "") + perMed.join("") + "</aside>";
   }
-  var _rx2LangLoading = false;
+  var _rx2LangLoading = false, _rx2LangTried = false;
+  function rx2LoadLangs() {
+    if (!rx2On() || _rx2LangTried) return Promise.resolve(false);
+    _rx2LangTried = true;
+    return new Promise(function (resolve) {
+      rx2EnsurePrintLang(rx2Lang(), function () {
+        var ok = !!(G.WSQI18n && G.WSQI18n.languages);
+        st.rx2LangError = !ok;
+        paint();
+        resolve(ok);
+      });
+    });
+  }
   function rx2EnsurePrintLang(lang, cb) {
     cb = cb || function () {};
     if (G.WSQI18n && G.WSQPrint) { if (lang && G.WSQPrint.ensureLoaded) G.WSQPrint.ensureLoaded(lang, cb); else cb(); return; }
@@ -2974,10 +2988,12 @@
   }
   function rx2Favs() { try { var a = JSON.parse(rx2Get(rx2FavKey()) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function rx2Effective(l) {
-    if (!l) return { drug: "", dose: "", freq: "", duration: "", text: "" };
-    if (l.edited) return { drug: String(l.text || "").trim(), dose: "", freq: "", duration: "", text: String(l.text || "") };
-    return { drug: String(l.drug || l.text || ""), dose: String(l.dose || ""), freq: String(l.freq || l.frequency || ""), duration: String(l.duration || ""), text: String(l.text || rx2LineText(l)) };
+    if (!l) return { drug: "", dose: "", freq: "", duration: "", text: "", remarks: "", instruction: "" };
+    if (l.edited) return { drug: String(l.text || "").trim(), dose: "", freq: "", duration: "", text: String(l.text || ""), remarks: String(l.remarks || ""), instruction: String(l.instruction || "") };
+    return { drug: String(l.drug || l.text || ""), dose: String(l.dose || ""), freq: String(l.freq || l.frequency || ""), duration: String(l.duration || ""), text: String(l.text || rx2LineText(l)), remarks: String(l.remarks || ""), instruction: String(l.instruction || "") };
   }
+  function rx2SetLineText(l, text) { if (!l) return; l.text = String(text == null ? "" : text); l.edited = true; delete l.drugId; }
+  function rx2PickChoice(l, idx) { var c = l && l.rx2Choices && l.rx2Choices[+idx]; if (!c) return; l.drugId = String(c.id || ""); l.drug = String(c.name || l.drug || ""); l.saveError = ""; l.rx2Choices = null; }
   function rx2SaveFav(line) {
     if (!line) return false;
     var eff = rx2Effective(line);
@@ -2989,7 +3005,11 @@
   }
   function rx2LineText(l) { return [l.drug || l.text || "", l.dose || "", l.freq || l.frequency || "", l.duration || ""].filter(Boolean).join(" "); }
   function rx2MakeLine(x) {
-    var l = { drug: String((x && (x.drug || x.drugText || x.text)) || ""), dose: String((x && (x.dose || x.dosage)) || ""), freq: String((x && (x.freq || x.frequency)) || ""), duration: String((x && x.duration) || ""), instruction: String((x && (x.instruction || x.instructions)) || ""), checked: false, edited: false };
+    var rem = String((x && (x.remarks != null ? x.remarks : x.remark)) || "");
+    var instr = String((x && (x.instruction || x.instructions || x.adminInstructions || x.adminInstr)) || "");
+    if (instr && rem.indexOf(instr) < 0) rem = rem ? instr + ". " + rem : instr;
+    var l = { drug: String((x && (x.drug || x.drugText || x.text)) || ""), dose: String((x && (x.dose || x.dosage)) || ""), freq: String((x && (x.freq || x.frequency)) || ""), duration: String((x && x.duration) || ""), instruction: instr, remarks: rem, checked: false, edited: false };
+    if (x && (x.drugId || x.id)) l.drugId = String(x.drugId || x.id);
     l.text = rx2LineText(l);
     return l;
   }
@@ -3011,12 +3031,27 @@
     if (!mrn) { toast("This patient has no ID yet"); return; }
     var tp = rx2Templates()[+i]; if (tp) { st.rx2Draft = rx2Draft("Template: " + (tp.name || ""), tp.lines || [], mrn); paint(); }
   }
+  var RX2_MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+  /* GHIS dates are day-first (DD-MON-YYYY, e.g. "01-Aug-2026 10:00"). Parse explicitly, never Date.parse. */
+  function rx2ParseDateTime(s) {
+    if (s == null || s === "") return 0;
+    var str = String(s).trim(), m, d, mo, y, hh = 0, mi = 0;
+    m = /^(\d{1,2})[-\s]([A-Za-z]{3,9})[-\s](\d{4})(?:[ T](\d{1,2}):(\d{2}))?/.exec(str);
+    if (m) { mo = RX2_MON[m[2].slice(0, 3).toLowerCase()]; if (mo == null) return 0; d = +m[1]; y = +m[3]; hh = +(m[4] || 0); mi = +(m[5] || 0); }
+    else if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/.exec(str))) { y = +m[1]; mo = +m[2] - 1; d = +m[3]; hh = +(m[4] || 0); mi = +(m[5] || 0); }
+    else if ((m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})(?:[ T](\d{1,2}):(\d{2}))?/.exec(str))) { d = +m[1]; mo = +m[2] - 1; y = +m[3]; hh = +(m[4] || 0); mi = +(m[5] || 0); }
+    else return 0;
+    if (!(d >= 1 && d <= 31 && mo >= 0 && mo <= 11 && hh <= 23 && mi <= 59)) return 0;
+    var dt = new Date(y, mo, d, hh, mi);
+    return (dt.getFullYear() === y && dt.getMonth() === mo && dt.getDate() === d) ? dt.getTime() : 0;
+  }
+  function rx2TsOf(x) { var ts = x && Number(x.ts); return (ts && isFinite(ts)) ? ts : rx2ParseDateTime(x && x.dateTime); }
   /* Previous visit only: the most recent calendar day before today in this patient's own list. */
   function rx2PreviousVisit(list, nowMs) {
     var now = new Date(nowMs || Date.now()); if (isNaN(now.getTime())) now = new Date();
     var todayKey = now.getFullYear() + "-" + now.getMonth() + "-" + now.getDate(), days = {}, order = [];
     (list || []).forEach(function (x) {
-      var ts = (x && (x.ts != null ? x.ts : (x.dateTime ? Date.parse(x.dateTime) : 0))) || 0;
+      var ts = rx2TsOf(x);
       var d = ts ? new Date(ts) : null; if (!d || isNaN(d.getTime())) return;
       var key = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
       if (key === todayKey) return;
@@ -3028,10 +3063,10 @@
     order.sort(function (a, b) { return days[b].ts - days[a].ts; });
     var best = days[order[0]];
     var label = ""; try { label = best.date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }); } catch (e) { label = fmtClinicDate(best.ts); }
-    return { dateLabel: label, lines: best.lines.slice().sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); }) };
+    return { dateLabel: label, lines: best.lines.slice().sort(function (a, b) { return rx2TsOf(a) - rx2TsOf(b); }) };
   }
   function rx2CheckLines(lines, ps) {
-    var out = [], texts = (lines || []).map(function (l) { return rx2Effective(l).text || rx2LineText(l); }).filter(Boolean);
+    var out = [], texts = (lines || []).map(function (l) { var e = rx2Effective(l); return [e.text || rx2LineText(l), e.remarks].filter(Boolean).join(" "); }).filter(Boolean);
     if (!texts.length) return out;
     var allergies = (ps && ps.assessVals && ps.assessVals.Known_allergies_details) || "";
     try {
@@ -3042,9 +3077,10 @@
     } catch (e) { out.push({ severity: "high", drug: "", message: "Allergy check could not run. Check by hand." }); }
     try {
       if (!(G.SMD_SCRIBESAFETY && G.SMD_SCRIBESAFETY.check)) throw new Error("missing");
-      var rows = (lines || []).map(function (l) { var e = rx2Effective(l); return { drug: e.drug, dose: e.dose, freq: e.freq, duration: e.duration }; });
+      var rows = (lines || []).map(function (l) { var e = rx2Effective(l); return { drug: e.drug, dose: e.dose, freq: e.freq, duration: e.duration, remarks: e.remarks, instruction: e.instruction }; });
       var sf = _scribeSafetyCheck(rows, _scribeSafetyCtx(ps || {}));
       if (!sf || !Array.isArray(sf.findings)) throw new Error("missing");
+      if (sf.failedEngines && sf.failedEngines.length) out.push({ severity: "high", drug: "", message: "Interaction check could not run. Check by hand." });
       _safetyRows(sf.findings).forEach(function (f) { out.push(f); });
     } catch (e) { out.push({ severity: "high", drug: "", message: "Interaction check could not run. Check by hand." }); }
     return out;
@@ -3063,7 +3099,7 @@
     return '<div class="oe-draft"><div class="oe-draft-h">' + ms("prescriptions") + "<b>Prescription options</b></div>" +
       '<div class="oe-checks" role="group" aria-label="Paper size"><span>Paper</span>' +
       ["A4", "A5"].map(function (p) { return '<button type="button" class="oe-btn' + (paper === p ? " primary" : "") + '" style="min-height:44px" data-oe-act="rx2-paper:' + p + '" aria-pressed="' + (paper === p) + '">' + p + "</button>"; }).join("") + "</div>" +
-      '<label class="oe-field"><span>Print language</span><select class="oe-inp" data-oe-inp="rx2-lang" style="min-height:44px">' + langOpts + "</select></label>" +
+      '<label class="oe-field"><span>Print language</span><select class="oe-inp" data-oe-inp="rx2-lang" style="min-height:44px">' + langOpts + "</select></label>" + (s && s.rx2LangError ? '<p class="oe-note" role="alert">Other languages could not be loaded</p>' : "") +
       '<button type="button" class="oe-btn" style="min-height:44px" data-oe-act="rx2-repeat">' + ms("history") + "Repeat last visit medicines</button>" +
       '<div class="oe-checks">' + favBtns + "</div>" + (tplBtns ? '<div class="oe-checks">' + tplBtns + "</div>" : "") +
       "</div>" + rx2DraftHtml(s);
@@ -3074,8 +3110,9 @@
     var findings = rx2CheckLines(d.lines, s);
     var rows = d.lines.map(function (l, i) {
       return '<div class="oe-row static"><label class="oe-check" style="min-height:44px"><input type="checkbox" data-oe-inp="rx2-tick:' + i + '"' + (l.checked ? " checked" : "") + "><span>Use</span></label>" +
-        '<span class="oe-row-b"><input class="oe-inp" data-oe-inp="rx2-edit:' + i + '" value="' + esc(l.text) + '" aria-label="Medicine ' + (i + 1) + '"></span>' +
-        '<button type="button" class="oe-btn" style="min-height:44px;min-width:44px" data-oe-act="rx2-star:' + i + '" aria-label="Save this line as a favourite">' + ms("star") + "</button>" + (l.saveError ? '<span class="oe-note" role="alert">' + esc(l.saveError) + "</span>" : "") + "</div>";
+        '<span class="oe-row-b"><input class="oe-inp" data-oe-inp="rx2-edit:' + i + '" value="' + esc(l.text) + '" aria-label="Medicine ' + (i + 1) + '"><input class="oe-inp" data-oe-inp="rx2-rem:' + i + '" value="' + esc(l.remarks || "") + '" placeholder="Remarks" aria-label="Remarks for medicine ' + (i + 1) + '"></span>' +
+        '<button type="button" class="oe-btn" style="min-height:44px;min-width:44px" data-oe-act="rx2-star:' + i + '" aria-label="Save this line as a favourite">' + ms("star") + "</button>" + (l.saveError ? '<span class="oe-note" role="alert">' + esc(l.saveError) + "</span>" : "") +
+        ((l.rx2Choices && l.rx2Choices.length) ? '<span class="oe-checks">' + l.rx2Choices.map(function (c, ci) { return '<button type="button" class="oe-btn" style="min-height:44px" data-oe-act="rx2-choice:' + i + ":" + ci + '">' + esc(c.name || "") + "</button>"; }).join("") + "</span>" : "") + "</div>";
     }).join("");
     return '<div class="oe-draft"><div class="oe-draft-h">' + ms("edit_note") + "<b>" + esc(d.label) + "</b></div>" +
       '<p class="oe-note">' + ms("info") + "<span>Draft only. Tick each medicine you want, edit the text if needed, then save. Nothing is saved or sent until you tap Save ticked medicines.</span></p>" +
@@ -3093,18 +3130,52 @@
     st.rx2Draft = rx2Draft("From last visit, " + prev.dateLabel, prev.lines, mrn);
     paint();
   }
+  /* The same hospital drug search the normal medicine form uses (runWardsynqCatalogSearch). */
+  function rx2SearchHospitalDrug(name) {
+    return fbTok().then(function (t) {
+      if (!t) return [];
+      return fetch(qBase() + "/api/queue/inv-catalog?kind=medication&sessionId=" + encodeURIComponent(st.sessionId || "") + "&orgId=" + encodeURIComponent(st.orgId || st.hospitalId || "") + "&q=" + encodeURIComponent(name), { headers: { Authorization: "Bearer " + t } })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (d2) { return (d2 && d2.rows) || []; })
+        .catch(function () { return []; });
+    }).catch(function () { return []; });
+  }
+  function rx2ResolveTicked(ticked) {
+    var chain = Promise.resolve(), ready = [];
+    ticked.forEach(function (l) {
+      chain = chain.then(function () {
+        if (l.drugId) { ready.push(l); return; }
+        var name = rx2Effective(l).drug;
+        return rx2SearchHospitalDrug(name).then(function (rows) {
+          var exact = (rows || []).filter(function (r) { return r && r.id && String(r.name || "").trim().toLowerCase() === String(name || "").trim().toLowerCase(); });
+          if (exact.length === 1) { l.drugId = String(exact[0].id); ready.push(l); }
+          else { l.checked = true; l.saveError = "Choose this medicine from the hospital list"; l.rx2Choices = (rows || []).filter(function (r) { return r && r.id; }); }
+        });
+      });
+    });
+    return chain.then(function () { return ready; });
+  }
   function rx2SaveTicked() {
     var d = rx2DraftForPatient(st.rx2Draft, (st.patient || {}).mrn);
     if (!d) { toast("This draft is not for the patient in front of you."); return Promise.resolve(false); }
     var ticked = d.lines.filter(function (l) { return l.checked; });
     if (!ticked.length) { toast("Tick at least one medicine first."); return Promise.resolve(false); }
+    if (st.source === "wardsynq") {
+      return rx2ResolveTicked(ticked).then(function (ready) {
+        if (!ready.length) { paint(); return false; }
+        return rx2SaveTickedReady(d, ready);
+      });
+    }
+    return rx2SaveTickedReady(d, ticked);
+  }
+  function rx2SaveTickedReady(d, ticked) {
     var findings = rx2CheckLines(ticked, st);
     if (findings.length && !confirmed("Medicine checks:\n" + findings.map(function (f) { return "- " + (f.message || f.drug || "Check this medicine"); }).join("\n") + "\n\nSave the ticked medicines anyway?")) return Promise.resolve(false);
     if (usesLocal(st.source) && _localStore && _localStore.addPrescription) {
       ticked.forEach(function (l) {
         var e = rx2Effective(l);
         try {
-          _localStore.addPrescription(st.patient.mrn, { drug: e.drug, dose: e.dose, freq: e.freq, duration: e.duration, remarks: "" }, { author: st.author || "" });
+          _localStore.addPrescription(st.patient.mrn, { drug: e.drug, dose: e.dose, freq: e.freq, duration: e.duration, remarks: e.remarks }, { author: st.author || "" });
           var ix = d.lines.indexOf(l); if (ix >= 0) d.lines.splice(ix, 1);
         } catch (err) { l.checked = true; l.saveError = "Could not save this medicine. Try again."; }
       });
@@ -3118,7 +3189,7 @@
         if (!rx2DraftForPatient(d, (st.patient || {}).mrn)) return;
         return new Promise(function (resolve) {
           var e = rx2Effective(l);
-          st.medDraft = { drug: { name: e.drug, id: "", sub: "" }, route: "", form: "", qty: e.dose, frequency: e.freq, duration: e.duration, remarks: "" };
+          st.medDraft = { drug: { name: e.drug, id: l.drugId || "", sub: "" }, route: "", form: "", qty: e.dose, frequency: e.freq, duration: e.duration, remarks: e.remarks };
           submitPrescribe(function (ok, reason) {
             if (ok) { var ix = d.lines.indexOf(l); if (ix >= 0) d.lines.splice(ix, 1); }
             else { l.checked = true; l.saveError = String(reason || "Save was not completed. Check and try again."); }
@@ -5860,6 +5931,6 @@
   // support/debug screen) can read or wipe it without reaching into OPDEMR internals.
   G.SMD_SCRIBE_FEEDBACK = { list: scribeFeedbackRead, clear: function () { scribeFeedbackWrite([]); } };
 
-  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine }
+  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine, _rx2ParseDateTime: rx2ParseDateTime, _rx2SetLineText: rx2SetLineText, _rx2PickChoice: rx2PickChoice, _rx2LoadLangs: rx2LoadLangs, _rx2Effective: rx2Effective }
   if (typeof module !== "undefined" && module.exports) module.exports = { kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _inferHistory: _inferHistory, _voiceCoerce: voiceCoerce, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine }
 })();
