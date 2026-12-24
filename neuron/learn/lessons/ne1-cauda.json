@@ -1,0 +1,173 @@
+{
+ "id": "ne1-cauda",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Numb saddle, full bladder, lost ankle jerks: MRI today."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Cauda equina: do not miss it",
+  "hi": "Cauda equina: इसे न चूकें"
+ },
+ "idea": {
+  "en": "Back pain with a numb saddle or trouble passing urine is the cauda equina until an MRI says no.",
+  "hi": "पीठ दर्द के साथ saddle सुन्न या पेशाब में दिक़्क़त हो तो MRI के मना करने तक यह cauda equina है।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-cauda.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Front view of the spine with roots leaving on both sides and the cauda equina marked red.",
+   "hi": "रीढ़ का सामने से दृश्य, दोनों ओर निकलते root और लाल cauda equina।"
+  },
+  "caption": {
+   "en": "Below L1 or L2 the canal holds only roots. A big disc can press all of them at once.",
+   "hi": "L1 या L2 के नीचे नली में केवल root होते हैं। बड़ी disc सबको एक साथ दबा सकती है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.5,
+    "y": 0.75,
+    "label": {
+     "en": "Cauda equina",
+     "hi": "Cauda equina"
+    },
+    "note": {
+     "en": "The roots from L2 down, hanging in the canal.",
+     "hi": "L2 से नीचे के root, नली में लटके हुए।"
+    }
+   },
+   {
+    "x": 0.3,
+    "y": 0.78,
+    "label": {
+     "en": "L5 root",
+     "hi": "L5 root"
+    },
+    "note": {
+     "en": "Weak big toe and foot. No jerk is lost.",
+     "hi": "अँगूठा और पंजा कमज़ोर। कोई jerk नहीं जाता।"
+    }
+   },
+   {
+    "x": 0.33,
+    "y": 0.92,
+    "label": {
+     "en": "S1 root",
+     "hi": "S1 root"
+    },
+    "note": {
+     "en": "Cannot stand on tiptoe. Ankle jerk lost.",
+     "hi": "पंजे पर खड़े नहीं हो पाते। टखने का jerk नहीं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "The cord ends at about L1 or L2. Below that every sign is of the lower motor neuron type.",
+    "hi": "Cord लगभग L1 या L2 पर खत्म होता है। उसके नीचे हर संकेत lower motor neuron का होता है।"
+   },
+   {
+    "en": "The sacral roots supply the saddle area, the bladder and the anus. They are thin and suffer early.",
+    "hi": "Sacral root saddle area, मूत्राशय और गुदा को चलाते हैं। वे पतले हैं और जल्दी प्रभावित होते हैं।"
+   },
+   {
+    "en": "Damage to the bladder can become permanent, so this needs an MRI and a surgeon the same day.",
+    "hi": "मूत्राशय का नुकसान हमेशा के लिए रह सकता है, इसलिए उसी दिन MRI और सर्जन चाहिए।"
+   }
+  ],
+  "analogy": {
+   "en": "The cord is a rope that frays into a horse's tail. Squeeze the tail and every hair feels it.",
+   "hi": "Cord एक रस्सी है जो घोड़े की पूँछ की तरह खुल जाती है। पूँछ दबाओ तो हर बाल पर असर होता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Ask about urine, wiping and sexual function in every patient with bad back pain. They will not bring it up.",
+   "hi": "तेज़ पीठ दर्द वाले हर मरीज़ से पेशाब, पोंछने और यौन क्रिया के बारे में पूछें। वे खुद नहीं बताएँगे।"
+  },
+  {
+   "en": "Retention with overflow can look like normal passing of small amounts. Scan the bladder.",
+   "hi": "Overflow के साथ retention थोड़ा-थोड़ा पेशाब आने जैसा दिख सकता है। मूत्राशय का scan करें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Solve patient 13, then cut the whole cord and compare the reflexes.",
+   "hi": "मरीज़ 13 हल करें, फिर पूरा cord काटें और reflex की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "Numb saddle, full bladder, lost ankle jerks: MRI today.",
+  "hi": "सुन्न saddle, भरा मूत्राशय, टखने के jerk नहीं: आज ही MRI।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "What separates the cauda equina from a cord lesion weeks later?",
+    "hi": "हफ़्तों बाद cauda equina को cord के लीज़न से क्या अलग करता है?"
+   },
+   "o": [
+    {
+     "en": "Lost ankle jerks and no upgoing toes",
+     "hi": "टखने के jerk नहीं और अँगूठे ऊपर नहीं"
+    },
+    {
+     "en": "Brisk knee jerks",
+     "hi": "तेज़ घुटने के jerk"
+    },
+    {
+     "en": "A level at T10",
+     "hi": "T10 पर level"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Roots are lower motor neuron, so jerks are lost and the toes do not go up.",
+    "hi": "Root lower motor neuron हैं, इसलिए jerk जाते हैं और अँगूठे ऊपर नहीं जाते।"
+   }
+  },
+  {
+   "q": {
+    "en": "Back pain for a week, now numb when wiping. What next?",
+    "hi": "एक हफ़्ते से पीठ दर्द, अब पोंछने पर सुन्न। आगे क्या?"
+   },
+   "o": [
+    {
+     "en": "Physiotherapy and review in two weeks",
+     "hi": "Physiotherapy और दो हफ़्ते बाद दिखाएँ"
+    },
+    {
+     "en": "Plain X-ray only",
+     "hi": "केवल X-ray"
+    },
+    {
+     "en": "MRI today",
+     "hi": "आज ही MRI"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Saddle numbness is a red flag. Delay can cost the bladder.",
+    "hi": "Saddle का सुन्न होना ख़तरे का संकेत है। देरी से मूत्राशय का नुकसान हो सकता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Neuroanatomy, Conus Medullaris. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK545227/",
+  "Cauda Equina and Conus Medullaris Syndromes. PubMed, https://pubmed.ncbi.nlm.nih.gov/30725885/"
+ ]
+}
