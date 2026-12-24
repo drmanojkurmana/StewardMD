@@ -7,5 +7,7 @@ Order (Blender 5.3 with the MPFB 2.0.18 extension; W = a work folder with dl/*.z
 1. `build.py -- man|woman` makes out/<name>.blend  2. `look.py -- <name> <skin> <name>_l` sets materials and clothes
 The inner ear: `labyrinth.py -- raw/lab.glb preview.png` (plain Blender), then gltf-transform to patient/labyrinth.glb.
 3. `flat.py -- out/flat.png` renders the head for painting  4. `project.py -- painted.png flat.png tex.png` (on the _l file)
-5. `export.py -- raw/<name>.glb 2048 tex.png`  6. `gltf-transform meshopt raw/<name>.glb patient/<name>.glb --level medium`
+5. `export.py -- raw/<name>.glb 2048 tex.png`  6. `gltf-transform meshopt raw/<name>.glb patient/<name>-<n>.glb --level medium`
+
+Served from R2 (Actions > App media upload, only = patient), not from the app bundle. Raise VER in specialty-patient.mjs with the number in the names.
 Preview any state: test/patient-preview.html?who=man&view=face&s={"pose":"sitting","face":{...}}

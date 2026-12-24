@@ -6,12 +6,12 @@ import { GLTFLoader } from './vendor/three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/three/addons/libs/meshopt_decoder.module.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), D = Math.PI / 180, K = 1.12;
 let file = null;
-const load = () => (file = file || new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync((window.SMD_PATIENT_BASE || '/patient/') + 'labyrinth.glb?v=1').catch((e) => { file = null; throw e; }));
+const load = (url) => (file = file || url.then((u) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(u)).catch((e) => { file = null; throw e; }));
 
 /* G: a studio() of specialty-patient.mjs. o: {canvas, read: () => {nose, crown}, side: () => 1 or -1 (which side the camera stands),
-   canals: CANALS of the model, words: {cupula, out}}. */
+   canals: CANALS of the model, words: {cupula, out}, file: promise of the model's address}. */
 export async function canalView(G, o) {
-  const g = (await load()).scene, src = []; g.traverse((m) => { if (m.isMesh) src.push(m); }); if (G.dead) return null;
+  const g = (await load(o.file)).scene, src = []; g.traverse((m) => { if (m.isMesh) src.push(m); }); if (G.dead) return null;
   const scene = new THREE.Scene(), ear = new THREE.Group(), head = new THREE.Group(); scene.environment = G.scene.environment; scene.environmentIntensity = 0.75; scene.add(head); head.add(ear);
   const sun = new THREE.DirectionalLight(0xffffff, 1.7); scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x9fb7b8, 0.7));
   // Glass in two passes, the far wall first. The canal in question is tinted; the edge is brighter, as a real tube is.

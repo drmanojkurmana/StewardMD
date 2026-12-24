@@ -10,9 +10,12 @@ import { RoomEnvironment } from './vendor/three/addons/environments/RoomEnvironm
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), D = Math.PI / 180;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), ease = (k) => k * k * (3 - 2 * k);
-const BASE = (window.SMD_PATIENT_BASE || '/patient/'), VER = '1', files = {};
+// The files are not in the app: remote-media.js fetches each once for a signed-in user and keeps it on the phone. A changed file gets a
+// new number in its name (VER), because a kept copy is never asked for again.
+const VER = '1', files = {};
+export const fileUrl = (name, ext) => { const p = '/patient/' + name + '-' + VER + '.' + ext, R = window.SMD_REMOTE_MEDIA; return Promise.resolve(R && R.resolve ? R.resolve(p) : p); };
 function load(who) {
-  if (!files[who]) files[who] = fetch(BASE + who + '.glb?v=' + VER).then((r) => { if (!r.ok) throw new Error(who + ' ' + r.status); return r.arrayBuffer(); });
+  if (!files[who]) files[who] = fileUrl(who, 'glb').then((u) => fetch(u)).then((r) => { if (!r.ok) throw new Error(who + ' ' + r.status); return r.arrayBuffer(); });
   files[who].catch(() => { delete files[who]; });
   return files[who].then((b) => new Promise((ok, no) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parse(b.slice(0), '', ok, no)));
 }
@@ -47,7 +50,7 @@ function loadDerm() {
       tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping; tx.needsUpdate = true; dermTex = tx; ok(tx);
     };
     img.onerror = () => { dermLoad = null; no(new Error('derm.webp failed')); };
-    img.src = BASE + 'derm.webp?v=' + VER;
+    fileUrl('derm', 'webp').then((u) => { img.src = u; }, no);
   });
   return dermLoad;
 }
@@ -527,7 +530,7 @@ export async function vertigoView(o) {
   let asked = null, last = null;
   const showCanal = (canvas, s, jump, m) => {
     last = s; if (canal) { if (canal.view.canvas !== canvas) { canal.view.canvas = canvas; if (!G.views.includes(canal.view)) G.views.push(canal.view); } canal.set(s, jump); return Promise.resolve(true); }
-    asked = asked || import('./otos-labyrinth.mjs').then((x) => x.canalView(G, { canvas, read: P.read, side: () => k.side, ...m })); return asked.then((c) => { if (!c) return false; canal = c; if (c.view.canvas !== canvas && !c.view.canvas.isConnected) c.view.canvas = canvas; c.set(last, true); return true; });
+    asked = asked || import('./otos-labyrinth.mjs').then((x) => x.canalView(G, { canvas, file: fileUrl('labyrinth', 'glb'), read: P.read, side: () => k.side, ...m })); return asked.then((c) => { if (!c) return false; canal = c; if (c.view.canvas !== canvas && !c.view.canvas.isConnected) c.view.canvas = canvas; c.set(last, true); return true; });
   };
   return {
     attach, showCanal, canalState: () => canal && canal.state(), pose(s, instant) { P.set({ pose: s.body, head: { yaw: s.yaw, pitch: s.pitch }, sec: s.body === 'sitting' && s.yaw && !s.pitch ? 0.7 : 1.3 }, instant); base = null; G.draw(); },
