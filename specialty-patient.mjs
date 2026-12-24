@@ -65,7 +65,7 @@ function soften(mat, w) {
   };
 }
 const looks = { // by part: MeshPhysicalMaterial settings
-  skin: (m) => { const k = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.52, specularIntensity: 0.55, sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ffb59a'), bumpMap: m.map, bumpScale: 0.9 }); soften(k, [0.34, 0.12, 0.07]); return k; },
+  skin: (m) => { const k = new THREE.MeshPhysicalMaterial({ map: m.map, color: new THREE.Color(0.93, 0.99, 1.09), roughness: 0.52, specularIntensity: 0.55, sheen: 0.2, sheenRoughness: 0.5, sheenColor: new THREE.Color('#f5cdbd'), bumpMap: m.map, bumpScale: 0.9 }); soften(k, [0.34, 0.12, 0.07]); return k; },
   cloth: (m) => { const k = new THREE.MeshPhysicalMaterial({ map: m.map, color: m.map ? 0xffffff : m.color, roughness: 0.94, specularIntensity: 0.25, sheen: 0.55, sheenRoughness: 0.65, sheenColor: new THREE.Color('#dfeaec'), side: THREE.DoubleSide }); if (m.map) { k.bumpMap = m.map; k.bumpScale = 1.2; } soften(k, [0.12, 0.12, 0.12]); return k; }
 };
 function patchDerm(mat, useUv1, uni) {
@@ -133,18 +133,19 @@ export async function createPatient(o = {}) { // o: {who}
       const m = n.material; m.side = THREE.FrontSide;
       if (/lash|brow|hair/i.test(n.name + m.name)) { m.transparent = false; m.depthWrite = true; m.alphaTest = 0.35; m.side = THREE.DoubleSide; n.castShadow = !/lash|brow/.test(n.name); }
       else m.transparent = false;
+      if (/lash/i.test(n.name + m.name)) { m.transparent = true; m.depthWrite = false; m.alphaTest = 0.02; m.opacity = 0.62; n.renderOrder = 2; } // fine, soft hairs
       if (m.map) m.map.anisotropy = 4;
       if (/^crop/.test(m.name)) {
         const h = new THREE.MeshStandardMaterial({ color: 0x17120f, roughness: 0.62, envMapIntensity: 0.6 }); h.name = m.name; h.defines = { USE_UV: '', USE_UV1: '' }; n.castShadow = false; n.material = h;
         h.onBeforeCompile = (sh) => {
-          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vCrop; varying vec2 vRoot;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvCrop = uv1; vRoot = uv;');
+          sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vCrop; varying vec2 vRoot;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvCrop = vec2(uv1.x, 1.0 - uv1.y); vRoot = uv;');
           sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
             varying vec2 vCrop; varying vec2 vRoot; float rnd(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`).replace('#include <map_fragment>', `
-            vec2 g = vRoot * 520.0, c = floor(g); float len = rnd(c) * 0.75 + 0.25, off = length(fract(g) - 0.5 - (vec2(rnd(c + 7.0), rnd(c + 3.0)) - 0.5) * 0.4);
-            if (rnd(c + 11.0) > vCrop.y || vCrop.x > len * vCrop.y || off > 0.5 * (1.0 - 0.7 * vCrop.x / len)) discard;
-            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.32, 0.31), step(0.86, rnd(c + 5.0))) * (0.45 + 0.75 * vCrop.x);`);
+            vec2 g = vRoot * 1050.0, c = floor(g); float len = rnd(c) * 0.75 + 0.25, off = length(fract(g) - 0.5 - (vec2(rnd(c + 7.0), rnd(c + 3.0)) - 0.5) * 0.4);
+            if (rnd(c + 11.0) > vCrop.y * vCrop.y || vCrop.x > len * vCrop.y || off > 0.5 * (1.0 - 0.7 * vCrop.x / len)) discard;
+            diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.20, 0.195, 0.19), step(${o.who === 'man2' ? '0.985' : '0.55'}, rnd(c + 5.0))) * (0.45 + 0.75 * vCrop.x);`);
         };
-        h.customProgramCacheKey = () => 'smd-crop-1'; return;
+        h.customProgramCacheKey = () => 'smd-crop-' + o.who; return;
       }
       if (/eyes/.test(n.name) || /eyes/.test(m.name)) {
         const em = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.08, envMapIntensity: 0.35 });
@@ -518,7 +519,7 @@ export function studio() {
   const own = document.createElement('canvas'), R = new THREE.WebGLRenderer({ canvas: own, antialias: true, alpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(R), env = pm.fromScene(new RoomEnvironment(), 0.04); scene.environment = env.texture; scene.environmentIntensity = 0.42; pm.dispose();
-  const key = new THREE.DirectionalLight(0xfff7f0, 2.0), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55), sc = key.shadow.camera; key.castShadow = true; key.shadow.mapSize.set(2048, 2048); sc.left = sc.bottom = -1.4; sc.right = sc.top = 1.4; sc.near = 0.5; sc.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
+  const key = new THREE.DirectionalLight(0xfffaf6, 2.0), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55), sc = key.shadow.camera; key.castShadow = true; key.shadow.mapSize.set(2048, 2048); sc.left = sc.bottom = -1.4; sc.right = sc.top = 1.4; sc.near = 0.5; sc.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
   const G = { scene, views: [], tick: null, dead: false }; let queued = 0, last = 0;
   const frame = (n) => {
     queued = 0; if (G.dead) return; G.views = G.views.filter((v) => v.canvas.isConnected); if (!G.views.length) return G.dispose();
@@ -580,7 +581,7 @@ export function room(canvas, o = {}) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }), dark = o.dark;
   R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(o.fov || 28, 1, 0.05, 30), pm = new THREE.PMREMGenerator(R), env = pm.fromScene(new RoomEnvironment(), 0.04); scene.environment = env.texture; scene.environmentIntensity = 0.42; pm.dispose();
-  const key = new THREE.DirectionalLight(0xfff7f0, 2.0), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = key.shadow.camera.bottom = -1.4; key.shadow.camera.right = key.shadow.camera.top = 1.4; key.shadow.camera.near = 0.5; key.shadow.camera.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
+  const key = new THREE.DirectionalLight(0xfffaf6, 2.0), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = key.shadow.camera.bottom = -1.4; key.shadow.camera.right = key.shadow.camera.top = 1.4; key.shadow.camera.near = 0.5; key.shadow.camera.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
   const G = { R, scene, cam, key, fill, tick: null, dead: false }; let queued = 0, last = 0;
   const frame = (n) => { queued = 0; if (G.dead || !canvas.isConnected) return G.dispose(); const dt = Math.min(0.05, (n - last) / 1000 || 0.016); last = n; const more = G.tick ? G.tick(n / 1000, dt) : false; R.render(scene, cam); if (more) G.draw(); };
   G.draw = () => { if (!queued && !G.dead) queued = requestAnimationFrame(frame); };
