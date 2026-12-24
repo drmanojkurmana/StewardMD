@@ -380,3 +380,24 @@ test("AA flag off: /explain and /cite stay byte-identical with no AA behaviour",
   assert.equal(r3.text, r4.text, "flag off and env off produce byte-identical /cite replies");
   assert.equal(r3.data.sentences[0].warnReason, undefined);
 });
+
+test("a plain prohibition is never taken for a \"not covered\" claim", async () => {
+  const q = "24f G1 33 wks, eclamptic fit, cr 1.9, urine 15 ml in last hr. MgSO4 maintenance?";
+  const src = Object.assign({ n: 1 }, sourceOf("pre-eclampsia-eclampsia-india"));
+  const units = ["Do not give standard MgSO4 maintenance if urine output is below 30 mL/h or patellar reflexes are absent.",
+    "Magnesium sulphate maintenance in oliguria is not covered in our sources."].map((text) => ({ text }));
+  const out = fit.applyNotCoveredProtocolCheck(units, units.map(() => ({ status: "cited" })), [src], { question: q });
+  assert.ok(!out[0].warn, JSON.stringify(out[0]));
+  assert.match(String(out[1].warnReason), /Our protocol does cover this/);
+});
+
+test("pregnancy is read the way doctors type it, and other weeks are not pregnancy", () => {
+  const preg = (q) => (fit.patientModifiers(q, {}).find((m) => m.kind === "pregnancy") || {}).detail;
+  assert.match(preg("26f 37 wk prgnant, painful grouped blisters"), /37 weeks/);
+  assert.match(preg("24f G1 33 wks, 1 min generalized fit"), /33 weeks/);
+  assert.match(preg("28f G3P2L2 at 30 weeks, breathless"), /30 weeks/);
+  assert.match(preg("26f 37 wks painful blisters"), /37 weeks/);
+  assert.match(preg("32f 30 wks POG itching"), /30 weeks/);
+  for (const q of ["28 yr pregnent 12 weeks fever", "30f pragnant bp high", "27f primi 20wk vomiting", "22f preg 9wk bleeding", "25f 7 wks amenorrhoea lower abd pain"]) assert.notEqual(preg(q), undefined, q);
+  for (const q of ["45m 3 wks cough", "6 wk old baby fever", "30f, cough 8 wks", "60f fracture 6 wks back", "34f 16 wks back had TB", "28f G2P2 6 wks postpartum, breast pain", "30f g6pd deficiency, 20 wks cough", "35f 6 wks cough", "29f primi delivered 3 days ago"]) assert.equal(preg(q), undefined, q);
+});

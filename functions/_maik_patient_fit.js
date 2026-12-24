@@ -125,7 +125,7 @@ function smallChildClue(text, adultAnchor) {
  * "11-month-old child"); shorthand is true only for the m/f/mo token. */
 export function patientAgeReading(question, patientCase) {
   const parts = [String(question || "")].concat(flattenCase(patientCase));
-  const text = parts.join(". ").toLowerCase().replace(/’/g, "'");
+  const text = expandPregnancyShorthand(parts.join(". ").toLowerCase().replace(/’/g, "'"));
   const cand = /(?:^|[,;]\s*)(\d{1,3})\s*(mo|m|f)\b/.exec(text);
   const candN = cand ? Number(cand[1]) : null;
   const candSuf = cand ? cand[2] : null;
@@ -187,6 +187,18 @@ function firstPatientChildMatch(text, adultAnchor) {
   return null;
 }
 
+/* Doctors type "37 wk prgnant", "G1 33 wks", "primi 20wk", "26f 37 wks": each once skipped every pregnancy
+ * check. The shorthand is spelled out for matching only; the question itself is never changed. */
+export function expandPregnancyShorthand(text) {
+  let t = String(text || "").replace(/\bpr[aei]?gn?[aei]*n?t\b|\bpreg\b/g, "pregnant")
+    .replace(/\b(\d{1,2})\s*(?:\+\s*\d\s*)?w(?:ee)?ks?\s*(?:pog|ga|amenorr?h?o?ea)\b/g, "$1 weeks pregnant");
+  if (/\b(?:post[- ]?partum|post[- ]?natal|puerper\w*|delivered|after\s+(?:delivery|childbirth|lscs))\b/.test(t)) return t;
+  t = t.replace(/\b(?:primi(?:gravida)?|multigravida)\b/g, "$& pregnant")
+    .replace(/\bg\d{1,2}(?:\s*p\d{1,2})?(?:\s*[al]\d{1,2})*\s*,?\s*(?:at\s*)?(\d{1,2})\s*(?:\+\s*\d\s*)?w(?:ee)?ks?\b/g, "$1 weeks pregnant");
+  // A woman's age followed straight by 13 to 42 weeks, unless the weeks date something else.
+  return t.replace(/((?:^|[.,;]\s*)(?:1[2-9]|[2-4]\d)\s*(?:yo?\s*)?f\s*,?\s*)(1[3-9]|[23]\d|4[0-2])\s*(?:\+\s*\d\s*)?w(?:ee)?ks?\b(?!\s*(?:back|ago|of\b|h\/o|hist|post|pp\b|old|durat|since|cough|fever|pain\b|foll))/g, "$1$2 weeks pregnant");
+}
+
 function firstNonExcludedMatch(kind, text) {
   const re = termRe(kind);
   let m;
@@ -202,7 +214,7 @@ function firstNonExcludedMatch(kind, text) {
 
 export function patientModifiers(question, patientCase) {
   const parts = [String(question || "")].concat(flattenCase(patientCase));
-  const text = parts.join(". ").toLowerCase().replace(/’/g, "'");
+  const text = expandPregnancyShorthand(parts.join(". ").toLowerCase().replace(/’/g, "'"));
   const found = new Map();
   const add = (kind, detail) => { if (!found.has(kind)) found.set(kind, { kind, label: KIND_LABEL[kind], detail: detail || "" }); };
 
@@ -1067,7 +1079,8 @@ export async function loadPatientExtraSources(env, modifiers, pickedSources, pic
  * For any statement claiming something is not covered, not in our sources, or
  * to check locally, compare specific topic words against every line (with its
  * section title) of picked and sister protocols. */
-const NOT_COVERED_CHECK_RE = /\b(?:not\s+(?:covered|addressed|specified|mentioned|included|stated|provided|available|given|found)\b|(?:do|does|did)\s+not\s+(?:cover|address|specify|mention|include|state|say|provide|give)\b|no\s+(?:source|sources|protocol|protocols|guideline|guidelines)\s+(?:covers?|states?|gives?|mentions?|addresses?|specifies?|says?)\b|no\s+(?:specific\s+)?(?:guidance|information|recommendation|details?|data)\s+(?:on|about|for|regarding)\b|not\s+in\s+(?:our|the|these|this)\s+(?:sources?|protocols?|guidelines?|context|references?)\b|outside\s+(?:our|the)\s+(?:sources?|protocols?)\b|(?:sources?|protocols?|guidelines?)\s+(?:do|does|did)\s+not\s+(?:cover|address|specify|mention|include|state|say|provide)\b|(?:check|consult|follow|refer\s+to|defer\s+to|verify|confirm)\s+(?:with\s+)?(?:your\s+|the\s+)?local(?:ly|\s+(?:protocol|protocols|guideline|guidelines|policy|policies|formulary|guidance|team|specialist))\b|local\s+(?:protocol|guideline|policy|guidance)\s+(?:should\s+be\s+|must\s+be\s+)?(?:checked|consulted|followed)\b)/i;
+// "Do not give magnesium" is an instruction: only a sentence about our sources counts.
+const NOT_COVERED_CHECK_RE = /\b(?:not\s+(?:covered|addressed|specified|mentioned|stated)\b|not\s+(?:included|provided|available|given|found)\b[^.]{0,30}\b(?:sources?|protocols?|here)\b|\b(?:sources?|protocols?|guidelines?|pages?|notes?|they|it)\s+(?:do|does|did)\s+not\s+(?:cover|address|specify|mention|include|state|say|provide|give)\b|no\s+(?:source|sources|protocol|protocols|guideline|guidelines)\s+(?:covers?|states?|gives?|mentions?|addresses?|specifies?|says?)\b|no\s+(?:specific\s+)?(?:guidance|information|recommendation|details?|data)\s+(?:on|about|for|regarding)\b|not\s+in\s+(?:our|the|these|this)\s+(?:sources?|protocols?|guidelines?|context|references?)\b|outside\s+(?:our|the)\s+(?:sources?|protocols?)\b|(?:sources?|protocols?|guidelines?)\s+(?:do|does|did)\s+not\s+(?:cover|address|specify|mention|include|state|say|provide)\b|(?:check|consult|follow|refer\s+to|defer\s+to|verify|confirm)\s+(?:with\s+)?(?:your\s+|the\s+)?local(?:ly|\s+(?:protocol|protocols|guideline|guidelines|policy|policies|formulary|guidance|team|specialist))\b|local\s+(?:protocol|guideline|policy|guidance)\s+(?:should\s+be\s+|must\s+be\s+)?(?:checked|consulted|followed)\b)/i;
 
 const NOT_COVERED_STOP = new Set((
   "about above across active acute address addressed adjust adjusted adjustment adult adults advice advised after against alone also always amount another answer any appropriate available avoid based before below best better between both called case cases cause caused causes certain change changes check checked choice chronic clear clinical clinic clinics common compare compared complete condition conditions confirm consider considered consult context continue control could course cover covered covers current daily data days decision defer depends detail details determine differ different disease diseases disorder disorders dose doses dosing drug drugs duration during each early either else enough episode especially evaluate even every evidence exact example expected first follow following form found from further general given gives giving guidance guide guideline guidelines have here high history home hour hours however include included includes including indicate indicated indication info information initial instead into just keep known less level levels likely limit limits line lines local locally long longer lower main make manage management many mean medication medications medicine mention mentioned mentions mild mode moderate monitor monitoring month months more most much must need needed needs neither never next none normal note noted notes often once only option options oral order other outcome outcomes outside over own part patient patients people perform period person plan policy policies possible preferred present primary prior protocol protocols provide provided provides question range rate rather recommend recommendation recommendations recommended refer reference references regard regarding regimen remain repeat report reported require required requires result results review right risk risks routine rule safe safety same says schedule score second section seek seen separate serious severe severity short should show shown shows side sign signs simple since single situation situations some source sources special specialist specific specified specify standard start starting state stated states stay step steps still stop strategy study studies such suitable support sure symptom symptoms syndrome take taken target team test testing tests than that their them then there these they thing things third this those though three through time times timing today total treat treated treating treatment true type typical under unit units unless unlikely until upon urgent usual usually value values verify very wait week weeks well were what when where whether which while whose will with within without woman women work workup would year years your alternative alternatives effect effects toxicity"
@@ -1233,7 +1246,7 @@ const ADULT_STATED_RE = /\b(?:adults?|women|woman|men|male|female|ladies|gentlem
 export function patientIsAdult(question, patientCase) {
   const mods = patientModifiers(question, patientCase);
   const parts = [String(question || "")].concat(flattenCase(patientCase));
-  const text = parts.join(". ").toLowerCase().replace(/’/g, "'");
+  const text = expandPregnancyShorthand(parts.join(". ").toLowerCase().replace(/’/g, "'"));
   // Job Z: the shorthand reading decides first ("19m ... chemo" is 19 years;
   // "11m baby" and "18m child 10 kg" are months, never adults).
   const reading = patientAgeReading(text);
