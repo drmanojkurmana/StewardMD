@@ -1431,6 +1431,7 @@ test('3D models: the wall has no hidden steps, lesions join it, and every shape 
   }
   // GLSL leaves smoothstep undefined when its edges run backwards; some phones then draw nothing.
   for (const m of GL.FS.matchAll(/smoothstep\((-?[\d.]+),(-?[\d.]+),/g)) assert.ok(+m[1] < +m[2], 'edges in order: ' + m[0]);
+  for (const m of GL.FS.matchAll(/smoothstep\(([\w.*]+)([+-][\d.]+),\1([+-][\d.]+),/g)) assert.ok(+m[2] < +m[3], 'edges in order: ' + m[0]);
 });
 
 test('3D models over video: only the polyp is built, on a plain tube, lit like the frame', () => {

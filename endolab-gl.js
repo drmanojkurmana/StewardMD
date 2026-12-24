@@ -1319,8 +1319,8 @@
     "      } else if(B.x>6.5&&B.x<7.5){",   // blood from an ulcer: trickles over the edge and a pool below it, all in cm
     "        float du=s-A.x, amt=B.y, R=A.z, full=abs(A.w)*rw, dn=dth*rw*sign(A.w), n3=vn(c0*3.2+1.0), n4=vn(c0*9.0+3.0), near6=1.0-smoothstep(1.1*R,1.9*R,full);",
     // f: how far inside the blood's edge a point lies. Thin blood is a clear red film; thick blood is dark.
-    "        float x=du-0.22*R*sin(dn*3.1+B.z), wd=R*(0.26+0.22*n3)+0.05*dn, f1b=(1.0-abs(x)/wd-0.35*(n4-0.5))*smoothstep(full*amt+0.15,full*amt-0.05,dn)*step(0.0,dn)*(1.0-near6);",
-    "        float x2=dn-0.16*R*sin(du*4.0+B.z), wd2=R*(0.24+0.24*n3), f2b=(1.0-abs(x2)/wd2-0.35*(n4-0.5))*smoothstep(1.7*R*amt+0.1,1.7*R*amt-0.05,-du)*step(0.0,-du)*near6;",
+    "        float x=du-0.22*R*sin(dn*3.1+B.z), wd=R*(0.26+0.22*n3)+0.05*dn, f1b=(1.0-abs(x)/wd-0.35*(n4-0.5))*(1.0-smoothstep(full*amt-0.05,full*amt+0.15,dn))*step(0.0,dn)*(1.0-near6);",
+    "        float x2=dn-0.16*R*sin(du*4.0+B.z), wd2=R*(0.24+0.24*n3), f2b=(1.0-abs(x2)/wd2-0.35*(n4-0.5))*(1.0-smoothstep(1.7*R*amt-0.05,1.7*R*amt+0.1,-du))*step(0.0,-du)*near6;",
     "        vec2 pc=mix(vec2(du,dn-max(full,1.5*R)),vec2(du+1.95*R,dn-0.10*R),near6); float pd=length(pc/vec2(R*(0.95+0.65*amt),R*(0.80+0.45*amt)))+0.80*(n3-0.5)+0.25*(n4-0.5), f3b=(1.0-pd)*smoothstep(0.35,0.75,amt);",
     "        float fb=max(max(f1b,f2b),f3b)*smoothstep(0.85*R,1.45*R,length(vec2(du,dth*rw))), bl=smoothstep(0.0,0.10,fb), thk=smoothstep(0.02,1.0,fb+0.10*(n4-0.5));",
     "        alb=mix(alb,max(alb*exp(-vec3(0.26,1.55,1.65)-thk*vec3(0.95,3.2,3.0)),vec3(0.22,0.010,0.010)),bl); sl*=1.0-0.75*bl; h=mix(h,0.05*smoothstep(0.0,0.5,fb),bl); ao=mix(ao,1.0,bl*0.5); gloss=mix(gloss,1.3,bl); dry=max(dry,bl*0.35); bld=max(bld,bl);",
