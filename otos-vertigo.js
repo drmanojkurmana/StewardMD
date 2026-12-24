@@ -25,11 +25,12 @@
     skN: T("No vertical shift when the cover moves.", "कवर हटाने पर आँख ऊपर-नीचे नहीं होती।"), skA: T("The uncovered eye shifts up or down: skew deviation.", "खुली आँख ऊपर या नीचे खिसकती है: स्क्यू डेविएशन।"),
     calN: T("Both ears respond equally.", "दोनों कान बराबर उत्तर देते हैं।"), calW: T("The {e} ear responds weakly.", "{e} कान कम उत्तर देता है।"), calB: T("Neither ear responds much.", "दोनों कान बहुत कम उत्तर देते हैं।"),
     hintsNo: T("HINTS does not apply here: it is only for continuous vertigo that is still present, with nystagmus.", "यहाँ HINTS लागू नहीं: यह केवल लगातार बने हुए वर्टिगो और निस्टैगमस में होता है।"),
-    q: T("What is the diagnosis?", "निदान क्या है?"), q2: T("What do you do now?", "अब आप क्या करेंगे?"), firstTest: T("Most useful test here", "यहाँ सबसे उपयोगी जाँच"), danger: T("This one can be dangerous. Do not send the patient home without the next step.", "यह ख़तरनाक हो सकता है। अगले कदम के बिना मरीज़ को घर न भेजें।"), first: T("Answer the diagnosis first.", "पहले निदान का उत्तर दें।"),
+    q: T("What is the diagnosis?", "निदान क्या है?"), q2: T("What do you do now?", "अब आप क्या करेंगे?"), noPic: T("Hide the picture", "तस्वीर छिपाएँ"), firstTest: T("Most useful test here", "यहाँ सबसे उपयोगी जाँच"), danger: T("This one can be dangerous. Do not send the patient home without the next step.", "यह ख़तरनाक हो सकता है। अगले कदम के बिना मरीज़ को घर न भेजें।"), first: T("Answer the diagnosis first.", "पहले निदान का उत्तर दें।"),
     doIt: T("Do the {m}", "{m} करें"), manList: T("Manoeuvres", "मैन्यूवर"), side: T("Affected ear", "प्रभावित कान"), nextPos: T("Next position", "अगली स्थिति"), begin: T("Start", "शुरू करें"), restart: T("Start again", "फिर से शुरू करें"), hold: T("Hold {n} s", "{n} सेकंड रुकें"), step: T("Step {a} of {b}", "चरण {a}/{b}"),
     watch: T("Watch for", "ध्यान दें"), caution: T("Take care", "सावधानी"), canal: T("Debris in the {c} canal. The ear turns as the head turns.", "{c} कैनाल में कण। सिर के साथ कान भी घूमता है।"), post: T("posterior", "पोस्टीरियर"), hor: T("horizontal", "हॉरिज़ॉन्टल"), cup: T("cupula", "कपुला"), utr: T("way out", "निकास"), gravity: T("down", "नीचे"),
     cleared: T("The debris has left the canal.", "कण कैनाल से बाहर निकल गए।"), notCleared: T("The debris is still in the canal.", "कण अब भी कैनाल में हैं।"), moved: T("The debris has moved to the back arm. Now treat it as geotropic.", "कण पिछली भुजा में आ गए। अब इसका जियोट्रोपिक की तरह इलाज करें।"), wrong: T("Debris is in the {a} ear. Try the same steps on the wrong side and see.", "कण {a} कान में हैं। यही चरण ग़लत तरफ़ करके देखें।"),
-    treatEar: T("Treating", "इलाज"), debrisEar: T("Debris in", "कण"), noView: T("The 3D view is not available on this device. The eyes and steps still work.", "इस डिवाइस पर 3D दृश्य उपलब्ध नहीं। आँखें और चरण फिर भी काम करते हैं।")
+    treatEar: T("Treating", "इलाज"), debrisEar: T("Debris in", "कण"), noView: T("The 3D view is not available on this device. The findings are still given in words.", "इस डिवाइस पर 3D दृश्य उपलब्ध नहीं। निष्कर्ष शब्दों में फिर भी मिलेंगे।"),
+    noSign: T("Sign in to StewardMD to load the patient.", "मरीज़ को लोड करने के लिए StewardMD में साइन इन करें।"), noNet: T("The patient could not be loaded. Connect to the internet once; after that it stays on this phone.", "मरीज़ लोड नहीं हुआ। एक बार इंटरनेट से जुड़ें; उसके बाद यह इसी फ़ोन पर रहेगा।"), retry: T("Try again", "फिर कोशिश करें")
   };
   var D = null, MAN = null, c = null, U = null, V = null, raf = 0, want = null, P = null; // cases, manoeuvres, case, state, 3D patient, frame, manoeuvre run
 
@@ -72,8 +73,13 @@
       if (!v) return; if (!want || !cv.isConnected && !G.document.getElementById("ovPatient")) return v.dispose(); if (V) V.dispose();
       V = v; V.who = w; V.attach(G.document.getElementById("ovPatient"), G.document.getElementById("ovEyes")); V.ear(want.side); if (from) { V.pose(from, true); V.pose(want.step, false); } else V.pose(want.step, true); if (st.view === "ovm") canal(true);
       shown();
-    }).then(null, function () { [cv, ey].forEach(function (x) { if (x && x.parentNode) x.parentNode.innerHTML = '<p class="ol-empty">' + h(S.noView) + "</p>"; }); if (U && U.test) { U.say = true; say(); } });
+    }).then(null, function (e) {
+      // The loader says why (remote-media.js); anything else means this phone cannot draw 3D.
+      var see = I.root().querySelector(".ov-see"), why = e && e.why, m = why === "signin" ? S.noSign : why ? S.noNet : S.noView; if (!see || !want) return;
+      see.innerHTML = '<div class="ol-empty" role="status"><p>' + h(m) + "</p>" + (why ? '<button type="button" class="sp-btn sec" data-act="ovretry">' + h(S.retry) + "</button>" : "") + "</div>"; if (U && U.test) { U.say = true; say(); }
+    });
   }
+  A.ovretry = function () { if (st.view === "ovm") manShow(); else show(); };
   var POSE = { "dixhallpike-R": { yaw: 45, pitch: 20, body: "supine" }, "dixhallpike-L": { yaw: -45, pitch: 20, body: "supine" }, "roll-R": { yaw: 90, pitch: -30, body: "supine" }, "roll-L": { yaw: -90, pitch: -30, body: "supine" }, "impulse-R": { yaw: 0, pitch: -30, body: "sitting" }, "impulse-L": { yaw: 0, pitch: -30, body: "sitting" } }, UP = { yaw: 0, pitch: 0, body: "sitting" };
 
   /* ---------- words for what the eyes do ---------- */
@@ -89,7 +95,7 @@
   }
 
   /* ---------- list and case ---------- */
-  function open(id) { L.withData("ovl", s(S.title), ["vertigo/cases.json", "vertigo/manoeuvres.json"], function (a, b) { D = a.cases; MAN = b.manoeuvres; if (id) start(id); else list(); }); }
+  function open(id) { L.withData("ovl", s(S.title), ["vertigo/cases.json", "vertigo/manoeuvres.json"], function (a, b) { D = a.cases; MAN = b.manoeuvres; L.reals().then(function () { if (!host.isOpen()) return; if (id) start(id); else list(); }); }); }
   function dxName(x) { return I.t(x.options.filter(function (o) { return o.id === x.dx; })[0].label); }
   function list(focus) {
     stop();
@@ -129,7 +135,7 @@
   function answer() {
     var ch = U.chosen, out = '<h2 class="ol-q">' + h(S.q) + "</h2>" + L.options("ovans", c.options, c.dx, ch, c.why, c.whyNot); if (ch == null) return out;
     var best = (c.rightTests || []).map(function (t) { return { dixhallpike: "Dix-Hallpike", roll: s(T("supine roll", "सुपाइन रोल")), hints: "HINTS", impulse: s(T("head impulse", "हेड इम्पल्स")), caloric: s(S.caloric), audiometry: s(T("audiogram", "ऑडियोग्राम")), "mri-iac": "MRI", "orthostatic-bp": s(T("standing blood pressure", "खड़े होकर रक्तचाप")), "tia-workup": s(T("TIA work-up", "TIA की जाँच")) }[t] || t; }).join(", ");
-    return out + (c.danger ? '<p class="ol-warn">' + h(S.danger) + "</p>" : "") + L.notes([[S.firstTest, T(best, best)], ["remember", c.pearl]]) + go("treat", "go3") + L.sources(c.sources);
+    return out + (c.danger ? '<p class="ol-warn">' + h(S.danger) + "</p>" : "") + L.real(L.notes([[S.firstTest, T(best, best)], ["remember", c.pearl]]), { key: "vertigo", lab: "vertigo", id: c.id, tab: "look", side: c.side, done: true, keep: true, word: S.noPic }) + go("treat", "go3") + L.sources(c.sources);
   }
   A.ovans = function (b) { if (U.chosen != null) return; U.chosen = b.getAttribute("data-o"); L.record("vertigo", c.id, U.chosen === c.dx); show('[data-act=ovans][data-o="' + U.chosen + '"]'); };
   function treat() {
