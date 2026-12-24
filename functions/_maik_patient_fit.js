@@ -6,9 +6,10 @@
  * No clinical facts live here: every line quoted comes from our source files.
  */
 
-import { protocolFullParts, protocolRecord, loadProtocolIndex, pickedProtocolSources, normConditionName, conditionNameVariants } from "./_maik_protocol_pick.js";
+import { protocolFullParts, protocolPartsWithSections, protocolRecord, loadProtocolIndex, loadProtocolById, pickedProtocolSources, normConditionName, conditionNameVariants } from "./_maik_protocol_pick.js";
 import { splitSourceItems, extractQuotePassage } from "./_maik_judge.js";
 import { parseDoses, textMentionsDrug, clauseFiguresForDrug } from "./_maik_protocol_dose.js";
+import { drugCanonsOf } from "./_maik_dose_sources.js";
 
 const G6PD_UNKNOWN = "status not known: test pending or a relative affected";
 const G6PD_UNKNOWN_RULE = "G6PD STATUS IS NOT KNOWN: for a drug the sources call contraindicated in G6PD deficiency, the first line must say to wait for an urgent G6PD result, what to give meanwhile, and only then any exception the sources allow and who decides it. Never open with a plain yes.";
@@ -277,24 +278,46 @@ export function patientModifiers(question, patientCase) {
   return KIND_ORDER.filter((k) => found.has(k)).map((k) => found.get(k));
 }
 
-/* Lines of a record: full protocol parts when carried, else the protocol
- * object's own sections/drug rows, else sentences split from plain text. */
-export function recordLines(record) {
+/* Lines of a record with their section titles: fullParts+partSections when
+ * carried, protocolPartsWithSections for raw protocol objects, else "". */
+export function recordLineEntries(record) {
   if (!record || typeof record !== "object") return [];
-  if (Array.isArray(record.fullParts) && record.fullParts.length) return record.fullParts.map((p) => String(p || "").replace(/\s+/g, " ").trim()).filter(Boolean);
-  if (Array.isArray(record.sections) || Array.isArray(record.drugs)) return protocolFullParts(record);
-  if (Array.isArray(record.lines)) return record.lines.map((p) => String(p || "").replace(/\s+/g, " ").trim()).filter(Boolean);
-  if (record.text) return splitSourceItems(String(record.text));
+  if (Array.isArray(record.fullParts) && record.fullParts.length) {
+    const secs = Array.isArray(record.partSections) ? record.partSections : [];
+    const out = [];
+    for (let i = 0; i < record.fullParts.length; i++) {
+      const text = String(record.fullParts[i] || "").replace(/\s+/g, " ").trim();
+      if (text) out.push({ text, section: String(secs[i] || "").replace(/\s+/g, " ").trim() });
+    }
+    return out;
+  }
+  if (Array.isArray(record.sections) || Array.isArray(record.drugs)) {
+    return protocolPartsWithSections(record).map((p) => ({
+      text: String(p.text || "").replace(/\s+/g, " ").trim(),
+      section: String(p.title || "").replace(/\s+/g, " ").trim()
+    })).filter((e) => e.text);
+  }
+  if (Array.isArray(record.lines)) {
+    return record.lines.map((p) => ({ text: String(p || "").replace(/\s+/g, " ").trim(), section: "" })).filter((e) => e.text);
+  }
+  if (record.text) return splitSourceItems(String(record.text)).map((text) => ({ text, section: "" }));
   return [];
 }
 
+/* Lines of a record: full protocol parts when carried, else the protocol
+ * object's own sections/drug rows, else sentences split from plain text. */
+export function recordLines(record) {
+  return recordLineEntries(record).map((e) => e.text);
+}
+
 const FIT_TERMS = {
-  pregnancy: /\b(?:pregnan\w*|gestation\w*|antenatal|trimester)\b/i,
+  // Protocol-line match only. Bare "weeks" is left out: "treat for 2 weeks" is not about pregnancy.
+  pregnancy: /\b(?:pregnan\w*|gestation\w*|antenatal|trimester|first[- ]trimester|second[- ]trimester|third[- ]trimester|deliver(?:y|ies|ed|ing)?|labou?r|postpartum|post[- ]partum)\b/i,
   breastfeeding: /\b(?:breastfeed\w*|breast\s*feeding|lactating|lactation)\b/i,
   child: /\b(?:child(?![-\s]*(?:pugh|turcotte))\w*|paediatric|pediatric|infant\w*|neonat\w*|baby|babies|toddler\w*|adolescen\w*)\b/i,
   older_adult: /\b(?:elderly|geriatric|older\s*(?:adult|patient|people|person))\b/i,
   renal: /\b(?:renal|kidney|egfr|crcl|creatinine\s*clearance|dialysis|ckd)\b/i,
-  liver: /\b(?:liver|hepatic|cirrho\w*)\b/i,
+  liver: /\b(?:liver|hepatic|cirrho\w*|child[-\s]pugh)\b/i,
   copd: /\b(?:copd|chronic\s*obstructive|hypercapni\w*|co2\s*retention)\b/i,
   asthma: /\b(?:asthm\w*)\b/i,
   heart_failure: /\b(?:heart\s*failure|cardiac\s*failure|hfref|hfpef)\b/i,
@@ -304,6 +327,34 @@ const FIT_TERMS = {
   immunosuppression: /\b(?:immunosuppress\w*|immunocompromised|neutropeni\w*)\b/i,
   g6pd: /\b(?:g6pd|glucose[- ]6[- ]phosphate)\b/i
 };
+// Stricter terms for section headings and sister-protocol lookups so bare
+// "weeks" or "delivery" in an unrelated section never triggers a state match.
+const SECTION_STATE_TERMS = Object.assign({}, FIT_TERMS, {
+  pregnancy: /\b(?:pregnan\w*|gestation\w*|antenatal|trimester|labou?r|postpartum|post[- ]partum)\b/i
+});
+const STATE_KINDS = Object.keys(FIT_TERMS);
+
+function lineStartsWithOtherStateLabel(line, targetKinds, activeKindsSet) {
+  const t = String(line || "");
+  const colon = t.indexOf(":");
+  if (colon <= 0 || colon > 45) return false;
+  const label = t.slice(0, colon);
+  if (targetKinds.some((k) => SECTION_STATE_TERMS[k] && SECTION_STATE_TERMS[k].test(label))) return false;
+  return STATE_KINDS.some((k) => !activeKindsSet.has(k) && SECTION_STATE_TERMS[k] && SECTION_STATE_TERMS[k].test(label));
+}
+
+function formatLineWithSection(line, section, matchedSectionKinds) {
+  const sec = String(section || "").replace(/\s+/g, " ").trim();
+  const text = String(line || "").replace(/\s+/g, " ").trim();
+  if (!sec || !text || !matchedSectionKinds.length) return text;
+  if (text.toLowerCase().indexOf(sec.toLowerCase()) === 0) return text;
+  const colon = text.indexOf(":");
+  if (colon > 0 && colon <= 45) {
+    const label = text.slice(0, colon);
+    if (matchedSectionKinds.some((k) => SECTION_STATE_TERMS[k] && SECTION_STATE_TERMS[k].test(label))) return text;
+  }
+  return sec + ": " + text;
+}
 // A disease modifier's own record: its lines qualify by topic, not by naming the disease.
 const DISEASE_RECORD = {
   copd: /copd|chronic\s*obstructive/i,
@@ -688,10 +739,19 @@ export function patientFitLines(modifiers, records, opts) {
     const recLimits = drugLimitsOfRecord(rec, kindsSet, patientText);
     const drugTexts = new Set(drugEntriesOfRecord(rec).map((e) => e.text));
     const hitOrds = new Set();
-    const lines = recordLines(rec);
-    lines.forEach((line, ord) => {
+    const entries = recordLineEntries(rec);
+    entries.forEach(({ text: line, section }, ord) => {
       let score = 0, hit = false;
+      const matchedSectionKinds = [];
       for (const kind of kinds) {
+        const secRe = SECTION_STATE_TERMS[kind];
+        const secMatch = !!(section && secRe && secRe.test(section));
+        if (secMatch && !lineStartsWithOtherStateLabel(line, [kind], kindsSet)) {
+          // State-section lines outrank passing mentions elsewhere in the protocol.
+          score += 30;
+          hit = true;
+          matchedSectionKinds.push(kind);
+        }
         const re = FIT_TERMS[kind];
         if (re && re.test(line)) { const words = (line.match(new RegExp(re.source, "gi")) || []).length; score += 10 * Math.min(3, words); hit = true; }
         else if (kind === "allergy" && allergyDrug && line.toLowerCase().indexOf(allergyDrug.toLowerCase()) >= 0) { score += 10; hit = true; }
@@ -702,17 +762,17 @@ export function patientFitLines(modifiers, records, opts) {
       }
       if (hit) {
         hitOrds.add(ord);
-        let outLine = line, boost = 0;
+        let outLine = formatLineWithSection(line, section, matchedSectionKinds), boost = 0;
         if (recLimits.length && !drugTexts.has(line)) {
           const lim = limitForLine(line, recLimits);
-          if (lim) { outLine = line + " " + lim.text; boost = 50; }
+          if (lim) { outLine = outLine + " " + lim.text; boost = 50; }
         }
-        cands.push({ line: outLine, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: score + boost + topicHits(line, toks) + fitBoost(line, kinds), rec: ri, ord });
+        cands.push({ line: outLine, title: String(rec.title || "Source"), n: rec.n != null ? rec.n : null, score: score + boost + topicHits(section ? section + " " + line : line, toks) + fitBoost(line, kinds), rec: ri, ord });
       }
     });
     // A dose line that mentions no modifier word still carries its limit.
     if (recLimits.length) {
-      lines.forEach((line, ord) => {
+      entries.forEach(({ text: line }, ord) => {
         if (hitOrds.has(ord) || drugTexts.has(line)) return;
         const lim = limitForLine(line, recLimits);
         if (!lim) return;
@@ -800,6 +860,337 @@ export async function loadExtraProtocolSource(env, modifiers, pickedIds, questio
       text: lines.join(" ").slice(0, 600)
     });
   } catch (e) { return null; }
+}
+
+/* ---------- Job AA point 2: sister-protocol state lines ----------
+ * When no picked protocol has a line for a present patient state, search other
+ * protocols in the same disease family (shared folded main disease word in
+ * title or aliases) and add up to 2 state lines marked with that protocol's
+ * title. */
+const FAMILY_STOP = new Set([
+  "acute", "chronic", "subacute", "severe", "mild", "moderate", "adult", "adults",
+  "child", "children", "paediatric", "pediatric", "infant", "infants", "neonatal",
+  "neonate", "newborn", "pregnancy", "pregnant", "elderly", "geriatric", "older",
+  "syndrome", "disease", "diseases", "disorder", "disorders", "condition",
+  "management", "treatment", "therapy", "care", "prevention", "preventive",
+  "prophylaxis", "control", "approach", "evaluation", "assessment", "workup",
+  "diagnosis", "guideline", "guidelines", "protocol", "pathway", "review",
+  "first", "second", "third", "line", "stage", "type", "grade", "form",
+  "primary", "secondary", "tertiary", "early", "late", "stable", "unstable",
+  "simple", "complex", "complicated", "uncomplicated", "general", "systemic",
+  "susceptible", "resistant", "drug", "drugs", "associated", "induced",
+  "related", "unknown", "other", "including", "with", "without", "from",
+  "into", "over", "under", "after", "before", "during", "long", "short",
+  "term", "high", "low", "risk", "who", "ntep", "rntcp", "india", "indian",
+  "international", "national", "global", "clinic", "clinical", "hospital",
+  "inpatient", "outpatient", "emergency", "community", "acquired",
+  "infection", "infections", "infectious", "bacterial", "viral", "fungal",
+  "autoimmune", "idiopathic", "recurrent", "relapsing", "refractory", "active",
+  "latent", "diffuse", "focal", "local", "central", "peripheral", "upper",
+  "lower", "left", "right", "non", "and", "the", "for", "per", "via",
+  "based", "like", "state", "crisis", "failure", "injury", "impairment",
+  "deficiency", "toxicity", "poisoning", "overdose", "bleeding", "bleed",
+  "pain", "fever", "mass", "ulcer", "lesion", "rash", "loss", "edema", "oedema",
+  "shock", "arrest", "attack", "episode", "flare", "exacerbation", "status",
+  "illness", "seasonal", "cns", "neuro", "gi", "ent", "icu", "ed", "opd"
+]);
+
+function diseaseFamilyWords(text) {
+  const out = new Set();
+  foldLineForMatch(text).split(/\s+/).forEach((w) => {
+    if (w.length >= 4 && !FAMILY_STOP.has(w) && !/^\d+$/.test(w)) out.add(w);
+  });
+  return out;
+}
+
+function protocolFamilyWordSet(entry) {
+  const tw = diseaseFamilyWords(entry && entry.title);
+  const all = new Set(tw);
+  const aliases = entry && Array.isArray(entry.aliases) ? entry.aliases : [];
+  aliases.forEach((a) => diseaseFamilyWords(a).forEach((w) => all.add(w)));
+  return { tw, all };
+}
+
+function entryMatchesState(entry, kinds, activeKindsSet, strict) {
+  const map = strict ? SECTION_STATE_TERMS : FIT_TERMS;
+  const matchedSectionKinds = [];
+  let lineMatched = false;
+  let score = 0;
+  for (const kind of kinds) {
+    const secRe = SECTION_STATE_TERMS[kind];
+    if (entry.section && secRe && secRe.test(entry.section) && !lineStartsWithOtherStateLabel(entry.text, [kind], activeKindsSet)) {
+      matchedSectionKinds.push(kind);
+      score += 30;
+    }
+    const re = map[kind];
+    if (re && re.test(entry.text) && !lineStartsWithOtherStateLabel(entry.text, [kind], activeKindsSet)) {
+      const words = (entry.text.match(new RegExp(re.source, "gi")) || []).length;
+      score += 10 * Math.min(3, words);
+      lineMatched = true;
+    }
+  }
+  return { hit: matchedSectionKinds.length > 0 || lineMatched, matchedSectionKinds, score };
+}
+
+export function protocolHasStateLine(records, kind) {
+  if (!kind || !SECTION_STATE_TERMS[kind]) return false;
+  const active = new Set([kind]);
+  for (const rec of (Array.isArray(records) ? records : [])) {
+    const entries = recordLineEntries(rec);
+    if (entries.some((e) => entryMatchesState(e, [kind], active, false).hit)) return true;
+  }
+  return false;
+}
+
+export function sisterStateCandidates(index, pickedIds, question, opts) {
+  const list = Array.isArray(index) ? index : [];
+  const pickedSet = new Set((Array.isArray(pickedIds) ? pickedIds : []).map((x) => String(x || "")).filter(Boolean));
+  if (!list.length || !pickedSet.size) return [];
+  const pickedEntries = list.filter((p) => p && pickedSet.has(String(p.id)));
+  if (!pickedEntries.length) return [];
+  const seedWords = new Set();
+  const seedSubjects = new Set();
+  pickedEntries.forEach((p) => {
+    protocolFamilyWordSet(p).all.forEach((w) => seedWords.add(w));
+    if (p.subject) seedSubjects.add(String(p.subject));
+  });
+  if (!seedWords.size) return [];
+  const qWords = diseaseFamilyWords(question || "");
+  const limit = (opts && opts.limit > 0) ? opts.limit : 6;
+  return list
+    .filter((p) => p && !pickedSet.has(String(p.id)))
+    .map((p) => {
+      const pw = protocolFamilyWordSet(p);
+      const shared = [...seedWords].filter((w) => pw.all.has(w));
+      if (!shared.length) return null;
+      const titleShared = shared.filter((w) => pw.tw.has(w)).length;
+      const sameSub = p.subject && seedSubjects.has(String(p.subject)) ? 1 : 0;
+      const qHit = [...qWords].filter((w) => pw.all.has(w)).length;
+      return { entry: p, id: String(p.id), shared, score: shared.length * 10 + titleShared * 2 + sameSub * 3 + qHit * 4 };
+    })
+    .filter(Boolean)
+    .sort((a, b) => (b.score - a.score) || a.id.localeCompare(b.id))
+    .slice(0, limit);
+}
+
+export async function loadSisterStateSource(env, modifiers, pickedSources, pickedIds, question, opts) {
+  opts = opts || {};
+  const mods = (Array.isArray(modifiers) ? modifiers : []).filter((m) => m && m.kind && m.kind !== "age" && m.kind !== "allergy" && SECTION_STATE_TERMS[m.kind]);
+  if (!mods.length) return { source: null, coveredKinds: [] };
+  const missingKinds = mods.map((m) => m.kind).filter((k) => !protocolHasStateLine(pickedSources, k));
+  if (!missingKinds.length) return { source: null, coveredKinds: [] };
+  try {
+    const index = Array.isArray(opts.index) ? opts.index : await loadProtocolIndex(env, opts);
+    const cands = sisterStateCandidates(index, pickedIds, question, opts);
+    if (!cands.length) return { source: null, coveredKinds: [] };
+    const missingSet = new Set(missingKinds);
+    const toks = questionTopicTokens(question || "");
+    const loaded = await Promise.all(cands.map(async (c) => {
+      try {
+        const proto = await loadProtocolById(env, c.id, opts);
+        return proto ? { cand: c, proto } : null;
+      } catch (e) { return null; }
+    }));
+    let best = null;
+    for (const item of loaded) {
+      if (!item) continue;
+      const entries = recordLineEntries(item.proto);
+      const hits = [];
+      entries.forEach((e, ord) => {
+        const m = entryMatchesState(e, missingKinds, missingSet, true);
+        if (!m.hit) return;
+        const th = topicHits(e.section ? e.section + " " + e.text : e.text, toks);
+        const startBoost = startsWithModifier(e.text, missingKinds) ? 25 : 0;
+        const mistakePenalty = isMistakeLine(e.text) ? -30 : 0;
+        const dedicated = startBoost > 0 || m.matchedSectionKinds.length > 0;
+        const matchedKinds = missingKinds.filter((k) => entryMatchesState(e, [k], missingSet, true).hit);
+        // For disease modifiers that have their own protocol (EXTRA_IDS), ignore passing mentions.
+        if (!dedicated && matchedKinds.every((k) => !!EXTRA_IDS[k])) return;
+        const lineScore = m.score + startBoost + th * 3 + mistakePenalty;
+        hits.push({
+          text: e.text,
+          section: e.section,
+          display: formatLineWithSection(e.text, e.section, m.matchedSectionKinds),
+          score: lineScore,
+          strong: dedicated || th > 0,
+          matchedKinds,
+          ord
+        });
+      });
+      if (!hits.length) continue;
+      hits.sort((a, b) => (b.score - a.score) || (b.display.length - a.display.length) || (a.ord - b.ord));
+      const top = hits[0];
+      const selected = [top];
+      if (hits.length > 1 && hits[1].strong) selected.push(hits[1]);
+      const rank = item.cand.score * 2 + top.score;
+      if (!best || rank > best.rank || (rank === best.rank && top.display.length > best.topLen) || (rank === best.rank && top.display.length === best.topLen && item.cand.id.localeCompare(best.id) < 0)) {
+        best = { rank, topLen: top.display.length, id: item.cand.id, cand: item.cand, proto: item.proto, selected };
+      }
+    }
+    if (!best) return { source: null, coveredKinds: [] };
+    const coveredKinds = [...new Set(best.selected.flatMap((h) => h.matchedKinds))];
+    const parts = best.selected.map((h) => h.display);
+    const partSections = best.selected.map((h) => h.section);
+    const title = String(best.proto.title || best.cand.entry.title || best.id).slice(0, 140);
+    return {
+      source: {
+        title,
+        url: "", pmid: "", site: "", year: "", pubtype: "", pubTypes: [],
+        kind: "protocol",
+        protocolId: best.id,
+        refs: [],
+        population: String(best.cand.entry.population || best.proto.population || ""),
+        aliases: [],
+        sisterState: true,
+        fullParts: parts,
+        partSections,
+        text: parts.join(" ").slice(0, 1500)
+      },
+      coveredKinds
+    };
+  } catch (e) { return { source: null, coveredKinds: [] }; }
+}
+
+/* Shared loader for /explain and /cite so extra/sister sources get the same [n]. */
+export async function loadPatientExtraSources(env, modifiers, pickedSources, pickedIds, question, opts) {
+  const mods = Array.isArray(modifiers) ? modifiers : [];
+  if (!mods.length) return { extraSrc: null, sisterSrc: null };
+  const sisterRes = await loadSisterStateSource(env, mods, pickedSources, pickedIds, question, opts);
+  const sisterSrc = sisterRes && sisterRes.source ? sisterRes.source : null;
+  const covered = new Set((sisterRes && Array.isArray(sisterRes.coveredKinds)) ? sisterRes.coveredKinds : []);
+  const remainingMods = covered.size ? mods.filter((m) => !covered.has(m.kind)) : mods;
+  const extraSrc = remainingMods.length ? await loadExtraProtocolSource(env, remainingMods, pickedIds, question, opts) : null;
+  return { extraSrc, sisterSrc };
+}
+
+/* ---------- Job AA point 3: "not covered" protocol check (/cite, no AI) ----------
+ * For any statement claiming something is not covered, not in our sources, or
+ * to check locally, compare specific topic words against every line (with its
+ * section title) of picked and sister protocols. */
+const NOT_COVERED_CHECK_RE = /\b(?:not\s+(?:covered|addressed|specified|mentioned|included|stated|provided|available|given|found)\b|(?:do|does|did)\s+not\s+(?:cover|address|specify|mention|include|state|say|provide|give)\b|no\s+(?:source|sources|protocol|protocols|guideline|guidelines)\s+(?:covers?|states?|gives?|mentions?|addresses?|specifies?|says?)\b|no\s+(?:specific\s+)?(?:guidance|information|recommendation|details?|data)\s+(?:on|about|for|regarding)\b|not\s+in\s+(?:our|the|these|this)\s+(?:sources?|protocols?|guidelines?|context|references?)\b|outside\s+(?:our|the)\s+(?:sources?|protocols?)\b|(?:sources?|protocols?|guidelines?)\s+(?:do|does|did)\s+not\s+(?:cover|address|specify|mention|include|state|say|provide)\b|(?:check|consult|follow|refer\s+to|defer\s+to|verify|confirm)\s+(?:with\s+)?(?:your\s+|the\s+)?local(?:ly|\s+(?:protocol|protocols|guideline|guidelines|policy|policies|formulary|guidance|team|specialist))\b|local\s+(?:protocol|guideline|policy|guidance)\s+(?:should\s+be\s+|must\s+be\s+)?(?:checked|consulted|followed)\b)/i;
+
+const NOT_COVERED_STOP = new Set((
+  "about above across active acute address addressed adjust adjusted adjustment adult adults advice advised after against alone also always amount another answer any appropriate available avoid based before below best better between both called case cases cause caused causes certain change changes check checked choice chronic clear clinical clinic clinics common compare compared complete condition conditions confirm consider considered consult context continue control could course cover covered covers current daily data days decision defer depends detail details determine differ different disease diseases disorder disorders dose doses dosing drug drugs duration during each early either else enough episode especially evaluate even every evidence exact example expected first follow following form found from further general given gives giving guidance guide guideline guidelines have here high history home hour hours however include included includes including indicate indicated indication info information initial instead into just keep known less level levels likely limit limits line lines local locally long longer lower main make manage management many mean medication medications medicine mention mentioned mentions mild mode moderate monitor monitoring month months more most much must need needed needs neither never next none normal note noted notes often once only option options oral order other outcome outcomes outside over own part patient patients people perform period person plan policy policies possible preferred present primary prior protocol protocols provide provided provides question range rate rather recommend recommendation recommendations recommended refer reference references regard regarding regimen remain repeat report reported require required requires result results review right risk risks routine rule safe safety same says schedule score second section seek seen separate serious severe severity short should show shown shows side sign signs simple since single situation situations some source sources special specialist specific specified specify standard start starting state stated states stay step steps still stop strategy study studies such suitable support sure symptom symptoms syndrome take taken target team test testing tests than that their them then there these they thing things third this those though three through time times timing today total treat treated treating treatment true type typical under unit units unless unlikely until upon urgent usual usually value values verify very wait week weeks well were what when where whether which while whose will with within without woman women work workup would year years your alternative alternatives effect effects toxicity"
+).split(/\s+/));
+
+function stemTopicWord(w) {
+  if (w.length >= 5 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+  if (w.length >= 5 && /s$/.test(w) && !/(?:ss|us|is)$/.test(w)) return w.slice(0, -1);
+  return w;
+}
+
+function stateAliasToken(w) {
+  if (/^pregnan|^gestation|^antenatal/.test(w)) return "state:pregnancy";
+  if (/^breastfeed|^lactat/.test(w)) return "state:breastfeeding";
+  if (/^liver$|^hepatic|^cirrho/.test(w)) return "state:liver";
+  if (/^renal$|^kidney$|^dialysis$|^egfr$|^crcl$|^ckd$/.test(w)) return "state:renal";
+  if (/^paediatric$|^pediatric$|^infant|^neonat|^toddler/.test(w)) return "state:child";
+  if (/^elderly$|^geriatric$/.test(w)) return "state:older_adult";
+  if (/^immunosuppress|^immunocomprom|^neutropen/.test(w)) return "state:immunosuppression";
+  return "";
+}
+
+export function notCoveredTopicTokens(text) {
+  const raw = String(text || "");
+  const out = new Set();
+  const folded = foldLineForMatch(raw);
+  // Keep Child-Pugh as one compound token so "child" never splits off.
+  if (/\bchild\s+pugh\b/.test(folded)) out.add("child-pugh");
+  let drugWords = new Set();
+  try {
+    drugCanonsOf(raw).forEach((c) => {
+      const nc = foldLineForMatch(c);
+      if (nc) {
+        out.add("drug:" + nc);
+        nc.split(/\s+/).forEach((dw) => drugWords.add(dw));
+      }
+    });
+  } catch (e) {}
+  const cleaned = folded.replace(/\bchild\s+pugh\b/g, " ");
+  cleaned.split(/\s+/).forEach((w) => {
+    if (!w || w.length < 4 || /^\d+$/.test(w)) return;
+    const st = stateAliasToken(w);
+    if (st) { out.add(st); return; }
+    if (NOT_COVERED_STOP.has(w)) return;
+    if (drugWords.has(w)) return;
+    // Skip raw spelling variants of drugs already canonicalised above (e.g. aciclovir vs acyclovir).
+    try {
+      const dc = drugCanonsOf(w);
+      if (dc.length && dc.some((c) => out.has("drug:" + foldLineForMatch(c)))) return;
+    } catch (e) {}
+    const stemmed = stemTopicWord(w);
+    if (!NOT_COVERED_STOP.has(stemmed)) out.add(stemmed);
+  });
+  return out;
+}
+
+export function applyNotCoveredProtocolCheck(units, verdicts, sources, opts) {
+  const o = opts || {};
+  const vs = Array.isArray(verdicts) ? verdicts.slice() : [];
+  const list = Array.isArray(units) ? units : [];
+  const srcs = Array.isArray(sources) ? sources : [];
+  if (!list.length || !srcs.length) return vs;
+  let mods = Array.isArray(o.modifiers) ? o.modifiers : null;
+  if (!mods) { try { mods = patientModifiers(o.question || "", o.patientCase); } catch (e) { mods = []; } }
+  const stateKinds = (mods || []).map((m) => m && m.kind).filter((k) => k && k !== "age" && k !== "allergy" && SECTION_STATE_TERMS[k]);
+  const stateSet = new Set(stateKinds);
+  let askedDrugs = [];
+  try { askedDrugs = drugCanonsOf(String(o.question || "")).map((d) => String(d).trim()).filter(Boolean); } catch (e) { askedDrugs = []; }
+  if (!stateKinds.length && !askedDrugs.length) return vs;
+
+  const qTokens = notCoveredTopicTokens(o.question || "");
+  const protoLines = [];
+  srcs.forEach((src, si) => {
+    if (!src || src.kind !== "protocol" || !(src.protocolId || src.sisterState)) return;
+    const entries = recordLineEntries(src);
+    entries.forEach((e) => {
+      const stateMatch = stateKinds.length ? entryMatchesState(e, stateKinds, stateSet, true) : { hit: false, matchedSectionKinds: [] };
+      const drugMatch = askedDrugs.length > 0 && askedDrugs.some((d) => textMentionsDrug(e.text, d));
+      if (!stateMatch.hit && !drugMatch) return;
+      const lineTokens = notCoveredTopicTokens(e.section ? e.section + " " + e.text : e.text);
+      const display = formatLineWithSection(e.text, e.section, stateMatch.matchedSectionKinds);
+      protoLines.push({ sourceNum: si + 1, rawLine: e.text, line: display, tokens: lineTokens, stateHit: stateMatch.hit });
+    });
+  });
+  if (!protoLines.length) return vs;
+
+  list.forEach((u, i) => {
+    const v = vs[i];
+    if (!v || v.warnReason) return;
+    const text = String((u && (u.checkText || u.text)) || "");
+    const inNotInSources = u && u.section === "Not in our sources";
+    if (!text || (!inNotInSources && !NOT_COVERED_CHECK_RE.test(text))) return;
+    const stmtTokens = notCoveredTopicTokens(text);
+    if (stmtTokens.size < 2) return;
+    let best = null;
+    for (const pl of protoLines) {
+      let shared = 0;
+      stmtTokens.forEach((tok) => { if (pl.tokens.has(tok)) shared++; });
+      if (shared < 2) continue;
+      let qShared = 0;
+      qTokens.forEach((tok) => { if (pl.tokens.has(tok)) qShared++; });
+      const rank = shared * 10 + (pl.stateHit ? 2 : 0) + qShared;
+      if (!best || rank > best.rank) best = { rank, shared, pl };
+    }
+    if (!best) return;
+    const pl = best.pl;
+    const baseStatus = v.status || "uncited";
+    const pool = (Array.isArray(v.sources) && v.sources.length)
+      ? v.sources.slice()
+      : (v.source >= 1 ? [{ source: v.source, quote: v.quote || "", status: baseStatus }] : []);
+    if (!pool.some((c) => c && c.source === pl.sourceNum)) {
+      pool.unshift({ source: pl.sourceNum, quote: pl.rawLine, status: baseStatus });
+    }
+    vs[i] = Object.assign({}, v, {
+      warn: true,
+      warnReason: String("Our protocol does cover this: " + pl.line).replace(/\s+/g, " ").trim().slice(0, 500),
+      source: pl.sourceNum,
+      quote: pl.rawLine,
+      sources: pool.slice(0, 3),
+      notCoveredMatch: true
+    });
+  });
+  return vs;
 }
 
 const PATIENT_FIT_RULE = "The first line of the answer must already fit this patient. If the general first choice does not suit them, say what to give instead. In shock or active major bleeding, resuscitate by haemodynamics and do not wait for a haemoglobin result; otherwise keep transfusion restrictive. Never offer an alternative drug that is unsuitable for this patient. If the sources do not say what is right for this patient, say so.";

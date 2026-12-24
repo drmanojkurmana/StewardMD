@@ -43,7 +43,7 @@ import { buildSentenceProof, collectSources, stripFollowups, sourceTitle } from 
 import { fetchEvidencePapers, ABSTRACT_MAX, last10YearMinYear, loadProtocolPapersIndex, protocolPaperEntries, fetchPapersByPmids, cleanPhrase } from "../../_maik_evidence.js";
 import { splitCited, evidenceStrength, answerStrength, detectThresholdConflicts, ensureDangerSignsFirst, isEmergencyTopic, splitAnswerSections, textHasDose } from "../../_maik_cite.js";
 import { buildJudge, readJudge, judgeRowsOf, extractQuotePassage, quoteInSource, claimNeedsWarn, applyDoseCoverageGate, pickClosestPassages, passageSentenceKeys, normJudgeText, selectJudgeSources, sortJudgeSentences } from "../../_maik_judge.js";
-import { patientModifiers, patientFitLines, exceptionLines, loadExtraProtocolSource, buildPatientFitTail, applyChildDoseGate, applyProtocolDrugLimitGate } from "../../_maik_patient_fit.js";
+import { patientModifiers, patientFitLines, exceptionLines, loadExtraProtocolSource, loadPatientExtraSources, applyNotCoveredProtocolCheck, buildPatientFitTail, applyChildDoseGate, applyProtocolDrugLimitGate } from "../../_maik_patient_fit.js";
 import { safetyReadOn, safetyReadForAnswer, applySafetyFlags, verifySafetyFlags } from "../../_maik_safety_read.js";
 import { protocolGivesDoseForDrug, protocolDosedDrugNames, carriedProtocolSource, stripDosingFromText, filterMonoFactsForProtocolDose, applyProtocolDoseGate, applyNotCoveredDoseGate, DOSING_FILTERED_PLACEHOLDER } from "../../_maik_protocol_dose.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
@@ -1915,6 +1915,46 @@ export function buildCiteResult(units, judgeSources, verdicts, opts) {
 
   const sentences = units.map((u, i) => {
     const v = verdicts[i] || { status: "uncited", source: 0, quote: "", sources: [] };
+    const pool = (Array.isArray(v.sources) && v.sources.length)
+      ? v.sources
+      : ((v.source >= 1 ? [{ source: v.source, quote: v.quote }] : []));
+    const usable = pool.filter((c) => c && c.source >= 1 && c.source <= judgeSources.length).slice(0, 3);
+    // Job AA point 3: a "not covered" statement contradicted by a protocol keeps its warning and source.
+    if (v.notCoveredMatch && v.warnReason && usable.length) {
+      const newIds = [];
+      usable.forEach((c) => {
+        const src = judgeSources[c.source - 1];
+        const newId = ensureId(c.source);
+        if (newIds.indexOf(newId) < 0) newIds.push(newId);
+        const rawQuote = String(c.quote || v.quote || "").trim();
+        const psg = extractQuotePassage(src.text, rawQuote) || rawQuote;
+        const target = proofSources[newId - 1];
+        if (!psg || !target) return;
+        const shownPsg = src.pendingNote ? psg + " " + src.pendingNote : psg;
+        const counts = passageCounts.get(newId);
+        const pKey = normJudgeText(psg).slice(0, 200);
+        if (counts && counts.has(pKey)) { counts.set(pKey, counts.get(pKey) + 1); return; }
+        if (!readable && target.passages.length >= 6) return;
+        const shown = readable ? shownSentenceKeys.get(newId) : null;
+        const keys = readable ? passageSentenceKeys(psg) : [];
+        if (shown && keys.length && keys.some((k) => shown.has(k))) return;
+        if (counts) counts.set(pKey, 1);
+        if (shown) keys.forEach((k) => shown.add(k));
+        target.passages.push({ text: shownPsg, _key: pKey });
+      });
+      newIds.forEach((id) => supportCounts.set(id, (supportCounts.get(id) || 0) + 1));
+      const status = (u && u.section === "Not in our sources" && (!v.status || v.status === "uncited"))
+        ? "general"
+        : (v.status || "uncited");
+      return {
+        text: u.text,
+        sources: newIds,
+        supported: false,
+        status,
+        warn: true,
+        warnReason: String(v.warnReason).slice(0, 500)
+      };
+    }
     // "Not in our sources" statements (Job M point 2): not counted as unsourced
     // and unmarked, unless they carry a dose, which keeps the amber mark.
     if (u && u.section === "Not in our sources" && (!v.status || v.status === "uncited")) {
@@ -1926,10 +1966,6 @@ export function buildCiteResult(units, judgeSources, verdicts, opts) {
         warn: textHasDose(u.checkText || u.text)
       };
     }
-    const pool = (Array.isArray(v.sources) && v.sources.length)
-      ? v.sources
-      : ((v.source >= 1 ? [{ source: v.source, quote: v.quote }] : []));
-    const usable = pool.filter((c) => c && c.source >= 1 && c.source <= judgeSources.length).slice(0, 3);
     if ((v.status === "cited" || v.status === "partial" || v.status === "conflict") && usable.length) {
       const newIds = [];
       usable.forEach((c) => {
@@ -2528,17 +2564,20 @@ async function runCite2JobN(env, a) {
     _tableRest = _all.filter((s) => !_seenKeys.has(_tKey(s)));
   } catch (e) { _tableCheckSrc = []; _tableRest = []; }
   tm.kbTableMs = Date.now() - _tblT0;
-  // Job S (cite2 only): the same extra protocol /explain adds, derived the
-  // same deterministic way, right after the picked ones, so [n] keeps meaning.
-  let _extraSrc = null;
+  // Job S / Job AA (cite2 only): sister-protocol state lines and any remaining
+  // disease-modifier extra protocol, derived the same way as /explain for matching [n].
+  let _extraSrc = null, _sisterSrc = null;
   try {
     const _modsC = patientModifiers(a.rawQ, a.cpkg && a.cpkg.patientCase);
     if (_modsC.length) {
       const _carriedId = a.cpkg && a.cpkg.protocol && a.cpkg.protocol.id ? String(a.cpkg.protocol.id) : "";
-      _extraSrc = await loadExtraProtocolSource(env, _modsC, _picked.ids.concat(_carriedId ? [_carriedId] : []), a.rawQ);
+      const _carriedC = carriedProtocolSource(a.cpkg);
+      const _px = await loadPatientExtraSources(env, _modsC, _picked.sources.concat(_carriedC ? [_carriedC] : []), _picked.ids.concat(_carriedId ? [_carriedId] : []), a.rawQ);
+      _extraSrc = _px.extraSrc;
+      _sisterSrc = _px.sisterSrc;
     }
-  } catch (e) { _extraSrc = null; }
-  const ownSources = _picked.sources.concat(_extraSrc ? [_extraSrc] : [], _tableCheckSrc, kbSources, pre.extras, _tableRest).slice(0, 32);
+  } catch (e) { _extraSrc = null; _sisterSrc = null; }
+  const ownSources = _picked.sources.concat(_extraSrc ? [_extraSrc] : [], _sisterSrc ? [_sisterSrc] : [], _tableCheckSrc, kbSources, pre.extras, _tableRest).slice(0, 32);
   const fp = await sha256hex(citeSourceFingerprint(ownSources));
   // Job W (cite2 only): the final safety read starts NOW, beside the first
   // check, so it adds no waiting beyond the slower of the two. Kill switch
@@ -2550,7 +2589,7 @@ async function runCite2JobN(env, a) {
     try {
       _modsS = patientModifiers(a.rawQ, a.cpkg && a.cpkg.patientCase);
       const _carriedS = carriedProtocolSource(a.cpkg);
-      const _recsS = _picked.sources.concat(_carriedS ? [_carriedS] : [], _extraSrc ? [_extraSrc] : []);
+      const _recsS = _picked.sources.concat(_carriedS ? [_carriedS] : [], _extraSrc ? [_extraSrc] : [], _sisterSrc ? [_sisterSrc] : []);
       _fitS = _recsS.length ? patientFitLines(_modsS, _recsS, { question: a.rawQ, namedConditions: _condsNow }).map((f) => f && f.line).filter(Boolean) : [];
     } catch (e) { _modsS = []; _fitS = []; }
   }
@@ -2600,6 +2639,8 @@ async function runCite2JobN(env, a) {
   // Job Z point 2 (cite2 only): dose above the picked protocol's own limit for
   // this patient warns, with the limit entry as the reason.
   verdicts = applyProtocolDrugLimitGate(a.units, verdicts, ownSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
+  // Job AA point 3 (cite2 only): check "not covered" / "check locally" claims against picked and sister protocols.
+  verdicts = applyNotCoveredProtocolCheck(a.units, verdicts, ownSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
   // Job W: resolve the safety read beside the first check. Stage "second"
   // reuses the flags stage "first" carried in citeState (re-verified);
   // a read that missed stage "first" (failed or absent) returns here.
@@ -2662,7 +2703,7 @@ async function runCite2JobN(env, a) {
   let cacheKey = null;
   if (store && !hasDx && !hasPt && cacheEligibleCtx(a.cpkg)) {
     try {
-      cacheKey = "maik:cite:v2jobn:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",") + (_safetyOn ? "|safetyW1" : "")));
+      cacheKey = "maik:cite:v2jobn:" + (await sha256hex(a.answer.trim() + "|" + fp + "|" + paperSources.map((s) => s.pmid || s.title).join(",") + (_safetyOn ? "|safetyW1" : "") + "|aa1"));
       const hit = await store.get(cacheKey, "json");
       if (hit && hit.ok === true && Array.isArray(hit.sentences)) {
         tm.firstCheckMs = 0; tm.secondCheckMs = 0; tm.judgeMs = 0; tm.totalMs = Date.now() - t0;
@@ -2675,7 +2716,9 @@ async function runCite2JobN(env, a) {
   const _s0 = Date.now();
   const refined = await refineCite2Verdicts(env, a.cpkg, a.units, verdicts, allSources, { gate: a.gate, gen: a.gen, meta: a.meta, tokens: a.tokens, recordUsage: a.recordUsage, rawQ: a.rawQ, cleanTopic: a.cleanTopic, pubmedTopic: a.pubmedTopic, preloaded: true, paperIdxs, secondChunk: 6, protocolSources: _picked.sources, pickedProtocolIds: _picked.ids || [], pickedTitles: (_picked.records || []).map((r) => r && r.title).filter(Boolean) });
   tm.secondCheckMs = Date.now() - _s0;
-  const built = buildCiteResult(a.units, refined.allJudgeSources, refined.verdicts, { readable: true });
+  // Job AA point 3 (cite2 only): run on final verdicts so refined uncited claims are also checked.
+  const finalVerdicts = applyNotCoveredProtocolCheck(a.units, refined.verdicts, refined.allJudgeSources, { question: a.rawQ || "", patientCase: a.cpkg && a.cpkg.patientCase });
+  const built = buildCiteResult(a.units, refined.allJudgeSources, finalVerdicts, { readable: true });
   if (_safetyResult && !_safetyResult.failed) applySafetyFlags(built.sentences, _safetyResult.flags);
   tm.judgeMs = tm.firstCheckMs + tm.secondCheckMs;
   tm.totalMs = Date.now() - t0;
@@ -3629,18 +3672,20 @@ export async function onRequest(context) {
           try { _tableSrc = await kbTableSourcesForExplain(env, { grounding: pkg.grounding, pickedRecords: _picked.records, question: String(pkg.question || ""), conditionIds: await conditionTopicIdsFor(env, _pickedConditions).catch(() => []), conditions: _pickedConditions }); } catch (e) { _tableSrc = []; }
           _tableSrc = jobVFilterTableSources(_tableSrc, _dosedNamesE);
           const _kbFiltered = jobVFilterKbSources(_kb, _dosedNamesE);
-          // Job S (cite2 only): patient-fit modifiers, the modifier disease's
-          // own protocol as the next numbered source when not already picked,
-          // and verbatim fit lines from the full picked records.
-          let _extraSrcE = null, _fitMods = [];
+          // Job S / Job AA (cite2 only): patient-fit modifiers, sister-protocol state
+          // lines and any remaining disease-modifier extra protocol, in the same order as /cite.
+          let _extraSrcE = null, _sisterSrcE = null, _fitMods = [];
           try {
             _fitMods = patientModifiers(String(pkg.question || ""), pkg.patientCase);
             if (_fitMods.length) {
               const _carriedIdE = pkg.protocol && pkg.protocol.id ? String(pkg.protocol.id) : "";
-              _extraSrcE = await loadExtraProtocolSource(env, _fitMods, _picked.ids.concat(_carriedIdE ? [_carriedIdE] : []), String(pkg.question || ""));
+              const _carriedSrcE = carriedProtocolSource(pkg);
+              const _pxE = await loadPatientExtraSources(env, _fitMods, _picked.sources.concat(_carriedSrcE ? [_carriedSrcE] : []), _picked.ids.concat(_carriedIdE ? [_carriedIdE] : []), String(pkg.question || ""));
+              _extraSrcE = _pxE.extraSrc;
+              _sisterSrcE = _pxE.sisterSrc;
             }
-          } catch (e) { _extraSrcE = null; }
-          _cite2Sources = _picked.sources.concat(_extraSrcE ? [_extraSrcE] : [], _tableSrc, _kbFiltered, _monoSrc, _paperSrc);
+          } catch (e) { _extraSrcE = null; _sisterSrcE = null; }
+          _cite2Sources = _picked.sources.concat(_extraSrcE ? [_extraSrcE] : [], _sisterSrcE ? [_sisterSrcE] : [], _tableSrc, _kbFiltered, _monoSrc, _paperSrc);
           try {
             const _numbered = _cite2Sources.map((s, i) => Object.assign({}, s, { n: i + 1 }));
             const _conds = [];
