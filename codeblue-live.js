@@ -948,9 +948,9 @@
   // Match a complete utterance only. Never search conversation or partial transcripts.
   function voiceEvent(words) {
     var key = String(words || "").trim().toLowerCase().replace(/[.!]+$/, "").replace(/\s+/g, " ");
-    if (/^(?:log )?(?:shock|shock delivered|defibrillated)$/.test(key)) return "Shock delivered";
+    if (/^(?:log )?(?:shock|shock delivered|shock given|defibrillated|defibrillation delivered)$/.test(key)) return "Shock delivered";
     key = key.replace(/^log /, "").replace(/ (given|administered)$/, "");
-    if (/^(epi|epinephrine|adrenaline|adrenalin)$/.test(key)) return "Epinephrine";
+    if (/^(epi|e\.? p\.? i|epinephrine|adrenaline|adrenalin)$/.test(key)) return "Epinephrine";
     if (/^(amio|amiodarone|cordarone)$/.test(key)) return "Amiodarone";
     if (/^(lido|lidocaine|lignocaine|xylocaine)$/.test(key)) return "Lidocaine";
     if (/^(atropine|adenosine|vasopressin|calcium chloride|calcium gluconate|magnesium sulfate|sodium bicarbonate)$/.test(key)) return key.charAt(0).toUpperCase() + key.slice(1);
@@ -978,26 +978,34 @@
   }
   function listen(run) {
     if (mic !== run || view !== "running") return;
-    function fail() {
+    function accept(text) {
+      if (mic !== run || view !== "running" || document.hidden) return;
+      var label = voiceEvent(text), now = nowElapsed();
+      if (label && !document.hidden && !sess.rosc && !sheetOpen()) {
+        var duplicate = sess.events.some(function (e) {
+          return now - e.elapsed < 6 && (label === e.label || (e.kind === "shock" && label === "Shock delivered") ||
+            (label === "Epinephrine" && isEpiDrug(e)));
+        });
+        if (!duplicate) logIntervention(label, true);
+        else toast("Recent " + label + " already logged. Verify timeline.");
+      } else if (text) toast("Voice entry skipped. Use the buttons.");
+    }
+    function fail(reason) {
       if (mic !== run) return;
-      stopMic(); render(); toast("Voice stopped. Check offline speech and microphone access.");
+      stopMic(); render(); toast(reason === "command-update-required" ? "Update the Android app for voice logging." : "Voice stopped. Check offline speech and microphone access.");
     }
     try {
       run.cancel = window.SMD_NATIVE.transcribe({
-        language: "en-US", onDevice: "require", maxResults: 1,
+        language: /^en-[a-z]{2}$/i.test(navigator.language) ? navigator.language : "en-US", onDevice: "require", maxResults: 1,
+        commandHints: ["shock", "shock delivered", "no shock", "epinephrine", "adrenaline", "epi",
+          "amiodarone", "amio", "Cordarone", "lidocaine", "lignocaine", "Xylocaine", "atropine",
+          "adenosine", "vasopressin", "calcium chloride", "calcium gluconate", "magnesium sulfate", "sodium bicarbonate"],
+        onCommand: accept,
         onError: fail,
         onFinal: function (text) {
           if (mic !== run || view !== "running") return;
           run.cancel = null;
-          var label = voiceEvent(text), now = nowElapsed();
-          if (label && !document.hidden && !sess.rosc && !sheetOpen()) {
-            var duplicate = sess.events.some(function (e) {
-              return now - e.elapsed < 6 && (label === e.label || (e.kind === "shock" && label === "Shock delivered") ||
-                (label === "Epinephrine" && isEpiDrug(e)));
-            });
-            if (!duplicate) logIntervention(label, true);
-            else toast("Recent " + label + " already logged. Verify timeline.");
-          } else if (text) toast("Voice entry skipped. Use the buttons.");
+          if (text) accept(text);
           run.timer = setTimeout(function () { listen(run); }, 400);
         }
       });

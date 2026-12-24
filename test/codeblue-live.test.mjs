@@ -541,7 +541,7 @@ test("past entries: capped at 50, newest first, short link id only", () => {
 
 test("voice logging accepts complete event calls and rejects discussion", () => {
   const parse = Live._engine.voiceEvent;
-  for (const call of ["Epi", "Adrenaline given.", "log adrenalin", "EPINEPHRINE!"]) assert.equal(parse(call), "Epinephrine");
+  for (const call of ["Epi", "Adrenaline given.", "E. P. I.", "log adrenalin", "EPINEPHRINE!"]) assert.equal(parse(call), "Epinephrine");
   assert.equal(parse("shock!"), "Shock delivered");
   assert.equal(parse("Cordarone"), "Amiodarone");
   assert.equal(parse("lignocaine administered"), "Lidocaine");
