@@ -3,7 +3,7 @@
  * bottom-bar token language (52 px primary / 44 px quiet, 8 px gaps, press
  * scale .97, 120 ms ease). No shadows, gradients, glows or backdrops.
  * Fits a 390 px phone in light and dark. */
-.cb-sheet-ov{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:flex-end;justify-content:center;background:rgba(0, 0, 0, 0.45);padding:12px 12px max(12px,env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.cb-sheet-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0, 0, 0, 0.45);padding:12px 12px max(12px,env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .cb-sheet{--cbp-font:"Inter CodeBlue", system-ui, sans-serif;background:var(--cbp-surface, #171B20);color:var(--cbp-ink, #F4F7FA);border-radius:12px;padding:20px;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;font-family:var(--cbp-font);font-size:16px;line-height:1.5}
 .cb-sheet[data-cb-theme="light"]{background:#FFFFFF;color:#171B20}
 @media (prefers-color-scheme:light){.cb-sheet:not([data-cb-theme="dark"]){background:#FFFFFF;color:#171B20}}
@@ -67,10 +67,3 @@
 .cb-actions .cb-btn:last-child{flex:1;min-height:52px;font-size:15px}
 .cb-status{font-size:13px;font-weight:600;color:var(--cbp-running, #3B82F6);min-height:20px;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){.cb-sheet-ov *{transition:none;animation:none}.cb-sheet-ov *:active{transform:none}}
-.cb-sheet .cb-kicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;border-bottom:2px solid currentColor;padding-bottom:10px;margin-bottom:12px}
-.cb-sheet .cb-title{font:600 30px/1.15 Georgia,serif}
-.cb-sheet .cb-person{display:grid;grid-template-columns:1fr 1.4fr;gap:6px;margin:10px 0}
-.cb-person .cb-note{min-width:0;width:100%;box-sizing:border-box}
-.cb-person .cb-note:last-child{grid-column:1/-1}
-.cb-sheet .cb-ward{width:100%;margin-top:10px;border:1px solid currentColor}
-.cb-sheet .cb-facility{display:grid;gap:6px;font-size:14px;font-weight:600;margin:16px 0}.cb-facility .cb-note{width:100%;box-sizing:border-box;min-width:0;font-size:16px}

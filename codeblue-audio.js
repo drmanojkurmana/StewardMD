@@ -109,36 +109,7 @@
 
   /* Must be called from a user tap (Start). Resumes a suspended context.
    * Native: audioBegin() decides; only active:true switches to native. */
-  // Reuse PrepNucleus only for prepared phrases. Never wait for inference at cue time.
-  var prepared = {}, playing = null;
-  function prepareVoice() {
-    var batch = prepared = {};
-    try {
-      var v = hasWindow() && window.SMD_PREP_VOICE !== false && window.PREP_VOICE;
-      if (!v || (!v.usable() && !v.saved())) return;
-      v.unlock();
-      var ready = v.usable() ? Promise.resolve(true) : v.init();
-      ready.then(function () {
-        var keys = ["shockLogged", "roscLogged"];
-        if (!state.native && !state.nativePending) keys.push("rhythmSoon", "rhythmDue", "epiDue", "epiOverdue");
-        function next() {
-          if (prepared !== batch || !keys.length || !v.usable() || !state.voiceOn) return;
-          var key = keys.shift();
-          return v.render(PHRASES[key]).then(function () { batch[key] = v; return next(); });
-        }
-        return next();
-      }).catch(function () {});
-    } catch (e) {}
-  }
-
-  function stopPrepared() {
-    var old = playing;
-    playing = null;
-    if (old) { try { old.voice.stop(); } catch (e) {} }
-  }
-
   function unlock() {
-    prepareVoice();
     var p = nativePlugin();
     if (p && typeof p.audioBegin === "function") {
       state.nativePending = true;
@@ -346,25 +317,6 @@
   function speak(key) {
     var text = PHRASES[key];
     if (!text || !state.voiceOn || !state.unlocked) return false;
-    stopPrepared();
-    var v = prepared[key];
-    try {
-      if (v && v.usable() && window.SMD_PREP_VOICE !== false && !(window.document && window.document.hidden)) {
-        var current = playing = { voice: v };
-        v.say(text, state.voiceRate || 1).then(function () {
-          if (playing === current) playing = null;
-        }, function () {
-          if (playing !== current) return;
-          playing = null;
-          systemPhrase(text);
-        });
-        return true;
-      }
-    } catch (e) { stopPrepared(); }
-    return systemPhrase(text);
-  }
-
-  function systemPhrase(text) {
     if (state.native) { ncall("audioSpeak", { text: String(text).slice(0, 80) }); return true; }
     if (state.nativePending) return false;
     if (!speechAvailable()) return false;
@@ -391,7 +343,6 @@
   }
 
   function cancelSpeech() {
-    stopPrepared();
     if (state.native) { state.speaking = false; return; }
     try {
       if (hasWindow() && window.speechSynthesis) window.speechSynthesis.cancel();
@@ -444,8 +395,6 @@
   }
 
   function shutdown() {
-    prepared = {};
-    try { if (hasWindow() && window.PREP_VOICE) window.PREP_VOICE.idle(30000, true); } catch (e) {}
     var wasNative = state.native;
     stopMetronome();
     stopBreathTicks();

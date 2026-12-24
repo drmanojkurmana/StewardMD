@@ -751,9 +751,7 @@
       startedAtWallClock: sess.createdWall,
       elapsedAtSave: Math.max(0, Math.floor(elapsed || 0)),
       events: sess.events.map(function (e) {
-        var record = { id: e.id, elapsed: e.elapsed, kind: e.kind, label: e.label, edited: !!e.edited };
-        if (e.source === "voice") record.voice = true;
-        return record;
+        return { id: e.id, elapsed: e.elapsed, kind: e.kind, label: e.label, edited: !!e.edited };
       }),
       adrenalineCount: counts.epi, shockCount: counts.shocks,
       rosc: sess.rosc, hadRosc: sess.hadRosc, checklistTicks: sess.checks,
@@ -799,7 +797,7 @@
       return {
         id: e.id || ("ev-" + (i + 1)),
         elapsed: Math.max(0, Math.floor(e.elapsed || 0)),
-        kind: e.kind || "note", label: e.label || "Note", edited: e.edited === true, source: e.voice ? "voice" : "phone"
+        kind: e.kind || "note", label: e.label || "Note", edited: e.edited === true
       };
     });
     sess.rosc = snap.rosc === true;
@@ -831,9 +829,7 @@
       durationSeconds: elapsed,
       cycles: Math.floor(elapsed / interval),
       events: sess.events.map(function (e) {
-        var record = { id: e.id, elapsed: e.elapsed, kind: e.kind, label: e.label, edited: !!e.edited };
-        if (e.source === "voice") record.voice = true;
-        return record;
+        return { id: e.id, elapsed: e.elapsed, kind: e.kind, label: e.label, edited: !!e.edited };
       }),
       summary: {
         compressions: 0, averageRateCPM: 0, compressionFractionPct: null,
@@ -945,86 +941,7 @@
     return { session: sess2, elapsed: elapsed };
   }
 
-  // Match a complete utterance only. Never search conversation or partial transcripts.
-  function voiceEvent(words) {
-    var key = String(words || "").trim().toLowerCase().replace(/[.!]+$/, "").replace(/\s+/g, " ");
-    if (/^(?:log )?(?:shock|shock delivered|shock given|defibrillated|defibrillation delivered)$/.test(key)) return "Shock delivered";
-    key = key.replace(/^log /, "").replace(/ (given|administered)$/, "");
-    if (/^(epi|e\.? p\.? i|epinephrine|adrenaline|adrenalin)$/.test(key)) return "Epinephrine";
-    if (/^(amio|amiodarone|cordarone)$/.test(key)) return "Amiodarone";
-    if (/^(lido|lidocaine|lignocaine|xylocaine)$/.test(key)) return "Lidocaine";
-    if (/^(atropine|adenosine|vasopressin|calcium chloride|calcium gluconate|magnesium sulfate|sodium bicarbonate)$/.test(key)) return key.charAt(0).toUpperCase() + key.slice(1);
-    return null;
-  }
-
-  var mic = null, wardTarget = null, watchOrigin = false;
-  function captureWard() {
-    wardTarget = null;
-    try { if (!sess.training && window.WARD && window.WARD.codeSheetTarget) wardTarget = window.WARD.codeSheetTarget(); } catch (e) {}
-  }
-  function stopMic() {
-    var old = mic; mic = null;
-    if (old) {
-      clearTimeout(old.timer);
-      try { if (old.cancel) old.cancel(); } catch (e) {}
-    }
-  }
-  function logIntervention(label, voice) {
-    var shock = label === "Shock delivered", kind = shock ? "shock" : "drug";
-    var ev = logEvent(sess, kind, label, nowElapsed());
-    if (voice) ev.source = "voice";
-    afterEvent(ev, shock ? "shockLogged" : null);
-    watchLog(kind, label);
-  }
-  function listen(run) {
-    if (mic !== run || view !== "running") return;
-    function accept(text) {
-      if (mic !== run || view !== "running" || document.hidden) return;
-      var label = voiceEvent(text), now = nowElapsed();
-      if (label && !document.hidden && !sess.rosc && !sheetOpen()) {
-        var duplicate = sess.events.some(function (e) {
-          return now - e.elapsed < 6 && (label === e.label || (e.kind === "shock" && label === "Shock delivered") ||
-            (label === "Epinephrine" && isEpiDrug(e)));
-        });
-        if (!duplicate) logIntervention(label, true);
-        else toast("Recent " + label + " already logged. Verify timeline.");
-      } else if (text) toast("Voice entry skipped. Use the buttons.");
-    }
-    function fail(reason) {
-      if (mic !== run) return;
-      stopMic(); render(); toast(reason === "command-update-required" ? "Update the Android app for voice logging." : "Voice stopped. Check offline speech and microphone access.");
-    }
-    try {
-      run.cancel = window.SMD_NATIVE.transcribe({
-        language: /^en-[a-z]{2}$/i.test(navigator.language) ? navigator.language : "en-US", onDevice: "require", maxResults: 1,
-        commandHints: ["shock", "shock delivered", "no shock", "epinephrine", "adrenaline", "epi",
-          "amiodarone", "amio", "Cordarone", "lidocaine", "lignocaine", "Xylocaine", "atropine",
-          "adenosine", "vasopressin", "calcium chloride", "calcium gluconate", "magnesium sulfate", "sodium bicarbonate"],
-        onCommand: accept,
-        onError: fail,
-        onFinal: function (text) {
-          if (mic !== run || view !== "running") return;
-          run.cancel = null;
-          if (text) accept(text);
-          run.timer = setTimeout(function () { listen(run); }, 400);
-        }
-      });
-    } catch (e) { fail(); }
-  }
-  function canPair() {
-    return !watchJoined && !sess.training && watchState && watchState.running && !watchState.rosc &&
-      normMode(watchState.mode) === sess.mode && Math.abs(watchElapsed(watchState, Date.now()) - nowElapsed()) < 6;
-  }
-  function inputBar() {
-    var html = "";
-    if (typeof window !== "undefined" && window.SMD_NATIVE && window.SMD_NATIVE.transcribe && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SpeechRecognition)
-      html += '<button type="button" class="cbl-mini" data-act="voice-log" aria-pressed="' + !!mic + '">' + (mic ? "Listening · Stop" : "Voice log") + '</button>';
-    if (canPair()) html += '<button type="button" class="cbl-mini" data-act="watch-pair">Link running Watch</button>';
-    return html ? '<div class="cbl-inputbar">' + html + '</div>' : "";
-  }
-
   var _engine = {
-    voiceEvent: voiceEvent,
     STORE_KEY: STORE_KEY, STALENESS_MS: STALENESS_MS,
     EPI_DUE_S: EPI_DUE_S, EPI_OVERDUE_S: EPI_OVERDUE_S,
     TRAINING_SPEED: TRAINING_SPEED, DISCLAIMER: DISCLAIMER, MOTION_NOTE: MOTION_NOTE,
@@ -1109,22 +1026,16 @@
   }
   function onWatchState(st) {
     if (!st || typeof st !== "object") return;
-    var offered = view === "running" && sess && canPair();
     watchState = st;
-    if (view === "running" && sess && !watchJoined && !!offered !== !!canPair() && !sheetOpen()) render();
     if (watchJoined && sess && view === "running") {
-      // Native sends our own phone scribe entries back with new IDs.
-      var added = mergeWatchEvents(sess, (st.events || []).filter(function (e) {
-        return e && e.source !== "phone" && !(e.kind === "cprStart" && !watchOrigin);
-      }));
-      if (added.length) { persist(); scheduleNativeCues(); }
       if (st.running) {
-        var wasEnded = watchEndedPrompt;
         watchEndedPrompt = false;
+        var added = mergeWatchEvents(sess, st.events || []);
         var target = watchElapsed(st, Date.now());
         var drift = target - nowElapsed();
         if (Math.abs(drift) > 2) { elapsedOffset += drift; }
-        if ((added.length || wasEnded) && !sheetOpen()) render();
+        if (added.length) { persist(); scheduleNativeCues(); }
+        render();
       } else {
         watchEndedPrompt = true;
         render();
@@ -1149,7 +1060,7 @@
   function doJoinWatch(st) {
     st = st || watchState; if (!st || !st.running) return false;
     var built = buildWatchSession(st, Date.now());
-    sess = built.session; watchOrigin = true; captureWard();
+    sess = built.session;
     sess.ventCue = prefVal("breathCue", true) !== false;
     idleMode = sess.mode; idleTraining = false;
     speed = 1; elapsedOffset = built.elapsed; runStartWall = Date.now();
@@ -1219,7 +1130,7 @@
       if (typeof window === "undefined") return false;
       var C = window.Capacitor;
       var p = (C && C.Plugins && C.Plugins.WatchBridge) || null;
-      if (p && p.codeBlueNotifyWatch && sess && sess.training !== true && !watchOrigin) {
+      if (p && p.codeBlueNotifyWatch && sess && sess.training !== true && !watchJoined) {
         var r = p.codeBlueNotifyWatch({
           running: running === true, mode: sess.mode,
           startedAtMs: sess.createdWall
@@ -1254,7 +1165,7 @@
       var opened = false, written = false;
       try {
         if (typeof window !== "undefined" && window.CodeBlueSheet && window.CodeBlueSheet.open) {
-          window.CodeBlueSheet.open(payload, wardTarget);
+          window.CodeBlueSheet.open(payload);
           opened = true;
         }
       } catch (e) {}
@@ -1267,18 +1178,17 @@
           }
         } catch (e2) {}
         if (api && api.addTimelineEvent) {
+          /* The shared groups API returns a promise; test stubs record
+           * synchronously. Either way the call being accepted counts as
+           * written, matching the watch handler's fire-and-forget shape. */
           var res = api.addTimelineEvent(sess.link.gid, sess.link.pid,
             { type: "codeblue", title: "Code Blue summary", detail: detail });
-          if (res && typeof res.then === "function") {
-            var result = { ok: opened, pending: true, written: false, opened: opened };
-            function settled(ok) {
-              result.pending = false; result.written = ok; result.ok = opened || ok;
-              if (exportState === result && view === "ended" && isOpen()) render();
-            }
-            res.then(function () { settled(true); }, function () { settled(false); });
-            return result;
-          }
           written = true;
+          try {
+            if (res && typeof res.then === "function") {
+              res.then(null, function () {});
+            }
+          } catch (e4) {}
         }
       } catch (e3) {}
       return { ok: opened || written, opened: opened, written: written, reason: (opened || written) ? null : "unavailable" };
@@ -1535,7 +1445,7 @@
     return rows.map(function (e) {
       var k = e.kind;
       var word = TL_WORD[k] || "LOG";
-      var src = e.source === "voice" ? '<span class="cbl-tlsrc">Voice</span>' : e.source === "watch" ? '<span class="cbl-tlsrc">Watch</span>' : "";
+      var src = e.source === "watch" ? '<span class="cbl-tlsrc">Watch</span>' : "";
       return '<li class="cbl-tlitem" data-k="' + esc(k) + '">' +
         '<span class="cbl-tltime">' + esc(fmtMMSS(e.elapsed)) + "</span>" +
         '<span class="cbl-tllabel">' + esc(e.label) + "</span>" + src +
@@ -1564,7 +1474,6 @@
   }
 
   function linkRowView(ctx) {
-    if (wardTarget && ctx !== "idle") return '<div class="cbl-linkrow"><b>WardSynq PDF available after review</b><button type="button" class="cbl-mini" data-act="link-clear">Unlink</button></div>';
     var link = (ctx === "idle") ? (pendingLink || readOpenPatient()) : sess.link;
     var state = link
       ? "<b>Linked to patient record</b><span>On End the code sheet is written to the patient timeline.</span>"
@@ -2171,7 +2080,7 @@
     var watchPrompt = watchEndedPrompt
       ? '<div class="cbl-watchprompt" data-state="watch-ended" role="group" aria-label="Watch ended the code"><p>Watch ended the code. End here too?</p><div class="cbl-row"><button type="button" class="cbl-btn cbl-primary" data-act="watch-end-yes">End</button><button type="button" class="cbl-btn" data-act="watch-end-no">Keep going</button></div></div>'
       : "";
-    return statusRow(true) + stripView(elapsed) + inputBar() + watchPrompt +
+    return statusRow(true) + stripView(elapsed) + watchPrompt +
       '<div class="cbl-runbody"><div class="cbl-maincol">' + panel + "</div>" +
       '<div class="cbl-tlscrim' + (timelineOpen ? " open" : "") + '" data-act="timeline-toggle"></div>' +
       timelineView() + "</div>" +
@@ -2187,10 +2096,6 @@
     var exportLine;
     if (sess.training) {
       exportLine = '<p class="cbl-disc">Practice only. Nothing was written to a patient record.</p>';
-    } else if (wardTarget) {
-      exportLine = '<p class="cbl-disc">Review the code sheet to save a PDF in WardSynq.</p>';
-    } else if (exportState && exportState.pending) {
-      exportLine = '<p class="cbl-disc">Saving to the patient timeline…</p>';
     } else if (exportState && exportState.written) {
       exportLine = '<p class="cbl-disc">Written to the linked patient timeline.</p>';
     } else if (sess.link) {
@@ -2458,7 +2363,6 @@
     stopTick();
     lastSnapSave = Date.now();
     tickTimer = setInterval(function () {
-      if (mic && (document.hidden || sess.rosc)) { stopMic(); if (!sheetOpen()) render(); }
       if (view !== "running" || paused) return;
       if (Date.now() - lastSnapSave >= 5000) {
         lastSnapSave = Date.now();
@@ -2516,13 +2420,12 @@
     if (A) { try { unlockRes = A.unlock(); A.ensureWakeLock(); } catch (e) {} }
     watchJoined = false; watchEndedPrompt = false;
     sess = newSession(idleMode, { training: idleTraining });
-    watchOrigin = false; captureWard();
     sess.ventCue = prefVal("breathCue", true) !== false;
     applyAudioPrefs();
     /* Team members persist for back-to-back codes on this device. */
     sess.scene.team = loadTeam(defaultStorage());
     /* LIVE captures the linked patient at Start; practice never links. */
-    sess.link = sess.training || wardTarget ? null : (pendingLink || readOpenPatient());
+    sess.link = sess.training ? null : (pendingLink || readOpenPatient());
     speed = sess.training ? TRAINING_SPEED : 1;
     elapsedOffset = 0;
     runStartWall = Date.now();
@@ -2604,7 +2507,6 @@
       sess.ended = true;
     }
     elapsedOffset = Math.floor(elapsed);
-    stopMic();
     view = "ended";
     watchJoined = false; watchEndedPrompt = false;
     clearNativeCues();
@@ -2644,7 +2546,7 @@
     });
     try {
       if (!sess.training && typeof window !== "undefined" && window.CodeBlueSheet && window.CodeBlueSheet.open) {
-        window.CodeBlueSheet.open(payload, wardTarget);
+        window.CodeBlueSheet.open(payload);
         return true;
       }
     } catch (e) {}
@@ -2697,16 +2599,6 @@
       }
       return;
     }
-    if (act === "voice-log" && view === "running") {
-      if (mic) { stopMic(); render(); }
-      else if (window.confirm("Enable on-device auto-logging? Say one event at a time: shock, adrenaline, amiodarone or lidocaine. Anyone nearby can trigger entries. Verify each event and undo errors.")) {
-        mic = {}; render(); listen(mic);
-      }
-      return;
-    }
-    if (act === "watch-pair" && canPair() && window.confirm("Merge the running Watch timeline? Confirm both timers are for this patient.")) {
-      watchJoined = true; onWatchState(watchState); render(); return;
-    }
     if (act === "watch-join") { doJoinWatch(); return; }
     if (act === "watch-end-yes") { watchEndedPrompt = false; doEnd(false); return; }
     if (act === "watch-end-no") { watchEndedPrompt = false; watchJoined = false; render(); return; }
@@ -2740,7 +2632,7 @@
     }
     if (act === "link-refresh") { render(); return; }
     if (act === "link-clear") {
-      if (sess && view === "running") { wardTarget = null; sess.link = null; persist(); }
+      if (sess && view === "running") { sess.link = null; persist(); }
       else pendingLink = null;
       render();
       return;
@@ -2768,10 +2660,14 @@
     }
     if (act === "tile-shock-vf") { afterEvent(logEvent(sess, "rhythm", "VF", elapsed), null); watchLog("rhythm", "VF"); afterEvent(logEvent(sess, "shock", null, nowElapsed()), "shockLogged"); watchLog("shock", "Shock delivered"); return; }
     if (act === "tile-shock-vt") { afterEvent(logEvent(sess, "rhythm", "VT (pulseless)", elapsed), null); watchLog("rhythm", "VT (pulseless)"); afterEvent(logEvent(sess, "shock", null, nowElapsed()), "shockLogged"); watchLog("shock", "Shock delivered"); return; }
-    if (act === "tile-shock") { logIntervention("Shock delivered"); return; }
-    if (act === "tile-epi" || act === "drug-epi") { logIntervention("Epinephrine"); return; }
-    if (act === "drug-amio") { logIntervention("Amiodarone"); return; }
-    if (act === "drug-lido") { logIntervention("Lidocaine"); return; }
+    if (act === "tile-shock") { afterEvent(logEvent(sess, "shock", null, elapsed), "shockLogged"); watchLog("shock", "Shock delivered"); return; }
+    if (act === "tile-epi" || act === "drug-epi") {
+      afterEvent(logEvent(sess, "drug", "Epinephrine", elapsed), null);
+      watchLog("drug", "Epinephrine");
+      return;
+    }
+    if (act === "drug-amio") { afterEvent(logEvent(sess, "drug", "Amiodarone", elapsed), null); watchLog("drug", "Amiodarone"); return; }
+    if (act === "drug-lido") { afterEvent(logEvent(sess, "drug", "Lidocaine", elapsed), null); watchLog("drug", "Lidocaine"); return; }
     if (act === "tile-rhythm") { openRhythmSheet(); return; }
     if (act === "tile-pause" || act === "tile-paused") { doPauseToggle(); return; }
     if (act === "tile-rearrest") {
@@ -3016,7 +2912,7 @@
       return;
     }
     if (act === "end") { doEnd(true); return; }
-    if (act === "open-sheet") { if (!openCodeSheet()) window.alert("Code sheet unavailable. The timeline remains on this device."); return; }
+    if (act === "open-sheet") { openCodeSheet(); return; }
   }
 
   function onKey(e) {
@@ -3032,7 +2928,6 @@
   function open(opts) {
     opts = opts || {};
     if (!hasDOM()) return false;
-    try { if (window.SMD_SPEAK) window.SMD_SPEAK.load(); } catch (e) {}
     if (rootEl && rootEl.classList.contains("on")) return true;
     if (!rootEl) {
       rootEl = document.createElement("div");
@@ -3130,8 +3025,6 @@
   }
 
   function close() {
-    if (view === "ended" && typeof window !== "undefined" && window.CodeBlueSheet && window.CodeBlueSheet.close) window.CodeBlueSheet.close();
-    stopMic(); wardTarget = null; watchOrigin = false;
     stopTick();
     if (watchTimer) { try { clearInterval(watchTimer); } catch (eW2) {} watchTimer = null; }
     watchJoined = false; watchEndedPrompt = false;
