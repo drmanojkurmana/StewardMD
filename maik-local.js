@@ -1930,6 +1930,8 @@
   }
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
+    ["umbilical-cord-prolapse", /\bcord prolaps\w*|\bprolapsed (?:umbilical )?cord\b|\bcord\b[^.?]{0,30}\b(?:felt|seen|hanging|coming out|outside|protrud\w*|bahar)\b[^.?]{0,30}\b(?:vagina\w*|introitus|vulva|cervix|membranes?|labou?r)\b/i, /\b(?:spinal|spermatic|vocal) cord\b/i],
+    ["shoulder-dystocia", /\bshoulder dystocia\b|\bturtle sign\b|\bmc ?roberts\b|^(?=[\s\S]*\bhead\b[^.?]{0,25}\b(?:deliver\w*|out|born)\b)(?=[\s\S]*\bshoulders?\b[^.?]{0,25}\b(?:stuck|not (?:coming|deliver\w*)|impacted|atak\w*|phas\w*)\b)/i, null],
     ["drug-rash-and-dress", /\bdrug (?:rash|eruption)\b/i, /\b(?:blister\w*|peel\w*|sjs|ten)\b/i],
     // Each of these got a page without the safety line it needed (2026-12-21): "fever headache rt weakness, mri ring lesion" got
     // leptospirosis (no "do not do an LP"), "postcoital bleed + visible cervical growth" got none (biopsy, not a Pap), and RSI with
