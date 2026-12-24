@@ -338,6 +338,26 @@
   }
 
   /** One claim against the passages. passagesF: facts(passage.text) per passage, in order. */
+  /* "300,000 IU colecalciferol orally once" passed because the figure is on the page, which says "300,000 IU in total over 6 to 10 weeks"
+   * (phone model on the Mac, 2026-12-24). Wrong when a sentence with that figure spreads it out and none gives it as a single dose. */
+  var ONE_DOSE = /\b(?:single dose|one[- ]time|one dose|stat|once(?!\s*(?:daily|weekly|monthly|yearly|nightly|a |an |per |every|each|in |after|before|the |if |when|stable|bleeding|\w+ing)))\b/i;
+  var SPREAD = /\b(?:in total|total (?:dose )?(?:of|over)|over (?:about )?\d+(?:\s*(?:to|-|\u2013)\s*\d+)?\s*(?:days?|weeks?|months?)|(?:in|into) (?:\w+ )?(?:divided|equal) doses)\b/i;
+  function spreadDose(text, F, passagesF) {
+    if (!ONE_DOSE.test(text)) return null;
+    for (var i = 0; i < F.nums.length; i++) {
+      if (F.nums[i].fam === "time" || F.nums[i].fam === "n") continue;
+      var on = -1, one = false;
+      for (var p = 0; p < passagesF.length; p++) {
+        var parts = String(passagesF[p].src || "").split(/[.;]\s+|\n+/);
+        for (var k = 0; k < parts.length; k++) {
+          if (!hasNum(facts(parts[k]), F.nums[i].key)) continue;
+          if (ONE_DOSE.test(parts[k])) one = true; else if (SPREAD.test(parts[k])) on = p;
+        }
+      }
+      if (on >= 0 && !one) return { p: on, dose: F.nums[i].raw };
+    }
+    return null;
+  }
   function verifyClaim(claim, passagesF, questionF) {
     if (claim.kind !== "claim") return { status: "meta", refs: [], why: [] };
     var F = facts(claim.plain), why = [], refs = {}, clinician = false, missing = 0, pairOk = false;
@@ -374,6 +394,8 @@
       else { missing++; why.push(F.drugs[d].name + " not in the reference"); }
     }
     if (missing) return { status: "unsupported", refs: [], why: why };
+    var spread = spreadDose(claim.plain, F, passagesF);
+    if (spread) return { status: "contradicted", refs: [spread.p + 1], why: ["the reference spreads " + spread.dose + " over time, it is not one dose"] };
     // 4. concept overlap for the prose of the claim (paraphrase, never phrase match)
     var best = { cov: 0, hit: 0, n: 0 }, bestP = -1;
     for (var s = 0; s < passagesF.length; s++) { var cv = coverage(F.terms, passagesF[s]); if (cv.cov > best.cov || (cv.cov === best.cov && cv.hit > best.hit)) { best = cv; bestP = s; } }
@@ -446,7 +468,7 @@
         if (nm.length >= 3 && !NOT_DRUG[nm] && _extraDrugs.indexOf(nm) < 0) _extraDrugs.push(nm);
       }
     }
-    var pf = (passages || []).map(function (p) { return facts(p && p.text || ""); });
+    var pf = (passages || []).map(function (p) { var f = facts(p && p.text || ""); f.src = p && (p.page || p.text) || ""; return f; });
     var qf = facts(question || "");
     var claims = splitClaims(answer), stats = { supported: 0, clinician: 0, unsupported: 0, contradicted: 0, meta: 0 };
     var kept = [], general = [], removed = [], cites = {};

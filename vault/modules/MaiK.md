@@ -753,3 +753,8 @@ picture only (`maikPdfPage1`). Kill switch `smd_rust_pdf=0`.
 
 ## Separate Knowledge Base sources (flag smd_maik_kb_sources, default OFF)
 Independent tickable sources, each in exactly one place (no passage repeats): Standard, Cancer notes only, Guidelines and textbooks only (own word index + meaning vectors), Meaning search pack (EmbeddingGemma). `kb/ai/maik-kb-sources.js` holds the registry (bytes/sha PENDING until upload), dedup (normalised hash + 5-word shingle Jaccard 0.8, most specific wins) and merged search; `kb/ai/maik-lite-kb-store.js` adds per-source download/Remove and old nested file cleanup; `scripts/split-maik-kb-sources.mjs` writes the split files, dedup report and sha manifest under `build/maik-kb-sources/` (gitignored). Rust `MultiBook` opens N books and merges; iOS/Android bridges gained `openMulti`/`searchMulti` and need a native rebuild. Flag off keeps the nested books byte for byte.
+
+## Which page a question reaches (2026-12-24)
+- `BEDSIDE` in `maik-local.js` (findings that point one way) is read only when nothing else matched. `PAGE_SWAP` corrects four known wrong pages. Add a clue only with its look-alikes in `test/maik-bedside-emergencies.test.mjs`.
+- `readable()` reads Hinglish and misspelt questions again in plain English, only when the typed words reach no page. Short words are fixed from the `MISSPELT` list, never by rule ("strike" is one letter from "stroke").
+- `doseLines()` answers a dose question from the matched page's own drug list, without the model. It stays silent for kidney, liver, pregnancy, allergy and repeat-dose questions.
