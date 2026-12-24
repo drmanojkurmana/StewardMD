@@ -13,9 +13,18 @@ if (has("vertigo")) {
   await tap('[data-act=ovtest][data-v="dixhallpike-R"]'); await sleep(7500); await tap("[data-act=ovsay]"); await shot("v-tests");
   ok(/Fast beats up\. The top of the eye turns towards the patient's right ear/.test(await text()), "right Dix-Hallpike: up, top of the eye to the right ear");
   ok(await ev(`var c=document.getElementById("ovEyes"); return c.width<2000 && c.height<1200;`) === true && await drawn("ovEyes") === true, "eyes are drawn at a stable size");
+  // The 3D patient: position, which way the eyes really move, and that he is visible.
+  const seen = () => ev(`var c=document.getElementById("ovPatient"); if(!c||+getComputedStyle(c).opacity<0.9) return "hidden"; var g=c.getContext("2d").getImageData(0,0,c.width,c.height).data, n=0; for(var i=3;i<g.length;i+=40) if(g[i]>200) n++; return n/(g.length/40)>0.08;`);
+  const read = async () => JSON.parse(await ev(`return JSON.stringify(OTOS._vertigo.view().read());`));
+  const still = () => until(`return !OTOS._vertigo.view().read().moving;`, 20000);
+  await still(); let r = await read(); ok(r.nose[1] > 0.4 && r.nose[2] > 0.4 && r.crown[1] < -0.15 && !r.moving, "right Dix-Hallpike: face up and to the patient's right, crown below level " + JSON.stringify([r.nose, r.crown].map((v) => v.map((x) => +x.toFixed(2)))));
+  // The quick phase from the values the 3D eyes are given (screen axes: x right, y down, rot clockwise), sampled finely.
+  const quick = async () => JSON.parse(await ev(`var b=[0,0,0],p=null; for(var t=8;t<11;t+=0.004){ var e=OTOS._vertigo.eyes(t).R, q=[-e.x,-e.y,-e.rot]; if(p) for(var k=0;k<3;k++) if(Math.abs(q[k]-p[k])>Math.abs(b[k])) b[k]=q[k]-p[k]; p=q; } return JSON.stringify(b);`));
+  let f = await quick(); ok(f[1] > 0.005 && f[2] > 0.005, "the quick phase is up and turns the top of the eye to the patient's right " + JSON.stringify(f.map((x) => +x.toFixed(3)))); ok(await seen() === true, "the patient on the couch is visible");
+  await tap('[data-act=ovtest][data-v="dixhallpike-L"]'); await still(); r = await read(); ok(r.nose[2] < -0.4 && r.crown[1] < -0.15, "left Dix-Hallpike: the mirror image");
   await tap('[data-act=ovtest][data-v="impulse-R"]'); await tap("[data-act=ovsay]"); ok(/HINTS does not apply/.test(await text()), "HINTS is refused for brief positional vertigo");
   await tap("[data-act=ovtab][data-v=ans]"); await tap('[data-act=ovans][data-o="pc-canal-R"]'); await tap("[data-act=ovtab][data-v=treat]"); await tap('[data-act=ovtx][data-o="epley-R"]'); await shot("v-treat");
-  await tap("[data-act=ovdo]"); await sleep(1200); for (let i = 0; i < 5; i++) { await tap("[data-act=ovnext]"); await sleep(i === 1 ? 2200 : 250); if (i === 1) await shot("v-man"); }
+  await tap("[data-act=ovdo]"); await sleep(1200); for (let i = 0; i < 5; i++) { await tap("[data-act=ovnext]"); await sleep(i === 1 ? 2200 : 250); if (i === 1) { await shot("v-man"); ok(await seen() === true, "the patient is visible while the manoeuvre is practised"); await still(); ok((await read()).crown[1] < -0.15, "and lies with the head hanging in step 2"); } }
   ok(/The debris has left the canal/.test(await text()), "Epley on the right side clears the canal"); await sleep(1700); await shot("v-man-end");
   await tap("[data-act=ovear][data-v=L]"); for (let i = 0; i < 5; i++) { await tap("[data-act=ovnext]"); await sleep(120); } ok(/still in the canal/.test(await text()), "Epley on the wrong side does not");
   await ev(`OTOS.back(); OTOS.back(); return 1;`); ok(await until(`return !!document.querySelector("#smdOtos .ol-mark.ok");`), "the solved case is marked");

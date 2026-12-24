@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Shared patient preview</title><style>body{margin:0;background:#f0f4f4}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script type="module">
+import { createPatient, room, couch, THREE } from '../specialty-patient.mjs';
+const q = new URLSearchParams(location.search), V = (x, y, z) => new THREE.Vector3(x, y, z), st = JSON.parse(q.get('s') || '{}'), G = room(document.getElementById('c'), { fov: +q.get('fov') || 28 });
+try {
+  const P = await createPatient({ who: q.get('who') || 'man' }); G.scene.add(P.root); P.set(st, true); window.P = P; window.G = G;
+  if (q.get('view') === 'face') { P.root.updateMatrixWorld(true); const h = P.at('eyeR').add(P.at('eyeL')).multiplyScalar(0.5), r = P.read(), n = V(...r.nose), at = h.clone().add(V(0, -0.025, 0)); const sd = new THREE.Vector3(n.z, 0, -n.x), sw = +q.get('turn') || 0; const f = n.clone().multiplyScalar(Math.cos(sw)).addScaledVector(sd, Math.sin(sw)); G.look(at.clone().addScaledVector(f, 0.66), at, at.clone().addScaledVector(f, 1.6).add(V(0, 1.1, -0.9))); }
+  else { G.scene.add(couch()); G.look(V(0.55, 1.15, 2.75).multiplyScalar(+q.get('d') || 1), V(0.12, 0.22, 0)); }
+  G.draw(); setTimeout(() => { document.title = 'ready'; }, 500); window.R = P.read();
+} catch (e) { document.title = 'ERR ' + e.stack; }
+</script>
