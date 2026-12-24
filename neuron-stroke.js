@@ -4,7 +4,7 @@
   "use strict";
   var host = G.NEURON, L = host && host._labs, ART = G.NEURON_LESION_ART;
   if (!L || !ART) return;
-  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h;
+  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h, REAL = G.SPECIALTY_REAL.create(host);
   function M() { return G.NEURON_MODELS && G.NEURON_MODELS.stroke; }
   var S = {
     title: T("Stroke Lab", "स्ट्रोक लैब"), line: T("Score the NIHSS, read the CT, treat against the clock.", "NIHSS स्कोर करें, CT पढ़ें, समय के साथ इलाज करें।"),
@@ -15,7 +15,7 @@
     scoreH: T("Score the patient", "मरीज़ को स्कोर करें"), itemOf: T("Item {a} of {n}", "{n} में से आइटम {a}"), replay: T("Replay", "फिर देखें"), prev: T("Previous item", "पिछला आइटम"), youDo: T("The test", "जाँच"), happens: T("What happens", "क्या होता है"), scoreIt: T("Your score", "आपका स्कोर"),
     sec: T("{a} of {n} seconds", "{n} में से {a} सेकंड"), R: T("Right", "दायाँ"), Lf: T("Left", "बायाँ"), rl: T("R", "दा"), ll: T("L", "बा"),
     resH: T("Your NIHSS score", "आपका NIHSS स्कोर"), item: T("Item", "आइटम"), yours: T("You", "आप"), truth: T("Right score", "सही स्कोर"), lookAgain: T("Look again: {n}", "फिर देखें: {n}"), scoredOk: T("Scored right: {n}", "सही स्कोर: {n}"), near: T("Your total is within 2 of the right total.", "आपका कुल सही कुल से 2 के भीतर है।"), far: T("Your total is more than 2 away from the right total.", "आपका कुल सही कुल से 2 से ज़्यादा दूर है।"), same: T("Your total matches the right total.", "आपका कुल सही कुल के बराबर है।"), blank: T("Blank", "खाली"), toCt: T("Read the CT", "CT पढ़ें"),
-    ctH: T("Plain CT head", "सादा CT head"), repH: T("Radiologist's report", "Radiologist की report"), scans: T("Scans are coming. For now, read the report as the radiologist wrote it.", "Scan आ रहे हैं। अभी report वैसे ही पढ़ें जैसे radiologist ने लिखी है।"), next: T("Continue", "आगे"), stepOf: T("Decision {a} of {n}", "{n} में से फ़ैसला {a}"),
+    ctH: T("Plain CT head", "सादा CT head"), repH: T("Radiologist's report", "Radiologist की report"), scans: T("Scans are coming. For now, read the report as the radiologist wrote it.", "Scan आ रहे हैं। अभी report वैसे ही पढ़ें जैसे radiologist ने लिखी है।"), repOnly: T("Report only", "केवल report"), headP: T("the head", "सिर"), next: T("Continue", "आगे"), stepOf: T("Decision {a} of {n}", "{n} में से फ़ैसला {a}"),
     teach: T("Teaching clock", "Teaching clock"), thisOne: T("This decision", "यह फ़ैसला"), aim: T("Aim", "लक्ष्य"),
     doseH: T("Dose check", "Dose की जाँच"), doseQ: T("The plan is {d}. What is the dose for {n} kg?", "योजना {d} की है। {n} kg के लिए dose क्या है?"), doseOk: T("That is the protocol dose.", "यह protocol dose है।"), doseNo: T("The protocol dose is {n} mg.", "Protocol dose {n} mg है।"),
     rightAll: T("You managed this patient well", "आपने इस मरीज़ को ठीक सँभाला"), someWrong: T("Some steps need another look", "कुछ कदम फिर देखने चाहिए"), whyH: T("Why", "क्यों"), trapH: T("The trap", "यहाँ चूक होती है"), placeH: T("The right place", "सही जगह"),
@@ -274,12 +274,17 @@
     var j = M().judge(U.given, c.nihss), good = allOk(j), nx = L.nextOf(D, c.id), d = c.dose && M().dose(c.dose.drug, c.weightKg);
     function tick(k, txt) { return '<li class="' + (k ? "ok" : "no") + '">' + ico(k ? "check" : "close") + "<span>" + txt + '<span class="sp-sr"> ' + h(k ? "right" : "notRight") + "</span></span></li>"; }
     return '<div class="nl-one">' + head(h(good ? S.rightAll : S.someWrong), "nl-res" + (good ? " ok" : "")) + totals(j) +
-      '<ul class="nl-ticks">' + tick(j.right >= 13, h(S.tkScore, { a: j.right, n: 15 })) + tick(U.ctOk, h(S.tkCt)) + tick(U.stepsOk, h(S.tkSteps, { a: U.stepsRight, n: c.steps.length })) + (d ? tick(U.doseOk, h(S.tkDose) + ": " + d.mg + " mg") : "") + "</ul>" +
+      '<ul class="nl-ticks">' + tick(j.right >= 13, h(S.tkScore, { a: j.right, n: 15 })) + tick(U.ctOk, h(S.tkCt)) + tick(U.stepsOk, h(S.tkSteps, { a: U.stepsRight, n: c.steps.length })) + (d ? tick(U.doseOk, h(S.tkDose) + ": " + d.mg + " mg") : "") + "</ul>" + (hasScan() ? sect(S.ctH) + reportHtml(true) : "") +
       sect(S.placeH) + '<p class="ns-place">' + esc(I.t(c.place)) + "</p>" + sect(S.whyH) + '<p class="ol-p">' + esc(I.t(c.why)) + "</p>" + sect(S.trapH) + '<p class="ol-p">' + esc(I.t(c.trap)) + "</p>" + sect(S.tkDose) + '<p class="ol-p">' + (d ? "<b>" + esc(d.drug) + " " + d.mg + " mg.</b> " + esc(working(d)) : h(S.noDose)) + "</p>" +
       '<div class="ol-btns">' + (nx ? '<button type="button" class="sp-btn pri" data-act="nscase" data-t="' + nx.id + '">' + h("next") + "</button>" : '<button type="button" class="sp-btn pri" data-act="nslist">' + h("allCases") + "</button>") + (c.lesson ? L.lessonBtn(c.lesson) : "") + '<button type="button" class="sp-btn sec" data-act="nscase" data-t="' + c.id + '">' + h("again") + "</button></div>" + L.sources(c.sources) + "</div>";
   }
+  function hasScan() { return REAL.has({ lab: "stroke", id: c.id, tab: "ct" }); }
+  // The real scan sits over the written report, which always stays.
+  function reportHtml(done) {
+    return REAL.html(sect(S.repH) + '<p class="ns-report">' + esc(I.t(c.ct.report)) + "</p>", { key: "stroke-ct", lab: "stroke", id: c.id, tab: "ct", side: c.side === "L" || c.side === "R" ? c.side : null, done: done, part: S.headP, word: S.repOnly, keep: true, wide: true });
+  }
   function ctHtml() {
-    return '<div class="nl-one">' + head(h(S.ctH)) + '<p class="ol-p ns-scanline">' + h(S.scans) + "</p>" + sect(S.repH) + '<p class="ns-report">' + esc(I.t(c.ct.report)) + '</p><h3 class="ol-q">' + esc(I.t(c.ct.q)) + "</h3>" + optsHtml("nsct", c.ct.options, U.ct) + (U.ct != null ? goBtn("nsgo", "steps") : "") + "</div>";
+    return '<div class="nl-one">' + head(h(S.ctH)) + (hasScan() ? "" : '<p class="ol-p ns-scanline">' + h(S.scans) + "</p>") + reportHtml(U.ct != null) + '<h3 class="ol-q">' + esc(I.t(c.ct.q)) + "</h3>" + optsHtml("nsct", c.ct.options, U.ct) + (U.ct != null ? goBtn("nsgo", "steps") : "") + "</div>";
   }
   var HTML = { story: storyHtml, score: scoreHtml, result: resultHtml, ct: ctHtml, steps: stepHtml, dose: doseHtml, answer: answerHtml };
   function show(focus) {
@@ -307,7 +312,7 @@
   A.nsnextstep = function () { newStep(U.stepIdx + 1); if (U.stepIdx >= c.steps.length) U.phase = c.dose ? "dose" : "answer"; if (U.phase === "answer") finish(); show(); };
   A.nsdose = function (b) { if (U.dosePick != null) return; U.dosePick = b.getAttribute("data-o"); U.doseOk = pick(doseOpts(M().dose(c.dose.drug, c.weightKg)), U.dosePick); show("[data-act=nsgo]"); };
   function finish() { if (U.recorded) return; U.recorded = true; L.record("stroke", c.id, allOk(M().judge(U.given, c.nihss))); }
-  function open(id) { L.withData("nsl", s(S.title), ["stroke/cases.json"], function (d) { D = d.cases; if (!M()) return; if (typeof id === "string") start(id); else list(); }); }
+  function open(id) { L.withData("nsl", s(S.title), ["stroke/cases.json"], function (d) { D = d.cases; if (!M()) return; REAL.load("real.json").then(function () { if (!host.isOpen()) return; if (typeof id === "string") start(id); else list(); }); }); }
   function list(focus) {
     stopTick(); U = null; shown = "";
     L.screen({ view: "nsl", title: s(S.title), again: list, back: function () { L.toLabs("stroke"); }, focus: typeof focus === "string" ? focus : null, html: '<p class="ol-lede">' + h(S.intro) + "</p>" + lines() + L.caseList("stroke", D, { act: "nscase", name: function (x) { return s(S.patient, { n: D.indexOf(x) + 1 }); }, line: function (x) { return L.who(x) + ". " + I.t(x.hook); } }) });
