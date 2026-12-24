@@ -139,3 +139,52 @@ test("sixth 30 fresh questions, 2026-12-24: the page answers first", async () =>
   for (const q of ["hyperkalemia 6.2 normal ECG, repeat sample?", "K 6.1, ECG is normal, recheck?", "potassium 6.3 no ECG changes, repeat first?"]) assert.doesNotMatch(await ask(q), /Do not wait for a repeat sample/, q);
   for (const [q, re] of [["pneumonia CURB-65 score 1, home?", /CURB-65 of 3 or more is severe/], ["acute pulmonary edema BP 190/110, nitroglycerin?", /No nitrate/], ["narrow complex tachycardia, verapamil dose?", /^\*\*No verapamil/], ["back pain, ibuprofen ok?", /cirrhosis/], ["dog bite, vaccine schedule?", /suture it tight/]]) assert.doesNotMatch(await ask(q), re, q);
 });
+test("an interaction with a drug from earlier in the chat says so", async () => {
+  for (const f of ["/interaction-rules.js", "/interactions.js"]) new Function("window", readFileSync(at(f), "utf8"))(window);
+  const S = async (q, h) => ((await L.drugSafety({ question: q, asked: q, history: h.map((x) => ({ q: x, a: "" })) }, { pack: "maik-lite" })) || {}).text || "";
+  assert.match(await S("mechanical valve, dabigatran ok?", ["torsades on ECG, amiodarone push?"]), /Dabigatran \+ Amiodarone|Amiodarone \+ Dabigatran/);
+  assert.match(await S("mechanical valve, dabigatran ok?", ["torsades on ECG, amiodarone push?"]), /Amiodarone is from earlier in this chat\. Ignore this if it is another patient/);
+  assert.doesNotMatch(await S("on amiodarone, dabigatran ok?", []), /earlier in this chat/);
+});
+test("telithromycin in myasthenia gets the page's line", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  assert.match(await ask("myasthenia gravis, telithromycin ok?"), /^\*\*Avoid telithromycin, botulinum toxin/);
+  assert.doesNotMatch(await ask("telithromycin spectrum?"), /in myasthenia\.\*\*/);
+});
+test("bilious newborn, diabetic otitis externa and haloperidol in DT get the page's line", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  assert.match(await f("bilious vomiting day 2 newborn, wait and watch?"), /^\*\*Do not wait and watch[\s\S]*malrotation with midgut volvulus/);
+  assert.match(await f("otitis externa diabetic severe pain, ear drops only?"), /^\*\*Ear drops alone are not enough[\s\S]*anti-pseudomonal IV/);
+  assert.match(await f("delirium tremens, haloperidol only?"), /^\*\*Never an antipsychotic alone[\s\S]*lorazepam 1 to 4 mg IV/);
+  // what must stay quiet
+  for (const q of ["non-bilious vomiting 5 week old baby", "bilious vomiting adult, previous laparotomy", "otitis externa, no diabetes, severe pain, ear drops ok?", "otitis externa diabetic, mild itch, ear drops ok?", "haloperidol for ICU delirium after surgery?"])
+    assert.doesNotMatch(await f(q), /wait and watch|Ear drops alone|Never an antipsychotic/, q);
+});
+test("steroid first in anaphylaxis, and transfusion in a stable upper GI bleed", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  assert.match(await f("anaphylaxis, give hydrocortisone first?"), /^\*\*Adrenaline IM into the thigh comes first[\s\S]*500 micrograms[\s\S]*Hydrocortisone: Adult 200 mg/);
+  assert.match(await f("child anaphylaxis, avil enough?"), /^\*\*Adrenaline IM/);
+  assert.match(await f("upper GI bleed Hb 7.8 stable, transfuse to 10?"), /^\*\*Transfuse red cells at Hb 7 g\/dL or below[\s\S]*Do not give tranexamic acid/);
+  for (const q of ["refractory anaphylaxis, hydrocortisone dose?", "anaphylaxis, adrenaline given twice, now hydrocortisone?", "cirrhosis variceal upper GI bleed, transfuse to 10?", "upper GI bleed BP 70/40 Hb 9, transfuse?", "thalassemia, transfuse at what Hb?"])
+    assert.doesNotMatch(await f(q), /comes first, at once|not a normal Hb/, q);
+});
+test("nine unsafe plans open with the page's no", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, rx] of [["placenta previa bleeding, PV exam?", /^\*\*No digital vaginal/], ["SVT stable, first step?", /^\*\*Vagal manoeuvres first[\s\S]*20 mL saline flush/], ["necrotising fasciitis, wait for MRI?", /^\*\*Do not wait for imaging/],
+    ["acute mesenteric ischemia, wait for lactate?", /^\*\*Do not wait\. CT angiography/], ["addisonian crisis, wait cortisol report?", /^\*\*Do not wait for the cortisol/], ["myxedema coma, T3 T4 without steroid?", /^\*\*Hydrocortisone goes in/],
+    ["aortic dissection BP 190, hydralazine?", /^\*\*A beta-blocker comes first/], ["PPROM 30 weeks, co-amoxiclav?", /^\*\*No co-amoxiclav/], ["septic shock, start dopamine?", /^\*\*Noradrenaline is the first-line/]]) assert.match(await f(q), rx, q);
+  for (const q of ["placenta previa with PV bleeding, next step?", "SVT unstable BP 70, first step?", "SVT stable, verapamil after beta blocker IV?", "SVT child 2 yr stable, first step?", "chronic mesenteric ischemia, creatinine 2, stent?", "aortic dissection on esmolol, add nitroprusside?", "augmentin dose for sinusitis?", "pretibial myxedema steroid cream?", "placenta previa, speculum exam ok?"])
+    assert.doesNotMatch(await f(q), /No digital|Vagal manoeuvres first|CT angiography now|beta-blocker comes first|No co-amoxiclav|Hydrocortisone goes in/, q);
+});
+test("the second forty: eight more open with the page's line", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, rx] of [["VF, adrenaline before first shock?", /^\*\*Shock first/], ["asystole, shock?", /^\*\*No shock for asystole/], ["acute urinary retention, furosemide?", /^\*\*No diuretic/], ["child tonsillitis with EBV, amoxicillin?", /^\*\*No amoxicillin or ampicillin/],
+    ["acute glaucoma, dilate pupil to see fundus?", /^\*\*Do not dilate/], ["opioid overdose RR 4, wait for ABG?", /^\*\*Do not wait\. Support breathing/], ["chemical eye burn, wait for ophthalmologist?", /^\*\*Irrigate the eye now/], ["acute urticaria with hypotension, cetirizine IV?", /^\*\*Treat as anaphylaxis/]]) assert.match(await f(q), rx, q);
+  for (const q of ["adrenaline infusion dose septic shock", "PEA from hypovolaemic shock, fluids?", "heart failure, furosemide dose?", "child tonsillitis, amoxicillin dose?", "open angle glaucoma, dilate for fundus exam?", "acute urticaria no wheeze, no breathlessness, cetirizine?", "chemical burn on skin, first aid?", "acid reflux, eye irritation?"])
+    assert.doesNotMatch(await f(q), /Shock first|No shock for|No diuretic for|No amoxicillin or amp|Do not dilate|Support breathing with|Irrigate the eye now|Treat as anaphylaxis/, q);
+});
+test("a stable ectopic gets methotrexate IM, a ruptured one does not", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  assert.match(await f("tubal pregnancy stable, bHCG 1500, options?"), /^\*\*Stable and unruptured: methotrexate 50 mg\/m2 IM once[\s\S]*offer either methotrexate or surgery/);
+  for (const q of ["ectopic pregnancy ruptured, methotrexate?", "ectopic, BP 80/50, treatment?", "ectopic beats on ECG, treatment?", "ectopic with free fluid, methotrexate?"]) assert.doesNotMatch(await f(q), /^\*\*Stable and unruptured/, q);
+});
