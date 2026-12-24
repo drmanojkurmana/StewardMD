@@ -6,7 +6,7 @@ if len(a)>2: # painted skin: brows and cropped hair are in the texture, so their
     im=bpy.data.images.load(a[2]); im.name='skin2'; im.pack()
     for n in O['body'].active_material.node_tree.nodes:
         if n.type=='TEX_IMAGE': n.image=im
-    for n in ('hair','brow'): bpy.data.objects.remove(O[n],do_unlink=True)
+    for n in (('brow',) if len(a)>3 else ('hair','brow')): bpy.data.objects.remove(O[n],do_unlink=True) # a 4th word keeps the hair
 def cos(kb): n=np.empty(len(kb.data)*3); kb.data.foreach_get('co',n); return n
 KEEP=[]
 for n in ('teeth','tongue'):

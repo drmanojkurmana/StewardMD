@@ -38,7 +38,7 @@ export async function createPatient(o = {}) { // o: {who}
   body.updateMatrixWorld(true);
   body.traverse((n) => {
     if (n.isBone) { const k = n.name.replace(/[.]/g, ''); bones[k] = n; }
-    if (n.isMesh) { n.castShadow = n.receiveShadow = true; n.frustumCulled = false; meshes.push(n); const m = n.material; m.side = THREE.FrontSide; if (/lash|brow|hair/.test(n.name) && (m.transparent || m.alphaTest)) { m.transparent = false; m.alphaTest = 0.35; m.side = THREE.DoubleSide; n.castShadow = !/lash|brow/.test(n.name); } m.transparent = m.alphaTest > 0 && false; if (m.map) m.map.anisotropy = 4; if (/eyes/.test(n.name) || /eyes/.test(m.name)) { n.material = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.08, envMapIntensity: 0.35 }); n.castShadow = false; } }
+    if (n.isMesh) { n.castShadow = n.receiveShadow = true; n.frustumCulled = false; meshes.push(n); const m = n.material; m.side = THREE.FrontSide; if (/lash|brow|hair/i.test(n.name + m.name)) { m.transparent = false; m.depthWrite = true; m.alphaTest = 0.35; m.side = THREE.DoubleSide; n.castShadow = !/lash|brow/.test(n.name); } else m.transparent = false; if (m.map) m.map.anisotropy = 4; if (/eyes/.test(n.name) || /eyes/.test(m.name)) { n.material = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.08, envMapIntensity: 0.35 }); n.castShadow = false; } }
   });
   // For each joint: its turn at rest, and its parent's turn in the room at rest, so a turn can be given in the patient's own axes.
   Object.keys(bones).forEach((k) => { const b = bones[k]; rest[k] = { q: b.quaternion.clone(), p: b.parent.getWorldQuaternion(Q()) }; });

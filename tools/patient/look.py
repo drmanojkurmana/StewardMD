@@ -30,7 +30,7 @@ flat(O['top'],None,(.30,.47,.52),.9); flat(O['legs'],None,(.52,.60,.62),.9)
 t=O['top']; me=t.data; zs=[ (t.matrix_world@v.co).z for v in me.vertices]; lo,hi=min(zs),max(zs)
 nb=[v.normal.copy() for v in me.vertices]
 for v,z,n in zip(me.vertices,zs,nb):
-    k=max(0,1-(z-lo)/((hi-lo)*.55)); sc=t.matrix_world.to_scale()[0]; v.co+=n*((.006+.022*k)/sc); 
+    k=max(0,1-(z-lo)/((hi-lo)*.55)); sc=t.matrix_world.to_scale()[0]; v.co+=n*(((.014 if a[0]=='woman' else .006)+.024*k)/sc); 
     if k>.72: v.co.z-=.05*(k-.72)/.28/sc
 for o in (t,O['legs']): 
     m=o.modifiers.new('s','SUBSURF'); m.levels=m.render_levels=1
