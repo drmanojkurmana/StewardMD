@@ -103,3 +103,9 @@ test("rash with mouth sores on a high-risk drug: stop it", async () => {
   for (const q of ["pt on lamotrigine with new rash and mouth ulcers, continue?", "carbamazepine 2 weeks, rash with blisters, next?"]) assert.match(await ask(q), /^\*\*Stop the drug now and admit/, q);
   for (const q of ["lamotrigine dose in epilepsy?", "on lamotrigine, mouth ulcers for years, no rash, continue?", "allopurinol started, mild itch, continue?"]) assert.doesNotMatch(await ask(q), /Stevens-Johnson syndrome\.\*\*/, q);
 });
+test("fifth 30 fresh questions, 2026-12-24: the page answers first", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const [q, re] of [["eclampsia on MgSO4, reflexes absent, continue?", /^\*\*Do not give more magnesium/], ["acute limb ischemia 5 hours, start heparin or wait for doppler?", /^\*\*Acute limb ischaemia: give IV heparin/], ["aluminium phosphide, lavage with water?", /^\*\*No water, milk/],
+    ["beta blocker overdose, atropine failed, next?", /high-dose insulin/], ["post op day 2 calf pain on enoxaparin, spinal catheter removal now?", /^\*\*Wait at least 12 hours/], ["compartment syndrome, elevate limb and review morning?", /^\*\*Do not wait until morning/]]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [["eclampsia on MgSO4, reflexes present, continue?", /Do not give more magnesium/], ["propranolol for migraine, next step if failed?", /high-dose insulin/], ["chronic limb ischaemia, start cilostazol?", /give IV heparin/], ["enoxaparin dose for DVT?", /Wait at least 12 hours/], ["abdominal compartment syndrome, review?", /Do not wait until morning/]]) assert.doesNotMatch(await ask(q), re, q);
+});
