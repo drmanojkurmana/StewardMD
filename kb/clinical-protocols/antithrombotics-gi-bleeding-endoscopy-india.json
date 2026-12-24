@@ -47,7 +47,7 @@
       "kind": "treatment",
       "title": "Reversal (severe bleeding on anticoagulants)",
       "items": [
-        "Match reversal to the drug: warfarin/VKA: 4F-PCC plus IV vitamin K (FFP only if 4F-PCC unavailable); dabigatran: idarucizumab 5 g IV (aPCC/4F-PCC only if unavailable); factor Xa inhibitors: 4F-PCC; UFH/LMWH: protamine sulfate. FFP is not routine but can be used for life-threatening bleeding on warfarin or INR above 3 only if 4F-PCC is unavailable.",
+        "Match reversal to drug: warfarin/VKA: 4F-PCC plus vitamin K 2 to 5 mg IV or oral (FFP not routine; only for life-threatening bleed or INR >3 if 4F-PCC unavailable); dabigatran: idarucizumab 5 g IV (aPCC/4F-PCC only if unavailable); factor Xa inhibitors: 4F-PCC; UFH/LMWH: protamine sulfate (LMWH partial, max ~60%). FFP and vitamin K do not reverse DOACs. (ISG/CSI/IAN/VSI, 2023; BSG/ESGE, 2021)",
         "Warfarin: vitamin K 2 to 5 mg orally or IV reverses anticoagulation (INR 1.3 or below) over 24 to 48 hours; it does not give rapid haemostasis.",
         "DOAC taken within 2 to 4 hours: consider a single dose of activated charcoal 50 g.",
         "Idarucizumab (dabigatran) and andexanet alfa (factor Xa inhibitors) can be used in selected life-threatening bleeds; cost and availability limit routine use.",
@@ -73,8 +73,8 @@
         "Low bleeding risk (muscularis mucosae not breached): diagnostic gastroscopy or colonoscopy with or without biopsy, ERCP without sphincterotomy, biliary or pancreatic stenting, diagnostic EUS, enteroscopy. Continue single or dual antiplatelets; omit the DOAC on the day of the procedure; for warfarin, check the INR is within the therapeutic range.",
         "High bleeding risk (muscularis mucosae breached): polypectomy, EMR, ESD, sphincterotomy, POEM, stricture dilatation, stenting, PEG, EUS-guided sampling or drainage, variceal ligation or sclerotherapy, glue injection, necrosectomy, APC.",
         "High-risk procedure on DAPT: defer until the minimum DAPT period is complete; if not possible, continue aspirin, stop the second drug 7 days before and restart 1 to 2 days after.",
-        "High-risk procedure on aspirin alone: continue aspirin. On a DOAC: stop 3 days before and restart 2 to 3 days after (consider creatinine clearance).",
-        "High-risk procedure on warfarin: stop 5 days before and confirm INR below 1.5; restart after the procedure. High thrombotic risk: switch to LMWH 5 days before, omit LMWH on the procedure day, then overlap LMWH with warfarin until INR is therapeutic.",
+        "High-risk procedure on aspirin alone: continue aspirin. On a DOAC: stop 3 days before (dabigatran: 5 days if CrCl 30 to 50 mL/min; contraindicated <30; haematology if renal decline) and restart 2 to 3 days after (longer after ESD). (ISG/CSI/IAN/VSI, 2023; BSG/ESGE, 2021)",
+        "High-risk procedure on warfarin: stop 5 days before and confirm INR below 1.5; restart after the procedure. High thrombotic risk: switch to LMWH 5 days before, omit on the procedure day (BSG/ESGE: start LMWH 2 days after stopping warfarin; last dose >=24 h before), then overlap LMWH with warfarin until INR is therapeutic. (ISG/CSI/IAN/VSI, 2023; BSG/ESGE, 2021)",
         "Urgent life-saving endoscopy can proceed regardless of antithrombotics, but avoid cutting (for example sphincterotomy) where possible."
       ]
     },
@@ -98,7 +98,7 @@
     },
     {
       "name": "Four-factor prothrombin complex concentrate or FFP",
-      "dose": "Consider for severe bleeding on warfarin (4F-PCC preferred, FFP only if 4F-PCC unavailable and INR above 3) or on a factor Xa inhibitor when andexanet alfa is unavailable; use idarucizumab for dabigatran and protamine sulfate for heparins",
+      "dose": "Warfarin: 4F-PCC preferred plus vitamin K 2 to 5 mg IV or oral (FFP only if unavailable, life-threatening bleed or INR >3). Factor Xa inhibitor: 4F-PCC preferred (andexanet alfa US licence revoked for safety). Dabigatran: idarucizumab 5 g IV. Heparins: protamine sulfate (LMWH partial, max ~60%). (ISG/CSI/IAN/VSI, 2023; FDA FR, 2026)",
       "notes": "The position statement does not specify doses; dose per product and INR."
     },
     {
