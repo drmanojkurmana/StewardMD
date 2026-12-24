@@ -160,3 +160,11 @@ test("bilious newborn, diabetic otitis externa and haloperidol in DT get the pag
   for (const q of ["non-bilious vomiting 5 week old baby", "bilious vomiting adult, previous laparotomy", "otitis externa, no diabetes, severe pain, ear drops ok?", "otitis externa diabetic, mild itch, ear drops ok?", "haloperidol for ICU delirium after surgery?"])
     assert.doesNotMatch(await f(q), /wait and watch|Ear drops alone|Never an antipsychotic/, q);
 });
+test("steroid first in anaphylaxis, and transfusion in a stable upper GI bleed", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  assert.match(await f("anaphylaxis, give hydrocortisone first?"), /^\*\*Adrenaline IM into the thigh comes first[\s\S]*500 micrograms[\s\S]*Hydrocortisone: Adult 200 mg/);
+  assert.match(await f("child anaphylaxis, avil enough?"), /^\*\*Adrenaline IM/);
+  assert.match(await f("upper GI bleed Hb 7.8 stable, transfuse to 10?"), /^\*\*Transfuse red cells at Hb 7 g\/dL or below[\s\S]*Do not give tranexamic acid/);
+  for (const q of ["refractory anaphylaxis, hydrocortisone dose?", "anaphylaxis, adrenaline given twice, now hydrocortisone?", "cirrhosis variceal upper GI bleed, transfuse to 10?", "upper GI bleed BP 70/40 Hb 9, transfuse?", "thalassemia, transfuse at what Hb?"])
+    assert.doesNotMatch(await f(q), /comes first, at once|not a normal Hb/, q);
+});
