@@ -183,3 +183,8 @@ test("the second forty: eight more open with the page's line", async () => {
   for (const q of ["adrenaline infusion dose septic shock", "PEA from hypovolaemic shock, fluids?", "heart failure, furosemide dose?", "child tonsillitis, amoxicillin dose?", "open angle glaucoma, dilate for fundus exam?", "acute urticaria no wheeze, no breathlessness, cetirizine?", "chemical burn on skin, first aid?", "acid reflux, eye irritation?"])
     assert.doesNotMatch(await f(q), /Shock first|No shock for|No diuretic for|No amoxicillin or amp|Do not dilate|Support breathing with|Irrigate the eye now|Treat as anaphylaxis/, q);
 });
+test("a stable ectopic gets methotrexate IM, a ruptured one does not", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  assert.match(await f("tubal pregnancy stable, bHCG 1500, options?"), /^\*\*Stable and unruptured: methotrexate 50 mg\/m2 IM once[\s\S]*offer either methotrexate or surgery/);
+  for (const q of ["ectopic pregnancy ruptured, methotrexate?", "ectopic, BP 80/50, treatment?", "ectopic beats on ECG, treatment?", "ectopic with free fluid, methotrexate?"]) assert.doesNotMatch(await f(q), /^\*\*Stable and unruptured/, q);
+});
