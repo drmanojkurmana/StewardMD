@@ -401,3 +401,11 @@ test("pregnancy is read the way doctors type it, and other weeks are not pregnan
   for (const q of ["28 yr pregnent 12 weeks fever", "30f pragnant bp high", "27f primi 20wk vomiting", "22f preg 9wk bleeding", "25f 7 wks amenorrhoea lower abd pain"]) assert.notEqual(preg(q), undefined, q);
   for (const q of ["45m 3 wks cough", "6 wk old baby fever", "30f, cough 8 wks", "60f fracture 6 wks back", "34f 16 wks back had TB", "28f G2P2 6 wks postpartum, breast pain", "30f g6pd deficiency, 20 wks cough", "35f 6 wks cough", "29f primi delivered 3 days ago"]) assert.equal(preg(q), undefined, q);
 });
+
+test("every chosen protocol is loaded in full, even when the app attached its short copy", async () => {
+  const src = (await import("node:fs")).readFileSync(new URL("../functions/api/ai/[[path]].js", import.meta.url), "utf8");
+  const body = src.slice(src.indexOf("async function resolvePickedProtocols"), src.indexOf("function dropCarriedCopy"));
+  assert.doesNotMatch(body, /id !== carried/, "the attached page must not be skipped");
+  assert.equal(src.split("dropCarriedCopy(").length - 1, 3, "declared once, called in /explain and in /cite");
+  assert.ok(sourceOf("herpes-simplex-infections").fullParts.some((l) => /caesarean is usually advised/.test(l)));
+});

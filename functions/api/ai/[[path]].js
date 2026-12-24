@@ -1798,15 +1798,15 @@ function cite2PaperSources(pkg) {
 async function resolvePickedProtocols(env, idsIn, question, pkg) {
   const out = { ids: [], records: [], sources: [] };
   try {
-    const carried = pkg && pkg.protocol && pkg.protocol.id ? String(pkg.protocol.id) : "";
     let index = [];
     try { index = await loadProtocolIndex(env); } catch (e) { index = []; }
     // Job Y point 5: echoed picks may hold 3 ids (the model's own pick is
     // already capped at 2 upstream, so this only widens the echoed path).
     out.ids = validatePickedIds(Array.isArray(idsIn) ? idsIn : [], index, { limit: 3 });
     out.records = out.ids.map((id) => protocolRecord(index, id)).filter(Boolean);
-    const toLoad = out.ids.filter((id) => id !== carried);
-    if (toLoad.length) out.sources = await pickedProtocolSources(env, toLoad, question, { index, limit: 3 });
+    // The app attaches a short copy of its own match (about 40% of the page), and this step used to skip loading that
+    // page: "caesarean is usually advised" for herpes at 37 weeks was never seen. Every pick is now loaded in full.
+    if (out.ids.length) out.sources = await pickedProtocolSources(env, out.ids, question, { index, limit: 3 });
   } catch (e) {}
   return out;
 }
@@ -1816,6 +1816,14 @@ async function resolvePickedProtocols(env, idsIn, question, pkg) {
 // named condition goes first; a counterpart twin is deferred behind every
 // different protocol. At most 3 in all; same order in /explain and /cite
 // (both call this). Cite2 only.
+// Once the full page is a source, the app's short copy of the same page is dropped, so it is not numbered twice.
+// Both /explain and /cite call this at the same point, which keeps [n] equal.
+function dropCarriedCopy(pkg, picked) {
+  const p = pkg && pkg.protocol;
+  if (!p || !p.id || !((picked && picked.sources) || []).some((s) => s && String(s.protocolId) === String(p.id))) return;
+  pkg.protocol = { id: p.id, title: p.title, summary: p.summary };
+}
+
 async function appendConditionProtocols(env, picked, conditions, question) {
   try {
     if (!picked || !Array.isArray(conditions) || !conditions.length) return picked;
@@ -2506,6 +2514,7 @@ async function runCite2JobN(env, a) {
     }
     if (_idsNow.length) _picked = await resolvePickedProtocols(env, _idsNow, a.rawQ, a.cpkg);
     if (_condsNow.length) _picked = await appendConditionProtocols(env, _picked, _condsNow, a.rawQ);
+    dropCarriedCopy(a.cpkg, _picked);
   } catch (e) {}
   const _kbCpkg = _picked.records && _picked.records.length
     ? Object.assign({}, a.cpkg, { grounding: filterGroundingForPicked(a.cpkg.grounding, _picked.records) })
@@ -3605,6 +3614,7 @@ export async function onRequest(context) {
             if (_pcNow.ids && _pcNow.ids.length) _picked = await resolvePickedProtocols(env, _pcNow.ids, String(pkg.question || ""), pkg);
             if (_pickedConditions.length) _picked = await appendConditionProtocols(env, _picked, _pickedConditions, String(pkg.question || ""));
             _pickedIds = _picked.ids;
+            dropCarriedCopy(pkg, _picked);
           }
           // Paper search starts now, under the picked topic when there is one.
           // Its budget keeps the old 1.5s cap but never stretches the total
