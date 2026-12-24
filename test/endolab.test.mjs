@@ -479,6 +479,27 @@ test('throat in 3D: the space before the larynx is wide, so the larynx fills the
   assert.ok(half(14.4) < 0.12, 'the sphincter beyond is a closed slit: ' + half(14.4));
 });
 
+test('epiglottis in 3D: an arch above the larynx on the way in, clear of the opening, behind the scope once it is past', () => {
+  const pts = (s) => {
+    const st = M.newState('ogd-photo', 1); st.s = s; st.air = 0.6; centreTip(st);
+    const b = GL.buildScene(st, 1).buf, F = GL.FLOATS, out = [];
+    for (let k = b.nv - 27 * 49; k < b.nv; k++) out.push([b.v[k * F] / b.v[k * F + 2], b.v[k * F + 1] / b.v[k * F + 2]]);
+    return out;
+  };
+  const near = pts(9); assert.ok(near.some(([x, y]) => Math.abs(x) < 0.5 && y < 0.95 && y > 0.4), 'in view above the larynx');
+  assert.ok(near.every(([, y]) => y > 0.25), 'never over the opening');
+  assert.ok(pts(11.3).every(([, y]) => y > 1), 'out of view once the tip has passed');
+});
+
+test('oesophagus in 3D with little air: uneven folds close it to a cleft, and air opens it', () => {
+  const ring = (air) => { const st = M.newState('ogd-photo', 1); st.s = 27; st.air = air; centreTip(st); return Array.from({ length: 96 }, (_, i) => { const w = GL.wallScreen(st, 29, i / 96 * Math.PI * 2, 3, 0); return w.r * w.m; }); };
+  const shut = ring(0.05), open = ring(0.7), mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  assert.ok(mean(shut) < 0.45 * mean(open), 'closed ' + mean(shut) + ' open ' + mean(open));
+  const peaks = shut.map((v, i) => [i, v]).filter(([i, v]) => v > shut[(i + 95) % 96] && v >= shut[(i + 1) % 96] && v > mean(shut));
+  assert.ok(peaks.length >= 2 && peaks.length <= 5, 'creases: ' + peaks.length);
+  assert.ok(Math.min(...shut) > 0, 'the wall never crosses itself');
+});
+
 test('throat: the oesophageal opening is marked in every frame, widens into the oesophagus, and the larynx stays upright', () => {
   const og = JSON.parse(readFileSync(new URL('../assets/endolab/og.json', import.meta.url), 'utf8'));
   const fr = og.frames.slice(og.segments.pharynx[0], og.segments.uos[1] + 1);
