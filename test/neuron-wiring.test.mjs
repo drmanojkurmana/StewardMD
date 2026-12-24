@@ -31,10 +31,11 @@ test("the Stroke Lab is listed but closed", () => {
   assert.ok(at > 0 && /locked: T\(/.test(s.slice(at, at + 400)));
   assert.match(read("neuron-labs.js"), /l\.id === id && !l\.locked/);
 });
-test("Review Desk lists the Lesion Lab and an approval resolves to the ledger", async () => {
+test("Review Desk lists the four labs and an approval resolves to the ledger", async () => {
   const R = req("../review-desk.js"), A = await import("../scripts/apply-reviews.mjs");
-  assert.deepEqual(R._tokosMore({ models: { lesion: M } }, "neuron").map((x) => x.id), ["lab-lesion"]);
-  assert.deepEqual(A.tokosTarget("lab-lesion", "/r", () => "{}", () => true, "neuron"), { files: [] });
+  assert.deepEqual(R._tokosMore({ models: { lesion: M, stroke: {}, eeg: {}, nerve: {} } }, "neuron").map((x) => x.id), ["lesion", "stroke", "eeg", "nerve"].map((x) => "lab-" + x));
+  for (const x of ["lesion", "stroke", "eeg", "nerve"]) assert.deepEqual(A.tokosTarget("lab-" + x, "/r", () => "{}", () => true, "neuron"), { files: [] });
+  assert.equal(A.tokosTarget("lab-other", "/r", () => "{}", () => true, "neuron"), null);
   assert.match(A.tokosBump(["neuron"]), /^Neûron content changed: bump the cache token nrn\d+ -> nrn\d+/);
 });
 test("24 patients: 14 MBBS and 10 Resident, each a place the model knows, in both languages, with no answer in the story", () => {
