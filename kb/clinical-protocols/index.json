@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "0dc2d4acd677",
- "count": 456,
+ "version": "19fca67d49b3",
+ "count": 466,
  "subjects": [
   {
    "key": "emergency",
@@ -16,7 +16,7 @@
   {
    "key": "cardiology",
    "label": "Cardiology",
-   "count": 28
+   "count": 29
   },
   {
    "key": "respiratory",
@@ -71,17 +71,17 @@
   {
    "key": "obstetrics-gynaecology",
    "label": "Obstetrics and Gynaecology",
-   "count": 27
+   "count": 30
   },
   {
    "key": "paediatrics",
    "label": "Paediatrics and Neonatology",
-   "count": 49
+   "count": 51
   },
   {
    "key": "surgery-trauma",
    "label": "Surgery, Trauma and Orthopaedics",
-   "count": 29
+   "count": 32
   },
   {
    "key": "urology",
@@ -96,19 +96,19 @@
   {
    "key": "ophthalmology-ent",
    "label": "Ophthalmology and ENT",
-   "count": 20
+   "count": 21
   }
  ],
  "bases": [
   {
    "key": "international",
    "label": "International",
-   "count": 414
+   "count": 423
   },
   {
    "key": "india",
    "label": "India",
-   "count": 42
+   "count": 43
   }
  ],
  "protocols": [
@@ -3659,6 +3659,57 @@
    "status": "ai_drafted"
   },
   {
+   "id": "deep-neck-space-infection",
+   "title": "Deep neck infection, Ludwig angina and quinsy",
+   "subject": "ophthalmology-ent",
+   "population": "Adults and children",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "deep neck space infection",
+    "DNSI",
+    "Ludwig angina",
+    "quinsy",
+    "peritonsillar abscess",
+    "PTA",
+    "retropharyngeal abscess",
+    "parapharyngeal abscess",
+    "Lemierre syndrome",
+    "gala soojan",
+    "dant ka abscess gale mein",
+    "trismus neck swelling"
+   ],
+   "summary": "Assess and secure the airway first before any CT or throat manipulation; call senior ENT and anaesthesia immediately for stridor, drooling, trismus or floor-of-mouth swelling. Start IV broad-spectrum antibiotics (ampicillin-sulbactam, or ceftriaxone plus metronidazole) covering Klebsiella in diabetic patients, drain pus early, and treat sepsis.",
+   "sources": [
+    "Am J Otolaryngol 2026",
+    "Indian J Otolaryngol Head Neck Surg 2018",
+    "Cureus 2026",
+    "Microorganisms 2026",
+    "Laryngoscope 2026",
+    "Laryngoscope 2014",
+    "Thrombosis Journal 2026",
+    "Eur Arch Otorhinolaryngol 2022",
+    "Royal Children's Hospital Melbourne 2024",
+    "Royal Children's Hospital Melbourne 2024",
+    "Royal Children's Hospital Melbourne 2024",
+    "Royal Children's Hospital Melbourne 2024",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2024",
+    "FDA / DailyMed 2025",
+    "Difficult Airway Society 2020",
+    "Korean Bronchoesophagological Society 2020",
+    "Medicine (Baltimore) 2024",
+    "UK eMC / Baxter Healthcare Ltd 2026",
+    "Healthcare (Basel) 2026",
+    "IDSA/ASM 2013",
+    "International Archives of Otorhinolaryngology 2018"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "deep-vein-thrombosis",
    "title": "Deep vein thrombosis of the leg: diagnosis and treatment",
    "subject": "cardiology",
@@ -6721,6 +6772,54 @@
    "status": "ai_drafted"
   },
   {
+   "id": "major-thoracic-trauma",
+   "title": "Major chest trauma",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "major chest trauma",
+    "thoracic trauma",
+    "tension pneumothorax",
+    "massive haemothorax",
+    "open pneumothorax",
+    "flail chest",
+    "ICD insertion",
+    "chest drain trauma",
+    "cardiac tamponade trauma",
+    "retained haemothorax",
+    "blunt cardiac injury",
+    "seene ki chot",
+    "chhati mein hawa ya khoon"
+   ],
+   "summary": "Check airway, breathing and bleeding in order (xABCDE). Decompress tension pneumothorax with shock or severe distress at once without waiting for imaging, cover an open chest wound, drain massive haemothorax with a large chest tube and blood products, and escalate to surgery if output exceeds 1,500 mL or 200 mL/hour for 3 hours.",
+   "sources": [
+    "WSES / AAST 2025",
+    "ICMR / MoHFW India 2024",
+    "NICE 2016",
+    "EAST 2021",
+    "EAST 2012",
+    "EAST 2015",
+    "European Task Force for Advanced Bleeding Care in Trauma 2023",
+    "UK-REBOA Study Group (JAMA) 2023",
+    "CRASH-2 Trial Collaborators (Lancet) 2011",
+    "Bauman ZM et al. (World J Surg) 2021",
+    "Sorino C et al. 2024",
+    "Sadighi M et al. 2022",
+    "Goodman LF et al. (EAST) 2025",
+    "Killeen RB, Goldin J (StatPearls) 2018",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "World Journal of Emergency Surgery 2025",
+    "International Journal of Critical Illness and Injury Science 2014",
+    "Medicine Review 2026",
+    "British Thoracic Society 2017",
+    "ACC/AHA 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "major-haemorrhage-trauma",
    "title": "Major haemorrhage in trauma (massive transfusion)",
    "subject": "surgery-trauma",
@@ -8326,6 +8425,48 @@
    "status": "ai_drafted"
   },
   {
+   "id": "perforated-peptic-ulcer-hollow-viscus",
+   "title": "Perforated peptic ulcer and hollow viscus perforation (including typhoid ileal)",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "PPU",
+    "perforated peptic ulcer",
+    "hollow viscus perforation",
+    "HVP",
+    "perforation peritonitis",
+    "duodenal perforation",
+    "gastric perforation",
+    "typhoid ileal perforation",
+    "enteric perforation",
+    "pneumoperitoneum",
+    "Boey score",
+    "Graham patch",
+    "aant phatna",
+    "pet mein gas"
+   ],
+   "summary": "Resuscitate ABC immediately, draw blood cultures and give broad-spectrum IV antibiotics right away (within 1 hour in unstable patients). Give balanced crystalloid and noradrenaline if hypotensive. Keep nil by mouth with NG tube and urinary catheter, get CT or erect/decubitus X-ray, and arrange emergency surgery urgently. Typhoid ileal perforation always needs surgery.",
+   "sources": [
+    "WSES 2020",
+    "WSES 2020",
+    "WSES 2017",
+    "NCDC / ICMR, MoHFW 2025",
+    "ICMR 2019",
+    "SCCM / ESICM 2021",
+    "SCCM / ESICM 2026",
+    "EMA 2002",
+    "Zhang et al. 2026",
+    "US FDA / DailyMed 2024",
+    "US FDA / DailyMed 2024",
+    "US FDA / DailyMed 2024",
+    "US FDA / DailyMed 2024",
+    "US FDA / DailyMed 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "perianal-abscess-and-fistula",
    "title": "Perianal abscess and fistula",
    "subject": "surgery-trauma",
@@ -8372,6 +8513,44 @@
     "POCUS J (Guzman PJC et al.) 2025",
     "Sisli Etfal Hastan Tip Bul (Akboga E et al.) 2026",
     "Case Rep Pediatr (Grandmougin D et al.) 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "perinatal-asphyxia-hie",
+   "title": "Perinatal asphyxia and hypoxic ischaemic encephalopathy",
+   "subject": "paediatrics",
+   "population": "Neonates",
+   "basis": "india",
+   "counterpart": null,
+   "aliases": [
+    "HIE",
+    "perinatal asphyxia",
+    "birth asphyxia",
+    "hypoxic ischemic encephalopathy",
+    "hypoxic ischaemic encephalopathy",
+    "neonatal encephalopathy",
+    "therapeutic hypothermia",
+    "whole body cooling",
+    "Sarnat staging",
+    "HELIX trial",
+    "bachcha nahi roya",
+    "delayed cry at birth",
+    "der se rona"
+   ],
+   "summary": "Stabilise airway, breathing, circulation, glucose and normothermia first; avoid fever, hyperoxia and hypocarbia, and do not cool unmonitored. Screen every depressed baby of 36 weeks or more within 6 hours for moderate to severe HIE. In India after HELIX, cool only highly selected babies in Level III/IV NICUs with servo-controlled cooling and 1:1 nursing.",
+   "sources": [
+    "IAP / NNF India 2026",
+    "Thayyil et al., HELIX Consortium (The Lancet Global Health) 2021",
+    "ICMR / DHR, MoHFW 2020",
+    "ICMR / DHR, MoHFW 2020",
+    "ICMR / DHR, MoHFW 2020",
+    "AAP (Zanelli et al., Pediatrics) 2026",
+    "Canadian Paediatric Society 2018",
+    "FDA / DailyMed 2021",
+    "FDA / DailyMed 2023",
+    "FDA / DailyMed 2026",
+    "FDA / DailyMed 2026"
    ],
    "status": "ai_drafted"
   },
@@ -9018,6 +9197,52 @@
    "status": "ai_drafted"
   },
   {
+   "id": "prosthetic-valve-thrombosis",
+   "title": "Prosthetic heart valve thrombosis",
+   "subject": "cardiology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "PVT",
+    "mechanical valve thrombosis",
+    "stuck valve",
+    "obstructed prosthetic valve",
+    "prosthetic valve clot",
+    "MVR stuck valve",
+    "AVR thrombosis",
+    "valve click muffled",
+    "bioprosthetic valve thrombosis",
+    "HALT",
+    "valve mein clot",
+    "nakli valve jam"
+   ],
+   "summary": "Assess airway, oxygen, ECG, INR and bedside echo immediately for any prosthetic valve patient with new dyspnoea, shock, embolism or a muffled click. Start weight-based IV unfractionated heparin if there is no bleeding, call a Heart Team, and choose urgent surgery or low-dose slow alteplase (25 mg IV over 6 to 25 hours, no bolus); streptokinase is an India option.",
+   "sources": [
+    "Brazilian Society of Cardiology (SBC) 2026",
+    "PROMETEE Trial (Am Heart J) 2015",
+    "TROIA Trial (JACC Cardiovasc Imaging) 2013",
+    "HATTUSHA Study (J Am Coll Cardiol) 2022",
+    "TENET RCT (JAMA Cardiol, AIIMS New Delhi) 2026",
+    "SAFE-PVT (Indian Heart J) 2024",
+    "Indian Heart J 2025",
+    "Heart Views (ABVIMS & Dr. RML Hospital, New Delhi) 2025",
+    "Global Cardiology Science & Practice 2024",
+    "J Pers Med 2023",
+    "FDA / DailyMed 2022",
+    "FDA / DailyMed 2025",
+    "FDA / DailyMed 2024",
+    "FDA / DailyMed 2023",
+    "Journal of the American Heart Association 2024",
+    "Cureus 2023",
+    "Wiener klinische Wochenschrift (ESC 2018 summary) 2020",
+    "Healthcare (Basel) 2023",
+    "Cardiology Clinics 2021",
+    "Methodist DeBakey Cardiovascular Journal 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "psoriasis",
    "title": "Psoriasis (adult): topical, phototherapy and systemic treatment",
    "subject": "rheumatology-dermatology",
@@ -9336,6 +9561,43 @@
     "European Association of Urology (EAU) 2026",
     "American Urological Association (AUA) 2026",
     "NICE 2019"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "neonatal-respiratory-distress-syndrome",
+   "title": "Respiratory distress syndrome in preterm newborns",
+   "subject": "paediatrics",
+   "population": "Neonates",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "RDS",
+    "neonatal RDS",
+    "hyaline membrane disease",
+    "HMD",
+    "preterm respiratory distress",
+    "surfactant deficiency",
+    "CPAP preterm",
+    "LISA",
+    "MIST",
+    "INSURE",
+    "bachche ki saans tez",
+    "samay se pehle paida bacha saans takleef",
+    "poractant alfa"
+   ],
+   "summary": "Start CPAP early in spontaneously breathing preterm babies with respiratory distress, keep preductal SpO2 at 91% to 95%, give early rescue surfactant within 2 hours if intubated or when oxygen need rises on CPAP (prefer a thin catheter), and start caffeine citrate early at 30 weeks or less.",
+   "sources": [
+    "NICE 2019",
+    "ICMR / DHR, MoHFW 2020",
+    "ICMR / DHR, MoHFW 2020",
+    "RBSK, MoHFW India 2017",
+    "WHO 2022",
+    "Canadian Paediatric Society 2021",
+    "ESPR / UENPS (Sweet et al.) 2026",
+    "FDA / DailyMed (Chiesi USA) 2025",
+    "FDA / DailyMed (AbbVie) 2024",
+    "FDA / DailyMed (Fresenius Kabi) 2026"
    ],
    "status": "ai_drafted"
   },
@@ -9793,6 +10055,53 @@
    "status": "ai_drafted"
   },
   {
+   "id": "septic-abortion-incomplete-miscarriage",
+   "title": "Septic or unsafe abortion and incomplete miscarriage",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "septic abortion",
+    "unsafe abortion",
+    "incomplete miscarriage",
+    "incomplete abortion",
+    "RPOC",
+    "retained products of conception",
+    "post-abortion sepsis",
+    "MVA",
+    "manual vacuum aspiration",
+    "PAC",
+    "adhura garbhpat",
+    "garbhpat infection"
+   ],
+   "summary": "Give broad-spectrum IV antibiotics within 1 hour and start IV crystalloids for suspected septic abortion, then evacuate retained products once resuscitation is underway. Never delay antibiotics for scans or swabs. For uncomplicated incomplete miscarriage under 14 weeks, offer vacuum aspiration or misoprostol without mifepristone.",
+   "sources": [
+    "ICMR 2025",
+    "WHO 2024",
+    "WHO / UNFPA / UNICEF 2017",
+    "NICE 2026",
+    "NICE 2026",
+    "NICE 2025",
+    "ICMR / DHR, MoHFW 2026",
+    "PRS Legislative Research 2021",
+    "MSD Manual 2026",
+    "SCCM / ESICM 2021",
+    "SCCM / ESICM 2013",
+    "FDA DailyMed 2024",
+    "Medicine 2026",
+    "CREA 2024",
+    "British Society for Haematology (BSH) 2014",
+    "Surviving Sepsis Campaign 2021",
+    "NICE 2025",
+    "Antibiotics (Basel) 2025",
+    "IDSA 2014",
+    "FDA DailyMed 2026",
+    "Diagnostics (Basel) 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "paediatric-septic-shock",
    "title": "Septic shock in children",
    "subject": "paediatrics",
@@ -10027,6 +10336,40 @@
    "summary": "Check and document axillary nerve sensation ('regimental badge' over lateral deltoid) and distal pulses BEFORE and AFTER reduction; confirm direction and exclude surgical neck fracture on X-ray, reduce gently under analgesia/intra-articular lidocaine or sedation (Cunningham, scapular manipulation, or traction-countertraction), and verify concentric reduction on post-reduction X-ray.",
    "sources": [
     "BESS and BOA 2015"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "shoulder-dystocia",
+   "title": "Shoulder dystocia",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "shoulder dystocia",
+    "stuck shoulders",
+    "turtle sign",
+    "turtle neck sign",
+    "McRoberts",
+    "McRoberts manoeuvre",
+    "suprapubic pressure",
+    "posterior arm delivery",
+    "Rubin II",
+    "Woods screw",
+    "Gaskin manoeuvre",
+    "kandha phas jana"
+   ],
+   "summary": "Announce shoulder dystocia immediately, stop maternal pushing, avoid fundal pressure and excessive head traction, start a timer, and call senior obstetric, neonatal, and anaesthetic help. Flatten the bed and apply McRoberts manoeuvre with suprapubic pressure. If stuck, deliver the posterior arm or rotate internally, then try all-fours and rescue options.",
+   "sources": [
+    "RCOG 2026",
+    "AAFP 2020",
+    "Norfolk and Norwich University Hospitals NHS Foundation Trust 2024",
+    "WHO / UNFPA / UNICEF 2017",
+    "NHS Scotland (Right Decisions) 2021",
+    "RBGO (FEBRASGO) 2022",
+    "MSD Manual 2026",
+    "Journal of Personalized Medicine 2024"
    ],
    "status": "ai_drafted"
   },
@@ -11065,6 +11408,85 @@
    "sources": [
     "Research Society for the Study of Diabetes in India (RSSDI) 2022",
     "ICMR / DHR, MoHFW 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "umbilical-cord-prolapse",
+   "title": "Umbilical cord prolapse",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cord prolapse",
+    "UCP",
+    "overt cord prolapse",
+    "occult cord prolapse",
+    "cord presentation",
+    "funic presentation",
+    "prolapsed cord",
+    "umbilical cord compression",
+    "Vago method",
+    "bladder filling cord",
+    "naal bahar aana",
+    "bacche ki naal"
+   ],
+   "summary": "Call for help at once, push the presenting part upward off the cord with two gloved fingers, and stop any oxytocin infusion. Never push the cord back into the uterus. Use knee-chest or left lateral head-down position, fill the bladder with 500 to 750 mL sterile 0.9% saline if delayed, and deliver within 30 minutes if fetal heart is abnormal.",
+   "sources": [
+    "RCOG 2014",
+    "RCOG 2024",
+    "NICE 2023",
+    "NHS Greater Glasgow and Clyde 2025",
+    "NHS Lanarkshire 2021",
+    "US FDA / DailyMed 2024"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "unstable-pelvic-fracture",
+   "title": "Unstable pelvic fracture with bleeding",
+   "subject": "surgery-trauma",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "pelvic fracture",
+    "unstable pelvis",
+    "open book pelvic fracture",
+    "pelvic ring injury",
+    "pelvic binder",
+    "pelvic haemorrhage",
+    "preperitoneal pelvic packing",
+    "PPP",
+    "APC injury",
+    "vertical shear pelvis",
+    "WSES pelvic",
+    "kule ki haddi fracture",
+    "pelvis tootna bleeding"
+   ],
+   "summary": "Apply a pelvic binder over the greater trochanters immediately after high-energy blunt trauma with suspected pelvic bleeding, start blood-product resuscitation and give tranexamic acid 1 g IV within 3 hours. Do not log roll before imaging or send an unstable patient to CT. Arrange pelvic packing or angioembolisation and transfer unstable patients at once.",
+   "sources": [
+    "WSES 2017",
+    "European Task Force for Advanced Bleeding Care in Trauma 2023",
+    "NICE 2016",
+    "NICE 2016",
+    "BOAST / BOA 2018",
+    "BOAST / BOA / BAUS 2016",
+    "UK-REBOA Study Group (JAMA) 2023",
+    "CRASH-2 Trial Collaborators (Lancet) 2011",
+    "Grant PT (Arch Emerg Med) 1990",
+    "Trauma Society of the Chinese Medical Association 2026",
+    "Killeen RB, Goldin J (StatPearls) 2018",
+    "PubMed Central 2026",
+    "Sadighi M et al. 2022",
+    "AABB 2025",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026",
+    "FDA DailyMed 2026"
    ],
    "status": "ai_drafted"
   },
