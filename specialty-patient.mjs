@@ -520,22 +520,24 @@ export function studio() {
   R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(R), env = pm.fromScene(new RoomEnvironment(), 0.04); scene.environment = env.texture; scene.environmentIntensity = 0.42; pm.dispose();
   const key = new THREE.DirectionalLight(0xfffaf6, 2.0), fill = new THREE.DirectionalLight(0xdfeaf2, 0.55), sc = key.shadow.camera; key.castShadow = true; key.shadow.mapSize.set(2048, 2048); sc.left = sc.bottom = -1.4; sc.right = sc.top = 1.4; sc.near = 0.5; sc.far = 9; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012; key.shadow.radius = 5; scene.add(key, key.target, fill, fill.target);
-  const G = { scene, views: [], tick: null, dead: false }; let queued = 0, last = 0;
+  const G = { scene, views: [], tick: null, dead: false }; let queued = 0, last = 0, wait = 0, fine = 1, slow = 0;
   const frame = (n) => {
-    queued = 0; if (G.dead) return; G.views = G.views.filter((v) => v.canvas.isConnected); if (!G.views.length) return G.dispose();
-    const dt = Math.min(0.05, (n - last) / 1000 || 0.016); last = n; const more = G.tick ? G.tick(n / 1000, dt) : false;
+    queued = 0; if (G.dead) return; const t0 = performance.now(); G.views = G.views.filter((v) => v.canvas.isConnected); if (!G.views.length) return G.dispose();
+    const dt = Math.min(0.25, (n - last) / 1000 || 0.016); last = n; const more = G.tick ? G.tick(n / 1000, dt) : false; // a slow phone keeps real time
     G.views.forEach((v) => {
       const r = v.canvas.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(r.width * d), h = Math.round(r.height * d); if (!w || !h) return;
-      if (v.canvas.width !== w || v.canvas.height !== h) { v.canvas.width = w; v.canvas.height = h; } if (own.width !== w || own.height !== h) R.setSize(w, h, false);
+      if (v.canvas.width !== w || v.canvas.height !== h) { v.canvas.width = w; v.canvas.height = h; } const ow = Math.round(w * fine), oh = Math.round(h * fine); if (own.width !== ow || own.height !== oh) R.setSize(ow, oh, false);
       const c = v.aim(w / h); v.cam.position.copy(c.from); v.cam.up.copy(c.up || V(0, 1, 0)); v.cam.fov = c.fov; v.cam.aspect = w / h; v.cam.updateProjectionMatrix(); v.cam.lookAt(c.at);
       key.position.copy(c.key); key.target.position.copy(c.at); fill.position.copy(c.fill || c.from); fill.target.position.copy(c.at); if (v.before) v.before(c); if (v.hide) v.hide(true); R.shadowMap.needsUpdate = !v.scene; R.render(v.scene || scene, v.cam); if (v.hide) v.hide(false); // a view may bring its own scene
-      const g = v.canvas.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(own, 0, 0); if (v.over) v.over(g, w, h, v.cam);
+      const g = v.canvas.getContext('2d'); g.clearRect(0, 0, w, h); g.drawImage(own, 0, 0, w, h); if (v.over) v.over(g, w, h, v.cam);
     });
-    if (more) G.draw();
+    // A weak phone gets fewer dots instead of a jerky picture; a patient who only breathes is drawn 15 times a second.
+    slow = performance.now() - t0 > 45 ? slow + 1 : 0; if (slow > 3 && fine > 0.5) { fine = Math.max(0.5, fine * 0.75); slow = 0; }
+    if (more === 'idle') { if (!wait) wait = setTimeout(() => { wait = 0; G.draw(); }, 66); } else if (more) G.draw();
   };
   G.draw = () => { if (!queued && !G.dead) queued = requestAnimationFrame(frame); };
   G.view = (canvas, aim, more) => { const v = { canvas, aim, cam: new THREE.PerspectiveCamera(28, 1, 0.05, 30), ...more }; G.views = G.views.filter((x) => x.canvas !== canvas); G.views.push(v); if (window.ResizeObserver) { v.ro = new ResizeObserver(G.draw); v.ro.observe(canvas); } G.draw(); return v; };
-  G.dispose = () => { if (G.dead) return; G.dead = true; if (queued) cancelAnimationFrame(queued); G.views.forEach((v) => v.ro && v.ro.disconnect()); env.dispose(); if (G.patient) G.patient.dispose(); R.dispose(); try { R.forceContextLoss(); } catch (e) { /* gone */ } };
+  G.dispose = () => { if (G.dead) return; G.dead = true; clearTimeout(wait); if (queued) cancelAnimationFrame(queued); G.views.forEach((v) => v.ro && v.ro.disconnect()); env.dispose(); if (G.patient) G.patient.dispose(); R.dispose(); try { R.forceContextLoss(); } catch (e) { /* gone */ } };
   return G;
 }
 
@@ -556,10 +558,10 @@ export async function vertigoView(o) {
   // The eyes come as seen on the SCREEN by someone facing the patient: x to the right, y down, both -1 to 1; rot clockwise.
   const toEye = (e) => ({ x: -(e.x || 0) * 34, y: -(e.y || 0) * 26, t: -(e.rot || 0) * 0.32 / D });
   G.tick = (t, dt) => {
-    if (canal) canal.tick(dt); const moving = P.tick(dt), live = o.now ? o.now() : null; if (moving || !base || !live) { P.turn(0); base = face(); }
+    const turning = !!canal && canal.tick(dt), moving = P.tick(dt), live = o.now ? o.now() : null; if (moving || !base || !live) { P.turn(0); base = face(); }
     if (live) { P.set({ eyes: { R: toEye(live.R), L: toEye(live.L) } }); P.turn((live.head || 0) * 21); } else if (now) P.set({ eyes: {} });
     now = live; blink -= dt; if (!live && !o.still) { if (blink < -0.14) { P.blink(false); blink = 2.5 + Math.random() * 3; } else if (blink < 0) P.blink(true); } else if (blink < 0) { P.blink(false); blink = 2.5; }
-    if (!o.still) P.breathe(t); return moving || !!live || !o.still;
+    if (!o.still) P.breathe(t); return moving || !!live || turning || (o.still ? false : 'idle');
   };
   attach(o.couch, o.eyes);
   // The inner ear beside the patient (otos-labyrinth.mjs), turning as his head turns. s: see canalView.set.
