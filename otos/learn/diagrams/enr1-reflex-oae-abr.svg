@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f232a"/>
+      <stop offset="100%" stop-color="#0a181d"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ebd0bc"/>
+      <stop offset="100%" stop-color="#c99d80"/>
+    </linearGradient>
+    <linearGradient id="brain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8c8c0"/>
+      <stop offset="100%" stop-color="#bc9087"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8b0a5"/>
+      <stop offset="100%" stop-color="#ab8075"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="468" height="288" rx="14" fill="url(#bg)" stroke="#1f3b44" stroke-width="2"/>
+  <line x1="216" y1="24" x2="216" y2="276" stroke="#1d353e" stroke-width="1.5" stroke-dasharray="4 5"/>
+
+  <!-- LEFT PANEL: Sagittal head cutaway with accurate ABR generators -->
+  <path d="M52 246 C44 198 34 150 48 106 C64 56 122 42 162 66 C184 80 188 108 190 128 L202 146 C204 152 198 158 190 160 L190 176 C192 184 186 190 180 192 C180 206 168 220 144 224 L142 252 Z" fill="url(#skin)" stroke="#9a7258" stroke-width="2"/>
+  <path d="M58 134 C58 84 102 58 148 70 C172 78 180 100 176 124 C162 134 142 138 124 146 C100 156 76 156 58 134 Z" fill="url(#brain)" stroke="#8e6258" stroke-width="1.6"/>
+  <path d="M88 118 C108 102 138 104 154 120" stroke="#f5e6e1" stroke-width="3.5" opacity="0.7"/>
+
+  <!-- Brainstem -->
+  <path d="M122 142 C134 142 146 150 144 166 C148 176 144 192 134 202 L128 244 H110 L110 200 C102 188 100 168 108 154 Z" fill="url(#stem)" stroke="#7d564c" stroke-width="1.6"/>
+  <path d="M68 164 C66 146 92 146 104 164 C110 182 100 204 78 202 C64 200 62 182 68 164 Z" fill="#c28d84" stroke="#7d564c" stroke-width="1.4"/>
+
+  <!-- Dorsal midbrain inferior colliculus (Wave V generator) -->
+  <circle cx="107" cy="148" r="6" fill="#42cdb5" stroke="#0b1a20" stroke-width="1.6"/>
+  <!-- Pons cochlear nucleus / superior olivary complex (Wave III generator) -->
+  <circle cx="126" cy="178" r="5" fill="#f59e0b" stroke="#0b1a20" stroke-width="1.5"/>
+
+  <!-- Cochlea + distal CN VIII clearly separate from brainstem (Wave I generator) -->
+  <g stroke="#6b5e49" stroke-width="1.2" fill="#f1e8d4">
+    <path d="M84 190 C84 176 102 176 102 192 C102 204 88 204 88 192"/>
+  </g>
+  <path d="M98 188 L120 180" stroke="#fde047" stroke-width="3.6"/>
+  <circle cx="104" cy="186" r="5" fill="#38bdf8" stroke="#0b1a20" stroke-width="1.5"/>
+
+  <!-- Pinna outline laterally -->
+  <path d="M62 162 C52 162 48 180 56 196 C62 208 72 202 72 190" stroke="#8e6249" stroke-width="2" fill="#e2be9f" opacity="0.65"/>
+
+  <!-- Scalp electrodes -->
+  <g stroke="#94a3b8" stroke-width="1.6">
+    <path d="M114 48 C100 32 62 32 30 46"/>
+    <path d="M164 68 C154 44 126 24 30 34"/>
+    <path d="M64 204 C44 210 34 226 24 238"/>
+  </g>
+  <ellipse cx="114" cy="49" rx="10" ry="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+  <ellipse cx="164" cy="68" rx="9" ry="4.5" transform="rotate(34 164 68)" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+  <circle cx="64" cy="204" r="5.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>
+
+  <!-- RIGHT PANEL: Classic adult click ABR waveform (0 to 10 ms), WAVE V TALLEST! -->
+  <rect x="240" y="34" width="212" height="206" rx="8" fill="#0b1a20" stroke="#2c4c57" stroke-width="1.5"/>
+  <g stroke="#18323b" stroke-width="1">
+    <line x1="240" y1="74" x2="452" y2="74"/>
+    <line x1="240" y1="114" x2="452" y2="114"/>
+    <line x1="240" y1="154" x2="452" y2="154"/>
+    <line x1="240" y1="194" x2="452" y2="194"/>
+    <line x1="282" y1="34" x2="282" y2="240"/>
+    <line x1="325" y1="34" x2="325" y2="240"/>
+    <line x1="367" y1="34" x2="367" y2="240"/>
+    <line x1="410" y1="34" x2="410" y2="240"/>
+  </g>
+  <line x1="240" y1="196" x2="452" y2="196" stroke="#496c78" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="272" y1="34" x2="272" y2="240" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+  <line x1="314" y1="34" x2="314" y2="240" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+  <line x1="357" y1="34" x2="357" y2="240" stroke="#42cdb5" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.65"/>
+
+  <path d="M240 196 L256 196 C262 196 266 130 272 130 C278 130 282 204 286 204 C290 204 292 168 295 168 C299 168 302 192 305 192 C309 192 311 116 314 116 C318 116 324 186 329 186 C334 186 336 134 340 134 C343 134 344 152 347 152 C350 152 353 68 357 68 C362 68 370 222 379 222 C387 222 396 176 404 176 C412 176 420 202 430 198 C440 194 446 196 452 196" stroke="#cbd5e1" stroke-width="3.2"/>
+
+  <circle cx="272" cy="130" r="5" fill="#38bdf8" stroke="#0b1a20" stroke-width="1.5"/>
+  <circle cx="314" cy="116" r="5" fill="#f59e0b" stroke="#0b1a20" stroke-width="1.5"/>
+  <circle cx="357" cy="68" r="6" fill="#42cdb5" stroke="#0b1a20" stroke-width="1.6"/>
+
+  <line x1="272" y1="258" x2="357" y2="258" stroke="#42cdb5" stroke-width="2.6"/>
+  <line x1="272" y1="252" x2="272" y2="264" stroke="#38bdf8" stroke-width="2.2"/>
+  <line x1="357" y1="252" x2="357" y2="264" stroke="#42cdb5" stroke-width="2.2"/>
+
+  <g fill="#6d8f99">
+    <circle cx="240" cy="246" r="1.8"/>
+    <circle cx="282" cy="246" r="1.8"/>
+    <circle cx="325" cy="246" r="1.8"/>
+    <circle cx="367" cy="246" r="1.8"/>
+    <circle cx="410" cy="246" r="1.8"/>
+    <circle cx="452" cy="246" r="1.8"/>
+  </g>
+</svg>

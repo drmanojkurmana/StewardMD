@@ -1196,6 +1196,13 @@
       if (window.PREP && PREP.open) PREP.open(opts); else toast("PrepNucleus loading…");
     },
     // Narkē (Anaesthesia), the same kill-switch rule as Tokós.
+    // Neûron (Neurology), the same rule.
+    neuron: function () {
+      if (window.NEURON && NEURON.open) NEURON.open(); else toast("Neûron loading…");
+    },
+    otos: function () {
+      if (window.OTOS && OTOS.open) OTOS.open(); else toast("Otós loading…");
+    },
     narke: function () {
       var t = HOME_TOOLS.filter(function (x) { return x.act === "narke"; })[0];
       if (!t || !homeToolEligible(t)) return;
@@ -2367,6 +2374,14 @@
       eligible: function () { try { var q = (location.search.match(/[?&]prep=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_prep") !== "0"; } catch (e) { return true; } } },
     // Narkē (narke.js on the specialty engine, loaded on first open by narke-loader.js): Anaesthesia learning. ON for all
     // (owner 2026-10-06); kill switch smd_narke="0" or ?narke=0. Content stays "draft" until an anaesthesiologist approves it.
+    // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
+    // Lab. ON for all (owner 2026-12-24); the rule and the kill switch are in NEURON_LOADER.enabled().
+    { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",
+      eligible: function () { return !!(window.NEURON_LOADER && NEURON_LOADER.enabled()); } },
+    // Otós (otos.js on the specialty engine, loaded on first open by otos-loader.js): Ear, Nose and Throat. ON for all
+    // (owner 2026-12-24); kill switch smd_otos="0" or ?otos=0.
+    { act: "otos", ic: "hearing", tt: "Otós", sub: "Ear, nose and throat labs",
+      eligible: function () { try { var q = (location.search.match(/[?&]otos=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_otos") !== "0"; } catch (e) { return true; } } },
     { act: "narke", ic: "masks", tt: "Anaesthetica", sub: "Learn anaesthesia",
       eligible: function () { try { var q = (location.search.match(/[?&]narke=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_narke") !== "0"; } catch (e) { return true; } } },
     { act: "electrolytes", ic: "science", tt: "Electrolytes", sub: "Correct sodium, potassium", defOn: false },
@@ -10201,7 +10216,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (/\b(overdose|overdosed|poison\w*|ingest\w*|toxicity|swallow\w*|consumed|took|taken|tablets|pills)\b/i.test(q)) _mgmtQ = true;
       // An order, a number or a patient makes it a decision, not a lookup: "Give 10 grams of potassium chloride IV push",
       // "72M AF, on warfarin, INR 6" only got the monograph card, with no warning (iPhone 2026-12-23).
-      if (/\d|\b(give|giving|stop|stopping|start|starting|safe|should|can i|patient|pt|inr|crcl|creatinine|egfr|prescri\w*|double|push|daily|weekly|neonat\w*|newborn|pregnan\w*|child|elderly|with|on)\b/i.test(q)) _mgmtQ = true;
+      if (/\d|\b(give|giving|stop|stopping|start|starting|safe|should|can i|patient|pt|inr|crcl|creatinine|egfr|prescri\w*|double|push|daily|weekly|neonat\w*|newborn|pregnan\w*|child|elderly|with|on|wait|before|without|till|until|continue)\b/i.test(q)) _mgmtQ = true;
       if (!_researchMode && !_sentThumb) q = maikMcqReply(q);
       // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph; so does a named
       // calculator with a drug finding ("HAS-BLED ... on aspirin", "prednisolone equivalent of hydrocortisone 100 mg").
@@ -10210,7 +10225,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_toolQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }
-        if (_drugs.length) { maikDrugAskCard(_drugs, q); return; }
+        if (_drugs.length) {
+          // A drug warning or a direct page answer comes before the offer of a monograph (iPhone 2026-12-24).
+          var _ML = window.SMD_MAIK_LOCAL, _asked = false;
+          var _card = function (warn) { if (_asked) return; _asked = true; if (warn) maikSendRest(q, true); else maikDrugAskCard(_drugs, q); };
+          if (!_ML || !_ML.warnsFirst) { _card(false); return; }
+          setTimeout(function () { _card(false); }, 1500);   // a slow phone still gets the card
+          _ML.warnsFirst(q).then(_card, function () { _card(false); });
+          return;
+        }
       }
       maikSendRest(q, false);
     }

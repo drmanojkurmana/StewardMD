@@ -308,6 +308,8 @@ test("the drugs named in the chat are checked by rule, and the answer below may 
   const war = await safe("pt on warfarin, can i give metronidazole for dental abscess");
   assert.match(war.text, /major interaction/); assert.match(war.text, /INR/); assert.deepEqual(war.bad, []);
   for (const q of ["60M post MI on aspirin, clopidogrel, atorvastatin, ramipril. next step?", "paracetamol dose for fever", "ibuprofen for this patient, no ckd, eGFR 95"]) assert.equal(await safe(q), null, q);
+  assert.match((await safe("VT on warfarin, amiodarone dose")).text, /amiodarone[^\n]*major interaction|warfarin[^\n]*amiodarone[^\n]*major interaction/i);
+  for (const q of ["STEMI aspirin and clopidogrel dose", "on oxygen, salbutamol dose", "septic shock on noradrenaline, hydrocortisone dose"]) assert.equal(await safe(q), null, q);
   assert.equal(L.dropFlagged("- **Diclofenac** 50 mg twice daily\n- Avoid diclofenac; it raises lithium\n- The combination is appropriate\n- The regimen is safe in CKD stage 3b and does not require adjustment\n- Check creatinine", ["diclofenac"]), "- Avoid diclofenac; it raises lithium\n- Check creatinine");
 });
 test("a remembered dose far above the Drug Database is not shown, per kg and second drug half included", () => {
@@ -1002,4 +1004,15 @@ test("findings alone find the page: organophosphate, variceal bleed, pneumonia, 
   assert.equal(chat("30F with fever, joint pain, rash after mosquito bite, platelets 40000")[0].replace("-international", ""), "dengue");
   assert.notEqual(chat("heroin user found unconscious pinpoint pupils")[0], "organophosphate-poisoning");
   assert.notEqual(chat("on heparin platelets 40000 fever")[0].replace("-international", ""), "dengue");
+});
+
+test("pericarditis wording without 'on' or 'when' still finds the page (iPhone 2026-12-24)", () => {
+  for (const q of ["Chest pain worse lying flat better sitting forward", "chest pain worse lying down, better leaning forward", "chest pain better on sitting up"]) assert.deepEqual(chat(q), ["acute-pericarditis"], q);
+});
+
+test("HIV with headache and a low CD4, and a likely pelvic infection, find their pages (scenario set 2026-12-24)", () => {
+  assert.deepEqual(chat("HIV patient with headache and fever, CD4 80"), ["cryptococcal-meningitis"]);
+  assert.deepEqual(chat("18F with lower abdominal pain, fever, vaginal discharge"), ["sexually-transmitted-infections"]);
+  for (const q of ["HIV patient with headache, CD4 650", "HIV, CD4 80, headache, hemiparesis, ring enhancing lesion"]) assert.notDeepEqual(chat(q), ["cryptococcal-meningitis"], q);
+  for (const q of ["18F lower abdominal pain, vaginal discharge, UPT positive", "8 yr girl lower abdominal pain, vaginal discharge", "day 5 after delivery, lower abdominal pain, foul discharge, fever"]) assert.notDeepEqual(chat(q), ["sexually-transmitted-infections"], q);
 });

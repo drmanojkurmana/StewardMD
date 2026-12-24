@@ -51,7 +51,7 @@ body.sp-lock { overflow: hidden; }
 /* the module's own name on its homes; its subtitle may take two lines rather than lose the specialty's name */
 .sp-root .sp-mark { font-size: 20px !important; font-weight: 700 !important; letter-spacing: -0.02em !important; }
 .sp-root .sp-hubtitle span { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; }
-.sp-root .sp-lang { flex: 0 0 auto; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--sp-line); background: transparent;
+.sp-root .sp-lang { flex: 0 0 auto; min-width: 48px; min-height: 48px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--sp-line); background: transparent;
   font-size: 15px; font-weight: 600; transition: transform 140ms var(--sp-ease), background-color 160ms ease; }
 .sp-root .sp-lang:active { transform: scale(0.96); }
 .sp-root .dr-clock, .sp-root #mcqClock { flex: 0 0 auto; font-size: 14px; font-weight: 650; color: var(--sp-text); }
@@ -232,8 +232,6 @@ body.sp-lock { overflow: hidden; }
 .sp-root .ln-first .sp-col { padding-top: 8px; }
 .sp-root .ln-h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 4px; text-wrap: balance; }
 .sp-root .ln-sub { margin: 0 0 20px; font-size: 16px; color: var(--sp-mut); }
-.sp-root .ln-langrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 28px; }
-.sp-root .ln-langrow .sp-seg button { padding: 0 18px; }
 .sp-root .ln-lede { font-size: 17px; line-height: 1.5; margin: 0 0 14px; }
 .sp-root .ln-choices { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .sp-root .ln-choice { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; border: 0; border-radius: 16px; background: var(--sp-s1);

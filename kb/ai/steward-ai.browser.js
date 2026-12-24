@@ -162,7 +162,7 @@
   // Derive citable chunks from loaded globals, mirroring kb/tools/build-kb-index.mjs
   // (Harrison enrichment sections + a disease overview). Offline; no 12 MB download.
   function deriveChunks() {
-    var out = [];
+    var out = [], NONE = [];   // one shared empty list, not two per chunk (148k chunks)
     var _cite2 = cite2FlagOn();
     var EN = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId) || {};
     var CORE = (window.KB_CORE && (window.KB_CORE.diseases || window.KB_CORE.byId)) || null;
@@ -173,7 +173,7 @@
       if (!text) return;
       var n = 0; for (var i = out.length - 1; i >= 0 && out[i].diseaseId === id; i--) if (out[i].section === section) n++;
       out.push({ chunkId: id + "#" + section + "#" + (n + 1), diseaseId: id, diseaseName: name, class: cls, system: system,
-        section: section, text: String(text).trim(), source: src, aliases: (SMD_ALIASES[id] || ""), crossLinks: [], drugRefs: [] });
+        section: section, text: String(text).trim(), source: src, aliases: (SMD_ALIASES[id] || ""), crossLinks: NONE, drugRefs: NONE });
     }
     Object.keys(EN).forEach(function (id) {
       // dist KB_ENRICHMENT.byId stores harrison fields FLAT on the entry; raw KB files
@@ -590,7 +590,7 @@
       }).then(function () {
         return !window.KB_RAG ? loadScript("/kb/dist/kb.rag.js?v=gold118-dsh1-dose1") : Promise.resolve();
       }).then(function () {
-        return import("/kb/ai/interface.mjs?v=gold1035-kbgate");
+        return import("/kb/ai/interface.mjs?v=gold1035-kbgate-mem1");
       }).then(function (mod) {
         var CORE = (window.KB_CORE && (window.KB_CORE.diseases || window.KB_CORE.byId)) || [];
         var diseases = {}; (Array.isArray(CORE) ? CORE : Object.values(CORE)).forEach(function (d) { if (d && d.id) diseases[d.id] = d; });
