@@ -2422,6 +2422,8 @@
     // Second shorthand set, 2026-12-24: 25 of 50 reached no page.
     { id: "neonatal-sepsis", k: 1, all: [/\b(?:newborn|neonat\w*|(?:[1-9]|1\d|2[0-8]) ?days?(?:[- ]old)?|[1-3] ?(?:wks?|weeks?)[- ]old)\b/, /\b(?:fever|febrile|lethargic|not feeding|poor feeding|refus\w* feeds?|grunting|cold to touch|temp\w* (?:3[89]|3[0-5]))\b/], not: /\b(?:jaundice|bilirubin|sugar|seiz\w*|fits?|bilious|green)\b/ },
     { id: "fever-in-under-5s", k: 1, all: [/\b(?:[1-9]|[1-5]\d) ?(?:months?|mo)\b|\b(?:4|5|6|7|8) ?(?:wks?|weeks?)\b/, /\bfever\b|\btemp\w* (?:38|39|4\d)/, /\b(?:not feeding|poor feeding|refus\w* feeds?|lethargic|irritable|dull|(?:38|39|40|41)(?:\.\d)?)\b/], not: /\b(?:fits?|seiz\w*|convuls\w*|loose|diarrh\w*|cough|wheez\w*|rash|purpur\w*|neck|ear|urine|jaundice)\b/ },
+    { id: "febrile-seizure-india", k: 1, all: [/\bfever\b|\bfebrile\b/, /\b(?:seizures?|seizing|fits?|fitting|convuls\w*)\b/], not: /\b(?:neck|purpur\w*|petechia\w*|unconscious|bulging|malaria|dravet|epilep\w*|known seizures?|on (?:valproate|levetiracetam|phenytoin|phenobarb\w*)|syndrome|(?:[7-9]|1\d) ?(?:yrs?|years?)|newborn|neonat\w*|\d+ ?days?|[1-5] ?(?:months?|mo)|head injur\w*|\d{2,} ?min\w*)\b/ },
+    { id: "acute-heart-failure", a: 1, all: [/\b(?:breathless\w*|dyspno?ea|sob|short(?:ness)? of breath)\b/, /\b(?:legs?|pedal|ankles?|feet)\b[^.;?]{0,12}\b(?:swell\w*|swollen|o?edema)\b|\b(?:swell\w*|swollen|o?edema)\b[^.;?]{0,12}\b(?:legs?|ankles?|feet)\b/, /\borthopno?ea\b|\bpnd\b|\b(?:can ?no?t|cant|can't|unable to) lie (?:flat|down)\b/], not: /\b(?:one leg|calf|pregnan\w*|post ?partum|frothy urine|creatinine|dialysis)\b/ },
     { id: "intussusception", k: 1, all: [/\b(?:red ?currant|currant|red) jelly\b|\b(?:episod\w*|intermittent|on and off|bouts?) (?:of )?(?:severe )?(?:cry\w*|scream\w*)\b[\s\S]*\b(?:vomit\w*|blood|legs?)\b/] },
     { id: "infantile-pyloric-stenosis", k: 1, all: [/\bprojectile\b/, /\bvomit\w*\b/, /\b(?:[2-9]|1[0-2]) ?(?:wks?|weeks?)\b|\b[123] ?(?:months?|mo)\b/], not: /\b(?:green|bilious|bile|fever|head injury|headache)\b/ },
     { id: "neonatal-resuscitation", k: 1, all: [/\b(?:newborn|just born|at birth|after birth|just delivered)\b/, /\b(?:not cry\w*|did not cry|not breathing|apn(?:o?ea|o?eic)|limp|floppy|gasping|hr (?:<|below|less than) ?(?:60|100))\b/], not: /\b(?:days?|weeks?)[- ]old\b|\bday [2-9]\b/ },
@@ -2450,6 +2452,58 @@
     [/^(?:perianal-abscess-and-fistula|cellulitis-skin-soft-tissue|diabetic-foot-infection)$/, /(?=[\s\S]*\b(?:perine\w*|scrot\w*|perianal|genital\w*)\b)[\s\S]*\b(?:black (?:skin|patch\w*|discolou?ration)|necro\w*|gangren\w*|crepitus|gas in)\b/i, null, "necrotising-soft-tissue-infection"],
     [/^acute-asthma-child$/, /\b(?:[1-9]|1[01])[- ]?(?:months?|mo)\b/i, /\b(?:years?|yrs?|known asthma|asthmatic|months? (?:back|ago)|for \d+ months?)\b/i, "bronchiolitis-india"]
   ];
+  /* "Saanp ne kata, aankh nahi khul rahi", "pnemonia curb 3": 30 of 36 such questions reached no page (2026-12-24). Used only when the words as
+   * typed reach none, and the page's title is shown, so the doctor sees how it was read. */
+  var HINDI_WORD = /\b(?:saa?np|bich?hu|kutt[ae]|billi|bandar|ka+ta?|bukhaa?r|jhatk[ae]|mirgi|da+st|ulti\w*|dard|seene|cha+ti|chhati|pet|sa+r|gal[ae]|kha+nsi|saans|pair|pairo?n|s[ou]+jan|behosh|khoo?n|naak|a+nkhe?n?|la+l|dhu+n?dh?l[ai]|peshaa?b|kamzori|bol|achana?k|ghant[ae]|din|saal|mahin[ae]|hafte|bach?ch?[ae]|jal|liya|keetnashak|kitnashak|jhaag|pasina|thanda|neeche|baad|bahut|zeher|chakkar|peel[ai]|nahi+n?|hai|raha|rahi|rahe|ho|ko|ne|me|mein|se|ka|ki|ke|kya|kitna|gaya|dawa)\b/gi;
+  var HINDI = [
+    [/\bsaa?np (?:ne )?(?:ka+ta?|kaat liya)\b/g, "snake bite"], [/\bbich?hu (?:ne )?(?:ka+ta?|kaat liya)\b/g, "scorpion sting"], [/\b(kutt[ae]|billi|bandar) (?:ne )?(?:ka+ta?|kaat liya)\b/g, function (m, a) { return (/^k/.test(a) ? "dog" : /^bi/.test(a) ? "cat" : "monkey") + " bite"; }],
+    [/\ba+nkhe?n? (?:nahi+n? khul\w*(?: rah\w+)?|khul\w* nahi+n?(?: rah\w+)?|band ho rah\w+)\b/g, "ptosis"], [/\ba+nkhe?n? dhas\w*(?: hu\w+)?\b/g, "sunken eyes"], [/\b(?:bol nahi+n?(?: pa)?(?: rah\w+)?|zuba+n lad\w*(?: rah\w+)?)\b/g, "slurred speech"],
+    [/\bpesha+b nahi+n?(?: aa?| ho)?(?: rah\w+)?\b/g, "unable to pass urine"], [/\bpet (?:phul\w*|phool\w*)\b/g, "distended bladder"], [/\b(?:saans phool\w*|saans lene me (?:dikkat|takleef))(?: rah\w+)?\b/g, "breathless"], [/\blet nahi+n? pa\w*(?: rah\w+)?\b/g, "orthopnoea"],
+    [/\bkhoo?n (?:band nahi+n?(?: ho)?(?: rah\w+)?|rukh? nahi+n?(?: rah\w+)?)\b/g, "bleeding not stopping"], [/\bkhoo?n (?:aa?|nikal|beh)(?: rah\w+)\b/g, "bleeding"], [/\b(?:delivery|bach?ch?[ae] hone) ke ba+d\b/g, "after delivery"], [/\bbahut (?=bleed|khoo?n)/g, "heavy "],
+    [/\b(?:keetnashak|kitnashak|keede ki dawa)\b/g, "organophosphate pesticide"], [/\bmuh se jhaag\b|\bjhaag\b/g, "salivation"], [/\b(?:pi|pee|kha) l\w+\b/g, "ingested"], [/\bzeher\b/g, "poison"], [/\bjal ga\w+\b/g, "burn"], [/\bgal[ae] (?:me |mein )?dard\b/g, "sore throat"], [/\bsa?i?r (?:me |mein )?dard\b/g, "headache"],
+    [/\b(?:seene|cha+ti|chhati) (?:me |mein )?dard\b/g, "chest pain"], [/\bpet (?:me |mein )?(?:right side|dahi\w*(?: taraf)?) (?:neeche )?dard\b/g, "right iliac fossa pain"], [/\bpet (?:me |mein )?dard\b/g, "abdominal pain"], [/\bdhu+n?dh?l[ai](?: dikh\w*)?(?: rah\w+)?\b/g, "blurred vision"],
+    [/\bbukhaa?r\b/g, "fever"], [/\bjhatk[ae]\b|\bmirgi\b/g, "seizure"], [/\bda+st\b/g, "loose stools"], [/\bulti\w*\b/g, "vomiting"], [/\bdard\b/g, "pain"], [/\bkha+nsi\b/g, "cough"], [/\bbehosh\w*\b/g, "unconscious"], [/\bkhoo?n\b/g, "blood"], [/\bnaak (?:se )?/g, "nose "], [/\ba+nkhe?n?\b/g, "eye"], [/\bla+l\b/g, "red"],
+    [/\bs[ou]+jan\b/g, "swelling"], [/\bpairo?n?(?: me| mein)?\b/g, "leg"], [/\bkamzori\b/g, "weakness"], [/\bachana?k\b/g, "sudden"], [/\bpasina\b/g, "sweating"], [/\bthanda\b/g, "cold"], [/\bchakkar\b/g, "vertigo"], [/\bpeel[ai]\b/g, "yellow"], [/\bbach?ch?[ae]\b/g, "child"],
+    [/\b(\d+) saal(?: k[aie])?\b/g, "$1 year old"], [/\b(\d+) mahin[ae](?: k[aie])?\b/g, "$1 month old"], [/\b(\d+) hafte\b/g, "$1 weeks"], [/\b(\d+) din\b/g, "$1 days"], [/\b(\d+) ghant[ae]\b/g, "$1 hours"], [/\bkitna\b/g, "how much"],
+    [/\b(\w+) nahi+n?(?: hai| tha)?\b(?! (?:ja|kam|ruk|thee?k|pa|aa|khul|bol|uth|chal|ho)\w*)/g, "no $1"], [/\b(?:hai|raha|rahi|rahe|ho|ko|ne|me|mein|se|ka|ki|ke|aa|gaya|gayi|hui|hua)\b/g, " "]
+  ];
+  // Short words are fixed from this list only: a rule could turn "lightning strike" into "stroke".
+  var MISSPELT = { strok: "stroke", storke: "stroke", sepis: "sepsis", sepsys: "sepsis", malria: "malaria", maleria: "malaria", asthama: "asthma", astma: "asthma", asthma: "asthma", siezure: "seizure", siezures: "seizures", seizur: "seizure", dengu: "dengue", typoid: "typhoid", tifoid: "typhoid", jaundis: "jaundice", astmatic: "asthmatic", hedache: "headache", vomting: "vomiting", tetnus: "tetanus", rabis: "rabies", diabetc: "diabetic", diabetis: "diabetes", dibetic: "diabetic" };
+  function near1(a, b, max) {   // edit distance, given up past max
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var row = [], i, j, up, d; for (j = 0; j <= b.length; j++) row[j] = j;
+    for (i = 1; i <= a.length; i++) { up = row[0]; row[0] = i; for (j = 1; j <= b.length; j++) { d = Math.min(row[j] + 1, row[j - 1] + 1, up + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); up = row[j]; row[j] = d; } }
+    return row[b.length];
+  }
+  var _illWords = null, _illFor = null;
+  function illWords(protos) {
+    if (_illFor === protos && _illWords) return _illWords; var v = {};
+    protos.forEach(function (p) { [p && p.title].concat(p && p.aliases || []).forEach(function (t) { foldSp(t).split(/[^a-z]+/).forEach(function (w) { if (w.length >= 8) v[w] = 1; }); }); });
+    _illFor = protos; return (_illWords = Object.keys(v));
+  }
+  function readAs(q, protos) {
+    var t = String(q || "").toLowerCase(), hi = t.match(HINDI_WORD) || [];
+    if (hi.length >= 2) HINDI.forEach(function (x) { t = t.replace(x[0], x[1]); });   // one such word can be English ("pet", "sir", "din")
+    t = t.replace(/[a-z]{5,}/g, function (w) {
+      if (Object.prototype.hasOwnProperty.call(MISSPELT, w)) return MISSPELT[w];
+      if (w.length < 8 || isDrugName(w)) return w;
+      var f = foldSp(w), max = f.length >= 10 ? 2 : 1, best = "", bd = max + 1, tie = false, L0 = illWords(protos);
+      if (L0.indexOf(f) >= 0) return w;
+      for (var i = 0; i < L0.length; i++) { if (L0[i].charAt(0) !== f.charAt(0)) continue; var d = near1(f, L0[i], max); if (d < bd) { bd = d; best = L0[i]; tie = false; } else if (d === bd && d <= max) tie = true; }
+      // "Endometrium" is not a misspelt "endometrioma": a word with a proper medical ending keeps it.
+      var end = /(?:ium|omas?|osis|itis|emia|uria|pathy|algia|tomy|plasty|scopy|gram|al|ic|ous)$/.exec(f);
+      return best && !tie && !(end && best.slice(-end[0].length) !== end[0]) ? best : w;
+    }).replace(/\s+/g, " ").trim();
+    return t === String(q || "").toLowerCase().replace(/\s+/g, " ").trim() ? "" : t;
+  }
+  /* The question as the page search should read it: unchanged whenever its own words already reach a page. */
+  function readable(pkg, protos) {
+    var q = String(pkg && (pkg.asked || pkg.question) || ""), t, two;
+    if (!q || q.length > 300 || ((pkg && pkg.history) || []).length || !protos || !protos.length || chatProtocol(pkg, protos)) return pkg;
+    t = readAs(q, protos); if (!t) return pkg;
+    two = Object.assign({}, pkg, { question: t, asked: t, typed: q });
+    return chatProtocol(two, protos) ? two : pkg;
+  }
   function bedsideClue(q, child) {
     q = String(q || "").toLowerCase(); var said = q.replace(/\b(?:no|not|without|denies|nil)\b(?! (?:able|pass\w*|stopping|breath\w*|contract\w*|air|eating|cry\w*|cried|feed\w*|moving))[^.,;?]*/g, " ");
     var hit = BEDSIDE.filter(function (b) { return !(b.a && child) && !(b.k && !child) && b.all.every(function (r) { return r.test(said); }) && !(b.not && b.not.test(q)); });
@@ -3580,7 +3634,7 @@
     // One option per line: flattened options ("A) x B) y") scored 45% against 55% laid out (Mac, 85 bank MCQs).
     if (mo) { var mq = mcqLayout(pkg.question, mo); if (mq !== pkg.question) { var mp = {}, mpk; for (mpk in pkg) mp[mpk] = pkg[mpk]; mp.question = mq; pkg = mp; } }
     if (mo) return answerOnce(pkg, mopts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
-    return drugSafety(pkg, opts).then(function (s) {
+    return loadProtocols().catch(function () { return []; }).then(function (L0) { if (!(opts && (opts.mode || opts.systemOverride))) pkg = readable(pkg, L0); return drugSafety(pkg, opts); }).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
     }).then(function (s) {
@@ -6020,7 +6074,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

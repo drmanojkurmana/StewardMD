@@ -130,3 +130,47 @@ test("their look-alikes stay where they were", () => {
 test("black skin at the perineum opens the necrotising infection page, not a lecture on abscesses", async () => {
   assert.match(await ask("perianal abscess fever diabetic black skin perineum"), /^\*\*From the StewardMD protocol: Necrotising soft tissue infection/);
 });
+
+// Hinglish and misspelt questions: 30 of 36 reached no page (2026-12-24). They are read again in plain English only when the typed words reach none.
+const read = (q) => L.readable({ question: q, asked: q, history: [] }, P);
+test("a Hinglish or misspelt question finds its page", () => {
+  for (const [id, q] of [
+    ["snakebite-envenomation", "saanp ne kata, aankh nahi khul rahi"],
+    ["rabies-post-exposure-prophylaxis", "kutte ne kata khoon aa raha"],
+    ["febrile-seizure-india", "baccha 2 saal ka bukhar jhatke aa rahe"],
+    ["postpartum-haemorrhage", "delivery ke baad bahut bleeding ho rahi"],
+    ["organophosphate-poisoning", "keetnashak pi liya, muh se jhaag, pasina"],
+    ["scorpion-sting", "bichhu ne kata baccha pasina thanda"],
+    ["paediatric-dehydration-diarrhoea-india", "dast ulti 1 saal ka baccha aankhe dhasi hui"],
+    ["acute-heart-failure", "saans phool rahi, pair me sujan, let nahi pata"],
+    ["acute-ischaemic-stroke", "achanak right side kamzori, bol nahi pa raha 1 ghanta"],
+    ["acute-pharyngitis", "gala dard bukhar 3 din"],
+    ["acute-appendicitis", "pet me right side neeche dard ulti 20m"],
+    ["burns-initial-management", "jal gaya 30%, 60 kg fluid kitna"],
+    ["acute-urinary-retention", "peshab nahi aa raha 70 saal pet phula"],
+    ["epistaxis", "naak se khoon band nahi ho raha"],
+    ["hypertensive-emergency", "bp 210/120 sir dard ulti dhundhla"],
+    ["status-epilepticus", "siezure since 10 min adult"],
+    ["anaphylaxis", "anaphylaxsis after ceftriaxone inj"],
+    ["diabetic-ketoacidosis", "diabetc ketoacidosis k 3.0"],
+    ["hyperkalaemia", "hyperkalmia ecg changes"],
+    ["community-acquired-pneumonia", "pnemonia curb 3 which abx"],
+    ["acute-ischaemic-stroke", "strok 2 hrs thrombolysis dose"],
+    ["acute-asthma-adult", "asthama attack spo2 85"],
+    ["pulmonary-embolism", "pulmnary embolism hypotension"],
+    ["acute-bacterial-meningitis", "meningitys empirical treatment"],
+    ["malaria", "malria falciparum severe"],
+    ["pre-eclampsia-eclampsia", "pre eclamsia bp 170/110"],
+    ["status-epilepticus", "status epileptcus second line"],
+    ["sepsis-septic-shock", "sepis lactate 5"],
+    ["hypoglycaemia", "hypoglycmia unconscious"]]) assert.equal((L.chatProtocol(read(q), P) || {}).id, id, q);
+});
+test("ordinary words are never rewritten, and nahi means no", () => {
+  for (const q of ["lightning strike, unconscious", "pet scan shows node, sir please advise", "tell me a joke", "sepsis lactate 5", "stroke 2 hrs thrombolysis dose", "hypenatremia plan", "endometrium thickness 14 mm postmenopausal", "chronic bronchitic with fever"]) assert.equal(read(q).typed, undefined, q);
+  assert.notEqual((L.chatProtocol(read("bukhar nahi hai, baccha 2 saal ka, jhatke aa rahe"), P) || {}).id, "febrile-seizure-india");
+  assert.equal(page("Child with known Dravet syndrome, febrile seizure hua. Phenytoin de dun?"), "", "sodium channel blockers can worsen Dravet; the simple febrile seizure page does not say so");
+  assert.notEqual((L.chatProtocol(read("dard nahi ja raha, pair me sujan"), P) || {}).id, "acute-heart-failure");
+});
+test("a Hinglish emergency opens the page's first steps", async () => {
+  assert.match(await ask("saanp ne kata, aankh nahi khul rahi"), /antivenom \(ASV\)/);
+});
