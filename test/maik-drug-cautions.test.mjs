@@ -68,3 +68,11 @@ test("tamponade, urinary retention, aspirin-sensitive asthma and theophylline ar
   for (const f of ["/interaction-rules.js", "/interactions.js"]) new Function("window", readFileSync(at(f), "utf8"))(window);
   assert.match(await safe("COPD on theophylline, ciprofloxacin add karun?"), /Theophylline \+ Ciprofloxacin \(major interaction\)/);
 });
+test("third 30 fresh questions, 2026-12-24: the page or the monograph answers first", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const [q, re] of [["myasthenia crisis, magnesium sulphate IV?", /^\*\*Avoid IV magnesium in myasthenia/], ["68F on digoxin, K 2.9, furosemide continue?", /^\*\*Low potassium makes digoxin toxicity more likely/], ["acute angle closure glaucoma, atropine drops?", /^\*\*No atropine or other dilating drops/],
+    ["kawasaki day 6, wait for echo before IVIG?", /^\*\*Do not wait for the echo/], ["paracetamol overdose 10 hrs ago, wait for level before NAC?", /^\*\*Do not wait for the level/], ["organophosphate poisoning, atropine stop once pupils dilate?", /^\*\*Do not stop atropine/], ["wernicke suspected alcoholic, dextrose first?", /^\*\*Give thiamine before or with dextrose/]]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [["on digoxin, K 4.2, furosemide continue?", /Low potassium/], ["on digoxin, K 3.9, furosemide?", /Low potassium/], ["open angle glaucoma, dilate for fundus?", /No atropine/], ["paracetamol overdose 2 hours ago, NAC before level?", /Do not wait for the level/], ["kawasaki follow up echo when?", /Do not wait/]]) assert.doesNotMatch(await ask(q), re, q);
+  assert.match(await safe("child 3 yr fever, nimesulide de dun?"), /Nimesulide is contraindicated in:\*\* Children under 12 years/);
+  assert.doesNotMatch(await safe("child 14 yr fever, nimesulide?"), /under 12/);
+});

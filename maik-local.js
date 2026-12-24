@@ -2764,7 +2764,7 @@
    * was answered "considered safe" while the app's drug page carried a boxed warning (2026-12-24). */
   var _cautP = null, _conds = [];
   function loadCautions() {
-    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=3").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
+    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=4").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
     return _cautP;
   }
   function cautionKey(n) { return String(n || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/(\S+\s+)(?:sodium|potassium|hydrochloride|hcl|sulfate|sulphate|acetate|citrate|maleate|mesylate|tartrate|succinate|phosphate|bromide|chloride|besylate|calcium|magnesium|medoxomil|cilexetil|axetil)\b/g, "$1").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -2792,6 +2792,8 @@
     if (!C || !_conds.length) return [];
     var t = (q + " . " + before).replace(/\b(?:no|denies|without|not|nil|ruled out|h\/o no)\b[^.,;?]*/gi, " "), out = [];
     t += /\bbp\D{0,6}(?:[4-8]\d) ?\/|\bsbp\D{0,6}(?:[4-8]\d)\b/i.test(t) ? " hypotension " : ""; t += /\b(?:k|k\+|potassium)\s*(?:of|is|was|=|:)?\s*(?:6(?:\.\d)?|[7-9](?:\.\d)?)\b/i.test(t) ? " hyperkalaemia " : "";
+    // "Child 3 yr fever, nimesulide?" (2026-12-24): the monograph says never under 12.
+    var yr = /\b(\d{1,2}) ?(?:y\b|yrs?\b|years?\b|yo\b|y\/o)/i.exec(q); if (yr ? +yr[1] < 12 : /\b\d{1,2} ?(?:months?|mths?|weeks?)[- ]old\b|\b(?:infant|neonate|newborn|toddler)\b/i.test(q)) t += " children under 12 years ";
     now.forEach(function (n) {
       var c = C[cautionKey(n.g)] || C[cautionKey(n.n)], names = foldSp(n.g + " " + n.n);
       ((c && c.c) || []).forEach(function (x) {
@@ -2863,7 +2865,9 @@
     var no = /\b(?:avoid\w*|stop\w*|contraindicat\w*|not|never|risk\w*|toxic\w*|instead|worsen\w*|rais\w*|increas\w*|unsafe|interact\w*|monitor\w*|hold|withh\w*)\b/i, ok = /\b(?:safe|appropriate|adequate|acceptable|suitable|reasonable|no (?:significant )?interactions?)\b/i, fine = /\b(?:is|are) (?:generally |considered |relatively )?(?:safe|appropriate|adequate|acceptable|suitable|reasonable)\b/i;
     // "They are not contraindicated together" and a dose row for the drug stood under the block that forbids it (Mac replay 2026-12-19).
     var clash = /\b(?:not contraindicated|no (?:known )?contraindications?|(?:considered |generally |is )?compatible with (?:breast ?-?feeding|lactation|pregnancy))\b/i, against = /\b(?:avoid\w*|stop|contraindicat\w*|do not|never|hold|withhold)\b/i;
-    return String(text).split("\n").filter(function (ln) { return !clash.test(ln) && !(name.test(ln.replace(/-/g, "")) && DOSE_IN_TEXT.test(ln) && !against.test(ln)) && !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
+    // "Dose: 15-60 mg as needed" stood under "codeine: not recommended in breastfeeding" (2026-12-24): a dose row without a drug name is that drug's.
+    var bare = /^\W*(?:dos(?:e|es|age)|max\w*|usual|adults?|cough|pain|loading|maintenance|frequency)\b[^:]{0,25}:/i;
+    return String(text).split("\n").filter(function (ln) { return !clash.test(ln) && !(bare.test(ln) && !drugNames(ln).length && (DOSE_IN_TEXT.test(ln) || /:\W*$/.test(ln))) && !(name.test(ln.replace(/-/g, "")) && DOSE_IN_TEXT.test(ln) && !against.test(ln)) && !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
       .replace(/^(?:#+ .*|\*\*[^*\n]+\*\*:?)\s*\n+(?=#+ |$)/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   }
   /* -> Promise<passage[]>, never rejects. */
@@ -3344,6 +3348,21 @@
       say: "**No sublingual nifedipine: the fall in BP is unpredictable.**", from: [["hypertensive-emergency", /^do not give sublingual/i], ["hypertensive-emergency", /^rest in a quiet room/i], ["hypertensive-emergency", /^restart or intensify oral/i]] },
     // The model's own answers to these, read through the whole app, were wrong (2026-12-24): "Yes" to steroids before the biopsy, to injecting at the nerve, to steroids in mild pneumonia.
     // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
+    // The third 30, 2026-12-24: magnesium in a myasthenic crisis was answered as eclampsia treatment.
+    { now: /\bmyasthen\w*/i, all: /\b(?:magnesium|mgso4|mag sulph\w*)\b/i, not: /\b(?:eclampsia|level|low magnesium|hypomagn\w*|lambert|eaton)\b/i,
+      say: "**Avoid IV magnesium in myasthenia: only if absolutely necessary, with close observation.**", from: [["myasthenic-crisis", /^avoid: telithromycin.*iv magnesium only if absolutely necessary/i]] },
+    { now: /\b(?:digoxin|lanoxin)\b/i, all: /^(?=[\s\S]*\b(?:furosemide|frusemide|lasix|torsemide|thiazides?|hydrochlorothiazide|hctz|chlorthalidone|metolazone|diuretics?)\b)(?=[\s\S]*(?:\b(?:k\+?|potassium)\s*(?:of|is|was|=|:)?\s*(?:[12](?:\.\d+)?|3(?:\.[0-4]\d*)?)(?![\d.])|\bhypokal|\blow potassium))/i,
+      say: "**Low potassium makes digoxin toxicity more likely. Check potassium, magnesium, kidney function and the digoxin level before more loop or thiazide diuretic.**", from: [["digoxin-toxicity", /can occur at lower levels with hypokalaemia/i]] },
+    { now: /\b(?:angle[- ]closure|closed[- ]angle|narrow[- ]angle)\b/i, all: /\b(?:atropine|homatropine|cyclopentolate|tropicamide|phenylephrine|mydriatic\w*|dilating|dilate|ipratropium)\b/i,
+      say: "**No atropine or other dilating drops in angle closure: they can bring on an attack.**", from: [["acute-angle-closure-glaucoma", /^precipitants: dim light, dilating drops/i]] },
+    { now: /\bkawasaki\b/i, all: /^(?=[\s\S]*\becho\w*)(?=[\s\S]*\b(?:wait\w*|before|after|until|first|delay)\b)/i,
+      say: "**Do not wait for the echo. If the clinical criteria are met, start IVIG and aspirin now.**", from: [["kawasaki-disease", /^do not wait for periungual peeling.*echocardiogram to start ivig/i]], kid: 1 },
+    { now: /\b(?:paracetamol|acetaminophen|pcm|crocin|dolo)\b/i, and: /\b(?:overdose|od|poison\w*|ingest\w*|tablets?)\b/i, all: /^(?=[\s\S]*\b(?:wait\w*|level|before)\b)(?=[\s\S]*\b(?:8|9|1\d|2[0-3]) ?(?:hrs?|hours?|h)\b)(?=[\s\S]*\b(?:nac|acetyl ?cysteine|antidote)\b)/i,
+      say: "**Do not wait for the level. At 8 hours or more after a potentially toxic dose, start acetylcysteine now.**", from: [["paracetamol-overdose", /^start acetylcysteine immediately, without waiting for the level/i]], kid: 1 },
+    { now: /\b(?:organophosph\w*|op poison\w*|opc)\b/i, all: /^(?=[\s\S]*\batropin\w*)(?=[\s\S]*\bpupils?\b)/i,
+      say: "**Do not stop atropine for dilated pupils while the chest is still wet. Titrate to a clear chest.**", from: [["organophosphate-poisoning", /^stopping atropine because of tachycardia or dilated pupils/i], ["organophosphate-poisoning", /^atropinisation targets:/i]], kid: 1 },
+    { now: /\b(?:wernicke\w*|alcoholi\w*|alcohol (?:withdrawal|dependen\w*|use))\b/i, all: /\b(?:dextrose|glucose|d ?25|d ?50|d ?10)\b[\s\S]*\b(?:first|before|or)\b|\bthiamine\b[\s\S]*\b(?:dextrose|glucose)\b/i,
+      say: "**Give thiamine before or with dextrose. Never delay glucose for hypoglycaemia.**", from: [["alcohol-withdrawal", /^thiamine and glucose can be given in any order or together/i]] },
     { now: /\btamponade\b/i, all: /\b(?:furosemide|frusemide|lasix|torsemide|diuretics?|nitrates?|gtn|ntg|nitroglycerin\w*|vasodilators?)\b/i, not: /\b(?:uterine|balloon|bakri|oesophageal|esophageal|variceal)\b/i,
       say: "**No diuretics or vasodilators in cardiac tamponade. It needs urgent echo-guided pericardiocentesis.**", from: [["acute-pericarditis", /^tamponade \(hypotension.*avoid diuretics and vasodilators/i]] },
     { now: /\b(?:amitriptyline|tryptomer)\b/i, all: /\b(?:urinary retention|retention of urine|glaucoma)\b/i,
