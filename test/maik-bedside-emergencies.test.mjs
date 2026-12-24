@@ -67,3 +67,66 @@ test("these open on the page's own first steps, without the model", async () => 
   assert.match(await ask("stab chest tracheal shift absent breath sounds"), /Tension pneumothorax[^\n]*decompress before imaging/);
   assert.match(await ask("68M tearing chest pain, ECG looks ischaemic. Thrombolyse now?"), /^\*\*No\. Do not give it until aortic dissection is excluded/);
 });
+
+// Second set: 25 of 50 reached no page and four reached the wrong one (amlodipine overdose, cola urine, black perineum, a wheezy baby).
+test("the second shorthand set finds its pages, and the four wrong pages are corrected", () => {
+  for (const [id, q] of [
+    ["fever-in-under-5s", "3 month baby fever 39 poor feeding"],
+    ["intussusception", "8 month old crying episodes currant jelly stool"],
+    ["infantile-pyloric-stenosis", "5 week baby projectile vomiting after feeds"],
+    ["neonatal-resuscitation", "newborn not crying at birth"],
+    ["meningitis-in-children", "child rash purpura fever drowsy"],
+    ["nephrotic-syndrome-in-children", "6 yr old face swelling frothy urine"],
+    ["post-streptococcal-glomerulonephritis", "10 yr boy cola urine puffy face after sore throat"],
+    ["bronchiolitis-india", "baby 9 months cough wheeze spo2 88"],
+    ["corrosive-ingestion", "drank bleach"],
+    ["beta-blocker-and-calcium-blocker-overdose", "took 20 amlodipine tablets, hr 40 bp 70/40"],
+    ["paraquat-poisoning", "paraquat ingestion"],
+    ["methanol-poisoning", "methanol drinking blurred vision"],
+    ["carbon-monoxide-poisoning", "carbon monoxide gas geyser found unconscious"],
+    ["poisoning-general-approach", "sleeping tablets overdose gcs 6"],
+    ["ectopic-pregnancy", "9 weeks pregnant severe one sided pain bleeding"],
+    ["placenta-praevia-and-abruption", "36 weeks painless bleeding"],
+    ["preterm-labour", "32 weeks leaking fluid pv"],
+    ["necrotising-soft-tissue-infection", "perianal abscess fever diabetic black skin perineum"],
+    ["acute-compartment-syndrome", "leg pain out of proportion after cast tight"],
+    ["hip-fracture", "hip pain elderly fall leg short externally rotated"],
+    ["sudden-loss-of-vision", "flashes floaters curtain vision"],
+    ["sudden-loss-of-vision", "70f sudden painless loss of vision one eye"],
+    ["epistaxis", "nose bleeding not stopping 65m on bp meds"],
+    ["bppv-vertigo", "vertigo on turning in bed few seconds"],
+    ["thyroid-storm", "thyroid swelling fever hr 160 agitated"],
+    ["febrile-neutropenia", "wbc 200 fever neutropenia after chemo"],
+    ["neonatal-sepsis", "5 day old baby not feeding, lethargic"]]) assert.equal(page(q), id, q);
+});
+test("their look-alikes stay where they were", () => {
+  for (const [id, q] of [
+    ["bronchiolitis-india", "6 yr old known asthma for 9 months, wheeze spo2 88"],
+    ["bronchiolitis-india", "3 yr old cough wheeze spo2 88"],
+    ["beta-blocker-and-calcium-blocker-overdose", "70m on atenolol 50 mg, hr 40 bp 90/60"],
+    ["beta-blocker-and-calcium-blocker-overdose", "took his morning metoprolol, hr 42, dizzy"],
+    ["post-streptococcal-glomerulonephritis", "sore throat fever 8 yr, no dark urine"],
+    ["post-streptococcal-glomerulonephritis", "19m cola urine 2d after sore throat, creatinine rising fast"],
+    ["post-streptococcal-glomerulonephritis", "9 yr boy cola urine 2 days after sore throat"],
+    ["necrotising-soft-tissue-infection", "perianal abscess, pain and fever"],
+    ["carbon-monoxide-poisoning", "paracetamol overdose activated charcoal dose, found drowsy"],
+    ["placenta-praevia-and-abruption", "32 weeks pregnant gum bleeding, platelets 40000"],
+    ["preterm-labour", "back pain 30 weeks after fracture"],
+    ["sudden-loss-of-vision", "bp 220/130 sudden blurred vision headache"],
+    ["epistaxis", "dengue platelets 12000 nose bleed"],
+    ["bppv-vertigo", "vertigo, slurred speech, turning in bed for seconds"],
+    ["febrile-neutropenia", "breast cancer on chemo, fever, wbc 9000"],
+    ["thyroid-storm", "thyroid swelling no fever hr 80"],
+    ["infantile-pyloric-stenosis", "3 week baby projectile green vomiting"],
+    ["meningitis-in-children", "dengue child fever petechiae vomiting"],
+    ["hip-fracture", "fell, wrist pain, short finger"],
+    ["ectopic-pregnancy", "9 weeks pregnant, live fetus on scan, severe one sided pain"],
+    ["fever-in-under-5s", "2 yr old fever fit lasted 3 min"],
+    ["neonatal-sepsis", "5 day old bilirubin 18 not feeding"],
+    ["corrosive-ingestion", "tranexamic acid tablets swallowed"],
+    ["methanol-poisoning", "local alcohol hand rub for scrub"],
+    ["acute-compartment-syndrome", "cellulitis leg, pain out of proportion, bullae, crepitus after tight bandage fracture"]]) assert.notEqual(page(q), id, q);
+});
+test("black skin at the perineum opens the necrotising infection page, not a lecture on abscesses", async () => {
+  assert.match(await ask("perianal abscess fever diabetic black skin perineum"), /^\*\*From the StewardMD protocol: Necrotising soft tissue infection/);
+});

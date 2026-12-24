@@ -948,7 +948,7 @@
   var PATIENT_Q = /\b\d{1,3} ?(?:y|yrs?|years?|m|f|male|female|months?|kg)\b|\b(?:pt|patient|he|she|his|him|her|bp|hr|rr|spo2|rbs|grbs|gcs|abg|ph|upt|usg|ecg)\b/i;
   // These words only come from a patient in front of the doctor, even with no age, sex or reading typed.
   var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis|acute-variceal-bleeding|hepatic-encephalopathy|bells-palsy|adrenal-crisis|cauda-equina-syndrome|nste-acs|spontaneous-pneumothorax|malaria|deep-vein-thrombosis|acute-bacterial-meningitis|acute-ischaemic-stroke|acute-urinary-retention|paracetamol-overdose|scabies|migraine-prevention|upper-gi-bleeding-nonvariceal|acne-vulgaris|dyslipidaemia-management-india|lactational-mastitis|painful-diabetic-neuropathy)$/;
-  function presents(q) { return PRESENTS.test(labProtocolId(q)) || !!bedsideClue(q, isChildQ(q)); }   // a listed emergency opens the page's own steps, not an "Overview"
+  function presents(q) { return PRESENTS.test(labProtocolId(q)) || !!bedsideClue(q, isChildQ(q)) || PAGE_SWAP.some(function (x) { return x[1].test(q) && !(x[2] && x[2].test(q)) && (!x[4] || isChildQ(q)); }); }   // a listed emergency opens the page's own steps, not an "Overview"
   function newIll(q) { return NEW_ILL.test(q) || (presents(q) && !DOSE_ASK_Q.test(q)); }
   function bedside(pkg, g) {
     var h = (pkg && pkg.history) || [], q = String(pkg && pkg.question || "");
@@ -2219,6 +2219,8 @@
     // Joint pains moving from one to another after a sore throat is rheumatic fever, which has no protocol here.
     if (p && p.id === "acute-pharyngitis" && chain.some(function (t) { return /\b(?:joints?|knees?|arthritis|chorea|murmur)\b/i.test(t.replace(RULED_OUT, " ")); })) p = null;
     if (!p && chain.length === 1 && !child && OPD_BP.test(q) && BP_ASK.test(q) && !BP_ILL.test(q.replace(RULED_OUT, " ")) && !PREG_Q.test(q)) { p = byId("hypertension-management-india"); locked = true; }
+    // The right words on the wrong page (second shorthand set, 2026-12-24): 20 amlodipine tablets got the slow-pulse page, cola urine after a sore throat the throat page.
+    if (p) { var saidAll = chain.join(" . ").replace(RULED_OUT, " "), go = PAGE_SWAP.filter(function (x) { return x[0].test(p.id) && x[1].test(saidAll) && !(x[2] && x[2].test(saidAll)) && (child || !x[4]); })[0], np = go && byId(go[3]); if (np) { p = np; locked = true; } }
     for (i = 0; i < chain.length && !p; i++) { p = fits(byId(bedsideClue(chain[i], child))); if (p) locked = true; }
     for (i = 0; i < chain.length && !p; i++) if (_near[chain[i]]) { p = fits(byId(_near[chain[i]])); if (p) fromNear = true; }
     // Clear meaning winner beside a keyword pick becomes a second page instead of being ignored.
@@ -2397,7 +2399,7 @@
     return bestS >= 2.5 ? best : null;
   }
   /* Emergencies typed as findings that reached no page (shorthand set, 2026-12-24: 20 of 45). Read only when nothing else matched, so it never
-   * overrides a page. Each needs findings that point one way; the look-alikes are ruled out. Clinical sign-off pending. a = adults only. */
+   * overrides a page. Each needs findings that point one way; the look-alikes are ruled out. Clinical sign-off pending. a = adults only, k = children only. */
   var BEDSIDE = [
     { id: "acute-aortic-syndrome", a: 1, all: [/\b(?:chest|back|interscapular)\b/, /\b(?:tearing|ripping)\b|\bbp (?:diff\w*|unequal|different)\b[^.?]{0,14}\barms?\b|\b(?:unequal|different) (?:bp|pulses?)\b/] },
     { id: "acute-ischaemic-stroke", a: 1, all: [/\b(?:slur\w*|speech|aphasi\w*|(?:face|facial|mouth) (?:droop\w*|deviat\w*))\b/, /\b(?:right|left)\b[^.,;?]{0,14}\bweak\w*|\bweak\w*\b[^.,;?]{0,10}\b(?:right|left)\b/, /\b\d{1,3} ?(?:min\w*|hrs?|hours?|h)\b|\bsudden\w*\b/], not: /\b(?:recovered|resolved|normal now|bleed\w*|ha?emorrhag\w*|seiz\w*|fits?|fell|injur\w*|sugar|weeks?|months?|years? (?:back|ago))\b/ },
@@ -2417,11 +2419,40 @@
     { id: "trauma-primary-survey", all: [/\b(?:stab\w*|rta|accident|trauma|gun ?shot|fall|fell|crush\w*)\b/, /\bchest\b/, /\btrache\w* (?:shift\w*|deviat\w*)|\b(?:absent|reduced|no|decreased) (?:breath sounds?|air entry)\b/] },
     { id: "abdominal-trauma", all: [/\b(?:rta|accident|blunt trauma|steering|run over|fell|fall|stab\w*|gun ?shot|kick\w*)\b/, /\babd\w*\b/, /\b(?:distended|distension|rigid\w*|guarding|tender\w*|bp ?[4-8]\d ?\/|free fluid|efast|fast (?:pos\w*|\+))\b/], not: /\bpregnan\w*\b/ },
     { id: "sjs-ten", all: [/\b(?:blister\w*|peel\w*|skin (?:loss|slough\w*|detach\w*)|bullae)\b/, /\b(?:mucos\w*|lips?|oral|mouth|eyes?|genital\w*)\b/, /\b(?:carbamazepine|phenytoin|lamotrigine|phenobarb\w*|allopurinol|sulfa\w*|co-?trimoxazole|septran|nevirapine|nsaids?|(?:new|started) (?:drug|medicine|tablet)|drug (?:rash|reaction))\b/] },
+    // Second shorthand set, 2026-12-24: 25 of 50 reached no page.
+    { id: "neonatal-sepsis", k: 1, all: [/\b(?:newborn|neonat\w*|(?:[1-9]|1\d|2[0-8]) ?days?(?:[- ]old)?|[1-3] ?(?:wks?|weeks?)[- ]old)\b/, /\b(?:fever|febrile|lethargic|not feeding|poor feeding|refus\w* feeds?|grunting|cold to touch|temp\w* (?:3[89]|3[0-5]))\b/], not: /\b(?:jaundice|bilirubin|sugar|seiz\w*|fits?|bilious|green)\b/ },
+    { id: "fever-in-under-5s", k: 1, all: [/\b(?:[1-9]|[1-5]\d) ?(?:months?|mo)\b|\b(?:4|5|6|7|8) ?(?:wks?|weeks?)\b/, /\bfever\b|\btemp\w* (?:38|39|4\d)/, /\b(?:not feeding|poor feeding|refus\w* feeds?|lethargic|irritable|dull|(?:38|39|40|41)(?:\.\d)?)\b/], not: /\b(?:fits?|seiz\w*|convuls\w*|loose|diarrh\w*|cough|wheez\w*|rash|purpur\w*|neck|ear|urine|jaundice)\b/ },
+    { id: "intussusception", k: 1, all: [/\b(?:red ?currant|currant|red) jelly\b|\b(?:episod\w*|intermittent|on and off|bouts?) (?:of )?(?:severe )?(?:cry\w*|scream\w*)\b[\s\S]*\b(?:vomit\w*|blood|legs?)\b/] },
+    { id: "infantile-pyloric-stenosis", k: 1, all: [/\bprojectile\b/, /\bvomit\w*\b/, /\b(?:[2-9]|1[0-2]) ?(?:wks?|weeks?)\b|\b[123] ?(?:months?|mo)\b/], not: /\b(?:green|bilious|bile|fever|head injury|headache)\b/ },
+    { id: "neonatal-resuscitation", k: 1, all: [/\b(?:newborn|just born|at birth|after birth|just delivered)\b/, /\b(?:not cry\w*|did not cry|not breathing|apn(?:o?ea|o?eic)|limp|floppy|gasping|hr (?:<|below|less than) ?(?:60|100))\b/], not: /\b(?:days?|weeks?)[- ]old\b|\bday [2-9]\b/ },
+    { id: "meningitis-in-children", k: 1, all: [/\b(?:purpur\w*|petechia\w*|non-? ?blanch\w*)\b/, /\bfever\b/, /\b(?:drows\w*|letharg\w*|neck (?:stiff\w*|rigid\w*)|stiff neck|irritable|toxic|shock|vomit\w*)\b/], not: /\b(?:dengue|platelets? \d|eschar)\b/ },
+    { id: "nephrotic-syndrome-in-children", k: 1, all: [/\b(?:frothy|foamy) urine\b|\bproteinuria\b|\burine (?:protein|albumin) ?[34]\+/, /\b(?:swell\w*|swollen|puff\w*|o?edema)\b/], not: /\b(?:cola|dark|smoky|red urine|blood|ha?ematuria|sore throat)\b/ },
+    { id: "corrosive-ingestion", all: [/\b(?:bleach|harpic|toilet cleaner|drain cleaner|caustic\w*|lye|(?:toilet|sulph?uric|sulfuric|hydrochloric|nitric|acetic|battery) acid)\b/, /\b(?:drank|drunk|drink\w*|swallow\w*|ingest\w*|consum\w*)\b/] },
+    { id: "paraquat-poisoning", all: [/\b(?:paraquat|gramoxone)\b/] },
+    { id: "methanol-poisoning", a: 1, all: [/\b(?:methanol|methyl alcohol)\b|\b(?:spurious|illicit|country|local) (?:liquor|alcohol)\b[\s\S]*\b(?:vision|blurr\w*|blind\w*|acidosis)\b/] },
+    { id: "carbon-monoxide-poisoning", all: [/\bcarbon monoxide\b|\b(?:geyser|generator|coal|charcoal|angeethi|angithi|sigri)\b[\s\S]*\b(?:unconscious|found|drows\w*|headache|collaps\w*|gcs)\b/], not: /\bactivated charcoal\b/ },
+    { id: "poisoning-general-approach", a: 1, all: [/\b(?:sleeping|unknown|multiple|many|handful of) (?:tablets?|pills?|medicines?)\b/, /\b(?:overdos\w*|gcs ?(?:[3-9]|1[0-3])|unconscious|unresponsive|coma\w*|took|consum\w*|ingest\w*)\b/], not: /\bpupils?\b/ },
+    { id: "ectopic-pregnancy", a: 1, all: [/\b(?:[4-9]|1[0-2]) ?(?:wks?|weeks?)\b[\s\S]*\bpregnan\w*|\bupt (?:pos\w*|\+)|\b(?:[4-9]|1[0-2]) ?(?:wks?|weeks?) (?:amenorrh\w*|poa|pog)\b/, /\b(?:one[- ]sided|unilateral|iliac|adnexal|shoulder[- ]?tip|lower abd\w*|severe)\b[^.?]{0,20}\bpain\b/], not: /\b(?:intra-?uterine|live (?:fetus|foetus|embryo)|fhr|cardiac activity)\b/ },
+    { id: "placenta-praevia-and-abruption", a: 1, all: [/\b(?:2[4-9]|3\d|4[0-2]) ?(?:wks?|weeks?)\b/, /\bbleed\w*\b/], not: /\b(?:nose|gum|rectal|pr bleed\w*|vomit\w* blood|after delivery|post ?partum|delivered|platelets?|show)\b/ },
+    { id: "preterm-labour", a: 1, all: [/\b(?:2[4-9]|3[0-6]) ?(?:wks?|weeks?)\b/, /\bleak\w*\b|\bwaters? (?:broke\w*|gone)\b|\bmembranes? ruptured\b|\bpprom\b|\b(?:labou?r pains?|contractions?)\b/], not: /\bbleed\w*\b/ },
+    { id: "acute-compartment-syndrome", all: [/\bpain\w*\b/, /\bout of proportion\b|\bpassive (?:stretch|movement)\b/, /\b(?:cast|plaster|pop|slab|fracture|crush\w*|tight|tourniquet)\b/], not: /\b(?:bullae|crepitus|skin (?:black|necrosis)|fasciitis)\b/ },
+    { id: "hip-fracture", a: 1, all: [/\b(?:fall|fell|slipped)\b/, /\b(?:hip|leg|limb|groin)\b/, /\bshort\w*\b[^.?]{0,20}\bextern\w*|\bextern\w*\b[^.?]{0,20}\bshort\w*|\bextern\w* rotat\w*/] },
+    { id: "sudden-loss-of-vision", a: 1, all: [/\bsudden\w*\b[^.?]{0,30}\b(?:vision|sight)\b|\bcurtain\b|\bflashes\b[^.?]{0,16}\bfloaters?\b/, /\b(?:vision|sight|eyes?|floaters?)\b/], not: /\b(?:halos?|haloes|painful|red eye|migraine|trauma|injur\w*|methanol|bp ?(?:1[89]|2\d)\d|weak\w*|headache)\b/ },
+    { id: "epistaxis", a: 1, all: [/\bnose ?bleed\w*\b|\bbleed\w* (?:from )?(?:the )?nose\b|\bnasal bleed\w*\b/], not: /\b(?:injur\w*|trauma|accident|fracture|platelets?|dengue|snake)\b/ },
+    { id: "bppv-vertigo", a: 1, all: [/\b(?:vertigo|giddi\w*|spinning|dizz\w*)\b/, /\b(?:turn\w*|roll\w*|lying down|getting up)\b[^.?]{0,14}\bbed\b|\blooking up\b/, /\b(?:seconds?|secs?|brief\w*|< ?1 ?min\w*)\b/], not: /\b(?:hearing|deaf\w*|tinnitus|diplopia|slurr\w*|weak\w*|headache)\b/ },
+    { id: "thyroid-storm", a: 1, all: [/\b(?:thyroid|goit(?:re|er)|graves|hyperthyroid\w*|thyrotoxi\w*)\b/, /\b(?:fever|febrile|temp\w* (?:39|4\d))\b/, /\b(?:hr|pulse|heart rate) ?(?:is |of )?(?:1[3-9]\d|2\d\d)\b|\bagitat\w*|\bdeliri\w*|\bconfus\w*/], not: /\bhypothyroid\w*\b/ },
+    { id: "febrile-neutropenia", a: 1, all: [/\b(?:chemo\w*|leuka?emia|lymphoma)\b/, /\b(?:fever|febrile|temp\w* (?:38|39|4\d))\b/, /\bneutrop\w*|\banc ?(?:of |is |<)? ?[0-4]?\d{1,2}\b|\b(?:wbc|tlc|counts?) ?(?:of |is |<)? ?[1-9]\d{2}\b(?!\d|,)/] },
     { id: "self-harm-and-suicide-risk", all: [/\bsuicidal\b|\bwants? to (?:die|end (?:his|her) life|kill (?:him|her)self)\b/], not: /\b(?:tablets?|consum\w*|ingest\w*|poison\w*|overdos\w*|hanging|hanged|drank|swallow\w*|cut)\b/ }
   ];
+  var PAGE_SWAP = [   // [page picked, findings that move it, unless, page to use, 1 = children only]
+    [/^(?:bradycardia-with-pulse|tachycardia-with-pulse|hypertension-)/, /(?=[\s\S]*\b(?:amlodipine|verapamil|diltiazem|nifedipine|cilnidipine|\w+olol)\b)[\s\S]*\b(?:overdos\w*|consumed|ingested|swallowed|(?:took|taken) (?:[1-9]\d|a strip|whole strip))\b/i, null, "beta-blocker-and-calcium-blocker-overdose"],
+    [/^acute-pharyngitis$/, /\b(?:cola|smoky|tea|coke)[- ]?(?:colou?red )?(?:urine)\b|\bha?ematuria\b|\b(?:cola|smoky|dark|red) urine\b/i, /\b[1-5] ?(?:d|days?) (?:after|of|since)\b/i, "post-streptococcal-glomerulonephritis", 1],   // children; within days of the sore throat it is IgA nephropathy, not this
+    [/^(?:perianal-abscess-and-fistula|cellulitis-skin-soft-tissue|diabetic-foot-infection)$/, /(?=[\s\S]*\b(?:perine\w*|scrot\w*|perianal|genital\w*)\b)[\s\S]*\b(?:black (?:skin|patch\w*|discolou?ration)|necro\w*|gangren\w*|crepitus|gas in)\b/i, null, "necrotising-soft-tissue-infection"],
+    [/^acute-asthma-child$/, /\b(?:[1-9]|1[01])[- ]?(?:months?|mo)\b/i, /\b(?:years?|yrs?|known asthma|asthmatic|months? (?:back|ago)|for \d+ months?)\b/i, "bronchiolitis-india"]
+  ];
   function bedsideClue(q, child) {
-    q = String(q || "").toLowerCase(); var said = q.replace(/\b(?:no|not|without|denies|nil)\b(?! (?:able|pass\w*|stopping|breath\w*|contract\w*|air|eating))[^.,;?]*/g, " ");
-    var hit = BEDSIDE.filter(function (b) { return !(b.a && child) && b.all.every(function (r) { return r.test(said); }) && !(b.not && b.not.test(q)); });
+    q = String(q || "").toLowerCase(); var said = q.replace(/\b(?:no|not|without|denies|nil)\b(?! (?:able|pass\w*|stopping|breath\w*|contract\w*|air|eating|cry\w*|cried|feed\w*|moving))[^.,;?]*/g, " ");
+    var hit = BEDSIDE.filter(function (b) { return !(b.a && child) && !(b.k && !child) && b.all.every(function (r) { return r.test(said); }) && !(b.not && b.not.test(q)); });
     return hit.length === 1 ? hit[0].id : "";   // two pages fit: the words do not decide
   }
   /* DRUG EVIDENCE (2026-10-02). A drug question with no router disease ("paracetamol dose for a 12 kg
