@@ -538,3 +538,12 @@ test("past entries: capped at 50, newest first, short link id only", () => {
   assert.equal(list[0].linkShort, "abcdef");
   assert.equal(E.shortLinkId(null), "");
 });
+
+test("voice logging accepts complete event calls and rejects discussion", () => {
+  const parse = Live._engine.voiceEvent;
+  for (const call of ["Epi", "Adrenaline given.", "E. P. I.", "log adrenalin", "EPINEPHRINE!"]) assert.equal(parse(call), "Epinephrine");
+  assert.equal(parse("shock!"), "Shock delivered");
+  assert.equal(parse("Cordarone"), "Amiodarone");
+  assert.equal(parse("lignocaine administered"), "Lidocaine");
+  for (const call of ["no shock", "do not give epi", "epinephrine due", "shock advised", "give amiodarone", "epi?", "epi and lido", "norepinephrine", ""]) assert.equal(parse(call), null);
+});

@@ -1,0 +1,170 @@
+{
+ "id": "ne1-cortex-or-capsule",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Uneven weakness with aphasia, neglect or field loss: cortex. Equal and pure: capsule."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Cortex or capsule?",
+  "hi": "Cortex या capsule?"
+ },
+ "idea": {
+  "en": "Both weaken the opposite side. The cortex adds something: language, neglect or vision. The capsule adds nothing.",
+  "hi": "दोनों उल्टी ओर कमज़ोरी देते हैं। Cortex कुछ और जोड़ता है: भाषा, neglect या दृष्टि। Capsule कुछ नहीं जोड़ता।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-cortex-or-capsule.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Side view of the left half of the brain with the area of the upper division of the middle cerebral artery marked red.",
+   "hi": "दिमाग के बाएँ भाग का बगल से दृश्य, middle cerebral artery की ऊपरी शाखा का क्षेत्र लाल।"
+  },
+  "caption": {
+   "en": "The upper division of the left middle cerebral artery: face, arm and speech.",
+   "hi": "बाईं middle cerebral artery की ऊपरी शाखा: चेहरा, हाथ और बोली।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.34,
+    "y": 0.4,
+    "label": {
+     "en": "Face, arm and speech area",
+     "hi": "चेहरा, हाथ और बोली का क्षेत्र"
+    },
+    "note": {
+     "en": "Weak face and arm, leg less so. On the left, broken speech as well.",
+     "hi": "चेहरा और हाथ कमज़ोर, पैर कम। बाईं ओर हो तो बोली भी टूटी।"
+    }
+   },
+   {
+    "x": 0.45,
+    "y": 0.16,
+    "label": {
+     "en": "Leg area",
+     "hi": "पैर का क्षेत्र"
+    },
+    "note": {
+     "en": "On the inner surface, fed by the anterior cerebral artery. The leg alone is weak.",
+     "hi": "भीतरी सतह पर, anterior cerebral artery से खून। केवल पैर कमज़ोर।"
+    }
+   },
+   {
+    "x": 0.86,
+    "y": 0.46,
+    "label": {
+     "en": "Vision area",
+     "hi": "दृष्टि का क्षेत्र"
+    },
+    "note": {
+     "en": "Loss of the opposite half of vision in both eyes.",
+     "hi": "दोनों आँखों में उल्टी आधी दृष्टि का नुकसान।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "The motor cortex is spread out like a map: leg on the inner surface, then arm, then face down the side. One artery rarely covers all of it.",
+    "hi": "Motor cortex नक्शे की तरह फैला है: पैर भीतरी सतह पर, फिर हाथ, फिर नीचे चेहरा। एक धमनी शायद ही पूरा ढकती है।"
+   },
+   {
+    "en": "So a cortical stroke is uneven. The arm is worse than the leg, or the leg is weak alone.",
+    "hi": "इसलिए cortex का स्ट्रोक असमान होता है। हाथ पैर से ज़्यादा कमज़ोर, या केवल पैर कमज़ोर।"
+   },
+   {
+    "en": "In the capsule the whole map is squeezed into a strip about as wide as a pencil. Everything is hit equally.",
+    "hi": "Capsule में पूरा नक्शा पेंसिल जितनी चौड़ी पट्टी में सिमट जाता है। सब पर बराबर असर होता है।"
+   }
+  ],
+  "analogy": {
+   "en": "The cortex is a city, and the capsule is the one bridge out of it.",
+   "hi": "Cortex शहर है, और capsule उससे निकलने वाला एक पुल।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Look for neglect in every left-sided weakness. The patient will not tell you about it.",
+   "hi": "हर बाईं ओर की कमज़ोरी में neglect खोजें। मरीज़ खुद नहीं बताएगा।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Solve patients 1 and 2 in the Lesion Lab one after the other.",
+   "hi": "लीज़न लैब में मरीज़ 1 और 2 एक के बाद एक हल करें।"
+  }
+ ],
+ "remember": {
+  "en": "Uneven weakness with aphasia, neglect or field loss: cortex. Equal and pure: capsule.",
+  "hi": "Aphasia, neglect या दृष्टि के नुकसान के साथ असमान कमज़ोरी: cortex। बराबर और अकेली: capsule।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Equal weakness of the left face, arm and leg. Normal language, vision and feeling. Where?",
+    "hi": "बाएँ चेहरे, हाथ और पैर में बराबर कमज़ोरी। भाषा, दृष्टि और संवेदना सामान्य। कहाँ?"
+   },
+   "o": [
+    {
+     "en": "Right capsule",
+     "hi": "दायाँ capsule"
+    },
+    {
+     "en": "Right middle cerebral artery, upper division",
+     "hi": "दाईं middle cerebral artery, ऊपरी शाखा"
+    },
+    {
+     "en": "Right thalamus",
+     "hi": "दायाँ thalamus"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Equal and pure weakness is the pattern of the capsule.",
+    "hi": "बराबर और अकेली कमज़ोरी capsule का नमूना है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Only the right leg is weak after a stroke. Which artery?",
+    "hi": "स्ट्रोक के बाद केवल दायाँ पैर कमज़ोर है। कौन सी धमनी?"
+   },
+   "o": [
+    {
+     "en": "Left posterior cerebral",
+     "hi": "बाईं posterior cerebral"
+    },
+    {
+     "en": "Left anterior cerebral",
+     "hi": "बाईं anterior cerebral"
+    },
+    {
+     "en": "Right anterior cerebral",
+     "hi": "दाईं anterior cerebral"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The leg area is on the inner surface of the opposite hemisphere.",
+    "hi": "पैर का क्षेत्र उल्टे hemisphere की भीतरी सतह पर है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK556132/",
+  "Anterior Cerebral Artery Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537333/",
+  "Lacunar Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK563216/"
+ ]
+}

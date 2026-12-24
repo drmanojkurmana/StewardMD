@@ -1,0 +1,252 @@
+{
+  "id": "en4-rhinosinusitis-polyps",
+  "unit": "en4",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "EPOS 2020 cardinal symptoms (2 or more, including blockage or discharge) and 12-week CRS threshold",
+      "AAO-HNS 2025 adult ABRS watchful waiting option and amoxicillin / amoxicillin-clavulanate 5 to 7 days",
+      "Samter triad (asthma, nasal polyps, NSAID sensitivity) and bilateral ethmoidal vs unilateral antrochoanal polyp contrast"
+    ]
+  },
+  "competencies": ["EN1.2", "EN4.27", "EN4.32"],
+  "title": {
+    "en": "Rhinosinusitis and nasal polyps",
+    "hi": "राइनोसाइनोसाइटिस और नेज़ल पॉलिप्स"
+  },
+  "idea": {
+    "en": "Most acute rhinosinusitis is viral and settles without antibiotics. Suspect bacterial disease at 10 days or with [[en4-double-worsening]], and check for polyps when symptoms last 12 weeks or more.",
+    "hi": "ज़्यादातर एक्यूट राइनोसाइनोसाइटिस वायरल होता है और बिना एंटीबायोटिक ठीक हो जाता है। 10 दिन बाद या [[en4-double-worsening]] होने पर बैक्टीरियल मानें, और 12 हफ़्ते से ज़्यादा रहने पर पॉलिप्स जाँचें।"
+  },
+  "see": {
+    "img": "learn/media/en4-rhinosinusitis-polyps.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Sagittal cross section of the lateral nasal wall showing smooth pale oedematous nasal polyps hanging down from the ethmoid sinus and middle meatus above the inferior turbinate.",
+      "hi": "बग़ल की नाक दीवार का सैजिटल चित्र जिसमें इंफीरियर टर्बिनेट के ऊपर एथमॉइड साइनस और मिडिल मीएटस से लटकते चिकने, हल्के फूले नेज़ल पॉलिप्स दिख रहे हैं।"
+    },
+    "caption": {
+      "en": "Ethmoidal polyps arise from inflamed ethmoid mucosa and prolapse into the middle meatus.",
+      "hi": "एथमॉइडल पॉलिप्स सूजी एथमॉइड झिल्ली से निकलकर मिडिल मीएटस में लटकते हैं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.53,
+        "y": 0.36,
+        "label": {
+          "en": "Ethmoid sinus",
+          "hi": "एथमॉइड साइनस (ethmoid sinus)"
+        },
+        "note": {
+          "en": "Common origin of multiple bilateral grape-like polyps in adult chronic rhinosinusitis.",
+          "hi": "वयस्क क्रोनिक राइनोसाइनोसाइटिस में दोनों तरफ़ के अंगूर जैसे बहु-पॉलिप्स का आम स्थान।"
+        }
+      },
+      {
+        "x": 0.52,
+        "y": 0.47,
+        "label": {
+          "en": "Middle meatus",
+          "hi": "मिडिल मीएटस (middle meatus)"
+        },
+        "note": {
+          "en": "Blocked drainage channel causes mucus stasis, secondary infection and loss of smell.",
+          "hi": "बंद निकासी रास्ता बलगम जमाव, संक्रमण और गंध कम होने का कारण बनता है।"
+        }
+      },
+      {
+        "x": 0.44,
+        "y": 0.55,
+        "label": {
+          "en": "Oedematous nasal polyp",
+          "hi": "सूजा नेज़ल पॉलिप"
+        },
+        "note": {
+          "en": "Pale, glistening, mobile and painless to gentle probing; unlike a firm bleeding tumour or red turbinate.",
+          "hi": "हल्का, चमकदार, हिलने वाला और छूने पर दर्दरहित; सख़्त खून बहने वाले ट्यूमर या लाल टर्बिनेट से अलग।"
+        }
+      },
+      {
+        "x": 0.58,
+        "y": 0.62,
+        "label": {
+          "en": "Inferior turbinate",
+          "hi": "इंफीरियर टर्बिनेट"
+        },
+        "note": {
+          "en": "Pink, sensitive and shrinks with decongestant spray; never confuse it with a polyp.",
+          "hi": "गुलाबी, संवेदनशील और डीकन्जेस्टेंट स्प्रे से सिकुड़ता है; इसे पॉलिप न समझें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Diagnosis needs at least two cardinal symptoms, one of which must be nasal blockage or discharge (anterior or posterior); the other two are facial pain-pressure and reduced or lost smell.",
+        "hi": "निदान के लिए कम से कम 2 मुख्य लक्षण चाहिए, जिनमें से एक बंद नाक या स्राव होना ज़रूरी है; बाकी 2 चेहरे में दर्द-दबाव और गंध घटना हैं।"
+      },
+      {
+        "en": "Acute rhinosinusitis lasts under 12 weeks (typically up to 4 weeks in primary care wording). Most cases are viral and improve within 10 days.",
+        "hi": "एक्यूट राइनोसाइनोसाइटिस 12 हफ़्ते से कम चलता है। ज़्यादातर मामले वायरल होते हैं और 10 दिन के अंदर बेहतर होने लगते हैं।"
+      },
+      {
+        "en": "Presume acute bacterial rhinosinusitis (ABRS) when symptoms last 10 days or more without improvement, show [[en4-double-worsening]], or start severely (fever 39 C or higher with purulent discharge for 3 to 4 days).",
+        "hi": "10 दिन या ज़्यादा बिना सुधार, [[en4-double-worsening]] होने, या शुरुआत से तेज़ बुख़ार (39 C या ज़्यादा) के साथ 3 से 4 दिन पस वाला स्राव होने पर बैक्टीरियल साइनोसाइटिस मानें।"
+      },
+      {
+        "en": "Do not order sinus X-rays or CT in uncomplicated acute sinusitis. Offer analgesics, saline irrigation and intranasal steroid (for example mometasone 200 micrograms twice daily for 14 days when symptoms reach 10 days).",
+        "hi": "साधारण एक्यूट साइनोसाइटिस में साइनस एक्स-रे या CT न कराएँ। दर्द निवारक, सेलाइन धुलाई और नेज़ल स्टेरॉयड (जैसे 10 दिन होने पर mometasone 200 mcg दिन में दो बार 14 दिन) दें।"
+      },
+      {
+        "en": "For uncomplicated ABRS, watchful waiting is reasonable if follow-up is assured. If an antibiotic is used, give amoxicillin 500 mg three times daily (or 875 mg twice daily) or amoxicillin-clavulanate 500/125 mg three times daily for 5 to 7 days; use doxycycline 100 mg twice daily in penicillin allergy (avoid in pregnancy).",
+        "hi": "साधारण ABRS में फ़ॉलो-अप तय हो तो निगरानी कर सकते हैं। एंटीबायोटिक ज़रूरी हो तो amoxicillin 500 mg दिन में तीन बार (या 875 mg दो बार) या amoxicillin-clavulanate 500/125 mg दिन में तीन बार 5 से 7 दिन; पेनिसिलिन एलर्जी में doxycycline 100 mg दो बार (गर्भावस्था में नहीं) दें।"
+      },
+      {
+        "en": "Chronic rhinosinusitis (CRS) lasts 12 weeks or longer, confirmed by endoscopy or CT. Treat with saline rinses and daily intranasal steroids; consider endoscopic sinus surgery (FESS) when medical therapy fails.",
+        "hi": "क्रोनिक राइनोसाइनोसाइटिस (CRS) 12 हफ़्ते या ज़्यादा चलता है, जिसकी पुष्टि एंडोस्कोपी या CT से होती है। इलाज में सेलाइन धुलाई और रोज़ाना नेज़ल स्टेरॉयड दें; सुधार न होने पर एंडोस्कोपिक साइनस सर्जरी (FESS) सोचें।"
+      },
+      {
+        "en": "Compare the two classic polyps: ethmoidal polyps are bilateral and multiple in adults (linked with asthma and NSAID sensitivity in Samter's triad), while an antrochoanal polyp is single and unilateral in children or young adults, growing from the maxillary antrum back to the choana.",
+        "hi": "दोनों आम पॉलिप्स में फ़र्क समझें: एथमॉइडल पॉलिप्स वयस्कों में दोनों ओर कई होते हैं (सैमटर ट्रायड में दमा और NSAID संवेदनशीलता से जुड़े), जबकि एंट्रोकोएनाल पॉलिप बच्चों या युवाओं में एक तरफ़ अकेला होता है और मैक्सिलरी साइनस से पीछे कोएना तक जाता है।"
+      }
+    ],
+    "analogy": {
+      "en": "Coloured mucus alone is just white cells arriving during a cold, not proof of bacteria; timing and double worsening tell the true story.",
+      "hi": "सिर्फ़ पीला-हरा स्राव जुकाम में आई श्वेत कोशिकाएँ है, बैक्टीरिया का सबूत नहीं; समय और डबल वर्सनिंग असली कहानी बताते हैं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Probing a polyp gently: soft, pale, mobile and insensitive to touch, unlike a red sensitive inferior turbinate.",
+      "hi": "हल्के प्रोब से जाँचने पर पॉलिप मुलायम, हल्का, हिलने वाला और सुन्न लगता है, लाल संवेदनशील इंफीरियर टर्बिनेट से अलग।"
+    },
+    {
+      "en": "Unilateral fleshy or friable polypoid mass in an adult needs biopsy or CT/MRI before removal to exclude inverted papilloma or malignancy.",
+      "hi": "वयस्क में एक तरफ़ का मांसल या नाज़ुक पॉलिप जैसा द्रव्यमान इनवर्टेड पैपिलोमा या कैंसर बाहर करने के लिए CT/MRI और बायोप्सी माँगता है।"
+    },
+    {
+      "en": "Unilateral maxillary sinusitis with foul pus should prompt checking the upper molar teeth for an odontogenic source.",
+      "hi": "एक तरफ़ बदबूदार पस वाला मैक्सिलरी साइनोसाइटिस हो तो ऊपरी दाढ़ में दाँतों के संक्रमण की जाँच करें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Compare a coronal CT of chronic rhinosinusitis with a normal scan in radiology, tracing the [[en4-omc]] on both sides.",
+      "hi": "रेडियोलॉजी में सामान्य स्कैन के साथ क्रोनिक साइनोसाइटिस का कोरोनल CT देखकर दोनों तरफ़ [[en4-omc]] पहचानें।"
+    },
+    {
+      "en": "Practise explaining to a patient why a 4-day cold with green mucus does not need an antibiotic.",
+      "hi": "मरीज़ को यह समझाना सीखें कि हरे बलगम वाले 4 दिन के जुकाम में एंटीबायोटिक क्यों नहीं चाहिए।"
+    }
+  ],
+  "remember": {
+    "en": "Acute bacterial sinusitis = 10 days or double worsening (not coloured mucus on day 4); CRS = 12 weeks or more; ethmoidal polyps are bilateral, antrochoanal is unilateral.",
+    "hi": "एक्यूट बैक्टीरियल साइनोसाइटिस = 10 दिन या डबल वर्सनिंग (चौथे दिन का रंगीन बलगम नहीं); CRS = 12 हफ़्ते या अधिक; एथमॉइडल पॉलिप दोनों ओर, एंट्रोकोएनाल एक ओर।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 30-year-old has 5 days of blocked nose and thick yellow mucus without severe fever, improving slightly today. Best next step?",
+        "hi": "30 वर्षीय व्यक्ति को 5 दिन से बंद नाक और गाढ़ा पीला स्राव है, तेज़ बुख़ार नहीं, और आज थोड़ा सुधार है। अगला सही कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Give amoxicillin for 7 days",
+          "hi": "7 दिन amoxicillin दें"
+        },
+        {
+          "en": "Saline rinse and analgesics",
+          "hi": "सेलाइन धुलाई और दर्द निवारक"
+        },
+        {
+          "en": "Order plain Waters X-ray",
+          "hi": "सादा वाटर्स एक्स-रे कराएँ"
+        },
+        {
+          "en": "Give macrolide antibiotic",
+          "hi": "मैक्रोलाइड एंटीबायोटिक दें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "At 5 days with mild improvement, this is viral rhinosinusitis; supportive care is right. Amoxicillin is premature because ABRS criteria (10 days, double worsening or severe onset) are not met.",
+        "hi": "5 दिन में हल्के सुधार के साथ यह वायरल राइनोसाइनोसाइटिस है; केवल सहायक इलाज सही है। Amoxicillin जल्दी होगी क्योंकि बैक्टीरियल मानदंड पूरे नहीं हुए हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which feature best fits an antrochoanal polyp rather than ethmoidal polyps?",
+        "hi": "कौन सी बात एथमॉइडल पॉलिप्स की बजाय एंट्रोकोएनाल पॉलिप से सबसे ज़्यादा मेल खाती है?"
+      },
+      "o": [
+        {
+          "en": "Multiple pale bilateral sacs",
+          "hi": "दोनों ओर कई हल्की थैलियाँ"
+        },
+        {
+          "en": "Strong link with NSAID allergy",
+          "hi": "NSAID एलर्जी से गहरा जुड़ाव"
+        },
+        {
+          "en": "Single mass reaching choana",
+          "hi": "कोएना तक जाता अकेला द्रव्यमान"
+        },
+        {
+          "en": "Commonly seen in older adults",
+          "hi": "अक्सर बुज़ुर्गों में मिलता है"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Antrochoanal polyps are usually unilateral, solitary, seen in children or young adults and extend back to the choana. NSAID sensitivity with bilateral polyps points to Samter's triad (ethmoidal polyps).",
+        "hi": "एंट्रोकोएनाल पॉलिप ज़्यादातर बच्चों या युवाओं में एक तरफ़ अकेला होता है और पीछे कोएना तक जाता है। दोनों ओर पॉलिप्स के साथ NSAID एलर्जी सैमटर ट्रायड (एथमॉइडल) दिखाती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which symptom duration defines chronic rhinosinusitis?",
+        "hi": "कितनी अवधि के लक्षण क्रोनिक राइनोसाइनोसाइटिस की परिभाषा हैं?"
+      },
+      "o": [
+        {
+          "en": "At least 4 consecutive weeks",
+          "hi": "कम से कम 4 लगातार हफ़्ते"
+        },
+        {
+          "en": "At least 6 consecutive weeks",
+          "hi": "कम से कम 6 लगातार हफ़्ते"
+        },
+        {
+          "en": "At least 8 consecutive weeks",
+          "hi": "कम से कम 8 लगातार हफ़्ते"
+        },
+        {
+          "en": "At least 12 consecutive weeks",
+          "hi": "कम से कम 12 लगातार हफ़्ते"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Chronic rhinosinusitis requires 12 consecutive weeks or more of symptoms plus endoscopic or CT evidence. Four to eight weeks is still acute under EPOS 2020 (AAO-HNS classifies 4 to 12 weeks as subacute).",
+        "hi": "क्रोनिक राइनोसाइनोसाइटिस के लिए 12 या ज़्यादा लगातार हफ़्तों के लक्षण और एंडोस्कोपी या CT प्रमाण चाहिए। EPOS 2020 में 4 से 8 हफ़्ते अभी भी एक्यूट में आते हैं (AAO-HNS 4 से 12 हफ़्ते को सबएक्यूट मानता है)।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "nose-sinuses"
+  },
+  "glossary": [
+    "en4-double-worsening",
+    "en4-omc"
+  ],
+  "sources": [
+    "Fokkens WJ, Lund VJ, Hopkins C, et al. European Position Paper on Rhinosinusitis and Nasal Polyps 2020 (EPOS 2020). Rhinology 2020;58(Suppl S29):1-464.",
+    "StewardMD protocol kb/clinical-protocols/acute-rhinosinusitis.json (AAO-HNSF 2025, IDSA 2012, NICE NG79 2017).",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat, 8th edition: Nasal polyps."
+  ]
+}

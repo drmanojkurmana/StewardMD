@@ -110,7 +110,8 @@ ok(/KEEP_SHORT/.test(iface) && /"mi"/.test(iface) && /"af"/.test(iface) && /KEEP
 ok(/heart attack/.test(src) && /loose motion/.test(src), "SMD_ALIASES add lay terms (heart attack, loose motions)");
 ok(/aliasHit/.test(src) && /nameToksAll \|\| nameHit \|\| aliasHit/.test(src), "gate confidence is name/alias-aware (no lone body-cov)");
 ok(/C_DIFF\s*:/.test(src) && /clostridium/.test(src) && /pseudomembranous/.test(src), "SMD_ALIASES has C_DIFF (clostridium/cdiff/pseudomembranous)");
-ok(/toks: tokenize\([^)]*c\.aliases/.test(iface), "aliases are retrievable — folded into the lexical toks bag (not just nameToks)");
+const aliasAi = createStewardAI({ index: { chunks: [{ chunkId: "x#1", diseaseId: "x", diseaseName: "Some name", section: "management", text: "Body text.", aliases: "aliasword" }] } });
+ok((aliasAi.retrieve("aliasword", 1)[0] || {}).diseaseId === "x", "aliases are retrievable — folded into the lexical toks bag (not just nameToks)");
 const reasoning = fs.readFileSync(join(ROOT, "reasoning.js"), "utf8");
 ok(/research:\s*function[\s\S]{0,2600}?raceTimeout\(/.test(reasoning), "web research is timeout-bounded (raceTimeout) so the spinner can't hang forever");
 ok(/function fuzzyResolve/.test(src) && /fuzzyResolve\(distinctive\)/.test(src) && /function editWithin/.test(src), "instant nearest-KB resolver present (fuzzy/typo tolerance) on the miss path");

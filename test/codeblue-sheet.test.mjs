@@ -149,7 +149,8 @@ function mockJS(calls) {
       splitTextToSize: (t) => String(t).split("\n"),
       text: (t, x, y) => calls.text.push(String(t)),
       output: () => new Uint8Array([37, 80, 68, 70]).buffer,
-      getNumberOfPages: () => 1
+      addPage: () => { calls.pages = (calls.pages || 1) + 1; },
+      getNumberOfPages: () => calls.pages || 1
     };
   };
 }
@@ -169,13 +170,13 @@ test("PDF builder returns bytes from the mock and stays on one page", () => {
   assert.ok(all.includes(S.CLINICAL_DISCLAIMER.slice(0, 20)), all);
 });
 
-test("long timelines truncate to one page with a pointer to the phone log", () => {
+test("long timelines paginate without dropping events", () => {
   const calls = { text: [], fonts: [], sizes: [] };
   const evs = [];
   for (let i = 0; i < 300; i++) evs.push({ id: "e" + i, elapsed: i * 5, kind: "note", label: "Note number " + i });
   const out = S.buildPdfBytes(S.parsePayload(v2(evs, { durationSeconds: 1500 })), mockJS(calls));
-  assert.equal(out.pages, 1);
-  assert.ok(calls.text.join("\n").includes("further events (see phone log)"));
+  assert.ok(out.pages > 1);
+  assert.ok(calls.text.join("\n").includes("Note number 299"));
 });
 
 test("PDF builder throws a catchable error with no engine", () => {

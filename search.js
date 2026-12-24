@@ -82,7 +82,7 @@
     kxlearn: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab learn quiz",
     thorex: "chest xray cxr radiograph", sknx: "skin derm lesion rash dermatology",
     clinix: "learning students clinical skills viva osce practice exam", ophthalmos: "ophthalmos ophthalmology eye ophthal", tokos: "tokos obgyn obg obstetrics gynaecology gynecology",
-    narke: "narke anaesthesia anesthesia anaesthetica ventilator lab airway", endolab: "endovision endoscopy scope", prep: "prepnucleus mcq neet pg exam practice", surgx: "surgery surgical notes procedures protocols",
+    neuron: "neuron neurology lesion lab brain spinal cord stroke localisation localization cranial nerve reflex", otos: "otos ent ear nose throat otology audiogram hearing tuning fork tympanogram vertigo bppv epley otoscope laryngoscopy larynx", narke: "narke anaesthesia anesthesia anaesthetica ventilator lab airway", endolab: "endovision endoscopy scope", prep: "prepnucleus mcq neet pg exam practice", surgx: "surgery surgical notes procedures protocols",
     pglog: "logbook nmc pg residents e-logbook", followcare: "follow up discharge recovery",
     maitri: "maitri patient companion", queue: "opd queue token clinic outpatient",
     oncohome: "oncology cancer oncqis chemo", oncotree: "oncology tree staging",

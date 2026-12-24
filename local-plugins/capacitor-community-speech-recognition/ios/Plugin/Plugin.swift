@@ -113,6 +113,9 @@ public class SpeechRecognition: CAPPlugin, CAPBridgedPlugin {
             }
 
             self.recognitionRequest = SFSpeechAudioBufferRecognitionRequest()
+            if let hints = call.getArray("commandHints", String.self) {
+                self.recognitionRequest?.contextualStrings = hints
+            }
             self.recognitionRequest?.shouldReportPartialResults = partialResults
             self.recognitionRequest?.requiresOnDeviceRecognition = onDeviceActive
             self.notifyListeners("recognitionMode", data: [
@@ -146,7 +149,7 @@ public class SpeechRecognition: CAPPlugin, CAPBridgedPlugin {
 
                     if partialResults {
                         self.notifyListeners("partialResults", data: ["matches": resultArray])
-                    } else {
+                    } else if result!.isFinal || call.getArray("commandHints", String.self) == nil {
                         call.resolve([
                             "matches": resultArray
                         ])

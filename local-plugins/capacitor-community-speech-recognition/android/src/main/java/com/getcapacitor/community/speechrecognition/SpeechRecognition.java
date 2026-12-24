@@ -54,6 +54,7 @@ public class SpeechRecognition extends Plugin implements Constants {
     // we keep the session alive by re-arming the recognizer on each endpoint,
     // accumulating text across utterances, and only finalizing when the JS
     // side explicitly calls stop().
+    private boolean commandMode = false;
     private boolean streaming = false; // true while a continuous dictation is active
     private boolean userStopped = false; // set by stop(): suppress further auto-restarts
     private Intent activeIntent = null; // recognizer config, reused on every restart
@@ -95,6 +96,7 @@ public class SpeechRecognition extends Plugin implements Constants {
         boolean onDev = onDeviceSupported();
         JSObject result = new JSObject();
         result.put("available", isSpeechRecognitionAvailable() || onDev);
+        result.put("commandFinal", true);
         result.put("onDevice", onDev);
         result.put("onDeviceHow", onDev ? "createOnDeviceSpeechRecognizer" : (Build.VERSION.SDK_INT < 31 ? "needs Android 12" : "not installed on this phone"));
         String lang = call.getString("language", null);
@@ -309,11 +311,21 @@ public class SpeechRecognition extends Plugin implements Constants {
         intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, maxResults);
         intent.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, bridge.getActivity().getPackageName());
         intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, partialResults);
-        intent.putExtra("android.speech.extra.DICTATION_MODE", partialResults);
-        // Added to prevent early timeout
-        intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 5000L);
-        intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L);
-        intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L);
+        JSArray hints = call.getArray("commandHints");
+        this.commandMode = hints != null && hints.length() > 0 && partialResults;
+        if (commandMode) {
+            if (Build.VERSION.SDK_INT >= 33) {
+                ArrayList<String> words = new ArrayList<>();
+                for (int i = 0; i < hints.length(); i++) words.add(hints.optString(i));
+                intent.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, words);
+            }
+        } else {
+            intent.putExtra("android.speech.extra.DICTATION_MODE", partialResults);
+            // Added to prevent early timeout
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 5000L);
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L);
+            intent.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L);
+        }
 
         if (prompt != null) {
             intent.putExtra(RecognizerIntent.EXTRA_PROMPT, prompt);
@@ -570,12 +582,19 @@ public class SpeechRecognition extends Plugin implements Constants {
             if (SpeechRecognition.this.streaming) {
                 String finalText = (matches != null && !matches.isEmpty()) ? matches.get(0) : "";
                 if (finalText != null && !finalText.isEmpty()) {
-                    if (SpeechRecognition.this.accumulated.length() > 0) {
-                        SpeechRecognition.this.accumulated.append(" ");
+                    if (commandMode) {
+                        JSObject event = new JSObject();
+                        event.put("commandFinal", true);
+                        event.put("matches", new JSArray(matches));
+                        SpeechRecognition.this.notifyListeners("partialResults", event);
+                    } else {
+                        if (SpeechRecognition.this.accumulated.length() > 0) {
+                            SpeechRecognition.this.accumulated.append(" ");
+                        }
+                        SpeechRecognition.this.accumulated.append(finalText);
                     }
-                    SpeechRecognition.this.accumulated.append(finalText);
                 }
-                SpeechRecognition.this.emitTranscript("");
+                if (!commandMode) SpeechRecognition.this.emitTranscript("");
                 if (SpeechRecognition.this.userStopped) {
                     SpeechRecognition.this.emitStopped();
                 } else {
@@ -604,7 +623,7 @@ public class SpeechRecognition extends Plugin implements Constants {
 
             if (SpeechRecognition.this.streaming) {
                 // Emit finalized text + this segment's live partial as one transcript.
-                SpeechRecognition.this.emitTranscript(matches.get(0));
+                if (!commandMode) SpeechRecognition.this.emitTranscript(matches.get(0));
                 return;
             }
 

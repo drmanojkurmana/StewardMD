@@ -1,0 +1,269 @@
+{
+  "id": "enr1-canal-variants-bppv",
+  "unit": "enr1",
+  "level": "resident",
+  "minutes": 9,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Barany Society / ICVD 2015 BPPV criteria (von Brevern et al., J Vestib Res 2015)",
+      "Horizontal geotropic affected side = stronger roll nystagmus; apogeotropic = weaker roll nystagmus",
+      "Gufoni geotropic (lie on unaffected side, turn nose 45 deg down) vs apogeotropic (lie on affected side, turn nose 45 deg up)",
+      "AAO-HNSF 2017 strongly recommends against routine post-manoeuvre restrictions and vestibular suppressants"
+    ]
+  },
+  "competencies": ["EN4.17"],
+  "title": {
+    "en": "Canal variants of BPPV and targeted repositioning",
+    "hi": "BPPV के नलिका प्रकार और सटीक repositioning तरीके"
+  },
+  "idea": {
+    "en": "Match the positional nystagmus plane, direction and duration to the exact semicircular canal and mechanism (canalithiasis vs [[enr1-cupulolithiasis]]) before choosing Epley, Semont, Gufoni or barbecue roll.",
+    "hi": "Epley, Semont, Gufoni या barbecue roll चुनने से पहले positional nystagmus की दिशा और अवधि से सटीक नलिका और क्रियाविधि (canalithiasis बनाम [[enr1-cupulolithiasis]]) तय करें।"
+  },
+  "see": {
+    "img": "learn/media/enr1-canal-variants-bppv.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Translucent 3D inner ear model without text on a plain light background. A pale snail-shaped cochlea sits on the right, linked through the clear vestibule to exactly three separate tinted semicircular canals on the left: violet superior (anterior) canal above, amber posterior canal behind and teal horizontal (lateral) canal projecting outward. Small pale crystals lie inside the long arm of the horizontal canal only.",
+      "hi": "साफ़ हल्के पृष्ठभूमि पर बिना पाठ का पारदर्शी 3D आंतरिक कान का मॉडल। दाईं ओर हल्के रंग की कॉक्लिया (cochlea) है, जो बीच के vestibule से बाईं ओर की ठीक तीन अलग रंगीन अर्धवृत्ताकार नलिकाओं से जुड़ी है: ऊपर बैंगनी superior (anterior), पीछे पीली posterior और बाहर की ओर teal horizontal (lateral) नलिका। छोटे हल्के कण केवल horizontal नलिका की लंबी भुजा में हैं।"
+    },
+    "caption": {
+      "en": "Isolated inner ear model: cochlea in front and three translucent semicircular canals behind (violet anterior, amber posterior, teal horizontal) with displaced otoconia crystals in the long arm of the horizontal canal only.",
+      "hi": "आंतरिक कान का अकेला मॉडल: आगे कॉक्लिया और पीछे तीन पारदर्शी अर्धवृत्ताकार नलिकाएँ (बैंगनी anterior, पीली posterior, teal horizontal); विस्थापित otoconia कण केवल horizontal नलिका की लंबी भुजा में हैं।"
+    },
+    "credit": "Original, MAIKNOWLEDGE LLP",
+    "hotspots": [
+      {
+        "x": 0.73,
+        "y": 0.62,
+        "label": {
+          "en": "Cochlea (~2.5 turns)",
+          "hi": "कॉक्लिया (लगभग 2.5 मोड़)"
+        },
+        "note": {
+          "en": "Snail-shaped hearing organ in front; it stays empty of displaced otoconia.",
+          "hi": "आगे स्थित सुनने का अंग; इसमें otoconia कण नहीं होते।"
+        }
+      },
+      {
+        "x": 0.44,
+        "y": 0.125,
+        "label": {
+          "en": "Anterior canal (violet)",
+          "hi": "Anterior canal (बैंगनी)"
+        },
+        "note": {
+          "en": "Rarest BPPV site (< 3%). Downbeating positional nystagmus always warrants checking for central causes.",
+          "hi": "BPPV का सबसे दुर्लभ प्रकार (< 3%)। नीचे की ओर जाने वाले positional nystagmus में हमेशा केंद्रीय कारण की जाँच करें।"
+        }
+      },
+      {
+        "x": 0.22,
+        "y": 0.36,
+        "label": {
+          "en": "Posterior canal (amber)",
+          "hi": "Posterior canal (पीली)"
+        },
+        "note": {
+          "en": "Most common BPPV site (85 to 95%). Dix-Hallpike triggers upbeat-torsional nystagmus; treat with Epley or Semont.",
+          "hi": "BPPV की सबसे आम नलिका (85 से 95%)। Dix-Hallpike पर upbeat-torsional nystagmus मिलता है; इलाज Epley या Semont।"
+        }
+      },
+      {
+        "x": 0.2,
+        "y": 0.56,
+        "label": {
+          "en": "Horizontal canal (teal)",
+          "hi": "Horizontal canal (teal)"
+        },
+        "note": {
+          "en": "Tested with the supine roll test. Geotropic beats toward the ground; apogeotropic beats away from the ground.",
+          "hi": "Supine roll test से जाँचें। Geotropic ज़मीन की ओर और apogeotropic छत की ओर जाता है।"
+        }
+      },
+      {
+        "x": 0.275,
+        "y": 0.62,
+        "label": {
+          "en": "Otoconia in long arm",
+          "hi": "लंबी भुजा में otoconia"
+        },
+        "note": {
+          "en": "Free-floating crystals in the long arm cause geotropic horizontal canal BPPV (stronger nystagmus on the affected side).",
+          "hi": "लंबी भुजा के मुक्त कण geotropic horizontal canal BPPV करते हैं (प्रभावित ओर तेज़ nystagmus)।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Always describe nystagmus from the patient's point of view by its fast phase (and upper-pole torsion). Avoid clockwise or anticlockwise labels to prevent examiner-view reversal errors.",
+        "hi": "Nystagmus को हमेशा मरीज़ के दृष्टिकोण से उसके तेज़ हिस्से (और आँख के ऊपरी सिरे के घुमाव) से लिखें। घड़ी की दिशा का प्रयोग न करें।"
+      },
+      {
+        "en": "Posterior canal (85 to 95%): Dix-Hallpike elicits upbeating nystagmus with upper-pole torsion toward the lower/affected ear. Canalithiasis has 1 to 20 s latency, lasts < 1 min and fatigues; [[enr1-cupulolithiasis]] has 0 to 3 s latency, lasts > 1 min and barely fatigues.",
+        "hi": "Posterior canal (85 से 95%): Dix-Hallpike में ऊपर की ओर और निचले प्रभावित कान की ओर घूमने वाला nystagmus आता है। Canalithiasis 1 से 20 सेकंड बाद, < 1 मिनट चलता है; [[enr1-cupulolithiasis]] तुरंत शुरू होकर > 1 मिनट चलता है।"
+      },
+      {
+        "en": "When history fits BPPV yet Dix-Hallpike is negative or shows horizontal nystagmus, perform the supine roll test (Pagnini-McClure): head flexed 30 deg supine, then rapidly turned 90 deg right and left.",
+        "hi": "इतिहास BPPV जैसा हो और Dix-Hallpike नकारात्मक या क्षैतिज nystagmus दिखाए तो supine roll जाँच (सिर 30 डिग्री आगे झुकाकर 90 डिग्री दाएँ व बाएँ) करें।"
+      },
+      {
+        "en": "Horizontal geotropic (canalithiasis): beats toward the ground on both sides, lasts < 1 min. Affected ear = side with STRONGER nystagmus (Ewald's second law). Treat with geotropic Gufoni (lie briskly onto the unaffected side, turn nose 45 deg down) or barbecue (Lempert) roll.",
+        "hi": "Horizontal geotropic (canalithiasis): दोनों तरफ़ ज़मीन की ओर जाता है, < 1 मिनट। प्रभावित कान = तेज़ nystagmus वाली ओर। इलाज: geotropic Gufoni (स्वस्थ ओर लिटाकर नाक 45 डिग्री नीचे) या barbecue roll।"
+      },
+      {
+        "en": "Horizontal apogeotropic (cupulolithiasis or short-arm debris): beats away from the ground on both sides, lasts > 1 min. Affected ear = side with WEAKER nystagmus. Treat with apogeotropic Gufoni (lie onto the affected side, turn nose 45 deg up) to convert to geotropic, then repeat roll testing.",
+        "hi": "Horizontal apogeotropic (cupulolithiasis): दोनों तरफ़ छत की ओर जाता है, > 1 मिनट। प्रभावित कान = धीमे nystagmus वाली ओर। इलाज: apogeotropic Gufoni (प्रभावित ओर लिटाकर नाक 45 डिग्री ऊपर) करके फिर roll जाँच दोहराएँ।"
+      },
+      {
+        "en": "Use the bow-and-lean test when roll asymmetry is subtle: in geotropic HC-BPPV, bowing forward (90 deg) beats toward the affected ear and leaning back (45 deg) beats toward the healthy ear. Apogeotropic reverses both directions.",
+        "hi": "Roll अंतर साफ़ न हो तो bow-and-lean जाँच करें: geotropic में आगे झुकने (bow) पर प्रभावित कान की ओर और पीछे (lean) पर स्वस्थ कान की ओर nystagmus आता है। Apogeotropic में दोनों दिशाएँ उलटी होती हैं।"
+      },
+      {
+        "en": "Anterior canal (< 3%): predominantly downbeating with subtle torsion toward the affected ear on contralateral Dix-Hallpike or straight head-hanging. Warning: positional downbeating nystagmus is far more often central (cerebellar/brainstem) or vestibular migraine; arrange MRI for any atypical sign.",
+        "hi": "Anterior canal (< 3%): मुख्यतः नीचे की ओर और हल्का प्रभावित कान की ओर घूमता nystagmus। सावधानी: नीचे की ओर positional nystagmus अधिकतर केंद्रीय (central) या vestibular migraine होता है; किसी भी असामान्य संकेत पर MRI कराएँ।"
+      },
+      {
+        "en": "Do not impose post-manoeuvre upright sleeping or cervical collars, and do not routinely give vestibular suppressants (they delay compensation and raise fall risk). Reserve brief antiemetics strictly for severe manoeuvre-related nausea.",
+        "hi": "सफल manoeuvre के बाद सीधे सोने या कॉलर पहनने की सलाह न दें और नियमित चक्कर रोकने की दवाएँ (vestibular suppressants) न दें। तेज़ मतली पर केवल थोड़े समय की उल्टी-रोधी दवा दें।"
+      }
+    ],
+    "analogy": {
+      "en": "Repositioning is a puzzle box where you tip the maze along one canal's exact curve so the loose marble rolls out the exit back into the utricle; tipping the wrong canal's plan leaves the marble stuck.",
+      "hi": "Repositioning एक पहेली डिब्बे जैसा है जहाँ सही नलिका के कोण से घुमाने पर ही कण बाहर निकलकर utricle में लौटता है; ग़लत कोण से कण वहीं अटका रहता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Central positional nystagmus red flags: zero latency, pure vertical (especially downbeat), persistent > 1 min without fatigue, disproportionate vomiting, or failure after well-performed manoeuvres.",
+      "hi": "केंद्रीय positional nystagmus के खतरे: बिना देरी शुरू होना, शुद्ध लंबवत (ख़ासकर नीचे की ओर), बिना थकान > 1 मिनट चलना, ज़्यादा उल्टी या सही manoeuvre से असर न होना।"
+    },
+    {
+      "en": "Do not repeat Dix-Hallpike solely to demonstrate fatiguing: it distresses the patient and scatters debris.",
+      "hi": "थकान (fatiguing) दिखाने भर के लिए Dix-Hallpike बार-बार न दोहराएँ: इससे मरीज़ को तकलीफ़ होती है।"
+    },
+    {
+      "en": "Screen for severe cervical instability, recent spine surgery or suspected vertebral dissection before neck extension manoeuvres.",
+      "hi": "गर्दन झुकाने वाले manoeuvre से पहले गंभीर सर्वाइकल अस्थिरता, हाल की रीढ़ सर्जरी या vertebral dissection की संभावना जाँचें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Drill all four positioning manoeuvres (right and left Epley, Semont, geotropic Gufoni, apogeotropic Gufoni) using an inner-ear model until hand angles are automatic.",
+      "hi": "इनर-ईयर मॉडल पर Epley, Semont, geotropic Gufoni और apogeotropic Gufoni (दाएँ व बाएँ) के हाथ-कोण पक्के करें।"
+    },
+    {
+      "en": "Memorise the horizontal canal side rule: geotropic = stronger side; apogeotropic = weaker side.",
+      "hi": "क्षैतिज नलिका का नियम पक्का याद रखें: geotropic = तेज़ वाली ओर; apogeotropic = धीमी वाली ओर।"
+    }
+  ],
+  "remember": {
+    "en": "Horizontal BPPV: geotropic beats to ground (affected = stronger side, Gufoni unaffected-side-down nose down); apogeotropic beats to ceiling (affected = weaker side, Gufoni affected-side-down nose up). Pure downbeat needs central exclusion.",
+    "hi": "क्षैतिज BPPV: geotropic में प्रभावित = तेज़ ओर (Gufoni स्वस्थ ओर लिटाएँ, नाक नीचे); apogeotropic में प्रभावित = धीमी ओर (Gufoni प्रभावित ओर लिटाएँ, नाक ऊपर)। शुद्ध downbeat में केंद्रीय कारण ख़ारिज करें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "On supine roll testing, horizontal nystagmus beats away from the ground on both sides, lasts over 90 seconds, and is clearly weaker with the left ear down. Which variant and side is affected?",
+        "hi": "Supine roll में दोनों ओर क्षैतिज nystagmus छत की ओर जाता है, 90 सेकंड से अधिक चलता है और बायाँ कान नीचे होने पर धीमा है। कौन-सा प्रकार और कान प्रभावित है?"
+      },
+      "o": [
+        {
+          "en": "Right horizontal geotropic",
+          "hi": "दायाँ horizontal geotropic"
+        },
+        {
+          "en": "Left horizontal apogeotropic",
+          "hi": "बायाँ horizontal apogeotropic"
+        },
+        {
+          "en": "Right horizontal apogeotropic",
+          "hi": "दायाँ horizontal apogeotropic"
+        },
+        {
+          "en": "Left posterior canalithiasis",
+          "hi": "बायाँ posterior canalithiasis"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Beating away from the ground (ceiling) lasting > 1 minute defines apogeotropic horizontal canal BPPV, and the affected ear is the WEAKER side (left). Picking the stronger right side is the rule for geotropic, not apogeotropic.",
+        "hi": "छत की ओर और 1 मिनट से ज़्यादा चलना apogeotropic horizontal BPPV है, जिसमें प्रभावित कान धीमे nystagmus वाला (बायाँ) होता है। तेज़ वाली ओर चुनने का नियम geotropic के लिए है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which Gufoni manoeuvre treats RIGHT horizontal canal geotropic BPPV?",
+        "hi": "दाएँ horizontal canal geotropic BPPV का इलाज किस Gufoni manoeuvre से करते हैं?"
+      },
+      "o": [
+        {
+          "en": "Lie left, nose 45 deg down",
+          "hi": "बाएँ लिटाएँ, नाक 45 डिग्री नीचे"
+        },
+        {
+          "en": "Lie right, nose 45 deg up",
+          "hi": "दाएँ लिटाएँ, नाक 45 डिग्री ऊपर"
+        },
+        {
+          "en": "Lie right, nose 45 deg down",
+          "hi": "दाएँ लिटाएँ, नाक 45 डिग्री नीचे"
+        },
+        {
+          "en": "Lie left, nose 45 deg up",
+          "hi": "बाएँ लिटाएँ, नाक 45 डिग्री ऊपर"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "For geotropic HC-BPPV, lie briskly onto the UNAFFECTED (left) side so gravity pulls debris toward the exit, wait 1 to 2 minutes, then turn the nose 45 degrees DOWN toward the floor. Lying onto the affected side with nose up is for the apogeotropic variant.",
+        "hi": "Geotropic के लिए स्वस्थ (बाएँ) ओर लिटाकर 1 से 2 मिनट बाद नाक 45 डिग्री नीचे फ़र्श की ओर मोड़ते हैं। प्रभावित ओर लिटाकर नाक ऊपर करना apogeotropic का तरीका है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which positional nystagmus finding requires the most urgent work-up for a central brainstem or cerebellar lesion?",
+        "hi": "किस positional nystagmus पर सबसे पहले केंद्रीय (ब्रेनस्टेम/सेरेबेलर) बीमारी की जाँच ज़रूरी है?"
+      },
+      "o": [
+        {
+          "en": "Upbeat torsion fading in 25 s",
+          "hi": "25 सेकंड में घटता ऊपर-घूमता nystagmus"
+        },
+        {
+          "en": "Geotropic roll fading in 40 s",
+          "hi": "40 सेकंड में घटता geotropic nystagmus"
+        },
+        {
+          "en": "Pure downbeat lasting over 2 min",
+          "hi": "2 मिनट से अधिक शुद्ध downbeat"
+        },
+        {
+          "en": "Brief reversal on sitting upright",
+          "hi": "बैठने पर क्षणिक दिशा-उलट होना"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Pure persistent downbeating positional nystagmus is strongly linked to cerebellar nodulus/uvula pathology rather than canal BPPV. Transient upbeat-torsional nystagmus with brief reversal on sitting is classic benign posterior canal BPPV.",
+        "hi": "लगातार चलने वाला शुद्ध downbeat positional nystagmus सेरेबेलर बीमारी से जुड़ा होता है। 25 सेकंड में घटता upbeat-torsional व बैठने पर पलटने वाला nystagmus सामान्य posterior canal BPPV है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "vertigo-vestibular"
+  },
+  "glossary": [
+    "enr1-cupulolithiasis"
+  ],
+  "sources": [
+    "von Brevern M, et al. Benign paroxysmal positional vertigo: diagnostic criteria (Barany Society, J Vestib Res 2015, https://doi.org/10.3233/VES-150553).",
+    "Bhattacharyya N, et al. AAO-HNSF Clinical Practice Guideline: Benign Paroxysmal Positional Vertigo (Update, 2017, https://doi.org/10.1177/0194599816689667).",
+    "Kim JS, et al. Randomized clinical trial for geotropic horizontal canal BPPV (Neurology 2012, https://pubmed.ncbi.nlm.nih.gov/22592363/).",
+    "Choung YH, et al. Bow and lean test for horizontal canal BPPV (Laryngoscope 2006, https://pubmed.ncbi.nlm.nih.gov/16954984/)."
+  ]
+}

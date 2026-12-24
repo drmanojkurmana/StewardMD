@@ -1,0 +1,39 @@
+name: Otos UI
+on:
+  pull_request:
+    branches: [main]
+    paths: ['otos*', 'otos/**', 'otos-models/**', 'specialty*', 'home.js', 'swipe-back.js', 'index.html', 'review-desk.js', 'test/run-otos-*.mjs', 'test/otos-harness.mjs', '.github/workflows/otos-ui.yml']
+  push:
+    branches: [main]
+    paths: ['otos*', 'otos/**', 'otos-models/**', 'specialty*', 'home.js', 'swipe-back.js', 'index.html', 'review-desk.js', 'test/run-otos-*.mjs', 'test/otos-harness.mjs', '.github/workflows/otos-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [app, hearing, hearcheck, vertigo, ear, scope]
+    env:
+      CHROME: /usr/bin/google-chrome
+      SHOTS: test-output/otos
+      LAB: ${{ matrix.lab }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Otós in the real app (${{ matrix.lab }})
+        run: |
+          case "$LAB" in
+            app|hearing|hearcheck) node "test/run-otos-$LAB-ui.mjs" ;;
+            *) node test/run-otos-labs-ui.mjs ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: otos-screens-${{ matrix.lab }}
+          path: test-output/otos/*.png
+          if-no-files-found: ignore

@@ -1,0 +1,191 @@
+{
+ "id": "ner5-hyperkinetic",
+ "unit": "ner5",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Classify hyperkinetic movement by phenomenology first: tremor, chorea, dystonia, myoclonus or tics.",
+   "Always check drugs, thyroid, glucose and Wilson disease in young patients."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Sorting hyperkinetic movements",
+  "hi": "ज़्यादा होने वाली असामान्य गतियों (hyperkinetic) की पहचान"
+ },
+ "idea": {
+  "en": "Name the movement you see before guessing the disease. Rhythm, speed, flow and suppressibility separate the five main types.",
+  "hi": "बीमारी का अंदाज़ा लगाने से पहले देखी गई गति का नाम तय करें। लय, रफ़्तार, प्रवाह और रोकने की क्षमता पाँच मुख्य प्रकार अलग करती है।"
+ },
+ "see": {
+  "diagram": "diagrams/ner5-hyperkinetic.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Four-panel motion sketch comparing rhythmic tremor, flowing irregular chorea, twisting sustained dystonia, and brief shock-like myoclonus.",
+   "hi": "चार खानों में गति की तुलना: लयबद्ध tremor, बहता अनियमित chorea, मरोड़ वाली टिकाऊ dystonia और बिजली जैसी झटकेदार myoclonus।"
+  },
+  "caption": {
+   "en": "Watch quietly for 30 seconds before touching the limb. Pattern beats every lab guess.",
+   "hi": "हाथ लगाने से पहले 30 सेकंड शांत होकर देखें। पैटर्न की पहचान किसी भी अंदाज़े से बेहतर है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.19,
+    "y": 0.285,
+    "label": {
+     "en": "Tremor",
+     "hi": "Tremor"
+    },
+    "note": {
+     "en": "Rhythmic to-and-fro oscillation. Note whether it appears at rest, on posture or on reaching.",
+     "hi": "लयबद्ध आगे-पीछे हिलना। देखें कि यह आराम में, हाथ उठाए रखने पर या निशाना साधते समय आता है।"
+    }
+   },
+   {
+    "x": 0.6,
+    "y": 0.2,
+    "label": {
+     "en": "Chorea",
+     "hi": "Chorea"
+    },
+    "note": {
+     "en": "Random, flowing, dance-like jerks that jump across muscles. Wild proximal flinging is ballism.",
+     "hi": "अनियमित, बहती हुई गतियाँ जो एक मांसपेशी से दूसरी पर जाती हैं। ज़ोर से फेंकने वाली बड़ी गति ballism है।"
+    }
+   },
+   {
+    "x": 0.42,
+    "y": 0.72,
+    "label": {
+     "en": "Dystonia",
+     "hi": "Dystonia"
+    },
+    "note": {
+     "en": "Sustained or intermittent twisting postures. Often eases briefly with a light sensory trick.",
+     "hi": "मरोड़ वाली टिकाऊ या बार-बार आने वाली मुद्रा। हल्के स्पर्श या सहारे (sensory trick) से कुछ देर घट सकती है।"
+    }
+   },
+   {
+    "x": 0.63,
+    "y": 0.62,
+    "label": {
+     "en": "Myoclonus",
+     "hi": "Myoclonus"
+    },
+    "note": {
+     "en": "Brief, shock-like jerks. Sudden relaxation of outstretched wrists is negative myoclonus (asterixis).",
+     "hi": "बहुत छोटे बिजली जैसे झटके। फैले हाथों का अचानक नीचे गिरना negative myoclonus (asterixis) है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Start with one question: is the movement rhythmic? If yes, it is almost always tremor. If no, sort by duration, flow and urge.",
+    "hi": "एक सवाल से शुरू करें: क्या गति लयबद्ध है? हाँ तो लगभग हमेशा tremor है। नहीं तो समय, प्रवाह और पहले महसूस होने वाली इच्छा से बाँटें।"
+   },
+   {
+    "en": "Flowing, unpredictable movements mean chorea. Look for motor impersistence: the patient cannot keep the tongue out or maintain a steady handgrip.",
+    "hi": "बहती और अप्रत्याशित गतियाँ chorea बताती हैं। Motor impersistence देखें: मरीज़ जीभ बाहर या मुट्ठी की पकड़ लगातार स्थिर नहीं रख पाता।"
+   },
+   {
+    "en": "Twisting, patterned postures mean dystonia. Lightning-brief jerks mean myoclonus. An urge before the movement plus brief voluntary control marks a tic.",
+    "hi": "मरोड़ वाली एक जैसी मुद्रा dystonia है। बिजली जैसे छोटे झटके myoclonus हैं। गति से पहले अंदर की बेचैनी और थोड़ी देर रोक पाने की क्षमता tic दर्शाती है।"
+   },
+   {
+    "en": "Look for treatable causes before rare genetics: drugs, high blood sugar (acute one-sided chorea), thyroid excess, rheumatic chorea in youth, hepatic or renal failure, and Wilson disease.",
+    "hi": "दुर्लभ आनुवंशिक कारणों से पहले ठीक हो सकने वाले कारण देखें: दवाएँ, बहुत बढ़ी sugar (अचानक एकतरफ़ा chorea), बढ़ा thyroid, बच्चों में rheumatic chorea, लिवर-किडनी विफलता और Wilson disease।"
+   }
+  ],
+  "analogy": {
+   "en": "Think of music. Tremor is a metronome, chorea is free jazz, dystonia is a held chord and myoclonus is a single drum hit.",
+   "hi": "इसे संगीत की तरह समझें। Tremor घड़ी की टिक-टिक है, chorea मुक्त ताल, dystonia रुका हुआ सुर और myoclonus अचानक ढोल की एक चोट।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Any patient under 40 with a new movement disorder or unexplained liver or psychiatric change needs Wilson disease excluded.",
+   "hi": "40 से कम उम्र में नई असामान्य गति या अस्पष्ट लिवर व मानसिक बदलाव हो तो Wilson disease ज़रूर जाँचें।"
+  },
+  {
+   "en": "Sudden one-sided chorea or flinging in an older adult with diabetes points first to non-ketotic hyperglycaemia or a small stroke.",
+   "hi": "शुगर के बुज़ुर्ग मरीज़ में अचानक एकतरफ़ा chorea या हाथ-पैर फेंकना पहले बहुत बढ़ी sugar या छोटा स्ट्रोक दिखाता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "When you see an involuntary movement on the ward, write down: rhythmic or not, brief or held, and what makes it calmer.",
+   "hi": "वार्ड में कोई असामान्य गति देखें तो लिखें: लयबद्ध है या नहीं, छोटी है या टिकाऊ, और किस चीज़ से घटती है।"
+  }
+ ],
+ "remember": {
+  "en": "Name the phenomenology first. Always check drugs, blood glucose, thyroid and Wilson disease.",
+  "hi": "पहले गति का प्रकार पहचानें। हमेशा दवाएँ, blood glucose, thyroid और Wilson disease देखें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A 70-year-old woman with poorly controlled diabetes develops sudden wild, irregular flowing movements of her left arm and leg. Blood glucose is very high. First priority?",
+    "hi": "असंतुलित diabetes वाली 70 साल की महिला के बाएँ हाथ-पैर में अचानक अनियमित बहती गतियाँ शुरू हुईं। Blood glucose बहुत ज़्यादा है। पहली प्राथमिकता?"
+   },
+   "o": [
+    {
+     "en": "Treat as hereditary Huntington disease straight away",
+     "hi": "तुरंत इसे आनुवंशिक Huntington disease मानें"
+    },
+    {
+     "en": "Ignore the glucose because it does not affect movement",
+     "hi": "Glucose को नज़रअंदाज़ करें क्योंकि यह गति पर असर नहीं करता"
+    },
+    {
+     "en": "Correct the hyperglycaemia and arrange brain imaging to exclude a basal ganglia lesion",
+     "hi": "बढ़ी हुई sugar ठीक करें और basal ganglia के लीज़न के लिए brain scan कराएँ"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Acute hemichorea or hemiballism in diabetes is a classic reversible clue for severe hyperglycaemia or contralateral subthalamic/striatal stroke.",
+    "hi": "Diabetes में अचानक एकतरफ़ा chorea या ballism बहुत बढ़ी sugar या उल्टी ओर के basal ganglia स्ट्रोक का मुख्य संकेत है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which feature separates a tic from chorea or myoclonus at the bedside?",
+    "hi": "बिस्तर के पास tic को chorea या myoclonus से क्या अलग करता है?"
+   },
+   "o": [
+    {
+     "en": "A preceding urge and brief voluntary suppressibility",
+     "hi": "गति से पहले अंदरूनी बेचैनी (urge) और थोड़ी देर रोकने की क्षमता"
+    },
+    {
+     "en": "Regular 6 Hz oscillation at rest",
+     "hi": "आराम में 6 Hz की नियमित कंपन"
+    },
+    {
+     "en": "Fixed twisted posture lasting hours",
+     "hi": "घंटों टिकी रहने वाली मरोड़ वाली मुद्रा"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Tics are preceded by a premonitory urge and can usually be held back briefly with effort.",
+    "hi": "Tics से पहले एक खिंचाव या इच्छा महसूस होती है और व्यक्ति कोशिश करके उन्हें कुछ देर रोक सकता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE NG127: Suspected neurological conditions, recognition and referral, https://www.nice.org.uk/guidance/ng127/chapter/Recommendations",
+  "Singh et al: Hyperglycemic chorea, a review of case reports (abstract), https://pubmed.ncbi.nlm.nih.gov/42316428/",
+  "Wang et al: Non-ketotic hyperglycemia chorea, case report and review (abstract), https://pubmed.ncbi.nlm.nih.gov/32481362/"
+ ]
+}
