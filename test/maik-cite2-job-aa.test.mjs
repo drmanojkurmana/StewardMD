@@ -158,12 +158,14 @@ test("AA1: trimester, weeks, delivery, labour and postpartum match inside a prot
       "Review suppression at 36 weeks.",
       "Plan elective delivery with obstetrics.",
       "Stop drug Y at onset of labour.",
-      "Restart standard therapy postpartum."
+      "Restart standard therapy postpartum.",
+      "Treat for 2 weeks, then review."
     ],
-    partSections: ["General", "General", "General", "General", "General"]
+    partSections: ["General", "General", "General", "General", "General", "General"]
   };
   const got = fit.patientFitLines(mods, [fake], { question: "pregnant patient, drug?" }).map((l) => l.line);
   assert.equal(got.length, 5, JSON.stringify(got));
+  assert.ok(!got.some((l) => /for 2 weeks/.test(l)), "a treatment length is not a pregnancy line");
 });
 
 test("AA1: non-pregnant patient does not get Pregnancy section first; patient with no state behaves as today", () => {

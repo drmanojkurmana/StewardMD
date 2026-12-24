@@ -311,8 +311,8 @@ export function recordLines(record) {
 }
 
 const FIT_TERMS = {
-  // Protocol-line match only. Bare "weeks" is left out: "treat for 2 weeks" is not about pregnancy.
-  pregnancy: /\b(?:pregnan\w*|gestation\w*|antenatal|trimester|first[- ]trimester|second[- ]trimester|third[- ]trimester|deliver(?:y|ies|ed|ing)?|labou?r|postpartum|post[- ]partum)\b/i,
+  // Protocol-line match only. "at 36 weeks" counts, "treat for 2 weeks" does not.
+  pregnancy: /\b(?:pregnan\w*|gestation\w*|antenatal|trimester|first[- ]trimester|second[- ]trimester|third[- ]trimester|(?:at|from|after|before|by|under|until)\s+(?:[6-9]|[1-3]\d|4[0-2])\s+weeks|deliver(?:y|ies|ed|ing)?|labou?r|postpartum|post[- ]partum)\b/i,
   breastfeeding: /\b(?:breastfeed\w*|breast\s*feeding|lactating|lactation)\b/i,
   child: /\b(?:child(?![-\s]*(?:pugh|turcotte))\w*|paediatric|pediatric|infant\w*|neonat\w*|baby|babies|toddler\w*|adolescen\w*)\b/i,
   older_adult: /\b(?:elderly|geriatric|older\s*(?:adult|patient|people|person))\b/i,
