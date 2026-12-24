@@ -151,19 +151,23 @@
 /* ---------------- Vertigo ---------------- */
 .ots-root .ov-lab, .ots-root .os-lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 12px; }
 .ots-root .ov-see { display: grid; gap: 8px; }
-.ots-root .ov-eyes { position: relative; border-radius: 16px; overflow: hidden; background: #c08a6a; aspect-ratio: 5 / 2; } .ots-root .ov-pt { border-radius: 16px; overflow: hidden; background: var(--sp-s1); aspect-ratio: 5 / 3; } .ots-root .ov-pt.big { aspect-ratio: 3 / 2; }
+.ots-root .ov-eyes { position: relative; border-radius: 16px; overflow: hidden; background: var(--sp-s1); aspect-ratio: 5 / 2; } .ots-root .ov-pt { border-radius: 16px; overflow: hidden; background: var(--sp-s1); aspect-ratio: 5 / 3; } .ots-root .ov-pt.big { aspect-ratio: 3 / 2; }
 .ots-root .ov-eyes canvas, .ots-root .ov-pt canvas { display: block; width: 100%; height: 100%; }
 .ots-root .ov-r, .ots-root .ov-l, .ots-root .ov-clock { position: absolute; bottom: 8px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(8, 18, 22, .72); border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
 .ots-root .ov-r { left: 8px; } .ots-root .ov-l { right: 8px; } .ots-root .ov-clock { left: 50%; bottom: auto; top: 8px; transform: translateX(-50%); } .ots-root .ov-clock:empty { display: none; }
 .ots-root .ov-say { min-height: 76px; display: flex; flex-direction: column; justify-content: center; } .ots-root .ov-say p { margin: 0; font-size: 16px; line-height: 1.5; } .ots-root .ov-say .ol-warn { margin-top: 8px; font-size: 14px; } .ots-root .ov-say .sp-btn { align-self: start; }
 .ots-root .ov-ctl .sp-h2 { margin: 12px 0 8px; }
+.ots-root .ov-row { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scroll-snap-type: x proximity; scroll-padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .ots-root .ov-row::-webkit-scrollbar { display: none; }
+.ots-root .ov-row button { flex: 0 0 auto; min-height: 48px; padding: 4px 16px; border: 1px solid var(--sp-line); border-radius: 12px; background: transparent; font-size: 15px; font-weight: 550; white-space: nowrap; scroll-snap-align: start; transition: background-color 160ms ease, border-color 160ms ease; }
+.ots-root .ov-row button.seen { color: var(--sp-mut); } .ots-root .ov-row button[aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); color: var(--sp-text); }
+.ots-root .ov-see canvas { opacity: 0; transition: opacity 260ms ease; } .ots-root .ov-see.ready canvas { opacity: 1; }
 .ots-root .ov-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .ots-root .ov-chips button { min-height: 48px; padding: 4px 12px; border: 1px solid var(--sp-line); border-radius: 12px; background: transparent; font-size: 14px; font-weight: 550; line-height: 1.25; text-align: left; transition: background-color 160ms ease, border-color 160ms ease; }
 .ots-root .ov-chips button.seen { color: var(--sp-mut); } .ots-root .ov-chips button[aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); color: var(--sp-text); }
 .ots-root .ov-gog { margin-top: 12px; }
 .ots-root .ov-sides { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; font-size: 14px; }
-.ots-root .ov-step { min-height: 132px; margin-top: 16px; } .ots-root .ov-step > p:first-child { margin: 0; font-size: 16px; line-height: 1.5; } .ots-root .ov-step > .ov-w:first-child { font-size: 15px; }
-.ots-root .ov-canal { margin: 12px 0 16px; } .ots-root .ov-canal svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; fill: none; stroke-linecap: round; } .ots-root .ov-canal figcaption { font-size: 13px; color: var(--sp-mut); text-align: center; margin-top: 4px; }
+.ots-root .ov-step { min-height: 104px; margin: 4px 0 16px; } .ots-root .ov-step > p:first-child { margin: 0; font-size: 16px; line-height: 1.5; } .ots-root .ov-step > .ov-w:first-child { font-size: 15px; }
+.ots-root .ov-canal { margin: 12px 0 16px; } .ots-root .ov-canal canvas { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 16px; background: var(--sp-s1); opacity: 0; transition: opacity 260ms ease; } .ots-root .ov-canal.ready canvas { opacity: 1; } .ots-root .ov-canal svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; fill: none; stroke-linecap: round; } .ots-root .ov-canal figcaption { font-size: 13px; color: var(--sp-mut); text-align: center; margin-top: 4px; }
 .ots-root .cv-o { stroke: var(--sp-s3); stroke-width: 24; } .ots-root .cv-i { stroke: var(--sp-s1); stroke-width: 18; } .ots-root .cv-c { stroke: var(--sp-warn); stroke-width: 4; } .ots-root .cv-d circle { fill: var(--sp-text); } .ots-root .cv-g { stroke: var(--sp-mut); stroke-width: 2; stroke-dasharray: 3 5; } .ots-root .cv-gd { fill: var(--sp-mut); } .ots-root .ov-canal text { fill: var(--sp-mut); font-size: 11px; }
 
 /* ---------------- the round scope view (Ear, Scope) ---------------- */

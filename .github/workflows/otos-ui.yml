@@ -2,10 +2,10 @@ name: Otos UI
 on:
   pull_request:
     branches: [main]
-    paths: ['otos*', 'otos/**', 'otos-models/**', 'specialty*', 'home.js', 'swipe-back.js', 'index.html', 'review-desk.js', 'test/run-otos-*.mjs', 'test/otos-harness.mjs', '.github/workflows/otos-ui.yml']
+    paths: ['otos*', 'otos/**', 'otos-models/**', 'specialty*', 'patient/**', 'home.js', 'swipe-back.js', 'index.html', 'review-desk.js', 'test/run-otos-*.mjs', 'test/otos-harness.mjs', '.github/workflows/otos-ui.yml']
   push:
     branches: [main]
-    paths: ['otos*', 'otos/**', 'otos-models/**', 'specialty*', 'home.js', 'swipe-back.js', 'index.html', 'review-desk.js', 'test/run-otos-*.mjs', 'test/otos-harness.mjs', '.github/workflows/otos-ui.yml']
+    paths: ['otos*', 'otos/**', 'otos-models/**', 'specialty*', 'patient/**', 'home.js', 'swipe-back.js', 'index.html', 'review-desk.js', 'test/run-otos-*.mjs', 'test/otos-harness.mjs', '.github/workflows/otos-ui.yml']
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lab: [app, hearing, hearcheck, vertigo, ear, scope]
+        lab: [app, hearing, hearcheck, vertigo, ear, scope, patient]
     env:
       CHROME: /usr/bin/google-chrome
       SHOTS: test-output/otos
@@ -28,6 +28,7 @@ jobs:
       - name: Otós in the real app (${{ matrix.lab }})
         run: |
           case "$LAB" in
+            patient) node test/run-patient-ui.mjs ;;
             app|hearing|hearcheck) node "test/run-otos-$LAB-ui.mjs" ;;
             *) node test/run-otos-labs-ui.mjs ;;
           esac
