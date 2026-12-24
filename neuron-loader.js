@@ -7,7 +7,7 @@
 (function (G) {
   "use strict";
   var V = "nrn1";
-  var CSS = ["specialty.css", "otos.css", "otos-labs.css", "neuron.css", "neuron-labs2.css", "neuron-stroke.css", "neuron-bedside.css"]; // the shared lab parts are drawn by Otós styles; neuron.css sets the colours
+  var CSS = ["specialty.css", "otos.css", "otos-labs.css", "neuron.css", "neuron-stroke.css", "neuron-eeg.css", "neuron-nerve.css", "neuron-bedside.css"]; // the shared lab parts are drawn by Otós styles; neuron.css sets the colours
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
     "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "neuron.js", "neuron-bank.js", "neuron-labs.js", "neuron-bedside.js", "neuron-lesion-art.js", "neuron-lesion.js", "neuron-stroke.js", "neuron-eeg.js", "neuron-nerve.js"];
   var BASE = G.SMD_NEURON_BASE || "/neuron/";

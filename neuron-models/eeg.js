@@ -42,7 +42,7 @@
   function shape(type, x, gap) {
     if (type === "sharp" || type === "lpd") return -bump(x, 0, x < 0 ? 0.018 : 0.032) + 0.42 * bump(x, 0.15, 0.06);
     if (type === "gpd") return -bump(x, 0, 0.035) + 0.45 * bump(x, 0.13, 0.05);
-    if (type === "spikewave") return -0.75 * bump(x, 0, 0.014) + 0.15 * bump(x, 0.035, 0.012) - 0.95 * bump(x, 0.05 + gap * 0.42, gap * 0.17);
+    if (type === "spikewave") return -1.05 * bump(x, 0, 0.014) + 0.15 * bump(x, 0.035, 0.012) - 0.95 * bump(x, 0.05 + gap * 0.42, gap * 0.17);
     if (type === "polyspike") return -0.7 * (bump(x, -0.06, 0.012) + bump(x, -0.02, 0.012) + bump(x, 0.02, 0.012)) + 0.35 * (bump(x, -0.04, 0.009) + bump(x, 0, 0.009)) - bump(x, 0.2, 0.07);
     if (type === "triphasic") return -0.4 * bump(x, -0.14, 0.045) + bump(x, 0, 0.07) - 0.55 * bump(x, 0.22, 0.1);
     return 0;
