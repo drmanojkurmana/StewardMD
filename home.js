@@ -2375,7 +2375,7 @@
     // Narkē (narke.js on the specialty engine, loaded on first open by narke-loader.js): Anaesthesia learning. ON for all
     // (owner 2026-10-06); kill switch smd_narke="0" or ?narke=0. Content stays "draft" until an anaesthesiologist approves it.
     // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
-    // Lab. Only the owner's account sees it until the owner approves its check table; the rule is NEURON_LOADER.enabled().
+    // Lab. ON for all (owner 2026-12-24); the rule and the kill switch are in NEURON_LOADER.enabled().
     { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",
       eligible: function () { return !!(window.NEURON_LOADER && NEURON_LOADER.enabled()); } },
     // Otós (otos.js on the specialty engine, loaded on first open by otos-loader.js): Ear, Nose and Throat. ON for all
