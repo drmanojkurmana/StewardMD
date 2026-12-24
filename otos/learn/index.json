@@ -10,12 +10,16 @@
    },
    "level": "mbbs",
    "lessons": [
+    "en1-history-examination",
     "en1-external-middle-ear",
     "en1-inner-ear-hearing",
     "en1-balance",
     "en1-tuning-forks",
     "en1-audiogram",
-    "en1-tympanogram"
+    "en1-tympanogram",
+    "en1-microscope-endoscope",
+    "en1-investigations",
+    "en1-instruments-consent"
    ]
   },
   {
@@ -27,11 +31,16 @@
    "level": "mbbs",
    "lessons": [
     "en2-external-ear-wax-foreign-body",
+    "en2-wax-removal",
+    "en2-ear-pain-discharge",
     "en2-acute-otitis-media",
     "en2-glue-ear",
+    "en2-eustachian-tube",
+    "en2-drops-sprays",
     "en2-csom-mucosal",
     "en2-cholesteatoma",
     "en2-om-complications",
+    "en2-ear-operations",
     "en2-otosclerosis"
    ]
   },
@@ -48,7 +57,11 @@
     "en3-bppv",
     "en3-neuritis-meniere",
     "en3-stroke-or-ear",
-    "en3-facial-palsy"
+    "en3-facial-palsy",
+    "en3-tinnitus",
+    "en3-deaf-child",
+    "en3-deafness-prevention",
+    "en3-vestibular-schwannoma"
    ]
   },
   {
@@ -61,11 +74,15 @@
    "lessons": [
     "en4-nose-sinus-anatomy",
     "en4-rhinitis",
+    "en4-chronic-rhinitis",
+    "en4-nasal-obstruction",
     "en4-rhinosinusitis-polyps",
     "en4-epistaxis",
     "en4-septum",
     "en4-nasal-trauma-foreign-body",
-    "en4-sinusitis-complications"
+    "en4-sinusitis-complications",
+    "en4-nose-sinus-tumours",
+    "en4-granulomatous"
    ]
   },
   {
@@ -77,10 +94,13 @@
    "level": "mbbs",
    "lessons": [
     "en5-pharynx-anatomy",
+    "en5-dysphagia",
+    "en5-oesophagus",
     "en5-tonsillitis-quinsy",
     "en5-adenoids",
     "en5-larynx-anatomy",
     "en5-hoarse-voice",
+    "en5-laryngitis-palsy",
     "en5-stridor",
     "en5-tracheostomy",
     "en5-deep-neck"
@@ -94,9 +114,13 @@
    },
    "level": "mbbs",
    "lessons": [
+    "en6-early-cancer",
     "en6-neck-lump",
+    "en6-head-neck-trauma",
     "en6-oral-cancer",
+    "en6-hiv-ent",
     "en6-larynx-cancer",
+    "en6-hypopharynx-cancer",
     "en6-nasopharyngeal-cancer",
     "en6-salivary"
    ]
@@ -134,6 +158,28 @@
   }
  ],
  "lessons": {
+  "en1-history-examination": {
+   "title": {
+    "en": "Taking an ENT history and examining ear, nose and throat",
+    "hi": "ENT इतिहास लेना और कान, नाक व गले की जाँच"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "A focused ENT history picks the region, side and first instrument before you touch the patient. Pair a steady head light with careful otoscopy, pneumatic drum mobility testing, a labelled drum sketch, anterior rhinoscopy, throat inspection and neck palpation including [[en1-laryngeal-crepitus]].",
+    "hi": "सटीक ENT इतिहास मरीज़ को छूने से पहले ही अंग, पक्ष और पहला यंत्र तय कर देता है। स्थिर हेड लैंप (head light) के साथ सावधानीपूर्वक ओटोस्कोपी, न्यूमैटिक पर्दा गति जाँच, लेबल वाला पर्दा स्केच, एंटीरियर राइनोस्कोपी, गला निरीक्षण और [[en1-laryngeal-crepitus]] सहित गर्दन की जाँच करें।"
+   },
+   "see": {
+    "diagram": "diagrams/en1-history-examination.svg"
+   },
+   "test": {
+    "mcqTopic": "ear-anatomy"
+   },
+   "verify": [
+    "Pinna traction age threshold (3 years standard clinical teaching; some UK texts use 1 year) per docs/otos/rules-ear.md",
+    "Speculum outer diameters (infant ~2.5 mm, young child 3.0 to 3.5 mm, adult 4.0 to 5.0 mm) against department stock",
+    "Exact right vs left tympanic membrane clock-face landmarks against docs/otos/rules-ear.md rules E9 to E15"
+   ]
+  },
   "en1-external-middle-ear": {
    "title": {
     "en": "Outer and middle ear: collecting and amplifying sound",
@@ -268,6 +314,70 @@
     "Use 1000 Hz probe tone in infants under 6 months"
    ]
   },
+  "en1-microscope-endoscope": {
+   "title": {
+    "en": "Ear microscopy, nasal endoscopy and laryngoscopy: when and how",
+    "hi": "कान माइक्रोस्कोपी, नेज़ल एंडोस्कोपी और लैरिंजोस्कोपी: कब और कैसे"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Use the operating microscope for binocular two-handed ear care, rigid [[en1-nasal-endoscopy]] for the nose and nasopharynx, and flexible nasolaryngoscopy for the dynamic larynx. Follow fixed passes, respect contraindications and open the Scope Lab to practise landmark views and orientation.",
+    "hi": "दोनों हाथों से कान की सटीक जाँच व सफ़ाई के लिए माइक्रोस्कोप, नाक व नेज़ोफ़ैरिंक्स हेतु कठोर [[en1-nasal-endoscopy]] और गतिशील लैरिंक्स हेतु लचीली नेज़ोलैरिंजोस्कोपी चुनें। तय क्रम से जाएँ, निषेधों का सम्मान करें और दृश्य दिशा व अभ्यास के लिए Scope Lab खोलें।"
+   },
+   "see": {
+    "img": "learn/media/en1-microscope-endoscope.webp"
+   },
+   "test": {
+    "mcqTopic": "larynx-voice"
+   },
+   "verify": [
+    "Topical nasal decongestant and lidocaine 4% maximum safe dose 4.5 mg/kg per docs/otos/rules-scope.md rule S1",
+    "Hoarseness laryngoscopy timeline (4 weeks, or sooner with red flags) aligned with AAO-HNSF 2018 and en5-hoarse-voice.json",
+    "Acute epiglottitis contraindication to outpatient clinic laryngoscopy per docs/otos/rules-scope.md rule S19"
+   ]
+  },
+  "en1-investigations": {
+   "title": {
+    "en": "Choosing ENT investigations: X-ray, CT, MRI, swab, FNAC and biopsy",
+    "hi": "ENT जाँचें चुनना: X-ray, CT, MRI, स्वाब, FNAC और बायोप्सी"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Order the investigation that answers a specific clinical question. Imaging maps bone and soft tissue extent, a swab identifies the organism before antibiotics mask it, and [[en1-fnac]] or biopsy gives the tissue diagnosis.",
+    "hi": "वही जाँच चुनें जो आपके ठोस नैदानिक प्रश्न का उत्तर दे। इमेजिंग हड्डी व नरम ऊतक का विस्तार बताती है, स्वाब एंटीबायोटिक से पहले जीवाणु पहचानता है, और [[en1-fnac]] या बायोप्सी ऊतक निदान देती है।"
+   },
+   "see": {
+    "img": "learn/media/en1-investigations.webp"
+   },
+   "test": {
+    "mcqTopic": "general"
+   },
+   "verify": [
+    "HRCT temporal bone vs non-EPI DWI MRI indications for cholesteatoma and skull-base tumours",
+    "Ultrasound-guided FNAC as first-line tissue test for persistent adult neck mass per AAO-HNSF 2017 guideline"
+   ]
+  },
+  "en1-instruments-consent": {
+   "title": {
+    "en": "Common ENT operations: instruments and consent",
+    "hi": "आम ENT ऑपरेशन: यंत्र और सहमति"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "Every common ENT operation relies on a recognisable set of instruments and a specific consent conversation covering diagnosis, plain-language steps, alternatives (including no surgery) and material risks. A signature without understanding is never valid informed consent.",
+    "hi": "हर आम ENT ऑपरेशन में एक विशिष्ट यंत्र-समूह और स्पष्ट सहमति संवाद शामिल होता है जिसमें निदान, सरल शब्दों में प्रक्रिया, विकल्प (सर्जरी न करना सहित) और मुख्य जोखिम बताए जाते हैं। बिना समझ के किया गया हस्ताक्षर वैध सहमति नहीं है।"
+   },
+   "see": {
+    "diagram": "diagrams/en1-instruments-consent.svg"
+   },
+   "test": {
+    "mcqTopic": "general"
+   },
+   "verify": [
+    "Core theatre instrument names by ENT operation (nose, ear, throat) aligned with NMC CBME 2024 EN2.7 and EN2.9",
+    "Operation-specific consent risks (e.g. tonsillectomy secondary bleed, septoplasty perforation/saddle nose, ear surgery facial palsy/SNHL/taste, tracheostomy tube displacement) against hospital consent forms"
+   ]
+  },
   "en2-external-ear-wax-foreign-body": {
    "title": {
     "en": "External ear: wax, foreign bodies and otitis externa",
@@ -289,6 +399,51 @@
     "AAO-HNS 2017 cerumen impaction removal indications and contraindications to irrigation",
     "Button battery foreign body urgent removal timeline and avoidance of irrigation",
     "Malignant/necrotising otitis externa IV antibiotic regimens from kb/clinical-protocols/otitis-externa-and-ear-wax.json"
+   ]
+  },
+  "en2-wax-removal": {
+   "title": {
+    "en": "Removing ear wax safely",
+    "hi": "कान का मैल सुरक्षित तरीके से निकालना"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Most [[en2-cerumen]] migrates outwards naturally and should be left alone. Remove it only when it causes symptoms or blocks your view of the drum, soften it for 3 to 5 days first, and avoid water irrigation whenever the drum may not be intact.",
+    "hi": "कान का अधिकतर मैल ([[en2-cerumen]]) अपने आप बाहर निकल जाता है, इसलिए उसे छेड़ना ज़रूरी नहीं। इसे तभी निकालें जब तकलीफ़ हो या पर्दा साफ़ न दिखे। पहले 3 से 5 दिन बूँदों से नरम करें, और पर्दे में छेद का ज़रा भी शक हो तो पानी से धुलाई (ear irrigation) बिल्कुल न करें।"
+   },
+   "see": {
+    "img": "learn/media/en2-wax-removal.webp"
+   },
+   "test": {
+    "mcqTopic": "external-ear"
+   },
+   "verify": [
+    "NICE NG98 section 1.2 (2018, updated Oct 2023): advises against manual syringing in adults and supports electronic irrigation, microsuction or manual probe removal with pre-treatment wax softeners for up to 5 days",
+    "AAO-HNSF 2017 cerumen impaction guideline: irrigation contraindications include known or suspected perforation, tympanostomy tubes, prior ear surgery, active otitis externa, canal stenosis/radiation and caution with diabetes, anticoagulation or an only hearing ear",
+    "Softening drops for 3 to 5 days (olive oil, mineral oil, sodium bicarbonate or paradichlorobenzene) and irrigation contraindications agree with kb/clinical-protocols/otitis-externa-and-ear-wax.json",
+    "Pinna pull direction by age (up and back at 3 years and over, down and back under 3 years) per docs/otos/rules-ear.md rule E4; note some UK texts use 1 year as the cut-off"
+   ]
+  },
+  "en2-ear-pain-discharge": {
+   "title": {
+    "en": "Earache and ear discharge: finding the cause",
+    "hi": "कान दर्द और कान बहना: कारण खोजना"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "Earache with a normal canal and eardrum is [[en2-referred-otalgia]] until an extra-otic cause is excluded. Ear discharge means skin or drum breakdown: separate outer canal, middle ear and post-traumatic skull-base sources before prescribing drops.",
+    "hi": "सामान्य नली और पर्दे के साथ कान दर्द तब तक [[en2-referred-otalgia]] है जब तक कान के बाहर का कारण खारिज न हो जाए। कान बहने का अर्थ है त्वचा या पर्दे की परत टूटना: बूँदें लिखने से पहले बाहरी नली, मध्य कान और चोट-जनित स्कल-बेस स्रोत अलग करें।"
+   },
+   "see": {
+    "img": "learn/media/en2-ear-pain-discharge.webp"
+   },
+   "test": {
+    "mcqTopic": "middle-ear-infection"
+   },
+   "verify": [
+    "Five sensory nerve pathways of referred otalgia (CN V3, VII, IX, X, C2 to C3) per StatPearls NBK549830",
+    "CSF otorrhoea acute safety steps (no packing, no syringing, no ear drops, urgent referral)",
+    "Necrotising otitis externa red flags aligned with kb/clinical-protocols/otitis-externa-and-ear-wax.json"
    ]
   },
   "en2-acute-otitis-media": {
@@ -333,6 +488,49 @@
     "AAO-HNSF 2016 OME guideline: 3-month watchful waiting in non-at-risk children and no routine antibiotics/steroids/decongestants/antihistamines",
     "Tympanogram Type B (normal ECV) and Type C patterns from docs/otos/rules-hearing.md rule H19",
     "Adult persistent unilateral OME (>6 to 8 weeks) warning for nasopharyngeal carcinoma from kb/clinical-protocols/acute-otitis-media-adult.json"
+   ]
+  },
+  "en2-eustachian-tube": {
+   "title": {
+    "en": "Eustachian tube: anatomy and disorders",
+    "hi": "यूस्टेशियन ट्यूब: बनावट और विकार"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "The Eustachian tube ventilates, drains and protects the middle ear. Failure to open causes [[en2-eustachian-dysfunction]] (negative pressure, effusion) or [[en2-barotrauma]] during pressure shifts; failure to close causes a patulous tube with echoing breath and voice.",
+    "hi": "यूस्टेशियन ट्यूब मध्य कान को हवादार रखती है, स्राव निकालती है और दबाव व संक्रमण से बचाती है। खुलने में विफलता [[en2-eustachian-dysfunction]] या [[en2-barotrauma]] कराती है; खुला रह जाना पैटुलस ट्यूब (गूँजती साँस व आवाज़) कहलाता है।"
+   },
+   "see": {
+    "img": "learn/media/en2-eustachian-tube.webp"
+   },
+   "test": {
+    "mcqTopic": "middle-ear-infection"
+   },
+   "verify": [
+    "Adult Eustachian tube length (~35 to 36 mm; 24 mm cartilaginous, 12 mm bony) and ~45-degree slope vs infant ~18 mm, ~10-degree slope",
+    "Three clinical phenotypes of ETD (dilatory/obstructive, baro-challenge-induced/barotrauma, patulous) per StatPearls NBK555908"
+   ]
+  },
+  "en2-drops-sprays": {
+   "title": {
+    "en": "Putting medicine in the ear, nose and throat correctly",
+    "hi": "दवा कान, नाक और गले में सही ढंग से डालना"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Topical ENT treatments often fail because of poor delivery, not weak drugs. Warm ear drops and pump the tragus, aim nasal sprays laterally away from the septum, and hold throat gargles briefly before spitting them out.",
+    "hi": "स्थानीय ENT दवाएँ अक्सर कमजोर दवा से नहीं बल्कि गलत तरीके से डालने के कारण विफल होती हैं। कान की बूँदें हल्की गर्म कर ट्रैगस पंप करें, नेज़ल स्प्रे सेप्टम से दूर बाहर की ओर साधें, और गरारा थोड़ी देर गले में रोककर थूक दें।"
+   },
+   "see": {
+    "diagram": "diagrams/en2-drops-sprays.svg"
+   },
+   "test": {
+    "mcqTopic": "external-ear"
+   },
+   "verify": [
+    "Topical ear drop doses from kb/clinical-protocols/otitis-externa-and-ear-wax.json and chronic-suppurative-otitis-media.json",
+    "Mometasone intranasal spray dosing from kb/clinical-protocols/acute-rhinosinusitis.json",
+    "Ear wick insertion (Pope wick, never sutured) for severely oedematous ear canal"
    ]
   },
   "en2-csom-mucosal": {
@@ -401,6 +599,28 @@
     "Commonest intracranial complication of otitis media (meningitis vs brain abscess) across age groups"
    ]
   },
+  "en2-ear-operations": {
+   "title": {
+    "en": "Myringotomy, tympanoplasty and mastoidectomy: indications and steps",
+    "hi": "मायरिंगोटॉमी, टिम्पैनोप्लास्टी और मैस्टॉइडेक्टॉमी: संकेत और चरण"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "Three core ear operations work at increasing depth: myringotomy vents the middle ear through the drum, tympanoplasty closes a dry perforation and restores ossicles, and mastoidectomy clears coalescent infection or cholesteatoma from the temporal bone. The resident mastoid lesson covers surgical landmarks in detail.",
+    "hi": "तीन मुख्य कान ऑपरेशन बढ़ती गहराई में काम करते हैं: मायरिंगोटॉमी पर्दे से हवा-निकास खोलती है, टिम्पैनोप्लास्टी सूखा छिद्र बंद कर अस्थिकाएँ ठीक करती है, और मैस्टॉइडेक्टॉमी टेम्पोरल बोन से कोलेसेंट संक्रमण या कोलेस्टियाटोमा निकालती है। विस्तृत सर्जरी चिह्न रेज़िडेंट पाठ में हैं।"
+   },
+   "see": {
+    "img": "learn/media/en2-ear-operations.webp"
+   },
+   "test": {
+    "mcqTopic": "middle-ear-infection"
+   },
+   "verify": [
+    "Safe myringotomy quadrants (anteroinferior or posteroinferior, avoiding posterosuperior ossicles) per StatPearls NBK565858",
+    "Tympanoplasty graft materials (temporalis fascia, cartilage/perichondrium) and dry-ear requirement >=3 months per kb/clinical-protocols/chronic-suppurative-otitis-media.json",
+    "Cortical vs canal-wall-down mastoidectomy overview aligned with resident lesson enr1-mastoid-surgery"
+   ]
+  },
   "en2-otosclerosis": {
    "title": {
     "en": "Otosclerosis",
@@ -456,7 +676,7 @@
     "hi": "[[en3-ssnhl]] एक ENT आपातकाल है जो अक्सर साधारण 'कान बंद' जैसा लगता है। तुरंत ओटोस्कोपी और 512 Hz ट्यूनिंग फ़ॉर्क जाँच करें, AICA स्ट्रोक खारिज करें, जल्दी कॉर्टिकॉस्टेरॉइड शुरू करें (14 दिन के भीतर, सर्वोत्तम 72 घंटे में) और हमेशा MRI IAC कराएँ।"
    },
    "see": {
-    "diagram": "diagrams/en3-sudden-loss.svg"
+    "img": "learn/media/en3-sudden-loss.webp"
    },
    "test": {
     "mcqTopic": "snhl-implant"
@@ -555,6 +775,94 @@
     "Acoustic reflex topodiagnosis (proximal vs distal to stapedius branch) from docs/otos/rules-hearing.md rule H20"
    ]
   },
+  "en3-tinnitus": {
+   "title": {
+    "en": "Tinnitus: assessment and treatment",
+    "hi": "टिनिटस: जाँच और इलाज"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "[[en3-tinnitus]] is the perception of ringing, buzzing or whooshing without an external sound source. Most cases stem from cochlear hearing loss and are benign, but pulsatile, persistent unilateral or neurology-linked tinnitus needs imaging. Treat reversible causes, fit hearing aids when hearing is reduced, and offer counselling, sound enrichment or cognitive behavioural therapy for distress.",
+    "hi": "[[en3-tinnitus]] बिना किसी बाहरी आवाज़ के कान में घंटी, भनभनाहट या सनसनाहट सुनना है। अधिकतर मामले कॉक्लियर बहरेपन से जुड़े और सौम्य होते हैं, लेकिन धड़कन जैसी, लगातार एकतरफ़ा या तंत्रिका लक्षणों वाली टिनिटस में इमेजिंग चाहिए। ठीक होने वाले कारण का इलाज करें, सुनवाई कम होने पर हियरिंग एड दें, और परेशानी होने पर काउंसलिंग, साउंड एनरिचमेंट या कॉग्निटिव बिहेवियरल थेरेपी (cognitive behavioural therapy) का सहारा लें।"
+   },
+   "see": {
+    "diagram": "diagrams/en3-tinnitus.svg"
+   },
+   "test": {
+    "mcqTopic": "snhl-implant"
+   },
+   "verify": [
+    "NICE NG155 (2020) imaging pathways for unilateral non-pulsatile vs synchronous and non-synchronous pulsatile tinnitus",
+    "NICE NG155 hearing aid criteria (offer if loss affects communication, consider if coexisting loss, do not offer if normal hearing)",
+    "NICE NG155 stepped-care CBT pathway (digital, group CBT/MBCT/ACT, individual CBT)"
+   ]
+  },
+  "en3-deaf-child": {
+   "title": {
+    "en": "The deaf child: screening to cochlear implant",
+    "hi": "बहरा बच्चा: स्क्रीनिंग से कॉक्लियर इम्प्लांट तक"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Unrecognised childhood deafness delays speech, learning and social growth. Follow the [[en3-ehdi]] rule, test failed newborn screens for congenital cytomegalovirus within 3 weeks, confirm the cause, fit hearing aids early, and refer severe-to-profound bilateral loss for cochlear implant assessment.",
+    "hi": "बिना पहचाना गया बचपन का बहरापन बोलचाल, पढ़ाई और सामाजिक विकास में देरी लाता है। [[en3-ehdi]] नियम अपनाएँ, नवजात स्क्रीनिंग फ़ेल होने पर 3 हफ़्ते के अंदर जन्मजात साइटोमेगालोवायरस (congenital cytomegalovirus) की जाँच करें, कारण तय करें, जल्दी हियरिंग एड लगाएँ और गंभीर से पूर्ण दोनों तरफ़ के बहरेपन को कॉक्लियर इम्प्लांट आकलन के लिए भेजें।"
+   },
+   "see": {
+    "img": "learn/media/en3-deaf-child.webp"
+   },
+   "test": {
+    "mcqTopic": "hearing-tests"
+   },
+   "verify": [
+    "JCIH 2019 1-3-6 EHDI benchmarks (and 1-2-3 stretch goal) and OAE vs AABR screening in NICU graduates",
+    "Congenital CMV diagnosis within 3 weeks of birth via urine or saliva PCR (confirm positive saliva with urine)",
+    "India ADIP cochlear implant ceiling (Rs 7 lakh prelingual age 1 to 5, Rs 6 lakh acquired age 5 to 18) and income criteria"
+   ]
+  },
+  "en3-deafness-prevention": {
+   "title": {
+    "en": "Preventing deafness: noise, NPPCD and World Hearing Day",
+    "hi": "बहरापन रोकथाम: शोर, NPPCD और विश्व श्रवण दिवस"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Much hearing loss is preventable, especially noise-induced damage marked by a permanent 4 kHz audiogram notch with recovery at 8 kHz. In India, public action runs through the National Programme for Prevention and Control of Deafness (NPPCD), alongside cancer, noise and clean-air programmes, and World Hearing Day on 3 March.",
+    "hi": "काफ़ी बहरापन रोका जा सकता है, विशेषकर शोर जनित क्षति जिसकी पहचान 8 kHz पर सुधार के साथ स्थायी 4 kHz ऑडियोमेट्री नॉच है। भारत में रोकथाम राष्ट्रीय बहरापन रोकथाम व नियंत्रण कार्यक्रम (NPPCD), कैंसर, शोर व स्वच्छ हवा कार्यक्रमों और 3 मार्च को विश्व श्रवण दिवस से आगे बढ़ती है।"
+   },
+   "see": {
+    "diagram": "diagrams/en3-deafness-prevention.svg"
+   },
+   "test": {
+    "mcqTopic": "hearing-tests"
+   },
+   "verify": [
+    "WHO safe listening weekly limit (80 dB for 40 h/week; >1 billion young people aged 12 to 35 at risk) and World Hearing Day (3 March)",
+    "NPPCD coverage (587 to 595 districts across MoHFW/DGHS reports, pilot 2006 to 2007 under NHM)",
+    "NP-NCD (formerly NPCDCS) cancer screening from age 30; Noise Pollution Rules 2000 dB(A) Leq limits; NCAP 40% PM10 reduction target by 2025 to 2026"
+   ]
+  },
+  "en3-vestibular-schwannoma": {
+   "title": {
+    "en": "Acoustic neuroma (vestibular schwannoma)",
+    "hi": "एकॉस्टिक न्यूरोमा (वेस्टिबुलर श्वानोमा)"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "A [[en3-schwannoma]] is a benign, slow-growing Schwann cell tumour of the vestibular division of cranial nerve VIII inside the internal auditory canal. Suspect it in unilateral tinnitus with asymmetric sensorineural hearing loss, confirm with contrast MRI, and match observation, radiosurgery or surgery to size and hearing.",
+    "hi": "[[en3-schwannoma]] इंटरनल ऑडिटरी कैनाल में आठवीं कपाल तंत्रिका (CN VIII) के वेस्टिबुलर भाग की श्वान कोशिकाओं का सौम्य, धीरे बढ़ने वाला ट्यूमर है। असमान संवेदी-तंत्रिकीय बहरेपन के साथ एकतरफ़ा टिनिटस होने पर इसका संदेह करें, कॉन्ट्रास्ट MRI से पुष्टि करें, और आकार व सुनवाई के अनुसार निगरानी, रेडियोसर्जरी या सर्जरी चुनें।"
+   },
+   "see": {
+    "img": "learn/media/en3-vestibular-schwannoma.webp"
+   },
+   "test": {
+    "mcqTopic": "snhl-implant"
+   },
+   "verify": [
+    "EANO 2020 guideline (Goldbrunner et al., PMID 31504802): contrast MRI gold standard, surveillance vs SRS vs surgery, no routine drug therapy except bevacizumab in progressive NF2",
+    "Koos grades I to IV and surgical approaches (retrosigmoid, middle fossa, translabyrinthine)",
+    "Histology: Antoni A/B regions and Verocay bodies"
+   ]
+  },
   "en4-nose-sinus-anatomy": {
    "title": {
     "en": "Anatomy of the nose and paranasal sinuses",
@@ -597,6 +905,50 @@
     "ARIA classification cut-offs (<4 d/wk or <4 wk intermittent; >=4 d/wk and >=4 wk persistent)",
     "Topical decongestant limit (3 to 5 days max) to prevent rhinitis medicamentosa",
     "Adult intranasal steroid starting doses (fluticasone furoate 110 mcg/day, mometasone 200 mcg/day)"
+   ]
+  },
+  "en4-chronic-rhinitis": {
+   "title": {
+    "en": "Vasomotor, chronic and atrophic rhinitis",
+    "hi": "वासोमोटर, क्रोनिक और एट्रॉफ़िक राइनाइटिस"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Not every persistent blocked or runny nose is allergic rhinitis. Vasomotor rhinitis reacts to physical triggers without IgE allergy, rhinitis medicamentosa follows prolonged decongestant sprays, and atrophic rhinitis leaves a wide, crusted, foul-smelling cavity that needs irrigation rather than steroid sprays.",
+    "hi": "हर लगातार बंद या बहती नाक एलर्जिक राइनाइटिस नहीं होती। वासोमोटर राइनाइटिस बिना IgE एलर्जी के भौतिक ट्रिगर्स से भड़कता है, राइनाइटिस मेडिकामेंटोसा लंबे डीकन्जेस्टेंट स्प्रे से होता है, और एट्रॉफ़िक राइनाइटिस में चौड़ी पपड़ीदार बदबूदार गुहा मिलती है जिसका इलाज स्टेरॉयड नहीं, सिंचाई है।"
+   },
+   "see": {
+    "img": "learn/media/en4-chronic-rhinitis.webp"
+   },
+   "test": {
+    "mcqTopic": "nose-sinuses"
+   },
+   "verify": [
+    "Vasomotor (non-allergic) rhinitis triggers, negative IgE testing, intranasal ipratropium for watery rhinorrhoea and refractory options",
+    "Rhinitis medicamentosa decongestant limit (3 to 5 days max, matching en4-rhinitis lesson)",
+    "Primary atrophic rhinitis (Klebsiella ozaenae, merciful anosmia, no intranasal steroids, alkaline irrigation, modified Young's operation)"
+   ]
+  },
+  "en4-nasal-obstruction": {
+   "title": {
+    "en": "The blocked nose: finding the cause",
+    "hi": "बंद नाक: कारण खोजना"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "A blocked nose points to very different causes in a newborn, a child and an adult, and one-sided blockage always carries higher risk than both sides. [[en4-choanal-atresia]] in a newborn is an airway emergency, a toddler with unilateral foul discharge has a foreign body until excluded, and an adult with unilateral blockage needs endoscopy to rule out a tumour.",
+    "hi": "बंद नाक का अर्थ नवजात, बच्चे और वयस्क में बिल्कुल अलग होता है, और एकतरफ़ा रुकावट हमेशा दोनों तरफ़ से अधिक गंभीर होती है। नवजात में [[en4-choanal-atresia]] वायुमार्ग का आपातकाल है, छोटे बच्चे में एकतरफ़ा बदबूदार स्राव तब तक विदेशी वस्तु है जब तक बाहर न हो, और वयस्क में एकतरफ़ा रुकावट में ट्यूमर देखने हेतु एंडोस्कोपी ज़रूरी है।"
+   },
+   "see": {
+    "img": "learn/media/en4-nasal-obstruction.webp"
+   },
+   "test": {
+    "mcqTopic": "nose-sinuses"
+   },
+   "verify": [
+    "Choanal atresia bedside 6 or 8 French catheter failure (~3 to 3.5 cm from alar rim) and CHARGE syndrome features",
+    "Age-based differential: newborn obligate nasal breathing, toddler unilateral foul discharge = foreign body, adult unilateral block = endoscopy + imaging",
+    "Button battery urgent removal and no-biopsy rule for suspected JNA in adolescent males"
    ]
   },
   "en4-rhinosinusitis-polyps": {
@@ -709,6 +1061,50 @@
     "Urgent contrast-enhanced CT sinuses/orbits/brain + MRI for suspected intracranial spread (kb/clinical-protocols/acute-rhinosinusitis.json)"
    ]
   },
+  "en4-nose-sinus-tumours": {
+   "title": {
+    "en": "Tumours of the nose, sinuses and nasopharynx",
+    "hi": "नाक, साइनस और नासाग्रसनी के ट्यूमर"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Treat any unilateral fleshy nasal mass in an adult as a tumour until histology proves otherwise. [[en4-inverted-papilloma]] shows folded cerebriform stripes on MRI and recurs unless its bony attachment is fully excised; sinus carcinoma destroys bone, and an adolescent male with epistaxis and nasal block means juvenile angiofibroma, never clinic biopsy.",
+    "hi": "वयस्क में एकतरफ़ा मांसल नाक की गाँठ को हिस्टोलॉजी से साफ़ होने तक ट्यूमर मानें। [[en4-inverted-papilloma]] MRI पर मुड़ी सेरिब्रिफ़ॉर्म धारियाँ दिखाता है और हड्डी लगाव पूरी तरह न हटने पर लौट आता है; साइनस कार्सिनोमा हड्डी गलाता है, और नकसीर व बंद नाक वाला किशोर लड़का जुवेनाइल एंजियोफ़ाइब्रोमा है, जिसकी क्लीनिक बायोप्सी कभी नहीं होती।"
+   },
+   "see": {
+    "img": "learn/media/en4-nose-sinus-tumours.webp"
+   },
+   "test": {
+    "mcqTopic": "head-neck-tumours"
+   },
+   "verify": [
+    "Inverted papilloma malignant transformation rate (5 to 15%; Re et al. 2017 ~9% cited in PMC7193386) and cerebriform pattern on MRI",
+    "Ohngren's line (medial canthus to angle of mandible) prognostic split for maxillary sinus carcinoma",
+    "Short MBBS summary of JNA and NPC without duplicating enr2-angiofibroma or en6-nasopharyngeal-cancer"
+   ]
+  },
+  "en4-granulomatous": {
+   "title": {
+    "en": "Granulomatous disease of the nose",
+    "hi": "नाक के ग्रैनुलोमैटस रोग"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Chronic crusting, septal perforation, saddle nose or friable masses that outlast antibiotics need endoscopy, biopsy, cultures and systemic testing. Watch the classic trap in [[en4-rhinosporidiosis]]: a strawberry polyp packed with sporangia caused by an aquatic protist, not a true fungus. Rhinoscleroma, tuberculosis, leprosy, syphilis, GPA and sarcoidosis each leave distinct clues.",
+    "hi": "एंटीबायोटिक के बाद भी बनी रहने वाली पुरानी पपड़ी, सेप्टम में छेद, सैडल नोज़ या भुरभुरी गाँठ में एंडोस्कोपी, बायोप्सी, कल्चर और प्रणालीगत जाँच ज़रूरी है। [[en4-rhinosporidiosis]] का आम जाल पहचानें: स्पोरांजिया से भरी स्ट्रॉबेरी पॉलिप जो एक जलीय प्रोटिस्ट (protist) से होती है, असली कवक से नहीं। राइनोस्क्लेरोमा, TB, कुष्ठ, सिफ़िलिस, GPA और सारकॉइडोसिस हर एक के अपने संकेत हैं।"
+   },
+   "see": {
+    "img": "learn/media/en4-granulomatous.webp"
+   },
+   "test": {
+    "mcqTopic": "nose-sinuses"
+   },
+   "verify": [
+    "Rhinosporidium seeberi taxonomy (aquatic mesomycetozoan protist, NOT a true fungus; cannot be reliably cultured; surgical excision + base cautery)",
+    "Rhinoscleroma (Klebsiella pneumoniae subsp. rhinoscleromatis, 3 stages, Mikulicz cells and Russell bodies)",
+    "TB (cartilaginous septum / lupus vulgaris) vs syphilis (bony septum / palate) vs leprosy vs GPA (PR3/c-ANCA) vs sarcoidosis"
+   ]
+  },
   "en5-pharynx-anatomy": {
    "title": {
     "en": "Anatomy of the pharynx and Waldeyer's ring",
@@ -729,6 +1125,52 @@
     "Vertebral levels: nasopharynx skull base to soft palate (C1), oropharynx soft palate to hyoid (C2 to C3), hypopharynx hyoid to lower border of cricoid (C3 to C6)",
     "Four tonsil groups in Waldeyer's ring and their lining epithelia",
     "Constrictor overlap arrangement and structures passing through each sinus/gap (Morgagni, between superior/middle, middle/inferior, below inferior)"
+   ]
+  },
+  "en5-dysphagia": {
+   "title": {
+    "en": "Difficulty swallowing: finding the cause",
+    "hi": "निगलने में कठिनाई (dysphagia): कारण की पहचान"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Ask when food gets stuck. Trouble starting the swallow points to the mouth or throat (oropharyngeal); food sticking a few seconds later behind the breastbone points to the oesophagus. Any unexplained dysphagia at any age needs an urgent scope.",
+    "hi": "पूछें कि खाना कब अटकता है। निगलना शुरू करने में दिक्कत हो तो समस्या मुँह या गले (oropharyngeal) में है; कुछ सेकंड बाद छाती के पीछे अटके तो कारण ग्रासनली (oesophagus) में है। किसी भी उम्र में अज्ञात dysphagia के लिए तुरंत एंडोस्कोपी ज़रूरी है।"
+   },
+   "see": {
+    "diagram": "diagrams/en5-dysphagia.svg"
+   },
+   "test": {
+    "mcqTopic": "oral-tonsil-pharynx"
+   },
+   "verify": [
+    "NICE NG12 (section 1.2.1): urgent direct access upper GI endoscopy (within 2 weeks) for dysphagia at any age",
+    "Solids-only progressive pattern vs solids-and-liquids from onset (motility) vs intermittent solids (ring/web)",
+    "FEES and videofluoroscopic swallow study (VFSS) indications for suspected oropharyngeal dysphagia and silent aspiration",
+    "Bedside water-swallow screening caveats (wet voice, cough, choking; silent aspiration may be missed without instrumental assessment)"
+   ]
+  },
+  "en5-oesophagus": {
+   "title": {
+    "en": "Oesophageal disease for ENT",
+    "hi": "ENT के लिए ग्रासनली रोग (oesophageal disease)"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "ENT meets the oesophagus in emergencies (stuck foreign body, button battery, corrosive burn, perforation) and classic structural or motility lesions (pharyngeal pouch, Plummer-Vinson web, achalasia, reflux stricture and carcinoma). Never pass an instrument blindly into a suspected pouch or perforated gullet.",
+    "hi": "ENT में ग्रासनली की आपात स्थितियाँ (अटका विदेशी पदार्थ, बटन बैटरी, संक्षारक जलन, छेद) और मुख्य बीमारियाँ (फ़ैरिंजियल पाउच, प्लमर-विंसन वेब, अकेलेज़िया, रिफ़्लक्स स्ट्रिक्चर व कैंसर) आती हैं। संदिग्ध पाउच या छेद में कभी बिना देखे उपकरण न डालें।"
+   },
+   "see": {
+    "img": "learn/media/en5-oesophagus.webp"
+   },
+   "test": {
+    "mcqTopic": "oral-tonsil-pharynx"
+   },
+   "verify": [
+    "ESGE 2016 and ESPGHAN 2021 button battery removal timing (emergency endoscopy ideally within 2 hours, latest 6 hours for complete obstruction/sharp object/battery in adults)",
+    "WSES 2019 corrosive injury: early endoscopy within 12 to 24 hours (Zargar grading 0 to 4), avoid blind NG tube and neutralising agents, avoid delayed endoscopy during tissue sloughing phase",
+    "ACG 2020 achalasia: exclude pseudoachalasia with endoscopy, confirm with high-resolution manometry; pneumatic dilatation, Heller myotomy or POEM",
+    "Plummer-Vinson syndrome (Paterson-Brown-Kelly): iron deficiency anaemia, postcricoid web, squamous cell carcinoma risk commonly cited ~3 to 16%"
    ]
   },
   "en5-tonsillitis-quinsy": {
@@ -821,6 +1263,29 @@
     "Vocal nodules at junction of anterior 1/3 and posterior 2/3 causing hourglass closure; first-line treatment is voice therapy"
    ]
   },
+  "en5-laryngitis-palsy": {
+   "title": {
+    "en": "Laryngitis and the paralysed vocal cord",
+    "hi": "लैरिंजाइटिस (laryngitis) और पक्षाघातग्रस्त स्वर रज्जु"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Swollen folds from laryngitis still move and usually settle; an immobile fold means nerve injury or joint fixation until checked. Scope persistent hoarseness instead of prescribing repeated antibiotics or reflux pills.",
+    "hi": "लैरिंजाइटिस में सूजी स्वर रज्जु फिर भी हिलती हैं और ज़्यादातर ठीक हो जाती हैं; ठहरी हुई रज्जु नस की चोट या जोड़ की जकड़न बताती है। लगातार बैठी आवाज़ में बार-बार एंटीबायोटिक या एसिड की दवा के बजाय लैरिंक्स देखें।"
+   },
+   "see": {
+    "img": "learn/media/en5-laryngitis-palsy.webp"
+   },
+   "test": {
+    "mcqTopic": "larynx-voice"
+   },
+   "verify": [
+    "AAO-HNSF 2018 Hoarseness guideline: laryngoscopy within 4 weeks (earlier with red flags); avoid routine antibiotics, oral steroids or empirical PPIs before visualisation",
+    "Acute viral laryngitis resolves typically within 1 to 2 weeks with voice rest and hydration; whispering strains the folds",
+    "Laryngeal tuberculosis usually secondary to pulmonary TB; posterior larynx and true vocal cords frequently involved; biopsy plus AFB/culture/CBNAAT to separate from carcinoma",
+    "MBBS summary only for unilateral vs bilateral vocal fold palsy; detailed nerve positions, SLN glide and surgery are in resident lesson enr2-vocal-cord-palsy"
+   ]
+  },
   "en5-stridor": {
    "title": {
     "en": "Stridor and acute upper airway obstruction",
@@ -887,6 +1352,29 @@
     "Lemierre syndrome (internal jugular vein thrombophlebitis + septic pulmonary emboli, typically Fusobacterium necrophorum) and descending necrotising mediastinitis"
    ]
   },
+  "en6-early-cancer": {
+   "title": {
+    "en": "Spotting ENT cancer early: who is at risk",
+    "hi": "ENT कैंसर की शुरुआती पहचान: किसे अधिक ख़तरा है"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "Catching ENT cancer early starts with risk history, not waiting for a big lump. Tobacco, areca nut, alcohol, HPV-16 and EBV identify who to examine closely, and any persistent ulcer, red patch, hoarseness or neck lump triggers urgent referral instead of repeat antibiotics.",
+    "hi": "ENT कैंसर को जल्दी पकड़ने की शुरुआत बड़ी गाँठ के इंतज़ार से नहीं, जोखिम के इतिहास से होती है। तंबाकू, सुपारी, शराब, HPV-16 और EBV बताते हैं कि किसे ध्यान से देखना है; लगातार छाला, लाल धब्बा, बैठी आवाज़ या गर्दन की गाँठ होने पर बार-बार एंटीबायोटिक नहीं, तुरंत रेफ़रल भेजें।"
+   },
+   "see": {
+    "img": "learn/media/en6-early-cancer.webp"
+   },
+   "test": {
+    "mcqTopic": "head-neck-tumours"
+   },
+   "verify": [
+    "IARC Monograph 100E classifies areca nut (even without tobacco) and betel quid as Group 1 carcinogens; alcohol acts synergistically with tobacco",
+    "Premalignant oral lesions: erythroplakia highest risk, then non-homogeneous/speckled leukoplakia, homogeneous leukoplakia (~3.5% mean transformation), oral submucous fibrosis (~3 to 7.6%)",
+    "HPV-16 drives oropharyngeal cancer (tonsil and base of tongue, younger non-smokers, cystic Level II nodes); EBV drives undifferentiated nasopharyngeal carcinoma",
+    "NICE NG12 urgent 2-week referral thresholds: unexplained oral ulcer >3 weeks, unexplained persistent hoarseness aged 45+, unexplained neck lump aged 45+ (and red/red-white patch urgent dental/specialist review)"
+   ]
+  },
   "en6-neck-lump": {
    "title": {
     "en": "Evaluating a neck lump and lymph node levels",
@@ -907,6 +1395,29 @@
     "AAO-HNSF 2017 Neck Mass in Adults (Pynnonen et al., PMID 28891425): treat persistent adult neck mass (>=2 weeks) as malignant until proved otherwise; contrast CT neck initial imaging (ultrasound for suspected thyroid); FNA first-line tissue sampling, avoid upfront open biopsy",
     "NICE NG12: urgent 2-week referral for unexplained neck lump aged 45 and over",
     "Midline vs lateral differential (thyroglossal duct cyst moves with tongue protrusion; branchial cyst along anterior border of SCM)"
+   ]
+  },
+  "en6-head-neck-trauma": {
+   "title": {
+    "en": "Head and neck trauma: airway, bleeding, bones",
+    "hi": "सिर और गर्दन की चोट: वायुमार्ग, रक्तस्राव और हड्डियाँ"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "Airway with cervical-spine control and bleeding control always precede scans. After stabilisation, map the injury: neck zone, laryngeal framework, Le Fort midface, mandible, temporal bone and cerebrospinal fluid leak.",
+    "hi": "स्कैन से पहले हमेशा सर्वाइकल स्पाइन की सुरक्षा के साथ वायुमार्ग और रक्तस्राव पर नियंत्रण आता है। स्थिति स्थिर होने के बाद चोट पहचानें: गर्दन का ज़ोन, लैरिंक्स, Le Fort मध्य चेहरा, निचला जबड़ा, टेम्पोरल अस्थि और CSF रिसाव।"
+   },
+   "see": {
+    "diagram": "diagrams/en6-head-neck-trauma.svg"
+   },
+   "test": {
+    "mcqTopic": "general"
+   },
+   "verify": [
+    "Penetrating neck zones: Zone I clavicle/sternal notch to cricoid, Zone II cricoid to angle of mandible, Zone III angle of mandible to skull base; modern haemodynamically stable patients without hard signs receive multidetector CT angiography (no-zone approach)",
+    "Schaefer-Fuhrman grades I to V for laryngotracheal trauma; avoid blind endotracheal intubation through a disrupted larynx",
+    "Le Fort I, II, III all involve the pterygoid plates; mandible fracture signs including inferior alveolar nerve numbness",
+    "Temporal bone fractures: otic-capsule-sparing (~90 to 95%, CHL more common, facial palsy ~6%) vs otic-capsule-violating (~5 to 10%, high SNHL and ~30 to 50% facial palsy risk); CSF leak confirmed by beta-2 transferrin"
    ]
   },
   "en6-oral-cancer": {
@@ -931,6 +1442,29 @@
     "Indian epidemiology context: tobacco (smoked and smokeless/gutkha), areca nut (betel quid), alcohol and oral submucous fibrosis"
    ]
   },
+  "en6-hiv-ent": {
+   "title": {
+    "en": "HIV in the ear, nose and throat",
+    "hi": "कान, नाक और गले में HIV के लक्षण"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "HIV shows up in ENT as patterns of low immunity rather than one single sign: oral thrush that wipes off, lateral-tongue hairy leukoplakia that does not, stubborn sinus or ear infection, and neck nodes that need biopsy to rule out TB or lymphoma.",
+    "hi": "HIV में ENT का कोई एक निश्चित निशान नहीं होता, बल्कि कम प्रतिरक्षा के पैटर्न दिखते हैं: पुछ जाने वाला मुँह का छाला (thrush), न पुछने वाला हेयरी ल्यूकोप्लाकिया, बार-बार होने वाले साइनस व कान संक्रमण, और गर्दन की गाँठें जिनमें TB या लिम्फ़ोमा बाहर करने के लिए बायोप्सी ज़रूरी है।"
+   },
+   "see": {
+    "img": "learn/media/en6-hiv-ent.webp"
+   },
+   "test": {
+    "mcqTopic": "oral-tonsil-pharynx"
+   },
+   "verify": [
+    "Oral candidiasis scrapes off leaving an erythematous base; oral hairy leukoplakia (EBV-driven, lateral tongue) does not scrape off and is not premalignant",
+    "CD4 threshold <200 cells/mm3 marks severe immunosuppression and markedly increases opportunistic oral/ENT lesions (candidiasis, necrotising periodontal disease, Kaposi sarcoma, lymphomas)",
+    "Persistent or asymmetric cervical lymphadenopathy in HIV requires tissue biopsy to exclude TB lymphadenitis and lymphoma rather than assuming reactive HIV lymphadenopathy",
+    "Opt-out/consent-based HIV testing and prompt antiretroviral therapy (ART) referral; never manage recurrent oral thrush alone without investigating underlying cause"
+   ]
+  },
   "en6-larynx-cancer": {
    "title": {
     "en": "Laryngeal carcinoma",
@@ -951,6 +1485,29 @@
     "Laryngeal subsite lymphatics: glottis sparse, supraglottis rich bilateral levels II/III/IV, subglottis paratracheal/pretracheal level VI",
     "Glottic T staging simplified: T1 limited to vocal folds with normal mobility, T2 extends to supraglottis/subglottis and/or impaired mobility, T3 fixed vocal fold (or pre-epiglottic/paraglottic/inner cortex thyroid cartilage invasion), T4a through outer cortex of thyroid cartilage or extralaryngeal tissue",
     "NICE NG12 urgent 2-week suspected cancer referral for unexplained persistent hoarseness aged 45 and over"
+   ]
+  },
+  "en6-hypopharynx-cancer": {
+   "title": {
+    "en": "Cancer of the hypopharynx",
+    "hi": "हाइपोफ़ैरिंक्स का कैंसर"
+   },
+   "minutes": 7,
+   "idea": {
+    "en": "Hypopharyngeal cancer hides in a roomy space, spares the voice early and spreads quickly to neck nodes on both sides. Suspect it in a smoker with painful swallowing, a persistent neck lump or unexplained earache with a normal eardrum.",
+    "hi": "हाइपोफ़ैरिंक्स (hypopharynx) का कैंसर एक खुली जगह में चुपचाप बढ़ता है, शुरुआत में आवाज़ नहीं बदलता और दोनों तरफ़ के लिम्फ़ नोड्स (lymph nodes) में जल्दी फैल जाता है। धूम्रपान करने वाले व्यक्ति में निगलने में दर्द, गर्दन की स्थायी गाँठ या सामान्य कान के साथ लगातार कान दर्द हो तो इसका शक ज़रूर करें।"
+   },
+   "see": {
+    "img": "learn/media/en6-hypopharynx-cancer.webp"
+   },
+   "test": {
+    "mcqTopic": "head-neck-tumours"
+   },
+   "verify": [
+    "AJCC 8th edition hypopharynx T categories: T1 up to 2 cm and 1 subsite, T2 >2 to 4 cm or >1 subsite/adjacent site without hemilarynx fixation, T3 >4 cm or hemilarynx fixation or oesophageal mucosa extension, T4a thyroid/cricoid cartilage, hyoid, thyroid gland, oesophageal muscle or central soft tissue, T4b prevertebral fascia, carotid encasement or mediastinum",
+    "Plummer-Vinson (Paterson-Brown-Kelly) syndrome: iron deficiency anaemia, postcricoid/upper oesophageal webs and progressive dysphagia, carrying risk of postcricoid squamous cell carcinoma",
+    "Referred otalgia pathway: internal laryngeal branch of vagus (CN X) from piriform fossa mucosa referring via auricular branch of vagus (Arnold nerve)",
+    "UK National Multidisciplinary Guidelines (J Laryngol Otol 2016) on CT head/neck/chest, MRI for advanced primary disease, PET-CT for distant spread/extent, rigid endoscopy under GA and proactive nutritional support; NICE NG12 sections 1.2 and 1.8"
    ]
   },
   "en6-nasopharyngeal-cancer": {

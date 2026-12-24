@@ -1,0 +1,258 @@
+{
+  "id": "en2-ear-pain-discharge",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Five sensory nerve pathways of referred otalgia (CN V3, VII, IX, X, C2 to C3) per StatPearls NBK549830",
+      "CSF otorrhoea acute safety steps (no packing, no syringing, no ear drops, urgent referral)",
+      "Necrotising otitis externa red flags aligned with kb/clinical-protocols/otitis-externa-and-ear-wax.json"
+    ]
+  },
+  "competencies": [
+    "EN4.1",
+    "EN4.5"
+  ],
+  "title": {
+    "en": "Earache and ear discharge: finding the cause",
+    "hi": "कान दर्द और कान बहना: कारण खोजना"
+  },
+  "idea": {
+    "en": "Earache with a normal canal and eardrum is [[en2-referred-otalgia]] until an extra-otic cause is excluded. Ear discharge means skin or drum breakdown: separate outer canal, middle ear and post-traumatic skull-base sources before prescribing drops.",
+    "hi": "सामान्य नली और पर्दे के साथ कान दर्द तब तक [[en2-referred-otalgia]] है जब तक कान के बाहर का कारण खारिज न हो जाए। कान बहने का अर्थ है त्वचा या पर्दे की परत टूटना: बूँदें लिखने से पहले बाहरी नली, मध्य कान और चोट-जनित स्कल-बेस स्रोत अलग करें।"
+  },
+  "see": {
+    "img": "learn/media/en2-ear-pain-discharge.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Cross-sectional medical illustration of the external ear showing a subperichondrial pinna haematoma, auricular cartilage, red swollen ear canal walls narrowed by oedema with yellow-green discharge, and the tympanic membrane at the medial end of the canal.",
+      "hi": "बाहरी कान का क्रॉस-सेक्शन चित्र जिसमें पिन्ना का सबपेरीकॉन्ड्रियल हीमेटोमा, ऑरिकुलर उपास्थि, सूजी हुई लाल कान नली की दीवारें, हरा-पीला स्राव और नली के अंदरूनी सिरे पर कान का पर्दा दिख रहा है।"
+    },
+    "caption": {
+      "en": "External ear causes of pain and discharge: pinna haematoma, oedematous canal walls, purulent debris and the tympanic membrane barrier at the deep end.",
+      "hi": "दर्द और स्राव के बाहरी कान कारण: पिन्ना हीमेटोमा, सूजी नली दीवारें, मवाद जैसा स्राव और गहरे सिरे पर कान के पर्दे का अवरोध।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.538,
+        "y": 0.333,
+        "label": {
+          "en": "Auricular cartilage",
+          "hi": "ऑरिकुलर उपास्थि"
+        },
+        "note": {
+          "en": "Avascular cartilage nourished by perichondrium. Trauma causing a subperichondrial haematoma needs prompt drainage and bolstered dressing to prevent cauliflower ear.",
+          "hi": "रक्तवाहिका-रहित उपास्थि जिसे पेरीकॉन्ड्रियम पोषण देता है। चोट से बने हीमेटोमा को तुरंत निकालना ज़रूरी है ताकि कान विकृत न हो।"
+        }
+      },
+      {
+        "x": 0.675,
+        "y": 0.57,
+        "label": {
+          "en": "Canal wall oedema",
+          "hi": "नली की दीवार में सूजन"
+        },
+        "note": {
+          "en": "Swollen canal skin with marked tragal or pinna tenderness separates acute otitis externa from middle-ear infection.",
+          "hi": "ट्रैगस या पिन्ना दबाने पर तेज़ दर्द के साथ सूजी दीवार एक्यूट ओटाइटिस एक्सटर्ना को मध्य कान संक्रमण से अलग करती है।"
+        }
+      },
+      {
+        "x": 0.69,
+        "y": 0.61,
+        "label": {
+          "en": "Canal discharge",
+          "hi": "नली का स्राव"
+        },
+        "note": {
+          "en": "Scant debris with an intact drum fits otitis externa or otomycosis; profuse mucoid or foul discharge through a hole points to middle-ear disease.",
+          "hi": "साबुत पर्दे के साथ कम स्राव ओटाइटिस एक्सटर्ना या फ़ंगस बताता है; छिद्र से अधिक या बदबूदार स्राव मध्य कान रोग दर्शाता है।"
+        }
+      },
+      {
+        "x": 0.768,
+        "y": 0.61,
+        "label": {
+          "en": "Tympanic membrane",
+          "hi": "कान का पर्दा"
+        },
+        "note": {
+          "en": "Intact and normal points to referred otalgia; bulging fits AOM; perforated points to traumatic tear or CSOM.",
+          "hi": "सामान्य व साबुत पर्दा संदर्भित दर्द, उभरा पर्दा AOM और छिद्र चोट या CSOM दर्शाता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Sort otalgia into primary (originating in the ear) and secondary or [[en2-referred-otalgia]] (pain from shared cranial and cervical nerves). Begin by asking onset, side, severity, tragal pain, hearing loss, tinnitus, vertigo, discharge and upper aerodigestive red flags such as dysphagia, hoarseness or weight loss.",
+        "hi": "कान दर्द (otalgia) को प्राथमिक (कान से शुरू) और द्वितीयक या [[en2-referred-otalgia]] (साझा तंत्रिकाओं से आया दर्द) में बाँटें। शुरुआत, पक्ष, तीव्रता, ट्रैगस दर्द, बहरापन, टिनिटस, चक्कर, स्राव और निगलने में कठिनाई, बैठी आवाज़ या वज़न घटने जैसे चेतावनी लक्षण पूछें।"
+      },
+      {
+        "en": "Use gentle tragal pressure and pinna tug last: marked tenderness with a swollen canal points to acute otitis externa (treated with cleaning and topical drops, covered in its dedicated lesson). A normal canal with a red bulging drum indicates acute otitis media (covered separately).",
+        "hi": "जाँच के अंत में ट्रैगस दबाएँ व पिन्ना हल्के खींचें: सूजी नली व तेज़ कोमलता एक्यूट ओटाइटिस एक्सटर्ना बताती है (उपचार अलग पाठ में)। सामान्य नली व उभरा लाल पर्दा एक्यूट ओटाइटिस मीडिया है (अलग पाठ में)।"
+      },
+      {
+        "en": "Classify ear discharge (otorrhoea) by character and odour: cheesy or black-dotted debris with itch fits otomycosis; acute pain suddenly relieved by a gush suggests AOM with fresh perforation; painless non-foul mucopurulent discharge fits mucosal CSOM, whereas scant foul discharge with attic keratin warns of cholesteatoma (both covered in their own lessons).",
+        "hi": "कान स्राव (otorrhoea) को स्वरूप व गंध से वर्गीकृत करें: खुजली व पनीर जैसा या काले दानों वाला मैल ओटोमाइकोसिस; तेज़ दर्द का अचानक स्राव से घटना ताज़ा छेद वाला AOM; बिना दर्द व बिना बदबू का स्राव म्यूकोसल CSOM, और थोड़ा बदबूदार स्राव कोलेस्टियाटोमा बताता है (दोनों के अलग पाठ हैं)।"
+      },
+      {
+        "en": "After head trauma, treat clear watery ear discharge as cerebrospinal fluid (CSF) otorrhoea until excluded. Do NOT pack the canal tightly, do NOT syringe and do NOT instil ear drops; elevate the head end and arrange urgent ENT or neurosurgical assessment. Blood with a dark intact drum (haemotympanum) or Battle sign points to a basal skull fracture.",
+        "hi": "सिर की चोट के बाद साफ़ पानी जैसा कान स्राव खारिज होने तक मस्तिष्कमेरु द्रव (CSF) मानें। नली कसकर पैक न करें, सिरिंज न करें और बूँदें न डालें; सिर ऊँचा रखें और तुरंत ENT/न्यूरोसर्जरी रेफ़रल करें। गहरे नीले-काले पर्दे के साथ खून (haemotympanum) या Battle चिह्न स्कल-बेस फ़्रैक्चर दर्शाता है।"
+      },
+      {
+        "en": "When the pinna, canal and drum look completely normal, map the five sensory nerve pathways of referred otalgia: trigeminal CN V3 (auriculotemporal nerve: lower molars, mandible, temporomandibular joint, anterior tongue), facial CN VII (small conchal/canal zone: herpes zoster oticus vesicles), glossopharyngeal CN IX (Jacobson's nerve: tonsil, posterior tongue, oropharynx), vagus CN X (Arnold's nerve: larynx, hypopharynx, oesophagus), and cervical plexus C2 to C3 (cervical spine, neck muscles and nodes).",
+        "hi": "जब पिन्ना, नली व पर्दा सामान्य दिखें, तो संदर्भित दर्द की पाँच तंत्रिकाएँ जाँचें: ट्राइजेमिनल CN V3 (निचले दाँत, जबड़े का जोड़ TMJ, जीभ का अगला भाग), फ़ेशियल CN VII (कॉन्का का छोटा भाग; ज़ोस्टर छाले), ग्लोसोफ़ैरिंजियल CN IX (टॉन्सिल, जीभ का पिछला भाग, ओरोफ़ैरिंक्स), वेगस CN X (लैरिंक्स, हाइपोफ़ैरिंक्स, ग्रासनली) और सर्वाइकल प्लेक्सस C2 से C3 (गर्दन की हड्डी, माँसपेशियाँ व ग्रंथियाँ)।"
+      },
+      {
+        "en": "Examine teeth, temporomandibular joint tenderness/click, tonsils, tongue base, neck spine and, in smokers or adults over 45 with persistent unilateral otalgia, perform flexible laryngoscopy and pharyngoscopy to exclude an occult carcinoma of the tonsil, tongue base, piriform fossa or larynx.",
+        "hi": "दाँत, जबड़े के जोड़ (TMJ) में दर्द/क्लिक, टॉन्सिल, जीभ का आधार और गर्दन की हड्डी जाँचें। धूम्रपान करने वाले या 45 वर्ष से अधिक वयस्क में लगातार एकतरफ़ा कान दर्द होने पर टॉन्सिल, जीभ आधार, पाइरिफ़ॉर्म फ़ॉसा या लैरिंक्स के छिपे कैंसर को खारिज करने हेतु लचीली लैरिंजोस्कोपी करें।"
+      },
+      {
+        "en": "Screen for two urgent ear-pain emergencies: necrotising (malignant) otitis externa in elderly, diabetic or immunocompromised patients (severe nocturnal pain, canal-floor granulation, CN VII palsy), and Ramsay Hunt syndrome (conchal vesicles with ipsilateral facial weakness).",
+        "hi": "दो तत्काल आपात स्थितियाँ अवश्य जाँचें: बुज़ुर्ग, मधुमेह या कम प्रतिरोधकता वाले मरीज़ में नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना (रात को गहरा दर्द, नली के फर्श पर दानेदार ऊतक, CN VII पक्षाघात), और रैमसे हंट सिंड्रोम (कान में छाले और उसी तरफ चेहरे की कमज़ोरी)।"
+      },
+      {
+        "en": "Match treatment to the source: analgesia for every patient, dry aural toilet plus appropriate topical therapy for confirmed canal or mucosal middle-ear disease (non-ototoxic fluoroquinolone drops if perforated or unseen drum), and targeted management or urgent referral for referred, traumatic or malignant causes.",
+        "hi": "स्रोत के अनुसार इलाज करें: हर मरीज़ को दर्द निवारक दें, बाहरी नली या म्यूकोसल मध्य कान संक्रमण में ड्राई सफ़ाई व उपयुक्त बूँदें (फटे या न दिखने वाले पर्दे पर केवल सुरक्षित फ़्लोरोक्विनोलोन बूँदें) दें, और संदर्भित, चोट-जनित या कैंसर संबंधी कारणों में उचित इलाज या तत्काल रेफ़रल करें।"
+      }
+    ],
+    "analogy": {
+      "en": "Think of earache as a shared switchboard: the ear, teeth, jaw joint, tonsils and larynx all plug into the same five lines, so a normal drum tells you to trace the other plugs.",
+      "hi": "कान दर्द को साझा स्विचबोर्ड समझें: कान, दाँत, जबड़े का जोड़, टॉन्सिल और लैरिंक्स एक ही पाँच नसों से जुड़े हैं, इसलिए सामान्य पर्दा मिलने पर बाकी अंगों की जाँच ज़रूरी है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Marked tragal tenderness points to the ear canal (otitis externa), whereas painless normal otoscopy points to referred pain.",
+      "hi": "ट्रैगस दबाने पर तेज़ दर्द बाहरी नली (ओटाइटिस एक्सटर्ना) बताता है, जबकि सामान्य ओटोस्कोपी संदर्भित दर्द दर्शाती है।"
+    },
+    {
+      "en": "Clear watery otorrhoea after head injury is CSF until proven otherwise: no packing, no syringing, no ear drops.",
+      "hi": "सिर की चोट के बाद पानी जैसा कान स्राव खारिज होने तक CSF है: पैकिंग, सिरिंज और बूँदें बिल्कुल न करें।"
+    },
+    {
+      "en": "Persistent unilateral otalgia with a normal ear in an older smoker warrants laryngeal and pharyngeal scoping for occult cancer.",
+      "hi": "बुज़ुर्ग धूम्रपान करने वाले में सामान्य कान के साथ लगातार एकतरफ़ा दर्द छिपे कैंसर की जाँच हेतु लैरिंजोस्कोपी माँगता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "In your next normal-drum earache, systematically examine the lower molars, TMJ, tonsils, tongue base and cervical spine before diagnosing idiopathic pain.",
+      "hi": "अगले सामान्य-पर्दा कान दर्द में अज्ञात कारण लिखने से पहले निचले दाँत, TMJ, टॉन्सिल, जीभ का आधार और गर्दन की हड्डी क्रम से जाँचें।"
+    },
+    {
+      "en": "Write out the five referred-otalgia nerve pathways (CN V3, VII, IX, X, C2 to C3) alongside one classic primary source for each.",
+      "hi": "संदर्भित कान दर्द की पाँचों तंत्रिकाएँ (CN V3, VII, IX, X, C2 से C3) और हर एक का एक मुख्य स्रोत लिखकर याद करें।"
+    }
+  ],
+  "remember": {
+    "en": "Localise pain and discharge by canal, drum and trauma history; clear watery fluid after injury is CSF (no drops/packing/syringing), and a normal ear with persistent pain needs a CN V3/VII/IX/X/C2-C3 search.",
+    "hi": "नली, पर्दे व चोट के इतिहास से स्रोत पहचानें; चोट के बाद पानी जैसा स्राव CSF है (पैकिंग/सिरिंज/बूँदें नहीं), और सामान्य कान में लगातार दर्द होने पर CN V3/VII/IX/X/C2-C3 के अंग जाँचें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 62-year-old smoker has 6 weeks of persistent right ear pain with normal otoscopy and mild hoarseness. Which nerve most likely refers pain from a hidden laryngeal lesion?",
+        "hi": "62 वर्षीय धूम्रपान करने वाले को 6 सप्ताह से दाएँ कान में लगातार दर्द, सामान्य ओटोस्कोपी और हल्की बैठी आवाज़ है। छिपे लैरिंक्स घाव से दर्द किस तंत्रिका द्वारा आता है?"
+      },
+      "o": [
+        {
+          "en": "Vagus nerve CN X (Arnold's branch)",
+          "hi": "वेगस नर्व CN X (आर्नल्ड शाखा)"
+        },
+        {
+          "en": "Mandibular nerve CN V3 (TMJ branch)",
+          "hi": "मैंडिबुलर नर्व CN V3 (TMJ शाखा)"
+        },
+        {
+          "en": "Cervical plexus C2 to C3 branches",
+          "hi": "सर्वाइकल प्लेक्सस C2 से C3 शाखाएँ"
+        },
+        {
+          "en": "Facial nerve CN VII motor fibres",
+          "hi": "फ़ेशियल नर्व CN VII मोटर रेशे"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "The vagus nerve (CN X) supplies both the larynx/hypopharynx and part of the external ear canal via Arnold's auricular branch, so laryngeal malignancy classically refers pain to the ear. CN V3 (the nearest wrong sensory option) carries pain from the lower teeth, mandible and TMJ rather than the larynx.",
+        "hi": "वेगस नर्व (CN X) लैरिंक्स/हाइपोफ़ैरिंक्स और आर्नल्ड शाखा से बाहरी नली दोनों को आपूर्ति देती है, इसलिए लैरिंक्स कैंसर कान में दर्द भेजता है। CN V3 (निकटतम गलत संवेदी विकल्प) दाँत, जबड़े और TMJ से दर्द लाती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Two hours after a road collision, a patient leaks clear watery fluid from the left ear. What is the safest immediate ear care?",
+        "hi": "सड़क दुर्घटना के 2 घंटे बाद मरीज़ के बाएँ कान से साफ़ पानी जैसा द्रव बह रहा है। सबसे सुरक्षित तत्काल कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Pack the canal firmly with gauze",
+          "hi": "गॉज़ से नली को कसकर पैक करें"
+        },
+        {
+          "en": "Irrigate gently with warm saline",
+          "hi": "गुनगुने सलाइन से धीरे धोएँ"
+        },
+        {
+          "en": "Instil ciprofloxacin ear drops",
+          "hi": "सिप्रोफ़्लॉक्सासिन ईयर ड्रॉप्स डालें"
+        },
+        {
+          "en": "Head elevated, no drops or pack",
+          "hi": "सिर ऊँचा रखें, पैक या बूँदें नहीं"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Clear watery otorrhoea after head trauma is CSF until excluded; keep the head elevated, place only a loose sterile pad externally and refer urgently without packing, syringing or ear drops. Instilling ciprofloxacin drops (the nearest wrong 'gentle' option) or packing risks introducing intracranial infection.",
+        "hi": "सिर चोट के बाद साफ़ पानी जैसा स्राव खारिज होने तक CSF है; सिर ऊँचा रखकर बाहर हल्की स्टेराइल पैड रखें और पैकिंग, सिरिंज या बूँदें न करें। सिप्रोफ़्लॉक्सासिन बूँदें (निकटतम गलत विकल्प) या पैकिंग मस्तिष्क में संक्रमण पहुँचा सकती हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 29-year-old woman has normal ear canals and pearly grey drums, but unilateral earache worsened by chewing and clicking near her jaw. Which nerve mediates this referred pain?",
+        "hi": "29 वर्षीय महिला की नली व पर्दे सामान्य हैं, पर चबाने से और जबड़े के पास क्लिक के साथ एकतरफ़ा कान दर्द बढ़ता है। यह दर्द किस तंत्रिका से आ रहा है?"
+      },
+      "o": [
+        {
+          "en": "Glossopharyngeal nerve CN IX",
+          "hi": "ग्लोसोफ़ैरिंजियल नर्व CN IX"
+        },
+        {
+          "en": "Trigeminal CN V3 (auriculotemporal)",
+          "hi": "ट्राइजेमिनल CN V3 (ऑरिकुलोटेम्पोरल)"
+        },
+        {
+          "en": "Vagus nerve CN X (Arnold's branch)",
+          "hi": "वेगस नर्व CN X (आर्नल्ड शाखा)"
+        },
+        {
+          "en": "Greater auricular nerve C2 to C3",
+          "hi": "ग्रेटर ऑरिकुलर नर्व C2 से C3"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Temporomandibular joint dysfunction and dental pathology refer pain to the ear along the auriculotemporal branch of the mandibular division (CN V3). Glossopharyngeal CN IX (the nearest wrong cranial nerve option) mediates referred pain from the tonsil, oropharynx and posterior third of tongue.",
+        "hi": "जबड़े के जोड़ (TMJ) और दाँतों की समस्या ऑरिकुलोटेम्पोरल शाखा (CN V3) से कान में दर्द भेजती है। ग्लोसोफ़ैरिंजियल CN IX (निकटतम गलत विकल्प) टॉन्सिल, ओरोफ़ैरिंक्स और जीभ के पिछले भाग से दर्द लाती है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "middle-ear-infection"
+  },
+  "glossary": [
+    "en2-referred-otalgia"
+  ],
+  "sources": [
+    "StatPearls: Otalgia (2024). https://www.ncbi.nlm.nih.gov/books/NBK549830/",
+    "Rosenfeld RM et al. Clinical Practice Guideline: Acute Otitis Externa Executive Summary. Otolaryngol Head Neck Surg (2014). https://pubmed.ncbi.nlm.nih.gov/24492208/",
+    "Brennan-Jones CG et al. Topical antibiotics for chronic suppurative otitis media. Cochrane Database Syst Rev (2020). https://pubmed.ncbi.nlm.nih.gov/31896168/"
+  ]
+}
