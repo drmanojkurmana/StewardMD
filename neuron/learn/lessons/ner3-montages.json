@@ -1,0 +1,177 @@
+{
+ "id": "ner3-montages",
+ "unit": "ner3",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Bipolar phase reversal locates the negative peak; referential/average montages show the true amplitude and field."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Montages and phase reversal",
+  "hi": "Montages और phase reversal"
+ },
+ "idea": {
+  "en": "A montage is a different camera angle on the same recording. Flip between bipolar and average views to prove both location and field.",
+  "hi": "montage एक ही रिकॉर्डिंग को देखने का अलग कोण है। जगह और फैलाव साबित करने के लिए bipolar व average दोनों देखें।"
+ },
+ "see": {
+  "diagram": "diagrams/ner3-montages.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Longitudinal bipolar chain F7-T3 and T3-T5 showing opposing spikes meeting at T3, next to an average montage bar showing peak voltage at T3.",
+   "hi": "F7-T3 और T3-T5 की bipolar chain में T3 पर मिलती उलटी spikes, और बगल में average montage में T3 का सबसे बड़ा शिखर।"
+  },
+  "caption": {
+   "en": "Because negative draws upward, a negative peak at T3 flips F7-T3 down and T3-T5 up.",
+   "hi": "negative ऊपर बनने से T3 का negative शिखर F7-T3 को नीचे और T3-T5 को ऊपर मोड़ता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.25,
+    "y": 0.345,
+    "label": {
+     "en": "F7-T3 down",
+     "hi": "F7-T3 नीचे"
+    },
+    "note": {
+     "en": "F7 minus big negative T3 equals a positive difference, plotted downward.",
+     "hi": "F7 घटा बड़ा negative T3 positive अंतर देता है, जो नीचे दिखता है।"
+    }
+   },
+   {
+    "x": 0.244,
+    "y": 0.753,
+    "label": {
+     "en": "T3-T5 up",
+     "hi": "T3-T5 ऊपर"
+    },
+    "note": {
+     "en": "Big negative T3 minus T5 equals a negative difference, plotted upward.",
+     "hi": "बड़ा negative T3 घटा T5 negative अंतर देता है, जो ऊपर दिखता है।"
+    }
+   },
+   {
+    "x": 0.82,
+    "y": 0.49,
+    "label": {
+     "en": "Average view",
+     "hi": "Average दृश्य"
+    },
+    "note": {
+     "en": "Confirms T3 is tallest and nearby F7, T5 and C3 hold smaller copies.",
+     "hi": "पुष्टि करता है कि T3 सबसे बड़ा है और F7, T5 व C3 में छोटा असर है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Every EEG channel subtracts Input 2 from Input 1 (G1 minus G2). Negative results point upward.",
+    "hi": "हर EEG channel पहले से दूसरा बिंदु घटाता है (G1 घटा G2)। negative नतीजा ऊपर जाता है।"
+   },
+   {
+    "en": "In a longitudinal bipolar (double banana) chain, neighbouring channels share an electrode, so a negative sharp wave at T3 makes F7-T3 point down and T3-T5 point up.",
+    "hi": "double banana chain में पड़ोसी channels एक electrode साझा करते हैं; इसलिए T3 का negative spike F7-T3 नीचे और T3-T5 ऊपर मोड़ता है।"
+   },
+   {
+    "en": "Transverse bipolar montages run left to right, helping separate parasagittal (C3, C4) from mid-temporal (T3, T4) spikes as in SeLECTS.",
+    "hi": "transverse montage बाएँ से दाएँ चलता है और SeLECTS जैसी C3/C4 और T3/T4 spikes को साफ़ अलग करता है।"
+   },
+   {
+    "en": "An average referential montage shows raw amplitude and separates a broad physiological field from an isolated electrode pop, though a widespread wave can distort the average.",
+    "hi": "average montage असली ऊँचाई और फैलाव दिखाता है तथा electrode pop को पकड़ता है, हालांकि पूरे सिर की बड़ी तरंग average को बिगाड़ सकती है।"
+   }
+  ],
+  "analogy": {
+   "en": "A bipolar chain acts like compass needles pointing toward a magnet. The average montage shows how tall the hill itself stands.",
+   "hi": "bipolar chain चुंबक की ओर इशारा करने वाली सुइयों जैसा है। average montage दिखाता है कि पहाड़ी असल में कितनी ऊँची है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "A single bad electrode creates a mirror-image phase reversal too; verify spread into nearby chains and check average view.",
+   "hi": "ख़राब electrode भी उलटा phase reversal बना देता है; पड़ोसी chains और average montage में फैलाव ज़रूर देखें।"
+  },
+  {
+   "en": "If the tips point away from each other (F7-T3 up, T3-T5 down), the peak at T3 is positive, not negative.",
+   "hi": "अगर नोक एक-दूसरे से दूर मुड़े (F7-T3 ऊपर, T3-T5 नीचे) तो T3 का शिखर positive है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Inspect patients 5, 9, 15 and 22 while switching among banana, transverse and average montages.",
+   "hi": "मरीज़ 5, 9, 15 और 22 में banana, transverse और average montages बदलकर देखें।"
+  }
+ ],
+ "remember": {
+  "en": "Tips pointing together mark a negative peak. Always confirm the field in a second montage.",
+  "hi": "मिलती हुई नोक negative शिखर बताती है। दूसरे montage में फैलाव की पुष्टि हमेशा करें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "In a longitudinal bipolar montage, F7-T3 points down and T3-T5 points up simultaneously. Where is the negative maximum?",
+    "hi": "double banana में F7-T3 नीचे और T3-T5 ऊपर एक साथ जाते हैं। सबसे बड़ा negative बिंदु कहाँ है?"
+   },
+   "o": [
+    {
+     "en": "F7",
+     "hi": "F7"
+    },
+    {
+     "en": "T3",
+     "hi": "T3"
+    },
+    {
+     "en": "T5",
+     "hi": "T5"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "T3 is the shared electrode: G2 in F7-T3 (downward) and G1 in T3-T5 (upward).",
+    "hi": "T3 साझा बिंदु है: F7-T3 में G2 (नीचे) और T3-T5 में G1 (ऊपर)।"
+   }
+  },
+  {
+   "q": {
+    "en": "Why should you switch to an average montage when you suspect an electrode pop?",
+    "hi": "electrode pop का शक होने पर average montage क्यों देखें?"
+   },
+   "o": [
+    {
+     "en": "It confirms whether the spike sits on one channel alone or spreads across nearby electrodes",
+     "hi": "यह बताता है कि spike अकेले एक channel में है या पास के electrodes में भी फैली है"
+    },
+    {
+     "en": "It automatically removes every seizure from the screen",
+     "hi": "यह स्क्रीन से हर दौरे को अपने-आप हटा देता है"
+    },
+    {
+     "en": "It reverses left and right labels",
+     "hi": "यह बाएँ और दाएँ नाम उलट देता है"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "An electrode pop has no physiological field, so only the single bad electrode jumps in the average view.",
+    "hi": "electrode pop का कोई दिमागी फैलाव नहीं होता, इसलिए average दृश्य में केवल वही एक बिंदु उछलता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "eeg"
+ },
+ "glossary": [],
+ "sources": [
+  "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK390349/",
+  "Self-Limited Epilepsy with Centrotemporal Spikes (SeLECTS). StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK534845/"
+ ]
+}

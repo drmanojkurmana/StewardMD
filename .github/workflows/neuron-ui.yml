@@ -11,7 +11,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     env:
       CHROME: /usr/bin/google-chrome
       SHOTS: test-output/neuron
@@ -22,6 +22,18 @@ jobs:
           node-version: '24'
       - name: Neûron in the real app
         run: node test/run-neuron-lesion-ui.mjs
+      - name: Stroke Lab
+        if: always()
+        run: node test/run-neuron-stroke-ui.mjs
+      - name: EEG Lab
+        if: always()
+        run: node test/run-neuron-eeg-ui.mjs
+      - name: Nerve Lab
+        if: always()
+        run: node test/run-neuron-nerve-ui.mjs
+      - name: Question bank and bedside tab
+        if: always()
+        run: node test/run-neuron-bank-bedside-ui.mjs
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

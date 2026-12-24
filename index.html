@@ -2511,7 +2511,7 @@ window.openExternal = function (u) {
 <script>/* smd_lazy_boot: Clinical Documents */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("clinical_docs",["/clinical-docs.js?v=docs4-col1-wa1.598e7e3c41bc-hap1"],{deps:["specialty_kits"]});</script>
 <!-- Clinical review desk: clinicians approve or comment on AI-drafted protocols, kits and consent templates,
      then export the decisions (applied with scripts/apply-reviews.mjs). Flag smd_review_desk (default ON). -->
-<script>/* smd_lazy_boot: Review Desk */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("review_desk",["/review-prepfix.js?v=pf3","/review-desk.js?v=rev5-prep3-anest2-onc2-ipad1-hap1-tcl1-oto1"],{deps:["specialty_kits","kb_protocols","bulletins"]});</script>
+<script>/* smd_lazy_boot: Review Desk */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("review_desk",["/review-prepfix.js?v=pf3","/review-desk.js?v=rev5-prep3-anest2-onc2-ipad1-hap1-tcl1-oto1-nrn4"],{deps:["specialty_kits","kb_protocols","bulletins"]});</script>
 <!-- Clinical Bulletins: signed practice updates on the disease reader (flag smd_kb_bulletins, default off)
      + the Review Desk signing tab. docs/CLINICAL_AUTO_UPDATE_ENGINEERING_SPEC.md -->
 <script>/* smd_lazy_boot: Clinical Bulletins */(window.SMD_LAZY_BOOT?SMD_LAZY_BOOT.block:function(n,s){var h="";for(var i=0;i<s.length;i++)h+='<script src="'+s[i]+'" defer><\/script>';document.write(h);})("bulletins",["/bulletins.js?v=bl6-cme1","/bulletins-desk.js?v=bl10"]);</script>
@@ -3340,7 +3340,7 @@ window.openExternal = function (u) {
 <!-- Otós (Ear, Nose and Throat): only the loader at boot; the engine and its files load on first open (otos-loader.js) -->
 <script src="/otos-loader.js?v=oto4" defer></script>
 <!-- Neûron (Neurology): only the loader at boot, as Otós -->
-<script src="/neuron-loader.js?v=nrn3" defer></script>
+<script src="/neuron-loader.js?v=nrn4" defer></script>
 <!-- Anaesthetica (Anaesthesia, code id narke): only the loader at boot; the engine and its files load on first open (narke-loader.js) -->
 <script src="/narke-loader.js?v=nrk22-lnliv1" defer></script>
 <!-- Kardia (Echo + ECG learning): only the loader at boot; the engine and Kardia files load on first open (kardia-loader.js).
