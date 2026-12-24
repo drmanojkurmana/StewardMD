@@ -12,7 +12,7 @@
       "MRI compatibility varies by device magnet generation (do not state blanket safe/unsafe)"
     ]
   },
-  "competencies": [],
+  "competencies": ["EN4.20"],
   "title": {
     "en": "Cochlear implants: candidacy, imaging and surgery",
     "hi": "कॉक्लियर इम्प्लांट: पात्रता, इमेजिंग और सर्जरी"
@@ -22,76 +22,77 @@
     "hi": "कॉक्लियर इम्प्लांट ख़राब हेयर सेल को छोड़कर [[enr1-facial-recess]] के रास्ते scala tympani में रखे इलेक्ट्रोड से सीधे spiral ganglion न्यूरॉन्स को उत्तेजित करता है।"
   },
   "see": {
-    "diagram": "diagrams/enr1-cochlear-implant.svg",
-    "w": 480,
-    "h": 300,
+    "img": "learn/media/enr1-cochlear-implant.webp",
+    "w": 960,
+    "h": 720,
     "alt": {
-      "en": "Anatomical cross-section of the temporal bone without text showing a cochlear implant receiver-stimulator seated under the scalp in a mastoid well, the insulated electrode lead traversing the triangular facial recess while sparing the yellow vertical facial nerve (CN VII), entering the single coiled cochlea at the round window and curving cleanly inside the dark scala tympani spiral with teal electrode contacts adjacent to the central yellow spiral ganglion.",
-      "hi": "टेम्पोरल बोन का बिना पाठ का क्रॉस-सेक्शन: त्वचा के नीचे मैस्टॉइड गड्ढे में receiver-stimulator, पीली CN VII को बचाते हुए facial recess से गुज़रती इलेक्ट्रोड तार, जो round window से प्रवेश करके अकेली घुमावदार कॉक्लिया के scala tympani में teal कॉन्टैक्ट्स के साथ spiral ganglion के चारों ओर लिपटी है।"
+      "en": "Cutaway medical illustration without text showing one large snail-shaped cochlea with about 2.5 turns opened to reveal a thin white electrode with small silver contacts entering at the round window near the base and curling about 1.5 turns inside while the apical turn stays empty. The white lead runs backward to the left through a drilled channel in mastoid bone. Below and separate from the lead sit the intact ear canal, pearly eardrum and ossicles.",
+      "hi": "बिना पाठ का क्रॉस-सेक्शन चित्र जिसमें एक बड़ी, लगभग 2.5 मोड़ों वाली खुली कॉक्लिया (cochlea) दिखती है। छोटे सिल्वर कॉन्टैक्ट वाला एक पतला सफ़ेद इलेक्ट्रोड आधार के पास round window से प्रवेश करके भीतर लगभग 1.5 मोड़ तक मुड़ा है और शीर्ष वाला मोड़ खाली है। पतली तार बाईं ओर हड्डी में ड्रिल की गई नली से पीछे जाती है। नीचे और इस तार से अलग सुरक्षित कान की नली, कान का पर्दा और अस्थिकाएँ हैं।"
     },
     "caption": {
-      "en": "Cochlear implant pathway through the facial recess into the round window and scala tympani of a single anatomically normal cochlea, stimulating the spiral ganglion directly.",
-      "hi": "Facial recess और round window के रास्ते अकेली सामान्य कॉक्लिया के scala tympani में डाला गया कोक्लियर इम्प्लांट इलेक्ट्रोड, जो सीधे spiral ganglion को उत्तेजित करता है।"
+      "en": "Cochlear implant electrode entering at the round window and curling about 1.5 turns inside the cutaway cochlea, with the lead running back through drilled mastoid bone separate from the intact eardrum and ear canal. The cochlea is drawn much larger than life.",
+      "hi": "Round window से कॉक्लिया में लगभग 1.5 मोड़ तक डाला गया कॉक्लियर इम्प्लांट इलेक्ट्रोड; इसकी तार हड्डी की नली से पीछे जाती है और सुरक्षित कान के पर्दे व बाहरी नली से अलग रहती है। कॉक्लिया असल आकार से बहुत बड़ा दिखाया गया है।"
     },
+    "credit": "Original, MAIKNOWLEDGE LLP",
     "hotspots": [
       {
-        "x": 0.221,
-        "y": 0.28,
+        "x": 0.26,
+        "y": 0.575,
         "label": {
-          "en": "Receiver-stimulator",
-          "hi": "रिसीवर-स्टिमुलेटर"
+          "en": "Lead in drilled bone channel",
+          "hi": "ड्रिल की गई हड्डी नली में तार"
         },
         "note": {
-          "en": "Seated in a drilled subperiosteal well behind the mastoid; receives coded RF signals from the external processor.",
-          "hi": "मैस्टॉइड के पीछे बनी हड्डी की सतह में रखा जाता है और बाहरी प्रोसेसर से RF संकेत लेता है।"
+          "en": "The insulated lead passes back through a drilled mastoid channel behind the middle ear, away from the ear canal.",
+          "hi": "यह तार मध्य कान के पीछे हड्डी में बनी नली से गुज़रती है और बाहरी कान की नली से अलग रहती है।"
         }
       },
       {
-        "x": 0.604,
-        "y": 0.58,
+        "x": 0.415,
+        "y": 0.525,
         "label": {
           "en": "Round window entry",
           "hi": "Round window प्रवेश"
         },
         "note": {
-          "en": "Preferred atraumatic portal into the basal turn of the scala tympani to preserve residual hearing and cochlear structures.",
-          "hi": "बची हुई सुनने की शक्ति और कॉक्लिया की संरचना बचाने के लिए scala tympani में प्रवेश का सुरक्षित मार्ग।"
+          "en": "Preferred portal near the cochlear base for atraumatic entry into the scala tympani.",
+          "hi": "Scala tympani में सुरक्षित प्रवेश के लिए कॉक्लिया के आधार के पास मुख्य मार्ग।"
         }
       },
       {
-        "x": 0.725,
-        "y": 0.347,
+        "x": 0.635,
+        "y": 0.375,
         "label": {
-          "en": "Electrode array (scala tympani)",
-          "hi": "इलेक्ट्रोड ऐरे (scala tympani)"
+          "en": "Electrode array (1.5 turns)",
+          "hi": "इलेक्ट्रोड ऐरे (1.5 मोड़)"
         },
         "note": {
-          "en": "Coils smoothly inside the outer scala tympani turn with tonotopic contacts (high frequencies at base, low toward apex).",
-          "hi": "कॉक्लिया के scala tympani में सहजता से लिपटा रहता है (आधार पर उच्च आवृत्ति, शीर्ष पर निम्न आवृत्ति)।"
+          "en": "Small metal contacts along the white array stimulate spiral ganglion fibres tonotopically from base toward apex.",
+          "hi": "सफ़ेद ऐरे पर लगे छोटे धातु कॉन्टैक्ट आधार से शीर्ष की ओर spiral ganglion तंतुओं को उत्तेजित करते हैं।"
         }
       },
       {
-        "x": 0.704,
-        "y": 0.5,
+        "x": 0.64,
+        "y": 0.19,
         "label": {
-          "en": "Spiral ganglion",
-          "hi": "Spiral ganglion"
+          "en": "Unoccupied apical turn",
+          "hi": "खाली शीर्ष मोड़"
         },
         "note": {
-          "en": "Direct electrical stimulation of these first-order auditory neurones bypasses damaged organ of Corti hair cells.",
-          "hi": "ख़राब हेयर सेल्स को छोड़कर सीधे इन श्रवण न्यूरॉन्स को विद्युत उत्तेजना देता है।"
+          "en": "The full cochlea has about 2.5 turns; this array reaches roughly 1.5 turns, leaving the apical coil open.",
+          "hi": "पूरी कॉक्लिया में लगभग 2.5 मोड़ होते हैं; यह ऐरे लगभग 1.5 मोड़ तक पहुँचता है और ऊपरी मोड़ खाली रहता है।"
         }
       },
       {
-        "x": 0.488,
-        "y": 0.633,
+        "x": 0.39,
+        "y": 0.77,
         "label": {
-          "en": "Preserved facial nerve (CN VII)",
-          "hi": "सुरक्षित फ़ेशियल नर्व (CN VII)"
+          "en": "Intact eardrum and canal",
+          "hi": "सुरक्षित पर्दा और नली"
         },
         "note": {
-          "en": "Vertical mastoid segment forms the medial/posterior wall of the facial recess; intra-op nerve monitoring protects it.",
-          "hi": "यह facial recess की भीतरी दीवार बनाती है; सर्जरी में नर्व मॉनिटरिंग इसे सुरक्षित रखती है।"
+          "en": "The external ear canal and tympanic membrane remain intact in front and completely separate from the implant lead.",
+          "hi": "आगे की बाहरी कान की नली और कान का पर्दा पूरी तरह सुरक्षित और इम्प्लांट तार से अलग रहते हैं।"
         }
       }
     ]

@@ -1,0 +1,251 @@
+{
+  "id": "en5-laryngitis-palsy",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAO-HNSF 2018 Hoarseness guideline: laryngoscopy within 4 weeks (earlier with red flags); avoid routine antibiotics, oral steroids or empirical PPIs before visualisation",
+      "Acute viral laryngitis resolves typically within 1 to 2 weeks with voice rest and hydration; whispering strains the folds",
+      "Laryngeal tuberculosis usually secondary to pulmonary TB; posterior larynx and true vocal cords frequently involved; biopsy plus AFB/culture/CBNAAT to separate from carcinoma",
+      "MBBS summary only for unilateral vs bilateral vocal fold palsy; detailed nerve positions, SLN glide and surgery are in resident lesson enr2-vocal-cord-palsy"
+    ]
+  },
+  "competencies": ["EN4.41"],
+  "title": {
+    "en": "Laryngitis and the paralysed vocal cord",
+    "hi": "लैरिंजाइटिस (laryngitis) और पक्षाघातग्रस्त स्वर रज्जु"
+  },
+  "idea": {
+    "en": "Swollen folds from laryngitis still move and usually settle; an immobile fold means nerve injury or joint fixation until checked. Scope persistent hoarseness instead of prescribing repeated antibiotics or reflux pills.",
+    "hi": "लैरिंजाइटिस में सूजी स्वर रज्जु फिर भी हिलती हैं और ज़्यादातर ठीक हो जाती हैं; ठहरी हुई रज्जु नस की चोट या जोड़ की जकड़न बताती है। लगातार बैठी आवाज़ में बार-बार एंटीबायोटिक या एसिड की दवा के बजाय लैरिंक्स देखें।"
+  },
+  "see": {
+    "img": "learn/media/en5-laryngitis-palsy.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Laryngoscopy view showing an immobile paramedian vocal fold with bowing on the viewer's left, a normal mobile vocal fold abducted on the viewer's right, pooled foamy secretions in the piriform sinus on the viewer's left, and fluid crossing the posterior glottis.",
+      "hi": "लैरिंजोस्कोपी दृश्य जिसमें बाईं ओर एक पतली, पैरामीडियन स्थिति में रुकी हुई स्वर रज्जु, दाईं ओर सामान्य हिलती हुई रज्जु, दर्शक की बाईं ओर पाइरीफ़ॉर्म फ़ॉसा में जमा झागदार लार और ग्लॉटिस के पार जाता तरल दिख रहा है।"
+    },
+    "caption": {
+      "en": "Immobile vocal fold with bowing, pooled piriform secretions and aspiration: inflamed folds still move, a paralysed fold does not.",
+      "hi": "रुकी और ढीली स्वर रज्जु, पाइरीफ़ॉर्म में जमा लार और एस्पिरेशन: सूजी रज्जु हिलती हैं, पक्षाघात वाली रज्जु नहीं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.43,
+        "y": 0.47,
+        "label": {
+          "en": "Paralysed paramedian fold",
+          "hi": "रुकी हुई पैरामीडियन रज्जु (paralysed fold)"
+        },
+        "note": {
+          "en": "Fails to abduct on breathing or adduct firmly on speaking, leaving a breathy voice. Check for nerve injury along the vagus and recurrent laryngeal course.",
+          "hi": "साँस में खुलती नहीं और बोलने पर पूरा बंद नहीं होती, जिससे आवाज़ साँस भरी लगती है। इसके लिए वेगस व रिकरेंट लैरिंजियल मार्ग की जाँच ज़रूरी है।"
+        }
+      },
+      {
+        "x": 0.59,
+        "y": 0.47,
+        "label": {
+          "en": "Normal mobile fold",
+          "hi": "सामान्य हिलती रज्जु (mobile fold)"
+        },
+        "note": {
+          "en": "Opens wide on inspiration and swings toward the midline during phonation, keeping the airway safe in unilateral palsy.",
+          "hi": "साँस लेते समय खुलकर रास्ता चौड़ा रखती है और बोलने पर बीच में आती है, इसलिए एकतरफ़ा पक्षाघात में वायुमार्ग सुरक्षित रहता है।"
+        }
+      },
+      {
+        "x": 0.34,
+        "y": 0.66,
+        "label": {
+          "en": "Pooled piriform secretions",
+          "hi": "पाइरीफ़ॉर्म फ़ॉसा में जमा लार (pooling)"
+        },
+        "note": {
+          "en": "Saliva pooling on one side warns of impaired laryngeal sensation or swallowing weakness, typical of high vagal palsy.",
+          "hi": "एक ओर जमा लार संवेदना कम होने या निगलने की कमज़ोरी दर्शाती है, जो हाई वेगल पक्षाघात में आम है।"
+        }
+      },
+      {
+        "x": 0.51,
+        "y": 0.6,
+        "label": {
+          "en": "Posterior glottic gap and aspiration",
+          "hi": "पिछला गैप व एस्पिरेशन (aspiration)"
+        },
+        "note": {
+          "en": "Incomplete closure allows thin liquids to enter the airway, increasing cough and chest-infection risk.",
+          "hi": "अधूरा जुड़ाव पतले तरल को श्वासनली में जाने देता है, जिससे खाँसी और निमोनिया का ख़तरा बढ़ता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Acute laryngitis is usually viral and lasts less than 3 weeks, often resolving within 1 to 2 weeks. Both vocal folds look red and mildly swollen yet still move normally. Treat with voice rest, fluids and steam humidification; avoid shouting and whispering (whispering strains the folds).",
+        "hi": "तीव्र लैरिंजाइटिस (acute laryngitis) ज़्यादातर वायरल होता है और 1 से 2 सप्ताह में ठीक हो जाता है। दोनों स्वर रज्जु लाल और हल्की सूजी दिखती हैं पर सामान्य हिलती हैं। आवाज़ को आराम, पानी और भाप दें; चिल्लाने और फुसफुसाने से बचें (फुसफुसाने से रज्जुओं पर जोर पड़ता है)।"
+      },
+      {
+        "en": "Do not prescribe routine antibiotics or oral steroids for acute viral laryngitis before looking at the larynx. They do not speed viral recovery and delay diagnosis when a voice change is actually a tumour or palsy.",
+        "hi": "बिना लैरिंक्स देखे तीव्र वायरल लैरिंजाइटिस में नियमित एंटीबायोटिक या ओरल स्टेरॉइड न दें। ये वायरल बीमारी जल्दी ठीक नहीं करते और कैंसर या पक्षाघात की पहचान में देरी करते हैं।"
+      },
+      {
+        "en": "Chronic laryngitis persists beyond 3 weeks from ongoing irritation: smoking, voice abuse, dusty air or chronic throat clearing. Both folds look thickened with sticky mucus. Removing the irritant and voice therapy are the core treatment. (Benign vocal nodules and polyps are covered in the previous lesson on hoarse voice.)",
+        "hi": "पुराना लैरिंजाइटिस 3 सप्ताह से अधिक चलता है और लगातार जलन (धूम्रपान, आवाज़ का अधिक दबाव, धूल, बार-बार गला साफ़ करना) से होता है। इसमें रज्जु मोटी और चिपचिपे बलगम के साथ दिखती हैं। मुख्य इलाज कारण हटाना और वॉइस थेरेपी है। (नोड्यूल और पॉलिप पिछले पाठ में हैं।)"
+      },
+      {
+        "en": "Reflux laryngitis (laryngopharyngeal reflux) happens when acid and pepsin reach the larynx. Typical signs include morning hoarseness, constant throat clearing, globus and posterior commissure redness with thickening (pachydermia), often without classic heartburn. Lifestyle measures help, but do not let an empirical reflux drug trial delay laryngoscopy.",
+        "hi": "रिफ़्लक्स लैरिंजाइटिस (LPR) में एसिड और पेप्सिन लैरिंक्स तक पहुँचते हैं। इसमें सुबह आवाज़ बैठना, बार-बार गला साफ़ करना, गले में गाँठ का एहसास और पिछले जोड़ पर लालिमा व मोटी सतह (pachydermia) दिखता है, अक्सर बिना सीने की जलन के। खान-पान सुधार मददगार है, लेकिन बिना जाँच एसिड की दवा से लैरिंजोस्कोपी में देरी न करें।"
+      },
+      {
+        "en": "Laryngeal tuberculosis usually accompanies active pulmonary TB and commonly affects the true vocal cords and posterior interarytenoid area. Progressive hoarseness, painful swallowing (odynophagia), cough, fever and weight loss can mimic carcinoma closely. Always take a biopsy with acid-fast staining, culture or molecular testing alongside a chest X-ray, and treat with anti-tubercular therapy.",
+        "hi": "लैरिंक्स का क्षय रोग (laryngeal tuberculosis) प्रायः फेफड़ों की TB के साथ होता है और मुख्यतः स्वर रज्जु व पिछले हिस्से को प्रभावित करता है। बढ़ती बैठी आवाज़, निगलने में दर्द (odynophagia), खाँसी, बुख़ार और वज़न घटना बिल्कुल कैंसर जैसे दिख सकते हैं। छाती के एक्स-रे के साथ बायोप्सी और AFB/कल्चर या मॉलीक्यूलर जाँच अनिवार्य है; इलाज मानक TB रोधी दवाएँ (ATT) हैं।"
+      },
+      {
+        "en": "At MBBS level, know the two main [[en5-vocal-fold-palsy]] patterns: unilateral recurrent laryngeal nerve palsy causes a breathy voice with a usually safe airway (left side is commoner because the nerve loops under the aortic arch); bilateral palsy holds both folds near the midline, giving a surprisingly fair voice but dangerous inspiratory stridor.",
+        "hi": "MBBS स्तर पर [[en5-vocal-fold-palsy]] के दो मुख्य रूप याद रखें: एकतरफ़ा रिकरेंट तंत्रिका पक्षाघात में आवाज़ साँस भरी होती है पर वायुमार्ग सुरक्षित रहता है (बाईं ओर अधिक आम, क्योंकि तंत्रिका एऑर्टिक आर्च के नीचे घूमती है); दोतरफ़ा पक्षाघात में आवाज़ काफ़ी ठीक रहती है लेकिन दोनों रज्जु बीच में रहने से ख़तरनाक स्ट्राइडर होता है।"
+      },
+      {
+        "en": "Common causes of palsy are thyroid or neck surgery, chest or neck malignancy, prolonged intubation and idiopathic neuropathy. Unexplained unilateral palsy needs imaging from skull base to upper chest along the full nerve course. (The resident lesson on vocal cord palsy covers nerve positions, pitch-glide testing and surgical repair in depth.)",
+        "hi": "पक्षाघात के मुख्य कारण थायरॉइड या गर्दन की सर्जरी, छाती या गर्दन का कैंसर, लंबी इंट्यूबेशन और अज्ञात कारण हैं। बिना कारण के एकतरफ़ा पक्षाघात में खोपड़ी के आधार से ऊपरी छाती तक पूरे तंत्रिका मार्ग का CT कराएँ। (वोकल कॉर्ड पक्षाघात का रेज़िडेंट पाठ इसे गहराई से बताता है।)"
+      }
+    ],
+    "analogy": {
+      "en": "Inflamed folds are like swollen violin strings that still vibrate when bowed; a paralysed fold is a string whose tuning peg is broken, so one side sounds airy while two stuck close together shut off the room.",
+      "hi": "सूजी स्वर रज्जु वायलिन के फूले तार जैसी हैं जो फिर भी हिलते हैं; पक्षाघात वाली रज्जु का तार टूट गया है: एक बंद हो तो आवाज़ धीमी और साँस भरी, दोनों बीच में अटकें तो हवा का रास्ता रुक जाता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Red swollen folds that open wide on a sniff after a cold fit acute laryngitis; a fold that stays still on sniffing is palsy until proved otherwise.",
+      "hi": "जुकाम के बाद साँस खींचने पर पूरी खुलने वाली लाल रज्जु तीव्र लैरिंजाइटिस है; जो रज्जु बिल्कुल न हिले वह अन्यथा साबित होने तक पक्षाघात है।"
+    },
+    {
+      "en": "Hoarseness with painful swallowing and weight loss in a patient from a TB-endemic area needs chest imaging and laryngeal biopsy to exclude both TB and cancer.",
+      "hi": "निगलने में दर्द और वज़न घटना के साथ बैठी आवाज़ में TB और कैंसर दोनों बाहर करने के लिए छाती की जाँच और लैरिंजियल बायोप्सी ज़रूरी है।"
+    },
+    {
+      "en": "A patient with inspiratory stridor after thyroidectomy needs immediate airway assessment, even if their speaking voice sounds clear.",
+      "hi": "थायरॉइड ऑपरेशन के बाद अंदर आती साँस में स्ट्राइडर हो तो आवाज़ साफ़ लगे तब भी तुरंत वायुमार्ग की जाँच करें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Remember the 4-week laryngoscopy rule for hoarseness, and refer earlier for smokers, swallowing pain, haemoptysis, neck lumps, stridor or recent neck/chest surgery.",
+      "hi": "बैठी आवाज़ के लिए 4 सप्ताह का लैरिंजोस्कोपी नियम याद रखें; धूम्रपान, निगलने में दर्द, खून, गर्दन की गाँठ, स्ट्राइडर या हाल की सर्जरी हो तो तुरंत भेजें।"
+    },
+    {
+      "en": "Counsel patients with acute viral laryngitis specifically to rest their voice normally and avoid whispering, shouting and frequent throat clearing.",
+      "hi": "वायरल लैरिंजाइटिस वाले मरीज़ को साफ़ बताएँ कि फुसफुसाएँ, चिल्लाएँ और बार-बार गला साफ़ न करें।"
+    }
+  ],
+  "remember": {
+    "en": "Acute viral laryngitis = mobile red folds, voice rest, no routine antibiotics; reflux hits the posterior larynx; TB mimics carcinoma (biopsy + microbiology); unilateral palsy = breathy voice, bilateral palsy = stridor emergency.",
+    "hi": "तीव्र वायरल लैरिंजाइटिस = हिलती लाल रज्जु, आराम, बिना एंटीबायोटिक; रिफ़्लक्स पिछले लैरिंक्स को छूता है; TB कैंसर की नकल करता है (बायोप्सी व जाँच); एकतरफ़ा पक्षाघात = साँस भरी आवाज़, दोतरफ़ा = स्ट्राइडर आपात स्थिति।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 29-year-old teacher has 8 days of hoarseness after a cold. Both vocal folds are mildly red, swollen and move normally. Best management?",
+        "hi": "29 वर्षीय शिक्षक को जुकाम के बाद 8 दिन से बैठी आवाज़ है। दोनों स्वर रज्जु हल्की लाल, सूजी और सामान्य हिलती हैं। सबसे सही इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "Voice rest, fluids and steam",
+          "hi": "आवाज़ आराम, पानी और भाप"
+        },
+        {
+          "en": "Seven days of amoxicillin",
+          "hi": "7 दिन की एमॉक्सिसिलिन"
+        },
+        {
+          "en": "Oral prednisolone for 10 days",
+          "hi": "10 दिन ओरल प्रेडनिसोलोन"
+        },
+        {
+          "en": "Proton pump inhibitor trial",
+          "hi": "एसिड कम करने की दवा ट्रायल"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Short-lived hoarseness after a viral cold with mobile red folds is acute viral laryngitis, which resolves with voice rest, hydration and steam. Routine antibiotics or oral steroids (the closest wrong options) add harm without speeding recovery.",
+        "hi": "जुकाम के बाद हिलती लाल रज्जुओं के साथ बैठी आवाज़ तीव्र वायरल लैरिंजाइटिस है, जो आराम, पानी और भाप से ठीक होती है। नियमित एंटीबायोटिक या ओरल स्टेरॉइड से सुधार तेज़ नहीं होता।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 46-year-old man with chronic cough and weight loss has painful swallowing and an ulcerated posterior laryngeal lesion. What is essential before starting treatment?",
+        "hi": "पुरानी खाँसी और वज़न घटने वाले 46 वर्षीय व्यक्ति को निगलने में दर्द है और पिछले लैरिंक्स में छाला है। इलाज शुरू करने से पहले क्या ज़रूरी है?"
+      },
+      "o": [
+        {
+          "en": "Empirical reflux medicine alone",
+          "hi": "केवल एसिड की दवा का कोर्स"
+        },
+        {
+          "en": "Biopsy, TB tests and chest film",
+          "hi": "बायोप्सी, TB जाँच और एक्स-रे"
+        },
+        {
+          "en": "Speech therapy for 6 weeks",
+          "hi": "6 सप्ताह तक स्पीच थेरेपी"
+        },
+        {
+          "en": "Short course of oral steroids",
+          "hi": "ओरल स्टेरॉइड का छोटा कोर्स"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Laryngeal tuberculosis closely mimics carcinoma and usually accompanies pulmonary TB, so biopsy with microbiological TB testing and a chest X-ray are essential before treatment. Oral steroids (a harmful wrong option) can worsen undiagnosed tuberculosis.",
+        "hi": "लैरिंक्स का TB बिल्कुल कैंसर जैसा दिखता है और अक्सर फेफड़ों की TB के साथ होता है, इसलिए बायोप्सी, TB जाँच और छाती का एक्स-रे ज़रूरी है। बिना निदान के स्टेरॉइड देने से TB बिगड़ सकता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Hours after total thyroidectomy, a patient speaks in a clear voice but develops inspiratory stridor. What explains this?",
+        "hi": "टोटल थायरॉइड सर्जरी के कुछ घंटों बाद मरीज़ की आवाज़ साफ़ है पर अंदर साँस लेते समय स्ट्राइडर आ रहा है। इसका कारण क्या है?"
+      },
+      "o": [
+        {
+          "en": "Unilateral RLN nerve injury",
+          "hi": "एकतरफ़ा रिकरेंट तंत्रिका चोट"
+        },
+        {
+          "en": "Bilateral RLN nerve injury",
+          "hi": "दोतरफ़ा रिकरेंट तंत्रिका चोट"
+        },
+        {
+          "en": "Reflux posterior oedema",
+          "hi": "रिफ़्लक्स से पिछली सूजन"
+        },
+        {
+          "en": "Acute viral laryngitis",
+          "hi": "तीव्र वायरल लैरिंजाइटिस"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "In bilateral recurrent laryngeal nerve injury, both folds lie near the midline, preserving voice fairly well while critically narrowing the airway and causing stridor. Unilateral RLN injury (the nearest distractor) gives a breathy voice with a wide, safe airway.",
+        "hi": "दोतरफ़ा रिकरेंट तंत्रिका चोट में दोनों रज्जु बीच में रहती हैं, जिससे आवाज़ ठीक लगती है पर वायुमार्ग बहुत सँकरा होकर स्ट्राइडर पैदा करता है। एकतरफ़ा चोट में आवाज़ साँस भरी होती है और रास्ता खुला रहता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "larynx-voice"
+  },
+  "glossary": ["en5-vocal-fold-palsy"],
+  "sources": [
+    "Stachler RJ, Francis DO, Schwartz SR, et al. AAO-HNSF Clinical Practice Guideline: Hoarseness (Dysphonia) (Update). Otolaryngol Head Neck Surg 2018. https://pubmed.ncbi.nlm.nih.gov/29494321/",
+    "Aboul Hosn O, Sutton AE. Acute Laryngitis. StatPearls (2026). https://pubmed.ncbi.nlm.nih.gov/30521292/",
+    "Medhi R, Akhtar H. Atypical presentation of oral and laryngeal tuberculosis in an adolescent. BMJ Case Rep 2024. https://pubmed.ncbi.nlm.nih.gov/39216888/",
+    "National Institute for Health and Care Excellence (NICE). Suspected cancer: recognition and referral, NG12. https://www.nice.org.uk/guidance/ng12"
+  ]
+}

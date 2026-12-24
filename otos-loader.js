@@ -6,7 +6,7 @@
    Kill switch (same rule as the home tile in home.js): localStorage smd_otos = "0" or ?otos=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "oto1";
+  var V = "oto4";
   var CSS = ["specialty.css", "otos.css", "otos-labs.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
     "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "otos.js", "otos-labs.js", "otos-hearing.js", "otos-vertigo.js", "otos-ear.js", "otos-scope.js"];

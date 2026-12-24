@@ -55,10 +55,10 @@ test("models listed exist, drill files are in step with their JSON", async () =>
   }
   assert.equal(read("otos-models/drill-core.js"), read("tokos-models/drill-core.js"));
 });
-test("Learn: 8 units, 50 lessons, each with its own picture, a bank topic and Hindi", () => {
+test("Learn: 8 units, 74 lessons, each with its own picture, a bank topic and Hindi", () => {
   const ix = J("otos/learn/index.json"), topics = new Set(J("otos/decks/mcq/index.json").topics.map((t) => t.id)), D = req("../specialty-data.js"), g = J("otos/learn/glossary.json").terms, pics = new Set();
   assert.equal(ix.units.length, 8);
-  assert.equal(Object.keys(ix.lessons).length, 50);
+  assert.equal(Object.keys(ix.lessons).length, 74);
   for (const u of ix.units) for (const id of u.lessons) {
     const l = J("otos/learn/lessons/" + id + ".json"), p = l.see.img ? "otos/" + l.see.img : "otos/learn/" + l.see.diagram;
     assert.deepEqual(D.validateLesson(l, g), [], id);
@@ -96,4 +96,16 @@ test("every reference in the labs and drills reads as text, never a file name", 
   };
   for (const f of ["otos/hearing/cases.json", "otos/vertigo/cases.json", "otos/vertigo/manoeuvres.json", "otos/ear/findings.json", "otos/scope/content.json", ...readdirSync("otos/drill").map((x) => "otos/drill/" + x)]) walk(JSON.parse(read(f)));
   assert.ok(n > 150, n + " references checked");
+});
+test("every NMC 2024 ENT competency is taught by at least one lesson, and no lesson names an unknown code", () => {
+  const codes = J("otos/learn/competencies.json").items.map((x) => x.code), taught = {};
+  assert.equal(codes.length, 63);
+  for (const f of readdirSync("otos/learn/lessons")) for (const c of J("otos/learn/lessons/" + f).competencies) { assert.ok(codes.includes(c), f + " " + c); taught[c] = 1; }
+  assert.deepEqual(codes.filter((c) => !taught[c]), []);
+});
+test("no lesson reference is a placeholder", () => {
+  for (const f of readdirSync("otos/learn/lessons")) {
+    const s = J("otos/learn/lessons/" + f).sources; assert.ok(s.length > 0, f);
+    for (const x of s) assert.ok(!/\bverify\b|to be confirmed|\bTODO\b|Standard ENT clinical references|reference principles/i.test(x), f + ": " + x);
+  }
 });
