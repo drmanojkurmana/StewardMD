@@ -329,3 +329,14 @@ test("the specific-beats-general rule rides with cite2 only", async () => {
   assert.equal(uses, 2, "declared once, used once, beside the other cite2 dose rules");
   assert.match(src, /CITE2_NOT_COVERED_RULE \+ " " \+ CITE2_SPECIFIC_RULE/);
 });
+
+test("a duration in months or a weight change never turns an adult into a small child", () => {
+  // 2026-12-25: "24m ... call in 1 month?" was read as a 24-month-old and got a child's dose.
+  const adults = ["30m cough for 3 months, wt loss", "28m on tenofovir 6 months, creat 1.8", "24m ear discharge x 2 yrs, call in 1 month?",
+    "19m seizure free 24 months, stop valproate?", "35m HRZE completed 2 months, sputum +ve", "20m low back pain 3 months",
+    "30m lost 8 kg in 3 months", "32m weight loss 10 kg, night sweats", "27m wt loss of 6.5 kg", "26m 12 kg weight loss"];
+  for (const q of adults) assert.equal(fit.patientAgeReading(q, {}).text, parseInt(q, 10) + "-year-old male", q);
+  for (const q of ["6m, 6 months, fever", "9m loose stools, weight 8 kg", "18m baby cough for 2 months", "11m 8.2 kg watery stools", "10m 7 kg, lost 1 kg in 3 days"]) {
+    assert.equal(fit.patientAgeReading(q, {}).text, parseInt(q, 10) + "-month-old child", q);
+  }
+});

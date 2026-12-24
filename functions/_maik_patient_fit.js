@@ -106,16 +106,20 @@ function relativeIntroduced(text, idx, adultAnchor) {
   if (/\b(?:wife|husband|brother|sister|son|daughter|partner|spouse|father)\b[^,;]{0,30}$/.test(before)) return true;
   return false;
 }
-function smallChildClue(text, adultAnchor) {
+// Same rule as WT_CHANGE in maik-local.js: "lost 8 kg" is not the patient's weight.
+const WT_CHANGE_RE = /\b(?:gain\w*|los[st]\w*|down|dropp?\w*|put on|reduc\w*)\s*(?:of\s*)?(?:about\s*|around\s*|~\s*)?\d{1,3}(?:\.\d)? ?kgs?\b|\b\d{1,3}(?:\.\d)? ?kgs? ?(?:of )?(?:weight )?(?:loss|gain|lost|gained|down|up|less|more|in (?:the last )?\d+ ?(?:days?|weeks?|wks?|months?|mo|yrs?|years?))\b/g;
+function smallChildClue(text, adultAnchor, age) {
   let m;
   const clueRe = /\b(?:baby|babies|infant\w*|neonat\w*|newborn|toddler\w*|breast[\s-]*fed|formula[\s-]*fed)\b/g;
   while ((m = clueRe.exec(text))) { if (!relativeIntroduced(text, m.index, adultAnchor)) return true; }
   const monthRe = /(\d{1,3})[\s-]*months?\b/g;
   while ((m = monthRe.exec(text))) {
-    if (Number(m[1]) <= 36 && !relativeIntroduced(text, m.index, adultAnchor)) return true;
+    // Only the typed age itself: "30m cough for 3 months" is a duration, "6m, 6 months" an age.
+    if (Number(m[1]) === age && age <= 36 && !relativeIntroduced(text, m.index, adultAnchor)) return true;
   }
   const wtRe = /(\d{1,3}(?:\.\d+)?)\s*kg\b/g;
-  while ((m = wtRe.exec(text))) {
+  const weighed = text.replace(WT_CHANGE_RE, (w) => " ".repeat(w.length)); // same length: indexes still match text
+  while ((m = wtRe.exec(weighed))) {
     if (Number(m[1]) < 20 && !relativeIntroduced(text, m.index, adultAnchor)) return true;
   }
   return false;
@@ -156,7 +160,7 @@ export function patientAgeReading(question, patientCase) {
     if (explicitMonths != null) {
       out.months = explicitMonths;
       out.text = explicitMonths + "-month-old child";
-    } else if (smallChildClue(text, adultAnchor)) {
+    } else if (smallChildClue(text, adultAnchor, candN)) {
       out.months = candN;
       out.text = candN + "-month-old child";
     } else {
