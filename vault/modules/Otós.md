@@ -20,6 +20,15 @@
   `node tools/tokos-learn-index.mjs otos/learn`. `otos/decks/mcq/`: built with `tools/otos-build-mcq.mjs`.
 
 ## The labs
+- **Test a patient** (`otos-hearcheck.js`, logic in `otos-models/hearcheck.js`): a real air-conduction screening test with any
+  headphones. Zero is set by a normal-hearing listener (localStorage `smd_otos_phones`); patient results are never stored. Off
+  switch for this test alone: `smd_otos_check="0"`. NOT validated against an audiometer yet. Rules H34 to H38. sound.js sets the
+  iOS audio session to "ambient" on every touch, so the test sets "playback" again before each tone.
+- **The shared patient** (`specialty-patient.mjs`, used by Otós and Neûron): made-up people from MakeHuman (CC0) with painted faces,
+  made by `tools/patient/`. State is plain numbers, right and left always the patient's. `studio()` draws several canvases from one
+  WebGL context. The files (`patient/*-1.glb`) are NOT in the app bundle: upload them with Actions > App media upload, only = patient,
+  BEFORE a build that needs them goes out. `otos-labyrinth.mjs` is the 3D inner ear of the manoeuvre screen.
+- **Tones tab** opens in the guided mode (one main button, same threshold search); "Set it myself" shows the full audiometer.
 - **Hearing:** one hidden ear state drives audiogram, Rinne, Weber and tympanogram. Masking noise follows the same air and
   bone paths as the tone, which is where the plateau, overmasking and the masking dilemma come from.
 - **Vertigo:** eye movements are worked out from canal physiology and compared row by row with an independently written table
