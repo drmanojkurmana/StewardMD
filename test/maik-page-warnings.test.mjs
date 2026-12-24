@@ -55,3 +55,9 @@ test("actions and lists the pages warn about", async () => {
   for (const [q, re] of [["induce vomiting in kerosene", /NEVER induce vomiting/], ["metformin in aki creatinine 4", /Stop or hold nephrotoxins/], ["loperamide in bloody dysentery with fever", /Do not use with fever, bloody stools/], ["furosemide in rhabdomyolysis ok?", /Avoid loop diuretics/], ["phenytoin in tca overdose seizure", /Do not use phenytoin/]]) assert.match(await ask(q), re, q);
   assert.deepEqual(warn("acute-heart-failure", "Can I give furosemide in acute heart failure?"), []);
 });
+test("a question that proposes nothing gets no warning: steroids for preterm labour, a calcium of 14", async () => {
+  for (const q of ["30 weeks, contractions every 5 min, steroid", "calcium 14, drowsy, constipated, myeloma", "loose stools with blood and mucus, fever, tenesmus 2 days adult", "child barking cough with noisy breathing at night", "covid on oxygen, steroid dose", "h pylori still positive after clarithromycin kit", "after chemo, uric acid 15, potassium 6.5, low calcium, less urine", "teen sore throat, big neck glands, spleen felt, rash after amoxicillin"]) assert.doesNotMatch(await ask(q), /warns about this/, q);
+});
+test("the thing proposed is looked up even when it is no listed drug", async () => {
+  for (const [q, re] of [["Hanging case aya hai, IV fluids dene hain. Hypotonic fluid chalega?", /hypotonic/i], ["A pregnant woman has severe atopic dermatitis. Can I start a JAK inhibitor?", /JAK/], ["Pertussis wala baccha bohot khaas raha hai. Cough suppressant aur salbutamol de dun?", /cough suppressants/i]]) assert.match(await ask(q), re, q);
+});
