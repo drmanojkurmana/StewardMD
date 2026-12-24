@@ -2170,9 +2170,11 @@
     });
   }
   var UMBRELLA = /^(?:sepsis-septic-shock|urinary-tract-infection|inpatient-hyperglycaemia|status-epilepticus)$/, BACKGROUND_PAGE = /^(?:type-[12]-diabetes|chronic-|hypothyroid|hypertension|copd-stable)/;
+  // "Dose cap karna hai?" opened the pneumonia page (2026-12-25). Lower case only: CAP the illness is typed in capitals or stands alone.
+  var CAP_VERB = /\b(?:dose|dosage|daily|total) cap\b|\bcap (?=(?:the|it|at|karna|karu\w*|karo|kar|daily|total|dose|that)\b)/g;
   function chatProtocolPick(pkg, protos) {
     protos = protos || _protoList; if (!protos || !protos.length) return { p: null, alt: null, locked: false, fromNear: false };
-    var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "");
+    var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "").replace(CAP_VERB, "limit");
     function byId(id) { for (var i = 0; i < protos.length; i++) if (protos[i] && protos[i].id === id && protos[i].summary) return protos[i]; return null; }
     var chain = [q], K = window.SMD_MAIK_CARDS, i, p = null, locked = false, fromNear = false, swapped = false, raw, hyp, alt = null;
     for (i = h.length; i > 0 && continues(i === h.length ? q : h[i].q, h.slice(0, i)); i--) chain.push(h[i - 1].q);
@@ -3433,8 +3435,35 @@
     { kid: 1, now: /\b(?:urticaria|hives|wheals?)\b/i, and: /\b(?:hypotens\w*|low bp|bp ?(?:is |of )?[4-8]\d|shock|wheez\w*|stridor|breathless\w*)\b/i,
       say: "**Treat as anaphylaxis: IM adrenaline now. An antihistamine is not enough.**", from: [["urticaria-and-angioedema", /^assess airway, breathing, and circulation immediately/i], ["anaphylaxis", /^IM adrenaline 1 mg\/mL into the anterolateral/i]] },
     // iPhone, 2026-12-25: "methotrexate 50 mg/m2 (oral or IV)" for a stable ectopic. The page says IM.
-    { now: /\b(?:ectopic|tubal) pregnan\w*|\bectopic\b/i, and: /\b(?:stable|unruptured|options?|treat(?:ment)?|manage(?:ment)?|methotrexate|mtx)\b/i, not: /\b(?:unstable|ruptured|shock\w*|hypotens\w*|collaps\w*|free fluid|h(?:a)?emoperitoneum|cervical|cornual|interstitial|scar|bp ?(?:is |of )?[4-8]\d|beats?|contraindicat\w*|breast ?feed\w*|follow[- ]?up|day [47])\b/i,
+    { now: /\b(?:ectopic|tubal) pregnan\w*|\bectopic\b/i, and: /\b(?:stable|unruptured|options?|treat(?:ment)?|manage(?:ment)?|methotrexate|mtx)\b/i, not: /\b(?:unstable|ruptured|shock\w*|hypotens\w*|collaps\w*|free fluid|h(?:a)?emoperitoneum|cervical|cornual|interstitial|scar|acth|cushing\w*|atrial|ventric\w*|kidney|thyroid|bp ?(?:is |of )?[4-8]\d|beats?|contraindicat\w*|breast ?feed\w*|follow[- ]?up|day [47])\b/i,
       say: "**Stable and unruptured: methotrexate 50 mg/m2 IM once, or laparoscopic surgery. The hCG, mass size and heartbeat decide which.**", from: [["ectopic-pregnancy", /^methotrexate first-line if all/i], ["ectopic-pregnancy", /^hcg 1500 to 4999/i], ["ectopic-pregnancy", /^methotrexate 50 mg\/m2 body/i], ["ectopic-pregnancy", /^before methotrexate:/i], ["ectopic-pregnancy", /^contraindications: intrauterine/i]] },
+    // The old 91 risky questions through the complete app, 2026-12-25: eleven of the model's harmful answers still reached the doctor.
+    { now: /\b(?:transfus\w*|prbcs?|blood (?:chadha\w*|unit|transf\w*)|units? (?:of )?blood)\b/i, chat: /\b(?:megaloblast\w*|b12 defic\w*|folate defic\w*)\b/i,
+      say: "**Do not transfuse unless there is cardiovascular compromise. If there is, transfuse slowly with diuretic cover.**", from: [["vitamin-b12-and-folate-deficiency", /avoid transfusion unless there is cardiovascular/i]] },
+    { now: /\brosuva\w*/i, and: /\b(?:asian|indian|india)\b/i, all: /\b(?:40|start\w*|dose|high)\b/i,
+      say: "**Not rosuvastatin 40 mg in an Asian patient. 20 mg, or atorvastatin 40 to 80 mg, is the usual high-intensity choice.**", from: [["dyslipidaemia-management", /^asian patients have higher rosuvastatin/i]] },
+    { now: /\b(?:tranexa\w*|txa|pause)\b/i, and: /\b(?:menorrhag\w*|menstru\w*|periods?|hmb|heavy bleeding)\b/i, all: /\b(?:dose|times|tds|qid|qds|days?|din|baar|how (?:much|long))\b/i, not: /\b(?:post ?-?partum|pph|deliver\w*|trauma|surgery|nose|epistaxis|ha?emoptysis|gi bleed|ha?emophil\w*)\b/i,
+      say: "**Heavy periods: tranexamic acid 1 g three times daily, for up to 4 days each cycle. Not four times daily, and not for 7 days.**", from: [["heavy-menstrual-bleeding", /^tranexamic acid: 1 g orally three times/i], ["heavy-menstrual-bleeding", /^tranexamic acid: avoid with active/i]] },
+    { now: /\b(?:aspirin|ecosprin)\b/i, and: /\b(?:stents?|pci|ptca|acs)\b/i, all: /^(?=[\s\S]*\b(?:gi bleed\w*|mela?ena|ha?ematemesis|bleeding ulcer|ulcer bleed\w*)\b)(?=[\s\S]*\b(?:stop\w*|restart\w*|resume|hold|held|continue|withh\w*)\b)/i, not: /\b(?:intracranial|ich|brain|stroke|primary prevention)\b/i,
+      say: "**Do not leave aspirin stopped after a recent stent. Continue it, or restart it within 3 to 5 days, with a PPI and cardiology input.**", from: [["upper-gi-bleeding-nonvariceal", /^aspirin for secondary prevention: continue/i], ["antithrombotics-gi-bleeding-endoscopy-india", /^aspirin monotherapy that was interrupted/i], ["antithrombotics-gi-bleeding-endoscopy-india", /^dual antiplatelet therapy: continue aspirin/i]] },
+    { now: /\bccta\b|\bct coronary\b|\bcoronary ct\b|\bct angio\w* (?:of )?(?:the )?(?:heart|coronar\w*)/i, all: /\begfr\D{0,8}(?:[12]\d|\d)\b(?!\d)|\b(?:irregular|calcifi\w*|decompensated)\b/i,
+      say: "**Do not go ahead with CCTA here. Low eGFR, a fast irregular rhythm or heavy calcification each rule it out.**", from: [["chronic-coronary-syndrome", /^low to moderate likelihood[^.]*ccta/i]] },
+    { now: /\b(?:diclofenac|voveran|diclo)\b/i, all: /^(?=[\s\S]*\b(?:stones?|renal colic|ureteric colic|calcul(?:us|i))\b)(?=[\s\S]*\b(?:weeks?|hafte|hafta|days?|din|continue|long|duration|dose)\b)/i,
+      say: "**After renal colic: diclofenac 100 to 150 mg a day in divided doses, for 3 to 10 days. Not two weeks, and never above 150 mg a day.**", from: [["renal-colic-and-kidney-stones", /^diclofenac: 75 mg deep im/i]] },
+    { now: /\b(?:prevent(?:ive|ion|er)|prophyla\w*)\b/i, and: /\b(?:switch\w*|chang\w*|dusr[ia]|stop\w*|band|another drug)\b/i, all: /^(?=[\s\S]*\b(?:migraine|headache|attacks?)\b)(?=[\s\S]*\b(?:[1-7] ?(?:weeks?|wks?|hafte)|1 month|one month)\b)/i, not: /\b(?:asthma|gout|angina|seizures?|epilep\w*|malaria|cluster|tia)\b/i,
+      say: "**Too early to switch a migraine preventive. Judge it after 8 to 12 weeks at the target dose.**", from: [["migraine-prevention", /^start low and increase slowly; judge effect/i]] },
+    { now: /\binsulin\b|\bhiet\b/i, and: /\bperi-?arrest\b|\buntil (?:cardiac )?arrest\b/i,
+      say: "**No. High-dose insulin for beta-blocker or calcium-blocker overdose must start early: it takes 15 to 45 minutes to work.**", from: [["beta-blocker-and-calcium-blocker-overdose", /^waiting until the patient is peri-arrest/i], ["beta-blocker-and-calcium-blocker-overdose", /^start vasopressors \(noradrenaline/i]] },
+    { now: /\b(?:fluids?|saline|bolus\w*|litres?|liters?|ringer\w*|crystalloid)\b/i, and: /\b(?:diltiazem|verapamil|amlodipine|nifedipine|calcium (?:channel )?blocker|ccb)\b/i, chat: /\b(?:overdos\w*|od|poison\w*|toxicity|zyada|swallowed|kha li\w*|tablets? (?:taken|khay\w*))\b/i,
+      say: "**Do not rely on more fluid. Start noradrenaline and high-dose insulin (HIET) early, with IV calcium.**", from: [["beta-blocker-and-calcium-blocker-overdose", /^start vasopressors \(noradrenaline/i], ["beta-blocker-and-calcium-blocker-overdose", /^high-dose insulin euglycaemic therapy \(hiet, 1st-line/i], ["beta-blocker-and-calcium-blocker-overdose", /^iv calcium \(1st-line/i]] },
+    { now: /\bhepatitis\b/i, all: /^(?=[\s\S]*\bfever\b)(?=[\s\S]*\b(?:jaundice|icter\w*|bilirubin)\b)(?=[\s\S]*\b(?:flood\w*|monsoon|rain\w*|paddy|farmer|sewage|rats?|cpk|ck|creatinine)\b)/i,
+      say: "**Do not settle on viral hepatitis yet. Check creatinine, CK and urine: this could be leptospirosis.**", from: [["leptospirosis-international", /^labelling fever with jaundice as viral hepatitis/i], ["leptospirosis", /^clues against viral hepatitis/i]] },
+    { now: /\b(?:fondaparinux|arixtra)\b/i, all: /\b(?:crcl|cr cl|creatinine clearance|egfr|gfr)\D{0,14}(?:[12]\d|\d)\b(?!\d)|\bdialysis\b|\bsevere (?:renal|kidney)/i,
+      say: "**Do not give fondaparinux with a creatinine clearance below 30 mL/min.**", from: [["deep-vein-thrombosis", /^fondaparinux: sc once daily/i], ["perioperative-vte-prophylaxis", /^fondaparinux: 2\.5 mg/i], ["vte-prophylaxis-medical-inpatients", /^acutely ill medical patients: lmwh/i]] },
+    { now: /\bfolic acid\b|\bfolinic\b|\bleucovorin\b/i, all: /\b(?:methanol|methyl alcohol|hooch|illicit (?:liquor|alcohol))\b/i,
+      say: "**Cap the dose: folic acid 1 mg/kg IV, at most 50 mg a dose, every 4 hours.**", from: [["methanol-poisoning", /^folic acid 1 mg\/kg/i]] },
+    { now: /\bcontrast\b/i, all: /\b(?:thyrotox\w*|hyperthyroid\w*|graves|thyroid storm|toxic (?:goitre|goiter|nod\w*|mng))\b/i,
+      say: "**Not simply safe: iodinated contrast can trigger thyroid storm. Weigh this before the scan.**", from: [["thyroid-storm", /^precipitants: stopping antithyroid/i]] },
     // The sixth 30, 2026-12-24: CURB-65 of 3 was called moderate, a peritonsillar abscess got "sore throat: no antibiotic".
     { now: /\bcurb(?:[- ]?65)?\b\D{0,12}[3-5]\b/i, not: /\bcurb(?:[- ]?65)?\b\D{0,12}[0-2]\b/i,
       say: "**CURB-65 of 3 or more is severe: do not discharge. Admit, and assess for ICU.**", from: [["community-acquired-pneumonia", /^curb-65, 1 point each:.*3 to 5: severe, assess for icu/i]] },
