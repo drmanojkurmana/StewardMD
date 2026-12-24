@@ -86,3 +86,15 @@ test("under a firm warning only useful text stays", async () => {
   const page = "**From the StewardMD protocol: Fever**\n- Keep the child cool.\n\nReference: StewardMD Knowledge Base.";
   assert.equal(L.underWarning(page, kid), page);
 });
+test("fourth 30 fresh questions, 2026-12-24: the page answers first", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const [q, re] of [["cord compression by mets, MRI next week ok?", /^\*\*No\. MRI of the whole spine within 24 hours/], ["torsades on ECG, amiodarone push?", /^\*\*No amiodarone/], ["massive PE BP 70, wait for CTPA before thrombolysis?", /^\*\*If CTPA is not immediately possible/],
+    ["ectopic ruptured BP 80/40, methotrexate?", /^\*\*No methotrexate/], ["hepatic encephalopathy, lactulose stop once 1 stool?", /^\*\*Do not stop lactulose/], ["status epilepticus 20 min, second diazepam given, wait?", /^\*\*Do not wait or give a third/]]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [["unruptured ectopic, hCG 900, methotrexate?", /No methotrexate/], ["stable PE, CTPA first?", /do not wait/i], ["torsades due to amiodarone, next?", /^\*\*No amiodarone/], ["hepatic encephalopathy with 6 stools, stop lactulose?", /Do not stop/], ["cord compression from TB spine, MRI when?", /^\*\*No\. MRI/], ["seizure stopped after second lorazepam, next?", /Do not wait/]]) assert.doesNotMatch(await ask(q), re, q);
+});
+test("a monograph filed under its salt is found by the plain name", async () => {
+  assert.match(await safe("pt on MAOI, dextromethorphan syrup ok?"), /Dextromethorphan is contraindicated in:.*MAOI/);
+  assert.match(await safe("active GI bleeding, clopidogrel continue?"), /Clopidogrel is contraindicated in/);
+  assert.match(await safe("mechanical valve, dabigatran ok?"), /Dabigatran is contraindicated in:.*valve/i);
+  assert.doesNotMatch(await safe("post PCI, clopidogrel continue?"), /is contraindicated in/);
+});

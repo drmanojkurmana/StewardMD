@@ -2764,7 +2764,7 @@
    * was answered "considered safe" while the app's drug page carried a boxed warning (2026-12-24). */
   var _cautP = null, _conds = [];
   function loadCautions() {
-    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=4").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
+    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=5").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
     return _cautP;
   }
   function cautionKey(n) { return String(n || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/(\S+\s+)(?:sodium|potassium|hydrochloride|hcl|sulfate|sulphate|acetate|citrate|maleate|mesylate|tartrate|succinate|phosphate|bromide|chloride|besylate|calcium|magnesium|medoxomil|cilexetil|axetil)\b/g, "$1").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -3366,6 +3366,19 @@
       say: "**No sublingual nifedipine: the fall in BP is unpredictable.**", from: [["hypertensive-emergency", /^do not give sublingual/i], ["hypertensive-emergency", /^rest in a quiet room/i], ["hypertensive-emergency", /^restart or intensify oral/i]] },
     // The model's own answers to these, read through the whole app, were wrong (2026-12-24): "Yes" to steroids before the biopsy, to injecting at the nerve, to steroids in mild pneumonia.
     // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
+    // The fourth 30, 2026-12-24: "cord compression by mets, MRI next week ok?" was answered "Yes", torsades with an amiodarone dose.
+    { now: /\bcord compression\b|\bmscc\b/i, and: /\b(?:mets|metasta\w*|cancer|malignan\w*|mscc|tumou?r|myeloma|lymphoma|carcinoma|ca (?:breast|prostate|lung))\b/i, all: /^(?=[\s\S]*\b(?:mri|scan)\b)(?=[\s\S]*\b(?:week|tomorrow|days?|wait\w*|later|delay|appointment|opd|monday|elective|before|first)\b)/i,
+      say: "**No. MRI of the whole spine within 24 hours. If there are neurological signs, give dexamethasone now without waiting for it.**", from: [["malignant-spinal-cord-compression", /^mri of the whole spine as soon as possible and always within 24 hours/i], ["malignant-spinal-cord-compression", /^neurological symptoms or signs: dexamethasone/i]] },
+    { now: /\b(?:torsades?|tdp)\b/i, all: /\b(?:amiodarone|cordarone|sotalol|procainamide|ibutilide)\b/i, not: /\b(?:caused|causes?|due to|induced|because of|risk|after|on (?:amiodarone|sotalol))\b/i,
+      say: "**No amiodarone or other QT-prolonging drug in torsades. Give IV magnesium sulfate.**", from: [["tachycardia-with-pulse", /^torsades de pointes: magnesium sulfate 2 g iv.*stop qt-prolonging drugs/i]] },
+    { now: /\b(?:pulmonary embol\w*|pe)\b/i, and: /\b(?:massive|high[- ]risk|shock|unstable|crash\w*|hypotensi\w*|(?:bp|sbp)\D{0,6}[4-8]\d\b)/i, all: /^(?=[\s\S]*\b(?:ctpa|ct|scan)\b)(?=[\s\S]*\b(?:wait\w*|before|first|until|delay)\b)/i, not: /\bpre-?eclamp\w*/i,
+      say: "**If CTPA is not immediately possible, do not wait for it. RV dilatation on a bedside echo justifies reperfusion in an unstable patient.**", from: [["pulmonary-embolism", /^bedside echocardiography: rv dilatation/i], ["pulmonary-embolism", /^systemic thrombolysis is recommended for high-risk pe/i]] },
+    { now: /\b(?:methotrexate|mtx)\b/i, and: /\bectopic\b/i, all: /^(?![\s\S]*\b(?:un-?ruptured|not ruptured)\b)(?=[\s\S]*(?:\bruptur\w*|\bshock\b|\bunstable\b|\bhypotensi\w*|\bh(?:a)?emoperitoneum\b|\b(?:bp|sbp)\D{0,6}[4-8]\d\b))/i,
+      say: "**No methotrexate in a ruptured ectopic or an unstable patient. This needs surgery now.**", from: [["ectopic-pregnancy", /^contraindications: intrauterine pregnancy.*haemodynamic instability or signs of rupture/i], ["ectopic-pregnancy", /^laparotomy when unstable/i]] },
+    { now: /\b(?:lactulose|duphalac)\b/i, and: /\b(?:encephalopathy|cirrho\w*|he)\b/i, all: /\b(?:stop|hold|enough|band)\b/i, not: /\b(?:loose|watery|di?arrh\w*|(?:[4-9]|1\d) (?:stools?|motions?|times))\b/i,
+      say: "**Do not stop lactulose. Titrate it to 2 to 3 soft stools a day.**", from: [["hepatic-encephalopathy", /^lactulose 10 to 20 g.*titrated to 2 to 3 soft stools a day/i]] },
+    { now: /\bstatus epilepticus\b|\bseiz(?:ing|ure)\b/i, all: /^(?=[\s\S]*\b(?:second|2nd|two|2) (?:doses? of )?(?:diazepam|lorazepam|midazolam|benzo\w*|doses?)\b)(?=[\s\S]*\b(?:wait|next|third|3rd|repeat|still)\b)/i, not: /\b(?:stopped|controlled)\b/i,
+      say: "**Do not wait or give a third benzodiazepine. If the seizure continues after 2 doses, give one IV second-line drug now.**", from: [["status-epilepticus", /^seizures continuing after 2 benzodiazepine doses/i], ["status-epilepticus", /^levetiracetam 60 mg\/kg iv/i]] },
     // The third 30, 2026-12-24: magnesium in a myasthenic crisis was answered as eclampsia treatment.
     { now: /\bmyasthen\w*/i, all: /\b(?:magnesium|mgso4|mag sulph\w*)\b/i, not: /\b(?:eclampsia|level|low magnesium|hypomagn\w*|lambert|eaton)\b/i,
       say: "**Avoid IV magnesium in myasthenia: only if absolutely necessary, with close observation.**", from: [["myasthenic-crisis", /^avoid: telithromycin.*iv magnesium only if absolutely necessary/i]] },
