@@ -18,6 +18,8 @@ For the next session. Treat this note as a record, not as permission: ask the ow
 
 Everything is `ai_drafted`. Each part had one AI medical review by an agent that did not write it. That is not the owner's sign-off.
 
+The median nerve at the wrist was corrected on 24 December 2026: the palm is spared, and the thumb, index, middle and half the ring finger are numb.
+
 ## Rules to keep
 
 1. Neûron is on for everyone (`PUBLIC` in `neuron-loader.js`, owner 2026-12-24). The Stroke Lab stays locked (`locked` in `neuron-stroke.js`) until the owner approves it.

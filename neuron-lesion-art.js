@@ -146,7 +146,7 @@
   // Skin supplied by single nerves: part of a dermatome picture, by view, level codes and height (fractions of the figure).
   var PATCH = {
     radial: { back: { lv: ["C6", "C7"], y: [0.455, 0.53] } }, ulnar: { front: { lv: ["C8"], y: [0.455, 0.6] }, back: { lv: ["C8"], y: [0.455, 0.6] } },
-    median: { front: { lv: ["C6", "C7"], y: [0.455, 0.6] } }, peroneal: { front: { lv: ["L5"], y: [0.72, 1] } }, feet: { front: { lv: ["L4", "L5", "S1"], y: [0.86, 1] }, back: { lv: ["L4", "L5", "S1", "S2"], y: [0.86, 1] } }
+    median: { front: { lv: ["C6", "C7"], y: [0.476, 0.6], thumb: { y: [0.438, 0.46], x: 0.135 } } }, peroneal: { front: { lv: ["L5"], y: [0.72, 1] } }, feet: { front: { lv: ["L4", "L5", "S1"], y: [0.86, 1] }, back: { lv: ["L4", "L5", "S1", "S2"], y: [0.86, 1] } }
   };
   function paintBody(cv, view, base, map, patches, col) { // map: {R: {V, C2..}, L}, 0..2; col: {skin, lost} rgb
     return pix(view, base).then(function (P) {
@@ -156,7 +156,7 @@
         t = i * 4; if (!d[t + 3]) continue; x = i % P.w; y = (i - x) / P.w;
         side = (view === "front") === (x < P.w / 2) ? "R" : "L"; c = Math.min(29, Math.round(d[t + 1] / 8)); v = 0;
         if (map) v = c ? map[side][LEV[c - 1]] : y < P.h * 0.15 ? map[side].V : 0;
-        if (patches) patches.forEach(function (q) { var a = PATCH[q.id][view]; if (a && q.side === side && c && a.lv.indexOf(LEV[c - 1]) >= 0 && y >= a.y[0] * P.h && y <= a.y[1] * P.h) v = 2; });
+        if (patches) patches.forEach(function (q) { var a = PATCH[q.id][view]; if (a && q.side === side && c && a.lv.indexOf(LEV[c - 1]) >= 0 && (y >= a.y[0] * P.h && y <= a.y[1] * P.h || a.thumb && y >= a.thumb.y[0] * P.h && y <= a.thumb.y[1] * P.h && Math.min(x, P.w - x) >= a.thumb.x * P.w && Math.min(x, P.w - x) < 0.2 * P.w)) v = 2; });
         f = d[t] / 255 * 1.12; var m = v === 2 ? 1 : v === 1 ? (((x + y) >> 2) % 2 ? 0.95 : 0.25) : 0;
         o[t] = (sk[0] * (1 - m) + lo[0] * m) * f + d[t + 2] * 0.8; o[t + 1] = (sk[1] * (1 - m) + lo[1] * m) * f + d[t + 2] * 0.82; o[t + 2] = (sk[2] * (1 - m) + lo[2] * m) * f + d[t + 2] * 0.88; o[t + 3] = d[t + 3];
       }

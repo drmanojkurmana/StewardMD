@@ -48,5 +48,5 @@ Status: AI draft. The owner opened Neûron to everyone on 2026-12-24; no row-by-
 | 40 | facial | left | late | Bell's palsy: whole left face weak INCLUDING the forehead, taste changed, sounds loud. Nothing else. |
 | 41 | radial | right | late | Radial nerve in the spiral groove: wrist drop, triceps and its jerk kept, small numb patch on the back of the hand. |
 | 42 | ulnar | left | late | Ulnar nerve at the elbow: cannot spread the fingers, little finger numb, thumb lifting kept. |
-| 43 | median | right | late | Median nerve at the wrist: weak thumb lifting, first three and a half fingers numb. |
+| 43 | median | right | late | Median nerve at the wrist: weak thumb lifting, palm side of the thumb, index, middle and half the ring finger numb. The palm itself is spared. |
 | 44 | peroneal | left | late | Common peroneal nerve at the fibular neck: foot drop, inversion, hip abduction and ankle jerk KEPT. |
