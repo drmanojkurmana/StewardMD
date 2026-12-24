@@ -51,3 +51,7 @@ test("WPW with AF, and a dental extraction on warfarin, follow the page", async 
   assert.match(await ask("warfarin patient needs dental extraction, stop it?"), /^\*\*Do not stop it by routine/);
   assert.doesNotMatch(await ask("warfarin, tooth extraction yesterday, bleeding, inr 6"), /^\*\*Do not stop it by routine/);
 });
+test("actions and lists the pages warn about", async () => {
+  for (const [q, re] of [["induce vomiting in kerosene", /NEVER induce vomiting/], ["metformin in aki creatinine 4", /Stop or hold nephrotoxins/], ["loperamide in bloody dysentery with fever", /Do not use with fever, bloody stools/], ["furosemide in rhabdomyolysis ok?", /Avoid loop diuretics/], ["phenytoin in tca overdose seizure", /Do not use phenytoin/]]) assert.match(await ask(q), re, q);
+  assert.deepEqual(warn("acute-heart-failure", "Can I give furosemide in acute heart failure?"), []);
+});
