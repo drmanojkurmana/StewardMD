@@ -262,6 +262,9 @@ export function patientModifiers(question, patientCase) {
   // Creatinine 2 mg/dL (177 micromol/L) or more, in either unit.
   const cr = /\b(?:creatinine|creat|crea|scr|cr)\s*(?:is|:|=|of)?\s*(\d{1,4}(?:\.\d+)?)/.exec(text);
   if (cr && !found.has("renal") && ((Number(cr[1]) >= 2 && Number(cr[1]) < 25) || Number(cr[1]) >= 177)) add("renal", cr[0]);
+  // "rose from 1.3 to 3.9": the latest value counts.
+  const crRise = /\b(?:creatinine(?!\s*clearance)|creat|crea|scr|cr)\b[^.,;\d]{0,30}\d{1,4}(?:\.\d+)?\s*(?:mg\/dl|[uµ]mol\/l)?\s*(?:to|->|→)\s*(\d{1,4}(?:\.\d+)?)/.exec(text);
+  if (crRise && !found.has("renal") && ((Number(crRise[1]) >= 2 && Number(crRise[1]) < 25) || Number(crRise[1]) >= 177)) add("renal", crRise[0]);
   if (firstNonExcludedMatch("liver", text)) add("liver", "");
   if (firstNonExcludedMatch("copd", text)) add("copd", /co2\s*ret|hypercapni/.test(text) && !/\bcopd\b/.test(text) ? "CO2 retention" : "");
   if (firstNonExcludedMatch("asthma", text)) add("asthma", "");

@@ -346,3 +346,9 @@ test("kidney impairment tells the writer: no NSAID, and no general dose for this
   for (const q of ["82-year-old, dehydrated, parotid swelling, eGFR 36", "77 year old man on apixaban, creatinine 3.9 mg/dL", "62f esrd on hd, thigh ulcers"]) assert.match(tail(q), /KIDNEY IMPAIRMENT: do not offer an NSAID/, q);
   for (const q of ["30f 10 weeks pregnant, headache", "64m tremor, asthma, eGFR 92"]) assert.doesNotMatch(tail(q), /KIDNEY IMPAIRMENT/, q);
 });
+
+test("a rising creatinine is read at its latest value", () => {
+  const renal = (q) => fit.patientModifiers(q, {}).some((m) => m.kind === "renal");
+  for (const q of ["serum creatinine rose from 1.3 to 3.9 mg/dL", "creatinine 1 to 3.2 in two days", "cr went from 90 to 240", "creat 1.1 -> 2.8"]) assert.ok(renal(q), q);
+  for (const q of ["creatinine fell from 3.1 to 1.0", "creatinine 0.8 to 1.1", "creatinine clearance 80 to 95", "creatinine 0.9, start 2 to 4 tablets"]) assert.ok(!renal(q), q);
+});
