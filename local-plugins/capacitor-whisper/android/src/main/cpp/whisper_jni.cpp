@@ -54,12 +54,10 @@ Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
     const char* lang = env->GetStringUTFChars(language, nullptr);
     const char* prompt = env->GetStringUTFChars(initialPrompt, nullptr);
 
-    // GREEDY on Android (not beam search): beam search over the small model on a mobile CPU is
-    // impractically slow (>60 s for a few seconds of audio — no GPU accel, unlike iOS/Metal).
-    // Greedy with best_of=1 keeps dictation accuracy while cutting decoder cost ~5-10x.
-    // (beamSize arg is retained for signature/compat; unused in greedy mode.)
-    (void) beamSize;
-    whisper_full_params p = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
+    // beamSize 1 = greedy, the quick search. More = weigh that many wordings at once: with the short listening
+    // window it takes about 1.3 times as long and mishears fewer medicine names. WhisperEngine decides.
+    whisper_full_params p = whisper_full_default_params(beamSize > 1 ? WHISPER_SAMPLING_BEAM_SEARCH : WHISPER_SAMPLING_GREEDY);
+    if (beamSize > 1) p.beam_search.beam_size = beamSize;
     p.greedy.best_of   = 1;
     p.n_threads        = nThreads;
     p.print_realtime   = false;

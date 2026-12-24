@@ -47,6 +47,8 @@ public class WhisperEngine {
     private String loadedModelPath = null;
     // > 0 only for a model trained for it: listen just past the speech, not a full 30 s (whisper_jni.cpp).
     private volatile int windowPad = 0;
+    // False once this phone proved too slow for the careful search with the loaded model.
+    private volatile boolean careful = true;
 
     private Thread recordThread;
     private AudioRecord audioRecord;
@@ -70,6 +72,7 @@ public class WhisperEngine {
         long c = WhisperNative.initContext(path, false);
         ctx = c;
         loadedModelPath = (c != 0L) ? path : null;
+        careful = true;
         return c != 0L;
     }
 
@@ -107,13 +110,29 @@ public class WhisperEngine {
     private String transcribeWithFallback(float[] audio, String language, String initialPrompt, int nThreads) {
         String want = (language == null || language.isEmpty()) ? "auto" : language;
         String prompt = initialPrompt == null ? "" : initialPrompt;
-        String text = WhisperNative.fullTranscribe(ctx, audio, want, prompt, nThreads, 5, windowPad);
+        int beam = beamFor(want, windowPad, careful);
+        long t0 = android.os.SystemClock.elapsedRealtime();
+        String text = WhisperNative.fullTranscribe(ctx, audio, want, prompt, nThreads, beam, windowPad);
+        if (beam > 1 && tooSlow(android.os.SystemClock.elapsedRealtime() - t0, audio.length)) {
+            careful = false;
+            Log.i(TAG, "careful search is too slow on this phone, using the quick one");
+        }
         if (!isBlank(text) || !"auto".equals(want) || !hasEnergy(audio)) return text == null ? "" : text;
         for (String fb : FALLBACK_LANGS) {
-            String alt = WhisperNative.fullTranscribe(ctx, audio, fb, prompt, nThreads, 5, windowPad);
+            String alt = WhisperNative.fullTranscribe(ctx, audio, fb, prompt, nThreads, 1, windowPad);
             if (!isBlank(alt)) { Log.i(TAG, "auto->" + fb + " fallback recovered a transcript"); return alt; }
         }
         return text == null ? "" : text;
+    }
+
+    /** 5 wordings weighed at once for English with a short-window model (fewer misheard medicine names), else 1. */
+    static int beamFor(String language, int windowPad, boolean careful) {
+        return careful && windowPad > 0 && "en".equals(language) ? 5 : 1;
+    }
+
+    /** More than half as long as the speech itself. Clips under 5 s say little about speed. */
+    static boolean tooSlow(long tookMs, int samples) {
+        return samples >= 5 * 16000 && tookMs > samples / 32;
     }
 
     private static boolean isBlank(String t) {
