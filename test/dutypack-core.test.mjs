@@ -52,12 +52,12 @@ test("ES5 and copy hygiene on dutypack-flags.js and dutypack-core.js", () => {
 
 const CORE = require("../dutypack-core.js");
 
-test("buildManifest: builds all 8 packs with real loader URLs and manual MaiK model gate", () => {
+test("buildManifest: builds all 7 packs (no PrepNucleus) with real loader URLs and manual MaiK model gate", () => {
   const man = CORE.buildManifest({ calcQuery: "v=gold1051-how3" });
   assert.equal(man.version, 1);
   assert.deepEqual(
     man.packs.map((p) => p.id),
-    ["drugs", "antibiogram", "calculators", "icd", "kb", "protocols", "prep", "maik_model"]
+    ["drugs", "antibiogram", "calculators", "icd", "kb", "protocols", "maik_model"]
   );
 
   const byId = Object.fromEntries(man.packs.map((p) => [p.id, p]));
@@ -103,12 +103,10 @@ test("buildManifest: builds all 8 packs with real loader URLs and manual MaiK mo
     ["/kb/clinical-protocols/index.json?v=bd81955dcc91"]
   );
 
-  // PrepNucleus base files
-  const prepUrls = byId.prep.items.map((x) => x.url);
-  assert.ok(prepUrls.includes("/prep/taxonomy.json"));
-  assert.ok(prepUrls.includes("/prep/taxonomy/crosslist.json"));
-  assert.ok(prepUrls.includes("/prep/bank/v5/manifest.json"));
-  assert.ok(prepUrls.includes("/prep/cards/v1/index.json"));
+  // PrepNucleus is not part of the Offline duty pack (owner 2026-12-23)
+  assert.equal(byId.prep, undefined);
+  const allUrls = man.packs.flatMap((p) => p.items.map((x) => x.url));
+  assert.ok(!allUrls.some((u) => /^\/(api\/)?prep\//.test(u)), "no PrepNucleus file in any pack");
 
   // MaiK model pack never auto-downloads and carries Wi-Fi warning
   assert.equal(byId.maik_model.autoFetch, false);
@@ -153,7 +151,7 @@ test("buildManifest: expands KB enrich chunks, encrypted KB, and clinical protoc
   assert.ok(encKbUrls.includes("/kb/dist/kb.core.js.enc?v=gold364-dsh1"));
 });
 
-test("extractPrepDue + buildManifest: finds today's due MCQs and flashcards and resolves module URLs", () => {
+test("extractPrepDue still reads due cards, but buildManifest no longer adds PrepNucleus", () => {
   const today = 20700;
   const store = {
     cards: {
@@ -186,13 +184,12 @@ test("extractPrepDue + buildManifest: finds today's due MCQs and flashcards and 
     }]
   };
 
+  // A full PrepNucleus store with due cards still adds no PrepNucleus pack or file (owner 2026-12-23).
+  assert.equal(CORE.buildPrepModuleSubjectMap(taxonomy)["med-acs"].bankVer, "v6");
   const man = CORE.buildManifest({ prepStore: store, prepToday: today, prepTaxonomy: taxonomy, kbV2Buckets: 0 });
-  const prepUrls = man.packs.find((p) => p.id === "prep").items.map((x) => x.url);
-  assert.ok(prepUrls.includes("/prep/bank/v5/anatomy/index.json"));
-  assert.ok(prepUrls.includes("/api/prep/bank/v5/anatomy/mcq/ana-upper-limb.json"));
-  assert.ok(prepUrls.includes("/prep/bank/v6/medicine/index.json"));
-  assert.ok(prepUrls.includes("/api/prep/bank/v6/medicine/mcq/med-acs.json"));
-  assert.ok(prepUrls.includes("/api/prep/bank/v1/cards/sur-breast-cancer.json"));
+  assert.equal(man.packs.find((p) => p.id === "prep"), undefined);
+  const allUrls = man.packs.flatMap((p) => p.items.map((x) => x.url));
+  assert.ok(!allUrls.some((u) => /^\/(api\/)?prep\//.test(u)), "due cards do not pull PrepNucleus files into the pack");
 });
 
 test("computeReadiness: Not ready / Partly ready / Ready offline + strict verification + partial-failure reporting", () => {

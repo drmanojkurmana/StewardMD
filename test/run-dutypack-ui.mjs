@@ -2,7 +2,7 @@
 // Verifies:
 //   1. Flag OFF by default (no Home pill, no extra requests).
 //   2. Flag ON (?dutypack=1): Home status pill renders (44px+ target, no sideways scroll at 390px and 340px).
-//   3. Sheet opens, lists all 8 packs, displays Wi-Fi warning for On-device MaiK model (never auto-downloads), no em/en dashes.
+//   3. Sheet opens, lists all 7 packs (no PrepNucleus since 2026-12-23), displays Wi-Fi warning for On-device MaiK model (never auto-downloads), no em/en dashes.
 //   4. Partial-failure reporting (simulated 500 on /icd/icd10.min.json -> Partly ready + exact failed item listed).
 //   5. Retry failed -> Ready offline (strict CacheStorage readback verified across reload).
 //   6. "Open model downloads" closes sheet and opens Settings -> MaiK model downloads disclosure.
@@ -194,16 +194,16 @@ try {
   ok(await ev(`document.documentElement.scrollWidth <= innerWidth`), 'no horizontal scroll at 340px');
   await size(390, 844);
 
-  // 3. Tap Home pill -> sheet opens, focus moves to title, lists all 8 packs, Wi-Fi warning present, no em/en dash.
+  // 3. Tap Home pill -> sheet opens, focus moves to title, lists all 7 packs, Wi-Fi warning present, no em/en dash.
   await click('#dpHomePill');
   ok(await until(`document.getElementById('dpSheet')?.classList.contains('on')`, 3000), 'Duty Pack sheet opens on pill tap');
-  ok(await until(`document.querySelectorAll('#dpPackList .dp-pack').length === 8`, 5000), 'sheet lists all 8 packs');
+  ok(await until(`document.querySelectorAll('#dpPackList .dp-pack').length === 7`, 5000), 'sheet lists all 7 packs');
   await sleep(250);
   ok(await ev(`document.activeElement?.id === 'dpSheetTitle'`), 'focus moves to sheet title on open');
   const packIds = await ev(`[...document.querySelectorAll('#dpPackList .dp-pack')].map(el=>el.getAttribute('data-dp-pack'))`);
   ok(
-    JSON.stringify(packIds) === JSON.stringify(['drugs', 'antibiogram', 'calculators', 'icd', 'kb', 'protocols', 'prep', 'maik_model']),
-    'all 8 expected packs present in order: ' + JSON.stringify(packIds)
+    JSON.stringify(packIds) === JSON.stringify(['drugs', 'antibiogram', 'calculators', 'icd', 'kb', 'protocols', 'maik_model']),
+    'all 7 expected packs present in order (no PrepNucleus): ' + JSON.stringify(packIds)
   );
   ok(await ev(`/Wi-Fi/i.test(document.querySelector('[data-dp-pack="maik_model"]').innerText)`), 'MaiK model row displays Wi-Fi warning');
   ok(await ev(`!!document.querySelector('[data-dp-action="open-maik-models"]')`), 'MaiK model row has Open model downloads button');

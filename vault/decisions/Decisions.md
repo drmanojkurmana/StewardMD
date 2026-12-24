@@ -13525,3 +13525,5 @@ See [[Otós]].
 **Decision.** Added AnatoScale (`anatoscale-loader.js`, `anatoscale.mjs`, `anatoscale.css`, `atlas-pipeline/anatoscale_pack.mjs`, `atlas/anatoscale/`) behind `smd_anatoscale` (default ON; `?anatoscale=0` disables). Uses a separate `.atlas-as-card` catalog card, dedicated `anatoscale-v1` cache, and renders credits only on `#asInfo`. Does not alter `atlas/modules.json` or `atlas/3d/`.
 
 **Why.** Bridges whole-body anatomy (including 201 named muscles via `_MID`), regional dissections linked to RadioAnatome CT/MRI slices, and 16 molecular drug targets and organelles in a single lazy-loaded viewer without increasing boot payload or touching existing 3D assets.
+
+- 2026-12-23 Offline duty pack: PrepNucleus removed from the pack (owner: "Remove prepnucleus from offline"). Its cross-list and due question packs kept failing offline ("Cross-origin requests from foreign origins are not allowed"), leaving the pack on Partly ready. Old PrepNucleus failures and Duty Pack cache copies are cleared on upgrade; PrepNucleus own stores untouched. See vault/modules/Duty Pack.md.

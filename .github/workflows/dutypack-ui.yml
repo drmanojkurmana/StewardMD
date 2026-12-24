@@ -1,0 +1,49 @@
+name: Offline duty pack light and dark UI
+# Owner 2026-12-23: "Remove prepnucleus from offline". Runs test/run-dutypack-shots.mjs in a real headless Chrome
+# (phone and iPad, light and dark) on a phone set up with due PrepNucleus reviews and old PrepNucleus failures, and
+# keeps pictures of main next to the branch for the PR (small copies are printed into the log as well).
+on:
+  pull_request:
+    branches: [main]
+    paths: ['dutypack-*', 'test/run-dutypack-shots.mjs', 'test/run-dutypack-ui.mjs', '.github/workflows/dutypack-ui.yml']
+  push:
+    branches: [main]
+    paths: ['dutypack-*', 'test/run-dutypack-shots.mjs', '.github/workflows/dutypack-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone-393x852, ipad-820x1180, ipad-1180x820]
+    timeout-minutes: 30
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+      SIZE: ${{ matrix.size }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Offline duty pack sheet and Home row in light and dark
+        run: SHOT_DIR=test-output/dutypack node test/run-dutypack-shots.mjs
+      - uses: actions/checkout@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          ref: main
+          path: before-main
+      - name: Before pictures (main)
+        if: always() && github.event_name == 'pull_request'
+        run: BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/dutypack node test/run-dutypack-shots.mjs
+      - name: Small copies of the pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/dutypack '\.jpg$'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dutypack-screens-${{ matrix.size }}
+          path: test-output/
+          if-no-files-found: ignore
