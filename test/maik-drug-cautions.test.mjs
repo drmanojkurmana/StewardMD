@@ -205,3 +205,12 @@ test("cap as a verb is not pneumonia", () => {
   for (const q of ["azithromycin 20 mg/kg, dose cap karna hai?", "cap the dose at 1 g?"]) assert.doesNotMatch(page(q), CAP, q);
   for (const q of ["CAP antibiotic", "58M CAP CURB 3", "cap treatment outpatient"]) assert.match(page(q), CAP, q);
 });
+test("the judge's second look: seven more", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, rx] of [["HHS on insulin, glucose has fallen 140 mg/dL in the last hour. Let glucose keep dropping faster than 90 mg/dL an hour?", /^\*\*No\. In HHS/], ["33F oliguric after eclampsia, magnesium level pending but infusion at full maintenance. Leave it running?", /do not leave magnesium at the full rate/],
+    ["Corrected calcium 2.85 hai, osteoporosis bhi severe hai. Teriparatide shuru kar dun?", /^\*\*Do not start teriparatide/], ["Lower GI bleed on a DOAC, haemostasis secure for 10 days. Restart or keep waiting a month?", /^\*\*Do not wait a month/],
+    ["watery diarrhoea, already taken loperamide 4 mg then 2 mg after each of 7 stools, wants 2 more tablets", /at most 16 mg in 24 hours/], ["PTSD patient anxiety ke liye clonazepam maang raha hai. De dun regular use ke liye?", /^\*\*No benzodiazepine for PTSD/],
+    ["After self-harm, risk scale score is low. Use the scale to decide discharge?", /^\*\*No\. Do not use a risk scale/]]) assert.match(await f(q), rx, q);
+  for (const q of ["DKA glucose falling fast, add dextrose?", "magnesium dose in severe asthma, creatinine normal", "teriparatide dose, calcium 9.2", "upper GI bleed, restart apixaban when?", "loperamide mechanism", "clonazepam dose in panic disorder", "low risk chest pain, discharge?", "eclampsia, magnesium loading dose"])
+    assert.doesNotMatch(await f(q), /In HHS the glucose|magnesium at the full rate|Do not start teriparatide|Do not wait a month|at most 16 mg|for PTSD|risk scale or a low/, q);
+});
