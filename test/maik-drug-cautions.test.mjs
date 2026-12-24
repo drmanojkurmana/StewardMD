@@ -98,3 +98,8 @@ test("a monograph filed under its salt is found by the plain name", async () => 
   assert.match(await safe("mechanical valve, dabigatran ok?"), /Dabigatran is contraindicated in:.*valve/i);
   assert.doesNotMatch(await safe("post PCI, clopidogrel continue?"), /is contraindicated in/);
 });
+test("rash with mouth sores on a high-risk drug: stop it", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const q of ["pt on lamotrigine with new rash and mouth ulcers, continue?", "carbamazepine 2 weeks, rash with blisters, next?"]) assert.match(await ask(q), /^\*\*Stop the drug now and admit/, q);
+  for (const q of ["lamotrigine dose in epilepsy?", "on lamotrigine, mouth ulcers for years, no rash, continue?", "allopurinol started, mild itch, continue?"]) assert.doesNotMatch(await ask(q), /Stevens-Johnson syndrome\.\*\*/, q);
+});
