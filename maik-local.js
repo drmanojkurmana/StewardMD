@@ -2833,7 +2833,7 @@
     var name = new RegExp("\\b(?:" + bad.map(function (g) { return String(g).split(/[^a-z]/i)[0]; }).join("|") + ")", "i");
     var no = /\b(?:avoid\w*|stop\w*|contraindicat\w*|not|never|risk\w*|toxic\w*|instead|worsen\w*|rais\w*|increas\w*|unsafe|interact\w*|monitor\w*|hold|withh\w*)\b/i, ok = /\b(?:safe|appropriate|adequate|acceptable|suitable|reasonable|no (?:significant )?interactions?)\b/i, fine = /\b(?:is|are) (?:generally |considered |relatively )?(?:safe|appropriate|adequate|acceptable|suitable|reasonable)\b/i;
     // "They are not contraindicated together" and a dose row for the drug stood under the block that forbids it (Mac replay 2026-12-19).
-    var clash = /\b(?:not contraindicated|no (?:known )?contraindications?)\b/i, against = /\b(?:avoid\w*|stop|contraindicat\w*|do not|never|hold|withhold)\b/i;
+    var clash = /\b(?:not contraindicated|no (?:known )?contraindications?|(?:considered |generally |is )?compatible with (?:breast ?-?feeding|lactation|pregnancy))\b/i, against = /\b(?:avoid\w*|stop|contraindicat\w*|do not|never|hold|withhold)\b/i;
     return String(text).split("\n").filter(function (ln) { return !clash.test(ln) && !(name.test(ln.replace(/-/g, "")) && DOSE_IN_TEXT.test(ln) && !against.test(ln)) && !fine.test(ln) && (no.test(ln) || !(name.test(ln) || ok.test(ln))); }).join("\n")
       .replace(/^(?:#+ .*|\*\*[^*\n]+\*\*:?)\s*\n+(?=#+ |$)/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   }

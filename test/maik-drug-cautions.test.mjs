@@ -35,3 +35,7 @@ test("soft advice stays out of the data", () => {
   const D = JSON.parse(readFileSync(at("/kb/ai/drug-cautions.json"), "utf8")).drugs; assert.ok(Object.keys(D).length > 400);
   for (const d of Object.values(D)) for (const t of Object.values(d)) assert.doesNotMatch(t, /clearly needed|insufficient data|[\u2013\u2014]/);
 });
+test("the model's \"compatible with breastfeeding\" does not stand under a firm line", () => {
+  const left = L.dropFlagged("It is generally considered compatible with breastfeeding, but counsel about risks.\nMonitor the infant's feeding every week.", ["Saxagliptin"], [], null);
+  assert.doesNotMatch(left, /compatible/); assert.match(left, /Monitor the infant/);
+});
