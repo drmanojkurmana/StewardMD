@@ -22,34 +22,34 @@
     "hi": "स्कैन से पहले हमेशा सर्वाइकल स्पाइन की सुरक्षा के साथ वायुमार्ग और रक्तस्राव पर नियंत्रण आता है। स्थिति स्थिर होने के बाद चोट पहचानें: गर्दन का ज़ोन, लैरिंक्स, Le Fort मध्य चेहरा, निचला जबड़ा, टेम्पोरल अस्थि और CSF रिसाव।"
   },
   "see": {
-    "diagram": "diagrams/en6-head-neck-trauma.svg",
+    "img": "learn/media/en6-head-neck-trauma.webp",
     "w": 960,
-    "h": 540,
+    "h": 720,
     "alt": {
-      "en": "Two-panel diagram: on the left an anterior skull showing Le Fort I (teal horizontal line above upper teeth), Le Fort II (amber pyramidal line through nasal bridge and infraorbital rims), Le Fort III (coral craniofacial disjunction across orbits and zygomatic arches) and violet dashed mandible fracture lines; on the right a lateral head and neck outline shaded into Zones I, II and III with carotid, jugular, thyroid cartilage, cricoid, clavicle and a temporal bone CSF leak drop arrow.",
-      "hi": "दो भागों का चित्र: बाईं ओर सामने से खोपड़ी पर Le Fort I (ऊपरी दाँतों के ऊपर हरी-नीली क्षैतिज रेखा), Le Fort II (नाक पुल व ऑर्बिट के नीचे पीली-नारंगी पिरामिड रेखा), Le Fort III (पूरे चेहरे को खोपड़ी से अलग करती लाल रेखा) और जबड़े की टूटी रेखाएँ; दाईं ओर गर्दन के ज़ोन I, II और III, कैरोटिड व जुगुलर नसें, लैरिंक्स, क्रिकॉइड, हंसली और टेम्पोरल अस्थि से CSF रिसाव का तीर।"
+      "en": "Anterior 3D illustration of a realistic adult skull without text on a dark slate-teal background, showing the three Le Fort midface fracture levels as thin coloured hairline cracks: a teal horizontal line above the upper teeth (Le Fort I), an amber pyramidal line crossing the nasal bridge, medial orbits and lower orbital rims (Le Fort II), and a coral line across the nasal bridge, orbits and outer orbital rims (Le Fort III). The mandible is intact.",
+      "hi": "गहरे स्लेट-टील पृष्ठभूमि पर बिना पाठ का यथार्थवादी वयस्क खोपड़ी का सामने से 3D चित्र, जिसमें तीनों Le Fort मध्य-चेहरा फ्रैक्चर स्तर पतली रंगीन दरारों से दिखे हैं: ऊपरी दाँतों के ऊपर हरी-नीली क्षैतिज रेखा (Le Fort I), नाक पुल व निचले ऑर्बिट किनारे से जाती पीली-नारंगी पिरामिड रेखा (Le Fort II), और नाक पुल, ऑर्बिट व बाहरी ऑर्बिट किनारों से जाती कोरल रेखा (Le Fort III)। निचला जबड़ा (mandible) सुरक्षित है।"
     },
     "caption": {
-      "en": "Facial fracture patterns (left) and penetrating neck Zones I to III with temporal bone CSF leak risk (right).",
-      "hi": "चेहरे के फ्रैक्चर पैटर्न (बाएँ) और गर्दन के ज़ोन I से III तथा टेम्पोरल अस्थि से CSF रिसाव का ख़तरा (दाएँ)।"
+      "en": "Anterior skull view showing Le Fort I (teal), Le Fort II (amber) and Le Fort III (coral) fracture levels, with an intact mandible.",
+      "hi": "खोपड़ी का सामने का दृश्य: Le Fort I (हरा-नीला), Le Fort II (पीला-नारंगी) और Le Fort III (कोरल) फ्रैक्चर स्तर, और सुरक्षित निचला जबड़ा।"
     },
     "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.26,
-        "y": 0.61,
+        "x": 0.415,
+        "y": 0.648,
         "label": {
           "en": "Le Fort I (floating palate)",
           "hi": "Le Fort I (तैरता तालु)"
         },
         "note": {
-          "en": "Horizontal fracture above the maxillary tooth roots; the palate and upper teeth move independently of the nose and midface.",
-          "hi": "ऊपरी दाँतों की जड़ों के ऊपर क्षैतिज फ्रैक्चर; तालु और ऊपरी दाँत नाक से अलग हिलते हैं।"
+          "en": "Horizontal fracture above the maxillary tooth roots; the palate and upper teeth move independently of the nose and midface. All Le Fort patterns also cross the pterygoid plates behind.",
+          "hi": "ऊपरी दाँतों की जड़ों के ऊपर क्षैतिज फ्रैक्चर; तालु और ऊपरी दाँत नाक से अलग हिलते हैं। सभी Le Fort फ्रैक्चर पीछे टेरिगॉइड प्लेट (pterygoid plates) को भी पार करते हैं।"
         }
       },
       {
-        "x": 0.21,
-        "y": 0.47,
+        "x": 0.41,
+        "y": 0.538,
         "label": {
           "en": "Le Fort II (pyramidal)",
           "hi": "Le Fort II (पिरामिड फ्रैक्चर)"
@@ -60,39 +60,27 @@
         }
       },
       {
-        "x": 0.16,
-        "y": 0.4,
+        "x": 0.655,
+        "y": 0.42,
         "label": {
           "en": "Le Fort III (craniofacial disjunction)",
           "hi": "Le Fort III (पूरा चेहरा अलग)"
         },
         "note": {
-          "en": "Separates the entire facial skeleton from the skull base through the frontozygomatic sutures and zygomatic arches; high airway and CSF leak risk.",
-          "hi": "फ्रंटोज़ाइगोमैटिक जोड़ और ज़ाइगोमैटिक आर्च के पार पूरा चेहरा खोपड़ी से अलग होता है; वायुमार्ग और CSF रिसाव का बड़ा ख़तरा रहता है।"
+          "en": "Runs across the nasal bridge, orbits and outer orbital rims (and back through the zygomatic arches) to separate the face from the skull base; high airway and CSF leak risk.",
+          "hi": "नाक पुल, ऑर्बिट और बाहरी ऑर्बिट किनारों (तथा पीछे ज़ाइगोमैटिक आर्च) के पार पूरा चेहरा खोपड़ी से अलग होता है; वायुमार्ग और CSF रिसाव का बड़ा ख़तरा रहता है।"
         }
       },
       {
-        "x": 0.72,
-        "y": 0.6,
+        "x": 0.5,
+        "y": 0.855,
         "label": {
-          "en": "Neck Zone II",
-          "hi": "गर्दन का ज़ोन II (cricoid to mandible)"
+          "en": "Intact mandible",
+          "hi": "सुरक्षित निचला जबड़ा (mandible)"
         },
         "note": {
-          "en": "Lies between the cricoid cartilage and the angle of the mandible; houses the larynx, trachea, oesophagus, carotids and jugular veins.",
-          "hi": "क्रिकॉइड कार्टिलेज से जबड़े के कोण तक; इसमें लैरिंक्स, श्वासनली, ग्रासनली, कैरोटिड और जुगुलर वाहिकाएँ होती हैं।"
-        }
-      },
-      {
-        "x": 0.79,
-        "y": 0.36,
-        "label": {
-          "en": "Temporal bone and CSF leak",
-          "hi": "टेम्पोरल अस्थि और CSF रिसाव"
-        },
-        "note": {
-          "en": "Skull base fractures crossing the temporal bone can tear the dura, leaking clear watery CSF from the ear (or nose via the Eustachian tube).",
-          "hi": "टेम्पोरल अस्थि फ्रैक्चर में ड्यूरा फटने से कान से साफ़ पानी जैसा CSF रिस सकता है (या पर्दा साबुत हो तो यूस्टेशियन ट्यूब से नाक द्वारा)।"
+          "en": "The lower jaw is intact here. In trauma, always check dental occlusion, trismus and lower-lip numbness because mandible fractures are often bilateral.",
+          "hi": "यहाँ निचला जबड़ा साबुत है। चोट में हमेशा दाँतों का मेल, मुँह खुलने में दिक्कत और निचले होंठ का सुन्नपन जाँचें क्योंकि जबड़े के फ्रैक्चर अक्सर दो जगह होते हैं।"
         }
       }
     ]
