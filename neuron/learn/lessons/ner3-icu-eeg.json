@@ -1,0 +1,179 @@
+{
+ "id": "ner3-icu-eeg",
+ "unit": "ner3",
+ "level": "resident",
+ "minutes": 7,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Covers NCSE, burst suppression, alpha coma, drug beta and ECI caveat (brain death is not judged from one trace)."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Reading EEG in the ICU",
+  "hi": "ICU में EEG पढ़ना"
+ },
+ "idea": {
+  "en": "Never judge coma outcome from one snapshot. Check sedation, temperature and technical settings before calling suppression, burst suppression or alpha coma.",
+  "hi": "एक छोटे snapshot से कोमा का नतीजा कभी तय न करें। suppression, burst suppression या alpha coma कहने से पहले दवा, तापमान और सेटिंग्स जांचें।"
+ },
+ "see": {
+  "diagram": "diagrams/ner3-icu-eeg.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Three stacked ICU EEG patterns: burst suppression, alpha coma, and a near-flat electrocerebral inactivity trace.",
+   "hi": "तीन ऊपर-नीचे ICU EEG patterns: burst suppression, alpha coma और लगभग सपाट electrocerebral inactivity।"
+  },
+  "caption": {
+   "en": "Every severe-looking ICU trace must be read beside the drug chart and core temperature.",
+   "hi": "हर गंभीर दिखने वाले ICU trace को दवा चार्ट और तापमान के साथ पढ़ें।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.36,
+    "y": 0.12,
+    "label": {
+     "en": "Burst suppression",
+     "hi": "Burst suppression"
+    },
+    "note": {
+     "en": "Over half the record is suppressed. Goal of refractory status infusions, or severe anoxic injury.",
+     "hi": "आधे से ज़्यादा हिस्सा सपाट। refractory status के infusion का लक्ष्य, या गंभीर hypoxia चोट।"
+    }
+   },
+   {
+    "x": 0.45,
+    "y": 0.4,
+    "label": {
+     "en": "Alpha coma",
+     "hi": "Alpha coma"
+    },
+    "note": {
+     "en": "Monotonous frontal/diffuse 8 to 12 Hz rhythm that fails to react to stimulation.",
+     "hi": "आगे तक फैली एकरस 8 से 12 Hz rhythm जो उद्दीपन पर नहीं बदलती।"
+    }
+   },
+   {
+    "x": 0.45,
+    "y": 0.817,
+    "label": {
+     "en": "Near-flat (ECI pattern)",
+     "hi": "लगभग सपाट (ECI pattern)"
+    },
+    "note": {
+     "en": "Brain death is NOT judged from one trace. Clinical exam, confounders and technical criteria apply.",
+     "hi": "एक trace से brain death तय नहीं होता। पूरी क्लीनिकल जाँच, confounders और तकनीकी मानक ज़रूरी हैं।"
+    }
+   }
+  ]
+ },
+ "draw": "Draw three horizontal ICU monitor strips stacked on a 320 by 300 canvas. Top strip labelled 'Burst suppression': short cluster of high mixed waves followed by a long flat suppressed gap, then another cluster (hotspot 1 at x=0.45, y=0.22). Middle strip labelled 'Alpha coma': continuous monotonous 9 Hz sine wave spanning evenly with a crossed-out stimulus arrow showing zero change (hotspot 2 at x=0.45, y=0.52). Bottom strip labelled 'Near-flat (ECI)': almost flat ruler-straight line with tiny faint noise ticks and a subtle shield/note icon saying 'Check drugs, temp, exam' (hotspot 3 at x=0.45, y=0.80).",
+ "why": {
+  "steps": [
+   {
+    "en": "Order urgent or continuous EEG whenever a patient stays unresponsive after convulsions stop, to catch silent non-convulsive status epilepticus.",
+    "hi": "झटके रुकने के बाद मरीज़ न जागे तो चुपचाप चल रहे non-convulsive status को पकड़ने के लिए तुरंत EEG कराएँ।"
+   },
+   {
+    "en": "Check the drug sheet first: benzodiazepines and barbiturates flood the trace with smooth 15 to 25 Hz beta and can drive burst suppression deliberately.",
+    "hi": "पहले दवा चार्ट देखें: benzodiazepines व barbiturates चिकनी 15 से 25 Hz beta बढ़ाती हैं और जानबूझकर burst suppression बनाती हैं।"
+   },
+   {
+    "en": "Alpha coma tricks readers because 9 Hz looks awake, yet it dominates anteriorly and shows no reactivity to voice or pain.",
+    "hi": "alpha coma में 9 Hz जागृत जैसा दिखता है, पर यह आगे ज़्यादा होता है और आवाज़ या दर्द पर नहीं बदलता।"
+   },
+   {
+    "en": "A flat trace (electrocerebral inactivity pattern) never confirms brain death alone. Brain death requires full clinical criteria, exclusion of sedatives, hypothermia and metabolic confounders, plus strict recording standards if EEG is used as an ancillary test.",
+    "hi": "सपाट trace (ECI pattern) अकेले कभी brain death तय नहीं करता। इसके लिए पूरी क्लीनिकल जाँच, दवा/hypothermia हटाना, और सहायक जाँच होने पर सख्त तकनीकी मानक ज़रूरी हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "Reading an ICU EEG without the drug chart is like reading a fuel gauge with the engine switched off.",
+   "hi": "दवा चार्ट के बिना ICU EEG पढ़ना इंजन बंद होने पर फ्यूल मीटर देखने जैसा है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Mistaking benzodiazepine beta activity for a fast seizure leads to escalating the very drug causing it.",
+   "hi": "benzodiazepine की beta को तेज़ दौरा समझने से वही दवा और बढ़ जाती है।"
+  },
+  {
+   "en": "Hypothermia and anaesthetic infusions can flatten a recoverable brain trace completely.",
+   "hi": "hypothermia और एनेस्थीसिया infusion ठीक हो सकने वाले दिमाग का trace भी सपाट कर सकते हैं।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Solve patients 13, 19, 20, 21 and 23 in the EEG Lab and practise writing one line on confounders for each.",
+   "hi": "EEG Lab में मरीज़ 13, 19, 20, 21 और 23 हल करें और हर एक के confounders पर एक पंक्ति लिखें।"
+  }
+ ],
+ "remember": {
+  "en": "Check drugs, temperature and reactivity first. One flat trace never diagnoses brain death.",
+  "hi": "पहले दवा, तापमान और reactivity जांचें। एक सपाट trace से brain death कभी तय नहीं होता।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A comatose man after cardiac arrest has a nearly flat standard EEG trace. Can you declare brain death from this recording?",
+    "hi": "cardiac arrest के बाद कोमा में आए व्यक्ति का सामान्य EEG लगभग सपाट है। क्या इससे brain death घोषित कर सकते हैं?"
+   },
+   "o": [
+    {
+     "en": "No: brain death requires clinical criteria, exclusion of confounders and strict technical standards if EEG is ancillary",
+     "hi": "नहीं: brain death के लिए क्लीनिकल मानदंड, confounders हटाना और सहायक EEG के सख्त तकनीकी मानक ज़रूरी हैं"
+    },
+    {
+     "en": "Yes, a 30-second flat clip is enough",
+     "hi": "हाँ, 30 सेकंड का सपाट trace काफ़ी है"
+    },
+    {
+     "en": "Yes, provided the patient is over 60",
+     "hi": "हाँ, अगर उम्र 60 से ऊपर हो"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Drugs, hypothermia, low gain or scalp swelling can mimic silence; brain death is never judged from one trace.",
+    "hi": "दवा, hypothermia, कम gain या सूजन सपाट trace बना सकती हैं; एक trace से brain death तय नहीं होता।"
+   }
+  },
+  {
+   "q": {
+    "en": "Two hours after a benzodiazepine for agitation, a drowsy woman has smooth diffuse 20 Hz beta activity. Best interpretation?",
+    "hi": "बेचैनी के लिए benzodiazepine के दो घंटे बाद सुस्त महिला में चिकनी 20 Hz beta है। सबसे सही निष्कर्ष?"
+   },
+   "o": [
+    {
+     "en": "Generalised tonic status epilepticus",
+     "hi": "सामान्यीकृत tonic status epilepticus"
+    },
+    {
+     "en": "Expected drug-induced beta effect",
+     "hi": "दवा से बढ़ी सामान्य beta activity"
+    },
+    {
+     "en": "Hypsarrhythmia",
+     "hi": "hypsarrhythmia"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "GABAergic sedatives characteristically increase symmetric rhythmic beta activity without clinical seizures.",
+    "hi": "GABA पर काम करने वाली दवाएँ बिना दौरे के दोनों ओर बराबर लयबद्ध beta बढ़ाती हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "eeg"
+ },
+ "glossary": [],
+ "sources": [
+  "ACNS Standardized Critical Care EEG Terminology: 2021 Version. Hirsch LJ et al., J Clin Neurophysiol 2021, https://pubmed.ncbi.nlm.nih.gov/33475321/",
+  "Brain Death. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK538159/",
+  "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "ner4-rns",
+ "unit": "ner4",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Low-frequency decrement in MG and LEMS; very low resting CMAP with sharp post-exercise increment marks LEMS."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Repetitive nerve stimulation",
+  "hi": "Repetitive nerve stimulation"
+ },
+ "idea": {
+  "en": "Low-frequency decrement shows a broken junction. Resting amplitude and post-exercise jump tell presynaptic from postsynaptic.",
+  "hi": "धीमी आवृत्ति पर decrement कमज़ोर junction दिखाता है। आराम का amplitude और कसरत के बाद उछाल presynaptic और postsynaptic को अलग करते हैं।"
+ },
+ "see": {
+  "diagram": "diagrams/ner4-rns.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Two repetitive nerve stimulation traces comparing myasthenia decrement with Lambert-Eaton post-exercise jump.",
+   "hi": "Myasthenia decrement और Lambert-Eaton के कसरत के बाद उछाल की तुलना करती दो RNS traces।"
+  },
+  "caption": {
+   "en": "Always look at the first resting wave height before reading the 3 Hz train, then retest after 10 seconds of exercise if the wave is small.",
+   "hi": "3 Hz ट्रेन पढ़ने से पहले हमेशा पहली आराम वाली wave की ऊँचाई देखें, और छोटी हो तो 10 सेकंड की कसरत के बाद दोबारा जाँचें।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.185,
+    "y": 0.09,
+    "label": {
+     "en": "Normal baseline (MG)",
+     "hi": "सामान्य baseline (MG)"
+    },
+    "note": {
+     "en": "First CMAP is normal; wave falls >10% by pulse 4 at 3 Hz.",
+     "hi": "पहली CMAP सामान्य; 3 Hz पर चौथी wave 10% से अधिक गिरती है।"
+    }
+   },
+   {
+    "x": 0.25,
+    "y": 0.77,
+    "label": {
+     "en": "Tiny baseline (LEMS)",
+     "hi": "छोटा baseline (LEMS)"
+    },
+    "note": {
+     "en": "Resting CMAP is very small due to poor acetylcholine release.",
+     "hi": "कम acetylcholine निकलने से आराम का CMAP बहुत छोटा होता है।"
+    }
+   },
+   {
+    "x": 0.87,
+    "y": 0.7,
+    "label": {
+     "en": "Post-exercise jump",
+     "hi": "कसरत के बाद उछाल"
+    },
+    "note": {
+     "en": "After 10 seconds of maximal contraction, CMAP climbs sharply (>100% in classic LEMS).",
+     "hi": "10 सेकंड के जोरदार संकुचन के बाद CMAP तेज़ी से बढ़ता है (क्लासिक LEMS में 100% से अधिक)।"
+    }
+   }
+  ]
+ },
+ "draw": "Draw two horizontal panels. Top panel labelled Myasthenia (MG): 10 evenly spaced spikes at 3 Hz starting at normal height (Hotspot 1 at x 0.25, y 0.3), dipping noticeably by spike 4 (over 10% drop) and nudging up slightly by spike 7 to 10 (saddle or U shape). Bottom panel labelled Lambert-Eaton (LEMS): left side shows 10 very tiny spikes dipping even lower by spike 4 (Hotspot 2 at x 0.25, y 0.72); then a small gap labelled 10 s exercise; then right side shows a spike about three times taller than the resting baseline (Hotspot 3 at x 0.76, y 0.66).",
+ "why": {
+  "steps": [
+   {
+    "en": "At 2 to 3 Hz, each pulse temporarily trims acetylcholine release. Both MG and LEMS can therefore show a decrement (>10% drop from wave 1 to wave 4).",
+    "hi": "2 से 3 Hz पर हर अगली उत्तेजना थोड़ा कम acetylcholine छोड़ती है। इसलिए MG और LEMS दोनों में पहली से चौथी wave तक 10% से ज़्यादा गिरावट आ सकती है।"
+   },
+   {
+    "en": "In presynaptic disease (LEMS), antibodies block calcium channels, so resting acetylcholine release is low and the baseline CMAP is tiny.",
+    "hi": "Presynaptic बीमारी (LEMS) में antibodies calcium channels रोकती हैं, इसलिए आराम में acetylcholine बहुत कम निकलता है और baseline CMAP छोटा होता है।"
+   },
+   {
+    "en": "Ten seconds of maximal voluntary exercise (or high-frequency stimulation) loads calcium into the nerve ending and shoots the CMAP sharply upward (often well above 100%, though a 60% cutoff raises sensitivity).",
+    "hi": "दस सेकंड की पूरी ताकत की कसरत से nerve के सिरे में calcium भर जाता है और CMAP तेज़ी से बढ़ता है (अक्सर 100% से ऊपर; 60% की सीमा से जाँच की पकड़ बढ़ती है)।"
+   }
+  ],
+  "analogy": {
+   "en": "MG has an empty receiver shelf. LEMS has a jammed coin slot that opens wider right after you shake it.",
+   "hi": "MG में सामने के receivers कम हैं। LEMS में बाहर भेजने वाला नल जाम है जो थोड़ा हिलाते ही तेज़ चल पड़ता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Keep the muscle warm and still. A cold muscle can hide a myasthenia decrement and give a false normal.",
+   "hi": "मांसपेशी गर्म और स्थिर रखें। ठंडी मांसपेशी myasthenia के decrement को छिपा सकती है।"
+  },
+  {
+   "en": "Hold anticholinesterase medication briefly before testing only when clinically safe, as it can mask mild decrement.",
+   "hi": "केवल सुरक्षित होने पर ही जाँच से पहले anticholinesterase दवा थोड़ी देर रोकने पर विचार करें, क्योंकि यह हल्का decrement छिपा सकती है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Compare patient n-07 (MG) with patient n-14 (LEMS) in Nerve Lab. Check both the 3 Hz decrement and the post-exercise percentage.",
+   "hi": "Nerve Lab में मरीज़ n-07 (MG) और मरीज़ n-14 (LEMS) की तुलना करें। दोनों में decrement और कसरत के बाद उछाल देखें।"
+  }
+ ],
+ "remember": {
+  "en": "Small resting CMAP: always run a 10-second exercise retest so you never miss LEMS.",
+  "hi": "आराम में छोटा CMAP मिले तो हमेशा 10 सेकंड की कसरत के बाद दोबारा जाँचें ताकि LEMS न छूटे।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "An ulnar CMAP is 1.6 mV at rest, drops to 1.1 mV on wave 4 at 3 Hz, and jumps to 4.8 mV after 10 seconds of exercise. What is the diagnosis?",
+    "hi": "Ulnar CMAP आराम में 1.6 mV है, 3 Hz पर चौथी wave पर 1.1 mV गिरता है और 10 सेकंड की कसरत के बाद 4.8 mV हो जाता है। निदान क्या है?"
+   },
+   "o": [
+    {
+     "en": "Lambert-Eaton myasthenic syndrome (presynaptic)",
+     "hi": "Lambert-Eaton myasthenic syndrome (presynaptic)"
+    },
+    {
+     "en": "Classic postsynaptic myasthenia gravis",
+     "hi": "Postsynaptic myasthenia gravis"
+    },
+    {
+     "en": "Axonal ulnar neuropathy",
+     "hi": "Axonal ulnar neuropathy"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "A very low resting CMAP that triples (+200%) after brief exercise is the signature of presynaptic calcium channel block.",
+    "hi": "बहुत छोटा baseline CMAP जो छोटी कसरत से तीन गुना (+200%) हो जाए, वह LEMS की पहचान है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which factor can hide a genuine decrement in myasthenia gravis?",
+    "hi": "Myasthenia gravis में असली decrement को कौन सी चीज़ छिपा सकती है?"
+   },
+   "o": [
+    {
+     "en": "Testing a proximal muscle",
+     "hi": "Proximal मांसपेशी की जाँच"
+    },
+    {
+     "en": "Warm skin above 32 C",
+     "hi": "32 C से गर्म त्वचा"
+    },
+    {
+     "en": "A cold limb",
+     "hi": "ठंडा हाथ या पैर"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Cooling reduces acetylcholinesterase activity and artificially improves transmission, masking a mild decrement.",
+    "hi": "ठंडक transmission को अस्थायी रूप से बेहतर दिखने देती है, जिससे हल्का decrement छिप जाता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "nerve"
+ },
+ "glossary": [],
+ "sources": [
+  "Titulaer MJ, Lang B, Verschuuren JJ. Lambert-Eaton myasthenic syndrome. Lancet Neurol 2011, https://pubmed.ncbi.nlm.nih.gov/22094130/",
+  "Lipka AF, et al. Lowering the cutoff value for increment increases sensitivity for LEMS. Muscle & Nerve 2020, https://pubmed.ncbi.nlm.nih.gov/32291768/"
+ ]
+}

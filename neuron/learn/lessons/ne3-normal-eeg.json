@@ -1,0 +1,178 @@
+{
+ "id": "ne3-normal-eeg",
+ "unit": "ne3",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Posterior dominant rhythm 8.5 to 12 Hz in adults; N2 markers are sleep spindles and K-complexes."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Normal awake and asleep EEG",
+  "hi": "सामान्य जागते और सोते समय का EEG"
+ },
+ "idea": {
+  "en": "You cannot spot abnormal waves until you know normal reactivity, sleep markers and hyperventilation build-up.",
+  "hi": "सामान्य reactivity, नींद के चिह्नों और hyperventilation build-up को जाने बिना आप असामान्य तरंगें नहीं पहचान सकते।"
+ },
+ "see": {
+  "diagram": "diagrams/ne3-normal-eeg.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Three stacked sample EEG strips: awake posterior alpha, stage N2 sleep spindle with K-complex, and hyperventilation slowing.",
+   "hi": "तीन ऊपर-नीचे EEG पट्टियाँ: जागृत पिछला alpha, N2 नींद का spindle व K-complex, और hyperventilation धीमापन।"
+  },
+  "caption": {
+   "en": "Healthy brains look very different with eyes closed, asleep and while overbreathing.",
+   "hi": "स्वस्थ दिमाग आँखें बंद होने, नींद में और तेज़ साँस के समय बिल्कुल अलग दिखता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.42,
+    "y": 0.08,
+    "label": {
+     "en": "Posterior alpha (eyes closed)",
+     "hi": "पिछला alpha (आँखें बंद)"
+    },
+    "note": {
+     "en": "Symmetric 8.5 to 12 Hz wave over O1 and O2 that shrinks when the eyes open.",
+     "hi": "O1 और O2 पर बराबर 8.5 से 12 Hz तरंग जो आँखें खुलने पर घट जाती है।"
+    }
+   },
+   {
+    "x": 0.47,
+    "y": 0.6,
+    "label": {
+     "en": "Spindle and K-complex",
+     "hi": "Spindle और K-complex"
+    },
+    "note": {
+     "en": "Normal stage N2 sleep signs over the midline, never epileptiform spikes.",
+     "hi": "मध्य रेखा पर सामान्य stage N2 नींद के संकेत, मिरगी की spikes नहीं।"
+    }
+   },
+   {
+    "x": 0.45,
+    "y": 0.735,
+    "label": {
+     "en": "HV build-up",
+     "hi": "HV build-up"
+    },
+    "note": {
+     "en": "Smooth symmetric 3 Hz delta in children during overbreathing, with no spikes.",
+     "hi": "बच्चों में तेज़ साँस के समय बिना spikes की बराबर 3 Hz delta तरंगें।"
+    }
+   }
+  ]
+ },
+ "draw": "Draw three horizontal white-ruled chart bands stacked evenly across a 320 by 300 diagram. Top band: label 'Awake' on the left, showing flat low waves briefly then a neat symmetric sinusoidal 10 Hz wave burst labelled 'Eyes shut'. Middle band: label 'Sleep N2', showing theta background with one wide smooth biphasic K-complex followed by a tapering 13 Hz spindle burst. Bottom band: label 'Overbreathing', showing large smooth rounded 3 Hz waves with no sharp spikes. Place hotspots at x=0.45 on each band (y=0.22, y=0.52, y=0.80).",
+ "why": {
+  "steps": [
+   {
+    "en": "An awake adult shows low-amplitude beta in front and a symmetric 8.5 to 12 Hz posterior dominant rhythm over O1 and O2 when the eyes close.",
+    "hi": "जागते वयस्क में आगे हल्का beta और आँखें बंद होने पर O1 व O2 के ऊपर बराबर 8.5 से 12 Hz rhythm दिखती है।"
+   },
+   {
+    "en": "Open the eyes and that occipital alpha drops at once. That blocking proves normal reactivity.",
+    "hi": "आँखें खोलने पर पिछला alpha तुरंत घट जाता है। यही गिरावट सामान्य reactivity दिखाती है।"
+   },
+   {
+    "en": "In stage N2 sleep, alpha fades into theta, joined by central 12 to 14 Hz spindles, vertex waves and broad biphasic K-complexes.",
+    "hi": "stage N2 नींद में alpha की जगह theta आता है और बीच में 12 से 14 Hz spindles, vertex waves व चौड़े K-complex जुड़ते हैं।"
+   },
+   {
+    "en": "During hyperventilation, children commonly develop large smooth 3 Hz slowing that settles quickly once normal breathing returns.",
+    "hi": "hyperventilation के समय बच्चों में अक्सर बिना spike की बड़ी 3 Hz धीमी तरंगें आती हैं जो सामान्य साँस पर जल्दी ठीक हो जाती हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "Alpha with eyes closed is an idling engine over the visual cortex. Open the eyes and it shifts down into busy low waves.",
+   "hi": "आँखें बंद होने का alpha visual cortex का शांत चलना है। आँखें खुलते ही वह व्यस्त छोटी तरंगों में बदल जाता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Always read the annotation bar for state: awake, eyes closed, drowsy, asleep or hyperventilating.",
+   "hi": "हमेशा नोट्स बार में अवस्था देखें: जागता, आँखें बंद, सुस्त, नींद या तेज़ साँस।"
+  },
+  {
+   "en": "Vertex sharp waves and K-complexes can fool beginners into calling spikes; check that they are broad, central and paired with spindles.",
+   "hi": "vertex waves और K-complex को spike समझने से बचें; देखें कि वे चौड़ी, मध्य में और spindles के साथ हों।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open patients 1, 2 and 6 in the EEG Lab and verify every normal marker stays symmetric across left and right.",
+   "hi": "EEG Lab में मरीज़ 1, 2 और 6 खोलें और देखें कि हर सामान्य चिह्न बाईं और दाईं ओर बराबर है।"
+  }
+ ],
+ "remember": {
+  "en": "Alpha shuts off when eyes open. N2 adds spindles and K-complexes. HV slowing has no spikes.",
+  "hi": "आँखें खुलने पर alpha घटता है। N2 में spindles और K-complex होते हैं। HV धीमेपन में spike नहीं होता।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Which finding is a normal hallmark of stage N2 sleep?",
+    "hi": "stage N2 नींद का सामान्य चिह्न कौन सा है?"
+   },
+   "o": [
+    {
+     "en": "Continuous 3 Hz generalised spike-and-wave",
+     "hi": "लगातार सामान्यीकृत 3 Hz spike-and-wave"
+    },
+    {
+     "en": "Flat trace with 6 second silent gaps",
+     "hi": "6 सेकंड के सपाट विराम वाला trace"
+    },
+    {
+     "en": "Central 12 to 14 Hz sleep spindles and K-complexes",
+     "hi": "मध्य में 12 से 14 Hz sleep spindles और K-complexes"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Sleep spindles and broad K-complexes define normal stage N2 architecture.",
+    "hi": "sleep spindles और चौड़े K-complex सामान्य stage N2 नींद को परिभाषित करते हैं।"
+   }
+  },
+  {
+   "q": {
+    "en": "A healthy 11-year-old develops smooth high-amplitude 3 Hz delta during hyperventilation while still answering questions. No spikes appear. What is it?",
+    "hi": "एक स्वस्थ 11 वर्षीय बच्चा तेज़ साँस के समय सवालों का जवाब देते हुए बिना spike के ऊँची 3 Hz delta दिखाता है। यह क्या है?"
+   },
+   "o": [
+    {
+     "en": "Normal physiological hyperventilation build-up",
+     "hi": "सामान्य hyperventilation build-up"
+    },
+    {
+     "en": "Status epilepticus",
+     "hi": "status epilepticus"
+    },
+    {
+     "en": "Focal structural tumour",
+     "hi": "एक जगह का ट्यूमर"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Smooth spike-free symmetric 3 Hz build-up during overbreathing is normal in children.",
+    "hi": "बच्चों में तेज़ साँस के समय बिना spike का बराबर 3 Hz धीमापन सामान्य है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "eeg"
+ },
+ "glossary": [],
+ "sources": [
+  "Normal EEG Waveforms. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK539805/",
+  "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+ ]
+}

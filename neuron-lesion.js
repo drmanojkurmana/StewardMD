@@ -93,7 +93,7 @@
     });
     if (has("vertigo")) say("move", "The room spins, and the patient falls to the side of the lesion.", "कमरा घूमता लगता है, और मरीज़ लीज़न की ओर गिरता है।");
     if (has("romberg")) say("move", "Steady with eyes open, falls with eyes shut (Romberg positive).", "आँखें खुली हों तो स्थिर, बंद करने पर गिरता है (Romberg positive)।");
-    if (has("retention")) say("move", "Cannot pass urine, bladder full.", "पेशाब नहीं उतरता, मूत्राशय भरा है।"); if (has("urgency")) say("move", "Has to rush to pass urine, and leaks.", "पेशाब की तेज़ हाजत, और रिसाव।"); if (has("anal-low")) say("move", "Anal tone is low and the saddle area is numb.", "गुदा का कसाव कम और saddle area सुन्न।");
+    if (has("retention")) say("move", "Cannot pass urine, bladder full.", "पेशाब नहीं उतरता, मूत्राशय भरा है।"); if (has("urgency")) say("move", "The bladder empties by itself, often without warning, and leaks.", "मूत्राशय अपने आप खाली होता है, अक्सर बिना चेतावनी, और रिसाव होता है।"); if (has("anal-low")) say("move", "Anal tone is low and the saddle area is numb.", "गुदा का कसाव कम और saddle area सुन्न।");
     return TABS.reduce(function (a, t) { return a.concat(out.filter(function (w) { return w.k === t; })); }, []);
   }
   function wordList(list) { return '<ul class="nl-words">' + list.map(function (w) { return "<li>" + esc(I.t(w.t)) + "</li>"; }).join("") + "</ul>"; }
@@ -222,5 +222,4 @@
 
   L.words = words;
   L.add({ id: "lesion", title: S.title, line: S.line, count: 24, open: open, thumb: ART.thumb("deep") });
-  L.add({ id: "stroke", title: T("Stroke Lab", "स्ट्रोक लैब"), line: T("Score the NIHSS, read the CT, treat against the clock.", "NIHSS स्कोर करें, CT पढ़ें, समय के साथ इलाज करें।"), locked: T("Opens after the stroke and bleed protocols are approved", "स्ट्रोक और bleed प्रोटोकॉल मंज़ूर होने के बाद खुलेगी"), count: 20, open: function () {}, thumb: '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="24" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M36 20v16l11 7" stroke="currentColor" stroke-width="2.4"/></svg>' });
 })(typeof window !== "undefined" ? window : this);

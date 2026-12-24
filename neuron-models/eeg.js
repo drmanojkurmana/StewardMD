@@ -22,10 +22,13 @@
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function near(at, width) { return function (e) { var p = POS[e], d = (p[0] - at[0]) * (p[0] - at[0]) + (p[1] - at[1]) * (p[1] - at[1]); return Math.exp(-d / (2 * width * width)); }; }
   function field(focus, type) {
-    if (focus === "L" || focus === "R") { var s = focus === "L" ? -1 : 1; return function (e) { var x = POS[e][0] * s; return x > 0 ? 1 : x === 0 ? 0.45 : 0.15; }; }
+    // A whole-side focus is a wide field over the centre and temple of that side.
+    if (focus === "L" || focus === "R") return near([focus === "L" ? -0.66 : 0.66, -0.02], 0.5);
     if (POS[focus]) return near(POS[focus], 0.42);
-    // Generalised: the front of the head is largest for spike and wave and triphasic waves.
-    return function (e) { var y = POS[e][1]; return type === "spikewave" || type === "polyspike" || type === "triphasic" ? 0.72 + 0.34 * y : type === "alphacoma" ? 0.9 + 0.12 * y : 0.92; };
+    // Generalised: largest near the front midline and falling away from it. Neighbouring electrodes must differ, or the
+    // subtraction in every montage would cancel the wave.
+    var top = type === "hyps" ? [0, -0.1] : type === "beta" ? [0, 0.62] : [0, 0.42], g = near(top, type === "triphasic" ? 0.75 : 0.62);
+    return function (e) { return (0.12 + 0.95 * g(e)) * (1 + 0.07 * POS[e][0]); };
   }
   function bump(x, c, w) { var d = (x - c) / w; return Math.exp(-d * d / 2); }
   function ease(t, dur, edge) { return Math.max(0, Math.min(1, t / edge, (dur - t) / edge)); }
@@ -51,7 +54,7 @@
     EL.forEach(function (e) { ch[e] = new Float32Array(n); });
     ev.forEach(function (q) { if (TYPES.indexOf(q.type) < 0) throw new Error("EEG event " + q.type); });
     // Some states replace the background while they last.
-    function quiet(t) { var k = 1; ev.forEach(function (q) { var x = t - q.t; if (x < 0 || x > q.dur) return; if (q.type === "flat" || q.type === "burstsup" || q.type === "hyps" || q.type === "alphacoma") k = Math.min(k, 1 - ease(x, q.dur, 0.3) * 0.98); else if (q.type === "seizure" && (q.focus === "gen" || !q.focus)) k = Math.min(k, 1 - ease(x, q.dur, 1) * 0.6); }); return k; }
+    function quiet(t) { var k = 1; ev.forEach(function (q) { var x = t - q.t; if (x < 0 || x > q.dur) return; if (q.type === "flat" || q.type === "burstsup" || q.type === "hyps" || q.type === "alphacoma") k = Math.min(k, 1 - ease(x, q.dur, 0.3) * 0.98); else if (/^(seizure|spikewave|polyspike)$/.test(q.type) && (q.focus === "gen" || !q.focus)) k = Math.min(k, 1 - ease(x, q.dur, q.type === "seizure" ? 1 : 0.15) * 0.75); }); return k; }
     var closed = ev.filter(function (q) { return q.type === "eyesclosed"; }), Q = new Float32Array(n), O = new Float32Array(n);
     for (i = 0; i < n; i++) { var t0 = i / FS; Q[i] = quiet(t0); O[i] = !closed.length ? 1 : closed.some(function (q) { return t0 >= q.t && t0 <= q.t + q.dur; }) ? 1 : 0.12; }
     var pdr = bg.pdrHz || 0, alphaL = band(r, pdr - 0.35, pdr + 0.35, 5), alphaR = band(r, pdr - 0.35, pdr + 0.35, 5), wide = {};
@@ -83,14 +86,15 @@
     if (type === "kcomplex") return paint(near([0, 0.25], 0.6), function (t) { return -bump(t, 0.2, 0.07) + 0.75 * bump(t, 0.52, 0.14); });
     if (type === "sharp") return paint(f, function (t) { return shape("sharp", t - 0.1); });
     if (type === "slow" || type === "hyperventilation" || type === "beta" || type === "alphacoma") {
-      var dflt = { slow: 1.5, hyperventilation: 3, beta: 20, alphacoma: 9 }[type], c = hz || dflt, wob = band(r, c * 0.93, c * 1.07, 5);
-      return paint(f, function (t) { return within(t) ? wob(t) * ease(t, dur, Math.min(2, dur / 4)) : 0; });
+      var dflt = { slow: 1.5, hyperventilation: 3, beta: 20, alphacoma: 9 }[type], c = hz || dflt, wob = band(r, c * 0.93, c * 1.07, 5), own = {};
+      EL.forEach(function (e) { own[e] = band(r, c * 0.93, c * 1.07, 4); }); // part of the rhythm is local, as in life
+      return paint(f, function (t, e) { return within(t) ? (0.8 * wob(t) + 0.5 * own[e](t)) * ease(t, dur, Math.min(2, dur / 4)) : 0; });
     }
     if (type === "photic") return paint(function (e) { return POS[e][1] < -0.4 ? 1 : POS[e][1] < 0.1 ? 0.35 : 0.12; }, function (t) { return within(t) ? Math.sin(PI2 * (hz || 10) * t) * ease(t, dur, 0.2) : 0; });
     if (type === "flat") return;
     if (type === "burstsup") { // Bursts of mixed waves, each followed by gapSec of near silence.
-      var gap = q.gapSec || 5, len = 1.5, mixA = band(r, 1, 3, 4), mixB = band(r, 6, 14, 7);
-      return paint(f, function (t) { if (!within(t)) return 0; var y = t % (gap + len); return y < len ? (0.8 * mixA(t) + 0.45 * mixB(t)) * Math.sin(Math.PI * y / len) : 0; });
+      var gap = q.gapSec || 5, len = 1.5, mixA = band(r, 1, 3, 4), loc = {}; EL.forEach(function (e) { loc[e] = band(r, 5, 14, 7); });
+      return paint(f, function (t, e) { if (!within(t)) return 0; var y = t % (gap + len); return y < len ? (0.8 * mixA(t) + 0.6 * loc[e](t)) * Math.sin(Math.PI * y / len) : 0; });
     }
     if (type === "hyps") { // Very large slow waves that disagree between electrodes, with spikes at many places.
       EL.forEach(function (e) { var d = ch[e], w = band(r, 1, 3, 5), sp = [], i, t, y; for (y = r(); y < dur; y += 0.5 + r() * 1.4) sp.push(y); for (i = a; i < b; i++) { t = i / FS - q.t; if (!within(t)) continue; d[i] += uv * ease(t, dur, 0.5) * (0.62 * w(t) + sp.reduce(function (s, c) { return Math.abs(t - c) < 0.15 ? s - 0.7 * bump(t, c, 0.02) : s; }, 0)); } });
@@ -129,9 +133,10 @@
   function rms(d, fs, t0, t1) { var a = Math.round(t0 * fs), b = Math.round(t1 * fs), s = 0, i; for (i = a; i < b; i++) s += d[i] * d[i]; return Math.sqrt(s / (b - a)); }
   function largest(rec, t0, t1) { return EL.slice().sort(function (x, y) { return rms(rec.ch[y], rec.fs, t0, t1) - rms(rec.ch[x], rec.fs, t0, t1); }); }
   function dist(a, b) { return Math.sqrt(Math.pow(POS[a][0] - POS[b][0], 2) + Math.pow(POS[a][1] - POS[b][1], 2)); }
-  // The learner's mark: time (within 1.5 s) and place (the electrode or its neighbour, or the right side of the head).
+  // The learner's mark: time (within 1.5 s) and place (the electrode or its neighbour, or the right side of the head). A
+  // generalised pattern is everywhere, so any electrode is a right place for it.
   function judgeMark(mark, g) {
-    var time = !!g && g.t0 <= mark.t0 + 1.5 && g.t0 >= mark.t0 - 1.5 || !!g && g.t0 > mark.t0 && g.t0 < mark.t1, place = mark.focus === "gen" ? !!g && g.focus === "gen" : !!g && (g.focus === mark.focus || POS[mark.focus] && POS[g.focus] && dist(mark.focus, g.focus) < 0.62 || (mark.focus === "L" || mark.focus === "R") && !!POS[g.focus] && (mark.focus === "L" ? -1 : 1) * POS[g.focus][0] > 0);
+    var time = !!g && g.t0 <= mark.t0 + 1.5 && g.t0 >= mark.t0 - 1.5 || !!g && g.t0 > mark.t0 && g.t0 < mark.t1, place = mark.focus === "gen" ? !!g && !!(g.focus === "gen" || POS[g.focus]) : !!g && (g.focus === mark.focus || POS[mark.focus] && POS[g.focus] && dist(mark.focus, g.focus) < 0.62 || (mark.focus === "L" || mark.focus === "R") && !!POS[g.focus] && (mark.focus === "L" ? -1 : 1) * POS[g.focus][0] > 0);
     return { time: time, place: !!place, right: time && !!place };
   }
 

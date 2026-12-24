@@ -1,0 +1,187 @@
+{
+ "id": "ne2-bleed-first-hour",
+ "unit": "ne2",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "SBP 140-220 -> target 130-140 in 30-60 min, never <130; >220 go slower; warfarin INR>=2 -> 4F-PCC + vitamin K 10 mg IV within 60 min; lobar 30-80 mL MIS 24-48 h; no routine seizure prophylaxis."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Brain bleed: the first hour",
+  "hi": "दिमाग का रक्तस्राव: पहला घंटा"
+ },
+ "idea": {
+  "en": "Stop expansion early: secure the airway if needed, lower BP smoothly into range, reverse anticoagulants fast and call surgery when location demands it.",
+  "hi": "खून बढ़ना जल्दी रोकें: एयरवे सुरक्षित करें, BP धीरे सही सीमा में लाएँ, anticoagulant तुरंत उलटें और ज़रूरत पर सर्जरी बुलाएँ।"
+ },
+ "see": {
+  "diagram": "diagrams/ne2-bleed-first-hour.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Vertical four-step care ladder for brain bleed: Airway, BP target, Reverse warfarin, Surgery check.",
+   "hi": "दिमाग के रक्तस्राव की चार-कदम सीढ़ी: एयरवे, BP लक्ष्य, warfarin उलटना, सर्जरी जाँच।"
+  },
+  "caption": {
+   "en": "Lower BP smoothly into 130 to 140 systolic when starting at 140 to 220. Never drop below 130.",
+   "hi": "140 से 220 से शुरू होने पर BP धीरे से 130 से 140 तक लाएँ। 130 से नीचे कभी नहीं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.1,
+    "y": 0.133,
+    "label": {
+     "en": "Airway",
+     "hi": "एयरवे"
+    },
+    "note": {
+     "en": "Intubate early when GCS is low or oxygen drops.",
+     "hi": "GCS कम या ऑक्सीजन गिरने पर तुरंत intubation करें।"
+    }
+   },
+   {
+    "x": 0.1,
+    "y": 0.377,
+    "label": {
+     "en": "BP band",
+     "hi": "BP सीमा"
+    },
+    "note": {
+     "en": "140 to 220 -> aim 130 to 140 within 30 to 60 min. Above 220 -> go slower.",
+     "hi": "140 से 220 पर 30 से 60 मिनट में 130 से 140। 220 से ऊपर धीरे जाएँ।"
+    }
+   },
+   {
+    "x": 0.1,
+    "y": 0.62,
+    "label": {
+     "en": "Reverse warfarin",
+     "hi": "Warfarin उलटें"
+    },
+    "note": {
+     "en": "INR 2 or more: 4-factor PCC (25, 35 or 50 units/kg by INR) + vitamin K 10 mg IV within 60 min.",
+     "hi": "INR 2 या ऊपर: 4-factor PCC (INR अनुसार 25, 35 या 50 units/kg) + vitamin K 10 mg IV 60 मिनट में।"
+    }
+   },
+   {
+    "x": 0.1,
+    "y": 0.863,
+    "label": {
+     "en": "Surgery",
+     "hi": "सर्जरी"
+    },
+    "note": {
+     "en": "Cerebellar bleed with compression or hydrocephalus: call neurosurgery now. Lobar 30 to 80 mL (GCS 5 to 14, under 80, mRS 0 to 1): minimally invasive surgery within 24 to 48 h.",
+     "hi": "Cerebellar रक्तस्राव में दबाव या hydrocephalus: तुरंत neurosurgery बुलाएँ। Lobar 30 से 80 mL (GCS 5 से 14, उम्र 80 से कम, mRS 0 से 1): 24 से 48 घंटे में minimally invasive सर्जरी।"
+    }
+   }
+  ]
+ },
+ "draw": "Draw four stacked flat horizontal bars like steps on a 320 by 300 canvas (dark background, hairline teal borders). Bar 1 (y=54): '1. AIRWAY' with a tiny windpipe icon. Bar 2 (y=120): '2. BP 130-140 (never <130)' with a small horizontal bracket showing 140-220 green and >220 slower amber. Bar 3 (y=186): '3. REVERSE <=60 min'. Bar 4 (y=252): '4. SURGERY CHECK'. Minimal arrows linking down. No gradients.",
+ "why": {
+  "steps": [
+   {
+    "en": "Systolic BP 140 to 220 mmHg: start early and aim for 130 to 140 within 30 to 60 minutes, never below 130. Above 220 mmHg, go slower.",
+    "hi": "ऊपर का BP 140 से 220 mmHg: जल्दी शुरू कर 30 से 60 मिनट में 130 से 140 रखें, 130 से नीचे नहीं। 220 से ऊपर धीरे कम करें।"
+   },
+   {
+    "en": "Warfarin with INR 2 or more: give 4-factor PCC (25, 35 or 50 units/kg by INR band) plus vitamin K 10 mg IV, started within 60 minutes of arrival.",
+    "hi": "Warfarin और INR 2 या ऊपर: आने के 60 मिनट के अंदर INR के अनुसार 4-factor PCC (25, 35 या 50 units/kg) और vitamin K 10 mg IV दें।"
+   },
+   {
+    "en": "Consider minimally invasive surgery within 24 to 48 hours for lobar bleeds 30 to 80 mL when GCS is 5 to 14, age under 80 and mRS 0 to 1. Cerebellar bleeds causing compression or hydrocephalus need urgent neurosurgery.",
+    "hi": "Lobar 30 से 80 mL, GCS 5 से 14, उम्र 80 से कम और mRS 0 से 1 में 24 से 48 घंटे में minimally invasive सर्जरी सोचें। Cerebellar दबाव या hydrocephalus में तुरंत सर्जरी बुलाएँ।"
+   }
+  ],
+  "analogy": {
+   "en": "A leaking dam wall holds if you lower water pressure smoothly. Slam the gate too hard and the banks collapse downstream.",
+   "hi": "धीरे दबाव घटाने से बाँध बचता है। एकदम झटका देने से आगे के किनारे टूट जाते हैं।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Do not give routine seizure prophylaxis or corticosteroids in a brain bleed.",
+   "hi": "दिमाग के रक्तस्राव में नियमित दौरे की दवा या steroid न दें।"
+  },
+  {
+   "en": "Avoid early withdrawal of care based solely on a single severity score.",
+   "hi": "केवल एक स्कोर देखकर तुरंत इलाज बंद न करें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Work through patients 3, 6, 9, 13 and 16 in the Stroke Lab to compare every bleed site.",
+   "hi": "Stroke Lab में मरीज़ 3, 6, 9, 13 और 16 की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "SBP 140 to 220 -> 130 to 140 in 30 to 60 min (never <130). Warfarin INR >=2 -> PCC + vit K within 60 min.",
+  "hi": "140 से 220 -> 30 से 60 मिनट में 130 से 140 (130 से नीचे नहीं)। INR >=2 -> 60 मिनट में PCC व vit K।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A patient with a basal ganglia bleed arrives with systolic BP 192 mmHg. What target do you aim for?",
+    "hi": "Basal ganglia रक्तस्राव में ऊपर का BP 192 mmHg है। क्या लक्ष्य रखें?"
+   },
+   "o": [
+    {
+     "en": "130 to 140 mmHg within 30 to 60 minutes",
+     "hi": "30 से 60 मिनट में 130 से 140 mmHg"
+    },
+    {
+     "en": "Leave untreated below 220 mmHg",
+     "hi": "220 से नीचे इलाज न करें"
+    },
+    {
+     "en": "Drop straight to 105 mmHg",
+     "hi": "सीधे 105 mmHg गिराएँ"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "In the 140 to 220 range, smooth lowering to 130 to 140 within 30 to 60 minutes is advised.",
+    "hi": "140 से 220 की सीमा में 30 से 60 मिनट में धीरे से 130 से 140 लाएँ।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which lobar bleed meets criteria for minimally invasive surgery within 24 to 48 hours?",
+    "hi": "कौन सा lobar रक्तस्राव 24 से 48 घंटे में minimally invasive सर्जरी योग्य है?"
+   },
+   "o": [
+    {
+     "en": "12 mL deep putamen bleed",
+     "hi": "12 mL गहरा putamen रक्तस्राव"
+    },
+    {
+     "en": "50 mL lobar bleed, GCS 11, age 68, mRS 0",
+     "hi": "50 mL lobar, GCS 11, उम्र 68, mRS 0"
+    },
+    {
+     "en": "95 mL lobar bleed, GCS 4, age 86",
+     "hi": "95 mL lobar, GCS 4, उम्र 86"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Criteria: lobar 30 to 80 mL, GCS 5 to 14, age under 80 and mRS 0 to 1.",
+    "hi": "मानदंड: lobar 30 से 80 mL, GCS 5 से 14, उम्र 80 से कम, mRS 0 से 1।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "stroke"
+ },
+ "glossary": [],
+ "sources": [
+  "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage. AHA/ASA, https://www.ahajournals.org/doi/10.1161/STR.0000000000000541",
+  "Ma L et al. INTERACT3 Trial. Lancet 2023, https://pubmed.ncbi.nlm.nih.gov/37245517/",
+  "Pradilla G et al. ENRICH Trial. NEJM 2024, https://pubmed.ncbi.nlm.nih.gov/38598795/"
+ ]
+}

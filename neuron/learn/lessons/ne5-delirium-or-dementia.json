@@ -1,0 +1,180 @@
+{
+ "id": "ne5-delirium-or-dementia",
+ "unit": "ne5",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Delirium starts over hours to days with fluctuating attention; dementia progresses over months to years.",
+   "Always ask a family member or carer for the patient's baseline."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Delirium or dementia?",
+  "hi": "Delirium या dementia?"
+ },
+ "idea": {
+  "en": "Delirium is a sudden medical emergency that swings over hours. Dementia builds slowly over months to years.",
+  "hi": "Delirium अचानक आने वाली आपात स्थिति है जो घंटों में बदलती रहती है। Dementia महीनों से सालों में धीरे-धीरे बढ़ता है।"
+ },
+ "draw": "Draw a clean two-line time graph on a dark grid. The horizontal axis is time (hours/days on the left, months/years on the right); the vertical axis is clear thinking and attention. Draw one jagged teal line dropping abruptly and bouncing up and down for delirium, and one smooth muted amber line sloping steadily downward for dementia. Place hotspot 1 at the sharp initial drop of the delirium line (x=0.28, y=0.45) for acute onset. Place hotspot 2 on the oscillating peaks and troughs of the delirium line (x=0.52, y=0.35) for fluctuating attention. Place hotspot 3 along the gentle downward slope of the dementia line (x=0.72, y=0.68) for slow baseline decline.",
+ "see": {
+  "diagram": "diagrams/ne5-delirium-or-dementia.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Comparison graph of thinking over time: a jagged sudden drop with swings for delirium versus a smooth slow decline for dementia.",
+   "hi": "समय के साथ सोचने की क्षमता का ग्राफ़: delirium के लिए अचानक तेज़ गिरावट व उतार-चढ़ाव और dementia के लिए धीमी सीधी गिरावट।"
+  },
+  "caption": {
+   "en": "One glance at the curve separates hours-to-days fluctuation from months-to-years decline.",
+   "hi": "ग्राफ़ पर एक नज़र ही घंटों-दिनों के उतार-चढ़ाव को महीनों-सालों की धीमी गिरावट से अलग करती है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.24,
+    "y": 0.28,
+    "label": {
+     "en": "Acute onset",
+     "hi": "अचानक शुरुआत"
+    },
+    "note": {
+     "en": "New confusion over hours or days is delirium until proven otherwise.",
+     "hi": "घंटों या दिनों में आया नया भ्रम किसी और प्रमाण तक delirium है।"
+    }
+   },
+   {
+    "x": 0.55,
+    "y": 0.19,
+    "label": {
+     "en": "Fluctuating attention",
+     "hi": "ध्यान का उतार-चढ़ाव"
+    },
+    "note": {
+     "en": "Clear in the morning and confused at night points strongly to delirium. Test months backwards.",
+     "hi": "सुबह साफ़ और रात को भ्रमित होना delirium दर्शाता है। महीनों के नाम उल्टे बोलने को कहें।"
+    }
+   },
+   {
+    "x": 0.66,
+    "y": 0.67,
+    "label": {
+     "en": "Slow baseline loss",
+     "hi": "धीमी पुरानी गिरावट"
+    },
+    "note": {
+     "en": "Dementia creeps over months or years, with alertness preserved until late stages. Lewy body dementia is the exception: alertness swings early.",
+     "hi": "Dementia महीनों या सालों में धीरे-धीरे बढ़ता है और आख़िरी चरण तक होश सामान्य रहता है। Lewy body dementia इसका अपवाद है: उसमें होश शुरू से घटता-बढ़ता है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Ask an informant one question first: how was this person last week? Without a baseline you cannot separate acute change from chronic disease.",
+    "hi": "परिजन से सबसे पहले एक सवाल पूछें: पिछले हफ़्ते यह व्यक्ति कैसे थे? पुरानी स्थिति जाने बिना नया बदलाव अलग नहीं होता।"
+   },
+   {
+    "en": "Test attention directly using a brief screen such as 4AT, asking for the months of the year backwards. People with early dementia are alert; people with delirium lose track.",
+    "hi": "4AT जैसी छोटी जाँच से ध्यान देखें, जैसे साल के महीनों के नाम उल्टे पूछना। शुरुआती dementia में व्यक्ति सतर्क रहता है; delirium में ध्यान टूटता है।"
+   },
+   {
+    "en": "Do not miss quiet delirium. The sleepy, withdrawn patient has hypoactive delirium and faces the same high risk as the agitated one.",
+    "hi": "शांत delirium न चूकें। सुस्त और चुप मरीज़ को hypoactive delirium हो सकता है, जिसका जोखिम बेचैन मरीज़ जितना ही बड़ा है।"
+   },
+   {
+    "en": "Search for the trigger: infection, low sodium, low sugar, hypoxia, urinary retention, constipation, pain, dehydration, withdrawal or new drugs.",
+    "hi": "वजह ढूँढें: संक्रमण, कम sodium, कम sugar, कम oxygen, पेशाब रुकना, कब्ज़, दर्द, पानी की कमी, नशा छोड़ना या नई दवाएँ।"
+   }
+  ],
+  "analogy": {
+   "en": "Dementia is a slow leak in a roof over years. Delirium is a storm that suddenly floods the room tonight.",
+   "hi": "Dementia छत में सालों का धीमा रिसाव है। Delirium वह तूफ़ान है जो आज रात अचानक कमरे में पानी भर दे।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Both can occur together. A sudden drop in someone with known dementia is delirium on top of dementia.",
+   "hi": "दोनों एक साथ भी हो सकते हैं। पुराने dementia वाले मरीज़ में अचानक गिरावट उसके ऊपर delirium है।"
+  },
+  {
+   "en": "Start with non-drug care: glasses and hearing aids on, daylight, quiet room, fluids, orientation and stopping culprit drugs.",
+   "hi": "पहले बिना दवा की देखभाल करें: चश्मा व सुनने की मशीन लगाएँ, दिन की रोशनी, शांत कमरा, तरल, समय-जगह याद दिलाना और ज़िम्मेदार दवाएँ रोकना।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Try asking months of the year backwards during your next ward round when a patient seems vaguely unwell.",
+   "hi": "अगले वार्ड राउंड में किसी सुस्त या उलझे मरीज़ से महीनों के नाम उल्टे सुनाने को कहें।"
+  }
+ ],
+ "remember": {
+  "en": "Hours to days, swinging course and poor attention mean delirium. Hunt the cause before blaming age or dementia.",
+  "hi": "घंटों-दिनों की शुरुआत, उतार-चढ़ाव और कम ध्यान का मतलब delirium है। उम्र या dementia को दोष देने से पहले वजह ढूँढें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A 76-year-old woman with mild forgetfulness became drowsy and mixed up yesterday after a urine infection. What is happening?",
+    "hi": "हल्की भूलने की बीमारी वाली 76 साल की महिला कल पेशाब के संक्रमण के बाद सुस्त और उलझी हो गई। यह क्या है?"
+   },
+   "o": [
+    {
+     "en": "Normal ageing",
+     "hi": "सामान्य बुढ़ापा"
+    },
+    {
+     "en": "Delirium on top of possible dementia",
+     "hi": "संभावित dementia के ऊपर delirium"
+    },
+    {
+     "en": "Fast progression of Alzheimer's disease",
+     "hi": "Alzheimer's disease का तेज़ बढ़ना"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "A sharp change over a day with drowsiness means delirium until proven otherwise, even when baseline memory was weak.",
+    "hi": "पुरानी याददाश्त कमज़ोर होने के बावजूद एक दिन में आया तेज़ बदलाव और सुस्ती delirium दर्शाते हैं।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which bedside finding points most strongly to hypoactive delirium?",
+    "hi": "कौन-सा संकेत hypoactive delirium की सबसे मज़बूत निशानी है?"
+   },
+   "o": [
+    {
+     "en": "Quietly sleepy, newly withdrawn and unable to list months backwards",
+     "hi": "चुपचाप सुस्त, अचानक अलग-थलग और उल्टे महीने न बता पाना"
+    },
+    {
+     "en": "Steady mild word-finding trouble over three years",
+     "hi": "तीन साल से शब्दों को खोजने की हल्की स्थिर दिक़्क़त"
+    },
+    {
+     "en": "Alert and focused with low mood for two months",
+     "hi": "सतर्क और केंद्रित, पर दो महीने से उदास मन"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Delirium does not need agitation. New drowsiness with broken attention is classic hypoactive delirium.",
+    "hi": "Delirium में बेचैनी होना ज़रूरी नहीं। नई सुस्ती और टूटा ध्यान hypoactive delirium की पहचान है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE CG103: Delirium, prevention, diagnosis and management, https://www.nice.org.uk/guidance/cg103/chapter/Recommendations",
+  "SIGN 157: Risk reduction and management of delirium, https://www.sign.ac.uk/sign-157-delirium",
+  "NICE NG97: Dementia, assessment, management and support, https://www.nice.org.uk/guidance/ng97/chapter/Recommendations"
+ ]
+}

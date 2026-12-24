@@ -27,7 +27,7 @@ test("every list that names the specialty modules names Neûron", () => {
     ["onboard-persona.js", /neuron: \["Neûron"/], ["functions/_kits_share.js", /"neuron"/], ["functions/_module_access.js", /neuron: \{ name: "Neûron", plan: "free"/], ["smd-sso.js", /neuron: \{ name: "Neûron", plan: "free" \}/], ["scripts/build-www.sh", /cp -R neuron-models\/\./], ["scripts/apply-reviews.mjs", /neuron: \{ dir: "neuron"/]]) assert.match(read(f), re, f);
 });
 test("the Stroke Lab is listed but closed", () => {
-  const s = read("neuron-lesion.js"), at = s.indexOf('id: "stroke"');
+  const s = read("neuron-stroke.js"), at = s.indexOf('id: "stroke"');
   assert.ok(at > 0 && /locked: T\(/.test(s.slice(at, at + 400)));
   assert.match(read("neuron-labs.js"), /l\.id === id && !l\.locked/);
 });
@@ -53,21 +53,26 @@ test("a story that names a side agrees with the model", () => {
   has("cerebellum", /^ataxia-R$/); has("facial", /^face-whole-L$/); has("cord-hemi", /^weak-leg-R$/); has("cord-hemi", /^pin-T10-S5@L$/); has("radial", /^weak-wristExt-R$/); has("weber", /^third-L$/); has("weber", /^weak-arm-R$/);
   has("pons-ventral", /^weak-arm-L$/); has("medulla-medial", /^tongue-L$/); has("medulla-medial", /^weak-arm-R$/); has("plexus-upper", /^weak-shoulderAbd-L$/); has("plexus-lower", /^horner-R$/); has("peroneal", /^weak-ankleDorsi-L$/);
 });
-test("12 lessons, valid, each with its own picture and Hindi; no doses and no dashes", () => {
+// Only the two stroke lessons may state a dose, and only one the owner has approved. 27 and 50 mg are the wrong answers of the dose-cap question.
+const DOSE = /[\d.,]+\s?(?:mg\/kg|units\/kg|units|mg|mcg)\b(?!\/dL)/i, OK_DOSE = {
+  "ne2-clot-drug": ["0.25 mg/kg", "25 mg", "0.9 mg/kg", "90 mg", "600 mg", "125 mg", "50 mg", "20 mg", "0.3 mg", "1,000 mg", "10 units", "27 mg"],
+  "ne2-bleed-first-hour": ["10 mg", "50 units/kg"] };
+test("44 lessons, valid, each with its own picture and Hindi; no doses and no dashes", () => {
   const ix = J("neuron/learn/index.json"), D = req("../specialty-data.js"), pics = new Set(); let n = 0;
   for (const u of ix.units) for (const id of u.lessons) {
     const l = J("neuron/learn/lessons/" + id + ".json"), p = "neuron/learn/" + l.see.diagram; n++;
     assert.deepEqual(D.validateLesson(l, {}), [], id); assert.ok(existsSync(p) && !pics.has(p), p); pics.add(p); assert.equal(l.level, u.level);
     assert.ok(/[\u0900-\u097F]/.test(l.idea.hi), id); assert.ok(!/[\u2013\u2014]/.test(JSON.stringify(l)), id + " dash");
-    assert.ok(!/\d\s?(mg|mcg|ml|units)\b/i.test(JSON.stringify(l)), id + " has a dose");
+    assert.ok(OK_DOSE[id] || !DOSE.test(JSON.stringify(l)), id + " has a dose");
+    for (const d of JSON.stringify(l).match(new RegExp(DOSE, "gi")) || []) assert.ok(OK_DOSE[id].includes(d), id + " unapproved dose " + d);
   }
-  assert.equal(n, 12); assert.ok(!/[\u2013\u2014]/.test(JSON.stringify(C))); assert.ok(!/\d\s?(mg|mcg|ml)\b/i.test(JSON.stringify(C)));
+  assert.equal(n, 44); assert.ok(!/[\u2013\u2014]/.test(JSON.stringify(C))); assert.ok(!/\d\s?(mg|mcg|ml)\b/i.test(JSON.stringify(C)));
 });
 test("app files are ES5 and dash-free, and the module stays inside its file budget", () => {
-  for (const f of ["neuron.js", "neuron-loader.js", "neuron-labs.js", "neuron-lesion.js", "neuron-lesion-art.js", "neuron-models/lesion.js"]) {
+  for (const f of ["neuron.js", "neuron-loader.js", "neuron-labs.js", "neuron-lesion.js", "neuron-lesion-art.js", "neuron-stroke.js", "neuron-eeg.js", "neuron-nerve.js", "neuron-bedside.js", ...readdirSync("neuron-models").map((f) => "neuron-models/" + f)]) {
     const s = read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'])\/\/.*$/gm, "$1");
     assert.ok(!/(^|[^.\w"'])(let|const) [a-zA-Z{[]|=>|`/.test(s), f + " is ES5"); assert.ok(!/[\u2013\u2014]/.test(read(f)), f + " dash");
   }
   let n = 0, b = 0; const walk = (d) => readdirSync(d).forEach((x) => { const p = d + "/" + x, t = statSync(p); if (t.isDirectory()) walk(p); else { n++; b += t.size; } }); walk("neuron"); walk("neuron-models");
-  assert.ok(n <= 60, n + " files"); assert.ok(b < 1.5e6, b + " bytes");
+  assert.ok(n <= 450, n + " files"); assert.ok(b < 4e6, b + " bytes");
 });

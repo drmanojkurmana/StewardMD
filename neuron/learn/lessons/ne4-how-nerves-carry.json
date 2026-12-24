@@ -1,0 +1,174 @@
+{
+ "id": "ne4-how-nerves-carry",
+ "unit": "ne4",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Amplitude counts living fibres; latency and speed reflect myelin and temperature."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "How nerves carry a signal",
+  "hi": "नर्व संकेत कैसे ले जाती है"
+ },
+ "idea": {
+  "en": "Wave height counts living fibres. Time and speed tell how well the myelin jacket works.",
+  "hi": "Wave की ऊँचाई जीवित fibres की गिनती बताती है। समय और speed बताते हैं कि myelin की परत कैसी है।"
+ },
+ "see": {
+  "diagram": "diagrams/ne4-how-nerves-carry.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Two motor nerve action potential waves recorded from distal and proximal stimulation sites.",
+   "hi": "Distal और proximal स्थानों से रिकॉर्ड की गई दो motor nerve action potential waves।"
+  },
+  "caption": {
+   "en": "Motor conduction velocity uses two stimulation points so delay at the nerve ending and muscle junction cancels out.",
+   "hi": "Motor conduction velocity के लिए दो जगहों से उत्तेजना देते हैं ताकि nerve के सिरे और junction की देरी कट जाए।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.18,
+    "y": 0.47,
+    "label": {
+     "en": "Distal latency",
+     "hi": "Distal latency"
+    },
+    "note": {
+     "en": "Time from shock at the wrist to the start of the muscle wave.",
+     "hi": "कलाई के झटके से muscle wave शुरू होने तक का समय।"
+    }
+   },
+   {
+    "x": 0.354,
+    "y": 0.26,
+    "label": {
+     "en": "Amplitude",
+     "hi": "Amplitude"
+    },
+    "note": {
+     "en": "Height of the wave. Measures how many axons and muscle fibres fire.",
+     "hi": "Wave की ऊँचाई। यह बताती है कि कितने axons और muscle fibres काम कर रहे हैं।"
+    }
+   },
+   {
+    "x": 0.53,
+    "y": 0.62,
+    "label": {
+     "en": "Proximal wave",
+     "hi": "Proximal wave"
+    },
+    "note": {
+     "en": "Arrives later and slightly wider. Speed is distance divided by the time gap.",
+     "hi": "देर से और थोड़ी चौड़ी आती है। Speed बराबर दूरी बटा दोनों के समय का अंतर।"
+    }
+   }
+  ]
+ },
+ "draw": "Draw a clean two-track trace diagram on a light grid with time running left to right in milliseconds. On the upper track, show a sharp biphasic motor CMAP wave starting at 3.4 ms with a small bracket from 0 ms to onset for Hotspot 1 (distal latency) at x 0.28, y 0.34, and a vertical height arrow from baseline to the negative peak pointing up for Hotspot 2 (amplitude) at x 0.44, y 0.24. On the lower track, show a second CMAP wave starting at 7.4 ms, nearly the same height and slightly wider, marked as the elbow stimulation response for Hotspot 3 (proximal wave) at x 0.66, y 0.66. Add a small dashed arrow between the two onsets labelled delta time and note distance divided by delta time gives speed.",
+ "why": {
+  "steps": [
+   {
+    "en": "A motor nerve study stimulates twice along the nerve: once near the wrist or ankle (distal) and once higher up (proximal).",
+    "hi": "Motor nerve study में नर्व को दो जगहों पर उत्तेजित करते हैं: एक बार कलाई या टखने के पास (distal) और एक बार ऊपर (proximal)।"
+   },
+   {
+    "en": "Subtracting the two onset times removes delay at the neuromuscular junction and muscle membrane, leaving pure travel time along the nerve trunk.",
+    "hi": "दोनों शुरुआत के समय घटाने से neuromuscular junction और मांसपेशी की देरी निकल जाती है, केवल नर्व में यात्रा का समय बचता है।"
+   },
+   {
+    "en": "Sensory fibres have no neuromuscular junction, so one stimulation point and distance divided by onset latency give sensory speed.",
+    "hi": "Sensory fibres में neuromuscular junction नहीं होता, इसलिए एक बिंदु की दूरी को onset latency से भाग देने पर sensory speed मिल जाती है।"
+   }
+  ],
+  "analogy": {
+   "en": "Think of a wrapped copper wire. Amplitude counts how many copper strands survive; speed tells how intact the plastic sleeve is.",
+   "hi": "इसे प्लास्टिक चढ़े ताँबे के तार जैसा समझें। Amplitude बताता है कितने तार जीवित हैं; speed बताती है कि प्लास्टिक की परत कैसी है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Check skin temperature before reading any number. Upper limbs need 32 C or above; lower limbs need 31 C or above.",
+   "hi": "कोई भी नंबर पढ़ने से पहले त्वचा का तापमान देखें। हाथ 32 C और पैर 31 C से ऊपर हों।"
+  },
+  {
+   "en": "Motor CMAPs are in millivolts (mV). Sensory SNAPs are a thousand times smaller, in microvolts (uV).",
+   "hi": "Motor CMAP millivolt (mV) में होते हैं। Sensory SNAP हज़ार गुना छोटे, microvolt (uV) में होते हैं।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open patient n-01 in Nerve Lab and verify the motor speed by hand: distance divided by (proximal latency minus distal latency).",
+   "hi": "Nerve Lab में मरीज़ n-01 खोलें और खुद motor speed जोड़ें: दूरी बटा (proximal latency घटाव distal latency)।"
+  }
+ ],
+ "remember": {
+  "en": "Height counts axons. Time and speed test myelin. Always check temperature first.",
+  "hi": "ऊँचाई axons गिनती है। समय और speed myelin जाँचती हैं। पहले हमेशा तापमान देखें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Why does motor nerve conduction velocity require two stimulation sites?",
+    "hi": "Motor nerve conduction velocity के लिए दो जगहों से उत्तेजना क्यों लेते हैं?"
+   },
+   "o": [
+    {
+     "en": "To make the wave taller",
+     "hi": "Wave को ऊँचा करने के लिए"
+    },
+    {
+     "en": "To cancel delay at the nerve ending and neuromuscular junction",
+     "hi": "नर्व सिरे और neuromuscular junction की देरी हटाने के लिए"
+    },
+    {
+     "en": "To test the dorsal root ganglion",
+     "hi": "Dorsal root ganglion जाँचने के लिए"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Subtracting distal latency from proximal latency leaves only conduction time along the nerve segment between the two probes.",
+    "hi": "Proximal latency से distal latency घटाने पर केवल बीच के नर्व हिस्से का समय बचता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which unit measures a sensory nerve action potential (SNAP)?",
+    "hi": "Sensory nerve action potential (SNAP) किस इकाई में मापा जाता है?"
+   },
+   "o": [
+    {
+     "en": "Millivolts (mV)",
+     "hi": "Millivolts (mV)"
+    },
+    {
+     "en": "Milliseconds (ms)",
+     "hi": "Milliseconds (ms)"
+    },
+    {
+     "en": "Microvolts (uV)",
+     "hi": "Microvolts (uV)"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "SNAPs are far smaller than muscle responses because there is no muscle amplification, so they are measured in microvolts.",
+    "hi": "मांसपेशी के बिना sensory संकेत बहुत छोटे होते हैं, इसलिए वे microvolt में मापे जाते हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "nerve"
+ },
+ "glossary": [],
+ "sources": [
+  "Chen S, et al. Electrodiagnostic reference values for upper and lower limb nerve conduction studies in adult populations. Muscle & Nerve 2016, https://pubmed.ncbi.nlm.nih.gov/27238640/",
+  "Nerve Conduction Studies and Electromyography. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK611987/"
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "ne5-parkinson-bedside",
+ "unit": "ne5",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Bradykinesia is required for parkinsonism, plus rest tremor or rigidity.",
+   "Idiopathic PD starts asymmetrically and responds well to levodopa."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Parkinsonism at the bedside",
+  "hi": "बिस्तर के पास parkinsonism की पहचान"
+ },
+ "idea": {
+  "en": "No slowness, no parkinsonism. Bradykinesia must be present before tremor or stiffness counts.",
+  "hi": "धीमापन नहीं तो parkinsonism नहीं। Bradykinesia मिले, तभी कंपन या अकड़न को गिनें।"
+ },
+ "draw": "Draw a standing side-view silhouette of an older adult showing classic parkinsonian posture (mildly stooped, flexed elbows, short steps) with an inset close-up of a hand tapping thumb and forefinger. Place hotspot 1 at the tapping hand inset (x=0.74, y=0.28) for bradykinesia with shrinking amplitude. Place hotspot 2 at the bent arm and resting wrist (x=0.36, y=0.46) for asymmetric rest tremor and cogwheel rigidity. Place hotspot 3 at the stooped back and short-stepping feet (x=0.46, y=0.82) for gait and postural instability.",
+ "see": {
+  "diagram": "diagrams/ne5-parkinson-bedside.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Stooped standing figure with short steps and an inset showing finger tapping, highlighting bradykinesia, rest tremor with rigidity, and gait changes.",
+   "hi": "आगे झुकी हुई खड़ी आकृति, छोटे कदम और पास में उँगली थपथपाने का चित्र: bradykinesia, आराम में कंपन व अकड़न और चाल में बदलाव।"
+  },
+  "caption": {
+   "en": "Watch the movement shrink and slow down during repeated finger taps. That is bradykinesia.",
+   "hi": "बार-बार उँगली थपथपाते समय गति का छोटा और धीमा पड़ना देखें। यही bradykinesia है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.85,
+    "y": 0.36,
+    "label": {
+     "en": "Bradykinesia",
+     "hi": "Bradykinesia"
+    },
+    "note": {
+     "en": "Slowness plus smaller, hesitating taps on repetition. Required for the diagnosis.",
+     "hi": "दोहराने पर गति धीमी, छोटी और हिचकती हुई। निदान के लिए यह ज़रूरी है।"
+    }
+   },
+   {
+    "x": 0.35,
+    "y": 0.45,
+    "label": {
+     "en": "Rest tremor and rigidity",
+     "hi": "आराम का कंपन और अकड़न"
+    },
+    "note": {
+     "en": "Pill-rolling tremor fades on action. Rigidity stays smooth or ratchety as you move the limb.",
+     "hi": "हाथ आराम में रहे तो कंपन दिखता है और काम करते समय घटता है। हाथ घुमाने पर एक जैसी या दाँतेदार अकड़न मिलती है।"
+    }
+   },
+   {
+    "x": 0.47,
+    "y": 0.87,
+    "label": {
+     "en": "Gait and balance",
+     "hi": "चाल और संतुलन"
+    },
+    "note": {
+     "en": "Short steps, reduced arm swing on one side and turning in blocks. Early falls suggest a mimic.",
+     "hi": "छोटे कदम, एक हाथ का कम झूलना और पूरे शरीर के साथ मुड़ना। शुरुआत में ही गिरना दूसरी बीमारी दर्शाता है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Parkinsonism comes from low dopamine signalling in the basal ganglia. Check both sides because idiopathic Parkinson's disease usually starts asymmetrically.",
+    "hi": "Parkinsonism basal ganglia में dopamine की कमी से होता है। दोनों तरफ़ जाँचें क्योंकि idiopathic Parkinson's disease अक्सर एक ओर से शुरू होता है।"
+   },
+   {
+    "en": "Ask for rapid finger taps, hand opening and foot taps. Look for progressive shrinking in size and speed, called decrement.",
+    "hi": "उँगलियाँ तेज़ी से थपथपाने, मुट्ठी खोलने-बंद करने और पैर थपथपाने को कहें। गति और दायरे में धीरे-धीरे कमी (decrement) देखें।"
+   },
+   {
+    "en": "Check tone at the wrist and elbow with the opposite hand tapping to bring out subtle cogwheel or lead-pipe rigidity.",
+    "hi": "दूसरे हाथ से हल्का काम कराकर कलाई और कोहनी में अकड़न जाँचें ताकि हल्की cogwheel या lead-pipe rigidity पकड़ में आए।"
+   },
+   {
+    "en": "Always ask about drugs. Antipsychotics and metoclopramide cause reversible parkinsonism that is often symmetrical.",
+    "hi": "दवाओं के बारे में हमेशा पूछें। Antipsychotics और metoclopramide दोनों ओर बराबर दिखने वाला, ठीक हो सकने वाला parkinsonism कर सकती हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "It is like running a heavy cart with dry wheels. Starting, turning and speeding up all take extra effort.",
+   "hi": "यह सूखे पहियों वाली भारी गाड़ी चलाने जैसा है। चलना शुरू करने, मुड़ने और तेज़ी पकड़ने में अतिरिक्त ज़ोर लगता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Early falls within the first year, poor eye down-gaze, early severe urinary or BP drops, or no response to levodopa point to atypical parkinsonism.",
+   "hi": "पहले साल में गिरना, नीचे देखने में दिक़्क़त, शुरुआत में ही पेशाब या BP की भारी गड़बड़ी, या levodopa से फायदा न होना atypical parkinsonism दिखाता है।"
+  },
+  {
+   "en": "Loss of smell, constipation and acting out dreams often start years before the tremor.",
+   "hi": "गंध कम आना, कब्ज़ और सपनों में हाथ-पैर चलाना अक्सर कंपन से कई साल पहले शुरू हो जाता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Watch a patient walk down a corridor and note arm swing, step length and how many steps they take to turn.",
+   "hi": "किसी मरीज़ को गलियारे में चलते देखें और हाथ का झूलना, कदम की लंबाई और मुड़ने में लगे कदम गिनें।"
+  }
+ ],
+ "remember": {
+  "en": "Bradykinesia is mandatory. Asymmetry and a rest tremor favour Parkinson's; early falls and drug exposure point elsewhere.",
+  "hi": "Bradykinesia ज़रूरी है। एकतरफ़ा शुरुआत और आराम में कंपन Parkinson's के पक्ष में; जल्दी गिरना और दवा का इतिहास दूसरे कारण दिखाते हैं।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Which finding is required before you diagnose parkinsonism?",
+    "hi": "Parkinsonism कहने के लिए कौन-सा संकेत होना ज़रूरी है?"
+   },
+   "o": [
+    {
+     "en": "Rest tremor",
+     "hi": "आराम में कंपन"
+    },
+    {
+     "en": "Early falls",
+     "hi": "शुरुआत में गिरना"
+    },
+    {
+     "en": "Bradykinesia",
+     "hi": "Bradykinesia"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Bradykinesia is mandatory. Tremor can be absent in some patients with Parkinson's disease.",
+    "hi": "Bradykinesia होना अनिवार्य है। कुछ मरीज़ों में कंपन नहीं भी होता।"
+   }
+  },
+  {
+   "q": {
+    "en": "A 64-year-old man has symmetrical slowness and stiffness three weeks after starting a new anti-nausea drug. Most likely clue?",
+    "hi": "64 साल के आदमी में मतली की नई दवा शुरू होने के तीन हफ़्ते बाद दोनों तरफ़ बराबर धीमापन और अकड़न है। सबसे ज़रूरी संकेत?"
+   },
+   "o": [
+    {
+     "en": "Drug-induced parkinsonism",
+     "hi": "दवा से हुआ parkinsonism"
+    },
+    {
+     "en": "Idiopathic Parkinson's disease",
+     "hi": "Idiopathic Parkinson's disease"
+    },
+    {
+     "en": "Essential tremor",
+     "hi": "Essential tremor"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Subacute symmetrical parkinsonism after dopamine blockers such as metoclopramide or antipsychotics points to drug-induced disease.",
+    "hi": "Metoclopramide या antipsychotics जैसी दवा के बाद दोनों तरफ़ जल्दी शुरू हुआ धीमापन दवा से हुआ parkinsonism बताता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "MDS clinical diagnostic criteria for Parkinson's disease (abstract), https://pubmed.ncbi.nlm.nih.gov/26474316/",
+  "NICE NG71: Parkinson's disease in adults, https://www.nice.org.uk/guidance/ng71/chapter/Recommendations",
+  "NICE NG127: Suspected neurological conditions, recognition and referral, https://www.nice.org.uk/guidance/ng127/chapter/Recommendations"
+ ]
+}

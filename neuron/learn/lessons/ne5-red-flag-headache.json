@@ -1,0 +1,191 @@
+{
+ "id": "ne5-red-flag-headache",
+ "unit": "ne5",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Thunderclap headache reaches peak within 5 minutes and needs urgent CT.",
+   "Fever, neck stiffness, new focal signs, papilloedema or new headache over 50 are red flags."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Red flags in headache",
+  "hi": "सिरदर्द में ख़तरे के संकेत"
+ },
+ "idea": {
+  "en": "Most headaches are primary and benign. Ask five quick questions first so you do not miss the dangerous ones.",
+  "hi": "ज़्यादातर सिरदर्द सामान्य होते हैं। पहले पाँच तेज़ सवाल पूछें ताकि ख़तरनाक कारण न छूटें।"
+ },
+ "draw": "Draw a clean side-profile outline of an adult head and neck on a dark slate background, with four subtle warning markers in warm amber and muted red. Place hotspot 1 at the back of the head and upper neck (x=0.32, y=0.66) for sudden thunderclap onset and neck stiffness. Place hotspot 2 at the eye and temple (x=0.68, y=0.36) for new pain over age 50, visual loss and papilloedema. Place hotspot 3 over the cerebral cortex area (x=0.52, y=0.28) for focal weakness, confusion or seizure. Place hotspot 4 near the forehead and upper face (x=0.72, y=0.52) for fever, rash or systemic illness. Keep the style flat, medical and uncluttered, matching the Neûron line drawings.",
+ "see": {
+  "diagram": "diagrams/ne5-red-flag-headache.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Side view of the head and neck with four regions highlighted for headache red flags: sudden onset at the occiput and neck, eye and temple, cortex, and systemic clues.",
+   "hi": "सिर और गर्दन का बगल से दृश्य, सिरदर्द के ख़तरे के संकेतों के चार हिस्से चिह्नित: अचानक शुरुआत व गर्दन, आँख व कनपटी, दिमाग का बाहरी भाग, और सामान्य बीमारी के संकेत।"
+  },
+  "caption": {
+   "en": "Every red flag points to a cause that needs urgent tests or treatment before calling it migraine.",
+   "hi": "हर ख़तरे का संकेत किसी ऐसे कारण की ओर इशारा करता है जिसे migraine कहने से पहले तुरंत जाँच चाहिए।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.25,
+    "y": 0.6,
+    "label": {
+     "en": "Thunderclap and neck",
+     "hi": "अचानक दर्द और गर्दन"
+    },
+    "note": {
+     "en": "Pain that peaks within 5 minutes is subarachnoid haemorrhage until proven otherwise. A normal CT later than 6 hours after onset does not exclude it: LP is still needed.",
+     "hi": "5 मिनट के अंदर चरम पर पहुँचने वाला दर्द हो तो जाँच पूरी होने तक subarachnoid haemorrhage मानें। शुरुआत के 6 घंटे बाद किया गया CT सामान्य हो तब भी यह खारिज नहीं होता: LP चाहिए।"
+    }
+   },
+   {
+    "x": 0.63,
+    "y": 0.47,
+    "label": {
+     "en": "Eye and temple",
+     "hi": "आँख और कनपटी"
+    },
+    "note": {
+     "en": "Check the fundi for papilloedema. Over 50, ask about jaw pain and scalp tenderness. A painful red eye with blurred vision may be acute glaucoma.",
+     "hi": "आँख के पर्दे पर papilloedema देखें। 50 के बाद जबड़े के दर्द और सिर की त्वचा छूने पर दर्द के बारे में पूछें। लाल, दर्द वाली आँख और धुँधली दृष्टि acute glaucoma हो सकती है।"
+    }
+   },
+   {
+    "x": 0.53,
+    "y": 0.27,
+    "label": {
+     "en": "Focal signs",
+     "hi": "Focal संकेत"
+    },
+    "note": {
+     "en": "Confusion, seizure, speech loss or weakness points to a mass, bleed, clot or infection.",
+     "hi": "भ्रम, दौरा, बोली जाना या कमज़ोरी हो तो गाँठ, ब्लीड, थक्का या संक्रमण सोचें।"
+    }
+   },
+   {
+    "x": 0.87,
+    "y": 0.62,
+    "label": {
+     "en": "Systemic illness",
+     "hi": "शारीरिक बीमारी"
+    },
+    "note": {
+     "en": "Fever, cancer, HIV, pregnancy or recent trauma changes the threshold for scanning.",
+     "hi": "बुखार, कैंसर, HIV, गर्भावस्था या हाल की चोट हो तो scan जल्दी कराएँ।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Start with speed of onset. A headache that reaches its worst within 5 minutes, often within seconds, is a thunderclap headache.",
+    "hi": "शुरुआत की रफ़्तार से शुरू करें। जो दर्द 5 मिनट के अंदर, अक्सर कुछ सेकंड में, चरम पर पहुँचे वह thunderclap headache है।"
+   },
+   {
+    "en": "Screen for systemic risk: fever, weight loss, cancer, HIV, immunosuppression or pregnancy.",
+    "hi": "शारीरिक जोखिम देखें: बुखार, वज़न घटना, कैंसर, HIV, कम प्रतिरोधक क्षमता या गर्भावस्था।"
+   },
+   {
+    "en": "Look for neurological signs: drowsiness, confusion, seizures, neck stiffness, diplopia, weak limbs or papilloedema.",
+    "hi": "न्यूरोलॉजिकल संकेत खोजें: सुस्ती, भ्रम, दौरा, गर्दन की अकड़न, दोहरा दिखना, कमज़ोरी या papilloedema।"
+   },
+   {
+    "en": "Flag age and pattern. New headache over age 50, pain triggered by cough or lying flat, or a clear change from usual attacks needs review.",
+    "hi": "उम्र और पैटर्न देखें। 50 के बाद नया सिरदर्द, खाँसी या लेटने से बढ़ने वाला दर्द, या पुराने पैटर्न में साफ़ बदलाव जाँच माँगता है।"
+   }
+  ],
+  "analogy": {
+   "en": "Primary headache behaves like familiar weather. A red flag is the sudden change in sky that makes you check for a storm.",
+   "hi": "सामान्य सिरदर्द जाना-पहचाना मौसम है। ख़तरे का संकेत आसमान का अचानक बदलना है, जो तूफ़ान की चेतावनी देता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Pain relief after a simple analgesic does not rule out subarachnoid haemorrhage.",
+   "hi": "साधारण दर्द की दवा से आराम मिलने पर भी subarachnoid haemorrhage खारिज नहीं होता।"
+  },
+  {
+   "en": "A headache that wakes the patient from sleep or worsens with coughing raises suspicion for high pressure.",
+   "hi": "नींद से जगाने वाला या खाँसने से बढ़ने वाला सिरदर्द दिमाग के बढ़े दबाव का संकेत हो सकता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Take a practice headache history and write down SNOOP before naming migraine or tension headache.",
+   "hi": "सिरदर्द के इतिहास में migraine या tension headache लिखने से पहले SNOOP जाँचकर नोट करें।"
+  }
+ ],
+ "remember": {
+  "en": "Systemic illness, Neuro signs, Onset thunderclap, Older than 50, Pattern change or pressure.",
+  "hi": "Systemic बीमारी, Neuro संकेत, अचानक शुरुआत, उम्र 50 से ज़्यादा, पैटर्न बदलाव या बढ़ा दबाव।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A 46-year-old man felt the worst headache of his life while lifting weights. It peaked in 20 seconds and eased slightly later. What next?",
+    "hi": "46 साल के आदमी को वज़न उठाते समय जीवन का सबसे तेज़ सिरदर्द हुआ। यह 20 सेकंड में चरम पर पहुँचा और बाद में थोड़ा कम हुआ। आगे क्या?"
+   },
+   "o": [
+    {
+     "en": "Discharge because the pain improved",
+     "hi": "दर्द कम हुआ इसलिए घर भेजें"
+    },
+    {
+     "en": "Urgent non-contrast CT head",
+     "hi": "तुरंत non-contrast CT head"
+    },
+    {
+     "en": "Treat as tension headache and review in a week",
+     "hi": "Tension headache मानें और एक हफ़्ते बाद देखें"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Peak pain within 5 minutes is a thunderclap headache. Partial relief never excludes a bleed.",
+    "hi": "5 मिनट के अंदर चरम दर्द thunderclap headache है। थोड़ा आराम मिलने से ब्लीड बाहर नहीं होता।"
+   }
+  },
+  {
+   "q": {
+    "en": "A 68-year-old woman has a new one-sided temple headache and pain while chewing. Which check is essential?",
+    "hi": "68 साल की महिला को कनपटी में नया एकतरफ़ा दर्द और चबाते समय दर्द है। कौन-सी जाँच ज़रूरी है?"
+   },
+   "o": [
+    {
+     "en": "Treat for migraine and skip blood tests",
+     "hi": "Migraine की दवा दें और खून की जाँच छोड़ें"
+    },
+    {
+     "en": "Routine neck X-ray",
+     "hi": "सामान्य गर्दन का X-ray"
+    },
+    {
+     "en": "Urgent assessment for giant cell arteritis",
+     "hi": "Giant cell arteritis के लिए तुरंत जाँच"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "New headache over 50 with jaw pain is classic for giant cell arteritis and risks sudden sight loss. Start steroids the same day by the protocol. Do not wait for the biopsy.",
+    "hi": "50 के बाद नया सिरदर्द और चबाने में दर्द giant cell arteritis का मुख्य संकेत है और अचानक दृष्टि जाने का ख़तरा है। प्रोटोकॉल अनुसार उसी दिन steroid शुरू करें। Biopsy का इंतज़ार न करें।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE CG150: Headaches in over 12s, diagnosis and management, https://www.nice.org.uk/guidance/cg150/chapter/Recommendations",
+  "NICE NG127: Suspected neurological conditions, recognition and referral, https://www.nice.org.uk/guidance/ng127/chapter/Recommendations"
+ ]
+}

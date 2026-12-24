@@ -22,5 +22,6 @@
   });
   host._internal.STR.residentSub = { en: "Full depth, free", hi: "पूरी गहराई, मुफ़्त" };
   SP.features.learn(host);
+  SP.features.drills(host);
   SP.features.notes(host);
 })(typeof window !== "undefined" ? window : this);

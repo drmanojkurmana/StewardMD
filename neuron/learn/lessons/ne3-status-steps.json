@@ -1,0 +1,191 @@
+{
+ "id": "ne3-status-steps",
+ "unit": "ne3",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Stages follow AES 2016 and NICE NG217 timeline; no drug doses included per Neûron rule."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Convulsive status epilepticus: the sequence",
+  "hi": "Convulsive status epilepticus: सही क्रम"
+ },
+ "idea": {
+  "en": "A convulsion lasting five minutes or more is an emergency. Work to the clock: stabilise, benzodiazepine, second-line IV drug, then anaesthesia with EEG.",
+  "hi": "पाँच मिनट या उससे ज़्यादा चलने वाला दौरा आपात स्थिति है। घड़ी देखकर काम करें: स्थिर करें, benzodiazepine, दूसरी लाइन की IV दवा, फिर EEG के साथ एनेस्थीसिया।"
+ },
+ "see": {
+  "diagram": "diagrams/ne3-status-steps.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Four-step vertical emergency timeline from 0 minutes to beyond 40 minutes for convulsive status epilepticus.",
+   "hi": "convulsive status epilepticus के लिए 0 से 40 मिनट से आगे की चार चरणों की आपात समय-रेखा।"
+  },
+  "caption": {
+   "en": "Time the seizure from the start. Delay and underdosing are the two commonest mistakes.",
+   "hi": "शुरुआत से समय गिनें। देरी और कम मात्रा दो सबसे आम गलतियाँ हैं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.25,
+    "y": 0.16,
+    "label": {
+     "en": "0 to 5 min: stabilise",
+     "hi": "0 से 5 min: स्थिर करें"
+    },
+    "note": {
+     "en": "Airway, oxygen, recovery position, glucose check, IV access and monitoring.",
+     "hi": "airway, ऑक्सीजन, recovery position, glucose जाँच, IV लाइन और मॉनिटरिंग।"
+    }
+   },
+   {
+    "x": 0.25,
+    "y": 0.387,
+    "label": {
+     "en": "5 to 20 min: benzodiazepine",
+     "hi": "5 से 20 min: benzodiazepine"
+    },
+    "note": {
+     "en": "Give IV lorazepam or IM/buccal midazolam per protocol. Repeat once if needed, maximum two doses total.",
+     "hi": "प्रोटोकॉल अनुसार IV lorazepam या IM/buccal midazolam दें। ज़रूरत हो तो एक बार दोहराएँ, कुल अधिकतम दो खुराक।"
+    }
+   },
+   {
+    "x": 0.25,
+    "y": 0.613,
+    "label": {
+     "en": "20 to 40 min: second-line",
+     "hi": "20 से 40 min: दूसरी लाइन"
+    },
+    "note": {
+     "en": "Give one IV drug: levetiracetam, fosphenytoin/phenytoin, or valproate by unit protocol.",
+     "hi": "यूनिट प्रोटोकॉल से एक IV दवा दें: levetiracetam, fosphenytoin/phenytoin, या valproate।"
+    }
+   },
+   {
+    "x": 0.25,
+    "y": 0.84,
+    "label": {
+     "en": "40 min+: refractory",
+     "hi": "40 min+: refractory"
+    },
+    "note": {
+     "en": "Call ICU and anaesthesia, secure airway, start anaesthetic infusion with continuous EEG.",
+     "hi": "ICU व एनेस्थीसिया बुलाएँ, airway सुरक्षित करें, लगातार EEG के साथ एनेस्थीसिया infusion शुरू करें।"
+    }
+   }
+  ]
+ },
+ "draw": "Draw a clean vertical step-ladder timeline inside a 320 by 300 diagram with a thick vertical spine on the left at x=0.25 connecting four rounded step nodes labelled '0 to 5 min', '5 to 20 min', '20 to 40 min', and '40+ min'. To the right of each node write short crisp action phrases: 'Airway, O2, glucose, IV', 'Benzodiazepine (max 2 doses)', 'Levetiracetam, fosphenytoin or valproate', and 'ICU, anaesthesia, continuous EEG'. Use progressively warmer accent tint on the lower nodes to convey urgency without gradients or glow. Place the four hotspots directly over the four step nodes at x=0.25, y=0.20, 0.43, 0.66, and 0.87.",
+ "why": {
+  "steps": [
+   {
+    "en": "Most seizures stop within two minutes. At five minutes treat immediately as convulsive status epilepticus, and start the clock.",
+    "hi": "ज़्यादातर दौरे दो मिनट में रुक जाते हैं। पाँच मिनट पर इसे तुरंत convulsive status मानकर इलाज करें।"
+   },
+   {
+    "en": "First five minutes: protect the airway, give oxygen, check bedside glucose, gain IV access, send bloods and put nothing in the mouth.",
+    "hi": "पहले पाँच मिनट: airway बचाएँ, ऑक्सीजन दें, शुगर जाँचें, IV लाइन लगाएँ, ब्लड भेजें और मुँह में कुछ न डालें।"
+   },
+   {
+    "en": "Five to twenty minutes: give a full protocol dose of benzodiazepine (IV lorazepam, IV diazepam, or IM/buccal midazolam if no IV). Count pre-hospital doses and never exceed two doses total.",
+    "hi": "पाँच से बीस मिनट: प्रोटोकॉल की पूरी खुराक में benzodiazepine दें। अस्पताल से पहले की खुराक भी गिनें और कुल दो खुराक से ज़्यादा न दें।"
+   },
+   {
+    "en": "Twenty to forty minutes: choose one second-line IV drug at the unit protocol dose. Levetiracetam, fosphenytoin and valproate performed similarly in ESETT. Beyond forty minutes, escalate to ICU intubation, anaesthetic infusion and continuous EEG.",
+    "hi": "बीस से चालीस मिनट: प्रोटोकॉल से एक दूसरी लाइन की IV दवा चुनें (levetiracetam, fosphenytoin या valproate)। चालीस मिनट बाद ICU, intubation, एनेस्थीसिया infusion और लगातार EEG करें।"
+   }
+  ],
+  "analogy": {
+   "en": "Like putting out a kitchen fire, act quickly with the right extinguisher before the blaze takes the whole building.",
+   "hi": "रसोई की आग की तरह, सही साधन से जल्दी कदम उठाएँ इससे पहले कि पूरी इमारत चपेट में आ जाए।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Avoid valproate in pregnancy, liver disease and suspected mitochondrial disorder; monitor ECG and BP with phenytoin or fosphenytoin.",
+   "hi": "गर्भावस्था, लिवर रोग व mitochondrial रोग में valproate से बचें; phenytoin या fosphenytoin पर ECG और BP देखें।"
+  },
+  {
+   "en": "If the patient stays unresponsive after shaking stops, order an urgent EEG to exclude non-convulsive status.",
+   "hi": "झटके रुकने के बाद भी होश न लौटे तो non-convulsive status देखने के लिए तुरंत EEG कराएँ।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Run the convulsive status drill right after this lesson and practise every decision inside its timer.",
+   "hi": "इस पाठ के बाद convulsive status ड्रिल चलाएँ और हर कदम समय के भीतर पूरा करें।"
+  }
+ ],
+ "remember": {
+  "en": "5 min: treat. Max 2 benzodiazepine doses. One second-line IV drug. Still unconscious after? Check EEG.",
+  "hi": "5 min: इलाज। अधिकतम 2 benzodiazepine खुराक। एक दूसरी लाइन IV दवा। बाद में बेहोश? EEG देखें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A patient continues convulsing after two full protocol doses of benzodiazepine. What is the next step?",
+    "hi": "दो पूरी benzodiazepine खुराकों के बाद भी झटके जारी हैं। अगला कदम क्या है?"
+   },
+   "o": [
+    {
+     "en": "Give a third and fourth benzodiazepine bolus",
+     "hi": "तीसरी और चौथी benzodiazepine खुराक दें"
+    },
+    {
+     "en": "Wait thirty minutes to reassess",
+     "hi": "दोबारा देखने के लिए तीस मिनट रुकें"
+    },
+    {
+     "en": "Give one second-line IV drug (levetiracetam, fosphenytoin/phenytoin or valproate) by protocol",
+     "hi": "प्रोटोकॉल अनुसार एक दूसरी लाइन IV दवा (levetiracetam, fosphenytoin/phenytoin या valproate) दें"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "More than two benzodiazepine doses add breathing risk with little benefit; move directly to a second-line IV drug.",
+    "hi": "दो से ज़्यादा benzodiazepine खुराक साँस रुकने का खतरा बढ़ाती हैं; सीधे दूसरी लाइन की IV दवा दें।"
+   }
+  },
+  {
+   "q": {
+    "en": "Shaking has stopped in the bay, but the patient still fails to wake up. Which test is essential?",
+    "hi": "झटके रुक गए हैं, पर मरीज़ को होश नहीं लौट रहा। कौन सी जाँच ज़रूरी है?"
+   },
+   "o": [
+    {
+     "en": "Urgent EEG to rule out non-convulsive status epilepticus",
+     "hi": "non-convulsive status epilepticus खारिज करने के लिए तुरंत EEG"
+    },
+    {
+     "en": "Discharge home to sleep it off",
+     "hi": "सोने के लिए घर भेज दें"
+    },
+    {
+     "en": "Wait until the next morning for a routine outpatient trace",
+     "hi": "अगली सुबह सामान्य OPD जांच का इंतज़ार करें"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Electrographic seizures can continue silently after movements stop, and only EEG detects them.",
+    "hi": "हरकतें रुकने के बाद भी दिमागी दौरे चुपचाप चल सकते हैं, जिन्हें केवल EEG पकड़ता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "eeg"
+ },
+ "glossary": [],
+ "sources": [
+  "Status Epilepticus. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK430686/",
+  "AES Evidence-Based Guideline: Treatment of Convulsive Status Epilepticus, 2016, https://pmc.ncbi.nlm.nih.gov/articles/PMC4749120/",
+  "ESETT Trial, NEJM 2019, https://pmc.ncbi.nlm.nih.gov/articles/PMC7098487/"
+ ]
+}

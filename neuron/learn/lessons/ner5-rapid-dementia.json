@@ -1,0 +1,180 @@
+{
+ "id": "ner5-rapid-dementia",
+ "unit": "ner5",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Rapidly progressive dementia develops over weeks to months; always hunt reversible causes before diagnosing CJD.",
+   "Classic sporadic CJD combines rapid decline with myoclonus, cerebellar/visual, pyramidal/extrapyramidal signs or akinetic mutism."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Rapidly progressive dementia",
+  "hi": "तेज़ी से बढ़ने वाला dementia"
+ },
+ "idea": {
+  "en": "Memory and thinking falling apart over weeks to months is a workup emergency. Rule out treatable autoimmune, infectious and metabolic mimics before calling it prion disease.",
+  "hi": "हफ़्तों से महीनों में याददाश्त और समझ गिरना गंभीर जाँच की स्थिति है। Prion बीमारी मानने से पहले ठीक हो सकने वाले autoimmune, संक्रमण और metabolic कारण खारिज करें।"
+ },
+ "draw": "Draw an axial brain MRI-style outline on a dark slate background showing subtle bright cortical ribboning along the back parietal-occipital edge and bright caudate/putamen deep nuclei. Place hotspot 1 on the deep caudate and putamen (x=0.44, y=0.42) for MRI DWI signal change in CJD. Place hotspot 2 along the glowing cortical ribbon (x=0.68, y=0.68) for cortical ribboning. Place hotspot 3 at a side badge icon showing a periodic sharp wave EEG trace (x=0.25, y=0.76) for CSF and EEG support alongside autoimmune screening.",
+ "see": {
+  "diagram": "diagrams/ner5-rapid-dementia.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Axial brain MRI diagram highlighting deep caudate/putamen signal, cortical ribboning, and periodic EEG wave icon for rapidly progressive dementia.",
+   "hi": "दिमाग के MRI जैसा axial चित्र: गहरे caudate/putamen संकेत, cortical ribboning और periodic EEG तरंग का चिह्न।"
+  },
+  "caption": {
+   "en": "MRI DWI changes support CJD, but reversible autoimmune and infectious mimics must be searched first.",
+   "hi": "MRI DWI बदलाव CJD के पक्ष में जाते हैं, पर पहले ठीक हो सकने वाले autoimmune और संक्रमण कारण खोजें।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.385,
+    "y": 0.31,
+    "label": {
+     "en": "Deep nuclei on DWI",
+     "hi": "DWI पर गहरे nuclei"
+    },
+    "note": {
+     "en": "High signal in the caudate and putamen supports sporadic CJD alongside the clinical picture.",
+     "hi": "Caudate और putamen में तेज़ चमक लक्षणों के साथ sporadic CJD को समर्थन देती है।"
+    }
+   },
+   {
+    "x": 0.68,
+    "y": 0.64,
+    "label": {
+     "en": "Cortical ribbon",
+     "hi": "Cortical ribbon"
+    },
+    "note": {
+     "en": "Ribbon-like bright cortex in two or more lobes is classic, though seizures and hypoglycaemia can mimic it.",
+     "hi": "दो या ज़्यादा lobes में फीते जैसी चमकदार परत मिलती है, पर दौरे और कम sugar भी ऐसी दिख सकती हैं।"
+    }
+   },
+   {
+    "x": 0.35,
+    "y": 0.83,
+    "label": {
+     "en": "CSF and EEG",
+     "hi": "CSF और EEG"
+    },
+    "note": {
+     "en": "Send autoimmune panels, infections and RT-QuIC where available. EEG checks for silent seizures or periodic sharp waves.",
+     "hi": "Autoimmune panel, संक्रमण और उपलब्ध हो तो RT-QuIC भेजें। EEG चुप दौरे या periodic sharp waves देखता है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Typical Alzheimer's disease unfolds over years. Rapidly progressive dementia advances from first symptoms to major disability in weeks to months.",
+    "hi": "सामान्य Alzheimer's disease सालों में बढ़ता है। तेज़ी से बढ़ने वाला dementia हफ़्तों से महीनों में गंभीर अक्षमता तक पहुँच जाता है।"
+   },
+   {
+    "en": "Screen broadly for reversible causes first: autoimmune encephalitis, CNS vasculitis, B12 or thiamine deficiency, thyroid or metabolic failure, non-convulsive seizures, lymphoma, chronic subdural haematoma, brain tumour, hydrocephalus, drugs and infections such as neurosyphilis, HIV or TB.",
+    "hi": "पहले ठीक हो सकने वाले कारण बड़े पैमाने पर देखें: autoimmune encephalitis, CNS vasculitis, B12 या thiamine की कमी, thyroid व metabolic समस्या, चुप दौरे, lymphoma, chronic subdural haematoma, दिमाग की गाँठ, hydrocephalus, दवाएँ, और neurosyphilis, HIV या TB जैसे संक्रमण।"
+   },
+   {
+    "en": "Sporadic Creutzfeldt-Jakob disease (CJD) combines rapid cognitive decline with at least two of: myoclonus, cerebellar or visual signs, pyramidal or extrapyramidal signs, or akinetic mutism.",
+    "hi": "Sporadic CJD में तेज़ मानसिक गिरावट के साथ इनमें से कम से कम दो होते हैं: myoclonus, संतुलन या दृष्टि के संकेत, pyramidal/extrapyramidal संकेत या akinetic mutism।"
+   },
+   {
+    "en": "Confirm with MRI DWI/FLAIR, EEG and CSF testing (including RT-QuIC where available) after excluding mimics. Keep infection-control rules in mind if invasive procedures are planned.",
+    "hi": "नकल करने वाले कारण हटाकर MRI DWI/FLAIR, EEG और CSF जाँच (उपलब्ध हो तो RT-QuIC) से पुष्टि करें। Invasive प्रक्रिया की योजना हो तो संक्रमण-नियंत्रण के नियम अपनाएँ।"
+   }
+  ],
+  "analogy": {
+   "en": "Calling CJD before excluding autoimmune encephalitis is like closing a case before checking the easiest doors.",
+   "hi": "Autoimmune encephalitis खारिज किए बिना CJD कह देना सबसे आसान दरवाज़ा देखे बिना केस बंद करने जैसा है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Startle myoclonus, visual distortions or ataxia added to subacute memory loss should put both CJD and autoimmune mimics on your sheet.",
+   "hi": "हफ़्तों में तेज़ी से घटती याददाश्त के साथ चौंकने वाले झटके (startle myoclonus), दृष्टि गड़बड़ी या लड़खड़ाहट दिखे तो CJD और autoimmune दोनों सोचें।"
+  },
+  {
+   "en": "Always look for subacute sclerosing panencephalitis in younger patients and vitamin B12 deficiency in strict vegetarians.",
+   "hi": "कम उम्र के मरीज़ों में SSPE और शुद्ध शाकाहारियों में vitamin B12 की कमी हमेशा याद रखें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Make a one-page checklist of reversible rapid dementia causes to run before thinking of prion disease.",
+   "hi": "Prion बीमारी सोचने से पहले चलाने के लिए ठीक हो सकने वाले कारणों की एक पेज की सूची बनाएँ।"
+  }
+ ],
+ "remember": {
+  "en": "Weeks to months means hunt treatable causes first. Autoimmune, infection, metabolic and seizures precede CJD.",
+  "hi": "हफ़्तों-महीनों में गिरावट हो तो पहले इलाज योग्य कारण ढूँढें। CJD से पहले autoimmune, संक्रमण, metabolic और दौरे।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A 52-year-old man declines over 10 weeks with memory loss, ataxia and startle myoclonus. What is the safest first approach?",
+    "hi": "52 साल के आदमी की याददाश्त, संतुलन और चौंकने वाले झटके 10 हफ़्ते में तेज़ी से बिगड़े। सबसे सुरक्षित पहला कदम क्या है?"
+   },
+   "o": [
+    {
+     "en": "Tell the family it is definitely CJD and stop further tests",
+     "hi": "परिवार को पक्का CJD बताकर जाँच बंद कर दें"
+    },
+    {
+     "en": "Systematically exclude reversible autoimmune, infectious, metabolic and seizure causes alongside MRI, EEG and CSF",
+     "hi": "MRI, EEG और CSF के साथ इलाज योग्य autoimmune, संक्रमण, metabolic और दौरे के कारण व्यवस्थित रूप से खारिज करें"
+    },
+    {
+     "en": "Review in one year with repeat memory clinic testing",
+     "hi": "एक साल बाद दोबारा मेमोरी क्लीनिक में देखें"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Several treatable illnesses closely mimic CJD. Never label a rapid decline fatal until mimics are ruled out.",
+    "hi": "कई इलाज योग्य बीमारियाँ CJD की हूबहू नकल करती हैं। उन्हें खारिज किए बिना तेज़ गिरावट को लाइलाज न कहें।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which MRI finding supports sporadic CJD in the right clinical setting?",
+    "hi": "सही लक्षणों के साथ कौन-सा MRI संकेत sporadic CJD का समर्थन करता है?"
+   },
+   "o": [
+    {
+     "en": "Purely isolated lumbar disc bulge",
+     "hi": "केवल कमर की disc का बाहर निकलना"
+    },
+    {
+     "en": "Normal brain scan with chronic sinus thickening",
+     "hi": "सामान्य brain scan और पुराना sinus"
+    },
+    {
+     "en": "High DWI/FLAIR signal in the caudate/putamen or at least two cortical regions",
+     "hi": "Caudate/putamen या कम से कम दो cortical क्षेत्रों में तेज़ DWI/FLAIR संकेत"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Basal ganglia hyperintensity and cortical ribboning on DWI/FLAIR are core imaging criteria for probable sporadic CJD.",
+    "hi": "DWI/FLAIR पर basal ganglia की चमक और cortical ribboning संभावित sporadic CJD के मुख्य imaging मानदंड हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "CDC: Classic CJD Clinical Overview, https://www.cdc.gov/creutzfeldt-jakob/hcp/clinical-overview/index.html",
+  "CDC: CJD Diagnostic Criteria, https://www.cdc.gov/creutzfeldt-jakob/hcp/clinical-overview/diagnosis.html",
+  "NICE NG97: Dementia, assessment, management and support, https://www.nice.org.uk/guidance/ng97/chapter/Recommendations"
+ ]
+}

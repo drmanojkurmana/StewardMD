@@ -1,0 +1,174 @@
+{
+ "id": "ner4-pitfalls",
+ "unit": "ner4",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Cold hands prolong latencies and enlarge/widen waves; Martin-Gruber causes median elbow>wrist and ulnar wrist>elbow."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Cold limbs and hidden wires",
+  "hi": "ठंडे हाथ और छिपे तार"
+ },
+ "idea": {
+  "en": "Before calling a nerve study abnormal, rule out a cold limb and anomalous forearm crossovers.",
+  "hi": "किसी nerve जाँच को खराब घोषित करने से पहले ठंडे अंग और सामान्य जन्मजात जोड़ को अलग करें।"
+ },
+ "see": {
+  "diagram": "diagrams/ner4-pitfalls.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Forearm showing median-to-ulnar Martin-Gruber crossover branch alongside a thermometer icon reminding of skin temperature.",
+   "hi": "अग्रबाहु में median से ulnar तक जाती Martin-Gruber शाखा और त्वचा तापमान का चिह्न।"
+  },
+  "caption": {
+   "en": "Two routine traps mimic real disease: a cold limb mimics demyelination, and Martin-Gruber anastomosis mimics ulnar conduction block.",
+   "hi": "दो आम जाल बीमारी की नक़ल करते हैं: ठंडा अंग demyelination जैसा दिखता है, और Martin-Gruber anastomosis ulnar block जैसा।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.2,
+    "y": 0.21,
+    "label": {
+     "en": "Skin temperature",
+     "hi": "त्वचा का तापमान"
+    },
+    "note": {
+     "en": "Keep upper limbs above 32 C and lower limbs above 31 C. Cold slows speed roughly 2 m/s per degree.",
+     "hi": "हाथ 32 C और पैर 31 C से ऊपर रखें। ठंड से speed लगभग 2 m/s प्रति डिग्री गिरती है।"
+    }
+   },
+   {
+    "x": 0.575,
+    "y": 0.42,
+    "label": {
+     "en": "Martin-Gruber branch",
+     "hi": "Martin-Gruber शाखा"
+    },
+    "note": {
+     "en": "Motor fibres cross from median to ulnar in the proximal forearm in roughly 15 to 20% of people.",
+     "hi": "लगभग 15 से 20% लोगों में motor fibres अग्रबाहु में median से ulnar में चले जाते हैं।"
+    }
+   },
+   {
+    "x": 0.84,
+    "y": 0.575,
+    "label": {
+     "en": "Mirror amplitudes",
+     "hi": "उल्टे amplitudes"
+    },
+    "note": {
+     "en": "Median grows at the elbow while ulnar shrinks by the same amount between wrist and elbow.",
+     "hi": "कोहनी पर median बढ़ता है जबकि ulnar कलाई से कोहनी तक उतनी ही मात्रा में घटता है।"
+    }
+   }
+  ]
+ },
+ "draw": "Draw an anterior view of a right forearm from elbow to wrist. On the top left corner, place a small thermometer icon reading >32 C for Hotspot 1 (x 0.24, y 0.24). Draw the median nerve down the centre and the ulnar nerve down the medial side, connected in the upper forearm by a diagonal dashed branch leaving the median and joining the ulnar (Hotspot 2 at x 0.56, y 0.52). At the bottom near the hand, draw tiny matching arrows showing median elbow wave > wrist wave and ulnar wrist wave > elbow wave (Hotspot 3 at x 0.68, y 0.8).",
+ "why": {
+  "steps": [
+   {
+    "en": "Cooling delays sodium channel closing. Latencies prolong and speed drops about 2 m/s per degree C, while amplitudes and durations actually grow larger and wider.",
+    "hi": "ठंड से sodium channels देर से बंद होते हैं। Latency बढ़ती है और speed लगभग 2 m/s प्रति डिग्री गिरती है, जबकि ऊँचाई और चौड़ाई बढ़ जाती हैं।"
+   },
+   {
+    "en": "Warming the limb beats any correction formula. Guidelines prefer rewarming above 32 C (upper limb) or 31 C (lower limb) and repeating the trace.",
+    "hi": "फॉर्मूला लगाने से बेहतर है कि अंग को गर्म कर जाँच दोहराई जाए (हाथ 32 C, पैर 31 C से ऊपर)।"
+   },
+   {
+    "en": "In Martin-Gruber anastomosis, motor fibres detour from median to ulnar in the forearm. Always suspect it when median elbow CMAP exceeds wrist CMAP or when ulnar shows a forearm drop with normal sensory traces.",
+    "hi": "Martin-Gruber anastomosis में motor fibres अग्रबाहु में median से ulnar में चले जाते हैं। जब कोहनी का median CMAP कलाई से बड़ा हो या ulnar में गिरावट दिखे तो इसकी जाँच ज़रूर करें।"
+   }
+  ],
+  "analogy": {
+   "en": "A cold nerve slows like honey in winter. A Martin-Gruber branch is a short bypass road that sends traffic onto a second lane.",
+   "hi": "ठंडी नर्व सर्दी के शहद जैसी धीमी हो जाती है। Martin-Gruber एक छोटा बाईपास रास्ता है जो कुछ संकेत दूसरी लेन में भेज देता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Large, wide, uniformly slow waves on a winter morning point straight to cooling. Check skinC before writing demyelination.",
+   "hi": "ठंडी सुबह ऊँची, चौड़ी और एकसमान धीमी waves मिलें तो पहले तापमान देखें।"
+  },
+  {
+   "en": "Never diagnose ulnar conduction block in the forearm until you check median stimulation at the elbow for a matching jump.",
+   "hi": "कोहनी पर median में बराबर उछाल देखे बिना अग्रबाहु में ulnar conduction block न कहें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Review patient n-15 (cold limb) and patient n-16 (Martin-Gruber) in Nerve Lab. Note the temperature and both forearm amplitude pairs.",
+   "hi": "Nerve Lab में मरीज़ n-15 (ठंडा हाथ) और मरीज़ n-16 (Martin-Gruber) देखें। तापमान और दोनों amplitude जोड़ियाँ ध्यान से पढ़ें।"
+  }
+ ],
+ "remember": {
+  "en": "Warm first, check crossovers second, diagnose third.",
+  "hi": "पहले गर्म करें, फिर जोड़ देखें, तब निदान लिखें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A hand tested at 25 C shows prolonged latencies, slow speeds, and unusually tall broad waves across both median and ulnar nerves. What should you do?",
+    "hi": "25 C तापमान पर हाथ की median और ulnar दोनों में लंबी latencies, धीमी speeds और बहुत ऊँची चौड़ी waves मिलीं। आप क्या करेंगे?"
+   },
+   "o": [
+    {
+     "en": "Diagnose CIDP",
+     "hi": "CIDP का निदान करें"
+    },
+    {
+     "en": "Warm the hand above 32 C and repeat the study",
+     "hi": "हाथ को 32 C से ऊपर गर्म करके जाँच दोहराएँ"
+    },
+    {
+     "en": "Start plasma exchange",
+     "hi": "Plasma exchange शुरू करें"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Cooling causes slow speeds paired with enlarged, broad potentials. Rewarming clears the artefact.",
+    "hi": "ठंड से speed गिरती है और waves बड़ी व चौड़ी हो जाती हैं। गर्म कर दोहराने से असली स्थिति दिखती है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Median CMAP is 6.4 mV at the wrist and 9.2 mV at the elbow; ulnar CMAP is 10.4 mV at the wrist and 7.2 mV below the elbow. Sensory waves are normal. What explains this?",
+    "hi": "Median CMAP कलाई पर 6.4 mV और कोहनी पर 9.2 mV है; ulnar CMAP कलाई पर 10.4 mV और कोहनी के नीचे 7.2 mV है। Sensory सामान्य हैं। यह क्या है?"
+   },
+   "o": [
+    {
+     "en": "Martin-Gruber anastomosis",
+     "hi": "Martin-Gruber anastomosis"
+    },
+    {
+     "en": "Multifocal motor neuropathy",
+     "hi": "Multifocal motor neuropathy"
+    },
+    {
+     "en": "Cubital tunnel syndrome",
+     "hi": "Cubital tunnel syndrome"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Matched amplitude changes in opposite directions between median and ulnar in the forearm identify a median-to-ulnar crossover.",
+    "hi": "अग्रबाहु में median और ulnar के बीच उल्टे पर बराबर amplitude अंतर Martin-Gruber जोड़ दिखाते हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "nerve"
+ },
+ "glossary": [],
+ "sources": [
+  "Denys EH. AAEM Minimonograph #14: The influence of temperature in clinical neurophysiology. Muscle & Nerve 1991, https://pubmed.ncbi.nlm.nih.gov/1656252/",
+  "Leis AA, et al. Martin-Gruber anastomosis: a pitfall when common variants coexist. Muscle & Nerve 2010, https://pubmed.ncbi.nlm.nih.gov/19882647/"
+ ]
+}

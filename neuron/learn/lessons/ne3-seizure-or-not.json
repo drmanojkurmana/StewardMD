@@ -1,0 +1,179 @@
+{
+ "id": "ne3-seizure-or-not",
+ "unit": "ne3",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "History separates syncope, functional events and seizures; a normal interictal EEG never rules out epilepsy."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Seizure, faint or mimic?",
+  "hi": "दौरा, बेहोशी या नकल?"
+ },
+ "idea": {
+  "en": "A seizure is diagnosed by the eyewitness story first. The EEG helps classify it and never rules it out on its own.",
+  "hi": "दौरे की पहचान पहले चश्मदीद की कहानी से होती है। EEG उसका प्रकार बताने में मदद करता है और अकेले इसे खारिज नहीं करता।"
+ },
+ "see": {
+  "diagram": "diagrams/ne3-seizure-or-not.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Three side-by-side timeline bars comparing syncope, focal seizure and generalised absence seizure.",
+   "hi": "तीन समय-पट्टियों की तुलना: syncope, focal दौरा और generalised absence दौरा।"
+  },
+  "caption": {
+   "en": "Before, during and after the event tells you more than a single brief trace.",
+   "hi": "घटना से पहले, दौरान और बाद का हाल एक छोटे trace से ज़्यादा बताता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.216,
+    "y": 0.28,
+    "label": {
+     "en": "Before (prodrome vs aura)",
+     "hi": "पहले (prodrome या aura)"
+    },
+    "note": {
+     "en": "Warmth, nausea and grey vision while standing suggest syncope. Rising stomach fear suggests temporal seizure.",
+     "hi": "खड़े रहते गर्मी, जी मिचलाना और अँधेरा syncope बताता है। पेट से उठता डर temporal दौरा बताता है।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.55,
+    "label": {
+     "en": "During (brief vs evolving)",
+     "hi": "दौरान (छोटा या बढ़ता)"
+    },
+    "note": {
+     "en": "Brief irregular jerks can happen in syncope. Stereotyped lip smacking or rhythmic shaking points to a seizure.",
+     "hi": "syncope में भी कुछ अनियमित झटके हो सकते हैं। एक जैसा होंठ चटकाना या लयबद्ध झटके दौरा बताते हैं।"
+    }
+   },
+   {
+    "x": 0.82,
+    "y": 0.333,
+    "label": {
+     "en": "After (fast vs confused)",
+     "hi": "बाद में (तुरंत होश या भ्रम)"
+    },
+    "note": {
+     "en": "Syncope clears within seconds once flat. A tonic-clonic or temporal seizure leaves minutes of confusion.",
+     "hi": "लेटते ही syncope में सेकंडों में होश लौटता है। बड़े या temporal दौरे के बाद मिनटों का भ्रम रहता है।"
+    }
+   }
+  ]
+ },
+ "draw": "Draw three horizontal timeline bands stacked vertically across a 320 by 300 canvas with subtle muted labels on the left: 'Syncope', 'Focal seizure', and 'Absence'. Each band moves left to right across three columns labelled 'Before', 'During', and 'After'. Use a calm dark-neutral ink palette with one accent colour for seizure marks. Place hotspot 1 at x=0.25, y=0.30 on the 'Before' column of Syncope showing a standing figure fading to grey. Place hotspot 2 at x=0.55, y=0.55 on the 'During' column of Focal seizure showing a small waveform changing into rhythmic taller waves. Place hotspot 3 at x=0.82, y=0.78 on the 'After' column of the bottom band showing the abrupt stop and instant return to clear baseline compared with minutes of fog above.",
+ "why": {
+  "steps": [
+   {
+    "en": "Always ask the patient and a witness about three moments: what happened before, during and after.",
+    "hi": "मरीज़ और चश्मदीद से हमेशा तीन बातें पूछें: पहले, दौरान और बाद में क्या हुआ।"
+   },
+   {
+    "en": "Standing heat, nausea, sweating and tunnel vision followed by fast recovery when flat point strongly to syncope.",
+    "hi": "खड़े रहने पर गर्मी, जी मिचलाना, पसीना और लेटते ही तुरंत होश आना syncope की ओर इशारा करते हैं।"
+   },
+   {
+    "en": "A rising stomach sensation, abrupt unresponsiveness, tongue biting on the side and prolonged confusion point to seizure.",
+    "hi": "पेट से ऊपर उठता एहसास, अचानक बेहोशी, जीभ के किनारे कटना और लंबी उलझन दौरा बताते हैं।"
+   },
+   {
+    "en": "Absence starts and stops instantly with 3 Hz spike-and-wave, while focal and tonic-clonic seizures evolve and leave postictal slowing.",
+    "hi": "absence बिना भ्रम के 3 Hz spike-and-wave के साथ तुरंत शुरू-बंद होता है; focal व बड़े दौरे बदलते हैं और बाद में धीमापन छोड़ते हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "A routine EEG is a short weather photo. Clear skies for thirty minutes do not mean it never rains.",
+   "hi": "सामान्य EEG मौसम की एक छोटी तस्वीर है। तीस मिनट साफ़ आसमान का मतलब यह नहीं कि बारिश कभी नहीं होती।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Brief muscle jerks during a faint (convulsive syncope) are common and do not prove epilepsy.",
+   "hi": "बेहोशी के दौरान हल्के झटके (convulsive syncope) आम हैं और वे अकेले मिरगी साबित नहीं करते।"
+  },
+  {
+   "en": "Ask teens with one convulsion about morning arm jerks spilling tea; that points to juvenile myoclonic epilepsy.",
+   "hi": "एक बड़े झटके वाले किशोर से सुबह हाथ से चाय गिरने के बारे में ज़रूर पूछें; यह juvenile myoclonic epilepsy बताता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open patients 1, 7, 8 and 10 in the EEG Lab and compare sudden 3 Hz bursts with an evolving temporal seizure.",
+   "hi": "EEG Lab में मरीज़ 1, 7, 8 और 10 खोलें और अचानक 3 Hz burst की तुलना बदलते temporal दौरे से करें।"
+  }
+ ],
+ "remember": {
+  "en": "Witness first, trace second: a normal EEG never rules out epilepsy.",
+  "hi": "पहले चश्मदीद, फिर trace: सामान्य EEG मिरगी को खारिज नहीं करता।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A student faints after standing in a hot assembly, has two brief arm twitches and wakes alert within ten seconds. Her EEG is normal. Next step?",
+    "hi": "गर्म सभा में खड़ी छात्रा बेहोश हुई, हाथों में दो हल्के झटके आए और दस सेकंड में पूरी तरह होश आ गया। EEG सामान्य है। यह क्या है?"
+   },
+   "o": [
+    {
+     "en": "Start antiseizure therapy immediately",
+     "hi": "तुरंत दौरे की दवा शुरू करें"
+    },
+    {
+     "en": "Treat as likely vasovagal syncope and reassure",
+     "hi": "संभावित vasovagal syncope मानें और समझाइश दें"
+    },
+    {
+     "en": "Diagnose absence epilepsy",
+     "hi": "absence epilepsy घोषित करें"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Trigger, warning and rapid full recovery fit vasovagal syncope even with brief jerks.",
+    "hi": "कारण, चेतावनी और तुरंत होश आना हल्के झटकों के बाद भी syncope बताता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which pattern defines a typical childhood absence seizure on EEG?",
+    "hi": "EEG पर typical childhood absence दौरे की पहचान क्या है?"
+   },
+   "o": [
+    {
+     "en": "Evolving left temporal 8 Hz to 3 Hz rhythm",
+     "hi": "बाएँ temporal से 8 Hz से 3 Hz तक बदलती तरंग"
+    },
+    {
+     "en": "Chaotic high-voltage slow waves with multifocal spikes",
+     "hi": "अस्त-व्यस्त ऊँची धीमी तरंगें और multifocal spikes"
+    },
+    {
+     "en": "Abrupt generalised 3 Hz spike-and-wave with sudden offset",
+     "hi": "अचानक शुरू और अचानक बंद होने वाला सामान्यीकृत 3 Hz spike-and-wave"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Typical absence bursts start and stop instantly at about 3 Hz bilaterally without postictal slowing.",
+    "hi": "typical absence बिना बाद के धीमेपन के दोनों ओर एक साथ 3 Hz पर अचानक शुरू और बंद होता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "eeg"
+ },
+ "glossary": [],
+ "sources": [
+  "Absence Seizure. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499867/",
+  "Juvenile Myoclonic Epilepsy. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK537109/",
+  "Mesial Temporal Lobe Epilepsy. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK554432/"
+ ]
+}
