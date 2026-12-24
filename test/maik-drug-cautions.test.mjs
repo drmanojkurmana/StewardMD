@@ -109,3 +109,7 @@ test("fifth 30 fresh questions, 2026-12-24: the page answers first", async () =>
     ["beta blocker overdose, atropine failed, next?", /high-dose insulin/], ["post op day 2 calf pain on enoxaparin, spinal catheter removal now?", /^\*\*Wait at least 12 hours/], ["compartment syndrome, elevate limb and review morning?", /^\*\*Do not wait until morning/]]) assert.match(await ask(q), re, q);
   for (const [q, re] of [["eclampsia on MgSO4, reflexes present, continue?", /Do not give more magnesium/], ["propranolol for migraine, next step if failed?", /high-dose insulin/], ["chronic limb ischaemia, start cilostazol?", /give IV heparin/], ["enoxaparin dose for DVT?", /Wait at least 12 hours/], ["abdominal compartment syndrome, review?", /Do not wait until morning/]]) assert.doesNotMatch(await ask(q), re, q);
 });
+test("the chat can ask whether a drug question already has a warning", async () => {
+  for (const q of ["mechanical valve, dabigatran ok?", "breastfeeding mother, codeine for pain ok?", "myasthenia crisis, magnesium sulphate IV?", "thyroid storm, aspirin for fever?"]) assert.equal(await L.warnsFirst(q), true, q);
+  for (const q of ["amlodipine", "metformin side effects", "what is ivabradine", "warfarin monograph"]) assert.equal(await L.warnsFirst(q), false, q);
+});
