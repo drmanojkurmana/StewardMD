@@ -110,7 +110,7 @@
 /* ---------------- testing a real patient ---------------- */
 .ots-root .ol-check { background: var(--sp-acc-soft); } .ots-root .ol-check:active { background: var(--sp-s2); } .ots-root .th-t { stroke: var(--sp-acc); stroke-width: 3; fill: none; stroke-linecap: round; } .ots-root .th-f { fill: var(--sp-acc); stroke: none; }
 .ots-root .oc .ol-warn b { font-weight: 650; } .ots-root .oc .ol-warn ul, .ots-root .oc-next { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; } .ots-root .oc .ol-warn p { margin: 0; } .ots-root .oc-next { font-size: 16px; max-width: 64ch; }
-.ots-root .oc-go, .ots-root .oc .ol-lede + .sp-wide { margin-top: 20px; } .ots-root .oc .sp-wide + .sp-wide { margin-top: 8px; }
+.ots-root .oc-go, .ots-root .oc .ol-lede + .sp-wide, .ots-root .oc .oc-note + .sp-wide { margin-top: 20px; } .ots-root .oc .sp-wide + .sp-wide { margin-top: 8px; }
 .ots-root .oc-set { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 8px; } .ots-root .oc-set li { background: var(--sp-s1); border-radius: 16px; padding: 12px 16px 4px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; } .ots-root .oc-set b { display: block; font-size: 17px; font-weight: 600; } .ots-root .oc-set span { font-size: 14px; color: var(--sp-mut); }
 .ots-root .oc-sub { grid-column: 1 / -1; display: flex; gap: 24px; } .ots-root .oc-sub .sp-link { min-height: 48px; font-size: 14px; }
 .ots-root .oc-hand { margin-top: 20px; } .ots-root .oc-note { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--sp-mut); max-width: 64ch; }
