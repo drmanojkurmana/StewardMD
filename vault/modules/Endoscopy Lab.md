@@ -139,6 +139,9 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   `uT4`); the crater follows their outline (`ULCER_EDGE`), Ia and Ib fade between the clean and the bleeding picture with
   `st.bleedFilm`, and the picture is turned so blood runs to the dependent side. Until a picture loads the drawn base shows.
   Helium blind score, realism: old 3.7, new 4.8, photos 9.4. Weakest: gullet with little air (3), no epiglottis.
+- **Epiglottis and low-air oesophagus (`edl75`, 2026-12-24):** `buildEpiglottis` is a closed leaf on the front wall at 12.5 cm,
+  seen as an arch until the tip passes it; the model has no contact with it. With little air the oesophagus closes in unequal
+  folds with creases (`cre` in `wallAt`), and `hug` in the shader fills the light where the wall lies against the lens.
 - **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
   from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;
   dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS

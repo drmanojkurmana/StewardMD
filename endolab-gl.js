@@ -195,12 +195,15 @@
       if (s > 18.5 && s < 39.6) {
         // Air holds the oesophagus round; without it, it falls into lengthwise folds that meet in the middle.
         var soft = smooth((s - 18.5) / 2) * smooth((39.6 - s) / 0.8), shut = 1 - smooth((air - 0.12) / 0.42);
-        var turn = th + 0.18 * Math.sin(s * 0.53) + 0.04 * breath(t);
-        var wv = 0.5 + 0.5 * Math.cos(5 * turn + 0.85 * Math.sin(2 * th + 0.6 * s));
-        k = Math.pow(wv, 1.4) * (0.75 + 0.25 * Math.cos(th * 3 - s * 0.34));
-        var fold = soft * smooth((z - 0.16) / 0.8);
-        m *= 1 - fold * (shut * (0.46 * k + 0.30 * (0.5 + 0.5 * Math.cos(2 * turn))) + (1 - shut) * (0.045 * k + 0.05 * Math.sin(th - 0.67 * s)));
-        crest = Math.max(crest, fold * shut * k); valley = Math.max(valley, fold * shut * (1 - k) * 0.8);
+        // Three broad folds of unequal width and depth press together, so the lumen is a small uneven cleft, off the middle, with a
+        // narrow crease running out between each pair. Along the wall the folds wander and one gives way to the next.
+        var turn = th + 0.28 * Math.sin(s * 0.47) + 0.04 * breath(t), fa = 3 * turn + 1.25 * Math.sin(turn + 0.9) + 0.95 * Math.sin(2 * turn + 2.2 + 0.5 * s) + 0.35 * Math.sin(1.3 * s);
+        var wv = 0.5 + 0.5 * Math.cos(fa), cre = Math.pow(1 - wv, 4.5) * (0.55 + 0.45 * Math.sin(turn + 2.6 + 0.3 * s)), big = 0.80 + 0.20 * Math.sin(turn + 1.1 + 0.4 * s);
+        k = 1 - cre;
+        var fold = soft * smooth((z - 0.12) / 0.55), pinch = soft * smooth((z + 0.1) / 1.5);
+        m *= 1 - shut * (fold * 0.26 * big * k + pinch * 0.62 * big * (0.55 + 0.45 * k)) - (1 - shut) * fold * (0.045 * Math.pow(0.5 + 0.5 * Math.cos(5 * turn + 0.85 * Math.sin(2 * th + 0.6 * s)), 1.4) + 0.05 * Math.sin(th - 0.67 * s));
+        m *= 1 + shut * pinch * 0.16 * Math.cos(th - 2.2 - 0.3 * s);
+        crest = Math.max(crest, fold * shut * k * 0.5); valley = Math.max(valley, fold * shut * cre * 0.8);
         // Primary peristalsis: a ring of contraction runs down every 9 seconds.
         var ph = (t % 9) / 4;
         if (ph < 1) { k = gauss(s - (19 + ph * 20.5), 1.1) * (1 - 0.55 * air); m *= 1 - 0.30 * k * near; crest = Math.max(crest, 0.5 * k); }
@@ -619,7 +622,7 @@
       var inn = Math.min(outer - 0.02, M.ringRadius(st, zi, PLATE + 0.6) * zi * wallAt(st, PLATE + 0.6, a, t).m), r = lerp(inn, outer, Math.pow(u, 1.1));
       var X = r * Math.sin(a), Y = r * Math.cos(a), x = X, y = Y;
       larynxDepth(x * fit, y * fit, br, o); o[0] *= Math.max(1, 0.75 / fit);   // relief grows with the picture
-      var slit = 1 - smooth((r - inn) / Math.min(0.22, 0.6 * (outer - inn))), d = lerp(o[0], 0.6, slit * slit), li = o[4] * (1 - 0.45 * slit);
+      var slit = 1 - smooth((r - inn) / Math.min(0.22, 0.6 * (outer - inn))), d = lerp(o[0], 0.6, slit * slit), li = o[4] * (1 - 0.45 * slit) * (1 - 0.55 * gauss(angGap(a, 0), 0.50) * smooth((r / outer - 0.62) / 0.38));
       var rs = smooth((r - outer + 0.62) / 0.62); var tt = clamp((r - outer + 0.62) / 0.62, 0, 1); d = (slit > 0.99 ? 0.6 : d * (1 - rs)) - (slit > 0.99 ? 0 : 1) * 0.62 * (1 - Math.sqrt(1 - 0.947 * tt * tt));   // an arc that leaves the wall at the wall's own slope
       var z = Math.max(0.06, zp + d);
       var f = clamp((z - za) / 0.977, 0, 1.6), px = lerp(c0.x * za, c1.x * (zp + 0.5), f) + X * ca + Y * sa, py = -lerp(c0.y * za, c1.y * (zp + 0.5), f) + Y * ca - X * sa;   // turned with the view
@@ -629,6 +632,27 @@
     if (B.nv < base + RO * CO) return;
     B.gridNormals(base, RO, CO, TOLENS);
     B.grid(base, RO, CO);
+  }
+
+  /* The epiglottis: a leaf standing on the front wall (12 o'clock) just above the larynx, leaning back over it, its sides curled
+     towards the larynx. Seen from above as an arch at the top of the view; the scope passes behind it. */
+  function buildEpiglottis(st, t, B, sway) {
+    var foot = 12.5, zb = foot - st.s; if (st.routeId !== "ogd" || zb < 0.4 || zb > 7) return;
+    var NR = 27, NC = 49, base = B.nv, tw = M.twist(st), ca = Math.cos(tw), sa = Math.sin(tw), T = TISSUE.pharynx, i, j;
+    var rb = M.ringRadius(st, zb, foot) * zb * wallAt(st, foot, 0, t).m, nod = 0.02 * breath(t);
+    for (i = 0; i < NR; i++) for (j = 0; j < NC; j++) {
+      var u = i / (NR - 1), a = (j % (NC - 1)) / (NC - 1) * TAU, e = clamp((u - 0.62) / 0.38, 0, 1), ac = Math.cos(a), up = Math.sin(a); ac = (ac < 0 ? -1 : 1) * Math.pow(Math.abs(ac), 0.8); up = (up < 0 ? -1 : 1) * Math.pow(Math.abs(up), 0.7);
+      var w = rb * lerp(0.44, 0.40, smooth(u / 0.5)) * Math.sqrt(Math.max(0, 1 - e * e)), X = w * ac, q = clamp(X / (rb * 0.40), -1.5, 1.5), root = smooth(u / 0.3);
+      // The middle line rises off the wall and curls forward again at its free edge; the sides fold back.
+      var s = foot - 1.55 * u - 0.10 * Math.sin(u * 3) + 0.16 * q * q, Y = rb * (1.03 - 0.40 * Math.sin(u * 1.75) + 0.05 * u * u + nod * u - 0.17 * u * Math.pow(Math.abs(q), 1.7));
+      var th = 0.058 * rb * Math.sqrt(Math.max(0, 1 - Math.pow(u, 6))) * lerp(1.7, 1, smooth(u / 0.3)) + 0.012 * rb * Math.max(0, 1 - Math.abs(q) * 3) * (1 - u); Y = lerp(Math.sqrt(Math.max(0.1, rb * rb * 1.03 - X * X)), Y, root) + th * up * (0.35 + 0.65 * root);   // its foot spreads into the front wall
+      var z = s - st.s, c = M.ringCentre(st, z), ty = 0.35 + 0.9 * u, rr = Math.sqrt(X * X + ty * ty), edge = smooth((u - 0.72) / 0.28) + smooth((Math.abs(ac) - 0.8) / 0.2) * u, li = lerp(0.78, 1, root) * (1 - 0.10 * smooth(-up));
+      z = Math.max(z, 0.06);
+      B.vert(c.x * z + X * ca + Y * sa, -c.y * z + Y * ca - X * sa - sway * Math.min(1, z / 3) * z, z, 0, 0, 1, 11 + u, Math.atan2(X, ty), 1, 0, T[0], lerp(T[1], 0.56, 0.6 * clamp(edge, 0, 1)), lerp(T[2], 0.46, 0.6 * clamp(edge, 0, 1)), li * 0.72, 0, 0, 0, rr);
+    }
+    if (B.nv < base + NR * NC) return;
+    B.gridNormals(base, NR, NC, { wrap: true, sign: 1 });
+    B.grid(base, NR, NC);
   }
 
   function shown(st, f, force) {
@@ -935,7 +959,7 @@
     var plate = rt.id === "ogd" && PLATE - st.s >= 0.62 && PLATE - st.s <= 7;
     if (!only) wallMesh();
     for (i = 0; i < grow.length; i++) growth(B, st, grow[i].g, grow[i].s, grow[i].th, grow[i].R, t, sway, grow[i].fine, grow[i].rot);
-    if (rt.id === "ogd" && !only) buildLarynx(st, t, B, sway);
+    if (rt.id === "ogd" && !only) { buildLarynx(st, t, B, sway); buildEpiglottis(st, t, B, sway); }
     late.forEach(function (e) { if (st.snare) snareScene(B, st, e[0], t, sway, e[1], dec); else bleed(st, e[0], e[1], t, sway, B, dec); });
     if (dec.length > NDEC) dec.length = NDEC;   // keep only what fits the shader
 
@@ -960,7 +984,7 @@
         for (j = 0; j < cols; j++) {
           var th = j / NSEG * TAU, w = wallAt(st, sa, th, t, WO, pre, j), a = th + tw, rr = r * w.m, sn = Math.sin(a), cs = Math.cos(a);
           // The extra ring at the tip must reach past the octagon's corners (1.17) even in a narrow channel such as the pylorus.
-          if (ri === 0 && sa < s0 - 1e-6) rr = Math.max(rr, 1.45); else if (z < 0.9 && rt.id === "ogd" && sa > 19 && sa < 37) rr = Math.max(rr, 1.45 * Math.pow((0.9 - z) / 0.78, 0.8));
+          if (ri === 0 && sa < s0 - 1e-6) rr = Math.max(rr, 1.45); else if (z < 0.9 && rt.id === "ogd" && sa > 19 && sa < 37) rr = Math.max(rr, lerp(rr, lerp(1.45, rr, smooth((z + 0.10) / 1.0)), 1 - smooth((clamp(st.air, 0, 1) - 0.12) / 0.42)));   // with little air only: the wall runs in from the lens in one smooth cone
           /* Light and shade behind a fold: the lights sit beside the lens, so just past the edge of a nearer fold the wall is in
              its half shadow. How wide it is depends on how far behind the fold the wall lies. */
           var li = 1, sx = c.x + sn * rr, sy = cy - cs * rr;
@@ -971,6 +995,7 @@
             if (z - lowZ[j] < 0.25) li = Math.max(li, 1 - (z - lowZ[j]) * 1.2);
             if (here < low[j]) { low[j] = rr; lowZ[j] = z; lowX[j] = c.x; lowY[j] = cy; }
           }
+          if (plate) li *= 1 - 0.62 * gauss(angGap(th, 0), 0.50) * gauss(sa - 12.0, 1.1);   // the epiglottis shades the wall it stands on
           if (plate && sa > PLATE - 0.477 && sa < PLATE + 0.6 - 1e-6) { skip[ri * cols + j] = 1; any = true; }
           for (i = 0; i < cuts.length; i++) {
             var gr = cuts[i], dx = (sa - gr.s) / gr.R, dy = angGap(th, gr.th) * gr.rad / gr.R, e = Math.sqrt(dx * dx + dy * dy);
@@ -1356,9 +1381,11 @@
     // Two lights beside the lens. Light sinks into tissue and comes back red, so shade falls off softest in red.
     "  vec3 e=vec3(0.0); float hl=0.0, sheen=0.0; vec3 wr=vec3(0.26,0.13,0.10)*(1.0-0.8*wSh);",
     "  float patch1=smoothstep(-0.2-0.5*wGa,0.9-0.4*wGa,pat+0.6*pat2), lp=smoothstep(-0.9,0.7,gm); float mk=mix(0.05+0.95*patch1,0.4+0.6*lp,w), bead=mix(smoothstep(-0.35,0.35,(A2.a-0.5)*6.0),1.0,0.25*w);",
+    // Where the gullet hugs the lens, light bounces between its folds and fills the wall that runs along the beam.
+    "  float hug=gu*(1.0-smoothstep(0.35,0.80,vPos.z));",
     "  for(int k=0;k<2;k++){",
     "    vec3 Lv=(k==0?uL0:uL1)*min(1.0,0.15+vPos.z*1.9)-vPos; float d2=dot(Lv,Lv); vec3 L=Lv*inversesqrt(d2); float at=pow(d2+0.05,-1.3);",
-    "    vec3 df=clamp((dot(Nd,L)+wr)/(1.0+wr),0.0,1.0); e+=a*df*sqrt(df+0.02)*at*0.5;",
+    "    vec3 df=clamp((dot(Nd,L)+wr)/(1.0+wr),0.0,1.0); df=mix(df,max(df,vec3(0.62,0.60,0.60)),hug); e+=a*df*sqrt(df+0.02)*at*0.5;",
     "    vec3 H=normalize(L+V); float ng=max(dot(Ng,H),0.0), nh=max(dot(Nd,H),0.0), seen=smoothstep(0.02,0.25,dot(N,L));",
     // Glints: the film mirrors the light in small sharp-edged beads wherever it happens to face the lens.
     "    float g=pow(ng,230.0); hl+=smoothstep(0.16,0.42,g)*seen*mk*gloss*1.9*bead*mix(1.0,near,0.35+0.55*wGa)*(uOver>0.0?(uOver>0.99?0.7:0.4):1.0)*max(step(0.01,uOver),smoothstep(0.02,0.25,at*uExp*0.12)); sheen+=pow(nh,14.0)*seen*at*gloss;",
