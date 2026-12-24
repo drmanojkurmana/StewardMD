@@ -451,7 +451,10 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   const runs = (sc) => sc.decals.filter((d) => d.kind === 7);
   const ia = GL.buildScene(mk('Ia'), 1.1), ib = GL.buildScene(mk('Ib'), 1.1), iia = GL.buildScene(mk('IIa'), 1.1);
   assert.ok(blood(ia) > 150 && runs(ia).length === 1, 'Ia: a jet and a run of blood');
-  assert.ok(blood(ib) > 0 && blood(ib) < blood(ia) && runs(ib).length === 1, 'Ib: a welling bead and a run, no jet');
+  assert.ok(blood(ib) === 0 && runs(ib).length === 1, 'Ib: a run of blood, no jet');
+  assert.ok(ia.buf.skin.cls === 'Ia' && ia.buf.skin.at === 58.5 && ia.buf.skin.film === 1, 'the ulcer wears its picture, bleeding');
+  for (const c of ['Ia', 'Ib', 'IIa', 'IIb', 'IIc', 'III']) assert.ok(existsSync(new URL('../assets/endolab/lx-f-' + c + '-bulb-04.jpg', import.meta.url)), c + ' picture ships');
+  assert.equal(GL.buildScene(M.newState('colon-polyps', 1), 1).buf.skin, null, 'no ulcer picture without an ulcer');
   assert.ok(blood(iia) === 0 && runs(iia).length === 0, 'IIa has no active bleeding');
   // The jet pulses with the heart: longer at the beat than between beats.
   const reach = (t) => { const sc = GL.buildScene(mk('Ia'), t); let m = 0; const o = sc.buf.v; for (let k = 0; k < sc.buf.nv; k++) if (o[k * GL.FLOATS + 16] === 8) m = Math.max(m, Math.hypot(o[k * GL.FLOATS], o[k * GL.FLOATS + 1], o[k * GL.FLOATS + 2])); return m; };
@@ -467,6 +470,13 @@ test('bleeding in 3D: a lit jet for Ia, blood running to the dependent wall for 
   // The 2D layer over the 3D view no longer draws the flat jet; the 2D fallback still does.
   const r = read('endolab-render.js'), ov = r.slice(r.indexOf('function drawOverlay('), r.indexOf('function drawMarks('));
   assert.ok(!/drawBleed/.test(ov) && /function drawUlcer[\s\S]*?drawBleed/.test(r), 'jet in 3D, flat jet only in the 2D fallback');
+});
+
+test('throat in 3D: the space before the larynx is wide, so the larynx fills the view, and it narrows to the slit beyond', () => {
+  const st = M.newState('ogd-photo', 1); st.s = 11.5; st.air = 0.6; centreTip(st);
+  const half = (s) => { const w = GL.wallScreen(st, s, 0, 1, 0); return Math.abs(w.y - w.cy); };
+  assert.ok(half(12.9) > 0.9, 'the plate reaches the edge of the view: ' + half(12.9));
+  assert.ok(half(14.4) < 0.12, 'the sphincter beyond is a closed slit: ' + half(14.4));
 });
 
 test('throat: the oesophageal opening is marked in every frame, widens into the oesophagus, and the larynx stays upright', () => {

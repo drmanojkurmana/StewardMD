@@ -134,6 +134,11 @@ The separate atlas offers 954 cropped HyperKvasir images for comparison and blin
   for every case (`edl60`) and hid them behind a button labelled "Frames". The button now says "Real view" and is remembered
   (`smd_endolab_view` = `"real"`). Without WebGL, and in the quiz and Earlier look, the real frames show. The kill switch
   for frames is still `smd_endolab_video` = `"off"`.
+- **Throat, gullet and ulcers redone (`edl74`, 2026-12-23):** the space before the larynx is wide (`THROAT`), so the larynx
+  fills the view. Ulcers wear the AI-made `lx-f-<class>-bulb-04.jpg` pictures, fetched when one comes into view (`uSkin`,
+  `uT4`); the crater follows their outline (`ULCER_EDGE`), Ia and Ib fade between the clean and the bleeding picture with
+  `st.bleedFilm`, and the picture is turned so blood runs to the dependent side. Until a picture loads the drawn base shows.
+  Helium blind score, realism: old 3.7, new 4.8, photos 9.4. Weakest: gullet with little air (3), no epiglottis.
 - **Real-video OGD and real lesions (`edl17`):** the diagnostic OGD case draws the oesophagus, Z-line and gastric body
   from 239 HyperKvasir labelled-video frames (`og-NNN.jpg`, `og.json`, frames top-down; `scripts/endolab-realogd.py`;
   dark frames marked unclear). D2 (og-239..272, `scripts/endolab-realogd-d2.py`) is real too. The pharynx and UOS
