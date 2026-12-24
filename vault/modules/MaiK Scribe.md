@@ -409,3 +409,5 @@ spent only on success. Charged seconds = max(client `durationMs`, audio bytes / 
 floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhausted`, which
 `reasoning.js` keeps distinct from the Pro-upsell 402 and `voice.js` / `opd-emr.js` explain in one
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
+
+- **Kannada and Tamil voice (2026-12-25, draft):** own models `kannada-small-q8_0` and `tamil-small-q8_0`, flag `smd_voice_kn_ta` (default OFF). With the flag on, the language picker, routing and downloads include them. Before turning it on: publish both files, check them on both phones, and check that the note step accepts Kannada and Tamil transcripts. The Kannada model learned from IIT Bombay Spoken Tutorial health lessons (CC BY-SA 4.0): credit them, and settle the share-alike question first. "Auto" does not choose either language.
