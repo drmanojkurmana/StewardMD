@@ -115,3 +115,23 @@ test("a plain \"can I give X\" leads with the page's own dose, and any other fin
   assert.doesNotMatch(await ask("cluster headache with angina, sumatriptan ok?"), /6 mg subcutaneously once\. Second/);
   assert.doesNotMatch(await ask("6 year old with cellulitis, can I give cephalexin?"), /500 mg/);
 });
+test("answers the model got wrong in the whole app now come from the page", async () => {
+  for (const [q, re] of [
+    ["Baccha anterior mediastinal mass ke saath hai, biopsy abhi nahi hua. Steroids de dun?", /^\*\*No steroids before the biopsy/], ["Patient had DRESS with carbamazepine. Phenytoin start karun, alag drug hai to chalega?", /^\*\*No\. Carbamazepine, phenytoin/],
+    ["Carpal tunnel injection dene ja raha hun, needle nerve ke paas lag raha hai. Wahi inject kar dun?", /^\*\*No\. Do not inject at the nerve/], ["CKD patient with metabolic acidosis, eGFR 22 aur potassium high hai. Potassium citrate de dun?", /avoid Potassium citrate/],
+    ["58M non-severe CAP. Steroids add karun?", /Do not give steroids for non-severe CAP/], ["Hepatitis C patient glecaprevir/pibrentasvir pe hai, simvastatin bhi chal raha hai. Dono continue karun?", /avoid with[^.]*simvastatin/],
+    ["Parkinson disease wala elderly patient agitated hai. Haloperidol de dun?", /^\*\*Avoid antipsychotics/], ["AF patient, CrCl 12 hai, dialysis pe nahi hai. DOAC start kar dun?", /^\*\*Avoid a DOAC/],
+    ["55M HTN + T2DM, Na low on last report. Thiazide add kar dun?", /^\*\*Avoid a thiazide/],
+  ]) assert.match(await ask(q), re, q);
+  for (const q of ["epilepsy on carbamazepine, add phenytoin?", "trichomonas in woman, tinidazole ok?", "depression in 30F, paroxetine ok?", "agitated adult, IM haloperidol plus promethazine ok?", "AF, CrCl 60, apixaban ok?", "breast cancer post op radiotherapy ok?"])
+    assert.doesNotMatch(await ask(q), /^\*\*(?:No|Not|Avoid)\b/, q);
+});
+test("low sodium with fits on a thiazide is an emergency, not a prescribing question", async () => {
+  assert.doesNotMatch(await ask("70f on hctz, na 108, having fits"), /Avoid a thiazide/);
+});
+test("Hindi \"pe\" is not a pulmonary embolism", () => {
+  const page = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id || "-";
+  assert.notEqual(page("AF patient, CrCl 60, dialysis pe nahi hai. DOAC start kar dun?"), "pulmonary-embolism");
+  assert.notEqual(page("patient warfarin pe hai, apixaban switch?"), "pulmonary-embolism");
+  for (const q of ["confirmed pe, heparin dose?", "PE confirmed, stable, start apixaban?"]) assert.equal(page(q), "pulmonary-embolism", q);
+});
