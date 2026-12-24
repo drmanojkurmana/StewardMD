@@ -948,7 +948,9 @@
   var PATIENT_Q = /\b\d{1,3} ?(?:y|yrs?|years?|m|f|male|female|months?|kg)\b|\b(?:pt|patient|he|she|his|him|her|bp|hr|rr|spo2|rbs|grbs|gcs|abg|ph|upt|usg|ecg)\b/i;
   // These words only come from a patient in front of the doctor, even with no age, sex or reading typed.
   var PRESENTS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|status-epilepticus|acute-pancreatitis|acute-variceal-bleeding|hepatic-encephalopathy|bells-palsy|adrenal-crisis|cauda-equina-syndrome|nste-acs|spontaneous-pneumothorax|malaria|deep-vein-thrombosis|acute-bacterial-meningitis|acute-ischaemic-stroke|acute-urinary-retention|paracetamol-overdose|scabies|migraine-prevention|upper-gi-bleeding-nonvariceal|acne-vulgaris|dyslipidaemia-management-india|lactational-mastitis|painful-diabetic-neuropathy)$/;
-  function presents(q) { return PRESENTS.test(labProtocolId(q)) || !!bedsideClue(q, isChildQ(q)); }   // a listed emergency opens the page's own steps, not an "Overview"
+  // A clinic problem does not open on the page's urgent lines: "weak stream" was told to catheterise, a raised OGTT to start insulin (2026-12-24).
+  var CLINIC_PAGE = /^(?:hypothyroidism|dyslipidaemia|gastro-oesophageal|osteoarthritis|scabies|sexually-transmitted|heavy-menstrual|primary-dysmenorrhoea|benign-prostatic|chronic-cough|pulmonary-tuberculosis|allergic-rhinitis|acute-otitis-media|acute-conjunctivitis|vitamin-|chronic-hepatitis-b|generalised-anxiety|depression|smoking|gestational-diabetes|psoriasis|panic-disorder|anaemia-in-pregnancy|malaria)/;
+  function presents(q) { var b = bedsideClue(q, isChildQ(q)); return PRESENTS.test(labProtocolId(q)) || !!b && !CLINIC_PAGE.test(b); }   // a listed emergency opens the page's own steps, not an "Overview"
   function newIll(q) { return NEW_ILL.test(q) || (presents(q) && !DOSE_ASK_Q.test(q)); }
   function bedside(pkg, g) {
     var h = (pkg && pkg.history) || [], q = String(pkg && pkg.question || "");
@@ -2339,6 +2341,11 @@
     return out;
   }
   /** Puts the chat's protocol, with its matching lines, first in the evidence. Never rejects. */
+  // The excerpt can lose the line that says how a dose is given ("300,000 IU ... over 6 to 10 weeks"): the dose check reads the whole page.
+  function wholePage(d) {
+    var out = [d.summary || ""]; (d.sections || []).forEach(function (s) { out = out.concat(s.items || []); });
+    return out.concat((d.drugs || []).map(function (x) { return x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""); })).join("\n");
+  }
   function withProtocol(g, pkg, packId, protos) {
     try {
       var RAG = (g && g.RAG) || window.SMD_MAIK_RAG, pick = ragEligible(packId) && RAG ? chatProtocolPick(pkg, protos) : { p: null, alt: null };
@@ -2350,7 +2357,7 @@
         return Promise.all(pair.map(function (x) {
           return fetch("/kb/clinical-protocols/" + x.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
             if (!d) return null;
-            return { heading: "StewardMD Protocol > " + String(x.title).slice(0, 70), text: cutAt(cleanPassage(x.summary) + " " + protocolLines(d, q, pkg.question || ""), pair.length > 1 ? 600 : 1200), curated: true, protocol: x.id, full: true };
+            return { heading: "StewardMD Protocol > " + String(x.title).slice(0, 70), text: cutAt(cleanPassage(x.summary) + " " + protocolLines(d, q, pkg.question || ""), pair.length > 1 ? 600 : 1200), curated: true, protocol: x.id, full: true, page: wholePage(d) };
           }).catch(function () { return null; });
         })).then(function (ps) {
           ps = ps.filter(Boolean);
@@ -2366,7 +2373,7 @@
         var rest = ((g && g.passages) || []).filter(function (x) { return !x.protocol; });
         // A drug question keeps its drug row in front.
         var lead = rest.filter(function (x) { return x.drug; }).slice(0, 1), tail = rest.filter(function (x) { return lead.indexOf(x) < 0 && aboutProtocol(x, p); });
-        var merged = lead.concat([{ heading: "StewardMD Protocol > " + String(p.title).slice(0, 70), text: text, curated: true, protocol: p.id, full: true }], tail).slice(0, 3);   // the third page held "give calcium gluconate" for magnesium overdose; cutting it lost the antidote (Mac replay 2026-12-19)
+        var merged = lead.concat([{ heading: "StewardMD Protocol > " + String(p.title).slice(0, 70), text: text, curated: true, protocol: p.id, full: true, page: wholePage(d) }], tail).slice(0, 3);   // the third page held "give calcium gluconate" for magnesium overdose; cutting it lost the antidote (Mac replay 2026-12-19)
         return { evidenceText: evidenceOf(merged), passages: merged, RAG: RAG, anchors: (g && g.anchors) || [], expansion: (g && g.expansion) || [], curated: true };
       }).catch(function () { return g; });
     } catch (e) { return Promise.resolve(g); }
@@ -3278,6 +3285,13 @@
       say: "**PID in pregnancy: admit her. Do not give doxycycline.**", from: [["sexually-transmitted-infections", /^admit PID if/i], ["sexually-transmitted-infections", /^doxycycline: .*avoid in pregnancy/i], ["sexually-transmitted-infections", /^metronidazole: .*safe in pregnancy/i]] },
     { now: /\bpregnan\w*|\bprimi\b|\bhyperemesis\b/i, and: /\b(?:vomit\w*|hyperemesis)\b/i, all: /\b(?:anything down|nothing (?:stays|staying) down|(?:can'?t|cannot|unable to|not able to) (?:keep|eat|drink|tolerate)|dehydrat\w*|ketonuria)\b/i, not: /\b(?:(?:2[1-9]|3\d|4[0-2]) ?(?:wks?|weeks?)|[6-9](?:th)? ?months?|third trimester|fever|headache|bp|jaundice|diarrh\w*|loose|dka|diabet\w*|confus\w*|blood|haematemesis|hematemesis|att|tb|overdose)\b/i,
       say: "**She needs IV fluids, thiamine and an injected antiemetic, not tablets. Give thiamine before any dextrose.**", from: [["hyperemesis-gravidarum", /^cannot keep down tablets/i], ["hyperemesis-gravidarum", /^iv fluid: /i], ["hyperemesis-gravidarum", /^thiamine: /i], ["hyperemesis-gravidarum", /^promethazine/i], ["hyperemesis-gravidarum", /^prochlorperazine/i], ["hyperemesis-gravidarum", /^metoclopramide \(/i], ["hyperemesis-gravidarum", /^giving dextrose before thiamine/i]] },
+    // Suspected, not proven: the page alone listed treatment doses for "cough 3 weeks" (2026-12-24). The first step leads.
+    { now: /\bcough\b/i, all: /\b(?:[3-8] ?(?:wks?|weeks?)|[12] months?)\b/i, not: /\b(?:on att|completed att|afb|genexpert|cbnaat|naat|truenat|mtb|tb|tuberculosis|copd|asthma|ramipril|enalapril|ace inhibitor|pregnan\w*|cancer|covid|post ?viral|syrup|(?:which|what) (?:drug|syrup|antibiotic))\b/i,
+      say: "**Cough beyond 2 weeks: test for tuberculosis first. Send sputum before any treatment.**", from: [["pulmonary-tuberculosis", /^presumptive TB: cough/i], ["pulmonary-tuberculosis", /^send sputum \(two specimens\)/i]] },
+    { now: /\bhbsag\b/i, all: /\bhbsag (?:is )?(?:pos\w*|\+|reactive)/i, not: /\b(?:pregnan\w*|jaundice|bilirubin|newborn|baby|needle|chemo\w*|rituximab|acute|liver failure|inr|encephalopath\w*|dna|cirrh\w*|treat\w*|dose|tenofovir|entecavir|hiv)\b/i,
+      say: "**HBsAg positive: work it up before treating.**", from: [["chronic-hepatitis-b", /^chronic infection: HBsAg positive/i], ["chronic-hepatitis-b", /^test all HBsAg-positive/i], ["chronic-hepatitis-b", /^treat any adult or adolescent/i], ["chronic-hepatitis-b", /^test and vaccinate household/i]] },
+    { now: /\b(?:low mood|depressed|sad(?:ness)?|no interest|lost interest|anhedonia)\b/i, all: /\b(?:[2-9]|\d\d) ?(?:wks?|weeks?)\b|\bmonths?\b/i, not: /\b(?:pregnan\w*|deliver\w*|post ?partum|suicid\w*|die|mania|manic|bipolar|voices|psycho\w*|alcohol|dose|sertraline|escitalopram|fluoxetine|ssri|which (?:drug|tablet))\b/i,
+      say: "**Ask directly about suicidal thoughts first, then check for bipolar disorder before any antidepressant.**", from: [["depression-adult", /^always ask directly about suicidal/i], ["depression-adult", /^ask about past mood elevation/i], ["depression-adult", /^bipolar disorder or antidepressant-induced mania/i]] },
     // The page alone opened on the Jarisch-Herxheimer reaction (phone model on the Mac, 2026-12-24).
     { now: /^(?=[\s\S]*\b(?:lower abd\w*|pelvic) (?:pain|tender\w*))(?=[\s\S]*\b(?:vaginal|cervical|pv|purulent|foul[\s\w-]{0,12}) ?discharge\b)(?=[\s\S]*\b(?:f|female|woman|lady|girl|she|her|vaginal|cervical)\b)/i, not: /\b(?:pregnan\w*|gestation|primi|lmp|amenorrh\w*|missed period|upt|post ?partum|deliver\w*|abortion|miscarr\w*|no (?:vaginal )?discharge|post ?menopaus\w*|(?:[1-9]|1[01]) ?(?:yrs?|years?|y)\b)/i,
       say: "**This may be pelvic inflammatory disease (PID). Do a pregnancy test first, so that an ectopic pregnancy is not missed.**", from: [["sexually-transmitted-infections", /^lower abdominal pain in a sexually active woman/i], ["sexually-transmitted-infections", /^admit PID if/i], ["sexually-transmitted-infections", /^PID outpatient/i], ["sexually-transmitted-infections", /^PID inpatient/i]] },
@@ -3562,7 +3576,7 @@
   /* "k 6.8 with tall t waves, ckd": a patient and no question. The model wrote insulin 100 units over the page's 10 (2026-12-20), so the page's plan answers. */
   function bareCase(pkg, p) {
     var q = String(pkg && pkg.question || "").replace(/\b(?:wh?at|wt|wht) now\b\W*$/i, "");
-    return !((pkg && pkg.history) || []).length && (PATIENT_Q.test(q) || isChildQ(q)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45
+    return !((pkg && pkg.history) || []).length && (PATIENT_Q.test(q) || isChildQ(q) || !!bedsideClue(q, false)) && !NOT_PLAN.test(q) && q.split(/\s+/).length <= 45
       && !/\?|\b(?:wh?at|wt|wht|which|who|how|when|where|can|could|shall|should|shd|is|are|do|does|did|will|write|draft|make|convert|calculate|tell|give me|notes?|on(?! (?:dialysis|hd|o2|oxygen|ecg|exam\w*|ventilator|\d))|taking|started|given|asks?|dos(?:e|es|age)|drugs?|rx|treat\w*|regimen|first|next|medicines?|tablets?|creams?|injections?|antibiotics?|fluids?|vials|prevention|next|nxt)\b/i.test(p && p.id === "hyperkalaemia" ? q.replace(/\bon\b/gi, " ") : q)
       && !(/\band\b/i.test(q) && /long-term|management|chronic|prevention|stable/.test(p && p.id || ""));   // "asthma and high bp" opens a chat
   }

@@ -378,3 +378,13 @@ test("a high CK alone is not muscle breakdown, an injured eye is not an infectio
   assert.notEqual(page("cannot climb stairs or comb hair, ck 5000"), "rhabdomyolysis");
   assert.notEqual(page("2 days after trauma, proptosis and pain, bruise on the eye"), "orbital-cellulitis");
 });
+
+test("a suspected illness opens on its first step, not on treatment doses", async () => {
+  const tb = await ask("cough 3 weeks no fever"); assert.match(tb, /^\*\*Cough beyond 2 weeks: test for tuberculosis first/); assert.doesNotMatch(tb, /HRZE|isoniazid/i);
+  const hb = await ask("hbsag positive incidentally"); assert.match(hb, /work it up before treating/); assert.doesNotMatch(hb, /300 mg/);
+  assert.match(await ask("low mood 2 months not sleeping"), /^\*\*Ask directly about suicidal thoughts first/);
+});
+test("a clinic problem does not open on the page's urgent lines", async () => {
+  assert.doesNotMatch(await ask("prostate 65m weak stream"), /\n- Catheterise/);
+  assert.match(await ask("vitamin d 9"), /300,000 IU orally over 6 to 10 weeks/);
+});
