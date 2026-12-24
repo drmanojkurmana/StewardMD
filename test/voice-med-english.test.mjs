@@ -22,6 +22,12 @@ test("look-alike words, English, Hindi and already converted text are left alone
   assert.equal(M.fix(null), "");
 });
 
+test("drug names: exact spellings convert, a misheard name stays as heard", () => {
+  assert.equal(M.fix("సైక్లోపామ్ టాబ్లెట్, డోలో 650"), "Cyclopam tablet, Dolo 650");
+  assert.equal(M.fix("பாராசிட்டமால் மாத்திரை"), "paracetamol மாத்திரை");
+  for (const t of ["సైక్లోబామ్", "సైకిల్ పామ్", "డైసైక్లోమాన్"]) assert.equal(M.fix(t), t);
+});
+
 test("voice.js converts finished on-device speech, and the switch turns it off", () => {
   assert.match(read("voice.js"), /M = window\.SMD_VOICEMEDENGLISH; if \(M && typeof t === "string"\) a\[0\] = M\.fix\(t\)/);
   assert.ok(read("index.html").indexOf('"/voice-med-english.js?v=') < read("index.html").indexOf('"/voice.js?v='), "loaded before voice.js");
