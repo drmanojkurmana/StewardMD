@@ -3024,6 +3024,7 @@
   function open(opts) {
     opts = opts || {};
     if (!hasDOM()) return false;
+    try { if (window.SMD_SPEAK) window.SMD_SPEAK.load(); } catch (e) {}
     if (rootEl && rootEl.classList.contains("on")) return true;
     if (!rootEl) {
       rootEl = document.createElement("div");
