@@ -64,3 +64,7 @@ test("the thing proposed is looked up even when it is no listed drug", async () 
 test("a drug row keeps its name: paracetamol's dose is never shown as aspirin's", async () => {
   const t = await ask("aspirin for fever in dengue?"); assert.match(t, /warns about this/); for (const l of t.split("\n").filter((x) => /mg\/kg/.test(x))) assert.match(l, /^- Paracetamol: /, l);
 });
+test("sublingual nifedipine for a high BP is refused", async () => {
+  assert.match(await ask("nifedipine sublingual for bp 200/110 ok?"), /^\*\*No sublingual nifedipine/);
+  assert.doesNotMatch(await ask("oral nifedipine retard in pregnancy bp 160/110"), /^\*\*No sublingual/);
+});
