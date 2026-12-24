@@ -54,6 +54,8 @@
       text: [["musculocutaneous", 60], ["axillary", 95], ["median", 132], ["radial", 175], ["ulnar", 211]],
       zones: { "plexus-upper": { d: "M58 48C84 51 104 58 122 72C104 86 84 94 58 96M122 72C132 73 142 75 152 78", w: 16 }, "plexus-lower": { d: "M58 192C84 194 104 204 122 216C104 230 84 238 58 240M122 216C134 215 144 213 154 211", w: 16 } } }
   };
+  // The part of the drawing board each small section fills.
+  var VB = { midbrain: [45, 40, 230, 196], pons: [20, 34, 280, 206], medulla: [56, 44, 208, 182], cerebellum: [16, 14, 288, 256], cord: [28, 56, 264, 190] };
   function zone(level, spot, side, cls, attrs) {
     var S = SEC[level], z = S.zones[spot]; if (!z) return "";
     var o = typeof z === "string" ? { d: z } : z, s = '<path class="' + cls + (o.w ? " s" : "") + '" d="' + o.d + '"' + (o.w ? ' style="stroke-width:' + (cls === "hit" ? Math.max(o.w, 26) : cls === "zt" ? o.w + 5 : o.w) + 'px"' : "") + (attrs || "") + "/>";
@@ -62,7 +64,7 @@
   }
   /* section(level, {side, on: {spot, side}, truth: {spot, side}, tap: act}) */
   function section(level, o) {
-    var S = SEC[level], flip = (S.lateral || S.mirror) && o.side === "R", inner = S.base, k = Object.keys(S.zones), hit = "";
+    var S = SEC[level], V = VB[level] || [0, 0, W, H], flip = (S.lateral || S.mirror) && o.side === "R", inner = S.base, k = Object.keys(S.zones), hit = "";
     // A side view faces the way that side of the head faces; the plexus runs outwards from the spine.
     if (o.tap) k.forEach(function (z) { var mid = S.zones[z].mid, sides = mid || S.lateral || S.mirror ? [o.side] : ["R", "L"]; sides.forEach(function (s) { hit += zone(level, z, s, "hit", ' data-act="' + o.tap + '" data-o="' + z + '" data-s="' + s + '"'); }); });
     // Large zones first, so a small zone drawn over them can still be tapped.
@@ -71,10 +73,10 @@
     inner += hit;
     var body = flip ? mir(inner).replace(/<text x="([\d.]+)"([^>]*)>/g, function (m, x, r) { return '<text x="-' + x + '"' + r + ' transform="scale(-1 1)">'; }) : inner, lab = "";
     if (S.text) lab = S.text.map(function (t) { return '<text class="nm ' + (flip ? "s" : "e") + '" x="' + (flip ? 16 : 304) + '" y="' + (t[1] + (t[1] > 0 ? -6 : 0)) + '">' + o.t(t[0]) + "</text>"; }).join("");
-    if (!S.lateral && !S.mirror) lab += '<text class="rl" x="14" y="22">' + o.R + '</text><text class="rl" x="306" y="22">' + o.L + "</text>";
-    return '<svg class="nl-sec sec-' + level + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + o.label + '">' + body + lab + "</svg>";
+    if (!S.lateral && !S.mirror) lab += '<text class="rl s" x="' + (V[0] + 6) + '" y="' + (V[1] + 18 * V[2] / 320) + '" style="font-size:' + (14 * V[2] / 320).toFixed(1) + 'px">' + o.R + '</text><text class="rl e" x="' + (V[0] + V[2] - 6) + '" y="' + (V[1] + 18 * V[2] / 320) + '" style="font-size:' + (14 * V[2] / 320).toFixed(1) + 'px">' + o.L + "</text>";
+    return '<svg class="nl-sec sec-' + level + '" viewBox="' + V.join(" ") + '" role="img" aria-label="' + o.label + '">' + body + lab + "</svg>";
   }
-  function thumb(level) { var S = SEC[level]; return '<svg class="nl-sec th" viewBox="20 10 280 285" aria-hidden="true">' + (S ? S.base.replace(/<text[^>]*>[^<]*<\/text>/g, "") : level === "nerve" ? NERVETH : "") + "</svg>"; }
+  function thumb(level) { var S = SEC[level]; return '<svg class="nl-sec th" viewBox="' + (VB[level] || [20, 10, 280, 285]).join(" ") + '" aria-hidden="true">' + (S ? S.base.replace(/<text[^>]*>[^<]*<\/text>/g, "") : level === "nerve" ? NERVETH : "") + "</svg>"; }
   var NERVETH = '<path class="nerve" d="M160 20C150 70 172 110 152 160C140 196 160 230 150 285M156 90C190 110 210 120 240 124M152 160C120 176 100 180 76 206M150 214C180 230 196 240 220 270"/>';
 
   /* ---------- the face. S: signs from the model, o: {look: C|R|L|U|D, act: rest|brows|teeth|tongue|ah, eyes: model.eyes} ---------- */

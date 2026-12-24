@@ -1,0 +1,169 @@
+{
+ "id": "ne1-forehead",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Forehead moves: brain. Forehead does not move: nerve."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "The forehead settles it",
+  "hi": "फ़ैसला माथा करता है"
+ },
+ "idea": {
+  "en": "Ask the patient to raise the eyebrows. A forehead that moves means the brain. One that does not means the facial nerve.",
+  "hi": "मरीज़ से भौंहें उठवाएँ। माथा हिले तो दिमाग। न हिले तो facial nerve।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-forehead.svg",
+  "w": 260,
+  "h": 260,
+  "alt": {
+   "en": "Drawing of a face raising the eyebrows. The patient's left forehead stays smooth.",
+   "hi": "भौंहें उठाते चेहरे का चित्र। मरीज़ का बायाँ माथा सपाट रहता है।"
+  },
+  "caption": {
+   "en": "Left Bell's palsy: the left brow does not lift and the left forehead does not wrinkle.",
+   "hi": "बाईं Bell's palsy: बाईं भौंह नहीं उठती और बाएँ माथे पर सिलवट नहीं आती।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.36,
+    "y": 0.3,
+    "label": {
+     "en": "Normal side",
+     "hi": "सामान्य ओर"
+    },
+    "note": {
+     "en": "The brow lifts and the skin wrinkles.",
+     "hi": "भौंह उठती है और सिलवटें आती हैं।"
+    }
+   },
+   {
+    "x": 0.65,
+    "y": 0.33,
+    "label": {
+     "en": "Weak side",
+     "hi": "कमज़ोर ओर"
+    },
+    "note": {
+     "en": "No lift, no wrinkles. The lesion is in the nerve or its nucleus in the pons.",
+     "hi": "न उठना, न सिलवटें। लीज़न nerve में या pons में उसके nucleus में है।"
+    }
+   },
+   {
+    "x": 0.6,
+    "y": 0.72,
+    "label": {
+     "en": "Mouth",
+     "hi": "मुँह"
+    },
+    "note": {
+     "en": "The mouth droops in both kinds, so it cannot tell them apart.",
+     "hi": "मुँह दोनों में लटकता है, इसलिए उससे फ़र्क़ पता नहीं चलता।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "The part of the nucleus that moves the forehead is driven by both halves of the brain. The part for the lower face is driven mostly by the opposite half.",
+    "hi": "Nucleus का जो भाग माथा चलाता है उसे दिमाग के दोनों भाग चलाते हैं। निचले चेहरे के भाग को ज़्यादातर उल्टा भाग चलाता है।"
+   },
+   {
+    "en": "So a stroke above the pons weakens only the lower face, on the opposite side.",
+    "hi": "इसलिए pons के ऊपर का स्ट्रोक केवल निचला चेहरा, उल्टी ओर, कमज़ोर करता है।"
+   },
+   {
+    "en": "A lesion of the nerve cuts the last road to every muscle of that side. The eye does not close either, so protect it.",
+    "hi": "Nerve का लीज़न उस ओर की हर मांसपेशी का आख़िरी रास्ता काटता है। आँख भी बंद नहीं होती, इसलिए उसे बचाएँ।"
+   }
+  ],
+  "analogy": {
+   "en": "The forehead has two power lines and the mouth has one.",
+   "hi": "माथे की दो बिजली लाइनें हैं और मुँह की एक।"
+  }
+ },
+ "spot": [
+  {
+   "en": "If the whole face is weak, still test the eye turning out and the opposite limbs. A pontine stroke can look like Bell's palsy.",
+   "hi": "पूरा चेहरा कमज़ोर हो तो भी आँख का बाहर घूमना और उल्टी ओर के हाथ-पैर जाँचें। Pons का स्ट्रोक Bell's palsy जैसा दिख सकता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "In the Lesion Lab compare Raise brows for the capsule and for the facial nerve.",
+   "hi": "लीज़न लैब में capsule और facial nerve के लिए भौंहें उठाएँ की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "Forehead moves: brain. Forehead does not move: nerve.",
+  "hi": "माथा हिलता है: दिमाग। माथा नहीं हिलता: nerve।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Right lower face weak, forehead normal, right arm weak. Where?",
+    "hi": "दायाँ निचला चेहरा कमज़ोर, माथा सामान्य, दायाँ हाथ कमज़ोर। कहाँ?"
+   },
+   "o": [
+    {
+     "en": "Right facial nerve",
+     "hi": "दाईं facial nerve"
+    },
+    {
+     "en": "Left side of the brain",
+     "hi": "दिमाग का बायाँ भाग"
+    },
+    {
+     "en": "Right pons",
+     "hi": "दायाँ pons"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Forehead spared and the arm weak on the same side: a lesion above the pons on the opposite side.",
+    "hi": "माथा बचा और उसी ओर हाथ कमज़ोर: उल्टी ओर pons के ऊपर का लीज़न।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which finding tells you it is NOT simple Bell's palsy?",
+    "hi": "किस संकेत से पता चलता है कि यह साधारण Bell's palsy नहीं है?"
+   },
+   "o": [
+    {
+     "en": "Sounds are too loud",
+     "hi": "आवाज़ें बहुत तेज़ लगती हैं"
+    },
+    {
+     "en": "Taste is altered",
+     "hi": "स्वाद बदला है"
+    },
+    {
+     "en": "The eye on that side does not turn out",
+     "hi": "उस ओर की आँख बाहर नहीं घूमती"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "A sixth nerve palsy puts the lesion in the pons.",
+    "hi": "Sixth nerve palsy लीज़न को pons में रखती है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Facial Nerve Anatomy and Clinical Applications. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+  "Millard-Gubler Syndrome. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532907/"
+ ]
+}

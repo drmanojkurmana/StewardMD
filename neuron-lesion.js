@@ -11,7 +11,7 @@
     intro: T("Every sign comes from the pathway that is cut. Learn the pathways once and you can place any lesion.", "हर संकेत कटे हुए रास्ते से आता है। रास्ते एक बार सीख लें, फिर किसी भी लीज़न की जगह बता सकते हैं।"),
     make: T("Make a lesion", "लीज़न बनाएँ"), makeLine: T("Tap the brain, cord or a nerve and examine the patient", "दिमाग, cord या नर्व छुएँ और मरीज़ की जाँच करें"),
     patient: T("Patient {n}", "मरीज़ {n}"), where: T("Where is the lesion?", "लीज़न कहाँ है?"), mark: T("Mark the lesion", "लीज़न दर्ज करें"), pick: T("Choose the level, then the place and the side.", "पहले स्तर चुनें, फिर जगह और साइड।"), examine: T("Examine again", "फिर से जाँचें"),
-    R: T("Right", "दायाँ"), Lf: T("Left", "बायाँ"), pside: T("Patient's side", "मरीज़ की साइड"), level: T("Level", "स्तर"), place: T("Place", "जगह"), side: T("Side", "साइड"), exam: T("Examination", "जाँच"),
+    R: T("Right", "दायाँ"), Lf: T("Left", "बायाँ"), onR: T("right side", "दाईं ओर"), onL: T("left side", "बाईं ओर"), pside: T("Patient's side", "मरीज़ की साइड"), level: T("Level", "स्तर"), place: T("Place", "जगह"), side: T("Side", "साइड"), exam: T("Examination", "जाँच"),
     early: T("First hours", "पहले घंटे"), late: T("Weeks later", "हफ़्तों बाद"), earlyC: T("First days", "पहले दिन"), when: T("Time since it started", "शुरू हुए कितना समय"),
     okSide: T("Side: right", "साइड: सही"), noSide: T("Side: the other side", "साइड: दूसरी तरफ़"), midSide: T("Side: this lesion is in the midline or on both sides", "साइड: यह लीज़न बीच में या दोनों तरफ़ है"), okLevel: T("Level: right", "स्तर: सही"), noLevel: T("Level: it is in the {x}", "स्तर: यह {x} में है"), okPlace: T("Place: right", "जगह: सही"), noPlace: T("Place: {x}", "जगह: {x}"),
     all: T("You found it.", "आपने खोज लिया।"), some: T("Not quite.", "पूरा सही नहीं।"),
@@ -94,7 +94,7 @@
     if (has("vertigo")) say("move", "The room spins, and the patient falls to the side of the lesion.", "कमरा घूमता लगता है, और मरीज़ लीज़न की ओर गिरता है।");
     if (has("romberg")) say("move", "Steady with eyes open, falls with eyes shut (Romberg positive).", "आँखें खुली हों तो स्थिर, बंद करने पर गिरता है (Romberg positive)।");
     if (has("retention")) say("move", "Cannot pass urine, bladder full.", "पेशाब नहीं उतरता, मूत्राशय भरा है।"); if (has("urgency")) say("move", "Has to rush to pass urine, and leaks.", "पेशाब की तेज़ हाजत, और रिसाव।"); if (has("anal-low")) say("move", "Anal tone is low and the saddle area is numb.", "गुदा का कसाव कम और saddle area सुन्न।");
-    return out;
+    return TABS.reduce(function (a, t) { return a.concat(out.filter(function (w) { return w.k === t; })); }, []);
   }
   function wordList(list) { return '<ul class="nl-words">' + list.map(function (w) { return "<li>" + esc(I.t(w.t)) + "</li>"; }).join("") + "</ul>"; }
 
@@ -111,7 +111,7 @@
     else if (E.tab === "jerks") b = jerkHtml(X);
     else if (E.tab === "feel") b = L.seg("nlmode", [["pin", s(S.pin)], ["vib", s(S.vib)]], E.mode, s(S.feel)) + '<div class="nl-bodies">' + ["front", "back"].map(function (v) { return '<figure><canvas data-body="' + v + '" width="500" height="1200" role="img" aria-label="' + h(S.bodyA, { v: s(S[v]) }) + '"></canvas><figcaption><span>' + h(v === "front" ? S.R : S.Lf) + "</span><b>" + h(S[v]) + "</b><span>" + h(v === "front" ? S.Lf : S.R) + "</span></figcaption></figure>"; }).join("") + '</div><p class="nl-key">' + h(S.feelKey) + "</p>";
     var say = W.length ? wordList(W) : '<p class="nl-norm">' + h(S.normal) + "</p>";
-    return '<div class="nl-exam" id="nlExam">' + L.seg("nltab", TABS.map(function (t) { return [t, s(S[t])]; }), E.tab, s(S.exam)) + '<div class="nl-panel">' + b + (o.open || E.tab === "move" || E.tab === "talk" ? say : '<details class="nl-det"' + (E.det ? " open" : "") + '><summary data-act="nldet">' + h(S.words) + "</summary>" + say + "</details>") + "</div></div>";
+    return '<div class="nl-exam" id="nlExam">' + L.seg("nltab", TABS.map(function (t) { return [t, s(S[t])]; }), E.tab, s(S.exam)) + '<div class="nl-panel">' + b + (o.brief && E.tab !== "move" && E.tab !== "talk" ? "" : o.open || E.tab === "move" || E.tab === "talk" ? say : '<details class="nl-det"' + (E.det ? " open" : "") + '><summary data-act="nldet">' + h(S.words) + "</summary>" + say + "</details>") + "</div></div>";
   }
   function powerHtml(X) {
     var m = M(), order = ["shoulderAbd", "elbowFlex", "elbowExt", "wristExt", "fingerExt", "fingerFlex", "fingerAbd", "thumbAbd", "hipFlex", "hipAbd", "kneeExt", "kneeFlex", "ankleDorsi", "anklePlantar", "ankleInvert", "ankleEvert", "toeExt"];
@@ -126,7 +126,10 @@
     return '<div class="nl-jerk" role="img" aria-label="' + esc(words(X).filter(function (w) { return w.k === "jerks"; }).map(function (w) { return I.t(w.t); }).join(" ") || s(S.normal)) + '"><canvas data-body="plain" width="500" height="1200"></canvas>' + c + '<span class="nl-rl r">' + h(S.R) + '</span><span class="nl-rl l">' + h(S.Lf) + '</span></div><p class="nl-key">' + h(S.jerkKey) + "</p>";
   }
   function rgb(v) { var e = G.document.createElement("i"); e.style.color = "var(" + v + ")"; I.root().appendChild(e); var m = (G.getComputedStyle(e).color.match(/[\d.]+/g) || [200, 120, 100]).slice(0, 3).map(Number); e.remove(); return m; }
+  // Brings the chosen button of a scrolling strip into view.
+  function centre(q, always) { var b = q && q.querySelector('[aria-pressed="true"]'); if (!b) return; var x = b.getBoundingClientRect(), y = q.getBoundingClientRect(); if (always || x.left < y.left || x.right > y.right) q.scrollLeft += (x.left + x.right - y.left - y.right) / 2; }
   function paint(scope) {
+    [].forEach.call(I.root().querySelectorAll("#nlExam .ol-seg"), function (q) { centre(q); });
     var X = E.X, col; [].forEach.call((scope || I.root()).querySelectorAll("canvas[data-body]"), function (cv) {
       col = col || { skin: rgb("--n-skin"), lost: rgb("--n-les") }; var v = cv.getAttribute("data-body"), plain = v === "plain" || v === "nerve";
       ART.paintBody(cv, plain ? "front" : v, BASE, plain ? null : X[E.mode], plain ? null : X.patches, col).then(null, function () {});
@@ -160,7 +163,7 @@
       (mid ? "" : '<div class="nl-side"><span>' + h(S.pside) + "</span>" + L.seg("nlside", [["R", s(S.R)], ["L", s(S.Lf)]], P.side, s(S.pside)) + "</div>") +
       '<div class="nl-places" role="group" aria-label="' + h(S.place) + '">' + spotsOf(P.level).map(function (k) { return '<button type="button" data-act="nlspot" data-o="' + k + '" aria-pressed="' + (k === P.spot) + '">' + h(PL[k]) + "</button>"; }).join("") + "</div>";
   }
-  function film() { var f = I.root().querySelector(".nl-film"), b = f && f.querySelector('[aria-pressed="true"]'); if (b) f.scrollLeft = b.offsetLeft - (f.clientWidth - b.offsetWidth) / 2; }
+  function film() { centre(I.root().querySelector(".nl-film"), true); }
   var draw = function () {};
   A.nllevel = function (b) { P.level = b.getAttribute("data-v"); P.spot = null; draw('[data-act=nllevel][data-v="' + P.level + '"]'); };
   A.nlspot = function (b) { P.spot = b.getAttribute("data-o"); if (b.getAttribute("data-s")) P.side = b.getAttribute("data-s"); I.haptic("light"); draw('[data-act=nlspot][data-o="' + P.spot + '"]:not([data-s])'); };
@@ -178,9 +181,9 @@
   /* ---------- make a lesion ---------- */
   A.nlmake = function () { P = { level: "deep", spot: "capsule", side: "L" }; X0.stage = "late"; E.tab = "face"; E.act = "teeth"; E.look = "C"; E.lift = false; E.det = false; make(); };
   function make(focus) {
-    draw = make; var X = P.spot ? M().lesion(P.spot, P.side, X0.stage) : M().normal(), W = words(X); E.o = { open: true };
+    draw = make; var X = P.spot ? M().lesion(P.spot, P.side, X0.stage) : M().normal(), W = words(X); E.o = { brief: true };
     var sc = I.root().querySelector(".sp-scroll"), y = host._st.view === "nlx" && sc ? sc.scrollTop : 0;
-    L.screen({ view: "nlx", title: s(S.make), again: make, focus: focus, backLabel: s("allCases"), back: function () { list("[data-act=nlmake]"); }, html: '<div class="nl-lab"><div class="nl-col">' + pickerHtml("nlspot") + (P.spot ? stageSeg(P.spot, X0.stage) : "") + '</div><div class="nl-col" aria-live="polite">' + (P.spot ? '<h2 class="nl-name">' + (M().SPOTS[P.spot].mid ? "" : h(P.side === "R" ? S.R : S.Lf) + ": ") + h(PL[P.spot]) + "</h2>" + wordList(W) + examHtml(X, E.o) : '<p class="nl-norm">' + h(S.allN) + "</p>") + "</div></div>" });
+    L.screen({ view: "nlx", title: s(S.make), again: make, focus: focus, backLabel: s("allCases"), back: function () { list("[data-act=nlmake]"); }, html: '<div class="nl-lab"><div class="nl-col">' + pickerHtml("nlspot") + (P.spot ? stageSeg(P.spot, X0.stage) : "") + '</div><div class="nl-col" aria-live="polite">' + (P.spot ? '<h2 class="nl-name">' + h(PL[P.spot]) + (M().SPOTS[P.spot].mid ? "" : ", " + h(P.side === "R" ? S.onR : S.onL)) + "</h2>" + wordList(W) + examHtml(X, E.o) : '<p class="nl-norm">' + h(S.allN) + "</p>") + "</div></div>" });
     sc = I.root().querySelector(".sp-scroll"); if (sc && y) sc.scrollTop = y; film(); if (!E.X || !P.spot) E.X = X; paint();
   }
   A.nlstage = function (b) { var v = b.getAttribute("data-v"); if (host._st.view === "nlx") { X0.stage = v; make('[data-act=nlstage][data-v="' + v + '"]'); } else { U.stage = v; answer('[data-act=nlstage][data-v="' + v + '"]'); } };
