@@ -11,7 +11,10 @@
       "Meniere disease dosing (low sodium 1,500 to 2,000 mg/day, betahistine 16 mg TID, HCTZ 25 mg + triamterene 37.5 mg OD, IT dexamethasone) from kb/clinical-protocols/meniere-disease.json"
     ]
   },
-  "competencies": ["EN4.17", "EN4.18"],
+  "competencies": [
+    "EN4.17",
+    "EN4.18"
+  ],
   "title": {
     "en": "Vestibular neuritis, labyrinthitis and Meniere disease",
     "hi": "वेस्टिबुलर न्यूराइटिस, लैबिरिंथाइटिस और मेनियर रोग"
@@ -23,7 +26,7 @@
   "see": {
     "img": "learn/media/en3-neuritis-meniere.webp",
     "w": 960,
-    "h": 717,
+    "h": 720,
     "alt": {
       "en": "Cross-section of the cochlea showing distended endolymph-filled scala media bowing Reissner's membrane outward, contrasted with a normal cochlea inset.",
       "hi": "कॉक्लिया का क्रॉस-सेक्शन जिसमें फूले हुए स्केला मीडिया के कारण रीस्नर मेम्ब्रेन बाहर की ओर मुड़ी हुई है, तुलना में सामान्य कॉक्लिया का इनसेट।"
@@ -36,7 +39,7 @@
     "hotspots": [
       {
         "x": 0.38,
-        "y": 0.41,
+        "y": 0.42,
         "label": {
           "en": "Distended scala media",
           "hi": "फूला हुआ स्केला मीडिया"
@@ -47,8 +50,8 @@
         }
       },
       {
-        "x": 0.39,
-        "y": 0.27,
+        "x": 0.42,
+        "y": 0.245,
         "label": {
           "en": "Bowing Reissner's membrane",
           "hi": "बाहर मुड़ी रीस्नर मेम्ब्रेन"
@@ -60,7 +63,7 @@
       },
       {
         "x": 0.45,
-        "y": 0.55,
+        "y": 0.585,
         "label": {
           "en": "Organ of Corti",
           "hi": "ऑर्गन ऑफ़ कॉर्टी"
@@ -71,7 +74,7 @@
         }
       },
       {
-        "x": 0.85,
+        "x": 0.86,
         "y": 0.24,
         "label": {
           "en": "Normal cochlea (inset)",

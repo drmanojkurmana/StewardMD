@@ -281,6 +281,31 @@ Pathway: sound in stimulus ear -> cochlea -> CN VIII -> cochlear nucleus -> supe
 
 ---
 
+## Testing a real patient with a phone and headphones (otos-hearcheck.js)
+
+### H34. Setting zero (biological calibration)
+- Phone and headphone loudness is not calibrated, so a listener aged 18 to 35 with normal hearing takes the test first, on the same phone, headphones and volume. Their threshold at each tone becomes 0 dB. Up to three listeners are averaged.
+- The volume is reproduced by counting button presses from zero. The app cannot read the volume, so a changed volume gives a wrong result.
+- **Source:** Masalski et al. 2014 (https://doi.org/10.2196/jmir.2798) and 2016 (https://doi.org/10.2196/jmir.4987).
+
+### H35. Loudness limit
+- No tone is offered above 80 dB HL or above 3 dB below digital full scale. A tone not heard at the limit is plotted "not heard" at that level. The 80 dB limit is an app choice, not a guideline value.
+
+### H36. Reliability
+- About one presentation in six is silent. Taps on a third or more of the silent ones, a 1000 Hz repeat that differs by more than 5 dB (BSA 2018), or a threshold that will not settle marks the test for repeating. The one third cut-off is an app choice.
+
+### H37. When to refer
+- Sudden loss (over 3 days or less) in the past 30 days: seen by ENT or an emergency department within 24 hours (NICE NG98, 1.1.2).
+- Asymmetry of 15 dB or more at any 2 adjacent tones of 500, 1000, 2000, 4000 and 8000 Hz: with a confirmed sensorineural loss, MRI is considered (NICE NG98, 1.3.2).
+- **Source:** https://www.nice.org.uk/guidance/ng98/chapter/Recommendations
+
+### H38. What it cannot do
+- Air conduction only, no masking. An ear difference of 40 dB or more may be cross-hearing (H13), so the worse ear can be worse than plotted.
+- Per-ear bands use the WHO 2021 cut-offs (H5); WHO grades a person by the better ear.
+- AirPods Pro 2 with an iPhone have Apple's own calibrated Hearing Test: 86.5% of thresholds within 10 dB of clinic audiometry in 25 adults (Kruger et al. 2026, https://doi.org/10.1002/ohn.70194). Our own test has no such validation yet.
+
+---
+
 ## Verify (facts or exact citations to double-check before clinician sign-off)
 - **ISO/ASHA symbol standard number** (e.g. ANSI S3.21 / ISO 8253-1 exact clause for masked/unmasked AC/BC symbols).
 - **WHO 1991/1997 primary PDF URL** (`WHO/PDH/97.3` was not opened directly; ranges checked via secondary PMC summary).

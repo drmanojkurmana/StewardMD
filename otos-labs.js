@@ -51,7 +51,7 @@
     go();
     G.setTimeout(function () { if (!ready && host.isOpen()) wait(); }, 120);
   }
-  function toLabs(id) { I.leave(); I.setPref("tab", "clinic"); I.renderHub(typeof id === "string" ? '[data-act=lab][data-t="' + id + '"]' : null); }
+  function toLabs(id) { I.leave(); I.setPref("tab", "clinic"); I.renderHub(typeof id === "string" ? '.ol-lab[data-t="' + id + '"]' : null); }
 
   /* ---------- hub tab ---------- */
   function render(focusSel) {
@@ -61,12 +61,15 @@
       return '<li><button type="button" class="ol-lab" data-act="lab" data-t="' + l.id + '"><span class="ol-thumb" aria-hidden="true">' + l.thumb + '</span><span class="ol-lab-b"><b>' + h(l.title) + "</b><span>" + h(l.line) + "</span>" +
         '<span class="ol-n">' + (d ? h("of", { d: I.fmt(d), n: I.fmt(l.count) }) : h("fresh", { n: I.fmt(l.count) })) + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>";
     }).join("");
+    var K = host._labs.check; // testing a real patient comes first
+    if (K) rows = '<li><button type="button" class="ol-lab ol-check" data-act="olcheck" data-t="check"><span class="ol-thumb" aria-hidden="true"><svg viewBox="0 0 72 72"><path class="th-t" d="M20 40V34a16 16 0 0 1 32 0v6"/><rect class="th-f" x="15" y="38" width="9" height="15" rx="4"/><rect class="th-f" x="48" y="38" width="9" height="15" rx="4"/><path class="th-t" d="M31 46v-6M36 50V36M41 46v-6"/></svg></span><span class="ol-lab-b"><b>' + h(K.title) + "</b><span>" + h(K.line) + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>" + rows;
     var drill = host._sims.length ? I.row("oldrills", "", I.tile("siren"), h("drills"), h("drillsLine")) : "";
     var ops = G.SURGX && G.SURGX.open ? I.row("olops", "", I.tile("scalpel"), h("ops"), h("opsLine")) : "";
     I.paint(I.markTop(h("sub")) + '<div class="sp-scroll sp-pad"><div class="sp-col">' + host._learn.tabs("clinic") + '<ul class="ol-labs">' + rows + "</ul>" +
       (drill || ops ? '<ul class="sp-rows ol-more">' + drill + ops + "</ul>" : "") + "</div></div>", focusSel);
   }
   A.lab = function (b) { var id = b.getAttribute("data-t"); labs.forEach(function (l) { if (l.id === id) l.open(); }); };
+  A.olcheck = function () { host._labs.check.open(); };
   A.oldrills = function () { I.setPref("tab", "test"); I.renderHub("[data-act=sim]"); };
   A.olops = function () { try { G.SURGX.open(); } catch (e) {} };
 
