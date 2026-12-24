@@ -279,7 +279,7 @@
           // so pin the decode language to the language the weights were actually fine-tuned for.
           var decodeLang = (wModel === "telugu-small-q8_0" && (!opts.language || opts.language === "auto")) ? "te" : reqLang;
           var wstop = window.SMD_NATIVE.transcribeWhisper({
-            language: decodeLang, model: wModel, initialPrompt: opts.initialPrompt || buildInitialPrompt(reqLang),
+            language: decodeLang, model: wModel, initialPrompt: opts.initialPrompt || buildInitialPrompt(reqLang), generalHint: !opts.initialPrompt,
             // "te" above is pinned only because of the Telugu specialist. If that file is missing and the
             // native side falls back to the multilingual model, decode "auto" there (the one model where it
             // is safe): forcing Telugu onto English speech in the multilingual model is what ran so slowly
