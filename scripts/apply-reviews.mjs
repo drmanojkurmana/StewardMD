@@ -71,7 +71,7 @@ export function tokosTarget(id, root, read, exists, host = "tokos") {
   if (H === "tokos" && id === "sim-labour") return { files: [{ file: join(root, "tokos-models/drill-labour.js"), how: "js" }] };
   if (/^(tool|explorer)-[a-z0-9-]+$/.test(id)) return { files: [{ file: join(root, HM, id + ".js"), how: "js" }] };
   if (H === "otos" && /^lab-(hearing|vertigo|ear|scope)$/.test(id)) return exists(join(root, "otos-models", id.slice(4) + ".js")) ? { files: [] } : null; // ledger only
-  if (H === "neuron" && id === "lab-lesion") return exists(join(root, "neuron-models/lesion.js")) ? { files: [] } : null; // ledger only
+  if (H === "neuron" && /^lab-(lesion|stroke|eeg|nerve)$/.test(id)) return exists(join(root, "neuron-models", id.slice(4) + ".js")) ? { files: [] } : null; // ledger only
   if (H === "narke" && /^clinic-(capno|monitor)$/.test(id)) return exists(join(root, "narke-models/signals.js")) ? { files: [] } : null; // ledger only
   if (H === "tokos" && /^clinic-(em-[a-z0-9-]+|ref-[a-z0-9-]+|antenatal|nav)$/.test(id)) { // Clinic tab cards: ledger only, when the card exists
     const f = "tokos/clinic.json";
