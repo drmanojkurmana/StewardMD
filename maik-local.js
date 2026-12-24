@@ -3490,14 +3490,22 @@
    * The page's own drug list has the dose. Silent when the question carries what a standard dose may not fit: kidney, liver, pregnancy, allergy, a drug already given. */
   var DOSE_FOR = /\b(?:dos(?:e|es|age|ing)|how much|(?:infusion|drip) rate|regimen)\b/i;
   var DOSE_NOT_PLAIN = /\b(?:renal|kidney|ckd|aki|dialysis|e?gfr|crcl|creatinine|liver|hepat\w*|cirrho\w*|pregnan\w*|trimester|breast ?feed\w*|lactat\w*|allerg\w*|after|already|failed|fails|failure|next|second|repeat\w*|not (?:respond\w*|working)|no response|despite|resistant|refractory|instead|alternative|missed|too much|overdos\w*|toxic\w*|side effects?|taper\w*|stop\w*|wean\w*|adjust\w*|safe|avoid|contra-?indicat\w*|obes\w*|\d+(?:\.\d+)? ?(?:mg|mcg|g|ml|units?))\b/i;
-  function doseLines(d, q) {
+  /* "DVT of the leg, apixaban start karun?" was answered by the model with 5 mg twice daily, then once daily; the page says 10 mg twice daily for 7 days.
+   * Only for a plain case: any word that is not the illness, the drug, age or sex may be a reason not to give it, so the line stays away. */
+  var OFFER_FILL = /^(?:year|years|male|female|woman|women|lady|patient|patients|with|start|started|give|given|giving|using|have|having|this|that|please|should|could|shall|would|adult|case|known|treat|treatment|karun|karu|kare|karna|shuru|dena|sakte|sakta|chalega|theek|wala|wale|liye|abhi|today|tonight|okay|mein|acute|diagnosed|confirmed|newly|now|first|line)$/;
+  function plainOffer(d, q) {
+    if (!proposes(q) || isChildQ(q)) return false;
+    var own = foldSp([d && d.title].concat((d && d.aliases) || []).concat(drugNames(q).map(function (x) { return x.g + " " + x.n; })).join(" ")).match(/[a-z]{3,}/g) || [];
+    return (foldSp(q).match(/[a-z]{4,}/g) || []).every(function (w) { return own.indexOf(w) >= 0 || OFFER_FILL.test(w); });
+  }
+  function doseLines(d, q, offer) {
     var words = function (t) { return foldSp(t).match(/[a-z]{3,}/g) || []; }, title = words(d && d.title), gens = function (t) {
       return drugNames(String(t || "").replace(/sulphate/gi, "sulfate").replace(/\bfrusemide\b/gi, "furosemide").replace(/\blignocaine\b/gi, "lidocaine").replace(/\bnac\b/gi, "acetylcysteine").replace(/\bptu\b/gi, "propylthiouracil")
         .replace(/\b(?:mgso4|magnesium)\b(?! ?sulfate)/gi, "magnesium sulfate")).map(function (x) { return x.g; });
     };
     // The illness may itself be "heart failure" or "paracetamol overdose": the page's own title words do not count against it.
     var rest = String(q || "").replace(/[A-Za-z]+/g, function (w) { return title.indexOf(foldSp(w)) >= 0 ? " " : w; });
-    if (!DOSE_FOR.test(q) || DOSE_NOT_PLAIN.test(rest)) return [];
+    if (!(offer ? plainOffer(d, q) : DOSE_FOR.test(q)) || DOSE_NOT_PLAIN.test(rest)) return [];
     var want = gens(rest), asked = words(q), seen = [], best = 0, hit = [];
     ((d && d.drugs) || []).forEach(function (x) {
       // "Adjunctive steroid (>3 months, bacterial suspected)" is not an answer about ceftriaxone: a bracket counts only when it is one word.
@@ -3704,6 +3712,8 @@
         if (dose.length) return "**" + TOP_HEAD + ": " + p.title + "**\n" + dose.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
         var first = decisive(d, q), warn = first.length ? "" : pageWarning(d, p, q, h);
         if (warn) return warn;
+        dose = h.length || first.length ? [] : doseLines(d, q, true);
+        if (dose.length) return "**" + TOP_HEAD + ": " + p.title + "**\n" + dose.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
         var sw = !h.length && chatProtocolPick(pkg, L0).swapped, top = first.length ? first : sw || bedside(pkg, { passages: [{ protocol: p.id }] }) ? ((sw || newIll(q)) && !h.length || /\bsilent chest\b/i.test(q) ? nowLines(d, pkg) : ruleFor(d, q)) : [];
         if (!top.length && !first.length && PLACE_Q.test(q) && bedside(pkg, { passages: [{ protocol: p.id }] })) top = nowLines(d, pkg);
         // Facial palsy, "treatment": the plan said prednisolone and no line gave its dose (common questions, 2026-12-19).

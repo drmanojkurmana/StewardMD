@@ -108,3 +108,10 @@ test("G6PD deficiency, pregnancy, low eGFR, tourniquet, child aspirin and stroke
     ["ischaemic stroke for thrombolysis, BP 190/110, reduce bp?", /Do not lower it/], ["eGFR 62, metformin continue?", /metformin(?::| dose)/i], ["snake bite, came with tourniquet, how to remove?", /^\*\*No tourniquet/], ["45M chest pain, aspirin de dun?", /No aspirin/],
   ]) assert.doesNotMatch(await ask(q), re, q);
 });
+test("a plain \"can I give X\" leads with the page's own dose, and any other finding keeps it away", async () => {
+  assert.match(await ask("DVT of the leg, apixaban start karun?"), /10 mg orally twice daily for 7 days/);
+  assert.match(await ask("SVT 34F, adenosine de dun?"), /Adenosine: 6 mg rapid IV push/);
+  for (const q of ["DVT, platelets 20000, apixaban ok?", "DVT with active GI bleed, can I give apixaban?"]) assert.doesNotMatch(await ask(q), /10 mg orally twice daily/, q);
+  assert.doesNotMatch(await ask("cluster headache with angina, sumatriptan ok?"), /6 mg subcutaneously once\. Second/);
+  assert.doesNotMatch(await ask("6 year old with cellulitis, can I give cephalexin?"), /500 mg/);
+});
