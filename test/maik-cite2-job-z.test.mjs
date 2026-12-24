@@ -340,3 +340,9 @@ test("a duration in months or a weight change never turns an adult into a small 
     assert.equal(fit.patientAgeReading(q, {}).text, parseInt(q, 10) + "-month-old child", q);
   }
 });
+
+test("kidney impairment tells the writer: no NSAID, and no general dose for this kidney function", () => {
+  const tail = (q) => fit.buildPatientFitTail(fit.patientModifiers(q, {}), []);
+  for (const q of ["82-year-old, dehydrated, parotid swelling, eGFR 36", "77 year old man on apixaban, creatinine 3.9 mg/dL", "62f esrd on hd, thigh ulcers"]) assert.match(tail(q), /KIDNEY IMPAIRMENT: do not offer an NSAID/, q);
+  for (const q of ["30f 10 weeks pregnant, headache", "64m tremor, asthma, eGFR 92"]) assert.doesNotMatch(tail(q), /KIDNEY IMPAIRMENT/, q);
+});

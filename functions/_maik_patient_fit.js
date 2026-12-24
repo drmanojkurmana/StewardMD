@@ -13,6 +13,9 @@ import { drugCanonsOf } from "./_maik_dose_sources.js";
 
 const G6PD_UNKNOWN = "status not known: test pending or a relative affected";
 const G6PD_UNKNOWN_RULE = "G6PD STATUS IS NOT KNOWN: for a drug the sources call contraindicated in G6PD deficiency, the first line must say to wait for an urgent G6PD result, what to give meanwhile, and only then any exception the sources allow and who decides it. Never open with a plain yes.";
+// Our AKI and CKD pages say avoid NSAIDs (NICE NG203 1.3.8 is softer: caution, acute use lowers GFR). 2026-12-25: a dehydrated 82-year-old
+// with eGFR 36 was offered an anti-inflammatory on a cut-off borrowed from the wrist fracture page.
+const RENAL_RULE = "KIDNEY IMPAIRMENT: do not offer an NSAID or 'anti-inflammatory' by mouth or injection, whatever eGFR cut-off a source quotes for stable patients, above all with dehydration, infection, shock or a rising creatinine; name a kidney-safe pain relief instead. Give a drug dose only if the source line fits this kidney function; if it gives just the general rule, say the dose for this kidney function must be checked and do not print the general dose.";
 const KIND_ORDER = ["pregnancy", "breastfeeding", "age", "child", "older_adult", "renal", "liver", "copd", "asthma", "heart_failure", "shock", "anticoagulant", "allergy", "immunosuppression", "g6pd"];
 const KIND_LABEL = {
   pregnancy: "pregnant", breastfeeding: "breastfeeding", age: "age", child: "child", older_adult: "older adult (75+)",
@@ -1228,7 +1231,8 @@ export function buildPatientFitTail(modifiers, fitLines) {
   const who = mods.map((m) => m.label + (m.detail ? " (" + m.detail + ")" : "")).join(", ");
   const ageMod = mods.find((m) => m && m.kind === "age" && (m.ageText || m.label));
   const patientLine = (ageMod ? "\nPatient: " + String(ageMod.ageText || ageMod.label) : "") +
-    (mods.some((m) => m && m.kind === "g6pd" && m.detail === G6PD_UNKNOWN) ? "\n" + G6PD_UNKNOWN_RULE : "");
+    (mods.some((m) => m && m.kind === "g6pd" && m.detail === G6PD_UNKNOWN) ? "\n" + G6PD_UNKNOWN_RULE : "") +
+    (mods.some((m) => m && m.kind === "renal") ? "\n" + RENAL_RULE : "");
   return patientLine + "\nTHIS PATIENT: " + who + ". These source lines mention this kind of patient. A line about the same decision overrides the general rule; ignore a line about another drug or condition:" + (lines ? " " + lines + " " + EXCEPTION_TREATMENT_RULE : "") + "\nPATIENT-FIT RULE: " + PATIENT_FIT_RULE;
 }
 
