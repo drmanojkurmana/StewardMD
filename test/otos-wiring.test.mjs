@@ -103,3 +103,9 @@ test("every NMC 2024 ENT competency is taught by at least one lesson, and no les
   for (const f of readdirSync("otos/learn/lessons")) for (const c of J("otos/learn/lessons/" + f).competencies) { assert.ok(codes.includes(c), f + " " + c); taught[c] = 1; }
   assert.deepEqual(codes.filter((c) => !taught[c]), []);
 });
+test("no lesson reference is a placeholder", () => {
+  for (const f of readdirSync("otos/learn/lessons")) {
+    const s = J("otos/learn/lessons/" + f).sources; assert.ok(s.length > 0, f);
+    for (const x of s) assert.ok(!/\bverify\b|to be confirmed|\bTODO\b|Standard ENT clinical references|reference principles/i.test(x), f + ": " + x);
+  }
+});
