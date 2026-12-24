@@ -56,3 +56,11 @@
 `test/otos-hearing|vertigo|scope|wiring|mcq-deck.test.mjs`. Browser: `run-otos-app-ui`, `run-otos-hearing-ui`,
 `run-otos-labs-ui` (`LAB=vertigo|ear|scope`), CI `.github/workflows/otos-ui.yml`. `test/otos-3d-preview.html?k=ear|larynx|nose|patient`
 draws every finding on one sheet for a visual check.
+
+## Real pictures (2026-12-25)
+Owner: "get the images from public dataset that allows usage". `otos/real.json` + `otos/real/p###.webp`: 55 photographs, traces and scans for 44 cases,
+shown by the shared `specialty-real.js` button (written by the Neûron session, keep one version). Only CC BY or CC0, credit and source under each
+picture after the answer. Built by `tools/otos-real-pictures.py` from checked crops; it stops on NC, ND, SA or unknown licences.
+Public datasets without a stated licence (OtitisMediaKPJ, eardrum.zip, Ear imagery database) and non-commercial ones (BAGLS-VF) were NOT used.
+No good free picture yet: marginal perforation, bullous myringitis, wax, otitis externa, foreign body, exostoses, granulation, Schwartze sign,
+Ramsay Hunt, inferior turbinate, Little's area, septal haematoma, septal perforation, angiofibroma, SLN palsy, Reinke oedema, acute laryngitis.
