@@ -3,19 +3,18 @@
    The first open injects the engine and lab stylesheets and scripts, in order, all at one ?v= token, then the
    models listed in neuron/models.json (an ordered list: a shared core before the models that use it). neuron.js
    replaces window.NEURON with the real host, and the call that started the load goes through to it.
-   Owner only for now (PUBLIC below). Kill switch: localStorage smd_neuron = "0" or ?neuron=0 for this load. */
+   On for everyone (PUBLIC below, owner 2026-12-24). Kill switch: localStorage smd_neuron = "0" or ?neuron=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "nrn1";
+  var V = "nrn4";
   var CSS = ["specialty.css", "otos.css", "otos-labs.css", "neuron.css", "neuron-stroke.css", "neuron-eeg.css", "neuron-nerve.css", "neuron-bedside.css"]; // the shared lab parts are drawn by Otós styles; neuron.css sets the colours
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
     "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "neuron.js", "neuron-bank.js", "neuron-labs.js", "neuron-bedside.js", "neuron-lesion-art.js", "neuron-lesion.js", "neuron-stroke.js", "neuron-eeg.js", "neuron-nerve.js"];
   var BASE = G.SMD_NEURON_BASE || "/neuron/";
   var loading = null;
 
-  // Until the owner approves the check table (docs/neuron/check-lesion.md) only the owner's account sees Neûron.
-  // On that approval set PUBLIC to true, here and nowhere else: the home tile asks this function.
-  var PUBLIC = false;
+  // The owner opened Neûron to everyone on 2026-12-24. The one place to close it again: the home tile asks this function.
+  var PUBLIC = true;
   function enabled() {
     try {
       var q = (G.location.search.match(/[?&]neuron=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true";

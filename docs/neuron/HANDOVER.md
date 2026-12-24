@@ -20,7 +20,7 @@ Everything is `ai_drafted`. Each part had one AI medical review by an agent that
 
 ## Rules to keep
 
-1. The Stroke Lab stays locked (`locked` in `neuron-stroke.js`) until the owner approves it.
+1. Neûron is on for everyone (`PUBLIC` in `neuron-loader.js`, owner 2026-12-24). The Stroke Lab stays locked (`locked` in `neuron-stroke.js`) until the owner approves it.
 2. No patient scan, name or ID in this repository. Strokes use written CT reports until scans are approved and hosted elsewhere.
 3. Doses: only the lines the owner approved, all from `kb/clinical-protocols/acute-ischaemic-stroke.json` and `intracerebral-haemorrhage.json`. `test/neuron-wiring.test.mjs` lists them. Everything else names the drug without a dose.
 4. The labs never take a real patient's file, NIHSS practice is not certification, and brain death is never judged from a trace.

@@ -2,7 +2,7 @@
 
 Generated from neuron/lesion/truth.json. The clinical picture of every lesion, for the clinical reviewer. The test test/neuron-lesion.test.mjs compares each row with the model finding by finding; a sign that is not listed must be normal.
 
-Status: AI draft, waiting for approval by the owner (he alone checks the medicine). The table was written after the model had been run once, by the same author, so it is a cross-check and not a blind second opinion.
+Status: AI draft. The owner opened Neûron to everyone on 2026-12-24; no row-by-row clinical review is recorded yet. The table was written after the model had been run once, by the same author, so it is a cross-check and not a blind second opinion.
 
 | No. | Place | Side of the lesion | Time | What the patient shows |
 |---|---|---|---|---|
