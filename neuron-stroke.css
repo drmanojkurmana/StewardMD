@@ -1,0 +1,46 @@
+/* Neûron Stroke Lab. Neûron tokens only (neuron.css), no glow or gradient. */
+.nrn-root .ns-lines { margin: 28px 0 0; padding: 12px 0 0; border-top: 1px solid var(--sp-line); font-size: 13px; line-height: 1.5; color: var(--sp-mut); max-width: 64ch; }
+.nrn-root .ns-lines p { margin: 0; } .nrn-root .ns-lines p + p { margin-top: 4px; }
+.nrn-root .ns-wrap .nl-one > .ol-go { width: 100%; }
+/* The app shrinks the whole page to 0.9 on the smallest phones, so 50px here is a 44px target there. */
+.nrn-root .ns-wrap .sp-btn, .nrn-root .ns-wrap .ol-opt, .nrn-root .ns-wrap summary { min-height: 50px; }
+.nrn-root .ns-wrap [data-focus], .nrn-root.sp-root .ns-wrap [tabindex][data-focus]:focus-visible { outline: none; box-shadow: none; }
+.nrn-root .ns-h { font-size: 24px; font-weight: 680; letter-spacing: -.015em; line-height: 1.2; margin: 12px 0 0; }
+.nrn-root .ns-kick { font-size: 14px; color: var(--sp-mut); margin: 20px 0 0; } .nrn-root .ns-kick + .ol-q { margin-top: 4px; }
+/* ---------- story ---------- */
+.nrn-root .ns-story { margin-top: 12px; }
+.nrn-root .ns-since { margin: 20px 0 0; padding: 12px 0; border-top: 1px solid var(--sp-line); border-bottom: 1px solid var(--sp-line); }
+.nrn-root .ns-since b { display: block; font-size: 32px; font-weight: 680; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.nrn-root .ns-since > span { font-size: 15px; font-weight: 600; } .nrn-root .ns-since p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--sp-mut); }
+.nrn-root .ns-vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 0; }
+.nrn-root .ns-vitals dt { font-size: 13px; color: var(--sp-mut); } .nrn-root .ns-vitals dd { margin: 2px 0 0; font-size: 19px; font-weight: 620; font-variant-numeric: tabular-nums; } .nrn-root .ns-vitals dd span { font-size: 13px; font-weight: 400; color: var(--sp-mut); }
+/* ---------- one NIHSS item ---------- */
+.nrn-root .ns-prog { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--sp-mut); font-variant-numeric: tabular-nums; margin-top: 8px; } .nrn-root .ns-prog > span:first-child { flex: 0 0 auto; }
+.nrn-root .ns-bar { flex: 1 1 auto; height: 4px; border-radius: 2px; background: var(--sp-s3); overflow: hidden; } .nrn-root .ns-bar i { display: block; height: 100%; background: var(--sp-acc); transform-origin: 0 50%; }
+.nrn-root .ns-pic { margin: 12px auto 0; max-width: 360px; } .nrn-root .ns-pic.whole { max-width: 250px; } .nrn-root .ns-pic.small { max-width: 170px; } .nrn-root .ns-pic.small .nl-face { border-radius: 16px; background: var(--sp-s1); }
+.nrn-root .ns-pat { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--sp-s1); }
+.nrn-root .ns-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px auto 0; max-width: 400px; } .nrn-root .ns-frames.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 480px; }
+.nrn-root .ns-frames figure { margin: 0; } .nrn-root .ns-frames .nl-face { border-radius: 12px; background: var(--sp-s1); } .nrn-root .ns-frames figcaption { font-size: 12px; line-height: 1.3; color: var(--sp-mut); text-align: center; margin-top: 6px; }
+.ns-pat path { stroke-linejoin: round; stroke-linecap: round; }
+.ns-pat .ns-frame { fill: var(--sp-s3); stroke: var(--sp-mut); stroke-width: 1; } .ns-pat .ns-bed { fill: var(--sp-s2); stroke: var(--sp-line); stroke-width: 1.5; } .ns-pat .ns-pillow { fill: var(--sp-s3); stroke: var(--sp-line); stroke-width: 1.5; }
+.ns-pat .ns-skin { fill: var(--n-skin); stroke: var(--n-line); stroke-width: 1.3; } .ns-pat .ns-fo { fill: none; stroke: var(--n-line); stroke-width: 6; } .ns-pat .ns-fi { fill: none; stroke: var(--n-skin); stroke-width: 3.8; } .ns-pat .ns-toe { fill: none; stroke: var(--n-line); stroke-width: 1.2; }
+.ns-pat .ns-shirt { fill: var(--n-gm2); stroke: var(--n-line); stroke-width: 1.3; } .ns-pat .ns-trou { fill: var(--n-wm); stroke: var(--n-line); stroke-width: 1.3; } .ns-pat .ns-fold { fill: none; stroke: var(--n-line); stroke-width: 1.2; opacity: .7; }
+.ns-pat .ns-shadow { fill: var(--n-ink); opacity: .35; } .ns-pat .ns-rl { fill: var(--sp-text); font: 650 14px var(--sp-font, system-ui), sans-serif; text-anchor: middle; }
+.ns-pat .ns-pin { fill: none; stroke: var(--sp-text); stroke-width: 2.4; } .ns-pat .ns-wave, .ns-pat .ns-path { fill: none; stroke: var(--sp-text); stroke-width: 2.4; } .ns-pat .ns-dot { fill: var(--sp-text); }
+.ns-pat .ns-hand { fill: var(--n-skin2); stroke: var(--n-line); stroke-width: 1.3; }
+.nrn-root .ns-count { display: flex; align-items: center; gap: 12px; margin: 8px auto 0; max-width: 360px; min-height: 44px; } .nrn-root .ns-secs { flex: 0 0 auto; font-size: 15px; font-weight: 620; font-variant-numeric: tabular-nums; } .nrn-root .ns-count .sp-btn { padding: 0 16px; font-size: 15px; }
+.nrn-root .ns-obs { margin-top: 12px; } .nrn-root .ns-obs b { display: block; font-size: 13px; font-weight: 650; color: var(--sp-mut); margin-bottom: 2px; } .nrn-root .ns-obs p { margin: 0; max-width: 60ch; }
+.nrn-root .ns-do { font-size: 15px; line-height: 1.5; } .nrn-root .ns-see { margin-top: 12px; font-size: 18px; line-height: 1.45; } .nrn-root .ns-see blockquote { margin: 4px 0 8px; font-size: 20px; line-height: 1.4; }
+.nrn-root .ns-tab { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 16px; line-height: 1.35; } .nrn-root .ns-tab th { font-size: 14px; font-weight: 500; color: var(--sp-mut); text-align: left; } .nrn-root .ns-tab th, .nrn-root .ns-tab td { padding: 8px 8px 8px 0; vertical-align: top; } .nrn-root .ns-tab tbody tr { border-top: 1px solid var(--sp-s2); } .nrn-root .ns-tab td { width: 34%; font-weight: 600; }
+.nrn-root .ns-levels .ol-opt { flex-direction: row; align-items: baseline; gap: 14px; padding: 11px 16px; font-size: 16px; font-weight: 600; line-height: 1.35; } .nrn-root .ns-levels [aria-pressed="true"] { border-color: var(--sp-acc); background: var(--sp-acc-soft); }
+.nrn-root .ns-n { flex: 0 0 12px; font-size: 18px; font-weight: 700; color: var(--sp-link); font-variant-numeric: tabular-nums; } .nrn-root .ns-prev { margin-top: 12px; }
+/* ---------- result, CT, clock, answer ---------- */
+.nrn-root .ns-tot { display: flex; gap: 40px; margin: 12px 0 0; } .nrn-root .ns-tot dt { font-size: 14px; color: var(--sp-mut); } .nrn-root .ns-tot dd { margin: 0; font-size: 48px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.nrn-root .ns-rows { width: 100%; border-collapse: collapse; margin-top: 16px; } .nrn-root .ns-rows th, .nrn-root .ns-rows td { padding: 9px 0; vertical-align: top; } .nrn-root .ns-rows th { text-align: left; font-size: 16px; font-weight: 600; line-height: 1.35; padding-right: 12px; } .nrn-root .ns-rows th > span { display: block; font-size: 14px; font-weight: 400; color: var(--sp-mut); margin-top: 2px; }
+.nrn-root .ns-rows td, .nrn-root .ns-rows thead th + th { width: 64px; text-align: center; padding-right: 0; } .nrn-root .ns-rows td { font-size: 20px; font-weight: 680; font-variant-numeric: tabular-nums; } .nrn-root .ns-rows thead th { font-size: 13px; color: var(--sp-mut); vertical-align: bottom; } .nrn-root .ns-rows tbody tr { border-top: 1px solid var(--sp-s2); }
+.nrn-root .ns-rows .grp th { font-size: 14px; padding: 18px 0 8px; } .nrn-root .ns-rows .grp svg { width: 18px; height: 18px; margin-right: 6px; vertical-align: -4px; } .nrn-root .ns-rows .no .grp th, .nrn-root .ns-rows .no .you { color: var(--sp-bad); } .nrn-root .ns-rows .ok .grp th { color: var(--sp-ok); } .nrn-root .ns-rows .ok tr:not(.grp) th, .nrn-root .ns-rows .ok td { font-weight: 500; }
+.nrn-root .ns-scanline { color: var(--sp-mut); } .nrn-root .ns-report { margin: 0; padding: 16px; border-radius: 14px; background: var(--sp-s1); font-size: 16px; line-height: 1.6; white-space: pre-wrap; }
+.nrn-root .ns-clock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--sp-line); } .nrn-root .ns-clock dt { font-size: 13px; color: var(--sp-mut); } .nrn-root .ns-clock dd { margin: 2px 0 0; font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.nrn-root .ns-place { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.3; } .nrn-root .ns-wrap .nl-one > .sp-h2 + .ol-p { margin-top: 0; }
+@media (min-width: 760px) { .nrn-root .ns-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; } .nrn-root .ns-pic.whole { max-width: 340px; } .nrn-root .ns-pic.small { max-width: 240px; } .nrn-root .ns-wrap .nl-one + .ns-lines { max-width: 560px; margin-left: auto; margin-right: auto; } }
+.nrn-root .ns-wrap .ol-btns .sp-btn { flex: 1 1 auto; }

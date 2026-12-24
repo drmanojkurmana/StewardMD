@@ -33,7 +33,7 @@ export function drillIds(host = "tokos") {
 if (import.meta.url === `file://${process.argv[1]}`) {
   let bad = 0;
   const hi = process.argv.indexOf("--host"), host = hi > 0 ? process.argv[hi + 1] : "tokos";
-  if (!/^(tokos|narke|otos)$/.test(host)) { console.error("unknown host " + host); process.exit(2); }
+  if (!/^(tokos|narke|otos|neuron)$/.test(host)) { console.error("unknown host " + host); process.exit(2); }
   if (host !== "tokos") { mkdirSync(ROOT + host + "-models", { recursive: true }); copyFileSync(ROOT + "tokos-models/drill-core.js", ROOT + host + "-models/drill-core.js"); }
   for (const id of drillIds(host)) {
     const data = JSON.parse(readFileSync(`${ROOT}${host}/drill/${id}.json`, "utf8"));
