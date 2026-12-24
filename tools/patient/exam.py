@@ -354,7 +354,20 @@ def fine(h):
     for p in h.data.polygons:
         p.use_smooth = True
 
+# Skin well inside the shorts is never seen, and would poke through them at the bent hip.
+lw = [(O['legs'].matrix_world @ v.co) for v in O['legs'].data.vertices]
+lo, hi = min(p.z for p in lw) + 0.045, max(p.z for p in lw) - 0.035
+bm = bmesh.new()
+bm.from_mesh(body.data)
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if lo < (body.matrix_world @ v.co).z < hi and abs((body.matrix_world @ v.co).x) < 0.2], context='VERTS')
+bm.to_mesh(body.data)
+bm.free()
+
 fine(body)
+if not keep_hair:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from crop import crop
+    crop(body, O['eyes'])
 
 # Scale images to keep final meshopt GLB comfortably under 2.6 MB.
 for im in bpy.data.images:

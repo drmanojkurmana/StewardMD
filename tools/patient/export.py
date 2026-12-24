@@ -1,4 +1,4 @@
-# Bakes the person into a small GLB: one body, separate eyes, ARKit face shapes, skeleton. -- out.glb [texsize]
+# Bakes the person into a small GLB: one body, separate eyes, ARKit face shapes, skeleton. -- out.glb [texsize] [skin.png] [clothes prefix] [hair: keep the hair mesh]
 import bpy,bmesh,os,sys,numpy as np
 a=sys.argv[sys.argv.index('--')+1:]; O=bpy.data.objects; out=a[0]; size=int(a[1]) if len(a)>1 else 1024
 ctx=bpy.context
@@ -6,7 +6,7 @@ if len(a)>2: # painted skin: brows and cropped hair are in the texture, so their
     im=bpy.data.images.load(a[2]); im.name='skin2'; im.pack()
     for n in O['body'].active_material.node_tree.nodes:
         if n.type=='TEX_IMAGE': n.image=im
-    for n in (('brow',) if len(a)>3 else ('hair','brow')): bpy.data.objects.remove(O[n],do_unlink=True) # a 4th word keeps the hair
+    for n in (('brow',) if len(a)>4 else ('hair','brow')): bpy.data.objects.remove(O[n],do_unlink=True) 
 def cos(kb): n=np.empty(len(kb.data)*3); kb.data.foreach_get('co',n); return n
 KEEP=[]
 for n in ('teeth','tongue'):
@@ -68,8 +68,13 @@ def fine(h): # one round of real surface smoothing, keeping every face shape
     m=h.modifiers.new('Armature','ARMATURE'); m.object=rig
     for p in h.data.polygons: p.use_smooth=True
 fine(O['body'])
+if len(a)>3: # painted cotton
+    for n in ('top','legs'):
+        m=O[n].active_material; b=[x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED'][0]; i=m.node_tree.nodes.new('ShaderNodeTexImage'); i.image=bpy.data.images.load(f'{a[3]}-{n}.png'); i.image.name='cloth_'+n; m.node_tree.links.new(i.outputs[0],b.inputs['Base Color'])
+if len(a)==4: sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from crop import crop; crop(O['body'],O['eyes'])
 for im in bpy.data.images:
-    if im.size[0]>(size if im.name=='skin2' else 512): k=size if im.name=='skin2' else 512; im.scale(k,int(k*im.size[1]/im.size[0]))
+    k=size if im.name=='skin2' else 1536 if im.name.startswith('cloth_') else 512
+    if im.size[0]>k: im.scale(k,int(k*im.size[1]/im.size[0]))
 for o in O: o.select_set(o.type in('MESH','ARMATURE'))
 print('FACE',KEEP,[(o.name,len(o.data.vertices)) for o in O if o.type=='MESH'])
 bpy.ops.export_scene.gltf(filepath=out,export_format='GLB',use_selection=True,export_image_format='WEBP',export_image_quality=82,export_skins=True,export_morph=True,export_morph_normal=False,export_try_sparse_sk=True,export_animations=False,export_def_bones=False,export_influence_nb=4,export_yup=True,export_extras=False,export_apply=False)
