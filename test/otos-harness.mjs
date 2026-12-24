@@ -1,4 +1,4 @@
-/* Shared headless Chrome harness for the Otós UI tests: serves this checkout, opens the real app at a given size and
+/* Shared headless Chrome harness for the Otós and Neûron UI tests (host picks which; Otós by default): serves this checkout, opens the real app at a given size and
    exposes ev / until / shot. PORT and CHROME_PORT keep parallel sessions apart. */
 import { spawn } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -6,7 +6,8 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
-export async function start(name, ports) {
+const OTOS = { id: "smdOtos", G: "OTOS", key: "smd_otos_prefs", files: /\/otos|specialty-/ };
+export async function start(name, ports, H = OTOS) {
   const PORT = +(process.env.PORT || ports[0]), CP = +(process.env.CHROME_PORT || ports[1]), BASE = `http://localhost:${PORT}/`;
   const dir = (process.env.CLAUDE_JOB_DIR ? process.env.CLAUDE_JOB_DIR + "/tmp" : process.env.TMPDIR || "/tmp") + "/" + name + "-chrome-" + CP;
   rmSync(dir, { recursive: true, force: true });
@@ -22,7 +23,7 @@ export async function start(name, ports) {
     const m = JSON.parse(e.data);
     if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); }
     if (m.method === "Network.requestWillBeSent") reqs.push(m.params.request.url);
-    if (m.method === "Runtime.exceptionThrown") { const d = m.params.exceptionDetails, t = (d.exception && d.exception.description) || d.text; if (/\/otos|specialty-/.test(JSON.stringify(d))) errors.push(t); }
+    if (m.method === "Runtime.exceptionThrown") { const d = m.params.exceptionDetails, t = (d.exception && d.exception.description) || d.text; if (H.files.test(JSON.stringify(d))) errors.push(t); }
     if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") { const t = m.params.args.map((a) => a.value || a.description || "").join(" "); if (/THREE|otos|shader/i.test(t)) errors.push(t.slice(0, 600)); }
   };
   const { result: { targetId } } = await call("Target.createTarget", { url: "about:blank" });
@@ -37,17 +38,17 @@ export async function start(name, ports) {
   let fails = 0; const ok = (c, m) => { console.log((c ? "✅ " : "❌ ") + m); if (!c) fails++; return !!c; };
   // Opens the app, then Otós, past the first-run question and on the Labs tab.
   const app = async (q = "") => {
-    await call("Page.navigate", { url: BASE + q }); await until(`return !!(window.OTOS && window.SMD_showHome);`, 40000);
+    await call("Page.navigate", { url: BASE + q }); await until(`return !!(window.${H.G} && window.SMD_showHome);`, 40000);
     await ev(`["introPoster","splash","accountGate","introOverlay","smdBootSplash"].forEach(function(k){var e=document.getElementById(k); if(e) e.remove();}); SMD_showHome(); return 1;`);
   };
   const theme = (dark) => ev(`document.body.classList.toggle("dark", ${!!dark}); document.body.classList.toggle("v3-dark", ${!!dark}); return 1;`);
   const labs = async () => {
-    await ev(`localStorage.setItem("smd_otos_prefs", JSON.stringify(Object.assign({v:1,lang:"en",level:"mbbs"}, JSON.parse(localStorage.getItem("smd_otos_prefs")||"{}"), {tab:"clinic"}))); OTOS.open(); return 1;`);
-    return until(`return !!document.querySelector("#smdOtos .ol-lab");`, 25000);
+    await ev(`localStorage.setItem("${H.key}", JSON.stringify(Object.assign({v:1,lang:"en",level:"mbbs"}, JSON.parse(localStorage.getItem("${H.key}")||"{}"), {tab:"clinic"}))); ${H.G}.open(); return 1;`);
+    return until(`return !!document.querySelector("#${H.id} .ol-lab");`, 25000);
   };
-  const tap = (sel) => ev(`var e=document.querySelector(${JSON.stringify("#smdOtos " + sel)}); if(!e) return "none"; e.click(); return true;`);
-  const text = () => ev(`return document.getElementById("smdOtos").innerText;`);
-  const wide = () => ev(`var r=document.getElementById("smdOtos"), w=r.getBoundingClientRect().right, bad=[]; r.querySelectorAll(".sp-scroll *").forEach(function(e){ if(e.closest(".ol-seg")||e.closest("svg")) return; var b=e.getBoundingClientRect(); if(b.width && b.right>w+1.5) bad.push((e.className&&e.className.baseVal==null?e.className:e.tagName)+" "+Math.round(b.right)); }); return bad.slice(0,4).join("; ");`);
+  const tap = (sel) => ev(`var e=document.querySelector(${JSON.stringify("#" + H.id + " " + sel)}); if(!e) return "none"; e.click(); return true;`);
+  const text = () => ev(`return document.getElementById("${H.id}").innerText;`);
+  const wide = () => ev(`var r=document.getElementById("${H.id}"), w=r.getBoundingClientRect().right, bad=[]; r.querySelectorAll(".sp-scroll *").forEach(function(e){ if(e.closest(".ol-seg,.nl-film")||e.closest("svg")) return; var b=e.getBoundingClientRect(); if(b.width && b.right>w+1.5) bad.push((e.className&&e.className.baseVal==null?e.className:e.tagName)+" "+Math.round(b.right)); }); return bad.slice(0,4).join("; ");`);
   const end = async () => { try { ws.close(); } catch {} chrome.kill(); serve.kill(); await sleep(200); console.log(fails ? `\n${fails} FAILED` : "\nALL GREEN"); process.exit(fails ? 1 : 0); };
   return { call, ev, until, size, media, shot, ok, app, theme, labs, tap, text, wide, end, sleep, errors, reqs, BASE };
 }

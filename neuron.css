@@ -1,0 +1,74 @@
+/* Neûron: the neurology module on the specialty engine. It loads otos.css and otos-labs.css for the shared lab parts and
+   sets its own colours here. Scene: a Golgi-stained slide under a warm lamp: amber ground, ink-dark cells. One accent,
+   the amber; coral marks a lesion or a lost sign and means nothing else. */
+.nrn-root {
+  --ot-bg: #13100a; --ot-s1: #1d1810; --ot-s2: #292217; --ot-s3: #382f20; --ot-line: #40361f;
+  --ot-text: #f5eedf; --ot-mut: #b9ab90; --ot-ok: #7fcf96; --ot-bad: #ff8a75; --ot-warn: #f0b860;
+  --ot-acc: #e9b04a; --ot-on-acc: #241700; --ot-soft: rgba(233, 176, 74, .13); --ot-plate: #0c0a06;
+  --sp-link: #f0c36c; --sp-link-line: rgba(240, 195, 108, .45); --sp-pri-hover: #f2bd5d; --sp-on-ok: #06210e;
+  --n-wm: #6d4f1f; --n-gm: #d9bd85; --n-gm2: #c3a265; --n-ink: #1c1408; --n-vent: #15110a; --n-nerve: #f0cf83; --n-bone: #4a3f2b; --n-les: #ff6f5c;
+  --n-skin: #d9b392; --n-skin2: #c39a78; --n-hair: #2b2117; --n-line: #4c3524; --n-shirt: #3d3524;
+}
+body:not(.dark):not(.v3-dark) .nrn-root {
+  --ot-bg: #fdfbf6; --ot-s1: #f6f0e3; --ot-s2: #ece3d0; --ot-s3: #dfd2b8; --ot-line: #ddd0b6;
+  --ot-text: #221a0d; --ot-mut: #6a5b41; --ot-ok: #1d6b3a; --ot-bad: #b3301e; --ot-warn: #875300;
+  --ot-acc: #855400; --ot-on-acc: #fff; --ot-soft: rgba(133, 84, 0, .09); --ot-plate: #efe5d0;
+  --sp-link: #7a4d00; --sp-link-line: rgba(122, 77, 0, .4); --sp-pri-hover: #6d4500; --sp-tile-bg: #ece3d0; --sp-tile-fg: #855400; --sp-on-ok: #fff;
+  --n-wm: #a57a35; --n-gm: #f4e4c1; --n-gm2: #dcc18a; --n-ink: #3a2a10; --n-vent: #fffaf0; --n-nerve: #8a5f14; --n-bone: #e2d5ba; --n-les: #d63c28;
+  --n-skin: #ecc9ab; --n-skin2: #d6ab88; --n-hair: #4a3828; --n-line: #6b4a33; --n-shirt: #d8cdb6;
+}
+/* ---------- sections ---------- */
+.nrn-root .nl-sec, .nrn-root .nl-face, .nrn-root .nl-fields { display: block; width: 100%; height: auto; }
+.nl-sec path, .nl-sec ellipse, .nl-face path { stroke-linejoin: round; stroke-linecap: round; }
+.nl-sec .wm { fill: var(--n-wm); } .nl-sec .gm { fill: var(--n-gm); stroke: var(--n-ink); stroke-width: .8; } .nl-sec .gm-line { fill: none; stroke: var(--n-gm); stroke-width: 9; }
+.nl-sec .stem { fill: var(--n-wm); stroke: var(--n-ink); stroke-width: 1.2; opacity: .8; } .nl-sec .cbl { fill: var(--n-gm2); stroke: var(--n-ink); stroke-width: 1.2; } .nl-sec .verm { fill: var(--n-gm); stroke: var(--n-ink); stroke-width: 1; }
+.nl-sec .sul { fill: none; stroke: var(--n-ink); stroke-width: 2.4; } .nl-sec .fol { fill: none; stroke: var(--n-ink); stroke-width: 1; opacity: .55; }
+.nl-sec .vent { fill: var(--n-vent); stroke: var(--n-ink); stroke-width: 1; } .nl-sec .cap { fill: none; stroke: var(--n-ink); stroke-width: 1; stroke-dasharray: 2 4; opacity: .5; }
+.nl-sec .ped { fill: var(--n-ink); opacity: .5; } .nl-sec .tractd { fill: var(--n-ink); opacity: .42; } .nl-sec .sn { fill: var(--n-ink); opacity: .8; } .nl-sec .oli { fill: var(--n-gm); stroke: var(--n-ink); stroke-width: .8; }
+.nl-sec .nv, .nl-sec .nv2 { fill: none; stroke: var(--n-nerve); stroke-width: 2.4; } .nl-sec .nv2 { stroke-width: 3; }
+.nl-sec .eye-w { fill: var(--n-gm); stroke: var(--n-ink); stroke-width: 1; } .nl-sec .eye-i { fill: var(--n-ink); opacity: .55; } .nl-sec .ret { fill: none; stroke: var(--n-les); stroke-width: 0; }
+.nl-sec .tract { fill: none; stroke: var(--n-nerve); stroke-width: 10; } .nl-sec .chi { fill: var(--n-nerve); } .nl-sec .rad { fill: none; stroke: var(--n-nerve); stroke-width: 5; opacity: .75; }
+.nl-sec .bone { fill: var(--n-bone); stroke: var(--n-ink); stroke-width: 1; } .nl-sec .brk { fill: none; stroke: var(--ot-mut); stroke-width: 1.5; } .nl-sec .rootl { fill: none; stroke: var(--n-nerve); stroke-width: 4.5; } .nl-sec .root { fill: none; stroke: var(--n-nerve); stroke-width: 5; } .nl-sec .nerve { fill: none; stroke: var(--n-nerve); stroke-width: 6; }
+.nl-sec text { fill: var(--ot-text); font: 600 11px var(--sp-font, system-ui), sans-serif; text-anchor: middle; } .nl-sec .rl { font-size: 14px; fill: var(--ot-mut); } .nl-sec .rl.s { text-anchor: start; } .nl-sec .rl.e { text-anchor: end; } .nl-sec .nm { font-size: 11px; font-weight: 500; fill: var(--ot-mut); } .nl-sec .nm.s { text-anchor: start; } .nl-sec .nm.e { text-anchor: end; }
+.nl-sec .hit { fill: transparent; stroke: transparent; cursor: pointer; } .nl-sec .hit.s { fill: none; pointer-events: stroke; }
+.nl-sec .zo { fill: var(--n-les); fill-opacity: .78; stroke: var(--n-les); stroke-width: 1.6; } .nl-sec .zo.s { fill: none; stroke-opacity: .85; }
+.nl-sec .zt { fill: none; stroke: var(--ot-ok); stroke-width: 3; } .nl-sec .zt.s { stroke-opacity: .55; }
+/* ---------- the face ---------- */
+.nl-face .skin, .nl-face .ear { fill: var(--n-skin); stroke: var(--n-line); stroke-width: 1.4; } .nl-face .neck { fill: var(--n-skin2); stroke: var(--n-line); stroke-width: 1.2; } .nl-face .sh { fill: var(--n-shirt); }
+.nl-face .hair { fill: var(--n-hair); } .nl-face .brow { fill: none; stroke: var(--n-hair); stroke-width: 5; } .nl-face .wr, .nl-face .fold, .nl-face .nose { fill: none; stroke: var(--n-line); stroke-width: 1.6; opacity: .7; }
+.nl-face .wh { fill: #fffaf3; } .nl-face .iris { fill: #5b3b1d; } .nl-face .pup { fill: #0b0705; } .nl-face .gl { fill: #fff; } .nl-face .lash { fill: none; stroke: #2b1b10; stroke-width: 2.2; } .nl-face .lidc { fill: var(--n-skin2); }
+.nl-face .lip { fill: none; stroke: #97503f; stroke-width: 4; } .nl-face .mouth { fill: #4a1a17; stroke: #97503f; stroke-width: 3; } .nl-face .teeth { fill: #fff7ea; } .nl-face .tong { fill: #d5776d; stroke: #8f4038; stroke-width: 1; } .nl-face .tl { fill: none; stroke: #a9544b; stroke-width: 1.2; }
+.nl-face .pal { fill: none; stroke: #e39a8d; stroke-width: 4; } .nl-face .uv { fill: #e39a8d; }
+/* ---------- fields ---------- */
+.nl-fields .fo { fill: #fff6e0; stroke: var(--ot-mut); stroke-width: 1.5; } .nl-fields .fl { fill: #17120a; } .nl-fields .fs { fill: #fff6e0; } .nl-fields .fx { stroke: var(--ot-mut); stroke-width: .7; } .nl-fields .fd { fill: var(--n-les); } .nl-fields text { fill: var(--ot-text); font: 500 12px system-ui, sans-serif; text-anchor: middle; }
+/* ---------- the Lesion Lab ---------- */
+.nrn-root .ol-thumb .nl-sec { width: 100%; height: 100%; } .nrn-root .ol-thumb { color: var(--sp-mut); }
+.nrn-root .ol-lab[aria-disabled] { cursor: default; } .nrn-root .ol-lab[aria-disabled]:active { transform: none; } .nrn-root .ol-lab[aria-disabled] .ol-lab-b > b { color: var(--sp-mut); }
+.nrn-root .nl-make { width: 100%; display: flex; align-items: center; gap: 16px; margin: 20px 0 8px; padding: 12px; border: 0; border-radius: 16px; background: var(--sp-acc-soft); text-align: left; transition: transform 140ms var(--ot-ease); }
+.nrn-root .nl-make:active { transform: scale(.985); } .nrn-root .nl-make > svg { flex: 0 0 72px; width: 72px; height: 72px; } .nrn-root .nl-make > span:not(.sp-chev) { flex: 1 1 auto; display: grid; gap: 4px; } .nrn-root .nl-make b { font-size: 18px; font-weight: 650; } .nrn-root .nl-make span span { font-size: 14px; line-height: 1.4; color: var(--sp-mut); }
+.nrn-root .nl-film { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 12px -16px 0; padding: 0 16px; } .nrn-root .nl-film::-webkit-scrollbar { display: none; }
+.nrn-root .nl-film button { flex: 0 0 76px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px; border: 0; border-radius: 14px; background: none; color: var(--sp-mut); } .nrn-root .nl-film svg { width: 48px; height: 48px; opacity: .62; }
+.nrn-root .nl-film span { font-size: 12px; line-height: 1.2; text-align: center; } .nrn-root .nl-film [aria-pressed="true"] { background: var(--sp-s2); color: var(--sp-text); } .nrn-root .nl-film [aria-pressed="true"] svg { opacity: 1; }
+.nrn-root .nl-pic { max-width: 380px; margin: 12px auto 0; } .nrn-root .nl-pic.eyes { margin-bottom: 12px; } .nrn-root .nl-pic.eyes .nl-face { border-radius: 14px; } .nrn-root .nl-pic.eyes, .nrn-root .nl-pic.sec { max-width: 420px; }
+.nrn-root .nl-pic.nerve { position: relative; max-width: 230px; } .nrn-root .nl-pic.nerve canvas { display: block; width: 100%; } .nrn-root .nl-pic.nerve svg { position: absolute; inset: 0; height: 100%; } .nl-sec .nerve + .hit { cursor: pointer; } .nrn-root .nl-pic.nerve .nerve { stroke-width: 7; opacity: .95; } .nrn-root .nl-pic.nerve .zo { stroke-width: 15px; } .nrn-root .nl-pic.nerve .zt { stroke-width: 17px; }
+.nrn-root .nl-side { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; } .nrn-root .nl-side > span { flex: 0 0 auto; font-size: 14px; color: var(--sp-mut); max-width: 40%; } .nrn-root .nl-side .ol-seg { flex: 1 1 auto; width: auto; }
+.nrn-root .nl-places { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; } .nrn-root .nl-places button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--sp-line); border-radius: 12px; background: none; font-size: 15px; text-align: left; transition: border-color 160ms ease, background-color 160ms ease; }
+.nrn-root .nl-places [aria-pressed="true"] { border-color: var(--n-les); background: color-mix(in srgb, var(--n-les) 14%, transparent); }
+.nrn-root .nl-name { font-size: 20px; font-weight: 650; letter-spacing: -.01em; margin: 24px 0 0; } .nrn-root .nl-words { margin: 8px 0 0; padding: 0; list-style: none; } .nrn-root .nl-words li { padding: 8px 0; font-size: 16px; line-height: 1.45; border-top: 1px solid var(--sp-s2); } .nrn-root .nl-words li:first-child { border-top: 0; } .nrn-root .nl-norm { color: var(--sp-mut); font-size: 16px; margin: 12px 0 0; }
+.nrn-root .nl-exam { margin-top: 20px; } .nrn-root .nl-panel { padding-top: 4px; } .nrn-root .nl-panel > .ol-seg { margin-top: 12px; } .nrn-root .nl-lift { margin-top: 8px; width: 100%; }
+.nrn-root .nl-say { font-size: 20px; line-height: 1.45; margin: 24px 0 12px; text-wrap: balance; } .nrn-root .nl-h3 { font-size: 13px; font-weight: 650; color: var(--sp-mut); margin: 24px 0 4px; } .nrn-root .nl-h3 + .ol-p { margin-top: 0; font-size: 16px; } .nrn-root .nl-fields { max-width: 300px; margin: 8px auto 0; }
+.nrn-root .nl-det { margin-top: 12px; } .nrn-root .nl-det summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; font-size: 15px; cursor: pointer; color: var(--sp-link); }
+.nrn-root .nl-pow { width: 100%; max-width: 460px; margin: 16px auto 0; border-collapse: collapse; } .nrn-root .nl-pow caption { font-size: 13px; color: var(--sp-mut); text-align: left; padding-bottom: 4px; } .nrn-root .nl-pow td, .nrn-root .nl-pow th { padding: 7px 4px; font-size: 15px; font-weight: 400; text-align: center; vertical-align: middle; } .nrn-root .nl-pow thead th { font-size: 13px; font-weight: 650; } .nrn-root .nl-pow tbody tr:not(.grp) { border-top: 1px solid var(--sp-s2); } .nrn-root .nl-pow td { width: 84px; }
+.nrn-root .nl-pow .grp th { font-size: 13px; font-weight: 650; color: var(--sp-mut); padding-top: 14px; } .nrn-root .nl-g { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; } .nrn-root .weak .nl-g { color: var(--n-les); } .nrn-root .nl-pips { display: inline-flex; gap: 2px; margin-left: 8px; vertical-align: middle; } .nrn-root .nl-pips i { width: 5px; height: 14px; border-radius: 2px; background: var(--sp-s3); } .nrn-root .nl-pips .on { background: var(--sp-mut); } .nrn-root .weak .on { background: var(--n-les); }
+.nrn-root .nl-bodies { display: flex; justify-content: center; gap: 8px; margin: 16px auto 0; max-width: 420px; } .nrn-root .nl-bodies figure { flex: 1 1 0; min-width: 0; margin: 0; } .nrn-root .nl-bodies canvas { display: block; width: 100%; } .nrn-root .nl-bodies figcaption { display: flex; justify-content: space-between; font-size: 12px; color: var(--sp-mut); padding: 6px 8px 0; } .nrn-root .nl-bodies b { color: var(--sp-text); font-weight: 600; }
+.nrn-root .nl-key { font-size: 13px; line-height: 1.45; color: var(--sp-mut); text-align: center; margin: 12px 0 0; }
+.nrn-root .nl-jerk { position: relative; max-width: 220px; margin: 20px auto 0; } .nrn-root .nl-jerk canvas { display: block; width: 100%; } .nrn-root .nl-chip { position: absolute; transform: translate(-50%, -50%); min-width: 30px; height: 26px; padding: 0 5px; border-radius: 8px; display: grid; place-items: center; background: var(--sp-bg); border: 1px solid var(--sp-line); font-size: 14px; font-weight: 700; } .nrn-root .nl-chip.bad { color: var(--n-les); border-color: var(--n-les); }
+.nrn-root .nl-rl { position: absolute; top: 0; font-size: 13px; color: var(--sp-mut); } .nrn-root .nl-rl.r { left: 0; } .nrn-root .nl-rl.l { right: 0; }
+.nrn-root .nl-res { font-size: 24px; font-weight: 680; letter-spacing: -.015em; margin: 12px 0 0; outline: none; } .nrn-root .nl-res:focus-visible { outline: none; box-shadow: none; } .nrn-root .nl-res.ok { color: var(--sp-ok); } .nrn-root .nl-ticks { list-style: none; margin: 8px 0 0; padding: 0; } .nrn-root .nl-ticks li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-size: 16px; line-height: 1.4; } .nrn-root .nl-ticks svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 1px; } .nrn-root .nl-ticks .ok svg { color: var(--sp-ok); } .nrn-root .nl-ticks .no svg { color: var(--sp-bad); }
+.nrn-root .ol-go:disabled { opacity: .45; }
+@media (min-width: 760px) { .nrn-root .nl-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; } .nrn-root .nl-one { max-width: 560px; margin: 0 auto; } }
+@media (prefers-reduced-motion: no-preference) { .nl-face .beats { animation: nl-beat-r .5s linear infinite; } .nl-face .beats.l { animation-name: nl-beat-l; } }
+@keyframes nl-beat-r { 0%, 100% { transform: translateX(0); } 80% { transform: translateX(-4px); } }
+@keyframes nl-beat-l { 0%, 100% { transform: translateX(0); } 80% { transform: translateX(4px); } }
+/* ---------- lesson pictures: Neûron drawings carry their own dark slide, so no white plate shows round them ---------- */
+.nrn-root .ln-pic.diagram .ln-pic-b, .nrn-root .diagram, .nrn-root img[src*="/diagrams/"] { background: #13100a; }

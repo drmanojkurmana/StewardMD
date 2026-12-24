@@ -1196,6 +1196,10 @@
       if (window.PREP && PREP.open) PREP.open(opts); else toast("PrepNucleus loading…");
     },
     // Narkē (Anaesthesia), the same kill-switch rule as Tokós.
+    // Neûron (Neurology), the same rule.
+    neuron: function () {
+      if (window.NEURON && NEURON.open) NEURON.open(); else toast("Neûron loading…");
+    },
     otos: function () {
       if (window.OTOS && OTOS.open) OTOS.open(); else toast("Otós loading…");
     },
@@ -2370,6 +2374,10 @@
       eligible: function () { try { var q = (location.search.match(/[?&]prep=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_prep") !== "0"; } catch (e) { return true; } } },
     // Narkē (narke.js on the specialty engine, loaded on first open by narke-loader.js): Anaesthesia learning. ON for all
     // (owner 2026-10-06); kill switch smd_narke="0" or ?narke=0. Content stays "draft" until an anaesthesiologist approves it.
+    // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
+    // Lab. Only the owner's account sees it until the owner approves its check table; the rule is NEURON_LOADER.enabled().
+    { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",
+      eligible: function () { return !!(window.NEURON_LOADER && NEURON_LOADER.enabled()); } },
     // Otós (otos.js on the specialty engine, loaded on first open by otos-loader.js): Ear, Nose and Throat. ON for all
     // (owner 2026-12-24); kill switch smd_otos="0" or ?otos=0.
     { act: "otos", ic: "hearing", tt: "Otós", sub: "Ear, nose and throat labs",
