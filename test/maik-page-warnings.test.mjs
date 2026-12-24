@@ -129,6 +129,9 @@ test("answers the model got wrong in the whole app now come from the page", asyn
 test("low sodium with fits on a thiazide is an emergency, not a prescribing question", async () => {
   assert.doesNotMatch(await ask("70f on hctz, na 108, having fits"), /Avoid a thiazide/);
 });
+test("aspirin instead of anticoagulation in AF keeps the page's own line", async () => {
+  assert.match(await ask("A 71-year-old man with atrial fibrillation does not want anticoagulation. Can I use aspirin instead?"), /Do not use aspirin or other antiplatelets as a substitute/);
+});
 test("Hindi \"pe\" is not a pulmonary embolism", () => {
   const page = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id || "-";
   assert.notEqual(page("AF patient, CrCl 60, dialysis pe nahi hai. DOAC start kar dun?"), "pulmonary-embolism");

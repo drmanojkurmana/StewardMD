@@ -4020,7 +4020,7 @@
       // A protocol answer can miss the page's own warning: heat stroke, "paracetamol given, another dose?" got the cooling plan only (Mac 2026-12-22).
       return warnTop(pkg, opts).then(function (w) {
         // A direct rule ("Avoid a thiazide: the sodium is low") is not topped by a line that only shares words with the question ("thiazide-type diuretic first").
-        if (w && top.indexOf(w.slice(0, 60)) < 0 && (top.indexOf("**" + TOP_HEAD) === 0 || !/^\*\*(?:No|Not|Avoid|Do not|Stop|Halve|Check first: the StewardMD page)\b/.test(top))) top = "**" + WARN_HEAD + ":** " + w + "\n\n" + top;
+        if (w && top.indexOf(w.slice(0, 60)) < 0 && (top.indexOf("**" + TOP_HEAD) === 0 || !/^\*\*(?:No|Not|Avoid|Do not|Stop|Halve)\b/.test(top))) top = "**" + WARN_HEAD + ":** " + w + "\n\n" + top;
         if (onDelta) try { onDelta(top); } catch (e) {}
         return { text: top, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
       });
