@@ -291,12 +291,12 @@ const CONDITION_GENERIC = new Set(("pregnancy pregnant sepsis shock pain fever d
 export function resolveConditionTopicIds(conditions, index) {
   const list = Array.isArray(index) ? index : [];
   if (!list.length || !Array.isArray(conditions) || !conditions.length) return [];
-  const byName = new Map(), byAlias = new Map();
+  const byName = new Map(), byAlias = new Map(), nameOf = new Map();
   const push = (m, k, id) => { const a = m.get(k) || []; if (!a.includes(id)) a.push(id); m.set(k, a); };
   list.forEach((t) => {
     if (!t || !t.id) return;
     const nn = normConditionName(t.name);
-    if (nn) push(byName, nn, t.id);
+    if (nn) { push(byName, nn, t.id); nameOf.set(t.id, nn); }
     (Array.isArray(t.aliases) ? t.aliases : []).forEach((a) => { const na = normConditionName(a); if (na) push(byAlias, na, t.id); });
   });
   const out = [], seen = new Set();
@@ -310,9 +310,33 @@ export function resolveConditionTopicIds(conditions, index) {
       if (names.length) { id = names[0]; break; }
       const aliases = byAlias.get(v) || [];
       if (aliases.length === 1) { id = aliases[0]; break; }
+      // Two pages share the alias. "Massive haemothorax" opens the page named "Haemothorax"; a name inside every
+      // title (neonatal / perinatal HIE) opens the first. "Still disease" (adult or child page) stays closed.
+      const has = (x, y) => !!y && (" " + x + " ").includes(" " + y + " ");
+      const inside = aliases.filter((a) => has(v, nameOf.get(a)));
+      if (inside.length) { id = inside[0]; break; }
+      if (aliases.length && aliases.every((a) => has(nameOf.get(a) || "", v))) { id = aliases[0]; break; }
     }
     if (id && !seen.has(String(id).toLowerCase())) { seen.add(String(id).toLowerCase()); out.push(id); }
   });
+  return out;
+}
+
+/* Condition names -> topic ids, in order. "Toxoplasmosis in pregnancy" has no page of its own: the plain disease page
+ * opens instead, but only when that page itself says something about pregnancy (a page silent on it could offer a
+ * drug that harms the fetus). */
+export async function conditionTopicIds(env, conditions, index, opts) {
+  const out = [];
+  for (const c of Array.isArray(conditions) ? conditions : []) {
+    let ids = resolveConditionTopicIds([c], index);
+    const plain = String(c || "").replace(/^(\s*(?:acute|chronic)\s+)?maternal\s+/i, "$1").replace(/\s+(?:in|during|complicating)\s+pregnancy\s*$/i, "");
+    if (!ids.length && plain !== String(c || "")) {
+      ids = resolveConditionTopicIds([plain], index);
+      const t = ids.length ? await loadKbTableTopic(env, ids[0], opts).catch(() => null) : null;
+      if (!t || !t.lines.some((l) => /pregnan/i.test(l.text))) ids = [];
+    }
+    ids.forEach((id) => { if (!out.includes(id)) out.push(id); });
+  }
   return out;
 }
 

@@ -378,3 +378,37 @@ test("flag off: no pick runs, no condition fields, no condition sources", async 
   assert.equal(r.data.pickedConditions, undefined);
   assert.ok(!sourcesBlock(calls.explain.join("\n")).includes("Brachial plexus"), "no condition page without cite2");
 });
+
+/* ---------- 2026-12-25: a named condition whose page has a slightly different name ---------- */
+test("a condition named 'in pregnancy' opens the plain disease page only when that page covers pregnancy", async () => {
+  const kb = tables;
+  const index = await kb.loadKbTableIndex({});
+  const ids = (c) => kb.conditionTopicIds({}, [c], index);
+  for (const c of ["Acute toxoplasmosis in pregnancy", "Maternal toxoplasmosis", "Toxoplasmosis during pregnancy"]) assert.deepEqual(await ids(c), ["toxoplasmosis"], c);
+  // Real page, but silent on pregnancy: stays closed.
+  const silent = [];
+  for (const t of index) {
+    if (silent.length) break;
+    if (t.aliases.length && /^[a-z ]+$/i.test(t.name) && (await ids(t.name))[0] === t.id) {
+      const topic = await kb.loadKbTableTopic({}, t.id);
+      if (topic && topic.lines.length && !/pregnan/i.test(topic.lines.map((l) => l.text).join(" "))) silent.push(t);
+    }
+  }
+  assert.ok(silent.length, "a page silent on pregnancy exists");
+  assert.deepEqual(await ids(silent[0].name + " in pregnancy"), [], silent[0].name);
+  assert.deepEqual(await ids("Hypertension in pregnancy"), [], "a generic word never opens a page");
+  assert.deepEqual(await ids("Toxoplasmosis"), ["toxoplasmosis"], "plain names are unchanged");
+});
+
+test("two pages sharing an alias: the one whose name fits is opened", () => {
+  const index = [{ id: "a", name: "Disorders of the pleura", aliases: ["massive haemothorax"] }, { id: "b", name: "Haemothorax", aliases: ["massive haemothorax"] }, { id: "c", name: "One thing", aliases: ["shared"] }, { id: "d", name: "Other thing", aliases: ["shared"] }];
+  assert.deepEqual(tables.resolveConditionTopicIds(["Massive haemothorax"], index), ["b"]);
+  assert.deepEqual(tables.resolveConditionTopicIds(["Shared"], index), [], "still ambiguous: no page");
+});
+
+test("a protocol title with a comma or bracket tail matches on its main name, only when one protocol has it", () => {
+  const index = [{ id: "ptb", title: "Pulmonary tuberculosis, drug-susceptible (adult, NTEP)", aliases: [] }, { id: "x1", title: "Croup, mild", aliases: [] }, { id: "x2", title: "Croup, severe", aliases: [] }, { id: "aes", title: "Acute encephalitis syndrome (AES) and Japanese encephalitis", aliases: [] }];
+  assert.equal(pick.conditionProtocolId("Pulmonary tuberculosis", index), "ptb");
+  assert.equal(pick.conditionProtocolId("Acute encephalitis syndrome", index), "aes");
+  assert.equal(pick.conditionProtocolId("Croup", index), null);
+});

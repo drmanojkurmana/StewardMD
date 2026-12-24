@@ -48,7 +48,7 @@ import { safetyReadOn, safetyReadForAnswer, applySafetyFlags, verifySafetyFlags 
 import { protocolGivesDoseForDrug, protocolDosedDrugNames, carriedProtocolSource, stripDosingFromText, filterMonoFactsForProtocolDose, applyProtocolDoseGate, applyNotCoveredDoseGate, DOSING_FILTERED_PLACEHOLDER } from "../../_maik_protocol_dose.js";
 import { loadOwnedDoseCorpus, findDoseLines, drugCanonsOf, conditionTermsOf, inheritRepeatSources } from "../../_maik_dose_sources.js";
 import { findMonographs, selectMonoFacts, monoSourceText, monographTitle, fieldsForQuestion } from "../../_maik_monographs.js";
-import { kbTableSourcesForExplain, kbTableSourcesForCheck, loadKbTableIndex, resolveConditionTopicIds } from "../../_maik_kb_tables.js";
+import { kbTableSourcesForExplain, kbTableSourcesForCheck, loadKbTableIndex, conditionTopicIds } from "../../_maik_kb_tables.js";
 import { pickProtocolsAndConditions, protocolIdsForConditions, orderPickedWithConditions, validateConditionNames, loadProtocolIndex, loadProtocolById, pickedProtocolSources, validatePickedIds, protocolRecord, filterGroundingForPicked, labelMistakeText, labelCarriedProtocolLines, PICK_TIMEOUT_MS } from "../../_maik_protocol_pick.js";
 import { loadInteractionRules, interactionSourcesFor, namedMembersOfMentionedClasses } from "../../_maik_interactions.js";
 import FreeCheck from "../../../kb/ai/maik-freecheck.js";
@@ -1849,7 +1849,7 @@ async function conditionTopicIdsFor(env, conditions) {
   try {
     if (!Array.isArray(conditions) || !conditions.length) return [];
     const index = await loadKbTableIndex(env).catch(() => []);
-    return resolveConditionTopicIds(conditions, index);
+    return await conditionTopicIds(env, conditions, index);
   } catch (e) { return []; }
 }
 

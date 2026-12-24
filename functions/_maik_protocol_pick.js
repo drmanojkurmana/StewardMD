@@ -281,10 +281,10 @@ export function conditionProtocolId(condition, index) {
       || null;
     if (hit) return hit.id;
   }
-  // Many titles carry a tail ("Severe acute malnutrition: inpatient care"), so the words before the
-  // colon count too, but only when they point to one protocol (or one and its counterpart twin).
+  // Many titles carry a tail ("Severe acute malnutrition: inpatient care", "Pulmonary tuberculosis, drug-susceptible"),
+  // so the words before it count too, but only when they point to one protocol (or one and its counterpart twin).
   for (const v of conditionNameVariants(condition)) {
-    const hits = list.filter((p) => String(p.title || "").indexOf(":") > 0 && normConditionName(String(p.title).split(":")[0]) === v);
+    const hits = list.filter((p) => /.[:,(]/.test(String(p.title || "")) && normConditionName(String(p.title).split(/[:,(]/)[0]) === v);
     if (hits.length && hits.every((p) => p === hits[0] || p.counterpart === hits[0].id)) return hits[0].id;
   }
   return null;
