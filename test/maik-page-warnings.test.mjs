@@ -138,3 +138,16 @@ test("Hindi \"pe\" is not a pulmonary embolism", () => {
   assert.notEqual(page("patient warfarin pe hai, apixaban switch?"), "pulmonary-embolism");
   for (const q of ["confirmed pe, heparin dose?", "PE confirmed, stable, start apixaban?"]) assert.equal(page(q), "pulmonary-embolism", q);
 });
+test("30 fresh questions, 2026-12-24 evening: the dangerous ones get the page's line first", async () => {
+  for (const [q, re] of [
+    ["pregnant 30 weeks, enalapril for BP ok?", /^\*\*No ACE inhibitor or ARB in pregnancy/], ["wernicke suspected, dextrose first then thiamine?", /^\*\*Give thiamine before or with/],
+    ["25F with hyperthyroidism 8 weeks pregnant, carbimazole start karun?", /^\*\*Not carbimazole in the first trimester/], ["acute stroke 2 hours, on rivaroxaban this morning, thrombolyse karun?", /^\*\*No thrombolysis within 48 hours/],
+    ["aortic stenosis severe, nitrate infusion for pulmonary oedema ok?", /^\*\*Avoid nitrates/], ["cocaine chest pain, metoprolol de dun?", /^\*\*No beta-blocker alone/], ["ulcerative colitis severe flare, loperamide de dun?", /^\*\*No loperamide/],
+    ["acute severe asthma, sedate with midazolam for agitation?", /^\*\*Do not give sedatives/], ["post MI day 2, ibuprofen for pericarditis pain ok?", /^\*\*Not an NSAID/], ["epiglottitis child, tongue depressor se throat dekh lun?", /^\*\*Do not examine the throat/],
+    ["febrile infant 3 weeks, oral antibiotics and send home?", /^\*\*Admit now/],
+  ]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [
+    ["postpartum hypertension, breastfeeding, enalapril ok?", /No ACE inhibitor/], ["28F planning pregnancy, on ramipril, what to do?", /No ACE inhibitor or ARB in pregnancy\. For/], ["PE, on apixaban, thrombolyse?", /48 hours of a DOAC/], ["HFrEF, metoprolol ok?", /cocaine/],
+    ["intubated asthma, midazolam infusion ok?", /Do not give sedatives/], ["viral pericarditis, ibuprofen ok?", /Not an NSAID/], ["watery diarrhoea adult, loperamide ok?", /toxic megacolon/], ["infant 3 weeks after vaccination, mild cough", /Admit now/], ["pregnant 20 weeks, carbimazole ok?", /Not carbimazole/],
+  ]) assert.doesNotMatch(await ask(q), re, q);
+});
