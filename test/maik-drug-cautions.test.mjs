@@ -58,3 +58,13 @@ test("honey, the pill in aura, phosphate enema, TB meningitis and Parkinson's ge
   for (const [q, re] of [["child 8 months, honey for cough ok?", /^\*\*No honey/], ["28F migraine with aura, combined OCP ok?", /^\*\*No combined/], ["ESRD on dialysis, enema with sodium phosphate ok?", /No sodium phosphate enema/], ["TB meningitis, no steroids needed?", /Steroids are part of the treatment/], ["parkinson with vomiting, metoclopramide de dun?", /Avoid metoclopramide/]]) assert.match(await ask(q), re, q);
   for (const [q, re] of [["child 4 years, honey for cough ok?", /No honey/], ["migraine without aura, combined OCP ok?", /No combined/], ["bacterial meningitis, steroids?", /TB meningitis\./]]) assert.doesNotMatch(await ask(q), re, q);
 });
+test("tamponade, urinary retention, aspirin-sensitive asthma and theophylline are warned about", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  assert.match(await ask("cardiac tamponade, furosemide for raised JVP?"), /^\*\*No diuretics or vasodilators in cardiac tamponade/);
+  assert.match(await ask("acute urinary retention, amitriptyline continue?"), /^\*\*Avoid amitriptyline/);
+  assert.match(await safe("asthma patient nasal polyps, aspirin for headache?"), /Aspirin is contraindicated in:.*aspirin-exacerbated/);
+  for (const q of ["PPH, uterine tamponade, furosemide?", "no tamponade on echo, heart failure, furosemide?"]) assert.doesNotMatch(await ask(q), /cardiac tamponade/, q);
+  assert.doesNotMatch(await safe("MI, no asthma, aspirin ok?"), /is contraindicated in/);
+  for (const f of ["/interaction-rules.js", "/interactions.js"]) new Function("window", readFileSync(at(f), "utf8"))(window);
+  assert.match(await safe("COPD on theophylline, ciprofloxacin add karun?"), /Theophylline \+ Ciprofloxacin \(major interaction\)/);
+});

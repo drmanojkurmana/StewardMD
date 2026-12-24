@@ -2764,7 +2764,7 @@
    * was answered "considered safe" while the app's drug page carried a boxed warning (2026-12-24). */
   var _cautP = null, _conds = [];
   function loadCautions() {
-    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=2").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
+    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=3").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
     return _cautP;
   }
   function cautionKey(n) { return String(n || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/(\S+\s+)(?:sodium|potassium|hydrochloride|hcl|sulfate|sulphate|acetate|citrate|maleate|mesylate|tartrate|succinate|phosphate|bromide|chloride|besylate|calcium|magnesium|medoxomil|cilexetil|axetil)\b/g, "$1").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -2818,7 +2818,9 @@
         // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
         var may = PROPOSE_Q.test(q) || /\b(?:ok|okay|fine|safe|together|along with|combine|wrote|written|prescribed|advised|added|started|giving)\b/i.test(q)
           // "VT on warfarin, amiodarone dose": the dose alone hid a major interaction with a drug the patient is taking (phone model on the Mac, 2026-12-24).
-          || DOSE_FOR.test(q) && /\b(?:on|taking|takes)\b/i.test(q);
+          || DOSE_FOR.test(q) && /\b(?:on|taking|takes)\b/i.test(q)
+          // "On theophylline, ciprofloxacin add karun?" showed no interaction (2026-12-24).
+          || /\b(?:add|start|continue|de du\w*|dena|karun|kar du\w*|laga du\w*|shuru)\b[^.?]{0,25}\?/i.test(q);
         var lines = [], bad = [], dosed = [], seen = [], cautious = [], contra = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
         tight.forEach(function (n) { bad.push(n.g); lines.push("- **" + n.n + " in asthma:** avoid" + (/^(?:aten|meto|biso|nebi)/i.test(n.g) ? " unless there is no alternative, and then only with specialist advice. Even a cardioselective beta-blocker can cause bronchospasm." : ". It blocks the airway beta receptors and can cause severe bronchospasm.")); });
         // Only for a proposal or a dose, never for "is on X": the page of the illness may treat with it (ownPage drops those lines later).
@@ -3342,6 +3344,10 @@
       say: "**No sublingual nifedipine: the fall in BP is unpredictable.**", from: [["hypertensive-emergency", /^do not give sublingual/i], ["hypertensive-emergency", /^rest in a quiet room/i], ["hypertensive-emergency", /^restart or intensify oral/i]] },
     // The model's own answers to these, read through the whole app, were wrong (2026-12-24): "Yes" to steroids before the biopsy, to injecting at the nerve, to steroids in mild pneumonia.
     // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
+    { now: /\btamponade\b/i, all: /\b(?:furosemide|frusemide|lasix|torsemide|diuretics?|nitrates?|gtn|ntg|nitroglycerin\w*|vasodilators?)\b/i, not: /\b(?:uterine|balloon|bakri|oesophageal|esophageal|variceal)\b/i,
+      say: "**No diuretics or vasodilators in cardiac tamponade. It needs urgent echo-guided pericardiocentesis.**", from: [["acute-pericarditis", /^tamponade \(hypotension.*avoid diuretics and vasodilators/i]] },
+    { now: /\b(?:amitriptyline|tryptomer)\b/i, all: /\b(?:urinary retention|retention of urine|glaucoma)\b/i,
+      say: "**Avoid amitriptyline with urinary retention or glaucoma.**", from: [["migraine-prevention", /^amitriptyline: good with insomnia.*avoid with conduction disease, glaucoma or urinary retention/i]] },
     { now: /\b(?:honey|shahad|shehad)\b/i, all: /\b(?:infant|newborn|neonat\w*|(?:[1-9]|1[01]) ?(?:months?|mths?|mahine)\b|(?:[1-9]|[1-4]\d) ?(?:weeks?|days?)[- ]old|under (?:1|one) year)\b/i, not: /\b(?:bee|sting|battery)\b/i,
       say: "**No honey under 1 year of age: risk of botulism.**", from: [["acute-bronchitis", /never <1 year due to botulism/i]], kid: 1 },
     { now: /\b(?:combined (?:pill|ocp?|oral|hormonal|contracept\w*)|coc|cocp|ocps?|chc|oestrogen|estrogen|ethinyl\w*)\b/i, all: /^(?![\s\S]*\b(?:without|no|nil) (?:any )?aura\b)(?=[\s\S]*\bmigraine\b)(?=[\s\S]*\baura\b)/i,
