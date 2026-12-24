@@ -3525,12 +3525,13 @@
   ];
   // "Do not wait", "never withhold" and "if no contraindication" protect the treatment; they do not warn against it.
   var WARN = /\b(?:avoid\w*|(?:is |are |strictly |be )?contra-?indicated(?! by)|(?:do not|don'?t|never|should not|must not|not to)(?! (?:wait|delay|withhold|stop|omit|miss|forget|defer|hesitate|restrict|reduce|skip|discontinue|rely|use (?:it|this) alone))|not recommended|not be (?:used|given)|can worsen|worsens?|unsafe|(?:use )?caution with|not with|no (?=aspirin|nsaids?|steroids?|corticosteroids?|antibiotics?|role for))\b/gi;
-  var NOT_WARN = /\b(?:if (?:no|not) contra-?indicat\w*|unless contra-?indicat\w*|no contra-?indication\w*|not contra-?indicated)\b/gi;
+  var NOT_WARN = /\b(?:if [a-z -]{3,40} (?:is|are) contra-?indicated|if (?:no|not) contra-?indicat\w*|unless contra-?indicat\w*|no contra-?indication\w*|not contra-?indicated)\b/gi;
   var FOR_WHOM = /^(?:.*\b)?(?:pregnan\w*|lactat\w*|breast ?feeding|kidney|renal|liver|hepatic|child\w*|elderly|allerg\w*)\b/i;
   var WARN_IF = /\b(?:in|with|if|when|during|while|under|below|unless|for|after)\b([^.;]*)$/i;
   // What is being proposed, when it is no listed drug: "can I start a JAK inhibitor?", "hypotonic fluid chalega?", "flumazenil in TCA overdose".
   var ASKED_FOR = [/\b(?:can|should|shall|could|may) (?:i|we|he|she|they) (?:also |now |still )?(?:start|give|use|prescribe|include|continue|add|offer|do|take|transfuse|apply|order|send|repair \w+ with|switch \w+ to|rotate to) (?:an? |the |him |her |them |on )*([^?.,]{3,60})/i,
-    /([a-z0-9-]+(?: [a-z0-9-]+){0,3}) (?:de du\w*|de sakte|dena|dede|start kar\w*|shuru kar\w*|chalega|laga du\w*|continue kar\w*)\b/i];
+    /([a-z0-9-]+(?: [a-z0-9-]+){0,3}) (?:de du\w*|de sakte|dena|dede|start kar\w*|shuru kar\w*|chalega|laga du\w*|continue kar\w*)\b/i,
+    /([a-z0-9-]+(?: [a-z0-9-]+){0,3}),? (?:is |are |be )?(?:ok|okay|safe|allowed|alright|theek)\b/i];   // "fundal pressure ok?"
   var ASKED_COMMON = /^(?:rout\w*|empiri\w*|prophyla\w*|oral\w*|intraven\w*|topical\w*|system\w*|drugs?|dose\w*|treat\w*|therap\w*|inhibitor\w*|patients?|first|line|high|low|long|term|short|full|early|further|second|another|instead|both|some|dono|also|start\w*|with|without|from|that|this|these|them|after|before|during|when|only|medic\w*|tablets?|inject\w*|infusion\w*|regimen\w*|combin\w*|agents?|plus|and|for|the|her|his|him|now|ivs?|phir|abhi|saath|ke|ki|ka|ko|mein|aur|liye|hai|kya|fever|pain|woman|man|child|adult|year|old|specialist|input|control|relief|gels?|creams?|drops?|sprays?|syrups?|fluids?|solutions?|lotions?|high|due|safe|risk|acute|chronic|severe|daily|same|time|today|directly|straight|routinely|empirically|alone|together|weeks?|days?|months?|care|plan|need\w*)$/i;
   function askedFor(q, title) {
     var got = []; ASKED_FOR.forEach(function (x) { var m = x.exec(q); if (m) String(m[1]).split(/\b(?:in|for|to|if|because|despite|even|at|when|while|during|after|before|without)\b/i)[0].split(/[^A-Za-z0-9-]+/).forEach(function (w) { w = foldSp(w).replace(/sulph/g, "sulf"); if (w.length >= 3 && !/^\d+$/.test(w) && !ASKED_COMMON.test(w) && title.indexOf(w.slice(0, 6)) < 0 && got.indexOf(w) < 0) got.push(w); }); });
@@ -3539,6 +3540,7 @@
   // A warning answers a proposal. "30 weeks, contractions, steroid" and "calcium 14, drowsy" propose nothing against the page.
   var PROPOSES = /\?|\b(?:can|should|shall|could|may|must) (?:i|we|he|she|they)\b|\b(?:ok|okay|safe|allowed|alright|theek)\b|\b(?:de du\w*|de sakt\w*|dena|chalega|laga du\w*|kar du\w*|karun|shuru|start kar\w*|add kar\w*)\b|^\W*(?:give|start|add|use|continue|push)\b/i;
   function proposes(q) {
+    q = String(q).replace(/\b(?:full|high|low|reduced|half|single|loading|same)[- ]dose\b/gi, " ");   // "full-dose thrombolysis de dun?" asks for no dose
     if (PROPOSES.test(q)) return !/\b(?:dos(?:e|es|age)|how much|what (?:now|next|to do|dose)|which|kitn[aie])\b/i.test(q) || /\b(?:ok|okay|safe|can i|should i|shall i)\b/i.test(q);
     var m = /^\W*(?:iv |im |oral |inj\w* )?([a-z0-9 -]{3,40}?) (?:in|for|with|to)\b/i.exec(q);   // "levofloxacin in myasthenia gravis"
     return !!m && (drugNames(m[1]).length > 0 || DRUG_CLASS.some(function (c) { return c[0].test(m[1]); })) && !/\bdos(?:e|es|age)\b/i.test(q);
@@ -3547,6 +3549,7 @@
     if (!proposes(q)) return [];
     q = String(q).replace(/\b(?:serum |low |high |corrected )?(?:calcium|ca|magnesium|mg|potassium|k|sodium|na|vitamin (?:a|d|k|b ?12))\s*(?:of |is |was |level |[=:<>])*\s*\d+(?:\.\d+)?/gi, " ");   // a blood result is not a drug
     all = String(all || "").replace(/\b(?:wpw|wolff[- ]parkinson\w*)\b/gi, "$& pre-excited").replace(/\bcopd\b/gi, "$& bronchospasm").replace(/\bg6pd\b/gi, "$& deficiency");
+    all = all.replace(/\b(?:no|without|denies) (?:signs? of |evidence of |history of )?[a-z]+(?: [a-z]+)?/gi, " ").replace(/\b(?:[a-z]+ )?[a-z]+ (?:nahi|nahin|nhi)\b/gi, " ");   // "systemic illness nahi hai"
     var words = function (t) { return foldSp(t).replace(/sulph/g, "sulf").match(/[a-z]{4,}/g) || []; }, title = words(d && d.title).map(function (w) { return w.slice(0, 6); });
     var names = drugNames(q).map(function (x) { return foldSp(x.g).replace(/sulph/g, "sulf").split(/[^a-z]+/)[0]; }).filter(function (w) { return w.length >= 5 && title.indexOf(w.slice(0, 6)) < 0; });
     var drugWords = [].concat.apply([], drugNames(all).map(function (x) { return words(x.g).concat(words(x.n)); }));
@@ -3556,9 +3559,16 @@
     var src = names.map(function (n) { return "\\b" + n; }).concat(cls).join("|"), term = new RegExp(src, "i"), told = words(DRUG_CLASS.reduce(function (t, c) { return t.replace(new RegExp(c[0].source, "gi"), " "); }, all)).map(function (w) { return w.slice(0, 6); }).filter(function (w) { return !drugWords.some(function (n) { return n.slice(0, 6) === w; }); }), kid = isChildQ(all) || /\b(?:\d|1[0-7])[- ](?:years?|yrs?|months?)[- ]old\b/i.test(all), preg = PREG_Q.test(all), out = [];
     // A drug this page recommends is warned about only when the patient fits the warning: without this, 286 of 1,489 correct treatments were flagged.
     var used = ((d && d.drugs) || []).some(function (x) { var f = foldSp(x.name).replace(/sulph/g, "sulf"); return names.some(function (n) { return f.indexOf(n) >= 0; }); });
+    // "colchicine with clarithromycin", asked about a patient on both: two of the patient's drugs in one warning.
+    var mine = drugNames(all).map(function (x) { return foldSp(x.g).split(/[^a-z]+/)[0]; }).filter(function (w, i, a) { return w.length >= 6 && a.indexOf(w) === i; });
+    function pair(t) { t = foldSp(t); return mine.filter(function (w) { return t.indexOf(w) >= 0; }).length > 1 && /\b(?:with|plus|combin\w*|together)\b/i.test(t); }
+    var gfr = /\b(?:e?gfr|crcl|creatinine clearance|cr\.? ?cl)\b\D{0,12}(\d{1,3})\b/i.exec(all);
     function meets(cond) {   // does the patient described have what the warning names?
       if (/\bpregnan|\btrimester/i.test(cond) && preg) return true; if (/\bbreast|\blactat/i.test(cond) && /\bbreast|\blactat/i.test(all)) return true;
-      if (/\bchild|\binfant|\bunder \d+ years|\bpaediatric/i.test(cond) && kid) return true; if (/\b(?:renal|kidney|egfr|crcl|ckd)\b/i.test(cond) && kidneyBad(all)) return true;
+      if (/\bchild|\binfant|\bunder \d+ years|\bpaediatric/i.test(cond) && kid) return true; 
+      var lim = gfr && /\b(?:e?gfr|crcl|creatinine clearance)\b[^.;\d]{0,20}(\d{1,3})\b/i.exec(cond);   // at eGFR 55, "avoid if eGFR below 30" is not about this patient
+      if (lim) { if (+gfr[1] < +lim[1]) return true; cond = cond.replace(/\b(?:e?gfr|crcl|creatinine clearance|ckd|renal|kidney)\b/gi, " "); }
+      else if (/\b(?:renal|kidney|egfr|crcl|ckd)\b/i.test(cond) && kidneyBad(all)) return true;
       return words(cond).some(function (w) { w = w.slice(0, 6); return told.indexOf(w) >= 0 && title.indexOf(w) < 0 && !term.test(w) && !/^(?:patien|adult|severe|acute|with|dose|treat|give|given|gave|take|taken|used|using|want|need|also|before|first|other|this|that|therap|pain|fever|after|woman|years|start|diseas)/.test(w); });
     }
     function governed(f) {   // the warning word is about this drug, not about its neighbour
@@ -3572,12 +3582,19 @@
       }
       return null;
     }
-    function look(text, label) {
+    // "Methotrexate: ... avoid below 30", asked at eGFR 24: the patient's own number is compared with the page's limit.
+    function underLimit(sen) {
+      if (!gfr || !term.test(foldSp(sen).replace(/sulph/g, "sulf"))) return false;
+      var m = /\b(?:avoid\w*|contra-?indicated|do not (?:use|give)|stop)\b(?:(?!\b(?:mg|mcg)\b)[^.;]){0,30}?(?:below|under|<|less than)\s*(\d{1,3})\b(?!\s*(?:%|mg|kg|years?|mm|g\b|x))/i.exec(sen);
+      return !!m && (/\b(?:e?gfr|crcl|creatinine clearance|ckd|renal|kidney)\b/i.test(sen)) && +gfr[1] < +m[1];
+    }
+    function look(text, label, strict) {
+      String((label ? label + ": " : "") + text).replace(/([.;])\s+/g, "$1\u0001").split("\u0001").forEach(function (sen) { if (out.length < 3 && underLimit(sen) && out.indexOf(sen.trim()) < 0) out.push(sen.trim()); });
       // "Stop or hold nephrotoxins: NSAIDs, ... metformin while acutely unwell": the order opens the line and covers its list.
-      var t0 = foldSp(text), hold = /^(?:stop(?: or hold)?|hold|withhold)\b/i.test(t0) && term.exec(t0.slice(0, 260));
+      var t0 = foldSp(text), hold = !strict && /^(?:stop(?: or hold)?|hold|withhold)\b/i.test(t0) && term.exec(t0.slice(0, 260));
       if (hold && !used && out.length < 3) { out.push((label ? label + ": " : "") + String(text).trim()); return; }
       // "Loperamide 4 mg ... Do not use with fever, bloody stools": the drug opens the item, the warning follows without its name.
-      var lead = term.exec(t0.slice(0, 40));
+      var lead = !strict && term.exec(t0.slice(0, 40));
       if (lead) String(text).replace(/([.;])\s+/g, "$1\u0001").split("\u0001").slice(1).forEach(function (sen) {
         WARN.lastIndex = 0; var w = WARN.exec(foldSp(sen).replace(NOT_WARN, " ")), c = w && w.index < 12 && !term.test(foldSp(sen)) && !drugNames(sen).length && WARN_IF.exec(sen.slice(w.index).replace(/[().;!\s]+/g, " ").trim());
         if (c && out.length < 3 && meets(c[1])) out.push(String(text).trim());
@@ -3586,8 +3603,10 @@
         var f = foldSp(sen).replace(/sulph/g, "sulf").replace(NOT_WARN, " "), ex = /\b(?:except|unless|other than)\b([^.;]*)/i.exec(f), g;
         if (ex && meets(ex[1])) return;   // "no antibiotic for watery diarrhoea, except cholera", asked about cholera
         g = out.length < 3 && governed(f); if (!g) return;
-        var c = WARN_IF.exec(g.rest.replace(/\b(?:except|unless|other than)\b.*$/i, "").replace(/[().;!\s]+/g, " ").trim()); if (c && c.index > 45) c = null;   // too far along to belong to this warning
-        if (c ? !meets(c[1]) : used && !meets(sen)) return;
+        // "Avoid aspirin (Reye syndrome) and use caution with NSAIDs": a reason in brackets, or the next order, is not this warning's condition.
+        var c = WARN_IF.exec(g.rest.replace(/\([^)]*\)/g, " ").split(/,? \band (?:use|give|do not|avoid|never|start|stop)\b/i)[0].replace(/\b(?:except|unless|other than)\b.*$/i, "").replace(/[().;!\s]+/g, " ").trim()); if (c && c.index > 45) c = null;   // too far along to belong to this warning
+        // "Pregnant: only a vaginal azole. Do not give oral fluconazole": the patient is named once, at the head of the line.
+        var head = /^([^:.;]{4,40}): /.exec(String(text)); if (c ? !meets(c[1]) && !pair(sen) : strict || used && !meets(sen) && !(head && meets(head[1]))) return;
         // A fragment ("do not start TPT.") means nothing without the case it belongs to: the whole line is shown.
         var body = sen.length < 60 || /^[a-z]/.test(sen.trim()) ? String(text).trim() : sen.trim(), line = (label ? label + ": " : "") + (body.length > 420 ? sen.trim() : body); if (out.indexOf(line) < 0) out.push(line);
       });
@@ -3601,7 +3620,11 @@
     }); });
     ((d && d.drugs) || []).forEach(function (x) {
       var own = term.test(foldSp(x.name).replace(/sulph/g, "sulf")), body = String(x.dose || "").replace(/\.\s*$/, "") + (x.notes ? ". " + x.notes : "");
-      if (!own) { if (!FOR_WHOM.test(x.name) || meets(x.name)) look(body, x.name); return; }   // always with its name: paracetamol's "10 to 15 mg/kg ... avoid aspirin" read as an aspirin dose
+      if (!own || /^[^(]*\((?:avoid|do not)\b/i.test(x.name)) {
+        var who = /^([^(]{4,40})\((?:avoid|do not)\b/i.exec(x.name); if (who && meets(who[1]) && term.test(foldSp(x.name)) && out.length < 3) out.push(x.name);   // "Pregnancy (avoid doxycycline & aminoglycosides)"
+        look(body, x.name, FOR_WHOM.test(x.name) && !meets(x.name)); return;
+      }   // always with its name: paracetamol's "10 to 15 mg/kg ... avoid aspirin" read as an aspirin dose
+      (x.name + ": " + body).replace(/([.;])\s+/g, "$1\u0001").split("\u0001").forEach(function (sen, i) { var full = i ? x.name + ": " + sen.trim() : sen.trim(); if (out.length < 3 && underLimit(full) && out.indexOf(full) < 0) out.push(full); });
       // The drug's own row: "Avoid in asthma" has no drug name in it, and counts only when the patient fits.
       String(body).replace(/([.;])\s+/g, "$1\u0001").split("\u0001").forEach(function (sen) { WARN.lastIndex = 0; var w = WARN.exec(sen.replace(NOT_WARN, " ")), c = w && WARN_IF.exec(sen.slice(w.index + w[0].length).replace(/[().;!\s]+/g, " ").trim()); if (c && out.length < 3 && meets(c[1]) && !drugNames(sen).length) out.push(x.name + ": " + sen.trim()); });
     });

@@ -68,3 +68,19 @@ test("sublingual nifedipine for a high BP is refused", async () => {
   assert.match(await ask("nifedipine sublingual for bp 200/110 ok?"), /^\*\*No sublingual nifedipine/);
   assert.doesNotMatch(await ask("oral nifedipine retard in pregnancy bp 160/110"), /^\*\*No sublingual/);
 });
+test("a kidney limit is compared with the patient's own number", async () => {
+  assert.match(await ask("59f rheumatoid arthritis eGFR 24, continue methotrexate?"), /avoid below 30/i);
+  assert.match(await ask("NSTE-ACS patient, eGFR 11 hai. Enoxaparin de dun?"), /avoid below 15/i);
+  const d = JSON.parse(readFileSync(at("/kb/clinical-protocols/atrial-fibrillation.json"), "utf8")), w = (q) => L.warnLines(d, q, q);
+  assert.ok(w("AF, CrCl 24. Can I give dabigatran?").length); assert.equal(w("AF, CrCl 55. Can I give dabigatran?").length, 0);
+});
+test("a reason in brackets, a full-dose drug and a pair of drugs do not hide the warning", async () => {
+  assert.match(await ask("10-year-old with chickenpox and fever. Aspirin de sakte hain?"), /Avoid aspirin \(Reye syndrome\)/);
+  assert.match(await ask("67M acute gout, already on clarithromycin. Colchicine add karun?"), /Avoid colchicine with strong CYP3A4/);
+  assert.match(await ask("CSOM patient, systemic illness nahi hai. Routine oral antibiotics de dun?"), /Avoid routine oral antibiotics/);
+  assert.match(await ask("Pregnant woman with brucellosis. Doxycycline plus aminoglycoside de sakte hain?"), /avoid doxycycline/i);
+});
+test("a pregnancy line is not shown to a man", () => {
+  const d = JSON.parse(readFileSync(at("/kb/clinical-protocols/primary-aldosteronism.json"), "utf8")), q = "60 year old man with primary aldosteronism, eGFR 55. Can I give spironolactone?";
+  assert.equal(L.warnLines(d, q, q).filter((x) => /pregnan/i.test(x)).length, 0);
+});
