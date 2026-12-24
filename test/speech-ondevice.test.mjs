@@ -202,3 +202,25 @@ test("Android plugin: per-language check on API 33+, and an on-device session re
   assert.match(J, /if \(this\.onDeviceActive && !showPopup\) this\.modePending = true;/);
   assert.match(J, /public void onReadyForSpeech\(Bundle params\) \{\s*if \(!isActive\(\) \|\| !SpeechRecognition\.this\.modePending\) return;/);
 });
+
+test("Code Blue delivers each Android final separately, ignoring provisional speech", async () => {
+  const plugin = mockPlugin();
+  plugin.available = async () => ({commandFinal:true});
+  const w = boot({flag:true, plugin}), events = [];
+  const stop = w.SMD_NATIVE.transcribe({onDevice:"require", commandHints:["shock","adrenaline"], onCommand:t => events.push(t)});
+  await tick();
+  assert.equal(plugin.starts[0].onDevice,"require");
+  plugin.emit("partialResults",{matches:["shock"]});
+  for (const word of ["no shock","adrenaline"]) plugin.emit("partialResults",{matches:[word],commandFinal:true});
+  assert.deepEqual(events,["no shock","adrenaline"]);
+  stop();
+});
+
+test("Code Blue reports unsupported command streaming on older Android builds", async () => {
+  const plugin = mockPlugin(), w = boot({flag:true,plugin});
+  let error;
+  w.SMD_NATIVE.transcribe({onDevice:"require",commandHints:["shock"],onCommand:()=>{},onError:e=>{error=e;}});
+  await tick();
+  assert.equal(error,"command-update-required");
+  assert.equal(plugin.starts.length,0);
+});

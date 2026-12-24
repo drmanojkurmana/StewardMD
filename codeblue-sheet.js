@@ -2,8 +2,7 @@
  *
  * A self-contained review screen for a finished code: timeline, label edits,
  * delete with undo, free-text notes, recomputed totals, a debrief card, share
- * as text and a one-page A4 PDF. It never attaches anything to a patient
- * record; the existing timeline summary behaviour is untouched.
+ * as text or paginated A4 PDF. A confirmed WardSynq upload requires a captured chart.
  *
  * Pure helpers (parse, counts, debrief, plain text, PDF bytes) have no DOM
  * dependency and are unit tested. open() needs a DOM and degrades silently
@@ -58,7 +57,7 @@
       id: asStr(raw.id, "ev-" + i),
       elapsed: asNum(raw.elapsed, 0),
       kind: kind,
-      label: asStr(raw.label, defaultLabel(kind)),
+      label: asStr(raw.label, defaultLabel(kind)) + (raw.voice === true ? " (voice)" : ""),
       edited: raw.edited === true
     };
   }
@@ -188,6 +187,8 @@
     var d = computeDebrief(state);
     var L = [];
     L.push("Code sheet (" + modeLabel(state.mode).toLowerCase() + ")" + (state.training ? " TRAINING" : ""));
+    if (state.facility) L.push(state.facility);
+    teamLines(state).forEach(function (l) { L.push(l); });
     if (state.startedAt) L.push("Started: " + state.startedAt);
     L.push("Duration: " + fmtMMSS(state.durationSeconds));
     L.push("");
@@ -223,7 +224,37 @@
     });
   }
 
-  /* One A4 page: header, blank patient line, timeline table, totals, disclaimer.
+  function facilityName() {
+    var account = typeof window !== "undefined" && window.SMD_ACCOUNT;
+    if (!account) return "";
+    try {
+      var uid = account.uid && account.uid();
+      if (uid && uid !== "guest") {
+        var clinic = JSON.parse(window.localStorage.getItem("smd_rx_clinic_" + uid) || "{}");
+        if (clinic && typeof clinic.name === "string" && clinic.name.trim()) return clinic.name.trim().slice(0, 100);
+      }
+    } catch (e) {}
+    try {
+      var profile = account.profile && account.profile();
+      return profile && typeof profile.hospital === "string" ? profile.hospital.trim().slice(0, 100) : "";
+    } catch (e) { return ""; }
+  }
+
+  // Embedded stewardmd-glyph.png keeps the synchronous A4 renderer available offline.
+  var glyph = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAANs0lEQVR42u1de7BVVRn/rX0O8kogQXSUuiJDBmIy5AN1TCVNhsCx0slBNAXGnPLVqJWNWZjlc7THZA91ppqRqBS1kSnQcYBwsAeSORBOSmqaiKgovvCcs3/9cb4V36zZe6+193ncsy/smT1c7j1nP77f+t6PZdDBg6QBUDHG1NXvhgE4BsBRAA4GMA3A3gBi+UgE4C0AfwPwEoDHAKwxxuxQ16gCaBhjiD1HKvEr6uehJGeSvJ3kv5j/eIbkYpKzSQ5NuseeYxdRIln5IDma5BUkNyUQtS5ng2TsnA3199j53kaSC0kOt1xGMtpD+V2iwf68gOSzinANRfC8R9J3N5FcsIcbdq3Civz8UZIPKULVChLdB4Y9lpPs221BsOJGfp5LcntOwjcSzjjwezX5+SWSM3Y7EGTlG5JVkt925HvaEWfI9yKfs/d6n+Slrijs9cO0uPIjucZiAGcCqAOopFw3BkD5uz5eBLBdrkX5bh+AYc7nGup+Sdc2cn7OGLOU5CBjTG0gr/5B8u/1agX6VilJvknyN6KkjyA5UllP9uwjeaxYUI841657RNmbJE8oGycUsvFJfknJ+ziFKPb3z5K8hORBBe53KMmbSb6rQEi7Hwc0CNbmJnkkyXcylKZWwLeR3FcDKGek9Ig+I/l71VHyU0k+oHRE1n3fGHAgKOIMIbkhQyTUlXUyW/sJmqA5nTvtY1yogG94QDhxwICgRM91SvSkEf8FklOsvihC+BQg7DPMUwAMfHGkxMU4km+lvLh96RcV8asd4EJrAJwdKI7KD4JaeXeliB67GreT/FinX9ZeW5y/UBA+UUoQlOLtk9Wf9LIWkHO1mdqN2JMjjhoeEE7U71SqIBvJb6XIfkv8h7u9whJA8Cnm10oFgjINB5N8KsHE1HGZo/sjHuOAkBVP2in/vkxymH23ssj+IzyiZ0V/ripHJ7jWUay49hlJ7ERl4QD7Ytd6xM9cG5jrgWed6xDecuz9JEe7UdyyKOAVCdaPXWGvkxzbCy+mQDhbET4W/WVKFbJWDzxEZbcaCav/3l5SagqEs0g+SnKW1mdlND8PUcSOnWwXSX6jv8VP2rMn5apzhl0q6mw7gNUcn4sy8glPGmNIsmfKRIwxsYDA5n9NnCO/EcvnmWGYGPl73Ep5TCgAbHdCp1sgZD2/Ijrlsw1dSgNgNICD5D3fA/A0gB26zkmJvNgHcisA5AWmFKEVY0zDEl3C5TPkPBDAZABj0Cwas8c2AC+TfArAZgDLAayymTcr9ooA4dMBkx2b2vUu55TFutByXOT6aSTvJflKRm46Kye9geQ1JA9te4mMAmBKgumpraDTywCAU603m+RfEnyamlMwlhRwrCdUfbwn1XuT2mZxJQTh0qygRb1mBWWYpgeorJquMwophfGVx5DkDsllt+5zqItEKXEgywFLezm4pcIpx5F8Wj17OwvGYsdJXaoKDirt4II/ZnjC20nu32suvuZKkmeqYFwtgJC1hJpVLaLijO/XlH6YkLU4Q1as/czaBMvHiBUxEsAp8rtKrzhixhgaY+okrwPwWwCDpIaomlJb1JB3qshnjHPa31s/oJ5gCRr5TF0sqeUkxyu/JJ8db801SemtVMVTUAVTFQCrAZwkTk+jF0xM6UW4EcBFTvGWa0rHauFsBbACwHoA68T+j+Q9JwCYAuA4ANMBDHZo4B475TP/BnA4mn0PyOW4KT0wmOTmjHwASZ7a39aQEjkjpKjLV7dkj/Ukzyc5JvA+k0h+l+S2lBStFUNbJSZVvDBBKbHrU25mTbZ/SKKj0h+6QBF/Csm/e+S9fYe3SV5Aci+nbqnqxIEqKbVK40Th6uo8e+0/Wx3QLnN0nJhZWYmZG9ClnHCKsp0lqy6L+DXV7DG1SN1SQq3S1c49fkryA21L0SouWJJRFWFZfWEXE/ORWiALA2pILfEfJTmu1bol5/5zSD5H8oK0qGw76oImCBfUMzxFKhCq3Qg5k7zREQNZdvrdVuS0S18pEEZ2LPeguOCaDBbXICzoFAhK5OzjyGCfsv2OdjA7lD+JOtqKJCy7JoPVOwqCIv5Yko8HKts3SM7zrc5Widdx48NRyFsCOaFt4khx4TGiREOU7VZVMlPNIL5BGeqFnBL1VwI5oSUQdDuq2NU7cijbiVn3dkLUk8oCgu6KXNtJneD0Hl+VItuT7ncPyVFZytYxYa+ReNElrZTT9wcII2WlZYFQLwKCuscgkr8K6JCxxL/FlyBxrKhFDqiXKaesNCCsyckJlUBleyDJZR6RU1cEnKeIF3nk/VCSv3BC1PZaV5eFE6ICIJyfJWtVD8BENV/Cp2yfI3mSD1xVcjJeNZXXUzj2B6UoaXc44U8ZBGuorsdPJaQKtUyeLc0eIWbmRqVAqzmr/d71xPUvLxsIo1JA0BxwH8mDHAtEy+TLFXHrHgL9Xnmg1Rxe/TSS//Hcw/7+0jKKo0edsQWW+D9JkMUVVQb5owTA0jzbRUWcKKfg4L+BIFxRpMquPzlhhOIEe1yYEMSyImdvkg97Yvh1VYVwsXutgh71YUrU+fyZW3VLbRk4YRTJx0i+qmW+WvmWCIeTXBeobF9TyZ+WREIKCD5TeonuaS4LCOMd7tCe7WdVDN/n2T5J8iPtVIo5QNAjGRYrXRKVZZxNJUH8XOyJ4Wv2f4DkfgFhhUoLIEz0OJX690tU1XRvg6AIrk3On3tqdLTi/llOz9a0oLuGKv8gFISoTPGj0SqG7xu8EZO8yKds1bX3VaWSuRWlA8KKQBB+3fOKWbH4x0WOh7zYqyRP9sVkHEVuZ1jcXDSWo7h1eA4QlujhI+jR6rQZ0iwd8kIvkDzKp2xVyGKOClG/rwNyLYIwLCcndA6EvBd2wsiXynibEEtnrUqYVwOAPU38An3tmgNCET8hKiCOlkjktr1RVEfBVXKs+grJG3LE8O8jOSKHsv2aevlGisl4VdEEvAJhSAAILudVO1FXr+34atKpPjtKCOqrTkuK4fuU7V4kv+9potjpKMmoRX9meA4QzmhL1YVayeMlTLCO5Cme7wyWZunNOWL45wQoWx3sW5EBrPZaF8vCiFr0mEN1QkPpsA8Wvq8zjPUzMv1KH6tJfpXkfCmIWiDnrc58aJ+8f17XlAZYOoepUcg1z5y67ynCmTZ69sNSGtfdd/t6IS5wvNevqBeq5Rys2ggIKxwSYOlY4n/SU4mh73dRJwqkHMW8KqNYOZZnHZ3rGZRDMUYNZ0oKC+tmBf1v1sRcHcNfRnLv0LACyXM9XFVXzSKndjJ2r57pAPFVknRQzcktV/OWIK5S2aJ2tPLoFftLkkN8lo560S96BjLV1Ki047qRvVJcuTCFC6yHvy7XQlAccKzTRVhkCHfshBresPkAj6WjzczbPWWHSb5Dx/sTnPjW4xntW7FtYQ22wpTzNEwmJL6e0BWYNPu/4YgkfdxPcnKAso1UcuaujHiRFmdL1RiarjWHKC74sqdJ47LcXOmswvFSfbw5JwdsFTPwhBAnTr3QGEnihFRX/LjtpeD5FfKHVGI/qY96WdrzmZABFrbnS5TmdADHo7kPzEg0ZykMl16rlwA8C+AJAH8FsNIY83JIGz/JqjTUjQXwIIAj0Wx0qyY000H6tm4xxlzZ9hEBxSzGNQCOleeL1LNGaI41mGyM2UnS5B7uoRViwt/2IflhKdYdnGQxhIQu5N/pyodIS87YY14vVK4prr0ppQrEGjITWuZSVZ6eWWGs+qtMjmuepXRNPWNmw/NqAFO/1+koAM7L6BwiyWkdEZOqyiwqEPK1FtcIsaezxuDblXW3DXf0YBc+U4wF2l40F4CoDTN5aIyJ5WTe70pf8ZsAZgF4Fc1m6qQ+44rI1DNILhR5Ogi9c3AgjMSfrjih4dEBC3pBDCkOOD3luTvLAWjfeLGqMeYx4YTtqjvdtdpsZ/udJOeL5VTtgW1gpjhWWqmmi7kKTXNCvb8aAXNywJ0ZVtA2VU5jygLC0SUCoUrynwkiyP78RDvD4r0Kwnn9MDjcFmVNVeGSpIFWd5RujzMFwjEBitlt+qh2+Rlv8Ix1/kJZ9y2wL3hUDhAWdGNMgvJ/RquJKXGC/N9J8uDS7VmQIo5eCxRH87u4g8dtKc9kRdJDpSV+inUUCsL5XRiTcHJGmrbuVEeUexcnRydsywnCoHZZH8rs3E911qRlw9aXZqOIAjphW6BOmO9rWS04o2J9QH565oDb4bWgTvhmK5vJafBkknwI8VcO2N2+C4LwoLVGnLFkUcKWiv/fStG57zkB96tL/H/qgN7fOEUc+SrwtpG8krIDd47Vf4Lq1GdAvdMFu8Xm0g4nhIJga4cWc9eWun3OYL4+ie9fqxoH6SlKs8T/YZ5MnRkIIEhEdDqAZQD2QXIuOWlGqD3eBrBF5XD3RzPP7fuePez9lhtjZtqNI1rZ2GEgcEItcLt0eqr4GoHll8vF5IwGhMnZgn0+Wc0vij1EdpV1I0ftqwb4FrUIdj/ipzTY3eQ0+oUAkbfSbwvJz5dyh6YujbKcIeYnE0os45xEdxMtd9jt2Xt+qFM/NQZWHCD+4NEFDae8Molj3iH5O5LHt2u7ErMbiCS7QxJIHolmzvnTaI6WHx5wma0ANgB4BMA9xphNSdfeA0AOIGxIAUAfgKMBjEVz56TDAGwE8DyaJTKrAWw0xmxxV3y7RvT/DxMnGKSeq7JrAAAAAElFTkSuQmCC";
+  function footerMarks(pdf, x, y) {
+    pdf.setFillColor(23, 53, 68);
+    pdf.roundedRect(x, y, 21, 21, 5, 5, "F");
+    pdf.addImage(glyph, "PNG", x + 3, y + 3, 15, 15, "steward");
+    // Home's Code Blue cross and ECG, in its original 24-unit coordinates.
+    pdf.setDrawColor(20, 96, 172); pdf.setLineWidth(1.45);
+    pdf.lines([[0,-1.5],[6,0],[0,-6],[6,0],[0,6],[6,0],[0,1.5]], x+28, y+9);
+    pdf.lines([[0,1.5],[-6,0],[0,6],[-6,0],[0,-6],[-6,0],[0,-1.5]], x+46, y+12);
+    pdf.lines([[6.5,0],[1.4,-2.2],[1.6,3.6],[2,-9.4],[1.8,13],[1.4,-5],[3.8,0]], x+26.5, y+10.5);
+    pdf.setFillColor(20, 96, 172); pdf.rect(x+45, y+9.5, 2.5, 2, "F");
+  }
+
+  /* Paginated A4: header, blank patient line, timeline table, totals, disclaimer.
    * JSImpl defaults to the repo's vendored jsPDF; tests inject a mock. */
   function buildPdfBytes(state, JSImpl) {
     var JS = JSImpl || null;
@@ -237,81 +268,121 @@
     var d = computeDebrief(state);
 
     function line(text, size, bold, gap) {
-      pdf.setFont("helvetica", bold ? "bold" : "normal");
+      pdf.setFont(size >= 16 ? "times" : "helvetica", bold ? "bold" : "normal");
       pdf.setFontSize(size);
       var parts = pdf.splitTextToSize(String(text), W - mg * 2);
-      for (var i = 0; i < parts.length && y < maxY; i++) {
+      for (var i = 0; i < parts.length; i++) {
+        if (y >= maxY) { pdf.addPage(); y = 56; }
         pdf.text(parts[i], mg, y);
         y += size * 1.35;
       }
       y += (gap == null ? 4 : gap);
     }
 
-    line("Code sheet (" + modeLabel(state.mode).toLowerCase() + ")" + (state.training ? " TRAINING" : ""), 16, true, 2);
+    if (pdf.setTextColor) pdf.setTextColor(23, 53, 68);
+    if (state.facility) line(state.facility, 17, true, 4);
+    line("RESUSCITATION RECORD", 9, true, 8);
+    line("Code sheet (" + modeLabel(state.mode).toLowerCase() + ")" + (state.training ? " TRAINING" : ""), 23, true, 10);
     if (state.startedAt) line("Started: " + state.startedAt, 10, false, 0);
     line("Duration: " + fmtMMSS(state.durationSeconds), 10, false, 2);
     line("Patient: ________________________________", 11, false, 8);
-    line("Timeline", 12, true, 2);
-    pdf.setFont("courier", "normal");
+    var staff = teamLines(state).concat(state.scene.team);
+    if (staff.length) line("Care team", 12, true, 5);
+    staff.forEach(function (l) { line(l, 10, false, 5); });
+    line("Timeline", 12, true, 7);
+    pdf.setFont("helvetica", "normal");
     pdf.setFontSize(9.5);
     var rows = state.events.length ? state.events : [{ elapsed: 0, label: "No events logged.", edited: false }];
-    var shown = 0;
     for (var r = 0; r < rows.length; r++) {
-      if (y > maxY - 14) break;
-      var row = fmtMMSS(rows[r].elapsed) + "  " + rows[r].label + (rows[r].edited ? " (edited)" : "");
-      var cut = pdf.splitTextToSize(row, W - mg * 2);
-      if (y + cut.length * 12 > maxY) break;
-      cut.forEach(function (part) { pdf.text(part, mg, y); y += 12; });
-      shown++;
+      var row = rows[r].label + (rows[r].edited ? " (edited)" : "");
+      var cut = pdf.splitTextToSize(row, W - mg * 2 - 84);
+      for (var n = 0; n < cut.length; n++) {
+        if (y + 18 > maxY) { pdf.addPage(); y = 56; }
+        if (r % 2 === 0 && pdf.setFillColor && pdf.rect) {
+          pdf.setFillColor(235, 242, 244); pdf.rect(mg, y - 13, W - mg * 2, 19, "F");
+        }
+        if (!n) {
+          pdf.setFont("courier", "bold"); pdf.text(fmtMMSS(rows[r].elapsed), mg + 9, y);
+          pdf.setFont("helvetica", "normal");
+        }
+        pdf.text(cut[n], mg + 74, y);
+        y += 19;
+      }
     }
-    if (shown < rows.length) {
-      pdf.setFont("helvetica", "normal"); pdf.setFontSize(9.5);
-      pdf.text("+ " + (rows.length - shown) + " further events (see phone log).", mg, y); y += 16;
-    } else { y += 4; }
+    y += 12;
+    line("Debrief", 12, true, 5);
     line("Totals: epinephrine " + c.epi + ", shocks " + c.shocks + ".", 10, true, 0);
     line("Pauses: " + d.pauses + " (" + d.pauseSeconds + " s). Estimated compression fraction: " +
       (d.compressionFractionPct === null ? "not available" : d.compressionFractionPct + "%") + ".", 10, false, 0);
     line("Time to first shock: " + fmtTimeOrDash(d.timeToFirstShock) + ". " +
       "Time to first epinephrine: " + fmtTimeOrDash(d.timeToFirstEpi) + ". " +
       "Rhythm check cycles: " + d.rhythmCycles + ".", 10, false, 6);
+    y += 18;
+    line("Reviewed by: ________________________        Signature: ________________________", 10, false, 16);
     line(CLINICAL_DISCLAIMER, 8.5, false, 0);
     line(MOTION_DISCLAIMER, 8.5, false, 0);
 
+    if (pdf.setPage && pdf.getNumberOfPages && pdf.setDrawColor) {
+      var total = pdf.getNumberOfPages();
+      for (var page = 1; page <= total; page++) {
+        pdf.setPage(page);
+        pdf.setDrawColor(35, 85, 101); pdf.setLineWidth(1.5);
+        pdf.line(mg, 34, W - mg, 34);
+        pdf.setLineWidth(0.5); pdf.line(mg, H - 44, W - mg, H - 44);
+        pdf.setFont("helvetica", "normal"); pdf.setFontSize(8); pdf.setTextColor(35, 85, 101);
+        footerMarks(pdf, mg, H - 34);
+        pdf.setFont("helvetica", "bold"); pdf.setFontSize(9);
+        pdf.text("Made with StewardMD - Code Blue" + (state.training ? "    TRAINING" : ""), mg + 56, H - 20);
+        pdf.text(page + " / " + total, W - mg, H - 20, { align: "right" });
+      }
+    }
     var out = pdf.output("arraybuffer");
     var bytes = out instanceof Uint8Array ? out : new Uint8Array(out || []);
     var pages = (typeof pdf.getNumberOfPages === "function") ? pdf.getNumberOfPages() : 1;
     return { bytes: bytes, pages: pages };
   }
 
-  /* FASTUP 3.4: the same sheet as a document for the Rust PDF maker (smd-pdf.js). It runs onto further pages
-   * instead of stopping at "+ N further events". Used first; jsPDF (buildPdfBytes) when it cannot. */
+  /* Native Rust PDF document. Keep its sections aligned with the jsPDF fallback. */
   function buildDoc(state) {
     var c = computeCounts(state.events), d = computeDebrief(state), B = [];
     function t(text, size, bold, after) { B.push({ t: "text", text: String(text), size: size, b: !!bold, after: after == null ? 3 : after }); }
-    t("Code sheet (" + modeLabel(state.mode).toLowerCase() + ")" + (state.training ? " TRAINING" : ""), 16, true, 2);
+    if (state.facility) t(state.facility, 17, true, 4);
+    t("RESUSCITATION RECORD", 9, true, 8);
+    t("Code sheet (" + modeLabel(state.mode).toLowerCase() + ")" + (state.training ? " TRAINING" : ""), 23, true, 10);
     if (state.startedAt) t("Started: " + state.startedAt, 10, false, 0);
     t("Duration: " + fmtMMSS(state.durationSeconds), 10, false, 2);
     t("Patient: ________________________________", 11, false, 8);
-    t("Timeline", 12, true, 2);
+    var staff = teamLines(state).concat(state.scene.team);
+    if (staff.length) t("Care team", 12, true, 5);
+    staff.forEach(function (l) { t(l, 10, false, 5); });
+    t("Timeline", 12, true, 7);
     var rows = state.events.length ? state.events : [{ elapsed: 0, label: "No events logged.", edited: false }];
-    B.push({ t: "table", cols: [1, 7], border: 0, pad: 1.5, size: 9.5, after: 6, rows: rows.map(function (r) {
+    B.push({ t: "table", cols: [1, 7], border: 0, pad: 4, size: 10, after: 6, rows: rows.map(function (r) {
       return { cells: [{ text: fmtMMSS(r.elapsed) }, { text: r.label + (r.edited ? " (edited)" : "") }] };
     }) });
+    t("Debrief", 12, true, 5);
     t("Totals: epinephrine " + c.epi + ", shocks " + c.shocks + ".", 10, true, 0);
     t("Pauses: " + d.pauses + " (" + d.pauseSeconds + " s). Estimated compression fraction: " +
       (d.compressionFractionPct === null ? "not available" : d.compressionFractionPct + "%") + ".", 10, false, 0);
     t("Time to first shock: " + fmtTimeOrDash(d.timeToFirstShock) + ". " +
       "Time to first epinephrine: " + fmtTimeOrDash(d.timeToFirstEpi) + ". " +
       "Rhythm check cycles: " + d.rhythmCycles + ".", 10, false, 6);
+    t("Reviewed by: ________________________        Signature: ________________________", 10, false, 16);
     t(CLINICAL_DISCLAIMER, 8.5, false, 0);
     t(MOTION_DISCLAIMER, 8.5, false, 0);
-    return { title: "Code sheet", margin: [56, 48, 48, 48], footer: { text: "Page {p} of {n}", align: "center", size: 8 }, blocks: B };
+    return { title: "Code sheet", margin: [56, 48, 48, 48], footer: { text: "Made with StewardMD - Code Blue     |     Page {p} of {n}", align: "center", size: 8 }, blocks: B };
   }
-  // Rust first (bytes or null), else jsPDF; throws only when neither engine exists
+  // jsPDF supports the two graphic marks. Keep native text export if loading fails.
   function pdfBytes(state) {
-    var R = (typeof window !== "undefined") && window.SMD_RUST_PDF_FROM_DOC;
-    var p = R ? R(buildDoc(state)) : Promise.resolve(null);
-    return p.then(function (bytes) { return bytes ? { bytes: bytes } : buildPdfBytes(state); });
+    return Promise.resolve().then(function () {
+      if (!window.jspdf && window.smdLazy) return window.smdLazy("/vendor-jspdf.js");
+    }).then(function () { return buildPdfBytes(state); }).catch(function (err) {
+      if (!window.SMD_RUST_PDF_FROM_DOC) throw err;
+      return window.SMD_RUST_PDF_FROM_DOC(buildDoc(state)).then(function (bytes) {
+        if (!bytes || !bytes.length) throw err;
+        return { bytes: bytes };
+      });
+    });
   }
 
   /* Map a native watch event to a payload. v2 JSON travels as ev.payload or
@@ -350,8 +421,23 @@
     if (handle.statusEl) handle.statusEl.textContent = msg;
   }
 
+  function teamLines(state) {
+    return (state.staff || []).filter(function (r) { return r.name || r.number; }).map(function (r) {
+      return (r.role || "Team") + ": " + r.name + (r.number ? "   ID / Reg. " + r.number : "");
+    });
+  }
+
+  function base64(bytes) {
+    var data = "", u = new Uint8Array(bytes);
+    for (var i = 0; i < u.length; i += 8192) data += String.fromCharCode.apply(null, u.subarray(i, i + 8192));
+    return btoa(data);
+  }
+
   function shareText(handle) {
     var text = renderText(handle.state);
+    if (typeof window !== "undefined" && window.SMD_IS_NATIVE && window.SMD_NATIVE && window.SMD_NATIVE.share) {
+      return window.SMD_NATIVE.share({ text: text, title: "Code sheet" }).catch(function () { setStatus(handle, "Text share cancelled or unavailable."); });
+    }
     var nav = (typeof navigator !== "undefined") ? navigator : {};
     try {
       if (typeof nav.share === "function") {
@@ -388,6 +474,12 @@
   function pdfShare(handle, built) {
     var nav = (typeof navigator !== "undefined") ? navigator : {};
     try {
+      var plugins = window.Capacitor && window.Capacitor.Plugins;
+      if (window.SMD_IS_NATIVE && plugins && plugins.Filesystem && plugins.Share) {
+        return plugins.Filesystem.writeFile({ directory: "CACHE", path: "code-sheet-" + Date.now() + ".pdf", data: base64(built.bytes) })
+          .then(function (file) { return plugins.Share.share({ files: [file.uri], title: "Code sheet" }); })
+          .catch(function () { setStatus(handle, "PDF share cancelled or unavailable. Try sharing text."); });
+      }
       var blob = new Blob([built.bytes], { type: "application/pdf" });
       var file = null;
       try { file = new File([blob], "code-sheet.pdf", { type: "application/pdf" }); } catch (e2) { file = null; }
@@ -537,7 +629,7 @@
     return true;
   }
 
-  function open(payload) {
+  function open(payload, target) {
     if (typeof document === "undefined" || !document.createElement || !document.body) return null;
     closeSheet();
     var state = parsePayload(payload);
@@ -559,10 +651,17 @@
     close.setAttribute("aria-label", "Close code sheet");
     close.addEventListener("click", closeSheet);
     head.appendChild(close);
+    card.appendChild(el("div", "cb-kicker", "StewardMD  /  Resuscitation record"));
     card.appendChild(head);
 
-    var note = el("p", "cb-attach", "Not attached to a patient record. Kept on this device only.");
+    var note = el("p", "cb-attach", target && !state.training ? "WardSynq chart: " + target.label : "PDF: Not attached to a patient record. Review before sharing.");
     card.appendChild(note);
+    var facility = el("label", "cb-facility", "Clinic or hospital (optional)");
+    var field = el("input", "cb-note");
+    field.type = "text"; field.placeholder = "Facility name for this sheet";
+    field.maxLength = 100; field.value = state.facility = facilityName();
+    field.addEventListener("input", function () { state.facility = field.value.trim(); });
+    facility.appendChild(field); card.appendChild(facility);
 
     card.appendChild(el("h3", "cb-h", "Timeline"));
     var list = el("div", "cb-list");
@@ -596,19 +695,52 @@
     var debrief = el("div", "cb-debrief");
     card.appendChild(debrief);
 
+    state.staff = [];
+    card.appendChild(el("h3", "cb-h", "Care team (optional)"));
+    if (state.scene.team.length) card.appendChild(el("p", "cb-sub", state.scene.team.join(", ")));
+    var staff = el("div", "cb-staff");
+    function member(role) {
+      var row = { role: role, name: "", number: "" }, group = el("div", "cb-person");
+      state.staff.push(row);
+      ["role", "name", "number"].forEach(function (key, i) {
+        var input = el("input", "cb-note");
+        input.placeholder = ["Role", "Full name", "ID / Reg. no."][i];
+        input.setAttribute("aria-label", input.placeholder + " " + state.staff.length);
+        input.maxLength = 60; input.value = row[key];
+        input.addEventListener("input", function () { row[key] = input.value.trim(); });
+        group.appendChild(input);
+      });
+      staff.appendChild(group);
+    }
+    member("Doctor"); member("Nurse"); card.appendChild(staff);
+    var add = el("button", "cb-btn", "+ Add team member");
+    add.type = "button"; add.addEventListener("click", function () { member(""); });
+    card.appendChild(add);
     var discs = el("div", "cb-discs");
     discs.appendChild(el("p", "cb-disc", CLINICAL_DISCLAIMER));
     discs.appendChild(el("p", "cb-disc", state.disclaimer || MOTION_DISCLAIMER));
     card.appendChild(discs);
 
     var actions = el("div", "cb-actions");
-    var shareBtn = el("button", "cb-btn cb-primary", "Share as text");
+    var shareBtn = el("button", "cb-btn", "Share as text");
     shareBtn.type = "button";
-    var pdfBtn = el("button", "cb-btn", "PDF");
+    var pdfBtn = el("button", "cb-btn cb-primary", "Share PDF");
     pdfBtn.type = "button";
     pdfBtn.setAttribute("aria-label", "Download or share PDF code sheet");
     actions.appendChild(shareBtn); actions.appendChild(pdfBtn);
     card.appendChild(actions);
+    if (target && !state.training) {
+      var save = el("button", "cb-btn cb-ward", "Save PDF to WardSynq");
+      save.type = "button";
+      save.addEventListener("click", function () {
+        if (save.disabled || !window.confirm("Save this PDF to WardSynq? Verify the patient and encounter: " + target.label)) return;
+        save.disabled = true; setStatus(handle, "Saving PDF…");
+        pdfBytes(state).then(function (built) { return target.save(base64(built.bytes)); }).then(function () {
+          save.textContent = "Saved to WardSynq"; setStatus(handle, "PDF saved to patient documents.");
+        }, function () { save.disabled = false; setStatus(handle, "Save unconfirmed. Check the chart, connection and document permissions before retrying."); });
+      });
+      card.appendChild(save);
+    }
     var status = el("p", "cb-status", "");
     status.setAttribute("role", "status");
     card.appendChild(status);
@@ -655,6 +787,7 @@
 
   var API = {
     open: open,
+    close: closeSheet,
     fromWatchEvent: fromWatchEvent,
     parsePayload: parsePayload,
     computeCounts: computeCounts,

@@ -170,3 +170,22 @@ test("drift rule data: over 2s differs, under does not (watchElapsed basis)", ()
   assert.ok(Math.abs(E.watchElapsed(st, 5000) - 102) > 2);
   assert.ok(Math.abs(E.watchElapsed(st, 5000) - 104) <= 2);
 });
+
+test("Code Blue reuses prepared PrepNucleus speech and falls back on playback error", async () => {
+  const plugin = fakePlugin(), A = await freshAudio(plugin), spoken = [];
+  globalThis.PREP_VOICE = {
+    usable: () => true, unlock() {}, render: async () => {}, idle() {}, stop() {},
+    say: async text => { spoken.push(text); throw Error("playback unavailable"); }
+  };
+  try {
+    A.setMuted("voice", false);
+    await A.unlock();
+    await new Promise(resolve => setImmediate(resolve));
+    A.speak("shockLogged");
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(spoken, ["Shock logged"]);
+    assert.ok(plugin.calls.some(([key, args]) => key === "audioSpeak" && args.text === "Shock logged"));
+    A.setMuted("voice", true);
+    assert.equal(A.speak("shockLogged"), false);
+  } finally { A.shutdown(); delete globalThis.PREP_VOICE; clearNative(); }
+});

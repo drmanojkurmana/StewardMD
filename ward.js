@@ -9271,6 +9271,8 @@
         "<label class=\"w-f\"><span>" + wTH("ward.file-pdf-or-photo-up-to", "File (PDF or photo, up to 10 MB)") + "</span><input id=\"wDocFile\" type=\"file\" accept=\"application/pdf,image/jpeg,image/png,image/webp\"></label>" +
         '<button class="w-btn" data-w-act="docupload">' + ms("upload") + (target ? wTH("ward.upload-new-version", "Upload new version") : wTH("ward.upload", "Upload")) + "</button>" +
         (target ? " <button class=\"w-btn ghost\" data-w-act=\"docnewversioncancel\">" + wTH("ward.cancel", "Cancel") + "</button>" : "") + "</div>";
+    if (d.storageConfigured && G.CodeBlueLive && state.sel && state.sel.encounterId)
+      form = '<button class="w-btn ghost" data-w-act="codebluelive">Open Code Blue</button>' + form;
     return '<div class="w-card">' + head + form +
       (rows ? '<ul class="w-mini">' + rows + "</ul>" : "<p class=\"w-empty\">" + wTH("ward.no-documents-on-file-for-this", "No documents on file for this patient.") + "</p>") + "</div>";
   }
@@ -17338,6 +17340,7 @@
     if (cmd === "immadd") { immunizationAdd(); return; }
     if (cmd === "immerror") { immunizationError(arg); return; }
     if (cmd === "documents") { documentsOpen(); return; }
+    if (cmd === "codebluelive" && G.CodeBlueLive) { G.CodeBlueLive.open({ training: false }); return; }
     if (cmd === "docupload") { documentUpload(); return; }
     if (cmd === "docopen") { documentOpen(arg); return; }
     if (cmd === "docversions") { documentVersionsLoad(arg); return; }
@@ -17612,7 +17615,27 @@
     });
   } catch (e) {}
 
-  G.WARD = { filterRoster: filterRoster, open: open, close: close, _render: _render, _st: st, _growthCard: growthCard, _radWorklistRow: radWorklistRow, _offlineChoice: offlineChoice, _bedsideWrite: bedsideWrite, _dispatch: function (a) { dispatch(a); }, _nextFor: nextFor, _problem: problem, _balanceWindow: balanceWindow, _scoreWhyNot: scoreWhyNot, _pathologyCard: pathologyCard, _labTemplateApply: labTemplateApply, _startDictation: startDictation, _chartCats: CHART_CATS, _chartNavHtml: chartNavHtml, _chartNavKey: chartNavKey, _keys: SHORTCUTS, _keyIntent: keyIntent, _onKey: onKey, _runShortcut: runShortcut,
+  // Keep the chart identity in memory only. Never infer Ward IDs from ICU group IDs.
+  function codeSheetTarget() {
+    var s = st.sel, org = st.orgId, user = offlineActor();
+    if (!org || !s || !s.patientId || !s.encounterId || !user || (st.docs && st.docs.storageConfigured === false)) return null;
+    var pid = s.patientId, visit = s.encounterId;
+    return {
+      label: [s.name, s.mrn || pid, visit].filter(Boolean).join(" / "),
+      save: function (data) {
+        var current = offlineActor();
+        if (!current || current !== user || org !== st.orgId || !st.sel ||
+            st.sel.patientId !== pid || st.sel.encounterId !== visit) return Promise.reject(new Error("chart changed"));
+        return apiPost("/ward/document-upload", { orgId: org, patientId: pid, encounterId: visit,
+          title: "Code Blue resuscitation record", docType: "other", contentType: "application/pdf", dataBase64: data })
+          .then(function (r) {
+            if (!r || !r.ok) throw new Error("upload refused");
+            if (st.docs && st.sel && st.sel.encounterId === visit && st.orgId === org) loadDocuments();
+          });
+      }
+    };
+  }
+  G.WARD = { codeSheetTarget: codeSheetTarget, filterRoster: filterRoster, open: open, close: close, _render: _render, _st: st, _growthCard: growthCard, _radWorklistRow: radWorklistRow, _offlineChoice: offlineChoice, _bedsideWrite: bedsideWrite, _dispatch: function (a) { dispatch(a); }, _nextFor: nextFor, _problem: problem, _balanceWindow: balanceWindow, _scoreWhyNot: scoreWhyNot, _pathologyCard: pathologyCard, _labTemplateApply: labTemplateApply, _startDictation: startDictation, _chartCats: CHART_CATS, _chartNavHtml: chartNavHtml, _chartNavKey: chartNavKey, _keys: SHORTCUTS, _keyIntent: keyIntent, _onKey: onKey, _runShortcut: runShortcut,
     // UI-04 regression test (test/ward-icd-search-stale.test.mjs): drives the live-search input directly.
     _onInput: onInput,
     // The one staff identity rendering, for discharge.js (owner 2026-09-16: name and employee id wherever staff are named).
