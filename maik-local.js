@@ -3584,7 +3584,8 @@
         var f = foldSp(sen).replace(/sulph/g, "sulf").replace(NOT_WARN, " "), ex = /\b(?:except|unless|other than)\b([^.;]*)/i.exec(f), g;
         if (ex && meets(ex[1])) return;   // "no antibiotic for watery diarrhoea, except cholera", asked about cholera
         g = out.length < 3 && governed(f); if (!g) return;
-        var c = WARN_IF.exec(g.rest.replace(/\b(?:except|unless|other than)\b.*$/i, "").replace(/[().;!\s]+/g, " ").trim()); if (c ? !meets(c[1]) : used && !meets(sen)) return;
+        var c = WARN_IF.exec(g.rest.replace(/\b(?:except|unless|other than)\b.*$/i, "").replace(/[().;!\s]+/g, " ").trim()); if (c && c.index > 45) c = null;   // too far along to belong to this warning
+        if (c ? !meets(c[1]) : used && !meets(sen)) return;
         // A fragment ("do not start TPT.") means nothing without the case it belongs to: the whole line is shown.
         var body = sen.length < 60 || /^[a-z]/.test(sen.trim()) ? String(text).trim() : sen.trim(), line = (label ? label + ": " : "") + (body.length > 420 ? sen.trim() : body); if (out.indexOf(line) < 0) out.push(line);
       });
@@ -3598,7 +3599,7 @@
     }); });
     ((d && d.drugs) || []).forEach(function (x) {
       var own = term.test(foldSp(x.name).replace(/sulph/g, "sulf")), body = String(x.dose || "").replace(/\.\s*$/, "") + (x.notes ? ". " + x.notes : "");
-      if (!own) { if (!FOR_WHOM.test(x.name) || meets(x.name)) look(body, FOR_WHOM.test(x.name) ? x.name : ""); return; }
+      if (!own) { if (!FOR_WHOM.test(x.name) || meets(x.name)) look(body, x.name); return; }   // always with its name: paracetamol's "10 to 15 mg/kg ... avoid aspirin" read as an aspirin dose
       // The drug's own row: "Avoid in asthma" has no drug name in it, and counts only when the patient fits.
       String(body).replace(/([.;])\s+/g, "$1\u0001").split("\u0001").forEach(function (sen) { WARN.lastIndex = 0; var w = WARN.exec(sen.replace(NOT_WARN, " ")), c = w && WARN_IF.exec(sen.slice(w.index + w[0].length).replace(/[().;!\s]+/g, " ").trim()); if (c && out.length < 3 && meets(c[1]) && !drugNames(sen).length) out.push(x.name + ": " + sen.trim()); });
     });

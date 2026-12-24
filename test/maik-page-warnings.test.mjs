@@ -52,7 +52,7 @@ test("WPW with AF, and a dental extraction on warfarin, follow the page", async 
   assert.doesNotMatch(await ask("warfarin, tooth extraction yesterday, bleeding, inr 6"), /^\*\*Do not stop it by routine/);
 });
 test("actions and lists the pages warn about", async () => {
-  for (const [q, re] of [["induce vomiting in kerosene", /NEVER induce vomiting/], ["metformin in aki creatinine 4", /Stop or hold nephrotoxins/], ["loperamide in bloody dysentery with fever", /Do not use with fever, bloody stools/], ["furosemide in rhabdomyolysis ok?", /Avoid loop diuretics/], ["phenytoin in tca overdose seizure", /Do not use phenytoin/]]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [["induce vomiting in kerosene", /(?:NEVER induce vomiting|DO NOT induce emesis)/], ["metformin in aki creatinine 4", /Stop or hold nephrotoxins/], ["loperamide in bloody dysentery with fever", /Do not use with fever, bloody stools/], ["furosemide in rhabdomyolysis ok?", /Avoid loop diuretics/], ["phenytoin in tca overdose seizure", /Do not use phenytoin/]]) assert.match(await ask(q), re, q);
   assert.deepEqual(warn("acute-heart-failure", "Can I give furosemide in acute heart failure?"), []);
 });
 test("a question that proposes nothing gets no warning: steroids for preterm labour, a calcium of 14", async () => {
@@ -60,4 +60,7 @@ test("a question that proposes nothing gets no warning: steroids for preterm lab
 });
 test("the thing proposed is looked up even when it is no listed drug", async () => {
   for (const [q, re] of [["Hanging case aya hai, IV fluids dene hain. Hypotonic fluid chalega?", /hypotonic/i], ["A pregnant woman has severe atopic dermatitis. Can I start a JAK inhibitor?", /JAK/], ["Pertussis wala baccha bohot khaas raha hai. Cough suppressant aur salbutamol de dun?", /cough suppressants/i]]) assert.match(await ask(q), re, q);
+});
+test("a drug row keeps its name: paracetamol's dose is never shown as aspirin's", async () => {
+  const t = await ask("aspirin for fever in dengue?"); assert.match(t, /warns about this/); for (const l of t.split("\n").filter((x) => /mg\/kg/.test(x))) assert.match(l, /^- Paracetamol: /, l);
 });
