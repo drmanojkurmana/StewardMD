@@ -54,8 +54,9 @@
     // ULTIMATE(non-Telugu): Large-v3-Turbo Q5_0 (~547 MB) — best on-device English/Hindi (measured en 6.2% WER).
     "large-v3-turbo-q5_0": { label: "Whisper Large V3 Turbo", file: "ggml-large-v3-turbo-q5_0.bin", sha256: "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2", bytes: 574041195 },
     // English only, trained on Indian medical speech (vault/modules/MaiK Scribe.md). windowPad: trained for the short window.
-    // standIn: used while this file is not on the phone yet.
-    "small-med2-q8_0": { label: "Whisper Small · Medical English", onlyLanguage: "en", file: "ggml-small-med2-q8_0.bin", sha256: "acd2651f370be395d275c8f1d45679fb9b132761b0b858e9bfad4f6df8d041a2", bytes: 264464624, windowPad: 160 },
+    // standIn: used while this file is not on the phone yet. noHint: learned the words of the general medical hint, which
+    // then only costs time on every block (measured: same accuracy, about 10% faster without it).
+    "small-med2-q8_0": { label: "Whisper Small · Medical English", onlyLanguage: "en", file: "ggml-small-med2-q8_0.bin", sha256: "acd2651f370be395d275c8f1d45679fb9b132761b0b858e9bfad4f6df8d041a2", bytes: 264464624, windowPad: 160, noHint: true },
     "large-v3-turbo-med2-q5_0": { label: "Whisper Turbo · Medical English", onlyLanguage: "en", file: "ggml-large-v3-turbo-med2-q5_0.bin", sha256: "7428b139d5d3437da4acd8851f9ceffb9292ca6fcf4a7d8337ca3eab446b18a5", bytes: 574041195, windowPad: 160, standIn: "large-v3-turbo-q5_0" },
     // PRO + ULTIMATE Telugu route: vasista22 Telugu-small → ggml → INT8 (q8_0). Benchmark-best Telugu
     // (te WER 14.7%). NOT an off-the-shelf HF file — built by scripts/convert-telugu-whisper-ggml.sh;
@@ -774,7 +775,7 @@
       function begin() {
         if (!current()) return;
         try { console.info("[SV-native] startTranscribe model=" + modelKey + " lang=" + lang); } catch (e) {}
-        var sargs = { model: modelKey, language: lang, initialPrompt: opts.initialPrompt || "",
+        var sargs = { model: modelKey, language: lang, initialPrompt: m.noHint && opts.generalHint ? "" : opts.initialPrompt || "",
             silenceEndpointMs: Number(opts.silenceEndpointMs) || 0 };
         // Opt-in extras (Endoscopy Clinical Reporting). Sent only when asked for, so every other
         // caller's startTranscribe call is byte-for-byte what it was. Older binaries ignore them.
