@@ -1,0 +1,84 @@
+{
+ "id": "lithium-poisoning",
+ "title": "Lithium poisoning",
+ "subject": "toxicology",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Emergency department, ward, ICU",
+ "aliases": [
+  "lithium toxicity",
+  "lithium overdose",
+  "lithium poisoning",
+  "raised lithium level",
+  "lithium tremor confusion"
+ ],
+ "summary": "Stop lithium and any ACE inhibitor, NSAID or diuretic, replace fluid with IV crystalloid, and repeat the level every 4 to 6 hours. Activated charcoal does not work. Haemodialysis for coma, seizures or dangerous arrhythmia at any level, or a level above 4.0 mEq/L with impaired kidney function.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Mild: tremor and brisk reflexes. Tremor can occur at treatment levels.",
+    "Severe: ataxia, confusion, drowsiness, myoclonus, seizures, coma.",
+    "Also vomiting, diarrhoea and cardiac conduction abnormalities.",
+    "Nerve and brain effects are more likely in people already taking lithium and with kidney impairment, fluid loss or low sodium. They can be delayed by up to 24 hours."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "Immediate steps",
+   "items": [
+    "Stop lithium. Stop ACE inhibitors, NSAIDs and diuretics.",
+    "Replace fluid loss with IV crystalloid and monitor electrolytes and fluid balance.",
+    "Send lithium level, creatinine and electrolytes, and do an ECG. Repeat the lithium level every 4 to 6 hours.",
+    "Do not give activated charcoal: it does not bind lithium.",
+    "Whole bowel irrigation may be used within 4 hours of a large ingestion (more than 50 g) of slow-release tablets. Discuss with a toxicologist."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Haemodialysis",
+   "items": [
+    "Recommended at any lithium level if there is reduced consciousness, seizures or life-threatening arrhythmia.",
+    "Recommended if the level is above 4.0 mEq/L and kidney function is impaired.",
+    "Suggested if the level is above 5.0 mEq/L, if there is confusion, or if it is expected to take more than 36 hours to fall below 1.0 mEq/L.",
+    "Haemodialysis is preferred. Continuous renal replacement is acceptable if it is not available.",
+    "Continue until the level is below 1.0 mEq/L or the patient is clearly better. If levels are not readily available, give at least 6 hours.",
+    "Measure levels over the next 12 hours: another session may be needed."
+   ]
+  },
+  {
+   "kind": "disposition",
+   "title": "Disposition",
+   "items": [
+    "Consider discharge only with no neurological signs and a falling level, most recently below 1.5 mmol/L, after a mental health assessment."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "After an acute overdose the level does not match the severity well. Treat the patient, not only the number.",
+    "For lithium, 1 mEq/L equals 1 mmol/L."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "org": "EXTRIP Workgroup",
+   "title": "Extracorporeal Treatment for Lithium Poisoning: Systematic Review and Recommendations",
+   "year": 2015,
+   "url": "https://doi.org/10.2215/CJN.10021014"
+  },
+  {
+   "org": "Austin Clinical Toxicology Service",
+   "title": "Lithium: acute ingestion guideline (version 3)",
+   "year": 2022,
+   "url": "https://origin.austin.org.au/Assets/Files/Acute%20Lithium%20guideline_Nov2022.pdf"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-24"
+ }
+}

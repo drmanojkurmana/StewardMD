@@ -1,0 +1,96 @@
+{
+ "id": "electrical-injury",
+ "title": "Electric shock and electrical injury",
+ "subject": "emergency",
+ "population": "All ages",
+ "basis": "international",
+ "setting": "Emergency department, burns unit",
+ "aliases": [
+  "electric shock",
+  "electrocution",
+  "electrical burn",
+  "electrical injury",
+  "high voltage injury",
+  "current laga"
+ ],
+ "summary": "Resuscitate as trauma and do an ECG. Monitor the heart for 24 hours after a high-voltage (1000 V or more) injury, chest pain, loss of consciousness or an abnormal ECG. Small skin burns can hide deep muscle damage: check CK, potassium and urine, and look for compartment syndrome.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "High voltage is 1000 V or more. If the voltage is not known, treat as high voltage until it is.",
+    "Entry and exit wounds can be small with extensive damage underneath.",
+    "Look for injury from a fall or being thrown, including the cervical spine.",
+    "Children who chew a cord can have mouth burns and airway swelling."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "Immediate steps",
+   "items": [
+    "Make sure the power source is off before touching the patient.",
+    "Resuscitate with ABCDE as for trauma. Ventricular fibrillation is the commonest arrest rhythm; asystole is common after high voltage and lightning.",
+    "ECG. In a well child after low-voltage household current with no arrest, loss of consciousness or burn, an ECG is not needed.",
+    "Remove rings and tight items early. Cool burns and give analgesia.",
+    "High voltage: start balanced crystalloid during the primary survey at 500 mL/hour in adults, 250 mL/hour at 6 to 13 years, 125 mL/hour under 6 years.",
+    "Check pulses, sensation and power in every limb."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Investigations after high voltage",
+   "items": [
+    "CK, creatinine, potassium, lactate, full blood count, and urine for myoglobin.",
+    "Repeat potassium and creatinine every 6 hours.",
+    "Imaging for associated trauma."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Until myoglobin in the urine is excluded, aim for urine output of 1 to 2 mL/kg/hour.",
+    "In children, do not use the Parkland burns formula to calculate fluid.",
+    "Compartment syndrome (tense limb, pain out of proportion): emergency fasciotomy. Do not wait for lost pulses.",
+    "Avoid NSAIDs because of the kidney risk. Do not give diuretics until fluid loss is replaced.",
+    "Update tetanus immunisation."
+   ]
+  },
+  {
+   "kind": "monitoring",
+   "title": "Cardiac monitoring",
+   "items": [
+    "24 hours after any high-voltage injury, and after chest pain, loss of consciousness or an abnormal ECG at any voltage.",
+    "Neurovascular checks every hour in limbs with contact wounds."
+   ]
+  },
+  {
+   "kind": "disposition",
+   "title": "Disposition",
+   "items": [
+    "Low voltage, well, no loss of consciousness, no significant burn, and a normal ECG if one was needed: can go home.",
+    "Admit all high-voltage injuries, rhabdomyolysis, significant burns and anyone who needs monitoring, and discuss with a burns unit.",
+    "Arrange an eye check: cataract can follow an electrical injury."
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "org": "Vanderbilt University Medical Center",
+   "title": "Electrical Injury practice guideline",
+   "year": 2026,
+   "url": "https://www.vumc.org/burn/sites/default/files/public_files/Protocols/Electrical-Injury-July-2026.pdf"
+  },
+  {
+   "org": "Perth Children's Hospital",
+   "title": "Electrical injuries: Emergency Department guideline",
+   "year": 2025,
+   "url": "https://pch.health.wa.gov.au/For-health-professionals/Emergency-Department-Guidelines/Electrical-injuries"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-24"
+ }
+}

@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "version": "d47e413ce9ff",
- "count": 456,
+ "version": "1b14638e5225",
+ "count": 464,
  "subjects": [
   {
    "key": "emergency",
    "label": "Emergency and Resuscitation",
-   "count": 12
+   "count": 14
   },
   {
    "key": "critical-care",
@@ -41,7 +41,7 @@
   {
    "key": "endocrinology",
    "label": "Endocrinology and Diabetes",
-   "count": 22
+   "count": 23
   },
   {
    "key": "neurology",
@@ -51,7 +51,7 @@
   {
    "key": "toxicology",
    "label": "Toxicology and Envenomation",
-   "count": 24
+   "count": 25
   },
   {
    "key": "haematology-oncology",
@@ -61,7 +61,7 @@
   {
    "key": "rheumatology-dermatology",
    "label": "Rheumatology and Dermatology",
-   "count": 31
+   "count": 32
   },
   {
    "key": "psychiatry",
@@ -71,7 +71,7 @@
   {
    "key": "obstetrics-gynaecology",
    "label": "Obstetrics and Gynaecology",
-   "count": 27
+   "count": 30
   },
   {
    "key": "paediatrics",
@@ -103,7 +103,7 @@
   {
    "key": "international",
    "label": "International",
-   "count": 414
+   "count": 422
   },
   {
    "key": "india",
@@ -4264,6 +4264,28 @@
    "status": "ai_drafted"
   },
   {
+   "id": "electrical-injury",
+   "title": "Electric shock and electrical injury",
+   "subject": "emergency",
+   "population": "All ages",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "electric shock",
+    "electrocution",
+    "electrical burn",
+    "electrical injury",
+    "high voltage injury",
+    "current laga"
+   ],
+   "summary": "Resuscitate as trauma and do an ECG. Monitor the heart for 24 hours after a high-voltage (1000 V or more) injury, chest pain, loss of consciousness or an abnormal ECG. Small skin burns can hide deep muscle damage: check CK, potassium and urine, and look for compartment syndrome.",
+   "sources": [
+    "Vanderbilt University Medical Center 2026",
+    "Perth Children's Hospital 2025"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "endometriosis",
    "title": "Endometriosis",
    "subject": "obstetrics-gynaecology",
@@ -6521,6 +6543,27 @@
    "summary": "Recognise cutaneous lichen planus by the '6 Ps' (violaceous, polygonal, planar, pruritic papules/plaques with lacy white Wickham striae), always inspect the oral/genital mucosa and nails, screen for Hepatitis C and drug triggers, and treat with potent topical corticosteroids (or systemic steroids for widespread/erosive/scarring disease).",
    "sources": [
     "European Dermatology Forum 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "lithium-poisoning",
+   "title": "Lithium poisoning",
+   "subject": "toxicology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "lithium toxicity",
+    "lithium overdose",
+    "lithium poisoning",
+    "raised lithium level",
+    "lithium tremor confusion"
+   ],
+   "summary": "Stop lithium and any ACE inhibitor, NSAID or diuretic, replace fluid with IV crystalloid, and repeat the level every 4 to 6 hours. Activated charcoal does not work. Haemodialysis for coma, seizures or dangerous arrhythmia at any level, or a level above 4.0 mEq/L with impaired kidney function.",
+   "sources": [
+    "EXTRIP Workgroup 2015",
+    "Austin Clinical Toxicology Service 2022"
    ],
    "status": "ai_drafted"
   },
@@ -9237,6 +9280,46 @@
    "status": "ai_drafted"
   },
   {
+   "id": "raised-tsh-in-pregnancy",
+   "title": "Raised TSH in pregnancy (subclinical hypothyroidism)",
+   "subject": "endocrinology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "raised tsh in pregnancy",
+    "subclinical hypothyroidism in pregnancy",
+    "high tsh pregnant",
+    "tsh in first trimester",
+    "tpo antibody positive pregnancy"
+   ],
+   "summary": "Use the laboratory's pregnancy range for TSH; if there is none, the upper limit is about 4.0 mIU/L. Check free T4 and TPO antibodies. Treat with levothyroxine if TSH is above 10, or above the range with TPO antibodies. With negative antibodies and TSH up to 10, treatment is optional.",
+   "sources": [
+    "Frontiers in Endocrinology 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "asymptomatic-hyperuricaemia",
+   "title": "Raised uric acid without gout",
+   "subject": "rheumatology-dermatology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "asymptomatic hyperuricaemia",
+    "high uric acid no symptoms",
+    "raised uric acid without gout",
+    "incidental high uric acid",
+    "uric acid high no joint pain"
+   ],
+   "summary": "Do not start allopurinol or febuxostat for a raised uric acid alone. This also applies with kidney disease, heart disease, high blood pressure or kidney stones, and when a scan shows urate crystals. Treat only if gout develops.",
+   "sources": [
+    "American College of Rheumatology 2020"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "rapid-sequence-intubation",
    "title": "Rapid sequence induction and failed intubation (adult)",
    "subject": "anaesthesia",
@@ -10031,6 +10114,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "shoulder-dystocia",
+   "title": "Shoulder dystocia",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "shoulder dystocia",
+    "shoulders stuck at delivery",
+    "turtle sign",
+    "head delivered shoulder stuck",
+    "mcroberts manoeuvre"
+   ],
+   "summary": "Call for help, note the time, and ask the mother to stop pushing. McRoberts position first, then suprapubic pressure from the side of the baby's back with gentle axial traction. If that fails: deliver the posterior arm, internal rotation, or all fours. Never use fundal pressure or strong traction.",
+   "sources": [
+    "NHS Lanarkshire 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "sickle-cell-vaso-occlusive-crisis",
    "title": "Sickle cell disease: vaso-occlusive crisis (adult)",
    "subject": "haematology-oncology",
@@ -10464,6 +10567,27 @@
    "sources": [
     "Getting It Right First Time, NHS England 2026",
     "British Association of Urological Surgeons 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "button-battery-ingestion",
+   "title": "Swallowed button battery",
+   "subject": "emergency",
+   "population": "All ages",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "button battery ingestion",
+    "swallowed battery",
+    "battery in oesophagus",
+    "coin cell ingestion",
+    "disc battery ingestion",
+    "swallowed cell battery child"
+   ],
+   "summary": "X-ray at once in any child 12 years or younger, even with no symptoms: a battery stuck in the oesophagus can burn in 2 hours and must be removed immediately. While going for removal give honey (12 months or older) or sucralfate if it was swallowed within 12 hours. Do not induce vomiting.",
+   "sources": [
+    "National Capital Poison Center 2018"
    ],
    "status": "ai_drafted"
   },
@@ -11068,6 +11192,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "umbilical-cord-prolapse",
+   "title": "Umbilical cord prolapse",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cord prolapse",
+    "umbilical cord prolapse",
+    "prolapsed cord",
+    "cord felt in vagina",
+    "cord outside vagina labour"
+   ],
+   "summary": "Call for help and prepare for immediate birth in theatre. Lift the presenting part off the cord by hand or by filling the bladder, with the mother knee-chest or left lateral. Handle the cord as little as possible and do not push it back. Caesarean unless vaginal birth is imminent.",
+   "sources": [
+    "RCOG 2014"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "urinary-incontinence-women",
    "title": "Urinary incontinence and overactive bladder in women",
    "subject": "urology",
@@ -11233,6 +11377,28 @@
    "summary": "First rule out anaphylaxis (airway oedema, wheeze, hypotension -> immediate IM Adrenaline!) and bradykinin-mediated angioedema (ACE-inhibitor or hereditary angioedema, NO hives, does NOT respond to antihistamines/steroids!).",
    "sources": [
     "EAACI, GA2LEN, EuroGuiDerm and APAAACI 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "vulvovaginal-candidiasis",
+   "title": "Vaginal thrush (vulvovaginal candidiasis)",
+   "subject": "obstetrics-gynaecology",
+   "population": "Adults",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "vaginal thrush",
+    "vaginal candidiasis",
+    "vulvovaginal candidiasis",
+    "vaginal yeast infection",
+    "curdy white discharge",
+    "itching with white discharge",
+    "recurrent thrush"
+   ],
+   "summary": "Itching with thick curdy discharge and vaginal pH below 4.5. Not pregnant: fluconazole 150 mg by mouth once, or a vaginal azole for 3 to 14 days. Pregnant: only a vaginal azole for 7 days; do not give oral fluconazole. Partners need no routine treatment.",
+   "sources": [
+    "CDC 2021"
    ],
    "status": "ai_drafted"
   },

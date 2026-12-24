@@ -1,0 +1,94 @@
+{
+ "id": "button-battery-ingestion",
+ "title": "Swallowed button battery",
+ "subject": "emergency",
+ "population": "All ages",
+ "basis": "international",
+ "setting": "Emergency department",
+ "aliases": [
+  "button battery ingestion",
+  "swallowed battery",
+  "battery in oesophagus",
+  "coin cell ingestion",
+  "disc battery ingestion",
+  "swallowed cell battery child"
+ ],
+ "summary": "X-ray at once in any child 12 years or younger, even with no symptoms: a battery stuck in the oesophagus can burn in 2 hours and must be removed immediately. While going for removal give honey (12 months or older) or sucralfate if it was swallowed within 12 hours. Do not induce vomiting.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Most serious battery ingestions are not witnessed. Think of it in acute airway obstruction, noisy breathing, drooling, vomiting, chest or abdominal pain, difficulty swallowing, or refusing food.",
+    "Treat every presumed swallowed coin as a possible battery. On X-ray look for the double rim (halo) on the AP view and the step-off on the lateral view.",
+    "A battery in the oesophagus may cause no symptoms at first."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "Immediate steps",
+   "items": [
+    "Age 12 years or younger: X-ray immediately to locate the battery. Do not wait for symptoms.",
+    "Older than 12 years: X-ray immediately if the battery is larger than 12 mm or the size is unknown, if there are any symptoms, if more than one battery or a magnet was swallowed, or if there is oesophageal disease.",
+    "The X-ray must include the whole neck, oesophagus and abdomen. If the battery is in the oesophagus, take both AP and lateral views.",
+    "Battery in the oesophagus: remove it immediately, by endoscopy if possible. Do not delay because the patient has eaten or was given honey or sucralfate.",
+    "Honey 10 mL by mouth every 10 minutes, up to 6 doses, on the way to hospital: only if 12 months or older, able to swallow, and the battery was swallowed within the last 12 hours.",
+    "Apart from honey or sucralfate, keep nil by mouth until an oesophageal battery is ruled out.",
+    "Do not induce vomiting."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "After the X-ray",
+   "items": [
+    "After removal, inspect the oesophagus. If there is no perforation, irrigate the burn with 50 to 150 mL of sterile 0.25% acetic acid in small amounts, with suction.",
+    "Battery beyond the oesophagus and no symptoms: let it pass. Normal diet at home, check the stools, repeat the X-ray if not seen in 10 to 14 days.",
+    "Remove a battery from the stomach or beyond if a magnet was also swallowed, if symptoms develop, or if a battery of 15 mm or more is still in the stomach after 4 days in a child under 6 years."
+   ]
+  },
+  {
+   "kind": "monitoring",
+   "title": "After an oesophageal burn",
+   "items": [
+    "Admit: swelling can worsen and block the airway.",
+    "Watch for delayed perforation, tracheo-oesophageal fistula, vocal cord paralysis and bleeding from a fistula into a large vessel. These can appear days to weeks after removal.",
+    "A small bleed can be the warning of a vessel fistula: involve cardiothoracic surgery early.",
+    "Soft food only for 28 days after an oesophageal battery is removed."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Do not give honey to a child under 12 months.",
+    "Do not give honey or sucralfate if the battery may have been in the oesophagus for more than 12 hours.",
+    "Do not use ipecac, laxatives, or blind removal with a balloon catheter or magnet.",
+    "Check both ears and the nose for another battery."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Honey",
+   "dose": "10 mL by mouth every 10 minutes, up to 6 doses",
+   "notes": "Age 12 months or older, able to swallow, within 12 hours of swallowing. Never a reason to delay removal."
+  },
+  {
+   "name": "Sucralfate suspension 1 g/10 mL",
+   "dose": "10 mL by mouth every 10 minutes, up to 3 doses",
+   "notes": "From X-ray diagnosis until sedation for endoscopy. Not if more than 12 hours in the oesophagus."
+  }
+ ],
+ "sources": [
+  {
+   "org": "National Capital Poison Center",
+   "title": "Button battery ingestion triage and treatment guideline",
+   "year": 2018,
+   "url": "https://www.poison.org/battery/guideline"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-24"
+ }
+}
