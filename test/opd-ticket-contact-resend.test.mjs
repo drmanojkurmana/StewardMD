@@ -165,3 +165,12 @@ test("screens: the console row actions in all three row builders, no em dash in 
   const block = opd.slice(opd.indexOf("function contactButtons"), opd.indexOf("function resendMessage") + 1200);
   assert.doesNotMatch(block, /[—–]/, "no em or en dash");
 });
+
+test("resend: after a patient is moved back, one resend never makes the automatic messages repeat", async () => {
+  const t = await setup(); try {
+    Object.assign(docs.get("q_tickets/" + t.id).fields, { status: "waiting", position: 4, n_stage: 3 });
+    const r = await api("/ticket/resend", "POST", { sessionId: t.sessionId, ticketId: t.id }, NURSE);
+    assert.equal(r.state, "sent", JSON.stringify(r)); assert.equal(r.event, "ahead5");
+    assert.equal(ticket(t.id).n_stage, 3);
+  } finally { teardown(); }
+});
