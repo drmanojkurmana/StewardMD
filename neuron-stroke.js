@@ -1,5 +1,5 @@
 /* Neûron Stroke Lab: score the NIHSS on a drawn patient, read a plain CT report, then treat against the clock. ES5.
-   The lab stays locked until the stroke and bleed protocols are approved; open() holds the full flow for that day. */
+   Open since the owner approved the lab on 2026-12-24. */
 (function (G) {
   "use strict";
   var host = G.NEURON, L = host && host._labs, ART = G.NEURON_LESION_ART;
@@ -318,5 +318,5 @@
     shown = ""; U = { phase: "story", idx: 0, given: {}, ct: null, ctOk: false, stepIdx: 0, stepPick: null, stepsOk: true, stepsRight: 0, dosePick: null, doseOk: null, t0: Date.now(), recorded: false };
     show();
   }
-  L.add({ id: "stroke", title: S.title, line: S.line, locked: T("Opens after the stroke and bleed protocols are approved", "स्ट्रोक और bleed प्रोटोकॉल मंज़ूर होने के बाद खुलेगी"), count: 20, open: open, thumb: '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="24" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M36 20v16l11 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' });
+  L.add({ id: "stroke", title: S.title, line: S.line, count: 20, open: open, thumb: '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="24" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M36 20v16l11 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' });
 })(typeof window !== "undefined" ? window : this);
