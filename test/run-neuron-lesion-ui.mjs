@@ -3,7 +3,7 @@
    USAGE: PORT=<free> CHROME_PORT=<free> [SHOTS=dir] node test/run-neuron-lesion-ui.mjs */
 import { start } from "./otos-harness.mjs";
 const h = await start("neuron-lesion", [8976, 9476], { id: "smdNeuron", G: "NEURON", key: "smd_neuron_prefs", files: /\/neuron|specialty-/ }), { ok, ev, until, tap, text, shot, sleep } = h;
-await h.size(390, 844); await h.app(); await h.theme(true); if (!ok(await h.labs(), "Labs tab")) await h.end();
+await h.size(390, 844); await h.app("?neuron=1"); await h.theme(true); if (!ok(await h.labs(), "Labs tab")) await h.end();
 ok(/Stroke Lab/.test(await text()) && /Opens after the stroke and bleed protocols are approved/.test(await text()), "the Stroke Lab is listed and closed"); await shot("hub");
 await tap("[data-act=lab][data-t=stroke]"); ok(await ev(`return !!document.querySelector("#smdNeuron .ol-labs");`) === true, "tapping it does not open it");
 await tap("[data-act=lab][data-t=lesion]"); ok(await until(`return document.querySelectorAll("#smdNeuron .ol-case").length===24;`), "24 patients are listed");

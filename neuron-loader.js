@@ -3,7 +3,7 @@
    The first open injects the engine and lab stylesheets and scripts, in order, all at one ?v= token, then the
    models listed in neuron/models.json (an ordered list: a shared core before the models that use it). neuron.js
    replaces window.NEURON with the real host, and the call that started the load goes through to it.
-   Kill switch (same rule as the home tile in home.js): localStorage smd_neuron = "0" or ?neuron=0 for this load. */
+   Owner only for now (PUBLIC below). Kill switch: localStorage smd_neuron = "0" or ?neuron=0 for this load. */
 (function (G) {
   "use strict";
   var V = "nrn1";
@@ -13,8 +13,15 @@
   var BASE = G.SMD_NEURON_BASE || "/neuron/";
   var loading = null;
 
+  // Until the owner approves the check table (docs/neuron/check-lesion.md) only the owner's account sees Neûron.
+  // On that approval set PUBLIC to true, here and nowhere else: the home tile asks this function.
+  var PUBLIC = false;
   function enabled() {
-    try { var q = (G.location.search.match(/[?&]neuron=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return G.localStorage.getItem("smd_neuron") !== "0"; } catch (e) { return true; }
+    try {
+      var q = (G.location.search.match(/[?&]neuron=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true";
+      var v = G.localStorage.getItem("smd_neuron"); if (v === "0") return false;
+      return PUBLIC || v === "1" || !!(G.SMD_isOwner && G.SMD_isOwner());
+    } catch (e) { return PUBLIC; }
   }
   function css(href) {
     if (G.document.querySelector('link[data-neuron="' + href + '"]')) return;

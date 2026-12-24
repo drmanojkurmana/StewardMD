@@ -14,10 +14,13 @@ test("app boot loads only neuron-loader.js, at the loader's own token, and every
   for (const id of J("neuron/models.json").models) assert.ok(existsSync("neuron-models/" + id + ".js"), id);
 });
 test("a kill switch in the loader, the host and the Home tile; both levels free", () => {
-  const h = read("home.js"), tile = h.slice(h.indexOf('act: "neuron"'), h.indexOf('act: "neuron"') + 420);
-  assert.ok(/smd_neuron"\) !== "0"/.test(tile) && /\[\?&\]neuron=/.test(tile));
-  assert.ok(/smd_neuron"\) !== "0"/.test(read("neuron-loader.js")) && /flag: "smd_neuron"/.test(read("neuron.js")));
+  const h = read("home.js"), tile = h.slice(h.indexOf('act: "neuron"'), h.indexOf('act: "neuron"') + 220);
+  assert.match(tile, /NEURON_LOADER\.enabled\(\)/); assert.match(read("neuron.js"), /flag: "smd_neuron"/);
   assert.match(read("neuron.js"), /levels: \{ free: \["mbbs", "resident"\] \}/);
+});
+test("only the owner sees it until the check table is approved; the switch and the link override both ways", () => {
+  const run = (search, stored, owner) => { const G = { location: { search }, localStorage: { getItem: () => stored }, SMD_isOwner: () => owner }; new Function("window", read("neuron-loader.js"))(G); return G.NEURON_LOADER.enabled(); };
+  assert.equal(run("", null, true), true); assert.equal(run("", null, false), false); assert.equal(run("", "1", false), true); assert.equal(run("", "0", true), false); assert.equal(run("?neuron=1", null, false), true); assert.equal(run("?neuron=0", null, true), false);
 });
 test("every list that names the specialty modules names Neûron", () => {
   for (const [f, re] of [["swipe-back.js", /window\.NEURON\.back\(\)/], ["swipe-back.js", /"OTOS", "NEURON"/], ["smd-loader.js", /smdNeuron: "think"/], ["review-desk.js", /NEURON_LOADER/], ["tool-groups.js", /\bneuron: \[/], ["search.js", /\bneuron: "neuron neurology/],

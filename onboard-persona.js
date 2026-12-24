@@ -62,7 +62,7 @@
      tools: the persona's own modules first, in the order they should meet them. */
   var FAMILY = {
     student: { story: "p_student", demo: "student", name: "MBBS student",
-      tools: ["prep", "clinix", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "otos", "neuron", "askai", "guidelines"],
+      tools: ["prep", "clinix", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "otos", "askai", "guidelines"],
       line: "Questions for your exams, clinical skills step by step, and the visual subjects learned by doing." },
     intern: { story: "p_intern", demo: "intern", name: "Intern",
       tools: ["prep", "calculators", "clinix", "drugmenu", "dosecalc", "kxlearn", "askai", "guidelines"],

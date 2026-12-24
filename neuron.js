@@ -2,7 +2,7 @@
    Otós. This file is the host config; the labs register themselves (neuron-labs.js, neuron-lesion.js). Content lives in
    neuron/, pure models in neuron-models/ (window.NEURON_MODELS).
    Loaded on first open by neuron-loader.js, the only Neûron file the app loads at boot.
-   Kill switch (same as the home tile): localStorage smd_neuron = "0" or ?neuron=0 for the current load.
+   Owner only for now, and the kill switch: see enabled() in neuron-loader.js.
    Both levels are listed as free while the app is in testing. Content is ai_drafted and every screen carries the draft
    footer. Stage 1 is the Lesion Lab; the Stroke Lab stays closed until its protocols are approved. */
 (function (G) {
