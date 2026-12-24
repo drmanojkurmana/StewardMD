@@ -14,7 +14,7 @@
  */
 
 #cblRoot {
-  position: fixed; inset: 0; height: 100dvh; z-index: 14000;
+  position: fixed; inset: 0; height: 100dvh; z-index: 10000;
   display: none; flex-direction: column; overflow: hidden;
   /* Night Shift v3 tokens (default dark) */
   --cbl-bg: #101317; --cbl-surface: #171b20; --cbl-ink: #f4f7fa;
@@ -1202,6 +1202,3 @@ body:not(.dark) #cblRoot .cbl-btn.cbl-primary {
 @media (max-width: 480px) {
   #cblRoot .cbl-status:has(.cbl-watchchip) [data-act="audio"] span { display: none; }
 }
-#cblRoot .cbl-inputbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-#cblRoot .cbl-inputbar button{min-height:44px}
-#cblRoot .cbl-inputbar button[aria-pressed=true]{background:var(--cbp-accent,#3B82F6);color:var(--cbp-accent-ink,#101317)}

@@ -649,11 +649,6 @@
           self._speechSub = SP.addListener("partialResults", function (data) {
             if (!current()) return;
             var m = data && data.matches && data.matches[0];
-            // A command is a single completed utterance, never a dictation prefix.
-            if (opts.onCommand) {
-              if (data && data.commandFinal === true && m) opts.onCommand(m);
-              return;
-            }
             if (m != null) { last = stitch(m); if (opts.onPartial) opts.onPartial(last); }
             // Ranked alternatives, when the caller wants them (opts.onMatches): the native side already
             // sends up to maxResults matches; onPartial above keeps the first for existing callers.
@@ -685,19 +680,6 @@
         }
         var startOpts = { language: opts.language || navigator.language || "en-US", partialResults: opts.partialResults !== false, popup: false, maxResults: opts.maxResults || 5 };
         if (opts.onDevice === "prefer" || opts.onDevice === "require") startOpts.onDevice = opts.onDevice;
-        if (opts.onCommand && opts.commandHints) {
-          startOpts.commandHints = opts.commandHints;
-          startOpts.partialResults = !isIOS;
-          if (!isIOS) {
-            // Older Android builds only stream cumulative dictation. Never show a silent listener.
-            self.lastSpeechMode = null;
-            return SP.available().then(function (caps) {
-              if (!current() || done) return;
-              if (!caps || !caps.commandFinal) throw new Error("command-update-required");
-              return SP.start(startOpts);
-            });
-          }
-        }
         self.lastSpeechMode = null;
         return SP.start(startOpts);
       }).then(function (res) {
