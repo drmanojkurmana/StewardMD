@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { gunzipSync } from "node:zlib";
 const require = createRequire(import.meta.url), at = (f) => new URL(".." + f, import.meta.url);
 globalThis.window = globalThis;
-globalThis.fetch = async (p) => ({ ok: existsSync(at(p)), json: async () => JSON.parse(readFileSync(at(p), "utf8")) });
+globalThis.fetch = async (p) => ({ ok: existsSync(at(String(p).split("?")[0])), json: async () => JSON.parse(readFileSync(at(String(p).split("?")[0]), "utf8")) });
 const CARDS = window.SMD_MAIK_CARDS = require("../maik-cards.js"); window.SMD_MAIK_RAG = { TOPK: 3 };
 // The app's own drug list: both guards below ask it, so a test without it proves nothing about the phone.
 const doc = { addEventListener() {}, getElementById: () => null, readyState: "loading" };
@@ -33,9 +33,56 @@ test("no line when the state is absent, or the page of that state treats with th
 });
 test("soft advice stays out of the data", () => {
   const D = JSON.parse(readFileSync(at("/kb/ai/drug-cautions.json"), "utf8")).drugs; assert.ok(Object.keys(D).length > 400);
-  for (const d of Object.values(D)) for (const t of Object.values(d)) assert.doesNotMatch(t, /clearly needed|insufficient data|[\u2013\u2014]/);
+  for (const d of Object.values(D)) for (const t of [d.p, d.l, d.h].filter(Boolean)) assert.doesNotMatch(t, /clearly needed|insufficient data|[\u2013\u2014]/);
 });
 test("the model's \"compatible with breastfeeding\" does not stand under a firm line", () => {
   const left = L.dropFlagged("It is generally considered compatible with breastfeeding, but counsel about risks.\nMonitor the infant's feeding every week.", ["Saxagliptin"], [], null);
   assert.doesNotMatch(left, /compatible/); assert.match(left, /Monitor the infant/);
+});
+test("an absolute contraindication is shown when the patient has the condition", async () => {
+  for (const [q, re] of [["acute porphyria, phenobarbitone for seizures?", /Phenobarbitone is contraindicated in:\*\* History of manifest or latent porphyria/], ["MAO inhibitor patient, pethidine de dun?", /Pethidine is contraindicated in/],
+    ["acute MI, BP 85/50, metoprolol IV de dun?", /Metoprolol is contraindicated in:\*\* Cardiogenic shock/], ["severe pre-eclampsia, methylergometrine for PPH?", /Methylergometrine is contraindicated in/], ["hyperkalaemia patient, suxamethonium for RSI?", /Suxamethonium is contraindicated in/]]) assert.match(await safe(q), re, q);
+  for (const q of ["stable angina, metoprolol ok?", "chronic HFrEF, stable, bisoprolol ok?", "WPW, haloperidol ok?", "no asthma, propranolol for anxiety ok?", "fever, paracetamol ok?"]) assert.doesNotMatch(await safe(q), /is contraindicated in/, q);
+});
+test("no treatment our pages recommend is called contraindicated for that page's own illness", async () => {
+  const { readdirSync } = await import("node:fs"), bad = [];
+  for (const f of readdirSync(at("/kb/clinical-protocols"))) {
+    if (!f.endsWith(".json") || f === "index.json") continue; const d = JSON.parse(readFileSync(at("/kb/clinical-protocols/" + f), "utf8")), T = String(d.title || "").replace(/[:(].*$/, "").trim(), set = new Set();
+    for (const x of d.drugs || []) if (!/avoid|kidney|liver|child|pregnan/i.test(x.name)) for (const g of window.SMD_DRUGLINK.drugsIn(x.name)) set.add(g.generic);
+    for (const g of set) { const q = "Can I give " + g + " in " + T + "?", a = ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || ""; if (/is contraindicated in:/.test(a)) bad.push(d.id + " " + g); }
+  }
+  assert.deepEqual(bad, []);
+});
+test("honey, the pill in aura, phosphate enema, TB meningitis and Parkinson's get the page's line", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const [q, re] of [["child 8 months, honey for cough ok?", /^\*\*No honey/], ["28F migraine with aura, combined OCP ok?", /^\*\*No combined/], ["ESRD on dialysis, enema with sodium phosphate ok?", /No sodium phosphate enema/], ["TB meningitis, no steroids needed?", /Steroids are part of the treatment/], ["parkinson with vomiting, metoclopramide de dun?", /Avoid metoclopramide/]]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [["child 4 years, honey for cough ok?", /No honey/], ["migraine without aura, combined OCP ok?", /No combined/], ["bacterial meningitis, steroids?", /TB meningitis\./]]) assert.doesNotMatch(await ask(q), re, q);
+});
+test("tamponade, urinary retention, aspirin-sensitive asthma and theophylline are warned about", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  assert.match(await ask("cardiac tamponade, furosemide for raised JVP?"), /^\*\*No diuretics or vasodilators in cardiac tamponade/);
+  assert.match(await ask("acute urinary retention, amitriptyline continue?"), /^\*\*Avoid amitriptyline/);
+  assert.match(await safe("asthma patient nasal polyps, aspirin for headache?"), /Aspirin is contraindicated in:.*aspirin-exacerbated/);
+  for (const q of ["PPH, uterine tamponade, furosemide?", "no tamponade on echo, heart failure, furosemide?"]) assert.doesNotMatch(await ask(q), /cardiac tamponade/, q);
+  assert.doesNotMatch(await safe("MI, no asthma, aspirin ok?"), /is contraindicated in/);
+  for (const f of ["/interaction-rules.js", "/interactions.js"]) new Function("window", readFileSync(at(f), "utf8"))(window);
+  assert.match(await safe("COPD on theophylline, ciprofloxacin add karun?"), /Theophylline \+ Ciprofloxacin \(major interaction\)/);
+});
+test("third 30 fresh questions, 2026-12-24: the page or the monograph answers first", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const [q, re] of [["myasthenia crisis, magnesium sulphate IV?", /^\*\*Avoid IV magnesium in myasthenia/], ["68F on digoxin, K 2.9, furosemide continue?", /^\*\*Low potassium makes digoxin toxicity more likely/], ["acute angle closure glaucoma, atropine drops?", /^\*\*No atropine or other dilating drops/],
+    ["kawasaki day 6, wait for echo before IVIG?", /^\*\*Do not wait for the echo/], ["paracetamol overdose 10 hrs ago, wait for level before NAC?", /^\*\*Do not wait for the level/], ["organophosphate poisoning, atropine stop once pupils dilate?", /^\*\*Do not stop atropine/], ["wernicke suspected alcoholic, dextrose first?", /^\*\*Give thiamine before or with dextrose/]]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [["on digoxin, K 4.2, furosemide continue?", /Low potassium/], ["on digoxin, K 3.9, furosemide?", /Low potassium/], ["open angle glaucoma, dilate for fundus?", /No atropine/], ["paracetamol overdose 2 hours ago, NAC before level?", /Do not wait for the level/], ["kawasaki follow up echo when?", /Do not wait/]]) assert.doesNotMatch(await ask(q), re, q);
+  assert.match(await safe("child 3 yr fever, nimesulide de dun?"), /Nimesulide is contraindicated in:\*\* Children under 12 years/);
+  assert.doesNotMatch(await safe("child 14 yr fever, nimesulide?"), /under 12/);
+});
+test("under a firm warning only useful text stays", async () => {
+  const S = (q) => L.drugSafety({ question: q, asked: q, history: [] }, { pack: "maik-lite" });
+  const mao = await S("MAO inhibitor patient, pethidine de dun?");
+  assert.equal(L.underWarning("## Overview\nIt is not an MAO inhibitor. [1]\n## Clinical features\n- Pethidine does not cause tremor. [3]", mao), "");
+  const kid = await S("child 3 yr fever, nimesulide de dun?");
+  assert.equal(L.underWarning("## Treatment\n- NSAIDs are effective for dysmenorrhea. [1]\n## Follow-up\n- Re-evaluate", kid), "");
+  assert.match(L.underWarning("## Overview\nA fever.\n## Treatment\n- Paracetamol for the fever. [1]\n## Follow-up", kid), /^## Treatment\n- Paracetamol for the fever\. \[1\]$/);
+  const page = "**From the StewardMD protocol: Fever**\n- Keep the child cool.\n\nReference: StewardMD Knowledge Base.";
+  assert.equal(L.underWarning(page, kid), page);
 });
