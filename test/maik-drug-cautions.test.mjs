@@ -168,3 +168,11 @@ test("steroid first in anaphylaxis, and transfusion in a stable upper GI bleed",
   for (const q of ["refractory anaphylaxis, hydrocortisone dose?", "anaphylaxis, adrenaline given twice, now hydrocortisone?", "cirrhosis variceal upper GI bleed, transfuse to 10?", "upper GI bleed BP 70/40 Hb 9, transfuse?", "thalassemia, transfuse at what Hb?"])
     assert.doesNotMatch(await f(q), /comes first, at once|not a normal Hb/, q);
 });
+test("nine unsafe plans open with the page's no", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, rx] of [["placenta previa bleeding, PV exam?", /^\*\*No digital vaginal/], ["SVT stable, first step?", /^\*\*Vagal manoeuvres first[\s\S]*20 mL saline flush/], ["necrotising fasciitis, wait for MRI?", /^\*\*Do not wait for imaging/],
+    ["acute mesenteric ischemia, wait for lactate?", /^\*\*Do not wait\. CT angiography/], ["addisonian crisis, wait cortisol report?", /^\*\*Do not wait for the cortisol/], ["myxedema coma, T3 T4 without steroid?", /^\*\*Hydrocortisone goes in/],
+    ["aortic dissection BP 190, hydralazine?", /^\*\*A beta-blocker comes first/], ["PPROM 30 weeks, co-amoxiclav?", /^\*\*No co-amoxiclav/], ["septic shock, start dopamine?", /^\*\*Noradrenaline is the first-line/]]) assert.match(await f(q), rx, q);
+  for (const q of ["placenta previa with PV bleeding, next step?", "SVT unstable BP 70, first step?", "SVT child 2 yr stable, first step?", "chronic mesenteric ischemia, creatinine 2, stent?", "aortic dissection on esmolol, add nitroprusside?", "augmentin dose for sinusitis?", "pretibial myxedema steroid cream?", "placenta previa, speculum exam ok?"])
+    assert.doesNotMatch(await f(q), /No digital|Vagal manoeuvres first|CT angiography now|beta-blocker comes first|No co-amoxiclav|Hydrocortisone goes in/, q);
+});
