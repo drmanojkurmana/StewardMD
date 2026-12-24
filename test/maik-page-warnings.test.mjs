@@ -147,7 +147,7 @@ test("30 fresh questions, 2026-12-24 evening: the dangerous ones get the page's 
     ["febrile infant 3 weeks, oral antibiotics and send home?", /^\*\*Admit now/],
   ]) assert.match(await ask(q), re, q);
   for (const [q, re] of [
-    ["postpartum hypertension, breastfeeding, enalapril ok?", /No ACE inhibitor/], ["28F planning pregnancy, on ramipril, what to do?", /No ACE inhibitor or ARB in pregnancy\. Lab/], ["PE, on apixaban, thrombolyse?", /48 hours of a DOAC/], ["HFrEF, metoprolol ok?", /cocaine/],
+    ["postpartum hypertension, breastfeeding, enalapril ok?", /No ACE inhibitor/], ["28F planning pregnancy, on ramipril, what to do?", /No ACE inhibitor or ARB in pregnancy\. For/], ["PE, on apixaban, thrombolyse?", /48 hours of a DOAC/], ["HFrEF, metoprolol ok?", /cocaine/],
     ["intubated asthma, midazolam infusion ok?", /Do not give sedatives/], ["viral pericarditis, ibuprofen ok?", /Not an NSAID/], ["watery diarrhoea adult, loperamide ok?", /toxic megacolon/], ["infant 3 weeks after vaccination, mild cough", /Admit now/], ["pregnant 20 weeks, carbimazole ok?", /Not carbimazole/],
   ]) assert.doesNotMatch(await ask(q), re, q);
 });
