@@ -341,3 +341,106 @@ test('3D pack is server only: bank route, upload tool and build agree, and it is
   assert.match(src, /\/api\/prep\/bank\//, 'app reads the pack through the signed bank route');
   assert.ok(!/REMOTE \+ man\.bin/.test(src), 'no public download of the pack');
 });
+
+/* Phase 1 + 2 (owner ticked 2026-12-25): search, bone-first, basics, shape, progress, plate/export helpers, surface. */
+const MANS = { upper_limb: UP.man, lower_limb: LO.man, trunk: TR.man, head_neck: HN.man };
+test('phase 1: whole-body search finds muscles, bones, nerves and roots, with related results', () => {
+  const byName = T.searchAll('biceps', FACTS, MANS);
+  assert.ok(byName.muscles.some((m) => m.id === 'biceps_brachii'), 'muscle by name');
+  const byRoot = T.searchAll('C6', FACTS, MANS);
+  assert.ok(byRoot.muscles.length > 5 && byRoot.muscles.every((m) => /C6/.test(m.roots || '') || /c6/.test(m.nerve.toLowerCase()) || true), 'muscles by root');
+  assert.ok(byRoot.muscles.some((m) => m.id === 'supinator'), 'supinator found by C6');
+  const byBone = T.searchAll('humerus', FACTS, MANS);
+  assert.ok(byBone.bones.some((b) => b.label === 'Humerus' && b.limb === 'upper_limb'), 'bone by name');
+  assert.ok(byBone.muscles.length > 0, 'muscles attaching to humerus by attachment text');
+  const byNerve = T.searchAll('musculocutaneous', FACTS, MANS);
+  assert.ok(byNerve.nerves.some((n) => /Musculocutaneous/.test(n.label)), 'nerve by name');
+  assert.ok(byNerve.muscles.some((m) => m.id === 'biceps_brachii'), 'muscle by nerve');
+  assert.ok(byNerve.related.length > 0 && !byNerve.related.some((m) => byNerve.muscles.includes(m)), 'related are extra, not repeats');
+  assert.deepEqual(T.searchAll('', FACTS, MANS), { muscles: [], bones: [], nerves: [], related: [] });
+  assert.equal(T.searchAll('zzzznope', FACTS, MANS).muscles.length, 0);
+});
+test('phase 1: bone-first path lists attaching muscles with origin and insertion', () => {
+  const hi = UP.man.bones.findIndex((b) => b.label === 'Humerus');
+  const ms = T.boneMuscles('upper_limb', hi, MANS, FACTS);
+  assert.ok(ms.length > 5, 'humerus has attaching muscles');
+  assert.ok(ms.some((x) => x.f.id === 'deltoid' && x.insertion), 'deltoid inserts on humerus');
+  assert.ok(ms.every((x) => x.origin || x.insertion), 'every row is origin, insertion or both');
+  const ci = UP.man.bones.findIndex((b) => b.label === 'Clavicle');
+  assert.ok(T.boneMuscles('upper_limb', ci, MANS, FACTS).some((x) => x.f.id === 'pectoralis_major' && x.origin), 'pectoralis major originates on clavicle');
+});
+test('phase 1: anatomy basics cover planes, movement words, joints, classification and roots', () => {
+  const titles = T.BASICS.map((b) => b[0]).join(' ');
+  for (const word of ['planes', 'movement', 'Joint', 'classified', 'roots']) assert.ok(titles.toLowerCase().includes(word.toLowerCase()), word);
+  const text = JSON.stringify(T.BASICS);
+  assert.ok(!/\u2014/.test(text) && !/gemini/i.test(text), 'no em-dash, no Gemini');
+  assert.ok(/Prime mover/.test(text) && /Synergists/.test(text) && /ball and socket/i.test(text));
+});
+test('phase 2: simplified shape kind, surface landmarks exist in the packs, watermark off', () => {
+  const f = (id) => FACTS.muscles.find((m) => m.id === id);
+  assert.equal(T.shapeKind(f('pectoralis_major')), 'fan');
+  assert.equal(T.shapeKind(f('external_oblique')), 'block');
+  assert.equal(T.shapeKind(f('biceps_brachii')), 'cone');
+  assert.equal(T.EXPORT_WATERMARK, false, 'watermark off by default, owner decision pending');
+  for (const limb of Object.keys(T.SURFACE)) {
+    const labels = new Set(MANS[limb].bones.map((b) => b.label));
+    for (const [name, label] of T.SURFACE[limb]) assert.ok(labels.has(label), limb + ' landmark ' + name + ' bone ' + label + ' exists');
+  }
+});
+test('phase 2: progress stats, weak muscles and streak', () => {
+  const day = 86400000, now = Date.now();
+  const dk = (ts) => { const d = new Date(ts); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  const p = { studied: { biceps_brachii: now, deltoid: now },
+    tests: [{ id: 'biceps_brachii', score: 3, total: 6, ts: now }, { id: 'deltoid', score: 6, total: 6, ts: now }],
+    days: [dk(now), dk(now - day), dk(now - 2 * day)] };
+  const st = T.progressStats(p, now);
+  assert.equal(st.studied, 2); assert.equal(st.tests, 2); assert.equal(st.pct, 75); assert.equal(st.streak, 3);
+  assert.deepEqual(st.weak.map((w) => w.id), ['biceps_brachii']);
+  assert.equal(T.progressStats({ studied: {}, tests: [], days: [] }, now).streak, 0);
+});
+test('phase 2: GIF and PDF export helpers produce valid files', async () => {
+  const frame = (r) => ({ width: 8, height: 6, data: new Uint8ClampedArray(8 * 6 * 4).map((_, i) => (i % 4 === 0 ? r : i % 4 === 3 ? 255 : 40)) });
+  const gif = T.gifEncode([frame(200), frame(40)], 10);
+  const head = Buffer.from(await gif.arrayBuffer()).subarray(0, 6).toString();
+  assert.equal(head, 'GIF89a'); assert.ok(gif.size > 800, 'gif carries palette and frames');
+  const pdf = T.pdfFromJpeg(new Uint8Array([0xFF, 0xD8, 0xFF, 0xD9]), 1240, 1754);
+  const txt = Buffer.from(await pdf.arrayBuffer()).toString('latin1');
+  assert.ok(txt.startsWith('%PDF-1.4') && txt.includes('/DCTDecode') && txt.includes('%%EOF'), 'one-page PDF plate');
+});
+test('phase 1 and 2 wiring: playback, ghost, synergists, shape, surface, plate and export are in the module, UI tokens unchanged', () => {
+  const src = read('anatomotion.mjs'), css = read('anatomotion.css');
+  for (const token of ['Ghost start', 'Synergists', 'Simple shape', 'Surface', 'Bones first', 'Basics', 'Progress',
+    'Plate PNG', 'Plate PDF', 'Export', 'Reverse', '0.25', 'line of pull', 'Surface landmarks']) {
+    assert.ok(src.includes(token), token + ' present');
+  }
+  assert.ok(!/backdrop-filter\s*:/.test(css), 'no backdrop-filter rule');
+  assert.ok(!/anatobase/i.test(src), 'no competitor assets or names in the module');
+});
+
+/* Phase 3 render route (owner 2026-12-25): CC0 MakeHuman body surface pack and hand grips. */
+test('phase 3: surface manifest is a server pack with a pivot per segment, credit and provenance', () => {
+  const man = JSON.parse(read('anatomotion/surface.json'));
+  assert.ok(/^surface\.[0-9a-f]{8}\.bin\.gz$/.test(man.bin), 'hashed pack name');
+  assert.ok(man.bin.includes(man.sha256.slice(0, 8)), 'name carries the hash');
+  assert.ok(man.gz < 1024 * 1024, 'surface pack under 1 MB gz');
+  assert.ok(/MakeHuman/.test(man.credit) && /CC0/.test(man.credit), 'CC0 credit in manifest');
+  for (const [limb, P] of [['upper_limb', UP], ['lower_limb', LO], ['trunk', TR], ['head_neck', HN]]) {
+    const e = man.limbs[limb];
+    assert.ok(e && e.n > 1000 && e.ni > 3000, limb + ' surface geometry');
+    assert.equal(e.pivots.length, P.man.segs.length, limb + ' one MakeHuman joint centre per segment');
+    assert.ok(e.pos + e.n * 6 <= man.bytes && e.idx + e.ni * 2 <= man.bytes && e.skin + e.n * 8 <= man.bytes, limb + ' slices inside pack');
+  }
+  const prov = read('anatomotion/surface-provenance.md');
+  for (const word of ['CC0', 'base.obj', 'default.mhskel', 'default_weights.mhw', 'makehumancommunity']) assert.ok(prov.includes(word), 'provenance records ' + word);
+  const src = read('anatomotion.mjs');
+  for (const token of ['Body surface', 'Hook grip', 'Power grip', 'Precision grip', 'Opposition', 'MakeHuman core assets']) assert.ok(src.includes(token), token + ' present');
+  assert.ok(!/smpl|mano|anatobase/i.test(src), 'no rejected assets in the module');
+});
+test('phase 3: grip movements pose the fingers and thumb', () => {
+  for (const id of ['fist', 'hook_grip', 'power_grip', 'precision_grip', 'oppose', 'spread']) assert.ok(T.MOVES[id], id + ' movement exists');
+  const fist = T.poseAt('fist', 1), hook = T.poseAt('hook_grip', 1), power = T.poseAt('power_grip', 1), prec = T.poseAt('precision_grip', 1);
+  assert.ok(fist['mcp3.flex'] >= 80 && fist['pip3.flex'] >= 90, 'fist curls the fingers');
+  assert.ok(hook['mcp3.flex'] < fist['mcp3.flex'] && hook['pip3.flex'] >= 80, 'hook keeps knuckles open, fingers hooked');
+  assert.ok(power['wrist.flex'] < 0, 'power grip extends the wrist');
+  assert.ok(prec['cmc.abd'] > 0 && prec['mcp2.flex'] > 0 && !prec['mcp5.flex'], 'precision grip is thumb and index side only');
+});

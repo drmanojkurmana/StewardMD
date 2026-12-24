@@ -37,7 +37,12 @@ for (const man of mans) {
       buf = Buffer.from(await r.arrayBuffer());
     } catch (e) { if (t === 3) console.error(`fetch ${man.bin}: ${e.message}`); else await new Promise((r) => setTimeout(r, 2000 * t)); }
   }
-  if (!buf) { bad++; continue; }
+  if (!buf) {
+    // The body surface pack is uploaded by the owner after the PR (surface-provenance.md); until then CI
+    // still runs and the Body surface toggle shows its plain unavailable note.
+    if (man.bin.startsWith('surface.')) { console.log(`skip ${man.bin}: not uploaded yet (owner step)`); continue; }
+    bad++; continue;
+  }
   if (!ok(buf, man)) { console.error(`${man.bin}: size or sha256 does not match the manifest`); bad++; continue; }
   fs.writeFileSync(out, buf);
   console.log(`fetched ${man.bin} (${(buf.length / 1048576).toFixed(1)} MB)`);

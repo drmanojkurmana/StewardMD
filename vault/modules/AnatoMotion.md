@@ -111,3 +111,44 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
   of the Z-Anatomy palmar aponeurosis across the proximal 45% of the hypothenar eminence to the ulnar border, in the hand's
   own frame (proximal, palmar, ulnar from the metacarpals). Core: `GEN:<name>` in a muscle's mesh list. The info sheet says
   it is modelled. Upper limb pack is now `upper-limb.c8707bba.bin.gz`.
+
+## Phase 1 + 2 gap build (2026-12-25, owner ticked, UI same)
+- Home contents chips: Muscles / Bones first / Basics / Progress. Search covers all 169 muscles (name, nerve,
+  roots, region, actions, attachments) plus every bone and drawn nerve from the four manifests (loaded lazily;
+  geometry packs stay server only), with Related (same nerve or region). Bone rows expand to attaching muscles
+  (origin/insertion from manifest glow lists) and deep-link into the viewer. Learn shows Bone > Muscle >
+  Function > Motion.
+- Playback: Move scrub (existing) plus frame-step, Reverse and 0.25/0.5/1/2x speed (`S.speed`, `S.dir` in the loop).
+- Toggles in the existing chip style: Ghost start (wireframe bones + origin-insertion line at the start pose),
+  Synergists (off hides role 0.5 helpers and their effort bars), Simple shape (fan/block/cone from origin,
+  insertion and thickness, arrow = line of pull), Surface (translucent shell + palpable landmark points at the
+  nearest bone point, panel says approximate). Overlays live in `ghostG`/`shapeG`/`surfaceG`, removed on teardown.
+- Anatomy basics chapter: planes, movement words, joint types, muscle classification, nerves and roots.
+  Standard definitions from the references already in About; no muscle facts changed.
+- Progress on this phone only (`smd_am_progress`): studied count, Test me scores, weak muscles, day streak.
+- Card: single-page plate per muscle or region (Card facts + 3D snapshot) as PNG or hand-built one-page PDF;
+  export PNG/GIF/MP4 with loops, labels on/off and full/centre crop at the current speed. GIF is a bundled
+  3-3-2 palette encoder; MP4 uses MediaRecorder where the phone supports it, WebM fallback is named plainly,
+  otherwise a plain message. **Export watermark OFF by default (`EXPORT_WATERMARK`), owner decision pending.**
+- Loader token am16 (index.html matches). Phase 3 (real-body photos, face/hand sets) NOT built.
+
+## Phase 3 render route (2026-12-25, owner: CC0 MakeHuman body + hands, same PR)
+
+- Body surface toggle in Learn: CC0 MakeHuman core base mesh + default rig/weights only (provenance and
+  hashes in `anatomotion/surface-provenance.md`, attribution in About). No photo dataset, stock, SMPL/MANO,
+  Z-Anatomy skin or competitor assets. Builder `atlas-pipeline/anatomotion_surface_build.py` poses the mesh
+  anatomical (palm forward), aggregates weights onto the existing segment rig per limb, records MakeHuman
+  joint centres so fingers curl about their own joints.
+- Pack: manifest `anatomotion/surface.json` in git (4 limb subsets, ~166 KB gz total), geometry
+  `surface.fb8a556c.bin.gz` server-only R2 + signed-in bank + Cache API like every pack, nothing in OTA.
+  **Owner upload step before it goes live:** pack file into `anatomotion/`, `npm run build:www`,
+  `node tools/upload-app-media.mjs --yes --only anatomotion`, `--check`. Until then the toggle says plainly
+  it is not available yet; CI fetch skips the surface pack with a log line.
+- Skin opaque, chosen muscle ghosted over it, bones hidden; same movements/playback scrub/reverse/speed/
+  ghost. Grip chips in upper limb: Fist, Hook grip, Power grip, Precision grip, Opposition, Spread fingers
+  (hook/power/precision are new authored movements; no facts or roles changed).
+- Face micro-motion NOT built (own shoot later, owner decision); facial markers unchanged.
+- QA: local software renders of rest arm/leg/trunk/head and fist/hook/power/precision/opposition/spread
+  inspected; fingers and thumb opposition read correctly after the joint-centre fix. Proportions differ a
+  little from BodyParts3D (shorter arm), stated in provenance. Phone/iPad proof comes from the PR UI
+  workflow once the pack is uploaded.
