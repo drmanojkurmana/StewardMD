@@ -132,23 +132,3 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
   otherwise a plain message. **Export watermark OFF by default (`EXPORT_WATERMARK`), owner decision pending.**
 - Loader token am16 (index.html matches). Phase 3 (real-body photos, face/hand sets) NOT built.
 
-## Phase 3 render route (2026-12-25, owner: CC0 MakeHuman body + hands, same PR)
-
-- Body surface toggle in Learn: CC0 MakeHuman core base mesh + default rig/weights only (provenance and
-  hashes in `anatomotion/surface-provenance.md`, attribution in About). No photo dataset, stock, SMPL/MANO,
-  Z-Anatomy skin or competitor assets. Builder `atlas-pipeline/anatomotion_surface_build.py` poses the mesh
-  anatomical (palm forward), aggregates weights onto the existing segment rig per limb, records MakeHuman
-  joint centres so fingers curl about their own joints.
-- Pack: manifest `anatomotion/surface.json` in git (4 limb subsets, ~166 KB gz total), geometry
-  `surface.fb8a556c.bin.gz` server-only R2 + signed-in bank + Cache API like every pack, nothing in OTA.
-  **Owner upload step before it goes live:** pack file into `anatomotion/`, `npm run build:www`,
-  `node tools/upload-app-media.mjs --yes --only anatomotion`, `--check`. Until then the toggle says plainly
-  it is not available yet; CI fetch skips the surface pack with a log line.
-- Skin opaque, chosen muscle ghosted over it, bones hidden; same movements/playback scrub/reverse/speed/
-  ghost. Grip chips in upper limb: Fist, Hook grip, Power grip, Precision grip, Opposition, Spread fingers
-  (hook/power/precision are new authored movements; no facts or roles changed).
-- Face micro-motion NOT built (own shoot later, owner decision); facial markers unchanged.
-- QA: local software renders of rest arm/leg/trunk/head and fist/hook/power/precision/opposition/spread
-  inspected; fingers and thumb opposition read correctly after the joint-centre fix. Proportions differ a
-  little from BodyParts3D (shorter arm), stated in provenance. Phone/iPad proof comes from the PR UI
-  workflow once the pack is uploaded.

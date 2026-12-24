@@ -349,17 +349,6 @@ try {
       await click('.am-root.on [data-am="tog"][data-id="synergists"]'); await sleep(600);
       ok(await ev(`${T}.S.synergists === false`), `${tag}: synergists off hides helpers`);
       await shot(`${tag}-biceps-no-synergists`);
-      /* Phase 3: body surface and hand grips (pack is server only; before the owner uploads it the
-         toggle must say so plainly instead of breaking) */
-      ok(await ev(`document.querySelector('.am-root.on .am-panel').innerText.includes('Body surface') && document.querySelector('.am-root.on .am-panel').innerText.includes('Hook grip')`), `${tag}: body surface toggle and grip chips are in Learn`);
-      await click('.am-root.on [data-am="tog"][data-id="body"]'); await sleep(2500);
-      const bodyState = await ev(`({ on: ${T}.S.body, note: ${T}.S.bodyNote })`);
-      ok(bodyState.on === true || /not available yet/.test(bodyState.note), `${tag}: body surface on, or plain unavailable note (${JSON.stringify(bodyState)})`);
-      await click('.am-root.on [data-am="move"][data-id="fist"]'); await sleep(1200);
-      await shot(`${tag}-biceps-body-fist`);
-      await click('.am-root.on [data-am="move"][data-id="oppose"]'); await sleep(1200);
-      await shot(`${tag}-biceps-body-oppose`);
-      if (bodyState.on) await click('.am-root.on [data-am="tog"][data-id="body"]');
       for (const id of ['ghost', 'shape', 'surface', 'synergists']) await click(`.am-root.on [data-am="tog"][data-id="${id}"]`);
       await sleep(400);
       // hold the top of the movement for a still picture

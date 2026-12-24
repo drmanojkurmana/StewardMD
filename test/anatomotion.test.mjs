@@ -417,30 +417,3 @@ test('phase 1 and 2 wiring: playback, ghost, synergists, shape, surface, plate a
   assert.ok(!/anatobase/i.test(src), 'no competitor assets or names in the module');
 });
 
-/* Phase 3 render route (owner 2026-12-25): CC0 MakeHuman body surface pack and hand grips. */
-test('phase 3: surface manifest is a server pack with a pivot per segment, credit and provenance', () => {
-  const man = JSON.parse(read('anatomotion/surface.json'));
-  assert.ok(/^surface\.[0-9a-f]{8}\.bin\.gz$/.test(man.bin), 'hashed pack name');
-  assert.ok(man.bin.includes(man.sha256.slice(0, 8)), 'name carries the hash');
-  assert.ok(man.gz < 1024 * 1024, 'surface pack under 1 MB gz');
-  assert.ok(/MakeHuman/.test(man.credit) && /CC0/.test(man.credit), 'CC0 credit in manifest');
-  for (const [limb, P] of [['upper_limb', UP], ['lower_limb', LO], ['trunk', TR], ['head_neck', HN]]) {
-    const e = man.limbs[limb];
-    assert.ok(e && e.n > 1000 && e.ni > 3000, limb + ' surface geometry');
-    assert.equal(e.pivots.length, P.man.segs.length, limb + ' one MakeHuman joint centre per segment');
-    assert.ok(e.pos + e.n * 6 <= man.bytes && e.idx + e.ni * 2 <= man.bytes && e.skin + e.n * 8 <= man.bytes, limb + ' slices inside pack');
-  }
-  const prov = read('anatomotion/surface-provenance.md');
-  for (const word of ['CC0', 'base.obj', 'default.mhskel', 'default_weights.mhw', 'makehumancommunity']) assert.ok(prov.includes(word), 'provenance records ' + word);
-  const src = read('anatomotion.mjs');
-  for (const token of ['Body surface', 'Hook grip', 'Power grip', 'Precision grip', 'Opposition', 'MakeHuman core assets']) assert.ok(src.includes(token), token + ' present');
-  assert.ok(!/smpl|mano|anatobase/i.test(src), 'no rejected assets in the module');
-});
-test('phase 3: grip movements pose the fingers and thumb', () => {
-  for (const id of ['fist', 'hook_grip', 'power_grip', 'precision_grip', 'oppose', 'spread']) assert.ok(T.MOVES[id], id + ' movement exists');
-  const fist = T.poseAt('fist', 1), hook = T.poseAt('hook_grip', 1), power = T.poseAt('power_grip', 1), prec = T.poseAt('precision_grip', 1);
-  assert.ok(fist['mcp3.flex'] >= 80 && fist['pip3.flex'] >= 90, 'fist curls the fingers');
-  assert.ok(hook['mcp3.flex'] < fist['mcp3.flex'] && hook['pip3.flex'] >= 80, 'hook keeps knuckles open, fingers hooked');
-  assert.ok(power['wrist.flex'] < 0, 'power grip extends the wrist');
-  assert.ok(prec['cmc.abd'] > 0 && prec['mcp2.flex'] > 0 && !prec['mcp5.flex'], 'precision grip is thumb and index side only');
-});

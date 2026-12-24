@@ -83,9 +83,6 @@ const MOVES = {
   th_abd: { base: { 'elbow.flex': 30 }, to: { 'cmc.abd': 40 } },
   th_add: { base: { 'elbow.flex': 30, 'cmc.abd': 35 }, to: { 'cmc.abd': -4, 'cmc.flex': 8 } },
   oppose: { base: { 'elbow.flex': 30 }, to: { 'cmc.abd': 35, 'cmc.flex': 45, 'tmcp.flex': 25, 'tip.flex': 15, 'mcp5.flex': 35, 'pip5.flex': 20 } },
-  hook_grip: { base: { 'elbow.flex': 30 }, to: Object.assign(FING(20, 90, 70), { 'cmc.flex': 10, 'tmcp.flex': 15, 'tip.flex': 20 }) },
-  power_grip: { base: { 'elbow.flex': 30 }, to: Object.assign(FING(85, 100, 65), { 'cmc.flex': 25, 'tmcp.flex': 40, 'tip.flex': 45, 'wrist.flex': -20 }) },
-  precision_grip: { base: { 'elbow.flex': 30 }, to: { 'mcp2.flex': 45, 'pip2.flex': 50, 'dip2.flex': 30, 'mcp3.flex': 55, 'pip3.flex': 60, 'dip3.flex': 35, 'cmc.abd': 35, 'cmc.flex': 45, 'tmcp.flex': 25, 'tip.flex': 15 } },
   // lower limb (joints of lower-limb.json: hip, knee, ankle, subtalar, mtp1, ip1, mtp)
   hip_flex: { to: { 'hip.flex': 95, 'knee.flex': 85 } },
   hip_ext: { base: { 'hip.flex': 45, 'knee.flex': 10 }, to: { 'hip.flex': -15, 'knee.flex': 4 } },
@@ -178,7 +175,7 @@ const LIMB_NAME = { upper_limb: 'Upper limb', lower_limb: 'Lower limb', trunk: '
 const S = {
   open: false, from: 'home', view: 'home', tab: 'learn', sel: null, move: null, playing: true, t: 0, k: 0, ph: 0, scrub: false,
   nerve: false, artery: false, ctx: true, labels: true, test: null, sheet: false, q: '', boneTip: null,
-  speed: 1, dir: 1, ghost: false, synergists: true, shape: false, surface: false, body: false, bodyNote: '',
+  speed: 1, dir: 1, ghost: false, synergists: true, shape: false, surface: false,
   homeTab: 'muscles', openBone: null, plateScope: 'muscle', exp: { format: 'gif', loops: 1, labels: true, crop: 'full' },
   bg: (() => { try { return G.localStorage.getItem('smd_am_bg') === 'white' ? 'white' : 'dark'; } catch (e) { return 'dark'; } })()
 };
@@ -293,60 +290,6 @@ function loadGeometry(onp, limb) {
     return fetchBytes(DATA + man.bin, onp).then(b => gunzip(b, man.bytes)).catch(fromBank);
   }).then(b => { P.BUF = b; if (limb === LIMB) { M = P.M; BUF = b; } return P; }, e => { P.p = null; throw e; });
   return P.p;
-}
-
-/* Body surface pack (Phase 3 render route): CC0 MakeHuman core body and hands, posed and rigged onto the
- * same segment rig (atlas-pipeline/anatomotion_surface_build.py, anatomotion/surface-provenance.md).
- * Server only like every pack: manifest in git, geometry from the bank, cached, never in the OTA bundle. */
-const SURF = { p: null, man: null, buf: null };
-function loadSurface() {
-  if (SURF.p) return SURF.p;
-  SURF.p = json('surface.json').then(man => {
-    SURF.man = man;
-    const fromBank = () => bankPack(man.bin).then(r => r.buf.then(b => gunzip(b, man.bytes)).then(out => { r.save(); return out; }, e => { r.drop(); throw e; }));
-    return fetchBytes(DATA + man.bin).then(b => gunzip(b, man.bytes)).catch(fromBank);
-  }).then(b => { SURF.buf = b; return SURF; }, e => { SURF.p = null; throw e; });
-  return SURF.p;
-}
-function buildSurface(E) {
-  const man = SURF.man, e = man && man.limbs[LIMB];
-  if (!e || E.bodyMesh) return !!E.bodyMesh;
-  const q = new Uint16Array(SURF.buf, e.pos, e.n * 3), lo = man.qlo, hi = man.qhi, pos = new Float32Array(e.n * 3);
-  const sc = [(hi[0] - lo[0]) / 65535, (hi[1] - lo[1]) / 65535, (hi[2] - lo[2]) / 65535];
-  for (let i = 0; i < e.n; i++) { pos[i * 3] = lo[0] + q[i * 3] * sc[0]; pos[i * 3 + 1] = lo[1] + q[i * 3 + 1] * sc[1]; pos[i * 3 + 2] = lo[2] + q[i * 3 + 2] * sc[2]; }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setIndex(new THREE.BufferAttribute(e.it === 'u2' ? new Uint16Array(SURF.buf, e.idx, e.ni).slice() : new Uint32Array(SURF.buf, e.idx, e.ni).slice(), 1));
-  const ib = new THREE.InterleavedBuffer(new Uint8Array(SURF.buf, e.skin, e.n * 8).slice(), 8);
-  g.setAttribute('skinIndex', new THREE.InterleavedBufferAttribute(ib, 4, 0, false));
-  g.setAttribute('skinWeight', new THREE.InterleavedBufferAttribute(ib, 4, 4, true));
-  g.computeVertexNormals();
-  const mat = new THREE.MeshPhysicalMaterial({ color: 0xc9976f, roughness: 0.62, metalness: 0, clearcoat: 0.12, clearcoatRoughness: 0.7, sheen: 0.25, sheenColor: 0xffd9b0 });
-  const mesh = new THREE.SkinnedMesh(g, mat);
-  mesh.bindMode = THREE.DetachedBindMode;
-  E.bodyBones = M.segs.map(() => { const b = new THREE.Bone(); b.matrixAutoUpdate = false; return b; });
-  E.bodySkeleton = new THREE.Skeleton(E.bodyBones, M.segs.map(() => new THREE.Matrix4()));
-  mesh.bind(E.bodySkeleton, new THREE.Matrix4());
-  mesh.frustumCulled = false; mesh.name = 'body-surface'; mesh.userData = { kind: 'body' };
-  E.bodyPivots = e.pivots; E.bodyW = M.segs.map(() => new THREE.Matrix4()); E.bodyMesh = mesh;
-  E.rig.add(mesh);
-  return true;
-}
-function ensureSurface(E) {
-  if (!S.body || !E || !E.built) return;
-  if (buildSurface(E)) { E.dirtyPose = true; applyLook(E); return; }
-  S.bodyNote = 'Loading the body surface...';
-  loadSurface().then(() => {
-    if (!E.built) return;
-    S.bodyNote = '';
-    if (buildSurface(E)) { E.dirtyPose = true; applyLook(E); }
-    renderPanel();
-  }).catch(() => {
-    S.body = false;
-    S.bodyNote = 'The body surface is not available yet. Check your connection and tap Body surface again.';
-    if (E.built) applyLook(E);
-    renderPanel();
-  });
 }
 
 /* ---------------------------------------------------------------- DOM shell */
@@ -846,9 +789,8 @@ function teardown(E) {
   (E.orbs || []).forEach(o => { E.scene.remove(o); o.material.dispose(); });
   for (const k of ['ghostG', 'shapeG', 'surfaceG']) if (E[k]) { E.scene.remove(E[k]); E[k] = null; }
   if (E.skeleton) E.skeleton.dispose();
-  if (E.bodySkeleton) E.bodySkeleton.dispose();
   Object.assign(E, { bones: [], muscles: {}, art: null, nerves: [], segW: [], segBones: [], skBones: [], skeleton: null, orbs: [], glowBones: null,
-    built: false, limb: null, lastK: null, lastMove: null, dirtyPose: true, bodyMesh: null, bodyBones: [], bodySkeleton: null, bodyW: [], bodyPivots: null });
+    built: false, limb: null, lastK: null, lastMove: null, dirtyPose: true });
 }
 
 /* ---------- rig */
@@ -880,18 +822,6 @@ function applyPose(E, P) {
     E.skBones[s].matrixWorld.copy(W);
     for (const b of E.segBones[s]) { b.matrix.copy(W); b.matrixWorldNeedsUpdate = true; }
   }
-  if (E.bodyMesh && E.bodyPivots) {
-    for (let s = 0; s < nseg; s++) {
-      const W = E.bodyW[s]; const par = M.parent[s];
-      if (par >= 0) W.copy(E.bodyW[par]); else W.identity();
-      for (const jk of E.jointBySeg[s]) {
-        const j = M.joints[jk];
-        for (const dof in j.dofs) { const a = P[jk + '.' + dof]; if (a) rotAbout(W, E.bodyPivots[s], j.dofs[dof], a * DEG); }
-      }
-      E.bodyBones[s].matrixWorld.copy(W);
-    }
-    E.bodyMesh.boundingSphere = null; E.bodyMesh.boundingBox = null;
-  }
   for (const id in E.muscles) { const m = E.muscles[id]; m.boundingSphere = null; m.boundingBox = null; }
   if (E.art) { E.art.boundingSphere = null; }
 }
@@ -921,9 +851,9 @@ function applyLook(E) {
   for (const id in E.muscles) {
     const m = E.muscles[id], mat = m.material, on = id === sel;
     const helper = !on && S.move && ((FM[id] || {}).roles || {})[S.move] === 0.5;
-    const op = S.body ? (on ? 0.45 : 0) : (on ? 1 : (!S.synergists && helper ? 0 : (S.ctx ? (test ? 0.42 : 1) : 0)));   // body surface: skin opaque, chosen muscle ghosted over it
+    const op = on ? 1 : (!S.synergists && helper ? 0 : (S.ctx ? (test ? 0.42 : 1) : 0));   // scales LOOKS face / edge
     m.visible = op > 0;
-    const tr = !on || S.body;
+    const tr = !on;
     m.layers.mask = on ? 3 : 1;                               // layer 1: drawn into the mask that opens the muscles in front
     if (mat.transparent !== tr) { mat.transparent = tr; mat.needsUpdate = true; }
     mat.opacity = op; mat.depthWrite = true; m.renderOrder = tr ? 3 : 0; // depthWrite on context muscles stops transparent-sort flicker between overlapping muscles
@@ -931,8 +861,6 @@ function applyLook(E) {
     if (!on) { mat.userData.uAct.value = 0; mat.userData.uBulge.value = 0; }
   }
   if (E.art) { E.art.visible = S.artery; E.art.layers.mask = 3; }
-  if (E.bodyMesh) { E.bodyMesh.visible = !!S.body && !test; E.bodyMesh.layers.mask = 3; }
-  for (const b of E.bones) if (!b.userData.hide) b.visible = !S.body;
   const lit = litNerves(E, FM[sel]);
   for (const n of E.nerves) {
     const on = lit.has(n.userData.key), mat = n.material, tr = true;
@@ -1834,12 +1762,7 @@ function learnHtml(f) {
       '<button class="am-chip" data-am="tog" data-id="ghost" aria-pressed="' + S.ghost + '">Ghost start</button>' +
       '<button class="am-chip" data-am="tog" data-id="synergists" aria-pressed="' + S.synergists + '">Synergists</button>' +
       '<button class="am-chip" data-am="tog" data-id="shape" aria-pressed="' + S.shape + '">Simple shape</button>' +
-      '<button class="am-chip" data-am="tog" data-id="surface" aria-pressed="' + S.surface + '">Surface</button>' +
-      '<button class="am-chip" data-am="tog" data-id="body" aria-pressed="' + S.body + '">Body surface</button></div>' +
-    (S.bodyNote ? '<div class="am-note">' + esc(S.bodyNote) + '</div>' : '') +
-    (LIMB === 'upper_limb' ? '<div class="am-row2 am-grips" role="group" aria-label="Hand grips">' +
-      [['fist', 'Fist'], ['hook_grip', 'Hook grip'], ['power_grip', 'Power grip'], ['precision_grip', 'Precision grip'], ['oppose', 'Opposition'], ['spread', 'Spread fingers']]
-        .map(g => '<button class="am-chip" data-am="move" data-id="' + g[0] + '" aria-pressed="' + (S.move === g[0]) + '">' + g[1] + '</button>').join('') + '</div>' : '') +
+      '<button class="am-chip" data-am="tog" data-id="surface" aria-pressed="' + S.surface + '">Surface</button></div>' +
     (S.shape ? '<div class="am-note">Simple shape: ' + shapeKind(f) + ' from origin to insertion. The arrow is the line of pull.</div>' : '') +
     surfaceHtml() +
     '<div class="am-sec"><h3>How it works</h3><p>' + esc(f.how) + '</p></div>' +
@@ -1980,12 +1903,11 @@ function openSheet(on) {
 
 /* ---------------------------------------------------------------- info */
 function infoText() {
-  const credit = ((M && M.credit) || []).concat(['Body surface: MakeHuman core assets (base mesh, default rig and weights), CC0 1.0, posed and rigged by StewardMD.']);
-  const creditBase = ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. Smoothed, recoloured, rigged and animated by StewardMD.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
+  const credit = (M && M.credit) || ['Bones, muscles and arteries: BodyParts3D, (c) The Database Center for Life Science, licensed under CC BY 4.0. Smoothed, recoloured, rigged and animated by StewardMD.', 'Latissimus dorsi: Z-Anatomy, CC BY-SA 4.0.'];
   return '<p>Real 3D anatomy of the whole body in four parts: upper limb, lower limb, back and trunk, head and neck (right-side muscles, the diaphragm whole). Facial muscles move the soft tissue they pull on (the mouth corner, lips, chin and eyebrow), which is not drawn. The bones move at their joints and the muscles are stretched and shortened with them; the belly thickens as a muscle works. This is an animation of real shapes, not a physics simulation.</p>' +
     '<p>Turn on Nerve to see the nerves in yellow: the chosen muscle\'s nerve lights up with the trunk it branches from, and glows as the muscle works. They are drawn from Z-Anatomy and placed on the BodyParts3D bones. A few nerves have no 3D model (the phrenic nerve, ansa cervicalis, the dorsal rami, the inferior gluteal nerve, the nerve to obturator internus and the small direct branches of the spinal nerves), so those muscles show the nerve name and its roots only. Palmaris brevis has no scanned model in either 3D source, so it is modelled from its textbook position: a thin sheet from the palmar aponeurosis over the hypothenar muscles to the skin of the ulnar border.</p>' +
     (F ? '<p>' + esc(F.statusNote) + '</p><p><b>References</b></p><ol class="am-refs">' + (F.references || F.sources || []).map(r => '<li>' + esc(r) + '</li>').join('') + '</ol>' : '') +
-    '<p class="am-credit">' + (credit.length > 1 ? credit : creditBase.concat(credit)).map(esc).join('<br>') + '</p>';
+    '<p class="am-credit">' + credit.map(esc).join('<br>') + '</p>';
 }
 // A sheet from the bottom, like the muscle list: Done sits in its header, so it stays on screen however long the text is.
 function toggleInfo() {
@@ -2051,7 +1973,7 @@ function openViewer(id) {
       if (eng.buildLimb !== limb) return;                    // another limb was asked for meanwhile
       if (eng.built) teardown(eng);
       useLimb(limb);
-      build(eng); eng.built = true; eng.limb = limb; if (S.body) ensureSurface(eng);
+      build(eng); eng.built = true; eng.limb = limb;
       applyPose(eng, poseAt(S.move, 0));
       applyLook(eng); resize(eng); fitView(eng, true);
       if (S.nerve) renderPanel();                            // the nerve note now knows this pack's nerves
@@ -2105,7 +2027,7 @@ function onClick(e) {
     case 'bg': S.bg = S.bg === 'white' ? 'dark' : 'white'; try { G.localStorage.setItem('smd_am_bg', S.bg); } catch (e) {} if (eng) applyBg(eng); else applyMode(); break;
     case 'play': S.playing = !S.playing; renderPanel(); break;
     case 'move': S.move = id; S.t = 0; S.k = 0; S.playing = true; renderPanel(); if (eng && eng.built) { applyLook(eng); fitView(eng, false); } break;
-    case 'tog': S[id] = !S[id]; if (id === 'body' && S.body) ensureSurface(eng); if (eng && eng.built) applyLook(eng); b.setAttribute('aria-pressed', String(S[id])); if (id === 'nerve' || id === 'shape' || id === 'surface' || id === 'body') renderPanel(); break;
+    case 'tog': S[id] = !S[id]; if (eng && eng.built) applyLook(eng); b.setAttribute('aria-pressed', String(S[id])); if (id === 'nerve' || id === 'shape' || id === 'surface') renderPanel(); break;
     case 'hometab': { S.homeTab = id; const sc = root.querySelector('.am-scroll'), y = sc ? sc.scrollTop : 0;
       paintHome(); const sc2 = root.querySelector('.am-scroll'); if (sc2) sc2.scrollTop = y;
       if (id === 'bones') loadManifests().then(() => { if (S.view === 'home') paintList(); }); break; }
@@ -2184,7 +2106,7 @@ function close() {
 G.ANATOMOTION = { open, openMuscle, isOpen, back, close, enabled: () => !!(G.ANATOMOTION_LOADER && G.ANATOMOTION_LOADER.enabled ? G.ANATOMOTION_LOADER.enabled() : true),
   // For unit tests (test/anatomotion.test.mjs): load the data without a screen and pose the rig on plain matrices.
   _test: { S, renderTest, renderNow() { if (eng && eng.built) draw(eng); }, MOVES, REST, poseAt, curve, activations, buildTest, applyPose, muscleLen, select, litNerves, applyBg, DETENTS, sheetSnap, sheetRubber, setDetent, detent: () => detentIdx,
-    searchAll, boneMuscles, BASICS, shapeKind, progressStats, gifEncode, pdfFromJpeg, SURFACE, EXPORT_WATERMARK, SURF, loadSurface, buildSurface, attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
+    searchAll, boneMuscles, BASICS, shapeKind, progressStats, gifEncode, pdfFromJpeg, SURFACE, EXPORT_WATERMARK, attach(man, buf, facts) { M = man; BUF = buf; F = facts; FM = {}; facts.muscles.forEach(m => { FM[m.id] = m; }); LIMB = man.region || 'upper_limb'; PACKS[LIMB] = { M: man, BUF: buf, p: Promise.resolve() }; },
     rig() {
       const E = { segW: M.segs.map(() => new THREE.Matrix4()), skBones: M.segs.map(() => ({ matrixWorld: new THREE.Matrix4() })), segBones: M.segs.map(() => []),
         jointBySeg: M.segs.map(() => []), muscles: {}, art: null };
