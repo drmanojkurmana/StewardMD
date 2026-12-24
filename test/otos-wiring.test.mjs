@@ -109,3 +109,9 @@ test("no lesson reference is a placeholder", () => {
     for (const x of s) assert.ok(!/\bverify\b|to be confirmed|\bTODO\b|Standard ENT clinical references|reference principles/i.test(x), f + ": " + x);
   }
 });
+test("a patient's sex is written the way the labs read it, and fits the story", () => {
+  for (const f of ["otos/vertigo/cases.json", "otos/hearing/cases.json"]) for (const c of J(f).cases) {
+    assert.ok(c.sex === "f" || c.sex === "m", f + " " + c.id + " " + c.sex);
+    const w = JSON.stringify(c).match(/year-old (?:\w+ ){0,2}?(woman|man|girl|boy)\b/); if (w) assert.equal(c.sex, /^(woman|girl)$/.test(w[1]) ? "f" : "m", c.id);
+  }
+});

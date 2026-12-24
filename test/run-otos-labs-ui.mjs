@@ -9,7 +9,7 @@ await h.size(390, 844); await h.app(); await h.theme(true); if (!ok(await h.labs
 ok(await ev(`return document.querySelectorAll("#smdOtos .ol-lab[data-act=lab]").length;`) === 4, "four labs are listed"); await shot("hub");
 const lab = async (id, n) => { await tap(`[data-act=lab][data-t=${id}]`); return ok(await until(`return document.querySelectorAll("#smdOtos .ol-case").length===${n};`), `${id}: ${n} cases listed`); };
 if (has("vertigo")) {
-  await lab("vertigo", 20); await shot("v-list"); await tap('[data-act=ovcase][data-t="v-01"]'); await tap("[data-act=ovtab][data-v=tests]"); await sleep(1500);
+  await lab("vertigo", 20); await shot("v-list"); await tap('[data-act=ovcase][data-t="v-01"]'); ok(/61 years, female/.test(await text()), "Patient 1 is a woman"); await tap("[data-act=ovtab][data-v=tests]"); await sleep(1500);
   await tap('[data-act=ovtest][data-v="dixhallpike-R"]'); await sleep(7500); await tap("[data-act=ovsay]"); await shot("v-tests");
   ok(/Fast beats up\. The top of the eye turns towards the patient's right ear/.test(await text()), "right Dix-Hallpike: up, top of the eye to the right ear");
   ok(await ev(`var c=document.getElementById("ovEyes"); return c.width<2000 && c.height<1200;`) === true && await drawn("ovEyes") === true, "eyes are drawn at a stable size");
@@ -28,6 +28,13 @@ if (has("vertigo")) {
   ok(/The debris has left the canal/.test(await text()), "Epley on the right side clears the canal"); await sleep(1700); await shot("v-man-end");
   await tap("[data-act=ovear][data-v=L]"); for (let i = 0; i < 5; i++) { await tap("[data-act=ovnext]"); await sleep(120); } ok(/still in the canal/.test(await text()), "Epley on the wrong side does not");
   await ev(`OTOS.back(); OTOS.back(); return 1;`); ok(await until(`return !!document.querySelector("#smdOtos .ol-mark.ok");`), "the solved case is marked");
+  // The patient cannot be fetched: say why and offer another try. Then the real remote loader brings him, with only the sign-in replaced.
+  await ev(`window.__rm=window.SMD_REMOTE_MEDIA; window.SMD_REMOTE_MEDIA={resolve:function(){return Promise.reject({why:"signin"});}}; return 1;`); await tap('[data-act=ovcase][data-t="v-06"]'); await tap("[data-act=ovtab][data-v=tests]");
+  ok(await until(`return /Sign in to StewardMD/.test(document.querySelector("#smdOtos .ov-see").textContent) && !!document.querySelector("#smdOtos [data-act=ovretry]");`), "signed out: it asks to sign in and offers another try"); await shot("v-signin");
+  await ev(`window.SMD_REMOTE_MEDIA=window.__rm; window.SMD_REMOTE_MEDIA_ON=1; window.__asked=[]; var F=window.fetch; window.CapacitorWebFetch=function(u,o){ var p=String(u).split("/app/")[1]; window.__asked.push(p); return F("/"+p.split("?")[0]).then(function(r){return r.arrayBuffer();}).then(function(b){return new Response(b,{status:200,headers:{"Content-Type":"application/octet-stream"}});}); };
+    window.PREP_BANK_CLIENT={mediaHosts:function(){return [""];},mediaHostFailed:function(){},clearSession:function(){},getSession:function(){return Promise.resolve({sessionId:"t"});},signImageUrl:function(u){return u+"?s=t";},isGatedPath:function(){return true;}}; return 1;`);
+  await tap("[data-act=ovretry]"); ok(await until(`return document.querySelector("#smdOtos .ov-see").classList.contains("ready");`, 40000) && /patient\/(man|woman)/.test(await ev(`return window.__asked.join(" ");`)), "Try again: the patient comes through the remote loader " + await ev(`return window.__asked.join(" ");`)); await sleep(800); ok(await seen() === true, "and is drawn");
+  await ev(`window.SMD_REMOTE_MEDIA_ON=0; OTOS.back(); return 1;`);
 }
 if (has("ear")) {
   if (has("vertigo")) await ev(`OTOS.back(); return 1;`); await lab("ear", 25); await tap('[data-act=oecase][data-t="aom_bulging"]'); await sleep(2200); await shot("e-bent"); ok(await drawn("olView") === true, "the otoscope view draws");
