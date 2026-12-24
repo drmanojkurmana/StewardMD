@@ -798,7 +798,8 @@
       '<div class="sgx-item"><span class="txt">' + ic("menu_book") + " " + esc(line) +
       (r.also ? '<span class="cite">Also: ' + esc(r.also) + "</span>" : "") +
       (guides.length ? '<span class="cite">Guidelines: ' + esc(guides.join("; ")) + "</span>" : "") +
-      '<span class="cite">' + esc(status) + " " + esc(r.provenance) + "</span>" +
+      '<span class="cite">' + esc(status) + "</span>" +
+      '<span class="cite">Verify technique against this reference and local operative policy before relying on it.</span>' +
       "</span></div></div>";
   }
 

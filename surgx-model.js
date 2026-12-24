@@ -585,10 +585,10 @@
     "obstetric": { title: "Williams Obstetrics", also: "Te Linde's Operative Gynecology" },
     "gynaecological": { title: "Te Linde's Operative Gynecology" }
   };
+  /* Short UI line only (owner 2026-12-25, marked screenshot). Full provenance
+   * audit lives in surgx/evidence/PROVENANCE.md, not on the reference card. */
   var OPERATIVE_PROVENANCE =
-    "Steps are an original synthesis of standard operative technique (AI-drafted, not yet " +
-    "surgeon-reviewed) — not copied from the book named. Verify technique against this " +
-    "reference and local operative policy before relying on it.";
+    "Verify technique against this reference and local operative policy before relying on it.";
 
   function operativeReference(pr) {
     if (isObj(pr.operativeReference) && isStr(pr.operativeReference.title)) {
