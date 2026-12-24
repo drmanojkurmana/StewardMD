@@ -18,9 +18,9 @@ test("a kill switch in the loader, the host and the Home tile; both levels free"
   assert.match(tile, /NEURON_LOADER\.enabled\(\)/); assert.match(read("neuron.js"), /flag: "smd_neuron"/);
   assert.match(read("neuron.js"), /levels: \{ free: \["mbbs", "resident"\] \}/);
 });
-test("only the owner sees it until the check table is approved; the switch and the link override both ways", () => {
+test("everyone sees it (owner 2026-12-24); the switch and the link still hide it", () => {
   const run = (search, stored, owner) => { const G = { location: { search }, localStorage: { getItem: () => stored }, SMD_isOwner: () => owner }; new Function("window", read("neuron-loader.js"))(G); return G.NEURON_LOADER.enabled(); };
-  assert.equal(run("", null, true), true); assert.equal(run("", null, false), false); assert.equal(run("", "1", false), true); assert.equal(run("", "0", true), false); assert.equal(run("?neuron=1", null, false), true); assert.equal(run("?neuron=0", null, true), false);
+  assert.equal(run("", null, true), true); assert.equal(run("", null, false), true); assert.equal(run("", "1", false), true); assert.equal(run("", "0", true), false); assert.equal(run("?neuron=1", null, false), true); assert.equal(run("?neuron=0", null, true), false);
 });
 test("every list that names the specialty modules names Neûron", () => {
   for (const [f, re] of [["swipe-back.js", /window\.NEURON\.back\(\)/], ["swipe-back.js", /"OTOS", "NEURON"/], ["smd-loader.js", /smdNeuron: "think"/], ["review-desk.js", /NEURON_LOADER/], ["tool-groups.js", /\bneuron: \[/], ["search.js", /\bneuron: "neuron neurology/],
