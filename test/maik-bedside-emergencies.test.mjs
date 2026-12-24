@@ -181,3 +181,110 @@ test("a follow-up keeps the patient, a new subject does not", () => {
   assert.equal(next("keetnashak pi liya, muh se jhaag, pasina", "atropine kitna de"), "organophosphate-poisoning");
   assert.equal(next("saanp ne kata, aankh nahi khul rahi", "what is the dose of paracetamol for fever in adults"), "");
 });
+
+test("everyday clinic questions find their page", () => {
+  for (const [id, q] of [
+    ["hypothyroidism", "50f tsh 12 what to do"],
+    ["dyslipidaemia-management-india", "ldl 190 38m"],
+    ["gastro-oesophageal-reflux-disease", "heartburn 2 months ppi how long"],
+    ["osteoarthritis", "knee pain 60f xray narrowing"],
+    ["scabies", "itching at night whole family"],
+    ["sexually-transmitted-infections", "24m penile discharge burning"],
+    ["heavy-menstrual-bleeding", "periods heavy 40f hb 8"],
+    ["primary-dysmenorrhoea", "painful periods 19f"],
+    ["renal-colic-and-kidney-stones", "kidney stone 5 mm ureter"],
+    ["benign-prostatic-hyperplasia", "prostate 65m weak stream"],
+    ["pulmonary-tuberculosis", "cough 3 weeks no fever"],
+    ["chronic-cough", "dry cough 3 months nonsmoker"],
+    ["allergic-rhinitis", "sneezing runny nose dust allergy"],
+    ["acute-otitis-media", "ear pain child fever"],
+    ["acute-conjunctivitis", "red eye sticky discharge"],
+    ["vitamin-d-deficiency", "vitamin d 9"],
+    ["vitamin-b12-and-folate-deficiency", "b12 120 tingling feet"],
+    ["chronic-hepatitis-b", "hbsag positive incidentally"],
+    ["generalised-anxiety-disorder", "anxiety worry all day"],
+    ["depression-adult", "low mood 2 months not sleeping"],
+    ["smoking-and-tobacco-cessation", "smoking want to quit"],
+    ["alcohol-withdrawal", "alcohol tremor last drink yesterday"]]) assert.equal(page(q), id, q);
+});
+test("their look-alikes do not; thrush is not sent to the sexually transmitted infections page", () => {
+  for (const [id, q] of [
+    ["hypothyroidism", "tsh 6 pregnant 10 weeks"],
+    ["hypothyroidism", "tsh 2.4 tired"],
+    ["acute-gout", "uric acid 9 no symptoms treat?"],
+    ["gastro-oesophageal-reflux-disease", "55m heartburn, sweating, left arm pain"],
+    ["osteoarthritis", "knee pain 60f hot swollen fever narrowing"],
+    ["sexually-transmitted-infections", "pregnant white discharge itching"],
+    ["sexually-transmitted-infections", "ear foul discharge itching"],
+    ["heavy-menstrual-bleeding", "heavy bleeding postmenopausal 60f"],
+    ["primary-dysmenorrhoea", "painful periods 34f getting worse"],
+    ["benign-prostatic-hyperplasia", "70m weak stream now not passing urine"],
+    ["pulmonary-tuberculosis", "cough 3 weeks, cbnaat negative"],
+    ["chronic-cough", "cough 4 months, sputum, fever"],
+    ["acute-conjunctivitis", "red eye discharge blurred vision contact lens"],
+    ["acute-conjunctivitis", "newborn day 3 red eyes discharge"],
+    ["vitamin-d-deficiency", "vitamin d 60000 iu weekly for 8 weeks"],
+    ["vitamin-b12-and-folate-deficiency", "b12 injection 1000 mcg dose"],
+    ["chronic-hepatitis-b", "hbsag positive pregnant 30 weeks"],
+    ["chronic-hepatitis-b", "hbsag positive, jaundice, inr 2.5"],
+    ["generalised-anxiety-disorder", "anxious all day, tremor, hr 120, thyroid swelling"],
+    ["depression-adult", "low mood 3 weeks after delivery"],
+    ["depression-adult", "depressed 2 months wants to die"],
+    ["smoking-and-tobacco-cessation", "smoker cough haemoptysis stopped smoking"],
+    ["alcohol-withdrawal", "alcoholic, ascites, confused, flapping tremor since 2 days"],
+    ["sexually-transmitted-infections", "white discharge itching 28f"],
+    ["sexually-transmitted-infections", "white discharge, itching, vaginal thrush"]]) assert.notEqual(page(q), id, q);
+});
+// From scripts/maik-proto-cases.txt: each of these opened another illness's page.
+test("wrong pages found with the project's own answer key stay corrected", () => {
+  for (const [id, q] of [
+    ["acute-liver-failure", "jaundice 1 week now confused, inr 4, no past liver disease"],
+    ["acute-severe-ulcerative-colitis", "ulcerative colitis patient passing blood 10 times a day, fever, tachycardia, admit and which steroid"],
+    ["aluminium-phosphide-poisoning", "sulphas tablet poisoning 1 hour ago, acidosis"],
+    ["anaphylaxis", "bee sting then breathless and rash all over"],
+    ["aortic-stenosis", "75m syncope on exertion, ejection systolic murmur to neck"],
+    ["ards-lung-protective-ventilation", "severe pneumonia on ventilator, plateau 34, prone"],
+    ["guillain-barre-syndrome", "weakness climbing from feet after diarrhoea, reflexes gone"],
+    ["hepatic-encephalopathy", "liver patient confused after constipation"],
+    ["myxoedema-coma", "puffy face, comatose, sodium 120, tsh 80"],
+    ["paediatric-septic-shock", "3 yr fever, cold hands, cap refill 5 sec, drowsy, bolus"],
+    ["pleural-infection-empyema", "pneumonia with effusion, pus on tap, ph 7.0, drain"],
+    ["pulmonary-embolism", "pleuritic chest pain and haemoptysis, swollen calf"],
+    ["renal-colic-and-kidney-stones", "loin to groin pain in waves, blood in urine, stone 6 mm"],
+    ["thyroid-storm", "graves patient fever 40, hr 170, delirious"],
+    ["thyroid-storm", "hyperthyroid after surgery, agitated, vomiting, af"],
+    ["tumour-lysis-syndrome", "after chemo, uric acid 15, potassium 6.5, low calcium, less urine"],
+    ["corrosive-ingestion", "swallowed toilet cleaner, mouth ulcers, drooling"],
+    ["anca-vasculitis", "nose crusting, haemoptysis, creatinine rising, c anca positive"],
+    ["beta-blocker-and-calcium-blocker-overdose", "high dose insulin euglycaemia therapy for ccb poisoning"],
+    ["breast-abscess", "breast lump hot and fluctuant, feeding mother, pus"],
+    ["disseminated-intravascular-coagulation", "septic patient oozing from lines, platelets 40, low fibrinogen"],
+    ["epididymo-orchitis", "scrotal pain slowly over 3 days, fever, burning urine"],
+    ["epididymo-orchitis", "left testis painful since 4 days with fever and dysuria"],
+    ["hanging-and-strangulation", "strangled by husband, hoarse voice, neck pain"],
+    ["henoch-schonlein-purpura-iga-vasculitis", "palpable purpura with blood in urine, platelets normal"],
+    ["infectious-mononucleosis", "teen sore throat, big neck glands, spleen felt, rash after amoxicillin"],
+    ["mesenteric-ischaemia", "old af patient sudden severe belly pain, soft abdomen, lactate high"],
+    ["mesenteric-ischaemia", "75m af severe abdominal pain, belly soft, lactate 6"],
+    ["mucormycosis", "diabetic with black crust in nose, facial swelling, eye bulging"],
+    ["mucormycosis", "after covid, palate black, amphotericin"],
+    ["multiple-myeloma", "68m backache, hb 8, creatinine 2.4, esr 120, punched out lesions"],
+    ["myocarditis", "young man chest pain after viral fever, troponin high, normal coronaries"],
+    ["myocarditis", "22m viral fever last week, now chest pain, troponin raised, angiogram normal"],
+    ["neonatal-seizures", "day 2 baby fits after birth asphyxia, phenobarbitone load"],
+    ["orbital-cellulitis", "sinusitis then eye pushed out, double vision"],
+    ["refeeding-syndrome", "malnourished, ng feeds begun, now weak and low potassium"]]) assert.equal(page(q), id, q);
+});
+test("a normal sign or a drug side effect does not move the page", () => {
+  assert.notEqual(page("bee sting, hives, wheeze absent"), "anaphylaxis");
+  assert.equal(page("ldl 160 on statin, muscle pain, ck 3000. start again?"), "");
+  assert.notEqual(page("farmer, painless black eschar on the forearm"), "mucormycosis");
+});
+test("the word hit is not HIT", () => {
+  assert.equal(page("bike handle hit belly, bp falling, fast scan free fluid"), "abdominal-trauma");
+  assert.notEqual(page("farmer, leaf hit eye, white spot on cornea"), "heparin-induced-thrombocytopenia");
+  assert.equal(page("platelets fell on day 7 of heparin, HIT suspected"), "heparin-induced-thrombocytopenia");
+});
+test("a pasted abstract is not a bedside line", () => {
+  assert.equal(page("Context: lower limbs are elevated for prolonged periods of time. " + "We studied perfusion in patients. ".repeat(14)), "");
+});
