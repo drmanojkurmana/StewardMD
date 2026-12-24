@@ -40,7 +40,7 @@ State on 24 December: the Neûron and Otós unit tests pass, the browser test pa
 
 - `truth.json` was written by the same author as the model, after seeing the model's output. It is a cross-check, not a second opinion.
 - Only a few of the cited pages were opened: StatPearls on lateral medullary syndrome and Klumpke palsy, the PubMed Central foot drop paper, and the PubMed abstract on cauda equina and conus. The other cited pages were found by search but not read.
-- Check table line 31 (median nerve at the wrist): the app says the thumb side of the palm is numb. In a lesion at the wrist the palm is usually spared and the fingers are numb. The owner has to decide. If he agrees, change the `median` words in `neuron-lesion.js`, the `median` patch in `neuron-lesion-art.js`, the table in the owner's plan file, and the `picture` text in `truth.json`.
+- Median nerve at the wrist: corrected on 2026-12-24 in the words, the picture and the check table. The palm is spared; the thumb, index, middle and half the ring finger are numb. This matches the Knowledge Base carpal tunnel page. The table in the owner's plan file was not changed.
 - The 3D nerves in the plan are not used. Drawn sections took their place.
 
 ## Rules to keep
