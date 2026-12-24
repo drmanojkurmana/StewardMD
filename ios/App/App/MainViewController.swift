@@ -32,7 +32,7 @@ class MainViewController: CAPBridgeViewController {
             webView?.backgroundColor = launchBackground
             webView?.scrollView.backgroundColor = launchBackground
         }
-        // Owner 2026-12-23: empty screen first, logo forms in the web splash. No native formed-logo overlay.
+        MainViewController.showLaunchLogo(on: webView)
     }
 
     // Launch logo (owner 2026-12-07: "logo showing up on screen immediately on click"). LaunchScreen.storyboard shows

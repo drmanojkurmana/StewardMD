@@ -1,6 +1,5 @@
 /* Launch logo (owner 2026-12-07). Headless check of the web half of the native launch logo hand-over.
- * On the phone (window.Capacitor native) a FULL intro plays the live logo formation (owner 2026-12-22:
- * never .sbs-held, strokes draw and fill reveals); only fast opens start from the finished logo (.sbs-held),
+ * On the phone (window.Capacitor native) the boot splash must start from the finished logo (.sbs-held, no stroke draw),
  * at exactly the native logo's size and spot (107 px, 64.8 px above centre, out of the Display zoom), and call
  * SmdDevice.launchLogo({up:false}) once it has painted. smd_launch_logo="0" brings the stroke draw back; a
  * non-native page never holds. The native PNGs must be 107 pt / 107 dp at every scale.
@@ -56,12 +55,12 @@ const state = (p) => p.evaluate(() => {
     w: r.width, cy: r.y + r.height / 2 - innerHeight / 2, zoom: document.documentElement.style.zoom || "", sz: s.style.zoom || "" };
 });
 
-// 1. native full intro: live formation (not held), launchLogo after paint
+// 1. native: finished logo from the first frame, launchLogo after paint
 {
   const { ctx, p, errs } = await open();
   const s0 = await state(p);
-  ok(s0 && !s0.held, "native full intro: splash is NOT .sbs-held, formation plays");
-  ok(s0 && s0.mark !== "rgb(75, 158, 141)", "native full intro: the mark starts unfilled and forms (" + (s0 && s0.mark) + ")");
+  ok(s0 && s0.held, "native: splash is .sbs-held from the start");
+  ok(s0 && s0.mark === "rgb(75, 158, 141)", "native: the mark is the finished sage fill at first look (" + (s0 && s0.mark) + ")");
   ok(s0 && Math.abs(s0.w - 107) < 0.5 && Math.abs(s0.cy + 64.8) < 0.6, "native: logo 107 px, 64.8 above centre at first paint (" + (s0 && s0.w.toFixed(1)) + ", " + (s0 && s0.cy.toFixed(1)) + ")");
   await p.waitForFunction(() => window.__ll.length > 0, null, { timeout: 8000 }).catch(() => {});
   const ll = await p.evaluate(() => window.__ll);

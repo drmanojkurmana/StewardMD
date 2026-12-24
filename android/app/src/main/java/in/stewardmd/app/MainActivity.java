@@ -60,7 +60,7 @@ public class MainActivity extends BridgeActivity {
         if (getBridge() != null && getBridge().getWebView() != null) {
             getBridge().getWebView().setBackgroundColor(getColor(R.color.launch_background));
         }
-        // Owner 2026-12-23: empty screen first, logo forms in the web splash. No native formed-logo overlay.
+        showLaunchLogo();
         // Patient privacy in recents (owner decision 2026-10-03): the app switcher thumbnail would
         // show the ward list or a note in full. API 33+ shows a placeholder card instead. Unlike FLAG_SECURE
         // this does not block the user's own screenshots, which is intended; the capture guard's

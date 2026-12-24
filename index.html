@@ -295,12 +295,10 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
    white at launch, light mode included). */
 #smdBootSplash{position:fixed;inset:0;z-index:2147483000;background:#08302b}
 #smdBootSplash>*{visibility:hidden}
-/* Owner 2026-12-23: EMPTY screen first, logo forms from nothing. Held (native handoff) hides
-   everything - never the finished mark, never formation drawn over a formed logo. */
-#smdBootSplash.sbs-held>*{visibility:hidden}
-/* Live formation restart: held only covers the native handoff first paint. At handoff the
-   full intro drops held and restarts the logo animations so the strokes actually draw. */
-#smdBootSplash.sbs-restart .sbs-logo-stage,#smdBootSplash.sbs-restart .sbs-logo-stage *,#smdBootSplash.sbs-restart .sbs-logo-stage *::after{animation:none!important}</style>
+/* Owner 2026-12-07 ("logo showing up on screen immediately on click"): on the phone the launch screen and a native
+   logo view already show the finished mark at this exact spot, so the splash starts from it (every logo animation
+   at its end state) instead of drawing it again. smd_launch_logo = "0" brings the stroke draw back. */
+#smdBootSplash.sbs-held .sbs-logo-stage,#smdBootSplash.sbs-held .sbs-logo-stage *,#smdBootSplash.sbs-held .sbs-logo-stage *::after{animation-delay:-30s!important}</style>
 </head>
 
 
@@ -317,10 +315,6 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
       <img class="sbs-logo" src="/logo.png" alt="StewardMD logo" width="107" height="107">
       <span class="sbs-mark" aria-hidden="true"></span>
       <span class="sbs-reflection" aria-hidden="true"></span>
-      <svg class="sbs-form" aria-hidden="true" focusable="false" viewBox="275 275 440 440"><defs>
-
-
-<mask id="sbsfm1" maskUnits="userSpaceOnUse" x="275" y="275" width="440" height="440"><rect x="275" y="275" width="440" height="440" fill="#000"/><path class="sbs-mpath sbs-m1" pathLength="100" d="M544,380 C536.7,373.8 510.7,351.8 500,343 C489.3,334.2 487.5,331.3 480,327 C472.5,322.7 464.2,318.5 455,317 C445.8,315.5 436.7,315.8 425,318 C413.3,320.2 396.7,322.2 385,330 C373.3,337.8 361.5,351.7 355,365 C348.5,378.3 346.5,396.7 346,410 C345.5,423.3 347.7,434.2 352,445 C356.3,455.8 362.0,463.8 372,475 C382.0,486.2 405.3,505.8 412,512"/></mask><mask id="sbsfm2" maskUnits="userSpaceOnUse" x="275" y="275" width="440" height="440"><rect x="275" y="275" width="440" height="440" fill="#000"/><path class="sbs-mpath sbs-m2" pathLength="100" d="M315,572 C323.3,573.0 350.8,578.8 365,578 C379.2,577.2 387.5,574.3 400,567 C412.5,559.7 426.7,545.2 440,534 C453.3,522.8 466.7,511.2 480,500 C493.3,488.8 506.7,478.0 520,467 C533.3,456.0 546.7,441.7 560,434 C573.3,426.3 587.5,422.0 600,421 C612.5,420.0 623.0,424.3 635,428 C647.0,431.7 665.8,440.5 672,443"/></mask><mask id="sbsfm3" maskUnits="userSpaceOnUse" x="275" y="275" width="440" height="440"><rect x="275" y="275" width="440" height="440" fill="#000"/><path class="sbs-mpath sbs-m3" pathLength="100" d="M568,488 C575.3,495.0 600.0,518.0 612,530 C624.0,542.0 632.7,549.2 640,560 C647.3,570.8 654.0,582.0 656,595 C658.0,608.0 656.0,625.5 652,638 C648.0,650.5 643.2,661.7 632,670 C620.8,678.3 600.3,685.5 585,688 C569.7,690.5 553.3,690.8 540,685 C526.7,679.2 515.8,664.2 505,653 C494.2,641.8 482.2,626.3 475,618 C467.8,609.7 461.2,609.7 462,603 C462.8,596.3 472.0,585.5 480,578 C488.0,570.5 501.3,564.3 510,558 C518.7,551.7 528.3,543.0 532,540"/></mask></defs><path class="sbs-fill sbs-f1" mask="url(#sbsfm1)" d="M426,300 L449,300 L450,301 L462,302 L465,304 L477,307 L479,309 L493,315 L507,326 L553,373 L553,375 L545,380 L532,391 L527,391 L485,348 L473,340 L455,333 L449,333 L448,332 L420,333 L413,335 L408,338 L405,338 L391,347 L375,363 L368,375 L364,388 L362,391 L362,396 L361,397 L361,419 L366,436 L375,452 L422,499 L414,507 L410,509 L408,512 L400,518 L398,517 L352,472 L343,459 L336,444 L332,429 L332,424 L331,423 L331,392 L336,372 L342,359 L344,357 L344,355 L351,344 L353,343 L354,340 L365,328 L368,327 L375,320 L377,320 L380,317 L392,310 L408,304 L411,304 L414,302 L425,301 Z"/><path class="sbs-fill sbs-f2" mask="url(#sbsfm2)" d="M595,406 L610,406 L611,407 L624,408 L646,416 L657,423 L674,439 L668,444 L665,445 L664,447 L660,449 L651,457 L634,444 L617,437 L593,436 L592,437 L587,437 L574,442 L563,449 L505,499 L499,504 L497,504 L496,506 L469,529 L458,537 L454,542 L443,550 L416,574 L402,584 L386,591 L371,594 L357,594 L356,593 L349,593 L340,591 L328,586 L314,576 L315,574 L319,572 L329,563 L338,557 L341,557 L343,559 L355,564 L373,564 L384,560 L394,553 L402,545 L405,544 L408,540 L418,533 L437,516 L441,514 L445,509 L448,508 L482,478 L485,477 L486,475 L491,472 L527,440 L530,439 L532,436 L553,419 L555,419 L565,413 L577,409 L594,407 Z"/><path class="sbs-fill sbs-f3" mask="url(#sbsfm3)" d="M582,478 L654,549 L661,559 L669,577 L674,597 L674,621 L672,631 L664,653 L656,667 L654,668 L646,679 L633,690 L617,700 L614,700 L610,703 L599,705 L595,707 L574,709 L573,708 L558,707 L542,702 L529,695 L527,695 L513,685 L434,606 L434,604 L436,602 L443,597 L463,578 L469,574 L473,569 L476,568 L478,565 L497,550 L513,535 L518,534 L534,550 L535,553 L510,576 L505,579 L502,583 L499,584 L493,591 L481,600 L478,603 L478,606 L534,662 L542,668 L554,674 L569,677 L585,677 L603,672 L616,664 L632,647 L640,631 L643,616 L642,595 L638,582 L627,565 L587,525 L582,522 L560,500 L559,498 L581,479 Z"/></svg>
       <svg class="sbs-logo-trace" viewBox="0 0 368 368" aria-hidden="true" focusable="false">
         <path pathLength="1" style="--sbs-trace-duration:.468s;--sbs-trace-delay:0s" d="M143 53 Q143 53 145.4 53.45 L156.6 55.55 Q159 56 161.25 57.05 L171.75 61.95 Q174 63 179.4 68.25 L204.6 92.75 Q210 98 210 98.45 L210 100.55 Q210 101 208.05 102.5 L198.95 109.5 Q197 111 196.4 111 L193.6 111 Q193 111 188.95 106.8 L170.05 87.2 Q166 83 163.45 81.8 L151.55 76.2 Q149 75 145.85 75 L131.15 75 Q128 75 125.6 76.05 L114.4 80.95 Q112 82 110.2 83.8 L101.8 92.2 Q100 94 99.25 95.5 L95.75 102.5 Q95 104 94.7 104.9 L93.3 109.1 Q93 110 93 113.15 L93 127.85 Q93 131 94.5 133.85 L101.5 147.15 Q103 150 107.05 153.9 L125.95 172.1 Q130 176 127.75 177.95 L117.25 187.05 Q115 189 109.9 183.9 L86.1 160.1 Q81 155 79.65 151.1 L73.35 132.9 Q72 129 72.15 125.55 L72.85 109.45 Q73 106 74.2 103 L79.8 89 Q81 86 83.7 83 L96.3 69 Q99 66 102.45 64.35 L118.55 56.65 Q122 55 125.15 54.7 L139.85 53.3 Q143 53 143 53 Z"></path>
         <path pathLength="1" style="--sbs-trace-duration:.468s;--sbs-trace-delay:.468s" d="M186 171 Q186 171 176.85 178.95 L134.15 216.05 Q125 224 122.75 225.35 L112.25 231.65 Q110 233 108.05 233.45 L98.95 235.55 Q97 236 95.05 235.85 L85.95 235.15 Q84 235 82.5 234.55 L75.5 232.45 Q74 232 72.2 230.8 L63.8 225.2 Q62 224 62 223.7 L62 222.3 Q62 222 64.25 220.35 L74.75 212.65 Q77 211 78.35 211.6 L84.65 214.4 Q86 215 89 214.7 L103 213.3 Q106 213 122.05 199.65 L196.95 137.35 Q213 124 216.3 123.1 L231.7 118.9 Q235 118 238.15 118.3 L252.85 119.7 Q256 120 258.7 121.35 L271.3 127.65 Q274 129 275.5 130.35 L282.5 136.65 Q284 138 284 138.45 L284 140.55 Q284 141 282.05 142.5 L272.95 149.5 Q271 151 270.55 151 L268.45 151 Q268 151 266.65 149.8 L260.35 144.2 Q259 143 257.5 142.4 L250.5 139.6 Q249 139 246.15 139 L232.85 139 Q230 139 227.9 140.05 L218.1 144.95 Q216 146 211.5 149.75 L190.5 167.25 Q186 171 186 171 Z"></path>
@@ -356,7 +350,7 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
    700ms so it never looks stuck. localStorage smd_splash_fast="0" restores the old pace.
    Signed-in clinicians are the exception (owner 2026-10-30): the personalised script below turns the
    fast path back off, so they get the logo intro and then the welcome-back screen on every open. */
-(function(){try{var s=document.getElementById("smdBootSplash");if(!s)return;s.classList.add("sbs-dark");var L=window.localStorage,fast=false;try{fast=L.getItem("smd_splash_fast")!=="0"&&!!(L.getItem("smd_boot_seen")||L.getItem("stewardmd_account")||L.getItem("stewardmd_guest_used"));}catch(e){}try{var C0=window.Capacitor;if(C0&&(typeof C0.isNativePlatform==="function"?C0.isNativePlatform():(C0.platform&&C0.platform!=="web"))&&L.getItem("smd_launch_logo")!=="0")s.classList.add("sbs-held");}catch(e){}if(fast){window.__smdBootFast=1;s.classList.add("sbs-fast");}}catch(e){}})();</script>
+(function(){try{var s=document.getElementById("smdBootSplash");if(!s)return;s.classList.add("sbs-dark");var L=window.localStorage,fast=false;try{var C0=window.Capacitor;if(C0&&(typeof C0.isNativePlatform==="function"?C0.isNativePlatform():(C0.platform&&C0.platform!=="web"))&&L.getItem("smd_launch_logo")!=="0")s.classList.add("sbs-held");}catch(e){}try{fast=L.getItem("smd_splash_fast")!=="0"&&!!(L.getItem("smd_boot_seen")||L.getItem("stewardmd_account")||L.getItem("stewardmd_guest_used"));}catch(e){}if(fast){window.__smdBootFast=1;s.classList.add("sbs-fast");}}catch(e){}})();</script>
 <script>/* Personalised boot splash (flag smd-splash-v2). Reads the SAME account record the sidebar and
    profile sheet read — localStorage "stewardmd_account" (.name/.email/.picture, mirrored from the
    Firebase user by account.js) — because Firebase has not booted this early. Signed-in users only;
@@ -446,58 +440,32 @@ body.smd-ddi-open #smdBackToTop{display:none!important}
   #smdBootSplash.sbs-dark .sbs-maik-dark{display:inline-block}
   @keyframes sbsBar{0%{transform:translateX(-130%)}100%{transform:translateX(340%)}}
   @keyframes sbsLogoTrace{to{stroke-dashoffset:0}}
-  /* Live logo formation (owner 2026-12-21, slowed 35%): the three exact strokes trace
-     first and the solid mark fills in as they complete, inside the existing classic intro.
-     Wordmark, tagline, bar and foot stay fully present; held/fast/reduced-motion unchanged. */
+  /* Signature Trace: the existing solid 107px mark is present from the first frame. The
+     pearl highlight traces over a lighter base that settles into the original colour. */
   #smdBootSplash .sbs-logo,#smdBootSplash .sbs-mark{animation:none;opacity:1}
   /* Selected variant 5 for light mode: focus settles, then a soft reflection crosses. */
-  #smdBootSplash:not(.sbs-dark) .sbs-logo{animation:sbsQuietFocus 3.24s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+  #smdBootSplash:not(.sbs-dark) .sbs-logo{animation:sbsQuietFocus 2.4s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
   #smdBootSplash .sbs-reflection{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.65;-webkit-mask:url(/logo.png) center/contain no-repeat;mask:url(/logo.png) center/contain no-repeat}
-  #smdBootSplash .sbs-reflection::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 30%,#dbeaff88 42%,#fff 49%,#fff 51%,#dbeaff88 58%,transparent 70%);animation:sbsQuietReflection 3.24s ease-in-out both;animation-play-state:paused}
+  #smdBootSplash .sbs-reflection::after{content:"";position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 30%,#dbeaff88 42%,#fff 49%,#fff 51%,#dbeaff88 58%,transparent 70%);animation:sbsQuietReflection 2.4s ease-in-out both;animation-play-state:paused}
   #smdBootSplash.sbs-dark .sbs-reflection{display:none}
-  #smdBootSplash:not(.sbs-dark) .sbs-logo-trace{display:block;color:#0e6e63;--sbs-halo:rgba(14,110,99,.35)}
-  #smdBootSplash .sbs-logo-trace{--sbs-halo:rgba(188,215,255,.95);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo));animation:sbsSignatureGlow 3.24s cubic-bezier(.4,0,.2,1) both;animation-play-state:paused;shape-rendering:geometricPrecision;pointer-events:none}
+  #smdBootSplash:not(.sbs-dark) .sbs-logo-trace{display:none}
+  #smdBootSplash .sbs-logo-trace{--sbs-halo:rgba(188,215,255,.95);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo));animation:sbsSignatureGlow 2.4s cubic-bezier(.4,0,.2,1) both;animation-play-state:paused;shape-rendering:geometricPrecision;pointer-events:none}
   #smdBootSplash.sbs-dark .sbs-logo-trace{--sbs-halo:rgba(206,225,255,1);color:#fffdf4;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo))}
-  #smdBootSplash.sbs-dark .sbs-mark{background:#9bb5ae;animation:sbsSignatureFillDark 1.82s ease-in-out both;animation-play-state:paused}
+  #smdBootSplash.sbs-dark .sbs-mark{background:#9bb5ae;animation:sbsSignatureFillDark 1.35s ease-in-out both;animation-play-state:paused}
   #smdBootSplash.sbs-visible:not(.sbs-dark) .sbs-logo,#smdBootSplash.sbs-visible .sbs-mark,#smdBootSplash.sbs-visible .sbs-reflection::after{animation-play-state:running}
   #smdBootSplash.sbs-visible .sbs-logo-trace{animation-play-state:running}
-  #smdBootSplash .sbs-logo-trace path{stroke-width:6;animation-duration:calc(var(--sbs-trace-duration) * .97);animation-delay:calc(var(--sbs-trace-delay) * .97)}
+  #smdBootSplash .sbs-logo-trace path{stroke-width:6;animation-duration:calc(var(--sbs-trace-duration) * .72);animation-delay:calc(var(--sbs-trace-delay) * .72)}
   /* Variant 1 for dark mode keeps the pearl light on the contour, without a background aura. */
   @keyframes sbsSignatureGlow{0%,35%{opacity:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px var(--sbs-halo))}48%,58%{opacity:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px var(--sbs-halo)) drop-shadow(0 0 14px var(--sbs-halo))}100%{opacity:0;filter:drop-shadow(0 0 0 transparent)}}
-  @keyframes sbsQuietFocus{0%{filter:blur(1.6px);transform:scale(.96);opacity:0}38%{filter:blur(.6px);transform:scale(.985);opacity:.55}62%,100%{filter:blur(0);transform:scale(1);opacity:1}}
+  @keyframes sbsQuietFocus{0%{filter:blur(1.6px);transform:scale(.96);opacity:.45}30%,100%{filter:blur(0);transform:scale(1);opacity:1}}
   @keyframes sbsQuietReflection{0%,22%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
-  @keyframes sbsSignatureFillDark{0%,12%{background:#9bb5ae;opacity:0}60%{opacity:1}100%{background:#4b9e8d;opacity:1}}
-
-  /* Preview formation (owner 2026-12-23): the logo itself forms - exact filled strokes
-     revealed along their centerlines, slowed 35%. No existing logo underneath, no outline glow. */
-  #smdBootSplash .sbs-logo,#smdBootSplash .sbs-mark,#smdBootSplash .sbs-logo-trace,#smdBootSplash .sbs-reflection{display:none!important}
-  #smdBootSplash .sbs-form{position:absolute;inset:0;width:100%;height:100%;color:#0e6e63;overflow:visible}
-  #smdBootSplash.sbs-dark .sbs-form{color:#fff;filter:drop-shadow(0 0 10px rgba(79,214,194,.45))}
-  #smdBootSplash .sbs-fill{fill:currentColor}
-  #smdBootSplash .sbs-mpath{fill:none;stroke:#fff;stroke-width:64;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:sbsFormDraw .46s cubic-bezier(.4,0,.2,1) forwards;animation-play-state:paused}
-  #smdBootSplash .sbs-m2{animation-delay:.46s}
-  #smdBootSplash .sbs-m3{animation-duration:.61s;animation-delay:.91s}
-  #smdBootSplash.sbs-visible .sbs-mpath{animation-play-state:running}
-  @keyframes sbsFormDraw{to{stroke-dashoffset:0}}
-  #smdBootSplash .sbs-word{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.11s both;animation-play-state:paused}
-  #smdBootSplash .sbs-tag{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.42s both;animation-play-state:paused}
-  #smdBootSplash.sbs-visible .sbs-word,#smdBootSplash.sbs-visible .sbs-tag{animation-play-state:running}
-  #smdBootSplash.sbs-held>*{visibility:hidden}
-  /* Nothing else on screen until the logo has formed: bar and foot rise after it. */
-  #smdBootSplash .sbs-bar{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.62s both;animation-play-state:paused}
-  #smdBootSplash .sbs-foot{animation:sbsWordRise .68s cubic-bezier(.2,.8,.2,1) 1.78s both;animation-play-state:paused}
-  #smdBootSplash.sbs-visible .sbs-bar,#smdBootSplash.sbs-visible .sbs-foot{animation-play-state:running}
-  @keyframes sbsWordRise{0%{opacity:0;transform:translateY(10px);filter:blur(4px)}100%{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes sbsSignatureFillDark{0%,12%{background:#9bb5ae}100%{background:#4b9e8d}}
   @media (prefers-reduced-motion:reduce){
     #smdBootSplash .sbs-bar>span{animation-duration:2.2s}
     #smdBootSplash:not(.sbs-dark) .sbs-logo,#smdBootSplash .sbs-mark{animation:none;opacity:1}
     #smdBootSplash.sbs-dark .sbs-mark{animation:none;background:#fff}
     #smdBootSplash .sbs-logo-trace{display:none;animation:none;filter:none}
     #smdBootSplash .sbs-reflection{display:none}
-    #smdBootSplash .sbs-form{display:none}
-    #smdBootSplash .sbs-mark{display:block!important}
-    #smdBootSplash .sbs-word,#smdBootSplash .sbs-tag,#smdBootSplash .sbs-bar,#smdBootSplash .sbs-foot{animation:none;opacity:1}
-    #smdBootSplash.sbs-held>*{visibility:visible}
   }
   /* ── v2 (html.smd-splash-v2) · Direction C: gradient depth, glass cards, bold type ──
      THE BOOT SPLASH IS A SEQUENCE OF TWO PASSIVE SCREENS (no button, no hold; the boot script
@@ -670,20 +638,13 @@ try{requestAnimationFrame(function(){requestAnimationFrame(function(){window.__s
   /* Owner 2026-12-05 ("blank screen gives bad impression"): lift the native launch surface the moment this splash
      has painted. Waiting for native-bridge.js (deferred, runs only after the whole page and every script before it
      has parsed) left about 1.3 s of plain white on the phone. native-bridge sees __smdNativeHandoff and skips. */
-  else{try{var P=C.Plugins||{},SS=P.SplashScreen;
-    /* Empty screen first (owner 2026-12-23): drop the native launch logo and the held
-       (empty) state and restart formation BEFORE sbs-visible starts any animation, so
-       no formed-logo frame ever paints and nothing draws over a formed logo. */
+  else{try{var P=C.Plugins||{},SS=P.SplashScreen;window.__smdSplashShownAt=Date.now();s.classList.add("sbs-visible");
     if(SS&&SS.hide)SS.hide();else if(C.nativePromise)C.nativePromise("SplashScreen","hide",{});
     window.__smdNativeHandoff=1;
+    /* the native launch logo view over the web view goes now: this splash shows the same mark at the same spot */
     try{if(P.SmdDevice&&P.SmdDevice.launchLogo){var rl=P.SmdDevice.launchLogo({up:false});if(rl&&rl.catch)rl.catch(function(){});}}catch(e){}
-    if(!s.classList.contains("sbs-fast")&&s.classList.contains("sbs-held")){
-      s.classList.add("sbs-restart");void s.offsetWidth;
-      s.classList.remove("sbs-held");s.classList.remove("sbs-restart");
-    }
-    window.__smdSplashShownAt=Date.now();s.classList.add("sbs-visible");
     /* the stroke ticks belong to the stroke draw: none when the splash starts from the finished mark */
-    if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[632,"light"],[1264,"medium"],[1607,"heavy"],[1701,"heavy"],[2106,"success"]].forEach(function(b){
+    if(!s.classList.contains("sbs-fast")&&!s.classList.contains("sbs-held"))[[0,"light"],[468,"light"],[936,"medium"],[1190,"heavy"],[1260,"heavy"],[1560,"success"]].forEach(function(b){
       setTimeout(function(){try{if(document.hidden)return;var H=window.SMD_HAPTICS;if(H&&H[b[1]])return H[b[1]]();var Hp=(C.Plugins||{}).Haptics;if(!Hp)return;
         if(b[1]==="success")Hp.notification({type:"SUCCESS"});else Hp.impact({style:b[1].toUpperCase()});}catch(e){}},b[0]);});
   }catch(e){}}

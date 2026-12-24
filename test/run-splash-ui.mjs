@@ -275,14 +275,14 @@ try {
         var img=[].slice.call(f.querySelectorAll(".sbs-maik")).filter(function(x){return getComputedStyle(x).display!=="none"})[0];
         return getComputedStyle(f).flexDirection==="column" && img && Math.round(parseFloat(getComputedStyle(img).height))===53 ? "classic foot" : "foot changed";`), "classic foot",
       label + ": the developed-by foot keeps its classic stacked composition");
-    /* Live logo formation (owner 2026-12-21, slowed 35%): the three exact strokes trace
-       first in both themes and the solid mark fills in as they complete. */
+    /* Signature Trace (7c4a44fc0): the solid mark is present from the first frame and a highlight
+       draws over it. Dark traces the contour; light shows a reflection sweep instead (trace hidden). */
     okv(await ev(`var S="#smdBootSplash ",paths=document.querySelectorAll(S+".sbs-logo-trace path"),tr=document.querySelector(S+".sbs-logo-trace"),fill=[document.querySelector(S+".sbs-logo"),document.querySelector(S+".sbs-mark")].filter(function(x){return x&&getComputedStyle(x).display!=="none"})[0],rf=document.querySelector(S+".sbs-reflection");
         if(!fill||paths.length!==3||paths[0].getAttribute("pathLength")!=="1") return "missing";
         var traced=getComputedStyle(tr).display!=="none"&&getComputedStyle(paths[0]).animationPlayState==="running";
         var swept=rf&&getComputedStyle(rf).display!=="none"&&getComputedStyle(rf,"::after").animationPlayState==="running";
         return (traced||swept) && parseFloat(getComputedStyle(fill).opacity)>0 ? "highlight-running" : "missing";`), "highlight-running",
-      label + ": the logo forms live (strokes trace, fill reveals)");
+      label + ": a highlight draws over the solid mark (trace in dark, reflection in light)");
     okv(await ev(`var bad=[]; [".sbs-word",".sbs-tag",".sbs-foot",".sbs-center"].forEach(function(sel){
         var e=document.querySelector("#smdBootSplash "+sel); if(!e||getComputedStyle(e).display==="none") return;
         var s=getComputedStyle(e); if(s.animationName!=="none") bad.push(sel+":"+s.animationName); if(parseFloat(s.opacity)<1) bad.push(sel+":opacity "+s.opacity); });
