@@ -146,6 +146,10 @@
     return pat;
   }
 
+  // A real photograph beside the 3D view (specialty-real.js, otos/real.json). Without a picture the figure is unchanged.
+  function real(html, o) { return G.SPECIALTY_REAL.create(host).html(html, o); }
+  function reals() { return G.SPECIALTY_REAL.create(host).load("real.json"); }
+
   /* The round view through a scope: a clock ring, drag or arrow keys to look round, and a depth slider. */
   function plate(o) { // o: {label, cls, extra}
     var t = "", i, q; for (i = 0; i < 60; i++) { q = i * 6 * Math.PI / 180; t += '<path d="M' + (100 + Math.sin(q) * 98.6).toFixed(1) + " " + (100 - Math.cos(q) * 98.6).toFixed(1) + "L" + (100 + Math.sin(q) * (i % 5 ? 97 : 94.6)).toFixed(1) + " " + (100 - Math.cos(q) * (i % 5 ? 97 : 94.6)).toFixed(1) + '"' + (i % 5 ? "" : ' class="h"') + "/>"; }
@@ -179,7 +183,7 @@
   host._labs = {
     plate: plate, wirePlate: wirePlate, dot: dot, noView: noView, levels: levels, choices: choices,
     add: function (l) { if (!labs.some(function (x) { return x.id === l.id; })) labs.push(l); }, list: labs, screen: screen, withData: withData, toLabs: toLabs, record: record, prog: prog,
-    caseList: caseList, options: options, sources: sources, notes: notes, seg: seg, lessonBtn: lessonBtn, nextOf: nextOf, who: who, view3d: view3d, patient3d: patient3d, reduced: reduced, T: T, s: s, h: h, STR: STR
+    caseList: caseList, options: options, sources: sources, notes: notes, seg: seg, lessonBtn: lessonBtn, nextOf: nextOf, who: who, view3d: view3d, patient3d: patient3d, real: real, reals: reals, reduced: reduced, T: T, s: s, h: h, STR: STR
   };
   host.registerHome({ id: "clinic", icon: "steth", title: STR.labs, line: STR.labsLine, render: render });
 })(typeof window !== "undefined" ? window : this);
