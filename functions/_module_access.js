@@ -24,6 +24,7 @@ export const MODULES = {
   narke: { name: "Anaesthetica", plan: "pro", bank: [] },
   tokos: { name: "Tokos", plan: "pro", bank: ["tokos/"] },
   otos: { name: "Otós", plan: "free", bank: [] },
+  neuron: { name: "Neûron", plan: "free", bank: [] },
   endolab: { name: "EndoVision", plan: "pro", bank: [] },
   kardiox: { name: "KardiQ X", plan: "pro", bank: ["kardia/", "assets/kardiox-learn/"] },
   kxlearn: { name: "Learn ECG", plan: "pro", bank: [] },

@@ -1,0 +1,280 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "units": [
+  {
+   "id": "ne1",
+   "title": {
+    "en": "Finding the lesion",
+    "hi": "लीज़न खोजना"
+   },
+   "level": "mbbs",
+   "lessons": [
+    "ne1-three-questions",
+    "ne1-motor-path",
+    "ne1-feeling-paths",
+    "ne1-cortex-or-capsule",
+    "ne1-visual-path",
+    "ne1-forehead",
+    "ne1-cord-patterns",
+    "ne1-cauda",
+    "ne1-root-or-nerve"
+   ]
+  },
+  {
+   "id": "ner1",
+   "title": {
+    "en": "Finding the lesion: brainstem and plexus",
+    "hi": "लीज़न खोजना: brainstem और plexus"
+   },
+   "level": "resident",
+   "lessons": [
+    "ner1-brainstem-rule",
+    "ner1-gaze",
+    "ner1-plexus-foot-drop"
+   ]
+  }
+ ],
+ "lessons": {
+  "ne1-three-questions": {
+   "title": {
+    "en": "Three questions before any scan",
+    "hi": "किसी भी scan से पहले तीन सवाल"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Ask which level, which side, and which structure. The signs answer all three before you order a scan.",
+    "hi": "पूछें: कौन सा स्तर, कौन सी साइड, कौन सी संरचना। Scan से पहले ही संकेत तीनों का जवाब दे देते हैं।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-three-questions.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Level, side, structure, in that order."
+   ]
+  },
+  "ne1-motor-path": {
+   "title": {
+    "en": "The motor path: brisk or lost",
+    "hi": "Motor रास्ता: तेज़ या गायब"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Two nerve cells move a muscle. Break the first and jerks turn brisk. Break the second and they vanish.",
+    "hi": "दो nerve cell मिलकर मांसपेशी चलाते हैं। पहला टूटे तो jerk तेज़ होते हैं। दूसरा टूटे तो गायब।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-motor-path.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Brisk jerk and upgoing toe: upper. Lost jerk and wasting: lower. Floppy on day one can be either."
+   ]
+  },
+  "ne1-feeling-paths": {
+   "title": {
+    "en": "Two paths for feeling",
+    "hi": "संवेदना के दो रास्ते"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Pain crosses at once in the cord. Vibration crosses later, in the medulla. That gap is how you find a cord lesion.",
+    "hi": "दर्द cord में तुरंत पार करता है। कंपन बाद में, medulla में। इसी अंतर से cord का लीज़न पकड़ा जाता है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-feeling-paths.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Pain crosses low, vibration crosses high."
+   ]
+  },
+  "ne1-cortex-or-capsule": {
+   "title": {
+    "en": "Cortex or capsule?",
+    "hi": "Cortex या capsule?"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Both weaken the opposite side. The cortex adds something: language, neglect or vision. The capsule adds nothing.",
+    "hi": "दोनों उल्टी ओर कमज़ोरी देते हैं। Cortex कुछ और जोड़ता है: भाषा, neglect या दृष्टि। Capsule कुछ नहीं जोड़ता।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-cortex-or-capsule.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Uneven weakness with aphasia, neglect or field loss: cortex. Equal and pure: capsule."
+   ]
+  },
+  "ne1-visual-path": {
+   "title": {
+    "en": "Reading a field loss",
+    "hi": "दृष्टि के नुकसान को पढ़ना"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "One eye blind: in front of the chiasm. Both outer halves: the chiasm. The same half in both eyes: behind it.",
+    "hi": "एक आँख से न दिखे: chiasm से आगे। दोनों बाहरी आधे: chiasm। दोनों आँखों में एक ही आधा: उसके पीछे।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-visual-path.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Nerve: one eye. Chiasm: both outer halves. Behind: the same half in both."
+   ]
+  },
+  "ne1-forehead": {
+   "title": {
+    "en": "The forehead settles it",
+    "hi": "फ़ैसला माथा करता है"
+   },
+   "minutes": 4,
+   "idea": {
+    "en": "Ask the patient to raise the eyebrows. A forehead that moves means the brain. One that does not means the facial nerve.",
+    "hi": "मरीज़ से भौंहें उठवाएँ। माथा हिले तो दिमाग। न हिले तो facial nerve।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-forehead.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Forehead moves: brain. Forehead does not move: nerve."
+   ]
+  },
+  "ne1-cord-patterns": {
+   "title": {
+    "en": "Four patterns of a cord lesion",
+    "hi": "Cord लीज़न के चार नमूने"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "A level on the trunk means the cord. What is lost and what is kept tells you which part of it.",
+    "hi": "धड़ पर level का मतलब cord है। क्या गया और क्या बचा, इससे पता चलता है कि कौन सा भाग।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-cord-patterns.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Vibration kept with pain and power lost: the front of the cord."
+   ]
+  },
+  "ne1-cauda": {
+   "title": {
+    "en": "Cauda equina: do not miss it",
+    "hi": "Cauda equina: इसे न चूकें"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Back pain with a numb saddle or trouble passing urine is the cauda equina until an MRI says no.",
+    "hi": "पीठ दर्द के साथ saddle सुन्न या पेशाब में दिक़्क़त हो तो MRI के मना करने तक यह cauda equina है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-cauda.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Numb saddle, full bladder, lost ankle jerks: MRI today."
+   ]
+  },
+  "ne1-root-or-nerve": {
+   "title": {
+    "en": "Root, plexus or nerve?",
+    "hi": "Root, plexus या nerve?"
+   },
+   "minutes": 5,
+   "idea": {
+    "en": "Test two muscles that share a root but not a nerve. If only one is weak, it is the nerve.",
+    "hi": "ऐसी दो मांसपेशियाँ जाँचें जिनका root एक हो पर nerve अलग। अगर एक ही कमज़ोर है तो वह nerve है।"
+   },
+   "see": {
+    "diagram": "diagrams/ne1-root-or-nerve.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Same root, different nerve: test both."
+   ]
+  },
+  "ner1-brainstem-rule": {
+   "title": {
+    "en": "Crossed signs place the brainstem",
+    "hi": "उल्टे संकेत brainstem बताते हैं"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "A cranial nerve on one side with the body on the other means the brainstem. The nerve gives the level and the side.",
+    "hi": "एक ओर cranial nerve और दूसरी ओर शरीर का मतलब brainstem। Nerve स्तर और साइड दोनों बताती है।"
+   },
+   "see": {
+    "diagram": "diagrams/ner1-brainstem-rule.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Midline: motor, vibration, MLF, eye and tongue nuclei. Side: pain, sympathetic, cerebellar."
+   ]
+  },
+  "ner1-gaze": {
+   "title": {
+    "en": "Eyes that do not move together",
+    "hi": "जो आँखें साथ नहीं घूमतीं"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "One eye fails: a nerve. Both fail to look one way: the gaze centre. One eye does not turn in: the MLF.",
+    "hi": "एक आँख न घूमे: nerve। दोनों एक ओर न देखें: gaze centre। एक आँख अंदर न आए: MLF।"
+   },
+   "see": {
+    "diagram": "diagrams/ner1-gaze.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "The MLF side is the side of the eye that does not turn in."
+   ]
+  },
+  "ner1-plexus-foot-drop": {
+   "title": {
+    "en": "Plexus lesions and foot drop",
+    "hi": "Plexus के लीज़न और foot drop"
+   },
+   "minutes": 6,
+   "idea": {
+    "en": "Look one step beyond the obvious nerve. Horner syndrome, foot inversion and hip abduction move the lesion upwards.",
+    "hi": "सामने दिखती nerve से एक कदम आगे देखें। Horner syndrome, पंजा अंदर मोड़ना और जाँघ बाहर ले जाना लीज़न को ऊपर ले जाते हैं।"
+   },
+   "see": {
+    "diagram": "diagrams/ner1-plexus-foot-drop.svg"
+   },
+   "test": {
+    "clinic": "lesion"
+   },
+   "verify": [
+    "Foot drop: test inversion and hip abduction. Weak means L5."
+   ]
+  }
+ }
+}

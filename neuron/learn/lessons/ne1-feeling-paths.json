@@ -1,0 +1,173 @@
+{
+ "id": "ne1-feeling-paths",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Pain crosses low, vibration crosses high."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Two paths for feeling",
+  "hi": "संवेदना के दो रास्ते"
+ },
+ "idea": {
+  "en": "Pain crosses at once in the cord. Vibration crosses later, in the medulla. That gap is how you find a cord lesion.",
+  "hi": "दर्द cord में तुरंत पार करता है। कंपन बाद में, medulla में। इसी अंतर से cord का लीज़न पकड़ा जाता है।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-feeling-paths.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Cross-section of the spinal cord with the patient's right half marked red.",
+   "hi": "Spinal cord का काट, मरीज़ का दायाँ आधा लाल।"
+  },
+  "caption": {
+   "en": "Half the cord cut on the right: vibration goes on the right, pain goes on the left.",
+   "hi": "दाईं ओर आधा cord कटा: कंपन दाईं ओर जाता है, दर्द बाईं ओर।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.42,
+    "y": 0.78,
+    "label": {
+     "en": "Back columns",
+     "hi": "पिछले columns"
+    },
+    "note": {
+     "en": "Vibration and position. Still on their own side here.",
+     "hi": "कंपन और स्थिति-बोध। यहाँ अभी अपनी ही ओर हैं।"
+    }
+   },
+   {
+    "x": 0.32,
+    "y": 0.42,
+    "label": {
+     "en": "Pain path",
+     "hi": "दर्द का रास्ता"
+    },
+    "note": {
+     "en": "Pain and temperature from the OTHER side of the body.",
+     "hi": "शरीर की दूसरी ओर का दर्द और तापमान।"
+    }
+   },
+   {
+    "x": 0.28,
+    "y": 0.6,
+    "label": {
+     "en": "Motor path",
+     "hi": "Motor रास्ता"
+    },
+    "note": {
+     "en": "Already crossed in the medulla, so it moves this same side.",
+     "hi": "Medulla में पार कर चुका है, इसलिए इसी ओर को चलाता है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Pain and temperature fibres enter the cord, climb one or two segments, cross in front of the centre and go up on the other side.",
+    "hi": "दर्द और तापमान के fibres cord में आते हैं, एक-दो segment चढ़ते हैं, बीच के आगे से पार करते हैं और दूसरी ओर ऊपर जाते हैं।"
+   },
+   {
+    "en": "Vibration and position fibres go straight up the back of the cord on their own side. They cross in the medulla.",
+    "hi": "कंपन और स्थिति-बोध के fibres cord के पिछले भाग में अपनी ही ओर सीधे ऊपर जाते हैं। वे medulla में पार करते हैं।"
+   },
+   {
+    "en": "So above the medulla both kinds are lost on the same, opposite side. In the cord they split.",
+    "hi": "इसलिए medulla के ऊपर दोनों एक ही, यानी उल्टी ओर जाते हैं। Cord में वे बँट जाते हैं।"
+   },
+   {
+    "en": "A lesion in the very centre of the cord cuts only the crossing pain fibres. Pain is lost on both sides at those levels and vibration stays.",
+    "hi": "Cord के ठीक बीच का लीज़न केवल पार करते दर्द के fibres काटता है। उन स्तरों पर दोनों ओर दर्द जाता है और कंपन बचता है।"
+   }
+  ],
+  "analogy": {
+   "en": "Two trains leave the same station. One crosses the river at the first bridge, the other at the last.",
+   "hi": "दो ट्रेनें एक ही स्टेशन से चलती हैं। एक पहले पुल पर नदी पार करती है, दूसरी आख़िरी पुल पर।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Test pinprick and a 128 Hz tuning fork on both sides, every time. One of them alone misses half the cord.",
+   "hi": "हर बार दोनों ओर सुई और 128 Hz tuning fork से जाँचें। केवल एक से आधा cord छूट जाता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "In the Lesion Lab cut half of the cord and switch the body map between Pinprick and Vibration.",
+   "hi": "लीज़न लैब में आधा cord काटें और शरीर के नक्शे को सुई की चुभन और कंपन के बीच बदलें।"
+  }
+ ],
+ "remember": {
+  "en": "Pain crosses low, vibration crosses high.",
+  "hi": "दर्द नीचे पार करता है, कंपन ऊपर।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "The right half of the cord is cut at T8. Where is pain lost?",
+    "hi": "T8 पर cord का दायाँ आधा कटा है। दर्द कहाँ जाता है?"
+   },
+   "o": [
+    {
+     "en": "Right leg",
+     "hi": "दायाँ पैर"
+    },
+    {
+     "en": "Left leg",
+     "hi": "बायाँ पैर"
+    },
+    {
+     "en": "Both legs",
+     "hi": "दोनों पैर"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The pain fibres on the right side of the cord came from the left side of the body.",
+    "hi": "Cord की दाईं ओर के दर्द fibres शरीर की बाईं ओर से आए थे।"
+   }
+  },
+  {
+   "q": {
+    "en": "Pain is lost over both arms like a cape, and vibration is normal. Where is the lesion?",
+    "hi": "दोनों बाँहों पर शॉल जैसे हिस्से में दर्द गया, कंपन सामान्य है। लीज़न कहाँ है?"
+   },
+   "o": [
+    {
+     "en": "Centre of the cervical cord",
+     "hi": "Cervical cord का बीच"
+    },
+    {
+     "en": "Back columns",
+     "hi": "पिछले columns"
+    },
+    {
+     "en": "Thalamus",
+     "hi": "Thalamus"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Only the centre of the cord catches the crossing fibres from both sides.",
+    "hi": "केवल cord का बीच दोनों ओर के पार करते fibres को पकड़ता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Brown-Séquard Syndrome. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK538135/",
+  "Neuroanatomy, Spinal Cord Morphology. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK545206/"
+ ]
+}

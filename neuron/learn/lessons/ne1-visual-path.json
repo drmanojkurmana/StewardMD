@@ -1,0 +1,170 @@
+{
+ "id": "ne1-visual-path",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Nerve: one eye. Chiasm: both outer halves. Behind: the same half in both."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Reading a field loss",
+  "hi": "दृष्टि के नुकसान को पढ़ना"
+ },
+ "idea": {
+  "en": "One eye blind: in front of the chiasm. Both outer halves: the chiasm. The same half in both eyes: behind it.",
+  "hi": "एक आँख से न दिखे: chiasm से आगे। दोनों बाहरी आधे: chiasm। दोनों आँखों में एक ही आधा: उसके पीछे।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-visual-path.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "The visual pathway from above: two eyes, optic nerves, the chiasm marked red, tracts and visual cortex.",
+   "hi": "ऊपर से दृष्टि मार्ग: दो आँखें, optic nerve, लाल chiasm, tract और दृष्टि cortex।"
+  },
+  "caption": {
+   "en": "A lesion at the chiasm cuts the crossing fibres from both eyes.",
+   "hi": "Chiasm का लीज़न दोनों आँखों के पार करते fibres काटता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.36,
+    "y": 0.3,
+    "label": {
+     "en": "Optic nerve",
+     "hi": "Optic nerve"
+    },
+    "note": {
+     "en": "One eye only. The pupil answers poorly to light in that eye.",
+     "hi": "केवल एक आँख। उस आँख की रोशनी पर पुतली कम सिकुड़ती है।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.41,
+    "label": {
+     "en": "Chiasm",
+     "hi": "Chiasm"
+    },
+    "note": {
+     "en": "Outer half of vision lost in both eyes.",
+     "hi": "दोनों आँखों में बाहरी आधी दृष्टि गई।"
+    }
+   },
+   {
+    "x": 0.28,
+    "y": 0.75,
+    "label": {
+     "en": "Radiation",
+     "hi": "Radiation"
+    },
+    "note": {
+     "en": "The upper part, in the parietal lobe, carries the lower quarter. The lower part, in the temporal lobe, carries the upper quarter.",
+     "hi": "ऊपरी भाग parietal lobe में है और निचली चौथाई ले जाता है। निचला भाग temporal lobe में है और ऊपरी चौथाई ले जाता है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Fibres from the inner half of each retina cross in the chiasm. They see the outer half of the world.",
+    "hi": "हर retina के भीतरी आधे के fibres chiasm में पार करते हैं। वे दुनिया का बाहरी आधा देखते हैं।"
+   },
+   {
+    "en": "Behind the chiasm each side carries the opposite half of the world from both eyes. So the loss is the same half in each eye.",
+    "hi": "Chiasm के पीछे हर ओर दोनों आँखों से दुनिया का उल्टा आधा जाता है। इसलिए दोनों आँखों में एक ही आधा जाता है।"
+   },
+   {
+    "en": "The picture is upside down on the way back, so a parietal lesion takes the lower quarter and a temporal lesion the upper one.",
+    "hi": "पीछे जाते समय चित्र उल्टा होता है, इसलिए parietal लीज़न निचली चौथाई और temporal लीज़न ऊपरी चौथाई ले जाता है।"
+   }
+  ],
+  "analogy": {
+   "en": "Two cameras send half their film to each lab. Close one lab and both films lose the same half.",
+   "hi": "दो कैमरे अपनी आधी-आधी फ़िल्म हर लैब को भेजते हैं। एक लैब बंद हो तो दोनों फ़िल्मों का वही आधा जाता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Test each eye alone. A patient with a field loss often says one eye is bad.",
+   "hi": "हर आँख अलग जाँचें। दृष्टि के नुकसान वाला मरीज़ अक्सर कहता है कि एक आँख खराब है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Cut the optic nerve, the chiasm and the occipital lobe in turn, and look at the two circles.",
+   "hi": "बारी-बारी optic nerve, chiasm और occipital lobe काटें, और दोनों गोले देखें।"
+  }
+ ],
+ "remember": {
+  "en": "Nerve: one eye. Chiasm: both outer halves. Behind: the same half in both.",
+  "hi": "Nerve: एक आँख। Chiasm: दोनों बाहरी आधे। पीछे: दोनों में वही आधा।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "The left lower quarter of vision is lost in both eyes. Where is the lesion?",
+    "hi": "दोनों आँखों में बाईं निचली चौथाई दृष्टि गई। लीज़न कहाँ है?"
+   },
+   "o": [
+    {
+     "en": "Right parietal lobe",
+     "hi": "दायाँ parietal lobe"
+    },
+    {
+     "en": "Right temporal lobe",
+     "hi": "दायाँ temporal lobe"
+    },
+    {
+     "en": "Chiasm",
+     "hi": "Chiasm"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Left field, so right brain. Lower quarter, so the upper radiation in the parietal lobe.",
+    "hi": "बाईं दृष्टि, इसलिए दायाँ दिमाग। निचली चौथाई, इसलिए parietal lobe का ऊपरी radiation।"
+   }
+  },
+  {
+   "q": {
+    "en": "Both outer halves are lost. What do you think of first?",
+    "hi": "दोनों बाहरी आधे गए। सबसे पहले क्या सोचेंगे?"
+   },
+   "o": [
+    {
+     "en": "Posterior cerebral artery stroke",
+     "hi": "Posterior cerebral artery का स्ट्रोक"
+    },
+    {
+     "en": "Pituitary tumour",
+     "hi": "Pituitary tumour"
+    },
+    {
+     "en": "Optic neuritis",
+     "hi": "Optic neuritis"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The pituitary sits just below the chiasm.",
+    "hi": "Pituitary chiasm के ठीक नीचे होती है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Neuroanatomy, Bitemporal Hemianopsia. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK545213/",
+  "Homonymous Hemianopsia. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK558929/",
+  "Posterior Cerebral Artery Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532296/"
+ ]
+}
