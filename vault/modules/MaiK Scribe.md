@@ -404,3 +404,5 @@ spent only on success. Charged seconds = max(client `durationMs`, audio bytes / 
 floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhausted`, which
 `reasoning.js` keeps distinct from the Pro-upsell 402 and `voice.js` / `opd-emr.js` explain in one
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
+
+- **Android careful search (2026-12-24, draft):** English with a short-window model weighs 5 wordings at once instead of taking the first (`WhisperEngine.beamFor`). If a block of 5 s or more takes over half its own length, that phone goes back to the quick search until the model is loaded again. Other languages and older models are unchanged. Needs a native build.
