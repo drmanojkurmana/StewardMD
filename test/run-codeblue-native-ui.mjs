@@ -108,7 +108,29 @@ try {
   await pn.waitForTimeout(600);
   const startCalls = await pn.evaluate(() => window.__watchCalls.filter((c) => c[0] === "codeBlueNotifyWatch"));
   ok(startCalls.length === 1 && startCalls[0][1].running === true && startCalls[0][1].mode === "adult" && typeof startCalls[0][1].startedAtMs === "number" && Math.abs(startCalls[0][1].startedAtMs - Date.now()) < 5000, "phone to watch: LIVE start calls codeBlueNotifyWatch once with mode and startedAtMs " + JSON.stringify(startCalls));
-  await pn.evaluate(() => { window.confirm = () => true; });
+  await pn.evaluate(() => {
+    window.confirm = () => true;
+    window.Capacitor.Plugins.SpeechRecognition = {};
+    window.SMD_NATIVE = { transcribe(opts) { window.speech = opts; return () => {}; } };
+    window.__emitWatch({ running: true, mode: "adult", elapsed: 1, receivedAtMs: Date.now(), events: [] });
+  });
+  await pn.locator('[data-act="watch-pair"]').click();
+  await pn.locator('[data-act="voice-log"]').click();
+  ok(await pn.evaluate(() => window.speech.onDevice === "require"), "voice requires local recognition");
+  await pn.evaluate(() => window.speech.onFinal("Adrenaline given"));
+  await pn.waitForTimeout(500);
+  await pn.evaluate(() => {
+    window.speech.onFinal("Epi");
+    window.__emitWatch({ ...window.__watchState, events: [
+      { source: "phone", kind: "drug", id: "echo", elapsed: 1, label: "Epinephrine" },
+      { source: "watch", kind: "shock", id: "new", elapsed: 1, label: "Shock" }
+    ] });
+  });
+  ok(await pn.evaluate(() => {
+    const live = window.CodeBlueLive, events = live._rt.session().events;
+    return live._rt.watchJoined() && live._engine.computeCounts(events).epi === 1 &&
+      live._engine.computeCounts(events).shocks === 1 && window.__watchCalls.filter(c => c[0] === "codeBlueLog").length === 1;
+  }), "phone-first pairing merges Watch actions, ignores phone echo and repeated voice call");
   await pn.locator('[data-act="end"]').first().click();
   await pn.waitForTimeout(600);
   const endCalls = await pn.evaluate(() => window.__watchCalls.filter((c) => c[0] === "codeBlueNotifyWatch" && c[1].running === false));
