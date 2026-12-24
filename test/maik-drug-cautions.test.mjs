@@ -113,3 +113,13 @@ test("the chat can ask whether a drug question already has a warning", async () 
   for (const q of ["mechanical valve, dabigatran ok?", "breastfeeding mother, codeine for pain ok?", "myasthenia crisis, magnesium sulphate IV?", "thyroid storm, aspirin for fever?"]) assert.equal(await L.warnsFirst(q), true, q);
   for (const q of ["amlodipine", "metformin side effects", "what is ivabradine", "warfarin monograph"]) assert.equal(await L.warnsFirst(q), false, q);
 });
+test("a dose question the page answers does not wait for the model", async () => {
+  const ask = (q, o) => L.pageDecides({ question: q, asked: q, history: [] }, o || {});
+  for (const q of ["amoxicillin dose adult pneumonia", "which antibiotic for cellulitis"]) {
+    const say = await ask(q); assert.ok(say, q);
+    const seen = [], r = await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }, (t) => seen.push(t));   // there is no model in this test
+    assert.ok(r.text.includes(say), q); assert.ok(seen.length && seen[seen.length - 1].includes(say), "shown on screen: " + q);
+  }
+  assert.equal(await ask("suspected testicular torsion, usg tomorrow morning ok?"), "");
+  assert.equal(await ask("amoxicillin dose adult pneumonia", { mode: "exam-mcq" }), "");
+});
