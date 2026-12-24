@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const BASE = (process.env.BASE || "http://localhost:8991/").replace(/\/?$/, "/");
 const CDP_PORT = Number(process.env.CDP_PORT || 9391);
-const SHOTS = process.env.SHOTS || "/Users/mkk/.gemini/antigravity/brain/f94351df-2aa9-4ee0-a030-5cffc9d03468/scratch/anatoscale-shots";
+const SHOTS = process.env.SHOTS || "/Users/mkk/.gemini/antigravity/brain/f94351df-2aa9-42c5-8e71-d6a312297680/scratch/anatoscale-shots-v4";
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const userDir = (process.env.CLAUDE_JOB_DIR || "/tmp") + `/anatoscale-chrome-${CDP_PORT}`;
 const CREDIT_VERBATIM = "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan";
@@ -184,13 +184,30 @@ try {
   `);
   ok(creditOnStage === false, "Credit string is NOT shown on main viewport when #asInfo is closed");
 
-  // Toggle vessels layer and confirm pixels change
+  // Verify floating 3D labels render, stay inside bounds, and can be toggled
+  const labCount = await ev(`return window.ANATOSCALE._state.labelCount;`);
+  ok(labCount > 0, `Floating 3D labels rendered (${labCount})`);
+  const labBoundsOk = await ev(`
+    var st = document.getElementById('asStage').getBoundingClientRect();
+    var labs = Array.from(document.querySelectorAll('.as-lab')).filter(function(el){ return getComputedStyle(el).display !== 'none'; });
+    var clipped = labs.filter(function(el){ var r=el.getBoundingClientRect(); return r.left < st.left - 1 || r.right > st.right + 1; });
+    return { count: labs.length, clipped: clipped.length };
+  `);
+  ok(labBoundsOk && labBoundsOk.clipped === 0, `No floating labels clip horizontally (${labBoundsOk && labBoundsOk.count} visible)`);
+  await ev(`document.getElementById('asLabelsBtn').click(); return 1;`);
+  const labHidden = await ev(`return document.getElementById('asLabels').hidden === true;`);
+  ok(labHidden === true, "Labels toggle hides floating 3D labels");
+  await ev(`document.getElementById('asLabelsBtn').click(); return 1;`);
+
+  // Toggle vessels layer (starts ON) off and confirm pixels change
   const beforeMeshCount = await ev(`return window.ANATOSCALE._state.meshCount;`);
   await ev(`document.querySelector('[data-layer="vessels"]').click(); return 1;`);
-  await until(`return window.ANATOSCALE._state.layers.vessels === true && !window.ANATOSCALE._state.loadingMsg && window.ANATOSCALE._state.meshCount > ${beforeMeshCount};`, 30000);
+  await until(`return window.ANATOSCALE._state.layers.vessels === false && !window.ANATOSCALE._state.loadingMsg;`, 30000);
   await sleep(250);
-  const wbVessels = await ev(`return window.ANATOSCALE._readFrame();`);
-  ok(wbVessels && wbVessels.hash !== wbFrame.hash, `Toggling Vessels layer changes rendered pixels (${wbFrame.hash}->${wbVessels && wbVessels.hash}, lit ${wbFrame.lit}->${wbVessels && wbVessels.lit})`);
+  const wbNoVessels = await ev(`return window.ANATOSCALE._readFrame();`);
+  ok(wbNoVessels && wbNoVessels.hash !== wbFrame.hash, `Toggling Vessels layer changes rendered pixels (${wbFrame.hash}->${wbNoVessels && wbNoVessels.hash}, lit ${wbFrame.lit}->${wbNoVessels && wbNoVessels.lit})`);
+  await ev(`document.querySelector('[data-layer="vessels"]').click(); return 1;`);
+  await until(`return window.ANATOSCALE._state.layers.vessels === true && !window.ANATOSCALE._state.loadingMsg;`, 30000);
 
   // Enable muscles layer & test _MID muscle picking
   await ev(`document.querySelector('[data-layer="muscles"]').click(); return 1;`);
@@ -200,15 +217,28 @@ try {
   const sheetShowsMuscle = await ev(`return document.getElementById('asSheetTitle').textContent === ${JSON.stringify(pickedMuscle)};`);
   ok(sheetShowsMuscle, "Inspector displays picked muscle name");
 
-  // 2. Organs: Heart
+  // 2. Organs: Heart + live ECG + Light/Dark toggle
   await ev(`document.querySelector('.as-tab[data-mode="organ"]').click(); return 1;`);
   const heartReady = await waitIdle();
   ok(heartReady, "Organ view (Heart) loaded");
-  await sleep(250);
+  await sleep(280);
   const heartFrame = await ev(`return window.ANATOSCALE._readFrame();`);
   ok(heartFrame && heartFrame.lit > 10, `Heart renders lit pixels (${heartFrame && heartFrame.lit})`);
+  const ecgShown = await ev(`return document.getElementById('asEcgWrap').hidden === false;`);
+  ok(ecgShown === true, "Live ECG card visible on Heart view");
+  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
+  await sleep(220);
+  await shot("03-organ-heart-light-430.png");
+  await ev(`window.ANATOSCALE.setTheme('dark'); return 1;`);
+  await sleep(220);
+  await shot("03-organ-heart-dark-430.png");
+  const darkCheck = await ev(`return document.getElementById('smdAnatoScale').getAttribute('data-theme') === 'dark';`);
+  ok(darkCheck === true, "Live theme toggle switches between Light and Dark mode");
+  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
 
-  // Select a part in Heart inspector list and verify FMA + drug targets
+  // Open Parts sheet and select a part in Heart inspector list
+  await ev(`var sb = document.querySelector('[data-tool="sheet"]'); if (sb) sb.click(); return 1;`);
+  await sleep(150);
   await ev(`var b = document.querySelector('#asSheetBody [data-part-key="lv"]'); if (b) b.click(); return 1;`);
   await sleep(200);
   const heartMetaOk = await ev(`
@@ -216,7 +246,8 @@ try {
     return txt.includes('FMA') && txt.includes('Amlodipine');
   `);
   ok(heartMetaOk, "Heart part inspector shows FMA badge and drug target link");
-  await shot("03-organ-heart-430.png");
+  await ev(`var sb = document.querySelector('[data-tool="sheet"]'); if (sb) sb.click(); return 1;`);
+  await sleep(120);
 
   // Organs: Brain
   await ev(`document.querySelector('[data-organ="brain"]').click(); return 1;`);
@@ -225,6 +256,14 @@ try {
   const brainFrame = await ev(`return window.ANATOSCALE._readFrame();`);
   ok(brainFrame && brainFrame.lit > 10, `Brain renders lit pixels (${brainFrame && brainFrame.lit})`);
   await shot("04-organ-brain-430.png");
+
+  // Test Explode slider on Heart / Brain
+  await ev(`var ex = document.getElementById('asExplodeInput'); if (ex) { ex.value = '55'; ex.dispatchEvent(new Event('input', { bubbles: true })); } return 1;`);
+  await sleep(160);
+  const brainExploded = await ev(`return window.ANATOSCALE._readFrame();`);
+  ok(brainExploded && brainExploded.hash !== brainFrame.hash, "Explode slider separates Brain structures");
+  await ev(`var ex = document.getElementById('asExplodeInput'); if (ex) { ex.value = '0'; ex.dispatchEvent(new Event('input', { bubbles: true })); } return 1;`);
+  await sleep(120);
 
   // Click drug target link back to Molecules
   await ev(`document.querySelector('#asSheetBody [data-jump-mol="sertraline"]').click(); return 1;`);
@@ -244,6 +283,12 @@ try {
   await sleep(150);
   const statinWhole = await ev(`return window.ANATOSCALE._readFrame();`);
   ok(statinWhole && statinWhole.hash !== statinCut.hash, "Cutaway vs Whole toggle changes Statin pixels");
+
+  // Drug on/off dock toggle
+  await ev(`var dk = document.querySelector('[data-tool="toggleDock"]'); if (dk) dk.click(); return 1;`);
+  await sleep(260);
+  const undocked = await ev(`return window.ANATOSCALE._state.molDocked === false;`);
+  ok(undocked === true, "Drug on/off toggle undocks primary ligand");
 
   // Gabapentin (3 subunits)
   await ev(`window.ANATOSCALE.openMolecule('gabapentin'); return 1;`);
@@ -276,9 +321,39 @@ try {
   ok(nucFrame && nucFrame.lit > 10, `Nucleosome (6 instanced groups) renders lit pixels (${nucFrame && nucFrame.lit})`);
   await shot("07-mol-nucleosome-430.png");
 
-  // 4. Unified search
+  // 3b. μM·Atlas micro-to-macro rhythm player (guided chains + continuous 10 nm <-> 1.7 m scrubber)
+  await ev(`document.querySelector('.as-tab[data-mode="um"]').click(); return 1;`);
+  await until(`var s=window.ANATOSCALE && window.ANATOSCALE._state; return !!(s && s.umActive && !s.loadingMsg && s.meshCount > 0);`, 30000);
+  const umShown = await ev(`return document.getElementById('asUmHud').hidden === false && document.querySelectorAll('[data-um-chain]').length === 4;`);
+  ok(umShown === true, "μM·Atlas HUD and 4 guided chains render");
+  await ev(`document.querySelector('[data-um-chain="cardiac"]').click(); return 1;`);
+  await sleep(160);
+  await ev(`document.querySelector('[data-um="next"]').click(); return 1;`);
+  await until(`var s=window.ANATOSCALE._state; return s.umChainId==='cardiac' && s.organId==='heart' && !s.loadingMsg;`, 30000);
+  await sleep(220);
+  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
+  await sleep(220);
+  await shot("11-umatlas-heart-light-430.png");
+  await ev(`window.ANATOSCALE.setTheme('dark'); return 1;`);
+  await sleep(220);
+  await shot("11-umatlas-heart-dark-430.png");
+  await ev(`var sc=document.getElementById('asUmScrubber'); sc.value='0'; sc.dispatchEvent(new Event('input', { bubbles: true })); return 1;`);
+  await until(`var s=window.ANATOSCALE._state; return s.molId==='nucleosome-1kx5' && !s.loadingMsg;`, 30000);
+  const scrubberOk = await ev(`return window.ANATOSCALE._state.umScaleIdx === 0 && window.ANATOSCALE._state.umPlaying === false;`);
+  ok(scrubberOk === true, "μM·Atlas 10 nm scrubber jumps to Chromatin and pauses auto-play");
+  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
+  await ev(`document.querySelector('.as-tab[data-mode="molecule"]').click(); return 1;`);
+  await until(`return !window.ANATOSCALE._state.umActive && !window.ANATOSCALE._state.loadingMsg;`, 30000);
+
+  // 4. Unified search + empty state + Escape close
   await ev(`document.getElementById('asSearchBtn').click(); return 1;`);
   await sleep(120);
+  await ev(`var i=document.getElementById('asSearchInput'); i.value='zzzznotfound'; i.dispatchEvent(new Event('input')); return 1;`);
+  await sleep(100);
+  const emptySearchOk = await ev(`return !!document.querySelector('[data-clear-search]') && document.getElementById('asSearchResults').textContent.includes('No matching');`);
+  ok(emptySearchOk === true, "Empty search shows recovery hint and Clear search button");
+  await ev(`document.querySelector('[data-clear-search]').click(); return 1;`);
+  await sleep(100);
   await ev(`var i=document.getElementById('asSearchInput'); i.value='statin'; i.dispatchEvent(new Event('input')); return 1;`);
   await sleep(120);
   const searchHasStatin = await ev(`return !document.getElementById('asSearch').hidden && document.getElementById('asSearchResults').textContent.includes('Atorvastatin');`);
@@ -287,7 +362,10 @@ try {
   await sleep(120);
   const searchHasFma = await ev(`return document.getElementById('asSearchResults').textContent.includes('Right upper lobe');`);
   ok(searchHasFma, "Unified search finds organ part by FMA ID");
-  await ev(`document.getElementById('asSearchClose').click(); return 1;`);
+  await ev(`document.getElementById('smdAnatoScale').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return 1;`);
+  await sleep(80);
+  const escClosed = await ev(`return document.getElementById('asSearch').hidden === true;`);
+  ok(escClosed === true, "Escape key closes Search modal");
 
   // 5. Info / credits screen
   await ev(`document.getElementById('asInfoBtn').click(); return 1;`);
@@ -299,10 +377,10 @@ try {
   await shot("08-info-credits-430.png");
   await ev(`document.getElementById('asInfoClose').click(); return 1;`);
 
-  // 6. Touch targets & overflow checks
+  // 6. Touch targets & overflow checks (check only visible controls inside .as-header and .as-toolbar)
   const layout430 = await ev(`
     var ov = document.getElementById('smdAnatoScale');
-    var btns = Array.from(ov.querySelectorAll('header button, .as-toolbar button')).filter(function(b){ var r=b.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+    var btns = Array.from(ov.querySelectorAll('.as-header button, .as-toolbar button')).filter(function(b){ var r=b.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
     var small = btns.filter(function(b){ var r=b.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; }).map(function(b){ return b.textContent || b.id; });
     return { overflow: ov.scrollWidth > ov.clientWidth + 1, small: small };
   `);
@@ -313,9 +391,21 @@ try {
   await setViewport(390, 844, true);
   await ev(`window.ANATOSCALE.openOrgan('heart'); return 1;`);
   await until(`return window.ANATOSCALE._state.organId === 'heart' && !window.ANATOSCALE._state.loadingMsg;`, 30000);
-  const ov390 = await ev(`var ov=document.getElementById('smdAnatoScale'); return ov.scrollWidth <= ov.clientWidth + 1;`);
-  ok(ov390 === true, "No horizontal overflow at 390x844");
+  await sleep(220);
+  const ov390 = await ev(`
+    var ov=document.getElementById('smdAnatoScale');
+    var tabs=Array.from(ov.querySelectorAll('.as-tab'));
+    var trunc=tabs.some(function(t){ return t.scrollWidth > t.clientWidth + 1; });
+    return { ok: ov.scrollWidth <= ov.clientWidth + 1, trunc: trunc };
+  `);
+  ok(ov390 && ov390.ok && !ov390.trunc, "390x844 has zero horizontal overflow and untruncated tabs");
   await shot("09-phone-390.png");
+
+  // 320x640 narrow stress test
+  await setViewport(320, 640, true);
+  await sleep(180);
+  const ov320 = await ev(`var ov=document.getElementById('smdAnatoScale'); return ov.scrollWidth <= ov.clientWidth + 1;`);
+  ok(ov320 === true, "No horizontal overflow at 320x640 narrow phone");
 
   // 1024x768 iPad two-column workbench
   await setViewport(1024, 768, false);
@@ -327,7 +417,12 @@ try {
     return { overflow: ov.scrollWidth <= ov.clientWidth + 1, grid: cs.display === 'grid' };
   `);
   ok(ipadCheck && ipadCheck.overflow && ipadCheck.grid, "iPad 1024x768 uses two-column grid with zero overflow");
-  await shot("10-ipad-1024.png");
+  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
+  await sleep(220);
+  await shot("10-ipad-light-1024.png");
+  await ev(`window.ANATOSCALE.setTheme('dark'); return 1;`);
+  await sleep(220);
+  await shot("10-ipad-dark-1024.png");
 
   // Back unwinding
   const backRes = await ev(`return window.ATLAS.back();`);
