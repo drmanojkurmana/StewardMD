@@ -23,6 +23,7 @@ function load(who) {
 const POSES = {
   standing: { ua: [-0.16, -0.98, 0.02], fa: [-0.02, -0.98, 0.14], ha: [0.04, -0.98, 0.12] },
   supine: { ua: [-0.24, -0.96, -0.12], fa: [-0.1, -0.99, 0.05], ha: [0.02, -0.99, -0.08], tw: 25, th: [-0.06, -1, 0.02], sh: [-0.02, -1, -0.02], ft: 14 },
+  extension: { ua: [-0.18, -0.98, 0.0], fa: [-0.1, -0.99, 0.0], ha: [-0.08, -0.99, 0.0], tw: -105, uaTw: 40, wrBend: 62, th: [-0.06, -1, 0.0], sh: [-0.02, -1, 0.0], ft: 44, headPitch: 14 },
   sitting: { mid: { spine05: [-5, 0, 0], spine03: [9, 0, 0], spine02: [7, 0, 0] }, ua: [-0.2, -0.93, 0.3], fa: [0.1, -0.6, 0.79], ha: [0.06, -0.3, 0.95], tw: 70, th: [-0.1, 0.02, 1], sh: [-0.04, -0.08, 1], ft: 8 },
   chair: { ua: [-0.18, -0.95, 0.25], fa: [0.08, -0.42, 0.9], ha: [0.05, -0.25, 0.97], tw: 70, th: [-0.12, -0.02, 1], sh: [0, -1, 0.05] },
   prone: { ua: [-0.34, -0.9, 0.2], fa: [-0.1, -0.97, 0.12], ha: [0, -1, 0.02], tw: 10, th: [-0.06, -1, 0], sh: [-0.02, -1, -0.03], ft: 46 },
@@ -30,31 +31,256 @@ const POSES = {
   up: { ua: [0.2, -0.72, 0.66], fa: [0.62, -0.1, 0.78], ha: [0.55, 0.1, 0.83], tw: 40, th: [0.2, -0.62, 0.76], sh: [0.12, -0.72, -0.68], ft: 20 }
 };
 // How the whole body lies: where the patient's left, crown and front point in the room (x to the foot of the couch, y up).
-const LIE = { sitting: [V(0, 0, -1), V(0, 1, 0)], supine: [V(0, 0, -1), V(-1, 0, 0)], prone: [V(0, 0, 1), V(-1, 0, 0)], 'side-right': [V(0, 1, 0), V(-1, 0, 0)], 'side-left': [V(0, -1, 0), V(-1, 0, 0)] };
+const LIE = { sitting: [V(0, 0, -1), V(0, 1, 0)], supine: [V(0, 0, -1), V(-1, 0, 0)], extension: [V(0, 0, -1), V(-1, 0, 0)], prone: [V(0, 0, 1), V(-1, 0, 0)], 'side-right': [V(0, 1, 0), V(-1, 0, 0)], 'side-left': [V(0, -1, 0), V(-1, 0, 0)] };
 const NECK = [['neck01', 0.3], ['neck02', 0.2], ['neck03', 0.15], ['head', 0.35]];
+const DERM_LV = ['C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1', 'S2', 'S3', 'S4', 'S5', 'V'];
+const DERM_PATCH = ['radial', 'ulnar', 'median', 'peroneal', 'feet'];
+const isOut = (v, s) => v === true || !!(v && v[s]);
+let dermTex = null, dermLoad = null;
+function loadDerm() {
+  if (dermTex) return Promise.resolve(dermTex);
+  if (!dermLoad) dermLoad = new Promise((ok, no) => {
+    const img = new Image(); img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const tx = new THREE.Texture(img); tx.flipY = false; tx.colorSpace = THREE.NoColorSpace;
+      tx.minFilter = tx.magFilter = THREE.NearestFilter; tx.generateMipmaps = false;
+      tx.wrapS = tx.wrapT = THREE.ClampToEdgeWrapping; tx.needsUpdate = true; dermTex = tx; ok(tx);
+    };
+    img.onerror = () => { dermLoad = null; no(new Error('derm.webp failed')); };
+    img.src = BASE + 'derm.webp?v=' + VER;
+  });
+  return dermLoad;
+}
+function patchDerm(mat, useUv1, uni) {
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uni);
+    sh.vertexShader = (useUv1 ? '#ifndef USE_UV1\nattribute vec2 uv1;\n#endif\n' : '') + 'varying vec2 vDermUv;\n' + sh.vertexShader.replace(
+      '#include <uv_vertex>',
+      '#include <uv_vertex>\n  vDermUv = ' + (useUv1 ? 'uv1' : 'uv') + ';'
+    );
+    sh.fragmentShader =
+      'uniform sampler2D uDermTex; uniform float uDermOn; uniform vec3 uDermLost; uniform vec3 uDermRed;\n' +
+      'uniform float uDermVal[62]; uniform float uPatchVal[10]; varying vec2 vDermUv;\n' +
+      sh.fragmentShader.replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
+        if (uDermOn > 0.5) {
+          vec4 dm = texture2D(uDermTex, vDermUv);
+          if (dm.a > 0.5) {
+            int dSide = dm.r > 0.5 ? 1 : 0;
+            int dCode = int(floor(dm.g * 255.0 / 8.0 + 0.5));
+            int dMask = int(floor(dm.b * 255.0 + 0.5));
+            int dSev = 0;
+            if (dCode >= 1 && dCode <= 30) {
+              float dv = uDermVal[dSide * 31 + dCode];
+              if (dv > 1.5) dSev = 2; else if (dv > 0.5) dSev = 1;
+            }
+            for (int pi = 0; pi < 5; pi++) {
+              float dDiv = pi == 0 ? 1.0 : (pi == 1 ? 2.0 : (pi == 2 ? 4.0 : (pi == 3 ? 8.0 : 16.0)));
+              if (mod(floor(float(dMask) / dDiv), 2.0) > 0.5) {
+                float pv = uPatchVal[dSide * 5 + pi];
+                int ps = pv > 1.5 ? 2 : (pv > 0.5 ? 1 : 0);
+                if (ps > dSev) dSev = ps;
+              }
+            }
+            if (dSev == 2) {
+              diffuseColor.rgb = mix(diffuseColor.rgb, uDermLost, 0.58);
+            } else if (dSev == 1) {
+              float st = step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) * 0.085));
+              diffuseColor.rgb = mix(diffuseColor.rgb, uDermRed, 0.54 * st);
+            }
+          }
+        }`
+      );
+  };
+  mat.customProgramCacheKey = () => 'smd-derm-' + (useUv1 ? 'uv1' : 'uv0');
+  mat.needsUpdate = true;
+}
 
 export async function createPatient(o = {}) { // o: {who}
-  const gltf = await load(o.who || 'man'), root = new THREE.Group(), body = gltf.scene, bones = {}, rest = {}, meshes = []; root.add(body);
+  const gltf = await load(o.who || 'man'), root = new THREE.Group(), body = gltf.scene, bones = {}, rest = {}, restW = {}, meshes = []; root.add(body);
+  const pupilUni = { uPupilR: { value: 3.5 }, uPupilL: { value: 3.5 } };
+  const dermUni = {
+    uDermTex: { value: null }, uDermOn: { value: 0 },
+    uDermLost: { value: new THREE.Color().setRGB(0.86, 0.29, 0.27, THREE.SRGBColorSpace) },
+    uDermRed: { value: new THREE.Color().setRGB(0.94, 0.75, 0.27, THREE.SRGBColorSpace) },
+    uDermVal: { value: new Float32Array(62) }, uPatchVal: { value: new Float32Array(10) }
+  };
   body.updateMatrixWorld(true);
   body.traverse((n) => {
     if (n.isBone) { const k = n.name.replace(/[.]/g, ''); bones[k] = n; }
-    if (n.isMesh) { n.castShadow = n.receiveShadow = true; n.frustumCulled = false; meshes.push(n); const m = n.material; m.side = THREE.FrontSide; if (/lash|brow|hair/i.test(n.name + m.name)) { m.transparent = false; m.depthWrite = true; m.alphaTest = 0.35; m.side = THREE.DoubleSide; n.castShadow = !/lash|brow/.test(n.name); } else m.transparent = false; if (m.map) m.map.anisotropy = 4; if (/eyes/.test(n.name) || /eyes/.test(m.name)) { n.material = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.08, envMapIntensity: 0.35 }); n.castShadow = false; } }
+    if (n.isMesh) {
+      n.castShadow = n.receiveShadow = true; n.frustumCulled = false; meshes.push(n);
+      const m = n.material; m.side = THREE.FrontSide;
+      if (/lash|brow|hair/i.test(n.name + m.name)) { m.transparent = false; m.depthWrite = true; m.alphaTest = 0.35; m.side = THREE.DoubleSide; n.castShadow = !/lash|brow/.test(n.name); }
+      else m.transparent = false;
+      if (m.map) m.map.anisotropy = 4;
+      if (/eyes/.test(n.name) || /eyes/.test(m.name)) {
+        const em = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.08, envMapIntensity: 0.35 });
+        em.onBeforeCompile = (sh) => {
+          Object.assign(sh.uniforms, pupilUni);
+          sh.fragmentShader = 'uniform float uPupilR; uniform float uPupilL;\n' + sh.fragmentShader.replace(
+            '#include <map_fragment>',
+            `#ifdef USE_MAP
+              vec2 eUv = vMapUv;
+              // Pupil centers and iris radius in eyes_tex.png (glTF v=0 top); eye.R is top-right, eye.L is bottom-left.
+              vec2 cR = vec2(0.7001, 0.3032), cL = vec2(0.2842, 0.7152);
+              float dR = length(eUv - cR), dL = length(eUv - cL);
+              bool isR = dR < dL;
+              vec2 ec = isR ? cR : cL;
+              float er = isR ? dR : dL;
+              float rIris = 0.1152; // ~118 px / 1024 = 5.9 mm radius (11.8 mm wide iris)
+              float u = er / rIris;
+              vec4 sampled = texture2D(map, eUv);
+              if (u < 1.0 && er > 1e-5) {
+                float pMm = clamp(isR ? uPupilR : uPupilL, 1.0, 8.0);
+                float tP = (pMm * 0.5) / 5.9;
+                float t0 = 0.285; // ~33.6 px / 118 px built-in pupil edge
+                float uIris = t0 + clamp((u - tP) / max(1.0 - tP, 0.01), 0.0, 1.0) * (1.0 - t0);
+                vec2 iUv = ec + (eUv - ec) * (uIris / u);
+                vec4 irisCol = texture2D(map, iUv);
+                float edge = smoothstep(tP - 0.015, tP + 0.015, u);
+                sampled.rgb = mix(vec3(0.0), irisCol.rgb, edge);
+              }
+              diffuseColor *= sampled;
+            #endif`
+          );
+        };
+        em.customProgramCacheKey = () => 'smd-eye-pupil-v1';
+        n.material = em; n.castShadow = false;
+      } else if (/^base$/i.test(n.name) || /body_m/i.test(m.name)) {
+        patchDerm(m, false, dermUni);
+      } else if (n.geometry.attributes.uv1 && /pants|shirt|legs|top/i.test(n.name + m.name)) {
+        patchDerm(m, true, dermUni);
+      }
+    }
   });
   // For each joint: its turn at rest, and its parent's turn in the room at rest, so a turn can be given in the patient's own axes.
-  Object.keys(bones).forEach((k) => { const b = bones[k]; rest[k] = { q: b.quaternion.clone(), p: b.parent.getWorldQuaternion(Q()) }; });
+  Object.keys(bones).forEach((k) => { const b = bones[k]; rest[k] = { q: b.quaternion.clone(), p: b.parent.getWorldQuaternion(Q()) }; restW[k] = b.getWorldQuaternion(Q()); });
   const put = (k, turn) => { const b = bones[k], r = rest[k]; if (b) b.quaternion.copy(r.p).invert().multiply(turn).multiply(r.p).multiply(r.q); };
+  const addLocal = (k, axisW, deg) => { const b = bones[k]; if (!b || !deg) return; const ax = axisW.clone().applyQuaternion(restW[k].clone().invert()).normalize(); b.quaternion.multiply(Q().setFromAxisAngle(ax, deg * D)); };
   const euler = (a) => Q().setFromEuler(new THREE.Euler(a[0] * D, a[1] * D, a[2] * D, 'YXZ'));
   const shape = (n, v) => meshes.forEach((m) => { const i = m.morphTargetDictionary && m.morphTargetDictionary[n]; if (i !== undefined) m.morphTargetInfluences[i] = v; });
 
-  const S = { pose: 'sitting', head: { yaw: 0, pitch: 0 }, face: {}, eyes: {}, arms: {} };
+  const S = { pose: 'sitting', head: { yaw: 0, pitch: 0 }, face: {}, eyes: {}, arms: {}, legs: {}, hands: {}, feet: {}, amputee: null };
   let now = null, from = null, to = null, t = 1, dur = 1;
   // Which way each limb bone points at rest, from its joint to the next one, in the patient's axes.
   body.updateMatrixWorld(true); const LIMB = { upperarm01: 'lowerarm01', lowerarm01: 'wrist', wrist: 'finger3-1', upperleg01: 'lowerleg01', lowerleg01: 'foot' }, dir0 = {};
   Object.keys(LIMB).forEach((k) => { dir0[k] = bones[LIMB[k] + 'R'].getWorldPosition(V()).sub(bones[k + 'R'].getWorldPosition(V())).normalize(); });
+  // Hand anatomical axes per side at rest, so wrist drop, finger spread and thumb lift stay pure in any arm pose.
+  const handAx = {}, tipOff = {};
+  ['R', 'L'].forEach((s) => {
+    const m = s === 'R' ? 1 : -1, wp = bones['wrist' + s].getWorldPosition(V());
+    const f1 = bones['finger1-1' + s].getWorldPosition(V()), f2 = bones['finger2-1' + s].getWorldPosition(V()), f3 = bones['finger3-1' + s].getWorldPosition(V()), f5 = bones['finger5-1' + s].getWorldPosition(V());
+    const hDir = f3.clone().sub(wp).normalize();
+    const palmN = V().crossVectors(f2.clone().sub(wp), f5.clone().sub(wp)).normalize();
+    if (palmN.dot(V(m, 0, 0)) < 0) palmN.negate(); // palms face inward toward thighs at rest
+    const rad = V().crossVectors(hDir, palmN).normalize();
+    if (rad.dot(f1.clone().sub(f5)) < 0) rad.negate();
+    const flexAx = V().crossVectors(hDir, palmN).normalize(); // +angle bends fingers/wrist toward palmN
+    const tDir = bones['finger1-2' + s].getWorldPosition(V()).sub(f1).normalize();
+    const tLiftAx = V().crossVectors(tDir, palmN).normalize(); // +angle lifts thumb out off the palm plane
+    handAx[s] = { hDir, palmN, rad, flexAx, tLiftAx, sgn: (ax, tgt) => (V().crossVectors(hDir, tgt).dot(ax) > 0 ? 1 : -1) };
+    // Estimate fingertip & toe tip offsets in bone-local frame from distal segment length.
+    const f32 = bones['finger3-2' + s].getWorldPosition(V()), f33 = bones['finger3-3' + s].getWorldPosition(V());
+    const fSeg = f33.clone().sub(f32);
+    tipOff['f' + s] = fSeg.clone().multiplyScalar(0.95).applyQuaternion(restW['finger3-3' + s].clone().invert());
+    const t32 = bones['toe3-2' + s].getWorldPosition(V()), t33 = bones['toe3-3' + s].getWorldPosition(V());
+    const tSeg = t33.clone().sub(t32);
+    tipOff['t' + s] = tSeg.clone().multiplyScalar(0.95).applyQuaternion(restW['toe3-3' + s].clone().invert());
+  });
+  // Below-knee amputation backup & precomputed geometry metadata per mesh and side (works with meshopt quantization).
+  const ampMeshes = [], realShin = {
+    R: bones.lowerleg01R.getWorldPosition(V()).distanceTo(bones.footR.getWorldPosition(V())),
+    L: bones.lowerleg01L.getWorldPosition(V()).distanceTo(bones.footL.getWorldPosition(V()))
+  };
+  meshes.forEach((m) => {
+    if (!m.isSkinnedMesh || !/body|base|pants|legs/i.test(m.name)) return;
+    const pos = m.geometry.attributes.position, nrm = m.geometry.attributes.normal;
+    if (!pos || !nrm) return;
+    const si = m.geometry.attributes.skinIndex, sw = m.geometry.attributes.skinWeight;
+    const bNames = m.skeleton.bones.map((b) => b.name.replace(/[.]/g, ''));
+    const origP = new Float32Array(pos.count * 3), origN = new Float32Array(nrm.count * 3), tv = V();
+    for (let i = 0; i < pos.count; i++) {
+      tv.fromBufferAttribute(pos, i); origP[i * 3] = tv.x; origP[i * 3 + 1] = tv.y; origP[i * 3 + 2] = tv.z;
+      tv.fromBufferAttribute(nrm, i); origN[i * 3] = tv.x; origN[i * 3 + 1] = tv.y; origN[i * 3 + 2] = tv.z;
+    }
+    const info = {};
+    ['R', 'L'].forEach((s) => {
+      const bi = bNames.indexOf('lowerleg01' + s), fi = bNames.indexOf('foot' + s);
+      if (bi < 0 || fi < 0) return;
+      const re = new RegExp('^(lowerleg0[12]|foot|toe).*' + s + '$');
+      // Use boneInverses inverted to match the mesh's own (possibly meshopt-quantized) bind coordinate space.
+      const K = V().setFromMatrixPosition(m.skeleton.boneInverses[bi].clone().invert());
+      const A = V().setFromMatrixPosition(m.skeleton.boneInverses[fi].clone().invert());
+      const axis = A.clone().sub(K), footDist = axis.length(); if (footDist < 1e-4) return; axis.normalize();
+      const cutDist = footDist * (0.14 / realShin[s]);
+      const bandTol = footDist * 0.08;
+      const verts = [], bandPts = [];
+      for (let i = 0; i < pos.count; i++) {
+        let wsum = 0;
+        for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > 0 && re.test(bNames[si.getComponent(i, k)])) wsum += w; }
+        if (wsum < 0.25) continue;
+        const p = V(origP[i * 3], origP[i * 3 + 1], origP[i * 3 + 2]);
+        const u = p.clone().sub(K).dot(axis);
+        if (Math.abs(u - cutDist) < bandTol) bandPts.push(p.clone().sub(K).addScaledVector(axis, -u));
+        if (u > cutDist) verts.push({ i, p, u });
+      }
+      if (!verts.length || !bandPts.length) return;
+      const C = V(); bandPts.forEach((b) => C.add(b)); C.multiplyScalar(1 / bandPts.length);
+      let R = 0; bandPts.forEach((b) => { R += b.distanceTo(C); }); R /= bandPts.length;
+      info[s] = { K, axis, C, R, cutDist, footDist, domeLen: R * 0.85, verts };
+    });
+    if (info.R || info.L) ampMeshes.push({ m, origP, origN, info, promoted: false });
+  });
+  let ampApplied = null;
+  function applyAmpGeom(amp) {
+    const key = amp && amp.level === 'below-knee' && (amp.side === 'R' || amp.side === 'L') ? amp.side : null;
+    if (key === ampApplied) return;
+    ampApplied = key;
+    ampMeshes.forEach((entry) => {
+      const { m, origP, origN, info } = entry;
+      if (!entry.promoted && key) {
+        m.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(origP), 3));
+        m.geometry.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(origN), 3));
+        entry.promoted = true;
+      }
+      if (!entry.promoted) return;
+      const pos = m.geometry.attributes.position, nrm = m.geometry.attributes.normal;
+      pos.array.set(origP); nrm.array.set(origN);
+      const sd = key && info[key];
+      if (sd) {
+        const span = Math.max(1e-4, sd.footDist - sd.cutDist);
+        const cWorld = sd.K.clone().addScaledVector(sd.axis, sd.cutDist).add(sd.C);
+        sd.verts.forEach(({ i, p, u }) => {
+          const t = clamp((u - sd.cutDist) / span, 0, 1);
+          // Smooth rounded dome cap (closes trouser cuff cleanly and forms a rounded residual limb end).
+          const th = Math.pow(t, 0.72) * (Math.PI * 0.5);
+          const off = p.clone().sub(sd.K).addScaledVector(sd.axis, -u).sub(sd.C);
+          const rl = off.length();
+          const tgtR = rl > 1e-5 ? Math.min(rl, sd.R * 1.08) : 0;
+          const rScale = Math.cos(th);
+          const np = cWorld.clone().addScaledVector(sd.axis, Math.sin(th) * sd.domeLen);
+          if (rl > 1e-5) np.addScaledVector(off, (tgtR * rScale) / rl);
+          pos.setXYZ(i, np.x, np.y, np.z);
+        });
+        pos.needsUpdate = true;
+        m.geometry.computeVertexNormals();
+      } else {
+        pos.needsUpdate = true; nrm.needsUpdate = true;
+      }
+    });
+  }
+  function lockAmpBones() {
+    if (!ampApplied) return;
+    const s = ampApplied;
+    Object.keys(bones).forEach((k) => { if (new RegExp('^(lowerleg02|foot|toe).*' + s + '$').test(k)) bones[k].quaternion.copy(rest[k].q); });
+  }
   // Turns for one limb: every bone gets the shortest turn that points it the right way, given how its parent has turned.
   function limb(j, s, l) {
     const m = s === 'R' ? 1 : -1, mir = (v) => V(v.x * m, v.y, v.z), chain = (list) => { const up = Q(); list.forEach(([k, d]) => { if (!d) return; const want = V(d[0] * m, d[1], d[2]).normalize().applyQuaternion(up.clone().invert()), turn = Q().setFromUnitVectors(mir(dir0[k]), want); j[k + s] = turn; up.multiply(turn); }); };
     chain([['upperarm01', l.ua], ['lowerarm01', l.fa], ['wrist', l.ha]]); chain([['upperleg01', l.th], ['lowerleg01', l.sh]]);
+    if (l.uaTw) { const ax = mir(dir0.upperarm01); j['upperarm02' + s] = Q().setFromAxisAngle(ax, m * l.uaTw * D); }
     if (l.tw) { const ax = mir(dir0.lowerarm01), half = (a) => Q().setFromAxisAngle(ax, m * a * D); j['lowerarm02' + s] = half(l.tw); }
     if (l.ft) j['foot' + s] = euler([l.ft, 0, 0]);
   }
@@ -64,7 +290,8 @@ export async function createPatient(o = {}) { // o: {who}
     Object.keys(set.mid || {}).forEach((k) => { j[k] = euler(set.mid[k]); });
     ['R', 'L'].forEach((s) => limb(j, s, /^side/.test(p) ? POSES[s === down ? 'down' : 'up'] : set));
     // The head: turned to the patient's right by yaw, then tipped back by pitch; shared out along the neck.
-    const whole = Q().setFromAxisAngle(V(0, 1, 0), -head.yaw * D).multiply(Q().setFromAxisAngle(V(-1, 0, 0), head.pitch * D));
+    const pitch = (head.pitch || 0) + (set.headPitch || 0);
+    const whole = Q().setFromAxisAngle(V(0, 1, 0), -head.yaw * D).multiply(Q().setFromAxisAngle(V(-1, 0, 0), pitch * D));
     NECK.forEach(([k, w]) => { j[k] = Q().slerp(whole, w); });
     return j;
   }
@@ -103,36 +330,147 @@ export async function createPatient(o = {}) { // o: {who}
     shape('mouthLeft', clamp(wr - wl, 0, 1) * pull); shape('mouthRight', clamp(wl - wr, 0, 1) * pull);
     shape('jawOpen', act === 'tongue' ? 0.45 : act === 'ah' ? 0.8 : act === 'teeth' ? 0.06 : 0); shape('tongueOut', act === 'tongue' ? 1 : 0); shape('tongueR', act === 'tongue' ? clamp((f.tongue || {}).R || 0, 0, 1) : 0); shape('tongueL', act === 'tongue' ? clamp((f.tongue || {}).L || 0, 0, 1) : 0);
   }
-  // Eyes in degrees: x to the patient's right, y up, t torsion (top of the eye towards the patient's right). Lids follow up and down.
+  // Eyes in degrees: x to the patient's right, y up, t torsion (top of the eye towards the patient's right). Pupil in mm (1..8, default 3.5).
   function eyes(e) {
     ['R', 'L'].forEach((s) => {
       const a = e[s] || {}, W = s === 'R' ? 'Right' : 'Left', y = a.y || 0;
       put('eye' + s, Q().setFromAxisAngle(V(0, 1, 0), -(a.x || 0) * D).multiply(Q().setFromAxisAngle(V(-1, 0, 0), y * D)).multiply(Q().setFromAxisAngle(V(0, 0, 1), (a.t || 0) * D)));
       shape('eyeLookDown' + W, clamp(-y / 30, 0, 1) * (1 - (S['shut' + s] || 0))); shape('eyeLookUp' + W, clamp(y / 30, 0, 1) * (1 - (S['shut' + s] || 0)));
+      const pMm = clamp(a.pupil == null ? 3.5 : a.pupil, 1, 8);
+      if (s === 'R') pupilUni.uPupilR.value = pMm; else pupilUni.uPupilL.value = pMm;
     });
   }
-  // Arms held out in front with the palms up; drop 0 to 1 per side lets that arm sink and turn palm down (pronator drift).
+  // Arms held out: sitting/chair at 90 deg in front, lying at 45 deg above the couch. palm "down" stays down; "up" turns down as it drops.
   function arms(a) {
-    if (!a.out) return; const j = {};
-    ['R', 'L'].forEach((s) => { const d = clamp((a.drop || {})[s] || 0, 0, 1), y = 0.06 - 0.62 * d; limb(j, s, { ua: [-0.04, y, 1], fa: [-0.02 + 0.06 * d, y - 0.12 * d, 1], ha: [0, y - 0.2 * d, 1], tw: -95 + 120 * d }); });
+    if (!a || !a.out) return; const j = {}, palm = a.palm === 'down' ? 'down' : 'up';
+    const lying = !/^(sitting|chair|standing)$/.test(S.pose);
+    ['R', 'L'].forEach((s) => {
+      if (!isOut(a.out, s)) return;
+      const d = clamp((a.drop || {})[s] || 0, 0, 1);
+      // In MakeHuman's forearm rest frame, positive tw supinates (palm up) and negative tw pronates (palm down).
+      const tw = palm === 'down' ? -80 : 108 - 188 * d;
+      if (lying) {
+        const ang = (45 - 40 * d) * D, cy = -Math.cos(ang), cz = Math.sin(ang), x = -0.08 - 0.14 * d;
+        limb(j, s, { ua: [x, cy, cz], fa: [x + 0.04, cy - 0.04 * d, cz], ha: [x + 0.05, cy - 0.06 * d, cz], tw });
+      } else {
+        const y = 0.06 - 0.62 * d;
+        limb(j, s, { ua: [-0.04, y, 1], fa: [-0.02 + 0.06 * d, y - 0.12 * d, 1], ha: [0, y - 0.2 * d, 1], tw });
+      }
+    });
     Object.keys(j).forEach((k) => put(k, j[k]));
+  }
+  // Straight leg raise (supine only): held 30 deg above the couch; drop 1 = back on the couch.
+  function legs(l) {
+    if (!l || !l.out || S.pose !== 'supine') return; const j = {};
+    ['R', 'L'].forEach((s) => {
+      if (!isOut(l.out, s)) return;
+      const d = clamp((l.drop || {})[s] || 0, 0, 1), ang = 30 * (1 - d) * D, cy = -Math.cos(ang), cz = Math.sin(ang);
+      limb(j, s, { th: [-0.06, cy, cz + 0.02 * d], sh: [-0.03, cy, cz - 0.02 * d], ft: 14 * (0.4 + 0.6 * d) });
+    });
+    Object.keys(j).forEach((k) => put(k, j[k]));
+  }
+  // Hand & foot distal overrides applied in bone-rest space so they stay pure in every pose.
+  const drawn = { wristDeg: { R: 0, L: 0 }, footDeg: { R: 0, L: 0 } };
+  function handsFeet(h, ft) {
+    const pSet = POSES[S.pose] || POSES.supine;
+    ['R', 'L'].forEach((s) => {
+      const ax = handAx[s], wd = clamp(((h || {}).wristDrop || {})[s] || 0, 0, 1), sp = clamp(((h || {}).fingerSpread || {})[s] || 0, 0, 1), tl = clamp(((h || {}).thumbLift || {})[s] || 0, 0, 1);
+      const wDeg = (pSet.wrBend || 0) + 68 * wd;
+      drawn.wristDeg[s] = wDeg;
+      if (wDeg) addLocal('wrist' + s, ax.flexAx, wDeg);
+      if (wd) {
+        [2, 3, 4, 5].forEach((fi) => { addLocal('finger' + fi + '-1' + s, ax.flexAx, 16 * wd); addLocal('finger' + fi + '-2' + s, ax.flexAx, 18 * wd); });
+      }
+      if (sp) {
+        const sgn = ax.sgn(ax.palmN, ax.rad);
+        addLocal('finger1-1' + s, ax.palmN, sgn * 16 * sp);
+        addLocal('finger2-1' + s, ax.palmN, sgn * 18 * sp);
+        addLocal('finger4-1' + s, ax.palmN, -sgn * 14 * sp);
+        addLocal('finger5-1' + s, ax.palmN, -sgn * 26 * sp);
+      }
+      if (tl) addLocal('finger1-1' + s, ax.tLiftAx, 48 * tl);
+      const fd = clamp(((ft || {}).footDrop || {})[s] || 0, 0, 1);
+      const fBase = pSet.ft || 0;
+      const fDeg = fBase + 42 * fd;
+      drawn.footDeg[s] = fDeg;
+      if (fd && ampApplied !== s) {
+        const m = s === 'R' ? 1 : -1;
+        addLocal('foot' + s, V(m, 0, 0), 42 * fd);
+      }
+    });
+  }
+  function applyExtras() {
+    eyes(S.eyes); arms(S.arms); legs(S.legs); handsFeet(S.hands, S.feet); lockAmpBones();
   }
   const P = {
     root, bones,
     // s may hold any part of the state; what is left out stays. instant: no movement between body positions.
     set(s, instant) {
-      if (s.face) S.face = s.face; if (s.arms) S.arms = s.arms; if (s.eyes) S.eyes = s.eyes;
+      if (s.face) S.face = s.face;
+      if (s.arms !== undefined) S.arms = s.arms || {};
+      if (s.eyes) S.eyes = s.eyes;
+      if (s.legs !== undefined) S.legs = s.legs || {};
+      if (s.hands !== undefined) S.hands = s.hands || {};
+      if (s.feet !== undefined) S.feet = s.feet || {};
+      if (s.amputee !== undefined) { S.amputee = s.amputee || null; applyAmpGeom(S.amputee); }
       if (s.pose || s.head) {
         S.pose = s.pose || S.pose; S.head = { ...S.head, ...(s.head || {}) }; const first = !now, was = now; to = solve(S.pose, S.head); from = was || to; t = instant || first ? 1 : 0;
         dur = s.sec || 1.15; now = t ? to : from; apply(now);
+      } else if (now) {
+        apply(now);
       }
-      face(S.face); eyes(S.eyes); arms(S.arms);
+      face(S.face); applyExtras();
     },
-    tick(dt) { if (t >= 1) return false; t = Math.min(1, t + dt / dur); now = t >= 1 ? to : blend(from, to, ease(t)); apply(now); eyes(S.eyes); arms(S.arms); return t < 1; },
+    setSkin(map, colours) {
+      if (!map) { dermUni.uDermOn.value = 0; dermUni.uDermVal.value.fill(0); dermUni.uPatchVal.value.fill(0); return Promise.resolve(P); }
+      const dv = dermUni.uDermVal.value, pv = dermUni.uPatchVal.value; dv.fill(0); pv.fill(0);
+      ['R', 'L'].forEach((s, si) => {
+        const sm = map[s]; if (sm) DERM_LV.forEach((lv, li) => { const v = sm[lv]; if (v) dv[si * 31 + li + 1] = clamp(+v, 0, 2); });
+        const pm = (map.patches || {})[s]; if (pm) DERM_PATCH.forEach((pn, pi) => { const v = pm[pn]; if (v) pv[si * 5 + pi] = clamp(+v, 0, 2); });
+      });
+      if (colours && colours.lost) dermUni.uDermLost.value.setRGB(colours.lost[0] / 255, colours.lost[1] / 255, colours.lost[2] / 255, THREE.SRGBColorSpace);
+      if (colours && colours.reduced) dermUni.uDermRed.value.setRGB(colours.reduced[0] / 255, colours.reduced[1] / 255, colours.reduced[2] / 255, THREE.SRGBColorSpace);
+      return loadDerm().then((tx) => { dermUni.uDermTex.value = tx; dermUni.uDermOn.value = 1; return P; });
+    },
+    tick(dt) { if (t >= 1) return false; t = Math.min(1, t + dt / dur); now = t >= 1 ? to : blend(from, to, ease(t)); apply(now); applyExtras(); return t < 1; },
     turn(deg) { const j = now.j.head || Q(); put('head', Q().setFromAxisAngle(V(0, 1, 0), deg * D).multiply(j)); }, // a quick turn on top of the pose, to the patient's left
     blink(on) { S.blink = on; face(S.face); },
-    // The numbers as drawn: which way the nose and crown point in the room, and the head's angle below level.
-    read() { root.updateMatrixWorld(true); const h = bones.head, q = h.getWorldQuaternion(Q()).multiply(Q().copy(rest.head.q).premultiply(rest.head.p).invert()), nose = V(0, 0, 1).applyQuaternion(q), crown = V(0, 1, 0).applyQuaternion(q); return { pose: S.pose, nose: nose.toArray(), crown: crown.toArray(), moving: t < 1, face: S.face, eyes: S.eyes }; },
+    // The numbers as drawn: nose/crown, active face shapes, eye angles and pupil mm, hand/foot world positions and drop angles.
+    read() {
+      root.updateMatrixWorld(true);
+      const h = bones.head, q = h.getWorldQuaternion(Q()).multiply(Q().copy(rest.head.q).premultiply(rest.head.p).invert());
+      const nose = V(0, 0, 1).applyQuaternion(q), crown = V(0, 1, 0).applyQuaternion(q);
+      const shapes = {};
+      meshes.forEach((m) => {
+        if (!m.morphTargetDictionary || !m.morphTargetInfluences) return;
+        Object.keys(m.morphTargetDictionary).forEach((k) => {
+          const v = m.morphTargetInfluences[m.morphTargetDictionary[k]];
+          if (v > 0.001) shapes[k] = Math.max(shapes[k] || 0, +v.toFixed(4));
+        });
+      });
+      const eyeOut = {};
+      ['R', 'L'].forEach((s) => {
+        const a = (S.eyes || {})[s] || {};
+        eyeOut[s] = { x: a.x || 0, y: a.y || 0, t: a.t || 0, pupil: s === 'R' ? pupilUni.uPupilR.value : pupilUni.uPupilL.value };
+      });
+      const wPos = (k, off) => {
+        const b = bones[k], p = off ? off.clone().applyQuaternion(b.getWorldQuaternion(Q())).add(b.getWorldPosition(V())) : b.getWorldPosition(V());
+        return p.toArray().map((x) => +x.toFixed(4));
+      };
+      const handsOut = {
+        wrists: { R: wPos('wristR'), L: wPos('wristL') },
+        tips: { R: wPos('finger3-3R', tipOff.fR), L: wPos('finger3-3L', tipOff.fL) },
+        wristDrop: { R: +drawn.wristDeg.R.toFixed(2), L: +drawn.wristDeg.L.toFixed(2) },
+        fingerSpread: { R: clamp(((S.hands || {}).fingerSpread || {}).R || 0, 0, 1), L: clamp(((S.hands || {}).fingerSpread || {}).L || 0, 0, 1) },
+        thumbLift: { R: clamp(((S.hands || {}).thumbLift || {}).R || 0, 0, 1), L: clamp(((S.hands || {}).thumbLift || {}).L || 0, 0, 1) }
+      };
+      const feetOut = {
+        ankles: { R: wPos('footR'), L: wPos('footL') },
+        toes: { R: wPos('toe3-3R', tipOff.tR), L: wPos('toe3-3L', tipOff.tL) },
+        footDrop: { R: +drawn.footDeg.R.toFixed(2), L: +drawn.footDeg.L.toFixed(2) }
+      };
+      return { pose: S.pose, nose: nose.toArray(), crown: crown.toArray(), moving: t < 1, face: S.face, eyes: eyeOut, shapes, hands: handsOut, feet: feetOut };
+    },
     at(k) { return bones[k].getWorldPosition(V()); },
     dispose() { meshes.forEach((m) => { m.geometry.dispose(); if (m.material.map) m.material.map.dispose(); m.material.dispose(); }); }
   };
