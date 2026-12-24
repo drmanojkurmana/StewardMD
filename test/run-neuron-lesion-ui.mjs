@@ -4,8 +4,8 @@
 import { start } from "./otos-harness.mjs";
 const h = await start("neuron-lesion", [8976, 9476], { id: "smdNeuron", G: "NEURON", key: "smd_neuron_prefs", files: /\/neuron|specialty-/ }), { ok, ev, until, tap, text, shot, sleep } = h;
 await h.size(390, 844); await h.app("?neuron=1"); await h.theme(true); if (!ok(await h.labs(), "Labs tab")) await h.end();
-ok(/Stroke Lab/.test(await text()) && /Opens after the stroke and bleed protocols are approved/.test(await text()), "the Stroke Lab is listed and closed"); await shot("hub");
-await tap("[data-act=lab][data-t=stroke]"); ok(await ev(`return !!document.querySelector("#smdNeuron .ol-labs");`) === true, "tapping it does not open it");
+ok(/Stroke Lab/.test(await text()) && !/Opens after/.test(await text()), "the Stroke Lab is listed and open"); await shot("hub");
+await tap("[data-act=lab][data-t=stroke]"); ok(await until(`return document.querySelectorAll("#smdNeuron [data-act=nscase]").length===20;`), "tapping it lists 20 patients"); await ev(`NEURON.back(); return 1;`); await until(`return !!document.querySelector("#smdNeuron .ol-labs");`);
 await tap("[data-act=lab][data-t=lesion]"); ok(await until(`return document.querySelectorAll("#smdNeuron .ol-case").length===24;`), "24 patients are listed");
 ok(!/capsule|Wallenberg|cauda|plexus/i.test(await text()), "the list does not give a diagnosis away"); await shot("list");
 await tap("[data-act=nlmake]"); await sleep(500); let t = await text();

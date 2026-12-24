@@ -1,5 +1,5 @@
 // Neûron (Neurology) is a specialty-engine host like Otós: only its loader loads at boot, it has a kill switch, every list
-// that names the specialty modules knows it, and the Stroke Lab stays closed until its protocols are approved.
+// that names the specialty modules knows it, and all four labs are open.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -26,10 +26,9 @@ test("every list that names the specialty modules names Neûron", () => {
   for (const [f, re] of [["swipe-back.js", /window\.NEURON\.back\(\)/], ["swipe-back.js", /"OTOS", "NEURON"/], ["smd-loader.js", /smdNeuron: "think"/], ["review-desk.js", /NEURON_LOADER/], ["tool-groups.js", /\bneuron: \[/], ["search.js", /\bneuron: "neuron neurology/],
     ["onboard-persona.js", /neuron: \["Neûron"/], ["functions/_kits_share.js", /"neuron"/], ["functions/_module_access.js", /neuron: \{ name: "Neûron", plan: "free"/], ["smd-sso.js", /neuron: \{ name: "Neûron", plan: "free" \}/], ["scripts/build-www.sh", /cp -R neuron-models\/\./], ["scripts/apply-reviews.mjs", /neuron: \{ dir: "neuron"/]]) assert.match(read(f), re, f);
 });
-test("the Stroke Lab is listed but closed", () => {
-  const s = read("neuron-stroke.js"), at = s.indexOf('id: "stroke"');
-  assert.ok(at > 0 && /locked: T\(/.test(s.slice(at, at + 400)));
-  assert.match(read("neuron-labs.js"), /l\.id === id && !l\.locked/);
+test("all four labs are open, and the Stroke Lab keeps its practice lines", () => {
+  for (const f of ["lesion", "stroke", "eeg", "nerve"]) assert.ok(!/locked:/.test(read("neuron-" + f + ".js")), f);
+  const s = read("neuron-stroke.js"); for (const x of ["This is not NIHSS certification", "Never enter a real patient", "Scans are coming", "Reports cannot teach you"]) assert.ok(s.includes(x), x);
 });
 test("Review Desk lists the four labs and an approval resolves to the ledger", async () => {
   const R = req("../review-desk.js"), A = await import("../scripts/apply-reviews.mjs");
