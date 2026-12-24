@@ -62,7 +62,7 @@
      tools: the persona's own modules first, in the order they should meet them. */
   var FAMILY = {
     student: { story: "p_student", demo: "student", name: "MBBS student",
-      tools: ["prep", "clinix", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "otos", "askai", "guidelines"],
+      tools: ["prep", "clinix", "kxlearn", "atlas", "ophthalmos", "tokos", "narke", "otos", "neuron", "askai", "guidelines"],
       line: "Questions for your exams, clinical skills step by step, and the visual subjects learned by doing." },
     intern: { story: "p_intern", demo: "intern", name: "Intern",
       tools: ["prep", "calculators", "clinix", "drugmenu", "dosecalc", "kxlearn", "askai", "guidelines"],
@@ -235,7 +235,7 @@
   // Tool names and icons from Home itself (home.js SMD_HOME_TOOLS), so the toolkit always matches the app.
   var FALLBACK = { prep: ["PrepNucleus", "NEET-PG and exam questions", "quiz"], clinix: ["CliniX", "Exam skills, step by step", "school"],
     surgx: ["SURGx", "Surgery notes and checklists", "content_cut"], ophthalmos: ["Ophthalmós", "Learn eye scans and images", "eye"],
-    otos: ["Otós", "Learn ear, nose and throat", "hearing"], narke: ["Anaesthetica", "Learn anaesthesia", "masks"], tokos: ["Tokós", "Learn O&G and CTG", "monitor_heart"],
+    neuron: ["Neûron", "Find the lesion", "psychology"], otos: ["Otós", "Learn ear, nose and throat", "hearing"], narke: ["Anaesthetica", "Learn anaesthesia", "masks"], tokos: ["Tokós", "Learn O&G and CTG", "monitor_heart"],
     neo: ["Neonatal", "Newborn and NICU care", "child_care"], queue: ["OPD Queue", "Manage your OPD patients", "groups"],
     followcare: ["FollowCare", "Follow up after discharge", "health_and_safety"], antibiogram: ["Antibiogram", "Your local resistance", "biotech"],
     askai: ["Ask MaiK", "Ask any clinical question", "auto_awesome"], dictate: ["Dictate", "Speak, get a written note", "mic"],

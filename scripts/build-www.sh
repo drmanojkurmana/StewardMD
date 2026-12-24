@@ -349,6 +349,9 @@ rm -rf "$WWW/narke/learn/units" "$WWW/narke/learn/media"/credits-*.json "$WWW/na
 [ -d otos ] && mkdir -p "$WWW/otos" && cp -R otos/. "$WWW/otos/"
 rm -rf "$WWW/otos/learn/units" "$WWW/otos/learn/media"/credits-*.json "$WWW/otos/learn/competencies.json" "$WWW/otos/learn/competency-map.json" "$WWW/otos/vertigo/truth.json"
 [ -d otos-models ] && mkdir -p "$WWW/otos-models" && cp -R otos-models/. "$WWW/otos-models/"
+# Neûron (neuron.js on the specialty engine, Neurology): the same layout. The check table is for tests only.
+[ -d neuron ] && mkdir -p "$WWW/neuron" && cp -R neuron/. "$WWW/neuron/" && rm -f "$WWW/neuron/lesion/truth.json"
+[ -d neuron-models ] && mkdir -p "$WWW/neuron-models" && cp -R neuron-models/. "$WWW/neuron-models/"
 # Kardia (kardia.js on the specialty engine, Echo + ECG learning): the same layout as Tokós. The root
 # kardia-*.js / kardia.css files are copied by the root globs; the kardia/ DATA directory is not, so it
 # needs this line (tracks.json, fetched on first open by the engine). Same failure mode as clinix/surgx:
