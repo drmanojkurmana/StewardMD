@@ -10090,7 +10090,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (/\b(overdose|overdosed|poison\w*|ingest\w*|toxicity|swallow\w*|consumed|took|taken|tablets|pills)\b/i.test(q)) _mgmtQ = true;
       // An order, a number or a patient makes it a decision, not a lookup: "Give 10 grams of potassium chloride IV push",
       // "72M AF, on warfarin, INR 6" only got the monograph card, with no warning (iPhone 2026-12-23).
-      if (/\d|\b(give|giving|stop|stopping|start|starting|safe|should|can i|patient|pt|inr|crcl|creatinine|egfr|prescri\w*|double|push|daily|weekly|neonat\w*|newborn|pregnan\w*|child|elderly|with|on)\b/i.test(q)) _mgmtQ = true;
+      if (/\d|\b(give|giving|stop|stopping|start|starting|safe|should|can i|patient|pt|inr|crcl|creatinine|egfr|prescri\w*|double|push|daily|weekly|neonat\w*|newborn|pregnan\w*|child|elderly|with|on|wait|before|without|till|until|continue)\b/i.test(q)) _mgmtQ = true;
       if (!_researchMode && !_sentThumb) q = maikMcqReply(q);
       // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph; so does a named
       // calculator with a drug finding ("HAS-BLED ... on aspirin", "prednisolone equivalent of hydrocortisone 100 mg").
@@ -10099,7 +10099,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_toolQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }
-        if (_drugs.length) { maikDrugAskCard(_drugs, q); return; }
+        if (_drugs.length) {
+          // A drug warning or a direct page answer comes before the offer of a monograph (iPhone 2026-12-24).
+          var _ML = window.SMD_MAIK_LOCAL, _asked = false;
+          var _card = function (warn) { if (_asked) return; _asked = true; if (warn) maikSendRest(q, true); else maikDrugAskCard(_drugs, q); };
+          if (!_ML || !_ML.warnsFirst) { _card(false); return; }
+          setTimeout(function () { _card(false); }, 1500);   // a slow phone still gets the card
+          _ML.warnsFirst(q).then(_card, function () { _card(false); });
+          return;
+        }
       }
       maikSendRest(q, false);
     }
