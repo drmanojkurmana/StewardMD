@@ -84,7 +84,7 @@ test("app files are ES5 and dash-free, and the module stays inside its file and 
   let n = 0, b = 0;
   const walk = (d) => readdirSync(d).forEach((x) => { const p = d + "/" + x, t = statSync(p); if (t.isDirectory()) walk(p); else { n++; b += t.size; } });
   walk("otos"); walk("otos-models");
-  assert.ok(n <= 260, n + " files");
+  assert.ok(n <= 340, n + " files"); // 59 real photographs since 2026-12-25
   assert.ok(b < 14e6, b + " bytes");
 });
 test("every reference in the labs and drills reads as text, never a file name", () => {
