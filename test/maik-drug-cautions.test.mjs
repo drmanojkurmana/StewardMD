@@ -1,0 +1,37 @@
+// Which stored protocol a chat is about, and doses with no drug. iPhone 2026-12-18: "pt sugar 450 wat to giv" got "Give 100 mg/kg IV",
+// shaking and sweating after insulin got hepatic encephalopathy, sodium 112 got a ceiling of 18 mmol/L, "It rose 14" got COVID-19 cases.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { createRequire } from "node:module";
+import { gunzipSync } from "node:zlib";
+const require = createRequire(import.meta.url), at = (f) => new URL(".." + f, import.meta.url);
+globalThis.window = globalThis;
+globalThis.fetch = async (p) => ({ ok: existsSync(at(p)), json: async () => JSON.parse(readFileSync(at(p), "utf8")) });
+const CARDS = window.SMD_MAIK_CARDS = require("../maik-cards.js"); window.SMD_MAIK_RAG = { TOPK: 3 };
+// The app's own drug list: both guards below ask it, so a test without it proves nothing about the phone.
+const doc = { addEventListener() {}, getElementById: () => null, readyState: "loading" };
+window.MEDDRUGS = { _list: Function("return [" + readFileSync(at("/drugs.js"), "utf8").match(/\{ cat:"[^\n]*generic:"[^\n]*\}/g).join(",\n") + "]")() };
+new Function("window", "document", readFileSync(at("/drug-lexicon.js"), "utf8"))(window, doc);
+new Function("window", "module", readFileSync(at("/drug-link.js"), "utf8"))(window, undefined);
+const src = readFileSync(at("/maik-local.js"), "utf8");
+new Function("window", "document", src)(window, doc);
+const L = window.SMD_MAIK_LOCAL, P = await L.loadProtocols(); await CARDS.answer("dengue", [], () => false);
+
+// The monographs' firm "do not use" lines answer "can I give X" in pregnancy, breastfeeding and liver disease (2026-12-24).
+import { execFileSync } from "node:child_process";
+for (const f of ["/interaction-rules.js", "/interactions.js"]) new Function("window", readFileSync(at(f), "utf8"))(window);
+const safe = async (q, h) => ((await L.drugSafety({ question: q, asked: q, history: h || [] }, { pack: "maik-lite" })) || {}).text || "";
+test("the data file matches the monographs", () => { execFileSync("node", ["scripts/build-drug-cautions.mjs", "--check"], { cwd: new URL("..", import.meta.url).pathname }); });
+test("a firm line is shown for the state the patient is in", async () => {
+  for (const [q, re] of [["pregnant 30 weeks, enalapril for BP ok?", /Enalapril in pregnancy:\*\* Boxed warning/], ["pregnant with DVT, warfarin start karun?", /Warfarin in pregnancy:\*\* Contraindicated/], ["28F breastfeeding, codeine for pain?", /Codeine in breastfeeding/],
+    ["cirrhosis patient, atorvastatin start?", /Atorvastatin in liver disease/], ["pregnant 34 weeks, ibuprofen for back pain?", /Ibuprofen in pregnancy/]]) assert.match(await safe(q), re, q);
+});
+test("no line when the state is absent, or the page of that state treats with the drug", async () => {
+  for (const q of ["28F not pregnant, acne, isotretinoin ok?", "ectopic pregnancy stable, methotrexate dose?", "PPH, misoprostol dose?", "pregnant, paracetamol ok?", "male 40, doxycycline for acne ok?", "pregnant, high risk of pre-eclampsia, low-dose aspirin ok?", "postpartum, breastfeeding, amoxicillin ok?"])
+    assert.doesNotMatch(await safe(q), / in (?:pregnancy|breastfeeding|liver disease):\*\*/, q);
+});
+test("soft advice stays out of the data", () => {
+  const D = JSON.parse(readFileSync(at("/kb/ai/drug-cautions.json"), "utf8")).drugs; assert.ok(Object.keys(D).length > 400);
+  for (const d of Object.values(D)) for (const t of Object.values(d)) assert.doesNotMatch(t, /clearly needed|insufficient data|[\u2013\u2014]/);
+});

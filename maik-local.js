@@ -2760,6 +2760,25 @@
    * confirmed, and etoricoxib after it (Mac replay 2026-12-19). Both are in the app's own data: the interaction rules and the 1,554 drugs' kidney
    * text. Only "avoid" and "do not" findings go on top; `bad` = drugs the answer below must not recommend. -> Promise<{text, bad}|null>, never rejects. */
   var AVOID = /\b(?:avoid|contraindicat\w*|do not|not recommended|should not)\b/i, LIMITS = /\b(?:avoid|contraindicat\w*|do not|not recommended|reduc\w*|adjust\w*|half dose)\b/i;
+  /* The monographs' own firm "do not use" lines (kb/ai/drug-cautions.json, built by scripts/build-drug-cautions.mjs). "Pregnant 30 weeks, enalapril ok?"
+   * was answered "considered safe" while the app's drug page carried a boxed warning (2026-12-24). */
+  var _cautP = null;
+  function loadCautions() {
+    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; return j && j.drugs || null; }, function () { _cautP = null; return null; });
+    return _cautP;
+  }
+  function cautionKey(n) { return String(n || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/(\S+\s+)(?:sodium|potassium|hydrochloride|hcl|sulfate|sulphate|acetate|citrate|maleate|mesylate|tartrate|succinate|phosphate|bromide|chloride|besylate|calcium|magnesium|medoxomil|cilexetil|axetil)\b/g, "$1").replace(/[^a-z0-9]+/g, " ").trim(); }
+  var CARRYING = /\bpregnan\w*|\btrimester|\bgestation\w*|\bantenatal\b|\bprimi(?:gravida)?\b|\bg\d ?p\d\b/i, NOT_CARRYING = /\b(?:not|non|isn'?t|never|prevent\w*|avoid|unwanted|ruled out) (?:currently )?pregnan\w*|\bpregnancy test (?:is )?neg\w*|\bupt (?:is )?neg\w*|\bpost ?-?partum\b|\bpost ?natal\b|\bectopic\b|\bmolar\b|\bmiscarr\w*|\babort\w*|\bterminat\w*|\bmtp\b|\binduc\w*|\blabou?r\b|\bripen\w*|\bpph\b|\biufd\b|\bdelivered\b/i;
+  var NURSING = /\bbreast ?-?feed\w*|\bbreast ?-?fed\b|\blactat\w*|\bnursing (?:mother|woman)\b/i, LIVER = /\b(?:cirrho\w*|liver (?:failure|disease|cell failure)|hepatic (?:failure|impairment|disease)|decompensated|child[- ]?pugh|hepatitis|dcld|cld)\b/i;
+  function cautionLines(now, q, before, C) {
+    if (!C) return [];
+    var t = q + " . " + before, said = t.replace(/\b(?:no|denies|without)\b[^.,;?]*/gi, " "), on = [];
+    if (CARRYING.test(said) && !NOT_CARRYING.test(t)) on.push(["p", "in pregnancy"]); if (NURSING.test(said)) on.push(["l", "in breastfeeding"]); if (LIVER.test(said)) on.push(["h", "in liver disease"]);
+    // Low-dose aspirin for pre-eclampsia or APS is standard: the monograph's third-trimester line is about pain doses.
+    if (/\blow[- ]dose\b|\b(?:75|81|100|150) ?mg\b|\bpre-?eclamp\w*|\baps\b|\bantiphospholipid\b|\bprevent\w*|\bprophyla\w*|\broutine\b/i.test(t)) now = now.filter(function (n) { return !/^aspirin\b/i.test(n.g); });
+    var out = []; now.forEach(function (n) { var c = C[cautionKey(n.g)] || C[cautionKey(n.n)]; if (c) on.forEach(function (o) { if (c[o[0]] && out.length < 3) out.push({ g: n.g, n: n.n, where: o[1], t: c[o[0]] }); }); });
+    return out;
+  }
   function drugSafety(pkg, opts) {
     try {
       if (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) return Promise.resolve(null);
@@ -2769,14 +2788,20 @@
       var all = now.concat(drugNames(before).filter(function (d) { return !now.some(function (n) { return n.g === d.g; }); })).slice(0, 10);
       // "Propranolol for prevention?" in a woman with asthma and migraine got asthma steps and no warning (locked test 2026-12-19).
       var lung = (q + " . " + before).replace(RULED_OUT, " "), tight = /\b(?:asthma\w*|bronchospasm)\b/i.test(lung) ? now.filter(function (n) { return /^(?:propranolol|nadolol|timolol|sotalol|carvedilol|labetalol|atenolol|metoprolol|bisoprolol|nebivolol)\b/i.test(n.g); }) : [];
-      if (!now.length || (all.length < 2 && !kid && !tight.length)) return Promise.resolve(null);
-      return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null]).then(function (x) {
+      var state = CARRYING.test(q + " " + before) || NURSING.test(q + " " + before) || LIVER.test(q + " " + before);
+      if (!now.length || (all.length < 2 && !kid && !tight.length && !state)) return Promise.resolve(null);
+      return Promise.all([all.length > 1 ? loadInteractions() : null, kid ? doseFinder() : null, state ? loadCautions() : null]).then(function (x) {
         // "Can I give metronidazole?" to a patient on warfarin: any major interaction is the answer, even one that is managed by monitoring.
         var may = PROPOSE_Q.test(q) || /\b(?:ok|okay|fine|safe|together|along with|combine|wrote|written|prescribed|advised|added|started|giving)\b/i.test(q)
           // "VT on warfarin, amiodarone dose": the dose alone hid a major interaction with a drug the patient is taking (phone model on the Mac, 2026-12-24).
           || DOSE_FOR.test(q) && /\b(?:on|taking|takes)\b/i.test(q);
-        var lines = [], bad = [], dosed = [], seen = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
+        var lines = [], bad = [], dosed = [], seen = [], cautious = [], named = {}, IX = window.INTERACTIONS, res = all.length > 1 && IX && IX.checkInteractions(all.map(function (n) { return { generic: n.g }; }));
         tight.forEach(function (n) { bad.push(n.g); lines.push("- **" + n.n + " in asthma:** avoid" + (/^(?:aten|meto|biso|nebi)/i.test(n.g) ? " unless there is no alternative, and then only with specialist advice. Even a cardioselective beta-blocker can cause bronchospasm." : ". It blocks the airway beta receptors and can cause severe bronchospasm.")); });
+        // Only for a proposal or a dose, never for "is on X": the page of the illness may treat with it (ownPage drops those lines later).
+        if (may || PROPOSES.test(q) || DOSE_FOR.test(q)) cautionLines(now, q, before, x[2]).forEach(function (c) {
+          lines.push("- **" + c.n.charAt(0).toUpperCase() + c.n.slice(1) + " " + c.where + ":** " + c.t.replace(/\.$/, "") + "."); cautious.push(c.g);
+          if (!/\b(?:trimester|weeks?|term|except|high[- ]dose|low[- ]dose|infant <|if infant|for [a-z]+)\b/i.test(c.t) && bad.indexOf(c.g) < 0) bad.push(c.g);   // "Avoid from 20 weeks" is shown, but does not strike out the answer
+        });
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
           if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
@@ -2792,7 +2817,7 @@
           if (!/\bno (?:fixed )?dos(?:e|age) (?:reduction|adjustment)\b/i.test(t)) dosed.push(n.g);   // insulin for potassium 6.4: the whole dose was hidden (Mac replay 2026-12-19)
           lines.push("- **" + n.n + " in kidney disease:** " + t);
         });
-        return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed, only: only } : null;
+        return lines.length ? { text: "**Check first: StewardMD drug safety**\n" + lines.join("\n"), bad: bad, dosed: dosed, only: only, cautious: cautious, just: lines.length === cautious.length } : null;
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
@@ -3636,7 +3661,7 @@
     var cls = DRUG_CLASS.filter(function (c) { return c[0].test(q); }).map(function (c) { return c[1]; });
     if (!/\b(?:which|what|wat|wht|kaun ?s[aie]|how)\b/i.test(q)) askedFor(q, title).forEach(function (w) { if (!names.some(function (n) { return n.indexOf(w) >= 0 || w.indexOf(n) >= 0; })) names.push(w); });
     if (!names.length && (!cls.length || /\b(?:which|what|wat|wht|kaun ?s[aie])\b/i.test(q))) return [];   // "which antibiotic?" proposes nothing
-    var src = names.map(function (n) { return "\\b" + n; }).concat(cls).join("|"), term = new RegExp(src, "i"), told = words(DRUG_CLASS.reduce(function (t, c) { return t.replace(new RegExp(c[0].source, "gi"), " "); }, all)).map(function (w) { return w.slice(0, 6); }).filter(function (w) { return !drugWords.some(function (n) { return n.slice(0, 6) === w; }); }), kid = isChildQ(all) || /\b(?:\d|1[0-7])[- ](?:years?|yrs?|months?)[- ]old\b/i.test(all), preg = PREG_Q.test(all), out = [];
+    var src = names.map(function (n) { return "\\b" + n; }).concat(cls).join("|"), term = new RegExp(src, "i"), told = words(DRUG_CLASS.reduce(function (t, c) { return t.replace(new RegExp(c[0].source, "gi"), " "); }, all)).map(function (w) { return w.slice(0, 6); }).filter(function (w) { return !drugWords.some(function (n) { return n.slice(0, 6) === w; }); }), kid = isChildQ(all) || /\b(?:\d|1[0-7])[- ](?:years?|yrs?|months?)[- ]old\b/i.test(all), preg = PREG_Q.test(all) && !/\b(?:not|non|isn'?t|never) (?:currently )?pregnan\w*/i.test(all), out = [];
     // A drug this page recommends is warned about only when the patient fits the warning: without this, 286 of 1,489 correct treatments were flagged.
     var used = ((d && d.drugs) || []).some(function (x) { var f = foldSp(x.name).replace(/sulph/g, "sulf"); return names.some(function (n) { return f.indexOf(n) >= 0; }); });
     // "colchicine with clarithromycin", asked about a patient on both: two of the patient's drugs in one warning.
@@ -3987,7 +4012,10 @@
     // One option per line: flattened options ("A) x B) y") scored 45% against 55% laid out (Mac, 85 bank MCQs).
     if (mo) { var mq = mcqLayout(pkg.question, mo); if (mq !== pkg.question) { var mp = {}, mpk; for (mpk in pkg) mp[mpk] = pkg[mpk]; mp.question = mq; pkg = mp; } }
     if (mo) return answerOnce(pkg, mopts, onDelta).then(function (r) { if (r && r.text) r.text = fixLetter(r.text, mo); return r; });
-    return loadProtocols().catch(function () { return []; }).then(function (L0) { if (!(opts && (opts.mode || opts.systemOverride))) pkg = readable(pkg, L0); return drugSafety(pkg, opts); }).then(function (s) {
+    return loadProtocols().catch(function () { return []; }).then(function (L0) { if (!(opts && (opts.mode || opts.systemOverride))) pkg = readable(pkg, L0); return drugSafety(pkg, opts); }).then(function (s) { return s && s.cautious && s.cautious.length ? ownPage(s, pkg) : s; }).then(function (s) {
+      // Our page already says no for this state, and what to give instead ("use PTU", "weekly chloroquine"): it stands alone, without the monograph's line or its strike-outs.
+      return s && s.just ? decisiveTop(pkg, opts).then(function (t) { return /^\*\*(?:No|Not|Avoid|Stop|Do not|Check first: the StewardMD page)\b/.test(t) && /\b(?:pregnan\w*|trimester|breast ?feed\w*|lactat\w*|liver|hepat\w*|cirrho\w*)\b/i.test(t) ? null : s; }) : s;
+    }).then(function (s) {
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
     }).then(function (s) {
@@ -3999,6 +4027,20 @@
         return r;
       });
     });
+  }
+  /* A page written for that very state wins over the monograph: misoprostol on the postpartum haemorrhage page, propranolol on the variceal one. */
+  var STATE_PAGE = { "in pregnancy": /pregnan|eclamp|preterm|hyperemesis|labou?r|postpartum|miscarriage|antenatal/i, "in breastfeeding": /mastitis|breast abscess|postpartum|pregnan/i, "in liver disease": /cirrho|liver|hepat|varic|ascites|encephalopathy/i };
+  function ownPage(s, pkg) {
+    return loadProtocols().then(function (L0) {
+      var p = chatProtocol(pkg, L0), where = p && Object.keys(STATE_PAGE).filter(function (k) { return STATE_PAGE[k].test(p.title || "") || k === "in pregnancy" && p.population === "Pregnancy"; });
+      if (!p || !where.length) return s;
+      return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        var rows = ((d && d.drugs) || []).map(function (x) { return foldSp(x.name); }).join(" . "), own = s.cautious.filter(function (g) { return rows.indexOf(foldSp(g).split(/[^a-z]+/)[0]) >= 0; });
+        if (!own.length) return s;
+        var left = String(s.text).split("\n").slice(1).filter(function (ln) { var m = /^- \*\*(.+?) (in (?:pregnancy|breastfeeding|liver disease)):\*\*/.exec(ln), g = m && drugNames(m[1])[0]; return !(m && where.indexOf(m[2]) >= 0 && g && own.indexOf(g.g) >= 0); });
+        return left.length ? { text: "**Check first: StewardMD drug safety**\n" + left.join("\n"), bad: s.bad.filter(function (g) { return own.indexOf(g) < 0; }), dosed: s.dosed, only: s.only, just: s.just } : null;
+      });
+    }).catch(function () { return s; });
   }
   /* The page's own answer replaces the Drug Database warning only for the drug it is about. "eGFR 28, alendronate and diclofenac safe?" lost the
    * diclofenac warning, and propranolol named beside alendronate lost its asthma warning (review of PR 3182, 2026-12-21). */
