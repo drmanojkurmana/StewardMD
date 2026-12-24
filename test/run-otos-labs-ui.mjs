@@ -6,7 +6,7 @@ const LAB = process.env.LAB || "vertigo,ear,scope", h = await start("otos-labs-"
 // The 3D canvas holds a picture, not one flat colour.
 const drawn = (id) => ev(`var c=document.getElementById(${JSON.stringify(id)}); if(!c||!c.width) return "no canvas"; var t=document.createElement("canvas"); t.width=t.height=24; var p=document.getElementById("olPlate"); if(p) p.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowLeft"})); return await new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){ var g=t.getContext("2d"); g.drawImage(c,0,0,24,24); var d=g.getImageData(0,0,24,24).data,s={}; for(var i=0;i<d.length;i+=4) s[(d[i]>>4)+","+(d[i+1]>>4)+","+(d[i+2]>>4)]=1; r(Object.keys(s).length>8); });});});`);
 await h.size(390, 844); await h.app(); await h.theme(true); if (!ok(await h.labs(), "Labs tab")) await h.end();
-ok(await ev(`return document.querySelectorAll("#smdOtos .ol-lab").length;`) === 4, "four labs are listed"); await shot("hub");
+ok(await ev(`return document.querySelectorAll("#smdOtos .ol-lab[data-act=lab]").length;`) === 4, "four labs are listed"); await shot("hub");
 const lab = async (id, n) => { await tap(`[data-act=lab][data-t=${id}]`); return ok(await until(`return document.querySelectorAll("#smdOtos .ol-case").length===${n};`), `${id}: ${n} cases listed`); };
 if (has("vertigo")) {
   await lab("vertigo", 20); await shot("v-list"); await tap('[data-act=ovcase][data-t="v-01"]'); await tap("[data-act=ovtab][data-v=tests]"); await sleep(1500);
