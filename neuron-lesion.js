@@ -4,7 +4,7 @@
   "use strict";
   var host = G.NEURON, L = host && host._labs, ART = G.NEURON_LESION_ART;
   if (!L || !ART) return;
-  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h, BASE = I.BASE;
+  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h, BASE = I.BASE, REAL = G.SPECIALTY_REAL.create(host);
   function M() { return G.NEURON_MODELS && G.NEURON_MODELS.lesion; }
   var S = {
     title: T("Lesion Lab", "लीज़न लैब"), line: T("Cut a pathway and see the signs. Then work back from the patient to the lesion.", "रास्ता काटें और संकेत देखें। फिर मरीज़ से लीज़न तक पहुँचें।"),
@@ -22,7 +22,7 @@
     C: T("Ahead", "सामने"), lr: T("To the right", "दाएँ"), ll: T("To the left", "बाएँ"), U: T("Up", "ऊपर"), D: T("Down", "नीचे"), lift: T("Lift the lid", "पलक उठाएँ"), fieldsH: T("What each eye sees (the patient's own view)", "हर आँख को क्या दिखता है (मरीज़ की नज़र से)"), eyeR: T("Right eye", "दाईं आँख"), eyeL: T("Left eye", "बाईं आँख"),
     pin: T("Pinprick", "सुई की चुभन"), vib: T("Vibration", "कंपन"), front: T("Front", "सामने"), back: T("Back", "पीछे"), feelKey: T("Red: not felt. Striped: felt less.", "लाल: महसूस नहीं। धारीदार: कम महसूस।"),
     grade: T("Strength out of 5", "5 में से ताकत"), arm: T("Arm", "बाँह"), leg: T("Leg", "पैर"), bodyA: T("Body map, {v}", "शरीर का नक्शा, {v}"), jerkKey: T("0 absent, + reduced, ++ normal, +++ brisk. Arrow: big toe.", "0 नहीं, + कम, ++ सामान्य, +++ तेज़। तीर: पैर का अँगूठा।"),
-    tone: T("Tone", "टोन"), eyesA: T("The patient's eyes", "मरीज़ की आँखें"), faceA: T("The patient's face", "मरीज़ का चेहरा"), secA: T("Section: {x}", "काट: {x}")
+    tone: T("Tone", "टोन"), eyesA: T("The patient's eyes", "मरीज़ की आँखें"), faceA: T("The patient's face", "मरीज़ का चेहरा"), secA: T("Section: {x}", "काट: {x}"), inWords: T("In words only", "केवल शब्दों में")
   };
   // Levels and places. short: how the place is named on a button.
   var LV = { cortex: T("cortex", "cortex"), deep: T("deep brain", "दिमाग के भीतर"), visual: T("visual pathway", "दृष्टि मार्ग"), midbrain: T("midbrain", "midbrain"), pons: T("pons", "pons"), medulla: T("medulla", "medulla"), cerebellum: T("cerebellum", "cerebellum"), cord: T("spinal cord", "spinal cord"), root: T("nerve roots", "नर्व रूट"), plexus: T("brachial plexus", "brachial plexus"), nerve: T("single nerve", "एक नर्व") };
@@ -39,13 +39,15 @@
     hipFlex: T("Lift the thigh", "जाँघ उठाना"), hipAbd: T("Move the thigh out", "जाँघ बाहर ले जाना"), kneeExt: T("Straighten the knee", "घुटना सीधा करना"), kneeFlex: T("Bend the knee", "घुटना मोड़ना"), ankleDorsi: T("Foot up", "पंजा ऊपर"), anklePlantar: T("Foot down", "पंजा नीचे"), ankleInvert: T("Foot in", "पंजा अंदर"), ankleEvert: T("Foot out", "पंजा बाहर"), toeExt: T("Big toe up", "अँगूठा ऊपर")
   };
   var JN = { biceps: T("biceps", "biceps"), supinator: T("supinator", "supinator"), triceps: T("triceps", "triceps"), knee: T("knee", "घुटना"), ankle: T("ankle", "टखना") };
+  // Neutral words for a real picture before the answer.
+  var PART = { face: T("the face", "चेहरे"), eyes: T("the eyes", "आँखों"), power: T("a test of strength", "ताकत की जाँच"), jerks: T("a test of the reflexes", "रिफ्लेक्स की जाँच"), feel: T("a test of feeling", "संवेदना की जाँच"), move: T("a test of balance", "संतुलन की जाँच"), ct: T("the lesion", "लीज़न") };
   var TABS = ["talk", "face", "eyes", "power", "jerks", "feel", "move"];
   function sd(x) { return x === "R" ? T("right", "दाएँ") : T("left", "बाएँ"); }
 
-  /* ---------- signs in words: [{k: tab, t: {en, hi}}], the same list for the patient, the explorer and the comparison ---------- */
+  /* ---------- signs in words: [{k: tab, t: {en, hi}, d: the patient's side of the sign, when it has one}], the same list for the patient, the explorer and the comparison ---------- */
   function words(X) {
-    var out = [], m = M(), mk = Object.keys(m.MUSCLES), O = X.other;
-    function say(k, en, hi) { out.push({ k: k, t: T(en, hi) }); }
+    var out = [], m = M(), mk = Object.keys(m.MUSCLES), O = X.other, at = null;
+    function say(k, en, hi) { out.push({ k: k, t: T(en, hi), d: at }); }
     function has(c) { return O.indexOf(c) >= 0; }
     function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
     function names(list, d, l) { return list.map(function (x) { return d[x][l].toLowerCase(); }).join(", "); }
@@ -55,7 +57,7 @@
     if (has("neglect-L")) say("talk", "Ignores everything on the left, even the left arm (neglect).", "बाईं तरफ़ की हर चीज़ अनदेखी करता है, अपना बायाँ हाथ भी (neglect)।");
     if (has("hoarse")) say("talk", "Hoarse voice, and chokes on water.", "आवाज़ बैठी हुई, और पानी पीते समय खाँसी।");
     ["R", "L"].forEach(function (b) {
-      var x = sd(b), e = x.en, i = x.hi, o = sd(m.opp(b));
+      var x = sd(b), e = x.en, i = x.hi, o = sd(m.opp(b)); at = b;
       if (X.face[b] === "lower") say("face", cap(e) + " lower face weak. The forehead still wrinkles.", i + " चेहरे का निचला भाग कमज़ोर। माथे पर सिलवटें आती हैं।");
       if (X.face[b] === "whole") say("face", "Whole " + e + " face weak. The forehead does not wrinkle and the eye does not close.", "पूरा " + i + " चेहरा कमज़ोर। माथे पर सिलवट नहीं आती और आँख बंद नहीं होती।");
       if (has("taste-" + b)) say("face", "Taste is altered on the " + e + " front of the tongue, and sounds are too loud in the " + e + " ear.", "जीभ के " + i + " अगले भाग पर स्वाद बदला हुआ, और " + i + " कान में आवाज़ें बहुत तेज़ लगती हैं।");
@@ -68,13 +70,13 @@
       if (X.mlf[b]) say("eyes", "On looking " + o.en + " the " + e + " eye does not turn in, and the other eye beats.", o.hi + " देखने पर " + i + " आँख अंदर नहीं आती, और दूसरी आँख झटके लेती है।");
       if (has("rapd-" + b)) say("eyes", cap(e) + " eye is blind, and its pupil answers only to light in the other eye.", i + " आँख से नहीं दिखता, और उसकी पुतली केवल दूसरी आँख की रोशनी पर सिकुड़ती है।");
     });
-    if (X.pref) say("eyes", "Both eyes are turned to the " + sd(X.pref).en + ".", "दोनों आँखें " + sd(X.pref).hi + " ओर मुड़ी हैं।");
-    var f = X.fields.R.slice().sort().join(), g = X.fields.L.slice().sort().join();
+    at = X.pref || null; if (X.pref) say("eyes", "Both eyes are turned to the " + sd(X.pref).en + ".", "दोनों आँखें " + sd(X.pref).hi + " ओर मुड़ी हैं।");
+    var f = X.fields.R.slice().sort().join(), g = X.fields.L.slice().sort().join(); at = f && f === g ? f.slice(-1) : null;
     if (f && g && f !== g) say("eyes", "The outer half of vision is lost in both eyes (bitemporal).", "दोनों आँखों में बाहरी आधी दृष्टि गई (bitemporal)।");
     else if (f && f === g) { var o1 = sd(f.slice(-1)); say("eyes", X.fields.R.length === 2 ? "The " + o1.en + " half of vision is lost in both eyes" + (X.spared ? ", the centre is spared." : ".") : "The " + o1.en + " " + (/upper/.test(f) ? "upper" : "lower") + " quarter of vision is lost in both eyes.", X.fields.R.length === 2 ? "दोनों आँखों में " + o1.hi + " आधी दृष्टि गई" + (X.spared ? ", बीच की बची है।" : "।") : "दोनों आँखों में " + o1.hi + " " + (/upper/.test(f) ? "ऊपरी" : "निचली") + " चौथाई दृष्टि गई।"); }
-    if (has("nystagmus")) say("eyes", "The eyes beat when they look to the side (nystagmus).", "बगल में देखने पर आँखें झटके लेती हैं (nystagmus)।");
+    at = null; if (has("nystagmus")) say("eyes", "The eyes beat when they look to the side (nystagmus).", "बगल में देखने पर आँखें झटके लेती हैं (nystagmus)।");
     ["R", "L"].forEach(function (b) {
-      var x = sd(b), e = x.en, i = x.hi, whole = [], part = [];
+      var x = sd(b), e = x.en, i = x.hi, whole = [], part = []; at = b;
       ["arm", "leg"].forEach(function (l) { var w = mk.filter(function (q) { return m.MUSCLES[q].limb === l && X.power[b][q] < 5; }), n = mk.filter(function (q) { return m.MUSCLES[q].limb === l; }).length; if (w.length === n) whole.push(l); else part = part.concat(w); });
       if (whole.length) { var more = whole.length === 2 && X.umn[b].arm > X.umn[b].leg; say("power", cap(e) + " " + (whole.length === 2 ? (more ? "arm and leg weak, the arm more" : "arm and leg weak") : whole[0] + " weak") + ".", i + " " + (whole.length === 2 ? (more ? "हाथ और पैर कमज़ोर, हाथ ज़्यादा" : "हाथ और पैर कमज़ोर") : whole[0] === "arm" ? "हाथ कमज़ोर" : "पैर कमज़ोर") + "।"); }
       if (part.length) say("power", "Weak on the " + e + ": " + names(part, MU, "en") + ".", i + " ओर कमज़ोर: " + names(part, MU, "hi") + "।");
@@ -91,26 +93,31 @@
       X.patches.forEach(function (q) { if (q.side !== b || (q.id === "feet" && b === "L")) return; var w = { radial: ["Small numb patch on the back of the " + e + " hand, near the thumb.", i + " हाथ के पीछे अँगूठे के पास छोटा सुन्न हिस्सा।"], ulnar: ["Little finger side of the " + e + " hand numb.", i + " हाथ का छोटी उँगली वाला भाग सुन्न।"], median: ["Palm side of the " + e + " thumb, index and middle fingers and half the ring finger numb. The palm itself is spared.", i + " हाथ का अँगूठा, तर्जनी, मध्यमा और आधी अनामिका हथेली की ओर से सुन्न। हथेली बची रहती है।"], peroneal: [cap(e) + " shin and top of the foot numb.", i + " पिंडली का अगला भाग और पंजे का ऊपरी भाग सुन्न।"], feet: ["Both feet tingle and are numb.", "दोनों पैरों में झनझनाहट और सुन्नपन।"] }[q.id]; say("feel", w[0], w[1]); });
       if (X.ataxia[b]) say("move", cap(e) + " arm and leg miss the target (ataxia).", i + " हाथ और पैर निशाने से चूकते हैं (ataxia)।");
     });
-    if (has("vertigo")) say("move", "The room spins, and the patient falls to the side of the lesion.", "कमरा घूमता लगता है, और मरीज़ लीज़न की ओर गिरता है।");
+    at = null; if (has("vertigo")) say("move", "The room spins, and the patient falls to the side of the lesion.", "कमरा घूमता लगता है, और मरीज़ लीज़न की ओर गिरता है।");
     if (has("romberg")) say("move", "Steady with eyes open, falls with eyes shut (Romberg positive).", "आँखें खुली हों तो स्थिर, बंद करने पर गिरता है (Romberg positive)।");
     if (has("retention")) say("move", "Cannot pass urine, bladder full.", "पेशाब नहीं उतरता, मूत्राशय भरा है।"); if (has("urgency")) say("move", "The bladder empties by itself, often without warning, and leaks.", "मूत्राशय अपने आप खाली होता है, अक्सर बिना चेतावनी, और रिसाव होता है।"); if (has("anal-low")) say("move", "Anal tone is low and the saddle area is numb.", "गुदा का कसाव कम और saddle area सुन्न।");
     return TABS.reduce(function (a, t) { return a.concat(out.filter(function (w) { return w.k === t; })); }, []);
   }
   function wordList(list) { return '<ul class="nl-words">' + list.map(function (w) { return "<li>" + esc(I.t(w.t)) + "</li>"; }).join("") + "</ul>"; }
 
+  // The one side the signs of a tab are on, or null: both sides, the middle, or a sign without a side. It is often not the side of the lesion.
+  function signSide(W, mid) { var d = {}, k; W.forEach(function (w) { if (w.d) d[w.d] = 1; }); k = Object.keys(d); return mid || k.length !== 1 ? null : k[0]; }
+
   /* ---------- the patient: seven parts of the examination ---------- */
   var E = { tab: "face", act: "rest", look: "C", lift: false, mode: "pin", X: null };
   var SAY = { broca: T("\"Water... me... water.\"", "\"पानी... मैं... पानी।\""), wernicke: T("\"The table went blue for the running, you know, all of them.\"", "\"मेज़ नीली होकर दौड़ी, आप जानते हैं, सब के सब।\""), plain: T("\"I am in the hospital. It is Tuesday.\"", "\"मैं अस्पताल में हूँ। आज मंगलवार है।\"") };
   function examHtml(X, o) {
-    E.X = X; o = o || {}; var W = words(X).filter(function (w) { return w.k === E.tab; }), b = "", m = M();
+    E.X = X; o = o || {}; var W = words(X).filter(function (w) { return w.k === E.tab; }), b = "", m = M(), r = o.real;
+    function fig(html, words) { return r ? REAL.html(html, { key: "lesion-exam", lab: "lesion", id: r.id, spot: r.spot, tab: E.tab, side: signSide(W, r.mid), done: r.done, part: PART[E.tab], word: words ? S.inWords : E.tab === "feel" || E.tab === "jerks" ? "3d" : "drawn", keep: words }) : html; }
     if (E.tab === "talk") b = '<p class="nl-say">' + h(X.other.indexOf("broca") >= 0 ? SAY.broca : X.other.indexOf("wernicke") >= 0 ? SAY.wernicke : SAY.plain) + "</p>";
-    else if (E.tab === "face") b = '<div class="nl-pic">' + ART.face(X, { act: E.act, eyes: m.eyes(X, "C"), label: h(S.faceA), id: "f" }) + "</div>" + L.seg("nlact", ["rest", "brows", "teeth", "tongue", "ah"].map(function (a) { return [a, s(S[a])]; }), E.act, s(S.face));
-    else if (E.tab === "eyes") b = '<div class="nl-pic eyes">' + ART.face(X, { act: "rest", eyes: m.eyes(X, E.look), label: h(S.eyesA), lift: E.lift, id: "e" }).replace('viewBox="30 14 260 260"', 'viewBox="92 78 136 78"') + "</div>" + L.seg("nllook", [["R", "lr"], ["U", "U"], ["C", "C"], ["D", "D"], ["L", "ll"]].map(function (a) { return [a[0], s(S[a[1]])]; }), E.look, s(S.eyes)) +
-      (X.ptosis.R === 2 || X.ptosis.L === 2 ? '<button type="button" class="sp-btn sec nl-lift" data-act="nllift" aria-pressed="' + E.lift + '">' + h(S.lift) + "</button>" : "") + '<h3 class="nl-h3">' + h(S.fieldsH) + "</h3>" + ART.fields(X, { R: h(S.eyeR), L: h(S.eyeL), label: h(S.fieldsH) });
-    else if (E.tab === "power") b = powerHtml(X);
-    else if (E.tab === "jerks") b = jerkHtml(X);
-    else if (E.tab === "feel") b = L.seg("nlmode", [["pin", s(S.pin)], ["vib", s(S.vib)]], E.mode, s(S.feel)) + '<div class="nl-bodies">' + ["front", "back"].map(function (v) { return '<figure><canvas data-body="' + v + '" width="500" height="1200" role="img" aria-label="' + h(S.bodyA, { v: s(S[v]) }) + '"></canvas><figcaption><span>' + h(v === "front" ? S.R : S.Lf) + "</span><b>" + h(S[v]) + "</b><span>" + h(v === "front" ? S.Lf : S.R) + "</span></figcaption></figure>"; }).join("") + '</div><p class="nl-key">' + h(S.feelKey) + "</p>";
+    else if (E.tab === "face") b = fig('<div class="nl-pic">' + ART.face(X, { act: E.act, eyes: m.eyes(X, "C"), label: h(S.faceA), id: "f" }) + "</div>" + L.seg("nlact", ["rest", "brows", "teeth", "tongue", "ah"].map(function (a) { return [a, s(S[a])]; }), E.act, s(S.face)));
+    else if (E.tab === "eyes") b = fig('<div class="nl-pic eyes">' + ART.face(X, { act: "rest", eyes: m.eyes(X, E.look), label: h(S.eyesA), lift: E.lift, id: "e" }).replace('viewBox="30 14 260 260"', 'viewBox="92 78 136 78"') + "</div>" + L.seg("nllook", [["R", "lr"], ["U", "U"], ["C", "C"], ["D", "D"], ["L", "ll"]].map(function (a) { return [a[0], s(S[a[1]])]; }), E.look, s(S.eyes)) +
+      (X.ptosis.R === 2 || X.ptosis.L === 2 ? '<button type="button" class="sp-btn sec nl-lift" data-act="nllift" aria-pressed="' + E.lift + '">' + h(S.lift) + "</button>" : "")) + '<h3 class="nl-h3">' + h(S.fieldsH) + "</h3>" + ART.fields(X, { R: h(S.eyeR), L: h(S.eyeL), label: h(S.fieldsH) });
+    else if (E.tab === "power") b = fig(powerHtml(X));
+    else if (E.tab === "jerks") b = fig(jerkHtml(X));
+    else if (E.tab === "feel") b = fig(L.seg("nlmode", [["pin", s(S.pin)], ["vib", s(S.vib)]], E.mode, s(S.feel)) + '<div class="nl-bodies">' + ["front", "back"].map(function (v) { return '<figure><canvas data-body="' + v + '" width="500" height="1200" role="img" aria-label="' + h(S.bodyA, { v: s(S[v]) }) + '"></canvas><figcaption><span>' + h(v === "front" ? S.R : S.Lf) + "</span><b>" + h(S[v]) + "</b><span>" + h(v === "front" ? S.Lf : S.R) + "</span></figcaption></figure>"; }).join("") + '</div><p class="nl-key">' + h(S.feelKey) + "</p>");
     var say = W.length ? wordList(W) : '<p class="nl-norm">' + h(S.normal) + "</p>";
+    if (E.tab === "move") say = fig(say, true);
     return '<div class="nl-exam" id="nlExam">' + L.seg("nltab", TABS.map(function (t) { return [t, s(S[t])]; }), E.tab, s(S.exam)) + '<div class="nl-panel">' + b + (o.brief && E.tab !== "move" && E.tab !== "talk" ? "" : o.open || E.tab === "move" || E.tab === "talk" ? say : '<details class="nl-det"' + (E.det ? " open" : "") + '><summary data-act="nldet">' + h(S.words) + "</summary>" + say + "</details>") + "</div></div>";
   }
   function powerHtml(X) {
@@ -172,7 +179,7 @@
 
   /* ---------- list ---------- */
   var D = null, c = null, U = null, X0 = { stage: "late" };
-  function open(id) { L.withData("nll", s(S.title), ["lesion/cases.json"], function (d) { D = d.cases; if (!M()) return; if (id) start(id); else list(); }); }
+  function open(id) { L.withData("nll", s(S.title), ["lesion/cases.json"], function (d) { D = d.cases; if (!M()) return; REAL.load("real.json").then(function () { if (!host.isOpen()) return; if (id) start(id); else list(); }); }); }
   function list(focus) {
     L.screen({ view: "nll", title: s(S.title), again: list, back: function () { L.toLabs("lesion"); }, focus: focus, html: '<p class="ol-lede">' + h(S.intro) + '</p><button type="button" class="nl-make" data-act="nlmake">' + ART.thumb("deep") + '<span><b>' + h(S.make) + "</b><span>" + h(S.makeLine) + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button>" +
       L.caseList("lesion", D, { act: "nlcase", name: function (x, r) { return r ? I.t(PL[x.spot]) : s(S.patient, { n: D.indexOf(x) + 1 }); }, line: function (x) { return L.who(x) + ". " + I.t(x.hook); } }) });
@@ -193,9 +200,10 @@
   function start(id) { c = D.filter(function (x) { return x.id === id; })[0]; if (!c) return list(); U = { stage: c.stage || "late", done: false }; P = { level: "cortex", spot: null, side: "R" }; E = { tab: "talk", act: "rest", look: "C", lift: false, mode: "pin", X: null }; bedside(); }
   function n() { return D.indexOf(c) + 1; }
   function toList() { list('[data-act=nlcase][data-t="' + c.id + '"]'); }
+  function realOf() { return { id: c.id, spot: c.spot, mid: !!M().SPOTS[c.spot].mid, done: U.done }; }
   function bedside(focus) {
-    E.o = {}; var X = M().lesion(c.spot, c.side, U.stage);
-    L.screen({ view: "nlc", title: s(S.patient, { n: n() }), sub: L.who(c), again: bedside, focus: focus, backLabel: s("allCases"), back: toList, html: '<p class="ol-story">' + esc(I.t(c.story)) + "</p>" + examHtml(X) + '<button type="button" class="sp-btn pri sp-wide ol-go" data-act="nlgo">' + h(S.where) + "</button>" }); paint();
+    E.o = { real: realOf() }; var X = M().lesion(c.spot, c.side, U.stage);
+    L.screen({ view: "nlc", title: s(S.patient, { n: n() }), sub: L.who(c), again: bedside, focus: focus, backLabel: s("allCases"), back: toList, html: '<p class="ol-story">' + esc(I.t(c.story)) + "</p>" + examHtml(X, E.o) + '<button type="button" class="sp-btn pri sp-wide ol-go" data-act="nlgo">' + h(S.where) + "</button>" }); paint();
   }
   A.nlgo = function () { locate(); };
   function locate(focus) {
@@ -206,7 +214,7 @@
   A.nlmark = function () { if (!P.spot || U.done) return; U.done = true; U.guess = { spot: P.spot, side: P.side }; U.j = M().judge(U.guess, { spot: c.spot, side: c.side }); L.record("lesion", c.id, U.j.right); answer(); };
   function tick(ok, t) { return '<li class="' + (ok ? "ok" : "no") + '">' + ico(ok ? "check" : "close") + "<span>" + t + "</span></li>"; }
   function answer(focus) {
-    var m = M(), X = m.lesion(c.spot, c.side, U.stage), sp = m.SPOTS[c.spot], j = U.j, nx = L.nextOf(D, c.id), cmp = ""; E.o = { open: true };
+    var m = M(), X = m.lesion(c.spot, c.side, U.stage), sp = m.SPOTS[c.spot], j = U.j, nx = L.nextOf(D, c.id), cmp = ""; E.o = { open: true, real: realOf() };
     if (!j.right) {
       var a = words(m.lesion(U.guess.spot, U.guess.side, U.stage)), b = words(X), ta = a.map(function (w) { return w.t.en; }), tb = b.map(function (w) { return w.t.en; });
       var ex = a.filter(function (w) { return tb.indexOf(w.t.en) < 0; }), ms = b.filter(function (w) { return ta.indexOf(w.t.en) < 0; });
@@ -215,7 +223,7 @@
     var same = m.SPOTS[U.guess.spot].level === sp.level;
     L.screen({ view: "nla", title: s(S.patient, { n: n() }), sub: L.who(c), again: answer, focus: focus || "[data-focus]", backLabel: s("allCases"), back: toList, html: '<div class="nl-lab"><div class="nl-col">' +
       '<h2 class="nl-res ' + (j.right ? "ok" : "no") + '" tabindex="-1" data-focus="1">' + h(j.right ? S.all : S.some) + '</h2><ul class="nl-ticks">' + tick(j.level, j.level ? h(S.okLevel) : h(S.noLevel, { x: I.t(LV[sp.level]) })) + (j.sided ? tick(j.side, h(j.side ? S.okSide : S.noSide)) : tick(j.side, h(S.midSide))) + tick(j.spot, j.spot ? h(S.okPlace) : h(S.noPlace, { x: I.t(PL[c.spot]) })) + "</ul>" +
-      picture({ level: sp.level, side: c.side, truth: { spot: c.spot, side: c.side }, on: !j.right && same ? { spot: U.guess.spot, side: U.guess.side } : null }) + (!j.right && same ? '<p class="nl-key">' + h(S.legend) + "</p>" : "") + '</div><div class="nl-col">' +
+      REAL.html(picture({ level: sp.level, side: c.side, truth: { spot: c.spot, side: c.side }, on: !j.right && same ? { spot: U.guess.spot, side: U.guess.side } : null }) + (!j.right && same ? '<p class="nl-key">' + h(S.legend) + "</p>" : ""), { key: "lesion-scan", lab: "lesion", id: c.id, spot: c.spot, tab: "ct", side: sp.mid ? null : c.side, done: true, part: PART.ct }) + '</div><div class="nl-col">' +
       '<h3 class="nl-h3">' + h(S.whyH) + '</h3><p class="ol-p">' + esc(I.t(c.why)) + "</p>" + cmp + '<h3 class="nl-h3">' + h(S.trap) + '</h3><p class="ol-p">' + esc(I.t(c.trap)) + "</p>" + stageSeg(c.spot, U.stage) + examHtml(X, E.o) +
       '<div class="ol-btns">' + (nx ? '<button type="button" class="sp-btn pri" data-act="nlcase" data-t="' + nx.id + '">' + h("next") + "</button>" : "") + (c.lesson ? L.lessonBtn(c.lesson) : "") + '<button type="button" class="sp-btn sec" data-act="nlcase" data-t="' + c.id + '">' + h("again") + "</button></div>" + L.sources(c.sources) + "</div></div>" }); paint();
   }
