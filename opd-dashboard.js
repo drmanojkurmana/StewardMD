@@ -271,7 +271,7 @@
     var brand = esc(host.clinicName() || "OPD");
     // Detach the console's buttons (they carry the handlers) before the nav is rebuilt.
     var keep = {};
-    ["noshows", "opdScanBtn", "disp", "billing", "pharmacy", "dayclose", "tariffBtn", "rooms", "staff", "brand", "clinics"].forEach(function (id) { var b = document.getElementById(id); if (b) { keep[id] = b; if (b.parentNode) b.parentNode.removeChild(b); } });
+    ["noshows", "opdScanBtn", "disp", "billing", "pharmacy", "dayclose", "tariffBtn", "rooms", "staff", "brand", "clinics", "bugReport"].forEach(function (id) { var b = document.getElementById(id); if (b) { keep[id] = b; if (b.parentNode) b.parentNode.removeChild(b); } });
     nav.innerHTML = '<div class="dz-brand"><span class="mk" aria-hidden="true"></span><span><b>' + brand + '</b><small>WardSynQ OPD</small></span><button type="button" class="dz-iconbtn dz-close" data-dz-drawer="close" aria-label="Close menu">' + ms("close") + "</button></div>" +
       '<div class="dz-group"><span class="dz-glabel">Operations</span>' + navItem("overview", "space_dashboard", "Overview", "", S.view === "overview") + navItem("flow", "view_kanban", "Patient flow", "active", S.view === "flow") + navItem("rooms-view", "meeting_room", "Room queues", "") + "<span data-dz-slot=\"ops\"></span></div>" +
       '<div class="dz-group"><span class="dz-glabel">Clinical</span><span data-dz-slot="clin"></span></div>' +
@@ -290,6 +290,7 @@
       ["staff", "mgmt", "group", "Staff", ""],
       ["brand", "mgmt", "palette", "Branding", ""],
       ["clinics", "mgmt", "domain", "Clinics", ""],
+      ["bugReport", "mgmt", "bug_report", "Report a problem", ""],
     ];
     place.forEach(function (p) {
       var b = keep[p[0]]; if (!b) return;

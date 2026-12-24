@@ -285,7 +285,7 @@
   .opd-nav-brand{font-size:13px;font-weight:600;padding:0 10px 22px;display:flex;gap:8px;align-items:center}
   .opd-nav-brand .mk{width:23px;height:23px;background:var(--tl);-webkit-mask:url(/logo.png) center/contain no-repeat;mask:url(/logo.png) center/contain no-repeat;flex-shrink:0}
   .opd-nav-label{font-size:11px;color:var(--mut);letter-spacing:.7px;padding:16px 10px 7px;text-transform:uppercase}
-  .opd-sidebar button{display:flex;align-items:center;gap:9px;text-align:left;padding:11px 10px;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--ink-sec);border-radius:9px;box-shadow:none}
+  .opd-sidebar button{display:flex;align-items:center;gap:9px;text-align:left;padding:11px 10px;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--ink-sec);border-radius:9px;box-shadow:none;min-height:44px;box-sizing:border-box}
   .opd-sidebar button.opd-nav-current{background:#d8edbd;color:#283f24;font-weight:600}
   .opd-modern .opd-main{width:100%;max-width:1800px;padding:28px;min-width:0}
   .opd-modern .toolbar{margin:0 0 25px;gap:10px}
@@ -360,7 +360,7 @@
 <link rel="stylesheet" href="/opd-dashboard.css?v=3">
 <link rel="stylesheet" href="/ipad-hospital.css?v=ipm1">
 <script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script>
-<script src="/opd-dashboard.js?v=3"></script>
+<script src="/opd-dashboard.js?v=4"></script>
 <script src="/opd-pulse-model.js?v=2" defer></script>
 <script src="/opd-offline-desk.js?v=3" defer></script>
 <script src="/opd-live.js?v=1" defer></script>
@@ -542,7 +542,30 @@
    * never from the hostname, nor from a stored workplace, both of which misrouted personal clinics
    * (mode "native", e.g. SMD-6TEQZM) into the inpatient cashier that looks for admitted bed stays. */
   function isWardSynQHospital(){
-    return !!(st.who&&st.who.mode==="wardsynq"&&st.who.hospitalId&&st.who.hospitalId!=="manual");
+    /* whoami.hospitalId is empty for an owner or doctor account, so the hospital is the one whoami answered for. */
+    return !!(st.who&&st.who.mode==="wardsynq"&&st.orgId&&(st.who.orgId||st.who.hospitalId)===st.orgId);
+  }
+  /* Where the OPD consultation fee is collected: clinic-billing, for every hospital. The WardSynQ cashier
+   * (ward.js) reads /ward/charges only, so it never sees the q_orders fee; the two never bill the same fee. */
+  function opdFeesUrl(mrn,tid){
+    var u="/clinic-billing?orgId="+encodeURIComponent(st.orgId||st.hospital||"");
+    if(mrn) u+="&patientId="+encodeURIComponent(mrn);
+    if(tid) u+="&ticketId="+encodeURIComponent(tid);
+    return u;
+  }
+  function billingTarget(mrn,tid){
+    return isWardSynQHospital() ? "choice" : opdFeesUrl(mrn,tid);
+  }
+  function openBillingChoice(mrn,tid){
+    if(!isWardSynQHospital()){ location.href=opdFeesUrl(mrn,tid); return; }
+    open('<h3>Billing</h3>'+
+      '<p style="color:var(--mut);font-size:13px;margin:0 0 6px">OPD consultation fees are collected at the OPD fees desk. Ward and inpatient charges are collected at the hospital cashier.</p>'+
+      '<button class="btn" id="billChoiceFees" style="min-height:44px">OPD fees</button>'+
+      '<button class="ghost" id="billChoiceCashier" style="min-height:44px;width:100%;margin-top:10px">Hospital cashier</button>'+
+      '<div class="row2"><button class="cancel" id="billChoiceCancel" style="min-height:44px">Close</button></div>');
+    document.getElementById("billChoiceFees").onclick=function(){ location.href=opdFeesUrl(mrn,tid); };
+    document.getElementById("billChoiceCashier").onclick=function(){ close(); openWardSynqCashier(mrn||""); };
+    document.getElementById("billChoiceCancel").onclick=close;
   }
   function openWardSynqCashier(mrn){
     if(window.WARD&&window.WARD.open){ window.WARD.open({orgId:st.orgId,act:"cashier",mrn:mrn||"",returnToOpd:true}); return; }
@@ -639,8 +662,8 @@
     var nav=document.createElement("nav");nav.className="opd-sidebar";nav.setAttribute("aria-label","Clinic workspace");
     nav.innerHTML='<div class="opd-nav-brand"><span class="mk"></span>Clinic workspace</div><span class="opd-nav-label">Daily work</span><button type="button" class="opd-nav-current" id="opdHome"><span class="ms" aria-hidden="true">view_kanban</span>Patient flow</button>';
     layout.appendChild(nav);layout.appendChild(main);main.classList.add("opd-main");
-    var icons={billing:"receipt_long",pharmacy:"medication",noshows:"person_off",staff:"group",rooms:"meeting_room",tariffBtn:"inventory_2",disp:"desktop_windows",brand:"palette",clinics:"domain"};
-    ["billing","pharmacy","noshows","rooms","staff","tariffBtn","disp","brand","clinics"].forEach(function(id,i){
+    var icons={billing:"receipt_long",bugReport:"bug_report",pharmacy:"medication",noshows:"person_off",staff:"group",rooms:"meeting_room",tariffBtn:"inventory_2",disp:"desktop_windows",brand:"palette",clinics:"domain"};
+    ["billing","pharmacy","noshows","rooms","staff","tariffBtn","disp","brand","clinics","bugReport"].forEach(function(id,i){
       var b=document.getElementById(id);if(!b)return;
       if(i===3){var label=document.createElement("span");label.className="opd-nav-label";label.textContent="Manage clinic";nav.appendChild(label);}
       var icon=document.createElement("span");icon.className="ms";icon.setAttribute("aria-hidden","true");icon.textContent=icons[id];b.insertBefore(icon,b.firstChild);nav.appendChild(b);
@@ -799,6 +822,7 @@
         (st.orgId&&can("queue.view")?'<button class="ghost" id="noshows">No-shows</button>':'')+
         (st.orgId&&st.orgId!=="demo"&&can("analytics.view")?'<button class="ghost" id="dayclose">Close the day</button>':'')+
         '<button class="ghost" id="billing">Billing</button>'+
+        '<button class="ghost" id="bugReport">Report a problem</button>'+
         '<button class="ghost" id="pharmacy">Pharmacy</button>'+
         '<button class="ghost" id="ref">Refresh</button>'+
       '</div>'+
@@ -819,11 +843,10 @@
     var brd=document.getElementById("brand"); if(brd) brd.onclick=openBranding;
     var bll = document.getElementById("billing");
     if (bll) {
-      bll.onclick = function () {
-        if (isWardSynQHospital()) openWardSynqCashier();
-        else location.href = "/clinic-billing";
-      };
+      bll.onclick = function () { openBillingChoice(); };
     }
+    var bgr = document.getElementById("bugReport");
+    if (bgr) bgr.onclick = function(){ if (window.WSQ_BUG_REPORTER && window.WSQ_BUG_REPORTER.open) window.WSQ_BUG_REPORTER.open(); else toast("Bug reporter loading…"); };
     var phm = document.getElementById("pharmacy");
     if (phm) {
       phm.onclick = function () {
@@ -1197,7 +1220,7 @@
           var unbilledAmt = Number(btn.getAttribute("data-unbilled")) || 0;
           var ptName = btn.getAttribute("data-name") || "Patient";
           if (isWardSynQHospital()) {
-            openWardSynqCashier(mrn);
+            openBillingChoice(mrn, tid);
           } else if (unbilledAmt > 0) {
             openQuickPay(mrn, tid, ptName, unbilledAmt);
           } else {
@@ -2168,8 +2191,35 @@
             '<button class="btn" id="saveDefFee" style="margin:0;width:auto;padding:8px 14px;font-size:12.5px">Save Default Fee</button>' +
           '</div>' +
         '</div>' +
+        '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px">' +
+          '<div style="font-weight:700;font-size:13px;margin-bottom:4px"><label for="freeReviewDays">Free review within (days)</label></div>' +
+          '<div style="font-size:12px;color:var(--mut);margin-bottom:8px">A follow-up within this many days of a paid consultation costs nothing. Set 0 to turn it off.</div>' +
+          '<div style="display:flex;align-items:center;gap:8px">' +
+            '<input id="freeReviewDays" type="number" min="0" max="60" step="1" style="width:110px;margin:0;min-height:44px" value="0">' +
+            '<button class="btn" id="saveFreeReview" style="margin:0;width:auto;padding:8px 14px;font-size:12.5px;min-height:44px">Save</button>' +
+          '</div>' +
+          '<div id="freeReviewMsg" role="status" style="font-size:12px;color:var(--mut);margin-top:8px"></div>' +
+        '</div>' +
         '<div style="font-weight:700;font-size:13px;margin-bottom:8px">Doctor-Specific Consultation Fees</div>' +
         docRows;
+
+        var frInput = host.querySelector("#freeReviewDays"), frBtn = host.querySelector("#saveFreeReview"), frMsg = host.querySelector("#freeReviewMsg");
+        if (frInput && frBtn) {
+          api("org/free-review-settings?orgId=" + encodeURIComponent(st.orgId)).then(function(r){
+            if (r && r.ok && r.settings) frInput.value = r.settings.freeReviewDays;
+            else if (frMsg) frMsg.textContent = "Could not read the saved value.";
+          }, function(){ if (frMsg) frMsg.textContent = "Could not read the saved value."; });
+          frBtn.onclick = function(){
+            var val = Number(frInput.value);
+            if (!isFinite(val) || val !== Math.floor(val) || val < 0 || val > 60) { if (frMsg) frMsg.textContent = "Enter a whole number from 0 to 60."; frInput.focus(); return; }
+            frBtn.disabled = true; frBtn.textContent = "Saving…";
+            api("org/free-review-settings", { method: "POST", body: { orgId: st.orgId, settings: { freeReviewDays: val } } }).then(function(r){
+              frBtn.disabled = false; frBtn.textContent = "Save";
+              if (r && r.ok) { frInput.value = r.settings.freeReviewDays; if (frMsg) frMsg.textContent = "Saved."; toast("Free review window saved"); }
+              else if (frMsg) frMsg.textContent = (r && r.message) || "Could not save. Try again.";
+            }, function(){ frBtn.disabled = false; frBtn.textContent = "Save"; if (frMsg) frMsg.textContent = "Could not save. Try again."; });
+          };
+        }
 
         var sDef = host.querySelector("#saveDefFee");
         if (sDef) {
@@ -3232,7 +3282,8 @@
 })();
 </script>
 <footer style="text-align:center;padding:14px 16px calc(12px + env(safe-area-inset-bottom));color:#94a3b8;font:500 11px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif">&copy; 2026 StewardMD &middot; All rights reserved &middot; <a href="/copyright" style="color:#94a3b8">MAIKNOWLEDGE LLP</a></footer>
-<script src="/wardsynq/site/bug-reporter.js?v=4"></script>
+<script>window.WSQ_BUG_REPORTER_NO_FAB=true;</script>
+<script src="/wardsynq/site/bug-reporter.js?v=5"></script>
 <script src="/ward.js?v=ward75-recall-r7-scribe18-sid1-sid1-mkw1" defer></script>
 </body>
 </html>
