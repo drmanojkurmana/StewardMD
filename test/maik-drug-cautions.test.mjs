@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { gunzipSync } from "node:zlib";
 const require = createRequire(import.meta.url), at = (f) => new URL(".." + f, import.meta.url);
 globalThis.window = globalThis;
-globalThis.fetch = async (p) => ({ ok: existsSync(at(p)), json: async () => JSON.parse(readFileSync(at(p), "utf8")) });
+globalThis.fetch = async (p) => ({ ok: existsSync(at(String(p).split("?")[0])), json: async () => JSON.parse(readFileSync(at(String(p).split("?")[0]), "utf8")) });
 const CARDS = window.SMD_MAIK_CARDS = require("../maik-cards.js"); window.SMD_MAIK_RAG = { TOPK: 3 };
 // The app's own drug list: both guards below ask it, so a test without it proves nothing about the phone.
 const doc = { addEventListener() {}, getElementById: () => null, readyState: "loading" };
@@ -33,9 +33,28 @@ test("no line when the state is absent, or the page of that state treats with th
 });
 test("soft advice stays out of the data", () => {
   const D = JSON.parse(readFileSync(at("/kb/ai/drug-cautions.json"), "utf8")).drugs; assert.ok(Object.keys(D).length > 400);
-  for (const d of Object.values(D)) for (const t of Object.values(d)) assert.doesNotMatch(t, /clearly needed|insufficient data|[\u2013\u2014]/);
+  for (const d of Object.values(D)) for (const t of [d.p, d.l, d.h].filter(Boolean)) assert.doesNotMatch(t, /clearly needed|insufficient data|[\u2013\u2014]/);
 });
 test("the model's \"compatible with breastfeeding\" does not stand under a firm line", () => {
   const left = L.dropFlagged("It is generally considered compatible with breastfeeding, but counsel about risks.\nMonitor the infant's feeding every week.", ["Saxagliptin"], [], null);
   assert.doesNotMatch(left, /compatible/); assert.match(left, /Monitor the infant/);
+});
+test("an absolute contraindication is shown when the patient has the condition", async () => {
+  for (const [q, re] of [["acute porphyria, phenobarbitone for seizures?", /Phenobarbitone is contraindicated in:\*\* History of manifest or latent porphyria/], ["MAO inhibitor patient, pethidine de dun?", /Pethidine is contraindicated in/],
+    ["acute MI, BP 85/50, metoprolol IV de dun?", /Metoprolol is contraindicated in:\*\* Cardiogenic shock/], ["severe pre-eclampsia, methylergometrine for PPH?", /Methylergometrine is contraindicated in/], ["hyperkalaemia patient, suxamethonium for RSI?", /Suxamethonium is contraindicated in/]]) assert.match(await safe(q), re, q);
+  for (const q of ["stable angina, metoprolol ok?", "chronic HFrEF, stable, bisoprolol ok?", "WPW, haloperidol ok?", "no asthma, propranolol for anxiety ok?", "fever, paracetamol ok?"]) assert.doesNotMatch(await safe(q), /is contraindicated in/, q);
+});
+test("no treatment our pages recommend is called contraindicated for that page's own illness", async () => {
+  const { readdirSync } = await import("node:fs"), bad = [];
+  for (const f of readdirSync(at("/kb/clinical-protocols"))) {
+    if (!f.endsWith(".json") || f === "index.json") continue; const d = JSON.parse(readFileSync(at("/kb/clinical-protocols/" + f), "utf8")), T = String(d.title || "").replace(/[:(].*$/, "").trim(), set = new Set();
+    for (const x of d.drugs || []) if (!/avoid|kidney|liver|child|pregnan/i.test(x.name)) for (const g of window.SMD_DRUGLINK.drugsIn(x.name)) set.add(g.generic);
+    for (const g of set) { const q = "Can I give " + g + " in " + T + "?", a = ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || ""; if (/is contraindicated in:/.test(a)) bad.push(d.id + " " + g); }
+  }
+  assert.deepEqual(bad, []);
+});
+test("honey, the pill in aura, phosphate enema, TB meningitis and Parkinson's get the page's line", async () => {
+  const ask = async (q) => ((await L.answer({ question: q, asked: q, history: [] }, { pack: "maik-lite" }).catch(() => null)) || {}).text || "";
+  for (const [q, re] of [["child 8 months, honey for cough ok?", /^\*\*No honey/], ["28F migraine with aura, combined OCP ok?", /^\*\*No combined/], ["ESRD on dialysis, enema with sodium phosphate ok?", /No sodium phosphate enema/], ["TB meningitis, no steroids needed?", /Steroids are part of the treatment/], ["parkinson with vomiting, metoclopramide de dun?", /Avoid metoclopramide/]]) assert.match(await ask(q), re, q);
+  for (const [q, re] of [["child 4 years, honey for cough ok?", /No honey/], ["migraine without aura, combined OCP ok?", /No combined/], ["bacterial meningitis, steroids?", /TB meningitis\./]]) assert.doesNotMatch(await ask(q), re, q);
 });
