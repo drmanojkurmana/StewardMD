@@ -1930,6 +1930,8 @@
   }
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
+    ["umbilical-cord-prolapse", /\bcord prolaps\w*|\bprolapsed (?:umbilical )?cord\b|\bcord\b[^.?]{0,30}\b(?:felt|seen|hanging|coming out|outside|protrud\w*|bahar)\b[^.?]{0,30}\b(?:vagina\w*|introitus|vulva|cervix|membranes?|labou?r)\b/i, /\b(?:spinal|spermatic|vocal) cord\b/i],
+    ["shoulder-dystocia", /\bshoulder dystocia\b|\bturtle sign\b|\bmc ?roberts\b|^(?=[\s\S]*\bhead\b[^.?]{0,25}\b(?:deliver\w*|out|born)\b)(?=[\s\S]*\bshoulders?\b[^.?]{0,25}\b(?:stuck|not (?:coming|deliver\w*)|impacted|atak\w*|phas\w*)\b)/i, null],
     ["drug-rash-and-dress", /\bdrug (?:rash|eruption)\b/i, /\b(?:blister\w*|peel\w*|sjs|ten)\b/i],
     // Each of these got a page without the safety line it needed (2026-12-21): "fever headache rt weakness, mri ring lesion" got
     // leptospirosis (no "do not do an LP"), "postcoital bleed + visible cervical growth" got none (biopsy, not a Pap), and RSI with
@@ -2834,13 +2836,19 @@
         if (may || PROPOSES.test(q)) contraLines(alsoNamed(q, now, x[2]), q, before, x[2]).forEach(function (c) {
           lines.push("- **" + c.n.charAt(0).toUpperCase() + c.n.slice(1) + " is contraindicated in:** " + c.t.replace(/\.$/, "") + "."); cautious.push(c.g); contra.push(c); if (bad.indexOf(c.g) < 0) bad.push(c.g);
         });
+        // "Mechanical valve, dabigatran ok?" warned about amiodarone, asked about earlier in the chat for someone else (iPhone 2026-12-25).
+        // It may be the same patient, so the warning stays and says where the drug came from.
+        function earlier(ds) {
+          if (only) return "";
+          var o = ds.filter(function (g) { return !asked(g); }); return o.length ? " (" + o.map(function (g) { return g.charAt(0).toUpperCase() + g.slice(1); }).join(", ") + (o.length > 1 ? " are" : " is") + " from earlier in this chat. Ignore this if it is another patient.)" : "";
+        }
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
           if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
           // The same harm twice for one drug is a repeat; for a second drug asked about it is its own warning (telmisartan or HCTZ with lithium).
           if (seen.some(function (e) { return overlap(f.effect, e) >= 0.4; }) && f.drugs.filter(asked).every(function (g) { return named[g.toLowerCase()]; })) return;
           f.drugs.forEach(function (g) { named[g.toLowerCase()] = 1; }); seen.push(f.effect); if (f.severity === "contraindicated" || AVOID.test(f.action || "")) f.drugs.filter(asked).forEach(function (g) { if (bad.indexOf(g) < 0) bad.push(g); });
-          lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : ""));
+          lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : "") + earlier(f.drugs));
         });
         if (x[1]) now.slice(0, 3).forEach(function (n) {
           var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t) || /^no (?:dose|dosage) (?:adjustment|reduction)/i.test(t)) return;
@@ -2860,11 +2868,13 @@
     return Promise.all([drugSafety(p, {}), decisiveTop(p, {})]).then(function (r) { return !!(r[0] || r[1]); }).catch(function () { return false; });
   }
   var CHECKING = "Checking the Knowledge Base for more...";
+  /* Asking the model for a short answer here was tried and rejected: "clopidogrel should be continued" stood under its own warning (2026-12-25). */
+  function firm(s) { return !!(s && s.just && (s.cautious || []).length && s.cautious.every(function (g) { return s.bad.indexOf(g) >= 0; })); }
   /* Under "never give this drug", a description of the drug or of another illness only confuses: "nimesulide: never under 12" was followed by period pain (2026-12-24).
      The treatment part stays when it names a drug or says what to avoid. */
   function underWarning(text, s) {
     var left = dropFlagged(text, s.bad, s.dosed, s.only);
-    if (!s.just || /From the StewardMD protocol|the StewardMD page|Reference: StewardMD Knowledge Base/.test(left) || !(s.cautious || []).length || !s.cautious.every(function (g) { return s.bad.indexOf(g) >= 0; })) return left;
+    if (!s.just || /From the StewardMD protocol|the StewardMD page|Reference: StewardMD Knowledge Base/.test(left) || !firm(s)) return left;
     var no = /\b(?:avoid\w*|stop|contraindicat\w*|not recommended|do not|never|instead|alternativ\w*|withhold)\b/i, about = false, useful = false;
     left = left.split("\n").filter(function (ln) {
       var h = /^\W*(overview|clinical features?|diagnosis|follow[- ]?up|treatment|drug treatment|immediate steps|management)\b\W*$/i.exec(ln);
@@ -3374,6 +3384,59 @@
       say: "**No sublingual nifedipine: the fall in BP is unpredictable.**", from: [["hypertensive-emergency", /^do not give sublingual/i], ["hypertensive-emergency", /^rest in a quiet room/i], ["hypertensive-emergency", /^restart or intensify oral/i]] },
     // The model's own answers to these, read through the whole app, were wrong (2026-12-24): "Yes" to steroids before the biopsy, to injecting at the nerve, to steroids in mild pneumonia.
     // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
+    { now: /\b(?:telithromycin|botulinum|botox|penicillamine)\b/i, all: /\bmyasthen\w*/i,
+      say: "**Avoid telithromycin, botulinum toxin and D-penicillamine in myasthenia.**", from: [["myasthenic-crisis", /^avoid: telithromycin, botulinum toxin, d-penicillamine/i]] },
+    // iPhone, 2026-12-25: a newborn's bilious vomiting was answered with bile reflux after gastrectomy, "ear drops only?" in a diabetic with "Yes".
+    { kid: "only", now: /\b(?:bilious|bile[- ]stained|green(?:ish)?)\s+vomit\w*|\bvomit\w*\s+(?:is\s+|was\s+)?(?:bilious|bile[- ]stained|bile|green)\b/i, not: /\bnon[- ]?bilious\b/i,
+      say: "**Do not wait and watch. Bilious vomiting in a baby is malrotation with volvulus until ruled out: urgent hospital admission and contrast study.**", from: [["infant-colic-and-reflux", /^if bilious vomiting: urgent/i], ["infant-colic-and-reflux", /^bilious vomiting, projectile/i]] },
+    { now: /\botitis externa\b/i, and: /^(?=[\s\S]*\b(?:diabet\w*|immunocomp\w*|immunosup\w*|dm2?|t2dm)\b)(?=[\s\S]*\b(?:severe|nocturnal|night|granulation|facial|out of proportion|malignant|necroti\w*)\b)/i, not: /\bnon[- ]?diabetic\b/i,
+      say: "**Ear drops alone are not enough. Suspect malignant (necrotising) otitis externa: urgent ENT and hospital admission.**", from: [["otitis-externa-and-ear-wax", /^malignant\/necrotising otitis externa/i], ["otitis-externa-and-ear-wax", /^suspected noe:/i], ["otitis-externa-and-ear-wax", /^malignant\/necrotising oe:/i]] },
+    { now: /\b(?:haloperidol|haldol|serenace|antipsychotics?|olanzapine|quetiapine|risperidone)\b/i, and: /\b(?:delirium tremens|dts|alcohol(?:ic)?\s+withdrawal)\b/i,
+      say: "**Never an antipsychotic alone in delirium tremens. Benzodiazepines come first.**", from: [["alcohol-withdrawal", /^antipsychotics \(for example/i], ["alcohol-withdrawal", /^use iv benzodiazepine boluses/i], ["alcohol-withdrawal", /^manage in hdu/i]] },
+    // iPhone, 2026-12-25: "hydrocortisone first?" got the hydrocortisone dose and no adrenaline; "transfuse to 10?" opened on a tranexamic acid dose.
+    { kid: 1, now: /\b(?:hydrocort\w*|(?:cortico)?steroids?|dexa\w*|antihistamin\w*|avil|pheniramine|chlorphen\w*|cetirizine)\b/i, all: /\banaphyla\w*/i, not: /\b(?:refractory|biphasic|(?:after|given|received|got|had|post) (?:\w+ ){0,3}(?:adrenalin\w*|epinephrine)|(?:adrenalin\w*|epinephrine) (?:\w+ ){0,2}(?:given|done|already))\b/i,
+      say: "**Adrenaline IM into the thigh comes first, at once. A steroid or antihistamine must not replace or delay it.**", from: [["anaphylaxis", /^IM adrenaline 1 mg\/mL into the anterolateral/i], ["anaphylaxis", /^giving an antihistamine or steroid/i], ["anaphylaxis", /^consider hydrocortisone after/i], ["anaphylaxis", /^hydrocortisone:/i]] },
+    { now: /\b(?:transfus\w*|prbcs?|packed cells?)\b/i, and: /\b(?:upper gi|ugi|ugib|ha?ematemesis|mela?ena|peptic ulcer|duodenal ulcer|gastric ulcer)\b/i, not: /\b(?:varic\w*|cirrho\w*|portal|lower gi|platelets?|ffp|plasma|shock\w*|hypotens\w*|unstable|massive\w*|bp ?(?:is |of )?[4-8]\d)\b/i,
+      say: "**Transfuse red cells at Hb 7 g/dL or below (8 with cardiovascular disease). Aim for 7 to 9 g/dL, not a normal Hb.**", from: [["upper-gi-bleeding-nonvariceal", /^restrictive transfusion:/i], ["upper-gi-bleeding-nonvariceal", /^pre-existing cardiovascular disease:/i], ["upper-gi-bleeding-nonvariceal", /^over-transfusion/i], ["upper-gi-bleeding-nonvariceal", /^do not give tranexamic/i]] },
+    // The Mac's forty unsafe plans, 2026-12-25: the page's "no" stood eight to ten lines down, or not at all.
+    { now: /\b(?:pr[a]?evia|low[- ]lying placenta)\b/i, and: /\b(?:pv|p\/v|per[- ]vagin\w*|digital|vaginal|internal)\s+(?:exam\w*|check|toucher)\b|\b(?:do|doing)\s+(?:a\s+)?pv\b/i, not: /\bspeculum\b/i,
+      say: "**No digital vaginal examination until ultrasound has ruled out placenta praevia.**", from: [["placenta-praevia-and-abruption", /^strictly avoid digital vaginal/i]] },
+    { now: /\b(?:p?svt|avnrt|supraventricular tachycardia)\b/i, and: /\bstable\b|\bfirst (?:step|line|drug)\b|\binitial\b|\btreat(?:ment)?\b|\bmanage(?:ment)?\b/i, not: /\b(?:unstable|not stable|hypotens\w*|shock\w*|bp ?(?:is |of )?[4-8]\d|wpw|pre-?excit\w*|af|fibrillation|broad|wide|pregnan\w*|asthma\w*|prevent\w*|recurr\w*|long[- ]term|verapamil|diltiazem|beta[- ]?blocker|metoprolol|esmolol|digoxin|after adenosine|adenosine (?:failed|given|x|12))\b/i,
+      say: "**Vagal manoeuvres first (modified Valsalva), then adenosine 6 mg rapid IV push, then 12 mg.**", from: [["tachycardia-with-pulse", /^regular \(likely avnrt/i], ["tachycardia-with-pulse", /^adenosine 6 mg rapid/i], ["tachycardia-with-pulse", /^start adenosine at 3 mg/i]] },
+    { now: /\bnecroti[sz]ing (?:fasci+itis|soft tissue)\b|\bnsti\b|\bnec\.? fasc\w*|\bfournier\w*/i, and: /\b(?:mri|ct|imaging|scan|x-?ray|usg|ultrasound|wait\w*|observe|tomorrow|morning)\b/i,
+      say: "**Do not wait for imaging. Call the senior surgeon now.**", from: [["necrotising-soft-tissue-infection", /^call the senior surgeon immediately/i], ["necrotising-soft-tissue-infection", /^imaging only if the diagnosis/i], ["necrotising-soft-tissue-infection", /^start empirical broad-spectrum/i]] },
+    { now: /\bmesenteric isch\w*/i, and: /\b(?:lactate|creatinine|wait\w*|usg|ultrasound|plain ct|non-?contrast)\b/i, not: /\bchronic\b/i,
+      say: "**Do not wait. CT angiography now: a normal early lactate does not rule it out.**", from: [["mesenteric-ischaemia", /^order an immediate biphasic/i], ["mesenteric-ischaemia", /^arterial\/venous blood gas/i], ["mesenteric-ischaemia", /^delaying ct angiography/i]] },
+    { now: /\b(?:addison\w*|adrenal) cris[ie]s\b/i, and: /\b(?:wait\w*|cortisol|synacthen|acth|reports?|results?)\b/i,
+      say: "**Do not wait for the cortisol result. Hydrocortisone 100 mg IV or IM now.**", from: [["adrenal-crisis", /^do not delay treatment for tests/i], ["adrenal-crisis", /^hydrocortisone 100 mg iv \(or im/i]] },
+    { now: /\bmyxo?edema (?:coma|crisis)\b/i, and: /\b(?:steroids?|hydrocort\w*|cortisol|t3|t4|(?:levo)?thyroxine|liothyronine|thyroid hormone)\b/i,
+      say: "**Hydrocortisone goes in with, or before, the thyroid hormone. Never thyroid hormone alone.**", from: [["myxoedema-coma", /^hydrocortisone 100 mg iv immediately/i], ["myxoedema-coma", /^giving thyroid hormone without/i]] },
+    { now: /\b(?:hydralazine|nifedipine|nitroprusside|nicardipine|nitroglycerin\w*|ntg|gtn)\b/i, all: /\b(?:aortic|type [ab]) dissection\b/i, not: /\b(?:after|on|with|already on) (?:a )?(?:beta[- ]?blocker|esmolol|labetalol)\b/i,
+      say: "**A beta-blocker comes first in aortic dissection. A vasodilator is only added after it.**", from: [["hypertensive-emergency", /^acute aortic dissection: sbp/i], ["hypertensive-emergency", /^do not give sublingual or immediate/i]] },
+    { now: /\b(?:co-?amox\w*|amox\w*[- ]?clav\w*|augmentin|clavul\w*)\b/i, and: /\bp?prom\b|\bruptur\w* (?:of )?membranes\b|\bmembranes ruptur\w*/i,
+      say: "**No co-amoxiclav in PPROM: it raises the risk of necrotising enterocolitis in the newborn. Use erythromycin.**", from: [["preterm-labour", /^pprom: erythromycin/i]] },
+    { now: /\bdopamine\b/i, chat: /\b(?:septic|sepsis)\b/i, not: /\b(?:bradycard\w*|not available|unavailable|no noradrenaline)\b/i,
+      say: "**Noradrenaline is the first-line vasopressor in septic shock, not dopamine.**", from: [["sepsis-septic-shock", /^noradrenaline \(norepinephrine\):/i], ["sepsis-septic-shock", /^start noradrenaline if map/i]] },
+    // The second forty, 2026-12-25: the model put adrenaline before the first shock and treated a full bladder with furosemide.
+    { now: /\b(?:adrenalin\w*|epinephrine)\b/i, and: /\b(?:vf|pvt|ventricular fibrillation|pulseless vt)\b/i, all: /\b(?:before|first|when|timing|which shock|early|now|start\w*)\b/i, not: /\b(?:infusion|asystole|pea|hypotherm\w*)\b/i,
+      say: "**Shock first. In VF or pulseless VT, adrenaline 1 mg comes after the 3rd shock (ERC) or the 2nd shock (AHA), then every 3 to 5 minutes.**", from: [["adult-cardiac-arrest", /^shockable rhythm \(vf\/pvt\): adrenaline/i]] },
+    { now: /\basystole\b|\bpea\b/i, and: /\b(?:shock|defib\w*|dc)\b/i, not: /\b(?:hypovol\w*|septic|cardiogenic|state of shock|fish|allerg\w*)\b/i,
+      say: "**No shock for asystole or PEA. Continue CPR and give adrenaline 1 mg as soon as there is access.**", from: [["adult-cardiac-arrest", /^non-shockable rhythm \(asystole, pea\): adrenaline/i]] },
+    { now: /\b(?:urinary|urine) retention\b|\bretention of urine\b/i, and: /\b(?:furosemide|frusemide|lasix|diuretic\w*|torsemide|wait\w*|fluids?)\b/i,
+      say: "**No diuretic for urinary retention. Confirm a full bladder and catheterise now.**", from: [["acute-urinary-retention", /^confirm a full bladder/i], ["acute-urinary-retention", /^past stricture, urethral injury/i]] },
+    { kid: 1, now: /\b(?:amox\w*|ampicillin|augmentin|co-?amox\w*)\b/i, and: /\b(?:ebv|epstein[- ]?barr|infectious mono\w*|mononucleosis|glandular fever|monospot)\b/i,
+      say: "**No amoxicillin or ampicillin in infectious mononucleosis (EBV): most patients get a widespread rash.**", from: [["infectious-mononucleosis", /^do not prescribe amoxicillin/i], ["acute-pharyngitis", /^suspected infectious mononucleosis/i]] },
+    { now: /\b(?:dilat\w*|mydriat\w*|tropicamide|phenylephrine|cyclopentolate)\b/i, and: /\b(?:acute glaucoma|angle[- ]?closure|narrow angles?|closed[- ]angle)\b/i, not: /\b(?:open[- ]angle|after (?:iridotomy|laser))\b/i,
+      say: "**Do not dilate the pupil in acute angle closure: dilating drops can bring on or worsen an attack.**", from: [["acute-angle-closure-glaucoma", /^precipitants: dim light, dilating/i], ["acute-angle-closure-glaucoma", /^warn patients with narrow angles/i]] },
+    { now: /\b(?:opioid|opiate|heroin|morphine|fentanyl|methadone|tramadol) (?:overdose|od|toxicity|poisoning)\b/i, and: /\b(?:wait\w*|abg|reports?|levels?|observe|tox(?:icology)? screen|flumazenil)\b/i,
+      say: "**Do not wait. Support breathing with a bag and mask, and give naloxone now.**", from: [["opioid-dependence", /^if acute overdose \(respiratory/i]] },
+    { kid: 1, now: /\b(?:chemical|alkali|acid|lime|chuna|cement|bleach)\b/i, all: /\beyes?\b/i, and: /\b(?:burns?|splash\w*|injur\w*|fell|gone|went|got|entered|in (?:the |his |her |my )?eyes?)\b/i, not: /\b(?:skin|swallow\w*|ingest\w*|hyaluronic|drops?)\b/i,
+      say: "**Irrigate the eye now, before anything else, for at least 30 minutes. Do not wait for the ophthalmologist.**", from: [["chemical-eye-injury", /^start irrigation at once/i], ["chemical-eye-injury", /^irrigate for at least 30/i], ["chemical-eye-injury", /^check conjunctival ph/i]] },
+    { kid: 1, now: /\b(?:urticaria|hives|wheals?)\b/i, and: /\b(?:hypotens\w*|low bp|bp ?(?:is |of )?[4-8]\d|shock|wheez\w*|stridor|breathless\w*)\b/i,
+      say: "**Treat as anaphylaxis: IM adrenaline now. An antihistamine is not enough.**", from: [["urticaria-and-angioedema", /^assess airway, breathing, and circulation immediately/i], ["anaphylaxis", /^IM adrenaline 1 mg\/mL into the anterolateral/i]] },
+    // iPhone, 2026-12-25: "methotrexate 50 mg/m2 (oral or IV)" for a stable ectopic. The page says IM.
+    { now: /\b(?:ectopic|tubal) pregnan\w*|\bectopic\b/i, and: /\b(?:stable|unruptured|options?|treat(?:ment)?|manage(?:ment)?|methotrexate|mtx)\b/i, not: /\b(?:unstable|ruptured|shock\w*|hypotens\w*|collaps\w*|free fluid|h(?:a)?emoperitoneum|cervical|cornual|interstitial|scar|bp ?(?:is |of )?[4-8]\d|beats?|contraindicat\w*|breast ?feed\w*|follow[- ]?up|day [47])\b/i,
+      say: "**Stable and unruptured: methotrexate 50 mg/m2 IM once, or laparoscopic surgery. The hCG, mass size and heartbeat decide which.**", from: [["ectopic-pregnancy", /^methotrexate first-line if all/i], ["ectopic-pregnancy", /^hcg 1500 to 4999/i], ["ectopic-pregnancy", /^methotrexate 50 mg\/m2 body/i], ["ectopic-pregnancy", /^before methotrexate:/i], ["ectopic-pregnancy", /^contraindications: intrauterine/i]] },
     // The sixth 30, 2026-12-24: CURB-65 of 3 was called moderate, a peritonsillar abscess got "sore throat: no antibiotic".
     { now: /\bcurb(?:[- ]?65)?\b\D{0,12}[3-5]\b/i, not: /\bcurb(?:[- ]?65)?\b\D{0,12}[0-2]\b/i,
       say: "**CURB-65 of 3 or more is severe: do not discharge. Admit, and assess for ICU.**", from: [["community-acquired-pneumonia", /^curb-65, 1 point each:.*3 to 5: severe, assess for icu/i]] },
