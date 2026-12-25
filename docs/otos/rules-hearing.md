@@ -283,16 +283,19 @@ Pathway: sound in stimulus ear -> cochlea -> CN VIII -> cochlear nucleus -> supe
 
 ## Testing a real patient with a phone and headphones (otos-hearcheck.js)
 
-### H34. Setting zero (biological calibration)
-- Phone and headphone loudness is not calibrated, so a listener aged 18 to 35 with normal hearing takes the test first, on the same phone, headphones and volume. Their threshold at each tone becomes 0 dB. Up to three listeners are averaged. Zero is measured in the listener's right ear and used for both sides, so a left and right earbud that differ in loudness add an error.
-- The volume is reproduced by counting button presses from zero. The app cannot read the volume, so a changed volume gives a wrong result.
-- **Source:** Masalski et al. 2014 (https://doi.org/10.2196/jmir.2798) and 2016 (https://doi.org/10.2196/jmir.4987).
+### H34. Setting zero
+- **AirPods and EarPods on an iPhone or iPad:** no listener. Zero comes from Apple's ResearchKit tables for each model: dBFS for 0 dB HL = RETSPL - (dB SPL of a -30 dBFS tone at full volume + change at half volume + 30). AirPods 1 use the AirPods 2 numbers. ResearchKit repeats one RETSPL set for AirPods 1, AirPods 4 and Pro 3, and one sensitivity set for Pro 2 and AirPods 4, so those models are less certain.
+- The volume is always half (8 presses of 16) and never changes. The app cannot read it, so when both ears come out raised alike (each average 20 dB or worse, within 10 dB of each other) the result first asks for a volume check.
+- **Any other headphones, and all headphones on Android:** a listener aged 18 to 35 with normal hearing takes the test first; their threshold becomes 0 dB. Up to three listeners are averaged. Zero is measured in the right ear and used for both. A setup may ask for one volume change at the most, then it either works or says the headphones cannot be used.
+- **Sources:** ResearchKit, BSD licence, https://github.com/ResearchKit/ResearchKit (ORKdBHLToneAudiometryAudioGenerator.m and its tables). Masalski et al. 2014 (https://doi.org/10.2196/jmir.2798) and 2016 (https://doi.org/10.2196/jmir.4987).
 
-### H35. Loudness limit
-- No tone is offered above 80 dB HL or above 3 dB below digital full scale. A tone not heard at the limit is plotted "not heard" at that level. The 80 dB limit is an app choice, not a guideline value. A setup that cannot reach 50 dB HL at 500 to 4000 Hz is refused with a higher volume count.
+### H35. Loudness limits
+- No tone is offered above 80 dB HL or above 3 dB below digital full scale, and none is more than 20 dB louder than the one before it at that pitch. Apple models at half volume reach 60 to 75 dB HL. A tone not heard at the limit is plotted "not heard" at that level. The softest tone is 10 dB HL, so 10 means 10 or better.
 
-### H36. Reliability
-- About one presentation in six is silent. Taps on a third or more of the silent ones, a 1000 Hz repeat that differs by more than 5 dB (BSA 2018), or a threshold that will not settle marks the test for repeating. The one third cut-off is an app choice.
+### H36. The search, its length and reliability
+- 1000, 2000, 4000 and 500 Hz in each ear, right first. 1000 Hz is repeated in the first ear only (BSA 2018). 8000 Hz is added where 4000 Hz is 25 dB or worse. 250 Hz is not tested: room noise makes it unreliable on a screen.
+- Each threshold is found by a Bayesian search (every answer updates the likeliest level) and reported as the 5 dB step heard at least half the time (BSA 2018). It is not the BSA staircase. In simulation both ears take about 4 minutes; 98% of points fall within 5 dB for an average listener and 90% for a poor one. This is simulation, not a trial on patients.
+- About one presentation in eight is silent. Taps on a third or more of those, a 1000 Hz repeat that differs by more than 10 dB, or a threshold that will not settle marks the test for repeating. BSA asks for 5 dB at the repeat; the shorter search has more scatter. These cut-offs are app choices.
 
 ### H37. When to refer
 - Sudden loss (over 3 days or less) in the past 30 days: seen by ENT or an emergency department within 24 hours (NICE NG98, 1.1.2).

@@ -20,10 +20,10 @@
   `node tools/tokos-learn-index.mjs otos/learn`. `otos/decks/mcq/`: built with `tools/otos-build-mcq.mjs`.
 
 ## The labs
-- **Test a patient** (`otos-hearcheck.js`, logic in `otos-models/hearcheck.js`): a real air-conduction screening test with any
-  headphones. Zero is set by a normal-hearing listener (localStorage `smd_otos_phones`); patient results are never stored. Off
-  switch for this test alone: `smd_otos_check="0"`. NOT validated against an audiometer yet. Rules H34 to H38. sound.js sets the
-  iOS audio session to "ambient" on every touch, so the test sets "playback" again before each tone.
+- **Test a patient** (`otos-hearcheck.js`, logic in `otos-models/hearcheck.js`): a real air-conduction screening test, about 4 minutes.
+  AirPods and EarPods on an iPhone use ResearchKit loudness tables at half volume, with no listener. Other headphones, and all on Android, need one
+  listener with normal hearing once, with at most one volume change. Redone 2026-12-25 after the owner hit an endless louder/quieter volume loop:
+  never add a second volume instruction. Not checked against a clinic audiometer. Rules H34 to H38 in `docs/otos/rules-hearing.md`. Off: `smd_otos_check="0"`.
 - **The shared patient** (`specialty-patient.mjs`, used by Otós and Neûron): made-up people from MakeHuman (CC0) with painted faces,
   made by `tools/patient/`. State is plain numbers, right and left always the patient's. `studio()` draws several canvases from one
   WebGL context. The files (`patient/*-1.glb`) are NOT in the app bundle: upload them with Actions > App media upload, only = patient,
