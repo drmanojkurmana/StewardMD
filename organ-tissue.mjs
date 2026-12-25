@@ -6,4 +6,5 @@ import { detailTile } from './otos-larynx.mjs';
 import { dress, recipe, material } from './tissue-core.mjs';
 export { recipe };
 let tile = null;
-export function tissueMaterial(key, opts = {}) { return dress(THREE, new THREE.MeshPhysicalMaterial({ color: 0xffffff, side: THREE.DoubleSide, ...material(key) }), key, tile || (tile = detailTile()), opts); }
+const plainTile = () => { const t = detailTile(); t.anisotropy = 1; return t; }; // seen square on nearly everywhere: sharper sampling cost much and showed nothing
+export function tissueMaterial(key, opts = {}) { return dress(THREE, new THREE.MeshPhysicalMaterial({ color: 0xffffff, side: THREE.DoubleSide, ...material(key), ...(opts.far ? { clearcoat: 0 } : {}) }), key, tile || (tile = plainTile()), opts); }

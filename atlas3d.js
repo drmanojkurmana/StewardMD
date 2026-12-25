@@ -763,13 +763,11 @@
       " vFib = vec4(dot(aPos, e1) * 100.0, dot(aPos, e2) * 100.0, dot(aPos, ax) * 100.0, -9.0);",
       "#endif",
       " gl_Position ="].join("\n"));
-    var long = "d = tri(p, n, 0.105), f = tri(p, n, 0.37), e = tri(p, n, 1.10);", skin = core.SKIN.replace(long, "d = mot(p), f = tri(p, n, 0.37), e = f; if (uFine > 0.5) e = tri(p, n, 1.10);");
+    var long = "e = tri1(p, n, 1.10);", skin = core.SKIN.replace(long, "e = f; if (uFine > 0.5) e = tri1(p, n, 1.10);");
     if (skin === core.SKIN) throw new Error("the tissue recipe has changed");
     var a = FS.indexOf(" vec3 L = normalize"), b = FS.indexOf(" c = mix(c, uSel");
     var fs = "#extension GL_OES_standard_derivatives : enable\n" + def + "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n" + FS.slice(FS.indexOf("varying"), a).replace("void main(){", head + [
       "uniform sampler2D uShade; uniform vec4 uView; uniform vec3 uAo; uniform float uLow, uTendon, uFine;",
-      // broad mottling, without a picture
-      "vec3 mot(vec3 q) { float a = sin(q.x * 0.83 + 1.7 * sin(q.y * 0.57)) * sin(q.y * 0.71 + 1.3 * sin(q.z * 0.63)), b = sin(q.z * 0.91 + 1.5 * sin(q.x * 0.49)) * sin(q.y * 1.13 + 0.7); return vec3(0.0, 0.5 + 0.26 * a + 0.14 * b, 0.5 + 0.3 * b); }",
       "varying vec3 vPick;",
       "void main(){"].join("\n")) + [
       " uA = uA_; uB = uB_; if (vPart.a > 0.5) { vec3 q = pow(vPart.rgb, vec3(2.2)); uA = q * 0.62; uB = q * 1.42; }",

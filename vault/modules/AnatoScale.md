@@ -24,3 +24,4 @@ The rainbow organs and the chalk-and-wig body are gone. Every organ and the whol
 - **Glass shell:** skull, teeth, ribs, sternum, costal cartilage, diaphragm. They throw no shade on what lies inside (`shell=` in `bake`).
 - **Packs not yet on the media host:** in the app `fetchPackBytes` tries media.stewardmd.in, the bundle, then stewardmd.in. Upload the ten `glb-*` files to the media bucket under `atlas/anatoscale/` after a deploy so they come from the nearer host.
 - Midline parts (aorta, venae cavae, valves) have side `M`; before they were labelled "Left aorta", "Right inferior vena cava".
+- **Cost:** the heart and the body redraw all the time, so the shader counts. Heart 122 ms a frame before the rebuild, 564 with the first tissue shader, 250 now; body 162, 545, 312 (software renderer). Picture reads per dot went from up to 15 to 6; the whole body has no gloss layer (`far`). Not yet measured on a phone.

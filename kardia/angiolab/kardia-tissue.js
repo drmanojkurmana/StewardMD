@@ -8,7 +8,7 @@ import { dress, detailCanvas, material, readLight, litArray } from "../../tissue
 const T = { Color: L.s, Vector4: function (x, y, z, w) { return [x, y, z, w]; } };
 const KIND = { lv: "heart", rv: "heart", la: "atrium", ra: "atrium", aorta: "artery", pulmonary_trunk: "pulmArtery", pulmonary_arteries: "pulmArtery", pulmonary_veins: "artery", svc: "vein", ivc: "vein" };
 let tile = null;
-function tileOf() { if (!tile) { tile = new L.it(detailCanvas()); tile.wrapS = tile.wrapT = 1000; tile.anisotropy = 4; tile.needsUpdate = true; } return tile; }
+function tileOf() { if (!tile) { tile = new L.it(detailCanvas()); tile.wrapS = tile.wrapT = 1000; tile.needsUpdate = true; } return tile; }
 function wear(mesh, D) {
   const g = mesh.geometry, n = g.attributes.position.count, m = D.meshes.get(mesh.name + ":" + n), kind = KIND[mesh.name]; if (!m) return;
   if (!g.attributes.lit) g.setAttribute("lit", new g.index.constructor(litArray(D.bytes(m[1], n * 3)), 4));

@@ -16,7 +16,7 @@ let tile = null, ARRAY = null; // the lab's own attribute class, taken from its 
 function tileOf() {
   if (tile) return tile;
   const c = detailCanvas(), d = c.getContext("2d").getImageData(0, 0, c.width, c.height); tile = new DATATEX(new Uint8Array(d.data.buffer), c.width, c.height);
-  tile.wrapS = tile.wrapT = 1000; tile.magFilter = 1006; tile.minFilter = 1008; tile.generateMipmaps = true; tile.anisotropy = 4; tile.needsUpdate = true; return tile;
+  tile.wrapS = tile.wrapT = 1000; tile.magFilter = 1006; tile.minFilter = 1008; tile.generateMipmaps = true; tile.needsUpdate = true; return tile;
 }
 const lit = (rgb) => new ARRAY(litArray(rgb), 4);
 

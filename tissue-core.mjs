@@ -65,15 +65,18 @@ varying vec4 vFib;
 #endif
  uniform vec3 uA, uB, uVeinC, uTeach; uniform vec4 uP, uQ; uniform float uUnit, uTeachK; varying vec3 vRest, vRestN; varying vec4 vLitC; float gH, gFat;
 ${TRI}
+// fine grain from one side only, broad mottling without a picture: a third of the picture reads, which were most of a frame
+vec3 tri1(vec3 p, vec3 n, float k) { vec3 a = abs(n); vec2 u = a.x > a.y && a.x > a.z ? p.yz : a.y > a.z ? p.xz + 0.37 : p.xy + 0.71; return texture2D(uTile, u * k).rgb; }
+vec3 mot(vec3 q) { float a = sin(q.x * 0.83 + 1.7 * sin(q.y * 0.57)) * sin(q.y * 0.71 + 1.3 * sin(q.z * 0.63)), b = sin(q.z * 0.91 + 1.5 * sin(q.x * 0.49)) * sin(q.y * 1.13 + 0.7); return vec3(0.0, 0.5 + 0.26 * a + 0.14 * b, 0.5 + 0.3 * b); }
 vec2 cell3(vec3 p) { vec3 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) { vec3 g = vec3(float(x), float(y), float(z)), q = i + g; vec3 o = fract(sin(vec3(dot(q, vec3(127.1, 311.7, 74.7)), dot(q, vec3(269.5, 183.3, 246.1)), dot(q, vec3(113.5, 271.9, 124.6)))) * 43758.5453); float d = length(g + 0.15 + 0.7 * o - f); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return vec2(a, b - a); }`;
 // uP: vessels, lobule size, lobule strength, streaks. uQ: fat, roughness, coat, relief.
 export const SKIN = /* glsl */`
-{ vec3 p = vRest * uUnit, n = normalize(vRestN), d = tri(p, n, 0.105), f = tri(p, n, 0.37), e = tri(p, n, 1.10); float ao = vLitC.r, cv = vLitC.b * 2.0 - 1.0, m = smoothstep(0.26, 0.74, d.g * 0.55 + f.g * 0.45); vec3 c = mix(uA, uB, m); gH = f.b * 0.30 + e.b * 0.12;
+{ vec3 p = vRest * uUnit, n = normalize(vRestN), d = mot(p), f = tri(p, n, 0.37), e = tri1(p, n, 1.10); float ao = vLitC.r, cv = vLitC.b * 2.0 - 1.0, m = smoothstep(0.26, 0.74, d.g * 0.55 + f.g * 0.45); vec3 c = mix(uA, uB, m); gH = f.b * 0.30 + e.b * 0.12;
 #ifdef FIBRES
   vec2 fq = vec2(vFib.x + 0.7 * vFib.y, vFib.y - 0.6 * vFib.x); vec3 s1 = texture2D(uTile, vec2(fq.x * 0.30, vFib.z * 0.0165)).rgb * 0.55 + texture2D(uTile, vec2(fq.y * 0.30 + 0.37, vFib.z * 0.0144)).rgb * 0.45, s2_ = texture2D(uTile, vec2(fq.x * 0.85, vFib.z * 0.0468)).rgb * 0.55 + texture2D(uTile, vec2(fq.y * 0.85 + 0.37, vFib.z * 0.0408)).rgb * 0.45; float g_ = s1.b * 0.55 + s2_.b * 0.45, tn = smoothstep(0.34, 0.66, vLitC.g + (g_ - 0.5) * 0.62);
   vec3 red = mix(vec3(0.075, 0.005, 0.006), vec3(0.215, 0.026, 0.021), smoothstep(0.34, 0.66, s1.g * 0.45 + s2_.g * 0.55)) * (0.84 + 0.32 * vLitC.a); red = mix(red, vec3(0.34, 0.085, 0.062), 0.50 * smoothstep(0.50, 0.72, g_)); red = mix(red, vec3(0.46, 0.24, 0.19), 0.14 * smoothstep(0.55, 0.80, f.g)); c = mix(red, mix(vec3(0.40, 0.30, 0.205), vec3(0.69, 0.605, 0.48), smoothstep(0.32, 0.66, g_)), tn); gH = (s1.b * 0.35 + s2_.b * 0.26) * (1.0 - 0.35 * tn);
 #else
-  if (uP.w > 0.0) { vec3 ax = normalize(vec3(0.55, -0.72, 0.42) + 0.35 * (d - 0.5)), q = p - ax * dot(p, ax) * 0.93; float s = tri(q, n, 0.62).g * 0.5 + tri(q, n, 1.5).g * 0.5; c *= 1.0 + uP.w * 0.9 * (s - 0.5); gH += (s - 0.5) * uP.w * 0.8; }
+  if (uP.w > 0.0) { vec3 ax = normalize(vec3(0.55, -0.72, 0.42) + 0.35 * (d - 0.5)), q = p - ax * dot(p, ax) * 0.93; float s = tri1(q, n, 0.62).g * 0.5 + tri1(q, n, 1.5).g * 0.5; c *= 1.0 + uP.w * 0.9 * (s - 0.5); gH += (s - 0.5) * uP.w * 0.8; }
 #endif
   if (uP.z > 0.0 && uP.y > 0.0) { vec3 w = p * uP.y + (d - 0.5) * 0.9; vec2 k = cell3(w); float px = fwidth(w.x) + fwidth(w.y) + fwidth(w.z), on = 1.0 - smoothstep(0.5, 1.5, px), line = 1.0 - smoothstep(0.02, 0.16, k.y); c = mix(c, uVeinC, line * uP.z * 0.55 * on); c *= 1.0 + uP.z * 0.30 * (k.x - 0.45) * on; gH += (smoothstep(0.0, 0.45, k.y) - 0.5) * uP.z * 1.1 * on; }
   float v1 = f.r * smoothstep(0.30, 0.62, d.g), v2 = e.r * smoothstep(0.35, 0.65, f.g) * 0.7, v0 = d.r; c = mix(c, uVeinC, clamp((v1 * 0.8 + v2 * 0.6 + v0 * 0.45) * uP.x, 0.0, 0.85));

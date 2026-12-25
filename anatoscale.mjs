@@ -1571,7 +1571,7 @@ function createRuntime() {
         ? buildRegionColors(origColors, dotHex)
         : null;
 
-      const stdMat = living ? tissueMaterial(node.key, { teach: dotHex, fibres: !!node.fib }) : new THREE.MeshStandardMaterial({
+      const stdMat = living ? tissueMaterial(node.key, { teach: dotHex, fibres: !!node.fib, far: state.mode === "whole" }) : new THREE.MeshStandardMaterial({
         vertexColors: true,
         roughness: node.key === "skeleton" || node.key === "skull" || node.key === "teeth" ? 0.58 : (node.key === "heart" || node.key === "aorta" || node.key === "coronaryArteries" ? 0.38 : 0.48),
         metalness: 0.06,
