@@ -164,6 +164,7 @@
     sknx: ["SknX AI", [["target", "A skin lesion", "photographed in the OPD."], ["eye", "SknX AI gives a second look.", ""], ["check", "You decide on the biopsy.", ""]]],
     ophthalmos: ["Ophthalmós", [["eye", "Fundus, OCT, slit lamp, fields.", "Every eye image."], ["book", "Learned on real images,", "with every sign named."], ["check", "Then grade the next one", "yourself."]]],
     tokos: ["Tokós", [["ctg", "CTG and O&G,", "learned by doing."], ["baby", "Baseline, variability,", "decelerations, the category."], ["check", "On real patterns,", "before the labour room asks you."]]],
+    psyche: ["Psychē", [["target", "An agitated patient:", "what to do first."], ["pill", "Blood tests and depots,", "on the right day."], ["check", "Tests to do on the phone.", ""]]],
     neuron: ["Neûron", [["target", "Cut a pathway,", "watch the signs."], ["eye", "Examine the patient,", "mark the lesion."], ["check", "Neurology learned by doing.", ""]]],
     otos: ["Otós", [["target", "Hearing, balance,", "the ear and the larynx."], ["eye", "Test, steer the scope,", "read the eye movements."], ["check", "ENT learned by doing.", ""]]],
     narke: ["Anaesthetica", [["lungs", "Ventilation, drugs and blocks.", ""], ["wave", "Set a ventilator,", "watch the pressures change."], ["check", "Anaesthesia learned by doing.", ""]]],
