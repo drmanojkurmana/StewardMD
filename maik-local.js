@@ -2153,8 +2153,8 @@
   }
   /** How close each page is: its name and summary or how to recognise it, plus half of its closest typed case (scripts/maik-proto-cases.txt). The cases brought the
    *  right page to the top for 68 of 100 questions that give only findings, against 59, and changed nothing for stated plans (2026-12-25). */
-  /* asked (page id to how close its two closest messages are, scripts/maik-page-cases.txt): with it the right page came first for 218 of 259 questions about a
-   * patient, against 179 (2026-12-25). Only sectionAnswer passes it: stated plans were scored without. */
+  /* asked (page id to how close its three closest messages are, scripts/maik-page-cases.txt): with it the right page came first for 403 of 459 questions about a
+   * patient (2026-12-25). Only sectionAnswer passes it: stated plans were scored without. */
   function pageSims(N, qv, asked) {
     var out = {}, typed = {}, qn = 0, k, n, id; for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
     for (n = 0; n < N.ids.length; n++) {
@@ -2162,7 +2162,7 @@
       for (k = 0; k < N.d; k++) { w = N.v[n * N.d + k]; dot += w * qv[k]; dn += w * w; }
       dot /= Math.sqrt(dn * qn) || 1; if (!(to[id] >= dot)) to[id] = dot;
     }
-    for (id in out) { k = typed[id.replace(/-(?:india|international)$/, "")]; out[id] += asked ? 2 * Math.max(asked[id] || 0, k || 0) : 0.5 * (k === undefined ? 0.45 : k); }
+    for (id in out) { k = typed[id.replace(/-(?:india|international)$/, "")]; out[id] += asked ? 3 * Math.max(asked[id] || 0, k || 0) : 0.5 * (k === undefined ? 0.45 : k); }
     return out;
   }
   function near(q) {
@@ -4515,7 +4515,7 @@
     var kid = isChildQ(q) || BABY.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|yo?|y)\b/i.test(q);
     return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols(), T.load(), T.load("maik-page-vec")]).then(function (x) {
       if (!x[0] || !x[1] || !x[3]) return null;
-      var asked = null; if (x[4]) { asked = {}; T.lineSims(x[4], x[0]).forEach(function (p) { var s = p.s.sort(function (a, b) { return b - a; }); asked[p.id] = (s[0] + (s.length > 1 ? s[1] : s[0])) / 2; }); }
+      var asked = null; if (x[4]) { asked = {}; T.lineSims(x[4], x[0]).forEach(function (p) { var s = p.s.sort(function (a, b) { return b - a; }); s = s.slice(0, 3); asked[p.id] = s.reduce(function (a, b) { return a + b; }, 0) / (s.length || 1); }); }
       var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
       var teen = /\b1[2-7] ?-?(?:yo?|y\/o|yrs?|years?|m|f)\b/i.test(q);   // "16yo girl with autoimmune hepatitis" could only see children's pages
       // "Accident, BP 80/50" was offered the hypertensive emergency page, which lowers the pressure (blind review, 2026-12-25).
@@ -4529,11 +4529,13 @@
         return answerOnce({ question: G.choose(q, L.map(name)) }, { pack: (opts && opts.pack) || undefined, systemOverride: G.SYSTEM, _grounding: null, _noCard: true, nPredict: 70, enough: function (t) { return /Page:?\**\s*\d+\D/i.test(t); } });
       }).then(function (r) {
         var k = G.chosen(r && r.text, L.length), dx = G.otherName(r && r.text, k < 0 ? "" : name(L[k])), n = dx && G.byName(dx, (x[2] || []).filter(function (p) { return fits(p.id); })), c = labProtocolId(q);
-        // The search's first page and the model's choice were the same 50 times in 88 and right 46 of them; when they differed, one of the two was right 31 times in 38 (2026-12-25). So both are shown.
-        // The same when it names an illness that is not its page, or a can't-miss clue ("worst headache of life") points elsewhere.
-        var first = info[c && CANT_MISS.test(c) && fits(c) ? c : L[0].ids[0].id], pick = n || (k > 0 ? info[L[k].ids[0].id] : info[L[k < 0 && L[1] ? 1 : 0].ids[0].id]);
-        if (first && pick && G.short(first.title) !== G.short(pick.title)) return { unsure: [first.id, pick.id] };
-        others = L.slice(1, 3).map(name); return 0;
+        // One page, not two, whenever one is likelier. Blind marks: the right page alone was unsafe 11% of the time, two pages with the right one among them 42% (2026-12-25).
+        // On 459 questions the model's page was right 25 of 35 times when the search scored it within 0.08 of its own first page; beyond 0.12 the search was right 9 of 13.
+        var miss = c && CANT_MISS.test(c) && fits(c) && info[c] ? c : "", gap = k > 0 ? L[0].score - L[k].score : 0, at = k > 0 && gap < 0.08 ? k : 0;
+        // Two pages stay for a can't-miss clue ("worst headache of life"), an illness it names that is not its page, and the middle, where neither was right more often.
+        var other = miss && !L[at].ids.some(function (p) { return p.id === miss; }) ? miss : n && !L[at].ids.some(function (p) { return p.id === n.id; }) ? n.id : k > 0 && gap >= 0.08 && gap <= 0.12 ? L[k].ids[0].id : "";
+        if (other && info[other] && G.short(info[other].title) !== name(L[at])) return { unsure: miss ? [other, L[at].ids[0].id] : [L[at].ids[0].id, other] };
+        others = (at ? [L[0]] : k > 0 ? [L[k]] : []).concat(L.filter(function (f, i) { return i !== at && i !== 0 && i !== k; })).slice(0, 2).map(name); return at;
       })).then(function (k) {
         var said = function (t) { if (onDelta) try { onDelta(t); } catch (e) {} return { text: t, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null }; };
         var sheet = function (id) { return fetch("/kb/clinical-protocols/" + id + ".json").then(function (r) { return r.ok ? r.json() : null; }); };
