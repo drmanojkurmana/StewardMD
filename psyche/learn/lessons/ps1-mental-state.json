@@ -1,0 +1,133 @@
+{
+ "id": "ps1-mental-state",
+ "unit": "ps1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "The mental state in eight parts",
+  "hi": "मानसिक स्थिति के आठ हिस्से"
+ },
+ "idea": {
+  "en": "Examine a mind the way you examine a chest: in the same order, every time.",
+  "hi": "मन की जाँच वैसे ही करें जैसे छाती की: हर बार उसी क्रम में।"
+ },
+ "see": {
+  "diagram": "diagrams/ps1-mental-state.svg",
+  "w": 340,
+  "h": 330,
+  "alt": {
+   "en": "Eight boxes: look, speech, mood, thought form, thought content, perception, cognition, insight",
+   "hi": "आठ खाने: रूप, बोली, मूड, thought form, thought content, perception, cognition, insight"
+  },
+  "caption": {
+   "en": "The eight parts, in the order you meet them",
+   "hi": "आठ हिस्से, जिस क्रम में वे मिलते हैं"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.259,
+    "y": 0.612,
+    "label": {
+     "en": "Thought content",
+     "hi": "Thought content"
+    },
+    "note": {
+     "en": "Ask about suicide here, every time.",
+     "hi": "आत्महत्या के बारे में यहीं पूछें, हर बार।"
+    }
+   },
+   {
+    "x": 0.259,
+    "y": 0.848,
+    "label": {
+     "en": "Cognition",
+     "hi": "Cognition"
+    },
+    "note": {
+     "en": "If this is off, think of the body before the mind.",
+     "hi": "यह ठीक न हो तो मन से पहले शरीर के बारे में सोचें।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Start before you speak: dress, movement and eye contact tell you a lot.",
+    "hi": "बोलने से पहले देखें: कपड़े, हरकत और नज़र बहुत कुछ बताते हैं।"
+   },
+   {
+    "en": "Mood is what they tell you. Affect is what you see. Write both.",
+    "hi": "Mood वह है जो वे बताते हैं। Affect वह है जो आप देखते हैं। दोनों लिखें।"
+   },
+   {
+    "en": "Form is how ideas join up. Content is what the ideas are.",
+    "hi": "Form यानी विचार कैसे जुड़ते हैं। Content यानी विचार क्या हैं।"
+   },
+   {
+    "en": "Write their own words in quotes. A label can be argued with; a quote cannot.",
+    "hi": "उनके अपने शब्द उद्धरण में लिखें। लेबल पर बहस हो सकती है, शब्दों पर नहीं।"
+   }
+  ],
+  "analogy": {
+   "en": "It is a photograph of today, not the whole film of the illness.",
+   "hi": "यह आज की तस्वीर है, बीमारी की पूरी फ़िल्म नहीं।"
+  }
+ },
+ "spot": [
+  {
+   "en": "A flat face can be depression, Parkinsonism or the medicine.",
+   "hi": "भावहीन चेहरा depression, Parkinsonism या दवा से हो सकता है।"
+  },
+  {
+   "en": "Poor attention spoils every test that comes after it.",
+   "hi": "ध्यान कमज़ोर हो तो आगे का हर टेस्ट बिगड़ता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Write one full mental state today, with one quote from the patient in it.",
+   "hi": "आज एक पूरी मानसिक स्थिति लिखें, जिसमें मरीज़ का एक वाक्य हो।"
+  }
+ ],
+ "remember": {
+  "en": "Look, speech, mood, form, content, perception, cognition, insight.",
+  "hi": "रूप, बोली, मूड, सोच का ढंग, सोच की बात, अनुभव, cognition, insight।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "He says he feels fine but weeps as he says it. What do you write?",
+    "hi": "वे कहते हैं कि ठीक हैं, पर कहते हुए रोते हैं। आप क्या लिखेंगे?"
+   },
+   "o": [
+    {
+     "en": "Mood 'fine', affect tearful",
+     "hi": "Mood 'ठीक', affect रुआँसा"
+    },
+    {
+     "en": "Mood tearful",
+     "hi": "Mood रुआँसा"
+    },
+    {
+     "en": "Affect fine",
+     "hi": "Affect ठीक"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Mood is reported. Affect is observed. When they differ, that is the finding.",
+    "hi": "Mood बताया जाता है, affect देखा जाता है। फ़र्क हो तो वही खोज है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-classification-mse"
+ },
+ "glossary": [],
+ "sources": [
+  "Norris, Clark and Shipley (2016): The Mental Status Examination. American Family Physician, https://www.aafp.org/pubs/afp/issues/2016/1015/p635.html"
+ ]
+}

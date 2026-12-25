@@ -351,6 +351,8 @@ rm -rf "$WWW/otos/learn/units" "$WWW/otos/learn/media"/credits-*.json "$WWW/otos
 # The shared 3D patient (specialty-patient.mjs). Dropped again below when the media comes from R2.
 [ -d patient ] && mkdir -p "$WWW/patient" && cp patient/*.glb patient/*.webp "$WWW/patient/"
 [ -d otos-models ] && mkdir -p "$WWW/otos-models" && cp -R otos-models/. "$WWW/otos-models/"
+# Psychē (psyche.js on the specialty engine, Psychiatry): content only, no models folder.
+[ -d psyche ] && mkdir -p "$WWW/psyche" && cp -R psyche/. "$WWW/psyche/" && rm -rf "$WWW/psyche/learn/units"
 # Neûron (neuron.js on the specialty engine, Neurology): the same layout. The check table is for tests only.
 [ -d neuron ] && mkdir -p "$WWW/neuron" && cp -R neuron/. "$WWW/neuron/" && rm -rf "$WWW/neuron/lesion/truth.json" "$WWW/neuron/learn/units"
 [ -d neuron-models ] && mkdir -p "$WWW/neuron-models" && cp -R neuron-models/. "$WWW/neuron-models/"
