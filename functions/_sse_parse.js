@@ -40,6 +40,20 @@ export function sseFrameUsage(frame) {
   return out;
 }
 
+/* Hidden reasoning text in one OpenAI-format frame (delta.reasoning_content / delta.reasoning), or "".
+ * Never shown to the user — sseFrameText above returns content only — but a reasoning delta is a
+ * life sign: a thinking model streams reasoning before its first content token, and the first-token
+ * guard must not abort it for silence it is not keeping. */
+export function sseFrameReasoning(frame) {
+  const j = frameJson(frame);
+  if (!j || !Array.isArray(j.choices)) return "";
+  const d = j.choices[0] && j.choices[0].delta;
+  if (!d) return "";
+  if (typeof d.reasoning_content === "string" && d.reasoning_content) return d.reasoning_content;
+  if (typeof d.reasoning === "string" && d.reasoning) return d.reasoning;
+  return "";
+}
+
 export function sseFrameFinish(frame) {
   const j = frameJson(frame);
   if (!j) return "";
