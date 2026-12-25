@@ -39,7 +39,7 @@ export function getR2Config() {
   }
   if (!env.R2_ACCESS_KEY_ID || !env.R2_SECRET_ACCESS_KEY) return null;
   return {
-    endpoint: "https://5476a757e49205bd1cce40b144eb59a9.r2.cloudflarestorage.com",
+    endpoint: process.env.SMD_R2_ENDPOINT || "https://5476a757e49205bd1cce40b144eb59a9.r2.cloudflarestorage.com",   // override: tests only
     bucket: "stewardmd-offline",
     accessKeyId: env.R2_ACCESS_KEY_ID,
     secretAccessKey: env.R2_SECRET_ACCESS_KEY
@@ -103,4 +103,55 @@ export async function getR2Object(key, opts = {}) {
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`R2 GET ${key} failed (${res.status})`);
   return Buffer.from(await res.arrayBuffer());
+}
+/* putR2File(key, file, contentType): any size. Files over one part go up in parts, each with its own retries, so a slow or
+ * dropping home connection resends 16 MB and not the whole file (the OTA zip is about 365 MB, and one long PUT is cut by
+ * fetch after 5 minutes). Nothing appears at `key` until the last step, so a stopped upload never leaves a broken file. */
+export async function putR2File(key, file, contentType, opts = {}) {
+  const PART = opts.partSize || 16 * 1024 * 1024;
+  const size = fs.statSync(file).size;
+  if (size <= PART) return putR2Object(key, file, contentType);
+  const cfg = getR2Config();
+  if (!cfg) throw new Error("No R2 S3 credentials found");
+  const base = new URL(cfg.endpoint);
+  const p = "/" + [cfg.bucket, ...key.split("/")].map(encodeSegment).join("/");
+  const call = async (method, params, body, extra) => {
+    const query = Object.keys(params).sort().map((k) => encodeSegment(k) + "=" + encodeSegment(String(params[k]))).join("&");
+    const payloadHash = await sha256Hex(body || "");
+    for (let t = 1; ; t++) {
+      let why;
+      try {
+        const headers = await signV4({ method, host: base.host, path: p, query, headers: extra || {}, payloadHash, amzDate: amzNow(), region: "auto", service: "s3", accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey });
+        delete headers.host;
+        const res = await fetch(base.origin + p + "?" + query, { method, headers, body: body || undefined });
+        const text = await res.text();
+        if (res.ok && !/<Error>/.test(text)) return { res, text };
+        why = `HTTP ${res.status} ${text.slice(0, 200)}`;
+        if (res.status < 500 && res.status !== 429 && res.status !== 408 && !res.ok) t = 99;   // refused: a retry cannot help
+      } catch (e) { why = String((e && e.cause && e.cause.code) || (e && e.message) || e); }
+      if (t >= 6) throw new Error(`R2 ${method} ${key} failed: ${why}`);
+      await new Promise((r) => setTimeout(r, opts.retryMs || 2000 * t));
+    }
+  };
+  const uploadId = xmlAll((await call("POST", { uploads: "" }, null, { "content-type": contentType || "application/octet-stream" })).text, "UploadId")[0];
+  if (!uploadId) throw new Error(`R2 upload of ${key} did not start`);
+  const count = Math.ceil(size / PART), etags = new Array(count);
+  const fd = fs.openSync(file, "r");
+  try {
+    let next = 0, done = 0;
+    await Promise.all(Array.from({ length: Math.min(4, count) }, async () => {
+      while (next < count) {
+        const i = next++, buf = Buffer.alloc(Math.min(PART, size - i * PART));
+        fs.readSync(fd, buf, 0, buf.length, i * PART);
+        const { res } = await call("PUT", { partNumber: i + 1, uploadId }, buf);
+        etags[i] = res.headers.get("etag");
+        if (opts.onPart) opts.onPart(++done, count);
+      }
+    }));
+    const xml = "<CompleteMultipartUpload>" + etags.map((e, i) => `<Part><PartNumber>${i + 1}</PartNumber><ETag>${e}</ETag></Part>`).join("") + "</CompleteMultipartUpload>";
+    await call("POST", { uploadId }, xml, { "content-type": "application/xml" });
+  } catch (e) {
+    await call("DELETE", { uploadId }).catch(() => {});   // no half upload left behind to pay storage for
+    throw e;
+  } finally { fs.closeSync(fd); }
 }

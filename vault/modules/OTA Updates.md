@@ -332,3 +332,27 @@ Play build, never by OTA. If `@capgo/capacitor-updater` is upgraded, the patch m
   once the store build with this patch is what people run.
 - Check: `test/ota-background-native.test.mjs` (the patch applies to the files it names and carries each piece).
   Not compiled in CI (no Xcode / Android SDK there): the first native build is the compile check.
+
+## Updates from the owner's Mac, without GitHub Actions (2026-12-25)
+GitHub refused every job ("an Actions budget is preventing further use") and the owner cannot pay for more. `scripts/ota-mac.sh`
+does what `ota-stage.yml` and `ota-publish.yml` do, on his Mac, for free. Nothing to install and nothing left running: it uses
+Node, git, zip and two key files the other content tools already expect there (`~/.stewardmd-secrets/r2-s3.env`,
+`~/.config/stewardmd/tool-token`). Keys are never printed; do not open, copy or paste them.
+
+| Command | What it does | Who may run it |
+|---|---|---|
+| `bash scripts/ota-mac.sh check` | reads what is live and staged, changes nothing | anyone |
+| `bash scripts/ota-mac.sh stage` | builds `origin/main` in `~/.stewardmd-ota/build` and stages it; no phone gets it; lists what is new | anyone, when asked for an update build |
+| `bash scripts/ota-mac.sh publish <commit>` | runs the two checks from `ota-publish.yml`, then sends the staged build to EVERY phone | only after the owner has said, in his own words, to send that build |
+
+- **What `publish` sends is everything merged since the live version**, not one feature. Show the owner the list `stage` prints.
+- The admin console's "Push to devices" also needs no Actions and sends whatever is staged, but skips the two checks.
+- A build with new pictures or clips needs them in R2 first. While Actions is off: `npm run build:www`, then
+  `node tools/upload-app-media.mjs --yes --only <folders>` and the same with `--check` (what `app-media-upload.yml` does).
+- **Way back:** the GitHub workflows are untouched. When Actions has budget again, use them as before. Do not stage in both places
+  at once: the later one becomes the candidate. `publish <commit>` refuses if that happened.
+- Old builds are not pruned from the Mac (`ota-prune.mjs` needs a Cloudflare API token). `ota-prune.yml` catches up on the next
+  publish through GitHub; never run it while the Mac is staging.
+- Direct mode is chosen by the absence of `CLOUDFLARE_API_TOKEN`, so CI still goes through wrangler. In direct mode a failed read
+  is an error, never "nothing there": otherwise a dropped connection could restart the version count at 1 and phones would
+  ignore every later update. The zip goes up in 16 MB parts with retries. Tests: `test/ota-mac.test.mjs`.

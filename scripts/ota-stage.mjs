@@ -11,8 +11,10 @@
  * are deliberately two different acts by two different people (CI vs. the owner in the admin
  * console). See functions/_ota.js for why that separation exists.
  *
- * Requires: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (env) and `wrangler` on PATH.
- * Usage: node scripts/ota-stage.mjs [--commit SHA] [--message "..."] [--dry-run]
+ * Requires: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (env) and `wrangler` on PATH. Without CLOUDFLARE_API_TOKEN, and
+ * with ~/.stewardmd-secrets/r2-s3.env present (the owner's Mac, scripts/ota-mac.sh), it talks to R2 directly instead and
+ * needs neither wrangler nor the AWS CLI.
+ * Usage: node scripts/ota-stage.mjs [--commit SHA] [--message "..."] [--www DIR] [--dry-run]
  */
 import { createHash } from "node:crypto";
 import { readdirSync, statSync, readFileSync, mkdtempSync, writeFileSync, rmSync, existsSync } from "node:fs";
@@ -22,12 +24,14 @@ import { execFileSync, execFile } from "node:child_process";
 import { promisify } from "node:util";
 const execFileP = promisify(execFile);
 import { fileURLToPath } from "node:url";
+import { getR2Config, getR2Object, putR2File } from "../tools/prep-r2-s3.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const WWW = join(ROOT, "www");
 const BUCKET = "stewardmd-offline";
 const args = process.argv.slice(2);
 const flag = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : def; };
+const WWW = flag("--www", join(ROOT, "www"));
+const S3 = !process.env.CLOUDFLARE_API_TOKEN && !!getR2Config();
 const DRY = args.includes("--dry-run");
 const COMMIT = flag("--commit", process.env.GITHUB_SHA || "local");
 const MESSAGE = flag("--message", process.env.OTA_COMMIT_MESSAGE || "");
@@ -56,7 +60,9 @@ function sha256(buf) { return createHash("sha256").update(buf).digest("hex"); }
 function wrangler(args, opts = {}) {
   return execFileSync("wrangler", args, { stdio: opts.quiet ? "pipe" : "inherit", encoding: "utf8" });
 }
-function r2Get(key, fallback) {
+async function r2Get(key, fallback) {
+  // Direct mode: only a real 404 means "not there". A dropped connection throws, it never reads as an empty list.
+  if (S3) { const b = await getR2Object(key); return b ? JSON.parse(b.toString("utf8")) : fallback; }
   const tmp = join(mkdtempSync(join(tmpdir(), "ota-")), "obj");
   try {
     execFileSync("wrangler", ["r2", "object", "get", `${BUCKET}/${key}`, "--remote", "--file", tmp], { stdio: "pipe" });
@@ -65,9 +71,10 @@ function r2Get(key, fallback) {
     return JSON.parse(text);
   } catch (e) { return fallback; }
 }
-function r2PutJSON(key, obj) {
+async function r2PutJSON(key, obj) {
   const tmp = join(mkdtempSync(join(tmpdir(), "ota-")), "obj.json");
   writeFileSync(tmp, JSON.stringify(obj));
+  if (S3 && !DRY) { await r2PutFile(key, tmp, "application/json"); return; }
   if (DRY) { console.log(`  [dry-run] would write ${key} (${JSON.stringify(obj).length}B)`); return; }
   wrangler(["r2", "object", "put", `${BUCKET}/${key}`, "--file", tmp, "--content-type", "application/json", "--remote"], { quiet: true });
 }
@@ -116,7 +123,8 @@ async function r2PutFile(key, path, contentType) {
   let lastErr = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      if (big) await execFileP("aws", s3Args(key, path, contentType), { encoding: "utf8", maxBuffer: 16 * 1024 * 1024, env: s3Env(await s3Creds()) });
+      if (S3) await putR2File(key, path, contentType, { onPart: (n, of) => { if (n % 4 === 0 || n === of) console.log(`  … part ${n}/${of}`); } });
+      else if (big) await execFileP("aws", s3Args(key, path, contentType), { encoding: "utf8", maxBuffer: 16 * 1024 * 1024, env: s3Env(await s3Creds()) });
       else await execFileP("wrangler", ["r2", "object", "put", `${BUCKET}/${key}`, "--file", path, "--content-type", contentType, "--remote"], { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
       return;
     } catch (e) {
@@ -147,7 +155,7 @@ async function main() {
   const files = walk(WWW);
   if (!files.length) { console.error(`✗ ${WWW} is empty — run \`npm run build:www\` first`); process.exit(1); }
 
-  const known = new Set(r2Get("ota/known-hashes.json", []));
+  const known = new Set(await r2Get("ota/known-hashes.json", []));
   const manifestFiles = [];
   let uploaded = 0, totalBytes = 0;
 
@@ -175,10 +183,10 @@ async function main() {
       known.add(e.hash);
       uploaded++;
       if (uploaded % 50 === 0) console.log(`  … ${uploaded}/${toUpload.length} uploaded`);
-      if (uploaded % 100 === 0) r2PutJSON("ota/known-hashes.json", Array.from(known));
+      if (uploaded % 100 === 0) await r2PutJSON("ota/known-hashes.json", Array.from(known));
     });
   } finally {
-    if (uploaded > 0) r2PutJSON("ota/known-hashes.json", Array.from(known));
+    if (uploaded > 0) await r2PutJSON("ota/known-hashes.json", Array.from(known));
   }
 
   for (const e of entries) manifestFiles.push({ path: e.rel, hash: e.hash, size: e.size });
@@ -206,9 +214,9 @@ async function main() {
     zipHash, zipSize,
     files: manifestFiles,
   };
-  r2PutJSON(`ota/manifests/${COMMIT}.json`, manifest);
-  r2PutJSON("ota/known-hashes.json", Array.from(known));
-  r2PutJSON("ota/candidate.json", { commit: COMMIT, manifestKey: `ota/manifests/${COMMIT}.json`, message: MESSAGE, builtAt });
+  await r2PutJSON(`ota/manifests/${COMMIT}.json`, manifest);
+  await r2PutJSON("ota/known-hashes.json", Array.from(known));
+  await r2PutJSON("ota/candidate.json", { commit: COMMIT, manifestKey: `ota/manifests/${COMMIT}.json`, message: MESSAGE, builtAt });
 
   console.log(`✔ staged: ${uploaded} file(s) uploaded, candidate = ${COMMIT.slice(0, 12)}`);
   console.log(`  Nothing is live yet — an owner must press "Push to devices" in the admin console.`);

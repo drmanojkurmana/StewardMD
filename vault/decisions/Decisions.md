@@ -5,6 +5,14 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2026-12-25 · Phone updates can go out from the owner's Mac, by a script and not a GitHub runner
+- **Decision.** `scripts/ota-mac.sh` builds, stages and publishes from the Mac with the R2 keys it should already keep. No
+  self-hosted GitHub runner.
+- **Why.** Actions is out of budget and the owner cannot pay. A runner would also be free, but it is an app that must stay on,
+  runs whatever any branch's workflow tells it to under the owner's own user, and would still need the AWS CLI installed.
+- **Trade-off.** Staging is no longer automatic on each merge while Actions is off: someone runs one command on the Mac.
+- **Status.** Written and tested against a test store, not yet run on the Mac. See [[OTA Updates]].
+
 ## 2026-12-25 · Psychē: tests we may ship, and where patient details stay
 - **Decision.** Psychē ships only tests that are public domain or built by us: the IPIP Big Five statements, and tasks made
   from published methods with our own layouts, words and shapes. Licensed tests are named in a guide with who gives them,
