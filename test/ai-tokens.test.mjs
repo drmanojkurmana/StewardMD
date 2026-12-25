@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { addTokens, getCredits, inrToMt, mtToInr, tokenPackFor, MT_PER_INR, tokenPacks, tokenPackList } from "../functions/_credits.js";
+import { addTokens, getCredits, inrToMt, mtToInr, tokenPackFor, MT_PER_INR, tokenPacks, tokenPackList, PACKS_V2_FROM_DEFAULT } from "../functions/_credits.js";
 import { modelRate, estCostInr, capsEnforced, rateConfirmed, resolveModel, MODEL_HARD_DEFAULT } from "../functions/_ai_usage.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -47,11 +47,14 @@ test("MT <-> INR is one conversion, both ways", () => {
 });
 
 test("the token packs are defined once: the paywall and the wallet quote the same selling prices", () => {
-  const t = tokenPacks({});
+  const t = tokenPacks({}, PACKS_V2_FROM_DEFAULT - 1);
   assert.deepEqual(Object.keys(t), ["boost", "plus", "power"]);
   assert.deepEqual([t.boost.mt, t.boost.amount], [50000, 4900]);     // App Store: in.stewardmd.tokens.boost, INR 49
   assert.deepEqual([t.plus.mt, t.plus.amount, t.plus.regular, t.plus.popular], [200000, 19900, 24500, true]);
   assert.deepEqual([t.power.mt, t.power.amount, t.power.regular], [500000, 49900, 73500]);
+  // From 26 Dec 2026 the same packs are sold at the same prices, with no struck-through price.
+  const v2 = tokenPacks({}, PACKS_V2_FROM_DEFAULT);
+  for (const id of Object.keys(t)) assert.deepEqual([v2[id].mt, v2[id].amount, v2[id].regular], [t[id].mt, t[id].amount, undefined], id);
   assert.deepEqual(tokenPackList({}), [{ id: "boost", mt: 50000, inr: 49 }, { id: "plus", mt: 200000, inr: 199 }, { id: "power", mt: 500000, inr: 499 }]);
   // A live price change reaches both (env here; the KV override goes through the same cfgPrice).
   assert.equal(tokenPackList({ TOKENS_BOOST: "5900" })[0].inr, 59);
