@@ -200,3 +200,86 @@ html.tcl-lift #smdKit { z-index: 1200; }
 .tok-root .tcl-dark .tcl-sosgrid .tcl-em{ background:#17171b; border:1px solid #2c2c34; border-top:3px solid #ff7a70; border-radius:18px; padding:18px; color:#f4f4f6; }
 .tok-root .tcl-dark .tcl-sosgrid .tcl-em b{ font-size:18px; line-height:1.3; }
 .tok-root .tcl-dark .tcl-sosgrid .tcl-em > span:last-child{ color:#b9b9c2; font-size:14px; line-height:1.45; }
+
+/* Emergency detail v2 (preview 2026-12-25): speed-first. Sticky timer, one alert,
+   numbered timeline, doses in large tabular type, 56px+ targets, AA contrast. */
+.tok-root .tcl-dark{ background:#08080a; }
+.tok-root .tcl-dark .tcl-timer{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:16px;
+  background:rgba(18,18,22,.92); backdrop-filter:blur(14px); border-color:#34343e; }
+.tok-root .tcl-dark .tcl-timer .sp-h2{ margin:0; }
+.tok-root .tcl-dark .tcl-tm{ font-variant-numeric:tabular-nums; font-weight:800; }
+.tok-root .tcl-dark .tcl-recog{ background:linear-gradient(180deg,rgba(255,90,80,.14),rgba(255,90,80,.05)); border-color:rgba(255,122,112,.55); }
+.tok-root .tcl-dark .tcl-recog p{ font-size:18px; line-height:1.55; font-weight:550; }
+.tok-root .tcl-dark .tcl-steps{ position:relative; }
+.tok-root .tcl-dark .tcl-steps li{ border-bottom:0; margin-bottom:10px; background:#121216; border:1px solid #26262e; border-radius:16px; padding:16px 16px 16px 60px; }
+.tok-root .tcl-dark .tcl-steps li::before{ left:14px; top:14px; background:#ff5a50; color:#fff; }
+.tok-root .tcl-dark .tcl-drug p{ font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; }
+.tok-root .tcl-dark .tcl-drug .tcl-ref{ font-size:12px; font-weight:500; }
+.tok-root .tcl-dark .tcl-sosgrid .tcl-em{ min-height:132px; justify-content:flex-start; }
+.tok-root .tcl-dark .tcl-sosgrid .tcl-em:active{ transform:scale(.98); }
+@media (prefers-reduced-motion:reduce){ .tok-root .tcl-dark .tcl-sosgrid .tcl-em:active{ transform:none; } }
+.tok-root .tcl-dark .tcl-timer{ flex-wrap:wrap; padding:14px 16px; }
+.tok-root .tcl-dark .tcl-timer .tcl-tm{ font-size:44px; margin:0; }
+.tok-root .tcl-dark .tcl-timer p{ margin:0; }
+.tok-root .tcl-dark .tcl-timer .sp-small{ flex-basis:100%; color:#9a9aa6; font-size:12px; }
+.tok-root .tcl-dark .tcl-tool{ min-height:48px; font-size:14px; padding:0 14px; }
+
+/* Emergency in light mode (owner 2026-12-25): no forced black. Clean white, red only
+   for emergency meaning, plum for actions, generous spacing, one clear hierarchy. */
+.tok-root .sp-scroll.tcl-emerg{ background:#fff; }
+.tok-root .tcl-emerg .sp-h2{ color:#8a1f1a; font-size:12px; letter-spacing:.16em; text-transform:uppercase; margin:28px 0 12px; }
+.tok-root .tcl-emerg .tcl-tools{ gap:8px; }
+.tok-root .tcl-emerg .tcl-tool{ min-height:48px; padding:0 16px; border-radius:999px; background:#fff; border:1px solid #e6d9f3; color:#241331; font-weight:600; font-size:14px; }
+.tok-root .tcl-emerg .tcl-tool.tcl-tool-sos{ background:#c62828; border-color:#c62828; color:#fff; }
+.tok-root .tcl-emerg .tcl-timer{ position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+  background:rgba(255,255,255,.94); backdrop-filter:blur(14px); border:1px solid #e6d9f3; border-radius:20px; padding:16px 18px; margin-top:16px; box-shadow:0 10px 30px rgba(36,19,49,.08); }
+.tok-root .tcl-emerg .tcl-timer .sp-h2{ margin:0; color:#5f4a73; }
+.tok-root .tcl-emerg .tcl-tm{ font-size:46px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; margin:0; color:#241331; }
+.tok-root .tcl-emerg .tcl-timer .sp-small{ flex-basis:100%; color:#5f4a73; font-size:12px; margin:0; }
+.tok-root .tcl-emerg .tcl-recog{ background:#fff5f5; border:1px solid #f3c2c0; border-left:5px solid #c62828; border-radius:18px; padding:18px; margin-top:20px; }
+.tok-root .tcl-emerg .tcl-recog .sp-h2{ margin-top:0; }
+.tok-root .tcl-emerg .tcl-recog p{ font-size:18px; line-height:1.55; font-weight:550; color:#2b1215; margin:0; }
+.tok-root .tcl-emerg .tcl-steps li{ background:#fff; border:1px solid #ece2f6; border-radius:16px; padding:16px 16px 16px 60px; margin-bottom:10px; font-size:17px; line-height:1.55; color:#241331; box-shadow:0 4px 16px rgba(36,19,49,.05); }
+.tok-root .tcl-emerg .tcl-steps li::before{ left:14px; top:14px; width:36px; height:36px; border-radius:18px; background:#c62828; color:#fff; font-size:16px; }
+.tok-root .tcl-emerg .tcl-drug{ background:#fcf9ff; border:1px solid #e6d9f3; border-radius:16px; padding:16px; }
+.tok-root .tcl-emerg .tcl-drug > b{ font-size:17px; color:#241331; }
+.tok-root .tcl-emerg .tcl-drug p{ font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; color:#241331; }
+.tok-root .tcl-emerg .tcl-sosgrid{ gap:12px; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em{ background:#fff; border:1px solid #f3c2c0; border-top:4px solid #c62828; border-radius:18px; padding:18px; min-height:132px; color:#241331; box-shadow:0 6px 20px rgba(138,31,26,.07); }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em b{ font-size:18px; line-height:1.3; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em > span:last-child{ color:#5f4a73; font-size:14px; line-height:1.45; }
+/* Emergency card header: white, not plum; body white, not black (light mode). */
+body:not(.dark):not(.v3-dark) .tok-root:has(.tcl-emerg) .sp-top{ background:#fff !important; box-shadow:none; border-bottom:1px solid #f0e6f8; }
+body:not(.dark):not(.v3-dark) .tok-root:has(.tcl-emerg){ background:#fff; }
+
+/* Emergency redesign v3: single-column large rows, red timer hero, timeline steps. */
+.tok-root .tcl-emerg .tcl-sosgrid{ grid-template-columns:1fr; gap:10px; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em{ min-height:0; flex-direction:row; align-items:center; gap:14px; padding:16px 18px; border:1px solid #f0e2e2; border-top:1px solid #f0e2e2; border-left:5px solid #c62828; border-radius:16px; text-align:left; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em-i{ flex:0 0 auto; width:48px; height:48px; border-radius:24px; background:#fdecec; color:#c62828; display:flex; align-items:center; justify-content:center; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em-i svg{ width:24px; height:24px; }
+.tok-root .tcl-emerg .tcl-timer{ background:linear-gradient(135deg,#c62828,#8a1f1a); border:0; color:#fff; box-shadow:0 14px 34px rgba(198,40,40,.28); }
+.tok-root .tcl-emerg .tcl-timer .sp-h2,.tok-root .tcl-emerg .tcl-timer .sp-small{ color:rgba(255,255,255,.82); }
+.tok-root .tcl-emerg .tcl-tm{ color:#fff; }
+.tok-root .tcl-emerg .tcl-timer .sp-btn{ background:#fff !important; color:#8a1f1a !important; border:0; font-weight:800; }
+.tok-root .tcl-emerg .tcl-steps{ border-left:2px solid #f3c2c0; margin-left:17px; }
+.tok-root .tcl-emerg .tcl-steps li{ border:0; box-shadow:none; background:transparent; padding:10px 0 18px 34px; margin:0; }
+.tok-root .tcl-emerg .tcl-steps li::before{ left:-19px; top:8px; }
+.tok-root .tcl-emerg .tcl-recog{ border:0; border-left:5px solid #c62828; background:#fff5f5; }
+.tok-root .tcl-emerg .tcl-timer .sp-h2{ color:rgba(255,255,255,.85) !important; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em b{ flex:1 1 auto; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em > span:last-child{ flex:1 1 42%; }
+.tok-root .tcl-emerg .tcl-tools{ flex-wrap:nowrap; }
+.tok-root .tcl-emerg .tcl-tool{ padding:0 12px; font-size:13px; white-space:nowrap; }
+.tok-root .tcl-emerg .tcl-recog{ border-left:0; }
+
+/* open-ui pattern: anchored row, icon tile, stacked text, chevron, press feedback. No left line. */
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em{ border-left:1px solid #f0e2e2; align-items:center; transition:transform .12s ease, box-shadow .12s ease; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em:active{ transform:scale(.98); box-shadow:0 2px 8px rgba(138,31,26,.08); }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em-i{ width:52px; height:52px; border-radius:16px; background:#fdf1f1; }
+.tok-root .tcl-emerg .tcl-sosgrid .tcl-em-i svg{ width:26px; height:26px; stroke-width:1.8; }
+.tok-root .tcl-emerg .tcl-em-tx{ flex:1 1 auto; display:flex; flex-direction:column; gap:3px; text-align:left; }
+.tok-root .tcl-emerg .tcl-em-tx b{ font-size:17px; }
+.tok-root .tcl-emerg .tcl-em-tx > span{ color:#5f4a73; font-size:13.5px; line-height:1.4; }
+.tok-root .tcl-emerg .tcl-em-chev{ flex:0 0 auto; font-size:26px; color:#c9b8dd; line-height:1; }
+@media (prefers-reduced-motion:reduce){ .tok-root .tcl-emerg .tcl-sosgrid .tcl-em{ transition:none; } .tok-root .tcl-emerg .tcl-sosgrid .tcl-em:active{ transform:none; } }
+.tok-root .tcl-emerg .tcl-em-chev{ font-size:34px; font-weight:300; }

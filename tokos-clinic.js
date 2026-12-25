@@ -546,7 +546,7 @@
     var grid = (d.emergencies || []).filter(vis).map(function (e) {
       var k = [e.title, e.line, e.id, e.recognise].concat((e.drugs || []).map(function (x) { return x.name; }), e.steps.map(function (x) { return x.t; })).join(" ");
       return '<li data-k="' + esc(k) + '"><button type="button" class="tcl-em" data-act="tclem" data-t="' + esc(e.id) + '">' +
-        '<span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) + "</span><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></button></li>";
+        '<span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) + "</span><span class=\"tcl-em-tx\"><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></span><span class=\"tcl-em-chev\" aria-hidden=\"true\">›</span></button></li>";
     }).join("");
     var dt = d.dating ? '<section class="tcl-date" data-sec="1" aria-labelledby="tclDateH"><h2 class="sp-h2" id="tclDateH">' + s("dating") + "</h2>" +
       '<div class="tcl-date-b" data-k="dates lmp edd gestational age due date naegele"><label for="tclLmp">' + s("lmp") + "</label>" +
@@ -601,9 +601,8 @@
     I.root() && G.document.documentElement.classList.remove("tcl-lift");
     var X = xOn() ? xHome(d) : {};
     frame(s("sub"),
-      (X.sos || "") +
       '<div class="tcl-search"><span aria-hidden="true">' + ico("search") + '</span><input type="search" id="tclQ" autocomplete="off" aria-label="' + s("search") +
-        '" placeholder="' + s("searchPh") + '" value="' + esc(C.q) + '"></div>' +
+        '" placeholder="' + s("searchPh") + '" value="' + esc(C.q) + '"></div>' + (X.sos || "") +
       '<p class="tcl-none sp-mut" id="tclNone" role="status" hidden>' + s("noHits") + "</p>" + (X.drugQ || "") +
       (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") + (X.favs || "") +
       dt + boardRow + an + (X.trees || "") +
@@ -725,7 +724,7 @@
     var r = reviewId && C.ledger && C.ledger[reviewId];
     var note = foot != null ? foot : r && r.status === "reviewed" && r.reviewer ? s("reviewed", { r: r.reviewer }) : s("note", { d: fmtDate(C.data.checked) });
     I.paint(I.top(D_t(STR.backClinic), en(title), sub ? en(sub) : "", I.langBtn()) +
-      '<div class="sp-scroll sp-pad' + (opts.dark ? " tcl-dark" : "") + '"><div class="sp-col tcl tcl-card">' + (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") +
+      '<div class="sp-scroll sp-pad' + (opts.dark && G.document.body.classList.contains("dark") || opts.dark && G.document.body.classList.contains("v3-dark") ? " tcl-dark" : opts.dark ? " tcl-emerg" : "") + '"><div class="sp-col tcl tcl-card">' + (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") +
       (opts.fav ? toolsBar(opts.fav, title) : "") + '<div class="tcl-body">' + body + "</div>" + (opts.fav ? learnHtml(opts.fav) + noteHtml(opts.fav) : "") +
       (note ? '<p class="sp-note">' + note + "</p>" : "") + "</div></div>", focusSel);
   }
@@ -1267,7 +1266,7 @@
       '<button type="button" class="tcl-tool" data-act="tclfav" data-t="' + esc(k) + '" aria-pressed="' + on + '">' + ico("star") + "<span>" + s(on ? "favDel" : "favAdd") + "</span></button>" +
       '<button type="button" class="tcl-tool" data-act="tclshare" data-t="' + esc(title) + '">' + ico("share") + "<span>" + s("share") + "</span></button>" +
       (!native() && typeof G.print === "function" ? '<button type="button" class="tcl-tool" data-act="tclprint">' + ico("print") + "<span>" + s("print") + "</span></button>" : "") +
-      '<button type="button" class="tcl-tool tcl-tool-sos" data-act="tclsos">' + ico("siren") + "<span>" + s("sosShort") + "</span></button>" +
+      (k.indexOf("em:") === 0 ? "" : '<button type="button" class="tcl-tool tcl-tool-sos" data-act="tclsos">' + ico("siren") + "<span>" + s("sosShort") + "</span></button>") +
       "</div>";
   }
   // "Learn this": the Learn lessons a card names (its "learn" list), opened in Learn. Lessons the index does not know are left off.
@@ -1325,7 +1324,7 @@
     if (!C.data) return;
     var g = (C.data.emergencies || []).filter(vis).map(function (e) {
       return '<li><button type="button" class="tcl-em" data-act="tclem" data-t="' + esc(e.id) + '"><span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) +
-        "</span><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></button></li>";
+        "</span><span class=\"tcl-em-tx\"><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></span><span class=\"tcl-em-chev\" aria-hidden=\"true\">›</span></button></li>";
     }).join("");
     card("tclsos", function (f) { sosCard(f); }, D_t(STR.sosTitle), "", '<ul class="tcl-grid tcl-sosgrid">' + g + "</ul>", focusSel || ".tcl-sosgrid button", "", null, { dark: true });
   }
