@@ -1939,7 +1939,7 @@
     ["postpartum-haemorrhage", /^(?=[\s\S]*\b(?:boggy|atonic|toneless|flabby|relaxed)\b[^.?]{0,12}\buter\w*|[\s\S]*\buter(?:us|ine)\b[^.?]{0,14}\b(?:boggy|atonic|atony|toneless|flabby|not contract\w*)\b)(?=[\s\S]*\b(?:bleed\w*|blood|ml|litres?|deliver\w*|third stage|oxytocin|misoprostol|carboprost|placenta)\b)/i, /\badenomyosis\b|\bmenorrhag\w*/i],
     ["acute-pharyngitis", /\btonsil\w*\b[^.?]{0,14}\b(?:exudat\w*|pus)\b|\bexudat\w* (?:on |over )?(?:the |both )?tonsil\w*|\b(?:rapid )?strep (?:test|antigen|swab)\b|\brapid strep\b/i, /\b(?:drool\w*|trismus|stridor|membrane|uvula|joints?|knees?|quinsy|muffled)\b/i],
     // Bullae and crepitus over the calf opened the arterial disease page, and "leg pain and crepitus, sepsis" the sepsis page: neither says operate now.
-    ["necrotising-soft-tissue-infection", /^(?=[\s\S]*\b(?:legs?|calf|thigh|foot|arms?|forearm|limb|perine\w*|scrot\w*|groin|abdominal wall|skin|wound|cellulitis|erythema)\b)(?=[\s\S]*(?:\bcrepit(?:us|ant)\b|\bpain out of proportion\b|\b(?:haemorrhagic|hemorrhagic) bulla\w*\b|\bbulla\w*\b[^.?]{0,40}\b(?:spread\w*|toxic|sepsis|septic|shock)\b|\bspread\w*\b[\s\S]*\b(?:surgery|surgeons?|surgical|debrid\w*)\b))(?=[\s\S]*\b(?:fever\w*|febrile|toxic|sepsis|septic|shock|spread\w*|bulla\w*|hypotens\w*|debride\w*)\b)/i,
+    ["necrotising-soft-tissue-infection", /^(?=[\s\S]*\b(?:legs?|calf|thigh|foot|arms?|forearm|limb|perine\w*|scrot\w*|groin|abdominal wall|skin|wound|cellulitis|erythema)\b)(?=[\s\S]*(?:\bcrepit(?:us|ant)\b|\bpain out of proportion\b|\b(?:haemorrhagic|hemorrhagic) bulla\w*\b|\bbulla\w*\b[^.?]{0,40}\b(?:spread\w*|toxic|sepsis|septic|shock)\b|\bspread\w*\b[\s\S]*\b(?:surgery|surgeons?|surgical|debrid\w*)\b))(?=[\s\S]*(?:\b(?:fever\w*|febrile|toxic|sepsis|septic|shock|spread\w*|bulla\w*|hypotens\w*|debride\w*)\b|\bout of proportion\b[\s\S]*\bcrepit|\bcrepit[\s\S]*\bout of proportion\b))/i,
       /\b(?:compartment|fractur\w*|cast|plaster|pneumothorax|subcutaneous emphysema|surgical emphysema|pemphig\w*|sjs|ten|burns?|osteoarthritis|snake\w*|bite|rales|crackles|lungs?|(?:no|without|nil) (?:\w+ ){0,3}(?:crepit\w*|bulla\w*))\b|\bcrepitus\b[^.?]{0,20}\b(?:absent|nil|negative)\b/i],
     ["drowning", /\bdrown\w*|\b(?:pulled|taken|rescued|found) (?:out )?(?:from|of|in) (?:a |the )?(?:pond|water|river|well|pool|lake|sea|canal|tank)\b/i, /\b(?:drowning in|cold water immersion foot|hypoth?erm\w*)\b|\btemp\w*\D{0,8}(?:[12]\d|3[0-4])\b|\b(?:[12]\d|3[0-4])(?:\.\d)? ?(?:\u00b0 ?c|deg\w*|c)\b/i],
     ["atopic-dermatitis", /^(?=[\s\S]*\b(?:ad|atopic|eczema)\b)(?=[\s\S]*\b(?:ooz\w*|itch\w*|emollient\w*|flexur\w*|betnovate|lichenif\w*)\b)/i, /\b(?:alzheimer\w*|dementia|drug rash|dress|scabies|new drug|contact dermatitis)\b/i],
@@ -4442,6 +4442,7 @@
     var c = caseText(pkg); if (c || NEW_PATIENT.test(q)) return c;
     var own = _protoList && chatProtocol({ question: q, asked: q, history: [] }, _protoList); return own && !/^(?:blood-transfusion|pre-eclampsia)/.test(own.id) ? "" : h[h.length - 1].q;
   }
+  var BABY = /\b(?:newborn|neonat\w*|week(?:er)? baby)\b|\b(?:\d|1[0-7]) ?[mf]\b/i;
   function stepAnswer(pkg, opts, onDelta) {
     var T = window.SMD_MAIK_STEP, BV = window.SMD_MAIK_BOOK_VEC, q = String(pkg && (pkg.asked || pkg.question) || ""), off = false;
     try { off = localStorage.getItem("smd_maik_step") === "0"; } catch (e) {}
@@ -4449,7 +4450,7 @@
       q.length > 600 || !STEP_ACT.test(q) || !proposes(q) || mcqOptions(q) || heatLevel() === 2) return Promise.resolve(null);
     // "28M dengue day 5, platelets 18000", then "giving platelets, ok?": the plan is for the patient being discussed; a new patient starts afresh.
     var past = planCase(pkg, q).slice(0, 700), plan = q; if (past) q = past + " . " + plan;
-    var kid = isChildQ(q) || /\b(?:newborn|neonat\w*|week(?:er)? baby)\b|\b(?:\d|1[0-7]) ?[mf]\b/i.test(q), infant = /\b(?:[1-9]|1[01])[- ]?months?[- ]?old\b/i.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|y)\b/i.test(q);
+    var kid = isChildQ(q) || BABY.test(q), infant = /\b(?:[1-9]|1[01])[- ]?months?[- ]?old\b/i.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|y)\b/i.test(q);
     return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols()]).then(function (x) {
       var pop = {}; if (!x[0] || !x[1]) return []; (x[2] || []).forEach(function (p) { pop[p.id] = p.population || ""; });
       return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return infant && /asthma/.test(id) || !kid && /(?:^|-)(?:children|child|childhood|paediatric|pediatric|neonatal|newborn|infants?|under-5s)(?:-|$)/.test(id) && !/baby|child|kid|infant|neonat|newborn|toddler/i.test(q) ? false : kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id, q);
@@ -4467,14 +4468,49 @@
       });
     }).catch(function () { return null; });
   }
+  /** "62M sudden hemiparesis, which tests?": the sections of our page that the question asks for, word for word (kb/ai/maik-page.js). The model only says which page. */
+  var ABOUT_PATIENT = /\b\d{1,3} ?-?(?:[mf]|yo?|y\/o|yrs?|years?|months?|mo|days?|d|wks?|weeks?)\b|\b(?:patient|pt|neonate|newborn|infant|baby|child|bachcha)\b/i;
+  function sectionAnswer(pkg, opts, onDelta) {
+    var T = window.SMD_MAIK_STEP, G = window.SMD_MAIK_PAGE, BV = window.SMD_MAIK_BOOK_VEC, q = String(pkg && (pkg.asked || pkg.question) || ""), off = false;
+    try { off = localStorage.getItem("smd_maik_page") === "0"; } catch (e) {}
+    if (off || !T || !G || !BV || !BV.queryVec || !ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || q.length > 600 || mcqOptions(q) || !asksOpen(q) || !G.asks(q).length || heatLevel() === 2) return Promise.resolve(null);
+    var past = planCase(pkg, q).slice(0, 700); if (past) q = past + " . " + q; if (!ABOUT_PATIENT.test(q)) return Promise.resolve(null);
+    var kid = isChildQ(q) || BABY.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|yo?|y)\b/i.test(q);
+    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols(), T.load()]).then(function (x) {
+      if (!x[0] || !x[1] || !x[3]) return null;
+      var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
+      var fits = function (id) { var pop = info[id] && info[id].population || ""; return kid ? pop !== "Adults" && pop !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
+      var all = T.lineSims(x[3], x[0]), L = T.pickPages(all, pageSims(x[1], x[0]), fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
+      var name = function (f) { return String((info[f.ids[0].id] || {}).title || f.f).split(/[:(]/)[0].trim(); };
+      return (G.sure(L) ? Promise.resolve(0) : releaseSearch().then(function () {
+        return answerOnce({ question: G.choose(q, L.map(name)) }, { pack: (opts && opts.pack) || undefined, systemOverride: G.SYSTEM, _grounding: null, _noCard: true, nPredict: 70, enough: function (t) { return /Page:?\**\s*\d+\D/i.test(t); } });
+      }).then(function (r) {
+        var k = G.chosen(r && r.text, L.length), dx = G.otherName(r && r.text, k < 0 ? "" : name(L[k])), n = dx && G.byName(dx, (x[2] || []).filter(function (p) { return fits(p.id); }));
+        if (n) L.push({ f: n.id, ids: all.filter(function (p) { return p.id === n.id; }) }); return n && L[L.length - 1].ids.length ? L.length - 1 : Math.max(0, k);
+      })).then(function (k) {
+        var p = L[k].ids.slice().sort(function (a, b) { return Math.max.apply(null, b.s) - Math.max.apply(null, a.s); })[0];
+        return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          var n = 0; ((d && d.sections) || []).forEach(function (s) { n += (s.items || []).length; }); if (!d || n !== p.s.length) return null;
+          var t = G.answer(d, p.s, q, kid); if (onDelta) try { onDelta(t); } catch (e) {}
+          return { text: t, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
+        });
+      });
+    }).catch(function () { return null; });
+  }
+  /** "Which test?", "what next?", "admit or discharge?" ask; "starting X, ok?" states a plan. */
+  function asksOpen(q) { return /\b(?:what|which|when|where|how|kya|kaun\w*|kitn\w*|kab|should (?:i|we) (?:admit|refer|discharge|send))\b/i.test(q) && !/\b(?:ok|okay|theek hai|right|correct|safe|can i give(?: it)?)\W*$/i.test(q); }
+  function planOrPage(pkg, opts, onDelta) {
+    var two = [stepAnswer, sectionAnswer]; if (asksOpen(String(pkg && (pkg.asked || pkg.question) || ""))) two.reverse();
+    return two[0](pkg, opts, onDelta).then(function (r) { return r || two[1](pkg, opts, onDelta); });
+  }
   function answerPlain(pkg, opts, onDelta) {
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
       // For a proposed step, a page summary or a warning that only shares words with the plan comes second: of 33 such answers 8 were unsafe, 3 with the plan check (blind review, 2026-12-25).
-      return top && (top.indexOf("**" + TOP_HEAD) === 0 || top === _wordWarn) ? stepAnswer(pkg, opts, onDelta).then(function (st) { return st || top; }) : top;
+      return top && (top.indexOf("**" + TOP_HEAD) === 0 || top === _wordWarn) ? planOrPage(pkg, opts, onDelta).then(function (st) { return st || top; }) : top;
     }).then(function (top) {
       if (top && top.step) return top;
       // The page's own warning goes above the model's answer, never instead of it: replacing it lost the fuller answer on 5 of 228 chat questions (2026-12-22).
-      if (!top) return stepAnswer(pkg, opts, onDelta).then(function (st) { return st || warnTop(pkg, opts).then(function (w) {
+      if (!top) return planOrPage(pkg, opts, onDelta).then(function (st) { return st || warnTop(pkg, opts).then(function (w) {
         var pre = w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "", od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
         return answerBody(pkg, opts, od).then(function (r) { if (pre && r && r.text) r.text = pre + r.text; return r; });
       }); }).then(function (r) {
@@ -6887,7 +6923,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, asksOpen: asksOpen, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
