@@ -42,7 +42,7 @@
   }
   var PREVENT = /\b(?:chemo)?prophyla\w*|\bpreventive\b/i;
   function pickLines(rows, q) {
-    if (!/\b(?:proph\w*|prevent\w*|contacts?|expos\w*|travel\w*)\b/i.test(q || "")) rows = rows.filter(function (r) { return r.k !== "prevention" && !PREVENT.test(r.t); });   // scrub typhus treatment ended "for 6 weeks after exposure"
+    if (!/\b(?:proph\w*|prevent\w*|contacts?|expos\w*|travel\w*)\b/i.test(q || "")) rows = rows.filter(function (r) { return r.k === "pitfalls" || NEG.test(r.t) || r.k !== "prevention" && !PREVENT.test(r.t); });   // scrub typhus treatment ended "for 6 weeks after exposure"
     rows = rows.slice().sort(function (a, b) { return b.s - a.s; });
     var warn = rows.filter(function (r) { return r.k === "pitfalls" || NEG.test(r.t); }).slice(0, WARNINGS), rest = rows.slice(0, LINES).filter(function (r) { return warn.indexOf(r) < 0; }).slice(0, LINES - warn.length), n = 0;
     return warn.concat(rest).sort(function (a, b) { return b.s - a.s; }).filter(function (r) { if (n + r.t.length > CHARS) return false; n += r.t.length; return true; });
