@@ -212,6 +212,12 @@
     });
   }
 
+  /* savedToken(): token() for a lookup that also works signed out. Nobody signed in: null at once. Signed in but the session
+   * is still coming back: waits for it, but only briefly. */
+  function savedToken() { return signedIn() ? token({ wait: 2000 }) : Promise.resolve(null); }
+  /* email(): the signed-in account's email, "" when there is none. For showing a screen only; the server decides access. */
+  function email() { var u = fbUser(); return (u && u.email) || ""; }
+
   function onChange(fn) { if (typeof fn === "function") _subs.push(fn); }
 
   /* ---------------- entitlements: one rule for every module ---------------- */
@@ -293,7 +299,7 @@
   }
 
   G.SMD_SSO = {
-    state: state, uid: uid, ready: ready, token: token, signedIn: signedIn, sessionLost: sessionLost,
+    state: state, uid: uid, ready: ready, token: token, savedToken: savedToken, email: email, signedIn: signedIn, sessionLost: sessionLost,
     onChange: onChange, access: access, open: open, signIn: signIn, showGate: showGate, subscriptionsLive: subscriptionsLive,
     modules: function () { var o = {}; for (var k in MODULES) if (Object.prototype.hasOwnProperty.call(MODULES, k)) o[k] = MODULES[k]; return o; },
     stewardId: function () { try { return (G.SMD_STEWARD_ID && G.SMD_STEWARD_ID.my && G.SMD_STEWARD_ID.my(uid())) || null; } catch (e) { return null; } },
