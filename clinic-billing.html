@@ -71,7 +71,16 @@
   .sh-table td{ padding:8px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
   .sh-table tr.tot td{ font-weight:800; border-bottom:none; border-top:2px solid var(--line); font-size:16px; }
   .splitbox{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .rc{ margin:14px auto 0; max-width:100%; font:400 14px/1.45 'Inter Variable',Inter; overflow-wrap:anywhere; }
+  .rc-A4{ width:180mm; } .rc-A5{ width:128mm; font-size:13px; } .rc-58{ width:48mm; font-size:11px; }
+  .rc header{ all:unset; display:block; text-align:center; } .rc header img{ max-width:60%; max-height:18mm; } .rc header b{ display:block; font-size:1.3em; }
+  .rc table{ width:100%; border-collapse:collapse; margin:10px 0; font-variant-numeric:tabular-nums; }
+  .rc td{ padding:4px 0; vertical-align:top; border-top:1px solid var(--line); } .rc td + td{ text-align:right; white-space:nowrap; padding-left:8px; }
+  .rc .t td{ font-weight:800; } .rc .dup{ text-align:center; font-weight:800; margin:8px 0 0; }
   @media print{
+    body{ margin:0; padding:0; }
+    #shiftOv{ --ink:#000; --mut:#333; --line:#999; }
+    #shiftOv .rc{ margin:0 auto; } #shiftOv .sh-card.rcp{ padding:0; }
     body > *:not(#shiftOv){ display:none !important; }
     #shiftOv{ position:static; background:none; padding:0; display:block; }
     .sh-card{ max-width:none; max-height:none; overflow:visible; box-shadow:none; border:none; }
@@ -263,6 +272,7 @@
         if (!o || !o.ok) { document.getElementById("err").textContent = "This patient's orders could not be loaded. Do not read this as nothing to bill."; return; }
         review({ patient: p, orders: o.orders || [] });
         loadRefunds(id);
+        loadReceipts(cur);
       });
   }
   /* OPD plan item 9: what this patient PAID for, each with a Refund button. The cashier states why; the
@@ -286,6 +296,90 @@
         };
       });
     });
+  }
+
+  function receiptLabel(v){ return v.receiptNo || "Bill " + String(v.id || "").slice(-6).toUpperCase(); }   // bills paid before receipts were numbered
+  function loadReceipts(shown){
+    api("receipts?orgId="+encodeURIComponent(orgId)+"&patientId="+encodeURIComponent(shown.patient.id || "")).then(function(r){
+      if (cur !== shown) return;   // the cashier has moved to another patient
+      var list = (r && r.receipts) || [];
+      if (r && r.ok && !list.length) return;
+      var sec = document.createElement("section"); sec.className = "card";
+      sec.innerHTML = '<h2>'+ms("receipt_long")+'Receipts</h2>' + (r && r.ok ? list.map(function(v){
+        return '<div class="line"><span class="nm">'+esc(receiptLabel(v))+' <small>'+esc(v.paidAt ? new Date(v.paidAt).toLocaleDateString("en-IN") : "")+'</small></span><span class="amt">'+rupees(v.total)+'</span>'+
+          '<button class="btn ghost" style="width:auto;margin:0 0 0 8px;padding:8px 12px" data-receipt="'+esc(v.id)+'">Open</button></div>';
+      }).join("") : '<div class="msg">The past receipts could not be read. Do not read this as none.</div>');
+      app.appendChild(sec);
+      Array.prototype.forEach.call(sec.querySelectorAll("[data-receipt]"), function(b){ b.onclick = function(){ openReceipt(b.getAttribute("data-receipt")); }; });
+    });
+  }
+  // ---- printed receipt: A4, A5 or 58 mm thermal, on the same sheet the shift report prints from ----
+  var RC_SIZES = [["A4", "A4"], ["A5", "A5"], ["58", "58 mm"]];
+  function rcMoney(p){ return "\u20b9" + (Math.round(p||0)/100).toLocaleString("en-IN", { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+  function receiptHtml(rc, size){
+    var c = rc.clinic || {}, row = function(a, b, cls){ return '<tr'+(cls ? ' class="'+cls+'"' : '')+'><td>'+a+'</td><td>'+b+'</td></tr>'; };
+    var how = rc.split ? "Cash "+rcMoney(rc.split.cash)+", UPI "+rcMoney(rc.split.upi) : rc.paidMethod === "upi" ? "UPI" : rc.paidMethod ? rc.paidMethod.charAt(0).toUpperCase()+rc.paidMethod.slice(1) : "Not recorded";
+    return '<div class="rc rc-'+size+'"><header>'+(c.hasLogo ? '<img src="'+esc(queueApiUrl("branding/logo?orgId="+encodeURIComponent(orgId)))+'" alt="">' : '')+
+      '<b>'+esc(c.name)+'</b>'+(c.address ? '<div>'+esc(c.address)+'</div>' : '')+(c.phone ? '<div>'+esc(c.phone)+'</div>' : '')+'</header>'+
+      (rc.duplicate ? '<p class="dup">DUPLICATE</p>' : '')+
+      '<table>'+row("Receipt", esc(receiptLabel(rc)))+row("Paid on", esc(rc.paidAt ? new Date(rc.paidAt).toLocaleString("en-IN", { dateStyle:"medium", timeStyle:"short" }) : "Not recorded"))+
+      row("Patient", '<span style="white-space:normal">'+esc(rc.patient.name || "Name could not be read")+'</span>')+row("Patient ID", '<span style="white-space:normal">'+esc(rc.patient.id)+'</span>')+'</table>'+
+      '<table>'+rc.lines.map(function(l){ return row(esc(l.name)+(l.qty > 1 ? ' x '+l.qty : '')+(l.refunded ? '<br>Refunded '+rcMoney(l.refunded) : ''), rcMoney(l.amount)); }).join("")+
+      row("Total paid", rcMoney(rc.total), "t")+(rc.refunded ? row("Refunded", rcMoney(rc.refunded))+row("Net", rcMoney(rc.total - rc.refunded), "t") : '')+row("Paid by", '<span style="white-space:normal">'+esc(how)+'</span>')+'</table></div>';
+  }
+  function openReceipt(invoiceId){
+    var from = document.activeElement, size = "A5", rc = null;
+    try { size = localStorage.getItem("smd_receipt_size") || size; } catch (e) {}
+    if (!RC_SIZES.some(function(s){ return s[0] === size; })) size = "A5";
+    shiftClose();
+    var ov = document.createElement("div"); ov.id = "shiftOv";
+    ov.innerHTML = '<div class="sh-card rcp" role="dialog" aria-modal="true" aria-labelledby="rcT" style="max-width:min(820px,100%)"><div class="noprint"><h2 id="rcT">'+ms("receipt_long")+'Receipt</h2>'+
+      '<label for="rcSize">Paper</label><select id="rcSize">'+RC_SIZES.map(function(s){ return '<option value="'+s[0]+'"'+(s[0] === size ? ' selected' : '')+'>'+s[1]+'</option>'; }).join("")+'</select></div>'+
+      '<div id="rcBody"><div class="msg">Loading the receipt\u2026</div></div><div class="err noprint" id="rcErr" role="alert"></div>'+
+      '<div class="noprint" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost" id="rcClose" style="margin:0;flex:1">Close</button><button class="btn ghost" id="rcShare" style="margin:0;flex:1" disabled>'+ms("share")+'Share</button><button class="btn" id="rcPrint" style="margin:0;flex:1" disabled>'+ms("print")+'Print</button></div></div>';
+    document.body.appendChild(ov);
+    var el = function(id){ return document.getElementById(id); };
+    var close = function(){ shiftClose(); document.removeEventListener("keydown", onKey); var pg = el("rcPage"); if (pg) pg.remove(); if (from && from.isConnected) from.focus(); };
+    var onKey = function(e){
+      if (!ov.isConnected) { document.removeEventListener("keydown", onKey); return; }
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      var f = ov.querySelectorAll("select,button:not([disabled])"), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    ov.addEventListener("click", function(e){ if (e.target === ov) close(); });
+    el("rcClose").onclick = close; el("rcSize").focus();
+    var paint = function(){ if (rc) el("rcBody").innerHTML = receiptHtml(rc, size); };
+    var load = function(print){
+      return api("receipt", { method:"POST", body:{ orgId:orgId, invoiceId:invoiceId, print:print } }).then(function(r){
+        if (!ov.isConnected) return false;
+        if (!r || !r.ok) { el("rcErr").textContent = r && r.error === "forbidden" ? "Your role cannot print receipts." : (r && r.message) || "The receipt could not be read. Try again."; return false; }
+        rc = r.receipt; el("rcErr").textContent = ""; paint(); el("rcPrint").disabled = el("rcShare").disabled = false; return true;
+      });
+    };
+    el("rcSize").onchange = function(){ size = this.value; try { localStorage.setItem("smd_receipt_size", size); } catch (e) {} paint(); };
+    el("rcPrint").onclick = function(){
+      el("rcPrint").disabled = true;
+      load(true).then(function(ok){
+        if (!ov.isConnected) return;
+        el("rcPrint").disabled = false; if (!ok) return;
+        var img = ov.querySelector(".rc img");
+        (img && img.decode ? img.decode().catch(function(){}) : Promise.resolve()).then(function(){
+          var pg = el("rcPage"); if (!pg) { pg = document.createElement("style"); pg.id = "rcPage"; document.head.appendChild(pg); }
+          // A thermal roll has no page length: the page is made as tall as this receipt (96 CSS px = 25.4 mm).
+          var mm = Math.ceil(ov.querySelector(".rc").getBoundingClientRect().height * 25.4 / 96) + 8;
+          pg.textContent = "@page{size:"+(size === "58" ? "58mm "+Math.max(mm, 60)+"mm;margin:3mm 5mm" : size+";margin:"+(size === "A4" ? "15mm" : "10mm"))+"}";
+          window.print();
+        });
+      });
+    };
+    // Clinic, receipt number and amount only: never the patient, a test or a medicine.
+    el("rcShare").onclick = function(){
+      var text = (rc.clinic.name ? rc.clinic.name + ": " : "") + receiptLabel(rc) + ", " + rcMoney(rc.total - rc.refunded) + " paid.";
+      if (navigator.share) navigator.share({ text: text }).catch(function(){}); else window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+    };
+    load(false).then(function(ok){ if (ok) el("rcPrint").focus(); });
   }
 
   function orderLine(o){
@@ -378,16 +472,17 @@
     };
     document.getElementById("splitPay").onclick = function(){ paySplit(invoice.id, invoice.total); };
   }
-  function payDone(label){
+  function payDone(label, invoiceId){
     app.innerHTML = '<section class="card"><div class="paid">'+ms("check_circle")+'<b>Payment recorded</b><div style="color:var(--mut);margin-top:6px">'+esc(label)+' · patient is cleared to proceed.</div></div>'+
-      '<button class="btn" id="next">'+ms("person_add")+'Next patient</button></section>';
+      '<button class="btn" id="rcOpen">'+ms("print")+'Print receipt</button><button class="btn ghost" id="next">'+ms("person_add")+'Next patient</button></section>';
+    document.getElementById("rcOpen").onclick = function(){ openReceipt(invoiceId); };
     document.getElementById("next").onclick = function(){ lookupView(); };
   }
   function pay(invoiceId, method){
     Array.prototype.forEach.call(app.querySelectorAll(".pays button"), function(b){ b.disabled = true; });
     api("pay", { method:"POST", body:{ orgId:orgId, invoiceId:invoiceId, method:method } }).then(function(r){
       if(!r || !r.ok){ document.getElementById("err").textContent = "Payment could not be recorded."; Array.prototype.forEach.call(app.querySelectorAll(".pays button"), function(b){ b.disabled = false; }); return; }
-      payDone(method.toUpperCase());
+      payDone(method.toUpperCase(), invoiceId);
     });
   }
   // Split tender: part cash, part UPI. The server refuses anything that does not sum to the total.
@@ -406,7 +501,7 @@
         Array.prototype.forEach.call(app.querySelectorAll(".pays button"), function(b){ b.disabled = false; });
         return;
       }
-      payDone("SPLIT (Cash " + rupees(cash) + " + UPI " + rupees(upi) + ")");
+      payDone("SPLIT (Cash " + rupees(cash) + " + UPI " + rupees(upi) + ")", invoiceId);
     });
   }
 
@@ -437,7 +532,7 @@
         var when = v.paidAt ? new Date(v.paidAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         var how = String(v.paidMethod || "other").toUpperCase() +
           (v.split ? ' <small style="color:var(--mut)">(Cash ' + rupees(v.split.cash) + ' + UPI ' + rupees(v.split.upi) + ')</small>' : '');
-        return '<tr><td>'+esc(when)+'</td><td>'+esc(v.shortId || "")+'</td><td>'+how+'</td><td style="text-align:right">'+rupees(v.total)+'</td></tr>';
+        return '<tr><td>'+esc(when)+'</td><td>'+esc(v.receiptNo || v.shortId || "")+'</td><td>'+how+'</td><td style="text-align:right">'+rupees(v.total)+'</td></tr>';
       }).join("");
       m.innerHTML = '<h2>'+ms("summarize")+'Shift Report <small style="font-size:12px;font-weight:600;color:var(--mut)">'+esc(r.date || "")+'</small></h2>'+
         '<table class="sh-table"><tr><th>Tender</th><th>Bills</th><th style="text-align:right">Amount</th></tr>'+rows+

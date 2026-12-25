@@ -261,3 +261,6 @@ Derm, Psych, Dental). The kit appends composed text to Initial Assessment fields
 brings the active tab into view (nine tabs overflow a phone). Gotcha found on the way: `fieldLabel` is
 declared twice in `opd-emr.js` and the later, DOM-reading one wins everywhere; see the kit note.
 
+
+## Printed receipts (2026-12-25)
+`clinic-billing.html` prints a receipt (A4, A5, 58 mm) after payment and from the patient's Receipts list. The number `RCP/<financial year>/<serial>` is taken in the payment's own commit (`payInvoice`, series `q_receipt_seq/<org>-<fy>`), guarded so one bill cannot be paid twice. `POST /bill/receipt` counts a print only with `print:true`; the second print says DUPLICATE. It is a receipt, not a tax invoice: the clinic bill carries no GST line. WardSynQ hospitals keep their own numbered tax invoice (`ward.js invoicePrint`). Address and phone come from the clinic's public page details, so they stay blank until that branch is merged.
