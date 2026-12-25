@@ -253,6 +253,10 @@ Assessment, which is the reverse of how a consultation runs (the owner marked it
 Tabs are pushed in that order rather than spliced by index; the strip still scrolls the active tab
 into view.
 
+## Fix mobile and resend (2026-12-25)
+`POST /api/queue/ticket/contact` (queue.add, session scoped) changes a live ticket's mobile with registration's `normalizePhone` rule for the hospital region, bumps `tokenVer` in the same guarded commit so the old signed link dies, sends nothing to the old number, audits only old and new last 4, and reads the ticket back. Finished (completed or cancelled) tickets refuse. It changes the ticket only: no existing helper updates the patient master safely (a shared number can name another patient), and the desk sheet says the patient record was not changed.
+`POST /api/queue/ticket/resend` (queue.add) picks the message for the current state (`resendEvent`: called or position 1 next, then ahead2, ahead5, registered, completed complete) and sends through `notifyTicket` with `force`, so WhatsApp first, SMS fallback, meter and masked audit are unchanged and it is never called delivered. A guarded claim writes `n_resendCount` and `n_resendAt` before sending: 1 per 60 seconds, 3 per visit, and a race loser gets limit reached. States are sent, failed with reason, not_configured and limit_reached. The row buttons `Fix mobile number` and `Send message again` (`data-a` fixmobile and resendmsg) sit in the classic, room and pool rows, so the flow board and the dashboard more menu, which reuse those buttons, get them too. Tests: `test/opd-ticket-contact-resend.test.mjs` (8 tests).
+
 ## Specialty tab (2026-09-25)
 A "Specialty" tab after Assessment hosts the [[Specialty Kits]] (O&G, Paediatrics, Ortho, Eye, ENT,
 Derm, Psych, Dental). The kit appends composed text to Initial Assessment fields through
@@ -263,3 +267,10 @@ declared twice in `opd-emr.js` and the later, DOM-reading one wins everywhere; s
 
 ## Public clinic page v1 (2026-12-25, no online booking)
 `org.publicPage` {published:false default, slug, name, about 400 max, address, mapUrl (https, Google Maps hosts only), phone, whatsapp, doctors max 20} holds only what the admin types; nothing is copied from staff, patients, tickets, ids, codes or emails, and no registration number is shown. GET/POST /org/public-page and POST /org/public-page/publish (staff.admin, audited, read back; publish needs the exact confirmation "Anyone on the internet can see this page."); /org/update refuses it. Slugs are reserved globally in q_public_slugs with a create-only write in the same commit as the org change. Public GET /c/<slug> (functions/c/[slug].js, allowed in _middleware.js; wardsynq.com forwards /c/ in wardsynq/site/_worker.js) is script-free, cache 300s max, identical 404 for unpublished and unknown, and is not in any sitemap. opd.html Branding carries the form, preview, publish/unpublish and a printable A4 QR poster (vendor/qrcode-generator.js). Tests: test/opd-public-page.test.mjs.
+
+
+## Printed receipts (2026-12-25)
+`clinic-billing.html` prints a receipt (A4, A5, 58 mm) after payment and from the patient's Receipts list. The number `RCP/<financial year>/<serial>` is taken in the payment's own commit (`payInvoice`, series `q_receipt_seq/<org>-<fy>`), guarded so one bill cannot be paid twice. `POST /bill/receipt` counts a print only with `print:true`; the second print says DUPLICATE. It is a receipt, not a tax invoice: the clinic bill carries no GST line. WardSynQ hospitals keep their own numbered tax invoice (`ward.js invoicePrint`). Address and phone come from the clinic's public page details, so they stay blank until that branch is merged.
+
+## Expenses and the clinic's books (2026-12-25)
+Desk > Revenue > Expenses (owner/admin) is a plain form over the EXISTING books (`_accounts_store.js`, `/accounts/*`): an expense is `POST /accounts/entry`, a mistake is `/accounts/reverse`. `GET /accounts/income-expense` (staff.admin) sums any range. The starter chart gained 5300 to 5390; a hospital that already saved its own chart adds expense accounts on the Accounts page. Clinic refunds now reach the books (refund + credit note), a split payment is posted as cash and bank separately, and a failed save is no longer reported as "already posted". Refunds made before this date are not in the books.

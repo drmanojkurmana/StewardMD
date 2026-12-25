@@ -5973,7 +5973,7 @@ export async function onRequest(context) {
         patient: method === "POST" ? CAPS.QUEUE_ADD : CAPS.ORDER_READ,
         order: CAPS.ORDER_CREATE, orders: CAPS.ORDER_READ, queue: CAPS.BILLING_VIEW,
         tariff: method === "POST" ? CAPS.STAFF_ADMIN : CAPS.BILLING_VIEW,
-        invoice: method === "POST" ? CAPS.BILLING_CHARGE : CAPS.BILLING_VIEW, pay: CAPS.BILLING_CHARGE, refund: CAPS.BILLING_CHARGE,   // OPD plan item 9: the cashier who takes money gives it back, with a reason
+        invoice: method === "POST" ? CAPS.BILLING_CHARGE : CAPS.BILLING_VIEW, pay: CAPS.BILLING_CHARGE, receipt: CAPS.BILLING_CHARGE, receipts: CAPS.BILLING_VIEW, refund: CAPS.BILLING_CHARGE,   // OPD plan item 9: the cashier who takes money gives it back, with a reason
         // Day-end shift report: read-only takings by tender for the cashier closing the drawer.
         shift: CAPS.BILLING_VIEW,
         // Pharmacy station: read what is owed, and hand it over. Separate caps from billing on purpose -
@@ -6052,6 +6052,16 @@ export async function onRequest(context) {
       }
       if (sub === "invoice" && method === "GET") { const inv = await BILL.getInvoice(env, bOrg, url.searchParams.get("id") || ""); return json(inv ? Object.assign({ ok: true }, inv) : { ok: false, error: "not_found" }, 200, request); }
       if (sub === "pay" && method === "POST") return json(await BILL.payInvoice(env, bOrg, body.invoiceId || "", body.method || "cash", aid, body.split), 200, request);
+      if (sub === "receipts" && method === "GET") return json({ ok: true, receipts: await BILL.paidInvoices(env, bOrg, url.searchParams.get("patientId") || "") }, 200, request);
+      if (sub === "receipt" && method === "POST") {
+        const rc = await BILL.issueReceipt(env, bOrg, body.invoiceId || "", aid, body.print === true);
+        if (!rc.ok) return json(rc, rc.error === "not_found" ? 404 : 422, request);
+        const rcOrg = await ORG.getOrg(env, bOrg);
+        const rcBrand = await brandingFor(env, bOrg).catch(() => null);
+        const own = (rcOrg && rcOrg.publicPage) || {};   // address and phone as the clinic typed them for its own page
+        rc.receipt.clinic = { name: (rcBrand && rcBrand.clinicName) || (rcOrg && rcOrg.name) || "", hasLogo: !!(rcBrand && rcBrand.ext), address: own.address || "", phone: own.phone || "" };
+        return json(rc, 200, request);
+      }
       if (sub === "refund" && method === "POST") { const rf = await BILL.refundOrder(env, bOrg, body.orderId || "", body.reason, aid); return json(rf, rf.ok ? 200 : rf.error === "not_found" ? 404 : 422, request); }
       if (sub === "shift" && method === "GET") {
         const rep = await BILL.shiftReport(env, bOrg).catch((e) => { if (e && e.status === 507) throw e; return null; });
@@ -6161,7 +6171,7 @@ export async function onRequest(context) {
     if (seg === "accounts") {
       const ab = method === "POST" ? await readBody(request) : {};
       const orgId = url.searchParams.get("orgId") || ab.orgId || "";
-      const az = await ORG.authorizeOrg(env, actor, orgId, method === "POST" ? CAPS.STAFF_ADMIN : CAPS.BILLING_VIEW);
+      const az = await ORG.authorizeOrg(env, actor, orgId, method === "POST" || sub === "income-expense" ? CAPS.STAFF_ADMIN : CAPS.BILLING_VIEW);
       if (!az.ok) return json(azRefusal(az), az.reason === "org_not_found" ? 404 : 403, request);
       const out = (r) => json(r, r.ok ? 200 : r.error === "not_found" ? 404 : 422, request);
       const q = (k) => url.searchParams.get(k) || "";
@@ -6169,6 +6179,7 @@ export async function onRequest(context) {
       if (method === "GET" && sub === "trial-balance") return out(await ACCOUNTS.trialBalanceAt(env, orgId, q("to")));
       if (method === "GET" && sub === "ledger") return out(await ACCOUNTS.ledger(env, orgId, q("account"), q("from"), q("to")));
       if (method === "GET" && sub === "periods") return out(await ACCOUNTS.periods(env, orgId));
+      if (method === "GET" && sub === "income-expense") return out(await ACCOUNTS.incomeExpense(env, orgId, q("from"), q("to")));
       if (method === "POST" && sub === "account") return out(await ACCOUNTS.saveAccount(env, orgId, ab, actor.id));
       if (method === "POST" && sub === "entry") return out(await ACCOUNTS.postEntry(env, orgId, ab, actor.id));
       if (method === "POST" && sub === "reverse") return out(await ACCOUNTS.reverseEntry(env, orgId, ab.entryId, ab.date, ab.reason, actor.id));
@@ -7511,6 +7522,24 @@ export async function onRequest(context) {
         return json({ ok: false, error: "not_found" }, 404, request);
       }
       const { s, err } = await loadSessionFor(env, body.sessionId, actor, request); if (err) return err;
+      if (seg === "ticket" && sub === "contact") {
+        await requireSessionCap(env, actor, s, CAPS.QUEUE_ADD);
+        try {
+          const t = await Q.updateTicketContact(env, s, body.ticketId, body.mobile, actor.id);
+          return json({ ok: true, ticket: (await ticketView(env, [t]))[0], patientRecordChanged: false }, 200, request);
+        } catch (e) { if (e && e.status) return json({ ok: false, error: e.message, message: e.detail || "" }, e.status, request); throw e; }
+      }
+      if (seg === "ticket" && sub === "resend") {
+        await requireSessionCap(env, actor, s, CAPS.QUEUE_ADD);
+        try {
+          const r = await Q.resendTicketMessage(env, s, body.ticketId, actor.id);
+          const tv = r.ticket ? (await ticketView(env, [r.ticket]))[0] : undefined;
+          if (r.state === "sent") return json({ ok: true, state: "sent", event: r.event, channel: r.channel || "", resendCount: r.resendCount, ticket: tv }, 200, request);
+          if (r.state === "limit_reached") return json({ ok: false, state: "limit_reached", error: "resend_limit", message: "Resend limit reached. Wait a minute between resends, and at most 3 per visit.", retryAfterSeconds: r.retryAfterSeconds || 0, resendCount: r.resendCount }, 429, request);
+          if (r.state === "not_configured") return json({ ok: false, state: "not_configured", error: "not_configured", message: "Messaging is not set up for this hospital, so no message was sent.", resendCount: r.resendCount }, 409, request);
+          return json({ ok: false, state: "failed", error: "send_failed", reason: r.reason || "send_failed", message: "The message could not be sent: " + (r.reason || "send_failed") + ".", event: r.event, channel: r.channel || "", resendCount: r.resendCount, ticket: tv }, 502, request);
+        } catch (e) { if (e && e.status) return json({ ok: false, error: e.message, message: e.detail || "" }, e.status, request); throw e; }
+      }
       /* VIDEO VISIT, THE HOSPITAL'S SIDE (functions/_telehealth.js). Every route refuses with 409 while the hospital has no
        * video server saved. enable: the desk records who agreed (the consent and its audit row are one commit) and the visit
        * gets its room. start: the doctor takes the patient in and gets the room address (audited). send-link: the patient's
