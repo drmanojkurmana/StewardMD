@@ -20,7 +20,7 @@ import { readFile } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
 
 const { onRequest } = await import("../functions/api/queue/[[path]].js");
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = decodeURIComponent(new URL("..", import.meta.url).pathname);   // a checkout path may contain spaces
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon", ".svg": "image/svg+xml" };
 
@@ -285,6 +285,43 @@ try {
     await ev(`document.querySelector('.pays button[data-m="cash"]').click(); return 1;`);
     const done = await until(`return document.body.textContent.indexOf('Payment recorded')>-1 ? 'y' : null;`, 10000);
     return done === "y" ? true : "payment not recorded: " + await ev(`return (document.getElementById('err')||{}).textContent||'';`);
+  });
+  await step("cashier: the receipt opens, prints at all three paper sizes and a reprint says DUPLICATE", async () => {
+    // "Payment recorded" is also in the page's own script, so the step above can pass before the payment has landed.
+    if (!(await until(`return !!document.getElementById("rcOpen");`, 15000))) return "no Print receipt button after payment";
+    await ev(`window.__prints=0; window.print=function(){window.__prints++;}; document.getElementById("rcOpen").click(); return 1;`);
+    if (!(await until(`return !!document.querySelector(".rc") && !document.getElementById("rcPrint").disabled;`))) return "no receipt: " + (await ev(`return document.body.innerText.slice(0,300);`));
+    const text = await ev(`return document.querySelector(".rc").innerText;`);
+    if (!/RCP\/\d{4}\/000001/.test(text) || !/Ravi Kumar/.test(text) || !/Amoxicillin 500mg x 15/.test(text) || /DUPLICATE/.test(text)) return text;
+    // In the phone app: a cancelled share sheet is not a print; a finished one sends a complete file and never calls window.print().
+    await ev(`window.__files=[]; window.__cancel=true; window.Capacitor={isNativePlatform:function(){return true;},Plugins:{Filesystem:{writeFile:function(o){window.__files.push(o.data);return Promise.resolve({uri:"file:///r.html"});}},Share:{share:function(){return window.__cancel?Promise.reject(new Error("cancelled")):Promise.resolve({});}}}}; document.getElementById("rcPrint").click(); return 1;`);
+    if (!(await until(`return /not printed/.test(document.getElementById("rcErr").textContent) && !document.getElementById("rcPrint").disabled;`))) return "a cancelled share was not reported";
+    await ev(`window.__cancel=false; document.getElementById("rcPrint").click(); return 1;`);
+    if (!(await until(`return /DUPLICATE/.test(document.querySelector(".rc").innerText);`))) return "the shared copy was not counted";
+    const file = await ev(`return window.__files[1];`);
+    if (/DUPLICATE/.test(file) || !/Ravi Kumar/.test(file) || !/@page\{size:A5/.test(file) || !/\.rc td/.test(file) || (await ev(`return window.__prints;`)) !== 0) return "shared file is wrong: " + String(file).slice(0, 400);
+    await ev(`delete window.Capacitor; return 1;`);
+    const want = { A4: [595, 842], A5: [420, 595], "58": [164, 0] }, bad = [];
+    for (const size of ["A4", "A5", "58"]) {
+      await ev(`var s=document.getElementById("rcSize"); s.value="${size}"; s.dispatchEvent(new Event("change")); window.__n=window.__prints; document.getElementById("rcPrint").click(); return 1;`);
+      if (!(await until(`return window.__prints===window.__n+1;`))) { bad.push(size + " did not print"); continue; }
+      const pdf = Buffer.from((await call("Page.printToPDF", { preferCSSPageSize: true })).result.data, "base64"), raw = pdf.toString("latin1");
+      if (process.env.RECEIPT_OUT) (await import("node:fs")).writeFileSync(process.env.RECEIPT_OUT + "/receipt-" + size + ".pdf", pdf);
+      const box = /MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)/.exec(raw), pages = (raw.match(/\/Type\s*\/Page\b/g) || []).length;
+      if (!box || Math.abs(box[1] - want[size][0]) > 2 || (want[size][1] && Math.abs(box[2] - want[size][1]) > 2) || pages !== 1) bad.push(size + " " + (box && box.slice(1)) + " pages " + pages);
+      const over = await ev(`var r=document.querySelector(".rc"); return r.scrollWidth>r.clientWidth+1;`);
+      if (over) bad.push(size + " overflows");
+    }
+    if (!(await ev(`return /DUPLICATE/.test(document.querySelector(".rc").innerText);`))) bad.push("reprint is not marked DUPLICATE");
+    await ev(`document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"})); return 1;`);
+    if (await ev(`return !!document.getElementById("shiftOv");`)) bad.push("Escape did not close it");
+    return bad.length ? bad.join("; ") : true;
+  });
+  await step("cashier: the patient's page lists the receipt for reprinting", async () => {
+    await ev(`document.getElementById("next").click(); return 1;`);
+    await until(`return !!document.getElementById("mrn");`);
+    await ev(`document.getElementById("mrn").value=${JSON.stringify(pat.id)}; document.getElementById("go").click(); return 1;`);
+    return (await until(`return !!document.querySelector("[data-receipt]");`)) ? true : await ev(`return document.body.innerText.slice(0,400);`);
   });
 
   // ================= 4. PHARMACY =================

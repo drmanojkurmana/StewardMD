@@ -7,6 +7,7 @@ import { encPHI, decPHI } from "./_queue.js";
 import { qAudit, getSession, getTicket } from "./_queue_engine.js";
 import { appendTimeline } from "./_queue_timeline.js";
 import { postBillingEvent } from "./_accounts_store.js";
+import { financialYearOf } from "./_region_in.js";
 
 function sanitize(s) { return String(s == null ? "" : s).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 80); }
 
@@ -282,10 +283,22 @@ export async function createInvoice(env, orgId, patientId, actor) {
   if (inv.total > 0) await toBooks(env, orgId, { kind: "invoice_posted", id, amountPaise: inv.total, date: today(), category: "consultation", payer: "patient" }, actor);
   return { ok: true, id, invoice: Object.assign({ id, status: "open" }, inv) };
 }
+/* A paid bill gets its receipt number in the SAME commit as the payment, guarded by both read versions: two cashiers
+ * can neither take the same number nor pay the same bill twice, and a failed payment uses up no number. */
 export async function payInvoice(env, orgId, invoiceId, method, actor, split) {
+  for (let i = 0; i < 20; i++) {
+    try { return await payInvoiceOnce(env, orgId, invoiceId, method, actor, split); }
+    catch (e) {
+      if (!e || e.code !== "precondition") throw e;
+      await new Promise((r) => setTimeout(r, 3 + Math.floor(Math.random() * 10)));
+    }
+  }
+  throw Object.assign(new Error("receipt_number_contention"), { status: 503 });
+}
+async function payInvoiceOnce(env, orgId, invoiceId, method, actor, split) {
   const d = await fsGet(env, "q_invoices/" + invoiceId);
   if (!d || !d.fields || d.fields.orgId !== orgId) return { ok: false, error: "not_found" };
-  if (d.fields.status === "paid") return { ok: true, already: true };
+  if (d.fields.status === "paid") return { ok: true, already: true, receiptNo: d.fields.receiptNo || "" };
   const lines = JSON.parse(d.fields.lines || "[]");
   const paidAt = Date.now();
   // Split tender (Cash + UPI): the two parts must add up to the invoice total to the paise, so the
@@ -298,7 +311,15 @@ export async function payInvoice(env, orgId, invoiceId, method, actor, split) {
       return { ok: false, error: "split_mismatch", message: "Cash + UPI must add up to the invoice total." };
     paidSplit = JSON.stringify({ cash, upi });
   }
-  const writes = [wUpdate(env, "q_invoices/" + invoiceId, Object.assign({ status: "paid", paidMethod, paidAt, paidUtcDay: utcDay(paidAt) }, paidSplit ? { paidSplit } : {}))];
+  const fy = financialYearOf(new Date(paidAt).toISOString());
+  const seriesPath = "q_receipt_seq/" + sanitize(orgId + "-" + fy);
+  const series = await fsGet(env, seriesPath);
+  const n = (((series && series.fields && series.fields.n) || 0) | 0) + 1;
+  const receiptNo = "RCP/" + fy + "/" + String(n).padStart(6, "0");
+  const writes = [
+    wUpdate(env, "q_invoices/" + invoiceId, Object.assign({ status: "paid", paidMethod, paidAt, paidUtcDay: utcDay(paidAt), receiptNo }, paidSplit ? { paidSplit } : {}), { updateTime: d.updateTime }),
+    series ? wUpdate(env, seriesPath, { n }, { updateTime: series.updateTime }) : wCreate(env, seriesPath, { orgId, fy, n })
+  ];
   lines.forEach((l) => { if (l.orderId) writes.push(wUpdate(env, "q_orders/" + l.orderId, { status: "paid", updatedAt: Date.now() })); });
   await fsCommit(env, writes);
   await qAudit(env, { hospitalId: orgId, ticketId: d.fields.patientId, actor: actor || "cashier", action: "invoice_pay", meta: paidSplit ? ("split cash:" + JSON.parse(paidSplit).cash + " upi:" + JSON.parse(paidSplit).upi) : paidMethod });
@@ -319,7 +340,40 @@ export async function payInvoice(env, orgId, invoiceId, method, actor, split) {
       if (sess && tkt) await appendTimeline(env, sess, tkt, "status", "Payment received - " + (paidSplit ? ("split cash:" + JSON.parse(paidSplit).cash + " upi:" + JSON.parse(paidSplit).upi) : paidMethod), actor || "Billing desk");
     }
   } catch (e) { /* the payment is already recorded; the visit note is best-effort */ }
-  return { ok: true };
+  return { ok: true, receiptNo };
+}
+const splitOf = (f) => { try { return f.paidSplit ? JSON.parse(f.paidSplit) : null; } catch (e) { return null; } };
+/* A patient's paid bills, newest first, for reprinting. A failed read throws: "no bills" is only said when it was read. */
+export async function paidInvoices(env, orgId, patientId) {
+  if (!patientId) return [];
+  const { rows, truncated } = await readAll(env, "q_invoices", [{ field: "patientId", value: patientId }, { field: "status", value: "paid" }], QUEUE_CAP);
+  if (truncated) throw Object.assign(new Error("invoices_too_many"), { status: 507 });
+  return rows.filter((r) => r.fields && r.fields.orgId === orgId && r.fields.status === "paid")
+    .map((r) => ({ id: r.id, receiptNo: r.fields.receiptNo || "", total: r.fields.total || 0, paidAt: r.fields.paidAt || 0, paidMethod: r.fields.paidMethod || "" }))
+    .sort((a, b) => b.paidAt - a.paidAt);
+}
+/* What the printed receipt shows. Only print:true counts as a print (a preview does not), and the server, not the desk,
+ * decides that a copy is a DUPLICATE. A line refunded since is marked, and an unreadable line fails the receipt rather than hide a refund. */
+export async function issueReceipt(env, orgId, invoiceId, actor, print) {
+  for (let i = 0; i < 20; i++) {
+    const d = await fsGet(env, "q_invoices/" + invoiceId);
+    if (!d || !d.fields || d.fields.orgId !== orgId) return { ok: false, error: "not_found" };
+    const f = d.fields;
+    if (f.status !== "paid") return { ok: false, error: "not_paid", message: "Only a paid bill has a receipt." };
+    const lines = await Promise.all(JSON.parse(f.lines || "[]").map(async (l) => {
+      const o = l.orderId ? await fsGet(env, "q_orders/" + l.orderId) : null;
+      const refunded = o && o.fields && o.fields.orgId === orgId && o.fields.status === "refunded" ? Math.max(0, Number(o.fields.refundAmount) || 0) : 0;
+      return { name: l.name || "", qty: l.qty || 1, unitPrice: l.unitPrice || 0, amount: l.amount || 0, refunded };
+    }));
+    const p = await getPatient(env, orgId, f.patientId);
+    const prints = (f.receiptPrints | 0) + 1;
+    if (print) try { await fsCommit(env, [wUpdate(env, "q_invoices/" + invoiceId, { receiptPrints: prints }, { updateTime: d.updateTime })]); }
+    catch (e) { if (!e || e.code !== "precondition") throw e; await new Promise((r) => setTimeout(r, 3 + Math.floor(Math.random() * 10))); continue; }
+    if (print) await qAudit(env, { hospitalId: orgId, ticketId: f.patientId, actor: actor || "cashier", action: "receipt_print", meta: (f.receiptNo || invoiceId) + " copy " + prints });
+    return { ok: true, receipt: { id: invoiceId, receiptNo: f.receiptNo || "", paidAt: f.paidAt || 0, paidMethod: f.paidMethod || "", split: splitOf(f), total: f.total || 0, lines,
+      refunded: lines.reduce((s, l) => s + l.refunded, 0), duplicate: prints > 1, patient: { id: f.patientId || "", name: (p && p.name) || "" } } };
+  }
+  throw Object.assign(new Error("receipt_contention"), { status: 503 });
 }
 export async function getInvoice(env, orgId, invoiceId) {
   const d = await fsGet(env, "q_invoices/" + invoiceId);
@@ -383,7 +437,7 @@ export async function shiftReport(env, orgId, offsetMinutes) {
       byMethod[key] += tot; byCount[key]++; paise += tot; count++;
       let split = null;
       try { split = f.paidSplit ? JSON.parse(f.paidSplit) : null; } catch (e) { split = null; }
-      invoices.push({ id: r.id, shortId: String(r.id || "").slice(-6).toUpperCase(), total: tot, paidMethod: m || "other", paidAt: f.paidAt || 0, split });
+      invoices.push({ id: r.id, receiptNo: f.receiptNo || "", shortId: String(r.id || "").slice(-6).toUpperCase(), total: tot, paidMethod: m || "other", paidAt: f.paidAt || 0, split });
     });
   }
   invoices.sort((a, b) => (b.paidAt || 0) - (a.paidAt || 0));
