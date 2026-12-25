@@ -4451,7 +4451,7 @@
     var kid = isChildQ(q) || /\b(?:newborn|neonat\w*|week(?:er)? baby)\b|\b(?:\d|1[0-7]) ?[mf]\b/i.test(q), infant = /\b(?:[1-9]|1[01])[- ]?months?[- ]?old\b/i.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|y)\b/i.test(q);
     return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols()]).then(function (x) {
       var pop = {}; if (!x[0] || !x[1]) return []; (x[2] || []).forEach(function (p) { pop[p.id] = p.population || ""; });
-      return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return infant && /asthma/.test(id) ? false : kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id, q);
+      return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return infant && /asthma/.test(id) || !kid && /(?:^|-)(?:children|child|childhood|paediatric|pediatric|neonatal|newborn|infants?|under-5s)(?:-|$)/.test(id) && !/baby|child|kid|infant|neonat|newborn|toddler/i.test(q) ? false : kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id, q);
     }).then(function (rows) {
       if (!rows.length) return null;
       var last = "", full = "", o = { pack: (opts && opts.pack) || undefined, systemOverride: T.SYSTEM, _grounding: null, _noCard: true, nPredict: 260, enough: function (t) { if (!full && T.enough(t, rows, q)) full = t.slice(0, t.lastIndexOf("\n") + 1); return !!full; } };
