@@ -287,8 +287,10 @@ try {
     return done === "y" ? true : "payment not recorded: " + await ev(`return (document.getElementById('err')||{}).textContent||'';`);
   });
   await step("cashier: the receipt opens, prints at all three paper sizes and a reprint says DUPLICATE", async () => {
+    // "Payment recorded" is also in the page's own script, so the step above can pass before the payment has landed.
+    if (!(await until(`return !!document.getElementById("rcOpen");`, 15000))) return "no Print receipt button after payment";
     await ev(`window.__prints=0; window.print=function(){window.__prints++;}; document.getElementById("rcOpen").click(); return 1;`);
-    if (!(await until(`return !!document.querySelector(".rc") && !document.getElementById("rcPrint").disabled;`))) return "no receipt: " + (await ev(`return document.body.innerText.slice(0,300);`));
+    if (!(await until(`return !!document.querySelector(".rc") && !document.getElementById("rcPrint").disabled;`))) return "no receipt: " + (await ev(`return JSON.stringify({sheet:(document.getElementById("shiftOv")||{}).innerText||null, err:(document.getElementById("rcErr")||{}).textContent, open:!!document.getElementById("rcOpen"), page:document.getElementById("app").innerText.slice(0,200)});`));
     const text = await ev(`return document.querySelector(".rc").innerText;`);
     if (!/RCP\/\d{4}\/000001/.test(text) || !/Ravi Kumar/.test(text) || !/Amoxicillin 500mg x 15/.test(text) || /DUPLICATE/.test(text)) return text;
     const want = { A4: [595, 842], A5: [420, 595], "58": [164, 0] }, bad = [];
