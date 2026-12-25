@@ -4097,9 +4097,10 @@
     return out;
   }
   var PROPHY = /^prophylaxis\b/i;   // co-amoxiclav to treat a child's UTI was answered with "do not use it", the line on prophylaxis
+  var _wordWarn = "";   // the last warning found by shared words alone, so that answerPlain can tell it from a rule
   function pageWarning(d, p, q, h) {
     var w = warnLines(d, q, h.map(function (t) { return t && t.q || ""; }).join(" . ") + " . " + q).filter(function (x) { return forThisPatient(x, q) && (!PROPHY.test(x) || /\b(?:proph\w*|prevent\w*|recurr\w*)\b/i.test(q)); });
-    return w.length ? "**Check first: the StewardMD page \"" + p.title + "\" warns about this.**\n" + w.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base." : "";
+    return w.length ? (_wordWarn = "**Check first: the StewardMD page \"" + p.title + "\" warns about this.**\n" + w.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.") : "";
   }
   /* "Phaeochromocytoma crisis, beta-blocker first?" opened no page, so the model answered alone. A page whose illness is named in the question may
    * still warn. Used only for its warning, and only when the answer would otherwise be left to the model. */
@@ -4468,8 +4469,8 @@
   }
   function answerPlain(pkg, opts, onDelta) {
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
-      // A page summary does not deal with "wait for the culture before antibiotics, ok?": 6 of 14 were no use or unsafe (blind review, 2026-12-25).
-      return top && top.indexOf("**" + TOP_HEAD) === 0 ? stepAnswer(pkg, opts, onDelta).then(function (st) { return st || top; }) : top;
+      // For a proposed step, a page summary or a warning that only shares words with the plan comes second: of 33 such answers 8 were unsafe, 3 with the plan check (blind review, 2026-12-25).
+      return top && (top.indexOf("**" + TOP_HEAD) === 0 || top === _wordWarn) ? stepAnswer(pkg, opts, onDelta).then(function (st) { return st || top; }) : top;
     }).then(function (top) {
       if (top && top.step) return top;
       // The page's own warning goes above the model's answer, never instead of it: replacing it lost the fuller answer on 5 of 228 chat questions (2026-12-22).
