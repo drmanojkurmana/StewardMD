@@ -64,3 +64,16 @@ picture after the answer. Built by `tools/otos-real-pictures.py` from checked cr
 Public datasets without a stated licence (OtitisMediaKPJ, eardrum.zip, Ear imagery database) and non-commercial ones (BAGLS-VF) were NOT used.
 No good free picture yet: marginal perforation, bullous myringitis, wax, otitis externa, foreign body, exostoses, granulation, Schwartze sign,
 Ramsay Hunt, inferior turbinate, Little's area, septal haematoma, septal perforation, angiofibroma, SLN palsy, Reinke oedema, acute laryngitis.
+
+## The sculpted larynx (2026-12-25)
+- `otos-larynx.mjs` draws the larynx of the Scope Lab. `otos-3d.mjs larynxView` imports it and falls back to the older height
+  field (`larynxField`) if a file fails, or when localStorage `smd_otos_larynx` is `"0"`.
+- **The shape is a formula, not a scan:** `tools/otos-larynx-form.py` (adult sizes, one smooth field in mm). `tools/otos-larynx.py`
+  meshes it to `otos/scope/larynx-1.glb`; `tools/otos-larynx-growths.py` makes `larynx-growths-1.glb`: nodules, polyp, cyst,
+  granuloma, papillomas, carcinoma, leukoplakia and Reinke's oedema, each melted into the cord it grows on, and two whole
+  larynxes (`malacia`, `swollen`). Dev only; no patient images are used. Like the rest of Otós it is a draft until an ENT surgeon has seen it.
+- **Growths are drawn for the right cord** and mirrored for the left (`uSide`). Never let a missing growth pass quietly: a sick
+  cord would look healthy, so both files load or the older drawing shows. `test/otos-scope.test.mjs` checks every finding has one.
+- Cord positions still come only from `otos-models/scope.js`; the shader moves the surface to them. In the file the cords stand 5 mm open.
+- A new lesion kind needs a shape in `KINDS` (tools) and a colour in `PAINTS` (`otos-larynx.mjs`).
+- The same lining sits in the 3D Builds design "Larynx and vocal cords", with cartilages and moving arytenoids.
