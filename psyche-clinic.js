@@ -18,7 +18,7 @@
     ad: T("Antidepressants", "अवसादरोधी"), ap: T("Antipsychotics", "एंटीसाइकोटिक"), from: T("From", "इससे"), to: T("To", "इस पर"), always: T("Every time", "हर बार"), sched: T("Schedule", "समय-सारणी"), units: T("If the lab gives 2.4 x 10^9/L, that is 2400.", "लैब 2.4 x 10^9/L दे तो वह 2400 है।"), unitQ: T("Did the lab give this in thousands? Then enter {n}.", "क्या लैब ने हज़ार में दिया है? तो {n} लिखें।"),
     lab: T("Clinic number or initials", "क्लिनिक नंबर या आद्याक्षर"), labPh: T("Never a name", "नाम कभी नहीं"), med: T("Medicine", "दवा"), start: T("Started on", "शुरू हुई"), last: T("Last test or injection", "पिछली जाँच या इंजेक्शन"), lastR: T("Last kidney and thyroid test", "पिछली किडनी और थायरॉइड जाँच"), every: T("Days between injections", "इंजेक्शन के बीच दिन"), drug: T("Injection", "इंजेक्शन"),
     save: T("Save", "सहेजें"), need: T("Enter a clinic number or initials.", "क्लिनिक नंबर या आद्याक्षर दर्ज करें।"), needD: T("Enter the start date, today or earlier.", "शुरू की तारीख दर्ज करें, आज या पहले की।"), done: T("Done today", "आज हो गया"), addMed: T("Add a medicine", "दवा जोड़ें"), due: T("Due {d}", "{d} को देय"), lateBy: T("Late by {n} days", "{n} दिन की देरी"), today: T("Due today", "आज देय"),
-    scores: T("Scores", "स्कोर"), addS: T("Add a score", "स्कोर जोड़ें"), scale: T("Scale", "स्केल"), total: T("Total", "कुल"), openS: T("Open the scale", "स्केल खोलें"), badS: T("That is above the most this scale can give ({n}).", "यह इस स्केल के अधिकतम ({n}) से ज़्यादा है।"), sfx: T("Side effects today", "आज के दुष्प्रभाव"), note: T("Copy a follow-up note", "फ़ॉलो-अप नोट कॉपी करें"), del: T("Remove this patient", "यह मरीज़ हटाएँ"), rm: T("Remove", "हटाएँ"), saved: T("Saved", "सहेजा गया"), look: T("See schedule and advice", "समय-सारणी और सलाह देखें")
+    scores: T("Scores", "स्कोर"), addS: T("Add a score", "स्कोर जोड़ें"), scale: T("Scale", "स्केल"), total: T("Total", "कुल"), openS: T("Open the scale", "स्केल खोलें"), badS: T("That is above the most this scale can give ({n}).", "यह इस स्केल के अधिकतम ({n}) से ज़्यादा है।"), sfx: T("Side effects today", "आज के दुष्प्रभाव"), note: T("Copy a follow-up note", "फ़ॉलो-अप नोट कॉपी करें"), del: T("Remove this patient", "यह मरीज़ हटाएँ"), rm: T("Remove", "हटाएँ"), saved: T("Saved", "सहेजा गया"), tests: T("Tasks done", "किए गए टास्क"), look: T("See schedule and advice", "समय-सारणी और सलाह देखें")
   };
   Object.keys(STR).forEach(function (k) { P.STR["c_" + k] = STR[k]; });
   function S(k, v) { return s("c_" + k, v); }
@@ -27,7 +27,7 @@
   var WHAT = { anc: "Neutrophil count", level: "Lithium level", renal: "Kidney and thyroid tests", vpa: "Blood count, liver tests, weight", depot: "Injection", metab: "Weight, waist, BP, glucose, lipids" };
 
   function save() { if (L.error) { I.toast(S("bad")); return Promise.resolve(false); } return P.clinic.write(L.list).then(function (ok) { if (!ok) I.toast(s("noSave")); remind(); return ok; }); }
-  function read() { return P.clinic.read().then(function (r) { L.list = r.list; L.error = !!r.error; L.ready = true; }); }
+  function read() { return P.clinic.read().then(function (r) { L.list = r.list; L.error = !!r.error; L.ready = true; L.who = P.clinic.who(); }); }
   function dues(p, t) { var o = []; (p.meds || []).forEach(function (m, i) { C.due(m, t).forEach(function (x) { x.m = m; x.i = i; o.push(x); }); }); return o.sort(function (a, b) { return a.day - b.day; }); }
   function today() { return C.dayNum(P.todayStr()); }
   // One morning reminder on the next day that something is due (9 am), without saying who.
@@ -38,7 +38,7 @@
   }
   function dueTxt(x) { return x.late > 0 ? S("lateBy", { n: x.late }) : x.late === 0 ? S("today") : S("due", { d: P.dayTxt(x.day) }); }
 
-  function render(focusSel) { if (!L.ready) read().then(function () { if (host.isOpen() && st.view === "hub" && st.prefs.tab === "clinic") render(focusSel); }); P.home("clinic", STR.sub, "clinic.json", function (d) { dat = d; return body(); }, focusSel); }
+  function render(focusSel) { if (!L.ready || L.who !== P.clinic.who()) read().then(function () { if (host.isOpen() && st.view === "hub" && st.prefs.tab === "clinic") render(focusSel); }); P.home("clinic", STR.sub, "clinic.json", function (d) { dat = d; return body(); }, focusSel); }
   function body() {
     var t = today(), l = L.list.map(function (p) { return { p: p, d: dues(p, t) }; }).sort(function (a, b) { return (a.d[0] ? a.d[0].day : 1e9) - (b.d[0] ? b.d[0].day : 1e9); });
     return '<h2 class="sp-h2">' + H("mine") + "</h2>" + (L.error ? '<div class="psy-warn" role="alert"><p>' + H("bad") + "</p>" + P.btn("cwipe", STR.wipe) + "</div>" : "") +
@@ -47,7 +47,7 @@
       [["clozapine", "droplet", "clz"], ["missed", "clock", "miss"], ["lithium", "flask", "li"], ["late", "syringe", "late"], ["switch", "refresh", "sw"], ["phone", "note", "ph"]].map(function (x) { return I.row("ctool", ' data-t="' + x[0] + '"', I.tile(x[1]), H(x[2]), H(x[2] + "L"), ""); }).join("") + '</ul><p class="sp-note">' + P.h("unit") + "</p>";
   }
   function toClinic(sel) { P.toHub("clinic", sel); }
-  A.cwipe = function (b) { if (b.getAttribute("data-s") !== "1") { b.setAttribute("data-s", "1"); b.textContent = S("sure"); return; } P.clinic.wipe(); L = { list: [], error: false, ready: true }; I.renderHub(); };
+  A.cwipe = function (b) { if (b.getAttribute("data-s") !== "1") { b.setAttribute("data-s", "1"); b.textContent = S("sure"); return; } P.clinic.wipe(); L = { list: [], error: false, ready: true, who: P.clinic.who() }; I.renderHub(); };
 
   /* ---------- quick answers ---------- */
   function answer(x) { return x ? '<div class="psy-ans is-' + x[0] + '"><b>' + en(x[1]) + "</b><p>" + en(x[2]) + "</p></div>" : ""; }
@@ -135,6 +135,7 @@
       p.meds.map(function (m, i) { var ds = C.due(m, t); return '<div class="psy-card"><div class="psy-inj-h"><b>' + en(m.kind === "depot" ? dat.depot.drugs[m.drug][0] : KIND[m.kind]) + "</b>" + (m.kind === "clozapine" ? '<span class="psy-tag">' + en(dat.clz.regions[m.region || "india"].t) + "</span>" : "") + '</div><ul class="psy-log">' + ds.map(function (x) { return '<li class="' + (x.late >= 0 ? "now" : "") + '"><b>' + en(WHAT[x.what]) + "</b><span>" + esc(dueTxt(x)) + "</span></li>"; }).join("") + '</ul><div class="psy-two">' + ds.map(function (x) { return P.btn("cdone", ds.length > 1 ? (P.hi() ? S("done") + ": " : S("done") + ": ") + WHAT[x.what] : STR.done, { t: i, v: x.what, icon: "check", kind: x.late >= 0 ? "pri" : "sec" }); }).join("") + "</div>" + P.links([["clinic", m.kind === "clozapine" ? "clozapine" : m.kind === "lithium" ? "lithium" : m.kind === "depot" ? "late" : "facts-" + m.kind, S("look")]]) + '<button type="button" class="sp-link" data-act="crm" data-t="' + i + '">' + H("rm") + "</button></div>"; }).join("") + P.btn("cmore", STR.addMed, { icon: "plus" }) +
       '<h2 class="sp-h2">' + H("scores") + "</h2>" + Object.keys(by).map(function (k) { var z = dat.scales.filter(function (q) { return q[0] === k; })[0], v = by[k]; return '<div class="psy-score"><b>' + esc(z[1]) + "</b>" + trend(v.map(function (x) { return x.v; }), z[2]) + "<span>" + v.slice(-4).map(function (x) { return x.v + " (" + P.dayTxt(C.dayNum(x.d)).replace(/ \d{4}$/, "") + ")"; }).join(", ") + "</span></div>"; }).join("") +
       '<div class="psy-chips">' + dat.scales.map(function (q) { return P.chip("cscl", q[0], esc(q[1]), scl === q[0]); }).join("") + '</div><div class="psy-two">' + P.field("cTot", STR.total, { mode: "numeric" }) + P.btn("cscore", STR.addS, { icon: "plus" }) + "</div>" + P.links([["calc", scl, S("openS")]]) +
+      ((p.tests || []).length ? '<h2 class="sp-h2">' + H("tests") + '</h2><ul class="psy-log">' + p.tests.slice().reverse().map(function (x) { return "<li><b>" + en(x.name) + "</b><span>" + en(x.text) + ", " + P.dayTxt(C.dayNum(x.d)) + "</span></li>"; }).join("") + "</ul>" : "") +
       '<h2 class="sp-h2">' + H("sfx") + '</h2><div class="psy-chips">' + dat.sfx.map(function (x, i) { return P.chip("cfx", i, en(x), fx[i]); }).join("") + "</div>" + P.btn("cnote", STR.note, { icon: "copy", kind: "pri" }) + '<p class="sp-small">' + H("keep") + "</p>" + P.btn("cdel", STR.del) });
     A.cdone = function (b) { var m = p.meds[+b.getAttribute("data-t")], w = b.getAttribute("data-v"), d = P.todayStr(); if (w === "renal") m.lastRenal = d; else { m.last = d; if (w === "level") m.changed = ""; } save().then(function (ok) { if (ok) I.haptic("success"); patient(id); }); };
     A.crm = function (b) { if (b.getAttribute("data-s") !== "1") { b.setAttribute("data-s", "1"); b.textContent = S("sure"); return; } p.meds.splice(+b.getAttribute("data-t"), 1); save().then(function () { patient(id); }); };
@@ -151,8 +152,8 @@
   }
   function factsScreen(k, t) { return function (back) { P.screen({ view: "psy-fact", fresh: true, title: t, again: function () { F["facts-" + k](back); }, back: back, html: facts(dat[k === "valproate" ? "vpa" : "metab"].facts) + P.refList(dat.refs, dat[k === "valproate" ? "vpa" : "metab"].refs) }); }; }
   F["facts-valproate"] = factsScreen("valproate", "Valproate"); F["facts-metabolic"] = factsScreen("metabolic", "Metabolic checks");
-  // Signing in as someone else reads that account's own list.
-  G.addEventListener("storage", function () { L.ready = false; });
-  host._clinic = { state: function () { return L; }, dues: dues };
+  // A finished task can be kept with a patient (psyche-tasks.js): {id, name, d, main, unit, text}.
+  host._clinic = { state: function () { return L; }, dues: dues, list: function () { return (L.ready && L.who === P.clinic.who() ? Promise.resolve() : read()).then(function () { return L.error ? [] : L.list; }); },
+    addTest: function (pid, rec) { var p = find(pid); if (!p) return Promise.resolve(false); (p.tests = p.tests || []).push(rec); return save(); } };
   host.registerHome({ id: "clinic", icon: "steth", title: STR.tab, line: STR.line, render: render });
 })(typeof window !== "undefined" ? window : this);

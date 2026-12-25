@@ -141,6 +141,7 @@
     } catch (e) { return null; }
   }
   var clinic = {
+    who: uid,
     ok: function () { return !!vault(); },
     // {list, error}: an unreadable store is reported, never treated as empty, so a save can not overwrite it.
     read: function () {
