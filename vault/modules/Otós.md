@@ -78,3 +78,17 @@ Ramsay Hunt, inferior turbinate, Little's area, septal haematoma, septal perfora
 - Cord positions still come only from `otos-models/scope.js`; the shader moves the surface to them. In the file the cords stand 5 mm open.
 - A new lesion kind needs a shape in `KINDS` (tools) and a colour in `PAINTS` (`otos-larynx.mjs`).
 - The same lining sits in the 3D Builds design "Larynx and vocal cords", with cartilages and moving arytenoids.
+
+## The sculpted nose and the ear lumps (2026-12-25)
+
+- **Nose (`otos-nose.mjs`, `otos/scope/nose-1.glb`):** one surface from the nostril to the back of the nasopharynx: vestibule with hairs,
+  curled inferior, middle and superior turbinates, uncinate process, hiatus, bulla, basal lamella, sphenoethmoidal recess and ostium,
+  choana, torus and mouth of the auditory tube, fossa of Rosenmuller, adenoid. Written as a formula in `tools/otos-nose.py`
+  (dev only), which also melts in every lesion and keeps only the part it changes; the septal perforation is a whole nose of its own.
+- `MARKS` (places) and `WAY` (the scope's path at each level) are in `otos-nose.mjs`; `STOPS` in `otos-3d.mjs` repeats depth and
+  height so a stop can be set before the model arrives. A test keeps the two the same. A scope stops where a lesion blocks it (`STOP`).
+- **Ear (`otos-canal.mjs`):** exostoses, blisters and discharge are the canal's own skin raised and recoloured; wax and fungus are
+  rough sheets; bullae and a glomus belong to the drum.
+- **Off switches:** localStorage `smd_otos_nose` = `"0"`, `smd_otos_ear` = `"0"`, `smd_otos_larynx` = `"0"` bring the older drawings back. A
+  model that fails to load does the same by itself (`sculpted()` in `otos-3d.mjs`).
+- Compared by eye with the real photos in `otos/real`. **Not done:** a real phone, an ENT surgeon's review. Still a draft.

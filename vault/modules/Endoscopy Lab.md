@@ -291,3 +291,18 @@ The simulated vessel feeds 16 linked flow cells. Blood travels toward a pool who
 Clip tips sample the bed height. A tip near the segment occupied by a prior clip stops above it and blocks deployment. This check covers tip contact only. The shaft and tissue do not have a full collision solver. During division the tissue bridge narrows unevenly around the loop. The final underside follows the same mesh into release.
 
 The four lumen outlines use 16 radial brightness samples per image. The first uses a cropped frame from a locally authorized endoscopy clip. The others use the credited REAL-Colon frames rc-147, rc-189 and rc-154 from video 001-011. Each ray ends at a mean RGB intensity above 105 or the sampling limit. The renderer normalizes, bounds and smooths radial variation before blending it into a fold. Assignments to simulated sites are illustrative. The images provide no metric depth, confirmed segment correspondence or patient-specific 3D reconstruction. No personal source images ship in the app.
+
+## Throat, retroflexion and stomach against real frames (`edl76`, 2026-12-25)
+
+Compared side by side with the HyperKvasir frames already in the atlas (retroflex stomach, pylorus, Z-line, caecum).
+
+- **Sculpted throat:** `assets/endolab/throat.bin` (190 KB, made by `tools/endolab-throat.py` from the Otós larynx) replaces the painted
+  plate and the epiglottis from about 9.8 to 14 cm. The larynx is pushed forward as the tip slides behind it, the slit is the wall's own
+  ring at `PLATE + 0.6`, and slipping through it gives a short red-out (`veil`). A throat frame costs about a fifth of the plate's.
+  Off: localStorage `smd_endolab_throat` = `"0"`. Until the file has loaded, or if it fails, the plate is drawn.
+- **Retroflexion (`retroField`):** folds gathered at the cardia that run out, fork and wander, a lip round the shaft, a black shaft.
+  Worked out once per shaft size and air, then only placed each frame.
+- **Gastric body:** nine rugae with sharp creases (`ruga`), bent by slow waves; the lesser curve stays smooth.
+- **Antrum, pylorus, caecum:** detail and wet film are laid on from the front where the wall faces the lens, so they no longer streak
+  into rays; the bulb beyond the pylorus is dark; the taeniae on the caecal pole are low, curved bands.
+- **Not done:** a real phone, a gastroenterologist's review. The draft mark stays.
