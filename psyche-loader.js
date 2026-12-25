@@ -4,7 +4,7 @@
    Off for everyone (PUBLIC below). To test it: localStorage smd_psyche = "1", or ?psyche=1 for this load. */
 (function (G) {
   "use strict";
-  var V = "psy2";
+  var V = "psy3";
   var PUBLIC = false; // hidden until a psychiatrist has checked the content (owner 2026-12-25); true shows it to everyone
   var CSS = ["specialty.css", "specialty-real.css", "psyche.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
