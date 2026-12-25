@@ -1885,7 +1885,12 @@
    * list is not loaded yet or nothing matches; the cloud answer then simply goes without it. */
   function protocolForQuestion(pkg) {
     if (!_protoList) { loadProtocols(); return null; }
-    if (!TREAT_Q.test(String((pkg && pkg.question) || ""))) return null;
+    // Cite2 (Job K): dose-bearing questions often name no TREAT_Q word ("anticoagulation in
+    // acute PE", "eclampsia magnesium", "septic shock first hour"), so the protocol never
+    // attached. Under cite2 the name match in protocolFor is gate enough; flag off unchanged.
+    var _cite2 = false;
+    try { _cite2 = !!(typeof window !== "undefined" && window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()); } catch (e) {}
+    if (!_cite2 && !TREAT_Q.test(String((pkg && pkg.question) || ""))) return null;
     var p = protocolFor(pkg, _protoList);
     return p ? { id: p.id, title: p.title, summary: String(p.summary || "").slice(0, 700) } : null;
   }

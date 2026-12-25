@@ -1,0 +1,319 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "ischemic_stroke",
+    "name": "Acute ischemic stroke",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Stroke is a clinical diagnosis: abrupt-onset focal neurologic deficit from a vascular cause; imaging is used to support it and to separate ischemia from hemorrhage (p.3427).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Time-is-brain: with complete arterial occlusion, neurons die within roughly 4-10 minutes; flow <16-18 mL/100 g/min infarcts within an hour, while 18-20 mL/100 g/min causes reversible ischemia unless prolonged (p.3439).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "The ischemic penumbra is reversibly dysfunctional tissue around the infarct core; it is the target of reperfusion and can be visualized as a perfusion-diffusion (or CT-perfusion) mismatch (p.3439).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A useful triage rule of thumb is that a deficit maximal at onset (or one that remits) favors ischemia, whereas a depressed conscious level, very high initial blood pressure, or progressive worsening favors hemorrhage - though no clinical feature reliably separates them, so CT is required (p.3440).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "The public FAST acronym (Facial weakness, Arm weakness, Speech difficulty, Time) captures common stroke features and emphasizes time-sensitivity; about 85% of ischemic stroke patients have hemiparesis (p.3428).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Stroke onset is timed from when the patient was last seen well, not when found; wake-up strokes default to bedtime, though advanced imaging may still allow treatment selection (p.3441).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Cerebellar infarction can masquerade as labyrinthitis with vertigo and vomiting; accompanying head/neck pain should prompt suspicion of vertebral dissection, and even small cerebellar edema can obstruct CSF and compress the brainstem (p.3440).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Roughly 30% of ischemic strokes remain cryptogenic despite thorough evaluation (p.3443).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Finger-stick blood glucose - one of only two tests (with brain imaging) truly required before IV thrombolysis",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "ECG and continuous cardiac telemetry to detect atrial fibrillation or recent MI; ambulatory monitoring if AF not captured inpatient",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Echocardiography (transthoracic/transoesophageal); bubble-contrast study to detect right-to-left shunt / PFO",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Carotid duplex ultrasound and transcranial Doppler (can also detect microemboli)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CT/MR perfusion imaging to define the penumbra and select late-window candidates",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "MRI with diffusion-weighted imaging - most sensitive for acute infarction, especially in the posterior fossa, and detects new infarction after TIA",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Catheter cerebral angiography (gold standard for stenosis/vasculopathy; reserved for when noninvasive studies are inadequate)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Secondary-prevention workup: lipid profile, ESR, FBC, electrolytes, renal function, coagulation (PT/PTT); selective thrombophilia/vasculitis screen in young or cryptogenic cases",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.3427-3450 (Ch 437 Introduction to Cerebrovascular Diseases; Ch 438 Ischemic Stroke)"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Acute ischemic stroke: TIME-CRITICAL: activate stroke pathway, non-contrast CT immediately. IV thrombolysis if within window and no contraindication: tenecteplase 0.25 mg/kg single bolus (FDA approved for stroke in March 2025) or alteplase. Mechanical thrombectomy for large-vessel occlusion up to 24 h in selected patients, including those with a large ischaemic core (SELECT2, ANGEL-ASPECT). Aspirin 300 mg once haemorrhage excluded (delay 24 h after thrombolysis). Admit to stroke unit; permissive hypertension, glucose/temperature control, swallow screen, early secondary prevention.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Non-contrast CT ± CT angio/perfusion; Glucose, ECG; Carotid imaging, echo",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Acute ischemic stroke: alteplase: 0.9 mg/kg (max 90 mg): 10% as bolus, remainder over 60 min IV single treatment course — Reperfuses ischaemic tissue within the licensed window (typically ≤4.5 h) once haemorrhage is excluded.; tenecteplase: 0.25 mg/kg (max 25 mg) as a single IV bolus IV single bolus — Single-bolus thrombolytic alternative to alteplase, especially where thrombectomy is planned.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Acute ischemic stroke: TIME-CRITICAL: activate stroke pathway, non-contrast CT immediately. IV thrombolysis if within window and no contraindication: tenecteplase 0.25 mg/kg single bolus (FDA approved for stroke in March 2025) or alteplase. Mechanical thrombectomy for large-vessel occlusion up to 24 h in selected patients, including those with a large ischaemic core (SELECT2, ANGEL-ASPECT). Aspirin 300 mg once haemorrhage excluded (delay 24 h after thrombolysis). Admit to stroke unit; permissive hypertension, glucose/temperature control, swallow screen, early secondary prevention.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (adjunct) for Acute ischemic stroke: aspirin: 300 mg once daily oral / rectal / NG once daily for for 2 weeks, then switch to long-term secondary-prevention antiplatelet — Reduces early recurrence; start once haemorrhage excluded and delay 24 h after thrombolysis.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "stroke cva hemiparesis thrombolysis"
+   }
+  ],
+  "retrieved": [],
+  "treatment": {
+   "diseaseId": "ischemic_stroke",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Time-critical reperfusion: thrombolysis ± thrombectomy",
+    "steps": [
+     "TIME-CRITICAL: activate stroke pathway, non-contrast CT immediately.",
+     "IV thrombolysis if within window and no contraindication: tenecteplase 0.25 mg/kg single bolus (FDA approved for stroke in March 2025) or alteplase.",
+     "Mechanical thrombectomy for large-vessel occlusion up to 24 h in selected patients, including those with a large ischaemic core (SELECT2, ANGEL-ASPECT).",
+     "Aspirin 300 mg once haemorrhage excluded (delay 24 h after thrombolysis).",
+     "Admit to stroke unit; permissive hypertension, glucose/temperature control, swallow screen, early secondary prevention."
+    ],
+    "drugRefs": [
+     "alteplase",
+     "tenecteplase"
+    ],
+    "dosing": [
+     {
+      "drug": "alteplase",
+      "label": "IV thrombolysis",
+      "dose": "0.9 mg/kg (max 90 mg): 10% as bolus, remainder over 60 min",
+      "route": "IV",
+      "freq": "single treatment course",
+      "duration": null,
+      "coverage": null,
+      "why": "Reperfuses ischaemic tissue within the licensed window (typically ≤4.5 h) once haemorrhage is excluded."
+     },
+     {
+      "drug": "tenecteplase",
+      "label": "IV thrombolysis (alternative)",
+      "dose": "0.25 mg/kg (max 25 mg) as a single IV bolus",
+      "route": "IV",
+      "freq": "single bolus",
+      "duration": null,
+      "coverage": null,
+      "why": "Single-bolus thrombolytic alternative to alteplase, especially where thrombectomy is planned."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "adjunct",
+     "drugRefs": [
+      "aspirin"
+     ],
+     "dosing": [
+      {
+       "drug": "aspirin",
+       "label": "Antiplatelet",
+       "dose": "300 mg once daily",
+       "route": "oral / rectal / NG",
+       "freq": "once daily",
+       "duration": "for 2 weeks, then switch to long-term secondary-prevention antiplatelet",
+       "coverage": null,
+       "why": "Reduces early recurrence; start once haemorrhage excluded and delay 24 h after thrombolysis."
+      }
+     ]
+    }
+   ],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "alteplase",
+    "tenecteplase",
+    "aspirin"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "sudden vertigo hearing normal stroke neuritis",
+   "grounded": "Acute ischemic stroke"
+  },
+  "question": "sudden vertigo with hearing normal, how to tell stroke from neuritis",
+  "protocol": {
+   "id": "acute-ischaemic-stroke",
+   "title": "Acute ischaemic stroke: thrombolysis and thrombectomy",
+   "summary": "Time-critical reperfusion: IV tenecteplase 0.25 mg/kg (max 25 mg) or alteplase 0.9 mg/kg (max 90 mg) within 4.5 hours for disabling deficits with BP below 185/110 mmHg, thrombectomy for large vessel occlusion up to 24 hours in selected patients, then aspirin and stroke unit care.",
+   "lines": [
+    "Tenecteplase: 0.25 mg/kg IV single bolus over 5 to 10 seconds (max 25 mg). Within 4.5 hours, or extended window with imaging selection. Stroke dose only: never use the STEMI weight-band dose (30 to 50 mg).",
+    "Alteplase: 0.9 mg/kg IV (max 90 mg): 10% as bolus over 1 minute, remaining 90% infused over 60 minutes. Children 28 days to 18 years: 0.9 mg/kg may be considered (AHA/ASA 2026).",
+    "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat once; or 10 mg IV then infusion 2 to 8 mg/min. To bring BP below 185/110 mmHg before, and below 180/105 mmHg after, reperfusion. Avoid in asthma, heart block, bradycardia.",
+    "Nicardipine: 5 mg/h IV infusion, increase by 2.5 mg/h every 5 to 15 minutes, max 15 mg/h. Alternative to labetalol; availability varies in India.",
+    "Aspirin: 300 mg orally, rectally or by NG tube within 24 to 48 hours, then 75 to 150 mg daily. After thrombolysis start after the 24-hour scan. NICE continues 300 mg daily for 2 weeks.",
+    "Clopidogrel (with aspirin): 300 to 600 mg orally loading, then 75 mg daily for 21 days. Minor non-cardioembolic stroke not thrombolysed; then single antiplatelet.",
+    "Cryoprecipitate: 10 units IV; repeat if fibrinogen below 150 mg/dL. Symptomatic ICH after thrombolysis.",
+    "Tranexamic acid: 10 to 15 mg/kg IV over 20 minutes. Alternative or adjunct for thrombolysis-related ICH.",
+    "Check capillary glucose immediately: hypoglycaemia below 60 mg/dL (3.3 mmol/L) mimics stroke and must be corrected before any thrombolysis decision.",
+    "Score NIHSS. Suspect large vessel occlusion (LVO) with gaze deviation, aphasia or neglect, dense hemiparesis or NIHSS 6 or more.",
+    "Oxygen only to keep SpO2 above 94%. Isotonic saline; avoid hypotonic or glucose-containing fluids. Nil by mouth until a swallow screen is passed.",
+    "Coagulation exclusions: platelets below 100,000/mm3, INR above 1.7, aPTT above 40 s, PT above 15 s, treatment-dose LMWH within 24 hours, DOAC within 48 hours unless drug-specific tests are normal.",
+    "BP must be below 185/110 mmHg before the bolus and kept below 180/105 mmHg for 24 hours after. If it cannot be brought below 185/110 mmHg, do not thrombolyse.",
+    "ICA or M1 occlusion within 6 hours with NIHSS 6 or more, pre-stroke mRS 0 to 1 and ASPECTS 3 to 10: thrombectomy recommended. Also reasonable with ASPECTS 0 to 2 (age below 80, no significant mass effect) or pre-stroke mRS 2 with ASPECTS 6 or more.",
+    "ICA or M1 occlusion at 6 to 24 hours: thrombectomy when imaging shows salvageable tissue by DAWN (clinical-core mismatch, up to 24 hours) or DEFUSE 3 (perfusion mismatch, up to 16 hours) criteria, and for large core ASPECTS 3 to 5 if age below 80, NIHSS 6 or more, mRS 0 to 1 and no significant mass effect.",
+    "Basilar artery occlusion within 24 hours: thrombectomy recommended if pre-stroke mRS 0 to 1, NIHSS 10 or more and PC-ASPECTS 6 or more; benefit uncertain at NIHSS 6 to 9.",
+    "After thrombectomy keep BP at or below 180/105 mmHg for 24 hours; do not target systolic BP below 140 mmHg after successful reperfusion (harmful).",
+    "Aspirin 300 mg orally (rectally or by nasogastric tube if dysphagic) within 24 to 48 hours in patients not thrombolysed. After thrombolysis, give no antiplatelet or anticoagulant for 24 hours; start once the 24-hour scan excludes haemorrhage.",
+    "Minor non-cardioembolic stroke not thrombolysed (NIHSS 3 or less, or up to 5 with large artery atherosclerosis): aspirin plus clopidogrel for 21 days, ideally started within 24 hours (up to 72 hours), then a single antiplatelet.",
+    "No reperfusion therapy: treat BP only if 220/120 mmHg or higher, lowering by about 15% over the first 24 hours; otherwise allow permissive hypertension.",
+    "Keep glucose 140 to 180 mg/dL (7.8 to 10 mmol/L); treat values below 60 mg/dL (3.3 mmol/L). Tight control to 80 to 130 mg/dL is not recommended.",
+    "Treat fever above 38°C and look for infection; formal swallow screen before oral intake; intermittent pneumatic compression for immobile patients; care in a stroke unit.",
+    "Symptomatic ICH after thrombolysis: cryoprecipitate 10 units IV (repeat if fibrinogen below 150 mg/dL) or tranexamic acid 10 to 15 mg/kg IV over 20 minutes; urgent neurosurgical and haematology input.",
+    "Orolingual angioedema (higher risk with ACE inhibitors): stop the infusion, hold ACE inhibitor, give IV methylprednisolone 125 mg and an antihistamine; IM adrenaline 0.5 mg if progressing; secure the airway early.",
+    "Giving the cardiac tenecteplase dose (up to 50 mg by weight band) for stroke."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}
