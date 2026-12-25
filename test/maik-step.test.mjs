@@ -59,3 +59,7 @@ test("prevention lines stay out of a treatment question", () => {
   const R = [{ k: "treatment", s: 0.9, t: "Doxycycline 100 mg twice daily for 7 days." }, { k: "prevention", s: 0.8, t: "For short, high-risk exposures: weekly doxycycline, started before and continued for 6 weeks after exposure." }];
   assert.equal(T.pickLines(R, "scrub typhus, starting doxycycline, ok?").length, 1); assert.equal(T.pickLines(R, "scrub typhus prophylaxis for a trek, ok?").length, 2);
 });
+test("four bullets are enough", () => {
+  const b = ["Treat fever early.", "Control the glucose level.", "Start nimodipine 60 mg orally.", "Check sodium every day.", "Watch the pupils hourly."], t = (n) => say("2", b.slice(0, n)) + "\n";
+  assert.equal(T.enough(t(3), SAH, "ok?"), false); assert.equal(T.enough(t(4), SAH, "ok?"), true); assert.equal(T.enough("", SAH, "ok?"), false);
+});

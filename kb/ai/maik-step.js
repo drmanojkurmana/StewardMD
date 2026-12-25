@@ -116,6 +116,8 @@
     return (line ? "**" + (warns ? "Check first: the StewardMD page \"" + line.title + "\" says" : "From the StewardMD page \"" + line.title + "\"") + ":**\n- " + shown(line) + "\n" : "") +
       (out.length ? (line ? "\n" : "") + "**Do now**\n" + out.map(function (b) { return "- " + b; }).join("\n") + "\n" : "") + (part ? "" : "\nReference: StewardMD Knowledge Base.");
   }
-  root.SMD_MAIK_STEP = { SYSTEM: SYSTEM, evidence: evidence, prompt: prompt, finish: finish, pickPages: pickPages, pickLines: pickLines, lineSims: lineSims, load: load };
+  /** Four bullets on screen: the model may stop, it was asked for 2 to 4. Writing on cost the phone up to half a minute. */
+  function enough(text, rows, q) { return ((finish(text, rows, q, true).split("**Do now**")[1] || "").match(/^- /gm) || []).length >= 4; }
+  root.SMD_MAIK_STEP = { SYSTEM: SYSTEM, evidence: evidence, prompt: prompt, finish: finish, enough: enough, pickPages: pickPages, pickLines: pickLines, lineSims: lineSims, load: load };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_STEP;
 })(typeof window !== "undefined" ? window : this);

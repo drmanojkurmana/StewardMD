@@ -4437,11 +4437,11 @@
       return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id, q);
     }).then(function (rows) {
       if (!rows.length) return null;
-      var last = "", o = { pack: (opts && opts.pack) || undefined, systemOverride: T.SYSTEM, _grounding: null, _noCard: true, nPredict: 260 };
+      var last = "", full = "", o = { pack: (opts && opts.pack) || undefined, systemOverride: T.SYSTEM, _grounding: null, _noCard: true, nPredict: 260, enough: function (t) { if (!full && T.enough(t, rows, q)) full = t.slice(0, t.lastIndexOf("\n") + 1); return !!full; } };
       return releaseSearch().then(function () {
         return answerOnce({ question: T.prompt(past ? "Earlier: " + past + "\nNow: " + plan : q, rows) }, o, onDelta && function (t) { var s = T.finish(t, rows, q, true); if (s && s !== last) { last = s; onDelta(s); } });
       }).then(function (r) {
-        var t = r && r.text ? T.finish(r.text, rows, q) : ""; if (!t) return null;
+        var t = r && r.text ? T.finish(full || r.text, rows, q) : ""; if (!t) return null;
         r.text = t; r.step = true; r.checked = true; r.protocol = true; r.grounded = true; r.refs = []; r.sources = []; return r;
       });
     }).catch(function () { return null; });
@@ -4722,7 +4722,7 @@
             }
             acc += (ev && ev.text) || "";
             // A model stuck repeating one list line is stopped now, not after the whole token budget.
-            if (isLooping(acc)) { _loopStop = true; try { cancel(); } catch (e) {} }
+            if (isLooping(acc) || opts && opts.enough && opts.enough(acc)) { _loopStop = true; try { cancel(); } catch (e) {} }
             if (_touchJob) _touchJob();   // a live stream is not a wedged call
             // Strip on the way out too, not just at the end: onDelta feeds the live typewriter, so a
             // leaked reasoning preamble would be read on screen even though the final text is clean.
