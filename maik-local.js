@@ -1889,7 +1889,7 @@
   var WT_CHANGE = /\b(?:gain\w*|los[st]\w*|down|dropp?\w*|put on|reduc\w*)\s*(?:of\s*)?(?:about\s*|around\s*|~\s*)?\d{1,3}(?:\.\d)? ?kgs?\b|\b\d{1,3}(?:\.\d)? ?kgs? ?(?:of )?(?:weight )?(?:loss|gain|lost|gained|down|up|less|more|in (?:the last )?\d+ ?(?:days?|weeks?|wks?|months?|mo|yrs?|years?))\b/gi;
   function isChildQ(q) {
     if (CHILD_W.test(q)) return true;
-    var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q.replace(WT_CHANGE, " "));   // "3yr boy", "8y/m"
+    var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|y\/?o|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q.replace(WT_CHANGE, " "));   // "3yr boy", "8y/m"
     // "3 yr runny nose": an age that opens the message, unless it is how long an illness has lasted ("10 yr diabetes").
     y = y || /^\s*(\d{1,2}) ?(?:yrs?|years?)\b(?!\s*(?:back|ago|h\/o|k\/?c|history|of|post|since|after|later|on|known|old (?:dm|htn|cabg|stent)|dm|t[12]dm|diabet\w*|htn|hypert\w*|copd|ckd|cad|smok\w*|alcohol\w*|survival|follow))/i.exec(q);
     // "fever with rash not fading, 6 yr, drowsy" got the adult page: an age alone between commas, unless an adult or a long illness is named (2026-12-19).

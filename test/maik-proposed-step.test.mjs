@@ -63,3 +63,4 @@ test("what the medical reviewer marked unsafe, 2026-12-25", async () => {
   assert.equal(await pageOf("68M diabetic, erythema spreading over left thigh since yesterday, I will wait for visible spread before antibiotics and surgery, ok?"), "necrotising-soft-tissue-infection");
   assert.equal(await pageOf("45M widespread AD, oozing lesions, prednisolone 40 mg with emollients, ok?"), "atopic-dermatitis"); assert.notEqual(await pageOf("80F AD on donepezil, agitated"), "atopic-dermatitis");
 });
+test("5yo is a child, 50yo is not", () => { for (const q of ["5yo boy intubated", "6 yo in cardiac arrest", "1y/o with fever"]) assert.ok(L.isChildQ(q), q); for (const q of ["50yo man", "18yo woman", "HTN for 5 years, 60yo"]) assert.ok(!L.isChildQ(q), q); });
