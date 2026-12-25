@@ -290,7 +290,7 @@ try {
     // "Payment recorded" is also in the page's own script, so the step above can pass before the payment has landed.
     if (!(await until(`return !!document.getElementById("rcOpen");`, 15000))) return "no Print receipt button after payment";
     await ev(`window.__prints=0; window.print=function(){window.__prints++;}; document.getElementById("rcOpen").click(); return 1;`);
-    if (!(await until(`return !!document.querySelector(".rc") && !document.getElementById("rcPrint").disabled;`))) return "no receipt: " + (await ev(`return document.body.innerText.slice(0,300);`));
+    if (!(await until(`return !!document.querySelector(".rc") && !document.getElementById("rcPrint").disabled;`))) return "no receipt: " + (await ev(`return JSON.stringify({sheet:(document.getElementById("shiftOv")||{}).innerText||null, err:(document.getElementById("rcErr")||{}).textContent, open:!!document.getElementById("rcOpen"), page:document.getElementById("app").innerText.slice(0,200)});`));
     const text = await ev(`return document.querySelector(".rc").innerText;`);
     if (!/RCP\/\d{4}\/000001/.test(text) || !/Ravi Kumar/.test(text) || !/Amoxicillin 500mg x 15/.test(text) || /DUPLICATE/.test(text)) return text;
     // In the phone app: a cancelled share sheet is not a print; a finished one sends a complete file and never calls window.print().
@@ -352,6 +352,35 @@ try {
   });
 
   const excs = b.consoleLines.filter((l) => /^EXC/.test(l));
+  // ================= 5. OWNER'S EXPENSES =================
+  const adm = await H.staffToken(ORG, "adm1", "admin");
+  await nav(BASE + "/opd.html");
+  await setStorage({ smd_opd_staff_tok: adm.staff, smd_opd_toktype: "staff", smd_opd_hospital: ORG });
+  await nav("about:blank"); await nav(BASE + "/opd.html");
+  await step("admin: enters rent, sees it against income, and reverses it", async () => {
+    if (!(await until(`return !!document.getElementById("expenses");`, 12000))) return "no Expenses button";
+    await click("#expenses");
+    if (!(await until(`return !!document.getElementById("exSave");`))) return await ev(`return document.getElementById("sheet").innerText.slice(0,300);`);
+    await click("#exSave");
+    if (!/Enter an amount/.test(await ev(`return document.getElementById("exMsg").textContent;`))) return "an empty amount was not refused";
+    await ev(`document.getElementById("exAmt").value="150.50"; document.getElementById("exNote").value="December <b>rent"; document.getElementById("exSave").click(); return 1;`);
+    if (!(await until(`return !!document.querySelector("[data-exrev]");`))) return await ev(`return document.getElementById("exMsg").textContent;`);
+    const seen = await ev(`return document.getElementById("sheet").innerText;`);
+    if (!/260\.00/.test(seen) || !/109\.50/.test(seen) || !/December <b>rent/.test(seen)) return seen.slice(0, 500);
+    if (process.env.RECEIPT_OUT) await b.shot(process.env.RECEIPT_OUT + "/expenses.png");
+    await ev(`window.prompt=function(){return "typed twice";}; document.querySelector("[data-exrev]").click(); return 1;`);
+    return (await until(`var t=document.getElementById("sheet").innerText; return /Reversed\\./.test(t) && !document.querySelector("[data-exrev]");`)) ? true : await ev(`return document.getElementById("sheet").innerText.slice(0,400);`);
+  });
+  await step("admin: an expense of a closed month is reversed with today's date", async () => {
+    const [y, m] = istDay().split("-").map(Number), prev = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);
+    const put = await H.api("/accounts/entry", "POST", { orgId: ORG, date: prev + "-10", memo: "Old rent", lines: [{ account: "5300", debit: 100 }, { account: "1000", credit: 100 }] }, OWNER);
+    const shut = await H.api("/accounts/close-period", "POST", { orgId: ORG, period: prev }, OWNER);
+    if (!put.ok || !shut.ok) return JSON.stringify([put, shut]);
+    await ev(`var i=document.getElementById("exMonth"); i.value="${prev}"; i.dispatchEvent(new Event("change")); return 1;`);
+    if (!(await until(`return !!document.querySelector("[data-exrev]");`))) return "the old expense is not listed";
+    await ev(`document.querySelector("[data-exrev]").click(); return 1;`);
+    return (await until(`return /dated today/.test(document.getElementById("exMsg").textContent) && !document.querySelector("[data-exrev]");`)) ? true : await ev(`return document.getElementById("sheet").innerText.slice(0,500);`);
+  });
   await step("no uncaught page exceptions", async () => (excs.length ? excs.join(" | ").slice(0, 500) : true));
 } finally { try { b.close(); } catch {} server.close(); }
 const failed = results.filter((r) => r[0] !== "PASS");
