@@ -89,7 +89,7 @@
    *  fourth line it showed the right line as often as before or up to 8 points more, on all eight sets of used plans (2026-12-25). */
   function more(line, rows, q) {
     var title = stems(line.title), plan = stems(q).filter(function (w, i, a) { return title.indexOf(w) < 0 && a.indexOf(w) === i; }), have = [norm(line.t)];
-    function late(r, n) { var all = stems(r.t); return (r.k === "pitfalls" || NEG.test(r.t) ? 0 : 0.5) - plan.filter(function (w) { return all.indexOf(w) >= 0; }).length + n / 100; }
+    function late(r, n) { var all = stems(r.t); return (opensWith(r, plan, stems(line.t)) ? -20 : 0) + (r.k === "pitfalls" || NEG.test(r.t) ? 0 : 0.5) - plan.filter(function (w) { return all.indexOf(w) >= 0; }).length + n / 100; }
     return rows.filter(function (r) { return r !== line && r.title === line.title; }).map(function (r, n) { return [late(r, n), r]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; }).filter(function (r) {
       var w = norm(r.t).split(" "); if (have.some(function (h) { h = h.split(" "); return w.filter(function (x) { return h.indexOf(x) >= 0; }).length / Math.min(w.length, h.length) > 0.7; })) return false;   // the India and the international page say the same
       have.push(norm(r.t)); return true;
@@ -108,14 +108,22 @@
   /** A dose line gives way to a warning that opens with the thing planned and names something else in the plan: "Rasburicase is contraindicated in G6PD
    *  deficiency" stood below the dose for a G6PD-deficient boy (blind review, 2026-12-25). */
   var DULL = /^(?:with|start|giving?|given|patien|years?|after|this|that|from|days?|weeks?|theek|hours?|today|have|normal|severe|acute|without|mein|doon|dein|shuru|once|daily|twice|oral|dose|more|over|then|before|when|only|using|used|treat|stop|plan|months?|left|right|high|risk|first|line|because|also|than|until|male|female|will|into)/;
-  function stems(t) { return (norm(t).match(/\b[a-z0-9]{4,}/g) || []).filter(function (w) { return !DULL.test(w); }).map(function (w) { return w.slice(0, 6); }); }
+  /** The page says "steroids in the acute phase" and "in dialysis patients"; the doctor writes prednisolone and hemodialysis. */
+  function wide(t) {
+    return String(t).replace(/\bha?emodialysis\b/gi, "dialysis").replace(/\b\w*(?:predniso|dexameth|betameth|hydrocort)\w*/gi, "$& steroids corticosteroids").replace(/\b(?:ibuprofen|diclofenac|aceclofenac|naproxen|ketorolac|indomet\w*|etoricoxib)\b/gi, "$& nsaids");
+  }
+  function stems(t) { return (norm(wide(t)).match(/\b[a-z0-9]{4,}/g) || []).filter(function (w) { return !DULL.test(w); }).map(function (w) { return w.slice(0, 6); }); }
+  /** A warning that opens with what is planned, in the line too: "Using calcitonin alone", "Starting steroids in the acute phase". */
+  function opensWith(r, plan, here) {
+    if (r.k !== "pitfalls" && !NEG.test(r.t.split(/\s+/).slice(0, 8).join(" "))) return false;
+    var opens = stems(r.t.split(/\s+/).slice(0, 3).join(" ")); return plan.some(function (w) { return opens.indexOf(w) >= 0 && here.indexOf(w) >= 0; });
+  }
   function against(line, rows, q) {
     if (line.k === "pitfalls" || NEG.test(line.t)) return null;
     var here = stems(line.t), title = stems(line.title), plan = stems(q).filter(function (w) { return title.indexOf(w) < 0; });
     return rows.filter(function (r) {
-      if (r === line || r.title !== line.title || r.k !== "pitfalls" && !NEG.test(r.t.split(/\s+/).slice(0, 8).join(" "))) return false;
-      var opens = stems(r.t.split(/\s+/).slice(0, 3).join(" ")), all = stems(r.t);
-      return plan.some(function (w) { return opens.indexOf(w) >= 0 && here.indexOf(w) >= 0; }) && plan.some(function (w) { return all.indexOf(w) >= 0 && here.indexOf(w) < 0; });
+      if (r === line || r.title !== line.title || !opensWith(r, plan, here)) return false;
+      var all = stems(r.t); return plan.some(function (w) { return all.indexOf(w) >= 0 && here.indexOf(w) < 0; });
     })[0] || null;
   }
   function show(line, rows, q, part) {

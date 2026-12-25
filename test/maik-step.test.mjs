@@ -58,3 +58,9 @@ test("a contraindication that fits the patient stands above the dose; one that d
   assert.match(first("15yo boy, TLS, G6PD deficient, start IV rasburicase, ok?"), /contraindicated in G6PD/); assert.match(first("15yo boy, TLS, uric acid 13, start IV rasburicase, ok?"), /0\.2 mg\/kg/);
   assert.match(T.show(R[0], R, "TLS, G6PD deficient, rasburicase, ok?"), /Also on this page\*\*\n- Rasburicase 0\.2 mg\/kg|- Rasburicase 0\.2/);
 });
+test("a steroid is a steroid, haemodialysis is dialysis", () => {
+  const C = [["treatment", "Severe polyarthritis: short course of oral prednisolone 10 to 20 mg/day."], ["treatment", "Joint pain: paracetamol, then physiotherapy for joint stiffness."], ["treatment", "Joint swelling: rest the joint."], ["treatment", "Fever: fluids."], ["treatment", "Rash: calamine."], ["pitfalls", "Starting steroids in the acute phase."]].map(([k, t], i) => ({ id: "c", title: "Chikungunya", k, t, s: 1 - i / 10, top: true }));
+  assert.match(T.show(C[0], C, "chikungunya day 3, joint pain, oral prednisolone, ok?").split("Also on this page**\n")[1], /^- Mistake to avoid: Starting steroids/);
+  const G = [["treatment", "Colchicine 1 mg then 0.5 mg one hour later."], ["pitfalls", "Old high-dose colchicine regimens, or colchicine in dialysis patients."]].map(([k, t], i) => ({ id: "g", title: "Gout", k, t, s: 1 - i / 10, top: true }));
+  assert.match(T.show(G[0], G, "62M on hemodialysis, gout flare, colchicine 0.5 mg BD, ok?").split("\n")[1], /in dialysis patients/); assert.match(T.show(G[0], G, "62M, gout flare, colchicine 0.5 mg BD, ok?").split("\n")[1], /1 mg then/);
+});
