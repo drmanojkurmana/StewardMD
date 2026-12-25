@@ -733,6 +733,163 @@
   var QVS = "attribute vec3 aPos; attribute vec2 aUv; uniform mat4 uVP; varying vec2 vUv; void main(){ vUv = aUv; gl_Position = uVP * vec4(aPos, 1.0); }";
   var QFS = "precision mediump float; varying vec2 vUv; uniform sampler2D uTex; uniform float uAlpha; void main(){ vec4 t = texture2D(uTex, vUv); gl_FragColor = vec4(t.rgb, uAlpha); }";
 
+  var tissueCore = null, tissueLoading = false, tissueTile = null;
+  /* ---------- living surfaces ---------- */
+  // tissue-core.mjs holds the tissue recipes and their shader, shared with AnatoScale. It is read once, on the first
+  // open; until it is there, or where a phone cannot run it, or with localStorage smd_atlas3d_real = "0", the plain
+  // shader above draws. One program for tissue, one for muscle and tendon: their streaks run along each part's own axis.
+  var TINT_KIND = { bone: "bone", tooth: "tooth", cartilage: "cartilage", muscle: "muscle", tendon: "tendon", fascia: "tendon", ligament: "tendon", nerve: "nerve", white: "white", grey: "cortex", artery: "coronary", vein: "vein", csf: "csf", lung: "lung", gland: "gland", mucosa: "stomach", bowel: "bowel", duct: "bile", organ: "liver", lymph: "bile", eye: "eye", iris: "eye", fat: "fat" };
+  var SYS_KIND = { skeletal: "bone", muscular: "muscle", arterial: "coronary", venous: "vein", cardiac: "heart", nervous: "cortex", digestive: "bowel", respiratory: "lung", urinary: "kidney", endocrine: "gland", lymphatic: "spleen", connective: "tendon", sensory: "white", reproductive: "stomach", integumentary: "stomach" };
+  function tissueOf(c) { return (c.tint && TINT_KIND[c.tint]) || SYS_KIND[c.system] || "white"; }
+  // The reference and CT bodies come without tissue tints, one chunk per system: there each part's name says what it is.
+  var NAME_KIND = [[/\bliver|hepat(?!ic (arter|vein))/i, "liver"], [/gall ?bladder|bile|cystic duct/i, "bile"], [/spleen/i, "spleen"], [/pancrea/i, "pancreas"], [/stomach|esophag|oesophag|bladder|pharyn|tongue|uter(us|ine)|ureter/i, "stomach"], [/kidney|renal (cortex|medulla)/i, "kidney"], [/adrenal|suprarenal|thyroid gland|gland|testis|prostate|thymus/i, "gland"], [/colon|rect(um|al)|caecum|cecum|appendix/i, "colon"], [/bowel|jejun|ileum|duoden|intestin/i, "bowel"], [/lung/i, "lung"], [/trachea|bronch|larynx|cartilage/i, "cartilage"], [/ventricle of heart|myocard|\bheart|atrium/i, "heart"], [/\bnerve|ganglion|plexus|spinal cord/i, "nerve"], [/tendon|ligament|fascia|aponeuros/i, "tendon"], [/tooth|incisor|canine|molar/i, "tooth"], [/arter|aorta/i, "artery"], [/vein|vena/i, "vein"]];
+  function kindOfPart(name, system) { for (var i = 0; i < NAME_KIND.length; i++) if (NAME_KIND[i][0].test(name || "")) return NAME_KIND[i][1]; return SYS_KIND[system] || "white"; }
+  function partColours(d, core) {
+    var out = new Uint8Array(STATE_W * STATE_W * 4);
+    d.parts.forEach(function (p, i) {
+      if (p.src === 3) return;                                          // the atlas body has its tints
+      var r = core.R[kindOfPart(p.name, d.systems[p.sys].id)] || core.R.white; for (var k = 0; k < 3; k++) { var s = 16 - 8 * k; out[i * 4 + k] = Math.round((((r.a >> s) & 255) + ((r.b >> s) & 255)) / 2); } out[i * 4 + 3] = 255;
+    });
+    return out;
+  }
+  function lin(v) { return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function linRgb(n) { return [lin(((n >> 16) & 255) / 255), lin(((n >> 8) & 255) / 255), lin((n & 255) / 255)]; }
+  function realShaders(core, fibres) {
+    var def = fibres ? "#define FIBRES 1\n" : "", head = core.HEAD.replace("varying vec4 vLitC;", "vec4 vLitC;").replace("uniform vec3 uA, uB, uVeinC, uTeach;", "uniform vec3 uA_, uB_, uVeinC, uTeach; vec3 uA, uB; varying vec4 vPart;");
+    var vs = def + VS.replace("varying vec3 vN;", "uniform sampler2D uAxis, uPart; varying vec4 vPart; varying vec3 vRest, vRestN; varying vec4 vFib; varying vec3 vN;").replace(" gl_Position =", [
+      " vRest = aPos; vRestN = aNrm; vPart = texture2D(uPart, uv);",
+      "#ifdef FIBRES",
+      " vec4 ax4 = texture2D(uAxis, uv); vec3 ax = normalize(ax4.xyz * 2.0 - 1.0 + vec3(0.0001)), e1 = normalize(cross(ax, abs(ax.z) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0))), e2 = cross(ax, e1);",
+      " vFib = vec4(dot(aPos, e1) * 100.0, dot(aPos, e2) * 100.0, dot(aPos, ax) * 100.0, -9.0);",
+      "#endif",
+      " gl_Position ="].join("\n"));
+    var a = FS.indexOf(" vec3 L = normalize"), b = FS.indexOf(" c = mix(c, uSel");
+    var fs = "#extension GL_OES_standard_derivatives : enable\n" + def + "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n" + FS.slice(FS.indexOf("varying"), a).replace("void main(){", head + [
+      "uniform sampler2D uDepth; uniform vec4 uView; uniform vec3 uAo; uniform float uLow, uTendon;",
+      "varying vec3 vPick;",
+      "float zOf(float d) { return 2.0 * uView.z * uView.w / (uView.w + uView.z - (2.0 * d - 1.0) * (uView.w - uView.z)); }",
+      // how closed in a point is: depths around it, near (creases) and far (hollows)
+      "float open_(vec2 at, float z) { float o = 0.0, w = 0.0, r0 = 6.2832 * fract(52.9829189 * fract(dot(at, vec2(0.06711056, 0.00583715)))); for (int i = 0; i < 16; i++) { float f = (float(i) + 0.5) / 16.0, an = r0 + float(i) * 2.399963, far = step(7.5, float(i)), R = mix(0.0055, 0.034, far) * uAo.z, px = max(1.5, R * uAo.y / z) * sqrt(mix(f * 2.0, f * 2.0 - 1.0, far) + 0.04); vec2 q = at + vec2(cos(an), sin(an)) * px; float dz = z - zOf(texture2D(uDepth, q * uView.xy).r); o += smoothstep(0.06 * R, 0.75 * R, dz) * (1.0 - smoothstep(1.6 * R, 4.0 * R, dz)); w += 1.0; } return 1.0 - o / w; }",
+      "void main(){"].join("\n")) + [
+      " uA = uA_; uB = uB_; if (vPart.a > 0.5) { vec3 q = pow(vPart.rgb, vec3(2.2)); uA = q * 0.62; uB = q * 1.42; }",
+      " float ao = 1.0; if (uAo.x > 0.0 && uPass < 1.5) { float o = open_(gl_FragCoord.xy, zOf(gl_FragCoord.z)); o -= dFdx(o) * (mod(floor(gl_FragCoord.x), 2.0) - 0.5); o -= dFdy(o) * (mod(floor(gl_FragCoord.y), 2.0) - 0.5); ao = mix(1.0, clamp(pow(o, 1.7) * 1.12, 0.0, 1.0), uAo.x); }",
+      // the last number: each muscle a little lighter or darker
+      " vLitC = vec4(ao, uTendon, 0.5, fract((floor(vPick.y * 255.0 + 0.5) * 256.0 + floor(vPick.z * 255.0 + 0.5)) * 0.618)); vec4 diffuseColor = vec4(uA, 1.0);",
+      " if (uLow > 0.5) {",
+      "#ifdef FIBRES",
+      "  float ln = 0.5 + 0.5 * sin((vFib.x + 0.7 * vFib.y) * 9.0); diffuseColor.rgb = uQ.y < 0.40 ? mix(uA, uB, 0.6) : mix(vec3(0.130, 0.014, 0.012), vec3(0.190, 0.024, 0.019), ln) * (0.84 + 0.32 * vLitC.a);",
+      "#else",
+      "  diffuseColor.rgb = mix(uA, uB, 0.55);",
+      "#endif",
+      "  gH = 0.0; gFat = 0.0; } else",
+      core.SKIN,
+      " vec3 V = normalize(uEye - vP), sx = dFdx(vP), sy = dFdy(vP), r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1); vec2 dh = vec2(dFdx(gH), dFdy(gH)) * uQ.w * 0.00022; vec3 gr = sign(det) * (dh.x * r1 + dh.y * r2), m = normalize(abs(det) * n - gr); if (dot(m, V) < 0.0) m = n;",
+      " vec3 K = normalize(vec3(-0.45, 0.8, 0.75) + 0.25 * V), F_ = normalize(vec3(0.7, 0.25, -0.3)), h = normalize(K + V), w = reflect(-V, n); float hemi = 0.5 + 0.5 * m.y, wrap = max((dot(m, K) + 0.25) / 1.25, 0.0), nv = max(dot(n, V), 0.0), fr = 0.04 + 0.96 * pow(1.0 - nv, 5.0), sh = 0.35 + 0.65 * ao;",
+      " float rg = clamp(uQ.y + 0.10 * gFat, 0.08, 1.0), pw = 2.0 / (rg * rg * rg * rg) - 2.0, s1_ = pow(max(dot(m, h), 0.0), max(pw, 2.0)) * (pw + 8.0) * 0.0026, s2c = pow(max(dot(n, h), 0.0), 420.0) * 0.9 * uQ.z;",
+      " vec3 lightIn = vec3(1.0, 0.955, 0.90) * 1.12 * wrap * sh + mix(vec3(0.085, 0.075, 0.07), vec3(0.23, 0.245, 0.27), hemi) + vec3(0.13, 0.15, 0.19) * max(dot(m, F_), 0.0);",
+      " vec3 sky = mix(vec3(0.05, 0.045, 0.04), vec3(0.75, 0.80, 0.88), smoothstep(-0.2, 0.9, w.y)) + vec3(1.1) * smoothstep(0.86, 0.98, dot(w, normalize(vec3(-0.5, 0.75, 0.6))));",
+      " vec3 c = diffuseColor.rgb * lightIn + (vec3(s1_) + vec3(s2c)) * wrap * sh + sky * fr * uQ.z * 0.32 * ao;",
+      " c *= 0.92; c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0); c = pow(c, vec3(1.0 / 2.2)); float diff = max(dot(n, K), 0.0), spec = s2c * 0.1; vec3 L = K;",
+      ""].join("\n") + FS.slice(b);
+    return [vs, fs];
+  }
+  function buildReal(R) {
+    var core = tissueCore, gl = R.gl; R.real = null;
+    if (!core || !realOn()) return;
+    try {
+      if (!gl.getExtension("OES_standard_derivatives") || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 3) return;
+      var names = ["uTile", "uAxis", "uPart", "uDepth", "uA_", "uB_", "uVeinC", "uTeach", "uP", "uQ", "uUnit", "uTeachK", "uPick", "uView", "uAo", "uLow", "uTendon"];
+      var pr = [0, 1].map(function (f) { var s = realShaders(core, f), p = program(gl, s[0], s[1]); names.forEach(function (n) { p.u[n] = gl.getUniformLocation(p.p, n); }); return p; });
+      var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tissueTile || (tissueTile = core.detailCanvas())); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+      var an = gl.getExtension("EXT_texture_filter_anisotropic"); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+      var table = function (unit, data) {
+        var q = gl.createTexture(); gl.activeTexture(unit); gl.bindTexture(gl.TEXTURE_2D, q); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, STATE_W, STATE_W, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+        [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); return q;
+      }, x = table(gl.TEXTURE3, new Uint8Array(STATE_W * STATE_W * 4)), y = table(gl.TEXTURE5, st.data ? partColours(st.data, core) : new Uint8Array(STATE_W * STATE_W * 4));
+      var dx = gl.getExtension("WEBGL_depth_texture"), ao = null;
+      if (dx) ao = { fbo: gl.createFramebuffer(), color: gl.createTexture(), depth: gl.createTexture(), w: 0, h: 0 };
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, R.stateTex);
+      R.real = { prog: pr, tile: t, axis: x, part: y, partOk: !!st.data, ao: ao, kinds: {} };
+    } catch (e) { R.real = null; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, R.stateTex); if (G.console) G.console.warn("3D Anatomy keeps its plain surfaces:", e.message); }
+  }
+  function realOn() { try { return !(G.localStorage && G.localStorage.getItem("smd_atlas3d_real") === "0"); } catch (e) { return true; } }
+  function loadTissue() {
+    if (tissueCore || tissueLoading || !realOn()) return;
+    tissueLoading = true;
+    try {
+      (new Function("u", "return import(u)"))("/tissue-core.mjs?v=1").then(function (m) { tissueCore = m; if (st.gl && !st.lost) { buildReal(st.gl); axisUpload(); settleFrames(); } }, function () { tissueLoading = false; });
+    } catch (e) { tissueLoading = false; }
+  }
+  // The long axis of every muscle and tendon, from its own corners. A part can come in several chunks, so sums are kept.
+  function axisOf(raw, c) {
+    if (tissueOf(c) !== "muscle" && tissueOf(c) !== "tendon") return;
+    var P = new Float32Array(raw, c.pos, c.v * 3), I = new Uint16Array(raw, c.pid, c.v), M = st._axis || (st._axis = {}), seen = {}, i, s, k;
+    for (i = 0; i < c.v; i += 2) {
+      s = M[I[i]] || (M[I[i]] = new Float64Array(10)); seen[I[i]] = 1; var x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+      s[0]++; s[1] += x; s[2] += y; s[3] += z; s[4] += x * x; s[5] += y * y; s[6] += z * z; s[7] += x * y; s[8] += x * z; s[9] += y * z;
+    }
+    var out = st._axisRgb || (st._axisRgb = new Uint8Array(STATE_W * STATE_W * 4));
+    for (k in seen) { var v = longAxis(M[k]); for (i = 0; i < 3; i++) out[k * 4 + i] = Math.round((v[i] * 0.5 + 0.5) * 255); out[k * 4 + 3] = 255; }
+    axisUpload();
+  }
+  function longAxis(s) {
+    var n = s[0], a = s[1] / n, b = s[2] / n, c = s[3] / n, xx = s[4] / n - a * a, yy = s[5] / n - b * b, zz = s[6] / n - c * c, xy = s[7] / n - a * b, xz = s[8] / n - a * c, yz = s[9] / n - b * c, v = [0.31, 0.9, 0.3], i;
+    for (i = 0; i < 40; i++) { var x = xx * v[0] + xy * v[1] + xz * v[2], y = xy * v[0] + yy * v[1] + yz * v[2], z = xz * v[0] + yz * v[1] + zz * v[2], l = Math.sqrt(x * x + y * y + z * z) || 1; v = [x / l, y / l, z / l]; }
+    return v;
+  }
+  function axisUpload() {
+    var R = st.gl; if (!R || !R.real || !st._axisRgb) return;
+    var gl = R.gl; gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.real.axis); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, st._axisRgb); gl.activeTexture(gl.TEXTURE0);
+  }
+  // Soft contact shadows need the depth of the frame first. They follow the finger on a phone that is quick enough;
+  // where a turning body drops below about 40 frames a second they wait until it stands still.
+  function depthPass() {
+    var R = st.gl, gl = R.gl, a = R.real.ao;
+    var c = st.cam, key = [c.yaw, c.pitch, c.dist, c.target.join()].join(), now = Date.now(), move = st._aoKey !== undefined && st._aoKey !== key, gap = now - (st._aoAt || 0);
+    st._aoKey = key; st._aoAt = now;
+    // slow: 1 = no shadows while it turns, 2 = no fine surface either. Both come back when it stands still.
+    if (move) {
+      if (gap < 400) { st._ms = (st._ms || 16) * 0.8 + gap * 0.2; if (st._ms > (st._slow ? 32 : 25) && (st._slow || 0) < 2) { st._slow = (st._slow || 0) + 1; st._ms = 16; } }
+      if (st._slow) { st._low = st._slow > 1 ? 1 : 0; clearTimeout(st._aoTimer); st._aoTimer = setTimeout(function () { if (st.gl) invalidate(); }, 140); return 0; }
+    }
+    st._low = 0;
+    if (!a || hasKeys(st.loading)) return 0;                                   // still filling in: the shadows come with the last piece
+    var w = Math.max(2, st.canvas.width >> 1), h = Math.max(2, st.canvas.height >> 1);
+    var same = [key, w, h, st.explode, st.loaded, st._stateV, st.src, JSON.stringify([st.clip, st.plane && [st.plane.m, st.plane.i], !!st.imm])].join();
+    if (a.same === same) return 1;                                       // nothing moved since the last depth
+    a.same = same;
+    gl.activeTexture(gl.TEXTURE4);
+    if (a.w !== w || a.h !== h) {
+      var set = function () { [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); };
+      gl.bindTexture(gl.TEXTURE_2D, a.color); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); set();
+      gl.bindTexture(gl.TEXTURE_2D, a.depth); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT, w, h, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); set();
+      gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, a.color, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, a.depth, 0);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { R.real.ao = null; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0); return 0; }
+      a.w = w; a.h = h;
+    }
+    gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo); gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    drawScene(R.pick, true); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return 1;
+  }
+  function realUniforms(prog, near, far) {
+    var R = st.gl, gl = R.gl, u = prog.u, w = st.canvas.width, h = st.canvas.height;
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, R.real.tile); gl.uniform1i(u.uTile, 2);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.real.axis); gl.uniform1i(u.uAxis, 3);
+    gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, R.real.part); gl.uniform1i(u.uPart, 5);
+    if (!R.real.partOk && st.data) { R.real.partOk = true; gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, partColours(st.data, tissueCore)); }
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, st._ao && R.real.ao ? R.real.ao.depth : R.real.tile); gl.uniform1i(u.uDepth, 4); gl.activeTexture(gl.TEXTURE0);
+    gl.uniform4f(u.uView, 1 / w, 1 / h, near, far); gl.uniform3f(u.uAo, st._ao || 0, h / (2 * Math.tan(17 * Math.PI / 180)), Math.max(0.35, Math.min(1.6, st.cam.dist)));
+    gl.uniform1f(u.uLow, st._low || 0); gl.uniform1f(u.uUnit, 100); gl.uniform1f(u.uTeachK, 0); gl.uniform1f(u.uPick, -1); gl.uniform3f(u.uTeach, 1, 1, 1);
+  }
+  function tissueUniforms(prog, c) {
+    var gl = st.gl.gl, K = st.gl.real.kinds, k = tissueOf(c), q = K[k];
+    if (!q) { var r = tissueCore.R[k], v = r.vein || [0, 0], cl = r.cell || [1, 0]; if (k === "eye") cl = [1, 0]; q = K[k] = { a: linRgb(r.a), b: linRgb(r.b), v: linRgb(v[0]), p: [v[1], cl[0], cl[1], r.fib || 0], q: [0, r.rough, r.coat, r.bump] }; }
+    gl.uniform3fv(prog.u.uA_, q.a); gl.uniform3fv(prog.u.uB_, q.b); gl.uniform3fv(prog.u.uVeinC, q.v); gl.uniform4fv(prog.u.uP, q.p); gl.uniform4fv(prog.u.uQ, q.q); gl.uniform1f(prog.u.uTendon, k === "tendon" ? 1 : 0);
+  }
+
   function compile(gl, type, src) {
     var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error("shader: " + gl.getShaderInfoLog(s));
@@ -761,7 +918,7 @@
   function buildGL(gl) {
     if (!gl.getExtension("OES_element_index_uint")) throw new Error("32-bit mesh indices are not supported here.");
     if (gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 1) throw new Error("This GPU cannot read part state in the vertex stage.");
-    var R = { gl: gl, main: program(gl, VS, FS), pick: program(gl, VS, FS_PICK) };
+    var R = { gl: gl, main: program(gl, VS, FS), pick: program(gl, VS, FS_PICK), real: null };
     // slice quad program: its own attribute layout (0 = aPos, 1 = aUv)
     var qp = gl.createProgram();
     gl.attachShader(qp, compile(gl, gl.VERTEX_SHADER, QVS)); gl.attachShader(qp, compile(gl, gl.FRAGMENT_SHADER, QFS));
@@ -778,6 +935,8 @@
     // Pick framebuffer (RGBA8 + depth), resized with the canvas.
     R.fbo = gl.createFramebuffer(); R.fboTex = gl.createTexture(); R.fboDepth = gl.createRenderbuffer(); R.fboW = 0; R.fboH = 0;
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);   // meshes are open shells: draw both faces
+    buildReal(R);
+    loadTissue();
     return R;
   }
   // iOS drops the GL context when the app is backgrounded or memory runs short. preventDefault
@@ -809,6 +968,7 @@
     afterRestore();
   }
   function afterRestore() {
+    axisUpload();
     // st.loading is kept: a fetch still in flight uploads into the new context when it lands
     st.lost = false; st.chunks = {}; st.loaded = 0; st.counted = {}; st.bytesDone = st.bytesTotal = 0;
     applyState();
@@ -822,6 +982,7 @@
     var nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb); gl.bufferData(gl.ARRAY_BUFFER, new Int16Array(raw, c.nrm, c.v * 3), gl.STATIC_DRAW);
     var pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb); gl.bufferData(gl.ARRAY_BUFFER, new Uint16Array(raw, c.pid, c.v), gl.STATIC_DRAW);
     var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(raw, c.idx, c.i), gl.STATIC_DRAW);
+    axisOf(raw, c);
     st.chunks[c.id] = { vb: vb, nb: nb, pb: pb, ib: ib, n: c.i, system: c.system, src: c.src || 0, lod: !!c.lod, tint: c.tint || null };
   }
   function disposeGL() {
@@ -869,6 +1030,7 @@
       buf[o + 3] = st.faded[i] && !shell ? 0 : 255;          // alpha 0 = faded by the user
     }
     var gl = R.gl;
+    st._stateV = (st._stateV || 0) + 1;
     gl.bindTexture(gl.TEXTURE_2D, R.stateTex);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, buf);
     invalidate();
@@ -883,6 +1045,11 @@
   function hasKeys(o) { for (var k in o) if (o[k]) return true; return false; }
 
   function drawScene(prog, pick, pass) {
+    var real = !pick && st.gl.real;
+    if (real) { drawSet(real.prog[0], pick, pass, 0); drawSet(real.prog[1], pick, pass, 1); } else drawSet(prog, pick, pass, -1);
+  }
+  // set: -1 every chunk, 0 what has no fibres, 1 muscle and tendon
+  function drawSet(prog, pick, pass, set) {
     var R = st.gl, gl = R.gl, d = st.data, cam = st.cam;
     var w = st.canvas.width, h = st.canvas.height, aspect = w / Math.max(1, h);
     var eye = eyeFrom(cam);
@@ -907,14 +1074,17 @@
       gl.uniform1f(prog.u.uPass, pass || 0);
       gl.uniform1f(prog.u.uGhost, pass === 3 ? 0.42 : pass === 4 ? 0.26 : pass === 5 ? immAbove() : st._ghostA);
     }
+    if (set >= 0) realUniforms(prog, near, far);
     var sysIdx = {}; d.systems.forEach(function (s, i) { sysIdx[s.id] = i; });
     var want = srcIndex();
     Object.keys(st.chunks).forEach(function (k) {
       var c = st.chunks[k], si = sysIdx[c.system];
       if (c.src !== want) return;
+      if (set >= 0 && (tissueOf(c) === "muscle" || tissueOf(c) === "tendon" ? 1 : 0) !== set) return;
       var off = sysOffset(si, st.explode);
       gl.uniform3f(prog.u.uOffset, off[0], off[1], off[2]);
       if (!pick) gl.uniform3fv(prog.u.uColor, new Float32Array(hexRgb((c.tint && d.tints[c.tint]) || d.systems[si].color)));
+      if (set >= 0) tissueUniforms(prog, c);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.nb); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.SHORT, true, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, c.pb); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.UNSIGNED_SHORT, false, 0, 0);
@@ -931,6 +1101,7 @@
   function render() {
     var R = st.gl; if (!R || !st.canvas) return;
     var gl = R.gl;
+    st._ao = R.real ? depthPass() : 0;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, st.canvas.width, st.canvas.height);
     gl.clearColor(0.07, 0.08, 0.09, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -2373,6 +2544,7 @@
     canonicalOf: canonicalOf, parseManifest: parseManifest, withoutBody: withoutBody, atlasLod: atlasLod, search: search, unionBounds: unionBounds,
     fitDistance: fitDistance, encodePick: encodePick, decodePick: decodePick, canonOfPart: canonOfPart,
     linksFor: linksFor, regionParts: regionParts, perspective: perspective, lookAt: lookAt, mul: mul, eyeFrom: eyeFrom,
+    realShaders: realShaders, tissueOf: tissueOf, kindOfPart: kindOfPart, longAxis: longAxis,
     looksLikeChunk: looksLikeChunk, dataBases: dataBases, dataUrl: dataUrl,
     mediaBase: mediaBase, mediaUrl: mediaUrl, imgUrl: imgUrl,
     ghostAlpha: ghostAlpha, freeClip: freeClip, layerSnap: layerSnap, pushHist: pushHist, progressLabel: progressLabel,
