@@ -47,10 +47,18 @@ emergencies are practice drills. Crosses are green or white, because the red cro
 
 ## Build and size
 `npm i esbuild` in any folder, then `NODE_DIR=<that folder> node build.mjs`. It uses the app's own `vendor/three` (r170).
-1047 KB, 368 KB zipped. Our own code and data is 279 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
+1048 KB, 366 KB zipped. Our own code and data is 283 KB (64 KB of it CT slices and the retina photo); inside the app three.js is
 already there. `node gen.mjs` refreshes the data (needs ffmpeg), `node check.mjs` checks the map, the kits and the examples.
 
 ## Speed
-Processor work per frame, 4x slowed desktop Chrome: 5.5 to 9 ms typical, slowest 21 ms, budget 16.7 ms. 77 to 191 draws,
-205k to 510k triangles including shadows. First screen 2.3 s at 4x slowed. The graphics side is NOT measured on a phone:
-open the page with `#speed` at the end of the link to see live frames a second on the device.
+4x slowed desktop Chrome with software graphics, 390 x 844: processor work 3 to 8 ms a frame (slowest single frame 14.2 ms, budget 16.7 ms), 63 to 191 draws,
+167k to 493k triangles, first screen 1.5 to 1.7 s, slowest first opening of a tool 0.4 s. These numbers come from an emulated phone, not a real one, and leave
+out graphics chip time. On a phone, add `#speed` to the end of the link to see live frames a second.
+
+## Fits one screen
+All 52 finished examples fit without scrolling at 320 x 568 and 375 x 667 (`test/try1.cjs`). To make room the step list, the subtitle or, when under 74 px is
+left, the 3D object step back. Exception: a phone held sideways (844 x 390), where the example panel scrolls.
+
+## The mark
+`src/logo.js` is traced from `mark-white.png` in the repo root. `test/logo.cjs` compares the two (97.7% overlap at 600 px; 99.2% at 4096 px).
+The pill only leans a little; the place inside turns.

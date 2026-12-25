@@ -12,8 +12,13 @@ Map: `src/data.js` (places, 52-tool map), `src/tries.js` + `src/try.js` (example
 Build: `NODE_DIR=<folder with esbuild> node build.mjs`. Tests in `test/` (Playwright): `flow.cjs A|B|C|D|E` (63 checks),
 `try1.cjs <part> <of> <height>` (every example, fit), `sizes.cjs`, `con2.cjs` (contrast), `pa.cjs` and `pb.cjs` (speed), `shots2.cjs` (screenshots).
 
-## Audit 3 work list
-1. Ready screen: card clips the badge, tray objects too small. 2. Dose calculator: needle in tray, blank vial, empty top, rounding wording.
-3. Cancer centre: empty tray, empty circles, unexplained object. 4. Opening: proof of the exact SMD mark. 5. Smallest iPhones: one screen each.
-6. Re-audit all 52. 7. Check the 34 new wordings against sources, keep REVIEW.md exact. 8. Speed and size again.
-Open: speed on a real phone (`#speed`), a doctor's sign-off of REVIEW.md.
+## Audit 3: done
+Ready card whole; dose calculator re-posed, labelled, rounding shown as a sum; cancer centre tray holds one labelled tool; opening traced from the real mark and
+kept face-on; every example fits the smallest iPhones; 52 re-audited (Specialty Kits, ThoreX, SknX, Cancer Staging, eLOGBook, Scan Meds, Insulin, AnatoMotion fixed).
+
+## Open
+1. A doctor signs `REVIEW.md` (34 new wordings; nobody has).
+2. Live app question: vancomycin infusion time in `onboard-demos.js` line 821 (see the end of `REVIEW.md`). Not changed.
+3. Speed on a real phone (`#speed`).
+4. Phone held sideways: the example panel scrolls.
+5. Owner decides whether it goes into the app, behind an off switch. Nothing is merged or shipped.
