@@ -4547,15 +4547,19 @@
     if (off || !T || !G || !BV || !BV.queryVec || !ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || q.length > 600 || mcqOptions(q) || !asksOpen(q) || !G.asks(q).length || heatLevel() === 2) return Promise.resolve(null);
     var past = planCase(pkg, q).slice(0, 700); if (past) q = past + " . " + q; if (!ABOUT_PATIENT.test(q)) return Promise.resolve(null);
     var kid = isChildQ(q) || BABY.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|yo?|y)\b/i.test(q);
-    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols(), T.load(), T.load("maik-page-vec")]).then(function (x) {
+    var q2 = G.today(q);
+    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols(), T.load(), T.load("maik-page-vec"), q2 === q ? null : BV.queryVec(q2.slice(0, 1500), { force: true })]).then(function (x) {
       if (!x[0] || !x[1] || !x[3]) return null;
-      var asked = null; if (x[4]) { asked = {}; T.lineSims(x[4], x[0]).forEach(function (p) { var s = p.s.sort(function (a, b) { return b - a; }); s = s.slice(0, 3); asked[p.id] = s.reduce(function (a, b) { return a + b; }, 0) / (s.length || 1); }); }
+      // Two readings of the question, the whole and today's problem, 3 parts to 7.
+      var mix = function (a, b) { return b ? a.map(function (p, i) { return { id: p.id, s: p.s.map(function (v, j) { return 0.3 * v + 0.7 * b[i].s[j]; }) }; }) : a; };
+      var close = function (v) { var o = {}; T.lineSims(x[4], v).forEach(function (p) { var s = p.s.sort(function (a, b) { return b - a; }); s = s.slice(0, 3); o[p.id] = s.reduce(function (a, b) { return a + b; }, 0) / (s.length || 1); }); return o; };
+      var pages = function (v) { return pageSims(x[1], v, x[4] ? close(v) : null); }, sims = pages(x[0]), sims2 = x[5] ? pages(x[5]) : null; if (sims2) Object.keys(sims).forEach(function (id) { sims[id] = 0.3 * sims[id] + 0.7 * sims2[id]; });
       var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
       var teen = /\b1[2-7] ?-?(?:yo?|y\/o|yrs?|years?|m|f)\b/i.test(q);   // "16yo girl with autoimmune hepatitis" could only see children's pages
       // "Accident, BP 80/50" was offered the hypertensive emergency page, which lowers the pressure (blind review, 2026-12-25).
       var bp = /\b(?:bp|sbp|systolic)\D{0,8}(\d{2,3})\b/i.exec(q), shocked = bp && +bp[1] < 100;
       var fits = function (id) { if (shocked && /hypertensi(?:on|ve)/.test(id) && !/pulmonary|portal|intracranial/.test(id)) return false; var pop = info[id] && info[id].population || ""; return teen ? pop !== "Neonates" && pop !== "Pregnancy" : kid ? pop !== "Adults" && pop !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
-      var all = T.lineSims(x[3], x[0]), L = T.pickPages(all, pageSims(x[1], x[0], asked), fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
+      var all = mix(T.lineSims(x[3], x[0]), x[5] && T.lineSims(x[3], x[5])), L = T.pickPages(all, sims, fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
       // An injury clue decides: the search read "accident, belly pain, BP 80/50" as aortic dissection.
       var hurt = /-trauma$|^trauma-/.test(bedsideClue(q, kid)) && fits(bedsideClue(q, kid)) ? bedsideClue(q, kid) : "", at = hurt ? all.filter(function (p) { return p.id === hurt; }) : []; if (at.length) L = [{ f: hurt, ids: at, score: 9, sure: true, s: [] }].concat(L.filter(function (f) { return !f.ids.some(function (p) { return p.id === hurt; }); })).slice(0, G.CHOICES);
       var name = function (f) { return G.short((info[f.ids[0].id] || {}).title || f.f); };

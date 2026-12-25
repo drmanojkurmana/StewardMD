@@ -83,3 +83,8 @@ test("the drugs a page shows are checked for this patient", async () => {
     assert.deepEqual(await bad("73F asthma, eye pain", "topical timolol 0.5%", { title: "Acute angle-closure crisis" }), ["timolol"]);
   } finally { globalThis.fetch = f0; globalThis.SMD_DRUGLINK = l0; }
 });
+test("the page search also reads today's problem without the old illness", () => {
+  assert.doesNotMatch(G.today("70M with COPD, ascending leg weakness since yesterday, absent knee jerks"), /COPD/); assert.match(G.today("70M with COPD, ascending leg weakness since yesterday, absent knee jerks"), /ascending leg weakness/);
+  assert.doesNotMatch(G.today("76yo man on warfarin, 8h old open tibia fracture at night CHC"), /warfarin|CHC/);
+  for (const q of ["62M known COPD, which inhaler?", "45F on warfarin, what next?"]) assert.equal(G.today(q), q);
+});

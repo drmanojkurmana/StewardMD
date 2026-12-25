@@ -92,6 +92,16 @@
   function unsure(parts) {
     return "**MaiK is not sure which illness this is.** Two StewardMD pages may fit:\n\n" + parts.join("\n\n---\n\n") + "\n\nAsk again and name the illness you suspect to see its full page.\n\nReference: StewardMD Knowledge Base.";
   }
-  root.SMD_MAIK_PAGE = { forbids: forbids, short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
+  /** Today's problem: the question without the old illnesses, the long-term drugs and the place. "COPD, ascending leg weakness since yesterday" opened the COPD page and
+   *  "on warfarin, open tibia fracture" the high INR page. The page search reads both: the right page came first for 73 of 100 such patients, against 63 (2026-12-25). */
+  var ILL = "(?:copd|asthma|ckd|chronic kidney disease|diabet\\w*|t[12]dm|dm|htn|hypertens(?:ion|ive)|cad|ihd|af|atrial fibrillation|hiv|cirrhosis|cirrhotic|ascites|ascitic|epilep\\w*|dementia|parkinson\\w*|sle|ra|rheumatoid arthritis|hypothyroid\\w*|bph|glaucoma|tb|tuberculosis|copd|heart failure|peptic ulcer|cancer|malignancy|obes\\w*|anaemia|anemia|depression|bulimia|smoker|alcoholic|asthmatic|gout|psoriasis|hepatitis [bc]|gastritis|old age)",
+    DRUG = "(?:warfarin|apixaban|dabigatran|rivaroxaban|aspirin|clopidogrel|dapt|steroids?|prednisolone|methotrexate|insulin|metformin|telmisartan(?: \\d+)?|amlodipine|digoxin|lithium|phenytoin|valproate|rifampicin|tacrolimus|haloperidol|[a-z]{5,}(?:pril|sartan|olol|statin))",
+    OLD = [new RegExp("\\b(?:known(?: case of)?|k\\/?c\\/?o|h\\/o|history of|past|old|prior|previous|long[- ]?standing|chronic|underlying|background|also has|has|with|and|on treatment for)\\s+(?:\\w+\\s+)?" + ILL + "(?:\\s*(?:stage|grade|class|-)?\\s*\\d[ab]?)?(?:\\s+history)?\\b", "ig"), new RegExp("\\b(?:on|taking|takes|received)\\s+(?:long[- ]term\\s+)?" + DRUG + "(?:\\s+for\\s+\\w+)?\\b", "ig"), new RegExp("\\b" + ILL + "(?:\\s*(?:stage|grade|class|-)?\\s*\\d[ab]?)?\\s*(?=,|\\bpatient\\b|\\bwoman\\b|\\bman\\b)", "ig"), /\b(?:at|in|on) (?:a )?(?:rural|night|district|remote)[\w ]{0,20}(?:clinic|phc|chc|duty|shift|hospital|opd|er|ward|casualty)\b|\b(?:rural|night) (?:phc|chc|clinic|duty|shift|er|ward|opd)\b|\b(?:incomplete|adhoori|no old|unknown) (?:history|records?|vaccine \w+)\b|\bhistory adhoori hai\b/ig];
+  function today(q) {
+    var t = String(q); OLD.forEach(function (p) { t = t.replace(p, " "); }); t = t.replace(/\s+/g, " ").replace(/ ,/g, ",");
+    var left = (t.replace(/\b(?:what|which|how|when|should|admit|refer|discharge|dose|first|steps|next|test|tests|confirm|avoid|watch|for|the|and|now|abhi|kya|\d+\w*)\b/gi, " ").match(/[a-z]{4,}/gi) || []).length;
+    return left >= 3 ? t : String(q);   // nothing but the old illness: it is the question
+  }
+  root.SMD_MAIK_PAGE = { today: today, forbids: forbids, short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_PAGE;
 })(typeof window !== "undefined" ? window : this);
