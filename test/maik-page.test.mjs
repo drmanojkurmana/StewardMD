@@ -58,3 +58,8 @@ test("when the illness written and the page picked differ, both are named and no
 test("a page's short name keeps the illness", () => {
   assert.equal(G.short("Acute (decompensated) heart failure and pulmonary oedema"), "Acute heart failure and pulmonary oedema"); assert.equal(G.short("Dengue: assessment (India)"), "Dengue"); assert.equal(G.short("Acute appendicitis (adult)"), "Acute appendicitis");
 });
+test("a line that says what to do is never listed under Avoid", () => {
+  for (const l of ["No IV access: buccal midazolam (10 mg in adults)", "No visual or other cranial ischaemic symptoms: prednisolone 40 to 60 mg orally once daily", "No previous bacteriology: amoxicillin 500 mg three times daily"]) assert.ok(!G.forbids(l), l);
+  for (const l of ["Do not give aspirin", "Avoid NSAIDs", "No aspirin, NSAIDs, steroids or intramuscular injections", "Never stop steroids suddenly"]) assert.ok(G.forbids(l), l);
+  const gca = ans("giant-cell-arteritis", "71yo new headache, jaw claudication and blurred vision, what to avoid"), a = gca.split("**Avoid**")[1] || ""; assert.doesNotMatch(a, /prednisolone 40 to 60 mg orally once daily/);
+});
