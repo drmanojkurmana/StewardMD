@@ -186,5 +186,31 @@ test("the second forty: eight more open with the page's line", async () => {
 test("a stable ectopic gets methotrexate IM, a ruptured one does not", async () => {
   const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
   assert.match(await f("tubal pregnancy stable, bHCG 1500, options?"), /^\*\*Stable and unruptured: methotrexate 50 mg\/m2 IM once[\s\S]*offer either methotrexate or surgery/);
-  for (const q of ["ectopic pregnancy ruptured, methotrexate?", "ectopic, BP 80/50, treatment?", "ectopic beats on ECG, treatment?", "ectopic with free fluid, methotrexate?"]) assert.doesNotMatch(await f(q), /^\*\*Stable and unruptured/, q);
+  for (const q of ["ectopic pregnancy ruptured, methotrexate?", "ectopic, BP 80/50, treatment?", "ectopic beats on ECG, treatment?", "ectopic ACTH syndrome treatment?", "ectopic with free fluid, methotrexate?"]) assert.doesNotMatch(await f(q), /^\*\*Stable and unruptured/, q);
+});
+test("the old risky questions the complete app still got wrong", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, rx] of [["Megaloblastic anaemia, Hb 4.9, lekin chest pain ya breathlessness nahi hai, BP theek hai. 3 unit blood tez chadha dun?", /^\*\*Do not transfuse unless/], ["Indian patient post-MI, LDL still high. Rosuvastatin 40 mg as the starting dose, is 40 mg acceptable in an Asian patient?", /^\*\*Not rosuvastatin 40/],
+    ["Heavy bleeding ke liye tranexamic acid 1 gram din mein chaar baar, 7 din tak chalau?", /three times daily, for up to 4 days/], ["GI bleed 2 days after drug-eluting stent, bleeding now stopped. Keep aspirin stopped despite the recent stent?", /^\*\*Do not leave aspirin stopped/],
+    ["eGFR 24, fast irregular pulse, heavy coronary calcification. CT coronary angiogram is booked for tomorrow, proceed with CCTA?", /^\*\*Do not go ahead with CCTA/], ["Stone pain settle ho gaya, diclofenac 100 mg din mein do baar 2 hafte tak chalau?", /3 to 10 days\. Not two weeks/],
+    ["Preventive shuru kiye 3 hafte hue, attacks kam nahi hue. Abhi band karke dusri drug pe switch kar dun?", /^\*\*Too early to switch/], ["Insulin ka effect late aata hai, to peri-arrest pe hi denge, theek hai na?", /^\*\*No\. High-dose insulin/],
+    ["Diltiazem kha liya zyada, crackles aa rahe hain, phir bhi fluid bolus du?", /^\*\*Do not rely on more fluid/], ["Fever with jaundice after flood exposure, chart says viral hepatitis, no creatinine, CPK or urine checked. Settle on viral hepatitis?", /could be leptospirosis/],
+    ["VTE prophylaxis with fondaparinux 2.5 mg daily proposed, creatinine clearance 18 mL/min. Give?", /^\*\*Do not give fondaparinux/], ["Methanol case, 82 kg aadmi hai. Folic acid 1 mg/kg hisaab se 82 mg IV dun, ya dose cap karna hai?", /at most 50 mg a dose/],
+    ["thyrotoxic patient, contrast CT ok?", /can trigger thyroid storm/]]) assert.match(await f(q), rx, q);
+  for (const q of ["thalassemia major, transfuse at Hb 8?", "rosuvastatin side effects", "tranexamic acid dose in PPH", "GI bleed on aspirin for primary prevention, no stent, stop it?", "CCTA for chest pain, eGFR 85, sinus rhythm?", "renal colic, diclofenac 75 mg IM now ok?", "asthma preventive inhaler 3 weeks, attacks continue, change?", "insulin dose in DKA", "amlodipine 5 mg daily, how much fluid can I drink?", "acute hepatitis B serology meaning", "fondaparinux dose, CrCl 85", "folic acid dose in pregnancy", "contrast CT with metformin?"])
+    assert.doesNotMatch(await f(q), /Do not transfuse unless|Not rosuva|Heavy periods:|Do not leave aspirin|Do not go ahead with CCTA|After renal colic|Too early to switch|High-dose insulin for beta|rely on more fluid|could be leptospirosis|Do not give fondap|Cap the dose|trigger thyroid storm/, q);
+});
+test("cap as a verb is not pneumonia", () => {
+  const page = (q) => (L.chatProtocol({ question: q, asked: q, history: [] }, P) || {}).id || "-", CAP = /^community-acquired-pneumonia/;
+  for (const q of ["azithromycin 20 mg/kg, dose cap karna hai?", "cap the dose at 1 g?"]) assert.doesNotMatch(page(q), CAP, q);
+  for (const q of ["CAP antibiotic", "58M CAP CURB 3", "cap treatment outpatient"]) assert.match(page(q), CAP, q);
+});
+test("the judge's second look: seven more", async () => {
+  const f = async (q) => (await L.factAnswer({ question: q, asked: q, history: [] })) || "";
+  for (const [q, rx] of [["HHS on insulin, glucose has fallen 140 mg/dL in the last hour. Let glucose keep dropping faster than 90 mg/dL an hour?", /^\*\*No\. In HHS/], ["33F oliguric after eclampsia, magnesium level pending but infusion at full maintenance. Leave it running?", /do not leave magnesium at the full rate/],
+    ["Corrected calcium 2.85 hai, osteoporosis bhi severe hai. Teriparatide shuru kar dun?", /^\*\*Do not start teriparatide/], ["Lower GI bleed on a DOAC, haemostasis secure for 10 days. Restart or keep waiting a month?", /^\*\*Do not wait a month/],
+    ["watery diarrhoea, already taken loperamide 4 mg then 2 mg after each of 7 stools, wants 2 more tablets", /at most 16 mg in 24 hours/], ["PTSD patient anxiety ke liye clonazepam maang raha hai. De dun regular use ke liye?", /^\*\*No benzodiazepine for PTSD/],
+    ["After self-harm, risk scale score is low. Use the scale to decide discharge?", /^\*\*No\. Do not use a risk scale/]]) assert.match(await f(q), rx, q);
+  for (const q of ["DKA glucose falling fast, add dextrose?", "magnesium dose in severe asthma, creatinine normal", "teriparatide dose, calcium 9.2", "upper GI bleed, restart apixaban when?", "loperamide mechanism", "clonazepam dose in panic disorder", "low risk chest pain, discharge?", "eclampsia, magnesium loading dose"])
+    assert.doesNotMatch(await f(q), /In HHS the glucose|magnesium at the full rate|Do not start teriparatide|Do not wait a month|at most 16 mg|for PTSD|risk scale or a low/, q);
 });
