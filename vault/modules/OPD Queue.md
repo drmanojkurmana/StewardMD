@@ -149,13 +149,32 @@ console's wizard already uses, `POST /api/queue/onboard/clinic` (native org plus
 in it). It used to `window.open("https://stewardmd.in/opd")`. The staff helper text now tells staff to sign
 in through "I'm front-desk staff" in the app. Still a browser link: `addhosp` (Connect EMR wizard).
 
+## Prescription Stage 2 (flag `smd_opd_rx2`, default OFF)
+With the flag on, `rxSheetHtml` in opd-emr.js prints the clinic letterhead from `SMD_RX.getClinic`
+(name, address, phone), the doctor name and qualification, the verified registration number
+(`SMD_RX._regNoSync`, from `verifiedInfo`; unverified prints the blank "Reg. No. ______" line, as in
+clinical-docs.js) and the drawn signature (`SMD_RX.getSign`). Missing values are omitted. De-identified
+shares skip the letterhead and keep the earlier behaviour. Paper is A4 or A5, remembered per device in
+`smd_opd_rx_paper`. An optional second print language (`smd_opd_rx_lang`) reuses
+wardsynq/site/print-lang.js and the reviewed `rx.instr.*` strings: only headings and dose instructions
+that match a catalogue string exactly are translated, in an aside block; drug, dose, number, frequency
+and duration are never touched. Those files already ship in the phone bundle (build-www copies the whole
+wardsynq tree) and load on demand through `rx2EnsurePrintLang` in opd-emr.js. In Medications, "Repeat last
+visit medicines" loads the previous calendar day's medicines for this patient only (clinic store by MR
+number, or this record's own medication list) as an unticked, editable draft marked "From last visit,
+<date>"; star buttons save a line as a device-local favourite for this doctor (drug, dose, frequency,
+duration only, no patient data), and favourites plus `SMD_RX` templates (`smd_rx_templates`) insert the
+same way. Nothing is saved or sent until "Save ticked medicines", which runs the same allergy and
+interaction checks (`rx2CheckLines`) and then the usual save path per record type. With the flag off,
+the sheet and screens are byte-identical to before. Tests: `test/opd-rx2.test.mjs`.
+
 ## Billing choice, free review setting, bug entry (2026-12-24)
 At a WardSynQ hospital the desk Billing button and per-patient Bill action open a choice sheet: "OPD fees" goes to /clinic-billing (orgId always; patientId and ticketId per patient), "Hospital cashier" keeps the ward.js cashier. The consultation fee lives only in q_orders, and the WardSynQ cashier reads /ward/charges (clinical charges, never q_orders), so one fee cannot be billed in both places. Native clinics go straight to /clinic-billing as before.
 `org.wardsynq.freeReviewDays` is now settable: GET/POST /org/free-review-settings (staff.admin, audited, read back; whole number 0 to 60, 0 is off, for native and wardsynq orgs). The price list admin (Tariff & Stock, Doctor Fees) carries "Free review within (days)". /org/update refuses a changed value and an unrelated update does not wipe it. Tests: `test/opd-billing-choice.test.mjs`, `test/opd-free-review-settings.test.mjs`.
 On opd.html only, the floating Report Bug pill is off (`WSQ_BUG_REPORTER_NO_FAB`); "Report a problem" in the sidebar (classic and dashboard layouts) opens the same reporter. Other pages keep the pill.
 
 ## Flags
-`smd_opd_q2` (the 2026-11 screen, default off), `smd_opd_patient_key` (default on), `smd_opd_queue`, `smd_opd_emr` (EMR overlay), `smd_opd_emr_write` (+ server `QUEUE_EMR_WRITE=1`),
+`smd_opd_q2` (the 2026-11 screen, default off), `smd_opd_rx2` (Stage 2 prescription, default off), `smd_opd_patient_key` (default on), `smd_opd_queue`, `smd_opd_emr` (EMR overlay), `smd_opd_emr_write` (+ server `QUEUE_EMR_WRITE=1`),
 `smd_opd_maik` (localStorage-only kill switch, not in queue-flags DEFS), `smd_opd_wp` ("0" restores
 token-first routing), `smd_opd_storage_mode` (device | shared).
 
