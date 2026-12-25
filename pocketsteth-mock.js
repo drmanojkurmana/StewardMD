@@ -330,6 +330,27 @@
         }
         return Promise.resolve({ min: w.min, max: w.max, durationSec: r ? r.durationSec : 20 });
       },
+      getSamples: function (args) {
+        rec("getSamples", args);
+        var sr = 48000, dur = 12, n = sr * dur, i;
+        var bytes = new Uint8Array(n * 2);
+        for (i = 0; i < n; i++) {
+          var t = i / sr;
+          var beat = Math.exp(-Math.pow((t % 0.85) - 0.1, 2) / 0.002);
+          var v = Math.round(12000 * beat * Math.sin(2 * Math.PI * 55 * t));
+          bytes[i * 2] = v & 0xff;
+          bytes[i * 2 + 1] = (v >> 8) & 0xff;
+        }
+        var bin = "", CH = 0x8000;
+        for (i = 0; i < bytes.length; i += CH) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+        }
+        var b64 = (typeof btoa !== "undefined") ? btoa(bin)
+          : Buffer.from(bytes).toString("base64");
+        return Promise.resolve({
+          sampleRate: sr, encoding: "int16-base64", durationSec: dur, data: b64
+        });
+      },
       play: function (args) {
         rec("play", args);
         if (pbTimer) { clearInterval(pbTimer); pbTimer = null; }

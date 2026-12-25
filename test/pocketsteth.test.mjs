@@ -54,7 +54,13 @@ test("no forbidden clinical/UI words or em dashes in pocketsteth.js strings", ()
   const cleanWarn = "Quiet parts are turned down. This can hide a continuous murmur, so listen to the original too.";
   const cleanChip = "May hide a continuous murmur";
   assert.ok(src.includes(cleanWarn) && src.includes(cleanChip), "cleaning must carry its warning");
-  const joined = literals.join("\n").replace(cleanWarn, "").replace(cleanChip, "");
+  // Owner 2026-12-26 ordered the murmur model connected to PocketSteth. The finding
+  // strings live in pocketsteth-murmur.js; pocketsteth.js may only name the module
+  // file and its two actions. Every other forbidden word still applies.
+  const joined = literals.join("\n").replace(cleanWarn, "").replace(cleanChip, "")
+    .replaceAll("/pocketsteth-murmur.js?v=psm1", "")
+    .replaceAll("ps-murmur-one", "").replaceAll("ps-murmur-all", "")
+    .replaceAll("load pocketsteth-murmur.js", "").replaceAll("ps-card ps-murmur", "ps-card");
   const forbidden = [
     /\bpatient\b/i,
     /\bheart rate\b/i,

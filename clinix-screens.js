@@ -59,7 +59,7 @@
     if (psLoading) return psLoading; // pocketsteth
     psLoading = new Promise(function (res, rej) { // pocketsteth
       var s = document.createElement("script"); // pocketsteth
-      s.src = "/pocketsteth.js?v=ps8"; // pocketsteth
+      s.src = "/pocketsteth.js?v=ps9"; // pocketsteth
       s.async = false; // pocketsteth
       s.onload = function () { res(PS()); }; // pocketsteth
       s.onerror = function () { psLoading = null; rej(new Error("load pocketsteth.js")); }; // pocketsteth

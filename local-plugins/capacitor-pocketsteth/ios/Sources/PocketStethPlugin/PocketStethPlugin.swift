@@ -21,6 +21,7 @@ public class PocketStethPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setGain", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "listRecordings", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getTrace", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "getSamples", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "play", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "stopPlayback", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "share", returnType: CAPPluginReturnPromise),
@@ -199,6 +200,34 @@ public class PocketStethPlugin: CAPPlugin, CAPBridgedPlugin {
                 "min": res.minVals,
                 "max": res.maxVals,
                 "durationSec": res.durationSec
+            ])
+        } catch {
+            call.reject(error.localizedDescription, "ENGINE")
+        }
+    }
+
+    // Raw mono samples for on-device analysis (murmur check). Capped at 60 s so a
+    // long bench recording can never flood the JS bridge. Int16 little-endian, base64.
+    @objc func getSamples(_ call: CAPPluginCall) {
+        guard let id = call.getString("id") else {
+            call.reject("Missing recording id.", "ENGINE")
+            return
+        }
+        do {
+            let (samples, sampleRate) = try store.readWavSamples(id: id)
+            let cap = Int(sampleRate * 60)
+            let capped = samples.count > cap ? Array(samples.prefix(cap)) : samples
+            var data = Data(capacity: capped.count * 2)
+            for v in capped {
+                let clamped = max(-1.0, min(1.0, v))
+                var le = Int16(clamped * 32767.0).littleEndian
+                withUnsafeBytes(of: &le) { data.append(contentsOf: $0) }
+            }
+            call.resolve([
+                "sampleRate": sampleRate,
+                "encoding": "int16-base64",
+                "durationSec": Double(capped.count) / sampleRate,
+                "data": data.base64EncodedString()
             ])
         } catch {
             call.reject(error.localizedDescription, "ENGINE")

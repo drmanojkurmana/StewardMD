@@ -36,6 +36,8 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
 import java.io.File;
+import java.io.FileInputStream;
+import android.util.Base64;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executors;
@@ -814,6 +816,61 @@ public class PocketStethPlugin extends Plugin {
             return;
         }
         call.resolve(res);
+    }
+
+    // Raw mono samples for on-device analysis (murmur check). Capped at 60 s so a
+    // long bench recording can never flood the JS bridge. Int16 little-endian, base64.
+    // Stored WAV is 24-bit mono with a 44-byte header (PocketStethStore).
+    @PluginMethod
+    public void getSamples(PluginCall call) {
+        String id = call.getString("id");
+        if (id == null || id.isEmpty()) {
+            call.reject("Missing recording id.", "ENGINE");
+            return;
+        }
+        File wav = store.wavFile(id);
+        if (!wav.exists() || wav.length() <= 44) {
+            call.reject("Recording not found.", "ENGINE");
+            return;
+        }
+        try (FileInputStream fis = new FileInputStream(wav)) {
+            byte[] header = new byte[44];
+            if (fis.read(header) < 44) {
+                call.reject("Recording not found.", "ENGINE");
+                return;
+            }
+            int sampleRate = (header[24] & 0xff) | ((header[25] & 0xff) << 8)
+                    | ((header[26] & 0xff) << 16) | ((header[27] & 0xff) << 24);
+            if (sampleRate <= 0) sampleRate = 48000;
+            int maxFrames = sampleRate * 60;
+            long dataBytes = wav.length() - 44;
+            int frames = (int) Math.min(maxFrames, dataBytes / 3);
+            byte[] raw = new byte[frames * 3];
+            int read = 0;
+            while (read < raw.length) {
+                int n = fis.read(raw, read, raw.length - read);
+                if (n < 0) break;
+                read += n;
+            }
+            frames = read / 3;
+            byte[] pcm16 = new byte[frames * 2];
+            for (int i = 0; i < frames; i++) {
+                int v = (raw[i * 3] & 0xff) | ((raw[i * 3 + 1] & 0xff) << 8)
+                        | ((raw[i * 3 + 2] & 0xff) << 16);
+                if (v >= 0x800000) v -= 0x1000000;
+                int s16 = v >> 8;
+                pcm16[i * 2] = (byte) (s16 & 0xff);
+                pcm16[i * 2 + 1] = (byte) ((s16 >> 8) & 0xff);
+            }
+            JSObject res = new JSObject();
+            res.put("sampleRate", sampleRate);
+            res.put("encoding", "int16-base64");
+            res.put("durationSec", frames / (double) sampleRate);
+            res.put("data", Base64.encodeToString(pcm16, Base64.NO_WRAP));
+            call.resolve(res);
+        } catch (Exception e) {
+            call.reject("Could not read recording.", "ENGINE");
+        }
     }
 
     @PluginMethod

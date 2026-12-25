@@ -118,7 +118,7 @@ if [ "$CHECK_ONLY" -eq 0 ]; then
   sed -i.bak 's/ PocketSteth in CliniX also uses[^<]*//' "$ROOT/ios/App/App/Info.plist"
   rm -f "$ROOT/index.html.bak" "$ROOT/ios/App/App/Info.plist.bak"
   rm -rf "$ROOT/assets/pocketsteth" "$ROOT/tools/pocketsteth"
-  rm -f "$ROOT"/test/pocketsteth*.test.mjs "$ROOT/test/run-pocketsteth-ui.mjs"
+  rm -f "$ROOT"/test/pocketsteth*.test.mjs "$ROOT/test/run-pocketsteth-ui.mjs" "$ROOT/docs/pocketsteth-murmur.md" "$ROOT/scripts/host-pocketsteth-model.sh"
 fi
 
 if [ "$CHECK_ONLY" -eq 1 ]; then

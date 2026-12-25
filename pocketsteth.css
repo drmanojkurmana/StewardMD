@@ -1304,3 +1304,31 @@ body.dark #clinixRoot .ps .ps-btn--stop {
     animation: none !important;
   }
 }
+
+/* Murmur check card (pocketsteth-murmur.js) */
+#clinixRoot .ps-murmur-result {
+  font-family: var(--cx-disp, inherit);
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.016em;
+  color: var(--ps-ink);
+  margin: 0 0 4px;
+}
+#clinixRoot .ps-murmur-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ps-surface-2);
+  overflow: hidden;
+  margin: 10px 0 2px;
+}
+#clinixRoot .ps-murmur-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--ps-acc);
+  border-radius: 3px;
+  transition: width 200ms var(--ps-ease);
+}
+#clinixRoot .ps-murmur-sites {
+  margin-top: 12px;
+}

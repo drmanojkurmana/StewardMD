@@ -475,6 +475,56 @@
     }
   }
 
+  /* Murmur check module (pocketsteth-murmur.js, lazy-loaded on first tap) */ // pocketsteth
+
+  function getMurmur() { try { return G.SMD_POCKETSTETH_MURMUR || null; } catch (e) { return null; } } // pocketsteth
+  var murmurLoading = null; // pocketsteth
+  function loadMurmur() { // pocketsteth
+    if (getMurmur()) return Promise.resolve(getMurmur()); // pocketsteth
+    if (murmurLoading) return murmurLoading; // pocketsteth
+    murmurLoading = new Promise(function (res, rej) { // pocketsteth
+      var s = document.createElement("script"); // pocketsteth
+      s.src = "/pocketsteth-murmur.js?v=psm1"; // pocketsteth
+      s.async = false; // pocketsteth
+      s.onload = function () { res(getMurmur()); }; // pocketsteth
+      s.onerror = function () { murmurLoading = null; rej(new Error("load pocketsteth-murmur.js")); }; // pocketsteth
+      document.head.appendChild(s); // pocketsteth
+    }); // pocketsteth
+    return murmurLoading; // pocketsteth
+  } // pocketsteth
+  function sessionSiteRecordings(rec) { // pocketsteth
+    var latest = {}, order = []; // pocketsteth
+    (S.recordings || []).forEach(function (r) { // pocketsteth
+      if (!rec || r.sessionId !== rec.sessionId || !r.site) return; // pocketsteth
+      if (!latest[r.site]) order.push(r.site); // pocketsteth
+      if (!latest[r.site] || String(r.createdAt) > String(latest[r.site].createdAt)) latest[r.site] = r; // pocketsteth
+    }); // pocketsteth
+    if (rec && !latest[rec.site]) { latest[rec.site] = rec; order.push(rec.site); } // pocketsteth
+    return order.map(function (site) { // pocketsteth
+      var r = latest[site]; // pocketsteth
+      return { id: r.id, site: r.site, siteName: siteName(r.site) }; // pocketsteth
+    }); // pocketsteth
+  } // pocketsteth
+  function murmurCardHtml(rec) { // pocketsteth
+    var M = getMurmur(); // pocketsteth
+    if (M) return M.cardHtml(rec, sessionSiteRecordings(rec).length); // pocketsteth
+    return '<section class="ps-card ps-murmur"><h2 class="ps-sec-h">Check this recording</h2>' + // pocketsteth
+      '<p class="ps-meta">Check this recording on this phone. First use downloads the model once (77 MB). Recordings stay on the phone.</p>' + // pocketsteth
+      '<div class="ps-btn-row" style="margin-top:10px">' + // pocketsteth
+      '<button type="button" class="ps-btn ps-btn--sm ps-btn--primary" data-act="ps-murmur-one">Check recording</button></div></section>'; // pocketsteth
+  } // pocketsteth
+  function startMurmur(allSites) { // pocketsteth
+    var rec = S.reviewRec; // pocketsteth
+    if (!rec) return; // pocketsteth
+    loadMurmur().then(function (M) { // pocketsteth
+      if (!M) { toast("Could not load the check. Try again."); return; } // pocketsteth
+      var recs = allSites ? sessionSiteRecordings(rec) // pocketsteth
+        : [{ id: rec.id, site: rec.site, siteName: siteName(rec.site) }]; // pocketsteth
+      M.startAnalyse(recs, getPlugin(), rec.id, function () { rerender(true); }); // pocketsteth
+      rerender(true); // pocketsteth
+    }, function () { toast("Could not load the check. Check your connection and try again."); }); // pocketsteth
+  } // pocketsteth
+
   /* Module state */
 
   var X = null;
@@ -607,7 +657,7 @@
     if (G.document.querySelector('link[href^="/pocketsteth.css"]')) return;
     var l = G.document.createElement("link");
     l.rel = "stylesheet";
-    l.href = "/pocketsteth.css?v=ps7";
+    l.href = "/pocketsteth.css?v=ps8";
     G.document.head.appendChild(l);
   }
 
@@ -2149,6 +2199,7 @@
     h += "</div>";
     if (S.reviewFilter === "clean") h += '<p class="ps-limit-warn" role="status" style="margin:0 0 12px">' + esc(CLEAN_WARN) + "</p>";
 
+    h += murmurCardHtml(r); // pocketsteth
     h += '<div class="ps-sec" style="margin:0 0 10px">' +
       '<button type="button" class="ps-btn ps-btn--primary" data-act="ps-again">' + ic("replay") + "<span>Record again</span></button></div>" +
       '<div class="ps-btn-row">' +
@@ -2576,6 +2627,12 @@
     haptic("tap");
 
     switch (action) {
+      case "ps-murmur-one": // pocketsteth
+        startMurmur(false); // pocketsteth
+        return true; // pocketsteth
+      case "ps-murmur-all": // pocketsteth
+        startMurmur(true); // pocketsteth
+        return true; // pocketsteth
       case "ps-exit":
         stop();
         if (X && X.back) X.back();
