@@ -47,7 +47,9 @@
           return (kid ? !adult : !child) && (/pregnan/i.test(q) || !/^pregnan/i.test(x.name));
         }).map(function (x, i) { return { t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), s: -i, n: i }; });
         add("Doses", rows, 7); near("treatment", rows.length ? 1 : 2, 5);
-      } else if (w === "next") { near("treatment", 1, 6); add("Next steps on this page", every(FAIL, /^(?:immediate|treatment|escalate|special)$/), 7); kind("escalate", 5); if (!has("treatment")) first(); }
+      } else if (w === "next") {   // the urgent steps lead: "NIV failing, what next" began with immunotherapy and never said to intubate (blind review, 2026-12-25)
+        kind("escalate", 5); near("immediate", 1, 4); add("Next steps on this page", every(FAIL, /^(?:immediate|treatment|escalate|special)$/), 6); near("treatment", 1, 5); if (!has("treatment") && !has("escalate")) first();
+      }
       else if (w === "tests") { kind("investigations"); if (!has("investigations")) { add("Tests", every(TEST, /^(?:immediate|recognise|treatment)$/), 6); near("recognise", 1, 4); } }
       else if (w === "admit") { kind("escalate"); add("Admit, refer or discharge", every(ADM, /^(?!disposition)/), 6); kind("disposition"); }
       else if (w === "watch") { kind("monitoring"); kind("escalate", 5); add("Watch for", every(WATCH), 4); }

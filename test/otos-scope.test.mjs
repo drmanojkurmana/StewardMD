@@ -47,3 +47,12 @@ test("content: ids resolve, Hindi in Devanagari, no long dashes, every finding h
   }
   assert.ok(!/[\u2013\u2014]/.test(JSON.stringify([E, C])));
 });
+
+/* ---------- the sculpted larynx (otos-larynx.mjs) ---------- */
+const glb = (p) => { const b = readFileSync(new URL('../' + p, import.meta.url)); assert.equal(b.toString('latin1', 0, 4), 'glTF'); return JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))); };
+test('every larynx finding with a growth has its sculpted shape in the bundle, and its paint', () => {
+  const src = readFileSync(new URL('../otos-larynx.mjs', import.meta.url), 'utf8'), have = new Set(glb('otos/scope/larynx-growths-1.glb').nodes.map((n) => n.name)), c = JSON.parse(readFileSync(new URL('../otos/scope/content.json', import.meta.url), 'utf8'));
+  const whole = { omega_collapse: 'malacia', swollen_epiglottis: 'swollen' }, other = { diffuse_oedema: 'reinke' };
+  for (const f of c.larynx) { const l = f.draw && f.draw.lesion; if (!l) continue; const name = whole[l.kind] || other[l.kind] || l.kind; assert.ok(have.has(name), `${f.id}: no shape "${name}"`); assert.ok(whole[l.kind] ? src.includes(l.kind + ':') : new RegExp(`\\b${name}: \\[`).test(src), `${f.id}: no paint for "${name}"`); }
+  assert.equal(glb('otos/scope/larynx-1.glb').meshes.length, 1);
+});
