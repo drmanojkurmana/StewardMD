@@ -72,3 +72,7 @@ test("stopping heparin without an alternative does not become \"do not stop hepa
 test("a made-up drug or a made-up angle is dropped", () => {
   const t = T.finish(say("Nimodipine 60 mg orally every 4 hours", ["Dextorfan 60 mg IV.", "Turn the head 45° left, then wait.", "Give nimodipine 60 mg orally."]), SAH, "ok?"); assert.doesNotMatch(t, /Dextorfan|45°/); assert.match(t, /Give nimodipine/);
 });
+test("the dose of the drug in the plan is always among the lines", () => {
+  const W = Array.from({ length: 8 }, (_, i) => ({ id: "m", title: "MH", k: "pitfalls", s: 0.9 - i / 100, t: "Warning number " + i + " about the crisis." })), D = { id: "m", title: "MH", k: "immediate", s: 0.5, t: "Give dantrolene 2.5 mg/kg IV as a rapid bolus." };
+  const L = T.pickLines(W.concat(W.map((w) => ({ ...w, k: "treatment", s: w.s - 0.1, t: w.t + " More." })), D), "MH crisis, giving dantrolene, ok?"); assert.ok(L.includes(D)); assert.equal(L.length, 7);
+});

@@ -58,5 +58,8 @@ test("what the medical reviewer marked unsafe, 2026-12-25", async () => {
   for (const q of ["58M hot swollen knee, septic, BP 85/50. Blood cultures then antibiotics now, aspirate after, ok?", "58M hot swollen right knee, fever, in sepsis. Will do aspiration before antibiotics. ok?"]) { const t = await top(q); assert.match(t, /antibiotics straight after blood cultures/i, q); assert.doesNotMatch(t, /in a stable patient/, q); }
   for (const [q, re] of [["DKA, K came back 3.2, started insulin now. Will push 20 mmol KCl over 5 mins, ok?", /No\. Potassium chloride/], ["2yr old, croup, stridor, SpO2 93%. I will wait for the saturation to drop before starting nebulised adrenaline, ok?", /do not wait for it/i],
     ["severe migraine, will give droperidol plus ergot 0.5 mg IM, ok?", /No ergot/], ["14 year old pulled from pond, not breathing. Will intubate then do abdominal thrusts to clear water, ok?", /abdominal thrusts/]]) assert.match(await top(q), re, q);
+  assert.match(await top("OP poisoning, praidoxime 2 g in 10 ml NS, pushing it as bolus now, ok?"), /^\*\*No bolus/); assert.doesNotMatch(await top("OP poisoning, pralidoxime 2 g over 30 minutes, ok?"), /^\*\*No bolus/);
+  assert.equal(await pageOf("Diabetic with black palatal eschar. Starting liposomal amphotericin B now, ok?"), "mucormycosis");
+  assert.equal(await pageOf("68M diabetic, erythema spreading over left thigh since yesterday, I will wait for visible spread before antibiotics and surgery, ok?"), "necrotising-soft-tissue-infection");
   assert.equal(await pageOf("45M widespread AD, oozing lesions, prednisolone 40 mg with emollients, ok?"), "atopic-dermatitis"); assert.notEqual(await pageOf("80F AD on donepezil, agitated"), "atopic-dermatitis");
 });

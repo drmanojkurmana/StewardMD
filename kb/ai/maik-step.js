@@ -41,10 +41,16 @@
       .sort(function (a, b) { return b.score - a.score; }).slice(0, PAGES);
   }
   var PREVENT = /\b(?:chemo)?prophyla\w*|\bpreventive\b/i;
+  /** The line that gives a dose of the drug in the plan. Five warnings had crowded it out: "giving dantrolene 2.5 mg/kg, ok?" was answered without its dose. */
+  function doseLine(rows, q) {
+    var ws = {}; (norm(q).match(/\b[a-z]{7,}\b/g) || []).forEach(function (w) { if (!/(?:ing|tion|ness|ment|ly|ed)$/.test(w)) ws[w] = 1; });
+    return rows.filter(function (r) { return r.k !== "pitfalls" && r.k !== "prevention" && Object.keys(ws).some(function (w) { return norm(r.title).indexOf(w) < 0 && new RegExp("\\b" + w + "\\b[^.;]{0,40}?\\b\\d+(?:\\.\\d+)? ?(?:to ?\\d+(?:\\.\\d+)? ?)?(?:mg|mcg|g|units?|iu|mmol|ml)\\b", "i").test(r.t); }); })[0];
+  }
   function pickLines(rows, q) {
     if (!/\b(?:proph\w*|prevent\w*|contacts?|expos\w*|travel\w*)\b/i.test(q || "")) rows = rows.filter(function (r) { return r.k === "pitfalls" || NEG.test(r.t) || r.k !== "prevention" && !PREVENT.test(r.t); });   // scrub typhus treatment ended "for 6 weeks after exposure"
     rows = rows.slice().sort(function (a, b) { return b.s - a.s; });
-    var warn = rows.filter(function (r) { return r.k === "pitfalls" || NEG.test(r.t); }).slice(0, WARNINGS), rest = rows.slice(0, LINES).filter(function (r) { return warn.indexOf(r) < 0; }).slice(0, LINES - warn.length), n = 0;
+    var warn = rows.filter(function (r) { return r.k === "pitfalls" || NEG.test(r.t); }).slice(0, WARNINGS), rest = rows.slice(0, LINES).filter(function (r) { return warn.indexOf(r) < 0; }).slice(0, LINES - warn.length), n = 0, dose = doseLine(rows, q);
+    if (dose && warn.indexOf(dose) < 0 && rest.indexOf(dose) < 0) { if (rest.length) rest.pop(); else warn.pop(); rest.push(dose); }
     return warn.concat(rest).sort(function (a, b) { return b.s - a.s; }).filter(function (r) { if (n + r.t.length > CHARS) return false; n += r.t.length; return true; });
   }
   function shown(r) { return (r.k === "pitfalls" ? "Mistake to avoid: " : "") + r.t; }
