@@ -14,12 +14,12 @@
     pull: T("The canal bends. Which way do you pull the pinna?", "नली मुड़ी है। पिन्ना किस ओर खींचेंगे?"), up: T("Up and back", "ऊपर और पीछे"), down: T("Down and back", "नीचे और पीछे"),
     pullUp: T("Right. In an adult or older child, up and back straightens the canal.", "सही। वयस्क या बड़े बच्चे में ऊपर और पीछे खींचने से नली सीधी होती है।"), pullDown: T("Right. In a child under about 3, down and back straightens the canal.", "सही। लगभग 3 साल से छोटे बच्चे में नीचे और पीछे खींचने से नली सीधी होती है।"), pullNo: T("The canal closes over the drum. Try the other way.", "नली पर्दे को ढक लेती है। दूसरी ओर खींचें।"),
     puff: T("Puff air", "हवा दें"), normal: T("The drum moves briskly.", "पर्दा अच्छे से हिलता है।"), reduced: T("The drum moves a little.", "पर्दा थोड़ा हिलता है।"), absent: T("The drum does not move.", "पर्दा नहीं हिलता।"), increased: T("The drum moves too much.", "पर्दा बहुत ज़्यादा हिलता है।"), blocked: T("The canal is blocked, so the drum cannot be tested.", "नली बंद है, इसलिए पर्दे की जाँच नहीं हो सकती।"),
-    q: T("What do you see?", "आप क्या देखते हैं?"), aria: T("Otoscope view. Drag or use the arrow keys to look round.", "ओटोस्कोप दृश्य। देखने के लिए खींचें या तीर कुंजी दबाएँ।"),
+    q: T("What do you see?", "आप क्या देखते हैं?"), part: T("the ear", "कान"), aria: T("Otoscope view. Drag or use the arrow keys to look round.", "ओटोस्कोप दृश्य। देखने के लिए खींचें या तीर कुंजी दबाएँ।"),
     tapThe: T("Tap: {t}", "छुएँ: {t}"), found: T("Yes.", "सही।"), miss: T("Not there. The dot shows it.", "वहाँ नहीं। बिंदु उसे दिखाता है।"), score: T("{d} of {n} found", "{n} में से {d} मिले"), nextM: T("Next", "अगला"), again: T("Do it again", "फिर से करें"), clock: T("On this ear it is at {c} o'clock.", "इस कान में यह {c} बजे की स्थिति पर है।"), other: T("Now the other ear", "अब दूसरा कान")
   };
   var D = null, f = null, U = null, V = null, W = null, Q = null, AGE = { aom_bulging: 2, foreign_body: 4, ome_amber: 5, glue_ear: 5 };
   function stop() { if (V) { V.dispose(); V = null; } W = null; }
-  function open(id) { L.withData("oel", s(S.title), ["ear/findings.json"], function (d) { D = d; L.levels(D.findings); if (id) start(id); else list(); }); }
+  function open(id) { L.withData("oel", s(S.title), ["ear/findings.json"], function (d) { D = d; L.levels(D.findings); L.reals().then(function () { if (!host.isOpen()) return; if (id) start(id); else list(); }); }); }
   function list(focus) {
     stop();
     L.screen({ view: "oel", title: s(S.title), again: list, back: function () { L.toLabs("ear"); }, focus: focus, html: '<p class="ol-lede">' + h(S.intro) + '</p><ul class="sp-rows ov-man">' + I.row("oemarks", "", I.tile("target"), h(S.marks), h(S.marksLine)) + "</ul>" +
@@ -40,7 +40,7 @@
   function show(focus) {
     stop(); var ch = L.choices(f, D.findings), done = U.chosen != null, nx = L.nextOf(D.findings, f.id);
     L.screen({ view: "oec", title: s(S.caseN, { n: D.findings.indexOf(f) + 1 }), sub: s(ageKey(f)) + ", " + s(S[side(f)]).toLowerCase(), again: show, leave: stop, focus: focus, backLabel: s("allCases"), back: function () { list('[data-act=oecase][data-t="' + f.id + '"]'); },
-      html: '<div class="os-lab"><div class="os-see">' + L.plate({ label: s(S.aria), depth: U.depth }) + '</div><div class="os-ctl"><p class="ol-story os-story">' + esc(I.t(f.story)) + "</p>" +
+      html: '<div class="os-lab"><div class="os-see">' + L.real(L.plate({ label: s(S.aria), depth: U.depth }), { key: "ear", lab: "ear", id: f.id, tab: "look", side: side(f), done: done, part: S.part, word: "3d" }) + '</div><div class="os-ctl"><p class="ol-story os-story">' + esc(I.t(f.story)) + "</p>" +
         (U.pulled ? '<p class="os-msg" role="status" id="oeMsg">' + (U.msg ? h(U.msg) : "") + '</p><button type="button" class="sp-btn sec" data-act="oepuff">' + h(S.puff) + "</button>" + '<h2 class="ol-q">' + h(S.q) + "</h2>" + L.options("oeans", ch.opts, f.id, U.chosen, f.look, ch.whyNot)
           : '<h2 class="ol-q">' + h(S.pull) + '</h2><div class="ol-btns os-pull"><button type="button" class="sp-btn sec" data-act="oepull" data-v="up">' + h(S.up) + '</button><button type="button" class="sp-btn sec" data-act="oepull" data-v="down">' + h(S.down) + '</button></div><p class="os-msg" role="status" id="oeMsg"></p>') +
         (done ? L.notes([["whyL", f.why], ["nextStep", f.next]]) + '<div class="ol-btns">' + (nx ? '<button type="button" class="sp-btn pri" data-act="oecase" data-t="' + nx.id + '">' + h("next") + "</button>" : "") + L.lessonBtn(LESSON[f.group] || "en2-external-ear-wax-foreign-body") + "</div>" + L.sources(f.sources) : "") + "</div></div>" });

@@ -256,10 +256,13 @@ try {
       await click(`.cxhs-lrow[data-id="${first}"]`);
       await until("!!document.querySelector('#clinixRoot .cxhs-step')");
       await click('[data-act="cx-snd-next"]');
-      ok(await until("!!document.querySelector('#clinixRoot .smd-attrib')"), `${course}: Sound attribution and license line under the player`);
-      ok((await ev("document.querySelector('#clinixRoot .smd-attrib').textContent.indexOf('Sound attribution and license') === 0")) === true, `${course}: it says Sound, not Image`);
+      ok(await until("!!document.querySelector('#clinixRoot .smd-attrib')"), `${course}: credit line under the player`);
+      // Owner 2026-12-19: the line reads only "StewardMD Original" or "Creative Commons"; what it is about is on the sheet.
+      // A credit whose licence is neither keeps the plain line, and never calls a recording an image.
+      ok((await ev("/^(StewardMD Original|Creative Commons|Sound attribution and license)/.test(document.querySelector('#clinixRoot .smd-attrib').textContent)")) === true, `${course}: the credit line reads as the owner set it`);
       await click('.smd-attrib');
       ok(await until("!!document.querySelector('.smd-attrib-sheet')"), `${course}: tapping it shows the source and licence`);
+      ok((await ev("document.querySelector('.smd-attrib-sheet').getAttribute('aria-label') === 'Sound attribution and license'")) === true, `${course}: the sheet says Sound, not Image`);
       try { const s = await call("Page.captureScreenshot", { format: "png" }); writeFileSync(join(SHOTS, `${pre}-attribution-390-light.png`), Buffer.from(s.result.data, "base64")); } catch {}
       await preview(`${pre}-attribution`);
       await ev("(document.querySelector('.smd-attrib-sheet [data-smd-attrib-close]').click(), true)");

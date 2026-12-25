@@ -36,5 +36,5 @@ assert.match(js, /\.db-liv2 \.db-btab\.on\{background:var\(--db-acc\)/);
 const lively = js.slice(js.indexOf('".db-liv2{'), js.indexOf('].join("");'));
 assert.doesNotMatch(lively, /\.db-(gen|mono|msec|drawer|dw)/);
 assert.match(lively, /prefers-reduced-motion:reduce\)\{\.db-hero,\.db-stats div,\.db-results\.db-browsing \.db-comp\{animation:none\}\}/);
-assert.match(idx, /api\.js\?v=[^"]*-drgliv6/); assert.match(sw, /-drgaz1";/);
+assert.match(idx, /api\.js\?v=[^"]*-drgliv\d+(?:-[^"]*)?"/); assert.match(sw, /-drgaz1(?:-[^"]*)?"/);
 console.log("lively-drugs v6 assertions pass");

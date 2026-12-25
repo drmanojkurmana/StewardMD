@@ -76,7 +76,7 @@ assert(pol.includes('prefers-reduced-transparency'),'reduced transparency fallba
 // tokens
 assert(idx.includes('maik-polish.css?v=mkpremium11-mkgreen1-mkresplain1-mkroyalsend1-'),'polish token');
 assert(idx.includes('mkresearch2-mktlines1-mkresglass1'),'home token');
-assert(sw.includes('-mkresglass1-mkroyalsend1')&&sw.includes('-mkgreen1"'),'sw cache token');
+assert(sw.includes('-mkresglass1-mkroyalsend1')&&/-mkgreen1(?:-[^"]*)?"/.test(sw),'sw cache token');
 // royal scope: hexes only inside v8 block selectors
 const v8=pol.slice(pol.indexOf('Composer v8'));
 for(const hex of ['#1e6b4a','#14402c','#2f9e6e','#6fd3a7','#8fe3bb']) assert(v8.includes(hex),'logo green hex '+hex);

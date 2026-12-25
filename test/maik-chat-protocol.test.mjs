@@ -304,6 +304,7 @@ test("the drugs named in the chat are checked by rule, and the answer below may 
   const one = await safe(oa), two = await safe(oa, "Just tell me if Etoricoxib is a safe substitute for him");
   assert.match(one.text, /diclofenac[^\n]*major interaction[^\n]*[Ll]ithium/i); assert.match(one.text, /Diclofenac in kidney disease:\*\* Avoid/); assert.deepEqual(one.bad.includes("diclofenac"), true);
   assert.match(two.text, /etoricoxib[^\n]*major interaction/i); assert.ok(two.bad.includes("etoricoxib"));
+  assert.doesNotMatch(((await safe("56M CKD stage 5, phosphate 7.1. Starting calcitriol today, ok?")) || { text: "" }).text, /in kidney disease/, "an indication is not a warning");
   assert.match((await safe("meropenem dose for this patient, eGFR 22")).text, /CrCl 10-25 give half dose every 12 h/);
   const war = await safe("pt on warfarin, can i give metronidazole for dental abscess");
   assert.match(war.text, /major interaction/); assert.match(war.text, /INR/); assert.deepEqual(war.bad, []);

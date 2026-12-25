@@ -7321,7 +7321,7 @@
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       if (!pkg) return Promise.resolve({ error: "no-package" });
       try { if (window.SMD_MaiK && SMD_MaiK.sourceList && !pkg.sources) pkg.sources = SMD_MaiK.sourceList(pkg); } catch (e) {}
-      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined });
+      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined });
       // A 429 with reason "rate" is a transient 3s throttle, NOT a usage cap — retry ONCE
       // silently after the window so a fast follow-up never surfaces "usage limit reached".
       /* A refusal of a call that went out WITHOUT the sign-in token is retried once with a fresh one
@@ -7514,7 +7514,7 @@
         var NX_FIRST = 12000, NX_STALL = 14000, NX_TOTAL = 30000;   // server: connect 10s, idle 12s
         return aiHeaders().then(function (h) {
           return new Promise(function (resolve) {
-            var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, doneSentences = null, doneProofSources = null, doneFollowups = null, sawUnsupported = null, sawTierInfo = null, sawTierNote = null, fin = false, nt = null;
+            var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, doneSentences = null, doneProofSources = null, doneFollowups = null, sawUnsupported = null, sawTierInfo = null, sawTierNote = null, doneStrength = null, doneConflicts = null, sawCite2Proof = false, donePickedProtocols = null, donePickedConditions = null, fin = false, nt = null;
             function settle(v) { if (fin) return; fin = true; if (nt) { clearTimeout(nt); nt = null; } resolve(v); }
             // One deterministic ending: abort this request, then take the proven whole-answer fetch.
             // No second request is ever in flight at the same time.
@@ -7531,7 +7531,7 @@
                 if (ev && ev.delta) { acc += ev.delta; armx(NX_STALL); try { if (onDelta) onDelta(acc); } catch (e) {} }
                 // stalled:true means the SERVER hit its idle/total deadline and closed early, so the
                 // text is INCOMPLETE even though a done event arrived. Never surface it as an answer.
-                if (ev && ev.done) { sawDone = true; if (ev.stalled) sawStalled = true; if (ev.cutShort) sawCut = true; if (Array.isArray(ev.sentences)) doneSentences = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported = ev.unsupported; if (ev.tierInfo) sawTierInfo = ev.tierInfo; if (ev.tierNote) sawTierNote = ev.tierNote; }
+                if (ev && ev.done) { sawDone = true; if (ev.stalled) sawStalled = true; if (ev.cutShort) sawCut = true; if (Array.isArray(ev.sentences)) doneSentences = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported = ev.unsupported; if (ev.tierInfo) sawTierInfo = ev.tierInfo; if (ev.tierNote) sawTierNote = ev.tierNote; if (ev.cite2Proof) sawCite2Proof = true; if (Array.isArray(ev.pickedProtocols)) donePickedProtocols = ev.pickedProtocols; if (Array.isArray(ev.pickedConditions)) donePickedConditions = ev.pickedConditions; if (ev.strength && typeof ev.strength === "object") doneStrength = ev.strength; if (Array.isArray(ev.conflicts)) doneConflicts = ev.conflicts; }
               }
             }
             function drain() { var txt = xhr.responseText || ""; if (txt.length > idx) { feed(txt.slice(idx)); idx = txt.length; } }
@@ -7543,7 +7543,7 @@
               drain();
               // Only a CLEANLY completed stream may surface as the answer — a truncated clinical
               // answer must never look like a whole one. Anything else falls back to the proven fetch.
-              if (acc && sawDone && !sawStalled) { nsBad(false); settle({ text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences || undefined, proofSources: doneProofSources || undefined, followups: doneFollowups || undefined, cutShort: sawCut || undefined, unsupported: sawUnsupported || undefined, tierInfo: sawTierInfo || undefined, tierNote: sawTierNote || undefined }); return; }
+              if (acc && sawDone && !sawStalled) { nsBad(false); settle({ text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences || undefined, proofSources: doneProofSources || undefined, followups: doneFollowups || undefined, cutShort: sawCut || undefined, unsupported: sawUnsupported || undefined, tierInfo: sawTierInfo || undefined, tierNote: sawTierNote || undefined, strength: doneStrength || undefined, conflicts: doneConflicts || undefined, cite2Proof: sawCite2Proof || undefined, pickedProtocols: donePickedProtocols || undefined, pickedConditions: donePickedConditions || undefined }); return; }
               nsBad(true); settle(fallback());
             };
             xhr.onerror = function () { nsBad(true); settle(fallback()); };
@@ -7553,7 +7553,7 @@
             try { xhr.timeout = NX_TOTAL; } catch (e) {}
             armx(NX_FIRST);
             try {
-              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined }));
+              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined }));
             } catch (e) { nsBad(true); settle(fallback()); }
           });
         });
@@ -7588,11 +7588,11 @@
       });
       var attempt = aiHeaders().then(function (h) {
         var hh = Object.assign({}, h, { "Accept": "text/event-stream" });
-        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined }), signal: ctrl.signal });
+        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined }), signal: ctrl.signal });
       }).then(function (r) {
         var ct = (r.headers && r.headers.get("Content-Type")) || "";
         if (!r.ok || !r.body || ct.indexOf("text/event-stream") < 0) { done(); if (isNative) nsBad(true); return fallback(); }
-        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", acc = "", sawCut2 = false, doneSentences2 = null, doneProofSources2 = null, doneFollowups2 = null, sawUnsupported2 = null, sawTierInfo2 = null, sawTierNote2 = null;
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", acc = "", sawCut2 = false, doneSentences2 = null, doneProofSources2 = null, doneFollowups2 = null, sawUnsupported2 = null, sawTierInfo2 = null, sawTierNote2 = null, doneStrength2 = null, doneConflicts2 = null, sawCite2Proof2 = false, donePickedProtocols2 = null, donePickedConditions2 = null;
         function pump() {
           return reader.read().then(function (res) {
             if (res.done) return;
@@ -7603,7 +7603,7 @@
               if (!data) return;
               var ev; try { ev = JSON.parse(data); } catch (e) { return; }
               if (ev && ev.delta) { acc += ev.delta; arm(STALL_MS); try { if (onDelta) onDelta(acc); } catch (e) {} }
-              if (ev && ev.done) { gotDone = true; if (ev.cutShort) sawCut2 = true; if (Array.isArray(ev.sentences)) doneSentences2 = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources2 = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups2 = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported2 = ev.unsupported; if (ev.tierInfo) sawTierInfo2 = ev.tierInfo; if (ev.tierNote) sawTierNote2 = ev.tierNote; }
+              if (ev && ev.done) { gotDone = true; if (ev.cutShort) sawCut2 = true; if (Array.isArray(ev.sentences)) doneSentences2 = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources2 = ev.proofSources; if (Array.isArray(ev.followups)) doneFollowups2 = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported2 = ev.unsupported; if (ev.tierInfo) sawTierInfo2 = ev.tierInfo; if (ev.tierNote) sawTierNote2 = ev.tierNote; if (ev.cite2Proof) sawCite2Proof2 = true; if (Array.isArray(ev.pickedProtocols)) donePickedProtocols2 = ev.pickedProtocols; if (Array.isArray(ev.pickedConditions)) donePickedConditions2 = ev.pickedConditions; if (ev.strength && typeof ev.strength === "object") doneStrength2 = ev.strength; if (Array.isArray(ev.conflicts)) doneConflicts2 = ev.conflicts; }
             });
             return pump();
           });
@@ -7613,12 +7613,12 @@
         // transient streamed tokens are then replaced by the full answer). Web keeps its lenient behavior.
         return pump().then(function () {
           done();
-          if (acc && (gotDone || !isNative)) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined }; }
+          if (acc && (gotDone || !isNative)) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined, strength: doneStrength2 || undefined, conflicts: doneConflicts2 || undefined, cite2Proof: sawCite2Proof2 || undefined, pickedProtocols: donePickedProtocols2 || undefined, pickedConditions: donePickedConditions2 || undefined }; }
           if (isNative) nsBad(true);
           return fallback();
         }).catch(function () {
           done();
-          if (acc && gotDone) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined }; }
+          if (acc && gotDone) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined, strength: doneStrength2 || undefined, conflicts: doneConflicts2 || undefined, cite2Proof: sawCite2Proof2 || undefined, pickedProtocols: donePickedProtocols2 || undefined, pickedConditions: donePickedConditions2 || undefined }; }
           if (isNative) nsBad(true);
           return fallback();
         });
@@ -7668,10 +7668,36 @@
       var p = aiHeaders().then(function (h) { return fetch(b + "/figures?q=" + encodeURIComponent(q) + it, { headers: h }); }).then(function (r) { return r.json(); }).catch(function () { return { figures: [] }; });
       return raceTimeout(p, 15000, { figures: [] });
     },
+    cite: function (payload) {
+      var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ ok: false });
+      var pl = payload || {};
+      var ans = String(pl.answer || "").slice(0, 24000);
+      if (!ans) return Promise.resolve({ ok: false });
+      var body = JSON.stringify({
+        answer: ans,
+        question: String(pl.question || "").slice(0, 500),
+        topic: String(pl.topic || "").slice(0, 200),
+        cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined,
+        pickedProtocols: (Array.isArray(pl.pickedProtocols) && pl.pickedProtocols.length) ? pl.pickedProtocols.slice(0, 3).map(function (x) { return String(x); }) : undefined,
+        pickedConditions: (Array.isArray(pl.pickedConditions) && pl.pickedConditions.length) ? pl.pickedConditions.slice(0, 2).map(function (x) { return String(x).slice(0, 120); }) : undefined,
+        stage: (pl.stage === "first" || pl.stage === "second") ? pl.stage : undefined,
+        citeState: (pl.citeState && typeof pl.citeState === "object") ? pl.citeState : undefined,
+        package: (pl.package && typeof pl.package === "object") ? pl.package : {}
+      });
+      var p = aiHeaders().then(function (h) {
+        return fetch(b + "/cite", { method: "POST", headers: h, body: body });
+      }).then(function (r) {
+        return r && r.ok ? r.json() : { ok: false };
+      }).then(function (j) {
+        return (j && j.ok === true) ? j : { ok: false };
+      }).catch(function () { return { ok: false }; });
+      return raceTimeout(p, 20000, { ok: false, timeout: true });
+    },
     research: function (question, mode, history) {
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       var q = String(question || "").slice(0, 500); if (!q) return Promise.resolve({ error: "no-question" });
       var payload = { question: q }; if (mode) payload.mode = String(mode);
+      if (mode === "evidence-review" && window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.evOn && SMD_MAIK_PROOF_FLAGS.evOn()) payload.evproof = 1;
       // Recent conversation turns so a short follow-up ("which is better?", "one answer") stays on the
       // topic under discussion instead of re-searching the vague follow-up text.
       if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && (t.q || t.question)) || "").slice(0, 300), a: String((t && (t.a || t.answer)) || "").slice(0, 300) }; });
@@ -8169,12 +8195,21 @@
         i--; // for-loop increments
         var th = head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("");
         var tb = rows.map(function (r) { return "<tr>" + head.map(function (_, ci) { return "<td>" + inline(r[ci] || "") + "</td>"; }).join("") + "</tr>"; }).join("");
-        html.push('<div class="maik-tblwrap"><table class="maik-tbl"><thead><tr>' + th + "</tr></thead><tbody>" + tb + "</tbody></table></div>");
+        html.push('<div class="maik-tblwrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="maik-tbl"><thead><tr>' + th + "</tr></thead><tbody>" + tb + "</tbody></table></div>");
         continue;
       }
       if (/^\s*#{1,6}\s+/.test(ln)) { closeL(); html.push("<div class='maik-h'>" + inline(ln.replace(/^\s*#{1,6}\s+/, "")) + "</div>"); continue; }
       if ((m = ln.match(/^\s*(?:[-*•])\s+(.*)/))) { if (lt !== "ul") { closeL(); html.push("<ul>"); lt = "ul"; } html.push("<li>" + inline(m[1]) + "</li>"); continue; }
-      if ((m = ln.match(/^\s*\d+[.)]\s+(.*)/))) { if (lt !== "ol") { closeL(); html.push("<ol>"); lt = "ol"; } html.push("<li>" + inline(m[1]) + "</li>"); continue; }
+      if ((m = ln.match(/^\s*(\d+)[.)]\s+(.*)/))) {
+        if (lt !== "ol") {
+          closeL();
+          var olStart = parseInt(m[1], 10);
+          html.push(olStart !== 1 ? '<ol start="' + olStart + '">' : "<ol>");
+          lt = "ol";
+        }
+        html.push("<li>" + inline(m[2]) + "</li>");
+        continue;
+      }
       if (!ln.trim()) { closeL(); continue; }
       closeL(); html.push("<p>" + inline(ln) + "</p>");
     }

@@ -3,7 +3,7 @@
   "use strict";
   var host = G.NEURON, L = host && host._labs;
   if (!L) return;
-  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h;
+  var I = host._internal, A = I.ACTIONS, esc = I.esc, ico = I.ico, T = L.T, s = L.s, h = L.h, REAL = G.SPECIALTY_REAL.create(host);
   function M() { return G.NEURON_MODELS && G.NEURON_MODELS.nerve; }
   function $(id) { return G.document.getElementById(id); }
   var S = {
@@ -25,6 +25,7 @@
     rest: T("At rest, {n} shocks a second", "आराम में, हर सेकंड {n} झटके"), after: T("Right after exercise", "Exercise के तुरंत बाद"), dec: T("Wave 4 is {n}% smaller than wave 1", "Wave 4, wave 1 से {n}% छोटी है"), decUp: T("Wave 4 is not smaller than wave 1", "Wave 4, wave 1 से छोटी नहीं है"), inc: T("After exercise the largest wave is {n}% bigger than the first wave at rest", "Exercise के बाद सबसे बड़ी wave, आराम की पहली wave से {n}% बड़ी है"),
     tableH: T("All results", "सभी परिणाम"), what: T("Measure", "माप"), val: T("Value", "मान"), limit: T("Lab limit", "Lab limit"), rLat: T("Latency", "Latency"), rPeak: T("Peak latency", "Peak latency"), rAmp: T("Size", "आकार"), rAmpAt: T("Size, point {n}", "आकार, point {n}"), rCv: T("Speed", "Speed"), rF: T("F wave", "F wave"), less: T("{n}% less", "{n}% कम"), more: T("{n}% more", "{n}% ज़्यादा"),
     max: T("up to {n}", "{n} तक"), min: T("at least {n}", "कम से कम {n}"), noLim: T("no limit given", "limit नहीं दी गई"), notRec: T("not recorded", "दर्ज नहीं"), high: T("High", "ज़्यादा"), low: T("Low", "कम"),
+    realP: T("a nerve study", "nerve study"), realNote: T("To use the calipers, go back to the drawn view.", "Calipers के लिए बने हुए चित्र पर लौटें।"),
     whyH: T("Why", "क्यों"), trapH: T("Do not mix it up with", "इससे न मिलाएँ"), p1: T("Normal values differ between laboratories.", "Normal values हर laboratory में अलग होते हैं।")
   };
   /* Where the shocks and the recording sit, in the drawing's own units: the RIGHT palm with the fingers to the right, or the
@@ -149,7 +150,7 @@
     if (rns) { if (on) { d = m.decrement(st.amps); right = '<div class="nn-speed" role="status"><p><b>' + h(d > 0 ? S.dec : S.decUp, { n: d }) + "</b></p>" + (st.after ? "<p><b>" + h(S.inc, { n: m.increment(st.amps[0], st.after) }) + "</b></p>" : "") + "</div>"; } }
     else right = '<p class="nn-how">' + h(S.calHow) + '</p><div class="nn-speed"><h3>' + h(S.spH) + '</h3><div id="nnSpeed" role="status">' + speedHtml() + "</div></div>";
     return '<div class="nn-left">' + limb(st) + '<div class="nn-shocks">' + btn(1, w.d, "dist") + (w.p ? btn(2, w.p, "prox") : "") + '</div><p class="nn-recl"><i aria-hidden="true"></i>' + h(S.rec, { p: s(S[w.r[2]]) }) + "</p></div>" +
-      '<div class="nn-right"><div class="nn-graph"><canvas id="nnWave" class="nn-wave" role="img" aria-label="' + h(S.wave) + ", " + esc(studyName(st)) + '"></canvas>' + (rns ? "" : lanes(st).map(function (l) { return '<input type="range" hidden min="0" max="' + sweep(st) + '" step="0.1" value="' + (U.cal[U.si + l] || 0) + '" data-cal="' + (l === "prox" ? "b" : "a") + '" aria-label="' + h(S.cal, { p: s(S[(l === "prox" ? w.p : w.d)[2]]) }) + '">'; }).join("")) + "</div>" + right + "</div>";
+      '<div class="nn-right">' + REAL.html('<div class="nn-graph"><canvas id="nnWave" class="nn-wave" role="img" aria-label="' + h(S.wave) + ", " + esc(studyName(st)) + '"></canvas>' + (rns ? "" : lanes(st).map(function (l) { return '<input type="range" hidden min="0" max="' + sweep(st) + '" step="0.1" value="' + (U.cal[U.si + l] || 0) + '" data-cal="' + (l === "prox" ? "b" : "a") + '" aria-label="' + h(S.cal, { p: s(S[(l === "prox" ? w.p : w.d)[2]]) }) + '">'; }).join("")) + "</div>", { key: "nerve-wave", lab: "nerve", id: c.id, tab: "wave", side: c.side, done: U.chosen != null, part: S.realP, note: S.realNote, tested: true, wide: true }) + right + "</div>";
   }
   function paintPanel() { $("nnPanel").innerHTML = panel(); draw(1); wire(); }
   function wire() {
@@ -190,12 +191,12 @@
   function toList() { list('[data-act=nncase][data-t="' + c.id + '"]'); }
   G.addEventListener("resize", function () { if ($("nnWave")) draw(1); });
   A.nnshock = function (b) {
-    var site = b.getAttribute("data-site"), x; U.fired[U.si + site] = 1; $("nnPanel").innerHTML = panel(); wire(); I.haptic("light"); animate(site);
+    var site = b.getAttribute("data-site"), x; U.fired[U.si + site] = 1; REAL.show("nerve-wave", false); $("nnPanel").innerHTML = panel(); wire(); I.haptic("light"); animate(site);
     x = G.document.querySelector('.nn-shock[data-site="' + site + '"]'); if (x) x.focus({ preventScroll: true });
   };
   A.nnstudy = function (b) { U.si = +b.getAttribute("data-v"); run++; U.anim = null; [].forEach.call(b.parentNode.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); }); paintPanel(); };
   A.nnans = function (b) { if (U.chosen != null) return; U.chosen = b.getAttribute("data-o"); L.record("nerve", c.id, c.ask.options.filter(function (o) { return o.id === U.chosen; })[0].correct === true); show('[data-act=nnans][data-o="' + U.chosen + '"]'); };
-  function open(id) { L.withData("nnl", s(S.title), ["nerve/cases.json", "nerve/norms.json"], function (d, n) { D = d.cases; NORMS = n; if (!M()) return; if (id) start(id); else list(); }, function () { L.toLabs("nerve"); }); }
+  function open(id) { L.withData("nnl", s(S.title), ["nerve/cases.json", "nerve/norms.json"], function (d, n) { D = d.cases; NORMS = n; if (!M()) return; REAL.load("real.json").then(function () { if (!host.isOpen()) return; if (id) start(id); else list(); }); }, function () { L.toLabs("nerve"); }); }
   function list(focus) { L.screen({ view: "nnl", title: s(S.title), again: list, back: function () { L.toLabs("nerve"); }, focus: focus, html: '<p class="ol-lede">' + h(S.intro) + '</p><p class="nn-note">' + h(S.p1) + "</p>" + L.caseList("nerve", D, { act: "nncase", name: function (x) { return s(S.patient, { n: D.indexOf(x) + 1 }); }, line: function (x) { return L.who(x) + ". " + I.t(x.hook); } }) }); }
   A.nncase = function (b) { start(b.getAttribute("data-t")); };
   function start(id) { c = D.filter(function (x) { return x.id === id; })[0]; if (!c) return list(); run++; U = { si: 0, fired: {}, cal: {}, chosen: null, anim: null }; show(); }
