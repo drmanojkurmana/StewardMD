@@ -143,7 +143,7 @@
   function card(c) { return '<svg viewBox="0 0 100 140" aria-hidden="true"><g fill="' + CC[c[0]] + '">' + AT[c[2]].map(function (p) { return '<g transform="translate(' + p[0] + " " + p[1] + ')">' + SH[c[1]] + "</g>"; }).join("") + "</g></svg>"; }
   var CN = ["red", "blue", "green", "yellow"], SN = ["circle", "triangle", "square", "star"];
   function cname(c) { return c[2] + 1 + " " + CN[c[0]] + " " + SN[c[1]]; }
-  add({ id: "rules", icon: "compass", title: T("Find the rule", "नियम खोजें"), line: T("Card sorting, 5 to 8 minutes", "कार्ड छाँटना, 5 से 8 मिनट"), tests: "Working out a rule from right and wrong, and letting go of it when it changes.", tip: "Do not tell them that the rule changes. Keeping to an old rule is the thing to watch.",
+  add({ id: "rules", icon: "target", title: T("Find the rule", "नियम खोजें"), line: T("Card sorting, 5 to 8 minutes", "कार्ड छाँटना, 5 से 8 मिनट"), tests: "Working out a rule from right and wrong, and letting go of it when it changes.", tip: "Do not tell them that the rule changes. Keeping to an old rule is the thing to watch.",
     tell: T("Put the card at the bottom with one of the four at the top. I cannot tell you the rule. The phone will say if you are right.", "नीचे वाले कार्ड को ऊपर के चार में से एक के साथ रखें। नियम मैं नहीं बता सकता या सकती। सही है या नहीं, फ़ोन बताएगा।"),
     run: function (box, done, R) {
       var r = seed(), Q = C.sorter(), piles = [[0, 0, 0], [1, 1, 1], [2, 2, 2], [3, 3, 3]], cur, busy = false;

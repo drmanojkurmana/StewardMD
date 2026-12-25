@@ -176,7 +176,7 @@
   function actHome(focus) {
     var al = acts(), X = dat.actx, now = Date.now(); q = null;
     P.screen({ view: "psy-act", title: S("act"), sub: S("actL"), fresh: true, again: actHome, back: function () { toDuty("[data-act=pact]"); }, focus: typeof focus === "string" ? focus : null, html:
-      P.btn("pguide", STR.guide, { kind: "pri", icon: "compass" }) + (al.length ? '<h2 class="sp-h2">' + H("tracked") + "</h2>" + al.map(function (a) {
+      P.btn("pguide", STR.guide, { kind: "pri", icon: "target" }) + (al.length ? '<h2 class="sp-h2">' + H("tracked") + "</h2>" + al.map(function (a) {
         return '<div class="psy-card"><div class="psy-inj-h"><b>' + esc(a.bed) + '</b><span class="psy-tag">' + en(X.sections[a.sec].n) + '</span></div><ul class="psy-log">' + a.dl.map(function (z) { return "<li" + (z.at < now ? ' class="past"' : "") + "><b>" + P.dmy(z.at) + ", " + P.clock(z.at) + "</b><span>" + en(X.dl[z.k]) + (z.at < now ? " (" + H("passed") + ")" : "") + "</span></li>"; }).join("") + "</ul>" + P.btn("pactdel", STR.del, { t: a.id }) + "</div>"; }).join("") : "") +
       '<ul class="sp-rows psy-top">' + I.row("ppage", ' data-t="cap"', I.tile("check"), H("capT"), en("Section 4"), "") + X.pages.map(function (p) { return I.row("ppage", ' data-t="' + p.id + '"', I.tile(p.id === "forms" ? "file" : "scales"), en(p.t), en(p.line), ""); }).join("") + '</ul><p class="sp-small">' + H("legal") + "</p>" + P.refList(dat.refs, X.refs) });
   }

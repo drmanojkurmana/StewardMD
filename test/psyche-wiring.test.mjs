@@ -32,3 +32,8 @@ test("patient labels stay out of notifications and out of plain storage", () => 
   assert.ok(!/fetch\(/.test(cl + t + read("psyche-tests.js") + read("psyche-move.js")), "nothing is sent anywhere");
 });
 test("the shared engine still has its old tabs for the other modules", () => { const s = read("specialty-learn.js"); assert.match(s, /tabOrder/); assert.ok(!/tabOrder/.test(read("neuron.js") + read("otos.js") + read("tokos.js"))); });
+test("every icon the module names is one the app draws", () => {
+  const h = read("home.js"), used = new Set(JSON.parse(read("psyche/duty.json")).calls.map((c) => c.icon));
+  for (const f of ["psyche.js", "psyche-ui.js", "psyche-duty.js", "psyche-clinic.js", "psyche-tests.js", "psyche-tasks.js", "psyche-move.js", "psyche-mse.js"]) for (const m of read(f).matchAll(/icon: ?"(\w+)"|ico\("(\w+)"\)|row\("tpers", "\w+", "(\w+)"/g)) used.add(m[1] || m[2] || m[3]);
+  assert.ok(used.size > 15); for (const u of used) assert.match(h, new RegExp(`["']?\\b${u}\\b["']?\\s*:`), u);
+});
