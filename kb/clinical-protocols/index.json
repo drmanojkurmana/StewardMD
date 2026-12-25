@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "19fca67d49b3",
+ "version": "e0a9180bbffd",
  "count": 466,
  "subjects": [
   {
@@ -3679,7 +3679,7 @@
     "dant ka abscess gale mein",
     "trismus neck swelling"
    ],
-   "summary": "Assess and secure the airway first before any CT or throat manipulation; call senior ENT and anaesthesia immediately for stridor, drooling, trismus or floor-of-mouth swelling. Start IV broad-spectrum antibiotics (ampicillin-sulbactam, or ceftriaxone plus metronidazole) covering Klebsiella in diabetic patients, drain pus early, and treat sepsis.",
+   "summary": "Assess and secure the airway first before any CT or throat manipulation; call senior ENT and anaesthesia immediately for stridor, drooling, trismus or floor-of-mouth swelling. Start IV broad-spectrum antibiotics (ampicillin-sulbactam; in diabetes, ceftriaxone plus metronidazole first, to cover Klebsiella), drain pus early, and treat sepsis.",
    "sources": [
     "Am J Otolaryngol 2026",
     "Indian J Otolaryngol Head Neck Surg 2018",
@@ -4569,7 +4569,8 @@
    "sources": [
     "IDSA 2011",
     "ASCO / IDSA 2018",
-    "ICMR 2022"
+    "ICMR 2022",
+    "FDA drug label (DailyMed) 2025"
    ],
    "status": "ai_drafted"
   },
@@ -10026,7 +10027,9 @@
    "sources": [
     "SCCM / ESICM 2026",
     "SCCM / ESICM 2021",
-    "SCCM 2021"
+    "SCCM 2021",
+    "WHO 2022",
+    "FDA drug label (DailyMed) 2025"
    ],
    "status": "ai_drafted"
   },
@@ -10348,28 +10351,14 @@
    "counterpart": null,
    "aliases": [
     "shoulder dystocia",
-    "stuck shoulders",
+    "shoulders stuck at delivery",
     "turtle sign",
-    "turtle neck sign",
-    "McRoberts",
-    "McRoberts manoeuvre",
-    "suprapubic pressure",
-    "posterior arm delivery",
-    "Rubin II",
-    "Woods screw",
-    "Gaskin manoeuvre",
-    "kandha phas jana"
+    "head delivered shoulder stuck",
+    "mcroberts manoeuvre"
    ],
-   "summary": "Announce shoulder dystocia immediately, stop maternal pushing, avoid fundal pressure and excessive head traction, start a timer, and call senior obstetric, neonatal, and anaesthetic help. Flatten the bed and apply McRoberts manoeuvre with suprapubic pressure. If stuck, deliver the posterior arm or rotate internally, then try all-fours and rescue options.",
+   "summary": "Call for help, note the time, and ask the mother to stop pushing. McRoberts position first, then suprapubic pressure from the side of the baby's back with gentle axial traction. If that fails: deliver the posterior arm, internal rotation, or all fours. Never use fundal pressure or strong traction.",
    "sources": [
-    "RCOG 2026",
-    "AAFP 2020",
-    "Norfolk and Norwich University Hospitals NHS Foundation Trust 2024",
-    "WHO / UNFPA / UNICEF 2017",
-    "NHS Scotland (Right Decisions) 2021",
-    "RBGO (FEBRASGO) 2022",
-    "MSD Manual 2026",
-    "Journal of Personalized Medicine 2024"
+    "NHS Lanarkshire 2026"
    ],
    "status": "ai_drafted"
   },
@@ -11420,26 +11409,14 @@
    "counterpart": null,
    "aliases": [
     "cord prolapse",
-    "UCP",
-    "overt cord prolapse",
-    "occult cord prolapse",
-    "cord presentation",
-    "funic presentation",
+    "umbilical cord prolapse",
     "prolapsed cord",
-    "umbilical cord compression",
-    "Vago method",
-    "bladder filling cord",
-    "naal bahar aana",
-    "bacche ki naal"
+    "cord felt in vagina",
+    "cord outside vagina labour"
    ],
-   "summary": "Call for help at once, push the presenting part upward off the cord with two gloved fingers, and stop any oxytocin infusion. Never push the cord back into the uterus. Use knee-chest or left lateral head-down position, fill the bladder with 500 to 750 mL sterile 0.9% saline if delayed, and deliver within 30 minutes if fetal heart is abnormal.",
+   "summary": "Call for help and prepare for immediate birth in theatre. Lift the presenting part off the cord by hand or by filling the bladder, with the mother knee-chest or left lateral. Handle the cord as little as possible and do not push it back. Caesarean unless vaginal birth is imminent.",
    "sources": [
-    "RCOG 2014",
-    "RCOG 2024",
-    "NICE 2023",
-    "NHS Greater Glasgow and Clyde 2025",
-    "NHS Lanarkshire 2021",
-    "US FDA / DailyMed 2024"
+    "RCOG 2014"
    ],
    "status": "ai_drafted"
   },

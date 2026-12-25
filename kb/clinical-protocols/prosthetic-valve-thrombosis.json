@@ -74,8 +74,8 @@
       "kind": "treatment",
       "title": "Fibrinolytic regimens and contraindications",
       "items": [
-        "Alteplase ultra-slow (PROMETEE): 25 mg IV over 25 hours (1 mg/h), no bolus; prepare fresh syringes every 8 hours because reconstituted drug has no preservative. Best in NYHA I to III; failure is higher in NYHA IV (PROMETEE, 2015; FDA Activase, 2022).",
-        "Alteplase slow (TROIA): 25 mg IV over 6 hours without bolus, repeated as needed; 85.5% success and 10.5% overall complications (TROIA, 2013).",
+        "Default for stable patients in NYHA I to III, alteplase ultra-slow (PROMETEE): 25 mg IV over 25 hours (1 mg/h), no bolus; prepare fresh syringes every 8 hours because reconstituted drug has no preservative. Failure is higher in NYHA IV (PROMETEE, 2015; FDA Activase, 2022).",
+        "For more symptomatic patients when surgery is not possible, alteplase slow (TROIA): 25 mg IV over 6 hours without bolus, repeated as needed; 85.5% success and 10.5% overall complications (TROIA, 2013).",
         "Repeated 25 mg slow (6 hour) or ultra-slow (25 hour) alteplase sessions (median total 59 mg) achieved 90.4% success with 2.4% 3-month mortality (HATTUSHA, 2022).",
         "Streptokinase (India option): 250,000 IU IV loading infusion over 30 to 60 minutes (do not push rapidly), then 100,000 IU/hour continuous IV infusion (Heart Views, 2025; GCSP, 2024).",
         "Stop streptokinase if there is no haemodynamic improvement at 24 hours, and do not extend past 72 hours. Avoid streptokinase in prior exposure or allergy (Heart Views, 2025).",
@@ -133,12 +133,12 @@
     {
       "name": "Alteplase (ultra-slow low-dose, PROMETEE)",
       "dose": "25 mg IV continuous infusion over 25 hours (1 mg/h), no bolus; split into fresh syringes used within 8 hours of reconstitution",
-      "notes": "No preservative in reconstituted alteplase. Best in NYHA I to III; repeat only with specialist guidance. Stop UFH before starting (FDA Activase, 2022)."
+      "notes": "No preservative in reconstituted alteplase. Default for stable patients in NYHA I to III; repeat only with specialist guidance (PROMETEE, 2015; FDA Activase, 2022)."
     },
     {
       "name": "Alteplase (slow low-dose, TROIA)",
       "dose": "25 mg IV continuous infusion over 6 hours, no bolus; repeat sessions only with specialist guidance (median total 59 mg in HATTUSHA)",
-      "notes": "Faster than ultra-slow infusion for more symptomatic patients. Reconstituted solution must be used within 8 hours."
+      "notes": "For more symptomatic patients when surgery is not possible (TROIA, 2013). Reconstituted solution must be used within 8 hours."
     },
     {
       "name": "Streptokinase",
@@ -148,7 +148,7 @@
     {
       "name": "Unfractionated heparin (UFH)",
       "dose": "Weight-based IV bolus and infusion per hospital nomogram after baseline INR, aPTT and platelets. Target aPTT 1.5 to 2 times normal; recheck every 6 hours",
-      "notes": "Initial bridge before imaging or surgery and for non-obstructive PVT. Stop before lysis; restart after lysis finishes without bleeding when aPTT or thrombin time is 2 times normal or less (FDA Heparin, 2024; FDA Activase, 2022)."
+      "notes": "Initial bridge before imaging or surgery and for non-obstructive PVT. Restart after lysis finishes without bleeding when aPTT or thrombin time is 2 times normal or less (FDA Heparin, 2024; FDA Activase, 2022)."
     },
     {
       "name": "Tenecteplase",

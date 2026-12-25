@@ -93,6 +93,10 @@ cervical screening card. Review Desk adds `clinic-tree-*`. Recovery branch `reco
 letrozole ovulation-induction dose, the RCOG GTG 27a window for complicated praevia, amenorrhoea test cut-offs and the
 newborn volume dose.
 
+**Emergency cards (2026-12-25):** the Clinic home no longer lists them; the red Emergency button does. The home still holds
+them in a hidden section (`data-find`), because the search filters what is on the home: with nothing typed they stay hidden,
+and a search shows the ones that match. With `smd_tokos_clinic_x = "0"` there is no button, so they are listed on the home.
+
 **Clinic, fifth round (2026-12-18, kill switch `smd_tokos_clinic_y = "0"` / `?tokosy=0`, needs the fourth round on):**
 items marked `"y": true` in clinic.json, built from Manoj's answers to the twelve open questions, each value read in the
 primary guideline first. Severe BP first hour (ACOG CO 767) with the FOGSI 2026 differences folded under it (`note`:

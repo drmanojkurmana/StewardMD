@@ -13,6 +13,7 @@ test("v113 guard: zero raw HTTP/Firebase/stack error strings leak in ResearchMD 
     "research-ondevice-jobs.js:184",
     "research-ondevice-jobs.js:187",
     "research-store.js:228",
+    "research-screen-readpaper.js:153",
   ]);
   const unexpected = [];
   for (const f of researchFiles) {

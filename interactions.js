@@ -57,6 +57,12 @@
     suspension: 1, susp: 1, solution: 1, soln: 1, drops: 1, drop: 1, ointment: 1, oint: 1, cream: 1, gel: 1,
     lotion: 1, sachet: 1, powder: 1, suppository: 1, pessary: 1, inhaler: 1, nebulisation: 1 };
 
+  // "Sacubitril / Valsartan" was read as one unknown drug, so an ACE inhibitor with it raised no alert (2026-12-25). "mg/ml" is not a combination.
+  var COMBO = /\s*\+\s*|\s+\/\s+/;
+  var ALIAS = { "pethidine": "meperidine", "rifampicin": "rifampin", "sodium valproate": "valproic acid", "valproate": "valproic acid", "valproate sodium": "valproic acid", "divalproex": "valproic acid", "divalproex sodium": "valproic acid",
+    "ethinylestradiol": "ethinyl estradiol", "ethinyloestradiol": "ethinyl estradiol", "methylthioninium chloride": "methylene blue", "salbutamol": "albuterol", "frusemide": "furosemide", "lignocaine": "lidocaine",
+    "aciclovir": "acyclovir", "glibenclamide": "glyburide", "thyroxine": "levothyroxine", "phenobarbitone": "phenobarbital", "dabigatran etexilate": "dabigatran", "ergotamine tartrate": "ergotamine", "6-mercaptopurine": "mercaptopurine" };
+
   // Reduce ONE active-ingredient token to its bare name: drop parenthetical groups,
   // strength+unit tokens, and standalone formulation words. Mirrors medlist.js's
   // normIngredient so the medication-count layer and this engine agree on the
@@ -81,9 +87,11 @@
     var generic = med.generic.trim().toLowerCase();
     if (!generic) return null;
 
-    var ingredients = generic.split("+").map(normIngredient).filter(Boolean);
+    var ingredients = generic.split(COMBO).map(normIngredient).filter(Boolean);
     if (!ingredients.length) return null;
     generic = ingredients.join(" + ");
+    // The table is in US names; the app's lists are Indian and British. An alias is used only when the table lacks the name itself.
+    ingredients = ingredients.map(function (x) { return !drugClasses[x] && ALIAS[x] || x; });
 
     var classes = [];
     for (var i = 0; i < ingredients.length; i++) {

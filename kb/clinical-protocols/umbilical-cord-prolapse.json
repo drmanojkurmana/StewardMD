@@ -1,176 +1,91 @@
 {
-  "id": "umbilical-cord-prolapse",
-  "title": "Umbilical cord prolapse",
-  "subject": "obstetrics-gynaecology",
-  "population": "Pregnancy",
-  "basis": "international",
-  "setting": "Labour room, operating theatre, emergency department, PHC/CHC/FRU, ambulance transfer",
-  "aliases": [
-    "cord prolapse",
-    "UCP",
-    "overt cord prolapse",
-    "occult cord prolapse",
-    "cord presentation",
-    "funic presentation",
-    "prolapsed cord",
-    "umbilical cord compression",
-    "Vago method",
-    "bladder filling cord",
-    "naal bahar aana",
-    "bacche ki naal"
-  ],
-  "summary": "Call for help at once, push the presenting part upward off the cord with two gloved fingers, and stop any oxytocin infusion. Never push the cord back into the uterus. Use knee-chest or left lateral head-down position, fill the bladder with 500 to 750 mL sterile 0.9% saline if delayed, and deliver within 30 minutes if fetal heart is abnormal.",
-  "sections": [
-    {
-      "kind": "recognise",
-      "title": "Recognise and diagnose",
-      "items": [
-        "Overt prolapse: cord descends past the presenting part after membranes rupture. Occult prolapse: cord lies alongside it (RCOG, 2014).",
-        "Cord presentation: cord lies below the presenting part with intact membranes (RCOG, 2014).",
-        "Suspect cord prolapse whenever an abnormal fetal heart rate starts, especially soon after membrane rupture (RCOG, 2014).",
-        "Do a speculum or digital vaginal examination immediately when cord prolapse is suspected (RCOG, 2014).",
-        "If no cord pulsation is felt, confirm fetal heart activity urgently with ultrasound before deciding mode of birth (NHS GGC, 2025).",
-        "Check for cord presentation or prolapse at every vaginal examination in labour, and after spontaneous rupture if risk factors are present (RCOG, 2014).",
-        "Auscultate the fetal heart after every vaginal examination and membrane rupture (RCOG, 2014).",
-        "If fetal heart monitoring is normal after spontaneous membrane rupture with no risk factors, skip routine vaginal examination (RCOG, 2014).",
-        "Incidence is 0.1% to 0.6%, rising to 1% in breech presentation. Risks include low birthweight (< 2.5 kg), preterm labour (< 37+0 weeks), non-cephalic or high presenting part, and manipulation after rupture (RCOG, 2014)."
-      ]
-    },
-    {
-      "kind": "immediate",
-      "title": "First minutes at the bedside (in order)",
-      "items": [
-        "Call for senior help at once: obstetrician, anaesthetist, theatre team, and someone competent in newborn resuscitation (RCOG, 2014).",
-        "Insert two gloved fingers into the vagina and push the presenting part upward off the cord. Keep pushing upward until birth. Do not push excessively, as more cord may prolapse (RCOG, 2014).",
-        "Stop any running oxytocin infusion immediately to reduce contractions compressing the cord (NHS GGC, 2025).",
-        "Handle any cord loops outside the vagina as little as possible to prevent arterial vasospasm (RCOG, 2014).",
-        "Position the woman knee-chest, or left lateral head-down with a pillow under the left hip, to reduce cord compression (RCOG, 2014).",
-        "Secure IV access and send blood for full blood count and group and save (NHS GGC, 2025).",
-        "Once the presenting part is above the pelvic brim, you may remove the vaginal hand and hold continuous upward suprapubic pressure instead (RCOG, 2014).",
-        "If birth will be delayed, fill the bladder quickly with 500 to 750 mL sterile 0.9% saline via a Foley catheter and infusion set, then clamp it (RCOG, 2014; NHS GGC, 2025).",
-        "Prepare for immediate birth in theatre if not fully dilated. Do not let temporary measures delay transfer or birth (RCOG, 2014)."
-      ]
-    },
-    {
-      "kind": "treatment",
-      "title": "Tocolysis and mode of birth",
-      "items": [
-        "Give terbutaline 0.25 mg SC while preparing for caesarean section if fetal heart abnormalities persist after elevation or birth is delayed (RCOG, 2014; NHS GGC, 2025).",
-        "Deliver by caesarean section when vaginal birth is not imminent, to prevent hypoxic acidosis (RCOG, 2014).",
-        "Do a category 1 caesarean aiming for birth within 30 minutes or less if fetal heart rate is suspicious or pathological, without risking maternal safety (RCOG, 2014).",
-        "Category 2 caesarean is an option if fetal heart rate is normal with continuous CTG. Switch to category 1 at once if CTG turns abnormal (RCOG, 2014).",
-        "Verbal consent is sufficient for category 1 caesarean section (RCOG, 2014).",
-        "Plan regional versus general anaesthesia with an experienced anaesthetist; avoid repeated regional attempts (RCOG, 2014).",
-        "At full dilatation, attempt vaginal birth only if quick and safe, avoiding cord impingement (RCOG, 2014).",
-        "Avoid vacuum birth at early preterm gestation due to intracranial bleeding risk; skilled forceps may be used instead (NHS Lanarkshire, 2021)."
-      ]
-    },
-    {
-      "kind": "escalate",
-      "title": "Small hospital, PHC or CHC before and during transfer",
-      "items": [
-        "Without immediate caesarean capability, transfer urgently to a unit with theatre and obstetric care unless spontaneous vaginal birth is imminent (NICE, 2023; RCOG, 2014).",
-        "By telephone, advise a woman outside hospital to stay in the knee-chest face-down position while waiting for transport (RCOG, 2014).",
-        "In a moving ambulance, do not use knee-chest position. Use exaggerated Sims position: left lateral with a pillow under the hip (RCOG, 2014).",
-        "Keep the presenting part elevated throughout transfer manually or by filling the bladder with 500 to 750 mL sterile 0.9% saline and clamping the Foley catheter (RCOG, 2014; NHS GGC, 2025).",
-        "Handle exposed cord loops as little as possible during transfer and call the receiving unit ahead so theatre and newborn resuscitation are ready (RCOG, 2014)."
-      ]
-    },
-    {
-      "kind": "monitoring",
-      "title": "At birth and after delivery",
-      "items": [
-        "A practitioner competent in newborn resuscitation must attend every birth after cord prolapse. Low Apgar scores occur in 21% at 1 minute and 7% at 5 minutes; see Neonatal resuscitation at birth (RCOG, 2014).",
-        "Use delayed cord clamping only if the baby is uncompromised. Start immediate resuscitation if the baby is unwell (RCOG, 2014).",
-        "Take paired arterial and venous cord blood samples for pH and base excess where facilities exist (RCOG, 2014).",
-        "Debrief the woman and her companions afterwards. Record diagnosis time, dilatation, manoeuvres, diagnosis-to-birth interval, Apgar scores and cord gases (RCOG, 2014)."
-      ]
-    },
-    {
-      "kind": "prevention",
-      "title": "Prevention during antenatal care and labour",
-      "items": [
-        "Do not do routine antenatal ultrasound to predict cord prolapse (RCOG, 2014).",
-        "For transverse, oblique or unstable lie after 37+0 weeks, discuss elective hospital admission and warn women to attend urgently for labour or suspected membrane rupture (RCOG, 2014).",
-        "Recommend inpatient care for non-cephalic preterm prelabour rupture of membranes (RCOG, 2014).",
-        "Avoid artificial membrane rupture when the presenting part is high or mobile; if unavoidable, arrange immediate caesarean capability first (RCOG, 2014).",
-        "Use standard Foley balloon volumes for ripening (see Induction of labour and labour care). Never inflate cervical ripening balloons above 180 mL saline (RCOG, 2014).",
-        "If cord presentation is felt on vaginal examination, do not rupture membranes (RCOG, 2014)."
-      ]
-    },
-    {
-      "kind": "pitfalls",
-      "title": "What NOT to do",
-      "items": [
-        "Do not push a prolapsed cord back above the presenting part to continue labour (RCOG, 2014).",
-        "Do not handle or squeeze cord loops outside the vagina, and do not rely on warm saline swabs (unproven benefit) (RCOG, 2014).",
-        "Do not push the presenting part upward during routine vaginal examinations when membranes are ruptured (RCOG, 2014).",
-        "Do not forget to unclamp and empty the bladder right before vaginal or caesarean birth after bladder filling (RCOG, 2014).",
-        "Do not place a woman in knee-chest position inside a moving ambulance (RCOG, 2014)."
-      ]
-    },
-    {
-      "kind": "special",
-      "title": "Threshold of viability and maternal safety",
-      "items": [
-        "At 23+0 to 24+6 weeks, discuss expectant management and local NICU capacity with senior clinicians and the woman (RCOG, 2014).",
-        "No evidence supports replacing the cord into the uterus at or before the threshold of viability (RCOG, 2014).",
-        "Never use terbutaline for prolonged tocolysis beyond 48 to 72 hours or for outpatient maintenance due to severe maternal cardiac and pulmonary risks (US FDA label)."
-      ]
-    }
-  ],
-  "drugs": [
-    {
-      "name": "Terbutaline sulfate",
-      "dose": "0.25 mg SC single dose (acute bridging tocolysis while preparing for caesarean section)",
-      "notes": "Use if abnormal FHR persists despite elevation or birth is delayed (RCOG, 2014; NHS GGC, 2025). Check vial strength before drawing 0.25 mg (US vials are 1 mg/mL). Same dose as tachysystole in Induction of labour and labour care. Use caution in cardiac disease, arrhythmias, hypertension, hyperthyroidism or diabetes. Not for prolonged tocolysis beyond 48 to 72 hours (US FDA label)."
-    },
-    {
-      "name": "0.9% sodium chloride (bladder filling, mechanical measure)",
-      "dose": "500 to 750 mL instilled rapidly into the urinary bladder via Foley catheter and infusion set, then clamp (NHS GGC uses 500 mL)",
-      "notes": "Use sterile 0.9% sodium chloride when birth is delayed or during transfer (NHS GGC, 2025). Empty the bladder completely before vaginal or caesarean birth (RCOG, 2014)."
-    }
-  ],
-  "sources": [
-    {
-      "org": "RCOG",
-      "title": "Umbilical Cord Prolapse (Green-top Guideline No. 50, 2nd edition, reviewed 2024)",
-      "year": 2014,
-      "url": "https://www.rcog.org.uk/media/3wykswng/gtg-50-umbilicalcordprolapse-2014.pdf"
-    },
-    {
-      "org": "RCOG",
-      "title": "Umbilical Cord Prolapse (Green-top Guideline No. 50, guidance page confirming 2024 review)",
-      "year": 2024,
-      "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/umbilical-cord-prolapse-green-top-guideline-no-50/"
-    },
-    {
-      "org": "NICE",
-      "title": "Intrapartum care (NG235): Recommendations",
-      "year": 2023,
-      "url": "https://www.nice.org.uk/guidance/ng235/chapter/Recommendations"
-    },
-    {
-      "org": "NHS Greater Glasgow and Clyde",
-      "title": "Umbilical cord prolapse",
-      "year": 2025,
-      "url": "https://www.rightdecisions.scot.nhs.uk/ggc-clinical-guidelines/maternity/common-obstetric-problems-intrapartum-labour-ward/umbilical-cord-prolapse-344/"
-    },
-    {
-      "org": "NHS Lanarkshire",
-      "title": "Cord prolapse guideline",
-      "year": 2021,
-      "url": "https://www.rightdecisions.scot.nhs.uk/media/1848/cord-prolapse-june-2021-281021.pdf"
-    },
-    {
-      "org": "US FDA / DailyMed",
-      "title": "Terbutaline Sulfate Injection, Solution (prescribing information)",
-      "year": 2024,
-      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9f4b177e-4d7d-4255-afeb-522c7d4594c6"
-    }
-  ],
-  "review": {
-    "status": "ai_drafted",
-    "compiled": "2026-12-24"
+ "id": "umbilical-cord-prolapse",
+ "title": "Umbilical cord prolapse",
+ "subject": "obstetrics-gynaecology",
+ "population": "Pregnancy",
+ "basis": "international",
+ "setting": "Labour ward, emergency department, transfer",
+ "aliases": [
+  "cord prolapse",
+  "umbilical cord prolapse",
+  "prolapsed cord",
+  "cord felt in vagina",
+  "cord outside vagina labour"
+ ],
+ "summary": "Call for help and prepare for immediate birth in theatre. Lift the presenting part off the cord by hand or by filling the bladder, with the mother knee-chest or left lateral. Handle the cord as little as possible and do not push it back. Caesarean unless vaginal birth is imminent.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Suspect it when the fetal heart rate becomes abnormal, especially soon after the membranes rupture.",
+    "Confirm by speculum or digital vaginal examination.",
+    "Risk is higher with breech, transverse, oblique or unstable lie, a high presenting part, preterm labour, and rupturing membranes with a high presenting part."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "Immediate steps",
+   "items": [
+    "Call for help at once and prepare for immediate birth in theatre.",
+    "Lift the presenting part off the cord, by hand or by filling the bladder.",
+    "Position the mother knee-chest, or left lateral with head down and a pillow under the left hip.",
+    "Handle loops of cord outside the vagina as little as possible, to prevent vasospasm.",
+    "Do not try to replace the cord above the presenting part to let labour continue.",
+    "None of these steps should delay the birth.",
+    "Stop any oxytocin infusion."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Birth",
+   "items": [
+    "Caesarean is recommended when vaginal birth is not imminent.",
+    "Suspicious or pathological fetal heart rate: category 1 caesarean, aiming for birth within 30 minutes or less.",
+    "Normal fetal heart rate: category 2 caesarean can be considered, with continuous monitoring. Change to category 1 if the trace becomes abnormal.",
+    "At full dilatation, vaginal birth (usually assisted) can be attempted if it will be quick and safe.",
+    "Bladder filling: Foley catheter, instil 500 to 750 mL of saline, then clamp. Empty the bladder just before any attempt at birth.",
+    "If the fetal heart rate stays abnormal despite these steps and birth is delayed, consider tocolysis: terbutaline 0.25 mg subcutaneously.",
+    "A person skilled in newborn resuscitation should attend. Take paired cord blood samples for pH and base excess.",
+    "Check that the fetal heart is beating. If the baby has died, caesarean is not needed for the baby's sake."
+   ]
+  },
+  {
+   "kind": "special",
+   "title": "Outside hospital",
+   "items": [
+    "Ask the mother to take the knee-chest, face-down position while waiting for the ambulance.",
+    "In the ambulance use left lateral with a pillow under the hip: knee-chest is potentially unsafe during transfer.",
+    "Keep the presenting part lifted by hand or bladder filling during transfer."
+   ]
+  },
+  {
+   "kind": "prevention",
+   "title": "Prevention",
+   "items": [
+    "Avoid rupturing the membranes when the presenting part is mobile or high.",
+    "If it must be done with a high presenting part, have immediate caesarean ready.",
+    "Transverse, oblique or unstable lie: discuss admission after 37 weeks. If she stays at home, she must come at once if labour starts or the waters break."
+   ]
   }
+ ],
+ "drugs": [
+  {
+   "name": "Terbutaline",
+   "dose": "0.25 mg subcutaneously",
+   "notes": "Only if the fetal heart rate stays abnormal and birth is delayed."
+  }
+ ],
+ "sources": [
+  {
+   "org": "RCOG",
+   "title": "Umbilical Cord Prolapse (Green-top Guideline No. 50)",
+   "year": 2014,
+   "url": "https://www.rcog.org.uk/media/3wykswng/gtg-50-umbilicalcordprolapse-2014.pdf"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-24"
+ }
 }

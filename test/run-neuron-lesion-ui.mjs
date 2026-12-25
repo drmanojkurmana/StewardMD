@@ -4,8 +4,8 @@
 import { start } from "./otos-harness.mjs";
 const h = await start("neuron-lesion", [8976, 9476], { id: "smdNeuron", G: "NEURON", key: "smd_neuron_prefs", files: /\/neuron|specialty-/ }), { ok, ev, until, tap, text, shot, sleep } = h;
 await h.size(390, 844); await h.app("?neuron=1"); await h.theme(true); if (!ok(await h.labs(), "Labs tab")) await h.end();
-ok(/Stroke Lab/.test(await text()) && /Opens after the stroke and bleed protocols are approved/.test(await text()), "the Stroke Lab is listed and closed"); await shot("hub");
-await tap("[data-act=lab][data-t=stroke]"); ok(await ev(`return !!document.querySelector("#smdNeuron .ol-labs");`) === true, "tapping it does not open it");
+ok(/Stroke Lab/.test(await text()) && !/Opens after/.test(await text()), "the Stroke Lab is listed and open"); await shot("hub");
+await tap("[data-act=lab][data-t=stroke]"); ok(await until(`return document.querySelectorAll("#smdNeuron [data-act=nscase]").length===20;`), "tapping it lists 20 patients"); await ev(`NEURON.back(); return 1;`); await until(`return !!document.querySelector("#smdNeuron .ol-labs");`);
 await tap("[data-act=lab][data-t=lesion]"); ok(await until(`return document.querySelectorAll("#smdNeuron .ol-case").length===24;`), "24 patients are listed");
 ok(!/capsule|Wallenberg|cauda|plexus/i.test(await text()), "the list does not give a diagnosis away"); await shot("list");
 await tap("[data-act=nlmake]"); await sleep(500); let t = await text();
@@ -13,9 +13,11 @@ ok(/Right arm and leg weak/.test(t) && /Right lower face weak/.test(t) && /Inter
 await tap("[data-act=nlstage][data-v=early]"); t = await text(); ok(/arm and leg floppy/.test(t) && !/stiff/.test(t), "first hours: floppy"); await tap("[data-act=nlstage][data-v=late]"); ok(/arm and leg stiff/.test(await text()), "weeks later: stiff");
 await tap("[data-act=nllevel][data-v=medulla]"); await ev(`document.querySelector('#smdNeuron path[data-act=nlspot][data-o=medulla-lateral][data-s=L]').dispatchEvent(new MouseEvent("click",{bubbles:true})); return 1;`); // an SVG path has no click() t = await text(); ok(/Lateral medulla, left side/.test(t) && /Pinprick lost on the left: face/.test(t) && /Pinprick lost on the right: arm, trunk and leg/.test(t), "a tap on the picture's left-sided zone gives a left lesion with crossed pain loss");
 await tap("[data-act=nltab][data-v=feel]"); await sleep(900);
-// Red skin sits on the patient's right (the picture's left half) in the front view.
-const red = (v) => ev(`var c=document.querySelector('#smdNeuron canvas[data-body="${v}"]'), g=c.getContext("2d"), n=[0,0], y=Math.round(c.height*0.3), d=g.getImageData(0,y,c.width,1).data; for(var x=0;x<c.width;x++){ if(d[x*4+3]>200 && d[x*4]>d[x*4+1]*1.7) n[x<c.width/2?0:1]++; } return n;`);
-const f = await red("front"), b = await red("back"); ok(f && f[0] > 40 && f[1] < 5, "front view: the right of the body is red " + f); ok(b && b[1] > 40 && b[0] < 5, "back view: mirrored " + b); await shot("feel");
+// Red skin sits on the patient's right (the picture's left half) in the front view. Mean red over green of the bare shins, times 100.
+const red = () => ev(`var c=document.querySelector('#smdNeuron .np-tall .np-cv canvas'), k=document.createElement("canvas"), n=[0,0], m=[0,0]; k.width=c.width; k.height=c.height; var g=k.getContext("2d"); g.drawImage(c,0,0); var d=g.getImageData(0,Math.round(k.height*0.7),k.width,Math.round(k.height*0.18)).data; for(var i=0;i<d.length;i+=4) if(d[i+3]>200 && d[i]>70 && d[i]>d[i+1]*1.25){ var z=i/4%k.width<k.width/2?0:1; n[z]+=d[i]/Math.max(1,d[i+1]); m[z]++; } return [Math.round(n[0]/Math.max(1,m[0])*100),Math.round(n[1]/Math.max(1,m[1])*100)];`);
+const live = () => until(`var c=NEURON_PATIENT.test.cur(); return !!c && !!c.live;`, 40000); await live(); await sleep(600);
+const f = await red(); await tap("[data-act=nlturn][data-v=back]"); let b = null; for (let i = 0; i < 40; i++) { await sleep(500); b = await red(); if (b && b[1] > b[0] + 40) break; } // a CI machine without a GPU turns slowly
+ok(f && f[0] > f[1] + 40, "front view: the right of the body is red " + f); ok(b && b[1] > b[0] + 40, "back view: mirrored " + b); await shot("feel");
 await ev(`NEURON.back(); return 1;`); await tap('[data-act=nlcase][data-t="l-01"]'); ok(/Woke|woke/.test(await text()) && !/capsule/i.test(await text()), "bedside: story without the answer"); await shot("bedside");
 for (const x of ["face", "eyes", "power", "jerks", "feel", "move"]) { await tap(`[data-act=nltab][data-v=${x}]`); await sleep(250); await shot("exam-" + x); }
 await tap("[data-act=nlgo]"); ok(await ev(`return document.querySelector("#smdNeuron [data-act=nlmark]").disabled;`) === true, "no mark before a place is chosen");

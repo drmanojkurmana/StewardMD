@@ -1,15 +1,15 @@
 ---
 tags: [module, prepnucleus]
-status: built 2026-12-09 behind flags (client + server default OFF)
-flag: smd_prep_cohort (client, default OFF; ?cohort=1 or localStorage smd_prep_cohort = "1" turns on), PREP_COHORT_ON (server env var === "1", default OFF -> 404)
+status: ON for all since 2026-12-09 (owner): client default true, server PREP_COHORT_ON = "1" in wrangler.toml
+flag: smd_prep_cohort (client, default ON since 2026-12-09; "0" or ?cohort=0 off), PREP_COHORT_ON (server env var === "1", set in wrangler.toml)
 ---
 # PrepNucleus Cohort
 
 Opt-in weekly college batch leaderboards inside [[PrepNucleus]] for medical students and interns. Members join via their verified profile college or a batch invite code shared by a batch admin, and compare weekly IST questions answered, accuracy %, and daily streak.
 
 ## Flags and defaults
-- **Client flag:** `smd_prep_cohort` in `prep-cohort-flags.js` (default `false`; `?cohort=1` or `localStorage.smd_prep_cohort = "1"`). When off, `prep-loader.js` does not load `prep-cohort.js` or `prep-cohort.css`, PrepNucleus Home and Menu show no Cohort UI, and zero `/api/prep/cohort` calls are made.
-- **Server flag:** `PREP_COHORT_ON` read via `String(env.PREP_COHORT_ON) === "1"` (default off -> 404). Intentionally omitted from `wrangler.toml` `[vars]` due to the 128 text-binding limit; set via Pages environment variables / secrets when ready to enable.
+- **Client flag:** `smd_prep_cohort` in `prep-cohort-flags.js` (default `true` since 2026-12-09, was `false`; `?cohort=1` or `localStorage.smd_prep_cohort = "1"`). When off, `prep-loader.js` does not load `prep-cohort.js` or `prep-cohort.css`, PrepNucleus Home and Menu show no Cohort UI, and zero `/api/prep/cohort` calls are made.
+- **Server flag:** `PREP_COHORT_ON` read via `String(env.PREP_COHORT_ON) === "1"`; set to "1" in `wrangler.toml` `[vars]` and production vars on 2026-12-09.
 
 ## Files
 - Client flags: `prep-cohort-flags.js` (loaded by `index.html`).

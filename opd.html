@@ -285,7 +285,7 @@
   .opd-nav-brand{font-size:13px;font-weight:600;padding:0 10px 22px;display:flex;gap:8px;align-items:center}
   .opd-nav-brand .mk{width:23px;height:23px;background:var(--tl);-webkit-mask:url(/logo.png) center/contain no-repeat;mask:url(/logo.png) center/contain no-repeat;flex-shrink:0}
   .opd-nav-label{font-size:11px;color:var(--mut);letter-spacing:.7px;padding:16px 10px 7px;text-transform:uppercase}
-  .opd-sidebar button{display:flex;align-items:center;gap:9px;text-align:left;padding:11px 10px;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--ink-sec);border-radius:9px;box-shadow:none}
+  .opd-sidebar button{display:flex;align-items:center;gap:9px;text-align:left;padding:11px 10px;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--ink-sec);border-radius:9px;box-shadow:none;min-height:44px;box-sizing:border-box}
   .opd-sidebar button.opd-nav-current{background:#d8edbd;color:#283f24;font-weight:600}
   .opd-modern .opd-main{width:100%;max-width:1800px;padding:28px;min-width:0}
   .opd-modern .toolbar{margin:0 0 25px;gap:10px}
@@ -360,7 +360,7 @@
 <link rel="stylesheet" href="/opd-dashboard.css?v=3">
 <link rel="stylesheet" href="/ipad-hospital.css?v=ipm1">
 <script>/* ipad-native.css/js: a large touch screen (iPad, big Android tablet) gets html.smd-tablet before first paint. Kill switch: localStorage smd_ipad_native=0 */try{(function(){var s=window.screen||{};if((navigator.maxTouchPoints||0)>1&&Math.min(s.width||0,s.height||0)>=600&&localStorage.getItem("smd_ipad_native")!=="0")document.documentElement.classList.add("smd-tablet")})()}catch(e){}</script>
-<script src="/opd-dashboard.js?v=3"></script>
+<script src="/opd-dashboard.js?v=5"></script>
 <script src="/opd-pulse-model.js?v=2" defer></script>
 <script src="/opd-offline-desk.js?v=3" defer></script>
 <script src="/opd-live.js?v=1" defer></script>
@@ -542,7 +542,30 @@
    * never from the hostname, nor from a stored workplace, both of which misrouted personal clinics
    * (mode "native", e.g. SMD-6TEQZM) into the inpatient cashier that looks for admitted bed stays. */
   function isWardSynQHospital(){
-    return !!(st.who&&st.who.mode==="wardsynq"&&st.who.hospitalId&&st.who.hospitalId!=="manual");
+    /* whoami.hospitalId is empty for an owner or doctor account, so the hospital is the one whoami answered for. */
+    return !!(st.who&&st.who.mode==="wardsynq"&&st.orgId&&(st.who.orgId||st.who.hospitalId)===st.orgId);
+  }
+  /* Where the OPD consultation fee is collected: clinic-billing, for every hospital. The WardSynQ cashier
+   * (ward.js) reads /ward/charges only, so it never sees the q_orders fee; the two never bill the same fee. */
+  function opdFeesUrl(mrn,tid){
+    var u="/clinic-billing?orgId="+encodeURIComponent(st.orgId||st.hospital||"");
+    if(mrn) u+="&patientId="+encodeURIComponent(mrn);
+    if(tid) u+="&ticketId="+encodeURIComponent(tid);
+    return u;
+  }
+  function billingTarget(mrn,tid){
+    return isWardSynQHospital() ? "choice" : opdFeesUrl(mrn,tid);
+  }
+  function openBillingChoice(mrn,tid){
+    if(!isWardSynQHospital()){ location.href=opdFeesUrl(mrn,tid); return; }
+    open('<h3>Billing</h3>'+
+      '<p style="color:var(--mut);font-size:13px;margin:0 0 6px">OPD consultation fees are collected at the OPD fees desk. Ward and inpatient charges are collected at the hospital cashier.</p>'+
+      '<button class="btn" id="billChoiceFees" style="min-height:44px">OPD fees</button>'+
+      '<button class="ghost" id="billChoiceCashier" style="min-height:44px;width:100%;margin-top:10px">Hospital cashier</button>'+
+      '<div class="row2"><button class="cancel" id="billChoiceCancel" style="min-height:44px">Close</button></div>');
+    document.getElementById("billChoiceFees").onclick=function(){ location.href=opdFeesUrl(mrn,tid); };
+    document.getElementById("billChoiceCashier").onclick=function(){ close(); openWardSynqCashier(mrn||""); };
+    document.getElementById("billChoiceCancel").onclick=close;
   }
   function openWardSynqCashier(mrn){
     if(window.WARD&&window.WARD.open){ window.WARD.open({orgId:st.orgId,act:"cashier",mrn:mrn||"",returnToOpd:true}); return; }
@@ -639,8 +662,8 @@
     var nav=document.createElement("nav");nav.className="opd-sidebar";nav.setAttribute("aria-label","Clinic workspace");
     nav.innerHTML='<div class="opd-nav-brand"><span class="mk"></span>Clinic workspace</div><span class="opd-nav-label">Daily work</span><button type="button" class="opd-nav-current" id="opdHome"><span class="ms" aria-hidden="true">view_kanban</span>Patient flow</button>';
     layout.appendChild(nav);layout.appendChild(main);main.classList.add("opd-main");
-    var icons={billing:"receipt_long",pharmacy:"medication",noshows:"person_off",staff:"group",rooms:"meeting_room",tariffBtn:"inventory_2",disp:"desktop_windows",brand:"palette",clinics:"domain"};
-    ["billing","pharmacy","noshows","rooms","staff","tariffBtn","disp","brand","clinics"].forEach(function(id,i){
+    var icons={billing:"receipt_long",bugReport:"bug_report",pharmacy:"medication",noshows:"person_off",staff:"group",rooms:"meeting_room",tariffBtn:"inventory_2",disp:"desktop_windows",brand:"palette",clinics:"domain"};
+    ["billing","pharmacy","noshows","rooms","staff","tariffBtn","disp","brand","clinics","bugReport"].forEach(function(id,i){
       var b=document.getElementById(id);if(!b)return;
       if(i===3){var label=document.createElement("span");label.className="opd-nav-label";label.textContent="Manage clinic";nav.appendChild(label);}
       var icon=document.createElement("span");icon.className="ms";icon.setAttribute("aria-hidden","true");icon.textContent=icons[id];b.insertBefore(icon,b.firstChild);nav.appendChild(b);
@@ -798,7 +821,9 @@
         '<button class="ghost" id="opdScanBtn" title="Scan QR code, barcode, or tap Ni-Key">&#128247; Scan</button>'+
         (st.orgId&&can("queue.view")?'<button class="ghost" id="noshows">No-shows</button>':'')+
         (st.orgId&&st.orgId!=="demo"&&can("analytics.view")?'<button class="ghost" id="dayclose">Close the day</button>':'')+
+        (st.orgId&&st.orgId!=="demo"&&(st.ownsOrg||can("staff.admin"))?'<button class="ghost" id="expenses">Expenses</button>':'')+
         '<button class="ghost" id="billing">Billing</button>'+
+        '<button class="ghost" id="bugReport">Report a problem</button>'+
         '<button class="ghost" id="pharmacy">Pharmacy</button>'+
         '<button class="ghost" id="ref">Refresh</button>'+
       '</div>'+
@@ -807,6 +832,7 @@
       inner+'</div>';
     var nsb=document.getElementById("noshows"); if(nsb) nsb.onclick=openNoShows;
     var dcb=document.getElementById("dayclose"); if(dcb) dcb.onclick=openDayClose;
+    var exb=document.getElementById("expenses"); if(exb) exb.onclick=function(){ openExpenses(); };
     document.getElementById("lo").onclick=function(){logout();};
     var ref=document.getElementById("ref"); if(ref) ref.onclick=refresh;
     var scb=document.getElementById("opdScanBtn"); if(scb) scb.onclick=function(){ openOpdScanner(); };
@@ -819,11 +845,10 @@
     var brd=document.getElementById("brand"); if(brd) brd.onclick=openBranding;
     var bll = document.getElementById("billing");
     if (bll) {
-      bll.onclick = function () {
-        if (isWardSynQHospital()) openWardSynqCashier();
-        else location.href = "/clinic-billing";
-      };
+      bll.onclick = function () { openBillingChoice(); };
     }
+    var bgr = document.getElementById("bugReport");
+    if (bgr) bgr.onclick = function(){ if (window.WSQ_BUG_REPORTER && window.WSQ_BUG_REPORTER.open) window.WSQ_BUG_REPORTER.open(); else toast("Bug reporter loading…"); };
     var phm = document.getElementById("pharmacy");
     if (phm) {
       phm.onclick = function () {
@@ -1009,6 +1034,63 @@
     }
     api("org/day-close-settings?orgId="+encodeURIComponent(st.orgId)).then(function(r){ if(r&&r.ok) render(r.settings); else host.innerHTML=""; },function(){ host.innerHTML=""; });
   }
+  /* Expenses: a plain form over the clinic's own books (/accounts), which already hold every bill, payment and refund.
+   * An expense is a journal entry; a mistake is reversed with a reason, never deleted. */
+  function exMoney(p){ return "\u20b9"+((p||0)/100).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function openExpenses(month, said){
+    var now=new Date(), pad=function(n){ return (n<10?"0":"")+n; }, today=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+    month=/^\d{4}-\d{2}$/.test(month||"")?month:today.slice(0,7);
+    var last=month+"-"+pad(new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),0).getDate()), q="?orgId="+encodeURIComponent(st.orgId);
+    open('<div class="dc"><h3>Expenses</h3><div class="empty">Reading the books...</div></div>',true);
+    Promise.all([api("accounts/income-expense"+q+"&from="+month+"-01&to="+last),api("accounts/chart"+q)]).then(function(res){
+      var r=res[0], ch=res[1], cx='<div class="row2"><button class="cancel" id="cx">Close</button></div>';
+      if(!r||!r.ok||!ch||!ch.ok){ open('<div class="dc"><h3>Expenses</h3><div class="dc-warn">The books could not be read ('+esc((r&&!r.ok&&(r.message||r.error))||(ch&&(ch.message||ch.error))||"no response")+'). Do not read this as no expenses.</div>'+cx+'</div>',true); sheet.querySelector("#cx").onclick=close; return; }
+      // Discounts, bad debts and medicine cost are posted by other screens, not typed here.
+      var types=ch.chart.filter(function(a){ return a.type==="expense"&&a.open&&["5000","5100","5200"].indexOf(a.code)<0; });
+      var tile=function(l,v,s){ return '<div class="dc-k"><div class="l">'+l+'</div><div class="v">'+exMoney(v)+'</div>'+(s?'<div class="s">'+s+'</div>':'')+'</div>'; };
+      open('<div class="dc"><h3>Expenses</h3><p class="dc-sub">Income is what was billed, less refunds. Paid or not, a bill counts on the day it was made.</p>'+
+        '<label for="exMonth">Month</label><input type="month" id="exMonth" value="'+month+'" max="'+today.slice(0,7)+'">'+
+        (r.partial?'<div class="dc-warn">There are too many entries to read in full, so these totals are short.</div>':'')+
+        '<div class="dc-grid" style="margin-top:14px">'+tile("Income",r.totalIncome)+tile("Expenses",r.totalExpenses)+tile(r.net<0?"Loss":"Left over",Math.abs(r.net))+'</div>'+
+        '<h4>Add an expense</h4>'+(types.length?'<div class="dc-grid">'+
+          '<div><label for="exAmt">Amount (Rs.)</label><input id="exAmt" inputmode="decimal" autocomplete="off"></div>'+
+          '<div><label for="exType">Type</label><select id="exType">'+types.map(function(a){ return '<option value="'+esc(a.code)+'">'+esc(a.name)+'</option>'; }).join("")+'</select></div>'+
+          '<div><label for="exDate">Date</label><input type="date" id="exDate" max="'+today+'" value="'+(month===today.slice(0,7)?today:last)+'"></div>'+
+          '<div><label for="exBy">Paid from</label><select id="exBy"><option value="1000">Cash</option><option value="1010">Bank, UPI or card</option></select></div></div>'+
+          '<label for="exNote">Note</label><input id="exNote" maxlength="150" placeholder="For example: December rent" autocomplete="off">'+
+          '<button class="btn" id="exSave">Save expense</button>':'<div class="empty">Your chart of accounts has no expense types yet. Add them on the Accounts page.</div>')+
+        '<div id="exMsg" role="status" aria-live="polite" class="dc-sub" style="margin-top:8px">'+esc(said||"")+'</div>'+
+        '<h4>Entered this month</h4>'+(r.entered.length?'<table class="dc-t"><thead><tr><th>Date</th><th style="text-align:left">Expense</th><th>Amount</th><th></th></tr></thead><tbody>'+r.entered.map(function(e){
+          return '<tr><td>'+esc(e.date.slice(8)+"/"+e.date.slice(5,7))+'</td><td style="text-align:left">'+esc(e.account)+(e.memo?'<br><span style="color:var(--mut)">'+esc(e.memo)+'</span>':'')+'</td><td>'+exMoney(e.amount)+'</td><td>'+(e.reversed?'Reversed':'<button class="ghost" style="min-height:44px" data-exrev="'+esc(e.entryId)+'" aria-label="Reverse '+esc(e.account)+' '+exMoney(e.amount)+'">Reverse</button>')+'</td></tr>'; }).join("")+'</tbody></table>':'<div class="empty">No expenses entered for this month.</div>')+
+        cx+'</div>',true);
+      var msg=function(t){ sheet.querySelector("#exMsg").textContent=t; }, why=function(x){ return (x&&(x.message||x.error))||"No response. Check the list before trying again."; };
+      sheet.querySelector("#cx").onclick=close;
+      sheet.querySelector("#exMonth").onchange=function(){ if(this.value) openExpenses(this.value); };
+      var sv=sheet.querySelector("#exSave");
+      if(sv) sv.onclick=function(){
+        var raw=sheet.querySelector("#exAmt").value.replace(/,/g,"").trim(), d=sheet.querySelector("#exDate").value;
+        var paise=/^\d{1,9}(\.\d{1,2})?$/.test(raw)?Math.round(Number(raw)*100):0;
+        if(!paise){ msg("Enter an amount in rupees, up to two decimals."); sheet.querySelector("#exAmt").focus(); return; }
+        if(!d||d>today){ msg("Choose the date it was paid, not a future date."); sheet.querySelector("#exDate").focus(); return; }
+        sv.disabled=true; msg("Saving...");
+        api("accounts/entry",{method:"POST",body:{orgId:st.orgId,date:d,memo:sheet.querySelector("#exNote").value.trim(),lines:[{account:sheet.querySelector("#exType").value,debit:paise},{account:sheet.querySelector("#exBy").value,credit:paise}]}}).then(function(x){
+          if(x&&x.ok) openExpenses(d.slice(0,7),"Saved."); else { sv.disabled=false; msg("Not saved. "+why(x)); }
+        },function(){ sv.disabled=false; msg("Not confirmed. "+why()); });
+      };
+      Array.prototype.forEach.call(sheet.querySelectorAll("[data-exrev]"),function(b){ b.onclick=function(){
+        var reason=(prompt("Why is this expense being reversed?")||"").trim(); if(!reason) return;
+        b.disabled=true;
+        var rev=function(d){ return api("accounts/reverse",{method:"POST",body:{orgId:st.orgId,entryId:b.getAttribute("data-exrev"),date:d,reason:reason}}); }, day=last<today?last:today, said="Reversed.";
+        rev(day).then(function(x){
+          // A closed month stays as it was closed: the correction goes into today's month instead.
+          if(x&&x.error==="period_closed"&&day!==today){ said="Reversed. "+month+" is closed, so the correction is dated today."; return rev(today); }
+          return x;
+        }).then(function(x){
+          if(x&&x.ok) openExpenses(month,said); else { b.disabled=false; msg("Not reversed. "+why(x)); }
+        },function(){ b.disabled=false; msg("Not confirmed. "+why()); });
+      }; });
+    },function(){ open('<div class="dc"><h3>Expenses</h3><div class="dc-warn">The books could not be read. Do not read this as no expenses.</div><div class="row2"><button class="cancel" id="cx">Close</button></div></div>',true); sheet.querySelector("#cx").onclick=close; });
+  }
   function openDayClose(){
     open('<div class="dc"><h3>Day close</h3><div class="empty">Reading the day...</div></div>',true);
     var now=new Date().toISOString(), fu=null;
@@ -1075,7 +1157,22 @@
       '<button type="button" id="bpick" style="width:100%;margin-top:0;padding:13px;border:1px dashed var(--line);border-radius:10px;background:var(--card);color:var(--tl);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><span class="ms">add_photo_alternate</span>Choose logo image</button>'+
       '<div id="bfilename" style="font-size:12px;color:var(--mut);margin-top:8px;min-height:14px"></div>'+
       '<div class="err" id="berr"></div>'+
-      '<div class="row2"><button class="cancel" id="cx">Close</button><button class="btn" id="ok" style="margin:0">Save branding</button></div>');
+      '<div class="row2"><button class="cancel" id="cx">Close</button><button class="btn" id="ok" style="margin:0">Save branding</button></div>'+
+      '<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">'+
+      '<h3 style="margin:0 0 6px">Public page</h3>'+
+      '<p class="t" style="margin:0 0 12px">A simple page for your clinic with its address and doctors. Only what you type here is shown. There is no online booking on this page.</p>'+
+      '<label>Page address</label><div style="display:flex;align-items:center;gap:6px"><span style="color:var(--mut)">/c/</span><input id="ppSlug" placeholder="e.g. sunrise-clinic" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1"></div>'+
+      '<label style="margin-top:10px">Clinic name</label><input id="ppName" placeholder="Clinic name">'+
+      '<label style="margin-top:10px">About (up to 400 characters)</label><textarea id="ppAbout" maxlength="400" rows="3" style="width:100%"></textarea>'+
+      '<label style="margin-top:10px">Address</label><textarea id="ppAddress" rows="2" style="width:100%"></textarea>'+
+      '<label style="margin-top:10px">Map link (Google Maps, https)</label><input id="ppMap" placeholder="https://www.google.com/maps/...">'+
+      '<label style="margin-top:10px">Phone</label><input id="ppPhone" type="tel"><label style="margin-top:10px">WhatsApp</label><input id="ppWa" type="tel">'+
+      '<label style="margin-top:10px">Doctors (one per line: Name | Qualification | Speciality | Days | Hours)</label><textarea id="ppDocs" rows="4" style="width:100%" placeholder="Dr A Rao | MBBS | General Medicine | Mon to Sat | 9 AM to 1 PM"></textarea>'+
+      '<div class="err" id="ppErr"></div><div id="ppMsg" style="font-size:13px;color:var(--mut);min-height:16px"></div>'+
+      '<div class="row2"><button class="cancel" id="ppSave" type="button">Save public page</button><a class="btn" id="ppPreview" href="#" target="_blank" rel="noopener" style="margin:0;display:none;text-align:center">Open page</a></div>'+
+      '<label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-weight:400"><input type="checkbox" id="ppConfirm" style="width:20px;height:20px;flex:0 0 auto"> Anyone on the internet can see this page.</label>'+
+      '<div class="row2"><button class="cancel" id="ppPublish" type="button">Publish</button><button class="cancel" id="ppUnpublish" type="button">Unpublish</button></div>'+
+      '<div class="row2"><button class="cancel" id="ppPoster" type="button">Print QR poster</button></div>');
     sheet.querySelector("#cx").onclick=close;
     sheet.querySelector("#bpick").onclick=function(){ sheet.querySelector("#bfile").click(); };
     sheet.querySelector("#bfile").onchange=function(){ var sf=this.files[0]; sheet.querySelector("#bfilename").textContent=sf?("Selected: "+sf.name):""; };
@@ -1101,6 +1198,47 @@
           er.textContent="Could not reach the server."; btn.disabled=false; btn.textContent="Save branding";
         });
       }
+    };
+    wirePublicPage(sheet);
+  }
+  function wirePublicPage(sheet){
+    var q=function(id){return sheet.querySelector(id);};
+    var ppUrl=function(slug){ return location.origin+"/c/"+encodeURIComponent(slug||""); };
+    var live="";   // the published address; preview and poster work only for a page people can open
+    // Not loaded means blank fields: saving them would wipe the stored page.
+    var ready=function(on){ ["#ppSave","#ppPublish","#ppUnpublish","#ppPoster"].forEach(function(id){ q(id).disabled=!on; }); };
+    ready(false);
+    var fill=function(r){
+      if(!r||!r.ok){ q("#ppErr").textContent=(r&&r.message)||"Could not load the public page. Close and try again."; return; }
+      ready(true);
+      var p=r.publicPage||{}; live=p.published?(p.slug||""):"";
+      q("#ppSlug").value=p.slug||""; q("#ppName").value=p.name||""; q("#ppAbout").value=p.about||""; q("#ppAddress").value=p.address||"";
+      q("#ppMap").value=p.mapUrl||""; q("#ppPhone").value=p.phone||""; q("#ppWa").value=p.whatsapp||"";
+      q("#ppDocs").value=(p.doctors||[]).map(function(d){return [d.name,d.qualification,d.speciality,d.days,d.hours].join(" | ");}).join("\n");
+      var pv=q("#ppPreview"); if(live){ pv.href=ppUrl(live); pv.style.display=""; } else pv.style.display="none";
+      q("#ppMsg").textContent=p.published?"This page is live.":"This page is not published yet.";
+    };
+    api("org/public-page?orgId="+encodeURIComponent(st.orgId)).then(fill).catch(function(){ fill(null); });
+    var collect=function(){
+      var docs=q("#ppDocs").value.split("\n").map(function(l){return l.trim();}).filter(Boolean).map(function(l){ var a=l.split("|").map(function(x){return x.trim();}); return {name:a[0]||"",qualification:a[1]||"",speciality:a[2]||"",days:a[3]||"",hours:a[4]||""}; });
+      return {slug:q("#ppSlug").value.trim(),name:q("#ppName").value.trim(),about:q("#ppAbout").value,address:q("#ppAddress").value.trim(),mapUrl:q("#ppMap").value.trim(),phone:q("#ppPhone").value.trim(),whatsapp:q("#ppWa").value.trim(),doctors:docs};
+    };
+    q("#ppSave").onclick=function(){ q("#ppErr").textContent=""; api("org/public-page",{method:"POST",body:{orgId:st.orgId,publicPage:collect()}}).then(function(r){ if(!r||!r.ok){ q("#ppErr").textContent=(r&&r.message)||"Could not save the public page."; return; } fill(r); toast("Public page saved"); }).catch(function(){ q("#ppErr").textContent="Could not reach the server."; }); };
+    q("#ppPublish").onclick=function(){ q("#ppErr").textContent=""; if(!q("#ppConfirm").checked){ q("#ppErr").textContent="Tick the box to confirm: Anyone on the internet can see this page."; return; } api("org/public-page/publish",{method:"POST",body:{orgId:st.orgId,published:true,confirm:"Anyone on the internet can see this page."}}).then(function(r){ if(!r||!r.ok){ q("#ppErr").textContent=(r&&r.message)||"Could not publish."; return; } fill(r); toast("Public page published"); }).catch(function(){ q("#ppErr").textContent="Could not reach the server."; }); };
+    q("#ppUnpublish").onclick=function(){ q("#ppErr").textContent=""; api("org/public-page/publish",{method:"POST",body:{orgId:st.orgId,published:false}}).then(function(r){ if(!r||!r.ok){ q("#ppErr").textContent=(r&&r.message)||"Could not unpublish."; return; } fill(r); toast("Public page unpublished"); }).catch(function(){ q("#ppErr").textContent="Could not reach the server."; }); };
+    q("#ppPoster").onclick=function(){
+      var nm=q("#ppName").value.trim()||"Clinic", url=ppUrl(live);
+      if(!live){ q("#ppErr").textContent="Publish the page first, so the QR code opens it."; return; }
+      var draw=function(){
+        try{
+          var qr=qrcode(0,"M"); qr.addData(url); qr.make();
+          var w=window.open("","_blank"); if(!w){ q("#ppErr").textContent="Allow pop-ups to print the poster."; return; }
+          w.document.write("<!DOCTYPE html><html><head><title>Clinic page poster</title><style>@page{size:A4;margin:18mm}body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;text-align:center;color:#14202b}h1{font-size:30px;margin:24px 0 8px}p{font-size:16px}.addr{font-size:18px;word-break:break-all}</style></head><body><h1>"+esc(nm)+"</h1><p>Scan to see our clinic page</p><div>"+qr.createSvgTag(6,12)+"</div><p class='addr'>"+esc(url)+"</p><p>Timings can change. Call before you travel.</p></body></html>");
+          w.document.close(); w.focus(); w.print();
+        }catch(e){ q("#ppErr").textContent="Could not make the QR code."; }
+      };
+      if(typeof qrcode==="function") draw();
+      else { var sc=document.createElement("script"); sc.src="/vendor/qrcode-generator.js?v=qrgen1"; sc.onload=draw; sc.onerror=function(){ q("#ppErr").textContent="Could not load the QR maker."; }; document.head.appendChild(sc); }
     };
   }
   function uploadLogo(file,name){
@@ -1134,6 +1272,11 @@
     if(t.priority===1) h+=' <span class="chip" style="background:#fef9c3;color:#854d0e;font-size:11px;font-weight:700">'+(t.priorityReason&&t.priorityReason!=="results"?esc(prioLabel(t)):"★ Results Ready")+'</span>';
     return h;
   }
+  function contactButtons(s,t){
+    if(!can("queue.add")||!s||!s.id||!t||["completed","cancelled"].indexOf(t.status)>-1) return [];
+    var at=' data-s="'+esc(s.id)+'" data-t="'+esc(t.id)+'"';
+    return ['<button type="button" class="tele" data-a="fixmobile"'+at+'>Fix mobile number</button>','<button type="button" class="tele" data-a="resendmsg"'+at+'>Send message again</button>'];
+  }
   function ticketRow(s,t,i,n){
     var cls=t.priority>=2?"p2":(t.priority>=1?"p1":""); var consult=t.status==="in_consultation"; var atLab=t.status==="at_diagnostics";
     var eta=t.etaStart?Math.max(0,Math.round((t.etaStart-Date.now())/60000)):null;
@@ -1150,7 +1293,7 @@
     if(consult&&can("queue.status")) b.push('<button data-a="sendback" data-s="'+s.id+'" data-t="'+t.id+'">Send back</button>');   // reroute from the room back to the waiting hall (in_consultation -> waiting)
     if(consult&&can("queue.status")) b.push('<button data-a="senddiag" data-s="'+s.id+'" data-t="'+t.id+'">Send for Tests</button>');   // out to diagnostics (in_consultation -> at_diagnostics): frees the room for the next patient
     if(consult&&can("queue.status")) b.push('<button class="pri" data-a="checkout" data-s="'+s.id+'" data-t="'+t.id+'">Checkout <span class="ms sm">chevron_right</span></button>');
-    b=b.concat(teleButtons(s,t));
+    b=b.concat(teleButtons(s,t)); b=b.concat(contactButtons(s,t));
     if(can("emr.vitals")) b.push('<button data-a="vitals" data-s="'+s.id+'" data-t="'+t.id+'" data-n="'+esc(t.name||"")+'">Vitals</button>');
     b.push('<button data-a="label" data-s="'+s.id+'" data-t="'+t.id+'">Label</button>');
     if(can("queue.status")) b.push('<button class="rm" data-a="remove" data-s="'+s.id+'" data-t="'+t.id+'" data-n="'+esc(t.name||"")+'">Remove</button>');
@@ -1189,6 +1332,8 @@
         else if(a==="notes") openNotes(sid,tid,btn.getAttribute("data-n"));
         else if(a==="vitals") openVitals(sid,tid,btn.getAttribute("data-n"));
         else if(a==="label") openFileLabel(tid,sid);
+        else if(a==="fixmobile") openFixMobile(sid,tid);
+        else if(a==="resendmsg") resendMessage(sid,tid,btn);
         else if(a==="televisit") openTeleConsent(sid,tid,btn.getAttribute("data-n"));
         else if(a==="telestart") teleStart(sid,tid,btn);
         else if(a==="telelink") teleSendLink(sid,tid,btn);
@@ -1197,7 +1342,7 @@
           var unbilledAmt = Number(btn.getAttribute("data-unbilled")) || 0;
           var ptName = btn.getAttribute("data-name") || "Patient";
           if (isWardSynQHospital()) {
-            openWardSynqCashier(mrn);
+            openBillingChoice(mrn, tid);
           } else if (unbilledAmt > 0) {
             openQuickPay(mrn, tid, ptName, unbilledAmt);
           } else {
@@ -1277,6 +1422,34 @@
     },function(){ if(btn) btn.disabled=false; toast("Link not sent: the server could not be reached."); });
   }
   function post(seg,body,after){ api(seg,{method:"POST",body:body}).then(function(r){ if(!r||!r.ok){toast(r&&r.error?friendly(r.error):"Action failed");return;} (after||refresh)(r); }); }
+  function openFixMobile(sid,tid){
+    var hit=findTicketByUid(tid), t=hit&&hit.t;
+    open('<h3>Fix mobile number</h3><p style="color:var(--mut);margin:0 0 8px">Only this visit will use the new number. The patient record will not be changed. The old live link will stop working, and nothing will be sent to the old number.</p>'+
+      '<label for="cmobile">Mobile number</label><input id="cmobile" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(t&&t.mobile||"")+'">'+
+      '<div class="err" id="cerr" role="alert"></div><div class="row2"><button type="button" class="cancel" id="cx">Cancel</button><button type="button" class="btn" id="ok" style="margin:0">Save new number</button></div>');
+    sheet.querySelector("#cx").onclick=close;
+    var ok=sheet.querySelector("#ok");
+    ok.onclick=function(){
+      var v=sheet.querySelector("#cmobile").value.trim(), er=sheet.querySelector("#cerr");
+      if(!v){ er.textContent="Enter the mobile number."; return; }
+      ok.disabled=true; ok.textContent="Saving...";
+      api("ticket/contact",{method:"POST",body:{sessionId:sid,ticketId:tid,mobile:v}}).then(function(r){
+        if(!r||!r.ok){ ok.disabled=false; ok.textContent="Save new number"; er.textContent=(r&&r.message)||"The number was not saved."; return; }
+        close(); toast("Mobile number updated. The old live link no longer works."); refresh();
+      },function(){ ok.disabled=false; ok.textContent="Save new number"; er.textContent="The server could not be reached. The number was not saved."; });
+    };
+  }
+  function resendMessage(sid,tid,btn){
+    if(btn) btn.disabled=true;
+    api("ticket/resend",{method:"POST",body:{sessionId:sid,ticketId:tid}}).then(function(r){
+      if(btn) btn.disabled=false;
+      if(r&&r.state==="sent") toast("Message sent. This does not confirm delivery.");
+      else if(r&&r.state==="limit_reached") toast("Resend limit reached. Wait a minute, and at most 3 per visit.");
+      else if(r&&r.state==="not_configured") toast("Messaging is not set up for this hospital, so no message was sent.");
+      else toast("Message not sent: "+((r&&(r.reason||r.message))||"the message could not be sent."));
+      refresh();
+    },function(){ if(btn) btn.disabled=false; toast("Message not sent: the server could not be reached."); });
+  }
   function friendly(e){ return {forbidden:"You don't have permission for that.",reason_required:"A reason is required.",ticket_changed:"This patient changed meanwhile. Reload and try again.",not_queued:"That patient can't be moved now.",bad_transition:"Not allowed from the current status.",room_unassigned:"That room has no doctor assigned.",room_not_found:"Room not found.",cross_org:"That patient belongs to another organization.",out_of_scope:"That room is outside your assigned scope.",use_recall:"A no-show is brought back from No-shows, which records why.",weak_pin:"PIN must be 4-8 digits; avoid simple repeated digits like 1111.",weak_password:"Password is too weak or common. Use at least 10 characters.",member_not_found:"Staff member not found."}[e]||e; }
 
   // ---- plan item 12: priority with a reason. The reason sets the level on the server (_queue_eta.js
@@ -2168,8 +2341,35 @@
             '<button class="btn" id="saveDefFee" style="margin:0;width:auto;padding:8px 14px;font-size:12.5px">Save Default Fee</button>' +
           '</div>' +
         '</div>' +
+        '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px">' +
+          '<div style="font-weight:700;font-size:13px;margin-bottom:4px"><label for="freeReviewDays">Free review within (days)</label></div>' +
+          '<div style="font-size:12px;color:var(--mut);margin-bottom:8px">A follow-up within this many days of a paid consultation costs nothing. Set 0 to turn it off.</div>' +
+          '<div style="display:flex;align-items:center;gap:8px">' +
+            '<input id="freeReviewDays" type="number" min="0" max="60" step="1" style="width:110px;margin:0;min-height:44px" value="0">' +
+            '<button class="btn" id="saveFreeReview" style="margin:0;width:auto;padding:8px 14px;font-size:12.5px;min-height:44px">Save</button>' +
+          '</div>' +
+          '<div id="freeReviewMsg" role="status" style="font-size:12px;color:var(--mut);margin-top:8px"></div>' +
+        '</div>' +
         '<div style="font-weight:700;font-size:13px;margin-bottom:8px">Doctor-Specific Consultation Fees</div>' +
         docRows;
+
+        var frInput = host.querySelector("#freeReviewDays"), frBtn = host.querySelector("#saveFreeReview"), frMsg = host.querySelector("#freeReviewMsg");
+        if (frInput && frBtn) {
+          api("org/free-review-settings?orgId=" + encodeURIComponent(st.orgId)).then(function(r){
+            if (r && r.ok && r.settings) frInput.value = r.settings.freeReviewDays;
+            else if (frMsg) frMsg.textContent = "Could not read the saved value.";
+          }, function(){ if (frMsg) frMsg.textContent = "Could not read the saved value."; });
+          frBtn.onclick = function(){
+            var val = Number(frInput.value);
+            if (!isFinite(val) || val !== Math.floor(val) || val < 0 || val > 60) { if (frMsg) frMsg.textContent = "Enter a whole number from 0 to 60."; frInput.focus(); return; }
+            frBtn.disabled = true; frBtn.textContent = "Saving…";
+            api("org/free-review-settings", { method: "POST", body: { orgId: st.orgId, settings: { freeReviewDays: val } } }).then(function(r){
+              frBtn.disabled = false; frBtn.textContent = "Save";
+              if (r && r.ok) { frInput.value = r.settings.freeReviewDays; if (frMsg) frMsg.textContent = "Saved."; toast("Free review window saved"); }
+              else if (frMsg) frMsg.textContent = (r && r.message) || "Could not save. Try again.";
+            }, function(){ frBtn.disabled = false; frBtn.textContent = "Save"; if (frMsg) frMsg.textContent = "Could not save. Try again."; });
+          };
+        }
 
         var sDef = host.querySelector("#saveDefFee");
         if (sDef) {
@@ -2533,7 +2733,7 @@
       return '<div class="pcard'+(urg?" urg":"")+'"><div class="nm">'+tok(t)+esc(t.name||"Patient")+'<span class="mrn">#'+esc(t.mrnLast4||"")+'</span>'+(urg?' <span class="dept" style="background:var(--red-soft);color:var(--red)">URGENT</span>':'')+billChip+'</div>'+
         '<div style="margin:5px 0"><span class="dept">'+esc(t.department||"General")+'</span> <span class="wt'+(w>=15?" late":"")+'">waited '+w+'m</span></div>'+
         '<div class="acts" style="display:flex;gap:6px;margin-top:6px">'+
-          (can("queue.assign")?'<button class="assignbtn" data-assign="'+esc(t.id)+'" style="flex:1;margin:0">Route to a room <span class="ms sm">chevron_right</span></button>':"")+
+          (can("queue.assign")?'<button class="assignbtn" data-assign="'+esc(t.id)+'" style="flex:1;margin:0">Route to a room <span class="ms sm">chevron_right</span></button>':"")+contactButtons({id:t.sessionId},t).join("")+
           '<button data-a="bill" data-t="'+t.id+'" data-smd="'+esc(mrnVal)+'" data-mrn="'+esc(mrnVal)+'" data-unbilled="'+(t.unbilledAmount||0)+'" data-name="'+esc(t.name||"Patient")+'"'+(t.unbilledAmount>0?' class="pri"':'')+' style="flex:none">'+billLabel+'</button>'+
         '</div></div>';
     }).join("") : '<div class="empty">No one waiting to be routed.'+(can("queue.add")?'<br>Tap <b>+ Walk-in</b> to register an arrival.':"")+'</div>';
@@ -2567,7 +2767,7 @@
     if(consult&&can("queue.status")) b.push('<button data-a="sendback" data-s="'+s.id+'" data-t="'+t.id+'">Send back</button>');   // room -> waiting hall (in_consultation -> waiting)
     if(consult&&can("queue.status")) b.push('<button data-a="senddiag" data-s="'+s.id+'" data-t="'+t.id+'">Send for Tests</button>');   // room -> diagnostics (in_consultation -> at_diagnostics): frees the room for the next patient
     if(consult&&can("queue.status")) b.push('<button class="pri" data-a="checkout" data-s="'+s.id+'" data-t="'+t.id+'">Checkout</button>');
-    b=b.concat(teleButtons(s,t));
+    b=b.concat(teleButtons(s,t)); b=b.concat(contactButtons(s,t));
     if(can("emr.vitals")) b.push('<button data-a="vitals" data-s="'+s.id+'" data-t="'+t.id+'" data-n="'+esc(t.name||"Patient")+'">Vitals</button>');   // nurse records vitals onto the timeline
     if(can("emr.view")) b.push('<button data-a="notes" data-s="'+s.id+'" data-t="'+t.id+'" data-n="'+esc(t.name||"Patient")+'">Notes</button>');
     b.push('<button data-a="label" data-s="'+s.id+'" data-t="'+t.id+'">Label</button>');
@@ -3232,7 +3432,8 @@
 })();
 </script>
 <footer style="text-align:center;padding:14px 16px calc(12px + env(safe-area-inset-bottom));color:#94a3b8;font:500 11px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif">&copy; 2026 StewardMD &middot; All rights reserved &middot; <a href="/copyright" style="color:#94a3b8">MAIKNOWLEDGE LLP</a></footer>
-<script src="/wardsynq/site/bug-reporter.js?v=4"></script>
+<script>window.WSQ_BUG_REPORTER_NO_FAB=true;</script>
+<script src="/wardsynq/site/bug-reporter.js?v=5"></script>
 <script src="/ward.js?v=ward75-recall-r7-scribe18-sid1-sid1-mkw1" defer></script>
 </body>
 </html>

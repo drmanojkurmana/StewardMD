@@ -83,6 +83,40 @@
 
   var UNIT = { mm: 72 / 25.4, cm: 72 / 2.54, "in": 72, pt: 1, px: PX };
   function len(v) { var m = /^(-?[\d.]+)(mm|cm|in|pt|px)?$/.exec(String(v || "").trim()); return m ? parseFloat(m[1]) * UNIT[m[2] || "px"] : null; }
+  var PAGE_SIZES = { a4: [595.28, 841.89], a5: [419.53, 595.28], a6: [297.64, 419.53], letter: [612, 792], legal: [612, 1008] };
+  /* "@page size" value -> { w, h, format } in pt, or null when it names nothing known. */
+  function pageSize(v) {
+    var toks = String(v || "").trim().toLowerCase().split(/\s+/).filter(Boolean), land = false, dims = null, i;
+    for (i = 0; i < toks.length; i++) {
+      if (toks[i] === "landscape") land = true;
+      else if (toks[i] === "portrait") {}
+      else if (PAGE_SIZES[toks[i]]) dims = PAGE_SIZES[toks[i]].slice();
+      else { var lv = len(toks[i]); if (lv != null) { if (!dims) dims = [lv]; else dims.push(lv); } }
+    }
+    if (!dims || !dims.length) return null;
+    if (dims.length === 1) return null;
+    var fmt = "custom";
+    for (var k in PAGE_SIZES) if (Math.abs(PAGE_SIZES[k][0] - dims[0]) < 1 && Math.abs(PAGE_SIZES[k][1] - dims[1]) < 1) fmt = k;
+    if (land && dims[1] > dims[0]) { var t = dims[0]; dims[0] = dims[1]; dims[1] = t; }
+    return { w: dims[0], h: dims[1], format: fmt };
+  }
+  function pageSizeOfDoc(doc) {
+    var sheets = doc.styleSheets;
+    for (var i = 0; i < sheets.length; i++) {
+      var rules; try { rules = sheets[i].cssRules; } catch (e) { continue; }
+      for (var j = 0; j < rules.length; j++) {
+        if (rules[j].type !== 6 || !rules[j].style) continue;
+        var ps = pageSize(rules[j].style.getPropertyValue("size"));
+        if (ps) return ps;
+      }
+    }
+    return null;
+  }
+  function pageFormat(html) {
+    var m = /@page\s*\{[^}]*size\s*:\s*([^;}]+)/i.exec(String(html == null ? "" : html));
+    var ps = m ? pageSize(m[1]) : null;
+    return ps ? ps.format : "a4";
+  }
   function pageMargins(doc) {
     var out = MARGIN.slice(), sheets = doc.styleSheets;
     for (var i = 0; i < sheets.length; i++) {
@@ -489,12 +523,14 @@
         var doc, win;
         try { doc = fr.contentDocument; win = fr.contentWindow; } catch (e) { clearTimeout(timer); return finish({ ok: false, error: "frame" }); }
         if (!doc || !doc.body) { clearTimeout(timer); return finish({ ok: false, error: "frame" }); }
-        var margin = MARGIN;
+        var margin = MARGIN, pageDims = null;
         try {
           emulatePrint(doc);
           margin = pageMargins(doc);
-          CONTENT_PX = Math.round((PAGE_W - margin[1] - margin[3]) / PX);
-          BODY_PX = Math.round((PAGE_H - margin[0] - margin[2]) / PX);
+          pageDims = pageSizeOfDoc(doc);
+          var pw2 = pageDims ? pageDims.w : PAGE_W, ph2 = pageDims ? pageDims.h : PAGE_H;
+          CONTENT_PX = Math.round((pw2 - margin[1] - margin[3]) / PX);
+          BODY_PX = Math.round((ph2 - margin[0] - margin[2]) / PX);
           fr.style.width = CONTENT_PX + "px";
           markBold(doc.body, win);
           useFonts(doc, win, doc.body, "body");
@@ -514,7 +550,9 @@
           if (!w.blocks.length) return finish({ ok: false, error: "empty" });
           w.blocks[0].before = 0;
           var title = opts.title || doc.title || "StewardMD";
-          finish({ ok: true, doc: { title: String(title), size: 10, margin: margin, blocks: w.blocks } });
+          var outDoc = { title: String(title), size: 10, margin: margin, blocks: w.blocks };
+          if (pageDims && (pageDims.w !== PAGE_W || pageDims.h !== PAGE_H)) { outDoc.w = pageDims.w; outDoc.h = pageDims.h; }
+          finish({ ok: true, doc: outDoc });
         }).then(null, function (e) {
           clearTimeout(timer);
           finish({ ok: false, error: e instanceof Bail ? e.msg : "exception: " + (e && e.message || e) });
@@ -596,5 +634,5 @@
     }
   }
 
-  G.SMD_PDF_HTML = { toDoc: toDoc, fromNode: fromNode, _hex: hex };
+  G.SMD_PDF_HTML = { toDoc: toDoc, fromNode: fromNode, _hex: hex, _pageSize: pageSize, _pageFormat: pageFormat };
 })(window);

@@ -24,9 +24,9 @@
     if (SMD.isAdmin) { try { return !!SMD.isAdmin(); } catch (e) {} }
     try { if (window.SMD_isOwner && window.SMD_isOwner()) return true; } catch (e) {}
     try {
-      var u = window.SMD_AUTH && window.SMD_AUTH.currentUser;
       var owners = ["drmanojkurmana@gmail.com", "mkkmanojkumar0@gmail.com", "kdiwakar45@gmail.com"];
-      return owners.indexOf(String((u && u.email) || "").toLowerCase()) >= 0;
+      var email = window.SMD_SSO ? window.SMD_SSO.email() : "";
+      return owners.indexOf(email.toLowerCase()) >= 0;
     } catch (e) { return false; }
   }
 

@@ -1,0 +1,916 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "checked": "2026-12-25",
+ "refs": {
+  "ipip": {
+   "label": "Goldberg: International Personality Item Pool, 50-item Big Five markers (public domain)",
+   "short": "IPIP",
+   "url": "https://ipip.ori.org/New_IPIP-50-item-scale.htm"
+  },
+  "mihura": {
+   "label": "Mihura and others (2013): validity of individual Rorschach variables. Psychological Bulletin",
+   "short": "Mihura 2013",
+   "url": "https://doi.org/10.1037/a0029406"
+  },
+  "lil": {
+   "label": "Lilienfeld, Wood and Garb (2000): the scientific status of projective techniques",
+   "short": "Lilienfeld 2000",
+   "url": "https://doi.org/10.1111/1529-1006.002"
+  },
+  "dig": {
+   "label": "Thinking tests on a phone or tablet against an examiner (2024). Behavior Research Methods",
+   "short": "Digital tests 2024",
+   "url": "https://link.springer.com/article/10.3758/s13428-024-02583-1"
+  },
+  "dev": {
+   "label": "Phones are slower than computers in reaction time tasks (2021)",
+   "short": "Devices 2021",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8568735"
+  },
+  "norms": {
+   "label": "Psychological assessment in India: many norms are out of date",
+   "short": "Indian norms",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3146211/"
+  },
+  "rpwd": {
+   "label": "India's disability assessment guidelines of March 2024: a commentary",
+   "short": "RPwD 2024",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13623257/"
+  },
+  "nctb": {
+   "label": "ICMR Neurocognitive Tool Box: development across five Indian languages",
+   "short": "ICMR-NCTB",
+   "url": "https://doi.org/10.1017/S1355617719001127"
+  },
+  "trem": {
+   "label": "Smartwatch and phone measurement of tremor: a small feasibility study (2019)",
+   "short": "Tremor 2019",
+   "url": "https://doi.org/10.1109/EMBC.2019.8857869"
+  }
+ },
+ "big5": {
+  "items": [
+   [
+    "Am the life of the party",
+    1,
+    1
+   ],
+   [
+    "Feel little concern for others",
+    2,
+    -1
+   ],
+   [
+    "Am always prepared",
+    3,
+    1
+   ],
+   [
+    "Get stressed out easily",
+    4,
+    -1
+   ],
+   [
+    "Have a rich vocabulary",
+    5,
+    1
+   ],
+   [
+    "Don't talk a lot",
+    1,
+    -1
+   ],
+   [
+    "Am interested in people",
+    2,
+    1
+   ],
+   [
+    "Leave my belongings around",
+    3,
+    -1
+   ],
+   [
+    "Am relaxed most of the time",
+    4,
+    1
+   ],
+   [
+    "Have difficulty understanding abstract ideas",
+    5,
+    -1
+   ],
+   [
+    "Feel comfortable around people",
+    1,
+    1
+   ],
+   [
+    "Insult people",
+    2,
+    -1
+   ],
+   [
+    "Pay attention to details",
+    3,
+    1
+   ],
+   [
+    "Worry about things",
+    4,
+    -1
+   ],
+   [
+    "Have a vivid imagination",
+    5,
+    1
+   ],
+   [
+    "Keep in the background",
+    1,
+    -1
+   ],
+   [
+    "Sympathize with others' feelings",
+    2,
+    1
+   ],
+   [
+    "Make a mess of things",
+    3,
+    -1
+   ],
+   [
+    "Seldom feel blue",
+    4,
+    1
+   ],
+   [
+    "Am not interested in abstract ideas",
+    5,
+    -1
+   ],
+   [
+    "Start conversations",
+    1,
+    1
+   ],
+   [
+    "Am not interested in other people's problems",
+    2,
+    -1
+   ],
+   [
+    "Get chores done right away",
+    3,
+    1
+   ],
+   [
+    "Am easily disturbed",
+    4,
+    -1
+   ],
+   [
+    "Have excellent ideas",
+    5,
+    1
+   ],
+   [
+    "Have little to say",
+    1,
+    -1
+   ],
+   [
+    "Have a soft heart",
+    2,
+    1
+   ],
+   [
+    "Often forget to put things back in their proper place",
+    3,
+    -1
+   ],
+   [
+    "Get upset easily",
+    4,
+    -1
+   ],
+   [
+    "Do not have a good imagination",
+    5,
+    -1
+   ],
+   [
+    "Talk to a lot of different people at parties",
+    1,
+    1
+   ],
+   [
+    "Am not really interested in others",
+    2,
+    -1
+   ],
+   [
+    "Like order",
+    3,
+    1
+   ],
+   [
+    "Change my mood a lot",
+    4,
+    -1
+   ],
+   [
+    "Am quick to understand things",
+    5,
+    1
+   ],
+   [
+    "Don't like to draw attention to myself",
+    1,
+    -1
+   ],
+   [
+    "Take time out for others",
+    2,
+    1
+   ],
+   [
+    "Shirk my duties",
+    3,
+    -1
+   ],
+   [
+    "Have frequent mood swings",
+    4,
+    -1
+   ],
+   [
+    "Use difficult words",
+    5,
+    1
+   ],
+   [
+    "Don't mind being the center of attention",
+    1,
+    1
+   ],
+   [
+    "Feel others' emotions",
+    2,
+    1
+   ],
+   [
+    "Follow a schedule",
+    3,
+    1
+   ],
+   [
+    "Get irritated easily",
+    4,
+    -1
+   ],
+   [
+    "Spend time reflecting on things",
+    5,
+    1
+   ],
+   [
+    "Am quiet around strangers",
+    1,
+    -1
+   ],
+   [
+    "Make people feel at ease",
+    2,
+    1
+   ],
+   [
+    "Am exacting in my work",
+    3,
+    1
+   ],
+   [
+    "Often feel blue",
+    4,
+    -1
+   ],
+   [
+    "Am full of ideas",
+    5,
+    1
+   ]
+  ],
+  "scale": [
+   "Very inaccurate",
+   "Moderately inaccurate",
+   "Neither",
+   "Moderately accurate",
+   "Very accurate"
+  ],
+  "factors": {
+   "1": [
+    "Extraversion",
+    "Outgoing and talkative",
+    "Quiet and private"
+   ],
+   "2": [
+    "Agreeableness",
+    "Warm and trusting",
+    "Tough-minded and direct"
+   ],
+   "3": [
+    "Conscientiousness",
+    "Organised and dependable",
+    "Relaxed about order and plans"
+   ],
+   "4": [
+    "Emotional stability",
+    "Calm, slow to worry",
+    "Feels stress and worry strongly"
+   ],
+   "5": [
+    "Intellect and imagination",
+    "Curious, likes ideas",
+    "Practical, prefers the familiar"
+   ]
+  },
+  "tell": {
+   "en": "Describe yourself as you generally are now, not as you wish to be. There are no right or wrong answers. Compare yourself with people you know of your own age.",
+   "hi": "अपने बारे में वैसा बताएँ जैसे आप आमतौर पर अभी हैं, वैसा नहीं जैसा बनना चाहते हैं। कोई उत्तर सही या गलत नहीं है। अपनी उम्र के जानने वालों से तुलना करें।"
+  }
+ },
+ "sent": [
+  {
+   "en": "When I wake up in the morning, I",
+   "hi": "सुबह जागने पर मैं"
+  },
+  {
+   "en": "People who know me well say",
+   "hi": "जो मुझे अच्छे से जानते हैं, वे कहते हैं"
+  },
+  {
+   "en": "What tires me most is",
+   "hi": "मुझे सबसे ज़्यादा थकाता है"
+  },
+  {
+   "en": "At home, I feel",
+   "hi": "घर में मुझे लगता है"
+  },
+  {
+   "en": "My father",
+   "hi": "मेरे पिता"
+  },
+  {
+   "en": "My mother",
+   "hi": "मेरी माँ"
+  },
+  {
+   "en": "I am proud that",
+   "hi": "मुझे गर्व है कि"
+  },
+  {
+   "en": "I wish others understood that",
+   "hi": "काश दूसरे समझते कि"
+  },
+  {
+   "en": "When I am angry, I",
+   "hi": "गुस्सा आने पर मैं"
+  },
+  {
+   "en": "The hardest part of this year was",
+   "hi": "इस साल सबसे कठिन था"
+  },
+  {
+   "en": "At work or school",
+   "hi": "काम या स्कूल में"
+  },
+  {
+   "en": "I feel safe when",
+   "hi": "मुझे सुरक्षित लगता है जब"
+  },
+  {
+   "en": "I cannot stop thinking about",
+   "hi": "मैं इसके बारे में सोचना बंद नहीं कर पाता या पाती"
+  },
+  {
+   "en": "When I need help, I",
+   "hi": "मदद की ज़रूरत हो तो मैं"
+  },
+  {
+   "en": "A good friend",
+   "hi": "एक अच्छा दोस्त"
+  },
+  {
+   "en": "Five years from now",
+   "hi": "पाँच साल बाद"
+  },
+  {
+   "en": "What I miss is",
+   "hi": "मुझे कमी महसूस होती है"
+  },
+  {
+   "en": "If I could change one thing",
+   "hi": "अगर मैं एक चीज़ बदल सकूँ"
+  },
+  {
+   "en": "I am afraid that",
+   "hi": "मुझे डर है कि"
+  },
+  {
+   "en": "What helps me carry on is",
+   "hi": "मुझे आगे बढ़ने में मदद करता है"
+  }
+ ],
+ "words": {
+  "en": [
+   [
+    "river",
+    "ladder",
+    "mango",
+    "button",
+    "temple",
+    "candle",
+    "tiger",
+    "pocket",
+    "bridge",
+    "blanket"
+   ],
+   [
+    "garden",
+    "bottle",
+    "monkey",
+    "window",
+    "copper",
+    "basket",
+    "thunder",
+    "pillow",
+    "needle",
+    "market"
+   ]
+  ],
+  "hi": [
+   [
+    "नदी",
+    "सीढ़ी",
+    "आम",
+    "बटन",
+    "मंदिर",
+    "दीया",
+    "बाघ",
+    "जेब",
+    "पुल",
+    "कंबल"
+   ],
+   [
+    "बगीचा",
+    "बोतल",
+    "बंदर",
+    "खिड़की",
+    "ताँबा",
+    "टोकरी",
+    "बिजली",
+    "तकिया",
+    "सुई",
+    "बाज़ार"
+   ]
+  ]
+ },
+ "scales": [
+  [
+   "Mood and anxiety",
+   [
+    [
+     "phq9",
+     "PHQ-9"
+    ],
+    [
+     "hamd",
+     "HAM-D"
+    ],
+    [
+     "gds15",
+     "GDS-15"
+    ],
+    [
+     "gad7",
+     "GAD-7"
+    ],
+    [
+     "pcl5",
+     "PCL-5"
+    ]
+   ]
+  ],
+  [
+   "Alcohol",
+   [
+    [
+     "audit_full",
+     "AUDIT"
+    ],
+    [
+     "ciwa",
+     "CIWA-Ar"
+    ]
+   ]
+  ],
+  [
+   "Confusion, movements, attention",
+   [
+    [
+     "4at",
+     "4AT"
+    ],
+    [
+     "aims",
+     "AIMS"
+    ],
+    [
+     "asrs_screener",
+     "ASRS"
+    ]
+   ]
+  ]
+ ],
+ "catalogue": [
+  {
+   "t": {
+    "en": "Personality questionnaires",
+    "hi": "व्यक्तित्व प्रश्नावली"
+   },
+   "i": [
+    {
+     "n": "MMPI-2 and MMPI-3",
+     "w": "Long questionnaire on symptoms and personality, with checks for faking",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "The strongest evidence in this group",
+     "alt": "big5"
+    },
+    {
+     "n": "16PF",
+     "w": "Sixteen personality traits",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "",
+     "alt": "big5"
+    },
+    {
+     "n": "NEO-PI-3",
+     "w": "Big Five traits in detail",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "",
+     "alt": "big5"
+    },
+    {
+     "n": "EPQ-R",
+     "w": "Extraversion, neuroticism, psychoticism",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "",
+     "alt": "big5"
+    },
+    {
+     "n": "MPQ (Kapur)",
+     "w": "Indian screening questionnaire",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "",
+     "alt": "big5"
+    },
+    {
+     "n": "PID-5 and PID-5-BF",
+     "w": "Trait domains for personality disorder, DSM-5",
+     "who": "Psychiatrist or clinical psychologist",
+     "lic": "ask",
+     "ev": "Free for clinicians to copy for their own patients. Whether an app may carry it is not stated",
+     "alt": ""
+    },
+    {
+     "n": "SAPAS",
+     "w": "Eight questions that screen for personality disorder",
+     "who": "Psychiatrist or clinical psychologist",
+     "lic": "ask",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "Millon (MCMI-IV)",
+     "w": "Personality disorder patterns in patients",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "t": {
+    "en": "Inkblots, pictures and drawings",
+    "hi": "स्याही के धब्बे, चित्र और रेखाचित्र"
+   },
+   "i": [
+    {
+     "n": "Rorschach",
+     "w": "Ten inkblots, scored on what is seen and how",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "Mixed. Averaged over scores, a modest link with outside measures (r = 0.27). Best for disordered thinking",
+     "alt": "ink"
+    },
+    {
+     "n": "TAT, and the Chowdhury adaptation",
+     "w": "Stories told about pictures",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "Weak for diagnosis",
+     "alt": ""
+    },
+    {
+     "n": "Sentence completion (Rotter, Sacks)",
+     "w": "Finish the sentence",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "Useful for conversation, weak for diagnosis",
+     "alt": "sent"
+    },
+    {
+     "n": "Draw a person, house tree person",
+     "w": "Drawing read for personality",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "Weakest of all. Do not use it for diagnosis",
+     "alt": ""
+    },
+    {
+     "n": "CAT and Raven's Controlled Projection",
+     "w": "Picture stories for children",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "Weak for diagnosis",
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "t": {
+    "en": "Intelligence",
+    "hi": "बुद्धि"
+   },
+   "i": [
+    {
+     "n": "WAIS-IV and WAIS-IV India",
+     "w": "Full adult IQ",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "The reference test",
+     "alt": ""
+    },
+    {
+     "n": "WISC-V, MISIC",
+     "w": "Full IQ in children",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "Bhatia battery",
+     "w": "Five performance tests, made in India",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "Old norms",
+     "alt": ""
+    },
+    {
+     "n": "Binet-Kamat",
+     "w": "IQ in children, Indian version",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "Old norms",
+     "alt": ""
+    },
+    {
+     "n": "Raven's matrices",
+     "w": "Reasoning with patterns",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "",
+     "alt": "pat"
+    },
+    {
+     "n": "Seguin form board",
+     "w": "Wooden shapes, young children",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "kit",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "VSMS, Vineland",
+     "w": "Everyday skills, asked of the parent",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "",
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "t": {
+    "en": "Memory and thinking",
+    "hi": "याददाश्त और सोच"
+   },
+   "i": [
+    {
+     "n": "PGI Memory Scale, PGI-BBD",
+     "w": "Memory and brain function, made in India",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "Indian norms, old",
+     "alt": ""
+    },
+    {
+     "n": "NIMHANS battery",
+     "w": "Nineteen tests, 16 to 65 years",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "Indian norms",
+     "alt": ""
+    },
+    {
+     "n": "AIIMS battery",
+     "w": "Brain function in ten areas",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "Indian norms",
+     "alt": ""
+    },
+    {
+     "n": "ICMR-NCTB",
+     "w": "Memory and thinking in five Indian languages",
+     "who": "Trained clinician",
+     "lic": "ask",
+     "ev": "Indian norms, recent",
+     "alt": ""
+    },
+    {
+     "n": "Wisconsin Card Sorting",
+     "w": "Finding and changing rules",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "",
+     "alt": "sort"
+    },
+    {
+     "n": "Bender-Gestalt, BVRT",
+     "w": "Copying and remembering shapes",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "MoCA",
+     "w": "Ten minute screen",
+     "who": "Trained and certified clinician",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "MMSE",
+     "w": "Ten minute screen",
+     "who": "Any doctor",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "HMSE",
+     "w": "Hindi screen for people who cannot read",
+     "who": "Any doctor",
+     "lic": "ask",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "ACE-III",
+     "w": "Twenty minute screen",
+     "who": "Any doctor",
+     "lic": "ask",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "FAB",
+     "w": "Frontal lobe screen",
+     "who": "Any doctor",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "t": {
+    "en": "Symptom interviews and scales",
+    "hi": "लक्षण साक्षात्कार और स्केल"
+   },
+   "i": [
+    {
+     "n": "PANSS",
+     "w": "Schizophrenia, 30 items",
+     "who": "Trained rater",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "SCID-5, MINI",
+     "w": "Diagnostic interview",
+     "who": "Trained interviewer",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "Bush-Francis",
+     "w": "Catatonia",
+     "who": "Any doctor",
+     "lic": "ask",
+     "ev": "",
+     "alt": "lor"
+    },
+    {
+     "n": "Barnes, Simpson-Angus",
+     "w": "Akathisia and stiffness",
+     "who": "Any doctor",
+     "lic": "ask",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "LUNSERS, GASS",
+     "w": "Side effects, filled in by the patient",
+     "who": "Patient",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "t": {
+    "en": "Children and disability",
+    "hi": "बच्चे और विकलांगता"
+   },
+   "i": [
+    {
+     "n": "M-CHAT-R/F",
+     "w": "Autism screen, 16 to 30 months",
+     "who": "Parent and any doctor",
+     "lic": "no",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "ISAA",
+     "w": "Autism severity for the disability certificate",
+     "who": "Psychiatrist, paediatrician or clinical psychologist",
+     "lic": "ask",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "INDT-ASD, INDT-ADHD",
+     "w": "Indian diagnostic tools",
+     "who": "Trained clinician",
+     "lic": "ask",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "NIMHANS learning disability battery",
+     "w": "Reading, writing, sums",
+     "who": "Clinical psychologist (RCI registered in India)",
+     "lic": "ask",
+     "ev": "",
+     "alt": ""
+    },
+    {
+     "n": "IDEAS",
+     "w": "Mental illness disability, for the certificate",
+     "who": "Psychiatrist, with a clinical psychologist's report",
+     "lic": "ask",
+     "ev": "Named in the March 2024 guidelines",
+     "alt": ""
+    }
+   ]
+  }
+ ],
+ "who": "In India, clinical psychologist is a protected title under the Rehabilitation Council of India. An IQ report, or a test report for a disability certificate, should come from one."
+}

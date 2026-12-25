@@ -46,7 +46,7 @@
   // The navigation words that ask for a page (English, Hinglish, Tenglish); a KB option is exact only with one.
   var KB_NAV_RE = /\b(open|show|page|screen|khol|kholo|dikhao|teruvu|chupinchu)\b/;
   var GENERIC = { calculator: 1, calc: 1, score: 1, scores: 1, index: 1, criteria: 1, tool: 1 };
-  function norm(s) { s = lower(s); if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return s.replace(/[^a-z0-9]+/g, " ").trim(); }   // "Ophthalmós" == "ophthalmos"
+  function norm(s) { s = lower(s); if (s.normalize) s = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, ""); return s.replace(/[^a-z0-9]+/g, " ").trim(); }   // "Ophthalmós" == "ophthalmos"
   // "don't open the ICU", "stop metformin": never act on a negated or stop request.
   // Hinglish "mat kholo" / "nahi chahiye" and Tenglish "vaddu" / "teravaddu": a bare "nahi" is not one
   // ("fever nahi utar raha"), only "nahi chahiye" (do not want) and "mat" before a verb.
@@ -92,6 +92,8 @@
     if (pm && !words.length) words = topicOf(low.slice(0, pm.index));   // "breast cancer mcqs for neet ss"
     while (words.length && MCQ_EDGE[words[0]]) words.shift();
     while (words.length && MCQ_EDGE[words[words.length - 1]]) words.pop();
+    // "open prepnucleus" names the module, not a quiz: it opens PrepNucleus itself (owner 2026-12-25).
+    if (!mistakes && !words.length && n == null && !MCQ_CUE.test(s.replace(/prep\s*nucleus/ig, " "))) return null;
     if (words.length > 6) return null;   // a sentence, not a topic: a quiz request names its topic briefly
     var r = { n: n, topic: words.length ? words.join(" ") : null, mode: mistakes ? "mistakes" : MCQ_EXAM.test(low) ? "exam" : "study" };
     if (!mistakes && /\b(?:pyqs?|previous\s+years?)\b/.test(low)) r.pyq = true;   // previous-year questions: the PYQ bank, not a fresh set
@@ -110,6 +112,7 @@
     if (!a || a.kind !== "start_mcq" || !prepOn()) return false;
     var P = G.PREP;
     if (!P || typeof P.open !== "function") return false;
+    try { if (G.SMD_FRONT && G.SMD_FRONT.want) G.SMD_FRONT.want("smdPrep"); } catch (e) {}   // already open under another module
     try { return P.open(a.pyq ? { query: a.topic || null, n: a.n || null, mode: a.mode || "study", pyq: true } : { query: a.topic || null, n: a.n || null, mode: a.mode || "study" }) !== false; } catch (e) { return false; }
   }
   // A clinical order ("continue metformin", "titrate ketorolac", "oxaliplatin 1 tab od") is never a
@@ -216,6 +219,7 @@
     if (/^(?:please\s+)?(?:check|open|show)?\s*(?:me\s+)?(?:the\s+)?(?:drug[\s-]*(?:drug\s+)?)?interactions?(?:\s+(?:checker|check))?$/.test(s)) return "interactions";
     if (/^(?:open|show|go to|take me to)?\s*(?:me\s+)?(?:the\s+|my\s+)?icu(?:\s+(?:module|page|screen|section|app|dashboard|tab))?$/.test(s)) return "icu";   // "open the ICU module" (phone run 2026-12-23)
     if (/^(?:open|show)?\s*(?:me\s+)?(?:the\s+)?growth charts?$/.test(s)) return "neo:growth";
+    if (/^(?:please\s+)?(?:open|start|run|begin)\s+(?:a\s+|the\s+)?code\s*blue$/.test(s)) return "codeblue";
     if (n <= 8 && /^(?:what(?:'s| is| are)\s+)?(?:the\s+)?normal\s+[a-z0-9 ]+\s+(?:range|values?|levels?)$/.test(s) &&
         !/\b(pregnan\w*|neonat\w*|newborns?|infants?|bab(?:y|ies)|child(?:ren)?|preterm)\b/.test(s)) return "adultref";
     // A child's dose by weight AND age: with no age the dose calculator shows adult doses, so MaiK answers that one.

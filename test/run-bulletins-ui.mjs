@@ -126,7 +126,7 @@ const AUDIT = `(function(){
   function lum(c){var a=[c[0],c[1],c[2]].map(function(v){v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]}
   function over(t,b){var a=t[3];return [t[0]*a+b[0]*(1-a),t[1]*a+b[1]*(1-a),t[2]*a+b[2]*(1-a),1]}
   function bg(el){var st=[];for(var n=el;n;n=n.parentElement){var c=parse(getComputedStyle(n).backgroundColor);if(c&&c[3]>0){st.push(c);if(c[3]>=1)break}}var b=[255,255,255,1];for(var i=st.length-1;i>=0;i--)b=over(st[i],b);return b}
-  function shown(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&!el.closest('details:not([open]) > :not(summary)')}
+  function shown(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&!(cs.opacity==='0'&&cs.pointerEvents==='none')&&!el.closest('details:not([open]) > :not(summary)')}
   var low=[],small=[];
   root.querySelectorAll('*').forEach(function(el){
     if(!shown(el)||el.closest('.material-symbols-outlined,[disabled],[aria-disabled=true],.bl-preview'))return;
@@ -173,7 +173,8 @@ try {
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
   const created = await call("Target.createTarget", { url: "about:blank" });
   sid = (await call("Target.attachToTarget", { targetId: created.result.targetId, flatten: true })).result.sessionId;
-  await call("Page.enable"); await call("Network.enable");
+  await call("Page.enable"); await call("Network.enable"); await call("Emulation.setFocusEmulationEnabled", { enabled: true });   // else no focus or blur events
+  await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });   // the same on a Mac in dark mode
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 
   /* 1. opted out on this device (localStorage "0", or ?bulletins=0): no request, no card */
@@ -384,6 +385,12 @@ try {
   ok(await ev(`SMD_BULLETINS_DESK._state.cur.disease_ids.length===0`), "suggestions are not added until the signer taps them");
   await ev(`document.querySelector('#smdReview [data-bl-act="dz:ACUTE_BRONCHITIS"]').click();true`);
   ok(await until(`SMD_BULLETINS_DESK._state.cur.disease_ids.indexOf('ACUTE_BRONCHITIS')>=0&&document.getElementById('bl_what_changed').value.indexOf('Acute Bronchitis')>=0`), "tapping a suggestion adds it and keeps the typed text");
+  // A search box someone is already typing in keeps its focus when smd-tab-glide.js finds it; the X comes once they leave.
+  await ev(`(function(){var i=document.createElement('input');i.type='search';i.id='zzSearch';document.querySelector('#smdReview').appendChild(document.createElement('div')).appendChild(i);i.focus();i.value='a';return true})()`); await sleep(900);
+  ok(await ev(`document.activeElement.id==='zzSearch'&&!document.querySelector('.smd-search-wrap #zzSearch')`), "a focused search box is not moved while in use");
+  await ev(`document.getElementById('zzSearch').blur();true`);
+  ok(await until(`!!document.querySelector('.smd-search-wrap #zzSearch')`), "and gets its clear button afterwards");
+  await ev(`document.getElementById('zzSearch').closest('div').remove();true`);
   // typing in the disease search must not replace the input (that closes the phone keyboard after one letter)
   await ev(`(function(){var q=document.getElementById('bl_dq');window.__dq=q;q.focus();q.value='a';q.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
   ok(await ev(`document.getElementById('bl_dq')===window.__dq&&document.activeElement===window.__dq`), "disease search keeps the same focused input after one letter");

@@ -19,7 +19,8 @@ globalThis.document = { createElement: () => ({ style: {}, setAttribute() {}, ap
 globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
 globalThis.SMD_HOME_TOOLS = () => [
   { act: "antibiogram", tt: "Antibiogram", sub: "Local resistance" },
-  { act: "icu", tt: "ICU", sub: "Critical care dashboard" }
+  { act: "icu", tt: "ICU", sub: "Critical care dashboard" },
+  { act: "prep", tt: "PrepNucleus", sub: "MCQs" }, { act: "surgx", tt: "SURG\u02e3", sub: "Operative notes" }, { act: "codeblue", tt: "Code Blue", sub: "Timer" }
 ];
 ["calculators.js", "clinical-params.js", "calc-prefill.js", "search.js", "edge-runtime.js", "edge-router.js"].forEach((f) =>
   vm.runInThisContext(fs.readFileSync(path.join(ROOT, f), "utf8"), { filename: f }));
@@ -177,4 +178,16 @@ test("previous-year asks are marked pyq so PrepNucleus opens its PYQ bank (iPhon
   assert.equal(E.mcqParse("PYQs").pyq, true);
   assert.equal(E.mcqParse("previous year questions on tetralogy of fallot").pyq, true);
   assert.equal(E.mcqParse("10 mcqs on asthma").pyq, undefined);
+});
+
+test("naming a module opens that module (owner 2026-12-25)", () => {
+  prepFlag = true;
+  for (const [q, id] of [["open prepnucleus", "prep"], ["open prep nucleus", "prep"], ["prepnucleus", "prep"], ["open surgx", "surgx"], ["start code blue", "codeblue"]]) {
+    const r = E.rules(q);
+    assert.ok(r && r.kind === "tool" && r.id === id, q + " -> " + JSON.stringify(r && [r.kind, r.id]));
+  }
+  assert.equal(E.mcqParse("prepnucleus dengue").topic, "dengue");
+  assert.equal(E.mcqParse("prepnucleus mcqs").topic, null);
+  assert.equal(E.rules("start heparin"), null);
+  prepFlag = false;
 });

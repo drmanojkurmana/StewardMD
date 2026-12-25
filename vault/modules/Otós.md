@@ -20,6 +20,15 @@
   `node tools/tokos-learn-index.mjs otos/learn`. `otos/decks/mcq/`: built with `tools/otos-build-mcq.mjs`.
 
 ## The labs
+- **Test a patient** (`otos-hearcheck.js`, logic in `otos-models/hearcheck.js`): a real air-conduction screening test with any
+  headphones. Zero is set by a normal-hearing listener (localStorage `smd_otos_phones`); patient results are never stored. Off
+  switch for this test alone: `smd_otos_check="0"`. NOT validated against an audiometer yet. Rules H34 to H38. sound.js sets the
+  iOS audio session to "ambient" on every touch, so the test sets "playback" again before each tone.
+- **The shared patient** (`specialty-patient.mjs`, used by Otós and Neûron): made-up people from MakeHuman (CC0) with painted faces,
+  made by `tools/patient/`. State is plain numbers, right and left always the patient's. `studio()` draws several canvases from one
+  WebGL context. The files (`patient/*-1.glb`) are NOT in the app bundle: upload them with Actions > App media upload, only = patient,
+  BEFORE a build that needs them goes out. `otos-labyrinth.mjs` is the 3D inner ear of the manoeuvre screen.
+- **Tones tab** opens in the guided mode (one main button, same threshold search); "Set it myself" shows the full audiometer.
 - **Hearing:** one hidden ear state drives audiogram, Rinne, Weber and tympanogram. Masking noise follows the same air and
   bone paths as the tone, which is where the plateau, overmasking and the masking dilemma come from.
 - **Vertigo:** eye movements are worked out from canal physiology and compared row by row with an independently written table
@@ -47,3 +56,38 @@
 `test/otos-hearing|vertigo|scope|wiring|mcq-deck.test.mjs`. Browser: `run-otos-app-ui`, `run-otos-hearing-ui`,
 `run-otos-labs-ui` (`LAB=vertigo|ear|scope`), CI `.github/workflows/otos-ui.yml`. `test/otos-3d-preview.html?k=ear|larynx|nose|patient`
 draws every finding on one sheet for a visual check.
+
+## Real pictures (2026-12-25)
+Owner: "get the images from public dataset that allows usage". `otos/real.json` + `otos/real/p###.webp`: 55 photographs, traces and scans for 44 cases,
+shown by the shared `specialty-real.js` button (written by the Neûron session, keep one version). Only CC BY or CC0, credit and source under each
+picture after the answer. Built by `tools/otos-real-pictures.py` from checked crops; it stops on NC, ND, SA or unknown licences.
+Public datasets without a stated licence (OtitisMediaKPJ, eardrum.zip, Ear imagery database) and non-commercial ones (BAGLS-VF) were NOT used.
+No good free picture yet: marginal perforation, bullous myringitis, wax, otitis externa, foreign body, exostoses, granulation, Schwartze sign,
+Ramsay Hunt, inferior turbinate, Little's area, septal haematoma, septal perforation, angiofibroma, SLN palsy, Reinke oedema, acute laryngitis.
+
+## The sculpted larynx (2026-12-25)
+- `otos-larynx.mjs` draws the larynx of the Scope Lab. `otos-3d.mjs larynxView` imports it and falls back to the older height
+  field (`larynxField`) if a file fails, or when localStorage `smd_otos_larynx` is `"0"`.
+- **The shape is a formula, not a scan:** `tools/otos-larynx-form.py` (adult sizes, one smooth field in mm). `tools/otos-larynx.py`
+  meshes it to `otos/scope/larynx-1.glb`; `tools/otos-larynx-growths.py` makes `larynx-growths-1.glb`: nodules, polyp, cyst,
+  granuloma, papillomas, carcinoma, leukoplakia and Reinke's oedema, each melted into the cord it grows on, and two whole
+  larynxes (`malacia`, `swollen`). Dev only; no patient images are used. Like the rest of Otós it is a draft until an ENT surgeon has seen it.
+- **Growths are drawn for the right cord** and mirrored for the left (`uSide`). Never let a missing growth pass quietly: a sick
+  cord would look healthy, so both files load or the older drawing shows. `test/otos-scope.test.mjs` checks every finding has one.
+- Cord positions still come only from `otos-models/scope.js`; the shader moves the surface to them. In the file the cords stand 5 mm open.
+- A new lesion kind needs a shape in `KINDS` (tools) and a colour in `PAINTS` (`otos-larynx.mjs`).
+- The same lining sits in the 3D Builds design "Larynx and vocal cords", with cartilages and moving arytenoids.
+
+## The sculpted nose and the ear lumps (2026-12-25)
+
+- **Nose (`otos-nose.mjs`, `otos/scope/nose-1.glb`):** one surface from the nostril to the back of the nasopharynx: vestibule with hairs,
+  curled inferior, middle and superior turbinates, uncinate process, hiatus, bulla, basal lamella, sphenoethmoidal recess and ostium,
+  choana, torus and mouth of the auditory tube, fossa of Rosenmuller, adenoid. Written as a formula in `tools/otos-nose.py`
+  (dev only), which also melts in every lesion and keeps only the part it changes; the septal perforation is a whole nose of its own.
+- `MARKS` (places) and `WAY` (the scope's path at each level) are in `otos-nose.mjs`; `STOPS` in `otos-3d.mjs` repeats depth and
+  height so a stop can be set before the model arrives. A test keeps the two the same. A scope stops where a lesion blocks it (`STOP`).
+- **Ear (`otos-canal.mjs`):** exostoses, blisters and discharge are the canal's own skin raised and recoloured; wax and fungus are
+  rough sheets; bullae and a glomus belong to the drum.
+- **Off switches:** localStorage `smd_otos_nose` = `"0"`, `smd_otos_ear` = `"0"`, `smd_otos_larynx` = `"0"` bring the older drawings back. A
+  model that fails to load does the same by itself (`sculpted()` in `otos-3d.mjs`).
+- Compared by eye with the real photos in `otos/real`. **Not done:** a real phone, an ENT surgeon's review. Still a draft.

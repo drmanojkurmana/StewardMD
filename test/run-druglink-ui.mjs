@@ -22,7 +22,7 @@ const browser = await pw.chromium.launch();
 try {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
-  const aiCalls = []; page.on("request", (r) => { if (/\/api\/ai/.test(r.url()) && !/\/health/.test(r.url())) aiCalls.push(r.url()); });
+  const aiCalls = []; page.on("request", (r) => { if (/\/api\/ai/.test(r.url()) && !/\/(health|usage)/.test(r.url())) aiCalls.push(r.url()); });
   await page.goto(BASE, { waitUntil: "load" });
   await page.waitForFunction(() => window.SMD_askMaik && window.SMD_DRUGLINK && window.MEDDB, null, { timeout: 30000 });
   await page.evaluate(() => { ["introPoster", "splash", "accountGate", "introOverlay", "smdBootSplash"].forEach((k) => { const e = document.getElementById(k); if (e) e.remove(); }); });
@@ -31,7 +31,7 @@ try {
   await page.waitForSelector("#maikBody", { timeout: 10000 });
   await page.waitForTimeout(800);
 
-  await page.fill("#maikQ", "dose of paracetomol");
+  await page.fill("#maikQ", "paracetomol brand names");   // a dose question is answered at once, without the card
   await page.click("#maikSend");
   await page.waitForSelector("#maikBody .maik-drugask", { timeout: 5000 });
   await page.waitForTimeout(600);
@@ -70,6 +70,12 @@ try {
   await page.waitForTimeout(1500);
   const after = await page.evaluate(() => ({ acts: !!document.querySelector("#maikBody .maik-drugask .maik-dose-acts"), bubbles: document.querySelectorAll("#maikBody .maik-b").length, you: document.querySelectorAll("#maikBody .maik-b.you").length }));
   ok(!after.acts && after.you === 1 && after.bubbles >= 3, "Just answer resumes the same question without re-posting it: " + JSON.stringify(after));
+
+  // a question that already has a warning is answered at once; a plain lookup still gets the card (iPhone 2026-12-24)
+  const asks = async (q) => { await page.evaluate(() => { const n = document.getElementById("maikNew"); if (n) n.click(); }); await page.waitForTimeout(500); await page.fill("#maikQ", q); await page.click("#maikSend"); await page.waitForTimeout(2600);
+    return page.evaluate(() => ({ card: !!document.querySelector("#maikBody .maik-drugask .maik-dose-acts"), you: document.querySelectorAll("#maikBody .maik-b.you").length, n: document.querySelectorAll("#maikBody .maik-b").length })); };
+  for (const q of ["mechanical valve, dabigatran ok?", "breastfeeding mother, codeine for pain ok?", "myasthenia crisis, magnesium sulphate IV?"]) { const r = await asks(q); ok(!r.card && r.you === 1 && r.n >= 2, "no monograph card before a warning: " + q + " " + JSON.stringify(r)); await page.evaluate(() => { const b = document.getElementById("maikStop"); if (b) b.click(); }); await page.waitForTimeout(600); }
+  { const r = await asks("amlodipine"); ok(r.card, "a plain lookup still offers the monograph: " + JSON.stringify(r)); await page.click("#maikBody [data-maik-drugcont]").catch(() => {}); await page.waitForTimeout(800); }
 
   // highlighting inside an answer bubble + tap
   await page.evaluate(() => { const b = document.createElement("div"); b.className = "maik-b ai"; b.id = "t_ans"; b.innerHTML = "<p>First line: ceftriaxone 2 g IV daily plus azithromycin 500 mg. Potassium 3.2 is low.</p>"; document.getElementById("maikBody").appendChild(b); });

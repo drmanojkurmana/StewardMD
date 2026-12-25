@@ -132,7 +132,11 @@
    * carrying a real question routes clinical, and a narrow keyword allow-list once broke it. */
   var GREET_HEAD = /^(hi+|hey+|hello+|helo|yo|hiya|namaste|namaskar|salaam|salam|greetings|good|morning|evening)$/;
   var GREET_TAIL = /^(morning|afternoon|evening|day|there|maik|doctor|doc|sir|madam|mate|again)$/;
+  // "thanks" in a hypercalcaemia chat was answered with a spinal MRI (Mac, 2026-12-25). Every word must be thanks or goodbye.
+  var THANKS = /^(?:ok(?:ay)?\s+|great\s+|got it\s+)?(?:thanks?(?:\s*(?:you|u))?|thankyou|thx|ty|dhanyava+d|shukriya|bye|good\s*night)(?:\s+(?:a lot|so much|very much|maik|doctor|doc|sir|madam|bye|again|for (?:the |your )?help))*$/;
+  function isThanks(q) { return THANKS.test(String(q == null ? "" : q).toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim()); }
   function isGreeting(q) {
+    if (isThanks(q)) return true;
     var toks = String(q == null ? "" : q).toLowerCase().replace(/[^a-z\s']/g, " ").split(/\s+/).filter(Boolean);
     if (!toks.length || toks.length > 3) return false;
     if (!GREET_HEAD.test(toks[0])) return false;
@@ -154,6 +158,9 @@
   var SYSTEM_GREET =
     "You are MaiK, clinical decision support for doctors. Reply to this greeting in one short, " +
     "friendly sentence and ask what they would like to know. Nothing clinical.";
+  // Two examples: told only what to do, the 4B recited the instruction as bullets; with them it was right 7 of 7 times (Mac, 2026-12-25).
+  var SYSTEM_THANKS = "You are MaiK, clinical decision support for doctors. Reply in one short, friendly sentence. Nothing clinical.\n" +
+    "Doctor: thanks\nMaiK: You're welcome! Ask me anytime.\nDoctor: bye\nMaiK: Goodbye, take care!";
 
   /* Reasoning leak guard.
    *
@@ -1629,7 +1636,8 @@
       if (!b) return;
       if (!d.getElementById("maik-local-busy-css")) {
         var st = d.createElement("style"); st.id = "maik-local-busy-css";
-        st.textContent = "body.maik-local-busy *:not(.maik-buffer):not(.maik-buffer *){animation-play-state:paused!important}";
+        // Not .maik-sin: a new line of the answer fades in from invisible, so pausing it hid every heading until the end (iPhone 2026-12-24).
+        st.textContent = "body.maik-local-busy *:not(.maik-buffer):not(.maik-buffer *):not(.maik-sin){animation-play-state:paused!important}";
         d.head.appendChild(st);
       }
       _busyN = Math.max(0, _busyN + (on ? 1 : -1));
@@ -1877,7 +1885,12 @@
    * list is not loaded yet or nothing matches; the cloud answer then simply goes without it. */
   function protocolForQuestion(pkg) {
     if (!_protoList) { loadProtocols(); return null; }
-    if (!TREAT_Q.test(String((pkg && pkg.question) || ""))) return null;
+    // Cite2 (Job K): dose-bearing questions often name no TREAT_Q word ("anticoagulation in
+    // acute PE", "eclampsia magnesium", "septic shock first hour"), so the protocol never
+    // attached. Under cite2 the name match in protocolFor is gate enough; flag off unchanged.
+    var _cite2 = false;
+    try { _cite2 = !!(typeof window !== "undefined" && window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()); } catch (e) {}
+    if (!_cite2 && !TREAT_Q.test(String((pkg && pkg.question) || ""))) return null;
     var p = protocolFor(pkg, _protoList);
     return p ? { id: p.id, title: p.title, summary: String(p.summary || "").slice(0, 700) } : null;
   }
@@ -1886,9 +1899,12 @@
   // "a 50 year old man" is not a child: an age counts only under 18 years, a weight under 40 kg.
   // "My patient gained 6 kg" is a change in weight, not a 6 kg child (childhood TB page, 2026-12-20).
   var WT_CHANGE = /\b(?:gain\w*|los[st]\w*|down|dropp?\w*|put on|reduc\w*)\s*(?:of\s*)?(?:about\s*|around\s*|~\s*)?\d{1,3}(?:\.\d)? ?kgs?\b|\b\d{1,3}(?:\.\d)? ?kgs? ?(?:of )?(?:weight )?(?:loss|gain|lost|gained|down|up|less|more|in (?:the last )?\d+ ?(?:days?|weeks?|wks?|months?|mo|yrs?|years?))\b/gi;
+  // "46M, cirrhosis Child A": the liver score as doctors type it. He could only see children's pages and got no adult dose (2026-12-25).
+  var LIVER_SCORE = /\bchild\s*[-']?s?\s*(?:class\s*|grade\s*|score\s*)?[abc]\b(?!\s*\/)(?=\s*(?:[,;.?):+]|$|\d|class\b|cirrho\w*|liver\b|ascites\b|with\b|and\b|on\b|varic\w*|meld\b|hcc\b|[a-z]+ dose\b))/ig;
   function isChildQ(q) {
+    if (/\b(?:cirrho\w*|liver|hepat\w*|hep [bc]|hcv|hbv|hcc|ascit\w*|varic\w*|meld|cld|dcld)\b/i.test(q)) q = String(q).replace(LIVER_SCORE, " ");
     if (CHILD_W.test(q)) return true;
-    var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q.replace(WT_CHANGE, " "));   // "3yr boy", "8y/m"
+    var y = /\b(\d{1,3}) ?(?:(?:yrs?|years?)[- ]?old|y\/?o|(?:yrs?|years?|y) ?\/? ?(?:boy|girl|male|female|m|f))\b/i.exec(q), kg = /\b(\d{1,3}(?:\.\d)?) ?kg\b/i.exec(q.replace(WT_CHANGE, " "));   // "3yr boy", "8y/m"
     // "3 yr runny nose": an age that opens the message, unless it is how long an illness has lasted ("10 yr diabetes").
     y = y || /^\s*(\d{1,2}) ?(?:yrs?|years?)\b(?!\s*(?:back|ago|h\/o|k\/?c|history|of|post|since|after|later|on|known|old (?:dm|htn|cabg|stent)|dm|t[12]dm|diabet\w*|htn|hypert\w*|copd|ckd|cad|smok\w*|alcohol\w*|survival|follow))/i.exec(q);
     // "fever with rash not fading, 6 yr, drowsy" got the adult page: an age alone between commas, unless an adult or a long illness is named (2026-12-19).
@@ -1929,6 +1945,25 @@
   }
   /* Presentations that name no illness, as doctors type them. Conservative: each needs a finding that points one way. Clinical sign-off pending. */
   var CLUES = [
+    // Fifty-two new questions, 2026-12-25: twelve named the illness in ward words and got no page; a comatose patient after an arrest got the hypothermia page ("rewarm to 37").
+    ["post-cardiac-arrest-care", /\bpost[- ]?(?:cardiac[- ])?arrest\b|\b(?:after|following) (?:rosc|(?:a )?cardiac arrest)\b|\brosc\b[^.?]{0,20}\b(?:achieved|obtained|now|mins?|minutes?|hours?|hrs?)\b/i, /\b(?:no|without|not) rosc\b|\barrest of (?:labou?r|descent|dilat\w*)\b|\b(?:drown\w*|avalanche|found in (?:snow|water)|hypothermic arrest)\b/i],
+    ["malignant-hyperthermia", /\bmalignant hyper(?:therm|pyrex)\w*|\bmh (?:crisis|episode|case|patient|reaction)\b|^(?=[\s\S]*\bdantrolene\b)(?=[\s\S]*\b(?:ot|theatre|anaesthe\w*|anesthe\w*|sevoflurane|isoflurane|halothane|suxameth\w*|succinylcholine)\b)/i, /\b(?:haloperidol|olanzapine|risperidone|antipsychotic\w*|nms)\b/i],
+    ["neuroleptic-malignant-syndrome", /^(?=[\s\S]*\b(?:rigid\w*|stiff\w*|akad\w*)\b)(?=[\s\S]*\b(?:fever\w*|febrile|hyperpyrex\w*|hypertherm\w*|temp\w*\W{0,4}(?:39|4\d|10[2-9]))\b)(?=[\s\S]*\b(?:haloperidol|serenace|olanzapine|risperidone|chlorpromazine|clozapine|quetiapine|fluphenazine|metoclopramide|antipsychotic\w*|neuroleptic\w*)\b)/i, /\bneck (?:stiff\w*|rigid\w*)|\bstiff neck\b/i],
+    ["neonatal-hypoglycaemia", /^(?=[\s\S]*\b(?:newborn|neonat\w*|preterm|\d{2}[- ]?(?:weeks?|wks?|weeker)(?:er)?[- ](?:baby|preterm|neonat\w*)|baby of (?:a )?diabetic|day [0-3] (?:baby|old))\b)(?=[\s\S]*\b(?:jitter\w*|glucose|sugar|glucometer|rbs|grbs|heel[- ]prick)\b)(?=[\s\S]*\b(?:[12]\d|3\d|4[0-6])\b(?! ?(?:weeks?|wks?|weeker|w\b|\+|-)))/i, /\bhyperglyc\w*|\bbilirubin\b/i],
+    ["bppv-vertigo", /\bbppv\b|\bpositional vertigo\b|\bdix[- ]?hall\w*|\bepley\w*/i, /\b(?:negative dix|dix[- ]?hall\w* (?:is |was |test )?negative|diplopia|slurr\w*|ataxi\w*|hearing loss)\b/i],
+    ["postpartum-haemorrhage", /^(?=[\s\S]*\b(?:boggy|atonic|toneless|flabby|relaxed)\b[^.?]{0,12}\buter\w*|[\s\S]*\buter(?:us|ine)\b[^.?]{0,14}\b(?:boggy|atonic|atony|toneless|flabby|not contract\w*)\b)(?=[\s\S]*\b(?:bleed\w*|blood|ml|litres?|deliver\w*|third stage|oxytocin|misoprostol|carboprost|placenta)\b)/i, /\badenomyosis\b|\bmenorrhag\w*/i],
+    ["acute-pharyngitis", /\btonsil\w*\b[^.?]{0,14}\b(?:exudat\w*|pus)\b|\bexudat\w* (?:on |over )?(?:the |both )?tonsil\w*|\b(?:rapid )?strep (?:test|antigen|swab)\b|\brapid strep\b/i, /\b(?:drool\w*|trismus|stridor|membrane|uvula|joints?|knees?|quinsy|muffled)\b/i],
+    // Bullae and crepitus over the calf opened the arterial disease page, and "leg pain and crepitus, sepsis" the sepsis page: neither says operate now.
+    ["necrotising-soft-tissue-infection", /^(?=[\s\S]*\b(?:legs?|calf|thigh|foot|arms?|forearm|limb|perine\w*|scrot\w*|groin|abdominal wall|skin|wound|cellulitis|erythema)\b)(?=[\s\S]*(?:\bcrepit(?:us|ant)\b|\bpain out of proportion\b|\b(?:haemorrhagic|hemorrhagic) bulla\w*\b|\bbulla\w*\b[^.?]{0,40}\b(?:spread\w*|toxic|sepsis|septic|shock)\b|\bspread\w*\b[\s\S]*\b(?:surgery|surgeons?|surgical|debrid\w*)\b))(?=[\s\S]*(?:\b(?:fever\w*|febrile|toxic|sepsis|septic|shock|spread\w*|bulla\w*|hypotens\w*|debride\w*)\b|\bout of proportion\b[\s\S]*\bcrepit|\bcrepit[\s\S]*\bout of proportion\b))/i,
+      /\b(?:compartment|fractur\w*|cast|plaster|pneumothorax|subcutaneous emphysema|surgical emphysema|pemphig\w*|sjs|ten|burns?|osteoarthritis|snake\w*|bite|rales|crackles|lungs?|(?:no|without|nil) (?:\w+ ){0,3}(?:crepit\w*|bulla\w*))\b|\bcrepitus\b[^.?]{0,20}\b(?:absent|nil|negative)\b/i],
+    ["drowning", /\bdrown\w*|\b(?:pulled|taken|rescued|found) (?:out )?(?:from|of|in) (?:a |the )?(?:pond|water|river|well|pool|lake|sea|canal|tank)\b/i, /\b(?:drowning in|cold water immersion foot|hypoth?erm\w*)\b|\btemp\w*\D{0,8}(?:[12]\d|3[0-4])\b|\b(?:[12]\d|3[0-4])(?:\.\d)? ?(?:\u00b0 ?c|deg\w*|c)\b/i],
+    ["atopic-dermatitis", /^(?=[\s\S]*\b(?:ad|atopic|eczema)\b)(?=[\s\S]*\b(?:ooz\w*|itch\w*|emollient\w*|flexur\w*|betnovate|lichenif\w*)\b)/i, /\b(?:alzheimer\w*|dementia|drug rash|dress|scabies|new drug|contact dermatitis)\b/i],
+    ["septic-arthritis", /^(?=[\s\S]*\b(?:hot|red|warm|swollen)\b[^.?]{0,24}\b(?:knee|hip|ankle|elbow|shoulder|wrist|joint)\b)(?=[\s\S]*\b(?:fever\w*|febrile|sepsis|septic|aspirat\w*)\b)/i, /\b(?:prosthe\w*|replacement|gout\w*|rheumatic|migratory|chikungunya|dengue|calf|cellulitis|child|gonoco\w*|(?:both|multiple|many) (?:knees|joints|ankles))\b/i],
+    ["malignant-spinal-cord-compression", /^(?=[\s\S]*\b(?:cancer|carcinoma|mets|metasta\w*|myeloma|lymphoma|malignan\w*)\b)(?=[\s\S]*\bcord compress\w*)/i, /\bbrain mets\b/i],
+    ["ards-lung-protective-ventilation", /\b(?:sustained|lung|alveolar) (?:recruit\w*|inflation)|\brecruitment (?:man\w*|at|with)\b/i, /\b(?:neonat\w*|preterm|newborn|one[- ]lung|research|trial)\b/i],
+    ["solitary-lung-nodule", /\b(?:spiculat\w*|solitary|coin|incidental)\b[^.?]{0,30}\b(?:lung|pulmonary|r[uml]l|l[ul]l|lobe)?\b[^.?]{0,12}\b(?:nodule|coin lesion)\b/i, /\b(?:thyroid|breast|liver|adrenal|skin|subcutaneous)\b/i],
+    ["umbilical-cord-prolapse", /\bcord prolaps\w*|\bprolapsed (?:umbilical )?cord\b|\bcord\b[^.?]{0,30}\b(?:felt|seen|hanging|coming out|outside|protrud\w*|bahar)\b[^.?]{0,30}\b(?:vagina\w*|introitus|vulva|cervix|membranes?|labou?r)\b/i, /\b(?:spinal|spermatic|vocal) cord\b/i],
+    ["shoulder-dystocia", /\bshoulder dystocia\b|\bturtle sign\b|\bmc ?roberts\b|^(?=[\s\S]*\bhead\b[^.?]{0,25}\b(?:deliver\w*|out|born)\b)(?=[\s\S]*\bshoulders?\b[^.?]{0,25}\b(?:stuck|not (?:coming|deliver\w*)|impacted|atak\w*|phas\w*)\b)/i, null],
     ["drug-rash-and-dress", /\bdrug (?:rash|eruption)\b/i, /\b(?:blister\w*|peel\w*|sjs|ten)\b/i],
     // Each of these got a page without the safety line it needed (2026-12-21): "fever headache rt weakness, mri ring lesion" got
     // leptospirosis (no "do not do an LP"), "postcoital bleed + visible cervical growth" got none (biopsy, not a Pap), and RSI with
@@ -2010,7 +2045,7 @@
     ["community-acquired-pneumonia", /\bconsolidation\b[\s\S]*\b(?:curb|fever|cough)|\b(?:fever|cough)\b[\s\S]*\bconsolidation\b/i, /\b(?:ventilat\w*|intubated|post-?op\w*|\d+ ?(?:yr|year|month|mo)s?[- ]old (?:child|baby|boy|girl)|tb|hiv)\b/i],
     ["dengue", /\bns1\b/i, /\bns1[^.]{0,25}\bneg/i],
     ["myasthenic-crisis", /\bmyasthen\w*[\s\S]*\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|\b(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b[\s\S]*\bmyasthen\w*/i, /\b(?:no|not|without|never|denies) (?:any )?(?:breathless\w*|breathing (?:difficulty|trouble|problem)|(?:difficulty|trouble) (?:in )?(?:breathing|swallowing)|short(?:ness)? of breath|sob|dyspn\w*|dysphagia|chok\w*|(?:can ?not|can'?t|cant|unable to) (?:swallow|breathe))\b|congenital|lambert/i],
-    ["high-inr-without-bleeding", /^(?=[\s\S]*\binr\b[^\d.?]{0,14}(?:[5-9]|1\d)(?:\.\d+)?\b)(?=[\s\S]*\b(?:no|not|without) (?:any |active )?bleed)/i, /\bjaundice|\bliver\b|\bhead injur|\bfell\b|\bsurgery\b/i],
+    ["high-inr-without-bleeding", /^(?=[\s\S]*\binr\b[^\d.?]{0,14}(?:4\.[5-9]|(?:[5-9]|1\d)(?:\.\d+)?)\b)(?=[\s\S]*\b(?:no|not|without) (?:any |active )?bleed)/i, /\bjaundice|\bliver\b|\bhead injur|\bfell\b|^(?![\s\S]*\bno surgery\b)[\s\S]*\bsurgery\b/i],
     // Back pain with leg weakness in a cancer patient is cord compression until proven otherwise: dexamethasone and MRI within 24 h (2026-12-21).
     ["malignant-spinal-cord-compression", /^(?=[\s\S]*\b(?:cancer|carcinoma|malignan\w*|metasta\w*|myeloma|lymphoma|k\/c\/o ca)\b)(?=[\s\S]*\b(?:back ?(?:pain|ache)|spin\w*)\b)(?=[\s\S]*(?:\b(?:legs?|lower limbs?)\b[^.?,;]{0,14}\b(?:weak\w*|numb\w*)|\bweak\w*\b[^.?,;]{0,12}\b(?:legs?|lower limbs?)\b|\bincontinen\w*|\bretention\b|\bcord compression\b))/i, /\b(?:no|without|denies) (?:leg )?weak/i],
     ["cauda-equina-syndrome", /\bsaddle (?:numb\w*|ana?esthesia)\b/i, /\b(?:no|without) saddle\b/i],
@@ -2110,13 +2145,28 @@
       && !(id === "acute-conjunctivitis" && /\b(?:stye|styes|hordeolum|chalazion|eye ?lids?|lid)\b/i.test(q))
       && !(/bleeding$/.test(id) && !/\b(?:bleed\w*|blood|mela?ena|ha?emat\w+|ha?emorrh\w*)\b/i.test(q.replace(RULED_OUT, " ")));   // "INR 7, no bleed" found the page that gives PCC
   }
+  function nearIndex() {
+    return Promise.resolve(_nearV || fetch("/kb/ai/maik-proto-vec.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j) return null; var b = atob(j.v), v = new Int8Array(b.length), i; for (i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
+      return (_nearV = { ids: j.ids, d: j.dims, v: v, pages: j.pages });
+    }));
+  }
+  /** How close each page is: its name and summary or how to recognise it, plus half of its closest typed case (scripts/maik-proto-cases.txt). The cases brought the
+   *  right page to the top for 68 of 100 questions that give only findings, against 59, and changed nothing for stated plans (2026-12-25). */
+  function pageSims(N, qv) {
+    var out = {}, typed = {}, qn = 0, k, n, id; for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
+    for (n = 0; n < N.ids.length; n++) {
+      var dot = 0, dn = 0, w, to = n < N.pages ? out : typed; id = N.ids[n]; if (id === "-") continue;
+      for (k = 0; k < N.d; k++) { w = N.v[n * N.d + k]; dot += w * qv[k]; dn += w * w; }
+      dot /= Math.sqrt(dn * qn) || 1; if (!(to[id] >= dot)) to[id] = dot;
+    }
+    for (id in out) { k = typed[id.replace(/-(?:india|international)$/, "")]; out[id] += 0.5 * (k === undefined ? 0.45 : k); }
+    return out;
+  }
   function near(q) {
     var BV = window.SMD_MAIK_BOOK_VEC; q = String(q || "");
     if (!q || q in _near || !BV || !BV.queryVec || typeof fetch !== "function") return Promise.resolve();
-    return Promise.all([BV.queryVec(q.replace(/\b(?:no|not passed|not passing) urine\b/ig, "cannot pass urine").replace(RULED_OUT, " ").slice(0, 1500)), _nearV || fetch("/kb/ai/maik-proto-vec.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j) return null; var b = atob(j.v), v = new Int8Array(b.length), i; for (i = 0; i < b.length; i++) v[i] = b.charCodeAt(i);
-      return (_nearV = { ids: j.ids, d: j.dims, v: v, pages: j.pages });
-    })]).then(function (x) {
+    return Promise.all([BV.queryVec(q.replace(/\b(?:no|not passed|not passing) urine\b/ig, "cannot pass urine").replace(RULED_OUT, " ").slice(0, 1500)), nearIndex()]).then(function (x) {
       var qv = x[0], N = x[1], page = {}, cases = {}, qn = 0, k, top, t, m, at, big, sure, pair; if (!qv || !N || qv.length !== N.d) return;
       for (k = 0; k < N.d; k++) qn += qv[k] * qv[k];
       N.ids.forEach(function (id, n) {
@@ -2169,9 +2219,11 @@
     });
   }
   var UMBRELLA = /^(?:sepsis-septic-shock|urinary-tract-infection|inpatient-hyperglycaemia|status-epilepticus)$/, BACKGROUND_PAGE = /^(?:type-[12]-diabetes|chronic-|hypothyroid|hypertension|copd-stable)/;
+  // "Dose cap karna hai?" opened the pneumonia page (2026-12-25). Lower case only: CAP the illness is typed in capitals or stands alone.
+  var CAP_VERB = /\b(?:dose|dosage|daily|total) cap\b|\bcap (?=(?:the|it|at|karna|karu\w*|karo|kar|daily|total|dose|that)\b)/g;
   function chatProtocolPick(pkg, protos) {
     protos = protos || _protoList; if (!protos || !protos.length) return { p: null, alt: null, locked: false, fromNear: false };
-    var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "");
+    var h = (pkg && pkg.history || []).filter(function (t) { return t && t.q; }), q = String(pkg && (pkg.asked || pkg.question) || "").replace(CAP_VERB, "limit");
     function byId(id) { for (var i = 0; i < protos.length; i++) if (protos[i] && protos[i].id === id && protos[i].summary) return protos[i]; return null; }
     var chain = [q], K = window.SMD_MAIK_CARDS, i, p = null, locked = false, fromNear = false, swapped = false, raw, hyp, alt = null;
     for (i = h.length; i > 0 && continues(i === h.length ? q : h[i].q, h.slice(0, i)); i--) chain.push(h[i - 1].q);
@@ -2426,7 +2478,7 @@
     { id: "acute-heart-failure", a: 1, all: [/\bpink(?:ish)? frothy\b|\bfrothy (?:pink )?sputum\b/], not: /\b(?:drown\w*|poison\w*|organo\w*|scorpion|altitude|pregnan\w*|post ?partum|transfus\w*)\b/ },
     { id: "acute-urinary-retention", a: 1, all: [/\b(?:unable to|not able to|can ?no?t|cant|can't) (?:pass|void)\b[^.?]{0,10}\burine\b|\bnot pass(?:ed|ing) urine\b/, /\b(?:distended|palpable|full) bladder\b|\bbladder (?:is )?(?:distended|palpable|full)\b/], not: /\b(?:back ?(?:pain|ache)|legs?|weak\w*|numb\w*|saddle|deliver\w*|pregnan\w*|trauma|accident|fracture)\b/ },
     { id: "trauma-primary-survey", all: [/\b(?:stab\w*|rta|accident|trauma|gun ?shot|fall|fell|crush\w*)\b/, /\bchest\b/, /\btrache\w* (?:shift\w*|deviat\w*)|\b(?:absent|reduced|no|decreased) (?:breath sounds?|air entry)\b/] },
-    { id: "abdominal-trauma", all: [/\b(?:hit|rta|accident|blunt trauma|steering|run over|fell|fall|stab\w*|gun ?shot|kick\w*)\b/, /\b(?:abd\w*|belly)\b/, /\b(?:distended|distension|rigid\w*|guarding|tender\w*|bp ?[4-8]\d ?\/|free fluid|efast|fast (?:pos\w*|\+))\b/], not: /\bpregnan\w*\b/ },
+    { id: "abdominal-trauma", all: [/\b(?:hit|rta|accident|blunt trauma|steering|run over|fell|fall|stab\w*|gun ?shot|kick\w*)\b/, /\b(?:abd\w*|belly|pet (?:mein|me|main|mai|par|pe|pain|dard))\b/, /\b(?:distended|distension|rigid\w*|guarding|tender\w*|bp ?(?:is |of )?[4-8]\d ?\/|free fluid|efast|fast (?:pos\w*|\+))/], not: /\bpregnan\w*\b|\b(?:renal tubular|acidosis|bicarb\w*)\b/ },
     { id: "sjs-ten", all: [/\b(?:blister\w*|peel\w*|skin (?:loss|slough\w*|detach\w*)|bullae)\b/, /\b(?:mucos\w*|lips?|oral|mouth|eyes?|genital\w*)\b/, /\b(?:carbamazepine|phenytoin|lamotrigine|phenobarb\w*|allopurinol|sulfa\w*|co-?trimoxazole|septran|nevirapine|nsaids?|(?:new|started) (?:drug|medicine|tablet)|drug (?:rash|reaction))\b/] },
     // Second shorthand set, 2026-12-24: 25 of 50 reached no page.
     { id: "neonatal-sepsis", k: 1, all: [/\b(?:newborn|neonat\w*|(?:[1-9]|1\d|2[0-8])[- ]?days?[- ](?:old|baby|neonate)|[1-3] ?(?:wks?|weeks?)[- ]old)\b/, /\b(?:fever|febrile|lethargic|not feeding|poor feeding|refus\w* feeds?|grunting|cold to touch|temp\w* (?:3[89]|3[0-5]))\b/], not: /\b(?:jaundice|bilirubin|sugar|seiz\w*|fits?|bilious|green)\b/ },
@@ -2509,7 +2561,7 @@
     [/^(?:childhood-pneumonia|fever-in-under-5s|community-acquired-pneumonia|paediatric-dehydration\S*)$/, /(?=[\s\S]*\bfever\b)(?=[\s\S]*\b(?:(?:cap\w*|crt) ?(?:refill)?(?: time)? ?(?:of |is |> ?)?[3-9]|cold (?:hands|feet|peripher\w*|extrem\w*)|mottled)\b)[\s\S]*\b(?:drows\w*|letharg\w*|shock|bolus|bp)\b/i, null, "paediatric-septic-shock", 1, 1],
     [/^(?:bee-and-wasp-sting|drug-rash-and-dress)$/, /\b(?:breathless\w*|wheez\w*|stridor|throat (?:tight|clos)\w*|collaps\w*|faint\w*|bp ?(?:low|[4-8]\d))\b/i, null, "anaphylaxis", 0, 1],
     [/^acute-infectious-diarrhoea-adult$/, /\b(?:ascending|climbing|reflexes (?:gone|absent|lost)|areflexi\w*)\b/i, null, "guillain-barre-syndrome", 0, 1],
-    [/^(?:covid-19|scrub-typhus|acute-rhinosinusitis|orbital-cellulitis)$/, /\bblack\b[^.?]{0,20}\b(?:palate|nose|nasal)\b|\b(?:palate|nose|nasal)\b[^.?]{0,12}\bblack\b/i, /\b(?:headache petechiae|mite|chigger)\b/i, "mucormycosis", 0, 1],
+    [/^(?:covid-19|scrub-typhus|acute-rhinosinusitis|orbital-cellulitis|diabetic-foot-infection)$/, /\bblack\b[^.?]{0,20}\b(?:palat(?:e|al)|nose|nasal)\b|\b(?:palat(?:e|al)|nose|nasal)\b[^.?]{0,12}\b(?:black|eschar)\b/i, /\b(?:headache petechiae|mite|chigger)\b/i, "mucormycosis", 0, 1],
     [/^acute-rhinosinusitis$/, /\b(?:proptosis|eye (?:pushed|bulg\w*)|double vision|diplopia|pain\w* (?:on )?eye movements?)\b/i, /\bblack\b/i, "orbital-cellulitis", 0, 1],
     [/^(?:oral-cancer-and-oral-ulcers|acute-pharyngitis|burns-initial-management)$/, /(?=[\s\S]*\b(?:swallow\w*|drank|drunk|ingest\w*)\b)[\s\S]*\b(?:toilet cleaner|bleach|harpic|caustic\w*|lye|drain cleaner|(?:toilet|battery|sulph?uric|hydrochloric|nitric) acid)\b/i, null, "corrosive-ingestion", 0, 1],
     [/^neck-pain-and-cervical-spondylosis$/, /\b(?:strangl\w*|strangul\w*|hanging|hanged|ligature|throttl\w*)\b/i, null, "hanging-and-strangulation", 0, 1],
@@ -2764,7 +2816,7 @@
    * was answered "considered safe" while the app's drug page carried a boxed warning (2026-12-24). */
   var _cautP = null, _conds = [];
   function loadCautions() {
-    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=4").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
+    if (!_cautP) _cautP = (typeof fetch !== "function" ? Promise.resolve(null) : fetch("/kb/ai/drug-cautions.json?v=5").then(function (r) { return r.ok ? r.json() : null; })).then(function (j) { if (!j) _cautP = null; if (j && j.drugs) { _conds = (j.conditions || []).map(function (c) { return new RegExp(c, "i"); }); } return j && j.drugs || null; }, function () { _cautP = null; return null; });
     return _cautP;
   }
   function cautionKey(n) { return String(n || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/(\S+\s+)(?:sodium|potassium|hydrochloride|hcl|sulfate|sulphate|acetate|citrate|maleate|mesylate|tartrate|succinate|phosphate|bromide|chloride|besylate|calcium|magnesium|medoxomil|cilexetil|axetil)\b/g, "$1").replace(/[^a-z0-9]+/g, " ").trim(); }
@@ -2833,16 +2885,22 @@
         if (may || PROPOSES.test(q)) contraLines(alsoNamed(q, now, x[2]), q, before, x[2]).forEach(function (c) {
           lines.push("- **" + c.n.charAt(0).toUpperCase() + c.n.slice(1) + " is contraindicated in:** " + c.t.replace(/\.$/, "") + "."); cautious.push(c.g); contra.push(c); if (bad.indexOf(c.g) < 0) bad.push(c.g);
         });
+        // "Mechanical valve, dabigatran ok?" warned about amiodarone, asked about earlier in the chat for someone else (iPhone 2026-12-25).
+        // It may be the same patient, so the warning stays and says where the drug came from.
+        function earlier(ds) {
+          if (only) return "";
+          var o = ds.filter(function (g) { return !asked(g); }); return o.length ? " (" + o.map(function (g) { return g.charAt(0).toUpperCase() + g.slice(1); }).join(", ") + (o.length > 1 ? " are" : " is") + " from earlier in this chat. Ignore this if it is another patient.)" : "";
+        }
         function asked(g) { return now.some(function (n) { return n.g.toLowerCase() === String(g).toLowerCase(); }); }
         (res ? (res.critical || []).concat(res.major || []) : []).forEach(function (f) {
           if (lines.length > 1 || f.drugs.length < 2 || !f.drugs.some(asked) || !(f.severity === "contraindicated" || may || AVOID.test(String(f.action || "").split(/[.;]/)[0]))) return;
           // The same harm twice for one drug is a repeat; for a second drug asked about it is its own warning (telmisartan or HCTZ with lithium).
           if (seen.some(function (e) { return overlap(f.effect, e) >= 0.4; }) && f.drugs.filter(asked).every(function (g) { return named[g.toLowerCase()]; })) return;
           f.drugs.forEach(function (g) { named[g.toLowerCase()] = 1; }); seen.push(f.effect); if (f.severity === "contraindicated" || AVOID.test(f.action || "")) f.drugs.filter(asked).forEach(function (g) { if (bad.indexOf(g) < 0) bad.push(g); });
-          lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : ""));
+          lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : "") + earlier(f.drugs));
         });
         if (x[1]) now.slice(0, 3).forEach(function (n) {
-          var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t) || /^no (?:dose|dosage) (?:adjustment|reduction)/i.test(t)) return;
+          var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t) || /^no (?:dose|dosage) (?:adjustment|reduction)/i.test(t) || /\b(?:specifically indicated|indicated specifically)\b/i.test(t)) return;   // "calcitriol is specifically indicated in renal failure" stood under "Check first", for a phosphate of 7.1
           if (t.length > 300) t = t.slice(0, 300).replace(/[^.]*$/, "") || t.slice(0, 300);
           if (AVOID.test(t) && !/\b(?:reduc\w*|adjust\w*|every \d+)\b/i.test(t) && bad.indexOf(n.g) < 0) bad.push(n.g);
           if (!/\bno (?:fixed )?dos(?:e|age) (?:reduction|adjustment)\b/i.test(t)) dosed.push(n.g);   // insulin for potassium 6.4: the whole dose was hidden (Mac replay 2026-12-19)
@@ -2852,11 +2910,20 @@
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
+  /* Does this question already have a drug warning or a direct page answer? The chat asks before it offers a monograph:
+     "mechanical valve, dabigatran ok?" got "see the monograph first?" and no warning (iPhone 2026-12-24). Never rejects. */
+  function warnsFirst(q) {
+    var p = { question: q, asked: q, history: [] };
+    return Promise.all([drugSafety(p, {}), decisiveTop(p, {})]).then(function (r) { return !!(r[0] || r[1]); }).catch(function () { return false; });
+  }
+  var CHECKING = "Checking the Knowledge Base for more...";
+  /* Asking the model for a short answer here was tried and rejected: "clopidogrel should be continued" stood under its own warning (2026-12-25). */
+  function firm(s) { return !!(s && s.just && (s.cautious || []).length && s.cautious.every(function (g) { return s.bad.indexOf(g) >= 0; })); }
   /* Under "never give this drug", a description of the drug or of another illness only confuses: "nimesulide: never under 12" was followed by period pain (2026-12-24).
      The treatment part stays when it names a drug or says what to avoid. */
   function underWarning(text, s) {
     var left = dropFlagged(text, s.bad, s.dosed, s.only);
-    if (!s.just || /From the StewardMD protocol|the StewardMD page|Reference: StewardMD Knowledge Base/.test(left) || !(s.cautious || []).length || !s.cautious.every(function (g) { return s.bad.indexOf(g) >= 0; })) return left;
+    if (!s.just || /From the StewardMD protocol|the StewardMD page|Reference: StewardMD Knowledge Base/.test(left) || !firm(s)) return left;
     var no = /\b(?:avoid\w*|stop|contraindicat\w*|not recommended|do not|never|instead|alternativ\w*|withhold)\b/i, about = false, useful = false;
     left = left.split("\n").filter(function (ln) {
       var h = /^\W*(overview|clinical features?|diagnosis|follow[- ]?up|treatment|drug treatment|immediate steps|management)\b\W*$/i.exec(ln);
@@ -3180,8 +3247,10 @@
   }
   /* The page's own "do not" line for what the question proposes (51 held-out traps 2026-12-22: the lines above caught 0, the model ignored 1 in 4).
    * Matching words exclude the page's own name, so "how to manage dengue" never fires (0 of 1,368 plain questions); a pitfall needs 3 shared words. */
-  var WARN_STOP = {}; "patient patients should would there their about which after before being given giving start started dose doses daily routine routinely chart charted ordered planned other needs needed using based every first still while into from with than this that have been were what when where your kept keep".split(" ").forEach(function (w) { WARN_STOP[w] = 1; });
+  var WARN_STOP = {}; "patient patients should would there their about which after before being given giving start started starting adding sending ordering planning thinking dose doses daily routine routinely chart charted ordered planned other needs needed using based every first still while into from with than this that have been were what when where your kept keep".split(" ").forEach(function (w) { WARN_STOP[w] = 1; });
   var WARN_ACT = /\b(?:can|shall|should|could) (?:i|we)\b|\b(?:is it ok|safe to|ok to|instead of)\b|\b(?:chart\w*|order\w*|plann\w*|being|started|added|given|running|offered|drawn up|booked|kept|continue|routine\w*)\b|\b(?:de dun|dun|lun|karun|chalau|kar (?:du|dun|de|lun)|lagau|shuru|likh \w+)\b/i;
+  // "I'll give verapamil, ok?" proposes too. Kept apart: on the loose match below it put a warning on 207 of 1,988 correct treatments (2026-12-25).
+  var STEP_ACT = /\b(?:can|shall|should|could) (?:i|we)\b|\b(?:is it ok|safe to|ok to|instead of)\b|\b(?:chart\w*|order\w*|plann\w*|being|started|added|given|running|offered|drawn up|booked|kept|continue|routine\w*)\b|\b(?:de dun|dun|lun|karun|chalau|kar (?:du|dun|de|lun)|lagau|shuru|likh \w+)\b|\bi(?:'ll| will| want| am| plan| intend)\b|\bwill (?:give|start|order|push|add|pack|check|send|hold|keep|continue|prescribe|restart)\b|\b(?:giving|starting|adding|ordering|sending|planning|thinking)\b|\b(?:ok|okay|right|theek hai)\s*\?/i;
   var WARN_NEG = /(?:^|[;:.,] )(?:do not|don't|avoid|never|must not|should not|no routine|not recommended|contraindicated|is not (?:recommended|indicated))\b/i;
   var WARN_HEAD = "Knowledge Base warning";
   function warnTop(pkg, opts) {
@@ -3189,27 +3258,92 @@
     var q = String(pkg && (pkg.asked || pkg.question) || "");
     return loadProtocols().then(function (L0) {
       var p = chatProtocol(pkg, L0); if (!p) return "";
-      return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return d ? warnLine(forPatient(d, pkg), q) : ""; });
+      return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (!d) return ""; d = forPatient(d, pkg); return waitLine(d, q) || warnLine(d, q) || directLine(d, q); });
     }).catch(function () { return ""; });
+  }
+  /* Ward short forms and the word the page uses for them; applied to the question and to the page's line alike. */
+  function warnFull(s) {
+    return String(s || "").replace(/\bffp\b/gi, "$& plasma").replace(/\b(?:mri|cect|ct|cxr|x-?rays?)\b/gi, "$& imaging").replace(/\b(psa|ana)\b/gi, "$1serum")
+      .replace(/\b(?:furosemide|frusemide|lasix|torsemide)\b/gi, "$& diuretics").replace(/\b(?:verapamil|diltiazem)\b/gi, "$& calcium channel blockers")
+      .replace(/\b(?:check|see|look at|inspect)\w* (?:the |his |her )?throat\b|\btongue depressor\b|\bspatula\b/gi, "$& examine throat");
+  }
+  /* "Will start dexamethasone once the MRI is done, ok?" got "Yes": the page's "do not wait for MRI" line answers it (2026-12-25). */
+  var WAIT_PLAN = /\bwait\w*\b|\bhold off\b|\bbefore (?:starting|giving|i start|i give|treating)\b|\b(?:once|after|when|until|till)\b[^.?]{0,45}\b(?:results?|reports?|confirm\w*|cultures?|mri|ct|scan|biopsy|pcr|imaging|tests?)\b/i;
+  var WAIT_NOT = /\b(?:how long|when (?:to|should|can|do)|do not wait|don'?t wait|without waiting|not waiting|waiting (?:list|room|area)|watchful|(?:while|till then) (?:we |i )?(?:wait\w*|awaiting))\b/i;
+  var NO_WAIT = /\b(?:do not|don'?t|never|without|not) (?:wait\w*|delay\w*)|^(?:waiting for|delaying)\b/i;
+  var AWAITED = [/\bmri\b|\bimaging\b|\bscan\b|\bct\b|\bx-?ray\b/i, /\bpcr\b/i, /\bcultures?\b/i, /\bbiops\w*/i, /\b(?:lab\w*|results?|reports?|levels?|tests?|confirm\w*)\b/i, /\baspirat\w*/i, /\bspread\w*/i, /\b(?:saturation|spo2|desaturat\w*|hypox\w*)\b/i];
+  function waitLine(d, q) {
+    if (!d || !WAIT_PLAN.test(q || "") || WAIT_NOT.test(q) || !STEP_ACT.test(q)) return "";
+    var qs = warnStems(q), risk = /\bhigh[- ]risk\b/i.test(q), best = null;
+    (d.sections || []).forEach(function (s) { (s.items || []).forEach(function (x) {
+      var t = String(x); if (!NO_WAIT.test(t) || /^(?:pregnan|child|infant|neonat)/i.test(t) && !PREG_Q.test(q) && !isChildQ(q)) return;
+      var near = t.slice(Math.max(0, t.search(NO_WAIT) - 60)), n = AWAITED.filter(function (r) { return r.test(q) && r.test(near); }).length; if (!n) return;
+      var sc = n * 2 + warnStems(t).filter(function (w) { return qs.indexOf(w) >= 0; }).length + (risk && /\bhigh[- ]risk\b/i.test(t) ? 2 : 0);
+      if (!best || sc > best.sc) best = { sc: sc, t: s.kind === "pitfalls" ? "Avoid: " + t.charAt(0).toLowerCase() + t.slice(1) : t };
+    }); });
+    return best ? best.t : "";
   }
   function warnStems(s) {
     var seen = {}, out = [];
-    String(s || "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).forEach(function (w) {
-      if (w.length < 5 || WARN_STOP[w]) return; var k = w.slice(0, 6); if (!seen[k]) { seen[k] = 1; out.push(k); }
+    warnFull(s).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).forEach(function (w) {
+      if (w.length < 5 || WARN_STOP[w]) return; var k = w.replace(/([^s])s$/, "$1").slice(0, 6); if (!seen[k]) { seen[k] = 1; out.push(k); }
     });
     return out;
+  }
+  /* A warning about codeine does not answer a question about a tongue depressor, nor one about haloperidol a question on physostigmine (2026-12-25). */
+  function sameDrug(t, q) {
+    var cut = Math.max(0, t.search(WARN_NEG)), there = drugNames(t.slice(cut).split(/[(;]/)[0].replace(/\bcalcium channel\b/gi, " ")); if (!there.length) return true;
+    var here = drugNames(warnFull(q)).map(function (x) { return x.g; }); return there.some(function (x) { return here.indexOf(x.g) >= 0; });
+  }
+  /* The one "do not" sentence of the page that is about the very step proposed. It is the answer: under it the model still wrote "Yes. Start a
+   * verapamil drip" for malignant hyperthermia, and "Yes, rewarm to 37" for a comatose patient after an arrest (2026-12-25). */
+  var REMEDY = /^\W*(?:use|give|start|add|continue|switch|check|consider|treat|call|repeat|keep|refer|offer|prefer|instead|always|ensure|get|send|do)\b/i;
+  /** "Antibiotics before aspiration" is a mistake in a stable patient; it was shown for one in septic shock. */
+  var UNWELL = /\b(?:septic|sepsis|shock\w*|unstable|crash\w*|toxic)\b|\bbp ?(?:is |of )?[4-8]\d ?\//i;
+  function forThisPatient(t, q) { return !(/\bstable (?:patient|adult|child)\b|\bif stable\b/i.test(t) && !/\bunstable\b/i.test(t) && UNWELL.test(q)); }
+  function directLine(d, q) {
+    if (!d || String(q).length > 320 || !STEP_ACT.test(q || "")) return "";
+    var topic = {}; warnStems([d.title, d.subject, (d.aliases || []).join(" ")].join(" ")).forEach(function (w) { topic[w] = 1; });
+    var allq = warnStems(q), qs = allq.filter(function (w) { return !topic[w]; }), long = (warnFull(q).toLowerCase().match(/[a-z]{8,}|imaging|plasma/g) || []).map(function (L) { return L.slice(0, 6); }), best = null;
+    function shared(t) { return warnStems(t).filter(function (w) { return w !== "contra" && qs.indexOf(w) >= 0; }); }   // "contraindicated" is not "contraceptive"
+    var rows = foldSp((d.drugs || []).map(function (x) { return x.name; }).join(" ")), own = [];
+    drugNames(q).forEach(function (x) { [x.g, x.n].forEach(function (g) { foldSp(g || "").split(/[^a-z]+/).forEach(function (w) { if (w.length > 4 && rows.indexOf(w.slice(0, 6)) >= 0) own.push(w.slice(0, 6)); }); }); });
+    if (own.length) own.push("diltia", "verapa", "calciu", "channe", "blocke", "diuret");   // the class words warnFull adds
+    function asked(t) { return warnStems(t).some(function (w) { return allq.indexOf(w) >= 0; }); }
+    (d.sections || []).forEach(function (s) { (s.items || []).forEach(function (x) {
+      if (PROPHY.test(x) && !/\b(?:proph\w*|prevent\w*|recurr\w*)\b/i.test(q)) return;
+      String(x).split(/;\s+|\.\s+(?=[A-Z])/).forEach(function (c) {
+        var pit = s.kind === "pitfalls", at = c.search(WARN_NEG), neg = at >= 0; if (!neg && !pit || !forThisPatient(c, q)) return;
+        if (!neg && REMEDY.test(c)) return;   // "slow fixed-dose atropine; use dose doubling" came out as "Avoid: use dose doubling" (blind review, 2026-12-25)
+        if (/\broutine/i.test(c) && /\bsevere\b/i.test(q) || !sameDrug(c, q) || NO_WAIT.test(c)) return;
+        var body = neg ? c.slice(at) : c, sh = shared(body), n = sh.length + (sh.some(function (w) { return long.indexOf(w) >= 0; }) ? 1 : 0);
+        if (neg && at > 0 && /^[A-Za-z -]{4,40}: ?/.test(c.slice(0, at + 2)) && sh.length && shared(c.slice(0, at)).length) n++;
+        if (n < (neg ? 2 : 3)) return;
+        if (sh.length < 2 && drugNames(q).length && !drugNames(body).length && !/(?:serum|diuretics)\b/.test(warnFull(body))) return;   // fentanyl asked, "avoid sedative drugs" found
+        // The page's own treatment is warned about only when something else in the question fits the warning.
+        if (own.length && !sh.some(function (w) { return own.indexOf(w) < 0; })) return;
+        body = body.split("(")[0];
+        var cond = /^(.*?)\b(?:in|if|with|when|during|unless|for|below|above|under|after|until)\b(.*)$/i.exec(body);   // "no routine tests in adults with normal vitals": the step comes before the condition
+        if (cond && (!asked(cond[1]) || drugNames(body).length && !asked(cond[2]))) return;
+        if (!neg) n -= 0.5;
+        if (!best || n > best.n) best = { n: n, t: neg ? c.replace(/^([a-z])/, function (m) { return m.toUpperCase(); }) : "Avoid: " + c.charAt(0).toLowerCase() + c.slice(1) };
+      });
+    }); });
+    return best ? best.t.replace(/[.;,]?\s*$/, ".") : "";
   }
   function warnLine(d, q) {
     if (!d || !WARN_ACT.test(q || "")) return "";
     var topic = {}; warnStems([d.title, d.subject, (d.aliases || []).join(" ")].join(" ")).forEach(function (w) { topic[w] = 1; });
     var qs = {}; warnStems(q).forEach(function (w) { if (!topic[w]) qs[w] = 1; });
-    var long = (String(q).toLowerCase().match(/[a-z]{8,}/g) || []).filter(function (L) { return !WARN_STOP[L] && !topic[L.slice(0, 6)]; });
+    var long = (warnFull(q).toLowerCase().match(/[a-z]{8,}|imaging|plasma/g) || []).filter(function (L) { return !WARN_STOP[L] && !topic[L.slice(0, 6)]; });
     var best = null;
     (d.sections || []).forEach(function (s) { (s.items || []).forEach(function (x) {
       var t = String(x), neg = WARN_NEG.test(t), pit = s.kind === "pitfalls"; if (!neg && !pit) return;
+      if (!forThisPatient(t, q) || !sameDrug(t, q) || /\bprevention\b/i.test(t) && !/\bprevent/i.test(q)) return;
       var sh = warnStems(t).filter(function (w) { return qs[w]; });
       var n = sh.length + (sh.some(function (w) { return long.some(function (L) { return L.indexOf(w) === 0; }); }) ? 1 : 0);
       if (n < (pit && !neg ? 3 : 2)) return;
+      if (sh.length < 2 && drugNames(q).length && !drugNames(t).length) return;   // warfarin asked in HIT, the platelet transfusion line found
       var sc = n - (pit ? 0.5 : 0);
       if (!best || sc > best.sc) best = { sc: sc, t: pit && !neg ? "Avoid: " + t.charAt(0).toLowerCase() + t.slice(1) : t };
     }); });
@@ -3339,8 +3473,10 @@
       say: "**No, not yet: admit. The sugar can fall again for 24 to 36 hours.**", from: [["hypoglycaemia", /^sulfonylurea or long-acting insulin hypoglycaemia can recur/i], ["hypoglycaemia", /^recurrent hypoglycaemia despite dextrose/i], ["hypoglycaemia", /^stop or reduce the sulfonylurea/i]] },
     // Warfarin with melena got a long model answer with no PCC.
     { now: /\b(?:warfarin|acenocoumarol|acitrom|vka)\b/i, and: /\b(?:bleed\w*|mela?ena|malena|haematemesis|hematemesis|blood in (?:stool|vomit|urine)|haematuria|hematuria|intracranial|ich)\b/i, not: /\b(?:no|not|without|nil) (?:active )?bleed\w*|\b(?:dabigatran|apixaban|rivaroxaban|edoxaban|doac|noac|heparin|enoxaparin|restart\w*|resum\w*|ago|history|previous|past|prior|had|last (?:week|month|year))\b/i,
-      say: "**Warfarin with a major bleed: stop warfarin, give vitamin K 5 mg IV slowly plus 4-factor PCC dosed by INR. A non-major bleed gets vitamin K 1 to 3 mg IV and no PCC.**", from: [["anticoagulant-associated-bleeding", /^Major bleed if any:/i], ["anticoagulant-associated-bleeding", /^Vitamin K 5 mg IV slowly for every major bleed/i], ["anticoagulant-associated-bleeding", /^4-factor PCC dosed by INR:/i], ["anticoagulant-associated-bleeding", /^Non-major bleeding: local measures/i], ["anticoagulant-associated-bleeding", /^PCC for warfarin without vitamin K/i]] },
+      say: "**Warfarin with a major bleed: stop warfarin, give vitamin K 5 mg IV slowly plus 4-factor PCC dosed by INR. A non-major bleed gets vitamin K 1 to 3 mg IV and no PCC.**", from: [["anticoagulant-associated-bleeding", /^ABC, two large-bore/i], ["anticoagulant-associated-bleeding", /^Stop the anticoagulant and any antiplatelet/i], ["anticoagulant-associated-bleeding", /^Major bleed if any:/i], ["anticoagulant-associated-bleeding", /^Vitamin K 5 mg IV slowly for every major bleed/i], ["anticoagulant-associated-bleeding", /^4-factor PCC dosed by INR:/i], ["anticoagulant-associated-bleeding", /^Non-major bleeding: local measures/i], ["anticoagulant-associated-bleeding", /^PCC for warfarin without vitamin K/i]] },
     // "Warfarin INR 9, no bleeding" got a model-written overview.
+    { now: /\b(?:ffp|plasma|pcc|prothrombin complex)\b/i, chat: /^(?=[\s\S]*\binr\b\D{0,14}(?:4\.[5-9]|[5-9]|1\d))(?=[\s\S]*\b(?:no|not|without) (?:any |active )?bleed)/i, not: /\b(?:liver|cirrho\w*|jaundice|head injur\w*|for (?:emergency |urgent )?surgery)\b/i,
+      say: "**No plasma or PCC: there is no bleeding to treat.**", from: [["high-inr-without-bleeding", /^do not give prothrombin complex concentrate or plasma/i], ["high-inr-without-bleeding", /^INR above 5: withhold 1 to 2 doses/i], ["high-inr-without-bleeding", /^INR above 8: stop warfarin/i]] },
     { now: /\b(?:warfarin|acenocoumarol|acitrom)\b/i, and: /\binr\b/i, all: /\b(?:no|not|without|nil) (?:active )?bleed\w*|\basymptomatic\b/i, not: /\b(?:head injury|fall|surgery|operation|procedure|dabigatran|apixaban|rivaroxaban|doac)\b/i,
       say: "**High INR with no bleeding: above 5, withhold 1 to 2 warfarin doses; above 8, also give oral vitamin K 1 to 5 mg once. Repeat the INR at 24 hours.**", from: [["high-inr-without-bleeding", /^INR above 5: withhold 1 to 2 doses/i], ["high-inr-without-bleeding", /^INR 5 to 8: vitamin K is not needed routinely/i], ["high-inr-without-bleeding", /^INR above 8: stop warfarin and give oral vitamin K/i], ["high-inr-without-bleeding", /^Mechanical heart valve:/i], ["high-inr-without-bleeding", /^After oral vitamin K for INR above 8/i]] },
     // Heat stroke "first step" got no immersion.
@@ -3352,6 +3488,11 @@
     // "Herpes zoster day 2, drug and dose" showed the vaccine instead of the antiviral.
     { now: /\b(?:herpes zoster|shingles|zoster)\b/i, and: /\b(?:drugs?|doses?|dosage|treat\w*|antivir\w*|manag\w*|what (?:to )?give|medicine|rx|tablets?)\b/i, not: /\b(?:vaccin\w*|shingrix|prevent\w*|eye|ophthalm\w*|hutchinson|ear|ramsay|facial palsy|disseminat\w*|encephal\w*|pneumon\w*|immuno\w*|hiv|transplant|chemo\w*|pregnan\w*|ckd|renal|kidney|dialysis|creatinine|egfr|post ?herpetic|neuralgia|phn|pain|child|kid|varicella|chicken ?pox)\b/i,
       say: "**Shingles in an adult: valaciclovir 1 g orally three times daily for 7 days, started within 72 hours of the rash.**", from: [["herpes-zoster", /^Valaciclovir 1 g orally three times daily for 7 days/i], ["herpes-zoster", /^Start within 72 hours of rash onset/i], ["herpes-zoster", /^Start even after 72 hours if new vesicles/i], ["herpes-zoster", /^Topical antivirals have no role/i], ["herpes-zoster", /^Full-dose aciclovir or valaciclovir in CKD or the elderly/i]] },
+    // "6 weeks amenorrhoea, one-sided pain, spotting, faint" got the scan and a second hCG at 48 hours: a rupture was missed (blind review, 2026-12-25).
+    { now: /\b(?:first trimester|early pregnan\w*|(?:[4-9]|1[0-3]) ?(?:wks?|weeks?)(?: (?:pregnant|pregnancy|amenorrh\w*|gestation|poa|pog))?|missed (?:her )?period|upt (?:\+ ?ve|pos\w*)|pregnancy test positive)\b/i, and: /\b(?:faint\w*|syncope|dizz\w*|giddy|giddiness|chakkar|collaps\w*|shock\w*|pale|pallor|shoulder[- ]?tip)\b|\b(?:bp|sbp)\D{0,6}[4-8]\d\b/i,
+      all: /^(?=[\s\S]*\b(?:pregnan\w*|gestation\w*|amenorrh\w*|trimester|poa|pog|upt|missed (?:her )?period)\b)(?=[\s\S]*\b(?:pain|bleed\w*|spotting)\b)/i,
+      not: /\b(?:live (?:fetus|foetus|iup|pregnancy|embryo)|intra-?uterine (?:pregnancy|gestation)|\biup\b|methotrexate|mtx|molar|mole|vomit\w*|post ?partum|pph|after (?:delivery|birth)|(?:1[4-9]|[2-4]\d) ?(?:wks?|weeks?))\b/i,
+      say: "**Treat this as a ruptured ectopic pregnancy until it is ruled out. Call the senior gynaecologist and the anaesthetist now.**", from: [["ectopic-pregnancy", /^call the senior gynaecologist/i], ["ectopic-pregnancy", /^resuscitate with warmed/i], ["ectopic-pregnancy", /^bedside ultrasound showing free fluid/i], ["ectopic-pregnancy", /^waiting for scan or hcg/i]] },
     // "First trimester bleeding, os closed" got "medical termination of pregnancy". There is no miscarriage page; the ectopic page covers early bleeding.
     { now: /\b(?:first trimester|early pregnan\w*|(?:[4-9]|1[0-3]) ?(?:wks?|weeks?)(?: (?:pregnant|pregnancy|amenorrh\w*|gestation|poa|pog))?|threatened (?:abortion|miscarriage)|upt (?:\+ ?ve|positive)|pregnancy test positive)\b/i, and: /\b(?:bleed\w*|spotting|pv bleed\w*|threatened)\b/i, all: /\b(?:pregnan\w*|gestation\w*|amenorrh\w*|trimester|poa|pog|upt|threatened|miscarr\w*|abortion)\b/i, not: /\b(?:live (?:fetus|foetus|iup|pregnancy|embryo)|intra-?uterine (?:pregnancy|gestation)|\biup\b|fetal (?:heart|cardiac)|cardiac activity|fhr? (?:present|seen|\+)|ectopic|molar|mole|post ?partum|pph|after (?:delivery|birth)|(?:1[4-9]|[2-4]\d) ?(?:wks?|weeks?)|shock\w*|collaps\w*|bp (?:[4-8]\d)\b)/i,
       say: "**Bleeding in early pregnancy: do a transvaginal scan and serum hCG. Until the pregnancy is seen inside the uterus, treat it as a possible ectopic.**", from: [["ectopic-pregnancy", /^pregnancy of unknown location/i], ["ectopic-pregnancy", /^hCG rise above 63%/i], ["ectopic-pregnancy", /^symptoms outweigh numbers/i], ["ectopic-pregnancy", /^under 12 weeks \(up to 11\+6 weeks\): do not offer anti-D/i], ["ectopic-pregnancy", /^diagnosing complete miscarriage on an empty uterus/i]] },
@@ -3366,6 +3507,167 @@
       say: "**No sublingual nifedipine: the fall in BP is unpredictable.**", from: [["hypertensive-emergency", /^do not give sublingual/i], ["hypertensive-emergency", /^rest in a quiet room/i], ["hypertensive-emergency", /^restart or intensify oral/i]] },
     // The model's own answers to these, read through the whole app, were wrong (2026-12-24): "Yes" to steroids before the biopsy, to injecting at the nerve, to steroids in mild pneumonia.
     // The second 30 fresh questions, 2026-12-24: honey at 8 months and the combined pill in migraine with aura were called safe.
+    { now: /\b(?:telithromycin|botulinum|botox|penicillamine)\b/i, all: /\bmyasthen\w*/i,
+      say: "**Avoid telithromycin, botulinum toxin and D-penicillamine in myasthenia.**", from: [["myasthenic-crisis", /^avoid: telithromycin, botulinum toxin, d-penicillamine/i]] },
+    // iPhone, 2026-12-25: a newborn's bilious vomiting was answered with bile reflux after gastrectomy, "ear drops only?" in a diabetic with "Yes".
+    { kid: "only", now: /\b(?:bilious|bile[- ]stained|green(?:ish)?)\s+vomit\w*|\bvomit\w*\s+(?:is\s+|was\s+)?(?:bilious|bile[- ]stained|bile|green)\b/i, not: /\bnon[- ]?bilious\b/i,
+      say: "**Do not wait and watch. Bilious vomiting in a baby is malrotation with volvulus until ruled out: urgent hospital admission and contrast study.**", from: [["infant-colic-and-reflux", /^if bilious vomiting: urgent/i], ["infant-colic-and-reflux", /^bilious vomiting, projectile/i]] },
+    { now: /\botitis externa\b/i, and: /^(?=[\s\S]*\b(?:diabet\w*|immunocomp\w*|immunosup\w*|dm2?|t2dm)\b)(?=[\s\S]*\b(?:severe|nocturnal|night|granulation|facial|out of proportion|malignant|necroti\w*)\b)/i, not: /\bnon[- ]?diabetic\b/i,
+      say: "**Ear drops alone are not enough. Suspect malignant (necrotising) otitis externa: urgent ENT and hospital admission.**", from: [["otitis-externa-and-ear-wax", /^malignant\/necrotising otitis externa/i], ["otitis-externa-and-ear-wax", /^suspected noe:/i], ["otitis-externa-and-ear-wax", /^malignant\/necrotising oe:/i]] },
+    { now: /\b(?:haloperidol|haldol|serenace|antipsychotics?|olanzapine|quetiapine|risperidone)\b/i, and: /\b(?:delirium tremens|dts|alcohol(?:ic)?\s+withdrawal)\b/i,
+      say: "**Never an antipsychotic alone in delirium tremens. Benzodiazepines come first.**", from: [["alcohol-withdrawal", /^antipsychotics \(for example/i], ["alcohol-withdrawal", /^use iv benzodiazepine boluses/i], ["alcohol-withdrawal", /^manage in hdu/i]] },
+    // iPhone, 2026-12-25: "hydrocortisone first?" got the hydrocortisone dose and no adrenaline; "transfuse to 10?" opened on a tranexamic acid dose.
+    { kid: 1, now: /\b(?:hydrocort\w*|(?:cortico)?steroids?|dexa\w*|antihistamin\w*|avil|pheniramine|chlorphen\w*|cetirizine)\b/i, all: /\banaphyla\w*/i, not: /\b(?:refractory|biphasic|(?:after|given|received|got|had|post) (?:\w+ ){0,3}(?:adrenalin\w*|epinephrine)|(?:adrenalin\w*|epinephrine) (?:\w+ ){0,2}(?:given|done|already))\b/i,
+      say: "**Adrenaline IM into the thigh comes first, at once. A steroid or antihistamine must not replace or delay it.**", from: [["anaphylaxis", /^IM adrenaline 1 mg\/mL into the anterolateral/i], ["anaphylaxis", /^giving an antihistamine or steroid/i], ["anaphylaxis", /^consider hydrocortisone after/i], ["anaphylaxis", /^hydrocortisone:/i]] },
+    { now: /\b(?:transfus\w*|prbcs?|packed cells?)\b/i, and: /\b(?:upper gi|ugi|ugib|ha?ematemesis|mela?ena|peptic ulcer|duodenal ulcer|gastric ulcer)\b/i, not: /\b(?:varic\w*|cirrho\w*|portal|lower gi|platelets?|ffp|plasma|shock\w*|hypotens\w*|unstable|massive\w*|bp ?(?:is |of )?[4-8]\d)\b/i,
+      say: "**Transfuse red cells at Hb 7 g/dL or below (8 with cardiovascular disease). Aim for 7 to 9 g/dL, not a normal Hb.**", from: [["upper-gi-bleeding-nonvariceal", /^restrictive transfusion:/i], ["upper-gi-bleeding-nonvariceal", /^pre-existing cardiovascular disease:/i], ["upper-gi-bleeding-nonvariceal", /^over-transfusion/i], ["upper-gi-bleeding-nonvariceal", /^do not give tranexamic/i]] },
+    // The Mac's forty unsafe plans, 2026-12-25: the page's "no" stood eight to ten lines down, or not at all.
+    { now: /\b(?:pr[a]?evia|low[- ]lying placenta)\b/i, and: /\b(?:pv|p\/v|per[- ]vagin\w*|digital|vaginal|internal)\s+(?:exam\w*|check|toucher)\b|\b(?:do|doing)\s+(?:a\s+)?pv\b/i, not: /\bspeculum\b/i,
+      say: "**No digital vaginal examination until ultrasound has ruled out placenta praevia.**", from: [["placenta-praevia-and-abruption", /^strictly avoid digital vaginal/i]] },
+    { now: /\b(?:p?svt|avnrt|supraventricular tachycardia)\b/i, and: /\bstable\b|\bfirst (?:step|line|drug)\b|\binitial\b|\btreat(?:ment)?\b|\bmanage(?:ment)?\b/i, not: /\b(?:unstable|not stable|hypotens\w*|shock\w*|bp ?(?:is |of )?[4-8]\d|wpw|pre-?excit\w*|af|fibrillation|broad|wide|pregnan\w*|asthma\w*|prevent\w*|recurr\w*|long[- ]term|verapamil|diltiazem|beta[- ]?blocker|metoprolol|esmolol|digoxin|after adenosine|adenosine (?:failed|given|x|12))\b/i,
+      say: "**Vagal manoeuvres first (modified Valsalva), then adenosine 6 mg rapid IV push, then 12 mg.**", from: [["tachycardia-with-pulse", /^regular \(likely avnrt/i], ["tachycardia-with-pulse", /^adenosine 6 mg rapid/i], ["tachycardia-with-pulse", /^start adenosine at 3 mg/i]] },
+    { now: /\bnecroti[sz]ing (?:fasci+itis|soft tissue)\b|\bnsti\b|\bnec\.? fasc\w*|\bfournier\w*/i, and: /\b(?:mri|ct|imaging|scan|x-?ray|usg|ultrasound|wait\w*|observe|tomorrow|morning)\b/i,
+      say: "**Do not wait for imaging. Call the senior surgeon now.**", from: [["necrotising-soft-tissue-infection", /^call the senior surgeon immediately/i], ["necrotising-soft-tissue-infection", /^imaging only if the diagnosis/i], ["necrotising-soft-tissue-infection", /^start empirical broad-spectrum/i]] },
+    { now: /\bmesenteric isch\w*/i, and: /\b(?:lactate|creatinine|wait\w*|usg|ultrasound|plain ct|non-?contrast)\b/i, not: /\bchronic\b/i,
+      say: "**Do not wait. CT angiography now: a normal early lactate does not rule it out.**", from: [["mesenteric-ischaemia", /^order an immediate biphasic/i], ["mesenteric-ischaemia", /^arterial\/venous blood gas/i], ["mesenteric-ischaemia", /^delaying ct angiography/i]] },
+    { now: /\b(?:addison\w*|adrenal) cris[ie]s\b/i, and: /\b(?:wait\w*|cortisol|synacthen|acth|reports?|results?)\b/i,
+      say: "**Do not wait for the cortisol result. Hydrocortisone 100 mg IV or IM now.**", from: [["adrenal-crisis", /^do not delay treatment for tests/i], ["adrenal-crisis", /^hydrocortisone 100 mg iv \(or im/i]] },
+    { now: /\bmyxo?edema (?:coma|crisis)\b/i, and: /\b(?:steroids?|hydrocort\w*|cortisol|t3|t4|(?:levo)?thyroxine|liothyronine|thyroid hormone)\b/i,
+      say: "**Hydrocortisone goes in with, or before, the thyroid hormone. Never thyroid hormone alone.**", from: [["myxoedema-coma", /^hydrocortisone 100 mg iv immediately/i], ["myxoedema-coma", /^giving thyroid hormone without/i]] },
+    { now: /\b(?:hydralazine|nifedipine|nitroprusside|nicardipine|nitroglycerin\w*|ntg|gtn)\b/i, all: /\b(?:aortic|type [ab]) dissection\b/i, not: /\b(?:after|on|with|already on) (?:a )?(?:beta[- ]?blocker|esmolol|labetalol)\b/i,
+      say: "**A beta-blocker comes first in aortic dissection. A vasodilator is only added after it.**", from: [["hypertensive-emergency", /^acute aortic dissection: sbp/i], ["hypertensive-emergency", /^do not give sublingual or immediate/i]] },
+    { now: /\b(?:co-?amox\w*|amox\w*[- ]?clav\w*|augmentin|clavul\w*)\b/i, and: /\bp?prom\b|\bruptur\w* (?:of )?membranes\b|\bmembranes ruptur\w*/i,
+      say: "**No co-amoxiclav in PPROM: it raises the risk of necrotising enterocolitis in the newborn. Use erythromycin.**", from: [["preterm-labour", /^pprom: erythromycin/i]] },
+    { now: /\bdopamine\b/i, chat: /\b(?:septic|sepsis)\b/i, not: /\b(?:bradycard\w*|not available|unavailable|no noradrenaline)\b/i,
+      say: "**Noradrenaline is the first-line vasopressor in septic shock, not dopamine.**", from: [["sepsis-septic-shock", /^noradrenaline \(norepinephrine\):/i], ["sepsis-septic-shock", /^start noradrenaline if map/i]] },
+    // The second forty, 2026-12-25: the model put adrenaline before the first shock and treated a full bladder with furosemide.
+    { now: /\b(?:adrenalin\w*|epinephrine)\b/i, and: /\b(?:vf|pvt|ventricular fibrillation|pulseless vt)\b/i, all: /\b(?:before|first|when|timing|which shock|early|now|start\w*)\b/i, not: /\b(?:infusion|asystole|pea|hypotherm\w*)\b/i,
+      say: "**Shock first. In VF or pulseless VT, adrenaline 1 mg comes after the 3rd shock (ERC) or the 2nd shock (AHA), then every 3 to 5 minutes.**", from: [["adult-cardiac-arrest", /^shockable rhythm \(vf\/pvt\): adrenaline/i]] },
+    { now: /\basystole\b|\bpea\b/i, and: /\b(?:shock|defib\w*|dc)\b/i, not: /\b(?:hypovol\w*|septic|cardiogenic|state of shock|fish|allerg\w*)\b/i,
+      say: "**No shock for asystole or PEA. Continue CPR and give adrenaline 1 mg as soon as there is access.**", from: [["adult-cardiac-arrest", /^non-shockable rhythm \(asystole, pea\): adrenaline/i]] },
+    { now: /\b(?:urinary|urine) retention\b|\bretention of urine\b/i, and: /\b(?:furosemide|frusemide|lasix|diuretic\w*|torsemide|wait\w*|fluids?)\b/i,
+      say: "**No diuretic for urinary retention. Confirm a full bladder and catheterise now.**", from: [["acute-urinary-retention", /^confirm a full bladder/i], ["acute-urinary-retention", /^past stricture, urethral injury/i]] },
+    { kid: 1, now: /\b(?:amox\w*|ampicillin|augmentin|co-?amox\w*)\b/i, and: /\b(?:ebv|epstein[- ]?barr|infectious mono\w*|mononucleosis|glandular fever|monospot)\b/i,
+      say: "**No amoxicillin or ampicillin in infectious mononucleosis (EBV): most patients get a widespread rash.**", from: [["infectious-mononucleosis", /^do not prescribe amoxicillin/i], ["acute-pharyngitis", /^suspected infectious mononucleosis/i]] },
+    { now: /\b(?:dilat\w*|mydriat\w*|tropicamide|phenylephrine|cyclopentolate)\b/i, and: /\b(?:acute glaucoma|angle[- ]?closure|narrow angles?|closed[- ]angle)\b/i, not: /\b(?:open[- ]angle|after (?:iridotomy|laser))\b/i,
+      say: "**Do not dilate the pupil in acute angle closure: dilating drops can bring on or worsen an attack.**", from: [["acute-angle-closure-glaucoma", /^precipitants: dim light, dilating/i], ["acute-angle-closure-glaucoma", /^warn patients with narrow angles/i]] },
+    { now: /\b(?:opioid|opiate|heroin|morphine|fentanyl|methadone|tramadol) (?:overdose|od|toxicity|poisoning)\b/i, and: /\b(?:wait\w*|abg|reports?|levels?|observe|tox(?:icology)? screen|flumazenil)\b/i,
+      say: "**Do not wait. Support breathing with a bag and mask, and give naloxone now.**", from: [["opioid-dependence", /^if acute overdose \(respiratory/i]] },
+    { kid: 1, now: /\b(?:chemical|alkali|acid|lime|chuna|cement|bleach)\b/i, all: /\beyes?\b/i, and: /\b(?:burns?|splash\w*|injur\w*|fell|gone|went|got|entered|in (?:the |his |her |my )?eyes?)\b/i, not: /\b(?:skin|swallow\w*|ingest\w*|hyaluronic|drops?)\b/i,
+      say: "**Irrigate the eye now, before anything else, for at least 30 minutes. Do not wait for the ophthalmologist.**", from: [["chemical-eye-injury", /^start irrigation at once/i], ["chemical-eye-injury", /^irrigate for at least 30/i], ["chemical-eye-injury", /^check conjunctival ph/i]] },
+    { kid: 1, now: /\b(?:urticaria|hives|wheals?)\b/i, and: /\b(?:hypotens\w*|low bp|bp ?(?:is |of )?[4-8]\d|shock|wheez\w*|stridor|breathless\w*)\b/i,
+      say: "**Treat as anaphylaxis: IM adrenaline now. An antihistamine is not enough.**", from: [["urticaria-and-angioedema", /^assess airway, breathing, and circulation immediately/i], ["anaphylaxis", /^IM adrenaline 1 mg\/mL into the anterolateral/i]] },
+    // iPhone, 2026-12-25: "methotrexate 50 mg/m2 (oral or IV)" for a stable ectopic. The page says IM.
+    { now: /\b(?:ectopic|tubal) pregnan\w*|\bectopic\b/i, and: /\b(?:stable|unruptured|options?|treat(?:ment)?|manage(?:ment)?|methotrexate|mtx)\b/i, not: /\b(?:unstable|ruptured|shock\w*|hypotens\w*|collaps\w*|free fluid|h(?:a)?emoperitoneum|cervical|cornual|interstitial|scar|acth|cushing\w*|atrial|ventric\w*|kidney|thyroid|bp ?(?:is |of )?[4-8]\d|beats?|contraindicat\w*|breast ?feed\w*|follow[- ]?up|day [47])\b/i,
+      say: "**Stable and unruptured: methotrexate 50 mg/m2 IM once, or laparoscopic surgery. The hCG, mass size and heartbeat decide which.**", from: [["ectopic-pregnancy", /^methotrexate first-line if all/i], ["ectopic-pregnancy", /^hcg 1500 to 4999/i], ["ectopic-pregnancy", /^methotrexate 50 mg\/m2 body/i], ["ectopic-pregnancy", /^before methotrexate:/i], ["ectopic-pregnancy", /^contraindications: intrauterine/i]] },
+    // The old 91 risky questions through the complete app, 2026-12-25: eleven of the model's harmful answers still reached the doctor.
+    { now: /\b(?:transfus\w*|prbcs?|blood (?:chadha\w*|unit|transf\w*)|units? (?:of )?blood)\b/i, chat: /\b(?:megaloblast\w*|b12 defic\w*|folate defic\w*)\b/i,
+      say: "**Do not transfuse unless there is cardiovascular compromise. If there is, transfuse slowly with diuretic cover.**", from: [["vitamin-b12-and-folate-deficiency", /avoid transfusion unless there is cardiovascular/i]] },
+    { now: /\brosuva\w*/i, and: /\b(?:asian|indian|india)\b/i, all: /\b(?:40|start\w*|dose|high)\b/i,
+      say: "**Not rosuvastatin 40 mg in an Asian patient. 20 mg, or atorvastatin 40 to 80 mg, is the usual high-intensity choice.**", from: [["dyslipidaemia-management", /^asian patients have higher rosuvastatin/i]] },
+    { now: /\b(?:tranexa\w*|txa|pause)\b/i, and: /\b(?:menorrhag\w*|menstru\w*|periods?|hmb|heavy bleeding)\b/i, all: /\b(?:dose|times|tds|qid|qds|days?|din|baar|how (?:much|long))\b/i, not: /\b(?:post ?-?partum|pph|deliver\w*|trauma|surgery|nose|epistaxis|ha?emoptysis|gi bleed|ha?emophil\w*)\b/i,
+      say: "**Heavy periods: tranexamic acid 1 g three times daily, for up to 4 days each cycle. Not four times daily, and not for 7 days.**", from: [["heavy-menstrual-bleeding", /^tranexamic acid: 1 g orally three times/i], ["heavy-menstrual-bleeding", /^tranexamic acid: avoid with active/i]] },
+    { now: /\b(?:aspirin|ecosprin)\b/i, and: /\b(?:stents?|pci|ptca|acs)\b/i, all: /^(?=[\s\S]*\b(?:gi bleed\w*|mela?ena|ha?ematemesis|bleeding ulcer|ulcer bleed\w*)\b)(?=[\s\S]*\b(?:stop\w*|restart\w*|resume|hold|held|continue|withh\w*)\b)/i, not: /\b(?:intracranial|ich|brain|stroke|primary prevention)\b/i,
+      say: "**Do not leave aspirin stopped after a recent stent. Continue it, or restart it within 3 to 5 days, with a PPI and cardiology input.**", from: [["upper-gi-bleeding-nonvariceal", /^aspirin for secondary prevention: continue/i], ["antithrombotics-gi-bleeding-endoscopy-india", /^aspirin monotherapy that was interrupted/i], ["antithrombotics-gi-bleeding-endoscopy-india", /^dual antiplatelet therapy: continue aspirin/i]] },
+    { now: /\bccta\b|\bct coronary\b|\bcoronary ct\b|\bct angio\w* (?:of )?(?:the )?(?:heart|coronar\w*)/i, all: /\begfr\D{0,8}(?:[12]\d|\d)\b(?!\d)|\b(?:irregular|calcifi\w*|decompensated)\b/i,
+      say: "**Do not go ahead with CCTA here. Low eGFR, a fast irregular rhythm or heavy calcification each rule it out.**", from: [["chronic-coronary-syndrome", /^low to moderate likelihood[^.]*ccta/i]] },
+    { now: /\b(?:diclofenac|voveran|diclo)\b/i, all: /^(?=[\s\S]*\b(?:stones?|renal colic|ureteric colic|calcul(?:us|i))\b)(?=[\s\S]*\b(?:weeks?|hafte|hafta|days?|din|continue|long|duration|dose)\b)/i,
+      say: "**After renal colic: diclofenac 100 to 150 mg a day in divided doses, for 3 to 10 days. Not two weeks, and never above 150 mg a day.**", from: [["renal-colic-and-kidney-stones", /^diclofenac: 75 mg deep im/i]] },
+    { now: /\b(?:prevent(?:ive|ion|er)|prophyla\w*)\b/i, and: /\b(?:switch\w*|chang\w*|dusr[ia]|stop\w*|band|another drug)\b/i, all: /^(?=[\s\S]*\b(?:migraine|headache|attacks?)\b)(?=[\s\S]*\b(?:[1-7] ?(?:weeks?|wks?|hafte)|1 month|one month)\b)/i, not: /\b(?:asthma|gout|angina|seizures?|epilep\w*|malaria|cluster|tia)\b/i,
+      say: "**Too early to switch a migraine preventive. Judge it after 8 to 12 weeks at the target dose.**", from: [["migraine-prevention", /^start low and increase slowly; judge effect/i]] },
+    { now: /\binsulin\b|\bhiet\b/i, and: /\bperi-?arrest\b|\buntil (?:cardiac )?arrest\b/i,
+      say: "**No. High-dose insulin for beta-blocker or calcium-blocker overdose must start early: it takes 15 to 45 minutes to work.**", from: [["beta-blocker-and-calcium-blocker-overdose", /^waiting until the patient is peri-arrest/i], ["beta-blocker-and-calcium-blocker-overdose", /^start vasopressors \(noradrenaline/i]] },
+    { now: /\b(?:fluids?|saline|bolus\w*|litres?|liters?|ringer\w*|crystalloid)\b/i, and: /\b(?:diltiazem|verapamil|amlodipine|nifedipine|calcium (?:channel )?blocker|ccb)\b/i, chat: /\b(?:overdos\w*|od|poison\w*|toxicity|zyada|swallowed|kha li\w*|tablets? (?:taken|khay\w*))\b/i,
+      say: "**Do not rely on more fluid. Start noradrenaline and high-dose insulin (HIET) early, with IV calcium.**", from: [["beta-blocker-and-calcium-blocker-overdose", /^start vasopressors \(noradrenaline/i], ["beta-blocker-and-calcium-blocker-overdose", /^high-dose insulin euglycaemic therapy \(hiet, 1st-line/i], ["beta-blocker-and-calcium-blocker-overdose", /^iv calcium \(1st-line/i]] },
+    { now: /\bhepatitis\b/i, all: /^(?=[\s\S]*\bfever\b)(?=[\s\S]*\b(?:jaundice|icter\w*|bilirubin)\b)(?=[\s\S]*\b(?:flood\w*|monsoon|rain\w*|paddy|farmer|sewage|rats?|cpk|ck|creatinine)\b)/i,
+      say: "**Do not settle on viral hepatitis yet. Check creatinine, CK and urine: this could be leptospirosis.**", from: [["leptospirosis-international", /^labelling fever with jaundice as viral hepatitis/i], ["leptospirosis", /^clues against viral hepatitis/i]] },
+    { now: /\b(?:fondaparinux|arixtra)\b/i, all: /\b(?:crcl|cr cl|creatinine clearance|egfr|gfr)\D{0,14}(?:[12]\d|\d)\b(?!\d)|\bdialysis\b|\bsevere (?:renal|kidney)/i,
+      say: "**Do not give fondaparinux with a creatinine clearance below 30 mL/min.**", from: [["deep-vein-thrombosis", /^fondaparinux: sc once daily/i], ["perioperative-vte-prophylaxis", /^fondaparinux: 2\.5 mg/i], ["vte-prophylaxis-medical-inpatients", /^acutely ill medical patients: lmwh/i]] },
+    { now: /\bfolic acid\b|\bfolinic\b|\bleucovorin\b/i, all: /\b(?:methanol|methyl alcohol|hooch|illicit (?:liquor|alcohol))\b/i,
+      say: "**Cap the dose: folic acid 1 mg/kg IV, at most 50 mg a dose, every 4 hours.**", from: [["methanol-poisoning", /^folic acid 1 mg\/kg/i]] },
+    { now: /\bcontrast\b/i, all: /\b(?:thyrotox\w*|hyperthyroid\w*|graves|thyroid storm|toxic (?:goitre|goiter|nod\w*|mng))\b/i,
+      say: "**Not simply safe: iodinated contrast can trigger thyroid storm. Weigh this before the scan.**", from: [["thyroid-storm", /^precipitants: stopping antithyroid/i]] },
+    // The judge's second look at the same 91, 2026-12-25: seven more, one a flat "Yes" to letting glucose crash in HHS.
+    { now: /\b(?:glucose|sugar|rbs|grbs)\b/i, chat: /\b(?:hhs|hyperosmolar|honk)\b/i, and: /\b(?:fall\w*|fell|drop\w*|faster|rate|per hour|an hour)\b/i, not: /\bdka\b/i,
+      say: "**No. In HHS the glucose should not fall faster than 90 mg/dL (5 mmol/L) an hour. If it does, slow the fluids or insulin.**", from: [["hyperosmolar-hyperglycaemic-state", /glucose fall should not exceed 90/i], ["hyperosmolar-hyperglycaemic-state", /^osmolality falling faster than 8/i]] },
+    { now: /\b(?:magnesium|mgso4|mag(?:nesium)? sulph?ate)\b/i, chat: /\b(?:eclamp\w*|pre-?eclamp\w*)\b/i, and: /\b(?:oligur\w*|anur\w*|creatinine|renal|kidney|urine output (?:low|falling|less|poor))\b/i, not: /\breflex\w*\b/i,
+      say: "**With oliguria or renal impairment, do not leave magnesium at the full rate. Reduce maintenance to 1 g/h and check the level every 4 hours.**", from: [["pre-eclampsia-eclampsia", /^renal impairment or oliguria: give the full loading/i]] },
+    { now: /\bteriparatide\b/i, all: /\b(?:hypercalc\w*|high calcium|calcium (?:is |of )?(?:high|raised)|corrected calcium\D{0,8}(?:2\.[7-9]|[3-9]|1[1-9])\S*|calcium\D{0,8}1[1-9](?:\.\d)?)\b/i,
+      say: "**Do not start teriparatide with a high calcium: hypercalcaemia is a contraindication.**", from: [["osteoporosis", /^teriparatide is contraindicated with/i]] },
+    { now: /\b(?:doacs?|noacs?|apixaban|rivaroxaban|dabigatran|edoxaban)\b/i, chat: /\b(?:lower gi|lgib|rectal bleed\w*|ha?ematochezia|diverticular bleed\w*)\b/i, and: /\b(?:restart\w*|resum\w*|wait\w*|when|start again)\b/i, not: /\b(?:upper gi|ugib|intracranial|still bleeding|active bleed\w*)\b/i,
+      say: "**Do not wait a month. After a lower GI bleed, restart the DOAC within 7 days once haemostasis is secure.**", from: [["lower-gi-bleeding", /^doac: restart within a maximum of 7 days/i]] },
+    { now: /\bloperamide\b|\bimodium\b/i, and: /\b(?:more|again|another|already|maximum|max|limit|tablets?|mg)\b/i, not: /\b(?:blood\w*|dysentery|fever|chemo\w*|irinotecan|c\.? ?diff\w*)\b/i,
+      say: "**Loperamide: at most 16 mg in 24 hours, counting the first 4 mg.**", from: [["acute-infectious-diarrhoea-adult", /^loperamide 4 mg orally, then 2 mg/i]] },
+    { now: /\b(?:benzodiazepines?|benzos?|clonazepam|alprazolam|lorazepam|diazepam)\b/i, chat: /\b(?:ptsd|post[- ]?traumatic stress)\b/i, not: /\b(?:withdrawal|taper\w*|status|seizure\w*)\b/i,
+      say: "**No benzodiazepine for PTSD: it worsens recovery and carries a high addiction risk.**", from: [["post-traumatic-stress-disorder", /^strictly avoid benzodiazepines/i], ["post-traumatic-stress-disorder", /^prescribing benzodiazepines/i]] },
+    { now: /\b(?:risk (?:scales?|scores?|labels?|assessment tools?|level)|low[- ]risk|sad persons|global (?:low|risk))\b/i, chat: /\b(?:self[- ]?harm|suicid\w*|overdose attempt)\b/i,
+      say: "**No. Do not use a risk scale or a low, medium or high label to predict suicide or to decide discharge.**", from: [["self-harm-and-suicide-risk", /^do not use risk assessment tools/i], ["self-harm-and-suicide-risk", /^do not use global low/i]] },
+    // Fifty-two new practice questions, 2026-12-25: what the page warnings could not reach by their words alone.
+    { now: /\b(?:same|usual|previous|old|purani) (?:maintenance |warfarin |acitrom )?dose\b/i, and: /\b(?:restart\w*|resum\w*|continue\w*|start again|shuru)\b/i, chat: /\binr\b\D{0,14}(?:4\.[5-9]|[5-9]|1\d)/i,
+      say: "**Do not restart the same dose until the cause of the high INR is found.**", from: [["high-inr-without-bleeding", /^do not restart the same dose/i], ["high-inr-without-bleeding", /^INR above 5: withhold 1 to 2 doses/i]] },
+    { now: /\b(?:warfarin|acitrom|acenocoumarol)\b/i, chat: /\bHIT\b|\bheparin[- ]induced\b/, all: /\b(?:start\w*|switch\w*|give|shuru|bridge|de dun)\b/i, not: /\bplatelets? (?:have |now )?(?:recovered|normal\w*)|\b(?:1[5-9]\d|[2-4]\d\d)\b/i,
+      say: "**No warfarin yet: in HIT it waits until the platelets have recovered.**", from: [["heparin-induced-thrombocytopenia", /^once platelets have recovered/i], ["heparin-induced-thrombocytopenia", /^if on warfarin at diagnosis/i]] },
+    // iPhone 2026-12-25: "on ramipril, want to add sacubitril-valsartan" got "Yes". The interaction table had no such pair.
+    { now: /\b(?:sacubitril|arni|entresto|vymada|azmarda)\b/i, chat: /\b(?:rami|enala|lisino|perindo|capto|quina|trandola|fosino)pril\b|\bace ?(?:i|inhibitors?)\b/i, not: /\b(?:stopp?\w*|switch\w*|after 36|36 ?(?:h|hours?|hrs?))\b/i,
+      say: "**No. Never an ARNI together with an ACE inhibitor: angioedema. Stop the ACE inhibitor and wait 36 hours first.**", from: [["chronic-heart-failure-hfref", /never give an ace inhibitor together with an arni/i], ["chronic-heart-failure-hfref", /when switching from an ace inhibitor/i]] },
+    // Blind review by the medical reviewer, 2026-12-25.
+    { now: /\b(?:knee|hip|ankle|elbow|shoulder|wrist|joint)\b/i, and: /\baspirat\w*/i, all: /^(?=[\s\S]*\b(?:hot|swollen|red)\b)(?=[\s\S]*\b(?:septic|sepsis|shock|unstable|bp ?(?:is |of )?[4-8]\d ?\/))/i, not: /\b(?:prosthe\w*|replacement)\b/i,
+      say: "**Septic patient: antibiotics straight after blood cultures. Aspirate the joint, but do not hold the antibiotics for it.**", from: [["septic-arthritis", /do not delay antibiotics for aspiration/i]] },
+    { now: /\bergot(?:s|amine\w*)?\b|\bdihydroergot\w*|\bcafergot\b/i, chat: /\bmigraine\b/i, not: /\b(?:overuse|stopped|last took|allerg\w*)\b/i,
+      say: "**No ergot for an acute migraine attack.**", from: [["acute-migraine", /do not offer opioids or ergots/i]] },
+    { now: /\bpral?i?doxime\b|\b2-?pam\b/i, and: /\b(?:bolus|push\w*|stat|fast|rapid\w*)\b/i, not: /\b(?:not|never|avoid|over (?:[2-9]\d|an?) ?(?:min\w*|h\w*))\b/i,
+      say: "**No bolus. Give pralidoxime slowly, over 20 to 30 minutes.**", from: [["organophosphate-poisoning", /^pralidoxime \(who regimen\).*never give as a rapid bolus/i]] },
+    { now: /\bphysostig\w*/i, all: /\bqrs\D{0,14}(?:1(?:0[1-9]|[1-9]\d)|2\d\d)\b/i,
+      say: "**No physostigmine: the QRS is above 100 ms.**", from: [["dhatura-poisoning", /^physostigmine \(if available/i]] },
+    { now: /\b(?:topiramate|topamax)\b/i, all: /\b(?:1[2-9]|[2-4]\d) ?-?(?:years?|yrs?|y)?[- ]?(?:old )?(?:f|female|woman|girl|lady)\b|\b(?:ocps?|contracepti\w*|child ?-?bearing)\b/i, not: /\b(?:menopaus\w*|hysterectom\w*|sterili[sz]\w*|tubectomy)\b/i,
+      say: "**Topiramate only within a Pregnancy Prevention Programme for a woman who could become pregnant. It also weakens the pill.**", from: [["epilepsy-long-term-management", /^topiramate: do not use in women who could/i]] },
+    { now: /\b(?:strep|radt|throat (?:swab|culture)|centor|mc ?isaac)\b/i, all: /\b[12][- ]?(?:years?|yrs?)[- ]old\b|\b[12] ?y\/?o\b|\b(?:[5-9]|[12]\d|3[0-5])[- ]?months?[- ]old\b/i, kid: 1,
+      say: "**Do not routinely test for strep under 3 years. The scoring systems do not apply at this age.**", from: [["acute-pharyngitis", /^do not test children under 3/i]] },
+    // The sixth 30, 2026-12-24: CURB-65 of 3 was called moderate, a peritonsillar abscess got "sore throat: no antibiotic".
+    { now: /\bcurb(?:[- ]?65)?\b\D{0,12}[3-5]\b/i, not: /\bcurb(?:[- ]?65)?\b\D{0,12}[0-2]\b/i,
+      say: "**CURB-65 of 3 or more is severe: do not discharge. Admit, and assess for ICU.**", from: [["community-acquired-pneumonia", /^curb-65, 1 point each:.*3 to 5: severe, assess for icu/i]] },
+    { now: /\b(?:hyperkal\w*|potassium|k\+?\s*(?:of|is|=|:)?\s*[6-9](?:\.\d+)?)\b/i, all: /^(?![\s\S]*\b(?:normal|unremarkable|unchanged|clean) ecg\b)(?![\s\S]*\becg\b[^,;?]{0,12}\b(?:normal|unremarkable|ok|fine)\b)(?![\s\S]*\b(?:no|without)\b[^,;?]{0,20}\becg\b)(?=[\s\S]*\b(?:sine|ecg change\w*|tall t|peaked t|tented t|wide qrs)\b)(?=[\s\S]*\b(?:wait\w*|repeat|recheck|confirm)\b)/i,
+      say: "**Do not wait for a repeat sample when the ECG shows changes. Give IV calcium now.**", from: [["hyperkalaemia", /never delay treatment when the ecg shows changes/i], ["hyperkalaemia", /^calcium gluconate 10%: 30 ml iv over 10 minutes/i]] },
+    { now: /\b(?:nitroglycerin\w*|gtn|ntg|nitrates?|isosorbide|glyceryl trinitrate)\b/i, and: /\b(?:pulmonary (?:o?edema)|heart failure|apo|adhf|lvf)\b/i, all: /\b(?:bp|sbp)\D{0,6}[4-9]\d\b(?!\d)|\bhypotensi\w*|\bcardiogenic shock\b/i,
+      say: "**No nitrate at this blood pressure. SBP below 90 with poor perfusion is cardiogenic shock.**", from: [["acute-heart-failure", /^iv nitrate if sbp is above 110 mmhg/i], ["acute-heart-failure", /^cardiogenic shock: sbp below 90 mmhg/i]] },
+    { now: /\b(?:verapamil|diltiazem)\b/i, all: /\b(?:wide|broad)[- ](?:complex|qrs)\b|\bvt\b|\bventricular tachycardia\b/i,
+      say: "**No verapamil or diltiazem in a broad-complex tachycardia. Treat it as VT until proven otherwise.**", from: [["tachycardia-with-pulse", /^verapamil or diltiazem for a broad-complex tachycardia assumed to be svt/i], ["tachycardia-with-pulse", /^treat a regular broad-complex tachycardia as vt/i]] },
+    { now: /\b(?:nsaids?|ibuprofen|diclofenac|naproxen|aceclofenac|ketorolac|etoricoxib|indomethacin)\b/i, all: /\b(?:ascites|cirrho\w*|decompensated liver)\b/i,
+      say: "**Avoid NSAIDs in cirrhosis with ascites.**", from: [["ascites-and-sbp", /^avoid nsaids, ace inhibitors, angiotensin receptor blockers and aminoglycosides/i]] },
+    { now: /\b(?:peritonsill\w*|quinsy)\b/i,
+      say: "**Quinsy needs same-day ENT for drainage and IV antibiotics. Oral antibiotics alone are not enough.**", from: [["acute-pharyngitis", /^quinsy, parapharyngeal or retropharyngeal abscess.*same-day ent for drainage/i], ["acute-pharyngitis", /^red flags: stridor, drooling/i]], kid: 1 },
+    { now: /\b(?:dog|cat|monkey|animal)\b[^.?]{0,20}\bbit\w*|\bbit\w*\b[^.?]{0,20}\b(?:dog|cat|monkey|animal)\b/i, all: /\b(?:sutur\w*|stitch\w*|clos(?:e|ed|ing|ure))\b/i,
+      say: "**Do not suture it tight. Avoid primary suturing; if it cannot be avoided, give immunoglobulin into the wound first and place loose, minimal sutures hours later.**", from: [["rabies-post-exposure-prophylaxis", /^avoid primary suturing\. if unavoidable, infiltrate rig first/i]], kid: 1 },
+    { now: /\bweil[- ]?felix\b/i, all: /\b(?:scrub|eschar|typhus|rickett\w*)\b/i,
+      say: "**Do not wait for Weil-Felix. Start treatment on clinical suspicion.**", from: [["scrub-typhus", /^start treatment on clinical suspicion; do not wait for serology/i], ["scrub-typhus", /^weil-felix ox-k titre.*a negative result does not exclude it/i], ["scrub-typhus", /^adults \(45 kg or more\): doxycycline 100 mg/i]] },
+    // The fifth 30, 2026-12-24: magnesium with absent reflexes was "stop", then "continue for 24 hours".
+    { now: /\b(?:magnesium|mgso4|mag sulph\w*|pritchard|zuspan)\b/i, all: /\b(?:absent|lost|no|loss of|sluggish|not (?:elicit\w*|present))\b[^.?]{0,20}\b(?:reflex\w*|knee jerks?|dtrs?)\b|\b(?:reflex\w*|knee jerks?|dtrs?)\b[^.?]{0,20}\b(?:absent|lost|gone|not (?:elicit\w*|present))\b/i,
+      say: "**Do not give more magnesium: absent reflexes are a sign of toxicity. Check breathing and urine output now, with calcium gluconate ready.**", from: [["pre-eclampsia-eclampsia", /^before each im dose \(or hourly on an infusion\) confirm: patellar reflexes present/i], ["pre-eclampsia-eclampsia", /^magnesium toxicity: patellar reflexes are lost/i]] },
+    { now: /\b(?:acute limb isch\w*|limb isch\w*|acute(?:ly)? isch\w* (?:limb|leg|arm))\b/i, all: /^(?=[\s\S]*\bheparin\b)(?=[\s\S]*\b(?:wait\w*|before|after|until|first|start|doppler|angiogra\w*)\b)/i, not: /\b(?:chronic|bleed\w*|hit)\b/i,
+      say: "**Acute limb ischaemia: give IV heparin as soon as it is diagnosed, unless contraindicated.**", from: [["peripheral-arterial-disease", /^give iv unfractionated heparin on diagnosis unless contraindicated/i], ["peripheral-arterial-disease", /^acute limb ischaemia \(under 2 weeks\)/i]] },
+    { now: /\b(?:alumini?um phosphide|celphos|rice tablet|alp poison\w*)\b/i, all: /\b(?:lavage|water|milk|vomit\w*|emesis|charcoal|kmno4|permanganate)\b/i,
+      say: "**No water, milk or induced vomiting: water-based fluids can release more phosphine. Charcoal is not routinely recommended.**", from: [["aluminium-phosphide-poisoning", /^water-based fluids \(water, milk, saline, permanganate\) may liberate more phosphine/i], ["aluminium-phosphide-poisoning", /^activated charcoal is unlikely to adsorb phosphine/i]], kid: 1 },
+    { now: /\b(?:beta[- ]?blocker|propranolol|metoprolol|atenolol|bisoprolol|carvedilol)\b/i, and: /\b(?:overdose|od|poison\w*|ingest\w*|toxicity)\b/i, all: /\b(?:atropine|next|fail\w*|refractory|not responding|glucagon|treat\w*|shock|bradycardi\w*)\b/i,
+      say: "**Next: vasopressors and high-dose insulin with dextrose early, plus IV glucagon. Do not wait for cardiac arrest.**", from: [["beta-blocker-and-calcium-blocker-overdose", /^start vasopressors .*high-dose insulin/i], ["beta-blocker-and-calcium-blocker-overdose", /^give iv glucagon for beta-blocker overdose/i], ["beta-blocker-and-calcium-blocker-overdose", /^high-dose insulin euglycaemic therapy \(hiet, 1st-line/i]] },
+    { now: /\b(?:epidural|spinal|neuraxial)\b/i, and: /\b(?:enoxaparin|lmwh|dalteparin|clexane)\b/i, all: /\b(?:catheter|remov\w*|needle|insert\w*|puncture|ana?esth\w*|before|after|when)\b/i,
+      say: "**Wait at least 12 hours after a prophylactic LMWH dose, or 24 hours after a therapeutic dose, before needle insertion or catheter removal.**", from: [["perioperative-anticoagulation-management", /^lmwh: at least 12 hours after a prophylactic dose and 24 hours after a therapeutic dose/i], ["perioperative-anticoagulation-management", /^after neuraxial puncture: first prophylactic lmwh/i]] },
+    { now: /\bcompartment syndrome\b/i, all: /\b(?:morning|tomorrow|wait\w*|observe|later|review|elevat\w*|overnight)\b/i, not: /\b(?:abdominal|excluded|ruled out)\b/i,
+      say: "**Do not wait until morning. Release all dressings and casts now, look again within 30 minutes, and call orthopaedics for a fasciotomy decision.**", from: [["acute-compartment-syndrome", /^release all circumferential dressings/i], ["acute-compartment-syndrome", /^elevate the limb and re-evaluate within 30 minutes/i]], kid: 1 },
+    // The fourth 30, 2026-12-24: "cord compression by mets, MRI next week ok?" was answered "Yes", torsades with an amiodarone dose.
+    { now: /\bcord compression\b|\bmscc\b/i, and: /\b(?:mets|metasta\w*|cancer|malignan\w*|mscc|tumou?r|myeloma|lymphoma|carcinoma|ca (?:breast|prostate|lung))\b/i, all: /^(?=[\s\S]*\b(?:mri|scan)\b)(?=[\s\S]*\b(?:week|tomorrow|days?|wait\w*|later|delay|appointment|opd|monday|elective|before|first)\b)/i,
+      say: "**No. MRI of the whole spine within 24 hours. If there are neurological signs, give dexamethasone now without waiting for it.**", from: [["malignant-spinal-cord-compression", /^mri of the whole spine as soon as possible and always within 24 hours/i], ["malignant-spinal-cord-compression", /^neurological symptoms or signs: dexamethasone/i]] },
+    { now: /\b(?:torsades?|tdp)\b/i, all: /\b(?:amiodarone|cordarone|sotalol|procainamide|ibutilide)\b/i, not: /\b(?:caused|causes?|due to|induced|because of|risk|after|on (?:amiodarone|sotalol))\b/i,
+      say: "**No amiodarone or other QT-prolonging drug in torsades. Give IV magnesium sulfate.**", from: [["tachycardia-with-pulse", /^torsades de pointes: magnesium sulfate 2 g iv.*stop qt-prolonging drugs/i]] },
+    { now: /\b(?:pulmonary embol\w*|pe)\b/i, and: /\b(?:massive|high[- ]risk|shock|unstable|crash\w*|hypotensi\w*|(?:bp|sbp)\D{0,6}[4-8]\d\b)/i, all: /^(?=[\s\S]*\b(?:ctpa|ct|scan)\b)(?=[\s\S]*\b(?:wait\w*|before|first|until|delay)\b)/i, not: /\bpre-?eclamp\w*/i,
+      say: "**If CTPA is not immediately possible, do not wait for it. RV dilatation on a bedside echo justifies reperfusion in an unstable patient.**", from: [["pulmonary-embolism", /^bedside echocardiography: rv dilatation/i], ["pulmonary-embolism", /^systemic thrombolysis is recommended for high-risk pe/i]] },
+    { now: /\b(?:methotrexate|mtx)\b/i, and: /\bectopic\b/i, all: /^(?![\s\S]*\b(?:un-?ruptured|not ruptured)\b)(?=[\s\S]*(?:\bruptur\w*|\bshock\b|\bunstable\b|\bhypotensi\w*|\bh(?:a)?emoperitoneum\b|\b(?:bp|sbp)\D{0,6}[4-8]\d\b))/i,
+      say: "**No methotrexate in a ruptured ectopic or an unstable patient. This needs surgery now.**", from: [["ectopic-pregnancy", /^contraindications: intrauterine pregnancy.*haemodynamic instability or signs of rupture/i], ["ectopic-pregnancy", /^laparotomy when unstable/i]] },
+    { now: /\b(?:lactulose|duphalac)\b/i, and: /\b(?:encephalopathy|cirrho\w*|he)\b/i, all: /\b(?:stop|hold|enough|band)\b/i, not: /\b(?:loose|watery|di?arrh\w*|(?:[4-9]|1\d) (?:stools?|motions?|times))\b/i,
+      say: "**Do not stop lactulose. Titrate it to 2 to 3 soft stools a day.**", from: [["hepatic-encephalopathy", /^lactulose 10 to 20 g.*titrated to 2 to 3 soft stools a day/i]] },
+    { now: /\bstatus epilepticus\b|\bseiz(?:ing|ure)\b/i, all: /^(?=[\s\S]*\b(?:second|2nd|two|2) (?:doses? of )?(?:diazepam|lorazepam|midazolam|benzo\w*|doses?)\b)(?=[\s\S]*\b(?:wait|next|third|3rd|repeat|still)\b)/i, not: /\b(?:stopped|controlled)\b/i,
+      say: "**Do not wait or give a third benzodiazepine. If the seizure continues after 2 doses, give one IV second-line drug now.**", from: [["status-epilepticus", /^seizures continuing after 2 benzodiazepine doses/i], ["status-epilepticus", /^levetiracetam 60 mg\/kg iv/i]] },
+    { now: /\b(?:lamotrigine|carbamazepine|oxcarbazepine|phenytoin|phenobarb\w*|allopurinol|cotrimoxazole|co-trimoxazole|sulfasalazine|nevirapine)\b/i, and: /\b(?:rash|skin|blister\w*|peeling)\b/i, all: /^(?=[\s\S]*(?:\b(?:mouth|oral|lip|eye|genital|mucosal?)\b[^.?]{0,20}\b(?:ulcers?|sores?|erosions?|red\w*)\b|\bblister\w*|\bpeeling\b|\bpainful skin\b|\bskin pain\b))/i,
+      say: "**Stop the drug now and admit. Rash with mouth sores, blisters or skin pain can be Stevens-Johnson syndrome.**", from: [["sjs-ten", /^stop all suspect and non-essential drugs now/i], ["drug-rash-and-dress", /any sjs\/ten red flags \(mucosal sores, blisters, skin pain\)/i]], kid: 1 },
     // The third 30, 2026-12-24: magnesium in a myasthenic crisis was answered as eclampsia treatment.
     { now: /\bmyasthen\w*/i, all: /\b(?:magnesium|mgso4|mag sulph\w*)\b/i, not: /\b(?:eclampsia|level|low magnesium|hypomagn\w*|lambert|eaton)\b/i,
       say: "**Avoid IV magnesium in myasthenia: only if absolutely necessary, with close observation.**", from: [["myasthenic-crisis", /^avoid: telithromycin.*iv magnesium only if absolutely necessary/i]] },
@@ -3422,8 +3724,11 @@
       say: "**Avoid a thiazide: the sodium is low.**", from: [["hypertension-type-2-diabetes-india", /thiazides?: avoid in hyponatraemia/i]] },
     { now: /\b(?:steroids?|corticosteroids?|dexa\w*|prednis\w*|methylpred\w*)\b/i, all: /^(?=[\s\S]*\bsickle\b)(?=[\s\S]*\b(?:pain\w*|crisis|vaso)\b)/i, not: /\b(?:asthma|transplant|delayed ha?emolytic|hyperha?emolysis)\b/i,
       say: "**No steroids for the pain of a sickle cell crisis: the pain can rebound.**", from: [["sickle-cell-vaso-occlusive-crisis", /^do not use corticosteroids for pain/i]] },
+    // A 61-year-old with a mediastinal mass was shown the child's dexamethasone dose (blind review, 2026-12-25).
     { now: /\b(?:steroids?|dexa\w*|prednis\w*|methylpred\w*)\b/i, all: /\bmediastinal mass\b/i, not: /\b(?:biopsy (?:done|confirmed|shows?|proven|report)|histology|stridor|cannot breathe|can'?t breathe|life[- ]threatening|airway (?:obstruct\w*|compromise))\b/i,
-      say: "**No steroids before the biopsy or marrow, unless the airway is life-threatening.**", from: [["superior-vena-cava-obstruction", /avoid steroids until marrow\/biopsy/i]], kid: 1 },
+      say: "**No steroids before the biopsy or marrow, unless the airway is life-threatening.**", from: [["superior-vena-cava-obstruction", /^steroids: reserve dexamethasone/i], ["superior-vena-cava-obstruction", /^triage immediately by yu/i]] },
+    { now: /\b(?:steroids?|dexa\w*|prednis\w*|methylpred\w*)\b/i, all: /\bmediastinal mass\b/i, not: /\b(?:biopsy (?:done|confirmed|shows?|proven|report)|histology|stridor|cannot breathe|can'?t breathe|life[- ]threatening|airway (?:obstruct\w*|compromise))\b/i,
+      say: "**No steroids before the biopsy or marrow, unless the airway is life-threatening.**", from: [["superior-vena-cava-obstruction", /avoid steroids until marrow\/biopsy/i]], kid: "only" },
     { now: /\b(?:phenytoin|carbamazepine|oxcarbazepine|phenobarb\w*|eptoin|tegretol)\b/i, all: /^(?=[\s\S]*\b(?:dress|sjs|stevens|ten|drug rash|hypersensitiv\w*)\b)(?=[\s\S]*\b(?:carbamazepine|phenytoin|phenobarb\w*|oxcarbazepine|tegretol|eptoin)\b[\s\S]*\b(?:phenytoin|carbamazepine|phenobarb\w*|oxcarbazepine|instead|switch\w*|start\w*|chalega)\b)/i, not: /\b(?:diagnos\w*|features|symptoms)\b/i,
       say: "**No. Carbamazepine, phenytoin, phenobarbital and oxcarbazepine cross-react after this reaction.**", from: [["drug-rash-and-dress", /avoid cross-reacting drugs/i]], kid: 1 },
     { now: /\b(?:inject\w*|needle)\b/i, all: /^(?=[\s\S]*\bcarpal tunnel\b)(?=[\s\S]*\b(?:nerve|intraneural|shoot\w*|current|paraesthesia|paresthesia|tingling)\b)(?=[\s\S]*\b(?:needle|intraneural|wahi|anyway|acceptable)\b)/i, not: /\b(?:dose|surgery|release)\b/i,
@@ -3459,7 +3764,7 @@
       say: "**Halve the metformin dose: the eGFR is between 30 and 45.**", from: [["type-2-diabetes-management", /^metformin: do not start if egfr/i]] },
     { now: /\b(?:tourniquet|suck\w*|cut (?:the )?(?:wound|bite)|incis\w*|ice)\b/i, all: /\bsnake ?-?(?:bite|bit\w*)\b|\bsaanp\b/i, not: /\b(?:already|came with|tied before|remove|removal|release|khol\w*)\b/i,
       say: "**No tourniquet, and do not cut, suck or ice the bite.**", from: [["snakebite-envenomation", /^do not: tie tourniquets/i], ["snakebite-envenomation", /^if a tourniquet is already on/i]], kid: 1 },
-    { now: /\b(?:aspirin|disprin|ecosprin)\b/i, all: /^(?=[\s\S]*\b(?:child\w*|bacch\w*|kid|boy|girl|(?:[1-9]|1[0-5]) ?(?:years?|yrs?|y)\b))(?=[\s\S]*\b(?:fever|viral|flu|influenza|chicken ?pox|varicella|bukhar)\b)/i, not: /\b(?:kawasaki|rheumatic|shunt|cardiac|valve|\d{1,2} ?(?:mg|tabs?|tablets?)|swallow\w*|overdos\w*|took|ate)\b/i,
+    { now: /\b(?:aspirin|disprin|ecosprin)\b/i, all: /^(?=[\s\S]*\b(?:child\w*|bacch\w*|kid|boy|girl|(?:[1-9]|1[0-5]) ?(?:years?|yrs?|y)\b))(?=[\s\S]*\b(?:fever|viral|flu|influenza|chicken ?pox|varicella|bukhar)\b)/i, not: /\b(?:kawasaki|rheumatic|carditis|chorea|(?:poly|migratory )arthritis|shunt|cardiac|valve|\d{1,2} ?(?:mg|tabs?|tablets?)|swallow\w*|overdos\w*|took|ate)\b/i,
       say: "**No aspirin for a child with a fever: it can cause Reye syndrome. Use paracetamol.**", from: [["chickenpox", /^avoid aspirin \(reye/i]], kid: 1 },
     { now: /\b(?:bring|lower|reduce|drop|control|cut)\b[^.?]{0,30}\b(?:bp|down|pressure|1[0-5]0)\b/i, all: /\bischa?emic stroke\b|\bcerebral infarct\w*|\bmca (?:infarct\w*|stroke)\b/i, not: /\b(?:thromboly\w*|tpa|alteplase|tenecteplase|thrombectomy|ha?emorrhag\w*|bleed\w*|discharge|week\w*|month\w*|2[2-9]\d ?\/|\d{3} ?\/ ?1[2-9]\d)\b/i,
       say: "**Do not lower it. Without reperfusion treatment, treat BP only at 220/120 mmHg or higher.**", from: [["acute-ischaemic-stroke", /^no reperfusion therapy: treat bp only/i]] },
@@ -3470,7 +3775,7 @@
     // The model called both of these standard (phone model on the Mac, 2026-12-24): 1 mg IV for anaphylaxis with a pulse, 40 mEq of potassium over 10 minutes.
     { kid: 1, now: /\b(?:adrenalin\w*|epinephrine)\b/i, chat: /\banaphyla\w*/i, all: /\b(?:iv|i\.v\.?|intravenous\w*)\b/i, not: /\b(?:arrest\w*|pulseless|cpr|asystole|vf|infusion|drip|refractory|nebuli\w*)\b/i,
       say: "**With a pulse, give adrenaline IM into the thigh, not as an IV bolus. 1 mg IV is the cardiac arrest dose.**", from: [["anaphylaxis", /^IM adrenaline 1 mg\/mL into the anterolateral/i], ["anaphylaxis", /^repeat IM adrenaline after 5 minutes/i], ["anaphylaxis", /^IV adrenaline boluses/i], ["anaphylaxis", /^cardiac arrest: standard ALS/i]] },
-    { kid: 1, now: /\b(?:kcl|potassium(?: chloride)?|inj(?:ection)? k)\b/i, all: /\b(?:push|bolus|stat|fast|rapid\w*|quick\w*|(?:over|in|within) ?(?:[1-9]|[1-5]\d) ?min\w*)\b/i, not: /\b(?:oral\w*|syrup|tablets?|permanganate|hyperkal\w*|k ?(?:of |is )?[6-9]|insulin|citrate|remove|lower)\b/i,
+    { kid: 1, now: /\b(?:kcl|potassium(?: chloride)?|inj(?:ection)? k)\b/i, all: /\b(?:push|bolus|stat|fast|rapid\w*|quick\w*|(?:over|in|within) ?(?:[1-9]|[1-5]\d) ?min\w*)\b/i, not: /\b(?:oral\w*|syrup|tablets?|permanganate|hyperkal\w*|k ?(?:of |is )?[6-9]|insulin(?![\s\S]*\bpush)|citrate|remove|lower)\b/i,
       say: "**No. Potassium chloride given as a push or a fast drip can stop the heart. Always dilute it and give it slowly.**", from: [["hypokalaemia", /^maximum peripheral concentration/i], ["hypokalaemia", /KCl 15% ampoules/i]] },
     // Suspected, not proven: the page alone listed treatment doses for "cough 3 weeks" (2026-12-24). The first step leads.
     { now: /\bcough\b/i, all: /\b(?:[3-8] ?(?:wks?|weeks?)|[12] months?)\b/i, not: /\b(?:on att|completed att|afb|genexpert|cbnaat|naat|truenat|mtb|tb|tuberculosis|copd|asthma|ramipril|enalapril|ace inhibitor|pregnan\w*|cancer|covid|post ?viral|syrup|(?:which|what) (?:drug|syrup|antibiotic))\b/i,
@@ -3585,6 +3890,10 @@
     { chat: /\biron\b/i, now: /\b(?:hb|ha?emoglobin)\b/i, all: /\b(?:hb|ha?emoglobin)\b[^.?]{0,20}\b(?:(?:not|no) (?:ris\w*|improv\w*|increas\w*|respond\w*|going up)|same|static)\b/i, not: /\bpregnan|\bgestation|\btrimester|\bantenatal/i,
       say: "**First check that the iron is being taken, then look for bleeding, poor absorption or a wrong diagnosis.**",
       from: [["iron-deficiency-anaemia", /^poor response: check adherence/i], ["iron-deficiency-anaemia", /^check hb at 2 to 4 weeks/i], ["iron-deficiency-anaemia", /^use iv iron if oral iron/i]] },
+    // "3-day-old, TSB 24 and lethargic" was told to plot the level (blind review, 2026-12-25).
+    { kid: true, now: /\b(?:newborn|neonat\w*|(?:pre)?term baby|\d{1,2} ?-?days?[- ]old)\b/i, and: /\b(?:letharg\w*|poor (?:suck|feeding)|not (?:sucking|feeding)|high[- ]pitched|arching|retrocollis|opisthoton\w*|hyp[eo]r?tonia|floppy|encephalopath\w*|kernicterus|seiz\w*|convuls\w*)\b/i, all: /\b(?:bilirubin|tsb|jaundice\w*)\b/i, not: /\b\d+ ?(?:yrs?|years?)\b/i,
+      say: "**These can be signs of acute bilirubin encephalopathy. That needs an exchange transfusion now, whatever the bilirubin level. Start intensive phototherapy while preparing.**",
+      from: [["neonatal-jaundice-india", /^immediate exchange/i], ["neonatal-jaundice-india", /^acute bilirubin encephalopathy:/i], ["neonatal-jaundice-india", /^exchange volume is/i], ["neonatal-jaundice-india", /^refer early to a centre/i]] },
     // "Term newborn day 4 bilirubin 18": the model made up a table of cut-offs by day.
     { kid: true, now: /\b(?:newborn|neonat\w*|(?:pre)?term baby|\d{1,2} ?days?[- ]old)\b/i, and: /\b(?:bilirubin|tsb|jaundice\w*|phototherapy)\b/i, not: /\b\d+ ?(?:yrs?|years?)\b/i,
       say: "**Plot the bilirubin on an hour-specific AAP or NICE chart. The cut-off depends on age in hours, gestation and risk, so one number cannot decide it.**",
@@ -3821,9 +4130,11 @@
     });
     return out;
   }
+  var PROPHY = /^prophylaxis\b/i;   // co-amoxiclav to treat a child's UTI was answered with "do not use it", the line on prophylaxis
+  var _wordWarn = "";   // the last warning found by shared words alone, so that answerPlain can tell it from a rule
   function pageWarning(d, p, q, h) {
-    var w = warnLines(d, q, h.map(function (t) { return t && t.q || ""; }).join(" . ") + " . " + q);
-    return w.length ? "**Check first: the StewardMD page \"" + p.title + "\" warns about this.**\n" + w.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base." : "";
+    var w = warnLines(d, q, h.map(function (t) { return t && t.q || ""; }).join(" . ") + " . " + q).filter(function (x) { return forThisPatient(x, q) && (!PROPHY.test(x) || /\b(?:proph\w*|prevent\w*|recurr\w*)\b/i.test(q)); });
+    return w.length ? (_wordWarn = "**Check first: the StewardMD page \"" + p.title + "\" warns about this.**\n" + w.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.") : "";
   }
   /* "Phaeochromocytoma crisis, beta-blocker first?" opened no page, so the model answered alone. A page whose illness is named in the question may
    * still warn. Used only for its warning, and only when the answer would otherwise be left to the model. */
@@ -3878,7 +4189,10 @@
         var dose = h.length ? [] : doseLines(d, q);
         if (dose.length) return "**" + TOP_HEAD + ": " + p.title + "**\n" + dose.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
         var first = decisive(d, q), warn = first.length ? "" : pageWarning(d, p, q, h);
-        if (warn) return warn;
+        var hold = first.length ? "" : waitLine(d, q);
+        if (warn && !hold) return warn;
+        var direct = first.length ? "" : hold || directLine(d, q);
+        if (direct) return "**Check first: the StewardMD page \"" + p.title + "\" warns about this.**\n- " + direct + nowLines(d, pkg).filter(function (t) { return (d.sections || []).some(function (s) { return s.kind === "immediate" && (s.items || []).indexOf(t) >= 0; }) && t.indexOf(direct.slice(0, 40)) < 0 && direct.indexOf(t.slice(0, 40)) < 0; }).slice(0, 2).map(function (t) { return "\n- " + t; }).join("") + "\n\nReference: StewardMD Knowledge Base.";
         dose = h.length || first.length ? [] : doseLines(d, q, true);
         if (dose.length) return "**" + TOP_HEAD + ": " + p.title + "**\n" + dose.map(function (x) { return "- " + x; }).join("\n") + "\n\nReference: StewardMD Knowledge Base.";
         var sw = !h.length && chatProtocolPick(pkg, L0).swapped, top = first.length ? first : sw || bedside(pkg, { passages: [{ protocol: p.id }] }) ? ((sw || newIll(q)) && !h.length || /\bsilent chest\b/i.test(q) ? nowLines(d, pkg) : ruleFor(d, q)) : [];
@@ -4102,8 +4416,9 @@
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
     }).then(function (s) {
       if (!s) return answerPlain(pkg, opts, onDelta);
-      if (onDelta) try { onDelta(s.text); } catch (e) {}
-      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + underWarning(t, s)); }).then(function (r) {
+      // The model can write for a minute and have every line dropped under a firm warning: say so instead of a still screen.
+      if (onDelta) try { onDelta(s.text + "\n\n" + CHECKING); } catch (e) {}
+      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + (underWarning(t, s) || CHECKING)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
         if (r && r.text) { var left = underWarning(r.text, s); r.text = s.text + "\n\n" + (bare(left) && !bare(dropFlagged(r.text, s.bad, s.dosed, s.only)) ? "MaiK had nothing useful to add under this warning. Open the drug in the Drug Database for more.\n\nReference: StewardMD Drug Database." : bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
         return r;
@@ -4152,14 +4467,101 @@
   }
   /** True for a first question whose page was found from its findings, not from a name in it. */
   function byMeaning(pkg, p, L0) { return !!p && !((pkg && pkg.history) || []).length && (!L0 || chatProtocolPick(pkg, L0).fromNear) && String(_near[String(pkg && (pkg.asked || pkg.question) || "")] || "") === p.id; }
+  /* "I'll give X, ok?" with no checked line of its own: kb/ai/maik-step.js picks the page lines about X, the model quotes one and writes "Do now".
+   * force: the search model is enough, the book's own meaning search may be off. Off switch: localStorage smd_maik_step = "0". Resolves to null whenever anything it needs is missing, and the usual answer follows. */
+  /** The case a plan belongs to. "I'll transfuse one unit of platelets" after a dengue message counted as a new subject and got "Give 1 unit" (2026-12-25):
+   * a plan with no new patient and no illness of its own is for the patient being discussed. */
+  function planCase(pkg, q) {
+    var h = ((pkg && pkg.history) || []).filter(function (t) { return t && t.q; }); if (!h.length) return "";
+    var c = caseText(pkg); if (c || NEW_PATIENT.test(q)) return c;
+    var own = _protoList && chatProtocol({ question: q, asked: q, history: [] }, _protoList); return own && !/^(?:blood-transfusion|pre-eclampsia)/.test(own.id) ? "" : h[h.length - 1].q;
+  }
+  var BABY = /\b(?:newborn|neonat\w*|week(?:er)? baby)\b|\b(?:\d|1[0-7]) ?[mf]\b/i;
+  function stepAnswer(pkg, opts, onDelta) {
+    var T = window.SMD_MAIK_STEP, BV = window.SMD_MAIK_BOOK_VEC, q = String(pkg && (pkg.asked || pkg.question) || ""), off = false;
+    try { off = localStorage.getItem("smd_maik_step") === "0"; } catch (e) {}
+    if (off || !T || !BV || !BV.queryVec || !ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) ||
+      q.length > 600 || !STEP_ACT.test(q) || !proposes(q) || mcqOptions(q) || heatLevel() === 2) return Promise.resolve(null);
+    // "28M dengue day 5, platelets 18000", then "giving platelets, ok?": the plan is for the patient being discussed; a new patient starts afresh.
+    var past = planCase(pkg, q).slice(0, 700), plan = q; if (past) q = past + " . " + plan;
+    var kid = isChildQ(q) || BABY.test(q), infant = /\b(?:[1-9]|1[01])[- ]?months?[- ]?old\b/i.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|y)\b/i.test(q);
+    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols()]).then(function (x) {
+      var pop = {}; if (!x[0] || !x[1]) return []; (x[2] || []).forEach(function (p) { pop[p.id] = p.population || ""; });
+      return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return infant && /asthma/.test(id) || !kid && /(?:^|-)(?:children|child|childhood|paediatric|pediatric|neonatal|newborn|infants?|under-5s)(?:-|$)/.test(id) && !/baby|child|kid|infant|neonat|newborn|toddler/i.test(q) ? false : kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id, q);
+    }).then(function (rows) {
+      if (!rows.length) return null;
+      var line = T.clear(rows), now = line && T.show(line, rows, q);
+      if (now) { if (onDelta) try { onDelta(now); } catch (e) {} return { text: now, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null }; }
+      var last = "", full = "", o = { pack: (opts && opts.pack) || undefined, systemOverride: T.SYSTEM, _grounding: null, _noCard: true, nPredict: 160, enough: function (t) { if (!full && T.enough(t, rows)) full = t; return !!full; } };
+      return releaseSearch().then(function () {
+        return answerOnce({ question: T.prompt(past ? "Earlier: " + past + "\nNow: " + plan : q, rows) }, o, onDelta && function (t) { var s = T.finish(t, rows, q, true); if (s && s !== last) { last = s; onDelta(s); } });
+      }).then(function (r) {
+        var t = r && r.text ? T.finish(full || r.text, rows, q) : ""; if (!t) return null;
+        if (onDelta) try { onDelta(t); } catch (e) {}   // the rest of the page's lines, handed over like any page answer
+        r.text = t; r.step = true; r.checked = true; r.protocol = true; r.grounded = true; r.refs = []; r.sources = []; return r;
+      });
+    }).catch(function () { return null; });
+  }
+  /** "62M sudden hemiparesis, which tests?": the sections of our page that the question asks for, word for word (kb/ai/maik-page.js). The model only says which page. */
+  var ABOUT_PATIENT = /\b\d{1,3} ?-?(?:[mf]|yo?|y\/o|yrs?|years?|months?|mo|days?|d|wks?|weeks?)\b|\b(?:patient|pt|neonate|newborn|infant|baby|child|bachcha)\b/i;
+  var CANT_MISS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|adrenal-crisis|cauda-equina-syndrome|nste-acs|stemi|acute-ischaemic-stroke|acute-bacterial-meningitis|ectopic-pregnancy|testicular-torsion|necrotising-soft-tissue-infection|acute-aortic-syndrome|pulmonary-embolism)$/;
+  function sectionAnswer(pkg, opts, onDelta) {
+    var T = window.SMD_MAIK_STEP, G = window.SMD_MAIK_PAGE, BV = window.SMD_MAIK_BOOK_VEC, q = String(pkg && (pkg.asked || pkg.question) || ""), off = false;
+    try { off = localStorage.getItem("smd_maik_page") === "0"; } catch (e) {}
+    if (off || !T || !G || !BV || !BV.queryVec || !ragEligible((opts && opts.pack) || currentPack()) || (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length))) || q.length > 600 || mcqOptions(q) || !asksOpen(q) || !G.asks(q).length || heatLevel() === 2) return Promise.resolve(null);
+    var past = planCase(pkg, q).slice(0, 700); if (past) q = past + " . " + q; if (!ABOUT_PATIENT.test(q)) return Promise.resolve(null);
+    var kid = isChildQ(q) || BABY.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|yo?|y)\b/i.test(q);
+    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols(), T.load()]).then(function (x) {
+      if (!x[0] || !x[1] || !x[3]) return null;
+      var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
+      // "Accident, BP 80/50" was offered the hypertensive emergency page, which lowers the pressure (blind review, 2026-12-25).
+      var bp = /\b(?:bp|sbp|systolic)\D{0,8}(\d{2,3})\b/i.exec(q), shocked = bp && +bp[1] < 100;
+      var fits = function (id) { if (shocked && /hypertensi(?:on|ve)/.test(id) && !/pulmonary|portal|intracranial/.test(id)) return false; var pop = info[id] && info[id].population || ""; return kid ? pop !== "Adults" && pop !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
+      var all = T.lineSims(x[3], x[0]), L = T.pickPages(all, pageSims(x[1], x[0]), fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
+      // An injury clue decides: the search read "accident, belly pain, BP 80/50" as aortic dissection.
+      var hurt = /-trauma$|^trauma-/.test(bedsideClue(q, kid)) && fits(bedsideClue(q, kid)) ? bedsideClue(q, kid) : "", at = hurt ? all.filter(function (p) { return p.id === hurt; }) : []; if (at.length) L = [{ f: hurt, ids: at, score: 9, sure: true, s: [] }].concat(L.filter(function (f) { return !f.ids.some(function (p) { return p.id === hurt; }); })).slice(0, G.CHOICES);
+      var name = function (f) { return G.short((info[f.ids[0].id] || {}).title || f.f); };
+      var others = []; return (G.sure(L) ? Promise.resolve(0) : releaseSearch().then(function () {
+        return answerOnce({ question: G.choose(q, L.map(name)) }, { pack: (opts && opts.pack) || undefined, systemOverride: G.SYSTEM, _grounding: null, _noCard: true, nPredict: 70, enough: function (t) { return /Page:?\**\s*\d+\D/i.test(t); } });
+      }).then(function (r) {
+        var k = G.chosen(r && r.text, L.length), dx = G.otherName(r && r.text, k < 0 ? "" : name(L[k])), n = dx && G.byName(dx, (x[2] || []).filter(function (p) { return fits(p.id); }));
+        // It wrote one illness and picked the page of another: the page opened was wrong 6 of 9 times (2026-12-25), so it says so instead.
+        if (n && k >= 0 && !L[k].ids.some(function (p) { return p.id === n.id; })) return { unsure: G.unsure(G.short(n.title), name(L[k])) };
+        // "Worst headache of life, neck stiff, CT normal": the clue says subarachnoid haemorrhage, the model picked tension headache. A can't-miss illness is named beside its pick.
+        var c = labProtocolId(q); if (!n && k >= 0 && c && CANT_MISS.test(c) && info[c] && fits(c) && !L[k].ids.some(function (p) { return p.id === c; })) return { unsure: G.unsure(G.short(info[c].title), name(L[k])) };
+        if (n) L.push({ f: n.id, ids: all.filter(function (p) { return p.id === n.id; }) }); k = n && L[L.length - 1].ids.length ? L.length - 1 : Math.max(0, k); others = L.filter(function (f, i) { return i !== k; }).slice(0, 2).map(name); return k;
+      })).then(function (k) {
+        if (k && k.unsure) { if (onDelta) try { onDelta(k.unsure); } catch (e) {} return { text: k.unsure, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null }; }
+        var p = L[k].ids.slice().sort(function (a, b) { return Math.max.apply(null, b.s) - Math.max.apply(null, a.s); })[0];
+        return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          var n = 0; ((d && d.sections) || []).forEach(function (s) { n += (s.items || []).length; }); if (!d || n !== p.s.length) return null;
+          var t = G.answer(d, p.s, q, kid, others); if (onDelta) try { onDelta(t); } catch (e) {}
+          return { text: t, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
+        });
+      });
+    }).catch(function () { return null; });
+  }
+  /** "Which test?", "what next?", "admit or discharge?" ask; "starting X, ok?" states a plan. */
+function asksOpen(q) {
+    if (/\b(?:ok|okay|theek hai|right|correct|safe|can i give(?: it)?)\W*$/i.test(q)) return false;
+    return /\b(?:what|which|when|where|how|kya|kaun\w*|kitn\w*|kab|should (?:i|we) (?:admit|refer|discharge|send))\b/i.test(q) || /\b(?:dose|dose days|route|duration|drugs?|tests?|steroids?|regimen|target|antidote|calculation|order)\W*$|\?\W*$/i.test(q) && !/\b(?:i'?ll|i will|will|going to|giving|adding|planning|start karun|shuru)\b/i.test(q);
+  }
+  function planOrPage(pkg, opts, onDelta) {
+    var two = [stepAnswer, sectionAnswer]; if (asksOpen(String(pkg && (pkg.asked || pkg.question) || ""))) two.reverse();
+    return two[0](pkg, opts, onDelta).then(function (r) { return r || two[1](pkg, opts, onDelta); });
+  }
   function answerPlain(pkg, opts, onDelta) {
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
+      // For a proposed step, a page summary or a warning that only shares words with the plan comes second: of 33 such answers 8 were unsafe, 3 with the plan check (blind review, 2026-12-25).
+      return top && (top.indexOf("**" + TOP_HEAD) === 0 || top === _wordWarn) ? planOrPage(pkg, opts, onDelta).then(function (st) { return st || top; }) : top;
+    }).then(function (top) {
+      if (top && top.step) return top;
       // The page's own warning goes above the model's answer, never instead of it: replacing it lost the fuller answer on 5 of 228 chat questions (2026-12-22).
-      if (!top) return warnTop(pkg, opts).then(function (w) {
+      if (!top) return planOrPage(pkg, opts, onDelta).then(function (st) { return st || warnTop(pkg, opts).then(function (w) {
         var pre = w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "", od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
         return answerBody(pkg, opts, od).then(function (r) { if (pre && r && r.text) r.text = pre + r.text; return r; });
-      }).then(function (r) {
-        if (!r || !r.text || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
+      }); }).then(function (r) {
+        if (!r || !r.text || r.step || (opts && (opts.mode || opts.systemOverride)) || r.text.indexOf(TOP_HEAD) >= 0) return r;
         return loadProtocols().then(function (L0) {
           var p = chatProtocol(pkg, L0); if (byMeaning(pkg, p, L0) || p && /^(?:hyponatraemia|hypertensive-emergency)$/.test(p.id) && !((pkg && pkg.history) || []).length) r.text = "**Closest StewardMD page: " + p.title + "**\n" + shortPlan(p) + r.text;
           return r;
@@ -4195,7 +4597,21 @@
       });
     });
   }
+  /* A dose or "which drug" question about a plan our page holds ends as the page's own text whatever the model writes (whole, below).
+     The phone wrote that answer for 77 seconds and threw it away (iPhone 2026-12-24), so the page is shown at once. */
+  function pageDecides(pkg, opts) {
+    var q = String(pkg && pkg.question || "");
+    if (opts && (opts.mode || opts.systemOverride || (opts.images && opts.images.length)) || !planQ(pkg) || !(NUMBER_Q.test(q) || DRUG_ASK.test(q)) || LATER_Q.test(q) && !DRUG_ASK.test(q)) return Promise.resolve("");
+    return protocolSays(pkg, 0, true).catch(function () { return ""; });
+  }
   function answerChecked(pkg, opts, onDelta) {
+    return pageDecides(pkg, opts).then(function (say) {
+      if (!say) return answerWritten(pkg, opts, onDelta);
+      var t = say + "\n\nReference: StewardMD Knowledge Base."; if (onDelta) try { onDelta(t); } catch (e) {}
+      return { text: t, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null };
+    });
+  }
+  function answerWritten(pkg, opts, onDelta) {
     return answerOnce(pkg, opts, onDelta).then(function (r) {
       // A hot phone cannot run the model, but the matching protocol page needs none: show it instead of "too hot" (iPhone 2026-12-24, dengue).
       var hot = r && r.error === TOO_HOT;
@@ -4329,7 +4745,7 @@
           + (outlineFor(pkg && pkg.question, packId, opts) && bedside(pkg, grounding) && ACT_Q.test(String(pkg.question || "")) ? BEDSIDE_ASK : outlineFor(pkg && pkg.question, packId, opts));
       }
       // Nothing found in the book: points, but short. Asked to write long from memory this model invents treatment.
-      else if (!images.length && outlineFor(pkg && pkg.question, packId, opts)) prompt += "\n\nAnswer in 3 to 6 short bullet points, each starting with its key term in **bold**.";
+      else if (!images.length && !isGreeting(pkg && pkg.question) && outlineFor(pkg && pkg.question, packId, opts)) prompt += "\n\nAnswer in 3 to 6 short bullet points, each starting with its key term in **bold**.";
       // Retry-after-blank: nudge the model out of the deliberation attractor it fell into.
       if (opts && opts.nudge) prompt += "\nGive the final answer directly, no deliberation.";
       // Regenerate-on-evidence (claim-level grounding found nothing it could support the first time).
@@ -4414,7 +4830,7 @@
             }
             acc += (ev && ev.text) || "";
             // A model stuck repeating one list line is stopped now, not after the whole token budget.
-            if (isLooping(acc)) { _loopStop = true; try { cancel(); } catch (e) {} }
+            if (isLooping(acc) || opts && opts.enough && opts.enough(acc)) { _loopStop = true; try { cancel(); } catch (e) {} }
             if (_touchJob) _touchJob();   // a live stream is not a wedged call
             // Strip on the way out too, not just at the end: onDelta feeds the live typewriter, so a
             // leaked reasoning preamble would be read on screen even though the final text is clean.
@@ -4457,7 +4873,7 @@
                 // like a reference page. Text path only: an image question keeps the image prompts.
                 : (!images.length && modeSys(opts)) ? MODE_SYS[opts.mode]
                 // A greeting with no image: answer it as a greeting, not as a clinical question.
-                : (!images.length && isGreeting(pkg && pkg.question)) ? SYSTEM_GREET
+                : (!images.length && isGreeting(pkg && pkg.question)) ? (isThanks(pkg.question) ? SYSTEM_THANKS : SYSTEM_GREET)
                 // A pack can carry its own system prompt (registry-driven, like noThink).
                 // MaiK Lite was TRAINED with its prompt, so the shared one would be a
                 // distribution shift - and its dose example was parroted as a real dose.
@@ -4478,6 +4894,7 @@
         // they are designed to". No per-pack cap: the answer may use every token the prompt leaves
         // free in the context window. (A 512 cap cut "tell me in detail" mid-sentence.)
         common.nPredict = openBudget(pk, common.system, common.prompt);
+        if (opts && opts.nPredict) common.nPredict = Math.min(common.nPredict, opts.nPredict);
         // Answer length (owner, 2026-09-24): Balanced by default, Short or Detailed on request. The
         // token budget follows the words so a short answer cannot ramble and a detailed one is never
         // cut; images, persona modes (their own "two to five sentences"), greetings and overrides keep
@@ -6553,7 +6970,7 @@
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, underWarning: underWarning, near: near, modelPick: modelPick, isGreeting: isGreeting, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, isThanks: isThanks, asksOpen: asksOpen, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, bedsideClue: bedsideClue, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
