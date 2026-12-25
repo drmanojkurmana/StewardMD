@@ -283,3 +283,7 @@ body:not(.dark):not(.v3-dark) .tok-root:has(.tcl-emerg){ background:#fff; }
 .tok-root .tcl-emerg .tcl-em-chev{ flex:0 0 auto; font-size:26px; color:#c9b8dd; line-height:1; }
 @media (prefers-reduced-motion:reduce){ .tok-root .tcl-emerg .tcl-sosgrid .tcl-em{ transition:none; } .tok-root .tcl-emerg .tcl-sosgrid .tcl-em:active{ transform:none; } }
 .tok-root .tcl-emerg .tcl-em-chev{ font-size:34px; font-weight:300; }
+/* the dark emergency list: the title above its line, as in light; the two-column card has no chevron */
+.tok-root .tcl-dark .tcl-em-tx{ display:flex; flex-direction:column; gap:4px; }
+.tok-root .tcl-dark .tcl-em-tx > span{ color:#b9b9c2; font-size:14px; line-height:1.45; }
+.tok-root .tcl-dark .tcl-em-chev{ display:none; }
