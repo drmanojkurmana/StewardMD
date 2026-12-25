@@ -80,6 +80,9 @@
     });
     return best;
   }
-  root.SMD_MAIK_PAGE = { asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
+  function unsure(a, b) {
+    return "**MaiK is not sure which illness this is.** It could be:\n- " + a + "\n- " + b + "\n\nAsk again and name the illness you suspect. MaiK will then show the StewardMD page for it.\n\nReference: StewardMD Knowledge Base.";
+  }
+  root.SMD_MAIK_PAGE = { unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_PAGE;
 })(typeof window !== "undefined" ? window : this);

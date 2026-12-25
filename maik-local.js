@@ -4500,8 +4500,11 @@
         return answerOnce({ question: G.choose(q, L.map(name)) }, { pack: (opts && opts.pack) || undefined, systemOverride: G.SYSTEM, _grounding: null, _noCard: true, nPredict: 70, enough: function (t) { return /Page:?\**\s*\d+\D/i.test(t); } });
       }).then(function (r) {
         var k = G.chosen(r && r.text, L.length), dx = G.otherName(r && r.text, k < 0 ? "" : name(L[k])), n = dx && G.byName(dx, (x[2] || []).filter(function (p) { return fits(p.id); }));
+        // It wrote one illness and picked the page of another: the page opened was wrong 6 of 9 times (2026-12-25), so it says so instead.
+        if (n && k >= 0 && !L[k].ids.some(function (p) { return p.id === n.id; })) return { unsure: G.unsure(String(n.title).split(/[:(]/)[0].trim(), name(L[k])) };
         if (n) L.push({ f: n.id, ids: all.filter(function (p) { return p.id === n.id; }) }); k = n && L[L.length - 1].ids.length ? L.length - 1 : Math.max(0, k); others = L.filter(function (f, i) { return i !== k; }).slice(0, 2).map(name); return k;
       })).then(function (k) {
+        if (k && k.unsure) { if (onDelta) try { onDelta(k.unsure); } catch (e) {} return { text: k.unsure, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null }; }
         var p = L[k].ids.slice().sort(function (a, b) { return Math.max.apply(null, b.s) - Math.max.apply(null, a.s); })[0];
         return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
           var n = 0; ((d && d.sections) || []).forEach(function (s) { n += (s.items || []).length; }); if (!d || n !== p.s.length) return null;

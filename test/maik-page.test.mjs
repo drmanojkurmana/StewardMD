@@ -51,3 +51,7 @@ test("thanks and goodbye are not clinical questions, unless something follows", 
   for (const q of ["thanks", "Ok, thank you so much!", "thx doc", "Shukriya", "thank you for the help", "bye", "good night"]) assert.ok(L.isThanks(q) && L.isGreeting(q), q);
   for (const q of ["thanks, what about the dose?", "bypass graft", "thank you, and for a child?", "ok", "hi"]) assert.ok(!L.isThanks(q), q);
 });
+test("when the illness written and the page picked differ, both are named and no page is opened", () => {
+  const t = G.unsure("Acute otitis media in adults", "Urinary retention"); assert.match(t, /not sure/); assert.match(t, /Acute otitis media in adults[\s\S]*Urinary retention/); assert.doesNotMatch(t, /\d ?mg/);
+  assert.match(readFileSync(new URL("../maik-local.js", import.meta.url), "utf8"), /return \{ unsure: G\.unsure\(/);
+});
