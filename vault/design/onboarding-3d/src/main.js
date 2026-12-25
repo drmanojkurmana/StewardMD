@@ -1,0 +1,175 @@
+import { T, B, M, mk, uni, PI, sin, cos, clamp, mix, ease, back, rnd, tickScreen, GOLD, IVORY, WHITE } from './kit.js';
+import { ROLES, TOOL } from './data.js';
+import { WORLDS, SHELL, shell } from './worlds.js';
+import { TOOLS3D, look } from './tools.js';
+import { createStage, setHour, sky } from './stage.js';
+const $ = (s, r = document) => r.querySelector(s), main = $('main'), canvas = $('canvas'), head = $('#head'), sheet = $('#sheet'), body = $('#body'), pins = $('#pins'), live = $('#live');
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, KEY = 'smd-room-demo', clock = () => performance.now() / 1000;
+let S = { step: 0, role: 0, spec: 'General', tool: 0, hour: ROLES[0].hour, zoom: false }, saved = null, auto = !RM;
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && ROLES[s.id] && ROLES[s.id].choices[s.spec]) saved = { ...s, tool: clamp(s.tool | 0, 0, 2), hour: clamp(+s.hour || 16, 8, 22) }; } catch (e) { /* a broken save is ignored */ }
+const role = () => ROLES[S.role], tools = () => role().choices[S.spec], order = () => [S.tool, ...[0, 1, 2].filter(i => i !== S.tool)], buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { /* no haptics */ } };
+
+/* ---------- stage ---------- */
+let G; try { G = createStage(canvas); } catch (e) { $('#boot').innerHTML = '<p>This phone cannot draw 3D right now. Close other apps and open StewardMD again.</p>'; throw e; }
+const { scene, cam } = G, logo = new T.TextureLoader().load(window.__LOGO); logo.colorSpace = T.SRGBColorSpace; logo.anisotropy = 4;
+const worlds = ROLES.map((r, i) => ({ i, id: r.id, grow: 0, hop: 0 }));
+function buildWorld(i) { const w = worlds[i]; if (w.g) return w; w.g = new T.Group(); w.shell = shell(SHELL[w.id], logo); w.in = new T.Group(); w.w = WORLDS[w.id](); w.in.add(w.w.g); w.w.g.add(G.contact(w.w.g, 3)); w.signs = []; w.w.g.traverse(m => { if (m.userData.sign) w.signs.push(m); }); w.g.add(w.shell, w.in); w.g.traverse(m => m.layers.set(1)); w.g.visible = false; scene.add(w.g); return w; }
+// the capsule: gold rings, a glass wall, a teal cap that lifts off
+const cap = new T.Group(); { const pr = [[3.12, 0], [3.12, .5]]; for (let i = 0; i <= 24; i++) pr.push([Math.max(.001, 3.12 * cos(i / 24 * PI / 2)), .5 + 2.5 * sin(i / 24 * PI / 2)]); cap.add(mk(b => { b.lat(pr, '#0d6b63', 0, 0, 0, { m: 'gloss', n: 96, j: 0 }); b.lat(pr.map(([x, y]) => [Math.max(.001, x - .08), y - .05]).reverse(), '#0a4f4a', 0, 0, 0, { n: 72, j: 0 }); b.tor(3.12, .055, GOLD, 0, .02, 0, { m: 'metal', n: 120 }); b.tor(3.13, .022, GOLD, 0, .2, 0, { m: 'metal', n: 120 }); })); const m = new T.Mesh(new T.SphereGeometry(3.15, 24, 24, PI / 2 - .24, .48, PI / 2 - .74, .52), new T.MeshBasicMaterial({ map: logo, transparent: true })); m.scale.y = 2.5 / 3.12; m.position.y = .5; m.renderOrder = 2; cap.add(m); } scene.add(cap);
+const glassM = new T.MeshPhysicalMaterial({ color: '#eaf6f2', transparent: true, opacity: .1, roughness: .03, clearcoat: 1, depthWrite: false, side: T.FrontSide }), glass = new T.Mesh(new T.CylinderGeometry(3.06, 3.06, 1, 96, 1, true), glassM); glass.renderOrder = 8; scene.add(glass);
+const shine = new T.Mesh(new T.CylinderGeometry(3.07, 3.07, 1, 40, 1, true, .42, .2), new T.MeshBasicMaterial({ color: '#fff', transparent: true, opacity: .2, depthWrite: false })); shine.renderOrder = 9; scene.add(shine); const shine2 = shine.clone(); shine2.geometry = new T.CylinderGeometry(3.07, 3.07, 1, 20, 1, true, -.62, .07); scene.add(shine2);
+const GH = 3.2; // height of the glass wall
+
+/* ---------- springs ---------- */
+class Sp { constructor(v, w = 7) { this.v = this.t = v; this.d = 0; this.w = w; } to(t) { this.t = t; } set(v) { this.v = this.t = v; this.d = 0; } u(dt) { if (RM) { this.v = this.t; return this.v; } const n = Math.ceil(dt / .012); dt /= n; for (let i = 0; i < n; i++) { this.d += ((this.t - this.v) * this.w * this.w - 2 * this.w * this.d) * dt; this.v += this.d * dt; } return this.v; } }
+const C = { x: new Sp(0, 5.6), y: new Sp(1.2, 5.6), z: new Sp(0, 5.6), w: new Sp(8, 5.6), h: new Sp(9, 5.6), pit: new Sp(.1, 5.6), fx: new Sp(0, 7), fy: new Sp(0, 7), fw: new Sp(1, 7), fh: new Sp(.6, 7), dof: new Sp(4, 6) };
+const P = { open: new Sp(0, 3.4), ring: new Sp(0, 8.5), away: new Sp(0, 6), back: new Sp(0, 5.6), tools: new Sp(0, 6), hour: new Sp(S.hour, 3.6), spin: new Sp(0, 4.4), zoom: new Sp(1, 9), glow: new Sp(0, 6) };
+const turnOf = a => a - Math.round(a / (PI * 2)) * PI * 2; // same facing, shortest way round
+let yaw = 0, yawV = 0, ringDrag = 0, stir = 0, swapT = -9, swapFrom = null;
+
+/* ---------- tools ---------- */
+const cache = {}, live3 = []; // live3: tools now on stage
+const plinth = mk(b => { b.cyl(.98, .1, IVORY, 0, -.1, 0, { m: 'gloss', n: 64 }); b.tor(.98, .026, GOLD, 0, -.02, 0, { m: 'metal', n: 72 }); b.lat([[.0, -.9], [.7, -.86], [.62, -.7], [.78, -.24], [.92, -.1]], '#f0e3c8', 0, 0, 0, { m: 'gloss', n: 56 }); });
+function tool3(name) { return cache[name] ||= (() => { const g = new T.Group(), t = TOOLS3D[name](), pl = plinth.clone(); g.add(t.g, pl); const box = new T.Box3().setFromObject(t.g); return { name, g, t, pl, tap: -9, top: ({ 'Documents': 1.75, 'PrepNucleus': 2.4 })[name] || Math.min(2.45, box.max.y) }; })(); }
+function setTools(names) { // swap only what changed; leaving ones shrink, new ones pop in
+  live3.forEach(o => { if (!names.includes(o.name)) o.gone = true; });
+  names.forEach((n, i) => { let o = live3.find(l => l.name === n); if (!o) { const c = tool3(n); o = { ...c, name: n, c, px: new Sp(0, 7), py: new Sp(2, 7), pz: new Sp(0, 7), s: new Sp(0, 9), fresh: true, d: i * .09, born: clock() }; scene.add(c.g); live3.push(o); } o.gone = false; o.i = i; });
+}
+function placeTool(o, dt, t) {
+  const n = S.step, i = o.i; let x = 0, y = 0, z = 0, s = 0;
+  const tp = worlds[S.role].w ? worlds[S.role].w.top : 3; if (n === 2) { [x, y, z] = [[-2.15, tp + .1, .8], [0, tp + .75, .2], [2.15, tp + .1, .8]][i]; s = .62; }
+  if (n === 3) { const a = (((i - S.tool) % 3 + 4) % 3 - 1) * 2.05; x = sin(a) * 1.62; z = 8.2 + cos(a) * 1.5; y = -1.35; s = i === S.tool ? 1 : .74; }
+  if (n === 4) { const k = order().indexOf(i); x = [0, -1.72, 1.72][k]; y = [-.35, -1.05, -1.3][k]; z = 8.2 + (k ? -.25 : .25); s = [.98, .74, .74][k]; }
+  if (n === 5) { const k = order().indexOf(i); [x, y, z] = [[0, tp + .55, .4], [-2.25, tp - .1, .8], [2.25, tp - .1, .8]][k]; s = [.86, .5, .5][k]; }
+  if (o.gone || !s) { s = 0; x = o.px.t; y = o.py.t + (o.gone ? 0 : 0); z = o.pz.t; }
+  if (o.fresh) { o.fresh = false; o.px.set(x); o.py.set(y - .5); o.pz.set(z); }
+  o.px.to(x); o.py.to(y); o.pz.to(z); if (t - o.born > o.d) o.s.to(s);
+  const g = o.c.g, float = n === 2 || n === 5; g.position.set(o.px.u(dt), o.py.u(dt) + (float ? sin(t * 1.3 + i * 2) * .07 : 0), o.pz.u(dt)); const sc = Math.max(.0001, o.s.u(dt)); g.scale.setScalar(sc); g.visible = sc > .004; o.sc = sc;
+  o.fl = (o.fl ?? 1) + ((float ? 1 : 0) - (o.fl ?? 1)) * Math.min(1, dt * 6); o.c.pl.scale.set(1 - o.fl * .25, Math.max(.001, 1 - o.fl), 1 - o.fl * .25); o.c.pl.visible = o.fl < .97;
+  g.rotation.y = float ? sin(t * .5 + i) * .25 - x * .08 : (n === 3 && i === S.tool ? yaw * 1 : -x * .12);
+  const k = t - o.c.tap, p = k < 1.5 ? (k < .28 ? ease(k / .28) : 1 - ease((k - .5) / 1)) : 0; if (g.visible) o.c.t.u(t, RM ? 0 : p);
+  if (o.gone && sc < .005) { scene.remove(g); live3.splice(live3.indexOf(o), 1); }
+}
+const poke = o => { if (o) { o.c.tap = clock(); buzz(12); } };
+
+/* ---------- camera framing: always fits the space the panels leave free ---------- */
+let free = { x: 0, y: .1, w: 1, h: .6 }, VW = 1, VH = 1;
+function measure() { VW = main.clientWidth; VH = main.clientHeight; const wide = VW > VH * 1.05 && VW > 760; main.classList.toggle('wide', wide); const a = head.getBoundingClientRect(), b = sheet.getBoundingClientRect(), top = wide ? 0 : a.bottom + 4, bot = wide ? VH : VH - sheetH - 6, l = wide ? b.right + 10 : 0; const h = Math.max(150, bot - top); free = { x: ((l + VW) / 2 / VW) * 2 - 1, y: 1 - (top + h / 2) / VH * 2, w: (VW - l) / VW, h: h / VH }; C.fx.to(free.x); C.fy.to(free.y); C.fw.to(free.w); C.fh.to(free.h); }
+function frameStep() {
+  const n = S.step, q = (x, y, z, w, h, p, d) => { C.x.to(x); C.y.to(y); C.z.to(z); C.w.to(w); C.h.to(h); C.pit.to(p); C.dof.to(d); };
+  if (n === 0) q(0, 1.95, 0, 7.4, 9.4, .1, 6); const tp = worlds[S.role].w ? worlds[S.role].w.top : 3, span = (a, b) => [(a + b) / 2, b - a]; if (n === 1) { const [y, h] = span(-2.5, tp + 1.25); q(0, y, 0, 6.75, h, .36, 4.2); } if (n === 2) { const [y, h] = span(-1.5, tp + 2.95); q(0, y, 0, 7.0, h, .3, 4.4); }
+  if (n === 3) S.zoom ? q(0, -.35, 9.7, 2.7, 2.6, .2, 1.4) : q(0, -.2, 8.4, 4.7, 3.7, .24, 2.2); if (n === 4) q(0, -.3, 8.3, 5.3, 3.9, .16, 2.6); if (n === 5) { const [y, h] = span(-1.4, tp + 2.95); q(0, y, 0, 7.2, h, .24, 4.4); }
+}
+function applyCam() {
+  const T2 = Math.tan(cam.fov * PI / 360), asp = VW / VH, z = P.zoom.v, dist = Math.max(C.h.v / 2 / T2 / C.fh.v, C.w.v / 2 / (T2 * asp) / C.fw.v) * z, pit = clamp(C.pit.v + tiltY, -.02, .95), y = S.step === 3 || S.step === 4 ? lean : 0;
+  cam.position.set(C.x.v + sin(y) * dist * cos(pit), C.y.v + sin(pit) * dist, C.z.v + cos(y) * dist * cos(pit)); cam.lookAt(C.x.v, C.y.v, C.z.v); cam.near = Math.max(1, dist - 14); cam.far = dist + 46; cam.updateProjectionMatrix(); cam.projectionMatrix.elements[8] = -C.fx.v; cam.projectionMatrix.elements[9] = -C.fy.v; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.updateMatrixWorld();
+  G.comp.uniforms.fo.value.set(dist, C.dof.v, C.dof.v * 2.4);
+}
+let tiltY = 0, tiltV = 0, lean = 0, sheetH = 0;
+
+/* ---------- loop ---------- */
+let last = clock(), textDark = null; const v3 = new T.Vector3();
+function frame() {
+  requestAnimationFrame(frame); if (document.hidden) { last = clock(); return; } const now = clock(), dt = Math.min(.05, now - last); G.pace((now - last) * 1000); last = now; tick(now, dt);
+}
+function tick(t, dt) {
+  uni.time.value = t; tickScreen(t); for (const k in P) P[k].u(dt); for (const k in C) C[k].u(dt);
+  if (!ptr.size) { yaw += yawV * dt; yawV *= Math.exp(-dt * 2.2); if (S.step === 0) yaw = turnOf(yaw) * Math.exp(-dt * 1.1); else if (S.step === 2) { const lim = clamp(yaw, -1.1, 1.1); yaw = lim + (yaw - lim) * Math.exp(-dt * 7); } else yaw *= Math.exp(-dt * 2.5); if (S.step === 3 || S.step === 4) yaw *= Math.exp(-dt * 1.5); tiltY *= Math.exp(-dt * 2); } lean += ((S.step === 3 ? yaw * .1 : 0) - lean) * Math.min(1, dt * 6);
+  setHour(P.hour.v); const open = P.open.v; stir *= Math.exp(-dt * 1.1); G.dustS.stir = clamp(stir + Math.abs(yawV) * .25, 0, 2.2);
+  if (auto && S.step === 0 && t - swapT > 5.2 && ready) swap(1);
+  // worlds on their ring
+  const away = P.away.v, bk = P.back.v, r1 = 7.5; let vis = 0;
+  worlds.forEach(w => {
+    if (!w.g) return; let d = ((w.i - P.ring.v) % 6 + 9) % 6 - 3; const act = Math.abs(d) < .5, a = d * PI / 3 * (1 + away * .5); const inJar = open < .02;
+    let s = inJar ? (w.i === S.role ? 1 : 0) : act ? 1 : ease(clamp(open * 2.2 - .7 - Math.abs(d) * .15)) * .86 * (1 - away); if (Math.abs(d) > 1.75) s = 0; w.g.visible = s > .01; if (!w.g.visible) return; vis++;
+    w.g.position.set(sin(a) * r1, -(1 - cos(a)) * 1.3 - bk * 3.1, -(1 - cos(a)) * r1 - bk * 3.6); const m = mix(s, act ? 1 : s, clamp(Math.abs(d) * 2)); w.g.scale.setScalar(act ? mix(1, .86, clamp(Math.abs(d) * 2) * (1 - 0)) * 1 : m); w.g.rotation.y = (act ? yaw + (S.step === 2 ? sin(t * .25) * .16 : 0) : 0) - a * .55 + P.spin.v * (inJar || S.step === 0 ? 1 : 1);
+    const gr = inJar || S.step === 0 ? clamp((t - swapT) / .75) : 1; w.in.scale.set(1, RM ? 1 : Math.max(.001, w.i === S.role && S.step === 0 ? back(gr) : 1), 1); w.w.u(t, dt, P.hour.v); const gl = uni.night.value; w.shell.children[w.shell.children.length - 1].material.opacity = .92 * (S.step === 0 ? 0 : clamp(open * 2 - .5)); w.signs.forEach(m => { m.material.emissiveIntensity = m.userData.sign * gl * .9; });
+  });
+  const aw = worlds[S.role]; if (aw.w) { const L = aw.w.lamp, g = aw.g, l = G.lamps[0]; v3.set(L[0], L[1], L[2]); g.localToWorld(v3); l.position.copy(v3); l.color.set(L[3]); l.intensity = L[4] * uni.night.value * (1 - bk * .5); }
+  const l2 = G.lamps[1]; l2.position.set(-1.4, 2.2, 10.6); l2.color.set('#ffd9a6'); l2.intensity = P.tools.v * uni.night.value * 13; 
+  // capsule
+  const lift = ease(clamp(open * 1.15)), up = lift * 11; cap.visible = glass.visible = shine.visible = shine2.visible = open < .97; cap.position.y = -.08 + GH + up; cap.rotation.set(lift * .5, yaw + P.spin.v + lift * 2.4, lift * -.35); const gh = GH * (1 - ease(clamp(open * 1.7))); glass.scale.y = shine.scale.y = shine2.scale.y = Math.max(.001, gh * (1)); const gy = -.05 + GH - gh / 2 + up * .35; glass.position.y = shine.position.y = shine2.position.y = gy; shine.material.opacity = .17 * (1 - lift); glassM.opacity = .1 * (1 - lift); 
+  G.dust(t, dt); for (const o of [...live3]) placeTool(o, dt, t);
+  const fz = S.step === 3 || S.step === 4 ? 7 : 0; focusZ += (fz - focusZ) * Math.min(1, dt * 5); G.light(0, focusZ); applyCam(); G.back = bk; G.render(); pinsUpdate(t); tone();
+}
+let focusZ = 0, ready = false;
+const tint = new T.Color(), WH = new T.Color('#ffffff'), lum = c => .2126 * c.r + .7152 * c.g + .0722 * c.b;
+function tone() { const l = lum(sky[1]) * .85 + lum(sky[2]) * .15, d = 1.05 / (l + .05) > (l + .05) / .055; if (d !== textDark) { textDark = d; main.classList.toggle('night', d); } tint.copy(sky[1]); if (textDark) tint.multiplyScalar(l > .06 ? .5 : .9); else if (l < .45) tint.lerp(WH, .34); const k = tint.getHexString(); if (k !== main._k) { main._k = k; main.style.setProperty('--sky', '#' + k); } }
+
+/* ---------- labels that ride on the model ---------- */
+let pinList = [];
+function setPins(list) { pins.innerHTML = list.map((p, i) => p.act ? `<button class="pin ${p.cls || ''}" data-act="${p.act}" aria-label="${p.aria || p.text}">${p.text}</button>` : `<span class="pin ${p.cls || ''}">${p.text}</span>`).join(''); pinList = list.map((p, i) => ({ ...p, el: pins.children[i] })); }
+function pinsUpdate(t) { for (const p of pinList) { const at = p.at(); let on = !!at; if (on) { v3.set(...at).project(cam); on = v3.z < 1 && Math.abs(v3.x) < 1.02; const w = p.el.offsetWidth / 2 + 8, x = clamp((v3.x + 1) / 2 * VW, w + (main.classList.contains('wide') ? sheet.getBoundingClientRect().right : 0), VW - w), y = (1 - v3.y) / 2 * VH - (p.up ?? 0), top = main.classList.contains('wide') ? 20 : head.offsetTop + head.offsetHeight + 24; p.el.style.transform = `translate(${x.toFixed(1)}px,${Math.max(top, y).toFixed(1)}px) translate(-50%,-50%)`; if (!main.classList.contains('wide') && y > VH - sheetH - 14) on = false; } p.el.classList.toggle('off', !on); } }
+const toolTop = i => { const o = live3.find(l => l.i === i && !l.gone); if (!o || o.sc < .25) return null; const g = o.c.g; return [g.position.x, g.position.y + (o.c.top + .26) * o.sc, g.position.z]; };
+
+/* ---------- panels ---------- */
+const I = { back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>', go: '<path d="M4 12h15M13 6l6 6-6 6"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', up: '<path d="M12 19V6M6 11l6-6 6 6"/>', key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.5M15 12v2.5"/>', light: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.400 5.600L17 7M7 17l-1.400 1.400"/>' }, ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const clockText = h => { const m = Math.round((h % 1) * 60), H = Math.floor(h); return `${(H + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; };
+const roll = s => `<span class="roll" aria-hidden="true">${[...String(s)].map(c => /\d/.test(c) ? `<i style="--d:${c}"><b>0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</b></i>` : `<em>${c === ' ' ? '&nbsp;' : c}</em>`).join('')}</span>`;
+function setRoll(el, s) { const n = el.children, cs = [...String(s)]; if (n.length !== cs.length || cs.some((c, i) => /\d/.test(c) !== (n[i].tagName === 'I'))) { el.outerHTML = roll(s); return; } cs.forEach((c, i) => { if (n[i].tagName === 'I') n[i].style.setProperty('--d', c); else n[i].innerHTML = c === ' ' ? '&nbsp;' : c; }); }
+const cta = (t, act = 'next') => `<button class="cta" data-act="${act}"><span>${t}</span>${ic('go')}</button>`;
+const lightRow = () => `<label class="light"><span class="lt">Light at <span class="sr">${clockText(S.hour)}</span>${roll(clockText(S.hour))}</span><input id="hour" type="range" min="8" max="22" step="0.25" value="${S.hour}" aria-label="Time of day" aria-valuetext="${clockText(S.hour)}"></label>`;
+const VIEWS = [
+  () => [`<h1>Welcome to StewardMD</h1><p>Built for doctors and medical students.</p>`, `<p class="hint">Spin the capsule to see who is inside. Tap it to open.</p>${cta('Open the capsule')}`],
+  () => [`<h1>Who are you?</h1><p>Swipe to walk around. Tap a place to wake it up.</p>`, `<div class="who"><button class="rnd" data-act="prev" aria-label="Previous">${ic('back')}</button><div class="wt" aria-live="polite"><span class="ct">${roll(S.role + 1)} <span>of 6</span></span><h2>${role().label}</h2><p>${role().sub}</p></div><button class="rnd" data-act="nextrole" aria-label="Next">${ic('next')}</button></div>${cta('This is me')}`],
+  () => { const g = S.spec === 'General'; return [`<h1>${role().label}</h1><p>${g ? 'Three tools to start with. Tap one to try it.' : 'Pick your specialty. Your tools change with it.'}</p>`, `${g ? '' : `<div class="chips" role="radiogroup" aria-label="Specialty">${Object.keys(role().choices).map(k => `<button role="radio" aria-checked="${k === S.spec}" class="chip" data-act="spec" data-v="${k}">${k}</button>`).join('')}</div>`}${lightRow()}${cta('Show my tools')}`]; },
+  () => { const n = tools()[S.tool]; return [`<h1>Your toolkit</h1><p>Tap a tool to play with it.</p>`, `<div class="tool"><div><h2>${n}</h2><p>${TOOL[n]}</p></div><button class="rnd" data-act="cycle" aria-label="Next tool">${ic('next')}</button></div>${lightRow()}${cta('Review setup')}`]; },
+  () => [`<h1>Make it yours</h1><p>Which one should open first?</p>`, `<ol class="ord">${order().map((i, k) => `<li><span class="no">${k + 1}</span><b>${tools()[i]}</b>${k ? `<button class="sm" data-act="first" data-v="${i}" aria-label="Open ${tools()[i]} first">${ic('up')}Make first</button>` : '<span class="opens">Opens first</span>'}</li>`).join('')}</ol><button class="slide" data-act="save" aria-label="Save my setup"><span class="st">Slide to save</span><span class="knob">${ic('key')}</span></button>`],
+  () => [`<h1>Your place is ready</h1><p>${role().label}${S.spec === 'General' ? '' : ', ' + S.spec}</p>`, `<ul class="done">${[['Place', role().place], [S.spec === 'General' ? 'Role' : 'Specialty', S.spec === 'General' ? role().label : S.spec], ['Opens first', tools()[S.tool]], ['Then', order().slice(1).map(i => tools()[i]).join(', ')]].map(([a, b], i) => `<li style="--i:${i}"><span class="tk">${ic('tick')}</span><span>${a}</span><b>${b}</b></li>`).join('')}</ul>${cta('Return to workspace', 'return')}`]
+];
+function nav() { const n = S.step; return `<div class="nav">${n && n < 5 ? `<button class="rnd" data-act="back" aria-label="Back">${ic('back')}</button><div class="dots" role="img" aria-label="Step ${n} of 4">${[1, 2, 3, 4].map(i => `<i class="${n > i ? 'on' : n === i ? 'on cur' : ''}"></i>`).join('')}</div>` : `<div class="logo"><img src="${window.__LOGO}" alt=""><span>Steward<b>MD</b></span></div>`}${n === 5 ? '<button class="pill" data-act="reset">Replay</button>' : n === 0 ? (saved ? '<button class="pill" data-act="restore">My setup</button>' : '<span></span>') : '<button class="pill" data-act="reset">Restart</button>'}</div>`; }
+function paint(dir = 1, soft = false) {
+  const [h, b] = VIEWS[S.step](); main.dataset.step = S.step; head.innerHTML = nav() + `<div class="ttl">${h}</div>`; const old = sheetH; body.innerHTML = b; body.style.setProperty('--dir', dir); if (!soft) { body.classList.remove('in'); head.classList.remove('in'); void body.offsetWidth; body.classList.add('in'); head.classList.add('in'); }
+  sheet.style.height = 'auto'; sheetH = sheet.offsetHeight; if (old && !RM && !main.classList.contains('wide')) { sheet.style.height = old + 'px'; void sheet.offsetHeight; sheet.style.height = sheetH + 'px'; } else sheet.style.height = main.classList.contains('wide') ? 'auto' : sheetH + 'px';
+  const c = $('.chip[aria-checked=true]'); if (c) { const p = c.parentNode; p.scrollLeft = c.offsetLeft - p.offsetLeft - 24; } bindSlide(); measure(); frameStep(); labels();
+}
+function labels() {
+  const n = S.step; if (n === 1) setPins([{ text: role().place, at: () => Math.abs(P.ring.v - P.ring.t) < .3 && P.open.v > .8 ? [0, worlds[S.role].w.top + .45, 0] : null }]);
+  else if (n === 2) setPins(tools().map((x, i) => ({ text: x, cls: 'tag', up: 16, act: 'peek' + i, aria: 'Try ' + x, at: () => toolTop(i) })));
+  else if (n === 3) setPins(tools().map((x, i) => ({ text: String(i + 1), cls: 'num' + (i === S.tool ? ' on' : ''), up: 22, act: 'pin' + i, aria: `${i + 1}, ${x}`, at: () => toolTop(i) })));
+  else if (n === 4) setPins(tools().map((x, i) => ({ text: String(order().indexOf(i) + 1), cls: 'num' + (i === S.tool ? ' on' : ''), up: 22, act: 'first' + i, aria: `Open ${x} first`, at: () => toolTop(i) }))); else if (n === 5) setPins([{ text: tools()[S.tool], cls: 'tag', up: 16, at: () => toolTop(S.tool) }]); else setPins([]);
+}
+
+/* ---------- actions ---------- */
+function go(n) {
+  const o = S.step; n = clamp(n, 0, 5); if (n === o) return; S.step = n; yaw = turnOf(yaw); S.zoom = false; auto = false; P.zoom.to(1); yawV = 0; for (let i = 0; i < 6; i++) if (n) buildWorld(i);
+  if (o === 0) { G.burst('burst'); worlds[S.role].w.tap(clock() + .5); buzz(20); P.open.w = 3.1; } P.open.to(n ? 1 : 0); if (!n) { G.burst('jar'); P.hour.to(role().hour); S.hour = role().hour; swapT = clock() - 2; }
+  P.away.to(n >= 2 ? 1 : 0); P.back.to(n === 3 || n === 4 ? 1 : 0); P.tools.to(n === 3 || n === 4 ? 1 : 0); if (n >= 2) setTools(tools()); else live3.forEach(l => { l.gone = true; }); if (n === 5) { G.burst('fall'); setTimeout(() => S.step === 5 && worlds[S.role].w.tap(clock()), 900); } else if (o === 5 && n) G.dustS.mode = 'burst';
+  paint(n > o ? 1 : -1); live.textContent = $('h1', head).textContent;
+}
+function setRole(i, keepHour) { const d = ((i - P.ring.t) % 6 + 9) % 6 - 3; S.role = ((i % 6) + 6) % 6; S.spec = Object.keys(role().choices)[0]; S.tool = 0; buildWorld(S.role); P.ring.to(P.ring.t + d); if (!keepHour) { S.hour = role().hour; P.hour.to(S.hour); } return d; }
+function turn(d) { if (S.step !== 1) return; setRole(Math.round(P.ring.t) + d); buzz(8); paint(d, false); const at = clock() + .45; worlds[S.role].w.tap(at); }
+function swap(d) { swapT = clock(); const r = ((S.role + d) % 6 + 6) % 6; buildWorld(r); S.role = r; S.spec = Object.keys(role().choices)[0]; S.tool = 0; P.ring.set(r); S.hour = role().hour; P.hour.to(S.hour); P.spin.v = turnOf(yaw) + d * PI * 2; P.spin.d = 0; yaw = yawV = 0; stir = 1.8; worlds[r].w.tap(clock() + .7); }
+function setSpec(k) { if (k === S.spec) return; S.spec = k; S.tool = 0; setTools(tools()); document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-checked', c.dataset.v === k)); labels(); buzz(8); const w = worlds[S.role].w; if (w.floors) w.focusFloor = ({ 'Emergency Medicine': 0, 'Orthopaedics': 1, 'Cardiology': 3 })[k] ?? null; }
+function focusTool(i) { const same = i === S.tool; S.zoom = same ? !S.zoom : true; if (!same) S.tool = i; const o = live3.find(l => l.i === i && !l.gone); poke(o); yaw = 0; paint(1, same); }
+function makeFirst(i) { if (i === S.tool) { poke(live3.find(l => l.i === i)); return; } S.tool = i; poke(live3.find(l => l.i === i)); paint(1, true); buzz(15); }
+function save() { saved = { id: S.role, spec: S.spec, tool: S.tool, hour: S.hour }; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* private mode: still works for this visit */ } window.dispatchEvent(new CustomEvent('smd:onboard3d', { detail: { role: role().id, specialty: S.spec, first: tools()[S.tool], tools: order().map(i => tools()[i]), hour: S.hour } })); go(5); }
+function restore() { setRole(saved.id, true); P.ring.set(S.role); swapT = clock(); S.spec = saved.spec; S.tool = saved.tool; S.hour = saved.hour; P.hour.to(S.hour); go(5); }
+function reset() { live3.forEach(l => { l.gone = true; }); setRole(0); go(0); auto = !RM; }
+const setClock = h => { S.hour = h; P.hour.to(h); const l = $('.light'); if (l) { setRoll($('.roll', l), clockText(h)); $('.sr', l).textContent = clockText(h); $('input', l).setAttribute('aria-valuetext', clockText(h)); } };
+main.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, v = b.dataset.v;
+  if (a === 'next') go(S.step + 1); else if (a === 'back') go(S.step - 1); else if (a === 'prev') turn(-1); else if (a === 'nextrole') turn(1); else if (a === 'reset') reset(); else if (a === 'restore') restore(); else if (a === 'return') go(3); else if (a === 'spec') setSpec(v); else if (a === 'cycle') { S.tool = (S.tool + 1) % 3; poke(live3.find(l => l.i === S.tool)); paint(1); } else if (a === 'first') makeFirst(+v); else if (/^first\d/.test(a)) makeFirst(+a[5]); else if (/^pin\d/.test(a)) focusTool(+a[3]); else if (/^peek\d/.test(a)) { S.tool = +a[4]; go(3); S.zoom = true; frameStep(); setTimeout(() => poke(live3.find(l => l.i === S.tool)), 500); } else if (a === 'save' && e.detail === 0) save(); });
+main.addEventListener('input', e => { if (e.target.id === 'hour') setClock(+e.target.value); });
+// slide to save: a gold knob on a leather bar; a key press works too
+function bindSlide() { const s = $('.slide'); if (!s) return; const k = $('.knob', s); let x0 = null, x = 0; const max = () => s.clientWidth - k.offsetWidth - 12, set = v => { x = clamp(v, 0, max()); s.style.setProperty('--x', x + 'px'); s.style.setProperty('--p', x / max()); }; s.onpointerdown = e => { x0 = e.clientX - x; s.setPointerCapture(e.pointerId); s.classList.add('drag'); s.classList.remove('nudge'); }; s.onpointermove = e => { if (x0 !== null) set(e.clientX - x0); }; const end = () => { if (x0 === null) return; x0 = null; s.classList.remove('drag'); if (x > max() * .86) { set(max()); buzz([12, 40, 24]); s.classList.add('ok'); setTimeout(save, 260); } else { const small = x < 8; set(0); if (small) { void s.offsetWidth; s.classList.add('nudge'); } } }; s.onpointerup = end; s.onpointercancel = end; }
+
+/* ---------- touch ---------- */
+const ptr = new Map(); let g0 = null; const span = () => { const [a, b] = [...ptr.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); auto = false; g0 = { x: e.clientX, y: e.clientY, yaw, tilt: tiltY, ring: P.ring.t, t: clock(), lx: e.clientX, lt: clock(), pinch: ptr.size === 2 ? span() : 0, z: P.zoom.v, moved: g0 && ptr.size === 2 }; yawV = 0; });
+canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); look.x = ((e.clientX - r.left) / r.width) * 2 - 1; look.y = ((e.clientY - r.top) / r.height) * 2 - 1; if (!g0 || !ptr.has(e.pointerId)) return; ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptr.size === 2 && g0.pinch) { P.zoom.to(clamp(g0.z * g0.pinch / span(), .72, 1.24)); g0.moved = true; return; } const dx = e.clientX - g0.x, dy = e.clientY - g0.y; if (Math.hypot(dx, dy) > 9) g0.moved = true; const n = clock(); yawV = mix(yawV, clamp((e.clientX - g0.lx) / Math.max(.008, n - g0.lt) * .006, -9, 9), .4); g0.lx = e.clientX; g0.lt = n; if (S.step === 1) { P.ring.v = P.ring.t = g0.ring - dx / Math.min(VW, 520) * 1.15; P.ring.d = 0; const a = Math.round(P.ring.t), f = P.ring.t - a, A = ROLES[((a % 6) + 6) % 6].hour, Bh = ROLES[(((a + Math.sign(f)) % 6) + 6) % 6].hour; P.hour.to(mix(A, Bh, Math.abs(f))); } else { yaw = g0.yaw + dx * .0085; if (S.step === 2) yaw = clamp(yaw, -1.5, 1.5); tiltY = clamp(g0.tilt + dy * .002, -.2, .4); } });
+const up = e => { ptr.delete(e.pointerId); if (!g0) return; const g = g0, dx = e.clientX - g.x; if (ptr.size) { return; } g0 = null; if (g.pinch) return; if (S.step === 1 && g.moved) { yawV = 0; const f = clamp(-dx / 60, -1, 1), d = Math.abs(dx) > 34 ? Math.sign(-dx) : 0; const n = Math.round(g.ring) + d; P.ring.t = g.ring; P.ring.to(g.ring); if (d) turn(d); else { P.ring.to(n); P.hour.to(S.hour); } return; } if (S.step === 0 && g.moved && Math.abs(yawV) > 4.2) { swap(Math.sign(-yawV) || 1); return; } if (!g.moved) tap(e); };
+canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', e => { ptr.delete(e.pointerId); g0 = null; if (S.step === 1) P.ring.to(Math.round(P.ring.t)); });
+canvas.addEventListener('wheel', e => { e.preventDefault(); P.zoom.to(clamp(P.zoom.t + e.deltaY * .001, .72, 1.24)); }, { passive: false });
+function hitTool(e) { let best = null, bd = 1e9; const r = canvas.getBoundingClientRect(); for (const o of live3) { if (o.gone || o.sc < .1) continue; const g = o.c.g; v3.set(g.position.x, g.position.y + o.sc, g.position.z).project(cam); const a = [(v3.x + 1) / 2 * VW, (1 - v3.y) / 2 * VH]; v3.set(g.position.x, g.position.y + o.sc * 2.1, g.position.z).project(cam); const rad = Math.abs((1 - v3.y) / 2 * VH - a[1]) * 1.12, d = Math.hypot(e.clientX - r.left - a[0], e.clientY - r.top - a[1]); if (d < rad && d < bd) { bd = d; best = o; } } return best; }
+function tap(e) { const n = S.step; if (n === 0) return go(1); const o = hitTool(e); if (n === 1) { const r = canvas.getBoundingClientRect(), x = ((e.clientX - r.left) / VW * 2 - 1 - free.x) / free.w; if (Math.abs(x) > .8) return turn(Math.sign(x)); worlds[S.role].w.tap(clock()); buzz(10); return; } if (n === 2) { if (o) poke(o); else { worlds[S.role].w.tap(clock()); buzz(10); } return; } if (n === 3) { if (o) focusTool(o.i); else if (S.zoom) { S.zoom = false; paint(1, true); } return; } if (n === 4) { if (o) makeFirst(o.i); return; } if (o) poke(o); else worlds[S.role].w.tap(clock()); }
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && S.step && S.step < 5) return go(S.step - 1); if (e.target.matches('input,.chip')) return; if (S.step === 1 && ['ArrowLeft', 'ArrowDown'].includes(e.key)) turn(-1); else if (S.step === 1 && ['ArrowRight', 'ArrowUp'].includes(e.key)) turn(1); else if (S.step === 3 && ['ArrowLeft', 'ArrowRight'].includes(e.key)) { S.tool = (S.tool + (e.key === 'ArrowRight' ? 1 : 2)) % 3; poke(live3.find(l => l.i === S.tool)); paint(1); } });
+$('#sheet').addEventListener('keydown', e => { if (!e.target.classList.contains('chip')) return; const k = [...document.querySelectorAll('.chip')], i = k.indexOf(e.target), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const c = k[(i + d + k.length) % k.length]; c.focus(); setSpec(c.dataset.v); } });
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => location.reload(), 400); });
+
+/* ---------- start ---------- */
+new ResizeObserver(() => { G.resize(main.clientWidth, main.clientHeight); sheet.style.height = 'auto'; sheetH = 0; paint(1, true); }).observe(main);
+(async () => { try { await Promise.race([document.fonts.load('700 40px "Atkinson Hyperlegible Next"'), new Promise(r => setTimeout(r, 900))]); } catch (e) { /* system font */ } buildWorld(0); swapT = clock(); G.resize(main.clientWidth, main.clientHeight); paint(1); for (const k in C) C[k].v = C[k].t; ready = true; if (!manual) requestAnimationFrame(frame); $('#boot').remove(); main.classList.add('ready'); let i = 1; const idle = () => { if (i < 6) { buildWorld(i++); setTimeout(idle, 160); } }; setTimeout(idle, 700); window.__ready = true; })();
+let manual = /[?&#]manual/.test(location.href);
+window.SMD_OB3D = { state: S, show: n => setTools(n), go, tick, setRole: i => { setRole(i); P.ring.set(S.role); if (S.step === 1) paint(1); }, setSpec, focusTool, makeFirst, setClock, stage: G, worlds, P, C, live3, tools3d: Object.keys(TOOLS3D), tap: () => worlds[S.role].w.tap(clock()),
+  // test hook: settle all springs and draw one frame
+  settle(n = 60, dt = .03) { let t = clock(); const sh = G.render; G.render = () => {}; for (let i = 0; i < n; i++) tick(t += dt, dt); G.render = sh; tick(t + dt, dt); } };
