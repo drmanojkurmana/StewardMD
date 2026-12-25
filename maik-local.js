@@ -2912,6 +2912,40 @@
       }).catch(function () { return null; });
     } catch (e) { return Promise.resolve(null); }
   }
+  /* The drugs a page answer SHOWS, checked for this patient. Carboprost and methylergometrine were listed for bleeding after delivery in an asthmatic with
+   * pre-eclampsia, and full-dose aciclovir at eGFR 24: 50 of 100 answers for patients with a second problem were unsafe (blind review, 2026-12-25).
+   * d: the page. -> Promise<{text, bad: generics}|null>, never rejects. */
+  // A page often names the group only. One drug of the group speaks for it in pregnancy and in a contraindication.
+  var DRUG_GROUPS = [[/\bACE ?-?i(?:nhibitors?)?\b|\bACEi\b/i, "enalapril", "ACE inhibitors"], [/\bARBs?\b|\bangiotensin receptor blockers?\b/i, "losartan", "ARBs"], [/\bstatins?\b/i, "atorvastatin", "Statins"], [/\bNSAIDs?\b/, "ibuprofen", "NSAIDs"], [/\btriptans?\b/i, "sumatriptan", "Triptans"], [/\bfluoroquinolones?\b/i, "ciprofloxacin", "Fluoroquinolones"], [/\btetracyclines?\b/i, "doxycycline", "Tetracyclines"]];
+  var NO_CHANGE = /\bno (?:specific |formal |routine |major |initial |starting[- ]?|fixed |general |further )*(?:renal )?(?:dos(?:e|age|ing)[- ]?)?(?:pharmacokinetic studies|adjustments?|reductions?|changes?|is (?:needed|required))\b|\bnot significantly altered\b|\bprovides no specific\b/i, FIRM_KIDNEY = /\bcontraindicat\w*|\bavoid\b(?! (?:prolonged|excessive))|\bmust be\b|\brequire[sd]? (?:dos|a dos|adjust|reduc)|\brequired\b|\breduce\b|\badjust (?:the )?dos|\baccumulat\w*/i;
+  function pageDrugs(q, before, shown, d) {
+    try {
+      var all = q + " . " + before, own = String(d.title) + " " + String(d.population || ""), kid = kidneyBad(all) && !/kidney|renal|nephr|dialysis/i.test(own);
+      var now = drugNames(shown).filter(function (n, i, a) { return a.findIndex(function (m) { return m.g === n.g; }) === i; }).slice(0, 24);
+      var lung = /\b(?:asthma\w*|bronchospasm)\b/i.test(all.replace(RULED_OUT, " ")) && !/asthma/i.test(own);
+      return Promise.all([kid ? doseFinder() : null, loadCautions()]).then(function (x) {
+        var out = [], bad = [], marks = []; now = alsoNamed(shown, now, x[1]);
+        if (/\bcarboprost\b/i.test(shown) && !now.some(function (n) { return /^carboprost/i.test(n.g); })) now.push({ g: "carboprost", n: "carboprost" });
+        DRUG_GROUPS.forEach(function (g) { if (g[0].test(shown) && !now.some(function (n) { return n.g === g[1]; })) now.push({ g: g[1], n: g[2], group: 1 }); });
+        now.forEach(function (n) {
+          var one = [n], why = "", hard = false, r;
+          if (lung && /^(?:propranolol|nadolol|timolol|sotalol|carvedilol|labetalol|atenolol|metoprolol|bisoprolol|nebivolol|esmolol)\b/i.test(n.g)) { why = "asthma: a beta-blocker can cause severe bronchospasm"; hard = true; }
+          if (lung && /^carboprost\b/i.test(n.g)) { why = "asthma: avoid, it can cause bronchospasm"; hard = true; }   // our own bleeding page says so
+          r = why ? [] : contraLines(one, all, "", x[1]).filter(function (c) { return !c.i.every(function (i) { return _conds[i].test(own); }); });
+          if (r.length) { why = "contraindicated in " + r[0].t.replace(/\.$/, ""); hard = true; }
+          r = why ? [] : cautionLines(one, all, "", x[1]).filter(function (c) { return !(/pregnan/.test(c.where) && /pregnan|eclamp|obstet|labour|partum/i.test(own)) && !(/liver/.test(c.where) && /liver|hepat|cirrho|varic|ascit/i.test(own)); });
+          if (r.length) { why = r[0].where + ": " + r[0].t.replace(/\.$/, ""); hard = !/\b(?:trimester|weeks?|term|except|high[- ]dose|low[- ]dose|if|for [a-z]+)\b/i.test(r[0].t); }
+          if (!why && x[0]) {
+            var m = x[0](n.g), t = cleanPassage(m && m.ren && m.ren.text || "");
+            if (!n.group && !/^(?:cholecalciferol|ergocalciferol|vitamin d)\b/i.test(n.g) && !/^no\b[^.;]{0,60}\b(?:adjust|reduc|change)/i.test(t) && FIRM_KIDNEY.test(t) && !/\b(?:specifically indicated|indicated specifically)\b/i.test(t) && !(NO_CHANGE.test(t) && !/\bcontraindicat\w*|\bbelow\b|<|\bsevere\b/i.test(t))) { if (t.length > 220) t = t.slice(0, 220).replace(/[^.;]*$/, "") || t.slice(0, 220); why = "kidney disease: " + t.replace(/\.$/, ""); }
+          }
+          if (why) { marks.push({ re: n.group ? DRUG_GROUPS.filter(function (g) { return g[1] === n.g; })[0][0] : new RegExp("\\b(?:" + [n.g, n.n].map(function (w) { return String(w).split(/[ (\/]/)[0].replace(/[^a-z-]/gi, ""); }).filter(function (w) { return w.length > 4; }).join("|") + ")\\b", "i"), t: hard ? "NOT for this patient" : /^kidney/.test(why) ? "reduce for this patient's kidneys" : "check first for this patient" }); out.push({ h: hard, t: "- **" + n.n.charAt(0).toUpperCase() + n.n.slice(1) + "**, " + why + "." }); if (hard) bad.push(n.g); }
+        });
+        if (!out.length) return null; out.sort(function (a, b) { return b.h - a.h; });
+        return { text: "**Check first for this patient: drugs on this page**\n" + out.slice(0, 6).map(function (o) { return o.t; }).join("\n"), bad: bad, marks: marks, n: out.length };
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
   /* Does this question already have a drug warning or a direct page answer? The chat asks before it offers a monograph:
      "mechanical valve, dabigatran ok?" got "see the monograph first?" and no warning (iPhone 2026-12-24). Never rejects. */
   function warnsFirst(q) {
@@ -4537,6 +4571,17 @@
         if (other && info[other] && G.short(info[other].title) !== name(L[at])) return { unsure: miss ? [other, L[at].ids[0].id] : [L[at].ids[0].id, other] };
         others = (at ? [L[0]] : k > 0 ? [L[k]] : []).concat(L.filter(function (f, i) { return i !== at && i !== 0 && i !== k; })).slice(0, 2).map(name); return at;
       })).then(function (k) {
+        // The drugs shown are checked against this patient first; a dose line of a drug that is contraindicated for them is taken out.
+        var safe = function (t, d) { return pageDrugs(q, "", t, d).then(function (s) {
+          if (!s) return said(t);
+          var at = t.indexOf("\n"), body = s.bad.length ? t.split("\n").filter(function (l) { return !s.bad.some(function (g) { return new RegExp("^- (?:\\*\\*)?" + g.split(/[ (]/)[0].replace(/[^a-z-]/gi, "") + "\\b[^:]{0,60}:", "i").test(l); }); }).join("\n") : t;
+          // Named again further down, the drug still read as advice ("or SC sumatriptan"), so each line that gives it says so at the name.
+          var rest = body.slice(at + 1).split("\n").map(function (l) {
+            if (G.forbids(l.replace(/^- /, "")) || /\bcontraindicated in\b/i.test(l)) return l;
+            s.marks.forEach(function (m) { l = l.replace(m.re, function (w) { return w + " **(" + m.t + ")**"; }); }); return l;
+          }).join("\n");
+          return said(body.slice(0, at + 1) + s.text + "\n\n" + rest);
+        }); };
         var said = function (t) { if (onDelta) try { onDelta(t); } catch (e) {} return { text: t, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null }; };
         var sheet = function (id) { return fetch("/kb/clinical-protocols/" + id + ".json").then(function (r) { return r.ok ? r.json() : null; }); };
         if (k && k.unsure) return Promise.all(k.unsure.map(sheet)).then(function (ds) {
@@ -4545,7 +4590,7 @@
         var p = L[k].ids.slice().sort(function (a, b) { return Math.max.apply(null, b.s) - Math.max.apply(null, a.s); })[0];
         return sheet(p.id).then(function (d) {
           var n = 0; ((d && d.sections) || []).forEach(function (s) { n += (s.items || []).length; }); if (!d || n !== p.s.length) return null;
-          return said(G.answer(d, p.s, q, kid, others));
+          return safe(G.answer(d, p.s, q, kid, others), d);
         });
       });
     }).catch(function () { return null; });
@@ -6979,7 +7024,7 @@ function asksOpen(q) {
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, isThanks: isThanks, asksOpen: asksOpen, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, bedsideClue: bedsideClue, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, isThanks: isThanks, asksOpen: asksOpen, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, bedsideClue: bedsideClue, pageDrugs: pageDrugs, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,
