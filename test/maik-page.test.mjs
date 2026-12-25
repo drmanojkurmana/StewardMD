@@ -55,3 +55,6 @@ test("when the illness written and the page picked differ, both are named and no
   const t = G.unsure("Acute otitis media in adults", "Urinary retention"); assert.match(t, /not sure/); assert.match(t, /Acute otitis media in adults[\s\S]*Urinary retention/); assert.doesNotMatch(t, /\d ?mg/);
   assert.match(readFileSync(new URL("../maik-local.js", import.meta.url), "utf8"), /return \{ unsure: G\.unsure\(/);
 });
+test("a page's short name keeps the illness", () => {
+  assert.equal(G.short("Acute (decompensated) heart failure and pulmonary oedema"), "Acute heart failure and pulmonary oedema"); assert.equal(G.short("Dengue: assessment (India)"), "Dengue"); assert.equal(G.short("Acute appendicitis (adult)"), "Acute appendicitis");
+});
