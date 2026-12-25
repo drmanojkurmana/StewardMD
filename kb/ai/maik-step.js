@@ -39,7 +39,7 @@
       var f = family(p.id), x = fam[f] || (fam[f] = { f: f, s: [], page: -1, ids: [] }); x.s = x.s.concat(p.s); x.ids.push(p); x.page = Math.max(x.page, pageSim[p.id] === undefined ? -1 : pageSim[p.id]);
     });
     var all = Object.keys(fam).map(function (f) { var x = fam[f], t = x.s.slice().sort(function (a, b) { return b - a; }).slice(0, BEST); x.score = x.page + t.reduce(function (a, b) { return a + b; }, 0) / (t.length || 1); return x; }), top = Math.max.apply(null, all.map(function (x) { return x.score; }));
-    // Mumps with azithromycin planned is not typhoid: a keyword page this far below the closest page was wrong 7 times and right never, in 176 plans (2026-12-25).
+    // Mumps with azithromycin planned is not typhoid: a keyword page this far below the closest page was wrong 15 times and right once, in 483 plans (2026-12-25).
     all.forEach(function (x) { x.sure = !!known && family(known) === x.f && top - x.score <= FAR; });
     return all.sort(function (a, b) { return b.sure - a.sure || b.score - a.score; }).slice(0, PAGES);
   }
