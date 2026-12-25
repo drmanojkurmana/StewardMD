@@ -58,7 +58,8 @@
     var p = U.route.steps[U.i], v = V, n = U.i; if (!v) return; L.dot(null);
     if (U.route.id === "larynx") { var q = LX[p.id] || [0, 0.5, 0, 0]; v.set(D.larynx[0].draw, { mode: q[0] ? "say" : "breathe", view: U.view, still: L.reduced() }); v.steer(0, 0); v.depth(q[1]); if (W) W.depth(q[1]); mark(function () { return v.where(q[2], q[3], q[4]); }); }
     else { var d = v.visit(p.id); if (W) W.depth(d); if (L.reduced()) v.snap(); mark(function () { return v.where(p.id); }); }
-    function mark(at) { G.setTimeout(function () { if (V === v && U && U.i === n) { var z = at(); if (z && z.x > 0.04 && z.x < 0.96 && z.y > 0.04 && z.y < 0.96) L.dot(z); } }, L.reduced() ? 60 : 1500); }
+    function mark(at) { if (v.ready && v.ready.then) v.ready.then(function () { dot(at); }); else dot(at); }   // a model still loading has nowhere to put the dot yet
+    function dot(at) { G.setTimeout(function () { if (V === v && U && U.i === n) { var z = at(); if (z && z.x > 0.04 && z.x < 0.96 && z.y > 0.04 && z.y < 0.96) L.dot(z); } }, L.reduced() ? 60 : 1500); }
   }
   function step(d, sel) { U.i += d; var e = G.document.getElementById("osStop"); e.innerHTML = stopHtml(); var b = e.querySelector(sel); if (b) try { b.focus({ preventScroll: true }); } catch (x) {} fly(); }
   A.osnext = function () { if (U.i === U.route.steps.length - 1) return list('[data-act=osroute][data-t="' + U.route.id + '"]'); step(1, "[data-act=osnext]"); };
