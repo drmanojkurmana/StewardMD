@@ -321,27 +321,29 @@ try {
   ok(nucFrame && nucFrame.lit > 10, `Nucleosome (6 instanced groups) renders lit pixels (${nucFrame && nucFrame.lit})`);
   await shot("07-mol-nucleosome-430.png");
 
-  // 3b. μM·Atlas micro-to-macro rhythm player (guided chains + continuous 10 nm <-> 1.7 m scrubber)
+  // 3b. μM·Atlas continuous single-human zoom (1.7 m <-> 12 nm in one 3D scene)
   await ev(`document.querySelector('.as-tab[data-mode="um"]').click(); return 1;`);
-  await until(`var s=window.ANATOSCALE && window.ANATOSCALE._state; return !!(s && s.umActive && !s.loadingMsg && s.meshCount > 0);`, 30000);
+  await until(`var s=window.ANATOSCALE && window.ANATOSCALE._state; return !!(s && s.umActive && s.umReady && !s.loadingMsg);`, 45000);
   const umShown = await ev(`return document.getElementById('asUmHud').hidden === false && document.querySelectorAll('[data-um-chain]').length === 4;`);
-  ok(umShown === true, "μM·Atlas HUD and 4 guided chains render");
-  await ev(`document.querySelector('[data-um-chain="cardiac"]').click(); return 1;`);
+  ok(umShown === true, "μM·Atlas continuous zoom HUD and 4 pathways render");
+  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
   await sleep(160);
-  await ev(`document.querySelector('[data-um="next"]').click(); return 1;`);
-  await until(`var s=window.ANATOSCALE._state; return s.umChainId==='cardiac' && s.organId==='heart' && !s.loadingMsg;`, 30000);
-  await sleep(220);
-  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
-  await sleep(220);
-  await shot("11-umatlas-heart-light-430.png");
-  await ev(`window.ANATOSCALE.setTheme('dark'); return 1;`);
-  await sleep(220);
-  await shot("11-umatlas-heart-dark-430.png");
-  await ev(`var sc=document.getElementById('asUmScrubber'); sc.value='0'; sc.dispatchEvent(new Event('input', { bubbles: true })); return 1;`);
-  await until(`var s=window.ANATOSCALE._state; return s.molId==='nucleosome-1kx5' && !s.loadingMsg;`, 30000);
-  const scrubberOk = await ev(`return window.ANATOSCALE._state.umScaleIdx === 0 && window.ANATOSCALE._state.umPlaying === false;`);
-  ok(scrubberOk === true, "μM·Atlas 10 nm scrubber jumps to Chromatin and pauses auto-play");
-  await ev(`window.ANATOSCALE.setTheme('light'); return 1;`);
+  const umSet = async (val) => {
+    await ev(`var sc=document.getElementById('asUmScrubber'); sc.value='${val}'; sc.dispatchEvent(new Event('input', { bubbles: true })); return 1;`);
+    await sleep(220);
+    return await ev(`return window.ANATOSCALE._readFrame();`);
+  };
+  const umF0 = await umSet(0);
+  await shot("11-um-zoom-000-human.png");
+  const umF28 = await umSet(280);
+  await shot("11-um-zoom-028-chest.png");
+  const umF48 = await umSet(480);
+  await shot("11-um-zoom-048-heart.png");
+  const umF90 = await umSet(900);
+  await shot("11-um-zoom-090-molecule.png");
+  ok(umF0 && umF28 && umF48 && umF90 && umF0.lit > 10 && umF48.lit > 10 && umF90.lit > 10 && umF0.hash !== umF28.hash && umF28.hash !== umF48.hash && umF48.hash !== umF90.hash, "μM·Atlas zooms continuously from human -> chest -> heart -> molecule in one scene");
+  const scrubberOk = await ev(`return Math.abs(window.ANATOSCALE._state.umT - 0.9) < 0.02 && window.ANATOSCALE._state.umPlaying === false;`);
+  ok(scrubberOk === true, "μM·Atlas scrubber seeks directly to 90% and pauses auto-play");
   await ev(`document.querySelector('.as-tab[data-mode="molecule"]').click(); return 1;`);
   await until(`return !window.ANATOSCALE._state.umActive && !window.ANATOSCALE._state.loadingMsg;`, 30000);
 
