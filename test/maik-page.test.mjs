@@ -51,10 +51,17 @@ test("thanks and goodbye are not clinical questions, unless something follows", 
   for (const q of ["thanks", "Ok, thank you so much!", "thx doc", "Shukriya", "thank you for the help", "bye", "good night"]) assert.ok(L.isThanks(q) && L.isGreeting(q), q);
   for (const q of ["thanks, what about the dose?", "bypass graft", "thank you, and for a child?", "ok", "hi"]) assert.ok(!L.isThanks(q), q);
 });
-test("when the illness written and the page picked differ, both are named and no page is opened", () => {
-  const t = G.unsure("Acute otitis media in adults", "Urinary retention"); assert.match(t, /not sure/); assert.match(t, /Acute otitis media in adults[\s\S]*Urinary retention/); assert.doesNotMatch(t, /\d ?mg/);
+test("when the search and the model choose different pages, both are named with the page's own summary", () => {
+  const a = page("acute-otitis-media-adult"), b = page("sudden-hearing-loss"), sum = (d) => JSON.parse(readFileSync(new URL("../kb/clinical-protocols/index.json", import.meta.url))).protocols.find((p) => p.id === d.id);
+  const t = G.unsure([sum(a), sum(b)]); assert.match(t, /not sure/); assert.ok(t.includes(sum(a).summary) && t.includes(sum(b).summary)); assert.match(t, /If it is Sudden hearing loss:/);
   assert.match(readFileSync(new URL("../maik-local.js", import.meta.url), "utf8"), /return \{ unsure: G\.unsure\(/);
 });
 test("a page's short name keeps the illness", () => {
   assert.equal(G.short("Acute (decompensated) heart failure and pulmonary oedema"), "Acute heart failure and pulmonary oedema"); assert.equal(G.short("Dengue: assessment (India)"), "Dengue"); assert.equal(G.short("Acute appendicitis (adult)"), "Acute appendicitis");
+});
+test("the example messages match their vectors, and every page has some", async () => {
+  const at = (f) => new URL("../" + f, import.meta.url), { docs } = await import("../scripts/build-maik-page-vec.mjs"), { hash } = await import("../scripts/build-maik-step-vec.mjs");
+  const j = JSON.parse(readFileSync(at("kb/ai/maik-page-vec.json"))), have = new Set(j.pages.map((p) => p[0]));
+  assert.equal(j.hash, hash(docs()), "the messages changed: run scripts/build-maik-page-vec.mjs"); assert.equal(readFileSync(at("kb/ai/maik-page-vec.i8")).length, j.dims * j.pages.reduce((n, p) => n + p[1], 0));
+  for (const p of JSON.parse(readFileSync(at("kb/clinical-protocols/index.json"))).protocols) assert.ok(have.has(p.id), p.id + " has no message in scripts/maik-page-cases.txt");
 });

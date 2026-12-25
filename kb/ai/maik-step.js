@@ -9,18 +9,19 @@
   var SYSTEM = "You are MaiK, clinical decision support for doctors. The lines from the Knowledge Base are correct. Follow them even when the doctor's plan is different.";
   var ASK = "The doctor plans a step. Use the lines above to help.\nWrite exactly these two parts and nothing else:\n**Guide says:** copy the one line above that is about this exact step in this illness, word for word. If no line is about it, write \"no line about this step\".\n" +
     "**Do now:** 2 to 4 short bullet points that follow that line, the most urgent first, with doses only from the lines above that fit this patient. Never list a step that a line above forbids.";
-  var _v = null, _p = null;
+  var _v = {}, _p = {};
   function family(id) { return String(id).replace(/-(?:india|international)$/, ""); }
   function norm(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9.]+/g, " ").replace(/\.(?= |$)/g, "").trim(); }
 
-  function load() {
-    if (_v) return Promise.resolve(_v);
-    if (!_p) _p = Promise.all([fetch("/kb/ai/maik-step-vec.json").then(function (r) { return r.ok ? r.json() : null; }), fetch("/kb/ai/maik-step-vec.i8").then(function (r) { return r.ok ? r.arrayBuffer() : null; })]).then(function (x) {
+  /** The vectors of every page line, or of another list built the same way (maik-page-vec: the messages of scripts/maik-page-cases.txt). */
+  function load(name) {
+    name = name || "maik-step-vec"; if (_v[name]) return Promise.resolve(_v[name]);
+    if (!_p[name]) _p[name] = Promise.all([fetch("/kb/ai/" + name + ".json").then(function (r) { return r.ok ? r.json() : null; }), fetch("/kb/ai/" + name + ".i8").then(function (r) { return r.ok ? r.arrayBuffer() : null; })]).then(function (x) {
       if (!x[0] || !x[1]) return null;
       var v = new Int8Array(x[1]), n = 0; x[0].pages.forEach(function (p) { n += p[1]; });
-      return v.length === n * x[0].dims ? (_v = { d: x[0].dims, pages: x[0].pages, v: v }) : null;
-    }).catch(function () { return null; }).then(function (r) { if (!r) _p = null; return r; });
-    return _p;
+      return v.length === n * x[0].dims ? (_v[name] = { d: x[0].dims, pages: x[0].pages, v: v }) : null;
+    }).catch(function () { return null; }).then(function (r) { if (!r) delete _p[name]; return r; });
+    return _p[name];
   }
   /** Similarity of the question to every line, page by page. qv is the question's full vector; its first numbers are a shorter vector. */
   function lineSims(V, qv) {

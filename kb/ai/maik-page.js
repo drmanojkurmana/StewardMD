@@ -82,8 +82,9 @@
   }
   /** A page's name without its brackets and subtitle. "Acute (decompensated) heart failure" was cut to "Acute". */
   function short(t) { return String(t).replace(/\s*\([^)]*\)/g, "").split(/[:(]/)[0].trim(); }
-  function unsure(a, b) {
-    return "**MaiK is not sure which illness this is.** It could be:\n- " + a + "\n- " + b + "\n\nAsk again and name the illness you suspect. MaiK will then show the StewardMD page for it.\n\nReference: StewardMD Knowledge Base.";
+  /** Two pages that may fit: each by name with the page's own summary, for the doctor to choose. */
+  function unsure(pages) {
+    return "**MaiK is not sure which illness this is.** Two StewardMD pages may fit:\n\n" + pages.map(function (p) { return "**If it is " + short(p.title) + ":** " + p.summary; }).join("\n\n") + "\n\nAsk again and name the illness you suspect to see its full page.\n\nReference: StewardMD Knowledge Base.";
   }
   root.SMD_MAIK_PAGE = { short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_PAGE;
