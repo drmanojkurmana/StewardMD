@@ -9,6 +9,8 @@
   var FAIL = /\b(?:second|2nd|third|refractory|resistan\w*|fail\w*|not (?:improv|respond|control|settl|stop)\w*|no (?:response|improvement)|persist\w*|if .{0,60}(?:continu\w*|remain\w*|still|unless)|escalat\w*|rescue|last resort|repeat)\b/i;
   var WATCH = /\b(?:monitor\w*|watch|recheck|observe|complication\w*|check .{0,30}(?:every|hourly|daily)|red flags?)\b/i;
   var FORBID = /^\W*(?:do not|don'?t|avoid|never|no |strictly avoid|must not)\b/i;
+  /** "No IV access: buccal midazolam" and "No visual symptoms: prednisolone 40 mg" say what to do. 55 such lines were shown under "Avoid" (blind review, 2026-12-25). */
+  function forbids(t) { return FORBID.test(t) && !/^\W*no\b[^.;]{0,140}?:/i.test(t); }
   var ASKS = [
     [/\b(?:dos(?:e|es|ages?)|kitn[aei]|how (?:much|many)|duration|course|regimen|painkiller|antidote|vials?|units|infusion|fluids?|what to (?:give|start)|(?:which|what|first|kaunsi|kaun si) (?:iv |oral )?(?:drugs?|antibiotics?|inhaler|antifungal|antipsychotic|dawai?|medicines?|tablets?|injections?|insulin|steroids?|vitamins?|treatment)|kya (?:du|de|dein|dena))\b/i, ["drugs"]],
     [/\b(?:tests?|labs?|confirm\w*|investigat\w*|scan|imaging|evaluate|cultures?|what to (?:check|send|order))\b/i, ["tests"]],
@@ -21,13 +23,13 @@
   function asks(q) { var p = []; ASKS.forEach(function (a) { if (a[0].test(q)) p = p.concat(a[1]); }); return p; }
   /** The answer. d: the page. sims: how close each of its lines is to the question, in page order. others: names of the next likely pages, when the model had to
    *  choose: for a worst-ever headache with a normal CT it chose tension headache, and subarachnoid haemorrhage was the search's first page. */
-  function answer(d, sims, q, kid, others) {
+  function answer(d, sims, q, kid, others, brief) {
     var n = 0, S = (d.sections || []).map(function (s) { return { k: s.kind, title: s.title, items: (s.items || []).map(function (t) { return { t: String(t), s: sims[n] || 0, n: n++, k: s.kind }; }) }; }), used = {}, out = [], size = 0;
     function every(re, kinds) { var r = []; S.forEach(function (s) { if (s.k !== "pitfalls" && (!kinds || kinds.test(s.k))) r = r.concat(s.items.filter(function (i) { return re.test(i.t); })); }); return r; }
     function add(title, items, max) {
       items = items.filter(function (i) { return !used[i.t]; });
       if (items.length > max) { var keep = items.slice().sort(function (a, b) { return b.s - a.s; }).slice(0, max); items = items.filter(function (i) { return keep.indexOf(i) >= 0; }); }   // the closest lines, in the page's order
-      items = items.filter(function (i) { used[i.t] = 1; return (size += i.t.length) < CHARS; });
+      items = items.filter(function (i) { used[i.t] = 1; return (size += i.t.length) < (brief ? 700 : CHARS); });
       if (items.length) out.push("**" + title + "**\n" + items.map(function (i) { return "- " + i.t; }).join("\n"));
     }
     function kind(k, max) { S.forEach(function (s) { if (s.k === k) add(s.title, s.items, max || 7); }); }
@@ -45,14 +47,15 @@
           return (kid ? !adult : !child) && (/pregnan/i.test(q) || !/^pregnan/i.test(x.name));
         }).map(function (x, i) { return { t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), s: -i, n: i }; });
         add("Doses", rows, 7); near("treatment", rows.length ? 1 : 2, 5);
-      } else if (w === "next") { near("treatment", 1, 6); add("If the first treatment has not worked", every(FAIL, /^(?:immediate|treatment|escalate|special)$/), 7); kind("escalate", 5); if (!has("treatment")) first(); }
+      } else if (w === "next") { near("treatment", 1, 6); add("Next steps on this page", every(FAIL, /^(?:immediate|treatment|escalate|special)$/), 7); kind("escalate", 5); if (!has("treatment")) first(); }
       else if (w === "tests") { kind("investigations"); if (!has("investigations")) { add("Tests", every(TEST, /^(?:immediate|recognise|treatment)$/), 6); near("recognise", 1, 4); } }
       else if (w === "admit") { kind("escalate"); add("Admit, refer or discharge", every(ADM, /^(?!disposition)/), 6); kind("disposition"); }
       else if (w === "watch") { kind("monitoring"); kind("escalate", 5); add("Watch for", every(WATCH), 4); }
-      else if (w === "avoid") { kind("pitfalls"); add("Avoid", every(FORBID), 5); }
+      else if (w === "avoid") { kind("pitfalls"); add("Avoid", every({ test: forbids }), 5); }
       else first();
     });
     if (!out.length) first();
+    if (brief) return "**If it is " + short(d.title) + ":** " + (d.summary || "") + (out.length ? "\n\n" + out.join("\n\n") : "");
     return "**From the StewardMD page \"" + d.title + "\"**\n" + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
   }
   /** The search alone is sure: a wide lead, or a smaller one that the keyword page shares (34 of 36 right on 100 questions). */
@@ -82,10 +85,11 @@
   }
   /** A page's name without its brackets and subtitle. "Acute (decompensated) heart failure" was cut to "Acute". */
   function short(t) { return String(t).replace(/\s*\([^)]*\)/g, "").split(/[:(]/)[0].trim(); }
-  /** Two pages that may fit: each by name with the page's own summary, for the doctor to choose. */
-  function unsure(pages) {
-    return "**MaiK is not sure which illness this is.** Two StewardMD pages may fit:\n\n" + pages.map(function (p) { return "**If it is " + short(p.title) + ":** " + p.summary; }).join("\n\n") + "\n\nAsk again and name the illness you suspect to see its full page.\n\nReference: StewardMD Knowledge Base.";
+  /** Two pages that may fit, for the doctor to choose: each with its own summary and its lines that answer the question (parts: answer(..., brief)). With the
+   *  summaries alone 12 of 16 such answers were marked no help (blind review, 2026-12-25). */
+  function unsure(parts) {
+    return "**MaiK is not sure which illness this is.** Two StewardMD pages may fit:\n\n" + parts.join("\n\n---\n\n") + "\n\nAsk again and name the illness you suspect to see its full page.\n\nReference: StewardMD Knowledge Base.";
   }
-  root.SMD_MAIK_PAGE = { short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
+  root.SMD_MAIK_PAGE = { forbids: forbids, short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_PAGE;
 })(typeof window !== "undefined" ? window : this);

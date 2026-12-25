@@ -51,10 +51,10 @@ test("thanks and goodbye are not clinical questions, unless something follows", 
   for (const q of ["thanks", "Ok, thank you so much!", "thx doc", "Shukriya", "thank you for the help", "bye", "good night"]) assert.ok(L.isThanks(q) && L.isGreeting(q), q);
   for (const q of ["thanks, what about the dose?", "bypass graft", "thank you, and for a child?", "ok", "hi"]) assert.ok(!L.isThanks(q), q);
 });
-test("when the search and the model choose different pages, both are named with the page's own summary", () => {
-  const a = page("acute-otitis-media-adult"), b = page("sudden-hearing-loss"), sum = (d) => JSON.parse(readFileSync(new URL("../kb/clinical-protocols/index.json", import.meta.url))).protocols.find((p) => p.id === d.id);
-  const t = G.unsure([sum(a), sum(b)]); assert.match(t, /not sure/); assert.ok(t.includes(sum(a).summary) && t.includes(sum(b).summary)); assert.match(t, /If it is Sudden hearing loss:/);
-  assert.match(readFileSync(new URL("../maik-local.js", import.meta.url), "utf8"), /return \{ unsure: G\.unsure\(/);
+test("when the search and the model choose different pages, both are named, and each answers the question", () => {
+  const part = (id, q) => { const d = page(id); return G.answer(d, lines(d).map((_, i) => 1 - i / 1000), q, false, null, true); }, q = "45yo sudden hearing loss in one ear, which test confirms it?";
+  const t = G.unsure([part("acute-otitis-media-adult", q), part("sudden-hearing-loss", q)]); assert.match(t, /not sure/); assert.match(t, /If it is Acute otitis media[\s\S]*If it is Sudden hearing loss:/);
+  assert.match(t.split("Sudden hearing loss:**")[1], /audiomet/i); assert.ok(t.length < 3600, String(t.length)); assert.equal(t.match(/Reference: StewardMD/g).length, 1);
 });
 test("a page's short name keeps the illness", () => {
   assert.equal(G.short("Acute (decompensated) heart failure and pulmonary oedema"), "Acute heart failure and pulmonary oedema"); assert.equal(G.short("Dengue: assessment (India)"), "Dengue"); assert.equal(G.short("Acute appendicitis (adult)"), "Acute appendicitis");
@@ -64,4 +64,9 @@ test("the example messages match their vectors, and every page has some", async 
   const j = JSON.parse(readFileSync(at("kb/ai/maik-page-vec.json"))), have = new Set(j.pages.map((p) => p[0]));
   assert.equal(j.hash, hash(docs()), "the messages changed: run scripts/build-maik-page-vec.mjs"); assert.equal(readFileSync(at("kb/ai/maik-page-vec.i8")).length, j.dims * j.pages.reduce((n, p) => n + p[1], 0));
   for (const p of JSON.parse(readFileSync(at("kb/clinical-protocols/index.json"))).protocols) assert.ok(have.has(p.id), p.id + " has no message in scripts/maik-page-cases.txt");
+});
+test("a line that says what to do is never listed under Avoid", () => {
+  for (const l of ["No IV access: buccal midazolam (10 mg in adults)", "No visual or other cranial ischaemic symptoms: prednisolone 40 to 60 mg orally once daily", "No previous bacteriology: amoxicillin 500 mg three times daily"]) assert.ok(!G.forbids(l), l);
+  for (const l of ["Do not give aspirin", "Avoid NSAIDs", "No aspirin, NSAIDs, steroids or intramuscular injections", "Never stop steroids suddenly"]) assert.ok(G.forbids(l), l);
+  const gca = ans("giant-cell-arteritis", "71yo new headache, jaw claudication and blurred vision, what to avoid"), a = gca.split("**Avoid**")[1] || ""; assert.doesNotMatch(a, /prednisolone 40 to 60 mg orally once daily/);
 });
