@@ -105,6 +105,6 @@ export async function readLight(url) {
   let b = new Uint8Array(await r.arrayBuffer());
   if (b[0] === 0x1f && b[1] === 0x8b) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   const n = new DataView(b.buffer).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), at = 4 + n;
-  return { meshes: new Map(h.meshes.map((m) => [m[0], m])), extra: h.extra, bytes: (o, c) => b.slice(at + o, at + o + c) };
+  return { parts: Array.isArray(h) ? h : null, meshes: new Map((h.meshes || []).map((m) => [m[0], m])), extra: h.extra, bytes: (o, c) => b.slice(at + o, at + o + c) };
 }
 export function litArray(rgb) { const n = rgb.length / 3, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) a[i * 4 + k] = rgb[i * 3 + k] / 255; a[i * 4 + 3] = 1; } return a; }

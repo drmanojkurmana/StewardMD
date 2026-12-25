@@ -41,3 +41,15 @@ test("AngioLAB: light and fat for both sizes of its heart, corner for corner", (
   }
   const p = readFileSync(new URL("index.html", A), "utf8"); assert.ok(p.indexOf("./kardia-tissue.js") > 0 && p.indexOf("./kardia-tissue.js") < p.indexOf("assets/index-"));
 });
+test("AngioLAB room: every part whole, on a group the lab moves, lit, and the patient under the drape", () => {
+  const A = new URL("../kardia/angiolab/", import.meta.url), a = gunzipSync(readFileSync(new URL("kardia-room.bin.gz", A))), k = a.readUInt32LE(0), parts = JSON.parse(a.subarray(4, 4 + k).toString()), d = a.subarray(4 + k), names = parts.map((p) => p[0]);
+  for (const n of ["C", "telescope", "housing", "panel", "tube", "collimator", "column", "mattress", "drape", "cap", "patient", "floor"]) assert.ok(names.includes(n), n);
+  const box = {}; let tri = 0;
+  for (const [n, on, mat, nv, ni, unit, po, io, ao, uo] of parts) {
+    assert.ok(["root", "bed", "prop", "orb", "car", "det", "tube"].includes(on), n); assert.ok(nv < 65536 && ni % 3 === 0); tri += ni / 3;
+    for (let i = 0; i < ni; i += 7) assert.ok(d.readUInt16LE(io + i * 2) < nv, n); let top = 0; for (let i = 0; i < nv; i++) top = Math.max(top, d[ao + i]); assert.ok(top > 90, n + " is lit"); assert.equal(uo >= 0, mat === "skin");
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < nv * 3; i++) { const v = d.readInt16LE(po + i * 2) * unit; lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v); } box[n] = [lo, hi];
+  }
+  assert.ok(tri < 90000); const [lo, hi] = box.patient; assert.ok(hi[1] > 390 && hi[1] < 450 && lo[2] > -165 && hi[2] < 130, "the patient lies with the heart at 0"); assert.ok(box.telescope[0][2] === -0.5 && box.telescope[1][2] === 0.5);
+  assert.match(readFileSync(new URL("kardia-tissue.js", A), "utf8"), /another room/);
+});
