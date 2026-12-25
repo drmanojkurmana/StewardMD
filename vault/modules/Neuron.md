@@ -19,3 +19,7 @@
   - Stool and reflex hammer: designed in 3D Builds ("Exam stool and reflex hammer"), `tools/patient/props.py` makes `neuron/people/props.glb`. A tap on a reflex brings the camera to the joint and the hammer strikes before the limb jerks (`swing`, `nearer` in `neuron-patient.js`, `HIT` in `neuron-lesion.js`). With reduced motion there is no hammer and no camera move.
   - The drawn face and the grey body are left only for a phone without WebGL2. The palate inset is `neuron/people/palate-{0,R,L}.webp` (R: the right side is weak), drawn by `tools/neuron-palate.html`.
 - File budget of the module: 9 MB since 2026-12-25 (was 4 MB).
+
+## Nerve Lab limbs (2026-12-25)
+
+The drawn arm and leg are gone. `neuron/nerve/{armP,armD,legL,legM}.webp` are pictures of the shared patient's right arm (palm side, back) and right leg (outer, inner side), taken with `tools/neuron-nerve-limbs.html?who=man2&view=armP` (serve the repo; `window.png()`, `window.marks` = the joints). Left studies turn the picture over. Shock, recording and nerve positions (`AT` in `neuron-nerve.js`) are read off those joints; `PIC` says where a picture lies. Change the patient or the camera and both must be read again.
