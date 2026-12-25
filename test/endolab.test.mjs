@@ -491,6 +491,24 @@ test('epiglottis in 3D: an arch above the larynx on the way in, clear of the ope
   assert.ok(pts(11.3).every(([, y]) => y > 1), 'out of view once the tip has passed');
 });
 
+test('sculpted throat: the file is sound, replaces the plate, meets the wall, clears the tip all the way in, and is optional', () => {
+  const f = readFileSync(new URL('../assets/endolab/throat.bin', import.meta.url)), buf = f.buffer.slice(f.byteOffset, f.byteOffset + f.length), F = GL.FLOATS;
+  const at = (s) => { const st = M.newState('ogd-photo', 1); st.s = s; st.air = 0.6; centreTip(st); return st; };
+  const plain = GL.buildScene(at(9), 1).buf.nv;
+  assert.equal(GL.setThroat(buf.slice(0, 900)), false, 'a cut-off file is refused');
+  try {
+    assert.equal(GL.setThroat(buf), true);
+    for (let s = 8; s < 14.5; s += 0.1) {
+      const b = GL.buildScene(at(s), 1).buf; assert.ok(b.nv > 0 && b.nv < 30000 && b.ni < 180000 && b.ni % 3 === 0, 'fits the buffers at ' + s);
+      for (let i = 0; i < b.ni; i++) assert.ok(b.i[i] < b.nv);
+      let near = 9; for (let k = 0; k < b.nv; k++) { const o = k * F; for (let j = 0; j < 10; j++) if (!Number.isFinite(b.v[o + j])) assert.fail('a number is missing at ' + s); if (b.v[o + 2] > 0.02 && b.v[o + 2] < 0.12) near = Math.min(near, Math.hypot(b.v[o], b.v[o + 1])); }
+      assert.ok(near > 0.10, 'the lens never enters the tissue: ' + near.toFixed(3) + ' cm at ' + s.toFixed(1));
+    }
+    assert.notEqual(GL.buildScene(at(9), 1).buf.nv, plain, 'it takes the place of the plate');
+  } finally { GL.setThroat(null); }
+  assert.equal(GL.buildScene(at(9), 1).buf.nv, plain, 'and without it the plate is back');
+});
+
 test('oesophagus in 3D with little air: uneven folds close it to a cleft, and air opens it', () => {
   const ring = (air) => { const st = M.newState('ogd-photo', 1); st.s = 27; st.air = air; centreTip(st); return Array.from({ length: 96 }, (_, i) => { const w = GL.wallScreen(st, 29, i / 96 * Math.PI * 2, 3, 0); return w.r * w.m; }); };
   const shut = ring(0.05), open = ring(0.7), mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
@@ -609,7 +627,7 @@ test('retroflexion, pylorus, duodenum: the shaft enters the cardia from the near
   // No seam: where the wall grid closes on itself the first and last points are the same, in place and in texture.
   let cols = 1; while (Math.hypot(B.v[cols * F] - B.v[0], B.v[cols * F + 1] - B.v[1], B.v[cols * F + 2] - B.v[2]) < 1e-6 || Math.abs(B.v[(cols + 40 * 0) * F + 6] - B.v[6]) < 1e-6 && cols < 200) cols++;
   assert.ok(cols >= 120, 'one row of the retroflexed wall is ' + cols);
-  for (const r of [10, 30, 50]) for (let k = 0; k < 10; k++) assert.ok(Math.abs(B.v[r * 121 * F + k] - B.v[(r * 121 + 120) * F + k]) < 1e-5, 'row ' + r + ' closes');
+  for (const r of [10, 30, 50, 80]) for (let k = 0; k < 10; k++) assert.ok(Math.abs(B.v[r * 241 * F + k] - B.v[(r * 241 + 240) * F + k]) < 1e-5, 'row ' + r + ' closes');
   // Circular folds of D2 stand out but stay off the nearest rings (no blown-out wall at the rim).
   const d = M.newState('ogd-photo', 1); d.s = 69.5;
   const at = (s) => { let lo = 9; for (let j = 0; j < 64; j++) lo = Math.min(lo, GL.wallAt(d, s, j / 64 * Math.PI * 2, 0).m); return lo; };

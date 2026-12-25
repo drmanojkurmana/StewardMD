@@ -3191,7 +3191,7 @@
 
   // openVerify is deliberately NOT gated on canPrescribe(): checking someone else's prescription is
   // not prescribing, and the pharmacist doing it may not be a prescriber at all.
-  window.SMD_RX = { open: open, openVerify: openVerify, canPrescribe: canPrescribe, verifiedInfo: verifiedInfo, _getNmc: getNmc, _setNmc: setNmc, getClinic: getClinic, _parseVoiceRx: parseVoiceRx, _analyzeRegimenSafety: analyzeRegimenSafety, _getDrugTimingBadge: getDrugTimingBadge, _rxDoc: rxDoc };
+  window.SMD_RX = { open: open, openVerify: openVerify, canPrescribe: canPrescribe, verifiedInfo: verifiedInfo, _getNmc: getNmc, _setNmc: setNmc, getClinic: getClinic, getSign: getSign, _templates: rxTemplates, _verifiedSync: function () { return !!(_vcache && _vcache.verified && !_vcache.trainee); }, _regNoSync: function () { return (_vcache && _vcache.verified && !_vcache.trainee && _vcache.regNo) || ""; }, _parseVoiceRx: parseVoiceRx, _analyzeRegimenSafety: analyzeRegimenSafety, _getDrugTimingBadge: getDrugTimingBadge, _rxDoc: rxDoc };
 
   /* Prime the verification cache at boot.
    * canPrescribe() is a SYNCHRONOUS read of _vcache, but ONLY verifiedInfo() fills it — and that

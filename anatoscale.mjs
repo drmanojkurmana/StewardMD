@@ -274,61 +274,80 @@ const SCALE_LABELS = {
   defaultMol: { label: "12 nm", width: 56 }
 };
 
-// Continuous micro-to-macro stops ordered 10 nm -> 1.7 m for μM·Atlas scrubber.
-const UM_SCALE_STOPS = [
-  { scale: "10 nm", title: "Chromatin (Nucleosome)", mode: "molecule", id: "nucleosome-1kx5" },
-  { scale: "12 nm", title: "HMG-CoA reductase + Atorvastatin", mode: "molecule", id: "statin" },
-  { scale: "12 nm", title: "CaV1.2 + Amlodipine", mode: "molecule", id: "amlodipine" },
-  { scale: "50 nm", title: "Mitochondrial OXPHOS", mode: "molecule", id: "mito" },
-  { scale: "12 cm", title: "Heart (Lead II ECG)", mode: "organ", id: "heart" },
-  { scale: "15 cm", title: "Brain & Cortical Lobes", mode: "organ", id: "brain" },
-  { scale: "18 cm", title: "Liver & Portal Tree", mode: "organ", id: "liver" },
-  { scale: "22 cm", title: "Lungs & Airway", mode: "organ", id: "lungs" },
-  { scale: "1.7 m", title: "Whole Body", mode: "whole", id: "body" }
-];
-
-// Guided micro-to-macro story chains for μM·Atlas one-rhythm playback.
+// Guided continuous single-human zoom pathways for μM·Atlas (1.7 m <-> 12 nm in one 3D scene).
 const UM_CHAINS = [
-  {
-    id: "statin",
-    label: "Statin",
-    steps: [
-      { mode: "whole", id: "body", scale: "1.7 m", title: "Whole body circulation" },
-      { mode: "organ", id: "liver", scale: "18 cm", title: "Liver metabolism" },
-      { mode: "molecule", id: "statin", scale: "12 nm", title: "Atorvastatin at HMG-CoA" },
-      { mode: "molecule", id: "mito", scale: "50 nm", title: "Mitochondrial OXPHOS" }
-    ]
-  },
   {
     id: "cardiac",
     label: "Cardiac",
+    wholeKey: "heart",
+    organId: "heart",
+    molId: "amlodipine",
     steps: [
-      { mode: "whole", id: "body", scale: "1.7 m", title: "Whole body vessels" },
-      { mode: "organ", id: "heart", scale: "12 cm", title: "Beating heart + Lead II" },
-      { mode: "molecule", id: "amlodipine", scale: "12 nm", title: "Amlodipine at CaV1.2" },
-      { mode: "molecule", id: "lisinopril", scale: "12 nm", title: "Lisinopril at ACE" }
+      { t: 0.0, scale: "1.7 m", title: "Full human body" },
+      { t: 0.48, scale: "12 cm", title: "Beating heart + Lead II" },
+      { t: 1.0, scale: "12 nm", title: "Amlodipine inside CaV1.2" }
+    ]
+  },
+  {
+    id: "statin",
+    label: "Statin",
+    wholeKey: "liver",
+    organId: "liver",
+    molId: "statin",
+    steps: [
+      { t: 0.0, scale: "1.7 m", title: "Full human body" },
+      { t: 0.48, scale: "18 cm", title: "Liver & portal tree" },
+      { t: 1.0, scale: "12 nm", title: "Atorvastatin at HMG-CoA" }
     ]
   },
   {
     id: "airway",
     label: "Airway",
+    wholeKey: "lungs",
+    organId: "lungs",
+    molId: "albuterol",
     steps: [
-      { mode: "whole", id: "body", scale: "1.7 m", title: "Whole body torso" },
-      { mode: "organ", id: "lungs", scale: "22 cm", title: "Breathing lungs" },
-      { mode: "molecule", id: "albuterol", scale: "12 nm", title: "Albuterol at beta-2 receptor" }
+      { t: 0.0, scale: "1.7 m", title: "Full human body" },
+      { t: 0.48, scale: "22 cm", title: "Breathing lungs" },
+      { t: 1.0, scale: "12 nm", title: "Albuterol at beta-2 receptor" }
     ]
   },
   {
     id: "brain",
     label: "Brain",
+    wholeKey: "brain",
+    organId: "brain",
+    molId: "sertraline",
     steps: [
-      { mode: "whole", id: "body", scale: "1.7 m", title: "Whole body nervous system" },
-      { mode: "organ", id: "brain", scale: "15 cm", title: "Cortical lobes + deep nuclei" },
-      { mode: "molecule", id: "sertraline", scale: "12 nm", title: "Sertraline at SERT" },
-      { mode: "molecule", id: "nucleosome-1kx5", scale: "10 nm", title: "Chromatin (147 bp DNA)" }
+      { t: 0.0, scale: "1.7 m", title: "Full human body" },
+      { t: 0.48, scale: "15 cm", title: "Brain & cortical lobes" },
+      { t: 1.0, scale: "12 nm", title: "Sertraline at SERT" }
     ]
   }
 ];
+
+function smoothstep(edge0, edge1, x) {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+function formatUmScale(umT, chainId) {
+  const organMeters = chainId === "lungs" ? 0.22 : (chainId === "liver" ? 0.18 : (chainId === "brain" ? 0.15 : 0.12));
+  const t = Math.max(0, Math.min(1, umT));
+  // Two-segment log scale matching the exact zoom keyframes: 0 -> 1.7 m, 0.48 -> organ size, 1.0 -> 12 nm.
+  let meters;
+  if (t <= 0.48) {
+    meters = 1.7 * Math.pow(organMeters / 1.7, t / 0.48);
+  } else {
+    meters = organMeters * Math.pow(1.2e-8 / organMeters, (t - 0.48) / 0.52);
+  }
+  if (meters >= 1) return meters.toFixed(1) + " m";
+  if (meters >= 0.01) return Math.round(meters * 100) + " cm";
+  if (meters >= 0.001) return (meters * 1000).toFixed(1) + " mm";
+  if (meters >= 1e-6) return (meters * 1e6 >= 10 ? Math.round(meters * 1e6) : (meters * 1e6).toFixed(1)) + " \u03bcm";
+  const nm = meters * 1e9;
+  return (nm >= 10 ? Math.round(nm) : nm.toFixed(1)) + " nm";
+}
 
 function colorHexForKey(key, fallbackHex) {
   if (ANATOMY_COLORS[key] !== undefined) return ANATOMY_COLORS[key];
@@ -850,12 +869,12 @@ function createRuntime() {
     explode: 0, // 0..1
     heartBpm: 70,
     umActive: false,
-    umChainId: "statin",
-    umStepIdx: 0,
+    umChainId: "cardiac",
+    umT: 0, // 0 = full human (1.7 m) -> 0.48 = organ -> 1.0 = molecule (12 nm)
+    umDir: 1, // 1 = zoom in (macro->micro), -1 = zoom out (micro->macro)
     umPlaying: false,
     umSpeed: 1,
-    umElapsed: 0,
-    umScaleIdx: UM_SCALE_STOPS.length - 1,
+    umManualOrbit: false,
     loadedWhole: {},
     loadedOrgans: {},
     loadedMols: {},
@@ -884,7 +903,11 @@ function createRuntime() {
   let stripEl = null;
   let toolbarEl = null;
   let umHudEl = null;
+  let umScrubberEl = null;
+  let umScaleReadoutEl = null;
+  let umTitleEl = null;
   let umProgressFillEl = null;
+  let umScene = null; // { chainId, root, wholeGroup, organGroup, molGroup, wholeMeshes, organMeshes, molMeshes, wholeCenter, organAnchor, d0, d1, d2, ligGroups }
   let sheetEl = null;
   let sheetTitleEl = null;
   let sheetSubEl = null;
@@ -1090,6 +1113,7 @@ function createRuntime() {
     primaryLigandGroups = [];
     labelAnchors = [];
     explodeCenter.set(0, 0, 0);
+    umScene = null;
     if (labelsEl) labelsEl.innerHTML = "";
     if (labSvgEl) labSvgEl.innerHTML = "";
     muscleMesh = null;
@@ -1176,18 +1200,42 @@ function createRuntime() {
       cancelGlide();
       camera.position.copy(toPos);
       controls.target.copy(toTarget);
-      // Guided μM·Atlas auto-play timer (pauses on user touch/drag via canvas pointerdown)
-    if (state.umActive && state.umPlaying && !state.loadingMsg) {
-      const stepDur = 4.2 / Math.max(0.5, state.umSpeed);
-      state.umElapsed += dt;
-      if (umProgressFillEl) {
-        umProgressFillEl.style.width = Math.min(100, Math.round((state.umElapsed / stepDur) * 100)) + "%";
+      // Continuous single-human Powers-of-Ten zoom & living physiology inside μM·Atlas
+    if (state.umActive && umScene) {
+      if (state.playing && !reducedMotion()) {
+        simTime += dt;
+        if (umScene.chainId === "cardiac") {
+          const bps = Math.max(0.5, state.heartBpm / 60);
+          const phase = (simTime * bps) % 1;
+          const beat = Math.exp(-Math.pow((phase - 0.34) / 0.075, 2));
+          const sc = 1 + 0.032 * beat;
+          if (umScene.organGroup) {
+            for (const m of umScene.organMeshes) {
+              if (m.userData && (m.userData.key === "lv" || m.userData.key === "rv" || m.userData.key === "la" || m.userData.key === "ra")) {
+                m.scale.set(sc, sc * (1 - 0.008 * beat), sc);
+              }
+            }
+          }
+          if (!ecgWrapEl.hidden) drawEcgFrame(phase);
+          needsRender = true;
+        } else if (umScene.chainId === "airway") {
+          const breath = 0.5 - 0.5 * Math.cos(simTime * (2 * Math.PI / 4.2));
+          const sc = 1 + 0.022 * breath;
+          for (const m of umScene.organMeshes) {
+            if (m.userData && /lobe|rul|rml|rll|lul|lll/.test(m.userData.key || "")) {
+              m.scale.set(sc, 1 + 0.014 * breath, sc);
+            }
+          }
+          needsRender = true;
+        }
       }
-      if (state.umElapsed >= stepDur) {
-        const chain = currentUmChain();
-        state.umStepIdx = (state.umStepIdx + 1) % chain.steps.length;
-        state.umElapsed = 0;
-        applyUmStep(chain.steps[state.umStepIdx], true);
+
+      if (state.umPlaying && !state.loadingMsg) {
+        const durSec = 14 / Math.max(0.5, state.umSpeed); // smooth 14s dive at 1x
+        let nextT = state.umT + state.umDir * (dt / durSec);
+        if (nextT >= 1) { nextT = 1; state.umDir = -1; renderUmHud(); }
+        else if (nextT <= 0) { nextT = 0; state.umDir = 1; renderUmHud(); }
+        applyUmFrame(nextT, true);
       }
     }
 
@@ -2199,28 +2247,434 @@ function createRuntime() {
     return UM_CHAINS.find((c) => c.id === state.umChainId) || UM_CHAINS[0];
   }
 
-  function syncUmScaleIdx(mode, id) {
-    const idx = UM_SCALE_STOPS.findIndex((s) => s.mode === mode && (mode === "whole" || s.id === id));
-    if (idx >= 0) state.umScaleIdx = idx;
+  function umStageLabel(chain, t) {
+    if (t < 0.30) return chain.steps[0].title;
+    if (t < 0.72) return chain.steps[1].title;
+    return chain.steps[2].title;
   }
 
-  async function applyUmStep(step, autoPlayKeep) {
-    if (!step) return;
-    state.umElapsed = 0;
-    syncUmScaleIdx(step.mode, step.id);
-    if (!autoPlayKeep) state.umPlaying = false;
-    renderUmHud();
-    if (step.mode === "whole") {
-      state.mode = "whole";
-      await loadWholeBodyView();
-    } else if (step.mode === "organ") {
-      await loadOrganView(step.id);
-    } else {
-      await loadMoleculeView(step.id);
+  function makeUmGlbMeshes(parsed, packId, targetGroup, isShellFade) {
+    const shellKeys = new Set(["skin", "skull", "ribs", "sternum", "diaphragm"]);
+    const meshes = [];
+    for (const node of parsed.nodes) {
+      if (node.key === "fat" || node.key === "muscle") continue;
+      const geom = makeGeometryFromGlbNode(node);
+      const isSkin = node.key === "skin";
+      const isShell = shellKeys.has(node.key);
+      const colAttr = geom.getAttribute("color");
+      if (colAttr && ANATOMY_COLORS[node.key] !== undefined && packId !== "muscles") {
+        const stained = buildRegionColors(colAttr.array, colorHexForKey(node.key, 0x8AA8C0));
+        colAttr.array.set(stained);
+        colAttr.needsUpdate = true;
+      }
+
+      let mat;
+      let baseOpacity = 1;
+      let isFresnel = false;
+      if (isSkin || (isShellFade && isShell)) {
+        const isLight = state.theme === "light";
+        mat = createFresnelMaterial(
+          isLight ? (isSkin ? 0x52647A : 0x45566B) : (isSkin ? 0xC8D4E3 : 0xDCE6F2),
+          isLight ? (isSkin ? 0.03 : 0.05) : (isSkin ? 0.025 : 0.04),
+          isLight ? (isSkin ? 0.24 : 0.36) : (isSkin ? 0.26 : 0.40),
+          isSkin ? 2.4 : 2.1
+        );
+        baseOpacity = isLight ? (isSkin ? 0.24 : 0.36) : (isSkin ? 0.26 : 0.40);
+        isFresnel = true;
+      } else {
+        mat = new THREE.MeshStandardMaterial({
+          vertexColors: true,
+          roughness: node.key === "skeleton" || node.key === "skull" ? 0.56 : 0.42,
+          metalness: 0.06,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 1,
+          depthWrite: true
+        });
+      }
+
+      const mesh = new THREE.Mesh(geom, mat);
+      const restBox = geom.boundingBox ? geom.boundingBox.clone() : new THREE.Box3();
+      mesh.userData = { packId, key: node.key, side: node.side, label: node.label, restBox, baseOpacity, isFresnel };
+      targetGroup.add(mesh);
+      meshes.push(mesh);
+      activeMeshes.push(mesh);
+      activeDisposables.push(geom, mat);
     }
+    return meshes;
+  }
+
+  function makeUmMolMeshes(meta, data, targetGroup) {
+    const meshes = [];
+    const ligGroups = [];
+    const addDecoded = (decoded) => {
+      const geom = new THREE.BufferGeometry();
+      geom.setAttribute("position", new THREE.BufferAttribute(decoded.positions, 3));
+      geom.setAttribute("color", new THREE.BufferAttribute(decoded.colors, 3));
+      geom.setIndex(new THREE.BufferAttribute(decoded.indices, 1));
+      geom.computeVertexNormals();
+      geom.computeBoundingBox();
+      const mat = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.42,
+        metalness: 0.08,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0,
+        depthWrite: true
+      });
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.userData = { type: "umMol", baseOpacity: 1, isFresnel: false };
+      targetGroup.add(mesh);
+      meshes.push(mesh);
+      activeMeshes.push(mesh);
+      activeDisposables.push(geom, mat);
+    };
+
+    if (meta.variant === "multisubunit") {
+      const list = Array.isArray(data.cut) ? data.cut : (data.whole || []);
+      list.forEach((meshDict, idx) => {
+        const info = SUBUNIT_INFO[idx] || { tint: CHAIN_PALETTE[idx % CHAIN_PALETTE.length] };
+        addDecoded(decodeMolMesh(meshDict, info.tint));
+      });
+    } else if (meta.variant === "dualstate") {
+      addDecoded(decodeMolMesh(data.outwardCut || data.outward));
+    } else {
+      addDecoded(decodeMolMesh(data.cut || data.whole));
+      if (data.gprot) addDecoded(decodeMolMesh(data.gprot, [0.46, 0.56, 0.64]));
+    }
+
+    const addLig = (ligData) => {
+      if (!ligData || !Array.isArray(ligData.pos) || !ligData.pos.length) return;
+      const grp = new THREE.Group();
+      const sphereGeom = new THREE.SphereGeometry(0.24, 14, 12);
+      const cylGeom = new THREE.CylinderGeometry(0.08, 0.08, 1, 8);
+      activeDisposables.push(sphereGeom, cylGeom);
+      const pts = ligData.pos.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+      const ctr = new THREE.Vector3();
+      pts.forEach((p) => ctr.add(p));
+      ctr.multiplyScalar(1 / pts.length);
+      const matCache = new Map();
+      const getMat = (colHex) => {
+        if (!matCache.has(colHex)) {
+          const m = new THREE.MeshStandardMaterial({
+            color: colHex,
+            emissive: colHex,
+            emissiveIntensity: 0.24,
+            roughness: 0.26,
+            metalness: 0.22,
+            transparent: true,
+            opacity: 0
+          });
+          matCache.set(colHex, m);
+          meshes.push({ material: m, visible: true, userData: { baseOpacity: 1, isFresnel: false } });
+          activeDisposables.push(m);
+        }
+        return matCache.get(colHex);
+      };
+      for (let i = 0; i < pts.length; i++) {
+        const el = (ligData.el && ligData.el[i]) || "C";
+        const col = el === "C" ? 0x42CDB5 : (ELEMENT_COLORS[el] || 0x8AA0AC);
+        const sm = new THREE.Mesh(sphereGeom, getMat(col));
+        sm.position.copy(pts[i]);
+        grp.add(sm);
+      }
+      const bondMat = getMat(0x5ADBC4);
+      const up = new THREE.Vector3(0, 1, 0);
+      for (const bond of ligData.bonds || []) {
+        const a = pts[bond[0]];
+        const b = pts[bond[1]];
+        if (!a || !b) continue;
+        const diff = new THREE.Vector3().subVectors(b, a);
+        const len = diff.length();
+        if (len < 0.001) continue;
+        const cyl = new THREE.Mesh(cylGeom, bondMat);
+        cyl.scale.set(1, len, 1);
+        cyl.position.addVectors(a, b).multiplyScalar(0.5);
+        cyl.quaternion.setFromUnitVectors(up, diff.normalize());
+        grp.add(cyl);
+      }
+      const undockDir = ctr.clone().normalize();
+      if (undockDir.lengthSq() < 0.01) undockDir.set(0.3, 0.7, 0.5).normalize();
+      grp.userData = { restPos: grp.position.clone(), undockDir };
+      targetGroup.add(grp);
+      ligGroups.push(grp);
+    };
+
+    for (const k of Object.keys(data)) {
+      if (PRIMARY_LIGAND_KEYS.has(k)) addLig(data[k]);
+    }
+
+    return { meshes, ligGroups };
+  }
+
+  function setUmLayerOpacity(meshList, alpha) {
+    const a = Math.max(0, Math.min(1, alpha));
+    const vis = a > 0.01;
+    for (const m of meshList) {
+      if (m.visible !== undefined && m.geometry) m.visible = vis;
+      const mat = m.material;
+      if (!mat) continue;
+      const ud = m.userData || {};
+      if (ud.isFresnel && mat.uniforms) {
+        const isLight = state.theme === "light";
+        const isSkin = ud.key === "skin";
+        mat.uniforms.uBaseAlpha.value = (isLight ? (isSkin ? 0.03 : 0.05) : (isSkin ? 0.025 : 0.04)) * a;
+        mat.uniforms.uEdgeAlpha.value = (ud.baseOpacity || 0.3) * a;
+      } else {
+        const targetOp = (ud.baseOpacity !== undefined ? ud.baseOpacity : 1) * a;
+        mat.opacity = targetOp;
+        // Keep transparent flag steady during zoom to avoid mid-dive shader recompiles.
+        mat.depthWrite = targetOp > 0.55;
+      }
+    }
+  }
+
+  function applyUmFrame(umT, updateCamera) {
+    if (!umScene || !camera || !controls) return;
+    const t = Math.max(0, Math.min(1, umT));
+    state.umT = t;
+
+    // Smooth overlapping Powers-of-Ten cross-fades (zero hard cuts, zero blank frames).
+    const wholeA = 1 - smoothstep(0.18, 0.42, t);
+    const organIn = smoothstep(0.16, 0.38, t);
+    const organOut = 1 - smoothstep(0.58, 0.80, t);
+    const organA = Math.min(organIn, organOut);
+    const molA = smoothstep(0.60, 0.82, t);
+
+    setUmLayerOpacity(umScene.wholeMeshes, wholeA);
+    setUmLayerOpacity(umScene.organMeshes, organA);
+    setUmLayerOpacity(umScene.molMeshes, molA);
+
+    // Subtle drug docking settle as camera dives inside the molecular pocket.
+    const dockP = smoothstep(0.76, 0.96, t);
+    for (const grp of umScene.ligGroups) {
+      const ud = grp.userData || {};
+      if (ud.restPos && ud.undockDir) {
+        grp.position.copy(ud.restPos).addScaledVector(ud.undockDir, (1 - dockP) * 3.8);
+      }
+    }
+
+    if (updateCamera && !state.umManualOrbit) {
+      const { wholeCenter, organAnchor, d0, d1, d2 } = umScene;
+      // Exponential distance interpolation for true constant perceived zoom speed.
+      let dist;
+      if (t <= 0.5) {
+        const u = smoothstep(0, 1, t / 0.5);
+        dist = d0 * Math.pow(d1 / d0, u);
+      } else {
+        const u = smoothstep(0, 1, (t - 0.5) / 0.5);
+        dist = d1 * Math.pow(d2 / d1, u);
+      }
+
+      const tgtU = smoothstep(0.02, 0.36, t);
+      const target = new THREE.Vector3().lerpVectors(wholeCenter, organAnchor, tgtU);
+      // Gently bias mobile framing upward out of the floating bottom HUD.
+      if (window.innerWidth < 768 && t > 0.6) {
+        const hudBias = smoothstep(0.6, 0.92, t);
+        target.y -= (dist * 0.085) * hudBias;
+      }
+
+      // Gentle documentary camera arc during zoom.
+      const azim = 0.22 - 0.28 * Math.sin(t * Math.PI);
+      const elev = 0.06 + 0.14 * Math.sin(t * Math.PI);
+      const dir = new THREE.Vector3(
+        Math.sin(azim) * Math.cos(elev),
+        Math.sin(elev),
+        Math.cos(azim) * Math.cos(elev)
+      ).normalize();
+
+      camera.near = Math.max(0.002, dist / 200);
+      camera.far = Math.max(1200, dist * 30);
+      camera.updateProjectionMatrix();
+      camera.position.copy(target).addScaledVector(dir, dist);
+      controls.target.copy(target);
+      // Snap damping immediately during scripted/scrubbed zoom so target never lags behind.
+      const prevDamp = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.update();
+      controls.enableDamping = prevDamp;
+    }
+
+    // Live ECG card appears smoothly when inside the Cardiac heart zone.
+    if (ecgWrapEl) {
+      ecgWrapEl.hidden = !(umScene.chainId === "cardiac" && t >= 0.26 && t <= 0.78);
+    }
+
+    // Live HUD updates without rebuilding DOM every frame.
+    const chain = currentUmChain();
+    const scaleStr = formatUmScale(t, chain.id);
+    if (umScaleReadoutEl) umScaleReadoutEl.textContent = scaleStr;
+    if (umTitleEl) umTitleEl.textContent = chain.label + ": " + umStageLabel(chain, t);
+    if (umScrubberEl && document.activeElement !== umScrubberEl) {
+      umScrubberEl.value = String(Math.round(t * 1000));
+    }
+    if (umProgressFillEl) umProgressFillEl.style.width = (t * 100).toFixed(1) + "%";
+    if (scalebarEl) {
+      scalebarEl.innerHTML = '<div class="as-scalebar-line" style="width:56px"></div><span>' + esc(scaleStr) + "</span>";
+    }
+    if (telemetryEl) telemetryEl.hidden = true;
+    needsRender = true;
+  }
+
+  async function loadUmJourney(chainId) {
+    const tok = ++loadToken;
+    state.umActive = true;
+    state.umChainId = chainId || state.umChainId || "cardiac";
+    state.umT = 0;
+    state.umDir = 1;
+    state.umManualOrbit = false;
+    state.umPlaying = !reducedMotion();
+    const chain = currentUmChain();
+
+    clearSceneGroup();
+    if (labelsEl) labelsEl.hidden = true;
+    if (labSvgEl) labSvgEl.hidden = true;
     renderTabs();
     renderStrip();
     renderUmHud();
+    setStatus("Preparing continuous " + chain.label + " zoom", { progress: 0.12 });
+
+    try {
+      // 1. Preload whole human layers
+      const wholeIds = ["body", "body_extra", "vessels", "hair"];
+      const parsedWhole = {};
+      for (let i = 0; i < wholeIds.length; i++) {
+        const parsed = await ensureGlbParsed("whole", wholeIds[i], (p) => {
+          if (tok === loadToken) setStatus("Loading human body", { progress: (i + p) / 6 });
+        });
+        if (tok !== loadToken) return;
+        parsedWhole[wholeIds[i]] = parsed;
+      }
+
+      // 2. Preload high-res target organ dissection
+      const organParsed = await ensureGlbParsed("organ", chain.organId, (p) => {
+        if (tok === loadToken) setStatus("Loading " + chain.organId, { progress: (4 + p) / 6 });
+      });
+      if (tok !== loadToken) return;
+
+      // 3. Preload target molecule JSON
+      const molMeta = manifest.molecules.find((m) => m.id === chain.molId);
+      if (!state.loadedMols[chain.molId]) {
+        const bytes = await fetchPackBytes(molMeta, (p) => {
+          if (tok === loadToken) setStatus("Loading " + (molMeta ? molMeta.title : chain.molId), { progress: (5 + p) / 6 });
+        });
+        if (tok !== loadToken) return;
+        state.loadedMols[chain.molId] = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      }
+      const molData = state.loadedMols[chain.molId];
+
+      // Build unified nested hierarchy inside ONE scene
+      const root = new THREE.Group();
+      const wholeGroup = new THREE.Group();
+      const organGroup = new THREE.Group();
+      const molGroup = new THREE.Group();
+      root.add(wholeGroup, organGroup, molGroup);
+      contentGroup.add(root);
+
+      const wholeMeshes = [];
+      for (const id of wholeIds) {
+        wholeMeshes.push(...makeUmGlbMeshes(parsedWhole[id], id, wholeGroup, false));
+      }
+
+      // Compute full human bounds + exact anatomical anchor of target organ inside the human
+      const wholeBox = new THREE.Box3();
+      const organInWholeBox = new THREE.Box3();
+      for (const m of wholeMeshes) {
+        const b = m.userData.restBox;
+        if (!b || b.isEmpty()) continue;
+        if (m.userData.key !== "skin") wholeBox.union(b);
+        if (m.userData.key === chain.wholeKey) organInWholeBox.union(b);
+      }
+      const wholeCenter = new THREE.Vector3();
+      const wholeSize = new THREE.Vector3(10, 170, 10);
+      wholeBox.getCenter(wholeCenter);
+      wholeBox.getSize(wholeSize);
+
+      const organAnchor = new THREE.Vector3();
+      const organInWholeSize = new THREE.Vector3(14, 14, 14);
+      if (!organInWholeBox.isEmpty()) {
+        organInWholeBox.getCenter(organAnchor);
+        organInWholeBox.getSize(organInWholeSize);
+        if (chain.wholeKey === "heart") {
+          organAnchor.y += organInWholeSize.y * 0.08;
+        }
+      } else {
+        organAnchor.copy(wholeCenter);
+      }
+
+      // Mount high-res organ dissection at the EXACT same spot & scale inside the human
+      const organMeshes = makeUmGlbMeshes(organParsed, chain.organId, organGroup, chain.organId === "brain" || chain.organId === "lungs");
+      const rawOrganBox = new THREE.Box3().setFromObject(organGroup);
+      const rawOrganCenter = new THREE.Vector3();
+      const rawOrganSize = new THREE.Vector3(1, 1, 1);
+      rawOrganBox.getCenter(rawOrganCenter);
+      rawOrganBox.getSize(rawOrganSize);
+      const organScale = Math.max(organInWholeSize.x, organInWholeSize.y, organInWholeSize.z, 6) / Math.max(rawOrganSize.x, rawOrganSize.y, rawOrganSize.z, 0.1);
+      organGroup.scale.setScalar(organScale);
+      organGroup.position.copy(organAnchor).addScaledVector(rawOrganCenter, -organScale);
+
+      // Mount molecular target nested inside the organ right at organAnchor
+      const { meshes: molMeshes, ligGroups } = makeUmMolMeshes(molMeta, molData, molGroup);
+      molGroup.updateMatrixWorld(true);
+      const rawMolBox = new THREE.Box3();
+      for (const mm of molMeshes) {
+        if (mm && mm.geometry) {
+          mm.geometry.computeBoundingBox();
+          if (mm.geometry.boundingBox) rawMolBox.union(mm.geometry.boundingBox);
+        }
+      }
+      const rawMolCenter = new THREE.Vector3();
+      const rawMolSize = new THREE.Vector3(10, 10, 10);
+      if (!rawMolBox.isEmpty()) {
+        rawMolBox.getCenter(rawMolCenter);
+        rawMolBox.getSize(rawMolSize);
+      }
+      // Anchor the molecule's center (or binding site if present) precisely at organAnchor.
+      const molAnchorLocal = new THREE.Vector3().copy(rawMolCenter);
+      if (molData.marks && Array.isArray(molData.marks.site) && molData.marks.site.length === 3) {
+        molAnchorLocal.set(molData.marks.site[0], molData.marks.site[1], molData.marks.site[2]);
+      }
+      const organWorldDim = Math.max(organInWholeSize.x, organInWholeSize.y, organInWholeSize.z, 8);
+      const molTargetDim = organWorldDim * 0.16; // crisp depth-buffer precision while nested inside organ
+      const molScale = molTargetDim / Math.max(rawMolSize.x, rawMolSize.y, rawMolSize.z, 0.1);
+      molGroup.scale.setScalar(molScale);
+      molGroup.position.copy(organAnchor).addScaledVector(molAnchorLocal, -molScale);
+
+      // Compute continuous logarithmic camera distances (macro -> organ -> pocket)
+      const isMobile = window.innerWidth < 768;
+      const d0 = wholeSize.y * (isMobile ? 2.15 : 1.72);
+      const d1 = organWorldDim * (isMobile ? 2.35 : 1.95);
+      const d2 = molTargetDim * (isMobile ? 3.25 : 2.35);
+
+      umScene = {
+        chainId: chain.id,
+        root,
+        wholeGroup,
+        organGroup,
+        molGroup,
+        wholeMeshes,
+        organMeshes,
+        molMeshes,
+        ligGroups,
+        wholeCenter,
+        organAnchor,
+        d0,
+        d1,
+        d2
+      };
+
+      setStatus("");
+      applyUmFrame(0, true);
+      renderUmHud();
+      renderInspector();
+      renderRail();
+      announce("Continuous " + chain.label + " zoom ready");
+    } catch (err) {
+      if (tok !== loadToken) return;
+      state.errorCount++;
+      setStatus("Could not prepare zoom: " + err.message, { error: true, onRetry: () => loadUmJourney(chainId) });
+    }
   }
 
   function renderUmHud() {
@@ -2228,30 +2682,29 @@ function createRuntime() {
     umHudEl.hidden = !state.umActive;
     if (!state.umActive) return;
     const chain = currentUmChain();
-    const step = chain.steps[state.umStepIdx] || chain.steps[0];
-    const stop = UM_SCALE_STOPS[state.umScaleIdx] || UM_SCALE_STOPS[0];
-    const title = step ? step.title : stop.title;
-    const scale = step ? step.scale : stop.scale;
     umHudEl.innerHTML =
       '<div class="as-um-top">' +
-        '<span class="as-um-title">' + esc(chain.label + ": " + title) + '</span>' +
-        '<span class="as-um-scale-readout">' + esc(scale) + "</span>" +
+        '<span class="as-um-title" id="asUmTitle">' + esc(chain.label + ": " + umStageLabel(chain, state.umT)) + '</span>' +
+        '<span class="as-um-scale-readout" id="asUmScaleReadout">' + esc(formatUmScale(state.umT, chain.id)) + "</span>" +
       "</div>" +
-      '<div class="as-um-progress"><span class="as-um-progress-fill" id="asUmProgressFill" style="width:' + Math.round(Math.min(1, state.umElapsed / 4.2) * 100) + '%"></span></div>' +
+      '<div class="as-um-progress"><span class="as-um-progress-fill" id="asUmProgressFill" style="width:' + (state.umT * 100).toFixed(1) + '%"></span></div>' +
       '<div class="as-um-scrubber-row">' +
-        '<span class="as-um-end">10 nm</span>' +
-        '<input type="range" class="as-um-scrubber" id="asUmScrubber" min="0" max="' + (UM_SCALE_STOPS.length - 1) + '" step="1" value="' + state.umScaleIdx + '" aria-label="Scale from 10 nanometers to 1.7 meters" />' +
         '<span class="as-um-end">1.7 m</span>' +
+        '<input type="range" class="as-um-scrubber" id="asUmScrubber" min="0" max="1000" step="1" value="' + Math.round(state.umT * 1000) + '" aria-label="Continuous zoom from 1.7 meters to 12 nanometers" />' +
+        '<span class="as-um-end">12 nm</span>' +
       "</div>" +
       '<div class="as-um-controls">' +
         '<div class="as-um-btns">' +
-          '<button type="button" class="as-tool-btn" data-um="prev" aria-label="Previous step">' + ICO.prev + "</button>" +
-          '<button type="button" class="as-tool-btn is-primary" data-um="toggle" aria-label="' + (state.umPlaying ? "Pause journey" : "Play journey") + '">' + (state.umPlaying ? ICO.pause : ICO.play) + "</button>" +
-          '<button type="button" class="as-tool-btn" data-um="next" aria-label="Next step">' + ICO.next + "</button>" +
+          '<button type="button" class="as-tool-btn" data-um="restart" aria-label="Jump to full human body">' + ICO.prev + "</button>" +
+          '<button type="button" class="as-tool-btn is-primary" data-um="toggle" aria-label="' + (state.umPlaying ? "Pause zoom" : "Play continuous zoom") + '">' + (state.umPlaying ? ICO.pause : ICO.play) + "</button>" +
+          '<button type="button" class="as-tool-btn" data-um="dir">' + (state.umDir > 0 ? "Zoom in" : "Zoom out") + "</button>" +
           '<button type="button" class="as-tool-btn" data-um="speed" aria-label="Playback speed">' + state.umSpeed + "x</button>" +
         "</div>" +
-        '<span class="as-um-step-txt">' + (state.umStepIdx + 1) + " / " + chain.steps.length + "</span>" +
+        '<span class="as-um-step-txt">' + Math.round(state.umT * 100) + "%</span>" +
       "</div>";
+    umScrubberEl = umHudEl.querySelector("#asUmScrubber");
+    umScaleReadoutEl = umHudEl.querySelector("#asUmScaleReadout");
+    umTitleEl = umHudEl.querySelector("#asUmTitle");
     umProgressFillEl = umHudEl.querySelector("#asUmProgressFill");
   }
 
@@ -2265,6 +2718,10 @@ function createRuntime() {
 
   function updateTelemetry() {
     if (!telemetryEl) return;
+    if (state.umActive) {
+      telemetryEl.hidden = true;
+      return;
+    }
     if (ecgWrapEl) ecgWrapEl.hidden = !(state.mode === "organ" && state.organId === "heart");
     if (ecgBpmEl) ecgBpmEl.textContent = String(state.heartBpm) + " bpm";
 
@@ -2429,6 +2886,22 @@ function createRuntime() {
     let title = "AnatoScale";
     let sub = "";
     let body = "";
+
+    if (state.umActive) {
+      const chain = currentUmChain();
+      const molMeta = manifest.molecules.find((m) => m.id === chain.molId);
+      const organMeta = manifest.organs.find((o) => o.id === chain.organId);
+      sheetTitleEl.textContent = "\u03bcM\u00b7Atlas \u00b7 " + chain.label;
+      sheetSubEl.textContent = "Continuous zoom: 1.7 m to 12 nm";
+      sheetBodyEl.innerHTML =
+        '<p class="as-summary">Drag the timeline scrubber to zoom continuously inside a single human body from macro anatomy down into the molecular drug pocket. Drag on the 3D scene at any depth to pause and orbit freely.</p>' +
+        '<div class="as-sec-label">Pathway stops</div><div class="as-jump-list">' +
+          '<button type="button" class="as-jump" data-um-jump="0"><span>Full human body</span><small>1.7 m</small></button>' +
+          '<button type="button" class="as-jump" data-um-jump="0.48"><span>' + esc(organMeta ? organMeta.title : chain.organId) + '</span><small>' + esc(formatUmScale(0.48, chain.id)) + '</small></button>' +
+          '<button type="button" class="as-jump" data-um-jump="1"><span>' + esc(molMeta ? molMeta.title : chain.molId) + '</span><small>12 nm</small></button>' +
+        "</div>";
+      return;
+    }
 
     if (state.mode === "whole") {
       const sel = state.selected;
@@ -3175,18 +3648,42 @@ function createRuntime() {
       }
     }
 
-    // Guided μM·Atlas auto-play timer (pauses on user touch/drag via canvas pointerdown)
-    if (state.umActive && state.umPlaying && !state.loadingMsg) {
-      const stepDur = 4.2 / Math.max(0.5, state.umSpeed);
-      state.umElapsed += dt;
-      if (umProgressFillEl) {
-        umProgressFillEl.style.width = Math.min(100, Math.round((state.umElapsed / stepDur) * 100)) + "%";
+    // Continuous single-human Powers-of-Ten zoom & living physiology inside μM·Atlas
+    if (state.umActive && umScene) {
+      if (state.playing && !reducedMotion()) {
+        simTime += dt;
+        if (umScene.chainId === "cardiac") {
+          const bps = Math.max(0.5, state.heartBpm / 60);
+          const phase = (simTime * bps) % 1;
+          const beat = Math.exp(-Math.pow((phase - 0.34) / 0.075, 2));
+          const sc = 1 + 0.032 * beat;
+          if (umScene.organGroup) {
+            for (const m of umScene.organMeshes) {
+              if (m.userData && (m.userData.key === "lv" || m.userData.key === "rv" || m.userData.key === "la" || m.userData.key === "ra")) {
+                m.scale.set(sc, sc * (1 - 0.008 * beat), sc);
+              }
+            }
+          }
+          if (!ecgWrapEl.hidden) drawEcgFrame(phase);
+          needsRender = true;
+        } else if (umScene.chainId === "airway") {
+          const breath = 0.5 - 0.5 * Math.cos(simTime * (2 * Math.PI / 4.2));
+          const sc = 1 + 0.022 * breath;
+          for (const m of umScene.organMeshes) {
+            if (m.userData && /lobe|rul|rml|rll|lul|lll/.test(m.userData.key || "")) {
+              m.scale.set(sc, 1 + 0.014 * breath, sc);
+            }
+          }
+          needsRender = true;
+        }
       }
-      if (state.umElapsed >= stepDur) {
-        const chain = currentUmChain();
-        state.umStepIdx = (state.umStepIdx + 1) % chain.steps.length;
-        state.umElapsed = 0;
-        applyUmStep(chain.steps[state.umStepIdx], true);
+
+      if (state.umPlaying && !state.loadingMsg) {
+        const durSec = 14 / Math.max(0.5, state.umSpeed); // smooth 14s dive at 1x
+        let nextT = state.umT + state.umDir * (dt / durSec);
+        if (nextT >= 1) { nextT = 1; state.umDir = -1; renderUmHud(); }
+        else if (nextT <= 0) { nextT = 0; state.umDir = 1; renderUmHud(); }
+        applyUmFrame(nextT, true);
       }
     }
 
@@ -3288,7 +3785,8 @@ function createRuntime() {
       const btn = e.target.closest(".as-tab");
       if (!btn) return;
       const nextMode = btn.getAttribute("data-mode");
-      if (nextMode === state.mode) return;
+      const currentTab = state.umActive ? "um" : state.mode;
+      if (nextMode === currentTab) return;
       switchMode(nextMode);
     });
     tablist.addEventListener("keydown", (e) => {
@@ -3311,12 +3809,7 @@ function createRuntime() {
     stripEl.addEventListener("click", (e) => {
       const umc = e.target.closest("[data-um-chain]");
       if (umc) {
-        state.umChainId = umc.getAttribute("data-um-chain");
-        state.umStepIdx = 0;
-        state.umPlaying = true;
-        state.umElapsed = 0;
-        const chain = currentUmChain();
-        applyUmStep(chain.steps[0], true);
+        loadUmJourney(umc.getAttribute("data-um-chain"));
         return;
       }
       const lb = e.target.closest("[data-layer]");
@@ -3433,6 +3926,15 @@ function createRuntime() {
 
     // Inspector actions
     sheetBodyEl.addEventListener("click", (e) => {
+      const umJump = e.target.closest("[data-um-jump]");
+      if (umJump && state.umActive) {
+        const targetT = Math.max(0, Math.min(1, Number(umJump.getAttribute("data-um-jump")) || 0));
+        state.umPlaying = false;
+        state.umManualOrbit = false;
+        applyUmFrame(targetT, true);
+        renderUmHud();
+        return;
+      }
       const actBtn = e.target.closest("[data-sheet-act]");
       if (actBtn) {
         const a = actBtn.getAttribute("data-sheet-act");
@@ -3536,16 +4038,20 @@ function createRuntime() {
         const btn = e.target.closest("[data-um]");
         if (!btn) return;
         const act = btn.getAttribute("data-um");
-        const chain = currentUmChain();
         if (act === "toggle") {
           state.umPlaying = !state.umPlaying;
+          if (state.umPlaying) state.umManualOrbit = false;
           renderUmHud();
-        } else if (act === "prev") {
-          state.umStepIdx = (state.umStepIdx - 1 + chain.steps.length) % chain.steps.length;
-          applyUmStep(chain.steps[state.umStepIdx], state.umPlaying);
-        } else if (act === "next") {
-          state.umStepIdx = (state.umStepIdx + 1) % chain.steps.length;
-          applyUmStep(chain.steps[state.umStepIdx], state.umPlaying);
+        } else if (act === "restart") {
+          state.umDir = 1;
+          state.umManualOrbit = false;
+          applyUmFrame(0, true);
+          renderUmHud();
+        } else if (act === "dir") {
+          state.umDir = state.umDir > 0 ? -1 : 1;
+          state.umPlaying = true;
+          state.umManualOrbit = false;
+          renderUmHud();
         } else if (act === "speed") {
           state.umSpeed = state.umSpeed === 1 ? 1.5 : (state.umSpeed === 1.5 ? 0.5 : 1);
           renderUmHud();
@@ -3553,27 +4059,30 @@ function createRuntime() {
       });
       umHudEl.addEventListener("input", (e) => {
         if (e.target && e.target.id === "asUmScrubber") {
-          const idx = Math.max(0, Math.min(UM_SCALE_STOPS.length - 1, Number(e.target.value) || 0));
-          state.umScaleIdx = idx;
+          const val = Math.max(0, Math.min(1000, Number(e.target.value) || 0));
           state.umPlaying = false;
-          state.umElapsed = 0;
-          const stop = UM_SCALE_STOPS[idx];
-          applyUmStep(stop, false);
+          state.umManualOrbit = false;
+          applyUmFrame(val / 1000, true);
+          const pctEl = umHudEl.querySelector(".as-um-step-txt");
+          if (pctEl) pctEl.textContent = Math.round((val / 1000) * 100) + "%";
         }
       });
     }
 
-    // Canvas click picking vs orbit drag (also pauses μM·Atlas auto-play for tap-to-take-over)
+    // Canvas click picking vs orbit drag (also pauses μM·Atlas auto-play for free manual orbit)
     let downX = 0;
     let downY = 0;
     canvasEl.addEventListener("pointerdown", (e) => {
       downX = e.clientX;
       downY = e.clientY;
       cancelGlide();
-      if (state.umActive && state.umPlaying) {
-        state.umPlaying = false;
-        renderUmHud();
-        announce("Paused journey for manual inspection");
+      if (state.umActive) {
+        state.umManualOrbit = true;
+        if (state.umPlaying) {
+          state.umPlaying = false;
+          renderUmHud();
+          announce("Paused zoom for manual inspection");
+        }
       }
     });
     canvasEl.addEventListener("pointerup", (e) => {
@@ -3590,18 +4099,13 @@ function createRuntime() {
     state.selected = null;
     if (window.innerWidth < 768) state.sheetOpen = false;
     if (nextMode === "um") {
-      state.umActive = true;
-      state.umStepIdx = 0;
-      state.umPlaying = !reducedMotion();
-      state.umElapsed = 0;
-      renderTabs();
-      renderStrip();
-      const chain = currentUmChain();
-      applyUmStep(chain.steps[0], state.umPlaying);
+      loadUmJourney(state.umChainId || "cardiac");
       return;
     }
     state.umActive = false;
     state.umPlaying = false;
+    state.umManualOrbit = false;
+    umScene = null;
     state.mode = nextMode;
     renderTabs();
     if (nextMode === "whole") loadWholeBodyView();
@@ -3744,10 +4248,11 @@ function createRuntime() {
         heartBpm: state.heartBpm,
         umActive: state.umActive,
         umChainId: state.umChainId,
-        umStepIdx: state.umStepIdx,
+        umT: state.umT,
+        umDir: state.umDir,
         umPlaying: state.umPlaying,
         umSpeed: state.umSpeed,
-        umScaleIdx: state.umScaleIdx,
+        umReady: !!umScene,
         labelCount: labelAnchors.length,
         loadingMsg: state.loadingMsg,
         errorCount: state.errorCount,

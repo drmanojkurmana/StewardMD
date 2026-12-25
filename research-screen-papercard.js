@@ -1260,12 +1260,7 @@
   /* POST /papers/fetch-pdf and read the raw PDF bytes + headers. apiRequest only parses JSON,
    * so we build an authenticated fetch here that mirrors it but keeps the blob. */
   function fetchPdfBinary(pid, doi, title) {
-    var tokenP;
-    try {
-      var u = G.SMD_AUTH && G.SMD_AUTH.currentUser;
-      tokenP = (u && u.getIdToken) ? u.getIdToken() : Promise.resolve(null);
-    } catch (e) { tokenP = Promise.resolve(null); }
-    return Promise.resolve(tokenP).then(function (token) {
+    return Promise.resolve(G.SMD_SSO ? G.SMD_SSO.token() : null).then(function (token) {
       /* Content-Type is load-bearing on the phone: CapacitorHttp's iOS bridge only sets an HTTP body
        * when the request carries a Content-Type, so without it the server sees an empty body and
        * answers 400 invalid_body ("Invalid PDF payload"). */

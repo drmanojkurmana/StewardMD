@@ -22,9 +22,9 @@ test("Telugu always routes to the Telugu specialist on every tier", () => {
 });
 
 test("English routes to the tier's Whisper (never the Telugu specialist)", () => {
-  assert.equal(code(load("base"), "en"), "SV-Multi");
-  assert.equal(code(load("pro"), "en"), "SV-Multi");
-  assert.equal(code(load("ultimate"), "en"), "SV-Ultra");
+  assert.equal(code(load("base"), "en"), "SV-Med");
+  assert.equal(code(load("pro"), "en"), "SV-Med");
+  assert.equal(code(load("ultimate"), "en"), "SV-Med-Ultra");
 });
 
 test("Auto/undetected chunk opens on the Telugu specialist on every tier (multilingual small hallucinates on Telugu)", () => {
@@ -60,16 +60,16 @@ test("automatic: a strong iPad reads its memory at start-up and routes English t
   const V = loadAuto(store, "ios", 8.4e9);
   await new Promise((r) => setTimeout(r, 5));
   assert.equal(V.voiceTier(), "ultimate");
-  assert.equal(code(V, "en"), "SV-Ultra");
+  assert.equal(code(V, "en"), "SV-Med-Ultra");
   assert.equal(store.smd_voice_tier_auto, "ultimate", "cached for the next launch");
   assert.equal(code(V, "te"), "SV-Telugu", "Telugu still goes to its specialist");
 });
 
-test("automatic: a 4 GB iPhone stays on the standard multilingual model", async () => {
+test("automatic: a 4 GB iPhone stays on the small models", async () => {
   const V = loadAuto({ smd_voice_tiers: "1" }, "ios", 3.9e9);
   await new Promise((r) => setTimeout(r, 5));
   assert.equal(V.voiceTier(), "base");
-  assert.equal(code(V, "en"), "SV-Multi");
+  assert.equal(code(V, "en"), "SV-Med");
 });
 
 test("automatic: an old stored 'ultimate' pick no longer forces Best unless it was a manual choice", async () => {

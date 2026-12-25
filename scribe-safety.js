@@ -43,9 +43,10 @@
     opts = opts || {};
     var meds = (rows || []).filter(function (r) { return r && !r.isAdvice && !r.advice && medName(r); });
     var names = meds.map(medName);
-    var findings = [], engines = 0, failed = 0;
+    var findings = [], engines = 0, failed = 0, failedEngines = [];
 
     // ── Engine 1: regimen safety (allergy cross-reactivity, age limits, risky combos) ──
+    if (meds.length && typeof opts.analyzeRegimen !== "function") { failed++; failedEngines.push("regimen"); }
     if (typeof opts.analyzeRegimen === "function" && meds.length) {
       engines++;
       try {
@@ -55,10 +56,11 @@
           if (!f || !f.txt) return;
           findings.push({ severity: f.sev || "moderate", drug: attribute(f.txt, names), message: f.txt });
         });
-      } catch (e) { failed++; }
+      } catch (e) { failed++; failedEngines.push("regimen"); }
     }
 
     // ── Engine 2: drug-drug interactions + duplicate therapy (needs 2+ medicines) ──
+    if (meds.length >= 2 && typeof opts.checkInteractions !== "function") { failed++; failedEngines.push("interactions"); }
     if (typeof opts.checkInteractions === "function" && meds.length >= 2) {
       engines++;
       try {
@@ -84,7 +86,7 @@
             message: "Duplicate therapy: " + (f.drugs || []).join(" + ")
           });
         });
-      } catch (e) { failed++; }
+      } catch (e) { failed++; failedEngines.push("interactions"); }
     }
 
     // analyzeRegimenSafety already folds in interactions when it can reach INTERACTIONS
@@ -101,13 +103,15 @@
              (SEV_RANK[b.severity] == null ? 5 : SEV_RANK[b.severity]);
     });
 
-    return { findings: unique, summary: summarize(unique, meds.length, engines, failed) };
+    var out = { findings: unique, summary: summarize(unique, meds.length, engines, failed) };
+    if (failedEngines.length) out.failedEngines = failedEngines;
+    return out;
   }
 
   /* Wording is deliberate: nothing here ever states that a medicine or the list is safe. */
   function summarize(findings, medCount, engines, failed) {
     if (!medCount) return "No medicines to review.";
-    if (!engines || failed === engines) {
+    if (!engines || failed > 0) {
       return "Safety checks could not run on this device. Nothing was reviewed, so check every drug, dose, allergy and interaction yourself before signing.";
     }
     if (!findings.length) {

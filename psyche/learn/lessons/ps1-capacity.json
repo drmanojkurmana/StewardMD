@@ -1,0 +1,121 @@
+{
+ "id": "ps1-capacity",
+ "unit": "ps1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Capacity under Indian law",
+  "hi": "भारतीय क़ानून में capacity"
+ },
+ "idea": {
+  "en": "Everyone has capacity until you show, for one decision, that they do not.",
+  "hi": "हर व्यक्ति में capacity है, जब तक किसी एक फ़ैसले के लिए आप उल्टा न दिखाएँ।"
+ },
+ "see": {
+  "diagram": "diagrams/ps1-capacity.svg",
+  "w": 340,
+  "h": 300,
+  "alt": {
+   "en": "Three linked boxes: understand, weigh, tell you",
+   "hi": "तीन जुड़े खाने: समझना, तौलना, बताना"
+  },
+  "caption": {
+   "en": "Section 4 of the Mental Healthcare Act 2017 in three steps",
+   "hi": "Mental Healthcare Act 2017 की धारा 4, तीन क़दमों में"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.5,
+    "y": 0.38,
+    "label": {
+     "en": "Weigh",
+     "hi": "तौलना"
+    },
+    "note": {
+     "en": "Ask: what do you think happens if you do not take this?",
+     "hi": "पूछें: यह न लें तो आपके हिसाब से क्या होगा?"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Give the facts in their language, with sign or pictures if that helps.",
+    "hi": "जानकारी उनकी भाषा में दें, ज़रूरत हो तो संकेत या चित्र से।"
+   },
+   {
+    "en": "Ask them to tell it back in their own words.",
+    "hi": "उनसे अपने शब्दों में दोहराने को कहें।"
+   },
+   {
+    "en": "A choice you think is wrong does not prove capacity is lost. The Act says so.",
+    "hi": "जो चुनाव आपको ग़लत लगे वह capacity जाने का सबूत नहीं। क़ानून यही कहता है।"
+   },
+   {
+    "en": "Write the decision, what they said, and the time.",
+    "hi": "फ़ैसला, उन्होंने क्या कहा और समय लिखें।"
+   }
+  ],
+  "analogy": {
+   "en": "It is a key for one lock, not a pass for the whole building.",
+   "hi": "यह एक ताले की चाबी है, पूरी इमारत का पास नहीं।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Capacity can return within hours. Look again.",
+   "hi": "Capacity कुछ घंटों में लौट सकती है। फिर देखें।"
+  },
+  {
+   "en": "A diagnosis never answers the question by itself.",
+   "hi": "केवल निदान इस सवाल का जवाब नहीं है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Write a three line capacity note for your next refusal of treatment.",
+   "hi": "अगली बार इलाज से इनकार पर तीन पंक्ति का capacity नोट लिखें।"
+  }
+ ],
+ "remember": {
+  "en": "Understand, weigh, tell you. One decision, today.",
+  "hi": "समझना, तौलना, बताना। एक फ़ैसला, आज।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A man with schizophrenia refuses surgery, explains the risks well and gives his reasons. What now?",
+    "hi": "Schizophrenia वाला व्यक्ति सर्जरी से मना करता है, ख़तरे ठीक समझाता है और कारण देता है। अब?"
+   },
+   "o": [
+    {
+     "en": "He lacks capacity because of the diagnosis",
+     "hi": "निदान के कारण capacity नहीं है"
+    },
+    {
+     "en": "He has capacity for this decision",
+     "hi": "इस फ़ैसले के लिए capacity है"
+    },
+    {
+     "en": "His family decides",
+     "hi": "परिवार तय करेगा"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "He understands, weighs and tells you. The diagnosis does not change that.",
+    "hi": "वह समझता है, तौलता है और बताता है। निदान से यह नहीं बदलता।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-legal-community"
+ },
+ "glossary": [],
+ "sources": [
+  "Mental Healthcare Act 2017 (India), https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf"
+ ]
+}

@@ -247,7 +247,7 @@ test('model choices follow published registry entries and exact keys', async () 
   w.SMD_NATIVE.WHISPER_MODELS = N.WHISPER_MODELS;
   const V = w.ENDOREPORT_VOICE;
   assert.equal(V.voiceModels().find(m => m.key === 'small.en-q5_1').language, 'en');
-  assert.ok(!V.voiceModels().some(m => m.key === 'hindi-small-q8_0'));
+  assert.equal(V.voiceModels().find(m => m.key === 'hindi-small-q8_0').language, 'hi');
   N.WHISPER_MODELS['Future-1'] = { file: 'new.bin', sha256: 'a'.repeat(64) };
   assert.ok(V.voiceModels().some(m => m.key === 'Future-1'));
   new V.Session({ model: 'Future-1' }).start();

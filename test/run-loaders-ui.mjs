@@ -54,7 +54,8 @@ const ev = async (expr) => {
   return r?.result?.result?.value;
 };
 let fails = 0;
-const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
+const ok = (c, m) => { if (c && c.__err) { m += ": " + c.__err; c = false; }   // a page error is an object, so it used to pass
+  console.log((c ? "PASS " : "FAIL ") + m); if (!c) fails++; };
 async function shot(file, clip) {
   const r = await call("Page.captureScreenshot", clip ? { format: "png", clip: { ...clip, scale: 1 } } : { format: "png" });
   if (r?.result?.data) writeFileSync(join(OUT, file), Buffer.from(r.result.data, "base64"));
