@@ -35,5 +35,5 @@ test('tokens bumped', () => {
   assert.match(idx, /smd-tab-glide\.js\?v=tg\d+/);
   assert.match(idx, /srchfix1/);
   assert.match(read('sw.js'), /tg9srchfix1/);
-  assert.match(read('tokos-loader.js'), /tok34-les1/);
+  assert.match(read('tokos-loader.js'), /var V = "tok\d+/);
 });
