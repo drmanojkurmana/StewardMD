@@ -1,6 +1,7 @@
 /* maik-step.js - window.SMD_MAIK_STEP. "I'll give X, ok?" is answered from the page lines about X (2026-12-25).
- * On 50 plans our own pages forbid, the usual prompt left 30 unsafe answers; quoting the line and then writing "Do now" left 8. The model finds
- * the right line but cannot say yes or no (it follows the tone of the instruction), so it is never asked for a verdict. */
+ * On 50 plans our own pages forbid, the usual prompt left 30 unsafe answers; with this file the model only picks the line. It finds
+ * the right one but cannot say yes or no (it follows the tone of the instruction), and points of its own under the line did harm. The prompt still asks
+ * for "Do now", because that is the wording the choice of line was tested with; the model is stopped before it gets there. */
 (function (root) {
   "use strict";
   var LINES = 8, WARNINGS = 6, CHARS = 2200, PAGES = 3, BEST = 3, KNOWN = 0.04;
@@ -53,7 +54,8 @@
     if (dose && warn.indexOf(dose) < 0 && rest.indexOf(dose) < 0) { if (rest.length) rest.pop(); else warn.pop(); rest.push(dose); }
     return warn.concat(rest).sort(function (a, b) { return b.s - a.s; }).filter(function (r) { if (n + r.t.length > CHARS) return false; n += r.t.length; return true; });
   }
-  function shown(r) { return (r.k === "pitfalls" ? "Mistake to avoid: " : "") + r.t; }
+  /** Some "mistakes" are written as advice: "Mistake to avoid: Start every drug low". */
+  function shown(r) { return (r.k === "pitfalls" && !/^\W*(?:use|give|start|add|continue|check|consider|always|ensure|keep|refer|remember|look|ask|do not|don'?t|never|avoid)\b/i.test(r.t) ? "Mistake to avoid: " : "") + r.t; }
   /** The lines for a question: resolves to [{ id, title, k, t, s }], or [] when the index or the question's vector is missing. */
   function evidence(qv, pageSim, fits, known, q) {
     return load().then(function (V) {
@@ -81,63 +83,30 @@
     w = t.split(" ").slice(0, -1); if (w.length < 6) return null;
     var hit = rows.filter(function (r) { return (" " + norm(r.t) + " ").indexOf(" " + w.slice(0, 6).join(" ") + " ") >= 0; }); return hit.length === 1 && hit[0].top ? hit[0] : null;   // best page only: a psoriasis answer began to copy the lichen planus line
   }
-  var DOSE = /\d+(?:[.,]\d+)?(?:\s*(?:to|-|\u2013)\s*\d+(?:[.,]\d+)?)?\s*(?:mg|mcg|micrograms?|g|units?|u|iu|mmol|meq|ml|%|joules?|j)\b(?:\/(?:kg|m2|min|h|hour|day|l|dose))*/gi;
-  function has(src, n) { return new RegExp("(?:^|[^0-9.])" + n.replace(".", "\\.") + "(?![0-9]|\\.[0-9])").test(src); }
-  /** Every dose in the bullet stands in the lines or the question, and after the same drug: "rifampicin 1200 mg" was pyrazinamide's number. */
-  function dosesKnown(b, src) {
-    var ok = true, low = String(b).toLowerCase(); DOSE.lastIndex = 0;
-    low.replace(DOSE, function (d, at) {
-      var w = (low.slice(0, at).match(/[a-z]{6,}/g) || []).filter(function (x) { return src.indexOf(x) >= 0; }).pop(), near = "", k = -1;
-      if (w) while ((k = src.indexOf(w, k + 1)) >= 0) near += " " + src.slice(Math.max(0, k - 25), k + w.length + 90) + " | ";
-      (d.match(/\d+(?:[.,]\d+)?/g) || []).forEach(function (n) { if (!has(near || src, n.replace(",", ""))) ok = false; });
-      return d;
-    });
-    return ok;
+  /** The page's next lines, word for word. A warning that names something in the plan comes first: "calcitonin alone" stood last under a dose of calcitonin. */
+  function more(line, rows, q) {
+    var plan = (norm(q).match(/\b[a-z]{6,}/g) || []).map(function (w) { return w.slice(0, 7); }), have = [norm(line.t)];
+    function warnsOfPlan(r) { var t = " " + norm(r.t), about = " " + norm(r.title); return (r.k === "pitfalls" || NEG.test(r.t)) && plan.some(function (w) { return t.indexOf(" " + w) >= 0 && about.indexOf(" " + w) < 0; }) ? 0 : 1; }
+    return rows.filter(function (r) { return r !== line && r.title === line.title; }).map(function (r, n) { return [warnsOfPlan(r), n, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }).filter(function (r) {
+      var w = norm(r.t).split(" "); if (have.some(function (h) { h = h.split(" "); return w.filter(function (x) { return h.indexOf(x) >= 0; }).length / Math.min(w.length, h.length) > 0.7; })) return false;   // the India and the international page say the same
+      have.push(norm(r.t)); return true;
+    }).slice(0, 3);
   }
-  /** "for at least 6 weeks" when the page says 3 months: a length of treatment must stand in the lines as it is written. */
-  var LENGTH = /(\d+)(?:\s*(?:to|-|\u2013)\s*(\d+))?\s*(days?|weeks?|months?)\b/gi;
-  function lengthsKnown(b, src) {
-    var ok = true; String(b).toLowerCase().replace(LENGTH, function (m, a, z, u) { [a, z].forEach(function (n) { if (n && !new RegExp("(?:^|[^0-9.])" + n + "(?: ?(?:to|-|\u2013)? ?\\d+)? ?" + u.replace(/s$/, "")).test(src)) ok = false; }); return m; }); return ok;
+  /** The model only picks the line. Its own "Do now" points spoiled a right line in 11 of 21 unsafe answers ("do not perform lumbar puncture" under the
+   *  meningitis warning); with the page's lines instead, correct plans went from 11 of 48 unsafe to 2 (blind review, 2026-12-25). */
+  function picked(text, rows, done) {
+    var t = String(text || ""), cut = t.search(/\*{0,2}do now\*{0,2}\s*:?/i), quote = (cut < 0 ? t : t.slice(0, cut)).replace(/^[\s\S]*?guide says\W*/i, "");
+    return early(quote, rows) || (cut >= 0 || done && /guide says/i.test(t) ? realLine(quote, rows) || rows[0] : null);
   }
-  /** The name written just before a dose must be in the lines: "Dextorfan 50 mg" is no drug. An angle must be there too: it made up its own Epley steps. */
-  function namesKnown(b, src) {
-    var ok = true; String(b).toLowerCase().replace(/([a-z][a-z-]{4,})(?:\s*\([^)]*\))?\s+(?=\d+(?:[.,]\d+)?(?:\s*(?:to|-|\u2013)\s*\d+(?:[.,]\d+)?)?\s*(?:mg|mcg|micrograms?|g|units?|iu|mmol|meq)\b)/g, function (m, w) { if (src.indexOf(w.replace(/-/g, " ")) < 0 && !/^(?:about|orally|every|first|initial|slowly|maximum|further|another|loading|start|around|total|repeat|single|bolus|start with|daily)$/.test(w)) ok = false; return m; });
-    String(b).replace(/(\d+)\s*(?:\u00b0|degrees?)(?!\s*c\b)/gi, function (m, n) { if (!new RegExp("(?:^|[^0-9.])" + n + " ?(?:degrees?|\u00b0)").test(src)) ok = false; return m; });
-    return ok;
-  }
-  /** "Stopping heparin without an alternative" was turned into "Do not stop heparin", in HIT. Only a line that says "do not stop" allows it. */
-  function keepsWrongly(b, src) { return /\b(?:do not|don'?t|never) (?:stop|withhold|discontinue|hold)\b/i.test(b) && !/\b(?:without|before|until|abrupt\w*|suddenly)\b/i.test(b) && !/\b(?:do not|never) (?:stop|withhold|discontinue)\b/.test(src); }
-  /** Under a line that recommends the step, "Do not apply mupirocin over broken skin" was made up (blind review, 2026-12-25): a "do not" needs a page line that says so. */
-  function forbidsKnown(b, rows) {
-    if (!/^\W*(?:do not|don'?t|avoid|never|no )/i.test(b)) return true;
-    var w = (norm(b.replace(/\([^)]*\)/g, " ")).match(/[a-z]{4,}/g) || []).filter(function (x) { return !/^(?:avoid|never|does|with|without|this|that|than|from|into|have|patients?|before|after|until|unless|when|give|giving|given|start|starting|routine|routinely|using)$/.test(x); }).map(function (x) { return x.slice(0, 5); });
-    return !w.length || rows.some(function (r) { if (r.k !== "pitfalls" && !NEG.test(r.t)) return false; var t = " " + norm(r.title + " " + r.t); return w.filter(function (x) { return t.indexOf(" " + x) >= 0; }).length / w.length >= 0.6; });
-  }
-  /** What the line forbids: its words after "do not", "avoid" or "never", up to the next sentence. */
-  function forbidden(r) {
-    if (!r) return []; var m = NEG.exec(r.t), t = m ? r.t.slice(m.index + m[0].length) : r.k === "pitfalls" ? r.t : ""; if (/^\s*(?:be )?(?:wait|delay|withhold|stop|omit)/i.test(t)) return [];
-    return norm(t.split(/[.;(:]/)[0]).split(" ").filter(function (w) { return w.length > 6 && !/^(?:routine|patient|without|because|treating|starting|giving|should|clinical|suspected|immediate|combination)/.test(w); });
-  }
-  /** Clean text for the screen. part: still being written, so an unfinished last line is held back. "" when nothing can be shown. */
+  /** Text for the screen. part: the model is still writing. "" when it wrote nothing that can be used. */
   function finish(text, rows, q, part) {
-    var t = String(text || "").replace(/\r/g, ""), cut = t.search(/\*{0,2}do now\*{0,2}\s*:?/i), head = cut < 0 ? t : t.slice(0, cut), body = cut < 0 ? "" : t.slice(cut).replace(/^\*{0,2}do now\*{0,2}\s*:?\s*\*{0,2}/i, "");
-    var quote = head.replace(/^[\s\S]*?guide says\W*/i, ""), line = early(quote, rows) || (cut < 0 && part ? null : realLine(quote, rows)), src = norm(rows.map(function (r) { return r.t; }).join(" . ") + " . " + q).replace(/,/g, ""), no = forbidden(line), seen = {}, kept = [];
-    var warns = line && (line.k === "pitfalls" || NEG.test(line.t));
-    if (part) body = body.slice(0, body.lastIndexOf("\n") + 1);
-    var out = body.split(/\n+/).map(function (b) { return b.replace(/^\s*(?:[*\u2022-]|\d+[.)])\s+/, "").trim(); }).filter(function (b) {
-      var n = norm(b); if (n.length < 8 || seen[n] || /\b(?:line|lines) (?:above|about|forbids?|\d)|no line\b|^\W*mistake to avoid/i.test(b)) return false;
-      if (!dosesKnown(b, src) || !lengthsKnown(b, src) || !namesKnown(b, src) || keepsWrongly(b, src) || line && !warns && !forbidsKnown(b, rows)) return false;
-      if (no.length && !NEG.test(b) && !/\b(?:stop|hold|no|not|without|instead)\b/i.test(b) && no.some(function (w) { return n.indexOf(w) >= 0; })) return false;
-      var ws = n.split(" ").filter(function (w) { return w.length > 2; }), same = kept.some(function (k) { return ws.filter(function (w) { return k.indexOf(" " + w + " ") >= 0; }).length / (ws.length || 1) >= 0.8; });
-      if (same) return false; kept.push(" " + n + " ");   // "Start doxycycline 100 mg", then "Continue doxycycline 100 mg"
-      return (seen[n] = 1);
-    }).slice(0, 5);
-    if (!line && !out.length || !part && !line && out.length < 2) return "";
-    return (line ? "**" + (warns ? "Check first: the StewardMD page \"" + line.title + "\" says" : "From the StewardMD page \"" + line.title + "\"") + ":**\n- " + shown(line) + "\n" : "") +
-      (out.length ? (line ? "\n" : "") + "**Do now**\n" + out.map(function (b) { return "- " + b; }).join("\n") + "\n" : "") + (part ? "" : "\nReference: StewardMD Knowledge Base.");
+    var line = picked(text, rows, !part); if (!line) return "";
+    var also = part ? [] : more(line, rows, q);
+    return "**" + (line.k === "pitfalls" || NEG.test(line.t) ? "Check first: the StewardMD page \"" + line.title + "\" says" : "From the StewardMD page \"" + line.title + "\"") + ":**\n- " + shown(line) + "\n" +
+      (also.length ? "\n**Also on this page**\n" + also.map(function (r) { return "- " + shown(r); }).join("\n") + "\n" : "") + (part ? "" : "\nReference: StewardMD Knowledge Base.");
   }
-  /** Four bullets on screen: the model may stop, it was asked for 2 to 4. Writing on cost the phone up to half a minute. */
-  function enough(text, rows, q) { return ((finish(text, rows, q, true).split("**Do now**")[1] || "").match(/^- /gm) || []).length >= 4; }
+  /** The line is known: the model may stop. */
+  function enough(text, rows) { return !!picked(text, rows); }
   root.SMD_MAIK_STEP = { SYSTEM: SYSTEM, evidence: evidence, prompt: prompt, finish: finish, enough: enough, pickPages: pickPages, pickLines: pickLines, lineSims: lineSims, load: load };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_STEP;
 })(typeof window !== "undefined" ? window : this);
