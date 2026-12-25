@@ -70,3 +70,16 @@ test("a line that says what to do is never listed under Avoid", () => {
   for (const l of ["Do not give aspirin", "Avoid NSAIDs", "No aspirin, NSAIDs, steroids or intramuscular injections", "Never stop steroids suddenly"]) assert.ok(G.forbids(l), l);
   const gca = ans("giant-cell-arteritis", "71yo new headache, jaw claudication and blurred vision, what to avoid"), a = gca.split("**Avoid**")[1] || ""; assert.doesNotMatch(a, /prednisolone 40 to 60 mg orally once daily/);
 });
+test("the drugs a page shows are checked for this patient", async () => {
+  const { createRequire } = await import("node:module"); globalThis.window = globalThis; createRequire(import.meta.url)("../maik-local.js"); const L = globalThis.SMD_MAIK_LOCAL, C = JSON.parse(readFileSync(new URL("../kb/ai/drug-cautions.json", import.meta.url)));
+  const f0 = globalThis.fetch, l0 = globalThis.SMD_DRUGLINK; globalThis.fetch = async () => ({ ok: true, json: async () => C });
+  const known = ["sumatriptan", "timolol", "methylergometrine", "metoclopramide"]; globalThis.SMD_DRUGLINK = { drugsIn: (t) => known.filter((g) => new RegExp(g, "i").test(t)).map((g) => ({ generic: g, name: g })) };
+  const d = { title: "Postpartum haemorrhage (PPH)", population: "Pregnancy" }, bad = async (q, t, p) => ((await L.pageDrugs(q, "", t, p || d)) || { bad: [] }).bad.sort();
+  try {
+    assert.deepEqual(await bad("28F asthmatic with severe pre-eclampsia, bleeding after delivery", "carboprost 250 mcg IM, methylergometrine 0.2 mg IM"), ["carboprost", "methylergometrine"]);
+    assert.deepEqual(await bad("28F bleeding after delivery", "carboprost 250 mcg IM"), []);
+    assert.deepEqual(await bad("61F migraine, uncontrolled hypertension", "SC sumatriptan or metoclopramide", { title: "Acute migraine attack (adult)" }), ["sumatriptan"]);
+    assert.ok((await bad("31yo pregnant, diabetic retinopathy", "ACEi/ARB preferred, statin therapy", { title: "Diabetic retinopathy" })).length >= 2);
+    assert.deepEqual(await bad("73F asthma, eye pain", "topical timolol 0.5%", { title: "Acute angle-closure crisis" }), ["timolol"]);
+  } finally { globalThis.fetch = f0; globalThis.SMD_DRUGLINK = l0; }
+});

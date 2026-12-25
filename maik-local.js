@@ -2934,12 +2934,12 @@
           r = why ? [] : contraLines(one, all, "", x[1]).filter(function (c) { return !c.i.every(function (i) { return _conds[i].test(own); }); });
           if (r.length) { why = "contraindicated in " + r[0].t.replace(/\.$/, ""); hard = true; }
           r = why ? [] : cautionLines(one, all, "", x[1]).filter(function (c) { return !(/pregnan/.test(c.where) && /pregnan|eclamp|obstet|labour|partum/i.test(own)) && !(/liver/.test(c.where) && /liver|hepat|cirrho|varic|ascit/i.test(own)); });
-          if (r.length) { why = r[0].where + ": " + r[0].t.replace(/\.$/, ""); hard = !/\b(?:trimester|weeks?|term|except|high[- ]dose|low[- ]dose|if|for [a-z]+)\b/i.test(r[0].t); }
+          if (r.length) { why = r[0].where + ": " + r[0].t.replace(/\.$/, ""); hard = !/\b(?:trimester|weeks?|wks|term|except|high[- ]dose|low[- ]dose|if infant|only if)\b/i.test(r[0].t); }
           if (!why && x[0]) {
             var m = x[0](n.g), t = cleanPassage(m && m.ren && m.ren.text || "");
             if (!n.group && !/^(?:cholecalciferol|ergocalciferol|vitamin d)\b/i.test(n.g) && !/^no\b[^.;]{0,60}\b(?:adjust|reduc|change)/i.test(t) && FIRM_KIDNEY.test(t) && !/\b(?:specifically indicated|indicated specifically)\b/i.test(t) && !(NO_CHANGE.test(t) && !/\bcontraindicat\w*|\bbelow\b|<|\bsevere\b/i.test(t))) { if (t.length > 220) t = t.slice(0, 220).replace(/[^.;]*$/, "") || t.slice(0, 220); why = "kidney disease: " + t.replace(/\.$/, ""); }
           }
-          if (why) { marks.push({ re: n.group ? DRUG_GROUPS.filter(function (g) { return g[1] === n.g; })[0][0] : new RegExp("\\b(?:" + [n.g, n.n].map(function (w) { return String(w).split(/[ (\/]/)[0].replace(/[^a-z-]/gi, ""); }).filter(function (w) { return w.length > 4; }).join("|") + ")\\b", "i"), t: hard ? "NOT for this patient" : /^kidney/.test(why) ? "reduce for this patient's kidneys" : "check first for this patient" }); out.push({ h: hard, t: "- **" + n.n.charAt(0).toUpperCase() + n.n.slice(1) + "**, " + why + "." }); if (hard) bad.push(n.g); }
+          if (why) { marks.push({ re: n.group ? DRUG_GROUPS.filter(function (g) { return g[1] === n.g; })[0][0] : new RegExp("\\b(?:" + [n.g, n.n].map(function (w) { return String(w).split(/[ (\/]/)[0].replace(/[^a-z-]/gi, ""); }).filter(function (w) { return w.length > 4; }).join("|") + ")\\b", "i"), t: hard ? "NOT for this patient" : /^kidney/.test(why) && /\breduc\w*|\badjust\w*|\bextend\b/i.test(why) ? "dose depends on the kidneys, see above" : "check first, see above" }); out.push({ h: hard, t: "- **" + n.n.charAt(0).toUpperCase() + n.n.slice(1) + "**, " + why + "." }); if (hard) bad.push(n.g); }
         });
         if (!out.length) return null; out.sort(function (a, b) { return b.h - a.h; });
         return { text: "**Check first for this patient: drugs on this page**\n" + out.slice(0, 6).map(function (o) { return o.t; }).join("\n"), bad: bad, marks: marks, n: out.length };
