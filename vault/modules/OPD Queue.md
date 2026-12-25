@@ -253,6 +253,10 @@ Assessment, which is the reverse of how a consultation runs (the owner marked it
 Tabs are pushed in that order rather than spliced by index; the strip still scrolls the active tab
 into view.
 
+## Fix mobile and resend (2026-12-25)
+`POST /api/queue/ticket/contact` (queue.add, session scoped) changes a live ticket's mobile with registration's `normalizePhone` rule for the hospital region, bumps `tokenVer` in the same guarded commit so the old signed link dies, sends nothing to the old number, audits only old and new last 4, and reads the ticket back. Finished (completed or cancelled) tickets refuse. It changes the ticket only: no existing helper updates the patient master safely (a shared number can name another patient), and the desk sheet says the patient record was not changed.
+`POST /api/queue/ticket/resend` (queue.add) picks the message for the current state (`resendEvent`: called or position 1 next, then ahead2, ahead5, registered, completed complete) and sends through `notifyTicket` with `force`, so WhatsApp first, SMS fallback, meter and masked audit are unchanged and it is never called delivered. A guarded claim writes `n_resendCount` and `n_resendAt` before sending: 1 per 60 seconds, 3 per visit, and a race loser gets limit reached. States are sent, failed with reason, not_configured and limit_reached. The row buttons `Fix mobile number` and `Send message again` (`data-a` fixmobile and resendmsg) sit in the classic, room and pool rows, so the flow board and the dashboard more menu, which reuse those buttons, get them too. Tests: `test/opd-ticket-contact-resend.test.mjs` (8 tests).
+
 ## Specialty tab (2026-09-25)
 A "Specialty" tab after Assessment hosts the [[Specialty Kits]] (O&G, Paediatrics, Ortho, Eye, ENT,
 Derm, Psych, Dental). The kit appends composed text to Initial Assessment fields through

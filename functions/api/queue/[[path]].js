@@ -7478,6 +7478,24 @@ export async function onRequest(context) {
         return json({ ok: false, error: "not_found" }, 404, request);
       }
       const { s, err } = await loadSessionFor(env, body.sessionId, actor, request); if (err) return err;
+      if (seg === "ticket" && sub === "contact") {
+        await requireSessionCap(env, actor, s, CAPS.QUEUE_ADD);
+        try {
+          const t = await Q.updateTicketContact(env, s, body.ticketId, body.mobile, actor.id);
+          return json({ ok: true, ticket: (await ticketView(env, [t]))[0], patientRecordChanged: false }, 200, request);
+        } catch (e) { if (e && e.status) return json({ ok: false, error: e.message, message: e.detail || "" }, e.status, request); throw e; }
+      }
+      if (seg === "ticket" && sub === "resend") {
+        await requireSessionCap(env, actor, s, CAPS.QUEUE_ADD);
+        try {
+          const r = await Q.resendTicketMessage(env, s, body.ticketId, actor.id);
+          const tv = r.ticket ? (await ticketView(env, [r.ticket]))[0] : undefined;
+          if (r.state === "sent") return json({ ok: true, state: "sent", event: r.event, channel: r.channel || "", resendCount: r.resendCount, ticket: tv }, 200, request);
+          if (r.state === "limit_reached") return json({ ok: false, state: "limit_reached", error: "resend_limit", message: "Resend limit reached. Wait a minute between resends, and at most 3 per visit.", retryAfterSeconds: r.retryAfterSeconds || 0, resendCount: r.resendCount }, 429, request);
+          if (r.state === "not_configured") return json({ ok: false, state: "not_configured", error: "not_configured", message: "Messaging is not set up for this hospital, so no message was sent.", resendCount: r.resendCount }, 409, request);
+          return json({ ok: false, state: "failed", error: "send_failed", reason: r.reason || "send_failed", message: "The message could not be sent: " + (r.reason || "send_failed") + ".", event: r.event, channel: r.channel || "", resendCount: r.resendCount, ticket: tv }, 502, request);
+        } catch (e) { if (e && e.status) return json({ ok: false, error: e.message, message: e.detail || "" }, e.status, request); throw e; }
+      }
       /* VIDEO VISIT, THE HOSPITAL'S SIDE (functions/_telehealth.js). Every route refuses with 409 while the hospital has no
        * video server saved. enable: the desk records who agreed (the consent and its audit row are one commit) and the visit
        * gets its room. start: the doctor takes the patient in and gets the room address (audited). send-link: the patient's

@@ -1216,6 +1216,11 @@
     if(t.priority===1) h+=' <span class="chip" style="background:#fef9c3;color:#854d0e;font-size:11px;font-weight:700">'+(t.priorityReason&&t.priorityReason!=="results"?esc(prioLabel(t)):"★ Results Ready")+'</span>';
     return h;
   }
+  function contactButtons(s,t){
+    if(!can("queue.add")||!s||!s.id||!t||["completed","cancelled"].indexOf(t.status)>-1) return [];
+    var at=' data-s="'+esc(s.id)+'" data-t="'+esc(t.id)+'"';
+    return ['<button type="button" class="tele" data-a="fixmobile"'+at+'>Fix mobile number</button>','<button type="button" class="tele" data-a="resendmsg"'+at+'>Send message again</button>'];
+  }
   function ticketRow(s,t,i,n){
     var cls=t.priority>=2?"p2":(t.priority>=1?"p1":""); var consult=t.status==="in_consultation"; var atLab=t.status==="at_diagnostics";
     var eta=t.etaStart?Math.max(0,Math.round((t.etaStart-Date.now())/60000)):null;
@@ -1232,7 +1237,7 @@
     if(consult&&can("queue.status")) b.push('<button data-a="sendback" data-s="'+s.id+'" data-t="'+t.id+'">Send back</button>');   // reroute from the room back to the waiting hall (in_consultation -> waiting)
     if(consult&&can("queue.status")) b.push('<button data-a="senddiag" data-s="'+s.id+'" data-t="'+t.id+'">Send for Tests</button>');   // out to diagnostics (in_consultation -> at_diagnostics): frees the room for the next patient
     if(consult&&can("queue.status")) b.push('<button class="pri" data-a="checkout" data-s="'+s.id+'" data-t="'+t.id+'">Checkout <span class="ms sm">chevron_right</span></button>');
-    b=b.concat(teleButtons(s,t));
+    b=b.concat(teleButtons(s,t)); b=b.concat(contactButtons(s,t));
     if(can("emr.vitals")) b.push('<button data-a="vitals" data-s="'+s.id+'" data-t="'+t.id+'" data-n="'+esc(t.name||"")+'">Vitals</button>');
     b.push('<button data-a="label" data-s="'+s.id+'" data-t="'+t.id+'">Label</button>');
     if(can("queue.status")) b.push('<button class="rm" data-a="remove" data-s="'+s.id+'" data-t="'+t.id+'" data-n="'+esc(t.name||"")+'">Remove</button>');
@@ -1271,6 +1276,8 @@
         else if(a==="notes") openNotes(sid,tid,btn.getAttribute("data-n"));
         else if(a==="vitals") openVitals(sid,tid,btn.getAttribute("data-n"));
         else if(a==="label") openFileLabel(tid,sid);
+        else if(a==="fixmobile") openFixMobile(sid,tid);
+        else if(a==="resendmsg") resendMessage(sid,tid,btn);
         else if(a==="televisit") openTeleConsent(sid,tid,btn.getAttribute("data-n"));
         else if(a==="telestart") teleStart(sid,tid,btn);
         else if(a==="telelink") teleSendLink(sid,tid,btn);
@@ -1359,6 +1366,34 @@
     },function(){ if(btn) btn.disabled=false; toast("Link not sent: the server could not be reached."); });
   }
   function post(seg,body,after){ api(seg,{method:"POST",body:body}).then(function(r){ if(!r||!r.ok){toast(r&&r.error?friendly(r.error):"Action failed");return;} (after||refresh)(r); }); }
+  function openFixMobile(sid,tid){
+    var hit=findTicketByUid(tid), t=hit&&hit.t;
+    open('<h3>Fix mobile number</h3><p style="color:var(--mut);margin:0 0 8px">Only this visit will use the new number. The patient record will not be changed. The old live link will stop working, and nothing will be sent to the old number.</p>'+
+      '<label for="cmobile">Mobile number</label><input id="cmobile" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(t&&t.mobile||"")+'">'+
+      '<div class="err" id="cerr" role="alert"></div><div class="row2"><button type="button" class="cancel" id="cx">Cancel</button><button type="button" class="btn" id="ok" style="margin:0">Save new number</button></div>');
+    sheet.querySelector("#cx").onclick=close;
+    var ok=sheet.querySelector("#ok");
+    ok.onclick=function(){
+      var v=sheet.querySelector("#cmobile").value.trim(), er=sheet.querySelector("#cerr");
+      if(!v){ er.textContent="Enter the mobile number."; return; }
+      ok.disabled=true; ok.textContent="Saving...";
+      api("ticket/contact",{method:"POST",body:{sessionId:sid,ticketId:tid,mobile:v}}).then(function(r){
+        if(!r||!r.ok){ ok.disabled=false; ok.textContent="Save new number"; er.textContent=(r&&r.message)||"The number was not saved."; return; }
+        close(); toast("Mobile number updated. The old live link no longer works."); refresh();
+      },function(){ ok.disabled=false; ok.textContent="Save new number"; er.textContent="The server could not be reached. The number was not saved."; });
+    };
+  }
+  function resendMessage(sid,tid,btn){
+    if(btn) btn.disabled=true;
+    api("ticket/resend",{method:"POST",body:{sessionId:sid,ticketId:tid}}).then(function(r){
+      if(btn) btn.disabled=false;
+      if(r&&r.state==="sent") toast("Message sent. This does not confirm delivery.");
+      else if(r&&r.state==="limit_reached") toast("Resend limit reached. Wait a minute, and at most 3 per visit.");
+      else if(r&&r.state==="not_configured") toast("Messaging is not set up for this hospital, so no message was sent.");
+      else toast("Message not sent: "+((r&&(r.reason||r.message))||"the message could not be sent."));
+      refresh();
+    },function(){ if(btn) btn.disabled=false; toast("Message not sent: the server could not be reached."); });
+  }
   function friendly(e){ return {forbidden:"You don't have permission for that.",reason_required:"A reason is required.",ticket_changed:"This patient changed meanwhile. Reload and try again.",not_queued:"That patient can't be moved now.",bad_transition:"Not allowed from the current status.",room_unassigned:"That room has no doctor assigned.",room_not_found:"Room not found.",cross_org:"That patient belongs to another organization.",out_of_scope:"That room is outside your assigned scope.",use_recall:"A no-show is brought back from No-shows, which records why.",weak_pin:"PIN must be 4-8 digits; avoid simple repeated digits like 1111.",weak_password:"Password is too weak or common. Use at least 10 characters.",member_not_found:"Staff member not found."}[e]||e; }
 
   // ---- plan item 12: priority with a reason. The reason sets the level on the server (_queue_eta.js
@@ -2642,7 +2677,7 @@
       return '<div class="pcard'+(urg?" urg":"")+'"><div class="nm">'+tok(t)+esc(t.name||"Patient")+'<span class="mrn">#'+esc(t.mrnLast4||"")+'</span>'+(urg?' <span class="dept" style="background:var(--red-soft);color:var(--red)">URGENT</span>':'')+billChip+'</div>'+
         '<div style="margin:5px 0"><span class="dept">'+esc(t.department||"General")+'</span> <span class="wt'+(w>=15?" late":"")+'">waited '+w+'m</span></div>'+
         '<div class="acts" style="display:flex;gap:6px;margin-top:6px">'+
-          (can("queue.assign")?'<button class="assignbtn" data-assign="'+esc(t.id)+'" style="flex:1;margin:0">Route to a room <span class="ms sm">chevron_right</span></button>':"")+
+          (can("queue.assign")?'<button class="assignbtn" data-assign="'+esc(t.id)+'" style="flex:1;margin:0">Route to a room <span class="ms sm">chevron_right</span></button>':"")+contactButtons({id:t.sessionId},t).join("")+
           '<button data-a="bill" data-t="'+t.id+'" data-smd="'+esc(mrnVal)+'" data-mrn="'+esc(mrnVal)+'" data-unbilled="'+(t.unbilledAmount||0)+'" data-name="'+esc(t.name||"Patient")+'"'+(t.unbilledAmount>0?' class="pri"':'')+' style="flex:none">'+billLabel+'</button>'+
         '</div></div>';
     }).join("") : '<div class="empty">No one waiting to be routed.'+(can("queue.add")?'<br>Tap <b>+ Walk-in</b> to register an arrival.':"")+'</div>';
@@ -2676,7 +2711,7 @@
     if(consult&&can("queue.status")) b.push('<button data-a="sendback" data-s="'+s.id+'" data-t="'+t.id+'">Send back</button>');   // room -> waiting hall (in_consultation -> waiting)
     if(consult&&can("queue.status")) b.push('<button data-a="senddiag" data-s="'+s.id+'" data-t="'+t.id+'">Send for Tests</button>');   // room -> diagnostics (in_consultation -> at_diagnostics): frees the room for the next patient
     if(consult&&can("queue.status")) b.push('<button class="pri" data-a="checkout" data-s="'+s.id+'" data-t="'+t.id+'">Checkout</button>');
-    b=b.concat(teleButtons(s,t));
+    b=b.concat(teleButtons(s,t)); b=b.concat(contactButtons(s,t));
     if(can("emr.vitals")) b.push('<button data-a="vitals" data-s="'+s.id+'" data-t="'+t.id+'" data-n="'+esc(t.name||"Patient")+'">Vitals</button>');   // nurse records vitals onto the timeline
     if(can("emr.view")) b.push('<button data-a="notes" data-s="'+s.id+'" data-t="'+t.id+'" data-n="'+esc(t.name||"Patient")+'">Notes</button>');
     b.push('<button data-a="label" data-s="'+s.id+'" data-t="'+t.id+'">Label</button>');
