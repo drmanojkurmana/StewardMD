@@ -40,3 +40,35 @@ test("tapping and tremor read a known signal", () => {
   const xs = Array.from({ length: 750 }, (_, i) => Math.sin(2 * Math.PI * 6 * i / 50)), t = C.tremor(xs, 50); assert.ok(t.clear); assert.ok(Math.abs(t.hz - 6) <= 0.3, t.hz);
   const rn = C.rng(5), noise = Array.from({ length: 750 }, () => rn() - 0.5); assert.ok(!C.tremor(noise, 50).clear, "noise has no rhythm");
 });
+test("violent patient: what fits, and what is ruled out", () => {
+  const f = (c) => { const o = Object.fromEntries(C.rapid(c).map((x) => [x.id, x])); return { o, first: (Object.values(o).find((x) => x.first) || {}).id }; };
+  assert.equal(f({ naive: 1 }).first, "lor"); assert.equal(f({ heart: 1 }).first, "lor"); assert.equal(f({ heart: 1 }).o.halpro.state, "no");
+  for (const k of ["nms", "lewy"]) for (const d of ["halpro", "olz"]) assert.equal(f({ [k]: 1 }).o[d].state, "no", k + d);
+  assert.equal(f({ olz: 1 }).o.lor.state, "no"); assert.equal(f({ olz: 1, naive: 1 }).first, undefined); assert.equal(f({ bzd: 1 }).o.olz.state, "no");
+  assert.equal(f({ withdraw: 1, delirium: 1 }).first, "lor"); assert.equal(f({ delirium: 1 }).first, undefined); assert.equal(f({ delirium: 1, naive: 1 }).first, undefined);
+  assert.equal(f({ drink: 1 }).o.olz.state, "no"); assert.equal(f({ drink: 1 }).o.mdz.state, "no");
+  const w = J("psyche/duty.json").agitated.why; for (let i = 0; i < 4096; i++) { const c = {}; ["naive", "heart", "drink", "withdraw", "delirium", "old", "lewy", "breath", "nms", "olz", "bzd", "preg"].forEach((k, j) => { if (i >> j & 1) c[k] = 1; }); for (const x of C.rapid(c)) { x.why.forEach((k) => assert.ok(w[k], k)); assert.ok(!(x.first && x.state === "no")); } }
+});
+test("observation: hourly, or every 15 minutes for a named reason, and values that need a look now", () => {
+  assert.equal(C.nextCheck({ start: 0, flags: {} }), 3600000); assert.equal(C.nextCheck({ start: 0, flags: { asleep: 1 } }), 900000); assert.equal(C.nextCheck({ start: 0, flags: {}, checks: [{ t: 1000 }] }), 3601000);
+  assert.deepEqual(C.alarm({ rr: 8, spo2: 91, sbp: 90, temp: 38.1, hr: 131 }), ["rr", "spo2", "sbp", "temp", "hr"]); assert.deepEqual(C.alarm({ rr: 16, spo2: 97, sbp: 120, temp: 37, hr: 80 }), []);
+  assert.deepEqual(C.readObs({ hr: "800", rr: "16" }), { obs: { rr: 16 }, bad: ["hr"] });
+});
+test("Mental Healthcare Act: section and dated deadlines", () => {
+  assert.equal(C.section({ where: "other" }), "s94"); assert.equal(C.section({ where: "mhe", minor: true }), "s87"); assert.equal(C.section({ capacity: true, willing: true }), "s86"); assert.equal(C.section({ capacity: true, willing: false }), "none"); assert.equal(C.section({ capacity: false, need: true }), "s89"); assert.equal(C.section({ capacity: false, need: true, repeat: true }), "s90");
+  const d = (s, o) => Object.fromEntries(C.deadlines(s, 0, o).map((x) => [x.k, x.at / 86400000])); assert.equal(d("s89").s89board, 7); assert.equal(d("s89", { woman: true }).s89board, 3); assert.equal(d("s89").s89end, 30); assert.equal(d("s90").s90board, 7); assert.equal(d("s90").s90end, 90); assert.equal(d("s94").s94end, 3); assert.equal(d("s87").minorBoard, 3);
+});
+test("clozapine counts and missed doses, lithium bands, late paliperidone", () => {
+  assert.equal(C.clzAnc("uk", 1490), "ukStop"); assert.equal(C.clzAnc("uk", 1800), "ukAmber"); assert.equal(C.clzAnc("eu", 1200), "euMild"); assert.equal(C.clzAnc("eu", 900), "euStop"); assert.equal(C.clzAnc("us", 499), "usStop"); assert.equal(C.clzAnc("india", 1200), "euMild"); assert.equal(C.clzAnc("uk", 1.8 * 1000000), null);
+  assert.equal(C.clzMissed("uk", 47), "resume"); assert.equal(C.clzMissed("uk", 49), "restart"); assert.equal(C.clzMissed("us", 40), "us1"); assert.equal(C.clzMissed("us", 60), "us2"); assert.equal(C.clzMissed("us", 80), "restart");
+  assert.equal(C.liLevel(1.5), "toxic"); assert.equal(C.liLevel(1.3), "high"); assert.equal(C.liLevel(0.8), "in"); assert.equal(C.liLevel(0.9, true), "above");
+  assert.equal(C.paliLate(42), "onTime"); assert.equal(C.paliLate(43), "twoDoses"); assert.equal(C.paliLate(183), "restart");
+});
+test("due dates: the next blood test or injection, and how late it is", () => {
+  const T = C.dayNum("2026-12-25"), one = (m) => C.due(m, T)[0]; assert.equal(C.dayStr(one({ kind: "clozapine", region: "india", start: "2026-12-01", last: "2026-12-15" }).day), "2026-12-22"); assert.equal(one({ kind: "clozapine", region: "india", start: "2026-12-01", last: "2026-12-15" }).late, 3);
+  assert.equal(C.dayStr(one({ kind: "depot", drug: "aripiprazole", start: "2026-11-01", last: "2026-12-01" }).day), "2026-12-29"); assert.equal(C.dayNum("2026-02-30"), null); assert.equal(C.dayStr(C.addMonths(C.dayNum("2026-08-31"), 6)), "2027-02-28");
+});
+test("switching: an irreversible MAOI is never started or stopped straight into another antidepressant", () => {
+  for (const x of ["ssri", "flx", "snri", "mirt", "bup", "tca", "clo", "moc", "vor", "ago"]) { assert.ok(/Maoi|mocOut/.test(C.adSwitch(x, "maoi")), x); assert.equal(C.adSwitch("maoi", x), "fromMaoi"); } assert.equal(C.adSwitch("flx", "maoi"), "flxMaoi");
+  assert.equal(C.apSwitch("clz", "sed"), "fromClz"); assert.equal(C.apSwitch("sed", "clz"), "toClz");
+});

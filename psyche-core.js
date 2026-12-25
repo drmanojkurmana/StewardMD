@@ -30,15 +30,16 @@
     if (c.bzd) no("olz", "bzdHour");
     if (c.drink) { care("lor", "drink"); no("mdz", "drink"); no("olz", "drinkOlz"); }
     if (c.breath) { care("lor", "breath"); no("mdz", "breath"); }
-    if (c.delirium && !c.withdraw) { care("lor", "delirium"); care("mdz", "delirium"); }
+    if (c.delirium && !c.withdraw) { care("lor", "delirium"); care("mdz", "delirium"); care("halpro", "delPro"); care("olz", "delOlz"); }
     if (c.withdraw) { care("halpro", "seizure"); care("olz", "seizure"); }
     if (c.old) ["lor", "halpro", "olz", "mdz"].forEach(function (k) { care(k, "old"); });
     if (c.preg) ["lor", "halpro", "olz", "mdz"].forEach(function (k) { care(k, "preg"); });
     // First choice: NG10 asks for lorazepam when little is known, no antipsychotic before, or heart disease or no ECG.
     var first = null;
+    // In delirium none is marked as the best fit: the cause comes first, and the delirium card gives the low oral dose.
     if (c.withdraw && o.lor.state !== "no") first = "lor";
+    else if (c.delirium) first = null;
     else if ((c.naive || c.heart) && o.lor.state !== "no") first = "lor";
-    else if (c.delirium && o.halpro.state !== "no") first = "halpro";
     else if ((c.drink || c.breath) && o.halpro.state !== "no") first = "halpro";
     if (first) o[first].first = true;
     return [o.lor, o.halpro, o.olz, o.mdz];
