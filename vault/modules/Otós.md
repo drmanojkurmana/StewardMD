@@ -24,6 +24,7 @@
   AirPods and EarPods on an iPhone use ResearchKit loudness tables at half volume, with no listener. Other headphones, and all on Android, need one
   listener with normal hearing once, with at most one volume change. Redone 2026-12-25 after the owner hit an endless louder/quieter volume loop:
   never add a second volume instruction. Not checked against a clinic audiometer. Rules H34 to H38 in `docs/otos/rules-hearing.md`. Off: `smd_otos_check="0"`.
+  Patient results are never stored. sound.js sets the iOS audio session to "ambient" on every touch, so the test sets "playback" before each tone.
 - **The shared patient** (`specialty-patient.mjs`, used by Otós and Neûron): made-up people from MakeHuman (CC0) with painted faces,
   made by `tools/patient/`. State is plain numbers, right and left always the patient's. `studio()` draws several canvases from one
   WebGL context. The files (`patient/*-1.glb`) are NOT in the app bundle: upload them with Actions > App media upload, only = patient,
