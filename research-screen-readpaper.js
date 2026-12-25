@@ -16,8 +16,8 @@
   function isAdmin() {
     try { if (G.SMD_isOwner && G.SMD_isOwner()) return true; } catch (e) {}
     try {
-      var u = G.SMD_AUTH && G.SMD_AUTH.currentUser;
-      return OWNERS.indexOf(String((u && u.email) || "").toLowerCase()) >= 0;
+      var email = G.SMD_SSO ? G.SMD_SSO.email() : "";
+      return OWNERS.indexOf(email.toLowerCase()) >= 0;
     } catch (e) { return false; }
   }
   SMD.isAdmin = isAdmin;

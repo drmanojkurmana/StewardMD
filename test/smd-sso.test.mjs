@@ -81,6 +81,32 @@ test("a module that asks before Firebase has restored the saved session waits an
   assert.equal(win.SMD_IDTOKEN(), "tok-u1", "the token cache every AI call reads is primed by the same token");
 });
 
+test("a lookup that also works signed out: no wait without an account, a short wait for a session coming back", async () => {
+  const guest = makeWin({});
+  guest.SMD_AUTH = fakeAuth();
+  load(guest, ["smd-sso.js"]);
+  const quick = await Promise.race([guest.SMD_SSO.savedToken(), wait(100).then(() => "waited")]);
+  assert.equal(quick, null, "nobody signed in: answers at once, though Firebase has not answered yet");
+  assert.equal(guest.SMD_SSO.email(), "");
+
+  const win = makeWin({ storage: { stewardmd_account: GOOGLE } });
+  const A = fakeAuth();
+  win.SMD_AUTH = A;
+  load(win, ["smd-sso.js"]);
+  const tokP = win.SMD_SSO.savedToken();
+  await wait(30);
+  A.fire({ ...user("u1"), email: "m@example.com" });
+  assert.equal(await tokP, "tok-u1");
+  assert.equal(win.SMD_SSO.email(), "m@example.com");
+
+  const lost = makeWin({ storage: { stewardmd_account: GOOGLE } });
+  lost.SMD_AUTH = fakeAuth();   // Firebase never answers
+  load(lost, ["smd-sso.js"]);
+  const t0 = Date.now();
+  assert.equal(await lost.SMD_SSO.savedToken(), null);
+  assert.ok(Date.now() - t0 < 3000, "a lookup is never held up for long");
+});
+
 test("id-token's refresh no longer answers null while the session is restoring", async () => {
   const win = makeWin({ storage: { stewardmd_account: GOOGLE } });
   const A = fakeAuth();
