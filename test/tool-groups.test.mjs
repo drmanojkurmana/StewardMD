@@ -66,12 +66,12 @@ test('starter: 6 to 8 role and specialty tools, never one Home already offers, n
   }
 });
 
-test('starter: student set keeps KardiQ X Learn and Research within 8 tools', () => {
+test('starter: student set keeps KardiQ X Learn and Tokós within 8 tools', () => {
   const { TG } = load();
   const usable = (a) => !LOCKED.student.includes(a);
   const s = TG.starter('student', '', usable);
   assert.ok(s.includes('kxlearn'), 'KardiQ X Learn in student starter');
-  assert.ok(s.includes('research'), 'Research in student starter (82c6060822 put it in every role set, displacing Tokós at the 8 cap): ' + s.join(','));
+  assert.ok(s.includes('tokos') && !s.includes('research'), 'Tokós is the 8th student tool, ResearchMD waits in Add Tool (owner 2026-12-25): ' + s.join(','));
   assert.equal(s.length, 8, 'all 8 student tools fit');
 });
 
