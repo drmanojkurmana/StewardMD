@@ -43,3 +43,10 @@ test("the page the keyword search is sure of is always taken", () => {
   const sims = ["a", "b", "c", "d"].map((id, i) => ({ id, s: [0.9 - i / 10, 0.8 - i / 10] }));
   assert.ok(!T.pickPages(sims, {}, null).some((x) => x.f === "d")); assert.equal(T.pickPages(sims, {}, null, "d-india")[0].f, "d");
 });
+test("the page line is on screen after six copied words, and stays", () => {
+  assert.equal(T.finish("**Guide says:** Nimodipine 60 mg orally", SAH, "ok?", true), "");
+  const e0 = SAH.map((r) => ({ ...r, top: true })), e = T.finish("**Guide says:** (Aneurysmal subarachnoid haemorrhage) Nimodipine 60 mg orally every 4 hours f", e0, "ok?", true); assert.match(e, /every 4 hours for 21 days/);
+  assert.ok(T.finish(say("(Aneurysmal subarachnoid haemorrhage) Nimodipine 60 mg orally every 4 hours for 21 days.", ["Treat fever early."]), e0, "ok?").startsWith(e.trimEnd()));
+  assert.equal(T.finish("**Guide says:** Nimodipine 60 mg orally every 4 hours f", SAH, "ok?", true), "", "not from a page that only came second");
+  assert.equal(T.finish("**Guide says:** Every patient gets magnesium four grams now", SAH, "ok?", true), "");
+});

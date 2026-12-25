@@ -50,9 +50,9 @@
   function evidence(qv, pageSim, fits, known) {
     return load().then(function (V) {
       if (!V || !qv || qv.length < V.d) return [];
-      return Promise.all([].concat.apply([], pickPages(lineSims(V, qv), pageSim || {}, fits, known).map(function (x) { return x.ids; })).map(function (p) {
+      return Promise.all([].concat.apply([], pickPages(lineSims(V, qv), pageSim || {}, fits, known).map(function (x, n) { return x.ids.map(function (p) { p.top = !n; return p; }); })).map(function (p) {
         return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-          var i = 0, out = []; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { out.push({ id: p.id, title: String(d.title).split(/[:(]/)[0].trim(), k: s.kind, t: String(t), s: p.s[i++] }); }); });
+          var i = 0, out = []; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { out.push({ id: p.id, title: String(d.title).split(/[:(]/)[0].trim(), k: s.kind, t: String(t), s: p.s[i++], top: p.top }); }); });
           return i === p.s.length ? out : [];   // the page changed after the index was built
         });
       })).then(function (all) { return pickLines([].concat.apply([], all)); });
@@ -65,6 +65,13 @@
     var q = norm(quote).split(" ").filter(function (w) { return w.length > 2; }), best = null; if (q.length < 3) return null;
     rows.forEach(function (r) { var t = " " + norm(r.title + " " + shown(r)) + " ", n = q.filter(function (w) { return t.indexOf(" " + w + " ") >= 0; }).length / q.length; if (n >= 0.7 && (!best || n > best.n)) best = { n: n, r: r }; });
     return best && best.r;
+  }
+  /** Six words copied so far, found in one line only: that line goes on screen at once. The rest of the copy took the phone another 15 s. */
+  function early(quote, rows) {
+    var t = norm(quote).replace(/^mistake to avoid:? /, ""), w;
+    rows.forEach(function (r) { var h = norm(r.title) + " "; if (t.indexOf(h) === 0) t = t.slice(h.length).replace(/^mistake to avoid:? /, ""); });
+    w = t.split(" ").slice(0, -1); if (w.length < 6) return null;
+    var hit = rows.filter(function (r) { return (" " + norm(r.t) + " ").indexOf(" " + w.slice(0, 6).join(" ") + " ") >= 0; }); return hit.length === 1 && hit[0].top ? hit[0] : null;   // best page only: a psoriasis answer began to copy the lichen planus line
   }
   var DOSE = /\d+(?:[.,]\d+)?(?:\s*(?:to|-|\u2013)\s*\d+(?:[.,]\d+)?)?\s*(?:mg|mcg|micrograms?|g|units?|iu|mmol|meq|ml|%|joules?|j)\b(?:\/(?:kg|m2|min|h|hour|day|l|dose))*/gi;
   function has(src, n) { return new RegExp("(?:^|[^0-9.])" + n.replace(".", "\\.") + "(?![0-9]|\\.[0-9])").test(src); }
@@ -87,8 +94,7 @@
   /** Clean text for the screen. part: still being written, so an unfinished last line is held back. "" when nothing can be shown. */
   function finish(text, rows, q, part) {
     var t = String(text || "").replace(/\r/g, ""), cut = t.search(/\*{0,2}do now\*{0,2}\s*:?/i), head = cut < 0 ? t : t.slice(0, cut), body = cut < 0 ? "" : t.slice(cut).replace(/^\*{0,2}do now\*{0,2}\s*:?\s*\*{0,2}/i, "");
-    if (cut < 0 && part) return "";
-    var line = realLine(head.replace(/^[\s\S]*?guide says\W*/i, ""), rows), src = norm(rows.map(function (r) { return r.t; }).join(" . ") + " . " + q).replace(/,/g, ""), no = forbidden(line), seen = {}, kept = [];
+    var quote = head.replace(/^[\s\S]*?guide says\W*/i, ""), line = early(quote, rows) || (cut < 0 && part ? null : realLine(quote, rows)), src = norm(rows.map(function (r) { return r.t; }).join(" . ") + " . " + q).replace(/,/g, ""), no = forbidden(line), seen = {}, kept = [];
     if (part) body = body.slice(0, body.lastIndexOf("\n") + 1);
     var out = body.split(/\n+/).map(function (b) { return b.replace(/^\s*(?:[*\u2022-]|\d+[.)])\s+/, "").trim(); }).filter(function (b) {
       var n = norm(b); if (n.length < 8 || seen[n] || /\b(?:line|lines) (?:above|about|forbids?|\d)|no line\b|^\W*mistake to avoid/i.test(b)) return false;
