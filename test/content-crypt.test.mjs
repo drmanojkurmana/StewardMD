@@ -13,16 +13,6 @@ import {
 } from "../tools/encrypt-bundle.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const realAuth = await import("../functions/_fbauth.js");
-mock.module("../functions/_appcheck.js", { namedExports: {
-  verifyAppCheck: async (r) => (r.headers.get("X-Firebase-AppCheck") === "valid" ? { sub: "app" } : null),
-  requireAppCheck: async (r) => (r.headers.get("X-Firebase-AppCheck") === "valid" ? null : new Response(JSON.stringify({ ok: false, error: "appcheck_required" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } })),
-} });
-mock.module("../functions/_fbauth.js", { namedExports: {
-  ...realAuth,
-  verifyFirebaseToken: async (tok) => (tok === "good-token" ? "uid-test" : null),
-} });
-const contentKeyMod = await import("../functions/api/content-key.js");
 const KEY = randomBytes(32);
 const KEY_B64 = KEY.toString("base64");
 const KEY_ID = "test-v1";
@@ -199,7 +189,14 @@ describe("GET /api/content-key auth", () => {
   before(async () => {
     // Dynamic import of the Pages Function.
     // Real verifier contract: token payload or null. "valid" stands in for a signed App Check token.
-    onRequest = contentKeyMod.onRequest;
+    mock.module("../functions/_appcheck.js", { namedExports: {
+      verifyAppCheck: async (r) => (r.headers.get("X-Firebase-AppCheck") === "valid" ? { sub: "app" } : null),
+      requireAppCheck: async (r) => (r.headers.get("X-Firebase-AppCheck") === "valid" ? null : new Response(JSON.stringify({ ok: false, error: "appcheck_required" }), { status: 403, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } })),
+    } });
+    const auth = await import("../functions/_fbauth.js");
+    mock.module("../functions/_fbauth.js", { namedExports: { ...auth, verifyFirebaseToken: async (tok) => (tok === "good" ? "uid-1" : null) } });
+    const mod = await import("../functions/api/content-key.js");
+    onRequest = mod.onRequest;
   });
 
   it("denies without App Check or ID token", async () => {
@@ -210,16 +207,19 @@ describe("GET /api/content-key auth", () => {
       waitUntil() {},
     });
     assert.equal(res.status, 403);
-    const body = await res.json();
-    assert.equal(body.error, "appcheck_required");
+    assert.equal((await res.json()).error, "appcheck_required");
     assert.match(res.headers.get("Cache-Control") || "", /no-store/);
+    // The real app without a signed-in account gets no key either (rule since 2026-12-22: both are needed).
+    const out = await onRequest({ request: new Request("https://stewardmd.in/api/content-key", { headers: { "X-Firebase-AppCheck": "valid" } }), env: { SMD_CONTENT_KEYS: JSON.stringify({ [KEY_ID]: KEY_B64 }), SMD_CONTENT_KEY_ID: KEY_ID }, waitUntil() {} });
+    assert.equal(out.status, 401);
+    assert.equal((await out.json()).error, "auth");
   });
 
-  it("returns key with a valid App Check token and a signed-in ID token", async () => {
+  it("returns key with a valid App Check token and a signed-in account", async () => {
     {
       const req = new Request("https://stewardmd.in/api/content-key", {
         method: "GET",
-        headers: { "X-Firebase-AppCheck": "valid", Authorization: "Bearer " + "good" + "-token" },
+        headers: { "X-Firebase-AppCheck": "valid", Authorization: "Bearer good" },
       });
       const res = await onRequest({
         request: req,
@@ -238,7 +238,7 @@ describe("GET /api/content-key auth", () => {
     {
       const req = new Request("https://stewardmd.in/api/content-key?keyId=nope", {
         method: "GET",
-        headers: { "X-Firebase-AppCheck": "valid", Authorization: "Bearer " + "good" + "-token" },
+        headers: { "X-Firebase-AppCheck": "valid", Authorization: "Bearer good" },
       });
       const res = await onRequest({
         request: req,

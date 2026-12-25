@@ -47,8 +47,7 @@ jobs:
       - name: Run unit tests
         env:
           NODE_PATH: ${{ runner.temp }}/testdeps/node_modules
-          NODE_OPTIONS: --import ./test/helpers/app-check-open.mjs   # why: see that file
-        run: node --test --experimental-test-module-mocks --experimental-sqlite test/*.test.mjs
+        run: node --test --import ./test/_appcheck-standin.mjs --experimental-test-module-mocks --experimental-sqlite test/*.test.mjs
 
       # A SKIPPED DR SUITE MUST NOT READ AS A PASSING ONE. wardsynq-restore / wardsynq-onprem /
       # wardsynq-d1-sql deliberately SKIP rather than fail when node:sqlite is unavailable, so a
