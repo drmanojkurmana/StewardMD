@@ -105,7 +105,11 @@ html.tcl-lift #smdKit { z-index: 1200; }
 .tok-root .tcl-sos b { display: block; font-size: 18px; line-height: 1.2; }
 .tok-root .tcl-sos > span:last-child > span { display: block; font-size: 13px; opacity: 0.92; }
 .tok-root .tcl-sos:focus-visible { outline: 3px solid var(--sp-acc); outline-offset: 2px; }
-.tok-root .sp-scroll.tcl-dark { --sp-bg: #0b0b0d; --sp-s1: #17171b; --sp-card: #1d1d22; --sp-text: #f4f4f6; --sp-mut: #b9b9c2; --sp-line: #3a3a42;
+.tok-root .sp-scroll.tcl-dark { --sp-bg: #0b0b0d; --sp-s1: #17171b; --sp-s2: #1d1d22; --sp-s3: #26262e; --sp-card: #1d1d22; --sp-text: #f4f4f6; --sp-mut: #b9b9c2; --sp-line: #3a3a42;
+  /* tokos.css paints cards from --tk-* (light paper values when the app is in light mode), so the forced-dark
+     emergency screen must re-point those too, or cards stay white under white text. */
+  --tk-bg: #0b0b0d; --tk-s1: #17171b; --tk-s2: #1d1d22; --tk-s3: #26262e; --tk-line: #3a3a42;
+  --tk-text: #f4f4f6; --tk-mut: #b9b9c2; --tk-acc: #9cc0ff; --tk-bad: #ff7a70; --tk-shadow: none; color-scheme: dark;
   --sp-bad: #ff7a70; --sp-acc: #9cc0ff; background: #0b0b0d; color: #f4f4f6; }
 .tok-root .tcl-dark .tcl-steps li { font-size: 17px; }
 .tok-root .tcl-dark .tcl-drug p, .tok-root .tcl-dark .tcl-recog p { font-size: 17px; }
