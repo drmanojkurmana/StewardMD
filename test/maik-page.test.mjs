@@ -51,10 +51,8 @@ test("thanks and goodbye are not clinical questions, unless something follows", 
   for (const q of ["thanks", "Ok, thank you so much!", "thx doc", "Shukriya", "thank you for the help", "bye", "good night"]) assert.ok(L.isThanks(q) && L.isGreeting(q), q);
   for (const q of ["thanks, what about the dose?", "bypass graft", "thank you, and for a child?", "ok", "hi"]) assert.ok(!L.isThanks(q), q);
 });
-test("when the search and the model choose different pages, both are named, and each answers the question", () => {
-  const part = (id, q) => { const d = page(id); return G.answer(d, lines(d).map((_, i) => 1 - i / 1000), q, false, null, true); }, q = "45yo sudden hearing loss in one ear, which test confirms it?";
-  const t = G.unsure([part("acute-otitis-media-adult", q), part("sudden-hearing-loss", q)]); assert.match(t, /not sure/); assert.match(t, /If it is Acute otitis media[\s\S]*If it is Sudden hearing loss:/);
-  assert.match(t.split("Sudden hearing loss:**")[1], /audiomet/i); assert.ok(t.length < 3600, String(t.length)); assert.equal(t.match(/Reference: StewardMD/g).length, 1);
+test("when two illnesses may fit, they are named and no treatment is shown", () => {
+  const t = G.unsure("Acute otitis media in adults", "Sudden hearing loss"); assert.match(t, /not sure[\s\S]*Acute otitis media in adults[\s\S]*Sudden hearing loss/); assert.doesNotMatch(t, /\d ?mg/);
 });
 test("a page's short name keeps the illness", () => {
   assert.equal(G.short("Acute (decompensated) heart failure and pulmonary oedema"), "Acute heart failure and pulmonary oedema"); assert.equal(G.short("Dengue: assessment (India)"), "Dengue"); assert.equal(G.short("Acute appendicitis (adult)"), "Acute appendicitis");
@@ -80,6 +78,8 @@ test("the drugs a page shows are checked for this patient", async () => {
     assert.deepEqual(await bad("28F bleeding after delivery", "carboprost 250 mcg IM"), []);
     assert.deepEqual(await bad("61F migraine, uncontrolled hypertension", "SC sumatriptan or metoclopramide", { title: "Acute migraine attack (adult)" }), ["sumatriptan"]);
     assert.ok((await bad("31yo pregnant, diabetic retinopathy", "ACEi/ARB preferred, statin therapy", { title: "Diabetic retinopathy" })).length >= 2);
+    assert.deepEqual(await bad("58F on warfarin, severe headache", "an NSAID, then metoclopramide", { title: "Acute migraine attack (adult)" }), ["ibuprofen"]);
+    assert.deepEqual(await bad("58M gout flare, CKD stage 3", "an NSAID", { title: "Gout" }), ["ibuprofen"]); assert.deepEqual(await bad("58M gout flare", "an NSAID", { title: "Gout" }), []);
     assert.deepEqual(await bad("73F asthma, eye pain", "topical timolol 0.5%", { title: "Acute angle-closure crisis" }), ["timolol"]);
   } finally { globalThis.fetch = f0; globalThis.SMD_DRUGLINK = l0; }
 });

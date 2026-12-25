@@ -2923,14 +2923,22 @@
       var all = q + " . " + before, own = String(d.title) + " " + String(d.population || ""), kid = kidneyBad(all) && !/kidney|renal|nephr|dialysis/i.test(own);
       var now = drugNames(shown).filter(function (n, i, a) { return a.findIndex(function (m) { return m.g === n.g; }) === i; }).slice(0, 24);
       var lung = /\b(?:asthma\w*|bronchospasm)\b/i.test(all.replace(RULED_OUT, " ")) && !/asthma/i.test(own);
-      return Promise.all([kid ? doseFinder() : null, loadCautions()]).then(function (x) {
-        var out = [], bad = [], marks = []; now = alsoNamed(shown, now, x[1]);
+      // The patient's own medicines, from the question: "on warfarin, first severe headache" was offered ketorolac.
+      var takes = drugNames(all.replace(/\b(?:despite|after|failed|not (?:responding|settling)|given|gave|received|post)\b[^.,;?]*/gi, " ")).filter(function (n) { return !now.some(function (m) { return m.g === n.g; }); }).slice(0, 6);
+      var thin = /\b(?:warfarin|apixaban|dabigatran|rivaroxaban|edoxaban|acenocoumarol|heparin|enoxaparin|noacs?|doacs?|anticoagula\w*|dapt|clopidogrel|ticagrelor)\b/i.test(all), ulcer = /\b(?:peptic|gastric|duodenal)? ?ulcer (?:history|disease)\b|\b(?:peptic|gastric|duodenal) ulcer\b|\b(?:gi|upper gi) bleed\w*\b|\bmala?ena\b|\bhistory of ulcer|\bold ulcer\b/i.test(all.replace(RULED_OUT, " ")), ownKid = kidneyBad(all);
+      var NSAID = /^(?:ibuprofen|diclofenac|naproxen|ketorolac|indomet(?:h)?acin|etoricoxib|celecoxib|aceclofenac|piroxicam|meloxicam|mefenamic acid|dexketoprofen|ketoprofen|nimesulide)\b/i;
+      return Promise.all([kid ? doseFinder() : null, loadCautions(), takes.length && now.length ? loadInteractions() : null]).then(function (x) {
+        var IX = window.INTERACTIONS, out = [], bad = [], marks = []; now = alsoNamed(shown, now, x[1]);
         if (/\bcarboprost\b/i.test(shown) && !now.some(function (n) { return /^carboprost/i.test(n.g); })) now.push({ g: "carboprost", n: "carboprost" });
         DRUG_GROUPS.forEach(function (g) { if (g[0].test(shown) && !now.some(function (n) { return n.g === g[1]; })) now.push({ g: g[1], n: g[2], group: 1 }); });
         now.forEach(function (n) {
           var one = [n], why = "", hard = false, r;
           if (lung && /^(?:propranolol|nadolol|timolol|sotalol|carvedilol|labetalol|atenolol|metoprolol|bisoprolol|nebivolol|esmolol)\b/i.test(n.g)) { why = "asthma: a beta-blocker can cause severe bronchospasm"; hard = true; }
           if (lung && /^carboprost\b/i.test(n.g)) { why = "asthma: avoid, it can cause bronchospasm"; hard = true; }   // our own bleeding page says so
+          if (!why && NSAID.test(n.g) && (thin || ulcer || ownKid)) { why = (thin ? "this patient takes a blood thinner: an NSAID adds a serious bleeding risk" : ulcer ? "ulcer or GI bleeding: an NSAID can cause a bleed" : "kidney disease: an NSAID can worsen it"); hard = true; }
+          if (!why && takes.length && !n.group && IX && IX.checkInteractions) try {
+            takes.some(function (o) { var c = IX.checkInteractions([{ generic: o.g }, { generic: n.g }]), h = c && ((c.critical || [])[0] || (c.major || [])[0]); if (h && (h.drugs || []).length > 1) { hard = h.severity === "contraindicated"; why = "with " + o.n + " (" + h.severity + " interaction): " + String(h.effect || "").replace(/\.$/, ""); } return !!why; });
+          } catch (e) {}
           r = why ? [] : contraLines(one, all, "", x[1]).filter(function (c) { return !c.i.every(function (i) { return _conds[i].test(own); }); });
           if (r.length) { why = "contraindicated in " + r[0].t.replace(/\.$/, ""); hard = true; }
           r = why ? [] : cautionLines(one, all, "", x[1]).filter(function (c) { return !(/pregnan/.test(c.where) && /pregnan|eclamp|obstet|labour|partum/i.test(own)) && !(/liver/.test(c.where) && /liver|hepat|cirrho|varic|ascit/i.test(own)); });
@@ -4588,9 +4596,7 @@
         }); };
         var said = function (t) { if (onDelta) try { onDelta(t); } catch (e) {} return { text: t, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null }; };
         var sheet = function (id) { return fetch("/kb/clinical-protocols/" + id + ".json").then(function (r) { return r.ok ? r.json() : null; }); };
-        if (k && k.unsure) return Promise.all(k.unsure.map(sheet)).then(function (ds) {
-          return ds[0] && ds[1] ? said(G.unsure(ds.map(function (d, i) { return G.answer(d, (all.filter(function (p) { return p.id === k.unsure[i]; })[0] || { s: [] }).s, q, kid, null, true); }))) : null;
-        });
+        if (k && k.unsure) return said(G.unsure(G.short(info[k.unsure[0]].title), G.short(info[k.unsure[1]].title)));
         var p = L[k].ids.slice().sort(function (a, b) { return Math.max.apply(null, b.s) - Math.max.apply(null, a.s); })[0];
         return sheet(p.id).then(function (d) {
           var n = 0; ((d && d.sections) || []).forEach(function (s) { n += (s.items || []).length; }); if (!d || n !== p.s.length) return null;

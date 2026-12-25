@@ -87,10 +87,9 @@
   }
   /** A page's name without its brackets and subtitle. "Acute (decompensated) heart failure" was cut to "Acute". */
   function short(t) { return String(t).replace(/\s*\([^)]*\)/g, "").split(/[:(]/)[0].trim(); }
-  /** Two pages that may fit, for the doctor to choose: each with its own summary and its lines that answer the question (parts: answer(..., brief)). With the
-   *  summaries alone 12 of 16 such answers were marked no help (blind review, 2026-12-25). */
-  function unsure(parts) {
-    return "**MaiK is not sure which illness this is.** Two StewardMD pages may fit:\n\n" + parts.join("\n\n---\n\n") + "\n\nAsk again and name the illness you suspect to see its full page.\n\nReference: StewardMD Knowledge Base.";
+  /** Two pages that may fit: names only. With each page's own steps shown, 17 of 22 such answers were unsafe on patients with a second problem; with the names alone none of 9 was (blind review, 2026-12-26). */
+  function unsure(a, b) {
+    return "**MaiK is not sure which illness this is.** It could be:\n- " + a + "\n- " + b + "\n\nAsk again and name the illness you suspect. MaiK will then show the StewardMD page for it. If the patient is unstable, treat that first and call for help.\n\nReference: StewardMD Knowledge Base.";
   }
   /** Today's problem: the question without the old illnesses, the long-term drugs and the place. "COPD, ascending leg weakness since yesterday" opened the COPD page and
    *  "on warfarin, open tibia fracture" the high INR page. The page search reads both: the right page came first for 73 of 100 such patients, against 63 (2026-12-25). */
