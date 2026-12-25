@@ -765,14 +765,11 @@
       " gl_Position ="].join("\n"));
     var a = FS.indexOf(" vec3 L = normalize"), b = FS.indexOf(" c = mix(c, uSel");
     var fs = "#extension GL_OES_standard_derivatives : enable\n" + def + "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n" + FS.slice(FS.indexOf("varying"), a).replace("void main(){", head + [
-      "uniform sampler2D uDepth; uniform vec4 uView; uniform vec3 uAo; uniform float uLow, uTendon;",
+      "uniform sampler2D uShade; uniform vec4 uView; uniform vec3 uAo; uniform float uLow, uTendon;",
       "varying vec3 vPick;",
-      "float zOf(float d) { return 2.0 * uView.z * uView.w / (uView.w + uView.z - (2.0 * d - 1.0) * (uView.w - uView.z)); }",
-      // how closed in a point is: depths around it, near (creases) and far (hollows)
-      "float open_(vec2 at, float z) { float o = 0.0, w = 0.0, r0 = 6.2832 * fract(52.9829189 * fract(dot(at, vec2(0.06711056, 0.00583715)))); for (int i = 0; i < 16; i++) { float f = (float(i) + 0.5) / 16.0, an = r0 + float(i) * 2.399963, far = step(7.5, float(i)), R = mix(0.0055, 0.034, far) * uAo.z, px = max(1.5, R * uAo.y / z) * sqrt(mix(f * 2.0, f * 2.0 - 1.0, far) + 0.04); vec2 q = at + vec2(cos(an), sin(an)) * px; float dz = z - zOf(texture2D(uDepth, q * uView.xy).r); o += smoothstep(0.06 * R, 0.75 * R, dz) * (1.0 - smoothstep(1.6 * R, 4.0 * R, dz)); w += 1.0; } return 1.0 - o / w; }",
       "void main(){"].join("\n")) + [
       " uA = uA_; uB = uB_; if (vPart.a > 0.5) { vec3 q = pow(vPart.rgb, vec3(2.2)); uA = q * 0.62; uB = q * 1.42; }",
-      " float ao = 1.0; if (uAo.x > 0.0 && uPass < 1.5) { float o = open_(gl_FragCoord.xy, zOf(gl_FragCoord.z)); o -= dFdx(o) * (mod(floor(gl_FragCoord.x), 2.0) - 0.5); o -= dFdy(o) * (mod(floor(gl_FragCoord.y), 2.0) - 0.5); ao = mix(1.0, clamp(pow(o, 1.7) * 1.12, 0.0, 1.0), uAo.x); }",
+      " float ao = 1.0; if (uAo.x > 0.0 && uPass < 1.5) ao = mix(1.0, texture2D(uShade, gl_FragCoord.xy * uView.xy).r, uAo.x);",
       // the last number: each muscle a little lighter or darker
       " vLitC = vec4(ao, uTendon, 0.5, fract((floor(vPick.y * 255.0 + 0.5) * 256.0 + floor(vPick.z * 255.0 + 0.5)) * 0.618)); vec4 diffuseColor = vec4(uA, 1.0);",
       " if (uLow > 0.5) {",
@@ -793,12 +790,30 @@
       ""].join("\n") + FS.slice(b);
     return [vs, fs];
   }
+  // Shadow of one point: how much of the open side of its surface is taken up by what stands near it, once close by (creases), once
+  // wider (hollows). Worked out at half size from the depth of the frame, then smoothed without crossing an edge.
+  var AO_VS = "attribute vec3 aPos; varying vec2 vUv; void main(){ vUv = aPos.xy * 0.5 + 0.5; gl_Position = vec4(aPos.xy, 0.0, 1.0); }";
+  var AO_HEAD = ["#extension GL_OES_standard_derivatives : enable", "#ifdef GL_FRAGMENT_PRECISION_HIGH", "precision highp float;", "#else", "precision mediump float;", "#endif",
+    "varying vec2 vUv; uniform sampler2D uTex; uniform vec4 uView; uniform vec3 uAo;",
+    "float zAt(sampler2D t, vec2 q) { float d = texture2D(t, q).r; return 2.0 * uView.z * uView.w / (uView.w + uView.z - (2.0 * d - 1.0) * (uView.w - uView.z)); }", ""].join("\n");
+  var AO_FS = AO_HEAD + ["vec3 at(vec2 q) { float z = zAt(uTex, q); return vec3((q * 2.0 - 1.0) * uAo.xy * z, -z); }",
+    "void main(){ float d0 = texture2D(uTex, vUv).r; if (d0 > 0.99999) { gl_FragColor = vec4(1.0); return; } vec3 p = at(vUv), l = p - at(vUv - vec2(uView.x, 0.0)), r = at(vUv + vec2(uView.x, 0.0)) - p, b = p - at(vUv - vec2(0.0, uView.y)), t = at(vUv + vec2(0.0, uView.y)) - p; vec3 dx = abs(l.z) < abs(r.z) ? l : r, dy = abs(b.z) < abs(t.z) ? b : t, n = normalize(cross(dx, dy));",
+    " float a0 = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), o1 = 0.0, o2 = 0.0;",
+    " for (int i = 0; i < 24; i++) { float k = float(i), wide = step(11.5, k), f = (mod(k, 12.0) + 0.6) / 12.0, an = a0 + k * 2.399963, R = mix(0.007, 0.036, wide) * uAo.z; vec2 q = vUv + vec2(cos(an), sin(an)) * R * sqrt(f) / (uAo.xy * 2.0 * -p.z); vec3 v = at(q) - p; float d = length(v) + 1e-6, o = max(0.0, dot(v, n) / d - 0.12) * (1.0 - smoothstep(R * 1.1, R * 2.8, d)); o1 += o * (1.0 - wide); o2 += o * wide; }",
+    " float s = clamp(1.0 - 1.25 * o1 / 12.0, 0.0, 1.0) * clamp(1.0 - 1.30 * o2 / 12.0, 0.0, 1.0); gl_FragColor = vec4(vec3(pow(s, 1.7)), 1.0); }"].join("\n");
+  var AO_BLUR = AO_HEAD + ["uniform sampler2D uTex2;",
+    "void main(){ float z = zAt(uTex2, vUv), w = 0.0, s = 0.0; for (int x = -2; x < 3; x++) for (int y = -2; y < 3; y++) { vec2 q = vUv + vec2(float(x), float(y)) * uView.xy; float k = exp(-abs(zAt(uTex2, q) - z) / (0.006 * uAo.z)) * (1.0 - 0.10 * float(x * x + y * y)); k = max(k, 0.0); s += texture2D(uTex, q).r * k; w += k; } gl_FragColor = vec4(vec3(s / max(w, 1e-4)), 1.0); }"].join("\n");
+  function quadProgram(gl, fs) {
+    var p = gl.createProgram(), u = {}; gl.attachShader(p, compile(gl, gl.VERTEX_SHADER, AO_VS)); gl.attachShader(p, compile(gl, gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(p, 0, "aPos"); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link: " + gl.getProgramInfoLog(p));
+    ["uTex", "uTex2", "uView", "uAo"].forEach(function (n) { u[n] = gl.getUniformLocation(p, n); }); return { p: p, u: u };
+  }
   function buildReal(R) {
     var core = tissueCore, gl = R.gl; R.real = null;
     if (!core || !realOn()) return;
     try {
       if (!gl.getExtension("OES_standard_derivatives") || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 3) return;
-      var names = ["uTile", "uAxis", "uPart", "uDepth", "uA_", "uB_", "uVeinC", "uTeach", "uP", "uQ", "uUnit", "uTeachK", "uPick", "uView", "uAo", "uLow", "uTendon"];
+      var names = ["uTile", "uAxis", "uPart", "uShade", "uA_", "uB_", "uVeinC", "uTeach", "uP", "uQ", "uUnit", "uTeachK", "uPick", "uView", "uAo", "uLow", "uTendon"];
       var pr = [0, 1].map(function (f) { var s = realShaders(core, f), p = program(gl, s[0], s[1]); names.forEach(function (n) { p.u[n] = gl.getUniformLocation(p.p, n); }); return p; });
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tissueTile || (tissueTile = core.detailCanvas())); gl.generateMipmap(gl.TEXTURE_2D);
@@ -809,7 +824,10 @@
         [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); return q;
       }, x = table(gl.TEXTURE3, new Uint8Array(STATE_W * STATE_W * 4)), y = table(gl.TEXTURE5, st.data ? partColours(st.data, core) : new Uint8Array(STATE_W * STATE_W * 4));
       var dx = gl.getExtension("WEBGL_depth_texture"), ao = null;
-      if (dx) ao = { fbo: gl.createFramebuffer(), color: gl.createTexture(), depth: gl.createTexture(), w: 0, h: 0 };
+      if (dx) {
+        ao = { fbo: gl.createFramebuffer(), fbo2: gl.createFramebuffer(), color: gl.createTexture(), depth: gl.createTexture(), out: gl.createTexture(), w: 0, h: 0, shade: quadProgram(gl, AO_FS), blur: quadProgram(gl, AO_BLUR), vb: gl.createBuffer() };
+        gl.bindBuffer(gl.ARRAY_BUFFER, ao.vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), gl.STATIC_DRAW);
+      }
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, R.stateTex);
       R.real = { prog: pr, tile: t, axis: x, part: y, partOk: !!st.data, ao: ao, kinds: {} };
     } catch (e) { R.real = null; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, R.stateTex); if (G.console) G.console.warn("3D Anatomy keeps its plain surfaces:", e.message); }
@@ -864,6 +882,8 @@
     if (a.w !== w || a.h !== h) {
       var set = function () { [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); };
       gl.bindTexture(gl.TEXTURE_2D, a.color); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); set();
+      gl.bindTexture(gl.TEXTURE_2D, a.out); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); set(); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo2); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, a.color, 0);
       gl.bindTexture(gl.TEXTURE_2D, a.depth); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT, w, h, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); set();
       gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, a.color, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, a.depth, 0);
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { R.real.ao = null; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0); return 0; }
@@ -871,7 +891,17 @@
     }
     gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo); gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    drawScene(R.pick, true); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    drawScene(R.pick, true);
+    // depth -> shadow (a.color) -> smoothed shadow (a.out)
+    var near = Math.max(0.005, c.dist * 0.02), far = c.dist * 20 + 10, th = Math.tan(17 * Math.PI / 180), size = Math.max(0.35, Math.min(1.6, c.dist));
+    var pass = function (pr, to, src, src2) {
+      gl.useProgram(pr.p); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, to, 0);
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, src); gl.uniform1i(pr.u.uTex, 4); if (src2) { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, src2); gl.uniform1i(pr.u.uTex2, 5); }
+      gl.uniform4f(pr.u.uView, 1 / w, 1 / h, near, far); gl.uniform3f(pr.u.uAo, th * w / h, th, size); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, a.fbo2); gl.disable(gl.DEPTH_TEST); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.bindBuffer(gl.ARRAY_BUFFER, a.vb); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    pass(a.shade, a.color, a.depth); pass(a.blur, a.out, a.color, a.depth);
+    gl.enable(gl.DEPTH_TEST); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     return 1;
   }
   function realUniforms(prog, near, far) {
@@ -880,7 +910,7 @@
     gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, R.real.axis); gl.uniform1i(u.uAxis, 3);
     gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, R.real.part); gl.uniform1i(u.uPart, 5);
     if (!R.real.partOk && st.data) { R.real.partOk = true; gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, partColours(st.data, tissueCore)); }
-    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, st._ao && R.real.ao ? R.real.ao.depth : R.real.tile); gl.uniform1i(u.uDepth, 4); gl.activeTexture(gl.TEXTURE0);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, st._ao && R.real.ao ? R.real.ao.out : R.real.tile); gl.uniform1i(u.uShade, 4); gl.activeTexture(gl.TEXTURE0);
     gl.uniform4f(u.uView, 1 / w, 1 / h, near, far); gl.uniform3f(u.uAo, st._ao || 0, h / (2 * Math.tan(17 * Math.PI / 180)), Math.max(0.35, Math.min(1.6, st.cam.dist)));
     gl.uniform1f(u.uLow, st._low || 0); gl.uniform1f(u.uUnit, 100); gl.uniform1f(u.uTeachK, 0); gl.uniform1f(u.uPick, -1); gl.uniform3f(u.uTeach, 1, 1, 1);
   }
