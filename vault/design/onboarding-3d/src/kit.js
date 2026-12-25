@@ -151,37 +151,28 @@ export function lampPost(b, x, z, h = 1, y = 0) {
 export const SKIN = ['#8d5a3b', '#a86f49', '#c08a60', '#74472e', '#b57d54', '#d0a079', '#c9966c'];
 // A wooden-toy figure about .5 tall, facing +z.
 export function person(o = {}) {
-  const b = new B(), sk = o.skin || SKIN[Math.floor(rnd(0, 7))], coat = o.coat, top = o.top || '#6f8fa3', low = o.low || '#33414a', hair = o.hairC || '#1d1613';
-  const sit = o.sit;
-  if (o.saree) b.lat([[0, 0], [.092, 0], [.083, .1], [.062, .23], [.07, .3], [.052, .345], [0, .35]], o.saree, 0, 0, 0, { n: 20 }), b.bar([-.055, .33, .03], [.07, .16, .062], .017, o.sareeB || GOLD);
-  else {
-    if (sit) for (const s of [-1, 1]) { b.bar([s * .032, .15, 0], [s * .032, .15, .12], .027, low); b.bar([s * .032, .13, .13], [s * .032, .03, .13], .022, low); }
-    else for (const s of [-1, 1]) { b.cyl(.024, .15, low, s * .032, 0, 0, { n: 12 }); b.box(.044, .024, .075, '#241c19', s * .032, 0, .012); }
-    const y = sit ? 0 : 0;
-    if (coat) {
-      b.lat([[0, .09], [.078, .09], [.072, .16], [.064, .24], [.07, .3], [.05, .345], [0, .35]], WHITE, 0, y, 0, { n: 22, s: [1, 1, .84], j: 0 });
-      b.box(.03, .2, .02, top, 0, .135, .049, { r: .004 }); b.box(.03, .032, .012, '#eee6d6', .038, .19, .053, { r: .003 });
-    } else b.lat([[0, .12], [.062, .12], [.06, .2], [.068, .3], [.05, .345], [0, .35]], top, 0, y, 0, { n: 22, s: [1, 1, .84] });
-  }
-  const armC = coat ? '#f6f0e3' : (o.saree ? sk : top);
-  const arm = (s, p) => { b.bar([s * .071, .31, 0], p[0], .019, armC); b.bar(p[0], p[1], .017, armC); b.sph(.019, sk, ...p[1], { n: 10 }); };
-  arm(-1, o.la || [[-.095, .22, .005], [-.088, .14, .03]]); arm(1, o.ra || [[.095, .22, .005], [.088, .14, .03]]);
-  b.cyl(.022, .05, sk, 0, .34, 0, { n: 12 }); b.sph(.062, sk, 0, .43, 0, { n: 22, s: [.95, 1.08, .98] }); b.sph(.011, sk, 0, .424, .061, { n: 8 });
-  for (const s of [-1, 1]) b.sph(.0075, '#17110f', s * .022, .437, .056, { n: 8 });
-  if (o.turban) { b.sph(.074, o.turban, 0, .468, -.006, { n: 20, s: [1, .74, 1] }); b.tor(.055, .02, o.turban, 0, .462, 0, { n: 24 }); b.sph(.05, hair, 0, .4, .018, { n: 14, s: [1, .7, .95], a: PI / 2, b: PI / 2 }); }
-  else if (o.scarf) { b.sph(.075, o.scarf, 0, .435, -.012, { n: 20, s: [1, 1.1, 1], b: PI * .62, rx: -.5 }); b.lat([[.03, .33], [.075, .32], [.06, .38], [.045, .4]], o.scarf, 0, 0, 0, { n: 18 }); }
-  else {
-    b.sph(.068, hair, 0, .441, -.007, { n: 20, s: [.99, 1.08, 1], b: PI * .52, rx: -.42 });
-    if (o.bun) b.sph(.034, hair, 0, .455, -.07, { n: 14 }); if (o.braid) b.bar([0, .42, -.065], [.015, .27, -.075], .017, hair);
-    if (o.long) b.sph(.066, hair, 0, .405, -.022, { n: 16, s: [1, 1.2, .8] });
-  }
-  if (o.steth) { b.tor(.046, .0085, '#17302f', 0, .335, .012, { rx: PI / 2 - .55, n: 28 }); b.bar([.028, .315, .05], [.032, .235, .062], .006, '#17302f'); b.cyl(.013, .012, GOLD, .032, .222, .062, { rx: PI / 2, m: 'metal', n: 12 }); }
-  if (o.bag) b.box(.09, .12, .05, o.bag, 0, .2, -.082, { r: .02 });
-  if (o.book) b.box(.075, .1, .022, o.book, .098, .13, .045, { ry: .5 });
-  if (o.cap) { b.cyl(.055, .035, '#1c2b38', 0, .475, 0, { n: 16 }); b.box(.16, .012, .16, '#1c2b38', 0, .505, 0, { ry: PI / 4, r: .003 }); }
-  if (o.mask) b.sph(.05, '#9fc9c4', 0, .415, .02, { n: 14, s: [.95, .7, .95] });
-  if (o.otcap) b.sph(.07, '#4c9a92', 0, .447, -.004, { n: 18, b: PI * .5, s: [1, 1.05, 1] });
-  const g = b.done(); g.scale.setScalar(o.s || 1.12); g.userData.y = 0; return g;
+  const b = new B(), sk = o.skin || SKIN[Math.floor(rnd(0, 7))], coat = o.coat, top = o.top || '#6f8fa3', low = o.low || '#33414a', hair = o.hairC || '#241a16', sit = o.sit;
+  b.at(0, 0, 0, 0, [.84, 1.08, .84], b => {
+    if (o.saree) b.lat([[0, 0], [.088, 0], [.08, .1], [.058, .23], [.068, .3], [.046, .345], [0, .352]], o.saree, 0, 0, 0, { n: 24 }), b.bar([-.055, .33, .03], [.07, .13, .066], .016, o.sareeB || GOLD);
+    else {
+      if (sit) for (const s of [-1, 1]) { b.bar([s * .032, .15, 0], [s * .032, .15, .12], .026, low); b.bar([s * .032, .13, .13], [s * .032, .02, .13], .019, low); }
+      else for (const s of [-1, 1]) b.lat([[0, 0], [.016, .002], [.027, .15], [0, .16]], low, s * .03, 0, 0, { n: 12 });
+      if (coat) { b.lat([[0, .085], [.074, .085], [.07, .16], [.062, .24], [.068, .3], [.044, .345], [0, .352]], WHITE, 0, 0, 0, { n: 26, s: [1, 1, .82], j: 0 }); b.box(.022, .21, .016, top, 0, .125, .05, { r: .004 }); }
+      else b.lat([[0, .12], [.06, .12], [.057, .2], [.066, .3], [.044, .345], [0, .352]], top, 0, 0, 0, { n: 24, s: [1, 1, .82] });
+    }
+    const armC = coat ? '#f6f0e3' : (o.saree ? sk : top), arm = (s, p) => { b.bar([s * .068, .312, 0], p[0], .0165, armC); b.bar(p[0], p[1], .014, armC); b.sph(.0145, sk, ...p[1], { n: 10 }); };
+    arm(-1, o.la || [[-.092, .22, .005], [-.084, .14, .03]]); arm(1, o.ra || [[.092, .22, .005], [.084, .14, .03]]);
+    if (o.steth) { b.tor(.041, .0065, '#17302f', 0, .338, .012, { rx: PI / 2 - .55, n: 28 }); b.bar([.026, .318, .046], [.03, .235, .058], .005, '#17302f'); b.cyl(.012, .01, GOLD, .03, .222, .058, { rx: PI / 2, m: 'metal', n: 12 }); }
+    if (o.bag) b.box(.09, .12, .05, o.bag, 0, .2, -.078, { r: .02 }); if (o.book) b.box(.075, .1, .022, o.book, .096, .13, .045, { ry: .5 });
+  });
+  b.at(0, .118, 0, 0, .78, b => {
+    b.cyl(.019, .08, sk, 0, .318, 0, { n: 12 }); b.sph(.06, sk, 0, .43, 0, { n: 24, s: [.88, 1.12, .95] });
+    if (o.turban) { b.sph(.071, o.turban, 0, .468, -.006, { n: 22, s: [1, .78, 1] }); b.tor(.05, .018, o.turban, 0, .455, 0, { n: 24 }); }
+    else if (o.scarf) { b.sph(.072, o.scarf, 0, .435, -.012, { n: 22, s: [.96, 1.14, 1], b: PI * .62, rx: -.5 }); b.lat([[.03, .32], [.072, .315], [.056, .38], [.04, .4]], o.scarf, 0, 0, 0, { n: 20 }); }
+    else { b.sph(.0645, hair, 0, .439, -.006, { n: 22, s: [.94, 1.12, 1], b: PI * .53, rx: -.5 }); if (o.bun) b.sph(.03, hair, 0, .46, -.066, { n: 16 }); if (o.braid) b.bar([0, .42, -.06], [.012, .25, -.066], .014, hair); if (o.long) b.sph(.062, hair, 0, .405, -.02, { n: 18, s: [.95, 1.25, .8] }); }
+    if (o.otcap) b.sph(.066, '#4c9a92', 0, .447, -.004, { n: 18, b: PI * .5, s: [1, 1.05, 1] });
+  });
+  const g = b.done(); g.scale.setScalar(o.s || 1.12); return g;
 }
 export function walker(g, pts, speed = .25, ph = 0) {
   const c = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p[0], p[1] || 0, p[2])), true, 'catmullrom', .3), L = c.getLength(), v = new T.Vector3();
@@ -205,8 +196,8 @@ const scr = document.createElement('canvas'); scr.width = 256; scr.height = 160;
 export const screenTex = new T.CanvasTexture(scr); screenTex.colorSpace = T.SRGBColorSpace;
 let last = -1;
 export function tickScreen(t) {
-  if (t - last < .07) return; last = t; sx.fillStyle = '#071f24'; sx.fillRect(0, 0, 256, 160); sx.lineWidth = 4; sx.lineJoin = 'round';
-  [['#79f2b5', 52, x => -ecg(x) * 38], ['#7fd6ff', 96, x => -(Math.max(0, sin(x * 6.28)) ** 2) * 18 - (Math.max(0, sin(x * 6.28 - 1.2)) ** 4) * 8], ['#ffc37a', 138, x => -sin(x * 3.1) * 11]].forEach(([c, y, f]) => {
+  if (t - last < .07) return; last = t; sx.fillStyle = '#071f24'; sx.fillRect(0, 0, 256, 160); sx.fillStyle = '#d9ece6'; sx.font = `600 19px ${FONT}`; sx.fillText('Sample', 12, 21); sx.lineWidth = 4; sx.lineJoin = 'round';
+  [['#79f2b5', 62, x => -ecg(x) * 34], ['#7fd6ff', 96, x => -(Math.max(0, sin(x * 6.28)) ** 2) * 18 - (Math.max(0, sin(x * 6.28 - 1.2)) ** 4) * 8], ['#ffc37a', 138, x => -sin(x * 3.1) * 11]].forEach(([c, y, f]) => {
     sx.strokeStyle = c; sx.beginPath(); const head = (t * 90) % 256;
     for (let x = 0; x < 256; x += 2) { if (x > head && x < head + 14) { sx.moveTo(x, y); continue; } sx.lineTo(x, y + f((x < head ? x : x - 256) / 86 + Math.floor(t * 90 / 256) * 256 / 86)); } sx.stroke();
   }); screenTex.needsUpdate = true;
@@ -234,3 +225,7 @@ export function ambulance() {
   g.userData.blink = t => { const k = sin(t * 7) > 0; l.material.color.setRGB(k ? 4 : .35, .12, .08); r.material.color.setRGB(.08, .16, k ? .35 : 4); };
   return g;
 }
+
+// Round-room wall: angles from the back centre, facing the middle. at(b, a, r, y, fn) stands things against it.
+export function cwall(b, r, half, h, y, th, c, o = {}) { const s = new T.Shape(), a0 = PI / 2 - half, a1 = PI / 2 + half; s.absarc(0, 0, r + th, a0, a1, false); s.absarc(0, 0, r, a1, a0, true); const g = new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 48 }); g.rotateX(-PI / 2); b.add(g, c, 0, y, 0, { j: 0, ...o }); }
+export const onArc = (b, a, r, y, fn, s = 1) => b.at(sin(a) * r, y, -cos(a) * r, -a, s, fn);
