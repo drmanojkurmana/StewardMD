@@ -122,3 +122,9 @@ test("Hindi and \"is safe?\" questions are seen as asking", () => {
   for (const [q, w] of [["34M chest pain, EF 35%. Pehle kya karna hai?", "first"], ["55M on glargine, fasting. Kya dhyan rakhna hai?", "watch"], ["58F asthma, pulse 152, which rate-control drugs must be avoided?", "avoid"], ["19yo acne, benzoyl peroxide se kaam nahi kar raha, ab kya karein?", "next"], ["52F dry eyes, which lubricant drops, how often?", "drugs"], ["69M agitated, what are my first PADIS steps now?", "first"], ["42M fever and rash, ab kya karein?", "first"]]) assert.ok(G.asks(q).includes(w), q);
   assert.deepEqual(G.asks("starting amoxicillin 500 mg for 5 days"), []);
 });
+test("a child is not shown a line for adults, and plain doses are called adult doses", () => {
+  const d = { title: "Orbital cellulitis", summary: "", population: "All ages", drugs: [], sections: [{ kind: "immediate", title: "First steps", items: ["Empiric IV (adults): ceftriaxone 2 g IV.", "Children: ceftriaxone 50 mg/kg IV.", "Co-trimoxazole 960 mg twice daily."] }] };
+  const k = G.answer(d, [], "6-year-old eyelid swelling, first steps?", true); assert.doesNotMatch(k, /2 g IV/); assert.match(k, /50 mg\/kg/); assert.match(k, /\*\*This is a child:\*\*/);
+  const a = G.answer(d, [], "40M eyelid swelling, first steps?", false); assert.match(a, /2 g IV/); assert.doesNotMatch(a, /This is a child/);
+  assert.doesNotMatch(G.answer({ ...d, sections: [{ kind: "immediate", title: "First steps", items: ["Ceftriaxone 50 mg/kg IV.", "Keep SpO2 above 94%."] }] }, [], "6-year-old, first steps?", true), /This is a child/);
+});

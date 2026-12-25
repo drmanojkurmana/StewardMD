@@ -39,6 +39,8 @@
    *  choose: for a worst-ever headache with a normal CT it chose tension headache, and subarachnoid haemorrhage was the search's first page. */
   function answer(d, sims, q, kid, others, brief) {
     var n = 0, S = (d.sections || []).map(function (s) { return { k: s.kind, title: s.title, items: (s.items || []).map(function (t) { return { t: String(t), s: sims[n] || 0, n: n++, k: s.kind }; }) }; }), used = {}, out = [], size = 0, his = HIS.test(q) && !/pregnan/i.test(q);
+    // A child was shown "empiric IV (adults): ceftriaxone 2 g" (blind review, 2026-12-26).
+    if (kid) S = S.map(function (s) { return { k: s.k, title: s.title, items: s.items.filter(function (i) { return !/\badults?\b/i.test(i.t.split(":")[0].slice(0, 70)) || /child|paed|infant|adolesc|\/kg/i.test(i.t); }) }; });
     if (his) S = S.filter(function (s) { return !HERS.test(s.title); }).map(function (s) { return { k: s.k, title: s.title, items: s.items.filter(function (i) { return !HERS.test(i.t); }) }; });
     function every(re, kinds) { var r = []; S.forEach(function (s) { if (s.k !== "pitfalls" && (!kinds || kinds.test(s.k))) r = r.concat(s.items.filter(function (i) { return re.test(i.t); })); }); return r; }
     function add(title, items, max) {
@@ -88,6 +90,10 @@
     // Treatment lines only when treatment was asked for: a referral question was given naltrexone-bupropion for a patient on carbamazepine.
     var treats = want.some(function (w) { return w === "drugs" || w === "first" || w === "next"; });
     if (!brief && size < ALSO) { var rest = every(/./).filter(function (i) { return !used[i.t] && !others2(i.t) && (i.k !== "treatment" || treats); }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5).sort(function (a, b) { return a.n - b.n; }); add("Also on this page", rest, 5); }
+    if (kid && !brief && !/^(?:Children|Neonates)$/.test(String(d.population || ""))) {
+      var plain = out.join("\n").split("\n").some(function (l) { return /\b\d+(?:\.\d+)? ?(?:mg|g|mcg|units?)\b(?! ?\/ ?(?:kg|m2|dL|L|mL))/i.test(l) && !/\/ ?kg|child|paed|infant|neonat/i.test(l); });
+      if (plain) out.unshift("**This is a child:** a dose below that is not per kg is an adult dose. Work out the child's dose by weight before you give it.");
+    }
     if (brief) return "**If it is " + short(d.title) + ":** " + (d.summary || "") + (out.length ? "\n\n" + out.join("\n\n") : "");
     return "**From the StewardMD page \"" + d.title + "\"**\n" + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
   }
