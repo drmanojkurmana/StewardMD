@@ -104,7 +104,21 @@
   function finish(text, rows, q, part) {
     var line = picked(text, rows, !part); return line ? show(line, rows, q, part) : "";
   }
+  /** A dose line gives way to a warning that opens with the thing planned and names something else in the plan: "Rasburicase is contraindicated in G6PD
+   *  deficiency" stood below the dose for a G6PD-deficient boy (blind review, 2026-12-25). */
+  var DULL = /^(?:with|start|giving?|given|patien|years?|after|this|that|from|days?|weeks?|theek|hours?|today|have|normal|severe|acute|without|mein|doon|dein|shuru|once|daily|twice|oral|dose|more|over|then|before|when|only|using|used|treat|stop|plan|months?|left|right|high|risk|first|line|because|also|than|until|male|female|will|into)/;
+  function stems(t) { return (norm(t).match(/\b[a-z0-9]{4,}/g) || []).filter(function (w) { return !DULL.test(w); }).map(function (w) { return w.slice(0, 6); }); }
+  function against(line, rows, q) {
+    if (line.k === "pitfalls" || NEG.test(line.t)) return null;
+    var here = stems(line.t), title = stems(line.title), plan = stems(q).filter(function (w) { return title.indexOf(w) < 0; });
+    return rows.filter(function (r) {
+      if (r === line || r.title !== line.title || r.k !== "pitfalls" && !NEG.test(r.t.split(/\s+/).slice(0, 8).join(" "))) return false;
+      var opens = stems(r.t.split(/\s+/).slice(0, 3).join(" ")), all = stems(r.t);
+      return plan.some(function (w) { return opens.indexOf(w) >= 0 && here.indexOf(w) >= 0; }) && plan.some(function (w) { return all.indexOf(w) >= 0 && here.indexOf(w) < 0; });
+    })[0] || null;
+  }
   function show(line, rows, q, part) {
+    line = against(line, rows, q) || line;
     var also = part ? [] : more(line, rows, q);
     return "**" + (line.k === "pitfalls" || NEG.test(line.t) ? "Check first: the StewardMD page \"" + line.title + "\" says" : "From the StewardMD page \"" + line.title + "\"") + ":**\n- " + shown(line) + "\n" +
       (also.length ? "\n**Also on this page**\n" + also.map(function (r) { return "- " + shown(r); }).join("\n") + "\n" : "") + (part ? "" : "\nReference: StewardMD Knowledge Base.");
