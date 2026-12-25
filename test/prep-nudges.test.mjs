@@ -295,3 +295,14 @@ test("server: the evening digest names only friends who really studied today; th
   await call(env, "DELETE", "consent", "a", null, T0, "arena");
   assert.equal(await env.PREP_ARENA_DB.prepare("SELECT * FROM social_push WHERE uidh = ?").bind(A.uidHash("u-a")).first(), null);
 });
+
+test("The Daily (from 2026-12-14): one nudge at 19:00 IST for every signed-in student; the grand test stays for players", () => {
+  const t = N.arenaTimes("neet-pg", Date.UTC(2026, 11, 13, 0, 0), Date.UTC(2026, 11, 16, 0, 0));
+  assert.deepEqual(t.filter((x) => x.k === "sprint").map((x) => new Date(x.at).toISOString()), ["2026-12-13T14:15:00.000Z"], "the last sprint before the switch");
+  assert.deepEqual(t.filter((x) => x.k === "daily").map((x) => new Date(x.at).toISOString()), ["2026-12-14T13:30:00.000Z", "2026-12-15T13:30:00.000Z"]);
+  const only = N.arenaTimes("neet-pg", Date.UTC(2026, 11, 19, 0, 0), Date.UTC(2026, 11, 21, 0, 0), { daily: true, grand: false });
+  assert.ok(!only.some((x) => x.k === "grand"), "no grand test for a non-player");
+  assert.ok(only.some((x) => x.k === "daily"));
+  const s = N.T.daily.map((v) => v.join(" ")).join(" ");
+  assert.ok(!/\u2014/.test(s) && !/\p{Extended_Pictographic}/u.test(s));
+});

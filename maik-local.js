@@ -2918,12 +2918,6 @@
   // A page often names the group only. One drug of the group speaks for it in pregnancy and in a contraindication.
   var DRUG_GROUPS = [[/\bACE ?-?i(?:nhibitors?)?\b|\bACEi\b/i, "enalapril", "ACE inhibitors"], [/\bARBs?\b|\bangiotensin receptor blockers?\b/i, "losartan", "ARBs"], [/\bstatins?\b/i, "atorvastatin", "Statins"], [/\bNSAIDs?\b/, "ibuprofen", "NSAIDs"], [/\btriptans?\b/i, "sumatriptan", "Triptans"], [/\bfluoroquinolones?\b/i, "ciprofloxacin", "Fluoroquinolones"], [/\btetracyclines?\b/i, "doxycycline", "Tetracyclines"]];
   var NO_CHANGE = /\bno (?:specific |formal |routine |major |initial |starting[- ]?|fixed |general |further )*(?:renal )?(?:dos(?:e|age|ing)[- ]?)?(?:pharmacokinetic studies|adjustments?|reductions?|changes?|is (?:needed|required))\b|\bnot significantly altered\b|\bprovides no specific\b/i, FIRM_KIDNEY = /\bcontraindicat\w*|\bavoid\b(?! (?:prolonged|excessive))|\bmust be\b|\brequire[sd]? (?:dos|a dos|adjust|reduc)|\brequired\b|\breduce\b|\badjust (?:the )?dos|\baccumulat\w*/i;
-  // Allergy named in the question, and the drugs of that family. Hives from penicillin was still shown amoxicillin-clavulanate and piperacillin (blind review, 2026-12-26).
-  var ALLERGY = [
-    { who: /\b(?:penicillins?|amoxicillin|amoxyclav|ampicillin|augmentin|beta-?lactams?)[- ]*(?:allerg\w*|anaphyla\w*|hives|rash)\b|\ballerg\w*(?: (?:to|with|from|history of|history to))? (?:penicillins?|amoxicillin|ampicillin|augmentin|beta-?lactams?)\b/i, n: "penicillin allergy", drugs: /\b(?:amoxicillin|amoxyclav|co-amoxiclav|ampicillin|piperacillin|cloxacillin|dicloxacillin|flucloxacillin|benzylpenicillin|benzathine penicillin|penicillin [gv]|ticarcillin|sultamicillin)\b/ig, near: /\b(?:ceph?alexin|cefalexin|cefadroxil|cefaclor)\b/ig },
-    { who: /\b(?:sulf?pha|sulfa|sulph?onamides?|co-?trimoxazole|septran)[- ]*(?:drug )?allerg\w*\b|\ballerg\w*(?: (?:to|with))? (?:sulf?pha|sulfa|sulph?onamides?|co-?trimoxazole|septran)\b/i, n: "sulfa allergy", drugs: /\b(?:co-?trimoxazole|trimethoprim-sulph?amethoxazole|tmp-smx|sulph?adiazine|sulph?asalazine)\b/ig },
-    { who: /\b(?:nsaids?|aspirin|ibuprofen|diclofenac)[- ]*allerg\w*\b|\ballerg\w*(?: (?:to|with))? (?:nsaids?|aspirin|ibuprofen|diclofenac)\b/i, n: "NSAID or aspirin allergy", drugs: /\b(?:aspirin|ibuprofen|diclofenac|naproxen|ketorolac|indomet(?:h)?acin|mefenamic acid|aceclofenac|piroxicam|NSAIDs?)\b/ig }];
-  function allergies(q) { var t = String(q).replace(/\b(?:no|not|nil|without|denies)\b(?: known| any| history of)*[^,.;?]{0,30}\ballerg\w*(?: to \w+)?/gi, " "); return ALLERGY.filter(function (a) { return a.who.test(t); }); }
   function pageDrugs(q, before, shown, d) {
     try {
       // Someone who wants a baby is not pregnant: letrozole for PCOS was marked "NOT for this patient" (blind review, 2026-12-26).
@@ -2943,7 +2937,7 @@
           if (done[w.toLowerCase()]) return; done[w.toLowerCase()] = 1; out.push({ h: hard ? 2 : 1, t: "- **" + w.charAt(0).toUpperCase() + w.slice(1) + "**, " + why + "." }); if (hard) bad.push(w);
           marks.push({ re: new RegExp("\\b" + w.replace(/[^\w -]/g, "") + "\\b", "i"), t: hard ? "NOT for this patient" : "check first, see above" });
         }); }, done = {}, on = function (re) { return (shown.match(re) || []).filter(function (w, i, a) { return a.indexOf(w) === i; }); };
-        allergies(all).forEach(function (a) { flag(on(a.drugs), a.n + ": do not give unless the allergy has been ruled out", true); if (a.near) flag(on(a.near), a.n + ": closely related, avoid it if the reaction was immediate or severe", false); });
+        // A named allergy is answered at the top of every reply (allergyCheck).
         // Our stroke page: no clot-buster within 48 hours of a direct blood thinner.
         if (/\b(?:apixaban|rivaroxaban|edoxaban|dabigatran|doacs?|noacs?)\b/i.test(all)) flag(on(/\b(?:tenecteplase|alteplase|streptokinase|reteplase)\b/ig), "this patient takes a direct blood thinner: not within 48 hours of the last dose", true);
         if (/\bclopidogrel\b/i.test(all)) flag(on(/\b(?:omeprazole|esomeprazole)\b/ig), "it can weaken clopidogrel: prefer pantoprazole", false);
@@ -2975,7 +2969,7 @@
   /* Does this question already have a drug warning or a direct page answer? The chat asks before it offers a monograph:
      "mechanical valve, dabigatran ok?" got "see the monograph first?" and no warning (iPhone 2026-12-24). Never rejects. */
   function warnsFirst(q) {
-    var p = { question: q, asked: q, history: [] };
+    var p = { question: q, asked: q, history: [] }; if (allergyCheck(p)) return Promise.resolve(true);
     return Promise.all([drugSafety(p, {}), decisiveTop(p, {})]).then(function (r) { return !!(r[0] || r[1]); }).catch(function () { return false; });
   }
   var CHECKING = "Checking the Knowledge Base for more...";
@@ -4459,6 +4453,28 @@
     return text;
   }
 
+  /* An allergy the doctor names. "Penicillin allergy with anaphylaxis, giving amoxicillin 500 mg, ok?" was answered with penicillin doses and no warning (2026-12-26). */
+  function allergyTo(names) { return new RegExp("\\b(?:" + names + ")(?: (?:se|drugs?))?[- ]*(?:allerg\\w*|anaphyla\\w*|hives)|\\b(?:allerg\\w*|anaphyla\\w*)(?: \\w+){0,2}? (?:to|with|from|after) (?:\\w+ )?(?:" + names + ")\\b", "ig"); }
+  var ALLERGY = [
+    { n: "penicillin", all: "any penicillin: amoxicillin (with or without clavulanate), ampicillin, cloxacillin, flucloxacillin, piperacillin or benzathine penicillin", more: " Cefalexin, cefadroxil and cefaclor are closely related: avoid them too if the reaction was immediate or severe.",
+      who: allergyTo("penicillins?|pcn|amoxicillin|amoxy?clav|ampicillin|augmentin|beta-?lactams?"), drugs: /\b(?:amoxicillin|amoxy?clav|co-amoxiclav|augmentin|clavam|moxikind(?:-cv)?|ampicillin|piperacillin|pip-?taz\w*|zosyn|(?:di|flu)?cloxacillin|penicillin|\w+penicillin|ticarcillin|sultamicillin)\b/i },
+    { n: "sulfa", all: "co-trimoxazole, sulfadiazine or sulfasalazine", more: "", who: allergyTo("sul(?:f|ph)a|sul(?:f|ph)onamides?|co-?trimoxazole|septran|bactrim"), drugs: /\b(?:co-?trimoxazole|septran|bactrim|(?:trimethoprim[- /]*)?sul(?:f|ph)amethoxazole|tmp[-/ ]?smx|sul(?:f|ph)adiazine|sul(?:f|ph)asalazine|sul(?:f|ph)adoxine\w*)\b/i },
+    { n: "aspirin or NSAID", all: "aspirin or any NSAID (ibuprofen, diclofenac, naproxen, ketorolac, aceclofenac)", more: " Paracetamol is the usual alternative for pain.", who: allergyTo("nsaids?|aspirin|ecosprin|ibuprofen|diclofenac|brufen|voveran"), drugs: /\b(?:aspirin|ecosprin|ibuprofen|brufen|combiflam|diclofenac|voveran|naproxen|ketorolac|indomet(?:h)?acin|mefenamic acid|aceclofenac|piroxicam|nimesulide|NSAIDs?)\b/i }];
+  function allergyCheck(pkg) {
+    var q = String(pkg && pkg.question || ""), no = /\b(?:no|not|nil|without|denies|never)\b[^,.;?]{0,30}\b(?:allerg|anaphyla)\w*(?: to \w+)?/gi, t = (q + " . " + caseText(pkg)).replace(no, " ");
+    var hit = ALLERGY.filter(function (a) { a.who.lastIndex = 0; return a.who.test(t); }); if (!hit.length) return null;
+    var lines = [], drugs = [];
+    hit.forEach(function (a) {
+      var m = a.drugs.exec(q.replace(no, " ").replace(a.who, " ")); if (!m && !ABOUT_PATIENT.test(t)) return;   // "how is penicillin allergy tested?" is not about a patient
+      lines.push(m ? "- **No. Do not give " + m[0].toLowerCase().replace(/^nsaid/, "NSAID") + ": this patient has " + (/^a/.test(a.n) ? "an " : "a ") + a.n + " allergy.** The same goes for " + a.all + ", unless the allergy has been ruled out." + a.more : "- **" + a.n.charAt(0).toUpperCase() + a.n.slice(1) + " allergy:** do not give " + a.all + ", unless the allergy has been ruled out." + a.more); drugs.push(a.drugs);
+    });
+    return lines.length ? { lines: lines, drugs: drugs } : null;
+  }
+  /* Lines that offer a drug of that family go; "penicillin allergy: azithromycin" and "avoid aspirin" stay. */
+  function allergyDrop(text, a) { return !a ? text : String(text).split("\n").filter(function (ln) { 
+    if (!a.drugs.some(function (d) { return d.test(ln); }) || /\ballerg|^\*\*From the StewardMD/i.test(ln)) return true;
+    var row = a.drugs.some(function (d) { return d.test(ln.slice(0, 40).split(":")[0]) && /^[^:]{0,40}:/.test(ln); });   // "Amoxicillin: 50 mg/kg ... Avoid if mononucleosis is likely" is its dose row
+    return !row && /\banaphyla|\bavoid|\bdo not\b|\bcontraindicat/i.test(ln.replace(/mistakes? to avoid/i, "")); }).join("\n"); }
   function answer(pkg, opts, onDelta) {
     if (pkg && typeof pkg.question === "string") {
       var cq = appClean(pkg.question);
@@ -4478,12 +4494,15 @@
       // Dabigatran at CrCl 22: the US kidney text (75 mg) stood above our page's "No" and removed it. The page decides; an interaction still goes on top.
       return s && s.text.indexOf(" interaction):**") < 0 ? factAnswer(pkg).then(function (f) { return /^\*\*(?:No\. \w+ is contraindicated|Caution at this kidney)/.test(f || "") ? keepOthers(s, f) : s; }) : s;
     }).then(function (s) {
+      var al = !(opts && (opts.mode || opts.systemOverride)) && allergyCheck(pkg); if (!al) return s;
+      s = s || { text: "**Check first: StewardMD drug safety**", bad: [], dosed: [], only: null }; var T = s.text.split("\n"); T.splice.apply(T, [1, 0].concat(al.lines)); s.text = T.join("\n"); s.allergy = al; return s;
+    }).then(function (s) {
       if (!s) return answerPlain(pkg, opts, onDelta);
       // The model can write for a minute and have every line dropped under a firm warning: say so instead of a still screen.
       if (onDelta) try { onDelta(s.text + "\n\n" + CHECKING); } catch (e) {}
-      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + (underWarning(t, s) || CHECKING)); }).then(function (r) {
+      return answerPlain(pkg, opts, onDelta && function (t) { onDelta(s.text + "\n\n" + (allergyDrop(underWarning(t, s), s.allergy) || CHECKING)); }).then(function (r) {
         if (r && r.error === EMPTY_ANSWER) r = { text: "Reference: StewardMD Drug Database.", checked: true, sources: [], grounded: true, engine: "local", images: 0 };
-        if (r && r.text) { var left = underWarning(r.text, s); r.text = s.text + "\n\n" + (bare(left) && !bare(dropFlagged(r.text, s.bad, s.dosed, s.only)) ? "MaiK had nothing useful to add under this warning. Open the drug in the Drug Database for more.\n\nReference: StewardMD Drug Database." : bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
+        if (r && r.text) { var left = allergyDrop(underWarning(r.text, s), s.allergy); r.text = s.text + "\n\n" + (bare(left) && !bare(dropFlagged(r.text, s.bad, s.dosed, s.only)) ? "MaiK had nothing useful to add under this warning. Open the drug in the Drug Database for more.\n\nReference: StewardMD Drug Database." : bare(left) ? "MaiK's own answer went against these warnings or had an unchecked dose, so it is not shown. Open the drug in the Drug Database for its dose.\n\nReference: StewardMD Drug Database." : left); }
         return r;
       });
     });
@@ -7057,7 +7076,7 @@ function asksOpen(q) {
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, isThanks: isThanks, asksOpen: asksOpen, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, bedsideClue: bedsideClue, pageDrugs: pageDrugs, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, allergyCheck: allergyCheck, allergyDrop: allergyDrop, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, isThanks: isThanks, asksOpen: asksOpen, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, bedsideClue: bedsideClue, pageDrugs: pageDrugs, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

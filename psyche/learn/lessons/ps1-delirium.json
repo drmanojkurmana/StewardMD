@@ -1,0 +1,130 @@
+{
+ "id": "ps1-delirium",
+ "unit": "ps1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Delirium or psychosis?",
+  "hi": "Delirium या psychosis?"
+ },
+ "idea": {
+  "en": "New confusion on a ward is the body until you have shown it is not.",
+  "hi": "वार्ड में नया भ्रम शरीर से है, जब तक आप कुछ और साबित न करें।"
+ },
+ "see": {
+  "diagram": "diagrams/ps1-delirium.svg",
+  "w": 340,
+  "h": 300,
+  "alt": {
+   "en": "Two columns comparing delirium with primary psychosis",
+   "hi": "delirium और primary psychosis की तुलना के दो स्तंभ"
+  },
+  "caption": {
+   "en": "Attention is the row that decides",
+   "hi": "फ़ैसला ध्यान वाली पंक्ति से होता है"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.256,
+    "y": 0.543,
+    "label": {
+     "en": "Attention",
+     "hi": "ध्यान"
+    },
+    "note": {
+     "en": "Months of the year backwards is a quick check.",
+     "hi": "साल के महीने उल्टे बोलना जल्दी वाली जाँच है।"
+    }
+   },
+   {
+    "x": 0.256,
+    "y": 0.883,
+    "label": {
+     "en": "Seeing things",
+     "hi": "दिखाई देना"
+    },
+    "note": {
+     "en": "Visions point to delirium, drugs, withdrawal or Lewy body disease.",
+     "hi": "दिखने वाले भ्रम delirium, दवा, withdrawal या Lewy body की ओर इशारा करते हैं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Ask the family or the night nurse when it began and whether it comes and goes.",
+    "hi": "परिवार या रात की नर्स से पूछें कि कब शुरू हुआ और क्या घटता-बढ़ता है।"
+   },
+   {
+    "en": "Test attention. In psychosis it usually holds.",
+    "hi": "ध्यान जाँचें। Psychosis में यह आमतौर पर ठीक रहता है।"
+   },
+   {
+    "en": "Look for the cause: infection, oxygen, sugar, salts, urine, bowels, pain, medicines, alcohol.",
+    "hi": "कारण खोजें: संक्रमण, oxygen, शुगर, नमक, पेशाब, क़ब्ज़, दर्द, दवाएँ, शराब।"
+   },
+   {
+    "en": "The quiet, sleepy form is the one that gets missed.",
+    "hi": "शांत और सुस्त रूप ही छूट जाता है।"
+   }
+  ],
+  "analogy": {
+   "en": "Delirium is a flickering bulb. Psychosis is a steady light of the wrong colour.",
+   "hi": "Delirium टिमटिमाता बल्ब है। Psychosis ग़लत रंग की स्थिर रोशनी है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "A first psychosis in an older person is delirium or another brain illness until shown otherwise.",
+   "hi": "बुज़ुर्ग में पहली बार psychosis को पहले delirium या दिमाग की दूसरी बीमारी मानें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Score 4AT on the next patient who is called 'agitated'.",
+   "hi": "अगले 'उत्तेजित' मरीज़ पर 4AT करें।"
+  }
+ ],
+ "remember": {
+  "en": "Sudden, up and down, cannot attend: delirium.",
+  "hi": "अचानक, घटता-बढ़ता, ध्यान नहीं: delirium।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Day 3 after surgery, a 70-year-old is calm, sleepy and cannot say the months backwards. What is it?",
+    "hi": "सर्जरी के तीसरे दिन 70 साल की मरीज़ शांत, सुस्त हैं और महीने उल्टे नहीं बोल पातीं। क्या है?"
+   },
+   "o": [
+    {
+     "en": "Depression",
+     "hi": "Depression"
+    },
+    {
+     "en": "Quiet delirium",
+     "hi": "शांत delirium"
+    },
+    {
+     "en": "Normal tiredness",
+     "hi": "सामान्य थकान"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "New drowsiness with poor attention is hypoactive delirium. Look for the cause.",
+    "hi": "नई सुस्ती और कमज़ोर ध्यान hypoactive delirium है। कारण खोजें।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-delirium"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE CG103: delirium, prevention, diagnosis and management, https://www.nice.org.uk/guidance/cg103/chapter/Recommendations",
+  "SIGN 157 (2019): risk reduction and management of delirium, https://www.sign.ac.uk/sign-157-delirium"
+ ]
+}

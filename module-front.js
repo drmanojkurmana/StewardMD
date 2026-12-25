@@ -12,7 +12,7 @@
   var ROUTE = { prep: "smdPrep", ophthalmos: "smdOphthalmos", tokos: "smdTokos", narke: "smdNarke", neuron: "smdNeuron", otos: "smdOtos", endolab: "smdEndolab", atlas: "smdAtlas", clinix: "clinixRoot",
     kxlearn: "kardioxRoot", surgx: "surgxRoot", antibiogram: "abgOverlay", calculators: "mcOverlay", drugs: "dbOverlay", drugmenu: "dbOverlay", guidelines: "sbrefOverlay", research: "researchMD", queue: "smdQueue", icu: "icuRoot", codeblue: "cblRoot", ward: "ghisPanel" };
   // An attribute, not a class: the Drugs screen rewrites its own className while it loads.
-  var MARK = "data-smd-behind", owner = {}, seen = [], was = {}, t1 = 0, t2 = 0, asked = "", till = 0;
+  var MARK = "data-smd-behind", owner = {}, seen = [], was = {}, t1 = 0, t2 = 0, asked = "", till = 0, tapped = "";
   /* cover(y, open, z) -> the ids that sit above y. open: ids in document order; z: id -> z-index. Pure. */
   function cover(y, open, z) {
     var at = open.indexOf(y);
@@ -41,8 +41,8 @@
   }
   function scan() {
     IDS.forEach(function (id) { var el = get(id); if (el && was[id] !== el) { was[id] = el; ob.observe(el, { attributes: true, attributeFilter: ["class", "style", "hidden"] }); } });
-    var now = open(), fresh = now.filter(function (x) { return seen.indexOf(x) < 0; });
-    seen = now;
+    var now = open(), fresh = now.filter(function (x) { return seen.indexOf(x) < 0 && x !== tapped; });
+    seen = now; if (now.indexOf(tapped) >= 0) tapped = "";
     Object.keys(owner).forEach(function (x) { if (now.indexOf(owner[x]) < 0 || now.indexOf(x) < 0) show(x); });
     // The chat closing can uncover the old module in the same moment the new one appears: the one asked for goes in front.
     if (asked && Date.now() < till) { if (now.indexOf(asked) >= 0) { bring(asked, now); till = Math.min(till, Date.now() + 1500); } }
@@ -55,12 +55,15 @@
   }
   var ob = new G.MutationObserver(later);
   // The module just asked for. It may still be loading, or already open underneath, where nothing about it changes.
-  function want(id) { asked = id; till = Date.now() + 15000; later(); }
+  function want(id) { asked = id; tapped = ""; till = Date.now() + 15000; later(); }
   API.want = want;
   G.SMD_FRONT = API;
   function start() {
     var s = D.createElement("style"); s.textContent = "[" + MARK + "],[" + MARK + "] *{visibility:hidden!important}"; D.head.appendChild(s);
     ob.observe(D.body, { childList: true });
+    // A tap inside the module asked for: it is in front already, even if still sliding in, so what the tap opens goes above it
+    // (the CliniX OSCE opened from Tokós stayed hidden behind it).
+    D.addEventListener("click", function (e) { var el = asked && get(asked); if (el && el.contains(e.target)) { tapped = seen.indexOf(asked) < 0 ? asked : ""; asked = ""; } }, true);
     var route = G.SMD_openRoute;
     if (typeof route === "function") G.SMD_openRoute = function (act) { var r = route.apply(this, arguments); if (ROUTE[act]) want(ROUTE[act]); return r; };
     scan();
