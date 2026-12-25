@@ -25,6 +25,7 @@ export const R = {
   pulmArtery: { a: 0x4a5a86, b: 0x8a90ae, vein: [0x5c1a2a, 0.30], rough: 0.36, coat: 0.7, bump: 0.35 },
   vein: { a: 0x31406e, b: 0x62719c, vein: [0x2a1230, 0.25], rough: 0.34, coat: 0.75, bump: 0.3 },
   leaflet: { a: 0xc7a68a, b: 0xeadcc4, vein: [0xb0503c, 0.12], rough: 0.34, coat: 0.8, bump: 0.25 },
+  membrane: { a: 0xb06a86, b: 0xe3aebb, vein: [0xa03048, 0.22], rough: 0.22, coat: 1.0, bump: 0.1 },
   lung: { a: 0xb5686a, b: 0xe0a5a0, vein: [0x6a2c34, 0.25], cell: [1.25, 0.55], rough: 0.46, coat: 0.6, bump: 0.55 },
   airway: { a: 0xc79f8a, b: 0xe8d2bf, vein: [0xb04a40, 0.30], rough: 0.40, coat: 0.6, bump: 0.3 },
   cartilage: { a: 0xb9b3a4, b: 0xe6e2d4, vein: [0xa86a5a, 0.12], rough: 0.42, coat: 0.5, bump: 0.25 },
