@@ -422,6 +422,8 @@ async function getMedications(env, token, patientId) {
       dosage:      (tds[3] || '').trim(),
       frequency:   (tds[5] || '').trim(),
       duration:    (tds[6] || '').trim(),
+      instructions: (tds[8] || '').trim(),
+      remarks:     (tds[9] || '').trim(),
       dept:        '',
       dateTime:    (tds[10] || '').trim(),
     });

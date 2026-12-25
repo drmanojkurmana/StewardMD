@@ -14,6 +14,8 @@ const str = (v) => (v == null ? "" : String(v).trim());
 
 /** Module-level memory store. Per isolate, by design and by admission. */
 const MEMORY = new Map();
+/** Test hook: drop the isolate tally between cases that also reset the KV. */
+export function resetRateMemory() { MEMORY.clear(); }
 
 function memoryStore() {
   return {

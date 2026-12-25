@@ -135,6 +135,6 @@ test("wiring: loader loads cases after the host, kardia.js delegates only the Ca
   assert.ok(/SPECIALTY_CORE/.test(src) && /recordSim/.test(src) && /review\(/.test(src), "attempt and FSRS card recorded in the engine store");
   assert.ok(/SMD_CLINIX_AUDIO/.test(src) && /SMD_KARDIOX_ECGWAVE/.test(src), "existing audio and ECG engines are reused");
   const css = readFileSync(join(ROOT, "kardia-cases.css"), "utf8");
-  assert.ok(css.split("\n").filter((l) => l.trim() && !l.trim().startsWith("/*") && !l.trim().startsWith("*")).every((l) => !l.includes("{") || l.includes(".krd-root") || l.startsWith("@media") || l.startsWith("}")), "every cases rule is scoped under .krd-root");
+  assert.ok(css.split("\n").filter((l) => l.trim() && !l.trim().startsWith("/*") && !l.trim().startsWith("*")).every((l) => !l.includes("{") || l.includes(".krd-root") || l.startsWith("@media") || l.startsWith("@keyframes") || l.startsWith("}") || /^(from|to|\d+%)\b/.test(l.trim())), "every cases rule is scoped under .krd-root");
   assert.ok(/prefers-reduced-motion/.test(css) && /min-height: 52px/.test(css), "reduced motion and large touch targets");
 });

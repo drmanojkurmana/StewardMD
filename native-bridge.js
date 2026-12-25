@@ -166,7 +166,7 @@
     try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return null; } catch (e) {}
     if (typeof WebAssembly === "undefined") return null;
     var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp2");
-    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph3");
+    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph4");
     return Promise.all([p1, p2]);
   }
   function rustPdfFromHtml(html, title) {
@@ -209,7 +209,8 @@
       host.innerHTML = style + '<div class="smd-pdf-container" style="padding:16px 20px;box-sizing:border-box;width:794px;background:#fff">' + bodyInner + "</div>";
       document.body.appendChild(host);
 
-      var pdf = new JS({ unit: "pt", format: "a4" });
+      var pdfFmt = (window.SMD_PDF_HTML && window.SMD_PDF_HTML._pageFormat) ? window.SMD_PDF_HTML._pageFormat(s) : "a4";
+      var pdf = new JS({ unit: "pt", format: pdfFmt });
       var pw = pdf.internal.pageSize.getWidth();
       var ph = pdf.internal.pageSize.getHeight();
       var pageCount = 0;
