@@ -183,10 +183,21 @@ export function earView(canvas) {
 }
 
 /* =====================================================================================================
-   Larynx: a height field over (r, a), rebuilt as the cords move. Heights are towards the scope.
+   Larynx: the sculpted surface of otos-larynx.mjs. localStorage smd_otos_larynx = "0" (or a file that will not load) brings
+   back the older drawing below it, a height field over (r, a).
    ===================================================================================================== */
 export function larynxView(canvas, model) {
-  const S = stage(canvas, 46, '#0a0303'), root = new THREE.Group(); S.scene.add(root); const lamp = lensLight(S, 900, 150);
+  let old = false; try { old = localStorage.getItem('smd_otos_larynx') === '0'; } catch (e) { /* no storage */ }
+  if (old) return larynxField(canvas, model);
+  const S = stage(canvas, 46, '#070202'), kept = {}, order = ['set', 'depth', 'steer', 'snap']; let v = null; const V = { ready: null };
+  const use = (x) => { if (!x || S.dead) return; v = x; order.forEach((k) => { if (kept[k] && v[k]) v[k](...kept[k]); }); };
+  V.ready = import('./otos-larynx.mjs').then((m) => m.sculptedLarynx(S, model)).then(use).catch((e) => { if (S.dead) return; console.warn('Otós larynx: older drawing in use', e); S.camera.clear(); clear(S.scene); use(larynxField(canvas, model, S)); });
+  order.forEach((k) => { V[k] = (...a) => { kept[k] = a; if (v && v[k]) v[k](...a); }; });
+  V.where = (r, a, z) => (v ? v.where(r, a, z) : null); V.resize = () => S.resize(); V.dispose = () => S.dispose();
+  return V;
+}
+function larynxField(canvas, model, made) {
+  const S = made || stage(canvas, 46, '#0a0303'), root = new THREE.Group(); S.scene.add(root); const lamp = lensLight(S, 900, 150);
   const NX = 190, NY = 190, W = 19, A0 = -20, A1 = 21, n = (NX + 1) * (NY + 1), geo = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), clr = new Float32Array(n * 3), uv = new Float32Array(n * 2), dim = new Float32Array(n), idx = [];
   for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + NX + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
   for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const k = j * (NX + 1) + i; uv[k * 2] = i / NX * 2.2; uv[k * 2 + 1] = j / NY * 2.4; }
