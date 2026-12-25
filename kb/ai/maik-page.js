@@ -3,7 +3,7 @@
  * units for milliunits. With the right page's own sections 73 passed and 13 were unsafe. The model names the illness and picks the page, nothing more. */
 (function (root) {
   "use strict";
-  var CHARS = 3400, CHOICES = 8;
+  var CHARS = 3400, ALSO = 2400, CHOICES = 8;
   var ADM = /\b(?:admit\w*|admission|inpatient|outpatient|discharg\w*|refer\w*|send home|same[- ]day|icu)\b/i;
   var TEST = /\b(?:tests?|ct|mri|ultrasound|usg|ecg|x-?ray|culture|serolog\w*|pcr|biops\w*|levels?|glucose|lactate|ph|echo\w*|microscopy|assay|audiometry|scan)\b/i;
   var FAIL = /\b(?:second|2nd|third|refractory|resistan\w*|fail\w*|not (?:improv|respond|control|settl|stop)\w*|no (?:response|improvement)|persist\w*|if .{0,60}(?:continu\w*|remain\w*|still|unless)|escalat\w*|rescue|last resort|repeat)\b/i;
@@ -21,10 +21,25 @@
     [/\b(?:avoid|what to stop)\b/i, ["avoid"]]
   ];
   function asks(q) { var p = []; ASKS.forEach(function (a) { if (a[0].test(q)) p = p.concat(a[1]); }); return p; }
+  // The patient's other problems, and the words a page uses for each. 22 of 41 unsafe answers from the right page left out a line that was on it, most often the
+  // line about the second illness: heart failure and 1 litre boluses, asthma and carboprost, HIV and a dog scratch (blind review, 2026-12-26).
+  var OWN = [
+    [/\bhiv\b|\bplhiv\b/i, /\bhiv\b|immunocompromis/i], [/\bpregnan\w*|\b\d{1,2} ?(?:wks?|weeks?) (?:pregnant|gestation)|\bg\d ?p\d/i, /\bpregnan|\bgestation/i], [/\bbreast ?feeding|\blactat\w*|\bpost ?-?partum\b/i, /\bbreast ?feed|\blactat/i],
+    [/\bckd\b|\bkidney disease|\brenal (?:failure|impairment)|\begfr\b|\bcrcl\b|\bdialysis\b/i, /\brenal|\bkidney|\begfr|\bcrcl|\bcreatinine/i], [/\basthma\w*/i, /\basthma/i],
+    [/\bchf\b|\bheart failure|\bhfref\b|\b(?:lv)?ef\D{0,3}[1-4]\d\b/i, /\bheart failure|\bcardiac failure|\bfluid overload/i], [/\bdiabet\w*|\bt[12]dm\b|\bsugar patient/i, /\bdiabet|\bblood glucose|\bhypergly/i],
+    [/\bcirrho\w*|\bliver (?:disease|failure)|\bchild[- ]pugh/i, /\bcirrho|\bliver|\bhepatic/i], [/\bwarfarin|\bapixaban|\brivaroxaban|\bdabigatran|\bacenocoumarol|\banticoag\w*|\bblood thinner/i, /\banticoag|\bwarfarin|\binr\b|\bdoac/i],
+    [/\bglaucoma/i, /\bglaucoma/i], [/\bpeptic ulcer|\bulcer history|\bgi bleed/i, /\bpeptic|\bgi bleed|\bgastric ulcer/i], [/\bgout\b/i, /\bgout/i], [/\bepilep\w*|\bseizure disorder/i, /\bepilep|\bseizure threshold/i],
+    [/\bchemo\w*|\bneutropeni\w*|\btransplant|\bimmunosuppress\w*/i, /\bneutropeni|\bchemo|\bimmunosuppress|\bimmunocompromis/i], [/\b(?:6[5-9]|[7-9]\d) ?-?(?:yo?|yrs?|years?|m|f)\b/i, /\b(?:elderly|older (?:adults?|people|patients?)|frail)/i],
+    [/\b(?:old|healed|past|history of|h\/o) (?:\w+ )?(?:tb|tuberculosis)\b/i, /\btb\b|\btubercul/i], [/\bhb\D{0,4}[2-7](?:\.\d)?\b(?!\d)/i, /\bsevere anaemia/i]
+  ];
+  var BEFORE = /\bbefore (?:any |each |the |first )*(?:start|giv|treat|insulin|potassium|steroid|immunosuppress|dmard|biologic|replac|dose)\w*|\bbaseline\b|^screen\b|\bscreen (?:for|all) /i;
+  function owns(q, title) { var t = String(q).replace(/\b(?:no|without|not|nil|denies)\b[^,.;]*/gi, " "); return OWN.filter(function (o) { return o[0].test(t) && !o[1].test(title); }).map(function (o) { return o[1]; }); }   // the page's own illness is every line of it
+  var HIS = /\b\d{1,3} ?(?:yo?|yrs?|years?)?[- ]?(?:old )?(?:m|male|man|boy)\b|\b(?:man|male|boy)\b/i, HERS = /^\W*(?:in |if |during )?pregnan/i;
   /** The answer. d: the page. sims: how close each of its lines is to the question, in page order. others: names of the next likely pages, when the model had to
    *  choose: for a worst-ever headache with a normal CT it chose tension headache, and subarachnoid haemorrhage was the search's first page. */
   function answer(d, sims, q, kid, others, brief) {
-    var n = 0, S = (d.sections || []).map(function (s) { return { k: s.kind, title: s.title, items: (s.items || []).map(function (t) { return { t: String(t), s: sims[n] || 0, n: n++, k: s.kind }; }) }; }), used = {}, out = [], size = 0;
+    var n = 0, S = (d.sections || []).map(function (s) { return { k: s.kind, title: s.title, items: (s.items || []).map(function (t) { return { t: String(t), s: sims[n] || 0, n: n++, k: s.kind }; }) }; }), used = {}, out = [], size = 0, his = HIS.test(q) && !/pregnan/i.test(q);
+    if (his) S = S.filter(function (s) { return !HERS.test(s.title); }).map(function (s) { return { k: s.k, title: s.title, items: s.items.filter(function (i) { return !HERS.test(i.t); }) }; });
     function every(re, kinds) { var r = []; S.forEach(function (s) { if (s.k !== "pitfalls" && (!kinds || kinds.test(s.k))) r = r.concat(s.items.filter(function (i) { return re.test(i.t); })); }); return r; }
     function add(title, items, max) {
       items = items.filter(function (i) { return !used[i.t]; });
@@ -40,6 +55,17 @@
     function has(k) { return S.some(function (s) { return s.k === k; }); }
     function first() { if (has("immediate")) kind("immediate", 8); else { near("recognise", 1, 4); near("treatment", 1, 5); } }
     var want = asks(q); if (!want.length) want = ["first"];
+    var own = brief ? [] : owns(q, d.title);
+    // A line that opens with another patient's problem ("HIV: ...", "Children: ...") is not for this one.
+    function others2(t) { var h = t.slice(0, 24); return !kid && /^\W*(?:in )?(?:children|paediatric|infants?|neonat)/i.test(h) || /^\W*(?:in )?(?:pregnan|breast ?feed|lactat|hiv\b)/i.test(h) && !own.some(function (re) { return re.test(h); }) && !/pregnan/i.test(String(d.population)); }
+    // The medicine or test the doctor names: its line always shows ("what flumazenil dose" was answered without it).
+    var named = brief ? [] : (q.toLowerCase().match(/[a-z]{8,}/g) || []).filter(function (w) { return !/^(?:pregnant|patient|children|discharge|admitted|treatment|clinical|immediate|bleeding|breathing|diabetic|diabetes|duration|starting|continue|symptoms|positive|negative|hospital|district|medicine|medicines|emergency|suddenly|yesterday|confirm|referred)$/.test(w) && d.title.toLowerCase().indexOf(w) < 0; }),
+      asked = []; named.forEach(function (w) { var L = every({ test: function (t) { return t.toLowerCase().indexOf(w) >= 0; } }).filter(function (i) { return !others2(i.t); }); if (L.length && L.length <= 3) asked = asked.concat(L.filter(function (i) { return asked.indexOf(i) < 0; })); });
+    if (own.length) {   // each other problem gets its closest lines, word for word
+      var rowsOwn = (d.drugs || []).filter(function (x) { return x.notes && (!his || !HERS.test(x.name)); }).map(function (x, i) { return { t: x.name + ": " + x.dose + ". " + x.notes, m: x.notes, s: 0.3 - i / 1000, n: 1000 + i }; }), pick = [];
+      own.forEach(function (re) { every(re).map(function (i) { return { t: i.t, m: i.t, s: i.s, n: i.n }; }).concat(rowsOwn).filter(function (i) { return re.test(i.m) && !pick.some(function (p) { return p.t === i.t; }); }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3).forEach(function (i) { pick.push(i); }); });
+      add("On this page for this patient", pick.sort(function (a, b) { return a.n - b.n; }), 6);
+    }
     want.forEach(function (w) {
       if (w === "drugs") {
         var rows = (d.drugs || []).filter(function (x) {
@@ -48,7 +74,7 @@
         }).map(function (x, i) { return { t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), s: -i, n: i }; });
         add("Doses", rows, 7); near("treatment", rows.length ? 1 : 2, 5);
       } else if (w === "next") {   // the urgent steps lead: "NIV failing, what next" began with immunotherapy and never said to intubate (blind review, 2026-12-25)
-        kind("escalate", 5); near("immediate", 1, 4); add("Next steps on this page", every(FAIL, /^(?:immediate|treatment|escalate|special)$/), 6); near("treatment", 1, 5); if (!has("treatment") && !has("escalate")) first();
+        kind("escalate", 5); near("immediate", 1, 4); add("Next steps on this page", every(FAIL, /^(?:immediate|treatment|escalate|special|monitoring)$/), 6); near("treatment", 1, 5); if (!has("treatment") && !has("escalate")) first();
       }
       else if (w === "tests") { kind("investigations"); if (!has("investigations")) { add("Tests", every(TEST, /^(?:immediate|recognise|treatment)$/), 6); near("recognise", 1, 4); } }
       else if (w === "admit") { kind("escalate"); add("Admit, refer or discharge", every(ADM, /^(?!disposition)/), 6); kind("disposition"); }
@@ -56,7 +82,11 @@
       else if (w === "avoid") { kind("pitfalls"); add("Avoid", every({ test: forbids }), 5); }
       else first();
     });
+    if (!brief && want.some(function (w) { return w === "drugs" || w === "first" || w === "next"; })) add("Check before treating", every(BEFORE), 3);
+    if (asked.length) add("What you asked about", asked, 3);
     if (!out.length) first();
+    // What the headings miss: the page's closest lines not shown yet, wherever they sit ("AF: assess stroke risk" was under Tests, the catheter for retention under Treatment).
+    if (!brief && size < ALSO) { var rest = every(/./).filter(function (i) { return !used[i.t] && !others2(i.t); }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5).sort(function (a, b) { return a.n - b.n; }); add("Also on this page", rest, 5); }
     if (brief) return "**If it is " + short(d.title) + ":** " + (d.summary || "") + (out.length ? "\n\n" + out.join("\n\n") : "");
     return "**From the StewardMD page \"" + d.title + "\"**\n" + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
   }

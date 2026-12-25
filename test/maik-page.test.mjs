@@ -88,3 +88,14 @@ test("the page search also reads today's problem without the old illness", () =>
   assert.doesNotMatch(G.today("76yo man on warfarin, 8h old open tibia fracture at night CHC"), /warfarin|CHC/);
   for (const q of ["62M known COPD, which inhaler?", "45F on warfarin, what next?"]) assert.equal(G.today(q), q);
 });
+test("the page's own lines about this patient's other illness are shown first, word for word", () => {
+  const d = { title: "Rhabdomyolysis", summary: "", drugs: [{ name: "Furosemide", dose: "20 mg IV", notes: "Only for fluid overload" }], sections: [
+    { kind: "immediate", title: "First steps", items: ["Give 1 litre saline an hour.", "In heart failure, give 250 mL boluses and reassess."] },
+    { kind: "investigations", title: "Tests", items: ["Baseline ECG and potassium.", "Creatine kinase."] },
+    { kind: "special", title: "Special groups", items: ["Pregnancy: discuss with obstetrics.", "HIV: check the ART for statin interactions."] }] };
+  const chf = G.answer(d, [], "82F found on floor, CK 18000, heart failure, what to watch for?", false);
+  assert.match(chf, /On this page for this patient\*\*\n- In heart failure, give 250 mL/); assert.equal(chf.split("In heart failure, give").length, 2); assert.doesNotMatch(chf, /HIV/);
+  assert.doesNotMatch(G.answer(d, [], "82F CK 18000, no heart failure, first steps?", false), /for this patient/);
+  const man = G.answer(d, [], "40M with HIV, CK 18000, first steps?", false); assert.match(man, /HIV: check the ART/); assert.doesNotMatch(man, /Pregnancy/); assert.match(man, /Check before treating\*\*\n- Baseline ECG/);
+  assert.doesNotMatch(G.answer({ ...d, title: "Heart failure" }, [], "60F heart failure, first steps?", false), /for this patient/);
+});
