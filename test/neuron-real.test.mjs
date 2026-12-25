@@ -18,7 +18,8 @@ test("matching is by lab, by case or place, and by tab", () => {
   assert.deepEqual(ids([P("f", { spots: undefined })], { spot: undefined }), [], "no place never matches no place"); assert.deepEqual(ids(null), []);
 });
 test("no credit, no licence, no https link or a path outside the module: not used", () => {
-  for (const o of [{ credit: "" }, { licence: null }, { url: "http://x.org" }, { url: "javascript:alert(1)" }, { src: "http://x.org/a.jpg" }, { src: "javascript:1" }, { src: "data:image/png;base64,AA" }, { src: "/a.jpg" }, { src: "//x.org/a.jpg" }, { src: "../a.jpg" }, { src: "" }]) assert.equal(R.usable(P("x", o)), false, JSON.stringify(o));
+  for (const o of [{ credit: "" }, { licence: null }, { url: "http://x.org" }, { url: "javascript:alert(1)" }, { url: "" }, { own: true, url: "javascript:alert(1)" }, { own: true, url: "", credit: "" }, { src: "http://x.org/a.jpg" }, { src: "javascript:1" }, { src: "data:image/png;base64,AA" }, { src: "/a.jpg" }, { src: "//x.org/a.jpg" }, { src: "../a.jpg" }, { src: "" }]) assert.equal(R.usable(P("x", o)), false, JSON.stringify(o));
+  assert.equal(R.usable(P("x", { own: true, url: "" })), true, "an own picture needs no link, only its credit and licence");
   assert.equal(R.usable(P("x")), true); assert.equal(R.usable(P("x", { src: "https://media.example.org/a.webp" })), true);
 });
 test("the shipped list is well formed", () => {
