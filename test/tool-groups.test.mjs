@@ -71,7 +71,7 @@ test('starter: student set keeps KardiQ X Learn and Tokós within 8 tools', () =
   const usable = (a) => !LOCKED.student.includes(a);
   const s = TG.starter('student', '', usable);
   assert.ok(s.includes('kxlearn'), 'KardiQ X Learn in student starter');
-  assert.ok(s.includes('tokos'), 'Tokós, the 8th student tool, still renders by default: ' + s.join(','));
+  assert.ok(s.includes('tokos') && !s.includes('research'), 'Tokós is the 8th student tool, ResearchMD waits in Add Tool (owner 2026-12-25): ' + s.join(','));
   assert.equal(s.length, 8, 'all 8 student tools fit');
 });
 

@@ -1,0 +1,36 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "creatinine two days",
+   "nearest": null
+  },
+  "question": "creatinine 1 to 3.2 in two days, how to approach",
+  "protocol": {
+   "id": "acute-kidney-injury",
+   "title": "Acute kidney injury (adult)",
+   "summary": "Diagnose and stage AKI with KDIGO creatinine and urine output criteria, find the prerenal, renal or postrenal cause, give buffered crystalloid only if hypovolaemic (never hydroxyethyl starch), stop nephrotoxins, and start dialysis for life-threatening complications refractory to medical therapy."
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

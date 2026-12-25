@@ -93,7 +93,16 @@ Whisper only; consultation audio never leaves the phone.
 - **Short listening window (plugin, 2026-12-23):** Whisper listens to 30 s even for a 5 s sentence. A model TRAINED for it
   can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
   phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
-  No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
+  Used by the two medical English models below. Test: `test/whisper-short-window.test.mjs`.
+- **Medical English models (2026-12-23):** English only routes to `small-med2-q8_0` (Android, smaller iPhones) or
+  `large-v3-turbo-med2-q5_0` (iPhones with 7 GB or more). Auto and the probe keep the multilingual files. Until the
+  new file is on the phone, `standIn` / `small-q8_0` is used. Off switch: `smd_voice_en_med` = "0". Mac exam, medical wrong
+  words: small 9.4% to 6.5% (iPhone), 10.9% to 6.8% (Android); Turbo 5.0%. Test: `test/voice-english-medical.test.mjs`.
+  2026-12-24: small is now `med2`, level with `med1` (6.6%, 6.7%) but writes nothing on 12 of 12 silent clips (needs PR 3245's native build). Turbo is `med2` too: 5.0% wrong words, drug names clearly wrong 13.1%, silent the same way.
+- **Hindi model (2026-12-24):** `hindi-small-q8_0` = `ggml-hindi-small-mix1-q8_0.bin`, trained on Hindi mixed with English medical
+  words. Every tier; English words come out in English letters. Off switch: `smd_voice_hi_model` = "0". Mac, Android settings, 320 real
+  clinic clips scored by sound: wrong words 75.2% to 22.6%, numbers found 49 to 297 of 369. It wrote English that was not said in 3 of 320.
+  Test: `test/voice-hindi-route.test.mjs`.
 - **Android retries (2026-12-23):** whisper.cpp decodes a block again (up to 5 times) when the text looks repetitive, and normal
   Telugu often looks so to it: 51-86 s for a 8-12 s block on a Pixel 9. `whisper_jni.cpp` sets `entropy_thold` 1.8 and one retry
   (`temperature_inc` 0.6). Do not remove the last retry: on noise the model then writes long made-up text. Needs a native build.
@@ -404,3 +413,5 @@ spent only on success. Charged seconds = max(client `durationMs`, audio bytes / 
 floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhausted`, which
 `reasoning.js` keeps distinct from the Pro-upsell 402 and `voice.js` / `opd-emr.js` explain in one
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
+
+- **No general word hint for the small medical English model (2026-12-25):** `noHint` in `WHISPER_MODELS`. It learned those words, and sending them cost about 10% of the time of every block. Exam without the hint: Android words 6.8% (6.7%), medicines clearly wrong 17.5% (17.7%); iPhone 6.3% (6.6%) and 16.5% (16.3%). Stand-in models still get the hint, and so does any screen that passes its own.

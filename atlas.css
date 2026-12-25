@@ -547,3 +547,27 @@ body.atlas-lock { overflow: hidden; }
 @media (min-width: 1024px) {
   .atlas-app { max-width: none; }
 }
+
+/* AnatoScale catalog card (kept separate from .atlas-3d-card) */
+.atlas-as-card {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; margin: 8px 0 4px;
+  padding: 10px 14px; border-radius: 12px; border: 1px solid #2A4B47; text-align: left; cursor: pointer;
+  background: #0D1D23; color: #F2F6F8;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), border-color 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.atlas-as-card:active { transform: scale(0.97); }
+.atlas-as-card:focus-visible { outline: 2px solid #42CDB5; outline-offset: 2px; }
+.atlas-as-card i {
+  width: 40px; height: 40px; border-radius: 10px; background: #42CDB5; color: #05241F;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; flex: 0 0 auto;
+}
+.atlas-as-card b { display: block; font-size: 16px; color: #F2F6F8; }
+.atlas-as-card > span > span { display: block; color: #A6C2BE; font-size: 13px; }
+@media (hover: hover) and (pointer: fine) {
+  .atlas-as-card:hover { border-color: #42CDB5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-as-card { transition: none; }
+  .atlas-as-card:active { transform: none; }
+}

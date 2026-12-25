@@ -31,7 +31,7 @@
 #   prep/overlays, prep/bank, prep/art (logos fetched by prep.js), data/
 #   (functions/ also imports data/interaction-rules.json at bundle time),
 #   assets/, vendor/, tokos/ + tokos-models/ (tokos-loader.js loads
-#   tokos-models/<id>.js on first open), narke/ + narke-models/,
+#   tokos-models/<id>.js on first open), narke/ + narke-models/, otos/ + otos-models/, neuron/ + neuron-models/,
 #   ophthalmos/, clinix/, wardsynq/ (functions/ imports wardsynq/*.js),
 #   medcore/, scripts/ (this script deletes its own directory otherwise;
 #   scripts/ already ships today, so keeping it changes nothing),

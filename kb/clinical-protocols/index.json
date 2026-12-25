@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "version": "e2c9abadf982",
- "count": 456,
+ "version": "bb21f39b3bf4",
+ "count": 458,
  "subjects": [
   {
    "key": "emergency",
@@ -71,7 +71,7 @@
   {
    "key": "obstetrics-gynaecology",
    "label": "Obstetrics and Gynaecology",
-   "count": 27
+   "count": 29
   },
   {
    "key": "paediatrics",
@@ -103,7 +103,7 @@
   {
    "key": "international",
    "label": "International",
-   "count": 414
+   "count": 416
   },
   {
    "key": "india",
@@ -2328,7 +2328,8 @@
     "American Heart Association 2025",
     "American Heart Association 2025",
     "Resuscitation Council UK 2025",
-    "Resuscitation Council UK 2025"
+    "Resuscitation Council UK 2025",
+    "Royal College of Psychiatrists 2022"
    ],
    "status": "ai_drafted"
   },
@@ -4517,7 +4518,8 @@
    "sources": [
     "IDSA 2011",
     "ASCO / IDSA 2018",
-    "ICMR 2022"
+    "ICMR 2022",
+    "FDA drug label (DailyMed) 2025"
    ],
    "status": "ai_drafted"
   },
@@ -9359,7 +9361,8 @@
    "summary": "Confirm with CK above 5 times normal, start early isotonic crystalloid titrated to urine output 1 to 3 mL/kg/h (up to 300 mL/h), treat hyperkalaemia, look for compartment syndrome, and avoid routine bicarbonate, mannitol and diuretics.",
    "sources": [
     "American Association for the Surgery of Trauma 2022",
-    "KDIGO 2026"
+    "KDIGO 2026",
+    "Resuscitation Council UK 2026"
    ],
    "status": "ai_drafted"
   },
@@ -9762,7 +9765,9 @@
    "sources": [
     "SCCM / ESICM 2026",
     "SCCM / ESICM 2021",
-    "SCCM 2021"
+    "SCCM 2021",
+    "WHO 2022",
+    "FDA drug label (DailyMed) 2025"
    ],
    "status": "ai_drafted"
   },
@@ -10029,6 +10034,26 @@
    "status": "ai_drafted"
   },
   {
+   "id": "shoulder-dystocia",
+   "title": "Shoulder dystocia",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "shoulder dystocia",
+    "shoulders stuck at delivery",
+    "turtle sign",
+    "head delivered shoulder stuck",
+    "mcroberts manoeuvre"
+   ],
+   "summary": "Call for help, note the time, and ask the mother to stop pushing. McRoberts position first, then suprapubic pressure from the side of the baby's back with gentle axial traction. If that fails: deliver the posterior arm, internal rotation, or all fours. Never use fundal pressure or strong traction.",
+   "sources": [
+    "NHS Lanarkshire 2026"
+   ],
+   "status": "ai_drafted"
+  },
+  {
    "id": "sickle-cell-vaso-occlusive-crisis",
    "title": "Sickle cell disease: vaso-occlusive crisis (adult)",
    "subject": "haematology-oncology",
@@ -10215,8 +10240,9 @@
     "warfarin bleed",
     "DOAC bleed"
    ],
-   "summary": "Rapid CT diagnosis, early smooth systolic BP lowering to 140 mmHg (keep 130 to 150, avoid below 130), immediate anticoagulant reversal with PCC plus vitamin K or specific agents, and early neurosurgical referral for cerebellar haematoma, hydrocephalus or deterioration.",
+   "summary": "Rapid CT diagnosis, early smooth systolic BP lowering to 130 to 140 mmHg (avoid below 130), immediate anticoagulant reversal with PCC plus vitamin K or specific agents, and early neurosurgical referral for cerebellar haematoma, hydrocephalus or deterioration.",
    "sources": [
+    "AHA/ASA 2026",
     "AHA/ASA 2022",
     "NICE 2019",
     "NCS / SCCM 2016",
@@ -11062,6 +11088,26 @@
    "sources": [
     "Research Society for the Study of Diabetes in India (RSSDI) 2022",
     "ICMR / DHR, MoHFW 2022"
+   ],
+   "status": "ai_drafted"
+  },
+  {
+   "id": "umbilical-cord-prolapse",
+   "title": "Umbilical cord prolapse",
+   "subject": "obstetrics-gynaecology",
+   "population": "Pregnancy",
+   "basis": "international",
+   "counterpart": null,
+   "aliases": [
+    "cord prolapse",
+    "umbilical cord prolapse",
+    "prolapsed cord",
+    "cord felt in vagina",
+    "cord outside vagina labour"
+   ],
+   "summary": "Call for help and prepare for immediate birth in theatre. Lift the presenting part off the cord by hand or by filling the bladder, with the mother knee-chest or left lateral. Handle the cord as little as possible and do not push it back. Caesarean unless vaginal birth is imminent.",
+   "sources": [
+    "RCOG 2014"
    ],
    "status": "ai_drafted"
   },

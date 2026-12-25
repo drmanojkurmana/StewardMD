@@ -13,6 +13,7 @@
     { key: "kb",       label: "Diseases",     icon: "book",     weight: -5 },
     { key: "proto",    label: "Protocols",    icon: "list",     weight: 0 },
     { key: "kits",     label: "Specialty kits", icon: "grid",   weight: 0 },
+    { key: "learn",    label: "Lessons",      icon: "book",     weight: -3 },
     { key: "syn",      label: "Syndromes",    icon: "microbe",  weight: 0 },
     { key: "icd",      label: "ICD codes",    icon: "list",     weight: -2 },
     { key: "settings", label: "Settings",     icon: "settings", weight: 0 }
@@ -82,7 +83,7 @@
     kxlearn: "kardia echo echocardiography ecg electrocardiogram kardiq heart simulator probelab angiolab learn quiz",
     thorex: "chest xray cxr radiograph", sknx: "skin derm lesion rash dermatology",
     clinix: "learning students clinical skills viva osce practice exam", ophthalmos: "ophthalmos ophthalmology eye ophthal", tokos: "tokos obgyn obg obstetrics gynaecology gynecology",
-    narke: "narke anaesthesia anesthesia anaesthetica ventilator lab airway", endolab: "endovision endoscopy scope", prep: "prepnucleus mcq neet pg exam practice", surgx: "surgery surgical notes procedures protocols",
+    neuron: "neuron neurology lesion lab brain spinal cord stroke localisation localization cranial nerve reflex", otos: "otos ent ear nose throat otology audiogram hearing tuning fork tympanogram vertigo bppv epley otoscope laryngoscopy larynx", narke: "narke anaesthesia anesthesia anaesthetica ventilator lab airway", endolab: "endovision endoscopy scope", prep: "prepnucleus prep nucleus mcq neet pg exam practice", surgx: "surgery surgical notes procedures protocols",
     pglog: "logbook nmc pg residents e-logbook", followcare: "follow up discharge recovery",
     maitri: "maitri patient companion", queue: "opd queue token clinic outpatient",
     oncohome: "oncology cancer oncqis chemo", oncotree: "oncology tree staging",
@@ -218,6 +219,56 @@
       return out;
     }, function () { return []; });
   }
+  // Every lesson of the learning modules and every CliniX topic ("glaucoma lesson", "squint"): none could be found from outside
+  // its module (owner 2026-12-25). The lists load once, on the first search; a module that is switched off is left out.
+  var LEARN = [["OPHTHALMOS", "ophthalmos", "Ophthalm\u00f3s"], ["TOKOS", "tokos", "Tok\u00f3s"], ["NARKE", "narke", "Anaesthetica"], ["NEURON", "neuron", "Ne\u00fbron"], ["OTOS", "otos", "Ot\u00f3s"], ["KARDIA", "kardia", "KardiQ X"]];
+  var learnP = null;
+  function getJ(u) { if (!G.fetch) return Promise.resolve(null); return G.fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(null, function () { return null; }); }
+  function openLesson(key, id) {
+    function go() {
+      var M = G[key]; if (!M || !M.open) return;
+      if (M.openLesson) return M.openLesson(id);
+      M.open();
+      // Ophthalm\u00f3s is a copy of its own repo and must stay identical, so its lesson row's own action is used once its list has loaded.
+      var A = M._internal && M._internal.ACTIONS, n = 0;
+      (function wait() {
+        if (!M.isOpen()) return;
+        if (A && A.lesson && M._st.cfg && M._learn && M._learn.meta(id)) return A.lesson({ getAttribute: function () { return id; } });
+        if (++n < 60) setTimeout(wait, 150);
+      })();
+    }
+    var L = G[key + "_LOADER"]; if (L && L.load) L.load().then(go, function () { if (G[key]) G[key].open(); }); else go();
+  }
+  function lessonItems(ix, m) {
+    var out = [];
+    ((ix && ix.units) || []).forEach(function (u) {
+      var un = (u.title && u.title.en) || "";
+      (u.lessons || []).forEach(function (id) {
+        var l = ix.lessons && ix.lessons[id], t = l && l.title && l.title.en; if (!t) return;
+        out.push({ cat: "learn", id: m[1] + ":" + id, title: t, sub: "Lesson \u00b7 " + m[2] + (un ? " \u00b7 " + un : ""), kw: "learn lessons teach " + m[1] + " " + id.replace(/[-_]/g, " "), open: function () { openLesson(m[0], id); } });
+      });
+    });
+    return out;
+  }
+  function clinixItems(mf) {
+    var out = [];
+    ((mf && mf.systems) || []).forEach(function (s) { (s.diseases || []).forEach(function (d) {
+      out.push({ cat: "learn", id: "clinix:" + d.id, title: d.title, sub: "Case and viva \u00b7 CliniX \u00b7 " + s.title, kw: "learn lessons teach clinix osce " + (d.subtitle || ""), open: function () { G.CLINIX.openTopic(d.id); } });
+    }); });
+    return out;
+  }
+  function learnProvider() {
+    if (!learnP) learnP = Promise.all(LEARN.map(function (m) { return getJ((G["SMD_" + m[0] + "_BASE"] || "/" + m[1] + "/") + "learn/index.json").then(function (ix) { return lessonItems(ix, m); }); })
+      .concat([getJ("/clinix/manifest.json").then(clinixItems)])).then(function (l) { if (!l.some(function (x) { return x.length; })) learnP = null; return l; });
+    return learnP.then(function (l) {
+      var out = [];
+      l.forEach(function (x, i) {
+        var m = LEARN[i], L = m && G[m[0] + "_LOADER"];
+        if (m ? G[m[0]] && !(L && L.enabled && !L.enabled()) : G.CLINIX && G.CLINIX.isOn && G.CLINIX.isOn()) out = out.concat(x);
+      });
+      return out;
+    });
+  }
   function icdProvider(q) {
     if (!G.SMD_ICD || !G.SMD_ICD.localSearch) return Promise.resolve([]);
     return G.SMD_ICD.localSearch(q, 10).then(function (rows) {
@@ -229,6 +280,7 @@
       { cat: "tools", items: toolsProvider }, { cat: "calcs", items: calcsProvider },
       { cat: "drugs", query: drugsProvider, preRanked: true }, { cat: "kb", query: kbProvider, preRanked: true },
       { cat: "proto", query: protoProvider, preRanked: true }, { cat: "kits", query: kitsProvider },
+      { cat: "learn", query: learnProvider },
       { cat: "syn", items: synProvider }, { cat: "icd", query: icdProvider, preRanked: true },
       { cat: "settings", items: settingsProvider }
     ];
@@ -238,7 +290,7 @@
       open: function () { if (G.SMD_askMaik) G.SMD_askMaik(q); else if (G.SMD_openRoute) G.SMD_openRoute("askai"); } };
   }
 
-  var API = { CATS: CATS, terms: terms, score: score, rank: rank, providers: providers, askItem: askItem, _version: 1 };
+  var API = { CATS: CATS, terms: terms, score: score, rank: rank, providers: providers, askItem: askItem, lessonItems: lessonItems, _version: 1 };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   G.SMD_SEARCH = API;
   if (typeof document === "undefined") return;   // node: ranking only

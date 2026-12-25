@@ -170,12 +170,32 @@ export async function notifyTeleLink(env, session, ticket, body, url) {
   return res;
 }
 
+// PURE: the message that fits a ticket now, for a desk resend. "" = no queue message fits this state.
+export function resendEvent(ticket) {
+  if (!ticket) return "";
+  if (ticket.status === "completed") return "complete";
+  if (ticket.status !== "registered" && ticket.status !== "waiting" && ticket.status !== "called") return "";
+  var p = ticket.position || 0;
+  if (ticket.status === "called" || p === 1) return "next";
+  if (p > 1 && p <= (DEFAULT_THRESHOLDS.prep || 2)) return "ahead2";
+  if (p > 1 && p <= (DEFAULT_THRESHOLDS.early || 5)) return "ahead5";
+  return "registered";
+}
+// Whether any configured channel could carry this event, checked before a resend slot is claimed.
+export function resendConfigured(env, session, ticket, event) {
+  if (queueChannel(env) === "whatsapp" && waConfigured(env)) return true;
+  var sms = smsSpec(event, session, ticket, "https://stewardmd.in/queue", Date.now());
+  return !!(sms && dltConfigured(env));
+}
+
 // Send one event for one ticket (idempotent, best-effort — never throws to the caller).
 export async function notifyTicket(env, session, ticket, event, vars) {
   vars = vars || {};
   var stageNum = STAGE[event], boolFlag = BOOL[event];
-  if (stageNum && (ticket.n_stage || 0) >= stageNum) return { skipped: true, reason: "already_sent" };
-  if (boolFlag && ticket[boolFlag]) return { skipped: true, reason: "already_sent" };
+  if (!vars.force) {
+    if (stageNum && (ticket.n_stage || 0) >= stageNum) return { skipped: true, reason: "already_sent" };
+    if (boolFlag && ticket[boolFlag]) return { skipped: true, reason: "already_sent" };
+  }
   var mobile = "";
   try { mobile = await decPHI(env, ticket.encMobile); } catch (e) {}
   // No number yet (e.g. a GHIS-imported ticket before the lazy demographics lookup): skip WITHOUT
@@ -195,11 +215,11 @@ export async function notifyTicket(env, session, ticket, event, vars) {
   } catch (e) { res = { ok: false, reason: "exception" }; }
   // Mark the tier attempted (we had a number) so it never re-fires; audit masked. Best-effort writes.
   var patch = { updatedAt: Date.now() };
-  if (stageNum) patch.n_stage = stageNum;
+  if (stageNum) patch.n_stage = Math.max(ticket.n_stage || 0, stageNum);   // a resend after a move back never lowers it
   if (boolFlag) patch[boolFlag] = true;
   if (event === "delayed") { patch.n_delays = (ticket.n_delays || 0) + 1; patch.n_delayAt = Date.now(); patch.n_etaTold = ticket.etaStart || 0; Object.assign(ticket, { n_delays: patch.n_delays, n_delayAt: patch.n_delayAt, n_etaTold: patch.n_etaTold }); }
   try { await fsCommit(env, [wUpdate(env, "q_tickets/" + ticket.id, patch)]); } catch (e) {}
-  if (stageNum) ticket.n_stage = stageNum;
+  if (stageNum) ticket.n_stage = Math.max(ticket.n_stage || 0, stageNum);
   if (boolFlag) ticket[boolFlag] = true;
   await auditNotify(env, session, ticket, event, res, mask(mobile));
   return res;

@@ -192,7 +192,7 @@
     }
     function badge(id) { var x = I.trial(id); return x === "open" ? "" : '<span class="sp-pro' + (x === "used" ? " used" : "") + '">' + ico("lock") + s(x === "trial" ? "trial1" : "trialUsed") + "</span>"; }
 
-    /* ---------- first run: Learn or Test, and the language ---------- */
+    /* ---------- first run: Learn or Test (language is the top-right toggle only) ---------- */
     function firstRun() {
       st.view = "hub"; st.onBack = null; st.again = firstRun;
       var first = W.ix && D.nextLesson(W.ix, st.store), fl = first && meta(first.id);
@@ -201,9 +201,6 @@
         '<div class="sp-scroll sp-pad ln-first"><div class="sp-col">' +
         '<h1 class="ln-h1">' + s("welcome") + "</h1>" +
         (cfg.subtitle ? '<p class="ln-sub">' + esc(D.t(cfg.subtitle, L())) + "</p>" : "") +
-        '<div class="ln-langrow"><span class="sp-small" id="lnLangL">' + s("language") + '</span><div class="sp-seg" role="group" aria-labelledby="lnLangL">' +
-        '<button type="button" data-act="setlang" data-l="en" lang="en" aria-pressed="' + (L() === "en") + '">English</button>' +
-        '<button type="button" data-act="setlang" data-l="hi" lang="hi" aria-pressed="' + (L() === "hi") + '">हिन्दी</button></div></div>' +
         '<p class="ln-lede">' + s("choose") + "</p>" +
         '<ul class="ln-choices">' +
         '<li><button type="button" class="ln-choice" data-act="pick" data-t="learn"><span class="sp-lead" aria-hidden="true">' + lthumb + '</span><span class="ln-choice-b"><b>' + s("learn") + "</b><span>" + s("learnLine") + '</span></span><span class="sp-chev" aria-hidden="true">' + ico("chev") + "</span></button></li>" +
@@ -250,7 +247,7 @@
       });
     }
 
-    // Lively Lessons header for hosts without a configured hub (Tokos keeps its own Today card):
+    // Lively Lessons header for hosts without a configured hub (a host with its own hub keeps its own Today card):
     // serif-italic headline, real count-up stats and progress, existing tokens only.
     function livelyHeadHtml() {
       var ids = allIds(), done = doneCount(ids), pct = ids.length ? Math.round(done * 100 / ids.length) : 0;
@@ -825,7 +822,6 @@
       I.setPref("tab", b.getAttribute("data-t"));
       I.renderHub('[data-act=tab][data-t="' + b.getAttribute("data-t") + '"]');
     };
-    A.setlang = function (b) { I.setPref("lang", b.getAttribute("data-l") === "hi" ? "hi" : "en"); firstRun(); var f = G.document.querySelector('#' + cfg.rootId + ' [data-act=setlang][data-l="' + L() + '"]'); try { f.focus({ preventScroll: true }); } catch (e) {} };
     A.lnretryix = function () { load(); home(); };
     A.lesson = function (b) { openLesson(b.getAttribute("data-l") || b.getAttribute("data-k")); };
     // Kardia only (the header button exists only there): copy this lesson's stable link.
@@ -902,7 +898,7 @@
     };
     K.lngloss = function (e) { termKey(e); };
 
-    host._learn = { load: load, home: home, firstRun: firstRun, tabs: tabs, planItem: planItem, lessonFor: lessonFor, meta: meta, _w: W };
+    host._learn = { load: load, home: home, firstRun: firstRun, tabs: tabs, planItem: planItem, lessonFor: lessonFor, meta: meta, openLesson: openLesson, _w: W };
     return host._learn;
   };
 })(typeof window !== "undefined" ? window : this);

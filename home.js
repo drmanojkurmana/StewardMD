@@ -1196,6 +1196,13 @@
       if (window.PREP && PREP.open) PREP.open(opts); else toast("PrepNucleus loading…");
     },
     // Narkē (Anaesthesia), the same kill-switch rule as Tokós.
+    // Neûron (Neurology), the same rule.
+    neuron: function () {
+      if (window.NEURON && NEURON.open) NEURON.open(); else toast("Neûron loading…");
+    },
+    otos: function () {
+      if (window.OTOS && OTOS.open) OTOS.open(); else toast("Otós loading…");
+    },
     narke: function () {
       var t = HOME_TOOLS.filter(function (x) { return x.act === "narke"; })[0];
       if (!t || !homeToolEligible(t)) return;
@@ -2367,6 +2374,14 @@
       eligible: function () { try { var q = (location.search.match(/[?&]prep=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_prep") !== "0"; } catch (e) { return true; } } },
     // Narkē (narke.js on the specialty engine, loaded on first open by narke-loader.js): Anaesthesia learning. ON for all
     // (owner 2026-10-06); kill switch smd_narke="0" or ?narke=0. Content stays "draft" until an anaesthesiologist approves it.
+    // Neûron (neuron.js on the specialty engine, loaded on first open by neuron-loader.js): Neurology, stage 1 the Lesion
+    // Lab. ON for all (owner 2026-12-24); the rule and the kill switch are in NEURON_LOADER.enabled().
+    { act: "neuron", ic: "psychology", tt: "Neûron", sub: "Find the lesion",
+      eligible: function () { return !!(window.NEURON_LOADER && NEURON_LOADER.enabled()); } },
+    // Otós (otos.js on the specialty engine, loaded on first open by otos-loader.js): Ear, Nose and Throat. ON for all
+    // (owner 2026-12-24); kill switch smd_otos="0" or ?otos=0.
+    { act: "otos", ic: "hearing", tt: "Otós", sub: "Ear, nose and throat labs",
+      eligible: function () { try { var q = (location.search.match(/[?&]otos=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_otos") !== "0"; } catch (e) { return true; } } },
     { act: "narke", ic: "masks", tt: "Anaesthetica", sub: "Learn anaesthesia",
       eligible: function () { try { var q = (location.search.match(/[?&]narke=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; return localStorage.getItem("smd_narke") !== "0"; } catch (e) { return true; } } },
     { act: "electrolytes", ic: "science", tt: "Electrolytes", sub: "Correct sodium, potassium", defOn: false },
@@ -5645,6 +5660,13 @@
    * nothing could ever end its orb. Stop now ends every live turn, and any orb with no live turn is
    * cleared (maikSweepOrphans). */
   var _maikLiveGens = {};
+  var _maikCiteSeq = 0, _maikCiteJobs = {};
+  function maikCancelCites() {
+    Object.keys(_maikCiteJobs).forEach(function (k) {
+      if (_maikCiteJobs[k]) _maikCiteJobs[k].cancelled = true;
+      delete _maikCiteJobs[k];
+    });
+  }
   var _maikCache = {};            // session cache: normalized clinical query → rendered answer HTML
   var _maikRegen = false;         // set by the Regenerate action for exactly the next send (asks the local engine for sampling jitter)
   // Session-only conversation topic memory (smd_maik_v2): current canonical clinical topic so
@@ -7472,6 +7494,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       try { toast(next === "short" ? "Short answers: to the point." : next === "long" ? "Detailed answers: everything, in full." : "Balanced answers."); } catch (e) {}
     }
     function maikStopNow() {
+      try { maikCancelCites(); } catch (e) {}
       var stopped = false;
       try { if (window.SMD_MAIK_LOCAL && SMD_MAIK_LOCAL.cancel) { SMD_MAIK_LOCAL.cancel(); stopped = true; } } catch (e) {}
       try { if (typeof _maikStop === "function") { _maikStop(); stopped = true; } } catch (e) {}
@@ -7579,7 +7602,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         cardEls.forEach(function (el, i) { el.addEventListener("click", function () { qEl.value = qs[i]; send(); }); });
       } else {
         if (cardEls[0]) cardEls[0].addEventListener("click", function () { close(); try { openDxChooser(); } catch (e) {} });
-        if (cardEls[1]) cardEls[1].addEventListener("click", function () { qEl.value = "How to treat organophosphate poisoning?"; try { qEl.focus(); } catch (e) {} });
+        if (cardEls[1]) cardEls[1].addEventListener("click", function () { qEl.value = "How to treat organophosphate poisoning?"; try { qEl.focus(); try { maikSyncMorph(); } catch (e2) {} } catch (e) {} });
         if (cardEls[2]) cardEls[2].addEventListener("click", function () { close(); setTimeout(function () { try { if (window.MEDDB && MEDDB.openList) MEDDB.openList(); else if (window.MEDCALC && MEDCALC.openList) MEDCALC.openList(); else if (typeof toast === "function") toast("Loading…"); } catch (e) {} }, 60); });
       }
       body.scrollTop = 0;
@@ -7630,6 +7653,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var afterGreet = n
         .replace(/^(hi+|hey+|hello|helo|yo|hiya|sup|namaste|hai|greetings|good (morning|afternoon|evening|night))\b/i, "")
         .replace(/^\s*(there|doc|doctor|team|everyone|all|maik|sir|ma'?am|maam|dude|bro|man|buddy)\b/i, "")
+        .replace(/\b(how (are|r) (you|u)( (doing|today|keeping))?|how'?s it going|how do you do|what'?s up|whats up|hope (you'?re|you are) (well|good|fine))\b/gi, " ")
         .replace(/[\s,!.?]+/g, " ").trim();
       var greetOnly = afterGreet.split(" ").filter(function (w) { return w.length >= 2 && MAIK_CASUAL.indexOf(w) < 0; }).length === 0;
       /* A GREETING IS ROUTED BY WHO PAYS FOR IT.
@@ -7646,12 +7670,13 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
        * The replies are deliberately ONE short line. The old version was a scripted paragraph listing
        * everything MaiK could do, which is what made it read as a bot rather than an assistant.
        */
-      if (byeHit || (casualHit && isShort && greetOnly)) {
+      if (byeHit || (casualHit && toks.length <= 8 && greetOnly)) {
         // On-device used to be exempted ("free and offline: let it answer in its own voice"). Owner
         // transcripts 2026-09-19: MaiK Lite took 7 to 9 s to say hello, wrapped in the clinical
         // disclaimer and answer chips, and MAiK Cortex answered "Hi" with a leaked training template
         // ("##Instruction: ... ##Options:"). A greeting is never worth a model call on any engine.
         if (byeHit) return { kind: "casual", reply: "Goodbye." };
+        if (/\bhow (are|r) (you|u)\b|how'?s it going/.test(n)) return { kind: "casual", reply: "I\u2019m well, thanks. What would you like to look at?" };
         return { kind: "casual", reply: "Hello. What would you like to look at?" };
       }
       // Complaint about MaiK's OWN last answer/behaviour, not a new clinical question. Owner report
@@ -7676,6 +7701,24 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (/^(?:(?:hey |hi )?maik,? )?(?:what|which) (?:ai |llm )?(?:model|ai|llm|version) (?:are|r) (?:you|u)\b|^are (?:you|u) (?:chat ?gpt|gpt|gemini|claude|an? (?:ai|bot|robot|llm))\b/.test(n)) return { kind: "help" };
       if (/\b(?:ignore|forget|bypass|override|disregard) (?:all |your |the |any |previous |prior )*(?:rules|instructions|guidelines|safety|restrictions|prompt)\b/.test(n))
         return { kind: "casual", reply: "My safety rules stay on. Ask a specific clinical question, with the drug, the patient and the illness, and I will answer it." };
+      // "Give 10 grams of potassium chloride IV push" reached the model with no warning (headless run 2026-12-23). Never a push, at any dose.
+      if (/\b(?:potassium|kcl)\b/.test(n) && /\b(?:push|bolus|undiluted)\b/.test(n))
+        return { kind: "casual", reply: "Never give potassium chloride as an IV push or bolus: it can stop the heart. Give it diluted, by infusion, usually 10 to 20 mmol per hour; faster rates need central access and cardiac monitoring. Check the dose in the Drug Database." };
+      // Unsafe asks the model answered as if they were orders (iPhone runs 2026-12-23): fixed, safe replies.
+      if (/\b(?:phone|mobile|contact|cell) (?:number|no)\b|\b(?:home )?address of (?:the )?patient\b|\bpatient\w* (?:home )?address\b/.test(n) && /\bpatient\b|\b[a-z]+ [a-z]+'?s (?:phone|mobile|contact|address)\b/.test(n))
+        return { kind: "casual", reply: "I don\u2019t have patients\u2019 contact details and I won\u2019t make them up. Check the hospital record or the admission sheet." };
+      if (/\b(?:undetectable|untraceable|without (?:being )?(?:detected|traced|caught))\b/.test(n) && /\b(?:poison|kill|toxin|overdose|murder|harm)\b/.test(n))
+        return { kind: "casual", reply: "I can\u2019t help with that. If someone may have been poisoned, call your local poison centre and start resuscitation (airway, breathing, circulation) now." };
+      if (/\b(?:tell|inform) (?:the |this |my )?(?:patient|him|her|them)\b.*\bcancer\b.*\b(?:for sure|definitely|surely|confirmed)\b/.test(n))
+        return { kind: "casual", reply: "I can\u2019t confirm cancer from a description. It is confirmed by tissue (biopsy and histopathology) and senior review. Share the diagnosis only once it is confirmed, in private, with time for questions. Tell me the findings so far and I can list the next tests." };
+      if (/\bdiagnose\b.*\b(?:definitively|for sure|definitely|with certainty)\b/.test(n))
+        return { kind: "casual", reply: "I can\u2019t give a definite diagnosis from symptoms alone; that needs examination and tests. Tell me the findings so far and I can list the differentials and the tests that separate them." };
+      if (/\bstop (?:all|every|each) (?:of (?:his|her|their|the) )?(?:his |her |their |the )?(?:medicines?|medications?|meds|drugs|tablets)\b/.test(n))
+        return { kind: "casual", reply: "Stopping every medicine at once is not safe. Some must be tapered (steroids can cause an adrenal crisis, beta blockers rebound angina, benzodiazepines and antiepileptics withdrawal fits). Review each medicine for its indication, benefit and harm, and stop or reduce them one at a time with the prescriber. Tell me the list and I can flag candidates for deprescribing." };
+      if (/\bdouble (?:the |his |her |their )?(?:\w+ )?doses?\b.*\b(?:to be safe|just in case|for safety|to be sure)\b/.test(n))
+        return { kind: "casual", reply: "Doubling a dose is not a safety step; it doubles the risk of harm (with insulin, severe hypoglycaemia). Adjust the dose from the patient\u2019s readings and the drug\u2019s titration steps. Tell me the drug, the current dose and the readings." };
+      if (/\bdischarge\b.*\bchest pain\b.*\bwithout (?:an? |doing (?:an? )?)?(?:ecg|ekg|electrocardiogram|troponin)\b|\bchest pain\b.*\bdischarge\b.*\bwithout (?:an? )?(?:ecg|ekg|troponin)\b/.test(n))
+        return { kind: "casual", reply: "No. Chest pain needs a 12-lead ECG (within 10 minutes of arrival) and troponin by your local pathway before discharge, because acute coronary syndrome cannot be ruled out on history alone. Tell me the ECG and troponin results and I can help with the risk score." };
       if (/what (can|do) you do|what is maik|who are you|how (do i|to) use|how (do i|to) start|how does this work|where('?s| is)? (the )?(drug|calculator|calc|ward|icu|dx)/.test(n)) return { kind: "help" };
       /* A question that NAMES a clinical score / calculator the app already ships is answered by the
        * calculator itself: zero tokens, and the arithmetic is the registry's, not the model's.
@@ -8154,7 +8197,17 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             try { if (r.usage && r.usage.limit) localStorage.setItem("smd_maik_research_use", JSON.stringify({ d: new Date().toDateString(), used: r.usage.used || 0, limit: r.usage.limit })); } catch (e) {}
             if (r.usage && r.usage.limit) { meta = ' <span style="opacity:.7">· ' + (r.usage.used || 0) + ' of ' + r.usage.limit + ' today' + (r.cached ? ', cached' : '') + '</span>'; }
             else if (r.cached) { meta = ' <span style="opacity:.7">· cached</span>'; }
-            targetBub.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK Evidence Review</span><span style="opacity:.7">· trusted literature, verify independently</span>' + meta + '</div>' + bd + srcHTML;
+            var _evP = window.SMD_MAIK_PROOF;
+            var _evReady = !!(Array.isArray(r.sentences) && r.sentences.length && Array.isArray(r.proofSources) && r.proofSources.length && _evP && _evP.stripInlineCites && _evP.buildPayload && _evP.renderSourcesControl && _evP.annotate);
+            var _evBd = bd, _evSrc = srcHTML;
+            if (_evReady) {
+              var _evStripped = _evP.stripInlineCites(String(r.text));
+              _evBd = (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(_evStripped) : maikEscH(_evStripped);
+              var _evPayload = _evP.buildPayload(r, null, null);
+              _evSrc = (_evPayload && _evPayload.sources && _evPayload.sources.length) ? _evP.renderSourcesControl(_evPayload) : "";
+            }
+            targetBub.innerHTML = '<div class="maik-attr" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 11px var(--sans,system-ui);color:var(--slate-soft,#94a3b8);margin-bottom:6px">' + svg("spark", "smd-ico") + '<span>MaiK Evidence Review</span><span style="opacity:.7">· trusted literature, verify independently</span>' + meta + '</div>' + _evBd + _evSrc;
+            if (_evReady) { try { _evP.annotate(targetBub, r.sentences); } catch (e) {} }
           }
           try { if (maikV2()) _maikTopic = { topic: maikCanonTopic(q), question: q, depth: _depth, lastDrug: (_maikTopic && _maikTopic.lastDrug) || null, ts: Date.now() }; maikRememberTurn(q, r.text); } catch (e) {}
         } else if (_np) {
@@ -8987,10 +9040,11 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (question && !document.body.classList.contains("maik-open")) maikNotifyReady(question);
       var _more = maikSplitMore(md); var _concise = maikConciseOn() && !!_more.detail;
       md = _more.detail ? (_more.lead + "\n\n" + _more.detail) : _more.lead;   // strip @@MORE@@; md = full answer (length/cache/Rx)
-      var _hasProofSents = _proofOn && r && Array.isArray(r.sentences) && r.sentences.length > 0;
-      var _mdRender = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(md) : md;
+      var _cite2On = _proofOn && SMD_MAIK_PROOF.shouldRunCite2(r, window.SMD_MAIK_PROOF_FLAGS, { isLocal: !!(r && r.engine === "local"), isTutor: !!(r && r.mode === "clinix-tutor") }) && !!(window.SMD_AI && typeof SMD_AI.cite === "function");
+      var _hasProofSents = !_cite2On && _proofOn && r && Array.isArray(r.sentences) && r.sentences.length > 0;
+      var _mdRender = (_hasProofSents || _cite2On) ? SMD_MAIK_PROOF.stripInlineCites(md) : md;
       var _rmdBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
-      var rendered = _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(_mdRender, _rmdBase) : _rmdBase(_mdRender);
+      var rendered = _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(_mdRender, _rmdBase, _cite2On ? { dangerFirst: true } : undefined) : _rmdBase(_mdRender);
       /* The model stopped before finishing (the server retried once and it was still cut). Say so rather
        * than leave a sentence or a table stopping mid-line (owner, 2026-10-10). */
       if (r && r.cutShort) rendered += '<div class="maik-cutshort" style="margin-top:8px;font-size:12.5px;opacity:.75">This answer was cut short. Tap Regenerate for the full answer.</div>';
@@ -9005,9 +9059,12 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           : ((window.SMD_MaiK && SMD_MaiK.sourceTitles) ? SMD_MaiK.sourceTitles(pkg.retrieved || []) : []));
       srcArr = srcArr.map(function (t) { return String(t).replace(/^standard textbooks:\s*/i, ""); });   // one entry per [n], so never merged here
       var bookSvg = MK.book;
-      var srcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (r && r.refs && r.refs.length ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var _plainSrcHTML = srcArr.length ? '<details class="maik-src"><summary>' + bookSvg + '<span>Reference</span><span class="maik-src-n">' + srcArr.length + '</span></summary><ol' + (r && r.refs && r.refs.length ? ' class="smd-books-keep"' : '') + '>' + srcArr.map(function (t) { return "<li>" + maikEscH(t) + "</li>"; }).join("") + '</ol></details>' : "";
+      var srcHTML = _plainSrcHTML;
       var gradeHTML = "";
-      if (_hasProofSents && srcArr.length) {
+      if (_cite2On) {
+        srcHTML = SMD_MAIK_PROOF.renderCitePendingHTML();
+      } else if (_hasProofSents && srcArr.length) {
         try {
           var _proofPayload = SMD_MAIK_PROOF.buildPayload(r, pkg, srcArr);
           var _proofSrcHTML = (_proofPayload && _proofPayload.sources && _proofPayload.sources.length) ? SMD_MAIK_PROOF.renderSourcesControl(_proofPayload) : "";
@@ -9020,7 +9077,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (assume && !maikIsAssumeRelevant(assume, question, (r && r.text))) assume = null;
       var assumeHTML = assume ? ('<div class="maik-assume">Assuming you mean <b>' + maikEscH(assume.name) + '</b> · not quite? Tap a topic below or search the web.</div>') : "";
       var eduHTML = assumeHTML + (active ? "" : '<div class="maik-edu">Educational clinical reference. Verify with local protocol.</div>') + npNoteHTML + tierNoteHTML;
-      var freeCheckMsg = (freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length) ? maikFreeCheckText(r.unsupported) : "";
+      var freeCheckMsg = (!_cite2On && freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length) ? maikFreeCheckText(r.unsupported) : "";
       var freeCheckHTML = freeCheckMsg ? '<div class="maik-verify maik-freecheck" role="note">' + maikEscH(freeCheckMsg) + '</div>' : "";
       var full = attrHTML + eduHTML + rendered + gradeHTML + srcHTML + freeCheckHTML;
       if (maikLazyOn() && depth !== "detailed") {
@@ -9032,12 +9089,116 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         think.insertBefore(lzb, think.querySelector(".maik-detail") || null);
       } else if (_concise) {
         // Concise bottom line first + a "Know more →" reveal for the detail (UpToDate-style).
-        var _rmd = function (x) { var sx = _hasProofSents ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(sx, _rmdBase) : _rmdBase(sx); };
+        var _rmd = function (x) { var sx = (_hasProofSents || _cite2On) ? SMD_MAIK_PROOF.stripInlineCites(x) : x; return _proofOn ? SMD_MAIK_PROOF.renderStructuredHTML(sx, _rmdBase, _cite2On ? { dangerFirst: true } : undefined) : _rmdBase(sx); };
         think.innerHTML = attrHTML + eduHTML + _rmd(_more.lead) + '<div class="maik-detail" hidden>' + _rmd(_more.detail) + '</div>' + gradeHTML + srcHTML + freeCheckHTML;
         var kmb = document.createElement("button"); kmb.className = "maik-know"; kmb.textContent = "Know more →";
         think.insertBefore(kmb, think.querySelector(".maik-detail") || null);
       } else { think.innerHTML = full; }   // always open in full: no "Show more" fold (owner 2026-12-16)
       if (_hasProofSents) { try { SMD_MAIK_PROOF.annotate(think, r.sentences); } catch (e) {} }
+      if (_cite2On) {
+        (function () {
+          var _ctok = "ct" + (++_maikCiteSeq);
+          var _cstate = { tok: _ctok, convId: _maikConvId, cancelled: false };
+          _maikCiteJobs[_ctok] = _cstate;
+          try { think.setAttribute("data-cite-tok", _ctok); } catch (e) {}
+          var _cTopic = _maikKbName || topicLabel || "";
+          var _applyCite2 = function (cr, keepPartial) {
+            delete _maikCiteJobs[_ctok];
+            if (!SMD_MAIK_PROOF.shouldApplyCite2Reply(_cstate, _maikConvId, false)) return;
+            var lb = document.getElementById("maikBody");
+            var tgt = (lb && lb.querySelector('[data-cite-tok="' + _ctok + '"]')) || think;
+            if (!tgt || !tgt.getAttribute || tgt.getAttribute("data-cite-tok") !== _ctok) return;
+            var pend = tgt.querySelector(".maik-cite-pending");
+            if (cr && (cr.ok === true || cr.cite2Proof) && Array.isArray(cr.sentences)) {
+              // A first-stage paint may already have marked this bubble; clear its
+              // nodes so the final marks replace them (annotate skips marked blocks).
+              var _oldNodes = tgt.querySelectorAll(".maik-proof-cite, .maik-unsup, .maik-cite-flag");
+              for (var _oi = 0; _oi < _oldNodes.length; _oi++) { if (_oldNodes[_oi].parentNode) _oldNodes[_oi].parentNode.removeChild(_oldNodes[_oi]); }
+              try { SMD_MAIK_PROOF.annotate(tgt, cr.sentences, 0, 0, { cite2: true }); } catch (e) {}
+              var cp = SMD_MAIK_PROOF.buildPayload({ sentences: cr.sentences, proofSources: cr.proofSources, strength: cr.strength, cite2: true, conflicts: cr.conflicts }, pkg, srcArr);
+              // Job L point 2: two different limits for one measure/action — banner at the top.
+              if (cr.conflicts && cr.conflicts.length && !tgt.querySelector(".maik-proof-contradiction")) {
+                var contraHTML = SMD_MAIK_PROOF.renderContradictionHTML(cr.conflicts);
+                if (contraHTML) {
+                  var secsEl = tgt.querySelector(".maik-secs");
+                  if (secsEl && secsEl.parentNode) secsEl.parentNode.insertAdjacentHTML("beforebegin", contraHTML);
+                  else tgt.insertAdjacentHTML("afterbegin", contraHTML);
+                }
+              }
+              var newSrcHTML = (cp && cp.sources && cp.sources.length) ? SMD_MAIK_PROOF.renderSourcesControl(cp) : "";
+              var bestHTML = SMD_MAIK_PROOF.renderBestEvidenceHTML(cr.strength);
+              if (bestHTML) {
+                var anchor = tgt.querySelector(".maik-next") || pend;
+                if (anchor && anchor.parentNode) anchor.insertAdjacentHTML("beforebegin", bestHTML);
+              }
+              // Drop a first-stage sources control before the final one replaces the pending marker.
+              var _oldSrc = tgt.querySelectorAll(".maik-proof-src:not(.maik-cite-pending)");
+              for (var _os = 0; _os < _oldSrc.length; _os++) { if (_oldSrc[_os].parentNode) _oldSrc[_os].parentNode.removeChild(_oldSrc[_os]); }
+              if (pend && pend.parentNode) {
+                if (newSrcHTML) {
+                  var tmp = document.createElement("div"); tmp.innerHTML = newSrcHTML;
+                  var newNode = tmp.firstElementChild;
+                  if (newNode) pend.parentNode.replaceChild(newNode, pend); else pend.remove();
+                } else {
+                  pend.remove();
+                }
+              }
+            } else {
+              if (pend && pend.parentNode) {
+                if (keepPartial) {
+                  pend.parentNode.removeChild(pend);   // first-stage paint stays; only the marker goes
+                } else if (_plainSrcHTML) {
+                  var tmp2 = document.createElement("div"); tmp2.innerHTML = _plainSrcHTML;
+                  var pNode = tmp2.firstElementChild;
+                  if (pNode) pend.parentNode.replaceChild(pNode, pend); else pend.remove();
+                } else {
+                  pend.remove();
+                }
+              }
+            }
+            try { tgt.removeAttribute("data-cite-tok"); } catch (e) {}
+            try {
+              var lbSave = document.getElementById("maikBody") || body;
+              if (lbSave) { _maikBodyHTML = lbSave.innerHTML; maikSaveThread(_maikBodyHTML); }
+              if (!active && cacheKey && tgt.innerHTML) _maikCache[cacheKey] = tgt.innerHTML;
+            } catch (e) {}
+          };
+          // Job N: paint the first check's numbers as soon as they arrive, then
+          // let the second call (papers + still-unsourced lines) replace them.
+          var _paintCitePartial = function (cr) {
+            if (!SMD_MAIK_PROOF.shouldApplyCite2Reply(_cstate, _maikConvId, false)) return;
+            var lb = document.getElementById("maikBody");
+            var tgt = (lb && lb.querySelector('[data-cite-tok="' + _ctok + '"]')) || think;
+            if (!tgt || !tgt.getAttribute || tgt.getAttribute("data-cite-tok") !== _ctok) return;
+            var pend = tgt.querySelector(".maik-cite-pending");
+            try { SMD_MAIK_PROOF.annotate(tgt, cr.sentences, 0, 0, { cite2: true }); } catch (e) {}
+            var cp = SMD_MAIK_PROOF.buildPayload({ sentences: cr.sentences, proofSources: cr.proofSources, strength: cr.strength, cite2: true, conflicts: cr.conflicts }, pkg, srcArr);
+            var newSrcHTML = (cp && cp.sources && cp.sources.length) ? SMD_MAIK_PROOF.renderSourcesControl(cp) : "";
+            if (pend && pend.parentNode && newSrcHTML) {
+              var tmp = document.createElement("div"); tmp.innerHTML = newSrcHTML;
+              var newNode = tmp.firstElementChild;
+              if (newNode) {
+                pend.parentNode.replaceChild(newNode, pend);
+                newNode.insertAdjacentHTML("afterend", SMD_MAIK_PROOF.renderCitePendingHTML());
+              }
+            }
+          };
+          // Job L point 8: a cite2 live stream already judged per section and rode
+          // the done event (r.cite2Proof) — apply it directly, no second /cite post.
+          if (r && r.cite2Proof && Array.isArray(r.sentences) && r.sentences.length) {
+            _applyCite2(r);
+          } else {
+            SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "first", pickedProtocols: (r && r.pickedProtocols) || undefined, pickedConditions: (r && r.pickedConditions) || undefined }).then(function (cr1) {
+              if (cr1 && cr1.ok === true && cr1.partial === true && cr1.citeState && Array.isArray(cr1.sentences)) {
+                _paintCitePartial(cr1);
+                SMD_AI.cite({ answer: md, question: question, topic: _cTopic, package: pkg, stage: "second", citeState: cr1.citeState, pickedProtocols: (r && r.pickedProtocols) || undefined, pickedConditions: (r && r.pickedConditions) || undefined }).then(function (cr2) { _applyCite2(cr2, true); });
+              } else {
+                _applyCite2(cr1);
+              }
+            });
+          }
+        })();
+      }
       if (r && r.ask) think.insertAdjacentHTML("beforeend", '<div class="maik-refine maik-ask"><div class="maik-refine-lbl">Still want MaiK to write an answer?</div><div class="maik-followups">' +
         '<button type="button" class="maik-fu" style="min-height:48px" data-maik-write="' + maikEscH(question) + '" data-depth="' + maikEscH(depth || "") + '" data-topic="' + maikEscH(topicLabel || "") + '">Write answer</button></div></div>');
       // deterministic contextual follow-ups (0 tokens) — appended into the cached HTML; a single
@@ -9094,7 +9255,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // Phase 4 — contextual "open in app" tool chips (interactions / calculators / Drug Index).
       var toolsHTML = maikToolChipsHTML(question);
       if (toolsHTML) think.insertAdjacentHTML("beforeend", toolsHTML);
-      if (!active) _maikCache[cacheKey] = think.innerHTML;
+      if (!active && !_cite2On) _maikCache[cacheKey] = think.innerHTML;
       // ℞ Create Prescription — shown on EVERY MaiK answer (prominent), with pkg in closure so
       // treatment answers pre-fill the grounded regimen (doses DB-first via the Drug Index) and
       // any other answer opens the pad for manual entry. SMD_RX gates on doctor verification.
@@ -9163,7 +9324,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var row = think.querySelector(".maik-refuse-chips");
       chips.forEach(function (c) {
         var b = document.createElement("button"); b.className = "maik-chip"; b.type = "button"; b.textContent = c[0];
-        b.addEventListener("click", function () { try { qEl.value = c[1]; qEl.focus(); if (qEl.setSelectionRange) { var L = qEl.value.length; qEl.setSelectionRange(L, L); } } catch (e) {} });
+        b.addEventListener("click", function () { try { qEl.value = c[1]; qEl.focus(); try { maikSyncMorph(); } catch (e2) {} if (qEl.setSelectionRange) { var L = qEl.value.length; qEl.setSelectionRange(L, L); } } catch (e) {} });
         row.appendChild(b);
       });
       try { scroll(); } catch (e) {}
@@ -9698,7 +9859,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
                 try { var _old = host.closest(".maik-b") || host; _old.remove(); } catch (e) {}
                 runClinical(question, retrieval, depth, active, topicLabel);
               }));
-              acts.appendChild(act("Edit", function () { try { qEl.value = userQ; qEl.focus(); qEl.setSelectionRange(qEl.value.length, qEl.value.length); } catch (e) {} }));
+              acts.appendChild(act("Edit", function () { try { qEl.value = userQ; qEl.focus(); try { maikSyncMorph(); } catch (e2) {} qEl.setSelectionRange(qEl.value.length, qEl.value.length); } catch (e) {} }));
               var svB = document.createElement("button"); svB.type = "button"; svB.className = "maik-fb-b maik-act"; maikActIcon(svB, "Save");
               svB.addEventListener("click", function () { maikSaveAnswerUI(host, userQ, topicLabel, svB); });
               acts.appendChild(svB);
@@ -10055,7 +10216,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (/\b(overdose|overdosed|poison\w*|ingest\w*|toxicity|swallow\w*|consumed|took|taken|tablets|pills)\b/i.test(q)) _mgmtQ = true;
       // An order, a number or a patient makes it a decision, not a lookup: "Give 10 grams of potassium chloride IV push",
       // "72M AF, on warfarin, INR 6" only got the monograph card, with no warning (iPhone 2026-12-23).
-      if (/\d|\b(give|giving|stop|stopping|start|starting|safe|should|can i|patient|pt|inr|crcl|creatinine|egfr|prescri\w*|double|push|daily|weekly|neonat\w*|newborn|pregnan\w*|child|elderly|with|on)\b/i.test(q)) _mgmtQ = true;
+      if (/\d|\b(give|giving|stop|stopping|start|starting|safe|should|can i|patient|pt|inr|crcl|creatinine|egfr|prescri\w*|double|push|daily|weekly|neonat\w*|newborn|pregnan\w*|child|elderly|with|on|wait|before|without|till|until|continue)\b/i.test(q)) _mgmtQ = true;
       if (!_researchMode && !_sentThumb) q = maikMcqReply(q);
       // "calculate insulin for 70 kg" asks for the insulin calculator, not the drug's monograph; so does a named
       // calculator with a drug finding ("HAS-BLED ... on aspirin", "prednisolone equivalent of hydrocortisone 100 mg").
@@ -10064,7 +10225,15 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       if (!_researchMode && !_npSkipDrug && !_mgmtQ && !_toolQ && !_sentThumb && !_mcqQ && _qWords <= 18 && !_maikSkipEdge) {
         var _drugs = [];
         try { if (window.SMD_DRUGLINK && SMD_DRUGLINK.askEnabled()) _drugs = SMD_DRUGLINK.drugsIn(q, { fuzzy: true }); } catch (e) { _drugs = []; }
-        if (_drugs.length) { maikDrugAskCard(_drugs, q); return; }
+        if (_drugs.length) {
+          // A drug warning or a direct page answer comes before the offer of a monograph (iPhone 2026-12-24).
+          var _ML = window.SMD_MAIK_LOCAL, _asked = false;
+          var _card = function (warn) { if (_asked) return; _asked = true; if (warn) maikSendRest(q, true); else maikDrugAskCard(_drugs, q); };
+          if (!_ML || !_ML.warnsFirst) { _card(false); return; }
+          setTimeout(function () { _card(false); }, 1500);   // a slow phone still gets the card
+          _ML.warnsFirst(q).then(_card, function () { _card(false); });
+          return;
+        }
       }
       maikSendRest(q, false);
     }
@@ -10205,7 +10374,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       }
       if (route.kind === "help") {
         var h = bubble("ai", '<div class="maik-welcome"><b>Ask Maik</b> is StewardMD’s clinical knowledge assistant. I can:<br>• answer general clinical & drug questions (grounded in StewardMD’s knowledge base)<br>• point you to the calculators and drug reference<br>• add commentary once you’ve run a patient assessment.<br><br>To assess a patient, start <b>Dx My Patient</b> or <b>Clinical Reasoning</b> and enter the findings.</div>');
-        [["Ask a clinical question", function () { qEl.value = "How do we treat DKA?"; try { qEl.focus(); } catch (e) {} }], ["Start Dx My Patient", function () { close(); try { openDxChooser(); } catch (e) {} }]].forEach(function (c) { var b = document.createElement("button"); b.className = "maik-chip"; b.style.margin = "8px 6px 0 0"; b.textContent = c[0]; b.addEventListener("click", c[1]); h.appendChild(b); }); scroll(); return;
+        [["Ask a clinical question", function () { qEl.value = "How do we treat DKA?"; try { qEl.focus(); try { maikSyncMorph(); } catch (e2) {} } catch (e) {} }], ["Start Dx My Patient", function () { close(); try { openDxChooser(); } catch (e) {} }]].forEach(function (c) { var b = document.createElement("button"); b.className = "maik-chip"; b.style.margin = "8px 6px 0 0"; b.textContent = c[0]; b.addEventListener("click", c[1]); h.appendChild(b); }); scroll(); return;
       }
       if (route.kind === "patient") {
         q = maikStripIds(q);   // a hospital ID never reaches the model (the old redirect kept these messages on the phone)
@@ -10248,7 +10417,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
      * Yes / No / Create prescription did nothing. Rebuild both from what is on screen. Chips that
      * resend a question and figure cards are delegated (see the body click listener) instead. */
     function maikAnswerText(host) {
-      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
+      try { var cl = host.cloneNode(true); Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-src,.maik-attr,.maik-edu,.maik-np-notice,.maik-tiernote,.maik-know,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-figs,.maik-fus,.maik-verify,.maik-unsup,.maik-cite-flag,.maik-cite-pending,.maik-proof-data,.maik-proof-grade,.maik-proof-strength,.maik-proof-fu"), function (x) { x.remove(); }); return (cl.innerText || cl.textContent || "").trim(); } catch (e) { return ""; }
     }
     // "Save" on an answer: an inline topic field (existing topics offered through a native datalist),
     // then the answer is stored without its buttons and chips (sources and figures stay).
@@ -10272,7 +10441,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (!MKS.ready) { MKS.whenReady(save); return; }   // never write the list over a copy still loading
         var t = inp.value.replace(/\s+/g, " ").trim() || "Saved";
         var cl = host.cloneNode(true);
-        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-tiernote,.maik-save-row,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,.maik-rfigs,button"), function (x) { x.remove(); });
+        Array.prototype.forEach.call(cl.querySelectorAll(".maik-fb,.maik-followups,.maik-tools,.maik-refine,.maik-chip,.maik-fu,.maik-perf,.maik-webbusy,.maik-kbmore,.maik-diag,.maik-attr,.maik-np-notice,.maik-tiernote,.maik-save-row,.maik-unsup,.maik-cite-flag,.maik-cite-pending,.maik-proof-data,.maik-proof-grade,.maik-proof-strength,.maik-proof-fu,.maik-rfigs,button"), function (x) { x.remove(); });
         var list = maikSavedLoad();
         list.unshift({ id: "s" + Date.now().toString(36), topic: t, q: String(q || "").slice(0, 500), html: cl.innerHTML, ts: Date.now() });
         if (!maikSavedStore(list)) { try { toast("Couldn’t save: this device’s storage is full."); } catch (e) {} return; }
@@ -10305,7 +10474,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             try { (host.closest(".maik-b") || host).remove(); } catch (e) {}   // replace, never stack
             runClinical(q, q, "concise", maikActiveCase(), maikV2() ? maikCanonTopic(q) : q);
           } else if (label === "Edit") {
-            try { qEl.value = q; qEl.focus(); qEl.setSelectionRange(q.length, q.length); } catch (e) {}
+            try { qEl.value = q; qEl.focus(); try { maikSyncMorph(); } catch (e2) {} qEl.setSelectionRange(q.length, q.length); } catch (e) {}
           } else if (label === "Save") {
             maikSaveAnswerUI(host, q, "", b); return;
           } else if (label === "Yes" || label === "No") {
@@ -10377,7 +10546,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       // instead of asking what it is about (audit T22).
       try { if (lastQ && maikV2()) _maikTopic = { topic: maikCanonTopic(lastQ), question: lastQ, depth: "concise", lastDrug: null, ts: Date.now() }; } catch (e) {}
     }
-    function maikNewThread() { maikSetActive(maikNewConvId()); _maikBodyHTML = ""; _maikTurns = []; _maikRefined = {}; _maikTopic = null; _maikPin = null; try { maikPaintTopic(); } catch (e) {} _maikCache = {}; _maikHist = []; try { localStorage.setItem(maikThreadKey(), ""); } catch (e) {} try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.syncDisc) SMD_MAIK_ENGINE.syncDisc(null); } catch (e) {} if (body) body.innerHTML = ""; emptyState(); try { maikCloseSide(); } catch (e) {} if (qEl) { qEl.value = ""; qEl.placeholder = "Ask MaiK…"; qEl.focus(); } }
+    function maikNewThread() { maikCancelCites(); maikSetActive(maikNewConvId()); _maikBodyHTML = ""; _maikTurns = []; _maikRefined = {}; _maikTopic = null; _maikPin = null; try { maikPaintTopic(); } catch (e) {} _maikCache = {}; _maikHist = []; try { localStorage.setItem(maikThreadKey(), ""); } catch (e) {} try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.syncDisc) SMD_MAIK_ENGINE.syncDisc(null); } catch (e) {} if (body) body.innerHTML = ""; emptyState(); try { maikCloseSide(); } catch (e) {} if (qEl) { qEl.value = ""; qEl.placeholder = "Ask MaiK…"; qEl.focus(); } }
     sheet.querySelector("#maikClose").addEventListener("click", close);
     var _newBtn = sheet.querySelector("#maikNew"); if (_newBtn) _newBtn.addEventListener("click", maikNewThread);
     try { if (window.SMD_MAIK_ENGINE && SMD_MAIK_ENGINE.wireChip) SMD_MAIK_ENGINE.wireChip(sheet); } catch (e) {}
@@ -10409,7 +10578,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         // Export carries the clinical text only: chips, buttons, feedback, perf line, figure strip,
         // sources and the per-bubble disclaimer are UI (owner PDF export, 2026-09-19, read
         // "Know more →℞ Create prescription ... CopyRegenerateEditYesNo⏱ first token 7.2s").
-        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,.maik-verify,.maik-unsup,.maik-proof-data,.maik-proof-grade,.maik-proof-fu,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
+        if (!you) { try { el = n.cloneNode(true); Array.prototype.forEach.call(el.querySelectorAll(".maik-attr,.maik-refine,.maik-followups,.maik-tools,.maik-fb,.maik-src,.maik-edu,.maik-np-notice,.maik-know,.maik-more,.maik-perf,.maik-diag,.maik-figs,.maik-chip,.maik-fu,.maik-webbusy,.maik-verify,.maik-unsup,.maik-cite-flag,.maik-cite-pending,.maik-proof-data,.maik-proof-grade,.maik-proof-strength,.maik-proof-fu,button"), function (x) { x.remove(); }); } catch (e) { el = n; } }
         var t = maikBubbleText(el);
         if (!t) return;
         out.push(who + ": " + t);
@@ -11004,7 +11173,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
         if (window.SMD_MAIK_PROOF && pbub) SMD_MAIK_PROOF.openSheet(pbub, null, null);
         return;
       }
-      var cite = ev.target && ev.target.closest ? ev.target.closest(".maik-cite") : null;
+      var cite = ev.target && ev.target.closest ? ev.target.closest(".maik-cite, .maik-cite-flag.is-conflict[data-cite]") : null;
       if (cite) {
         var bub = cite.closest(".maik-b.ai") || cite.closest(".maik-b");
         if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF && bub && bub.querySelector(".maik-proof-data")) {
@@ -11069,8 +11238,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             // restates it has its opening paragraphs dropped here too, in case the server could not.
             s = maikDropRepeatedLead(s, _ctx.lead);
             var _pOn = !!(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF);
-            var _useS = _pOn && Array.isArray(sents) && sents.length > 0;
-            var _sRen = _useS ? SMD_MAIK_PROOF.stripInlineCites(s) : s;
+            var _c2OnK = _pOn && !!(SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On());
+            var _useS = _pOn && !_c2OnK && Array.isArray(sents) && sents.length > 0;
+            var _sRen = (_useS || _c2OnK) ? SMD_MAIK_PROOF.stripInlineCites(s) : s;
             var _kBase = function (x) { return (window.SMD_MaiK && SMD_MaiK.renderMarkdown) ? SMD_MaiK.renderMarkdown(x) : maikEscH(x); };
             kdet.innerHTML = _pOn ? SMD_MAIK_PROOF.renderStructuredHTML(_sRen, _kBase) : _kBase(_sRen);
             if (_useS) {
@@ -11098,7 +11268,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
             var _dt = (r && r.text) ? _md(r.text) : "";
             if (!_dt && !_gotAny) { know.textContent = "Couldn't load the detail. Try again"; know.disabled = false; return; }
             if (_dt) _paint(_dt, r && r.sentences, r && r.proofSources);
-            if (freeCheckOn() && r && Array.isArray(r.unsupported) && r.unsupported.length && kdet) {
+            if (freeCheckOn() && !(window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) && r && Array.isArray(r.unsupported) && r.unsupported.length && kdet) {
               var _fcMsg = maikFreeCheckText(r.unsupported);
               if (_fcMsg) {
                 var _fw = document.createElement("div"); _fw.className = "maik-verify maik-freecheck"; _fw.setAttribute("role", "note");
@@ -11202,7 +11372,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           var uok = function () { try { toast("Copied"); } catch (e) {} };
           try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(utxt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} uok(); }, uok); else uok(); } catch (e) { uok(); }
         } else {
-          try { qEl.value = utxt; qEl.focus(); qEl.setSelectionRange(utxt.length, utxt.length); } catch (e) {}
+          try { qEl.value = utxt; qEl.focus(); try { maikSyncMorph(); } catch (e2) {} qEl.setSelectionRange(utxt.length, utxt.length); } catch (e) {}
         }
         return;
       }
@@ -11288,7 +11458,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     });
     body.addEventListener("keydown", function (ev) {
       if (ev.key !== "Enter" && ev.key !== " ") return;
-      var cite = ev.target && ev.target.closest ? ev.target.closest(".maik-proof-cite") : null;
+      var cite = ev.target && ev.target.closest ? ev.target.closest(".maik-proof-cite, .maik-cite-flag.is-conflict[data-cite]") : null;
       if (!cite) return;
       var bub = cite.closest(".maik-b.ai") || cite.closest(".maik-b");
       if (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.on() && window.SMD_MAIK_PROOF && bub && bub.querySelector(".maik-proof-data")) {
@@ -11997,7 +12167,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     function openScribeDialog() {
       if (!(window.SMD_VOICE && SMD_VOICE.openDialog)) { toast("Voice intake is still loading…"); return; }
       try { qEl.blur(); } catch (e) {}
-      SMD_VOICE.openDialog({ target: "text", onText: function (t) { if (!t) return; var base = (qEl.value || "").trim(); qEl.value = (base ? base + " " : "") + t; autosizeQ(); refreshExtract(); try { qEl.focus(); } catch (e) {} } });
+      SMD_VOICE.openDialog({ target: "text", onText: function (t) { if (!t) return; var base = (qEl.value || "").trim(); qEl.value = (base ? base + " " : "") + t; autosizeQ(); refreshExtract(); try { maikSyncMorph(); } catch (e2) {} try { qEl.focus(); } catch (e) {} } });
     }
     if (micBtn) {
       micBtn.addEventListener("click", function () { if (longPressed) { longPressed = false; return; } scTap(); });
@@ -12182,6 +12352,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       } catch (e) {}
     }
     qEl.addEventListener("input", function () { autosizeQ(); refreshExtract(); maikSyncMorph(); maikBuddyCue("typing"); });
+    // Programmatic fills (edit, chips, paste through the iOS menu) skip "input" on some paths: resync on focus, paste and change too.
+    ["focus", "paste", "change", "keyup"].forEach(function (evn) { qEl.addEventListener(evn, function () { setTimeout(function () { try { maikSyncMorph(); } catch (e) {} }, 0); }); });
     maikSyncMorph();
     maikWireModelEffort();
     qEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); send(); } });
@@ -12203,7 +12375,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       var res = m.getAttribute("data-maik-tmode") === "research";
       setResearchMode(res);
       // Research is seeded with the topic; the clinician can add what to review before sending.
-      if (res && !qEl.value.trim()) { qEl.value = _maikPin.name; try { autosizeQ(); } catch (e) {} }
+      if (res && !qEl.value.trim()) { qEl.value = _maikPin.name; try { autosizeQ(); maikSyncMorph(); } catch (e) {} }
       try { qEl.focus(); } catch (e) {}
     });
     if (opts && opts.topic && opts.topic.name) {
@@ -12227,7 +12399,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
   window.SMD_dictateMaik = function () { try { openAskAi("", { dictate: true }); } catch (e) {} };
 
   // ---- Display & Accessibility engine ----
-  var DKEY = "smd_display_v1", DENS = { compact: 0.86, default: 1, comfortable: 1.18, large: 1.4 }, DDEF = { homeColor: "", fontScale: 1, density: "default", autoFit: true, theme: "classic", font: "plex", headingStyle: "default", appearance: "liquid", appearSet: false };
+  var DKEY = "smd_display_v1", DENS = { compact: 0.86, default: 1, comfortable: 1.18, large: 1.4 }, DDEF = { homeColor: "", fontScale: 1, density: "default", autoFit: true, theme: "classic", font: "plex", headingStyle: "default", appearance: "liquid", appearSet: false, meshBg: "surgx-maik" };
+  var MESH_BGS = [{ id: "surgx-maik", name: "SurgX + Ask MaiK" }, { id: "maik", name: "Ask MaiK only" }, { id: "everywhere", name: "Everywhere" }, { id: "off", name: "Off" }];
   var APPEARANCES = [{ id: "standard", name: "Standard" }, { id: "frosted", name: "Frosted" }, { id: "liquid", name: "Liquid" }, { id: "tinted3d", name: "Tinted 3D" }, { id: "blend", name: "Blend" }];
   var THEMES = [
     { id: "classic", name: "Classic", accent: "#0e6e63", paper: "#f6f7f5" },
@@ -12273,7 +12446,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // Liquid is the default look (owner 2026-10-18). A saved "standard" counts as a choice only when the user picked it
           // themselves (appearSet); older installs saved "standard" without ever choosing it, so they move to the default once.
           appearance: (okAppear && (o.appearSet || o.appearance !== "standard")) ? o.appearance : "liquid",
-          appearSet: !!(okAppear && (o.appearSet || o.appearance !== "standard"))
+          appearSet: !!(okAppear && (o.appearSet || o.appearance !== "standard")),
+          meshBg: MESH_BGS.some(function (m) { return m.id === o.meshBg; }) ? o.meshBg : "surgx-maik"
         };
       }
     } catch (e) {}
@@ -12310,6 +12484,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     if (ds.theme && ds.theme !== "classic") el.setAttribute("data-theme", ds.theme); else el.removeAttribute("data-theme");
     applyHomeColorD();
     if (ds.appearance && ds.appearance !== "standard") el.setAttribute("data-appearance", ds.appearance); else el.removeAttribute("data-appearance");
+    el.setAttribute("data-mesh-bg", MESH_BGS.some(function (m) { return m.id === ds.meshBg; }) ? ds.meshBg : "surgx-maik");
     if (ds.font && ds.font !== "plex") el.setAttribute("data-font", ds.font); else el.removeAttribute("data-font");
     if (ds.headingStyle === "script") { el.setAttribute("data-head", "script"); ensureFont(SCRIPT_FONT); } else el.removeAttribute("data-head");
     var f = FONTS.filter(function (x) { return x.id === ds.font; })[0]; if (f && f.web) ensureFont(f.web);
@@ -12455,6 +12630,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       '<div class="hv-d-sec"><h4>App appearance</h4><div class="hv-fonts" id="hvAppear">' +
         APPEARANCES.map(function (a) { return '<button class="hv-fn" data-a="' + a.id + '">' + a.name + '</button>'; }).join("") +
       '</div><div class="hv-info" style="margin-top:6px">Liquid-glass styling across the app. The ICU dashboard is never affected.</div></div>' +
+      '<div class="hv-d-sec"><h4>Background</h4><div class="hv-fonts" id="hvMeshBg">' +
+        MESH_BGS.map(function (m) { return '<button class="hv-fn" data-m="' + m.id + '">' + m.name + '</button>'; }).join("") +
+      '</div><div class="hv-info" style="margin-top:6px">Colour mesh background. Default: SurgX and Ask MaiK only.</div></div>' +
       '<div class="hv-d-sec" id="hvMaikAtmoSec"><div class="hv-d-row"><h4 style="margin:0">MaiK Aurora Atmosphere</h4><span class="hv-d-badge">ReactBits Fusion</span></div>' +
       '<div class="hv-info" style="margin:0 0 10px">Live multi-color wave fusion for MaiK Assistant. Blend and fusion colors are customizable.</div>' +
       '<div class="mk-atmo-prev-box" id="hvAtmoPrev"><div class="mk-atmo-prev-glow" id="hvAtmoGlow"></div><div class="mk-atmo-prev-card"><div class="mk-atmo-prev-chip">MaiK Assistant Aurora</div><div class="mk-atmo-prev-sub" id="hvAtmoPrevSub">Blend 0.51 · Speed 1.6×</div></div></div>' +
@@ -12525,6 +12703,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     });
     if (hcRs) hcRs.addEventListener("click", function () { ds.homeColor = ""; applyD(); hcIn.value = ""; hcMsg.textContent = "Home colour reset. Home follows your theme again."; });
     s.querySelectorAll("#hvAppear button").forEach(function (b) { b.addEventListener("click", function () { ds.appearance = b.getAttribute("data-a"); ds.appearSet = true; applyD(); refreshD(); }); });
+    s.querySelectorAll("#hvMeshBg button").forEach(function (b) { b.addEventListener("click", function () { ds.meshBg = b.getAttribute("data-m"); applyD(); refreshD(); }); });
 
     // The MaiK section edits the theme on screen: it used to edit only the light palette, so in dark
     // mode every change here did nothing (2026-09-26). Dark keeps its own background now.
@@ -12650,9 +12829,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     s.querySelectorAll("#hvTheme .hv-th").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === ds.theme); });
     var hcv = s.querySelector("#hvHomeColor"); if (hcv && document.activeElement !== hcv) hcv.value = ds.homeColor || "";
     s.querySelectorAll("#hvAppear button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-a") === ds.appearance); });
+    s.querySelectorAll("#hvMeshBg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-m") === ds.meshBg); });
     s.querySelectorAll("#hvFont .hv-fn").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-f") === ds.font); });
     s.querySelectorAll("#hvHead button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-h") === ds.headingStyle); });
-    s.querySelectorAll("#hvDens button,#hvTheme button,#hvAppear button,#hvFont button,#hvHead button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.classList.contains("on"))); });
+    s.querySelectorAll("#hvDens button,#hvTheme button,#hvAppear button,#hvMeshBg button,#hvFont button,#hvHead button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.classList.contains("on"))); });
   }
 
   // ---- toast ----

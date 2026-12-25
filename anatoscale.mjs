@@ -1,0 +1,3768 @@
+/* AnatoScale: multi-scale 3D anatomy and molecular viewer for RadioAnatome.
+   Supports Whole Body (with 201 named muscles via _MID), Regional Organs (FMA linked),
+   and Molecular Structures (drug pockets, multi-subunit, dual-state, mitochondria, nucleosome).
+   Pure parser and validation helpers are exported at module scope for Node unit tests. */
+
+import * as THREE from "./vendor/three/three.module.min.js";
+import { OrbitControls } from "./vendor/three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "./vendor/three/addons/environments/RoomEnvironment.js";
+
+const CREDIT_ANATOMY = "BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Japan";
+const CREDIT_MOLECULES = "Molecular coordinate sets built from wwPDB entries (CC0), cited per structure.";
+const ATLAS_MEDIA_DEFAULT = "https://media.stewardmd.in/atlas";
+const CACHE_NAME = "anatoscale-v1";
+const MANIFEST_URL = "/atlas/anatoscale/manifest.json";
+
+const PART_LABELS = {
+  skin: "Skin surface",
+  skeleton: "Skeleton",
+  brain: "Brain",
+  heart: "Heart",
+  lungs: "Lungs",
+  liver: "Liver",
+  gallbladder: "Gallbladder",
+  stomach: "Stomach",
+  pancreas: "Pancreas",
+  duodenum: "Duodenum",
+  smallint: "Small intestine",
+  colon: "Colon",
+  spleen: "Spleen",
+  kidneys: "Kidneys",
+  bladder: "Urinary bladder",
+  aorta: "Aorta",
+  ivc: "Inferior vena cava",
+  svc: "Superior vena cava",
+  portal: "Portal vein",
+  muscle: "Skeletal muscle shell",
+  fat: "Adipose tissue",
+  vertebrae: "Vertebrae",
+  teeth: "Teeth",
+  ureters: "Ureters",
+  adrenals: "Adrenal glands",
+  nasalcart: "Nasal cartilage",
+  artbranch: "Systemic arteries",
+  veinbranch: "Systemic veins",
+  pulmart: "Pulmonary arteries",
+  pulmvein: "Pulmonary veins",
+  hair: "Scalp hair",
+  brows: "Eyebrows",
+  muscles: "Named skeletal muscles",
+  parietal: "Parietal lobe",
+  frontal: "Frontal lobe",
+  temporal: "Temporal lobe",
+  occipital: "Occipital lobe",
+  insula: "Insula",
+  eyes: "Eyes",
+  pituitary: "Pituitary gland",
+  thalamus: "Thalamus",
+  hypothalamus: "Hypothalamus",
+  pineal: "Pineal gland",
+  choroid: "Choroid plexus",
+  vision: "Visual pathway",
+  ventricles: "Ventricular system",
+  callosum: "Corpus callosum",
+  fornix: "Fornix",
+  midbrain: "Midbrain",
+  pons: "Pons",
+  medulla: "Medulla oblongata",
+  cerebellum: "Cerebellum",
+  motor: "Motor cortex",
+  sensory: "Somatosensory cortex",
+  hippocampus: "Hippocampus",
+  cingulate: "Cingulate gyrus",
+  basal: "Basal ganglia",
+  amygdala: "Amygdala",
+  cord: "Spinal cord",
+  skull: "Skull",
+  ra: "Right atrium",
+  la: "Left atrium",
+  rv: "Right ventricle",
+  lv: "Left ventricle",
+  coronaryArteries: "Coronary arteries",
+  cardiacVeins: "Cardiac veins",
+  pulmonaryArtery: "Pulmonary artery",
+  pulmonaryVeins: "Pulmonary veins",
+  tricuspid: "Tricuspid valve",
+  mitral: "Mitral valve",
+  pulmonary: "Pulmonary valve",
+  papillary: "Papillary muscles",
+  diaphragm: "Diaphragm",
+  larynx: "Larynx",
+  pulmonaryArteries: "Pulmonary arteries",
+  rul: "Right upper lobe",
+  rml: "Right middle lobe",
+  rll: "Right lower lobe",
+  lul: "Left upper lobe",
+  lll: "Left lower lobe",
+  trachea: "Trachea",
+  bronchi: "Main bronchi",
+  sternum: "Sternum",
+  ribs: "Ribs",
+  gutVeins: "Portal venous system",
+  hepaticArtery: "Hepatic artery",
+  rightLobe: "Right lobe of liver",
+  leftLobe: "Left lobe of liver",
+  veins: "Portal and mesenteric veins",
+  appendix: "Appendix",
+  rectum: "Rectum",
+  esophagus: "Esophagus",
+  jejunum: "Jejunum",
+  ileum: "Ileum"
+};
+
+const WHOLE_TO_ORGAN = {
+  brain: "brain",
+  heart: "heart",
+  lungs: "lungs",
+  liver: "liver",
+  gallbladder: "liver",
+  stomach: "gut",
+  pancreas: "organ",
+  duodenum: "gut",
+  smallint: "gut",
+  colon: "gut",
+  spleen: "organ",
+  kidneys: "organ",
+  aorta: "heart",
+  ivc: "heart",
+  portal: "liver"
+};
+
+const SUBUNIT_INFO = [
+  { key: "alpha1C", label: "Cav1.2 alpha-1C (Chain K)", tint: [0.55, 0.72, 0.80], summary: "Pore-forming transmembrane subunit that conducts calcium ions in response to depolarization." },
+  { key: "beta3", label: "Beta-3 subunit (Chain C)", tint: [0.64, 0.62, 0.76], summary: "Intracellular auxiliary subunit that regulates channel trafficking and gating kinetics." },
+  { key: "alpha2delta1", label: "Alpha-2-delta-1 (Chain D)", tint: [0.26, 0.80, 0.71], summary: "Extracellular binding target of gabapentin and pregabalin." }
+];
+
+const MITO_INFO = {
+  c1: { label: "Complex I (NADH dehydrogenase)", tint: [0.36, 0.72, 0.76], summary: "Oxidizes NADH and pumps protons across the inner mitochondrial membrane as part of the respirasome." },
+  c3: { label: "Complex III (Cytochrome bc1)", tint: [0.76, 0.56, 0.42], summary: "Transfers electrons from ubiquinol to cytochrome c and contributes to the proton gradient." },
+  c4: { label: "Complex IV (Cytochrome c oxidase)", tint: [0.52, 0.68, 0.84], summary: "Reduces molecular oxygen to water using electrons delivered by cytochrome c." },
+  cytc: { label: "Cytochrome c", tint: [0.88, 0.42, 0.42], summary: "Mobile heme protein shuttling electrons from complex III to complex IV in the intermembrane space." },
+  c2: { label: "Complex II (Succinate dehydrogenase)", tint: [0.74, 0.72, 0.40], summary: "Links the citric acid cycle directly to the quinone pool without pumping protons." },
+  rotor: { label: "ATP Synthase c-ring rotor", tint: [0.38, 0.78, 0.62], summary: "Membrane-embedded ring turned by proton flow to drive conformational ATP synthesis." },
+  f1: { label: "ATP Synthase F1 catalytic head", tint: [0.70, 0.64, 0.82], summary: "Converts ADP and inorganic phosphate into ATP inside the mitochondrial matrix." },
+  stator: { label: "ATP Synthase peripheral stator", tint: [0.58, 0.66, 0.72], summary: "Holds the F1 catalytic domain stationary against the spinning central stalk." }
+};
+
+const NUCLEO_INFO = {
+  h3: { label: "Histone H3", color: 0x4E89AE, summary: "Core histone dimer partner of H4; N-terminal tail lysines are key sites for methylation and acetylation." },
+  h4: { label: "Histone H4", color: 0x52B788, summary: "Pairs with H3 to form the central tetramer anchoring wrapped DNA." },
+  h2a: { label: "Histone H2A", color: 0xD4A373, summary: "Forms H2A-H2B dimers flanking the H3-H4 tetramer at the DNA entry and exit." },
+  h2b: { label: "Histone H2B", color: 0xC97B84, summary: "Stabilizes the outer turns of nucleosomal DNA and participates in chromatin remodeling." },
+  tails: { label: "Histone tails", color: 0x42CDB5, summary: "Disordered N- and C-terminal tails extending outside the core where epigenetic marks are written." },
+  dna: { label: "DNA double helix", color: 0x9BB1BC, summary: "147 base pairs wrapped about 1.65 left-handed superhelical turns around the histone octamer." }
+};
+
+const CHAIN_PALETTE = [
+  [0.36, 0.56, 0.72],
+  [0.52, 0.44, 0.68],
+  [0.32, 0.62, 0.58],
+  [0.64, 0.52, 0.40],
+  [0.42, 0.52, 0.74],
+  [0.60, 0.42, 0.50]
+];
+
+const ANATOMY_COLORS = {
+  // Whole body & shared organs
+  skeleton: 0xECE4D2,
+  vertebrae: 0xE5DCC7,
+  teeth: 0xF5F1E6,
+  skull: 0xBFD7F2,
+  sternum: 0xC8DCF2,
+  ribs: 0xC8DCF2,
+  brain: 0xE0A99B,
+  heart: 0xCC3B4A,
+  lungs: 0xD97B8A,
+  liver: 0x9C4332,
+  gallbladder: 0x45A86E,
+  stomach: 0xD97D5E,
+  pancreas: 0xE0B05C,
+  duodenum: 0xCE8968,
+  smallint: 0xC98472,
+  colon: 0xB8735E,
+  appendix: 0xBF6E62,
+  rectum: 0xAA6A5A,
+  esophagus: 0xC97A73,
+  jejunum: 0xCD8772,
+  ileum: 0xC47C68,
+  spleen: 0x8A4362,
+  kidneys: 0xA84B47,
+  adrenals: 0xE0B24C,
+  ureters: 0xDEC87A,
+  bladder: 0xD48F5E,
+  aorta: 0xE53949,
+  ivc: 0x3F82D6,
+  svc: 0x3F82D6,
+  portal: 0x6273CE,
+  artbranch: 0xE04152,
+  veinbranch: 0x3C82D8,
+  pulmart: 0x4F90DC,
+  pulmvein: 0xDC5566,
+  hair: 0x3D3028,
+  brows: 0x3D3028,
+  nasalcart: 0xB2D0DA,
+  // Heart dissection
+  ra: 0xB8465A,
+  la: 0xCF4654,
+  rv: 0xA63547,
+  lv: 0xC93444,
+  coronaryArteries: 0xFF4757,
+  cardiacVeins: 0x4B9BFF,
+  pulmonaryArtery: 0x478CE0,
+  pulmonaryArteries: 0x478CE0,
+  pulmonaryVeins: 0xE35262,
+  tricuspid: 0xF0E6D2,
+  mitral: 0xF0E6D2,
+  pulmonary: 0xE6DAC4,
+  papillary: 0xA83E4C,
+  // Brain dissection (jewel-muted cortical stain palette)
+  frontal: 0x5B8CE8,
+  parietal: 0x4BE3A0,
+  temporal: 0xF5A65B,
+  occipital: 0xA78BFA,
+  insula: 0xF472B6,
+  cingulate: 0x60A5FA,
+  motor: 0xFF6B6B,
+  sensory: 0x38BDF8,
+  hippocampus: 0xFBBF24,
+  amygdala: 0xFB7185,
+  thalamus: 0x34D399,
+  hypothalamus: 0xF97316,
+  basal: 0xC084FC,
+  callosum: 0xF2DC9B,
+  fornix: 0xFDE68A,
+  ventricles: 0x38BDF8,
+  choroid: 0xF472B6,
+  pituitary: 0xFB923C,
+  pineal: 0xFACC15,
+  midbrain: 0x6FB2C8,
+  pons: 0x5E9BB8,
+  medulla: 0x4D85A3,
+  cerebellum: 0xE07892,
+  vision: 0x52E0C4,
+  eyes: 0xE6EEF5,
+  cord: 0x8EB8CC,
+  // Lungs dissection
+  rul: 0xDE7A8B,
+  rml: 0xE3947E,
+  rll: 0xC9647A,
+  lul: 0xD97D9B,
+  lll: 0xBF6888,
+  trachea: 0xB8D0DC,
+  bronchi: 0xA4C4D4,
+  larynx: 0xC2D7E2,
+  diaphragm: 0xB35D59,
+  // Liver / GI
+  rightLobe: 0xA64433,
+  leftLobe: 0xB8523E,
+  hepaticArtery: 0xEE4252,
+  gutVeins: 0x5C78CF,
+  veins: 0x4C80D4
+};
+
+const SCALE_LABELS = {
+  whole: { label: "~1.7 m", width: 52 },
+  brain: { label: "~15 cm", width: 58 },
+  heart: { label: "~12 cm", width: 54 },
+  lungs: { label: "~22 cm", width: 60 },
+  liver: { label: "~18 cm", width: 56 },
+  gut: { label: "~30 cm", width: 54 },
+  organ: { label: "~20 cm", width: 56 },
+  mito: { label: "50 nm", width: 62 },
+  "nucleosome-1kx5": { label: "10 nm", width: 58 },
+  defaultMol: { label: "12 nm", width: 56 }
+};
+
+// Continuous micro-to-macro stops ordered 10 nm -> 1.7 m for μM·Atlas scrubber.
+const UM_SCALE_STOPS = [
+  { scale: "10 nm", title: "Chromatin (Nucleosome)", mode: "molecule", id: "nucleosome-1kx5" },
+  { scale: "12 nm", title: "HMG-CoA reductase + Atorvastatin", mode: "molecule", id: "statin" },
+  { scale: "12 nm", title: "CaV1.2 + Amlodipine", mode: "molecule", id: "amlodipine" },
+  { scale: "50 nm", title: "Mitochondrial OXPHOS", mode: "molecule", id: "mito" },
+  { scale: "12 cm", title: "Heart (Lead II ECG)", mode: "organ", id: "heart" },
+  { scale: "15 cm", title: "Brain & Cortical Lobes", mode: "organ", id: "brain" },
+  { scale: "18 cm", title: "Liver & Portal Tree", mode: "organ", id: "liver" },
+  { scale: "22 cm", title: "Lungs & Airway", mode: "organ", id: "lungs" },
+  { scale: "1.7 m", title: "Whole Body", mode: "whole", id: "body" }
+];
+
+// Guided micro-to-macro story chains for μM·Atlas one-rhythm playback.
+const UM_CHAINS = [
+  {
+    id: "statin",
+    label: "Statin",
+    steps: [
+      { mode: "whole", id: "body", scale: "1.7 m", title: "Whole body circulation" },
+      { mode: "organ", id: "liver", scale: "18 cm", title: "Liver metabolism" },
+      { mode: "molecule", id: "statin", scale: "12 nm", title: "Atorvastatin at HMG-CoA" },
+      { mode: "molecule", id: "mito", scale: "50 nm", title: "Mitochondrial OXPHOS" }
+    ]
+  },
+  {
+    id: "cardiac",
+    label: "Cardiac",
+    steps: [
+      { mode: "whole", id: "body", scale: "1.7 m", title: "Whole body vessels" },
+      { mode: "organ", id: "heart", scale: "12 cm", title: "Beating heart + Lead II" },
+      { mode: "molecule", id: "amlodipine", scale: "12 nm", title: "Amlodipine at CaV1.2" },
+      { mode: "molecule", id: "lisinopril", scale: "12 nm", title: "Lisinopril at ACE" }
+    ]
+  },
+  {
+    id: "airway",
+    label: "Airway",
+    steps: [
+      { mode: "whole", id: "body", scale: "1.7 m", title: "Whole body torso" },
+      { mode: "organ", id: "lungs", scale: "22 cm", title: "Breathing lungs" },
+      { mode: "molecule", id: "albuterol", scale: "12 nm", title: "Albuterol at beta-2 receptor" }
+    ]
+  },
+  {
+    id: "brain",
+    label: "Brain",
+    steps: [
+      { mode: "whole", id: "body", scale: "1.7 m", title: "Whole body nervous system" },
+      { mode: "organ", id: "brain", scale: "15 cm", title: "Cortical lobes + deep nuclei" },
+      { mode: "molecule", id: "sertraline", scale: "12 nm", title: "Sertraline at SERT" },
+      { mode: "molecule", id: "nucleosome-1kx5", scale: "10 nm", title: "Chromatin (147 bp DNA)" }
+    ]
+  }
+];
+
+function colorHexForKey(key, fallbackHex) {
+  if (ANATOMY_COLORS[key] !== undefined) return ANATOMY_COLORS[key];
+  return fallbackHex !== undefined ? fallbackHex : 0xB8C7D6;
+}
+
+function cssHex(num) {
+  return "#" + (num >>> 0).toString(16).padStart(6, "0");
+}
+
+function createFresnelMaterial(rimColorHex, baseAlpha, edgeAlpha, power) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uRimColor: { value: new THREE.Color(rimColorHex) },
+      uBaseAlpha: { value: baseAlpha },
+      uEdgeAlpha: { value: edgeAlpha },
+      uPower: { value: power }
+    },
+    vertexShader: [
+      "varying vec3 vNormalW;",
+      "varying vec3 vViewDir;",
+      "void main() {",
+      "  vec4 wp = modelMatrix * vec4(position, 1.0);",
+      "  vNormalW = normalize(mat3(modelMatrix) * normal);",
+      "  vViewDir = normalize(cameraPosition - wp.xyz);",
+      "  gl_Position = projectionMatrix * viewMatrix * wp;",
+      "}"
+    ].join("\n"),
+    fragmentShader: [
+      "uniform vec3 uRimColor;",
+      "uniform float uBaseAlpha;",
+      "uniform float uEdgeAlpha;",
+      "uniform float uPower;",
+      "varying vec3 vNormalW;",
+      "varying vec3 vViewDir;",
+      "void main() {",
+      "  float ndv = abs(dot(normalize(vNormalW), normalize(vViewDir)));",
+      "  float fres = pow(1.0 - ndv, uPower);",
+      "  float alpha = mix(uBaseAlpha, uEdgeAlpha, fres);",
+      "  vec3 col = uRimColor * (0.42 + 0.95 * fres);",
+      "  gl_FragColor = vec4(col, alpha);",
+      "}"
+    ].join("\n"),
+    transparent: true,
+    depthWrite: false,
+    side: THREE.FrontSide
+  });
+}
+
+function createBackdropDome() {
+  const geom = new THREE.SphereGeometry(900, 32, 20);
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: {
+      uTop: { value: new THREE.Color(0x0D1A2B) },
+      uHorizon: { value: new THREE.Color(0x08101C) },
+      uBottom: { value: new THREE.Color(0x03050A) }
+    },
+    vertexShader: [
+      "varying vec3 vDir;",
+      "void main() {",
+      "  vDir = normalize(position);",
+      "  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);",
+      "}"
+    ].join("\n"),
+    fragmentShader: [
+      "uniform vec3 uTop;",
+      "uniform vec3 uHorizon;",
+      "uniform vec3 uBottom;",
+      "varying vec3 vDir;",
+      "void main() {",
+      "  float y = vDir.y;",
+      "  vec3 col = y > 0.0 ? mix(uHorizon, uTop, pow(y, 0.7)) : mix(uHorizon, uBottom, pow(-y, 0.65));",
+      "  gl_FragColor = vec4(col, 1.0);",
+      "}"
+    ].join("\n")
+  });
+  return new THREE.Mesh(geom, mat);
+}
+
+// Lead II ECG sample (-0.3 .. 1.0) over normalized beat phase p in [0, 1).
+function ecgSample(p) {
+  const gauss = (x, mu, sig) => Math.exp(-0.5 * Math.pow((x - mu) / sig, 2));
+  return (
+    0.16 * gauss(p, 0.16, 0.025) - // P wave
+    0.12 * gauss(p, 0.285, 0.008) + // Q dip
+    1.00 * gauss(p, 0.305, 0.010) - // R spike
+    0.24 * gauss(p, 0.328, 0.009) + // S dip
+    0.28 * gauss(p, 0.56, 0.042) // T wave
+  );
+}
+
+const ELEMENT_COLORS = {
+  C: 0x7A8B94,
+  N: 0x4F8EF7,
+  O: 0xE05D5D,
+  S: 0xE3C15A,
+  P: 0xE88F4A,
+  F: 0x67C97B,
+  CL: 0x5CD67A,
+  Cl: 0x5CD67A,
+  BR: 0xA6624A,
+  Br: 0xA6624A,
+  I: 0x9C6ADE,
+  ZN: 0x8BA0B2,
+  Zn: 0x8BA0B2,
+  CA: 0x59D185,
+  Ca: 0x59D185,
+  NA: 0x7A7CF0,
+  Na: 0x7A7CF0,
+  FE: 0xD47B46,
+  Fe: 0xD47B46,
+  MG: 0x58B872,
+  Mg: 0x58B872
+};
+
+const PRIMARY_LIGAND_KEYS = new Set(["drug", "lis", "met", "statin", "t4", "metIn", "metOut"]);
+const COMPARE_LIGAND_KEYS = new Set(["aa", "heme", "t3", "coq", "fmn", "nadph", "fol", "sero", "hmg", "coa", "nadp", "na", "vitk"]);
+
+const LIGAND_LABELS = {
+  drug: "Bound drug",
+  lis: "Lisinopril",
+  met: "Metformin",
+  statin: "Atorvastatin",
+  t4: "Levothyroxine (T4)",
+  metIn: "Metformin (cell-open)",
+  metOut: "Metformin (blood-open)",
+  aa: "Arachidonic acid",
+  heme: "Heme cofactor",
+  t3: "Triiodothyronine (T3)",
+  coq: "Coenzyme Q10",
+  fmn: "FMN cofactor",
+  nadph: "NADPH",
+  fol: "Folate",
+  sero: "Serotonin",
+  hmg: "HMG substrate",
+  coa: "Coenzyme A",
+  nadp: "NADP+",
+  na: "Noradrenaline",
+  vitk: "Vitamin K1 adduct"
+};
+
+const TYPE_COMP_COUNT = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT2: 4, MAT3: 9, MAT4: 16 };
+const COMP_BYTE_SIZE = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 };
+
+/* ---------- Pure helpers exported for Node unit tests ---------- */
+
+export function parseNodeName(name) {
+  const raw = String(name || "");
+  const parts = raw.split("|");
+  const key = parts[0] || raw;
+  const side = parts.length >= 2 && (parts[1] === "L" || parts[1] === "R" || parts[1] === "M") ? parts[1] : "";
+  const fma = parts.length >= 3 ? parts[2] : "";
+  const baseLabel = PART_LABELS[key] || String(key || "Structure")
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/[-_]+/g, " ")
+    .replace(/^./, (c) => c.toUpperCase());
+  const label = side === "L" && !/^left /i.test(baseLabel)
+    ? "Left " + baseLabel.charAt(0).toLowerCase() + baseLabel.slice(1)
+    : side === "R" && !/^right /i.test(baseLabel)
+      ? "Right " + baseLabel.charAt(0).toLowerCase() + baseLabel.slice(1)
+      : baseLabel;
+  return { name: raw, key, side, fma, label };
+}
+
+function readAccessor(gltf, binView, accessorIdx) {
+  const acc = gltf.accessors[accessorIdx];
+  if (!acc) throw new Error("Missing GLB accessor " + accessorIdx);
+  const bv = gltf.bufferViews[acc.bufferView];
+  if (!bv) throw new Error("Missing GLB bufferView " + acc.bufferView);
+  const compCount = TYPE_COMP_COUNT[acc.type];
+  const compBytes = COMP_BYTE_SIZE[acc.componentType];
+  if (!compCount || !compBytes) {
+    throw new Error("Unsupported GLB accessor format " + acc.type + "/" + acc.componentType);
+  }
+  const elemBytes = compCount * compBytes;
+  const stride = bv.byteStride && bv.byteStride > 0 ? bv.byteStride : elemBytes;
+  const baseOffset = (bv.byteOffset || 0) + (acc.byteOffset || 0);
+  const totalLen = acc.count * compCount;
+
+  let out;
+  if (acc.componentType === 5126) out = new Float32Array(totalLen);
+  else if (acc.componentType === 5125) out = new Uint32Array(totalLen);
+  else if (acc.componentType === 5123) out = new Uint16Array(totalLen);
+  else if (acc.componentType === 5121) out = new Uint8Array(totalLen);
+  else if (acc.componentType === 5122) out = new Int16Array(totalLen);
+  else out = new Int8Array(totalLen);
+
+  // Tightly packed fast copy when little-endian stride matches element bytes.
+  const canFastCopy = stride === elemBytes && ((binView.byteOffset + baseOffset) % compBytes === 0);
+  if (canFastCopy) {
+    if (acc.componentType === 5126) return new Float32Array(binView.buffer, binView.byteOffset + baseOffset, totalLen).slice();
+    if (acc.componentType === 5125) return new Uint32Array(binView.buffer, binView.byteOffset + baseOffset, totalLen).slice();
+    if (acc.componentType === 5123) return new Uint16Array(binView.buffer, binView.byteOffset + baseOffset, totalLen).slice();
+    if (acc.componentType === 5121) return new Uint8Array(binView.buffer, binView.byteOffset + baseOffset, totalLen).slice();
+    if (acc.componentType === 5122) return new Int16Array(binView.buffer, binView.byteOffset + baseOffset, totalLen).slice();
+    return new Int8Array(binView.buffer, binView.byteOffset + baseOffset, totalLen).slice();
+  }
+
+  // Strided or unaligned read using DataView.
+  for (let i = 0; i < acc.count; i++) {
+    const rowOff = baseOffset + i * stride;
+    for (let c = 0; c < compCount; c++) {
+      const off = rowOff + c * compBytes;
+      const dst = i * compCount + c;
+      if (acc.componentType === 5126) out[dst] = binView.getFloat32(off, true);
+      else if (acc.componentType === 5125) out[dst] = binView.getUint32(off, true);
+      else if (acc.componentType === 5123) out[dst] = binView.getUint16(off, true);
+      else if (acc.componentType === 5121) out[dst] = binView.getUint8(off);
+      else if (acc.componentType === 5122) out[dst] = binView.getInt16(off, true);
+      else out[dst] = binView.getInt8(off);
+    }
+  }
+  return out;
+}
+
+function nodeLocalMatrix(node) {
+  const m = new THREE.Matrix4();
+  if (Array.isArray(node.matrix) && node.matrix.length === 16) {
+    m.fromArray(node.matrix);
+    return m;
+  }
+  const t = Array.isArray(node.translation) ? node.translation : [0, 0, 0];
+  const r = Array.isArray(node.rotation) ? node.rotation : [0, 0, 0, 1];
+  const s = Array.isArray(node.scale) ? node.scale : [1, 1, 1];
+  m.compose(
+    new THREE.Vector3(t[0], t[1], t[2]),
+    new THREE.Quaternion(r[0], r[1], r[2], r[3]),
+    new THREE.Vector3(s[0], s[1], s[2])
+  );
+  return m;
+}
+
+export function parseGlb(input) {
+  const bytes = input instanceof Uint8Array
+    ? input
+    : input instanceof ArrayBuffer
+      ? new Uint8Array(input)
+      : new Uint8Array(input.buffer, input.byteOffset || 0, input.byteLength);
+
+  if (bytes.byteLength < 20) throw new Error("GLB buffer too short");
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const magic = dv.getUint32(0, true);
+  if (magic !== 0x46546C67) throw new Error("Invalid GLB magic header");
+
+  const totalLen = dv.getUint32(8, true);
+  let offset = 12;
+  let gltf = null;
+  let binSlice = null;
+
+  while (offset + 8 <= Math.min(totalLen, bytes.byteLength)) {
+    const chunkLen = dv.getUint32(offset, true);
+    const chunkType = dv.getUint32(offset + 4, true);
+    const start = offset + 8;
+    const end = start + chunkLen;
+    if (chunkType === 0x4E4F534A) {
+      const txt = new TextDecoder("utf-8").decode(bytes.subarray(start, end));
+      gltf = JSON.parse(txt);
+    } else if (chunkType === 0x004E4942) {
+      binSlice = new DataView(bytes.buffer, bytes.byteOffset + start, chunkLen);
+    }
+    offset = end;
+  }
+
+  if (!gltf || !binSlice) throw new Error("GLB missing JSON or BIN chunk");
+
+  const rawNodes = gltf.nodes || [];
+  const rawMeshes = gltf.meshes || [];
+  const outNodes = [];
+
+  function walk(nodeIdx, parentMat) {
+    const node = rawNodes[nodeIdx];
+    if (!node) return;
+    const local = nodeLocalMatrix(node);
+    const world = new THREE.Matrix4().multiplyMatrices(parentMat, local);
+    if (node.mesh !== undefined && rawMeshes[node.mesh]) {
+      const info = parseNodeName(node.name || rawMeshes[node.mesh].name || ("part_" + nodeIdx));
+      for (const prim of rawMeshes[node.mesh].primitives || []) {
+        const attrs = prim.attributes || {};
+        if (attrs.POSITION === undefined) continue;
+        const positions = readAccessor(gltf, binSlice, attrs.POSITION);
+        const colors = attrs.COLOR_0 !== undefined ? readAccessor(gltf, binSlice, attrs.COLOR_0) : null;
+        const mid = attrs._MID !== undefined ? readAccessor(gltf, binSlice, attrs._MID) : null;
+        const indices = prim.indices !== undefined ? readAccessor(gltf, binSlice, prim.indices) : null;
+        const colorComp = attrs.COLOR_0 !== undefined && gltf.accessors[attrs.COLOR_0].type === "VEC4" ? 4 : 3;
+        outNodes.push({
+          name: info.name,
+          key: info.key,
+          side: info.side,
+          fma: info.fma,
+          label: info.label,
+          positions,
+          colors,
+          colorComp,
+          mid,
+          indices,
+          matrix: world.toArray()
+        });
+      }
+    }
+    if (Array.isArray(node.children)) {
+      for (const childIdx of node.children) walk(childIdx, world);
+    }
+  }
+
+  const scene = (gltf.scenes && gltf.scenes[gltf.scene || 0]) || { nodes: rawNodes.map((_, i) => i) };
+  const identity = new THREE.Matrix4();
+  for (const rootIdx of scene.nodes || []) walk(rootIdx, identity);
+
+  return { nodes: outNodes, nodeCount: outNodes.length };
+}
+
+function decodeBase64Bytes(b64) {
+  if (typeof Buffer !== "undefined") {
+    const buf = Buffer.from(b64, "base64");
+    return new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength).slice();
+  }
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+export function decodeMolMesh(meshDict, tintOverride) {
+  if (!meshDict || !meshDict.pos || !meshDict.idx) {
+    throw new Error("Invalid molecule mesh dictionary");
+  }
+  const n = meshDict.n;
+  const posBytes = decodeBase64Bytes(meshDict.pos);
+  const posView = new DataView(posBytes.buffer, posBytes.byteOffset, posBytes.byteLength);
+  const positions = new Float32Array(n * 3);
+  for (let i = 0; i < n * 3; i++) {
+    positions[i] = posView.getInt16(i * 2, true) / 100.0;
+  }
+
+  const idxBytes = decodeBase64Bytes(meshDict.idx);
+  const idxView = new DataView(idxBytes.buffer, idxBytes.byteOffset, idxBytes.byteLength);
+  let indices;
+  if (meshDict.i32) {
+    const count = Math.floor(idxBytes.byteLength / 4);
+    indices = new Uint32Array(count);
+    for (let i = 0; i < count; i++) indices[i] = idxView.getUint32(i * 4, true);
+  } else {
+    const count = Math.floor(idxBytes.byteLength / 2);
+    indices = new Uint16Array(count);
+    for (let i = 0; i < count; i++) indices[i] = idxView.getUint16(i * 2, true);
+  }
+
+  const ao = meshDict.ao ? decodeBase64Bytes(meshDict.ao) : null;
+  const sh = meshDict.sh ? decodeBase64Bytes(meshDict.sh) : null;
+  const ch = meshDict.ch ? decodeBase64Bytes(meshDict.ch) : null;
+
+  const colors = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const base = tintOverride || CHAIN_PALETTE[(ch ? ch[i] : 0) % CHAIN_PALETTE.length];
+    const aoRaw = ao ? ao[i] / 255.0 : 0.88;
+    const aoVal = Math.pow(aoRaw, 1.45);
+    const shVal = sh ? sh[i] / 255.0 : 0.67;
+    const shade = (0.24 + 0.82 * aoVal) * (0.80 + 0.30 * shVal);
+    colors[i * 3] = Math.min(1, base[0] * shade);
+    colors[i * 3 + 1] = Math.min(1, base[1] * shade);
+    colors[i * 3 + 2] = Math.min(1, base[2] * shade);
+  }
+
+  return {
+    n,
+    triCount: Math.floor(indices.length / 3),
+    positions,
+    indices,
+    colors
+  };
+}
+
+export function mitoOffsetFor(key) {
+  if (key === "c1" || key === "c3" || key === "c4") return [-16, 0, 0];
+  if (key === "cytc") return [-13.15, -6.2, -2.23];
+  if (key === "c2") return [8, 0, 0];
+  if (key === "rotor" || key === "f1" || key === "stator") return [22, 0, 0];
+  return [0, 0, 0];
+}
+
+export function buildSearchIndex(manifest) {
+  const hits = [];
+  if (!manifest) return hits;
+
+  for (const o of manifest.organs || []) {
+    hits.push({
+      kind: "Organ",
+      title: o.title,
+      subtitle: o.subtitle || "Regional dissection",
+      search: (o.title + " " + o.id + " " + (o.subtitle || "")).toLowerCase(),
+      action: { type: "organ", organId: o.id }
+    });
+    const seenKeys = new Set();
+    for (const p of o.parts || []) {
+      const dedup = p.key + "|" + p.side;
+      if (seenKeys.has(dedup)) continue;
+      seenKeys.add(dedup);
+      hits.push({
+        kind: "Part",
+        title: p.label,
+        subtitle: o.title + (p.fma ? " / " + p.fma : ""),
+        search: (p.label + " " + p.key + " " + (p.fma || "") + " " + o.title).toLowerCase(),
+        action: { type: "organPart", organId: o.id, key: p.key, side: p.side, fma: p.fma }
+      });
+    }
+  }
+
+  for (const m of manifest.molecules || []) {
+    hits.push({
+      kind: m.variant === "mito" || m.variant === "nucleosome" ? "Organelle" : "Molecule",
+      title: m.title,
+      subtitle: m.target + " / " + m.drugClass,
+      search: (m.title + " " + m.id + " " + m.target + " " + m.drugClass + " " + m.category + " " + m.source).toLowerCase(),
+      action: { type: "molecule", molId: m.id }
+    });
+  }
+
+  const muscles = manifest.muscleNames || [];
+  for (let i = 0; i < muscles.length; i++) {
+    const name = muscles[i];
+    hits.push({
+      kind: "Muscle",
+      title: name,
+      subtitle: "Whole body skeletal muscle #" + (i + 1),
+      search: (name + " muscle").toLowerCase(),
+      action: { type: "muscle", mid: i, name }
+    });
+  }
+
+  return hits;
+}
+
+export function validateManifest(manifest) {
+  const errs = [];
+  if (!manifest || typeof manifest !== "object") {
+    errs.push("manifest is not an object");
+    return errs;
+  }
+  if (manifest.version !== 1) errs.push("unsupported manifest version");
+  if (!manifest.credits || manifest.credits.anatomy !== CREDIT_ANATOMY) {
+    errs.push("missing verbatim anatomy credit");
+  }
+  if (!Array.isArray(manifest.muscleNames) || manifest.muscleNames.length !== 201) {
+    errs.push("muscleNames must contain 201 entries");
+  }
+  if (!Array.isArray(manifest.wholeBody) || manifest.wholeBody.length !== 5) {
+    errs.push("wholeBody must contain 5 entries");
+  }
+  if (!Array.isArray(manifest.organs) || manifest.organs.length !== 6) {
+    errs.push("organs must contain 6 entries");
+  }
+  if (!Array.isArray(manifest.molecules) || manifest.molecules.length !== 16) {
+    errs.push("molecules must contain 16 entries");
+  }
+  return errs;
+}
+
+/* ---------- Browser runtime ---------- */
+
+function createRuntime() {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const ICO = {
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.2" r="0.8" fill="currentColor" stroke="none"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    labels: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l11-7z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>'
+  };
+
+  function initialTheme() {
+    try {
+      const q = window.location.search.match(/[?&]astheme=(light|dark)/);
+      if (q) return q[1];
+      const saved = window.localStorage.getItem("smd_anatoscale_theme");
+      if (saved === "light" || saved === "dark") return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
+    } catch (e) {}
+    return "light";
+  }
+
+  const state = {
+    open: false,
+    theme: initialTheme(),
+    mode: "whole", // "whole" | "organ" | "molecule"
+    organId: "heart",
+    molId: "statin",
+    molCategory: "All",
+    molCut: true,
+    molCompare: false,
+    molMembrane: true,
+    molGprot: true,
+    molDocked: true,
+    octState: "outward", // "outward" | "inward"
+    layers: {
+      organs: true,
+      skeleton: true,
+      vessels: true,
+      muscles: false,
+      extra: true,
+      skin: true
+    },
+    organFadeShell: true,
+    colorByRegion: true,
+    laterality: "all", // "all" | "L" | "R"
+    isolatedKey: null,
+    selected: null,
+    sheetOpen: false,
+    sheetFull: false,
+    showLabels: true,
+    playing: true,
+    explode: 0, // 0..1
+    heartBpm: 70,
+    umActive: false,
+    umChainId: "statin",
+    umStepIdx: 0,
+    umPlaying: false,
+    umSpeed: 1,
+    umElapsed: 0,
+    umScaleIdx: UM_SCALE_STOPS.length - 1,
+    loadedWhole: {},
+    loadedOrgans: {},
+    loadedMols: {},
+    nucleoVis: { h3: true, h4: true, h2a: true, h2b: true, tails: true, dna: true },
+    loadingMsg: "",
+    errorCount: 0,
+    lastOpener: null
+  };
+
+  let manifest = null;
+  let searchIndex = [];
+  let rootEl = null;
+  let stageEl = null;
+  let canvasEl = null;
+  let labelsEl = null;
+  let labSvgEl = null;
+  let scalebarEl = null;
+  let ecgWrapEl = null;
+  let ecgCanvasEl = null;
+  let ecgBpmEl = null;
+  let telemetryEl = null;
+  let railTitleEl = null;
+  let railSubEl = null;
+  let railBodyEl = null;
+  let statusEl = null;
+  let stripEl = null;
+  let toolbarEl = null;
+  let umHudEl = null;
+  let umProgressFillEl = null;
+  let sheetEl = null;
+  let sheetTitleEl = null;
+  let sheetSubEl = null;
+  let sheetBodyEl = null;
+  let srLiveEl = null;
+  let searchModalEl = null;
+  let searchInputEl = null;
+  let searchResultsEl = null;
+  let infoModalEl = null;
+  let infoBodyEl = null;
+
+  let renderer = null;
+  let scene = null;
+  let camera = null;
+  let controls = null;
+  let contentGroup = null;
+  let backdropMesh = null;
+  let hemiLight = null;
+  let keyLight = null;
+  let rimLight = null;
+  let fillLight = null;
+  let envRT = null;
+  let resizeObs = null;
+  let rafId = 0;
+  let needsRender = true;
+  let glide = null;
+  let activeMeshes = [];
+  let primaryLigandGroups = [];
+  let labelAnchors = []; // { key, side, label, dotColor, pos: Vector3, el: HTMLElement }
+  let explodeCenter = new THREE.Vector3();
+  let muscleMesh = null;
+  let muscleBaseColors = null;
+  let selectedMuscleMid = -1;
+  let activeDisposables = [];
+  let loadToken = 0;
+  let simTime = 0;
+  let lastFrameMs = 0;
+  let dockAnim = 1; // 1 = docked, 0 = undocked
+  let ecgHistory = new Float32Array(120);
+  let ecgCursor = 0;
+
+  function reducedMotion() {
+    try {
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) { return false; }
+  }
+
+  function enabled() {
+    try {
+      const q = window.location.search.match(/[?&]anatoscale=([^&]+)/);
+      if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
+      return window.localStorage.getItem("smd_anatoscale") !== "0";
+    } catch (e) { return true; }
+  }
+
+  function mediaBase() {
+    const b = window.SMD_ATLAS_MEDIA;
+    if (b === "" || b === false) return "";
+    return String(b || ATLAS_MEDIA_DEFAULT).replace(/\/+$/, "");
+  }
+
+  function mediaUrl(u) {
+    const base = mediaBase();
+    const s = String(u || "");
+    if (!base || s.indexOf("/atlas/") !== 0) return s;
+    return base + s.slice("/atlas".length);
+  }
+
+  function announce(msg) {
+    if (srLiveEl) {
+      srLiveEl.textContent = "";
+      setTimeout(() => { if (srLiveEl) srLiveEl.textContent = msg; }, 20);
+    }
+  }
+
+  function plural(n, word) {
+    return n + " " + (n === 1 ? word : word + "s");
+  }
+
+  let lastRetryFn = null;
+
+  function setStatus(msg, opts) {
+    if (!statusEl) return;
+    const isErr = opts && opts.error;
+    const pct = opts && typeof opts.progress === "number" ? opts.progress : null;
+    if (!msg) {
+      statusEl.hidden = true;
+      statusEl.classList.remove("is-error");
+      statusEl.innerHTML = "";
+      state.loadingMsg = "";
+      lastRetryFn = null;
+      return;
+    }
+    state.loadingMsg = msg;
+    lastRetryFn = (opts && typeof opts.onRetry === "function") ? opts.onRetry : null;
+    statusEl.hidden = false;
+    statusEl.classList.toggle("is-error", !!isErr);
+    let html = "<div>" + esc(msg) + "</div>";
+    if (pct !== null && !isErr) {
+      const w = Math.max(0, Math.min(100, Math.round(pct * 100)));
+      html += '<div class="as-progress-track"><span class="as-progress-fill" style="width:' + w + '%"></span></div>';
+    } else if (isErr && lastRetryFn) {
+      html += '<button type="button" class="as-status-retry" data-status-retry="1">Retry</button>';
+    }
+    statusEl.innerHTML = html;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  async function fetchJsonWithFallback(relUrl) {
+    const urls = [];
+    const mUrl = mediaUrl(relUrl);
+    if (mUrl && mUrl !== relUrl) urls.push(mUrl);
+    urls.push(relUrl);
+    let lastErr = null;
+    for (const u of urls) {
+      try {
+        const res = await fetch(u, { credentials: "omit" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    throw lastErr || new Error("Failed to load " + relUrl);
+  }
+
+  async function decompressIfGz(buf) {
+    const u8 = new Uint8Array(buf);
+    if (u8.length >= 2 && u8[0] === 0x1f && u8[1] === 0x8b) {
+      if (typeof DecompressionStream !== "undefined") {
+        const ds = new DecompressionStream("gzip");
+        const stream = new Blob([u8]).stream().pipeThrough(ds);
+        const ab = await new Response(stream).arrayBuffer();
+        return new Uint8Array(ab);
+      }
+      throw new Error("DecompressionStream unavailable on this device");
+    }
+    return u8;
+  }
+
+  async function fetchPackBytes(entry, onProgress) {
+    const urls = [];
+    const mUrl = mediaUrl(entry.url);
+    if (mUrl && mUrl !== entry.url) urls.push(mUrl);
+    urls.push(entry.url);
+
+    const cacheHelper = window.SMD_THOREX_MODEL_CACHE;
+    let lastErr = null;
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      for (const u of urls) {
+        try {
+          let rawBuf;
+          if (cacheHelper && typeof cacheHelper.loadModelBytes === "function") {
+            rawBuf = await cacheHelper.loadModelBytes(u, { cacheName: CACHE_NAME, onProgress });
+          } else {
+            const res = await fetch(u);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            rawBuf = await res.arrayBuffer();
+            if (onProgress) onProgress(1);
+          }
+          const decomp = await decompressIfGz(rawBuf);
+          if (entry.rawBytes && decomp.byteLength !== entry.rawBytes) {
+            if (cacheHelper && typeof cacheHelper.clearModels === "function") {
+              await cacheHelper.clearModels({ cacheName: CACHE_NAME });
+            }
+            throw new Error("Size mismatch for " + entry.id + ": got " + decomp.byteLength + ", expected " + entry.rawBytes);
+          }
+          return decomp;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+    }
+    throw lastErr || new Error("Unable to fetch " + entry.id);
+  }
+
+  async function ensureManifest() {
+    if (manifest) return manifest;
+    manifest = await fetchJsonWithFallback(MANIFEST_URL);
+    searchIndex = buildSearchIndex(manifest);
+    return manifest;
+  }
+
+  function clearSceneGroup() {
+    cancelGlide();
+    while (contentGroup.children.length > 0) {
+      contentGroup.remove(contentGroup.children[0]);
+    }
+    for (const d of activeDisposables) {
+      try { if (d && typeof d.dispose === "function") d.dispose(); } catch (e) {}
+    }
+    activeDisposables = [];
+    activeMeshes = [];
+    primaryLigandGroups = [];
+    labelAnchors = [];
+    explodeCenter.set(0, 0, 0);
+    if (labelsEl) labelsEl.innerHTML = "";
+    if (labSvgEl) labSvgEl.innerHTML = "";
+    muscleMesh = null;
+    muscleBaseColors = null;
+    selectedMuscleMid = -1;
+  }
+
+  function makeGeometryFromGlbNode(node) {
+    const geom = new THREE.BufferGeometry();
+    // Clone typed arrays so applyMatrix4 never mutates cached node geometry across reloads.
+    const posCopy = new Float32Array(node.positions);
+    geom.setAttribute("position", new THREE.BufferAttribute(posCopy, 3));
+    if (node.indices) {
+      geom.setIndex(new THREE.BufferAttribute(node.indices.slice(), 1));
+    }
+    if (node.colors) {
+      const nVerts = posCopy.length / 3;
+      const rgb = new Float32Array(nVerts * 3);
+      const stride = node.colorComp || 4;
+      for (let i = 0; i < nVerts; i++) {
+        rgb[i * 3] = Math.min(1, Math.max(0, node.colors[i * stride]));
+        rgb[i * 3 + 1] = Math.min(1, Math.max(0, node.colors[i * stride + 1]));
+        rgb[i * 3 + 2] = Math.min(1, Math.max(0, node.colors[i * stride + 2]));
+      }
+      geom.setAttribute("color", new THREE.BufferAttribute(rgb, 3));
+    } else {
+      const nVerts = posCopy.length / 3;
+      const rgb = new Float32Array(nVerts * 3);
+      rgb.fill(0.72);
+      geom.setAttribute("color", new THREE.BufferAttribute(rgb, 3));
+    }
+    if (node.mid) {
+      geom.setAttribute("_mid", new THREE.BufferAttribute(new Float32Array(node.mid), 1));
+    }
+    geom.applyMatrix4(new THREE.Matrix4().fromArray(node.matrix));
+    geom.computeVertexNormals();
+    geom.computeBoundingBox();
+    geom.computeBoundingSphere();
+    return geom;
+  }
+
+  function cancelGlide() {
+    glide = null;
+  }
+
+  function frameCameraToBox(box, dirVec, instant) {
+    if (!box || box.isEmpty()) return;
+    const center = new THREE.Vector3();
+    const size = new THREE.Vector3();
+    box.getCenter(center);
+    box.getSize(size);
+    const aspect = Math.max(0.35, camera.aspect || 1);
+    const vFov = THREE.MathUtils.degToRad(camera.fov);
+    const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+    const phoneSheetOpen = window.innerWidth < 768 && state.sheetOpen;
+    const isMobile = window.innerWidth < 768;
+    const desktopRail = window.innerWidth >= 768;
+    const usableHFrac = phoneSheetOpen ? 0.50 : (state.mode === "whole" && isMobile ? 0.66 : 0.78);
+    const usableWFrac = desktopRail ? 0.62 : 0.80;
+    const distV = (Math.max(size.y, 0.5) / (2 * Math.tan(vFov / 2))) / usableHFrac;
+    const distH = (Math.max(size.x, 0.5) / (2 * Math.tan(hFov / 2))) / usableWFrac;
+    const distZ = Math.max(size.z, 0.5) * 0.9;
+    const dist = Math.max(distV, distH, distZ) * (state.mode === "whole" && isMobile ? 1.14 : 1.08);
+    const dir = (dirVec || new THREE.Vector3(0.32, 0.16, 1)).clone().normalize();
+    const toTarget = center.clone();
+    if (phoneSheetOpen) {
+      toTarget.y -= size.y * 0.24;
+    } else if (state.mode === "whole" && isMobile) {
+      // Lift whole body slightly so ankles/feet stay clear of the floating bottom dock.
+      toTarget.y -= size.y * 0.045;
+    }
+    if (desktopRail) {
+      // Shift target slightly left in camera space so the specimen centers between the left rail and right edge.
+      const camRight = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize();
+      toTarget.addScaledVector(camRight, -size.x * 0.14);
+    }
+    const toPos = toTarget.clone().addScaledVector(dir, dist);
+
+    camera.near = Math.max(0.05, dist / 200);
+    camera.far = Math.max(500, dist * 20);
+    camera.updateProjectionMatrix();
+
+    if (instant || reducedMotion()) {
+      cancelGlide();
+      camera.position.copy(toPos);
+      controls.target.copy(toTarget);
+      // Guided μM·Atlas auto-play timer (pauses on user touch/drag via canvas pointerdown)
+    if (state.umActive && state.umPlaying && !state.loadingMsg) {
+      const stepDur = 4.2 / Math.max(0.5, state.umSpeed);
+      state.umElapsed += dt;
+      if (umProgressFillEl) {
+        umProgressFillEl.style.width = Math.min(100, Math.round((state.umElapsed / stepDur) * 100)) + "%";
+      }
+      if (state.umElapsed >= stepDur) {
+        const chain = currentUmChain();
+        state.umStepIdx = (state.umStepIdx + 1) % chain.steps.length;
+        state.umElapsed = 0;
+        applyUmStep(chain.steps[state.umStepIdx], true);
+      }
+    }
+
+    controls.update();
+      needsRender = true;
+      return;
+    }
+
+    glide = {
+      start: performance.now(),
+      dur: 320,
+      fromPos: camera.position.clone(),
+      toPos,
+      fromTarget: controls.target.clone(),
+      toTarget
+    };
+    needsRender = true;
+  }
+
+  function visibleBox() {
+    const box = new THREE.Box3();
+    let hasAny = false;
+    for (const m of activeMeshes) {
+      if (!m.visible) continue;
+      if (m.userData && (m.userData.key === "skin" || m.userData.key === "fat")) continue;
+      const b = new THREE.Box3().setFromObject(m);
+      if (!b.isEmpty()) {
+        box.union(b);
+        hasAny = true;
+      }
+    }
+    if (!hasAny) box.setFromObject(contentGroup);
+    return box;
+  }
+
+  function focusSelected(instant) {
+    if (state.mode === "molecule") {
+      const mData = state.loadedMols[state.molId];
+      if (mData && mData.marks && mData.marks.site) {
+        const s = mData.marks.site;
+        const center = new THREE.Vector3(s[0], s[1], s[2]);
+        const box = new THREE.Box3().setFromCenterAndSize(center, new THREE.Vector3(2.8, 2.8, 2.8));
+        frameCameraToBox(box, new THREE.Vector3(0.35, 0.25, 1), instant);
+        announce("Focused on binding site");
+        return;
+      }
+      if (mData && mData.marks && mData.marks.siteIn && state.octState === "inward") {
+        const s = mData.marks.siteIn;
+        frameCameraToBox(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(s[0], s[1], s[2]), new THREE.Vector3(2.6, 2.6, 2.6)), new THREE.Vector3(0.35, 0.25, 1), instant);
+        return;
+      }
+      if (mData && mData.marks && mData.marks.siteOut && state.octState === "outward") {
+        const s = mData.marks.siteOut;
+        frameCameraToBox(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(s[0], s[1], s[2]), new THREE.Vector3(2.6, 2.6, 2.6)), new THREE.Vector3(0.35, 0.25, 1), instant);
+        return;
+      }
+    }
+    if (!state.selected || !state.selected.key) {
+      frameCameraToBox(visibleBox(), new THREE.Vector3(0.28, 0.14, 1), instant);
+      return;
+    }
+    const box = new THREE.Box3();
+    for (const m of activeMeshes) {
+      if (m.visible && m.userData.key === state.selected.key && (!state.selected.side || !m.userData.side || m.userData.side === state.selected.side)) {
+        box.union(new THREE.Box3().setFromObject(m));
+      }
+    }
+    if (!box.isEmpty()) frameCameraToBox(box, new THREE.Vector3(0.32, 0.15, 1), instant);
+  }
+
+  function applyColorModeToMesh(mesh) {
+    const ud = mesh.userData || {};
+    if (!ud.origColors || !ud.regionColors) return;
+    const colAttr = mesh.geometry && mesh.geometry.getAttribute("color");
+    if (!colAttr) return;
+    const src = state.colorByRegion ? ud.regionColors : ud.origColors;
+    colAttr.array.set(src);
+    colAttr.needsUpdate = true;
+  }
+
+  function applyExplode() {
+    const amt = Math.max(0, Math.min(1, state.explode || 0));
+    if (!activeMeshes.length) return;
+    const b = new THREE.Box3();
+    let has = false;
+    for (const m of activeMeshes) {
+      if (m.userData && m.userData.restBox && !m.userData.restBox.isEmpty() && m.userData.key !== "skin") {
+        b.union(m.userData.restBox);
+        has = true;
+      }
+    }
+    const sz = new THREE.Vector3(10, 10, 10);
+    if (has) b.getSize(sz);
+    const radiusScale = Math.max(sz.x, sz.y, sz.z, 1) * 0.48 * amt;
+
+    for (const m of activeMeshes) {
+      const ud = m.userData || {};
+      if (!ud.restPos || !ud.restCenter) continue;
+      if (amt <= 0.001 || ud.packId === "muscles" || ud.key === "skin" || ud.key === "hair" || ud.key === "brows") {
+        m.position.copy(ud.restPos);
+        continue;
+      }
+      const dir = new THREE.Vector3().subVectors(ud.restCenter, explodeCenter);
+      const len = dir.length();
+      if (len < 0.001) {
+        m.position.copy(ud.restPos);
+        continue;
+      }
+      dir.normalize();
+      m.position.copy(ud.restPos).addScaledVector(dir, radiusScale * (0.45 + 0.55 * Math.min(1.3, len / Math.max(sz.length() * 0.25, 1))));
+    }
+    needsRender = true;
+  }
+
+  function applyWholeBodyVisibility() {
+    if (state.mode !== "whole") return;
+    const isIso = !!state.isolatedKey;
+    for (const m of activeMeshes) {
+      const ud = m.userData || {};
+      const grp = ud.packId;
+      let vis = true;
+      if (grp === "body") {
+        if (ud.key === "skin") vis = state.layers.skin;
+        else if (ud.key === "fat") vis = false;
+        else if (ud.key === "muscle") vis = false;
+        else if (ud.key === "skeleton") vis = state.layers.skeleton;
+        else vis = state.layers.organs;
+      } else if (grp === "body_extra") {
+        vis = state.layers.extra;
+      } else if (grp === "vessels") {
+        vis = state.layers.vessels;
+      } else if (grp === "muscles") {
+        vis = state.layers.muscles;
+      } else if (grp === "hair") {
+        vis = state.layers.skin;
+      }
+      if (isIso && grp !== "muscles") {
+        vis = ud.key === state.isolatedKey;
+      }
+      m.visible = vis;
+
+      if (ud.key === "skin" && ud.fresnelMat) {
+        m.material = ud.fresnelMat;
+        continue;
+      }
+      if (ud.stdMat && m.material !== ud.stdMat) m.material = ud.stdMat;
+      applyColorModeToMesh(m);
+      const mat = m.material;
+      if (!mat) continue;
+      if (state.selected && state.selected.type === "part" && ud.key === state.selected.key) {
+        mat.emissive.setHex(0x134C43);
+        mat.emissiveIntensity = 0.85;
+        mat.transparent = false;
+        mat.opacity = 1;
+        mat.depthWrite = true;
+      } else if (state.selected && state.selected.type === "part" && ud.key !== "skeleton" && ud.key !== "muscles") {
+        mat.emissive.setHex(0x000000);
+        mat.emissiveIntensity = 0;
+        mat.transparent = true;
+        mat.opacity = 0.28;
+        mat.depthWrite = false;
+      } else {
+        mat.emissive.setHex(0x000000);
+        mat.emissiveIntensity = 0;
+        mat.transparent = false;
+        mat.opacity = 1;
+        mat.depthWrite = true;
+      }
+      mat.needsUpdate = true;
+    }
+    applyExplode();
+    needsRender = true;
+  }
+
+  function applyOrganStyles() {
+    if (state.mode !== "organ") return;
+    const isSel = state.selected && state.selected.type === "part";
+    const shellKeys = new Set(["skull", "ribs", "sternum", "diaphragm"]);
+    for (const m of activeMeshes) {
+      const ud = m.userData || {};
+      const sideOk = state.laterality === "all" || !ud.side || ud.side === "M" || ud.side === state.laterality;
+      const isoOk = !state.isolatedKey || ud.key === state.isolatedKey;
+      m.visible = sideOk && isoOk;
+      if (!m.visible) continue;
+      const isMatch = isSel && ud.key === state.selected.key && (!state.selected.side || !ud.side || ud.side === state.selected.side);
+      const isShell = shellKeys.has(ud.key);
+
+      if (state.organFadeShell && isShell && !isMatch && !isSel && ud.fresnelMat) {
+        m.material = ud.fresnelMat;
+        continue;
+      }
+      if (ud.stdMat && m.material !== ud.stdMat) m.material = ud.stdMat;
+      applyColorModeToMesh(m);
+      const mat = m.material;
+      if (!mat) continue;
+      if (isMatch) {
+        mat.emissive.setHex(0x165E52);
+        mat.emissiveIntensity = 0.9;
+        mat.transparent = false;
+        mat.opacity = 1;
+        mat.depthWrite = true;
+      } else if (isSel) {
+        mat.emissive.setHex(0x000000);
+        mat.emissiveIntensity = 0;
+        mat.transparent = true;
+        mat.opacity = 0.22;
+        mat.depthWrite = false;
+      } else {
+        mat.emissive.setHex(0x000000);
+        mat.emissiveIntensity = 0;
+        mat.transparent = false;
+        mat.opacity = 1;
+        mat.depthWrite = true;
+      }
+      mat.needsUpdate = true;
+    }
+    applyExplode();
+    needsRender = true;
+  }
+
+  function highlightMuscleMid(mid) {
+    selectedMuscleMid = mid;
+    if (!muscleMesh || !muscleBaseColors) return;
+    const geom = muscleMesh.geometry;
+    const colAttr = geom.getAttribute("color");
+    const midAttr = geom.getAttribute("_mid");
+    if (!colAttr || !midAttr) return;
+    const arr = colAttr.array;
+    const base = muscleBaseColors;
+    const count = midAttr.count;
+    for (let i = 0; i < count; i++) {
+      const mVal = Math.round(midAttr.getX(i));
+      if (mid >= 0 && mVal === mid) {
+        arr[i * 3] = 0.26;
+        arr[i * 3 + 1] = 0.80;
+        arr[i * 3 + 2] = 0.71;
+      } else if (mid >= 0) {
+        arr[i * 3] = base[i * 3] * 0.42;
+        arr[i * 3 + 1] = base[i * 3 + 1] * 0.42;
+        arr[i * 3 + 2] = base[i * 3 + 2] * 0.42;
+      } else {
+        arr[i * 3] = base[i * 3];
+        arr[i * 3 + 1] = base[i * 3 + 1];
+        arr[i * 3 + 2] = base[i * 3 + 2];
+      }
+    }
+    colAttr.needsUpdate = true;
+    needsRender = true;
+  }
+
+  async function ensureGlbParsed(groupList, id, onProgress) {
+    const store = groupList === "whole" ? state.loadedWhole : state.loadedOrgans;
+    if (store[id]) return store[id];
+    const entries = groupList === "whole" ? manifest.wholeBody : manifest.organs;
+    const entry = entries.find((e) => e.id === id);
+    if (!entry) throw new Error("Unknown model: " + id);
+    const bytes = await fetchPackBytes(entry, onProgress);
+    const parsed = parseGlb(bytes);
+    store[id] = parsed;
+    return parsed;
+  }
+
+  function buildRegionColors(origColors, hexColor) {
+    const out = new Float32Array(origColors.length);
+    const col = new THREE.Color(hexColor);
+    for (let i = 0; i < origColors.length; i += 3) {
+      // Preserve vertex shading/AO luminance while staining with biomedical region color.
+      const lum = Math.max(0.28, Math.min(1.18, 0.299 * origColors[i] + 0.587 * origColors[i + 1] + 0.114 * origColors[i + 2]));
+      const shade = 0.42 + 0.72 * lum;
+      out[i] = Math.min(1, col.r * shade);
+      out[i + 1] = Math.min(1, col.g * shade);
+      out[i + 2] = Math.min(1, col.b * shade);
+    }
+    return out;
+  }
+
+  function addParsedGlbToScene(parsed, packId) {
+    const shellKeys = new Set(["skin", "skull", "ribs", "sternum", "diaphragm"]);
+    for (const node of parsed.nodes) {
+      const geom = makeGeometryFromGlbNode(node);
+      const isSkin = node.key === "skin";
+      const isShell = shellKeys.has(node.key);
+      const colAttr = geom.getAttribute("color");
+      const origColors = colAttr ? new Float32Array(colAttr.array) : null;
+      const dotHex = colorHexForKey(node.key, 0x8AA8C0);
+      const regionColors = origColors && ANATOMY_COLORS[node.key] !== undefined && packId !== "muscles"
+        ? buildRegionColors(origColors, dotHex)
+        : null;
+
+      const stdMat = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: node.key === "skeleton" || node.key === "skull" || node.key === "teeth" ? 0.58 : (node.key === "heart" || node.key === "aorta" || node.key === "coronaryArteries" ? 0.38 : 0.48),
+        metalness: 0.06,
+        side: THREE.DoubleSide
+      });
+      const fresnelMat = isShell
+        ? createFresnelMaterial(
+            state.theme === "light" ? (isSkin ? 0x52647A : 0x45566B) : (isSkin ? 0xC8D4E3 : 0xDCE6F2),
+            state.theme === "light" ? (isSkin ? 0.03 : 0.05) : (isSkin ? 0.025 : 0.04),
+            state.theme === "light" ? (isSkin ? 0.24 : 0.36) : (isSkin ? 0.26 : 0.40),
+            isSkin ? 2.4 : 2.1
+          )
+        : null;
+
+      const mesh = new THREE.Mesh(geom, isSkin && fresnelMat ? fresnelMat : stdMat);
+      const restBox = geom.boundingBox ? geom.boundingBox.clone() : new THREE.Box3();
+      const restCenter = new THREE.Vector3();
+      if (!restBox.isEmpty()) restBox.getCenter(restCenter);
+
+      mesh.userData = {
+        packId,
+        name: node.name,
+        key: node.key,
+        side: node.side,
+        fma: node.fma,
+        label: node.label,
+        dotColor: cssHex(dotHex),
+        stdMat,
+        fresnelMat,
+        origColors,
+        regionColors,
+        restPos: mesh.position.clone(),
+        restBox,
+        restCenter
+      };
+      if (regionColors && state.colorByRegion && colAttr) {
+        colAttr.array.set(regionColors);
+        colAttr.needsUpdate = true;
+      }
+      contentGroup.add(mesh);
+      activeMeshes.push(mesh);
+      activeDisposables.push(geom, stdMat);
+      if (fresnelMat) activeDisposables.push(fresnelMat);
+      if (packId === "muscles" && node.mid) {
+        muscleMesh = mesh;
+        muscleBaseColors = new Float32Array(geom.getAttribute("color").array);
+      }
+    }
+    rebuildExplodeCenter();
+    rebuildLabelAnchors();
+  }
+
+  function rebuildExplodeCenter() {
+    const box = new THREE.Box3();
+    let has = false;
+    for (const m of activeMeshes) {
+      if (m.userData && m.userData.restBox && !m.userData.restBox.isEmpty() && m.userData.key !== "skin") {
+        box.union(m.userData.restBox);
+        has = true;
+      }
+    }
+    if (has) box.getCenter(explodeCenter);
+    else explodeCenter.set(0, 0, 0);
+  }
+
+  function rebuildLabelAnchors() {
+    if (!labelsEl) return;
+    labelsEl.innerHTML = "";
+    labelAnchors = [];
+    const seen = new Set();
+    const skipKeys = new Set(["skin", "fat", "hair", "brows", "muscle", "muscles", "skeleton", "vertebrae", "teeth", "skull", "ribs", "sternum", "diaphragm", "nasalcart", "artbranch", "veinbranch"]);
+    const maxLabels = window.innerWidth < 768 ? 7 : 12;
+
+    const candidates = [];
+    for (const m of activeMeshes) {
+      const ud = m.userData || {};
+      if (!m.visible || !ud.label || !ud.key) continue;
+      if (state.mode !== "molecule" && skipKeys.has(ud.key)) continue;
+      const dedup = ud.key + "|" + (ud.side || "");
+      if (seen.has(dedup)) continue;
+      seen.add(dedup);
+      const b = ud.restBox && !ud.restBox.isEmpty() ? ud.restBox : new THREE.Box3().setFromObject(m);
+      if (b.isEmpty()) continue;
+      const sz = new THREE.Vector3();
+      const ctr = new THREE.Vector3();
+      b.getSize(sz);
+      b.getCenter(ctr);
+      const vol = sz.x * sz.y * sz.z;
+      candidates.push({ mesh: m, key: ud.key, side: ud.side || "", label: ud.label, dotColor: ud.dotColor || "#42cdb5", pos: ctr, vol });
+    }
+
+    candidates.sort((a, b) => b.vol - a.vol);
+    const chosen = candidates.slice(0, maxLabels);
+    for (const c of chosen) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "as-lab";
+      btn.title = c.label;
+      btn.setAttribute("data-lab-key", c.key);
+      btn.setAttribute("data-lab-side", c.side);
+      btn.innerHTML = '<span class="as-lab-dot" style="--dot:' + esc(c.dotColor) + '"></span><span>' + esc(c.label) + "</span>";
+      labelsEl.appendChild(btn);
+      labelAnchors.push({ mesh: c.mesh, key: c.key, side: c.side, label: c.label, dotColor: c.dotColor, el: btn });
+    }
+    labelsEl.hidden = !state.showLabels;
+    if (labSvgEl) labSvgEl.hidden = !state.showLabels;
+  }
+
+  function updateLabels() {
+    if (!labelsEl || !camera || !stageEl) return;
+    const hide = !state.showLabels || !labelAnchors.length;
+    labelsEl.hidden = hide;
+    if (labSvgEl) labSvgEl.hidden = hide;
+    if (hide) {
+      if (labSvgEl) labSvgEl.innerHTML = "";
+      return;
+    }
+    const w = stageEl.clientWidth;
+    const h = stageEl.clientHeight;
+    if (w < 10 || h < 10) return;
+
+    const isNarrow = window.innerWidth < 768;
+    const topPad = (state.mode === "organ" && state.organId === "heart") ? 172 : 118;
+    const botPad = isNarrow ? (state.sheetOpen ? h - 270 : h - 162) : h - 102;
+    const areaLeft = isNarrow ? 8 : 218;
+    const areaRight = w - 8;
+    const midX = (areaLeft + areaRight) * 0.5;
+    const proj = new THREE.Vector3();
+
+    const visibleItems = [];
+    for (const a of labelAnchors) {
+      if (!a.mesh || !a.mesh.visible) {
+        a.el.style.display = "none";
+        continue;
+      }
+      const ud = a.mesh.userData || {};
+      const base = ud.restCenter ? ud.restCenter.clone() : new THREE.Vector3();
+      if (ud.restPos) base.add(a.mesh.position).sub(ud.restPos);
+      proj.copy(base).project(camera);
+      if (proj.z < -1 || proj.z > 1) {
+        a.el.style.display = "none";
+        continue;
+      }
+      const ax = (proj.x * 0.5 + 0.5) * w;
+      const ay = (-proj.y * 0.5 + 0.5) * h;
+      if (ax < -30 || ax > w + 30 || ay < 60 || ay > h - 60) {
+        a.el.style.display = "none";
+        continue;
+      }
+      visibleItems.push({ a, ax, ay });
+    }
+
+    if (!visibleItems.length) {
+      if (labSvgEl) labSvgEl.innerHTML = "";
+      return;
+    }
+
+    // Single-target molecule: pin pill neatly above the pocket without covering the drug site.
+    if (state.mode === "molecule" && visibleItems.length <= 2) {
+      let svgHtml = "";
+      visibleItems.forEach((it, idx) => {
+        const halfW = Math.min(73, Math.max(38, (it.a.el.offsetWidth || 110) * 0.5));
+        const sx = Math.max(areaLeft + halfW, Math.min(areaRight - halfW, midX));
+        const sy = Math.max(114, Math.min(botPad, idx === 0 ? 124 : botPad - 10));
+        it.a.el.style.display = "inline-flex";
+        it.a.el.style.left = Math.round(sx) + "px";
+        it.a.el.style.top = Math.round(sy) + "px";
+        const isAct = !!(state.selected && state.selected.key === it.a.key);
+        it.a.el.classList.toggle("is-active", isAct);
+        svgHtml += '<line class="as-lab-line' + (isAct ? " is-active" : "") + '" x1="' + Math.round(sx) + '" y1="' + Math.round(sy + 12) + '" x2="' + Math.round(it.ax) + '" y2="' + Math.round(it.ay) + '"/>';
+        svgHtml += '<circle class="as-lab-anchor" cx="' + Math.round(it.ax) + '" cy="' + Math.round(it.ay) + '" r="2.5"/>';
+      });
+      if (labSvgEl) labSvgEl.innerHTML = svgHtml;
+      return;
+    }
+
+    // Split labels into neat left/right flanking columns sorted top-to-bottom.
+    const leftCol = [];
+    const rightCol = [];
+    visibleItems.sort((p, q) => p.ay - q.ay);
+    for (const it of visibleItems) {
+      if (it.ax < midX) leftCol.push(it);
+      else rightCol.push(it);
+    }
+    // Rebalance if one side gets crowded.
+    while (leftCol.length > rightCol.length + 2) rightCol.push(leftCol.pop());
+    while (rightCol.length > leftCol.length + 2) leftCol.push(rightCol.pop());
+    leftCol.sort((p, q) => p.ay - q.ay);
+    rightCol.sort((p, q) => p.ay - q.ay);
+
+    const minGap = 32;
+    let svgHtml = "";
+
+    function layoutColumn(col, isLeft) {
+      if (!col.length) return;
+      const startY = Math.max(isLeft ? 118 : topPad, Math.min(botPad - minGap * col.length, col[0].ay));
+      let prevY = startY - minGap;
+      for (let i = 0; i < col.length; i++) {
+        const it = col[i];
+        const halfW = Math.min(73, Math.max(38, (it.a.el.offsetWidth || 108) * 0.5));
+        const targetY = Math.max(prevY + minGap, Math.min(botPad - (col.length - 1 - i) * minGap, it.ay));
+        const sy = Math.max(isLeft ? 118 : topPad, Math.min(botPad, targetY));
+        prevY = sy;
+
+        const sx = isLeft
+          ? Math.max(areaLeft + halfW, Math.min(midX - halfW - 14, areaLeft + halfW + 4))
+          : Math.min(areaRight - halfW, Math.max(midX + halfW + 14, areaRight - halfW - 4));
+
+        it.a.el.style.display = "inline-flex";
+        it.a.el.style.left = Math.round(sx) + "px";
+        it.a.el.style.top = Math.round(sy) + "px";
+        const isAct = !!(state.selected && state.selected.key === it.a.key && (!state.selected.side || state.selected.side === it.a.side));
+        it.a.el.classList.toggle("is-active", isAct);
+
+        const lx1 = isLeft ? sx + halfW : sx - halfW;
+        const elbowX = isLeft ? lx1 + 10 : lx1 - 10;
+        const cls = "as-lab-line" + (isAct ? " is-active" : "");
+        svgHtml += '<polyline class="' + cls + '" points="' + Math.round(lx1) + "," + Math.round(sy) + " " + Math.round(elbowX) + "," + Math.round(sy) + " " + Math.round(it.ax) + "," + Math.round(it.ay) + '"/>';
+        svgHtml += '<circle class="as-lab-anchor" cx="' + Math.round(it.ax) + '" cy="' + Math.round(it.ay) + '" r="2.2"/>';
+      }
+    }
+
+    layoutColumn(leftCol, true);
+    layoutColumn(rightCol, false);
+    if (labSvgEl) labSvgEl.innerHTML = svgHtml;
+  }
+
+  async function loadWholeBodyView(opts) {
+    const tok = ++loadToken;
+    clearSceneGroup();
+    setStatus("Loading whole body anatomy", { progress: 0.1 });
+    renderStrip();
+    renderToolbar();
+    renderInspector();
+
+    try {
+      const needed = ["body", "body_extra"];
+      if (state.layers.vessels) needed.push("vessels");
+      if (state.layers.muscles) needed.push("muscles");
+      if (state.layers.skin) needed.push("hair");
+
+      for (let i = 0; i < needed.length; i++) {
+        const id = needed[i];
+        const parsed = await ensureGlbParsed("whole", id, (p) => {
+          if (tok === loadToken) setStatus("Loading " + id.replace("_", " "), { progress: (i + p) / needed.length });
+        });
+        if (tok !== loadToken) return;
+        addParsedGlbToScene(parsed, id);
+      }
+      applyWholeBodyVisibility();
+      if (selectedMuscleMid >= 0) highlightMuscleMid(selectedMuscleMid);
+      rebuildLabelAnchors();
+      updateScaleBar();
+      updateTelemetry();
+      renderRail();
+      if (!opts || !opts.keepCamera) {
+        frameCameraToBox(visibleBox(), new THREE.Vector3(0.24, 0.06, 1), true);
+      }
+      setStatus("");
+      announce("Whole body anatomy ready");
+    } catch (err) {
+      if (tok !== loadToken) return;
+      state.errorCount++;
+      setStatus("Could not load anatomy: " + err.message, { error: true, onRetry: () => loadWholeBodyView(opts) });
+    }
+  }
+
+  async function toggleWholeLayer(layerKey) {
+    state.layers[layerKey] = !state.layers[layerKey];
+    if (state.layers[layerKey] && (layerKey === "vessels" || layerKey === "muscles" || layerKey === "skin")) {
+      const packId = layerKey === "skin" ? "hair" : layerKey;
+      const alreadyInScene = activeMeshes.some((m) => m.userData.packId === packId);
+      if (!alreadyInScene) {
+        const tok = loadToken;
+        setStatus("Loading " + layerKey, { progress: 0.25 });
+        try {
+          const parsed = await ensureGlbParsed("whole", packId, (p) => {
+            if (tok === loadToken) setStatus("Loading " + layerKey, { progress: p });
+          });
+          if (tok !== loadToken || state.mode !== "whole") return;
+          addParsedGlbToScene(parsed, packId);
+          setStatus("");
+        } catch (err) {
+          state.errorCount++;
+          setStatus("Could not load " + layerKey + ": " + err.message, { error: true });
+          return;
+        }
+      }
+    }
+    if (layerKey === "muscles" && !state.layers.muscles && selectedMuscleMid >= 0) {
+      highlightMuscleMid(-1);
+      if (state.selected && state.selected.type === "muscle") state.selected = null;
+    }
+    applyWholeBodyVisibility();
+    rebuildLabelAnchors();
+    updateTelemetry();
+    renderStrip();
+    renderToolbar();
+    renderInspector();
+    renderRail();
+    announce(layerKey + (state.layers[layerKey] ? " shown" : " hidden"));
+  }
+
+  async function loadOrganView(organId, opts) {
+    const tok = ++loadToken;
+    state.mode = "organ";
+    state.organId = organId;
+    state.isolatedKey = null;
+    state.laterality = "all";
+    state.organFadeShell = organId === "brain" || organId === "lungs";
+    if (!opts || !opts.selectPart) {
+      const meta = manifest.organs.find((o) => o.id === organId);
+      state.selected = meta ? { type: "organ", organId: meta.id, title: meta.title, subtitle: meta.subtitle } : null;
+    }
+    clearSceneGroup();
+    renderTabs();
+    renderStrip();
+    renderToolbar();
+    renderInspector();
+    setStatus("Loading " + organId + " dissection", { progress: 0.2 });
+
+    try {
+      const parsed = await ensureGlbParsed("organ", organId, (p) => {
+        if (tok === loadToken) setStatus("Loading " + organId + " dissection", { progress: p });
+      });
+      if (tok !== loadToken) return;
+      addParsedGlbToScene(parsed, organId);
+      if (opts && opts.selectPart) {
+        const sp = opts.selectPart;
+        const found = parsed.nodes.find((n) => n.key === sp.key && (!sp.side || n.side === sp.side));
+        if (found) {
+          state.selected = {
+            type: "part",
+            organId,
+            key: found.key,
+            side: found.side,
+            fma: found.fma,
+            title: found.label,
+            subtitle: "Regional structure"
+          };
+        }
+      }
+      applyOrganStyles();
+      rebuildLabelAnchors();
+      updateScaleBar();
+      updateTelemetry();
+      frameCameraToBox(visibleBox(), new THREE.Vector3(0.32, 0.16, 1), true);
+      setStatus("");
+      renderStrip();
+      renderToolbar();
+      renderInspector();
+      renderRail();
+      announce((manifest.organs.find((o) => o.id === organId) || {}).title + " ready");
+    } catch (err) {
+      if (tok !== loadToken) return;
+      state.errorCount++;
+      setStatus("Could not load organ: " + err.message, { error: true, onRetry: () => loadOrganView(organId, opts) });
+    }
+  }
+
+  function addBallAndStickLigand(ligData, ligKey, isCompare) {
+    if (!ligData || !Array.isArray(ligData.pos) || !ligData.pos.length) return;
+    const grp = new THREE.Group();
+    const sphereGeom = new THREE.SphereGeometry(isCompare ? 0.16 : 0.23, 14, 12);
+    const cylGeom = new THREE.CylinderGeometry(isCompare ? 0.055 : 0.08, isCompare ? 0.055 : 0.08, 1, 8);
+    activeDisposables.push(sphereGeom, cylGeom);
+
+    const pts = ligData.pos.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+    const center = new THREE.Vector3();
+    for (const p of pts) center.add(p);
+    center.multiplyScalar(1 / pts.length);
+
+    const matCache = new Map();
+    function getMat(colorHex) {
+      if (!matCache.has(colorHex)) {
+        const m = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          emissive: isCompare ? 0x000000 : colorHex,
+          emissiveIntensity: isCompare ? 0 : 0.22,
+          roughness: 0.28,
+          metalness: 0.22,
+          transparent: isCompare,
+          opacity: isCompare ? 0.72 : 1
+        });
+        matCache.set(colorHex, m);
+        activeDisposables.push(m);
+      }
+      return matCache.get(colorHex);
+    }
+
+    for (let i = 0; i < pts.length; i++) {
+      const el = (ligData.el && ligData.el[i]) || "C";
+      let col = ELEMENT_COLORS[el] || 0x8AA0AC;
+      if (el === "C" && !isCompare) col = 0x42CDB5;
+      if (el === "C" && isCompare) col = 0xE6A85C;
+      const m = new THREE.Mesh(sphereGeom, getMat(col));
+      m.position.copy(pts[i]);
+      grp.add(m);
+    }
+
+    const bondMat = getMat(isCompare ? 0xD49F55 : 0x5ADBC4);
+    const up = new THREE.Vector3(0, 1, 0);
+    for (const bond of ligData.bonds || []) {
+      const a = pts[bond[0]];
+      const b = pts[bond[1]];
+      if (!a || !b) continue;
+      const diff = new THREE.Vector3().subVectors(b, a);
+      const len = diff.length();
+      if (len < 0.001) continue;
+      const cyl = new THREE.Mesh(cylGeom, bondMat);
+      cyl.scale.set(1, len, 1);
+      cyl.position.addVectors(a, b).multiplyScalar(0.5);
+      cyl.quaternion.setFromUnitVectors(up, diff.normalize());
+      grp.add(cyl);
+    }
+    const undockVec = center.clone().normalize();
+    if (undockVec.lengthSq() < 0.01) undockVec.set(0.3, 0.8, 0.4).normalize();
+    grp.userData = { ligandKey: ligKey, isCompare, restPos: grp.position.clone(), undockDir: undockVec };
+    contentGroup.add(grp);
+    if (!isCompare) primaryLigandGroups.push(grp);
+  }
+
+  function addIons(data) {
+    const geom = new THREE.SphereGeometry(0.28, 16, 12);
+    activeDisposables.push(geom);
+    const list = [];
+    if (Array.isArray(data.zn)) {
+      for (const p of data.zn) if (Array.isArray(p)) list.push({ pos: p, el: "Zn" });
+      if (typeof data.zn[0] === "number") list.push({ pos: data.zn, el: "Zn" });
+    }
+    if (Array.isArray(data.ca)) {
+      for (const p of data.ca) if (Array.isArray(p)) list.push({ pos: p, el: "Ca" });
+    }
+    if (Array.isArray(data.ion)) {
+      if (typeof data.ion[0] === "number") list.push({ pos: data.ion, el: "Ca" });
+      else for (const p of data.ion) if (Array.isArray(p)) list.push({ pos: p, el: "Ca" });
+    }
+    if (Array.isArray(data.ions)) {
+      for (const it of data.ions) {
+        if (it && Array.isArray(it.pos)) list.push({ pos: it.pos, el: it.el || "Na" });
+      }
+    }
+    if (Array.isArray(data.clusterAtoms)) {
+      data.clusterAtoms.forEach((cluster, ci) => {
+        const els = (data.clusterEl && data.clusterEl[ci]) || [];
+        cluster.forEach((p, pi) => list.push({ pos: p, el: els[pi] || "Fe" }));
+      });
+    }
+    for (const ion of list) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: ELEMENT_COLORS[ion.el] || 0xD4A373,
+        roughness: 0.25,
+        metalness: 0.45
+      });
+      const m = new THREE.Mesh(geom, mat);
+      m.position.set(ion.pos[0], ion.pos[1], ion.pos[2]);
+      contentGroup.add(m);
+      activeDisposables.push(mat);
+    }
+  }
+
+  function addMembranePlanes(ys, box) {
+    if (!Array.isArray(ys) || ys.length < 2) return;
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    box.getSize(size);
+    box.getCenter(center);
+    const radius = Math.max(size.x, size.z, 8) * 0.72;
+    const discGeom = new THREE.CircleGeometry(radius, 64);
+    const ringGeom = new THREE.RingGeometry(radius - 0.14, radius, 64);
+    const discMat = new THREE.MeshBasicMaterial({
+      color: 0x42CDB5,
+      transparent: true,
+      opacity: 0.055,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x5ADBC4,
+      transparent: true,
+      opacity: 0.28,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    activeDisposables.push(discGeom, ringGeom, discMat, ringMat);
+    for (const y of ys) {
+      const disc = new THREE.Mesh(discGeom, discMat);
+      disc.rotation.x = Math.PI / 2;
+      disc.position.set(center.x, y, center.z);
+      contentGroup.add(disc);
+
+      const ring = new THREE.Mesh(ringGeom, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(center.x, y, center.z);
+      contentGroup.add(ring);
+    }
+  }
+
+  function addDecodedMesh(decoded, userData) {
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute("position", new THREE.BufferAttribute(decoded.positions, 3));
+    geom.setAttribute("color", new THREE.BufferAttribute(decoded.colors, 3));
+    geom.setIndex(new THREE.BufferAttribute(decoded.indices, 1));
+    geom.computeVertexNormals();
+    geom.computeBoundingBox();
+    const mat = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.44,
+      metalness: 0.08,
+      side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(geom, mat);
+    const restBox = geom.boundingBox ? geom.boundingBox.clone() : new THREE.Box3();
+    const restCenter = new THREE.Vector3();
+    if (!restBox.isEmpty()) restBox.getCenter(restCenter);
+    mesh.userData = Object.assign({}, userData || {}, {
+      restPos: mesh.position.clone(),
+      restBox,
+      restCenter,
+      stdMat: mat
+    });
+    contentGroup.add(mesh);
+    activeMeshes.push(mesh);
+    activeDisposables.push(geom, mat);
+    return mesh;
+  }
+
+  function renderCurrentMolecule(keepCamera) {
+    const meta = manifest.molecules.find((m) => m.id === state.molId);
+    const data = state.loadedMols[state.molId];
+    if (!meta || !data) return;
+
+    clearSceneGroup();
+
+    if (meta.variant === "nucleosome") {
+      const sphereGeom = new THREE.SphereGeometry(0.14, 8, 6);
+      activeDisposables.push(sphereGeom);
+      const dummy = new THREE.Object3D();
+      for (const [compKey, info] of Object.entries(NUCLEO_INFO)) {
+        const arr = data.atoms && data.atoms[compKey];
+        if (!arr || !arr.length) continue;
+        const count = Math.floor(arr.length / 4);
+        const mat = new THREE.MeshStandardMaterial({
+          color: info.color,
+          roughness: 0.55,
+          metalness: 0.06
+        });
+        const inst = new THREE.InstancedMesh(sphereGeom, mat, count);
+        for (let i = 0; i < count; i++) {
+          const t = arr[i * 4 + 3];
+          const sc = t === 2 ? 1.25 : t === 1 ? 1.05 : 0.85;
+          dummy.position.set(arr[i * 4], arr[i * 4 + 1], arr[i * 4 + 2]);
+          dummy.scale.set(sc, sc, sc);
+          dummy.updateMatrix();
+          inst.setMatrixAt(i, dummy.matrix);
+        }
+        inst.instanceMatrix.needsUpdate = true;
+        inst.visible = !!state.nucleoVis[compKey];
+        inst.userData = { type: "nucleo", key: compKey, label: info.label, summary: info.summary, dotColor: cssHex(info.color), restPos: inst.position.clone() };
+        contentGroup.add(inst);
+        activeMeshes.push(inst);
+        activeDisposables.push(mat);
+      }
+    } else if (meta.variant === "mito") {
+      for (const [pKey, meshDict] of Object.entries(data.proteins || {})) {
+        const info = MITO_INFO[pKey] || { label: pKey, tint: [0.55, 0.68, 0.74], summary: "" };
+        const decoded = decodeMolMesh(meshDict, info.tint);
+        const dotCol = "#" + new THREE.Color(info.tint[0], info.tint[1], info.tint[2]).getHexString();
+        const mesh = addDecodedMesh(decoded, {
+          type: "mitoComplex",
+          key: pKey,
+          label: info.label,
+          summary: info.summary,
+          dotColor: dotCol
+        });
+        const off = mitoOffsetFor(pKey);
+        mesh.position.set(off[0], off[1], off[2]);
+        mesh.userData.restPos = mesh.position.clone();
+      }
+    } else if (meta.variant === "multisubunit") {
+      const list = state.molCut && Array.isArray(data.cut) ? data.cut : (data.whole || []);
+      list.forEach((meshDict, idx) => {
+        const info = SUBUNIT_INFO[idx] || { key: "sub" + idx, label: "Subunit " + (idx + 1), tint: CHAIN_PALETTE[idx % CHAIN_PALETTE.length], summary: "" };
+        const decoded = decodeMolMesh(meshDict, info.tint);
+        const dotCol = "#" + new THREE.Color(info.tint[0], info.tint[1], info.tint[2]).getHexString();
+        addDecodedMesh(decoded, {
+          type: "subunit",
+          key: info.key,
+          label: info.label,
+          summary: info.summary,
+          dotColor: dotCol
+        });
+      });
+      if (data.drug) addBallAndStickLigand(data.drug, "drug", false);
+      addIons(data);
+    } else if (meta.variant === "dualstate") {
+      const isOut = state.octState === "outward";
+      const meshDict = isOut
+        ? (state.molCut && data.outwardCut ? data.outwardCut : data.outward)
+        : (state.molCut && data.inwardCut ? data.inwardCut : data.inward);
+      const decoded = decodeMolMesh(meshDict);
+      addDecodedMesh(decoded, {
+        type: "protein",
+        key: isOut ? "outward" : "inward",
+        label: isOut ? "OCT1 outward-open (PDB 8JTS)" : "OCT1 inward-open (PDB 8SC4)",
+        summary: isOut ? "Blood-facing state accepting cationic drugs from the sinusoid." : "Cell-facing state releasing metformin into the hepatocyte."
+      });
+      if (isOut && data.metOut) addBallAndStickLigand(data.metOut, "metOut", false);
+      if (!isOut && data.metIn) addBallAndStickLigand(data.metIn, "metIn", false);
+    } else {
+      const meshDict = state.molCut && data.cut ? data.cut : data.whole;
+      const decoded = decodeMolMesh(meshDict);
+      addDecodedMesh(decoded, {
+        type: "protein",
+        key: "target",
+        label: meta.target,
+        summary: meta.summary
+      });
+      if (data.gprot && state.molGprot) {
+        const gDec = decodeMolMesh(data.gprot, [0.46, 0.56, 0.64]);
+        addDecodedMesh(gDec, {
+          type: "protein",
+          key: "gprot",
+          label: "Gs heterotrimeric protein",
+          summary: "Couples activated beta-2 adrenergic receptor to adenylyl cyclase."
+        });
+      }
+      for (const k of Object.keys(data)) {
+        if (PRIMARY_LIGAND_KEYS.has(k)) {
+          addBallAndStickLigand(data[k], k, false);
+        } else if (COMPARE_LIGAND_KEYS.has(k) && state.molCompare) {
+          addBallAndStickLigand(data[k], k, true);
+        }
+      }
+      addIons(data);
+    }
+
+    if (state.molMembrane) {
+      const memYs = Array.isArray(data.mem) ? data.mem : (data.marks && Array.isArray(data.marks.membrane) ? data.marks.membrane : null);
+      if (memYs) {
+        const b = new THREE.Box3().setFromObject(contentGroup);
+        addMembranePlanes(memYs, b);
+      }
+    }
+
+    dockAnim = state.molDocked ? 1 : 0;
+    rebuildExplodeCenter();
+    rebuildLabelAnchors();
+    updateScaleBar();
+    updateTelemetry();
+    if (!keepCamera) {
+      const b = new THREE.Box3().setFromObject(contentGroup);
+      frameCameraToBox(b, new THREE.Vector3(0.32, 0.16, 1), true);
+    }
+    needsRender = true;
+  }
+
+  async function loadMoleculeView(molId) {
+    const tok = ++loadToken;
+    state.mode = "molecule";
+    state.molId = molId;
+    state.molDocked = true;
+    dockAnim = 1;
+    const meta = manifest.molecules.find((m) => m.id === molId);
+    state.selected = meta ? { type: "molecule", molId: meta.id, title: meta.title, subtitle: meta.target } : null;
+    clearSceneGroup();
+    renderTabs();
+    renderStrip();
+    renderToolbar();
+    renderInspector();
+    renderRail();
+    setStatus("Loading " + (meta ? meta.title : molId), { progress: 0.25 });
+
+    try {
+      if (!state.loadedMols[molId]) {
+        const bytes = await fetchPackBytes(meta, (p) => {
+          if (tok === loadToken) setStatus("Loading " + meta.title, { progress: p });
+        });
+        if (tok !== loadToken) return;
+        const jsonText = new TextDecoder("utf-8").decode(bytes);
+        state.loadedMols[molId] = JSON.parse(jsonText);
+      }
+      renderCurrentMolecule(false);
+      setStatus("");
+      renderToolbar();
+      renderInspector();
+      renderRail();
+      announce((meta ? meta.title : molId) + " ready");
+    } catch (err) {
+      if (tok !== loadToken) return;
+      state.errorCount++;
+      setStatus("Could not load molecule: " + err.message, { error: true, onRetry: () => loadMoleculeView(molId) });
+    }
+  }
+
+  function hasCompareLigands() {
+    const data = state.loadedMols[state.molId];
+    if (!data) return false;
+    return Object.keys(data).some((k) => COMPARE_LIGAND_KEYS.has(k) && data[k] && data[k].pos);
+  }
+
+  /* ---------- UI rendering ---------- */
+
+  function renderTabs() {
+    if (!rootEl) return;
+    const btns = rootEl.querySelectorAll(".as-tab");
+    const activeTab = state.umActive ? "um" : state.mode;
+    btns.forEach((btn) => {
+      const m = btn.getAttribute("data-mode");
+      const active = m === activeTab;
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.tabIndex = active ? 0 : -1;
+    });
+    rootEl.classList.toggle("is-um", state.umActive);
+    if (umHudEl) umHudEl.hidden = !state.umActive;
+  }
+
+  function currentUmChain() {
+    return UM_CHAINS.find((c) => c.id === state.umChainId) || UM_CHAINS[0];
+  }
+
+  function syncUmScaleIdx(mode, id) {
+    const idx = UM_SCALE_STOPS.findIndex((s) => s.mode === mode && (mode === "whole" || s.id === id));
+    if (idx >= 0) state.umScaleIdx = idx;
+  }
+
+  async function applyUmStep(step, autoPlayKeep) {
+    if (!step) return;
+    state.umElapsed = 0;
+    syncUmScaleIdx(step.mode, step.id);
+    if (!autoPlayKeep) state.umPlaying = false;
+    renderUmHud();
+    if (step.mode === "whole") {
+      state.mode = "whole";
+      await loadWholeBodyView();
+    } else if (step.mode === "organ") {
+      await loadOrganView(step.id);
+    } else {
+      await loadMoleculeView(step.id);
+    }
+    renderTabs();
+    renderStrip();
+    renderUmHud();
+  }
+
+  function renderUmHud() {
+    if (!umHudEl) return;
+    umHudEl.hidden = !state.umActive;
+    if (!state.umActive) return;
+    const chain = currentUmChain();
+    const step = chain.steps[state.umStepIdx] || chain.steps[0];
+    const stop = UM_SCALE_STOPS[state.umScaleIdx] || UM_SCALE_STOPS[0];
+    const title = step ? step.title : stop.title;
+    const scale = step ? step.scale : stop.scale;
+    umHudEl.innerHTML =
+      '<div class="as-um-top">' +
+        '<span class="as-um-title">' + esc(chain.label + ": " + title) + '</span>' +
+        '<span class="as-um-scale-readout">' + esc(scale) + "</span>" +
+      "</div>" +
+      '<div class="as-um-progress"><span class="as-um-progress-fill" id="asUmProgressFill" style="width:' + Math.round(Math.min(1, state.umElapsed / 4.2) * 100) + '%"></span></div>' +
+      '<div class="as-um-scrubber-row">' +
+        '<span class="as-um-end">10 nm</span>' +
+        '<input type="range" class="as-um-scrubber" id="asUmScrubber" min="0" max="' + (UM_SCALE_STOPS.length - 1) + '" step="1" value="' + state.umScaleIdx + '" aria-label="Scale from 10 nanometers to 1.7 meters" />' +
+        '<span class="as-um-end">1.7 m</span>' +
+      "</div>" +
+      '<div class="as-um-controls">' +
+        '<div class="as-um-btns">' +
+          '<button type="button" class="as-tool-btn" data-um="prev" aria-label="Previous step">' + ICO.prev + "</button>" +
+          '<button type="button" class="as-tool-btn is-primary" data-um="toggle" aria-label="' + (state.umPlaying ? "Pause journey" : "Play journey") + '">' + (state.umPlaying ? ICO.pause : ICO.play) + "</button>" +
+          '<button type="button" class="as-tool-btn" data-um="next" aria-label="Next step">' + ICO.next + "</button>" +
+          '<button type="button" class="as-tool-btn" data-um="speed" aria-label="Playback speed">' + state.umSpeed + "x</button>" +
+        "</div>" +
+        '<span class="as-um-step-txt">' + (state.umStepIdx + 1) + " / " + chain.steps.length + "</span>" +
+      "</div>";
+    umProgressFillEl = umHudEl.querySelector("#asUmProgressFill");
+  }
+
+  function updateScaleBar() {
+    if (!scalebarEl) return;
+    let spec = SCALE_LABELS.whole;
+    if (state.mode === "organ") spec = SCALE_LABELS[state.organId] || SCALE_LABELS.organ;
+    else if (state.mode === "molecule") spec = SCALE_LABELS[state.molId] || SCALE_LABELS.defaultMol;
+    scalebarEl.innerHTML = '<div class="as-scalebar-line" style="width:' + spec.width + 'px"></div><span>' + esc(spec.label) + "</span>";
+  }
+
+  function updateTelemetry() {
+    if (!telemetryEl) return;
+    if (ecgWrapEl) ecgWrapEl.hidden = !(state.mode === "organ" && state.organId === "heart");
+    if (ecgBpmEl) ecgBpmEl.textContent = String(state.heartBpm) + " bpm";
+
+    let txt = "";
+    if (state.mode === "whole") {
+      // Keep attribution strictly inside #asInfo; show status only when muscles layer is active.
+      if (state.layers.muscles) txt = "201 muscles pickable";
+    } else if (state.mode === "organ") {
+      // Heart already has the Lead II ECG card showing bpm; avoid duplicate telemetry.
+      if (state.organId === "heart") txt = state.playing ? "" : "Beat paused";
+      else if (state.organId === "lungs") txt = state.playing ? "15 / min" : "Breath paused";
+      else {
+        const meta = manifest && manifest.organs.find((o) => o.id === state.organId);
+        txt = meta ? plural(meta.parts.length, "sub-part") : "";
+      }
+    } else {
+      const meta = manifest && manifest.molecules.find((m) => m.id === state.molId);
+      if (meta && meta.variant === "mito") txt = state.playing ? "OXPHOS · ATP rotor" : "OXPHOS paused";
+      else if (meta && meta.variant === "nucleosome") txt = "147 bp DNA · 8 histones";
+      else if (meta && primaryLigandGroups.length) txt = state.molDocked ? "Drug docked" : "Drug unbound";
+    }
+    telemetryEl.hidden = !txt;
+    telemetryEl.textContent = txt;
+  }
+
+  function renderRail() {
+    if (!railBodyEl || !railTitleEl || !railSubEl || !manifest) return;
+    if (state.mode === "whole") {
+      railTitleEl.textContent = "Regions";
+      railSubEl.textContent = "Jump to dissection";
+      railBodyEl.innerHTML = manifest.organs.map((o) =>
+        '<button type="button" class="as-part-btn" data-jump-organ="' + esc(o.id) + '">' +
+        '<span class="as-part-btn-main"><span class="as-part-dot" style="--dot:' + cssHex(colorHexForKey(o.id, 0x42cdb5)) + '"></span><span>' + esc(o.title) + "</span></span>" +
+        "<small>" + o.parts.length + "</small></button>"
+      ).join("");
+    } else if (state.mode === "organ") {
+      const meta = manifest.organs.find((o) => o.id === state.organId);
+      if (!meta) return;
+      railTitleEl.textContent = meta.title;
+      const dedup = [];
+      const seen = new Set();
+      for (const p of meta.parts) {
+        const dk = p.key + "|" + p.side;
+        if (seen.has(dk)) continue;
+        seen.add(dk);
+        dedup.push(p);
+      }
+      railSubEl.textContent = plural(dedup.length, "structure");
+      const isPart = state.selected && state.selected.type === "part";
+      railBodyEl.innerHTML = dedup.map((p) => {
+        const act = isPart && state.selected.key === p.key && state.selected.side === p.side;
+        return '<button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" title="' + esc(p.label) + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '">' +
+          '<span class="as-part-btn-main"><span class="as-part-dot" style="--dot:' + cssHex(colorHexForKey(p.key, 0x42cdb5)) + '"></span><span>' + esc(p.label) + "</span></span></button>";
+      }).join("");
+    } else {
+      railTitleEl.textContent = "Targets";
+      railSubEl.textContent = plural(manifest.molecules.length, "structure");
+      railBodyEl.innerHTML = manifest.molecules.map((m) =>
+        '<button type="button" class="as-part-btn' + (m.id === state.molId ? " is-active" : "") + '" title="' + esc(m.title) + '" data-jump-mol="' + esc(m.id) + '">' +
+        '<span class="as-part-btn-main"><span class="as-part-dot" style="--dot:' + (m.id === state.molId ? "#42cdb5" : "#5e7a99") + '"></span><span>' + esc(m.title) + "</span></span></button>"
+      ).join("");
+    }
+  }
+
+  function renderStrip() {
+    if (!stripEl || !manifest) return;
+    if (state.umActive) {
+      stripEl.innerHTML = UM_CHAINS.map((c) =>
+        '<button type="button" class="as-pill' + (c.id === state.umChainId ? " is-active" : "") + '" data-um-chain="' + esc(c.id) + '" aria-pressed="' + (c.id === state.umChainId ? "true" : "false") + '">' + esc(c.label) + "</button>"
+      ).join("");
+      return;
+    }
+    if (state.mode === "whole") {
+      const defs = [
+        ["organs", "Organs", "#d97b8a"],
+        ["skeleton", "Skeleton", "#ece4d2"],
+        ["vessels", "Vessels", "#e53949"],
+        ["muscles", "Muscles", "#c86f60"],
+        ["extra", "Extra", "#9c4332"],
+        ["skin", "Skin", "#76b9e8"]
+      ];
+      stripEl.innerHTML = defs.map(([k, label, dot]) =>
+        '<button type="button" class="as-pill" data-layer="' + k + '" aria-pressed="' + (state.layers[k] ? "true" : "false") + '"><span class="as-pill-dot" style="--dot:' + dot + '"></span>' + esc(label) + "</button>"
+      ).join("");
+    } else if (state.mode === "organ") {
+      stripEl.innerHTML = manifest.organs.map((o) =>
+        '<button type="button" class="as-pill' + (o.id === state.organId ? " is-active" : "") + '" data-organ="' + esc(o.id) + '" aria-pressed="' + (o.id === state.organId ? "true" : "false") + '"><span class="as-pill-dot" style="--dot:' + cssHex(colorHexForKey(o.id, 0x42cdb5)) + '"></span>' + esc(o.title) + "</button>"
+      ).join("");
+    } else {
+      const cats = ["All", "Brain", "Heart & Vessels", "Lungs", "Liver", "Systemic", "Organelles"];
+      const filtered = state.molCategory === "All"
+        ? manifest.molecules
+        : manifest.molecules.filter((m) => m.category === state.molCategory);
+      stripEl.innerHTML =
+        '<select class="as-filter-select" id="asMolCat" aria-label="Filter molecules by system">' +
+        cats.map((c) => '<option value="' + esc(c) + '"' + (c === state.molCategory ? " selected" : "") + ">" + esc(c) + "</option>").join("") +
+        '</select><span class="as-strip-sep" aria-hidden="true"></span>' +
+        filtered.map((m) =>
+          '<button type="button" class="as-pill' + (m.id === state.molId ? " is-active" : "") + '" data-mol="' + esc(m.id) + '" aria-pressed="' + (m.id === state.molId ? "true" : "false") + '">' + esc(m.title) + "</button>"
+        ).join("");
+    }
+  }
+
+  function renderToolbar() {
+    if (!toolbarEl || !manifest) return;
+    const parts = [];
+    parts.push('<button type="button" class="as-tool-btn" data-tool="play" aria-label="' + (state.playing ? "Pause motion" : "Play motion") + '" aria-pressed="' + (state.playing ? "true" : "false") + '">' + (state.playing ? ICO.pause : ICO.play) + "</button>");
+    parts.push('<button type="button" class="as-tool-btn" id="asLabelsBtn" data-tool="labels" aria-label="Toggle 3D labels" aria-pressed="' + (state.showLabels ? "true" : "false") + '">' + ICO.labels + "</button>");
+    parts.push('<button type="button" class="as-tool-btn as-dock-theme" data-tool="theme" aria-label="' + (state.theme === "light" ? "Switch to dark mode" : "Switch to light mode") + '">' + (state.theme === "light" ? ICO.moon : ICO.sun) + "</button>");
+    parts.push('<button type="button" class="as-tool-btn" data-tool="reset" tabindex="0">Reset</button>');
+
+    if (state.mode === "whole") {
+      parts.push('<button type="button" class="as-tool-btn" data-tool="colorRegion" aria-pressed="' + (state.colorByRegion ? "true" : "false") + '">Color</button>');
+      parts.push('<label class="as-slider-ctl"><span>Explode</span><input type="range" id="asExplodeInput" min="0" max="100" value="' + Math.round(state.explode * 100) + '" aria-label="Explode anatomy" /></label>');
+      parts.push('<button type="button" class="as-tool-btn as-tool-sheet-only" data-tool="sheet" aria-pressed="' + (state.sheetOpen ? "true" : "false") + '">Details</button>');
+    } else if (state.mode === "organ") {
+      const meta = manifest.organs.find((o) => o.id === state.organId);
+      parts.push('<button type="button" class="as-tool-btn" data-tool="colorRegion" aria-pressed="' + (state.colorByRegion ? "true" : "false") + '">Color</button>');
+      parts.push('<button type="button" class="as-tool-btn" data-tool="fadeShell" aria-pressed="' + (state.organFadeShell ? "true" : "false") + '">Shell</button>');
+      parts.push('<label class="as-slider-ctl"><span>Explode</span><input type="range" id="asExplodeInput" min="0" max="100" value="' + Math.round(state.explode * 100) + '" aria-label="Explode organ parts" /></label>');
+      if (state.organId === "heart") {
+        parts.push('<label class="as-slider-ctl"><span>BPM</span><input type="range" id="asBpmInput" min="45" max="140" value="' + state.heartBpm + '" aria-label="Heart rate BPM" /></label>');
+      }
+      parts.push('<button type="button" class="as-tool-btn as-tool-sheet-only" data-tool="sheet" aria-pressed="' + (state.sheetOpen ? "true" : "false") + '">Parts</button>');
+      if (meta && meta.molecules && meta.molecules.length) {
+        parts.push('<button type="button" class="as-tool-btn is-primary" data-tool="openMol:' + esc(meta.molecules[0]) + '">Target</button>');
+      }
+    } else {
+      const meta = manifest.molecules.find((m) => m.id === state.molId);
+      const data = state.loadedMols[state.molId];
+      if (meta && meta.hasCut) {
+        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleCut" aria-pressed="' + (state.molCut ? "true" : "false") + '">' + (state.molCut ? "Cutaway" : "Whole") + "</button>");
+      }
+      if (primaryLigandGroups.length) {
+        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleDock" aria-pressed="' + (state.molDocked ? "true" : "false") + '">' + (state.molDocked ? "Drug on" : "Drug off") + "</button>");
+      }
+      if (meta && meta.variant !== "mito" && meta.variant !== "nucleosome") {
+        parts.push('<button type="button" class="as-tool-btn is-primary" data-tool="focusSite">Pocket</button>');
+      }
+      if (meta && meta.hasMembrane) {
+        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleMem" aria-pressed="' + (state.molMembrane ? "true" : "false") + '">Membrane</button>');
+      }
+      if (meta && meta.variant === "dualstate") {
+        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleOct" aria-pressed="' + (state.octState === "inward" ? "true" : "false") + '">' + (state.octState === "outward" ? "Blood-open" : "Cell-open") + "</button>");
+      }
+      if (data && data.gprot) {
+        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleGprot" aria-pressed="' + (state.molGprot ? "true" : "false") + '">Gs protein</button>');
+      }
+      if (hasCompareLigands()) {
+        parts.push('<button type="button" class="as-tool-btn" data-tool="toggleCompare" aria-pressed="' + (state.molCompare ? "true" : "false") + '">Compare</button>');
+      }
+    }
+
+    toolbarEl.innerHTML = parts.join("");
+  }
+
+  function renderInspector() {
+    if (!sheetEl || !manifest) return;
+    sheetEl.classList.toggle("is-open", state.sheetOpen);
+    sheetEl.classList.toggle("is-full", state.sheetFull);
+
+    let title = "AnatoScale";
+    let sub = "";
+    let body = "";
+
+    if (state.mode === "whole") {
+      const sel = state.selected;
+      if (sel && sel.type === "muscle") {
+        title = sel.name;
+        sub = "Skeletal muscle #" + (sel.mid + 1) + " of 201";
+        body =
+          '<div class="as-meta-row"><span class="as-code">MID ' + sel.mid + '</span></div>' +
+          '<p class="as-summary">Selected from the BodyParts3D skeletal muscle atlas. Tap another muscle or clear the selection to inspect all layers.</p>' +
+          '<div class="as-btn-row">' +
+          '<button type="button" class="as-btn" data-sheet-act="clearSel">Show all</button>' +
+          '<button type="button" class="as-btn" data-sheet-act="focus">Focus</button>' +
+          "</div>";
+      } else if (sel && sel.type === "part") {
+        title = sel.title;
+        sub = "Whole body structure";
+        const linkedOrgan = WHOLE_TO_ORGAN[sel.key];
+        body =
+          '<p class="as-summary">Inspect this structure in context, isolate it from neighboring organs, or move directly to regional dissection.</p>' +
+          '<div class="as-btn-row">' +
+          '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show all" : "Isolate") + "</button>" +
+          '<button type="button" class="as-btn" data-sheet-act="focus">Focus</button>' +
+          '<button type="button" class="as-btn" data-sheet-act="clearSel">Reset</button>' +
+          "</div>";
+        if (linkedOrgan) {
+          body += '<div class="as-sec-label">Regional dissection</div><div class="as-jump-list">' +
+            '<button type="button" class="as-jump" data-jump-organ="' + esc(linkedOrgan) + '"><span>Dissect ' + esc((manifest.organs.find((o) => o.id === linkedOrgan) || {}).title || linkedOrgan) + "</span><small>Organs</small></button></div>";
+        }
+      } else {
+        title = "Whole Body";
+        sub = "Tap an organ or enable Muscles to pick 201 muscles";
+        body =
+          '<p class="as-summary">Switch layers in the top strip, tap any organ to inspect it, or jump straight into a regional dissection below.</p>' +
+          '<div class="as-sec-label">Dissections</div><div class="as-jump-list">' +
+          manifest.organs.map((o) =>
+            '<button type="button" class="as-jump" data-jump-organ="' + esc(o.id) + '"><span>' + esc(o.title) + '</span><small>' + o.triCount.toLocaleString("en-US") + " tris</small></button>"
+          ).join("") + "</div>";
+      }
+    } else if (state.mode === "organ") {
+      const meta = manifest.organs.find((o) => o.id === state.organId);
+      if (meta) {
+        const sel = state.selected;
+        const isPart = sel && sel.type === "part";
+        title = isPart ? sel.title : meta.title;
+        sub = isPart ? meta.title + (sel.fma ? " / " + sel.fma : "") : meta.subtitle;
+
+        if (isPart) {
+          const sameKeyParts = meta.parts.filter((p) => p.key === sel.key);
+          const hasL = sameKeyParts.some((p) => p.side === "L");
+          const hasR = sameKeyParts.some((p) => p.side === "R");
+          const fmas = Array.from(new Set(sameKeyParts.map((p) => p.fma).filter(Boolean)));
+          body += '<div class="as-meta-row">' + fmas.slice(0, 4).map((f) => '<span class="as-code">' + esc(f) + "</span>").join("") + "</div>";
+          body += '<div class="as-btn-row">' +
+            '<button type="button" class="as-btn' + (state.isolatedKey === sel.key ? " is-active" : "") + '" data-sheet-act="isolate">' + (state.isolatedKey === sel.key ? "Show all" : "Isolate") + "</button>" +
+            '<button type="button" class="as-btn" data-sheet-act="focus">Focus</button>' +
+            '<button type="button" class="as-btn" data-sheet-act="clearSel">Show all</button>' +
+            "</div>";
+          if (hasL && hasR) {
+            body += '<div class="as-btn-row">' +
+              ["all", "L", "R"].map((lat) =>
+                '<button type="button" class="as-btn' + (state.laterality === lat ? " is-active" : "") + '" data-lat="' + lat + '">' + (lat === "all" ? "Both sides" : lat === "L" ? "Left" : "Right") + "</button>"
+              ).join("") + "</div>";
+          }
+        } else {
+          body += '<p class="as-summary">' + esc(meta.subtitle) + ". Tap any part on the model or select from the list below.</p>";
+        }
+
+        if (meta.molecules && meta.molecules.length) {
+          body += '<div class="as-sec-label">Molecular drug targets</div><div class="as-jump-list">' +
+            meta.molecules.map((mid) => {
+              const mm = manifest.molecules.find((x) => x.id === mid);
+              if (!mm) return "";
+              return '<button type="button" class="as-jump" data-jump-mol="' + esc(mm.id) + '"><span>' + esc(mm.title) + "</span><small>" + esc(mm.target) + "</small></button>";
+            }).join("") + "</div>";
+        }
+
+        if (meta.ctLinks && meta.ctLinks.length) {
+          body += '<div class="as-sec-label">Cross-sectional CT / MRI</div><div class="as-jump-list">' +
+            meta.ctLinks.map((cl) =>
+              '<button type="button" class="as-jump" data-ct-mod="' + esc(cl.module) + '" data-ct-sid="' + esc(cl.sid) + '" data-ct-slice="' + cl.slice + '"><span>' + esc(cl.label) + '</span><small>Slice ' + cl.slice + "</small></button>"
+            ).join("") + "</div>";
+        }
+
+        const dedup = [];
+        const seen = new Set();
+        for (const p of meta.parts) {
+          const dk = p.key + "|" + p.side;
+          if (seen.has(dk)) continue;
+          seen.add(dk);
+          dedup.push(p);
+        }
+        body += '<div class="as-sec-label">Parts (' + dedup.length + ')</div><ul class="as-part-list">' +
+          dedup.map((p) => {
+            const act = isPart && sel.key === p.key && sel.side === p.side;
+            return '<li><button type="button" class="as-part-btn' + (act ? " is-active" : "") + '" data-part-key="' + esc(p.key) + '" data-part-side="' + esc(p.side) + '" data-part-fma="' + esc(p.fma) + '" data-part-label="' + esc(p.label) + '"><span>' + esc(p.label) + "</span><small>" + esc(p.fma) + "</small></button></li>";
+          }).join("") + "</ul>";
+      }
+    } else {
+      const meta = manifest.molecules.find((m) => m.id === state.molId);
+      if (meta) {
+        const sel = state.selected;
+        title = sel && (sel.type === "mitoComplex" || sel.type === "subunit" || sel.type === "nucleo") ? sel.label : meta.title;
+        sub = sel && sel.summary ? meta.title : meta.drugClass;
+        const summary = sel && sel.summary ? sel.summary : meta.summary;
+        body += '<div class="as-meta-row"><span class="as-code">' + esc(meta.category) + "</span></div>";
+        body += '<p class="as-summary">' + esc(summary) + "</p>";
+        if (meta.ligands && meta.ligands.length) {
+          body += '<div class="as-sec-label">Ligands and cofactors</div><div class="as-meta-row">' +
+            meta.ligands.map((k) => '<span class="as-code">' + esc(LIGAND_LABELS[k] || k) + "</span>").join("") + "</div>";
+        }
+        if (meta.variant === "nucleosome") {
+          body += '<div class="as-sec-label">Components</div><div class="as-btn-row">' +
+            Object.entries(NUCLEO_INFO).map(([k, info]) =>
+              '<button type="button" class="as-btn' + (state.nucleoVis[k] ? " is-active" : "") + '" data-nucleo="' + k + '">' + esc(info.label) + "</button>"
+            ).join("") + "</div>";
+        }
+        if (meta.variant === "mito") {
+          body += '<div class="as-sec-label">Complexes</div><ul class="as-part-list">' +
+            Object.entries(MITO_INFO).map(([k, info]) =>
+              '<li><button type="button" class="as-part-btn' + (sel && sel.key === k ? " is-active" : "") + '" data-mito="' + k + '"><span>' + esc(info.label) + "</span></button></li>"
+            ).join("") + "</ul>";
+        }
+        if (meta.organs && meta.organs.length) {
+          body += '<div class="as-sec-label">Back to 3D organ</div><div class="as-jump-list">' +
+            meta.organs.map((oid) => {
+              const om = manifest.organs.find((o) => o.id === oid);
+              if (!om) return "";
+              return '<button type="button" class="as-jump" data-jump-organ="' + esc(oid) + '"><span>' + esc(om.title) + "</span><small>Organs</small></button>";
+            }).join("") + "</div>";
+        }
+        body += '<div class="as-citation"><strong>Source:</strong> ' + esc(meta.source) + "</div>";
+      }
+    }
+
+    sheetTitleEl.textContent = title;
+    sheetSubEl.textContent = sub;
+    sheetBodyEl.innerHTML = body;
+  }
+
+  function renderInfoScreen() {
+    if (!infoBodyEl || !manifest) return;
+    const activeMol = state.mode === "molecule" ? manifest.molecules.find((m) => m.id === state.molId) : null;
+    let html = '<div class="as-credit-block"><p>Educational reference only. Not for clinical diagnosis or patient care decisions.</p></div>';
+    html += '<div class="as-sec-label">Anatomy attribution</div><div class="as-credit-block"><p>' + esc(CREDIT_ANATOMY) + '</p><p>' + esc(CREDIT_MOLECULES) + "</p></div>";
+    if (activeMol) {
+      html += '<div class="as-sec-label">Active structure source</div><div class="as-credit-block"><p><b>' + esc(activeMol.title) + ':</b> ' + esc(activeMol.source) + "</p></div>";
+    }
+    html += '<div class="as-sec-label">All molecular coordinate sources (wwPDB, CC0)</div><ul class="as-source-list">' +
+      manifest.molecules.map((m) => "<li><b>" + esc(m.title) + ":</b> " + esc(m.source) + "</li>").join("") +
+      "</ul>";
+    infoBodyEl.innerHTML = html;
+  }
+
+  function renderSearchHits(query) {
+    if (!searchResultsEl) return;
+    const q = String(query || "").trim().toLowerCase();
+    const list = !q
+      ? searchIndex.slice(0, 40)
+      : searchIndex.filter((h) => h.search.includes(q)).slice(0, 60);
+    if (!list.length) {
+      searchResultsEl.innerHTML =
+        '<div class="as-credit-block"><p>No matching structures, muscles, or molecules for "' + esc(query) + '". Try an organ name, drug name, muscle, or FMA ID.</p>' +
+        '<button type="button" class="as-btn" data-clear-search="1">Clear search</button></div>';
+      announce("0 search results");
+      return;
+    }
+    searchResultsEl.innerHTML = list.map((h, i) =>
+      '<button type="button" class="as-search-hit" data-hit-idx="' + i + '">' +
+      '<span class="as-search-hit-main"><span class="as-search-hit-title">' + esc(h.title) + '</span>' +
+      '<span class="as-search-hit-sub">' + esc(h.subtitle) + "</span></span>" +
+      '<span class="as-search-hit-kind">' + esc(h.kind) + "</span></button>"
+    ).join("");
+    searchResultsEl._hits = list;
+    announce(list.length + " results shown");
+  }
+
+  function handleSearchHit(hit) {
+    closeSearch();
+    const a = hit.action;
+    if (a.type === "organ") {
+      loadOrganView(a.organId);
+    } else if (a.type === "organPart") {
+      loadOrganView(a.organId, { selectPart: { key: a.key, side: a.side, fma: a.fma } });
+    } else if (a.type === "molecule") {
+      loadMoleculeView(a.molId);
+    } else if (a.type === "muscle") {
+      state.mode = "whole";
+      state.layers.muscles = true;
+      renderTabs();
+      loadWholeBodyView().then(() => {
+        pickMuscleAt(a.mid);
+      });
+    }
+  }
+
+  function openSearch() {
+    state.lastOpener = document.activeElement;
+    searchModalEl.hidden = false;
+    searchInputEl.value = "";
+    renderSearchHits("");
+    searchInputEl.focus();
+  }
+
+  function closeSearch() {
+    searchModalEl.hidden = true;
+    if (state.lastOpener && typeof state.lastOpener.focus === "function") {
+      try { state.lastOpener.focus(); } catch (e) {}
+    }
+  }
+
+  function openInfo() {
+    state.lastOpener = document.activeElement;
+    renderInfoScreen();
+    infoModalEl.hidden = false;
+    const btn = infoModalEl.querySelector("button");
+    if (btn) btn.focus();
+  }
+
+  function closeInfo() {
+    infoModalEl.hidden = true;
+    if (state.lastOpener && typeof state.lastOpener.focus === "function") {
+      try { state.lastOpener.focus(); } catch (e) {}
+    }
+  }
+
+  /* ---------- Picking & sheet drag ---------- */
+
+  function pickAtClientPoint(clientX, clientY) {
+    if (!canvasEl || !camera || !activeMeshes.length) return;
+    const rect = canvasEl.getBoundingClientRect();
+    const ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+    const raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(ndc, camera);
+    const pickables = activeMeshes.filter((m) => m.visible && !(m.userData && m.userData.key === "skin"));
+    const hits = raycaster.intersectObjects(pickables, false);
+    if (!hits.length) return;
+    const hit = hits[0];
+    const obj = hit.object;
+    const ud = obj.userData || {};
+
+    if (state.mode === "whole" && ud.packId === "muscles" && hit.face) {
+      const midAttr = obj.geometry.getAttribute("_mid");
+      if (midAttr) {
+        const mid = Math.round(midAttr.getX(hit.face.a));
+        pickMuscleAt(mid);
+        return;
+      }
+    }
+
+    if (state.mode === "whole") {
+      state.selected = { type: "part", key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
+      state.sheetOpen = true;
+      applyWholeBodyVisibility();
+      renderInspector();
+      announce("Selected " + state.selected.title);
+    } else if (state.mode === "organ") {
+      state.selected = {
+        type: "part",
+        organId: state.organId,
+        key: ud.key,
+        side: ud.side,
+        fma: ud.fma,
+        title: ud.label || ud.key
+      };
+      state.sheetOpen = true;
+      applyOrganStyles();
+      renderInspector();
+      announce("Selected " + state.selected.title);
+    } else if (state.mode === "molecule" && (ud.type === "mitoComplex" || ud.type === "subunit" || ud.type === "nucleo")) {
+      state.selected = { type: ud.type, key: ud.key, label: ud.label, summary: ud.summary };
+      state.sheetOpen = true;
+      renderInspector();
+      announce("Selected " + ud.label);
+    }
+  }
+
+  function pickMuscleAt(mid) {
+    if (!manifest || !manifest.muscleNames) return null;
+    if (mid < 0 || mid >= manifest.muscleNames.length) return null;
+    const name = manifest.muscleNames[mid];
+    selectedMuscleMid = mid;
+    highlightMuscleMid(mid);
+    state.selected = { type: "muscle", mid, name };
+    state.sheetOpen = true;
+    renderInspector();
+    announce("Selected muscle " + name);
+    return name;
+  }
+
+  function wireSheetDrag() {
+    const top = sheetEl.querySelector(".as-sheet-top");
+    if (!top) return;
+    let dragging = false;
+    let startY = 0;
+    let startH = 58;
+    let moved = false;
+    const samples = [];
+
+    function rubberband(overshoot, dim) {
+      return (overshoot * dim * 0.55) / (dim + 0.55 * Math.abs(overshoot));
+    }
+
+    function project(vPxPerSec, decel = 0.996) {
+      return (vPxPerSec / 1000) * decel / (1 - decel);
+    }
+
+    top.addEventListener("pointerdown", (e) => {
+      if (window.innerWidth >= 768) return;
+      if (e.target.closest(".as-sheet-close")) return;
+      dragging = true;
+      moved = false;
+      startY = e.clientY;
+      startH = sheetEl.getBoundingClientRect().height;
+      samples.length = 0;
+      samples.push({ y: e.clientY, t: performance.now() });
+      sheetEl.classList.add("is-dragging");
+      try { top.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    top.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const now = performance.now();
+      samples.push({ y: e.clientY, t: now });
+      if (samples.length > 6) samples.shift();
+      const dy = startY - e.clientY;
+      if (Math.abs(dy) > 8) moved = true;
+      if (!moved) return;
+      const minH = 58;
+      const maxH = Math.round(window.innerHeight * 0.78);
+      const raw = startH + dy;
+      let nextH = raw;
+      if (raw < minH) nextH = minH - rubberband(minH - raw, 120);
+      else if (raw > maxH) nextH = maxH + rubberband(raw - maxH, 120);
+      sheetEl.style.height = Math.round(nextH) + "px";
+    });
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      sheetEl.classList.remove("is-dragging");
+      const curH = sheetEl.getBoundingClientRect().height;
+      sheetEl.style.height = "";
+
+      if (!moved) {
+        if (!state.sheetOpen) { state.sheetOpen = true; state.sheetFull = false; }
+        else if (!state.sheetFull) { state.sheetFull = true; }
+        else { state.sheetOpen = false; state.sheetFull = false; }
+      } else {
+        let velY = 0;
+        if (samples.length >= 2) {
+          const a = samples[0];
+          const b = samples[samples.length - 1];
+          const dt = Math.max(16, b.t - a.t);
+          velY = ((a.y - b.y) / dt) * 1000; // positive = dragging upward
+        }
+        const projectedH = curH + project(velY);
+        const snapPeek = 58;
+        const snapOpen = 254;
+        const snapFull = Math.round(window.innerHeight * 0.78);
+        const dPeek = Math.abs(projectedH - snapPeek);
+        const dOpen = Math.abs(projectedH - snapOpen);
+        const dFull = Math.abs(projectedH - snapFull);
+        if (dPeek <= dOpen && dPeek <= dFull) { state.sheetOpen = false; state.sheetFull = false; }
+        else if (dFull <= dOpen) { state.sheetOpen = true; state.sheetFull = true; }
+        else { state.sheetOpen = true; state.sheetFull = false; }
+      }
+      sheetEl.classList.toggle("is-open", state.sheetOpen);
+      sheetEl.classList.toggle("is-full", state.sheetFull);
+      renderToolbar();
+      updateLabels();
+    }
+
+    top.addEventListener("pointerup", endDrag);
+    top.addEventListener("pointercancel", endDrag);
+  }
+
+  /* ---------- DOM & Three.js initialization ---------- */
+
+  function ensureDom() {
+    if (rootEl) return;
+    rootEl = document.createElement("div");
+    rootEl.className = "as-overlay";
+    rootEl.id = "smdAnatoScale";
+    rootEl.setAttribute("role", "dialog");
+    rootEl.setAttribute("aria-modal", "true");
+    rootEl.setAttribute("aria-label", "AnatoScale 3D Viewer");
+    rootEl.innerHTML =
+      '<div class="as-main">' +
+        '<div class="as-stage-wrap">' +
+          '<div class="as-stage" id="asStage">' +
+            '<canvas class="as-canvas" id="asCanvas"></canvas>' +
+          "</div>" +
+          '<svg class="as-lab-svg" id="asLabSvg" aria-hidden="true"></svg>' +
+          '<div class="as-labels" id="asLabels" aria-label="Structure labels"></div>' +
+          '<div class="as-top" id="asTop">' +
+            '<header class="as-header">' +
+              '<button type="button" class="as-icon-btn" id="asBackBtn" aria-label="Back to RadioAnatome">' + ICO.back + "</button>" +
+              '<div class="as-tabs" role="tablist" aria-label="Scale level">' +
+                '<button type="button" class="as-tab" role="tab" data-mode="whole" aria-selected="true"><span class="as-tab-long">Whole </span>Body</button>' +
+                '<button type="button" class="as-tab" role="tab" data-mode="organ" aria-selected="false" tabindex="-1">Organs</button>' +
+                '<button type="button" class="as-tab" role="tab" data-mode="molecule" aria-selected="false" tabindex="-1">Mol<span class="as-tab-mol-long">ecules</span></button>' +
+                '<button type="button" class="as-tab" role="tab" data-mode="um" aria-selected="false" tabindex="-1">μM·Atlas</button>' +
+              "</div>" +
+              '<button type="button" class="as-icon-btn as-header-theme" id="asThemeBtn" aria-label="' + (state.theme === "light" ? "Switch to dark mode" : "Switch to light mode") + '">' + (state.theme === "light" ? ICO.moon : ICO.sun) + "</button>" +
+              '<button type="button" class="as-icon-btn" id="asSearchBtn" aria-label="Search anatomy and molecules">' + ICO.search + "</button>" +
+              '<button type="button" class="as-icon-btn" id="asInfoBtn" aria-label="About and credits">' + ICO.info + "</button>" +
+            "</header>" +
+            '<div class="as-strip" id="asStrip" role="region" aria-label="Specimen selector"></div>' +
+          "</div>" +
+          '<aside class="as-rail" id="asRail" aria-label="Parts list">' +
+            '<div class="as-rail-hd">' +
+              '<div class="as-rail-title" id="asRailTitle">Regions</div>' +
+              '<div class="as-rail-sub" id="asRailSub"></div>' +
+            "</div>" +
+            '<div class="as-rail-body" id="asRailBody"></div>' +
+          "</aside>" +
+          '<div class="as-ecg-wrap" id="asEcgWrap" hidden>' +
+            '<div class="as-ecg-hd"><span>LEAD II</span><span class="as-ecg-bpm" id="asEcgBpm">70 bpm</span></div>' +
+            '<canvas class="as-ecg-canvas" id="asEcgCanvas" width="240" height="72"></canvas>' +
+          "</div>" +
+          '<div class="as-scalebar" id="asScalebar"></div>' +
+          '<div class="as-telemetry" id="asTelemetry" hidden></div>' +
+          '<div class="as-toolbar" id="asToolbar" role="toolbar" aria-label="View controls"></div>' +
+          '<div class="as-um-hud" id="asUmHud" hidden role="region" aria-label="μM·Atlas micro to macro player"></div>' +
+          '<div class="as-status" id="asStatus" hidden></div>' +
+        "</div>" +
+        '<aside class="as-sheet" id="asSheet" aria-label="Inspector">' +
+          '<div class="as-sheet-top">' +
+            '<button type="button" class="as-sheet-handle" id="asSheetHandle" aria-label="Toggle inspector height">' +
+              '<span class="as-grab-bar" aria-hidden="true"></span>' +
+              '<span class="as-sheet-title" id="asSheetTitle">AnatoScale</span>' +
+              '<span class="as-sheet-sub" id="asSheetSub"></span>' +
+            "</button>" +
+            '<button type="button" class="as-icon-btn as-sheet-close" id="asSheetClose" aria-label="Hide inspector">' + ICO.close + "</button>" +
+          "</div>" +
+          '<div class="as-sheet-body" id="asSheetBody"></div>' +
+        "</aside>" +
+      "</div>" +
+      '<div class="as-modal" id="asSearch" hidden role="dialog" aria-label="Search AnatoScale">' +
+        '<header class="as-modal-header">' +
+          '<button type="button" class="as-icon-btn" id="asSearchClose" aria-label="Close search">' + ICO.back + "</button>" +
+          '<span class="as-sheet-title" style="padding-left:6px">Search</span>' +
+        "</header>" +
+        '<div class="as-search-input-wrap"><input type="search" class="as-search-input" id="asSearchInput" placeholder="Search parts, FMA IDs, 201 muscles, or drugs" autocomplete="off" spellcheck="false" /></div>' +
+        '<div class="as-modal-body" id="asSearchResults"></div>' +
+      "</div>" +
+      '<div class="as-modal" id="asInfo" hidden role="dialog" aria-label="About AnatoScale">' +
+        '<header class="as-modal-header">' +
+          '<button type="button" class="as-icon-btn" id="asInfoClose" aria-label="Close info">' + ICO.back + "</button>" +
+          '<span class="as-sheet-title" style="padding-left:6px">About AnatoScale</span>' +
+        "</header>" +
+        '<div class="as-modal-body" id="asInfoBody"></div>' +
+      "</div>" +
+      '<div class="as-sr" id="asLive" role="status" aria-live="polite"></div>';
+
+    document.body.appendChild(rootEl);
+
+    stageEl = rootEl.querySelector("#asStage");
+    canvasEl = rootEl.querySelector("#asCanvas");
+    labSvgEl = rootEl.querySelector("#asLabSvg");
+    labelsEl = rootEl.querySelector("#asLabels");
+    scalebarEl = rootEl.querySelector("#asScalebar");
+    ecgWrapEl = rootEl.querySelector("#asEcgWrap");
+    ecgCanvasEl = rootEl.querySelector("#asEcgCanvas");
+    ecgBpmEl = rootEl.querySelector("#asEcgBpm");
+    telemetryEl = rootEl.querySelector("#asTelemetry");
+    railTitleEl = rootEl.querySelector("#asRailTitle");
+    railSubEl = rootEl.querySelector("#asRailSub");
+    railBodyEl = rootEl.querySelector("#asRailBody");
+    statusEl = rootEl.querySelector("#asStatus");
+    stripEl = rootEl.querySelector("#asStrip");
+    toolbarEl = rootEl.querySelector("#asToolbar");
+    umHudEl = rootEl.querySelector("#asUmHud");
+    sheetEl = rootEl.querySelector("#asSheet");
+    sheetTitleEl = rootEl.querySelector("#asSheetTitle");
+    sheetSubEl = rootEl.querySelector("#asSheetSub");
+    sheetBodyEl = rootEl.querySelector("#asSheetBody");
+    srLiveEl = rootEl.querySelector("#asLive");
+    searchModalEl = rootEl.querySelector("#asSearch");
+    searchInputEl = rootEl.querySelector("#asSearchInput");
+    searchResultsEl = rootEl.querySelector("#asSearchResults");
+    infoModalEl = rootEl.querySelector("#asInfo");
+    infoBodyEl = rootEl.querySelector("#asInfoBody");
+
+    wireEvents();
+    initThree();
+  }
+
+  function applyTheme(nextTheme) {
+    if (nextTheme === "light" || nextTheme === "dark") state.theme = nextTheme;
+    const isLight = state.theme === "light";
+    if (rootEl) rootEl.setAttribute("data-theme", state.theme);
+    try { window.localStorage.setItem("smd_anatoscale_theme", state.theme); } catch (e) {}
+
+    const themeBtn = rootEl && rootEl.querySelector("#asThemeBtn");
+    if (themeBtn) {
+      themeBtn.innerHTML = isLight ? ICO.moon : ICO.sun;
+      themeBtn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+    }
+
+    if (renderer && scene) {
+      const bgHex = isLight ? 0xF3F4F6 : 0x0E0F12;
+      renderer.setClearColor(bgHex, 1);
+      scene.background = new THREE.Color(bgHex);
+      renderer.toneMappingExposure = isLight ? 1.02 : 1.08;
+    }
+    if (backdropMesh && backdropMesh.material && backdropMesh.material.uniforms) {
+      const u = backdropMesh.material.uniforms;
+      if (isLight) {
+        u.uTop.value.setHex(0xFFFFFF);
+        u.uHorizon.value.setHex(0xF1F3F5);
+        u.uBottom.value.setHex(0xE2E5EB);
+      } else {
+        u.uTop.value.setHex(0x1D2026);
+        u.uHorizon.value.setHex(0x121418);
+        u.uBottom.value.setHex(0x0A0B0D);
+      }
+    }
+    if (hemiLight && keyLight && rimLight && fillLight) {
+      if (isLight) {
+        hemiLight.color.setHex(0xFFFFFF);
+        hemiLight.groundColor.setHex(0xD4D9E2);
+        hemiLight.intensity = 0.72;
+        keyLight.color.setHex(0xFFFBF5);
+        keyLight.intensity = 1.25;
+        rimLight.color.setHex(0xD2E1F2);
+        rimLight.intensity = 0.58;
+        fillLight.color.setHex(0xE5EAF2);
+        fillLight.intensity = 0.45;
+      } else {
+        hemiLight.color.setHex(0xEAECEF);
+        hemiLight.groundColor.setHex(0x16181D);
+        hemiLight.intensity = 0.46;
+        keyLight.color.setHex(0xFFF8F0);
+        keyLight.intensity = 1.32;
+        rimLight.color.setHex(0xCBD5E1);
+        rimLight.intensity = 0.85;
+        fillLight.color.setHex(0x7A8494);
+        fillLight.intensity = 0.36;
+      }
+    }
+    for (const m of activeMeshes) {
+      const fm = m.userData && m.userData.fresnelMat;
+      if (fm && fm.uniforms) {
+        const isSkin = m.userData.key === "skin";
+        if (isLight) {
+          fm.uniforms.uRimColor.value.setHex(isSkin ? 0x52647A : 0x45566B);
+          fm.uniforms.uBaseAlpha.value = isSkin ? 0.03 : 0.05;
+          fm.uniforms.uEdgeAlpha.value = isSkin ? 0.24 : 0.36;
+        } else {
+          fm.uniforms.uRimColor.value.setHex(isSkin ? 0xC8D4E3 : 0xDCE6F2);
+          fm.uniforms.uBaseAlpha.value = isSkin ? 0.025 : 0.04;
+          fm.uniforms.uEdgeAlpha.value = isSkin ? 0.26 : 0.40;
+        }
+      }
+    }
+    renderToolbar();
+    needsRender = true;
+  }
+
+  function initThree() {
+    renderer = new THREE.WebGLRenderer({
+      canvas: canvasEl,
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance",
+      preserveDrawingBuffer: true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x0E0F12, 1);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0E0F12);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envRT.texture;
+    pmrem.dispose();
+
+    backdropMesh = createBackdropDome();
+    scene.add(backdropMesh);
+
+    hemiLight = new THREE.HemisphereLight(0xEAECEF, 0x16181D, 0.48);
+    keyLight = new THREE.DirectionalLight(0xFFF8F0, 1.32);
+    keyLight.position.set(60, 125, 115);
+    rimLight = new THREE.DirectionalLight(0xCBD5E1, 0.85);
+    rimLight.position.set(-85, 65, -95);
+    fillLight = new THREE.DirectionalLight(0x7A8494, 0.38);
+    fillLight.position.set(-40, -60, 75);
+    scene.add(hemiLight, keyLight, rimLight, fillLight);
+
+    applyTheme(state.theme);
+
+    contentGroup = new THREE.Group();
+    scene.add(contentGroup);
+
+    camera = new THREE.PerspectiveCamera(40, 1, 0.1, 2000);
+    camera.position.set(45, 95, 220);
+
+    controls = new OrbitControls(camera, canvasEl);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.addEventListener("start", cancelGlide);
+    controls.addEventListener("change", () => { needsRender = true; });
+
+    resizeCanvas();
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObs = new ResizeObserver(resizeCanvas);
+      resizeObs.observe(stageEl);
+    }
+    window.addEventListener("resize", resizeCanvas);
+  }
+
+  function resizeCanvas() {
+    if (!renderer || !stageEl || !state.open) return;
+    const w = Math.max(1, stageEl.clientWidth);
+    const h = Math.max(1, stageEl.clientHeight);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    needsRender = true;
+  }
+
+  function drawEcgFrame(beatPhase) {
+    if (!ecgCanvasEl || !ecgWrapEl || ecgWrapEl.hidden) return;
+    const ctx = ecgCanvasEl.getContext("2d");
+    if (!ctx) return;
+    const w = ecgCanvasEl.width;
+    const h = ecgCanvasEl.height;
+    ecgHistory[ecgCursor] = ecgSample(beatPhase);
+    ecgCursor = (ecgCursor + 1) % ecgHistory.length;
+
+    const isLight = state.theme === "light";
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = isLight ? "rgba(20, 133, 115, 0.16)" : "rgba(66, 205, 181, 0.16)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.68);
+    ctx.lineTo(w, h * 0.68);
+    ctx.stroke();
+
+    ctx.strokeStyle = isLight ? "#148573" : "#42cdb5";
+    ctx.lineWidth = 2.4;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    for (let i = 0; i < ecgHistory.length; i++) {
+      const idx = (ecgCursor + i) % ecgHistory.length;
+      const x = (i / (ecgHistory.length - 1)) * w;
+      const y = h * 0.68 - ecgHistory[idx] * h * 0.52;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  function tick() {
+    if (!state.open) { rafId = 0; return; }
+    rafId = requestAnimationFrame(tick);
+    const now = performance.now();
+    const dt = lastFrameMs ? Math.min(0.05, (now - lastFrameMs) / 1000) : 0.016;
+    lastFrameMs = now;
+
+    if (glide) {
+      const t = Math.min(1, (now - glide.start) / glide.dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      camera.position.lerpVectors(glide.fromPos, glide.toPos, ease);
+      controls.target.lerpVectors(glide.fromTarget, glide.toTarget, ease);
+      if (t >= 1) glide = null;
+      needsRender = true;
+    }
+
+    const animate = state.playing && !reducedMotion();
+    if (animate) {
+      simTime += dt;
+      if (state.mode === "organ" && state.organId === "heart") {
+        const bps = Math.max(0.5, state.heartBpm / 60);
+        const phase = (simTime * bps) % 1;
+        const beat = Math.exp(-Math.pow((phase - 0.34) / 0.075, 2));
+        const sc = 1 + 0.032 * beat;
+        contentGroup.scale.set(sc, sc * (1 - 0.008 * beat), sc);
+        drawEcgFrame(phase);
+        needsRender = true;
+      } else if (state.mode === "organ" && state.organId === "lungs") {
+        const breath = 0.5 - 0.5 * Math.cos(simTime * (2 * Math.PI / 4.2));
+        const sc = 1 + 0.022 * breath;
+        contentGroup.scale.set(sc, 1 + 0.014 * breath, sc);
+        needsRender = true;
+      } else if (state.mode === "whole") {
+        const pulse = Math.exp(-Math.pow(((simTime * 1.15) % 1 - 0.34) / 0.08, 2));
+        for (const m of activeMeshes) {
+          if (m.userData && (m.userData.key === "heart" || m.userData.key === "aorta")) {
+            const s = 1 + 0.025 * pulse;
+            m.scale.set(s, s, s);
+          }
+        }
+        needsRender = true;
+      } else if (state.mode === "molecule" && state.molId === "mito") {
+        for (const m of activeMeshes) {
+          if (m.userData && m.userData.key === "rotor") {
+            m.rotation.y += dt * 1.65;
+          }
+          if (m.userData && m.userData.key && m.material && m.material.emissive) {
+            const order = ["c1", "c2", "c3", "cytc", "c4", "rotor"];
+            const oi = order.indexOf(m.userData.key);
+            if (oi >= 0) {
+              const wave = Math.max(0, Math.sin(simTime * 2.4 - oi * 1.05));
+              m.material.emissive.setHex(0x164E46);
+              m.material.emissiveIntensity = 0.08 + 0.38 * Math.pow(wave, 3);
+            }
+          }
+        }
+        needsRender = true;
+      } else if (state.mode === "molecule" && state.molId === "nucleosome-1kx5") {
+        const s = 1 + 0.012 * Math.sin(simTime * 1.4);
+        contentGroup.scale.set(s, s, s);
+        needsRender = true;
+      } else {
+        contentGroup.scale.set(1, 1, 1);
+      }
+    } else if (state.mode === "organ" && state.organId === "heart") {
+      drawEcgFrame(0.305);
+    } else {
+      contentGroup.scale.set(1, 1, 1);
+    }
+
+    // Smooth drug dock/undock interpolation
+    if (primaryLigandGroups.length) {
+      const target = state.molDocked ? 1 : 0;
+      const diff = target - dockAnim;
+      if (Math.abs(diff) > 0.002) {
+        dockAnim += diff * (reducedMotion() ? 1 : Math.min(1, dt * 6));
+        for (const grp of primaryLigandGroups) {
+          const ud = grp.userData || {};
+          if (ud.restPos && ud.undockDir) {
+            grp.position.copy(ud.restPos).addScaledVector(ud.undockDir, (1 - dockAnim) * 5.2);
+          }
+        }
+        needsRender = true;
+      }
+    }
+
+    // Guided μM·Atlas auto-play timer (pauses on user touch/drag via canvas pointerdown)
+    if (state.umActive && state.umPlaying && !state.loadingMsg) {
+      const stepDur = 4.2 / Math.max(0.5, state.umSpeed);
+      state.umElapsed += dt;
+      if (umProgressFillEl) {
+        umProgressFillEl.style.width = Math.min(100, Math.round((state.umElapsed / stepDur) * 100)) + "%";
+      }
+      if (state.umElapsed >= stepDur) {
+        const chain = currentUmChain();
+        state.umStepIdx = (state.umStepIdx + 1) % chain.steps.length;
+        state.umElapsed = 0;
+        applyUmStep(chain.steps[state.umStepIdx], true);
+      }
+    }
+
+    controls.update();
+    if (needsRender) {
+      renderer.render(scene, camera);
+      updateLabels();
+      needsRender = false;
+    }
+  }
+
+  function wireEvents() {
+    rootEl.querySelector("#asBackBtn").addEventListener("click", back);
+    rootEl.querySelector("#asSearchBtn").addEventListener("click", openSearch);
+    rootEl.querySelector("#asInfoBtn").addEventListener("click", openInfo);
+    const headerThemeBtn = rootEl.querySelector("#asThemeBtn");
+    if (headerThemeBtn) {
+      headerThemeBtn.addEventListener("click", () => {
+        applyTheme(state.theme === "light" ? "dark" : "light");
+        announce("Switched to " + state.theme + " mode");
+      });
+    }
+    rootEl.querySelector("#asSearchClose").addEventListener("click", closeSearch);
+    rootEl.querySelector("#asInfoClose").addEventListener("click", closeInfo);
+    rootEl.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        back();
+      }
+    });
+    if (statusEl) {
+      statusEl.addEventListener("click", (e) => {
+        if (e.target.closest("[data-status-retry]") && typeof lastRetryFn === "function") {
+          const fn = lastRetryFn;
+          lastRetryFn = null;
+          fn();
+        }
+      });
+    }
+    if (labelsEl) {
+      labelsEl.addEventListener("click", (e) => {
+        const lb = e.target.closest(".as-lab");
+        if (!lb) return;
+        const key = lb.getAttribute("data-lab-key");
+        const side = lb.getAttribute("data-lab-side") || "";
+        const found = activeMeshes.find((m) => m.userData && m.userData.key === key && (!side || m.userData.side === side));
+        if (!found) return;
+        const ud = found.userData;
+        if (state.mode === "whole") {
+          state.selected = { type: "part", key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
+          state.sheetOpen = true;
+          applyWholeBodyVisibility();
+        } else if (state.mode === "organ") {
+          state.selected = { type: "part", organId: state.organId, key: ud.key, side: ud.side, fma: ud.fma, title: ud.label || ud.key };
+          state.sheetOpen = true;
+          applyOrganStyles();
+        } else {
+          state.selected = { type: ud.type || "molecule", key: ud.key, label: ud.label, summary: ud.summary };
+          state.sheetOpen = true;
+        }
+        renderInspector();
+        renderRail();
+        updateLabels();
+      });
+    }
+    if (railBodyEl) {
+      railBodyEl.addEventListener("click", (e) => {
+        const jo = e.target.closest("[data-jump-organ]");
+        if (jo) { loadOrganView(jo.getAttribute("data-jump-organ")); return; }
+        const jm = e.target.closest("[data-jump-mol]");
+        if (jm) { loadMoleculeView(jm.getAttribute("data-jump-mol")); return; }
+        const pb = e.target.closest("[data-part-key]");
+        if (pb) {
+          state.selected = {
+            type: "part",
+            organId: state.organId,
+            key: pb.getAttribute("data-part-key"),
+            side: pb.getAttribute("data-part-side"),
+            fma: pb.getAttribute("data-part-fma"),
+            title: pb.getAttribute("data-part-label")
+          };
+          applyOrganStyles();
+          renderInspector();
+          renderRail();
+          focusSelected(false);
+        }
+      });
+    }
+    rootEl.querySelector("#asSheetClose").addEventListener("click", () => {
+      state.sheetOpen = false;
+      sheetEl.classList.remove("is-open");
+      renderToolbar();
+      updateLabels();
+    });
+
+    // Keyboard roving tabs
+    const tablist = rootEl.querySelector(".as-tabs");
+    tablist.addEventListener("click", (e) => {
+      const btn = e.target.closest(".as-tab");
+      if (!btn) return;
+      const nextMode = btn.getAttribute("data-mode");
+      if (nextMode === state.mode) return;
+      switchMode(nextMode);
+    });
+    tablist.addEventListener("keydown", (e) => {
+      const tabs = Array.from(tablist.querySelectorAll(".as-tab"));
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabs.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        tabs[nextIdx].focus();
+        switchMode(tabs[nextIdx].getAttribute("data-mode"));
+      }
+    });
+
+    // Specimen strip
+    stripEl.addEventListener("click", (e) => {
+      const umc = e.target.closest("[data-um-chain]");
+      if (umc) {
+        state.umChainId = umc.getAttribute("data-um-chain");
+        state.umStepIdx = 0;
+        state.umPlaying = true;
+        state.umElapsed = 0;
+        const chain = currentUmChain();
+        applyUmStep(chain.steps[0], true);
+        return;
+      }
+      const lb = e.target.closest("[data-layer]");
+      if (lb) { toggleWholeLayer(lb.getAttribute("data-layer")); return; }
+      const ob = e.target.closest("[data-organ]");
+      if (ob) { loadOrganView(ob.getAttribute("data-organ")); return; }
+      const mb = e.target.closest("[data-mol]");
+      if (mb) { loadMoleculeView(mb.getAttribute("data-mol")); }
+    });
+    stripEl.addEventListener("change", (e) => {
+      if (e.target && e.target.id === "asMolCat") {
+        state.molCategory = e.target.value;
+        renderStrip();
+      }
+    });
+
+    // Toolbar roving tabindex + actions
+    toolbarEl.addEventListener("keydown", (e) => {
+      const btns = Array.from(toolbarEl.querySelectorAll("button"));
+      const idx = btns.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % btns.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + btns.length) % btns.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = btns.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        btns[idx].tabIndex = -1;
+        btns[nextIdx].tabIndex = 0;
+        btns[nextIdx].focus();
+      }
+    });
+
+    toolbarEl.addEventListener("input", (e) => {
+      if (e.target && e.target.id === "asExplodeInput") {
+        state.explode = Math.max(0, Math.min(1, Number(e.target.value) / 100));
+        applyExplode();
+        updateLabels();
+      } else if (e.target && e.target.id === "asBpmInput") {
+        state.heartBpm = Math.max(45, Math.min(140, Number(e.target.value) || 70));
+        updateTelemetry();
+      }
+    });
+
+    toolbarEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tool]");
+      if (!btn) return;
+      const act = btn.getAttribute("data-tool");
+      if (act === "play") {
+        state.playing = !state.playing;
+        renderToolbar();
+        updateTelemetry();
+      } else if (act === "labels") {
+        state.showLabels = !state.showLabels;
+        updateLabels();
+        renderToolbar();
+        announce(state.showLabels ? "Labels shown" : "Labels hidden");
+      } else if (act === "theme") {
+        applyTheme(state.theme === "light" ? "dark" : "light");
+        announce("Switched to " + state.theme + " mode");
+      } else if (act === "reset") {
+        state.isolatedKey = null;
+        state.explode = 0;
+        applyExplode();
+        frameCameraToBox(visibleBox(), new THREE.Vector3(0.32, 0.14, 1), false);
+        renderToolbar();
+      } else if (act === "colorRegion") {
+        state.colorByRegion = !state.colorByRegion;
+        if (state.mode === "whole") applyWholeBodyVisibility();
+        else applyOrganStyles();
+        renderToolbar();
+      } else if (act === "toggleDock") {
+        state.molDocked = !state.molDocked;
+        renderToolbar();
+        updateTelemetry();
+      } else if (act === "sheet") {
+        state.sheetOpen = !state.sheetOpen;
+        renderInspector();
+        renderToolbar();
+        updateLabels();
+      } else if (act.startsWith("toggleLayer:")) {
+        toggleWholeLayer(act.split(":")[1]);
+      } else if (act === "fadeShell") {
+        state.organFadeShell = !state.organFadeShell;
+        applyOrganStyles();
+        renderToolbar();
+      } else if (act.startsWith("openMol:")) {
+        loadMoleculeView(act.split(":")[1]);
+      } else if (act === "toggleCut") {
+        state.molCut = !state.molCut;
+        renderCurrentMolecule(true);
+        renderToolbar();
+      } else if (act === "focusSite") {
+        focusSelected(false);
+      } else if (act === "toggleMem") {
+        state.molMembrane = !state.molMembrane;
+        renderCurrentMolecule(true);
+        renderToolbar();
+      } else if (act === "toggleOct") {
+        state.octState = state.octState === "outward" ? "inward" : "outward";
+        renderCurrentMolecule(true);
+        renderToolbar();
+      } else if (act === "toggleGprot") {
+        state.molGprot = !state.molGprot;
+        renderCurrentMolecule(true);
+        renderToolbar();
+      } else if (act === "toggleCompare") {
+        state.molCompare = !state.molCompare;
+        renderCurrentMolecule(true);
+        renderToolbar();
+      }
+    });
+
+    // Inspector actions
+    sheetBodyEl.addEventListener("click", (e) => {
+      const actBtn = e.target.closest("[data-sheet-act]");
+      if (actBtn) {
+        const a = actBtn.getAttribute("data-sheet-act");
+        if (a === "isolate" && state.selected && state.selected.key) {
+          state.isolatedKey = state.isolatedKey === state.selected.key ? null : state.selected.key;
+          if (state.mode === "whole") applyWholeBodyVisibility();
+          else applyOrganStyles();
+          renderInspector();
+        } else if (a === "clearSel") {
+          state.selected = null;
+          state.isolatedKey = null;
+          if (selectedMuscleMid >= 0) highlightMuscleMid(-1);
+          if (state.mode === "whole") applyWholeBodyVisibility();
+          else applyOrganStyles();
+          renderInspector();
+        } else if (a === "focus") {
+          focusSelected(false);
+        }
+        return;
+      }
+
+      const latBtn = e.target.closest("[data-lat]");
+      if (latBtn) {
+        state.laterality = latBtn.getAttribute("data-lat");
+        applyOrganStyles();
+        renderInspector();
+        return;
+      }
+
+      const partBtn = e.target.closest("[data-part-key]");
+      if (partBtn) {
+        state.selected = {
+          type: "part",
+          organId: state.organId,
+          key: partBtn.getAttribute("data-part-key"),
+          side: partBtn.getAttribute("data-part-side"),
+          fma: partBtn.getAttribute("data-part-fma"),
+          title: partBtn.getAttribute("data-part-label")
+        };
+        applyOrganStyles();
+        renderInspector();
+        focusSelected(false);
+        return;
+      }
+
+      const jo = e.target.closest("[data-jump-organ]");
+      if (jo) { loadOrganView(jo.getAttribute("data-jump-organ")); return; }
+
+      const jm = e.target.closest("[data-jump-mol]");
+      if (jm) { loadMoleculeView(jm.getAttribute("data-jump-mol")); return; }
+
+      const ct = e.target.closest("[data-ct-mod]");
+      if (ct && window.ATLAS && typeof window.ATLAS.openAt === "function") {
+        const mod = ct.getAttribute("data-ct-mod");
+        const sid = ct.getAttribute("data-ct-sid");
+        const sl = Number(ct.getAttribute("data-ct-slice")) || 1;
+        close();
+        window.ATLAS.openAt(mod, sid, sl);
+        return;
+      }
+
+      const nb = e.target.closest("[data-nucleo]");
+      if (nb) {
+        const k = nb.getAttribute("data-nucleo");
+        state.nucleoVis[k] = !state.nucleoVis[k];
+        renderCurrentMolecule(true);
+        renderInspector();
+        return;
+      }
+
+      const mitoBtn = e.target.closest("[data-mito]");
+      if (mitoBtn) {
+        const k = mitoBtn.getAttribute("data-mito");
+        const info = MITO_INFO[k];
+        if (info) {
+          state.selected = { type: "mitoComplex", key: k, label: info.label, summary: info.summary };
+          renderInspector();
+          const m = activeMeshes.find((x) => x.userData && x.userData.key === k);
+          if (m) frameCameraToBox(new THREE.Box3().setFromObject(m), new THREE.Vector3(0.32, 0.14, 1), false);
+        }
+      }
+    });
+
+    // Search input
+    searchInputEl.addEventListener("input", () => renderSearchHits(searchInputEl.value));
+    searchResultsEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-clear-search]")) {
+        searchInputEl.value = "";
+        renderSearchHits("");
+        searchInputEl.focus();
+        return;
+      }
+      const btn = e.target.closest("[data-hit-idx]");
+      if (!btn || !searchResultsEl._hits) return;
+      const hit = searchResultsEl._hits[Number(btn.getAttribute("data-hit-idx"))];
+      if (hit) handleSearchHit(hit);
+    });
+
+    if (umHudEl) {
+      umHudEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-um]");
+        if (!btn) return;
+        const act = btn.getAttribute("data-um");
+        const chain = currentUmChain();
+        if (act === "toggle") {
+          state.umPlaying = !state.umPlaying;
+          renderUmHud();
+        } else if (act === "prev") {
+          state.umStepIdx = (state.umStepIdx - 1 + chain.steps.length) % chain.steps.length;
+          applyUmStep(chain.steps[state.umStepIdx], state.umPlaying);
+        } else if (act === "next") {
+          state.umStepIdx = (state.umStepIdx + 1) % chain.steps.length;
+          applyUmStep(chain.steps[state.umStepIdx], state.umPlaying);
+        } else if (act === "speed") {
+          state.umSpeed = state.umSpeed === 1 ? 1.5 : (state.umSpeed === 1.5 ? 0.5 : 1);
+          renderUmHud();
+        }
+      });
+      umHudEl.addEventListener("input", (e) => {
+        if (e.target && e.target.id === "asUmScrubber") {
+          const idx = Math.max(0, Math.min(UM_SCALE_STOPS.length - 1, Number(e.target.value) || 0));
+          state.umScaleIdx = idx;
+          state.umPlaying = false;
+          state.umElapsed = 0;
+          const stop = UM_SCALE_STOPS[idx];
+          applyUmStep(stop, false);
+        }
+      });
+    }
+
+    // Canvas click picking vs orbit drag (also pauses μM·Atlas auto-play for tap-to-take-over)
+    let downX = 0;
+    let downY = 0;
+    canvasEl.addEventListener("pointerdown", (e) => {
+      downX = e.clientX;
+      downY = e.clientY;
+      cancelGlide();
+      if (state.umActive && state.umPlaying) {
+        state.umPlaying = false;
+        renderUmHud();
+        announce("Paused journey for manual inspection");
+      }
+    });
+    canvasEl.addEventListener("pointerup", (e) => {
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
+        pickAtClientPoint(e.clientX, e.clientY);
+      }
+    });
+
+    wireSheetDrag();
+  }
+
+  function switchMode(nextMode) {
+    state.isolatedKey = null;
+    state.selected = null;
+    if (window.innerWidth < 768) state.sheetOpen = false;
+    if (nextMode === "um") {
+      state.umActive = true;
+      state.umStepIdx = 0;
+      state.umPlaying = !reducedMotion();
+      state.umElapsed = 0;
+      renderTabs();
+      renderStrip();
+      const chain = currentUmChain();
+      applyUmStep(chain.steps[0], state.umPlaying);
+      return;
+    }
+    state.umActive = false;
+    state.umPlaying = false;
+    state.mode = nextMode;
+    renderTabs();
+    if (nextMode === "whole") loadWholeBodyView();
+    else if (nextMode === "organ") loadOrganView(state.organId || "heart");
+    else loadMoleculeView(state.molId || "statin");
+  }
+
+  async function open(opts) {
+    if (!enabled()) return false;
+    ensureDom();
+    state.open = true;
+    state.lastOpener = document.activeElement;
+    rootEl.classList.add("on");
+    document.body.classList.add("as-lock");
+    resizeCanvas();
+    if (!rafId) tick();
+
+    try {
+      await ensureManifest();
+    } catch (err) {
+      state.errorCount++;
+      setStatus("Could not load AnatoScale manifest: " + err.message, { error: true });
+      return false;
+    }
+
+    if (opts && opts.mode === "organ" && opts.organId) {
+      await loadOrganView(opts.organId);
+    } else if (opts && opts.mode === "molecule" && opts.molId) {
+      await loadMoleculeView(opts.molId);
+    } else {
+      state.mode = "whole";
+      renderTabs();
+      await loadWholeBodyView();
+    }
+    return true;
+  }
+
+  function openOrgan(id, opts) {
+    return open(Object.assign({}, opts, { mode: "organ", organId: id }));
+  }
+
+  function openMolecule(id, opts) {
+    return open(Object.assign({}, opts, { mode: "molecule", molId: id }));
+  }
+
+  function isOpen() {
+    return !!state.open;
+  }
+
+  function back() {
+    if (!state.open) return false;
+    if (searchModalEl && !searchModalEl.hidden) { closeSearch(); return true; }
+    if (infoModalEl && !infoModalEl.hidden) { closeInfo(); return true; }
+    close();
+    return true;
+  }
+
+  function close() {
+    if (!state.open) return;
+    state.open = false;
+    cancelGlide();
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (rootEl) rootEl.classList.remove("on");
+    document.body.classList.remove("as-lock");
+    if (state.lastOpener && typeof state.lastOpener.focus === "function") {
+      try { state.lastOpener.focus(); } catch (e) {}
+    }
+  }
+
+  function readFrame() {
+    if (!renderer || !scene || !camera) return { lit: 0, hash: "0", width: 0, height: 0 };
+    renderer.render(scene, camera);
+    const gl = renderer.getContext();
+    const w = gl.drawingBufferWidth;
+    const h = gl.drawingBufferHeight;
+    if (!w || !h) return { lit: 0, hash: "0", width: w, height: h };
+    const sampleCols = 64;
+    const sampleRows = 64;
+    const px = new Uint8Array(4);
+    let lit = 0;
+    let hash = 2166136261;
+    for (let r = 0; r < sampleRows; r++) {
+      const y = Math.floor(((r + 0.5) / sampleRows) * h);
+      for (let c = 0; c < sampleCols; c++) {
+        const x = Math.floor(((c + 0.5) / sampleCols) * w);
+        gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        const bgR = state.theme === "light" ? 243 : 14;
+        const bgG = state.theme === "light" ? 244 : 15;
+        const bgB = state.theme === "light" ? 246 : 18;
+        const dr = Math.abs(px[0] - bgR);
+        const dg = Math.abs(px[1] - bgG);
+        const db = Math.abs(px[2] - bgB);
+        if (dr + dg + db > 14) lit++;
+        hash = Math.imul(hash ^ px[0] ^ (px[1] << 3) ^ (px[2] << 6), 16777619) >>> 0;
+      }
+    }
+    return { lit, hash: hash.toString(16), width: w, height: h };
+  }
+
+  const API = {
+    open,
+    openOrgan,
+    openMolecule,
+    isOpen,
+    back,
+    close,
+    enabled,
+    _pickMuscleAt: pickMuscleAt,
+    _readFrame: readFrame,
+    setTheme: applyTheme,
+    parseNodeName,
+    parseGlb,
+    decodeMolMesh,
+    mitoOffsetFor,
+    buildSearchIndex,
+    validateManifest
+  };
+  Object.defineProperty(API, "_state", {
+    get() {
+      return {
+        open: state.open,
+        theme: state.theme,
+        mode: state.mode,
+        organId: state.organId,
+        molId: state.molId,
+        molCut: state.molCut,
+        molCompare: state.molCompare,
+        molMembrane: state.molMembrane,
+        molDocked: state.molDocked,
+        octState: state.octState,
+        layers: Object.assign({}, state.layers),
+        selected: state.selected,
+        selectedMuscleMid,
+        sheetOpen: state.sheetOpen,
+        sheetFull: state.sheetFull,
+        showLabels: state.showLabels,
+        playing: state.playing,
+        explode: state.explode,
+        colorByRegion: state.colorByRegion,
+        heartBpm: state.heartBpm,
+        umActive: state.umActive,
+        umChainId: state.umChainId,
+        umStepIdx: state.umStepIdx,
+        umPlaying: state.umPlaying,
+        umSpeed: state.umSpeed,
+        umScaleIdx: state.umScaleIdx,
+        labelCount: labelAnchors.length,
+        loadingMsg: state.loadingMsg,
+        errorCount: state.errorCount,
+        meshCount: activeMeshes.length,
+        manifestLoaded: !!manifest,
+        searchCount: searchIndex.length,
+        infoVisible: !!(infoModalEl && !infoModalEl.hidden),
+        searchVisible: !!(searchModalEl && !searchModalEl.hidden)
+      };
+    }
+  });
+
+  window.ANATOSCALE = API;
+}
+
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  createRuntime();
+}
