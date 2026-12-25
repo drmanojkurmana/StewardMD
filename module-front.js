@@ -63,7 +63,7 @@
     ob.observe(D.body, { childList: true });
     // A tap inside the module asked for: it is in front already, even if still sliding in, so what the tap opens goes above it
     // (the CliniX OSCE opened from Tokós stayed hidden behind it).
-    D.addEventListener("click", function (e) { var el = asked && get(asked); if (el && el.contains(e.target)) { tapped = asked; asked = ""; } }, true);
+    D.addEventListener("click", function (e) { var el = asked && get(asked); if (el && el.contains(e.target)) { tapped = seen.indexOf(asked) < 0 ? asked : ""; asked = ""; } }, true);
     var route = G.SMD_openRoute;
     if (typeof route === "function") G.SMD_openRoute = function (act) { var r = route.apply(this, arguments); if (ROUTE[act]) want(ROUTE[act]); return r; };
     scan();
