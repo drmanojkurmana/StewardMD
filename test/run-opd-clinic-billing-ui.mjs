@@ -293,6 +293,14 @@ try {
     if (!(await until(`return !!document.querySelector(".rc") && !document.getElementById("rcPrint").disabled;`))) return "no receipt: " + (await ev(`return JSON.stringify({sheet:(document.getElementById("shiftOv")||{}).innerText||null, err:(document.getElementById("rcErr")||{}).textContent, open:!!document.getElementById("rcOpen"), page:document.getElementById("app").innerText.slice(0,200)});`));
     const text = await ev(`return document.querySelector(".rc").innerText;`);
     if (!/RCP\/\d{4}\/000001/.test(text) || !/Ravi Kumar/.test(text) || !/Amoxicillin 500mg x 15/.test(text) || /DUPLICATE/.test(text)) return text;
+    // In the phone app: a cancelled share sheet is not a print; a finished one sends a complete file and never calls window.print().
+    await ev(`window.__files=[]; window.__cancel=true; window.Capacitor={isNativePlatform:function(){return true;},Plugins:{Filesystem:{writeFile:function(o){window.__files.push(o.data);return Promise.resolve({uri:"file:///r.html"});}},Share:{share:function(){return window.__cancel?Promise.reject(new Error("cancelled")):Promise.resolve({});}}}}; document.getElementById("rcPrint").click(); return 1;`);
+    if (!(await until(`return /not printed/.test(document.getElementById("rcErr").textContent) && !document.getElementById("rcPrint").disabled;`))) return "a cancelled share was not reported";
+    await ev(`window.__cancel=false; document.getElementById("rcPrint").click(); return 1;`);
+    if (!(await until(`return /DUPLICATE/.test(document.querySelector(".rc").innerText);`))) return "the shared copy was not counted";
+    const file = await ev(`return window.__files[1];`);
+    if (/DUPLICATE/.test(file) || !/Ravi Kumar/.test(file) || !/@page\{size:A5/.test(file) || !/\.rc td/.test(file) || (await ev(`return window.__prints;`)) !== 0) return "shared file is wrong: " + String(file).slice(0, 400);
+    await ev(`delete window.Capacitor; return 1;`);
     const want = { A4: [595, 842], A5: [420, 595], "58": [164, 0] }, bad = [];
     for (const size of ["A4", "A5", "58"]) {
       await ev(`var s=document.getElementById("rcSize"); s.value="${size}"; s.dispatchEvent(new Event("change")); window.__n=window.__prints; document.getElementById("rcPrint").click(); return 1;`);
