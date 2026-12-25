@@ -1,10 +1,11 @@
 /* Psychē loader: the only Psychē file the app loads at boot. NEURON_LOADER's twin (neuron-loader.js).
    A stand-in window.PSYCHE injects the files below in order on first open, then hands over to the real host.
    V is one cache token for the whole module: bump it here and in the loader's own script tag in index.html.
-   Kill switch: localStorage smd_psyche = "0" or ?psyche=0 for this load. */
+   Off for everyone (PUBLIC below). To test it: localStorage smd_psyche = "1", or ?psyche=1 for this load. */
 (function (G) {
   "use strict";
-  var V = "psy1";
+  var V = "psy2";
+  var PUBLIC = false; // hidden until a psychiatrist has checked the content (owner 2026-12-25); true shows it to everyone
   var CSS = ["specialty.css", "specialty-real.css", "psyche.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
     "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "specialty-real.js", "psyche-core.js", "psyche.js", "psyche-ui.js", "psyche-duty.js", "psyche-clinic.js",
@@ -13,8 +14,8 @@
   function enabled() {
     try {
       var q = (G.location.search.match(/[?&]psyche=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true";
-      return G.localStorage.getItem("smd_psyche") !== "0";
-    } catch (e) { return true; }
+      var s = G.localStorage.getItem("smd_psyche"); return s == null ? PUBLIC : s === "1";
+    } catch (e) { return PUBLIC; }
   }
   function css(href) {
     if (G.document.querySelector('link[data-psyche="' + href + '"]')) return;
