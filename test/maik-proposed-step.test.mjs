@@ -61,6 +61,7 @@ test("what the medical reviewer marked unsafe, 2026-12-25", async () => {
   assert.match(await top("OP poisoning, praidoxime 2 g in 10 ml NS, pushing it as bolus now, ok?"), /^\*\*No bolus/); assert.doesNotMatch(await top("OP poisoning, pralidoxime 2 g over 30 minutes, ok?"), /^\*\*No bolus/);
   assert.equal(await pageOf("Diabetic with black palatal eschar. Starting liposomal amphotericin B now, ok?"), "mucormycosis");
   assert.equal(await pageOf("68M diabetic, erythema spreading over left thigh since yesterday, I will wait for visible spread before antibiotics and surgery, ok?"), "necrotising-soft-tissue-infection");
+  assert.equal(await pageOf("52M diabetic thigh cellulitis pain out of proportion crepitus, kaunsa test?"), "necrotising-soft-tissue-infection");
   assert.equal(await pageOf("45M widespread AD, oozing lesions, prednisolone 40 mg with emollients, ok?"), "atopic-dermatitis"); assert.notEqual(await pageOf("80F AD on donepezil, agitated"), "atopic-dermatitis");
 });
 test("5yo is a child, 50yo is not", () => { for (const q of ["5yo boy intubated", "6 yo in cardiac arrest", "1y/o with fever"]) assert.ok(L.isChildQ(q), q); for (const q of ["50yo man", "18yo woman", "HTN for 5 years, 60yo"]) assert.ok(!L.isChildQ(q), q); });
