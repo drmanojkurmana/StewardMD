@@ -4425,7 +4425,7 @@
     var kid = isChildQ(q) || /\b(?:newborn|neonat\w*|week(?:er)? baby)\b|\b(?:\d|1[0-7]) ?[mf]\b/i.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|y)\b/i.test(q);
     return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols()]).then(function (x) {
       var pop = {}; if (!x[0] || !x[1]) return []; (x[2] || []).forEach(function (p) { pop[p.id] = p.population || ""; });
-      return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id);
+      return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id, q);
     }).then(function (rows) {
       if (!rows.length) return null;
       var last = "", o = { pack: (opts && opts.pack) || undefined, systemOverride: T.SYSTEM, _grounding: null, _noCard: true, nPredict: 260 };

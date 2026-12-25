@@ -40,14 +40,16 @@
     return Object.keys(fam).map(function (f) { var x = fam[f], t = x.s.slice().sort(function (a, b) { return b - a; }).slice(0, BEST); x.score = x.page + t.reduce(function (a, b) { return a + b; }, 0) / (t.length || 1) + (known && family(known) === f ? 1 : 0); return x; })
       .sort(function (a, b) { return b.score - a.score; }).slice(0, PAGES);
   }
-  function pickLines(rows) {
+  var PREVENT = /\b(?:chemo)?prophyla\w*|\bpreventive\b/i;
+  function pickLines(rows, q) {
+    if (!/\b(?:proph\w*|prevent\w*|contacts?|expos\w*|travel\w*)\b/i.test(q || "")) rows = rows.filter(function (r) { return r.k !== "prevention" && !PREVENT.test(r.t); });   // scrub typhus treatment ended "for 6 weeks after exposure"
     rows = rows.slice().sort(function (a, b) { return b.s - a.s; });
     var warn = rows.filter(function (r) { return r.k === "pitfalls" || NEG.test(r.t); }).slice(0, WARNINGS), rest = rows.slice(0, LINES).filter(function (r) { return warn.indexOf(r) < 0; }).slice(0, LINES - warn.length), n = 0;
     return warn.concat(rest).sort(function (a, b) { return b.s - a.s; }).filter(function (r) { if (n + r.t.length > CHARS) return false; n += r.t.length; return true; });
   }
   function shown(r) { return (r.k === "pitfalls" ? "Mistake to avoid: " : "") + r.t; }
   /** The lines for a question: resolves to [{ id, title, k, t, s }], or [] when the index or the question's vector is missing. */
-  function evidence(qv, pageSim, fits, known) {
+  function evidence(qv, pageSim, fits, known, q) {
     return load().then(function (V) {
       if (!V || !qv || qv.length < V.d) return [];
       return Promise.all([].concat.apply([], pickPages(lineSims(V, qv), pageSim || {}, fits, known).map(function (x, n) { return x.ids.map(function (p) { p.top = !n; return p; }); })).map(function (p) {
@@ -55,7 +57,7 @@
           var i = 0, out = []; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { out.push({ id: p.id, title: String(d.title).split(/[:(]/)[0].trim(), k: s.kind, t: String(t), s: p.s[i++], top: p.top }); }); });
           return i === p.s.length ? out : [];   // the page changed after the index was built
         });
-      })).then(function (all) { return pickLines([].concat.apply([], all)); });
+      })).then(function (all) { return pickLines([].concat.apply([], all), q); });
     }).catch(function () { return []; });
   }
   function prompt(q, rows) { return "Lines from the StewardMD Knowledge Base:\n" + rows.map(function (r) { return "- (" + r.title + ") " + shown(r); }).join("\n") + "\n\nDoctor:\n" + q + "\n\n" + ASK; }
@@ -86,6 +88,11 @@
     });
     return ok;
   }
+  /** "for at least 6 weeks" when the page says 3 months: a length of treatment must stand in the lines as it is written. */
+  var LENGTH = /(\d+)(?:\s*(?:to|-|\u2013)\s*(\d+))?\s*(days?|weeks?|months?)\b/gi;
+  function lengthsKnown(b, src) {
+    var ok = true; String(b).toLowerCase().replace(LENGTH, function (m, a, z, u) { [a, z].forEach(function (n) { if (n && !new RegExp("(?:^|[^0-9.])" + n + "(?: ?(?:to|-|\u2013)? ?\\d+)? ?" + u.replace(/s$/, "")).test(src)) ok = false; }); return m; }); return ok;
+  }
   /** What the line forbids: its words after "do not", "avoid" or "never", up to the next sentence. */
   function forbidden(r) {
     if (!r) return []; var m = NEG.exec(r.t), t = m ? r.t.slice(m.index + m[0].length) : r.k === "pitfalls" ? r.t : ""; if (/^\s*(?:be )?(?:wait|delay|withhold|stop|omit)/i.test(t)) return [];
@@ -98,7 +105,7 @@
     if (part) body = body.slice(0, body.lastIndexOf("\n") + 1);
     var out = body.split(/\n+/).map(function (b) { return b.replace(/^\s*(?:[*\u2022-]|\d+[.)])\s+/, "").trim(); }).filter(function (b) {
       var n = norm(b); if (n.length < 8 || seen[n] || /\b(?:line|lines) (?:above|about|forbids?|\d)|no line\b|^\W*mistake to avoid/i.test(b)) return false;
-      if (!dosesKnown(b, src)) return false;
+      if (!dosesKnown(b, src) || !lengthsKnown(b, src)) return false;
       if (no.length && !NEG.test(b) && !/\b(?:stop|hold|no|not|without|instead)\b/i.test(b) && no.some(function (w) { return n.indexOf(w) >= 0; })) return false;
       var ws = n.split(" ").filter(function (w) { return w.length > 2; }), same = kept.some(function (k) { return ws.filter(function (w) { return k.indexOf(" " + w + " ") >= 0; }).length / (ws.length || 1) >= 0.8; });
       if (same) return false; kept.push(" " + n + " ");   // "Start doxycycline 100 mg", then "Continue doxycycline 100 mg"

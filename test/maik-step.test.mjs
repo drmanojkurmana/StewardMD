@@ -50,3 +50,12 @@ test("the page line is on screen after six copied words, and stays", () => {
   assert.equal(T.finish("**Guide says:** Nimodipine 60 mg orally every 4 hours f", SAH, "ok?", true), "", "not from a page that only came second");
   assert.equal(T.finish("**Guide says:** Every patient gets magnesium four grams now", SAH, "ok?", true), "");
 });
+test("a length of treatment that the lines do not give is dropped", () => {
+  const P = [{ id: "p", title: "Acute pericarditis", k: "treatment", s: 0.9, t: "NSAID with colchicine 0.5 mg twice daily for 3 months; taper the NSAID over 2 to 4 weeks." }];
+  const t = T.finish(say("NSAID with colchicine 0.5 mg twice daily for 3 months", ["Continue colchicine for at least 6 weeks.", "Give colchicine for 3 months.", "Taper the NSAID over 2 to 4 weeks."]), P, "ok?");
+  assert.doesNotMatch(t, /6 weeks/); assert.match(t, /- Give colchicine for 3 months/); assert.match(t, /- Taper the NSAID over 2 to 4 weeks/);
+});
+test("prevention lines stay out of a treatment question", () => {
+  const R = [{ k: "treatment", s: 0.9, t: "Doxycycline 100 mg twice daily for 7 days." }, { k: "prevention", s: 0.8, t: "For short, high-risk exposures: weekly doxycycline, started before and continued for 6 weeks after exposure." }];
+  assert.equal(T.pickLines(R, "scrub typhus, starting doxycycline, ok?").length, 1); assert.equal(T.pickLines(R, "scrub typhus prophylaxis for a trek, ok?").length, 2);
+});
