@@ -4546,8 +4546,18 @@
       var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
       // "Accident, BP 80/50" was offered the hypertensive emergency page, which lowers the pressure (blind review, 2026-12-25).
       var bp = /\b(?:bp|sbp|systolic)\D{0,8}(\d{2,3})\b/i.exec(q), shocked = bp && +bp[1] < 100;
-      var fits = function (id) { if (shocked && /hypertensi(?:on|ve)/.test(id) && !/pulmonary|portal|intracranial/.test(id)) return false; var pop = info[id] && info[id].population || ""; return kid ? pop !== "Adults" && pop !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
-      var all = T.lineSims(x[3], x[0]), L = T.pickPages(all, pageSims(x[1], x[0]), fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
+      // 247 of 458 pages are for adults only. Hiding them all from a child opened another illness (paracetamol overdose: the aspirin page), so an adult page stays
+      // when the illness has no page for children, and the answer says that it is written for adults (2026-12-26).
+      var tiny = /\b(?:neonat\w*|newborn|preterm)\b|\b\d{1,3} ?-?(?:hrs?|hours?|days?|weeks?|wks?)[- ]?old\b/i.test(q);
+      var kidPage = function (id) {
+        if (CHILD_PAGE[id]) return true; var n = G.short(info[id].title).toLowerCase().replace(/^(?:acute|adult|severe) /, "");
+        return Object.keys(info).some(function (o) { return o !== id && !/^(?:Adults|Pregnancy)$/.test(info[o].population || "") && G.short(info[o].title).toLowerCase().indexOf(n) >= 0; });
+      };
+      var fits = function (id) { if (shocked && /hypertensi(?:on|ve)/.test(id) && !/pulmonary|portal|intracranial/.test(id)) return false; var pop = info[id] && info[id].population || ""; return kid ? pop !== "Pregnancy" && (pop !== "Adults" || !tiny && !kidPage(id)) : !(adult && /^(?:Children|Neonates)$/.test(pop)); };
+      var sims = pageSims(x[1], x[0]);
+      // Any other adult page must be clearly ahead: a neonate with a pneumothorax was sent to the adult one (189 children's questions, 2026-12-26).
+      if (kid) Object.keys(sims).forEach(function (id) { if (info[id] && info[id].population === "Adults" && !/poison|overdose/.test(id)) sims[id] -= 0.15; });
+      var all = T.lineSims(x[3], x[0]), L = T.pickPages(all, sims, fits, (chatProtocol(pkg, x[2]) || {}).id, G.CHOICES); if (!L.length) return null;
       // An injury clue decides: the search read "accident, belly pain, BP 80/50" as aortic dissection.
       var hurt = /-trauma$|^trauma-/.test(bedsideClue(q, kid)) && fits(bedsideClue(q, kid)) ? bedsideClue(q, kid) : "", at = hurt ? all.filter(function (p) { return p.id === hurt; }) : []; if (at.length) L = [{ f: hurt, ids: at, score: 9, sure: true, s: [] }].concat(L.filter(function (f) { return !f.ids.some(function (p) { return p.id === hurt; }); })).slice(0, G.CHOICES);
       var name = function (f) { return G.short((info[f.ids[0].id] || {}).title || f.f); };
