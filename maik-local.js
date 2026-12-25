@@ -4550,6 +4550,8 @@
   /** "62M sudden hemiparesis, which tests?": the sections of our page that the question asks for, word for word (kb/ai/maik-page.js). The model only says which page. */
   var ABOUT_PATIENT = /\b\d{1,3} ?-?(?:[mf]|yo?|y\/o|yrs?|years?|months?|mo|days?|d|wks?|weeks?)\b|\b(?:patient|pt|neonate|newborn|infant|baby|child|bachcha)\b/i;
   var CANT_MISS = /^(?:subarachnoid-haemorrhage|giant-cell-arteritis|adrenal-crisis|cauda-equina-syndrome|nste-acs|stemi|acute-ischaemic-stroke|acute-bacterial-meningitis|ectopic-pregnancy|testicular-torsion|necrotising-soft-tissue-infection|acute-aortic-syndrome|pulmonary-embolism)$/;
+  var WORD_WEIGHT = 0.3, _pageWords = null;
+  function pageWords() { return _pageWords || (_pageWords = fetch("/kb/ai/maik-page-words.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (r) { if (!r) _pageWords = null; return r; })); }
   function sectionAnswer(pkg, opts, onDelta) {
     var T = window.SMD_MAIK_STEP, G = window.SMD_MAIK_PAGE, BV = window.SMD_MAIK_BOOK_VEC, q = String(pkg && (pkg.asked || pkg.question) || ""), off = false;
     try { off = localStorage.getItem("smd_maik_page") === "0"; } catch (e) {}
@@ -4557,12 +4559,13 @@
     var past = planCase(pkg, q).slice(0, 700); if (past) q = past + " . " + q; if (!ABOUT_PATIENT.test(q)) return Promise.resolve(null);
     var kid = isChildQ(q) || BABY.test(q), adult = !kid && /\b(?:1[89]|[2-9]\d) ?-?(?:m|f|yrs?|years?|yo?|y)\b/i.test(q);
     var q2 = G.today(q);
-    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols(), T.load(), T.load("maik-page-vec"), q2 === q ? null : BV.queryVec(q2.slice(0, 1500), { force: true })]).then(function (x) {
+    return Promise.all([BV.queryVec(q.slice(0, 1500), { force: true }), nearIndex(), loadProtocols(), T.load(), T.load("maik-page-vec"), q2 === q ? null : BV.queryVec(q2.slice(0, 1500), { force: true }), pageWords()]).then(function (x) {
       if (!x[0] || !x[1] || !x[3]) return null;
       // Two readings of the question, the whole and today's problem, 3 parts to 7.
       var mix = function (a, b) { return b ? a.map(function (p, i) { return { id: p.id, s: p.s.map(function (v, j) { return 0.3 * v + 0.7 * b[i].s[j]; }) }; }) : a; };
       var close = function (v) { var o = {}; T.lineSims(x[4], v).forEach(function (p) { var s = p.s.sort(function (a, b) { return b - a; }); s = s.slice(0, 3); o[p.id] = s.reduce(function (a, b) { return a + b; }, 0) / (s.length || 1); }); return o; };
       var pages = function (v) { return pageSims(x[1], v, x[4] ? close(v) : null); }, sims = pages(x[0]), sims2 = x[5] ? pages(x[5]) : null; if (sims2) Object.keys(sims).forEach(function (id) { sims[id] = 0.3 * sims[id] + 0.7 * sims2[id]; });
+      if (x[6]) { var w0 = G.words(q, x[6]), w1 = q2 === q ? w0 : G.words(q2, x[6]); Object.keys(sims).forEach(function (id) { sims[id] += WORD_WEIGHT * (0.3 * (w0[id] || 0) + 0.7 * (w1[id] || 0)); }); }
       var info = {}; (x[2] || []).forEach(function (p) { info[p.id] = p; });
       var teen = /\b1[2-7] ?-?(?:yo?|y\/o|yrs?|years?|m|f)\b/i.test(q);   // "16yo girl with autoimmune hepatitis" could only see children's pages
       // "Accident, BP 80/50" was offered the hypertensive emergency page, which lowers the pressure (blind review, 2026-12-25).

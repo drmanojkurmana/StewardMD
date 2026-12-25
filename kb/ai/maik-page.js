@@ -130,6 +130,17 @@
     var left = (t.replace(/\b(?:what|which|how|when|should|admit|refer|discharge|dose|first|steps|next|test|tests|confirm|avoid|watch|for|the|and|now|abhi|kya|\d+\w*)\b/gi, " ").match(/[a-z]{4,}/gi) || []).length;
     return left >= 3 ? t : String(q);   // nothing but the old illness: it is the question
   }
-  root.SMD_MAIK_PAGE = { today: today, forbids: forbids, short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
+  // Exact words, beside the meaning search. The right page came first for 681 of 759 questions with both, 614 with meaning alone (2026-12-26).
+  var COMMON = " the and for with what which when how should this that from has have was are not now his her she him who kya aur hai mein kaun kaunsa admit refer discharge test tests confirm dose first steps next watch avoid give days day hours hrs old year man woman boy girl male female patient rural night duty phc chc clinic hospital history incomplete known after before still than but can does into over under all any their there them then ";
+  function terms(t) {
+    return (String(t).toLowerCase().replace(/haem/g, "hem").replace(/oed/g, "ed").replace(/ae|oe/g, "e").match(/[a-z][a-z0-9]{2,}/g) || []).filter(function (x) { return COMMON.indexOf(" " + x + " ") < 0; })
+      .map(function (x) { return x.replace(/(?:ing|ed|es|s|ness)$/, ""); }).filter(function (x) { return x.length > 2; });
+  }
+  /** How well each page's words match, 0 to 1. W: kb/ai/maik-page-words.json. */
+  function words(q, W) {
+    var sum = {}, top = 0, seen = {}, out = {}; terms(q).forEach(function (x) { if (seen["_" + x]) return; seen["_" + x] = 1; var l = Object.prototype.hasOwnProperty.call(W.words, x) ? W.words[x] : []; for (var i = 0; i < l.length; i += 2) { sum[l[i]] = (sum[l[i]] || 0) + l[i + 1]; if (sum[l[i]] > top) top = sum[l[i]]; } });
+    for (var k in sum) out[W.ids[k]] = sum[k] / top; return out;
+  }
+  root.SMD_MAIK_PAGE = { terms: terms, words: words, today: today, forbids: forbids, short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_PAGE;
 })(typeof window !== "undefined" ? window : this);

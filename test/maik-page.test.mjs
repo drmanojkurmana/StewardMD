@@ -104,3 +104,10 @@ test("a medicine the doctor names always shows its own dose row; a symptom word 
   const t = G.answer(d, [], "4yo took lorazepam, drowsiness, what flumazenil dose?", true); assert.match(t, /The medicine you asked about\*\*\n- Flumazenil \(child\): 0\.01 mg\/kg IV/); assert.equal(t.split("Flumazenil (child)").length, 2);
   assert.doesNotMatch(G.answer(d, [], "4yo drowsiness after tablets, first steps?", true), /you asked about/);
 });
+test("a page is also chosen by its exact words, and the word list matches the pages", async () => {
+  const { build } = await import("../scripts/build-maik-page-words.mjs"), W = JSON.parse(readFileSync(new URL("../kb/ai/maik-page-words.json", import.meta.url), "utf8"));
+  assert.deepEqual(W, JSON.parse(JSON.stringify(build())), "a page or a message changed: run node scripts/build-maik-page-words.mjs");
+  const best = (q) => Object.entries(G.words(q, W)).sort((a, b) => b[1] - a[1])[0][0];
+  assert.equal(best("32F 37 weeks, cord felt in vagina with fetal HR 90"), "umbilical-cord-prolapse"); assert.equal(best("nocturnal wheeze on salbutamol").startsWith("asthma") || best("nocturnal wheeze on salbutamol").includes("asthma"), true);
+  assert.deepEqual(G.words("constructor toString", W), {}); assert.deepEqual(G.words("", W), {});
+});
