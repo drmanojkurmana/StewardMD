@@ -34,15 +34,15 @@
     return s;
   }
 
-  /* A whole test. o: {ears, min, max: number or {f: number}, start, mean, all, rnd}. Each tone is found by a Bayesian search:
+  /* A whole test. o: {ears, min, max: number or {f: number}, start, mean, rnd}. Each tone is found by a Bayesian search:
      every answer updates how likely each threshold is, and the next tone is played at the likeliest one. The tone before it
      and the first ear give the starting guess, so about 6 tones are enough where the staircase above needs about 14.
-     8000 Hz is added only where 4000 Hz is raised, or always with all. 1000 Hz is repeated in the first ear (BSA 2018). */
-  var CORE = [1000, 2000, 4000, 500], TONES = CORE.concat(8000), STOP = 3.5, MOST = 12, JUMP = 20;
+     1000 Hz is repeated in the first ear (BSA 2018). */
+  var CORE = [1000, 2000, 4000, 500], TONES = [1000, 2000, 4000, 8000, 500], STOP = 3.5, MOST = 12, JUMP = 20;
   function session(o) {
     var q = [];
-    o.ears.forEach(function (e, i) { (o.all ? TONES : CORE).forEach(function (f) { q.push({ ear: e, f: f }); }); if (!i) q.push({ ear: e, f: 1000, again: true }); });
-    var s = { q: q, i: 0, o: o, rnd: o.rnd || Math.random, points: {}, repeat: {}, silent: 0, falseTaps: 0, early: 0, gap: 0, unsure: [], cur: null, quiet: false, far: 0 };
+    o.ears.forEach(function (e, i) { TONES.forEach(function (f) { q.push({ ear: e, f: f }); }); if (!i) q.push({ ear: e, f: 1000, again: true }); });
+    var s = { q: q, i: 0, o: o, rnd: o.rnd || Math.random, points: {}, repeat: {}, silent: 0, falseTaps: 0, early: 0, gap: 0, unsure: [], cur: null, quiet: false };
     s.gap = 5 + Math.floor(s.rnd() * 4); load(s); return s;
   }
   function maxAt(s, f) { return typeof s.o.max === "number" ? s.o.max : s.o.max[f]; }
@@ -88,14 +88,12 @@
       if (s.cur.unsure) s.unsure.push(k);
       if (t.again) { var a = s.points[k]; s.repeat[t.ear] = a == null || r == null ? (a === r ? 0 : 99) : Math.abs(a - r); if (r != null && (a == null || r < a)) s.points[k] = r; }
       else s.points[k] = r;
-      if (t.f === 4000 && !s.o.all && (r == null || r >= 25)) s.q.splice(s.i + 1, 0, { ear: t.ear, f: 8000 });
       s.i++; load(s);
     }
     return s;
   }
-  // Never goes back when 8000 Hz is added.
-  function progress(s) { s.far = Math.max(s.far, (s.i + (s.cur ? Math.min(0.9, s.cur.n / 7) : 0)) / s.q.length); return s.far; }
-  function minutes(s) { return Math.max(1, Math.ceil((1 - progress(s)) * s.q.length * 7 * 2.7 / 60)); } // 7 presentations a tone, 2.7 s each
+  function progress(s) { return (s.i + (s.cur ? Math.min(0.9, s.cur.n / 7) : 0)) / s.q.length; }
+  function minutes(s) { return Math.max(1, Math.ceil((1 - progress(s)) * s.q.length * 7 * 2.4 / 60)); } // 7 presentations a tone, 2.4 s each
   // BSA 2018 asks for 5 dB at the 1000 Hz repeat. This shorter search has more scatter, so 10 dB is let through (H36).
   function reliable(s) {
     var why = [];

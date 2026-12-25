@@ -293,7 +293,7 @@ Pathway: sound in stimulus ear -> cochlea -> CN VIII -> cochlear nucleus -> supe
 - No tone is offered above 80 dB HL or above 3 dB below digital full scale, and none is more than 20 dB louder than the one before it at that pitch. Apple models at half volume reach 60 to 75 dB HL. A tone not heard at the limit is plotted "not heard" at that level. The softest tone is 10 dB HL, so 10 means 10 or better.
 
 ### H36. The search, its length and reliability
-- 1000, 2000, 4000 and 500 Hz in each ear, right first. 1000 Hz is repeated in the first ear only (BSA 2018). 8000 Hz is added where 4000 Hz is 25 dB or worse. 250 Hz is not tested: room noise makes it unreliable on a screen.
+- 1000, 2000, 4000, 8000 and 500 Hz in each ear, right first (BSA starts with the better ear; this saves a question). 1000 Hz is repeated in the first ear only (BSA 2018). 250 Hz is not tested: room noise makes it unreliable on a screen.
 - Each threshold is found by a Bayesian search (every answer updates the likeliest level) and reported as the 5 dB step heard at least half the time (BSA 2018). It is not the BSA staircase. In simulation both ears take about 4 minutes; 98% of points fall within 5 dB for an average listener and 90% for a poor one. This is simulation, not a trial on patients.
 - About one presentation in eight is silent. Taps on a third or more of those, a 1000 Hz repeat that differs by more than 10 dB, or a threshold that will not settle marks the test for repeating. BSA asks for 5 dB at the repeat; the shorter search has more scatter. These cut-offs are app choices.
 

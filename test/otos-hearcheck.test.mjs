@@ -18,7 +18,7 @@ test("the search returns the exact level for every steady listener, from any sta
   assert.equal(deaf.result, null);
 });
 const sens = { 500: -61, 1000: -66, 2000: -63, 4000: -65, 8000: -55 }; // dBFS a normal ear just hears
-const cal = (hears, seed) => { const s = run(C.session({ ears: ["R"], ...C.CAL, all: true, rnd: rng(seed || 7) }), hears); return Object.fromEntries(C.TONES.map((f) => [f, s.points["R:" + f]])); };
+const cal = (hears, seed) => { const s = run(C.session({ ears: ["R"], ...C.CAL, rnd: rng(seed || 7) }), hears); return Object.fromEntries(C.TONES.map((f) => [f, s.points["R:" + f]])); };
 const patient = (o) => C.session({ ears: ["R", "L"], min: C.FLOOR, start: 40, mean: 30, max: 75, rnd: rng(11), ...o });
 test("Apple headphones: zero at half volume follows ResearchKit's sum, worked by hand", () => {
   // AirPods Pro 2 at 1000 Hz: 9.27 dB SPL is 0 dB HL. A full-volume tone at -30 dBFS gives 83.67, half volume takes 29 off.
@@ -31,12 +31,12 @@ test("setting zero with one person makes that person 0 dB and finds a patient's 
   const z = C.zero([p]), max = C.limits(z), loss = { 500: 15, 1000: 20, 2000: 35, 4000: 50, 8000: 45 }, db = (t) => 20 * Math.log10(C.gain(z, t.f, t.level));
   const s = run(patient({ max }), (t) => db(t) >= sens[t.f] + (t.ear === "R" ? loss[t.f] : 0));
   for (const f of C.TONES) assert.ok(Math.abs(s.points["R:" + f] - loss[f]) <= 5, `R ${f} ${s.points["R:" + f]}`);
-  for (const f of C.CORE) assert.equal(s.points["L:" + f], C.FLOOR); assert.equal(s.points["L:8000"], undefined); // 8000 Hz only where 4000 is raised
+  for (const f of C.TONES) assert.equal(s.points["L:" + f], C.FLOOR);
   assert.deepEqual(C.reliable(s), []);
 });
-test("steady listeners from 0 to 70 dB: within 5 dB at every tone, not heard only past the limit, and at most 90 presentations", () => {
+test("steady listeners from 0 to 70 dB: within 5 dB at every tone, not heard only past the limit, and at most 100 presentations", () => {
   for (let th = 0; th <= 90; th += 5) for (let k = 1; k < 9; k++) {
-    let n = 0; const s = run(patient({ rnd: rng(k * 131) }), (t) => (n++, t.level >= th)); assert.ok(n <= 90, `${th}: ${n}`);
+    let n = 0; const s = run(patient({ rnd: rng(k * 131) }), (t) => (n++, t.level >= th)); assert.ok(n <= 100, `${th}: ${n}`);
     for (const q in s.points) { const v = s.points[q]; if (th > 75) assert.equal(v, null, `${th} ${q}`); else assert.ok(v !== null && Math.abs(v - Math.max(C.FLOOR, th)) <= 5, `${th} ${q} ${v}`); }
   }
 });
@@ -46,7 +46,7 @@ test("no tone jumps more than 20 dB above the one before it at the same pitch", 
 test("average listeners (blurred threshold, 5% slips): 9 in 10 points within 5 dB, 98 in 100 within 10, about 4 minutes", () => {
   let n5 = 0, n10 = 0, n = 0, tones = 0, tests = 0, sum = 0;
   for (let k = 1; k <= 300; k++) { const r = rng(k * 97), th = 15 + r() * 50, s = run(patient({ rnd: r }), (t) => (tones++, r() < 0.05 + 0.9 / (1 + Math.exp(-(t.level - th) / 2.5)))); tests++; for (const q in s.points) { n++; const d = s.points[q] == null ? 99 : Math.abs(s.points[q] - Math.ceil(th / 5) * 5); sum += d === 99 ? 0 : s.points[q] - Math.ceil(th / 5) * 5; if (d <= 5) n5++; if (d <= 10) n10++; } }
-  assert.ok(n5 / n > 0.86 && n10 / n > 0.98, `${n5 / n} ${n10 / n}`); assert.ok(Math.abs(sum / n) < 1.5, "bias " + sum / n); assert.ok(tones / tests < 85, String(tones / tests));
+  assert.ok(n5 / n > 0.86 && n10 / n > 0.98, `${n5 / n} ${n10 / n}`); assert.ok(Math.abs(sum / n) < 1.5, "bias " + sum / n); assert.ok(tones / tests < 95, String(tones / tests));
 });
 test("volume: one change is enough for any phone, whichever way it was wrong", () => {
   for (let off = -45; off <= 30; off += 5) for (const step of [3, 4, 5]) { // off: how wrong the volume is; step: dB a press

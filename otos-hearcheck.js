@@ -11,9 +11,10 @@
   var I = host._internal, st = host._st, A = I.ACTIONS, esc = I.esc, T = L.T, s = L.s, h = L.h, AG = L.audiogram, KEY = "smd_otos_phones";
   function C() { return G.OTOS_MODELS && G.OTOS_MODELS.hearcheck; }
   var S = {
+    avgBest: T("Average 10 dB or better", "औसत 10 dB या बेहतर"), r4: T("Do Not Disturb on, Transparency off", "Do Not Disturb चालू, Transparency बंद"),
     rep: T("The repeat at 1000 Hz differed by more than 10 dB. Repeat the test.", "1000 Hz पर दोहराव में 10 dB से ज़्यादा फ़र्क़ आया। जाँच दोहराएँ।"),
-    floor: T("10 dB is the softest tone played, so a point at 10 means 10 or better.", "सबसे धीमी टोन 10 dB की है, इसलिए 10 का मतलब 10 या उससे बेहतर।"),
-    evenly: T("Both ears are raised by about the same amount. Before you accept this, check that the phone volume is still right and both earbuds sit snugly, and repeat if not.", "दोनों कानों में लगभग बराबर कमी है। इसे मानने से पहले देखें कि फ़ोन का वॉल्यूम अब भी सही है और दोनों ईयरबड ठीक से लगे हैं। न हों तो दोहराएँ।"),
+    floor: T("10 dB is the softest tone played, so 10 means 10 or better. A small difference between two good ears can be missed.", "सबसे धीमी टोन 10 dB की है, इसलिए 10 का मतलब 10 या उससे बेहतर। दो अच्छे कानों का छोटा फ़र्क़ छूट सकता है।"),
+    evenly: T("Hearing looks reduced by about the same amount in both ears. Before you accept this, check that the phone volume is still right, the room is quiet and both earbuds sit snugly. If not, repeat.", "दोनों कानों में सुनना लगभग बराबर कम दिख रहा है। इसे मानने से पहले देखें कि फ़ोन का वॉल्यूम अब भी सही है, कमरा शांत है और दोनों ईयरबड ठीक से लगे हैं। न हो तो दोहराएँ।"),
     again2: T("Repeat once", "एक बार दोहराएँ"),
     cannotT: T("These headphones cannot be used", "ये हेडफ़ोन काम नहीं कर सकते"),
     onceL: T("This volume does not suit these headphones. Set it as below and take the test once more. The volume will not change again.", "यह वॉल्यूम इन हेडफ़ोन के लिए ठीक नहीं है। नीचे जैसा करें और जाँच एक बार और दें। इसके बाद वॉल्यूम नहीं बदलेगा।"),
@@ -22,8 +23,8 @@
     left1: T("About 1 minute left", "लगभग 1 मिनट बाकी"),
     earN: T("Ear {i} of 2", "कान {i}/2"),
     askP: T("Ask the person wearing the headphones.", "हेडफ़ोन पहने व्यक्ति से पूछें।"),
-    setT: T("Sound settings to turn off", "ये साउंड सेटिंग बंद रखें"),
-    volAt: T("Phone volume at {n} presses", "फ़ोन का वॉल्यूम {n} बार"),
+    setT: T("Other sound settings to turn off", "बाकी साउंड सेटिंग जो बंद रखें"),
+    volAt: T("Phone volume at {n} presses", "फ़ोन का वॉल्यूम {n} स्टेप पर"),
     volHalf: T("Phone volume at half", "फ़ोन का वॉल्यूम आधा"),
     r2c: T("Listener wears them: L left, R right", "सुनने वाला पहने: L बाएँ, R दाएँ"),
     pick: T("Choose the headphones to start", "शुरू करने के लिए हेडफ़ोन चुनें"),
@@ -37,11 +38,11 @@
     pro2: T("AirPods Pro 2", "AirPods Pro 2"),
     pro1: T("AirPods Pro 1", "AirPods Pro 1"),
     stopL: T("Do not test. Send to ENT or an emergency department now, to be seen within 24 hours.", "जाँच न करें। अभी ENT या इमरजेंसी विभाग भेजें, 24 घंटे के भीतर दिखाएँ।"),
-    stopT: T("Sudden hearing loss in the past 30 days?", "पिछले 30 दिनों में अचानक सुनना कम हुआ?"),
+    stopT: T("Hearing lost suddenly (over 3 days or less) in the past 30 days?", "पिछले 30 दिनों में अचानक (3 दिन या कम में) सुनना कम हुआ?"),
     title: T("Test a patient", "मरीज़ की जाँच"), line: T("Check hearing with AirPods or any headphones", "AirPods या किसी भी हेडफ़ोन से सुनने की जाँच"),
     lede: T("The patient taps when they hear a tone, and the app draws the audiogram. About 4 minutes for both ears.", "मरीज़ टोन सुनते ही टैप करता है और ऐप ऑडियोग्राम बनाता है। दोनों कानों के लिए लगभग 4 मिनट।"),
-    first: T("Who else to check first", "और किसे पहले देखें"),
-    f1: T("Sudden means over 3 days or less. If there is also severe vertigo, double vision, slurred speech, or weakness of the face or a limb, think of a stroke and send to an emergency department at once.", "अचानक का मतलब 3 दिन या कम में। साथ में तेज़ चक्कर, दोहरा दिखना, लड़खड़ाती आवाज़, या चेहरे या हाथ-पैर में कमज़ोरी हो, तो स्ट्रोक सोचें और तुरंत इमरजेंसी विभाग भेजें।"),
+    first: T("Check the ear canal first", "पहले कान की नली देखें"),
+    f1: T("With severe vertigo, double vision, slurred speech, or weakness of the face or a limb: think of a stroke and send to an emergency department at once.", "साथ में तेज़ चक्कर, दोहरा दिखना, अस्पष्ट बोली, या चेहरे या हाथ-पैर में कमज़ोरी हो: स्ट्रोक सोचें और तुरंत इमरजेंसी विभाग भेजें।"),
     f2: T("Pain, discharge, bleeding or something stuck in the ear: look in the ear first. Do not put an earbud in.", "दर्द, स्राव, खून या कान में कुछ फँसा हो: पहले कान देखें। ईयरबड न लगाएँ।"),
     f3: T("Wax filling the canal: clear it before the test.", "नली में मैल भरा हो: जाँच से पहले साफ़ करें।"),
     startWith: T("Start test", "जाँच शुरू करें"), setup: T("Set up these headphones", "ये हेडफ़ोन सेट करें"),
@@ -49,17 +50,16 @@
     hand: T("Enter results by hand", "नतीजे हाथ से भरें"), handLine: T("From Apple's Hearing Test or a paper audiogram", "Apple के Hearing Test या काग़ज़ के ऑडियोग्राम से"),
     apple: T("AirPods Pro 2 or later with an iPhone have Apple's own Hearing Test for adults (Settings, then the AirPods name). It is already calibrated, so use it if your phone offers it, then enter the numbers here.", "AirPods Pro 2 या नए और iPhone में वयस्कों के लिए Apple का अपना Hearing Test है (Settings, फिर AirPods का नाम)। वह पहले से कैलिब्रेटेड है, इसलिए फ़ोन में मिले तो वही करें और नंबर यहाँ भरें।"),
     limitsT: T("What this test cannot do", "यह जाँच क्या नहीं कर सकती"),
-    limits: T("This is a screening test. It has not been checked against a clinic audiometer. For AirPods and EarPods the levels come from published loudness tables, not from your own pair. It tests air conduction only, so it cannot tell a middle ear problem from an inner ear one, and it cannot mask the other ear. Do not use it to fit a hearing aid, for a disability certificate or to rule out disease.", "यह स्क्रीनिंग जाँच है। इसे क्लिनिक के ऑडियोमीटर से मिलाकर नहीं परखा गया। AirPods और EarPods के स्तर प्रकाशित तालिकाओं से हैं, आपकी अपनी जोड़ी से नहीं। यह केवल वायु चालन जाँचती है, इसलिए मध्य कान और भीतरी कान की समस्या में फ़र्क़ नहीं बता सकती, और दूसरे कान को मास्क नहीं कर सकती। इससे हियरिंग एड फ़िट न करें, विकलांगता प्रमाणपत्र न बनाएँ और बीमारी को नकारें नहीं।"),
+    limits: T("This is a screening test. It has not been checked against a clinic audiometer. For AirPods and EarPods the levels come from published loudness tables, not from your own pair, and are least certain for AirPods 1, 4 and Pro 3. One volume step off changes the result by about 4 dB. It tests air conduction only, so it cannot tell a middle ear problem from an inner ear one, and it cannot mask the other ear. Do not use it to fit a hearing aid, for a disability certificate or to rule out disease.", "यह स्क्रीनिंग जाँच है। इसे क्लिनिक के ऑडियोमीटर से मिलाकर नहीं परखा गया। AirPods और EarPods के स्तर प्रकाशित तालिकाओं से हैं, आपकी अपनी जोड़ी से नहीं, और AirPods 1, 4 और Pro 3 में सबसे कम पक्के हैं। वॉल्यूम एक स्टेप ग़लत हो तो नतीजा लगभग 4 dB बदलता है। यह केवल वायु चालन जाँचती है, इसलिए मध्य कान और भीतरी कान की समस्या में फ़र्क़ नहीं बता सकती, और दूसरे कान को मास्क नहीं कर सकती। इससे हियरिंग एड फ़िट न करें, विकलांगता प्रमाणपत्र न बनाएँ और बीमारी को नकारें नहीं।"),
     which: T("Which headphones?", "कौन से हेडफ़ोन?"), p1: T("AirPods Pro", "AirPods Pro"), p2: T("AirPods", "AirPods"), p3: T("Other earbuds", "दूसरे ईयरबड"), p4: T("Over-ear headphones", "कान ढकने वाले हेडफ़ोन"),
     whyZero: T("The app does not know how loud these are. Once only, someone with good hearing takes the test first (about 2 minutes). After that, test any number of patients.", "ऐप को इनकी आवाज़ का स्तर पता नहीं। केवल एक बार, अच्छा सुनने वाला कोई व्यक्ति पहले जाँच दे (लगभग 2 मिनट)। उसके बाद कितने भी मरीज़ जाँचें।"),
     who: T("First, a listener aged 18 to 35 with no ear problems takes the test: you, an intern or a nurse.", "पहले 18 से 35 साल का, कान की समस्या न रखने वाला कोई व्यक्ति जाँच दे: आप, इंटर्न या नर्स।"),
     ready: T("Get ready", "तैयारी"), r1: T("Quiet room, fan and AC off", "शांत कमरा, पंखा और AC बंद"),
     r2: T("Patient wears them: L left, R right", "मरीज़ पहने: L बाएँ, R दाएँ"),
     r3: T("AirPods: keep noise cancellation on where they have it. Turn off Transparency, Adaptive, Hearing Aid, Personalized Volume, Conversation Awareness, Spatial Audio, Headphone Accommodations and Reduce Loud Audio. Other headphones: turn off EQ and ambient sound.", "AirPods: नॉइज़ कैंसलेशन हो तो चालू रखें। Transparency, Adaptive, Hearing Aid, Personalized Volume, Conversation Awareness, Spatial Audio, Headphone Accommodations और Reduce Loud Audio बंद करें। दूसरे हेडफ़ोन: EQ और ambient sound बंद करें।"),
-    r5: T("Turn on Do Not Disturb so that no call interrupts the test.", "Do Not Disturb चालू करें, ताकि कॉल से जाँच न रुके।"),
-    soundCheck: T("Play a tone", "टोन बजाएँ"), where: T("Which ear hears the tone?", "टोन किस कान में सुनाई दे रही है?"), replay: T("Play again", "फिर बजाएँ"),
+        soundCheck: T("Play a tone", "टोन बजाएँ"), where: T("Which ear hears the tone?", "टोन किस कान में सुनाई दे रही है?"), replay: T("Play again", "फिर बजाएँ"),
     R: T("Right", "दायाँ"), L: T("Left", "बायाँ"), both: T("Both", "दोनों"), nothing: T("Nothing heard", "कुछ नहीं सुना"),
-    eSwap: T("The sides are swapped. Swap the earbuds, then play again.", "बाएँ और दाएँ बदल गए हैं। ईयरबड बदलें, फिर बजाएँ।"), eBoth: T("One ear at a time should hear it. Turn off Mono Audio in the phone's Accessibility settings, then play again.", "एक बार में एक ही कान को सुनना चाहिए। फ़ोन की Accessibility सेटिंग में Mono Audio बंद करें, फिर बजाएँ।"), eNone: T("Check that the headphones are connected and the volume is right, then play again.", "देखें कि हेडफ़ोन जुड़े हैं और वॉल्यूम ठीक है, फिर दोबारा बजाएँ।"), skip: T("Skip", "छोड़ें"),
+    eSwap: T("The sides are swapped. Swap the earbuds, then play again.", "दोनों तरफ़ उल्टी हैं। बाएँ और दाएँ ईयरबड आपस में बदलें, फिर दोबारा बजाएँ।"), eBoth: T("One ear at a time should hear it. Turn off Mono Audio in the phone's Accessibility settings, then play again.", "एक बार में एक ही कान को सुनना चाहिए। फ़ोन की Accessibility सेटिंग में Mono Audio बंद करें, फिर बजाएँ।"), eNone: T("Check that the headphones are connected and the volume is right, then play again.", "देखें कि हेडफ़ोन जुड़े हैं और वॉल्यूम ठीक है, फिर दोबारा बजाएँ।"), skip: T("Skip", "छोड़ें"),
     give: T("Hand over the phone", "फ़ोन मरीज़ को दें"), say: T("Say this, then hand over the phone:", "यह कहें, फिर फ़ोन दें:"), script: T("You will hear soft tones. Tap the big circle every time you hear one, even if it is very faint. If you hear nothing, wait.", "आपको धीमे टोन सुनाई देंगे। हर बार सुनते ही बड़े गोले पर टैप करें, चाहे बहुत धीमा हो। कुछ न सुनाई दे तो रुकें।"),
     begin: T("Begin", "शुरू करें"),
     tap: T("Tap when you hear a tone", "टोन सुनते ही टैप करें"), faint: T("Even a very faint one", "बहुत धीमा हो तब भी"), pause: T("Pause", "रोकें"), resume: T("Continue", "जारी रखें"), paused: T("Paused", "रुका हुआ है"), stop: T("Stop the test", "जाँच बंद करें"), stopQ: T("Stop now and lose this test?", "अभी बंद करें? यह जाँच मिट जाएगी।"), keep: T("Keep going", "जारी रखें"),
@@ -73,12 +73,12 @@
     result: T("Result", "नतीजा"), rEar: T("Right ear", "दायाँ कान"), lEar: T("Left ear", "बायाँ कान"), avg: T("Average {d} dB", "औसत {d} dB"), avgMin: T("Average {d} dB or worse", "औसत {d} dB या उससे ख़राब"),
     normal: T("Hearing in the normal range", "सुनना सामान्य सीमा में"), mild: T("Mild loss", "हल्की कमी"), moderate: T("Moderate loss", "मध्यम कमी"), modsevere: T("Moderately severe loss", "मध्यम से गंभीर कमी"), severe: T("Severe loss", "गंभीर कमी"), profound: T("Profound loss", "अति गंभीर कमी"), complete: T("Complete loss", "पूरी कमी"),
     mNormal: T("Little or no trouble hearing speech.", "बातचीत सुनने में कोई ख़ास परेशानी नहीं।"), mMild: T("May miss words when there is noise around.", "आसपास शोर हो तो शब्द छूट सकते हैं।"), mModerate: T("May struggle with normal speech even in a quiet room.", "शांत कमरे में भी सामान्य बातचीत में दिक्कत हो सकती है।"), mModsevere: T("Needs a raised voice to follow speech.", "बात समझने के लिए ऊँची आवाज़ चाहिए।"), mSevere: T("Misses most speech. Even a raised voice may be hard.", "ज़्यादातर बातचीत नहीं सुनता। ऊँची आवाज़ भी मुश्किल हो सकती है।"), mProfound: T("Has great difficulty even with a raised voice.", "ऊँची आवाज़ भी बहुत मुश्किल से सुनता है।"), mComplete: T("Cannot hear speech, even a raised voice.", "ऊँची आवाज़ में भी बातचीत नहीं सुन सकता।"),
-    high: T("Worse for high tones. Common with age, and with noise or ear-damaging medicines.", "ऊँचे सुरों में ज़्यादा कमी। उम्र, शोर या कान को नुकसान करने वाली दवाओं में आम।"), dip4: T("Dips at 4000 Hz and recovers. Ask about loud noise at work, music and firecrackers.", "4000 Hz पर गिरकर वापस सुधरता है। काम पर शोर, तेज़ संगीत और पटाखों के बारे में पूछें।"), low: T("Worse for low tones. Room noise can cause this. If it stays in a quiet room, look for middle ear disease or Meniere disease.", "निचले सुरों में ज़्यादा कमी। कमरे का शोर भी कारण हो सकता है। शांत कमरे में भी रहे, तो मध्य कान की बीमारी या मेनियर देखें।"), flat: T("Some tones are below the normal range.", "कुछ टोन सामान्य सीमा से नीचे हैं।"),
-    trust: T("Can you trust it?", "क्या यह भरोसेमंद है?"), good: T("The answers were steady. The repeat at 1000 Hz agreed, and there were few taps without a tone.", "उत्तर एक जैसे रहे। 1000 Hz की दोहराई जाँच मेल खाई, और बिना टोन के टैप कम थे।"),
+    high: T("Worse for high tones. Common with age, and with noise or ear-damaging medicines.", "ऊँचे सुरों में ज़्यादा कमी। उम्र, शोर या कान को नुकसान करने वाली दवाओं में आम।"), dip4: T("Dips at 4000 Hz and recovers. Ask about loud noise at work, music and firecrackers.", "4000 Hz पर गिरकर वापस सुधरता है। काम पर शोर, तेज़ संगीत और पटाखों के बारे में पूछें।"), low: T("Worse for low tones. Room noise can cause this. If it stays in a quiet room, look for middle ear disease or Meniere disease.", "निचले सुरों में ज़्यादा कमी। कमरे का शोर भी कारण हो सकता है। शांत कमरे में भी रहे, तो मध्य कान की बीमारी या मेनियर देखें।"), flat: T("Some tones are worse than the normal range.", "कुछ टोन सामान्य सीमा से ख़राब हैं।"),
+    trust: T("Can you trust it?", "क्या यह भरोसेमंद है?"), good: T("{f} of {n} silent checks were tapped. The repeat at 1000 Hz was within {d} dB.", "{n} में से {f} खाली जाँचों पर टैप हुआ। 1000 Hz का दोहराव {d} dB के भीतर रहा।"),
     tapping: T("Taps came with no tone playing. Explain again: tap only when a tone is heard.", "टोन बजे बिना टैप हुए। फिर समझाएँ: टोन सुनाई दे तभी टैप करें।"),
     taps: T("The patient often tapped when no tone was played. Explain again and repeat.", "मरीज़ ने बिना टोन के कई बार टैप किया। फिर समझाकर दोहराएँ।"), early: T("Many taps came before the tone. Explain again and repeat.", "कई टैप टोन से पहले आए। फिर समझाकर दोहराएँ।"), unsure: T("Some answers kept changing, so those points are uncertain. Repeat the test.", "कुछ उत्तर बदलते रहे, इसलिए वे बिंदु पक्के नहीं हैं। जाँच दोहराएँ।"),
     next: T("What to do next", "आगे क्या करें"),
-    n1: T("Look in both ears for wax, a hole in the eardrum or fluid.", "दोनों कानों में मैल, परदे में छेद या पानी देखें।"), n2: T("Do Rinne and Weber with a 512 Hz fork. They tell a middle ear loss from an inner ear loss.", "512 Hz फ़ोर्क से Rinne और Weber करें। इनसे मध्य कान और भीतरी कान की कमी में फ़र्क़ पता चलता है।"),
+    n1: T("Look in both ears for wax, a hole in the eardrum or fluid.", "दोनों कानों में मैल, परदे में छेद या पानी देखें।"), n2: T("Repeat once A dead ear can make Rinne look like a middle ear loss, so read Weber with it.", "एक बार दोहराएँ बिल्कुल न सुनने वाला कान Rinne में मध्य कान की कमी जैसा दिख सकता है, इसलिए Weber साथ देखें।"),
     n3: T("Send for a full audiogram in a sound-treated room, with bone conduction and masking.", "साउंड-ट्रीटेड कमरे में बोन कंडक्शन और मास्किंग के साथ पूरा ऑडियोग्राम करवाएँ।"),
     nAsym: T("The two ears differ by 15 dB or more at neighbouring tones. Refer to ENT. If a full audiogram confirms an inner ear loss, an MRI is considered to look for a vestibular schwannoma.", "पास-पास के टोन पर दोनों कानों में 15 dB या ज़्यादा का फ़र्क़ है। ENT को भेजें। पूरे ऑडियोग्राम में भीतरी कान की कमी पक्की हो, तो वेस्टिबुलर श्वानोमा देखने के लिए MRI पर विचार किया जाता है।"),
     nCross: T("The {e} may be worse than it looks. The ears differ by 40 dB or more, so the better ear may have heard the tones.", "{e} की हालत दिखने से ख़राब हो सकती है। कानों में 40 dB या ज़्यादा का फ़र्क़ है, इसलिए टोन बेहतर कान ने सुने हो सकते हैं।"),
@@ -141,7 +141,7 @@
   function home(focus) {
     halt(); X = null;
     var ks = kindsHere(), k = null; try { k = G.localStorage.getItem(KEY + "_last"); } catch (e) {} if (ks.indexOf(k) < 0) k = null;
-    var p = k && pair(k), html = '<p class="ol-lede">' + h(S.lede) + '</p><div class="ol-warn"><p><b>' + h(S.stopT) + "</b> " + h(S.stopL) + '</p><details class="oc-more"><summary>' + h(S.first) + "</summary><ul><li>" + h(S.f1) + "</li><li>" + h(S.f2) + "</li><li>" + h(S.f3) + "</li></ul></details></div>";
+    var p = k && pair(k), html = '<p class="ol-lede">' + h(S.lede) + '</p><div class="ol-warn"><p><b>' + h(S.stopT) + "</b> " + h(S.stopL) + "</p><p>" + h(S.f1) + '</p><details class="oc-more"><summary>' + h(S.first) + "</summary><ul><li>" + h(S.f2) + "</li><li>" + h(S.f3) + "</li></ul></details></div>";
     html += '<h2 class="sp-h2" id="ocWhich">' + h(S.which) + '</h2><div class="oc-kinds" role="group" aria-labelledby="ocWhich">' + ks.map(function (x) { return '<button type="button" class="oc-kind" data-act="ockind" data-v="' + x + '" aria-pressed="' + (x === k) + '">' + h(S[x]) + "</button>"; }).join("") + "</div>";
     if (ios()) html += '<p class="oc-note">' + h(S.notSure) + "</p>";
     html += '<div class="oc-go">' + (k && !p ? '<p class="oc-say">' + h(S.whyZero) + "</p>" + btn("ocnew", S.setup, true) : btn("octest", k ? S.startWith : S.pick, true, k ? "" : " disabled")) + "</div>";
@@ -162,8 +162,8 @@
   function vol(n) { var i, o = ""; for (i = 1; i <= 16; i++) o += "<i" + (i <= n ? ' class="on"' : "") + "></i>"; return '<div class="oc-vol" aria-hidden="true">' + o + "</div>"; }
   function volStep() { return "<b>" + h(X.v === HALF ? S.volHalf : S.volAt, { n: X.v }) + "</b>" + vol(X.v) + "<span>" + h(S.volN, { n: X.v }) + "</span>"; }
   function ready(focus) {
-    wrap("ocr", S.ready, (X.mode === "cal" ? '<p class="ol-lede">' + h(S.who) + "</p>" : "") + '<ol class="oc-steps"><li><div><b>' + h(S.r1) + "</b></div></li><li><div><b>" + h(X.mode === "cal" ? S.r2c : S.r2) + "</b></div></li><li><div>" + volStep() + "</div></li></ol>" + btn("ocside", S.soundCheck, true) +
-      '<details class="oc-more"><summary>' + h(S.setT) + "</summary><p>" + h(S.r3) + "</p><p>" + h(S.r5) + "</p></details>", toHome, ready, focus);
+    wrap("ocr", S.ready, (X.mode === "cal" ? '<p class="ol-lede">' + h(S.who) + "</p>" : "") + '<ol class="oc-steps"><li><div><b>' + h(S.r1) + "</b></div></li><li><div><b>" + h(X.mode === "cal" ? S.r2c : S.r2) + "</b></div></li><li><div>" + volStep() + "</div></li><li><div><b>" + h(S.r4) + "</b></div></li></ol>" + btn("ocside", S.soundCheck, true) +
+      '<details class="oc-more"><summary>' + h(S.setT) + "</summary><p>" + h(S.r3) + "</p></details>", toHome, ready, focus);
   }
   A.ocside = function () { X.side = 0; X.err = null; side(); ping(); };
   // A new audio context starts a moment after it is asked to, so the tone waits for it.
@@ -191,7 +191,7 @@
   function speed() { return G.SMD_OTOS_FAST || 1; } // the browser test shortens the waits
   A.ocbegin = function () {
     var c = C(); X.max = X.mode === "cal" ? null : c.limits(X.zero);
-    X.run = c.session(X.mode === "cal" ? { ears: ["R"], min: c.CAL.min, max: c.CAL.max, start: c.CAL.start, mean: c.CAL.mean, all: true } : { ears: ["R", "L"], min: c.FLOOR, start: 40, mean: 30, max: X.max });
+    X.run = c.session(X.mode === "cal" ? { ears: ["R"], min: c.CAL.min, max: c.CAL.max, start: c.CAL.start, mean: c.CAL.mean } : { ears: ["R", "L"], min: c.FLOOR, start: 40, mean: 30, max: X.max });
     X.paused = false; X.ask = false; X.row = 0; X.tell = null; if (!audio()) { X.err = "noAudio"; return side(); }
     try { if (G.navigator.wakeLock) G.navigator.wakeLock.request("screen").then(function (l) { if (st.view === "oct") lock = l; else l.release(); }, function () {}); } catch (e) {}
     pad(); gap(1500);
@@ -205,7 +205,7 @@
         '<button type="button" class="oc-pad" data-act="octap"><b>' + h(S.tap) + "</b><span>" + h(S.faint) + '</span></button><button type="button" class="sp-btn sec oc-pause" data-act="ocpause">' + h(S.pause) + "</button>") + "</div>",
       function () { X.ask = true; pause(); }, pad, X.paused ? "[data-act=ocresume]" : "[data-act=octap]", function () { halt(); });
   }
-  function gap(ms) { W = { phase: "gap" }; later(present, (ms || 1000 + Math.random() * 1200) / speed()); }
+  function gap(ms) { W = { phase: "gap" }; later(present, (ms || 900 + Math.random() * 1000) / speed()); }
   function present() {
     var t = C().next(X.run); if (!t) return over();
     var g = X.mode === "cal" ? Math.pow(10, t.level / 20) : C().gain(X.zero, t.f, t.level);
@@ -266,14 +266,15 @@
     if (even(r)) a.unshift(s(S.evenly));
     if (r.asym) a.push(s(S.nAsym)); if (r.loss) a.push(s(S.n1), s(S.n2), s(S.n3)); else a.push(s(S.nNormal)); return a.map(cap);
   }
-  function earText(e, r) { return s(S[r.grade]) + ". " + s(r.atLeast ? S.avgMin : S.avg, { d: Math.round(r.avg) }) + "."; }
+  function avg(r) { return s(r.atLeast ? S.avgMin : X.mode === "test" && r.avg === C().FLOOR ? S.avgBest : S.avg, { d: Math.round(r.avg) }); }
+  function earText(e, r) { return s(S[r.grade]) + ". " + avg(r) + "."; }
   function result(focus) {
     var r = C().read(X.pts, X.max || G.OTOS_MODELS.hearing.AC_MAX), bad = X.bad || [], ears = ["R", "L"].filter(function (e) { return r.ears[e]; });
     var html = '<div class="oh-lab"><div class="oh-paper">' + AG.chart(points(), null, ["R", "L"].map(function (e) { return s(S[e === "R" ? "rEar" : "lEar"]) + " " + lines(e).join(", "); }).join(". ")) + "</div><div>" +
       (bad.length ? '<div class="ol-warn" role="status">' + bad.map(function (k) { return "<p>" + h(S[k === "repeat" ? "rep" : k]) + "</p>"; }).join("") + "</div>" : "") +
-      '<div class="oc-ears">' + ears.map(function (e) { var q = r.ears[e]; return '<section class="ear-' + e + '"><h2 class="sp-h2">' + h(S[e === "R" ? "rEar" : "lEar"]) + '</h2><p class="oc-grade">' + h(S[q.grade]) + "</p><p>" + h(q.atLeast ? S.avgMin : S.avg, { d: Math.round(q.avg) }) + ". " + h(q.atLeast ? S.atL : S["m" + cap(q.grade)]) + (q.shape ? " " + h(S[q.shape]) : "") + "</p></section>"; }).join("") + "</div></div></div>" +
+      '<div class="oc-ears">' + ears.map(function (e) { var q = r.ears[e]; return '<section class="ear-' + e + '"><h2 class="sp-h2">' + h(S[e === "R" ? "rEar" : "lEar"]) + '</h2><p class="oc-grade">' + h(S[q.grade]) + "</p><p>" + esc(avg(q)) + ". " + h(q.atLeast ? S.atL : S["m" + cap(q.grade)]) + (q.shape ? " " + h(S[q.shape]) : "") + "</p></section>"; }).join("") + "</div></div></div>" +
       '<h2 class="sp-h2">' + h(S.next) + '</h2><ul class="oc-next">' + advice(r).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-      (X.mode === "test" ? (bad.length ? "" : '<h2 class="sp-h2">' + h(S.trust) + '</h2><p class="oc-note">' + h(S.good) + "</p>") + '<p class="oc-note">' + h(S.floor) + "</p>" : "") +
+      (X.mode === "test" ? (bad.length ? "" : '<h2 class="sp-h2">' + h(S.trust) + '</h2><p class="oc-note">' + h(S.good, { f: X.run.falseTaps, n: X.run.silent, d: Math.max(5, X.run.repeat.R) }) + "</p>") + '<p class="oc-note">' + h(S.floor) + "</p>" : "") +
       '<p class="oc-note"><b>' + h(S.notKept) + '</b></p><div class="ol-btns"><button type="button" class="sp-btn pri" data-act="occopy">' + h(S.copy) + "</button>" + (X.mode === "test" ? '<button type="button" class="sp-btn sec" data-act="octest">' + h(S.again) + "</button>" : "") + '</div><p class="oc-err" id="ocCopied" role="status"></p>' + AG.legend(false) + '<div class="oc-lim"><b>' + h(S.limitsT) + "</b><p>" + h(S.limits) + "</p></div>" + L.sources(SRC);
     wrap("oco", S.result, html, X.mode === "hand" ? function () { hand(); } : toHome, result, focus || "[data-act=occopy]");
   }
