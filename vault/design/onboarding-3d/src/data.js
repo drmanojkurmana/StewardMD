@@ -12,7 +12,7 @@ export const ROLES = [
   { id: 'student', label: 'MBBS student', sub: 'Learning, exams, wards', place: 'Medical college', hour: 9, choices: { General: ['PrepNucleus', 'CliniX', 'KardiQ X'] } },
   { id: 'intern', label: 'Intern', sub: 'Wards, night duties, NEET-PG', place: 'Night ward', hour: 22, choices: { General: ['PrepNucleus', 'Calculators', 'CliniX'] } },
   { id: 'resident', label: 'PG resident', sub: 'Your branch, thesis, logbook', place: 'Duty room', hour: 19, choices: RES },
-  { id: 'consultant', label: 'Consultant', sub: 'Hospital practice', place: 'Superspeciality hospital', hour: 17, choices: RES },
+  { id: 'consultant', label: 'Consultant', sub: 'Hospital practice', place: 'Superspeciality hospital', hour: 16, choices: RES },
   { id: 'mo', label: 'Medical officer', sub: 'Casualty, PHC, CHC, government hospital', place: 'Primary health centre', hour: 11, choices: { General: ['Code Blue', 'Antibiogram', 'Dose calculator'] } },
   { id: 'clinic', label: 'Own clinic or OPD', sub: 'Patients, prescriptions, follow-up', place: 'Your clinic', hour: 20, choices: CLI }
 ];
@@ -31,14 +31,14 @@ export const TOOL = {
   'Scheme Search': 'Scheme package codes, rates', 'CME Credits': 'Log CPD hours for renewal', 'AnatoMotion': 'Muscles in 3D motion', 'Neûron': 'Find the lesion', 'Psychē': 'Psychiatry on call and clinic', 'EndoVision': 'EndoSim scope trainer', 'Guides': 'Treatment protocols to read', 'ResearchMD': 'Study to paper, guided'
 };
 // Tools whose model shows a made-up trace, picture or number: the panel says Sample beside the name.
-export const SAMPLE = ['KardiQ X', 'KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'RadioAnatome', 'ICU and Ward', 'Code Blue', 'Anaesthetica', 'OPD Queue', 'Scan Meds', 'SknX AI', 'Antibiogram', 'Dx Patient'];
+export const SAMPLE = ['KardiQ X', 'KardiQ X AI', 'Calculators', 'FundX AI', 'ThoreX AI', 'ICU and Ward', 'Code Blue', 'Anaesthetica', 'OPD Queue', 'Scan Meds', 'SknX AI', 'Dx Patient'];
 // One home for every tool in the app: [tool id in home.js, name shown here]. check.mjs fails if one is missing or listed twice.
 export const PLACES = [
-  { place: 'Medical college', sub: 'Learn and practise', hour: 9, tools: [['clinix', 'CliniX'], ['prep', 'PrepNucleus'], ['atlas', 'RadioAnatome'], ['anatomotion', 'AnatoMotion'], ['tokos', 'Tokós'], ['ophthalmos', 'Ophthalmós'], ['otos', 'Otós'], ['neuron', 'Neûron'], ['psyche', 'Psychē'], ['narke', 'Anaesthetica'], ['endolab', 'EndoVision']] },
-  { place: 'Night ward', sub: 'Bedside and emergencies', hour: 22, tools: [['icu', 'ICU and Ward'], ['ward', 'Ward Sync'], ['codeblue', 'Code Blue'], ['neo', 'Neonatal'], ['dosecalc', 'Dose calculator'], ['dosing', 'Bedside dosing'], ['insulin', 'Insulin'], ['electrolytes', 'Electrolytes'], ['calculators', 'Calculators']] },
-  { place: 'Duty room', sub: 'Think, write, study', hour: 19, tools: [['askai', 'Ask MaiK'], ['startcase', 'Start Case'], ['reasoning', 'Dx Patient'], ['dictate', 'Dictate'], ['guidelines', 'Guides'], ['pglog', 'NMC eLOGBook'], ['research', 'ResearchMD'], ['cme', 'CME Credits'], ['kxinbox', 'Colleagues'], ['review', 'Review content']] },
-  { place: 'Superspeciality hospital', sub: 'Specialist tools', hour: 17, tools: [['kxlearn', 'KardiQ X'], ['kardiox', 'KardiQ X AI'], ['thorex', 'ThoreX AI'], ['sknx', 'SknX AI'], ['retinalscan', 'FundX AI'], ['surgx', 'SURGx'], ['speckit', 'Specialty Kits'], ['hospital', 'Hospital'], ['agentconnect', 'AgentConnect']] },
-  { place: 'Primary health centre', sub: 'Medicines, infections, schemes', hour: 11, tools: [['drugmenu', 'Drugs'], ['interactions', 'Scan Meds'], ['antibiogram', 'Antibiogram'], ['syndromes', 'Syndromes'], ['icdsearch', 'Search ICD'], ['govschemes', 'Scheme Search']] },
-  { place: 'Your clinic', sub: 'Your own patients', hour: 20, tools: [['queue', 'OPD Queue'], ['followcare', 'FollowCare'], ['maitri', 'MAiTRI'], ['docs', 'Documents']] },
-  { place: 'Cancer centre', sub: 'Cancer care, in one place', hour: 8, tools: [['oncohome', 'ONCQIS'], ['oncotree', 'OncoTree'], ['staging', 'Cancer Staging']] }
+  { place: 'Medical college', sky: ['#8fcbb4', '#d3ebcf', '#fff3cf'], sub: 'Learn and practise', hour: 9, tools: [['clinix', 'CliniX'], ['prep', 'PrepNucleus'], ['atlas', 'RadioAnatome'], ['anatomotion', 'AnatoMotion'], ['tokos', 'Tokós'], ['ophthalmos', 'Ophthalmós'], ['otos', 'Otós'], ['neuron', 'Neûron'], ['psyche', 'Psychē'], ['narke', 'Anaesthetica'], ['endolab', 'EndoVision']] },
+  { place: 'Night ward', sky: ['#1b3f86', '#2f66ad', '#7fb0d8'], sub: 'Bedside and emergencies', hour: 22, tools: [['icu', 'ICU and Ward'], ['ward', 'Ward Sync'], ['codeblue', 'Code Blue'], ['neo', 'Neonatal'], ['dosecalc', 'Dose calculator'], ['dosing', 'Bedside dosing'], ['insulin', 'Insulin'], ['electrolytes', 'Electrolytes'], ['calculators', 'Calculators']] },
+  { place: 'Duty room', sky: ['#5a3462', '#c0607a', '#ffb36b'], sub: 'Think, write, study', hour: 19, tools: [['askai', 'Ask MaiK'], ['startcase', 'Start Case'], ['reasoning', 'Dx Patient'], ['dictate', 'Dictate'], ['guidelines', 'Guides'], ['pglog', 'NMC eLOGBook'], ['research', 'ResearchMD'], ['cme', 'CME Credits'], ['kxinbox', 'Colleagues'], ['review', 'Review content']] },
+  { place: 'Superspeciality hospital', sky: ['#5fb4cf', '#aee0e4', '#ffe9bd'], sub: 'Specialist tools', hour: 16, tools: [['kxlearn', 'KardiQ X'], ['kardiox', 'KardiQ X AI'], ['thorex', 'ThoreX AI'], ['sknx', 'SknX AI'], ['retinalscan', 'FundX AI'], ['surgx', 'SURGx'], ['speckit', 'Specialty Kits'], ['hospital', 'Hospital'], ['agentconnect', 'AgentConnect']] },
+  { place: 'Primary health centre', sky: ['#f0b64a', '#fbd98a', '#fff4d2'], sub: 'Medicines, infections, schemes', hour: 11, tools: [['drugmenu', 'Drugs'], ['interactions', 'Scan Meds'], ['antibiogram', 'Antibiogram'], ['syndromes', 'Syndromes'], ['icdsearch', 'Search ICD'], ['govschemes', 'Scheme Search']] },
+  { place: 'Your clinic', sky: ['#2c2566', '#6a3f94', '#e0719a'], sub: 'Your own patients', hour: 20, tools: [['queue', 'OPD Queue'], ['followcare', 'FollowCare'], ['maitri', 'MAiTRI'], ['docs', 'Documents']] },
+  { place: 'Cancer centre', sky: ['#e9a3b6', '#f8cfd0', '#fff0e2'], sub: 'Cancer care, in one place', hour: 8, tools: [['oncohome', 'ONCQIS'], ['oncotree', 'OncoTree'], ['staging', 'Cancer Staging']] }
 ];

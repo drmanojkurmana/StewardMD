@@ -1,7 +1,7 @@
 // Six places, one per role. Each returns { g, u(t, dt), tap(), lamp } and stands on half a capsule shell.
 import { T, B, M, mk, PI, sin, cos, clamp, mix, ease, back, rnd, srand, arcade, arch, rr, tree, palm, hedge, pot, lampPost, person, walker, sign, screen, put, bed, drip, ambulance, canv, cwall, onArc, FONT, GOLD, IVORY, INK, WOOD, WHITE, TEAL, RED } from './kit.js';
 export const R = 3;
-export const SHELL = { student: '#b8684c', intern: '#33557c', resident: '#8f5a43', consultant: '#1b7a71', mo: '#86a27c', clinic: '#cf9c56', cancer: '#9c84a6' };
+export const SHELL = { student: '#b8684c', intern: '#3f6fa8', resident: '#7d4a6b', consultant: '#1b7a71', mo: '#d9a441', clinic: '#5b4a8f', cancer: '#d08aa0' };
 
 export function shell(color, logo) {
   const b = new B(), p = [];
@@ -78,8 +78,8 @@ function student() {
 
 /* 2. Night ward: a round room, five beds in a fan, the nurses' station in the middle */
 function intern() {
-  srand(23); const g = new T.Group(), b = new B(), W = '#b9cdc9', W2 = '#5d8790', H = 1.38;
-  disc(b, '#c5cbc0'); for (const r of [.95, 1.75, 2.55]) b.tor(r, .006, '#a4afa6', 0, .001, 0, { n: 90, n2: 4 }); for (let i = 0; i < 20; i++) { const a = i / 20 * PI * 2; b.bar([sin(a) * .95, 0, cos(a) * .95], [sin(a) * 2.95, 0, cos(a) * 2.95], .005, '#a4afa6'); }
+  srand(23); const g = new T.Group(), b = new B(), W = '#d3e3e4', W2 = '#4f8fa8', H = 1.38;
+  disc(b, '#dbe3e2'); for (const r of [.95, 1.75, 2.55]) b.tor(r, .006, '#a4afa6', 0, .001, 0, { n: 90, n2: 4 }); for (let i = 0; i < 20; i++) { const a = i / 20 * PI * 2; b.bar([sin(a) * .95, 0, cos(a) * .95], [sin(a) * 2.95, 0, cos(a) * 2.95], .005, '#a4afa6'); }
   cwall(b, 2.72, H, .62, 0, .12, W2); cwall(b, 2.69, H, .05, .62, .18, WHITE); cwall(b, 2.72, H, 1.36, .66, .12, W); cwall(b, 2.67, H + .012, .08, 2.0, .22, WHITE);
   for (const a of [-1.12, -.56, 0, .56, 1.12]) onArc(b, a, 2.7, 0, b => { b.box(.66, .82, .05, '#f4efe2', 0, .96, 0); b.box(.56, .72, .04, '#16304f', 0, 1.01, .012, { r: 0, m: 'gloss' }); b.box(.024, .72, .05, '#f4efe2', 0, 1.01, .016, { r: 0 }); b.box(.56, .024, .05, '#f4efe2', 0, 1.4, .016, { r: 0 }); for (let k = 0; k < 9; k++) b.box(.022, .032, .01, '#ffc27a', rnd(-.24, .24), 1.04 + rnd(0, .24), .034, { m: 'win', r: 0 }); b.box(.74, .04, .14, WHITE, 0, .93, .05); });
   const lights = [], beds = [[-1.12, '#7d93b5', '#c08a60'], [-.56, '#5f9c95', '#a86f49'], [0, '#d99a5b', '#74472e'], [.56, '#5f9c95', '#8d5a3b'], [1.12, '#7d93b5', null]];
@@ -103,7 +103,7 @@ function intern() {
   add({ top: '#e9f1ee', low: '#e9f1ee', bun: 1, s: 1.3 }, 0, .52, 0); const dr = add({ coat: 1, steth: 1, top: '#5d8790', s: 1.3 }, 0, 0, 0), dr2 = add({ coat: 1, steth: 1, long: 1, book: '#d9a55b', s: 1.3 }, -.62, -.62, -2.6), dr3 = add({ coat: 1, steth: 1, s: 1.3 }, .62, -.62, 2.6);
   const wk = walker(dr, [[-1.2, 0, 1.75], [0, 0, 1.95], [1.2, 0, 1.75], [0, 0, 2.2]], .28);
   let t0 = -9, tgt = 1; const on = [1, 0, 1, 0, 1].map(v => ({ v, to: v }));
-  return { g, top: 3.0, lamp: [0, 1.6, .5, '#ffb868', 9], tap: t => { t0 = t; tgt = on.every(o => o.to) ? 0 : 1; }, u(t, dt, h) {
+  return { g, top: 3.0, lamp: [0, 1.7, .6, '#ffc582', 17], tap: t => { t0 = t; tgt = on.every(o => o.to) ? 0 : 1; }, u(t, dt, h) {
     wk(t); dr2.rotation.y = -2.6 + sin(t * .6) * .12; dr3.rotation.y = 2.6 + sin(t * .5) * .12;
     on.forEach((o, i) => { if (t - t0 > i * .14 && t0 > 0) o.to = tgt; o.v += (o.to - o.v) * Math.min(1, dt * 9); lights[i][0].color.setRGB(.25 + 2.6 * o.v, .22 + 1.8 * o.v, .18 + .85 * o.v); lights[i][1].material.opacity = .2 * o.v; });
     hh.rotation.z = -h / 12 * PI * 2; mh.rotation.z = -(h % 1) * PI * 2;
@@ -112,13 +112,13 @@ function intern() {
 
 /* 3. Duty room: a round library at dusk, desk in the centre of the window */
 function resident() {
-  srand(37); const g = new T.Group(), b = new B(), W = '#b4c0a8', cols = ['#b5563b', '#0d6b63', '#d9a55b', '#27476b', '#e9dcc0', '#7c4a35', '#7c9a72', '#8b3f4a'], H = 1.4;
-  disc(b, '#a9744a'); for (let i = -9; i <= 9; i++) { const L = Math.sqrt(R * R - (i * .31) ** 2) * 1.98; b.box(L, .004, .01, '#7d5130', 0, 0, i * .31, { r: 0 }); for (let k = 0; k < 4; k++) b.box(.01, .004, .31, '#7d5130', rnd(-L / 2, L / 2) * .95, 0, i * .31 + .155, { r: 0 }); }
-  b.cyl(1.5, .018, '#1f5a55', 0, 0, .75, { n: 64 }); b.tor(1.38, .012, GOLD, 0, .018, .75, { n: 80 }); b.tor(1.12, .008, '#e9dcc0', 0, .018, .75, { n: 80 });
+  srand(37); const g = new T.Group(), b = new B(), W = '#c9cdb6', cols = ['#b5563b', '#0d6b63', '#d9a55b', '#27476b', '#e9dcc0', '#7c4a35', '#7c9a72', '#8b3f4a'], H = 1.4;
+  disc(b, '#c39160'); for (let i = -9; i <= 9; i++) { const L = Math.sqrt(R * R - (i * .31) ** 2) * 1.98; b.box(L, .004, .01, '#9c6d43', 0, 0, i * .31, { r: 0 }); for (let k = 0; k < 4; k++) b.box(.01, .004, .31, '#9c6d43', rnd(-L / 2, L / 2) * .95, 0, i * .31 + .155, { r: 0 }); }
+  b.cyl(1.5, .018, '#7d3f55', 0, 0, .75, { n: 64 }); b.tor(1.38, .012, GOLD, 0, .018, .75, { n: 80 }); b.tor(1.12, .008, '#e9dcc0', 0, .018, .75, { n: 80 });
   cwall(b, 2.74, H, 2.3, 0, .12, W); cwall(b, 2.69, H + .012, .08, 2.28, .22, '#f4e6cb'); cwall(b, 2.71, H, .12, 0, .1, '#8f5f3c');
   // two curved bookcases
   for (const s of [-1, 1]) for (let k = 0; k < 4; k++) onArc(b, s * (.62 + k * .215), 2.52, 0, b => {
-    b.box(.57, 2.1, .03, '#6b4329', 0, 0, -.15); for (const x of [-.285, .285]) b.box(.035, 2.12, .32, '#8f5f3c', x, 0, 0); for (let r = 0; r < 6; r++) b.box(.57, .04, .32, '#8f5f3c', 0, r * .415, 0);
+    b.box(.57, 2.1, .03, '#1f453e', 0, 0, -.15); for (const x of [-.285, .285]) b.box(.035, 2.12, .32, '#2f6558', x, 0, 0); for (let r = 0; r < 6; r++) b.box(.57, .04, .32, '#2f6558', 0, r * .415, 0);
     for (let r = 0; r < 5; r++) { let x = -.265; const gap = rnd() > .72; while (x < (gap ? .08 : .225)) { const w = rnd(.036, .07), h = rnd(.24, .34); b.box(w * .94, h, .2, cols[Math.floor(rnd(0, 8))], x + w / 2, r * .415 + .04, .03, { r: .006 }); x += w; } if (gap) b.sph(.065, GOLD, .16, r * .415 + .105, .04, { m: 'metal', n: 16 }); }
   });
   b.box(2.0, 1.5, .06, '#f4e6cb', 0, .7, -2.63); b.box(2.16, .06, .26, '#f4e6cb', 0, .66, -2.56);
@@ -302,10 +302,10 @@ function cancer() {
   } };
 }
 // The awareness ribbon as a sculpture, about 1.7 tall.
-export function ribbon3(c = '#a98fb8') {
-  const pts = [[-.46, 0, .1], [-.2, .42, .07], [.12, .86, .03], [.33, 1.24, -.02], [.24, 1.6, -.05], [0, 1.72, -.05], [-.24, 1.6, -.05], [-.33, 1.24, -.02], [-.12, .86, -.05], [.2, .42, -.09], [.46, 0, -.1]].map(p => new T.Vector3(...p)), cv = new T.CatmullRomCurve3(pts), n = 90, w = .115, th = .02, pos = [], idx = [], v = new T.Vector3(), t = new T.Vector3();
-  for (let i = 0; i <= n; i++) { cv.getPointAt(i / n, v); cv.getTangentAt(i / n, t); const nx = -t.y, ny = t.x, l = Math.hypot(nx, ny) || 1, ax = nx / l * w, ay = ny / l * w; for (const [s, d] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) pos.push(v.x + ax * s, v.y + ay * s, v.z + th * d); }
-  for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = i * 4 + k, b = i * 4 + (k + 1) % 4; idx.push(a, b, a + 4, b, b + 4, a + 4); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); const f = g.toNonIndexed(); f.computeVertexNormals(); const m = new T.Mesh(f, new T.MeshPhysicalMaterial({ color: c, roughness: .35, clearcoat: .7, side: 2 })); m.castShadow = true; const q = new T.Group(); q.add(m); return q;
+export function ribbon3(c = '#a98fb8') { // solid, softly rounded, gold edged
+  const pts = [[-.46, 0, .12], [-.2, .42, .09], [.12, .86, .05], [.33, 1.24, 0], [.24, 1.6, -.03], [0, 1.72, -.03], [-.24, 1.6, -.03], [-.33, 1.24, -.04], [-.12, .86, -.09], [.2, .42, -.12], [.46, 0, -.13]].map(p => new T.Vector3(...p)), cv = new T.CatmullRomCurve3(pts), n = 120, m = 18, pos = [], idx = [], v = new T.Vector3(), t = new T.Vector3(), q = new T.Group(), L = [], Rr = [];
+  for (let i = 0; i <= n; i++) { cv.getPointAt(i / n, v); cv.getTangentAt(i / n, t); const l = Math.hypot(t.x, t.y) || 1, nx = -t.y / l, ny = t.x / l; L.push([v.x + nx * .125, v.y + ny * .125, v.z]); Rr.push([v.x - nx * .125, v.y - ny * .125, v.z]); for (let k = 0; k < m; k++) { const a = k / m * PI * 2, w = cos(a) * .125, d = sin(a) * .045; pos.push(v.x + nx * w, v.y + ny * w, v.z + d); } }
+  for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) { const a = i * m + k, b = i * m + (k + 1) % m; idx.push(a, b, a + m, b, b + m, a + m); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const M2 = new T.Mesh(g, new T.MeshPhysicalMaterial({ color: c, roughness: .35, clearcoat: .7, side: 2 })); M2.castShadow = true; q.add(M2, mk(b => { b.tube(L.filter((_, i) => i % 6 === 0), .014, GOLD, { m: 'metal', n: 90, n2: 6 }); b.tube(Rr.filter((_, i) => i % 6 === 0), .014, GOLD, { m: 'metal', n: 90, n2: 6 }); })); return q;
 }
 export const WORLDS = { student, intern, resident, consultant, mo, clinic, cancer };

@@ -11,6 +11,7 @@ export const back = t => { t = clamp(t); const c = 1.4; return 1 + (c + 1) * Mat
 let seed = 7;
 export const srand = s => { seed = s; };
 export const rnd = (a = 0, b = 1) => { seed = seed * 16807 % 2147483647; return a + (b - a) * seed / 2147483647; };
+export const live = {}; // what the open example is doing, read by its 3D object
 export const uni = { time: { value: 0 }, night: { value: 0 } };
 
 const perVertexGlow = (m, own = true) => {
@@ -35,7 +36,7 @@ M.leaf.onBeforeCompile = s => {
   s.vertexShader = 'uniform float uTime;\n' + s.vertexShader.replace('#include <begin_vertex>',
     'vec3 transformed = vec3(position); float sw = max(position.y,0.)*.018; transformed.x += sin(uTime*1.3+position.x*1.7+position.z)*sw; transformed.z += cos(uTime*1.1+position.x)*sw*.7;');
 };
-export const GOLD = '#d9a55b', IVORY = '#fbf3e4', INK = '#123c39', WOOD = '#a9744a', WHITE = '#fffdf8', TEAL = '#0d6b63', RED = '#c8402f';
+export const GOLD = '#d9a55b', IVORY = '#fbf3e4', INK = '#123c39', WOOD = '#a9744a', WHITE = '#fffdf8', TEAL = '#0d6b63', RED = '#c8402f', MOUNT = '#173b3a';
 
 const tmp = new T.Matrix4(), q = new T.Quaternion(), eu = new T.Euler(), C = new T.Color();
 export class B {
