@@ -33,15 +33,15 @@
      the right, or the RIGHT leg from its outer side with the knee to the left. Read off the joints of that patient: elbow 92,66 wrist 235,66;
      knee 36,82 ankle 264,82. d = shock 1, p = shock 2 (motor only), r = recording. */
   var AT = {
-    "median-motor": { view: "armP", d: [226, 67, "wrist"], p: [92, 61, "elbow"], r: [258, 88, "apb"], path: "M-10 55C30 55 62 57 92 61S180 66 226 67S246 76 258 88" },
-    "ulnar-motor": { view: "armP", d: [226, 57, "wrist"], p: [116, 58, "belowE"], far: [56, 53, "aboveE"], r: [266, 48, "adm"], path: "M-10 52C20 52 40 51 56 53C74 55 84 56 92 57C102 58 108 58 116 58C150 62 190 59 226 57S252 53 266 48" },
+    "median-motor": { view: "armP", d: [226, 67, "wrist"], p: [92, 61, "elbow"], r: [257, 80, "apb"], path: "M-10 56C30 56 62 58 92 61S180 66 226 67S248 72 257 80" },
+    "ulnar-motor": { view: "armP", d: [226, 57, "wrist"], p: [116, 59, "belowE"], far: [56, 53, "aboveE"], r: [266, 50, "adm"], path: "M-10 52C20 52 40 51 56 53C74 55 84 58 92 59C102 60 108 59 116 59C150 62 190 60 226 58S252 54 266 50" },
     "radial-motor": { view: "armD", box: -60, d: [40, 80, "belowG"], p: [-28, 58, "aboveG"], r: [200, 60, "eip"], path: "M-56 51C-48 52 -40 54 -28 58C-6 66 18 76 40 80C64 84 84 83 100 80S160 66 200 60" },
-    "median-sensory": { view: "armP", d: [226, 67, "wrist"], r: [306, 80, "index"], path: "M-10 55C30 55 62 57 92 61S180 66 226 67S280 78 306 80" },
-    "ulnar-sensory": { view: "armP", d: [226, 57, "wrist"], r: [295, 42, "little"], path: "M-10 52C20 52 40 51 56 53C74 55 84 56 92 57C102 58 108 58 116 58C150 62 190 59 226 57S268 45 295 42" },
-    "radial-sensory": { view: "armD", d: [175, 77, "fore"], r: [262, 80, "web"], path: "M-10 82C40 85 100 83 140 80S220 75 262 80" },
+    "median-sensory": { view: "armP", d: [226, 67, "wrist"], r: [306, 80, "index"], path: "M-10 56C30 56 62 58 92 61S180 66 226 67S280 78 306 80" },
+    "ulnar-sensory": { view: "armP", d: [226, 57, "wrist"], r: [295, 42, "little"], path: "M-10 52C20 52 40 51 56 53C74 55 84 58 92 59C102 60 108 59 116 59C150 62 190 60 226 58S268 46 295 42" },
+    "radial-sensory": { view: "armD", d: [199, 73, "fore"], r: [270, 81, "web"], path: "M-10 80C40 83 100 81 140 78S216 69 240 73S262 79 270 81" },
     "peroneal-motor": { view: "legL", d: [246, 68, "ankleF"], p: [66, 93, "fibB"], far: [18, 100, "fibA"], r: [287, 66, "edb"], path: "M-10 103C0 102 8 101 18 100C34 97 44 95 52 95C58 95 62 94 66 93C86 84 110 76 140 72S220 69 246 68S274 66 287 66" },
-    "tibial-motor": { view: "legM", d: [262, 91, "ankleM"], p: [22, 99, "knee"], r: [298, 77, "ah"], path: "M-10 97C2 97 12 98 22 99C70 108 160 104 220 96C240 93 252 91 262 91C278 92 288 86 298 77" },
-    "sural-sensory": { view: "legL", d: [190, 100, "calf"], r: [272, 93, "lat"], path: "M-10 92C50 100 120 104 190 100C226 97 250 94 272 93C290 92 302 78 312 60" }
+    "tibial-motor": { view: "legM", d: [262, 91, "ankleM"], p: [22, 99, "knee"], r: [291, 74, "ah"], path: "M-10 97C2 97 12 98 22 99C70 108 160 104 220 96C240 93 252 91 262 91C274 91 284 84 291 74" },
+    "sural-sensory": { view: "legL", d: [200, 99, "calf"], r: [272, 93, "lat"], path: "M-10 92C50 100 130 104 200 99C230 97 250 94 272 93C284 91 292 82 298 70" }
   };
   // Where each picture lies in those units: left, top, width, height.
   var PIC = { armP: [-10, 14, 372, 104], armD: [-60, 14, 422, 104], legL: [-12, -4, 374, 142], legM: [-12, -4, 374, 142] };
@@ -65,10 +65,11 @@
   function limb(st) {
     var w = place(st), v = w.a.view, leg = /^leg/.test(v), flip = (st.side === "L") !== (v === "armD" || v === "legM"), x0 = w.a.box || 0, W = 360, b = PIC[v], y = b[1], H = b[3], k;
     function mx(x) { return flip ? 2 * x0 + (W - x0) - x : x; }
+    var fade = '<defs><linearGradient id="nnFade" gradientUnits="userSpaceOnUse" x1="' + x0 + '" x2="' + (x0 + 26) + '" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="nnEdge" maskUnits="userSpaceOnUse" x="' + x0 + '" y="' + y + '" width="' + (W - x0) + '" height="' + H + '"><rect x="' + x0 + '" y="' + y + '" width="' + (W - x0) + '" height="' + H + '" fill="url(#nnFade)"/></mask></defs>'; // the limb and its nerve fade out together where the picture ends
     var nerve = function (c) { return '<path class="' + c + '" d="' + w.a.path + '"/>'; };
     function pt(p, n) { var x = mx(p[0]); return '<g class="nn-tap" data-act="nnshock" data-site="' + (n === 2 ? "prox" : "dist") + '"><circle class="nn-hit" cx="' + x + '" cy="' + p[1] + '" r="30"/><circle class="nn-pt' + (U.fired[U.si + (n === 2 ? "prox" : "dist")] ? " on" : "") + '" cx="' + x + '" cy="' + p[1] + '" r="11"/><text x="' + x + '" y="' + (p[1] + 4.5) + '">' + n + "</text></g>"; }
     k = s(S[w.a.view], { s: s(st.side === "L" ? S.Lf : S.R) });
-    return '<figure class="nn-limb"><svg viewBox="' + x0 + " " + y + " " + (W - x0) + " " + H + '" role="img" aria-label="' + esc(k) + '"><g' + (flip ? ' transform="translate(' + (W + x0) + ' 0) scale(-1 1)"' : "") + ">" + '<image href="' + (G.SMD_NEURON_BASE || "/neuron/") + "nerve/" + v + '.webp?v=1" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '"/>' + nerve("nn-glow") + nerve("nn-course") + '</g>' +
+    return '<figure class="nn-limb"><svg viewBox="' + x0 + " " + y + " " + (W - x0) + " " + H + '" role="img" aria-label="' + esc(k) + '">' + fade + '<g' + (flip ? ' transform="translate(' + (W + x0) + ' 0) scale(-1 1)"' : "") + ' mask="url(#nnEdge)">' + '<image href="' + (G.SMD_NEURON_BASE || "/neuron/") + "nerve/" + v + '.webp?v=2" x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '"/>' + nerve("nn-glow") + nerve("nn-course") + '</g>' +
       '<rect class="nn-rec" x="' + (mx(w.r[0]) - 8) + '" y="' + (w.r[1] - 8) + '" width="16" height="16" rx="3"/>' + (w.p ? pt(w.p, 2) : "") + pt(w.d, 1) + "</svg><figcaption>" + esc(k) + "</figcaption></figure>";
   }
 
