@@ -105,7 +105,11 @@ html.tcl-lift #smdKit { z-index: 1200; }
 .tok-root .tcl-sos b { display: block; font-size: 18px; line-height: 1.2; }
 .tok-root .tcl-sos > span:last-child > span { display: block; font-size: 13px; opacity: 0.92; }
 .tok-root .tcl-sos:focus-visible { outline: 3px solid var(--sp-acc); outline-offset: 2px; }
-.tok-root .sp-scroll.tcl-dark { --sp-bg: #0b0b0d; --sp-s1: #17171b; --sp-card: #1d1d22; --sp-text: #f4f4f6; --sp-mut: #b9b9c2; --sp-line: #3a3a42;
+.tok-root .sp-scroll.tcl-dark { --sp-bg: #0b0b0d; --sp-s1: #17171b; --sp-s2: #1d1d22; --sp-s3: #26262e; --sp-card: #1d1d22; --sp-text: #f4f4f6; --sp-mut: #b9b9c2; --sp-line: #3a3a42;
+  /* tokos.css paints cards from --tk-* (light paper values when the app is in light mode), so the forced-dark
+     emergency screen must re-point those too, or cards stay white under white text. */
+  --tk-bg: #0b0b0d; --tk-s1: #17171b; --tk-s2: #1d1d22; --tk-s3: #26262e; --tk-line: #3a3a42;
+  --tk-text: #f4f4f6; --tk-mut: #b9b9c2; --tk-acc: #9cc0ff; --tk-bad: #ff7a70; --tk-shadow: none; color-scheme: dark;
   --sp-bad: #ff7a70; --sp-acc: #9cc0ff; background: #0b0b0d; color: #f4f4f6; }
 .tok-root .tcl-dark .tcl-steps li { font-size: 17px; }
 .tok-root .tcl-dark .tcl-drug p, .tok-root .tcl-dark .tcl-recog p { font-size: 17px; }
@@ -174,3 +178,25 @@ html.tcl-lift #smdKit { z-index: 1200; }
 .tcl-note { border: 1px solid var(--sp-line, #ddd); border-radius: 10px; padding: 8px 12px; margin: 12px 0; }
 .tcl-note summary { font-weight: 600; cursor: pointer; min-height: 32px; display: flex; align-items: center; }
 @media (prefers-color-scheme: dark) { .tcl-chkout.warn { background: #4a1c1c; color: #ffd6d6; } }
+
+/* Emergency screens, best-practice pass (owner 2026-12-25): one dark surface, readable
+   section labels (lilac, not dark purple on black), large tap targets, clear hierarchy. */
+.tok-root .tcl-dark .sp-h2{ color:#c9a7eb; font-size:13px; letter-spacing:.14em; text-transform:uppercase; margin:26px 0 12px; }
+.tok-root .tcl-dark .tcl-tools{ gap:10px; }
+.tok-root .tcl-dark .tcl-tool{ min-height:52px; padding:0 18px; border-radius:14px; background:#17171b; border-color:#3a3a42; font-size:15px; font-weight:600; }
+.tok-root .tcl-dark .tcl-timer,.tok-root .tcl-dark .tcl-recog,.tok-root .tcl-dark .tcl-drug{
+  background:#17171b; border:1px solid #2c2c34; border-radius:18px; padding:18px; box-shadow:none; }
+.tok-root .tcl-dark .tcl-recog{ border-top:3px solid #ff7a70; }
+.tok-root .tcl-dark .tcl-tm{ font-size:52px; letter-spacing:.02em; }
+.tok-root .tcl-dark .tcl-steps li{ padding:16px 0 16px 52px; font-size:17px; line-height:1.55; border-bottom-color:#26262e; }
+.tok-root .tcl-dark .tcl-steps li::before{ width:36px; height:36px; border-radius:18px; background:#f4f4f6; color:#0b0b0d; font-size:16px; }
+.tok-root .tcl-dark .tcl-drug > b{ font-size:17px; }
+.tok-root .tcl-dark .tcl-drug p{ font-size:16px; }
+.tok-root .tcl-dark .tcl-copy{ min-height:48px; border-radius:12px; }
+.tok-root .tcl-dark .tcl-acts .sp-btn,.tok-root .tcl-dark .sp-btn{ min-height:56px; border-radius:16px; font-size:16px; font-weight:650; }
+.tok-root .tcl-sos{ min-height:72px; border-radius:18px; }
+.tok-root .tcl-sos b{ font-size:22px; }
+.tok-root .tcl-dark .tcl-sosgrid{ gap:12px; }
+.tok-root .tcl-dark .tcl-sosgrid .tcl-em{ background:#17171b; border:1px solid #2c2c34; border-top:3px solid #ff7a70; border-radius:18px; padding:18px; color:#f4f4f6; }
+.tok-root .tcl-dark .tcl-sosgrid .tcl-em b{ font-size:18px; line-height:1.3; }
+.tok-root .tcl-dark .tcl-sosgrid .tcl-em > span:last-child{ color:#b9b9c2; font-size:14px; line-height:1.45; }
