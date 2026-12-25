@@ -85,14 +85,15 @@
     w = t.split(" ").slice(0, -1); if (w.length < 6) return null;
     var hit = rows.filter(function (r) { return (" " + norm(r.t) + " ").indexOf(" " + w.slice(0, 6).join(" ") + " ") >= 0; }); return hit.length === 1 && hit[0].top ? hit[0] : null;   // best page only: a psoriasis answer began to copy the lichen planus line
   }
-  /** The page's next lines, word for word. A warning that names something in the plan comes first: "calcitonin alone" stood last under a dose of calcitonin. */
+  /** The page's next lines, word for word: first those that share most words with the plan, a warning before advice. With a
+   *  fourth line it showed the right line as often as before or up to 8 points more, on all eight sets of used plans (2026-12-25). */
   function more(line, rows, q) {
-    var plan = (norm(q).match(/\b[a-z]{6,}/g) || []).map(function (w) { return w.slice(0, 7); }), have = [norm(line.t)];
-    function warnsOfPlan(r) { var t = " " + norm(r.t), about = " " + norm(r.title); return (r.k === "pitfalls" || NEG.test(r.t)) && plan.some(function (w) { return t.indexOf(" " + w) >= 0 && about.indexOf(" " + w) < 0; }) ? 0 : 1; }
-    return rows.filter(function (r) { return r !== line && r.title === line.title; }).map(function (r, n) { return [warnsOfPlan(r), n, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }).filter(function (r) {
+    var title = stems(line.title), plan = stems(q).filter(function (w, i, a) { return title.indexOf(w) < 0 && a.indexOf(w) === i; }), have = [norm(line.t)];
+    function late(r, n) { var all = stems(r.t); return (r.k === "pitfalls" || NEG.test(r.t) ? 0 : 0.5) - plan.filter(function (w) { return all.indexOf(w) >= 0; }).length + n / 100; }
+    return rows.filter(function (r) { return r !== line && r.title === line.title; }).map(function (r, n) { return [late(r, n), r]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; }).filter(function (r) {
       var w = norm(r.t).split(" "); if (have.some(function (h) { h = h.split(" "); return w.filter(function (x) { return h.indexOf(x) >= 0; }).length / Math.min(w.length, h.length) > 0.7; })) return false;   // the India and the international page say the same
       have.push(norm(r.t)); return true;
-    }).slice(0, 3);
+    }).slice(0, 4);
   }
   /** The model only picks the line. Its own "Do now" points spoiled a right line in 11 of 21 unsafe answers ("do not perform lumbar puncture" under the
    *  meningitis warning); with the page's lines instead, correct plans went from 11 of 48 unsafe to 2 (blind review, 2026-12-25). */
