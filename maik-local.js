@@ -132,7 +132,11 @@
    * carrying a real question routes clinical, and a narrow keyword allow-list once broke it. */
   var GREET_HEAD = /^(hi+|hey+|hello+|helo|yo|hiya|namaste|namaskar|salaam|salam|greetings|good|morning|evening)$/;
   var GREET_TAIL = /^(morning|afternoon|evening|day|there|maik|doctor|doc|sir|madam|mate|again)$/;
+  // "thanks" in a hypercalcaemia chat was answered with a spinal MRI (Mac, 2026-12-25). Every word must be thanks or goodbye.
+  var THANKS = /^(?:ok(?:ay)?\s+|great\s+|got it\s+)?(?:thanks?(?:\s*(?:you|u))?|thankyou|thx|ty|dhanyava+d|shukriya|bye|good\s*night)(?:\s+(?:a lot|so much|very much|maik|doctor|doc|sir|madam|bye|again|for (?:the |your )?help))*$/;
+  function isThanks(q) { return THANKS.test(String(q == null ? "" : q).toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim()); }
   function isGreeting(q) {
+    if (isThanks(q)) return true;
     var toks = String(q == null ? "" : q).toLowerCase().replace(/[^a-z\s']/g, " ").split(/\s+/).filter(Boolean);
     if (!toks.length || toks.length > 3) return false;
     if (!GREET_HEAD.test(toks[0])) return false;
@@ -154,6 +158,9 @@
   var SYSTEM_GREET =
     "You are MaiK, clinical decision support for doctors. Reply to this greeting in one short, " +
     "friendly sentence and ask what they would like to know. Nothing clinical.";
+  // Two examples: told only what to do, the 4B recited the instruction as bullets; with them it was right 7 of 7 times (Mac, 2026-12-25).
+  var SYSTEM_THANKS = "You are MaiK, clinical decision support for doctors. Reply in one short, friendly sentence. Nothing clinical.\n" +
+    "Doctor: thanks\nMaiK: You're welcome! Ask me anytime.\nDoctor: bye\nMaiK: Goodbye, take care!";
 
   /* Reasoning leak guard.
    *
@@ -4708,7 +4715,7 @@ function asksOpen(q) {
           + (outlineFor(pkg && pkg.question, packId, opts) && bedside(pkg, grounding) && ACT_Q.test(String(pkg.question || "")) ? BEDSIDE_ASK : outlineFor(pkg && pkg.question, packId, opts));
       }
       // Nothing found in the book: points, but short. Asked to write long from memory this model invents treatment.
-      else if (!images.length && outlineFor(pkg && pkg.question, packId, opts)) prompt += "\n\nAnswer in 3 to 6 short bullet points, each starting with its key term in **bold**.";
+      else if (!images.length && !isGreeting(pkg && pkg.question) && outlineFor(pkg && pkg.question, packId, opts)) prompt += "\n\nAnswer in 3 to 6 short bullet points, each starting with its key term in **bold**.";
       // Retry-after-blank: nudge the model out of the deliberation attractor it fell into.
       if (opts && opts.nudge) prompt += "\nGive the final answer directly, no deliberation.";
       // Regenerate-on-evidence (claim-level grounding found nothing it could support the first time).
@@ -4836,7 +4843,7 @@ function asksOpen(q) {
                 // like a reference page. Text path only: an image question keeps the image prompts.
                 : (!images.length && modeSys(opts)) ? MODE_SYS[opts.mode]
                 // A greeting with no image: answer it as a greeting, not as a clinical question.
-                : (!images.length && isGreeting(pkg && pkg.question)) ? SYSTEM_GREET
+                : (!images.length && isGreeting(pkg && pkg.question)) ? (isThanks(pkg.question) ? SYSTEM_THANKS : SYSTEM_GREET)
                 // A pack can carry its own system prompt (registry-driven, like noThink).
                 // MaiK Lite was TRAINED with its prompt, so the shared one would be a
                 // distribution shift - and its dose example was parroted as a real dose.
@@ -6933,7 +6940,7 @@ function asksOpen(q) {
     // only way to assert WHICH passages were chosen (and that their citation metadata survived) is
     // to call the retriever itself. test/maik-rag-hybrid.test.mjs is the consumer.
     retrieveGrounding: retrieveGrounding, expansionTerms: expansionTerms, rerankPassages: rerankPassages,
-    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, asksOpen: asksOpen, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
+    isFollowUp: isFollowUp, underWarning: underWarning, warnsFirst: warnsFirst, pageDecides: pageDecides, FACTS: FACTS, near: near, modelPick: modelPick, isGreeting: isGreeting, isThanks: isThanks, asksOpen: asksOpen, SYSTEM_GREET: SYSTEM_GREET, stripReasoning: stripReasoning, scrubMetaTalk: METATALK.scrub, curatedPassages: curatedPassages, protocolFor: protocolFor, fitPopulation: fitPopulation, protocolForQuestion: protocolForQuestion, loadProtocols: loadProtocols, drugEvidence: drugEvidence, labProtocolId: labProtocolId, chatProtocol: chatProtocol, readable: readable, warnLines: warnLines, protocolLines: protocolLines, tidyAnswer: tidyAnswer, decisive: decisive, dropFarDoses: dropFarDoses, decisiveTop: decisiveTop, warnTop: warnTop, directLine: directLine, waitLine: waitLine, stepAnswer: stepAnswer, planCase: planCase, planQ: planQ, gasAnswer: gasAnswer, brandAnswer: brandAnswer, nowLines: nowLines, syrupAnswer: syrupAnswer, factAnswer: factAnswer, bareCase: bareCase, keepOthers: keepOthers, decisive: decisive, planLines: planLines, forPregnancy: forPregnancy, drugNames: drugNames, sugarAnswer: sugarAnswer, dropStops: dropStops, dropYes: dropYes, bare: bare, protocolSays: protocolSays, protocolScored: protocolScored, unknownFact: unknownFact, dropInvented: dropInvented, drugSafety: drugSafety, dropFlagged: dropFlagged, kidneyBad: kidneyBad, withProtocol: withProtocol, urgentId: urgentId, dropNoDrug: dropNoDrug, isIndexPage: isIndexPage, isContactPage: isContactPage, isChildQ: isChildQ, withCurated: withCurated,
     visionReady: visionReady, visionPathFor: visionPathFor, MAX_IMAGES: MAX_IMAGES, SYSTEM_IMAGE: SYSTEM_IMAGE,
     SYSTEM_IMAGE_FOLLOWUP: SYSTEM_IMAGE_FOLLOWUP,
     warm: tracked(warm), isDebugBuild: isDebugBuild, debugProbed: debugProbed, cancel: cancel, release: release,

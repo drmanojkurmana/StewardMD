@@ -45,3 +45,9 @@ test("when the model had to choose, the other likely illnesses stand under the t
   const d = page("tension-type-headache"), t = G.answer(d, lines(d).map(() => 0), "43F worst headache of life, CT normal, what next", false, ["Aneurysmal subarachnoid haemorrhage", "Acute migraine attack"]);
   assert.match(t.split("\n")[1], /^\*\*If it is not this illness, consider:\*\* Aneurysmal subarachnoid haemorrhage, Acute migraine attack$/); assert.doesNotMatch(ans("scabies", "5yo, what next?", true), /not this illness/);
 });
+test("thanks and goodbye are not clinical questions, unless something follows", async () => {
+  globalThis.window = globalThis.window || globalThis; const { createRequire } = await import("node:module"); createRequire(import.meta.url)("../maik-local.js");
+  const L = globalThis.window.SMD_MAIK_LOCAL;
+  for (const q of ["thanks", "Ok, thank you so much!", "thx doc", "Shukriya", "thank you for the help", "bye", "good night"]) assert.ok(L.isThanks(q) && L.isGreeting(q), q);
+  for (const q of ["thanks, what about the dose?", "bypass graft", "thank you, and for a child?", "ok", "hi"]) assert.ok(!L.isThanks(q), q);
+});
