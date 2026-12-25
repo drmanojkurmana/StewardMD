@@ -147,7 +147,7 @@ import { getCredits, dailyCostCap, costCapOn, inrToMt, MT_PER_INR, tokenPackList
 import { warmBillingCfg } from "../../_billingcfg.js";
 import { istDay, recordMediumSpeed } from "../../_counters.js";
 import { proFromRequest } from "../../_entitlement.js";
-import { normalizeResearchQuery, researchCacheKey, researchEvProofCacheKey, RESEARCH_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, sourceOnTopicText, researchTopic } from "../../_research.js";
+import { normalizeResearchQuery, researchCacheKey, researchEvProofCacheKey, RESEARCH_PUBTYPE_FILTER, RESEARCH_EVPROOF_PUBTYPE_FILTER, researchTermFor, researchKeywords, sourceOnTopic, sourceOnTopicText, researchTopic } from "../../_research.js";
 import { ownerOK, tokenMatch } from "../../_adminauth.js";
 import { requireAppCheck } from "../../_appcheck.js";
 import { verifiedClaimsFor, verifiedEmailOf, cfAccessEmail, hasAnonymousBearer } from "../../_fbauth.js";
@@ -4467,9 +4467,9 @@ export async function onRequest(context) {
         const _kw = researchKeywords(topicStr);
         let cites = [];
         if (evProofOn) {
-          try { cites = await fetchEvidencePapers(env, topicStr, { limit: 6, ptypeFilter: RESEARCH_PUBTYPE_FILTER }); }
+          try { cites = await fetchEvidencePapers(env, topicStr, { limit: 6, ptypeFilter: RESEARCH_EVPROOF_PUBTYPE_FILTER }); }
           catch (e) {
-            try { cites = (await pubmedGuidelines(env, topicStr, RESEARCH_PUBTYPE_FILTER)).map(function (c) { return Object.assign({}, c, { abstract: "" }); }); }
+            try { cites = (await pubmedGuidelines(env, topicStr, RESEARCH_EVPROOF_PUBTYPE_FILTER)).map(function (c) { return Object.assign({}, c, { abstract: "" }); }); }
             catch (e2) { cites = []; }
           }
           cites = cites.filter(function (c) { return sourceOnTopicText((c.title || "") + " " + (c.abstract || ""), _kw); });

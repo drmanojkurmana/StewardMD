@@ -35,7 +35,9 @@ export function researchConsumesSlot(cacheHit) { return !cacheHit; }
 // meta-analysis / practice guideline ONLY (trusted SECONDARY evidence). Kept here so it is testable
 // and so the retrieval allow-list never leaks into query REFUSAL (it filters sources, not topics).
 export const RESEARCH_PUBTYPE_FILTER =
-  '(Practice Guideline[ptyp] OR Guideline[ptyp] OR systematic review[ptyp] OR Meta-Analysis[ptyp] OR "Randomized Controlled Trial"[ptyp])';
+  "(Practice Guideline[ptyp] OR Guideline[ptyp] OR systematic review[ptyp] OR Meta-Analysis[ptyp])";
+// Evidence Review with abstracts (smd_maik_evproof, default OFF) also reads randomised trials.
+export const RESEARCH_EVPROOF_PUBTYPE_FILTER = RESEARCH_PUBTYPE_FILTER.replace(/\)$/, ' OR "Randomized Controlled Trial"[ptyp])');
 
 // ── PubMed query sanitization ────────────────────────────────────────────────
 // PubMed treats "and"/"or"/"not" as BOOLEAN OPERATORS, so a natural-language question like
