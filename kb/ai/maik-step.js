@@ -3,7 +3,7 @@
  * the right line but cannot say yes or no (it follows the tone of the instruction), so it is never asked for a verdict. */
 (function (root) {
   "use strict";
-  var LINES = 7, WARNINGS = 5, CHARS = 1900, PAGES = 3, BEST = 3, KNOWN = 0.08;
+  var LINES = 8, WARNINGS = 6, CHARS = 2200, PAGES = 3, BEST = 3, KNOWN = 0.04;
   var NEG = /\b(?:do not|don'?t|avoid|never|must not|should not|no routine|not recommended|contra-?indicated|not (?:indicated|be used))\b/i;
   var SYSTEM = "You are MaiK, clinical decision support for doctors. The lines from the Knowledge Base are correct. Follow them even when the doctor's plan is different.";
   var ASK = "The doctor plans a step. Use the lines above to help.\nWrite exactly these two parts and nothing else:\n**Guide says:** copy the one line above that is about this exact step in this illness, word for word. If no line is about it, write \"no line about this step\".\n" +
@@ -81,7 +81,7 @@
     w = t.split(" ").slice(0, -1); if (w.length < 6) return null;
     var hit = rows.filter(function (r) { return (" " + norm(r.t) + " ").indexOf(" " + w.slice(0, 6).join(" ") + " ") >= 0; }); return hit.length === 1 && hit[0].top ? hit[0] : null;   // best page only: a psoriasis answer began to copy the lichen planus line
   }
-  var DOSE = /\d+(?:[.,]\d+)?(?:\s*(?:to|-|\u2013)\s*\d+(?:[.,]\d+)?)?\s*(?:mg|mcg|micrograms?|g|units?|iu|mmol|meq|ml|%|joules?|j)\b(?:\/(?:kg|m2|min|h|hour|day|l|dose))*/gi;
+  var DOSE = /\d+(?:[.,]\d+)?(?:\s*(?:to|-|\u2013)\s*\d+(?:[.,]\d+)?)?\s*(?:mg|mcg|micrograms?|g|units?|u|iu|mmol|meq|ml|%|joules?|j)\b(?:\/(?:kg|m2|min|h|hour|day|l|dose))*/gi;
   function has(src, n) { return new RegExp("(?:^|[^0-9.])" + n.replace(".", "\\.") + "(?![0-9]|\\.[0-9])").test(src); }
   /** Every dose in the bullet stands in the lines or the question, and after the same drug: "rifampicin 1200 mg" was pyrazinamide's number. */
   function dosesKnown(b, src) {
@@ -107,6 +107,12 @@
   }
   /** "Stopping heparin without an alternative" was turned into "Do not stop heparin", in HIT. Only a line that says "do not stop" allows it. */
   function keepsWrongly(b, src) { return /\b(?:do not|don'?t|never) (?:stop|withhold|discontinue|hold)\b/i.test(b) && !/\b(?:without|before|until|abrupt\w*|suddenly)\b/i.test(b) && !/\b(?:do not|never) (?:stop|withhold|discontinue)\b/.test(src); }
+  /** Under a line that recommends the step, "Do not apply mupirocin over broken skin" was made up (blind review, 2026-12-25): a "do not" needs a page line that says so. */
+  function forbidsKnown(b, rows) {
+    if (!/^\W*(?:do not|don'?t|avoid|never|no )/i.test(b)) return true;
+    var w = (norm(b.replace(/\([^)]*\)/g, " ")).match(/[a-z]{4,}/g) || []).filter(function (x) { return !/^(?:avoid|never|does|with|without|this|that|than|from|into|have|patients?|before|after|until|unless|when|give|giving|given|start|starting|routine|routinely|using)$/.test(x); }).map(function (x) { return x.slice(0, 5); });
+    return !w.length || rows.some(function (r) { if (r.k !== "pitfalls" && !NEG.test(r.t)) return false; var t = " " + norm(r.title + " " + r.t); return w.filter(function (x) { return t.indexOf(" " + x) >= 0; }).length / w.length >= 0.6; });
+  }
   /** What the line forbids: its words after "do not", "avoid" or "never", up to the next sentence. */
   function forbidden(r) {
     if (!r) return []; var m = NEG.exec(r.t), t = m ? r.t.slice(m.index + m[0].length) : r.k === "pitfalls" ? r.t : ""; if (/^\s*(?:be )?(?:wait|delay|withhold|stop|omit)/i.test(t)) return [];
@@ -116,17 +122,17 @@
   function finish(text, rows, q, part) {
     var t = String(text || "").replace(/\r/g, ""), cut = t.search(/\*{0,2}do now\*{0,2}\s*:?/i), head = cut < 0 ? t : t.slice(0, cut), body = cut < 0 ? "" : t.slice(cut).replace(/^\*{0,2}do now\*{0,2}\s*:?\s*\*{0,2}/i, "");
     var quote = head.replace(/^[\s\S]*?guide says\W*/i, ""), line = early(quote, rows) || (cut < 0 && part ? null : realLine(quote, rows)), src = norm(rows.map(function (r) { return r.t; }).join(" . ") + " . " + q).replace(/,/g, ""), no = forbidden(line), seen = {}, kept = [];
+    var warns = line && (line.k === "pitfalls" || NEG.test(line.t));
     if (part) body = body.slice(0, body.lastIndexOf("\n") + 1);
     var out = body.split(/\n+/).map(function (b) { return b.replace(/^\s*(?:[*\u2022-]|\d+[.)])\s+/, "").trim(); }).filter(function (b) {
       var n = norm(b); if (n.length < 8 || seen[n] || /\b(?:line|lines) (?:above|about|forbids?|\d)|no line\b|^\W*mistake to avoid/i.test(b)) return false;
-      if (!dosesKnown(b, src) || !lengthsKnown(b, src) || !namesKnown(b, src) || keepsWrongly(b, src)) return false;
+      if (!dosesKnown(b, src) || !lengthsKnown(b, src) || !namesKnown(b, src) || keepsWrongly(b, src) || line && !warns && !forbidsKnown(b, rows)) return false;
       if (no.length && !NEG.test(b) && !/\b(?:stop|hold|no|not|without|instead)\b/i.test(b) && no.some(function (w) { return n.indexOf(w) >= 0; })) return false;
       var ws = n.split(" ").filter(function (w) { return w.length > 2; }), same = kept.some(function (k) { return ws.filter(function (w) { return k.indexOf(" " + w + " ") >= 0; }).length / (ws.length || 1) >= 0.8; });
       if (same) return false; kept.push(" " + n + " ");   // "Start doxycycline 100 mg", then "Continue doxycycline 100 mg"
       return (seen[n] = 1);
     }).slice(0, 5);
     if (!line && !out.length || !part && !line && out.length < 2) return "";
-    var warns = line && (line.k === "pitfalls" || NEG.test(line.t));
     return (line ? "**" + (warns ? "Check first: the StewardMD page \"" + line.title + "\" says" : "From the StewardMD page \"" + line.title + "\"") + ":**\n- " + shown(line) + "\n" : "") +
       (out.length ? (line ? "\n" : "") + "**Do now**\n" + out.map(function (b) { return "- " + b; }).join("\n") + "\n" : "") + (part ? "" : "\nReference: StewardMD Knowledge Base.");
   }

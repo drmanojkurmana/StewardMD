@@ -4465,6 +4465,10 @@
   }
   function answerPlain(pkg, opts, onDelta) {
     return findNear(pkg, opts).then(function () { return decisiveTop(pkg, opts); }).then(function (top) {
+      // A page summary does not deal with "wait for the culture before antibiotics, ok?": 6 of 14 were no use or unsafe (blind review, 2026-12-25).
+      return top && top.indexOf("**" + TOP_HEAD) === 0 ? stepAnswer(pkg, opts, onDelta).then(function (st) { return st || top; }) : top;
+    }).then(function (top) {
+      if (top && top.step) return top;
       // The page's own warning goes above the model's answer, never instead of it: replacing it lost the fuller answer on 5 of 228 chat questions (2026-12-22).
       if (!top) return stepAnswer(pkg, opts, onDelta).then(function (st) { return st || warnTop(pkg, opts).then(function (w) {
         var pre = w ? "**" + WARN_HEAD + ":** " + w + "\n\n" : "", od = pre && onDelta ? function (t) { return onDelta(pre + t); } : onDelta;
