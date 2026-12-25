@@ -237,10 +237,14 @@
   // >=20% replacement chars over a non-trivial string = decoder garbage, not speech. A clean
   // transcript has none, so this never trips on real Telugu/Hindi/English text.
   function isGarbled(t) { t = String(t || "").trim(); return t.length >= 8 && garbledRatio(t) >= 0.2; }
+  // What the models write when nobody speaks, on app versions whose native build cannot answer with nothing. The whole
+  // chunk must be one of these; a phrase inside real speech is never touched.
+  var QUIET = /^(you|\([^()]*\)|प्राप्त|प्रादेशिक समाचार.*|प्राप्त अनुभाग ने इसे.*|इसके साथ हमारे पास प्रधानमंत्री ने इसे बदलने जा रहे हैं|इसके बाद उन्हें अपने प्रत्यक्ष और अपने विशेष अनुभागों को देखते हैं)[.।!?]*$/i;
+  function isQuietText(t) { return QUIET.test(String(t || "").trim()); }
   // Wrap a transcript callback so a garbled chunk is swallowed (never forwarded downstream).
   function dropGarbled(fn) {
     if (typeof fn !== "function") return fn;
-    return function (t) { if (isGarbled(t)) { try { console.warn("[SV] dropped garbled chunk", garbledRatio(t)); } catch (e) {} return; } return fn.apply(this, arguments); };
+    return function (t) { if (isQuietText(t)) { var q = [].slice.call(arguments); q[0] = ""; return fn.apply(this, q); } if (isGarbled(t)) { try { console.warn("[SV] dropped garbled chunk", garbledRatio(t)); } catch (e) {} return; } return fn.apply(this, arguments); };
   }
 
   var _active = null;   // { engine, mode:'stream'|'record', stop, onDevice? }
@@ -1246,7 +1250,7 @@
     probeModel: function () { return PROBE_MODEL; },                                 // multilingual weights: the only ones safe to decode with "auto"
     tierModels: function (t) { return tierModels(t || voiceTier()); },               // model keys a tier needs, minus anything not published yet
     initialPrompt: function (lang) { return buildInitialPrompt(lang); },             // decoder priming per language (exposed for tests)
-    isGarbled: isGarbled,                                                            // corrupt-decoder guard (exposed for tests)
+    isGarbled: isGarbled, isQuietText: isQuietText,                                                            // corrupt-decoder guard (exposed for tests)
     tierForDevice: tierForDevice,                                                    // pure: which tier a device runs (exposed for tests)
     refreshDeviceTier: refreshDeviceTier,                                            // re-read device memory; resolves { tier, platform, totalMemory }
     voiceTier: voiceTier,                                                            // the tier in use now (automatic unless chosen in Settings)
