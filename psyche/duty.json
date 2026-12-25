@@ -1,0 +1,1233 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "checked": "2026-12-25",
+ "refs": {
+  "ng10": {
+   "label": "NICE NG10 (2015): violence and aggression, short-term management",
+   "short": "NICE NG10",
+   "url": "https://www.nice.org.uk/guidance/ng10"
+  },
+  "ips25": {
+   "label": "Indian Psychiatric Society: clinical practice guidelines for schizophrenia, 2025 update (Indian J Psychiatry 2026)",
+   "short": "IPS 2025",
+   "url": "https://doi.org/10.4103/indianjpsychiatry_1341_25"
+  },
+  "ipsbp": {
+   "label": "Indian Psychiatric Society: clinical practice guidelines for bipolar disorder, 2025 update (Indian J Psychiatry 2026)",
+   "short": "IPS bipolar 2025",
+   "url": "https://doi.org/10.4103/indianjpsychiatry_1186_25"
+  },
+  "beta": {
+   "label": "Project BETA (2012): the psychopharmacology of agitation",
+   "short": "Project BETA",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3298219/"
+  },
+  "news2": {
+   "label": "Royal College of Physicians (2017): National Early Warning Score (NEWS) 2",
+   "short": "NEWS2",
+   "url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
+  },
+  "act": {
+   "label": "Mental Healthcare Act 2017 (India)",
+   "short": "MHCA 2017",
+   "url": "https://www.indiacode.nic.in/bitstream/123456789/2249/1/A2017-10.pdf"
+  },
+  "forms": {
+   "label": "AIIMS Delhi: Mental Healthcare Act forms",
+   "short": "AIIMS forms",
+   "url": "https://digitalpsychiatry.in/wp-content/uploads/2025/09/AIIMS-Delhi-MHCA-All-Forms.pdf"
+  },
+  "ng225": {
+   "label": "NICE NG225 (2022): self-harm, assessment, management and preventing recurrence",
+   "short": "NICE NG225",
+   "url": "https://www.nice.org.uk/guidance/ng225/chapter/Recommendations"
+  },
+  "cg103": {
+   "label": "NICE CG103: delirium, prevention, diagnosis and management",
+   "short": "NICE CG103",
+   "url": "https://www.nice.org.uk/guidance/cg103/chapter/Recommendations"
+  },
+  "sign157": {
+   "label": "SIGN 157 (2019): risk reduction and management of delirium",
+   "short": "SIGN 157",
+   "url": "https://www.sign.ac.uk/sign-157-delirium"
+  },
+  "bapcat": {
+   "label": "British Association for Psychopharmacology (2023): management of catatonia",
+   "short": "BAP 2023",
+   "url": "https://doi.org/10.1177/02698811231158232"
+  },
+  "tse": {
+   "label": "Tse and others (2015): neuroleptic malignant syndrome, a clinical review",
+   "short": "Tse 2015",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4812801/"
+  },
+  "asam": {
+   "label": "ASAM (2020): alcohol withdrawal management",
+   "short": "ASAM 2020",
+   "url": "https://www.asam.org/quality-care/clinical-guidelines/alcohol-withdrawal-management-guideline"
+  },
+  "cg100": {
+   "label": "NICE CG100: alcohol-use disorders, physical complications",
+   "short": "NICE CG100",
+   "url": "https://www.nice.org.uk/guidance/cg100"
+  },
+  "cg192": {
+   "label": "NICE CG192: antenatal and postnatal mental health",
+   "short": "NICE CG192",
+   "url": "https://www.nice.org.uk/guidance/cg192"
+  },
+  "extrip": {
+   "label": "EXTRIP workgroup (2015): dialysis for lithium poisoning",
+   "short": "EXTRIP 2015",
+   "url": "https://doi.org/10.2215/CJN.10021014"
+  },
+  "lilabel": {
+   "label": "Lithium carbonate tablets: US product label",
+   "short": "Lithium label",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d20ed2aa-aa56-4709-9e7a-9243c71465c9"
+  },
+  "emaclz": {
+   "label": "Clozapine manufacturers with the European Medicines Agency (September 2025): letter on blood count monitoring",
+   "short": "EMA letter 2025",
+   "url": "https://www.hpra.ie/safety-information/safety-notices/article/clozapine---revised-recommendations-for-routine-blood-count-monitoring-for-the-risk-of-agranulocytosis"
+  },
+  "usclz": {
+   "label": "Clozapine: US product label (2026)",
+   "short": "US label 2026",
+   "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/019758Orig1s107lbl.pdf"
+  },
+  "ukclz": {
+   "label": "Clozapine: UK product information (February 2026)",
+   "short": "UK SmPC 2026",
+   "url": "https://www.medicines.org.uk/emc/product/15497/smpc"
+  },
+  "talk": {
+   "label": "Project BETA (2012): verbal de-escalation of the agitated patient (Richmond and others)",
+   "short": "BETA de-escalation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3298202/"
+  }
+ },
+ "agitated": {
+  "safe": [
+   {
+    "t": "Call for help. One person talks, everyone else stays back.",
+    "refs": [
+     "ng10"
+    ]
+   },
+   {
+    "t": "Keep both exits clear. Take away anything that can be thrown or used to hurt.",
+    "refs": [
+     "ng10"
+    ]
+   },
+   {
+    "t": "Have oxygen, suction, a bag-valve-mask and a defibrillator at hand before any injection.",
+    "refs": [
+     "ng10"
+    ]
+   }
+  ],
+  "medical": [
+   [
+    "Glucose checked",
+    "Low sugar looks like aggression"
+   ],
+   [
+    "SpO2 and breathing checked",
+    "Hypoxia"
+   ],
+   [
+    "Temperature and stiffness checked",
+    "Fever with stiffness: think of neuroleptic malignant syndrome and stop here"
+   ],
+   [
+    "Head injury and pupils checked",
+    "Bleed, raised pressure"
+   ],
+   [
+    "Alcohol, drugs, withdrawal asked about",
+    "Changes which medicine is safe"
+   ],
+   [
+    "Alert and orientated?",
+    "If not, treat as delirium until shown otherwise"
+   ]
+  ],
+  "medicalRefs": [
+   "beta",
+   "cg103"
+  ],
+  "talk": [
+   {
+    "t": "Stand two arm's lengths away, at an angle, hands in view.",
+    "refs": [
+     "talk"
+    ]
+   },
+   {
+    "t": "One calm voice. Say who you are and that you want to help.",
+    "refs": [
+     "talk"
+    ]
+   },
+   {
+    "t": "Short sentences. Wait for the answer. Say it again if needed.",
+    "refs": [
+     "talk"
+    ]
+   },
+   {
+    "t": "Ask what they need right now, and agree with what is true in it.",
+    "refs": [
+     "talk"
+    ]
+   },
+   {
+    "t": "Offer real choices: water, food, a seat, a quieter room, a tablet or an injection.",
+    "refs": [
+     "ng10",
+     "talk"
+    ]
+   },
+   {
+    "t": "Say plainly what is not all right, without a threat.",
+    "refs": [
+     "talk"
+    ]
+   }
+  ],
+  "oral": [
+   [
+    "Lorazepam",
+    "1 to 2 mg by mouth",
+    [
+     "beta"
+    ],
+    "First pick in alcohol or benzodiazepine withdrawal and stimulant use"
+   ],
+   [
+    "Risperidone",
+    "1 to 2 mg by mouth",
+    [
+     "beta"
+    ],
+    "Known psychosis"
+   ],
+   [
+    "Olanzapine",
+    "5 to 10 mg by mouth or melting tablet",
+    [
+     "beta"
+    ],
+    "Known psychosis"
+   ],
+   [
+    "Haloperidol",
+    "2.5 to 5 mg by mouth",
+    [
+     "beta"
+    ],
+    "Only with a normal ECG"
+   ]
+  ],
+  "inj": {
+   "lor": {
+    "name": "Lorazepam IM",
+    "dose": "1 to 2 mg",
+    "old": "0.5 to 1 mg",
+    "again": "Part response: a second dose after 30 to 60 minutes",
+    "refs": [
+     "ng10",
+     "beta"
+    ],
+    "ips": "IPS 2025 lists 2 to 4 mg"
+   },
+   "halpro": {
+    "name": "Haloperidol IM with promethazine IM",
+    "dose": "Haloperidol 5 mg with promethazine 25 to 50 mg",
+    "old": "Haloperidol 0.5 to 1 mg",
+    "again": "Part response: consider one more dose. Never haloperidol alone, because of acute dystonia",
+    "refs": [
+     "ng10",
+     "ips25"
+    ],
+    "ips": "IPS 2025 lists haloperidol 5 to 10 mg with promethazine 25 to 50 mg"
+   },
+   "olz": {
+    "name": "Olanzapine IM",
+    "dose": "10 mg, at most 20 mg in a day",
+    "old": "Use a lower dose: check the product label",
+    "again": "No benzodiazepine injection within 1 hour",
+    "refs": [
+     "beta",
+     "ips25"
+    ]
+   },
+   "mdz": {
+    "name": "Midazolam IM",
+    "dose": "5 mg, 10 mg if severe",
+    "again": "Only where the airway and SpO2 are watched all the time",
+    "refs": [
+     "beta"
+    ]
+   }
+  },
+  "why": {
+   "nms": "Fever with stiffness or past NMS: no antipsychotic",
+   "lewy": "Parkinson's or Lewy body disease: no antipsychotic injection",
+   "heart": "Heart disease, long QTc or no ECG yet",
+   "olzHour": "Olanzapine injection within the last hour",
+   "bzdHour": "Benzodiazepine injection within the last hour",
+   "drink": "Alcohol, opioid or sedative on board: breathing can stop, so watch SpO2 all the time",
+   "drinkOlz": "Olanzapine injection with alcohol or sedatives: low oxygen has been reported",
+   "breath": "Poor breathing: can make it worse",
+   "delirium": "Makes delirium worse unless this is alcohol or benzodiazepine withdrawal",
+   "seizure": "Lowers the seizure threshold in withdrawal: only added to a benzodiazepine",
+   "old": "65 or over, or frail: use the low dose",
+   "preg": "Pregnant: lie them on the left side, tell obstetrics"
+  },
+  "after": [
+   {
+    "t": "One dose at a time. Look at the effect before the next one is written.",
+    "refs": [
+     "ng10"
+    ]
+   },
+   {
+    "t": "Both kinds of injection tried and no better: senior review now.",
+    "refs": [
+     "ng10"
+    ]
+   },
+   {
+    "t": "Never press on the chest, neck or belly, and avoid holding anyone face down.",
+    "refs": [
+     "ng10"
+    ]
+   }
+  ]
+ },
+ "actx": {
+  "cap": [
+   {
+    "t": "Can they understand the facts needed to decide about admission or treatment?",
+    "refs": [
+     "act"
+    ]
+   },
+   {
+    "t": "Can they see what is likely to follow from saying yes, saying no, or saying nothing?",
+    "refs": [
+     "act"
+    ]
+   },
+   {
+    "t": "Can they tell you the decision, by speech, gesture or any other way?",
+    "refs": [
+     "act"
+    ]
+   }
+  ],
+  "capNote": "All three are needed. Everyone is presumed able to decide, and a decision you disagree with is not proof that they cannot. (Section 4)",
+  "sections": {
+   "s86": {
+    "t": "Independent admission",
+    "n": "Section 86",
+    "form": "Form C",
+    "steps": [
+     "Adult, wants admission, and understands what it means.",
+     "The doctor in charge is satisfied that the illness needs admission and that they are likely to benefit.",
+     "Treatment only with their own informed consent.",
+     "If they ask to leave, they are discharged. Section 88 lets you hold for up to 24 hours only to assess whether section 89 applies."
+    ]
+   },
+   "s87": {
+    "t": "Admission of a minor",
+    "n": "Section 87",
+    "form": "Form D",
+    "steps": [
+     "The nominated representative (the legal guardian, unless the Board says otherwise) applies.",
+     "Two independent examinations on the day or in the 7 days before: a psychiatrist and a mental health professional or medical practitioner, or two psychiatrists.",
+     "Both agree that the need cannot be met in the community.",
+     "Kept apart from adults, with an attendant staying throughout. A girl whose attendant is a man needs a woman attendant.",
+     "No ECT without the guardian's consent and the Board's permission first."
+    ]
+   },
+   "s89": {
+    "t": "Supported admission, up to 30 days",
+    "n": "Section 89",
+    "form": "Form E",
+    "steps": [
+     "Severe illness, and recently threatened or tried to harm themselves, was violent or put others in fear, or cannot care for themselves to a dangerous degree.",
+     "Two independent examinations on the day or in the 7 days before: one psychiatrist and one mental health professional or medical practitioner.",
+     "It is the least restrictive option, and they cannot decide without very high support.",
+     "The nominated representative applies. Follow any advance directive.",
+     "Not for someone discharged from section 89 in the last 7 days: use section 90."
+    ]
+   },
+   "s90": {
+    "t": "Supported admission beyond 30 days, or back within 7 days",
+    "n": "Section 90",
+    "form": "Form F",
+    "steps": [
+     "Two psychiatrists examine independently in the 7 days before and both agree.",
+     "Tell the Board within 7 days. The Board decides within 21 days.",
+     "First period up to 90 days, then up to 120, then up to 180 at a time.",
+     "Capacity is reviewed every fortnight."
+    ]
+   },
+   "s94": {
+    "t": "Emergency treatment, any registered doctor",
+    "n": "Section 94",
+    "form": "Clinical notes",
+    "steps": [
+     "Only to prevent death or irreversible harm, serious harm to self or others, or serious damage to property that comes from the illness.",
+     "With the consent of the nominated representative, if one is available.",
+     "Includes taking them to the nearest mental health establishment.",
+     "No ECT under this section.",
+     "Ends at 72 hours, or when a mental health establishment has assessed them if that is sooner (7 days in a declared disaster)."
+    ]
+   },
+   "none": {
+    "t": "No admission against their wish",
+    "n": "Sections 4 and 86",
+    "form": "",
+    "steps": [
+     "They can decide, and they say no. Record the capacity assessment and what you explained.",
+     "Offer community care, a safety plan and an early review.",
+     "Look again if anything changes."
+    ]
+   },
+   "ask": {
+    "t": "Assess capacity first",
+    "n": "Section 4",
+    "form": "",
+    "steps": [
+     "The route depends on whether they can decide about this admission. Go through the three questions."
+    ]
+   }
+  },
+  "dl": {
+   "s94end": "Emergency treatment ends (72 hours)",
+   "minorBoard": "Tell the Board about the minor (72 hours)",
+   "minor30": "Admission of a minor past 30 days: tell the Board at once",
+   "s89board": "Report the admission to the Board",
+   "cap7": "Review capacity (every 7 days)",
+   "s89end": "Section 89 ends (30 days): discharge, section 86 or section 90",
+   "cap14": "Review capacity (every fortnight)",
+   "s90board": "Report the admission to the Board (7 days)",
+   "s90end": "First section 90 period ends (90 days)",
+   "restraintRep": "Tell the nominated representative about the restraint (24 hours)",
+   "s88hold": "The 24 hour hold ends"
+  },
+  "pages": [
+   {
+    "id": "restraint",
+    "t": "Restraint",
+    "line": "Section 97",
+    "rows": [
+     "Only when it is the only way to prevent immediate harm, and only as long as it is needed.",
+     "A psychiatrist in charge of the treatment authorises it.",
+     "Never as punishment, never because staff are short.",
+     "No seclusion and no solitary confinement, ever.",
+     "Record the method, the reason and the duration in the notes straight away.",
+     "Tell the nominated representative within 24 hours.",
+     "All restraint goes in the monthly report to the Board."
+    ]
+   },
+   {
+    "id": "ect",
+    "t": "ECT",
+    "line": "Section 95",
+    "rows": [
+     "Only with a muscle relaxant and anaesthesia.",
+     "In a minor: only with the guardian's informed consent and the Board's permission first.",
+     "Not as an emergency treatment under section 94."
+    ]
+   },
+   {
+    "id": "directive",
+    "t": "Advance directive",
+    "line": "Section 5",
+    "rows": [
+     "Any adult can write how they wish, or do not wish, to be treated, and who should speak for them.",
+     "It applies when they lose the capacity to decide.",
+     "Ask for it at every admission. To go against it, apply to the Board.",
+     "It does not apply to emergency treatment under section 94."
+    ]
+   },
+   {
+    "id": "rep",
+    "t": "Nominated representative",
+    "line": "Section 14",
+    "rows": [
+     "In this order: named in an advance directive, a relative, a care-giver, a person the Board appoints, the Director of Social Welfare or their nominee.",
+     "Must be an adult who is competent and willing.",
+     "For a minor, the legal guardian, unless the Board decides otherwise."
+    ]
+   },
+   {
+    "id": "suicide",
+    "t": "After a suicide attempt",
+    "line": "Section 115",
+    "rows": [
+     "The person is presumed to be under severe stress and is not to be tried or punished for the attempt.",
+     "The government has a duty to provide care, treatment and rehabilitation.",
+     "Medico-legal paperwork never delays treatment."
+    ]
+   },
+   {
+    "id": "forms",
+    "t": "Forms at a glance",
+    "line": "C to J",
+    "rows": [
+     "Form C: independent admission (section 86)",
+     "Form D: admission of a minor (section 87)",
+     "Form E: high support admission (section 89)",
+     "Form F: continued high support admission (section 90)",
+     "Form G: discharge of an independent patient (section 88)",
+     "Form H: discharge of a minor",
+     "Form I: leave of absence (section 91)",
+     "Form J: request to the police for a patient absent without leave"
+    ]
+   }
+  ],
+  "refs": [
+   "act",
+   "forms"
+  ]
+ },
+ "calls": [
+  {
+   "id": "confused",
+   "t": "Confused and pulling lines",
+   "line": "Think delirium first",
+   "icon": "brain",
+   "ask": [
+    "When did it start, and does it come and go?",
+    "What changed in the last 3 days: medicines, surgery, infection, no alcohol?",
+    "Glucose, SpO2, temperature, pulse, BP now?",
+    "Passing urine? Bowels? Pain?"
+   ],
+   "do": [
+    {
+     "t": "Do a 4AT: 4 or more suggests delirium.",
+     "refs": [
+      "cg103",
+      "sign157"
+     ]
+    },
+    {
+     "t": "Look for the cause: infection, medicines, dehydration, sodium, low oxygen, retention, constipation, pain, withdrawal, stroke, head injury.",
+     "refs": [
+      "cg103"
+     ]
+    },
+    {
+     "t": "CT head at once if on a blood thinner, after a head injury, or with focal signs.",
+     "refs": [
+      "sign157"
+     ]
+    },
+    {
+     "t": "Glasses, hearing aid, a clock, a familiar person, light by day and dark by night.",
+     "refs": [
+      "cg103"
+     ]
+    },
+    {
+     "t": "Medicine only for severe distress or danger: haloperidol 0.5 to 1 mg by mouth, at most 2 mg in 24 hours in older people, after an ECG.",
+     "refs": [
+      "sign157"
+     ]
+    }
+   ],
+   "avoid": [
+    "A benzodiazepine, unless this is alcohol or benzodiazepine withdrawal",
+    "Haloperidol in Parkinson's or Lewy body disease"
+   ],
+   "links": [
+    [
+     "calc",
+     "4at",
+     "4AT"
+    ],
+    [
+     "proto",
+     "delirium",
+     "Delirium protocol"
+    ],
+    [
+     "calc",
+     "camicu",
+     "CAM-ICU"
+    ]
+   ]
+  },
+  {
+   "id": "selfharm",
+   "t": "Self-harm or overdose",
+   "line": "Safety, then the person",
+   "icon": "heart",
+   "ask": [
+    "Medically safe? Which substance, how much, when?",
+    "Alone now? Any means still within reach?",
+    "Willing to stay and be treated?",
+    "Who is at home?"
+   ],
+   "do": [
+    {
+     "t": "Treat the injury or poisoning first. Check a paracetamol level in every overdose.",
+     "refs": [
+      "ng225"
+     ]
+    },
+    {
+     "t": "Keep them with a member of staff in a safe place. Remove means.",
+     "refs": [
+      "ng225"
+     ]
+    },
+    {
+     "t": "Ask directly about suicidal thoughts, plan and means. Asking does not raise the risk.",
+     "refs": [
+      "ng225"
+     ]
+    },
+    {
+     "t": "Psychosocial assessment as early as possible. Do not wait for them to be medically fit or sober.",
+     "refs": [
+      "ng225"
+     ]
+    },
+    {
+     "t": "Write a safety plan together and lock away medicines and pesticides with the family.",
+     "refs": [
+      "ng225"
+     ]
+    },
+    {
+     "t": "First follow-up within 48 hours if safety worries remain.",
+     "refs": [
+      "ng225"
+     ]
+    }
+   ],
+   "avoid": [
+    "Any risk score, or a low, medium or high label, to decide who gets care",
+    "A large supply of a tricyclic or an opioid"
+   ],
+   "links": [
+    [
+     "proto",
+     "self-harm-and-suicide-risk",
+     "Self-harm protocol"
+    ],
+    [
+     "duty",
+     "safety",
+     "Safety plan"
+    ],
+    [
+     "act",
+     "suicide",
+     "After a suicide attempt (section 115)"
+    ]
+   ]
+  },
+  {
+   "id": "refuse",
+   "t": "Refusing treatment",
+   "line": "Capacity, for this decision, now",
+   "icon": "scales",
+   "ask": [
+    "What exactly is refused, and what happens without it?",
+    "Has anyone explained it in their language, without jargon?",
+    "Any delirium, pain, fear or a past bad experience behind it?"
+   ],
+   "do": [
+    {
+     "t": "Go through the three capacity questions for this one decision.",
+     "refs": [
+      "act"
+     ]
+    },
+    {
+     "t": "Can decide: respect the refusal, record it, offer to talk again.",
+     "refs": [
+      "act"
+     ]
+    },
+    {
+     "t": "Cannot decide: involve the nominated representative and follow any advance directive.",
+     "refs": [
+      "act"
+     ]
+    },
+    {
+     "t": "Life at risk: any registered doctor can give emergency treatment for up to 72 hours for a mental illness (section 94).",
+     "refs": [
+      "act"
+     ]
+    }
+   ],
+   "avoid": [
+    "Calling a refusal a lack of capacity",
+    "Using the Mental Healthcare Act for a physical illness refused by someone without a mental illness"
+   ],
+   "links": [
+    [
+     "act",
+     "cap",
+     "Capacity questions"
+    ],
+    [
+     "act",
+     "guide",
+     "Which section fits"
+    ]
+   ]
+  },
+  {
+   "id": "nms",
+   "t": "Fever and stiffness",
+   "line": "NMS until shown otherwise",
+   "icon": "warn",
+   "ask": [
+    "Which antipsychotic or metoclopramide, last dose, any depot?",
+    "Temperature, pulse, BP, awake?",
+    "CK and creatinine sent?"
+   ],
+   "do": [
+    {
+     "t": "Stop every dopamine blocker now. Do not wait for the CK.",
+     "refs": [
+      "tse",
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Cool, give IV fluids, move to HDU or ICU. Watch kidneys, breathing and clots.",
+     "refs": [
+      "tse"
+     ]
+    },
+    {
+     "t": "Mild and early, below 38 degrees: a trial of lorazepam.",
+     "refs": [
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Moderate: lorazepam, and consider bromocriptine or amantadine, and ECT.",
+     "refs": [
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Severe, above 40 degrees: also consider dantrolene.",
+     "refs": [
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Look for sepsis, encephalitis, serotonin syndrome and heat stroke as well.",
+     "refs": [
+      "tse"
+     ]
+    },
+    {
+     "t": "Wait at least 2 weeks after recovery before any antipsychotic.",
+     "refs": [
+      "bapcat"
+     ]
+    }
+   ],
+   "avoid": [
+    "More antipsychotic for the agitation",
+    "Bromocriptine or dantrolene for serotonin syndrome"
+   ],
+   "links": [
+    [
+     "proto",
+     "neuroleptic-malignant-syndrome",
+     "NMS protocol"
+    ],
+    [
+     "proto",
+     "serotonin-syndrome",
+     "Serotonin syndrome protocol"
+    ],
+    [
+     "calc",
+     "hunter_serotonin",
+     "Hunter criteria"
+    ]
+   ]
+  },
+  {
+   "id": "catatonia",
+   "t": "Mute, still, not eating",
+   "line": "Look for catatonia",
+   "icon": "user",
+   "ask": [
+    "Since when? Eating, drinking, passing urine?",
+    "New antipsychotic, or clozapine or benzodiazepine stopped?",
+    "Fever or unstable pulse and BP?"
+   ],
+   "do": [
+    {
+     "t": "Examine for it: stupor, mutism, negativism, posturing, waxy flexibility, echolalia, stereotypy.",
+     "refs": [
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Unsure? Lorazepam challenge: 1 to 2 mg IV or IM, or 2 mg by mouth, and look again.",
+     "refs": [
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Treat with lorazepam in rising doses, or ECT. Step the dose up while it is helping and tolerated.",
+     "refs": [
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Fever or unstable pulse and BP: malignant catatonia. Stop dopamine blockers, start lorazepam at 8 mg a day and raise it as tolerated, up to 24 mg a day. No response in 48 to 72 hours: ECT.",
+     "refs": [
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Fluids, nutrition, clot prevention, pressure areas, bladder.",
+     "refs": [
+      "bapcat"
+     ]
+    },
+    {
+     "t": "Find the cause: mood disorder, psychosis, encephalitis, medicines, metabolic.",
+     "refs": [
+      "bapcat"
+     ]
+    }
+   ],
+   "avoid": [
+    "An antipsychotic when there is no psychotic illness",
+    "Stopping lorazepam suddenly"
+   ],
+   "links": [
+    [
+     "proto",
+     "neuroleptic-malignant-syndrome",
+     "NMS protocol"
+    ],
+    [
+     "duty",
+     "lorazepam",
+     "Record a lorazepam challenge"
+    ]
+   ]
+  },
+  {
+   "id": "alcohol",
+   "t": "Shaking after stopping alcohol",
+   "line": "Withdrawal, day 1 to 4",
+   "icon": "flask",
+   "ask": [
+    "Last drink, usual amount?",
+    "Past fits or delirium tremens?",
+    "Orientated? Seeing things?",
+    "Eating? Unsteady? Eye movements normal?"
+   ],
+   "do": [
+    {
+     "t": "Score a CIWA-Ar: below 10 mild, 10 to 18 moderate, 19 or more severe.",
+     "refs": [
+      "asam"
+     ]
+    },
+    {
+     "t": "Thiamine to everyone, 100 mg IV or IM a day for 3 to 5 days. Give it with or before glucose, but never delay glucose.",
+     "refs": [
+      "asam"
+     ]
+    },
+    {
+     "t": "Confused, unsteady or odd eye movements: treat as Wernicke's with high-dose IV thiamine, 200 to 500 mg every 8 hours.",
+     "refs": [
+      "cg100"
+     ]
+    },
+    {
+     "t": "Benzodiazepine when the score is 10 or more, then score again after about an hour. Lorazepam or oxazepam in liver disease.",
+     "refs": [
+      "asam"
+     ]
+    },
+    {
+     "t": "Delirium tremens: HDU or ICU.",
+     "refs": [
+      "asam",
+      "cg100"
+     ]
+    }
+   ],
+   "avoid": [
+    "Phenytoin for withdrawal fits",
+    "An antipsychotic on its own"
+   ],
+   "links": [
+    [
+     "calc",
+     "ciwa",
+     "CIWA-Ar"
+    ],
+    [
+     "proto",
+     "alcohol-withdrawal",
+     "Alcohol withdrawal protocol"
+    ]
+   ]
+  },
+  {
+   "id": "opioid",
+   "t": "Opioid withdrawal or overdose",
+   "line": "Check breathing first",
+   "icon": "pills",
+   "ask": [
+    "Breathing rate and pupils?",
+    "Which opioid, last use, injected?",
+    "On methadone or buprenorphine from a centre?"
+   ],
+   "do": [
+    {
+     "t": "Slow breathing, small pupils, drowsy: airway, oxygen, naloxone. Open the overdose protocol.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "Withdrawal: score with COWS before buprenorphine, so that it is not started too early.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "Confirm any opioid substitution dose with the centre before you give it.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "Offer treatment for dependence before discharge.",
+     "refs": [],
+     "g": true
+    }
+   ],
+   "avoid": [
+    "Buprenorphine before clear withdrawal, because it can bring on severe withdrawal"
+   ],
+   "links": [
+    [
+     "proto",
+     "opioid-overdose",
+     "Overdose protocol"
+    ],
+    [
+     "calc",
+     "cows",
+     "COWS"
+    ],
+    [
+     "proto",
+     "opioid-dependence",
+     "Dependence protocol"
+    ]
+   ]
+  },
+  {
+   "id": "postpartum",
+   "t": "Unwell after childbirth",
+   "line": "Can turn within hours",
+   "icon": "baby",
+   "ask": [
+    "Day after delivery? Slept at all?",
+    "Confused, elated, suspicious, or saying odd things about the baby?",
+    "Thoughts of harming herself or the baby?",
+    "Past bipolar disorder or postpartum psychosis?"
+   ],
+   "do": [
+    {
+     "t": "Sudden psychosis after childbirth: psychiatric assessment within 4 hours.",
+     "refs": [
+      "cg192"
+     ]
+    },
+    {
+     "t": "Never leave her alone with the baby until assessed. Keep them together with support when it is safe.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "Look for fever, sepsis, eclampsia, thyroid disease and clots in the brain's veins as well.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "Check every medicine for breastfeeding in the drug pages.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "Never start valproate in a woman who can have children.",
+     "refs": [
+      "cg192",
+      "ipsbp"
+     ]
+    }
+   ],
+   "avoid": [
+    "Calling it baby blues without seeing her"
+   ],
+   "links": [
+    [
+     "calc",
+     "epds",
+     "EPDS"
+    ],
+    [
+     "proto",
+     "postnatal-depression",
+     "Postnatal depression protocol"
+    ]
+   ]
+  },
+  {
+   "id": "lithium",
+   "t": "On lithium and vomiting or shaky",
+   "line": "Treat as toxicity",
+   "icon": "flask",
+   "ask": [
+    "Coarse shaking, unsteady, slurred, drowsy?",
+    "Dehydration, a new painkiller, ACE inhibitor, ARB or diuretic?",
+    "Last dose, and was it an overdose?"
+   ],
+   "do": [
+    {
+     "t": "Stop lithium. Level now, and repeat it until it is clearly falling, with creatinine, sodium and an ECG.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "The clinical state counts more than the number: toxicity can happen close to the usual range.",
+     "refs": [
+      "lilabel"
+     ]
+    },
+    {
+     "t": "Correct dehydration with IV fluid, and watch the sodium.",
+     "refs": [
+      "lilabel"
+     ]
+    },
+    {
+     "t": "Dialysis if consciousness is reduced, fits or a dangerous rhythm at any level, or above 4.0 mEq/L with poor kidneys.",
+     "refs": [
+      "extrip"
+     ]
+    },
+    {
+     "t": "Consider dialysis above 5.0 mEq/L, with marked confusion, or if it will take over 36 hours to fall below 1.0.",
+     "refs": [
+      "extrip"
+     ]
+    }
+   ],
+   "avoid": [
+    "Activated charcoal, which the product label advises against",
+    "Adding a diuretic, an NSAID, an ACE inhibitor or an ARB"
+   ],
+   "links": [
+    [
+     "clinic",
+     "lithium",
+     "Lithium result"
+    ],
+    [
+     "call",
+     "nms",
+     "Fever and stiffness"
+    ]
+   ]
+  },
+  {
+   "id": "clozapine",
+   "t": "On clozapine and unwell",
+   "line": "Fever, chest pain, constipation, missed doses",
+   "icon": "pills",
+   "ask": [
+    "Weeks on clozapine? Last blood count?",
+    "Fever or sore throat?",
+    "Chest pain, breathless, fast pulse?",
+    "Bowels last open?",
+    "Any doses missed, and for how long?",
+    "Stopped smoking suddenly?"
+   ],
+   "do": [
+    {
+     "t": "Fever or infection: full blood count with neutrophils the same day.",
+     "refs": [
+      "emaclz",
+      "ukclz"
+     ]
+    },
+    {
+     "t": "First 2 months with a fast pulse, chest pain or breathlessness: ECG, troponin, CRP. Think of myocarditis.",
+     "refs": [
+      "ukclz"
+     ]
+    },
+    {
+     "t": "Constipation is dangerous. Examine the belly and treat early.",
+     "refs": [
+      "ukclz"
+     ]
+    },
+    {
+     "t": "More than 48 hours missed: do not restart the old dose. Start again at 12.5 mg.",
+     "refs": [
+      "ukclz"
+     ]
+    }
+   ],
+   "avoid": [
+    "Restarting the full dose after a gap",
+    "Starting it again after it caused agranulocytosis"
+   ],
+   "links": [
+    [
+     "clinic",
+     "clozapine",
+     "Clozapine blood count"
+    ],
+    [
+     "clinic",
+     "missed",
+     "Missed clozapine doses"
+    ]
+   ]
+  },
+  {
+   "id": "eps",
+   "t": "Neck twisted, or cannot sit still",
+   "line": "Dystonia and akathisia",
+   "icon": "bone",
+   "ask": [
+    "Which antipsychotic or metoclopramide, when?",
+    "Any noisy breathing or trouble swallowing?",
+    "Is the restlessness inside, in the legs?"
+   ],
+   "do": [
+    {
+     "t": "Acute dystonia: an anticholinergic injection now, or promethazine if there is none. Airway first if the voice or breathing is affected.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "Akathisia: lower the dose or change the medicine. Propranolol can help.",
+     "refs": [
+      "ips25"
+     ]
+    },
+    {
+     "t": "Stiff and slow: lower the dose, change the medicine, or a short course of an anticholinergic.",
+     "refs": [
+      "ips25"
+     ]
+    },
+    {
+     "t": "Score movements with AIMS and repeat at follow-up.",
+     "refs": [
+      "ips25"
+     ]
+    }
+   ],
+   "avoid": [
+    "Reading akathisia as agitation and giving more antipsychotic"
+   ],
+   "links": [
+    [
+     "calc",
+     "aims",
+     "AIMS"
+    ],
+    [
+     "tests",
+     "tapping",
+     "Finger tapping"
+    ]
+   ]
+  },
+  {
+   "id": "sleep",
+   "t": "Cannot sleep on the ward",
+   "line": "Cause before tablet",
+   "icon": "moon",
+   "ask": [
+    "Pain, breathless, needing the toilet, noise, light, steroid, late tea?",
+    "Delirium? Low mood? Alcohol stopped?"
+   ],
+   "do": [
+    {
+     "t": "Fix the cause and the ward: pain, bladder, light, noise, night observations.",
+     "refs": [],
+     "g": true
+    },
+    {
+     "t": "Check for delirium and alcohol withdrawal before any sedative.",
+     "refs": [
+      "cg103"
+     ]
+    },
+    {
+     "t": "If a tablet is needed: lowest dose, shortest time, and stop it at discharge.",
+     "refs": [],
+     "g": true
+    }
+   ],
+   "avoid": [
+    "A sedative in delirium, sleep apnoea or poor breathing"
+   ],
+   "links": [
+    [
+     "proto",
+     "insomnia",
+     "Insomnia protocol"
+    ],
+    [
+     "calc",
+     "4at",
+     "4AT"
+    ]
+   ]
+  }
+ ],
+ "safety": {
+  "t": "Safety plan",
+  "steps": [
+   "Signs that a crisis may be starting",
+   "Things I can do on my own",
+   "People and places that take my mind off it",
+   "People I can ask for help",
+   "Professionals and crisis lines",
+   "Making my surroundings safe"
+  ],
+  "note": "Fill it in together, in their own words. Nothing here is saved: copy it or share it with them.",
+  "tele": "Tele-MANAS (India, free, day and night): 14416 or 1-800-891-4416",
+  "refs": [
+   "ng225"
+  ]
+ }
+}

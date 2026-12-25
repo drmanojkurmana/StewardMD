@@ -184,11 +184,14 @@
     }
     function tabs(active) {
       var extra = I.homes ? I.homes() : [];
-      return '<div class="sp-seg ln-tabs' + (extra.length ? " ln-tabs" + (2 + extra.length) : "") + '" role="group" aria-label="' + s("mode") + '">' + ["learn", "test"].map(function (x) {
-        return '<button type="button" data-act="tab" data-t="' + x + '" aria-pressed="' + (x === active) + '">' + ico(x === "learn" ? "book" : "target") + s(x) + "</button>";
-      }).concat(extra.map(function (h) {
-        return '<button type="button" data-act="tab" data-t="' + esc(h.id) + '" aria-pressed="' + (h.id === active) + '">' + ico(h.icon || "list") + esc(I.t(h.title)) + "</button>";
-      })).join("") + "</div>";
+      var list = ["learn", "test"].map(function (x) { return { id: x, icon: x === "learn" ? "book" : "target", label: s(x) }; })
+        .concat(extra.map(function (h) { return { id: h.id, icon: h.icon || "list", label: esc(I.t(h.title)) }; }));
+      // A host may set its own tab order (cfg.tabOrder, a list of ids); tabs it does not name keep their place at the end.
+      if (cfg.tabOrder) list = cfg.tabOrder.map(function (id) { return list.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean)
+        .concat(list.filter(function (x) { return cfg.tabOrder.indexOf(x.id) < 0; }));
+      return '<div class="sp-seg ln-tabs' + (extra.length ? " ln-tabs" + (2 + extra.length) : "") + '" role="group" aria-label="' + s("mode") + '">' + list.map(function (x) {
+        return '<button type="button" data-act="tab" data-t="' + esc(x.id) + '" aria-pressed="' + (x.id === active) + '">' + ico(x.icon) + x.label + "</button>";
+      }).join("") + "</div>";
     }
     function badge(id) { var x = I.trial(id); return x === "open" ? "" : '<span class="sp-pro' + (x === "used" ? " used" : "") + '">' + ico("lock") + s(x === "trial" ? "trial1" : "trialUsed") + "</span>"; }
 
