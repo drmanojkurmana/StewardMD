@@ -763,9 +763,13 @@
       " vFib = vec4(dot(aPos, e1) * 100.0, dot(aPos, e2) * 100.0, dot(aPos, ax) * 100.0, -9.0);",
       "#endif",
       " gl_Position ="].join("\n"));
+    var long = "d = tri(p, n, 0.105), f = tri(p, n, 0.37), e = tri(p, n, 1.10);", skin = core.SKIN.replace(long, "d = mot(p), f = tri(p, n, 0.37), e = f; if (uFine > 0.5) e = tri(p, n, 1.10);");
+    if (skin === core.SKIN) throw new Error("the tissue recipe has changed");
     var a = FS.indexOf(" vec3 L = normalize"), b = FS.indexOf(" c = mix(c, uSel");
     var fs = "#extension GL_OES_standard_derivatives : enable\n" + def + "#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n" + FS.slice(FS.indexOf("varying"), a).replace("void main(){", head + [
-      "uniform sampler2D uShade; uniform vec4 uView; uniform vec3 uAo; uniform float uLow, uTendon;",
+      "uniform sampler2D uShade; uniform vec4 uView; uniform vec3 uAo; uniform float uLow, uTendon, uFine;",
+      // broad mottling, without a picture
+      "vec3 mot(vec3 q) { float a = sin(q.x * 0.83 + 1.7 * sin(q.y * 0.57)) * sin(q.y * 0.71 + 1.3 * sin(q.z * 0.63)), b = sin(q.z * 0.91 + 1.5 * sin(q.x * 0.49)) * sin(q.y * 1.13 + 0.7); return vec3(0.0, 0.5 + 0.26 * a + 0.14 * b, 0.5 + 0.3 * b); }",
       "varying vec3 vPick;",
       "void main(){"].join("\n")) + [
       " uA = uA_; uB = uB_; if (vPart.a > 0.5) { vec3 q = pow(vPart.rgb, vec3(2.2)); uA = q * 0.62; uB = q * 1.42; }",
@@ -779,7 +783,7 @@
       "  diffuseColor.rgb = mix(uA, uB, 0.55);",
       "#endif",
       "  gH = 0.0; gFat = 0.0; } else",
-      core.SKIN,
+      skin,
       " vec3 V = normalize(uEye - vP), sx = dFdx(vP), sy = dFdy(vP), r1 = cross(sy, n), r2 = cross(n, sx); float det = dot(sx, r1); vec2 dh = vec2(dFdx(gH), dFdy(gH)) * uQ.w * 0.00022; vec3 gr = sign(det) * (dh.x * r1 + dh.y * r2), m = normalize(abs(det) * n - gr); if (dot(m, V) < 0.0) m = n;",
       " vec3 K = normalize(vec3(-0.45, 0.8, 0.75) + 0.25 * V), F_ = normalize(vec3(0.7, 0.25, -0.3)), h = normalize(K + V), w = reflect(-V, n); float hemi = 0.5 + 0.5 * m.y, wrap = max((dot(m, K) + 0.25) / 1.25, 0.0), nv = max(dot(n, V), 0.0), fr = 0.04 + 0.96 * pow(1.0 - nv, 5.0), sh = 0.35 + 0.65 * ao;",
       " float rg = clamp(uQ.y + 0.10 * gFat, 0.08, 1.0), pw = 2.0 / (rg * rg * rg * rg) - 2.0, s1_ = pow(max(dot(m, h), 0.0), max(pw, 2.0)) * (pw + 8.0) * 0.0026, s2c = pow(max(dot(n, h), 0.0), 420.0) * 0.9 * uQ.z;",
@@ -813,12 +817,11 @@
     if (!core || !realOn()) return;
     try {
       if (!gl.getExtension("OES_standard_derivatives") || gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) < 3) return;
-      var names = ["uTile", "uAxis", "uPart", "uShade", "uA_", "uB_", "uVeinC", "uTeach", "uP", "uQ", "uUnit", "uTeachK", "uPick", "uView", "uAo", "uLow", "uTendon"];
+      var names = ["uTile", "uAxis", "uPart", "uShade", "uA_", "uB_", "uVeinC", "uTeach", "uP", "uQ", "uUnit", "uTeachK", "uPick", "uView", "uAo", "uLow", "uTendon", "uFine"];
       var pr = [0, 1].map(function (f) { var s = realShaders(core, f), p = program(gl, s[0], s[1]); names.forEach(function (n) { p.u[n] = gl.getUniformLocation(p.p, n); }); return p; });
       var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tissueTile || (tissueTile = core.detailCanvas())); gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-      var an = gl.getExtension("EXT_texture_filter_anisotropic"); if (an) gl.texParameteri(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
       var table = function (unit, data) {
         var q = gl.createTexture(); gl.activeTexture(unit); gl.bindTexture(gl.TEXTURE_2D, q); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, STATE_W, STATE_W, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
         [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); }); return q;
@@ -872,7 +875,7 @@
       if (gap < 400) { st._ms = (st._ms || 16) * 0.8 + gap * 0.2; if (st._ms > (st._slow ? 32 : 25) && (st._slow || 0) < 2) { st._slow = (st._slow || 0) + 1; st._ms = 16; } }
       if (st._slow) { st._low = st._slow > 1 ? 1 : 0; clearTimeout(st._aoTimer); st._aoTimer = setTimeout(function () { if (st.gl) invalidate(); }, 140); return 0; }
     }
-    st._low = 0;
+    st._low = hasKeys(st.loading) ? 1 : 0;                               // each chunk that lands redraws the body
     if (!a || hasKeys(st.loading)) return 0;                                   // still filling in: the shadows come with the last piece
     var w = Math.max(2, st.canvas.width >> 1), h = Math.max(2, st.canvas.height >> 1);
     var same = [key, w, h, st.explode, st.loaded, st._stateV, st.src, JSON.stringify([st.clip, st.plane && [st.plane.m, st.plane.i], !!st.imm])].join();
@@ -912,7 +915,8 @@
     if (!R.real.partOk && st.data) { R.real.partOk = true; gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, STATE_W, STATE_W, gl.RGBA, gl.UNSIGNED_BYTE, partColours(st.data, tissueCore)); }
     gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, st._ao && R.real.ao ? R.real.ao.out : R.real.tile); gl.uniform1i(u.uShade, 4); gl.activeTexture(gl.TEXTURE0);
     gl.uniform4f(u.uView, 1 / w, 1 / h, near, far); gl.uniform3f(u.uAo, st._ao || 0, h / (2 * Math.tan(17 * Math.PI / 180)), Math.max(0.35, Math.min(1.6, st.cam.dist)));
-    gl.uniform1f(u.uLow, st._low || 0); gl.uniform1f(u.uUnit, 100); gl.uniform1f(u.uTeachK, 0); gl.uniform1f(u.uPick, -1); gl.uniform3f(u.uTeach, 1, 1, 1);
+    gl.uniform1f(u.uLow, st._low || 0); gl.uniform1f(u.uFine, st.cam.dist < 1.15 ? 1 : 0);    // the finest grain is under a dot from further away
+     gl.uniform1f(u.uUnit, 100); gl.uniform1f(u.uTeachK, 0); gl.uniform1f(u.uPick, -1); gl.uniform3f(u.uTeach, 1, 1, 1);
   }
   function tissueUniforms(prog, c) {
     var gl = st.gl.gl, K = st.gl.real.kinds, k = tissueOf(c), q = K[k];
@@ -1075,7 +1079,7 @@
   function hasKeys(o) { for (var k in o) if (o[k]) return true; return false; }
 
   function drawScene(prog, pick, pass) {
-    var real = !pick && st.gl.real;
+    var real = !pick && !(pass > 1.5) && st.gl.real;                    // see-through layers stack many deep and are a few percent opaque: the plain shader, as before
     if (real) { drawSet(real.prog[0], pick, pass, 0); drawSet(real.prog[1], pick, pass, 1); } else drawSet(prog, pick, pass, -1);
   }
   // set: -1 every chunk, 0 what has no fibres, 1 muscle and tendon
@@ -1107,9 +1111,11 @@
     if (set >= 0) realUniforms(prog, near, far);
     var sysIdx = {}; d.systems.forEach(function (s, i) { sysIdx[s.id] = i; });
     var want = srcIndex();
+    // Pass 1 with the rest see-through, and pass 3, draw the selection alone: skip the systems it is not in (their every corner was worked out and thrown away).
+    var only = null; if (!pick && (pass === 3 || (pass === 1 && !st._othersOpaque))) { only = {}; st.sel.forEach(function (i) { only[d.systems[d.parts[i].sys].id] = 1; }); }
     Object.keys(st.chunks).forEach(function (k) {
       var c = st.chunks[k], si = sysIdx[c.system];
-      if (c.src !== want) return;
+      if (c.src !== want || (only && !only[c.system])) return;
       if (set >= 0 && (tissueOf(c) === "muscle" || tissueOf(c) === "tendon" ? 1 : 0) !== set) return;
       var off = sysOffset(si, st.explode);
       gl.uniform3f(prog.u.uOffset, off[0], off[1], off[2]);
