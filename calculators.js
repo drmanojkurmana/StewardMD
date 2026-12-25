@@ -9281,6 +9281,7 @@
 
   /* ---- open/close + public API ---- */
   function openList(cat){
+    try { if (window.SMD_FRONT && window.SMD_FRONT.want) window.SMD_FRONT.want("mcOverlay"); } catch (e) {}   // already open under another module
     ensureRoot();
     root.classList.toggle("mc-v2", calcV2On());
     activeCat = (cat && CAT_ORDER.indexOf(cat)>=0) ? cat : "";
