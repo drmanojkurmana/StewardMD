@@ -901,7 +901,7 @@
     };
     K.lngloss = function (e) { termKey(e); };
 
-    host._learn = { load: load, home: home, firstRun: firstRun, tabs: tabs, planItem: planItem, lessonFor: lessonFor, meta: meta, _w: W };
+    host._learn = { load: load, home: home, firstRun: firstRun, tabs: tabs, planItem: planItem, lessonFor: lessonFor, meta: meta, openLesson: openLesson, _w: W };
     return host._learn;
   };
 })(typeof window !== "undefined" ? window : this);

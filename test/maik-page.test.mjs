@@ -1,0 +1,65 @@
+// A question about a patient is answered with our page's own sections (kb/ai/maik-page.js). Cases from the 100 ordinary questions of 2026-12-25.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const W = {}; new Function("window", "module", readFileSync(new URL("../kb/ai/maik-page.js", import.meta.url), "utf8"))(W, undefined);
+const G = W.SMD_MAIK_PAGE, page = (id) => JSON.parse(readFileSync(new URL(`../kb/clinical-protocols/${id}.json`, import.meta.url)));
+const lines = (d) => d.sections.flatMap((s) => s.items), ans = (id, q, kid = false, sims) => { const d = page(id); return G.answer(d, sims || lines(d).map((_, i) => -i / 1000), q, kid); };
+const heads = (t) => [...t.matchAll(/^\*\*([^*]+)\*\*$/gm)].map((m) => m[1]).slice(1);
+
+test("every line shown is the page's own", () => {
+  for (const [id, q, kid] of [["acute-appendicitis", "21F RIF pain, first steps right now?"], ["epididymo-orchitis", "22M swollen testis, what antibiotic dose and course?"], ["shoulder-dystocia", "McRoberts failed, what next?"], ["scabies", "5yo, permethrin failed, ab next kya karein, what to avoid?", true]]) {
+    const d = page(id), own = new Set([...lines(d), ...(d.drugs || []).map((x) => x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""))]);
+    for (const l of ans(id, q, kid).split("\n").filter((x) => x.startsWith("- "))) assert.ok(own.has(l.slice(2)), id + " | " + l);
+  }
+});
+test("the section that was asked for is shown", () => {
+  assert.ok(heads(ans("salicylate-poisoning", "24F aspirin overdose, which tests to confirm?")).length); assert.match(ans("spontaneous-pneumothorax", "26M 1.5 cm pneumothorax, stable, admit, refer or discharge?"), /outpatient review every 2 to 4 days/);
+  assert.match(ans("epididymo-orchitis", "22M swollen testis, what antibiotic dose and course?"), /\*\*Doses\*\*[\s\S]*Ceftriaxone 1 g IM/); assert.match(ans("acute-appendicitis", "21F RIF pain, first steps right now?"), /pregnancy test/);
+  assert.match(ans("shoulder-dystocia", "McRoberts and suprapubic pressure failed: what manoeuvre next?"), /Deliver the posterior arm[\s\S]*Internal rotation/);
+});
+test("a child's dose is not shown for an adult, nor an adult's for a child", () => {
+  const a = ans("tinea-corporis-cruris-india", "34M itchy plaques, which oral antifungal dose?"), c = ans("tinea-corporis-cruris-india", "6yo itchy plaques, which oral antifungal dose?", true); assert.doesNotMatch(a, /\(child, oral\)/); assert.match(c, /\(child, oral\)/); assert.doesNotMatch(c, /\(adult, oral\)/);
+});
+test("what a question asks for", () => {
+  assert.deepEqual(G.asks("which tests confirm this?"), ["tests"]); assert.deepEqual(G.asks("kitne din du?"), ["drugs"]); assert.deepEqual(G.asks("should I admit or discharge?"), ["admit"]); assert.deepEqual(G.asks("ptosis after a bite. what to give and how many vials"), ["drugs"]); assert.deepEqual(G.asks("level pending, what now"), ["first"]); assert.deepEqual(G.asks("mechanism of action of digoxin"), []);
+});
+test("the search is sure only with a clear lead", () => {
+  const L = (a, b, sure) => [{ score: a, sure }, { score: b }]; assert.ok(G.sure(L(1.5, 1.39))); assert.ok(G.sure(L(1.5, 1.45, true))); assert.ok(!G.sure(L(1.5, 1.45))); assert.ok(!G.sure(L(1.4, 1.5, true)));
+});
+test("the model's choice of page", () => { assert.equal(G.chosen("**Diagnosis:** Diphtheria.\n**Page:** 3 (Diphtheria)", 8), 2); assert.equal(G.chosen("Diagnosis: x\nPage: 12", 8), -1); assert.equal(G.chosen("", 8), -1); });
+test("asking and planning are told apart", () => {
+  const doc = { addEventListener() {}, getElementById: () => null, readyState: "loading" }; globalThis.window = globalThis; globalThis.fetch = async () => ({ ok: false });
+  new Function("window", "document", readFileSync(new URL("../maik-local.js", import.meta.url), "utf8"))(window, doc); const f = window.SMD_MAIK_LOCAL.asksOpen;
+  for (const q of ["26M pneumothorax, should I admit, refer or discharge?", "64F Ca 13.8, what are the first steps right now?", "ab next kya karein?", "kaunsa test bheju?", "38F TSH 42, starting dose?", "31M hives, BP 76 systolic after ceftriaxone. dose and route", "68M pink froth. first drugs?"]) assert.ok(f(q), q);
+  for (const q of ["Ca 13.8, giving calcitonin alone, ok?", "AF, starting diltiazem, theek hai?", "chickenpox, aspirin for fever, can I give it?", "dengue, platelets 18000. Will give platelets?"]) assert.ok(!f(q), q);
+});
+test("the illness the model named beats a page about something else", () => {
+  assert.equal(G.otherName("**Diagnosis:** Diphtheria (grey membrane).\n**Page:** 3", "Enteric fever"), "Diphtheria (grey membrane)."); assert.equal(G.otherName("Diagnosis: Status epilepticus (febrile)\nPage: 2", "Status epilepticus in children"), ""); assert.equal(G.otherName("Diagnosis: Acute ischemic stroke\nPage: 1", "Acute ischaemic stroke"), ""); assert.equal(G.otherName("", "x"), "");
+});
+test("a page is found by the illness named, also with a word in between", () => {
+  const P = [{ id: "s", title: "Sudden hearing loss" }, { id: "v", title: "Sudden loss of vision" }, { id: "y", title: "Yellow oleander poisoning", aliases: ["peeli kaner"] }, { id: "d", title: "Diphtheria" }, { id: "h", title: "Hyperemesis gravidarum" }];
+  assert.equal(G.byName("Sudden unilateral sensorineural hearing loss (SSNHL)", P).id, "s"); assert.equal(G.byName("Cardiac glycoside poisoning (yellow oleander)", P).id, "y"); assert.equal(G.byName("Diphtheria", P).id, "d"); assert.equal(G.byName("Acute poisoning", P), null);
+});
+test("when the model had to choose, the other likely illnesses stand under the title", () => {
+  const d = page("tension-type-headache"), t = G.answer(d, lines(d).map(() => 0), "43F worst headache of life, CT normal, what next", false, ["Aneurysmal subarachnoid haemorrhage", "Acute migraine attack"]);
+  assert.match(t.split("\n")[1], /^\*\*If it is not this illness, consider:\*\* Aneurysmal subarachnoid haemorrhage, Acute migraine attack$/); assert.doesNotMatch(ans("scabies", "5yo, what next?", true), /not this illness/);
+});
+test("thanks and goodbye are not clinical questions, unless something follows", async () => {
+  globalThis.window = globalThis.window || globalThis; const { createRequire } = await import("node:module"); createRequire(import.meta.url)("../maik-local.js");
+  const L = globalThis.window.SMD_MAIK_LOCAL;
+  for (const q of ["thanks", "Ok, thank you so much!", "thx doc", "Shukriya", "thank you for the help", "bye", "good night"]) assert.ok(L.isThanks(q) && L.isGreeting(q), q);
+  for (const q of ["thanks, what about the dose?", "bypass graft", "thank you, and for a child?", "ok", "hi"]) assert.ok(!L.isThanks(q), q);
+});
+test("when the illness written and the page picked differ, both are named and no page is opened", () => {
+  const t = G.unsure("Acute otitis media in adults", "Urinary retention"); assert.match(t, /not sure/); assert.match(t, /Acute otitis media in adults[\s\S]*Urinary retention/); assert.doesNotMatch(t, /\d ?mg/);
+  assert.match(readFileSync(new URL("../maik-local.js", import.meta.url), "utf8"), /return \{ unsure: G\.unsure\(/);
+});
+test("a page's short name keeps the illness", () => {
+  assert.equal(G.short("Acute (decompensated) heart failure and pulmonary oedema"), "Acute heart failure and pulmonary oedema"); assert.equal(G.short("Dengue: assessment (India)"), "Dengue"); assert.equal(G.short("Acute appendicitis (adult)"), "Acute appendicitis");
+});
+test("a line that says what to do is never listed under Avoid", () => {
+  for (const l of ["No IV access: buccal midazolam (10 mg in adults)", "No visual or other cranial ischaemic symptoms: prednisolone 40 to 60 mg orally once daily", "No previous bacteriology: amoxicillin 500 mg three times daily"]) assert.ok(!G.forbids(l), l);
+  for (const l of ["Do not give aspirin", "Avoid NSAIDs", "No aspirin, NSAIDs, steroids or intramuscular injections", "Never stop steroids suddenly"]) assert.ok(G.forbids(l), l);
+  const gca = ans("giant-cell-arteritis", "71yo new headache, jaw claudication and blurred vision, what to avoid"), a = gca.split("**Avoid**")[1] || ""; assert.doesNotMatch(a, /prednisolone 40 to 60 mg orally once daily/);
+});

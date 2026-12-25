@@ -12407,7 +12407,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
   window.SMD_dictateMaik = function () { try { openAskAi("", { dictate: true }); } catch (e) {} };
 
   // ---- Display & Accessibility engine ----
-  var DKEY = "smd_display_v1", DENS = { compact: 0.86, default: 1, comfortable: 1.18, large: 1.4 }, DDEF = { homeColor: "", fontScale: 1, density: "default", autoFit: true, theme: "classic", font: "plex", headingStyle: "default", appearance: "liquid", appearSet: false };
+  var DKEY = "smd_display_v1", DENS = { compact: 0.86, default: 1, comfortable: 1.18, large: 1.4 }, DDEF = { homeColor: "", fontScale: 1, density: "default", autoFit: true, theme: "classic", font: "plex", headingStyle: "default", appearance: "liquid", appearSet: false, meshBg: "surgx-maik" };
+  var MESH_BGS = [{ id: "surgx-maik", name: "SurgX + Ask MaiK" }, { id: "maik", name: "Ask MaiK only" }, { id: "everywhere", name: "Everywhere" }, { id: "off", name: "Off" }];
   var APPEARANCES = [{ id: "standard", name: "Standard" }, { id: "frosted", name: "Frosted" }, { id: "liquid", name: "Liquid" }, { id: "tinted3d", name: "Tinted 3D" }, { id: "blend", name: "Blend" }];
   var THEMES = [
     { id: "classic", name: "Classic", accent: "#0e6e63", paper: "#f6f7f5" },
@@ -12453,7 +12454,8 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
           // Liquid is the default look (owner 2026-10-18). A saved "standard" counts as a choice only when the user picked it
           // themselves (appearSet); older installs saved "standard" without ever choosing it, so they move to the default once.
           appearance: (okAppear && (o.appearSet || o.appearance !== "standard")) ? o.appearance : "liquid",
-          appearSet: !!(okAppear && (o.appearSet || o.appearance !== "standard"))
+          appearSet: !!(okAppear && (o.appearSet || o.appearance !== "standard")),
+          meshBg: MESH_BGS.some(function (m) { return m.id === o.meshBg; }) ? o.meshBg : "surgx-maik"
         };
       }
     } catch (e) {}
@@ -12490,6 +12492,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     if (ds.theme && ds.theme !== "classic") el.setAttribute("data-theme", ds.theme); else el.removeAttribute("data-theme");
     applyHomeColorD();
     if (ds.appearance && ds.appearance !== "standard") el.setAttribute("data-appearance", ds.appearance); else el.removeAttribute("data-appearance");
+    el.setAttribute("data-mesh-bg", MESH_BGS.some(function (m) { return m.id === ds.meshBg; }) ? ds.meshBg : "surgx-maik");
     if (ds.font && ds.font !== "plex") el.setAttribute("data-font", ds.font); else el.removeAttribute("data-font");
     if (ds.headingStyle === "script") { el.setAttribute("data-head", "script"); ensureFont(SCRIPT_FONT); } else el.removeAttribute("data-head");
     var f = FONTS.filter(function (x) { return x.id === ds.font; })[0]; if (f && f.web) ensureFont(f.web);
@@ -12635,6 +12638,9 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
       '<div class="hv-d-sec"><h4>App appearance</h4><div class="hv-fonts" id="hvAppear">' +
         APPEARANCES.map(function (a) { return '<button class="hv-fn" data-a="' + a.id + '">' + a.name + '</button>'; }).join("") +
       '</div><div class="hv-info" style="margin-top:6px">Liquid-glass styling across the app. The ICU dashboard is never affected.</div></div>' +
+      '<div class="hv-d-sec"><h4>Background</h4><div class="hv-fonts" id="hvMeshBg">' +
+        MESH_BGS.map(function (m) { return '<button class="hv-fn" data-m="' + m.id + '">' + m.name + '</button>'; }).join("") +
+      '</div><div class="hv-info" style="margin-top:6px">Colour mesh background. Default: SurgX and Ask MaiK only.</div></div>' +
       '<div class="hv-d-sec" id="hvMaikAtmoSec"><div class="hv-d-row"><h4 style="margin:0">MaiK Aurora Atmosphere</h4><span class="hv-d-badge">ReactBits Fusion</span></div>' +
       '<div class="hv-info" style="margin:0 0 10px">Live multi-color wave fusion for MaiK Assistant. Blend and fusion colors are customizable.</div>' +
       '<div class="mk-atmo-prev-box" id="hvAtmoPrev"><div class="mk-atmo-prev-glow" id="hvAtmoGlow"></div><div class="mk-atmo-prev-card"><div class="mk-atmo-prev-chip">MaiK Assistant Aurora</div><div class="mk-atmo-prev-sub" id="hvAtmoPrevSub">Blend 0.51 · Speed 1.6×</div></div></div>' +
@@ -12705,6 +12711,7 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     });
     if (hcRs) hcRs.addEventListener("click", function () { ds.homeColor = ""; applyD(); hcIn.value = ""; hcMsg.textContent = "Home colour reset. Home follows your theme again."; });
     s.querySelectorAll("#hvAppear button").forEach(function (b) { b.addEventListener("click", function () { ds.appearance = b.getAttribute("data-a"); ds.appearSet = true; applyD(); refreshD(); }); });
+    s.querySelectorAll("#hvMeshBg button").forEach(function (b) { b.addEventListener("click", function () { ds.meshBg = b.getAttribute("data-m"); applyD(); refreshD(); }); });
 
     // The MaiK section edits the theme on screen: it used to edit only the light palette, so in dark
     // mode every change here did nothing (2026-09-26). Dark keeps its own background now.
@@ -12830,9 +12837,10 @@ body.mk2 #maikSheet .maik-side-ov{background:rgba(11,17,22,.5)}
     s.querySelectorAll("#hvTheme .hv-th").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-t") === ds.theme); });
     var hcv = s.querySelector("#hvHomeColor"); if (hcv && document.activeElement !== hcv) hcv.value = ds.homeColor || "";
     s.querySelectorAll("#hvAppear button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-a") === ds.appearance); });
+    s.querySelectorAll("#hvMeshBg button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-m") === ds.meshBg); });
     s.querySelectorAll("#hvFont .hv-fn").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-f") === ds.font); });
     s.querySelectorAll("#hvHead button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-h") === ds.headingStyle); });
-    s.querySelectorAll("#hvDens button,#hvTheme button,#hvAppear button,#hvFont button,#hvHead button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.classList.contains("on"))); });
+    s.querySelectorAll("#hvDens button,#hvTheme button,#hvAppear button,#hvMeshBg button,#hvFont button,#hvHead button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.classList.contains("on"))); });
   }
 
   // ---- toast ----
