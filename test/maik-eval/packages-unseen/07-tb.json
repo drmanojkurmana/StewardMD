@@ -1,0 +1,408 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "PULMONARY_TB",
+    "name": "Pulmonary Tuberculosis",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Pulmonary TB is traditionally split into primary (soon after initial infection, often middle/lower lung zones, common in children) and postprimary/adult-type (reactivation or recent reinfection, apical-posterior upper lobes); molecular data show many adult cases in endemic areas reflect recent infection rather than old reactivation (p.1385).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Postprimary disease favours the apical and posterior segments of the upper lobes and the superior segments of the lower lobes, where higher local oxygen tension favours mycobacterial growth (p.1386).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Cough develops in up to ~90% of cases and is often nonproductive initially before becoming purulent; hemoptysis occurs in 20-30%, and constitutional symptoms (diurnal fever, night sweats, weight loss, anorexia, malaise) are typical but nonspecific (p.1386).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Absence of fever does not exclude TB; physical examination is frequently normal even with significant parenchymal disease, so reliance on exam findings can mislead (p.1386).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Xpert MTB/RIF is the WHO first-line diagnostic, simultaneously detecting M. tuberculosis and rifampin resistance in under 2 hours; overall pulmonary sensitivity ~85% (up to 98% in smear-positive, ~70% in smear-negative), specificity 98% (p.1391-1392).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A negative NAAT (Xpert/Ultra) does NOT exclude TB and requires further workup; conversely culture remains the gold standard for definitive diagnosis (p.1390-1393).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Xpert MTB/RIF Ultra adds sensitivity (notably in smear-negative/culture-positive cases and PLWH) but its 'trace calls' can detect nonviable bacilli; trace calls in recently treated patients may represent dead-bacillus DNA (p.1392).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "At least one to two early-morning sputum specimens should be submitted for both AFB smear and mycobacterial culture; tissue for culture must NOT be placed in formaldehyde/preservative (p.1392).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Xpert MTB/RIF Ultra (next-generation NAAT with higher sensitivity in smear-negative and HIV-positive cases) (p.1392)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Truenat MTB / MTB Plus and Truenat MTB-Rif Dx - portable, battery-operated molecular tests for peripheral settings (p.1392)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Line probe assays (LPAs) for rapid detection of rifampin (rpoB) and isoniazid (katG, inhA) resistance, and second-line LPAs for fluoroquinolone/injectable resistance (p.1393)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Liquid culture (MGIT) as WHO reference standard; solid media (Lowenstein-Jensen, Middlebrook 7H10/7H11) require 4-8 weeks (p.1392)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Universal drug-susceptibility testing - at minimum rifampin DST on all initial isolates (p.1392-1393)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Targeted next-generation sequencing (tNGS) and whole-genome sequencing for comprehensive resistance profiling (p.1393)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Sputum induction with hypertonic saline when spontaneous sputum cannot be produced (p.1393)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Fiberoptic bronchoscopy with bronchial brushings, endobronchial/transbronchial biopsy, and bronchoalveolar lavage (submit for Xpert, culture, AFB smear) (p.1393)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Early-morning gastric lavage / induced sputum for children unable to expectorate (p.1393)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Urine lateral-flow lipoarabinomannan (LF-LAM) assay in advanced HIV (p.1393)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Chest CT to clarify equivocal plain-film findings (p.1393)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Tuberculin skin test (TST/PPD) and IFN-gamma release assays (IGRA: QuantiFERON-TB Gold/Plus, T-SPOT.TB) to identify TB infection - note both have low predictive value for who will progress and cannot distinguish infection from active disease (p.1393-1394)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "M. tuberculosis antigen-based skin tests (TBSTs using ESAT-6/CFP-10) with accuracy similar to IGRA (p.1394)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 183 (Tuberculosis), pp.1380-1394"
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (empiric) for Pulmonary Tuberculosis: isoniazid + rifampicin + pyrazinamide + ethambutol: Weight-band dosing per national TB program (e.g., RNTCP/NTEP in India) Oral once daily (or per DOTS schedule) for 2 months intensive phase, then HR for 4 months continuation phase (6 months total for drug-susceptible disease) — Standard first-line four-drug regimen for drug-susceptible pulmonary TB, started ONLY after microbiological confirmation (or strong programmatic criteria per national guidelines), not empirically on clinical suspicion alone.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Pulmonary Tuberculosis: DST-driven DR-TB regimens (BPaLM · 9–11-mo shorter oral · 18–20-mo longer oral M/XDR · isoniazid mono/poly-resistant): Per DR-TB program protocol Oral/Injectable per regimen Per regimen for 9-20 months depending on resistance pattern — For rifampicin-resistant / MDR / pre-XDR / XDR TB, the specific regimen is selected by drug-susceptibility testing and eligibility: see the structured, NTEP-sourced regimen cards (with eligibility, dosing, monitoring and safety gates) rather than a generic 'modified regimen'.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "Stewardship principles for Pulmonary Tuberculosis: Do NOT start antitubercular therapy on clinical/radiological suspicion alone without microbiological attempt at confirmation (sputum smear, CBNAAT/Xpert MTB-RIF, culture): premature ATT has consequences including masking the true diagnosis if it is not TB, and is a notifiable public health action. Always send for rifampicin-resistance testing (e.g., via CBNAAT/Xpert) alongside initial diagnosis where available, since this directly determines whether standard first-line therapy or a drug-resistant TB regimen is appropriate. Notify and register the case per national TB program requirements (e.g., NTEP in India): this is a public health obligation, not optional. Contact tracing and screening of close contacts (especially children and immunocompromised individuals) should be arranged once the diagnosis is confirmed.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "De-escalation for Pulmonary Tuberculosis: Not applicable in the empiric sense: therapy should only start after confirmation, at which point the regimen is followed per national program protocol for the determined duration, adjusted only by formal drug-susceptibility results.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD Drug Index / protocol",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "PULMONARY_TB#management.treatment#2",
+    "diseaseId": "PULMONARY_TB",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Pulmonary Tuberculosis: DST-driven DR-TB regimens (BPaLM · 9–11-mo shorter oral · 18–20-mo longer oral M/XDR · isoniazid mono/poly-resistant): Per DR-TB program protocol Oral/Injectable per regimen Per regimen for 9-20 months depending on resistance pattern — For rifampicin-resistant / MDR / pre-XDR / XDR TB, the specific regimen is selected by drug-susceptibility testing and eligibility: see the structured, NTEP-sourced regimen cards (with eligibility, dosing, monitoring and safety gates) rather than a generic 'modified regimen'.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 56.529
+   },
+   {
+    "chunkId": "PULMONARY_TB#management.stewardship#2",
+    "diseaseId": "PULMONARY_TB",
+    "section": "management.stewardship",
+    "text": "De-escalation for Pulmonary Tuberculosis: Not applicable in the empiric sense: therapy should only start after confirmation, at which point the regimen is followed per national program protocol for the determined duration, adjusted only by formal drug-susceptibility results.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 47.199
+   },
+   {
+    "chunkId": "PULMONARY_TB#management.treatment#1",
+    "diseaseId": "PULMONARY_TB",
+    "section": "management.treatment",
+    "text": "Treatment (empiric) for Pulmonary Tuberculosis: isoniazid + rifampicin + pyrazinamide + ethambutol: Weight-band dosing per national TB program (e.g., RNTCP/NTEP in India) Oral once daily (or per DOTS schedule) for 2 months intensive phase, then HR for 4 months continuation phase (6 months total for drug-susceptible disease) — Standard first-line four-drug regimen for drug-susceptible pulmonary TB, started ONLY after microbiological confirmation (or strong programmatic criteria per national guidelines), not empirically on clinical suspicion alone.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 35.179
+   },
+   {
+    "chunkId": "PULMONARY_TB#management.stewardship#1",
+    "diseaseId": "PULMONARY_TB",
+    "section": "management.stewardship",
+    "text": "Stewardship principles for Pulmonary Tuberculosis: Do NOT start antitubercular therapy on clinical/radiological suspicion alone without microbiological attempt at confirmation (sputum smear, CBNAAT/Xpert MTB-RIF, culture): premature ATT has consequences including masking the true diagnosis if it is not TB, and is a notifiable public health action. Always send for rifampicin-resistance testing (e.g., via CBNAAT/Xpert) alongside initial diagnosis where available, since this directly determines whether standard first-line therapy or a drug-resistant TB regimen is appropriate. Notify and register the case per national TB program requirements (e.g., NTEP in India): this is a public health obligation, not optional. Contact tracing and screening of close contacts (especially children and immunocompromised individuals) should be arranged once the diagnosis is confirmed.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 31.399
+   }
+  ],
+  "treatment": {
+   "diseaseId": "PULMONARY_TB",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "empiric",
+    "source": null,
+    "regimenLabel": null,
+    "steps": null,
+    "drugRefs": [
+     "isoniazid + rifampicin + pyrazinamide + ethambutol"
+    ],
+    "dosing": [
+     {
+      "drug": "isoniazid + rifampicin + pyrazinamide + ethambutol",
+      "label": "Isoniazid + Rifampicin + Pyrazinamide + Ethambutol (HRZE)",
+      "dose": "Weight-band dosing per national TB program (e.g., RNTCP/NTEP in India)",
+      "route": "Oral",
+      "freq": "once daily (or per DOTS schedule)",
+      "duration": "2 months intensive phase, then HR for 4 months continuation phase (6 months total for drug-susceptible disease)",
+      "coverage": null,
+      "why": "Standard first-line four-drug regimen for drug-susceptible pulmonary TB, started ONLY after microbiological confirmation (or strong programmatic criteria per national guidelines), not empirically on clinical suspicion alone."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "DST-driven DR-TB regimens (BPaLM · 9–11-mo shorter oral · 18–20-mo longer oral M/XDR · isoniazid mono/poly-resistant)"
+     ],
+     "dosing": [
+      {
+       "drug": "DST-driven DR-TB regimens (BPaLM · 9–11-mo shorter oral · 18–20-mo longer oral M/XDR · isoniazid mono/poly-resistant)",
+       "label": "Drug-resistant TB regimens: see the Tuberculosis treatment pathway workspace",
+       "dose": "Per DR-TB program protocol",
+       "route": "Oral/Injectable per regimen",
+       "freq": "Per regimen",
+       "duration": "9-20 months depending on resistance pattern",
+       "coverage": "Drug-resistant TB: regimen selected per DST under the National Guidelines for Management of DR-TB (NTEP).",
+       "why": "For rifampicin-resistant / MDR / pre-XDR / XDR TB, the specific regimen is selected by drug-susceptibility testing and eligibility: see the structured, NTEP-sourced regimen cards (with eligibility, dosing, monitoring and safety gates) rather than a generic 'modified regimen'."
+      }
+     ]
+    }
+   ],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "isoniazid + rifampicin + pyrazinamide + ethambutol",
+    "DST-driven DR-TB regimens (BPaLM · 9–11-mo shorter oral · 18–20-mo longer oral M/XDR · isoniazid mono/poly-resistant)"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": [
+    {
+     "coverageMatrix": null,
+     "deescalation": "Not applicable in the empiric sense: therapy should only start after confirmation, at which point the regimen is followed per national program protocol for the determined duration, adjusted only by formal drug-susceptibility results.",
+     "regimens": [
+      {
+       "label": "First-line",
+       "drugs": [
+        {
+         "drug": "Isoniazid + Rifampicin + Pyrazinamide + Ethambutol (HRZE)",
+         "dose": "Weight-band dosing per national TB program (e.g., RNTCP/NTEP in India)",
+         "route": "Oral",
+         "frequency": "once daily (or per DOTS schedule)",
+         "duration": "2 months intensive phase, then HR for 4 months continuation phase (6 months total for drug-susceptible disease)",
+         "why": "Standard first-line four-drug regimen for drug-susceptible pulmonary TB, started ONLY after microbiological confirmation (or strong programmatic criteria per national guidelines), not empirically on clinical suspicion alone."
+        }
+       ]
+      },
+      {
+       "label": "Alternative",
+       "drugs": [
+        {
+         "drug": "Modified regimens per drug-susceptibility testing",
+         "dose": "Per DR-TB program protocol",
+         "route": "Oral/Injectable per regimen",
+         "frequency": "Per regimen",
+         "duration": "9-20 months depending on resistance pattern",
+         "coverage": "Used when drug-susceptibility testing identifies resistance (MDR/RR-TB): managed under specialized TB program protocols, not generic empiric stewardship logic."
+        }
+       ]
+      }
+     ],
+     "toxicityFactors": [
+      "weightLoss",
+      "hemoptysis"
+     ],
+     "framework": [
+      "Do NOT start antitubercular therapy on clinical/radiological suspicion alone without microbiological attempt at confirmation (sputum smear, CBNAAT/Xpert MTB-RIF, culture): premature ATT has consequences including masking the true diagnosis if it is not TB, and is a notifiable public health action.",
+      "Always send for rifampicin-resistance testing (e.g., via CBNAAT/Xpert) alongside initial diagnosis where available, since this directly determines whether standard first-line therapy or a drug-resistant TB regimen is appropriate.",
+      "Notify and register the case per national TB program requirements (e.g., NTEP in India): this is a public health obligation, not optional.",
+      "Contact tracing and screening of close contacts (especially children and immunocompromised individuals) should be arranged once the diagnosis is confirmed."
+     ]
+    }
+   ]
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "new pulmonary tb",
+   "grounded": "Pulmonary Tuberculosis"
+  },
+  "question": "new pulmonary TB adult regimen and duration",
+  "protocol": {
+   "id": "pulmonary-tuberculosis",
+   "title": "Pulmonary tuberculosis, drug-susceptible (adult, NTEP)",
+   "summary": "Test every presumptive TB patient upfront with NAAT (CBNAAT or Truenat) and rapid drug resistance testing, notify on Ni-kshay, triage for severe illness, and treat drug-susceptible pulmonary TB with daily 2HRZE/4HRE fixed-dose combinations by weight band, with nutrition support (Rs 1000/month), monthly review and post-treatment follow-up.",
+   "lines": [
+    "4FDC HRZE (isoniazid 75 mg, rifampicin 150 mg, pyrazinamide 400 mg, ethambutol 275 mg): Orally once daily for 2 months: 25 to 34 kg 2 tablets; 35 to 49 kg 3; 50 to 64 kg 4; 65 to 75 kg 5; above 75 kg 6. Approximates H 5, R 10, Z 25, E 15 mg/kg/day.",
+    "3FDC HRE (isoniazid 75 mg, rifampicin 150 mg, ethambutol 275 mg): Orally once daily for 4 months, same number of tablets as in the intensive phase. Adjust band if weight changes by 5 kg or more.",
+    "Pyridoxine (vitamin B6): 10 to 25 mg orally once daily with isoniazid. For those at risk of neuropathy: diabetes, alcohol use, undernutrition, HIV, CKD, pregnancy, breastfeeding.",
+    "H mono/poly-resistant regimen (6)Lfx-REZ: Daily for 6 months. 30 to 45 kg: rifampicin 450 mg, ethambutol 800 mg, pyrazinamide 1250 mg, levofloxacin 750 mg. 46 to 70 kg: 600 mg, 1200 mg, 1750 mg, 1000 mg. Above 70 kg: 750 mg, 1600 mg, 2000 mg, 1000 mg. Only after rifampicin resistance is excluded; extend to 9 months for extensive disease or month-4 smear positive (NTEP DR-TB 2025).",
+    "Differentiated TB care: triage every patient at diagnosis and refer red-flag patients for admission. Vital-sign red flags: respiratory rate above 24/min, SpO2 below 94%, pulse above 120 or below 60/min, systolic BP below 90 mmHg.",
+    "Other red flags: BMI below 14 (or below 16 with oedema), unable to stand without support, confined to bed, breathless at rest, haemoptysis of a cup or more, altered consciousness or convulsions, jaundice, recurrent vomiting or diarrhoea.",
+    "Tablets daily by weight band (4FDC H75/R150/Z400/E275 mg in IP; 3FDC H75/R150/E275 mg in CP): 25 to 34 kg: 2; 35 to 49 kg: 3; 50 to 64 kg: 4; 65 to 75 kg: 5; above 75 kg: 6 (5 if 6 not tolerated).",
+    "Re-weigh monthly: change the dose if weight changes by 5 kg or more and crosses a weight band.",
+    "Hepatotoxicity: check LFT if anorexia, nausea, vomiting, abdominal pain or jaundice appear. Stop H, R and Z if ALT is more than 3 times the upper limit with symptoms or jaundice, or more than 5 times without symptoms; reintroduce drugs one at a time once LFT settle.",
+    "After treatment completion, follow up every 6 months for at least 2 years to detect recurrence.",
+    "Assess nutrition at every visit; severe undernutrition (BMI below 16 with oedema, haemoglobin below 7 g/dL, MUAC below 16 cm) may need admission. Offer linkage to Ni-kshay Mitra community support.",
+    "CKD (creatinine clearance below 30 mL/min): no change for rifampicin and isoniazid; give pyrazinamide and ethambutol three times a week (not daily), after dialysis on dialysis days."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

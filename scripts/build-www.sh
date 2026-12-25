@@ -347,6 +347,15 @@ rm -rf "$WWW/tokos/learn/units" "$WWW/tokos/learn/media"/credits-*.json "$WWW/to
 [ -d narke ] && mkdir -p "$WWW/narke" && cp -R narke/. "$WWW/narke/"
 rm -rf "$WWW/narke/learn/units" "$WWW/narke/learn/media"/credits-*.json "$WWW/narke/learn/competencies.json" "$WWW/narke/learn/competency-map.json"
 [ -d narke-models ] && mkdir -p "$WWW/narke-models" && cp -R narke-models/. "$WWW/narke-models/"
+# Otós (otos.js on the specialty engine, Ear, Nose and Throat): the same layout as Tokós.
+[ -d otos ] && mkdir -p "$WWW/otos" && cp -R otos/. "$WWW/otos/"
+rm -rf "$WWW/otos/learn/units" "$WWW/otos/learn/media"/credits-*.json "$WWW/otos/learn/competencies.json" "$WWW/otos/learn/competency-map.json" "$WWW/otos/vertigo/truth.json"
+# The shared 3D patient (specialty-patient.mjs). Dropped again below when the media comes from R2.
+[ -d patient ] && mkdir -p "$WWW/patient" && cp patient/*.glb patient/*.webp "$WWW/patient/"
+[ -d otos-models ] && mkdir -p "$WWW/otos-models" && cp -R otos-models/. "$WWW/otos-models/"
+# Neûron (neuron.js on the specialty engine, Neurology): the same layout. The check table is for tests only.
+[ -d neuron ] && mkdir -p "$WWW/neuron" && cp -R neuron/. "$WWW/neuron/" && rm -rf "$WWW/neuron/lesion/truth.json" "$WWW/neuron/learn/units"
+[ -d neuron-models ] && mkdir -p "$WWW/neuron-models" && cp -R neuron-models/. "$WWW/neuron-models/"
 # Kardia (kardia.js on the specialty engine, Echo + ECG learning): the same layout as Tokós. The root
 # kardia-*.js / kardia.css files are copied by the root globs; the kardia/ DATA directory is not, so it
 # needs this line (tracks.json, fetched on first open by the engine). Same failure mode as clinix/surgx:
@@ -455,7 +464,7 @@ fi
 if [ "${SMD_REMOTE_MEDIA:-}" = "1" ]; then
   find "$WWW/prep/lessons/v1" -name '*.json' ! -name 'index.json' -delete 2>/dev/null || true
   find "$WWW/prep/lessons/media" -type f \( -name '*.svg' -o -name '*.webp' \) -delete 2>/dev/null || true
-  rm -rf "$WWW/clinix/media/practicals" "$WWW/clinix/media/skills" "$WWW/media/anim"
+  rm -rf "$WWW/clinix/media/practicals" "$WWW/clinix/media/skills" "$WWW/media/anim" "$WWW/patient"
   # Pictures and clips only. Every .json stays (manifests and credits). SurgX GIFs stay (three files).
   # ProbeLab stays: its iframe loads hashed scripts that fetch same-origin files and never see this loader.
   # Tokos explorer mechanism frames stay: they are not under tokos/media or tokos/learn.

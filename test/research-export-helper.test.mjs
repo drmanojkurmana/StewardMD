@@ -20,6 +20,11 @@ test('no a.download usage outside the shared saveFile helper', () => {
     const src = readFileSync(join(repo, f), 'utf8');
     const matches = [...src.matchAll(DOWNLOAD_RE)];
     if (f !== 'research.js') {
+      // papercard's saveBlob delegates to SMD.p2.saveFile first; its anchor is only the no-helper web fallback.
+      if (f === 'research-screen-papercard.js' && src.includes('SMD.p2.saveFile')) {
+        for (const m of matches) assert.ok(m.index > src.indexOf('function saveBlob('), 'papercard a.download must stay inside the saveBlob fallback');
+        continue;
+      }
       assert.equal(matches.length, 0, `${f} uses a.download directly; route exports through SMD.p2.saveFile/downloadText/downloadBytes`);
       continue;
     }

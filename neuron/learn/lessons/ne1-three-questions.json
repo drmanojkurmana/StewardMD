@@ -1,0 +1,181 @@
+{
+ "id": "ne1-three-questions",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Level, side, structure, in that order."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Three questions before any scan",
+  "hi": "किसी भी scan से पहले तीन सवाल"
+ },
+ "idea": {
+  "en": "Ask which level, which side, and which structure. The signs answer all three before you order a scan.",
+  "hi": "पूछें: कौन सा स्तर, कौन सी साइड, कौन सी संरचना। Scan से पहले ही संकेत तीनों का जवाब दे देते हैं।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-three-questions.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Four sections of the nervous system: brain, pons, spinal cord and brachial plexus.",
+   "hi": "तंत्रिका तंत्र के चार काट: दिमाग, pons, spinal cord और brachial plexus।"
+  },
+  "caption": {
+   "en": "The same weak arm can come from any of these four levels.",
+   "hi": "एक ही कमज़ोर हाथ इन चारों स्तरों से आ सकता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.25,
+    "y": 0.25,
+    "label": {
+     "en": "Brain",
+     "hi": "दिमाग"
+    },
+    "note": {
+     "en": "Weakness on the opposite side, with the face. Often aphasia, neglect or a field loss.",
+     "hi": "उल्टी ओर कमज़ोरी, चेहरे सहित। अक्सर aphasia, neglect या दृष्टि का नुकसान।"
+    }
+   },
+   {
+    "x": 0.75,
+    "y": 0.25,
+    "label": {
+     "en": "Brainstem",
+     "hi": "Brainstem"
+    },
+    "note": {
+     "en": "A cranial nerve on one side, the limbs on the other.",
+     "hi": "एक ओर cranial nerve, दूसरी ओर हाथ-पैर।"
+    }
+   },
+   {
+    "x": 0.25,
+    "y": 0.75,
+    "label": {
+     "en": "Spinal cord",
+     "hi": "Spinal cord"
+    },
+    "note": {
+     "en": "A level on the trunk. The face is normal.",
+     "hi": "धड़ पर level। चेहरा सामान्य।"
+    }
+   },
+   {
+    "x": 0.75,
+    "y": 0.75,
+    "label": {
+     "en": "Root, plexus, nerve",
+     "hi": "Root, plexus, nerve"
+    },
+    "note": {
+     "en": "Weakness and numbness in one patch, and the jerk there is lost.",
+     "hi": "एक हिस्से में कमज़ोरी और सुन्नपन, और वहाँ का jerk नहीं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Start with the level. Is there anything from the brain itself, such as language, neglect or vision? Then a cranial nerve? Then a level on the trunk? Then one root or nerve?",
+    "hi": "स्तर से शुरू करें। क्या दिमाग का कोई संकेत है, जैसे भाषा, neglect या दृष्टि? फिर cranial nerve? फिर धड़ पर level? फिर एक root या nerve?"
+   },
+   {
+    "en": "Next the side. Above the lower medulla the limbs are weak on the opposite side. In the cord, roots and nerves they are weak on the same side.",
+    "hi": "फिर साइड। निचले medulla से ऊपर के लीज़न में हाथ-पैर उल्टी ओर कमज़ोर होते हैं। Cord, root और nerve में उसी ओर।"
+   },
+   {
+    "en": "Last the structure. Try to explain everything with one lesion before you think of two.",
+    "hi": "अंत में संरचना। दो लीज़न सोचने से पहले सब कुछ एक लीज़न से समझाने की कोशिश करें।"
+   }
+  ],
+  "analogy": {
+   "en": "It is like finding a break in the power line: see which houses are dark, then walk back to the last pole they share.",
+   "hi": "यह बिजली की लाइन की खराबी खोजने जैसा है: देखें किन घरों में अँधेरा है, फिर उनके साझा आख़िरी खंभे तक पीछे चलें।"
+  }
+ },
+ "spot": [
+  {
+   "en": "One sign that does not fit is worth more than five that do. Go back and test it again.",
+   "hi": "जो एक संकेत मेल न खाए, वह पाँच मेल खाते संकेतों से ज़्यादा क़ीमती है। उसे फिर से जाँचें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open Make a lesion in the Lesion Lab. Cut the capsule, then the cord, and compare the face.",
+   "hi": "लीज़न लैब में लीज़न बनाएँ खोलें। पहले capsule, फिर cord काटें और चेहरे की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "Level, side, structure, in that order.",
+  "hi": "स्तर, साइड, संरचना, इसी क्रम में।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Weak right arm and leg, right lower face weak, and broken speech. Which level?",
+    "hi": "दायाँ हाथ-पैर कमज़ोर, दायाँ निचला चेहरा कमज़ोर, और टूटी बोली। कौन सा स्तर?"
+   },
+   "o": [
+    {
+     "en": "Cervical cord",
+     "hi": "Cervical cord"
+    },
+    {
+     "en": "Left cortex",
+     "hi": "बायाँ cortex"
+    },
+    {
+     "en": "Right medulla",
+     "hi": "दायाँ medulla"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Aphasia comes only from the cortex, on the left in nearly everyone.",
+    "hi": "Aphasia केवल cortex से आती है, लगभग सब में बाईं ओर से।"
+   }
+  },
+  {
+   "q": {
+    "en": "Both legs weak and numb up to the navel. Arms and face normal. Which level?",
+    "hi": "दोनों पैर कमज़ोर और नाभि तक सुन्न। हाथ और चेहरा सामान्य। कौन सा स्तर?"
+   },
+   "o": [
+    {
+     "en": "Thoracic cord",
+     "hi": "Thoracic cord"
+    },
+    {
+     "en": "Pons",
+     "hi": "Pons"
+    },
+    {
+     "en": "Both peroneal nerves",
+     "hi": "दोनों peroneal nerve"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "A level on the trunk means the cord. The navel is T10.",
+    "hi": "धड़ पर level का मतलब cord है। नाभि T10 है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Neuroanatomy, Upper Motor Neuron Signs. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK541082/",
+  "Spinal Cord Injuries. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560721/"
+ ]
+}

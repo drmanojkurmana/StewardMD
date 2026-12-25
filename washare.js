@@ -299,7 +299,7 @@
       var container = host.querySelector(".smd-pdf-container") || host;
       return H(container, { scale: 2, backgroundColor: "#ffffff", useCORS: true }).then(function (canvas) {
         try { host.remove(); } catch (e) {}
-        var pdf = new JS({ unit: "pt", format: "a4" });
+        var pdf = new JS({ unit: "pt", format: (G.SMD_PDF_HTML && G.SMD_PDF_HTML._pageFormat) ? G.SMD_PDF_HTML._pageFormat(s) : "a4" });
         var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
         var imgW = pw, imgH = canvas.height * (pw / Math.max(1, canvas.width));
         var img = canvas.toDataURL("image/jpeg", 0.95);

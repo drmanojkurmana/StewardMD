@@ -21,6 +21,14 @@ and trunk, head and neck (owner's plan, 2026-12-18: 1C 2D 3A 4abcd 5AB).
 - **Status:** facts reviewed and signed off by Dr Manoj Kumar Kurmana 2026-12-19 (v3, 169 entries, 145 corrections; root values follow Chaurasia, alternates in Notes; buccinator and longissimus cervicis facts only, no 3D model yet; About shows numbered References).
 
 ## Gotchas
+- **Dark and light viewer (am15, owner 2026-12-24).** The sun / moon button (`smd_am_bg`, default dark) sets the whole
+  viewer: 3D stage, its buttons and labels, the sheet, muscle list, info sheet and the phone status bar (`applyMode`,
+  root class `am-m-dark` / `am-m-light`, tokens `--st-*` and `--am-*`). The module home follows the app's theme. 3D look per mode is one table,
+  `LOOKS`: nearby muscles have a `face` and `edge` strength (more on light, which washes see-through colour out) and open to
+  `win` over the chosen muscle through a small mask (`drawMask`). The lamps turn with the camera.
+- **No `backdrop-filter` in `anatomotion.css`.** `fastup-blur.js` (Android, low memory, iOS Reduce Transparency) replaces
+  it with a solid colour set `!important` from the base rule, so a plain `.light .x { background }` override lost: white
+  buttons with white icons on dark, black labels with black text on light. The UI test repeats its checks with that pass on.
 - **Sign-in is the app's one sign-in (2026-12-19, [[One Sign-In]]).** The 3D load waits for the restored session,
   renews a refused one once, and a real sign-out raises the app sheet (then reloads the 3D). Pack bytes come through
   `CapacitorWebFetch`, never the CapacitorHttp bridge (it returns text and corrupts binary).

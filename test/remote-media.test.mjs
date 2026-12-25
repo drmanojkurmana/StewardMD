@@ -85,6 +85,7 @@ test("each new bundle prefix maps to app/<same path>, and a dot-dot inside the b
     ["/tokos/learn/media/../diagrams/gy5-fibroid.svg", "app/tokos/learn/diagrams/gy5-fibroid.svg"],
     ["/tokos/learn/media/real/gy5-fibroid.webp", "app/tokos/learn/media/real/gy5-fibroid.webp"],
     ["/ophthalmos/learn/media/photos/sim-amd.webp", "app/ophthalmos/learn/media/photos/sim-amd.webp"],
+    ["/patient/man-1.glb", "app/patient/man-1.glb"],
     ["/ophthalmos/learn/diagrams/pg-ted.svg", "app/ophthalmos/learn/diagrams/pg-ted.svg"],
     ["capacitor://localhost/surgx/media/prk/still.png", "app/surgx/media/prk/still.png"],
     ["/surgx/media/prk/still.jpg", "app/surgx/media/prk/still.jpg"],
