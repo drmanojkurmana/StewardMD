@@ -32,3 +32,12 @@ test("loaded before the lab, from outside its bundles", () => {
   assert.ok(a > 0 && a < l);
   const s = readFileSync(new URL("kardia-tissue.js", P), "utf8"); assert.match(s, /from "\.\/assets\/three-CdB6aHrF\.js"/); assert.match(h + readFileSync(new URL("assets/main-DSPuDhWP.js", P), "utf8"), /three-CdB6aHrF\.js/);
 });
+test("AngioLAB: light and fat for both sizes of its heart, corner for corner", () => {
+  const A = new URL("../kardia/angiolab/", import.meta.url), a = gunzipSync(readFileSync(new URL("kardia-tissue.bin.gz", A))), k = a.readUInt32LE(0), h = JSON.parse(a.subarray(4, 4 + k).toString()), d = a.subarray(4 + k), have = new Map(h.meshes.map((m) => [m[0], m]));
+  for (const f of ["heart", "heart-lite"]) {
+    const g = readFileSync(new URL("anatomy/" + f + ".glb", A)), j = JSON.parse(g.subarray(20, 20 + g.readUInt32LE(12)).toString());
+    for (const nd of j.nodes) { if (nd.mesh === undefined) continue; const n = j.accessors[j.meshes[nd.mesh].primitives[0].attributes.POSITION].count, m = have.get(nd.name + ":" + n); assert.ok(m, f + " " + nd.name);
+      let lit = 0, jump = 0; for (let i = 0; i < n; i++) { const v = d[m[1] + i * 3]; if (v > 60) lit++; if (i && Math.abs(v - d[m[1] + i * 3 - 3]) > 150) jump++; } assert.ok(lit > n * 0.3, nd.name + " is lit"); assert.ok(jump < n * 0.12, nd.name + " is smooth, not scrambled"); }
+  }
+  const p = readFileSync(new URL("index.html", A), "utf8"); assert.ok(p.indexOf("./kardia-tissue.js") > 0 && p.indexOf("./kardia-tissue.js") < p.indexOf("assets/index-"));
+});

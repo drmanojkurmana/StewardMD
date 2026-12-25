@@ -17,7 +17,7 @@ export const TRI = /* glsl */`
 vec3 tri(vec3 p, vec3 n, float k) { vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z; return texture2D(uTile, p.yz * k).rgb * w.x + texture2D(uTile, p.xz * k + 0.37).rgb * w.y + texture2D(uTile, p.xy * k + 0.71).rgb * w.z; }`;
 /* a, b: the two colours it varies between. vein: colour and strength of the small vessels in its surface. cell: size (per cm) and strength of a
    lobule pattern. fib: strength of muscle streaks. fat: how much fat lies along its vessels. rough, coat: how wet it looks. bump: relief. */
-const R = {
+export const R = {
   heart: { a: 0x4a0f0c, b: 0x8e2f22, vein: [0x3c0507, 0.35], fib: 0.55, fat: 0.95, rough: 0.42, coat: 0.75, bump: 0.7 },
   atrium: { a: 0x5a1a17, b: 0x99433a, vein: [0x3c0507, 0.30], fib: 0.35, fat: 0.80, rough: 0.42, coat: 0.7, bump: 0.6 },
   artery: { a: 0xa8493c, b: 0xd08a70, vein: [0x7c1512, 0.35], rough: 0.36, coat: 0.7, bump: 0.35 },
@@ -40,6 +40,9 @@ const R = {
   cortex: { a: 0x9c5a4e, b: 0xd49a8a, vein: [0x5c0a10, 0.95], rough: 0.36, coat: 0.85, bump: 0.35 },
   white: { a: 0xb99a80, b: 0xe6d2b8, vein: [0x9c3a34, 0.20], fib: 0.18, rough: 0.42, coat: 0.6, bump: 0.3 },
   nucleus: { a: 0x7a4438, b: 0xa9705c, vein: [0x5c0a10, 0.30], rough: 0.42, coat: 0.55, bump: 0.35 },
+  nerve: { a: 0xb08a4a, b: 0xe6cc8e, vein: [0x9c3a34, 0.15], fib: 0.25, rough: 0.36, coat: 0.7, bump: 0.3 },
+  tendon: { a: 0x9c8a70, b: 0xdcd0ba, fib: 0.5, rough: 0.32, coat: 0.7, bump: 0.35 },
+  fat: { a: 0x9a6a2a, b: 0xdcb060, vein: [0x9c3a28, 0.25], cell: [5.0, 0.35], rough: 0.44, coat: 0.6, bump: 0.8 },
   csf: { a: 0x4c7f96, b: 0x9cc6d2, rough: 0.18, coat: 1.0, bump: 0.05 },
   bone: { a: 0xae946c, b: 0xe0cfa8, vein: [0x8a4a34, 0.14], rough: 0.58, coat: 0.2, bump: 0.5 },
   tooth: { a: 0xc2a878, b: 0xefe6d0, rough: 0.22, coat: 0.9, bump: 0.08 },
@@ -54,7 +57,7 @@ const KIND = {
   frontal: 'cortex', parietal: 'cortex', temporal: 'cortex', occipital: 'cortex', motor: 'cortex', sensory: 'cortex', cingulate: 'cortex', insula: 'cortex', cerebellum: 'cortex', callosum: 'white', fornix: 'white', midbrain: 'white', pons: 'white', medulla: 'white', cord: 'white', vision: 'white', thalamus: 'nucleus', hypothalamus: 'nucleus', basal: 'nucleus', hippocampus: 'nucleus', amygdala: 'nucleus', pituitary: 'gland', pineal: 'gland', choroid: 'coronary', ventricles: 'csf', eyes: 'eye', costalCartilage: 'cartilage', caudateLobe: 'liver', brainstem: 'white', discs: 'cartilage', bladder: 'stomach', nasalcart: 'cartilage', muscles: 'muscle', bileDuct: 'bile', taeniae: 'white', arteries: 'artery', renalVessels: 'vein', ureters: 'white'
 };
 export const recipe = (key) => R[KIND[key]] ? KIND[key] : 'white';
-const HEAD = /* glsl */`
+export const HEAD = /* glsl */`
 uniform sampler2D uTile; uniform float uPick;
 #ifdef FIBRES
 varying vec4 vFib;
@@ -63,7 +66,7 @@ varying vec4 vFib;
 ${TRI}
 vec2 cell3(vec3 p) { vec3 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; for (int x = -1; x < 2; x++) for (int y = -1; y < 2; y++) for (int z = -1; z < 2; z++) { vec3 g = vec3(float(x), float(y), float(z)), q = i + g; vec3 o = fract(sin(vec3(dot(q, vec3(127.1, 311.7, 74.7)), dot(q, vec3(269.5, 183.3, 246.1)), dot(q, vec3(113.5, 271.9, 124.6)))) * 43758.5453); float d = length(g + 0.15 + 0.7 * o - f); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return vec2(a, b - a); }`;
 // uP: vessels, lobule size, lobule strength, streaks. uQ: fat, roughness, coat, relief.
-const SKIN = /* glsl */`
+export const SKIN = /* glsl */`
 { vec3 p = vRest * uUnit, n = normalize(vRestN), d = tri(p, n, 0.105), f = tri(p, n, 0.37), e = tri(p, n, 1.10); float ao = vLitC.r, cv = vLitC.b * 2.0 - 1.0, m = smoothstep(0.26, 0.74, d.g * 0.55 + f.g * 0.45); vec3 c = mix(uA, uB, m); gH = f.b * 0.30 + e.b * 0.12;
 #ifdef FIBRES
   vec2 fq = vec2(vFib.x + 0.7 * vFib.y, vFib.y - 0.6 * vFib.x); vec3 s1 = texture2D(uTile, vec2(fq.x * 0.30, vFib.z * 0.0165)).rgb * 0.55 + texture2D(uTile, vec2(fq.y * 0.30 + 0.37, vFib.z * 0.0144)).rgb * 0.45, s2_ = texture2D(uTile, vec2(fq.x * 0.85, vFib.z * 0.0468)).rgb * 0.55 + texture2D(uTile, vec2(fq.y * 0.85 + 0.37, vFib.z * 0.0408)).rgb * 0.45; float g_ = s1.b * 0.55 + s2_.b * 0.45, tn = smoothstep(0.34, 0.66, vLitC.g + (g_ - 0.5) * 0.62);
@@ -73,7 +76,7 @@ const SKIN = /* glsl */`
 #endif
   if (uP.z > 0.0 && uP.y > 0.0) { vec3 w = p * uP.y + (d - 0.5) * 0.9; vec2 k = cell3(w); float px = fwidth(w.x) + fwidth(w.y) + fwidth(w.z), on = 1.0 - smoothstep(0.5, 1.5, px), line = 1.0 - smoothstep(0.02, 0.16, k.y); c = mix(c, uVeinC, line * uP.z * 0.55 * on); c *= 1.0 + uP.z * 0.30 * (k.x - 0.45) * on; gH += (smoothstep(0.0, 0.45, k.y) - 0.5) * uP.z * 1.1 * on; }
   float v1 = f.r * smoothstep(0.30, 0.62, d.g), v2 = e.r * smoothstep(0.35, 0.65, f.g) * 0.7, v0 = d.r; c = mix(c, uVeinC, clamp((v1 * 0.8 + v2 * 0.6 + v0 * 0.45) * uP.x, 0.0, 0.85));
-  gFat = uP.y < 0.0 || uQ.x <= 0.0 ? 0.0 : smoothstep(0.22, 0.86, vLitC.g * (0.55 + 0.75 * f.g) + 0.22 * (d.g - 0.5)) * uQ.x; vec3 fat = mix(vec3(0.52, 0.255, 0.075), vec3(0.80, 0.52, 0.205), smoothstep(0.28, 0.74, e.g * 0.5 + f.g * 0.5)); vec2 fk = cell3(p * 7.0 + d); c = mix(c, fat * (0.90 + 0.14 * smoothstep(0.0, 0.35, fk.y)), gFat * 0.92); gH += gFat * (0.40 + 0.10 * smoothstep(0.0, 0.4, fk.y));
+  gFat = uP.y < 0.0 || uQ.x <= 0.0 ? 0.0 : smoothstep(0.22, 0.86, vLitC.g * (0.55 + 0.75 * f.g) + 0.22 * (d.g - 0.5)) * uQ.x; vec3 fat = mix(vec3(0.52, 0.255, 0.075), vec3(0.80, 0.52, 0.205), smoothstep(0.28, 0.74, e.g * 0.5 + f.g * 0.5)); vec2 fk = vec2(0.0, 1.0); if (gFat > 0.01) fk = cell3(p * 7.0 + d); c = mix(c, fat * (0.90 + 0.14 * smoothstep(0.0, 0.35, fk.y)), gFat * 0.92); gH += gFat * (0.40 + 0.10 * smoothstep(0.0, 0.4, fk.y));
   if (uP.y < 0.0) { vec3 q = normalize(vRestN); float off = degrees(acos(clamp(q.z, -1.0, 1.0))), ir = 1.0 - smoothstep(27.0, 29.5, off), pu = 1.0 - smoothstep(10.5, 12.0, off), an = atan(q.y, q.x); c = mix(c, mix(vec3(0.10, 0.045, 0.018), vec3(0.26, 0.130, 0.055), 0.5 + 0.28 * sin(an * 60.0 + 9.0 * d.g) + 0.22 * sin(an * 23.0)) * mix(0.45, 1.0, smoothstep(29.0, 24.0, off)), ir); c = mix(c, vec3(0.006), pu); gFat = 0.0; ao = 1.0; cv = 0.0; }
   c = mix(c, c * 1.18 + 0.012, clamp(cv * 0.9, 0.0, 0.5)); if (uTeachK > 0.0) { float l = dot(c, vec3(0.30, 0.59, 0.11)); c = mix(c, uTeach * (0.42 + 1.55 * l / max(0.06, dot(mix(uA, uB, 0.5), vec3(0.30, 0.59, 0.11))) * 0.5), uTeachK); }
   float s2 = mix(1.0, ao, 0.94); c *= mix(vec3(s2 * 0.52 + 0.48 * s2 * s2, s2 * s2, s2 * s2), vec3(1.0), smoothstep(0.55, 1.0, s2));
@@ -95,3 +98,12 @@ export function dress(T, m, key, tile, opts = {}) {
   if (opts.fibres) m.defines.FIBRES = 1;
   m.customProgramCacheKey = () => 'organ-tissue' + (opts.fibres ? '-f' : '') + was; m.userData.pick = opts.fibres ? (k) => { u.uPick.value = k; } : null; m.userData.teach = (on) => { u.uTeachK.value = on ? 0.74 : 0; }; return m;
 }
+/* Light worked out beforehand for a scene that is not ours (tools/kardia-tissue.py): a length, a JSON list, then bytes. */
+export async function readLight(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error('no tissue data');
+  let b = new Uint8Array(await r.arrayBuffer());
+  if (b[0] === 0x1f && b[1] === 0x8b) b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const n = new DataView(b.buffer).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), at = 4 + n;
+  return { meshes: new Map(h.meshes.map((m) => [m[0], m])), extra: h.extra, bytes: (o, c) => b.slice(at + o, at + o + c) };
+}
+export function litArray(rgb) { const n = rgb.length / 3, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) a[i * 4 + k] = rgb[i * 3 + k] / 255; a[i * 4 + 3] = 1; } return a; }
