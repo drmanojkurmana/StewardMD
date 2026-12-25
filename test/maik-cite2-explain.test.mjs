@@ -54,6 +54,16 @@ const fastPubMed = async (url) => {
   return new Response("{}");
 };
 
+// First on purpose: a paper search left running by a flag-on test would be counted here.
+test("cite2 off (default): prompt identical shape, no SOURCES block, no rule text, no PubMed call", async () => {
+  let pubmedCalls = 0;
+  const counting = async (url, init) => { pubmedCalls++; return fastPubMed(url, init); };
+  const { sent } = await explainPrompt(Object.assign({}, PKG), counting);
+  assert.ok(!sent.includes("=== SOURCES (numbered"), "no cite2 sources block when off");
+  assert.ok(!sent.includes("never invent a dose"), "no cite2 rule when off");
+  assert.equal(pubmedCalls, 0, "no paper fetch when off");
+});
+
 test("cite2 on: SOURCES block carries full KB incl management + workup, and the rule text (papers join at the check, they never hold the first word)", async () => {
   const { sent } = await explainPrompt(Object.assign({}, PKG, { cite2: 1 }), fastPubMed);
   assert.ok(sent.includes("MGMT_SENTINEL"), "management list must reach the prompt");
@@ -64,15 +74,6 @@ test("cite2 on: SOURCES block carries full KB incl management + workup, and the 
   assert.ok(sent.includes("### Not in our sources"), "rule text: two-part answer (Job M point 2)");
   assert.ok(sent.includes("write the answer from SOURCES only"), "rule text: sources only");
   assert.ok(sent.includes("NICE where it covers the point"), "rule text: guideline position");
-});
-
-test("cite2 off (default): prompt identical shape, no SOURCES block, no rule text, no PubMed call", async () => {
-  let pubmedCalls = 0;
-  const counting = async (url, init) => { pubmedCalls++; return fastPubMed(url, init); };
-  const { sent } = await explainPrompt(Object.assign({}, PKG), counting);
-  assert.ok(!sent.includes("=== SOURCES (numbered"), "no cite2 sources block when off");
-  assert.ok(!sent.includes("never invent a dose"), "no cite2 rule when off");
-  assert.equal(pubmedCalls, 0, "no paper fetch when off");
 });
 
 test("cite2 on, papers late: answer does not wait beyond ~1.5s and KB sources still sent", async () => {

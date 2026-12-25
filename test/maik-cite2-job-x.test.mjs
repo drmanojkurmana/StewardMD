@@ -412,3 +412,25 @@ test("a protocol title with a comma or bracket tail matches on its main name, on
   assert.equal(pick.conditionProtocolId("Acute encephalitis syndrome", index), "aes");
   assert.equal(pick.conditionProtocolId("Croup", index), null);
 });
+
+/* ---------- 2026-12-25: a fast reaction with skin and breathing signs always opens the anaphylaxis page ---------- */
+test("possible anaphylaxis is recognised from trigger + minutes + skin + airway/breathing/circulation, not from less", () => {
+  const yes = ["Asthmatic eats grilled mackerel and within 20 minutes develops flushing over face and neck, nausea and mild wheeze, SpO2 94%",
+    "24m bee sting 10 min ago, hives all over, bp 78/40", "30f inj ceftriaxone ke 5 min baad khujli, chakatte aur saans phool rahi hai",
+    "8yo ate cashew, lip swelling and stridor within 10 minutes", "after contrast injection, 3 minutes later urticaria and collapse"];
+  const no = ["urticaria on and off for 6 weeks after eating prawns, no wheeze", "ate peanuts, itchy hives within 10 minutes, no wheeze, no breathlessness, bp 120/80",
+    "asthma, wheeze for 2 days after a cold", "28f 8 wks postpartum itchy raised red welts appearing and disappearing", "bupivacaine block 2 min ago, metallic taste, seizure, bp 66/34"];
+  for (const q of yes) assert.equal(pick.possibleAnaphylaxis(q), true, q);
+  for (const q of no) assert.equal(pick.possibleAnaphylaxis(q), false, q);
+});
+
+test("possible anaphylaxis: the page is opened first and the writer is told when to give adrenaline", async () => {
+  const pkg = { question: "Woman with asthma eats mackerel and within 20 minutes develops flushing of face and neck, headache and mild wheeze, SpO2 94%. How to manage?", grounding: [] };
+  const { fetchImpl, calls } = makeFetch({ pickP: [], pickD: ["Scombroid poisoning"] });
+  const r = await callApi("explain", { package: pkg, cite2: 1 }, fetchImpl);
+  assert.equal(r.data.pickedProtocols[0], "anaphylaxis");
+  assert.deepEqual(r.data.pickedConditions, ["Anaphylaxis", "Scombroid poisoning"]);
+  const prompt = calls.explain.join("\n");
+  assert.match(prompt, /ANAPHYLAXIS IS POSSIBLE/);
+  assert.match(sourcesBlock(prompt), /IM adrenaline/);
+});

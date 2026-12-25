@@ -340,6 +340,24 @@ export function orderPickedWithConditions(existingIds, conditions, index) {
  * question that held identifiers is still never cached, and the cache value
  * holds ids + condition names only, never question text. */
 export async function pickProtocolsAndConditions(env, question, opts) {
+  const r = await pickFromModel(env, question, opts);
+  if (!possibleAnaphylaxis(question)) return r;
+  return { ids: r.ids, conditions: validateConditionNames(["Anaphylaxis"].concat(r.conditions)) };
+}
+
+/* A trigger, minutes, skin signs AND airway, breathing or circulation trouble: anaphylaxis until shown otherwise, so its
+ * page is always opened. 2026-12-25: flushing and wheeze 20 minutes after mackerel was called scombroid (likely right)
+ * with no word on adrenaline. */
+const ANA_TRIGGER = /\b(?:ate|eats?|eaten|eating|food|meal|nuts?|peanuts?|cashews?|prawns?|shrimp|crab|shellfish|fish|mackerel|tuna|eggs?|milk|sting|stung|bee|wasp|bit(?:e|ten)|inj(?:ection|ected)?|infusion|vaccin\w*|contrast|antivenom|asv|antibiotic|ceftriaxone|penicillin|amoxicillin|diclofenac|ibuprofen|tablet|dose|latex|khan[ae]|khay[ai]|kaata|machh?li|jhinga)\b/;
+const ANA_FAST = /\b\d{1,2}\s*-?\s*min(?:ute)?s?\b|\bwithin\s+(?:an?|one|1)\s+hour\b|\bimmediately\s+after\b|\bright\s+after\b|\bsoon\s+after\b|\bturant\b/;
+const ANA_SKIN = /\bflush\w*|\bhives\b|\burticari\w*|\bwheals?\b|\bwelts?\b|\bangio-?o?edema\b|\bitch\w*|\brash\b|\b(?:lips?|tongue|face|facial)\s+(?:swell\w*|swollen)|\bswollen\s+(?:lips?|tongue|face)|\bkhujli\b|\bchak[ae]?tte\b/;
+const ANA_ABC = /\bwheez\w*|\bstridor\b|\bbreathless\w*|\bdyspn\w*|\bsob\b|\bshort(?:ness)?\s+of\s+breath|\bdifficulty\s+(?:in\s+)?breathing|\bsaans\b|\bhoarse\w*|\bthroat\s+(?:tight\w*|clos\w*)|\bhypotens\w*|\bcollaps\w*|\bsyncope\b|\bfaint\w*|\bunconscious\b|\bbp\s*(?:is\s*)?[4-8]\d\s*\/|\bspo2\s*(?:is\s*)?(?:[5-8]\d|9[01])\b/;
+export function possibleAnaphylaxis(question) {
+  const t = String(question || "").toLowerCase().replace(/\b(?:no|not|without|denies|never|nil)\b[^,.;?]*/g, " ");
+  return ANA_TRIGGER.test(t) && ANA_FAST.test(t) && ANA_SKIN.test(t) && ANA_ABC.test(t);
+}
+
+async function pickFromModel(env, question, opts) {
   const EMPTY = { ids: [], conditions: [] };
   opts = opts || {};
   const raw = String(question || "").slice(0, 500);
