@@ -36,14 +36,21 @@ html body #maikSheet.maik-polished .maik-card-tt{font-size:14px;line-height:1.35
 html body #maikSheet.maik-polished .maik-card-sb{font-size:12px;line-height:1.45;margin-top:3px;color:var(--mk-mut)}
 html body #maikSheet.maik-polished .maik-b{font-size:16px;line-height:1.65;overflow-wrap:anywhere;min-width:0}
 /* Answer tables scroll sideways instead of squeezing (owner screenshot 2026-09-27: "Diagno sis",
-   "Neurop athic"). The bubble's overflow-wrap:anywhere let cells break mid-word; a set cell width is
-   each column's minimum, so a wide table overflows into .maik-tblwrap's scroller and a narrow one
-   still fills the bubble. */
-html body #maikSheet .maik-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+   "Neurop athic"). 2- and 3-column tables fit within the card when their words fit; 4+ column tables
+   keep a 9em cell floor and scroll inside .maik-tblwrap with edge shadows and a visible thin bar. */
+html body #maikSheet .maik-sec,html body #maikSheet .maik-sec-body{min-width:0}
+html body #maikSheet .maik-tblwrap{max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(14,110,99,.42) transparent;--mk-tbl-bg:#ffffff;--mk-tbl-sh:rgba(15,23,42,.20);background-color:var(--mk-tbl-bg);background-image:linear-gradient(to right,var(--mk-tbl-bg) 30%,transparent),linear-gradient(to left,var(--mk-tbl-bg) 30%,transparent),radial-gradient(farthest-side at 0 50%,var(--mk-tbl-sh),transparent),radial-gradient(farthest-side at 100% 50%,var(--mk-tbl-sh),transparent);background-position:left center,right center,left center,right center;background-repeat:no-repeat;background-size:28px 100%,28px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll}
+html body.dark #maikSheet .maik-tblwrap,html body.v3-dark #maikSheet .maik-tblwrap{scrollbar-color:rgba(66,205,181,.52) transparent;--mk-tbl-bg:#0a181e;--mk-tbl-sh:rgba(0,0,0,.62)}
+html body #maikSheet .maik-sec:not(.maik-sec--answer) .maik-tblwrap{--mk-tbl-bg:#f6f8fa}
+html body.dark #maikSheet .maik-sec:not(.maik-sec--answer) .maik-tblwrap,html body.v3-dark #maikSheet .maik-sec:not(.maik-sec--answer) .maik-tblwrap{--mk-tbl-bg:#0D1D23}
+html body #maikSheet .maik-tblwrap::-webkit-scrollbar{height:5px}
+html body #maikSheet .maik-tblwrap::-webkit-scrollbar-thumb{background:rgba(14,110,99,.42);border-radius:3px}
+html body.dark #maikSheet .maik-tblwrap::-webkit-scrollbar-thumb,html body.v3-dark #maikSheet .maik-tblwrap::-webkit-scrollbar-thumb{background:rgba(66,205,181,.52)}
+html body #maikSheet .maik-tblwrap:focus-visible{outline:2px solid var(--mk-teal,#0e6e63)!important;outline-offset:2px}
 html body #maikSheet .maik-tbl{width:auto;min-width:100%}
-html body #maikSheet .maik-tbl :is(th,td){overflow-wrap:normal;word-break:normal;min-width:9em}
-/* A table-level floor too: min-width on a table cell is honoured by Chrome but not promised by WebKit. */
-html body #maikSheet .maik-tbl:has(th:nth-child(3)){min-width:max(100%,27em)}
+html body #maikSheet .maik-tbl :is(th,td){overflow-wrap:normal;word-break:normal;padding:7px 9px}
+/* A table-level floor for 4+ columns: min-width on a table cell is honoured by Chrome but not promised by WebKit. */
+html body #maikSheet .maik-tbl:has(th:nth-child(4)) :is(th,td){min-width:9em}
 html body #maikSheet .maik-tbl:has(th:nth-child(4)){min-width:max(100%,36em)}
 html body #maikSheet .maik-tbl:has(th:nth-child(5)){min-width:max(100%,45em)}
 html body #maikSheet.maik-polished .maik-b.you{padding:12px 16px;border-radius:20px 20px 6px 20px;background:var(--mk-soft);color:var(--mk-ink);box-shadow:none}
@@ -88,7 +95,7 @@ html body #maikSheet.maik-polished .maik-fb > .maik-fb-b:not(.maik-act){color:va
    Close sits top right, opposite the menu, filled and labelled (owner, 2026-09-26: "x close button
    etc are not visible to many and many are confused how to close"): ink on the page colour in both
    themes, so it stands out over any aurora or background. */
-html body #maikSheet.maik-polished .maik-hd{padding:8px 16px 4px;padding-top:max(8px,env(safe-area-inset-top))}
+html body #maikSheet.maik-polished .maik-hd{position:relative;z-index:4;padding:8px 16px 4px;padding-top:max(8px,env(safe-area-inset-top))}
 html body #maikSheet.maik-polished .maik-hd-row{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 8px}
 html body #maikSheet.maik-polished .maik-logo-wrap{grid-column:2;grid-row:1;padding:0}
 html body #maikSheet.maik-polished #maikMenu{grid-column:1;grid-row:1}
@@ -114,7 +121,7 @@ html body #maikSheet.maik-polished .maik-grab{display:none}
 html body #maikSheet.maik-polished .maik-hd{padding:8px 12px 0;padding-top:max(8px,env(safe-area-inset-top))}
 html body #maikSheet.maik-polished .maik-disc{padding:6px 16px}
 html body #maikSheet.maik-polished .maik-body{min-height:0;min-width:0;padding-bottom:40px}
-html body #maikSheet.maik-polished .maik-cmp{flex:0 0 auto;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+html body #maikSheet.maik-polished .maik-cmp{flex:0 0 auto;padding:0 12px max(8px,env(safe-area-inset-bottom))}
 /* Composer (owner, 2026-09-26: "the button UI doesnt look well aligned in symmetry in ask maik text
    box"). Row 1 is the text; row 2 is one line of controls: dictate, research, image and answer length
    on the left, the model chip and Send on the right. Every control is 44px tall and fully round, the
