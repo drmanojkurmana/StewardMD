@@ -24,6 +24,8 @@ export function normalizeResearchQuery(q) {
 // TTL is applied by the handler (~7 days). A cache HIT must NOT burn a daily evidence-review slot.
 export const RESEARCH_CACHE_PREFIX = "maik:research:v1:";
 export function researchCacheKey(hash) { return RESEARCH_CACHE_PREFIX + String(hash == null ? "" : hash); }
+export const RESEARCH_EVPROOF_CACHE_PREFIX = "maik:research:v2p:";
+export function researchEvProofCacheKey(hash) { return RESEARCH_EVPROOF_CACHE_PREFIX + String(hash == null ? "" : hash); }
 
 // The handler calls the daily-cap gate (gateAndCount) ONLY when this returns true — i.e. a genuine
 // cache MISS that will hit the LLM. A cache hit returns cachedHit=true, so no slot is consumed.
@@ -34,6 +36,8 @@ export function researchConsumesSlot(cacheHit) { return !cacheHit; }
 // and so the retrieval allow-list never leaks into query REFUSAL (it filters sources, not topics).
 export const RESEARCH_PUBTYPE_FILTER =
   "(Practice Guideline[ptyp] OR Guideline[ptyp] OR systematic review[ptyp] OR Meta-Analysis[ptyp])";
+// Evidence Review with abstracts (smd_maik_evproof, default OFF) also reads randomised trials.
+export const RESEARCH_EVPROOF_PUBTYPE_FILTER = RESEARCH_PUBTYPE_FILTER.replace(/\)$/, ' OR "Randomized Controlled Trial"[ptyp])');
 
 // ── PubMed query sanitization ────────────────────────────────────────────────
 // PubMed treats "and"/"or"/"not" as BOOLEAN OPERATORS, so a natural-language question like
@@ -81,6 +85,21 @@ export function sourceOnTopic(title, keywords) {
   for (var i = 0; i < (keywords || []).length; i++) {
     var w = keywords[i];
     if (w && w.length >= 5 && t.indexOf(w) >= 0) return true;
+  }
+  return false;
+}
+
+export function sourceOnTopicText(text, keywords) {
+  const t = String(text || "").toLowerCase();
+  for (var i = 0; i < (keywords || []).length; i++) {
+    var w = String(keywords[i] || "").toLowerCase();
+    if (!w) continue;
+    if (w.length >= 5) {
+      if (t.indexOf(w) >= 0) return true;
+    } else if (w.length >= 2) {
+      const re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+      if (re.test(t)) return true;
+    }
   }
   return false;
 }

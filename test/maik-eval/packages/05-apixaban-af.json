@@ -1,0 +1,355 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "atrial_fib",
+    "name": "Atrial fibrillation / arrhythmia",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "AF is the most common sustained arrhythmia; prevalence rises steeply with age (~20% of those over 80), and the lifetime risk for a 40-year-old man is roughly one in four (p.1990).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "On the ECG, AF shows absence of organized atrial activity (no P waves) with an irregularly irregular ventricular response; the chaotic atrial activity is often best seen in lead V1 (p.1990, 1991).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "The conducted ventricular rate is variable and usually rapid (commonly 110-160/min), but may exceed 200/min, or be inappropriately slow when there is high vagal tone or AV nodal conduction disease (p.1990).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Many patients are unaware of the irregular heartbeat, so AF is frequently asymptomatic; absence of AF on intermittent monitoring does not establish low risk (p.1990, 1993).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "AF is categorized by temporal pattern: paroxysmal (self-terminating, usually within 7 days), persistent (continuous >7 days but <1 year), and long-standing persistent (>1 year); these patterns correlate with progressive left atrial enlargement and scar burden (p.1990, 1991).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Stroke and bleeding risks are estimated as concepts using the CHA2DS2-VASc score (stroke risk: congestive heart failure, hypertension, age, diabetes, prior stroke/TIA, vascular disease, sex) and HAS-BLED score (bleeding risk), respectively (p.1993).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "AF burden does not predict stroke risk; the approach to paroxysmal AF is the same as for persistent AF, and even apparently infrequent episodes carry risk because asymptomatic episodes are common (p.1993).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Subclinical AF detectable only on long-term continuous monitoring is associated with roughly 2.5-fold increased stroke risk (p.1993).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Transesophageal echocardiography to exclude left atrial appendage thrombus before cardioversion when AF duration is >48 h or unknown (p.1992).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Cardiac CT angiography with delayed-acquisition imaging as an alternative to TEE for left atrial appendage thrombus detection, with high sensitivity and specificity (p.1992).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Ambulatory ECG monitoring, implantable loop recorders, or wearable/home ECG devices to capture intermittent or subclinical episodes (p.1991, 1993).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "1985, 1989-1997"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Atrial fibrillation / arrhythmia: Unstable (shock, ischaemia, pulmonary oedema): emergency synchronised DC cardioversion. Stable: rate control with a beta-blocker or diltiazem/verapamil (digoxin if HF/hypotension). Rhythm control (drug/electrical cardioversion) for selected/recent-onset; consider early rhythm control within 12 months of diagnosis in higher-risk patients (EAST-AFNET 4); early cardioversion without prior anticoagulation or TOE only when AF has lasted under 24 hours (ESC 2024). Anticoagulate by stroke risk, DOAC preferred: ESC 2024 uses CHA2DS2-VA (sex removed), anticoagulating at 2 or more and considering it at 1; ACC/AHA 2023 still uses CHA2DS2-VASc. Identify/treat triggers: sepsis, thyroid, electrolytes, alcohol, ischaemia.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: ECG; TFTs, electrolytes, echo; CHA2DS2-VASc / HAS-BLED",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Atrial fibrillation / arrhythmia: metoprolol: 25–100 mg orally twice daily (or IV 2.5–5 mg over 2 min, repeat to max 15 mg) oral / IV regular; IV titrated for acute control — First-line rate control in stable AF; slows AV-nodal conduction. Avoid in decompensated heart failure or hypotension.; diltiazem: 120–360 mg/day orally (or IV 0.25 mg/kg over 2 min) oral / IV regular; IV for acute control — Alternative rate control when beta-blockers are contraindicated. Avoid in HFrEF (as with verapamil).; digoxin: loading ~500 mcg then 250 mcg at intervals (total ~0.75–1.5 mg/24 h), then 62.5–250 mcg/day oral / IV loading then once daily maintenance — Preferred rate-control agent when there is heart failure or hypotension; less effective on exertional rates. Adjust for renal function.; apixaban: 5 mg twice daily (2.5 mg twice daily if ≥2 of: age ≥80, weight ≤60 kg, creatinine ≥133 µmol/L) oral twice daily — Stroke prevention guided by CHA2DS2-VASc; DOACs preferred over warfarin except in mechanical valves/moderate–severe mitral stenosis.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Atrial fibrillation / arrhythmia: Unstable (shock, ischaemia, pulmonary oedema): emergency synchronised DC cardioversion. Stable: rate control with a beta-blocker or diltiazem/verapamil (digoxin if HF/hypotension). Rhythm control (drug/electrical cardioversion) for selected/recent-onset; consider early rhythm control within 12 months of diagnosis in higher-risk patients (EAST-AFNET 4); early cardioversion without prior anticoagulation or TOE only when AF has lasted under 24 hours (ESC 2024). Anticoagulate by stroke risk, DOAC preferred: ESC 2024 uses CHA2DS2-VA (sex removed), anticoagulating at 2 or more and considering it at 1; ACC/AHA 2023 still uses CHA2DS2-VASc. Identify/treat triggers: sepsis, thyroid, electrolytes, alcohol, ischaemia.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "af afib rvr palpitations arrhythmia fibrillation"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "atrial_fib#management.treatment#1",
+    "diseaseId": "atrial_fib",
+    "section": "management.treatment",
+    "text": "Treatment (management) for Atrial fibrillation / arrhythmia: metoprolol: 25–100 mg orally twice daily (or IV 2.5–5 mg over 2 min, repeat to max 15 mg) oral / IV regular; IV titrated for acute control — First-line rate control in stable AF; slows AV-nodal conduction. Avoid in decompensated heart failure or hypotension.; diltiazem: 120–360 mg/day orally (or IV 0.25 mg/kg over 2 min) oral / IV regular; IV for acute control — Alternative rate control when beta-blockers are contraindicated. Avoid in HFrEF (as with verapamil).; digoxin: loading ~500 mcg then 250 mcg at intervals (total ~0.75–1.5 mg/24 h), then 62.5–250 mcg/day oral / IV loading then once daily maintenance — Preferred rate-control agent when there is heart failure or hypotension; less effective on exertional rates. Adjust for renal function.; apixaban: 5 mg twice daily (2.5 mg twice daily if ≥2 of: age ≥80, weight ≤60 kg, creatinine ≥133 µmol/L) oral twice daily — Stroke prevention guided by CHA2DS2-VASc; DOACs preferred over warfarin except in mechanical valves/moderate–severe mitral stenosis.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 53.659
+   },
+   {
+    "chunkId": "atrial_fib#management#1",
+    "diseaseId": "atrial_fib",
+    "section": "management",
+    "text": "Management / how to treat Atrial fibrillation / arrhythmia: Unstable (shock, ischaemia, pulmonary oedema): emergency synchronised DC cardioversion. Stable: rate control with a beta-blocker or diltiazem/verapamil (digoxin if HF/hypotension). Rhythm control (drug/electrical cardioversion) for selected/recent-onset; consider early rhythm control within 12 months of diagnosis in higher-risk patients (EAST-AFNET 4); early cardioversion without prior anticoagulation or TOE only when AF has lasted under 24 hours (ESC 2024). Anticoagulate by stroke risk, DOAC preferred: ESC 2024 uses CHA2DS2-VA (sex removed), anticoagulating at 2 or more and considering it at 1; ACC/AHA 2023 still uses CHA2DS2-VASc. Identify/treat triggers: sepsis, thyroid, electrolytes, alcohol, ischaemia.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 30.672
+   },
+   {
+    "chunkId": "atrial_fib#management#2",
+    "diseaseId": "atrial_fib",
+    "section": "management",
+    "text": "Management steps (management) for Atrial fibrillation / arrhythmia: Unstable (shock, ischaemia, pulmonary oedema): emergency synchronised DC cardioversion. Stable: rate control with a beta-blocker or diltiazem/verapamil (digoxin if HF/hypotension). Rhythm control (drug/electrical cardioversion) for selected/recent-onset; consider early rhythm control within 12 months of diagnosis in higher-risk patients (EAST-AFNET 4); early cardioversion without prior anticoagulation or TOE only when AF has lasted under 24 hours (ESC 2024). Anticoagulate by stroke risk, DOAC preferred: ESC 2024 uses CHA2DS2-VA (sex removed), anticoagulating at 2 or more and considering it at 1; ACC/AHA 2023 still uses CHA2DS2-VASc. Identify/treat triggers: sepsis, thyroid, electrolytes, alcohol, ischaemia.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 30.672
+   },
+   {
+    "chunkId": "atrial_fib#harrison.pitfall#4",
+    "diseaseId": "atrial_fib",
+    "section": "harrison.pitfall",
+    "text": "Nonvalvular AF (AF without mitral stenosis) differs in management from valvular AF; rheumatic mitral stenosis and mechanical valves carry especially high thromboembolic risk (p.1993).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "1985, 1989-1997"
+    },
+    "score": 23.416
+   },
+   {
+    "chunkId": "atrial_fib#harrison.pitfall#1",
+    "diseaseId": "atrial_fib",
+    "section": "harrison.pitfall",
+    "text": "Relying on AF burden or symptom frequency to gauge stroke risk is mistaken; anticoagulation decisions should rest on the risk-factor profile, not how often AF is documented (p.1993).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "1985, 1989-1997"
+    },
+    "score": 20.593
+   },
+   {
+    "chunkId": "atrial_fib#management.investigation#1",
+    "diseaseId": "atrial_fib",
+    "section": "management.investigation",
+    "text": "Investigations & monitoring: ECG; TFTs, electrolytes, echo; CHA2DS2-VASc / HAS-BLED",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 18.115
+   },
+   {
+    "chunkId": "atrial_fib#harrison.pearl#7",
+    "diseaseId": "atrial_fib",
+    "section": "harrison.pearl",
+    "text": "AF burden does not predict stroke risk; the approach to paroxysmal AF is the same as for persistent AF, and even apparently infrequent episodes carry risk because asymptomatic episodes are common (p.1993).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "1985, 1989-1997"
+    },
+    "score": 18.012
+   },
+   {
+    "chunkId": "atrial_fib#harrison.investigation#1",
+    "diseaseId": "atrial_fib",
+    "section": "harrison.investigation",
+    "text": "Transesophageal echocardiography to exclude left atrial appendage thrombus before cardioversion when AF duration is >48 h or unknown (p.1992).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "1985, 1989-1997"
+    },
+    "score": 16.614
+   }
+  ],
+  "treatment": {
+   "diseaseId": "atrial_fib",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Rate control + anticoagulation (cardiovert if unstable)",
+    "steps": [
+     "Unstable (shock, ischaemia, pulmonary oedema): emergency synchronised DC cardioversion.",
+     "Stable: rate control with a beta-blocker or diltiazem/verapamil (digoxin if HF/hypotension).",
+     "Rhythm control (drug/electrical cardioversion) for selected/recent-onset; consider early rhythm control within 12 months of diagnosis in higher-risk patients (EAST-AFNET 4); early cardioversion without prior anticoagulation or TOE only when AF has lasted under 24 hours (ESC 2024).",
+     "Anticoagulate by stroke risk, DOAC preferred: ESC 2024 uses CHA2DS2-VA (sex removed), anticoagulating at 2 or more and considering it at 1; ACC/AHA 2023 still uses CHA2DS2-VASc.",
+     "Identify/treat triggers: sepsis, thyroid, electrolytes, alcohol, ischaemia."
+    ],
+    "drugRefs": [
+     "metoprolol",
+     "diltiazem",
+     "digoxin",
+     "apixaban"
+    ],
+    "dosing": [
+     {
+      "drug": "metoprolol",
+      "label": "Beta-blocker rate control",
+      "dose": "25–100 mg orally twice daily (or IV 2.5–5 mg over 2 min, repeat to max 15 mg)",
+      "route": "oral / IV",
+      "freq": "regular; IV titrated for acute control",
+      "duration": null,
+      "coverage": null,
+      "why": "First-line rate control in stable AF; slows AV-nodal conduction. Avoid in decompensated heart failure or hypotension."
+     },
+     {
+      "drug": "diltiazem",
+      "label": "Non-dihydropyridine calcium-channel blocker (rate control)",
+      "dose": "120–360 mg/day orally (or IV 0.25 mg/kg over 2 min)",
+      "route": "oral / IV",
+      "freq": "regular; IV for acute control",
+      "duration": null,
+      "coverage": null,
+      "why": "Alternative rate control when beta-blockers are contraindicated. Avoid in HFrEF (as with verapamil)."
+     },
+     {
+      "drug": "digoxin",
+      "label": "Digoxin rate control (HF/hypotension)",
+      "dose": "loading ~500 mcg then 250 mcg at intervals (total ~0.75–1.5 mg/24 h), then 62.5–250 mcg/day",
+      "route": "oral / IV",
+      "freq": "loading then once daily maintenance",
+      "duration": null,
+      "coverage": null,
+      "why": "Preferred rate-control agent when there is heart failure or hypotension; less effective on exertional rates. Adjust for renal function."
+     },
+     {
+      "drug": "apixaban",
+      "label": "DOAC for stroke prevention",
+      "dose": "5 mg twice daily (2.5 mg twice daily if ≥2 of: age ≥80, weight ≤60 kg, creatinine ≥133 µmol/L)",
+      "route": "oral",
+      "freq": "twice daily",
+      "duration": null,
+      "coverage": null,
+      "why": "Stroke prevention guided by CHA2DS2-VASc; DOACs preferred over warfarin except in mechanical valves/moderate–severe mitral stenosis."
+     }
+    ]
+   },
+   "alternatives": [],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "metoprolol",
+    "diltiazem",
+    "digoxin",
+    "apixaban"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "apixaban af",
+   "grounded": "Atrial fibrillation / arrhythmia"
+  },
+  "question": "apixaban dose in AF",
+  "protocol": {
+   "id": "atrial-fibrillation",
+   "title": "Atrial fibrillation: rapid ventricular rate, rhythm control and anticoagulation",
+   "summary": "Cardiovert immediately if unstable; otherwise control rate (initial target below 110/min) with a beta-blocker, diltiazem or verapamil (LVEF above 40%) or digoxin, delay cardioversion beyond 24 hours unless anticoagulated for 3 weeks or TOE-cleared, and anticoagulate with a DOAC when CHA2DS2-VA is 2 or more.",
+   "lines": [
+    "Metoprolol: 2.5 to 5 mg IV bolus over 2 minutes, repeat up to 4 doses; oral metoprolol tartrate 25 to 100 mg twice daily. Avoid in decompensated HF, severe asthma, hypotension.",
+    "Esmolol: 500 mcg/kg IV over 1 minute, then 50 to 300 mcg/kg/min infusion. Short-acting; useful in critically ill or peri-operative patients.",
+    "Diltiazem: 0.25 mg/kg IV over 5 minutes, then 5 to 15 mg/h infusion; oral 60 mg three times daily up to 360 mg/day (modified release once daily). Only if LVEF above 40%. Hypotension.",
+    "Verapamil: 2.5 to 10 mg IV over 5 minutes; oral 40 mg twice daily up to 480 mg/day. Only if LVEF above 40%. Interacts with dabigatran and digoxin.",
+    "Digoxin: 0.5 mg IV bolus, total 0.75 to 1.5 mg over 24 hours in divided doses; oral maintenance 62.5 to 250 mcg once daily. Reduce in CKD and elderly. Slow onset; useful in HF and low BP.",
+    "Amiodarone: 300 mg IV in 250 mL 5% glucose over 30 to 60 minutes, then 900 to 1200 mg IV over 24 hours (central line preferred); oral 200 mg three times daily for about 4 weeks then 200 mg daily. Rate or rhythm control in HF or haemodynamic instability. Can cardiovert, so consider stroke risk. Thyroid, liver, lung toxicity long term.",
+    "Apixaban: 5 mg orally twice daily; 2.5 mg twice daily if 2 of: age 80 or older, weight 60 kg or less, serum creatinine 1.5 mg/dL (133 micromol/L) or more. Avoid if CrCl below 15 mL/min.",
+    "Rivaroxaban: 20 mg orally once daily with the evening meal; 15 mg once daily if CrCl 15 to 49 mL/min. Must be taken with food.",
+    "Dabigatran: 150 mg orally twice daily; 110 mg twice daily if age 80 or older or taking verapamil (consider if 75 to 80, CrCl 30 to 50, gastritis or high bleeding risk). Contraindicated if CrCl below 30 mL/min.",
+    "Edoxaban: 60 mg orally once daily; 30 mg once daily if CrCl 15 to 50 mL/min, weight 60 kg or less, or strong P-gp inhibitor (ciclosporin, dronedarone, erythromycin, ketoconazole). Avoid if CrCl below 15 mL/min.",
+    "Stable with rapid rate: treat the trigger, then rate control. Initial target resting heart rate below 110/min (lenient), tighter if symptoms persist.",
+    "LVEF above 40%: beta-blocker, diltiazem or verapamil, or digoxin. LVEF 40% or less or decompensated HF: beta-blocker and/or digoxin; avoid diltiazem and verapamil.",
+    "Start anticoagulation early (LMWH or DOAC) in patients being considered for cardioversion or with CHA2DS2-VA of 2 or more, unless contraindicated.",
+    "Safety first: if AF has lasted over 24 hours (or duration is unknown), do not cardiovert without at least 3 weeks of therapeutic anticoagulation or a TOE that excludes left atrial thrombus.",
+    "Continue anticoagulation for at least 4 weeks after cardioversion, and long term according to CHA2DS2-VA, whatever the rhythm outcome.",
+    "Score 2 or more: oral anticoagulation recommended. Score 1: anticoagulation should be considered. Score 0: no anticoagulation. ACC/AHA 2023 uses CHA2DS2-VASc (anticoagulate at 2 or more in men and 3 or more in women).",
+    "CKD: dabigatran is contraindicated if CrCl is below 30 mL/min; avoid DOACs below 15 mL/min or on dialysis except under specialist advice."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}
