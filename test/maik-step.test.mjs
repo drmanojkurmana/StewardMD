@@ -63,3 +63,12 @@ test("four bullets are enough", () => {
   const b = ["Treat fever early.", "Control the glucose level.", "Start nimodipine 60 mg orally.", "Check sodium every day.", "Watch the pupils hourly."], t = (n) => say("2", b.slice(0, n)) + "\n";
   assert.equal(T.enough(t(3), SAH, "ok?"), false); assert.equal(T.enough(t(4), SAH, "ok?"), true); assert.equal(T.enough("", SAH, "ok?"), false);
 });
+// Blind review of 230 answers by the medical reviewer, 2026-12-25: 7 of 42 correct plans came out unsafe.
+test("stopping heparin without an alternative does not become \"do not stop heparin\"", () => {
+  const H = [{ id: "h", title: "HIT", k: "pitfalls", s: 0.9, t: "Stopping heparin without starting an alternative anticoagulant: thrombotic risk remains high." }, { id: "h", title: "HIT", k: "treatment", s: 0.8, t: "Argatroban 2 mcg/kg/min IV infusion, no bolus." }];
+  const t = T.finish(say("Stopping heparin without starting an alternative anticoagulant", ["Do not stop heparin.", "Start argatroban 2 mcg/kg/min IV infusion.", "Do not stop heparin without an alternative."]), H, "HIT, stopping heparin, ok?").split("**Do now**")[1];
+  assert.doesNotMatch(t, /Do not stop heparin\./); assert.match(t, /argatroban/); assert.match(t, /without an alternative/);
+});
+test("a made-up drug or a made-up angle is dropped", () => {
+  const t = T.finish(say("Nimodipine 60 mg orally every 4 hours", ["Dextorfan 60 mg IV.", "Turn the head 45° left, then wait.", "Give nimodipine 60 mg orally."]), SAH, "ok?"); assert.doesNotMatch(t, /Dextorfan|45°/); assert.match(t, /Give nimodipine/);
+});
