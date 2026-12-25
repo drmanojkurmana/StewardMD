@@ -546,7 +546,7 @@
     var grid = (d.emergencies || []).filter(vis).map(function (e) {
       var k = [e.title, e.line, e.id, e.recognise].concat((e.drugs || []).map(function (x) { return x.name; }), e.steps.map(function (x) { return x.t; })).join(" ");
       return '<li data-k="' + esc(k) + '"><button type="button" class="tcl-em" data-act="tclem" data-t="' + esc(e.id) + '">' +
-        '<span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) + "</span><span class=\"tcl-em-tx\"><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></span><span class=\"tcl-em-chev\" aria-hidden=\"true\">›</span></button></li>";
+        '<span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) + "</span><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></button></li>";
     }).join("");
     var dt = d.dating ? '<section class="tcl-date" data-sec="1" aria-labelledby="tclDateH"><h2 class="sp-h2" id="tclDateH">' + s("dating") + "</h2>" +
       '<div class="tcl-date-b" data-k="dates lmp edd gestational age due date naegele"><label for="tclLmp">' + s("lmp") + "</label>" +
@@ -605,6 +605,8 @@
         '" placeholder="' + s("searchPh") + '" value="' + esc(C.q) + '"></div>' + (X.sos || "") +
       '<p class="tcl-none sp-mut" id="tclNone" role="status" hidden>' + s("noHits") + "</p>" + (X.drugQ || "") +
       (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") + (X.favs || "") +
+      // Behind the Emergency button, these cards show on the home only as search results; without the button they always show.
+      '<section data-sec="1"' + (X.sos ? ' data-find="1" hidden' : "") + ' aria-labelledby="tclEmH"><h2 class="sp-h2" id="tclEmH">' + s("emerg") + '</h2><ul class="tcl-grid">' + grid + "</ul></section>" +
       dt + boardRow + an + (X.trees || "") +
       (quick ? '<section data-sec="1" aria-labelledby="tclQrH"><h2 class="sp-h2" id="tclQrH">' + s("quick") + "</h2>" + quick + "</section>" : "") +
       (nav ? '<section data-sec="1" aria-labelledby="tclPrH"><h2 class="sp-h2" id="tclPrH">' + s("problems") + "</h2>" + nav + "</section>" : "") +
@@ -679,9 +681,9 @@
     if (lmp) lmp.addEventListener("change", function () { C.lmp = lmp.value; render("#tclLmp"); });
   }
   function filter() {
-    var el = I.root(), any = false;
+    var el = I.root(), any = false, blank = !String(C.q || "").trim();
     if (!el) return;
-    Array.prototype.forEach.call(el.querySelectorAll(".tcl [data-k]"), function (x) { x.hidden = !matches(C.q, x.getAttribute("data-k")); });
+    Array.prototype.forEach.call(el.querySelectorAll(".tcl [data-k]"), function (x) { x.hidden = !matches(C.q, x.getAttribute("data-k")) || (blank && !!x.closest("[data-find]")); });
     Array.prototype.forEach.call(el.querySelectorAll(".tcl [data-sec]"), function (sec) {
       var shown = Array.prototype.some.call(sec.querySelectorAll("[data-k]"), function (x) { return !x.hidden; });
       sec.hidden = !shown; if (shown) any = true;
