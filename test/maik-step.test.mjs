@@ -18,9 +18,10 @@ test("the quote is the page's own line, never the model's wording", () => {
   assert.match(T.finish(say("Do not use routine statins or magnesium IV", ["Treat fever."]), SAH, "ok?"), /Control glucose \(avoid hyperglycaemia and hypoglycaemia\)/);
   assert.doesNotMatch(T.finish(say("Give magnesium 4 g to every patient with haemorrhage", ["Treat fever today.", "Control glucose today."]), SAH, "ok?"), /4 g/);
 });
-test("the page the keyword search is sure of is always taken", () => {
-  const sims = ["a", "b", "c", "d"].map((id, i) => ({ id, s: [0.9 - i / 10, 0.8 - i / 10] }));
+test("the page the keyword search is sure of comes first, unless the meaning is far from it", () => {
+  const sims = ["a", "b", "c", "d", "e"].map((id, i) => ({ id, s: [0.9 - i / 50, 0.8 - i / 50] }));
   assert.ok(!T.pickPages(sims, {}, null).some((x) => x.f === "d")); assert.equal(T.pickPages(sims, {}, null, "d-india")[0].f, "d");
+  sims[4].s = [0.6, 0.5]; assert.ok(!T.pickPages(sims, {}, null, "e").some((x) => x.f === "e"));
 });
 test("prevention lines stay out of a treatment question", () => {
   const R = [{ k: "treatment", s: 0.9, t: "Doxycycline 100 mg twice daily for 7 days." }, { k: "prevention", s: 0.8, t: "For short, high-risk exposures: weekly doxycycline, started before and continued for 6 weeks after exposure." }];

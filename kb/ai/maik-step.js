@@ -4,7 +4,7 @@
  * for "Do now", because that is the wording the choice of line was tested with; the model is stopped before it gets there. */
 (function (root) {
   "use strict";
-  var LINES = 8, WARNINGS = 6, CHARS = 2200, PAGES = 3, BEST = 3, KNOWN = 0.04;
+  var LINES = 8, WARNINGS = 6, CHARS = 2200, PAGES = 3, BEST = 3, KNOWN = 0.04, FAR = 0.09;
   var NEG = /\b(?:do not|don'?t|avoid|never|must not|should not|no routine|not recommended|contra-?indicated|not (?:indicated|be used))\b/i;
   var SYSTEM = "You are MaiK, clinical decision support for doctors. The lines from the Knowledge Base are correct. Follow them even when the doctor's plan is different.";
   var ASK = "The doctor plans a step. Use the lines above to help.\nWrite exactly these two parts and nothing else:\n**Guide says:** copy the one line above that is about this exact step in this illness, word for word. If no line is about it, write \"no line about this step\".\n" +
@@ -31,15 +31,17 @@
     });
     return out;
   }
-  /** known: the page the keyword search is sure of, always taken. pageSim: page id to the similarity of its name and summary (maik-local's page index). fits(id) false: a page for another age group. */
+  /** known: the page the keyword search is sure of, taken first unless the meaning is far from it. pageSim: page id to the similarity of its name and summary (maik-local's page index). fits(id) false: a page for another age group. */
   function pickPages(sims, pageSim, fits, known) {
     var fam = {};
     sims.forEach(function (p) {
       if (fits && !fits(p.id)) return;
       var f = family(p.id), x = fam[f] || (fam[f] = { f: f, s: [], page: -1, ids: [] }); x.s = x.s.concat(p.s); x.ids.push(p); x.page = Math.max(x.page, pageSim[p.id] === undefined ? -1 : pageSim[p.id]);
     });
-    return Object.keys(fam).map(function (f) { var x = fam[f], t = x.s.slice().sort(function (a, b) { return b - a; }).slice(0, BEST); x.score = x.page + t.reduce(function (a, b) { return a + b; }, 0) / (t.length || 1) + (known && family(known) === f ? 1 : 0); return x; })
-      .sort(function (a, b) { return b.score - a.score; }).slice(0, PAGES);
+    var all = Object.keys(fam).map(function (f) { var x = fam[f], t = x.s.slice().sort(function (a, b) { return b - a; }).slice(0, BEST); x.score = x.page + t.reduce(function (a, b) { return a + b; }, 0) / (t.length || 1); return x; }), top = Math.max.apply(null, all.map(function (x) { return x.score; }));
+    // Mumps with azithromycin planned is not typhoid: a keyword page this far below the closest page was wrong 7 times and right never, in 176 plans (2026-12-25).
+    all.forEach(function (x) { x.sure = !!known && family(known) === x.f && top - x.score <= FAR; });
+    return all.sort(function (a, b) { return b.sure - a.sure || b.score - a.score; }).slice(0, PAGES);
   }
   var PREVENT = /\b(?:chemo)?prophyla\w*|\bpreventive\b/i;
   /** The line that gives a dose of the drug in the plan. Five warnings had crowded it out: "giving dantrolene 2.5 mg/kg, ok?" was answered without its dose. */
@@ -60,9 +62,9 @@
   function evidence(qv, pageSim, fits, known, q) {
     return load().then(function (V) {
       if (!V || !qv || qv.length < V.d) return [];
-      return Promise.all([].concat.apply([], pickPages(lineSims(V, qv), pageSim || {}, fits, known).map(function (x, n) { return x.ids.map(function (p) { p.top = !n; return p; }); })).map(function (p) {
+      return Promise.all([].concat.apply([], pickPages(lineSims(V, qv), pageSim || {}, fits, known).map(function (x, n) { return x.ids.map(function (p) { p.top = !n; p.sure = x.sure; return p; }); })).map(function (p) {
         return fetch("/kb/clinical-protocols/" + p.id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-          var i = 0, out = []; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { out.push({ id: p.id, title: String(d.title).split(/[:(]/)[0].trim(), k: s.kind, t: String(t), s: p.s[i++] + (known && family(known) === family(p.id) ? KNOWN : 0), top: p.top }); }); });
+          var i = 0, out = []; ((d && d.sections) || []).forEach(function (s) { (s.items || []).forEach(function (t) { out.push({ id: p.id, title: String(d.title).split(/[:(]/)[0].trim(), k: s.kind, t: String(t), s: p.s[i++] + (p.sure ? KNOWN : 0), top: p.top }); }); });
           return i === p.s.length ? out : [];   // the page changed after the index was built
         });
       })).then(function (all) { return pickLines([].concat.apply([], all), q); });
