@@ -36,8 +36,8 @@ test('no home-screen polish block added', () => {
 });
 
 test('cache tokens bumped for sheets only', () => {
-  assert.match(index, /home\.js\?v=[^"]*-sheetui3"/);
-  assert.match(sw, /-sheetui3"/);
+  assert.match(index, /home\.js\?v=[^"]*-sheetui3(?:-[^"]*)?"/);
+  assert.match(sw, /-sheetui3(?:-[^"]*)?"/);
 });
 
 

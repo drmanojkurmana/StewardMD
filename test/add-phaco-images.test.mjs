@@ -6,11 +6,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import { writeIndex, buildTopics } from "../tools/build-image-library.mjs";
 
 const require = createRequire(import.meta.url);
 const PURE = require("../image-library.js");
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 
 const plates = read("kb/imglib/owner-plates.json");
@@ -18,7 +19,7 @@ assert.equal(plates.items.length, 2, "two owner plates");
 assert.equal(plates.licence, "StewardMD original");
 for (const m of plates.items) {
   assert.equal(m.system, "Ophthalmology");
-  assert.ok(fs.existsSync(path.join(root, m.file)), "bundled file ships: " + m.file);
+  assert.ok(/^data:image\/webp;base64,/.test(String(m.data || "")), "plate pixels ship inlined as a data URI: " + m.file);
   assert.ok(m.tags.includes("phacoemulsification") && m.tags.includes("cataract surgery"), "tags");
 }
 

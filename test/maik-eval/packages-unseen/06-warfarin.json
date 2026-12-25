@@ -1,0 +1,44 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "inr warfarin bleeding",
+   "nearest": null
+  },
+  "question": "INR 9 on warfarin, no bleeding, what to do",
+  "protocol": {
+   "id": "high-inr-without-bleeding",
+   "title": "High INR on warfarin without bleeding",
+   "summary": "For adults on warfarin with a high INR and no bleeding. INR above 5: withhold 1 to 2 doses, lower the maintenance dose and find the cause. INR above 8: also give oral vitamin K 1 to 5 mg. With a mechanical heart valve, discuss vitamin K with cardiology or haematology first. Any bleeding needs the bleeding protocol instead (BCSH 2011, ACC/AHA 2020).",
+   "lines": [
+    "Phytomenadione (vitamin K1), oral: 1 to 5 mg once for INR above 8 without bleeding. Not routine for INR 5 to 8. Discuss first if there is a mechanical heart valve.",
+    "INR above 5: withhold 1 to 2 doses of warfarin, then restart at a lower maintenance dose.",
+    "INR above 8: stop warfarin and give oral vitamin K 1 to 5 mg once (UK). US guidance (ACCP) starts vitamin K above 10.",
+    "Mechanical heart valve: the benefit of adding oral vitamin K for INR above 5 is uncertain. Discuss with cardiology or haematology before giving it.",
+    "After oral vitamin K for INR above 8, repeat the INR at 24 hours. Repeat the vitamin K if the INR is still high.",
+    "Restart warfarin when the INR is below 5, at a lower dose, and arrange an early repeat INR."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

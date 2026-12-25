@@ -11,7 +11,9 @@
       "Common ototoxic drug list (aminoglycosides, cisplatin, loop diuretics, salicylates, quinine)"
     ]
   },
-  "competencies": [],
+  "competencies": [
+    "EN4.14"
+  ],
   "title": {
     "en": "Sensorineural hearing loss",
     "hi": "संवेदी-तंत्रिकीय बहरापन (SNHL)"
@@ -23,32 +25,44 @@
   "see": {
     "img": "learn/media/en3-sensorineural-loss.webp",
     "w": 960,
-    "h": 717,
+    "h": 720,
     "alt": {
-      "en": "Cross-section of the organ of Corti showing the basilar membrane, inner and outer hair cells under the tectorial membrane, and an inset of bent stereocilia admitting potassium ions.",
-      "hi": "ऑर्गन ऑफ़ कॉर्टी का चित्र जिसमें बेसिलर मेम्ब्रेन, टेक्टोरियल मेम्ब्रेन के नीचे इनर और आउटर हेयर सेल्स, और मुड़े स्टीरियोसीलिया में पोटेशियम प्रवेश का इनसेट है।"
+      "en": "Cross-section of a damaged organ of Corti. The inner hair cell is still there with its hairs. Most outer hair cells are gone and flat scar cells fill the gap; the one that remains is shrunken with broken hairs. The nerve endings below the gap are thin.",
+      "hi": "क्षतिग्रस्त ऑर्गन ऑफ़ कॉर्टी का कटा दृश्य। भीतरी हेयर सेल अपने रोमों के साथ बची है। ज़्यादातर बाहरी हेयर सेल नष्ट हो चुकी हैं और उनकी जगह चपटी स्कार कोशिकाएँ हैं; बची हुई एक सेल सिकुड़ी है और उसके रोम टूटे हैं। नीचे के नस के सिरे पतले हैं।"
     },
     "caption": {
-      "en": "Organ of Corti: outer hair cells are most vulnerable to noise, ageing and ototoxic drugs.",
-      "hi": "ऑर्गन ऑफ़ कॉर्टी: शोर, बढ़ती उम्र और ओटोटॉक्सिक दवाओं से सबसे पहले आउटर हेयर सेल्स खराब होती हैं।"
+      "en": "Organ of Corti after noise or ototoxic damage: outer hair cells go first, and they do not grow back.",
+      "hi": "शोर या ओटोटॉक्सिक दवा से क्षति के बाद ऑर्गन ऑफ़ कॉर्टी: बाहरी हेयर सेल पहले नष्ट होती हैं और फिर नहीं उगतीं।"
     },
     "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.42,
-        "y": 0.25,
+        "x": 0.63,
+        "y": 0.5,
         "label": {
-          "en": "Tectorial membrane",
-          "hi": "टेक्टोरियल मेम्ब्रेन"
+          "en": "Damaged outer hair cell",
+          "hi": "क्षतिग्रस्त बाहरी हेयर सेल"
         },
         "note": {
-          "en": "Shearing motion against the hair-cell stereocilia during sound vibration triggers mechanotransduction.",
-          "hi": "ध्वनि के कंपन में इसके घर्षण से हेयर सेल्स के स्टीरियोसीलिया मुड़ते हैं और ध्वनि संकेत बनता है।"
+          "en": "Shrunken, with broken, splayed stereocilia. Outer hair cells amplify soft sounds and produce otoacoustic emissions, so emissions disappear early.",
+          "hi": "सिकुड़ी हुई, टूटे और बिखरे स्टीरियोसिलिया के साथ। बाहरी हेयर सेल धीमी आवाज़ बढ़ाती हैं और ओटोअकूस्टिक एमिशन बनाती हैं, इसलिए एमिशन जल्दी गायब होते हैं।"
         }
       },
       {
-        "x": 0.29,
-        "y": 0.52,
+        "x": 0.54,
+        "y": 0.62,
+        "label": {
+          "en": "Scar where cells were lost",
+          "hi": "नष्ट कोशिकाओं की जगह स्कार"
+        },
+        "note": {
+          "en": "Supporting cells close the gap. Human hair cells do not regrow, so the loss is permanent.",
+          "hi": "सहायक कोशिकाएँ ख़ाली जगह भर देती हैं। मनुष्य की हेयर सेल दोबारा नहीं उगतीं, इसलिए कमी स्थायी है।"
+        }
+      },
+      {
+        "x": 0.245,
+        "y": 0.55,
         "label": {
           "en": "Inner hair cell",
           "hi": "इनर हेयर सेल"
@@ -59,20 +73,20 @@
         }
       },
       {
-        "x": 0.52,
-        "y": 0.54,
+        "x": 0.37,
+        "y": 0.29,
         "label": {
-          "en": "Outer hair cells",
-          "hi": "आउटर हेयर सेल्स"
+          "en": "Tectorial membrane",
+          "hi": "टेक्टोरियल मेम्ब्रेन"
         },
         "note": {
-          "en": "Cochlear amplifier that boosts soft sounds and generates otoacoustic emissions (OAEs). Damaged first by noise and aminoglycosides.",
-          "hi": "ये हल्की आवाज़ को बढ़ाती हैं और ओटोएकाउस्टिक एमिशन (OAE) बनाती हैं। शोर और अमिनोग्लाइकोसाइड सबसे पहले इन्हें नुकसान पहुँचाते हैं।"
+          "en": "Shearing motion against the hair-cell stereocilia during sound vibration triggers mechanotransduction.",
+          "hi": "ध्वनि के कंपन में इसके घर्षण से हेयर सेल्स के स्टीरियोसीलिया मुड़ते हैं और ध्वनि संकेत बनता है।"
         }
       },
       {
-        "x": 0.44,
-        "y": 0.68,
+        "x": 0.45,
+        "y": 0.73,
         "label": {
           "en": "Basilar membrane",
           "hi": "बेसिलर मेम्ब्रेन"
@@ -80,18 +94,6 @@
         "note": {
           "en": "Tonotopically tuned: high frequencies peak near the stiff base, low frequencies near the flexible apex.",
           "hi": "आवृत्ति अनुसार बँटी झिल्ली: ऊँची आवृत्तियाँ आधार (base) पर और नीची आवृत्तियाँ शीर्ष (apex) पर महसूस होती हैं।"
-        }
-      },
-      {
-        "x": 0.8,
-        "y": 0.28,
-        "label": {
-          "en": "Stereocilia potassium influx",
-          "hi": "स्टीरियोसीलिया में पोटेशियम प्रवेश"
-        },
-        "note": {
-          "en": "Tip-link tension opens potassium channels from endolymph into the hair cell, depolarising it to trigger auditory nerve firing.",
-          "hi": "टिप-लिंक खिंचने से एंडोलिम्फ़ से पोटेशियम कोशिका में जाता है, जिससे तंत्रिका में विद्युत संकेत उत्पन्न होता है।"
         }
       }
     ]

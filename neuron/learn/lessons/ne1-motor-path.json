@@ -1,0 +1,166 @@
+{
+ "id": "ne1-motor-path",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Brisk jerk and upgoing toe: upper. Lost jerk and wasting: lower. Floppy on day one can be either."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "The motor path: brisk or lost",
+  "hi": "Motor रास्ता: तेज़ या गायब"
+ },
+ "idea": {
+  "en": "Two nerve cells move a muscle. Break the first and jerks turn brisk. Break the second and they vanish.",
+  "hi": "दो nerve cell मिलकर मांसपेशी चलाते हैं। पहला टूटे तो jerk तेज़ होते हैं। दूसरा टूटे तो गायब।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-motor-path.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Axial section of the brain with a red lesion in the left internal capsule.",
+   "hi": "दिमाग का काट, बाएँ internal capsule में लाल लीज़न।"
+  },
+  "caption": {
+   "en": "The capsule: every motor fibre for the other side passes through this narrow strip.",
+   "hi": "Capsule: दूसरी ओर के सारे motor fibres इस पतली पट्टी से गुज़रते हैं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.62,
+    "y": 0.56,
+    "label": {
+     "en": "Internal capsule",
+     "hi": "Internal capsule"
+    },
+    "note": {
+     "en": "Face, arm and leg fibres lie side by side. A small lesion here weakens the whole opposite side.",
+     "hi": "चेहरे, हाथ और पैर के fibres साथ-साथ हैं। यहाँ छोटा लीज़न पूरी उल्टी ओर कमज़ोर कर देता है।"
+    }
+   },
+   {
+    "x": 0.56,
+    "y": 0.57,
+    "label": {
+     "en": "Thalamus",
+     "hi": "Thalamus"
+    },
+    "note": {
+     "en": "The next door neighbour. It carries feeling, not power.",
+     "hi": "पड़ोसी। यह संवेदना ले जाता है, ताकत नहीं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "The upper motor neuron runs from the cortex to the cord. It crosses in the lower medulla. The lower motor neuron runs from the cord to the muscle, on the same side.",
+    "hi": "Upper motor neuron cortex से cord तक जाता है और निचले medulla में पार करता है। Lower motor neuron cord से मांसपेशी तक उसी ओर जाता है।"
+   },
+   {
+    "en": "An upper lesion takes the brake off the reflex. After some days the limb is stiff, jerks are brisk and the big toe goes up.",
+    "hi": "ऊपरी लीज़न reflex का ब्रेक हटा देता है। कुछ दिनों बाद अंग अकड़ता है, jerk तेज़ होते हैं और पैर का अँगूठा ऊपर जाता है।"
+   },
+   {
+    "en": "In the first hours the same limb is floppy and the jerks are weak. The big toe may already go up. So always ask when it began.",
+    "hi": "पहले घंटों में वही अंग ढीला और jerk कमज़ोर होते हैं। अँगूठा पहले ही ऊपर जा सकता है। इसलिए हमेशा पूछें कि कब शुरू हुआ।"
+   },
+   {
+    "en": "A lower lesion breaks the reflex loop itself. The jerk is lost, the muscle wastes, and only that root or nerve is weak.",
+    "hi": "निचला लीज़न reflex का घेरा ही तोड़ देता है। Jerk गायब, मांसपेशी सूखती है, और केवल वही root या nerve कमज़ोर होती है।"
+   }
+  ],
+  "analogy": {
+   "en": "The upper neuron is the driver and the lower neuron is the axle. With no driver the car jerks about. With a broken axle it does not move.",
+   "hi": "ऊपरी neuron ड्राइवर है और निचला धुरी। ड्राइवर न हो तो गाड़ी झटके लेती है। धुरी टूटे तो चलती ही नहीं।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Floppy does not mean lower motor neuron on day one.",
+   "hi": "पहले दिन ढीला होने का मतलब lower motor neuron नहीं है।"
+  },
+  {
+   "en": "Upper lesions hit the arm straighteners and the leg benders most. That gives the bent arm and straight leg.",
+   "hi": "ऊपरी लीज़न हाथ सीधा करने वाली और पैर मोड़ने वाली मांसपेशियों पर सबसे ज़्यादा असर करते हैं। इससे मुड़ा हाथ और सीधा पैर बनता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Cut the left capsule and switch between First hours and Weeks later. Watch the reflexes.",
+   "hi": "बायाँ capsule काटें और पहले घंटे तथा हफ़्तों बाद के बीच बदलें। Reflex देखें।"
+  }
+ ],
+ "remember": {
+  "en": "Brisk jerk and upgoing toe: upper. Lost jerk and wasting: lower. Floppy on day one can be either.",
+  "hi": "तेज़ jerk और ऊपर जाता अँगूठा: ऊपरी। गायब jerk और सूखना: निचला। पहले दिन ढीलापन दोनों में हो सकता है।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Two hours after a capsular stroke, what is the tone in the weak limbs?",
+    "hi": "Capsule के स्ट्रोक के दो घंटे बाद कमज़ोर अंगों का टोन कैसा होगा?"
+   },
+   "o": [
+    {
+     "en": "High",
+     "hi": "ज़्यादा"
+    },
+    {
+     "en": "Low",
+     "hi": "कम"
+    },
+    {
+     "en": "It must be normal",
+     "hi": "सामान्य ही होगा"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The limbs are floppy at first. Stiffness builds over days to weeks.",
+    "hi": "शुरू में अंग ढीले होते हैं। अकड़न दिनों से हफ़्तों में बनती है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which sign points to a lower motor neuron lesion?",
+    "hi": "कौन सा संकेत lower motor neuron का है?"
+   },
+   "o": [
+    {
+     "en": "Upgoing big toe",
+     "hi": "ऊपर जाता अँगूठा"
+    },
+    {
+     "en": "Brisk knee jerk",
+     "hi": "तेज़ घुटने का jerk"
+    },
+    {
+     "en": "A lost jerk with wasting",
+     "hi": "सूखने के साथ गायब jerk"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "The reflex loop runs through the lower neuron, so breaking it stops the jerk.",
+    "hi": "Reflex का घेरा निचले neuron से होकर जाता है, इसलिए उसके टूटने पर jerk रुक जाता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Neuroanatomy, Upper Motor Neuron Signs. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK541082/",
+  "Neuroanatomy, Internal Capsule. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK542181/",
+  "Lacunar Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK563216/"
+ ]
+}

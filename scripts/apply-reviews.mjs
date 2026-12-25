@@ -51,6 +51,7 @@ export const KINDS = {
   tokos: { dir: "tokos", build: null, label: "Tokós" },
   narke: { dir: "narke", build: null, label: "Narkē" },
   otos: { dir: "otos", build: null, label: "Otós" },
+  neuron: { dir: "neuron", build: null, label: "Neûron" },
 };
 // Tokós text blocks: review-desk id -> the top-level key of tokos/rationale.json that holds its review.
 export const TOKOS_TEXT = { rationale: "review", checklist: "reviewChecklist", calipers: "reviewCalipers" };
@@ -70,6 +71,7 @@ export function tokosTarget(id, root, read, exists, host = "tokos") {
   if (H === "tokos" && id === "sim-labour") return { files: [{ file: join(root, "tokos-models/drill-labour.js"), how: "js" }] };
   if (/^(tool|explorer)-[a-z0-9-]+$/.test(id)) return { files: [{ file: join(root, HM, id + ".js"), how: "js" }] };
   if (H === "otos" && /^lab-(hearing|vertigo|ear|scope)$/.test(id)) return exists(join(root, "otos-models", id.slice(4) + ".js")) ? { files: [] } : null; // ledger only
+  if (H === "neuron" && /^lab-(lesion|stroke|eeg|nerve)$/.test(id)) return exists(join(root, "neuron-models", id.slice(4) + ".js")) ? { files: [] } : null; // ledger only
   if (H === "narke" && /^clinic-(capno|monitor)$/.test(id)) return exists(join(root, "narke-models/signals.js")) ? { files: [] } : null; // ledger only
   if (H === "tokos" && /^clinic-(em-[a-z0-9-]+|ref-[a-z0-9-]+|antenatal|nav)$/.test(id)) { // Clinic tab cards: ledger only, when the card exists
     const f = "tokos/clinic.json";
@@ -122,7 +124,7 @@ export function validateExport(x) {
   if (!Array.isArray(x.decisions) || !x.decisions.length) e.push("export: no decisions");
   else x.decisions.forEach((d, i) => {
     const w = `decisions[${i}]`;
-    if (!d || !KINDS[d.kind]) e.push(`${w}: kind must be protocol, kit, consent, tokos, narke or otos`);
+    if (!d || !KINDS[d.kind]) e.push(`${w}: kind must be protocol, kit, consent, tokos, narke, otos or neuron`);
     if (!d || !ID_RE.test(d.id || "")) e.push(`${w}: id must be kebab-case`);
     if (!d || DECISIONS.indexOf(d.decision) < 0) e.push(`${w}: decision must be ${DECISIONS.join(", ")}`);
     if (d && d.decision !== "approve" && !(typeof d.comment === "string" && d.comment.trim())) e.push(`${w}: ${d.decision} needs a comment`);
@@ -201,7 +203,7 @@ export function plan(x, { root = ROOT, includeMinor = false, read = (f) => readF
   const get = (f) => (texts[f] != null ? texts[f] : (texts[f] = read(f)));   // several decisions can touch one file
   x.decisions.forEach((d) => {
     const tc = d.kind === "tokos" && /^case-(\d+)$/.exec(d.id), tk = d.kind === "tokos" && TOKOS_TEXT[d.id];
-    if (d.kind === "narke" || d.kind === "otos" || (d.kind === "tokos" && !tc && !tk)) return planTokos(d);
+    if (d.kind === "narke" || d.kind === "otos" || d.kind === "neuron" || (d.kind === "tokos" && !tc && !tk)) return planTokos(d);
     const file = d.kind !== "tokos" ? join(root, KINDS[d.kind].dir, d.id + ".json")
       : tc ? join(root, "tokos/decks/ctg.json") : tk ? join(root, "tokos/rationale.json") : null;
     if (!file || !exists(file)) { skipped.push({ ...d, why: "no such " + d.kind + " item in this repo" }); return; }
@@ -260,6 +262,11 @@ export function feedbackMarkdown(x, p, today) {
 
 /** The cache-token bump a Tokós approval needs (models and data load at the loader's ?v= token), or "". */
 export function tokosBump(kinds, root = ROOT) {
+  const isNeuron = (k) => k === "neuron" || / --host neuron$/.test(k);
+  if (kinds.some(isNeuron)) {
+    const n = +(/var V = "nrn(\d+)/.exec(readFileSync(join(root, "neuron-loader.js"), "utf8")) || [])[1];
+    return `Neûron content changed: bump the cache token nrn${n || "N"} -> nrn${n + 1 || "N+1"} in neuron-loader.js (var V) and in index.html (/neuron-loader.js?v=). ` + tokosBump(kinds.filter((k) => !isNeuron(k)), root);
+  }
   const isOtos = (k) => k === "otos" || / --host otos$/.test(k);
   if (kinds.some(isOtos)) {
     const n = /var V = "(oto)(\d+)/.exec(readFileSync(join(root, "otos-loader.js"), "utf8")) || [];

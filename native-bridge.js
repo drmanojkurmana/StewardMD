@@ -166,7 +166,7 @@
     try { if (localStorage.getItem("smd_rust_pdf_make") === "0") return null; } catch (e) {}
     if (typeof WebAssembly === "undefined") return null;
     var p1 = window.SMD_PDFMAKE ? Promise.resolve() : loadScript("/smd-pdf.js?v=sp2");
-    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph3");
+    var p2 = window.SMD_PDF_HTML ? Promise.resolve() : loadScript("/smd-pdf-html.js?v=sph4");
     return Promise.all([p1, p2]);
   }
   function rustPdfFromHtml(html, title) {
@@ -209,7 +209,8 @@
       host.innerHTML = style + '<div class="smd-pdf-container" style="padding:16px 20px;box-sizing:border-box;width:794px;background:#fff">' + bodyInner + "</div>";
       document.body.appendChild(host);
 
-      var pdf = new JS({ unit: "pt", format: "a4" });
+      var pdfFmt = (window.SMD_PDF_HTML && window.SMD_PDF_HTML._pageFormat) ? window.SMD_PDF_HTML._pageFormat(s) : "a4";
+      var pdf = new JS({ unit: "pt", format: pdfFmt });
       var pw = pdf.internal.pageSize.getWidth();
       var ph = pdf.internal.pageSize.getHeight();
       var pageCount = 0;
@@ -1057,6 +1058,17 @@
   function capHttp() {
     return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp) || window.CapacitorHttp || null;
   }
+  /* CapacitorHttp returns a binary body (responseType arraybuffer|blob) as base64. */
+  function base64ToBytes(b64) {
+    var bin = atob(String(b64 || "")), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToBase64(u8) {
+    var s = "";
+    for (var i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+    return btoa(s);
+  }
   function headersToObj(h) {
     var o = {};
     try {
@@ -1096,6 +1108,10 @@
     var data = init.body;
     // CapacitorHttp wants string or JSON object on iOS; hand JSON bodies as objects so it encodes them.
     if (typeof data === "string" && /json/i.test(ct)) { try { data = JSON.parse(data); } catch (e) {} }
+    /* Binary responses (a PDF, an image): ask CapacitorHttp for arraybuffer/blob so the bytes come
+     * back base64. The default "text" would UTF-8 decode a PDF and corrupt it. */
+    var rtype = String(init.responseType || "");
+    var binary = (rtype === "arraybuffer" || rtype === "blob");
     var reqOpts = {
       url: url, method: (init.method || "GET").toUpperCase(),
       headers: headers, data: data, connectTimeout: 30000,
@@ -1104,6 +1120,7 @@
         return rt > 0 ? Math.min(rt, 180000) : 30000;
       }())
     };
+    if (binary) reqOpts.responseType = rtype;
     /* NETWORK RECOVERY AFTER SLEEP.
      *
      * Measured on a Pixel 9, 2026-08-26: after the phone slept, EVERY CapacitorHttp request failed
@@ -1128,20 +1145,28 @@
           // Shape the web response like a CapacitorHttp one so the mapper below is untouched.
           return web(url, { method: reqOpts.method, headers: headers, body: init.body })
             .then(function (wr) {
-              return wr.text().then(function (t) {
-                var wh = {}; try { wr.headers.forEach(function (v, k) { wh[k] = v; }); } catch (e) {}
-                return { status: wr.status, data: t, headers: wh };
-              });
+              var wh = {}; try { wr.headers.forEach(function (v, k) { wh[k] = v; }); } catch (e) {}
+              if (binary) {
+                return wr.arrayBuffer().then(function (ab) {
+                  return { status: wr.status, data: bytesToBase64(new Uint8Array(ab)), headers: wh };
+                });
+              }
+              return wr.text().then(function (t) { return { status: wr.status, data: t, headers: wh }; });
             })
             .catch(function () { throw netLostError(); });
         });
       });
     }).then(function (res) {
       var body = res && res.data;
-      if (body != null && typeof body !== "string") { try { body = JSON.stringify(body); } catch (e) { body = String(body); } }
-      var rh = headersToObj(res && res.headers), hasCT = false;
-      for (var kk in rh) if (kk.toLowerCase() === "content-type") hasCT = true;
+      var rh = headersToObj(res && res.headers), hasCT = false, ctVal = "";
+      for (var kk in rh) if (kk.toLowerCase() === "content-type") { hasCT = true; ctVal = String(rh[kk] || "").toLowerCase(); }
       if (!hasCT) rh["Content-Type"] = (res && typeof res.data === "object") ? "application/json" : "text/plain";
+      /* base64 -> bytes, so the caller's res.arrayBuffer()/res.blob() is the file itself. A text-ish
+       * body (an HTML/plain error page, which is not base64 and would decode to junk) stays text. */
+      if (binary && typeof body === "string" && !/json|text\/|html|xml/.test(ctVal)) {
+        try { return new Response(base64ToBytes(body), { status: (res && res.status) || 0, headers: rh }); } catch (e) {}
+      }
+      if (body != null && typeof body !== "string") { try { body = JSON.stringify(body); } catch (e) { body = String(body); } }
       return new Response(body == null ? "" : body, { status: (res && res.status) || 0, headers: rh });
     });
   }

@@ -87,6 +87,32 @@ export function tierModel(env, tier, now) {
   return base;
 }
 
+/* ---------- cite2 writer (Job U point 1) ----------
+ * Blind grading: deepseek:v4.1@flash-1214 with reasoning "low" made half the unsafe errors of
+ * deepseek:v4@flash with "none", and finished faster. Under cite2 the MEDIUM (Balanced) tier
+ * therefore writes with that model at reasoning "low"; HIGH keeps its model and also gets
+ * reasoning "low"; LOW keeps its model and its reasoning entirely.
+ * Env overrides: MAIK_CITE2_WRITER (model id for the medium writer; "0" = the present tier
+ * model) and MAIK_CITE2_REASONING ("none"|"low"|"medium"). A reasoning value outside that list
+ * is refused here and the caller stays on the present path (null). The +2,500-token budget for
+ * hidden thinking is applied in _runware.js chatBody (thinking:true); callers pass
+ * reasoning/thinking through and never bump maxTokens themselves for it. */
+export const CITE2_WRITER_MODEL = RUNWARE_DEEPSEEK_MODEL;   // deepseek:v4.1@flash-1214
+export const CITE2_REASONING_VALUES = ["none", "low", "medium"];
+export function cite2Writer(env, tier, cite2On, now) {
+  if (!cite2On) return null;
+  const t = normalizeEffort(tier) || "medium";
+  if (t === "low") return null;
+  const rawReasoning = String((env && env.MAIK_CITE2_REASONING) || "").trim().toLowerCase();
+  if (rawReasoning && CITE2_REASONING_VALUES.indexOf(rawReasoning) < 0) return null;
+  const reasoning = rawReasoning || "low";
+  const present = tierModel(env, t, now);
+  const rawWriter = String((env && env.MAIK_CITE2_WRITER) || "").trim();
+  let model = present;
+  if (t === "medium") model = rawWriter === "0" ? present : (rawWriter || CITE2_WRITER_MODEL);
+  return { model, reasoning, presentModel: present, tier: t };
+}
+
 // Paying subscribers only (never free, guest, unverified, launch-promo, or 7-day verified/phone free-week).
 export function isPayingSubscriber(env, claims, entitlement, now) {
   const t = now || Date.now();

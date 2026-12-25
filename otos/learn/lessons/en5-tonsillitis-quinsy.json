@@ -12,7 +12,7 @@
       "Post-tonsillectomy haemorrhage timing (primary <24 h, secondary days 5 to 10) matches surgx/protocols/ent-post-tonsillectomy-haemorrhage.json"
     ]
   },
-  "competencies": [],
+  "competencies": ["EN1.2", "EN4.38", "EN4.39"],
   "title": {
     "en": "Acute tonsillitis, quinsy and tonsillectomy",
     "hi": "एक्यूट टॉन्सिलाइटिस, क्विंसी और टॉन्सिलेक्टॉमी"
@@ -24,51 +24,63 @@
   "see": {
     "img": "learn/media/en5-tonsillitis-quinsy.webp",
     "w": 960,
-    "h": 717,
+    "h": 720,
     "alt": {
-      "en": "Clinical oral view of a left peritonsillar abscess (quinsy) showing a tense bulging congested left soft palate, contralateral deviation of the oedematous uvula toward the right side, and inferior-medial displacement of the left palatine tonsil. A text box on the upper left summarises classic features and management.",
-      "hi": "बाएँ पेरीटॉन्सिलर एब्सेस (quinsy) का क्लिनिकल दृश्य जिसमें बायाँ नरम तालु सूजकर फूला है, सूजा हुआ युवला विपरीत (दाईं) ओर खिसका है, और बायाँ पैलेटाइन टॉन्सिल नीचे-भीतर धकेला गया है। ऊपर बाईं ओर के बॉक्स में प्रमुख लक्षण और उपचार लिखे हैं।"
+      "en": "Clean clinical oral view of a left peritonsillar abscess (quinsy). The patient's left soft palate on the viewer's right is red, shiny and bulging, the swollen uvula is pushed toward the viewer's left, the left tonsil is displaced downward and inward, and the right tonsil on the viewer's left is normal in size.",
+      "hi": "बाएँ पेरीटॉन्सिलर एब्सेस (quinsy) का साफ़ क्लिनिकल मुँह दृश्य। दर्शक के दाईं ओर मरीज़ का बायाँ नरम तालु (soft palate) लाल, चमकीला और फूला हुआ है, सूजा हुआ युवला (uvula) दर्शक के बाईं ओर खिसका है, बायाँ टॉन्सिल नीचे व भीतर धकेला गया है, और दर्शक के बाईं ओर दायाँ टॉन्सिल सामान्य आकार का है।"
     },
     "caption": {
-      "en": "Left peritonsillar abscess (quinsy): bulging congested soft palate, contralateral deviation of the oedematous uvula and inferior-medial displacement of the tonsil.",
-      "hi": "बायाँ पेरीटॉन्सिलर एब्सेस (quinsy): फूला हुआ लाल नरम तालु, सूजे युवला का विपरीत ओर खिसकना और टॉन्सिल का नीचे-भीतर विस्थापन।"
+      "en": "Left peritonsillar abscess (quinsy): tense bulging red left soft palate, uvula pushed to the opposite side and left tonsil displaced downward and inward.",
+      "hi": "बायाँ पेरीटॉन्सिलर एब्सेस (quinsy): तना हुआ लाल फूला बायाँ नरम तालु, विपरीत ओर खिसका युवला और नीचे-भीतर धकेला गया बायाँ टॉन्सिल।"
     },
     "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.65,
-        "y": 0.27,
+        "x": 0.59,
+        "y": 0.48,
         "label": {
-          "en": "Bulging soft palate",
-          "hi": "फूला हुआ नरम तालु"
+          "en": "Bulging left soft palate",
+          "hi": "फूला बायाँ नरम तालु (soft palate)"
         },
         "note": {
-          "en": "Tense unilateral swelling superior and lateral to the tonsil marks the pus pocket between capsule and constrictor muscle.",
-          "hi": "टॉन्सिल के ऊपर और बाहर की एकतरफ़ा कड़ी सूजन मवाद के जमाव को दिखाती है।"
+          "en": "Tense red unilateral swelling above and lateral to the tonsil marks pus trapped between the capsule and constrictor muscle.",
+          "hi": "टॉन्सिल के ऊपर और बाहर की तनी हुई लाल एकतरफ़ा सूजन कैप्सूल और पेशी के बीच मवाद दिखाती है।"
         }
       },
       {
-        "x": 0.52,
-        "y": 0.44,
+        "x": 0.46,
+        "y": 0.53,
         "label": {
-          "en": "Deviated oedematous uvula",
-          "hi": "खिसका हुआ सूजा युवला"
+          "en": "Deviated uvula",
+          "hi": "खिसका हुआ युवला (uvula)"
         },
         "note": {
-          "en": "Pushed away from the abscess toward the healthy right side, a classic bedside clue separating quinsy from simple tonsillitis.",
-          "hi": "फोड़े से दूर स्वस्थ दाईं ओर धकेला हुआ युवला quinsy की मुख्य पहचान है।"
+          "en": "Pushed toward the healthy right side (viewer's left), separating quinsy from symmetric tonsillitis.",
+          "hi": "स्वस्थ दाईं ओर (दर्शक के बाएँ) धकेला गया युवला quinsy को साधारण टॉन्सिलाइटिस से अलग करता है।"
         }
       },
       {
-        "x": 0.64,
-        "y": 0.58,
+        "x": 0.59,
+        "y": 0.61,
         "label": {
-          "en": "Displaced palatine tonsil",
-          "hi": "विस्थापित पैलेटाइन टॉन्सिल"
+          "en": "Displaced left tonsil",
+          "hi": "विस्थापित बायाँ टॉन्सिल (palatine tonsil)"
         },
         "note": {
-          "en": "Forced inferiorly and medially by the abscess behind its capsule. Drain via the superomedial pole with IV antibiotics.",
-          "hi": "पीछे जमा मवाद से नीचे-भीतर धकेला गया टॉन्सिल। IV एंटीबायोटिक के साथ ऊपरी-भीतरी ध्रुव से ड्रेनेज करें।"
+          "en": "Forced downward and inward by the abscess behind its capsule; drainage targets the bulging superomedial palate.",
+          "hi": "पीछे जमा मवाद से नीचे और भीतर धकेला गया टॉन्सिल; ड्रेनेज फूले हुए ऊपरी-भीतरी तालु से करते हैं।"
+        }
+      },
+      {
+        "x": 0.38,
+        "y": 0.56,
+        "label": {
+          "en": "Normal right tonsil",
+          "hi": "सामान्य दायाँ टॉन्सिल"
+        },
+        "note": {
+          "en": "Small right tonsil beneath a flat soft palate shows the sharp asymmetry characteristic of quinsy.",
+          "hi": "चपटे नरम तालु के नीचे छोटा दायाँ टॉन्सिल quinsy की स्पष्ट असमानता दिखाता है।"
         }
       }
     ]

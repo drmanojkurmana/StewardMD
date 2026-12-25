@@ -11,7 +11,7 @@
       "MRI IAC mandatory to exclude vestibular schwannoma (1 to 4% present as SSNHL)"
     ]
   },
-  "competencies": [],
+  "competencies": ["EN4.14"],
   "title": {
     "en": "Sudden sensorineural hearing loss",
     "hi": "अचानक संवेदी-तंत्रिकीय बहरापन (SSNHL)"
@@ -21,57 +21,58 @@
     "hi": "[[en3-ssnhl]] एक ENT आपातकाल है जो अक्सर साधारण 'कान बंद' जैसा लगता है। तुरंत ओटोस्कोपी और 512 Hz ट्यूनिंग फ़ॉर्क जाँच करें, AICA स्ट्रोक खारिज करें, जल्दी कॉर्टिकॉस्टेरॉइड शुरू करें (14 दिन के भीतर, सर्वोत्तम 72 घंटे में) और हमेशा MRI IAC कराएँ।"
   },
   "see": {
-    "diagram": "diagrams/en3-sudden-loss.svg",
-    "w": 480,
-    "h": 300,
+    "img": "learn/media/en3-sudden-loss.webp",
+    "w": 960,
+    "h": 720,
     "alt": {
-      "en": "Axial diagram of the temporal bone and cerebellopontine angle without text showing a normal cochlea and semicircular canals, a widened internal auditory canal filled with an ice-cream-cone vestibular schwannoma extending into the cerebellopontine angle against the pons and cerebellum, the blue facial nerve (CN VII) coursing distinctly anteriorly along the tumour capsule, yellow CN VIII entering the tumour and a red AICA loop near the porus acusticus.",
-      "hi": "बिना पाठ का टेम्पोरल बोन और cerebellopontine angle (CPA) का अक्षीय चित्र: सामान्य कॉक्लिया और अर्धवृत्ताकार नलियाँ, चौड़ा internal auditory canal (IAC) जिसमें आइसक्रीम-कोन आकार का vestibular schwannoma है, ट्यूमर के आगे से अलग निकलती नीली facial nerve (CN VII), पीली CN VIII और लाल AICA लूप।"
+      "en": "Axial medical illustration at the level of the pons (seen from below; patient's right on the viewer's left) showing the smooth pons and diamond-shaped fourth ventricle, a normal narrow left internal auditory canal, and a right vestibular schwannoma filling the widened internal auditory canal and bulging into the cerebellopontine angle. The intact facial nerve runs anteriorly in front of the tumour toward its own canal beside a single coiled cochlea, and a small red AICA loop curves behind the tumour near the porus acusticus.",
+      "hi": "पोंस (pons) के स्तर पर अक्षीय चिकित्सीय चित्र (नीचे से दृश्य; मरीज़ का दायाँ भाग दर्शक के बाएँ है)। इसमें चिकना पोंस, हीरे के आकार का fourth ventricle, बाईं ओर सामान्य सँकरा internal auditory canal (IAC), और दाईं ओर चौड़े IAC को भरकर cerebellopontine angle (CPA) में उभरता vestibular schwannoma दिखता है। फ़ेशियल नर्व (facial nerve, CN VII) ट्यूमर के आगे से अलग नली में एकल कॉक्लिया (cochlea) के पास से गुज़रती है, और लाल AICA लूप ट्यूमर के पीछे porus acusticus के पास मुड़ता है।"
     },
     "caption": {
-      "en": "Vestibular schwannoma flaring the internal auditory canal into the cerebellopontine angle. CN VII (blue) is clearly displaced anteriorly along the tumour capsule; AICA (red) loops near the porus acusticus.",
-      "hi": "Internal auditory canal को चौड़ा कर CPA में बढ़ता vestibular schwannoma। CN VII (नीली) ट्यूमर के आगे से अलग होकर गुज़रती है और AICA (लाल) porus acusticus के पास घूमती है।"
+      "en": "Axial view at the pons (patient's right on the viewer's left): a vestibular schwannoma widens the internal auditory canal and bulges into the cerebellopontine angle. The facial nerve passes anteriorly in front of the tumour, and the AICA loops behind it.",
+      "hi": "पोंस के स्तर का अक्षीय दृश्य (मरीज़ का दायाँ, दर्शक के बाएँ): vestibular schwannoma चौड़े IAC से cerebellopontine angle में उभरता है। फ़ेशियल नर्व ट्यूमर के आगे से गुज़रती है और AICA पीछे से मुड़ती है।"
     },
+    "credit": "StewardMD original",
     "hotspots": [
       {
-        "x": 0.567,
-        "y": 0.533,
+        "x": 0.388,
+        "y": 0.525,
         "label": {
           "en": "Vestibular schwannoma",
           "hi": "Vestibular schwannoma"
         },
         "note": {
-          "en": "Classic ice-cream-cone shape extending from the widened IAC into the CPA cistern. Always exclude with MRI IAC in SSNHL.",
-          "hi": "चौड़े IAC से CPA सिस्टर्न तक आइसक्रीम-कोन आकार का ट्यूमर। SSNHL में MRI IAC से इसे हमेशा नकारें।"
+          "en": "Ice-cream-cone mass extending from the widened IAC into the CPA cistern against the pons. Always exclude with MRI IAC in SSNHL.",
+          "hi": "चौड़े IAC से CPA सिस्टर्न में पोंस के पास तक फैला आइसक्रीम-कोन आकार का ट्यूमर। SSNHL में MRI IAC से इसे हमेशा नकारें।"
         }
       },
       {
-        "x": 0.425,
-        "y": 0.467,
+        "x": 0.28,
+        "y": 0.48,
         "label": {
           "en": "Internal auditory canal",
           "hi": "Internal auditory canal (IAC)"
         },
         "note": {
-          "en": "Flared bony porus compared with the dashed normal width. Carries CN VII, cochlear nerve and vestibular nerves.",
-          "hi": "सामान्य बिंदीदार चौड़ाई की तुलना में चौड़ा हुआ हड्डी का मार्ग। इससे CN VII, कॉक्लियर और वेस्टिबुलर तंत्रिकाएँ गुज़रती हैं।"
+          "en": "Widened bony canal on the right compared with the narrow normal canal on the opposite side. Carries CN VII, cochlear nerve and vestibular nerves.",
+          "hi": "दूसरी ओर की सामान्य सँकरी नली की तुलना में दाईं ओर चौड़ा हुआ हड्डी का मार्ग। इससे CN VII, कॉक्लियर और वेस्टिबुलर तंत्रिकाएँ गुज़रती हैं।"
         }
       },
       {
-        "x": 0.533,
-        "y": 0.367,
+        "x": 0.31,
+        "y": 0.392,
         "label": {
           "en": "Facial nerve (CN VII)",
           "hi": "फ़ेशियल नर्व (CN VII)"
         },
         "note": {
-          "en": "Runs separately and anteriorly along the tumour capsule toward the pons; facial weakness is therefore a late sign.",
-          "hi": "ट्यूमर कैप्सूल के आगे से अलग होकर पोंस तक जाती है; इसलिए चेहरे की कमज़ोरी देर से दिखने वाला लक्षण है।"
+          "en": "Runs separately and anteriorly in front of the tumour into its own bony canal past the cochlea; facial weakness is therefore a late sign.",
+          "hi": "ट्यूमर के आगे से अलग होकर कॉक्लिया के पास अपनी हड्डी की नली में जाती है; इसलिए चेहरे की कमज़ोरी देर से दिखने वाला लक्षण है।"
         }
       },
       {
-        "x": 0.613,
-        "y": 0.653,
+        "x": 0.325,
+        "y": 0.555,
         "label": {
           "en": "AICA loop in CPA",
           "hi": "CPA में AICA लूप"
@@ -82,15 +83,15 @@
         }
       },
       {
-        "x": 0.313,
-        "y": 0.407,
+        "x": 0.202,
+        "y": 0.425,
         "label": {
           "en": "Cochlea",
           "hi": "कॉक्लिया (Cochlea)"
         },
         "note": {
-          "en": "Intact end-organ lying anteromedial to the vestibule; MRI rules out retrocochlear pathology beyond it.",
-          "hi": "वेस्टिब्यूल के आगे-भीतर सुरक्षित संवेदी अंग; MRI इसके पार की समस्या (retrocochlear) जाँचता है।"
+          "en": "Single coiled end-organ anterolateral to the IAC; MRI rules out retrocochlear pathology beyond it.",
+          "hi": "IAC के आगे-बाहर स्थित एकल कुंडलित संवेदी अंग; MRI इसके पार की समस्या (retrocochlear) जाँचता है।"
         }
       }
     ]
