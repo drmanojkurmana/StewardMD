@@ -2918,6 +2918,12 @@
   // A page often names the group only. One drug of the group speaks for it in pregnancy and in a contraindication.
   var DRUG_GROUPS = [[/\bACE ?-?i(?:nhibitors?)?\b|\bACEi\b/i, "enalapril", "ACE inhibitors"], [/\bARBs?\b|\bangiotensin receptor blockers?\b/i, "losartan", "ARBs"], [/\bstatins?\b/i, "atorvastatin", "Statins"], [/\bNSAIDs?\b/, "ibuprofen", "NSAIDs"], [/\btriptans?\b/i, "sumatriptan", "Triptans"], [/\bfluoroquinolones?\b/i, "ciprofloxacin", "Fluoroquinolones"], [/\btetracyclines?\b/i, "doxycycline", "Tetracyclines"]];
   var NO_CHANGE = /\bno (?:specific |formal |routine |major |initial |starting[- ]?|fixed |general |further )*(?:renal )?(?:dos(?:e|age|ing)[- ]?)?(?:pharmacokinetic studies|adjustments?|reductions?|changes?|is (?:needed|required))\b|\bnot significantly altered\b|\bprovides no specific\b/i, FIRM_KIDNEY = /\bcontraindicat\w*|\bavoid\b(?! (?:prolonged|excessive))|\bmust be\b|\brequire[sd]? (?:dos|a dos|adjust|reduc)|\brequired\b|\breduce\b|\badjust (?:the )?dos|\baccumulat\w*/i;
+  // Allergy named in the question, and the drugs of that family. Hives from penicillin was still shown amoxicillin-clavulanate and piperacillin (blind review, 2026-12-26).
+  var ALLERGY = [
+    { who: /\b(?:penicillins?|amoxicillin|amoxyclav|ampicillin|augmentin|beta-?lactams?)[- ]*(?:allerg\w*|anaphyla\w*|hives|rash)\b|\ballerg\w*(?: (?:to|with|from|history of|history to))? (?:penicillins?|amoxicillin|ampicillin|augmentin|beta-?lactams?)\b/i, n: "penicillin allergy", drugs: /\b(?:amoxicillin|amoxyclav|co-amoxiclav|ampicillin|piperacillin|cloxacillin|dicloxacillin|flucloxacillin|benzylpenicillin|benzathine penicillin|penicillin [gv]|ticarcillin|sultamicillin)\b/ig, near: /\b(?:ceph?alexin|cefalexin|cefadroxil|cefaclor)\b/ig },
+    { who: /\b(?:sulf?pha|sulfa|sulph?onamides?|co-?trimoxazole|septran)[- ]*(?:drug )?allerg\w*\b|\ballerg\w*(?: (?:to|with))? (?:sulf?pha|sulfa|sulph?onamides?|co-?trimoxazole|septran)\b/i, n: "sulfa allergy", drugs: /\b(?:co-?trimoxazole|trimethoprim-sulph?amethoxazole|tmp-smx|sulph?adiazine|sulph?asalazine)\b/ig },
+    { who: /\b(?:nsaids?|aspirin|ibuprofen|diclofenac)[- ]*allerg\w*\b|\ballerg\w*(?: (?:to|with))? (?:nsaids?|aspirin|ibuprofen|diclofenac)\b/i, n: "NSAID or aspirin allergy", drugs: /\b(?:aspirin|ibuprofen|diclofenac|naproxen|ketorolac|indomet(?:h)?acin|mefenamic acid|aceclofenac|piroxicam|NSAIDs?)\b/ig }];
+  function allergies(q) { var t = String(q).replace(/\b(?:no|not|nil|without|denies)\b(?: known| any| history of)*[^,.;?]{0,30}\ballerg\w*(?: to \w+)?/gi, " "); return ALLERGY.filter(function (a) { return a.who.test(t); }); }
   function pageDrugs(q, before, shown, d) {
     try {
       // Someone who wants a baby is not pregnant: letrozole for PCOS was marked "NOT for this patient" (blind review, 2026-12-26).
@@ -2933,7 +2939,16 @@
         var IX = window.INTERACTIONS, out = [], bad = [], marks = []; now = alsoNamed(shown, now, x[1]);
         if (/\bcarboprost\b/i.test(shown) && !now.some(function (n) { return /^carboprost/i.test(n.g); })) now.push({ g: "carboprost", n: "carboprost" });
         DRUG_GROUPS.forEach(function (g) { if (g[0].test(shown) && !now.some(function (n) { return n.g === g[1]; })) now.push({ g: g[1], n: g[2], group: 1 }); });
+        var flag = function (list, why, hard) { list.forEach(function (w) {
+          if (done[w.toLowerCase()]) return; done[w.toLowerCase()] = 1; out.push({ h: hard ? 2 : 1, t: "- **" + w.charAt(0).toUpperCase() + w.slice(1) + "**, " + why + "." }); if (hard) bad.push(w);
+          marks.push({ re: new RegExp("\\b" + w.replace(/[^\w -]/g, "") + "\\b", "i"), t: hard ? "NOT for this patient" : "check first, see above" });
+        }); }, done = {}, on = function (re) { return (shown.match(re) || []).filter(function (w, i, a) { return a.indexOf(w) === i; }); };
+        allergies(all).forEach(function (a) { flag(on(a.drugs), a.n + ": do not give unless the allergy has been ruled out", true); if (a.near) flag(on(a.near), a.n + ": closely related, avoid it if the reaction was immediate or severe", false); });
+        // Our stroke page: no clot-buster within 48 hours of a direct blood thinner.
+        if (/\b(?:apixaban|rivaroxaban|edoxaban|dabigatran|doacs?|noacs?)\b/i.test(all)) flag(on(/\b(?:tenecteplase|alteplase|streptokinase|reteplase)\b/ig), "this patient takes a direct blood thinner: not within 48 hours of the last dose", true);
+        if (/\bclopidogrel\b/i.test(all)) flag(on(/\b(?:omeprazole|esomeprazole)\b/ig), "it can weaken clopidogrel: prefer pantoprazole", false);
         now.forEach(function (n) {
+          if (done[String(n.g).toLowerCase()] || done[String(n.n).toLowerCase()] || Object.keys(done).some(function (w) { return String(n.g).toLowerCase().indexOf(w) === 0; })) return;
           var one = [n], why = "", hard = false, r;
           if (lung && /^(?:propranolol|nadolol|timolol|sotalol|carvedilol|labetalol|atenolol|metoprolol|bisoprolol|nebivolol|esmolol)\b/i.test(n.g)) { why = "asthma: a beta-blocker can cause severe bronchospasm"; hard = true; }
           if (lung && /^carboprost\b/i.test(n.g)) { why = "asthma: avoid, it can cause bronchospasm"; hard = true; }   // our own bleeding page says so
@@ -2946,7 +2961,7 @@
           r = why ? [] : cautionLines(one, all, "", x[1]).filter(function (c) { return !(/pregnan/.test(c.where) && /pregnan|eclamp|obstet|labour|partum/i.test(own)) && !(/liver/.test(c.where) && /liver|hepat|cirrho|varic|ascit/i.test(own)); });
           if (r.length) { why = r[0].where + ": " + r[0].t.replace(/\.$/, ""); hard = !/\b(?:trimester|weeks?|wks|term|except|high[- ]dose|low[- ]dose|if infant|only if)\b/i.test(r[0].t); }
           // Low-dose aspirin is the treatment in a heart attack or stroke; the kidney note is about painkiller doses.
-          if (!why && x[0] && !(/^aspirin\b/i.test(n.g) && /myocardial|coronary|stemi|nste|angina|stroke|ischaemic attack|peripheral arterial/i.test(own))) {
+          if (!why && x[0] && !(/^vancomycin\b/i.test(n.g) && /difficile/i.test(own)) && !(/^aspirin\b/i.test(n.g) && /myocardial|coronary|stemi|nste|angina|stroke|ischaemic attack|peripheral arterial/i.test(own))) {
             var m = x[0](n.g), t = cleanPassage(m && m.ren && m.ren.text || "");
             if (!n.group && !/^(?:cholecalciferol|ergocalciferol|vitamin d)\b/i.test(n.g) && !/^no\b[^.;]{0,60}\b(?:adjust|reduc|change)/i.test(t) && FIRM_KIDNEY.test(t) && !/\b(?:specifically indicated|indicated specifically)\b/i.test(t) && !(NO_CHANGE.test(t) && !/\bcontraindicat\w*|\bbelow\b|<|\bsevere\b/i.test(t))) { if (t.length > 220) t = t.slice(0, 220).replace(/[^.;]*$/, "") || t.slice(0, 220); why = "kidney disease: " + t.replace(/\.$/, ""); }
           }
