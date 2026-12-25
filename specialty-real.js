@@ -20,7 +20,8 @@
    o.wide   true lets the figure use the full width
 
    Nothing needs wiring after a redraw: clicks go through the module's own actions, and picture loading is heard on the document.
-   A picture needs an https src or a path inside the module's folder, plus credit, licence and an https url, or it is not used. */
+   A picture needs an https src or a path inside the module's folder, plus credit, licence and an https url, or it is not used.
+   own: true is for a picture the owner has the rights to and that has no page of its own: credit and licence still show, without a link. */
 (function (G) {
   "use strict";
   function T(en, hi) { return { en: en, hi: hi }; }
@@ -37,7 +38,7 @@
   /* ---------- which pictures (pure, tested in node) ---------- */
   function usable(x) {
     var s = x && x.src;
-    return !!(s && typeof s === "string" && (/^https:\/\//i.test(s) || !/^[a-z][a-z0-9+.\-]*:|^\/|\\|\.\./i.test(s)) && x.credit && x.licence && /^https:\/\//i.test(x.url || ""));
+    return !!(s && typeof s === "string" && (/^https:\/\//i.test(s) || !/^[a-z][a-z0-9+.\-]*:|^\/|\\|\.\./i.test(s)) && x.credit && x.licence && ((x.own === true && !x.url) || /^https:\/\//i.test(x.url || "")));
   }
   function holds(list, v) { return !!v && !!list && list.indexOf(v) >= 0; }
   function pick(items, o) {
@@ -66,7 +67,7 @@
 
     function creditHtml(f) {
       var x = cur(f);
-      return '<p class="sr-cred">' + (f.o.done ? h("credit", { c: x.credit, l: x.licence }) + ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + h("source") + "</a>" : h("later")) + "</p>";
+      return '<p class="sr-cred">' + (f.o.done ? h("credit", { c: x.credit, l: x.licence }) + (x.url ? ' <a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + h("source") + "</a>" : "") : h("later")) + "</p>";
     }
     function capHtml(f) {
       var x = cur(f), o = f.o, out = "";
