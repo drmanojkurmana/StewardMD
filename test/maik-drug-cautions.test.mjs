@@ -214,3 +214,15 @@ test("the judge's second look: seven more", async () => {
   for (const q of ["DKA glucose falling fast, add dextrose?", "magnesium dose in severe asthma, creatinine normal", "teriparatide dose, calcium 9.2", "upper GI bleed, restart apixaban when?", "loperamide mechanism", "clonazepam dose in panic disorder", "low risk chest pain, discharge?", "eclampsia, magnesium loading dose"])
     assert.doesNotMatch(await f(q), /In HHS the glucose|magnesium at the full rate|Do not start teriparatide|Do not wait a month|at most 16 mg|for PTSD|risk scale or a low/, q);
 });
+
+test("an allergy the doctor names is the first thing said, and lines offering that family go", async () => {
+  const C = (q, h) => L.allergyCheck({ question: q, asked: q, history: (h || []).map((x) => ({ q: x, a: "" })) }), say = (q, h) => ((C(q, h) || {}).lines || []).join("\n");
+  for (const [q, re] of [["45F penicillin allergy with anaphylaxis, sore throat, giving amoxicillin 500 mg TDS, ok?", /No\. Do not give amoxicillin: this patient has a penicillin allergy/], ["30M allergic to penicillin, starting augmentin 625, safe?", /Do not give augmentin/], ["28F penicillin allergy with hives, can I give piperacillin-tazobactam?", /Do not give piperacillin/],
+    ["40M penicillin se allergy hai, amoxyclav de du?", /Do not give amoxyclav/], ["50F sulfa allergy, starting cotrimoxazole DS BD for UTI, ok?", /Do not give cotrimoxazole: this patient has a sulfa allergy/], ["62M aspirin allergy with bronchospasm, giving diclofenac 75 mg IM, ok?", /Do not give diclofenac: this patient has an aspirin or NSAID allergy/],
+    ["35M penicillin allergy, tonsillitis, which antibiotic?", /Penicillin allergy:\*\* do not give any penicillin/], ["22F had anaphylaxis after penicillin last year, ampicillin ok?", /Do not give ampicillin/]]) assert.match(say(q), re, q);
+  for (const q of ["45F no penicillin allergy, giving amoxicillin 500 mg, ok?", "45F not allergic to penicillin, amoxicillin ok?", "45F tonsillitis, amoxicillin 500 mg ok?", "how is penicillin allergy tested?", "30M dust allergy, amoxicillin ok?", "22M anaphylaxis after peanuts, adrenaline dose?", "NKDA, 40M, ibuprofen ok?"]) assert.equal(C(q), null, q);
+  assert.match(say("amoxicillin 500 ok?", ["45F with penicillin allergy, tonsillitis"]), /Do not give amoxicillin/);
+  const a = C("35M penicillin allergy, tonsillitis, which antibiotic?"), out = L.allergyDrop("- Amoxicillin 500 mg for 10 days.\n- Penicillin allergy: azithromycin 500 mg for 5 days.\n- Paracetamol for pain.", a);
+  assert.equal(out, "- Penicillin allergy: azithromycin 500 mg for 5 days.\n- Paracetamol for pain."); assert.equal(L.allergyDrop("- Amoxicillin: 50 mg/kg once daily. Avoid if mononucleosis is likely.\n- Do not give amoxicillin.\n- Mistake to avoid: Stopping penicillin early.", a), "- Do not give amoxicillin.");
+  assert.equal(await L.warnsFirst("30M allergic to penicillin, starting augmentin, safe?"), true);
+});
