@@ -48,3 +48,8 @@ test("under a line that gives the drug, the page's warning about that drug comes
   const b = T.finish(say(H[0].t, []), H, "calcium 13.8, calcitonin alone, ok?").split("Also on this page**\n")[1].split("\n"); assert.match(b[0], /Mistake to avoid: Using calcitonin alone/); assert.equal(b.filter((x) => /Rehydrate/.test(x)).length, 1); assert.match(b[2], /Zoledronic/);
 });
 test("advice under pitfalls is not called a mistake", () => { const E = [{ id: "e", title: "Tremor", k: "pitfalls", s: 1, top: true, t: "Start every drug low and increase slowly over several weeks." }]; assert.doesNotMatch(T.finish(say(E[0].t, []), E, "ok?"), /Mistake to avoid/); });
+test("a clear lead needs no model; a twin line does not hide it", () => {
+  const L = (s, t) => ({ id: "s", title: "SAH", k: "treatment", s, t }), a = L(0.8, "Nimodipine 60 mg orally every 4 hours for 21 days, in every patient."), twin = L(0.795, "Nimodipine 60 mg orally every 4 hours for 21 days, in all.");
+  assert.equal(T.clear([a, L(0.785, "Treat fever.")]), null); assert.equal(T.clear([a, twin, L(0.77, "Treat fever.")]), a); assert.equal(T.clear([a]), null);
+  assert.match(T.show(a, [a, twin, L(0.77, "Treat fever.")], "ok?"), /every patient\.\n\n\*\*Also on this page\*\*\n- Treat fever\.\n\nReference/);
+});

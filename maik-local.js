@@ -4454,6 +4454,8 @@
       return T.evidence(x[0], pageSims(x[1], x[0]), function (id) { return infant && /asthma/.test(id) || !kid && /(?:^|-)(?:children|child|childhood|paediatric|pediatric|neonatal|newborn|infants?|under-5s)(?:-|$)/.test(id) && !/baby|child|kid|infant|neonat|newborn|toddler/i.test(q) ? false : kid ? pop[id] !== "Adults" && pop[id] !== "Pregnancy" : !(adult && /^(?:Children|Neonates)$/.test(pop[id])); }, (chatProtocol(pkg, x[2]) || {}).id, q);
     }).then(function (rows) {
       if (!rows.length) return null;
+      var line = T.clear(rows), now = line && T.show(line, rows, q);
+      if (now) { if (onDelta) try { onDelta(now); } catch (e) {} return { text: now, step: true, checked: true, protocol: true, refs: [], sources: [], grounded: true, grounding: null, engine: "local", images: 0, ms: 0, perf: null }; }
       var last = "", full = "", o = { pack: (opts && opts.pack) || undefined, systemOverride: T.SYSTEM, _grounding: null, _noCard: true, nPredict: 160, enough: function (t) { if (!full && T.enough(t, rows)) full = t; return !!full; } };
       return releaseSearch().then(function () {
         return answerOnce({ question: T.prompt(past ? "Earlier: " + past + "\nNow: " + plan : q, rows) }, o, onDelta && function (t) { var s = T.finish(t, rows, q, true); if (s && s !== last) { last = s; onDelta(s); } });

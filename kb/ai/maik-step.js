@@ -102,13 +102,20 @@
   }
   /** Text for the screen. part: the model is still writing. "" when it wrote nothing that can be used. */
   function finish(text, rows, q, part) {
-    var line = picked(text, rows, !part); if (!line) return "";
+    var line = picked(text, rows, !part); return line ? show(line, rows, q, part) : "";
+  }
+  function show(line, rows, q, part) {
     var also = part ? [] : more(line, rows, q);
     return "**" + (line.k === "pitfalls" || NEG.test(line.t) ? "Check first: the StewardMD page \"" + line.title + "\" says" : "From the StewardMD page \"" + line.title + "\"") + ":**\n- " + shown(line) + "\n" +
       (also.length ? "\n**Also on this page**\n" + also.map(function (r) { return "- " + shown(r); }).join("\n") + "\n" : "") + (part ? "" : "\nReference: StewardMD Knowledge Base.");
   }
+  /** The closest line, when it leads clearly: there it was right as often as the model's pick (37 of 46 each, 2026-12-25), so the model is not run at all. */
+  function clear(rows) {
+    var a = rows[0], b = a && rows.filter(function (r) { return norm(r.t).slice(0, 40) !== norm(a.t).slice(0, 40); })[0];
+    return a && b && a.s - b.s >= 0.02 ? a : null;
+  }
   /** The line is known: the model may stop. */
   function enough(text, rows) { return !!picked(text, rows); }
-  root.SMD_MAIK_STEP = { SYSTEM: SYSTEM, evidence: evidence, prompt: prompt, finish: finish, enough: enough, pickPages: pickPages, pickLines: pickLines, lineSims: lineSims, load: load };
+  root.SMD_MAIK_STEP = { SYSTEM: SYSTEM, evidence: evidence, prompt: prompt, finish: finish, show: show, clear: clear, enough: enough, pickPages: pickPages, pickLines: pickLines, lineSims: lineSims, load: load };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_STEP;
 })(typeof window !== "undefined" ? window : this);
