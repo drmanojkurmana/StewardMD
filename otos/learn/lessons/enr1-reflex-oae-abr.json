@@ -1,0 +1,264 @@
+{
+  "id": "enr1-reflex-oae-abr",
+  "unit": "enr1",
+  "level": "resident",
+  "minutes": 8,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Normal acoustic reflex threshold ~70 to 100 dB HL pure tone; Metz recruitment <60 dB SL",
+      "Acoustic reflex decay abnormal if >=50% amplitude drop within 10 s at 10 dB SL (500 or 1000 Hz)",
+      "ABR click adult rule-of-thumb latencies: I ~1.5 ms, III ~3.5 ms, V ~5.5 ms; I-V interpeak ~4.0 ms",
+      "ANSD profile: OAEs present, cochlear microphonic present and reverses polarity, ABR absent or severely abnormal"
+    ]
+  },
+  "competencies": ["EN2.4"],
+  "title": {
+    "en": "Acoustic reflexes, OAEs and ABR in site-of-lesion testing",
+    "hi": "खराबी की जगह पहचानने में अकॉस्टिक रिफ्लेक्स, OAE और ABR"
+  },
+  "idea": {
+    "en": "Combine middle-ear impedance, stapedial reflexes, [[enr1-oae]] and auditory brainstem response (ABR) to localise hearing loss accurately along the cochlea, CN VIII and brainstem without needing a patient response.",
+    "hi": "मरीज़ के जवाब के बिना ही मध्य कान, कॉक्लिया, CN VIII और ब्रेनस्टेम के बीच खराबी की ठीक जगह पहचानने के लिए अकॉस्टिक रिफ्लेक्स, [[enr1-oae]] और ABR को साथ पढ़ें।"
+  },
+  "see": {
+    "diagram": "diagrams/enr1-reflex-oae-abr.svg",
+    "w": 480,
+    "h": 300,
+    "alt": {
+      "en": "Two-panel auditory brainstem response (ABR) diagram without text. Left panel shows a sagittal head with scalp electrodes and colour-coded brainstem generators: blue distal CN VIII leaving the cochlea (Wave I), amber pons (Wave III) and teal dorsal midbrain inferior colliculus (Wave V). Right panel shows a classic click ABR trace over 0 to 10 ms where Wave V (~5.5 ms) is the tallest, most prominent peak.",
+      "hi": "बिना पाठ का दो-पैनल ABR चित्र। बाईं ओर सैजिटल सिर में स्कैल्प इलेक्ट्रोड और रंगीन स्रोत: कॉक्लिया से निकलती नीली distal CN VIII (Wave I), पीला पोंस (Wave III) और हरा-नीला dorsal midbrain / inferior colliculus (Wave V)। दाईं ओर 0 से 10 ms का ABR वक्र जिसमें Wave V (~5.5 ms) सबसे ऊँचा और प्रमुख शिखर है।"
+    },
+    "caption": {
+      "en": "Auditory brainstem response generators and classic adult click waveform: Wave I from distal CN VIII (~1.5 ms), Wave III from pons (~3.5 ms) and tallest peak Wave V from dorsal midbrain (~5.5 ms).",
+      "hi": "ABR के स्रोत और वयस्क क्लिक वक्र: distal CN VIII से Wave I (~1.5 ms), पोंस से Wave III (~3.5 ms) और सबसे ऊँचा शिखर dorsal midbrain से Wave V (~5.5 ms)।"
+    },
+    "hotspots": [
+      {
+        "x": 0.238,
+        "y": 0.163,
+        "label": {
+          "en": "Scalp electrodes",
+          "hi": "स्कैल्प इलेक्ट्रोड"
+        },
+        "note": {
+          "en": "Vertex (Cz), high forehead (Fz) and mastoid/earlobe electrodes record far-field synchronous neural potentials.",
+          "hi": "शीर्ष (Cz), माथे (Fz) और मैस्टॉइड इलेक्ट्रोड मस्तिष्क के विद्युत संकेतों को रिकॉर्ड करते हैं।"
+        }
+      },
+      {
+        "x": 0.217,
+        "y": 0.62,
+        "label": {
+          "en": "Distal CN VIII (Wave I)",
+          "hi": "Distal CN VIII (Wave I)"
+        },
+        "note": {
+          "en": "Originates in the distal cochlear nerve exiting the cochlea, generating Wave I at ~1.5 ms.",
+          "hi": "कॉक्लिया से निकलती बाहरी श्रवण तंत्रिका से Wave I (~1.5 ms) उत्पन्न होती है।"
+        }
+      },
+      {
+        "x": 0.223,
+        "y": 0.493,
+        "label": {
+          "en": "Midbrain inferior colliculus (Wave V)",
+          "hi": "Midbrain inferior colliculus (Wave V)"
+        },
+        "note": {
+          "en": "Lateral lemniscus entering the dorsal midbrain inferior colliculus generates the robust Wave V peak.",
+          "hi": "Lateral lemniscus और dorsal midbrain से सबसे प्रमुख Wave V शिखर बनता है।"
+        }
+      },
+      {
+        "x": 0.567,
+        "y": 0.433,
+        "label": {
+          "en": "Wave I peak (~1.5 ms)",
+          "hi": "Wave I शिखर (~1.5 ms)"
+        },
+        "note": {
+          "en": "Smaller peripheral peak; serves as the starting reference for calculating the I-V interpeak interval.",
+          "hi": "छोटा बाहरी शिखर; I-V अंतराल मापने के लिए शुरुआती बिंदु।"
+        }
+      },
+      {
+        "x": 0.744,
+        "y": 0.227,
+        "label": {
+          "en": "Wave V peak (~5.5 ms)",
+          "hi": "Wave V शिखर (~5.5 ms)"
+        },
+        "note": {
+          "en": "Tallest and most reliable peak in adults. Delay (> 0.2 to 0.3 ms vs other ear) or prolonged I-V (> 4.4 ms) suggests retrocochlear pathology.",
+          "hi": "वयस्कों में सबसे ऊँचा और भरोसेमंद शिखर। इसमें देरी या लंबा I-V अंतराल (> 4.4 ms) retrocochlear बीमारी का संकेत देता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "The stapedial (acoustic) reflex runs: stimulus ear cochlea -> CN VIII -> cochlear nucleus -> superior olivary complex -> bilateral CN VII -> stapedius muscle. Normal pure-tone reflex thresholds sit around 70 to 100 dB HL.",
+        "hi": "अकॉस्टिक रिफ्लेक्स का रास्ता है: कॉक्लिया -> CN VIII -> cochlear nucleus -> superior olivary complex -> दोनों ओर CN VII -> stapedius मांसपेशी। सामान्य थ्रेशोल्ड लगभग 70 से 100 dB HL होता है।"
+      },
+      {
+        "en": "Read reflex patterns anatomically. Otosclerosis and OME abolish reflexes on the probe side (early otosclerosis can show an on-off dip). Facial palsy proximal to the stapedius branch abolishes probe-side reflexes; distal palsy preserves them. SCDS preserves reflexes despite a low-frequency ABG.",
+        "hi": "रिफ्लेक्स से जगह पहचानें: otosclerosis और OME में प्रोब साइड रिफ्लेक्स ग़ायब होते हैं। Stapedius शाखा से ऊपर फ़ेशियल पाल्सी में ग़ायब, नीचे होने पर मौजूद। SCDS में निचली आवृत्ति के ABG के बावजूद रिफ्लेक्स मौजूद रहते हैं।"
+      },
+      {
+        "en": "In mild-to-moderate cochlear loss, the reflex appears at a reduced sensation level (< 60 dB SL above threshold: Metz recruitment). In retrocochlear lesions, reflexes are absent, elevated or show abnormal decay (>= 50% amplitude drop within 10 seconds at 10 dB SL, 500 or 1000 Hz).",
+        "hi": "हल्के-मध्यम कॉक्लियर नुकसान में रिफ्लेक्स कम अंतर पर दिखता है (< 60 dB SL: Metz recruitment)। Retrocochlear बीमारी में रिफ्लेक्स ग़ायब, बढ़ा हुआ या तेज़ decay (>= 50% गिरावट 10 सेकंड में) दिखाता है।"
+      },
+      {
+        "en": "[[enr1-oae]] test outer hair cells directly (transient-evoked TEOAE or distortion-product DPOAE). Normal OAEs require an intact middle ear plus healthy outer hair cells (loss usually < 30 to 40 dB HL). They are ideal for rapid newborn hearing screening.",
+        "hi": "[[enr1-oae]] सीधे बाहरी हेयर सेल (TEOAE या DPOAE) जाँचते हैं। सामान्य OAE के लिए सही मध्य कान और स्वस्थ बाहरी हेयर सेल ज़रूरी हैं (हानि < 30 से 40 dB HL)। यह नवजात स्क्रीनिंग के लिए सर्वोत्तम हैं।"
+      },
+      {
+        "en": "ABR (BERA) measures neural synchrony in the first 10 ms. Rule-of-thumb adult click latencies: Wave I ~1.5 ms (distal CN VIII), Wave III ~3.5 ms (cochlear nucleus / superior olivary complex), Wave V ~5.5 ms (lateral lemniscus / inferior colliculus), I-to-V ~4.0 ms.",
+        "hi": "ABR पहले 10 ms में तंत्रिका तालमेल नापता है। वयस्क क्लिक अनुमानित मान: वेव I ~1.5 ms (CN VIII), वेव III ~3.5 ms (cochlear nucleus / SOC), वेव V ~5.5 ms (lateral lemniscus / inferior colliculus), I-V अंतराल ~4.0 ms।"
+      },
+      {
+        "en": "Separate conductive from retrocochlear delay on ABR: conductive loss shifts ALL waves later equally (normal I-V interpeak). Retrocochlear lesions prolong the I-III and I-V intervals while Wave I stays normal.",
+        "hi": "ABR में कंडक्टिव और retrocochlear देरी अलग करें: कंडक्टिव हानि में सभी वेव बराबर देर से आती हैं (I-V अंतराल सामान्य)। Retrocochlear खराबी में वेव I सामान्य रहती है पर I-III और I-V अंतराल बढ़ जाता है।"
+      },
+      {
+        "en": "Recognise auditory neuropathy spectrum disorder (ANSD): present [[enr1-oae]] plus a cochlear microphonic (CM) that reverses polarity between rarefaction and condensation clicks, paired with an absent or severely abnormal ABR and disproportionately poor speech clarity.",
+        "hi": "Auditory neuropathy spectrum disorder (ANSD) पहचानें: [[enr1-oae]] मौजूद, ध्रुवता बदलने पर उलटने वाला cochlear microphonic (CM) मौजूद, पर ABR ग़ायब या बेहद खराब और शब्द समझ बहुत कमज़ोर।"
+      }
+    ],
+    "analogy": {
+      "en": "OAEs check whether the cochlea's microphone amplifier (outer hair cells) is switched on; ABR checks whether the nerve cable delivers a timed signal all the way up the brainstem.",
+      "hi": "OAE जाँचते हैं कि कॉक्लिया का एम्पलीफायर (बाहरी हेयर सेल) चालू है या नहीं; ABR जाँचता है कि तंत्रिका तार समय पर ब्रेनस्टेम तक संकेत पहुँचा रहा है या नहीं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "If newborn screening passes OAEs alone in a NICU baby (hyperbilirubinaemia, prematurity, hypoxia), ANSD can be missed: NICU graduates require ABR screening.",
+      "hi": "NICU से निकले शिशु (पीलिया, समय से पहले जन्म, हाइपॉक्सिया) में सिर्फ़ OAE करने से ANSD छूट सकता है: ऐसे शिशुओं की ABR स्क्रीनिंग अनिवार्य है।"
+    },
+    {
+      "en": "Always run rarefaction and condensation clicks separately when ANSD is suspected to prove the cochlear microphonic flips polarity.",
+      "hi": "ANSD के संदेह में rarefaction और condensation क्लिक अलग-अलग चलाकर देखें कि cochlear microphonic अपनी दिशा पलटता है या नहीं।"
+    },
+    {
+      "en": "In unilateral conductive-looking loss with a Type A tympanogram AND present acoustic reflexes, suspect SCDS (third-window lesion) before otosclerosis.",
+      "hi": "टाइप A टिम्पेनोग्राम और मौजूद अकॉस्टिक रिफ्लेक्स के साथ निचली आवृत्ति का कंडक्टिव गैप हो तो otosclerosis से पहले SCDS सोचें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Build a one-page table contrasting Conductive, Cochlear SNHL, Retrocochlear (schwannoma) and ANSD across Tymp, Reflex, OAE, ABR and SDS.",
+      "hi": "कंडक्टिव, कॉक्लियर SNHL, Retrocochlear (schwannoma) और ANSD की तुलना Tymp, Reflex, OAE, ABR और SDS के आधार पर एक पृष्ठ पर बनाएँ।"
+    },
+    {
+      "en": "Review one ABR trace in audiology and mark I-III, III-V and I-V interpeak intervals alongside the audiogram.",
+      "hi": "ऑडियोलॉजी विभाग में एक ABR ग्राफ़ देखकर I-III, III-V और I-V अंतराल नापें और ऑडियोग्राम से मिलाएँ।"
+    }
+  ],
+  "remember": {
+    "en": "Conductive ABR: all waves late, normal I-V. Retrocochlear ABR: prolonged I-V. ANSD: OAEs present + reversing CM + absent/abnormal ABR.",
+    "hi": "कंडक्टिव ABR: सभी वेव देर से, सामान्य I-V। Retrocochlear ABR: लंबा I-V। ANSD: OAE मौजूद + पलटने वाला CM + अनुपस्थित/खराब ABR।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which test pattern confirms auditory neuropathy spectrum disorder (ANSD)?",
+        "hi": "कौन-सा जाँच पैटर्न auditory neuropathy spectrum disorder (ANSD) की पुष्टि करता है?"
+      },
+      "o": [
+        {
+          "en": "Absent OAE and normal ABR",
+          "hi": "अनुपस्थित OAE व सामान्य ABR"
+        },
+        {
+          "en": "Present OAE and absent ABR",
+          "hi": "मौजूद OAE व अनुपस्थित ABR"
+        },
+        {
+          "en": "Absent OAE and absent ABR",
+          "hi": "अनुपस्थित OAE व अनुपस्थित ABR"
+        },
+        {
+          "en": "Normal OAE and late Wave I",
+          "hi": "सामान्य OAE व देर से वेव I"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "In ANSD, outer hair cells survive (OAEs present, reversing cochlear microphonic), while inner hair cells, synapses or CN VIII lose synchrony (ABR absent or grossly abnormal). Absent OAE plus absent ABR fits severe outer hair cell/cochlear loss, not ANSD.",
+        "hi": "ANSD में बाहरी हेयर सेल स्वस्थ रहती हैं (OAE मौजूद), पर अंदरूनी हेयर सेल/सिनैप्स/CN VIII का तालमेल टूटने से ABR अनुपस्थित या बेहद खराब आता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient with unilateral conductive loss on audiometry has a Type A tympanogram and intact acoustic reflexes. Which diagnosis fits best?",
+        "hi": "एकतरफ़ा कंडक्टिव गैप के साथ टाइप A टिम्पेनोग्राम और मौजूद अकॉस्टिक रिफ्लेक्स हों तो कौन-सी बीमारी सबसे उपयुक्त है?"
+      },
+      "o": [
+        {
+          "en": "Otosclerosis of stapes",
+          "hi": "Stapes का otosclerosis"
+        },
+        {
+          "en": "Otitis media with effusion",
+          "hi": "मध्य कान में द्रव (OME)"
+        },
+        {
+          "en": "Superior canal dehiscence",
+          "hi": "Superior canal dehiscence"
+        },
+        {
+          "en": "Ossicular chain disruption",
+          "hi": "अस्थिका श्रृंखला टूटना"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "SCDS creates a pseudo-conductive low-frequency gap from a third inner-ear window while the middle ear and stapes stay mobile, preserving acoustic reflexes. Otosclerosis fixes the stapes and abolishes reflexes.",
+        "hi": "SCDS में मध्य कान व stapes सामान्य होते हैं इसलिए अकॉस्टिक रिफ्लेक्स मौजूद रहते हैं, जबकि third window की वजह से निचली आवृत्ति का गैप दिखता है। Otosclerosis में रिफ्लेक्स ग़ायब हो जाते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "On click ABR, Wave I is 1.5 ms, Wave III is 3.8 ms and Wave V is 6.6 ms on the right ear (normal left ear). What does this suggest?",
+        "hi": "दाएँ क्लिक ABR पर वेव I 1.5 ms, III 3.8 ms और V 6.6 ms है (बायाँ कान सामान्य)। यह क्या बताता है?"
+      },
+      "o": [
+        {
+          "en": "Purely conductive middle-ear loss",
+          "hi": "शुद्ध कंडक्टिव मध्य कान हानि"
+        },
+        {
+          "en": "Normal peripheral hearing reserve",
+          "hi": "सामान्य बाहरी श्रवण क्षमता"
+        },
+        {
+          "en": "Retrocochlear conduction slowing",
+          "hi": "Retrocochlear संचालन धीमा होना"
+        },
+        {
+          "en": "Isolated outer hair-cell damage",
+          "hi": "केवल बाहरी हेयर सेल क्षति"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Wave I is normal (1.5 ms), yet the I-to-V interval is prolonged at 5.1 ms (normal ~4.0 ms), pointing to retrocochlear or brainstem pathology such as vestibular schwannoma. Purely conductive loss shifts Wave I later too while preserving a normal I-to-V interval.",
+        "hi": "वेव I सामान्य (1.5 ms) है पर I-V अंतराल 5.1 ms (सामान्य ~4.0 ms) तक बढ़ गया है, जो retrocochlear समस्या बताता है। शुद्ध कंडक्टिव हानि में वेव I भी देर से आती है और I-V अंतराल सामान्य रहता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "hearing-tests"
+  },
+  "glossary": [
+    "enr1-oae"
+  ],
+  "sources": [
+    "StatPearls. Auditory Brainstem Response (ABR) (https://www.ncbi.nlm.nih.gov/books/NBK563240/).",
+    "Ward BK, et al. Superior semicircular canal dehiscence syndrome diagnostic criteria (Barany Society, J Vestib Res 2021, https://pubmed.ncbi.nlm.nih.gov/33522990/).",
+    "British Society of Audiology. Tympanometry and Acoustic Reflex Thresholds guidance portal (https://www.thebsa.org.uk/resources/).",
+    "Watkinson JC, Clarke RW. Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (objective audiometry and ANSD)."
+  ]
+}

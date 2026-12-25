@@ -235,8 +235,8 @@ try {
       ok(look.apple, `${tag}: Apple look is on`);
       ok(/^-apple-system/.test(look.font), `${tag}: rows use the Apple system typeface (SF Pro on the iPad) (${look.font.slice(0, 40)})`);
       ok(!/rgba\(0, 0, 0, 0\)|transparent/.test(look.tileBg), `${tag}: icons sit on coloured tiles (${look.tileBg})`);
-      ok(look.big === 'Settings 34px 700', `${tag}: large bold Settings title (${look.big})`);
-      ok(look.radius === '26px', `${tag}: cards have Apple's round corners (${look.radius})`);
+      ok(look.big === 'Settings 28px 700', `${tag}: large bold Settings title (${look.big})`);
+      ok(look.radius === '16px', `${tag}: cards have the agreed corners, owner 2026-12-25 (${look.radius})`);
       ok(look.selBg === (dark ? 'rgb(10, 132, 255)' : 'rgb(0, 122, 255)') && look.selInk === 'rgb(255, 255, 255)', `${tag}: the open row is iOS blue with white text (${look.selBg} / ${look.selInk})`);
       ok(look.sw === (dark ? 'rgb(48, 209, 88)' : 'rgb(52, 199, 89)'), `${tag}: switches that are on are iOS green (${look.sw})`);
       ok(look.hero === 'General', `${tag}: the General page opens with its top card (${look.hero})`);
@@ -346,7 +346,7 @@ try {
       await setTheme(dark);
       ok(await openSettings(), `${tag}: Settings opens`);
       const look = await ev(LOOK);
-      ok(look.apple && !/rgba\(0, 0, 0, 0\)|transparent/.test(look.tileBg) && look.big === 'Settings 34px 700', `${tag}: Apple look on the phone too (${look.tileBg} / ${look.big})`);
+      ok(look.apple && !/rgba\(0, 0, 0, 0\)|transparent/.test(look.tileBg) && look.big === 'Settings 28px 700', `${tag}: Apple look on the phone too (${look.tileBg} / ${look.big})`);
       const cut = await ev(CUT);
       ok(cut.length === 0, `${tag}: no cut text in the list (${cut.slice(0, 4).join(' | ')})`);
       await shot(`${tag}-settings`);

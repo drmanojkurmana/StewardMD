@@ -7,7 +7,7 @@
  * Backward-compatible + additive: legacy doctor-sessions keep working untouched; backfillOrg() is an
  * idempotent, non-destructive migration that materialises a q_orgs doc for a legacy hospitalId.
  */
-import { fsGet, fsQuery, fsCommit, wCreate, wUpdate } from "./_fbfirestore.js";
+import { fsGet, fsQuery, fsCommit, wCreate, wUpdate, wDelete } from "./_fbfirestore.js";
 import { readAllOrThrow } from "./_fs_read_all.js";
 import { qAudit } from "./_queue_engine.js";
 import { appendOrgAudit } from "./_q_audit_chain.js";
@@ -211,6 +211,49 @@ export async function updateOrg(env, orgId, patch, actorId, auditEvent) {
   await fsCommit(env, [wUpdate(env, "q_orgs/" + sanitize(orgId), f)]);
   await audit(env, orgId, actorId, "org:update", "");
   return f;
+}
+/* Public page slug registry (q_public_slugs/<slug> = {orgId}). A slug is reserved globally with a
+ * create-only write in the SAME commit as the org change and its audit row, so two clinics can
+ * never own one slug. Changing a slug frees the old one only for the same clinic. */
+export async function publicSlugOwner(env, slug) {
+  const d = await fsGet(env, "q_public_slugs/" + sanitize(slug));
+  return d && d.fields && d.fields.orgId ? String(d.fields.orgId) : "";
+}
+/* expected: the page the caller read. The commit is guarded by the org's read version, so two saves at once
+ * cannot each reserve an address (one would stay taken forever) or overwrite each other. */
+export async function savePublicPage(env, orgId, value, actorId, action, expected) {
+  const cur = await getOrg(env, orgId); if (!cur) return { ok: false, error: "org_not_found" };
+  const doc = await fsGet(env, "q_orgs/" + sanitize(cur.id));
+  const page = (v) => JSON.stringify(M.org(Object.assign({}, cur, { publicPage: v })).publicPage);
+  if (!doc || page(doc.fields.publicPage) !== page(expected)) return { ok: false, error: "conflict" };
+  Object.assign(cur, M.org(Object.assign({ id: cur.id }, doc.fields)));
+  const before = (cur.publicPage && cur.publicPage.slug) || "";
+  const after = (value && value.slug) || "";
+  const writes = [wUpdate(env, "q_orgs/" + sanitize(orgId), M.org(Object.assign({}, cur, { publicPage: value })), { updateTime: doc.updateTime })];
+  if (after && after !== before) {
+    const owner = await publicSlugOwner(env, after);
+    if (owner && owner !== String(orgId)) return { ok: false, error: "slug_taken" };
+    if (!owner) writes.push(wCreate(env, "q_public_slugs/" + after, { orgId: String(orgId), slug: after, updatedAt: now() }));
+    if (before) {
+      const oldOwner = await publicSlugOwner(env, before);
+      if (oldOwner === String(orgId)) writes.push(wDelete(env, "q_public_slugs/" + before));
+    }
+  } else if (!after && before) {
+    const oldOwner = await publicSlugOwner(env, before);
+    if (oldOwner === String(orgId)) writes.push(wDelete(env, "q_public_slugs/" + before));
+  } else if (after && after === before) {
+    const owner = await publicSlugOwner(env, after);
+    if (owner && owner !== String(orgId)) return { ok: false, error: "slug_taken" };
+    if (!owner) writes.push(wCreate(env, "q_public_slugs/" + after, { orgId: String(orgId), slug: after, updatedAt: now() }));
+  }
+  try {
+    await appendOrgAudit(env, { ts: now(), hospitalId: String(orgId), ticketId: "", actor: String(actorId || ""), action: action || "org:public_page", meta: JSON.stringify({ slug: after, published: value && value.published === true }).slice(0, 200) }, writes);
+  } catch (e) {
+    if (!e || e.code !== "precondition") throw e;
+    const owner = after ? await publicSlugOwner(env, after) : "";
+    return { ok: false, error: owner && owner !== String(orgId) ? "slug_taken" : "conflict" };
+  }
+  return { ok: true, org: await getOrg(env, orgId) };
 }
 
 // ---- departments / OPDs (optional layers) ------------------------------------------------------

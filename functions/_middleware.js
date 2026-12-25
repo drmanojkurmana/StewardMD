@@ -274,6 +274,10 @@ export async function onRequest(context) {
   //     _rx_store.js never writes a patient field and functions/_rx_public.js decides what may be
   //     said), it is rate-limited per IP, it runs no script at all, and it is served noindex.
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin") ||
+      // /c/<slug> is the clinic's public page (functions/c/[slug].js): login-free by design, it shows
+      // only what the admin typed for that page. It must work on stewardmd.in and wardsynq.com alike;
+      // both are served by this same Pages project, so this one allow covers both hosts.
+      url.pathname.startsWith("/c/") ||
       url.pathname.startsWith("/vendor/") || url.pathname.startsWith("/followcare") ||
       url.pathname.startsWith("/pglog/v/") ||
       // /add/<StewardMD ID>: the colleague invite link (functions/add/[id].js). Opens the app through

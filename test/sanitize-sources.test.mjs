@@ -81,3 +81,15 @@ test("PDF writers and CSS selectors survive: every PDF the app builds still poin
   assert.match(r.read("css.js"), /sanford\] \.top\{/);
   assert.doesNotMatch(r.read("css.js"), /Harrison 22e/, "citations are still removed");
 });
+
+// "pages" is a count in a search index and base64 can look like a page reference. The build set it to null and cut 15 characters, so
+// finding a protocol by meaning was dead on every phone while every test on the repo's own file passed (iPhone, 2026-12-25).
+test("search index files leave the build byte for byte the same", async () => {
+  const fs = await import("node:fs"), os = await import("node:os"), path = await import("node:path"), cp = await import("node:child_process"), { fileURLToPath } = await import("node:url");
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), out = fs.mkdtempSync(path.join(os.tmpdir(), "smd-san-")), dir = path.join(out, "kb", "ai"); fs.mkdirSync(dir, { recursive: true });
+  const files = fs.readdirSync(path.join(root, "kb/ai")).filter((f) => /vec\.json$/.test(f)); assert.ok(files.includes("maik-proto-vec.json"));
+  for (const f of files) fs.copyFileSync(path.join(root, "kb/ai", f), path.join(dir, f));
+  cp.execFileSync("node", [path.join(root, "scripts/sanitize-sources.mjs"), out]);
+  for (const f of files) assert.ok(fs.readFileSync(path.join(dir, f)).equals(fs.readFileSync(path.join(root, "kb/ai", f))), f + " was changed by the build");
+  const j = JSON.parse(fs.readFileSync(path.join(dir, "maik-proto-vec.json"), "utf8")); assert.equal(typeof j.pages, "number"); assert.equal(Buffer.from(j.v, "base64").length, j.ids.length * j.dims);
+});

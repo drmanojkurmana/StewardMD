@@ -1,0 +1,31 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "apixaban managed colonoscopy polypectomy",
+   "nearest": null
+  },
+  "question": "How should apixaban be managed before and after a colonoscopy with polypectomy?"
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

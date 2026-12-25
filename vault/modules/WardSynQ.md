@@ -1467,3 +1467,9 @@ summary looked as though it stated a dose and stated none. `doseText()` fixes it
   What the row still cannot show, because `/ward/list` does not carry it: NEWS2 / acuity, open
   criticals, pending tasks, attending name, diagnosis. Those are the next joins for an Epic-grade
   round (server: `migrate-inpatient.js listWard`).
+
+## ICD diagnosis search needs a sign-in (2026-12-25)
+`/api/icd/*` refuses unknown callers since the 2026-12-21 security change; an Origin opens nothing. On wardsynq.com there is no App Check, so the
+search answered "unavailable" to everyone. `ward.js` now sends the caller's own sign-in and the route accepts a live staff session
+(`liveStaffSession`: revoked, disabled or owing two-step = refused). `/api/schemes/*` has the same gate and does NOT accept staff sessions.
+Tests: `test/wardsynq-icd-signin.test.mjs`.

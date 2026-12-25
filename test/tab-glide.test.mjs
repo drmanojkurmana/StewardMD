@@ -43,6 +43,6 @@ assert.match(js, /\.rnav-tabbar/); // in denylist only
 assert.doesNotMatch(js, /sel = .*rnav-tabbar/);
 assert.doesNotMatch(js, /class\*=\"-tabs\"|class\*=\"-seg\"|role="tablist"\],/);
 assert.doesNotMatch(css, /rnav-tabbar/);
-assert.match(js, /version: "tg9"/);
+assert.match(js, /version: "tg\d+"/);
 assert.match(js, /function alignClear\(\)/); // X centre mirrors search-icon inset (owner 2026-12-20)
 console.log("tab-glide assertions pass");

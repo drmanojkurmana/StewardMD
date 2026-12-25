@@ -1,0 +1,534 @@
+{
+  "id": "meningitis",
+  "kind": "drill",
+  "level": "mbbs",
+  "review": "ai_drafted",
+  "timeLimitSec": 480,
+  "title": {
+    "en": "Acute bacterial meningitis drill",
+    "hi": "Acute bacterial meningitis ड्रिल"
+  },
+  "scenario": {
+    "en": "It is 11 pm in the emergency department. A 58-year-old man with diabetes arrives with 18 hours of high fever, severe headache and worsening confusion. His wife says he is usually sharp. Temp 39.2 C, HR 116/min, BP 114/72 mmHg, RR 22/min, SpO2 97% on air, GCS 12 (E3 V4 M5). He has neck stiffness and subtle right arm drift. There is a cluster of small purple spots on both shins that do not fade with glass pressure. Teaching scenario, not a real patient.",
+    "hi": "इमरजेंसी में रात के 11 बजे हैं। Diabetes से पीड़ित 58 वर्षीय पुरुष 18 घंटे के तेज़ बुखार, गंभीर सिरदर्द और बढ़ते भ्रम के साथ आए हैं। पत्नी के अनुसार वे सामान्यतः बिल्कुल सतर्क रहते हैं। Temp 39.2 C, HR 116/min, BP 114/72 mmHg, RR 22/min, SpO2 97% हवा पर, GCS 12 (E3 V4 M5)। गर्दन अकड़ी है और दाएँ हाथ में हल्की गिरावट (drift) है। दोनों टाँगों पर छोटे बैंगनी धब्बे हैं जो ग्लास दबाने पर भी फीके नहीं पड़ते। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    {
+      "label": "StewardMD clinical protocol: Acute bacterial meningitis (adult)",
+      "path": "kb/clinical-protocols/acute-bacterial-meningitis.json"
+    },
+    {
+      "label": "NICE NG240: Meningitis (bacterial) and meningococcal disease (recommendations)",
+      "url": "https://www.nice.org.uk/guidance/ng240/chapter/Recommendations"
+    }
+  ],
+  "stages": [
+    {
+      "id": "triage",
+      "src": 0,
+      "timeSec": 30,
+      "vitals": { "hr": 116, "bp": "114/72", "rr": 22, "spo2": 97 },
+      "prompt": {
+        "en": "He has fever, confusion, neck stiffness and a non-blanching rash. What is your immediate move?",
+        "hi": "उसे बुखार, भ्रम, गर्दन की अकड़न और दबाने पर फीका न पड़ने वाला rash है। आपका तुरंत कदम क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "delaytrap",
+          "text": {
+            "en": "Send routine bloods and let him rest on a trolley until the radiology slot opens for CT.",
+            "hi": "सामान्य खून की जाँच भेजें और CT का नंबर आने तक ट्रॉली पर आराम करने दें।"
+          },
+          "feedback": {
+            "en": "Leaving suspected meningococcal sepsis and meningitis unwatched risks rapid shock and death.",
+            "hi": "संदिग्ध meningococcal sepsis और meningitis में इंतज़ार कराने से तेज़ शॉक और मृत्यु का ख़तरा बढ़ता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "critical": true,
+          "next": "cultures",
+          "text": {
+            "en": "Move to resus, check ABC and bedside glucose, give oxygen if SpO2 is low, get IV access and isolate with droplet precautions.",
+            "hi": "रिसस में लें, ABC व bedside glucose देखें, SpO2 कम हो तो oxygen दें, IV लाइन लगाएँ और droplet precautions में रखें।"
+          },
+          "feedback": {
+            "en": "Correct. Stabilise, check glucose immediately, and apply droplet precautions for possible meningococcal disease.",
+            "hi": "सही। पहले स्थिर करें, तुरंत glucose जाँचें और संभावित meningococcal बीमारी के लिए droplet precautions अपनाएँ।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "delaytrap",
+          "text": {
+            "en": "Give an oral fever tablet and recheck his mental state after 1 hour.",
+            "hi": "बुखार की गोली देकर 1 घंटे बाद मानसिक स्थिति दोबारा देखें।"
+          },
+          "feedback": {
+            "en": "Non-blanching rash with fever and confusion is an immediate emergency, not a mild viral fever.",
+            "hi": "बुखार व भ्रम के साथ दबाने पर फीका न पड़ने वाला rash हल्का viral नहीं, गंभीर आपातकाल है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delaytrap",
+      "src": 0,
+      "timeSec": 30,
+      "vitals": { "hr": 130, "bp": "92/58", "spo2": 94 },
+      "prompt": {
+        "en": "Forty minutes later he is colder, BP drops to 92/58 mmHg and GCS falls to 10. Next?",
+        "hi": "चालीस मिनट बाद हाथ-पैर ठंडे हैं, BP 92/58 mmHg पर आ गया और GCS 10 हो गया। आगे क्या?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "next": "cultures",
+          "text": {
+            "en": "Escalate to resus, start IV fluids, alert senior ICU team, draw blood cultures and prepare immediate IV therapy.",
+            "hi": "रिसस में लें, IV fluid दें, सीनियर ICU टीम बुलाएँ, blood culture लें और तुरंत IV इलाज की तैयारी करें।"
+          },
+          "feedback": {
+            "en": "Late, but the right rescue. Never wait for imaging when sepsis and meningitis are progressing.",
+            "hi": "देर हुई, पर सही बचाव। Sepsis और meningitis बढ़ते समय scan का इंतज़ार न करें।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "cultures",
+          "text": {
+            "en": "Order an outpatient MRI appointment for the morning.",
+            "hi": "सुबह के लिए outpatient MRI लिख दें।"
+          },
+          "feedback": {
+            "en": "He is entering septic shock and needs resuscitation and IV antibiotics right now.",
+            "hi": "वह septic shock में जा रहा है और उसे अभी resuscitation व IV antibiotics चाहिए।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "cultures",
+          "text": {
+            "en": "Perform a quick lumbar puncture before putting in an IV line.",
+            "hi": "IV लाइन लगाने से पहले जल्दी lumbar puncture कर दें।"
+          },
+          "feedback": {
+            "en": "Shock and focal signs make LP unsafe right now. Stabilise and treat first.",
+            "hi": "शॉक और focal संकेतों में अभी LP सुरक्षित नहीं। पहले स्थिर कर इलाज दें।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cultures",
+      "src": 1,
+      "timeSec": 35,
+      "prompt": {
+        "en": "Bedside glucose is normal. The CT scanner is down the corridor with a 45-minute wait. What comes first?",
+        "hi": "Bedside glucose सामान्य है। CT में 45 मिनट का इंतज़ार है। सबसे पहले क्या करेंगे?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "listeria",
+          "text": {
+            "en": "Hold all antibiotics until after CT and lumbar puncture so cultures stay pure.",
+            "hi": "Culture साफ़ रखने के लिए CT और LP के बाद तक सभी antibiotics रोक दें।"
+          },
+          "feedback": {
+            "en": "Delaying antibiotics for imaging or LP raises mortality sharply. Blood cultures first, then treat within 1 hour.",
+            "hi": "Scan या LP के लिए antibiotics रोकने से मृत्यु दर तेज़ी से बढ़ती है। Blood culture लेकर 1 घंटे में इलाज शुरू करें।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "critical": true,
+          "next": "listeria",
+          "text": {
+            "en": "Take two sets of blood cultures and start unit-protocol IV antibiotics plus IV dexamethasone within 1 hour.",
+            "hi": "दो blood culture सेट लें और 1 घंटे के भीतर प्रोटोकॉल अनुसार IV antibiotics व IV dexamethasone दें।"
+          },
+          "feedback": {
+            "en": "Exact first-hour rule: blood cultures, then antibiotics and dexamethasone promptly without waiting for CT or LP.",
+            "hi": "पहले घंटे का सही नियम: blood culture, फिर CT या LP का इंतज़ार किए बिना antibiotics और dexamethasone।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "listeria",
+          "text": {
+            "en": "Give dexamethasone alone now and wait until tomorrow for antibiotics.",
+            "hi": "अभी केवल dexamethasone दें और antibiotics कल शुरू करें।"
+          },
+          "feedback": {
+            "en": "Steroids never replace urgent antibacterial therapy.",
+            "hi": "Steroids कभी तुरंत antibacterial इलाज की जगह नहीं ले सकते।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "listeria",
+      "src": 0,
+      "timeSec": 35,
+      "prompt": {
+        "en": "He is 58 years old with diabetes. Which extra organism must the first antibiotic dose cover?",
+        "hi": "वह 58 साल के हैं और उन्हें diabetes है। Antibiotic की पहली ही खुराक में किस अतिरिक्त कीटाणु का कवर होना चाहिए?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "ctcheck",
+          "text": {
+            "en": "No extra cover is ever needed in adults.",
+            "hi": "वयस्कों में कभी अतिरिक्त कवर की ज़रूरत नहीं होती।"
+          },
+          "feedback": {
+            "en": "Age over 50, pregnancy, diabetes and immunocompromise all raise risk for Listeria.",
+            "hi": "50 से ज़्यादा उम्र, गर्भावस्था, diabetes और कम प्रतिरोधक क्षमता में Listeria का जोखिम बढ़ता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "ctcheck",
+          "text": {
+            "en": "Give an antifungal drug routinely for every febrile adult.",
+            "hi": "बुखार वाले हर वयस्क को सामान्य रूप से antifungal दें।"
+          },
+          "feedback": {
+            "en": "Cryptococcal cover is driven by HIV or severe immunosuppression, not routine adult bacterial meningitis.",
+            "hi": "Cryptococcal कवर HIV या गंभीर कम प्रतिरोधक क्षमता में देखा जाता है, हर bacterial meningitis में नहीं।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": true,
+          "critical": true,
+          "next": "ctcheck",
+          "text": {
+            "en": "Add Listeria cover per unit protocol, since cephalosporins alone do not treat Listeria.",
+            "hi": "प्रोटोकॉल अनुसार Listeria कवर जोड़ें, क्योंकि अकेले cephalosporin Listeria को नहीं मारते।"
+          },
+          "feedback": {
+            "en": "Correct. Ceftriaxone misses Listeria. Check age over 50, pregnancy, diabetes, alcohol misuse and immunocompromise.",
+            "hi": "सही। Ceftriaxone Listeria पर असर नहीं करता। उम्र 50+, गर्भावस्था, diabetes, शराब और कम प्रतिरोधक क्षमता देखें।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ctcheck",
+      "src": 0,
+      "timeSec": 35,
+      "prompt": {
+        "en": "Antibiotics and dexamethasone are running. He has subtle right arm drift. Should you do LP now or CT first?",
+        "hi": "Antibiotics और dexamethasone चल रहे हैं। दाएँ हाथ में हल्की गिरावट है। अभी LP करें या पहले CT?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "critical": true,
+          "next": "lpprep",
+          "text": {
+            "en": "Get CT head before LP because of the focal neurological deficit (right arm drift).",
+            "hi": "Focal न्यूरोलॉजिकल संकेत (दाएँ हाथ की गिरावट) होने से LP से पहले CT head कराएँ।"
+          },
+          "feedback": {
+            "en": "Right. Focal deficit, new seizure, GCS below 10 or falling fast, abnormal pupils, papilloedema or severe immunocompromise require CT before LP.",
+            "hi": "सही। Focal कमज़ोरी, नया दौरा, GCS 10 से कम या तेज़ी से गिरता, असामान्य पुतलियाँ, papilloedema या गंभीर कम प्रतिरोधक क्षमता में LP से पहले CT ज़रूरी है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "herniation",
+          "text": {
+            "en": "Go straight to LP now because CT is only for coma.",
+            "hi": "सीधे LP कर दें क्योंकि CT केवल कोमा के लिए होता है।"
+          },
+          "feedback": {
+            "en": "A focal limb drift warns of a mass lesion, abscess or swelling where LP can trigger herniation.",
+            "hi": "हाथ की गिरावट गाँठ, फोड़े या सूजन का संकेत हो सकती है जहाँ LP से herniation का ख़तरा होता है।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "lpprep",
+          "text": {
+            "en": "Cancel both CT and LP permanently since antibiotics have started.",
+            "hi": "Antibiotics शुरू हो चुके हैं इसलिए CT और LP दोनों हमेशा के लिए रद्द कर दें।"
+          },
+          "feedback": {
+            "en": "You still need CT to check safety and LP once safe so you identify the exact organism.",
+            "hi": "सुरक्षा देखने के लिए CT और सुरक्षित होने पर कीटाणु पहचानने के लिए LP अब भी ज़रूरी है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "herniation",
+      "src": 0,
+      "timeSec": 30,
+      "vitals": { "hr": 58, "bp": "178/98", "rr": 12 },
+      "prompt": {
+        "en": "Warning sign! Before the LP needle is placed, you spot a wider left pupil and rising BP. What now?",
+        "hi": "चेतावनी! LP की सुई डालने से पहले बाईं पुतली चौड़ी और BP बढ़ता दिखा। अब क्या करें?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "lpprep",
+          "text": {
+            "en": "Finish the LP quickly so the CSF pressure drops.",
+            "hi": "दबाव घटाने के लिए जल्दी से LP पूरा कर दें।"
+          },
+          "feedback": {
+            "en": "Never do an LP when herniation threatens. Lowering spinal pressure pulls the brainstem down.",
+            "hi": "Herniation के ख़तरे में कभी LP न करें। रीढ़ से दबाव कम होने से brainstem नीचे खिंच सकता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "next": "lpprep",
+          "text": {
+            "en": "Abort LP, call ICU/neurosurgery, raise head of bed, protect airway, give osmotic therapy by the unit protocol and arrange immediate CT head.",
+            "hi": "LP रोकें, ICU/neurosurgery बुलाएँ, सिर थोड़ा ऊँचा करें, airway सुरक्षित करें, प्रोटोकॉल अनुसार osmotic इलाज दें और तुरंत CT head कराएँ।"
+          },
+          "feedback": {
+            "en": "Correct rescue. Recognising impending herniation before puncture saves the patient's life.",
+            "hi": "सही बचाव। सुई लगाने से पहले herniation का ख़तरा पहचानना जान बचा सकता है।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "lpprep",
+          "text": {
+            "en": "Turn off the lights and recheck in 2 hours.",
+            "hi": "रोशनी बंद करें और 2 घंटे बाद दोबारा देखें।"
+          },
+          "feedback": {
+            "en": "Unequal pupil with hypertension and slow pulse is urgent raised intracranial pressure.",
+            "hi": "असमान पुतली, बढ़ा BP और धीमी नाड़ी बढ़े हुए दिमागी दबाव का आपात संकेत है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lpprep",
+      "src": 0,
+      "timeSec": 35,
+      "prompt": {
+        "en": "CT shows no mass effect, shift or bleed. His pupils are equal and reactive, GCS and BP are steady, clotting and platelets are safe, and the senior team agrees LP is safe. What do you send from LP?",
+        "hi": "CT में कोई गाँठ, shift या ब्लीड नहीं है। पुतलियाँ बराबर हैं और रोशनी पर सिकुड़ती हैं, GCS और BP स्थिर हैं, clotting और platelets सुरक्षित हैं, और सीनियर टीम मानती है कि LP सुरक्षित है। LP से क्या भेजेंगे?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "csfread",
+          "text": {
+            "en": "Only a single bottle for routine Gram stain.",
+            "hi": "सामान्य Gram stain के लिए केवल एक बोतल।"
+          },
+          "feedback": {
+            "en": "A negative Gram stain never rules out bacterial meningitis, and you will miss glucose ratio and PCR.",
+            "hi": "Negative Gram stain से bacterial meningitis खारिज नहीं होती और glucose अनुपात व PCR छूट जाएँगे।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "next": "csfread",
+          "text": {
+            "en": "Opening pressure, cell count, protein, glucose with paired plasma glucose, Gram stain, culture, PCR and a spare tube.",
+            "hi": "Opening pressure, cell count, protein, CSF glucose और साथ में blood glucose, Gram stain, culture, PCR और एक अतिरिक्त tube।"
+          },
+          "feedback": {
+            "en": "Well done. Paired blood glucose is vital to interpret CSF glucose, and a spare tube supports TB or viral testing.",
+            "hi": "शाबाश। CSF glucose समझने के लिए साथ का blood glucose ज़रूरी है और अतिरिक्त tube TB या viral जाँच में काम आती है।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "csfread",
+          "text": {
+            "en": "Skip glucose because it is irrelevant once antibiotics are started.",
+            "hi": "Antibiotics चलने से glucose जाँचना छोड़ दें।"
+          },
+          "feedback": {
+            "en": "Low CSF glucose persists briefly and strongly distinguishes bacterial from typical viral meningitis.",
+            "hi": "कम CSF glucose कुछ समय तक बना रहता है और bacterial व viral meningitis में साफ़ अंतर बताता है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "csfread",
+      "src": 0,
+      "timeSec": 35,
+      "prompt": {
+        "en": "CSF shows high neutrophils, raised protein and CSF to blood glucose ratio 0.25. Which pattern is this?",
+        "hi": "CSF में बढ़े neutrophils, बढ़ा protein और CSF से खून के glucose का अनुपात 0.25 है। यह कौन-सा पैटर्न है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "isolation",
+          "text": {
+            "en": "Typical uncomplicated viral meningitis.",
+            "hi": "सामान्य viral meningitis।"
+          },
+          "feedback": {
+            "en": "Viral meningitis usually shows lymphocytes and normal CSF glucose.",
+            "hi": "Viral meningitis में आमतौर पर lymphocytes और सामान्य glucose होता है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": true,
+          "next": "isolation",
+          "text": {
+            "en": "Typical bacterial meningitis; continue full empirical cover until culture and PCR return.",
+            "hi": "ठेठ bacterial meningitis; culture और PCR आने तक पूरा शुरुआती इलाज जारी रखें।"
+          },
+          "feedback": {
+            "en": "Correct. Neutrophil predominance with CSF to blood glucose ratio below 0.4 points strongly to bacterial meningitis.",
+            "hi": "सही। Neutrophils की अधिकता और 0.4 से कम glucose अनुपात bacterial meningitis दर्शाता है।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "isolation",
+          "text": {
+            "en": "Normal CSF requiring immediate discharge.",
+            "hi": "सामान्य CSF है, तुरंत घर भेजें।"
+          },
+          "feedback": {
+            "en": "This is markedly abnormal and life-threatening without continued IV antibiotics.",
+            "hi": "यह बहुत असामान्य है और लगातार IV antibiotics के बिना जानलेवा हो सकता है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "isolation",
+      "src": 0,
+      "timeSec": 35,
+      "prompt": {
+        "en": "With the petechial rash, what infection-control and public-health step is required?",
+        "hi": "Petechial rash के साथ संक्रमण-नियंत्रण और जनस्वास्थ्य का कौन-सा कदम ज़रूरी है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": true,
+          "next": "reassess",
+          "text": {
+            "en": "Maintain droplet precautions until 24 hours of effective antibiotics and notify public health for close-contact prophylaxis.",
+            "hi": "प्रभावी antibiotics के 24 घंटे पूरे होने तक droplet precautions रखें और करीबी संपर्कों की रोकथाम हेतु सार्वजनिक स्वास्थ्य को सूचित करें।"
+          },
+          "feedback": {
+            "en": "Spot on. Close household contacts may need preventive antibiotics per national guidelines.",
+            "hi": "बिल्कुल सही। राष्ट्रीय गाइडलाइन अनुसार करीबी परिजनों को रोकथाम की दवा लग सकती है।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "reassess",
+          "text": {
+            "en": "No precautions are needed once the patient is in a ward bed.",
+            "hi": "वार्ड के बिस्तर पर आने के बाद किसी सावधानी की ज़रूरत नहीं।"
+          },
+          "feedback": {
+            "en": "Meningococcal disease spreads through respiratory droplets until 24 hours of effective treatment.",
+            "hi": "Meningococcal बीमारी प्रभावी इलाज के 24 घंटे तक साँस की बूँदों से फैल सकती है।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": false,
+          "next": "reassess",
+          "text": {
+            "en": "Wait until discharge next week before notifying anyone.",
+            "hi": "अगले हफ़्ते छुट्टी होने तक किसी को सूचित न करें।"
+          },
+          "feedback": {
+            "en": "Early notification lets close contacts receive preventive treatment promptly.",
+            "hi": "जल्दी सूचना देने से करीबी संपर्कों को समय पर सुरक्षा मिलती है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reassess",
+      "src": 1,
+      "timeSec": 35,
+      "prompt": {
+        "en": "At 48 hours he is alert and improving; cultures confirm the organism. What finishes safe hospital care?",
+        "hi": "48 घंटे बाद वह सतर्क हैं और सुधार हो रहा है; culture में कीटाणु की पुष्टि हो गई। सुरक्षित देखभाल कैसे पूरी करें?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "correct": false,
+          "next": "end",
+          "text": {
+            "en": "Stop all antibiotics immediately because his fever dropped.",
+            "hi": "बुखार उतर गया इसलिए सारी antibiotics तुरंत रोक दें।"
+          },
+          "feedback": {
+            "en": "Stopping early risks relapse and severe neurological harm. Complete the full guided course.",
+            "hi": "जल्दी बंद करने से बीमारी लौट सकती है। पूरा निर्धारित कोर्स पूरा करें।"
+          }
+        },
+        {
+          "id": "b",
+          "correct": false,
+          "next": "end",
+          "text": {
+            "en": "Skip hearing checks because adults never lose hearing after meningitis.",
+            "hi": "सुनने की जाँच छोड़ें क्योंकि वयस्कों की सुनवाई कभी नहीं जाती।"
+          },
+          "feedback": {
+            "en": "Sensorineural hearing loss is a common complication after bacterial meningitis, especially pneumococcal.",
+            "hi": "Bacterial meningitis के बाद सुनने की क्षमता जाना आम समस्या है, खासकर pneumococcal में।"
+          }
+        },
+        {
+          "id": "c",
+          "correct": true,
+          "next": "end",
+          "text": {
+            "en": "Narrow IV therapy to sensitivities, stop dexamethasone unless it is pneumococcus or H. influenzae type b, complete the guideline course, and arrange hearing and neurological follow-up.",
+            "hi": "Sensitivity अनुसार IV इलाज सीमित करें, pneumococcus या H. influenzae type b न हो तो dexamethasone बंद करें, पूरा कोर्स चलाएँ, और सुनने व न्यूरोलॉजिकल फ़ॉलो-अप तय करें।"
+          },
+          "feedback": {
+            "en": "Complete care. Targeted antibiotics, hearing review and cognitive follow-up protect long-term recovery.",
+            "hi": "संपूर्ण देखभाल। सटीक antibiotics, सुनने की जाँच और फ़ॉलो-अप लंबी रिकवरी सुरक्षित रखते हैं।"
+          }
+        }
+      ]
+    }
+  ]
+}

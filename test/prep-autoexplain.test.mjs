@@ -17,7 +17,8 @@ const REPLY = { key: "IV N-acetylcysteine now — the level is above the treatme
 function memR2() { const m = new Map(); return { m, async get(k) { return m.has(k) ? { text: async () => m.get(k) } : null; }, async put(k, v) { m.set(k, v); } }; }
 function memKV() { const m = new Map(); return { m, async get(k) { return m.has(k) ? m.get(k) : null; }, async put(k, v) { m.set(k, String(v)); } }; }
 function env(extra) { return { ANTHROPIC_API_KEY: "sk-test-key-xxxxxxxx", ANTHROPIC_BASE_URL: "https://api.test", PREP_BANK_R2: memR2(), UPDATES_KV: memKV(), ...extra }; }
-const req = (b) => new Request("https://x/api/prep/explain", { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "1.2.3.4" }, body: JSON.stringify(b) });
+globalThis.__SMD_TEST_TRUST_CF_ACCESS_HEADER = true; // test identity stand-in (cfAccessEmail verifies the Access JWT in production)
+const req = (b) => new Request("https://x/api/prep/explain", { method: "POST", headers: { "Content-Type": "application/json", "CF-Connecting-IP": "1.2.3.4", "Cf-Access-Authenticated-User-Email": "doc@example.com" }, body: JSON.stringify(b) });
 function stubFetch(reply, log) {
   return async (url, init) => {
     log.push({ url: String(url), body: JSON.parse(init.body), headers: init.headers });
@@ -72,9 +73,9 @@ test("route: limits, switch and bad replies", async () => {
     assert.equal((await X.onRequestPost({ request: req(Q), env: env({ PREP_AX_ON: "0" }) })).status, 503);
     assert.equal((await X.onRequestPost({ request: req(Q), env: env({ ANTHROPIC_API_KEY: "" }) })).status, 503);
     assert.equal((await X.onRequestPost({ request: req({ q: "x" }), env: env() })).status, 400);
-    const e = env({ PREP_AX_GUEST_DAY: "1" }), w = waitAll();
+    const e = env({ PREP_AX_USER_DAY: "1" }), w = waitAll();
     assert.equal((await X.onRequestPost({ request: req(Q), env: e, waitUntil: w.waitUntil })).status, 200); await w.done();
-    assert.equal((await X.onRequestPost({ request: req({ ...Q, a: 0 }), env: e })).status, 429, "guest cap");
+    assert.equal((await X.onRequestPost({ request: req({ ...Q, a: 0 }), env: e })).status, 429, "user cap");
     assert.equal((await X.onRequestPost({ request: req(Q), env: e })).status, 200, "a cached one is never capped");
     const e2 = env(); e2.UPDATES_KV.m.set("prep:ax:usd:" + new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), "9");
     assert.equal(((await (await X.onRequestPost({ request: req(Q), env: e2 })).json()).error), "budget");

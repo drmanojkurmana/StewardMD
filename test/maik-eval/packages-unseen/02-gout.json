@@ -1,0 +1,393 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "crystal_arthritis",
+    "name": "Crystal arthritis (gout / pseudogout)",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Initial gout flares are usually monoarticular; the first metatarsophalangeal joint (podagra) is involved in 70-90% of cases, followed by tarsal joints, ankles, and knees. Oligo- and polyarticular flares emerge over time (Harrison 22e p.2958).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Gout flares often begin at night to early morning, are among the most painful conditions humans experience, and the affected joint becomes warm, red, tender, and very swollen, frequently mimicking cellulitis (pseudocellulitis) (Harrison 22e p.2958).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Untreated flares usually subside spontaneously within 1-2 weeks, with symptom-free intervals (intercritical gout) until the next episode (Harrison 22e p.2958).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Serum urate can be normal or low during an acute flare because inflammatory cytokines such as IL-6 are uricosuric and can lower urate by about 2 mg/dL; seek historical or post-flare urate values instead (Harrison 22e p.2959).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "In CPP crystal arthritis (pseudogout) the knee is most commonly affected, followed by the wrist; the first MTP joint (podagra) is rarely involved, a useful distinguishing clue from gout (Harrison 22e p.2960).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Initial acute CPPD attacks tend to last longer than typical gout flares, sometimes weeks to months (Harrison 22e p.2960).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Acute CPPD can be precipitated by trauma, severe medical illness, or surgery (especially parathyroidectomy, which rapidly lowers serum calcium and magnesium and sheds crystals) (Harrison 22e p.2960).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Women account for only about 5-20% of gout patients; most are postmenopausal, elderly, and often on diuretics with coexisting osteoarthritis, hypertension, or mild renal insufficiency. Premenopausal gout is rare (Harrison 22e p.2958).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Polarized light microscopy of synovial fluid - MSU: needle/rod-shaped, strongly negatively birefringent; CPP: rhomboid/rod-shaped, weakly positively or non-birefringent; apatite: non-birefringent (requires alizarin red S staining or electron microscopy); calcium oxalate: bipyramidal, variable/strong birefringence, alizarin red S positive (Harrison 22e p.2959, p.2961-2962)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Synovial fluid Gram stain and culture to exclude coexisting septic arthritis (Harrison 22e p.2958, p.2961)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Synovial fluid leukocyte count - gout flare typically 5000-75,000/uL; acute CPPD ~24,000/uL (range several thousand to 100,000); apatite and calcium oxalate usually <2000/uL (Harrison 22e p.2959, p.2961-2962)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Arthrocentesis of an unaffected first MTP joint or knee between flares can still demonstrate MSU crystals (Harrison 22e p.2959)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Plain radiographs - advanced gout: well-defined erosions with sclerotic/overhanging margins, soft tissue tophi; CPPD: punctate/linear chondrocalcinosis in fibrocartilage or hyaline cartilage (Harrison 22e p.2959, p.2961)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Musculoskeletal ultrasound - double-contour sign over articular cartilage indicating MSU deposition; can also reveal chondrocalcinosis in CPPD (Harrison 22e p.2959, p.2961)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Dual-energy CT - identifies MSU crystals by chemical composition (Harrison 22e p.2959)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Baseline labs to assess comorbidities and treatment safety: serum creatinine, liver function tests, hemoglobin, WBC count, HbA1c, lipids (Harrison 22e p.2959)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "In CPPD patients under 50, evaluate for metabolic/familial causes: serum calcium, phosphorus, alkaline phosphatase, magnesium, iron, transferrin (Harrison 22e p.2960)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "HLA-B*5801 screening before allopurinol in high-prevalence populations (Southeast Asian, Pacific Islander/Native Hawaiian, Black patients) to reduce risk of severe cutaneous adverse reactions (knowledge point) (Harrison 22e p.2960)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.384, p.2956-2962"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Crystal arthritis (gout / pseudogout): Aspirate the joint: crystals confirm gout/pseudogout; Gram stain/culture EXCLUDES septic arthritis. Acute attack: NSAID, or colchicine, or corticosteroid (oral/intra-articular); choose by comorbidity. Rest, ice, analgesia; continue any established urate-lowering therapy through the attack. Never stop established urate-lowering therapy during a flare; starting it during the flare is acceptable with anti-inflammatory prophylaxis rather than waiting for the flare to settle (ACR 2020). Address risk factors (diuretics, alcohol, renal function).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Joint aspiration (crystals + culture); Serum urate (after flare), renal function",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Crystal arthritis (gout / pseudogout): naproxen: 500 mg oral twice daily until attack settles, then taper — First-line for acute flare in patients without renal/GI/cardiovascular contraindication; co-prescribe gastroprotection if indicated.; colchicine: 0.5 mg (500 mcg) 2–3 times daily (e.g. 1 mg then 0.5 mg 1 h later on day 1) oral until symptoms relieved (max ~6 mg/course) — Useful when NSAIDs are contraindicated. Reduce dose in renal impairment and with interacting drugs; low-dose regimens are as effective and better tolerated.; prednisolone: 30–35 mg once daily oral for ~5 days (or intra-articular for a single joint) — Preferred where NSAIDs and colchicine are contraindicated (e.g. renal impairment); intra-articular steroid for an isolated large joint once sepsis excluded.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Crystal arthritis (gout / pseudogout): Aspirate the joint: crystals confirm gout/pseudogout; Gram stain/culture EXCLUDES septic arthritis. Acute attack: NSAID, or colchicine, or corticosteroid (oral/intra-articular); choose by comorbidity. Rest, ice, analgesia; continue any established urate-lowering therapy through the attack. Never stop established urate-lowering therapy during a flare; starting it during the flare is acceptable with anti-inflammatory prophylaxis rather than waiting for the flare to settle (ACR 2020). Address risk factors (diuretics, alcohol, renal function).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (adjunct) for Crystal arthritis (gout / pseudogout): allopurinol: start 100 mg once daily (50 mg if CKD), titrate to serum urate target <360 micromol/L oral once daily, titrated every 2–4 weeks — Long-term urate-lowering to prevent recurrence. Do not start during an acute flare for the first time; when starting, cover with flare prophylaxis (low-dose colchicine or NSAID).",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "gout pseudogout podagra urate tophi monoarthritis"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "crystal_arthritis#management.treatment#2",
+    "diseaseId": "crystal_arthritis",
+    "section": "management.treatment",
+    "text": "Treatment (adjunct) for Crystal arthritis (gout / pseudogout): allopurinol: start 100 mg once daily (50 mg if CKD), titrate to serum urate target <360 micromol/L oral once daily, titrated every 2–4 weeks — Long-term urate-lowering to prevent recurrence. Do not start during an acute flare for the first time; when starting, cover with flare prophylaxis (low-dose colchicine or NSAID).",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 24.082
+   },
+   {
+    "chunkId": "crystal_arthritis#harrison.pearl#11",
+    "diseaseId": "crystal_arthritis",
+    "section": "harrison.pearl",
+    "text": "Hyperuricemia and gout are part of the insulin-resistance syndrome and associate with cardiometabolic-kidney comorbidities: obesity, hypertension, type 2 diabetes, myocardial infarction, stroke, CKD, and urate nephrolithiasis (Harrison 22e p.2956).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e Ch.384, p.2956-2962"
+    },
+    "score": 20.788
+   },
+   {
+    "chunkId": "crystal_arthritis#harrison.nonInfectiousMimic#1",
+    "diseaseId": "crystal_arthritis",
+    "section": "harrison.nonInfectiousMimic",
+    "text": "Acute CPP crystal arthritis (pseudogout) mimics acute gout flares (Harrison 22e p.2960)",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e Ch.384, p.2956-2962"
+    },
+    "score": 18.699
+   },
+   {
+    "chunkId": "ckd#management.treatment#1",
+    "diseaseId": "ckd",
+    "section": "management.treatment",
+    "text": "Treatment (management) for Chronic kidney disease: ramipril: 2.5–10 mg PO once daily — First-line for albuminuric CKD/hypertension: reduces proteinuria and slows progression; monitor K⁺ and creatinine after initiation.; dapagliflozin: 10 mg PO once daily — Slows CKD progression and reduces cardiovascular/renal events in albuminuric CKD (diabetic and non-diabetic).; atorvastatin: 20 mg PO once daily — KDIGO recommends statin therapy in adults with CKD to reduce cardiovascular risk.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 18.293
+   },
+   {
+    "chunkId": "crystal_arthritis#harrison.pathophysiology#1",
+    "diseaseId": "crystal_arthritis",
+    "section": "harrison.pathophysiology",
+    "text": "Gout arises from an increased body urate pool due to chronic hyperuricemia, leading to supersaturation and crystallization of monosodium urate (MSU) within joints and connective tissue. Hyperuricemia is predominantly due to impaired renal urate excretion (~90%) and less often urate overproduction (~10%); a minority (~10%) of cases reflect inherited metabolic disorders (PRPP synthetase superactivity, HPRT deficiency). Crystal shedding from inert synovial deposits, triggered by metabolic factors, diuresis, rapid urate changes (including urate-lowering therapy initiation), local trauma, or medical illness, activates resident synovial phagocytes (monocytes/macrophages, mast cells) and the NLRP3 inflammasome, generating IL-1beta and other proinflammatory cytokines (IL-6, IL-8, TNF-alpha). Phagocytosis of MSU crystals by neutrophils with a respiratory burst amplifies the acute inflammatory response. Persistent MSU deposition produces tophi (granulomatous inflammation around crystals) and chronic erosive gouty arthritis. In CPPD, increased cartilage inorganic pyrophosphate (largely from extracellular ATP breakdown, regulated by the ANKH transporter) combines with calcium to form CPP crystals; their release similarly drives inflammasome-mediated inflammation, analogous to hyperuricemia in gout. Apatite and calcium oxalate crystals can likewise stimulate synovial cell proliferation and release of proteases, collagenases, and prostaglandin E2, contributing to joint destruction (Harrison 22e p.2956-2962).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e Ch.384, p.2956-2962"
+    },
+    "score": 18.215
+   },
+   {
+    "chunkId": "crystal_arthritis#management#1",
+    "diseaseId": "crystal_arthritis",
+    "section": "management",
+    "text": "Management / how to treat Crystal arthritis (gout / pseudogout): Aspirate the joint: crystals confirm gout/pseudogout; Gram stain/culture EXCLUDES septic arthritis. Acute attack: NSAID, or colchicine, or corticosteroid (oral/intra-articular); choose by comorbidity. Rest, ice, analgesia; continue any established urate-lowering therapy through the attack. Never stop established urate-lowering therapy during a flare; starting it during the flare is acceptable with anti-inflammatory prophylaxis rather than waiting for the flare to settle (ACR 2020). Address risk factors (diuretics, alcohol, renal function).",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 18.215
+   },
+   {
+    "chunkId": "crystal_arthritis#management#2",
+    "diseaseId": "crystal_arthritis",
+    "section": "management",
+    "text": "Management steps (management) for Crystal arthritis (gout / pseudogout): Aspirate the joint: crystals confirm gout/pseudogout; Gram stain/culture EXCLUDES septic arthritis. Acute attack: NSAID, or colchicine, or corticosteroid (oral/intra-articular); choose by comorbidity. Rest, ice, analgesia; continue any established urate-lowering therapy through the attack. Never stop established urate-lowering therapy during a flare; starting it during the flare is acceptable with anti-inflammatory prophylaxis rather than waiting for the flare to settle (ACR 2020). Address risk factors (diuretics, alcohol, renal function).",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 18.215
+   }
+  ],
+  "treatment": {
+   "diseaseId": "crystal_arthritis",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Acute attack: NSAID, colchicine or corticosteroid (choose by comorbidity)",
+    "steps": [
+     "Aspirate the joint: crystals confirm gout/pseudogout; Gram stain/culture EXCLUDES septic arthritis.",
+     "Acute attack: NSAID, or colchicine, or corticosteroid (oral/intra-articular); choose by comorbidity.",
+     "Rest, ice, analgesia; continue any established urate-lowering therapy through the attack.",
+     "Never stop established urate-lowering therapy during a flare; starting it during the flare is acceptable with anti-inflammatory prophylaxis rather than waiting for the flare to settle (ACR 2020).",
+     "Address risk factors (diuretics, alcohol, renal function)."
+    ],
+    "drugRefs": [
+     "naproxen",
+     "colchicine",
+     "prednisolone"
+    ],
+    "dosing": [
+     {
+      "drug": "naproxen",
+      "label": "NSAID option",
+      "dose": "500 mg",
+      "route": "oral",
+      "freq": "twice daily until attack settles, then taper",
+      "duration": null,
+      "coverage": null,
+      "why": "First-line for acute flare in patients without renal/GI/cardiovascular contraindication; co-prescribe gastroprotection if indicated."
+     },
+     {
+      "drug": "colchicine",
+      "label": "Colchicine option",
+      "dose": "0.5 mg (500 mcg) 2–3 times daily (e.g. 1 mg then 0.5 mg 1 h later on day 1)",
+      "route": "oral",
+      "freq": "until symptoms relieved (max ~6 mg/course)",
+      "duration": null,
+      "coverage": null,
+      "why": "Useful when NSAIDs are contraindicated. Reduce dose in renal impairment and with interacting drugs; low-dose regimens are as effective and better tolerated."
+     },
+     {
+      "drug": "prednisolone",
+      "label": "Oral corticosteroid option",
+      "dose": "30–35 mg once daily",
+      "route": "oral",
+      "freq": "for ~5 days (or intra-articular for a single joint)",
+      "duration": null,
+      "coverage": null,
+      "why": "Preferred where NSAIDs and colchicine are contraindicated (e.g. renal impairment); intra-articular steroid for an isolated large joint once sepsis excluded."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "adjunct",
+     "drugRefs": [
+      "allopurinol"
+     ],
+     "dosing": [
+      {
+       "drug": "allopurinol",
+       "label": "Xanthine-oxidase inhibitor",
+       "dose": "start 100 mg once daily (50 mg if CKD), titrate to serum urate target <360 micromol/L",
+       "route": "oral",
+       "freq": "once daily, titrated every 2–4 weeks",
+       "duration": null,
+       "coverage": null,
+       "why": "Long-term urate-lowering to prevent recurrence. Do not start during an acute flare for the first time; when starting, cover with flare prophylaxis (low-dose colchicine or NSAID)."
+      }
+     ]
+    }
+   ],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "naproxen",
+    "colchicine",
+    "prednisolone",
+    "allopurinol"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "gout ckd stage",
+   "grounded": "Crystal arthritis (gout / pseudogout)"
+  },
+  "question": "acute gout in a patient with CKD stage 4"
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

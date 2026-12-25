@@ -1,0 +1,251 @@
+{
+  "id": "enr2-fungal-sinusitis",
+  "unit": "enr2",
+  "level": "resident",
+  "minutes": 8,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Bent & Kuhn (1994) 5 major criteria endorsed by EPOS 2020 for AFRS",
+      "ECMM/ISHAM 2019 mucormycosis guideline: high-dose liposomal amphotericin B (5 to 10 mg/kg/day) plus urgent surgical debridement and risk-factor reversal",
+      "Five subtypes: non-invasive (fungal ball, AFRS) vs invasive (acute fulminant, chronic invasive, granulomatous)"
+    ]
+  },
+  "competencies": ["EN4.32"],
+  "title": {
+    "en": "Fungal rhinosinusitis: non-invasive and invasive",
+    "hi": "फ़ंगल राइनोसाइनोसाइटिस: नॉन-इनवेसिव और इनवेसिव"
+  },
+  "idea": {
+    "en": "One rule splits fungal sinus disease: does fungus invade mucosa, bone or vessels? Fungal ball and [[enr2-afrs]] stay non-invasive; acute invasive mucormycosis is a surgical emergency needing debridement and high-dose liposomal amphotericin B.",
+    "hi": "एक नियम फ़ंगल साइनस रोग बाँटता है: क्या फफूँद झिल्ली, हड्डी या नसों में घुस रही है? फ़ंगल बॉल और [[enr2-afrs]] नॉन-इनवेसिव हैं; एक्यूट इनवेसिव म्यूकरमाइकोसिस आपात स्थिति है जिसमें डीब्राइडमेंट और हाई-डोज़ लाइपोसोमल एम्फ़ोटेरिसिन B चाहिए।"
+  },
+  "see": {
+    "img": "learn/media/enr2-fungal-sinusitis.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Coronal cutaway of the face and paranasal sinuses showing a normal air-filled right maxillary sinus (viewer's left) and a dense mottled brown-tan fungal ball filling the left maxillary sinus (viewer's right) with intact bony walls, a straight midline nasal septum, symmetrical turbinates, clear ethmoid air cells and intact orbital floors.",
+      "hi": "चेहरे और साइनस का कोरोनल दृश्य (coronal cutaway): दाईं ओर (चित्र में बाएँ) सामान्य खाली हवा-भरा maxillary sinus, बाईं ओर (चित्र में दाएँ) घना भूरा-मटमैला fungal ball जिसकी हड्डी की दीवारें सुरक्षित हैं, सीधा बीच का nasal septum, सामान्य turbinates, साफ ethmoid कोशिकाएँ और सुरक्षित आँख के निचले हिस्से (orbital floors)।"
+    },
+    "caption": {
+      "en": "Unilateral maxillary sinus fungal ball (mycetoma) on the left side (viewer's right) with intact surrounding bone, contrasted with the normal air-filled right maxillary sinus.",
+      "hi": "बाईं ओर (चित्र में दाएँ) एकतरफ़ा maxillary sinus fungal ball (माइसीटोमा) और सुरक्षित हड्डी की दीवारें, सामने दाईं ओर सामान्य खाली sinus की तुलना में।"
+    },
+    "credit": "Original, MAIKNOWLEDGE LLP",
+    "hotspots": [
+      {
+        "x": 0.68,
+        "y": 0.59,
+        "label": {
+          "en": "Fungal ball (mycetoma)",
+          "hi": "Fungal ball (माइसीटोमा)"
+        },
+        "note": {
+          "en": "Non-invasive, unilateral tangled mass of fungal hyphae (most often Aspergillus) inside a single sinus. Treated by complete endoscopic evacuation without systemic antifungals in immunocompetent hosts.",
+          "hi": "एक साइनस में उलझे हुए फ़ंगल हाइफ़े (अक्सर Aspergillus) का गैर-आक्रामक गोला। सामान्य रोग-प्रतिरोधक मरीज़ में केवल endoscopic सफ़ाई से उपचार होता है।"
+        }
+      },
+      {
+        "x": 0.31,
+        "y": 0.6,
+        "label": {
+          "en": "Normal maxillary sinus",
+          "hi": "सामान्य maxillary sinus"
+        },
+        "note": {
+          "en": "Healthy opposite sinus stays aerated and clear, lined only by thin mucosa. Fungal balls are typically unilateral.",
+          "hi": "दूसरी ओर का स्वस्थ साइनस हवा से भरा व साफ रहता है। Fungal ball अधिकतर एक ही तरफ़ होता है।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.56,
+        "label": {
+          "en": "Nasal septum",
+          "hi": "नाक का सेप्टम (Nasal septum)"
+        },
+        "note": {
+          "en": "Divides the two nasal cavities symmetrically. Septal deviation does not define a fungal ball, which remains confined to its sinus.",
+          "hi": "दोनों नाक के मार्गों को बाँटता है। Fungal ball अपने साइनस के भीतर ही सीमित रहता है।"
+        }
+      },
+      {
+        "x": 0.66,
+        "y": 0.475,
+        "label": {
+          "en": "Intact orbital floor",
+          "hi": "सुरक्षित orbital floor"
+        },
+        "note": {
+          "en": "Bone between the sinus and the orbit remains unbreached, unlike acute invasive fungal rhinosinusitis which destroys bone and invades vessels.",
+          "hi": "आँख और साइनस के बीच की हड्डी सुरक्षित रहती है, जबकि acute invasive fungal रोग में हड्डी टूटती है और वाहिकाओं पर आक्रमण होता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Histopathology separates non-invasive disease (fungal ball and [[enr2-afrs]], no hyphae in mucosa) from invasive disease (acute fulminant, chronic invasive and chronic granulomatous, with hyphae inside mucosa, bone or blood vessels).",
+        "hi": "हिस्टोपैथोलॉजी नॉन-इनवेसिव रोग (फ़ंगल बॉल, [[enr2-afrs]], झिल्ली में हाइफ़े नहीं) को इनवेसिव रोग (एक्यूट फ़ल्मिनेंट, क्रोनिक इनवेसिव और ग्रैनुलोमैटस) से अलग करती है।"
+      },
+      {
+        "en": "A fungal ball occurs in immunocompetent adults, most often inside one maxillary sinus (sometimes linked to endodontic filler). CT shows a hyperdense calcified mass with surrounding bony sclerosis. Cure is complete endoscopic clearance with wide antrostomy; antifungals are not required.",
+        "hi": "फ़ंगल बॉल सामान्य प्रतिरक्षा वाले वयस्कों में अक्सर एक मैक्सिलरी साइनस में होता है। CT पर मोटी हड्डी के बीच हाइपरडेंस गोला दिखता है। इलाज केवल पूरी एंडोस्कोपिक सफ़ाई है; एंटीफंगल नहीं चाहिए।"
+      },
+      {
+        "en": "Diagnose [[enr2-afrs]] using all five Bent and Kuhn major criteria (endorsed by EPOS 2020): (1) nasal polyposis, (2) fungi on staining of mucin, (3) eosinophilic mucin without tissue invasion, (4) type I hypersensitivity to fungi, and (5) characteristic CT with heterogeneous hyperdensity.",
+        "hi": "[[enr2-afrs]] के लिए बेंट व कुह्न के पाँचों प्रमुख मानदंड (EPOS 2020) ज़रूरी हैं: (1) नेज़ल पॉलिप्स, (2) म्यूसिन स्टेनिंग में फफूँद, (3) बिना ऊतक आक्रमण के इओसिनोफ़िलिक म्यूसिन, (4) फफूँद के प्रति टाइप I एलर्जी, और (5) CT पर हाइपरडेंस भराव।"
+      },
+      {
+        "en": "Treat [[enr2-afrs]] with endoscopic surgery to remove all allergic mucin and open sinuses widely, followed by saline irrigations, intranasal steroids and short systemic steroid tapers when needed. Systemic antifungals are not routine.",
+        "hi": "[[enr2-afrs]] में एंडोस्कोपिक सर्जरी से पूरा म्यूसिन निकालकर साइनस खोलते हैं, फिर सेलाइन धुलाई, नेज़ल स्टेरॉयड और ज़रूरत पड़ने पर छोटी ओरल स्टेरॉयड। सिस्टेमिक एंटीफंगल सामान्यतः नहीं देते।"
+      },
+      {
+        "en": "Acute invasive fungal rhinosinusitis (mucormycosis or invasive Aspergillus) strikes uncontrolled diabetes, ketoacidosis, neutropenia, haematological malignancy, transplant or heavy steroid use. Early signs include unilateral facial pain or numbness, fever, pale or black turbinate, palatal necrosis and ophthalmoplegia.",
+        "hi": "एक्यूट इनवेसिव फ़ंगल साइनोसाइटिस (म्यूकरमाइकोसिस या इनवेसिव एस्पर्जिलस) अनियंत्रित मधुमेह, कीटोएसिडोसिस, न्यूट्रोपेनिया, ट्रांसप्लांट या भारी स्टेरॉयड में होता है। शुरुआती संकेत चेहरे का सुन्नपन/दर्द, बुख़ार, पीला/काला टर्बिनेट, तालु गलना और आँख जाम होना हैं।"
+      },
+      {
+        "en": "Confirm urgently with endoscopy, biopsy (KOH mount for broad aseptate ribbon hyphae at right angles in Mucorales vs septate acute-angle branching in Aspergillus), fungal culture and contrast MRI (look for non-enhancing devitalised mucosa, the black turbinate sign).",
+        "hi": "तुरंत एंडोस्कोपी, बायोप्सी (KOH में म्यूकर की चौड़ी बिना सेप्टा रिबन हाइफ़े बनाम एस्पर्जिलस की सेप्टेड नोकदार हाइफ़े), कल्चर और कॉन्ट्रास्ट MRI (ब्लैक टर्बिनेट साइन) कराएँ।"
+      },
+      {
+        "en": "Follow the 2019 global mucormycosis guideline: reverse risk factors at once (correct ketoacidosis, control glucose, taper steroids), perform urgent repeated surgical debridement back to bleeding tissue, and start high-dose liposomal amphotericin B (5 to 10 mg/kg/day IV; use isavuconazole or posaconazole if intolerant or for step-down).",
+        "hi": "2019 ग्लोबल म्यूकरमाइकोसिस गाइडलाइन: जोखिम तुरंत ठीक करें (शुगर और कीटोएसिडोसिस नियंत्रण), ख़ून आने वाले स्वस्थ ऊतक तक तुरंत व बार-बार सर्जिकल डीब्राइडमेंट करें, और हाई-डोज़ लाइपोसोमल amphotericin B (5 से 10 mg/kg/दिन IV; विकल्प isavuconazole या posaconazole) दें।"
+      }
+    ],
+    "analogy": {
+      "en": "A fungal ball is wet leaves clogging a drain; AFRS is an allergic storm inside a blocked room; mucormycosis is a fire eating straight through the brick walls and pipes.",
+      "hi": "फ़ंगल बॉल नाली में फँसे सूखे पत्तों जैसा है; AFRS बंद कमरे में एलर्जिक तूफ़ान है; म्यूकरमाइकोसिस ईंट की दीवारें और पाइप जलाती आग है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Check sensation on the middle turbinate during endoscopy in a high-risk diabetic; a pale anaesthetic turbinate precedes turning black.",
+      "hi": "उच्च-जोखिम मधुमेह मरीज़ में मिडिल टर्बिनेट की संवेदना जाँचें; काला पड़ने से पहले वह पीला और सुन्न होता है।"
+    },
+    {
+      "en": "A dark non-enhancing turbinate on contrast MRI (black turbinate sign) points strongly to angioinvasive mucormycosis.",
+      "hi": "कॉन्ट्रास्ट MRI पर न चमकने वाला काला टर्बिनेट (ब्लैक टर्बिनेट साइन) एंजियोइनवेसिव म्यूकरमाइकोसिस बताता है।"
+    },
+    {
+      "en": "Thick green-brown peanut-butter-like debris during FESS with intact mucosa points to allergic mucin in AFRS.",
+      "hi": "सर्जरी के दौरान स्वस्थ झिल्ली के ऊपर पीनट-बटर जैसा गाढ़ा भूरा-हरा कचरा AFRS का एलर्जिक म्यूसिन है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Review KOH microscopy photos distinguishing Mucorales (broad, pauci-septate, 90-degree branching) from Aspergillus (narrow, septate, 45-degree branching).",
+      "hi": "KOH स्लाइड में म्यूकर (चौड़ी, कम सेप्टा, 90 डिग्री शाखाएँ) और एस्पर्जिलस (पतली, सेप्टेड, 45 डिग्री शाखाएँ) का अंतर देखें।"
+    },
+    {
+      "en": "Check your hospital pharmacy's availability and renal monitoring protocol for liposomal amphotericin B.",
+      "hi": "अपने अस्पताल की फ़ार्मेसी में लाइपोसोमल एम्फ़ोटेरिसिन B की उपलब्धता और किडनी मॉनिटरिंग प्रोटोकॉल जाँचें।"
+    }
+  ],
+  "remember": {
+    "en": "Fungal ball = clear surgically, no antifungal; AFRS = 5 Bent-Kuhn criteria, surgery + steroids; acute invasive mucormycosis = reverse sugar/steroids + debride to bleeding tissue + liposomal amphotericin B 5 to 10 mg/kg/day.",
+    "hi": "फ़ंगल बॉल = सिर्फ़ सर्जरी; AFRS = 5 बेंट-कुह्न मानदंड, सर्जरी + स्टेरॉयड; म्यूकरमाइकोसिस = शुगर नियंत्रण + स्वस्थ ऊतक तक डीब्राइडमेंट + लाइपोसोमल amphotericin B 5 से 10 mg/kg/दिन।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which finding is required by all Bent and Kuhn major criteria to confirm AFRS?",
+        "hi": "AFRS की पुष्टि के लिए बेंट और कुह्न के सभी प्रमुख मानदंडों में क्या होना आवश्यक है?"
+      },
+      "o": [
+        {
+          "en": "Mucosal fungal invasion",
+          "hi": "झिल्ली में फफूँद का आक्रमण"
+        },
+        {
+          "en": "Type I fungal allergy",
+          "hi": "फफूँद से टाइप I एलर्जी"
+        },
+        {
+          "en": "Chronic neutropenia",
+          "hi": "लंबे समय से न्यूट्रोपेनिया"
+        },
+        {
+          "en": "Palatal black eschar",
+          "hi": "तालु पर काली नेक्रोटिक पपड़ी"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Type I IgE-mediated hypersensitivity to fungi is one of the five major criteria alongside polyps, eosinophilic mucin without invasion, stain-positive hyphae and CT hyperdensity. Mucosal invasion rules out AFRS.",
+        "hi": "फफूँद से टाइप I IgE एलर्जी पाँच प्रमुख मानदंडों में एक है। झिल्ली में आक्रमण होने पर यह AFRS नहीं, इनवेसिव फ़ंगल साइनोसाइटिस हो जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which first-line antifungal is strongly recommended for acute invasive mucormycosis?",
+        "hi": "एक्यूट इनवेसिव म्यूकरमाइकोसिस के लिए कौन सी पहली एंटीफंगल दवा की सिफ़ारिश है?"
+      },
+      "o": [
+        {
+          "en": "Oral fluconazole daily",
+          "hi": "रोज़ाना ओरल फ़्लूकोनाज़ोल"
+        },
+        {
+          "en": "Oral voriconazole only",
+          "hi": "केवल ओरल वोरिकोनाज़ोल"
+        },
+        {
+          "en": "Liposomal amphotericin B",
+          "hi": "लाइपोसोमल एम्फ़ोटेरिसिन B"
+        },
+        {
+          "en": "Topical clotrimazole gel",
+          "hi": "टॉपिकल क्लोट्रिमाज़ोल जेल"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "High-dose liposomal amphotericin B (5 to 10 mg/kg/day) alongside urgent debridement is the 2019 global first-line choice. Voriconazole is active against Aspergillus but lacks activity against Mucorales.",
+        "hi": "तुरंत डीब्राइडमेंट के साथ हाई-डोज़ लाइपोसोमल एम्फ़ोटेरिसिन B (5 से 10 mg/kg/दिन) पहला चुनाव है। वोरिकोनाज़ोल एस्पर्जिलस पर चलती है, म्यूकर पर नहीं।"
+      }
+    },
+    {
+      "q": {
+        "en": "What is the standard treatment for an isolated maxillary sinus fungal ball in a healthy adult?",
+        "hi": "स्वस्थ वयस्क में अकेले मैक्सिलरी साइनस फ़ंगल बॉल का मानक इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "IV amphotericin for 6 weeks",
+          "hi": "6 हफ़्ते IV एम्फ़ोटेरिसिन"
+        },
+        {
+          "en": "Oral steroids for 3 months",
+          "hi": "3 महीने ओरल स्टेरॉयड"
+        },
+        {
+          "en": "Endoscopic sinus clearance",
+          "hi": "एंडोस्कोपिक साइनस सफ़ाई"
+        },
+        {
+          "en": "Total maxillectomy excision",
+          "hi": "पूरी मैक्सिला निकालना"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Fungal balls are non-invasive tangles of hyphae cured by complete endoscopic clearance and ventilation. Systemic antifungals are not needed unless invasion is found.",
+        "hi": "फ़ंगल बॉल नॉन-इनवेसिव गुच्छा है जो पूरी एंडोस्कोपिक सफ़ाई से ठीक हो जाता है। आक्रमण न मिलने तक एंटीफंगल नहीं चाहिए।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "nose-sinuses"
+  },
+  "glossary": [
+    "enr2-afrs"
+  ],
+  "sources": [
+    "Cornely OA, Alastruey-Izquierdo A, Arenz D, et al. Global guideline for the diagnosis and management of mucormycosis (ECMM/ISHAM 2019). Lancet Infect Dis 2019;19(12):e405-e421.",
+    "Fokkens WJ, et al. EPOS 2020 (allergic fungal rhinosinusitis and Bent & Kuhn 1994 criteria). Rhinology 2020;58(Suppl S29):1-464.",
+    "StewardMD protocol kb/clinical-protocols/acute-rhinosinusitis.json."
+  ]
+}

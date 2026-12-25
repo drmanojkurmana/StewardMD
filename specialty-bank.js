@@ -169,6 +169,9 @@
     var ico = I.ico, esc = I.esc, fmt = I.fmt;
     var DECK = opts.id || "mcq", INDEX = opts.index || "decks/mcq/index.json", SEARCH = opts.search || null, SIZE = 20, NEW_CAP = 20, MIX_TOPICS = 3;
     var LETTERS = ["A", "B", "C", "D"];
+    /* A host whose questions live behind another module passes getJSON(path) for the index and topic files,
+       gate(items) -> a {en, hi} reason not to start or null, used(item) for each answer, searchable: false when it has no search, and examByLevel: true when MBBS may sit the exam too. */
+    var getJSON = opts.getJSON || function (p) { return I.getJSON(p); };
     function T(en, hi) { return { en: en, hi: hi }; }
     var STR = {
       title: T("Question bank", "प्रश्न बैंक"), sub: T("Explained answers", "व्याख्या सहित उत्तर"),
@@ -225,7 +228,7 @@
       if (Q.ix) return Promise.resolve(Q.ix);
       if (Q.loading) return Q.loading;
       Q.err = null;
-      Q.loading = I.getJSON(INDEX).then(function (ix) {
+      Q.loading = getJSON(INDEX).then(function (ix) {
         Q.ix = ix; Q.missing = false;
         if (ix.items) { var m = byTopic(ix.items); topics(ix).forEach(function (t) { Q.items[t.id] = m[t.id] || []; }); }
       }, function (e) { if (e && e.status === 404) Q.missing = true; else Q.err = e; }).then(function () { Q.loading = null; return Q.ix; });
@@ -237,7 +240,7 @@
       if (keep !== false && Q.inflight[id]) return Q.inflight[id];
       var t = topicOf(id);
       if (!t || !t.file) return Promise.reject(new Error("no topic " + id));
-      var pr = I.getJSON("decks/" + t.file).then(function (f) {
+      var pr = getJSON("decks/" + t.file).then(function (f) {
         var items = (f.items || []).filter(function (it) { return it.t === id || it.t == null; });
         items.forEach(function (it) { if (it.t == null) it.t = id; });
         if (keep === false) return items;
@@ -257,7 +260,7 @@
     }
     function loadSearch() {
       if (Q.sx) return Promise.resolve(Q.sx);
-      return Q.sxLoad || (Q.sxLoad = I.getJSON(SEARCH).then(function (x) { Q.sx = x; return x; }, function (e) { Q.sxLoad = null; throw e; }));
+      return Q.sxLoad || (Q.sxLoad = getJSON(SEARCH).then(function (x) { Q.sx = x; return x; }, function (e) { Q.sxLoad = null; throw e; }));
     }
     function itemById(id) { var r = null, t; for (t in Q.items) Q.items[t].forEach(function (it) { if (!r && String(it.id) === String(id)) r = it; }); return r; }
     function stats() {
@@ -283,6 +286,7 @@
         '<button type="button" class="sp-btn pri" data-act="mcqbank">' + ico("refresh") + " " + s("retry") + "</button></div></div>", ".sp-btn");
     }
     function open() {
+      Q.stop = null;
       stopTimer();
       I.leave();
       if (Q.mode === "exam" && I.trial("exam") === "used") Q.mode = "study";
@@ -324,11 +328,11 @@
         '<div class="sp-levelrow">' + seg + '<span class="sp-small">' + (Q.mode === "exam" ? s("examLine", { n: EXAM_N, m: EXAM_N * EXAM_SEC / 60 }) : s("studyLine")) + "</span></div>" +
         '<section class="sp-today" aria-label="' + s("title") + '"><p class="sp-small mcq-level">' + (lv === "resident" ? s("resLine") + (I.trial("bank.resident") === "open" ? "" : " " + I.lockBadge("bank.resident")) : s("mbbsLine")) +
         (L() === "hi" ? " " + s("qEnglish") : "") + '</p><p class="sp-today-line">' +
-        (sx.due ? "<b>" + s("due", { n: fmt(sx.due) }) + "</b>" : sx.seen ? s("noDue") : s("fresh")) + "</p>" +
+        (sx.due ? "<b>" + s("due", { n: fmt(sx.due) }) + "</b>" : sx.seen ? s("noDue") : s("fresh")) + "</p>" + (Q.stop ? '<p class="sp-small" role="alert">' + I.tx(Q.stop) + "</p>" : "") +
         '<button type="button" class="sp-btn pri sp-wide" data-act="mcqstart">' + ico("play") + " " + (Q.mode === "exam" ? s("startExam") : s("startQ")) + "</button></section>" +
         '<h2 class="sp-h2">' + s("topics") + "</h2>" + rows +
-        '<h2 class="sp-h2" id="mcqSearchH">' + s("search") + '</h2><div class="mcq-search"><input type="search" id="mcqSearch" placeholder="' + s("searchPh") + '" aria-labelledby="mcqSearchH" aria-describedby="mcqSearchS" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>' +
-        '<p class="sp-small" id="mcqSearchS" role="status"></p><ul class="mcq-results" id="mcqResults"></ul>' +
+        (opts.searchable === false ? "" : '<h2 class="sp-h2" id="mcqSearchH">' + s("search") + '</h2><div class="mcq-search"><input type="search" id="mcqSearch" placeholder="' + s("searchPh") + '" aria-labelledby="mcqSearchH" aria-describedby="mcqSearchS" autocomplete="off" spellcheck="false" enterkeyhint="search"></div>' +
+        '<p class="sp-small" id="mcqSearchS" role="status"></p><ul class="mcq-results" id="mcqResults"></ul>') +
         (nf ? '<p class="sp-small">' + s("flagged", { n: fmt(nf) }) + ' <button type="button" class="sp-link" data-act="mcqflagged">' + s("reviewFlagged") + "</button></p>" : "") +
         '<p class="sp-note">' + s("srcLine", { c: src.citation || src.source || "", l: src.licence || src.license || "", m: src.modifications || "" }) + "</p></div></div>", focusSel);
       var inp = $("mcqSearch"), tm = 0;
@@ -367,6 +371,8 @@
     /* ---------- a run of questions ---------- */
     function start(items, exam) {
       if (!items.length) { I.toast(rawS("nothing")); renderBank(); return; }
+      Q.stop = opts.gate ? opts.gate(items) : null;
+      if (Q.stop) { renderBank(); return; }
       Q.run = { items: items, i: 0, exam: !!exam, picks: [], done: false, t0: Date.now(), limit: exam ? items.length * EXAM_SEC : 0 };
       renderQ();
       if (exam) startTimer();
@@ -380,7 +386,7 @@
           var ts = topicList(), ids = examTopics(ts, ts.length);
           wait(s("loading"));
           // the exam takes every difficulty (Pro); two topic files in memory at a time; 6 topics feed the exam, the rest only if a pool runs short
-          examDraw(ids, function (t) { return loadTopic(t, false); }, function (l) { return l; }, EXAM_N, 6, null, function (d) { progressLine(Math.min(d, 6), Math.min(6, ids.length)); }).then(function (all) { if (st.view === "mcq-load") start(all, true); }, failed);
+          examDraw(ids, function (t) { return loadTopic(t, false); }, opts.examByLevel ? pool : function (l) { return l; }, EXAM_N, 6, null, function (d) { progressLine(Math.min(d, 6), Math.min(6, ids.length)); }).then(function (all) { if (st.view === "mcq-load") start(all, true); }, failed);
         });
       }
       n = n > 0 ? n : SIZE;
@@ -505,6 +511,7 @@
       C.review(st.store, DECK, it.id, C.gradeFor(right), I.today());
       (st.store.mcqT || (st.store.mcqT = {}))[it.id] = it.t;
       I.save();
+      if (opts.used) opts.used(it);
     }
     function next() {
       var r = Q.run;

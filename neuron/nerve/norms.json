@@ -1,0 +1,60 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "note": {
+  "en": "Adult reference limits from Chen et al. (2016), AANEM Normative Data Task Force (Muscle & Nerve 54:371-377). Skin temperature must stay above 32 C in the upper limb and 31 C in the lower limb. Motor values use APB (median), ADM (ulnar), EDB (peroneal/fibular) and AH (tibial). Sensory values use 14 cm antidromic stimulation for median (digit II), ulnar (digit V) and sural, and 10 cm for superficial radial; sensory ampMin uses onset-to-peak where reported. F-wave upper limits were not part of the Chen et al. (2016) summary and are set to null. Sensory speed limits could not be confirmed in that paper, so they are also null and never flag; judge sensory slowing by peak latency. Always verify against your own laboratory table and adjust sensory amplitudes for age and BMI.",
+  "hi": "वयस्क सामान्य सीमाएँ Chen et al. (2016), AANEM Normative Data Task Force (Muscle & Nerve 54:371-377) से ली गई हैं। त्वचा का तापमान ऊपरी अंग में 32 C और निचले अंग में 31 C से ऊपर रहना चाहिए। Motor जाँच में APB (median), ADM (ulnar), EDB (peroneal/fibular) और AH (tibial) शामिल हैं। Sensory जाँच में median (digit II), ulnar (digit V) और sural के लिए 14 cm antidromic और superficial radial के लिए 10 cm दूरी है; ampMin onset-to-peak मान दिखाता है। F-wave की ऊपरी सीमा इस तालिका में शामिल नहीं थी, इसलिए null रखी गई है। Sensory speed की सीमा की पुष्टि उस लेख से नहीं हो सकी, इसलिए वह भी null है और कभी flag नहीं होती; sensory धीमापन peak latency से आँकें। हमेशा अपनी लैब की तालिका से मिलान करें और उम्र व BMI का ध्यान रखें।"
+ },
+ "source": {
+  "label": "Chen S, Andary M, Buschbacher R, et al. Electrodiagnostic reference values for upper and lower limb nerve conduction studies in adult populations. Muscle & Nerve 2016;54(3):371-377 (AANEM Normative Data Task Force)",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/27238640/"
+ },
+ "motor": {
+  "median": {
+   "dmlMax": 4.5,
+   "ampMin": 4.1,
+   "cvMin": 49,
+   "fMax": null
+  },
+  "ulnar": {
+   "dmlMax": 3.7,
+   "ampMin": 7.9,
+   "cvMin": 52,
+   "fMax": null
+  },
+  "peroneal": {
+   "dmlMax": 6.5,
+   "ampMin": 1.3,
+   "cvMin": 38,
+   "fMax": null
+  },
+  "tibial": {
+   "dmlMax": 6.1,
+   "ampMin": 4.4,
+   "cvMin": 39,
+   "fMax": null
+  }
+ },
+ "sensory": {
+  "median": {
+   "ampMin": 11,
+   "cvMin": null,
+   "peakMax": 4.0
+  },
+  "ulnar": {
+   "ampMin": 10,
+   "cvMin": null,
+   "peakMax": 4.0
+  },
+  "sural": {
+   "ampMin": 4,
+   "cvMin": null,
+   "peakMax": 4.5
+  },
+  "radial": {
+   "ampMin": 7,
+   "cvMin": null,
+   "peakMax": 2.8
+  }
+ }
+}
