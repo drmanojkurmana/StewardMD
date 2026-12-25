@@ -21,12 +21,12 @@ const { default: MOCK } = await import("../pocketsteth-mock.js");
 
 const P = PS._pure;
 
-test("flag smd_pocketsteth defaults OFF and declares query alias", () => {
+test("flag smd_pocketsteth defaults ON, can be turned off, and declares query alias", () => {
   delete mem.smd_pocketsteth;
   assert.equal(FLAGS.DEFS.smd_pocketsteth.type, "bool");
-  assert.equal(FLAGS.DEFS.smd_pocketsteth.def, false);
+  assert.equal(FLAGS.DEFS.smd_pocketsteth.def, true);
   assert.equal(FLAGS.DEFS.smd_pocketsteth.query, "pocketsteth");
-  assert.equal(FLAGS.bool("smd_pocketsteth"), false);
+  assert.equal(FLAGS.bool("smd_pocketsteth"), true);
   FLAGS.set("smd_pocketsteth", true);
   assert.equal(FLAGS.bool("smd_pocketsteth"), true);
   FLAGS.set("smd_pocketsteth", false);

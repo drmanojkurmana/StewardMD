@@ -85,8 +85,8 @@
         "drawing and a chest map (clinix-sounds.js). Off (?clinixlung=0): the row is hidden."
     },
     smd_pocketsteth: { // pocketsteth
-      type: "bool", def: false, query: "pocketsteth", // pocketsteth
-      desc: "PocketSteth phone-microphone learning tool (phase 0). Default off; ?pocketsteth=1 shows the row." // pocketsteth
+      type: "bool", def: true, query: "pocketsteth", // pocketsteth
+      desc: "PocketSteth phone-microphone learning tool (owner 2026-12-26: on for everyone). Off (?pocketsteth=0): the row is hidden." // pocketsteth
     }, // pocketsteth
     smd_clinix_haptics: {
       type: "bool", def: true, query: "clinixhaptics",

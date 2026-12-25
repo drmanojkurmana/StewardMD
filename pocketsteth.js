@@ -1927,7 +1927,7 @@
       '<div class="ps"><div class="ps-card ps-empty">' +
       ic("system_update") +
       "<h2>" + esc(MISSING_PLUGIN_MSG) + "</h2>" +
-      "<p>The native audio component for PocketSteth is not present in this build.</p>" +
+      "<p>This version of StewardMD can't record. PocketSteth will work once you install the next update from the App Store or Play Store.</p>" +
       '<button type="button" class="ps-btn" data-act="ps-exit">Back to CliniX</button>' +
       "</div></div>";
   }

@@ -180,7 +180,7 @@ try {
   ok(await ev("!window.SMD_POCKETSTETH"), "flag off: pocketsteth.js not loaded");
 
   console.log("\n--- 2. Plugin missing (old app build) ---");
-  await attach(BASE + "?clinix=1&pocketsteth=1", false);
+  await attach(BASE + "?clinix=1", false);
   await openCx();
   ok(await ev("!!document.querySelector('#clinixRoot [data-act=\"cx-ps\"]')"), "flag on: PocketSteth row visible");
   await click('[data-act="cx-ps"]');
@@ -188,7 +188,7 @@ try {
   await checkScreen("missing-plugin", "missing");
 
   console.log("\n--- 3. Full flow with mock plugin ---");
-  await attach(BASE + "?clinix=1&pocketsteth=1", true);
+  await attach(BASE + "?clinix=1", true);
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await openCx();
   ok(await ev("!window.SMD_POCKETSTETH"), "lazy: pocketsteth.js not loaded until row tap");
