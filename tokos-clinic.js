@@ -606,7 +606,6 @@
         '" placeholder="' + s("searchPh") + '" value="' + esc(C.q) + '"></div>' +
       '<p class="tcl-none sp-mut" id="tclNone" role="status" hidden>' + s("noHits") + "</p>" + (X.drugQ || "") +
       (L() === "hi" ? '<p class="sp-small tcl-ennote">' + s("enNote") + "</p>" : "") + (X.favs || "") +
-      '<section data-sec="1" aria-labelledby="tclEmH"><h2 class="sp-h2" id="tclEmH">' + s("emerg") + '</h2><ul class="tcl-grid">' + grid + "</ul></section>" +
       dt + boardRow + an + (X.trees || "") +
       (quick ? '<section data-sec="1" aria-labelledby="tclQrH"><h2 class="sp-h2" id="tclQrH">' + s("quick") + "</h2>" + quick + "</section>" : "") +
       (nav ? '<section data-sec="1" aria-labelledby="tclPrH"><h2 class="sp-h2" id="tclPrH">' + s("problems") + "</h2>" + nav + "</section>" : "") +
@@ -1214,7 +1213,7 @@
   /* ---------- the extra parts of the Clinic home ---------- */
   function xHome(d) {
     var X = {};
-    X.sos = '<button type="button" class="tcl-sos" data-act="tclsos"><span aria-hidden="true">' + ico("siren") + "</span><span><b>" + s("sos") + "</b><span>" + s("sosLine") + "</span></span></button>";
+    X.sos = '<button type="button" class="tcl-sos" data-act="tclsos"><span aria-hidden="true">' + ico("siren") + "</span><span><b>" + s("sos") + "</b></span></button>";
     X.drugQ = drugOn() ? '<p class="tcl-drugq" id="tclDrugQ" hidden><button type="button" class="sp-btn sec sp-wide" data-act="tcldrugq" data-t=""></button></p>' : "";
     var fl = favs().map(function (k) { var x = favItem(k); return x ? { k: k, x: x } : null; }).filter(Boolean);
     X.favs = fl.length ? '<section data-sec="1" aria-labelledby="tclFvH"><h2 class="sp-h2" id="tclFvH">' + s("favs") + '</h2><ul class="sp-rows">' + fl.map(function (f) {
@@ -1328,7 +1327,7 @@
       return '<li><button type="button" class="tcl-em" data-act="tclem" data-t="' + esc(e.id) + '"><span class="tcl-em-i" aria-hidden="true">' + (ico(e.icon) || ico("siren")) +
         "</span><b>" + en(e.title) + "</b><span>" + en(e.line) + "</span></button></li>";
     }).join("");
-    card("tclsos", function (f) { sosCard(f); }, D_t(STR.sosTitle), D_t(STR.sosLine), '<ul class="tcl-grid tcl-sosgrid">' + g + "</ul>", focusSel || ".tcl-sosgrid button", "", null, { dark: true });
+    card("tclsos", function (f) { sosCard(f); }, D_t(STR.sosTitle), "", '<ul class="tcl-grid tcl-sosgrid">' + g + "</ul>", focusSel || ".tcl-sosgrid button", "", null, { dark: true });
   }
   A.tclsos = function () { sosCard(); };
 
