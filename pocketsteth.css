@@ -1,0 +1,1306 @@
+/* pocketsteth.css - PocketSteth inside CliniX (injected lazily by pocketsteth.js).
+ * All selectors scoped under #clinixRoot .ps-* so nothing leaks globally.
+ * A bedside instrument: one dark display (.ps-screen) carries the sound in both themes, everything else stays quiet.
+ * Colours come from the CliniX --cx-* tokens. Only the display sets its own. No glows, gradients or blur. */
+
+/* The app's peach mesh (best-smdui.css, light "liquid" look) fights skin tones and the trace, so this screen
+ * alone sits on a plain ground. The repeated id and !important are what it takes to outrank that file. */
+#clinixRoot#clinixRoot#clinixRoot:has(.ps) {
+  background: var(--cx-bg) !important;
+}
+
+/* With an action bar the page fills the screen, so the bar rests on the bottom edge even when there is little above it. */
+#clinixRoot#clinixRoot#clinixRoot .cx-scroll:has(.ps-dock) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+#clinixRoot .ps:has(> .ps-dock) {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#clinixRoot .ps,
+#clinixRoot .ps * {
+  box-sizing: border-box;
+}
+
+#clinixRoot .ps {
+  --ps-acc: var(--cx-acc, var(--cx-primary, #004e64));
+  --ps-on-acc: var(--cx-on-acc, #ffffff);
+  --ps-bg: var(--cx-bg, #eef2f5);
+  --ps-surface: var(--cx-surface, #ffffff);
+  --ps-surface-2: var(--cx-surface-2, #e0e5e9);
+  --ps-ink: var(--cx-ink, #10303b);
+  --ps-muted: var(--cx-muted, #4a6370);
+  --ps-faint: var(--cx-faint, #576f7b);
+  --ps-line: var(--cx-line, #e3e8ec);
+  --ps-ok: var(--cx-ok, #1d6b45);
+  --ps-ok-bg: var(--cx-ok-bg, #f1f8f4);
+  --ps-warn: var(--cx-warn, #8a5410);
+  --ps-warn-bg: var(--cx-warn-bg, #f6ecdc);
+  --ps-bad: var(--cx-bad, #a8231b);
+  --ps-bad-bg: var(--cx-bad-bg, #fcf3f2);
+  --ps-elev: 0 1px 2px rgba(16, 48, 59, 0.06), 0 8px 20px -14px rgba(16, 48, 59, 0.22);
+  --ps-r: 16px;
+  --ps-r-ctl: 12px;
+  --ps-ease: cubic-bezier(.23, 1, .32, 1);
+
+  padding: 4px 16px 0;
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--ps-ink);
+  font-family: var(--cx-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-size: 15px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+body.dark #clinixRoot .ps {
+  color-scheme: dark;
+  --ps-elev: 0 0 0 1px var(--ps-line);
+}
+
+#clinixRoot .ps button,
+#clinixRoot .ps label[for],
+#clinixRoot .ps input[type="checkbox"] {
+  cursor: pointer;
+}
+
+#clinixRoot .ps button {
+  font: inherit;
+  color: inherit;
+  box-shadow: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#clinixRoot .ps button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+#clinixRoot .ps button:focus-visible,
+#clinixRoot .ps input:focus-visible {
+  outline: 2px solid var(--ps-acc);
+  outline-offset: 2px;
+}
+
+#clinixRoot .ps [hidden] {
+  display: none !important;
+}
+
+#clinixRoot .ps .material-symbols-rounded {
+  flex: 0 0 auto;
+  font-size: 20px;
+}
+
+#clinixRoot .ps :where(p, h2, h3) {
+  margin: 0;
+}
+
+/* Text roles */
+#clinixRoot .ps-sec-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-family: var(--cx-disp, inherit);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.016em;
+  color: var(--ps-ink);
+}
+
+#clinixRoot .ps-sec-h small {
+  font-family: var(--cx-sans, inherit);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ps-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#clinixRoot .ps-meta {
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--ps-muted);
+  overflow-wrap: anywhere;
+}
+
+#clinixRoot .ps-meta strong {
+  color: var(--ps-ink);
+  font-weight: 600;
+}
+
+#clinixRoot .ps-num {
+  font-variant-numeric: tabular-nums;
+}
+
+#clinixRoot .ps-hint {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-notice {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ps-muted);
+}
+
+/* Surfaces: a block is a heading over one flat group, a card lifts, a unit is a display with its controls */
+#clinixRoot .ps-block {
+  margin: 28px 0 0;
+}
+
+#clinixRoot .ps-card,
+#clinixRoot .ps-list {
+  background: var(--ps-surface);
+  border-radius: var(--ps-r);
+  box-shadow: var(--ps-elev);
+  min-width: 0;
+}
+
+#clinixRoot .ps-card {
+  padding: 16px;
+  margin: 0 0 16px;
+}
+
+#clinixRoot .ps-card--hero,
+#clinixRoot .ps-card--unit {
+  padding: 0;
+  overflow: hidden;
+}
+
+#clinixRoot .ps-card--hero {
+  margin: 0;
+}
+
+#clinixRoot .ps-unit-body {
+  padding: 12px 16px;
+}
+
+#clinixRoot .ps-list {
+  overflow: hidden;
+}
+
+#clinixRoot .ps-list-note {
+  padding: 12px 16px;
+  border-top: 1px solid var(--ps-line);
+}
+
+#clinixRoot .ps-list > :first-child > .ps-list-note:first-child {
+  border-top: 0;
+}
+
+#clinixRoot .ps-list-note .ps-seg {
+  margin: 8px 0 0;
+}
+
+#clinixRoot .ps-sec {
+  margin: 16px 0 0;
+}
+
+/* Sitting line */
+#clinixRoot .ps-session-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 4px;
+}
+
+/* The display */
+#clinixRoot .ps-screen {
+  --ps-ink: #e8f1f4;
+  --ps-muted: #93b0ba;
+  --ps-acc: #bfe4ed;
+  --ps-line: rgba(147, 192, 205, 0.17);
+  --ps-ok: #8fd6ab;
+  --ps-warn: #efb968;
+  --ps-bad: #f5a399;
+
+  padding: 14px 16px;
+  margin: 0 0 16px;
+  border-radius: var(--ps-r);
+  background: #0a2029;
+  color: var(--ps-ink);
+}
+
+body.dark #clinixRoot .ps-screen {
+  background: #030d11;
+  box-shadow: 0 0 0 1px #1b3a45;
+}
+
+#clinixRoot .ps-card--unit .ps-screen {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#clinixRoot .ps-screen-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+#clinixRoot .ps-screen-id {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#clinixRoot .ps-screen-id b {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.016em;
+}
+
+#clinixRoot .ps-screen-id span {
+  font-size: 13px;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-timer {
+  flex: 0 0 auto;
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#clinixRoot .ps-timer small {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-timer #psTimer {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+#clinixRoot .ps-canvas,
+#clinixRoot .ps-review-canvas,
+#clinixRoot .ps-cmp-canvas {
+  display: block;
+  width: 100%;
+  height: 198px;
+}
+
+#clinixRoot .ps-cmp-canvas {
+  height: 128px;
+}
+
+#clinixRoot .ps-review-canvas {
+  min-width: 100%;
+  cursor: pointer;
+}
+
+#clinixRoot .ps-review-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
+#clinixRoot .ps-review-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+#clinixRoot .ps-graph-wrap {
+  position: relative;
+}
+
+/* On the graph, so choosing Clean never moves the controls */
+#clinixRoot .ps-graph-chip {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #0a2029;
+  color: var(--ps-warn);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+body.dark #clinixRoot .ps-graph-chip {
+  background: #030d11;
+}
+
+#clinixRoot .ps-view-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-view-label strong {
+  margin-right: 6px;
+  color: var(--ps-ink);
+  font-weight: 600;
+}
+
+#clinixRoot .ps-run {
+  height: 2px;
+  margin: 6px 0 0;
+  background: var(--ps-line);
+}
+
+#clinixRoot .ps-run i {
+  display: block;
+  height: 100%;
+  background: var(--ps-acc);
+  transform-origin: left;
+}
+
+/* Engraved scale: ten divisions, used for gain and for contact */
+#clinixRoot .ps-scale {
+  --ps-tick: var(--ps-line);
+  position: relative;
+  height: 8px;
+  background: linear-gradient(90deg, var(--ps-tick) 1px, transparent 1px) 0 0 / calc((100% - 1px) / 10) 100%;
+}
+
+#clinixRoot .ps-scale i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--ps-acc);
+  transform-origin: left;
+  transition: transform 180ms var(--ps-ease);
+}
+
+#clinixRoot .ps-stepper .ps-scale {
+  --ps-tick: var(--ps-faint);
+  grid-column: 1 / -1;
+  margin: 2px 0 6px;
+}
+
+#clinixRoot .ps-quality {
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--ps-line);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#clinixRoot .ps-quality .ps-scale {
+  --ps-tick: rgba(147, 192, 205, 0.4);
+  margin: 8px 0 0;
+}
+
+#clinixRoot .ps-quality--good { color: var(--ps-ok); }
+#clinixRoot .ps-quality--weak,
+#clinixRoot .ps-quality--noisy { color: var(--ps-warn); }
+#clinixRoot .ps-quality--clipping { color: var(--ps-bad); }
+#clinixRoot .ps-quality .ps-scale i { background: currentColor; }
+
+/* Site letter, the same mark on the chest, the display and every saved recording */
+#clinixRoot .ps-letter,
+#clinixRoot .ps-pin span {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+#clinixRoot .ps-letter {
+  border: 1.5px solid var(--ps-acc);
+  color: var(--ps-acc);
+}
+
+/* Chest */
+#clinixRoot .ps-chest {
+  position: relative;
+  overflow: hidden;
+  background: var(--ps-surface-2);
+}
+
+#clinixRoot .ps-chest-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#clinixRoot .ps-pin {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+
+#clinixRoot .ps-pin span {
+  background: #ffffff;
+  color: #10303b;
+  box-shadow: 0 1px 3px rgba(20, 10, 5, 0.45);
+  transition: transform 160ms var(--ps-ease);
+}
+
+#clinixRoot .ps-pin[aria-pressed="true"] {
+  z-index: 1;
+}
+
+#clinixRoot .ps-pin[aria-pressed="true"] span {
+  background: #004e64;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  transform: scale(1.18);
+}
+
+#clinixRoot .ps-pin:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+
+#clinixRoot .ps-chest-side {
+  position: absolute;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #ffffff;
+  color: #10303b;
+}
+
+#clinixRoot .ps-chest-side--r { left: 10px; }
+#clinixRoot .ps-chest-side--l { right: 10px; }
+
+#clinixRoot .ps-site-side {
+  padding: 16px;
+}
+
+#clinixRoot .ps-site-now {
+  font-family: var(--cx-disp, inherit);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.024em;
+}
+
+#clinixRoot .ps-site-loc {
+  margin: 4px 0 14px;
+  color: var(--ps-muted);
+}
+
+/* One choice out of a few: mode, filter, view, chest site */
+#clinixRoot .ps-seg,
+#clinixRoot .ps-site-grid {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--ps-r-ctl);
+  background: var(--ps-surface-2);
+}
+
+#clinixRoot .ps-seg {
+  margin: 0 0 16px;
+}
+
+#clinixRoot .ps-seg--wrap {
+  flex-wrap: wrap;
+}
+
+#clinixRoot .ps-seg button,
+#clinixRoot .ps-site-btn {
+  flex: 1 1 0;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ps-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ps-ease), color 160ms var(--ps-ease);
+}
+
+/* Names of very different length share a row only if each takes its own width. */
+#clinixRoot .ps-seg--5 button,
+#clinixRoot .ps-seg--wrap button,
+#clinixRoot .ps-site-btn {
+  flex: 1 1 auto;
+}
+
+#clinixRoot .ps-seg button[aria-pressed="true"],
+#clinixRoot .ps-site-btn[aria-pressed="true"] {
+  background: var(--cx-seg-on, var(--ps-surface));
+  color: var(--ps-ink);
+  box-shadow: 0 1px 2px rgba(16, 48, 59, 0.14);
+}
+
+#clinixRoot .ps-seg button:active:not(:disabled),
+#clinixRoot .ps-site-btn:active {
+  color: var(--ps-ink);
+}
+
+/* Postures */
+#clinixRoot .ps-poses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#clinixRoot .ps-poses button {
+  min-width: 0;
+  padding: 8px 4px 12px;
+  border: 0;
+  border-radius: var(--ps-r-ctl);
+  background: var(--ps-surface);
+  box-shadow: var(--ps-elev);
+  color: var(--ps-muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: box-shadow 160ms var(--ps-ease), color 160ms var(--ps-ease);
+}
+
+#clinixRoot .ps-poses img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 4px;
+}
+
+#clinixRoot .ps-poses button[aria-pressed="true"] {
+  color: var(--ps-ink);
+  box-shadow: 0 0 0 2px var(--ps-acc);
+}
+
+/* Rows in a list */
+#clinixRoot .ps-opt-row,
+#clinixRoot .ps-nav-row,
+#clinixRoot .ps-route {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+#clinixRoot .ps-opt-row > .material-symbols-rounded,
+#clinixRoot .ps-nav-row > .material-symbols-rounded,
+#clinixRoot .ps-route > .material-symbols-rounded {
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-opt-row + .ps-opt-row,
+#clinixRoot .ps-nav-row + .ps-nav-row,
+#clinixRoot .ps-rec-row + .ps-rec-row,
+#clinixRoot .ps-route {
+  border-top: 1px solid var(--ps-line);
+}
+
+#clinixRoot .ps-opt-row:active,
+#clinixRoot .ps-nav-row:active,
+#clinixRoot .ps-rec-open:active {
+  background: var(--ps-surface-2);
+}
+
+#clinixRoot .ps-opt-row-txt,
+#clinixRoot .ps-nav-row-txt,
+#clinixRoot .ps-route-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  overflow-wrap: anywhere;
+}
+
+#clinixRoot .ps-opt-row-txt b,
+#clinixRoot .ps-nav-row-txt b,
+#clinixRoot .ps-route-txt b {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+#clinixRoot .ps-opt-row-txt span,
+#clinixRoot .ps-nav-row-txt span,
+#clinixRoot .ps-route-txt span {
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-opt-mark {
+  font-size: 13px;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-opt-check {
+  flex: 0 0 20px;
+  height: 20px;
+  color: var(--ps-acc);
+}
+
+/* Prepare list */
+#clinixRoot .ps-prep {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+}
+
+#clinixRoot .ps-prep li {
+  font-size: 15px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ps-surface-2);
+}
+
+/* Buttons */
+#clinixRoot .ps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  min-width: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--ps-r-ctl);
+  background: var(--ps-surface-2);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: transform 140ms var(--ps-ease), background-color 160ms var(--ps-ease);
+}
+
+#clinixRoot .ps-btn:active:not(:disabled),
+#clinixRoot .ps-playbtn:active,
+#clinixRoot .ps-tog:active {
+  transform: scale(0.98);
+}
+
+#clinixRoot .ps-btn--primary,
+#clinixRoot .ps-btn--stop {
+  width: 100%;
+  min-height: 54px;
+}
+
+#clinixRoot .ps .ps-btn--primary {
+  background: var(--ps-acc);
+  color: var(--ps-on-acc);
+}
+
+#clinixRoot .ps .ps-btn--stop {
+  background: var(--ps-bad);
+  color: #ffffff;
+}
+
+body.dark #clinixRoot .ps .ps-btn--stop {
+  color: #1c0b09;
+}
+
+#clinixRoot .ps .ps-btn--danger {
+  background: transparent;
+  color: var(--ps-bad);
+}
+
+#clinixRoot .ps-btn--sm {
+  min-height: 50px;
+  font-size: 15px;
+}
+
+#clinixRoot .ps-btn--full {
+  width: 100%;
+}
+
+#clinixRoot .ps-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#clinixRoot .ps-btn-row > .ps-btn {
+  flex: 1 1 120px;
+}
+
+#clinixRoot .ps-link {
+  min-height: 50px;
+  min-width: 50px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#clinixRoot .ps .ps-link {
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps .ps-link--acc {
+  color: var(--ps-acc);
+}
+
+#clinixRoot .ps-link:active {
+  opacity: 0.6;
+}
+
+/* Main action, always within reach: the phone is on someone's chest */
+#clinixRoot .ps-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  margin: auto -16px 0;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--ps-bg);
+  border-top: 1px solid var(--ps-surface-2);
+}
+
+#clinixRoot .ps > :nth-last-child(2):has(+ .ps-dock) {
+  margin-bottom: 28px;
+}
+
+#clinixRoot .ps > :last-child:not(.ps-dock) {
+  margin-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+#clinixRoot .ps-consent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+#clinixRoot .ps-consent input {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--ps-acc);
+}
+
+#clinixRoot .ps-consent--need {
+  color: var(--ps-warn);
+  font-weight: 600;
+}
+
+/* Messages */
+#clinixRoot .ps-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: var(--ps-r-ctl);
+  background: var(--ps-surface);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+#clinixRoot .ps-block + .ps-banner {
+  margin: 16px 0 0;
+}
+
+#clinixRoot .ps-banner--warn { background: var(--ps-warn-bg); }
+#clinixRoot .ps-banner--bad { background: var(--ps-bad-bg); }
+#clinixRoot .ps-banner--ok { background: var(--ps-ok-bg); }
+#clinixRoot .ps-banner--warn > .material-symbols-rounded { color: var(--ps-warn); }
+#clinixRoot .ps-banner--bad > .material-symbols-rounded { color: var(--ps-bad); }
+#clinixRoot .ps-banner--ok > .material-symbols-rounded { color: var(--ps-ok); }
+
+#clinixRoot .ps-banner-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+#clinixRoot .ps-banner-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#clinixRoot .ps-banner-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 8px 0 0;
+}
+
+#clinixRoot .ps-banner-acts:empty {
+  display: none;
+}
+
+#clinixRoot .ps-banner-acts .ps-btn {
+  flex: 1 1 auto;
+  background: var(--ps-surface);
+  white-space: nowrap;
+}
+
+#clinixRoot .ps-limit-warn {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ps-warn-bg);
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+#clinixRoot .ps-share-panel,
+#clinixRoot .ps-confirm {
+  margin: 16px 0 0;
+  padding: 16px;
+  border-radius: var(--ps-r);
+  background: var(--ps-surface);
+  box-shadow: var(--ps-elev);
+}
+
+#clinixRoot .ps-share-title,
+#clinixRoot .ps-confirm p {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+#clinixRoot .ps-share-panel .ps-seg {
+  margin: 0 0 12px;
+}
+
+/* Controls: label left, then Fit, then one stepper; every row shares the same columns */
+#clinixRoot .ps-steppers {
+  margin: 12px 0 0;
+}
+
+#clinixRoot .ps-steppers--card {
+  margin: 0;
+  padding: 4px 16px;
+  border-radius: var(--ps-r);
+  background: var(--ps-surface);
+  box-shadow: var(--ps-elev);
+}
+
+#clinixRoot .ps-stepper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 6px 0;
+}
+
+#clinixRoot .ps-stepper + .ps-stepper,
+#clinixRoot .ps-unit-body .ps-stepper:first-child {
+  border-top: 1px solid var(--ps-line);
+}
+
+#clinixRoot .ps-stepper > p {
+  grid-column: 1 / -1;
+  margin: 2px 0 6px;
+}
+
+#clinixRoot .ps-stepper-lbl {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#clinixRoot .ps-stepper-ctl {
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 50px 52px 50px;
+  align-items: center;
+  border-radius: 10px;
+  background: var(--ps-surface-2);
+}
+
+#clinixRoot .ps-stepper-btn {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+#clinixRoot .ps-stepper-btn:active:not(:disabled) {
+  background: var(--ps-line);
+}
+
+#clinixRoot .ps-stepper-val {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#clinixRoot .ps-fit-btn {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 50px;
+  min-width: 50px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#clinixRoot .ps .ps-fit-btn {
+  color: var(--ps-acc);
+}
+
+/* Playback */
+#clinixRoot .ps-playbar-main {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+#clinixRoot .ps-playbtn {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: transform 140ms var(--ps-ease);
+}
+
+#clinixRoot .ps .ps-playbtn {
+  background: var(--ps-acc);
+  color: var(--ps-on-acc);
+}
+
+#clinixRoot .ps-playbtn .material-symbols-rounded {
+  font-size: 30px;
+}
+
+#clinixRoot .ps-tog {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  min-width: 50px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--ps-r-ctl);
+  background: var(--ps-surface-2);
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 140ms var(--ps-ease), background-color 160ms var(--ps-ease);
+}
+
+#clinixRoot .ps .ps-tog[aria-pressed="true"] {
+  background: var(--ps-acc);
+  color: var(--ps-on-acc);
+}
+
+/* Details */
+#clinixRoot .ps-dl {
+  margin: 0;
+  padding: 4px 16px;
+}
+
+#clinixRoot .ps-dl > div {
+  display: grid;
+  grid-template-columns: minmax(100px, 38%) minmax(0, 1fr);
+  gap: 8px;
+  padding: 11px 0;
+}
+
+#clinixRoot .ps-dl > div + div {
+  border-top: 1px solid var(--ps-line);
+}
+
+#clinixRoot .ps-dl dt {
+  font-size: 14px;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-dl dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Saved recordings */
+#clinixRoot .ps-rec-row {
+  display: flex;
+  align-items: center;
+}
+
+#clinixRoot .ps-rec-open {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 4px 10px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+#clinixRoot .ps-rec-len {
+  font-size: 14px;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-rec-pick {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  margin: 0 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+#clinixRoot .ps .ps-rec-pick {
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps .ps-rec-pick[aria-pressed="true"] .material-symbols-rounded {
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--ps-acc);
+  color: var(--ps-on-acc);
+}
+
+/* Compare mics */
+#clinixRoot .ps-scope-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 6px;
+}
+
+#clinixRoot .ps-scope-title {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.016em;
+}
+
+#clinixRoot .ps-phone-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+}
+
+#clinixRoot .ps-phone-svg {
+  width: 150px;
+  height: 184px;
+  display: block;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-phone-body {
+  fill: var(--ps-surface-2);
+  stroke: var(--ps-muted);
+  stroke-width: 1.5;
+}
+
+#clinixRoot .ps-phone-edge {
+  stroke: var(--ps-acc);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+#clinixRoot .ps-phone-skin {
+  stroke: var(--ps-faint);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+/* Phone checks */
+#clinixRoot .ps-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  margin: 12px 0 0;
+}
+
+#clinixRoot .ps-stat {
+  padding: 12px 0;
+  border-top: 1px solid var(--ps-line);
+}
+
+#clinixRoot .ps-stat-k {
+  font-size: 13.5px;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-stat-v {
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.016em;
+  font-variant-numeric: tabular-nums;
+}
+
+#clinixRoot .ps-copy-box {
+  width: 100%;
+  min-height: 120px;
+  margin: 12px 0 0;
+  padding: 12px;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-r-ctl);
+  background: var(--ps-surface);
+  color: var(--ps-ink);
+  font-family: var(--cx-mono, ui-monospace, monospace);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Nothing to show */
+#clinixRoot .ps-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 36px 20px;
+}
+
+#clinixRoot .ps-empty > .material-symbols-rounded {
+  font-size: 32px;
+  color: var(--ps-muted);
+}
+
+#clinixRoot .ps-empty h2 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.016em;
+}
+
+#clinixRoot .ps-empty p {
+  max-width: 340px;
+  margin: 0 0 6px;
+  color: var(--ps-muted);
+}
+
+@media (min-width: 700px) {
+  #clinixRoot .ps {
+    padding: 8px 24px 0;
+  }
+
+  #clinixRoot .ps-dock {
+    margin-left: -24px;
+    margin-right: -24px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  #clinixRoot .ps-chest-layout {
+    display: grid;
+    grid-template-columns: 54% minmax(0, 1fr);
+    align-items: center;
+  }
+
+  #clinixRoot .ps-site-side {
+    padding: 24px;
+  }
+
+  #clinixRoot .ps-site-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #clinixRoot .ps-canvas,
+  #clinixRoot .ps-review-canvas {
+    height: 260px;
+  }
+}
+
+@media (max-width: 350px) {
+  #clinixRoot .ps-seg button,
+  #clinixRoot .ps-site-btn {
+    min-height: 50px;
+    min-width: 50px;
+  }
+
+  #clinixRoot .ps-site-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #clinixRoot .ps-seg--5 {
+    flex-wrap: wrap;
+  }
+
+  #clinixRoot .ps-prep {
+    column-gap: 14px;
+  }
+
+  #clinixRoot .ps-canvas,
+  #clinixRoot .ps-review-canvas {
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #clinixRoot .ps * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

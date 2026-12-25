@@ -51,6 +51,22 @@
   // The daily habit (clinix-habit.js): Today card, study plan, spaced review. Optional: absent, every call site no-ops.
   function HB() { try { return window.SMD_CLINIX_HABIT || null; } catch (e) { return null; } }
   function SND() { try { return window.SMD_CLINIX_SOUNDS || null; } catch (e) { return null; } }
+  function PS() { try { return window.SMD_POCKETSTETH || null; } catch (e) { return null; } } // pocketsteth
+  function psFlagOn() { try { return !!(window.SMD_CLINIX_FLAGS && SMD_CLINIX_FLAGS.bool("smd_pocketsteth")); } catch (e) { return false; } } // pocketsteth
+  var psLoading = null; // pocketsteth
+  function loadPocketSteth() { // pocketsteth
+    if (PS()) return Promise.resolve(PS()); // pocketsteth
+    if (psLoading) return psLoading; // pocketsteth
+    psLoading = new Promise(function (res, rej) { // pocketsteth
+      var s = document.createElement("script"); // pocketsteth
+      s.src = "/pocketsteth.js?v=ps3"; // pocketsteth
+      s.async = false; // pocketsteth
+      s.onload = function () { res(PS()); }; // pocketsteth
+      s.onerror = function () { psLoading = null; rej(new Error("load pocketsteth.js")); }; // pocketsteth
+      document.head.appendChild(s); // pocketsteth
+    }); // pocketsteth
+    return psLoading; // pocketsteth
+  } // pocketsteth
   function flag(k) { try { return !!(window.SMD_CLINIX_FLAGS && SMD_CLINIX_FLAGS.bool(k)); } catch (e) { return false; } }
   var redrawData = null, redrawPromise = null;
   function redrawFigsOn() {
@@ -399,6 +415,7 @@
       html += '<section class="cx-sec"><div class="cx-sec-h">Learn to listen</div><div class="cx-rows">' +
         (hsOn ? row("cx-hs", "cardiology", "Heart sounds", sndSub("heart", "Murmurs and extra sounds, explained then heard")) : "") +
         (rsOn ? row("cx-rs", "pulmonology", "Lung sounds", sndSub("lung", "Breath sounds, wheeze, crackles and more")) : "") +
+        (psFlagOn() ? row("cx-ps", "stethoscope", "PocketSteth", "Record heart sounds with your phone") : "") + // pocketsteth
         "</div></section>";
     }
     html += '<section class="cx-sec"><div class="cx-sec-h">Tools to explore</div><div class="cx-rows">' +
@@ -3990,6 +4007,7 @@
   ["hs", "hsl", "hsd", "hsc", "hsg", "rs", "rsl", "rsd", "rsc", "rsg"].forEach(function (k) {
     SCREENS[k] = function (h) { if (SND()) SND().render(k, h, sndCtx()); else h.innerHTML = header(k.charAt(0) === "h" ? "Heart sounds" : "Lung sounds"); };
   });
+  SCREENS.ps = function (h) { if (PS()) PS().render(h, sndCtx()); else h.innerHTML = header("PocketSteth", "Loading"); }; // pocketsteth
 
   /* What clinix-sounds.js may use from the screens. */
   function sndCtx() {
@@ -4113,6 +4131,7 @@
   function repaint() { show(state.stack[state.stack.length - 1] || "home", true); }
 
   function back() {
+    if (state.stack[state.stack.length - 1] === "ps" && PS() && PS().back()) return; // pocketsteth
     stopTimer();
     stopAudio();
     stopSpotterTimer();
@@ -4167,6 +4186,7 @@
   function stopAudio() {
     state.audioKind = null;
     try { if (SND()) SND().stop(); } catch (e) {}
+    try { if (PS()) PS().stop(); } catch (e) {} // pocketsteth
     try { if (window.SMD_CLINIX_AUDIO) SMD_CLINIX_AUDIO.stopAll(); } catch (e) {}
   }
   function playAudio(kind) {
@@ -5130,6 +5150,7 @@
       case "cx-chief-retry": openChief(); return;
       case "cx-soundlab": haptic("tap"); openSoundLab(); return;
       case "cx-hs": case "cx-rs": haptic("tap"); if (SND()) SND().open(act === "cx-hs" ? "heart" : "lung", sndCtx()); return;
+      case "cx-ps": haptic("tap"); if (psFlagOn()) { loadPocketSteth().then(function (ps) { if (ps) ps.open(sndCtx()); }, function () { toast("Could not load PocketSteth"); }); } return; // pocketsteth
       case "cx-practicals":
         haptic("tap");
         if (PRACTICALS()) PRACTICALS().setSubject(null);
@@ -5143,6 +5164,7 @@
       default: {
         if (act.indexOf("cx-h-") === 0 && HB() && HB().act(act, t, habitCtx())) return;
         if (act.indexOf("cx-snd-") === 0 && SND() && SND().act(act, t, sndCtx())) return;
+        if (act.indexOf("ps-") === 0 && PS() && PS().act(act, t, sndCtx())) return; // pocketsteth
         var Prac = PRACTICALS();
         if (Prac && act.indexOf("cx-prac-") === 0) {
           if (Prac.handleAction(act, t, state, {

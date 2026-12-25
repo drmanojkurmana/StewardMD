@@ -33,7 +33,7 @@
     "/clinix-osce-exam.js?v=cx1-osceexam1",
     "/clinix-habit.js?v=cxh3",
     "/clinix-sounds.js?v=cxsnd3",
-    "/clinix-screens.js?v=cx27a927-sandbox1-prolock-snd1-lazy1-own4-obg1-cel1-mkai1-mkw1-iso1-osce2-pro1-pn5-prac1-skfind2-hyb1-speak1-imgs1-imginl2-cme1-rdf3-rdfon1-pres1-hab1-rdf9-hs1"
+    "/clinix-screens.js?v=cx27a927-sandbox1-prolock-snd1-lazy1-own4-obg1-cel1-mkai1-mkw1-iso1-osce2-pro1-pn5-prac1-skfind2-hyb1-speak1-imgs1-imginl2-cme1-rdf3-rdfon1-pres1-hab1-rdf9-hs1-ps3"
   ];
 
   function flags() { try { return (typeof window !== "undefined" && window.SMD_CLINIX_FLAGS) || null; } catch (e) { return null; } }
@@ -146,7 +146,12 @@
     } catch (e) {}
   }
 
+  function stopPocketSteth() { // pocketsteth
+    try { if (window.SMD_POCKETSTETH && window.SMD_POCKETSTETH.stop) window.SMD_POCKETSTETH.stop(); } catch (e) {} // pocketsteth
+  } // pocketsteth
+
   function close() {
+    stopPocketSteth(); // pocketsteth
     var el = document.getElementById(ROOT_ID);
     if (el) { el.classList.remove("cx-open"); el.classList.remove("cx-away"); el.style.display = ""; }
     document.documentElement.classList.remove("cx-lock");
@@ -163,6 +168,7 @@
     var el = document.getElementById(ROOT_ID);
     if (!el) return;
     var a = !!on && el.classList.contains("cx-open");
+    if (a) stopPocketSteth(); // pocketsteth
     el.classList.toggle("cx-away", a);
     el.style.display = a ? "none" : "";
     if (el.classList.contains("cx-open")) document.documentElement.classList.toggle("cx-lock", !a);
