@@ -2878,7 +2878,7 @@
           lines.push("- **" + f.drugs.map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join(" + ") + " (" + f.severity + " interaction):** " + f.effect + (f.action ? " " + f.action : "") + earlier(f.drugs));
         });
         if (x[1]) now.slice(0, 3).forEach(function (n) {
-          var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t) || /^no (?:dose|dosage) (?:adjustment|reduction)/i.test(t)) return;
+          var d = x[1](n.g), t = cleanPassage(d && d.ren && d.ren.text || ""); if (!LIMITS.test(t) || /^no (?:dose|dosage) (?:adjustment|reduction)/i.test(t) || /\b(?:specifically indicated|indicated specifically)\b/i.test(t)) return;   // "calcitriol is specifically indicated in renal failure" stood under "Check first", for a phosphate of 7.1
           if (t.length > 300) t = t.slice(0, 300).replace(/[^.]*$/, "") || t.slice(0, 300);
           if (AVOID.test(t) && !/\b(?:reduc\w*|adjust\w*|every \d+)\b/i.test(t) && bad.indexOf(n.g) < 0) bad.push(n.g);
           if (!/\bno (?:fixed )?dos(?:e|age) (?:reduction|adjustment)\b/i.test(t)) dosed.push(n.g);   // insulin for potassium 6.4: the whole dose was hidden (Mac replay 2026-12-19)
