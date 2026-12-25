@@ -38,7 +38,8 @@
       m.innerHTML = '<div class="bar">Module</div><div class="pane"><div class="ph">' + (text || "Loading…") + "</div></div>";
       document.body.appendChild(m);
     },
-    cover: function (kind) { SMD_LOADER.hold(600000, null, null, kind); },
+    /* A download that never ends: hold() closes by itself after 900 ms (owner 2026-12-20). */
+    cover: function (kind) { SMD_LOADER.during(new Promise(function () {}), kind); },
     /* The 3D Anatomy case: a progress pill over a canvas, and a wait note over a picture. Neither may get a loader. */
     overMedia: function () {
       var m = document.createElement("div"); m.className = "mod"; m.id = "smdAtlas";

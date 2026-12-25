@@ -8,12 +8,13 @@ import { webcrypto } from "node:crypto";
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
 const docs = new Map();
-let clock = 1;
+let clock = 1, down = false;
 mock.module("../functions/_fbfirestore.js", {
   namedExports: {
     fsGet: async (_e, path) => { const d = docs.get(path); return d ? { id: path.split("/").pop(), name: path, fields: { ...d.fields }, updateTime: d.updateTime } : null; },
     fsQuery: async (_e, coll, opts) => [...docs].filter(([p, d]) => p.startsWith(coll + "/") && (!opts?.where || String(d.fields[opts.where.field]) === String(opts.where.value))).map(([p, d]) => ({ id: p.slice(coll.length + 1), name: p, fields: { ...d.fields }, updateTime: d.updateTime })),
     fsCommit: async (_e, writes) => {
+      if (down) throw Object.assign(new Error("fs_commit_failed"), { code: "fs_commit", status: 503 });
       for (const w of writes || []) if (w.mustNotExist && docs.has(w.update.name)) throw Object.assign(new Error("exists"), { code: "precondition" });
       for (const w of writes || []) { const prev = docs.get(w.update.name); docs.set(w.update.name, { fields: { ...(prev ? prev.fields : {}), ...w.update.fields }, updateTime: "t" + (++clock) }); }
       return { ok: true };
@@ -89,4 +90,13 @@ test("a correction is one reversal; a closed month refuses postings; a billing e
   assert.equal((await ACC.postBillingEvent(ENV, "org1", ev, "cashier")).skipped, "already_posted");
   const cash = await call("GET", "accounts/ledger?orgId=org1&account=1000&from=2026-09-01&to=2026-09-30", null, tok.bill1);
   assert.equal(cash.lines.length, 1, "posted once");
+});
+
+test("a billing event the store could not save is an error, never 'already posted'", async () => {
+  await seed();
+  const ev = { kind: "payment", id: "inv-down", amountPaise: 100, date: "2026-09-13", method: "cash", payer: "patient" };
+  down = true;
+  try { await assert.rejects(ACC.postBillingEvent(ENV, "org1", ev, "c1"), { code: "fs_commit" }); } finally { down = false; }
+  assert.equal((await ACC.postBillingEvent(ENV, "org1", ev, "c1")).ok, true);
+  assert.equal((await ACC.postBillingEvent(ENV, "org1", ev, "c1")).skipped, "already_posted");
 });
