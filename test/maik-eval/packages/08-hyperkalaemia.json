@@ -1,0 +1,380 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "hyperkalemia",
+    "name": "Hyperkalaemia",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Hyperkalaemia (plasma K+ ≥5.5 mM) occurs in up to 10% of hospitalised patients; severe hyperkalaemia (>6.0 mM) in ~1% and carries significantly increased mortality (p.401).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Reduced renal K+ excretion is the single most common underlying cause; transcellular shift and reduced tissue uptake act mainly as acute contributors (p.401).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Excess dietary intake alone is a rare cause because the kidney can normally upregulate secretion, but small intake increments can provoke severe hyperkalaemia in susceptible patients (e.g. diabetics with hyporeninaemic hypoaldosteronism and CKD); occult sources include K+-containing salt substitutes (p.401-402).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "The ECG changes of hyperkalaemia are notoriously INSENSITIVE, particularly in CKD/ESRD patients: a normal ECG does NOT exclude dangerous hyperkalaemia (p.403).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Hyperkalaemia per se impairs renal acid excretion (K+ competes with NH4+ for TALH reabsorption), so it can itself contribute to metabolic acidosis; restoring normokalaemia often corrects this hyperkalaemic acidosis (p.403).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Hyperkalaemia can produce a type I Brugada ECG pattern (pseudo-RBBB with coved ST elevation in precordial leads); the hyperkalaemic Brugada sign is distinguished from genetic Brugada syndrome by absent P waves, marked QRS widening and an abnormal QRS axis (p.403).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A urine Na+ concentration <20 mM signals that low distal Na+ delivery is limiting K+ excretion, suggesting volume repletion or a loop diuretic may help lower K+ (p.403).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Hyporeninaemic hypoaldosteronism: common in diabetics, the elderly and renal insufficiency; classically suppressed renin and aldosterone, ~50% with associated acidosis (reduced urinary NH4+, positive urinary anion gap, urine pH <5.5) (p.402)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum electrolytes, BUN, creatinine, serum osmolality, Mg2+ and Ca2+, complete blood count (p.403)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Urinary pH, osmolality, creatinine and electrolytes (urine Na+ <20 mM indicates distal Na+ delivery limits K+ excretion) (p.403)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Transtubular K+ gradient (TTKG) as a bedside index of urinary K+ excretion: expected >7-8 in hyperkalaemia; values <8 suggest tubular resistance/low aldosterone (interpret cautiously) (p.403)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Plasma renin activity and aldosterone, with 9-alpha-fludrocortisone response, to characterise hypoaldosteronism (p.403)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "401-404"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Hyperkalaemia: ECG changes / K ≥6.5: IV CALCIUM gluconate to stabilise the myocardium FIRST. Shift K intracellularly: IV insulin + dextrose, and nebulised salbutamol. Remove K: stop K-raising drugs, give a potassium binder (sodium zirconium cyclosilicate acts within hours; patiromer is slower); loop diuretic if volume-replete. Dialysis for refractory/severe hyperkalaemia or established renal failure. Treat the cause (AKI, drugs: ACEi/ARB/K-sparing, acidosis, rhabdo); recheck K.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: ECG (immediate); U&E, VBG; Drug review",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Hyperkalaemia: calcium gluconate 10%: 30 mL of 10% IV over 10 min; repeat if ECG changes persist (UKKA 2023) IV repeat every 5–10 min until ECG normalises — Stabilises the myocardium; does NOT lower serum K⁺: give the shift/removal steps alongside.; insulin (regular / soluble): 10 units IV IV once, with dextrose; recheck glucose and K⁺ — Drives K⁺ into cells within 15–30 min. Always co-administer dextrose to prevent hypoglycaemia.; dextrose 25%: 25 g IV (e.g. 100 mL of 25%) IV with insulin; monitor glucose for several hours — Prevents insulin-induced hypoglycaemia. Omit only if glucose already markedly elevated.; salbutamol: 10–20 mg nebulised nebulised once, adjunct to insulin/dextrose — Additional intracellular shift; additive to insulin. Use with caution in ischaemic heart disease.; sodium zirconium cyclosilicate / calcium resonium: per product (e.g. SZC 10 g PO TDS acutely) PO as per agent — Removes K⁺ from the body (gut). Onset is slower than stabilise/shift measures.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Hyperkalaemia: ECG changes / K ≥6.5: IV CALCIUM gluconate to stabilise the myocardium FIRST. Shift K intracellularly: IV insulin + dextrose, and nebulised salbutamol. Remove K: stop K-raising drugs, give a potassium binder (sodium zirconium cyclosilicate acts within hours; patiromer is slower); loop diuretic if volume-replete. Dialysis for refractory/severe hyperkalaemia or established renal failure. Treat the cause (AKI, drugs: ACEi/ARB/K-sparing, acidosis, rhabdo); recheck K.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "hyperkalemia hyperkalaemia potassium"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "hyperkalemia#harrison.pearl#4",
+    "diseaseId": "hyperkalemia",
+    "section": "harrison.pearl",
+    "text": "The ECG changes of hyperkalaemia are notoriously INSENSITIVE, particularly in CKD/ESRD patients: a normal ECG does NOT exclude dangerous hyperkalaemia (p.403).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "401-404"
+    },
+    "score": 29.603
+   },
+   {
+    "chunkId": "hyperkalemia#harrison.pitfall#2",
+    "diseaseId": "hyperkalemia",
+    "section": "harrison.pitfall",
+    "text": "Relying on a normal/near-normal ECG to exclude dangerous hyperkalaemia: ECG changes are notoriously insensitive, especially in CKD/ESRD (p.403).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "401-404"
+    },
+    "score": 27.789
+   },
+   {
+    "chunkId": "hyperkalemia#management.treatment#1",
+    "diseaseId": "hyperkalemia",
+    "section": "management.treatment",
+    "text": "Treatment (management) for Hyperkalaemia: calcium gluconate 10%: 30 mL of 10% IV over 10 min; repeat if ECG changes persist (UKKA 2023) IV repeat every 5–10 min until ECG normalises — Stabilises the myocardium; does NOT lower serum K⁺: give the shift/removal steps alongside.; insulin (regular / soluble): 10 units IV IV once, with dextrose; recheck glucose and K⁺ — Drives K⁺ into cells within 15–30 min. Always co-administer dextrose to prevent hypoglycaemia.; dextrose 25%: 25 g IV (e.g. 100 mL of 25%) IV with insulin; monitor glucose for several hours — Prevents insulin-induced hypoglycaemia. Omit only if glucose already markedly elevated.; salbutamol: 10–20 mg nebulised nebulised once, adjunct to insulin/dextrose — Additional intracellular shift; additive to insulin. Use with caution in ischaemic heart disease.; sodium zirconium cyclosilicate / calcium resonium: per product (e.g. SZC 10 g PO TDS acutely) PO as per agent — Removes K⁺ from the body (gut). Onset is slower than stabilise/shift measures.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 27.789
+   },
+   {
+    "chunkId": "hyperkalemia#harrison.redFlag#3",
+    "diseaseId": "hyperkalemia",
+    "section": "harrison.redFlag",
+    "text": "ECG manifestations mandate urgent treatment; but K+ ≥6.5 mM WITHOUT ECG changes should still be managed aggressively, because ECG findings are an unreliable predictor of cardiac toxicity (p.403-404).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "401-404"
+    },
+    "score": 27.509
+   },
+   {
+    "chunkId": "hyperkalemia#management#1",
+    "diseaseId": "hyperkalemia",
+    "section": "management",
+    "text": "Management / how to treat Hyperkalaemia: ECG changes / K ≥6.5: IV CALCIUM gluconate to stabilise the myocardium FIRST. Shift K intracellularly: IV insulin + dextrose, and nebulised salbutamol. Remove K: stop K-raising drugs, give a potassium binder (sodium zirconium cyclosilicate acts within hours; patiromer is slower); loop diuretic if volume-replete. Dialysis for refractory/severe hyperkalaemia or established renal failure. Treat the cause (AKI, drugs: ACEi/ARB/K-sparing, acidosis, rhabdo); recheck K.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 25.711
+   },
+   {
+    "chunkId": "hyperkalemia#management#2",
+    "diseaseId": "hyperkalemia",
+    "section": "management",
+    "text": "Management steps (management) for Hyperkalaemia: ECG changes / K ≥6.5: IV CALCIUM gluconate to stabilise the myocardium FIRST. Shift K intracellularly: IV insulin + dextrose, and nebulised salbutamol. Remove K: stop K-raising drugs, give a potassium binder (sodium zirconium cyclosilicate acts within hours; patiromer is slower); loop diuretic if volume-replete. Dialysis for refractory/severe hyperkalaemia or established renal failure. Treat the cause (AKI, drugs: ACEi/ARB/K-sparing, acidosis, rhabdo); recheck K.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 25.711
+   },
+   {
+    "chunkId": "hyperkalemia#harrison.pearl#6",
+    "diseaseId": "hyperkalemia",
+    "section": "harrison.pearl",
+    "text": "Hyperkalaemia can produce a type I Brugada ECG pattern (pseudo-RBBB with coved ST elevation in precordial leads); the hyperkalaemic Brugada sign is distinguished from genetic Brugada syndrome by absent P waves, marked QRS widening and an abnormal QRS axis (p.403).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "401-404"
+    },
+    "score": 18.851
+   },
+   {
+    "chunkId": "hyperkalemia#harrison.redFlag#2",
+    "diseaseId": "hyperkalemia",
+    "section": "harrison.redFlag",
+    "text": "ECG progression as a severity cue: tall peaked T waves (5.5-6.5 mM) -> loss of P waves (6.5-7.5 mM) -> widened QRS (7.0-8.0 mM) -> sine-wave pattern (>8.0 mM), heralding impending VF/asystole (p.403).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "401-404"
+    },
+    "score": 16.294
+   }
+  ],
+  "treatment": {
+   "diseaseId": "hyperkalemia",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Stabilise → shift → remove",
+    "steps": [
+     "ECG changes / K ≥6.5: IV CALCIUM gluconate to stabilise the myocardium FIRST.",
+     "Shift K intracellularly: IV insulin + dextrose, and nebulised salbutamol.",
+     "Remove K: stop K-raising drugs, give a potassium binder (sodium zirconium cyclosilicate acts within hours; patiromer is slower); loop diuretic if volume-replete.",
+     "Dialysis for refractory/severe hyperkalaemia or established renal failure.",
+     "Treat the cause (AKI, drugs: ACEi/ARB/K-sparing, acidosis, rhabdo); recheck K."
+    ],
+    "drugRefs": [
+     "calcium gluconate 10%",
+     "insulin (regular / soluble)",
+     "dextrose 25%",
+     "salbutamol",
+     "sodium zirconium cyclosilicate / calcium resonium"
+    ],
+    "dosing": [
+     {
+      "drug": "calcium gluconate 10%",
+      "label": "Membrane stabilisation (FIRST if ECG changes / K⁺ ≥6.5)",
+      "dose": "30 mL of 10% IV over 10 min; repeat if ECG changes persist (UKKA 2023)",
+      "route": "IV",
+      "freq": "repeat every 5–10 min until ECG normalises",
+      "duration": null,
+      "coverage": null,
+      "why": "Stabilises the myocardium; does NOT lower serum K⁺: give the shift/removal steps alongside."
+     },
+     {
+      "drug": "insulin (regular / soluble)",
+      "label": "Intracellular shift: insulin",
+      "dose": "10 units IV",
+      "route": "IV",
+      "freq": "once, with dextrose; recheck glucose and K⁺",
+      "duration": null,
+      "coverage": null,
+      "why": "Drives K⁺ into cells within 15–30 min. Always co-administer dextrose to prevent hypoglycaemia."
+     },
+     {
+      "drug": "dextrose 25%",
+      "label": "Dextrose cover for insulin",
+      "dose": "25 g IV (e.g. 100 mL of 25%)",
+      "route": "IV",
+      "freq": "with insulin; monitor glucose for several hours",
+      "duration": null,
+      "coverage": null,
+      "why": "Prevents insulin-induced hypoglycaemia. Omit only if glucose already markedly elevated."
+     },
+     {
+      "drug": "salbutamol",
+      "label": "Intracellular shift: nebulised salbutamol",
+      "dose": "10–20 mg nebulised",
+      "route": "nebulised",
+      "freq": "once, adjunct to insulin/dextrose",
+      "duration": null,
+      "coverage": null,
+      "why": "Additional intracellular shift; additive to insulin. Use with caution in ischaemic heart disease."
+     },
+     {
+      "drug": "sodium zirconium cyclosilicate / calcium resonium",
+      "label": "Potassium binder (removal)",
+      "dose": "per product (e.g. SZC 10 g PO TDS acutely)",
+      "route": "PO",
+      "freq": "as per agent",
+      "duration": null,
+      "coverage": null,
+      "why": "Removes K⁺ from the body (gut). Onset is slower than stabilise/shift measures."
+     }
+    ]
+   },
+   "alternatives": [],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "calcium gluconate 10%",
+    "insulin (regular / soluble)",
+    "dextrose 25%",
+    "salbutamol",
+    "sodium zirconium cyclosilicate / calcium resonium"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "hyperkalaemia ecg changes",
+   "grounded": "Hyperkalaemia"
+  },
+  "question": "hyperkalaemia with ECG changes",
+  "protocol": {
+   "id": "hyperkalaemia",
+   "title": "Hyperkalaemia: acute management (adult)",
+   "summary": "Protect the heart with IV calcium when the ECG shows changes, shift potassium into cells with insulin-glucose and nebulised salbutamol, remove potassium with binders or dialysis, and monitor glucose closely to prevent hypoglycaemia (UKKA 2023).",
+   "lines": [
+    "Calcium gluconate 10%: 30 mL IV over 10 minutes. For ECG changes; repeat if changes persist. 10 mL contains 2.2 mmol calcium.",
+    "Calcium chloride 10%: 10 mL IV over 5 minutes (bolus in cardiac arrest). Preferred in arrest or peri-arrest; irritant, use a large or central vein.",
+    "Soluble insulin with glucose: 10 units soluble insulin IV with 25 g glucose over 5 to 15 minutes. Then 10% glucose 50 mL/h for 5 hours if pre-treatment glucose is below 126 mg/dL (7.0 mmol/L). Monitor glucose for 6 hours.",
+    "Salbutamol: 10 to 20 mg nebulised. Adjunct only; 10 mg in ischaemic heart disease.",
+    "Sodium zirconium cyclosilicate (SZC): 10 g orally three times daily for up to 72 hours. Maintenance 5 g once daily, titrated between 10 g daily and 5 g on alternate days. May cause oedema and hypokalaemia.",
+    "Patiromer: 8.4 g orally once daily. Maximum 25.2 g daily. Separate other oral drugs by 3 hours; can cause hypomagnesaemia and constipation.",
+    "Severity (UKKA 2023): mild 5.5 to 5.9 mmol/L, moderate 6.0 to 6.4 mmol/L, severe 6.5 mmol/L or more.",
+    "Potassium 6.0 mmol/L or more in hospital: urgent 12-lead ECG. Continuous cardiac monitoring for 6.5 or more, any ECG changes, or 6.0 to 6.4 in an unwell patient.",
+    "ECG changes present: calcium gluconate 10% 30 mL IV over 10 minutes (6.8 mmol calcium) into a large vein. In cardiac arrest or peri-arrest use calcium chloride 10% 10 mL IV over 5 minutes (bolus during CPR).",
+    "Moderate or severe: 10 units soluble (regular) insulin with 25 g glucose IV over 5 to 15 minutes into a large vein. 25 g glucose = 50 mL of 50%, 100 mL of 25%, 125 mL of 20% or 250 mL of 10%.",
+    "Check blood glucose before insulin. If pre-treatment glucose is below 126 mg/dL (7.0 mmol/L), follow with 10% glucose at 50 mL/h for 5 hours (25 g).",
+    "Monitor glucose at 0, 30, 60, 90, 120, 180, 240, 300 and 360 minutes; target 72 to 126 mg/dL (4.0 to 7.0 mmol/L) and treat hypoglycaemia below 72 mg/dL (4.0 mmol/L) promptly.",
+    "Salbutamol 10 to 20 mg nebulised as an adjunct for severe (and optionally moderate) hyperkalaemia; never as monotherapy. Use 10 mg with ischaemic heart disease or tachyarrhythmia.",
+    "If potassium is still 6.0 mmol/L or more 2 hours after insulin-glucose, or rebounds, consider a further dose and seek specialist advice.",
+    "Sodium zirconium cyclosilicate (SZC) 10 g orally three times daily for up to 72 hours for severe hyperkalaemia; consider it for moderate hyperkalaemia.",
+    "Patiromer 8.4 g orally once daily is an option for potassium 6.0 mmol/L or more; separate from other oral drugs by 3 hours.",
+    "Haemodialysis patients with potassium 6.5 mmol/L or more need urgent dialysis; give IV calcium for ECG changes even if dialysis is immediately available, and standard medical therapy while it is arranged.",
+    "Cardiac arrest: follow the ALS hyperkalaemia pathway, with calcium chloride 10% 10 mL IV bolus and insulin-glucose.",
+    "Serum potassium at least 1, 2, 4, 6 and 24 hours after treatment of moderate or severe hyperkalaemia; expect rebound as shift therapies wear off.",
+    "Underdosing calcium gluconate: one 10 mL ampoule of 10% contains only 2.2 mmol calcium; the UKKA dose is 30 mL.",
+    "Hypoglycaemia after insulin-glucose, particularly without diabetes, with low body weight, renal failure or pre-treatment glucose below 126 mg/dL (7.0 mmol/L).",
+    "Extravasation of 50% glucose or calcium through a small peripheral cannula."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

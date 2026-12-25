@@ -1,0 +1,72 @@
+<!doctype html><meta charset="utf-8"><title>Shared patient preview</title><style>body{margin:0;background:#f0f4f4}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script type="module">
+import { createPatient, room, couch, THREE } from '../specialty-patient.mjs';
+const q = new URLSearchParams(location.search), V = (x, y, z) => new THREE.Vector3(x, y, z);
+const st = JSON.parse(q.get('s') || '{}');
+const skin = q.get('skin') ? JSON.parse(q.get('skin')) : null;
+const colours = q.get('colours') ? JSON.parse(q.get('colours')) : undefined;
+const G = room(document.getElementById('c'), { fov: +q.get('fov') || 28 });
+try {
+  const P = await createPatient({ who: q.get('who') || 'man' });
+  G.scene.add(P.root);
+  P.set(st, true);
+  if (skin !== null) await P.setSkin(skin, colours);
+  window.P = P; window.G = G;
+  P.root.updateMatrixWorld(true);
+  const view = q.get('view') || 'full';
+  const d = +q.get('d') || 1;
+  const sw = +q.get('turn') || 0;
+  const side = q.get('side') || 'R';
+  const r = P.read();
+  if (view === 'face' || view === 'eyes') {
+    const h = P.at('eyeR').add(P.at('eyeL')).multiplyScalar(0.5);
+    const n = V(...r.nose), at = h.clone().add(V(0, view === 'eyes' ? 0 : -0.025, 0));
+    const sd = new THREE.Vector3(n.z, 0, -n.x);
+    const f = n.clone().multiplyScalar(Math.cos(sw)).addScaledVector(sd, Math.sin(sw));
+    const dist = view === 'eyes' ? 0.30 : 0.66;
+    G.look(at.clone().addScaledVector(f, dist * d), at, at.clone().addScaledVector(f, 1.6).add(V(0, 1.1, -0.9)));
+  } else if (view === 'handR' || view === 'handL' || view === 'hand') {
+    const s = view === 'handL' ? 'L' : (view === 'handR' ? 'R' : side);
+    const w = P.at('wrist' + s), m3 = P.at('finger3-1' + s), at = w.clone().lerp(m3, 0.55);
+    const off = V(0.24, 0.24, s === 'R' ? 0.34 : -0.34).multiplyScalar(d);
+    G.look(at.clone().add(off), at, at.clone().add(V(0.8, 1.2, s === 'R' ? 0.8 : -0.8)));
+  } else if (view === 'hands') {
+    const at = P.at('wristR').add(P.at('wristL')).multiplyScalar(0.5);
+    G.look(at.clone().add(V(0, 0.45, 0.85).multiplyScalar(d)), at, at.clone().add(V(-0.8, 1.6, 1.2)));
+  } else if (view === 'feet' || view === 'stump') {
+    const aR = P.at('footR'), aL = P.at('footL');
+    const at = view === 'stump' ? P.at('lowerleg01R').add(P.at('lowerleg01L')).multiplyScalar(0.5).add(V(0.18, -0.05, 0)) : aR.clone().add(aL).multiplyScalar(0.5);
+    const base = view === 'stump' ? V(0.75, 0.62, 0.95) : V(0.65, 0.45, 0.85);
+    G.scene.add(couch());
+    G.look(at.clone().add(base.multiplyScalar(d)), at, V(-0.6, 2.2, 1.8));
+  } else if (view === 'back') {
+    G.scene.add(couch());
+    G.look(V(0.55, 1.15, -2.75).multiplyScalar(d), V(0.12, 0.22, 0), V(0.5, 2.6, -2.0));
+  } else if (view === 'front') {
+    const mid = P.at('spine03').clone().add(V(0, -0.08, 0));
+    G.look(mid.clone().add(V(3.05, 0.08, 0).multiplyScalar(d)), mid, V(2.4, 2.2, 1.2));
+  } else if (view === 'frontback') {
+    const mid = P.at('spine03').clone().add(V(0, -0.08, 0));
+    G.look(mid.clone().add(V(-3.05, 0.08, 0).multiplyScalar(d)), mid, V(-2.4, 2.2, -1.2));
+  } else if (view === 'side') {
+    G.scene.add(couch());
+    G.look(V(0.15, 0.52, 2.65).multiplyScalar(d), V(0.12, 0.18, 0), V(-0.8, 2.6, 2.0));
+  } else if (view === 'top') {
+    G.scene.add(couch());
+    G.look(V(0.15, 2.85 * d, 0.12), V(0.12, 0.05, 0), V(-0.9, 3.0, 1.5));
+  } else if (view === 'palms') {
+    const at = P.at('wristR').add(P.at('wristL')).multiplyScalar(0.5);
+    const dir = V(...r.crown);
+    G.look(at.clone().addScaledVector(dir, 0.35).add(V(0, 0.52, 0.32).multiplyScalar(d)), at, at.clone().add(V(-0.6, 1.5, 1.0)));
+  } else if (view === 'legs') {
+    G.scene.add(couch());
+    G.look(V(0.32, 0.85, 2.45).multiplyScalar(d), V(0.32, 0.25, 0), V(-0.7, 2.5, 2.0));
+  } else {
+    G.scene.add(couch());
+    G.look(V(0.55, 1.15, 2.75).multiplyScalar(d), V(0.12, 0.22, 0));
+  }
+  G.draw();
+  setTimeout(() => { document.title = 'ready'; }, 500);
+  window.R = P.read();
+} catch (e) { document.title = 'ERR ' + e.stack; }
+</script>

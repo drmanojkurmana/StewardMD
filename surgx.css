@@ -893,7 +893,7 @@ body.dark #surgxRoot .sgx-mic, body.v3-dark #surgxRoot .sgx-mic { background: #1
 #surgxRoot .sgx-notewrap .sgx-fld textarea { min-height: 44px; }
 #surgxRoot .sgx-notewrap .sgx-fld.is-missing input, #surgxRoot .sgx-notewrap .sgx-fld.is-missing textarea,
 #surgxRoot .sgx-notewrap .sgx-fld.is-ai input, #surgxRoot .sgx-notewrap .sgx-fld.is-ai textarea { background: transparent; }
-#surgxRoot .sgx-notewrap .sgx-fld:focus-within { box-shadow: inset 3px 0 0 var(--sgx-steel); }
+#surgxRoot .sgx-notewrap .sgx-fld:focus-within { box-shadow: inset 0 0 0 1px var(--sgx-steel); }
 #surgxRoot .sgx-prov { font: 600 11px/1 var(--sgx-sans); padding: 4px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; }
 #surgxRoot .sgx-fieldmic { width: 36px; height: 36px; border: 0; background: var(--sgx-grouped); color: var(--sgx-muted); transition: transform .18s var(--sgx-spring); position: relative; }
 #surgxRoot .sgx-fieldmic::after { content: ""; position: absolute; inset: -4px; } /* 44pt target */

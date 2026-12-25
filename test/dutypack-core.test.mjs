@@ -92,8 +92,8 @@ test("buildManifest: builds all 8 packs with real loader URLs and manual MaiK mo
   assert.ok(kbUrls.includes("/kb/dist/kb.enrichment.2.js?v=gold411-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.expanded.js?v=gold364-dsh1"));
   assert.ok(kbUrls.includes("/kb/dist/kb.rag.js?v=gold118-dsh1-dose1"));
-  assert.ok(kbUrls.includes("/kb/dist/v2/b00.json?v=kbv25-dose1-asth1"));
-  assert.ok(kbUrls.includes("/kb/dist/v2/b63.json?v=kbv25-dose1-asth1"));
+  assert.ok(kbUrls.includes("/kb/dist/v2/b00.json?v=kbv25-dose1-asth1-stroke26"));
+  assert.ok(kbUrls.includes("/kb/dist/v2/b63.json?v=kbv25-dose1-asth1-stroke26"));
   assert.ok(kbUrls.includes("/kb/dist/handouts/b00.json?v=kbh1"));
   assert.ok(kbUrls.includes("/kb/dist/handouts/b63.json?v=kbh1"));
 

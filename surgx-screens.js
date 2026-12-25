@@ -710,7 +710,7 @@
   function sourcesCard(sources) {
     if (!sources || !sources.length) return "";
     var ev = EV();
-    return '<div class="sgx-card"><h4>Sources</h4>' + sources.map(function (s) {
+    return '<div class="sgx-card"><h4>Guideline sources</h4>' + sources.map(function (s) {
       var txt = ev ? ev.citation(s) : (s.org + " · " + s.title);
       var url = s.url && /^https?:\/\//i.test(s.url) ? s.url : "";
       return '<div class="sgx-item"><span class="txt">' +
@@ -779,6 +779,30 @@
     return renderProcedure(state.proc);
   }
 
+
+  /* Operative book reference for the steps (owner 2026-12-25). Shown at the TOP of the Steps
+   * tab, not buried under Sources: the guideline sources below cover indications/management,
+   * this names the operative textbook the technique is verified against, with provenance. */
+  function operativeRefCard(p) {
+    var r = p.operativeReference;
+    if (!r || !r.title) return "";
+    /* Owner 2026-12-25: full book name (never short form) + ALL guideline/source
+     * full names for this procedure + bracket status. */
+    var line = r.title + (r.edition ? ", " + r.edition : "") + (r.chapter ? " — " + r.chapter : "");
+    var guides = (p.sources || []).map(function (s) {
+      var g = [s.org, s.title].filter(Boolean).join(" — ");
+      return g + (s.year ? " (" + s.year + ")" : "");
+    }).filter(Boolean);
+    var status = r.verified ? "[Verified against reference]" : "[Draft — to be verified]";
+    return '<div class="sgx-card"><h4>Reference</h4>' +
+      '<div class="sgx-item"><span class="txt">' + ic("menu_book") + " " + esc(line) +
+      (r.also ? '<span class="cite">Also: ' + esc(r.also) + "</span>" : "") +
+      (guides.length ? '<span class="cite">Guidelines: ' + esc(guides.join("; ")) + "</span>" : "") +
+      '<span class="cite">' + esc(status) + "</span>" +
+      '<span class="cite">Verify technique against this reference and local operative policy before relying on it.</span>' +
+      "</span></div></div>";
+  }
+
   function renderProcedure(p) {
     var tabs = p.chapters.filter(function (c) {
       return c.lines.length || c.steps.length || c.media.length;
@@ -815,6 +839,7 @@
     body += metaStrip(p, '<span class="sgx-pill">' + ic("school") + " Educational reference</span>");
 
     if (active.id === "steps") {
+      body += operativeRefCard(p);
       body += '<div class="sgx-card">' + (active.steps.length
         ? active.steps.map(function (s) { return renderStep(s, p.__built && p.__built.media); }).join("")
         : '<div class="sgx-empty">No steps are listed for this procedure.</div>') + "</div>";

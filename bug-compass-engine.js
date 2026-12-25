@@ -1269,6 +1269,7 @@
           mode: "add",
           drugId: dId,
           addDrug: dId,
+          addDrugs: [dId],
           killedCount: killedIds.length,
           totalSurvivors: survivors.length,
           killedIds: killedIds,
@@ -1278,14 +1279,19 @@
           label: "Add " + safety.getMeta(dId).short + " (" + safety.awareLabel(safety.getAware(dId)) + ") -> kills " + killedIds.length + " of " + survivors.length + " survivors"
         });
       }
-      suggestions.sort(function (a, b) {
-        if (b.killedCount !== a.killedCount) return b.killedCount - a.killedCount;
-        return compareCandidates(a.cand, b.cand);
-      });
-      return { mode: "add", totalSurvivors: survivors.length, suggestions: suggestions.slice(0, 3) };
+      if (suggestions.length) {
+        suggestions.sort(function (a, b) {
+          if (b.killedCount !== a.killedCount) return b.killedCount - a.killedCount;
+          return compareCandidates(a.cand, b.cand);
+        });
+        return { mode: "add", totalSurvivors: survivors.length, suggestions: suggestions.slice(0, 3) };
+      }
+      /* No add-on works (e.g. Pip-Taz + clindamycin vs CRE: every CRE-covering
+         add-on is a second beta-lactam, which hazards() hard-excludes).
+         Fall through to swaps so the answer is "swap Pip-Taz out", not silence. */
     }
 
-    /* 3+ drugs in cart -> suggest swaps instead of adding a 4th */
+    /* 3+ drugs in cart, or no add-on covers the survivors -> suggest swaps */
     for (var idx = 0; idx < ids.length; idx++) {
       var remId = ids[idx];
       for (i = 0; i < allDrugs.length; i++) {
@@ -1306,6 +1312,7 @@
           mode: "swap",
           removeDrug: remId,
           addDrug: dId,
+          addDrugs: [dId],
           drugId: dId,
           killedCount: swKilled.length,
           totalSurvivors: survivors.length,
@@ -1314,6 +1321,47 @@
           short: safety.getMeta(dId).short,
           cand: cand,
           label: "Swap " + safety.getMeta(remId).short + " for " + safety.getMeta(dId).short + " -> kills " + swKilled.length + " of " + survivors.length + " survivors"
+        });
+      }
+    }
+    /* Synergy-pair swaps: some escaped bugs are only covered by a pair
+       (CRE/NDM: ceftazidime-avibactam + aztreonam, two separate products in
+       India). Swap one cart drug out for the pair instead of missing it. */
+    var synRecs = safety.SYNERGY_RECORDS || [];
+    for (var sIdx = 0; sIdx < synRecs.length; sIdx++) {
+      var pair = synRecs[sIdx].drugs || [];
+      if (pair.length !== 2) continue;
+      for (var rIdx = 0; rIdx < ids.length; rIdx++) {
+        var pairRem = ids[rIdx];
+        var pairNext = ids.filter(function (x) { return x !== pairRem; });
+        var pairAdd = [];
+        for (var pIdx = 0; pIdx < pair.length; pIdx++) {
+          if (pairNext.indexOf(pair[pIdx]) === -1) { pairNext.push(pair[pIdx]); pairAdd.push(pair[pIdx]); }
+        }
+        if (!pairAdd.length || pairNext.length > 4) continue;
+        haz = hazards(pairNext, targetIdList);
+        if (haz.hardExcludes.length) continue;
+        var pairKilled = [];
+        for (var pk = 0; pk < survivorIds.length; pk++) {
+          if (union(pairNext, survivorIds[pk], noFtCtx).status === "expected") pairKilled.push(survivorIds[pk]);
+        }
+        if (!pairKilled.length) continue;
+        cand = evaluateCandidate(pairNext, normTargets, noFtCtx);
+        if (cand.allExpected <= base.counts.defeated) continue;
+        var pairShorts = pairAdd.map(function (x) { return safety.getMeta(x).short; });
+        suggestions.push({
+          mode: "swap",
+          removeDrug: pairRem,
+          addDrug: pairAdd[0],
+          addDrugs: pairAdd.slice(),
+          drugId: pairAdd[0],
+          killedCount: pairKilled.length,
+          totalSurvivors: survivors.length,
+          killedIds: pairKilled,
+          aware: safety.getAware(pairAdd[0]),
+          short: pairShorts.join(" + "),
+          cand: cand,
+          label: "Swap " + safety.getMeta(pairRem).short + " for " + pairShorts.join(" + ") + " -> kills " + pairKilled.length + " of " + survivors.length + " survivors"
         });
       }
     }

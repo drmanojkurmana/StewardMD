@@ -8,6 +8,7 @@
  */
 import { isRole, can, capsFor, CAPS as ROLE_CAP_NAMES } from "./_queue_roles.js";
 import { orgProfile, memberProfile } from "./_region_in.js";
+import { normalizePublicPage } from "./_public_page.js";
 const STAFF_ADMIN_CAP = ROLE_CAP_NAMES.STAFF_ADMIN;
 
 export const OPD_ORG_VERSION = "1.0";
@@ -156,7 +157,7 @@ export function org(o = {}) {
            wardsynq: wardsynqConfig(o.wardsynq), security: securityConfig(o.security),
            /* Country-specific identifiers (India: GSTIN, HFR facility id). Shaped by the region adapter,
             * which returns {} for any other region, so the core model never names a national field. */
-           regionProfile: orgProfile(o.regionProfile, REGION), createdAt: Number(o.createdAt) || 0 };
+           regionProfile: orgProfile(o.regionProfile, REGION), publicPage: normalizePublicPage(o.publicPage), createdAt: Number(o.createdAt) || 0 };
 }
 
 /* The number a patient calls, printed in SMS as the DLT callback number (the {#cbn#} slot of "contact us

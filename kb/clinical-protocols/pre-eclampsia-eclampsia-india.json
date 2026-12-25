@@ -52,7 +52,7 @@
       "kind": "immediate",
       "title": "Eclampsia: immediate steps",
       "items": [
-        "Call for help. Airway: left lateral position, suction, prevent injury, nothing in the mouth. Breathing: oxygen, keep SpO2 above 96%.",
+        "Call for help. Airway: left lateral position, prevent injury, nothing in the mouth (no mouth gag). Breathing: oxygen, suction, keep SpO2 above 96%. (FOGSI-Gestosis-ICOG GCPR, 2019; NHS)",
         "Circulation: IV access, send HDP laboratory tests, Ringer lactate or normal saline at 80 mL/h, and a Foley catheter.",
         "Give magnesium sulphate loading dose at once (below), then maintenance; control BP with antihypertensives; corticosteroids if below 34 weeks.",
         "Deliver once the mother is stabilised after MgSO4; induce labour where feasible and reserve caesarean section for obstetric indications."
@@ -65,7 +65,7 @@
         "Use 50% w/v ampoules (1 g per 2 mL ampoule). Continue for 24 hours after delivery or the last convulsion, whichever is later. Routine serum magnesium is not needed.",
         "Pritchard (preferred) loading, 14 g total: 4 g IV as 20 mL of 20% solution (4 ampoules of 50% plus 12 mL distilled water) at 1 g per minute, plus 5 g of 50% deep IM into each buttock (with 0.5 mL of 2% lignocaine).",
         "Pritchard maintenance: 5 g of 50% deep IM into alternate buttocks every 4 hours, only if patellar reflexes are present, respiratory rate is 16/min or more and urine output is 30 mL/h or more (more than 100 mL in the last 4 hours). On the Zuspan infusion, check the same hourly.",
-        "Zuspan (IV) regimen: 4 g IV loading as above, then 1 g/h infusion (5 g in 500 mL Ringer lactate at 100 mL/h, preferably by infusion pump).",
+        "Zuspan (IV): 4 g slow IV loading (over 5 to 15 min), then 1 g/h by infusion pump (FOGSI: 5 g in 500 mL RL at 100 mL/h; exceeds the 80 mL/h fluid cap). Premixed 20 g/500 mL (40 mg/mL): 25 mL/h only (never 100 mL/h). (FOGSI-Gestosis-ICOG, 2019; NICE NG133, 2023)",
         "Keep 10% calcium gluconate at the bedside whenever magnesium is given. Toxicity: stop magnesium, give oxygen, intubate if needed, and give 10 mL of 10% calcium gluconate slow IV over 10 minutes with ECG monitoring."
       ]
     },
@@ -74,7 +74,7 @@
       "title": "Antihypertensives",
       "items": [
         "Treat BP of 140 systolic and/or 90 diastolic or more; target 140/90 or below and avoid hypotension. In severe hypertension lower BP promptly but gradually.",
-        "Severe: nifedipine 10 mg orally, swallowed whole (never sublingual, bitten or crushed), recheck at 20 minutes and give 20 mg if still severe, repeat 20 mg once more after 20 minutes if needed (maximum 50 mg acute cycle), then switch agent. Avoid in heart failure and AV or SA nodal disease.",
+        "Severe (FOGSI): nifedipine 10 mg orally, swallowed whole (never sublingual, bitten or crushed); FOGSI allows 10 to 30 mg, repeat in 30 to 45 min if needed, max total 120 mg. Once controlled, change to slow-release. Avoid in CCF and AV/SA nodal abnormalities. ACOG cycle: 10 mg, 20 mg at 20 min, 20 mg at 20 min (max 50 mg), then IV labetalol 20 mg. (FOGSI-Gestosis-ICOG, 2019; ACOG CO 767, 2019)",
         "Severe: labetalol 10 to 20 mg slow IV, then 20 to 80 mg every 20 to 30 minutes to a maximum total of 300 mg, or an infusion of 1 to 2 mg/min after the first dose; 200 mg orally if conscious.",
         "Alternatives: hydralazine 5 mg IV or IM, then 5 to 10 mg every 20 to 40 minutes (infusion 0.5 to 10 mg/h); change drug if no response after 20 mg IV or 30 mg IM. Nicardipine infusion from 1.5 mg/h up to 6 mg/h.",
         "Maintenance (non-severe): labetalol 200 to 1200 mg/day in 2 divided doses (first line, preferred if pulse above 100/min); slow-release nifedipine 20 to 120 mg/day in 2 to 3 divided doses (preferred if pulse below 100/min); methyldopa 500 to 2000 mg/day in 2 to 3 divided doses (stop after delivery because of postpartum depression).",
@@ -202,7 +202,7 @@
         {
           "step": "Immediate Stabilization",
           "branch": "Emergency Stabilization",
-          "action": "Call for help. Airway: left lateral position, suction, prevent injury, nothing in the mouth. Breathing: oxygen, keep SpO2 above 96%.",
+          "action": "Call for help. Airway: left lateral position, prevent injury, nothing in the mouth (no mouth gag). Breathing: oxygen, suction, keep SpO2 above 96%. (FOGSI-Gestosis-ICOG GCPR, 2019; NHS)",
           "critical": true
         },
         {
@@ -239,7 +239,7 @@
         ],
         [
           "Immediate Priority",
-          "Call for help. Airway: left lateral position, suction, prevent injury, nothing in the mouth. Breathing: oxygen, keep SpO2 above 96%.",
+          "Call for help. Airway: left lateral position, prevent injury, nothing in the mouth (no mouth gag). Breathing: oxygen, suction, keep SpO2 above 96%. (FOGSI-Gestosis-ICOG GCPR, 2019; NHS)",
           "Time-critical initial resuscitation"
         ],
         [
@@ -250,7 +250,7 @@
         [
           "Pharmacotherapy",
           "Magnesium sulphate (Pritchard): Loading 4 g IV (20% solution, 1 g/min) plus 5 g deep IM (50%) into each buttock; maintenance 5 g IM into",
-          "First-line disease modifying agent"
+          "-"
         ],
         [
           "Critical Pitfall",

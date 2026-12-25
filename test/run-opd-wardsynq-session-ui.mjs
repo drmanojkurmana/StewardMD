@@ -43,7 +43,7 @@ const server = createServer(async (req, res) => {
     const r = await onRequest({ request: new Request("http://localhost" + req.url, { method: req.method, headers, body: req.method === "GET" ? undefined : Buffer.concat(chunks) }), env: H.ENV, waitUntil() {} });
     res.writeHead(r.status, { "Content-Type": "application/json" }); res.end(Buffer.from(await r.arrayBuffer())); return;
   }
-  const p = normalize(join(ROOT, decodeURIComponent(url.pathname)));
+  const p = normalize(join(ROOT, decodeURIComponent(url.pathname === "/clinic-billing" ? "/clinic-billing.html" : url.pathname)));
   if (!p.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
   try { const body = await readFile(p); res.writeHead(200, { "Content-Type": TYPES[extname(p)] || "application/octet-stream" }); res.end(body); }
   catch { res.writeHead(404); res.end(); }
@@ -86,6 +86,17 @@ await step("it opens the hospital chosen on wardsynq.com, not the picker, with t
   if (!boards.includes("org-w")) return "boards read: " + JSON.stringify(boards);
   if (boards.some((o) => o !== "org-w")) return "another hospital's board was read: " + JSON.stringify(boards);
   return chip === "admin" ? true : "role chip: " + chip;
+});
+
+await step("Billing at a WardSynQ hospital offers OPD fees and the hospital cashier; OPD fees opens this hospital's fee desk still signed in", async () => {
+  await ev(`document.getElementById("billing").click(); return 1;`);
+  if (!await until(`return (document.getElementById("billChoiceFees") && document.getElementById("billChoiceCashier")) ? 1 : null;`, 4000)) return "no choice sheet";
+  await ev(`document.getElementById("billChoiceFees").click(); return 1;`);
+  if (!await until(`return location.pathname.indexOf("/clinic-billing") === 0 ? 1 : null;`, 8000)) return "did not open the fee desk";
+  const org = await ev(`return new URLSearchParams(location.search).get("orgId");`);
+  if (org !== "org-w") return "fee desk opened for " + org;
+  if (!await until(`return document.getElementById("mrn") ? 1 : null;`, 8000)) return "fee desk is not signed in: " + await ev(`return document.body.innerText.slice(0,200)`);
+  return true;
 });
 
 boards.length = 0;

@@ -1,0 +1,186 @@
+{
+ "id": "ne2-nihss",
+ "unit": "ne2",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Side is always the patient's own. Right-brain neglect and posterior signs score lower than left-brain aphasia."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Scoring NIHSS without blind spots",
+  "hi": "बिना चूक NIHSS गिनना"
+ },
+ "idea": {
+  "en": "NIHSS tracks change over time and helps flag large clots. Remember what it misses: neglect, vision and balance.",
+  "hi": "NIHSS समय के साथ बदलाव मापता है और बड़े थक्के बताता है। यह neglect, दृष्टि और संतुलन कम पकड़ता है।"
+ },
+ "see": {
+  "diagram": "diagrams/ne2-nihss.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Front-view stick figure of a patient with face, eyes, arms, legs and balance highlighted.",
+   "hi": "मरीज़ का सामने से सरल चित्र जिसमें चेहरा, आँखें, हाथ, पैर और संतुलन चिह्नित हैं।"
+  },
+  "caption": {
+   "en": "A high score flags large clots, yet a low score does not rule out a disabling stroke.",
+   "hi": "ऊँचा स्कोर बड़ा थक्का दिखाता है, पर कम स्कोर गंभीर स्ट्रोक को नकारता नहीं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.64,
+    "y": 0.2,
+    "label": {
+     "en": "Gaze and face",
+     "hi": "नज़र और चेहरा"
+    },
+    "note": {
+     "en": "Eyes look toward a hemisphere lesion; lower face drops on the opposite side.",
+     "hi": "आँखें hemisphere लीज़न की ओर देखती हैं; निचला चेहरा उल्टी ओर झुकता है।"
+    }
+   },
+   {
+    "x": 0.17,
+    "y": 0.6,
+    "label": {
+     "en": "Arms (10 s)",
+     "hi": "हाथ (10 सेकंड)"
+    },
+    "note": {
+     "en": "Hold straight out for 10 seconds to catch subtle drift.",
+     "hi": "हल्के झुकाव के लिए 10 सेकंड सीधे उठाकर रखें।"
+    }
+   },
+   {
+    "x": 0.64,
+    "y": 0.79,
+    "label": {
+     "en": "Legs (5 s)",
+     "hi": "पैर (5 सेकंड)"
+    },
+    "note": {
+     "en": "Hold at 30 degrees for 5 seconds. A leg amputated at the hip is UN (adds 0); test a below-knee stump.",
+     "hi": "5 सेकंड 30 डिग्री पर रखें। कूल्हे से कटे पैर को UN लिखते हैं (0 जुड़ता है); घुटने के नीचे से कटे पैर को जाँचें।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.93,
+    "label": {
+     "en": "Posterior blind spot",
+     "hi": "पिछले हिस्से की कमी"
+    },
+    "note": {
+     "en": "Vertigo, swallowing and balance barely move the total.",
+     "hi": "चक्कर, निगलना और संतुलन कुल स्कोर बहुत कम बदलते हैं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Always name the patient's own side: a left-brain stroke weakens the right arm and leg and turns the eyes left.",
+    "hi": "हमेशा मरीज़ की अपनी साइड बोलें: बाएँ दिमाग का स्ट्रोक दायाँ हाथ-पैर कमज़ोर करता है और आँखें बाईं ओर मोड़ता है।"
+   },
+   {
+    "en": "Score what you see, never what you wish the patient did. A limb amputated at the hip or shoulder is UN and adds 0, never 4. Test any stump that can still be lifted.",
+    "hi": "जो दिखता है वही लिखें। कूल्हे या कंधे से कटे अंग को UN लिखकर 0 जोड़ें, 4 कभी नहीं। जो बचा हुआ अंग उठ सकता है उसे जाँचें।"
+   },
+   {
+    "en": "Compare left-brain and right-brain strokes. Language scores heavily, so a right-brain stroke with neglect or a PCA stroke with field loss looks deceptively low.",
+    "hi": "बाएँ और दाएँ दिमाग के स्ट्रोक की तुलना करें। भाषा को ज़्यादा अंक मिलते हैं, इसलिए neglect या दृष्टि कटने पर स्कोर कम दिख सकता है।"
+   }
+  ],
+  "analogy": {
+   "en": "NIHSS is a stopwatch, not the whole map. It measures the main road well and misses the side lanes.",
+   "hi": "NIHSS एक घड़ी है, पूरा नक्शा नहीं। यह मुख्य सड़क ठीक नापता है पर बगल की गलियाँ छोड़ देता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Right MCA stroke can leave speech crystal clear while the patient ignores their entire left side.",
+   "hi": "दाईं MCA स्ट्रोक में बोली साफ़ रहती है पर मरीज़ पूरा बायाँ भाग अनदेखा करते हैं।"
+  },
+  {
+   "en": "A complete hemianopia scores only 2, yet stops reading and safe walking.",
+   "hi": "पूरा hemianopia केवल 2 अंक देता है, पर पढ़ना और सुरक्षित चलना रोकता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Score patient 2 (neglect) and patient 11 (amputee) in the Stroke Lab.",
+   "hi": "Stroke Lab में मरीज़ 2 (neglect) और मरीज़ 11 (कटा पैर) का स्कोर करें।"
+  }
+ ],
+ "remember": {
+  "en": "Score what you see, patient's own side. A limb amputated at the hip or shoulder adds 0. Low score can still disable.",
+  "hi": "जो दिखे वही स्कोर करें, मरीज़ की साइड। कूल्हे या कंधे से कटा अंग 0 जोड़ता है। कम स्कोर भी अक्षम कर सकता है।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A patient's left leg was amputated at the hip. How does it score on the real NIHSS chart?",
+    "hi": "मरीज़ का बायाँ पैर कूल्हे से कटा है। असली NIHSS चार्ट में इसे कैसे लिखें?"
+   },
+   "o": [
+    {
+     "en": "Score 4 for no movement",
+     "hi": "हरकत नहीं इसलिए 4"
+    },
+    {
+     "en": "Mark UN (untestable) and add 0",
+     "hi": "UN लिखें और 0 जोड़ें"
+    },
+    {
+     "en": "Copy the right leg score",
+     "hi": "दाएँ पैर का स्कोर नकल करें"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "A limb amputated at the hip or shoulder is untestable (UN) and adds 0 points.",
+    "hi": "कूल्हे या कंधे से कटा अंग जाँच योग्य नहीं (UN) होता और 0 अंक जोड़ता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which direction do the eyes look in a fresh right MCA hemisphere stroke?",
+    "hi": "ताज़े दाएँ MCA स्ट्रोक में आँखें किस ओर देखती हैं?"
+   },
+   "o": [
+    {
+     "en": "Toward the right (side of lesion)",
+     "hi": "दाईं ओर (लीज़न की ओर)"
+    },
+    {
+     "en": "Toward the left (weak side)",
+     "hi": "बाईं ओर (कमज़ोर ओर)"
+    },
+    {
+     "en": "Straight up",
+     "hi": "सीधे ऊपर"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "In a hemisphere stroke the eyes look toward the lesion and away from the weak limbs.",
+    "hi": "Hemisphere स्ट्रोक में आँखें लीज़न की ओर और कमज़ोर अंगों से दूर देखती हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "stroke"
+ },
+ "glossary": [],
+ "sources": [
+  "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. AHA/ASA, https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+  "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK556132/",
+  "Posterior Cerebral Artery Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532296/"
+ ]
+}

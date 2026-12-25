@@ -9,5 +9,6 @@ assert.doesNotMatch(mjs,/setViewOffset\(w, h, 0, w > 700 \? -h/,'old downward of
 assert.match(mjs,/E\.panMax/,'pan clamped so model cannot be lost');
 assert.match(mjs,/setTimeout\(\(\) => \{[^}]*am-boxes-faded[^}]*\}, 2000\)/,'boxes fade after 2s');
 assert.match(mjs,/pointerdown.*wakeBoxes/,'touch/click brings boxes back');
-assert.match(css,/\.am-boxes-faded \.am-hud.*opacity: \.12/,'boxes light-faded');
+assert.match(css,/\.am-boxes-faded :is\([^)]*\.am-meters[^)]*\) \{ background-color: transparent;[^}]*text-shadow: var\(--st-halo\)/,'boxes melt away, the words stay readable (am15)');
+assert.doesNotMatch(css,/\.am-boxes-faded[^}]*opacity: \.\d/,'words are never faded to near nothing');
 console.log('anatomotion drag-fade assertions pass');

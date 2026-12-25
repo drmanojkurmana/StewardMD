@@ -1,0 +1,237 @@
+{
+  "id": "enr2-paediatric-airway",
+  "unit": "enr2",
+  "level": "resident",
+  "minutes": 8,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Croup drug doses strictly from kb/clinical-protocols/croup.json (dexamethasone 0.15 mg/kg mild/mod, 0.6 mg/kg max 12 mg severe; nebulised adrenaline 5 mL of 1:1000 or UK BNFC 0.4 mL/kg max 5 mL)",
+      "No throat examination / tongue depressor in suspected paediatric epiglottitis (surgx/protocols/ent-stridor-airway.json)",
+      "Inhaled foreign body rigid bronchoscopy rule (kb/clinical-protocols/foreign-body-aspiration.json)"
+    ]
+  },
+  "competencies": ["EN4.43"],
+  "title": {
+    "en": "Paediatric airway emergencies and stridor",
+    "hi": "बच्चों की वायुमार्ग आपात स्थितियाँ और स्ट्राइडर"
+  },
+  "idea": {
+    "en": "In a stridulous child, keep the child calm with the carer first and ask how much time you have. Never examine the throat of suspected epiglottitis; treat croup by severity, and book rigid bronchoscopy for any choking history.",
+    "hi": "स्ट्राइडर वाले बच्चे को पहले अभिभावक की गोद में शांत रखें। संदिग्ध एपिग्लॉटाइटिस में गला कभी न देखें; क्रूप का इलाज गंभीरता से करें, और दम घुटने के इतिहास पर रिजिड ब्रॉन्कोस्कोपी कराएँ।"
+  },
+  "see": {
+    "img": "learn/media/enr2-paediatric-airway.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Paired paediatric neck radiographs: AP view showing symmetric tapering subglottic steeple sign of viral croup, and lateral view showing swollen thumbprint epiglottis of acute bacterial epiglottitis.",
+      "hi": "बच्चे की गर्दन के दो एक्स-रे: सामने (AP) दृश्य में वायरल क्रूप का स्टीपल साइन, और पार्श्व दृश्य में एक्यूट एपिग्लॉटाइटिस की सूजी हुई अँगूठे जैसी एपिग्लॉटिस छाया (थंबप्रिंट साइन)।"
+    },
+    "caption": {
+      "en": "Radiographic signs (used only when diagnosis is atypical): steeple sign in croup (left) and thumbprint epiglottis in epiglottitis (right).",
+      "hi": "एक्स-रे चिह्न (केवल असामान्य मामले में): बाएँ क्रूप का स्टीपल साइन, दाएँ एपिग्लॉटाइटिस का थंबप्रिंट साइन।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.25,
+        "y": 0.44,
+        "label": {
+          "en": "Steeple sign (croup)",
+          "hi": "स्टीपल साइन (क्रूप)"
+        },
+        "note": {
+          "en": "Symmetric subglottic tapering below the cords. Croup is a clinical diagnosis; never delay steroids for an X-ray.",
+          "hi": "स्वर रज्जु के नीचे समान संकरापन। क्रूप का निदान क्लिनिकल है; एक्स-रे के लिए स्टेरॉयड कभी न रोकें।"
+        }
+      },
+      {
+        "x": 0.72,
+        "y": 0.45,
+        "label": {
+          "en": "Thumbprint sign (epiglottitis)",
+          "hi": "थंबप्रिंट साइन (एपिग्लॉटाइटिस)"
+        },
+        "note": {
+          "en": "Swollen supraglottic epiglottis. Never send a toxic, drooling child to X-ray unaccompanied or insert a tongue depressor.",
+          "hi": "सूजी हुई एपिग्लॉटिस। गंभीर, लार टपकाते बच्चे को अकेले एक्स-रे न भेजें और न ही गले में चम्मच डालें।"
+        }
+      },
+      {
+        "x": 0.75,
+        "y": 0.54,
+        "label": {
+          "en": "Prevertebral soft tissue",
+          "hi": "प्रीवर्टिब्रल कोमल ऊतक"
+        },
+        "note": {
+          "en": "Marked widening on a true lateral film suggests retropharyngeal abscess, another cause of toxic stridor.",
+          "hi": "सही पार्श्व एक्स-रे पर अधिक चौड़ाई रेट्रोफ़ेरिंजियल एब्सेस बताती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "A child's airway is narrower and funnel-shaped at the cricoid ring, so small swelling causes steep resistance (Poiseuille's law: resistance rises as the fourth power of falling radius).",
+        "hi": "बच्चे का वायुमार्ग संकरा और क्रिकॉइड छल्ले पर कीप जैसा होता है; हल्की सूजन से भी हवा का प्रतिरोध बहुत बढ़ता है (त्रिज्या घटने की चौथी घात के अनुसार)।"
+      },
+      {
+        "en": "Read the phase of stridor to localise the level: inspiratory means supraglottic or glottic (laryngomalacia, epiglottitis); biphasic means subglottic or upper tracheal (croup, subglottic stenosis, vascular ring); expiratory means lower tracheal or bronchial (inhaled foreign body).",
+        "hi": "स्ट्राइडर के समय से जगह पहचानें: अंदर लेते समय (inspiratory) = सुप्राग्लॉटिक/ग्लॉटिक; दोनों समय (biphasic) = सबग्लॉटिक/ऊपरी श्वासनली (क्रूप, स्टेनोसिस); बाहर छोड़ते समय = निचली श्वासनली/ब्रॉन्कस (फ़ॉरेन बॉडी)।"
+      },
+      {
+        "en": "Laryngomalacia is the commonest cause of chronic infant stridor (worse supine or feeding, improves prone). Classic endoscopic findings are an omega-shaped epiglottis, short aryepiglottic folds and prolapsing arytenoids. Most settle by 12 to 24 months; supraglottoplasty is reserved for severe failure to thrive or apnoea.",
+        "hi": "लैरिंगोमलेशिया शिशु के पुराने स्ट्राइडर का सबसे आम कारण है (पीठ पर या दूध पीते बढ़ता है)। इसमें ओमेगा-आकार एपिग्लॉटिस, छोटे एरीएपिग्लॉटिक फ़ोल्ड और अंदर गिरते एरिटिनॉइड मिलते हैं। ज़्यादातर 12 से 24 माह में ठीक होते हैं।"
+      },
+      {
+        "en": "Croup (viral laryngotracheobronchitis, 6 months to 6 years) causes barking cough, hoarseness and stridor without drooling. It is a clinical diagnosis; avoid distressing X-rays. Treat mild-with-stridor or moderate croup with oral dexamethasone 0.15 mg/kg (or prednisolone 1 mg/kg). Severe croup needs nebulised adrenaline 5 mL of 1:1000 (UK BNFC: 0.4 mL/kg, max 5 mL) plus dexamethasone 0.6 mg/kg (max 12 mg), senior airway help and at least 3 hours observation after adrenaline.",
+        "hi": "क्रूप (6 माह से 6 वर्ष) में भोंकने जैसी खाँसी और स्ट्राइडर होता है पर लार नहीं टपकती। हल्के स्ट्राइडर या मध्यम क्रूप में ओरल dexamethasone 0.15 mg/kg (या prednisolone 1 mg/kg) दें। गंभीर क्रूप में नेबुलाइज़्ड adrenaline 5 mL (1:1000; BNFC 0.4 mL/kg अधिकतम 5 mL) + dexamethasone 0.6 mg/kg (अधिकतम 12 mg), सीनियर एयरवे टीम और कम से कम 3 घंटे निगरानी ज़रूरी है।"
+      },
+      {
+        "en": "Acute epiglottitis (toxic, high fever, tripod posture, muffled voice, drooling) and bacterial tracheitis are airway emergencies. Do NOT inspect the throat, use a tongue depressor or agitate the child; call senior ENT and paediatric anaesthesia to secure the airway in theatre.",
+        "hi": "एक्यूट एपिग्लॉटाइटिस (गंभीर बीमार, तेज़ बुख़ार, ट्राइपॉड मुद्रा, दबा स्वर, लार टपकाना) और बैक्टीरियल ट्रेकाइटिस आपात स्थिति हैं। गले में चम्मच न डालें, बच्चे को न रुलाएँ; सीनियर ENT व एनेस्थीसिया टीम को बुलाकर थिएटर में वायुमार्ग सुरक्षित करें।"
+      },
+      {
+        "en": "For suspected airway foreign body (witnessed choking, unilateral wheeze or reduced air entry), remember >80% of organic foods like peanuts are radiolucent and the chest X-ray is normal in ~30%. Do NOT discharge on a normal X-ray; arrange urgent rigid bronchoscopy under general anaesthesia.",
+        "hi": "साँस नली में फ़ॉरेन बॉडी (दम घुटने का इतिहास, एक तरफ़ घरघराहट) में ज़्यादातर मूँगफली जैसे खाद्य पदार्थ एक्स-रे में नहीं दिखते (~30% सामान्य)। सामान्य एक्स-रे देखकर घर न भेजें; तुरंत रिजिड ब्रॉन्कोस्कोपी कराएँ।"
+      },
+      {
+        "en": "Always watch for warning signs of impending arrest: a quieter stridor in an exhausting, drowsy child is worse, not better. Falling SpO2 is a late sign; act on work of breathing and consciousness.",
+        "hi": "हमेशा बिगड़ते संकेत पहचानें: थकते व सुस्त बच्चे में स्ट्राइडर धीमा पड़ना सुधार नहीं, बंद होने का ख़तरा है। SpO2 गिरना बहुत देर का संकेत है।"
+      }
+    ],
+    "analogy": {
+      "en": "A child's airway is a thin drinking straw: halving its width cuts flow sixteen-fold, and making the child cry forces turbulent air that pulls the straw shut.",
+      "hi": "बच्चे का वायुमार्ग पतली स्ट्रॉ जैसा है: चौड़ाई आधी होने पर प्रवाह 16 गुना घट जाता है, और रोने से हवा का दबाव उसे और चिपका देता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Drooling, muffled voice and tripod posture separate epiglottitis from viral croup at a glance.",
+      "hi": "लार टपकाना, दबी आवाज़ और आगे झुककर बैठना (ट्राइपॉड) एपिग्लॉटाइटिस को वायरल क्रूप से तुरंत अलग करते हैं।"
+    },
+    {
+      "en": "A normal chest X-ray never excludes an inhaled peanut in a toddler with a witnessed choking spell.",
+      "hi": "दम घुटने के इतिहास वाले बच्चे में सामान्य चेस्ट एक्स-रे मूँगफली या फ़ॉरेन बॉडी को बाहर नहीं करता।"
+    },
+    {
+      "en": "Quiet stridor plus drowsiness means imminent total obstruction, not improvement.",
+      "hi": "धीमा पड़ता स्ट्राइडर और सुस्ती सुधार नहीं, पूर्ण रुकावट की चेतावनी है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Review your hospital's paediatric difficult-airway call-out numbers and emergency bronchoscopy tray location.",
+      "hi": "अपने अस्पताल के पीडियाट्रिक डिफिकल्ट एयरवे कॉल नंबर और इमरजेंसी ब्रॉन्कोस्कोपी ट्रे की जगह जाँचें।"
+    },
+    {
+      "en": "Calculate dexamethasone 0.15 mg/kg and 0.6 mg/kg (max 12 mg) doses for a 10 kg and 20 kg child so you can order them without hesitation.",
+      "hi": "10 kg और 20 kg बच्चे के लिए dexamethasone 0.15 mg/kg और 0.6 mg/kg (अधिकतम 12 mg) की खुराक पहले से निकालकर दोहराएँ।"
+    }
+  ],
+  "remember": {
+    "en": "Keep the stridulous child calm; never examine a suspected epiglottitis throat; croup = dexamethasone (plus adrenaline if severe, observe >=3 h); choking history = rigid bronchoscopy even if X-ray is normal.",
+    "hi": "स्ट्राइडर वाले बच्चे को शांत रखें; एपिग्लॉटाइटिस में गला न देखें; क्रूप = dexamethasone (गंभीर में adrenaline + >=3 घंटे निगरानी); चॉकिंग इतिहास = सामान्य X-ray होने पर भी रिजिड ब्रॉन्कोस्कोपी।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 4-year-old arrives toxic, febrile, drooling and leaning forward with soft stridor. First priority?",
+        "hi": "4 साल का बच्चा गंभीर बीमार, बुख़ार, लार टपकाता और आगे झुककर धीमे स्ट्राइडर के साथ आया है। पहली प्राथमिकता क्या है?"
+      },
+      "o": [
+        {
+          "en": "Inspect throat with depressor",
+          "hi": "टंग डिप्रेसर से गला देखें"
+        },
+        {
+          "en": "Keep calm and call airway team",
+          "hi": "शांत रखें, एयरवे टीम बुलाएँ"
+        },
+        {
+          "en": "Send alone for neck X-ray",
+          "hi": "अकेले गर्दन एक्स-रे भेजें"
+        },
+        {
+          "en": "Insert IV cannula by force",
+          "hi": "ज़बरदस्ती IV कैनुला लगाएँ"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Suspected acute epiglottitis demands zero agitation and immediate senior ENT/anaesthesia airway rescue in theatre. A tongue depressor or forced cannulation can trigger fatal laryngospasm.",
+        "hi": "संदिग्ध एपिग्लॉटाइटिस में बच्चे को शांत रखकर तुरंत सीनियर ENT व एनेस्थीसिया टीम बुलानी है। गला देखना या ज़बरदस्ती सुई लगाना घातक लैरिंजोस्पाज़्म कर सकता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 2-year-old choked on peanuts yesterday and has right-sided wheeze with a normal chest X-ray. Best next step?",
+        "hi": "2 साल के बच्चे ने कल मूँगफली खाते दम घोटा, आज दाईं ओर घरघराहट है और एक्स-रे सामान्य है। अगला सही कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Reassure and send home today",
+          "hi": "भरोसा देकर आज घर भेजें"
+        },
+        {
+          "en": "Treat as first asthma attack",
+          "hi": "पहला दमा अटैक मान इलाज करें"
+        },
+        {
+          "en": "Arrange rigid bronchoscopy",
+          "hi": "रिजिड ब्रॉन्कोस्कोपी कराएँ"
+        },
+        {
+          "en": "Start oral cough suppressant",
+          "hi": "खाँसी रोकने की दवा शुरू करें"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Peanuts are radiolucent and chest X-ray is normal in about 30% of cases; choking history plus unilateral wheeze requires urgent rigid bronchoscopy. Treating as asthma risks bronchiectasis.",
+        "hi": "मूँगफली एक्स-रे में नहीं दिखती और ~30% एक्स-रे सामान्य होते हैं; चॉकिंग इतिहास व एकतरफ़ा घरघराहट पर तुरंत रिजिड ब्रॉन्कोस्कोपी ज़रूरी है।"
+      }
+    },
+    {
+      "q": {
+        "en": "After giving nebulised adrenaline for severe croup, how long must you observe the child at minimum?",
+        "hi": "गंभीर क्रूप में नेबुलाइज़्ड एड्रेनालाइन देने के बाद बच्चे को कम से कम कितनी देर निगरानी में रखें?"
+      },
+      "o": [
+        {
+          "en": "About 30 minutes minimum",
+          "hi": "कम से कम 30 मिनट तक"
+        },
+        {
+          "en": "About 1 hour minimum",
+          "hi": "कम से कम 1 घंटे तक"
+        },
+        {
+          "en": "At least 3 hours minimum",
+          "hi": "कम से कम 3 घंटे तक"
+        },
+        {
+          "en": "No observation is needed",
+          "hi": "कोई निगरानी ज़रूरी नहीं"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Nebulised adrenaline wears off rapidly, risking rebound obstruction; observe at least 3 hours (and longer overnight or after repeat doses). Discharge immediately after improvement is unsafe.",
+        "hi": "नेबुलाइज़्ड एड्रेनालाइन का असर जल्दी उतरता है और रुकावट लौट सकती है; इसलिए कम से कम 3 घंटे निगरानी रखें।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "airway-tracheostomy"
+  },
+  "glossary": [],
+  "sources": [
+    "StewardMD protocol kb/clinical-protocols/croup.json (Royal Children's Hospital Melbourne CPG 2024).",
+    "StewardMD protocols surgx/protocols/ent-stridor-airway.json, kb/clinical-protocols/foreign-body-aspiration.json and surgx/protocols/ent-foreign-body.json.",
+    "Otos endoscopy rules (docs/otos/rules-scope.md, S16 and S19)."
+  ]
+}
