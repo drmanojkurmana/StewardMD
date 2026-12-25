@@ -98,6 +98,10 @@
       ["Your week", "{q} questions, {acc}% right. Readiness {from} → {to}."],
       ["Week done", "{q} questions this week at {acc}% right. Shabash!"]
     ],
+    daily: [
+      ["The Daily is open", "20 questions, 20 min, the same set for everyone. Open till 11 pm."],
+      ["Tonight's Daily", "Open now till 11 pm. Your percentile comes at 11."]
+    ],
     sprint: [
       ["Daily sprint at {time}", "20 questions, 20 min, the same set for everyone."],
       ["Sprint in 15 min", "20 questions with everyone in the Arena tonight. In?"]
@@ -107,7 +111,7 @@
     ]
   };
   // Where a tap goes: PREP.open(opts) through native-push.js and home.js SMD_openRoute("prep", opts).
-  var ROUTE = { due: { mode: "plan" } };
+  var ROUTE = { due: { mode: "plan" }, daily: { daily: 1 } };
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function mins(s) { var m = /^(\d{2}):(\d{2})$/.exec(String(s || "")); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; }
@@ -171,13 +175,19 @@
   }
 
   /* Arena events (functions/_prep-arena.js): daily sprint 20:00 IST, weekly grand test Sunday 11:00 IST. The nudge goes
-     15 min before a sprint and 30 min before a grand test. -> [{ k, at, vars }] between from and to. */
-  function arenaTimes(exam, from, to) {
+     15 min before a sprint and 30 min before a grand test. From DAILY_V2 (2026-12-14 IST) the daily is The Daily, open
+     19:00 to 23:00 IST to every signed-in student: one "daily" nudge at 19:00 IST. who: { daily, grand } (default both;
+     the grand test is for Arena players only). -> [{ k, at, vars }] between from and to. */
+  var DAILY_V2 = Date.UTC(2026, 11, 13, 18, 30);   // 2026-12-14 00:00 IST
+  function arenaTimes(exam, from, to, who) {
     var out = [], IST = 5.5 * 3600e3, d = new Date(from);
+    who = who || { daily: true, grand: true };
     for (var j = -1; j < 25; j++) {
       var sprint = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + j, 14, 30), grand = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + j, 5, 30);
-      if (sprint - 15 * 60e3 >= from && sprint - 15 * 60e3 < to) out.push({ k: "sprint", at: sprint - 15 * 60e3, vars: { time: clock(sprint) } });
-      if (new Date(grand + IST).getUTCDay() === 0 && grand - 30 * 60e3 >= from && grand - 30 * 60e3 < to) {
+      var opens = sprint - 60 * 60e3;   // 19:00 IST the same day (sprint is 20:00 IST)
+      if (who.daily && opens >= DAILY_V2) { if (opens >= from && opens < to) out.push({ k: "daily", at: opens, vars: {} }); }
+      else if (who.daily && sprint - 15 * 60e3 >= from && sprint - 15 * 60e3 < to) out.push({ k: "sprint", at: sprint - 15 * 60e3, vars: { time: clock(sprint) } });
+      if (who.grand && new Date(grand + IST).getUTCDay() === 0 && grand - 30 * 60e3 >= from && grand - 30 * 60e3 < to) {
         var ss = exam === "neet-ss";
         out.push({ k: "grand", at: grand - 30 * 60e3, vars: { time: clock(grand), n: ss ? 50 : 100, min: ss ? 60 : 120 } });
       }
@@ -199,7 +209,9 @@
     var won = {}, last = {}, out = [];
     hist.forEach(function (h) { if (h.key) won[h.key] = 1; last[h.k] = h.v; });
     var base = { name: o.name || null, exam: o.exam || null };
-    var arena = o.arena && ARENA[o.arena] ? arenaTimes(o.arena, now, dayStart(now, REGULAR)) : [];
+    // The Daily goes to every signed-in student of an Arena exam (o.daily); the sprint before it and the grand test only to players (o.arena).
+    var dEx = o.daily || o.arena, pre = now < DAILY_V2 ? !!(o.arena && ARENA[o.arena]) : !!(dEx && ARENA[dEx]);
+    var arena = dEx && ARENA[dEx] ? arenaTimes(dEx, now, dayStart(now, REGULAR), { daily: pre, grand: !!(o.arena && ARENA[o.arena]) }) : [];
     var days = []; for (var i = 0; i < REGULAR; i++) days.push(i); days = days.concat(TAIL);
     days.forEach(function (k) {
       var day0 = dayStart(now, k), taken = [], cap;
@@ -364,7 +376,7 @@
         exam: x.exam, examDays: x.daysLeft, plan: x.items && x.items.length ? { items: x.items } : null, rw: x.rw || null,
         due: P && P.isQ ? dueByDay(s.cards, today, P.isQ) : [], streak: streak, studiedToday: studiedToday, weak: x.weak || null,
         wins: wins({ total: T0, streak: streak, studiedToday: studiedToday, today: today, accWin: aw }), recap: recap(st.sn, today, dow, cur),
-        arena: lsGet("smd_prep_arena_in") === "1" ? h.exam().id : null }
+        arena: lsGet("smd_prep_arena_in") === "1" ? h.exam().id : null, daily: user() ? h.exam().id : null }
     };
   }
 
