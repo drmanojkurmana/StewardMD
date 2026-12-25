@@ -6170,7 +6170,7 @@ export async function onRequest(context) {
     if (seg === "accounts") {
       const ab = method === "POST" ? await readBody(request) : {};
       const orgId = url.searchParams.get("orgId") || ab.orgId || "";
-      const az = await ORG.authorizeOrg(env, actor, orgId, method === "POST" ? CAPS.STAFF_ADMIN : CAPS.BILLING_VIEW);
+      const az = await ORG.authorizeOrg(env, actor, orgId, method === "POST" || sub === "income-expense" ? CAPS.STAFF_ADMIN : CAPS.BILLING_VIEW);
       if (!az.ok) return json(azRefusal(az), az.reason === "org_not_found" ? 404 : 403, request);
       const out = (r) => json(r, r.ok ? 200 : r.error === "not_found" ? 404 : 422, request);
       const q = (k) => url.searchParams.get(k) || "";
@@ -6178,6 +6178,7 @@ export async function onRequest(context) {
       if (method === "GET" && sub === "trial-balance") return out(await ACCOUNTS.trialBalanceAt(env, orgId, q("to")));
       if (method === "GET" && sub === "ledger") return out(await ACCOUNTS.ledger(env, orgId, q("account"), q("from"), q("to")));
       if (method === "GET" && sub === "periods") return out(await ACCOUNTS.periods(env, orgId));
+      if (method === "GET" && sub === "income-expense") return out(await ACCOUNTS.incomeExpense(env, orgId, q("from"), q("to")));
       if (method === "POST" && sub === "account") return out(await ACCOUNTS.saveAccount(env, orgId, ab, actor.id));
       if (method === "POST" && sub === "entry") return out(await ACCOUNTS.postEntry(env, orgId, ab, actor.id));
       if (method === "POST" && sub === "reverse") return out(await ACCOUNTS.reverseEntry(env, orgId, ab.entryId, ab.date, ab.reason, actor.id));

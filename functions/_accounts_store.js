@@ -51,7 +51,7 @@ async function entriesFor(env, orgId, periods) {
 async function write(env, orgId, id, entry, actorId) {
   const doc = { orgId: String(orgId), orgPeriod: `${orgId}|${entry.period}`, ...entry, postedBy: actorId, postedAt: now() };
   try { await fsCommit(env, [wCreate(env, "q_acct_entries/" + id, doc)]); }
-  catch (e) { return { ok: false, error: "already_posted", message: "This entry was already posted." }; }
+  catch (e) { if (!e || e.code !== "precondition") throw e; return { ok: false, error: "already_posted", message: "This entry was already posted." }; }   // any other failure was NOT posted
   return { ok: true, entry: { id, ...doc } };
 }
 
@@ -106,6 +106,23 @@ export async function ledger(env, orgId, code, from, to) {
     .flatMap((e) => e.lines.filter((l) => l.account === code).map((l) => ({ entryId: e.id, date: e.date, memo: e.memo, debit: l.debit, credit: l.credit, reverses: e.reverses || null })))
     .sort((a, b) => a.date.localeCompare(b.date));
   return { ok: true, account: code, lines, partial };
+}
+
+/** Income against expenses between two dates, from the same books: per account, the totals, and each expense entered by hand. */
+export async function incomeExpense(env, orgId, from, to) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(from)) || !/^\d{4}-\d{2}-\d{2}$/.test(String(to)) || to < from) return { ok: false, error: "bad_range", message: "Choose from and to dates, from first." };
+  const months = periodsBetween(from.slice(0, 7), to.slice(0, 7));
+  if (months[months.length - 1] !== to.slice(0, 7)) return { ok: false, error: "range_too_long", message: "Choose three years or less." };
+  const [{ chart }, read] = await Promise.all([chartOf(env, orgId), entriesFor(env, orgId, months)]);
+  const inRange = read.entries.filter((e) => e.date >= from && e.date <= to);
+  const rows = A.trialBalance(inRange, chart).accounts;
+  const pick = (type) => rows.filter((a) => a.type === type && (a.debit || a.credit)).map((a) => ({ code: a.code, name: a.name, balance: a.balance }));
+  const income = pick("income"), expenses = pick("expense"), sum = (l) => l.reduce((n, a) => n + a.balance, 0);
+  const name = new Map(chart.filter((a) => a.type === "expense").map((a) => [a.code, a.name]));
+  const reversed = new Set(read.entries.map((e) => e.reverses).filter(Boolean));
+  const entered = inRange.filter((e) => !e.source && !e.reverses).flatMap((e) => e.lines.filter((l) => l.debit > 0 && name.has(l.account))
+    .map((l) => ({ entryId: e.id, date: e.date, account: name.get(l.account), amount: l.debit, memo: e.memo, reversed: reversed.has(e.id) }))).sort((a, b) => b.date.localeCompare(a.date));
+  return { ok: true, from, to, income, expenses, totalIncome: sum(income), totalExpenses: sum(expenses), net: sum(income) - sum(expenses), entered, partial: read.partial };
 }
 
 export async function closePeriodFor(env, orgId, period, actorId) {

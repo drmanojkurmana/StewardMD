@@ -342,6 +342,25 @@ try {
   });
 
   const excs = b.consoleLines.filter((l) => /^EXC/.test(l));
+  // ================= 5. OWNER'S EXPENSES =================
+  const adm = await H.staffToken(ORG, "adm1", "admin");
+  await nav(BASE + "/opd.html");
+  await setStorage({ smd_opd_staff_tok: adm.staff, smd_opd_toktype: "staff", smd_opd_hospital: ORG });
+  await nav("about:blank"); await nav(BASE + "/opd.html");
+  await step("admin: enters rent, sees it against income, and reverses it", async () => {
+    if (!(await until(`return !!document.getElementById("expenses");`, 12000))) return "no Expenses button";
+    await click("#expenses");
+    if (!(await until(`return !!document.getElementById("exSave");`))) return await ev(`return document.getElementById("sheet").innerText.slice(0,300);`);
+    await click("#exSave");
+    if (!/Enter an amount/.test(await ev(`return document.getElementById("exMsg").textContent;`))) return "an empty amount was not refused";
+    await ev(`document.getElementById("exAmt").value="150.50"; document.getElementById("exNote").value="December <b>rent"; document.getElementById("exSave").click(); return 1;`);
+    if (!(await until(`return !!document.querySelector("[data-exrev]");`))) return await ev(`return document.getElementById("exMsg").textContent;`);
+    const seen = await ev(`return document.getElementById("sheet").innerText;`);
+    if (!/260\.00/.test(seen) || !/109\.50/.test(seen) || !/December <b>rent/.test(seen)) return seen.slice(0, 500);
+    if (process.env.RECEIPT_OUT) await b.shot(process.env.RECEIPT_OUT + "/expenses.png");
+    await ev(`window.prompt=function(){return "typed twice";}; document.querySelector("[data-exrev]").click(); return 1;`);
+    return (await until(`var t=document.getElementById("sheet").innerText; return /Reversed\\./.test(t) && !document.querySelector("[data-exrev]");`)) ? true : await ev(`return document.getElementById("sheet").innerText.slice(0,400);`);
+  });
   await step("no uncaught page exceptions", async () => (excs.length ? excs.join(" | ").slice(0, 500) : true));
 } finally { try { b.close(); } catch {} server.close(); }
 const failed = results.filter((r) => r[0] !== "PASS");

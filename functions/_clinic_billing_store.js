@@ -238,6 +238,13 @@ export async function refundOrder(env, orgId, orderId, reason, actor) {
     throw e;
   }
   await qAudit(env, { hospitalId: orgId, ticketId: o.patientId || "", actor: actor || "cashier", action: "order_refund", meta: (o.name || "") + " " + amount + " " + why.slice(0, 60) });
+  if (amount > 0) {
+    // Recorded as given back the way it was paid; a split bill's refund comes from the drawer.
+    const inv = o.invoiceId ? await fsGet(env, "q_invoices/" + o.invoiceId).catch(() => null) : null;
+    const paidBy = (inv && inv.fields && inv.fields.paidMethod) || "cash";
+    await toBooks(env, orgId, { kind: "refund", id: orderId, amountPaise: amount, date: today(), method: paidBy === "split" ? "cash" : paidBy, payer: "patient" }, actor);
+    await toBooks(env, orgId, { kind: "credit_note", id: orderId, amountPaise: amount, date: today(), category: "consultation", payer: "patient" }, actor);
+  }
   return { ok: true, orderId, refundAmount: amount };
 }
 
@@ -323,7 +330,9 @@ async function payInvoiceOnce(env, orgId, invoiceId, method, actor, split) {
   lines.forEach((l) => { if (l.orderId) writes.push(wUpdate(env, "q_orders/" + l.orderId, { status: "paid", updatedAt: Date.now() })); });
   await fsCommit(env, writes);
   await qAudit(env, { hospitalId: orgId, ticketId: d.fields.patientId, actor: actor || "cashier", action: "invoice_pay", meta: paidSplit ? ("split cash:" + JSON.parse(paidSplit).cash + " upi:" + JSON.parse(paidSplit).upi) : paidMethod });
-  if (d.fields.total > 0) await toBooks(env, orgId, { kind: "payment", id: invoiceId, amountPaise: d.fields.total, date: today(), method: paidMethod, payer: "patient" }, actor);
+  // A split payment is two entries: its cash went to the drawer, its UPI to the bank.
+  const parts = paidSplit ? Object.entries(JSON.parse(paidSplit)).map(([m, amt]) => [invoiceId + "-" + m, m, amt]) : [[invoiceId, paidMethod, d.fields.total]];
+  for (const [bid, m, amt] of parts) if (amt > 0) await toBooks(env, orgId, { kind: "payment", id: bid, amountPaise: amt, date: today(), method: m, payer: "patient" }, actor);
   // Tell the VISIT the money is in. The cashier deliberately holds no queue capability - taking payment
   // is not queue authority - so this is emitted by the payment itself, not by a person clicking twice.
   // Only possible for orders the doctor raised from the EMR, which carry ticketId/sessionId; an order
