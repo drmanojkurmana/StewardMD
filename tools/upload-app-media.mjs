@@ -36,14 +36,15 @@ export const SOURCES = [
   { dir: "ophthalmos/learn/diagrams", re: /^[a-z0-9_-]{2,80}\.svg$/ },
   { dir: "clinix/heart-sounds/audio", re: /^hs\d{2}\/[a-z0-9_-]{2,80}\.mp4$/ },
   { dir: "clinix/lung-sounds/audio", re: /^rs\d{2}\/[a-z0-9_-]{2,80}\.mp4$/ },
+  { dir: "patient", re: /^[a-z0-9-]{2,40}\.(?:glb|webp)$/ },
   // AnatoMotion 3D geometry packs (owner 2026-12-18: "loads from server only on app so no one can steal it").
   // The manifest and the facts stay in the app; the pack name carries its content hash, so a rebuild never overwrites.
   { dir: "anatomotion", re: /^[a-z0-9-]{2,40}\.[0-9a-f]{8}\.bin\.gz$/, skip: /\.json$/i },
 ];
-const MEDIA_EXT = /\.(?:json|svg|webp|png|jpe?g|mp4|bin\.gz)$/i;
+const MEDIA_EXT = /\.(?:json|svg|webp|png|jpe?g|mp4|bin\.gz|glb)$/i;
 export function contentType(f) {
   if (/\.mp4$/i.test(f)) return "video/mp4";
-  if (/\.bin\.gz$/i.test(f)) return "application/octet-stream";
+  if (/\.(?:bin\.gz|glb)$/i.test(f)) return "application/octet-stream";
   if (/\.svg$/i.test(f)) return "image/svg+xml";
   if (/\.png$/i.test(f)) return "image/png";
   if (/\.jpe?g$/i.test(f)) return "image/jpeg";

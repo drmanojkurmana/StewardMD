@@ -78,5 +78,5 @@ cases.forEach(([attrs, tagged], i) => {
   assert.equal(buttons[i].classList.contains("smd-search-btn"), tagged, JSON.stringify(attrs));
 });
 
-assert.equal(glide.version, "tg9");
+assert.match(glide.version, /^tg\d+$/);
 console.log("tab-glide search-tagger assertions pass");

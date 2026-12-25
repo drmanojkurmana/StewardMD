@@ -1,0 +1,330 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "asthma_exac",
+    "name": "Asthma exacerbation",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "An exacerbation is an episode of acute bronchospasm that may be severe enough to require emergency care or hospitalization and can be fatal (p.2216).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "During an acute attack patients typically show tachypnea, tachycardia and accessory-muscle use, with wheezing and a prolonged expiratory phase (p.2222).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "As airway obstruction worsens the chest may become 'silent' with loss of breath sounds, indicating a more dangerous attack rather than improvement (p.2222).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Most patients in an attack are hypocapnic from a high respiratory rate; a normal or near-normal PaCO2 in a distressed asthmatic signals impending respiratory failure (p.2227).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "PEFR, FEV1 and FEV1/FVC are reduced in obstruction, but these may appear normal during an attack or after recent bronchodilator use, so a normal value does not exclude severe disease (p.2222-2223).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "In urgent care, PEFR/FEV1 should be measured; patients with PEFR >60% predicted often respond to beta2-agonists alone, whereas failure to reach >60% or persistent severe tachypnea over 4-6 h should prompt hospital admission (p.2227).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Severe exacerbations requiring systemic corticosteroids may themselves accelerate long-term lung-function decline (p.2221).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "More than one-third of patients carrying a physician diagnosis of asthma do not actually meet diagnostic criteria, so consider mimics when an 'asthmatic' fails to respond (p.2222).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Peak expiratory flow rate (PEFR) and FEV1 to quantify obstruction and guide disposition; PEFR >60% predicted predicts response to beta2-agonists alone (p.2222-2223, p.2227)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Arterial blood gas / PaCO2 monitoring: hypocapnia is usual, while a normalizing or rising PaCO2 indicates impending respiratory failure (p.2227)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Pulse oximetry / assessment of hypoxemia (V/Q mismatch, oxygen-responsive) (p.2216-2217, p.2227)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Bronchodilator reversibility testing (>=10-12% FEV1 improvement) when not in an acute attack (p.2222-2223)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Methacholine, mannitol or exercise/cold-air challenge to demonstrate airway hyperresponsiveness when PFTs are non-confirmatory (not during an acute attack) (p.2223)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Blood eosinophil count (correlates with severity; very high levels prompt consideration of eosinophilic granulomatosis with polyangiitis) (p.2223)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Total/specific IgE, skin or RAST testing; IgE >1000 IU/mL prompts consideration of ABPA (p.2223)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Fractional exhaled nitric oxide (FeNO) as a marker of type 2 inflammation and ICS adherence (p.2223)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Chest CT in poorly responsive disease to assess bronchiectasis/structural causes; sinus imaging and serum alpha-1 antitrypsin in selected cases (p.2223)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 298 (Asthma, Israel), p.2215-2228"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Asthma exacerbation: Controlled oxygen titrated to SpO2 93-95% in adults (GINA; BTS uses 94-98%); back-to-back nebulised salbutamol (+ ipratropium if severe). Oral prednisolone 40-50 mg (or IV hydrocortisone) early. IV magnesium sulfate for severe/life-threatening attacks. Reassess with PEF/ABG; escalate to ICU for exhaustion, rising CO2 or silent chest. Identify trigger; review inhaler technique/adherence and step-up preventer at discharge; start or step up ICS-containing treatment (ICS-formoterol reliever where available) and never discharge on a SABA alone (GINA 2024).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: PEF, SpO2; ABG if severe; CXR if atypical / no response",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Asthma exacerbation: salbutamol: 5 mg nebulised (oxygen-driven) repeat every 15-20 min / back-to-back in severe attacks — First-line bronchodilator: relaxes airway smooth muscle to reverse bronchospasm.; ipratropium bromide: 500 mcg nebulised every 4-6 h — Added to salbutamol in acute severe/life-threatening asthma for additional bronchodilation.; prednisolone: 40-50 mg oral once daily for typically 5 days — Reduces airway inflammation and prevents relapse; give as early as possible.; hydrocortisone: 100 mg IV every 6 h — Alternative to oral prednisolone when the patient cannot swallow/absorb oral steroid.; magnesium sulfate: 2 g (8 mmol) IV infusion over 20 min single dose — Bronchodilator for severe/life-threatening attacks not responding to initial nebulised therapy.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Asthma exacerbation: Controlled oxygen titrated to SpO2 93-95% in adults (GINA; BTS uses 94-98%); back-to-back nebulised salbutamol (+ ipratropium if severe). Oral prednisolone 40-50 mg (or IV hydrocortisone) early. IV magnesium sulfate for severe/life-threatening attacks. Reassess with PEF/ABG; escalate to ICU for exhaustion, rising CO2 or silent chest. Identify trigger; review inhaler technique/adherence and step-up preventer at discharge; start or step up ICS-containing treatment (ICS-formoterol reliever where available) and never discharge on a SABA alone (GINA 2024).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "asthma wheeze bronchospasm"
+   }
+  ],
+  "retrieved": [],
+  "treatment": {
+   "diseaseId": "asthma_exac",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Oxygen + nebulised bronchodilators + systemic corticosteroid",
+    "steps": [
+     "Controlled oxygen titrated to SpO2 93-95% in adults (GINA; BTS uses 94-98%); back-to-back nebulised salbutamol (+ ipratropium if severe).",
+     "Oral prednisolone 40-50 mg (or IV hydrocortisone) early.",
+     "IV magnesium sulfate for severe/life-threatening attacks.",
+     "Reassess with PEF/ABG; escalate to ICU for exhaustion, rising CO2 or silent chest.",
+     "Identify trigger; review inhaler technique/adherence and step-up preventer at discharge; start or step up ICS-containing treatment (ICS-formoterol reliever where available) and never discharge on a SABA alone (GINA 2024)."
+    ],
+    "drugRefs": [
+     "salbutamol",
+     "ipratropium bromide",
+     "prednisolone",
+     "hydrocortisone",
+     "magnesium sulfate"
+    ],
+    "dosing": [
+     {
+      "drug": "salbutamol",
+      "label": "Nebulised salbutamol (back-to-back)",
+      "dose": "5 mg",
+      "route": "nebulised (oxygen-driven)",
+      "freq": "repeat every 15-20 min / back-to-back in severe attacks",
+      "duration": null,
+      "coverage": null,
+      "why": "First-line bronchodilator: relaxes airway smooth muscle to reverse bronchospasm."
+     },
+     {
+      "drug": "ipratropium bromide",
+      "label": "Nebulised anticholinergic (add in severe)",
+      "dose": "500 mcg",
+      "route": "nebulised",
+      "freq": "every 4-6 h",
+      "duration": null,
+      "coverage": null,
+      "why": "Added to salbutamol in acute severe/life-threatening asthma for additional bronchodilation."
+     },
+     {
+      "drug": "prednisolone",
+      "label": "Oral corticosteroid (give early)",
+      "dose": "40-50 mg",
+      "route": "oral",
+      "freq": "once daily",
+      "duration": "typically 5 days",
+      "coverage": null,
+      "why": "Reduces airway inflammation and prevents relapse; give as early as possible."
+     },
+     {
+      "drug": "hydrocortisone",
+      "label": "IV corticosteroid (if oral not tolerated)",
+      "dose": "100 mg",
+      "route": "IV",
+      "freq": "every 6 h",
+      "duration": null,
+      "coverage": null,
+      "why": "Alternative to oral prednisolone when the patient cannot swallow/absorb oral steroid."
+     },
+     {
+      "drug": "magnesium sulfate",
+      "label": "IV magnesium (severe / life-threatening)",
+      "dose": "2 g (8 mmol)",
+      "route": "IV infusion over 20 min",
+      "freq": "single dose",
+      "duration": null,
+      "coverage": null,
+      "why": "Bronchodilator for severe/life-threatening attacks not responding to initial nebulised therapy."
+     }
+    ]
+   },
+   "alternatives": [],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "salbutamol",
+    "ipratropium bromide",
+    "prednisolone",
+    "hydrocortisone",
+    "magnesium sulfate"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "asthma hour",
+   "grounded": "Asthma exacerbation"
+  },
+  "question": "acute severe asthma first hour",
+  "protocol": {
+   "id": "acute-asthma-adult",
+   "title": "Acute asthma exacerbation (adult)",
+   "summary": "Grade severity by speech, respiratory rate, SpO2 and PEF; give inhaled salbutamol (with ipratropium if moderate or severe), oxygen only if SpO2 is below 92% (target 92 to 95%), prednisolone 40 to 50 mg within 1 hour, IV magnesium for poor responders, and discharge on ICS-containing treatment with review in 2 to 7 days.",
+   "lines": [
+    "Salbutamol: pMDI 100 mcg/puff with spacer: 4 puffs (mild), 4 to 6 puffs (moderate), 6 to 10 puffs (severe), up to 3 times 20 to 30 minutes apart in the first hour; or nebulised 2.5 mg (moderate) to 5 mg (severe). Continuous nebulisation 5 to 10 mg/hour for poor responders (SIGN 158). Monitor potassium, heart rate and lactate.",
+    "Ipratropium bromide: 4 puffs (20 mcg/puff) by pMDI and spacer, or 0.25 mg nebulised with each salbutamol dose in the first hour; 0.5 mg nebulised every 4 to 6 hours in severe attacks (SIGN 158). Moderate, severe or life-threatening attacks; little benefit after the first 1 to 2 hours in most patients.",
+    "Budesonide-formoterol 160/4.5 mcg: 2 inhalations for a mild attack; at discharge 2 inhalations twice daily plus 1 as needed (MART Step 4). Seek care if more than 12 inhalations are needed in 24 hours.",
+    "Prednisolone: 40 to 50 mg orally once daily for 5 to 7 days. Give within 1 hour of arrival; no taper needed if on ICS.",
+    "Hydrocortisone: 100 mg IV every 6 hours. Only if oral route not possible (vomiting, too breathless, ventilated). GINA uses 200 mg/day in divided doses.",
+    "Magnesium sulfate: 2 g IV over 20 minutes, single dose (SIGN 158: 1.2 to 2 g). Severe attack not responding to initial treatment. Repeat doses not assessed; risk of hypermagnesaemia.",
+    "Aminophylline: 5 mg/kg IV over 20 minutes, then 0.5 to 0.7 mg/kg/hour. Not routine. Senior decision only; omit loading dose if on oral theophylline; check levels daily.",
+    "Mild: talks in sentences, can lie down, no or mild accessory muscle use, SpO2 on air 94% or more, PEF or FEV1 above 70% of best or predicted.",
+    "Moderate: talks in phrases, prefers sitting, accessory muscle use, reduced air entry, SpO2 on air 92% or more, PEF or FEV1 50 to 70%.",
+    "Severe (any one): unable to speak, drink or lie down; SpO2 on air below 92%; respiratory rate above 30/min; quiet chest; PEF or FEV1 below 50%. SIGN 158 also uses heart rate 110/min or more and respiratory rate 25/min or more.",
+    "Life-threatening: drowsiness, confusion, cyanosis, exhaustion, poor respiratory effort, silent chest, hypotension or arrhythmia, PEF below 33%, PaO2 below 8 kPa (60 mmHg) or a 'normal' PaCO2 of 4.6 to 6.0 kPa. A raised PaCO2 means near-fatal asthma.",
+    "Oxygen only if SpO2 is below 92%, titrated to 92 to 95% and no higher than 96% (GINA 2026). SIGN 158 targets 94 to 98%. Never withhold oxygen because an oximeter is unavailable.",
+    "Mild: salbutamol 4 puffs (100 mcg/puff) by pMDI and spacer, or budesonide-formoterol 160/4.5 mcg 2 inhalations. Review, and repeat once after 30 to 60 minutes only if needed.",
+    "Moderate: salbutamol 4 to 6 puffs plus ipratropium 4 puffs (20 mcg/puff) by pMDI and spacer, or nebulised salbutamol 2.5 mg plus ipratropium 0.25 mg. Repeat up to 3 times, 20 to 30 minutes apart, if needed.",
+    "Severe: salbutamol 6 to 10 puffs plus ipratropium 4 puffs by pMDI and spacer, or nebulised salbutamol 5 mg plus ipratropium 0.25 mg, up to 3 times 20 to 30 minutes apart. Life-threatening: oxygen-driven nebulised salbutamol and ipratropium, IV access, call ICU or anaesthesia.",
+    "Systemic corticosteroid within 1 hour for all but the mildest attacks: prednisolone 40 to 50 mg orally once daily. If vomiting, unable to swallow or ventilated: hydrocortisone 100 mg IV every 6 hours (SIGN 158; GINA uses 200 mg/day in divided doses).",
+    "Arterial blood gas if SpO2 is below 92%, PEF below 50%, any life-threatening feature, or poor response. PaO2 below 60 mmHg (8 kPa) with a normal or raised PaCO2 (especially above 45 mmHg, 6 kPa) indicates respiratory failure.",
+    "IV magnesium sulfate 2 g over 20 minutes, single dose, for a severe attack not responding to initial bronchodilators (persistent hypoxaemia or PEF below 50%). SIGN 158 gives 1.2 to 2 g with senior review. Nebulised magnesium is not recommended.",
+    "Further salbutamol as needed at 15 to 30 minute intervals, or continuous nebulisation 5 to 10 mg/hour for poor responders (SIGN 158). Continue nebulised ipratropium 0.5 mg every 4 to 6 hours in severe or life-threatening asthma.",
+    "IV aminophylline is not recommended routinely. SIGN 158 allows it after senior consultation in near-fatal or life-threatening asthma with poor response: 5 mg/kg over 20 minutes (omit the load if already on oral theophylline), then 0.5 to 0.7 mg/kg/hour with daily levels.",
+    "Reassess symptoms, respiratory rate, SpO2, air entry and PEF after the first bronchodilator dose, at 1 hour, then at least hourly."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

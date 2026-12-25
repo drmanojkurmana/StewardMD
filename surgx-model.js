@@ -550,6 +550,63 @@
 
   /* A procedure is an ORDERED selection of shared steps plus emphasis, projected into the fixed
    * chapter order. `steps` is the merged step map from the procedure's packs. */
+
+  /* ── operative reference (owner 2026-12-25: "steps of surgery but no source which book") ──
+   * PROVENANCE, honestly: every procedure is review.status "ai_drafted" and no operative
+   * textbook was recorded at authoring time (see surgx/evidence/PROVENANCE.md). The steps are
+   * an original AI synthesis of standard operative technique, NOT copied from the book named
+   * here. This registry names the standard operative reference each procedure's steps should
+   * be verified against, by system, so every operation shows a book reference on its Steps
+   * tab. A procedure may override with its own `operativeReference` object
+   * {title, edition, chapter, note} once a reviewer has checked it chapter-and-verse;
+   * until then confidence stays "standard technique — verify against this reference".
+   * Guideline sources remain separate in pr.sources (indications/management evidence). */
+  var OPERATIVE_REFERENCES = {
+    "gastrointestinal": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition", also: "Fischer's Mastery of Surgery, 7th edition (operative steps)" },
+    "upper gastrointestinal": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition", also: "Fischer's Mastery of Surgery, 7th edition (operative steps)" },
+    "hepatobiliary": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition", also: "Fischer's Mastery of Surgery, 7th edition (operative steps)" },
+    "abdominal wall": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition", also: "Fischer's Mastery of Surgery, 7th edition (operative steps)" },
+    "anorectal": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition", also: "Fischer's Mastery of Surgery, 7th edition (operative steps)" },
+    "breast": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition", also: "Fischer's Mastery of Surgery, 7th edition (operative steps)" },
+    "endocrine": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition", also: "Fischer's Mastery of Surgery, 7th edition (operative steps)" },
+    "head and neck": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition", also: "Fischer's Mastery of Surgery, 7th edition (operative steps)" },
+    "soft tissue": { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition" },
+    "skin and soft tissue": { title: "Grabb and Smith's Plastic Surgery", also: "Bailey & Love's Short Practice of Surgery, 28th edition" },
+    "urology": { title: "Campbell-Walsh-Wein Urology", edition: "13th edition" },
+    "genitourinary": { title: "Campbell-Walsh-Wein Urology", edition: "13th edition", also: "Ashcraft's Pediatric Surgery (paediatric cases)" },
+    "neurological": { title: "Youmans and Winn Neurological Surgery" },
+    "spine": { title: "Youmans and Winn Neurological Surgery", also: "Campbell's Operative Orthopaedics (spine sections)" },
+    "musculoskeletal": { title: "Campbell's Operative Orthopaedics", also: "Green's Operative Hand Surgery (hand procedures)" },
+    "ent": { title: "Scott-Brown's Otorhinolaryngology and Head and Neck Surgery" },
+    "ophthalmic": { title: "Ophthalmic Surgery: Principles and Practice (Spaeth)", also: "Kanski's Clinical Ophthalmology" },
+    "vascular": { title: "Rutherford's Vascular Surgery and Endovascular Therapy" },
+    "thoracic": { title: "Shields' General Thoracic Surgery" },
+    "cardiac": { title: "Kirklin/Barratt-Boyes Cardiac Surgery", also: "Sabiston and Spencer Surgery of the Chest" },
+    "obstetric": { title: "Williams Obstetrics", also: "Te Linde's Operative Gynecology" },
+    "gynaecological": { title: "Te Linde's Operative Gynecology" }
+  };
+  /* Short UI line only (owner 2026-12-25, marked screenshot). Full provenance
+   * audit lives in surgx/evidence/PROVENANCE.md, not on the reference card. */
+  var OPERATIVE_PROVENANCE =
+    "Verify technique against this reference and local operative policy before relying on it.";
+
+  function operativeReference(pr) {
+    if (isObj(pr.operativeReference) && isStr(pr.operativeReference.title)) {
+      return {
+        title: pr.operativeReference.title,
+        edition: str(pr.operativeReference.edition),
+        also: str(pr.operativeReference.also),
+        chapter: str(pr.operativeReference.chapter),
+        provenance: str(pr.operativeReference.note) || OPERATIVE_PROVENANCE,
+        verified: pr.operativeReference.verified === true
+      };
+    }
+    var r = OPERATIVE_REFERENCES[str(pr.system).toLowerCase()] ||
+      { title: "Bailey & Love's Short Practice of Surgery", edition: "28th edition" };
+    return { title: r.title, edition: r.edition || "", also: r.also || "", chapter: "",
+             provenance: OPERATIVE_PROVENANCE, verified: false };
+  }
+
   function compileProcedure(pr, steps, opts) {
     if (!pr) return null;
     opts = opts || {};
@@ -616,6 +673,7 @@
       chapters: chapters,
       calcs: arr(pr.calcs).map(String),
       sources: arr(pr.sources),
+      operativeReference: operativeReference(pr),
       kbRef: str(pr.kbRef),
       review: reviewStatus(pr),
       pendingSteps: pending,
@@ -883,6 +941,7 @@
     bandMeta: bandMeta,
     compileProtocol: compileProtocol, compileEngineProtocol: compileEngineProtocol,
     compileProcedure: compileProcedure, reuseReport: reuseReport,
+    operativeReference: operativeReference, OPERATIVE_REFERENCES: OPERATIVE_REFERENCES,
     compileCase: compileCase, scoreCase: scoreCase,
 
     // notes
