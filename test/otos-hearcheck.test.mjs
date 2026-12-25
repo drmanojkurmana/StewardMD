@@ -43,6 +43,13 @@ test("steady listeners from 0 to 70 dB: within 5 dB at every tone, not heard onl
 test("no tone jumps more than 20 dB above the one before it at the same pitch", () => {
   const s = patient({}); let was = null, key = ""; run(s, (t) => { const k = t.ear + t.f + s.i; if (k === key) assert.ok(t.level - was <= 20, `${was} to ${t.level}`); key = k; was = t.level; return false; });
 });
+test("one dead ear: the other ear opens at the start level at most and is still read right, both ways round", () => {
+  for (const dead of ["R", "L"]) for (const th of [10, 30, 50]) for (let k = 1; k < 6; k++) {
+    const open = {}, s = run(patient({ rnd: rng(k * 71) }), (t) => { if (!(t.ear in open)) open[t.ear] = t.level; return t.ear !== dead && t.level >= th; });
+    assert.ok(open.R <= 40 && open.L <= 40, JSON.stringify(open)); const good = dead === "R" ? "L" : "R";
+    for (const f of C.TONES) { assert.equal(s.points[dead + ":" + f], null); assert.ok(Math.abs(s.points[good + ":" + f] - th) <= 5, `${good}${f} ${s.points[good + ":" + f]} for ${th}`); }
+  }
+});
 test("average listeners (blurred threshold, 5% slips): 9 in 10 points within 5 dB, 98 in 100 within 10, about 4 minutes", () => {
   let n5 = 0, n10 = 0, n = 0, tones = 0, tests = 0, sum = 0;
   for (let k = 1; k <= 300; k++) { const r = rng(k * 97), th = 15 + r() * 50, s = run(patient({ rnd: r }), (t) => (tones++, r() < 0.05 + 0.9 / (1 + Math.exp(-(t.level - th) / 2.5)))); tests++; for (const q in s.points) { n++; const d = s.points[q] == null ? 99 : Math.abs(s.points[q] - Math.ceil(th / 5) * 5); sum += d === 99 ? 0 : s.points[q] - Math.ceil(th / 5) * 5; if (d <= 5) n5++; if (d <= 10) n10++; } }
@@ -64,7 +71,7 @@ test("a patient who taps without a tone, or whose repeat differs, is marked unre
   const d = patient({ rnd: rng(5) }); while ((t = C.next(d))) C.reply(d, !t.silent && t.level >= (d.q[d.i].again ? 40 : 20)); assert.ok(C.reliable(d).includes("repeat")); assert.equal(d.points["R:1000"], 20);
 });
 test("the progress bar never goes back and ends full; the minutes left are at least 1", () => {
-  let was = 0; const s = patient({}); run(s, (t) => { const p = C.progress(s); assert.ok(p >= was && C.minutes(s) >= 1); was = p; return t.level >= 55; }); assert.equal(C.progress(s), 1);
+  let was = 0; const s = patient({}); run(s, (t) => { const p = C.progress(s); assert.equal(p, s.i / s.q.length); assert.ok(p >= was && C.minutes(s) >= 1); was = p; return t.level >= 55; }); assert.equal(C.progress(s), 1);
 });
 test("reading: WHO 2021 bands per ear, shapes, and the limits of air conduction", () => {
   const g = (v) => C.read(both(v, v)).ears.R.grade;

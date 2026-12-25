@@ -82,7 +82,7 @@
     n3: T("Send for a full audiogram in a sound-treated room, with bone conduction and masking.", "साउंड-ट्रीटेड कमरे में बोन कंडक्शन और मास्किंग के साथ पूरा ऑडियोग्राम करवाएँ।"),
     nAsym: T("The two ears differ by 15 dB or more at neighbouring tones. Refer to ENT. If a full audiogram confirms an inner ear loss, an MRI is considered to look for a vestibular schwannoma.", "पास-पास के टोन पर दोनों कानों में 15 dB या ज़्यादा का फ़र्क़ है। ENT को भेजें। पूरे ऑडियोग्राम में भीतरी कान की कमी पक्की हो, तो वेस्टिबुलर श्वानोमा देखने के लिए MRI पर विचार किया जाता है।"),
     nCross: T("The {e} may be worse than it looks. The ears differ by 40 dB or more, so the better ear may have heard the tones.", "{e} की हालत दिखने से ख़राब हो सकती है। कानों में 40 dB या ज़्यादा का फ़र्क़ है, इसलिए टोन बेहतर कान ने सुने हो सकते हैं।"),
-    nNormal: T("No loss was found on this screen. If the patient still has trouble hearing, ringing or one blocked ear, send for a full audiogram.", "इस स्क्रीनिंग में कमी नहीं मिली। फिर भी सुनने में दिक्कत, सीटी जैसी आवाज़ या एक कान बंद लगे, तो पूरा ऑडियोग्राम करवाएँ।"),
+    nNormal: T("No loss was found on this screen. If the patient still has trouble hearing, ringing or one blocked ear, send for a full audiogram.", "इस स्क्रीनिंग में कमी नहीं मिली। फिर भी सुनने में दिक्कत, सीटी जैसी आवाज़ या एक कान बंद लगे, तो पूरा ऑडियोग्राम करवाएँ।"), high8: T("If the phone volume was above the set level, a loss can be missed. If in doubt, set it again and repeat.", "फ़ोन का वॉल्यूम तय स्तर से ऊपर था तो कमी छूट सकती है। शक हो तो वॉल्यूम फिर सेट करके दोहराएँ।"),
     copy: T("Copy result", "नतीजा कॉपी करें"), copied: T("Copied", "कॉपी हो गया"), noCopy: T("Could not copy", "कॉपी नहीं हो सका"), again: T("Test another patient", "दूसरे मरीज़ की जाँच करें"), notKept: T("This result is not saved. Copy it before you leave.", "यह नतीजा सेव नहीं होता। जाने से पहले कॉपी करें।"),
     head: T("Hearing screening (air conduction, phone and headphones, not calibrated to a clinic audiometer)", "सुनने की स्क्रीनिंग (वायु चालन, फ़ोन और हेडफ़ोन, क्लिनिक के ऑडियोमीटर से कैलिब्रेटेड नहीं)"), headHand: T("Audiogram entered by hand (air conduction)", "हाथ से भरा ऑडियोग्राम (वायु चालन)"),
     notHeard: T("not heard at {l} dB", "{l} dB पर नहीं सुना"), handHow: T("Choose the ear, then tap the chart where the point belongs. Or set it with the buttons.", "कान चुनें, फिर चार्ट पर सही जगह टैप करें। या बटनों से सेट करें।"), add: T("Plot {l} dB at {f} Hz", "{f} Hz पर {l} dB लिखें"), noHear: T("Not heard", "नहीं सुना"), see: T("See the result", "नतीजा देखें"), need4: T("Fill 500, 1000, 2000 and 4000 Hz for at least one ear.", "कम से कम एक कान के 500, 1000, 2000 और 4000 Hz भरें।"),
@@ -161,7 +161,9 @@
   // The volume bar as the phone shows it, in 16 steps.
   function vol(n) { var i, o = ""; for (i = 1; i <= 16; i++) o += "<i" + (i <= n ? ' class="on"' : "") + "></i>"; return '<div class="oc-vol" aria-hidden="true">' + o + "</div>"; }
   function volStep() { return "<b>" + h(X.v === HALF ? S.volHalf : S.volAt, { n: X.v }) + "</b>" + vol(X.v) + "<span>" + h(S.volN, { n: X.v }) + "</span>"; }
+  // Sound is opened here so that the volume buttons move the media volume, not the ringer.
   function ready(focus) {
+    audio();
     wrap("ocr", S.ready, (X.mode === "cal" ? '<p class="ol-lede">' + h(S.who) + "</p>" : "") + '<ol class="oc-steps"><li><div><b>' + h(S.r1) + "</b></div></li><li><div><b>" + h(X.mode === "cal" ? S.r2c : S.r2) + "</b></div></li><li><div>" + volStep() + "</div></li><li><div><b>" + h(S.r4) + "</b></div></li></ol>" + btn("ocside", S.soundCheck, true) +
       '<details class="oc-more"><summary>' + h(S.setT) + "</summary><p>" + h(S.r3) + "</p></details>", toHome, ready, focus);
   }
@@ -245,7 +247,7 @@
     calDone();
   }
   function calDone(focus) {
-    var e = X.calErr, html;
+    var e = X.calErr, html; if (e === "once") audio();
     if (!e) html = '<p class="ol-lede">' + h(S.zeroLine) + '</p><p class="oc-note">' + h(S.reach, { m: reach() }) + "</p>" + btn("octest", S.testNow, true) + btn("ocadd", S.addL);
     else html = '<p class="ol-lede">' + h(e === "once" ? S.onceL : S[e]) + "</p>" + (e === "once" ? '<div class="oc-one">' + volStep() + "</div>" : "") + (e === "once" ? btn("ocagain", S.repeat, true) : e === "badCal" ? btn("ocagain", S.again2, true) : btn("ochome", S.which, true));
     wrap("occd", !e ? S.zeroSet : e === "once" ? S.once : e === "cannot" ? S.cannotT : S.repeat, html, toHome, calDone, focus);
@@ -264,7 +266,7 @@
   function advice(r) {
     var a = []; ["R", "L"].forEach(function (e) { if (r.cross.some(function (x) { return x.ear === e; })) a.push(s(S.nCross, { e: s(e === "R" ? S.rEar : S.lEar).toLowerCase() })); });
     if (even(r)) a.unshift(s(S.evenly));
-    if (r.asym) a.push(s(S.nAsym)); if (r.loss) a.push(s(S.n1), s(S.n2), s(S.n3)); else a.push(s(S.nNormal)); return a.map(cap);
+    if (r.asym) a.push(s(S.nAsym)); if (r.loss) a.push(s(S.n1), s(S.n2), s(S.n3)); else { a.push(s(S.nNormal)); if (X.mode === "test") a.push(s(S.high8)); } return a.map(cap);
   }
   function avg(r) { return s(r.atLeast ? S.avgMin : X.mode === "test" && r.avg === C().FLOOR ? S.avgBest : S.avg, { d: Math.round(r.avg) }); }
   function earText(e, r) { return s(S[r.grade]) + ". " + avg(r) + "."; }

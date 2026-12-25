@@ -57,7 +57,10 @@
       if (near !== undefined) mean = near;
     }
     for (x = c.min - 15; x <= max + 10; x += 2.5) { d = (x - mean) / sd; c.lv.push(x); c.w.push(Math.exp(-d * d / 2) + 0.02); }
-    aim(c); if (first) c.level = Math.max(c.min, Math.min(max, s.o.start)); s.cur = c;
+    aim(c);
+    // An ear never opens louder than the start level, however bad the other ear is.
+    if (first) c.level = s.o.start; else if (t.f === 1000 && !t.again) c.level = Math.min(c.level, s.o.start);
+    c.level = Math.max(c.min, Math.min(max, c.level)); s.cur = c;
   }
   // The likeliest threshold, how sure it is, and the next level: never more than 20 dB louder than the last one.
   function aim(c) {
@@ -92,7 +95,8 @@
     }
     return s;
   }
-  function progress(s) { return (s.i + (s.cur ? Math.min(0.9, s.cur.n / 7) : 0)) / s.q.length; }
+  // Moves only when a pitch is finished: a step after every tone would tell the patient when one has played.
+  function progress(s) { return s.i / s.q.length; }
   function minutes(s) { return Math.max(1, Math.ceil((1 - progress(s)) * s.q.length * 7 * 2.4 / 60)); } // 7 presentations a tone, 2.4 s each
   // BSA 2018 asks for 5 dB at the 1000 Hz repeat. This shorter search has more scatter, so 10 dB is let through (H36).
   function reliable(s) {
