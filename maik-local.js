@@ -2920,6 +2920,8 @@
   var NO_CHANGE = /\bno (?:specific |formal |routine |major |initial |starting[- ]?|fixed |general |further )*(?:renal )?(?:dos(?:e|age|ing)[- ]?)?(?:pharmacokinetic studies|adjustments?|reductions?|changes?|is (?:needed|required))\b|\bnot significantly altered\b|\bprovides no specific\b/i, FIRM_KIDNEY = /\bcontraindicat\w*|\bavoid\b(?! (?:prolonged|excessive))|\bmust be\b|\brequire[sd]? (?:dos|a dos|adjust|reduc)|\brequired\b|\breduce\b|\badjust (?:the )?dos|\baccumulat\w*/i;
   function pageDrugs(q, before, shown, d) {
     try {
+      // Someone who wants a baby is not pregnant: letrozole for PCOS was marked "NOT for this patient" (blind review, 2026-12-26).
+      q = String(q).replace(/\b(?:planning|plans?|trying|wants?|wishes|hoping|desires?)(?: for| a| to (?:get|be|become|conceive))? (?:pregnan\w*|a baby)\b|\bpre-?conception\w*/gi, " ");
       var all = q + " . " + before, own = String(d.title) + " " + String(d.population || ""), kid = kidneyBad(all) && !/kidney|renal|nephr|dialysis/i.test(own);
       var now = drugNames(shown).filter(function (n, i, a) { return a.findIndex(function (m) { return m.g === n.g; }) === i; }).slice(0, 24);
       var lung = /\b(?:asthma\w*|bronchospasm)\b/i.test(all.replace(RULED_OUT, " ")) && !/asthma/i.test(own);
@@ -2937,13 +2939,14 @@
           if (lung && /^carboprost\b/i.test(n.g)) { why = "asthma: avoid, it can cause bronchospasm"; hard = true; }   // our own bleeding page says so
           if (!why && NSAID.test(n.g) && (thin || ulcer || ownKid)) { why = (thin ? "this patient takes a blood thinner: an NSAID adds a serious bleeding risk" : ulcer ? "ulcer or GI bleeding: an NSAID can cause a bleed" : "kidney disease: an NSAID can worsen it"); hard = true; }
           if (!why && takes.length && !n.group && IX && IX.checkInteractions) try {
-            takes.some(function (o) { var c = IX.checkInteractions([{ generic: o.g }, { generic: n.g }]), h = c && ((c.critical || [])[0] || (c.major || [])[0]); if (h && (h.drugs || []).length > 1) { hard = h.severity === "contraindicated"; why = "with " + o.n + " (" + h.severity + " interaction): " + String(h.effect || "").replace(/\.$/, ""); } return !!why; });
+            takes.some(function (o) { var c = IX.checkInteractions([{ generic: o.g }, { generic: n.g }]), h = c && ((c.critical || [])[0] || (c.major || [])[0]); if (h && (h.drugs || []).length > 1) { if (h.severity !== "contraindicated") return false; hard = true; why = "with " + o.n + " (" + h.severity + " interaction): " + String(h.effect || "").replace(/\.$/, ""); } return !!why; });
           } catch (e) {}
           r = why ? [] : contraLines(one, all, "", x[1]).filter(function (c) { return !c.i.every(function (i) { return _conds[i].test(own); }); });
           if (r.length) { why = "contraindicated in " + r[0].t.replace(/\.$/, ""); hard = true; }
           r = why ? [] : cautionLines(one, all, "", x[1]).filter(function (c) { return !(/pregnan/.test(c.where) && /pregnan|eclamp|obstet|labour|partum/i.test(own)) && !(/liver/.test(c.where) && /liver|hepat|cirrho|varic|ascit/i.test(own)); });
           if (r.length) { why = r[0].where + ": " + r[0].t.replace(/\.$/, ""); hard = !/\b(?:trimester|weeks?|wks|term|except|high[- ]dose|low[- ]dose|if infant|only if)\b/i.test(r[0].t); }
-          if (!why && x[0]) {
+          // Low-dose aspirin is the treatment in a heart attack or stroke; the kidney note is about painkiller doses.
+          if (!why && x[0] && !(/^aspirin\b/i.test(n.g) && /myocardial|coronary|stemi|nste|angina|stroke|ischaemic attack|peripheral arterial/i.test(own))) {
             var m = x[0](n.g), t = cleanPassage(m && m.ren && m.ren.text || "");
             if (!n.group && !/^(?:cholecalciferol|ergocalciferol|vitamin d)\b/i.test(n.g) && !/^no\b[^.;]{0,60}\b(?:adjust|reduc|change)/i.test(t) && FIRM_KIDNEY.test(t) && !/\b(?:specifically indicated|indicated specifically)\b/i.test(t) && !(NO_CHANGE.test(t) && !/\bcontraindicat\w*|\bbelow\b|<|\bsevere\b/i.test(t))) { if (t.length > 220) t = t.slice(0, 220).replace(/[^.;]*$/, "") || t.slice(0, 220); why = "kidney disease: " + t.replace(/\.$/, ""); }
           }

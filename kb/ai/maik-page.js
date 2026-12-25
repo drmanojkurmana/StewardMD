@@ -59,7 +59,7 @@
     // A line that opens with another patient's problem ("HIV: ...", "Children: ...") is not for this one.
     function others2(t) { var h = t.slice(0, 24); return !kid && /^\W*(?:in )?(?:children|paediatric|infants?|neonat)/i.test(h) || /^\W*(?:in )?(?:pregnan|breast ?feed|lactat|hiv\b)/i.test(h) && !own.some(function (re) { return re.test(h); }) && !/pregnan/i.test(String(d.population)); }
     // The medicine the doctor names: its row on the page always shows, child or adult ("what flumazenil dose" was answered without it).
-    var words = q.toLowerCase().match(/[a-z]{6,}/g) || [], asked = brief ? [] : (d.drugs || []).filter(function (x) { return words.some(function (w) { return x.name.toLowerCase().split(/[^a-z]+/).indexOf(w) >= 0; }); }).map(function (x, k) { return { t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), s: -k, n: k }; });
+    var words = q.toLowerCase().match(/[a-z]{6,}/g) || [], asked = brief ? [] : (d.drugs || []).filter(function (x) { var nm = x.name.toLowerCase().split(/[(:]/)[0]; return !/\b(?:bridge|disease|pregnancy|dose)\b/.test(nm) && words.some(function (w) { return nm.split(/[^a-z]+/).indexOf(w) >= 0; }); }).map(function (x, k) { return { t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), s: -k, n: k }; });
     if (own.length) {   // each other problem gets its closest lines, word for word
       var rowsOwn = (d.drugs || []).filter(function (x) { return x.notes && (!his || !HERS.test(x.name)); }).map(function (x, i) { return { t: x.name + ": " + x.dose + ". " + x.notes, m: x.notes, s: 0.3 - i / 1000, n: 1000 + i }; }), pick = [];
       own.forEach(function (re) { every(re).map(function (i) { return { t: i.t, m: i.t, s: i.s, n: i.n }; }).concat(rowsOwn).filter(function (i) { return re.test(i.m) && !pick.some(function (p) { return p.t === i.t; }); }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3).forEach(function (i) { pick.push(i); }); });
@@ -85,7 +85,9 @@
     if (!brief && want.some(function (w) { return w === "drugs" || w === "first" || w === "next"; })) add("Check before treating", every(BEFORE), 3);
     if (!out.length) first();
     // What the headings miss: the page's closest lines not shown yet, wherever they sit ("AF: assess stroke risk" was under Tests, the catheter for retention under Treatment).
-    if (!brief && size < ALSO) { var rest = every(/./).filter(function (i) { return !used[i.t] && !others2(i.t); }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5).sort(function (a, b) { return a.n - b.n; }); add("Also on this page", rest, 5); }
+    // Treatment lines only when treatment was asked for: a referral question was given naltrexone-bupropion for a patient on carbamazepine.
+    var treats = want.some(function (w) { return w === "drugs" || w === "first" || w === "next"; });
+    if (!brief && size < ALSO) { var rest = every(/./).filter(function (i) { return !used[i.t] && !others2(i.t) && (i.k !== "treatment" || treats); }).sort(function (a, b) { return b.s - a.s; }).slice(0, 5).sort(function (a, b) { return a.n - b.n; }); add("Also on this page", rest, 5); }
     if (brief) return "**If it is " + short(d.title) + ":** " + (d.summary || "") + (out.length ? "\n\n" + out.join("\n\n") : "");
     return "**From the StewardMD page \"" + d.title + "\"**\n" + (others && others.length ? "**If it is not this illness, consider:** " + others.join(", ") + "\n" : "") + (d.summary ? "**In short:** " + d.summary + "\n" : "") + "\n" + out.join("\n\n") + "\n\nReference: StewardMD Knowledge Base.";
   }

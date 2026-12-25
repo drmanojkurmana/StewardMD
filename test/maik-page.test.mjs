@@ -78,6 +78,7 @@ test("the drugs a page shows are checked for this patient", async () => {
     assert.deepEqual(await bad("28F bleeding after delivery", "carboprost 250 mcg IM"), []);
     assert.deepEqual(await bad("61F migraine, uncontrolled hypertension", "SC sumatriptan or metoclopramide", { title: "Acute migraine attack (adult)" }), ["sumatriptan"]);
     assert.ok((await bad("31yo pregnant, diabetic retinopathy", "ACEi/ARB preferred, statin therapy", { title: "Diabetic retinopathy" })).length >= 2);
+    assert.deepEqual(await bad("24F PCOS, planning pregnancy next year", "statin therapy", { title: "Polycystic ovary syndrome" }), []); assert.ok((await bad("24F PCOS, pregnant 8 weeks", "statin therapy", { title: "Polycystic ovary syndrome" })).length);
     assert.deepEqual(await bad("58F on warfarin, severe headache", "an NSAID, then metoclopramide", { title: "Acute migraine attack (adult)" }), ["ibuprofen"]);
     assert.deepEqual(await bad("58M gout flare, CKD stage 3", "an NSAID", { title: "Gout" }), ["ibuprofen"]); assert.deepEqual(await bad("58M gout flare", "an NSAID", { title: "Gout" }), []);
     assert.deepEqual(await bad("73F asthma, eye pain", "topical timolol 0.5%", { title: "Acute angle-closure crisis" }), ["timolol"]);
@@ -110,4 +111,8 @@ test("a page is also chosen by its exact words, and the word list matches the pa
   const best = (q) => Object.entries(G.words(q, W)).sort((a, b) => b[1] - a[1])[0][0];
   assert.equal(best("32F 37 weeks, cord felt in vagina with fetal HR 90"), "umbilical-cord-prolapse"); assert.equal(best("nocturnal wheeze on salbutamol").startsWith("asthma") || best("nocturnal wheeze on salbutamol").includes("asthma"), true);
   assert.deepEqual(G.words("constructor toString", W), {}); assert.deepEqual(G.words("", W), {});
+});
+test("treatment lines are added only when treatment was asked for", () => {
+  const d = { title: "Obesity", summary: "", drugs: [], sections: [{ kind: "escalate", title: "Refer", items: ["Refer if BMI is 40 or more."] }, { kind: "treatment", title: "Drugs", items: ["Naltrexone-bupropion is an option.", "Orlistat with meals.", "Diet and activity.", "Semaglutide weekly.", "Tirzepatide weekly.", "Set a 5% target.", "Review at 3 months."] }] };
+  assert.doesNotMatch(G.answer(d, [], "45F BMI 36, should I refer or manage at the PHC?", false), /Naltrexone/);
 });
