@@ -9,6 +9,8 @@
   var FAIL = /\b(?:second|2nd|third|refractory|resistan\w*|fail\w*|not (?:improv|respond|control|settl|stop)\w*|no (?:response|improvement)|persist\w*|if .{0,60}(?:continu\w*|remain\w*|still|unless)|escalat\w*|rescue|last resort|repeat)\b/i;
   var WATCH = /\b(?:monitor\w*|watch|recheck|observe|complication\w*|check .{0,30}(?:every|hourly|daily)|red flags?)\b/i;
   var FORBID = /^\W*(?:do not|don'?t|avoid|never|no |strictly avoid|must not)\b/i;
+  /** "No IV access: buccal midazolam" and "No visual symptoms: prednisolone 40 mg" say what to do. 55 such lines were shown under "Avoid" (blind review, 2026-12-25). */
+  function forbids(t) { return FORBID.test(t) && !/^\W*no\b[^.;]{0,140}?:/i.test(t); }
   var ASKS = [
     [/\b(?:dos(?:e|es|ages?)|kitn[aei]|how (?:much|many)|duration|course|regimen|painkiller|antidote|vials?|units|infusion|fluids?|what to (?:give|start)|(?:which|what|first|kaunsi|kaun si) (?:iv |oral )?(?:drugs?|antibiotics?|inhaler|antifungal|antipsychotic|dawai?|medicines?|tablets?|injections?|insulin|steroids?|vitamins?|treatment)|kya (?:du|de|dein|dena))\b/i, ["drugs"]],
     [/\b(?:tests?|labs?|confirm\w*|investigat\w*|scan|imaging|evaluate|cultures?|what to (?:check|send|order))\b/i, ["tests"]],
@@ -45,11 +47,11 @@
           return (kid ? !adult : !child) && (/pregnan/i.test(q) || !/^pregnan/i.test(x.name));
         }).map(function (x, i) { return { t: x.name + ": " + x.dose + (x.notes ? ". " + x.notes : ""), s: -i, n: i }; });
         add("Doses", rows, 7); near("treatment", rows.length ? 1 : 2, 5);
-      } else if (w === "next") { near("treatment", 1, 6); add("If the first treatment has not worked", every(FAIL, /^(?:immediate|treatment|escalate|special)$/), 7); kind("escalate", 5); if (!has("treatment")) first(); }
+      } else if (w === "next") { near("treatment", 1, 6); add("Next steps on this page", every(FAIL, /^(?:immediate|treatment|escalate|special)$/), 7); kind("escalate", 5); if (!has("treatment")) first(); }
       else if (w === "tests") { kind("investigations"); if (!has("investigations")) { add("Tests", every(TEST, /^(?:immediate|recognise|treatment)$/), 6); near("recognise", 1, 4); } }
       else if (w === "admit") { kind("escalate"); add("Admit, refer or discharge", every(ADM, /^(?!disposition)/), 6); kind("disposition"); }
       else if (w === "watch") { kind("monitoring"); kind("escalate", 5); add("Watch for", every(WATCH), 4); }
-      else if (w === "avoid") { kind("pitfalls"); add("Avoid", every(FORBID), 5); }
+      else if (w === "avoid") { kind("pitfalls"); add("Avoid", every({ test: forbids }), 5); }
       else first();
     });
     if (!out.length) first();
@@ -85,6 +87,6 @@
   function unsure(a, b) {
     return "**MaiK is not sure which illness this is.** It could be:\n- " + a + "\n- " + b + "\n\nAsk again and name the illness you suspect. MaiK will then show the StewardMD page for it.\n\nReference: StewardMD Knowledge Base.";
   }
-  root.SMD_MAIK_PAGE = { short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
+  root.SMD_MAIK_PAGE = { forbids: forbids, short: short, unsure: unsure, asks: asks, answer: answer, sure: sure, SYSTEM: SYSTEM, choose: choose, chosen: chosen, otherName: otherName, byName: byName, CHOICES: CHOICES };
   if (typeof module !== "undefined" && module.exports) module.exports = root.SMD_MAIK_PAGE;
 })(typeof window !== "undefined" ? window : this);
