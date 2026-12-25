@@ -323,6 +323,7 @@ service cloud.firestore {
     // org isolation + capability checks enforced at the API layer. q_patients holds encrypted PHI.
     match /q_patients/{patientId}    { allow read, write: if false; }   // portable patient registry (encrypted name/mobile)
     match /q_patient_seq/{orgId}     { allow read, write: if false; }   // per-org MRN sequence counter
+    match /q_receipt_seq/{seriesId}  { allow read, write: if false; }   // per-org receipt number, one series a financial year
     match /q_orders/{orderId}        { allow read, write: if false; }   // first-class investigation/med orders
     match /q_tariff/{tariffId}       { allow read, write: if false; }   // price catalog (integer paise)
     match /q_invoices/{invoiceId}    { allow read, write: if false; }   // invoices + payment record
