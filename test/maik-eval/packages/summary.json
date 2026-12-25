@@ -1,0 +1,1162 @@
+[
+ {
+  "slug": "mecfs",
+  "file": "01-mecfs.json",
+  "question": "ME/CFS management",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "myalgic_encephalomyelitis_chronic_fatigue",
+    "name": "Myalgic Encephalomyelitis/ Chronic Fatigue Syndrome",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management.investigation"
+    ],
+    "knowledgeCount": 28,
+    "drugRefs": [],
+    "aliases": ", cfs, me cfs, chronic fatigue, myalgic encephalomyelitis"
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "cfs",
+   "grounded": "Myalgic Encephalomyelitis/ Chronic Fatigue Syndrome"
+  }
+ },
+ {
+  "slug": "dka",
+  "file": "02-dka.json",
+  "question": "DKA fluids insulin potassium",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "dka",
+    "name": "Diabetic ketoacidosis",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management"
+    ],
+    "knowledgeCount": 14,
+    "drugRefs": [],
+    "aliases": "dka ketoacidosis ketones ketone"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "sodium chloride 0.9%",
+     "label": "IV crystalloid resuscitation",
+     "dose": "~1 L over the first hour, then titrated to deficit/haemodynamics",
+     "route": "IV",
+     "freq": "continuous, rate per fluid-replacement protocol",
+     "duration": null,
+     "coverage": null,
+     "why": "Corrects the large fluid deficit and improves perfusion; give before/alongside insulin. Caution in young, cardiac or renal patients."
+    },
+    {
+     "drug": "insulin (regular / soluble)",
+     "label": "Fixed-rate IV insulin infusion",
+     "dose": "0.1 unit/kg/hour",
+     "route": "IV infusion",
+     "freq": "continuous; adjust to ketone/glucose clearance",
+     "duration": "until ketones cleared, acidosis resolved and patient eating",
+     "coverage": null,
+     "why": "Switches off ketogenesis and lowers glucose. Continue long-acting basal insulin if already prescribed."
+    },
+    {
+     "drug": "potassium chloride",
+     "label": "Potassium replacement (in IV fluids)",
+     "dose": "add per serum K⁺ (e.g. 40 mmol/L when K⁺ 3.5–5.5)",
+     "route": "IV (in fluids)",
+     "freq": "guided by hourly/2-hourly K⁺",
+     "duration": null,
+     "coverage": null,
+     "why": "Insulin drives K⁺ intracellularly; replace once K⁺ <5.5 mmol/L and urine output is adequate. Withhold if K⁺ >5.5 or anuric."
+    },
+    {
+     "drug": "dextrose 10%",
+     "label": "IV dextrose (when glucose falls)",
+     "dose": "start when glucose <14 mmol/L (~250 mg/dL)",
+     "route": "IV",
+     "freq": "continuous alongside insulin",
+     "duration": null,
+     "coverage": null,
+     "why": "Lets the insulin infusion continue to clear ketones without causing hypoglycaemia."
+    }
+   ],
+   "steps": [
+    "IV fluid resuscitation first, with a balanced crystalloid where available or 0.9% saline (fluid deficit is large); careful in young/cardiac/renal.",
+    "Fixed-rate IV insulin infusion (~0.1 U/kg/h); continue basal insulin if on it.",
+    "Replace potassium once K <5.5 and urine output adequate (insulin drives K intracellularly).",
+    "Add dextrose when glucose <14 mmol/L; monitor ketones, glucose, K, pH hourly.",
+    "Find and treat the precipitant; do not stop insulin infusion until ketones cleared and eating.",
+    "Euglycaemic DKA is common with SGLT2 inhibitors: diagnose on ketones and acidosis even when glucose is near normal, stop the SGLT2 inhibitor and give dextrose alongside insulin from the start (ADA/EASD/JBDS consensus 2024)."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Diabetic ketoacidosis (adult)",
+  "protocolId": "diabetic-ketoacidosis",
+  "protocolLineCount": 22,
+  "protocolLines": [
+   "0.9% sodium chloride or Ringer lactate: 500 to 1000 mL/h IV for the first 2 to 4 hours, then guided by hydration, sodium and urine output. 250 mL boluses with reassessment in older adults, heart failure and dialysis patients.",
+   "Regular (soluble) insulin, IV fixed-rate infusion: 0.1 units/kg/h IV; reduce to 0.05 units/kg/h when glucose is below 250 mg/dL (13.9 mmol/L). Optional 0.1 units/kg IV or IM bolus if the infusion is delayed. JBDS suggests specialist advice above 15 units/h.",
+   "Rapid-acting insulin analogue, SC (mild or moderate DKA): 0.1 units/kg SC bolus, then 0.1 units/kg every hour or 0.2 units/kg every 2 hours. When glucose is below 250 mg/dL: 0.05 units/kg every hour or 0.1 units/kg every 2 hours. Not for severe DKA.",
+   "Potassium chloride: K 3.5 to 5.0 mmol/L: 20 to 30 mmol per litre of IV fluid. K below 3.5 mmol/L: 10 to 20 mmol/h IV with insulin held. No potassium if K is above 5.0 mmol/L. Never as an IV push.",
+   "Dextrose 5% or 10%: Run alongside saline once glucose is below 250 mg/dL (13.9 mmol/L); from the start in euglycaemic DKA. JBDS uses 10% glucose at 125 mL/h. Target glucose 150 to 200 mg/dL until resolution.",
+   "Sodium bicarbonate 8.4%: Only if pH below 7.0: 100 mmol (100 mL) in 400 mL sterile water, repeated every 2 hours until pH is above 7.0. Can worsen hypokalaemia."
+  ],
+  "refsDrug": [
+   "sodium chloride 0.9%",
+   "insulin (regular / soluble)",
+   "potassium chloride",
+   "dextrose 10%"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "dka fluids insulin potassium",
+   "grounded": "Diabetic ketoacidosis"
+  }
+ },
+ {
+  "slug": "asthma",
+  "file": "03-asthma.json",
+  "question": "acute severe asthma first hour",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "asthma_exac",
+    "name": "Asthma exacerbation",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management"
+    ],
+    "knowledgeCount": 21,
+    "drugRefs": [],
+    "aliases": "asthma wheeze bronchospasm"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "salbutamol",
+     "label": "Nebulised salbutamol (back-to-back)",
+     "dose": "5 mg",
+     "route": "nebulised (oxygen-driven)",
+     "freq": "repeat every 15-20 min / back-to-back in severe attacks",
+     "duration": null,
+     "coverage": null,
+     "why": "First-line bronchodilator: relaxes airway smooth muscle to reverse bronchospasm."
+    },
+    {
+     "drug": "ipratropium bromide",
+     "label": "Nebulised anticholinergic (add in severe)",
+     "dose": "500 mcg",
+     "route": "nebulised",
+     "freq": "every 4-6 h",
+     "duration": null,
+     "coverage": null,
+     "why": "Added to salbutamol in acute severe/life-threatening asthma for additional bronchodilation."
+    },
+    {
+     "drug": "prednisolone",
+     "label": "Oral corticosteroid (give early)",
+     "dose": "40-50 mg",
+     "route": "oral",
+     "freq": "once daily",
+     "duration": "typically 5 days",
+     "coverage": null,
+     "why": "Reduces airway inflammation and prevents relapse; give as early as possible."
+    },
+    {
+     "drug": "hydrocortisone",
+     "label": "IV corticosteroid (if oral not tolerated)",
+     "dose": "100 mg",
+     "route": "IV",
+     "freq": "every 6 h",
+     "duration": null,
+     "coverage": null,
+     "why": "Alternative to oral prednisolone when the patient cannot swallow/absorb oral steroid."
+    },
+    {
+     "drug": "magnesium sulfate",
+     "label": "IV magnesium (severe / life-threatening)",
+     "dose": "2 g (8 mmol)",
+     "route": "IV infusion over 20 min",
+     "freq": "single dose",
+     "duration": null,
+     "coverage": null,
+     "why": "Bronchodilator for severe/life-threatening attacks not responding to initial nebulised therapy."
+    }
+   ],
+   "steps": [
+    "Controlled oxygen titrated to SpO2 93-95% in adults (GINA; BTS uses 94-98%); back-to-back nebulised salbutamol (+ ipratropium if severe).",
+    "Oral prednisolone 40-50 mg (or IV hydrocortisone) early.",
+    "IV magnesium sulfate for severe/life-threatening attacks.",
+    "Reassess with PEF/ABG; escalate to ICU for exhaustion, rising CO2 or silent chest.",
+    "Identify trigger; review inhaler technique/adherence and step-up preventer at discharge; start or step up ICS-containing treatment (ICS-formoterol reliever where available) and never discharge on a SABA alone (GINA 2024)."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Acute asthma exacerbation (adult)",
+  "protocolId": "acute-asthma-adult",
+  "protocolLineCount": 21,
+  "protocolLines": [
+   "Salbutamol: pMDI 100 mcg/puff with spacer: 4 puffs (mild), 4 to 6 puffs (moderate), 6 to 10 puffs (severe), up to 3 times 20 to 30 minutes apart in the first hour; or nebulised 2.5 mg (moderate) to 5 mg (severe). Continuous nebulisation 5 to 10 mg/hour for poor responders (SIGN 158). Monitor potassium, heart rate and lactate.",
+   "Ipratropium bromide: 4 puffs (20 mcg/puff) by pMDI and spacer, or 0.25 mg nebulised with each salbutamol dose in the first hour; 0.5 mg nebulised every 4 to 6 hours in severe attacks (SIGN 158). Moderate, severe or life-threatening attacks; little benefit after the first 1 to 2 hours in most patients.",
+   "Budesonide-formoterol 160/4.5 mcg: 2 inhalations for a mild attack; at discharge 2 inhalations twice daily plus 1 as needed (MART Step 4). Seek care if more than 12 inhalations are needed in 24 hours.",
+   "Prednisolone: 40 to 50 mg orally once daily for 5 to 7 days. Give within 1 hour of arrival; no taper needed if on ICS.",
+   "Hydrocortisone: 100 mg IV every 6 hours. Only if oral route not possible (vomiting, too breathless, ventilated). GINA uses 200 mg/day in divided doses.",
+   "Magnesium sulfate: 2 g IV over 20 minutes, single dose (SIGN 158: 1.2 to 2 g). Severe attack not responding to initial treatment. Repeat doses not assessed; risk of hypermagnesaemia."
+  ],
+  "refsDrug": [
+   "salbutamol",
+   "ipratropium bromide",
+   "prednisolone",
+   "hydrocortisone",
+   "magnesium sulfate"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "asthma hour",
+   "grounded": "Asthma exacerbation"
+  }
+ },
+ {
+  "slug": "pe",
+  "file": "04-pe.json",
+  "question": "anticoagulation in acute PE",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "pe",
+    "name": "Pulmonary embolism",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management",
+     "management.treatment"
+    ],
+    "knowledgeCount": 23,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "apixaban",
+     "label": "DOAC (oral, single-drug approach)",
+     "dose": "10 mg twice daily for 7 days, then 5 mg twice daily",
+     "route": "PO",
+     "freq": "twice daily",
+     "duration": "≥3 months (longer if unprovoked/recurrent)",
+     "coverage": null,
+     "why": "First-line oral anticoagulation for haemodynamically stable PE; no parenteral lead-in required."
+    },
+    {
+     "drug": "rivaroxaban",
+     "label": "DOAC (alternative oral, single-drug approach)",
+     "dose": "15 mg twice daily for 21 days, then 20 mg once daily",
+     "route": "PO",
+     "freq": "twice daily then once daily",
+     "duration": "≥3 months (longer if unprovoked/recurrent)",
+     "coverage": null,
+     "why": "Alternative first-line DOAC; take the 15/20 mg maintenance dose with food."
+    },
+    {
+     "drug": "enoxaparin",
+     "label": "LMWH (parenteral; preferred in cancer/pregnancy/DOAC-unsuitable)",
+     "dose": "1.5 mg/kg once daily (or 1 mg/kg every 12 hours)",
+     "route": "SC",
+     "freq": "once or twice daily",
+     "duration": null,
+     "coverage": null,
+     "why": "Parenteral option when DOACs are unsuitable and as a lead-in for warfarin; preferred in active cancer and pregnancy."
+    }
+   ],
+   "steps": [
+    "Start anticoagulation on clinical suspicion if high probability (LMWH/DOAC).",
+    "Massive PE (shock): thrombolysis (or embolectomy) and resuscitation.",
+    "Confirm with CTPA (or V/Q); echo for RV strain in unstable patients.",
+    "Continue DOAC/LMWH→oral; duration ≥3 months (longer if unprovoked/recurrent).",
+    "Oxygen, analgesia; assess for cancer/thrombophilia if unprovoked."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Acute pulmonary embolism: risk stratification and treatment",
+  "protocolId": "pulmonary-embolism",
+  "protocolLineCount": 20,
+  "protocolLines": [
+   "Alteplase (rtPA): 100 mg IV over 2 hours; accelerated regimen 0.6 mg/kg over 15 minutes (maximum 50 mg) in cardiac arrest or imminent arrest. UFH infusion may continue during alteplase; check aPTT after the infusion. Reduced-dose regimens are not guideline standard; specialist decision only.",
+   "Streptokinase: 250 000 IU IV over 30 minutes, then 100 000 IU/h for 12 to 24 hours; accelerated regimen 1.5 million IU over 2 hours. Stop UFH during the infusion. Hypotension, allergy; do not repeat after previous exposure.",
+   "Urokinase: 4400 IU/kg IV over 10 minutes, then 4400 IU/kg/h for 12 to 24 hours; accelerated regimen 3 million IU over 2 hours. Stop UFH during the infusion.",
+   "Unfractionated heparin (UFH): 80 IU/kg IV bolus, then 18 IU/kg/h infusion, adjusted to aPTT 1.5 to 2.5 times control. High-risk PE, planned reperfusion, CrCl below 30 mL/min.",
+   "Enoxaparin: 1 mg/kg SC every 12 hours (or 1.5 mg/kg once daily). CrCl below 30 mL/min: 1 mg/kg once daily or use UFH. Anti-Xa monitoring in pregnancy, extreme weight or renal impairment.",
+   "Apixaban: 10 mg orally twice daily for 7 days, then 5 mg twice daily; extended phase after 6 months 2.5 mg twice daily. Can be started without parenteral lead-in."
+  ],
+  "refsDrug": [
+   "apixaban",
+   "rivaroxaban",
+   "enoxaparin",
+   "alteplase",
+   "heparin (unfractionated)"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "anticoagulation pe",
+   "grounded": "Pulmonary embolism"
+  }
+ },
+ {
+  "slug": "apixaban-af",
+  "file": "05-apixaban-af.json",
+  "question": "apixaban dose in AF",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "atrial_fib",
+    "name": "Atrial fibrillation / arrhythmia",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management"
+    ],
+    "knowledgeCount": 15,
+    "drugRefs": [],
+    "aliases": "af afib rvr palpitations arrhythmia fibrillation"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "metoprolol",
+     "label": "Beta-blocker rate control",
+     "dose": "25–100 mg orally twice daily (or IV 2.5–5 mg over 2 min, repeat to max 15 mg)",
+     "route": "oral / IV",
+     "freq": "regular; IV titrated for acute control",
+     "duration": null,
+     "coverage": null,
+     "why": "First-line rate control in stable AF; slows AV-nodal conduction. Avoid in decompensated heart failure or hypotension."
+    },
+    {
+     "drug": "diltiazem",
+     "label": "Non-dihydropyridine calcium-channel blocker (rate control)",
+     "dose": "120–360 mg/day orally (or IV 0.25 mg/kg over 2 min)",
+     "route": "oral / IV",
+     "freq": "regular; IV for acute control",
+     "duration": null,
+     "coverage": null,
+     "why": "Alternative rate control when beta-blockers are contraindicated. Avoid in HFrEF (as with verapamil)."
+    },
+    {
+     "drug": "digoxin",
+     "label": "Digoxin rate control (HF/hypotension)",
+     "dose": "loading ~500 mcg then 250 mcg at intervals (total ~0.75–1.5 mg/24 h), then 62.5–250 mcg/day",
+     "route": "oral / IV",
+     "freq": "loading then once daily maintenance",
+     "duration": null,
+     "coverage": null,
+     "why": "Preferred rate-control agent when there is heart failure or hypotension; less effective on exertional rates. Adjust for renal function."
+    },
+    {
+     "drug": "apixaban",
+     "label": "DOAC for stroke prevention",
+     "dose": "5 mg twice daily (2.5 mg twice daily if ≥2 of: age ≥80, weight ≤60 kg, creatinine ≥133 µmol/L)",
+     "route": "oral",
+     "freq": "twice daily",
+     "duration": null,
+     "coverage": null,
+     "why": "Stroke prevention guided by CHA2DS2-VASc; DOACs preferred over warfarin except in mechanical valves/moderate–severe mitral stenosis."
+    }
+   ],
+   "steps": [
+    "Unstable (shock, ischaemia, pulmonary oedema): emergency synchronised DC cardioversion.",
+    "Stable: rate control with a beta-blocker or diltiazem/verapamil (digoxin if HF/hypotension).",
+    "Rhythm control (drug/electrical cardioversion) for selected/recent-onset; consider early rhythm control within 12 months of diagnosis in higher-risk patients (EAST-AFNET 4); early cardioversion without prior anticoagulation or TOE only when AF has lasted under 24 hours (ESC 2024).",
+    "Anticoagulate by stroke risk, DOAC preferred: ESC 2024 uses CHA2DS2-VA (sex removed), anticoagulating at 2 or more and considering it at 1; ACC/AHA 2023 still uses CHA2DS2-VASc.",
+    "Identify/treat triggers: sepsis, thyroid, electrolytes, alcohol, ischaemia."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Atrial fibrillation: rapid ventricular rate, rhythm control and anticoagulation",
+  "protocolId": "atrial-fibrillation",
+  "protocolLineCount": 17,
+  "protocolLines": [
+   "Metoprolol: 2.5 to 5 mg IV bolus over 2 minutes, repeat up to 4 doses; oral metoprolol tartrate 25 to 100 mg twice daily. Avoid in decompensated HF, severe asthma, hypotension.",
+   "Esmolol: 500 mcg/kg IV over 1 minute, then 50 to 300 mcg/kg/min infusion. Short-acting; useful in critically ill or peri-operative patients.",
+   "Diltiazem: 0.25 mg/kg IV over 5 minutes, then 5 to 15 mg/h infusion; oral 60 mg three times daily up to 360 mg/day (modified release once daily). Only if LVEF above 40%. Hypotension.",
+   "Verapamil: 2.5 to 10 mg IV over 5 minutes; oral 40 mg twice daily up to 480 mg/day. Only if LVEF above 40%. Interacts with dabigatran and digoxin.",
+   "Digoxin: 0.5 mg IV bolus, total 0.75 to 1.5 mg over 24 hours in divided doses; oral maintenance 62.5 to 250 mcg once daily. Reduce in CKD and elderly. Slow onset; useful in HF and low BP.",
+   "Amiodarone: 300 mg IV in 250 mL 5% glucose over 30 to 60 minutes, then 900 to 1200 mg IV over 24 hours (central line preferred); oral 200 mg three times daily for about 4 weeks then 200 mg daily. Rate or rhythm control in HF or haemodynamic instability. Can cardiovert, so consider stroke risk. Thyroid, liver, lung toxicity long term."
+  ],
+  "refsDrug": [
+   "metoprolol",
+   "diltiazem",
+   "digoxin",
+   "apixaban"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "atrial_fib#management.treatment",
+   "atrial_fib#management",
+   "atrial_fib#management",
+   "atrial_fib#harrison.pitfall",
+   "atrial_fib#harrison.pitfall",
+   "atrial_fib#management.investigation",
+   "atrial_fib#harrison.pearl",
+   "atrial_fib#harrison.investigation"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "apixaban af",
+   "grounded": "Atrial fibrillation / arrhythmia"
+  }
+ },
+ {
+  "slug": "acromegaly",
+  "file": "06-acromegaly.json",
+  "question": "acromegaly first line and monitoring",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "acromegaly",
+    "name": "Acromegaly",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Acromegaly",
+  "protocolId": "acromegaly",
+  "protocolLineCount": 11,
+  "protocolLines": [
+   "Octreotide LAR (1st-line medical, specialist): 20 mg deep IM (gluteal) every 28 days, titrate to 10 to 30 mg (max 40 mg) q28d based on IGF-1/GH (monitor for gallstones and mild hyperglycaemia).",
+   "Lanreotide Autogel (1st-line medical, specialist): 90 mg deep SC every 28 days, titrate 60 to 120 mg q28d.",
+   "Pegvisomant (2nd-line / refractory): 10 to 30 mg SC daily (monitor IGF-1 ONLY, GH rises; check LFTs).",
+   "Cabergoline (adjunct for mild residual IGF-1 elevation): 0.5 to 1 mg PO twice weekly.",
+   "Child dose (gigantism): Transsphenoidal surgery + pediatric endocrinology-guided octreotide LAR/pegvisomant.",
+   "Kidney disease: No routine adjustment for octreotide/lanreotide/pegvisomant; monitor closely in dialysis."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 4,
+  "retrievedSections": [
+   "acromegaly#management",
+   "acromegaly#management",
+   "acromegaly#management",
+   "acromegaly#management"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "acromegaly monitoring",
+   "grounded": "Acromegaly"
+  }
+ },
+ {
+  "slug": "cap",
+  "file": "07-cap.json",
+  "question": "community pneumonia empiric antibiotics",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "CAP",
+    "name": "Community Acquired Pneumonia (non-severe)",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 21,
+    "drugRefs": [],
+    "aliases": "cap pneumonia"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "amoxicillin",
+     "label": "Amoxicillin",
+     "dose": "1 g",
+     "route": "Oral",
+     "freq": "every 8 hours",
+     "duration": "5 days",
+     "coverage": null,
+     "why": "Amoxicillin is first-line for outpatient CAP without comorbidity: it reliably covers Streptococcus pneumoniae, the dominant pathogen, with a narrow spectrum that limits collateral damage."
+    },
+    {
+     "drug": "azithromycin",
+     "label": "Azithromycin (if atypical features or comorbidity)",
+     "dose": "500 mg day 1, then 250 mg",
+     "route": "Oral",
+     "freq": "once daily",
+     "duration": "5 days total",
+     "coverage": null,
+     "why": "Added when atypical features (dry cough, extrapulmonary symptoms) or comorbidities are present, to cover Mycoplasma, Chlamydophila and Legionella, which amoxicillin does not cover."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Community-acquired pneumonia (adult)",
+  "protocolId": "community-acquired-pneumonia",
+  "protocolLineCount": 20,
+  "protocolLines": [
+   "Amoxicillin-clavulanate: 625 mg orally three times daily or 1 g twice daily; 1.2 g IV every 8 hours. ICMR preferred outpatient agent. Reduce dose if eGFR below 30 mL/min.",
+   "Cefuroxime / cefpodoxime: Cefuroxime 500 mg orally twice daily (1.5 g IV twice daily); cefpodoxime 200 mg orally twice daily. Outpatient alternatives.",
+   "Azithromycin: 500 mg orally or IV once daily. Atypical cover in combination; check QTc.",
+   "Clarithromycin: 500 mg orally twice daily. Alternative macrolide; drug interactions.",
+   "Doxycycline: 100 mg orally twice daily. Alternative to macrolide in combination; also covers scrub typhus and leptospirosis. Avoid in pregnancy.",
+   "Ceftriaxone: 2 g IV once daily (IDSA/ATS range 1 to 2 g daily). Ward and ICU backbone. Cefotaxime 2 g IV every 8 hours is an alternative."
+  ],
+  "refsDrug": [
+   "amoxicillin",
+   "azithromycin",
+   "doxycycline",
+   "levofloxacin"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 5,
+  "retrievedSections": [
+   "CAP#management.treatment",
+   "CAP#management.stewardship",
+   "CAP#management.stewardship",
+   "CAP#management.treatment",
+   "CAP#management.treatment"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "community pneumonia antibiotics",
+   "grounded": "Community Acquired Pneumonia (non-severe)"
+  }
+ },
+ {
+  "slug": "hyperkalaemia",
+  "file": "08-hyperkalaemia.json",
+  "question": "hyperkalaemia with ECG changes",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "hyperkalemia",
+    "name": "Hyperkalaemia",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.differential",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management"
+    ],
+    "knowledgeCount": 16,
+    "drugRefs": [],
+    "aliases": "hyperkalemia hyperkalaemia potassium"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "calcium gluconate 10%",
+     "label": "Membrane stabilisation (FIRST if ECG changes / K⁺ ≥6.5)",
+     "dose": "30 mL of 10% IV over 10 min; repeat if ECG changes persist (UKKA 2023)",
+     "route": "IV",
+     "freq": "repeat every 5–10 min until ECG normalises",
+     "duration": null,
+     "coverage": null,
+     "why": "Stabilises the myocardium; does NOT lower serum K⁺: give the shift/removal steps alongside."
+    },
+    {
+     "drug": "insulin (regular / soluble)",
+     "label": "Intracellular shift: insulin",
+     "dose": "10 units IV",
+     "route": "IV",
+     "freq": "once, with dextrose; recheck glucose and K⁺",
+     "duration": null,
+     "coverage": null,
+     "why": "Drives K⁺ into cells within 15–30 min. Always co-administer dextrose to prevent hypoglycaemia."
+    },
+    {
+     "drug": "dextrose 25%",
+     "label": "Dextrose cover for insulin",
+     "dose": "25 g IV (e.g. 100 mL of 25%)",
+     "route": "IV",
+     "freq": "with insulin; monitor glucose for several hours",
+     "duration": null,
+     "coverage": null,
+     "why": "Prevents insulin-induced hypoglycaemia. Omit only if glucose already markedly elevated."
+    },
+    {
+     "drug": "salbutamol",
+     "label": "Intracellular shift: nebulised salbutamol",
+     "dose": "10–20 mg nebulised",
+     "route": "nebulised",
+     "freq": "once, adjunct to insulin/dextrose",
+     "duration": null,
+     "coverage": null,
+     "why": "Additional intracellular shift; additive to insulin. Use with caution in ischaemic heart disease."
+    },
+    {
+     "drug": "sodium zirconium cyclosilicate / calcium resonium",
+     "label": "Potassium binder (removal)",
+     "dose": "per product (e.g. SZC 10 g PO TDS acutely)",
+     "route": "PO",
+     "freq": "as per agent",
+     "duration": null,
+     "coverage": null,
+     "why": "Removes K⁺ from the body (gut). Onset is slower than stabilise/shift measures."
+    }
+   ],
+   "steps": [
+    "ECG changes / K ≥6.5: IV CALCIUM gluconate to stabilise the myocardium FIRST.",
+    "Shift K intracellularly: IV insulin + dextrose, and nebulised salbutamol.",
+    "Remove K: stop K-raising drugs, give a potassium binder (sodium zirconium cyclosilicate acts within hours; patiromer is slower); loop diuretic if volume-replete.",
+    "Dialysis for refractory/severe hyperkalaemia or established renal failure.",
+    "Treat the cause (AKI, drugs: ACEi/ARB/K-sparing, acidosis, rhabdo); recheck K."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Hyperkalaemia: acute management (adult)",
+  "protocolId": "hyperkalaemia",
+  "protocolLineCount": 22,
+  "protocolLines": [
+   "Calcium gluconate 10%: 30 mL IV over 10 minutes. For ECG changes; repeat if changes persist. 10 mL contains 2.2 mmol calcium.",
+   "Calcium chloride 10%: 10 mL IV over 5 minutes (bolus in cardiac arrest). Preferred in arrest or peri-arrest; irritant, use a large or central vein.",
+   "Soluble insulin with glucose: 10 units soluble insulin IV with 25 g glucose over 5 to 15 minutes. Then 10% glucose 50 mL/h for 5 hours if pre-treatment glucose is below 126 mg/dL (7.0 mmol/L). Monitor glucose for 6 hours.",
+   "Salbutamol: 10 to 20 mg nebulised. Adjunct only; 10 mg in ischaemic heart disease.",
+   "Sodium zirconium cyclosilicate (SZC): 10 g orally three times daily for up to 72 hours. Maintenance 5 g once daily, titrated between 10 g daily and 5 g on alternate days. May cause oedema and hypokalaemia.",
+   "Patiromer: 8.4 g orally once daily. Maximum 25.2 g daily. Separate other oral drugs by 3 hours; can cause hypomagnesaemia and constipation."
+  ],
+  "refsDrug": [
+   "calcium gluconate 10%",
+   "insulin (regular / soluble)",
+   "dextrose 25%",
+   "salbutamol",
+   "sodium zirconium cyclosilicate / calcium resonium"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "hyperkalemia#harrison.pearl",
+   "hyperkalemia#harrison.pitfall",
+   "hyperkalemia#management.treatment",
+   "hyperkalemia#harrison.redFlag",
+   "hyperkalemia#management",
+   "hyperkalemia#management",
+   "hyperkalemia#harrison.pearl",
+   "hyperkalemia#harrison.redFlag"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "hyperkalaemia ecg changes",
+   "grounded": "Hyperkalaemia"
+  }
+ },
+ {
+  "slug": "status-epilepticus",
+  "file": "09-status-epilepticus.json",
+  "question": "status epilepticus first 30 minutes",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "name": "Status epilepticus",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management.investigation"
+    ],
+    "knowledgeCount": 25,
+    "drugRefs": [],
+    "aliases": "epilepticus convulsive fitting"
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Convulsive status epilepticus",
+  "protocolId": "status-epilepticus",
+  "protocolLineCount": 25,
+  "protocolLines": [
+   "Lorazepam: 0.1 mg/kg IV (max 4 mg per dose), may repeat once after 5 to 10 minutes. First line in hospital. Store refrigerated.",
+   "Midazolam (first line, no IV access): IM 10 mg if over 40 kg, 5 mg if 13 to 40 kg, single dose; buccal 10 mg in adults (children by age band). Level A equivalent to IV lorazepam (IM route).",
+   "Diazepam: IV 0.15 to 0.2 mg/kg (max 10 mg per dose), may repeat once; rectal 0.2 to 0.5 mg/kg (max 20 mg). Widely available alternative.",
+   "Levetiracetam: 60 mg/kg IV over 10 minutes (max 4500 mg), single dose. Second line. Adjust maintenance dose in renal impairment.",
+   "Fosphenytoin or phenytoin: Fosphenytoin 20 mg PE/kg IV (max 1500 mg PE) at up to 150 mg PE/min; phenytoin 20 mg/kg IV at no more than 50 mg/min (children 1 mg/kg/min). Cardiac monitoring: hypotension, arrhythmia. Phenytoin extravasation injury.",
+   "Sodium valproate: 40 mg/kg IV over 10 minutes (max 3000 mg), single dose. Avoid in liver or mitochondrial disease, under 2 years, pregnancy and women of childbearing potential."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "STATUS_EPILEPTICUS#management",
+   "STATUS_EPILEPTICUS#harrison.pearl",
+   "STATUS_EPILEPTICUS#harrison.redFlag",
+   "STATUS_EPILEPTICUS#harrison.pearl",
+   "STATUS_EPILEPTICUS#harrison.investigation",
+   "STATUS_EPILEPTICUS#harrison.pathophysiology",
+   "STATUS_EPILEPTICUS#harrison.pearl",
+   "STATUS_EPILEPTICUS#harrison.pearl"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "status epilepticus minutes",
+   "grounded": "Status epilepticus"
+  }
+ },
+ {
+  "slug": "eclampsia",
+  "file": "10-eclampsia.json",
+  "question": "eclampsia magnesium",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "eclampsia",
+    "name": "Eclampsia",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management"
+    ],
+    "knowledgeCount": 21,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Pre-eclampsia, severe hypertension in pregnancy and eclampsia (India, FOGSI)",
+  "protocolId": "pre-eclampsia-eclampsia-india",
+  "protocolLineCount": 23,
+  "protocolLines": [
+   "Magnesium sulphate (Pritchard): Loading 4 g IV (20% solution, 1 g/min) plus 5 g deep IM (50%) into each buttock; maintenance 5 g IM into alternate buttocks 4-hourly. Maintenance only if knee jerks present, RR 16/min or more, urine 30 mL/h or more (above 100 mL in 4 hours). Continue 24 hours after delivery or last fit.",
+   "Magnesium sulphate (Zuspan): 4 g IV loading, then 1 g/h IV infusion. 5 g in 500 mL RL at 100 mL/h by pump.",
+   "Calcium gluconate 10%: 10 mL slow IV over 10 minutes. Magnesium toxicity; keep at the bedside during magnesium therapy; ECG monitoring.",
+   "Nifedipine: Severe: 10 to 30 mg orally, repeat in 30 to 45 minutes, maximum 120 mg. Maintenance: slow-release 20 to 120 mg/day in 2 to 3 doses. Swallow whole; never sublingual, bitten or crushed.",
+   "Labetalol: Severe: 10 to 20 mg IV, then 20 to 80 mg every 20 to 30 minutes, maximum 300 mg (or 1 to 2 mg/min infusion). Maintenance: 200 to 1200 mg/day orally in 2 doses. Avoid in asthma, heart failure, bradycardia. Diabetes: caution (FOGSI lists it as a contraindication; NICE and AHA/ACC do not).",
+   "Hydralazine: 5 mg IV or IM, then 5 to 10 mg every 20 to 40 minutes; infusion 0.5 to 10 mg/h. Switch drug if no response after 20 mg IV or 30 mg IM."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "eclampsia#harrison.pitfall",
+   "eclampsia#harrison.pathophysiology",
+   "eclampsia#harrison.investigation",
+   "eclampsia#harrison.investigation",
+   "eclampsia#harrison.pearl",
+   "eclampsia#harrison.pearl",
+   "eclampsia#harrison.pitfall",
+   "eclampsia#harrison.pitfall"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "eclampsia magnesium",
+   "grounded": "Eclampsia"
+  }
+ },
+ {
+  "slug": "septic-shock",
+  "file": "11-septic-shock.json",
+  "question": "septic shock first hour",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "SEPTIC_SHOCK",
+    "name": "Septic Shock",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": "vasopressor septic"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "piperacillin-tazobactam or meropenem",
+     "label": "Piperacillin-tazobactam or Meropenem (broader if prior resistant organisms/healthcare exposure)",
+     "dose": "Pip-tazo 4.5 g IV q6-8h or Meropenem 1-2 g IV q8h",
+     "route": "IV",
+     "freq": "as above (extended infusion preferred)",
+     "duration": "Per source, reassessed at 48-72h",
+     "coverage": null,
+     "why": "Maximal reasonable empiric gram-negative and anaerobic coverage is warranted given the mortality risk of inadequate initial coverage in septic shock."
+    },
+    {
+     "drug": "vancomycin or linezolid",
+     "label": "Vancomycin or Linezolid",
+     "dose": "Vancomycin 15-20 mg/kg IV q8-12h (trough-guided)",
+     "route": "IV",
+     "freq": "as above",
+     "duration": "Per source, reassessed at 48-72h",
+     "coverage": null,
+     "why": "Empiric gram-positive/MRSA coverage is added given the severity of illness and the consequences of missing a resistant gram-positive organism."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Sepsis and septic shock: initial management",
+  "protocolId": "sepsis-septic-shock",
+  "protocolLineCount": 20,
+  "protocolLines": [
+   "Balanced crystalloid (Ringer lactate): At least 30 mL/kg IV within the first 3 hours for hypotension or lactate 4 mmol/L or more. Give in boluses of 250 to 500 mL with reassessment after each. BMI above 30: use adjusted or ideal body weight.",
+   "Noradrenaline (norepinephrine): Start 0.05 to 0.1 mcg/kg/min IV, titrate to MAP 65 mmHg. First-line vasopressor.",
+   "Vasopressin: 0.03 units/min IV fixed rate. Add when noradrenaline is 0.25 to 0.5 mcg/kg/min.",
+   "Hydrocortisone: 50 mg IV every 6 hours (200 mg/day). Septic shock with ongoing vasopressor need of 0.25 mcg/kg/min or more for 4 hours.",
+   "Dobutamine: 2.5 to 20 mcg/kg/min IV. Myocardial dysfunction with persistent hypoperfusion.",
+   "Sepsis: life-threatening organ dysfunction caused by a dysregulated host response to infection (acute SOFA score rise of 2 or more points)."
+  ],
+  "refsDrug": [
+   "piperacillin-tazobactam or meropenem",
+   "vancomycin or linezolid",
+   "add antifungal"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "SEPTIC_SHOCK#management.stewardship",
+   "SEPTIC_SHOCK#management.treatment",
+   "SEPTIC_SHOCK#harrison.pathophysiology",
+   "SEPTIC_SHOCK#harrison.pitfall",
+   "SEPTIC_SHOCK#harrison.pearl",
+   "SEPTIC_SHOCK#harrison.redFlag",
+   "SEPTIC_SHOCK#management.stewardship",
+   "SEPTIC_SHOCK#management.treatment"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "septic shock hour",
+   "grounded": "Septic Shock"
+  }
+ },
+ {
+  "slug": "uti-pregnancy",
+  "file": "12-uti-pregnancy.json",
+  "question": "uncomplicated UTI in a pregnant woman",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "urinary_tract_infections_cystitis_prostati",
+    "name": "Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management.investigation"
+    ],
+    "knowledgeCount": 23,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Urinary tract infection (adult): cystitis, pyelonephritis, complicated and catheter UTI",
+  "protocolId": "urinary-tract-infection",
+  "protocolLineCount": 15,
+  "protocolLines": [
+   "Nitrofurantoin: 100 mg orally twice daily for 5 days (macrocrystal or modified-release). Cystitis only. Avoid at low eGFR and near term in pregnancy.",
+   "Fosfomycin trometamol: 3 g orally as a single dose. Cystitis only.",
+   "Co-trimoxazole (trimethoprim-sulfamethoxazole): 160/800 mg orally twice daily: 3 days for cystitis, 7 days for complicated UTI. Only if susceptible. Monitor potassium and creatinine.",
+   "Ceftriaxone: 1 to 2 g IV once daily. Complicated UTI without ESBL risk.",
+   "Piperacillin-tazobactam: 4.5 g IV every 6 to 8 hours. ICMR first line for pyelonephritis; reduce in renal impairment.",
+   "Ertapenem: 1 g IV once daily. ESBL risk without septic shock; no Pseudomonas or Acinetobacter cover."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "uti pregnant",
+   "grounded": "Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis"
+  }
+ }
+]

@@ -1,0 +1,394 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "COPD_EXACERBATION",
+    "name": "Acute COPD Exacerbation",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "An exacerbation is defined clinically as an episodic acute worsening of respiratory symptoms (increased dyspnea, cough, and/or a change in sputum volume and character), usually evolving over fewer than 14 days; it may or may not be accompanied by fever, myalgias, or sore throat (p.2301).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "COPD exacerbation is a clinical diagnosis; no single test confirms it, and measurement of pulmonary function (unlike in asthma) has not been shown to aid diagnosis or management of a COPD exacerbation (p.2301).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "The strongest single predictor of future exacerbations is a history of a previous exacerbation, and the single greatest risk factor for hospitalization is a history of a previous hospitalization (p.2301).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "The cardinal symptoms of a bacterial exacerbation are increased cough with increased sputum production, sputum purulence, and increased dyspnea relative to baseline; nontypeable H. influenzae exacerbations typically show only low-grade fever and no infiltrate on chest x-ray (p.1305-1307).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Exacerbation frequency rises as airflow obstruction worsens: patients with severe obstruction (FEV1 <50% predicted) average 1-3 episodes per year, though some severely obstructed patients are not frequent exacerbators (p.2301).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A target oxygen saturation of 88-92% is used; in patients with acute or chronic hypercarbia, supplemental O2 does not reduce minute ventilation but may modestly raise arterial PCO2 by altering ventilation-perfusion relationships - this should not deter giving the oxygen needed to correct hypoxemia (p.2302).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.redFlag",
+      "text": "Respiratory acidosis with hypercarbia (PCO2 >45 mmHg, pH <=7.35) - an indication for noninvasive positive-pressure ventilation, which reduces mortality, need for intubation, complications, and length of stay (p.2302).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.redFlag",
+      "text": "Severe respiratory distress, severe hypercarbia and/or acidosis despite noninvasive ventilation, markedly impaired mental status, respiratory arrest, or hemodynamic instability - indications for invasive mechanical ventilation via endotracheal tube (p.2302).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Arterial blood gas in patients with advanced COPD, a history of hypercarbia, altered mental status (confusion, sleepiness), or significant distress; hypercarbia is defined as PCO2 >45 mmHg and carries treatment implications (p.2301).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Chest x-ray or chest CT in patients with severe underlying COPD, moderate-to-severe distress, or focal examination findings (p.2301).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "C-reactive protein, as part of emerging expert-consensus objective criteria (combining dyspnea, vital signs, CRP, and arterial blood gases) to diagnose and stage exacerbation severity, mainly of use in the emergency department (p.2301-2302).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (empiric) for Acute COPD Exacerbation: amoxicillin-clavulanate: 875/125 mg Oral every 12 hours for 5 days — Covers the three classic bacterial triggers (H. influenzae, S. pneumoniae, M. catarrhalis) when antibiotics are indicated by Anthonisen criteria, particularly sputum purulence.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Acute COPD Exacerbation: doxycycline: 100 mg Oral every 12 hours for 5 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Acute COPD Exacerbation: levofloxacin: 750 mg Oral/IV once daily for 5 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "Stewardship principles for Acute COPD Exacerbation: Antibiotics should be reserved for exacerbations meeting Anthonisen criteria (especially with purulent sputum), not given reflexively for every COPD exacerbation: many are viral or non-infectious (e.g., environmental triggers). Systemic corticosteroids and bronchodilator optimization are the primary evidence-based interventions and should not be overlooked in favor of antibiotics alone. Reserve antipseudomonal agents for patients with specific risk factors (severe airflow obstruction, frequent exacerbations, prior Pseudomonas isolation, recent hospitalization) rather than using broad-spectrum agents by default.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "De-escalation for Acute COPD Exacerbation: Not typically needed given short empiric courses; if sputum culture (when obtained) identifies a resistant organism and the patient is not responding, adjust accordingly.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD Drug Index / protocol",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "copd aecopd"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "COPD_EXACERBATION#harrison.pearl#5",
+    "diseaseId": "COPD_EXACERBATION",
+    "section": "harrison.pearl",
+    "text": "Exacerbation frequency rises as airflow obstruction worsens: patients with severe obstruction (FEV1 <50% predicted) average 1-3 episodes per year, though some severely obstructed patients are not frequent exacerbators (p.2301).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+    },
+    "score": 37.073
+   },
+   {
+    "chunkId": "COPD_EXACERBATION#harrison.pearl#2",
+    "diseaseId": "COPD_EXACERBATION",
+    "section": "harrison.pearl",
+    "text": "COPD exacerbation is a clinical diagnosis; no single test confirms it, and measurement of pulmonary function (unlike in asthma) has not been shown to aid diagnosis or management of a COPD exacerbation (p.2301).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e p.1305-1308, p.1534-1535, p.1756, p.2301-2302"
+    },
+    "score": 36.11
+   },
+   {
+    "chunkId": "COPD_EXACERBATION#management.stewardship#1",
+    "diseaseId": "COPD_EXACERBATION",
+    "section": "management.stewardship",
+    "text": "Stewardship principles for Acute COPD Exacerbation: Antibiotics should be reserved for exacerbations meeting Anthonisen criteria (especially with purulent sputum), not given reflexively for every COPD exacerbation: many are viral or non-infectious (e.g., environmental triggers). Systemic corticosteroids and bronchodilator optimization are the primary evidence-based interventions and should not be overlooked in favor of antibiotics alone. Reserve antipseudomonal agents for patients with specific risk factors (severe airflow obstruction, frequent exacerbations, prior Pseudomonas isolation, recent hospitalization) rather than using broad-spectrum agents by default.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 31.131
+   },
+   {
+    "chunkId": "COPD_EXACERBATION#management.stewardship#2",
+    "diseaseId": "COPD_EXACERBATION",
+    "section": "management.stewardship",
+    "text": "De-escalation for Acute COPD Exacerbation: Not typically needed given short empiric courses; if sputum culture (when obtained) identifies a resistant organism and the patient is not responding, adjust accordingly.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 26.353
+   },
+   {
+    "chunkId": "COPD_EXACERBATION#management.treatment#1",
+    "diseaseId": "COPD_EXACERBATION",
+    "section": "management.treatment",
+    "text": "Treatment (empiric) for Acute COPD Exacerbation: amoxicillin-clavulanate: 875/125 mg Oral every 12 hours for 5 days — Covers the three classic bacterial triggers (H. influenzae, S. pneumoniae, M. catarrhalis) when antibiotics are indicated by Anthonisen criteria, particularly sputum purulence.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 26.353
+   }
+  ],
+  "treatment": {
+   "diseaseId": "COPD_EXACERBATION",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "empiric",
+    "source": null,
+    "regimenLabel": null,
+    "steps": null,
+    "drugRefs": [
+     "amoxicillin-clavulanate"
+    ],
+    "dosing": [
+     {
+      "drug": "amoxicillin-clavulanate",
+      "label": "Amoxicillin-clavulanate",
+      "dose": "875/125 mg",
+      "route": "Oral",
+      "freq": "every 12 hours",
+      "duration": "5 days",
+      "coverage": null,
+      "why": "Covers the three classic bacterial triggers (H. influenzae, S. pneumoniae, M. catarrhalis) when antibiotics are indicated by Anthonisen criteria, particularly sputum purulence."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "doxycycline"
+     ],
+     "dosing": [
+      {
+       "drug": "doxycycline",
+       "label": "Doxycycline",
+       "dose": "100 mg",
+       "route": "Oral",
+       "freq": "every 12 hours",
+       "duration": "5 days",
+       "coverage": "Reasonable alternative covering the same core pathogens.",
+       "why": null
+      }
+     ]
+    },
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "levofloxacin"
+     ],
+     "dosing": [
+      {
+       "drug": "levofloxacin",
+       "label": "Levofloxacin (severe exacerbation, frequent exacerbator, or Pseudomonas risk)",
+       "dose": "750 mg",
+       "route": "Oral/IV",
+       "freq": "once daily",
+       "duration": "5 days",
+       "coverage": "Broader option including Pseudomonas coverage for patients with severe COPD, recent hospitalization, or known prior Pseudomonas isolation.",
+       "why": null
+      }
+     ]
+    }
+   ],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "amoxicillin-clavulanate",
+    "doxycycline",
+    "levofloxacin"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": [
+    {
+     "coverageMatrix": {
+      "organisms": [
+       "H. influenzae",
+       "S. pneumoniae",
+       "M. catarrhalis",
+       "Pseudomonas (if risk factors)"
+      ],
+      "drugs": [
+       "Amoxicillin-clavulanate",
+       "Levofloxacin"
+      ],
+      "grid": [
+       [
+        "✔",
+        "✔"
+       ],
+       [
+        "✔",
+        "✔"
+       ],
+       [
+        "✔",
+        "✔"
+       ],
+       [
+        "✘",
+        "✔"
+       ]
+      ],
+      "completeness": "Amoxicillin-clavulanate covers the core bacterial triggers in typical exacerbations.",
+      "gaps": [
+       "Pseudomonas not covered by first-line: reserve levofloxacin or other antipseudomonal options for patients with specific risk factors."
+      ]
+     },
+     "deescalation": "Not typically needed given short empiric courses; if sputum culture (when obtained) identifies a resistant organism and the patient is not responding, adjust accordingly.",
+     "regimens": [
+      {
+       "label": "First-line",
+       "drugs": [
+        {
+         "drug": "Amoxicillin-clavulanate",
+         "dose": "875/125 mg",
+         "route": "Oral",
+         "frequency": "every 12 hours",
+         "duration": "5 days",
+         "why": "Covers the three classic bacterial triggers (H. influenzae, S. pneumoniae, M. catarrhalis) when antibiotics are indicated by Anthonisen criteria, particularly sputum purulence."
+        }
+       ]
+      },
+      {
+       "label": "Alternative",
+       "drugs": [
+        {
+         "drug": "Doxycycline",
+         "dose": "100 mg",
+         "route": "Oral",
+         "frequency": "every 12 hours",
+         "duration": "5 days",
+         "coverage": "Reasonable alternative covering the same core pathogens."
+        },
+        {
+         "drug": "Levofloxacin (severe exacerbation, frequent exacerbator, or Pseudomonas risk)",
+         "dose": "750 mg",
+         "route": "Oral/IV",
+         "frequency": "once daily",
+         "duration": "5 days",
+         "coverage": "Broader option including Pseudomonas coverage for patients with severe COPD, recent hospitalization, or known prior Pseudomonas isolation."
+        }
+       ]
+      }
+     ],
+     "toxicityFactors": [
+      "hypoxia",
+      "tachypnea",
+      "alteredSensorium"
+     ],
+     "framework": [
+      "Antibiotics should be reserved for exacerbations meeting Anthonisen criteria (especially with purulent sputum), not given reflexively for every COPD exacerbation: many are viral or non-infectious (e.g., environmental triggers).",
+      "Systemic corticosteroids and bronchodilator optimization are the primary evidence-based interventions and should not be overlooked in favor of antibiotics alone.",
+      "Reserve antipseudomonal agents for patients with specific risk factors (severe airflow obstruction, frequent exacerbations, prior Pseudomonas isolation, recent hospitalization) rather than using broad-spectrum agents by default."
+     ]
+    }
+   ]
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "copd exacerbation lama laba eosinophils next",
+   "grounded": "Acute COPD Exacerbation"
+  },
+  "question": "A 65-year-old with COPD has a second exacerbation this year on LAMA/LABA, eosinophils 350. What next?",
+  "protocol": {
+   "id": "copd-stable-management",
+   "title": "COPD stable management (GOLD ABE)",
+   "summary": "Confirm COPD with post-bronchodilator FEV1/FVC below 0.7, classify into GOLD group A, B or E, start a bronchodilator (A) or LABA+LAMA (B and E), add ICS only for exacerbations with blood eosinophils of 100 cells/microL or more (initially if 300 or more), and give smoking cessation, vaccination and pulmonary rehabilitation to all."
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

@@ -1,0 +1,293 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "croup",
+    "name": "Croup (laryngotracheobronchitis)",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "A common viral illness of young children, typically 6 months to 3 years, most often caused by parainfluenza viruses, producing upper airway obstruction at the subglottis.",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Characterised by a barking (seal-like) cough, inspiratory stridor, and hoarseness, usually preceded by coryza and worse at night.",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Diagnosis is clinical; a frontal neck radiograph may show subglottic narrowing (the steeple sign) but is not required.",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Corticosteroids are the mainstay and benefit essentially all severities, reducing symptoms and the need for further intervention.",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Nebulised adrenaline (epinephrine) provides rapid, temporary relief in moderate to severe cases and mandates a period of observation for rebound.",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Keeping the child calm and comfortable is important, as agitation and crying worsen airway obstruction.",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Stridor at rest, marked recession, or hypoxaemia indicates significant obstruction requiring active treatment.",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Consider alternative diagnoses when the presentation is atypical: sudden toxic appearance suggests epiglottitis or bacterial tracheitis, and drooling with dysphagia is a warning sign.",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Clinical severity assessment (e.g. presence of stridor at rest and recession)",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Pulse oximetry",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Anteroposterior neck radiograph only if diagnosis is uncertain (steeple sign)",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Avoid interventions that distress the child until the airway is secured in severe cases",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Give a corticosteroid such as dexamethasone (or prednisolone) to essentially all children regardless of severity, as the mainstay reducing symptoms and need for further intervention",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Administer nebulised adrenaline (epinephrine) for moderate to severe disease to achieve rapid temporary relief, followed by a period of observation for rebound",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Keep the child calm and comfortable, minimising distress since agitation and crying worsen airway obstruction",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Provide supportive care with supplemental oxygen for hypoxaemia and attention to hydration",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "In severe or impending airway obstruction, summon senior anaesthetic and ENT support and secure the airway, with intubation reserved for the rare refractory case",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Give safety-netting and discharge advice and observe adequately after nebulised adrenaline before discharge",
+      "source": {
+       "ref": "Nelson Textbook of Pediatrics",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Nelson Textbook of Pediatrics"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "croup#management#1",
+    "diseaseId": "croup",
+    "section": "management",
+    "text": "Give a corticosteroid such as dexamethasone (or prednisolone) to essentially all children regardless of severity, as the mainstay reducing symptoms and need for further intervention",
+    "source": {
+     "ref": "Nelson Textbook of Pediatrics",
+     "page": null
+    },
+    "score": 35.604
+   },
+   {
+    "chunkId": "croup#management#2",
+    "diseaseId": "croup",
+    "section": "management",
+    "text": "Administer nebulised adrenaline (epinephrine) for moderate to severe disease to achieve rapid temporary relief, followed by a period of observation for rebound",
+    "source": {
+     "ref": "Nelson Textbook of Pediatrics",
+     "page": null
+    },
+    "score": 18.814
+   },
+   {
+    "chunkId": "croup#management#3",
+    "diseaseId": "croup",
+    "section": "management",
+    "text": "Keep the child calm and comfortable, minimising distress since agitation and crying worsen airway obstruction",
+    "source": {
+     "ref": "Nelson Textbook of Pediatrics",
+     "page": null
+    },
+    "score": 18.814
+   },
+   {
+    "chunkId": "croup#management#4",
+    "diseaseId": "croup",
+    "section": "management",
+    "text": "Provide supportive care with supplemental oxygen for hypoxaemia and attention to hydration",
+    "source": {
+     "ref": "Nelson Textbook of Pediatrics",
+     "page": null
+    },
+    "score": 18.814
+   },
+   {
+    "chunkId": "croup#management#5",
+    "diseaseId": "croup",
+    "section": "management",
+    "text": "In severe or impending airway obstruction, summon senior anaesthetic and ENT support and secure the airway, with intubation reserved for the rare refractory case",
+    "source": {
+     "ref": "Nelson Textbook of Pediatrics",
+     "page": null
+    },
+    "score": 18.814
+   },
+   {
+    "chunkId": "croup#management#6",
+    "diseaseId": "croup",
+    "section": "management",
+    "text": "Give safety-netting and discharge advice and observe adequately after nebulised adrenaline before discharge",
+    "source": {
+     "ref": "Nelson Textbook of Pediatrics",
+     "page": null
+    },
+    "score": 18.814
+   },
+   {
+    "chunkId": "croup#harrison.pitfall#4",
+    "diseaseId": "croup",
+    "section": "harrison.pitfall",
+    "text": "Failing to recognise epiglottitis or bacterial tracheitis presenting with a croup-like picture",
+    "source": {
+     "ref": "Nelson Textbook of Pediatrics",
+     "page": null
+    },
+    "score": 17.254
+   },
+   {
+    "chunkId": "croup#harrison.investigation#1",
+    "diseaseId": "croup",
+    "section": "harrison.investigation",
+    "text": "Clinical severity assessment (e.g. presence of stridor at rest and recession)",
+    "source": {
+     "ref": "Nelson Textbook of Pediatrics",
+     "page": null
+    },
+    "score": 10.191
+   }
+  ],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "croup dexamethasone",
+   "grounded": "Croup (laryngotracheobronchitis)"
+  },
+  "question": "croup in a 2 year old, dexamethasone dose",
+  "protocol": {
+   "id": "croup",
+   "title": "Croup (laryngotracheobronchitis)",
+   "summary": "Viral upper airway swelling, usually between 6 months and 6 years, with barking cough, hoarseness and stridor. Keep the child calm. If stridor is present give one oral steroid: dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg. Severe croup needs nebulised adrenaline plus dexamethasone 0.6 mg/kg (maximum 12 mg) and senior airway help (RCH Melbourne 2024).",
+   "lines": [
+    "Dexamethasone (mild with stridor, or moderate): 0.15 mg/kg orally",
+    "Prednisolone (alternative to dexamethasone): 1 mg/kg orally",
+    "Dexamethasone (severe or life-threatening): 0.6 mg/kg, maximum 12 mg. By mouth, IM or IV in severe croup; IM or IV if life-threatening.",
+    "Nebulised adrenaline (severe or life-threatening): 5 mL of 1:1000 by nebuliser. UK (BNFC): 0.4 mL/kg of 1:1000, maximum 5 mL. Can be repeated until senior airway help arrives. Observe for at least 3 hours after the last dose.",
+    "Life-threatening: also give 100% oxygen at 15 L/min by non-rebreather mask and prepare for intubation by an experienced clinician.",
+    "Mild with stridor, or with risk factors such as young age or poor access to urgent review: consider oral dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg.",
+    "Moderate: oral dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg. Consider nebulised adrenaline if symptoms persist or worsen.",
+    "Severe: nebulised adrenaline 5 mL of 1:1000 plus dexamethasone 0.6 mg/kg (maximum 12 mg) by mouth, IM or IV.",
+    "Life-threatening: nebulised adrenaline 5 mL of 1:1000, repeated until senior airway help arrives, plus dexamethasone 0.6 mg/kg (maximum 12 mg) IM or IV.",
+    "Send home when there is no stridor at rest and at least 3 hours have passed since any nebulised adrenaline."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

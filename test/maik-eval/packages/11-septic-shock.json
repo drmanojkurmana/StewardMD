@@ -1,0 +1,463 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "SEPTIC_SHOCK",
+    "name": "Septic Shock",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Septic shock under Sepsis-3 is a subset of sepsis with profound circulatory, cellular, and metabolic derangements that carry a higher mortality than sepsis alone; sepsis itself is life-threatening organ dysfunction from a dysregulated host response to infection (p.2316).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Sepsis-3 abandoned the older SIRS criteria (used by Sepsis-1/2) because of poor specificity for distinguishing infection from other inflammatory states, and eliminated the term 'severe sepsis' (p.2316).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Sepsis is operationalized as an acute rise of at least 2 points in the SOFA score from baseline in a patient with suspected or confirmed infection (p.2320).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "qSOFA (respiratory rate >=22/min, altered mentation with GCS <15, systolic BP <=100 mmHg) is a rapid bedside screen; a score >=2 is more specific but less sensitive than SIRS and flags patients at higher risk of death, ICU admission, and longer stay (p.2313, p.2320).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Sepsis presentation can be nonspecific (fever, tachycardia, lethargy, myalgias) with or without localizing findings; there is no single gold-standard diagnostic test, so the diagnosis integrates clinical, laboratory, microbiologic, and imaging data (p.2320).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Approximately 88% of sepsis cases are community onset (detected within 48 h of admission); hospital-onset sepsis (after 48 h) tends to involve more comorbidities, intraabdominal infection, and Enterococcus/Candida/Pseudomonas, with higher ICU admission and mortality (p.2316-2317).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Among culture-positive community-onset sepsis, the most common primary sites are urinary tract (~49%), respiratory tract (~33%), intraabdominal (~14%), and skin/soft tissue (~10%) (p.2316).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "About 53% of US sepsis cases are bacterial culture positive with a roughly even gram-positive / gram-negative split; common gram-positives are S. aureus, Streptococcus, and Enterococcus, and common gram-negatives are E. coli, Klebsiella, and P. aeruginosa (p.2316).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Complete blood count with differential, basic metabolic panel, and liver function tests to assess end-organ dysfunction (p.2320)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Coagulation panel (PT/PTT/INR, platelets) to detect sepsis-induced coagulopathy/DIC (p.2320, p.2356)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Cultures of blood and other potentially infected sites (urine, sputum, wound) ideally before antimicrobials, plus point-of-care pathogen testing when available (p.2320)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Urinalysis and urine sediment to evaluate for pyuria/urinary source (p.2356, p.2320)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Cardiac enzymes/troponin to detect a primary or contributory cardiac process (p.2356)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Venous or arterial blood gas (arterial if hypoxemia present) to quantify acidosis (p.2356)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Focused imaging (chest x-ray, CT, or ultrasound) of suspected sites; point-of-care ultrasound (POCUS, e.g. RUSH/ACES protocols) helps classify undifferentiated and mixed shock (p.2356)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "SOFA score components for severity (GCS, MAP/vasopressor use, PaO2/FiO2, bilirubin, creatinine, platelets) (p.2317)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (empiric) for Septic Shock: piperacillin-tazobactam or meropenem: Pip-tazo 4.5 g IV q6-8h or Meropenem 1-2 g IV q8h IV as above (extended infusion preferred) for Per source, reassessed at 48-72h — Maximal reasonable empiric gram-negative and anaerobic coverage is warranted given the mortality risk of inadequate initial coverage in septic shock.; vancomycin or linezolid: Vancomycin 15-20 mg/kg IV q8-12h (trough-guided) IV as above for Per source, reassessed at 48-72h — Empiric gram-positive/MRSA coverage is added given the severity of illness and the consequences of missing a resistant gram-positive organism.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Septic Shock: add antifungal: Per agent and renal function IV Per agent for Per culture results",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "Stewardship principles for Septic Shock: Broad empiric coverage is justified in septic shock specifically because of the mortality cost of delay, but this must be paired with mandatory reassessment and de-escalation at 48-72 hours once cultures return. Do not continue maximal broad-spectrum therapy beyond what culture data supports: septic shock survivors are at high risk of unnecessarily prolonged broad-spectrum exposure if this step is skipped. Source control (drainage of abscess, removal of infected line/device, debridement) is as important as antibiotics and must be pursued in parallel, not after stabilization.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "De-escalation for Septic Shock: Mandatory reassessment at 48-72 hours: narrow to source/organism-directed therapy, discontinue empiric antifungal or vancomycin if not supported by cultures, and target the shortest effective duration once source control is achieved.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD Drug Index / protocol",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "vasopressor septic"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "SEPTIC_SHOCK#management.stewardship#1",
+    "diseaseId": "SEPTIC_SHOCK",
+    "section": "management.stewardship",
+    "text": "Stewardship principles for Septic Shock: Broad empiric coverage is justified in septic shock specifically because of the mortality cost of delay, but this must be paired with mandatory reassessment and de-escalation at 48-72 hours once cultures return. Do not continue maximal broad-spectrum therapy beyond what culture data supports: septic shock survivors are at high risk of unnecessarily prolonged broad-spectrum exposure if this step is skipped. Source control (drainage of abscess, removal of infected line/device, debridement) is as important as antibiotics and must be pursued in parallel, not after stabilization.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 27.889
+   },
+   {
+    "chunkId": "SEPTIC_SHOCK#management.treatment#1",
+    "diseaseId": "SEPTIC_SHOCK",
+    "section": "management.treatment",
+    "text": "Treatment (empiric) for Septic Shock: piperacillin-tazobactam or meropenem: Pip-tazo 4.5 g IV q6-8h or Meropenem 1-2 g IV q8h IV as above (extended infusion preferred) for Per source, reassessed at 48-72h — Maximal reasonable empiric gram-negative and anaerobic coverage is warranted given the mortality risk of inadequate initial coverage in septic shock.; vancomycin or linezolid: Vancomycin 15-20 mg/kg IV q8-12h (trough-guided) IV as above for Per source, reassessed at 48-72h — Empiric gram-positive/MRSA coverage is added given the severity of illness and the consequences of missing a resistant gram-positive organism.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 25.061
+   },
+   {
+    "chunkId": "SEPTIC_SHOCK#harrison.pathophysiology#1",
+    "diseaseId": "SEPTIC_SHOCK",
+    "section": "harrison.pathophysiology",
+    "text": "Septic shock is the most common form of distributive shock, in which the primary hemodynamic derangement is a fall in systemic vascular resistance (vasoplegia) rather than a primary loss of preload or pump function. The vasodilatory profile is distinctive: SVR is reduced, cardiac output is typically increased as a compensatory response, and both central venous pressure (CVP) and pulmonary capillary wedge pressure (PCWP) tend to be low (p.2353-2354). Arterial and venous vasodilation is mediated in part by excess nitric oxide; vasopressin deficiency may also contribute to refractory hypotension. The dysregulated host response begins when pathogen-associated molecular patterns (PAMPs, e.g. LPS, microbial nucleic acids) and damage-associated molecular patterns (DAMPs, e.g. histones, HMGB1, mitochondrial DNA, ATP) are sensed by pattern-recognition receptors (TLRs, CLRs, RAGE, RIG-I, NOD receptors) on neutrophils, monocytes/macrophages, and parenchymal cells, triggering proinflammatory cytokine/chemokine release and upregulation of endothelial adhesion molecules. Activated neutrophils release reactive oxygen species and neutrophil extracellular traps (NETs); endothelial activation/injury, glycocalyx degradation, and loss of VE-cadherin tight junctions cause capillary leak, interstitial edema, and increased oxygen-diffusion distance. A prothrombotic state arises from tissue-factor-driven coagulation, platelet/vWF microthrombi, complement activation (C3a, C5a, C5b-9 membrane attack complex), reduced anticoagulants (antithrombin, tissue factor pathway inhibitor, activated protein C), and impaired fibrinolysis (elevated PAI-1); consumption of clotting factors and platelets can then produce hemorrhage. The net effect is hypotension (from vasodilation, myocardial depression, and hypovolemia), microcirculatory dysfunction, and mitochondrial/metabolic failure, so that oxygen delivery, uptake, and utilization are all impaired and cellular injury occurs even when bulk oxygen delivery appears adequate (p.2317-2320). Sepsis-induced cardiomyopathy can add a cardiogenic component, producing mixed shock (p.2355).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+    },
+    "score": 24.905
+   },
+   {
+    "chunkId": "SEPTIC_SHOCK#harrison.pitfall#2",
+    "diseaseId": "SEPTIC_SHOCK",
+    "section": "harrison.pitfall",
+    "text": "Treating shock as a single entity: distributive (septic) shock has low SVR with high cardiac output and low filling pressures, the opposite hemodynamic profile of cardiogenic and hypovolemic shock, so misclassification leads to wrong resuscitation (p.2353-2354).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+    },
+    "score": 24.905
+   },
+   {
+    "chunkId": "SEPTIC_SHOCK#harrison.pearl#1",
+    "diseaseId": "SEPTIC_SHOCK",
+    "section": "harrison.pearl",
+    "text": "Septic shock under Sepsis-3 is a subset of sepsis with profound circulatory, cellular, and metabolic derangements that carry a higher mortality than sepsis alone; sepsis itself is life-threatening organ dysfunction from a dysregulated host response to infection (p.2316).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+    },
+    "score": 21.231
+   },
+   {
+    "chunkId": "SEPTIC_SHOCK#harrison.redFlag#1",
+    "diseaseId": "SEPTIC_SHOCK",
+    "section": "harrison.redFlag",
+    "text": "Persistent hypotension requiring vasopressors to keep MAP >65 mmHg plus lactate >2 mmol/L despite adequate fluid resuscitation defines septic shock and marks the highest-mortality end of the spectrum (p.2320, p.2354)",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e: Ch.315 Sepsis and Septic Shock p.2316-2321; Ch.314 Approach to the Patient with Shock p.2353-2358"
+    },
+    "score": 21.231
+   },
+   {
+    "chunkId": "SEPTIC_SHOCK#management.stewardship#2",
+    "diseaseId": "SEPTIC_SHOCK",
+    "section": "management.stewardship",
+    "text": "De-escalation for Septic Shock: Mandatory reassessment at 48-72 hours: narrow to source/organism-directed therapy, discontinue empiric antifungal or vancomycin if not supported by cultures, and target the shortest effective duration once source control is achieved.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 21.231
+   },
+   {
+    "chunkId": "SEPTIC_SHOCK#management.treatment#2",
+    "diseaseId": "SEPTIC_SHOCK",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Septic Shock: add antifungal: Per agent and renal function IV Per agent for Per culture results",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 21.231
+   }
+  ],
+  "treatment": {
+   "diseaseId": "SEPTIC_SHOCK",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "empiric",
+    "source": null,
+    "regimenLabel": null,
+    "steps": null,
+    "drugRefs": [
+     "piperacillin-tazobactam or meropenem",
+     "vancomycin or linezolid"
+    ],
+    "dosing": [
+     {
+      "drug": "piperacillin-tazobactam or meropenem",
+      "label": "Piperacillin-tazobactam or Meropenem (broader if prior resistant organisms/healthcare exposure)",
+      "dose": "Pip-tazo 4.5 g IV q6-8h or Meropenem 1-2 g IV q8h",
+      "route": "IV",
+      "freq": "as above (extended infusion preferred)",
+      "duration": "Per source, reassessed at 48-72h",
+      "coverage": null,
+      "why": "Maximal reasonable empiric gram-negative and anaerobic coverage is warranted given the mortality risk of inadequate initial coverage in septic shock."
+     },
+     {
+      "drug": "vancomycin or linezolid",
+      "label": "Vancomycin or Linezolid",
+      "dose": "Vancomycin 15-20 mg/kg IV q8-12h (trough-guided)",
+      "route": "IV",
+      "freq": "as above",
+      "duration": "Per source, reassessed at 48-72h",
+      "coverage": null,
+      "why": "Empiric gram-positive/MRSA coverage is added given the severity of illness and the consequences of missing a resistant gram-positive organism."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "add antifungal"
+     ],
+     "dosing": [
+      {
+       "drug": "add antifungal",
+       "label": "Add antifungal (e.g., Fluconazole or Echinocandin) if specific risk factors",
+       "dose": "Per agent and renal function",
+       "route": "IV",
+       "freq": "Per agent",
+       "duration": "Per culture results",
+       "coverage": "Considered in patients with multiple risk factors for invasive candidiasis (prolonged broad-spectrum antibiotics, central line, TPN, recent abdominal surgery) who remain unstable despite antibacterial therapy.",
+       "why": null
+      }
+     ]
+    }
+   ],
+   "overlay": {
+    "hospitalId": "GIMSR",
+    "recommendation": {
+     "preferred": [
+      "Imipenem–cilastatin ± Amikacin"
+     ],
+     "alternatives": [
+      "Meropenem",
+      "Cefoperazone–sulbactam",
+      "± Vancomycin if MRSA risk"
+     ],
+     "duration": "7–10 days (adequate for most cases)",
+     "comments": "Septic shock: ≥2 antibiotics of different classes. AVOID piperacillin–tazobactam in septic shock until cephalosporin-resistant bacteraemia excluded (MERINO trial). Add MRSA / CR-GNB / antifungal cover per risk. De-escalate daily once cultures available.",
+     "table": "Table 2.4",
+     "page": 21
+    }
+   },
+   "overlayApplied": true,
+   "conflicts": [
+    {
+     "type": "hospital_overlay",
+     "note": "Hospital overlay present — clinician-selected, does not replace national/guideline default by default."
+    }
+   ]
+  },
+  "refs": {
+   "drug": [
+    "piperacillin-tazobactam or meropenem",
+    "vancomycin or linezolid",
+    "add antifungal"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": [
+    {
+     "coverageMatrix": null,
+     "deescalation": "Mandatory reassessment at 48-72 hours: narrow to source/organism-directed therapy, discontinue empiric antifungal or vancomycin if not supported by cultures, and target the shortest effective duration once source control is achieved.",
+     "regimens": [
+      {
+       "label": "First-line",
+       "drugs": [
+        {
+         "drug": "Piperacillin-tazobactam or Meropenem (broader if prior resistant organisms/healthcare exposure)",
+         "dose": "Pip-tazo 4.5 g IV q6-8h or Meropenem 1-2 g IV q8h",
+         "route": "IV",
+         "frequency": "as above (extended infusion preferred)",
+         "duration": "Per source, reassessed at 48-72h",
+         "why": "Maximal reasonable empiric gram-negative and anaerobic coverage is warranted given the mortality risk of inadequate initial coverage in septic shock."
+        },
+        {
+         "drug": "Vancomycin or Linezolid",
+         "dose": "Vancomycin 15-20 mg/kg IV q8-12h (trough-guided)",
+         "route": "IV",
+         "frequency": "as above",
+         "duration": "Per source, reassessed at 48-72h",
+         "why": "Empiric gram-positive/MRSA coverage is added given the severity of illness and the consequences of missing a resistant gram-positive organism."
+        }
+       ]
+      },
+      {
+       "label": "Alternative",
+       "drugs": [
+        {
+         "drug": "Add antifungal (e.g., Fluconazole or Echinocandin) if specific risk factors",
+         "dose": "Per agent and renal function",
+         "route": "IV",
+         "frequency": "Per agent",
+         "duration": "Per culture results",
+         "coverage": "Considered in patients with multiple risk factors for invasive candidiasis (prolonged broad-spectrum antibiotics, central line, TPN, recent abdominal surgery) who remain unstable despite antibacterial therapy."
+        }
+       ]
+      }
+     ],
+     "toxicityFactors": [
+      "hypotension",
+      "lactateElevated",
+      "vasopressorRequirement",
+      "organDysfunction",
+      "alteredSensorium"
+     ],
+     "framework": [
+      "Broad empiric coverage is justified in septic shock specifically because of the mortality cost of delay, but this must be paired with mandatory reassessment and de-escalation at 48-72 hours once cultures return.",
+      "Do not continue maximal broad-spectrum therapy beyond what culture data supports: septic shock survivors are at high risk of unnecessarily prolonged broad-spectrum exposure if this step is skipped.",
+      "Source control (drainage of abscess, removal of infected line/device, debridement) is as important as antibiotics and must be pursued in parallel, not after stabilization."
+     ]
+    }
+   ]
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "septic shock hour",
+   "grounded": "Septic Shock"
+  },
+  "question": "septic shock first hour",
+  "protocol": {
+   "id": "sepsis-septic-shock",
+   "title": "Sepsis and septic shock: initial management",
+   "summary": "Early recognition, cultures, antimicrobials within 1 hour for suspected septic shock or probable sepsis, 30 mL/kg crystalloid for hypoperfusion, noradrenaline to a MAP of 65 mmHg, and urgent source control.",
+   "lines": [
+    "Balanced crystalloid (Ringer lactate): At least 30 mL/kg IV within the first 3 hours for hypotension or lactate 4 mmol/L or more. Give in boluses of 250 to 500 mL with reassessment after each. BMI above 30: use adjusted or ideal body weight.",
+    "Noradrenaline (norepinephrine): Start 0.05 to 0.1 mcg/kg/min IV, titrate to MAP 65 mmHg. First-line vasopressor.",
+    "Vasopressin: 0.03 units/min IV fixed rate. Add when noradrenaline is 0.25 to 0.5 mcg/kg/min.",
+    "Hydrocortisone: 50 mg IV every 6 hours (200 mg/day). Septic shock with ongoing vasopressor need of 0.25 mcg/kg/min or more for 4 hours.",
+    "Dobutamine: 2.5 to 20 mcg/kg/min IV. Myocardial dysfunction with persistent hypoperfusion.",
+    "Sepsis: life-threatening organ dysfunction caused by a dysregulated host response to infection (acute SOFA score rise of 2 or more points).",
+    "Septic shock: sepsis needing vasopressors to keep MAP at or above 65 mmHg AND lactate above 2 mmol/L despite adequate fluid resuscitation.",
+    "Hypoperfusion clues: hypotension, lactate 4 mmol/L or more, prolonged capillary refill, mottling, reduced urine output, altered mentation.",
+    "Measure lactate; re-measure within 2 to 4 hours if the first value is above 2 mmol/L and use the trend to guide resuscitation.",
+    "Take blood cultures (at least 2 sets) and site-specific cultures before antimicrobials, provided this does not delay treatment.",
+    "Hypotension or lactate 4 mmol/L or more: give at least 30 mL/kg IV balanced crystalloid (Ringer lactate or Plasma-Lyte preferred over 0.9% saline) within the first 3 hours, reassessing after each bolus. With BMI above 30, calculate the volume on adjusted or ideal body weight.",
+    "Start noradrenaline if MAP stays below 65 mmHg during or after fluids. A peripheral cannula in a large proximal vein is acceptable while central access is arranged; do not delay vasopressors.",
+    "Target an initial MAP of 65 mmHg; at age 65 or older an initial MAP of 60 to 65 mmHg is suggested over higher targets (SSC 2026). Guide further fluids by dynamic measures (passive leg raise, stroke volume or pulse pressure variation) and capillary refill time rather than static CVP alone.",
+    "Add vasopressin 0.03 units/min when noradrenaline reaches 0.25 to 0.5 mcg/kg/min, rather than escalating noradrenaline alone.",
+    "Hydrocortisone 200 mg/day IV (50 mg every 6 hours) when noradrenaline or adrenaline of 0.25 mcg/kg/min or more has been needed for at least 4 hours.",
+    "Start insulin when blood glucose is 180 mg/dL (10 mmol/L) or higher; target 144 to 180 mg/dL.",
+    "Transfuse red cells at haemoglobin below 7 g/dL in most adults.",
+    "MAP 65 mmHg or more (60 to 65 mmHg acceptable at age 65 or older), urine output 0.5 mL/kg/h or more, falling lactate, capillary refill time normalising.",
+    "Sepsis-induced ARDS: tidal volume 6 mL/kg predicted body weight, plateau pressure below 30 cmH2O.",
+    "Any vasopressor requirement, lactate 4 mmol/L or more after fluids, rising oxygen requirement, reduced consciousness or new organ failure."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

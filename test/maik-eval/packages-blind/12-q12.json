@@ -1,0 +1,355 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "acs",
+    "name": "Acute coronary syndrome",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "ACS encompasses unstable angina, NSTEMI, and STEMI, and the term is generally reserved for ischemia precipitated by acute coronary atherothrombosis (Harrison 22e p.145).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Unstable ischemic heart disease is sub-classified by whether acute myocardial injury is detectable and whether ST-segment elevation is present: unstable angina = no detectable acute injury; NSTEMI/STEMI = acute injury without/with ST elevation (Harrison 22e p.145).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Type 1 MI (acute coronary thrombosis) is distinguished from type 2 MI, which results from another imbalance of myocardial oxygen supply and demand; type 2 may be driven by anemia, hypoxia, hypotension, or intense psychological stress (Harrison 22e p.145, p.150).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "An ECG is recommended within 10 minutes of presentation, primarily to identify ST-segment elevation candidates for immediate reperfusion (Harrison 22e p.150).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Resting ECG sensitivity for ischemia is poor (as low as ~20%), so a normal ECG does not exclude ACS; serial ECGs every 30-60 min are recommended early in suspected ACS (Harrison 22e p.150).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Physical examination findings may be entirely normal in unstable ischemic heart disease, so an unremarkable exam is not reassuring (Harrison 22e p.149).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Relief of pain by nitroglycerin is neither sensitive nor specific for ischemia (esophageal spasm also responds); relief delayed beyond ~10 min suggests either a non-ischemic cause or severe ischemia such as acute MI (Harrison 22e p.149).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Chest wall tenderness on palpation does not exclude myocardial ischemia (Harrison 22e p.150).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "High-sensitivity cardiac troponin at presentation, repeated at 1-3 h (1-2 h rapid rule-out possible with hs-assays); conventional troponin repeated at 3-6 h",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Right-sided ECG leads when ischemia is suspected but standard 12-lead is nondiagnostic",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Chest radiograph (often normal in ACS; may show pulmonary edema; helps exclude pneumothorax, wide mediastinum)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Echocardiography for regional wall-motion abnormality, mechanical complications, or tamponade when diagnosis is uncertain or there is hemodynamic instability",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Coronary CT angiography for low-intermediate probability (high negative predictive value; also excludes dissection, effusion, PE)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Stress nuclear perfusion imaging or stress echocardiography for intermediate-risk patients eligible for further testing",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Cardiac MRI to characterize troponin elevation without definite CAD and to discriminate ischemic from non-ischemic injury",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "B-type natriuretic peptide and D-dimer as adjuncts (for heart failure and PE exclusion respectively)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e p.145-152 (Chap. 15, Chest Discomfort)"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Acute coronary syndrome: Aspirin 300 mg + a second antiplatelet (ticagrelor/clopidogrel); analgesia, oxygen only if hypoxic. STEMI: primary PCI (or thrombolysis if PCI unavailable); time-critical. NSTE-ACS: anticoagulate (e.g. fondaparinux/LMWH) and risk-stratify (GRACE) for early angiography. Start high-intensity statin, beta-blocker and ACE-inhibitor as tolerated; add a non-statin agent (ezetimibe, a PCSK9 inhibitor, inclisiran or bempedoic acid) if LDL cholesterol stays at 70 mg/dL (1.8 mmol/L) or more on the maximum tolerated statin, and recheck lipids 4 to 8 weeks after any change (2025 ACC/AHA). Continuous monitoring; treat arrhythmia/heart failure. Aim for complete revascularisation of significant non-culprit disease in both STEMI and NSTE-ACS, and continue dual antiplatelet therapy for at least 12 months unless bleeding risk is high, when shorter or de-escalated strategies apply (2025 ACC/AHA).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Serial ECG + troponin; Echo; Coronary angiography",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Acute coronary syndrome: aspirin: 300 mg loading, then 75 mg maintenance PO loading once, then once daily — Immediate antiplatelet: reduces thrombus propagation; give as soon as ACS suspected.; ticagrelor: 180 mg loading, then 90 mg PO loading once, then twice daily for 12 months (dual antiplatelet therapy) — Second antiplatelet for dual antiplatelet therapy; more potent than clopidogrel in ACS.; clopidogrel: 300–600 mg loading, then 75 mg PO loading once, then once daily for up to 12 months — Alternative P2Y12 inhibitor where ticagrelor is contraindicated (e.g. high bleeding risk, on anticoagulation).; fondaparinux: 2.5 mg SC once daily — Anticoagulation in NSTE-ACS pending angiography; favourable bleeding profile.; enoxaparin: 1 mg/kg SC twice daily — Alternative parenteral anticoagulant; dose-reduce in renal impairment.; atorvastatin: 80 mg PO once daily — High-intensity statin started early for plaque stabilisation and secondary prevention.; bisoprolol: 2.5–10 mg PO once daily — Reduces myocardial oxygen demand and reinfarction; start once haemodynamically stable and no acute heart failure.; ramipril: 2.5–10 mg PO once daily — ACE inhibitor for LV remodelling and secondary prevention, titrated as tolerated.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Acute coronary syndrome: Aspirin 300 mg + a second antiplatelet (ticagrelor/clopidogrel); analgesia, oxygen only if hypoxic. STEMI: primary PCI (or thrombolysis if PCI unavailable); time-critical. NSTE-ACS: anticoagulate (e.g. fondaparinux/LMWH) and risk-stratify (GRACE) for early angiography. Start high-intensity statin, beta-blocker and ACE-inhibitor as tolerated; add a non-statin agent (ezetimibe, a PCSK9 inhibitor, inclisiran or bempedoic acid) if LDL cholesterol stays at 70 mg/dL (1.8 mmol/L) or more on the maximum tolerated statin, and recheck lipids 4 to 8 weeks after any change (2025 ACC/AHA). Continuous monitoring; treat arrhythmia/heart failure. Aim for complete revascularisation of significant non-culprit disease in both STEMI and NSTE-ACS, and continue dual antiplatelet therapy for at least 12 months unless bleeding risk is high, when shorter or de-escalated strategies apply (2025 ACC/AHA).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "mi stemi nstemi angina acs coronary infarction heart attack heartattack"
+   }
+  ],
+  "retrieved": [],
+  "treatment": {
+   "diseaseId": "acs",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Dual antiplatelet + anticoagulation + reperfusion & secondary prevention",
+    "steps": [
+     "Aspirin 300 mg + a second antiplatelet (ticagrelor/clopidogrel); analgesia, oxygen only if hypoxic.",
+     "STEMI: primary PCI (or thrombolysis if PCI unavailable); time-critical.",
+     "NSTE-ACS: anticoagulate (e.g. fondaparinux/LMWH) and risk-stratify (GRACE) for early angiography.",
+     "Start high-intensity statin, beta-blocker and ACE-inhibitor as tolerated; add a non-statin agent (ezetimibe, a PCSK9 inhibitor, inclisiran or bempedoic acid) if LDL cholesterol stays at 70 mg/dL (1.8 mmol/L) or more on the maximum tolerated statin, and recheck lipids 4 to 8 weeks after any change (2025 ACC/AHA).",
+     "Continuous monitoring; treat arrhythmia/heart failure.",
+     "Aim for complete revascularisation of significant non-culprit disease in both STEMI and NSTE-ACS, and continue dual antiplatelet therapy for at least 12 months unless bleeding risk is high, when shorter or de-escalated strategies apply (2025 ACC/AHA)."
+    ],
+    "drugRefs": [
+     "aspirin",
+     "ticagrelor",
+     "clopidogrel",
+     "fondaparinux",
+     "enoxaparin",
+     "atorvastatin",
+     "bisoprolol",
+     "ramipril"
+    ],
+    "dosing": [
+     {
+      "drug": "aspirin",
+      "label": "Loading + maintenance antiplatelet",
+      "dose": "300 mg loading, then 75 mg maintenance",
+      "route": "PO",
+      "freq": "loading once, then once daily",
+      "duration": null,
+      "coverage": null,
+      "why": "Immediate antiplatelet: reduces thrombus propagation; give as soon as ACS suspected."
+     },
+     {
+      "drug": "ticagrelor",
+      "label": "P2Y12 inhibitor (preferred)",
+      "dose": "180 mg loading, then 90 mg",
+      "route": "PO",
+      "freq": "loading once, then twice daily",
+      "duration": "12 months (dual antiplatelet therapy)",
+      "coverage": null,
+      "why": "Second antiplatelet for dual antiplatelet therapy; more potent than clopidogrel in ACS."
+     },
+     {
+      "drug": "clopidogrel",
+      "label": "P2Y12 inhibitor (alternative)",
+      "dose": "300–600 mg loading, then 75 mg",
+      "route": "PO",
+      "freq": "loading once, then once daily",
+      "duration": "up to 12 months",
+      "coverage": null,
+      "why": "Alternative P2Y12 inhibitor where ticagrelor is contraindicated (e.g. high bleeding risk, on anticoagulation)."
+     },
+     {
+      "drug": "fondaparinux",
+      "label": "Anticoagulation (NSTE-ACS)",
+      "dose": "2.5 mg",
+      "route": "SC",
+      "freq": "once daily",
+      "duration": null,
+      "coverage": null,
+      "why": "Anticoagulation in NSTE-ACS pending angiography; favourable bleeding profile."
+     },
+     {
+      "drug": "enoxaparin",
+      "label": "LMWH anticoagulation (alternative)",
+      "dose": "1 mg/kg",
+      "route": "SC",
+      "freq": "twice daily",
+      "duration": null,
+      "coverage": null,
+      "why": "Alternative parenteral anticoagulant; dose-reduce in renal impairment."
+     },
+     {
+      "drug": "atorvastatin",
+      "label": "High-intensity statin",
+      "dose": "80 mg",
+      "route": "PO",
+      "freq": "once daily",
+      "duration": null,
+      "coverage": null,
+      "why": "High-intensity statin started early for plaque stabilisation and secondary prevention."
+     },
+     {
+      "drug": "bisoprolol",
+      "label": "Beta-blocker",
+      "dose": "2.5–10 mg",
+      "route": "PO",
+      "freq": "once daily",
+      "duration": null,
+      "coverage": null,
+      "why": "Reduces myocardial oxygen demand and reinfarction; start once haemodynamically stable and no acute heart failure."
+     },
+     {
+      "drug": "ramipril",
+      "label": "ACE inhibitor",
+      "dose": "2.5–10 mg",
+      "route": "PO",
+      "freq": "once daily",
+      "duration": null,
+      "coverage": null,
+      "why": "ACE inhibitor for LV remodelling and secondary prevention, titrated as tolerated."
+     }
+    ]
+   },
+   "alternatives": [],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "aspirin",
+    "ticagrelor",
+    "clopidogrel",
+    "fondaparinux",
+    "enoxaparin",
+    "atorvastatin",
+    "bisoprolol",
+    "ramipril"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "long dual antiplatelet continue eluting stent nstemi high bleeding risk",
+   "grounded": "Acute coronary syndrome"
+  },
+  "question": "How long should dual antiplatelet therapy continue after a drug-eluting stent for NSTEMI in a patient with high bleeding risk?",
+  "protocol": {
+   "id": "nste-acs",
+   "title": "Non-ST-elevation acute coronary syndrome (NSTEMI and unstable angina)",
+   "summary": "Confirm with serial high-sensitivity troponin, stratify risk, give aspirin and a parenteral anticoagulant, time angiography to risk (within 2 hours if very high risk, within 24 hours if high risk, otherwise selective), and use DAPT for 12 months by default.",
+   "lines": [
+    "Aspirin: 150 to 300 mg orally loading, then 75 to 100 mg once daily",
+    "Prasugrel: 60 mg orally loading at PCI, then 10 mg once daily; 5 mg daily if 75 years or older or weight under 60 kg. Contraindicated after previous stroke or TIA.",
+    "Ticagrelor: 180 mg orally loading, then 90 mg twice daily. Dyspnoea is common and usually benign. Avoid after intracranial haemorrhage.",
+    "Clopidogrel: 300 to 600 mg orally loading, then 75 mg once daily. For patients on oral anticoagulation or when potent agents are contraindicated.",
+    "Fondaparinux: 2.5 mg SC once daily. Preferred when angiography is not expected within 24 hours. Give a full UFH bolus at PCI. Contraindicated if eGFR below 20.",
+    "Enoxaparin: 1 mg/kg SC every 12 hours. eGFR 15 to 29: 1 mg/kg once daily; avoid below 15.",
+    "Unfractionated heparin (UFH): 60 to 70 IU/kg IV bolus (max 5000 IU), then 12 to 15 IU/kg/h (max 1000 IU/h), aPTT 1.5 to 2.5 times control; at PCI 70 to 100 IU/kg IV, ACT-guided. Use in severe renal impairment.",
+    "Atorvastatin (or rosuvastatin): Atorvastatin 40 to 80 mg orally once daily (or rosuvastatin 20 to 40 mg once daily). Start in hospital.",
+    "Isosorbide dinitrate or glyceryl trinitrate: Isosorbide dinitrate 5 mg sublingual, or glyceryl trinitrate 0.4 to 0.5 mg sublingual, repeated every 5 minutes up to 3 doses. IV glyceryl trinitrate for persistent pain or hypertension. Avoid if SBP below 90 mmHg or PDE5 inhibitor in the last 24 to 48 hours.",
+    "NSTEMI: rise and/or fall of cardiac troponin with at least one value above the 99th percentile, plus clinical evidence of ischaemia. Unstable angina: ischaemic symptoms at rest or minimal effort without troponin elevation.",
+    "Continuous ECG monitoring. Oxygen only if SpO2 is below 90%. Sublingual or IV nitrate for ongoing angina (avoid with hypotension, RV infarction or recent PDE5 inhibitor).",
+    "Aspirin 150 to 300 mg orally (non-enteric-coated) loading, then 75 to 100 mg daily, for all without contraindication.",
+    "Parenteral anticoagulant at diagnosis: UFH or enoxaparin if angiography is planned within 24 hours. Fondaparinux 2.5 mg SC daily is preferred if angiography is not expected within 24 hours (a full UFH bolus is given at PCI).",
+    "High risk: early angiography (within 24 hours): NSTEMI confirmed by troponin, dynamic ST or T changes, transient ST elevation, or GRACE risk score above 140.",
+    "High-intensity statin with LDL-C goal below 55 mg/dL (1.4 mmol/L) and at least 50% reduction; add ezetimibe, then a PCSK9 inhibitor, if not at goal.",
+    "LVEF 40% or less: beta-blocker, ACE inhibitor (ARB if intolerant) and MRA, plus an SGLT2 inhibitor if heart failure. Smoking cessation, BP and diabetes control, cardiac rehabilitation.",
+    "CKD: enoxaparin 1 mg/kg once daily if eGFR 15 to 29 and avoid below 15 (use UFH); fondaparinux is contraindicated if eGFR is below 20. Minimise contrast volume."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

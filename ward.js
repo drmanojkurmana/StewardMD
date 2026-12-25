@@ -178,12 +178,14 @@
   function tooManyOpenText() { return wT("ward.too-many-open-stays", "Too many open stays to show safely. Close visits that are finished (discharge or end them), or contact support."); }
   function censusAnswer(j) { if (j && j.error === "too_many_open") j.message = j.detail = tooManyOpenText(); return j; }
   function apiGet(path) { return authHeaders().then(function (h) { return fetchRetry(API + path, { headers: h, credentials: "include" }); }).then(function (r) { return r.json(); }).then(censusAnswer); }
-  /* The ICD reference API is public, read-only, non-PHI and lives on its own path. It is fetched
+  /* The ICD reference API is read-only, non-PHI and lives on its own path. It answers signed-in callers only, so
+   * the caller's own sign-in goes along and nothing else. It is fetched
    * separately rather than through apiGet so no patient identifier can ever be sent to it: a
    * terminology lookup that carried the patient it was for would leak a diagnosis to a service that
    * has no business knowing one. */
   function icdSearch(q) {
-    return fetchRetry("/api/icd/search?limit=8&q=" + encodeURIComponent(q), { credentials: "omit" })
+    return authHeaders()
+      .then(function (h) { return fetchRetry("/api/icd/search?limit=8&q=" + encodeURIComponent(q), { headers: h, credentials: "omit" }); })
       .then(function (r) { return r.json(); })
       // The API answers a refused or unbound lookup with 200, an empty list AND error:"unavailable".
       // Read as a list, that is "no matching code" when nobody searched at all.
