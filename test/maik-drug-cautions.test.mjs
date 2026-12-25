@@ -226,3 +226,11 @@ test("an allergy the doctor names is the first thing said, and lines offering th
   assert.equal(out, "- Penicillin allergy: azithromycin 500 mg for 5 days.\n- Paracetamol for pain."); assert.equal(L.allergyDrop("- Amoxicillin: 50 mg/kg once daily. Avoid if mononucleosis is likely.\n- Do not give amoxicillin.\n- Mistake to avoid: Stopping penicillin early.", a), "- Do not give amoxicillin.");
   assert.equal(await L.warnsFirst("30M allergic to penicillin, starting augmentin, safe?"), true);
 });
+
+test("a hyphenated or Hindi age is a child too, and adult rules stay away from children", async () => {
+  for (const q of ["4-year-old, 25% scald burns, fluids?", "7-year-old boy with fever", "2-yr-old, barking cough", "4 saal ka, bukhar", "12-year-old girl", "9-month-old", "3-week-old", "4 year old, burns", "6\u2011year\u2011old with wheeze"]) assert.equal(!!L.isChildQ(q), true, q);
+  for (const q of ["34-year-old man", "72-year-old, burns", "18-year-old", "55M, 4-year history of diabetes", "60F, diabetes 10 saal se", "45-year-old, stent 2 years ago", "50M, 7-day course of amoxicillin", "30F, 5-day fever", "3-week-old wound in a diabetic, 60M"]) assert.equal(!!L.isChildQ(q), false, q);
+  const f = (q) => L.factAnswer({ question: q, asked: q, history: [] });
+  assert.doesNotMatch(await f("4-year-old, 25% scald burns, how much fluid?") || "", /in an adult/); assert.match(await f("40-year-old, 25% burns, how much fluid?"), /in an adult/);
+  assert.doesNotMatch(await f("24F, 11 weeks amenorrhoea, bleeding PV, USG snowstorm, hCG very high. Admit?") || "", /possible ectopic/); assert.match(await f("24F, 8 weeks amenorrhoea, bleeding PV, what first?"), /possible ectopic/);
+});
